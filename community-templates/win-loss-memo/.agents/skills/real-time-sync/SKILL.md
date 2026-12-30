@@ -87,6 +87,68 @@ call is keyed by a child id (Design's `designChangeResource` for
 `delete-file`); return `null` for a call that changed nothing. Do not publish a
 parallel per-template event for the same purpose.
 
+For an org-only row that every member of the organization may read, call
+`recordChange({ source, type: "change", key: id, orgId })` after the write
+succeeds. This event is visible to every member of that organization; use it
+only when that broad audience matches the row's access policy. Keep the live
+subscription unfiltered and use an app predicate to refresh only queries that
+match the changed key. That predicate narrows client-side invalidation only; it
+does not narrow server delivery or protect event data. This differs from
+`changeResource`, which identifies a shareable resource and delivers according
+to that resource's read access.
+
+If access depends on role or assignment, do not use an org-wide event and do
+not rely on a browser predicate for privacy; recipients must be filtered by a
+server-side access policy.
+
+For an org-owned, non-shareable resource, register its normal read policy with
+`registerChangeDeliveryAccess(type, resolver)` from an eagerly loaded server
+plugin in every process. The resolver receives `(resourceId, { userEmail,
+orgId })` in an isolated viewer request context; check membership and the
+resource's normal row, role and assignment restrictions. Org equality alone is
+not authorization. Return false for a missing row or denial; throw if the check
+cannot be completed. Shareable types use the sharing registry instead.
+
+For this custom policy, `changeResource` must also return `resourceOrgId` from
+the actual changed row or its authorized parent, not from the viewer or an
+unchecked input. The marker preserves it through the fast path and replay;
+missing tenant or a different viewer org receives no event. This also applies to
+`recordChange` events for registered types. For example, if an action returns
+the row it actually changed, and `canReadTicket` is the same policy used by
+its normal read action:
+
+```ts
+registerChangeDeliveryAccess("ticket", (id, viewer) => canReadTicket(id, viewer));
+// On the mutating action:
+changeResource: (_input, row) => ({
+  resourceType: "ticket",
+  resourceId: row.id,
+  resourceOrgId: row.orgId,
+}),
+```
+
+Access decisions are cached for up to 30 seconds; `invalidateCollabAccessCache(type, id)` clears only the current
+process. Arrange cross-process invalidation or avoid sensitive event metadata
+when immediate revocation matters.
+
+The hosted realtime gateway does not yet support these custom policies: it does
+not convey a verified event tenant to the access check. Token minting is disabled
+when a custom policy is registered, and publishing a custom event while the
+hosted transport is configured fails instead of writing it to the gateway's
+feed. Use local SSE or polling with hosted transport disabled. Before enabling
+custom events on a channel that previously used the gateway, revoke or confirm
+expiry of its existing gateway sessions; disabling token minting cannot close
+streams already held by the gateway. Current tokens have a 15-minute absolute
+ceiling, but older tokens without one may be rotated indefinitely and need
+gateway-side revocation or a verified disconnect.
+
+After deletion the missing row cannot authorize recipients. A surviving parent
+is safe only when everyone authorized to read it was also authorized to read
+the deleted record, and all relevant narrowed queries include the parent event's
+resource type in their `resources` tags. Otherwise use a safe tombstone with
+sufficient retained scope and the deleted record's read policy. Without either,
+do not notify other users; never infer their access from the writer.
+
 Do not start `subscribeSyncEvents()` or an `EventSource` in a feature to bypass
 the decision. `subscribeSyncEvents()` is a lower-level transport subscription
 used by the existing Yjs collaboration client and narrow framework plumbing.

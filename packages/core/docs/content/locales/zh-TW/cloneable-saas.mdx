@@ -13,21 +13,21 @@ Agent-Native 應用程式分為兩種形式：範本具有完整的瀏覽器 UI�
 
 每個應用程式都是一個完整的產品，您今天就可以執行它，並將其自訂為您自己的版本。
 
-| 應用程式                                  | 它是什麼                                                                                        |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [**Chat**](/docs/template-chat)           | 最小的聊天優先應用程式，具有持久對話串、actions、驗證以及通往自訂 UI 或您自己的後端的幹淨路徑。 |
-| [**Mail**](/docs/template-mail)           | Agent-Native 超人。收件箱、標籤、人工智慧分類、鍵盤優先、透過代理起草和傳送。                   |
-| [**Calendar**](/docs/template-calendar)   | 本機代理 Google Calendar。活動、同步、公開預訂連結、代理驅動的調度。                            |
-| [**Content**](/docs/template-content)     | MDX 的開放原始碼黑曜石。本機 Markdown/MDX、Tiptap 編輯器、Notion 同步、即時多使用者協作。       |
-| [**Brain**](/docs/template-brain)         | 幹淨的公司聊天由引用的機構記憶、核准的來源、審查門和引文支援。                                  |
-| [**Assets**](/docs/template-assets)       | 用於品牌庫、上傳、參考和品牌圖片/影片產生的數位資產管理器。                                     |
-| [**Slides**](/docs/template-slides)       | Agent-Native Google 幻燈片。基於 React 的簡報由代理直接生成和編輯。                             |
-| [**Analytics**](/docs/template-analytics) | Agent-Native 振幅/混合面板。連線資料來源、提示圖表、固定到儀表板。                              |
-| [**Clips**](/docs/template-clips)         | 非同步螢幕+攝影機錄製，包含轉錄、章節和 AI 摘要。                                               |
-| [**Design**](/docs/template-design)       | Agent 原生 HTML 原型工作室，用於互動式 Alpine/Tailwind 設計。                                   |
-| [**Forms**](/docs/template-forms)         | Agent-Native Typeform。建置、共用、收集提交內容並將其路由到 Slack、表格、webhooks 或 Discord。  |
-| [**Plan**](/docs/template-plan)           | 帶有圖表、線框圖和註解的視覺計畫和 PR 概述。                                                    |
-| [**Dispatch**](/docs/template-dispatch)   | 工作區控制平面：共用秘密、可重用整合、Slack/Telegram、計畫作業。                                |
+| 應用程式                                  | 它是什麼                                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [**Chat**](/docs/template-chat)           | 最小的聊天優先應用程式，具有持久對話串、actions、驗證以及通往自訂 UI 或您自己的後端的幹淨路徑。     |
+| [**Mail**](/docs/template-mail)           | Agent-Native 版 Superhuman。收件箱、標籤、人工智慧分類、鍵盤優先、透過代理起草和傳送。              |
+| [**Calendar**](/docs/template-calendar)   | Agent-Native 版 Google Calendar。活動、同步、公開預訂連結、代理驅動的調度。                         |
+| [**Content**](/docs/template-content)     | 適用於 MDX 的開放原始碼 Obsidian。本機 Markdown/MDX、Tiptap 編輯器、Notion 同步、即時多使用者協作。 |
+| [**Brain**](/docs/template-brain)         | 幹淨的公司聊天由引用的機構記憶、核准的來源、審查門和引文支援。                                      |
+| [**Assets**](/docs/template-assets)       | 用於品牌庫、上傳、參考和品牌圖片/影片產生的數位資產管理器。                                         |
+| [**Slides**](/docs/template-slides)       | Agent-Native Google 幻燈片。基於 React 的簡報由代理直接生成和編輯。                                 |
+| [**Analytics**](/docs/template-analytics) | Agent-Native 版 Amplitude/Mixpanel。連線資料來源、提示圖表、固定到儀表板。                          |
+| [**Clips**](/docs/template-clips)         | 非同步螢幕+攝影機錄製，包含轉錄、章節和 AI 摘要。                                                   |
+| [**Design**](/docs/template-design)       | Agent 原生 HTML 原型工作室，用於互動式 Alpine/Tailwind 設計。                                       |
+| [**Forms**](/docs/template-forms)         | Agent-Native Typeform。建置、共用、收集提交內容並將其路由到 Slack、表格、webhooks 或 Discord。      |
+| [**Plan**](/docs/template-plan)           | 帶有圖表、線框圖和註解的視覺計畫和 PR 概述。                                                        |
+| [**Dispatch**](/docs/template-dispatch)   | 工作區控制平面：共用秘密、可重用整合、Slack/Telegram、計畫作業。                                    |
 
 如果這些都不符合您的領域，請從 [Chat](/docs/template-chat) 開始，並使用 actions、原生結果和頁面進行擴展。如果您的工作流程不需要瀏覽器 UI，請使用 [Automation-First Apps](/docs/pure-agent-apps)。
 
@@ -198,10 +198,10 @@ pnpm exec agent-native add-app my-app --template 'community:owner/repo?app=analy
 
 </Diagram>
 
-1. **選取一個應用程式。**使用 CLI 選取器，或瀏覽文件。
-2. **打造品牌。**更改名稱、顏色、徽標和文案。大多數範例應用程式都將其公開在單一設定檔案中。
+1. **選取一個應用程式。** 使用 CLI 選取器，或瀏覽文件。
+2. **打造品牌。** 更改名稱、顏色、徽標和文案。大多數範例應用程式都將其公開在單一設定檔案中。
 3. **自訂它。** 在自己的儲存庫與開發工作流程中變更原始碼：「在表單中新增優先順序欄位」、「串接我們的 Salesforce」、「把配色改成符合我們的品牌」。如果代理 frame 被有意授予工作區與寫入工具，它可以提供協助；否則嵌入式代理會透過 actions、資料和已設定的整合來操作應用程式。
-4. **發貨。**執行部署指令。您現在在自己的域中擁有一個正式環境應用程式。
+4. **發貨。** 執行部署指令。您現在在自己的域中擁有一個正式環境應用程式。
 
 步驟 2-4 通常只需要幾天。第 3 步沒有固定的終點 — 應用程式歸您所有並可持續演進，而嵌入式代理仍可操作已部署的產品，並在明確啟用程式碼存取時協助變更原始碼。
 

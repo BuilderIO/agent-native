@@ -1,0 +1,552 @@
+{
+  "units": {
+    "rev:cadcraft:title": {
+      "h": "43315a520856",
+      "t": "Análise do CADCraft: aplicativo gratuito de desenho 2D comparado ao AutoCAD"
+    },
+    "rev:cadcraft:edition": {
+      "h": "2fcf0c025e28",
+      "t": "Testado em dezembro de 2026 · Pré-alfa"
+    },
+    "rev:cadcraft:choice": {
+      "h": "8221b1f957b3",
+      "t": "Uma alternativa gratuita e de código aberto ao AutoCAD para desenho 2D"
+    },
+    "rev:cadcraft:reason": {
+      "h": "0be064168815",
+      "t": "O aplicativo web do CADCraft é uma opção para um projeto 2D que não será enviado de volta ao AutoCAD, se você conseguir um DXF. **Continue com o AutoCAD se um cliente precisar receber um desenho editável.**"
+    },
+    "rev:cadcraft:headline": {
+      "h": "1dd17c8df320",
+      "t": "Quanto da minha rotina de desenho no AutoCAD posso manter?"
+    },
+    "rev:cadcraft:body": {
+      "h": "fabf858554f8",
+      "t": "**Você ainda pode digitar comandos e desenhar em tamanho real.** Também pode organizar um projeto em camadas, mas o aplicativo disponível aqui precisa de arquivos DXF em vez de DWG."
+    },
+    "rev:cadcraft:result": {
+      "h": "1c8b5f410622",
+      "t": "O CADCraft lista DXF 2000 a 2018 como opções de salvamento, então você precisará de outra ferramenta se a oficina exigir R12."
+    },
+    "rev:cadcraft:snag": {
+      "h": "180349daff8a",
+      "t": "**Setas apontando para a mesma nota podem se fundir.**"
+    },
+    "rev:cadcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:cadcraft:tradeoff": {
+      "h": "15717c1f52c7",
+      "t": "**Continue usando o AutoCAD se você gerencia folhas em vários desenhos.** O CADCraft oferece vistas em escala em folhas individuais, mas não tem o Sheet Set Manager nem o eTransmit do AutoCAD para reunir arquivos vinculados.\n\nA versão que você instala aqui não pode abrir arquivos DWG nem anexar desenhos vinculados. O próprio aplicativo para desktop do CADCraft oferece suporte a ambos, mas salvar um DWG pode descartar objetos."
+    },
+    "rev:cadcraft:takeaway": {
+      "h": "4ffe39f6dc97",
+      "t": "**Considere o CADCraft para planos 2D pessoais que não precisam voltar ao AutoCAD.** Você pode editar um DXF e enviar um PDF para impressão.\n\nA versão inicial que o Agent-Native instala não consegue abrir DWGs nem anexar desenhos vinculados. Não há salvamento automático, então fechar uma aba pode perder edições não salvas.\n\n**Mantenha o AutoCAD para DWGs de clientes, modelagem 3D ou conjuntos de folhas com vários desenhos.** O CADCraft tem lacunas no suporte a Visual LISP e não consegue importar os estilos de plotagem binários do AutoCAD."
+    },
+    "rev:cadcraft:feedback": {
+      "h": "67f1acdfe41d",
+      "t": "Usamos o CADCraft web 0.21.0 para preencher o painel traseiro Jubilee, de Joshua Vasquez (CC BY 4.0), imprimir um PDF A4 monocromático de uma página e editar a hachura depois de reabrir o DXF. Também tentamos anexar um DWG e um DXF como referências."
+    },
+    "rev:cadcraft:desc": {
+      "h": "9a7c81006fd5",
+      "t": "O aplicativo web gratuito do CADCraft atende a projetos em DXF que não serão enviados de volta ao AutoCAD. Continue com o AutoCAD se os clientes precisarem receber desenhos editáveis, modelos 3D ou conjuntos de folhas vinculadas."
+    },
+    "rev:cadcraft:v.intro": {
+      "h": "59d36489e179",
+      "t": "Um desenho pode parecer certo no **CADCraft** e ainda assim mudar quando seu cliente o abrir no AutoCAD."
+    },
+    "rev:cadcraft:v.good[0]": {
+      "h": "bb5f7f012c3a",
+      "t": "**Mantenha os recortes livres ao hachurar um painel.** O padrão no nosso painel foi impresso em preto e continuou editável no DXF salvo."
+    },
+    "rev:cadcraft:v.good[1]": {
+      "h": "6ba203f1a828",
+      "t": "**Você pode alinhar paredes com precisão.** Ajuste o encaixe em extremidades, pontos médios e interseções de linhas."
+    },
+    "rev:cadcraft:v.good[2]": {
+      "h": "3fab73eff0db",
+      "t": "**Você pode desenhar em escala.** Ajuste a escala da vista na folha e mantenha o modelo em tamanho real."
+    },
+    "rev:cadcraft:v.bad[0]": {
+      "h": "dd56fb1fd6f0",
+      "t": "**Ainda está em pré-alfa.** Seus criadores recomendam não usá-lo para trabalhos de clientes."
+    },
+    "rev:cadcraft:v.bad[1]": {
+      "h": "4b9fda81ae1a",
+      "t": "**Desenhos vinculados não vão aparecer no plano aqui.** O app de desktop separado oferece suporte a DWGs e desenhos vinculados, mas salvar um DWG pode remover objetos."
+    },
+    "rev:cadcraft:v.bad[2]": {
+      "h": "b2b2cde5cae9",
+      "t": "**É arriscado enviar um desenho de volta para um escritório que usa AutoCAD.** Mesmo desenhos que pareciam corretos voltaram com alterações."
+    },
+    "rev:cadcraft:win.alt": {
+      "h": "08b01e2a4e94",
+      "t": "Linhas diagonais ciano preenchem o painel traseiro Jubilee no CADCraft, deixando os furos e ranhuras livres"
+    },
+    "rev:cadcraft:slides[0].alt": {
+      "h": "76be905536fe",
+      "t": "Aproximação por uma porta até o envidraçamento cotado em uma planta inventada de estúdio no CADCraft, seguida de afastamento."
+    },
+    "rev:cadcraft:slides[0].clip.alt": {
+      "h": "76be905536fe",
+      "t": "Aproximação por uma porta até o envidraçamento cotado em uma planta inventada de estúdio no CADCraft, seguida de afastamento."
+    },
+    "rev:cadcraft:slides[1].alt": {
+      "h": "f17806278a58",
+      "t": "Três círculos em uma grade do CADCraft, com Tool Sets, Layers e Properties abertos. O menu File é aberto, Save As… fica destacado e o menu se fecha. O desenho continua marcado como não salvo."
+    },
+    "rev:cadcraft:slides[1].clip.alt": {
+      "h": "f17806278a58",
+      "t": "Três círculos em uma grade do CADCraft, com Tool Sets, Layers e Properties abertos. O menu File é aberto, Save As… fica destacado e o menu se fecha. O desenho continua marcado como não salvo."
+    },
+    "rev:cadcraft:perf": {
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
+    },
+    "rev:cadcraft:method[0][0]": {
+      "h": "b749e8e21b9f",
+      "t": "Lemos o diâmetro do furo na placa usando o CADCraft web 0.21.0."
+    },
+    "rev:cadcraft:method[1][0]": {
+      "h": "a01cf9ab4ba8",
+      "t": "Os outros recursos vêm da documentação e do código público do CADCraft. Para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folhas e DXF, consultamos o código-fonte da versão para Agent-Native, 0.21.0."
+    },
+    "rev:cadcraft:method[2][0]": {
+      "h": "31afd1f2e33e",
+      "t": "Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o CADCraft pelo Get, criamos uma tabela de duas colunas e escolhemos um CSV no seletor de arquivos do Mac. Também usamos a documentação e o código da versão 0.22.1, incluindo o app para desktop para DWG, vínculos com CSV e desenhos vinculados. Para o AutoCAD, usamos a documentação da Autodesk."
+    },
+    "rev:cadcraft:method[3][0]": {
+      "h": "16dda4ea5753",
+      "t": "Para avaliar a compatibilidade, usamos o CADCraft web 0.21.0 e 20 desenhos públicos. O desenho precisava aparecer corretamente no CADCraft e depois no AutoCAD, com as mesmas abas de página e unidades."
+    },
+    "rev:cadcraft:method[4][0]": {
+      "h": "707e3a2f688e",
+      "t": "Contamos apenas as cópias que preservaram nossa edição sem nenhuma outra alteração. Entradas não usadas que um app adiciona ou remove, como uma camada vazia ou um tipo de linha extra, contam como alteração."
+    },
+    "rev:cadcraft:method[5][0]": {
+      "h": "dbc2d349c2df",
+      "t": "O CADCraft adicionou uma camada vazia a 17 cópias. Em outra, duas linhas abaixo das instruções de perfuração ficaram mais curtas."
+    },
+    "rev:cadcraft:method[6][0]": {
+      "h": "61551503e939",
+      "t": "O CADCraft abriu todos os 18 DXFs e nenhum dos DWGs. Nenhum dos 20 passou."
+    },
+    "rev:cadcraft:method[7][0]": {
+      "h": "1d1ab7465d64",
+      "t": "Em 14, o desenho em si ficou correto nos dois apps. O AutoCAD não conseguiu abrir uma das cópias que o CADCraft salvou."
+    },
+    "rev:cadcraft:method[8][0]": {
+      "h": "17560baecadb",
+      "t": "Os 20 desenhos são arquivos públicos de peças de máquinas, painéis e componentes de construção, publicados por sete empresas e projetos de hardware aberto."
+    },
+    "rev:cadcraft:method[9][0]": {
+      "h": "84558908757e",
+      "t": "A maioria mostra uma única peça, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção."
+    },
+    "rev:cadcraft:method[10][0]": {
+      "h": "d9e977e6fe57",
+      "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
+    },
+    "rev:cadcraft:method[11][0]": {
+      "h": "b05f22977fb7",
+      "t": "Todos os recursos têm o mesmo peso, com metade dos pontos para suporte parcial. Última atualização em dezembro de 2026."
+    },
+    "rev:cadcraft:compat.heading": {
+      "h": "7a8bf9aa90ee",
+      "t": "Um colega consegue continuar o trabalho no AutoCAD?"
+    },
+    "rev:cadcraft:compat.body": {
+      "h": "86dcf11c1e73",
+      "t": "**Um usuário conseguiu alternar layouts apenas uma vez** no AutoCAD depois de abrir um DWG salvo pelo app de desktop do CADCraft."
+    },
+    "rev:cadcraft:compat.evidence": {
+      "h": "a64636727e44",
+      "t": "Leia o relato sobre alternar layouts no AutoCAD"
+    },
+    "rev:cadcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:cadcraft:compat.table.takeaway": {
+      "h": "f75de0432d4c",
+      "t": "**Até um DXF pode voltar alterado.** Duas linhas sob as notas de furação voltaram curtas em um desenho."
+    },
+    "rev:cadcraft:compat.table.caption": {
+      "h": "d4dfcd7e0820",
+      "t": "Verificamos 18 arquivos DXF e dois DWG no aplicativo disponível aqui. Para o download separado, consultamos a documentação da versão para desktop."
+    },
+    "rev:cadcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:cadcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:cadcraft:compat.table.row[0].c[0]": {
+      "h": "f3a167bda4eb",
+      "t": "Nenhum dos dois arquivos DWG abriu aqui"
+    },
+    "rev:cadcraft:compat.table.row[0].c[1]": {
+      "h": "95810682fa88",
+      "t": "**O CADCraft recusou arquivos DWG** e sugeriu o formato DXF. Segundo o CADCraft, seu aplicativo para desktop lê arquivos DWG, embora alguns objetos possam se perder ao salvar."
+    },
+    "rev:cadcraft:compat.table.row[1].c[0]": {
+      "h": "a64bbacd8c75",
+      "t": "0 de 20 aprovados"
+    },
+    "rev:cadcraft:compat.table.row[1].c[1]": {
+      "h": "40cf319e53b2",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** O CADCraft encurtou duas linhas sob as notas de furação em um desenho e adicionou uma camada vazia a 17 de 18 cópias."
+    },
+    "rev:cadcraft:compat.table.row[2].c[0]": {
+      "h": "ecaf4b6fcb42",
+      "t": "DXF 2000 a 2018"
+    },
+    "rev:cadcraft:compat.table.row[2].c[1]": {
+      "h": "b926ab81af39",
+      "t": "O CADCraft não pode salvar no formato R12. Linhas separadas que conectam várias setas a uma única anotação podem se unir."
+    },
+    "rev:cadcraft:compat.table.row[3].c[0]": {
+      "h": "d73bbbbedc87",
+      "t": "Não há suporte a desenhos vinculados aqui"
+    },
+    "rev:cadcraft:compat.table.row[3].c[1]": {
+      "h": "43096be7f52a",
+      "t": "**O DXF vinculado abriu em uma aba separada** em vez de aparecer no plano. O app de desktop oferece suporte a links, mas esquece quais você descarregou ao fechar o arquivo."
+    },
+    "rev:cadcraft:story:draft-a-panel.heading": {
+      "h": "1488a5368bdf",
+      "t": "Posso revisar um desenho de painel para enviar ao escritório?"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[0].t[0]": {
+      "h": "56820bf98c0b",
+      "t": "**Você pode organizar furos repetidos, alterar o espaçamento e marcar o material ao redor deles.** O CADCraft permite ajustar o encaixe em centros e interseções. Você também pode mudar o espaçamento ou a quantidade em um padrão de grade ou circular."
+    },
+    "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
+      "h": "7b30debfcf44",
+      "t": "A hachura ciano deixou os furos livres e permaneceu editável quando reabrimos o DXF. Ela foi impressa em preto no PDF monocromático, embora o CADCraft não consiga importar os estilos de plotagem binários do AutoCAD para espessuras de linha."
+    },
+    "rev:cadcraft:story:check-a-hole.heading": {
+      "h": "e1caf5850297",
+      "t": "Como verifico o tamanho de um furo sem indicação?"
+    },
+    "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
+      "h": "dd74acb0f387",
+      "t": "Selecione o círculo e abra Properties para ver seu raio e diâmetro."
+    },
+    "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
+      "h": "da2184807814",
+      "t": "O furo esquerdo da nossa placa de duas aberturas mediu 98 unidades de largura. **Isso só é 98 mm se o desenho usar milímetros.**"
+    },
+    "rev:cadcraft:story:floor-plan.heading": {
+      "h": "576e30476020",
+      "t": "O CADCraft é uma boa opção para plantas baixas?"
+    },
+    "rev:cadcraft:story:floor-plan.b[0].t[0]": {
+      "h": "2e3d9a6e3507",
+      "t": "**Sim, para uma planta independente que você possa entregar como DXF ou PDF.** Coloque os móveis e as dimensões em camadas separadas para imprimir um contorno limpo para um profissional e uma planta mobiliada para outro."
+    },
+    "rev:cadcraft:story:floor-plan.b[1].img[0].alt": {
+      "h": "f97237dbb74e",
+      "t": "Planta baixa de um pequeno estúdio no CADCraft, com as dimensões e a lista de camadas ao lado"
+    },
+    "rev:cadcraft:story:floor-plan.b[2].t[0]": {
+      "h": "5a1f6c14d213",
+      "t": "Peça ao arquiteto um único DXF com o plano de fundo incluído. Não é possível anexar um desenho de plano de fundo separado aqui."
+    },
+    "rev:cadcraft:qa[0][0]": {
+      "h": "323c019a25fd",
+      "t": "O CADCraft salva meu trabalho automaticamente?"
+    },
+    "rev:cadcraft:qa[0][1]": {
+      "h": "e114ced4c406",
+      "t": "**Salve um DXF antes de fechar a aba.** Só o aplicativo para desktop, disponível em um download separado, salva arquivos DXF automaticamente."
+    },
+    "rev:cadcraft:qa[0][2]": {
+      "h": "656818c11195",
+      "t": "Limitações conhecidas do CADCraft"
+    },
+    "rev:cadcraft:qa[1][0]": {
+      "h": "33ac95677105",
+      "t": "O CADCraft funciona no Linux?"
+    },
+    "rev:cadcraft:qa[1][1]": {
+      "h": "9f5f3c28bbd2",
+      "t": "**O CADCraft está disponível para Linux.** A versão do navegador precisa de uma cópia DXF de um DWG."
+    },
+    "rev:cadcraft:qa[1][2]": {
+      "h": "723b7163f2c8",
+      "t": "Downloads do CADCraft para desktop"
+    },
+    "rev:cadcraft:qa[2][0]": {
+      "h": "f6789610a6bb",
+      "t": "Posso usar minhas fontes do AutoCAD no CADCraft?"
+    },
+    "rev:cadcraft:qa[2][1]": {
+      "h": "d093b778223d",
+      "t": "**O app de desktop pode carregar fontes SHX** armazenadas ao lado do desenho, segundo o CADCraft."
+    },
+    "rev:cadcraft:qa[2][2]": {
+      "h": "f38a4769ca25",
+      "t": "Suporte a fontes no CADCraft"
+    },
+    "rev:cadcraft:qa[3][0]": {
+      "h": "d0b2a541d7a4",
+      "t": "O que significa pré-alfa para o CADCraft?"
+    },
+    "rev:cadcraft:qa[3][1]": {
+      "h": "c691b1f6646a",
+      "t": "**Os criadores ainda recomendam não usar o aplicativo em trabalhos para clientes.** A lista de tarefas pendentes inclui abrir e salvar arquivos DWG com segurança."
+    },
+    "rev:cadcraft:qa[3][2]": {
+      "h": "17bbb49ca38b",
+      "t": "O que o CADCraft ainda precisa corrigir"
+    },
+    "rev:cadcraft:qa[4][0]": {
+      "h": "a310cfb3203c",
+      "t": "Posso adicionar uma ferramenta que falta ao CADCraft?"
+    },
+    "rev:cadcraft:qa[4][1]": {
+      "h": "cbf1ef2b0822",
+      "t": "**Um mod adiciona uma ferramenta ao aplicativo.** Group circles organiza furos por tamanho e camada. Total paths soma os comprimentos das linhas para fazer uma estimativa."
+    },
+    "rev:cadcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "O que são mods"
+    },
+    "rev:cadcraft:rep:fb[0].love": {
+      "h": "409523258a74",
+      "t": "**Desenho técnico com comandos digitados.**"
+    },
+    "rev:cadcraft:rep:fb[0].miss": {
+      "h": "5a546433c334",
+      "t": "**Um começo mais fácil** para quem está aprendendo a desenhar em CAD."
+    },
+    "rev:cadcraft:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "Eu adoro a integração de teclado e linha de comando do AutoCAD. Ela torna o fluxo de trabalho eficiente e mais “tátil”."
+    },
+    "rev:cadcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:cadcraft:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "Tentei aprender o básico do AutoCAD, mas, depois de 2 dias de tutoriais, ainda me senti sobrecarregado."
+    },
+    "rev:cadcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:cadcraft:rep:fb[1].love": {
+      "h": "76b2360fc50b",
+      "t": "**Projetos pessoais de desenho técnico**, incluindo desenhos feitos com um assistente de IA."
+    },
+    "rev:cadcraft:rep:fb[1].miss": {
+      "h": "72edf5ed5b6a",
+      "t": "**Rótulos mais nítidos** ao diminuir o zoom e troca confiável de layouts após abrir um DWG no AutoCAD."
+    },
+    "rev:cadcraft:rep:fb[1].q[0].text": {
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
+    },
+    "rev:cadcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "Eu o controlo pela ponte MCP, e a abordagem que prioriza agentes é exatamente o que falta na nossa profissão."
+    },
+    "rev:cadcraft:rep:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, sobre o uso de um agente de IA"
+    },
+    "rev:cadcraft:rep:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "Desenhos com vários layouts, salvos pelo CADCraft como DWG, abrem no AutoCAD 2026, mas a alternância entre layouts para de funcionar. No CADCraft, o mesmo arquivo funciona."
+    },
+    "rev:cadcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:cadcraft:rep:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "A falta de suavização de serrilhado faz com que os rótulos de texto fiquem ilegíveis rapidamente."
+    },
+    "rev:cadcraft:rep:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, sobre reduzir o zoom"
+    },
+    "rev:cadcraft:note:dwg-files": {
+      "h": "432fa337cf37",
+      "t": "O aplicativo web do CADCraft precisa de DXF. O aplicativo de desktop separado abriu os dois arquivos DWG, mas avisou que havia ignorado uma tabela de dados. Salvar em DWG também pode causar perda de objetos."
+    },
+    "rev:cadcraft:note:hatches": {
+      "h": "65ed9998c4a9",
+      "t": "Nossa hachura ANSI31 deixou os furos internos livres. O CADCraft lista 23 padrões, mas não mostra uma prévia na janela de hachura."
+    },
+    "rev:cadcraft:note:formatted-notes": {
+      "h": "65cd6c2c54e9",
+      "t": "Não é possível ver uma prévia da posição final de tabulações, recuos ou colunas enquanto você digita."
+    },
+    "rev:cadcraft:note:linked-tables": {
+      "h": "2fc91d6b4f6e",
+      "t": "No CADCraft, selecione a borda da tabela e escolha Insert → Data Link. Escolher um CSV preencheu nossa tabela com nomes e cidades. Não verificamos se alterações posteriores no arquivo foram refletidas. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta."
+    },
+    "rev:cadcraft:note:plot-styles": {
+      "h": "df859cc949b7",
+      "t": "A plotagem monocromática deixou nossa hachura ciano preta em um PDF de uma página, mas o CADCraft não pode importar arquivos CTB ou STB binários do AutoCAD."
+    },
+    "rev:cadcraft:note:path-arrays": {
+      "h": "8e595cd33e43",
+      "t": "As cópias ao longo de um caminho não acompanham as alterações feitas depois no caminho."
+    },
+    "rev:cadcraft:note:reusable-blocks": {
+      "h": "78a13de0d166",
+      "t": "Editar um bloco atualiza todas as cópias. Você pode ajustar um bloco dinâmico existente, mas só o AutoCAD permite criar um."
+    },
+    "rev:cadcraft:note:object-snaps": {
+      "h": "660e2f71a2c7",
+      "t": "Ambos oferecem pontos de ajuste em extremidades, pontos médios, centros e interseções. Só o AutoCAD adiciona pontos de ajuste 3D."
+    },
+    "rev:cadcraft:note:sheet-set-manager": {
+      "h": "8ca080804364",
+      "t": "Oferece suporte a folhas individuais, mas não tem o Sheet Set Manager do AutoCAD para conjuntos com vários desenhos."
+    },
+    "rev:cadcraft:note:trace-overlays": {
+      "h": "b1b666fb3cbf",
+      "t": "Não há equivalente ao Trace do AutoCAD. Fazer anotações em uma camada separada ainda altera o desenho."
+    },
+    "rev:cadcraft:note:drawing-packages": {
+      "h": "f7cad574afe7",
+      "t": "Não há equivalente ao eTransmit. Você precisa reunir os arquivos vinculados antes de enviar um desenho."
+    },
+    "rev:cadcraft:note:3d-modeling": {
+      "h": "b22a963f0bf2",
+      "t": "Não há sólidos nem superfícies 3D."
+    },
+    "rev:cadcraft:note:layer-controls": {
+      "h": "55fb53cd3e5f",
+      "t": "Ambos permitem ocultar, isolar e bloquear camadas."
+    },
+    "rev:cadcraft:note:dimension-styles": {
+      "h": "f9dad105cbb0",
+      "t": "Ambos permitem salvar estilos de cota nomeados."
+    },
+    "rev:cadcraft:note:geometric-constraints": {
+      "h": "60aa0e32e592",
+      "t": "Ambos conseguem manter duas linhas paralelas quando você gira uma delas."
+    },
+    "rev:cadcraft:note:sheet-layouts": {
+      "h": "56870e0be789",
+      "t": "Ambos oferecem suporte a vistas em escala em uma folha."
+    },
+    "rev:cadcraft:note:linked-drawings": {
+      "h": "65d2f28d46fa",
+      "t": "Ao tentar vincular um DXF, uma segunda aba foi aberta sem nenhuma referência. A versão para desktop permite anexar, recarregar e descarregar desenhos, mas esquece o estado descarregado quando você fecha o arquivo."
+    },
+    "rev:cadcraft:note:dxf-files": {
+      "h": "6b3af539f941",
+      "t": "O DXF salvo reabriu com a escala da hachura editável. O CADCraft salva DXF 2000 a 2018, mas não R12. Linhas de chamada separadas em anotações com várias setas podem se unir."
+    },
+    "rev:cadcraft:note:grid-and-circle-copies": {
+      "h": "f66e7f07b544",
+      "t": "Ambos permitem alterar a quantidade e o espaçamento de cópias em grade e circulares."
+    },
+    "rev:cadcraft:note:drawing-comparison": {
+      "h": "e1cdd8d6536b",
+      "t": "O AutoCAD compara o espaço do modelo. O CADCraft compara apenas a aba atual."
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "O AutoCAD custa **$2,095 por ano ou $260 por mês** para uma licença nos EUA, com avaliação de 15 dias. Preços verificados em dezembro de 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "Veja alternativas gratuitas ao AutoCAD"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Planta de escritório no AutoCAD para Mac, com fileiras de mesas, cadeiras verdes selecionadas e uma paleta de formas repetidas"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "b7be81ae8909",
+      "t": "Tempos do meio de quatro tarefas em um desenho com 300.000 objetos, três rodadas cada · 28 de dezembro de 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "15992cb40105",
+      "t": "Em 28 de dezembro de 2026, cronometramos os quatro apps no mesmo MacBook Pro (M5 Pro, 48 GB de memória, macOS 27.2): AutoCAD 2027 (26.0.119.246, versão de avaliação), CADCraft 0.21.0 no Chrome com um perfil vazio, LibreCAD 2.2.1.7 e QCAD Community 3.33.1 (o download do fabricante sem os complementos de avaliação). O desenho é um arquivo DXF de 28,8 MB com 300.000 linhas, círculos, arcos e molduras fechadas em seis camadas, criado pelo nosso próprio script. Cada app fez cada tarefa três vezes e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto. O relógio vai do último clique ou Return até a tela parar de mudar ou, no PDF, até o arquivo parar de crescer.\n\nA abertura vai do Return na janela de arquivos até o desenho inteiro aparecer. O LibreCAD precisou de um clique a mais para ajustá-lo à tela, e esse clique conta. Para mover, somamos as esperas depois de cada passo: selecionar tudo, escolher Mover, clicar em um ponto inicial, clicar no destino e, no LibreCAD e no QCAD, confirmar. O PDF é uma página A3 com o desenho inteiro. Afastar o zoom levou menos de um segundo em todos os apps, então não conta."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "c9a47828e30a",
+      "t": "A maior parte da espera do AutoCAD ao mover vem depois do clique no ponto inicial, cerca de oito segundos, enquanto ele redesenha o desenho em faixas. Digitamos os comandos do AutoCAD e desligamos a caixa de entrada junto ao cursor, a captura de objetos e as dicas ao passar o mouse. LibreCAD, QCAD e CADCraft se revezaram para começar. O AutoCAD rodou depois, alternando com o CADCraft, cujos tempos ficaram dentro de 15% dos anteriores. Em um movimento no QCAD, a confirmação veio antes de a janela fechar, então o substituímos por uma rodada extra. Outros programas mantiveram o Mac ocupado durante um PDF do CADCraft e essa rodada extra do QCAD. Os resultados valem para um desenho grande em um Mac."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos os tempos e todas as rodadas"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "Abra um desenho com 300,000 objetos"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "Uma nova medida ainda cabe na peça?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**Confira o contorno e também o número.** Nossa primeira tentativa de esticar no LibreCAD manteve a medida antiga. A seguinte mudou 37 para 47, mas as bordas verticais ficaram inclinadas. Ao selecionar o que será esticado, inclua os pontos que definem a cota."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "A seção à direita no LibreCAD tem um degrau vertical e uma cota de 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "Agora, a seção no LibreCAD mostra 47, com ombros inclinados onde antes o degrau era reto"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Para um detalhe em outra escala, coloque uma vista escalada na folha e deixe a peça em tamanho real."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Linhas diagonais ciano preenchem o painel traseiro Jubilee no CADCraft, deixando os furos e ranhuras livres"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Painel traseiro Jubilee de Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Adicionamos a hachura."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "O aplicativo web CADCraft mostra o desenho de uma placa com duas saídas de ventilação onde selecionar o círculo esquerdo abre Properties com Radius 49.0000 e Diameter 98.0000, e Escape limpa a seleção"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "O aplicativo web CADCraft com o DXF sintético Jubilee back panel onde a caixa de diálogo Hatch com ANSI31 pré-selecionado escolhe um ponto interno e preenche o painel com hachura deixando cada furo, rasgo e recorte livre, aproximando e afastando com a roda, e recolorear a hachura para ciano em Properties e desfazer duas vezes restaura o painel simples"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "Ao selecionar o círculo esquerdo, aparecem o raio de 49 e o diâmetro de 98 unidades de desenho."
+    }
+  }
+}

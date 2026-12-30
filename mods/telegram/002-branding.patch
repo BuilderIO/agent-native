@@ -1,0 +1,126 @@
+diff --git a/index.html b/index.html
+index 16656ec..c7c0c85 100644
+--- a/index.html
++++ b/index.html
+@@ -9,7 +9,7 @@
+   </title>
+ 
+   <meta name="description"
+-    content="Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.">
++    content="An unofficial client for the Telegram network.">
+   <meta name="viewport"
+         content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+   <meta name="application-name" content="%TG_APP_TITLE%">
+@@ -23,7 +23,7 @@
+   <meta property="og:url" content="%TG_PUBLIC_URL%">
+   <meta property="og:title" content="%TG_APP_TITLE%">
+   <meta property="og:description"
+-        content="Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.">
++        content="An unofficial client for the Telegram network.">
+   <meta property="og:image" content="%TG_SOCIAL_IMAGE_URL%">
+ 
+   <!-- Twitter -->
+@@ -31,7 +31,7 @@
+   <meta property="twitter:url" content="%TG_PUBLIC_URL%">
+   <meta property="twitter:title" content="%TG_APP_TITLE%">
+   <meta property="twitter:description"
+-    content="Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.">
++    content="An unofficial client for the Telegram network.">
+   <meta property="twitter:image" content="%TG_SOCIAL_IMAGE_URL%">
+ 
+   <link rel="canonical" href="%TG_PUBLIC_URL%">
+@@ -62,7 +62,7 @@
+   <div class="initial-right-column" aria-hidden="true"></div>
+   <noscript>
+     <video src="./nojs.mp4" class="nojs-video" muted loop autoplay playsinline disablePictureInPicture></video>
+-    <h1>Telegram Web</h1>
++    <h1>Skyline</h1>
+     <p>Please, enable JavaScript to open the app.</p>
+   </noscript>
+   <div id="portals"></div>
+diff --git a/plugins/webManifest.ts b/plugins/webManifest.ts
+index 29fb6ac..105581b 100644
+--- a/plugins/webManifest.ts
++++ b/plugins/webManifest.ts
+@@ -46,13 +46,13 @@ export default function buildWebManifestPlugin({ id, isProductionApp }: Options)
+ }
+ 
+ function buildManifest(id: string | undefined, isProductionApp: boolean, icons: object[]) {
+-  const name = isProductionApp ? 'Telegram Web' : 'Telegram Web Beta';
++  const name = isProductionApp ? 'Skyline' : 'Skyline Beta';
+ 
+   return JSON.stringify({
+     id,
+     name,
+     short_name: name,
+-    description: 'Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.',
++    description: 'An unofficial client for the Telegram network.',
+     start_url: './',
+     icons,
+     share_target: {
+diff --git a/src/assets/localization/fallback.strings b/src/assets/localization/fallback.strings
+index 0847f1c..c375fc2 100644
+--- a/src/assets/localization/fallback.strings
++++ b/src/assets/localization/fallback.strings
+@@ -643,7 +643,7 @@
+ "LanguageTitle" = "Change language?";
+ "LanguageAlert" = "You are about to apply a language pack ({language}) that is {percent}% complete.\n\nThis will translate the entire interface. You can suggest corrections via the {link}.\n\nYou can change your language back at any time in {settings}.";
+ "LanguageCustomAlert" = "You are about to apply a custom language pack ({language}) that is {percent}% complete.\n\nThis will translate the entire interface. You can suggest corrections via the {link}.\n\nYou can change your language back at any time in {settings}.";
+-"LanguageUnknownCustomAlert" = "Unfortunately, this language pack ({language}) doesn't contain data for Telegram Web A. You can contribute to this language pack using the {link}.";
++"LanguageUnknownCustomAlert" = "Unfortunately, this language pack ({language}) doesn't contain data for Skyline. You can contribute to this language pack using the {link}.";
+ "LanguageAlready" = "You're already using this language pack. You can change your language back at any time in {settings}.";
+ "LanguageNotFound" = "Sorry, this language pack doesn't exist.";
+ "LanguageLoadFailed" = "Couldn't load this language pack. Please try again.";
+@@ -1636,8 +1636,8 @@
+ "SettingsFolderCreate" = "Create folder";
+ "SettingsFoldersEmpty" = "You have no folders yet";
+ "SettingsPasscodeSuccess" = "Congratulations!\nNow you can lock the app with a passcode so that others can't open it.";
+-"SettingsPasscodeStart1" = "When you set up an additional passcode, a lock icon will appear on the chats page.\nTap it to lock and unlock your Telegram Web A.";
+-"SettingsPasscodeStart2" = "Note: if you forget your local passcode, you'll need to log out of Telegram Web A and log in again.";
++"SettingsPasscodeStart1" = "When you set up an additional passcode, a lock icon will appear on the chats page.\nTap it to lock and unlock your Skyline.";
++"SettingsPasscodeStart2" = "Note: if you forget your local passcode, you'll need to log out of Skyline and log in again.";
+ "PasscodeTooManyAttempts" = "Too many attempts. Please try again later.";
+ "PasscodeStrengthLow" = "Strength: Low";
+ "PasscodeStrengthMedium" = "Strength: Medium";
+@@ -1833,7 +1833,7 @@
+ "MediaLocaltionImageAlt" = "Location on a map";
+ "MediaPollSolutionAria" = "Show solution";
+ "GeneralError" = "An error occurred";
+-"PaymentsProvidesNotSupported" = "Sorry, Telegram Web A does not support payments with this provider yet.\nPlease use one of our mobile apps to complete this payment.";
++"PaymentsProvidesNotSupported" = "Sorry, Skyline does not support payments with this provider yet.\nPlease use one of our mobile apps to complete this payment.";
+ "ChatMemberListNoAccess" = "You have no access to group members list";
+ "NoMembersFound" = "No members found";
+ "Profile" = "Profile";
+@@ -3205,7 +3205,7 @@
+ "InviteRestrictedPremiumReasonMultiple" = "{list} only accept invitations to groups from contacts and **Premium** users.";
+ "InviteRestrictedPremiumReasonMultipleMore_one" = "{list} and **{count} more** person only accept invitations to groups from contacts and **Premium** users.";
+ "InviteRestrictedPremiumReasonMultipleMore_other" = "{list} and **{count} more** people only accept invitations to groups from contacts and **Premium** users.";
+-"StoryUnsupported" = "This story is not supported in Telegram Web A. Try viewing it in the Telegram app.";
++"StoryUnsupported" = "This story is not supported in Skyline. Try viewing it in the Telegram app.";
+ "StoryRibbonMyStory" = "My Story";
+ "StoryMenuSavedStories" = "Posted Stories";
+ "StoryMenuArchivedStories" = "Archived Stories";
+@@ -4911,8 +4911,8 @@
+ "UsernameCopied" = "Username copied to clipboard.";
+ "VerifyChatInfo" = "This chat is used to receive verification codes from third-party services.";
+ "VerifyCodesNotifications" = "Verification Codes";
+-"VideoUnsupportedDesktop" = "Unfortunately, this video can't be played on Telegram Web. Try opening it with our **desktop app** instead.";
+-"VideoUnsupportedMobile" = "Unfortunately, this video can't be played on Telegram Web. Try opening it with our **mobile app** instead.";
++"VideoUnsupportedDesktop" = "Unfortunately, this video can't be played on Skyline. Try opening it with our **desktop app** instead.";
++"VideoUnsupportedMobile" = "Unfortunately, this video can't be played on Skyline. Try opening it with our **mobile app** instead.";
+ "Views_one" = "{count} view";
+ "Views_other" = "{count} views";
+ "Voice_one" = "{count} voice message";
+diff --git a/src/util/passcode/passkey.ts b/src/util/passcode/passkey.ts
+index dda035a..80e3655 100644
+--- a/src/util/passcode/passkey.ts
++++ b/src/util/passcode/passkey.ts
+@@ -5,7 +5,7 @@ import { getTranslationFn } from '../localization';
+ const PRF_SALT_LENGTH = 32;
+ const CHALLENGE_LENGTH = 32;
+ const HKDF_INFO = 'tt-passcode-unlock';
+-const RP_NAME = 'Telegram Web';
++const RP_NAME = 'Skyline';
+ 
+ let conditionalRequestAbortController: AbortController | undefined;
+ 

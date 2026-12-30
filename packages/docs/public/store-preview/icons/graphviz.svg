@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="porcelain" x1="8" y1="3" x2="35" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffcf0"/>
+      <stop offset="1" stop-color="#d6e6f8"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="8" y1="8" x2="35" y2="37" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#344c9e"/>
+      <stop offset="1" stop-color="#10265f"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#porcelain)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#283c73" stroke-opacity=".24"/>
+  <circle cx="22" cy="22" r="16" fill="none" stroke="#359acd" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="m22 10 12 15-12 8L10 25l12-15Zm0 0v23M10 25h24" fill="none" stroke="url(#ink)" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="m22 19 5 6-5 5-5-5z" fill="#4367b3"/>
+  <g fill="url(#ink)">
+    <circle cx="22" cy="10" r="4"/>
+    <circle cx="10" cy="25" r="4"/>
+    <circle cx="34" cy="25" r="4"/>
+    <circle cx="22" cy="33" r="4"/>
+  </g>
+  <circle cx="22" cy="10" r="1.65" fill="#f48d61"/>
+</svg>

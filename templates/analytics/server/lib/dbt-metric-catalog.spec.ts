@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   resolveWorkspaceConnectionsForApp: vi.fn(),
@@ -53,7 +53,7 @@ function metricPage(
               description: `${name} description`,
               type: "SIMPLE",
               dimensions: [{ name: "metric_time" }, { name: "plan" }],
-              queryableGranularities: ["day", "week"],
+              queryableTimeGranularities: ["day", "fiscal_quarter"],
             })),
             totalItems,
             totalPages,
@@ -116,7 +116,7 @@ describe("loadDbtMetricCatalog", () => {
               description: "revenue description",
               type: "SIMPLE",
               dimensions: ["metric_time", "plan"],
-              granularities: ["DAY", "WEEK"],
+              granularities: ["day", "fiscal_quarter"],
             },
             expect.objectContaining({ name: "weekly_active_users" }),
           ],
@@ -149,6 +149,91 @@ describe("loadDbtMetricCatalog", () => {
     });
 
     expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(1);
+  });
+
+  describe("after the cache expires", () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("answers from the expired catalog while one refresh replaces it", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 11 * 60_000);
+      const refresh = deferred<ReturnType<typeof metricPage>>();
+      mocks.executeProviderApiRequest.mockReturnValueOnce(refresh.promise);
+
+      const [stale, concurrent] = await Promise.all([
+        loadDbtMetricCatalog({ orgId: "org-1", maxWaitMs: 5 }),
+        loadDbtMetricCatalog({ orgId: "org-1", maxWaitMs: 5 }),
+      ]);
+
+      for (const lookup of [stale, concurrent]) {
+        expect(
+          lookup.status === "loaded" &&
+            lookup.catalogs[0]?.status === "ready" &&
+            lookup.catalogs[0].metrics.map((metric) => metric.name),
+        ).toEqual(["revenue"]);
+      }
+      expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
+
+      refresh.resolve(metricPage(1, 1, ["revenue", "churn"]));
+      await vi.waitFor(async () => {
+        const next = await loadDbtMetricCatalog({ orgId: "org-1" });
+        expect(
+          next.status === "loaded" &&
+            next.catalogs[0]?.status === "ready" &&
+            next.catalogs[0].metrics.map((metric) => metric.name),
+        ).toEqual(["revenue", "churn"]);
+      });
+      expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
+    });
+
+    it("stops answering from the expired catalog once its refresh fails", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 11 * 60_000);
+      mocks.executeProviderApiRequest.mockRejectedValue(
+        new Error("dbt Cloud unavailable"),
+      );
+
+      const stale = await loadDbtMetricCatalog({ orgId: "org-1" });
+      expect(stale.status === "loaded" && stale.catalogs[0]?.status).toBe(
+        "ready",
+      );
+
+      await vi.waitFor(async () => {
+        const next = await loadDbtMetricCatalog({ orgId: "org-1" });
+        expect(next.status === "loaded" && next.catalogs[0]?.status).toBe(
+          "failed",
+        );
+      });
+    });
+
+    it("waits for a fresh catalog once the old one is more than an hour past expiry", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 71 * 60_000);
+      mocks.executeProviderApiRequest.mockReturnValueOnce(
+        deferred<ReturnType<typeof metricPage>>().promise,
+      );
+
+      const lookup = await loadDbtMetricCatalog({
+        orgId: "org-1",
+        maxWaitMs: 5,
+      });
+
+      expect(lookup).toEqual({ status: "pending" });
+    });
   });
 
   it("reports a failed catalog read as failed, not as a catalog with no metrics", async () => {

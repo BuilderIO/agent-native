@@ -1,0 +1,171 @@
+diff --git a/crates/engine/src/cmd/midi.rs b/crates/engine/src/cmd/midi.rs
+index b0a2faa..17f6fe8 100644
+--- a/crates/engine/src/cmd/midi.rs
++++ b/crates/engine/src/cmd/midi.rs
+@@ -10,4 +10,5 @@ use soundcraft_time::TICKS_PER_QUARTER;
+ pub fn specs() -> Vec<CommandSpec> {
+     vec![
++        cmd!("midi.selection_velocity", "Change Selected Velocity", [], None, "{clip, indices, add}", always, selection_velocity),
+         cmd!(query "midi.notes", "List MIDI Notes", [], None, "{clip}", always, notes),
+         cmd!(
+@@ -79,4 +80,20 @@ fn note_add(e: &mut Engine, p: &Value) -> Result<Value> {
+ }
+ 
++fn selection_velocity(e: &mut Engine, p: &Value) -> Result<Value> {
++    const CMD: &str = "midi.selection_velocity";
++    let id = clip_id(p, CMD)?;
++    let delta = i64_or(p, "add", 0).clamp(-127, 127);
++    let selected = indices(p).into_iter().collect::<std::collections::BTreeSet<_>>();
++    let seq = seq_mut(e, id, CMD)?;
++    if selected.is_empty() || selected.iter().any(|&i| i >= seq.notes.len()) {
++        return Err(bad(CMD, "Select notes in the current clip"));
++    }
++    for &i in &selected {
++        let note = &mut seq.notes[i];
++        note.velocity = (i64::from(note.velocity) + delta).clamp(1, 127) as u8;
++    }
++    Ok(json!({"changed": selected.len()}))
++}
++
+ fn note_edit(e: &mut Engine, p: &Value) -> Result<Value> {
+     let id = clip_id(p, "midi.note_edit")?;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 7be6eea..9704484 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -305,4 +305,7 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
+                         scrolling(ui, |ui| {
+                             ui.add_enabled_ui(menu_entries_enabled, |ui| {
++                                if root.path == "Event" && app.ui.show_midi_editor {
++                                    crate::midi_editor::alternates::menu(app, ui);
++                                }
+                                 for c in &root.children {
+                                     menu_node(app, ui, c, &extra);
+diff --git a/crates/ui-egui/src/panels/midi_editor.rs b/crates/ui-egui/src/panels/midi_editor.rs
+index 4638367..bc89431 100644
+--- a/crates/ui-egui/src/panels/midi_editor.rs
++++ b/crates/ui-egui/src/panels/midi_editor.rs
+@@ -1,4 +1,6 @@
+ //! The MIDI Editor: a piano roll with a velocity lane, docked under the Edit window.
+ 
++pub(crate) mod alternates;
++
+ use crate::SoundApp;
+ use crate::theme::{Tokens, bold, regular};
+@@ -243,4 +245,8 @@ fn midi_toolbar(app: &mut SoundApp, ui: &mut Ui, header: Rect, cid: ClipId, grid
+     }
+     if let Some((id, mut p)) = op {
++        if id == "event.change_velocity" && app.midi.clip == Some(cid) && !app.midi.selected.is_empty() {
++            let _ = app.run("midi.selection_velocity", json!({"clip": cid.0, "indices": app.midi.selected, "add": p["add"]}));
++            return;
++        }
+         p["clips"] = json!([cid.0]);
+         let _ = app.run(id, p);
+@@ -486,4 +492,6 @@ fn velocity_lane(app: &mut SoundApp, ui: &mut Ui, g: &Roll<'_>, cid: ClipId, bas
+     ui.painter().text(pos2(label_x, vel.center().y), Align2::LEFT_CENTER, crate::localization::text("Velocity"), regular(10.0), t.text_dim);
+     let vresp = ui.interact(vel, ui.scope_id().with(("vel", cid.0)), Sense::click_and_drag());
++    vresp.context_menu(|ui| alternates::menu(app, ui));
++    alternates::restore(app, ui, cid);
+     for (i, n) in sequence.notes.iter().enumerate() {
+         let x = g.x_of(n.start);
+diff --git a/crates/ui-egui/src/panels/midi_editor/alternates.rs b/crates/ui-egui/src/panels/midi_editor/alternates.rs
+new file mode 100644
+index 0000000..c19856a
+--- /dev/null
++++ b/crates/ui-egui/src/panels/midi_editor/alternates.rs
+@@ -0,0 +1,95 @@
++use super::{ClipContent, ClipId, SoundApp, Ui, target_clip};
++use std::collections::BTreeMap;
++
++fn indices(notes: &[soundcraft_midi::Note]) -> Vec<usize> {
++    let mut pitches = BTreeMap::<u8, BTreeMap<i64, Vec<usize>>>::new();
++    for (i, n) in notes.iter().enumerate() {
++        pitches.entry(n.pitch).or_default().entry(n.start).or_default().push(i);
++    }
++    let mut picked: Vec<_> = pitches.into_values().flat_map(|onsets| onsets.into_values().skip(1).step_by(2).flatten()).collect();
++    picked.sort_unstable();
++    picked
++}
++
++#[derive(Clone)]
++struct Previous {
++    clip: ClipId,
++    revision: u64,
++    before: Vec<usize>,
++    status: String,
++    picked: Vec<usize>,
++}
++
++fn key() -> egui::Id {
++    egui::Id::unique("midi.alternates")
++}
++
++pub(crate) fn menu(app: &mut SoundApp, ui: &mut Ui) {
++    let Some(cid) = target_clip(app) else { return };
++    let Some((_, clip)) = app.engine.session().find_clip(cid) else { return };
++    let ClipContent::Midi { sequence } = &clip.content else { return };
++    let picked = indices(&sequence.notes);
++    let r = ui
++        .add_enabled(!picked.is_empty(), egui::Button::new("Select alternates"))
++        .on_hover_text("Select the second, fourth and later even hits of each pitch.")
++        .on_disabled_hover_text("A pitch needs at least two distinct onsets.");
++    if r.clicked() {
++        app.midi.switch_clip(cid);
++        if app.midi.selected != picked {
++            let before = std::mem::replace(&mut app.midi.selected, picked.clone());
++            ui.ctx().data_mut(|d| {
++                d.insert_temp(key(), Previous { clip: cid, revision: app.engine.revision, before, picked, status: app.ui.status.clone() })
++            });
++        }
++        app.ui.status = format!("{} notes selected · Use Vel +10 or Vel −10 to change accents", app.midi.selected.len());
++        ui.close();
++    }
++}
++
++pub(super) fn restore(app: &mut SoundApp, ui: &Ui, cid: ClipId) {
++    if crate::framework::escape_pressed(ui.ctx())
++        && ui.ctx().memory(|m| m.top_modal_layer().is_none())
++        && !egui::Popup::is_any_open(ui.ctx())
++        && let Some(prev) = ui.ctx().data_mut(|d| {
++            let prev = d.get_temp::<Previous>(key());
++            d.remove::<Previous>(key());
++            prev
++        })
++        && prev.clip == cid
++        && prev.revision == app.engine.revision
++        && prev.picked == app.midi.selected
++    {
++        app.midi.selected = prev.before;
++        app.ui.status = prev.status;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use serde_json::json;
++    use soundcraft_model::{ChannelFormat, TrackKind};
++
++    #[test]
++    fn alternates_group_unisons_and_change_only_the_selected_velocities() {
++        let mut e = soundcraft_engine::Engine::default();
++        let track = e.session_mut().add_track(TrackKind::Instrument, ChannelFormat::Stereo, Some("Rhodes"));
++        let id = e.execute("midi.new_clip", &json!({"track":track.0})).unwrap()["clip"].as_u64().unwrap();
++        for (t, p) in [(480, 60), (0, 60), (480, 60), (480, 64), (960, 60), (1440, 60), (1440, 64)] {
++            e.execute("midi.note_add", &json!({"clip":id,"pitch":p,"start_ticks":t})).unwrap();
++        }
++        let notes = |e: &soundcraft_engine::Engine| {
++            let (_, c) = e.session().find_clip(ClipId(id)).unwrap();
++            if let ClipContent::Midi { sequence } = &c.content { sequence.notes.clone() } else { Vec::new() }
++        };
++        let original = notes(&e);
++        let picked = indices(&original);
++        assert_eq!(picked.len(), 4);
++        e.execute("midi.selection_velocity", &json!({"clip":id,"indices":picked,"add":-10})).unwrap();
++        for n in notes(&e) {
++            assert_eq!(n.velocity, if (n.pitch == 60 && n.start == 480) || n.start == 1440 { 90 } else { 100 });
++        }
++        assert!(e.undo());
++        assert_eq!(notes(&e), original);
++    }
++}

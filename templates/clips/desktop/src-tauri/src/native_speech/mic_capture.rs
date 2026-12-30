@@ -8,7 +8,7 @@
 use std::ffi::c_void;
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
 use core_foundation::base::CFRelease;
@@ -18,7 +18,7 @@ use objc2::runtime::{AnyObject, NSObject, NSObjectProtocol, ProtocolObject};
 use objc2::{define_class, msg_send, AllocAnyThread, DefinedClass};
 use objc2_av_foundation::{
     AVCaptureAudioDataOutput, AVCaptureAudioDataOutputSampleBufferDelegate, AVCaptureConnection,
-    AVCaptureOutput, AVCaptureSession,
+    AVCaptureDevice, AVCaptureDeviceInput, AVCaptureOutput, AVCaptureSession,
 };
 use objc2_avf_audio::{
     AVFormatIDKey, AVLinearPCMBitDepthKey, AVLinearPCMIsFloatKey, AVLinearPCMIsNonInterleaved,
@@ -35,8 +35,12 @@ use objc2_core_media::{
 use objc2_foundation::{NSDictionary, NSNumber, NSString};
 use tauri::{AppHandle, Emitter};
 
-use super::macos::{start_capture_session, AudioLevelPayload, CaptureSession};
+use super::macos::{
+    current_capture_target, ns_error_message, start_capture_session, AudioLevelPayload,
+    CaptureSession,
+};
 use crate::capture_audio_bus::AudioCallback;
+use crate::mic_follow::{FollowedCapture, MicFollower, Target};
 
 /// The worker's RNNoise speech gate only runs on 48 kHz input, so the capture
 /// asks AVFoundation to convert to that rate instead of the device's own.
@@ -139,14 +143,73 @@ pub(crate) struct MicCapture {
     delegate: Retained<MicSampleDelegate>,
     queue: DispatchRetained<DispatchQueue>,
     device_name: String,
+    /// The unique ID of the microphone the session opened.
+    device_uid: String,
     started: Instant,
     stopped: AtomicBool,
+    /// Set once the capture stops. A microphone move holds this lock for its
+    /// whole reconfiguration, so stopping waits for one under way and no
+    /// move starts after it.
+    stopping: Arc<Mutex<bool>>,
+    /// Moves the session to another microphone when the inputs change. Only
+    /// meeting captures follow.
+    follower: Mutex<Option<MicFollower>>,
 }
 
 // SAFETY: AVCaptureSession, its output and the delegate are refcounted ObjC
 // objects that are only moved through ownership, never aliased across
 // threads; the delegate's own state is atomics and `Send + Sync` handles.
+// The microphone follower is the one exception: it reconfigures the session
+// from its own thread (see `FollowedSession`).
 unsafe impl Send for MicCapture {}
+
+/// A meeting's capture session as the microphone follower sees it.
+struct FollowedSession {
+    session: Retained<AVCaptureSession>,
+    delegate: Retained<MicSampleDelegate>,
+    stopping: Arc<Mutex<bool>>,
+    mic_device_id: Option<String>,
+    mic_device_label: Option<String>,
+    /// The delegate's buffer count at the last poll.
+    buffers: u64,
+}
+
+// SAFETY: AVFoundation lets a capture session be configured from any thread;
+// Apple's own samples do it on a background queue. The follower is the only
+// code that changes the session's inputs, it does so holding `stopping`, and
+// `MicCapture::halt` takes that lock before it stops the session. From the
+// delegate the follower only reads an atomic counter.
+unsafe impl Send for FollowedSession {}
+
+impl FollowedCapture for FollowedSession {
+    fn choose(&mut self) -> Option<Target> {
+        current_capture_target(
+            self.mic_device_id.as_deref(),
+            self.mic_device_label.as_deref(),
+        )
+        .map(|device| Target {
+            id: device.id,
+            name: device.name,
+        })
+    }
+
+    fn move_to(&mut self, target: &Target) -> Result<(), String> {
+        let stopping = self.stopping.lock().unwrap_or_else(PoisonError::into_inner);
+        if *stopping {
+            return Err("the capture is stopping".into());
+        }
+        switch_input(&self.session, target)
+    }
+
+    /// A running session hands the delegate a buffer every few milliseconds,
+    /// silence included, so a poll with none means the microphone went away.
+    fn stalled(&mut self) -> bool {
+        let buffers = self.delegate.ivars().tally.buffers.load(Ordering::Relaxed);
+        let stalled = buffers == self.buffers;
+        self.buffers = buffers;
+        stalled
+    }
+}
 
 impl MicCapture {
     pub(crate) fn start(
@@ -180,9 +243,38 @@ impl MicCapture {
             delegate,
             queue,
             device_name,
+            device_uid,
             started: Instant::now(),
             stopped: AtomicBool::new(false),
+            stopping: Arc::new(Mutex::new(false)),
+            follower: Mutex::new(None),
         })
+    }
+
+    /// Moves the session to the microphone Clips would choose for this
+    /// capture whenever that choice changes, until the capture stops. For
+    /// meetings, which run long enough for the inputs to change mid-call.
+    pub(crate) fn follow_microphone(
+        &self,
+        mic_device_id: Option<String>,
+        mic_device_label: Option<String>,
+    ) {
+        if self.stopped.load(Ordering::SeqCst) {
+            return;
+        }
+        let follower = MicFollower::start(
+            "AVCaptureSession meeting capture",
+            Some(self.device_uid.clone()),
+            FollowedSession {
+                session: self.session.clone(),
+                delegate: self.delegate.clone(),
+                stopping: self.stopping.clone(),
+                mic_device_id,
+                mic_device_label,
+                buffers: self.delegate.ivars().tally.buffers.load(Ordering::Relaxed),
+            },
+        );
+        *self.follower.lock().unwrap_or_else(PoisonError::into_inner) = follower;
     }
 
     /// Stops the session and says whether it delivered usable audio. A
@@ -199,6 +291,15 @@ impl MicCapture {
         if self.stopped.swap(true, Ordering::SeqCst) {
             return None;
         }
+        // Wait for a microphone move under way and refuse new ones, so the
+        // session never stops mid-reconfiguration.
+        *self.stopping.lock().unwrap_or_else(PoisonError::into_inner) = true;
+        let follower = self
+            .follower
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take();
+        drop(follower);
         unsafe {
             self.session.stopRunning();
             self.output.setSampleBufferDelegate_queue(None, None);
@@ -236,6 +337,68 @@ impl Drop for MicCapture {
     fn drop(&mut self) {
         self.halt();
     }
+}
+
+/// Replaces the session's microphone input with `target`'s, and restarts the
+/// session if losing its old microphone stopped it. The output, its audio
+/// settings and the delegate stay as they are, so the samples keep their
+/// format. When the new input can't be added, the old one goes back.
+fn switch_input(session: &AVCaptureSession, target: &Target) -> Result<(), String> {
+    let uid = NSString::from_str(&target.id);
+    let device = unsafe { AVCaptureDevice::deviceWithUniqueID(&uid) }
+        .ok_or_else(|| "it is not available for capture".to_string())?;
+    let input = unsafe { AVCaptureDeviceInput::deviceInputWithDevice_error(&device) }
+        .map_err(|err| format!("could not open it: {}", ns_error_message(&err)))?;
+    let old_inputs = unsafe { session.inputs() }.to_vec();
+    objc_try("beginConfiguration", || unsafe {
+        session.beginConfiguration()
+    })?;
+    let swapped = (|| -> Result<(), String> {
+        objc_try("removeInput", || unsafe {
+            for old in &old_inputs {
+                session.removeInput(old);
+            }
+        })?;
+        if !objc_try("canAddInput", || unsafe { session.canAddInput(&input) })? {
+            return Err("the capture session cannot take it".to_string());
+        }
+        objc_try("addInput", || unsafe { session.addInput(&input) })
+    })();
+    if swapped.is_err() {
+        for old in &old_inputs {
+            let restored = objc_try("restoring the old input", || unsafe {
+                if session.canAddInput(old) {
+                    session.addInput(old);
+                }
+            });
+            if let Err(error) = restored {
+                eprintln!("[mic-capture] {error}");
+            }
+        }
+    }
+    let committed = objc_try("commitConfiguration", || unsafe {
+        session.commitConfiguration()
+    });
+    let running = objc_try("startRunning", || unsafe {
+        if !session.isRunning() {
+            session.startRunning();
+        }
+        session.isRunning()
+    });
+    swapped?;
+    committed?;
+    if running? {
+        Ok(())
+    } else {
+        Err("the capture session did not restart".into())
+    }
+}
+
+/// Runs an AVFoundation call that can raise an Objective-C exception, and
+/// turns the exception into an error naming the call.
+fn objc_try<R>(call: &str, f: impl FnOnce() -> R) -> Result<R, String> {
+    objc2::exception::catch(std::panic::AssertUnwindSafe(f))
+        .map_err(|e| format!("{call} threw: {e:?}"))
 }
 
 fn capture_settings() -> Option<Retained<NSDictionary<NSString, AnyObject>>> {

@@ -1,0 +1,412 @@
+{
+  "units": {
+    "rev:hyperframes:title": {
+      "h": "01174ae71f25",
+      "t": "HyperFrames 리뷰: 2027년에 After Effects를 대체할 수 있을까요?"
+    },
+    "rev:hyperframes:edition": {
+      "h": "f26c72b56df8",
+      "t": "2026년 12월 · HyperFrames 문서와 소스 코드, 짧은 MP4 내보내기를 바탕으로 작성"
+    },
+    "rev:hyperframes:choice": {
+      "h": "4cf73fc2c29a",
+      "t": "템플릿 기반 영상을 위한 무료 Adobe After Effects 대안"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "HyperFrames는 반복해서 만들 동영상에 적합합니다. 문구나 숫자가 바뀔 때마다 템플릿 하나로 새 버전을 만들 수 있습니다."
+    },
+    "rev:hyperframes:headline": {
+      "h": "f4e7ba4dc6d0",
+      "t": "HyperFrames와 After Effects는 얼마나 다른가요?"
+    },
+    "rev:hyperframes:body": {
+      "h": "5bc8c556da50",
+      "t": "**웹 페이지를 이미 만들고 있지 않다면 새로운 작업 방식을 배워야 합니다.** 미리 보기와 타임라인이 있지만, 그 뒤에 있는 웹 페이지가 실제 프로젝트입니다.\n\nHTML을 모른다면 AI 에이전트에게 변경을 맡길 수 있습니다.\n\n**HyperFrames는 같은 영상을 반복해서 만들 때 잘 맞습니다.** 합성 작업은 After Effects에서 계속하세요."
+    },
+    "rev:hyperframes:result": {
+      "h": "bcd95346ace9",
+      "t": "**명령줄에서 내보낼 계획을 세우세요.** 이렇게 해서 정상적으로 작동하는 MP4 파일을 만들 수 있었습니다.\n\n여기서 설치하는 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다."
+    },
+    "rev:hyperframes:snag": {
+      "h": "aa9849435053",
+      "t": "**명령줄에서 내보내려면 FFmpeg와 브라우저도 필요합니다.** 터미널을 사용해 본 적이 없다면 AI 에이전트에게 설치를 부탁하세요."
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "d77eb897d4be",
+      "t": "HyperFrames는 3D 장면을 포함한 웹 그래픽에 애니메이션을 적용합니다.\n\n**그린 스크린 키어, After Effects 표현식, .aep 파일을 여는 기능은 없습니다.** 손을 따라가거나 얼굴을 찾을 수는 있지만, 원하는 대상을 추적할 수는 없으므로 합성 작업은 다른 곳에서 하세요."
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "d5050dfadb4d",
+      "t": "**같은 영상을 새 문구나 숫자로 반복해서 만들거나, 이미 코딩 에이전트와 함께 작업한다면 HyperFrames를 선택하세요.** 주간 차트, 제품 업데이트, 개인 맞춤형 인트로에 잘 맞습니다.\n\n한 번만 만들 영상을 손과 눈으로 다듬거나 그린 스크린 또는 실제 합성 작업을 해야 한다면 After Effects를 계속 사용하세요."
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "한 개발자는 AI 에이전트로 데모 영상 초안을 만들었습니다. 다른 사용자는 Linux에서 영상을 편집하는 속도가 몹시 느렸다고 했습니다."
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
+    },
+    "rev:hyperframes:v.intro": {
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames**는 주간 차트처럼 반복 제작하는 영상에 잘 맞습니다. 명령줄에서는 MP4를 생성했지만, 설치된 Mac용 에디터에서는 내보내기에 실패했습니다."
+    },
+    "rev:hyperframes:v.good[0]": {
+      "h": "feac5e2f1229",
+      "t": "**매주 차트를 재사용할 수 있습니다.** 새 값을 템플릿에 입력하면 수치만 바뀌고 애니메이션은 그대로 유지됩니다."
+    },
+    "rev:hyperframes:v.good[1]": {
+      "h": "009e3c4b2cfa",
+      "t": "**에이전트가 한 번에 많은 작업을 해낼 수 있습니다.** 한 사용자는 에이전트가 자신의 앱을 살펴보게 한 뒤 데모 영상을 만들어 달라고 요청했습니다. 다듬을 부분은 많이 남았지만, 첫 시도만으로도 영상을 만들 수 있겠다는 감을 얻었습니다."
+    },
+    "rev:hyperframes:v.good[2]": {
+      "h": "8c2e1c21829d",
+      "t": "**내 컴퓨터에서 계속 작업할 수 있습니다.** 오픈 소스 명령줄 도구와 도구가 여는 브라우저 편집기는 로그인 없이 무료로 사용할 수 있습니다. HeyGen 웹사이트나 앱에서 HyperFrames Studio를 사용하려면 계정이 필요하며, HeyGen의 음성과 아바타를 사용할 때도 계정이 필요합니다."
+    },
+    "rev:hyperframes:v.bad[0]": {
+      "h": "4eb10cb7c946",
+      "t": "**전체 기능을 갖춘 편집기가 필요할 수도 있습니다.** 합성 작업에 쓸 그린 스크린 도구가 없습니다."
+    },
+    "rev:hyperframes:v.bad[1]": {
+      "h": "4030c70ccc52",
+      "t": "**일부 편집에는 코드가 필요합니다.** wiggle 같은 After Effects 표현식을 가져오려면 JavaScript로 다시 작성해야 합니다."
+    },
+    "rev:hyperframes:v.bad[2]": {
+      "h": "d57ea1a4f4ae",
+      "t": "**직접 트리밍하는 작업은 번거로울 수 있습니다.** 동영상 전체를 편집한 한 사용자는 성능이 좋은 Linux 컴퓨터에서도 타임라인이 몹시 느렸다고 했습니다."
+    },
+    "rev:hyperframes:method[0][0]": {
+      "h": "9312a55f2b27",
+      "t": "After Effects은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
+    },
+    "rev:hyperframes:method[1][0]": {
+      "h": "df290162a8d0",
+      "t": "HyperFrames 기능을 문서와 소스 코드에 대조해 확인했습니다. 명령줄 도구로 짧은 MP4 파일을 렌더링했고, Mac에서 여기서 설치하는 버전 0.10.42로 MP4 내보내기를 두 번 시도했습니다. Chrome을 찾지 못하거나 자체 사본을 다운로드하지 못해 두 번 모두 실패했습니다."
+    },
+    "rev:hyperframes:method[2][0]": {
+      "h": "445d9fc880a4",
+      "t": "After Effects 프로젝트는 Ubuntu 24.04.5 (x86_64)에 설치된 버전 0.10.42 파일 762개를 살펴 .aep 가져오기 기능이 없음을 확인했습니다. FFmpeg에 .aep 리더가 없는 것도 확인했고, Studio 편집기를 열어 Assets 가져오기가 비디오, 이미지, 오디오, 글꼴만 지원하는 것을 확인했습니다. 이는 명령줄 버전과 그 버전이 여는 Studio 편집기에 해당하며, 별도의 데스크톱 앱에는 해당하지 않습니다."
+    },
+    "rev:hyperframes:method[3][0]": {
+      "h": "a7d7c483bca5",
+      "t": "HyperFrames는 After Effects에서 내보낸 Lottie 애니메이션을 재생할 수 있습니다. Lottie는 별도의 파일입니다."
+    },
+    "rev:hyperframes:compat.heading": {
+      "h": "7fb692c301b4",
+      "t": "HyperFrames에서 After Effects 프로젝트를 열 수 있나요?"
+    },
+    "rev:hyperframes:compat.body": {
+      "h": "cbc424515d70",
+      "t": "**클라이언트가 애니메이션을 바꿀 수 있도록 하려면 동영상과 함께 웹 프로젝트도 보내세요.**"
+    },
+    "rev:hyperframes:compat.evidence": {
+      "h": "311465a43222",
+      "t": "HyperFrames 프로젝트 구성 살펴보기"
+    },
+    "rev:hyperframes:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비할 항목"
+    },
+    "rev:hyperframes:compat.table.takeaway": {
+      "h": "4c9050bdb76a",
+      "t": "유지해야 할 장면을 렌더링한 다음, 긴 프로젝트를 시작하기 전에 짧은 MP4로 시험해 보세요."
+    },
+    "rev:hyperframes:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:hyperframes:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상 결과"
+    },
+    "rev:hyperframes:compat.table.row[0].c[0]": {
+      "h": "a022ebaf779e",
+      "t": "열 수 없음"
+    },
+    "rev:hyperframes:compat.table.row[0].c[1]": {
+      "h": "548fa44c489e",
+      "t": "HyperFrames는 비디오, 이미지, 오디오, 글꼴을 가져옵니다. After Effects에서 사용할 장면을 렌더링해 HyperFrames에 영상으로 넣거나, 애니메이션을 페이지로 다시 만드세요."
+    },
+    "rev:hyperframes:compat.table.row[1].c[0]": {
+      "h": "1ad5a99adb92",
+      "t": "HeyGen 설명상 Lottie 지원"
+    },
+    "rev:hyperframes:compat.table.row[1].c[1]": {
+      "h": "a790dcdc51c6",
+      "t": "Bodymovin 내보내기는 별도의 파일입니다. 이 방법은 테스트하지 않았습니다."
+    },
+    "rev:hyperframes:compat.table.row[2].c[0]": {
+      "h": "93cae3201cfe",
+      "t": "작동함, 편집기 내보내기는 실패"
+    },
+    "rev:hyperframes:compat.table.row[2].c[1]": {
+      "h": "f8c9e50dfe22",
+      "t": "FFmpeg와 브라우저가 필요합니다. 여기서 설치하는 버전에서 **Mac에서 내보내기에 실패했습니다**."
+    },
+    "rev:hyperframes:story:your-footage.heading": {
+      "h": "0eda39791898",
+      "t": "그래픽뿐 아니라 직접 촬영한 영상도 사용할 수 있나요?"
+    },
+    "rev:hyperframes:story:your-footage.b[0].t[0]": {
+      "h": "bac3204551d6",
+      "t": "**네. 클립은 제목 아래 타임라인에 놓입니다.** 이 단편 영화에는 클립 7개가 있고, 첫 번째 클립 위에 제목이 표시됩니다."
+    },
+    "rev:hyperframes:story:your-footage.b[1].t[0]": {
+      "h": "621855bb965b",
+      "t": "프로젝트는 여전히 웹 페이지이므로, 일부 변경에는 코드나 AI 에이전트가 필요할 수 있습니다."
+    },
+    "rev:hyperframes:story:your-footage.b[2].img[0].alt": {
+      "h": "d26fa6a457f7",
+      "t": "HyperFrames로 만든 단편 영화. 눈 덮인 강 계곡 위에 Arctic Norway라는 제목이 표시되고 타임라인에 클립 7개가 있습니다"
+    },
+    "rev:hyperframes:story:your-footage.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:hyperframes:story:your-footage.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:hyperframes:story:your-footage.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:hyperframes:story:new-numbers.heading": {
+      "h": "ecf3c2eeda58",
+      "t": "애니메이션 차트를 다시 만들지 않고 업데이트할 수 있나요?"
+    },
+    "rev:hyperframes:story:new-numbers.b[0].t[0]": {
+      "h": "4578848745b7",
+      "t": "**차트 템플릿은 새 데이터로 막대를 다시 그릴 수 있습니다.** 페리 보고서에서 2025년 수치를 2026년 수치로 교체하면 연도와 레이블, 막대 높이가 바뀝니다."
+    },
+    "rev:hyperframes:story:new-numbers.b[1].t[0]": {
+      "h": "1d02d342477d",
+      "t": "레이아웃은 그대로 유지됩니다. 이렇게 하려면 원본 템플릿이 필요한데, 내보낸 영상은 새 수치를 읽을 수 없기 때문입니다."
+    },
+    "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
+      "h": "d2245d07ee33",
+      "t": "HyperFrames에서 Harbor ferry riders라는 제목으로 표시된 막대 차트. 2025년 1월 310명에서 6월 780명으로 증가합니다"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].img[1].alt": {
+      "h": "38d07b539b6f",
+      "t": "2026년 수치를 적용한 같은 막대 차트. 1월 520명에서 6월 870명으로 증가합니다"
+    },
+    "rev:hyperframes:story:new-numbers.b[3].t[0]": {
+      "h": "f6ea2615aaa2",
+      "t": "템플릿은 주간 매출 보고서나 목록에 있는 각 사람을 위한 맞춤 인트로에서 시간을 절약해 줍니다. 영상이 한 번만 필요하다면 템플릿을 만드는 일이 오히려 추가 작업이 됩니다."
+    },
+    "rev:hyperframes:story:new-numbers.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:hyperframes:story:new-numbers.credit[1]": {
+      "h": "33835d31b546",
+      "t": "HyperFrames 프로젝트 구성 방법"
+    },
+    "rev:hyperframes:story:new-numbers.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:story:without-code.heading": {
+      "h": "4850acdd2127",
+      "t": "코드를 건드리지 않고 제목을 바꿀 수 있나요?"
+    },
+    "rev:hyperframes:story:without-code.b[0].t[0]": {
+      "h": "9775d66d2c76",
+      "t": "**문구와 글꼴을 간단히 바꾸는 데 적합합니다.** 미리보기에서 제목을 클릭하면 오른쪽에 설정이 열립니다."
+    },
+    "rev:hyperframes:story:without-code.b[1].t[0]": {
+      "h": "2d0c1805ecfa",
+      "t": "여기서 문구와 글꼴, 크기, 굵기, 간격을 조정할 수 있습니다."
+    },
+    "rev:hyperframes:story:without-code.b[2].img[0].alt": {
+      "h": "303164d7c7c8",
+      "t": "HyperFrames 미리 보기에서 Harbor ferry riders 제목을 선택한 모습. 오른쪽 패널에 문구, 글꼴, 크기, 굵기가 표시됩니다"
+    },
+    "rev:hyperframes:story:without-code.b[3].t[0]": {
+      "h": "27635213470d",
+      "t": "움직임을 바꾸려면 코드를 열어야 할 수도 있습니다."
+    },
+    "rev:hyperframes:story:without-code.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:hyperframes:story:without-code.credit[1]": {
+      "h": "ceccb346cad0",
+      "t": "HyperFrames 캔버스에서 편집하기"
+    },
+    "rev:hyperframes:story:without-code.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:qa[0][0]": {
+      "h": "f18a2193b73a",
+      "t": "HyperFrames는 무료인가요?"
+    },
+    "rev:hyperframes:qa[0][1]": {
+      "h": "649723b6e1c4",
+      "t": "**내 컴퓨터에서 동영상을 만드는 기능은 무료입니다.** Apache 라이선스를 따르는 오픈 소스입니다."
+    },
+    "rev:hyperframes:qa[0][2]": {
+      "h": "ddf36ab40d73",
+      "t": "HyperFrames 요금제"
+    },
+    "rev:hyperframes:qa[1][0]": {
+      "h": "748a297e5b04",
+      "t": "HyperFrames를 사용하려면 코딩을 알아야 하나요?"
+    },
+    "rev:hyperframes:qa[1][1]": {
+      "h": "b5d85c1200ac",
+      "t": "**필수는 아니지만 도움이 됩니다.** AI 에이전트에게 영상을 설명하면 작동하는 프로젝트를 만들 수 있습니다.\n\n페이지를 읽고 직접 문구를 바꿀 수 있다면 여러 번 주고받는 수고를 크게 줄일 수 있습니다."
+    },
+    "rev:hyperframes:qa[1][2]": {
+      "h": "f9b90d6c8ff2",
+      "t": "HyperFrames 시작하기"
+    },
+    "rev:hyperframes:qa[2][0]": {
+      "h": "a24e752808b5",
+      "t": "로그인하지 않고 HyperFrames를 사용할 수 있나요?"
+    },
+    "rev:hyperframes:qa[2][1]": {
+      "h": "4f453d4f27da",
+      "t": "**네, 명령줄 도구를 사용하면 가능합니다.** 계정 없이 내 컴퓨터에서 영상을 만들고 로컬 편집기를 엽니다.\n\nStudio 앱을 사용하려면 무료 HeyGen 계정이 필요합니다."
+    },
+    "rev:hyperframes:qa[2][2]": {
+      "h": "61bd0f0c2372",
+      "t": "HyperFrames 사용 방법"
+    },
+    "rev:hyperframes:qa[3][0]": {
+      "h": "532bef66d62b",
+      "t": "HyperFrames에서 투명한 제목을 내보낼 수 있나요?"
+    },
+    "rev:hyperframes:qa[3][1]": {
+      "h": "14b46dc1eacd",
+      "t": "**네, MOV 또는 WebM으로 내보낼 수 있습니다.** 배경을 비워 두고 Premiere Pro, Final Cut Pro 또는 DaVinci Resolve에서 사용할 경우 MOV를 선택하세요.\n\nMP4는 배경이 채워집니다."
+    },
+    "rev:hyperframes:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "HyperFrames 내보내기 형식"
+    },
+    "rev:hyperframes:qa[4][0]": {
+      "h": "6ab12536bfbf",
+      "t": "첫 번째로 내보내기 전에 무엇이 필요한가요?"
+    },
+    "rev:hyperframes:qa[4][1]": {
+      "h": "4f60c7e4a9f9",
+      "t": "**FFmpeg와 브라우저가 필요합니다.** 긴 프로젝트를 시작하기 전에 짧은 클립으로 시험해 보세요."
+    },
+    "rev:hyperframes:qa[4][2]": {
+      "h": "1424141e62d1",
+      "t": "HyperFrames 요구 사항"
+    },
+    "rev:hyperframes:qa[5][0]": {
+      "h": "237eb3694cac",
+      "t": "동영상 설명에 넣을 챕터 시간을 가져올 수 있나요?"
+    },
+    "rev:hyperframes:qa[5][1]": {
+      "h": "1cbd9974644a",
+      "t": "**네, HyperFrames용 Copy chapters 모드를 사용하면 됩니다.** 동영상 아래에 붙여 넣을 수 있는 제목과 시간 목록을 만들어 줍니다."
+    },
+    "rev:hyperframes:qa[5][2]": {
+      "h": "1eda23bbf34b",
+      "t": "HyperFrames 모드"
+    },
+    "rev:hyperframes:note:open-aep": {
+      "h": "75cdd775f811",
+      "t": "HyperFrames에서는 .aep 파일을 열 수 없습니다. 먼저 After Effects에서 필요한 장면을 렌더링하거나 애니메이션을 웹 페이지로 다시 만드세요."
+    },
+    "rev:hyperframes:note:tracking": {
+      "h": "18298470822b",
+      "t": "HyperFrames는 손을 따라가고 얼굴을 찾을 수 있습니다. 일반적인 모션 추적 기능은 찾지 못했습니다."
+    },
+    "rev:hyperframes:note:titles": {
+      "h": "68e6ad48137b",
+      "t": "HyperFrames는 코드를 사용해 웹 페이지의 텍스트를 애니메이션으로 만듭니다."
+    },
+    "rev:hyperframes:note:easing": {
+      "h": "4679335249ef",
+      "t": "이지 프리셋이나 편집기의 속도 곡선을 사용하거나 코드에서 타이밍을 설정하세요."
+    },
+    "rev:hyperframes:note:cameras": {
+      "h": "23bf6fd713bc",
+      "t": "HyperFrames는 카메라 이동에 Three.js를 사용합니다."
+    },
+    "rev:hyperframes:note:mp4": {
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames는 명령줄에서 MP4 파일을 만들었습니다. 여기서 설치하는 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기에 실패했습니다."
+    },
+    "rev:hyperframes:note:presets": {
+      "h": "213417d0e1a0",
+      "t": "HyperFrames에는 바로 사용할 수 있는 타이틀, 전환 효과, 효과가 있습니다. After Effects .ffx 프리셋은 불러올 수 없습니다."
+    },
+    "rev:hyperframes:note:plug-ins": {
+      "h": "c719a9b63eed",
+      "t": "HyperFrames에서는 After Effects 플러그인을 실행할 수 없습니다. After Effects에서 장면을 렌더링한 다음 영상으로 가져오세요."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects는 Adobe 구독에 포함되어 제공되며, 단독으로 구독하거나 Adobe 앱 전체 구독에 포함할 수 있습니다. 영구 라이선스로 구매할 수는 없습니다. 최신 가격은 Adobe의 요금제 페이지에서 확인하세요."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects 대안 모두 보기"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects에서 열어 둔 북극 노르웨이 영화. 왼쪽에는 효과 컨트롤, 눈 덮인 강 위에는 제목, 아래쪽에는 레이어가 표시되어 있습니다"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "아래에 그래프 편집기를 열어 둔 After Effects의 일조 시간 차트"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "After Effects에서 애니메이션을 내보내 HyperFrames에서 테스트하는 데 필요한 유료 Bodymovin 추가 기능이 없었습니다."
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "두 앱 모두 위치, 크기, 회전, 불투명도를 키프레임으로 설정할 수 있습니다."
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "그 뒤에 많이 다듬어야 했지만, 시작점은 이 일을 가능하게 만드는 데 필요한 80%였습니다."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, 자체 앱용 비디오에 대해"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…타임라인 편집은 고통스레 느립니다 - 아시다시피 작은 편집에는 여전히 유용합니다."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, Linux에서"
+    },
+    "rev:hyperframes:perf": {
+      "h": "8d60d9824d63",
+      "t": "**After Effects와 HyperFrames의 렌더링 속도는 거의 같았습니다.** EffectCraft 웹 버전은 같은 영상을 렌더링하는 데 약 11배의 시간이 걸렸지만 프로젝트는 가장 빨리 열었습니다. 정지 화면 저장은 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames는 웹 페이지를 문구나 숫자만 바꿔 다시 만들 수 있는 동영상으로 변환합니다. **내보내기에는 명령줄이 필요할 수 있습니다.**"
+    }
+  }
+}

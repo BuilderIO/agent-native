@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` blockiert private/interne Ziele, überprüft die aufgelöste IP zum Zeitpunkt der Verbindung erneut (DNS-Neubindung) und validiert jeden Umleitungs-Hop erneut, sodass ein öffentliches URL nicht in das private Netzwerk umleiten kann. Der Erweiterungs-Iframe-Proxy `upload-image` und der Design-Token-Importer leiten alle darüber weiter. Für eine Prüfung nur vor dem Flug verwenden Sie `isBlockedExtensionUrlWithDns(url)` mit `redirect: "manual"`.
+`ssrfSafeFetch` blockiert private/interne Ziele, überprüft die aufgelöste IP zum Zeitpunkt der Verbindung erneut (DNS-Neubindung) und validiert jeden Umleitungs-Hop erneut, sodass eine öffentliche URL nicht in das private Netzwerk umleiten kann. Sowohl `upload-image` als auch der Importer für Design-Tokens verwenden diese Funktion. Für eine reine Vorabprüfung verwenden Sie `isBlockedExtensionUrlWithDns(url)` mit `redirect: "manual"`.
 
 ## Datenumfang {#data-scoping}
 

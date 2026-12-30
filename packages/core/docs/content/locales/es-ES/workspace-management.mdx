@@ -7,7 +7,7 @@ description: "Bifurcación, CODEOWNERS, revisión de relaciones públicas y cóm
 
 > **¿Qué documento de espacio de trabajo?** Esta página cubre **gobernanza**: quién revisa, aprueba y es propietario de qué en muchas aplicaciones en un repositorio. Para conocer la capa de personalización del agente (Recursos del Agente: `AGENTS.md`, memoria, skills, agentes personalizados), consulte [Recursos del Agente](/docs/agent-resources); para conocer la forma de implementación (un monorepo, muchas aplicaciones), consulte [Multi-App Workspaces](/docs/multi-app-workspace).
 
-Esta guía cubre el aspecto operativo de la ejecución de un espacio de trabajo nativo del agente: cómo bifurcar, quién revisa qué, cómo configurar la propiedad del código y cómo el plano de control de envío encaja en su modelo de gobierno.
+Esta guía cubre el aspecto operativo de la ejecución de un espacio de trabajo Agent-Native: cómo bifurcar, quién revisa qué, cómo configurar la propiedad del código y cómo el plano de control de envío encaja en su modelo de gobierno.
 
 <Diagram id="doc-block-xxqyqo" title="Dos planos de gobernanza" summary={"Git gobierna el código; Dispatch gobierna el tiempo de ejecución. Son complementarios: no replique uno dentro del otro."}>
 
@@ -172,7 +172,7 @@ Luego agregue la acción [actions/labeler](https://github.com/actions/labeler); 
 
 ### Trabajo de agente simultáneo
 
-Los espacios de trabajo nativos del agente a menudo tienen varios agentes de IA trabajando en la misma rama simultáneamente. Esto es así por diseño: los agentes comparten una sucursal y trabajan de forma independiente.
+Los espacios de trabajo Agent-Native a menudo tienen varios agentes de IA trabajando en la misma rama simultáneamente. Esto es así por diseño: los agentes comparten una sucursal y trabajan de forma independiente.
 
 <Callout id="doc-block-smcj91" tone="warning">
 

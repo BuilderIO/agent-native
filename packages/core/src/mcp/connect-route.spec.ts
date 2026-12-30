@@ -45,9 +45,14 @@ vi.mock("../server/auth.js", () => ({
   getConfiguredLoginHtml: (...a: any[]) => getConfiguredLoginHtmlMock(...a),
   isLoopbackRequest: (...a: any[]) => isLoopbackRequestMock(...a),
 }));
+vi.mock("../server/request-origin.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/request-origin.js")>()),
+  isSameOriginRequest: () => true,
+}));
 vi.mock("../server/loopback.js", () => ({
   isLoopbackRequest: (event: { headers?: Record<string, string> }) =>
     isLoopbackRequestMock(event),
+  isPublicDevContainer: () => false,
 }));
 
 const listOrgMembershipsForEventMock = vi.fn(
@@ -778,6 +783,16 @@ describe("handleMcpConnect", () => {
       getSessionMock.mockResolvedValue(null);
       const res = await handleMcpConnect(ev({ method: "POST" }), "/token");
       expect(res.status).toBe(401);
+    });
+
+    it.each([
+      "anon-1234@agent-native.com",
+      "public-0f8fad5b-d9cb-469f-a165-70867728950e@agent-native.local",
+    ])("refuses to mint for the anonymous identity %s", async (email) => {
+      getSessionMock.mockResolvedValue({ email });
+      const res = await handleMcpConnect(ev({ method: "POST" }), "/token");
+      expect(res.status).toBe(403);
+      expect(tokenRows).toHaveLength(0);
     });
 
     it("mints an audience-bound MCP OAuth token while A2A_SECRET is set and records its jti", async () => {

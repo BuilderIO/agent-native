@@ -21,6 +21,7 @@ export interface ComponentLibraryEntry {
   componentRef?: string;
   fileId: string;
   filename: string;
+  layerId: string;
   nodeId: string;
   selector: string;
 }
@@ -70,6 +71,7 @@ export function scanComponentLibrary(
         componentRef,
         fileId: file.id,
         filename: file.filename,
+        layerId: node.id,
         nodeId,
         selector: node.selector,
       });
@@ -111,6 +113,7 @@ export interface ComponentLibrarySummary {
   instanceCount: number;
   sampleFileId: string;
   sampleFilename: string;
+  sampleLayerId: string;
   sampleNodeId: string;
   sampleSelector: string;
 }
@@ -119,18 +122,29 @@ export function summarizeComponentLibrary(
   entries: ComponentLibraryEntry[],
 ): ComponentLibrarySummary[] {
   const byName = new Map<string, ComponentLibrarySummary>();
+  const namesWithMain = new Set<string>();
 
   for (const entry of entries) {
     const existing = byName.get(entry.name);
     if (existing) {
       existing.instanceCount += 1;
+      if (entry.componentId && !namesWithMain.has(entry.name)) {
+        existing.sampleFileId = entry.fileId;
+        existing.sampleFilename = entry.filename;
+        existing.sampleLayerId = entry.layerId;
+        existing.sampleNodeId = entry.nodeId;
+        existing.sampleSelector = entry.selector;
+        namesWithMain.add(entry.name);
+      }
       continue;
     }
+    if (entry.componentId) namesWithMain.add(entry.name);
     byName.set(entry.name, {
       name: entry.name,
       instanceCount: 1,
       sampleFileId: entry.fileId,
       sampleFilename: entry.filename,
+      sampleLayerId: entry.layerId,
       sampleNodeId: entry.nodeId,
       sampleSelector: entry.selector,
     });

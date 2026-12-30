@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getMissingDefaultPlugins: vi.fn(async () => [] as string[]),
+  getSettingGate: null as Promise<void> | null,
   settings: new Map<string, Record<string, unknown>>(),
   track: vi.fn(),
 }));
@@ -23,7 +24,12 @@ vi.mock("./better-auth-instance.js", async (importOriginal) => ({
 
 vi.mock("../settings/store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../settings/store.js")>()),
-  getSetting: async (key: string) => mocks.settings.get(key) ?? null,
+  getSetting: async (key: string) => {
+    if (key === "persisted-env-vars" && mocks.getSettingGate) {
+      await mocks.getSettingGate;
+    }
+    return mocks.settings.get(key) ?? null;
+  },
   putSetting: async (key: string, value: Record<string, unknown>) => {
     mocks.settings.set(key, value);
   },
@@ -59,9 +65,12 @@ import {
 describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
   beforeEach(() => {
     mocks.settings.clear();
+    mocks.getSettingGate = null;
     mocks.track.mockReset();
     mocks.getMissingDefaultPlugins.mockReset();
+    mocks.getMissingDefaultPlugins.mockResolvedValue([]);
     resetAppConfigForTests();
+    vi.stubEnv("AGENT_NATIVE_ROUTE_READY_TIMEOUT_MS", "25000");
     defineAppConfig({
       app: { id: "agent-native-crm", slug: "crm" },
       onboarding: {
@@ -87,6 +96,9 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
   }
 
   it("holds a cold-start signup request until the route is mounted instead of answering 404", async () => {
+    // Warm plugin initialization so import latency cannot hold the request for us.
+    await createCoreRoutesPlugin()({ h3: createApp() });
+
     let releaseBootstrap!: () => void;
     const bootstrapGate = new Promise<void>((resolve) => {
       releaseBootstrap = resolve;
@@ -95,16 +107,19 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
       await bootstrapGate;
       return [];
     });
-
+    // Hold a real pre-mount await after bootstrap if plugin modules are warm.
+    mocks.getSettingGate = bootstrapGate;
     const h3 = createApp();
     const nitroApp = { h3 };
     markFrameworkRoutesReadyBeforeBootstrap(nitroApp, ["/_agent-native/auth"]);
     const plugin = createCoreRoutesPlugin();
     const pluginDone = plugin(nitroApp);
 
+    let startedHandlerEntered = false;
     h3.use(
       "/_test/start-verified",
       defineEventHandler(async (event) => {
+        startedHandlerEntered = true;
         await startBuilderSignupForVerifiedSession(event, {
           email: "qa@example.invalid",
           userId: "new-user",
@@ -137,11 +152,18 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
         startedSettled = true;
       });
 
-    await flushEventLoop();
-    expect(assignedSettled).toBe(false);
-    expect(startedSettled).toBe(false);
-
-    releaseBootstrap();
+    let assignedWasPending = false;
+    let startedWasPending = false;
+    try {
+      await flushEventLoop();
+      assignedWasPending = !assignedSettled;
+      startedWasPending = !startedSettled;
+    } finally {
+      releaseBootstrap();
+    }
+    expect(assignedWasPending).toBe(true);
+    expect(startedHandlerEntered).toBe(true);
+    expect(startedWasPending).toBe(true);
     await pluginDone;
 
     const assigned = await assignedPromise;

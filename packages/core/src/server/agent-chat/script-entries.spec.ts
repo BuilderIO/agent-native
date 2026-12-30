@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { runWithRequestContext } from "../request-context.js";
+import { createResourceWriteEntry } from "./resource-write-tool.js";
 import {
   createAgentEngineScriptEntries,
   createCallAgentScriptEntry,
@@ -165,6 +167,161 @@ describe("mixed script entry Plan-mode effects", () => {
       }),
     ).toBe(false);
     expect(resources.allowPersistentApproval).toBe(false);
+  });
+
+  it("describes orgless shared resource writes as deployment-wide", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const label = await runWithRequestContext({}, () =>
+      entry.approvalLabel?.({
+        action: "write",
+        path: "LEARNINGS.md",
+        content: "Shared learning proposal",
+      }),
+    );
+
+    expect(label).toContain("deployment-wide shared scope");
+    expect(label).toContain("agent contexts across this deployment");
+    expect(label).toContain("Visibility: workspace-visible with no expiry.");
+    expect(label).not.toContain("active organization");
+  });
+
+  it("discloses visibility and expiry for shared resource writes", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const label = await runWithRequestContext({ orgId: "test-org" }, () =>
+      entry.approvalLabel?.({
+        action: "write",
+        path: "LEARNINGS.md",
+        content: "Shared learning proposal",
+        visibility: "agent_scratch",
+      }),
+    );
+
+    expect(label).toContain("active organization's shared resource scope");
+    expect(label).toContain("hidden from normal workspace listings");
+    expect(label).toContain(
+      "New files and existing workspace files expire after 24 hours",
+    );
+    expect(label).toContain(
+      "an existing scratch file keeps its current expiry",
+    );
+    expect(label).not.toContain(
+      "Every member of the active organization can see this.",
+    );
+  });
+
+  it("resolves shared-write visibility defaults from the target path", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const labels = await runWithRequestContext(
+      { orgId: "test-org" },
+      async () => ({
+        scratch: await entry.approvalLabel?.({
+          action: "write",
+          path: "context/notes.md",
+          content: "Temporary working note",
+          scope: "shared",
+        }),
+        durable: await entry.approvalLabel?.({
+          action: "write",
+          path: "LEARNINGS.md",
+          content: "Durable organization learning",
+          scope: "shared",
+        }),
+      }),
+    );
+
+    expect(labels.scratch).toContain(
+      "active organization's shared resource scope",
+    );
+    expect(labels.scratch).toContain("hidden from normal workspace listings");
+    expect(labels.scratch).toContain("expire after 24 hours");
+    expect(labels.durable).toContain("every organization member");
+    expect(labels.durable).toContain("workspace-visible with no expiry");
+    expect(labels.durable).toContain(
+      "Replacing an existing hidden scratch file makes it workspace-visible and clears its expiry.",
+    );
+  });
+
+  it("shows the exact proposed file and index entry only for valid organization memory", async () => {
+    const memory = (await createResourceScriptEntries())["save-memory"];
+    const input = {
+      name: "onboarding",
+      type: "project",
+      description: "First steps",
+      content: "One\n  Two",
+      scope: "current-org",
+    };
+    await runWithRequestContext({ orgId: "test-org" }, async () => {
+      expect(await memory.approvalLabel?.(input)).toBe(
+        [
+          "Save this memory for the active organization as memory/onboarding.md?",
+          "Audience: the active organization. Every member of the active organization can see this.",
+          "",
+          "File preview (the updated date is set when saved):",
+          "---\ntype: project\ndescription: First steps\nupdated: [set when saved]\n---\n\nOne\n  Two",
+          "",
+          "It is also listed in the organization memory index (memory/MEMORY.md) as:",
+          "- [onboarding](onboarding.md) \u2014 First steps",
+          "Only this entry is added or replaced; other existing index entries are preserved.",
+        ].join("\n"),
+      );
+      for (const field of ["name", "type", "description", "content"]) {
+        expect(await memory.approvalLabel?.({ ...input, [field]: null })).toBe(
+          "",
+        );
+      }
+      expect(
+        await memory.approvalLabel?.({ ...input, scope: "personal" }),
+      ).toBe("");
+    });
+    expect(
+      await runWithRequestContext({}, () => memory.approvalLabel?.(input)),
+    ).toBe(
+      "This memory requires an active organization and cannot be saved in the current context.",
+    );
+  });
+
+  it("distinguishes clearing a shared file from invalid, personal and non-write requests", async () => {
+    const { resources } = await createResourceScriptEntries();
+    const write = createResourceWriteEntry(resources);
+    const input = {
+      path: "notes.md",
+      scope: "shared",
+      content: "",
+      visibility: "workspace",
+    };
+    await runWithRequestContext({}, async () => {
+      const label = await write.approvalLabel?.(input);
+      expect(label).toBe(
+        [
+          "Write this to the deployment-wide shared file notes.md?",
+          "Audience: deployment-wide shared scope. Workspace-visible files can be read by agent contexts across this deployment.",
+          "Visibility: workspace-visible with no expiry. Replacing an existing hidden scratch file makes it workspace-visible and clears its expiry.",
+          "",
+          "Exact content that will be stored:",
+          "(empty: this clears the file)",
+          "",
+          "(End of content.)",
+        ].join("\n"),
+      );
+      expect(await write.approvalLabel?.({ ...input, content: null })).toBe("");
+      expect(
+        await resources.approvalLabel?.({ ...input, action: "read" }),
+      ).toBe("");
+      for (const patch of [
+        { path: null },
+        { content: null },
+        { scope: "personal" },
+        { scope: null },
+      ]) {
+        expect(
+          await resources.approvalLabel?.({
+            ...input,
+            action: "write",
+            ...patch,
+          }),
+        ).toBe("");
+      }
+    });
   });
 
   it("requires fresh approval for organization-wide save-memory writes", async () => {

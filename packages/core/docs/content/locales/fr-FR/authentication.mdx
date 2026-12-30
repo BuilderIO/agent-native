@@ -5,14 +5,14 @@ description: "Meilleure intégration de l'authentification avec e-mail/mot de pa
 
 # Authentification
 
-Les applications natives d'agent utilisent [Better Auth](https://better-auth.com) pour l'authentification avec une conception axée sur le compte. Les utilisateurs créent un compte lors de la première visite et obtiennent une véritable identité dès le premier jour.
+Les applications Agent-Native utilisent [Better Auth](https://better-auth.com) pour l'authentification avec une conception axée sur le compte. Les utilisateurs créent un compte lors de la première visite et obtiennent une véritable identité dès le premier jour.
 
 ## Vue d'ensemble {#overview}
 
 L'authentification est configurée automatiquement via `autoMountAuth(app)` dans le plugin du serveur d'authentification. Il existe trois modes :
 
 - **Par défaut :** Lien magique en priorité dans Better Auth lorsque l'e-mail sortant est prêt, avec e-mail/mot de passe en secours et fournisseurs sociaux. Définissez `AUTH_MAGIC_LINK=0` pour forcer le mode de secours.
-- **MCP OAuth à distance :** Standard OAuth 2.1 pour les hôtes MCP tels que le code Claude et les connecteurs ChatGPT.
+- **MCP OAuth à distance :** Standard OAuth 2.1 pour les hôtes MCP tels que Claude Code et les connecteurs ChatGPT.
 - **Personnalisé :** Apportez votre propre authentification via le rappel `getSession`.
 
 <Diagram id="doc-block-16302hf" title={"Trois façons d'entrer, une seule séance"} summary={"Les visiteurs du navigateur, les hôtes MCP et les fournisseurs personnalisés résolvent tous la même AuthSession que celle lue par la portée en aval."}>
@@ -243,7 +243,7 @@ ACCESS_TOKENS=token1,token2,token3
 
 La configuration de ces variables ne génère jamais de page de connexion par jeton pour les visiteurs. La connexion Web reste sur Better Auth ou sur votre fournisseur `getSession` personnalisé.
 
-## Télécommande MCP OAuth {#remote-mcp-oauth}
+## MCP OAuth distant {#remote-mcp-oauth}
 
 Le point de terminaison MCP de chaque application peut agir comme une ressource MCP protégée standard. Les clients compatibles OAuth peuvent être configurés uniquement avec le MCP URL distant :
 

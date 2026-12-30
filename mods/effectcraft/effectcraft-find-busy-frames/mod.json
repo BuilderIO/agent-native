@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "effectcraft-find-busy-frames",
+  "app": "effectcraft",
+  "title": "Find busy frames",
+  "description": "Jump to the busiest spans and see which visible layers overlap.",
+  "summary": "Jump to the busiest spans and see which visible layers overlap.",
+  "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Right-click the work area bar in the timeline and choose Find busy frames. Choose the first result to jump to the peak. Spans are ranked by simultaneous visual layers, with ties in time order. This measures layer timing only. Support Previous and Next, and restore the original playhead position on Escape without changing the document."
+  }
+}

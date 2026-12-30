@@ -921,6 +921,7 @@ export async function createOrganization(
     identityId?: string;
     /** The creating caller's request; see `setActiveOrgId`. */
     event?: H3Event;
+    activate?: boolean;
   } = {},
 ): Promise<{
   id: string;
@@ -960,14 +961,21 @@ export async function createOrganization(
   );
   invalidateMemberOrgCaches();
 
-  await warnOnAdditionalOrganization(exec, email, id, trimmedName);
-
-  await setActiveOrgId(
+  const hasOtherMembership = await warnOnAdditionalOrganization(
+    exec,
     email,
     id,
-    `created organization "${trimmedName}"`,
-    options.event,
+    trimmedName,
+    options.activate === true,
   );
+  if (options.activate ?? hasOtherMembership === false) {
+    await setActiveOrgId(
+      email,
+      id,
+      `created organization "${trimmedName}"`,
+      options.event,
+    );
+  }
 
   return { id, name: trimmedName, role, a2aSecret, createdAt };
 }
@@ -1089,7 +1097,8 @@ async function warnOnAdditionalOrganization(
   email: string,
   newOrgId: string,
   newOrgName: string,
-): Promise<void> {
+  activate: boolean,
+): Promise<boolean | null> {
   try {
     const { rows } = await withDatabaseErrorProvenance(async () =>
       exec.execute({
@@ -1100,20 +1109,21 @@ async function warnOnAdditionalOrganization(
         args: [email.toLowerCase(), newOrgId],
       }),
     );
-    if (rows.length === 0) return;
+    if (rows.length === 0) return false;
   } catch {
     warnAgent({
       severity: "critical",
       code: "org-additional-org-membership-unreadable",
       message:
-        `Created an organization "${newOrgName}" (${newOrgId}) and made it the account's active org, ` +
-        `but could not read whether that account already belonged to another organization. If it did, ` +
-        `every vault credential synced under the previous organization is now unreadable for it, and ` +
-        `requests will fail with missing-credential errors that name the key rather than this org ` +
-        `change. Confirm the account's memberships before continuing; if this came from a roster, ` +
-        `identity, or user-list migration, add the members to the EXISTING organization instead.`,
+        `Created an organization "${newOrgName}" (${newOrgId}) but could not read whether that account ` +
+        `already belonged to another organization. ${
+          activate
+            ? "The new organization was activated at the caller's request despite the unreadable membership check. "
+            : "The new organization was not activated; the active organization was left unchanged. "
+        }Confirm the account's memberships before continuing; if this came from a roster, identity, or user-list ` +
+        `migration, add the members to the EXISTING organization instead.`,
     });
-    return;
+    return null;
   }
 
   warnAgent({
@@ -1121,13 +1131,12 @@ async function warnOnAdditionalOrganization(
     code: "org-additional-organization",
     message:
       `Created an ADDITIONAL organization "${newOrgName}" (${newOrgId}) ` +
-      `for an account that already belongs to another organization, and made it their active org. ` +
-      `Vault credentials are scoped per organization and are NOT shared between them: every API key ` +
-      `synced under the previous organization is now unreadable for this account until it is re-saved ` +
-      `in "${newOrgName}". Requests will fail with missing-credential errors that name the key rather ` +
-      `than this org change. If this came from a roster, identity, or user-list migration, add the ` +
-      `members to the EXISTING organization instead of creating a new one.`,
+      `for an account that already belongs to another organization. Vault credentials are scoped per ` +
+      `organization and are NOT shared between them. If this ` +
+      `came from a roster, identity, or user-list migration, add the members to the EXISTING organization ` +
+      `instead of creating a new one.`,
   });
+  return true;
 }
 
 function defaultOrgName(

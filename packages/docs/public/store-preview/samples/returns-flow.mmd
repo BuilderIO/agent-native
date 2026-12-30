@@ -1,0 +1,12 @@
+flowchart TD
+    A[Customer requests a return] --> B{Is the item damaged?}
+    B -->|Yes| C[Issue a refund]
+    B -->|No| D{Was the return requested within 30 days?}
+    D -->|Yes| E{Is the item eligible for return?}
+    D -->|No| F[Send request for manual review]
+    E -->|Yes| G[Generate a return label]
+    E -->|No| H[Decline the return]
+    C --> I[Notify customer of the refund]
+    F --> J[Notify customer that review is pending]
+    G --> K[Send customer the return label]
+    H --> L[Explain the decision to the customer]

@@ -28,11 +28,9 @@ import { requestAllowsConsentCategory } from "../server/consent-route.js";
 import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-membership-unavailable.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
-import {
-  LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
-  refusesLocalDevCredential,
-} from "../server/local-dev-identity.js";
+import { LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE } from "../server/local-dev-identity.js";
 import { serializeMcpSignupAttributionCookie } from "../server/mcp-signup-attribution.js";
+import { refusesPrivilegedOperation } from "../server/privileged-operation.js";
 import {
   ANALYTICS_ANONYMOUS_ID_COOKIE_NAME,
   serializeAnalyticsAnonymousIdCookie,
@@ -1126,7 +1124,7 @@ async function handleAuthorize(
     return appendSetCookies(response, setCookies);
   }
 
-  if (refusesLocalDevCredential(session.email, event)) {
+  if (refusesPrivilegedOperation(session.email, event)) {
     return oauthError(
       "access_denied",
       LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
@@ -1370,7 +1368,7 @@ async function handleAuthorizationCodeGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!row) return oauthError("invalid_grant", "Invalid or expired code");
-  if (refusesLocalDevCredential(row.ownerEmail, event)) {
+  if (refusesPrivilegedOperation(row.ownerEmail, event)) {
     return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
   }
   if (row.clientId !== clientId || row.redirectUri !== redirectUri) {
@@ -1457,7 +1455,7 @@ async function handleRefreshTokenGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!existing) return oauthError("invalid_grant", "Invalid refresh token");
-  if (refusesLocalDevCredential(existing.ownerEmail, event)) {
+  if (refusesPrivilegedOperation(existing.ownerEmail, event)) {
     return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
   }
   if (existing.clientId !== clientId) {

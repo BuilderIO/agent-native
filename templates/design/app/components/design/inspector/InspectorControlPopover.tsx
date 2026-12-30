@@ -24,7 +24,7 @@ export const INSPECTOR_CONTROL_POPOVER_WIDTH_PX = 256;
 export function InspectorControlPopoverContent({
   title,
   icon,
-  titleAccessory,
+  titleControl,
   headerActions,
   onClose,
   children,
@@ -38,7 +38,7 @@ export function InspectorControlPopoverContent({
 }: {
   title: string;
   icon?: ReactNode;
-  titleAccessory?: ReactNode;
+  titleControl?: ReactNode;
   headerActions?: ReactNode;
   onClose: () => void;
   children: ReactNode;
@@ -64,8 +64,7 @@ export function InspectorControlPopoverContent({
       className={className}
     >
       <PopoverHeader
-        icon={icon}
-        accessory={titleAccessory}
+        icon={titleControl ? undefined : icon}
         actions={
           <>
             {headerActions}
@@ -81,7 +80,7 @@ export function InspectorControlPopoverContent({
           </>
         }
       >
-        <PopoverTitle>{title}</PopoverTitle>
+        {titleControl ?? <PopoverTitle>{title}</PopoverTitle>}
       </PopoverHeader>
       <Separator />
       <PopoverBody className={bodyClassName}>{children}</PopoverBody>

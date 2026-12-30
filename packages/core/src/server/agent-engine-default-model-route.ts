@@ -13,6 +13,7 @@ import {
 import { routeAuditAttribution } from "../audit/attribution.js";
 import { resolveAgentRunOrgScope } from "./agent-run-context.js";
 import { getSession } from "./auth.js";
+import { privilegedRequestRefusal } from "./privileged-operation.js";
 import { runWithRequestContext } from "./request-context.js";
 
 export const AGENT_ENGINE_DISCONNECT_ACTION_NAME = "agent-engine-disconnect";
@@ -36,6 +37,8 @@ export function createAgentEngineDisconnectHandler() {
         setResponseStatus(event, 401);
         return { error: "unauthorized" };
       }
+      const refusal = privilegedRequestRefusal(event, session.email);
+      if (refusal) return refusal;
       // Not caught separately: an unreadable org context must not downgrade an
       // org member's clear to a personal one that answers "ok" and changes
       // nothing.

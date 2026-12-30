@@ -1,0 +1,54 @@
+import type { MetaFunction } from "react-router";
+
+import {
+  SITE_URL,
+  storeSocialImageMeta,
+  withDefaultSocialImage,
+} from "../../seo";
+import { benchmarkIndex } from "./benchmark-index";
+import { reviewFor } from "./guides";
+import { alternativesPath } from "./store-alternatives-data";
+export { benchmarkIndex } from "./benchmark-index";
+
+export const benchmarkMethodology = {
+  path: "/oss-benchmarks/methodology/",
+  title: "How we test and grade open-source apps", // i18n-ignore: English research pages only.
+  /* i18n-ignore: English research pages only. */ description:
+    "See how we choose tasks, check exported files, time apps and grade each alternative. Follow the results back to the test files and code.",
+};
+
+/** What readers should know about our ties to an app we rank. */
+export const connections: Partial<Record<string, string>> = {};
+
+/** The page an app’s grades in the ranking come from. */
+export function benchmarkHref(
+  { slug, id }: { slug: string; id: string },
+  guidePath: (path: string) => string = (path) => path,
+) {
+  const review = reviewFor(id);
+  return review?.original === slug
+    ? review.path
+    : guidePath(alternativesPath + slug + "/") + "#score-" + id;
+}
+
+export function benchmarkMeta(
+  page: typeof benchmarkIndex,
+): MetaFunction<() => { card: string | undefined } | false | null> {
+  return ({ loaderData }) => {
+    if (!loaderData) return [{ name: "robots", content: "noindex" }];
+    return withDefaultSocialImage([
+      ...storeSocialImageMeta(loaderData.card, page.title),
+      { property: "og:title", content: page.title },
+      { name: "twitter:title", content: page.title },
+      { name: "twitter:description", content: page.description },
+      { title: page.title + " | Agent-Native" },
+      { name: "description", content: page.description },
+      {
+        tagName: "link",
+        rel: "alternate",
+        type: "text/markdown",
+        href: SITE_URL + page.path.slice(0, -1) + ".md",
+      },
+    ]);
+  };
+}

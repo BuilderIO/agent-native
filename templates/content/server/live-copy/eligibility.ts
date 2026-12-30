@@ -1,6 +1,7 @@
 import type { DbExec } from "@agent-native/core/db";
 import { eq, sql, type SQL } from "drizzle-orm";
 
+import { GITHUB_SOURCE_TYPE } from "../../shared/github-source.js";
 import { schema } from "../db/index.js";
 import { firstRow } from "../lib/first-row.js";
 import { drizzleOverExec } from "./exec-db.js";
@@ -24,7 +25,6 @@ import { drizzleOverExec } from "./exec-db.js";
 export type LiveBodySwitchBlocker =
   /** `share-local-file-document`, which rewrites a shared copy's body. */
   | "local_file_copy"
-  /** GitHub and Builder syncs, and any source Content doesn't own. */
   | "source_owned"
   /** Notion pull, push and link. */
   | "notion"
@@ -41,9 +41,6 @@ export const LIVE_BODY_SWITCH_BLOCKERS: readonly LiveBodySwitchBlocker[] = [
 ];
 
 // Built on call, not at import: tests mock the schema without these tables.
-// A source mode is allowed only when Content owns the body, or when the switch
-// refuses it itself, so a source added later is ineligible until its writers
-// are routed.
 function blockerConditions(): Record<LiveBodySwitchBlocker, SQL> {
   const page = schema.documents;
   const links = schema.documentSyncLinks;
@@ -53,9 +50,9 @@ function blockerConditions(): Record<LiveBodySwitchBlocker, SQL> {
   const migrations = schema.contentDatabaseMigrationReceipts;
   return {
     local_file_copy: sql`${page.sourceKind} IS NOT DISTINCT FROM 'local-file-copy'`,
-    source_owned: sql`${page.sourceMode} IS NOT NULL AND ${page.sourceMode} NOT IN ('database', 'local-files')`,
+    source_owned: sql`${page.sourceMode} IS NOT NULL AND ${page.sourceMode} NOT IN ('database', 'local-files', 'github')`,
     notion: sql`EXISTS (SELECT 1 FROM ${links} WHERE ${links.documentId} = ${page.id})`,
-    collection_source: sql`EXISTS (SELECT 1 FROM ${memberships} INNER JOIN ${sources} ON ${sources.databaseId} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id})`,
+    collection_source: sql`EXISTS (SELECT 1 FROM ${memberships} INNER JOIN ${sources} ON ${sources.databaseId} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id} AND ${sources.sourceType} <> ${GITHUB_SOURCE_TYPE})`,
     database_row: sql`EXISTS (SELECT 1 FROM ${memberships} LEFT JOIN ${collections} ON ${collections.id} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id} AND (${collections.id} IS NULL OR EXISTS (SELECT 1 FROM ${migrations} WHERE ${migrations.databaseId} = ${memberships.databaseId} AND ${migrations.state} NOT IN ('finalized', 'rolled_back')))) OR EXISTS (SELECT 1 FROM ${collections} INNER JOIN ${migrations} ON ${migrations.databaseId} = ${collections.id} WHERE ${collections.documentId} = ${page.id} AND ${migrations.state} NOT IN ('finalized', 'rolled_back'))`,
   };
 }

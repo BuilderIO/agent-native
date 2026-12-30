@@ -1,7 +1,12 @@
 import crypto from "crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 
-import { getDbExec, type DbExec, type DbExecStatement } from "../db/client.js";
+import {
+  getDbExec,
+  isUniqueViolation,
+  type DbExec,
+  type DbExecStatement,
+} from "../db/client.js";
 import {
   ensureColumnExists,
   ensureIndexExists,
@@ -44,7 +49,7 @@ import {
 import { isPersistableAttachmentUrl } from "../shared/attachments.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 import { emitResourceChange, emitResourceDelete } from "./emitter.js";
-import { SKILL_TRASH_PREFIX } from "./metadata.js";
+import { SKILL_TRASH_PREFIX, skillFolderFromPath } from "./metadata.js";
 import { canonicalResourcePath, resourcePathNamedSql } from "./path-form.js";
 import {
   deleteSharedPersonalMemory,
@@ -3873,6 +3878,93 @@ export async function resourceDeleteIfCurrent(
   return true;
 }
 
+/** Rolls back a skill folder change when the skill or a new path moved on. */
+class SkillFolderConflictError extends Error {}
+
+/**
+ * The other files stored in the folder of the skill at `skill.path`, which may
+ * sit in Trash, locked until `tx` ends so none can be renamed or edited
+ * before it's removed. A skill nested in that folder keeps its own files.
+ * Shared rows from before organizations count only when they belong to the
+ * same organization as the skill's own row.
+ */
+async function lockSkillFolderFiles(
+  tx: DbExec,
+  skill: Resource,
+  orgId?: string | null,
+): Promise<Array<{ id: string; path: string }>> {
+  const folder = skill.path.slice(0, -"SKILL.md".length);
+  const { rows } = await tx.execute(
+    sql`SELECT id, path, owner, metadata FROM resources WHERE owner = ${sql.value(skill.owner)} AND id <> ${sql.value(skill.id)} AND path LIKE ${sql.value(prefixLike(folder))} ESCAPE '!' ORDER BY path FOR UPDATE`,
+  );
+  const skillIsLegacy = isLegacyOrganizationWorkspaceFile(skill, orgId);
+  const files = rows
+    .map((row) => ({
+      id: String(row.id),
+      path: String(row.path),
+      owner: String(row.owner),
+      metadata: nullableString(row.metadata),
+    }))
+    .filter(
+      (file) =>
+        isLegacySharedResourceVisibleToOrganization(file, orgId) &&
+        isLegacyOrganizationWorkspaceFile(file, orgId) === skillIsLegacy,
+    );
+  const nested = files
+    .filter((file) => file.path.endsWith("/SKILL.md"))
+    .map((file) => file.path.slice(0, -"SKILL.md".length));
+  return files
+    .filter((file) => !nested.some((prefix) => file.path.startsWith(prefix)))
+    .map(({ id, path }) => ({ id, path }));
+}
+
+/**
+ * Delete a skill with every file in its folder, while its `SKILL.md` still
+ * matches `skill`. Either all of it goes or none of it does.
+ */
+export async function resourceDeleteSkillIfCurrent(
+  skill: Resource,
+  options: { orgId?: string | null } = {},
+): Promise<boolean> {
+  if (
+    !skillFolderFromPath(skill.path) ||
+    isWorkspaceResourceOwner(skill.owner)
+  ) {
+    return resourceDeleteIfCurrent(skill);
+  }
+  await ensureTable();
+  const client = getDbExec();
+  if (!client.transaction) {
+    throw new Error("Deleting a skill folder requires database transactions.");
+  }
+  const match = resourceSnapshotMatch(skill);
+  let files: Array<{ id: string; path: string }>;
+  try {
+    files = await client.transaction(async (tx) => {
+      // raw-sql-ok: resourceSnapshotMatch is fixed clause text; every value is a bound ? arg.
+      const deleted = await tx.execute({
+        sql: `DELETE FROM resources WHERE ${match.sql} RETURNING id`,
+        args: match.args,
+      });
+      if (deleted.rows.length !== 1) throw new SkillFolderConflictError();
+      const others = await lockSkillFolderFiles(tx, skill, options.orgId);
+      if (others.length > 0) {
+        await tx.execute(
+          sql`DELETE FROM resources WHERE owner = ${sql.value(skill.owner)} AND id IN ${sql.in(others.map((file) => file.id))}`,
+        );
+      }
+      return others;
+    });
+  } catch (error) {
+    if (error instanceof SkillFolderConflictError) return false;
+    throw error;
+  }
+  for (const file of [skill, ...files]) {
+    emitResourceDelete(file.id, file.path, skill.owner);
+  }
+  return true;
+}
+
 export async function resourceDelete(id: string): Promise<boolean> {
   await ensureTable();
   if (isLocalWorkspaceResourceId(id)) {
@@ -4592,6 +4684,18 @@ export async function resourceMove(
   return true;
 }
 
+function assertResourceMovePath(newPath: string): void {
+  if (
+    !newPath ||
+    newPath.startsWith("/") ||
+    newPath.includes("\\") ||
+    newPath.split("/").some((part) => !part || part === "." || part === "..") ||
+    /[\x00-\x1f\x7f]/.test(newPath)
+  ) {
+    throw new Error("Invalid resource path");
+  }
+}
+
 /**
  * Move a database-backed resource while its identity, version, content, and
  * metadata still match.
@@ -4605,44 +4709,98 @@ export async function resourceMoveIfCurrent(
       "Workspace resources cannot be moved with resourceMoveIfCurrent",
     );
   }
-  if (
-    !newPath ||
-    newPath.startsWith("/") ||
-    newPath.includes("\\") ||
-    newPath.split("/").some((part) => !part || part === "." || part === "..") ||
-    /[\x00-\x1f\x7f]/.test(newPath)
-  ) {
-    throw new Error("Invalid resource path");
-  }
+  assertResourceMovePath(newPath);
   if (newPath === current.path) return null;
 
   await ensureTable();
 
-  const updatedAt = Math.max(Date.now(), current.updatedAt + 1);
-  let result: Awaited<ReturnType<DbExec["execute"]>>;
+  let moved: Resource | null;
   try {
-    result = await getDbExec().execute(
-      sql`UPDATE resources SET path = ${sql.value(newPath)}, updated_at = ${sql.value(updatedAt)} WHERE id = ${sql.value(current.id)} AND owner = ${sql.value(current.owner)} AND path = ${sql.value(current.path)} AND updated_at = ${sql.value(current.updatedAt)} AND content = ${sql.value(current.content)} AND metadata IS NOT DISTINCT FROM ${sql.value(current.metadata)} AND NOT EXISTS (SELECT 1 FROM resources AS destination WHERE destination.owner = resources.owner AND destination.id <> resources.id AND ${resourcePathNamedSql(sql`destination.path`, [newPath])}) RETURNING *`,
-    );
+    moved = await moveRowIfCurrent(getDbExec(), current, newPath);
   } catch (error) {
     // A concurrent insert can win the destination's unique (owner, path) key
     // after the statement snapshot; PostgreSQL then rejects this whole update.
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code === "23505"
-    ) {
+    if (isUniqueViolation(error)) return null;
+    throw error;
+  }
+  if (!moved) return null;
+  emitResourceChange(moved.id, moved.path, moved.owner);
+  return moved;
+}
+
+async function moveRowIfCurrent(
+  client: DbExec,
+  current: Resource,
+  newPath: string,
+): Promise<Resource | null> {
+  const updatedAt = Math.max(Date.now(), current.updatedAt + 1);
+  const { rows } = await client.execute(
+    sql`UPDATE resources SET path = ${sql.value(newPath)}, updated_at = ${sql.value(updatedAt)} WHERE id = ${sql.value(current.id)} AND owner = ${sql.value(current.owner)} AND path = ${sql.value(current.path)} AND updated_at = ${sql.value(current.updatedAt)} AND content = ${sql.value(current.content)} AND metadata IS NOT DISTINCT FROM ${sql.value(current.metadata)} AND NOT EXISTS (SELECT 1 FROM resources AS destination WHERE destination.owner = resources.owner AND destination.id <> resources.id AND ${resourcePathNamedSql(sql`destination.path`, [newPath])}) RETURNING *`,
+  );
+  const row = rows[0];
+  return row ? rowToResource(row) : null;
+}
+
+/**
+ * Move a skill with every file in its folder, into Trash or back, while its
+ * `SKILL.md` still matches `skill`. `newPath` is where the `SKILL.md` goes.
+ * Either all of it moves or none of it does: a file already at any of the new
+ * paths stops the move.
+ */
+export async function resourceMoveSkillIfCurrent(
+  skill: Resource,
+  newPath: string,
+  options: { orgId?: string | null } = {},
+): Promise<Resource | null> {
+  if (
+    !(skillFolderFromPath(skill.path) ?? skillFolderFromPath(newPath)) ||
+    !skill.path.endsWith("/SKILL.md") ||
+    !newPath.endsWith("/SKILL.md") ||
+    isWorkspaceResourceOwner(skill.owner)
+  ) {
+    return resourceMoveIfCurrent(skill, newPath);
+  }
+  assertResourceMovePath(newPath);
+  await ensureTable();
+  const client = getDbExec();
+  if (!client.transaction) {
+    throw new Error("Moving a skill folder requires database transactions.");
+  }
+  const from = skill.path.slice(0, -"SKILL.md".length);
+  const to = newPath.slice(0, -"SKILL.md".length);
+  let moved: { skill: Resource; files: Array<{ id: string; path: string }> };
+  try {
+    moved = await client.transaction(async (tx) => {
+      const movedSkill = await moveRowIfCurrent(tx, skill, newPath);
+      if (!movedSkill) throw new SkillFolderConflictError();
+      const files = await lockSkillFolderFiles(tx, skill, options.orgId);
+      if (files.length === 0) return { skill: movedSkill, files };
+      const targets = files.map((file) => to + file.path.slice(from.length));
+      const { rows: taken } = await tx.execute(
+        sql`SELECT 1 FROM resources WHERE owner = ${sql.value(skill.owner)} AND ${resourcePathNamedSql(sql`path`, targets)} LIMIT 1`,
+      );
+      if (taken.length > 0) throw new SkillFolderConflictError();
+      const { rows } = await tx.execute(
+        sql`UPDATE resources SET path = CAST(${sql.value(to)} AS text) || substr(path, char_length(CAST(${sql.value(from)} AS text)) + 1), updated_at = GREATEST(updated_at + 1, ${sql.value(movedSkill.updatedAt)}) WHERE owner = ${sql.value(skill.owner)} AND id IN ${sql.in(files.map((file) => file.id))} RETURNING id, path`,
+      );
+      return {
+        skill: movedSkill,
+        files: rows.map((row) => ({
+          id: String(row.id),
+          path: String(row.path),
+        })),
+      };
+    });
+  } catch (error) {
+    if (error instanceof SkillFolderConflictError || isUniqueViolation(error)) {
       return null;
     }
     throw error;
   }
-
-  const row = result.rows[0];
-  if (!row) return null;
-  const moved = rowToResource(row);
-  emitResourceChange(moved.id, moved.path, moved.owner);
-  return moved;
+  for (const file of [moved.skill, ...moved.files]) {
+    emitResourceChange(file.id, file.path, skill.owner);
+  }
+  return moved.skill;
 }
 
 /**

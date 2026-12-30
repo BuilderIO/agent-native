@@ -9,6 +9,7 @@ import {
 } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
+import { requireAnStudio } from "../server/lib/an-studio.js";
 import {
   GETTING_STARTED_CHECKLIST,
   registerGettingStartedSteps,
@@ -22,6 +23,7 @@ export default defineAction({
   readOnly: true,
   mcpTool: false,
   run: async () => {
+    await requireAnStudio();
     const userEmail = getRequestUserEmail();
     if (!userEmail) {
       throw Object.assign(new Error("Not authenticated"), { statusCode: 401 });

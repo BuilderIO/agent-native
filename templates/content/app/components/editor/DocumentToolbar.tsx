@@ -185,6 +185,7 @@ import {
 import { DocumentPanelTabs } from "./DocumentPanelTabs";
 import { MenuSwitchItem } from "./MenuSwitchItem";
 import { usePreviewControls } from "./preview-controls";
+import { printExportHtml } from "./print-export-html";
 import { usePageFullWidth } from "./use-page-full-width";
 import {
   VersionHistoryPanel,
@@ -211,41 +212,6 @@ function downloadExportFile(result: ExportDocumentResult) {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-}
-
-function printExportHtml(result: ExportDocumentResult) {
-  const iframe = window.document.createElement("iframe");
-  iframe.setAttribute("aria-hidden", "true");
-  iframe.style.position = "fixed";
-  iframe.style.right = "0";
-  iframe.style.bottom = "0";
-  iframe.style.width = "0";
-  iframe.style.height = "0";
-  iframe.style.border = "0";
-  window.document.body.appendChild(iframe);
-
-  const frameWindow = iframe.contentWindow;
-  const frameDocument = frameWindow?.document;
-  if (!frameWindow || !frameDocument) {
-    iframe.remove();
-    throw new Error("Could not open the print preview.");
-  }
-
-  const cleanup = () => {
-    setTimeout(() => iframe.remove(), 500);
-  };
-
-  frameWindow.addEventListener("afterprint", cleanup, { once: true });
-  frameDocument.open();
-  frameDocument.write(result.content);
-  frameDocument.close();
-
-  window.setTimeout(() => {
-    frameWindow.focus();
-    frameWindow.print();
-  }, 100);
-
-  window.setTimeout(cleanup, 60_000);
 }
 
 function NotionIcon({ className }: { className?: string }) {
@@ -1906,7 +1872,7 @@ export function DocumentToolbar({
         })) as ExportDocumentResult;
 
         if (result.print) {
-          printExportHtml(result);
+          await printExportHtml(result.content);
           toast.success(t("editor.toolbar.printDialogOpened"), {
             description: t("editor.toolbar.printDialogOpenedDescription"),
           });

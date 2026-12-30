@@ -400,6 +400,18 @@ export function isDocumentUpdateSuperseded(
   return (result as DocumentUpdateSupersededResponse)?.superseded === true;
 }
 
+export function isDocumentUpdateDisplacedPreserved(
+  result: Document | DocumentUpdateResult,
+): boolean {
+  return (
+    ("bodyIntentOutcome" in result &&
+      result.bodyIntentOutcome?.status === "displaced-preserved") ||
+    ("browserSaveAttempt" in result &&
+      (result as { browserSaveAttempt?: { result?: string } })
+        .browserSaveAttempt?.result === "displaced-preserved")
+  );
+}
+
 export function mergeDocumentIntoDocumentCache(
   old: unknown,
   document: Document,
@@ -1929,8 +1941,57 @@ export function useUpdateDocument(options?: { saveOrigin?: "recovery" }) {
           documentUpdateSuccessPatch(data, variables),
           documentUpdateSuccessPatch(data, variables, bodyMovedElsewhere),
         );
-        if (bodyMovedElsewhere)
-          void queryClient.invalidateQueries(documentQueryFilter(variables.id));
+        const editedSource =
+          variables.title !== undefined ||
+          variables.content !== undefined ||
+          variables.description !== undefined ||
+          variables.icon !== undefined;
+        const refreshNote =
+          editedSource &&
+          queryClient
+            .getQueriesData<Document>(documentQueryFilter(variables.id))
+            .some(([, page]) => page?.source?.githubWriteBack?.note);
+        const pageReads = documentQueryFilter(variables.id);
+        if (
+          variables.content !== undefined &&
+          queryClient.isFetching(pageReads) > 0
+        ) {
+          // A read still out may have left the server before this body did.
+          // Landing later, it would put the older body back over the saved one.
+          void queryClient
+            .cancelQueries(pageReads)
+            .then(() => queryClient.invalidateQueries(pageReads));
+        } else if (
+          bodyMovedElsewhere ||
+          refreshNote ||
+          isDocumentUpdateDisplacedPreserved(data)
+        ) {
+          void queryClient.invalidateQueries(pageReads);
+        }
+        if (editedSource) {
+          void queryClient.invalidateQueries({
+            predicate: ({ queryKey, state }) => {
+              if (
+                queryKey[0] !== "action" ||
+                (queryKey[1] !== "get-content-database" &&
+                  queryKey[1] !== "query-content-database-items")
+              )
+                return false;
+              const rows = state.data as
+                | Partial<ContentDatabaseResponse>
+                | ContentDatabaseNavigationPageResponse
+                | undefined;
+              return (
+                rows?.items?.some(
+                  (item) =>
+                    "document" in item &&
+                    item.document.id === variables.id &&
+                    !!item.document.source?.githubWriteBack?.note,
+                ) === true
+              );
+            },
+          });
+        }
         if (variables.title !== undefined) {
           invalidateContentQueries(queryClient, [
             contentDatabaseConstrainedQueryFilter(),

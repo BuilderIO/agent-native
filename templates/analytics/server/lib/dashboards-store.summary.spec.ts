@@ -401,6 +401,23 @@ describe("listDashboardSummaries", () => {
     });
   });
 
+  it.each(["Sales vs. Target", "Revenue v2.5", "Example.com"])(
+    "numbers a conflict after the full dashboard title %s",
+    async (name) => {
+      state.rows = [
+        { id: "original", kind: "sql", name },
+        { id: "copy", kind: "sql", name: `${name.toUpperCase()}-2` },
+      ];
+
+      await expect(
+        assertDashboardNameIsAvailable(name, ctx),
+      ).rejects.toMatchObject({
+        errorCode: "name_taken",
+        details: { name, suggestion: `${name}-3` },
+      });
+    },
+  );
+
   it("checks legacy names and excludes the updated dashboard", async () => {
     state.rows = [
       { id: "existing", kind: "sql", name: "Revenue" },

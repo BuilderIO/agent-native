@@ -1,0 +1,1104 @@
+{
+  "units": {
+    "alt:google-docs:lead": {
+      "h": "4c4c671c483f",
+      "t": "Remplacer Google Docs est facile quand vous écrivez seul. Mais que se passe-t-il quand on vous envoie un document rempli de **commentaires, de suggestions et de tableaux soigneusement mis en forme** ?"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "f0a5643cfa82",
+      "t": "Utilisez **Google Docs** pour les brouillons partagés.\nChoisissez **ONLYOFFICE** pour l'édition en direct via votre propre service.\nEssayez **LibreOffice Writer** pour les longs rapports. Vérifiez les sauts de page avant d'imprimer."
+    },
+    "alt:google-docs:overview": {
+      "h": "4278d9174558",
+      "t": "**ONLYOFFICE propose la modification en direct via un service en ligne partagé.** Pour travailler seul, LibreOffice Writer peut organiser une thèse, WordCraft reprend les onglets familiers de Word et GenOffice Docs propose un assistant IA. Les quatre fonctionnent sans compte Google."
+    },
+    "alt:google-docs:orig.intro": {
+      "h": "99db3d2f66d8",
+      "t": "Google Docs est un traitement de texte gratuit dans le navigateur, conçu pour **que plusieurs personnes travaillent sur la même page**."
+    },
+    "alt:google-docs:orig.slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Une page Google Docs à côté du choix entre Pages et Pageless"
+    },
+    "alt:google-docs:orig.slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "Deux curseurs nommés dans un même document Google Docs pendant un appel vidéo"
+    },
+    "alt:google-docs:orig.slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "Seuls certains plans payants ont les appels vidéo."
+    },
+    "alt:google-docs:orig.slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Un commentaire dans Google Docs assigné à un coéquipier"
+    },
+    "alt:google-docs:orig.slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Des versions antérieures d’un document Google Docs listées par auteur"
+    },
+    "alt:google-docs:orig.slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "La fenêtre de partage dans Google Docs avec les rôles lecteur, commentateur et éditeur"
+    },
+    "alt:google-docs:orig.rev.intro": {
+      "h": "566bebddcd6c",
+      "t": "Partagez un lien et le curseur de votre co-auteur apparaît à côté du vôtre. Google enregistre chaque changement, vous pouvez donc reprendre le même brouillon sur un autre ordinateur."
+    },
+    "alt:google-docs:orig.rev.good[0]": {
+      "h": "eb080ef1b1c0",
+      "t": "**Tout le monde modifie la même copie.** Une personne a décrit comment un auteur et un éditeur ont passé en revue un livre dans Google Docs avant son export pour la mise en page."
+    },
+    "alt:google-docs:orig.rev.good[1]": {
+      "h": "44cad1da0694",
+      "t": "**Vous pouvez annuler tout un après-midi.** L’historique des versions de Google vous permet de ramener le brouillon du lundi si quelqu’un supprime une section le mardi."
+    },
+    "alt:google-docs:orig.rev.good[2]": {
+      "h": "396fef41c00b",
+      "t": "**Votre travail n’est lié à aucun ordinateur.** Connectez-vous sur un ordinateur portable emprunté ou votre téléphone et le document est là, tel que vous l’avez laissé."
+    },
+    "alt:google-docs:orig.rev.bad[0]": {
+      "h": "7e1ae7b48b66",
+      "t": "**Des mises en page strictes peuvent vous pousser dehors.** Une personne a rédigé l’essentiel d’une thèse dans Docs, puis est passée à Word pour les règles de mise en forme du département. C’était en 2015. En 2020, une autre a dit exporter régulièrement vers une suite de bureau pour mettre les documents en forme."
+    },
+    "alt:google-docs:orig.rev.bad[1]": {
+      "h": "0380060db8b1",
+      "t": "**Vos brouillons vivent dans Google Drive.** Vous avez besoin d'un compte Google pour créer un document."
+    },
+    "alt:google-docs:orig.rev.bad[2]": {
+      "h": "ca27f5f20712",
+      "t": "**Le travail hors ligne demande de la planification.** Les instructions de Google disent d’activer l’accès hors ligne dans Chrome ou Edge pendant que vous êtes encore en ligne."
+    },
+    "alt:google-docs:orig.rev.q[0].text": {
+      "h": "40acc21566cd",
+      "t": "… J’ai fini par apprécier la fonctionnalité de commentaires/édition en direct de Google Docs plus que Word."
+    },
+    "alt:google-docs:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:orig.rev.q[1].text": {
+      "h": "26947b6956b6",
+      "t": "Les fonctionnalités de collaboration de Google Docs facilitent le travail avec un correcteur et un éditeur mieux que tout ce que j’ai vu."
+    },
+    "alt:google-docs:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-docs:orig.rev.q[2].text": {
+      "h": "4f9686f14835",
+      "t": "Je rencontre seulement rarement des personnes qui utilisent Google Docs, mais quand c’est le cas, c’est un énorme casse-tête si vous tenez un tant soit peu à préserver la mise en forme."
+    },
+    "alt:google-docs:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:orig.rev.qa[0].q": {
+      "h": "ecb626a5bcaa",
+      "t": "Un document Google peut-il être trop long ?"
+    },
+    "alt:google-docs:orig.rev.qa[0].a": {
+      "h": "288492e43ed9",
+      "t": "Oui. Un document contient jusqu’à 1.02 million de caractères. Pour une thèse, les règles strictes de mise en page ont plus de chances de vous pousser dehors que la longueur."
+    },
+    "alt:google-docs:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "La page d’aide de Google"
+    },
+    "alt:google-docs:orig.rev.qa[1].q": {
+      "h": "e1128b40728a",
+      "t": "Puis-je continuer à utiliser des fichiers Word dans Google Docs ?"
+    },
+    "alt:google-docs:orig.rev.qa[1].a": {
+      "h": "e4cd4d8b570a",
+      "t": "Oui. Docs peut modifier un fichier Word directement et le conserver tel quel, vous n’avez donc pas à le convertir. C’est pratique pendant le changement, car les applications ici ouvrent le même fichier."
+    },
+    "alt:google-docs:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "La page d’aide de Google"
+    },
+    "alt:google-docs:orig.rev.qa[2].q": {
+      "h": "6bf305e7e99e",
+      "t": "Si je télécharge mes documents, disparaissent-ils de Google ?"
+    },
+    "alt:google-docs:orig.rev.qa[2].a": {
+      "h": "3a161cd82c70",
+      "t": "Non. Le téléchargement crée des copies et laisse les originaux où ils sont."
+    },
+    "alt:google-docs:orig.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "La page d’aide de Google"
+    },
+    "alt:google-docs:app:wordcraft.intro": {
+      "h": "2c35b7f3658d",
+      "t": "WordCraft est un traitement de texte gratuit et open source pour écrire sur votre propre ordinateur. **Les personnes qui relisent modifient les copies à tour de rôle.**"
+    },
+    "alt:google-docs:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "Un rapport de voyage sur Yosemite dans WordCraft. La page défile de la photo de titre jusqu’à un graphique de visites mensuelles avec un commentaire à côté, puis revient en haut."
+    },
+    "alt:google-docs:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "Un rapport de voyage sur Yosemite dans WordCraft. La page défile de la photo de titre jusqu’à un graphique de visites mensuelles avec un commentaire à côté, puis revient en haut."
+    },
+    "alt:google-docs:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "Le modèle Open Studio Handbook dans WordCraft. Glisser sur « share a studio? » dans le titre et cliquer sur Italic met la sélection en italique, puis cliquer à nouveau sur Italic la remet droite."
+    },
+    "alt:google-docs:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "Le modèle Open Studio Handbook dans WordCraft. Glisser sur « share a studio? » dans le titre et cliquer sur Italic met la sélection en italique, puis cliquer à nouveau sur Italic la remet droite."
+    },
+    "alt:google-docs:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
+    },
+    "alt:google-docs:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
+    },
+    "alt:google-docs:app:wordcraft.rev.intro": {
+      "h": "f35c32a0fd92",
+      "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. Get installe l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[0]": {
+      "h": "1658fbc91e03",
+      "t": "**Vous pouvez numéroter automatiquement les figures et les clauses.** WordCraft peut créer une liste de figures à partir de légendes numérotées et reprendre la numérotation des clauses à partir du numéro de votre choix."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[1]": {
+      "h": "385760a20dd7",
+      "t": "**Vous pouvez relire un brouillon seul.** WordCraft affiche les modifications suivies en différentes couleurs et place les commentaires dans la marge. Enregistrez une copie séparée pour chaque série de modifications."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[2]": {
+      "h": "f583e7567ff5",
+      "t": "**Vous pouvez créer une bibliographie à partir d’une bibliothèque Zotero.** WordCraft propose des styles de citation comme APA et MLA."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[0]": {
+      "h": "5e4b581c8777",
+      "t": "**WordCraft est encore en alpha**, selon ses créateurs."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[1]": {
+      "h": "56b51786fda9",
+      "t": "**Les longs tableaux peuvent modifier les coupures de page.** Ils ont ajouté neuf pages à un budget des Nations Unies dans le PDF de WordCraft."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[2]": {
+      "h": "3274c107b3a7",
+      "t": "**Vous perdez les deux filets de sécurité de Docs.** Deux personnes ne peuvent pas taper dans un même document, et il n'y a pas d'historique de versions pour revenir en arrière."
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "n’a pas planté chez moi et a déjà 90% des fonctionnalités."
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "… changer un texte en titre l’a simplement fait planter sur mon MacBook M4 …"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].text": {
+      "h": "2664d17eb383",
+      "t": "Je n’arrive pas à saisir du vietnamien avec ibus-unikey, m17n"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les applications Linux, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].a": {
+      "h": "0293de1fdbf7",
+      "t": "**Enregistrez avant de recharger WordCraft dans votre navigateur.** Dans l’édition web, AutoSave semblait désactivé. Nous avons confirmé l’avertissement de rechargement du navigateur et perdu notre modification non enregistrée.\n\nWordCraft indique que son application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé la récupération après plantage ni le rechargement avec AutoSave activé."
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "La documentation WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].q": {
+      "h": "845bff32621e",
+      "t": "WordCraft peut-il ouvrir mes Google Docs ?"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].a": {
+      "h": "d520ad62302d",
+      "t": "Téléchargez une copie Microsoft Word depuis Google Docs et ouvrez-la dans WordCraft. Les modifications apportées à la copie n’apparaîtront pas dans l’original."
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "La page d’aide de Google"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "b0b246d2efc7",
+      "t": "La documentation WordCraft"
+    },
+    "alt:google-docs:app:libreoffice-writer.intro": {
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer est un traitement de texte gratuit de longue date **pour les livres, les thèses et les autres travaux longs**."
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "Un rapport de voyage sur Yosemite ouvert dans LibreOffice Writer"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans LibreOffice Writer"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "Le graphique de visiteurs du même rapport dans LibreOffice Writer, avec le Navigateur ouvert"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "Un article de recherche avec des équations dans LibreOffice Writer"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans LibreOffice Writer"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**Il tient sur des centaines de pages.** Une personne y a écrit toute une thèse, et une autre dit qu’écrire un roman là est un plaisir. Changez un style de titre et chaque chapitre suit."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
+      "h": "7290f55ea3d3",
+      "t": "**Writer peut personnaliser un lot de lettres.** Il a rempli des noms et adresses depuis notre liste."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**Vous pouvez écrire sans vous connecter.** Ouvrez un fichier sur votre ordinateur et commencez à modifier. Vous n’avez pas besoin d’un compte cloud."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[0]": {
+      "h": "2cbd9428dce2",
+      "t": "**Vous devrez échanger des copies.** L’application de bureau de Writer ne laisse pas deux personnes taper dans le même document en même temps. Décidez qui combinera les modifications."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[1]": {
+      "h": "1ce14ce188f0",
+      "t": "**Il semble chargé après Docs.** Les boutons sont petits et nombreux. Attendez-vous à chercher au début."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
+      "h": "c3f01c4532b3",
+      "t": "Writer a détecté des fautes d'orthographe, mais **a manqué des erreurs de grammaire**. Son aide explique comment activer LanguageTool pour les vérifications grammaticales."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Écrire un roman dans Writer est un plaisir."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "… J’ai écrit toute ma thèse dans LibreOffice Writer sans aucun problème."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "Je peux l’utiliser et échanger des documents avec des personnes utilisant Word sans problème dans l’immense majorité des cas."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "… lorsque des documents existants apparaissaient visuellement mal alignés, ils ont dû revenir en arrière."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "… LibreOffice Writer est malcommode et Word n’est pas beaucoup mieux …"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "Dois-je enregistrer en .docx ou en .odt dans LibreOffice ?"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "796dcb01e9fb",
+      "t": "Cela dépend de qui vient ensuite. Utilisez .odt, son propre format, tant que le document est à vous seul. Enregistrez une copie .docx pour les personnes avec Word ou Google Docs, ou un PDF s’il leur suffit de le lire."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "La page d’aide de LibreOffice"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "LibreOffice est-il la même chose qu’OpenOffice ?"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "6a97c23edbf1",
+      "t": "Non, bien qu’ils partagent un arbre généalogique. LibreOffice est issu du code OpenOffice et a ses propres créateurs."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "La page de licence de LibreOffice"
+    },
+    "alt:google-docs:app:onlyoffice.intro": {
+      "h": "de496920128f",
+      "t": "ONLYOFFICE est une suite bureautique gratuite pour votre ordinateur qui peut aussi **se connecter au cloud gratuit de son éditeur (2 Go) ou à votre propre serveur**."
+    },
+    "alt:google-docs:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "Un rapport de voyage sur Yosemite ouvert dans ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "La liste du contenu et le graphique de visiteurs du même rapport dans ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "Un article de recherche avec des équations dans ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[0]": {
+      "h": "ea2481a55dbb",
+      "t": "**Vous pouvez toujours écrire ensemble.** Son créateur dit qu’une fois connecté à Dropbox, Nextcloud ou votre propre serveur, plusieurs personnes peuvent taper dans un même document."
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[1]": {
+      "h": "a33a6c48d07b",
+      "t": "**La plupart des PDF ont conservé leur nombre de pages d’origine.** Dans une comparaison distincte réalisée par le créateur d’un outil concurrent, l’édition serveur d’ONLYOFFICE est arrivée en tête parmi ces quatre solutions."
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**Il semble familier après Word.** Vous trouverez Home, Insert et Layout en haut, avec un échantillon de chaque style dans l’onglet Home."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[0]": {
+      "h": "c14a51903535",
+      "t": "**Le partage n’est plus en un clic.** Tout le monde a besoin d’accéder au même service cloud, ou quelqu’un doit s’occuper d’un serveur. Dans Docs, vous enverriez un lien."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[1]": {
+      "h": "b03d6cf130e1",
+      "t": "**Les fichiers enregistrés peuvent perdre des espaces dans les légendes d'images.** Dans certains fichiers, les commentaires masqués ont aussi perdu leurs liens avec le texte."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[2]": {
+      "h": "6307b3710cc1",
+      "t": "**Une équipe a perdu des jours de travail.** Elle a changé d'éditeur après des problèmes avec le suivi des modifications et les versions de fichiers."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "Je considère OnlyOffice meilleur pour modifier des documents Word que Word."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "J’ai utilisé OnlyOffice pour mes besoins d’écriture collaborative l’année dernière, et c’a été excellent."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice n’a en gros aucun style de caractère qui fonctionne correctement."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "Nous l’avons quitté il y a quelques années après avoir perdu plusieurs jours de travail à cause de bogues graves (et, comme il s’est avéré, largement connus) dans la façon dont il gérait les changements et le suivi de versions des documents."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "Ai-je besoin d’un serveur pour utiliser ONLYOFFICE ?"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "Non. L’application de bureau est gratuite et ouvre des fichiers sur votre ordinateur comme toute autre. Vous n’avez besoin d’un serveur, ou d’un compte cloud auquel il peut se connecter, que lorsque vous voulez taper à plusieurs."
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "Le site web d’ONLYOFFICE"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "Puis-je cacher mes modifications aux autres jusqu’à ce que je sois prêt ?"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "Oui, lorsque vous travaillez ensemble en ligne. Le mode rapide affiche chaque changement pendant la saisie. Le mode strict garde les vôtres pour vous jusqu’à l’enregistrement."
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "Le site web d’ONLYOFFICE"
+    },
+    "alt:google-docs:app:genoffice-docs.intro": {
+      "h": "72c2c230411f",
+      "t": "GenOffice Docs est un traitement de texte gratuit pour votre ordinateur avec **un assistant IA qui modifie directement le document**."
+    },
+    "alt:google-docs:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "Un rapport de voyage sur Yosemite ouvert dans GenOffice Docs"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans GenOffice Docs"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "La liste du contenu et le graphique de visiteurs du même rapport dans GenOffice Docs"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans GenOffice Docs"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.intro": {
+      "h": "3e1ab22d1a5a",
+      "t": "Les créateurs de GenOffice Docs disent que vous pouvez demander à son assistant de réécrire une section. C’est une application de bureau, vos documents sont donc des fichiers sur votre ordinateur et non des liens."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[0]": {
+      "h": "ccec8c311a4b",
+      "t": "**Les modifications de l’IA arrivent comme celles d’un collègue.** GenOffice dit qu’avec le suivi des modifications activé, les modifications apparaissent comme des changements suivis, un peu comme les suggestions dans Docs, donc vous acceptez les bonnes et rejetez le reste."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[1]": {
+      "h": "4ac786e5ddf5",
+      "t": "**Vous choisissez l’IA qui est utilisée.** GenOffice dit que vous pouvez vous connecter avec Genspark, ajouter votre propre clé API pour OpenAI, Claude ou Gemini, ou utiliser un modèle local. Dans Docs, c’est Gemini."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[2]": {
+      "h": "c68333c91811",
+      "t": "**Vous pouvez travailler hors ligne.** GenOffice dit que vous pouvez fermer l’assistant et modifier des fichiers sur votre ordinateur sans compte ; seul un assistant en ligne envoie du texte à l’extérieur."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
+      "h": "7648343f5203",
+      "t": "**Les exports PDF automatisés peuvent perdre la mise en page de première page.** Plusieurs documents des Nations Unies ont perdu leur en-tête ou leur première page personnalisée."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs a suivi nos modifications au clavier mais a manqué une modification par script.** Avec le suivi activé, l’outil en ligne de commande a enregistré son changement en texte ordinaire."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**Vous ne pouvez pas y écrire à plusieurs.** Une personne modifie à la fois. Il garde une copie avant chaque changement de l’assistant, mais pas de vos propres modifications."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "Les équations MathType apparaissent vierges lorsque j’ouvre des documents Word dans GenOffice, bien qu’elles s’affichent correctement dans Microsoft Word."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "Puis-je utiliser GenOffice sans l’IA ?"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "Oui. Fermez l’assistant et c’est un traitement de texte ordinaire qui fonctionne sans compte ni connexion Internet."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "La documentation de GenOffice"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "GenOffice envoie-t-il mes documents quelque part ?"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
+      "h": "59af6ff38139",
+      "t": "GenOffice indique que la modification seule garde votre fichier sur votre ordinateur. Un assistant en ligne reçoit le texte dont il a besoin, via Genspark si vous y êtes connecté.\n\nLes rapports d’utilisation excluent les noms et le contenu des fichiers. Vous pouvez les désactiver dans Settings."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "Les notes de confidentialité de GenOffice"
+    },
+    "alt:google-docs:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "Visiter LibreOffice Writer"
+    },
+    "alt:google-docs:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "Visiter ONLYOFFICE"
+    },
+    "alt:google-docs:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GenOffice sur GitHub"
+    },
+    "alt:google-docs:compat.heading": {
+      "h": "cc0ff4ab349f",
+      "t": "Puis-je emporter mes brouillons avec moi ?"
+    },
+    "alt:google-docs:compat.body": {
+      "h": "ef2c909872b2",
+      "t": "**Les commentaires et suggestions peuvent suivre.** Lors de notre test, un commentaire, une insertion suggérée et une suppression suggérée fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
+    },
+    "alt:google-docs:compat.evidence": {
+      "h": "284631ccd89c",
+      "t": "Google et le téléchargement d’un document"
+    },
+    "alt:google-docs:compat.table.takeaway": {
+      "h": "e58ffccbb179",
+      "t": "**Un téléchargement Word laisse l'original dans Google Drive.**"
+    },
+    "alt:google-docs:compat.table.caption": {
+      "h": "8d6a6970f6f2",
+      "t": "Les comptages de pages PDF viennent de 22 fichiers Word publiés (GenOffice en a terminé 21). Get installe l’édition web de WordCraft, qui ne faisait pas partie de ce comptage."
+    },
+    "alt:google-docs:compat.table.col[0]": {
+      "h": "55b63de0d742",
+      "t": "Fichier Word (.docx)"
+    },
+    "alt:google-docs:compat.table.col[1]": {
+      "h": "fddb6e7bd4a7",
+      "t": "Changements suivis"
+    },
+    "alt:google-docs:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "alt:google-docs:compat.table.row[0].c[0]": {
+      "h": "e55ce6468643",
+      "t": "Ouvre les .docx"
+    },
+    "alt:google-docs:compat.table.row[0].c[1]": {
+      "h": "e3b531982922",
+      "t": "Acceptez ou rejetez chacun"
+    },
+    "alt:google-docs:compat.table.row[0].c[2]": {
+      "h": "0bf448d16e73",
+      "t": "**L'export PDF n'a produit aucun fichier** dans l'éditeur web. Le même brouillon a été enregistré en .docx."
+    },
+    "alt:google-docs:compat.table.row[1].c[0]": {
+      "h": "e55ce6468643",
+      "t": "Ouvre les .docx"
+    },
+    "alt:google-docs:compat.table.row[1].c[1]": {
+      "h": "e3b531982922",
+      "t": "Acceptez ou rejetez chacun"
+    },
+    "alt:google-docs:compat.table.row[1].c[2]": {
+      "h": "c36cc6407381",
+      "t": "Vous vous passez des copies. Deux personnes ne peuvent pas taper dans un même document en même temps."
+    },
+    "alt:google-docs:compat.table.row[2].c[0]": {
+      "h": "e55ce6468643",
+      "t": "Ouvre les .docx"
+    },
+    "alt:google-docs:compat.table.row[2].c[1]": {
+      "h": "e3b531982922",
+      "t": "Acceptez ou rejetez chacun"
+    },
+    "alt:google-docs:compat.table.row[2].c[2]": {
+      "h": "f3067e438f4f",
+      "t": "Taper ensemble exige son service cloud ou votre propre serveur."
+    },
+    "alt:google-docs:compat.table.row[3].c[0]": {
+      "h": "e55ce6468643",
+      "t": "Ouvre les .docx"
+    },
+    "alt:google-docs:compat.table.row[3].c[1]": {
+      "h": "6e75f251837b",
+      "t": "Modifications au clavier suivies"
+    },
+    "alt:google-docs:compat.table.row[3].c[2]": {
+      "h": "291678968f2c",
+      "t": "**Notre insertion et notre suppression apparaissaient toujours comme modifications en attente après réouverture.** Une modification par script est apparue en texte ordinaire."
+    },
+    "alt:google-docs:cred[0].text": {
+      "h": "86ea9fa7d2af",
+      "t": "Image Google Docs : seuls certains plans payants ont les appels vidéo."
+    },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google Docs avec un itinéraire de week-end illustré et un tableau des activités"
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs est gratuit avec un compte Google.** Certaines fonctionnalités, dont Gemini, nécessitent un abonnement payant, qui donne aussi accès aux autres applications de travail de Google. Vérifié en décembre 2026."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Comparer des alternatives gratuites à Google Docs"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Une page Google Docs avec le choix entre Pages et Sans pages"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "Deux curseurs nommés dans un même document Google Docs pendant un appel vidéo"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "Les appels vidéo sont disponibles uniquement avec certains forfaits payants."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Un commentaire dans Google Docs attribué à un membre de l’équipe"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Les versions précédentes d’un document Google Docs, avec leurs auteurs"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "La fenêtre de partage dans Google Docs avec les rôles lecteur, commentateur et éditeur"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft convient-il à une thèse ?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "a5b2080018de",
+      "t": "WordCraft annonce **la prise en charge de Zotero** mais exclut EndNote et Mendeley.\n\nVous pouvez créer une table des matières à partir des titres et numéroter les notes de bas de page. Un lecteur n'a pas pu ouvrir un livre plein d'illustrations."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "La première page d’un rapport dans WordCraft, avec une grande photo et trois chiffres clés."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "Un court article scientifique dans WordCraft avec deux équations et un tableau."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". Consultez le "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "rapport sur le livre avec illustrations"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:google-docs:gridIntro": {
+      "h": "6407bf2f7938",
+      "t": "Pour un brouillon partagé, **ONLYOFFICE a besoin d’un service connecté pour permettre la modification en direct**. Dans WordCraft, les personnes qui relisent modifient les copies à tour de rôle."
+    },
+    "cmp:google-docs:takeaway": {
+      "h": "6d5782bb1bbe",
+      "t": "**Restez avec Google Docs pour la collaboration quotidienne.** Essayez ONLYOFFICE si votre équipe peut le connecter à un service partagé.\n\n**Pour plus de contrôle sur la page imprimée**, essayez LibreOffice Writer pour les longs rapports ou WordCraft pour des outils Word familiers. GenOffice Docs ajoute un assistant d’IA, mais vérifiez que les réviseurs peuvent voir vos modifications."
+    },
+    "cmp:google-docs:method": {
+      "h": "360db1fb4a9a",
+      "t": "Nous avons utilisé l’outil en ligne de commande de WordCraft sur un Mac pour produire des PDF. Le budget des Nations Unies est passé de 44 à 53 pages.\n\nPlusieurs documents des Nations Unies ont perdu leur en-tête ou leur première page spéciale dans les PDF produits avec l’outil en ligne de commande de GenOffice Docs.\n\nSous Linux, Writer a rempli les noms et les adresses et manqué deux fautes de grammaire. Nous avons vérifié les commentaires cachés et les légendes d’images dans les fichiers enregistrés dans la fenêtre de bureau d’ONLYOFFICE.\n\nLes PDF de l’outil en ligne de commande d’ONLYOFFICE correspondaient au nombre de pages des auteurs dans 18 documents sur 22. Le créateur d’un outil concurrent a comparé l’édition serveur dans un test séparé de 1 000 fichiers.\n\nPour la compatibilité, nous n’avons vérifié que l’ouverture. Nous avons utilisé 12 fichiers DOCX publiés de GOV.UK et comparé leur mise en page à celle de Word. Google Docs peut télécharger un document dans ce format, mais nous n’avons pas fait passer ces fichiers par Google Docs. Sur Mac, nous avons vérifié les mises en page dans l’édition web de WordCraft 0.21.0, GenOffice Docs 0.15.259 et ONLYOFFICE 10.0.0 build 564. Nous avons chargé les polices du Mac depuis la barre d’outils de WordCraft.\n\nPour LibreOffice Writer 26.8.4.1, nous avons vérifié les PDF qu’il a produits sous Linux sans ouvrir de fenêtre. Ses polices de substitution peuvent expliquer certains changements de fins de ligne et de page.\n\nLes notes de version de Google ne disent pas toujours quand une mise à jour a atteint tout le monde, donc nous n’avons pas pu confirmer une année complète de dates de version pour Google Docs.\n\nPour comparer les fins de ligne et de page, nous avons essayé 22 fichiers Word publiés avec les outils en ligne de commande de chacune des quatre alternatives. GenOffice Docs en a terminé 21, et les autres les 22. Pour WordCraft, nous avons utilisé l’outil en ligne de commande de la version 0.21.0 sur un Mac. Agent-Native installe l’édition web de WordCraft, que nous n’avons pas soumise à ces vérifications de 22 fichiers. Nous avons testé son menu Export séparément. Nous avons aussi exporté un court document en PDF dans l’application Mac de WordCraft, version 0.21.0. Pour la modification et l’enregistrement, nous avons utilisé la propre fenêtre d’ONLYOFFICE, un script qui lançait LibreOffice Writer sans ouvrir de fenêtre, et les outils en ligne de commande de WordCraft et GenOffice Docs. Dans cette vérification en ligne de commande, GenOffice Docs a enregistré une nouvelle modification comme du texte ordinaire même avec le suivi activé, et plusieurs PDF des Nations Unies issus de son outil en ligne de commande ont perdu leur en-tête ou leur première page spéciale. Dans GenOffice Docs 0.15.893 sur Mac, nous avons saisi « early » et supprimé « blue » dans deux fichiers Word identiques, une fois avec Track Changes activé et une fois désactivé. Seul le premier fichier a stocké les deux révisions et affiché deux modifications en attente après réouverture. Nous n’avons pas essayé Accept ni Reject. Nous avons testé l’édition en direct dans deux sessions de navigateur sur le même ordinateur avec notre propre serveur ONLYOFFICE Docs Community 10.0.0-169. Nous n’avons pas testé la coédition dans Desktop Editors ni l’assistant IA dans GenOffice Docs. Pour Google Docs, nous nous en sommes remis à la documentation de Google et à ce que les gens rapportent.\n\nNous ne comptons un rapport pour un éditeur que lorsqu’il traite spécifiquement de cet éditeur ou évalue une fonction qui lui est propre. Les commentaires généraux sur la suite bureautique ne comptent pas. Nous avons trouvé 17 rapports de première main sur GenOffice Docs.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Son créateur, Google, fabrique aussi Google Docs.\n\nGoogle Docs est une marque de Google LLC. Ce guide n’est en aucune façon approuvé par Google ni affilié à Google."
+    },
+    "cmp:google-docs:row:spelling-and-grammar.note": {
+      "h": "246e7d0e6826",
+      "t": "Les cinq vérifient l’orthographe. Google Docs vérifie aussi la grammaire. WordCraft a des règles de grammaire plus simples pour quelques langues. Pour la grammaire, LibreOffice Writer peut activer LanguageTool, ONLYOFFICE a un plugin LanguageTool gratuit et GenOffice Docs utilise son assistant IA."
+    },
+    "cmp:google-docs:row:styles.note": {
+      "h": "1941f3162f8e",
+      "t": "Les cinq vous permettent de restyler les titres dans tout un document. Google Docs le fait avec ses titres et en-têtes intégrés."
+    },
+    "cmp:google-docs:row:live-coauthoring.note": {
+      "h": "7522036c32db",
+      "t": "Google Docs laisse tout le monde taper dans le même document. ONLYOFFICE offre cela via son propre cloud gratuit de 2 Go ou votre propre serveur, pas dans la seule application de bureau gratuite. Avec WordCraft, LibreOffice Writer et GenOffice Docs, vous vous échangez des fichiers."
+    },
+    "cmp:google-docs:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "Les cinq montrent qui a dit quoi à côté du texte."
+    },
+    "cmp:google-docs:row:tracked-changes.note": {
+      "h": "6b794dd167ec",
+      "t": "Google Docs appelle cela des suggestions. Les quatre autres utilisent les changements suivis façon Word. Les cinq vous permettent d’accepter ou de rejeter chacun."
+    },
+    "cmp:google-docs:row:tables.note": {
+      "h": "d2b68666bb3e",
+      "t": "Les cinq peuvent fusionner des cellules pour un titre."
+    },
+    "cmp:google-docs:row:find-and-replace.note": {
+      "h": "990ae175388d",
+      "t": "Les cinq peuvent remplacer un mot dans tout un document."
+    },
+    "cmp:google-docs:row:pictures.note": {
+      "h": "5a71a3286497",
+      "t": "Les cinq vous permettent de choisir comment le texte coule autour d’une image. Google Docs a besoin d’un document avec pages pour cela, pas d’un document sans pages."
+    },
+    "cmp:google-docs:row:word-files.note": {
+      "h": "c931dd352a39",
+      "t": "Les cinq peuvent modifier un fichier Word et le conserver comme fichier Word. Google Docs peut aussi en faire son propre format."
+    },
+    "cmp:google-docs:row:pdf-export.note": {
+      "h": "9395d3dc5c7d",
+      "t": "L’application Mac de WordCraft a exporté un court document en PDF. L’édition web a enregistré le même document au format .docx mais n’a rien fait lorsque nous avons essayé de l’exporter en PDF. Les PDF de GenOffice Docs provenaient de son outil en ligne de commande."
+    },
+    "cmp:google-docs:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "Les cinq prennent en charge les en-têtes et les pieds de page. LibreOffice Writer gère une première page différente via les styles de page."
+    },
+    "cmp:google-docs:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "Les cinq construisent la liste à partir de vos titres et peuvent l’actualiser."
+    },
+    "cmp:google-docs:row:page-breaks-and-margins.note": {
+      "h": "2a397d063294",
+      "t": "Les cinq vous permettent de commencer une nouvelle page et de définir les marges."
+    },
+    "cmp:google-docs:row:multilevel-lists.note": {
+      "h": "9f388c0ed8ef",
+      "t": "Les cinq peuvent imbriquer des éléments numérotés. Nous n’avons pas testé comment la numérotation survit lorsque vous téléchargez un fichier Word depuis Google Docs."
+    },
+    "cmp:google-docs:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "Les cinq numérotent les notes de bas de page pour vous."
+    },
+    "cmp:google-docs:row:columns.note": {
+      "h": "6d2c86c31aed",
+      "t": "Les cinq peuvent mettre le texte en colonnes, comme dans un bulletin d’information."
+    },
+    "cmp:google-docs:row:compare-drafts.note": {
+      "h": "86b4162fd4a2",
+      "t": "Utile lorsqu’une personne modifie une copie sans suggérer de changements. L’application de bureau de WordCraft fait cela. La version Agent-Native ne peut pas ouvrir un second fichier à comparer."
+    },
+    "cmp:google-docs:row:version-history.note": {
+      "h": "e215543a6420",
+      "t": "Google Docs garde les versions antérieures pour vous. LibreOffice Writer enregistre des versions lorsque vous le demandez, à l’intérieur du document. ONLYOFFICE les garde pour les documents stockés en ligne. GenOffice Docs garde une copie avant chaque changement de son assistant. WordCraft ne garde pas de versions après la fermeture d’un document, enregistrez donc des copies datées et comparez-les."
+    },
+    "cmp:google-docs:row:document-translation.note": {
+      "h": "a1af14613bba",
+      "t": "Google Docs peut traduire un document. Le plugin gratuit d’ONLYOFFICE traduit le texte que vous sélectionnez. Son aide indique qu’il peut aussi traduire tout un document une fois une IA connectée. GenOffice Docs peut traduire une sélection ou tout le document via son assistant. Dans LibreOffice Writer, l’extension gratuite LibreThinker peut traduire une sélection ou tout le texte, mais tout traduire perd la mise en forme. WordCraft ne le peut pas."
+    },
+    "cmp:google-docs:row:dictation.note": {
+      "h": "fbad948472d9",
+      "t": "Google Docs a la saisie vocale intégrée. ONLYOFFICE a un plugin pour cela qui fonctionne dans la version web sous Chrome, pas dans l’application de bureau. WordCraft ne prend pas encore en charge la dictée, bien que la dictée propre à votre ordinateur puisse y fonctionner. GenOffice Docs mentionne des commandes vocales expérimentales pour son assistant, mais aucune saisie vocale. Sur un Mac, LibreOffice Writer a un élément de menu pour la dictée propre au Mac."
+    },
+    "cmp:google-docs:row:mail-merge.note": {
+      "h": "e10668a75fbf",
+      "t": "LibreOffice Writer peut imprimer ou envoyer par courriel des lettres fusionnées. WordCraft et GenOffice Docs créent les lettres mais ne les envoient pas. Google Docs n’a pas de publipostage propre, mais des extensions d’autres entreprises peuvent créer des lettres fusionnées à partir d’un document. Gmail peut envoyer des courriels fusionnés sur certains plans Workspace payants. ONLYOFFICE offre le publipostage pour les documents stockés en ligne, pas pour les fichiers sur votre ordinateur."
+    },
+    "cmp:google-docs:row:citations.note": {
+      "h": "390deb2a50ff",
+      "t": "Google Docs, WordCraft et LibreOffice Writer ont des outils de citation intégrés. ONLYOFFICE s’appuie sur des plugins pour Zotero ou Mendeley. GenOffice Docs fonctionne avec Zotero."
+    },
+    "cmp:google-docs:row:equations.note": {
+      "h": "7ac54eeb0a5e",
+      "t": "Les cinq disposent d'un éditeur d'équations. GenOffice Docs ouvre les équations de Word.\n\nDans notre article de recherche, la barre au-dessus d'un y était déplacée."
+    },
+    "cmp:google-docs:row:ai-writing-help.note": {
+      "h": "1d92e9c684fb",
+      "t": "Gemini dans Google Docs exige un plan Google Workspace ou Google AI éligible. ONLYOFFICE a besoin d’un service IA ou d’un modèle sur votre propre ordinateur que vous connectez vous-même. GenOffice Docs vous permet de vous connecter avec Genspark ou de connecter une autre IA. Certains services facturent l’usage. L’extension gratuite LibreThinker de LibreOffice Writer inclut un assistant IA que vous pouvez utiliser sans connecter votre propre modèle. WordCraft n’a pas le sien, mais vous pouvez connecter un modèle extérieur, comme Claude, avec un peu de réglage technique."
+    },
+    "cmp:google-docs:row:offline-writing.note": {
+      "h": "0b0861dc1517",
+      "t": "Google Docs a besoin de Chrome ou Edge pour le travail hors ligne, et vous l’activez avant de perdre votre connexion. Les quatre autres sont installés sur votre ordinateur."
+    },
+    "cmp:google-docs:row:works-without-an-account.note": {
+      "h": "764ed270b282",
+      "t": "Google Docs a besoin d’un compte Google pour créer un document. Les quatre applications de bureau ouvrent et enregistrent des fichiers sans compte. GenOffice Docs n’a besoin d’un compte IA que pour son assistant."
+    },
+    "cmp:google-docs:fb[0].love": {
+      "h": "cb606bb9eecc",
+      "t": "**Les modifications et commentaires en direct** sans s’échanger des copies de document."
+    },
+    "cmp:google-docs:fb[0].miss": {
+      "h": "1aec1861edd9",
+      "t": "**Une mise en forme qui ne bouge pas** lors de l’échange de documents."
+    },
+    "cmp:google-docs:fb[0].q[0].text": {
+      "h": "c5b81f817644",
+      "t": "J’ai fini par apprécier la fonctionnalité de commentaires/édition en direct de Google Docs plus que Word."
+    },
+    "cmp:google-docs:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[0].q[1].text": {
+      "h": "829888c78ae8",
+      "t": "Plus besoin d’envoyer des fichiers en aller-retour."
+    },
+    "cmp:google-docs:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-docs:fb[0].q[2].text": {
+      "h": "a7b12fccc29c",
+      "t": "c’est un énorme casse-tête si vous tenez un tant soit peu à préserver la mise en forme."
+    },
+    "cmp:google-docs:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:google-docs:fb[1].love": {
+      "h": "7b1c93993776",
+      "t": "**Un large éventail d’outils d’édition.** Les retours sur la stabilité sont mitigés."
+    },
+    "cmp:google-docs:fb[1].miss": {
+      "h": "8b0cd8d97277",
+      "t": "**Une mise en forme plus fiable.** Transformer un texte en titre a provoqué un plantage sur Mac."
+    },
+    "cmp:google-docs:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "n’a pas planté chez moi et a déjà 90% des fonctionnalités."
+    },
+    "cmp:google-docs:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "J’utilise PhotoCraft et WordCraft avec d’autres dans la suite et honnêtement je n’ai encore trouvé aucune fonctionnalité qui leur manque."
+    },
+    "cmp:google-docs:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "changer un texte en titre l’a simplement fait planter sur mon MacBook M4"
+    },
+    "cmp:google-docs:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].love": {
+      "h": "05c9c7e0de5a",
+      "t": "**Les longs documents**, du roman à la thèse. Certains auteurs échangent aussi des fichiers avec des utilisateurs de Word sans problème."
+    },
+    "cmp:google-docs:fb[2].miss": {
+      "h": "2d05552bd8a8",
+      "t": "**Une mise en forme cohérente** lors du passage d’un document entre Writer et Word."
+    },
+    "cmp:google-docs:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Écrire un roman dans Writer est un plaisir."
+    },
+    "cmp:google-docs:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "J’ai écrit toute ma thèse dans LibreOffice Writer sans aucun problème."
+    },
+    "cmp:google-docs:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "Je peux l’utiliser et échanger des documents avec des personnes utilisant Word sans problème dans l’immense majorité des cas."
+    },
+    "cmp:google-docs:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "… lorsque des documents existants apparaissaient visuellement mal alignés, ils ont dû revenir en arrière."
+    },
+    "cmp:google-docs:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "Les gens aiment **la façon dont il traite les fichiers Word** et le fait de pouvoir écrire ensemble."
+    },
+    "cmp:google-docs:fb[3].miss": {
+      "h": "53687e9ac815",
+      "t": "**Une protection contre la perte de travail.** Un signalement plus ancien décrit la perte de plusieurs jours de modifications."
+    },
+    "cmp:google-docs:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "Je modifie des choses comme « mon CV » à la fois dans Word et OnlyOffice et je ne vois aucune différence de mise en forme."
+    },
+    "cmp:google-docs:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "J’ai utilisé OnlyOffice pour mes besoins d’écriture collaborative l’année dernière, et c’a été excellent."
+    },
+    "cmp:google-docs:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "Nous l’avons quitté il y a quelques années après avoir perdu plusieurs jours de travail"
+    },
+    "cmp:google-docs:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[4].miss": {
+      "h": "7c103785747e",
+      "t": "**Des en-têtes et pieds de page qui restent en place** lors de la conversion d’anciens fichiers .doc en .docx."
+    },
+    "cmp:google-docs:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "la conversion casse fréquemment la mise en page (largeurs de tableaux, mise en page, polices, les en-têtes/pieds de page dérivent)"
+    },
+    "cmp:google-docs:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:google-docs:qa[0][0]": {
+      "h": "30b49f83f7a5",
+      "t": "Quelle est la meilleure alternative gratuite à Google Docs ?"
+    },
+    "cmp:google-docs:qa[0][1]": {
+      "h": "1d51180c030b",
+      "t": "**Pour écrire seul, essayez LibreOffice Writer pour un long rapport ou WordCraft pour retrouver les outils familiers de Word.** ONLYOFFICE permet la modification en direct avec un service cloud ou votre propre serveur."
+    },
+    "cmp:google-docs:qa[0][2]": {
+      "h": "b7173fd4e18a",
+      "t": "Comment ONLYOFFICE gère l’édition à plusieurs"
+    },
+    "cmp:google-docs:qa[1][0]": {
+      "h": "65c86b482062",
+      "t": "Puis-je emporter mes documents avec moi ?"
+    },
+    "cmp:google-docs:qa[1][1]": {
+      "h": "3145233b3935",
+      "t": "**Oui. Google Docs peut télécharger un document au format Word**, et les quatre applications les ouvrent. Pour tout déplacer d’un coup, Google Takeout peut exporter tout votre Drive. Lors de notre test, un commentaire et deux suggestions ont suivi et fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
+    },
+    "cmp:google-docs:qa[1][2]": {
+      "h": "834ccb921cb1",
+      "t": "Exporter vos données Google"
+    },
+    "cmp:google-docs:qa[2][0]": {
+      "h": "2267652a901b",
+      "t": "Que perds-je en quittant le navigateur ?"
+    },
+    "cmp:google-docs:qa[2][1]": {
+      "h": "bb4217b88ac4",
+      "t": "**La copie toujours là.** Google Docs ouvre vos documents sur tout ordinateur ou téléphone où vous vous connectez, et les enregistre pendant la saisie. Avec WordCraft, LibreOffice Writer, ONLYOFFICE ou GenOffice Docs, le fichier est sur votre ordinateur, sauvegarder et déplacer entre appareils dépend donc de vous."
+    },
+    "cmp:google-docs:qa[2][2]": {
+      "h": "f29e3ff575b9",
+      "t": "Où fonctionne Google Docs"
+    },
+    "cmp:google-docs:qa[3][0]": {
+      "h": "ff44a4bd7e31",
+      "t": "Puis-je travailler hors ligne ?"
+    },
+    "cmp:google-docs:qa[3][1]": {
+      "h": "43ba7fcc090e",
+      "t": "**WordCraft, LibreOffice Writer, ONLYOFFICE et GenOffice Docs fonctionnent tous hors ligne.** Google Docs aussi dans Chrome ou Edge, une fois l’accès hors ligne activé."
+    },
+    "cmp:google-docs:qa[3][2]": {
+      "h": "2ee977ce06e8",
+      "t": "Configurer Google Docs hors ligne"
+    },
+    "cmp:google-docs:qa[4][0]": {
+      "h": "c4c0b79856bc",
+      "t": "Qui devrait rester avec Google Docs ?"
+    },
+    "cmp:google-docs:qa[4][1]": {
+      "h": "5229978e74c1",
+      "t": "**Restez avec Google Docs si vous écrivez avec d’autres personnes la plupart des jours.** Aucune des quatre applications de bureau ne rend le partage d’un brouillon aussi simple."
+    },
+    "cmp:google-docs:qa[4][2]": {
+      "h": "b3f39a11a93e",
+      "t": "Ce qu’inclut Google Docs"
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "Lors de notre premier test, nous n’avons pas pu dire si les différences venaient des applications ou des polices de substitution. Le second test s’est arrêté pendant la configuration, avant que nous puissions vérifier les polices ou noter des fichiers."
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "dd6baf3570e0",
+      "t": "Cette note de vitesse provient de notre test avec Microsoft Word, aux côtés de LibreOffice Writer et ONLYOFFICE. Dans notre test distinct face à Google Docs, WordCraft a obtenu un A."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "pour des documents open source chiffrés de bout en bout modifiables à plusieurs ; des serveurs publics gratuits sont disponibles"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un article de recherche avec des équations dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer a été le plus rapide sur les quatre tâches sur Mac.** Google Docs a mis le plus de temps à remplacer un mot dans tout un long document et à enregistrer un fichier Word, et ONLYOFFICE a été presque aussi lent au remplacement."
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "c304592b229b",
+      "t": "Cinq séries par tâche, trois pour LibreOffice Writer · Mac · 27 et 28 décembre 2026"
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "fc0936708d1e",
+      "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés avec Command-V comme ils le devaient."
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "4afb1eaa7405",
+      "t": "27 décembre 2026 · Nous avons utilisé le même fichier Word dans les deux applications, avec 3,600 courts paragraphes, environ 116,000 mots et aucune image. Google Docs l’a ouvert comme un fichier Word, sans le convertir à son propre format. Nous n’avons pas testé un document au format de Google. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 27.2. Google Docs travaillait en ligne. WordCraft web 0.21.0 tournait à partir d’une copie sur ce Mac. Un script a déposé le fichier dans chaque application.\n\nNous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word. Le remplacement commençait au clic sur Tout remplacer et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes calmes qui ne comptent pas. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Pour WordCraft, ce clic était Enregistrer dans la fenêtre d’enregistrement de Chrome. Nous avons vérifié les mots des 20 fichiers enregistrés.\n\nPour chaque tâche, nous avons retenu le temps médian de cinq séries. Google Docs passait en premier dans les séries 1 et 3, et WordCraft dans les séries 2, 4 et 5. Nous avons écarté deux essais de la quatrième série de Google Docs, l’un parce que la copie du fichier était dans la corbeille et l’autre arrêté pendant le chargement, puis refait la série. Les temps de Google incluent ses serveurs et notre connexion, d’environ 800 Mbps.\n\nNous avons laissé de côté le saut jusqu’à la fin et l’agrandissement de tout le texte, car les deux applications terminaient en moins d’une seconde. Nous avons essayé un fichier deux fois plus long, mais Google Docs ne l’a pas ouvert.\n\nLibreOffice Writer 26.8.4.1 a effectué les mêmes tâches avec le même fichier et sur le même Mac après les deux autres, tôt le 28 décembre, sans alterner avec eux. Il a fait trois séries, chacune avec un profil neuf, et nous avons vérifié les mots de ses fichiers enregistrés."
+    },
+    "cmp:google-docs:add[1].metric": {
+      "h": "acab26212937",
+      "t": "Remplacer, annuler et enregistrer dans Google Docs et trois applications de bureau"
+    },
+    "cmp:google-docs:add[1].scope": {
+      "h": "d63962c323e7",
+      "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
+    },
+    "cmp:google-docs:add[1].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer a remplacé un mot dans tout un long document bien plus vite que GenOffice Docs, ONLYOFFICE et Google Docs.** Les trois applications de bureau l'ont aussi annulé plus vite que Google Docs."
+    },
+    "cmp:google-docs:add[1].method": {
+      "h": "70ea7bbe3e89",
+      "t": "Le 27 décembre 2026, nous avons chronométré Google Docs dans Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 et GenOffice Docs 0.14.1121 sur un Mac avec puce M4 et 16 Go de mémoire. Les quatre ont ouvert le même fichier Word, avec 3 600 courts paragraphes et environ 116 000 mots. Google Docs fonctionnait en ligne. Nous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word du texte remplacé. Le remplacement commençait au clic sur Replace All et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes de calme non comptées. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Nous avons vérifié les mots des 24 fichiers enregistrés. Les applications sont passées dans cet ordre aux séries 1 et 3, et dans l’ordre inverse à la série 2. Chaque tâche retient le temps du milieu."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "7619b173fc81",
+      "t": "Temps médians · cinq séries par tâche, trois pour le remplacement · Mac · 28 décembre 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "378455f98a1f",
+      "t": "Ouvrir, remplacer un mot et enregistrer en PDF et en Word"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer a été le plus rapide sur les quatre tâches sur Mac.** Google Docs a mis le plus de temps à remplacer un mot dans tout un long document et à enregistrer un fichier Word, et ONLYOFFICE a été presque aussi lent au remplacement."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "b9ef77616576",
+      "t": "28 décembre 2026 · Les cinq ont tourné au cours d’une même séance sur un Mac avec puce M4, 16 Go de mémoire et macOS 27.2 : Google Docs dans Chrome 159.0.8154.113, sans connexion à un compte, sur une nouvelle copie partagée par lien à chaque fois ; la version web de WordCraft 0.21.0 dans Chrome, servie depuis le Mac ; LibreOffice Writer 26.8.4.1 ; ONLYOFFICE 10.0.0 ; et GenOffice 0.15.893. L’ordre changeait d’une série à l’autre et nous avons retenu le temps du milieu pour chaque tâche.\n\nL’ouverture, la saisie d’une lettre et les deux exports portaient sur un rapport de 10 pages avec 3 029 mots, 3 tableaux et 4 images. La première tâche additionne l’attente avant l’affichage du rapport et l’attente avant qu’une lettre saisie apparaisse. L’enregistrement d’un PDF ou d’un fichier Word va de la commande au fichier terminé, sans le temps passé dans une fenêtre d’enregistrement. Pour le fichier Word de GenOffice, nous avons aussi retiré la pause avant une seconde boîte demandant de remplacer un fichier, provoquée par notre script. Pour le remplacement, nous avons utilisé un fichier de 116 000 mots et changé « glacier » en « icefield » 3 599 fois, du clic sur Tout remplacer jusqu’à ce que l’écran cesse de changer. Google Docs fonctionnait en ligne : ses temps incluent les serveurs de Google et notre connexion. Les exports de Google Docs ont été irréguliers : sur cinq séries, le PDF a pris d’environ 1,3 à 1,7 seconde et le fichier Word d’environ 1,8 à 2,4. Le remplacement compte trois séries, les autres tâches cinq. Nous avons testé Google Docs sans compte connecté ; avec un compte, il peut se comporter autrement."
+    }
+  }
+}

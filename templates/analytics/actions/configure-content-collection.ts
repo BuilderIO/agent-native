@@ -69,6 +69,11 @@ export default defineAction({
       .describe(
         "How many months back to fill Search Console history, 1 to 16 (default 16, all Search Console keeps). The first run reads the last 90 days; later runs fill older days 90 at a time, and query weeks a few at a time.",
       ),
+    searchConsoleAi: cliBoolean
+      .optional()
+      .describe(
+        "Collect daily clicks and impressions from Google's AI Overviews and AI Mode per page (on by default whenever Search Console is). The API is free.",
+      ),
     searchConsoleQueries: cliBoolean
       .optional()
       .describe(
@@ -147,6 +152,7 @@ export default defineAction({
       searchConsole,
       searchConsoleSites,
       searchConsoleHistoryMonths,
+      searchConsoleAi,
       searchConsoleQueries,
       searchConsoleQueriesPerPage,
       signups,
@@ -183,6 +189,9 @@ export default defineAction({
         sites: searchConsoleSites ?? saved.searchConsole.sites,
         historyMonths:
           searchConsoleHistoryMonths ?? saved.searchConsole.historyMonths,
+      },
+      searchConsoleAi: {
+        enabled: searchConsoleAi ?? saved.searchConsoleAi.enabled,
       },
       searchConsoleQueries: {
         enabled: searchConsoleQueries ?? saved.searchConsoleQueries.enabled,

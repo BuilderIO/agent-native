@@ -129,9 +129,20 @@ moduleApi.syncBuiltinESMExports();
         tasks: measured.a2a.tasks,
         ok: measured.a2a.ok,
         failed: measured.a2a.failed,
+        input_required: measured.a2a.input_required,
         open: measured.a2a.open,
+        scored: measured.a2a.scored,
+        failRate: measured.a2a.failRate,
       },
-      { tasks: 4, ok: 1, failed: 1, open: 2 },
+      {
+        tasks: 4,
+        ok: 1,
+        failed: 1,
+        input_required: 1,
+        open: 2,
+        scored: 3,
+        failRate: 1 / 3,
+      },
     );
     assert.equal("unfinished" in measured.a2a, false);
     const text = spawnSync(
@@ -146,18 +157,19 @@ moduleApi.syncBuiltinESMExports();
     const row = text.stdout
       .split("\n")
       .find(
-        (l) => l.includes("chat-health-terminal-fixture") && l.includes("25%"),
+        (l) => l.includes("chat-health-terminal-fixture") && l.includes("33%"),
       );
-    assert.deepEqual(row?.trim().split(/\s+/).slice(-9, -4), [
+    assert.deepEqual(row?.trim().split(/\s+/).slice(-10, -4), [
       "4",
       "1",
       "1",
+      "1",
       "2",
-      "25%",
+      "33%",
     ]);
     assert.match(
       text.stdout,
-      /fleet: 1\/4 A2A tasks failed; 2 open \(25\.0% failure rate\)/,
+      /fleet: 1\/3 A2A tasks failed; 2 open \(33\.3% failure rate\)/,
     );
     assert.deepEqual(
       measured.reasons.sort((a: { reason: string }, b: { reason: string }) =>

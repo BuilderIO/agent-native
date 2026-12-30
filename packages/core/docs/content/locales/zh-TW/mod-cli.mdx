@@ -1,0 +1,40 @@
+---
+title: "CLI 快速入門"
+description: "在終端機用一個指令為開源應用程式加入 Mod。"
+---
+
+# CLI 快速入門 {#mod-cli}
+
+在終端機為開源應用程式加入 Mod。正在使用程式代理？[Skills](/docs/skills/) 會替你執行。
+
+需要 [Node.js](https://nodejs.org/) 22.18 以上版本，以及設定好姓名和電子郵件的 [Git](https://git-scm.com/)。
+
+## 加入 Mod 並開啟應用程式 {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+按 **Enter** 安裝新副本。瀏覽器會開啟帶有 Mod 的 Excalidraw。若要用 **Ctrl+C** 停止，請加上 `--foreground`。
+
+![貼在奧勒岡海岸之旅 Excalidraw 畫板上的表格。](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## 尋找其他 Mod {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## 移除它 {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+更多操作請見[管理應用程式和 Mod](/docs/mod-cli-manage/) 或 [CLI 參考](/docs/mod-cli-reference/)。
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `an-mod requires Node.js 22.18.0 or newer.` 更新 Node.js 後重新執行指令。
+- 有些應用程式需要更多工具。Ghostty 需要 Xcode 和 Zig，PhotoCraft 需要 Rust。
+- 在 Windows 上，Excalidraw 還需要 Node.js 22 和 Yarn 1.22.22。

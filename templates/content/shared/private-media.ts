@@ -5,6 +5,14 @@
  */
 export const PRIVATE_MEDIA_PATH_PREFIX = "/api/private-media/";
 
+/**
+ * Asks the image route to open the image by its agent link alone, ignoring
+ * any sign-in cookie the browser sends along. A page shown in a chat loads its
+ * images this way, so a link that is missing or has expired shows nothing,
+ * whoever's browser it is.
+ */
+export const PRIVATE_MEDIA_LINK_ONLY_PARAM = "link_only";
+
 const PRIVATE_MEDIA_LINK =
   /\/api\/private-media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?![0-9a-f-])/gu;
 

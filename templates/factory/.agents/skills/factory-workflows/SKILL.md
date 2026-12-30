@@ -292,9 +292,9 @@ save and a dry run never posts, so a name there only fails on the first live
 run.
 
 A Slack report's `item.author` is a user id (`U0123ABCD`), never an email. A
-step that needs the person's address (Builder's `userEmail`) reads it first with
-a Lookup `slack.getUserEmail`: `userId` is `item.author`, and `fallbackEmail`
-is `settings.triageOwnerEmail`. Read `nodes.<lookup>.email`; it is always an
+step that needs the person's address reads it first with a Lookup
+`slack.getUserEmail`: `userId` is `item.author`, and `fallbackEmail` is
+`settings.triageOwnerEmail`. Read `nodes.<lookup>.email`; it is always an
 address, and `emailSource` says `slack` or `fallback`. The fallback is used only
 when Slack says the person has no email. A lookup that failed (a connection
 without the `users:read.email` scope, an unknown id, Slack down) fails the
@@ -433,11 +433,9 @@ supplies `externalRef`, `url`, `status` and `projectId` and not `accepted` or
 `branchName`, because a receipt keeps only the fields that name a thing: read
 `externalRef`.
 
-- **Bind `userEmail` to a reporter's email, never to `item.author`.** On a Slack
-  report `item.author` is a user id, and Builder looks `userEmail` up against its
-  Space members. Put a `slack.getUserEmail` Lookup before the start (see Slack
-  channels) and bind `nodes.<lookup>.email`. For a group the start is for its
-  first report's reporter.
+- **Leave `userEmail` ("Requested by") unbound.** It is deprecated and not sent:
+  Builder attributes every task to the account whose Builder connection Factory
+  uses, and refuses a request naming anyone else.
 - **Bind `reports` on every `builder.start`** (`item.reports` for a group, `item.id` for one item). Factory reads each report from its inbox and adds its headline, author, link and text after the task your instruction writes, so never have the model copy the report; a start with no report to read is refused.
 - **Never compare the name you asked for with the one Builder returned.** A
   check that `externalRef` equals the asked name turns away every real start.

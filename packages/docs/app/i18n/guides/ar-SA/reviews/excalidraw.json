@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:excalidraw:title": {
+      "h": "85173fa2ace4",
+      "t": "مراجعة Excalidraw لعام 2027: هل يمكنه أن يحل محل Miro؟"
+    },
+    "rev:excalidraw:edition": {
+      "h": "d90c24e07460",
+      "t": "23 ديسمبر 2026 · محرر Excalidraw المجاني على الويب"
+    },
+    "rev:excalidraw:choice": {
+      "h": "98354e5b0874",
+      "t": "بديل مجاني ومفتوح المصدر لـ Miro بمظهر مرسوم يدويًا"
+    },
+    "rev:excalidraw:reason": {
+      "h": "42ad6e98fb04",
+      "t": "**اختر Excalidraw لرسم سريع.** لدى Miro أدوات أكثر لإدارة ورشة عمل ومتابعة العمل بعدها."
+    },
+    "rev:excalidraw:headline": {
+      "h": "a78c6de1b911",
+      "t": "كيف تبدو تجربة استخدام Excalidraw مقارنةً بـ Miro؟"
+    },
+    "rev:excalidraw:body": {
+      "h": "99a3dc0fdcce",
+      "t": "**يحافظ Excalidraw على وضوح مساحة الرسم إلى أن تختار شكلًا لتعديله.** يدرج Miro الجداول والمستندات ضمن أدوات لوح العمل، بينما يترك لك Excalidraw متابعة المهام في مكان آخر بعد الاجتماع."
+    },
+    "rev:excalidraw:result": {
+      "h": "4e8a669e6d99",
+      "t": "يساعدك البحث في العثور على الخطوة المناسبة لتعديلها من دون تفحّص الرسم كله."
+    },
+    "rev:excalidraw:snag": {
+      "h": "078cf795ea92",
+      "t": "أفاد أحد المستخدمين بأن الأسهم تتصل بالمربع الخطأ. وتقترح تلميحة الأداة في Excalidraw الضغط على Ctrl لمنع ذلك."
+    },
+    "rev:excalidraw:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:excalidraw:tradeoff": {
+      "h": "2897316d78dc",
+      "t": "تمنحك مكتبات الأشكال في Excalidraw نقطة بداية للرسم. **يقدّم Miro المزيد من خلال القوالب ولوحات المهام والشرائح**، ما يتيح للفريق إنجاز المزيد من المشروع على اللوح نفسه."
+    },
+    "rev:excalidraw:takeaway": {
+      "h": "f7988014de0e",
+      "t": "**اختر Excalidraw لوضع خطة مع مجموعة صغيرة.** يمكن للضيوف الانضمام إلى جلسة مجانية عبر رابط من دون حساب.\n\nيمكنك تحريك الخطوات كلما تغيّرت الخطة.\n\n**احتفظ بـ Miro لورش العمل التي تتضمن تصويتًا ومؤقتًا**، أو عندما يحتاج الفريق إلى الرجوع إلى لوحة مليئة بالمهام والمستندات."
+    },
+    "rev:excalidraw:feedback": {
+      "h": "af0fe023cd7c",
+      "t": "انضممنا إلى الرسم المجاني نفسه في ملفي Chrome غير مسجلين الدخول على جهاز Mac واحد. وأعاد الضيف فتح الرابط خلال ثوانٍ بينما بقي المضيف متصلاً. وبالنسبة إلى العمل دون اتصال، تحققنا من وثائق Excalidraw وشيفرته."
+    },
+    "rev:excalidraw:desc": {
+      "h": "a956f520950e",
+      "t": "Excalidraw سبورة مجانية بمظهر مرسوم يدويًا، تحوّل مخططًا انسيابيًا قصيرًا إلى مربعات يمكنك تحريكها. يوفّر Miro التصويت ومؤقّتًا لورش العمل ضمن الخطط المدفوعة."
+    },
+    "rev:excalidraw:v.intro": {
+      "h": "5a5944724d27",
+      "t": "يُعد **Excalidraw** خيارًا مناسبًا للرسم التخطيطي مع أعضاء الفريق. بالنسبة لورشة عمل تتضمن تصويتات ومؤقتات، ستحتاج إلى أداة أخرى بجانبه."
+    },
+    "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**ينضم الضيوف عبر رابط ويرسمون دون حساب.**"
+    },
+    "rev:excalidraw:v.good[1]": {
+      "h": "4b5cfbc59391",
+      "t": "**ابدأ بمخطط أولي.** حوّل مخطط Mermaid انسيابيًا قصيرًا إلى أشكال يمكنك تعديلها."
+    },
+    "rev:excalidraw:v.good[2]": {
+      "h": "c9252bcad33f",
+      "t": "**أبرز قرارًا واحدًا.** غيّر لون مربع واحد وحدوده من دون إعادة تنسيق المخطط كله."
+    },
+    "rev:excalidraw:v.good[3]": {
+      "h": "835b33fd8dac",
+      "t": "**شارك نسخة ثابتة.** تتيح لك صيغتا PNG وSVG تصدير المخطط ليتمكن الآخرون من رؤيته من دون فتح المحرر."
+    },
+    "rev:excalidraw:v.bad[0]": {
+      "h": "762f7a76d504",
+      "t": "**يحتفظ Excalidraw المجاني برسم واحد فقط في المتصفح.** قد يمحو مسح بيانات المتصفح ذلك الرسم، وتتطلب المجلدات عبر الإنترنت Plus."
+    },
+    "rev:excalidraw:v.bad[1]": {
+      "h": "98212befda3b",
+      "t": "**تحتاج ورشة العمل إلى أدوات إضافية.** لا تتضمن الخطة المجانية من Excalidraw التصويت أو المؤقّت. ستحتاج إلى احتساب الأصوات ومتابعة الوقت بنفسك."
+    },
+    "rev:excalidraw:v.bad[2]": {
+      "h": "470e48f66ade",
+      "t": "**تنسيق النص محدود.** يمكنك جعل الخطوط مستقيمة واختيار خط بسيط، لكن لا يمكنك جعل كلمة واحدة بخط عريض داخل تسمية."
+    },
+    "rev:excalidraw:v.bad[3]": {
+      "h": "f77129582b7c",
+      "t": "**احتفظ بنسخك الأصلية في Miro.** إذا كنت لا تزال بحاجة إلى تعديل لوحة، فأبقها في Miro وابدأ رسمك التالي في Excalidraw."
+    },
+    "rev:excalidraw:slides[0].alt": {
+      "h": "bf9e841e49f9",
+      "t": "مخطط تدفق في Excalidraw يوضح ما يقوم به فريق العمليات وطاقم الطائرة والركاب عند تأخر رحلة جوية"
+    },
+    "rev:excalidraw:slides[1].alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "rev:excalidraw:slides[1].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "مخطط تدفق لصلاحية الوصول برابط مشترك في Excalidraw. يُسحب المعين Has access? إلى الأسفل مع تباع الأسهم الثلاثة المرتبطة به جميعها، ثم يُتراجع عنه إلى البداية."
+    },
+    "rev:excalidraw:method[0][0]": {
+      "h": "06d76198e07f",
+      "t": "تستند معلوماتنا عن Miro إلى صفحاته الرسمية وآراء مستخدميه. والأسعار مأخوذة من الخطط التي يقدّمها كل مطوّر."
+    },
+    "rev:excalidraw:method[1][0]": {
+      "h": "3002e55bf0c8",
+      "t": "تأتي معظم آراء المستخدمين عن Excalidraw من Hacker News، حيث يجتمع المبرمجون."
+    },
+    "rev:excalidraw:method[2][0]": {
+      "h": "7953db50480d",
+      "t": "صدرت تحديثات Miro في 11 شهرًا على الأقل من أصل 12 شهرًا. يسجّل Homebrew الإصدار 0.11.134 بتاريخ March 1, 2026. لم نتمكن من التحقق من يناير، لكن التقييم يظل A في كلتا الحالتين."
+    },
+    "rev:excalidraw:compat.heading": {
+      "h": "874b2fe02e1e",
+      "t": "هل يمكن لزميلك متابعة الرسم في Excalidraw؟"
+    },
+    "rev:excalidraw:compat.body": {
+      "h": "a46e236b195c",
+      "t": "**فعّل Embed scene إذا احتاج أحد زملائك إلى تعديل ملف PNG أو SVG في Excalidraw.** عند تفعيله، تمكّنا من تغيير النص وتحريك المستطيل بشكل منفصل في كلتا الصيغتين. وعند إيقافه، لم نتمكن إلا من تحريك الرسم ككتلة واحدة."
+    },
+    "rev:excalidraw:compat.evidence": {
+      "h": "e7f9699633a3",
+      "t": "ما الذي يمكن تصديره من كل خطة في Excalidraw"
+    },
+    "rev:excalidraw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي ترسله"
+    },
+    "rev:excalidraw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:excalidraw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:excalidraw:compat.table.row[0].c[0]": {
+      "h": "b2c506e57c95",
+      "t": "قابل للتحرير عند تفعيل Embed scene"
+    },
+    "rev:excalidraw:compat.table.row[0].c[1]": {
+      "h": "9a8ae37b1a76",
+      "t": "اسحب ملف PNG أو SVG وأفلته على لوحة Excalidraw فارغة. من دون المشهد المضمّن، يتحرك الرسم كصورة واحدة."
+    },
+    "rev:excalidraw:compat.table.row[1].c[0]": {
+      "h": "b79c23205215",
+      "t": "10 من 10 فُتحت"
+    },
+    "rev:excalidraw:compat.table.row[1].c[1]": {
+      "h": "1c9738839365",
+      "t": "الصق النص في أداة Mermaid في Excalidraw للحصول على مربعات وأسهم قابلة للتحرير. استخدمنا ملفات منشورة بالصيغة التي يصدرها Miro ولم نختبر رحلة العودة."
+    },
+    "rev:excalidraw:compat.table.row[2].c[0]": {
+      "h": "91d046eb5129",
+      "t": "لم يتحدّث النص الأصلي"
+    },
+    "rev:excalidraw:compat.table.row[2].c[1]": {
+      "h": "6df8382c1420",
+      "t": "**حافظ على تحديث نص Mermaid بشكل منفصل.** لن يحدّث تحرير مخطط مُحوّل نص Mermaid الأصلي (في تحققنا باستخدام مكتبة تحويل Excalidraw، ترك تغيير تسمية النص المصدر دون تغيير)."
+    },
+    "rev:excalidraw:story:join-without-signing-up.heading": {
+      "h": "2a1e77ec09d9",
+      "t": "هل النسخة المجانية كافية لاجتماع الفريق؟"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
+      "h": "981a4fd6258e",
+      "t": "**يمكن للضيوف الانضمام برابط والرسم من دون حساب.** يقول Excalidraw إنه يشفر الجلسات المشتركة من الطرف إلى الطرف."
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
+      "h": "bbe46c4e0600",
+      "t": "ظهر شكل رسمه الضيف على لوحة المضيف. وعندما أغلق الضيف علامة التبويب وأعاد فتح الرابط، كان الشكل لا يزال موجوداً. وبقي المضيف متصلاً، لذا لا يمكننا القول بما يحدث بعد مغادرة الجميع."
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
+      "h": "f626bba9dd3f",
+      "t": "يوفر Miro تحرير الزوار من خطة Starter فصاعدًا. وتتيح لك أدوات ورش العمل المدفوعة تشغيل مؤقت وجمع الأصوات."
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
+      "h": "e276c44e1888",
+      "t": "إذا كان العميل يحتاج إلى المشاهدة فقط، يوفّر Excalidraw رابطًا للقراءة فقط. أما الرابط المباشر للمشاهدة فقط فيتطلب Plus."
+    },
+    "rev:excalidraw:story:typed-flowchart.heading": {
+      "h": "d44bdf74fa2a",
+      "t": "هل يمكنك تحويل خطة مكتوبة إلى مخطط قابل للتعديل؟"
+    },
+    "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
+      "h": "9a26943baec5",
+      "t": "**يحوّل Excalidraw مخطط Mermaid انسيابيا بسيطا إلى أشكال قابلة للتحرير.** عندما ننقل صندوق «طلب الوصول»، يتبعه سهم «لا»."
+    },
+    "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
+      "h": "9f55d946fd0e",
+      "t": "للعرض التقديمي، يمكنك إنهاء المخطط على اللوحة. إن احتفظ فريقك بالمخطط في مستند، حرّر نص Mermaid هناك أولا."
+    },
+    "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
+      "h": "3121853408aa",
+      "t": "لا تحدّث تعديلات اللوحة مصدر Mermaid. عندما غيّرنا تسمية في مكتبة تحويل Excalidraw، بقي النص الأصلي كما هو."
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[1]": {
+      "h": "22db1a8c3191",
+      "t": "محول Mermaid في Excalidraw"
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:excalidraw:story:typed-flowchart.clip.alt": {
+      "h": "4153e8faa828",
+      "t": "لوحة Excalidraw فارغة حيث يؤدي فتح Mermaid to Excalidraw إلى معاينة مخطط انسيابي من أربع خطوات Brief وDraft وReview وShip وإدراجه كأشكال قابلة للتحرير على اللوحة، ثم يمسح التراجع اللوحة عائدة إلى البداية"
+    },
+    "rev:excalidraw:story:customer-ready.heading": {
+      "h": "06ee05065cb8",
+      "t": "هل الرسم واضح بما يكفي لإرساله إلى عميل؟"
+    },
+    "rev:excalidraw:story:customer-ready.b[0].t[0]": {
+      "h": "69be926c74ea",
+      "t": "**يفتح الرسم المجال لإبداء الآراء حول تصميم غير مكتمل.** يقول أحد مستخدمي Excalidraw إن المظهر «يوضح أن التصاميم أولية وليست مخططات نهائية»."
+    },
+    "rev:excalidraw:story:customer-ready.b[1].t[0]": {
+      "h": "212b881e6b45",
+      "t": "هنا يكون السؤال الأول للعميل هو من يجب أن يتعامل مع انقطاع. للتسليم النهائي، يمكنك تقويم الخطوط واختيار خط بسيط. لا يمكنك جعل كلمة واحدة عريضة داخل تسمية، لكن يمكنك تمييز خطوة كاملة. حدد مربعين وغيّر لون الحدود لتلوين كلا الإطارين وتسمياتهما في الوقت نفسه."
+    },
+    "rev:excalidraw:story:customer-ready.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:excalidraw:story:customer-ready.credit[1]": {
+      "h": "6b45f1eda877",
+      "t": "المستخدم الذي يفضّل المظهر الأولي"
+    },
+    "rev:excalidraw:story:customer-ready.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.heading": {
+      "h": "d1d0ead5cbb1",
+      "t": "هل تبقى الأسهم متصلة عندما تنقل خطوة؟"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
+      "h": "2ce3f5429059",
+      "t": "انقل صندوق Triage إلى الأعلى و**يتبعه كلا السهمين.** تبقى الروابط إلى File report وShip fix سليمة. Miro أنسب إن احتاج الفريق أيضا إلى تتبع المهام الناتجة على اللوحة."
+    },
+    "rev:excalidraw:story:many-drawings.heading": {
+      "h": "4dcf7f646e24",
+      "t": "أين تحتفظ بمجموعة من الرسومات؟"
+    },
+    "rev:excalidraw:story:many-drawings.b[0].t[0]": {
+      "h": "28e6a815f064",
+      "t": "**تحتفظ خطة Miro المجانية بثلاث لوحات قابلة للتحرير، مما يسهل مراجعتها كل أسبوع.** يتذكر Excalidraw المجاني رسمًا واحدًا فقط في المتصفح، بينما تضيف Plus مجلدات عبر الإنترنت."
+    },
+    "rev:excalidraw:story:many-drawings.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:excalidraw:story:many-drawings.credit[1]": {
+      "h": "a7967142a299",
+      "t": "ما الذي يتضمنه الإصدار المجاني من Excalidraw وPlus"
+    },
+    "rev:excalidraw:story:many-drawings.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:excalidraw:story:many-drawings.credit[3]": {
+      "h": "70eb4a40bd8d",
+      "t": "خطط Miro"
+    },
+    "rev:excalidraw:story:many-drawings.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:excalidraw:qa[0][0]": {
+      "h": "c0908439652a",
+      "t": "هل Excalidraw مجاني فعلًا؟"
+    },
+    "rev:excalidraw:qa[0][1]": {
+      "h": "a71b87442e1f",
+      "t": "**نعم.** يمكنك بدء الرسم دون تسجيل الدخول. يدرج Excalidraw التعاون ضمن خطته المجانية. تبلغ تكلفة Excalidraw Plus مبلغ $6 شهريًا لكل شخص عند الدفع سنويًا، أو $7 عند الدفع شهريًا. ويضيف المجلدات والتعليقات والعروض التقديمية والتخزين السحابي والتصدير إلى PDF وPowerPoint."
+    },
+    "rev:excalidraw:qa[0][2]": {
+      "h": "7599f53b9d6b",
+      "t": "أسعار Excalidraw"
+    },
+    "rev:excalidraw:qa[1][0]": {
+      "h": "cd25e6d0b38b",
+      "t": "هل ينبغي للفريق اختيار Excalidraw Plus أم Miro؟"
+    },
+    "rev:excalidraw:qa[1][1]": {
+      "h": "ef828cb4b950",
+      "t": "**اختاروا بحسب احتياجات الفريق.** يضيف Excalidraw Plus المجلدات والتعليقات. ويتيح Miro التصويت والمؤقت بدءًا من Starter."
+    },
+    "rev:excalidraw:qa[1][2]": {
+      "h": "70eb4a40bd8d",
+      "t": "خطط Miro"
+    },
+    "rev:excalidraw:qa[2][0]": {
+      "h": "cf81a663be64",
+      "t": "هل يمكن أن أفقد عملي في Excalidraw؟"
+    },
+    "rev:excalidraw:qa[2][1]": {
+      "h": "db5c3c0ea83a",
+      "t": "**نعم، إذا اعتمدت على المتصفح وحده.** قد يمحو مسح بيانات متصفحك الرسم الوحيد الذي يحتفظ به."
+    },
+    "rev:excalidraw:qa[2][2]": {
+      "h": "9097373b4ebc",
+      "t": "ما الذي يتضمنه الإصدار المجاني من Excalidraw"
+    },
+    "rev:excalidraw:qa[3][0]": {
+      "h": "be413c4be091",
+      "t": "هل يمكنني استخدام Excalidraw للعمل الخاص؟"
+    },
+    "rev:excalidraw:qa[3][1]": {
+      "h": "ea8b15fe1785",
+      "t": "يذكر Excalidraw أن جلساته المباشرة مشفّرة من طرف إلى طرف. أبقِ الدعوة ضمن المجموعة. يشرح دليل الاستضافة الذاتية الإعداد الإضافي اللازم لتشغيل الجلسات المشتركة على خادمك الخاص."
+    },
+    "rev:excalidraw:qa[3][2]": {
+      "h": "97995c821d3b",
+      "t": "تشغيل Excalidraw على خادمك الخاص"
+    },
+    "rev:excalidraw:qa[4][0]": {
+      "h": "f0f21260894f",
+      "t": "هل يعمل Excalidraw دون اتصال بالإنترنت؟"
+    },
+    "rev:excalidraw:qa[4][1]": {
+      "h": "6153e1e226b3",
+      "t": "**يذكر Excalidraw دعم العمل دون اتصال لتطبيق الويب الخاص به.** نجا رسمنا من إعادة التحميل أثناء الاتصال، رغم أننا لم نختبر إعادة التحميل دون اتصال."
+    },
+    "rev:excalidraw:qa[4][2]": {
+      "h": "b263ba30e2c9",
+      "t": "ميزات Excalidraw"
+    },
+    "rev:excalidraw:qa[5][0]": {
+      "h": "d24e3cfa8b43",
+      "t": "هل يمكن للذكاء الاصطناعي أن يرسم لي في Excalidraw؟"
+    },
+    "rev:excalidraw:qa[5][1]": {
+      "h": "689456f45705",
+      "t": "يتضمن الإصدار المجاني **ten طلبات ذكاء اصطناعي يوميًا**. ويمكنك أيضًا طلب نص Mermaid من مساعد وإدخاله في أداة Mermaid."
+    },
+    "rev:excalidraw:qa[5][2]": {
+      "h": "834dd145e37b",
+      "t": "حدود الذكاء الاصطناعي في Excalidraw"
+    },
+    "rev:excalidraw:rep:fb[0].love": {
+      "h": "e5b45753cbc3",
+      "t": "**مكان واحد لكل شيء.** تستخدم الفرق Miro للمخططات ومراجعات العمل ومشاركة الأفكار الأولية. ويقول المستخدمون إنه يساعد الجميع على المشاركة."
+    },
+    "rev:excalidraw:rep:fb[0].miss": {
+      "h": "f648a87b40c0",
+      "t": "**العثور على العناصر في اللوحات الكبيرة.** كما تثير التكلفة وأوقات التحميل وكثرة الأدوات بعض الانتقادات."
+    },
+    "rev:excalidraw:rep:fb[0].q[0].text": {
+      "h": "1453930b6b09",
+      "t": "كانت الأداة عمليًا مثل سكين الجيش السويسري، ويمكن استخدامها في مواقف كثيرة جدًا."
+    },
+    "rev:excalidraw:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:excalidraw:rep:fb[0].q[1].text": {
+      "h": "86c23444bf30",
+      "t": "لا أستطيع أبدًا العثور على ما رسمه الآخرون بالسرعة نفسها التي أجد بها نصًا في مستند 1D."
+    },
+    "rev:excalidraw:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "rev:excalidraw:rep:fb[0].q[2].text": {
+      "h": "123f0b4471ec",
+      "t": "أستخدم Miro في العمل، وهو _سيئ جدًا_ مع اتصال إنترنت غير مستقر، مثل الاتصال في القطارات بالمملكة المتحدة."
+    },
+    "rev:excalidraw:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "rev:excalidraw:rep:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**سرعة وراحة.** يفتحها الناس ويرسمون الفكرة ويشاركونها دون مطالبة أي شخص بالتسجيل."
+    },
+    "rev:excalidraw:rep:fb[1].miss": {
+      "h": "a60beda212ca",
+      "t": "**لمسة احترافية أكبر لأعمال العملاء** وطرق أسهل لتنظيم الرسومات وتنسيق النصوص وتوجيه الأسهم."
+    },
+    "rev:excalidraw:rep:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا يتطلب تسجيل الدخول، لذلك استخدمته كثيرًا لمقابلات العمل عن بُعد."
+    },
+    "rev:excalidraw:rep:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "rev:excalidraw:rep:fb[1].q[1].text": {
+      "h": "17507e468d6e",
+      "t": "أتنقل عادةً بين لوحات رقمية مختلفة، وغالبًا ما أجد أن Excalidraw خياري السريع المفضل."
+    },
+    "rev:excalidraw:rep:fb[1].q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk، 2025"
+    },
+    "rev:excalidraw:rep:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "أستخدم excalidraw كثيرًا، ومن الصعب إدارة الرسومات المختلفة."
+    },
+    "rev:excalidraw:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:excalidraw:rep:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "كما أن مظهره غير احترافي جدًا، لذا إذا احتجت يومًا إلى كتابة مخططات موجّهة للعملاء، فستضطر إلى استخدام أدوات متعددة."
+    },
+    "rev:excalidraw:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:excalidraw:note:guests": {
+      "h": "216894a7cf31",
+      "t": "تتيح شيفرة Excalidraw للضيف الانضمام عبر رابط دون حساب. ويتيح Miro تعديل الزوار بدءًا من Starter."
+    },
+    "rev:excalidraw:note:together": {
+      "h": "dcfb45c6eb83",
+      "t": "يتيح كلاهما للأشخاص الرسم على اللوحة نفسها في الوقت نفسه."
+    },
+    "rev:excalidraw:note:templates": {
+      "h": "203559f1400e",
+      "t": "يضم Miro أكثر من 7,000 قالب. ويوفر Excalidraw مكتبات للأشكال."
+    },
+    "rev:excalidraw:note:sticky-notes": {
+      "h": "04bd90bd5f8e",
+      "t": "يتضمن كلاهما أداة للملاحظات اللاصقة."
+    },
+    "rev:excalidraw:note:place-shapes": {
+      "h": "e753e8d3ae7c",
+      "t": "يتيح كلاهما سحب مربع إلى موضعه."
+    },
+    "rev:excalidraw:note:keep-boards": {
+      "h": "d5d83b76bd06",
+      "t": "تتيح الخطة المجانية من Miro تعديل ثلاث لوحات. أما Excalidraw المجاني فيحتفظ برسم واحد في المتصفح. ويضيف Plus المجلدات."
+    },
+    "rev:excalidraw:note:tasks": {
+      "h": "f4963d7c113c",
+      "t": "يتضمن Miro لوحات للمهام."
+    },
+    "rev:excalidraw:note:tables": {
+      "h": "220893709dfe",
+      "t": "يذكر Miro الجداول ضمن ميزاته. وفي إصدار Agent-Native من Excalidraw، يحوّل تعديل Paste table خلايا جداول البيانات المنسوخة إلى جدول قابل للتحرير."
+    },
+    "rev:excalidraw:note:ai": {
+      "h": "fdcf0e097ebe",
+      "t": "يتيح Excalidraw ten طلبات مجانية يوميًا."
+    },
+    "rev:excalidraw:note:offline": {
+      "h": "90508242d027",
+      "t": "يذكر Excalidraw أن تطبيق الويب يدعم العمل دون اتصال بالإنترنت. ويقول Miro إنه لا يخطط لإضافة وضع للعمل دون اتصال."
+    },
+    "rev:excalidraw:note:open-source": {
+      "h": "1c0615c05cbb",
+      "t": "يستخدم Excalidraw ترخيص MIT."
+    },
+    "orig:miro:plans": {
+      "h": "c16180f45e9a",
+      "t": "تتيح لك خطة Miro المجانية **تعديل ثلاثة ألواح**. وتضيف خطة Starter المدفوعة التصويت ومؤقتًا."
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "اطّلع على بدائل Miro"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "للمخططات الرسمية التي تُرسل إلى العملاء"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "للسبورة البيضاء السريعة التي تُفتح دون حساب"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "للفرق التي تستخدم Figma بالفعل"
+    },
+    "gr:reviews/excalidraw:Miro:Compatibility.s": {
+      "h": "2eb83ebf38e7",
+      "t": "لم نختبر هذا. يتطلب حساب Miro."
+    },
+    "gr:reviews/excalidraw:Miro:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "يحوّل كل من Miro وExcalidraw نص Mermaid إلى مخطط بأشكال يمكنك تحريكها."
+    },
+    "rev:excalidraw:compat.table.takeaway": {
+      "h": "fb2f8212d43b",
+      "t": "تغطي الدرجة فتح مخططات Mermaid التدفقية فقط. يمكنك إحضار مخطط تدفقي من Miro، لكن لا يمكنك استيراد لوحة كاملة."
+    },
+    "hl:excalidraw[0].text": {
+      "h": "06b62cede5f7",
+      "t": "يمكنني عقد جلسات رسم على المناديل مع زملائي في الوقت الفعلي…"
+    },
+    "hl:excalidraw[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:excalidraw[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "لا يلزم تسجيل دخول، لذا استخدمته كثيرا لمقابلات العمل عن بعد."
+    },
+    "hl:excalidraw[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:excalidraw[2].text": {
+      "h": "17507e468d6e",
+      "t": "أميل إلى التنقل بين لوحات رقمية مختلفة، وغالبا أجد Excalidraw خياري السريع المفضل."
+    },
+    "hl:excalidraw[2].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk، 2025"
+    },
+    "hl:excalidraw[3].text": {
+      "h": "9e1a29021a2f",
+      "t": "نعم استخدمت Excalidraw لفترة، لكن بمجرد زوال حداثة المظهر المتخطط يصبح برنامج رسم أساسيا جدا."
+    },
+    "hl:excalidraw[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "hl:excalidraw[4].text": {
+      "h": "9eb09db14953",
+      "t": "كان سيكون رائعا لو سهّل Excalidraw إدارة مشاهد متعددة."
+    },
+    "hl:excalidraw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "مخطط انسيابي لفرز الأخطاء من ثلاث خطوات في Excalidraw بعد سحب مربع Triage إلى الأعلى، مع بقاء الأسهم من File report وإلى Ship fix متصلة"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "تذهب تذكرة الدعم إلى المهندس المناوب أثناء الانقطاع وإلى قائمة دعم انتظار عدا ذلك. ينتهي كلا المسارين بالرد على العميل."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "من يجيب عن تذكرة دعم أثناء الانقطاع"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "تطبيق Excalidraw على الويب حيث يؤدي رسم صندوقين مسمىين لـ On-call engineer و Support queue وتحديد كليهما والنقر على عينة Stroke الحمراء إلى تلطيخ كليهما وإطاراتهما ونص تسميتهما بالأحمر دفعة واحدة، ثم تعيد استعادة الأسود والحذف اللوحة الفارغة"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "نافذتان لـ Excalidraw دون تسجيل دخول جنبًا إلى جنب في غرفة مباشرة واحدة، حيث يرسم ضيف صندوق Guest idea يظهر مباشرة على لوحة المضيف، ثم يزيله Undo على كلا الشاشتين"
+    },
+    "rev:excalidraw:perf": {
+      "h": "ce34a9f90f87",
+      "t": "أعاد Excalidraw فتح لوحة مزدحمة على الفور تقريبًا من المتصفح. حمّلها Miro عبر الإنترنت في أكثر من ثلاث ثوانٍ بقليل. قد تبدو اللوحات الأصغر أقرب بكثير في الإحساس."
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "تطبيق Excalidraw على الويب مع مخطط Draft و Review و Publish حيث يفتح حوار Save to ويُظهر خيارات Save to disk و Shareable link و Excalidraw+، ثم يغلق Escape الحوار ويعيد المخطط"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "صدّرنا الرسم نفسه بصيغتي PNG وSVG مع تفعيل Embed scene وإيقافه في تطبيق الويب المستضاف ذاتيًا. شغّلنا Chromium على Linux بشكل منفصل لكل ملف وأفلتناه على لوحة فارغة. لم نستخدم File > Open. ولا يُحتسب في درجة التوافق سوى اختبار Mermaid."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**تابع من حيث توقفت.** ظلّ مربع حرّكته والأسهم المتصلة به في أماكنها بعد إعادة تحميل الصفحة على الإنترنت."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "عند تحريك Request access يبقى سهم No متصلاً به."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "عند تحريك Request access يبقى سهم No متصلاً به."
+    }
+  }
+}

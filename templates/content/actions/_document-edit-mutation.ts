@@ -48,7 +48,10 @@ import {
   unrepresentableBodyError,
   type ContentLiveCopyRebaseInput,
 } from "../server/live-copy/write.js";
-import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
+import {
+  bodyHoldsChanges,
+  mergeDocumentBodyIntents,
+} from "../shared/document-intent-merge.js";
 import {
   resolveDocumentTextEdits,
   type DocumentTextEdit,
@@ -492,6 +495,18 @@ async function performDocumentBodyMutation(
       : args.creativeContext;
     return await db.transaction(async (transaction) => {
       const tx = transaction as unknown as Db;
+      // Before any read: a save that commits between an unlocked read and the
+      // UPDATE below refuses an edit the merge would have placed.
+      const primaryBlocksFields = await lockPrimaryBlocksFields(
+        tx,
+        args.documentId,
+      );
+      // The page may have switched since the gate above chose this path.
+      await lockLegacyBodyWrites(tx, [args.documentId], {
+        operation: "edit-document",
+        routed: true,
+        content: null,
+      });
       const concurrent = await readReplay(tx);
       if (concurrent) return concurrent;
 
@@ -593,6 +608,24 @@ async function performDocumentBodyMutation(
         incoming: intent,
         priorIntents,
       });
+      // A save that landed while this edit waited for the lock keeps its text:
+      // the merge's order can let an agent replace the same words.
+      if (
+        document.content !== preflightDocument.content &&
+        (merged.status !== "resolved" ||
+          merged.displaced ||
+          !bodyHoldsChanges(
+            preflightDocument.content,
+            merged.content,
+            document.content,
+          ))
+      ) {
+        conflict(
+          "STALE_BASE_REVISION",
+          "The document changed while the edit was committing.",
+          { expectedRevision: args.baseRevision },
+        );
+      }
       const now = nextDocumentUpdatedAt(document.updatedAt);
       const receiptId = crypto.randomUUID();
       if (merged.status === "preservation-required") {
@@ -675,16 +708,6 @@ async function performDocumentBodyMutation(
         operation: "edit-document",
       });
       if (changed) {
-        const primaryBlocksFields = await lockPrimaryBlocksFields(
-          tx,
-          args.documentId,
-        );
-        // The page may have switched since the gate above chose this path.
-        await lockLegacyBodyWrites(tx, [args.documentId], {
-          operation: "edit-document",
-          routed: true,
-          content: null,
-        });
         // Under the row lock, which a person's switch has to wait for.
         await assertAgentsMayEditPagesText(
           tx as unknown as ReturnType<typeof getDb>,

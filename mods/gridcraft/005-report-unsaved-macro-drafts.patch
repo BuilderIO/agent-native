@@ -1,0 +1,79 @@
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 9df2cd0..ed5fec0 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -6,7 +6,19 @@ use super::{
+ impl SheetApp {
+     /// Runs an engine command (or a UI command) and handles UI requests it makes.
+     pub fn run(&mut self, id: &str, params: Json) -> Result<Json, String> {
+-        let r = self.run_command(id, params);
++        let mut r = self.run_command(id, params);
++        // A macro draft lives outside the workbook until applied. Count it only in
++        // its owner's windows, even if a different workbook is in front.
++        if id == "window.list"
++            && let Some(editor) = self.macros.editor.as_ref().filter(|ed| ed.has_unsaved_changes())
++            && let Ok(Json::Array(windows)) = &mut r
++        {
++            for window in windows {
++                if window["doc"] == editor.doc {
++                    window["dirty"] = Json::Bool(true);
++                }
++            }
++        }
+         // This copy leaves the system clipboard alone: note what it holds, so Paste can tell
+         // that GridCraft's copy is newer while that text is still there.
+         if matches!(id, "edit.copy" | "edit.cut") && r.is_ok() {
+diff --git a/crates/ui-egui/tests/it/macro_editor.rs b/crates/ui-egui/tests/it/macro_editor.rs
+index 2756dab..331b2c2 100644
+--- a/crates/ui-egui/tests/it/macro_editor.rs
++++ b/crates/ui-egui/tests/it/macro_editor.rs
+@@ -638,6 +638,49 @@ fn asks_about(h: &Harness, name: &str) -> bool {
+     h.query_by_label_contains(&format!("Save changes to macro “{name}”")).is_some()
+ }
+ 
++#[test]
++fn window_list_counts_only_the_owners_macro_draft() {
++    let mut h = harness();
++    let ctx = h.ctx.clone();
++    let windows = |h: &mut Harness| {
++        use gridcraft_ui_egui::control::{Outcome, handle};
++        let Outcome::Done(reply) = handle(h.state_mut(), &ctx, "window.list", &json!({})) else { panic!() };
++        reply["result"].as_array().unwrap().clone()
++    };
++    let first = h.state().session.active_window().unwrap();
++    let owner = h.state_mut().session.new_window().unwrap();
++    h.run_steps(3);
++    edited_new_macro(&mut h);
++    h.state_mut().session.new_workbook();
++    h.state_mut().session.hide_window(first);
++    h.state_mut().session.hide_window(owner);
++    h.run_steps(3);
++
++    // The front workbook is clean. Only the hidden workbook would lose a draft.
++    let list = windows(&mut h);
++    assert_eq!(list.len(), 3);
++    for id in [first, owner] {
++        assert!(list.iter().any(|w| w["window"] == id && w["hidden"] == true && w["dirty"] == true), "{list:?}");
++    }
++    assert!(list.iter().any(|w| w["active"] == true && w["dirty"] == false));
++
++    h.state_mut().session.unhide_window(owner);
++    h.run_steps(3);
++    gridcraft_ui_egui::macro_editor::request_close(h.state_mut(), false);
++    h.run_steps(3);
++    answer(&mut h, "Don't Save");
++    assert!(windows(&mut h).iter().all(|w| w["dirty"] == false));
++
++    // Applying a draft leaves a workbook edit until the workbook itself is saved.
++    edited_new_macro(&mut h);
++    click(&mut h, "Save");
++    let book = h.state_mut().session.active_mut().unwrap();
++    assert_eq!(book.wb.macros.len(), 1);
++    assert!(book.is_dirty());
++    book.saved = book.wb.clone();
++    assert!(windows(&mut h).iter().all(|w| w["dirty"] == false));
++}
++
+ #[test]
+ fn closing_the_workbook_asks_about_an_unsaved_draft_first() {
+     let mut h = harness();

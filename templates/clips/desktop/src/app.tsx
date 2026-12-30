@@ -737,7 +737,11 @@ export function installAuthFetchInterceptor(): void {
     const targetOrigin = rawUrl
       ? originForUrl(rawUrl, window.location.href)
       : null;
-    if (!targetOrigin || targetOrigin !== currentServerOrigin) {
+    if (
+      !targetOrigin ||
+      (targetOrigin !== currentServerOrigin &&
+        targetOrigin !== originForServer(loadStoredServerUrl()))
+    ) {
       return nativeFetch(input, init);
     }
 
@@ -749,8 +753,12 @@ export function installAuthFetchInterceptor(): void {
     if (!headers.has("X-Request-Source")) {
       headers.set("X-Request-Source", "clips-desktop");
     }
-    if (currentAuthToken && !headers.has("Authorization")) {
-      headers.set("Authorization", `Bearer ${currentAuthToken}`);
+    const authToken = loadStringAllowEmpty(
+      authTokenStorageKey(targetOrigin),
+      targetOrigin === currentServerOrigin ? currentAuthToken : "",
+    ).trim();
+    if (authToken && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${authToken}`);
     }
     // Cookies are only an option from the packaged app. `tauri dev` serves the
     // webview from http://localhost:1420, and the framework deliberately keeps

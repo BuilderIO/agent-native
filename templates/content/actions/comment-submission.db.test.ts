@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const dbPath = join(
@@ -65,6 +64,11 @@ beforeAll(async () => {
   schema = module.schema;
   db = module.getDb();
   await (await import("../server/plugins/db.js")).default(undefined as any);
+  await db.insert(schema.documents).values({
+    id: "receipt-fixture",
+    ownerEmail: "owner@example.test",
+    title: "Fixture",
+  });
   add = (await import("./add-comment.js")).default;
   update = (await import("./update-comment.js")).default;
 }, 60000);
@@ -94,11 +98,10 @@ describe("comment receipts and thread state on PostgreSQL-compatible storage", (
       clientOperationId,
     ]);
     expect(results.filter((result) => result.replayed)).toHaveLength(1);
+    const { storedComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
     expect(
-      await db
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, clientOperationId)),
+      await storedComments((comment) => comment.id === clientOperationId),
     ).toHaveLength(1);
   });
   it("preserves a receipt across post-insert notification failure", async () => {
@@ -135,10 +138,11 @@ describe("comment receipts and thread state on PostgreSQL-compatible storage", (
       expect(results.some((result) => result.status === "fulfilled")).toBe(
         true,
       );
-      const rows = await db
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.threadId, root.id));
+      const { storedComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const rows = await storedComments(
+        (comment) => comment.threadId === root.id,
+      );
       expect(rows.every((row) => row.resolved === 1)).toBe(true);
       await expect(reply()).rejects.toThrow("Reopen the thread");
     },

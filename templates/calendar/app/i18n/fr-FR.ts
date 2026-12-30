@@ -522,7 +522,7 @@ export default {
     add: "Ajouter",
     availability: "Disponibilité",
     availabilityDescription:
-      "Définissez vos heures disponibles pour les réservations.",
+      "Les réservations tiennent compte de l’agenda principal de chaque compte Google connecté. Les agendas secondaires et partagés ne bloquent aucun créneau.",
     availabilitySaved: "Disponibilité enregistrée",
     availabilitySaveFailed: "Échec de l'enregistrement de la disponibilité",
     availabilityUnavailable:

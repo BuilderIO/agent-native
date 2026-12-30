@@ -14,6 +14,7 @@ import {
 const ORIGIN = "https://design.example.com";
 const PROXY = {
   origin: ORIGIN,
+  pageOrigin: ORIGIN,
   route: CANVAS_IMAGE_ROUTE,
   auth: { subject: "subj_-1", exp: 1893456000, token: "tok_-1" },
 };

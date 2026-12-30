@@ -11,6 +11,7 @@ import {
 
 import { getDbExec } from "../db/client.js";
 import { getOrgContext } from "../org/context.js";
+import { referencesSavedKeys } from "../secrets/key-reference.js";
 import {
   resolveKeyReferencesWithRequestScopes,
   validateUrlAllowlist,
@@ -19,6 +20,7 @@ import {
 } from "../secrets/substitution.js";
 import { getSession } from "../server/auth.js";
 import { readBody } from "../server/h3-helpers.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import {
   runWithRequestContext,
   getRequestOrgId,
@@ -744,6 +746,10 @@ async function handleProxy(
   }
   const rawHeaders: Record<string, string> = body.headers || {};
   const rawBody = body.body;
+  if (referencesSavedKeys(rawUrl, rawHeaders, rawBody)) {
+    const privilegedRefusal = privilegedRequestRefusal(event, userEmail);
+    if (privilegedRefusal) return privilegedRefusal;
+  }
 
   let resolvedUrl = rawUrl;
   const parsedHeaders: Record<string, string> = {};

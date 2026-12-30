@@ -98,4 +98,4 @@ faqs:
     - q: 숫자를 믿어도 되나요?
       a: "에이전트는 숫자를 알려 주기 전에 내 데이터에 실시간 쿼리를 실행하고, 쿼리가 실행되지 않은 수치에는 “Unverified”라고 표시해요. 그래도 첫 주 리포트는 팀에 보내기 전에 Google Analytics와 HubSpot과 비교해 보세요."
     - q: Agent-Native Analytics는 GA4나 HubSpot 리포트와 무엇이 다른가요?
-      a: "Google Analytics와 HubSpot은 각자 자기 데이터만 보고해요. Agent-Native Analytics는 질문 하나에 두 곳의 데이터로 평소 말로 답하고, 그 답을 물어보며 다듬을 수 있는 대시보드 하나로 남겨요. 그래서 Analytics는 [에이전틱 앱](https://www.agent-native.com/articles/what-is-an-agent-native-app/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."
+      a: "Google Analytics와 HubSpot은 각자 자기 데이터만 보고해요. Agent-Native Analytics는 질문 하나에 두 곳의 데이터로 평소 말로 답하고, 그 답을 물어보며 다듬을 수 있는 대시보드 하나로 남겨요. 그래서 Analytics는 [에이전틱 앱](https://www.agent-native.com/docs/what-is-agent-native/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."

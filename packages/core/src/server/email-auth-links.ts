@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 
+import { documentBuildIdMetaTag } from "./document-build-id.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -259,7 +260,7 @@ export function emailAuthLinkLandingPage(
   const html = `<!doctype html>
 <html lang="${escapeHtml(locale)}" dir="${direction}">
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8">${documentBuildIdMetaTag()}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(copy.title)}</title>
     <style nonce="${styleNonce}">${EMAIL_AUTH_LINK_LANDING_STYLES}</style>

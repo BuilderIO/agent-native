@@ -1,9 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
 import SharedCodeBlock from "../components/CodeBlock";
 import { CustomizeTemplatePopover } from "../components/CustomizeTemplatePopover";
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { PlansProductMock } from "../components/template-landing/PlansProductMock";
 import { templates, trackEvent } from "../components/TemplateCard";
@@ -116,6 +116,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function PlanTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -139,10 +140,8 @@ export default function PlanTemplate() {
           }
           headingAction={
             <div className="flex w-full min-w-0 flex-wrap items-center gap-3">
-              <a
-                href={firstPartyAppUrl(template.demoUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={downloadPath}
                 className="primary-button"
                 style={{ gap: "4px" }}
                 onClick={() => {
@@ -152,9 +151,8 @@ export default function PlanTemplate() {
                   });
                 }}
               >
-                {t("templateLanding.plan.heroCta")}
-                <IconArrowUpRight size={16} />
-              </a>
+                {t("templatesPage.downloadDesktopApp")}
+              </Link>
               <CustomizeTemplatePopover template={template} />
               <SharedCodeBlock
                 code={template.cliCommand}
@@ -305,9 +303,7 @@ export default function PlanTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl(template.demoUrl)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
               trackEvent("try_live_demo", {
@@ -316,7 +312,7 @@ export default function PlanTemplate() {
               });
             }}
           >
-            {t("templateLanding.plan.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

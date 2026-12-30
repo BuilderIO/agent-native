@@ -278,39 +278,65 @@ describe("WebMCP client", () => {
     });
     expect(executeTool).toHaveBeenCalledWith(
       registeredTool,
-      '{"id":"order-1"}',
-      {},
-    );
-  });
-
-  it("passes object input to the Codex page adapter", async () => {
-    const registeredTool = {
-      name: "get-order",
-      description: "Read an order",
-      inputSchema: { type: "object" },
-      window,
-      origin: "https://shop.example",
-    };
-    const executeTool = vi.fn(async () => ({ status: "shipped" }));
-    const client = createAgentNativeWebMcpClient({
-      document: documentWithModelContext({
-        registerTool: vi.fn(async () => {}),
-        getTools: vi.fn(async () => [registeredTool]),
-        executeTool,
-        codexExecuteTool: vi.fn(),
-      }),
-    });
-
-    const [tool] = await client.listTools();
-    await expect(client.executeTool(tool, { id: "order-1" })).resolves.toEqual({
-      status: "shipped",
-    });
-    expect(executeTool).toHaveBeenCalledWith(
-      registeredTool,
       { id: "order-1" },
       {},
     );
   });
+
+  it.each([
+    { host: "legacy native", prototype: true, expected: "string" },
+    { host: "unmarked adapter", prototype: false, expected: "object" },
+    {
+      host: "Codex execute",
+      prototype: true,
+      codex: "codexExecuteTool",
+      expected: "object",
+    },
+    {
+      host: "Codex listing",
+      prototype: true,
+      codex: "codexGetTools",
+      expected: "object",
+    },
+    { host: "MCP-B", prototype: false, polyfill: true, expected: "string" },
+    {
+      host: "MCP-B with Codex helpers",
+      prototype: true,
+      codex: "codexGetTools",
+      polyfill: true,
+      expected: "string",
+    },
+  ])(
+    "uses the $host input contract for a two-argument method",
+    async ({ prototype, polyfill, codex, expected }) => {
+      const tool = { name: "get-order", description: "Read an order" };
+      const executeTool = vi.fn(async (_tool: unknown, input: unknown) => {
+        expect(typeof input).toBe(expected);
+        return typeof input === "string" ? JSON.parse(input) : input;
+      });
+      const client = createAgentNativeWebMcpClient({
+        document: {
+          defaultView: {
+            ModelContext: {
+              prototype: { executeTool: prototype ? executeTool : vi.fn() },
+            },
+            navigator: { userAgent: "Chrome/155.0.0.0" },
+          },
+          modelContext: {
+            registerTool: vi.fn(),
+            getTools: vi.fn(async () => [tool]),
+            executeTool,
+            ...(polyfill && { __isWebMCPPolyfill: true }),
+            ...(codex && { [codex]: vi.fn() }),
+          },
+        } as unknown as Document,
+      });
+
+      const input = { id: "order-1" };
+      await expect(client.executeTool(tool, input)).resolves.toEqual(input);
+      expect(executeTool).toHaveBeenCalledOnce();
+    },
+  );
 
   it("refreshes the live descriptor and preserves structured results", async () => {
     const staleTool = {
@@ -343,7 +369,7 @@ describe("WebMCP client", () => {
     await expect(client.executeTool(tool)).resolves.toEqual({
       title: "Fresh order",
     });
-    expect(executeTool).toHaveBeenCalledWith(freshTool, "{}", {});
+    expect(executeTool).toHaveBeenCalledWith(freshTool, {}, {});
   });
 
   it("executes the approved descriptor after a concurrent listing", async () => {
@@ -376,7 +402,7 @@ describe("WebMCP client", () => {
     await client.listTools();
 
     await expect(client.executeListedTool(approvedTool)).resolves.toBe("first");
-    expect(executeTool).toHaveBeenCalledWith(firstTool, "{}", {});
+    expect(executeTool).toHaveBeenCalledWith(firstTool, {}, {});
   });
 
   it("rejects duplicate tool names from the same origin", async () => {
@@ -1055,7 +1081,7 @@ describe("WebMCP page helper", () => {
     });
     expect(executeTool).toHaveBeenCalledWith(
       registeredTool,
-      '{"id":"order-1"}',
+      { id: "order-1" },
       {},
     );
   });
@@ -1197,6 +1223,36 @@ describe("WebMCP page helper", () => {
       error: "boom",
       attempts: 1,
     });
+  });
+
+  it("does not retry a page-helper execution that reports an input parse error", async () => {
+    readyStatus(1);
+    const executeTool = vi.fn(async () => {
+      throw new Error("Failed to parse input after updating order");
+    });
+    const helper = createAgentNativeWebMcpPageHelper({
+      document: documentWithModelContext({
+        registerTool: vi.fn(async () => {}),
+        getTools: vi.fn(async () => [
+          {
+            name: "update-order",
+            description: "Update an order",
+            window,
+            origin: "https://shop.example",
+          },
+        ]),
+        executeTool,
+      }),
+    });
+
+    const outcome = await helper.call("update-order");
+    expect(outcome).toMatchObject({
+      ok: false,
+      code: "execution-failed",
+      error: "Failed to parse input after updating order",
+      attempts: 1,
+    });
+    expect(executeTool).toHaveBeenCalledOnce();
   });
 
   it("reports not-registered when a tool is missing after registration settles", async () => {
@@ -1809,7 +1865,7 @@ describe("WebMCP page helper", () => {
       { origin: "https://b.example" },
     );
     expect(scoped).toMatchObject({ ok: true, result: "shipped" });
-    expect(executeTool).toHaveBeenCalledWith(toolB, "{}", {});
+    expect(executeTool).toHaveBeenCalledWith(toolB, {}, {});
   });
   it("does not replay an action failure worded like a stale descriptor", async () => {
     readyStatus(1);
@@ -1884,7 +1940,7 @@ describe("WebMCP page helper", () => {
     expect(getTools).toHaveBeenLastCalledWith({
       fromOrigins: ["https://b.example"],
     });
-    expect(executeTool).toHaveBeenCalledWith(toolB, "{}", {});
+    expect(executeTool).toHaveBeenCalledWith(toolB, {}, {});
   });
 
   it("shares one in-flight listing across concurrent tools() and describe() calls", async () => {

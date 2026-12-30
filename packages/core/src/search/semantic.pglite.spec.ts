@@ -129,6 +129,20 @@ async function drain() {
   await search.drainSemanticIndex(registration, Date.now() + 10_000);
 }
 
+function longBody(ending: string): string {
+  const filler = `${"word ".repeat(200)}end.`;
+  return [...Array.from({ length: 38 }, () => filler), ending].join(" ");
+}
+
+async function withChunkLimit(limit: number, test: () => Promise<void>) {
+  registration.semanticChunkLimit = limit;
+  try {
+    await test();
+  } finally {
+    delete registration.semanticChunkLimit;
+  }
+}
+
 async function pendingIds(): Promise<string[]> {
   const { rows } = await run(
     `SELECT resource_id FROM app_resource_changes WHERE consumer = 'search-embeddings' ORDER BY resource_id`,
@@ -158,8 +172,15 @@ async function turnSemanticSearch(orgId: string, enabled: boolean) {
   else await search.forgetSemanticSearchForOrg(orgId);
 }
 
-beforeAll(async () => {
-  vi.stubEnv("DATABASE_URL", "pglite:memory");
+// Setup starts at module load, while Vitest collects this file, so the
+// dynamic imports and the first PGlite queries spend collection time
+// instead of the 30s hook budget. On a contended CI worker those imports
+// plus the PGlite boot are what pushed beforeAll past hookTimeout, which
+// skipped every test in the file. Sibling pglite specs import statically
+// for the same reason; the stub stays ahead of the dynamic imports here
+// because the db client may only be loaded against pglite:memory.
+vi.stubEnv("DATABASE_URL", "pglite:memory");
+const setupPromise = (async () => {
   client = await import("../db/client.js");
   context = await import("../server/request-context.js");
   const { integer, pgTable, text } = await import("drizzle-orm/pg-core");
@@ -248,7 +269,20 @@ beforeAll(async () => {
     if (!migration.run) throw new Error("Expected a run migration.");
     await migration.run(exec());
   }
-});
+})();
+// A setup failure surfaces through beforeAll below; keep the collection
+// phase from reporting it as an unhandled rejection first.
+setupPromise.catch(() => undefined);
+
+// This file's boot (dynamic imports, PGlite WASM first query, tables,
+// seeds, two migrations) stretches several-fold under CI runner contention
+// and exceeded the 30s hook budget even starting at module load, because
+// evaluation finishes almost immediately and the clock measures nearly the
+// whole remaining boot. Give this one hook 4x the global budget so a true
+// hang still fails instead of every contended run timing out.
+beforeAll(async () => {
+  await setupPromise;
+}, 120_000);
 
 afterAll(async () => {
   search.configureSemanticSearch({});
@@ -298,6 +332,84 @@ describe("the meaning lane", () => {
     // The other organization's page matches too, but isn't in this reader's audiences.
     expect(result.hits.map((hit) => hit.id)[0]).toBe("refunds");
     expect(result.hits.map((hit) => hit.id)).not.toContain("other-org");
+  });
+
+  it("embeds a long page past 12 chunks when its registration raises the limit, 32 chunks a call", async () => {
+    const body = longBody("Holiday requests go to your manager.");
+    await withChunkLimit(40, async () => {
+      try {
+        await insertPage("long-call", "Weekly sync", body);
+        await settle();
+        await drain();
+        const chunks = search.semanticChunks(
+          { id: "long-call", title: "Weekly sync", body },
+          40,
+        );
+        expect(chunks.length).toBeGreaterThan(32);
+        expect(chunks.length).toBeLessThan(40);
+        const calls = embedCalls.filter((call) =>
+          call.texts.some((text) => text.startsWith("Weekly sync")),
+        );
+        expect(calls.map((call) => call.texts.length)).toEqual([
+          32,
+          chunks.length - 32,
+        ]);
+        expect(
+          store.keys().filter((key) => key.startsWith("wiki/page/long-call/")),
+        ).toHaveLength(chunks.length);
+        const result = await searchAs(
+          { userEmail: "reader@a.com", orgId: "org-a" },
+          "when can I take pto",
+        );
+        expect(result).toMatchObject({ status: "used" });
+        if (result.status !== "used") return;
+        expect(result.hits.map((hit) => hit.id)).toContain("long-call");
+      } finally {
+        await run(`DELETE FROM pages WHERE id = 'long-call'`);
+        await settle();
+        await drain();
+      }
+    });
+    expect(
+      search.semanticChunks({ id: "long-call", title: "Weekly sync", body }),
+    ).toHaveLength(12);
+  });
+
+  it("sends a long page's calls together, so it takes about as long as one", async () => {
+    const body = longBody("Holiday requests go to your manager.");
+    const embed = family.embed;
+    let inFlight = 0;
+    let most = 0;
+    family.embed = async (inputs, purpose, options) => {
+      inFlight += 1;
+      most = Math.max(most, inFlight);
+      try {
+        return await embed(inputs, purpose, options);
+      } finally {
+        inFlight -= 1;
+      }
+    };
+    await withChunkLimit(40, async () => {
+      try {
+        await insertPage("together", "Weekly sync", body);
+        await settle();
+        await drain();
+        expect(most).toBe(2);
+        expect(
+          store.keys().filter((key) => key.startsWith("wiki/page/together/")),
+        ).toHaveLength(
+          search.semanticChunks(
+            { id: "together", title: "Weekly sync", body },
+            40,
+          ).length,
+        );
+      } finally {
+        family.embed = embed;
+        await run(`DELETE FROM pages WHERE id = 'together'`);
+        await settle();
+        await drain();
+      }
+    });
   });
 
   it("drops matches below the model's similarity floor", async () => {
@@ -2033,6 +2145,48 @@ describe("with an indexing budget every server shares", () => {
     } finally {
       await cleanUp("paced-");
     }
+  });
+
+  it("takes every call a long page needs from the budget at once, so a page that doesn't fit waits whole", async () => {
+    const ids = ["budget-long-1", "budget-long-2"];
+    const purposes: string[] = [];
+    const paced = budgeted(
+      async (inputs, purpose, options) => {
+        purposes.push(purpose);
+        return family.embed(inputs, purpose, options);
+      },
+      undefined,
+      3,
+    );
+    await withChunkLimit(40, async () => {
+      for (const id of ids) {
+        await insertPage(id, "Budget sync", longBody("New laptops arrive."));
+      }
+      await settle();
+      resolveTo(() => paced);
+      try {
+        await drain();
+        expect(purposes).toEqual(["document", "document"]);
+        const first = embedded(ids);
+        expect(first).toHaveLength(1);
+        expect(await waiting("budget-long-", 1)).toEqual(
+          ids.filter((id) => !first.includes(id)),
+        );
+
+        await passTime();
+        await settle();
+        await drain();
+        expect(embedded(ids)).toEqual(ids);
+        expect(purposes).toEqual([
+          "document",
+          "document",
+          "document",
+          "document",
+        ]);
+      } finally {
+        await cleanUp("budget-long-");
+      }
+    });
   });
 
   it("holds indexing back on every server when a search is rate limited, so the next searches get the provider", async () => {

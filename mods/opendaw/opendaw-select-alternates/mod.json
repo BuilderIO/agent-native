@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opendaw-select-alternates",
+  "app": "opendaw",
+  "title": "Select alternates",
+  "description": "Select every second hi-hat in one move and soften the offbeats together.",
+  "summary": "Select every second hi-hat in one move and soften the offbeats together.",
+  "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Select alternates to the Piano Roll note menu and Edit menu. Select every second, third or fourth note in time order. Use the clicked pitch for a single note, the selected notes for a group or the whole clip when nothing is selected. Let me invert the selection and adjust timing or velocity with the usual controls."
+  }
+}

@@ -1,0 +1,40 @@
+---
+title: "CLI 빠른 시작"
+description: "터미널 명령 하나로 오픈 소스 앱에 Mod를 추가하세요."
+---
+
+# CLI 빠른 시작 {#mod-cli}
+
+터미널에서 오픈 소스 앱에 Mod를 추가합니다. 코딩 에이전트를 쓰나요? [Skills](/docs/skills/)가 대신 실행합니다.
+
+[Node.js](https://nodejs.org/) 22.18 이상과 이름·이메일을 설정한 [Git](https://git-scm.com/)이 필요합니다.
+
+## Mod를 추가하고 앱 열기 {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+**Enter**를 눌러 새 사본을 설치합니다. 브라우저에서 Mod가 적용된 Excalidraw가 열립니다. **Ctrl+C**로 멈추려면 `--foreground`를 추가하세요.
+
+![오리건 해안 여행에 관한 Excalidraw 보드에 붙여넣은 표.](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## 다른 Mod 찾기 {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## 제거하기 {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+더 알아보려면 [앱과 Mod 관리](/docs/mod-cli-manage/) 또는 [CLI 참조](/docs/mod-cli-reference/)를 보세요.
+
+## 문제가 있을 때 {#if-something-goes-wrong}
+
+- `an-mod requires Node.js 22.18.0 or newer.` Node.js를 업데이트한 뒤 명령을 다시 실행하세요.
+- 일부 앱은 도구가 더 필요합니다. Ghostty는 Xcode와 Zig, PhotoCraft는 Rust가 필요합니다.
+- Windows에서 Excalidraw는 Node.js 22와 Yarn 1.22.22도 필요합니다.

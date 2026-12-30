@@ -1,0 +1,244 @@
+diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
+index efd20cf..d7fc6d4 100644
+--- a/crates/ui-egui/src/pageedit.rs
++++ b/crates/ui-egui/src/pageedit.rs
+@@ -4579,6 +4579,8 @@ pub enum Pasted {
+     Inline,
+     /// Rows of cells, the first row being the heading.
+     Table(Vec<Vec<String>>),
++    /// Paragraphs and tab-separated tables copied together.
++    Mixed(Vec<Pasted>),
+     /// One paragraph per line.
+     Paragraphs(Vec<String>),
+     /// Markup: the richest flavour, with the table structure and the marks inside the cells.
+@@ -4667,28 +4669,53 @@ pub fn pasted(text: &str) -> Pasted {
+     if let Some(markdown) = notecraft_formats::pasted_text::markdown(&text) {
+         return Pasted::Markdown(markdown);
+     }
++    // A word processor puts its paragraphs and tab-separated rows in the same
++    // plain-text flavor. Keep the paragraphs outside the table, including blanks.
+     if lines.iter().any(|l| l.contains('\t')) {
+-        let rows: Vec<Vec<String>> = lines.iter().map(|l| l.split('\t').map(|c| c.trim().to_string()).collect()).collect();
+-        let width = rows.iter().map(Vec::len).max().unwrap_or(0);
+-        // A table of one column is a list of lines, not a table. That counts the columns words are
+-        // in, not the tabs: plain text from OneNote can end every line in a tab (#846), and lines
+-        // indented alike start with one, and neither makes a second column.
+-        let filled = (0..width).filter(|&c| rows.iter().any(|r| r.get(c).is_some_and(|cell| !cell.is_empty()))).count();
+-        if filled > 1 {
+-            let rows: Vec<Vec<String>> = rows
+-                .into_iter()
+-                .map(|mut r| {
+-                    r.resize(width, String::new());
+-                    r
+-                })
+-                .collect();
+-            return Pasted::Table(rows);
++        if lines.iter().all(|l| l.contains('\t')) {
++            return tabbed_lines(&lines);
++        }
++        // A single label between rows of the same width belongs to the first
++        // column. A blank line or a change of width separates the tables.
++        let tabs: Vec<_> = lines.iter().map(|line| line.matches('\t').count()).collect();
++        let is_row = |i: usize| {
++            tabs[i] > 0 || (i > 0 && i + 1 < lines.len() && !lines[i].trim().is_empty()
++                && tabs[i - 1] > 0 && tabs[i - 1] == tabs[i + 1])
++        };
++        let mut groups = Vec::new();
++        let mut start = 0;
++        while start < lines.len() {
++            let table = is_row(start);
++            let end = (start + 1..lines.len()).find(|&i| is_row(i) != table).unwrap_or(lines.len());
++            let group = &lines[start..end];
++            groups.push(if table { tabbed_lines(group) } else { Pasted::Paragraphs(group.to_vec()) });
++            start = end;
+         }
+-        return Pasted::Paragraphs(lines.iter().map(|l| l.trim_matches('\t').to_string()).collect());
++        return Pasted::Mixed(groups);
+     }
+     Pasted::Paragraphs(lines)
+ }
+ 
++fn tabbed_lines(lines: &[String]) -> Pasted {
++    let rows: Vec<Vec<String>> = lines.iter().map(|l| l.split('\t').map(|c| c.trim().to_string()).collect()).collect();
++    let width = rows.iter().map(Vec::len).max().unwrap_or(0);
++    // A table of one column is a list of lines, not a table. That counts the columns words are
++    // in, not the tabs: plain text from OneNote can end every line in a tab (#846), and lines
++    // indented alike start with one, and neither makes a second column.
++    let filled = (0..width).filter(|&c| rows.iter().any(|r| r.get(c).is_some_and(|cell| !cell.is_empty()))).count();
++    if filled > 1 {
++        let rows: Vec<Vec<String>> = rows
++            .into_iter()
++            .map(|mut r| {
++                r.resize(width, String::new());
++                r
++            })
++            .collect();
++        return Pasted::Table(rows);
++    }
++    Pasted::Paragraphs(lines.iter().map(|l| l.trim_matches('\t').to_string()).collect())
++}
++
+ thread_local! {
+     /// The blocks last copied from a box in this window, with the Markdown that went on the clipboard
+     /// for them. The clipboard holds only text, so a heading, a link and a diagram copied as Markdown
+@@ -4751,6 +4778,7 @@ pub fn merge_formatting(mut blocks: Vec<Block>) -> Vec<Block> {
+ pub fn pasted_blocks(p: Pasted) -> Vec<Block> {
+     match p {
+         Pasted::Inline => Vec::new(),
++        Pasted::Mixed(groups) => groups.into_iter().flat_map(pasted_blocks).collect(),
+         // The same path an HTML page takes when it is opened, so a pasted table keeps its
+         // cells and a pasted sentence keeps its bold and its links. Other programs' HTML is
+         // cleaned first: browsers, Word and OneNote write emphasis, sizes, colours and lists
+@@ -6919,6 +6947,28 @@ mod tests {
+         assert_eq!(over_marks(&plain, 5), 5);
+     }
+ 
++    #[test]
++    fn word_processor_paragraphs_stay_outside_pasted_tables() {
++        let text = "Harbor before\r\nKite\tRed\r\nSail\tBlue\r\n\r\nHarbor after";
++        let mut expected = pasted_blocks(pasted("Harbor before\nKite\tRed\nSail\tBlue\n\nHarbor after"));
++        let blocks = blocks_to_paste(text);
++        assert_eq!(blocks, expected);
++        assert!(matches!(&blocks[..], [Block::Paragraph(..), Block::Table { .. }, Block::Paragraph(..), Block::Paragraph(..)]));
++        assert_eq!(expected.remove(1), pasted_blocks(pasted("Kite\tRed\nSail\tBlue")).remove(0));
++        assert_eq!(expected, pasted_blocks(pasted("Harbor before\n\nHarbor after")));
++        let sparse = blocks_to_paste("a\t\n\tb\n\nc\td\ne\tf");
++        assert!(matches!(&sparse[..], [Block::Table { .. }, Block::Paragraph(..), Block::Table { .. }]));
++    }
++
++    #[test]
++    fn keep_a_single_label_within_matching_pasted_rows() {
++        let expected = blocks_to_paste("Item\tQty\nFruits\t\nApples\t5");
++        assert!(matches!(&expected[..], [Block::Table { .. }]));
++        assert_eq!(blocks_to_paste("Item\tQty\nFruits\nApples\t5"), expected);
++        let unequal = blocks_to_paste("Item\tQty\nFruits\nApples\t5\tRed");
++        assert!(matches!(&unequal[..], [Block::Table { .. }, Block::Paragraph(..), Block::Table { .. }]));
++    }
++
+     #[test]
+     fn a_table_copied_from_another_app_comes_back_as_a_table() {
+         // What OneNote puts on the clipboard: a tab between cells, a newline between rows.
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index ddd290d..f47cb2d 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -1437,6 +1437,13 @@ struct Editor {
+ }
+
+ impl Editor {
++    fn selected_table(&self) -> Option<&notecraft_formats::Block> {
++        let caret = self.caret.as_ref()?;
++        let range = pageedit::cell_range(caret)?;
++        let block = self.blocks.get(caret.block)?;
++        (range == pageedit::span_of(block, range.0, pageedit::TableSpan::Whole)?).then_some(block)
++    }
++
+     fn sortable_lines(&self) -> Option<std::ops::Range<usize>> {
+         if self.locked || !self.writable {
+             return None;
+@@ -14493,7 +14500,7 @@ impl NoteCraftApp {
+         if ed.across.is_some_and(|a| !a.inside_one_block()) {
+             return true;
+         }
+-        ed.caret.as_ref().is_some_and(|c| c.selection.0 != c.selection.1)
++        ed.selected_table().is_some() || ed.caret.as_ref().is_some_and(|c| c.selection.0 != c.selection.1)
+     }
+
+     fn clipboard_key_hit(input: &egui::InputState, want: Key) -> bool {
+@@ -14701,6 +14708,10 @@ impl NoteCraftApp {
+
+     fn apply_caret_cut(&mut self) {
+         let Some(ed) = self.editor.as_mut() else { return };
++        if ed.selected_table().is_some() {
++            self.delete_table();
++            return;
++        }
+         Self::remember_step(ed);
+         let Some(caret) = ed.caret.as_mut() else { return };
+         let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
+@@ -15033,14 +15044,15 @@ impl NoteCraftApp {
+             self.status_is_error = false;
+             return;
+         };
+-        let (a, b) = (caret.selection.0.min(caret.selection.1), caret.selection.0.max(caret.selection.1));
+-        let picked: String = caret.text.chars().skip(a).take(b.saturating_sub(a)).collect();
+-        if picked.is_empty() {
+-            self.status = crate::tl_id!("ui.select_some_words_first").into();
+-            self.status_is_error = false;
++        let table = ed.selected_table();
++        let copied = if let Some(block) = table {
++            vec![block.clone()]
++        } else if let Some(fragment) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) {
++            fragment
++        } else {
++            self.say(crate::tl_id!("ui.select_some_words_first"));
+             return;
+-        }
+-        let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
++        };
+         if cut && copied.iter().any(pageedit::needs_page_assets) {
+             self.complain(&Self::asset_cut_message());
+             return;
+@@ -15067,7 +15079,12 @@ impl NoteCraftApp {
+         if deliver_now {
+             self.pending_copy = None;
+             self.pending_copy_html = None;
+-            match self.deliver_copy(Some(&html), &text) {
++            let outcome = if table.is_some() {
++                self.deliver_fragment(&html, &text, copied)
++            } else {
++                self.deliver_copy(Some(&html), &text)
++            };
++            match outcome {
+                 crate::clipboard::WriteOutcome::Written => {
+                     self.pending_cut = None;
+                     self.pending_copy_token = None;
+@@ -25987,6 +26004,48 @@ mod literal_formatting_tests {
+         assert!(ed.columns.borders_hidden(1));
+     }
+
++    #[test]
++    fn select_table_copies_and_cuts_only_after_a_successful_write() {
++        let blocks = notecraft_formats::markdown::parse("Before\n\n| Kite | Red |\n| --- | --- |\n| Sail | Blue |\n\nAfter");
++        for refuse_html in [false, true] {
++            let html = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++            let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++            let mut app = app.with_clipboard(Box::new(MockClipboard {
++                refuse_html,
++                refuse_text: false,
++                html: html.clone(),
++                text: Default::default(),
++            }));
++            app.dialog = None;
++            let ed = app.editor.as_mut().unwrap();
++            let before = ed.blocks.clone();
++            ed.caret = Some(pageedit::Caret { block: 1, cell: Some((1, 1)), ..Default::default() });
++            app.select_in_table(pageedit::TableSpan::Whole);
++            let ctx = egui::Context::default();
++            for event in [egui::Event::Copy, egui::Event::Cut] {
++                assert_eq!(app.editor.as_ref().unwrap().blocks, before);
++                ctx.run_ui(egui::RawInput { events: vec![event], ..Default::default() }, |ui| {
++                    app.clipboard_keys(ui.ctx());
++                }).textures_delta.clear();
++            }
++            let ed = app.editor.as_ref().unwrap();
++            if refuse_html {
++                assert!(app.status_is_error);
++                assert_eq!(ed.blocks, before);
++                continue;
++            }
++            let writes = html.lock().unwrap();
++            assert_eq!(writes.len(), 2);
++            for (rich, plain) in writes.iter() {
++                assert!(rich.contains("<table") && rich.contains("<td>Blue</td>"));
++                assert_eq!(plain, "Kite\tRed\nSail\tBlue");
++            }
++            assert_eq!(ed.blocks, [before[0].clone(), before[2].clone()]);
++            app.undo();
++            assert_eq!(app.editor.as_ref().unwrap().blocks, before);
++        }
++    }
++
+     #[test]
+     fn clipboard_keeps_tables_and_tasks_and_never_cuts_a_partial_copy() {
+         let blocks = notecraft_formats::markdown::parse(

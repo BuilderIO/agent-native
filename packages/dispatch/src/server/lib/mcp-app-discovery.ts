@@ -1,3 +1,4 @@
+import { isActionContractError } from "@agent-native/core/action";
 import {
   getConfiguredAppBasePath,
   getRequestContext,
@@ -27,6 +28,7 @@ export interface DispatchMcpDegradedSource {
   status: "unavailable" | "forbidden";
   usingCache: boolean;
   httpStatus?: number;
+  errorCode?: "workspace_app_access_record_failed";
 }
 
 type WorkspaceMount = Pick<WorkspaceAppSummary, "id" | "url" | "path">;
@@ -287,6 +289,11 @@ async function readMounts() {
             ? "forbidden"
             : "unavailable",
         usingCache: false,
+        ...(httpStatus === 500 &&
+        isActionContractError(error) &&
+        error.errorCode === "workspace_app_access_record_failed"
+          ? { errorCode: "workspace_app_access_record_failed" as const }
+          : {}),
         ...(httpStatus ? { httpStatus } : {}),
       } satisfies DispatchMcpDegradedSource,
     };

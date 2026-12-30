@@ -117,6 +117,21 @@ export function resolveDeployPlatform(): DeployPlatform {
   return env.NODE_ENV === "production" ? "node" : "local";
 }
 
+export function hostProvidesBuildSettings(): boolean {
+  const env = process.env;
+  const platform = resolveDeployPlatform();
+  if (platform === "netlify") {
+    return (
+      env.NETLIFY === "true" &&
+      env.NETLIFY_LOCAL !== "true" &&
+      Boolean(env.BUILD_ID?.trim())
+    );
+  }
+  if (platform === "vercel") return Boolean(env.VERCEL_DEPLOYMENT_ID?.trim());
+  if (platform === "render") return env.RENDER === "true";
+  return Boolean(env.KOYEB_APP_ID?.trim() && env.KOYEB_SERVICE_ID?.trim());
+}
+
 export function isExplicitLocalDeployEnvironment(): boolean {
   return (
     firstNonEmpty(

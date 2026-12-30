@@ -5,7 +5,7 @@ description: "Dreistufige Hintergrundkomprimierung (aktuelle Rohdaten → Beobac
 
 # Beobachtungsgedächtnis
 
-Ein Agent-Thread mit langer Laufzeit sammelt ein riesiges Transkript: jede Nachricht, jeder Tool-Aufruf, jedes Ergebnis. Das erneute Abspielen des gesamten Verlaufs in das Modell bei jeder Runde ist teuer und führt schließlich dazu, dass das Kontextfenster zerstört wird. **Observational Memory (OM)** komprimiert den älteren Teil eines langen Threads in einer veralteten, geschichteten Zusammenfassung, sodass das Modell immer noch weiß, was passiert ist – nur zu einem Bruchteil der Token-Kosten –, während die letzten Wendungen wörtlich bleiben.
+Ein Agent-Thread mit langer Laufzeit sammelt ein riesiges Transkript: jede Nachricht, jeder Tool-Aufruf, jedes Ergebnis. Das erneute Abspielen des gesamten Verlaufs in das Modell bei jeder Runde ist teuer und führt schließlich dazu, dass das Kontextfenster zerstört wird. **Observational Memory (OM)** komprimiert den älteren Teil eines langen Threads in einer veralteten, geschichteten Zusammenfassung, sodass das Modell immer noch weiß, was passiert ist – nur zu einem Bruchteil der Token-Kosten –, während die letzten Runden wörtlich bleiben.
 
 OM ist völlig automatisch und inhaberabhängig. **Kurze Threads sind davon nicht betroffen**: Bis ein Thread den ersten Komprimierungsschwellenwert überschreitet, ist OM ein No-Op und der Kontext ist Byte für Byte so, wie er ohne ihn wäre.
 
@@ -19,7 +19,7 @@ OM stellt einen langen Thread mit drei Schichten dar, vom am meisten destilliert
 | **Beobachtungen**          | Dichte, datierte Einträge, die eine Reihe von Rohnachrichten zu einer kompakten Aufzeichnung dessen zusammenfassen, was passiert ist. |
 | **Neueste Rohnachrichten** | Die letzten N Runden werden **wörtlich** beibehalten – nie gefaltet –, sodass der Agent immer den neuesten Kontext sieht.             |
 
-<Diagram id="doc-block-6g5ff8" title="Dreistufig, destilliert bis aktuell" summary={"Das ältere Präfix gliedert sich in datierte Beobachtungen und eine Langbogenreflexion; nur die letzten Wendungen bleiben wörtlich."}>
+<Diagram id="doc-block-6g5ff8" title="Dreistufig, destilliert bis aktuell" summary={"Das ältere Präfix gliedert sich in datierte Beobachtungen und eine Langbogenreflexion; nur die letzten Runden bleiben wörtlich."}>
 
 ```html
 <div class="om">
@@ -73,12 +73,12 @@ Bei jeder Runde fügt die Leseseite diese in einem einzigen selbstbeschrifteten 
 
 ## Wie die Komprimierung ausgeführt wird {#compaction}
 
-Zwei Durchgänge werden als **Fire-and-Forget-Best-Effort-Schritt** _nach_ einer sauberen Drehung ausgeführt, sodass sie der für den Benutzer sichtbaren Reaktion niemals Latenz hinzufügen und Fehler verschluckt werden:
+Zwei Durchgänge werden als **Fire-and-Forget-Best-Effort-Schritt** _nach_ einer sauberen Runde ausgeführt, sodass sie der für den Benutzer sichtbaren Reaktion niemals Latenz hinzufügen und Fehler verschluckt werden:
 
 1. **Beobachter** – sobald die _unbeobachteten_ Nachrichten eines Threads den Beobachtungstoken-Schwellenwert überschreiten, werden sie zu einem einzigen dichten Beobachtungseintrag zusammengefasst.
 2. **Reflektor** – sobald das persistente Beobachtungsprotokoll selbst den Reflexions-Token-Schwellenwert überschreitet, werden die Beobachtungen in einer Reflexion höherer Ebene zusammengefasst.
 
-<Diagram id="doc-block-1ug0x0j" title={"Zwei beste Pässe nach einer sauberen Drehung"} summary={"Unterhalb der Schwelle erfolgt bei jedem Durchgang ein No-Ops-Vorgang, daher ist es günstig, den Verdichter in jeder Runde laufen zu lassen. Fehler werden verschluckt und verursachen keine zusätzliche Latenz."}>
+<Diagram id="doc-block-1ug0x0j" title={"Zwei beste Pässe nach einer sauberen Runde"} summary={"Unterhalb der Schwelle erfolgt bei jedem Durchgang ein No-Ops-Vorgang, daher ist es günstig, den Verdichter in jeder Runde laufen zu lassen. Fehler werden verschluckt und verursachen keine zusätzliche Latenz."}>
 
 ```html
 <div class="om-pass">

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="cd-bg" x1=".12" x2=".88" y2="1"><stop stop-color="#38bdf8"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#cd-bg)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="5" y="9" width="54" height="13" rx="6.5" fill="#0f172a"/>
+  <path d="M11 17v-3M16 17v-5M21 17v-3M26 17v-5M31 17v-3M36 17v-5M41 17v-3M46 17v-5M51 17v-3" stroke="#64748b" stroke-width="1.6" fill="none"/>
+  <rect x="14" y="14.2" width="36" height="5.6" rx="2.8" fill="#38bdf8"/>
+  <rect x="16" y="28" width="32" height="28" rx="5" fill="#0a1e5c" fill-opacity=".3" transform="translate(0 2)"/>
+  <rect x="16" y="28" width="32" height="28" rx="5" fill="#fff"/>
+  <rect x="21" y="33" width="14" height="4" rx="2" fill="#bfdbfe"/>
+  <rect x="21" y="40" width="22" height="3.4" rx="1.7" fill="#dbeafe"/>
+  <rect x="21" y="47" width="16" height="3.4" rx="1.7" fill="#dbeafe"/>
+  <rect x="8.5" y="34" width="7" height="16" rx="3.5" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+  <rect x="48.5" y="34" width="7" height="16" rx="3.5" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+  <path d="M12 42h0M52 42h0" stroke="#fff" stroke-width="2"/>
+</svg>

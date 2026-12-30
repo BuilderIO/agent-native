@@ -1,0 +1,472 @@
+{
+  "units": {
+    "rev:mailcraft:title": {
+      "h": "13fc49e4cae3",
+      "t": "MailCraft 評測 2027：能取代 Outlook 嗎？"
+    },
+    "rev:mailcraft:edition": {
+      "h": "72f2560678de",
+      "t": "2026 年 12 月審閱"
+    },
+    "rev:mailcraft:choice": {
+      "h": "583a21a8b4ca",
+      "t": "免費的 Microsoft Outlook 替代方案，適合電子郵件與日曆"
+    },
+    "rev:mailcraft:reason": {
+      "h": "27c5e2c559e2",
+      "t": "MailCraft 結合傳統 Outlook 的三欄版面、快速本機搜尋、收件匣規則與行事曆檢視。Agent-Native 所安裝的版本拒絕了我們的測試 .pst 封存檔。**您的雇主可能會封鎖登入。** 在真實工作帳戶上的登入、傳送與會議邀請仍未驗證。"
+    },
+    "rev:mailcraft:headline": {
+      "h": "509f56ca98fc",
+      "t": "MailCraft 用起來像 Outlook 嗎？"
+    },
+    "rev:mailcraft:body": {
+      "h": "01e3feed8eea",
+      "t": "**用過經典 Outlook 的人會立刻認出這個三窗格收件匣。** 資料夾在左側，你可以把功能區縮小成一列，或切換到 Calendar、Contacts 和 Tasks。\n\n瀏覽器版在同樣的版面中開啟範例郵件和本機 .eml 或 .mbox 檔案。在 Mac 上，現有的瀏覽器版使用者可以保留完整的瀏覽器信箱，準備好時再升級到原生 Mac 版。"
+    },
+    "rev:mailcraft:result": {
+      "h": "554ea232c79c",
+      "t": "**MailCraft 免費使用，您可以保留原本的電子郵件地址和服務商。**MailCraft for Business 提供組織用的付費部署與支援；您原本支付的任何信箱費用仍會照常收取。"
+    },
+    "rev:mailcraft:snag": {
+      "h": "39addd43ed98",
+      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。"
+    },
+    "rev:mailcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:mailcraft:tradeoff": {
+      "h": "02fa83df3f49",
+      "t": "**MailCraft 的桌面應用程式在用經典 Outlook 資料夾和規則處理多個收件匣方面，看起來最強。** 它的製作者說明有「All Inboxes」檢視，以及適用於 Microsoft 帳號的伺服器端規則。\n\n工作帳號有兩個限制很重要：MailCraft 無法開啟或儲存加密訊息的附件，也無法預訂會議室。"
+    },
+    "rev:mailcraft:takeaway": {
+      "h": "69982090e9ad",
+      "t": "**如果您想念經典 Outlook 的版面配置，可以試試 MailCraft。**若要在 Linux 上使用即時收件匣，請試用 MailCraft 自家的桌面應用程式。您在此取得的瀏覽器版本可開啟範例郵件與本機檔案。我們尚未檢查即時帳戶。\n\n**如果你依賴 Quick Steps、會議室預訂、Outlook 外掛或 iPhone 應用程式，請繼續用 Outlook**，或你的雇主不核准另一個郵件應用程式時也請這樣做。"
+    },
+    "rev:mailcraft:feedback": {
+      "h": "7bc714bf108a",
+      "t": "我們使用了 MailCraft 的文件、發行說明和已知缺口清單，以及使用者的回報。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選取檔案，也沒有連接帳號。\n\n我們也在 Mac 上透過 Agent-Native 安裝的 MailCraft 0.19.0 中，測試了一個包含兩封郵件的合成 .pst 檔案。我們沒有測試真正的 Outlook 匯出檔。除速度與封存檔匯入外，我們對 MailCraft 桌面應用程式的資訊來自它的文件。Mac 版的建置和瀏覽器信箱複製（包括已儲存的草稿，以及保留現有的瀏覽器信箱）的說明，來自 Agent-Native Desktop 的原始碼（公開的 Desktop 0.2.2286），不是來自正式帳號測試，而所有 MailCraft 截圖和短片顯示的都是合成範例郵件。Outlook 的資料來自我們記錄到 December 21, 2026 為止的 Microsoft 頁面。對於 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳號選項。我們沒有連接信箱、沒有寄出訊息，也沒有預訂會議室。MailCraft 自己問題追蹤器中的回報不計入評級，因為人們出問題時才會去那裡。MailCraft 的製作者獨立於我們，但我們為它製作了兩個模組。這裡引用的 GitHub issue 不計入使用者回報數量。"
+    },
+    "rev:mailcraft:desc": {
+      "h": "9d5652d5aba0",
+      "t": "MailCraft 是一款傳統 Outlook 風格的免費郵件與行事曆應用程式，本機搜尋很快。看看它哪些地方比得上 Outlook，哪些地方還不行。"
+    },
+    "rev:mailcraft:v.intro": {
+      "h": "c872fe923e61",
+      "t": "**MailCraft** 看起來像經典 Outlook。雇主的 Microsoft 設定仍可能讓你無法寄送郵件。"
+    },
+    "rev:mailcraft:v.good[0]": {
+      "h": "d289b9f5b7b6",
+      "t": "**熟悉的經典 Outlook 工作區。** 資料夾、訊息清單和閱覽窗格並排，你可以把功能區縮小成一列，Calendar、Contacts 和 Tasks 也住在同一個視窗裡。"
+    },
+    "rev:mailcraft:v.good[1]": {
+      "h": "49c6470d8aa1",
+      "t": "**快速本機搜尋。** MailCraft 桌面應用程式在 Linux 上不到一秒就完成了 10 萬封虛構郵件的排序與搜尋。"
+    },
+    "rev:mailcraft:v.good[2]": {
+      "h": "3d023cdf4ca2",
+      "t": "**適用於 Microsoft 365 工作帳號的會議排程。** 它的桌面應用程式會檢查同事的空閒時間、寄出附 Teams 連結的邀請、追蹤回覆，並建議另一個時間，不過你無法預訂會議室。"
+    },
+    "rev:mailcraft:v.bad[0]": {
+      "h": "eecec752a817",
+      "t": "**在 Mac 之外，Get 會開啟一個沒有即時郵件的瀏覽器收件匣。**在 Mac 上，它會建置 Mac 應用程式，但我們尚未在其中測試即時帳戶。"
+    },
+    "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**它還很新。**MailCraft 最早於 2026 年 10 月推出。"
+    },
+    "rev:mailcraft:v.bad[2]": {
+      "h": "169567419b96",
+      "t": "**你的工作帳號或 Outlook.com 帳號可能會封鎖登入或寄信。** 雇主可能需要在 Microsoft 365 中允許第三方應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號能收信，但無法寄信。"
+    },
+    "rev:mailcraft:v.bad[3]": {
+      "h": "db6f640e14c9",
+      "t": "**缺少 Focused Inbox、Quick Steps 和 Snooze。** 在桌面應用程式中，Gmail 帳號保留 Gmail 的分組，其他帳號的規則則要由你自己建立。"
+    },
+    "rev:mailcraft:win.alt": {
+      "h": "85e53decaec4",
+      "t": "在合成郵件上的 MailCraft 收件匣，完整功能區展開，左側是資料夾，右側是一封訊息"
+    },
+    "rev:mailcraft:slides[0].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 的內建示範收件匣正在捲動。錄影已加速，並顯示指標。"
+    },
+    "rev:mailcraft:slides[1].alt": {
+      "h": "574a3d03d394",
+      "t": "MailCraft 日曆中一週的虛構會議"
+    },
+    "rev:mailcraft:perf": {
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
+    },
+    "rev:mailcraft:compat.heading": {
+      "h": "23b3b2248a3c",
+      "t": "MailCraft 能與 Gmail、Outlook.com 和本機信箱一起運作嗎？"
+    },
+    "rev:mailcraft:compat.body": {
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft 僅針對 Microsoft 365 工作帳戶列出完整的會議排程功能。** 即時排程仍未經查證。iCloud、Fastmail 和 Nextcloud 日曆可以顯示，但不能變更。\n\n在 Mac 上解除安裝 MailCraft，會刪除 Mac 版本在本機儲存的郵件，包括匯入的副本，而你的瀏覽器信箱、伺服器郵件和已儲存的鑰匙圈密碼則會保留下來。"
+    },
+    "rev:mailcraft:compat.evidence": {
+      "h": "49af6c2c05ef",
+      "t": "MailCraft 自行列出的缺少功能"
+    },
+    "rev:mailcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您要帶入的內容"
+    },
+    "rev:mailcraft:compat.table.takeaway": {
+      "h": "1025caffb67f",
+      "t": "**請使用 Mac 應用程式處理正式郵件。** 切換前請先確認你可以正常傳送與接收郵件。"
+    },
+    "rev:mailcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:mailcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用說明"
+    },
+    "rev:mailcraft:compat.table.row[0].c[0]": {
+      "h": "087c1766ffae",
+      "t": "僅限本機檔案"
+    },
+    "rev:mailcraft:compat.table.row[0].c[1]": {
+      "h": "d55b744976f5",
+      "t": "瀏覽器版能開啟儲存在這台電腦上的 .eml 和 .mbox 郵件檔案。它**無法連接到正式收件匣、寄信或收信**，也無法開啟 .pst 檔案。"
+    },
+    "rev:mailcraft:compat.table.row[1].c[0]": {
+      "h": "0c023f63451d",
+      "t": "本機副本（32 MB 上限）"
+    },
+    "rev:mailcraft:compat.table.row[1].c[1]": {
+      "h": "c233e53c4f40",
+      "t": "現有的瀏覽器版使用者會保留他們的瀏覽器信箱和模組原樣不動。儲存開啟中的草稿並結束 Mac 版之後，**Bring my mail** 會把你已儲存的瀏覽器信箱（包括已儲存的草稿）複製到 Mac 版，每個信箱上限 32 MB；先前的原生副本仍可切換。"
+    },
+    "rev:mailcraft:compat.table.row[2].c[0]": {
+      "h": "3f304f2501a5",
+      "t": "匯入功能拒絕了我們的檔案"
+    },
+    "rev:mailcraft:compat.table.row[2].c[1]": {
+      "h": "e4b60d20bd3f",
+      "t": "透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。MailCraft 無法再存回 .pst。"
+    },
+    "rev:mailcraft:compat.table.row[3].c[0]": {
+      "h": "7b6532014ad5",
+      "t": "據開發者表示"
+    },
+    "rev:mailcraft:compat.table.row[3].c[1]": {
+      "h": "7b0306e2f263",
+      "t": "你會得到郵件、行事曆和邀請，附有忙閒檢查、Teams 連結和回覆追蹤。你的雇主可能需要先允許外部應用程式。"
+    },
+    "rev:mailcraft:story:old-mail.heading": {
+      "h": "89a79287683f",
+      "t": "我能在 MailCraft 中開啟舊的 Outlook 封存檔嗎？"
+    },
+    "rev:mailcraft:story:old-mail.body": {
+      "h": "97e63d7d0440",
+      "t": "**保留 Outlook 以處理您的封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。Agent-Native 不會安裝該工具。MailCraft 表示它無法開啟 .ost 檔案，也無法儲存新的 .pst。"
+    },
+    "rev:mailcraft:story:old-mail.img[0].alt": {
+      "h": "7e23141b292b",
+      "t": "合成資料上的 MailCraft 匯入視窗，提供選項讓舊的 Outlook .pst 檔案郵件和行事曆決定要放到哪裡"
+    },
+    "rev:mailcraft:story:meetings.heading": {
+      "h": "999f21557c00",
+      "t": "哪些帳戶可以寄出會議邀請？"
+    },
+    "rev:mailcraft:story:meetings.b[0].t[0]": {
+      "h": "671f2678bed5",
+      "t": "**請使用 Microsoft 365 工作帳號來處理邀請和 Teams 連結。** MailCraft 表示，其桌面應用程式可以確認同事何時有空，並追蹤他們的回覆。"
+    },
+    "rev:mailcraft:story:meetings.b[1].t[0]": {
+      "h": "3ab64d87151d",
+      "t": "我們不需登入也能填寫會議詳細資訊並加入參加者。我們關閉了草稿，沒有將它寄出。MailCraft 表示，寄出更新或取消通知前會先詢問。"
+    },
+    "rev:mailcraft:story:meetings.b[3].t[0]": {
+      "h": "2b04bf7c8179",
+      "t": "如果您使用個人 Outlook.com 帳戶，請繼續使用 Outlook。邀請、回覆和取消通知可能永遠不會送達，而且 MailCraft 無法從 Gmail 帳戶或僅儲存在電腦上的行事曆寄送邀請。"
+    },
+    "rev:mailcraft:qa[0][0]": {
+      "h": "29ea1fa382f6",
+      "t": "MailCraft 真的免費嗎？"
+    },
+    "rev:mailcraft:qa[0][1]": {
+      "h": "0eaa32169dd4",
+      "t": "**是，這款應用程式對所有人免費，採用公開的 MIT 和 Apache 2.0 授權程式碼，您可以使用或修改。**MailCraft for Business 提供付費部署、支援和功能；如果您目前有支付信箱費用，仍需繼續付費。"
+    },
+    "rev:mailcraft:qa[0][2]": {
+      "h": "4e48f7272230",
+      "t": "MailCraft 的授權"
+    },
+    "rev:mailcraft:qa[1][0]": {
+      "h": "4f69ae4bbdaf",
+      "t": "我可以同時使用 MailCraft 和 Outlook 嗎？"
+    },
+    "rev:mailcraft:qa[1][1]": {
+      "h": "e8206fd691ed",
+      "t": "**可以。如果郵件存放在伺服器上，兩個應用程式都能顯示同一個信箱。**請保留 Outlook 以便查閱封存的郵件。 在 Mac 上，Agent-Native 中的 MailCraft 無法開啟我們的 .pst 檔。在先前的測試中，獨立的命令列工具能匯入郵件，但 MailCraft 無法將郵件存回 .pst 檔。"
+    },
+    "rev:mailcraft:qa[1][2]": {
+      "h": "b9c83815329b",
+      "t": "MailCraft 支援連接哪些服務"
+    },
+    "rev:mailcraft:qa[2][0]": {
+      "h": "acba0bea31ee",
+      "t": "MailCraft 能搭配我的工作帳戶使用嗎？"
+    },
+    "rev:mailcraft:qa[2][1]": {
+      "h": "d36da317de66",
+      "t": "**Microsoft 365 工作帳戶請使用 MailCraft 桌面應用程式。**您的公司可能需要先核准。切換前請先詢問管理員。"
+    },
+    "rev:mailcraft:qa[2][2]": {
+      "h": "14497d4dcd50",
+      "t": "MailCraft 已知問題"
+    },
+    "rev:mailcraft:qa[3][0]": {
+      "h": "77205e13404a",
+      "t": "有 MailCraft 手機應用程式嗎？"
+    },
+    "rev:mailcraft:qa[3][1]": {
+      "h": "e993e775728d",
+      "t": "**僅限 Android，而且只支援 Microsoft 帳戶。**如果您使用 iPhone 或 Gmail，請繼續使用現有的郵件應用程式；透過共用信箱，已讀和已刪除的郵件應該仍會保持一致。"
+    },
+    "rev:mailcraft:qa[3][2]": {
+      "h": "176d1e0b20f8",
+      "t": "Google Play 上的 MailCraft"
+    },
+    "rev:mailcraft:qa[4][0]": {
+      "h": "e944030a2e53",
+      "t": "MailCraft 有內建 AI 嗎？"
+    },
+    "rev:mailcraft:qa[4][1]": {
+      "h": "0b997177329d",
+      "t": "**視窗中沒有。** 裡面沒有助理，也沒有撰寫按鈕。已經在使用 AI App 的人可以將它連接到 MailCraft，但需要進行一些設定。"
+    },
+    "rev:mailcraft:qa[4][2]": {
+      "h": "044b9d1925a2",
+      "t": "將 AI App 連接到 MailCraft"
+    },
+    "rev:mailcraft:qa[5][0]": {
+      "h": "57198c019508",
+      "t": "Outlook 增益集能在 MailCraft 使用嗎？"
+    },
+    "rev:mailcraft:qa[5][1]": {
+      "h": "594c84663a4b",
+      "t": "**不會。**如果公司仰賴某個增益集，例如用來回報可疑郵件的按鈕，光是這點就可能讓您繼續使用 Outlook；一位 IT 經理就提到，這是他們不切換的原因之一。"
+    },
+    "rev:mailcraft:qa[5][2]": {
+      "h": "8be2055b2fd8",
+      "t": "他們對 MailCraft 的請求"
+    },
+    "rev:mailcraft:rep:fb[0].love": {
+      "h": "e5cbc1f1f6af",
+      "t": "透過 Exchange Online 測試帳號**存取個人與共用行事曆**。"
+    },
+    "rev:mailcraft:rep:fb[0].miss": {
+      "h": "3a1c1bdff2bb",
+      "t": "**更簡單的帳號設定。**有回報提到職場對 Microsoft 365 的限制，以及連線 POP3 帳號時遇到問題。這些 GitHub 回報未計入上述統計。"
+    },
+    "rev:mailcraft:rep:fb[0].q[0].text": {
+      "h": "352c7bc8e599",
+      "t": "我已經連上一個測試帳戶，實際上似乎可以正常使用，方式類似 Thunderbird 最近以 MSGraph 為基礎的實作，但支援 Exchange online 的完整行事曆和共用行事曆"
+    },
+    "rev:mailcraft:rep:fb[0].q[0].source": {
+      "h": "3e824a6b95e5",
+      "t": "Mastodon，2026 年 11 月"
+    },
+    "rev:mailcraft:rep:fb[0].q[1].text": {
+      "h": "e0b3c9a93b77",
+      "t": "我們組織的 Microsoft 365 租用戶不允許自訂（第三方）應用程式，所以我無法用公司的帳戶登入 MailCraft。"
+    },
+    "rev:mailcraft:rep:fb[0].q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "rev:mailcraft:rep:fb[0].q[2].text": {
+      "h": "5664ff7ef715",
+      "t": "我想在 mailcraft 設定所有 POP3 帳戶（我只有 POP3），但看起來似乎辦不到。"
+    },
+    "rev:mailcraft:rep:fb[0].q[2].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Mac 可免費供個人使用。Microsoft 提供付費的無廣告電子郵件服務。Microsoft 365 Personal 包含 Word 和 Excel，在美國每月 $9.99 或每年 $99.99。價格查詢日期：2026 年 12 月。"
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "查看免費的 Outlook 替代方案"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook 的郵件清單設定，已選取 Focused 和 Other"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "提供郵件和行事曆功能，並有專屬手機 App"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "協助小型公司的郵件服務移出 Microsoft"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
+    },
+    "orig:outlook:perf.scope": {
+      "h": "d78645debc43",
+      "t": "每項工作進行三輪或五輪的中間時間 · Mac · 2026 年 12 月 28 日"
+    },
+    "orig:outlook:perf.method": {
+      "h": "45f579407fe9",
+      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。啟動測試進行了五次，其他工作各三次。最後兩次啟動在當天稍晚使用新的本機測試憑證完成。"
+    },
+    "orig:outlook:perf.limits": {
+      "h": "431ad580a0be",
+      "t": "Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 仍是 C。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "b389f939781e",
+      "t": "我們如何為三款應用程式和每一輪測試計時"
+    },
+    "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "我們尚未測試，因為沒有 10 份經他人撰寫且獲准使用的 Outlook 草稿。"
+    },
+    "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "我們尚未測試，因為沒有 10 份經他人撰寫且獲准使用的 Outlook 草稿。"
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].alt": {
+      "h": "fd16b6a5104e",
+      "t": "MailCraft 的新增會議視窗，顯示兩位必填參加者，以及在 B 工作室舉行的半小時海報審查會議"
+    },
+    "rev:mailcraft:note:all-inboxes": {
+      "h": "5c43be41027f",
+      "t": "Windows 版新版 Outlook 在 2026 年底新增了這項功能。在 MailCraft 中，它稱為 All Inboxes。"
+    },
+    "rev:mailcraft:note:focused": {
+      "h": "9f59046abd56",
+      "t": "Outlook 將這項功能稱為 Focused Inbox。我們無法確認哪些帳戶可以使用。MailCraft 可以顯示 Gmail 自帶的分類，例如促銷內容，但僅限 Gmail 帳戶。您也可以透過自行設定的篩選條件整理郵件。"
+    },
+    "rev:mailcraft:note:invites": {
+      "h": "eed17f225f8c",
+      "t": "MailCraft 可搭配 Microsoft 365 公司帳戶寄送邀請並追蹤回覆。Exchange 伺服器支援仍屬預覽功能，Outlook.com 帳戶寄來的邀請可能無法送達，而且 MailCraft 無法從僅儲存在電腦上的行事曆寄送邀請。"
+    },
+    "rev:mailcraft:note:rules": {
+      "h": "04d2916cf8bd",
+      "t": "在 MailCraft 中，Microsoft 帳戶的規則會留在 Microsoft 伺服器上執行。其他規則則會在您的電腦上執行，因此請讓應用程式保持開啟。"
+    },
+    "rev:mailcraft:note:snooze": {
+      "h": "3f53939b4611",
+      "t": "在 Mac 上，Outlook 可以在您選定的時間將郵件移回收件匣。MailCraft 目前還沒有稍後提醒按鈕，但您可以為郵件設定提醒。"
+    },
+    "rev:mailcraft:note:send-later": {
+      "h": "639ca698f209",
+      "t": "Outlook for Mac 將這項功能稱為 Schedule Send。MailCraft 會將郵件保留在您的電腦上，直到預定寄送時間。如果屆時應用程式已關閉，郵件會等到您下次開啟 MailCraft 時才寄出。"
+    },
+    "rev:mailcraft:note:other-mail": {
+      "h": "30dfd5751324",
+      "t": "MailCraft 可搭配 Gmail、Yahoo 和其他使用 IMAP 的郵件服務；IMAP 是郵件應用程式常用的標準。您在那裡撰寫的草稿會留在該台電腦上，因此無法在手機上找到。"
+    },
+    "rev:mailcraft:note:google-calendar": {
+      "h": "400914913d42",
+      "t": "Outlook for Mac 可同步 Google 行事曆。在 Windows 上，Google 的同步工具需要 Workspace 帳戶。MailCraft 只能透過網頁連結顯示行事曆，因此您無法在 MailCraft 中修改。"
+    },
+    "rev:mailcraft:note:shared": {
+      "h": "06961ca98ebc",
+      "t": "只要有權限，Outlook for Mac 就能讓您開啟共用信箱。在 MailCraft 中，您需要使用公司或學校帳戶才能使用這項功能。目前支援 Microsoft 365，尚未支援 Exchange 伺服器。"
+    },
+    "rev:mailcraft:note:rooms": {
+      "h": "35e7fe05fa5b",
+      "t": "Outlook 的 Room Finder 會使用組織的會議室清單。MailCraft 可以顯示人員的空閒時間，但無法顯示會議室。"
+    },
+    "rev:mailcraft:note:encrypted": {
+      "h": "3af6c36bc956",
+      "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面版可以簽署和加密郵件，但目前還無法開啟或儲存加密郵件中的附件。"
+    },
+    "rev:mailcraft:note:pst": {
+      "h": "4025631b3002",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
+    },
+    "rev:mailcraft:note:m365": {
+      "h": "3ced2d55aa3e",
+      "t": "MailCraft 的桌面應用程式可以連接 Microsoft 365，但你的公司可能需要先核准。瀏覽器版無法連接。"
+    },
+    "rev:mailcraft:note:outlook-com": {
+      "h": "aca136cb2fb1",
+      "t": "MailCraft 可以接收這類郵件。對許多較新的帳戶來說，Microsoft 已停用透過其他應用程式寄信的功能，因此郵件會停留在寄件匣。您寄出的會議邀請和回覆可能無法送達。"
+    },
+    "rev:mailcraft:note:phone": {
+      "h": "7854d5eb532d",
+      "t": "MailCraft 有適用於 Microsoft 帳戶的 Android 應用程式，但沒有 iPhone 版。也請在其他應用程式中設定手機通知。"
+    },
+    "rev:mailcraft:note:linux": {
+      "h": "2d77f7847038",
+      "t": "在 Linux 上，請透過瀏覽器使用 Outlook。非官方的 Linux 應用程式只是包裝網頁版。MailCraft 則有自己的 Linux 應用程式。"
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "內建示範收件匣，不是真的信箱。"
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 的內建示範收件匣正在捲動。錄影已加速，並顯示指標。"
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "內建示範收件匣，不是真的信箱。"
+    },
+    "rev:mailcraft:story:daily-triage.heading": {
+      "h": "13afc82c03df",
+      "t": "我的 Outlook 收件匣有多少部分會讓我覺得熟悉？"
+    },
+    "rev:mailcraft:story:daily-triage.body": {
+      "h": "46640f3440e4",
+      "t": "MailCraft 保留了 Outlook 的三窗格版面，並提供單列功能區，讓郵件有更多顯示空間。您可以釘選、旗標標記或以顏色標示郵件，並在「全部收件匣」下整合多個帳號。\n\n**Gmail 保留了「促銷內容」和「社交網路」群組。** 對於其他帳號，請在寄件者上按右鍵，建立您自己的排序規則。"
+    },
+    "rev:mailcraft:story:daily-triage.img[0].alt": {
+      "h": "7812bd866088",
+      "t": "在 MailCraft 中捲動範例訊息時，右邊開啟的郵件會保持在檢視範圍內。"
+    },
+    "rev:mailcraft:story:daily-triage.img[0].detail": {
+      "h": "13d8ea1d8c62",
+      "t": "示範收件匣"
+    },
+    "rev:mailcraft:compat.table.row[4].c[0]": {
+      "h": "9712d240a3df",
+      "t": "視帳戶而定，支援不完整"
+    },
+    "rev:mailcraft:compat.table.row[4].c[1]": {
+      "h": "b89df61c4ee6",
+      "t": "Outlook.com 可以匯入郵件和行事曆，但許多較新的帳戶無法寄信，邀請也可能完全收不到。Gmail 可以匯入郵件，但不含聯絡人，也無法透過電子郵件寄送邀請；行事曆可以透過網頁連結查看，但無法修改。草稿只會保存在那台電腦上。"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "本機行事曆"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "MailCraft 的收件匣功能區收合為一列，閱覽窗格中開啟著一封合成的高重要性會議更新"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "收合的功能區"
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式；Android 只支援 Microsoft 帳號。"
+    }
+  }
+}

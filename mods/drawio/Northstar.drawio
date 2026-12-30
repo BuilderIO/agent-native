@@ -1,0 +1,98 @@
+<mxfile>
+  <diagram id="p0" name="Order flow">
+    <mxGraphModel pageWidth="850" pageHeight="1100" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="NORTHSTAR    /    ORDER FLOW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f9;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="70" width="660" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="New order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="In stock?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffebbe;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="152" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="hold" value="Backorder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffdfd9;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="180" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="group" value="" style="group;whiteSpace=wrap;html=1;fillColor=#e7f6ef;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="354" width="220" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pack" value="Pack items" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8efdf;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="group">
+          <mxGeometry x="20" y="0" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="send" value="Ship order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8efdf;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="group">
+          <mxGeometry x="20" y="134" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="Notify customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3defd;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="488" width="160" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="no" value="No" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="hold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" value="Yes" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ship" value="" edge="1" parent="1" source="pack" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="" edge="1" parent="1" source="send" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="583" y="521" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p1" name="Returns">
+    <mxGraphModel pageWidth="850" pageHeight="1100" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="NORTHSTAR    /    RETURNS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f9;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="70" width="660" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="Return request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="Within 30 days?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffebbe;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="152" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="hold" value="Manual review" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffdfd9;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="180" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="group" value="" style="group;whiteSpace=wrap;html=1;fillColor=#e7f6ef;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="354" width="220" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pack" value="Inspect item" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8efdf;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="group">
+          <mxGeometry x="20" y="0" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="send" value="Issue refund" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8efdf;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="group">
+          <mxGeometry x="20" y="134" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="Notify customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3defd;strokeColor=none;fontSize=16;fontColor=#182847;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="488" width="160" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="no" value="No" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="hold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" value="Yes" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ship" value="" edge="1" parent="1" source="pack" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="" edge="1" parent="1" source="send" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#516581;endArrow=block;html=1;fontSize=13;" target="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

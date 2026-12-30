@@ -67,7 +67,9 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documents);
 
   const now = new Date().toISOString();
@@ -80,7 +82,9 @@ beforeEach(async () => {
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT_COMMENT_ID,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -436,7 +440,9 @@ describe("comment AI request persistence", () => {
       `comment-ai:${FIRST_REQUEST_ID}:reply`,
     );
     const now = new Date().toISOString();
-    await getDb().insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: receiptId,
       ownerEmail: OWNER,
       documentId: DOCUMENT_ID,
@@ -454,10 +460,11 @@ describe("comment AI request persistence", () => {
       asUser(OWNER, () => commentAi.assertCommentAiSourceUnchanged(request)),
     ).resolves.toMatchObject({ root: { id: ROOT_COMMENT_ID } });
 
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "The original comment changed" })
-      .where(eq(schema.documentComments.id, ROOT_COMMENT_ID));
+    const { changeDocumentComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(ROOT_COMMENT_ID, {
+      content: "The original comment changed",
+    });
     await expect(
       asUser(OWNER, () => commentAi.assertCommentAiSourceUnchanged(request)),
     ).rejects.toThrow("comment changed during this request");

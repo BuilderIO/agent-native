@@ -1236,6 +1236,9 @@ export function DesignColorPicker({
             {...(face?.onOpacityEdit && {
               onOpacityEdit: face.onOpacityEdit,
             })}
+            onTokenChipClick={
+              disabled ? undefined : () => handleOpenChange(true)
+            }
             {...(!face && {
               onOpacityEdit: (edit) => {
                 if (edit.phase === "cancel") {

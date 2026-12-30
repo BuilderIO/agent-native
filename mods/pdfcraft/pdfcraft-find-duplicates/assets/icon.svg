@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sea" x2=".3" y2="1">
+      <stop stop-color="#3dd9c3"/><stop offset="1" stop-color="#006478"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d3f3ee"/>
+    </linearGradient>
+    <g id="page">
+      <rect x="-24" y="-35" width="48" height="76" rx="6" fill="#063c54" opacity=".32"/>
+      <rect x="-24" y="-39" width="48" height="76" rx="6" fill="url(#paper)"/>
+      <rect x="-17" y="-31" width="34" height="28" rx="3" fill="#134863"/>
+      <circle cx="7" cy="-23" r="5" fill="#ffc36c"/>
+      <path d="M-17-7l11-14L8-3h-23q-2 0-2-4" fill="#48c3b4"/>
+      <path d="M-14 7h28m-28 10H6" stroke="#50959c" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#sea)"/>
+  <use href="#page" transform="translate(36 58) rotate(-8)"/>
+  <use href="#page" transform="translate(92 58) rotate(8)"/>
+  <circle cx="64" cy="91" r="24" fill="#07344e"/>
+  <path d="M53 85h22M53 97h22" fill="none" stroke="#ffcb75" stroke-width="7" stroke-linecap="round"/>
+</svg>

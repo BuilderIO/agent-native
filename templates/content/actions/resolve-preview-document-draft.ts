@@ -865,6 +865,8 @@ export default defineAction({
         if (
           "preservationRequired" in saved ||
           "superseded" in saved ||
+          ("bodyIntentOutcome" in saved &&
+            saved.bodyIntentOutcome?.status === "displaced-preserved") ||
           resultDocument.title !== draft.title ||
           !("content" in resultDocument) ||
           resultDocument.content !== draft.content

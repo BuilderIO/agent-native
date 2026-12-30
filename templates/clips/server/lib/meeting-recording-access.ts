@@ -2,9 +2,12 @@ import { accessFilter, resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull, ne, or, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
+import { canViewWhileRedacting } from "./pending-redactions.js";
 import { recordingExpiryQuery } from "./recording-expiry-query.js";
 import { canReceiveRecordingActivity } from "./recording-page-access.js";
 import { ownerEmailMatches } from "./recordings.js";
+import { uncutRecordingQuery } from "./uncut-recording-query.js";
+import { viewerCuts } from "./viewer-cuts.js";
 
 type RecordingReference = Pick<
   typeof schema.recordings.$inferSelect,
@@ -57,6 +60,7 @@ export async function loadMeetingRecordingContent(
           status: schema.recordings.status,
           durationMs: schema.recordings.durationMs,
           ownerEmail: schema.recordings.ownerEmail,
+          editsJson: schema.recordings.editsJson,
           visibility: schema.recordings.visibility,
           expiresAt: schema.recordings.expiresAt,
           trashedAt: schema.recordings.trashedAt,
@@ -78,7 +82,10 @@ export async function loadMeetingRecordingContent(
   const canReadRecording = available && Boolean(access);
   // Sharing a meeting transcript does not share the linked Clip or bypass its protections.
   const canReadTranscript =
-    available && (canReadRecording || meeting.shareTranscript === true);
+    available &&
+    (canReadRecording || meeting.shareTranscript === true) &&
+    (canViewWhileRedacting(access?.role) ||
+      viewerCuts(source?.editsJson, source?.ownerEmail) === "original");
   const transcripts =
     canReadTranscript && source
       ? await db
@@ -111,6 +118,15 @@ export function meetingRecordingTranscriptFilter(
     ? ownerEmailMatches(schema.recordings.ownerEmail, viewerEmail)
     : sql`false`;
   return and(
+    or(
+      accessFilter(
+        schema.recordings,
+        schema.recordingShares,
+        undefined,
+        "editor",
+      ),
+      uncutRecordingQuery(schema.recordings.editsJson),
+    ),
     recordingExpiryQuery(viewerEmail).available,
     or(owner, sql`nullif(${schema.recordings.trashedAt}, '') is null`),
     or(

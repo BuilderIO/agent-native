@@ -50,6 +50,17 @@ pnpm perf:canvas-bench --base-url http://localhost:<port> --action pan,idle,zoom
 
 `--action` takes comma-separated names or repeated flags. The default is `pan`. Within a run, actions execute in the order given.
 
+To measure paint-suppression bookkeeping on 180 and 500 shells against the
+pre-optimization implementation, run from the repo root:
+
+```sh
+pnpm --filter design exec tsx scripts/canvas-bench/paint-suppression-bench.ts 413db6dc2f
+```
+
+The microbenchmark checks that both implementations suppress the same shells
+at every camera position. It measures synchronous JS and DOM work, excluding
+layout, rasterization, and frame pacing.
+
 ## One run at a time
 
 Two benchmarks on one machine ruin each other's frame timings and nothing in the result shows it, so the harness takes a lock before it seeds or launches anything: `agent-native-canvas-bench.lock` in the OS temp dir, shared by every checkout on the machine. It holds the pid, the process start time, the working directory and the command line. A second invocation prints who holds the lock and exits 2. A lock whose process is gone, or whose pid now belongs to a different process, is replaced with a warning. A lock file that is not valid JSON is never treated as stale: the run refuses and asks you to delete it. The lock is released on exit, including `Ctrl-C`, a failed run and a thrown error. It only guards benchmarks; builds and other browsers still contaminate a run.
@@ -135,6 +146,17 @@ Cold page load (`ownsNavigation`). Milestones are timed in the page against navi
 `extra`: `domContentLoadedMs`, `canvasMountedMs`, `firstScreenDrawnMs`, `allVisibleReadyMs`, `visibleScreenCount`, `heapUsedMb` (the top page's `performance.memory`, which Chromium buckets coarsely), and process memory read once after sampling stops: `pageHeapUsedMb` and `screensHeapUsedMb` (`JSHeapUsedSize` from `Performance.getMetrics` on the page and summed over every out-of-process iframe), `<group>RssMb` (`ps` resident set, shared pages included) and `<group>FootprintMb` (macOS `footprint` `phys_footprint`, closest to Activity Monitor's Memory; null elsewhere) for `page`, `screens`, `gpu`, `browser` and `total` (every Chromium process except the tracing service the probe starts), and `memory` with the detail. A value that could not be read is `null`, never 0; its group in `memory` says `found: false` and `reason`. A footprint that could not be read carries `footprintReason` on its group and process row (`footprint is macOS-only`, `footprint failed: ...` or no `phys_footprint` line). The page renderer and screen renderers are told apart by a `performance.mark` written in each and read from a short browser trace, as in Presented frames; `memory.frames` counts iframes out of process (own CDP session) and in process (counted in the page's numbers), and `screens` is not found when no iframe has its own process. Live editor iframes carry `allow-same-origin`, so they run in the page renderer and count under `page`; only sandboxed static previews get their own process. A board whose visible screens are all live therefore reports `screens` as not found, with that reason. `memory.processes` lists every pid with its role (`other` is spare renderers and services), and `memory.frameHeaps` lists each screen iframe's heap and pid. The `ready` checkpoint is taken after sampling.
 
 Fails when: the watcher is not armed, ready (stable for 1.5 s) is not reached within 60 s, zero visible screens, or a milestone or the heap reading is missing. Unreadable process memory does not fail it: `collectProcessMemory` never throws, and each part it cannot read (trace, page heap, process list, `ps`) is `null` with a reason on its group (`reason`) or heap (`pageJsHeapReason`, `screensJsHeapReason`). A `ps` that exits 1 because a pid vanished still reports the other pids. `screensHeapUsedMb` is `null` when any screen frame has no pid in the trace, because frames sharing a renderer cannot be told apart and would double count. `footprint` runs at most 8 at a time.
+
+### present-load
+
+Opens Present in a fresh browser context, waits for the first slide's iframe to load, and presses ArrowRight. It confirms that a different slide loads and reports time to the first and second slides, decoded `get-design` response bytes, and the largest response.
+
+To reproduce a board whose combined HTML exceeds 125 MiB on a local production server:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 496 --dom 100 --html-padding-kib 270 --out ../../.tmp/present-496.json
+pnpm perf:canvas-bench --base-url http://localhost:<port> --source ../../.tmp/present-496.json --action present-load --runs 3
+```
 
 ### drag
 
@@ -226,7 +248,7 @@ Top-level JSON fields: `timestamp`, `debug`, `injectedJank`, `breakInput`, `fram
 
 ## Sweeping one design property
 
-`make-sweep-source.ts` writes a `--source` export from a few knobs, with locally generated images and no network: `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--style` (see below), `--unique-images`, `--text-kb`, `--text-screens`, `--out`. Rows are spread so a small board still extends past the view at 10%.
+`make-sweep-source.ts` writes a `--source` export from a few knobs, with locally generated images and no network: `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--style` (see below), `--unique-images`, `--text-kb`, `--text-screens`, `--html-padding-kib` (source bytes in an HTML comment per screen), and `--out`. Rows are spread so a small board still extends past the view at 10%.
 
 ```sh
 pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 300 --out .tmp/sweep/screens-300.json

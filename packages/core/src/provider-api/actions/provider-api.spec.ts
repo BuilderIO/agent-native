@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { actionCallIsRetrySafe } from "../../action-call-classification.js";
@@ -19,6 +19,11 @@ import {
   createProviderApiRequestAction,
   createProviderApiRequestSchema,
 } from "./provider-api.js";
+
+// provider-api-request is privileged: it runs only for a signed-in caller.
+beforeEach(() => {
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+});
 
 describe("provider API action factories", () => {
   it.each(["PROPFIND", "REPORT"])(

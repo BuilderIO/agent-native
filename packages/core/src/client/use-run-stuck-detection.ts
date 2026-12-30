@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { createPollEngine } from "../shared/poll-engine.js";
 import {
@@ -126,6 +126,8 @@ export function useRunStuckDetection({
     if (waitingStarted || scope.threadId !== threadId) setState(EMPTY_STATE);
   }
   const awaitingEpoch = scope.epoch;
+  const awaitingResponseRef = useRef(awaitingResponse);
+  awaitingResponseRef.current = awaitingResponse;
 
   useEffect(() => {
     setState(EMPTY_STATE);
@@ -139,6 +141,7 @@ export function useRunStuckDetection({
     let lastObservedLocalProgressSeq: number | null = null;
     let consecutivePollFailures = 0;
     let consecutiveIdlePolls = 0;
+    let parked = false;
     const nextDelayRef = { current: 2_000 };
 
     const pollFailureDelay = () => {
@@ -353,6 +356,7 @@ export function useRunStuckDetection({
     window.addEventListener(ACTIVE_RUN_STATE_EVENT, onActiveRunStateChange);
 
     const attempt = async (signal: AbortSignal) => {
+      if (parked) return;
       let nextDelay = pollIntervalMs;
       try {
         const res = await fetch(
@@ -453,6 +457,12 @@ export function useRunStuckDetection({
         });
         // The first idle answer is confirmed at the normal cadence, so a
         // run the server has not registered yet is not called settled.
+        // A chat that says it is not waiting, on a confirmed-idle thread, has
+        // nothing to watch until its next send restarts this effect. Callers
+        // that never say leave `awaitingResponse` undefined and keep polling.
+        if (serverSettled && awaitingResponseRef.current === false) {
+          parked = true;
+        }
         const confirmingIdle = !data.active && !serverSettled;
         if (!confirmingIdle && (!data.active || data.status !== "running")) {
           nextDelay = IDLE_BACKOFF_INTERVAL_MS;

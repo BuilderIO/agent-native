@@ -8,6 +8,9 @@ const mocks = vi.hoisted(() => ({
   setSearchParams: vi.fn(),
   useInfiniteRecordings: vi.fn(),
   useRecordingsCount: vi.fn(),
+  addToSpace: vi.fn(),
+  moveRecording: vi.fn(),
+  useSpaces: vi.fn(),
   setClientAppState: vi.fn(async () => {}),
 }));
 
@@ -45,11 +48,6 @@ vi.mock("@agent-native/core/shared", () => ({
 vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
   FileStorageSetupPopover: () => null,
 }));
-
-vi.mock("@tabler/icons-react", () => {
-  const Icon = () => <span />;
-  return { IconAlertTriangle: Icon, IconPhoto: Icon, IconX: Icon };
-});
 
 vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
@@ -92,6 +90,11 @@ vi.mock("@/hooks/use-video-storage-status", () => ({
 vi.mock("@/hooks/use-library", () => ({
   dedupeRecordingsById: (rows: unknown[]) => rows,
   useFolders: () => ({ data: { folders: [] }, isLoading: false }),
+  useSpaces: mocks.useSpaces,
+  useAddRecordingToSpace: () => ({
+    mutateAsync: mocks.addToSpace,
+    isPending: false,
+  }),
   useOrganizations: () => ({
     data: { organizations: [{ id: "org-1" }], currentId: "org-1" },
   }),
@@ -103,13 +106,9 @@ vi.mock("@/hooks/use-library", () => ({
   useArchiveRecording: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useRestoreRecording: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useMoveRecording: () => ({
-    mutateAsync: vi.fn(),
+    mutateAsync: mocks.moveRecording,
     isPending: false,
   }),
-}));
-
-vi.mock("./bulk-action-toolbar", () => ({
-  BulkActionToolbar: () => null,
 }));
 
 vi.mock("./dropped-upload-card", () => ({
@@ -208,6 +207,9 @@ describe("LibraryGrid URL search (?q=)", () => {
     mocks.searchParams = new URLSearchParams();
     mocks.setSearchParams.mockReset();
     mocks.setClientAppState.mockClear();
+    mocks.addToSpace.mockReset();
+    mocks.moveRecording.mockReset();
+    mocks.useSpaces.mockReset().mockReturnValue({ data: { spaces: [] } });
     mocks.useRecordingsCount.mockReset().mockReturnValue({ data: 1 });
     mocks.useInfiniteRecordings.mockReset().mockReturnValue({
       data: {
@@ -316,6 +318,72 @@ describe("LibraryGrid URL search (?q=)", () => {
         .querySelector('[data-testid="empty-state"]')
         ?.getAttribute("data-kind"),
     ).toBe("search");
+  });
+
+  it("adds only missing memberships from a selection and keeps skipped clips available to retry", async () => {
+    const sample = mocks.useInfiniteRecordings();
+    const [first] = sample.data.pages[0].recordings;
+    mocks.useInfiniteRecordings.mockReturnValue({
+      ...sample,
+      data: {
+        pages: [
+          {
+            recordings: [
+              { ...first, id: "exists", spaceIds: ["dest"] },
+              { ...first, id: "ok", spaceIds: ["another"] },
+              { ...first, id: "retry" },
+            ],
+          },
+        ],
+      },
+    });
+    mocks.useSpaces.mockReturnValue({
+      data: { spaces: [{ id: "dest", name: "Team" }] },
+    });
+    mocks.addToSpace.mockResolvedValue({
+      results: [
+        { id: "retry", status: "skipped", reason: "Unavailable" },
+        { id: "ok", status: "changed" },
+      ],
+    });
+    act(() => root.render(<LibraryGrid view="library" kind="video" />));
+    expect(mocks.useSpaces).toHaveBeenCalledWith("org-1", { enabled: true });
+    const buttons =
+      container.querySelectorAll<HTMLButtonElement>("[data-select]");
+    expect(buttons).toHaveLength(3);
+    act(() => buttons.forEach((button) => button.click()));
+    const menu = Array.from(container.querySelectorAll("button")).find(
+      (el) => el.textContent.trim() === "clipsFinalRaw.move",
+    );
+    act(() => {
+      menu?.dispatchEvent(
+        new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
+      );
+    });
+    const item = (label: string) =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+      ).find((node) => node.textContent === label);
+    await vi.waitFor(() =>
+      expect(item("libraryGrid.addToSpace")).toBeDefined(),
+    );
+    act(() => item("libraryGrid.addToSpace")?.click());
+    await vi.waitFor(() => expect(item("Team")).toBeDefined());
+    await act(async () => item("Team")?.click());
+    expect(mocks.addToSpace).toHaveBeenCalledExactlyOnceWith({
+      recordingIds: ["ok", "retry"],
+      spaceId: "dest",
+      op: "add",
+    });
+    expect(mocks.moveRecording).not.toHaveBeenCalled();
+    const selected = (id: string) =>
+      container
+        .querySelector(`[data-select="${id}"]`)
+        ?.closest("[data-selected]")
+        ?.getAttribute("data-selected");
+    expect(selected("exists")).toBe("false");
+    expect(selected("ok")).toBe("false");
+    expect(selected("retry")).toBe("true");
   });
 
   it("clears selection when ?q= changes", () => {

@@ -10,6 +10,7 @@ import {
   appActionErrorCode,
   appActionRefusedBeforeRun,
   appActionResultText,
+  liftImageBlocks,
 } from "../server/lib/app-action-result.js";
 import { callGrantedDispatchMcpAppAction } from "../server/lib/mcp-gateway.js";
 
@@ -41,6 +42,9 @@ export default defineAction({
       .optional(),
     structuredContent: z.unknown().optional(),
     content: z.array(z.unknown()),
+    _agentImages: z
+      .array(z.object({ data: z.string(), mediaType: z.string() }))
+      .optional(),
   }),
   mcpApp: { structuredContent: true },
   run: async ({ app, action, args, viewportMode }) => {
@@ -51,7 +55,12 @@ export default defineAction({
           viewportMode,
         })
       : await callGrantedDispatchMcpAppAction(app, action, actionArgs);
-    if (result.isError !== true) return result;
+    if (result.isError !== true) {
+      const { content, images } = liftImageBlocks(result.content);
+      return images.length > 0
+        ? { ...result, content, _agentImages: images }
+        : result;
+    }
     const text = appActionResultText(result);
     if (result.approvalReview) {
       fail(text, {

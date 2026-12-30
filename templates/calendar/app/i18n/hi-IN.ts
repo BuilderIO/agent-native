@@ -485,7 +485,8 @@ export default {
   bookingLinks: {
     add: "जोड़ें",
     availability: "उपलब्धता",
-    availabilityDescription: "बुकिंग के लिए अपने उपलब्ध घंटे सेट करें।",
+    availabilityDescription:
+      "बुकिंग के लिए हर कनेक्ट किए गए Google खाते का मुख्य कैलेंडर देखा जाता है। दूसरे और शेयर किए गए कैलेंडर के इवेंट बुकिंग का समय नहीं रोकते।",
     availabilitySaved: "उपलब्धता सहेजी गई",
     availabilitySaveFailed: "उपलब्धता सहेजने में विफल",
     availabilityUnavailable:

@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="1440" height="900"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <path d="M0 0L1440 0L1440 900L0 900L0 0Z" fill="#F6F1E9"/>
+    <path d="M0 0L1440 0L1440 74L0 74L0 0Z" fill="#14171C"/>
+    <g transform="translate(35, 20)">
+      <path d="M0 17C0 26.39 7.61 34 17 34C26.39 34 34 26.39 34 17C34 7.61 26.39 0 17 0C7.61 0 0 7.61 0 17Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(42, 37)">
+      <path d="M0 0L6 0M10 0L16 0" fill="#000000" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(80, 22)">
+      <text x="0" y="23" font-family="Arial" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="3">AURAL</text>
+    </g>
+    <g transform="translate(82, 54)">
+      <text x="0" y="9" font-family="Arial" font-size="9" fill="#9AA1AB" letter-spacing="2">PREMIUM AUDIO</text>
+    </g>
+    <g transform="translate(430, 29)">
+      <text x="0" y="15" font-family="Arial" font-size="15" font-weight="700" fill="#FFFFFF">Headphones</text>
+    </g>
+    <g transform="translate(430, 54)">
+      <path d="M1.5 0L84.5 0C85.33 0 86 0.67 86 1.5L86 1.5C86 2.33 85.33 3 84.5 3L1.5 3C0.67 3 0 2.33 0 1.5L0 1.5C0 0.67 0.67 0 1.5 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(548, 29)">
+      <text x="0" y="15" font-family="Arial" font-size="15" fill="#C9CED6">Earbuds</text>
+    </g>
+    <g transform="translate(643, 29)">
+      <text x="0" y="15" font-family="Arial" font-size="15" fill="#C9CED6">Speakers</text>
+    </g>
+    <g transform="translate(746, 29)">
+      <text x="0" y="15" font-family="Arial" font-size="15" fill="#C9CED6">Accessories</text>
+    </g>
+    <g transform="translate(866, 29)">
+      <text x="0" y="15" font-family="Arial" font-size="15" fill="#C9CED6">Support</text>
+    </g>
+    <g transform="translate(1018, 19)">
+      <path d="M18 0L150 0C159.94 0 168 8.06 168 18L168 18C168 27.94 159.94 36 150 36L18 36C8.06 36 0 27.94 0 18L0 18C0 8.06 8.06 0 18 0Z" fill="#22262E" stroke="#3A404A" stroke-width="1"/>
+    </g>
+    <g transform="translate(1035, 30)">
+      <path d="M0 7C0 10.87 3.13 14 7 14C10.87 14 14 10.87 14 7C14 3.13 10.87 0 7 0C3.13 0 0 3.13 0 7Z" fill="none" stroke="#AEB6C0" stroke-width="2"/>
+    </g>
+    <g transform="translate(1048, 43)">
+      <path d="M0 0L5 5" fill="#000000" stroke="#AEB6C0" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1060, 29)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#9AA1AB">Search audio</text>
+    </g>
+    <g transform="translate(1200, 19)">
+      <path d="M18 0L78 0C87.94 0 96 8.06 96 18L96 18C96 27.94 87.94 36 78 36L18 36C8.06 36 0 27.94 0 18L0 18C0 8.06 8.06 0 18 0Z" fill="none" stroke="#3A404A" stroke-width="1"/>
+    </g>
+    <g transform="translate(1226, 29)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#DCE1E8">Account</text>
+    </g>
+    <g transform="translate(1308, 19)">
+      <path d="M18 0L90 0C99.94 0 108 8.06 108 18L108 18C108 27.94 99.94 36 90 36L18 36C8.06 36 0 27.94 0 18L0 18C0 8.06 8.06 0 18 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1330, 29)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">Cart</text>
+    </g>
+    <g transform="translate(1382, 27)">
+      <path d="M0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0C4.48 0 0 4.48 0 10Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(1388, 29)">
+      <text x="0" y="12" font-family="Arial" font-size="12" font-weight="700" fill="#14171C">2</text>
+    </g>
+    <g transform="translate(0, 74)">
+      <path d="M0 0L1440 0L1440 52L0 52L0 0Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(0, 126)">
+      <path d="M0 0L1440 0" fill="#000000" stroke="#E8E0D2" stroke-width="1"/>
+    </g>
+    <g transform="translate(56, 87)">
+      <path d="M14 0L90 0C97.73 0 104 6.27 104 14L104 14C104 21.73 97.73 28 90 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(76, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">All audio</text>
+    </g>
+    <g transform="translate(172, 87)">
+      <path d="M14 0L108 0C115.73 0 122 6.27 122 14L122 14C122 21.73 115.73 28 108 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#F0E7D8"/>
+    </g>
+    <g transform="translate(190, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Headphones</text>
+    </g>
+    <g transform="translate(306, 87)">
+      <path d="M14 0L82 0C89.73 0 96 6.27 96 14L96 14C96 21.73 89.73 28 82 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#F0E7D8"/>
+    </g>
+    <g transform="translate(324, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Earbuds</text>
+    </g>
+    <g transform="translate(414, 87)">
+      <path d="M14 0L92 0C99.73 0 106 6.27 106 14L106 14C106 21.73 99.73 28 92 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#F0E7D8"/>
+    </g>
+    <g transform="translate(432, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Speakers</text>
+    </g>
+    <g transform="translate(532, 87)">
+      <path d="M14 0L104 0C111.73 0 118 6.27 118 14L118 14C118 21.73 111.73 28 104 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#F0E7D8"/>
+    </g>
+    <g transform="translate(550, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Turntables</text>
+    </g>
+    <g transform="translate(662, 87)">
+      <path d="M14 0L60 0C67.73 0 74 6.27 74 14L74 14C74 21.73 67.73 28 60 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#F0E7D8"/>
+    </g>
+    <g transform="translate(682, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Deals</text>
+    </g>
+    <g transform="translate(1120, 93)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">Free shipping over $99</text>
+    </g>
+    <g transform="translate(1102, 97)">
+      <path d="M0 4C0 6.21 1.79 8 4 8C6.21 8 8 6.21 8 4C8 1.79 6.21 0 4 0C1.79 0 0 1.79 0 4Z" fill="#2E9E6B"/>
+    </g>
+    <g transform="translate(64, 142)">
+      <path d="M15 0L189 0C197.28 0 204 6.72 204 15L204 15C204 23.28 197.28 30 189 30L15 30C6.72 30 0 23.28 0 15L0 15C0 6.72 6.72 0 15 0Z" fill="#FFE4CC"/>
+    </g>
+    <g transform="translate(79, 152)">
+      <path d="M0 5C0 7.76 2.24 10 5 10C7.76 10 10 7.76 10 5C10 2.24 7.76 0 5 0C2.24 0 0 2.24 0 5Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(98, 150)">
+      <text x="0" y="12" font-family="Arial" font-size="12" font-weight="700" fill="#8A3A12" letter-spacing="1">NEW - AURA ONE</text>
+    </g>
+    <g transform="translate(64, 172)">
+      <text x="0" y="56" font-family="Arial" font-size="56" font-weight="700" fill="#14171C">Hear every</text>
+    </g>
+    <g transform="translate(64, 228)">
+      <text x="0" y="56" font-family="Arial" font-size="56" font-weight="700" fill="#14171C">detail, beautifully.</text>
+    </g>
+    <g transform="translate(64, 305)">
+      <text x="0" y="17" font-family="Arial" font-size="17" fill="#5B626B">Studio-grade sound, sculpted in warm walnut</text>
+    </g>
+    <g transform="translate(64, 330)">
+      <text x="0" y="17" font-family="Arial" font-size="17" fill="#5B626B">and soft-touch finishes for all-day listening.</text>
+    </g>
+    <g transform="translate(64, 372)">
+      <path d="M26 0L190 0C204.36 0 216 11.64 216 26L216 26C216 40.36 204.36 52 190 52L26 52C11.64 52 0 40.36 0 26L0 26C0 11.64 11.64 0 26 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(92, 390)">
+      <text x="0" y="15" font-family="Arial" font-size="15" font-weight="700" fill="#FFFFFF">Shop headphones</text>
+    </g>
+    <g transform="translate(248, 389)">
+      <text x="0" y="16" font-family="Arial" font-size="16" fill="#E86A2C">-&gt;</text>
+    </g>
+    <g transform="translate(296, 372)">
+      <path d="M26 0L146 0C160.36 0 172 11.64 172 26L172 26C172 40.36 160.36 52 146 52L26 52C11.64 52 0 40.36 0 26L0 26C0 11.64 11.64 0 26 0Z" fill="none" stroke="#14171C" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(332, 390)">
+      <text x="0" y="15" font-family="Arial" font-size="15" fill="#14171C">Explore speakers</text>
+    </g>
+    <g transform="translate(57, 452)">
+      <path d="M9 0L12 7L19 7L14 12L16 19L9 15L3 19L5 12L0 7L7 7L9 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(77, 452)">
+      <path d="M9 0L12 7L19 7L14 12L16 19L9 15L3 19L5 12L0 7L7 7L9 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(97, 452)">
+      <path d="M9 0L12 7L19 7L14 12L16 19L9 15L3 19L5 12L0 7L7 7L9 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(117, 452)">
+      <path d="M9 0L12 7L19 7L14 12L16 19L9 15L3 19L5 12L0 7L7 7L9 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(137, 452)">
+      <path d="M9 0L12 7L19 7L14 12L16 19L9 15L3 19L5 12L0 7L7 7L9 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(166, 452)">
+      <text x="0" y="14" font-family="Arial" font-size="14" font-weight="700" fill="#14171C">4.9</text>
+    </g>
+    <g transform="translate(198, 453)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">from 12,400 listeners</text>
+    </g>
+    <g transform="translate(61, 489)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#DDEBDD"/>
+    </g>
+    <g transform="translate(66, 496)">
+      <path d="M0 4L4 8L12 0" fill="none" stroke="#237A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(90, 492)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">30-day home trial</text>
+    </g>
+    <g transform="translate(235, 489)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#DDEBDD"/>
+    </g>
+    <g transform="translate(240, 496)">
+      <path d="M0 4L4 8L12 0" fill="none" stroke="#237A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(264, 492)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">2-year warranty</text>
+    </g>
+    <g transform="translate(401, 489)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#DDEBDD"/>
+    </g>
+    <g transform="translate(406, 496)">
+      <path d="M0 4L4 8L12 0" fill="none" stroke="#237A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(430, 492)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#3D434B">Carbon-neutral delivery</text>
+    </g>
+    <g transform="translate(712, 146)">
+      <path d="M32 0L632 0C649.67 0 664 14.33 664 32L664 356C664 373.67 649.67 388 632 388L32 388C14.33 388 0 373.67 0 356L0 32C0 14.33 14.33 0 32 0Z" fill="#1B1F27"/>
+    </g>
+    <g transform="translate(886, 164)">
+      <path d="M0 158C0 245.26 70.74 316 158 316C245.26 316 316 245.26 316 158C316 70.74 245.26 0 158 0C70.74 0 0 70.74 0 158Z" fill="#2A2F3A"/>
+    </g>
+    <g transform="translate(886, 164)">
+      <path d="M0 158C0 245.26 70.74 316 158 316C245.26 316 316 245.26 316 158C316 70.74 245.26 0 158 0C70.74 0 0 70.74 0 158Z" fill="none" stroke="#E86A2C" stroke-width="2"/>
+    </g>
+    <g transform="translate(872, 448)" opacity="0.45">
+      <path d="M0 14C0 21.73 77.01 28 172 28C266.99 28 344 21.73 344 14C344 6.27 266.99 0 172 0C77.01 0 0 6.27 0 14Z" fill="#0C0E12"/>
+    </g>
+    <g transform="translate(848.5, 268)">
+      <path d="M13.5 0C-4.5 22 -4.5 50 13.5 72" fill="none" stroke="#E86A2C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(817.5, 246)" opacity="0.55">
+      <path d="M22.5 0C-7.5 38 -7.5 84 22.5 122" fill="none" stroke="#E86A2C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1226, 268)">
+      <path d="M0 0C18 22 18 50 0 72" fill="none" stroke="#E86A2C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1248, 246)" opacity="0.55">
+      <path d="M0 0C30 38 30 84 0 122" fill="none" stroke="#E86A2C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(926, 225)">
+      <path d="M0 129C0 -43 236 -43 236 129" fill="none" stroke="#F6F1E9" stroke-width="34" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(926, 225)">
+      <path d="M0 129C0 -43 236 -43 236 129" fill="none" stroke="#C7A17A" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(946, 242)" opacity="0.85">
+      <path d="M0 108C0 -36 196 -36 196 108" fill="none" stroke="#14171C" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(918, 300)">
+      <path d="M10 0L16 0C21.52 0 26 4.48 26 10L26 48C26 53.52 21.52 58 16 58L10 58C4.48 58 0 53.52 0 48L0 10C0 4.48 4.48 0 10 0Z" fill="#8A8F98"/>
+    </g>
+    <g transform="translate(1144, 300)">
+      <path d="M10 0L16 0C21.52 0 26 4.48 26 10L26 48C26 53.52 21.52 58 16 58L10 58C4.48 58 0 53.52 0 48L0 10C0 4.48 4.48 0 10 0Z" fill="#8A8F98"/>
+    </g>
+    <g transform="translate(878, 340)">
+      <path d="M38 0L50 0C70.99 0 88 17.01 88 38L88 78C88 98.99 70.99 116 50 116L38 116C17.01 116 0 98.99 0 78L0 38C0 17.01 17.01 0 38 0Z" fill="#F6F1E9"/>
+    </g>
+    <g transform="translate(1122, 340)">
+      <path d="M38 0L50 0C70.99 0 88 17.01 88 38L88 78C88 98.99 70.99 116 50 116L38 116C17.01 116 0 98.99 0 78L0 38C0 17.01 17.01 0 38 0Z" fill="#F6F1E9"/>
+    </g>
+    <g transform="translate(894, 355)">
+      <path d="M24 0L32 0C45.25 0 56 10.75 56 24L56 62C56 75.25 45.25 86 32 86L24 86C10.75 86 0 75.25 0 62L0 24C0 10.75 10.75 0 24 0Z" fill="#2A2F3A"/>
+    </g>
+    <g transform="translate(1138, 355)">
+      <path d="M24 0L32 0C45.25 0 56 10.75 56 24L56 62C56 75.25 45.25 86 32 86L24 86C10.75 86 0 75.25 0 62L0 24C0 10.75 10.75 0 24 0Z" fill="#2A2F3A"/>
+    </g>
+    <g transform="translate(902, 363)">
+      <path d="M18 0L22 0C31.94 0 40 8.06 40 18L40 52C40 61.94 31.94 70 22 70L18 70C8.06 70 0 61.94 0 52L0 18C0 8.06 8.06 0 18 0Z" fill="#3A404A"/>
+    </g>
+    <g transform="translate(1146, 363)">
+      <path d="M18 0L22 0C31.94 0 40 8.06 40 18L40 52C40 61.94 31.94 70 22 70L18 70C8.06 70 0 61.94 0 52L0 18C0 8.06 8.06 0 18 0Z" fill="#3A404A"/>
+    </g>
+    <g transform="translate(908, 384)">
+      <path d="M0 14C0 21.73 6.27 28 14 28C21.73 28 28 21.73 28 14C28 6.27 21.73 0 14 0C6.27 0 0 6.27 0 14Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1152, 384)">
+      <path d="M0 14C0 21.73 6.27 28 14 28C21.73 28 28 21.73 28 14C28 6.27 21.73 0 14 0C6.27 0 0 6.27 0 14Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(916, 392)">
+      <path d="M0 6C0 9.31 2.69 12 6 12C9.31 12 12 9.31 12 6C12 2.69 9.31 0 6 0C2.69 0 0 2.69 0 6Z" fill="#F6F1E9"/>
+    </g>
+    <g transform="translate(1160, 392)">
+      <path d="M0 6C0 9.31 2.69 12 6 12C9.31 12 12 9.31 12 6C12 2.69 9.31 0 6 0C2.69 0 0 2.69 0 6Z" fill="#F6F1E9"/>
+    </g>
+    <g transform="translate(892, 442)">
+      <path d="M4 0L56 0C58.21 0 60 1.79 60 4L60 4C60 6.21 58.21 8 56 8L4 8C1.79 8 0 6.21 0 4L0 4C0 1.79 1.79 0 4 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1136, 442)">
+      <path d="M4 0L56 0C58.21 0 60 1.79 60 4L60 4C60 6.21 58.21 8 56 8L4 8C1.79 8 0 6.21 0 4L0 4C0 1.79 1.79 0 4 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(740, 176)">
+      <path d="M14 0L134 0C141.73 0 148 6.27 148 14L148 48C148 55.73 141.73 62 134 62L14 62C6.27 62 0 55.73 0 48L0 14C0 6.27 6.27 0 14 0Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(760, 186)">
+      <text x="0" y="16" font-family="Arial" font-size="16" font-weight="700" fill="#14171C">40h battery</text>
+    </g>
+    <g transform="translate(760, 210)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">Adaptive ANC Pro</text>
+    </g>
+    <g transform="translate(1204, 176)">
+      <path d="M14 0L130 0C137.73 0 144 6.27 144 14L144 48C144 55.73 137.73 62 130 62L14 62C6.27 62 0 55.73 0 48L0 14C0 6.27 6.27 0 14 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1222, 190)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#FFE4CC">AURA ONE</text>
+    </g>
+    <g transform="translate(1222, 206)">
+      <text x="0" y="20" font-family="Arial" font-size="20" font-weight="700" fill="#FFFFFF">$349</text>
+    </g>
+    <g transform="translate(740, 470)">
+      <path d="M24 0L164 0C177.25 0 188 10.75 188 24L188 24C188 37.25 177.25 48 164 48L24 48C10.75 48 0 37.25 0 24L0 24C0 10.75 10.75 0 24 0Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(762, 483)">
+      <text x="0" y="18" font-family="Arial" font-size="18" fill="#14171C">-</text>
+    </g>
+    <g transform="translate(798, 485)">
+      <text x="0" y="16" font-family="Arial" font-size="16" font-weight="700" fill="#14171C">1</text>
+    </g>
+    <g transform="translate(832, 483)">
+      <text x="0" y="18" font-family="Arial" font-size="18" fill="#14171C">+</text>
+    </g>
+    <g transform="translate(862, 488)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">Quantity</text>
+    </g>
+    <g transform="translate(1160, 470)">
+      <path d="M24 0L164 0C177.25 0 188 10.75 188 24L188 24C188 37.25 177.25 48 164 48L24 48C10.75 48 0 37.25 0 24L0 24C0 10.75 10.75 0 24 0Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1192, 486)">
+      <text x="0" y="15" font-family="Arial" font-size="15" font-weight="700" fill="#FFFFFF">Add to bag</text>
+    </g>
+    <g transform="translate(64, 550)">
+      <text x="0" y="32" font-family="Arial" font-size="32" font-weight="700" fill="#14171C">Bestsellers</text>
+    </g>
+    <g transform="translate(64, 592)">
+      <text x="0" y="14" font-family="Arial" font-size="14" fill="#6B7280">Three customer favourites, tuned for different rooms and routines.</text>
+    </g>
+    <g transform="translate(1044, 560)">
+      <path d="M18 0L110 0C119.94 0 128 8.06 128 18L128 18C128 27.94 119.94 36 110 36L18 36C8.06 36 0 27.94 0 18L0 18C0 8.06 8.06 0 18 0Z" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="1"/>
+    </g>
+    <g transform="translate(1064, 570)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#14171C">Sort: Featured</text>
+    </g>
+    <g transform="translate(1152, 571)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">v</text>
+    </g>
+    <g transform="translate(1184, 560)">
+      <path d="M18 0L174 0C183.94 0 192 8.06 192 18L192 18C192 27.94 183.94 36 174 36L18 36C8.06 36 0 27.94 0 18L0 18C0 8.06 8.06 0 18 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(1212, 570)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">View all products -&gt;</text>
+    </g>
+    <g transform="translate(64, 618)">
+      <path d="M24 0L392 0C405.25 0 416 10.75 416 24L416 216C416 229.25 405.25 240 392 240L24 240C10.75 240 0 229.25 0 216L0 24C0 10.75 10.75 0 24 0Z" fill="#FFFFFF" stroke="#E6DDD0" stroke-width="1"/>
+    </g>
+    <g transform="translate(80, 634)">
+      <path d="M16 0L368 0C376.84 0 384 7.16 384 16L384 80C384 88.84 376.84 96 368 96L16 96C7.16 96 0 88.84 0 80L0 16C0 7.16 7.16 0 16 0Z" fill="#FFDFC0"/>
+    </g>
+    <g transform="translate(214, 656.5)">
+      <path d="M0 37.5C0 -12.5 116 -12.5 116 37.5" fill="none" stroke="#14171C" stroke-width="16" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(214, 656.5)">
+      <path d="M0 37.5C0 -12.5 116 -12.5 116 37.5" fill="none" stroke="#B07D4F" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(195, 682)">
+      <path d="M16 0L22 0C30.84 0 38 7.16 38 16L38 36C38 44.84 30.84 52 22 52L16 52C7.16 52 0 44.84 0 36L0 16C0 7.16 7.16 0 16 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(311, 682)">
+      <path d="M16 0L22 0C30.84 0 38 7.16 38 16L38 36C38 44.84 30.84 52 22 52L16 52C7.16 52 0 44.84 0 36L0 16C0 7.16 7.16 0 16 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(206, 700)">
+      <path d="M0 8C0 12.42 3.58 16 8 16C12.42 16 16 12.42 16 8C16 3.58 12.42 0 8 0C3.58 0 0 3.58 0 8Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(322, 700)">
+      <path d="M0 8C0 12.42 3.58 16 8 16C12.42 16 16 12.42 16 8C16 3.58 12.42 0 8 0C3.58 0 0 3.58 0 8Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(96, 650)">
+      <path d="M12 0L80 0C86.63 0 92 5.37 92 12L92 12C92 18.63 86.63 24 80 24L12 24C5.37 24 0 18.63 0 12L0 12C0 5.37 5.37 0 12 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(112, 655)">
+      <text x="0" y="11" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF">BESTSELLER</text>
+    </g>
+    <g transform="translate(88, 738)">
+      <text x="0" y="20" font-family="Arial" font-size="20" font-weight="700" fill="#14171C">Aura One Headphones</text>
+    </g>
+    <g transform="translate(88, 767)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">Adaptive noise cancelling, walnut yokes.</text>
+    </g>
+    <g transform="translate(88, 792)">
+      <text x="0" y="22" font-family="Arial" font-size="22" font-weight="700" fill="#14171C">$349</text>
+    </g>
+    <g transform="translate(146, 801)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#2E9E6B">Save $50</text>
+    </g>
+    <g transform="translate(329, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#14171C" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(355, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#C7A17A" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(381, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#E86A2C" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(88, 822)">
+      <path d="M14 0L136 0C143.73 0 150 6.27 150 14L150 14C150 21.73 143.73 28 136 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(118, 828)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">Add to bag</text>
+    </g>
+    <g transform="translate(340, 829)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">3 colours</text>
+    </g>
+    <g transform="translate(512, 618)">
+      <path d="M24 0L392 0C405.25 0 416 10.75 416 24L416 216C416 229.25 405.25 240 392 240L24 240C10.75 240 0 229.25 0 216L0 24C0 10.75 10.75 0 24 0Z" fill="#FFFFFF" stroke="#E6DDD0" stroke-width="1"/>
+    </g>
+    <g transform="translate(528, 634)">
+      <path d="M16 0L368 0C376.84 0 384 7.16 384 16L384 80C384 88.84 376.84 96 368 96L16 96C7.16 96 0 88.84 0 80L0 16C0 7.16 7.16 0 16 0Z" fill="#DDE8D6"/>
+    </g>
+    <g transform="translate(667, 647)">
+      <path d="M0 17C0 26.39 7.61 34 17 34C26.39 34 34 26.39 34 17C34 7.61 26.39 0 17 0C7.61 0 0 7.61 0 17Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(676, 668)">
+      <path d="M5 0L6 0C8.76 0 11 2.24 11 5L11 13C11 15.76 8.76 18 6 18L5 18C2.24 18 0 15.76 0 13L0 5C0 2.24 2.24 0 5 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(739, 647)">
+      <path d="M0 17C0 26.39 7.61 34 17 34C26.39 34 34 26.39 34 17C34 7.61 26.39 0 17 0C7.61 0 0 7.61 0 17Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(748, 668)">
+      <path d="M5 0L6 0C8.76 0 11 2.24 11 5L11 13C11 15.76 8.76 18 6 18L5 18C2.24 18 0 15.76 0 13L0 5C0 2.24 2.24 0 5 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(678, 658)">
+      <path d="M0 6C0 9.31 2.69 12 6 12C9.31 12 12 9.31 12 6C12 2.69 9.31 0 6 0C2.69 0 0 2.69 0 6Z" fill="#9ED3A8"/>
+    </g>
+    <g transform="translate(750, 658)">
+      <path d="M0 6C0 9.31 2.69 12 6 12C9.31 12 12 9.31 12 6C12 2.69 9.31 0 6 0C2.69 0 0 2.69 0 6Z" fill="#9ED3A8"/>
+    </g>
+    <g transform="translate(660, 690)">
+      <path d="M17 0L103 0C112.39 0 120 7.61 120 17L120 17C120 26.39 112.39 34 103 34L17 34C7.61 34 0 26.39 0 17L0 17C0 7.61 7.61 0 17 0Z" fill="#FFFFFF" stroke="#B9CBB0" stroke-width="1"/>
+    </g>
+    <g transform="translate(715, 702)">
+      <path d="M0 5C0 7.76 2.24 10 5 10C7.76 10 10 7.76 10 5C10 2.24 7.76 0 5 0C2.24 0 0 2.24 0 5Z" fill="#2E9E6B"/>
+    </g>
+    <g transform="translate(544, 650)">
+      <path d="M12 0L60 0C66.63 0 72 5.37 72 12L72 12C72 18.63 66.63 24 60 24L12 24C5.37 24 0 18.63 0 12L0 12C0 5.37 5.37 0 12 0Z" fill="#237A4B"/>
+    </g>
+    <g transform="translate(562, 655)">
+      <text x="0" y="11" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF">NEW</text>
+    </g>
+    <g transform="translate(536, 738)">
+      <text x="0" y="20" font-family="Arial" font-size="20" font-weight="700" fill="#14171C">Pulse Buds Pro</text>
+    </g>
+    <g transform="translate(536, 767)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">Feather-light fit with wireless charging.</text>
+    </g>
+    <g transform="translate(536, 792)">
+      <text x="0" y="22" font-family="Arial" font-size="22" font-weight="700" fill="#14171C">$179</text>
+    </g>
+    <g transform="translate(592, 801)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">32h with case</text>
+    </g>
+    <g transform="translate(777, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#FFFFFF" stroke="#C9CED6" stroke-width="2"/>
+    </g>
+    <g transform="translate(803, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#14171C" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(829, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#9ED3A8" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(536, 822)">
+      <path d="M14 0L136 0C143.73 0 150 6.27 150 14L150 14C150 21.73 143.73 28 136 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(566, 828)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">Add to bag</text>
+    </g>
+    <g transform="translate(788, 829)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">3 colours</text>
+    </g>
+    <g transform="translate(960, 618)">
+      <path d="M24 0L392 0C405.25 0 416 10.75 416 24L416 216C416 229.25 405.25 240 392 240L24 240C10.75 240 0 229.25 0 216L0 24C0 10.75 10.75 0 24 0Z" fill="#FFFFFF" stroke="#E6DDD0" stroke-width="1"/>
+    </g>
+    <g transform="translate(976, 634)">
+      <path d="M16 0L368 0C376.84 0 384 7.16 384 16L384 80C384 88.84 376.84 96 368 96L16 96C7.16 96 0 88.84 0 80L0 16C0 7.16 7.16 0 16 0Z" fill="#DCE6F5"/>
+    </g>
+    <g transform="translate(1081.5, 658)">
+      <path d="M10.5 0C-3.5 18 -3.5 38 10.5 56" fill="none" stroke="#2F6FED" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1057.5, 644)" opacity="0.5">
+      <path d="M16.5 0C-5.5 28 -5.5 60 16.5 88" fill="none" stroke="#2F6FED" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1244, 658)">
+      <path d="M0 0C14 18 14 38 0 56" fill="none" stroke="#2F6FED" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1262, 644)" opacity="0.5">
+      <path d="M0 0C22 28 22 60 0 88" fill="none" stroke="#2F6FED" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1112, 650)">
+      <path d="M20 0L92 0C103.05 0 112 8.95 112 20L112 52C112 63.05 103.05 72 92 72L20 72C8.95 72 0 63.05 0 52L0 20C0 8.95 8.95 0 20 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(1144, 662)">
+      <path d="M0 24C0 37.25 10.75 48 24 48C37.25 48 48 37.25 48 24C48 10.75 37.25 0 24 0C10.75 0 0 10.75 0 24Z" fill="#2A2F3A"/>
+    </g>
+    <g transform="translate(1144, 662)">
+      <path d="M0 24C0 37.25 10.75 48 24 48C37.25 48 48 37.25 48 24C48 10.75 37.25 0 24 0C10.75 0 0 10.75 0 24Z" fill="none" stroke="#E86A2C" stroke-width="3"/>
+    </g>
+    <g transform="translate(1159, 677)">
+      <path d="M0 9C0 13.97 4.03 18 9 18C13.97 18 18 13.97 18 9C18 4.03 13.97 0 9 0C4.03 0 0 4.03 0 9Z" fill="#F6F1E9"/>
+    </g>
+    <g transform="translate(1132, 656)">
+      <path d="M5 0L67 0C69.76 0 72 2.24 72 5L72 5C72 7.76 69.76 10 67 10L5 10C2.24 10 0 7.76 0 5L0 5C0 2.24 2.24 0 5 0Z" fill="#3A404A"/>
+    </g>
+    <g transform="translate(1145, 658)">
+      <path d="M0 3C0 4.66 1.34 6 3 6C4.66 6 6 4.66 6 3C6 1.34 4.66 0 3 0C1.34 0 0 1.34 0 3Z" fill="#2E9E6B"/>
+    </g>
+    <g transform="translate(1165, 658)">
+      <path d="M0 3C0 4.66 1.34 6 3 6C4.66 6 6 4.66 6 3C6 1.34 4.66 0 3 0C1.34 0 0 1.34 0 3Z" fill="#E86A2C"/>
+    </g>
+    <g transform="translate(1185, 658)">
+      <path d="M0 3C0 4.66 1.34 6 3 6C4.66 6 6 4.66 6 3C6 1.34 4.66 0 3 0C1.34 0 0 1.34 0 3Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(984, 700)">
+      <path d="M12 0L74 0C80.63 0 86 5.37 86 12L86 12C86 18.63 80.63 24 74 24L12 24C5.37 24 0 18.63 0 12L0 12C0 5.37 5.37 0 12 0Z" fill="#2F6FED"/>
+    </g>
+    <g transform="translate(998, 705)">
+      <text x="0" y="11" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF">ROOM FILL</text>
+    </g>
+    <g transform="translate(984, 738)">
+      <text x="0" y="20" font-family="Arial" font-size="20" font-weight="700" fill="#14171C">Orbit Home Speaker</text>
+    </g>
+    <g transform="translate(984, 767)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">Room-filling 360 sound in a fabric finish.</text>
+    </g>
+    <g transform="translate(984, 792)">
+      <text x="0" y="22" font-family="Arial" font-size="22" font-weight="700" fill="#14171C">$249</text>
+    </g>
+    <g transform="translate(1040, 801)">
+      <text x="0" y="13" font-family="Arial" font-size="13" fill="#6B7280">Wi-Fi + Bluetooth</text>
+    </g>
+    <g transform="translate(1225, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#14171C" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(1251, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#D8CFC0" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(1277, 795)">
+      <path d="M0 11C0 17.08 4.92 22 11 22C17.08 22 22 17.08 22 11C22 4.92 17.08 0 11 0C4.92 0 0 4.92 0 11Z" fill="#2F6FED" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(984, 822)">
+      <path d="M14 0L136 0C143.73 0 150 6.27 150 14L150 14C150 21.73 143.73 28 136 28L14 28C6.27 28 0 21.73 0 14L0 14C0 6.27 6.27 0 14 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(1014, 828)">
+      <text x="0" y="13" font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">Add to bag</text>
+    </g>
+    <g transform="translate(1204, 829)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#6B7280">3 colours</text>
+    </g>
+    <g transform="translate(0, 870)">
+      <path d="M0 0L1440 0L1440 30L0 30L0 0Z" fill="#14171C"/>
+    </g>
+    <g transform="translate(64, 878)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#C9CED6">AURAL - fictional demo storefront</text>
+    </g>
+    <g transform="translate(540, 878)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#9AA1AB">Free returns within 30 days</text>
+    </g>
+    <g transform="translate(940, 878)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#9AA1AB">Secure checkout</text>
+    </g>
+    <g transform="translate(1220, 878)">
+      <text x="0" y="12" font-family="Arial" font-size="12" fill="#9AA1AB">Designed for listening</text>
+    </g>
+  </g>
+</svg>

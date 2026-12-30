@@ -42,6 +42,8 @@ import {
   currentSessionScope,
   subscribeSessionScope,
 } from "./session-identity.js";
+import { useSyncStreamConnected } from "./sync-stream-state.js";
+import { useChangeVersions } from "./use-change-version.js";
 import { postAgentNativeWorkspaceAppRoute } from "./workspace-app-navigation.js";
 
 const SAFE_BROWSER_TAB_ID_RE = /^[A-Za-z0-9_-]{1,96}$/;
@@ -392,12 +394,16 @@ export function useSemanticNavigationState<
     sessionScope,
   ]);
 
+  const streamConnected = useSyncStreamConnected();
+  const commandVersion = useChangeVersions(
+    useMemo(() => commandKeys.map((key) => `app-state:${key}`), [commandKeys]),
+  );
   const commandQuery =
     useQuery<SemanticNavigationCommandEnvelope<NavigateCommand> | null>({
       queryKey: commandQueryKey,
       enabled,
       retry: false,
-      refetchInterval: commandRefetchInterval,
+      refetchInterval: streamConnected ? false : commandRefetchInterval,
       queryFn: async ({ signal }) => {
         for (const key of commandKeys) {
           await beforeCommandReadRef.current?.(signal);
@@ -411,6 +417,15 @@ export function useSemanticNavigationState<
         return null;
       },
     });
+
+  useEffect(() => {
+    if (!enabled || commandVersion === 0) return;
+    // Invalidating joins a first read still in flight, which may predate the
+    // write; cancel it so the refetch reads after the event.
+    void queryClient
+      .cancelQueries({ queryKey: commandQueryKey })
+      .then(() => queryClient.invalidateQueries({ queryKey: commandQueryKey }));
+  }, [enabled, queryClient, commandQueryKey, commandVersion]);
 
   useEffect(() => {
     if (!enabled) return;

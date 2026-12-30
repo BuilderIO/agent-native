@@ -1,0 +1,78 @@
+import subprocess as sp,os,time,sys,pathlib,json,signal,shutil
+P=pathlib.Path
+root=P.cwd()
+repo=root/'repo'
+f=repo/'pnpm-lock.yaml'
+original=(root/'original').read_bytes()
+name,run=sys.argv[1:3]
+tag=name+run
+h=root/tag
+h.mkdir()
+f.write_bytes(original)
+if run.startswith('Z') and name=='zed':
+ for directory in [h/'.config/zed',h/'config/zed']:
+  directory.mkdir(parents=True,exist_ok=True)
+  (directory/'settings.json').write_text('{"format_on_save":"off"}')
+env=dict(HOME=str(h),CFFIXED_USER_HOME=str(h),XDG_CONFIG_HOME=str(h/'config'),XDG_DATA_HOME=str(h/'data'),XDG_CACHE_HOME=str(h/'cache'),TMPDIR=str(h)+'/',PATH='/usr/bin:/bin:/usr/sbin:/sbin',LANG='en_US.UTF-8')
+apps={'vs':['Visual Studio Code','Electron','--user-data-dir='+str(h/'user'),'--extensions-dir='+str(h/'ext'),'--disable-extensions','--disable-workspace-trust','--skip-welcome','--skip-release-notes','--disable-updates','--disable-telemetry','--use-mock-keychain=true'],'zed':['Zed','zed'],'lap':['Lapce','lapce','-n','-w'],'ce':['CodeEdit','CodeEdit']}
+apps['web']=['Google Chrome','Google Chrome']
+app,exe,*flags=apps[name]
+import ctypes
+c=ctypes.CDLL(None)
+c.mach_absolute_time.restype=ctypes.c_uint64
+tb=(ctypes.c_uint32*2)()
+c.mach_timebase_info(tb)
+def now(): return c.mach_absolute_time()*tb[0]/tb[1]/1e9
+mode=sys.argv[3]
+log=open(h/'log','w')
+prefix=['sandbox-exec','-f','policy'] if name!='vs' else []
+cmd=prefix+[str(root/(app+'.app')/'Contents/MacOS'/exe),*flags]
+if mode!='file': cmd.append(str(repo))
+if mode!='folder': cmd.append(str(f))
+def launch(cmd):return sp.Popen(cmd,env=env,stdout=log,stderr=log,start_new_session=True)
+def stop(proc):
+ if proc.poll() is None:
+  os.killpg(proc.pid,signal.SIGTERM)
+  try:proc.wait(timeout=2)
+  except sp.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL)
+cdp=name=='vs'
+if cdp:
+ import socket
+ with socket.socket() as sock:
+  sock.bind(('127.0.0.1',0))
+  debug=sock.getsockname()[1]
+ if name=='vs':cmd.insert(1,'--remote-debugging-port='+str(debug))
+if name=='web':
+ exec((root/'server.py').read_text())
+else:t=now()
+p=launch(cmd)
+(h/'pid').write_text(str(p.pid))
+m=sp.Popen(['./monitor',str(p.pid)],stdout=open(h/'windows','w'))
+def windows():
+ return [l for l in (h/'windows').read_text().splitlines() if 'Width = ' in l and int(l.split('Width = ')[1].split(';')[0])>=600 and 'Height = ' in l and int(l.split('Height = ')[1].split(';')[0])>=350]
+def snap(w,label):
+ dest=str(h/(label+'.png'))
+ sp.run(['screencapture','-x','-l',w,dest])
+ sp.run(['sips','-Z','700',dest],stdout=sp.DEVNULL)
+
+try:
+ while now()-t<18 and not windows() and p.poll()==None:time.sleep(.04)
+ rows=windows()
+ result=dict(tag=tag,mode=mode,start=t,first=rows[0] if rows else None,window_ms=round((float(rows[0].split()[0])-t)*1000) if rows else None)
+ print(result,flush=True)
+ if name=='web':result['health_ms']=round((health-t)*1000)
+ if rows:
+  w=rows[0].split()[1]
+  result['launch']=sp.check_output(['./probe',str(p.pid),w,str(h),'launch'],text=True)
+  if name=='vs':
+   client=sp.Popen(['node','front.mjs',str(debug),name],stdin=sp.PIPE,stdout=sp.PIPE)
+   assert client.stdout.readline()==b'ready\n'
+  else:time.sleep(.4)
+  result['probe']=sp.run(['./probe',str(p.pid),w,str(h)],stderr=sp.PIPE,text=True,timeout=10,check=True).stderr
+  if cdp:
+   client.stdin.close()
+   assert client.wait(timeout=3)==0
+  print(result['probe'].splitlines()[:2])
+ with open('raw.jsonl','a') as out:print(json.dumps(result),file=out)
+finally:
+ m.terminate();stop(p)

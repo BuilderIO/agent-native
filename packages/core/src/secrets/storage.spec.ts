@@ -9,40 +9,23 @@ import {
 } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import type { DbExec } from "../db/client.js";
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
 import { isStoreLedgerStatement } from "../db/store-ledger.test-helpers.js";
 import { decryptSharedSecretValue } from "./crypto.js";
+import { last4 } from "./storage.js";
 
-beforeAll(async () => {
+const migratedSchema = useMigratedPglite();
+
+beforeAll(() => {
+  // The schema fixture imported storage before each case installs its own DB mock.
+  vi.resetModules();
   process.env.SECRETS_ENCRYPTION_KEY = "storage-spec-encryption-key";
 });
 
-async function createPgliteExec() {
-  const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
-  return {
-    pglite,
-    exec: {
-      async execute(input: string | { sql: string; args?: any[] }) {
-        const sql = typeof input === "string" ? input : input.sql;
-        const args = typeof input === "string" ? [] : (input.args ?? []);
-        if (typeof input === "string") {
-          await pglite.exec(sql);
-          return { rows: [], rowsAffected: 0 };
-        }
-        const trimmed = sql.trim().toUpperCase();
-        if (trimmed.startsWith("SELECT") || /\bRETURNING\b/i.test(sql)) {
-          const rows = await pglite.prepare(sql).all(...args);
-          return { rows, rowsAffected: 0 };
-        }
-        const info = await pglite.prepare(sql).run(...args);
-        return { rows: [], rowsAffected: info.changes };
-      },
-      transaction: <T>(run: (tx: any) => Promise<T>) => pglite.transaction(run),
-    },
-  };
-}
-
 async function loadStorageWithPglite() {
-  const { pglite, exec } = await createPgliteExec();
+  const pglite = await createTestPglite({ loadDataDir: migratedSchema() });
+  const exec = { execute: pglite.execute, transaction: pglite.transaction };
   vi.doMock("../db/client.js", () => ({
     getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => exec,
@@ -103,6 +86,8 @@ describe("secrets storage bootstrap", () => {
           },
         );
       }
+      if (/to_regclass/.test(sql))
+        return { rows: [{ present: false }] as unknown[] };
       return { rows: [] as unknown[] };
     });
 
@@ -130,6 +115,33 @@ describe("secrets storage bootstrap", () => {
     );
   });
 
+  it("reads a user secret inside a transaction before the subject tables exist", async () => {
+    const pglite = await createTestPglite();
+    let transaction: DbExec | undefined;
+    vi.doMock("../db/client.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../db/client.js")>()),
+      getEnclosingTransactionDbExec: () => transaction,
+      getDbExec: () => transaction ?? pglite,
+      isProductionServerlessFunctionRuntime: () => false,
+      isLocalDatabase: () => true,
+    }));
+    const mod = await import("./storage.js");
+    await mod.ensureTable();
+    await pglite.exec(`
+      DROP TABLE identity_subjects, identity_retired_emails, identity_rekeys;
+      DELETE FROM _an_store_migrations
+        WHERE store_id IN ('identity_subjects', 'identity_retired_emails', 'identity_rekeys');
+    `);
+
+    await expect(
+      pglite.transaction(async (tx) => {
+        transaction = tx;
+        return mod.readAppSecret(userRef);
+      }),
+    ).resolves.toBeNull();
+    await pglite.close();
+  });
+
   it("does not bootstrap for unrelated database failures", async () => {
     const execute = vi.fn(async () => {
       throw Object.assign(new Error("connection timed out"), {
@@ -152,7 +164,14 @@ describe("secrets storage bootstrap", () => {
   });
 
   it("rewrites BIGINT to BIGINT for Postgres so millisecond timestamps fit", async () => {
-    const execute = vi.fn(async () => ({ rows: [] as unknown[] }));
+    const execute = vi.fn(async (input: string | { sql: string }) => {
+      const sql = typeof input === "string" ? input : input.sql;
+      if (/to_regclass/.test(sql))
+        return { rows: [{ present: false }] as unknown[] };
+      if (/FROM identity_subjects/.test(sql))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
+      return { rows: [] as unknown[] };
+    });
 
     vi.doMock("../db/client.js", () => ({
       getEnclosingTransactionDbExec: () => undefined,
@@ -187,6 +206,10 @@ describe("secrets storage bootstrap", () => {
       if (/information_schema/i.test(String(sql))) {
         return { rows: [{ "?column?": 1 }] as unknown[] };
       }
+      if (/to_regclass/.test(String(sql)))
+        return { rows: [{ present: false }] as unknown[] };
+      if (/FROM identity_subjects/.test(String(sql)))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
       return { rows: [] as unknown[] };
     });
 
@@ -213,7 +236,7 @@ describe("secrets storage bootstrap", () => {
 
 describe("secrets storage CRUD (real pglite)", () => {
   let pglite: Awaited<ReturnType<typeof createTestPglite>>;
-  let exec: Awaited<ReturnType<typeof createPgliteExec>>["exec"];
+  let exec: Awaited<ReturnType<typeof loadStorageWithPglite>>["exec"];
   let mod: typeof import("./storage.js");
 
   beforeEach(async () => {
@@ -928,7 +951,7 @@ describe("secrets storage CRUD (real pglite)", () => {
       pglite.transaction(async (tx) => {
         let deleteCount = 0;
         return run({
-          execute: async (input: string | { sql: string; args?: any[] }) => {
+          execute: async (input) => {
             const sql = typeof input === "string" ? input : input.sql;
             if (sql.startsWith("DELETE FROM app_secrets")) {
               deleteCount += 1;
@@ -946,8 +969,10 @@ describe("secrets storage CRUD (real pglite)", () => {
       ]),
     ).resolves.toBe(false);
     const remaining = await pglite.query(
-      "SELECT key FROM app_secrets WHERE scope = ? AND scope_id = ? ORDER BY key",
-      [userRef.scope, userRef.scopeId],
+      `SELECT s.key FROM app_secrets s
+         JOIN identity_subjects i ON i.subject_id = s.scope_id
+        WHERE s.scope = 'user' AND i.email = ? ORDER BY s.key`,
+      [userRef.scopeId],
     );
     expect(remaining.rows.map((row) => row.key)).toEqual([
       "OPENAI_API_KEY",
@@ -991,58 +1016,125 @@ describe("secrets storage CRUD (real pglite)", () => {
   });
 });
 
-describe("last4 preview", () => {
+describe("user scope keyed by subject (real pglite)", () => {
+  let pglite: Awaited<ReturnType<typeof createTestPglite>>;
   let mod: typeof import("./storage.js");
+
   beforeEach(async () => {
-    ({ mod } = await loadStorageWithPglite());
+    const loaded = await loadStorageWithPglite();
+    pglite = loaded.pglite;
+    mod = loaded.mod;
   });
+
   afterEach(async () => {
+    await pglite.close();
     vi.resetModules();
     vi.doUnmock("../db/client.js");
   });
 
+  async function subjectOf(email: string): Promise<string | undefined> {
+    const row = (await pglite
+      .prepare("SELECT subject_id FROM identity_subjects WHERE email = ?")
+      .get(email)) as { subject_id: string } | undefined;
+    return row?.subject_id;
+  }
+
+  it("stores a user's secrets under their subject_id, never their email", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(subjectId).toBeTruthy();
+    expect(
+      await pglite.prepare("SELECT scope_id FROM app_secrets").all(),
+    ).toEqual([{ scope_id: subjectId }]);
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "Alice@Example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+  });
+
+  it("reads email-keyed rows until the first write moves them onto the new subject", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "older-value" });
+    await pglite.exec(`
+      UPDATE app_secrets SET scope_id = 'alice@example.test';
+      DELETE FROM identity_subjects;
+    `);
+
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+    expect(await subjectOf("alice@example.test")).toBeUndefined();
+
+    await mod.writeAppSecret({
+      ...userRef,
+      key: "SLACK_BOT_TOKEN",
+      value: "newer-value",
+    });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(
+      await pglite
+        .prepare("SELECT key, scope_id FROM app_secrets ORDER BY key")
+        .all(),
+    ).toEqual([
+      { key: "OPENAI_API_KEY", scope_id: subjectId },
+      { key: "SLACK_BOT_TOKEN", scope_id: subjectId },
+    ]);
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+  });
+
+  it("gives an address its owner moved away from no access to their secrets", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+    await pglite.exec(
+      `UPDATE identity_subjects SET email = 'alice.new@example.test'`,
+    );
+
+    await expect(mod.readAppSecret(userRef)).resolves.toBeNull();
+    await mod.writeAppSecret({ ...userRef, value: "reused-address-value" });
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "alice.new@example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "reused-address-value",
+    });
+  });
+});
+
+describe("last4 preview", () => {
   it("masks all but the trailing 4 characters and never reveals short values", () => {
-    expect(mod.last4("")).toBe("");
-    expect(mod.last4("ab")).toBe("••••");
-    expect(mod.last4("abcd")).toBe("••••");
-    expect(mod.last4("abcde")).toBe("••••bcde");
-    expect(mod.last4("sk-live-1234567890")).toBe("••••7890");
+    expect(last4("")).toBe("");
+    expect(last4("ab")).toBe("••••");
+    expect(last4("abcd")).toBe("••••");
+    expect(last4("abcde")).toBe("••••bcde");
+    expect(last4("sk-live-1234567890")).toBe("••••7890");
   });
 });
 
 describe("per-request read memo", () => {
   let mod: typeof import("./storage.js");
-  let pglite: Awaited<ReturnType<typeof createPgliteExec>>["pglite"];
+  let pglite: Awaited<ReturnType<typeof createTestPglite>>;
   let selects: string[];
   let runWithRequestContext: typeof import("../server/request-context.js").runWithRequestContext;
   let createRequestMemo: typeof import("../server/request-memo.js").createRequestMemo;
 
   beforeEach(async () => {
-    ({ pglite } = await createPgliteExec());
+    pglite = await createTestPglite({ loadDataDir: migratedSchema() });
     selects = [];
+    const exec: DbExec = {
+      execute(input) {
+        const sql = typeof input === "string" ? input : input.sql;
+        if (sql.trimStart().toUpperCase().startsWith("SELECT"))
+          selects.push(sql);
+        return pglite.execute(input);
+      },
+      transaction: pglite.transaction,
+    };
     vi.doMock("../db/client.js", () => ({
       getEnclosingTransactionDbExec: () => undefined,
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => true,
-      getDbExec: () => ({
-        async execute(input: string | { sql: string; args?: any[] }) {
-          const sql = typeof input === "string" ? input : input.sql;
-          const args = typeof input === "string" ? [] : (input.args ?? []);
-          if (typeof input === "string") {
-            await pglite.exec(sql);
-            return { rows: [], rowsAffected: 0 };
-          }
-          if (sql.trim().toUpperCase().startsWith("SELECT")) {
-            selects.push(sql);
-            return {
-              rows: await pglite.prepare(sql).all(...args),
-              rowsAffected: 0,
-            };
-          }
-          const info = await pglite.prepare(sql).run(...args);
-          return { rows: [], rowsAffected: info.changes };
-        },
-      }),
+      getDbExec: () => exec,
     }));
     mod = await import("./storage.js");
     ({ runWithRequestContext } = await import("../server/request-context.js"));
@@ -1051,6 +1143,7 @@ describe("per-request read memo", () => {
 
   afterEach(async () => {
     vi.useRealTimers();
+    await pglite.close();
     vi.resetModules();
     vi.doUnmock("../db/client.js");
   });
@@ -1262,6 +1355,23 @@ describe("per-request read memo", () => {
     });
   });
 
+  it("drops the cached read when the same user writes with other casing", async () => {
+    await runWithRequestContext({}, async () => {
+      const lower = {
+        scope: "user" as const,
+        scopeId: "casey@example.test",
+        key: "CASED",
+      };
+      expect(await mod.readAppSecret(lower)).toBeNull();
+      await mod.writeAppSecret({
+        ...lower,
+        scopeId: "Casey@Example.test",
+        value: "cased-1234",
+      });
+      expect((await mod.readAppSecret(lower))?.value).toBe("cased-1234");
+    });
+  });
+
   it("lets a batch read prime single-key reads, including known-absent keys", async () => {
     await mod.writeAppSecret({
       ...userRef,
@@ -1332,11 +1442,10 @@ describe("development process on a shared database", () => {
     ]) {
       vi.stubEnv(marker, undefined);
     }
-    const { pglite: db, exec } = await createPgliteExec();
-    pglite = db;
+    pglite = await createTestPglite({ loadDataDir: migratedSchema() });
     vi.doMock("../db/client.js", () => ({
       getEnclosingTransactionDbExec: () => undefined,
-      getDbExec: () => exec,
+      getDbExec: () => pglite,
       getRuntimeDatabaseUrl: () => databaseUrl,
       isProductionServerlessFunctionRuntime: () => false,
       isLocalDatabase: () => localDatabase,

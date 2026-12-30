@@ -15,6 +15,10 @@ const DIMENSION_CONTEXT_BEFORE =
   /\b(?:exact(?:ly)?|fixed[- ]size|dimensions?|size|canvas|artboard|frame|screen|pixels?)\s*(?:(?:to|at)\s*)?(?:[:=]\s*)?$/i;
 const DIMENSION_CONTEXT_AFTER =
   /^\s*(?:canvas|artboard|frame|screen|(?:exact(?:ly)?\s+)?(?:dimensions?|size))\b/i;
+// A size leading the requested deliverable also applies to custom formats
+// (like a departures board). Anchor to avoid capturing nested asset sizes.
+const SIZED_DELIVERABLE_PREFIX =
+  /^\s*(?:create|design|make|draw|build|generate|render|produce)\s+(?:(?:an?|one|single|editable|fixed|fixed-size)\s+)*$/i;
 const FORMAT_CONTEXT_BEFORE =
   /\b(?:ad|advertisement|banner|leaderboard|rectangle|skyscraper|billboard|cover|favicon|logo|avatar|social\s+post|post|story|email\s+header|email|newsletter|print|flyer|poster|screenshot)(?:\s+(?:at|for|of|in|with|size|dimensions?))?\s*[:,;]?\s*$/i;
 const FORMAT_CONTEXT_AFTER =
@@ -377,6 +381,10 @@ export function explicitCanvasDimensionsFromPrompt(
       Boolean(match[2] || match[4]) &&
       PIXEL_ASSET_CONTEXT_AFTER.test(suffix ?? "");
     const hasFormatContext =
+      (width >= 100 &&
+        height >= 100 &&
+        start <= 96 &&
+        SIZED_DELIVERABLE_PREFIX.test(nearbyPrefix)) ||
       FORMAT_CONTEXT_BEFORE.test(prefix ?? "") ||
       FORMAT_CONTEXT_BEFORE.test(nearbyPrefix) ||
       FORMAT_CONTEXT_AFTER.test(suffix ?? "") ||

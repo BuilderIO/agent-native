@@ -245,6 +245,8 @@ describe("uploadLocalRecording", () => {
       serverRecordingId: "local-1",
       staleServerRecordingIds: [],
       lastError: null,
+      keptAfterUpload: null,
+      keptAfterUploadAt: null,
     });
     const urls = mocks.uploadChunkRequest.mock.calls.map(([arg]) => arg.url);
     expect(urls[0]).toContain("index=0");
@@ -269,6 +271,72 @@ describe("uploadLocalRecording", () => {
 
     expect(result.status).toBe("ready");
     expect(mocks.uploadChunkRequest).toHaveBeenCalledTimes(3);
+  });
+
+  it("preserves retained-copy age when a ready unverified result is rechecked", async () => {
+    const oldDate = "2026-10-01T10:00:00.000Z";
+    mocks.readRecoverableRecordingBackup.mockResolvedValue(
+      copy({
+        localOnly: false,
+        serverRecordingId: "srv-retained",
+        state: "uploaded",
+        uploadedAt: oldDate,
+        keptAfterUpload: "unverified",
+      }),
+    );
+    fetchMock.mockResolvedValueOnce(
+      json({
+        recording: {
+          status: "ready",
+          verificationPending: false,
+          sourceSizeBytes: null,
+          durationMs: 5_000,
+        },
+      }),
+    );
+
+    const result = await uploadLocalRecording("local-1", ME);
+
+    expect(result).toMatchObject({ status: "ready", kept: "unverified" });
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenCalledWith(
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: "unverified",
+        keptAfterUploadAt: oldDate,
+      }),
+    );
+    expect(mocks.uploadChunkRequest).not.toHaveBeenCalled();
+  });
+
+  it("restores a retained marker when a re-upload fails", async () => {
+    const oldDate = "2026-10-01T10:00:00.000Z";
+    mocks.readRecoverableRecordingBackup.mockResolvedValue(
+      copy({
+        localOnly: false,
+        serverRecordingId: "srv-retained",
+        state: "uploaded",
+        uploadedAt: oldDate,
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: oldDate,
+      }),
+    );
+    fetchMock.mockResolvedValueOnce(
+      json({ recording: { status: "failed", verificationPending: false } }),
+    );
+    mocks.uploadChunkRequest.mockResolvedValue(
+      json({ error: "request rejected" }, 400),
+    );
+
+    await uploadLocalRecording("local-1", ME).catch(() => undefined);
+
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
+      "local-1",
+      expect.objectContaining({
+        state: "recorded-local",
+        keptAfterUpload: null,
+        keptAfterUploadAt: null,
+      }),
+    );
   });
 
   it("keeps the local copy and records a real failure code when storage refuses the upload", async () => {
@@ -704,7 +772,11 @@ describe("uploadLocalRecording", () => {
     expect(mocks.deleteRecordingBackup).not.toHaveBeenCalled();
     expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
       "local-1",
-      { state: "uploaded", keptAfterUpload: "mismatch" },
+      expect.objectContaining({
+        state: "uploaded",
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: expect.any(String),
+      }),
     );
   });
 
@@ -717,6 +789,13 @@ describe("uploadLocalRecording", () => {
     const result = await uploadLocalRecording("local-1", ME);
 
     expect(result.kept).toBe("unverified");
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: "unverified",
+        keptAfterUploadAt: expect.any(String),
+      }),
+    );
     expect(mocks.deleteRecordingBackup).not.toHaveBeenCalled();
   });
 
@@ -735,7 +814,12 @@ describe("uploadLocalRecording", () => {
 
   it("does not upload again over a mismatched ready clip unless asked to", async () => {
     mocks.readRecoverableRecordingBackup.mockResolvedValue(
-      copy({ serverRecordingId: "srv-1", state: "uploaded" }),
+      copy({
+        serverRecordingId: "srv-1",
+        state: "uploaded",
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: "2026-12-01T10:00:00.000Z",
+      }),
     );
     fetchMock.mockImplementation(async () =>
       json({
@@ -759,6 +843,14 @@ describe("uploadLocalRecording", () => {
     });
     expect(again.recordingId).not.toBe("srv-1");
     expect(again.kept).toBeUndefined();
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenNthCalledWith(
+      2,
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: null,
+        keptAfterUploadAt: null,
+      }),
+    );
     expect(mocks.deleteRecordingBackup).toHaveBeenCalledWith("local-1");
   });
 

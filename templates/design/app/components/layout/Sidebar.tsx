@@ -23,6 +23,7 @@ import { HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import type { CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
 import {
   DesignAccountMenu,
   DesignBuilderCreditNotice,
@@ -36,6 +37,7 @@ import { InviteMembersCard } from "./InviteMembersCard";
 export function Sidebar() {
   const location = useLocation();
   const t = useT();
+  const anStudioEnabled = useAnStudioEnabled();
 
   return (
     <ShellSidebar aria-label={t("navigation.brand")} leadingColumn="media">
@@ -94,7 +96,7 @@ export function Sidebar() {
         </NavigationMenu>
         <Stack gap={2} className="mt-auto">
           <InviteMembersCard />
-          <GettingStarted />
+          {anStudioEnabled && <GettingStarted />}
           <DesignBuilderCreditNotice showAtLimitOnly />
         </Stack>
       </SidebarContent>

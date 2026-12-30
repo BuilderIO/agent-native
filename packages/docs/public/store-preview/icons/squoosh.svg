@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="tile" x1="5" y1="2" x2="38" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0a5"/>
+      <stop offset="1" stop-color="#ffaf52"/>
+    </linearGradient>
+    <linearGradient id="photo" x1="22" y1="14" x2="22" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b6edff"/>
+      <stop offset="1" stop-color="#62b2fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#tile)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#8c3f2b" stroke-opacity=".19"/>
+  <path d="M11 9h22v5H11z" fill="#955747"/>
+  <path d="M20 7h4v9h-4z" fill="#955747"/>
+  <rect x="7" y="14" width="30" height="18" rx="4" fill="#ad6246"/>
+  <rect x="7" y="13" width="30" height="17" rx="4" fill="#fff8e7"/>
+  <rect x="10" y="16" width="24" height="11" rx="2" fill="url(#photo)"/>
+  <path d="m10 25 7-5 5 4 5-6 7 6v1a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2Z" fill="#304c9f"/>
+  <circle cx="15" cy="19.5" r="1.6" fill="#fff7c8"/>
+  <path d="M9 10h26m-26 25h26" stroke="#633b61" stroke-width="3" stroke-linecap="round"/>
+  <path d="m19 34 3-3 3 3m-6-23 3 3 3-3" fill="none" stroke="#633b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

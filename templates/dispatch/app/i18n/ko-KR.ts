@@ -8,6 +8,11 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "관리자 권한 필요",
+      adminAccessRequiredDescription:
+        "워크스페이스 관리자와 Dispatch 관리자만 이 페이지를 열 수 있습니다.",
+      workspaceMetricsAdminOnly:
+        "워크스페이스 소유자와 관리자만 워크스페이스 사용량을 볼 수 있습니다.",
       suggestionCreateAppOperation: "이 워크스페이스에서 앱 만들기",
       suggestionCustomizeOperation: "맞춤 설정",
       reviewActionSuggestionLabel: "{{label}} 검토",

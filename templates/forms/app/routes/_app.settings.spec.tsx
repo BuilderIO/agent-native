@@ -38,8 +38,10 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
       </main>
     );
   },
-  useAgentSettingsTabs: (options: { extensionTools?: boolean } = {}) =>
-    options.extensionTools === true
+  useAgentSettingsTabs: (
+    options: { extensionTools?: boolean | "existing" } = {},
+  ) =>
+    options.extensionTools === "existing"
       ? [
           {
             id: "extensions",

@@ -61,6 +61,17 @@ export async function loadYDocRecordWithClient(
   };
 }
 
+/** Locks a document's row until the caller's transaction ends. */
+export async function lockYDocRowWithClient(
+  client: DbExec,
+  docId: string,
+): Promise<void> {
+  await client.execute({
+    sql: "SELECT version FROM _collab_docs WHERE doc_id = ? FOR UPDATE",
+    args: [docId],
+  });
+}
+
 export type CollabStateMalformedReason = "base64" | "version" | "yjs";
 
 /** A stored `_collab_docs` row that cannot be read. Never treat it as empty. */

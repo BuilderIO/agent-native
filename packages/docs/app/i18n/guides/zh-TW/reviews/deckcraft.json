@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "DeckCraft 評測：2027 年能取代 PowerPoint 嗎？"
+    },
+    "rev:deckcraft:edition": {
+      "h": "f0fd76c5043c",
+      "t": "於 2026 年 12 月測試。檔案與速度評級適用於 Get 安裝的網頁版。"
+    },
+    "rev:deckcraft:choice": {
+      "h": "2dec089f6d2f",
+      "t": "免費開源的 Microsoft PowerPoint 替代方案"
+    },
+    "rev:deckcraft:reason": {
+      "h": "34e5ffbf01e2",
+      "t": "DeckCraft 把分頁和演講者備忘稿放在 PowerPoint 使用者熟悉的位置。**請用自己的投影片排練**，因為字型和動畫可能會改變。"
+    },
+    "rev:deckcraft:headline": {
+      "h": "41d12b489e98",
+      "t": "PowerPoint 使用者會覺得熟悉嗎？"
+    },
+    "rev:deckcraft:body": {
+      "h": "b24e021fb6d8",
+      "t": "**投影片排序器的工作方式與 PowerPoint 很像。**把投影片拖到正確順序，然後開啟一張投影片編輯標題，或在下方新增講者備註。"
+    },
+    "rev:deckcraft:result": {
+      "h": "d5d76af82f34",
+      "t": "如果你只有十分鐘而不是二十分鐘，請隱藏可以跳過的投影片。它們仍會留在簡報中，供較長的演講使用。"
+    },
+    "rev:deckcraft:snag": {
+      "h": "89cf60aa50c8",
+      "t": "**有些投影片在簡報電腦上看起來不同，即使編輯內容已經回到 PowerPoint。**"
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft 只支援部分 PowerPoint 動畫。**逐步建構的投影片可能會遺失步驟。\n\nDeckCraft 列出一個 MCP server，讓編碼代理可以編輯投影片。若要使用 PowerPoint 巨集，你仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "ecb440232039",
+      "t": "DeckCraft 適合你自己撰寫的演講。若使用公司字體，請使用已安裝該字體的 Mac 應用程式。\n\n**若涉及影片、複雜動畫，或同事需要更新的圖表，就應保留 PowerPoint。** 圖表即使已經遺失資料，看起來仍可能沒有問題。"
+    },
+    "rev:deckcraft:feedback": {
+      "h": "615e661943df",
+      "t": "此處引用的 GitHub 問題描述了使用者遇到的狀況，不會納入使用者回饋評分。"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 將投影片和演講者備忘稿放在 PowerPoint 使用者習慣的位置。簡報前請先進行彩排，尤其是當投影片使用了自訂字型或動畫時。"
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "5574ede02ceb",
+      "t": "**日常編輯不太需要費心尋找功能。**您可以直接在投影片上改寫標題，也能在投影片瀏覽器中重新排列整場簡報。"
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**講者備忘稿就在手邊。** 撰寫時，備忘稿會顯示在投影片正下方，因此你可以把較長的說明移出畫面。"
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "212ebd1a767f",
+      "t": "**您不需要帳戶或訂閱也能使用。**桌面應用程式可在 Mac、Windows 和 Linux 上離線使用。沒有內建的 AI 助理。"
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "b8bd65ba52ae",
+      "t": "**公司字型可能會改變。**您在這裡安裝的版本無法使用電腦上的字型。Mac 版 DeckCraft 可以。"
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "03d9d9b64fe4",
+      "t": "**編輯內嵌資料的圖表可能移除它的 Excel 活頁簿。**DeckCraft 自己的測試發現，編輯圖表後內嵌資料就不見了。"
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "951d4365636e",
+      "t": "**已有當機、無法播放的影片，以及出現在觀眾畫面上的演講者備註等回報。**"
+    },
+    "rev:deckcraft:v.bad[3]": {
+      "h": "252e6cb76583",
+      "t": "**您必須記得手動儲存。**DeckCraft 在當機後可以復原工作內容，但不會在編輯時自動儲存。"
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "DeckCraft 中的旅行投影片，左側顯示投影片縮圖，中間開啟標題投影片"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft 中的 NASA 封面投影片。"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "c6e1226f791d",
+      "t": "我們關於簡報者視窗、講義列印、PDF 選項與字型取代的說明是針對 Mac 應用程式。在 DeckCraft 0.21.0 網頁版測試中，我們在 Mac 上的無頭 Chromium 中本機執行了該網頁應用程式。我們提供了措辭相同的 HTML 與純文字，先在空白文字方塊中測試，再於選取標題時測試。HTML 包含粗體與斜體文字、一個連結與兩個項目符號。我們在畫面上檢查了結果，未檢查儲存的網頁檔案。在 Mac 應用程式中，我們除了 HTML 與純文字外也提供了 RTF 富文字，貼到空白文字方塊中並檢查了儲存的檔案。使用右鍵 Paste 後，我們關閉應用程式並重新開啟了簡報。影片呈現的是網頁編輯器中的純文字。僅限英文選單的說明針對的是 DeckCraft 0.20。"
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中測試了巨集、更改字型和列印講義。12 月 24 日，我們又在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自測試這項功能。"
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "我們查閱的 12 個月份中，Homebrew 每個月都列出一個 PowerPoint for Mac 新版本。"
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "56024dd3216f",
+      "t": "DeckCraft 網頁版的三個步驟測試中，19 份公開的 PowerPoint 檔案有 12 份通過：12 份在 DeckCraft 中外觀正常，19 份都能在 PowerPoint 中開啟並保留我們的修改，其中 18 份在 PowerPoint 中外觀正常。"
+    },
+    "rev:deckcraft:method[5][0]": {
+      "h": "205a8c521444",
+      "t": "兩個 AI 模型各自判讀每份簡報中五張投影片的圖片，而非每張投影片。若兩者判斷不同，則由第三個模型裁定。七份未通過的簡報中，有兩份各自只因一張圖片未通過，且裁定結果是 2 比 1。我們原本打算測試 20 份簡報，但符合圖片使用權和私人資訊檢查的檔案太少。網頁版會替換部分已安裝的字型，例如 Arial；在我們的測試中，「Rescan Installed Fonts」按鈕沒有載入任何字型。單純換成不同字型不算問題，我們也無法判斷字型是否造成任何一項未通過結果。"
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "把簡報傳回去之前，該檢查哪些事？"
+    },
+    "rev:deckcraft:compat.body": {
+      "h": "0179455dd769",
+      "t": "**請同事試著修改圖表中的數字。**圖表可能在失去可供他人更新的試算表後，看起來仍然正常。"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "DeckCraft 對嵌入式活頁簿的測試"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你提供的內容"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "195ac04782c2",
+      "t": "**編輯圖表可能移除它連結的 Excel 活頁簿。**"
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "5481e0f8ba0f",
+      "t": "19 張中有 12 張在兩款應用程式中看起來正確"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "8f0ffaa2ecb7",
+      "t": "19 份簡報全部保留了我們的編輯，而且有 18 份回到 PowerPoint 時外觀正確。在 19 份中，有七份在 DeckCraft 的網頁編輯器本身就看起來不同。"
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "c0a3d0212a5c",
+      "t": "圖表資料可能會遺失"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "02f330649228",
+      "t": "在 DeckCraft 自家測試中，編輯圖表可能會**移除內嵌的 Excel 工作簿**，讓同事無法變更數字。"
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "開啟後會有內容遺失"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "7107d74f860e",
+      "t": "**動畫和連結可能會遺失。**請先在 PowerPoint 中把重要的 .ppt 檔案轉為 .pptx。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "DeckCraft 適合現場簡報嗎？"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "e28bdbc07153",
+      "t": "**一位簡報者發現，自己的講者備註出現在觀眾顯示幕上。**DeckCraft 會在獨立視窗中開啟備註，所以共用畫面時它的位置很重要。\n\n您會在 DeckCraft 與 PowerPoint 相同的分頁上找到投影片轉場效果，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 列出 64 種動畫效果，不支援 WMV 影片。使用者回報，在配備觸控列的 MacBook Pro 上發生當機，在 Linux 上則有影片無法啟動。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "PowerPoint for Mac 中 NASA 投影片上方的 Transitions 分頁"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "DeckCraft 中 NASA 投影片上方的 Transitions 分頁"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "Touch Bar 當機問題"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "Linux 上的影片"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "共用畫面中的備忘稿"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "動畫效果"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "影片和簡報者檢視"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 標題還能放得下嗎？"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "c0db9cc621f6",
+      "t": "**換一個字型，就可能把標題擠到第二行。** 投影片排序檢視可以幫你找出太擁擠的標題，但小標籤還是要放大來看。\n\n選配的 Flag overflow mod 能找出溢出文字框的文字。點擊任一結果，就能跳到該投影片並選取那個文字框。\n\nDeckCraft 提醒，阿拉伯文或希伯來文字元可能會顯示成方框。在 Mac 上，獨立的桌面應用程式會使用已安裝的字型，只不過仍有使用者碰到阿拉伯字型問題。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "PowerPoint for Mac 中以縮圖網格顯示的 NASA 簡報"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中以縮圖網格顯示的 NASA 簡報"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "無法辨識的字型"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的網頁字型與語言支援"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "37bd714e1f36",
+      "t": "我能重用多少既有的簡報內容？"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "d11bca60baa6",
+      "t": "**網頁版會貼上純文字。**Command-V 會移除粗體、連結和項目符號。\n\n**Mac 應用程式可保留粗體和斜體**，使用 Command-V 或右鍵 Paste 皆適用，但連結和項目符號會轉為一般文字。"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "在 Mac 版 PowerPoint 的 NASA 投影片上選取文字方塊"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "在 DeckCraft 的 NASA 投影片上選取文字方塊"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "「貼上」按鈕"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "貼上圖片"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "在視窗之間複製"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "可以用自己的語言使用 DeckCraft 嗎？"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "2c8d79426837",
+      "t": "您可以用其他語言撰寫投影片，但我們檢查的版本只有英文選單。後續版本的程式碼已加入德文。"
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "DeckCraft 0.20 支援的語言"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "DeckCraft 可以離線使用嗎？"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "可以，桌面版可以離線使用。瀏覽器版無法使用你電腦上的字型，而且內建字型只有兩種，因此阿拉伯文和希伯來文等文字可能會顯示成方框。"
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "DeckCraft 尚未支援的語言"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft 可以開啟舊版 .ppt 檔案嗎？"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "可以，但舊檔案遺失的內容會比新版檔案多，包括動畫和連結。重要檔案請先用 PowerPoint 轉換，並在副本上操作。"
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": "DeckCraft 無法保留 .ppt 檔案中的內容"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "0808b9fef99b",
+      "t": "**在規格普通的筆電上也能順暢執行**，並支援以腳本自動化編輯。"
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "39e3d95a6bdc",
+      "t": "**私密簡報者備忘稿。**有一則 GitHub 回報指出備忘稿曾出現在共用畫面上，但未計入上述統計。"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "我經常得用效能較弱的筆電做 PowerPoint 簡報，可以說 DeckCraft 執行起來比 LibreOffice 順暢多了"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "感謝 DeckCraft，也謝謝你們讓 CLI 這麼容易用程式碼操作。"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "我用講者模式簡報時，只分享專門放投影片的螢幕，但共享畫面也會顯示講者備忘稿視窗"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "943ecd89c86e",
+      "t": "DeckCraft 能開啟和儲存 PPTX 檔案，但編輯可能會遺失內嵌圖表資料和部分動畫。"
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "輪流編輯 DeckCraft 檔案。"
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "DeckCraft 不支援 PPTM 檔案。"
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "在 DeckCraft 中使用投影片版面配置，讓連續投影片採用相同結構。"
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "8b437225fd84",
+      "t": "DeckCraft 會在獨立視窗中開啟您的備註。開始前，請將它移到自己的螢幕。"
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "9145eac147fd",
+      "t": "您可以在 PDF 中加入講者備註。"
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "在 DeckCraft 中隱藏投影片，就能讓它不出現在簡報中，而不必刪除。"
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "a3126e4eb830",
+      "t": "選擇版面配置，並在開啟的檢視器中完成列印。"
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "在 DeckCraft 的投影片上留言。"
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "66b2b0c29ef1",
+      "t": "部分特效在 DeckCraft 中的外觀不同。"
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "f419f559bfe9",
+      "t": "DeckCraft 一次更改一種字體，因此小標籤需要另外逐一更改。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，每月 $9.99 或每年 $99.99。**PowerPoint 網頁版免費。**資料查閱於 2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比較 PowerPoint 替代方案"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "在 Mac 版 PowerPoint 中開啟的 NASA 星系投影片，上方有功能區，左側有縮圖"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "NASA 簡報中的星系投影片，開啟於 Mac 版 PowerPoint；上方有功能區，左側有縮圖，下方有備忘稿。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "在 Mac 版 PowerPoint 中開啟的 NASA 簡報封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "在 Mac 版 PowerPoint 中選取星系投影片的標題，功能區中顯示其字型。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "在 Mac 版 PowerPoint 中以格狀檢視 NASA 簡報的全部 31 張投影片。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint 中的「轉場」索引標籤，星系投影片已選擇「淡出」。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "適合需要完整免費辦公套件並能開啟 PowerPoint 檔案的人"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "適合想在 Mac、iPhone 或 iPad 上製作精緻簡報的人"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "有 19 個檔案的結果明確。"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "兩者都能加入圖片和圖表。在 Mac 版 PowerPoint 中，修改數字後圖表會更新。DeckCraft 只支援部分底層資料編輯功能。"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "兩者都能透過佈景主題或投影片母片，統一整份簡報的色彩、字型和版面配置。"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "兩者都能讓您在圖案中輸入文字、對齊圖案，並選擇圖案的前後順序。"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "兩者都能插入表格，並直接在投影片上編輯儲存格。"
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft網頁編輯器中NASA簡報的第7張投影片，標題和項目符號已重新換行，仍可閱讀"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 將超長簡報製成 PDF 的速度最快，領先 Open Slide，DeckCraft 網頁版則遠遠落後。** DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 略快，但 PowerPoint 先開啟了簡報。DeckCraft 的 PDF 匯出此後已變得更快。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "DeckCraft 網頁版編輯器裡 Northern Lights 標題頁顯示為一行，放大標題會把標題擠到投影片和縮圖中都變成兩行，然後復原即恢復單行標題"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 網頁版編輯器的 Northern Lights 文稿中，Transitions 標籤頁給第 1 張投影片套用 Push 轉場，並把 Duration 從 0.7s 改為 1s，然後復原並開啟 Home 標籤頁即恢復初始檢視"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
+    }
+  }
+}

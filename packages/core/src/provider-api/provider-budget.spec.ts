@@ -6,10 +6,12 @@ const databaseFault = vi.hoisted(() => ({ unavailable: false }));
 vi.mock("../db/client.js", async () => {
   const { storeLedgerResult } =
     await import("../db/store-ledger.test-helpers.js");
+  const { throwIfCurrentActionAborted } = await import("../action-frame.js");
   return {
     getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => ({
       execute: async (input: string | { sql: string; args?: unknown[] }) => {
+        throwIfCurrentActionAborted();
         if (databaseFault.unavailable) throw new Error("database unavailable");
         const query = typeof input === "string" ? input : input.sql;
         const ledger = storeLedgerResult(query);
@@ -26,6 +28,7 @@ vi.mock("../db/client.js", async () => {
 });
 const {
   reserveProviderBudget,
+  releaseProviderBudgetReservation,
   pauseProviderBudget,
   readWithProviderBudget,
   providerWorkStore,
@@ -39,6 +42,7 @@ const { runWithProviderDispatchTracking, noteProviderWriteDispatch } =
 const { registerProviderBudgetGate } =
   await import("./provider-budget-gate.js");
 const { fetchWithProviderCallGate } = await import("./call-gates.js");
+const { actionExecutionStorage } = await import("../action-frame.js");
 const scope = {
   providerId: "calendar",
   tenantId: "workspace-a",
@@ -58,6 +62,37 @@ beforeEach(async () => {
 afterAll(async () => {
   vi.useRealTimers();
   await database.close();
+});
+
+it("refunds a provider reservation after its action is cancelled", async () => {
+  if (!actionExecutionStorage) throw new Error("No AsyncLocalStorage.");
+  const admission = await reserveProviderBudget(scope, policy);
+  if (admission.status !== "ready") throw new Error("Expected a reservation.");
+  const controller = new AbortController();
+  const frame = {
+    key: {},
+    run: async () => undefined,
+    context: { caller: "tool" as const, signal: controller.signal },
+    handlerEntered: true,
+    writeEntered: false,
+    changeEntered: false,
+    writeObserved: false,
+  };
+  controller.abort();
+
+  await expect(
+    actionExecutionStorage.run({ frame, failures: new WeakMap() }, () =>
+      releaseProviderBudgetReservation(admission),
+    ),
+  ).resolves.toBeUndefined();
+  expect(
+    (
+      await database.query(
+        "SELECT used FROM provider_connection_budgets WHERE scope_key = $1",
+        [providerConnectionKey(scope)],
+      )
+    ).rows,
+  ).toEqual([{ used: 0 }]);
 });
 
 it("atomically shares one allowance across simultaneous callers and resumes after the window", async () => {

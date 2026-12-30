@@ -26,6 +26,27 @@ describe("renderMarkdown", () => {
     );
   });
 
+  it("keeps the whole address of links and images", () => {
+    expect(
+      renderMarkdown("[a](https://example.com/my_file_v2?x=1&y=2)"),
+    ).toContain('href="https://example.com/my_file_v2?x=1&amp;y=2"');
+    expect(
+      renderMarkdown("![a](https://example.com/[b](https://example.com/c) d)"),
+    ).toBe(
+      '<p><img src="https://example.com/[b](https://example.com/c" alt="a" loading="lazy" /> d)</p>',
+    );
+  });
+
+  it("renders images and emphasis inside a link", () => {
+    expect(
+      renderMarkdown(
+        "**[![Chart](https://example.com/c.png) *Q3*](https://example.com)**",
+      ),
+    ).toBe(
+      '<p><strong><a href="https://example.com" target="_blank" rel="noopener noreferrer"><img src="https://example.com/c.png" alt="Chart" loading="lazy" /> <em>Q3</em></a></strong></p>',
+    );
+  });
+
   it("renders same-origin embed fences as iframes", () => {
     const html = renderMarkdown(
       [

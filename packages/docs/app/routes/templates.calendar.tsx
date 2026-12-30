@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import {
   CalendarLandingMock,
@@ -28,7 +28,7 @@ export const meta = () =>
       {
         name: "description",
         content:
-          "Manage Google Calendar with your AI agent. Find meeting times, reschedule events, and share booking links with Calendar, a free and open-source scheduling app.",
+          "The Agent-Native Calendar template is free and open source. Manage Google Calendar, find meeting times, and share booking links with your AI agent.",
       },
       {
         property: "og:title",
@@ -37,7 +37,7 @@ export const meta = () =>
       {
         property: "og:description",
         content:
-          "Manage Google Calendar with your AI agent. Find meeting times, reschedule events, and share booking links with Calendar, a free and open-source scheduling app.",
+          "The Agent-Native Calendar template is free and open source. Manage Google Calendar, find meeting times, and share booking links with your AI agent.",
       },
       {
         name: "keywords",
@@ -120,6 +120,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function CalendarTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -144,24 +145,35 @@ export default function CalendarTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://calendar.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("desktop_download_clicked", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
               }}
             >
-              {t("templateLanding.calendar.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
-          description={<p>{t("templateLanding.calendar.heroDescription")}</p>}
+          description={
+            <>
+              <p>{t("templateLanding.calendar.heroDescription")}</p>
+              <p>
+                {t("templatesPage.newerAppNote", { name: template.name })}{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href="https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+                >
+                  {t("store.source")}
+                </a>
+              </p>
+            </>
+          }
           descriptionPlacement="below-title"
           mediaOverlapsHeader
           media={
@@ -303,22 +315,21 @@ export default function CalendarTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://calendar.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{
               gap: "3px",
               fontSize: "12px",
               textTransform: "uppercase",
             }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("desktop_download_clicked", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });
             }}
           >
-            {t("templateLanding.calendar.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

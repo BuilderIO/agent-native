@@ -470,35 +470,7 @@ Höchstgrößen, automatisch passende Rasterspalten), nicht über Überschreibun
 pro Breite. Geräterahmen und skalierte Bildschirme zeigen dieses eine Dokument
 in anderen Breiten als Vorschau.
 
-## Erweiterungen im Editor
-
-Der Editor enthält nach **Tweaks** einen Inspektor-Tab **Extensions**. Er
-funktioniert wie eine design-spezifische Plugin-Spur: Benutzer können auf
-**+ Extension** klicken, um den Agenten zu bitten, eine Erweiterung zu
-bauen, oder eine Erweiterung installieren, die den Slot
-`design.editor.inspector` deklariert, unter Verwendung der
-Framework-Aktionen `create-extension`, `add-extension-slot-target` und
-`install-extension`, nicht einer design-spezifischen Aktion.
-
-Design-Erweiterungen werden über die Standard-Erweiterungssandbox inline
-neben der Arbeitsfläche gerendert. Der Host übergibt `window.slotContext`
-und `window.onSlotContext(...)`-Updates mit der aktuellen `designId`, der
-aktiven Datei, der Bildschirmliste, ausgewählten Bildschirm-IDs, Metadaten
-des ausgewählten Elements, Ansichtsmodus, Zoom, aktivem Werkzeug und
-Tweak-Werten. So kann eine Erweiterung Informationen zur aktuellen Auswahl
-anzeigen, Stilsteuerungen anbieten oder kompakte Workflows rund um das
-geöffnete Design erstellen.
-
-Für deterministische Arbeit können Erweiterungen App-Aktionen über die
-Erweiterungsbrücke aufrufen. Für KI-gesteuerte Änderungen sollte die
-Erweiterung `agentNative.chat.send(...)` mit dem Selektor/Quell-ID des
-ausgewählten Elements und der gewünschten Änderung aufrufen. Der Agent
-sollte zuerst `view-screen` aufrufen und dann `apply-visual-edit` für
-Stil-, Klassen-, Text- oder Verschiebungsänderungen an Elementen verwenden,
-oder `update-design` / `generate-design` mit `canvasFrames` für Änderungen
-an der Platzierung der Arbeitsfläche. Siehe
-[Extensions](/docs/extensions#capabilities) für Sandbox, dauerhafte Daten
-und Bridge-APIs.
+Wenn der Agent ein Design bearbeitet, liest er zuerst mit `view-screen` die aktuelle Auswahl. `apply-visual-edit` ändert Text, Stil, Klassen oder Position eines Elements. `update-design` verschiebt einen vorhandenen Bildschirm mit `dataOperations` auf `canvasFrames`. `generate-design` platziert neue Bildschirme mithilfe von `canvasFrames`.
 
 ## Routenreferenz
 
@@ -541,8 +513,8 @@ und Bridge-APIs.
 />
 
 Weitere Routen unter `templates/design/app/routes/`: `examples.tsx`,
-`extensions.tsx` und dessen verschachtelte Routen, `observability.tsx`,
-sowie `settings.tsx` und `team.tsx`.
+`observability.tsx`,
+`settings.tsx` und `team.tsx`.
 
 ## Anpassen
 
@@ -568,4 +540,3 @@ ist.
 - [**Design in einem Multi-App-Arbeitsbereich**](/docs/template-design-integrations) — wie diese Aktionen für andere Apps und externe Agenten offengelegt werden
 - [**Aktionen**](/docs/actions-overview) — das Aktionssystem, auf dem diese Vorlage aufbaut
 - [**Freigabe**](/docs/sharing) — das Freigabemodell, das `design_shares` verwendet
-- [**Erweiterungen**](/docs/extensions) — die Sandbox und Bridge-APIs hinter dem Erweiterungs-Slot des Editors

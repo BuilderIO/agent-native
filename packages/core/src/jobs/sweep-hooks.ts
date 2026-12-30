@@ -20,6 +20,39 @@ export type RecurringSweepHandler = (
   context: RecurringSweepContext,
 ) => Promise<void>;
 
+/**
+ * What a handler attaches to the error it throws so the sweep response can say
+ * which internal steps failed: stable, static step labels only. The runner
+ * reports nothing else off the error (not its message, not
+ * `AggregateError.errors`), because those carry account and job ids.
+ */
+export interface RecurringSweepFailureSteps {
+  recurringSweepFailureSteps: readonly string[];
+}
+
+export interface RecurringSweepFailureDetail {
+  handlerId: string;
+  steps: string[];
+}
+
+function safeFailureSteps(
+  reason: unknown,
+  allowedSteps: readonly string[] | undefined,
+): string[] {
+  if (typeof reason !== "object" || reason === null || !allowedSteps?.length) {
+    return [];
+  }
+  const steps = (reason as Partial<RecurringSweepFailureSteps>)
+    .recurringSweepFailureSteps;
+  if (!Array.isArray(steps)) return [];
+  return steps
+    .filter(
+      (step): step is string =>
+        typeof step === "string" && allowedSteps.includes(step),
+    )
+    .slice(0, allowedSteps.length);
+}
+
 export interface RecurringSweepHandlerOptions {
   /**
    * When the handler next has work due at an exact time (a snooze, a
@@ -29,11 +62,13 @@ export interface RecurringSweepHandlerOptions {
    * `AGENT_NATIVE_IDLE_SWEEP_MAX_MINUTES` while the app is idle.
    */
   nextDueAt?: () => Promise<number | null>;
+  failureStepLabels?: readonly string[];
 }
 
 interface RecurringSweepRegistration {
   handler: RecurringSweepHandler;
   nextDueAt?: () => Promise<number | null>;
+  failureStepLabels?: readonly string[];
 }
 
 const registrations = new Map<string, RecurringSweepRegistration>();
@@ -48,6 +83,9 @@ export function registerRecurringSweepHandler(
   const registration: RecurringSweepRegistration = {
     handler,
     ...(options.nextDueAt ? { nextDueAt: options.nextDueAt } : {}),
+    ...(options.failureStepLabels
+      ? { failureStepLabels: options.failureStepLabels }
+      : {}),
   };
   registrations.set(key, registration);
   return () => {
@@ -81,9 +119,15 @@ export async function nextRecurringSweepHandlerDueAt(
 
 export async function runRecurringSweepHandlers(
   context: RecurringSweepContext,
-): Promise<{ registered: number; failed: string[]; skipped?: string }> {
+): Promise<{
+  registered: number;
+  failed: string[];
+  failureDetails?: RecurringSweepFailureDetail[];
+  skipped?: string;
+}> {
   const snapshot = [...registrations.entries()].map(
-    ([id, { handler }]) => [id, handler] as const,
+    ([id, { handler, failureStepLabels }]) =>
+      [id, handler, failureStepLabels] as const,
   );
   // A database that just refused a connect is in cooldown; running every handler
   // against it only multiplies the refusal (11/5: 582 "Too many connections" in
@@ -119,31 +163,43 @@ export async function runRecurringSweepHandlers(
       Math.max(0, context.deadlineAt - Date.now()),
     );
   });
-  const outcomes = await Promise.allSettled(
-    snapshot.map(async ([id, handler]) => {
-      if (Date.now() >= context.deadlineAt) {
-        throw new Error(
-          "Recurring sweep deadline elapsed before handler start.",
-        );
+  const outcomes = await Promise.all(
+    snapshot.map(async ([id, handler, allowedSteps]) => {
+      try {
+        if (Date.now() >= context.deadlineAt) {
+          throw new Error(
+            "Recurring sweep deadline elapsed before handler start.",
+          );
+        }
+        const completed = await Promise.race([
+          Promise.resolve()
+            .then(() => handler(sweepContext))
+            .then(() => true),
+          deadline,
+        ]);
+        if (!completed || Date.now() >= context.deadlineAt) {
+          throw new Error("Recurring sweep handler exceeded its deadline.");
+        }
+        return { id, status: "fulfilled" as const };
+      } catch (reason) {
+        return { id, allowedSteps, status: "rejected" as const, reason };
       }
-      const completed = await Promise.race([
-        Promise.resolve()
-          .then(() => handler(sweepContext))
-          .then(() => true),
-        deadline,
-      ]);
-      if (!completed || Date.now() >= context.deadlineAt) {
-        throw new Error("Recurring sweep handler exceeded its deadline.");
-      }
-      return id;
     }),
   );
   if (timeoutId) clearTimeout(timeoutId);
-  const failed = outcomes.flatMap((outcome, index) => {
-    if (outcome.status === "fulfilled") return [];
-    const id = snapshot[index]![0];
-    console.error(`[recurring-sweep] handler ${id} failed:`, outcome.reason);
-    return [id];
+  const failed: string[] = [];
+  const failureDetails: RecurringSweepFailureDetail[] = [];
+  outcomes.forEach((outcome) => {
+    if (outcome.status === "fulfilled") return;
+    const { id, allowedSteps, reason } = outcome;
+    console.error(`[recurring-sweep] handler ${id} failed:`, reason);
+    failed.push(id);
+    const steps = safeFailureSteps(reason, allowedSteps);
+    if (steps.length > 0) failureDetails.push({ handlerId: id, steps });
   });
-  return { registered: snapshot.length, failed };
+  return {
+    registered: snapshot.length,
+    failed,
+    ...(failureDetails.length > 0 ? { failureDetails } : {}),
+  };
 }

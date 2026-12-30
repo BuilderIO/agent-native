@@ -1,19 +1,19 @@
 ---
-title: "Currículum vitae duradero"
+title: "Reanudación duradera"
 description: "Cuando la ejecución de un agente alojado se interrumpe y se reanuda en el mismo turno, un diario de llamadas de herramientas derivado del libro mayor duradero bloquea las repeticiones exactas de llamadas de escritura que ya se completaron."
 ---
 
-# Currículum vitae duradero
+# Reanudación duradera
 
-> **¿Para quién es?** cualquiera que quiera entender cómo se ejecuta el marco
-> evita efectos secundarios duplicados. Este es un comportamiento incorporado: existe
-> no hay nada que conectar.
+> **Para quién es:** cualquiera que quiera entender cómo el framework evita efectos secundarios
+> duplicados cuando reanuda una ejecución interrumpida. Este comportamiento viene integrado:
+> no hay nada que configurar.
 
-Las ejecuciones del agente alojado se interrumpen: una función sin servidor alcanza su tiempo de espera a mitad de camino, una puerta de enlace interrumpe la conexión a 45 segundos, un socket se cuelga y la plataforma se inicia en frío. El marco ya se recupera de estos guardando el prefijo de la conversación y volviendo a ejecutar la llamada LLM ("continuar desde donde lo dejó"). Pero la recuperación por sí sola tiene una ventaja: si el intento interrumpido **ya envió un correo electrónico o creó un ticket**, un currículum ingenuo podría hacerlo nuevamente.
+Las ejecuciones de agentes alojados se interrumpen: una función sin servidor alcanza su tiempo de espera máximo a mitad del stream, una puerta de enlace corta la conexión a los 45 segundos, un socket se cierra, la plataforma arranca en frío. El framework ya se recupera de estas situaciones guardando lo que va de la conversación y volviendo a ejecutar la llamada al LLM ("continuar desde donde lo dejaste"). Pero la recuperación por sí sola tiene un riesgo: si el intento interrumpido **ya envió un correo electrónico o creó un ticket**, una reanudación ingenua podría volver a hacerlo.
 
-Un currículum duradero cierra esa brecha. Al reanudar, el marco sabe qué llamadas a herramientas de efectos secundarios ya se completaron y se niega a volver a ejecutarlas, en dos capas.
+La reanudación duradera cierra esa brecha. Al reanudar, el framework sabe qué llamadas a herramientas con efectos secundarios ya se completaron y se niega a volver a ejecutarlas, en dos capas.
 
-<Diagram id="doc-block-1c70mmg" title={"Dos capas bloquean los efectos secundarios duplicados en el currículum"} summary={"El diario lee el libro mayor duradero y clasifica convocatorias anteriores; la capa 1 le dice al modelo, la capa 2 bloquea una escritura reenviada que coincide con una entrada completa."}>
+<Diagram id="doc-block-1c70mmg" title={"Dos capas bloquean los efectos secundarios duplicados al reanudar"} summary={"El diario lee el libro mayor duradero y clasifica las llamadas anteriores; la capa 1 informa al modelo, la capa 2 bloquea por completo una escritura reenviada que coincide con una entrada completada."}>
 
 ```html
 <div class="diagram-durable">
@@ -31,7 +31,7 @@ Un currículum duradero cierra esa brecha. Al reanudar, el marco sabe qué llama
   <div class="diagram-col">
     <div class="diagram-pill">Layer 1 · prompt note &rarr; model</div>
     <div class="diagram-pill accent">
-      Capa 2 · escritura rebloqueada con redispatch duro
+      Capa 2 · bloqueo estricto de la escritura reenviada
     </div>
   </div>
 </div>
@@ -67,32 +67,32 @@ Un currículum duradero cierra esa brecha. Al reanudar, el marco sabe qué llama
 
 El diario es una **lectura pura del libro mayor duradero de eventos de ejecución**: no hay ningún nuevo enlace de grabación en la ruta activa. Clasifica las llamadas de herramientas ya registradas para el turno actual:
 
-- **Completado**: un `tool_start` con un `tool_done` coincidente. Se realizó la llamada, se produjo el efecto secundario y se registró el resultado. **No volver a ejecutar.**
-- **Interrumpido**: un `tool_start` con **ningún** `tool_done` coincidente. La llamada comenzó, su efecto secundario puede haber ocurrido o no, y la interrupción se comió el resultado. Resultado desconocido.
+- **Completada**: un `tool_start` con su `tool_done` correspondiente. La llamada se ejecutó, su efecto secundario se produjo y su resultado se registró. **No volver a ejecutar.**
+- **Interrumpida**: un `tool_start` **sin** `tool_done` correspondiente. La llamada comenzó, su efecto secundario puede haberse producido o no, y la interrupción hizo que se perdiera el resultado. Resultado desconocido.
 
-La combinación refleja cómo se reconstruyen los giros duraderos en otros lugares: un `tool_done` se empareja con el `tool_start` más antiguo aún abierto para el mismo nombre de herramienta (FIFO por herramienta). Un evento `clear` (salida parcial descartada) restablece el recuento por turno para que los parciales abandonados no dejen llamadas abiertas fantasmas.
+El emparejamiento sigue la forma en que los turnos duraderos se reconstruyen en otros lugares: un `tool_done` se empareja con el `tool_start` más antiguo aún abierto con el mismo nombre de herramienta (FIFO por herramienta). Un evento `clear` (salida parcial descartada) restablece el recuento del turno para que las salidas parciales abandonadas no dejen llamadas abiertas fantasma.
 
-## Capa 1: nota de diario a nivel de mensaje {#prompt-note}
+## Capa 1: nota del diario en el prompt {#prompt-note}
 
-Cuando se reanuda una ejecución (tiempo de espera temporal, tiempo de espera de la puerta de enlace o cualquier error de transporte reanudable), el marco agrega una **nota de diario estructurado** al mensaje de reanudación, justo después del empujón "continuar desde donde lo dejó". La nota le dice al modelo, en texto plano:
+Cuando se reanuda una ejecución (tiempo de espera flexible, tiempo de espera de la puerta de enlace o cualquier error de transporte que permita reanudar), el framework agrega una **nota de diario estructurada** al prompt de reanudación, justo después de la indicación "continuar desde donde lo dejaste". La nota le dice al modelo, en texto claro:
 
-- qué herramienta llama **ya completado** (con resultados breves) para que los reutilice y **no** los vuelva a ejecutar, y
-- qué llamadas a herramientas fueron **interrumpidas con resultado desconocido** para verificar el estado antes de asumir el éxito o el fracaso.
+- qué llamadas a herramientas **ya se completaron** (con resultados breves), para que las reutilice y **no** las vuelva a ejecutar, y
+- qué llamadas a herramientas quedaron **interrumpidas con resultado desconocido**, para que compruebe el estado antes de suponer que tuvieron éxito o fallaron.
 
-Cuando el diario está vacío (un turno sin actividad de herramienta o una continuación limpia), no se agrega nada adicional y el comportamiento del currículum es byte por byte igual que antes. Sin embargo, el diario en sí es imprescindible: si el libro mayor no se puede leer, ni siquiera tras un reintento, la ejecución reanudada se detiene antes de que se ejecute el modelo, con `tool_call_journal_unreadable`, y te pide que envíes la solicitud de nuevo. Sin el libro mayor no puede saber qué pasos ya terminaron.
+Cuando el diario está vacío (un turno sin actividad de herramientas o una continuación limpia), no se agrega nada adicional y el comportamiento al reanudar es byte por byte igual que antes. Sin embargo, el diario en sí es imprescindible: si el libro mayor no se puede leer, ni siquiera tras un reintento, la ejecución reanudada se detiene antes de que se ejecute el modelo, con `tool_call_journal_unreadable`, y te pide que envíes la solicitud de nuevo. Sin el libro mayor no puede saber qué pasos ya terminaron.
 
-## Capa 2: bloque duro de capa de herramienta {#hard-block}
+## Capa 2: bloqueo estricto en la capa de herramientas {#hard-block}
 
-La nota de aviso es de asesoramiento: un modelo con buen comportamiento la presta atención, pero un modelo no es una garantía. Entonces el bucle también lo aplica en la capa de herramientas.
+La nota del prompt es solo orientativa: un modelo que se comporta bien le hace caso, pero eso no es una garantía. Por eso el bucle también lo impone en la capa de herramientas.
 
-Antes de que el ciclo se ejecute en un fragmento reanudado, toma una instantánea del diario una vez (capturando solo fragmentos **anteriores** de este giro lógico). Cuando el modelo vuelve a enviar una herramienta de **escritura** cuyo nombre de herramienta **y entrada** coinciden con una entrada de diario completada, el bucle sufre un cortocircuito: devuelve el resultado registrado en el diario en lugar de ejecutar la acción, con una nota de que la llamada ya se completó en un intento anterior interrumpido y no se volvió a ejecutar para evitar un efecto secundario duplicado.
+Antes de que el bucle se ejecute en un fragmento reanudado, toma una única instantánea del diario (que recoge solo los fragmentos **anteriores** de este turno lógico). Cuando el modelo vuelve a enviar una herramienta de **escritura** cuyo nombre **y entrada** coinciden con una entrada completada del diario, el bucle corta ahí: devuelve el resultado registrado en lugar de ejecutar la acción, con una nota de que la llamada ya se completó en un intento anterior interrumpido y no se volvió a ejecutar para evitar un efecto secundario duplicado.
 
 Propiedades clave:
 
-- **Solo herramientas de escritura.** Los actions de solo lectura (`readOnly` / GET) nunca se bloquean; la relectura es segura e idempotente.
-- **Contenido dirigido.** La coincidencia se realiza en el nombre de la herramienta + firma ingresada, por lo que una llamada reanudada que se encuentra en una posición diferente en el turno aún coincide; una llamada _diferente_ (argumentos diferentes) se trata como nueva y se ejecuta normalmente.
-- **Consume una vez.** Cada entrada completada se reclama cuando coincide, por lo que dos llamadas nuevas idénticas genuinamente distintas en el mismo turno no provocan un cortocircuito en una finalización registrada.
-- **Nuevas llamadas intactas.** Una llamada de primer turno ve un diario vacío; nada cambia para ejecuciones normales.
+- **Solo herramientas de escritura.** Las acciones de solo lectura (`readOnly` / GET) nunca se bloquean; volver a leer es seguro e idempotente.
+- **Coincidencia por contenido.** Se comparan el nombre de la herramienta y la firma de la entrada, por lo que una llamada reanudada que cae en otra posición del turno también coincide; una llamada _diferente_ (con otros argumentos) se trata como nueva y se ejecuta normalmente.
+- **Se consume una sola vez.** Cada entrada completada se consume cuando coincide, de modo que dos llamadas nuevas idénticas pero realmente distintas en el mismo turno no se omiten ambas por una única ejecución registrada.
+- **Las llamadas nuevas no se ven afectadas.** Una llamada en el primer turno encuentra un diario vacío; nada cambia en las ejecuciones normales.
 
 <Callout id="doc-block-fjhhyg" tone="warning">
 
@@ -125,6 +125,6 @@ Elegir **Continuar** reanuda el propio turno de la ejecución detenida de la mis
 
 ## Relacionado
 
-- [**Real-Time Sync**](/docs/real-time-collaboration): cómo el libro de contabilidad de ejecución duradera se transmite al cliente y se reproduce al volver a conectarse.
-- [**Actions**](/docs/actions-overview): `readOnly` marca la lectura como segura para volver a ejecutarla; todo lo demás se considera un efecto secundario.
-- [**In-Loop Processors**](/docs/processors) — otra costura de endurecimiento interna en bucle.
+- [**Real-Time Sync**](/docs/real-time-collaboration): cómo el libro mayor duradero de la ejecución se transmite al cliente y se reproduce al volver a conectarse.
+- [**Actions**](/docs/actions-overview): `readOnly` marca las lecturas como seguras para volver a ejecutarlas; todo lo demás se considera con efectos secundarios.
+- [**In-Loop Processors**](/docs/processors) — otro punto dentro del bucle donde puedes hacerlo más seguro.

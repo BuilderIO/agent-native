@@ -305,6 +305,36 @@ export function RecordingPlayhead({
 
   transitionSegmentsRef.current = transitionSegments;
 
+  useLayoutEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const dimension = orientation === "vertical" ? "height" : "width";
+    const observer = new ResizeObserver(() => {
+      const resized = SEGMENTS.filter((segment) => {
+        if (!openSegmentsRef.current[segment]) return false;
+        const pinned = Number.parseFloat(
+          segmentRefs.current[segment]?.style[dimension] ?? "",
+        );
+        return (
+          Number.isFinite(pinned) &&
+          Math.abs(pinned - segmentInnerSize(segment)) >= 1
+        );
+      });
+      if (resized.length === 0) return;
+      transitionSegmentsRef.current(
+        resized.map((segment): [Segment, boolean, number] => [
+          segment,
+          true,
+          0,
+        ]),
+      );
+    });
+    for (const segment of SEGMENTS) {
+      const inner = segmentRefs.current[segment]?.firstElementChild;
+      if (inner) observer.observe(inner);
+    }
+    return () => observer.disconnect();
+  }, [orientation]);
+
   const updateExpanded = useCallback(
     (next: boolean) => {
       if (next === expanded) return;

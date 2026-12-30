@@ -98,6 +98,7 @@ import {
   RemoveServerDialog,
 } from "./IntegrationsPage.js";
 import {
+  shouldStartMcpOAuthReconnect,
   startMcpOAuthReconnect,
   useMcpIntegrationsController,
 } from "./IntegrationsPanel.js";
@@ -613,7 +614,14 @@ function CustomServerDetail({
     mcp.serversQuery.data?.role === "owner" ||
     mcp.serversQuery.data?.role === "admin";
   const reconnect = () => {
-    if (server.authMode === "oauth") {
+    if (
+      shouldStartMcpOAuthReconnect(
+        server,
+        mcp.reconnectError?.key === `${server.scope}:${server.id}`
+          ? mcp.reconnectError.message
+          : null,
+      )
+    ) {
       startMcpOAuthReconnect(server);
       return;
     }
@@ -995,8 +1003,18 @@ function IntegrationDetail({
                 : null
             }
             onReconnect={() => {
-              if (server.authMode === "oauth") startMcpOAuthReconnect(server);
-              else void mcp.reconnect(server);
+              if (
+                shouldStartMcpOAuthReconnect(
+                  server,
+                  mcp.reconnectError?.key === `${server.scope}:${server.id}`
+                    ? mcp.reconnectError.message
+                    : null,
+                )
+              ) {
+                startMcpOAuthReconnect(server);
+              } else {
+                void mcp.reconnect(server);
+              }
             }}
           />
         ))}

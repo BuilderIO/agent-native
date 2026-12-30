@@ -31,6 +31,7 @@ export default mergeConfig(
       // index backlog before answering, so tests take the indexed path unless
       // they force the fallback scan.
       env: { AGENT_NATIVE_SEARCH_DRAIN_BUDGET_MS: "60000" },
+      setupFiles: ["./vitest.content-setup.ts"],
       tags: [
         {
           name: KNOWN_LOSS_TAG,

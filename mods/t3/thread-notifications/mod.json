@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "thread-notifications",
+  "app": "t3",
+  "title": "Thread Notifications",
+  "description": "Right-click a thread to turn on alerts, play a sound, or mute it without changing your other chats.",
+  "summary": "Choose which threads can interrupt you.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.svg",
+  "screenshots": ["assets/promo.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Override desktop alerts and sound per thread while preserving T3's notification timing and focus rules.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/ThreadNotificationCoordinator.tsx",
+        "includes": "subscribeThreadNotificationOverrides(onSettings)"
+      },
+      {
+        "file": "apps/web/src/components/Sidebar.tsx",
+        "includes": "setThreadNotificationOverride(thread.environmentId, thread.id, mode)"
+      }
+    ]
+  }
+}

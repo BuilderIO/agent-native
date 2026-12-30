@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "toggle-tabs",
+  "app": "ghostty",
+  "name": "Toggle tabs",
+  "summary": "Jump straight between logs and a shell even when six other tabs sit between them.",
+  "version": 1,
+  "defaultOn": false,
+  "platform": "darwin",
+  "minGhosttyVersion": "1.4.0",
+  "keybind": "super+b",
+  "preservesKeybinds": ["super+9", "ctrl+tab", "ctrl+shift+tab", "super+k"],
+  "privacy": {
+    "requiresAccessibility": true,
+    "readsScrollback": false,
+    "readsClipboard": false,
+    "readsTabTitles": false
+  }
+}

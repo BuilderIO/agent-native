@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "hex",
+  "name": "Hex",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/anomalyco/hex/blob/26e54a836bad1398b825bccd436b67eb573004b5/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/anomalyco/hex",
+    "tag": "v3.9.1",
+    "commit": "26e54a836bad1398b825bccd436b67eb573004b5",
+    "macosArm64Dmg": {
+      "url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-macos-arm64.dmg",
+      "sha256": "f5b8b9ea991d14a2d23e3df613ea1f73983e5f59642463fa598a1a4c4f8010e5",
+      "bytes": 49829743,
+      "bundleName": "Hex.app",
+      "executableName": "hex",
+      "bundleId": "anomaly.hex",
+      "teamId": "5NZ4Q7NXJ4",
+      "shortVersion": "3.9.1",
+      "minimumSystemVersion": "15.0"
+    }
+  },
+  "storeMods": ["batch-transcription", "document-vocabulary"]
+}

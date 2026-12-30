@@ -178,7 +178,10 @@ export default defineAction({
     "or pass explicit width/height for a non-standard viewport. " +
     "After this action, fan out calls to generate-design for each returned " +
     "frame, passing the returned canvasFrame values to generate-design so " +
-    "screens appear in the infinite overview canvas.",
+    "screens appear in the infinite overview canvas. After each " +
+    "`generate-design` succeeds, pass each `savedFiles[].id` it returns as " +
+    "`fileId` to `get-design-snapshot` before any screenshot-driven repair, " +
+    "and build `edit-design` searches from that saved snapshot.",
   schema: z.object({
     designId: z.string().describe("Design project ID to generate into"),
     prompt: z.string().min(1).describe("Overall generation prompt"),
@@ -409,7 +412,7 @@ export default defineAction({
       path: `/design/${encodeURIComponent(designId)}?editorView=overview`,
       embed: true,
       nextRequiredAction:
-        "Generate each target with generate-design, using the target filename and canvasFrame placement, and contextRefs for coherence.",
+        "Generate each target with generate-design, using the target filename and canvasFrame placement, and contextRefs for coherence. After each `generate-design` succeeds, pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot` before any screenshot-driven repair, and build `edit-design` searches from that saved snapshot.",
     };
   },
   link: ({ result }) => {

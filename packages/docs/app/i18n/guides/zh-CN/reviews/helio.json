@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:helio:title": {
+      "h": "14cd706263d4",
+      "t": "Helio 评测：2027 年免费、安静的音乐创作空间"
+    },
+    "rev:helio:edition": {
+      "h": "97d95cf1cd1b",
+      "t": "测试于 2026 年 12 月 · Mac 版 Helio 3.18"
+    },
+    "rev:helio:choice": {
+      "h": "1a398b099522",
+      "t": "一款用于创作旋律与和弦的免费 MIDI 音序器"
+    },
+    "rev:helio:reason": {
+      "h": "cabb79d3a9ba",
+      "t": "Helio 将旋律和低音放在同一个网格上，并点亮音阶中的音符。人声和吉他的录音需要在其他应用中完成。"
+    },
+    "rev:helio:headline": {
+      "h": "04a2ac7f773b",
+      "t": "Helio 和 Ableton Live 有多大不同？"
+    },
+    "rev:helio:body": {
+      "h": "4bfa84f3be58",
+      "t": "**准备好换一种工作方式。**所有部分都共用一个大型音符网格，各自使用不同颜色，这样您可以看清旋律如何与低音声部配合。\n\n录音、混音或在舞台上触发片段，请使用其他应用。"
+    },
+    "rev:helio:result": {
+      "h": "ad59943d0e91",
+      "t": "**你可以在这里写好旋律，再到另一个应用中完成。**导出的 MIDI 音符能保留音高和时值，不过我们的听起来略软一些。\n\n我们还没有在另一个应用中打开 Helio 的 MIDI 文件。"
+    },
+    "rev:helio:snag": {
+      "h": "db3985b9a21e",
+      "t": "**同一个音符在两个编辑器里可能叫不同的名字。** Helio 把 MIDI 音符 72 标为 C5，这与另一个编辑器的八度编号可能相差一个八度。"
+    },
+    "rev:helio:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:helio:tradeoff": {
+      "h": "11623673a574",
+      "t": "**Helio 可以在您创作时循环播放一段乐句。**Live 则允许您在演奏时触发不同组的片段。\n\n如果您在桌前尝试新的结尾，Helio 的版本历史也能帮您保留旧版本。"
+    },
+    "rev:helio:takeaway": {
+      "h": "077e7589e80a",
+      "t": "**如果您习惯用旋律和和弦来构思，并想找个安静的地方梳理思路**，如果您使用 Linux，或者想尝试从未弹奏过的音阶，可以选择 Helio。录制人声或吉他并混音还需要另一款应用。\n\n它是免费的，因此您可以免费搭配 Ableton Live 使用。\n\n**录音、现场演出或混音时，请继续使用 Ableton Live。** 如果您想免费制作节拍并使用内置音色，openDAW 是更好的选择。"
+    },
+    "rev:helio:desc": {
+      "h": "2bed4b41d73a",
+      "t": "Helio 是一款免费应用，可在同一音符网格上创作旋律和和弦。录制人声或吉他以及混音需要在其他应用中完成。"
+    },
+    "rev:helio:v.intro": {
+      "h": "0a58d7d991d0",
+      "t": "**Helio** 将旋律、和弦和低音放在同一个网格上，方便你一起编写各个声部。若要录制人声或吉他，你需要使用其他应用。"
+    },
+    "rev:helio:v.good[0]": {
+      "h": "6f358b664f83",
+      "t": "**它能帮您保持调性。**选定一个音阶后，属于该音阶的行会变亮，这样您在听到错音之前就能发现它。Helio 的和弦菜单也会优先显示适合的和弦。"
+    },
+    "rev:helio:v.good[1]": {
+      "h": "18440011e32e",
+      "t": "**您可以用手机构思。**Helio 有移动版和桌面版。如果您在手机上开始创作，需要自行将文件传到电脑。"
+    },
+    "rev:helio:v.good[2]": {
+      "h": "0c5b0a3b9072",
+      "t": "**您可以随时改变主意。**Helio 会在项目中保存多个版本，因此您可以尝试更大胆的结尾，也能随时回到昨天的版本。"
+    },
+    "rev:helio:v.bad[0]": {
+      "h": "84185d9a68b4",
+      "t": "**您需要单独的录音应用。**Helio 可以从 MIDI 键盘接收音符，但不能同时录制人声或吉他。"
+    },
+    "rev:helio:v.bad[1]": {
+      "h": "896a00cdd861",
+      "t": "**没有预设的琶音模式。**Helio 的 Arpeggiate 菜单一开始是空的。您可以根据选中的音符创建模式，也可以通过“应用和模组”中的模组添加五种模式。"
+    },
+    "rev:helio:v.bad[2]": {
+      "h": "2ebc6874b939",
+      "t": "**某些 VST 乐器会让 Helio 崩溃。** 一位音乐人报告，加载 Vital 合成器的 VST 版本时 Helio 会崩溃。"
+    },
+    "rev:helio:win.alt": {
+      "h": "4581436f383a",
+      "t": "Helio 的示例曲目：四个不同颜色的部分显示在同一张大音符网格上，每个段落上方都标有音阶"
+    },
+    "rev:helio:slides[0].alt": {
+      "h": "b3583e79aa76",
+      "t": "Helio 音符编辑器中的四个不同颜色部分，顶部标有 A Dorian 和 A Ionian"
+    },
+    "rev:helio:perf": {
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
+    },
+    "rev:helio:method[0][0]": {
+      "h": "ffc54f2df904",
+      "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:helio:method[1][0]": {
+      "h": "5b7b32d43030",
+      "t": "我们在 Mac 上从 Helio 导出的一段 16 音符旋律中，每个音高、起始时间和音符时值都与我们写的一致。每个音符的 MIDI 力度从 96 降到了 95。在 Mac 版 Helio 3.18 中，我们将四个钢琴音符导出为 WAV 和 FLAC。两份立体声文件均长 16 秒，在 48 kHz 下解码出完全相同的音频采样。在另一项测试中，我们重新创建了该项目并点击了一次 Render to OGG，但没有生成文件，因此我们未能核验该导出。我们没有评判音质。"
+    },
+    "rev:helio:method[2][0]": {
+      "h": "53704dfd55fb",
+      "t": "在 Mac 上的 Helio 3.18 中，我们在 Open a project 中选择了一个空的 Ableton Live 9.1.5 Set。Helio 返回了 Studio，但没有添加该项目。同一个命令打开了我们的两个音符 MIDI 文件。我们在 Helio 的代码中没有找到 Live Set 读取器。"
+    },
+    "rev:helio:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
+    },
+    "rev:helio:compat.heading": {
+      "h": "1150f2badf0f",
+      "t": "我能在 Helio 中打开 Ableton Live 曲目吗？"
+    },
+    "rev:helio:compat.evidence": {
+      "h": "45f2c238c406",
+      "t": "我们如何检查 Helio for Mac 的 MIDI 导出"
+    },
+    "rev:helio:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要准备"
+    },
+    "rev:helio:compat.table.takeaway": {
+      "h": "af7e70ec756d",
+      "t": "将音符导出为 MIDI，并保留 Live Set 来保存所有录制内容。"
+    },
+    "rev:helio:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:helio:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:helio:compat.table.row[0].c[0]": {
+      "h": "ae96c7b35c10",
+      "t": "8 个音符全部导入"
+    },
+    "rev:helio:compat.table.row[0].c[1]": {
+      "h": "1c83fe5b1282",
+      "t": "把片段从 Live 导出为 MIDI。我们在 Live 12 中导出了一段 8 个音符的短旋律，Helio 3.18 按相同的音高和顺序显示了全部 8 个音符。我们只检查了音符。"
+    },
+    "rev:helio:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支持"
+    },
+    "rev:helio:compat.table.row[1].c[1]": {
+      "h": "6505143bbd14",
+      "t": "Helio 可以打开自己的项目和 MIDI 文件。**请保留 Live Set**，用于存放您的录音、乐器和效果器。"
+    },
+    "rev:helio:compat.table.row[2].c[0]": {
+      "h": "4351aedb968f",
+      "t": "音高保留，力度有变化"
+    },
+    "rev:helio:compat.table.row[2].c[1]": {
+      "h": "5e66f199e583",
+      "t": "简短的 MIDI 导出保留了音高和时值，不过每个音符听起来都略软一些。"
+    },
+    "rev:helio:story:scales.heading": {
+      "h": "be31add4f4cd",
+      "t": "Helio 能帮我用不熟悉的音阶创作吗？"
+    },
+    "rev:helio:story:scales.body": {
+      "h": "b46c27359b80",
+      "t": "**Helio 会点亮您调式音阶中的对应行。** 深色行上的音符会立刻凸显出来。\n\n高亮行会随一首曲子内的调式变化而变化。从 C Ionian 切换到 C Phrygian 后，高亮行也会随之变化。\n\nHelio 可独立处理这些调式音阶。可选的 Custom scale 模组添加了这里显示的可编辑音阶 Studio Blues。\n\n更改调式音阶也可能移动音符，因此同一段落听起来可能不同。"
+    },
+    "rev:helio:story:scales.img[0].alt": {
+      "h": "05c970186158",
+      "t": "Helio 中先是 A Dorian 段落，接着是 A Ionian 段落，每段都有不同的高亮行"
+    },
+    "rev:helio:story:scales.img[1].alt": {
+      "h": "8c44f1b72488",
+      "t": "Helio 示例曲目的第一段改用了名为 Studio Blues 的音阶，因此部分音符发生了移动"
+    },
+    "rev:helio:story:arpeggios.heading": {
+      "h": "51263509dbe7",
+      "t": "Helio 能把和弦变成琶音吗？"
+    },
+    "rev:helio:story:arpeggios.body": {
+      "h": "c9c63aed6a9a",
+      "t": "**Helio 需要先有一个 模式，才能把和弦拆成单个音符。**Ableton Live 自带可直接使用的琶音器。\n\n您可以用自己的音符制作一个 模式，或从 Arpeggio patterns mod 中选择五种现成模式之一。您的和弦至少需要三个音符，撤销后可以恢复。"
+    },
+    "rev:helio:story:arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 菜单中的五种琶音模式，从 Alberti 到 Up and down，旁边显示了其中一种模式生成的音符"
+    },
+    "rev:helio:story:saving.heading": {
+      "h": "026f79af802b",
+      "t": "可以回到较早的版本吗？"
+    },
+    "rev:helio:story:saving.body": {
+      "h": "1c0f74da0798",
+      "t": "**Helio 在项目内部保存版本, 并可从任意较早的节点分支。** 尝试一个新想法并不意味着丢失旧想法, 也不需要留一文件夹的副本。\n\n在右侧的 Revision 树中, Base arrangement 分为 Alternate ending 和 Strings variation。编辑过的旋律在退出并重新打开后仍保持保存。"
+    },
+    "rev:helio:story:saving.img[0].alt": {
+      "h": "b7e2eec9ac38",
+      "t": "Helio 的版本页面, 左侧是空的 Project changes 面板, 右侧的 Revision 树中 Base arrangement 分支为 Alternate ending 和 Strings variation, 位于 Project start 上方"
+    },
+    "rev:helio:qa[0][0]": {
+      "h": "bab29552cb68",
+      "t": "Helio 真的是免费的吗？"
+    },
+    "rev:helio:qa[0][1]": {
+      "h": "8e4dc8388e93",
+      "t": "**可以。**Helio 免费且开源。\n\nAbleton Live Intro 通常售价 $99，最多支持 16 条音轨。"
+    },
+    "rev:helio:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Ableton 的价格"
+    },
+    "rev:helio:qa[1][0]": {
+      "h": "8aa132aab986",
+      "t": "Helio 能使用我的 VST 插件吗？"
+    },
+    "rev:helio:qa[1][1]": {
+      "h": "7a9a396fd549",
+      "t": "**在电脑上可以，但插件稳定性因产品而异。** 一位音乐人报告，Vital 的 VST 版本会让 Helio 崩溃。"
+    },
+    "rev:helio:qa[1][2]": {
+      "h": "1c97ac5be326",
+      "t": "Helio 的插件反馈"
+    },
+    "rev:helio:qa[2][0]": {
+      "h": "0c81a7e3e0ab",
+      "t": "Helio 能导出完整曲目吗？"
+    },
+    "rev:helio:qa[2][1]": {
+      "h": "840e7f21f281",
+      "t": "**可以，支持 WAV 或 FLAC。** 两者在我们的 Mac 测试中保留了完全相同的音频。我们在菜单中看到了 OGG，但未能核验该导出。如果想在其他软件中编辑音符，请选择 MIDI。"
+    },
+    "rev:helio:qa[2][2]": {
+      "h": "1bd41fef4564",
+      "t": "代码中的 Helio 导出菜单"
+    },
+    "rev:helio:qa[3][0]": {
+      "h": "1f151e00dcdc",
+      "t": "我可以用 Helio 在手机上创作音乐吗？"
+    },
+    "rev:helio:qa[3][1]": {
+      "h": "bea01ab93534",
+      "t": "**可以。**Helio 有 iPhone、iPad 和 Android 版本。\n\n更换设备时，需要你自己传输文件。"
+    },
+    "rev:helio:qa[3][2]": {
+      "h": "1565c5abb206",
+      "t": "Helio 的下载"
+    },
+    "rev:helio:qa[4][0]": {
+      "h": "3324c99147c2",
+      "t": "Helio 能搭配 MIDI 键盘使用吗？"
+    },
+    "rev:helio:qa[4][1]": {
+      "h": "7253ae3e022a",
+      "t": "**可以。**在音频设置中选择你的键盘，然后按 F12 开始录制。我们还没有试过。\n\n这会录下你弹奏的音符。若要录下键盘本身发出的声音，请使用音频录音设备。"
+    },
+    "rev:helio:qa[4][2]": {
+      "h": "9aa5024fdad1",
+      "t": "Helio 指南"
+    },
+    "rev:helio:rep:fb[0].love": {
+      "h": "ae56892ffa5b",
+      "t": "在决定歌曲编排顺序前，先**在 Session View 中尝试想法**。"
+    },
+    "rev:helio:rep:fb[0].miss": {
+      "h": "2c7ae385d863",
+      "t": "**现场演出时的稳定性。** 反馈中还提到了在 Linux 上运行 Live 时遇到的问题。"
+    },
+    "rev:helio:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "我很喜欢 Ableton，也经常用，但它几乎每次都在我这儿崩溃，真让人头疼"
+    },
+    "rev:helio:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:helio:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "我把音乐制作当作爱好，但 Ableton Live 和 Linux 不太合得来"
+    },
+    "rev:helio:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:helio:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "t": "我最近买了 Akai MPK Mini IV，因此开始使用 Ableton。我很喜欢它的简洁。"
+    },
+    "rev:helio:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording，2026"
+    },
+    "rev:helio:rep:fb[1].love": {
+      "h": "9240d8c850aa",
+      "t": "**和弦建议**以及响应迅速的界面。"
+    },
+    "rev:helio:rep:fb[1].miss": {
+      "h": "1901ae0b550b",
+      "t": "**对音符名称的更多控制**，例如选择降 E 而不是升 D。"
+    },
+    "rev:helio:rep:fb[1].q[0].text": {
+      "h": "8b5367b83f20",
+      "t": "我很喜欢这个应用的界面。操作起来很流畅，外观也很棒"
+    },
+    "rev:helio:rep:fb[1].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:helio:rep:fb[1].q[1].text": {
+      "h": "79e8ac2974ea",
+      "t": "我在尝试让 Vital 在 Helio 中运行，但从应用里启动这个插件的 VST 版本时，似乎会导致应用崩溃"
+    },
+    "rev:helio:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
+    },
+    "rev:helio:note:loops": {
+      "h": "39098eb5be96",
+      "t": "您可以让 Helio 重复播放一段乐曲，同时继续编辑。"
+    },
+    "rev:helio:note:microphone": {
+      "h": "9f814f216123",
+      "t": "Helio 处理的是音符，不是录音。"
+    },
+    "rev:helio:note:midi-keyboard": {
+      "h": "a9754f49044b",
+      "t": "在 Helio 中按 F12 录制。"
+    },
+    "rev:helio:note:warping": {
+      "h": "aedbe4474f7e",
+      "t": "Ableton Live 把这称为变速。Helio 没有可拉伸的录音。"
+    },
+    "rev:helio:note:takes": {
+      "h": "67b0f4bdb7f3",
+      "t": "Ableton Live 可以让您从每次录音中挑选最好的部分，组合成一次完整演奏。"
+    },
+    "rev:helio:note:controller": {
+      "h": "3af45e88ab29",
+      "t": "我们无法确认在 Helio 中转动旋钮是否能控制设置。"
+    },
+    "rev:helio:note:notes": {
+      "h": "68ebaa038f34",
+      "t": "Helio 会在网格中的乐段后方标出您所用音阶的音符。"
+    },
+    "rev:helio:note:automation": {
+      "h": "b7b4bea91409",
+      "t": "在 Helio 中手动画出曲线。"
+    },
+    "rev:helio:note:mix-export": {
+      "h": "ed1300732928",
+      "t": "我们在 Mac 版 Helio 中导出了 WAV 和 FLAC 文件。菜单中还列出了 OGG，但我们未能核验。"
+    },
+    "rev:helio:note:vst": {
+      "h": "8738ce78d493",
+      "t": "Helio 可以在电脑上加载 VST 插件。一位音乐人报告称，使用 Vital 合成器时遇到了崩溃。"
+    },
+    "rev:helio:note:linux": {
+      "h": "a893818a7f76",
+      "t": "Helio 提供 Linux 版本。Ableton Live 支持 Mac 和 Windows。"
+    },
+    "rev:helio:note:phone": {
+      "h": "5d7a46eca228",
+      "t": "Helio 有 iPhone、iPad 和 Android 版本。Get 安装的是 Mac 版。"
+    },
+    "rev:helio:note:arpeggios": {
+      "h": "0cb0483f09eb",
+      "t": "Helio 的 Arpeggio patterns 模组为一个初始为空的工具添加了五种模式。"
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro 通常一次性售价 $99，最多支持 16 条音轨。我们在 2026 年 12 月查看时，Ableton 标出了 $79 的限时价格。其他版本还有 Standard 和 Suite。"
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "查看所有 Ableton Live 替代应用"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12 中的 Session View，上方是彩色片段网格，下方是一串设备"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "02b6503b64f9",
+      "t": "三项 MIDI 和 WAV 任务的中间用时，每项五轮 · 2026年12月28日"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "71ed4295c37d",
+      "t": "2026 年 12 月 28 日，我们在一台配备 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上为 Ableton Live 12.4.17 Suite（试用版）、Helio 3.18 和 openDAW Studio 网站（版本 fd15acfc，Chrome 159.0.8154.113）计时。Helio 由我们用厂商的 3.18 源代码为这台 Mac 编译。三者使用同一个包含 24,000 个音符、时长 125 秒的 MIDI 文件。每款应用每项任务做五次，各轮顺序轮换，取中间值。每项任务每款应用有十分之一秒的免扣分宽限，只有至少一款应用用时一秒或更长的任务才计入。导入是指打开文件再打开音符编辑器，两段相加。Live 还需要点一下以接受文件的速度设置。移动是指选中全部音符并升高一个半音，两段相加。导出计时到立体声 WAV 文件写完为止。选择文件不计时。Live 用默认乐器播放音符，openDAW 和 Helio 用简单音色。"
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "590eaaa8afbb",
+      "t": "每一步以画面静止两秒前的最后一次变化为终点；导出以文件写完为终点。Live 准确移动了全部 24,000 个音符。openDAW 改变了其中 528 个的长度，Helio 我们按起始位置和音高做了核对。Live 有一次导出约 2.2 秒，其他约 1.5 秒；五次全部保留。在 12 月 27 日的另一项测试中，显示导入的 16 条音轨，Live 用了约五分之一秒，openDAW 约五秒半。该测试不计入这些评级。录音和混音没有计时。"
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "持续按住的和弦能变成单音模式吗？"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Live 内置琶音器。**Helio 需要先有一个模式。**您可以用选中的音符创建模式，也可以通过 Arpeggio patterns 模组添加五种模式。试试在至少包含三个音符的和弦上使用。撤销即可恢复和弦。"
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 菜单中的五种琶音模式，从 Alberti 到 Up and down，旁边显示其中一种模式生成的音符"
+    },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live 可让您在时间轴上拆分、修剪和移动音频。Helio 处理的是音符，而不是录音。"
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "必须说，到目前为止我最喜欢的功能是和弦建议轮盘（不知道这个界面叫什么）。"
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News，2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "我真的很喜欢这款应用的界面。感觉非常流畅，看起来很棒。"
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "即使有这么多深奥功能，也不存在 Eb 这样的音。只存在 D#。"
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "我试图让 Vital 与 Helio 一起工作，但当我尝试从应用中运行该插件的 VST 版本时，似乎导致应用崩溃"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "在 Ubuntu 24.04 上录制的 Helio 3.18 原始屏幕录像，包含一个虚构的三音轨 MIDI 项目 Morning Tune。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Mac 版 Helio 3.18 的内置示例曲显示 A Dorian 和 A Ionian 段落，把 A Dorian 调号循环到 A Phrygian 会改变高亮行而音符不动，再循环回去恢复 A Dorian"
+    }
+  }
+}

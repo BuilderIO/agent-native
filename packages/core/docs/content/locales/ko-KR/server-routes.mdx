@@ -5,7 +5,7 @@ description: "파일 기반 Nitro 서버 라우트, SSR catch-all, 명명 규칙
 
 # 라우트
 
-에이전트 기반 앱의 서버 라우팅은 두 가지 표면으로 나뉩니다.
+Agent-Native 앱의 서버 라우팅은 두 가지 표면으로 나뉩니다.
 
 **프레임워크 라우트**는 `/_agent-native/*`에 있으며 프레임워크가 관리합니다. 에이전트 채팅 루프, 동기화 폴링, 액션 엔드포인트 및 그 밖의 핵심 기능을 노출합니다. 이 라우트들은 여러분이 만들거나 수정하지 않습니다.
 
@@ -22,7 +22,6 @@ description: "파일 기반 Nitro 서버 라우트, SSR catch-all, 명명 규칙
 | `/_agent-native/poll`            | SQL 기반 UI 동기화                                                                  |
 | `/_agent-native/runs`            | 진행 상황 프리미티브. `RunsTray`가 이를 폴링합니다. [Progress](/docs/progress) 참조 |
 | `/_agent-native/resources/*`     | 워크스페이스 리소스                                                                 |
-| `/_agent-native/extensions/*`    | 런타임 확장 및 확장 프록시(레거시 별칭: `/_agent-native/tools/*`)                   |
 | `/_agent-native/integrations/*`  | 메시징/웹훅 통합                                                                    |
 | `/_agent-native/a2a`             | 에이전트 간(agent-to-agent) JSON-RPC                                                |
 | `/mcp`                           | MCP 엔드포인트                                                                      |

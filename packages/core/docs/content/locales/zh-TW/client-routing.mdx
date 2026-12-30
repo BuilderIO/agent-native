@@ -63,7 +63,7 @@ Agent-Native 應用程式使用**React Router v8**，並透過來自 `@react-rou
 | -------------------------- | ---------------------- | -------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | 索引路由                                                             |
 | `dashboard.tsx`            | `/dashboard`           | 簡單頁面                                                             |
-| `extensions.$id.tsx`       | `/extensions/:id`      | 巢狀於 `extensions.tsx` 的 `<Outlet/>` 內。`$` 是動態參數            |
+| `reports.$id.tsx`          | `/reports/:id`         | 巢狀於 `reports.tsx` 的 `<Outlet/>` 內。`$` 是動態參數               |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | 結尾的 `_` 跳過巢狀於 `dashboard.tsx` 之下，因此這是它自己獨立的頁面 |
 | `_app.tsx`                 | （無 URL 區段）        | 無路徑版面配置路由。加上 `_` 前綴                                    |
 | `inbox/route.tsx`          | `/inbox`               | 資料夾形式。`route.tsx` 是索引                                       |

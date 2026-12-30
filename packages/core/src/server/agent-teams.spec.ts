@@ -15,6 +15,7 @@ import {
 beforeAll(async () => {
   await import("../agent/production-agent.js");
   vi.resetModules();
+  await import("./request-context.js");
 }, 120_000);
 
 const appState = vi.hoisted(() => new Map<string, Record<string, unknown>>());
@@ -69,6 +70,23 @@ vi.mock("../application-state/script-helpers.js", () => ({
   ),
 }));
 
+const enqueue = vi.hoisted(() =>
+  vi.fn<typeof import("./agent-teams-run-queue.js").enqueueAgentTeamRun>(
+    async () => {},
+  ),
+);
+vi.mock("./agent-teams-run-queue.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./agent-teams-run-queue.js")>()),
+  enqueueAgentTeamRun: enqueue,
+}));
+vi.mock("../chat-threads/store.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../chat-threads/store.js")>()),
+  createThread: vi.fn(async () => ({ id: "thread-spawn" })),
+}));
+vi.mock("./agent-teams-dispatch.js", () => ({
+  dispatchAgentTeamRun: vi.fn(async () => {}),
+}));
+
 const notify = vi.hoisted(() => vi.fn());
 vi.mock("./action-change.js", () => ({
   notifyActionChangeInBackground: notify,
@@ -114,6 +132,63 @@ describe("agent teams message queue", () => {
       ),
     ).toHaveLength(2);
   }, 30_000);
+
+  it.each([
+    {
+      parent: ["read", "publish"],
+      requested: ["read", "write", "absent"],
+      expected: ["read"],
+    },
+    { parent: ["read"], requested: ["write"], expected: [] },
+    { parent: ["read", "write"], requested: [], expected: [] },
+  ])(
+    "queues only declared actions granted by both scopes for $requested under $parent",
+    async ({ parent, requested, expected }) => {
+      const { spawnTask } = await import("./agent-teams.js");
+      const { runWithRequestContext } = await import("./request-context.js");
+      const ownerEmail = "owner@example.test";
+      const action = (description: string) => ({
+        tool: { description, parameters: {} },
+        run: async () => description,
+      });
+      enqueue.mockClear();
+      const task = await runWithRequestContext(
+        {
+          userEmail: ownerEmail,
+          orgId: "org-spawn",
+          run: { allowedActionNames: parent },
+        },
+        () =>
+          spawnTask({
+            ownerEmail,
+            quiet: true,
+            description: "Summarize the selected report",
+            systemPrompt: "Use the assigned report",
+            actions: {
+              read: action("Read"),
+              write: action("Write"),
+              publish: action("Publish"),
+            },
+            allowedActionNames: requested,
+          }),
+      );
+      expect(task.status).toBe("running");
+      expect(enqueue).toHaveBeenCalledTimes(1);
+      expect(enqueue).toHaveBeenCalledWith({
+        ownerEmail,
+        orgId: "org-spawn",
+        taskId: task.taskId,
+        threadId: task.threadId,
+        runId: task.runId,
+        payload: {
+          description: "Summarize the selected report",
+          systemPrompt: "Use the assigned report",
+          turnId: task.runId,
+          allowedActionNames: expected,
+        },
+      });
+    },
+  );
 
   it("scopes task reads and controls by owner and organization", async () => {
     const {

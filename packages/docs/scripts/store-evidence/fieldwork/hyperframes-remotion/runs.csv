@@ -1,0 +1,19 @@
+round,task,tool,host_vcpu,ms,load1m_before,width,height,fps,frames,duration_s,size_bytes
+1,"Render 16:9 product card (7 s)",HyperFrames,16,7282,2.63,1280,720,30/1,210,7.000000,228647
+1,"Render 16:9 product card (7 s)",Remotion,16,17042,2.46,1280,720,30/1,210,7.000000,284011
+1,"Render timing edit (8 s)",HyperFrames,8,10668,6.90,1280,720,30/1,240,8.000000,232134
+1,"Render timing edit (8 s)",Remotion,8,22654,8.04,1280,720,30/1,240,8.000000,272227
+1,"Render 9:16 vertical reformat (7 s)",HyperFrames,16,7121,2.78,720,1280,30/1,210,7.000000,219640
+1,"Render 9:16 vertical reformat (7 s)",Remotion,16,16432,2.80,720,1280,30/1,210,7.000000,284808
+2,"Render 16:9 product card (7 s)",HyperFrames,16,7220,2.58,1280,720,30/1,210,7.000000,228647
+2,"Render 16:9 product card (7 s)",Remotion,16,16542,2.50,1280,720,30/1,210,7.000000,284011
+2,"Render timing edit (8 s)",HyperFrames,8,11272,8.54,1280,720,30/1,240,8.000000,232134
+2,"Render timing edit (8 s)",Remotion,8,20851,8.17,1280,720,30/1,240,8.000000,272227
+2,"Render 9:16 vertical reformat (7 s)",HyperFrames,16,7265,1.77,720,1280,30/1,210,7.000000,219640
+2,"Render 9:16 vertical reformat (7 s)",Remotion,16,16415,1.79,720,1280,30/1,210,7.000000,284808
+3,"Render 16:9 product card (7 s)",HyperFrames,16,7295,2.11,1280,720,30/1,210,7.000000,228647
+3,"Render 16:9 product card (7 s)",Remotion,16,16448,2.02,1280,720,30/1,210,7.000000,284011
+3,"Render timing edit (8 s)",HyperFrames,8,10220,6.52,1280,720,30/1,240,8.000000,232134
+3,"Render timing edit (8 s)",Remotion,8,20188,5.98,1280,720,30/1,240,8.000000,272227
+3,"Render 9:16 vertical reformat (7 s)",HyperFrames,16,7402,2.24,720,1280,30/1,210,7.000000,219640
+3,"Render 9:16 vertical reformat (7 s)",Remotion,16,16467,2.52,720,1280,30/1,210,7.000000,284808

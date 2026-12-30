@@ -96,6 +96,7 @@ describe("editor first-run templates", () => {
     const props = {
       editorCore: {
         searchParams: new URLSearchParams(),
+        shortcut: (binding: string) => binding,
         t: (key: string) => key,
         shellMode: false,
       },

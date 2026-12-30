@@ -17,6 +17,7 @@ import {
   readMcpSkillFile,
   resolveConfiguredMcpSkills,
   validateSkillReferencePath,
+  withMcpSkillsPointer,
 } from "./skills-extension.js";
 
 const sha = (text: string) =>
@@ -333,5 +334,17 @@ describe("skills-extension", () => {
       { checkLab: async () => false },
     );
     expect(alicePersonal.map((s) => s.name)).toEqual(["custom-demo"]);
+  });
+
+  it("adds the skills pointer to a missing base without inventing one when none applies", () => {
+    const skills = [buildSkill("demo", exportedDemoMd)];
+    expect(withMcpSkillsPointer(undefined, skills)).toBe(
+      "Skills: skill://demo/SKILL.md (read as a resource if your host does not load MCP skills).",
+    );
+    expect(withMcpSkillsPointer("Base.", skills)).toMatch(
+      /^Base\.\n\nSkills: skill:\/\/demo\/SKILL\.md/,
+    );
+    expect(withMcpSkillsPointer(undefined, [])).toBeUndefined();
+    expect(withMcpSkillsPointer("Base.", [])).toBe("Base.");
   });
 });

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+app=$1; shift
+base="$(cd ../runtime && pwd)"
+export HOME="$base/$app-home" QT_QPA_PLATFORM=cocoa
+export CFFIXED_USER_HOME="$HOME" XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data" XDG_CACHE_HOME="$HOME/cache" TMPDIR="$HOME/tmp/"
+mkdir -p "$TMPDIR"
+exec sandbox-exec -p "(version 1)(allow default)(deny network-outbound)(deny file-write* (require-all (require-not (subpath \"$(dirname "$base")\")) (require-not (literal \"/dev/null\"))))" "$base/$app/"*.app/Contents/MacOS/"$@"

@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: "每周产品同步会的 Clips Desktop 提醒特写。Join Meet & open Clips 按钮的菜单已展开：Join only、Start notes only 和 Snooze 5 min。"
     - title: 查看你的笔记和行动项
-      body: "通话结束后，会议页面会在转录旁边显示你的笔记和 AI 笔记：摘要、要点，以及按参会人整理的行动项。分享之前，请先对照转录[核对 AI 会议笔记](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/)。"
+      body: "通话结束后，会议页面会在转录旁边显示你的笔记和 AI 笔记：摘要、要点，以及按参会人整理的行动项。分享之前，请先对照转录核对 AI 会议笔记。"
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: Clips 能在 Windows 上记会议笔记吗？
       a: Clips Desktop 可在 Mac、Windows 和 Linux 上运行，但采集其他参会人的声音只支持 Mac。在 Windows 和 Linux 上，Clips 只录你的麦克风，所以远程参会人不会出现在转录和行动项里。
     - q: Clips 和 Zoom 或 Google Meet 自带的 AI 笔记有什么不同？
-      a: "通话应用自带的 AI 笔记只绑定那个应用的通话。Clips 则把来自任何通话应用的每场会议都放在同一个资料库里。你可以问 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/)：“Daniel 上周二承诺了什么？”它会按说过的话搜索你的会议。这就是[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：既有 agent 的智能，又有应用的直观易用。"
+      a: "通话应用自带的 AI 笔记只绑定那个应用的通话。Clips 则把来自任何通话应用的每场会议都放在同一个资料库里。你可以问 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/)：“Daniel 上周二承诺了什么？”它会按说过的话搜索你的会议。这就是[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)：既有 agent 的智能，又有应用的直观易用。"

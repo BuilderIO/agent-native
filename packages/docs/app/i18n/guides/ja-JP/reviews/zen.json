@@ -1,0 +1,640 @@
+{
+  "units": {
+    "rev:zen:title": {
+      "h": "0cc7fab56329",
+      "t": "Zen レビュー 2027：次の Arc になれる？"
+    },
+    "rev:zen:edition": {
+      "h": "a144b89d4754",
+      "t": "2026年12月 · Mac 版 Zen 1.27.1b · ドキュメントと速度テストに基づく評価"
+    },
+    "rev:zen:intro": {
+      "h": "726f15cc7391",
+      "t": "ZenはプロジェクトごとにArc風のスペースを使える無料のFirefoxベースブラウザーです。**上部にタブを並べたい場合でも、タブはサイドバーに配置されます。**"
+    },
+    "rev:zen:choice": {
+      "h": "c56527dc2cab",
+      "t": "垂直タブを備えた無料のArcブラウザ代替アプリ"
+    },
+    "rev:zen:reason": {
+      "h": "e31070b1987c",
+      "t": "Zen では、プロジェクトごとにタブを専用のスペースにまとめられます。Zen によると、コンテナを分けて仕事用と個人用のログインを使い分けることもできます。"
+    },
+    "rev:zen:headline": {
+      "h": "b346db9df19a",
+      "t": "Arc と同じようにタブを整理できますか？"
+    },
+    "rev:zen:body": {
+      "h": "8b0a86f97dbd",
+      "t": "**プロジェクトごとにスペースを作れます。** Zen ではタブがサイドに並び、ピン留めしたページはフォルダにまとめられます。別のウィンドウを開かなくても、仕事のプロジェクトと週末の予定を分けて管理できます。"
+    },
+    "rev:zen:result": {
+      "h": "9f1f7b04c8b1",
+      "t": "**Arc を離れる前に、ピン留めしていないリンクを保存してください。** Mac 版 Zen はスペースとピン留めしたタブのインポートを提案しました。実際に何が移行されたかは確認できませんでした。"
+    },
+    "rev:zen:snag": {
+      "h": "2a52955c2dfe",
+      "t": "画面上部にタブは並ばず、元に戻す設定もありません。"
+    },
+    "rev:zen:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:zen:tradeoff": {
+      "h": "a58ea5688ff4",
+      "t": "Zen にはスペース、フォルダ、スプリットビュー、リンクプレビューがあります。**Chrome 拡張機能の代わりに Firefox アドオンが必要になります。**"
+    },
+    "rev:zen:takeaway": {
+      "h": "b021a544b7fe",
+      "t": "**Arc のサイドバーを取り戻したいなら Zen を試してください。**\n\nFirefox 版がない Chrome 拡張機能が必要な場合は、2つ目のブラウザを用意しておいてください。\n\nスマートフォンとコンピュータで同じブラウザを使いたい場合は、代わりに Brave を試してください。"
+    },
+    "rev:zen:feedback": {
+      "h": "a34696b769fd",
+      "t": "Zen の機能評価は Arc と比較したものです。Chrome のガイドでは、異なるチェック項目を使っています。"
+    },
+    "rev:zen:desc": {
+      "h": "c7415964250b",
+      "t": "Zen は Arc のようにタブをスペースにまとめます。Zen によると、インポート機能は固定していないタブを取り込みません。"
+    },
+    "rev:zen:v.intro": {
+      "h": "cf4baf6b6d71",
+      "t": "**Zen**はプロジェクトのタブをまとめて管理できますが、ピン留めしていないArcのタブは移行されないと案内されています。インポートは検証できなかったため、先にそれらのリンクを保存しておきましょう。"
+    },
+    "rev:zen:v.good[0]": {
+      "h": "fc849e9abf32",
+      "t": "**プロジェクトごとにスペースを作れます。** Zen によると、各プロジェクトのタブ、ピン留め、フォルダーをまとめられます。また、スペースごとにコンテナを設定して、仕事用と個人用のログインを分けられます。"
+    },
+    "rev:zen:v.good[1]": {
+      "h": "0379538ae0be",
+      "t": "**今見ているページを開いたまま、リンクをプレビューできます。** Glance を使うと、読んでいるページの上にパネルでリンクが開きます。通常のタブでは、Shift を押しながらクリックします。\n\nピン留めしたタブでは、ショートカットを使わなくても別のサイトへのリンクが同じように開きます。"
+    },
+    "rev:zen:v.good[2]": {
+      "h": "ffad7e0ab2d4",
+      "t": "**1 つのウィンドウでページを見比べられます。** 分割表示では最大 4 ページを並べられます。2 つの原稿を並べて読むなら、まずは 2 ページで試してみてください。"
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "t": "**広告ブロッカーを入れて使い始められます。** Zen はセットアップ中に uBlock Origin のフル版をインストールするか尋ねます。利用可能な場合はあらかじめ選択されていますが、インストールしないこともできます。"
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "83402190aa21",
+      "t": "**まだベータ版です。** Zen 自身のダウンロードページにもそう書かれています。"
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "t": "**Chrome 拡張機能は使えません。** 移行する前に、欠かせない拡張機能の Firefox 版を探しておきましょう。多くの拡張機能には Firefox 版がありますが、すべてではありません。"
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "t": "**Zen のスマートフォンアプリはありません。** Zen によると、スマートフォンの Firefox と Zen は、Mozilla アカウントを使ってブックマーク、パスワード、履歴を共有できます。"
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "88bfa3b3f0c8",
+      "t": "**メモリの問題やサイトの不具合で避ける人もいます。** あるユーザーはメモリ使用量が多いと報告しています。別のユーザーはインタラクティブなサイトの見え方がおかしく、Arc に戻りました。"
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
+    },
+    "rev:zen:perf": {
+      "h": "84afbc615f21",
+      "t": "**Zen は Chrome や Brave よりも速くサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな違いでした。Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。"
+    },
+    "rev:zen:method[0][0]": {
+      "h": "da6c92f1be96",
+      "t": "The Browser Company によると、Arc は2026年12月22日に Mac と Windows で動作を終了しました。"
+    },
+    "rev:zen:method[0][1]": {
+      "h": "da64c2dcf342",
+      "t": "The Browser Company"
+    },
+    "rev:zen:method[0][2]": {
+      "h": "dda8cfb59c02",
+      "t": "。Zen の"
+    },
+    "rev:zen:method[0][3]": {
+      "h": "5a1ccd682e33",
+      "t": "インポートコード"
+    },
+    "rev:zen:method[0][4]": {
+      "h": "5c41fcb2ac3e",
+      "t": "では、対象外になるタブを確認できます。"
+    },
+    "rev:zen:method[1][0]": {
+      "h": "05860a81cc37",
+      "t": "最終更新：2026年12月。このレビューでは Mac 版 Zen 1.27.1b を取り上げています。 Mac の Zen 1.28b では、スクリプトを使ってスペースと Web アドレスの一部に一致するルールを作成しました。設定画面からルールを作らずにリンクが開く先を確認しました。ページ内で条件に一致しないリンクをクリックしたときの動作は確認できませんでした。Studio の画像は別の例です。"
+    },
+    "rev:zen:method[2][0]": {
+      "h": "51b512f47b70",
+      "t": "1.27.1b におけるサインインとストリーミングについては、Zen のドキュメントを使用しました。12月27日に、Mac の Zen 1.28b で Shaka Player と Bitmovin の公開 Widevine 動画を再生しました。ストリーミングサービスへのサインインはしていません。Arc から何をインポートするか、およびセットアップ時に uBlock Origin をどのように案内するかを確認するため、そのコードを読みました。"
+    },
+    "rev:zen:cred[0].text": {
+      "h": "c04a274cf294",
+      "t": "Zen（MPL-2.0）。Glance の画像に表示されている Trail Notes のページは、こちらで作成したサンプルです。"
+    },
+    "rev:zen:compat.heading": {
+      "h": "f59913f62bbb",
+      "t": "Arc または Chrome からデータを移す"
+    },
+    "rev:zen:compat.body": {
+      "h": "5971299b1593",
+      "t": "**Zen でスペースとログインを確認するまで、Arc はインストールしたままにしておきましょう。**"
+    },
+    "rev:zen:compat.evidence": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "rev:zen:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行するデータ"
+    },
+    "rev:zen:compat.table.takeaway": {
+      "h": "f91ac8ebe761",
+      "t": "**ピン留めしていないリンクは、別に保存してください。** Zen によると、インポーターはそれらをスキップします。"
+    },
+    "rev:zen:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:zen:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:zen:compat.table.row[0].c[0]": {
+      "h": "3531e4a26024",
+      "t": "インポート機能あり、移行は未検証"
+    },
+    "rev:zen:compat.table.row[0].c[1]": {
+      "h": "15ebbdf7650c",
+      "t": "Zen のコードとリリースノートには、このインポート機能について記載されています。**複数のプロフィールを使っていた場合は「All profiles」を選んでください。**\n\nインポートは実際には試していません。"
+    },
+    "rev:zen:compat.table.row[1].c[0]": {
+      "h": "015492db8f77",
+      "t": "インポート対象外"
+    },
+    "rev:zen:compat.table.row[1].c[1]": {
+      "h": "679e3f0a382c",
+      "t": "Arc でログアウトした状態の画面からリンク一覧も保存し、必要なサイトにログインできるか確認しましょう。"
+    },
+    "rev:zen:compat.table.row[2].c[0]": {
+      "h": "f9ceeda4756f",
+      "t": "テストで引き継げました"
+    },
+    "rev:zen:compat.table.row[2].c[1]": {
+      "h": "5b9478a7b98d",
+      "t": "Chrome のテスト用ブックマーク、履歴、保存パスワードは引き継がれました。Chrome の拡張機能は Zen では動きませんが、もう1回クリックすると Chrome で使っていた Dark Reader が追加されました。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
+      "h": "d64623df827e",
+      "t": "同じサイトで2つのアカウントにサインインしたままにできますか？"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
+      "h": "409cde3e4dd2",
+      "t": "**Zen によると、1 つのウィンドウで同じサイトに 2 回サインインでき、スペースごとに別のコンテナを使えます。** 仕事用の受信トレイを一方のスペースで、個人用の受信トレイをもう一方で開けます。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
+      "h": "d868314d0e16",
+      "t": "Zen によると、コンテナ間で履歴と拡張機能は共有されます。仕事用の環境を完全に分ける必要がある場合は、別のブラウザーを使いましょう。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
+      "h": "805319185363",
+      "t": "Zen Spaces は Personal と Work を並べて表示し、それぞれ独自のタブを持ちます。"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
+      "h": "077a293d1263",
+      "t": "スペース"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.heading": {
+      "h": "dab2f3a86138",
+      "t": "2つのページを同時に表示できますか？"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[0].t[0]": {
+      "h": "a6ae96faf3a3",
+      "t": "**分割表示は、2つのページを見比べるときに便利です。** 原稿を2つ並べると、両方のタブがサイドバーの同じ列に表示されます。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
+      "h": "bb9424a16944",
+      "t": "1 つのウィンドウに最大 4 ページを表示できます。ノートパソコンでは、各ページの表示スペースが狭くなります。"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:links-in-the-right-space.heading": {
+      "h": "73d308c17a03",
+      "t": "リンクをスペースごとに開けますか？"
+    },
+    "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
+      "h": "4d3623191d61",
+      "t": "**Zen は一致するリンクを任意のスペースに送れます。** たとえば会社のサイトへのリンクは、Arc の Air Traffic Control のように、仕事用のタブと一緒に開くことができます。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
+      "h": "c87ebf36c82c",
+      "t": "Zen の New route フォームで、wikivoyage.org のリンクを Outdoors というスペースで開く設定。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
+      "h": "c97310078cc2",
+      "t": "Web アドレスの一部と、一致するリンクを開くスペースを選びます。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "38fc6c50e765",
+      "t": "Zen で条件に一致するリンクをクリックするとスペースが切り替わります。別アプリからのリンクは、割り当てられたスペースのバックグラウンドで開きます。条件に一致しない外部リンクは別の小さなウィンドウで開きました。"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:zen:story:links-in-the-right-space.credit[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.heading": {
+      "h": "6997159c5a9e",
+      "t": "ページを離れずにリンクをちらっと確認できますか？"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[0].t[0]": {
+      "h": "9fbc14b39324",
+      "t": "**Glance は、今見ている場所を保ったまま参照先を確認したいときに便利です。** 記事の上に重なるパネルでリンクが開きます。パネルを閉じれば、元の場所に戻れます。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[1].t[0]": {
+      "h": "5e7b229c7a4b",
+      "t": "通常のタブでは、クリックするときに Shift を押し続ける必要があります。ピン留めしたタブからは、別のサイトへのリンクが自動でこの方法で開きます。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
+      "h": "604463223288",
+      "t": "Zen Glance は Yosemite ガイドの上に Half Dome の記事を重ねて開きます。"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
+      "h": "2327684d934b",
+      "t": "Glance"
+    },
+    "rev:zen:qa[0][0]": {
+      "h": "795aa8d4bf97",
+      "t": "Arc でピン留めしていなかったタブを復元するには？"
+    },
+    "rev:zen:qa[0][1]": {
+      "h": "8c24b924a532",
+      "t": "**Arcを開き、サインアウトした画面からリンクのリストをエクスポートしてください。** 新しいスペースを確認している間、そのリストを手元に置いておいてください。\n\nパスワードは含まれず、サインイン情報もリストと一緒に移行されません。"
+    },
+    "rev:zen:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company のお知らせ"
+    },
+    "rev:zen:qa[1][0]": {
+      "h": "b4d5e6fff026",
+      "t": "Chrome から乗り換える場合は？"
+    },
+    "rev:zen:qa[1][1]": {
+      "h": "655c7c3ed09b",
+      "t": "**テストでは、Zen は Chrome からブックマーク、履歴、パスワードを引き継ぎました。** 開いているタブの同期を Google に頼っている場合は、乗り換える前にスマートフォンとどう共有するか確認してください。"
+    },
+    "rev:zen:qa[1][2]": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome のおすすめ代替アプリ"
+    },
+    "rev:zen:qa[2][0]": {
+      "h": "21257b8d52fd",
+      "t": "Zen は Firefox のセキュリティ更新を受け取れますか？"
+    },
+    "rev:zen:qa[2][1]": {
+      "h": "1770c8648354",
+      "t": "**はい。Zen は Firefox のセキュリティ修正を取り込みます。** 修正を適用するため、Zen を最新の状態に保ってください。"
+    },
+    "rev:zen:qa[2][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen のリリースノート"
+    },
+    "rev:zen:qa[3][0]": {
+      "h": "6dae736d8951",
+      "t": "Chrome の拡張機能を使えますか？"
+    },
+    "rev:zen:qa[3][1]": {
+      "h": "885c4c8976d0",
+      "t": "**そのままは使えません。Zen は Firefox のアドオンを使うためです。** Chrome からの取り込みで改めて提案されるものもあり、Dark Reader は1回のクリックでインストールできました。お使いのパスワードマネージャーに Firefox 版があるか確認してください。"
+    },
+    "rev:zen:qa[3][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen の FAQ"
+    },
+    "rev:zen:qa[4][0]": {
+      "h": "a2715db94775",
+      "t": "同期できますか？"
+    },
+    "rev:zen:qa[4][1]": {
+      "h": "3c58753204d5",
+      "t": "**はい。Mozilla アカウントを使って同期できます。** スマートフォンの Firefox とブックマーク、パスワード、履歴を共有できます。また、Zen によると、パソコン間でスペースとフォルダも同期できます。"
+    },
+    "rev:zen:qa[4][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen の FAQ"
+    },
+    "rev:zen:rep:fb[0].love": {
+      "h": "5c9da312256d",
+      "t": "その日の作業に合わせた**タブの整理**。"
+    },
+    "rev:zen:rep:fb[0].miss": {
+      "h": "330ad0735ef2",
+      "t": "ブラウジング中の**メモリ使用量の削減と動作低下の軽減**。"
+    },
+    "rev:zen:rep:fb[0].q[0].text": {
+      "h": "f215e80968e7",
+      "t": "必要な機能はほぼそろっていて、それ以来戻っていません。"
+    },
+    "rev:zen:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:zen:rep:fb[0].q[1].text": {
+      "h": "29bea4c8bc1c",
+      "t": "これまでで一番好きなブラウザー体験"
+    },
+    "rev:zen:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:zen:rep:fb[0].q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen を気に入りたいのに、ときどき RAM を全部使ってしまう。"
+    },
+    "rev:zen:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:zen:rep:fb[1].love": {
+      "h": "bd22666ddc63",
+      "t": "**タブの考え方。**"
+    },
+    "rev:zen:rep:fb[1].miss": {
+      "h": "22694024937b",
+      "t": "長期プロジェクトを通して**開いたまま維持されるタブ**。"
+    },
+    "rev:zen:rep:fb[1].q[0].text": {
+      "h": "99b2dfb87a4a",
+      "t": "初めて知ったときは、目からうろこでした。"
+    },
+    "rev:zen:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:zen:rep:fb[1].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "タブ管理機能が恋しくてたまらなかった"
+    },
+    "rev:zen:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:zen:rep:fb[1].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "長く続いているプロジェクトが多すぎる"
+    },
+    "rev:zen:rep:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:zen:note:your-arc-spaces-imported": {
+      "h": "e16e10a9bced",
+      "t": "Mac 版 Zen は Arc からのインポートを提案しました。実際の Arc スペースではテストできませんでした。"
+    },
+    "rev:zen:note:a-space-for-each-project": {
+      "h": "58ad0f324c31",
+      "t": "Zen の各スペースには、それぞれ独自のタブ、ピン留め、フォルダーがあります。"
+    },
+    "rev:zen:note:different-sign-ins-side-by-side": {
+      "h": "f0100b4f7e57",
+      "t": "Zen のスペースごとに、別のコンテナを選びます。"
+    },
+    "rev:zen:note:folders-for-tabs": {
+      "h": "13bcf3effb95",
+      "t": "Zen ではフォルダーがサイドバーに表示されます。"
+    },
+    "rev:zen:note:old-tabs-cleared-away": {
+      "h": "7134430c1a4e",
+      "t": "Zen では古いタブは自分で閉じるまで開いたまま残ります。"
+    },
+    "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
+      "h": "df0584cf738a",
+      "t": "Zen ではこれを Glance と呼びます。"
+    },
+    "rev:zen:note:links-that-open-in-the-right-space": {
+      "h": "7246746a3214",
+      "t": "ルールに一致するリンクをクリックすると、Zen は選択したスペースに切り替わります。"
+    },
+    "rev:zen:note:change-how-a-site-looks": {
+      "h": "858a8781abd2",
+      "t": "Zen ではこれを Boosts とも呼びます。"
+    },
+    "rev:zen:note:netflix-and-other-protected-video": {
+      "h": "c36e514ec2c5",
+      "t": "Zenは保護された2つの動画サンプルをどちらも再生できました。"
+    },
+    "rev:zen:note:pinned-tabs-that-stay-put": {
+      "h": "bdddf723d1f4",
+      "t": "Zen によると、インポーターにはピン留めしたタブも含まれます。移行は検証していません。"
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc は無料でした。The Browser Company によると、Mac と Windows 版は2026年12月22日に動作を終了しました。"
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Arc のおすすめ代替アプリ"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "サイドバーに Easels、Spaces、Boosts が表示され、Downloads が選択された Arc の Library"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "サイドバーに Easels、Spaces、Boosts が表示され、Downloads が選択された Arc の Library"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "Arc の開発元による、スペースとパスワードのインポート用アプリ"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen は Chrome や Brave の3倍以上の速さでサムネイルのページを描画しました**。長いマニュアルと大きな表の処理も最初に完了しました。成績には差がありましたが、Chrome と Brave は3項目すべてでほぼ同じ結果でした。"
+    },
+    "orig:arc:perf.scope": {
+      "h": "566b0b4dc2e0",
+      "t": "1台の Mac mini に保存された負荷の高い3つのページで、それぞれ3回ずつ実施しました。これらの評価はウェブサイトの読み込み速度を測定するものではありません。"
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026年12月23日 · M4、16 GB、macOS 26.6.2 を搭載した Mac mini でテストしました。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b の新しいサインアウト状態のプロファイルで、この Mac に保存した独自のテストページを開きました。各ブラウザーで通常のタブを1つ使いました。Zen のウィンドウは他の2つより小さかったものの、測定した部分は3つとも同じサイズで、全体が表示されていました。各作業の直前と直後に、測定対象のウィンドウ部分が何かに隠れていないことを確認しました。Mac に保存したページでは、Zen が開発者モードを自動で有効にします。テストページではこれをオフにしました。テスト中、macOS の通知が画面に表示されていた可能性があります。通知は3つのブラウザーウィンドウの外にありました。ソフトウェアアップデーターが実行中だったため、1回分をやり直しました。3つのブラウザーすべてについて、同じ方法でアップデーターが実行中かどうかを確認しました。Chrome と Brave では、アップデーター自身のログが変化したかどうかも確認しました。Zen ではこの追加確認を行っていません。ブラウザーの計測は2回行いました。1回目は Zen がページを小さいウィンドウで開き、ヒントがページの一部を覆っていたため、2回目の結果のみを使用しています。"
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "ブラウザの起動、ウェブサイトの読み込み、タブの切り替えにかかる時間は含まれていません。ソフトウェアアップデーターが動作していたため、1回目はChromeの後で中止しました。その時間は集計に含めず、ラウンド全体をやり直しました。"
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "ブラウザの計測結果をすべて見る"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "マニュアルを開く"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "検索と並べ替え"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "サムネイルを描画"
+    },
+    "gr:reviews/zen:Arc:Compatibility.s": {
+      "h": "582bf6cab058",
+      "t": "Arcの起動画面には「Arc is no longer available」と表示されます。ブックマークをインポートしてテストすることはできませんでした。"
+    },
+    "gr:reviews/zen:Arc:Compatibility.st": {
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
+    },
+    "gr:reviews/zen:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc は2026年12月22日に Mac と Windows で動作を終了しました。"
+    },
+    "gr:reviews/zen:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "提供終了"
+    },
+    "gr:reviews/zen:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc は2026年12月22日に Mac と Windows で動作を終了しました。"
+    },
+    "gr:reviews/zen:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "提供終了"
+    },
+    "gr:reviews/zen:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc は2026年12月22日に Mac と Windows で動作を終了したため、計測できませんでした。"
+    },
+    "gr:reviews/zen:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "提供終了"
+    },
+    "gr:reviews/zen:Zen:Compatibility.s": {
+      "h": "582bf6cab058",
+      "t": "Arcの起動画面には「Arc is no longer available」と表示されます。ブックマークをインポートしてテストすることはできませんでした。"
+    },
+    "gr:reviews/zen:Zen:Compatibility.st": {
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Firefox ベースですが、Arc のほぼドロップイン置き換えとして強く推奨できます。"
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "88ff53101eea",
+      "t": "古いマシンでも驚くほど素晴らしく動作します。最初はすべての Mod に鼻をつまんでいましたが、いくつか試したらハマりました。"
+    },
+    "hl:zen[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…Zen に切り替えたところ、必要なことに対してほぼ機能が揃っていて、振り返っていません。"
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen が本当に好きになりたいのですが、時々 RAM をすべて食いつぶします。"
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "fd93f86a5926",
+      "t": "Zen は UI がとても素敵で、多くの QOL 機能がありますが、残念ながらハードウェアデコーディングを使わない問題や、Fedora でコーデックのサポートが不足している問題 (通常の Firefox では問題なく取得できる) があります。これにより一部の Web サイトでひどくラグします。"
+    },
+    "hl:zen[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen のサイドバーは、開いているタブの上に Essentials、固定タブ、Outdoors および Trail reading フォルダをまとめて表示します。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "ヨセミテ国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 出典："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen の分割表示ガイド"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    }
+  }
+}

@@ -11,6 +11,12 @@ import type {
   ResourceKind as StoredResourceKind,
   SkillMetadata,
 } from "../../resources/metadata.js";
+import type {
+  SkillImportAdded,
+  SkillImportPreview,
+  SkillImportRequest,
+  SkillImportSource,
+} from "../../resources/skill-import.js";
 import { agentNativePath } from "../api-path.js";
 import { callActionWithRetry, useActionMutation } from "../use-action.js";
 import { useChangeVersion } from "../use-change-version.js";
@@ -19,6 +25,8 @@ import {
   type BuiltinCapability,
 } from "./use-builtin-capabilities.js";
 import type { McpServer } from "./use-mcp-servers.js";
+
+export type { SkillImportAdded, SkillImportPreview, SkillImportSource };
 
 export type ResourceKind = StoredResourceKind | "mcp-server" | "mcp-builtin";
 
@@ -445,13 +453,27 @@ export function useUpdateResource() {
   });
 }
 
-export function useDeleteResource(opts?: { trashSkill?: boolean }) {
+/**
+ * Deletes one resource by id. `skillFolder` deletes a skill with every file in
+ * its folder when the id is its `SKILL.md`, and `trashSkill` moves the same
+ * files to Trash instead.
+ */
+export function useDeleteResource(opts?: {
+  trashSkill?: boolean;
+  skillFolder?: boolean;
+}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(
         agentNativePath(
-          `/_agent-native/resources/${id}${opts?.trashSkill ? "?trashSkill=true" : ""}`,
+          `/_agent-native/resources/${id}${
+            opts?.trashSkill
+              ? "?trashSkill=true"
+              : opts?.skillFolder
+                ? "?skillFolder=true"
+                : ""
+          }`,
         ),
         {
           method: "DELETE",
@@ -511,6 +533,48 @@ export function useExportResourcePack() {
         method: "GET",
       }),
   });
+}
+
+// A gateway's own error page carries no message, and HTTP/2 sends no status
+// text, so name the status. The Add skill box words a 504 itself.
+export function skillImportFailure(
+  res: Pick<Response, "status" | "statusText">,
+): string {
+  return `Skill import failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}).`;
+}
+
+async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
+  const res = await fetch(
+    agentNativePath("/_agent-native/resources/skills-import"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+  if (!res.ok) {
+    throw await resourceWriteError(res, skillImportFailure(res));
+  }
+  return res.json() as Promise<T>;
+}
+
+export function useSkillImport() {
+  const queryClient = useQueryClient();
+  const preview = useMutation({
+    mutationFn: (source: SkillImportSource) =>
+      postSkillImport<SkillImportPreview>({ mode: "preview", source }),
+  });
+  const add = useMutation({
+    mutationFn: (input: Omit<SkillImportRequest, "mode">) =>
+      postSkillImport<{ added: SkillImportAdded[] }>({
+        mode: "add",
+        ...input,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["resources"] });
+    },
+  });
+  return { preview, add };
 }
 
 export function useImportResourcePack() {

@@ -10,8 +10,9 @@ const mocks = vi.hoisted(() => ({
   mutateAsync: vi.fn(async () => ({ success: true })),
   // Stable like react-query's structurally shared data.
   prefs: {},
-  useActionQuery: vi.fn(() => ({
-    data: mocks.prefs,
+  // Only the preferences query answers; the dbt connection stays loading.
+  useActionQuery: vi.fn((name: string) => ({
+    data: name === "get-dbt-connection" ? undefined : mocks.prefs,
     isLoading: false,
   })),
   useActionMutation: vi.fn((_name: string) => ({

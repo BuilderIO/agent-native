@@ -8,7 +8,7 @@ description: "agent-native add imprime uma receita de integração Markdown sele
 > **A quem se destina:** autores de hospedagem e integradores adicionando um provedor, canal,
 > back-end de sandbox ou ação para um repositório canalizando uma receita para seu agente de codificação.
 
-`agent-native add` **não** é um andaime burro que grava arquivos para você. Ele emite um _plano de integração_ Markdown com curadoria para stdout. Você canaliza esse projeto para seu próprio agente de codificação (código Claude, Codex,…), que aplica as alterações ao repositório ativo com contexto completo.
+`agent-native add` **não** é um andaime burro que grava arquivos para você. Ele emite um _plano de integração_ Markdown com curadoria para stdout. Você canaliza esse projeto para seu próprio agente de codificação (Claude Code, Codex,…), que aplica as alterações ao repositório ativo com contexto completo.
 
 Isso se ajusta ao estilo doméstico do agente-aplica-mudanças, sistema de arquivos primeiro: a estrutura fornece a receita (os arquivos canônicos a serem alterados, as regras a serem respeitadas, a etapa de verificação) e o agente de codificação faz a edição.
 
@@ -105,7 +105,7 @@ Os arquivos Blueprint `.md` são enviados no pacote publicado por meio da entrad
 
 Escreva cada blueprint como um conjunto de instruções para um agente de codificação sem outro contexto. Um bom plano tem:
 
-1. **Uma meta de uma linha** e um enquadramento "você é um agente de codificação em um aplicativo nativo do agente, aplique-os como alterações de origem reais".
+1. **Uma meta de uma linha** e um enquadramento "você é um agente de codificação em um aplicativo Agent-Native, aplique-os como alterações de origem reais".
 2. **Leia primeiro** — os arquivos exatos que _são_ o contrato.
 3. **Arquivos para tocar** — caminhos concretos e o que cada alteração faz.
 4. **Regras de estrutura a serem respeitadas** — actions-first, sem segredos codificados, escopo de dados proprietários, adição de um conjunto de alterações para fonte de pacote publicável.

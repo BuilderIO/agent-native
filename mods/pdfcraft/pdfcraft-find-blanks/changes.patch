@@ -1,0 +1,281 @@
+diff --git a/crates/engine/src/commands.rs b/crates/engine/src/commands.rs
+index f41cbdc..8119157 100644
+--- a/crates/engine/src/commands.rs
++++ b/crates/engine/src/commands.rs
+@@ -448,4 +448,5 @@ pub const COMMANDS: &[CommandSpec] = &[
+     c("page.rotate", "Rotate pages clockwise", PAGES, None, Assembly, "rotate_cw"),
+     c("page.rotate_ccw", "Rotate pages counterclockwise", PAGES, None, Assembly, "rotate_ccw"),
++    c("page.find_blanks", "Find blank pages", PAGES, None, Document, "file-search"),
+     c("page.delete", "Delete pages", PAGES, None, Assembly, "trash-2"),
+     c("page.insert_blank", "Insert blank page", PAGES, None, Assembly, "new_file"),
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index d5ff9df..0b0a5f2 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -486,4 +486,5 @@ impl PdfCraftApp {
+             clipboard,
+             page_props_draft: None,
++            blank_scan: None,
+             delete_pages_draft: None,
+             form_preview: false,
+@@ -861,4 +862,5 @@ impl PdfCraftApp {
+         self.poll_optimize();
+         self.poll_scan_clean();
++        self.poll_blank_pages(ctx);
+         self.poll_action();
+         // The OCR Verify screen's runs and re-reads may have finished while no frame was drawn.
+diff --git a/crates/ui-egui/src/blank_pages.rs b/crates/ui-egui/src/blank_pages.rs
+new file mode 100644
+index 0000000..27a7094
+--- /dev/null
++++ b/crates/ui-egui/src/blank_pages.rs
+@@ -0,0 +1,167 @@
++use std::collections::HashSet;
++
++use pdfcraft_engine::DocId;
++use pdfcraft_render::{PageRenderer, RenderRequest, RequestKind};
++
++use crate::{PdfCraftApp, RightPanel};
++
++pub(crate) struct BlankScan {
++    doc: DocId,
++    generation: u64,
++    renderer: PageRenderer,
++    protected: HashSet<usize>,
++    pub(crate) next: usize,
++    matches: Vec<usize>,
++    skipped: bool,
++}
++
++impl PdfCraftApp {
++    pub(crate) fn find_blank_pages(&mut self, ctx: &egui::Context) {
++        let Some((_, id)) = self.active_ids() else { return };
++        let Some(doc) = self.session.get(id) else { return };
++        let Some(config) = self.session.render_config(id) else { return };
++        // A link, comment or field can matter even when its appearance is empty.
++        let protected = doc
++            .info
++            .annotations
++            .iter()
++            .map(|a| a.page)
++            .chain(doc.info.links.iter().map(|link| link.page))
++            .chain(doc.form.iter().flat_map(|field| field.widgets.iter().filter_map(|w| w.page)))
++            .collect();
++        self.blank_scan = Some(BlankScan {
++            doc: id,
++            generation: doc.edit_generation(),
++            renderer: PageRenderer::new(doc.display.clone(), config.on_screen()),
++            protected,
++            next: 0,
++            matches: Vec::new(),
++            skipped: false,
++        });
++        self.choose_right_panel(Some(RightPanel::Pages));
++        ctx.request_repaint();
++    }
++
++    // The browser renders on the UI thread. Yield between pages and publish the selection only once.
++    pub(crate) fn poll_blank_pages(&mut self, ctx: &egui::Context) {
++        let Some(mut scan) = self.blank_scan.take() else { return };
++        let Some((index, id)) = self.active_ids() else { return };
++        let Some(doc) = self.session.get(id) else { return };
++        if scan.doc != id || self.right() != Some(RightPanel::Pages) || self.modal_open() {
++            return;
++        }
++        if scan.generation != doc.edit_generation() {
++            self.notify_tr("The document changed. Run Find blank pages again.");
++            return;
++        }
++        let page = scan.next;
++        let Some(info) = doc.info.pages.get(page) else { return };
++        if !scan.protected.contains(&page) {
++            let scale = 512.0 / info.width.max(info.height).max(1.0);
++            let out = scan.renderer.render(RenderRequest { page, kind: RequestKind::Pixels, tile: None, scale, tag: 0, preview: false });
++            if out.error.is_some() || !out.warnings.is_empty() || out.rgba.is_empty() {
++                scan.skipped = true;
++            } else if likely_blank(&out.rgba, out.width as usize, out.height as usize) {
++                // Protect even a faint page number, without treating invisible OCR as printed ink.
++                let filter = pdfcraft_render::text::TextFilter { images: true, ..Default::default() };
++                match scan.renderer.filtered_text(page, filter) {
++                    Ok(text) if !text.truncated => {
++                        if text.is_empty() {
++                            scan.matches.push(page);
++                        }
++                    }
++                    _ => scan.skipped = true,
++                }
++            }
++        }
++        scan.next += 1;
++        if scan.next < doc.info.pages.len() {
++            self.blank_scan = Some(scan);
++            ctx.request_repaint();
++            return;
++        }
++
++        if let Some(&first) = scan.matches.first() {
++            let view = &mut self.views[index];
++            view.go_to_page(first);
++            view.select_pages(&scan.matches);
++            view.panel_followed = None;
++            if view.organize {
++                view.open_organize();
++            }
++            if let Some(focus) = view.pages_focus_id {
++                ctx.memory_mut(|m| m.request_focus(focus));
++            }
++        }
++        if scan.skipped {
++            self.notify_tr("Some pages could not be checked and were left out.");
++        } else if scan.matches.is_empty() {
++            self.notify_tr("No blank pages found.");
++        } else if scan.matches.len() == doc.info.pages.len() {
++            self.notify_tr("All pages look blank. Keep at least one page.");
++        }
++    }
++}
++
++// At a 512 px long edge, isolated dust rarely fills a patch, but a few letters do.
++// Check the darkest channel for coloured marks and composite premultiplied pixels over paper.
++fn likely_blank(rgba: &[u8], width: usize, height: usize) -> bool {
++    if width == 0 || height == 0 || rgba.len() != width * height * 4 {
++        return false;
++    }
++    let mut ink = 0;
++    let mut shaded = 0;
++    let mut cells = vec![0u8; width.div_ceil(16)];
++    for (y, row) in rgba.chunks_exact(width * 4).enumerate() {
++        if y % 16 == 0 {
++            cells.fill(0);
++        }
++        for (x, pixel) in row.chunks_exact(4).enumerate() {
++            let density = pixel[3].saturating_sub(pixel[0].min(pixel[1]).min(pixel[2]));
++            if density > 40 {
++                shaded += 1;
++            }
++            if density > 70 {
++                ink += 1;
++                cells[x / 16] += 1;
++                if cells[x / 16] >= 9 {
++                    return false;
++                }
++            }
++        }
++    }
++    ink * 1000 <= width * height && shaded * 20 <= width * height
++}
++
++#[cfg(test)]
++mod tests {
++    use super::likely_blank;
++
++    #[test]
++    fn tolerates_scattered_dust_and_a_faint_fold_but_keeps_a_small_coloured_mark() {
++        let mut page = [250, 250, 248, 255].repeat(384 * 512);
++        for dot in page.chunks_exact_mut(4).step_by(1799) {
++            dot.copy_from_slice(&[130, 130, 130, 255]);
++        }
++        for row in page.chunks_exact_mut(384 * 4) {
++            for p in row[180 * 4..190 * 4].chunks_exact_mut(4) {
++                p.copy_from_slice(&[205, 205, 205, 255]);
++            }
++        }
++        assert!(likely_blank(&page, 384, 512));
++        for p in page[400 * 384 * 4..].chunks_exact_mut(4).take(14) {
++            p.copy_from_slice(&[255, 160, 160, 255]);
++        }
++        assert!(!likely_blank(&page, 384, 512));
++    }
++
++    #[test]
++    fn rejects_missing_pixels_and_distributed_ink() {
++        assert!(!likely_blank(&[], 0, 0));
++        let mut page = [255; 128 * 128 * 4];
++        for p in page.chunks_exact_mut(4).step_by(433) {
++            p[..3].fill(30);
++        }
++        assert!(!likely_blank(&page, 128, 128));
++    }
++}
+diff --git a/crates/ui-egui/src/commands.rs b/crates/ui-egui/src/commands.rs
+index 76729bd..d8ed54e 100644
+--- a/crates/ui-egui/src/commands.rs
++++ b/crates/ui-egui/src/commands.rs
+@@ -659,4 +659,5 @@ impl PdfCraftApp {
+                 self.apply_edit(ctx, Edit::RotatePages { pages: targets, degrees: -90 });
+             }
++            "page.find_blanks" => self.find_blank_pages(ctx),
+             "page.delete" => {
+                 if let Some(i) = active {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 8a35f51..4a10bee 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -36,4 +36,5 @@ macro_rules! tl_ctx {
+     };
+ }
++mod blank_pages;
+ pub mod canvas;
+ mod chrome;
+@@ -677,4 +678,5 @@ pub struct PdfCraftApp {
+     /// Page Properties: which pages, and the tab order they have.
+     pub page_props_draft: Option<PagePropsDraft>,
++    blank_scan: Option<blank_pages::BlankScan>,
+     /// Delete pages: the document and pages the confirmation dialog would delete.
+     pub delete_pages_draft: Option<DeletePagesDraft>,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 45b2f02..b0faaa7 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -176,4 +176,5 @@ const PAGES: &[&str] = &[
+     "page.split",
+     "page.duplicate",
++    "page.find_blanks",
+     "page.delete",
+     SEP,
+diff --git a/crates/ui-egui/src/panels/pages.rs b/crates/ui-egui/src/panels/pages.rs
+index 2d78361..f67ed25 100644
+--- a/crates/ui-egui/src/panels/pages.rs
++++ b/crates/ui-egui/src/panels/pages.rs
+@@ -4,14 +4,14 @@ use craft::behavior::GesturePhase;
+ use craft::keymap::CommandRef;
+ use craft::pages::ui::{PageThumbnails, ThumbnailEvent, moved_page};
++use craft::ui::buttons::Button;
+ use craft::ui::contract::{Props, Show, ShowContainer};
+ use craft::ui::display::Text;
++use craft::ui::layout_components::Row;
+ use craft::ui::menu::{Menu, MenuItem, PanelRow};
+ use craft::ui::style::DataColor;
+ 
+-/// The Pages panel's tools menu rows: insert a blank page or pages from a file, rotate, extract and delete. Each
+-/// runs its command on the selected pages (the current page when none is), so it does what Pages ▸ … does.
++/// The same commands as Edit ▸ Pages.
+ pub(super) fn tools_menu(_app: &PdfCraftApp) -> Vec<PanelRow> {
+-    // The commands are enabled by the catalog's own gate (`doc.allows_assembly()`, no dialog).
+-    ["page.insert_blank", "page.insert", "page.rotate_ccw", "page.rotate", "page.extract", "page.delete"]
++    ["page.insert_blank", "page.insert", "page.rotate_ccw", "page.rotate", "page.extract", "page.find_blanks", "page.delete"]
+         .into_iter()
+         .map(|id| PanelRow::Command(CommandRef::new(id)))
+@@ -31,5 +31,13 @@ pub(super) fn body(app: &mut PdfCraftApp, ui: &mut egui::Ui) -> PanelResult {
+     let Some(view) = app.views.get_mut(index) else { return result };
+ 
+-    if view.selected.items.len() > 1 {
++    if let Some(next) = app.blank_scan.as_ref().map(|scan| scan.next + 1) {
++        Row::new().show(ui, |ui, _| {
++            let label = crate::i18n::fmt(tl!("Checking {n} of {total}"), &[("n", &next.to_string()), ("total", &count.to_string())]);
++            Text::new(label).show(ui);
++            if Button::new(tl!("Cancel").to_owned()).show(ui).clicked() {
++                app.blank_scan = None;
++            }
++        });
++    } else if view.selected.items.len() > 1 {
+         let count = view.selected.items.len().to_string();
+         Text::new(crate::i18n::fmt(tl!("{n} pages selected"), &[("n", &count)])).show(ui);
+@@ -121,4 +129,7 @@ pub(super) fn body(app: &mut PdfCraftApp, ui: &mut egui::Ui) -> PanelResult {
+                 view.pending_action = Some(crate::canvas::ViewAction::PastePages);
+             }
++            if MenuItem::new(tl!("Find blank pages")).show(ui).ran {
++                result.command = Some("page.find_blanks");
++            }
+             // Never every page: a document keeps at least one.
+             let some_left = view.target_pages().len() < count;

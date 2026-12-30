@@ -85,7 +85,6 @@ async function startWith(
   const result = await executeBuilderOperation({
     operation: builderStart(),
     fields,
-    owner: "owner@example.test",
     signal: new AbortController().signal,
     deps,
   });

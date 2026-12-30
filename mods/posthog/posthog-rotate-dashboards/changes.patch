@@ -1,0 +1,325 @@
+diff --git a/frontend/src/scenes/App.tsx b/frontend/src/scenes/App.tsx
+index e58458e..6dba6c0 100644
+--- a/frontend/src/scenes/App.tsx
++++ b/frontend/src/scenes/App.tsx
+@@ -25,4 +25,6 @@ import { TodayBootFallback } from '~/layout/today/skeleton/TodayBootFallback'
+ import { useThemedHtml } from '~/layout/useThemedHtml'
+
++import { DashboardRotationProvider } from 'products/dashboards/frontend/DashboardRotation'
++
+ import { AppToaster } from './AppToaster'
+ import { AuthenticatedShellFallback } from './AuthenticatedShellFallback'
+@@ -239,5 +241,7 @@ function AppScene(): JSX.Element | null {
+                 }
+             >
+-                <AuthenticatedShell>{wrappedSceneElement}</AuthenticatedShell>
++                <DashboardRotationProvider>
++                    <AuthenticatedShell>{wrappedSceneElement}</AuthenticatedShell>
++                </DashboardRotationProvider>
+             </Suspense>
+         </ChunkLoadErrorBoundary>
+diff --git a/frontend/src/scenes/dashboard/DashboardHeader.tsx b/frontend/src/scenes/dashboard/DashboardHeader.tsx
+index 065c4f0..f8172e2 100644
+--- a/frontend/src/scenes/dashboard/DashboardHeader.tsx
++++ b/frontend/src/scenes/dashboard/DashboardHeader.tsx
+@@ -1,3 +1,7 @@
+ import { useActions, useValues } from 'kea'
++import { useContext, useState } from 'react'
++
++import { LemonButton } from 'lib/lemon-ui/LemonButton'
++import { LemonMenu } from 'lib/lemon-ui/LemonMenu'
+
+ import { FullScreen } from 'lib/components/FullScreen'
+@@ -16,4 +20,6 @@ import { DashboardActions, FullscreenModeActions } from 'products/dashboards/fro
+ import { DashboardModals } from 'products/dashboards/frontend/DashboardModals'
+ import { DashboardSceneMenuBar } from 'products/dashboards/frontend/DashboardSceneMenuBar'
++import { RotationContext } from 'products/dashboards/frontend/DashboardRotation'
++import { RotationPicker } from 'products/dashboards/frontend/RotationPicker'
+ import { DashboardScenePanel } from 'products/dashboards/frontend/DashboardScenePanel'
+ import { QuillDashboardHeaderActions } from 'products/dashboards/frontend/QuillDashboardHeaderActions'
+@@ -40,7 +46,18 @@ export function DashboardHeader({
+     const { dashboard, dashboardLoading, dashboardMode, dashboardEditing, canEditDashboard } = useValues(dashboardLogic)
+     const { setDashboardMode, loadDashboard } = useActions(dashboardLogic)
+-    const { updateDashboard } = useActions(dashboardsModel)
++    const { updateDashboard, loadDashboardsIfNeeded } = useActions(dashboardsModel)
+     const todayRailNav = useFeatureFlag('TODAY_RAIL_NAV')
+
++    const sceneMenu = useFeatureFlag('SCENE_MENU_BAR')
++    const rotation = useContext(RotationContext)
++    const [picking, setPicking] = useState(false)
++    const rotate =
++        rotation && !dashboardEditing && !dashboardMode
++            ? () => {
++                  loadDashboardsIfNeeded()
++                  setPicking(true)
++              }
++            : undefined
++
+     const isLoading = !dashboard && (loading || dashboardLoading)
+
+@@ -81,5 +98,6 @@ export function DashboardHeader({
+
+             <DashboardScenePanel />
+-            <DashboardSceneMenuBar />
++            {!rotation?.stop && <DashboardSceneMenuBar rotate={rotate} />}
++            {picking && dashboard && <RotationPicker current={dashboard.id} close={() => setPicking(false)} />}
+
+             <SceneTitleSection
+@@ -127,8 +145,33 @@ export function DashboardHeader({
+                 }
+                 actions={
+-                    <>
+-                        {todayRailNav && dashboard ? <QuillDashboardHeaderActions /> : actions}
+-                        {extraActions}
+-                    </>
++                    rotation?.stop ? (
++                        <LemonButton type="secondary" size="small" onClick={rotation.stop}>
++                            Stop rotation
++                        </LemonButton>
++                    ) : (
++                        <>
++                            {!sceneMenu && dashboard && rotate && (
++                                <LemonMenu
++                                    items={[
++                                        {
++                                            label: 'Fullscreen',
++                                            onClick: () =>
++                                                setDashboardMode(
++                                                    DashboardMode.Fullscreen,
++                                                    DashboardEventSource.SceneCommonButtons
++                                                ),
++                                        },
++                                        { label: 'Rotate dashboards', onClick: rotate },
++                                    ]}
++                                >
++                                    <LemonButton type="secondary" size="small">
++                                        Fullscreen
++                                    </LemonButton>
++                                </LemonMenu>
++                            )}
++                            {todayRailNav && dashboard ? <QuillDashboardHeaderActions /> : actions}
++                            {extraActions}
++                        </>
++                    )
+                 }
+             />
+diff --git a/products/dashboards/frontend/DashboardRotation.tsx b/products/dashboards/frontend/DashboardRotation.tsx
+new file mode 100644
+index 0000000..bd6d1ac
+--- /dev/null
++++ b/products/dashboards/frontend/DashboardRotation.tsx
+@@ -0,0 +1,69 @@
++import { useValues } from 'kea'
++import { router } from 'kea-router'
++import { ReactNode, createContext, useCallback, useEffect, useState } from 'react'
++
++import { FullScreen } from 'lib/components/FullScreen'
++import { pathFromWindowToRoutes } from 'lib/utils/kea-router'
++import { teamLogic } from 'scenes/teamLogic'
++import { urls } from 'scenes/urls'
++
++interface Rotation {
++    team: number
++    ids: number[]
++    seconds: number
++    filters: Map<number, typeof router.values.searchParams>
++}
++
++export const RotationContext = createContext<{
++    start: (rotation: Rotation) => void
++    stop?: () => void
++} | null>(null)
++
++// FullScreen exits on unmount, so it must outlive the keyed dashboard scene.
++export function DashboardRotationProvider({ children }: { children: ReactNode }): JSX.Element {
++    const [rotation, start] = useState<Rotation | null>(null)
++    const stop = useCallback(() => start(null), [])
++    return (
++        <RotationContext.Provider value={{ start, stop: rotation ? stop : undefined }}>
++            {children}
++            {rotation && <Player rotation={rotation} stop={stop} />}
++        </RotationContext.Provider>
++    )
++}
++
++function Player({ rotation, stop }: { rotation: Rotation; stop: () => void }): JSX.Element {
++    const { currentTeamId } = useValues(teamLogic)
++    const { location } = useValues(router)
++    const { ids, team, seconds, filters } = rotation
++    const route = pathFromWindowToRoutes(location.pathname)
++    const index = ids.findIndex((id) => pathFromWindowToRoutes(urls.dashboard(id)) === route)
++
++    useEffect(() => {
++        const escape = (event: KeyboardEvent): void => {
++            if (event.key === 'Escape') {
++                stop()
++            }
++        }
++        window.addEventListener('keydown', escape, true)
++        document.addEventListener('fullscreenerror', stop)
++        return () => {
++            window.removeEventListener('keydown', escape, true)
++            document.removeEventListener('fullscreenerror', stop)
++        }
++    }, [stop])
++
++    useEffect(() => {
++        if (team !== currentTeamId || index < 0) {
++            stop()
++            return
++        }
++        const timer = window.setTimeout(() => {
++            filters.set(ids[index], router.values.searchParams)
++            const next = ids[(index + 1) % ids.length]
++            router.actions.replace(urls.dashboard(next), filters.get(next) ?? {})
++        }, seconds * 1000)
++        return () => window.clearTimeout(timer)
++    }, [team, currentTeamId, index, ids, filters, seconds, stop])
++
++    return <FullScreen onExit={stop} />
++}
+diff --git a/products/dashboards/frontend/DashboardSceneMenuBar.tsx b/products/dashboards/frontend/DashboardSceneMenuBar.tsx
+index ab41acf..64e02f7 100644
+--- a/products/dashboards/frontend/DashboardSceneMenuBar.tsx
++++ b/products/dashboards/frontend/DashboardSceneMenuBar.tsx
+@@ -71,13 +71,13 @@ import { duplicateDashboardLogic } from './duplicateDashboardLogic'
+ const RESOURCE_TYPE = 'dashboard'
+
+-export function DashboardSceneMenuBar(): JSX.Element | null {
++export function DashboardSceneMenuBar({ rotate }: { rotate?: () => void }): JSX.Element | null {
+     const { featureFlags } = useValues(featureFlagLogic)
+     if (!featureFlags[FEATURE_FLAGS.SCENE_MENU_BAR]) {
+         return null
+     }
+-    return <DashboardSceneMenuBarInner />
++    return <DashboardSceneMenuBarInner rotate={rotate} />
+ }
+
+-function DashboardSceneMenuBarInner(): JSX.Element | null {
++function DashboardSceneMenuBarInner({ rotate }: { rotate?: () => void }): JSX.Element | null {
+     const {
+         dashboard,
+@@ -411,16 +411,24 @@ function DashboardSceneMenuBarInner(): JSX.Element | null {
+                             Pinned
+                         </SceneMenuBarCheckboxItem>
+-                        <SceneMenuBarCheckboxItem
+-                            checked={dashboardMode === DashboardMode.Fullscreen}
+-                            onCheckedChange={(checked) => {
+-                                setDashboardMode(
+-                                    checked ? DashboardMode.Fullscreen : null,
+-                                    DashboardEventSource.SceneCommonButtons
+-                                )
+-                            }}
+-                            data-attr={`${RESOURCE_TYPE}-menubar-fullscreen`}
+-                        >
+-                            Fullscreen
+-                        </SceneMenuBarCheckboxItem>
++                        <SceneMenuBarSubMenu label="Fullscreen">
++                            <SceneMenuBarCheckboxItem
++                                checked={dashboardMode === DashboardMode.Fullscreen}
++                                onCheckedChange={(checked) => {
++                                    setDashboardMode(
++                                        checked ? DashboardMode.Fullscreen : null,
++                                        DashboardEventSource.SceneCommonButtons
++                                    )
++                                }}
++                                data-attr={`${RESOURCE_TYPE}-menubar-fullscreen`}
++                            >
++                                Fullscreen
++                            </SceneMenuBarCheckboxItem>
++                            {rotate && (
++                                <SceneMenuBarItem onClick={rotate} data-attr="dashboard-rotate">
++                                    <IconScreen />
++                                    Rotate dashboards
++                                </SceneMenuBarItem>
++                            )}
++                        </SceneMenuBarSubMenu>
+                     </SceneMenuBarMenu>
+                 )}
+diff --git a/products/dashboards/frontend/RotationPicker.tsx b/products/dashboards/frontend/RotationPicker.tsx
+new file mode 100644
+index 0000000..ca3a8f8
+--- /dev/null
++++ b/products/dashboards/frontend/RotationPicker.tsx
+@@ -0,0 +1,81 @@
++import { useValues } from 'kea'
++import { router } from 'kea-router'
++import { useContext, useState } from 'react'
++
++import { LemonButton } from 'lib/lemon-ui/LemonButton'
++import { LemonCheckbox } from 'lib/lemon-ui/LemonCheckbox'
++import { LemonModal } from 'lib/lemon-ui/LemonModal'
++import { LemonSegmentedButton } from 'lib/lemon-ui/LemonSegmentedButton'
++
++import { teamLogic } from 'scenes/teamLogic'
++import { urls } from 'scenes/urls'
++
++import { dashboardsModel } from '~/models/dashboardsModel'
++
++import { RotationContext } from './DashboardRotation'
++
++export function RotationPicker({ current, close }: { current: number; close: () => void }): JSX.Element {
++    const rotation = useContext(RotationContext)
++    const { currentTeamId } = useValues(teamLogic)
++    const { nameSortedDashboards } = useValues(dashboardsModel)
++    const [ids, select] = useState([current])
++    const [seconds, setSeconds] = useState(60)
++    const dashboards = nameSortedDashboards.filter((item) => !item.deleted)
++    const selected = ids.filter((id) => dashboards.some((item) => item.id === id))
++
++    return (
++        <LemonModal
++            isOpen
++            onClose={close}
++            title="Rotate dashboards"
++            footer={
++                <>
++                    <LemonButton type="secondary" onClick={close}>
++                        Cancel
++                    </LemonButton>
++                    <LemonButton
++                        type="primary"
++                        disabledReason={selected.length < 2 ? 'Select at least two dashboards' : undefined}
++                        onClick={() => {
++                            if (currentTeamId && rotation && selected.length >= 2) {
++                                const filters = new Map([[current, router.values.searchParams]])
++                                if (selected[0] !== current) {
++                                    router.actions.replace(urls.dashboard(selected[0]), {})
++                                }
++                                rotation.start({ team: currentTeamId, ids: selected, seconds, filters })
++                                close()
++                            }
++                        }}
++                    >
++                        Start rotation
++                    </LemonButton>
++                </>
++            }
++        >
++            <p>Choose dashboards in the order you want to show them.</p>
++            <div className="flex flex-col gap-2 max-h-64 overflow-y-auto mb-4">
++                {dashboards.map(({ id, name }) => (
++                    <LemonCheckbox
++                        key={id}
++                        checked={ids.includes(id)}
++                        onChange={(checked) => select(checked ? [...ids, id] : ids.filter((item) => item !== id))}
++                        label={name || `Dashboard ${id}`}
++                    />
++                ))}
++            </div>
++            <div className="flex items-center justify-between gap-4">
++                Show each for
++                <LemonSegmentedButton
++                    value={seconds}
++                    onChange={setSeconds}
++                    options={[
++                        { value: 30, label: '30s' },
++                        { value: 60, label: '60s' },
++                        { value: 120, label: '2m' },
++                    ]}
++                />
++            </div>
++            <p className="text-secondary mt-3 mb-0">Press Escape to stop rotation.</p>
++        </LemonModal>
++    )
++}

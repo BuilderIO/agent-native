@@ -1,0 +1,206 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index d79dc29..26d77db 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1359,7 +1359,7 @@ name = "craft-audio"
+ version = "0.1.0"
+ source = "git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d#33be35625e252cc4f06aa375b3b428521faea37d"
+ dependencies = [
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-xml 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "log",
+  "rayon",
+@@ -1634,6 +1634,14 @@ dependencies = [
+  "thiserror 2.0.21",
+ ]
+ 
++[[package]]
++name = "craft-media"
++version = "0.1.0"
++source = "git+https://github.com/storytold/craft-libs?rev=a4db799563c9ccd7217e1731ec34c58f6ba57248#a4db799563c9ccd7217e1731ec34c58f6ba57248"
++dependencies = [
++ "thiserror 2.0.21",
++]
++
+ [[package]]
+ name = "craft-media-source"
+ version = "0.1.0"
+@@ -1642,7 +1650,7 @@ dependencies = [
+  "craft-audio",
+  "craft-color",
+  "craft-frame",
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-time",
+  "craft-y4m",
+  "serde",
+@@ -2080,12 +2088,21 @@ name = "craft-video"
+ version = "0.1.0"
+ source = "git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d#33be35625e252cc4f06aa375b3b428521faea37d"
+ dependencies = [
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "rav1e",
+  "rayon",
+  "thiserror 2.0.21",
+ ]
+ 
++[[package]]
++name = "craft-video"
++version = "0.1.0"
++source = "git+https://github.com/storytold/craft-libs?rev=a4db799563c9ccd7217e1731ec34c58f6ba57248#a4db799563c9ccd7217e1731ec34c58f6ba57248"
++dependencies = [
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=a4db799563c9ccd7217e1731ec34c58f6ba57248)",
++ "thiserror 2.0.21",
++]
++
+ [[package]]
+ name = "craft-webp"
+ version = "0.1.0"
+@@ -2618,9 +2635,10 @@ dependencies = [
+  "craft-audio",
+  "craft-exr 0.1.0 (git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21)",
+  "craft-gif",
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-tga",
+- "craft-video",
++ "craft-video 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
++ "craft-video 0.1.0 (git+https://github.com/storytold/craft-libs?rev=a4db799563c9ccd7217e1731ec34c58f6ba57248)",
+  "effectcraft-color",
+  "effectcraft-effects",
+  "effectcraft-keyframe",
+@@ -2790,10 +2808,10 @@ dependencies = [
+  "craft-exr 0.1.0 (git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21)",
+  "craft-frame",
+  "craft-gif",
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-media-source",
+  "craft-time",
+- "craft-video",
++ "craft-video 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-webp",
+  "effectcraft-color",
+  "effectcraft-effects",
+@@ -3510,7 +3528,7 @@ name = "filmcraft-bitstream"
+ version = "0.20.1"
+ source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
+ dependencies = [
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+ ]
+ 
+ [[package]]
+@@ -3528,8 +3546,8 @@ source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a
+ dependencies = [
+  "craft-audio",
+  "craft-jpeg",
+- "craft-media",
+- "craft-video",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
++ "craft-video 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-y4m",
+  "filmcraft-bitstream",
+  "filmcraft-color",
+@@ -3609,7 +3627,7 @@ name = "filmcraft-isobmff"
+ version = "0.20.1"
+ source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
+ dependencies = [
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+ ]
+ 
+ [[package]]
+@@ -3617,7 +3635,7 @@ name = "filmcraft-matroska"
+ version = "0.20.1"
+ source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
+ dependencies = [
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+ ]
+ 
+ [[package]]
+@@ -3629,7 +3647,7 @@ dependencies = [
+  "craft-dpx 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-exr 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-hdr",
+- "craft-media",
++ "craft-media 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-media-source",
+  "craft-psd 0.1.0 (git+https://github.com/storytold/craft-libs?rev=33be35625e252cc4f06aa375b3b428521faea37d)",
+  "craft-sniff",
+diff --git a/crates/export/Cargo.toml b/crates/export/Cargo.toml
+index a810d21..28b030d 100644
+--- a/crates/export/Cargo.toml
++++ b/crates/export/Cargo.toml
+@@ -26,6 +26,11 @@ web-time = { workspace = true }
+ thiserror = { workspace = true }
+ log = { workspace = true }
+ 
++# A browser can't start the H.264 encoder's own thread pool. Another commit of craft-video is a
++# separate package to Cargo, so its `threads` feature stays off whatever filmcraft-codecs turns on.
++[target.'cfg(target_arch = "wasm32")'.dependencies]
++craft-video-web = { package = "craft-video", version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a4db799563c9ccd7217e1731ec34c58f6ba57248", features = ["h264-encode"] }
++
+ [dev-dependencies]
+ exr = { workspace = true }
+ gif = { workspace = true }
+diff --git a/crates/export/src/encode.rs b/crates/export/src/encode.rs
+index 1203c7a..f2b5625 100644
+--- a/crates/export/src/encode.rs
++++ b/crates/export/src/encode.rs
+@@ -5,6 +5,10 @@
+ use std::io::Write;
+ 
+ use craft_media::isobmff::{Brand, ColorInfo, FourCc, Mp4Writer, PcmConfig, SampleEntry, TrackConfig, WriteSample, WriterOptions};
++#[cfg(not(target_arch = "wasm32"))]
++use craft_video::h264;
++#[cfg(target_arch = "wasm32")]
++use craft_video_web::h264;
+ use effectcraft_project::render_queue::{AudioFormat, Channels, OutputFormat, ProResProfile};
+ use effectcraft_project::{Comp, ProjectSettings};
+ use effectcraft_time::{FrameRate, Tick};
+@@ -119,7 +123,7 @@ pub(crate) trait VideoEncoder: Send {
+ // ---------------------------------------------------------------- H.264
+ 
+ struct H264 {
+-    enc: craft_video::h264::Encoder,
++    enc: h264::Encoder,
+     w: u32,
+     h: u32,
+     rate: FrameRate,
+@@ -131,17 +135,17 @@ struct H264 {
+ 
+ impl H264 {
+     fn new(w: u32, h: u32, rate: FrameRate, kbps: u32, codes: Codes) -> Result<H264> {
+-        let mut cfg = craft_video::h264::EncoderConfig::new(w, h, rate.num as u32, rate.den as u32);
+-        cfg.format = craft_video::h264::PacketFormat::LengthPrefixed;
++        let mut cfg = h264::EncoderConfig::new(w, h, rate.num as u32, rate.den as u32);
++        cfg.format = h264::PacketFormat::LengthPrefixed;
+         cfg.aud = false;
+         cfg.keyint = (rate.as_f64() * 2.0).round().max(1.0) as u32;
+         let kbps = kbps.max(100);
+-        cfg.rate = craft_video::h264::RateControl::Vbr { target_kbps: kbps, max_kbps: kbps * 3 / 2 };
+-        cfg.color = craft_video::h264::ColorConfig { primaries: codes.primaries, transfer: codes.transfer, matrix: codes.matrix, full_range: false };
+-        let enc = craft_video::h264::Encoder::new(cfg).map_err(enc)?;
++        cfg.rate = h264::RateControl::Vbr { target_kbps: kbps, max_kbps: kbps * 3 / 2 };
++        cfg.color = h264::ColorConfig { primaries: codes.primaries, transfer: codes.transfer, matrix: codes.matrix, full_range: false };
++        let enc = h264::Encoder::new(cfg).map_err(enc)?;
+         Ok(H264 { enc, w, h, rate, codes, y: vec![], u: vec![], v: vec![] })
+     }
+-    fn packets(&self, ps: Vec<craft_video::h264::Packet>) -> Vec<Packet> {
++    fn packets(&self, ps: Vec<h264::Packet>) -> Vec<Packet> {
+         ps.into_iter().map(|p| Packet { data: p.data, key: p.keyframe, cto: (p.pts - p.dts) as i32 }).collect()
+     }
+ }
+@@ -172,7 +176,7 @@ impl VideoEncoder for H264 {
+     fn encode_yuv420(&mut self, p: &Yuv420, index: u64) -> Result<Vec<Packet>> {
+         let (w, cw) = (self.w as usize, (self.w as usize).div_ceil(2));
+         let (y, u, v) = p.slices(w, self.h as usize);
+-        let frame = craft_video::h264::YuvFrame { y, u, v, y_stride: w, uv_stride: cw };
++        let frame = h264::YuvFrame { y, u, v, y_stride: w, uv_stride: cw };
+         let ps = self.enc.try_encode(&frame, index as i64 * self.rate.den).map_err(enc)?;
+         Ok(self.packets(ps))
+     }

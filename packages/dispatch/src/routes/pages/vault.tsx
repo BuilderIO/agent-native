@@ -880,6 +880,7 @@ export default function VaultRoute() {
     Array<{ key: string; label: string; kind: string; required?: boolean }>
   >([]);
   useEffect(() => {
+    if (!canManageVault) return;
     let cancelled = false;
     fetch(agentNativePath("/_agent-native/secrets"))
       .then((r) => (r.ok ? r.json() : []))
@@ -890,7 +891,7 @@ export default function VaultRoute() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [canManageVault]);
 
   const [addDialogState, setAddDialogState] = useState<{
     open: boolean;

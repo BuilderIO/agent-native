@@ -1,0 +1,288 @@
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 0242d08..ca68011 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -139,6 +139,7 @@ impl WordApp {
+                     crate::canvas::empty_state(app, ui);
+                     return;
+                 }
++                crate::repeats::show(app, ui);
+                 panes::show(app, ui, |ui, _cx, app| {
+                     if app.session.md_source.is_some() {
+                         crate::md_source::show(app, ui);
+diff --git a/crates/ui-egui/src/keys/canvas.rs b/crates/ui-egui/src/keys/canvas.rs
+index f87e7fe..5f4004c 100644
+--- a/crates/ui-egui/src/keys/canvas.rs
++++ b/crates/ui-egui/src/keys/canvas.rs
+@@ -662,6 +662,7 @@ fn cancel(app: &mut WordApp, ctx: &egui::Context) {
+         app.canvas.context_menu_at = None;
+         return;
+     }
++    if crate::repeats::cancel(app, ctx) { return; }
+     if app.session.painter.is_some() {
+         app.session.painter = None;
+         return;
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 856fcab..805f3d6 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -28,6 +28,7 @@ macro_rules! tl {
+
+ pub mod a11y;
+ pub mod a11y_pane;
++mod repeats;
+ pub mod backstage;
+ pub mod canvas;
+ pub mod caret_glide;
+diff --git a/crates/ui-egui/src/repeats.rs b/crates/ui-egui/src/repeats.rs
+new file mode 100644
+index 0000000..dc71fd9
+--- /dev/null
++++ b/crates/ui-egui/src/repeats.rs
+@@ -0,0 +1,230 @@
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++const TITLE: &str = "Find repeats";
++const SLOT: &str = "craft_document_review";
++#[derive(Clone)]
++struct Report {
++    doc: u64,
++    rev: u64,
++    original: Selection,
++    rows: Arc<Vec<Row>>,
++    current: Option<usize>,
++}
++
++struct Row {
++    title: String,
++    detail: String,
++    target: Selection,
++}
++
++fn excerpt(text: &str) -> String {
++    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
++    if line.chars().count() <= 48 { line } else { format!("{}…", line.chars().take(47).collect::<String>()) }
++}
++
++pub(crate) fn open(app: &mut crate::WordApp, ui: &Ui) {
++    let (doc, rev) = (app.session.document_id(), app.session.rev());
++    let rows = scan(&app.session.doc);
++    let report = Report { doc, rev, original: app.session.sel.clone(), rows: Arc::new(rows), current: None };
++    ui.data_mut(|m| {
++        m.insert_temp(egui::Id::unique(SLOT), TITLE);
++        m.insert_temp(egui::Id::unique(TITLE), report);
++    });
++    ui.ctx().request_repaint();
++}
++
++pub(crate) fn cancel(app: &mut crate::WordApp, ctx: &egui::Context) -> bool {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(report) = ctx.data_mut(|m| {
++        if m.get_temp::<&str>(slot) != Some(TITLE) {
++            return None;
++        }
++        let report = m.get_temp::<Report>(key);
++        m.remove::<Report>(key);
++        m.remove::<&str>(slot);
++        report
++    }) else {
++        return false;
++    };
++    if (app.session.document_id(), app.session.rev()) != (report.doc, report.rev) {
++        return false;
++    }
++    if report.current.is_some() {
++        app.session.set_selection(report.original);
++        app.canvas.scroll_to_caret = true;
++    }
++    ctx.request_repaint();
++    true
++}
++
++pub(crate) fn show(app: &mut crate::WordApp, ui: &mut Ui) {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(mut report) =
++        ui.data_mut(|m| (m.get_temp::<&str>(slot) == Some(TITLE)).then(|| m.get_temp::<Report>(key)).flatten())
++    else {
++        return;
++    };
++    let (doc, rev) = (app.session.document_id(), app.session.rev());
++    if (report.doc, report.rev) != (doc, rev) {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        return;
++    }
++    use craft::ui::runtime::keys::{Intent, with_window_intents};
++    let mut close = with_window_intents(ui.ctx(), false, |w| w.take(Intent::Cancel))
++        || ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
++    let rows = &report.rows;
++    let count = rows.len();
++    let mut jump = None;
++    let t = if app.ui_is_dark() { egui::Visuals::dark() } else { egui::Visuals::light() };
++    let (bg, text, muted, accent, selected, hover) = (
++        t.panel_fill,
++        t.strong_text_color(),
++        t.text_color(),
++        t.hyperlink_color.lerp_to_gamma(t.strong_text_color(), 0.28),
++        t.selection.bg_fill.gamma_multiply(0.22),
++        t.widgets.hovered.weak_bg_fill,
++    );
++    egui::Panel::right(TITLE)
++        .default_size(316.0)
++        .size_range(274.0..=410.0)
++        .frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(16, 14)))
++        .show(ui, |ui| {
++            ui.style_mut().visuals = t;
++            ui.horizontal(|ui| {
++                ui.label(RichText::new(TITLE).strong().size(17.0).color(text));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    close |= ui
++                        .add(egui::Button::new(RichText::new("×").size(19.0).color(muted)).frame(false))
++                        .on_hover_text("Close (Esc)")
++                        .clicked();
++                });
++            });
++            ui.add_space(6.0);
++            ui.label(RichText::new("Matching paragraphs appear together in reading order.").size(13.0).color(muted));
++            ui.add_space(10.0);
++            if count == 0 {
++                ui.separator();
++                ui.label(RichText::new("No repeated paragraphs found.").color(text));
++                return;
++            }
++            ui.horizontal(|ui| {
++                let label = match report.current {
++                    Some(i) => format!("{} of {count}", i + 1),
++                    None => format!("{count} {}", if count == 1 { "match" } else { "matches" }),
++                };
++                ui.label(RichText::new(label).strong().color(accent));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button("Next").clicked() {
++                        jump = Some(report.current.map_or(0, |i| (i + 1) % count));
++                    }
++                    if ui.button("Previous").clicked() {
++                        jump = Some(report.current.map_or(count - 1, |i| (i + count - 1) % count));
++                    }
++                });
++            });
++            ui.add_space(6.0);
++            ui.separator();
++            ui.add_space(4.0);
++            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
++                for (i, row) in rows.iter().enumerate() {
++                    let active = jump.or(report.current) == Some(i);
++                    let frame = egui::Frame::NONE.inner_margin(10).corner_radius(6);
++                    let mut item = frame.begin(ui);
++                    let inner = &mut item.content_ui;
++                    inner.set_min_width(inner.available_width());
++                    inner.style_mut().interaction.selectable_labels = false;
++                    inner.label(RichText::new(&row.title).size(14.0).strong().color(if active {
++                        accent
++                    } else {
++                        text
++                    }));
++                    inner.add_space(2.0);
++                    inner.label(RichText::new(&row.detail).size(13.0).color(muted));
++                    let response = item
++                        .allocate_space(ui)
++                        .interact(egui::Sense::click())
++                        .on_hover_cursor(egui::CursorIcon::PointingHand);
++                    if response.clicked() {
++                        jump = Some(i);
++                    }
++                    item.frame.fill = if active {
++                        selected
++                    } else if response.hovered() {
++                        hover
++                    } else {
++                        egui::Color32::TRANSPARENT
++                    };
++                    item.paint(ui);
++                    if jump == Some(i) {
++                        response.scroll_to_me(None);
++                    }
++                    ui.add_space(2.0);
++                }
++            });
++        });
++    if close {
++        cancel(app, ui.ctx());
++    } else if let Some(i) = jump {
++        let target = &rows[i].target;
++        app.session.set_selection(target.clone());
++        app.canvas.mini_dismissed = Some(target.clone());
++        app.canvas.scroll_to_caret = true;
++        report.current = Some(i);
++        ui.data_mut(|m| m.insert_temp(key, report));
++    }
++}
++
++use wordcraft_doc::{Document, Pos, StoryRef};
++use wordcraft_engine::Selection;
++
++fn scan(doc: &Document) -> Vec<Row> {
++    let mut groups = std::collections::HashMap::<String, Vec<(usize, Selection)>>::new();
++    for (n, path) in doc.para_paths(StoryRef::Body).into_iter().enumerate() {
++        let Some(p) = doc.para(StoryRef::Body, &path) else { continue };
++        if !p.objects.is_empty() {
++            continue;
++        }
++        let key = p.final_text().split_whitespace().collect::<Vec<_>>().join(" ");
++        if key.is_empty() {
++            continue;
++        }
++        let target = Selection {
++            anchor: Pos::new(StoryRef::Body, path.clone(), 0),
++            focus: Pos::new(StoryRef::Body, path, p.len()),
++        };
++        groups.entry(key).or_default().push((n + 1, target));
++    }
++    let mut copies: Vec<_> = groups.into_iter().filter(|(_, g)| g.len() > 1).collect();
++    copies.sort_unstable_by_key(|(_, g)| g[0].0);
++    let mut rows = Vec::new();
++    for (text, group) in copies {
++        let total = group.len();
++        let detail = excerpt(&text);
++        for (i, (n, target)) in group.into_iter().enumerate() {
++            rows.push(Row {
++                title: format!("Paragraph {n}  ·  {} of {total}", i + 1), detail: detail.clone(), target
++            });
++        }
++    }
++    rows
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn groups_copies_in_first_seen_order_and_preserves_byte_offsets() {
++        let rows = scan(&Document::from_text("Café noir\nOther\n\n Café   noir \nOther\nCafé noir!"));
++        assert_eq!(rows.len(), 4);
++        assert_eq!(rows[0].target.focus, Pos::body(0, "Café noir".len()));
++        assert_eq!(rows[1].target.anchor, Pos::body(3, 0));
++        assert_eq!(rows[2].target.anchor, Pos::body(1, 0));
++        assert!(scan(&Document::from_text("One\nTwo\n\n")).is_empty());
++    }
++}
+diff --git a/crates/ui-egui/src/ribbon/review.rs b/crates/ui-egui/src/ribbon/review.rs
+index 7402e25..3f9ff34 100644
+--- a/crates/ui-egui/src/ribbon/review.rs
++++ b/crates/ui-egui/src/ribbon/review.rs
+@@ -26,6 +26,11 @@ pub(super) fn review(row: &mut RibbonRow<'_>, app: &mut WordApp) {
+                 .show(ui);
+         });
+     });
++    row.group(RibbonGroup::new("review.repeats", "Repetition".to_string(), crate::icons::spec("thesaurus")), |ui| {
++        if Button::new("Find\nrepeats").icon(crate::icons::spec("thesaurus")).arrangement(Arrangement::Stacked).show(ui).clicked() {
++            crate::repeats::open(app, ui);
++        }
++    });
+     row.group(RibbonGroup::new("review.speech", tl!("Speech").to_string(), crate::icons::spec("readAloud")), |ui| {
+         Button::command(CommandRef::new("review.readAloud"))
+             .label(tl!("Read\nAloud").to_string())

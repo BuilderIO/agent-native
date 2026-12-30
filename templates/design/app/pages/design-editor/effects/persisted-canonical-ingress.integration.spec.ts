@@ -105,6 +105,7 @@ it("renders canonical persisted source while its Yjs update is in flight", () =>
       collabFileId = typeof next === "function" ? next(collabFileId) : next;
     },
     setContentRenderRevision: () => {},
+    setFileOutOfDate: () => {},
     undoManagerRef: { current: null },
     ydoc,
   } as never);
@@ -188,6 +189,7 @@ it("keeps SQL authority for a divergent cold Y.Doc without a proven watermark", 
       collabFileId = typeof next === "function" ? next(collabFileId) : next;
     },
     setContentRenderRevision: () => {},
+    setFileOutOfDate: () => {},
     undoManagerRef: { current: undoManager as never },
     ydoc,
   } as never);
@@ -274,6 +276,7 @@ it("preserves peer edits against unchanged SQL and adopts changed same-milliseco
       setCollabContent,
       setCollabContentFileId: setCollabFileId,
       setContentRenderRevision: () => {},
+      setFileOutOfDate: () => {},
       undoManagerRef: { current: null },
       ydoc,
     } as never);
@@ -295,6 +298,7 @@ it("preserves peer edits against unchanged SQL and adopts changed same-milliseco
     setCollabContent,
     setCollabContentFileId: setCollabFileId,
     setContentRenderRevision: () => {},
+    setFileOutOfDate: () => {},
     setHoveredElement: vi.fn(),
     setSelectedElement: vi.fn(),
     undoManagerRef: { current: null },
@@ -412,6 +416,8 @@ it("preserves peer edits against unchanged SQL and adopts changed same-milliseco
       setCollabContent,
       setCollabContentFileId: setCollabFileId,
       setContentRenderRevision: () => {},
+      setFileOutOfDate: () => {},
+      pendingLocalFileContentsRef: { current: new Map() },
       staleAgentCollabRecoveryTimerRef: recoveryTimer,
       undoManagerRef: { current: null },
       ydoc,
@@ -504,6 +510,8 @@ it("adopts newly persisted source through the canonical publisher without a seco
       collabContentFileIdRef.current = collabContentFileId;
     },
     setContentRenderRevision: () => {},
+    setFileOutOfDate: () => {},
+    pendingLocalFileContentsRef: { current: new Map() },
     staleAgentCollabRecoveryTimerRef: { current: null },
     undoManagerRef: { current: null },
     ydoc,

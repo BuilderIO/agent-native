@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@open-pencil/cli": "^0.18.0",
+    "@open-pencil/core": "^0.18.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

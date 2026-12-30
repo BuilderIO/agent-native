@@ -6,5 +6,8 @@ export default {
   appDirectory: "app",
   ssr: true,
   routeDiscovery: { mode: "initial" },
-  prerender: { paths: () => buildPrerenderPaths(), concurrency: 8 },
+  prerender: {
+    paths: () => buildPrerenderPaths(),
+    concurrency: 8,
+  },
 } satisfies Config;

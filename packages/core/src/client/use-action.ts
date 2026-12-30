@@ -49,7 +49,10 @@ import {
   PRIVATE_ACTION_SCOPE_HEADER,
   type PrivateActionScope,
 } from "../shared/private-action-scope.js";
-import { isSurfaceHidden } from "../shared/surface-visibility.js";
+import {
+  isHostSurfaceHidden,
+  isSurfaceHidden,
+} from "../shared/surface-visibility.js";
 import {
   actionCircuitRemainingMs,
   actionErrorCode,
@@ -92,6 +95,7 @@ import {
   agentNativeApiDisabledReason,
   assertAgentNativeApiEnabled,
 } from "./api-surface.js";
+import { isAgentNativeDesktop } from "./auth/auth-page-helpers.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
 import {
   clientBuildId,
@@ -267,6 +271,27 @@ type ActionParams<T extends string> = T extends keyof ActionRegistry
   : Record<string, any>;
 
 export type ClientActionMethod = "GET" | "POST" | "PUT" | "DELETE";
+
+function pauseSurfaceRead(method: string): boolean {
+  if (!isSurfaceHidden()) return false;
+  if (
+    method !== "GET" ||
+    isHostSurfaceHidden() ||
+    !isAgentNativeDesktop() ||
+    typeof Document === "undefined" ||
+    document.documentElement.dataset.agentNativeHostChat !== "desktop" ||
+    !Object.hasOwn(document, "visibilityState")
+  )
+    return true;
+
+  // Electron shadows the guest's visibility with the window's. A captured
+  // pane can still be rendering. Keep foreground attribution on the window.
+  const visibility = Object.getOwnPropertyDescriptor(
+    Document.prototype,
+    "visibilityState",
+  );
+  return visibility?.get?.call(document) !== "visible";
+}
 
 export function actionQueryDescriptor<TName extends ActionName>(
   actionName: TName,
@@ -888,7 +913,7 @@ async function performActionFetch<T>(
     try {
       const sendRequest = () => {
         throwIfAborted(controller?.signal);
-        if (options?.visibleOnly && isSurfaceHidden())
+        if (options?.visibleOnly && pauseSurfaceRead(method))
           throw new CancelledError({ revert: true });
         return method === "GET" && canBatchActionGet(options)
           ? fetchActionGet({
@@ -2193,7 +2218,7 @@ export function useActionQuery<
       const query = client.getQueryCache().find({ queryKey, exact: true });
       const initialBatch =
         batchInitial === true && query?.state.data === undefined;
-      if (!restOptions.refetchIntervalInBackground && isSurfaceHidden())
+      if (!restOptions.refetchIntervalInBackground && pauseSurfaceRead(method))
         throw new CancelledError({ revert: true });
       const foreground =
         interactive && !isSurfaceHidden() && claimActionQueryForeground(query);
@@ -2289,7 +2314,7 @@ export function useActionQuery<
     enabled: (query) => {
       if (
         !canFetch ||
-        (!restOptions.refetchIntervalInBackground && isSurfaceHidden())
+        (!restOptions.refetchIntervalInBackground && pauseSurfaceRead(method))
       )
         return false;
       return typeof callerEnabled === "function"

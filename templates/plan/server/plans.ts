@@ -53,6 +53,7 @@ import {
 import {
   buildPlanContentHtml,
   parsePlanContent,
+  sanitizeStoredPlanFragment,
   sanitizeStoredPlanHtml,
 } from "./plan-content.js";
 
@@ -1137,7 +1138,9 @@ function normalizeStoredHtml(value: unknown): string {
 
 function renderSectionHtml(section: PlanSection, repoPath?: string | null) {
   const body = markdownishToHtml(section.body);
-  const custom = section.html?.trim();
+  const custom = section.html?.trim()
+    ? sanitizeStoredPlanFragment(section.html).trim()
+    : "";
   const visual =
     custom ||
     (section.type === "implementation"

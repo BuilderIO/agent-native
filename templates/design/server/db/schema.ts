@@ -394,6 +394,7 @@ export const designFrameCaptures = table(
     capturedAt: text("captured_at").notNull(),
     capturedAfterRunId: text("captured_after_run_id"),
     capturedBy: text("captured_by").notNull(),
+    sourceScreenId: text("source_screen_id"),
   },
   (row) => [
     index("design_frame_captures_frame_idx").on(
@@ -401,6 +402,23 @@ export const designFrameCaptures = table(
       row.frameId,
       row.capturedAt,
     ),
+  ],
+);
+
+export const designFrameElementEdits = table(
+  "design_frame_element_edits",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    frameId: text("frame_id").notNull(),
+    target: text("target").notNull(),
+    editedBy: text("edited_by").notNull(),
+    editedAt: text("edited_at").notNull(),
+  },
+  (row) => [
+    index("design_frame_element_edits_frame_idx").on(row.frameId, row.editedAt),
   ],
 );
 

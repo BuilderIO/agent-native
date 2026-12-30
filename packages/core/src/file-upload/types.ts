@@ -34,7 +34,10 @@ export interface FileUploadProvider {
   name: string;
   isConfigured: () => boolean;
   isConfiguredForRequest?: () => Promise<boolean>;
-  isOwnedUrl?: (url: string) => boolean | Promise<boolean>;
+  isOwnedUrl?: (
+    url: string,
+    signal?: AbortSignal,
+  ) => boolean | Promise<boolean>;
   /**
    * True when the provider can serve files without a public base URL (for
    * example by reading objects through signed requests). The shared storage

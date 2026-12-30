@@ -12,7 +12,8 @@ const queryState = vi.hoisted(() => ({
   connectedAppsError: null as Error | null,
   connectedAppsLoading: false,
   communityAppsEnabled: false,
-  communityApps: [] as Array<Record<string, unknown>>,
+  communityApps: undefined as Array<Record<string, unknown>> | undefined,
+  communityAppsError: null as Error | null,
   installCommunityApp: vi.fn(),
   installCommunityAppResult: null as Record<string, unknown> | null,
   sendToAgentChat: vi.fn(),
@@ -29,7 +30,9 @@ vi.mock("@agent-native/core/client/hooks", () => ({
       ? queryState.workspaceAppsError
       : connectedApps
         ? queryState.connectedAppsError
-        : null;
+        : communityApps
+          ? queryState.communityAppsError
+          : null;
     return {
       data: workspaceApps
         ? queryState.workspaceApps
@@ -140,6 +143,7 @@ describe("Dispatch apps route", () => {
   let root: Root;
 
   beforeEach(() => {
+    vi.stubGlobal("location", new URL("https://apps.agent-native.com"));
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     queryState.workspaceApps = [];
     queryState.workspaceAppsError = null;
@@ -148,7 +152,8 @@ describe("Dispatch apps route", () => {
     queryState.connectedAppsError = null;
     queryState.connectedAppsLoading = false;
     queryState.communityAppsEnabled = false;
-    queryState.communityApps = [];
+    queryState.communityApps = undefined;
+    queryState.communityAppsError = null;
     queryState.installCommunityApp.mockReset();
     queryState.installCommunityAppResult = null;
     queryState.sendToAgentChat.mockReset();
@@ -319,10 +324,56 @@ describe("Dispatch apps route", () => {
     );
   });
 
+  it("keeps workspace apps without the community catalog on custom hosts", async () => {
+    vi.stubGlobal("location", new URL("https://workspace.example.org"));
+    queryState.communityAppsEnabled = true;
+    queryState.workspaceApps = [
+      { id: "notes", name: "Notes", path: "/notes", status: "ready" },
+    ];
+    await renderAppsRoute();
+    expect(container.textContent).toContain("Notes");
+    expect(container.textContent).not.toContain("dispatch.pages.communityApps");
+  });
+
   it("hides community apps while the Lab is off", async () => {
     await renderAppsRoute();
 
     expect(container.textContent).not.toContain("dispatch.pages.communityApps");
+  });
+
+  it("keeps the reviewed catalog visible when a refresh fails", async () => {
+    queryState.communityAppsEnabled = true;
+    queryState.communityAppsError = new Error("Catalog refresh failed");
+    queryState.communityApps = [
+      {
+        id: "community-qr",
+        name: "QR",
+        description: "Generate QR images.",
+        appId: "community-qr",
+        repo: "BuilderIO/agent-native",
+        ref: "main",
+        license: "MIT",
+        provenance: "Reviewed source",
+        templatePath: "templates/community/qr",
+        installed: false,
+        pending: false,
+        installable: true,
+      },
+    ];
+
+    await renderAppsRoute();
+
+    expect(container.textContent).toContain("QR");
+    expect(container.textContent).not.toContain("Catalog refresh failed");
+  });
+
+  it("shows the error state when the initial community catalog load fails", async () => {
+    queryState.communityAppsEnabled = true;
+    queryState.communityAppsError = new Error("Catalog load failed");
+
+    await renderAppsRoute();
+
+    expect(container.textContent).toContain("Catalog load failed");
   });
 
   it("lists the reviewed catalog and starts the selected install", async () => {

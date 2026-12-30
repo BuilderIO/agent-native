@@ -1,0 +1,324 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "OpenCode vs Pi"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "d193e137e571",
+      "t": "Pi는 첫날 OpenCode보다 할 수 있는 일이 적습니다. 어떤 개발자에게는 바로 그 점이 매력입니다. 에이전트를 얼마나 **직접 만들고** 싶나요?"
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "8a869938d709",
+      "t": "**OpenCode**는 계획과 diff 리뷰가 기본 포함된 완성형 워크플로에 적합합니다.\n**Pi**는 최소한의 코어 위에 직접 도구를 쌓고 싶을 때 적합합니다."
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "OpenCode가 터미널에 읽거나 수정한 파일을 요약해 보여 줍니다."
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "OpenCode가 결제 관련 변경 사항을 요약 아래에 모아 보여 주고 테스트 6개가 통과했다고 알립니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "288ad54f779e",
+      "t": "OpenCode는 Plan과 Build 모드 분리, 내장 하위 에이전트, 데스크톱 diff 뷰어까지 갖춘 완성된 작업 공간을 기본 제공합니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "79e27083ee86",
+      "t": "**기본 위임 기능.** 보조 에이전트가 코드베이스에서 호출 흐름을 추적해 답만 돌려주므로 읽은 파일마다 채팅이 가득 차지 않습니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "90ca47253808",
+      "t": "**채팅 옆에서 바로 리뷰.** 데스크톱 앱이 대화 옆에 diff를 띄워 창을 바꾸지 않고 수정을 요청할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "8865e23d6973",
+      "t": "**터미널 인라인 세부 정보는 적음.** 수정 내역을 요약으로 접어 채팅은 깔끔하지만 정확한 줄을 보려면 한 단계가 더 필요합니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "OpenCode가 코드 변경 내역 두 건을 보여 준 뒤 필터를 조정해 레코드 8개를 2개, 0개로 줄였다가 다시 8개 모두 표시합니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "107b500cc65f",
+      "t": "개발사가 직접 배포하는 OpenCode Desktop 2.7.0입니다. 현재 Agent-Native에서 내려받는 버전에는 Review 패널은 있지만 Browser 패널은 없습니다."
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "Pi가 터미널에서 변경 사항을 한 줄씩 보여 줍니다."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "2026년 11월 8일~12월 26일"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "사용자들은 직접 명령어를 만들고 에이전트의 동작 방식을 바꾼 경험을 소개합니다."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "일부 사용자는 기본 도구를 더 세밀하게 제어하고 싶어 했고, 세션이 길어지면 작업이 멈추는 현상을 겪기도 했습니다."
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "Pi 사이트 방문"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "지원되는 구독 요금제를 이용하거나 모델 제공업체에 사용량만큼 비용을 지불하세요."
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "Pi가 결제 관련 수정 사항을 하나씩 보여 주고 테스트 6개가 모두 통과한 뒤 작업을 마칩니다."
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "dd5faa9ce2b4",
+      "t": "Pi는 의도적으로 코어를 작게 유지하고 계획, 체크포인트, diff 리뷰 같은 워크플로 기능을 직접 제어하는 TypeScript 확장 기능에 맡깁니다."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3b0e77fe5b51",
+      "t": "**직접 도구 제작.** TypeScript 확장 기능으로 명령어, 단축키, 패널을 추가하고 전체 설정을 Git이나 npm으로 공유할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "8a0053576772",
+      "t": "**기록을 지우지 않고 분기.** /tree로 이전 단계로 돌아가 그 뒤 대화를 지우지 않은 채 다른 접근을 시도할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "d3edceed9f47",
+      "t": "**설정은 직접 관리.** 계획 모드, 하위 에이전트, Git 체크포인트, 네이티브 diff 뷰어 모두 직접 설치하고 업데이트해야 하는 확장 기능입니다."
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "Pi가 plan-mode 확장 기능을 불러온 뒤 /plan을 실행하면 내장 쓰기 도구가 비활성화되는지 확인합니다."
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "내 작업 방식에 맞추려면 설정이 얼마나 필요할까요?"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "패치에 대해 다른 의견도 듣고 싶다고 가정해 보겠습니다. OpenCode에서는 Markdown 파일에 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "검토 에이전트"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": " 전용 지침과 모델, 읽기 전용 권한을 지정할 수 있습니다. 작업 절차를 확장하려면 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "OpenCode 플러그인을 쓰면 됩니다"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": ". 작업을 넘기는 일은 OpenCode가 처리합니다."
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "Pi에서는 작업 위임 기능 자체가 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "TypeScript 확장 기능입니다"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": ". 공식 "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "하위 에이전트 예제"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": " 코드를 사용하면 여러 에이전트가 동시에 작업하거나 한 에이전트의 결과를 다음 에이전트에 넘길 수 있습니다. 어떤 확장 기능을 쓸지 직접 선택하고 다른 설정과 함께 관리합니다."
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "6e311faf38ea",
+      "t": "OpenCode는 도구 작업을 짧은 파일 목록으로 접어 대화가 계속 보이게 합니다. Pi는 바뀐 줄을 모두 채팅에 바로 출력해 수상한 수정을 빨리 잡기 쉽지만 이전 메시지가 화면 밖으로 밀립니다."
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "두 에이전트에서 같은 모델을 쓸 수 있습니다. OpenCode에는 계획 수립, 작업 위임, 실행 취소 기능과 데스크톱용 코드 변경 내역 뷰어가 내장돼 있습니다. Pi는 핵심 기능을 최소화하고 공식 확장 기능으로 이런 작업을 지원합니다. 아래 표에서는 이를 부분 지원으로 표시했습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "터미널에서 대화하기"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "코드 변경 내역 뷰어가 있는 데스크톱 앱"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "OpenCode는 Review 패널이 내장된 크로스 플랫폼 데스크톱 앱을 제공합니다. Pi CLI는 터미널에서 사용하며, Earendil의 공식 [pi-review-loop 확장 기능](https://github.com/earendil-works/pi-review-loop)에서 /diff-review를 실행하면 네이티브 창이 열려 코드 변경 내역을 검토할 수 있습니다. 변경 내역 패널이 있는 [Pi Roam](https://pi.dev/roam)도 macOS 데스크톱 및 브라우저용 앱으로 알파 버전이 나와 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "계획 모드"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "OpenCode에는 Plan과 Build 모드가 내장돼 있습니다. Pi의 기본 기능에는 계획 모드가 없지만 공식 [plan-mode 확장 기능](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode)을 설치하면 /plan 명령어가 추가됩니다. 이 명령어로 edit과 write 도구를 비활성화하고 bash에서는 읽기 전용 명령어만 허용하며 계획의 단계별 진행 상황을 추적할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "하위 에이전트"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "OpenCode는 기본 하위 에이전트와 Markdown으로 정의하는 사용자 지정 에이전트를 지원합니다. Pi는 공식 [subagent 확장 기능](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent)으로 작업을 위임합니다. 서로 격리된 Pi 하위 프로세스를 하나만 실행하거나 여러 개를 병렬로 실행하거나 순서대로 연결할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "MCP 서버 연결"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "Pi는 1.0 버전부터 MCP를 기본 지원합니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "직접 만든 도구 추가"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "둘 다 사용자 지정 도구와 터미널 UI 확장을 지원합니다. OpenCode는 서버용과 터미널용 [플러그인](https://opencode.ai/docs/plugins/)을 구분합니다. Pi에서는 [TypeScript 확장 기능](https://docs.earendil.com/pi/latest/extensions) 하나로 도구와 명령어, 사용자 지정 터미널 UI를 등록할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "내 앱에 에이전트 통합"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "OpenCode SDK는 OpenCode 서버에 연결합니다. Pi SDK는 앱의 Node.js 프로세스에서 직접 세션을 실행할 수 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "대화 분기"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "OpenCode에서는 CLI에서 세션을 분기할 수 있습니다. Pi 터미널에는 세션 분기 명령어인 /tree와 /fork가 내장돼 있습니다."
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "한 번의 요청으로 바뀐 파일 되돌리기"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "OpenCode의 /undo는 Git 저장소에서 스냅샷을 이용해 파일을 자동으로 되돌립니다. Pi에는 파일 복원 기능이 내장돼 있지 않습니다. 공식 [git-checkpoint 확장 기능](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)은 요청마다 git stash로 체크포인트를 저장해 작업 도중 /fork로 코드 상태를 복원할 수 있게 합니다."
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "6e7db09dac1a",
+      "t": "**어느 에이전트도 일관된 속도 우위를 보이지 않았습니다.** 두 도구 모두 세 가지 코딩 작업을 몇 초 차이로 마쳤고 모든 검사를 통과했습니다."
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "터미널에서 OpenCode 2.7.0과 Pi 1.12.0을 사용했습니다."
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "각 프로젝트의 변경 사항이 없는 사본에서 두 터미널 에이전트에 같은 요청을 보냈습니다. GPT-6.3 Astra의 추론 강도를 중간으로 설정해 각 작업을 두 에이전트에서 세 번씩 실행하고 파일을 별도로 검증했습니다."
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "소규모 프로젝트에서 작업당 세 번씩 실행한 결과만으로는 어느 에이전트가 더 빠른지 판단하기 어렵습니다."
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "요청을 한 번 보낸 시점부터 에이전트가 최종 답변을 내놓기까지 걸린 시간입니다."
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "각 프로젝트의 변경 사항이 없는 사본에서 두 터미널 에이전트에 같은 요청을 보냈습니다. GPT-6.3 Astra의 추론 강도를 중간으로 설정해 각 작업을 두 에이전트에서 세 번씩 실행하고 파일을 별도로 검증했습니다."
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "실시간 검색 추가"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "결제 오류 수정 및 테스트 추가"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "앱 전체에 읽기 상태 추가"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "9f1af59c9fb0",
+      "t": "두 에이전트 모두 무료로 설치할 수 있습니다. 지원하는 구독을 연결하거나 API 키로 모델 제공업체에 결제하세요."
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "각 프로젝트의 변경 사항이 없는 사본에서 두 터미널 에이전트에 같은 요청을 보냈습니다. GPT-6.3 Astra의 추론 강도를 중간으로 설정해 각 작업을 두 에이전트에서 세 번씩 실행하고 파일을 별도로 검증했습니다."
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "Pi에 대한 사용자 의견은 Hacker News에 올라온 직접 사용 후기 22건을 바탕으로 정리했습니다. Pi 저장소에서 코딩 에이전트 패키지의 변경 건수는 나머지 부분과 분리해 집계했습니다. "
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "출처와 집계 결과 보기"
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "화면은 각 인터페이스를 별도로 실행해 녹화했습니다. 결제 관련 영상 두 편은 같은 작업 구간을 4배속으로 재생합니다. 한쪽 에이전트에 Node가 없거나 상위 폴더에서 추가 스킬을 불러온 초기 측정 결과는 제외했습니다."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "OpenCode는 기본 설정만으로도 꽤 좋아요. 아직 Pi를 따로 설정해 두지 않은 일반적인 작업에 쓰고 있어요."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "Hacker News의 klaxce"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "메인 세션에서 x 유형의 하위 에이전트를 실행하라고 했는데 제가 지정한 제공업체를 멋대로 바꿔 버렸어요."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "Hacker News의 disiplus"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "제가 원하는 대로 정확히 작동하는 계획 모드가 있어요."
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "Hacker News의 eloisant"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "다른 하네스와 비슷하게 만들려고 Pi를 설정하고 확장 기능을 추가하는 데 시간과 토큰을 너무 많이 써서 OpenCode로 갈아탔어요."
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "Hacker News의 easymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "기본 설정만으로도 꽤 좋아요"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "지정한 제공업체를 멋대로 바꿔 버렸어요"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "원하는 대로 정확히 작동하는 계획 모드"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "Pi를 설정하고 확장 기능을 추가하는 데 시간과 토큰을 너무 많이 써서"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "대부분은 **OpenCode로 시작**하는 편이 낫습니다. 따로 꾸미지 않아도 바로 쓸 수 있기 때문입니다. 측정한 세 작업에서 어느 한쪽이 꾸준히 빠르지도 않아 속도는 결정 기준이 되지 못합니다.\n\n직접 TypeScript 확장을 만들고 관리하는 과정 자체가 매력이라면 Pi를 고르세요."
+    }
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "units": {
+    "alt:todoist:lead": {
+      "h": "0f0f43ce90a4",
+      "t": "**タスクは Todoist からの移行を生き残っても、次の期限を失うことがあります。** 金曜日のリマインダーが繰り返され続けると信頼できますか？"
+    },
+    "alt:todoist:quickTake": {
+      "h": "13eac94257da",
+      "t": "時間単位の請求や見積もりベースの計画には**Super Productivity**を選びましょう。\n自社サーバーでプロジェクトを共有するなら**Vikunja**を使用してください。\nすでに共有済みのスマホ中心のリストには**Todoist**を継続してください。"
+    },
+    "alt:todoist:overview": {
+      "h": "37277923788b",
+      "t": "Super Productivityはタイマーと1日分の計画を追加し、タスクを自分のデバイス上に保持します。Vikunjaは他の人々との共有プロジェクトに対応しています。\n\nSuper Productivityの公式Macアプリは期限を保持しました。Agent-NativeではTodoistインポーターが開きませんでした。CSVでVikunjaに移行する場合は、インポート後に期限を確認してください。"
+    },
+    "alt:todoist:orig.intro": {
+      "h": "4f0866e2d21c",
+      "t": "Todoistでは、普通の文章を入力するだけで、**日付が設定済みの繰り返しタスク**を作成できます。"
+    },
+    "alt:todoist:orig.rev.intro": {
+      "h": "a1c9946f5cbf",
+      "t": "Todoistは、文章を入力して使うシンプルなリストです。「毎週金曜日に植物に水をやる」と書けば、**日付が設定された繰り返しタスク**が作成されます。\n\n「Today」ビューには、すべてのプロジェクトから期限の来たタスクが集まるので、明日までほかのタスクを気にせずに済みます。"
+    },
+    "alt:todoist:orig.rev.good[0]": {
+      "h": "4cfd12212ec5",
+      "t": "**タスク追加は1文で済みます。** 日付、時刻、繰り返しはすべて同じ行に入力できます。「隔週金曜日」まで対応します。"
+    },
+    "alt:todoist:orig.rev.good[1]": {
+      "h": "a2f61cc21113",
+      "t": "**覚えておいてくれます。** 繰り返しタスクや遠い未来のタスクが、Todoist を使い続ける理由だと語る人もいます。"
+    },
+    "alt:todoist:orig.rev.good[2]": {
+      "h": "7206a994f309",
+      "t": "**リストを声に出して言えます。** Todoist の Ramble モードは話を聞き、発言を別々のタスクに分割します。無料プランには月10セッションが含まれ、Todoist の他の取り込みツールと共有されます。"
+    },
+    "alt:todoist:orig.rev.bad[0]": {
+      "h": "9251d61d74e5",
+      "t": "**プロジェクトはすぐに使い切れます。** 無料プランは個人プロジェクト5件とチームプロジェクト5件までで、プロジェクト内のプロジェクトも数えます。"
+    },
+    "alt:todoist:orig.rev.bad[1]": {
+      "h": "be86476b2f58",
+      "t": "**始める時間になるまでタスクを隠せません。** Todoist には開始日がありません。公式の助言は、早い日付で2つ目の「開始」タスクを追加することです。数か月先を計画する場合は、面倒になります。"
+    },
+    "alt:todoist:orig.rev.bad[2]": {
+      "h": "8e821477d1a4",
+      "t": "**大きなプロジェクトは課金しても上がらない天井に当たります。** すべてのプランで、1プロジェクトに未完了タスク300件とセクション20件まで入ります。その後は分割が必要です。"
+    },
+    "alt:todoist:orig.rev.q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "繰り返しタスクや遠い未来のタスクが、Todoist に縛り付けています。"
+    },
+    "alt:todoist:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:orig.rev.q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "Todoist に開始日がないことの回避策を考えることに、週に数時間を費やしています、はは。"
+    },
+    "alt:todoist:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:todoist:orig.rev.qa[0].q": {
+      "h": "6536ed8958d9",
+      "t": "Todoist Pro の支払いを止めると、プロジェクトはどうなりますか？"
+    },
+    "alt:todoist:orig.rev.qa[0].a": {
+      "h": "4d3b33c6c42d",
+      "t": "件数によります。個人プロジェクト5件はそのまま残ります。それを超えるものは表示専用になり、読むことはできますが変更はできません。"
+    },
+    "alt:todoist:orig.rev.qa[0].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist のヘルプページ"
+    },
+    "alt:todoist:orig.rev.qa[1].q": {
+      "h": "45ea9f04bd80",
+      "t": "Todoist はタスクの期限前にリマインドできますか？"
+    },
+    "alt:todoist:orig.rev.qa[1].a": {
+      "h": "0566e1f55452",
+      "t": "はい。日付と時刻が設定されたタスクには自動リマインダーが付き、設定でどれだけ前に来るかを選べます。1つのタスクに別のリマインダーを設定するには Pro または Business が必要です。"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist のヘルプページ"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[1]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist のヘルプページ"
+    },
+    "alt:todoist:orig.rev.qa[2].q": {
+      "h": "63bf7cc3356e",
+      "t": "Todoist は Google Calendar や Outlook と連携しますか？"
+    },
+    "alt:todoist:orig.rev.qa[2].a": {
+      "h": "09624c7b3a17",
+      "t": "はい。無料プランでも、連携はカレンダーアカウント1つまでです。予定は Today と Upcoming でタスクのそばに表示されます。Todoist 内の週間カレンダーでタスクをドラッグするのは有料機能です。"
+    },
+    "alt:todoist:orig.rev.qa[2].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Todoist のヘルプページ"
+    },
+    "alt:todoist:app:super-productivity.intro": {
+      "h": "0a5794efbc1f",
+      "t": "Super Productivityは、**すべてのタスクにタイマーがあり、毎日の計画も立てられる**無料のタスクリストです。"
+    },
+    "alt:todoist:app:super-productivity.slides[0].alt": {
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity のウェブアプリ（切り抜き画像）：一時停止ボタンのある実行中の「Sketch the garden layout」ピル、「Without break 1m」、10m と 15m の見積もり、そして見積もり 30m に対して 1m を使用したことを示す強調表示されたタスク行"
+    },
+    "alt:todoist:app:super-productivity.slides[1].alt": {
+      "h": "2e33db863653",
+      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.alt": {
+      "h": "2e33db863653",
+      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
+    },
+    "alt:todoist:app:super-productivity.slides[2].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
+    },
+    "alt:todoist:app:super-productivity.slides[3].alt": {
+      "h": "16cf894a8e7a",
+      "t": "3日分が並び、各日の計画時間と利用可能時間がある Super Productivity のプランナー"
+    },
+    "alt:todoist:app:super-productivity.rev.intro": {
+      "h": "ef008da2f2c6",
+      "t": "Super Productivity は、ストップウォッチ付きの ToDo リストです。タスクにかかる時間を見積もり、始めるときにタイマーを動かすと、作業中の時間を記録します。\n\n一日の終わりには、完了したタスクのリストに加えて、**時間を何に使ったかの記録**も残ります。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[0]": {
+      "h": "c14c27033d24",
+      "t": "**その日の作業が予定に収まるか確認できます。** Super Productivityによると、プランナーは日ごとの見積もり時間を合計します。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[1]": {
+      "h": "f21dd871653a",
+      "t": "**アカウントなしで、すべて無料で得られます。** 繰り返しタスク、リマインダー、タイマー、集中セッションは有料プランのために制限されません。有料プランは存在しません。"
+    },
+    "alt:todoist:app:super-productivity.rev.good[2]": {
+      "h": "6ed4b9467291",
+      "t": "**Todoistからのインポートには公式Macアプリを使用してください。** そのガイドによると、インポーターは未完了のタスク、サブタスク、ラベル、期限をリストを変更せずに取り込みます。Todoistの設定キーが必要で、CSVファイルは読み込めません。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[0]": {
+      "h": "e96bd9d19344",
+      "t": "**Get からインストールできるバージョンは同期できません。**スマートフォンとパソコンで同じリストを使うには、開発元のサイトからアプリを入手し、各デバイスを同期サービスに接続してください。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[1]": {
+      "h": "9789869f2c2f",
+      "t": "**移行すると順序の一部が平らになります。** 他のプロジェクト内にあったプロジェクトは並列になり、サブタスクはラベルを失います。"
+    },
+    "alt:todoist:app:super-productivity.rev.bad[2]": {
+      "h": "068b2ed7b435",
+      "t": "**iPhone アプリは開く必要があります。** コンピューターで設定したリマインダーが iPhone に届くのは、そのアプリを iPhone で開いてからです。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "時間の追跡と1日の計画がずっと簡単になります。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "ここ2か月ほど #opensource の #productivity アプリ「Super Productivity」を使っていますが、本当におすすめできます。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, 2026年2月"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].q": {
+      "h": "22b0fdfdfe0e",
+      "t": "Todoist の繰り返しタスクは Super Productivity でも繰り返されますか？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].a": {
+      "h": "0df3e34e2675",
+      "t": "公式Macアプリでは、ほぼ繰り返されます。「every 3 days」や「every Monday and Friday」などの英語のルールは、繰り返しタスクになります。時間単位の繰り返し、他の言語のルール、サブタスクの繰り返しは次回日付のみ保持され、古いルールはタスクのメモに保存されます。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity のガイド"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].q": {
+      "h": "6905b8e5c158",
+      "t": "Super Productivity を電話とコンピューターで一緒に使えますか？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].a": {
+      "h": "6b55be53fce1",
+      "t": "はい。ただし、両方のデバイスで同期を設定する必要があります。開発元は Dropbox を使う方法を安定版として案内しています。また、開発元のサービスはまだテスト中ですが、あなたしか知らないパスワードでデータをすべて暗号化します。Get からインストールできるバージョンではタスクが1台のパソコンに保存されるため、この方法を使うには開発元のサイトからアプリを入手してください。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity のガイド"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "アプリのページ"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].q": {
+      "h": "508889d98e9d",
+      "t": "Todoist からインポートすると何が残されますか？"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].a": {
+      "h": "78fcd0521da3",
+      "t": "公式Macアプリでは、セクション、リマインダー、完了したタスク、添付ファイルは引き継がれず、タスクが割り当てられた相手も引き継がれません。優先度はプレビューで求めた場合にのみ引き継がれます。コメントはタスクのメモとして届きます。"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Super Productivity のガイド"
+    },
+    "alt:todoist:app:vikunja.intro": {
+      "h": "b309e8485760",
+      "t": "Vikunjaは、**自分のサーバーで運用できる共有プロジェクト**向けの無料タスクアプリです。"
+    },
+    "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "f0ac7fa97c24",
+      "t": "12月21日から30日までのタイムラインにバーとして表示された展示タスク10件の Vikunja"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
+      "h": "eb537961d095",
+      "t": "Permission メニューを「Read only」で開いた状態の Vikunja のリンク共有フォーム。「Read & write」と「Admin」も選べ、任意のパスワード欄は空になっています"
+    },
+    "alt:todoist:app:vikunja.slides[2].alt": {
+      "h": "e0b62e15486c",
+      "t": "展示タスクがリストとして表示された Vikunja"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "表に展示タスクを表示した Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.intro": {
+      "h": "d8286b9dd903",
+      "t": "**Vikunja は、手軽な ToDo リストというより、小規模なプロジェクトボードに近いアプリです。**ブラウザーでプロジェクトを開きます。\n\nサーバー上で動作し、自分でサーバーを用意するか、月額料金を払って開発元に管理を任せます。"
+    },
+    "alt:todoist:app:vikunja.rev.good[0]": {
+      "h": "07b43399a143",
+      "t": "**リンクでプロジェクトを共有できます。** ゲストにアカウントは不要です。Vikunja のホスト型サービスでチームメンバーにタスクを割り当てるには、Family または Organization プランを選んでください。"
+    },
+    "alt:todoist:app:vikunja.rev.good[1]": {
+      "h": "404d1a7d7d77",
+      "t": "**話すようにタスクを入力できます。** 「every 2 weeks」や「next monday at 10:00」と入力すると、Vikunja は繰り返し、日付、時刻を設定し、ラベルと優先度1つを拾います。"
+    },
+    "alt:todoist:app:vikunja.rev.good[2]": {
+      "h": "300db012de49",
+      "t": "**自分のサーバーなら無料で利用できます。**プロジェクト、タスク、ユーザー数に制限はありません。内蔵タイマーなど一部の追加機能は、まだ非公開テスト中の有料アドオンが必要です。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[0]": {
+      "h": "ff3abbff4c0a",
+      "t": "**サーバーを動かし続ける人が必要です。** アップデートとバックアップは自分で処理します。それが嫌な場合は、ホスティングは1人あたり月額 €4、最大5人の世帯で €10 から始まります。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[1]": {
+      "h": "70760cb7f7ea",
+      "t": "**まだ電話向けに準備できていません。** Android アプリはテスト版で、iPhone 版はまだ登場していません。それまでは電話のブラウザーで使ってください。"
+    },
+    "alt:todoist:app:vikunja.rev.bad[2]": {
+      "h": "01baf45f5df3",
+      "t": "**繰り返しタスクの設定は Todoist よりシンプルです。**2週間ごとや毎月15日の繰り返しには対応していますが、「隔週火曜日」や「毎月第1火曜日」には対応していません。また、「2週間ごと」と入力すると、今日の日付も設定されます。"
+    },
+    "alt:todoist:app:vikunja.rev.q[0].text": {
+      "h": "c358c90413c3",
+      "t": "数年前、「セルフホスティング」で Vikunja に移行し、振り返ることはほとんどありませんでした。"
+    },
+    "alt:todoist:app:vikunja.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].text": {
+      "h": "0d4a57e05219",
+      "t": "ただ、Web インターフェースは基本的な操作でも何度もクリックが必要になることが多いです。一般的なキーボードショートカット（ESC で閉じる、CTRL+ENTER で保存など）もどこでも使えるわけではありません。"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].q": {
+      "h": "9421405cb25c",
+      "t": "Vikunja は私の Todoist アカウントをインポートできますか？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].a": {
+      "h": "faac644a9280",
+      "t": "セルフホストのサーバーでは、VikunjaのTodoistインポーターは初期状態でオフになっています。サーバー管理者がTodoistに登録して有効にする必要があります。私たちは代わりにCSVを試しました。列を対応付けした後でも、正しく届いた期限は1つもなく、優先度は逆転しました。この欠落の一部はTodoistの書き出しが原因です。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Vikunja のガイド"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
+      "h": "77254703d0be",
+      "t": "Vikunja のガイド"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "Todoist の設定"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].q": {
+      "h": "1f5d05de4cc0",
+      "t": "Vikunja を使うのに技術的である必要がありますか？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].a": {
+      "h": "1fc1d37792a2",
+      "t": "利用するだけなら設定は不要ですが、誰かがセットアップする必要があります。自宅やチーム内にサーバーを管理する人がいない場合は、ホスト版を利用できます。14日間のトライアルがありますが、開始時に支払い方法の登録が必要です。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
+      "h": "96e2c9d9561b",
+      "t": "Vikunja の料金"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].q": {
+      "h": "43dce9b84147",
+      "t": "Vikunja は期限が来たときにリマインドしますか？"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].a": {
+      "h": "5e02b44c22e2",
+      "t": "はい。Vikunja 内でも、オンにしてサーバーがメールを送信できればメールでもリマインドします。2日前と1時間前など、タスクに任意の数のリマインダーを設定できます。"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Vikunja のガイド"
+    },
+    "alt:todoist:out:vikunja.action": {
+      "h": "08e355e1d4e5",
+      "t": "Vikunja を見る"
+    },
+    "alt:todoist:compat.heading": {
+      "h": "70f6b7c45685",
+      "t": "Todoist のプロジェクトとタスクを持っていけますか？"
+    },
+    "alt:todoist:compat.body": {
+      "h": "670b165e2c2c",
+      "t": "**Vikunja に CSV をインポートした後は期限を確認してください。** 日付が消えたり1日早まったりすることがあり、優先度が逆転することもあります。直接の Todoist インポーターはテストしていません。"
+    },
+    "alt:todoist:compat.evidence": {
+      "h": "9b0137d3a04b",
+      "t": "Vikunja のインポートとエクスポートのガイド"
+    },
+    "alt:todoist:compat.table.takeaway": {
+      "h": "7fa6c9ccdf19",
+      "t": "**すべてを移行する前に、まずは小さなプロジェクトで試してください。** Super Productivityの公式Macアプリはサブタスクを親タスクの下に保持しました。VikunjaのCSVインポートではそのリンクが切れました。"
+    },
+    "alt:todoist:compat.table.col[0]": {
+      "h": "7bb0ccfb7d7b",
+      "t": "Todoist インポート"
+    },
+    "alt:todoist:compat.table.col[1]": {
+      "h": "170026b832ed",
+      "t": "CSV インポート"
+    },
+    "alt:todoist:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:todoist:compat.table.row[0].c[0]": {
+      "h": "937c222a9ee9",
+      "t": "Agent-Nativeでは利用不可"
+    },
+    "alt:todoist:compat.table.row[0].c[1]": {
+      "h": "7eb209905b18",
+      "t": "CSV ファイルを読めません"
+    },
+    "alt:todoist:compat.table.row[0].c[2]": {
+      "h": "023a6cfa4f87",
+      "t": "公式Macアプリはタスクと日付を保持しました。インポートガイドによると、**セクション、リマインダー、添付ファイルは移行されません**。"
+    },
+    "alt:todoist:compat.table.row[1].c[0]": {
+      "h": "1a367c79441e",
+      "t": "設定が必要"
+    },
+    "alt:todoist:compat.table.row[1].c[1]": {
+      "h": "91dea5418caf",
+      "t": "期限が消失または誤り"
+    },
+    "alt:todoist:compat.table.row[1].c[2]": {
+      "h": "800ebbe02ba6",
+      "t": "サーバー管理者が直接インポートを設定する必要があります。CSVの場合、列をご自身で対応付けした場合でも**日付と優先度を確認してください**。"
+    },
+    "orig:todoist:win.alt": {
+      "h": "8e565759e241",
+      "t": "Todoist に表示されたガーデンパーティーのタスクと優先度、期限"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist は、個人用プロジェクト5件とチームプロジェクト5件まで無料で利用できます。Pro は年払いで月額 $5、月払いで月額 $7 です。Business は年払いで1人あたり月額 $8、月払いで1人あたり月額 $10 です。税金は別途かかります。どのプランでも、1プロジェクトにつき未完了のタスクを300件まで保存できます。2026年12月確認。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist の代替アプリを見る"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist の公式サイトを見る"
+    },
+    "cmp:todoist:takeaway": {
+      "h": "cf619938b66d",
+      "t": "**Super Productivity に乗り換えてください**。時間で課金する場合、1日の見失いがちな場合、リスト以上のものが欲しい場合です。\n\n**Vikunja に乗り換えてください**。プロジェクトを共有し、自分のサーバーに置きたい場合です。\n\n**Todoist を使い続けるべき人は？** ほとんどのタスクを電話から追加する場合、または家族や同僚がすでにあなたとリストを共有している場合は使い続けてください。それらは置き換えが難しい部分です。無料プランで用が足りるなら、去ることで得られるものはありません。"
+    },
+    "cmp:todoist:method": {
+      "h": "caec7fcb39f4",
+      "t": "Mac 上で、Todoist から公式の Super Productivity 20.3.2 アプリにテストプロジェクトをインポートし、その CSV エクスポートをセルフホストの Vikunja 2.9.1 にインポートしました。その以前の CSV 確認では、7 つのタスクが 11 行になり、6 つの期限はどれも正しく届かず、優先度は逆転しました。評価は、Todoist で日付を入力した 16 個のタスクによる別の CSV 確認に基づいています。太平洋時間では、14 個の日付が失われ、2 個が 1 日早く表示されました。また、Vikunja で繰り返しの期日を含む別の 2 行のサンプルも試しました。Vikunja の直接 Todoist インポーターはテストしていません。試すことができなかったプラン制限や機能については、アプリのガイドと料金ページを確認しました。写真の展示はサンプルプランです。\n\n各レポートは、自分の利用を述べている1人の声です。各アプリの情報源は、そのレポートとともに一覧に記載しています。レポートは傾向を示すもので、全員の意見ではありません。スコアは賞賛を1、賛否両論の気持ちを0.5として数えるため、100は全員が賞賛したことを意味します。アプリがグレードを得るのは、そのアプリについてのレポートが3件ある場合のみで、何かが壊れたときに人々が集まるバグレポート一覧は決して数えません。"
+    },
+    "cmp:todoist:row:typed-dates.note": {
+      "h": "e4788f0314b6",
+      "t": "Super Productivity は、「every friday」や「next tuesday 10am」を、前に @ がある場合にのみ理解します。"
+    },
+    "cmp:todoist:row:repeating.note": {
+      "h": "ed3af8946984",
+      "t": "Vikunja では 2 週間ごと、または毎月同じ日に繰り返せますが、第 3 金曜日には繰り返せません。Vikunja で「every 2 weeks」と入力すると、最初のタスクの期限が今日になり、繰り返しが設定されました。"
+    },
+    "cmp:todoist:row:projects.note": {
+      "h": "752f07359582",
+      "t": "タスクは別々のプロジェクトに存在します。Todoist の無料プランには個人プロジェクトとチームプロジェクトが含まれます。"
+    },
+    "cmp:todoist:row:custom-reminders.note": {
+      "h": "a3a11530b1a1",
+      "t": "Todoist の無料プランでは、時刻があるすべてのタスクにリマインダーが付き、1つの設定でどれだけ前に来るかが決まります。1つのタスクだけの別リマインダーには Pro が必要です。Vikunja はアプリ内またはメールでリマインドします。"
+    },
+    "cmp:todoist:row:priorities.note": {
+      "h": "75b8efeb9f5c",
+      "t": "各アプリはタスクに優先度レベルを付けます。Todoist には4レベル、Super Productivity には High、Medium、Low があり、Vikunja は Unset から Do Now までです。"
+    },
+    "cmp:todoist:row:calendar.note": {
+      "h": "4cabe8eef88a",
+      "t": "Todoist のカレンダーには Pro が必要です。Super Productivity では、まず設定で Schedule をオンにしてください。Vikunja には組み込みカレンダーがありません。人々がそれを求めています。"
+    },
+    "cmp:todoist:row:share-project.note": {
+      "h": "1a886972d694",
+      "t": "Todoist の無料プランは、個人プロジェクトで5人、各チームプロジェクトで最大250人まで対応します。Super Productivity のチーム機能は別サービスが必要なテスト版です。Vikunja のホスティングには Family または Organization プランが必要です。"
+    },
+    "cmp:todoist:row:search-tasks.note": {
+      "h": "3c7591ed3fea",
+      "t": "検索は、開いているプロジェクトだけでなく、すべてのプロジェクトでタスク内の言葉でタスクを見つけます。"
+    },
+    "cmp:todoist:row:deadlines.note": {
+      "h": "dc3b0b32c9e0",
+      "t": "Todoist では、締め切りには Pro が必要です。"
+    },
+    "cmp:todoist:row:plan-day.note": {
+      "h": "d191e6c23669",
+      "t": "Super Productivity は各日に計画された時間を合計します。Todoist Pro では、タスクの長さを設定してカレンダーに配置できます。Vikunja にはタスクの時間見積もりがありません。"
+    },
+    "cmp:todoist:row:saved-filters.note": {
+      "h": "88381d16935a",
+      "t": "Todoist の無料プランは3件保存します。Super Productivity では、まず設定で Views をオンにしてください。"
+    },
+    "cmp:todoist:row:assign.note": {
+      "h": "3641b320ba80",
+      "t": "Super Productivity は1人用のプランナーです。"
+    },
+    "cmp:todoist:row:attachments.note": {
+      "h": "6eba06909988",
+      "t": "Todoist の無料プランは最大 5 MB のファイルに対応します。"
+    },
+    "cmp:todoist:row:import.note": {
+      "h": "404193fb59e1",
+      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを受け入れます。Super Productivity の公式 Mac アプリは当社の Todoist タスクをインポートしました。Agent-Native ではインポーターが開きませんでした。セルフホストの Vikunja は直接インポートに設定が必要です。"
+    },
+    "cmp:todoist:row:widget.note": {
+      "h": "dc38671f6ac5",
+      "t": "Super Productivity の iPhone ウィジェットは2026年12月に登場しました。Vikunja のウィジェットは Android テスト版に含まれています。"
+    },
+    "cmp:todoist:row:focus-timer.note": {
+      "h": "9e7e88cc79e4",
+      "t": "Todoist の 2day アドオンは、タスクから25分の集中セッションを開始し、休憩を取るようリマインドします。Super Productivity では、まず設定で Focus mode をオンにしてください。iPhone、iPad、Mac 向けの Vikunja 用別アプリ「mDone」には集中タイマーがありますが、そのページには休憩への言及がありません。"
+    },
+    "cmp:todoist:row:time-tracking.note": {
+      "h": "1bd993647117",
+      "t": "Todoist にはこれに Toggl Track ブラウザー拡張機能とアカウントが必要で、Todoist のウェブアプリでのみ動作します。Toggl は、その有料プランの1つは必要ないと言っています。Vikunja には、自分のサーバーを運営する人向けの有料アドオン「Pro」にタイマーがあります。これは非公開テスト中で、ウェイトリストがあります。"
+    },
+    "cmp:todoist:row:offline.note": {
+      "h": "e35e40ee56bb",
+      "t": "Vikunja の Android テスト版はタスクのコピーを保持します。ブラウザーでは、Vikunja にはそのサーバーが必要です。"
+    },
+    "cmp:todoist:row:phone.note": {
+      "h": "694635948d0a",
+      "t": "Vikunja の Android アプリはテスト版です。iPhone アプリはまだ登場していません。"
+    },
+    "cmp:todoist:row:same-everywhere.note": {
+      "h": "ffdf91da7742",
+      "t": "Super Productivity では、各デバイスで同期サービスを設定します。"
+    },
+    "cmp:todoist:row:own-data.note": {
+      "h": "bfef1d3c0f33",
+      "t": "Todoist はタスクを独自のクラウドに保持します。"
+    },
+    "cmp:todoist:fb[0].love": {
+      "h": "cc0d204afafb",
+      "t": "ずっと先の予定まで**繰り返しタスクを把握し続けられる点**。"
+    },
+    "cmp:todoist:fb[0].miss": {
+      "h": "b7e920495233",
+      "t": "手動の回避策なしで使える**開始日設定**。"
+    },
+    "cmp:todoist:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "繰り返しタスクや遠い未来のタスクが、Todoist に縛り付けています。"
+    },
+    "cmp:todoist:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:todoist:fb[0].q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "Todoist に開始日がないことの回避策を考えることに、週に数時間を費やしています、はは。"
+    },
+    "cmp:todoist:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:todoist:fb[1].love": {
+      "h": "873b51a065ac",
+      "t": "**1日の計画立て**と時間計測をまとめて行える点。"
+    },
+    "cmp:todoist:fb[1].miss": {
+      "h": "1e2894d298d9",
+      "t": "**より安定したフォーカスモード。** アプリを最小化するとクラッシュする事象が起きています。"
+    },
+    "cmp:todoist:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "時間の追跡と1日の計画がずっと簡単になります。"
+    },
+    "cmp:todoist:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "cmp:todoist:fb[1].q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "集中モードのとき、アプリを最小化するとクラッシュして隠れます。"
+    },
+    "cmp:todoist:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "cmp:todoist:qa[0][0]": {
+      "h": "d8844320888b",
+      "t": "Todoist は無料で使えますか？"
+    },
+    "cmp:todoist:qa[0][1]": {
+      "h": "17fc304af23e",
+      "t": "**はい、ただし制限があります。** 無料プランでは個人プロジェクトを5件、チームプロジェクトを5件まで作れます。どのプランでも、各プロジェクトの未完了タスクは300件までです。Proは年払いの場合、月額$5です。"
+    },
+    "cmp:todoist:qa[0][2]": {
+      "h": "b768f0d84f7c",
+      "t": "Todoist の料金"
+    },
+    "cmp:todoist:qa[1][0]": {
+      "h": "3960b67a921c",
+      "t": "無料で使える Todoist の代替アプリでおすすめは？"
+    },
+    "cmp:todoist:qa[1][1]": {
+      "h": "27d13945ecee",
+      "t": "**1人で使うならSuper Productivity、サーバーを運用できるなら共有プロジェクト向けのVikunja**がおすすめです。"
+    },
+    "cmp:todoist:qa[1][2]": {
+      "h": "5fc713926fcf",
+      "t": "Vikunja の機能"
+    },
+    "cmp:todoist:qa[2][0]": {
+      "h": "2b2d90e69158",
+      "t": "Todoist のタスクを移行できますか？"
+    },
+    "cmp:todoist:qa[2][1]": {
+      "h": "ed637e5b1102",
+      "t": "**開発元の Mac アプリを使用してください。** Agent-Native ではインポーターが開きませんでした。Settings で **Todoist** を検索し、**Import from Todoist** を選択して、Todoist の API トークンを使ってプレビューを読み込みます。インポーターは CSV ファイルを読み取れません。\n\nセルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。代わりに CSV を使用する場合は、すべての期限を確認してください。"
+    },
+    "cmp:todoist:qa[2][2]": {
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
+    },
+    "cmp:todoist:qa[3][0]": {
+      "h": "623cb650f32f",
+      "t": "Super Productivity は iPhone で使えますか？"
+    },
+    "cmp:todoist:qa[3][1]": {
+      "h": "313325ce6530",
+      "t": "**はい、Androidでも使えます。** 各デバイスで同期を設定してください。Agent-Native版は1台のコンピューターにタスクを保存し、同期しません。"
+    },
+    "cmp:todoist:qa[3][2]": {
+      "h": "2e500c4d8cdf",
+      "t": "Super Productivity のダウンロード"
+    },
+    "cmp:todoist:qa[4][0]": {
+      "h": "fbd3a40b8474",
+      "t": "Todoist はオープンソースですか？"
+    },
+    "cmp:todoist:qa[4][1]": {
+      "h": "c8afef89b0dc",
+      "t": "**いいえ。** Super ProductivityとVikunjaならできます。"
+    },
+    "cmp:todoist:qa[4][2]": {
+      "h": "94fe81705a67",
+      "t": "Vikunja による Todoist との比較"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "評価はしていません。Todoist でファイルを保存して開き直すテストはしていません。"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "評価はしていません。Vikunja は Todoist のタスクを取り込めますが、そのガイドには Todoist が開けるエクスポートは記載されていません。"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "cmp:todoist:gridIntro": {
+      "h": "abbb697e5b60",
+      "t": "3つとも、タスクをプロジェクト、サブタスク、ボードに分けて整理できます。Todoistは**自然な言葉で設定できる繰り返し日付とスマートフォンアプリ**に優れ、Super Productivityには時間計測と日次プランナーが組み込まれています。\n\nVikunjaは共有プロジェクトとセルフホスティングに対応していますが、カレンダー機能とiPhoneアプリはありません。"
+    },
+    "cmp:todoist:fb[2].love": {
+      "h": "0176c4b03cf0",
+      "t": "自宅サーバー上での**家族向けリストの共有**。"
+    },
+    "cmp:todoist:fb[2].miss": {
+      "h": "43c5b02d2235",
+      "t": "日常タスク向けの**より使いやすいキーボード操作**。"
+    },
+    "cmp:todoist:fb[2].q[0].text": {
+      "h": "c358c90413c3",
+      "t": "数年前にVikunjaを「セルフホスティング」に移行してから、ほとんど戻りたいと思ったことはありません。"
+    },
+    "cmp:todoist:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:todoist:fb[2].q[1].text": {
+      "h": "0d4a57e05219",
+      "t": "ただ、Web インターフェースは基本的な操作でも何度もクリックが必要になることが多いです。一般的なキーボードショートカット（ESC で閉じる、CTRL+ENTER で保存など）もどこでも使えるわけではありません。"
+    },
+    "cmp:todoist:fb[2].q[1].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "フォーカスモード中にアプリを最小化すると、クラッシュして非表示になります。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "bc23906f083f",
+      "t": "作業ごとに5回 · Macとウェブ · 2026年12月27日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "cf65dac04adf",
+      "t": "M5 Pro チップ搭載の Mac で Chrome 159 を使い、同じ架空のタスク 300 件を CSV ファイルから各アプリの新しいプロジェクトに取り込みました。Todoist は自社サーバー上で動作し、Vikunja 2.9.1 は別の M4 Mac mini 上で動かしてプライベートなインターネット接続経由でアクセスし、1 ページあたりの表示件数は通常の 50 件ではなく 300 件にしました。時間には通信も含まれます。小さなリクエストはどちらも約 0.2 秒でした。先に実行するアプリは交互に入れ替えました。取り込みは新しいプロジェクトに 300 件すべてが表示された時点で計測を止めました。2 つ目の作業は Chrome を終了してディスクキャッシュを空にし、プロジェクトのアドレスで起動して最初のタスク詳細が開いた時点で止めました。最後の作業は残りの 50 件だけが表示された時点で止めました。各作業の後に再読み込みし、すべてのタスクと日付、完了状態を確認しました。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "1c8a5774a9a4",
+      "t": "一部の計測値が 15% 以上ばらついたため、2 回分を追加しました。最初の 3 回だけでは Todoist が B、Vikunja が C でした。3 回目の途中でバックグラウンド処理が動きましたが、プロセッサ使用率は事前に決めた上限内に収まりました。その 1 回を除いても Todoist は 70.16、Vikunja は 70.69 で、どちらも C のままです。サインイン状態を維持し、各サイトがブラウザーに保存するデータも残しました。Todoist はアプリの一部をそこに保持するため起動が速くなった可能性があり、初回アクセスではさらに時間がかかる場合があります。別の Vikunja サーバーや回線では結果が変わることがあります。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "タスクの計測方法と各実行結果"
+    },
+    "cmp:todoist:fb[1].q[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "ここ2か月ほど #opensource の #productivity アプリ「Super Productivity」を使っていますが、本当におすすめできます。"
+    },
+    "cmp:todoist:fb[1].q[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, 2026年2月"
+    },
+    "cmp:todoist:trial.scope": {
+      "h": "bc23906f083f",
+      "t": "作業ごとに5回 · Macとウェブ · 2026年12月27日"
+    },
+    "cmp:todoist:trial.summary": {
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
+    },
+    "cmp:todoist:trial.method": {
+      "h": "4d1e047722a8",
+      "t": "M5 Pro チップ搭載の Mac で Chrome 159 を使い、同じ架空のタスク 300 件を CSV ファイルから各アプリの新しいプロジェクトに取り込みました。Todoist は自社サーバー上で動作し、Vikunja 2.9.1 は別の M4 Mac mini 上で動かしてプライベートなインターネット接続経由でアクセスし、1 ページあたりの表示件数は通常の 50 件ではなく 300 件にしました。時間には通信も含まれます。小さなリクエストはどちらも約 0.2 秒でした。先に実行するアプリは交互に入れ替えました。取り込みは新しいプロジェクトに 300 件すべてが表示された時点で計測を止めました。2 つ目の作業は Chrome を終了してディスクキャッシュを空にし、プロジェクトのアドレスで起動して最初のタスク詳細が開いた時点で止めました。最後の作業は残りの 50 件だけが表示された時点で止めました。各作業の後に再読み込みし、すべてのタスクと日付、完了状態を確認しました。\n\n一部の計測値が 15% 以上ばらついたため、2 回分を追加しました。最初の 3 回だけでは Todoist が B、Vikunja が C でした。3 回目の途中でバックグラウンド処理が動きましたが、プロセッサ使用率は事前に決めた上限内に収まりました。その 1 回を除いても Todoist は 70.16、Vikunja は 70.69 で、どちらも C のままです。サインイン状態を維持し、各サイトがブラウザーに保存するデータも残しました。Todoist はアプリの一部をそこに保持するため起動が速くなった可能性があり、初回アクセスではさらに時間がかかる場合があります。別の Vikunja サーバーや回線では結果が変わることがあります。"
+    },
+    "cmp:todoist:trial.gn[Super Productivity]": {
+      "h": "ecd4240c24f5",
+      "t": "Super Productivityの速度評価は、2026年12月26日に3,000件のタスクで行った私たちのテストに基づくものです。Todoistとのテストには参加していませんでした。"
+    },
+    "cmp:todoist:trial.gn[Vikunja]": {
+      "h": "e52ccf784fc4",
+      "t": "Vikunja はタスクリストを Todoist の約 3 分の 1 の時間で取り込みましたが、ブラウザーを起動してタスクを開く時間は約 3 倍かかりました。"
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
+    },
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity は、ベーカリーを開くための 6 件のタスク（カルダモンのバンを焼くことやコーヒーステーションの設置を含む）に 3 時間 45 分と見積もりました"
+    },
+    "cmp:todoist:trial.metric": {
+      "h": "310ca3ed1541",
+      "t": "オンラインでタスクを取り込んで開いて完了する"
+    },
+    "cmp:todoist:trial.gn[Todoist]": {
+      "h": "e52ccf784fc4",
+      "t": "Vikunja はタスクリストを Todoist の約 3 分の 1 の時間で取り込みましたが、ブラウザーを起動してタスクを開く時間は約 3 倍かかりました。"
+    },
+    "cmp:todoist:add[0].metric": {
+      "h": "e2733f35ff00",
+      "t": "3,000件のタスクを開いて再読み込みして検索する"
+    },
+    "cmp:todoist:add[0].scope": {
+      "h": "d647cce2abdc",
+      "t": "3ラウンドの中央値 · 2026年12月26日"
+    },
+    "cmp:todoist:add[0].summary": {
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivityは大きなプロジェクトを開き直す処理がVikunjaより明らかに速くなります。** プロジェクトが開いてしまえば、検索はどちらでも同じ速さに感じられます。Todoistはプロジェクトの未完了タスクを300件までに制限しているため、これらの計測には含まれていません。"
+    },
+    "cmp:todoist:add[0].method": {
+      "h": "3b5113428ef2",
+      "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。使用したのは Super Productivity 20.3.2 と Vikunja 2.9.1 です。先攻・後攻を入れ替えながら3ラウンド実施しました。各検索は、最後のキー入力から該当タスクが表示されてページが応答するまでを計測しました。8回分の待ち時間を合計し、減点前に1回の検索あたり 0.1 秒の余裕を設けています。Vikunja は1回に 50 件のタスクを表示しました。Super Productivity は 3,000 行すべてを描画しました。表示が変化しなくなった最初の画面を基準にしています。タイトルが読めるようになった時点から計測すると Vikunja は 70 点ではなく 59 点になりますが、評価は同じく C です。これらの時間にはアプリの起動時間は含まれておらず、リモートサーバーの応答時間も反映されていません。"
+    },
+    "cmp:todoist:add[0].gn[Super Productivity]": {
+      "h": "c598082be917",
+      "t": "この評価は、タスク 3,000 件のプロジェクトを開き、再読み込みし、検索することを対象とします。Vikunja のサーバーはローカルで実行されました。"
+    },
+    "cmp:todoist:add[0].gn[Vikunja]": {
+      "h": "c598082be917",
+      "t": "この評価は、タスク 3,000 件のプロジェクトを開き、再読み込みし、検索することを対象とします。Vikunja のサーバーはローカルで実行されました。"
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "無料でシンプルなリストとリマインダー向け。オープンソースではありません"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "タスクとカレンダー表示向け。9リスト・各99タスクまで無料。オープンソースではありません"
+    }
+  }
+}

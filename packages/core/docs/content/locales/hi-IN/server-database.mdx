@@ -367,6 +367,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## Database operation cancellation {#cancellation}
+
+जब कोई action cancel होता है, तो `getDb()` और `getDbExec()` नए सामान्य statements को driver द्वारा स्वीकार किए जाने से पहले शुरू होने से रोकते हैं। Driver द्वारा पहले से स्वीकार किया गया statement इस guard से interrupt नहीं होता और पूरा हो सकता है।
+
+Transaction queue में प्रतीक्षा कर रहे Drizzle statements, queue मिलने के बाद फिर जाँचे जाते हैं; इसलिए प्रतीक्षा के दौरान action cancel हो जाए तो वे शुरू नहीं होते। Transactions अगले guarded statement पर या commit से पहले fail होते हैं। Callback fail होने पर driver transaction rollback कर सकता है, लेकिन cancellation पहले से committed काम को वापस लेने की गारंटी नहीं देता। Rollback और timeout reset जैसी ज़रूरी cleanup जारी रहती है।
+
+ये guarantees action के भीतर framework database helpers से किए गए calls पर लागू होती हैं। Direct driver access और action context के बाहर शुरू किया गया काम इनके दायरे में नहीं आता। Custom non-database side effects के लिए `@agent-native/core/action` से `throwIfActionAborted(ctx)` इस्तेमाल करें; [Run Context](/docs/actions-run-context#cancellation) देखें।
+
 ## उपयोगकर्ताओं तक डेटा को स्कोप करना {#scoping}
 
 उपयोगकर्ता-सामना वाली तालिकाओं के विरुद्ध सभी पठन और लेखन प्रमाणित उपयोगकर्ता तक स्कोप्ड होने चाहिए। फ्रेमवर्क दो पैटर्न प्रदान करता है, इस पर निर्भर करते हुए कि डेटा निजी है या साझा करने योग्य।

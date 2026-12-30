@@ -47,15 +47,31 @@ describe("TemplateCard screenshots", () => {
     expect(images).toHaveLength(2);
     expect(images[0]?.getAttribute("src")).toBe(template!.screenshot.dark);
     expect(images[1]?.getAttribute("src")).toBe(template!.screenshot.light);
-    expect(images[1]?.getAttribute("alt")).toBe("");
+    // oracle-change: The two Clips examples show different parts of the app.
+    expect(images[0]?.alt).toBe(
+      docsI18nCatalog.messages.store.clipsChaptersAlt,
+    );
+    expect(images[1]?.alt).toBe(docsI18nCatalog.messages.store.clipsLoopAlt);
+    expect(images.map(({ width, height }) => [width, height])).toEqual([
+      [1184, 740],
+      [1216, 760],
+    ]);
   });
 
   it("has dark and light screenshots for every app in the catalog", () => {
-    for (const template of templates) {
-      expect(template.screenshot.dark).toMatch(/^\/app-hero-screenshots\//);
-      expect(template.screenshot.light).toMatch(/^\/app-hero-screenshots\//);
-      expect(TEMPLATE_SCREENSHOTS[template.slug]).toEqual(template.screenshot);
+    const clips = templates.find((template) => template.slug === "clips");
+    expect(clips?.screenshot).toEqual({
+      dark: "/store-preview/mods/clips-copy-chapters.webp",
+      light: "/store-preview/mods/clips-loop-selection.webp",
+    });
+    for (const { screenshot } of templates.filter(
+      (template) => template !== clips,
+    )) {
+      expect(screenshot.dark).toMatch(/^\/app-hero-screenshots\//);
+      expect(screenshot.light).toMatch(/^\/app-hero-screenshots\//);
     }
+    for (const { slug, screenshot } of templates)
+      expect(TEMPLATE_SCREENSHOTS[slug]).toEqual(screenshot);
   });
 });
 
@@ -73,14 +89,14 @@ describe("TemplateCard copy", () => {
 });
 
 describe("TemplateCard cutover", () => {
-  // oracle-change: Launch cards open on the hosted app or its workspace route.
+  // oracle-change: Launch cards send everyone to the desktop download page.
   it.each([
-    ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["calendar", "https://apps.agent-native.com/calendar-2", "Calendar"],
-    ["content", "https://apps.agent-native.com/content-2", "Docs"],
-    ["team-chat", "https://apps.agent-native.com/chat", "Team Chat"],
-    ["design", "https://design.agent-native.com", "Design"],
-    ["clips", "https://clips.agent-native.com", "Clips"],
+    ["mail", "/download/", "Mail"],
+    ["calendar", "/download/", "Calendar"],
+    ["content", "/download/", "Docs"],
+    ["team-chat", "/download/", "Team Chat"],
+    ["design", "/download/", "Design"],
+    ["clips", "/download/", "Clips"],
   ] as const)(
     "uses the launch destination and screenshots for %s",
     (slug: LaunchAppSlug, href, name) => {
@@ -93,10 +109,14 @@ describe("TemplateCard cutover", () => {
         Array.from(container.querySelectorAll("img"), (image) =>
           image.getAttribute("src"),
         ),
-      ).toEqual([
-        `/app-launch-screenshots/${slug}-dark.webp`,
-        `/app-launch-screenshots/${slug}-light.webp`,
-      ]);
+      ).toEqual(
+        slug === "clips"
+          ? [TEMPLATE_SCREENSHOTS.clips.dark, TEMPLATE_SCREENSHOTS.clips.light]
+          : [
+              `/app-launch-screenshots/${slug}-dark.webp`,
+              `/app-launch-screenshots/${slug}-light.webp`,
+            ],
+      );
     },
   );
 });

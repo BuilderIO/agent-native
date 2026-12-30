@@ -1,0 +1,40 @@
+---
+title: "CLI クイックスタート"
+description: "ターミナルのコマンド 1 つで、オープンソースアプリに Mod を追加します。"
+---
+
+# CLI クイックスタート {#mod-cli}
+
+ターミナルからオープンソースアプリに Mod を追加します。コーディングエージェントを使っている場合は、[Skills](/docs/skills/) が代わりに実行します。
+
+[Node.js](https://nodejs.org/) 22.18 以降と、名前とメールを設定した [Git](https://git-scm.com/) が必要です。
+
+## Mod を追加してアプリを開く {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+**Enter** を押すと新しいコピーがインストールされ、ブラウザーで Mod 入りの Excalidraw が開きます。**Ctrl+C** で止められるようにするには `--foreground` を付けます。
+
+![オレゴン海岸の旅の Excalidraw ボードに貼り付けた表。](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## ほかの Mod を探す {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## 削除する {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+詳しくは[アプリと Mod の管理](/docs/mod-cli-manage/)か [CLI リファレンス](/docs/mod-cli-reference/)をご覧ください。
+
+## うまくいかないとき {#if-something-goes-wrong}
+
+- `an-mod requires Node.js 22.18.0 or newer.` Node.js を更新して、もう一度実行します。
+- 追加のツールが必要なアプリもあります。Ghostty には Xcode と Zig、PhotoCraft には Rust が必要です。
+- Windows では、Excalidraw に Node.js 22 と Yarn 1.22.22 も必要です。

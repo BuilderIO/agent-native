@@ -446,6 +446,12 @@ const messages = {
       "Views, completion, and viewer details are visible to editors of this clip.",
   },
   sharePage: {
+    preparingCopy: "Preparing this clip",
+    preparingCopyMessage: "Playback will start when the clip is ready.",
+    failedCopy: "This clip isn't available right now.",
+    failedCopyMessage: "Its owner can try again.",
+    preparingForViewers: "Preparing the trimmed video for viewers…",
+    failedForViewers: "The trimmed video couldn’t be prepared for viewers.",
     beingEdited: "Being edited",
     beingEditedMessage:
       "The owner is making changes to this clip. The link will start working again when they have finished.",
@@ -1207,6 +1213,9 @@ const messages = {
     clear: "Clear filters",
   },
   libraryGrid: {
+    addToSpace: "Add to space",
+    addedToSpace: "Added to space ({{count}})",
+    addToSpaceFailed: "Couldn’t add to space ({{count}})",
     spaceRoot: "Space root",
     libraryRoot: "Library root",
     engagement: "Engagement",
@@ -1256,8 +1265,6 @@ const messages = {
     title: "Stitch recordings",
     pickAtLeastTwo: "Pick at least 2 recordings to stitch together",
     videoUrlMissing: "One or more recordings don't have a ready video URL yet",
-    connectStorage:
-      "Use Builder.io storage (free tier storage + AI) or S3-compatible storage before stitching recordings.",
     created: "Stitched recording created",
     timeout:
       "Combining recordings timed out. Try shorter recordings or try again.",
@@ -1269,6 +1276,11 @@ const messages = {
     titleLabel: "Title",
     combining:
       "Combining with ffmpeg.wasm — {{progress}}%. Large stitches may take a minute.",
+    redactionsPending:
+      "{{title}} has pending redactions. Apply or discard them before stitching.",
+    uploading: "Uploading — {{progress}}%.",
+    combiningWithoutProgress:
+      "Combining with ffmpeg.wasm. Large stitches may take a minute.",
     combine: "Combine",
   },
   inviteDialog: {
@@ -1396,6 +1408,10 @@ const messages = {
     restartShortcut: "Restart (⌥⇧R)",
     restartQuestion: "Delete this recording and start over?",
     restartConfirm: "Restart",
+    microphoneOff: "Microphone is off",
+    microphoneOffShort: "Mic off",
+    microphoneSilent: "No microphone audio detected",
+    microphoneSilentShort: "No mic sound",
   },
   countdownOverlay: {
     startsIn: "Recording starts in {{count}}",
@@ -1430,6 +1446,7 @@ const messages = {
     transcript: "Transcript",
     comment: "Comment",
     titleOrDescription: "Title or description",
+    meaning: "Related by meaning",
     matchAt: "Match at {{time}} in video",
   },
   organizationSwitcher: {
@@ -1547,6 +1564,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Delete space",
     renameSpace: "Rename space",
+    nameTaken: "A space with this name already exists in this organization.",
     deleteTitle: 'Delete "{{name}}"?',
     deleteDescription:
       "This will delete the space and remove it from all recordings. This action cannot be undone.",
@@ -1693,6 +1711,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copy chapters",
+    loopSelection: "Loop selection",
+    stopLoop: "Stop looping",
     add: "Add chapters",
     editLabel: "Edit chapters",
     placeholder: "0:00 Introduction\n1:30 Next section",
@@ -2217,6 +2239,7 @@ const messages = {
     flowSavingHistory: "Saving to history…",
     flowPasted: "Pasted",
     flowCopied: "Copied to clipboard",
+    flowAlsoOnClipboard: "Also copied to your clipboard",
     flowPastedHistoryFailed: "Pasted, but history wasn’t saved",
     flowCopiedHistoryFailed: "Copied, but history wasn’t saved",
     flowHistoryNotSaved: "Dictation history wasn’t saved",

@@ -30,6 +30,36 @@ export function betaSiteIds(repoRoot = REPO_ROOT): string[] {
   return sites.map(({ id }) => id);
 }
 
+/**
+ * The configured sites named in a comma-separated request, in configured
+ * order. Throws on an unknown or empty request so a typo can neither publish
+ * every site nor succeed while publishing none.
+ */
+export function requestedBetaSites(
+  requested: string,
+  repoRoot = REPO_ROOT,
+): string[] {
+  const sites = betaSiteIds(repoRoot);
+  const names = new Set(
+    requested
+      .split(",")
+      .map((name) => name.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  if (names.size === 0) {
+    throw new Error(
+      `No beta site ids requested. Valid ids: ${sites.join(", ")}.`,
+    );
+  }
+  const unknown = [...names].filter((name) => !sites.includes(name));
+  if (unknown.length > 0) {
+    throw new Error(
+      `Unknown beta site(s): ${unknown.join(", ")}. Valid ids: ${sites.join(", ")}.`,
+    );
+  }
+  return sites.filter((site) => names.has(site));
+}
+
 function workspaceDirForPath(file: string): string | undefined {
   const [parent, name] = file.split("/");
   if (!name || (parent !== "packages" && parent !== "templates")) {
@@ -160,13 +190,25 @@ function main(): void {
   const basesFile = argumentValue("--site-bases");
   const source = argumentValue("--source");
   if (basesFile && !source) throw new Error("--site-bases requires --source.");
+  const requested = process.argv.includes("--sites")
+    ? (argumentValue("--sites") ?? "")
+    : undefined;
+  if (requested !== undefined && basesFile) {
+    throw new Error("--sites and --site-bases are mutually exclusive.");
+  }
   const bases = basesFile
     ? (JSON.parse(readFileSync(basesFile, "utf8")) as SiteBases)
     : null;
   const sites =
-    bases && source
-      ? betaSitesToPublish(bases, gitRelation(source), gitChangedSince(source))
-      : betaSiteIds();
+    requested !== undefined
+      ? requestedBetaSites(requested)
+      : bases && source
+        ? betaSitesToPublish(
+            bases,
+            gitRelation(source),
+            gitChangedSince(source),
+          )
+        : betaSiteIds();
   const matrix = { include: sites.map((site) => ({ site })) };
   const outputPath = argumentValue("--github-output");
   if (outputPath) {

@@ -59,7 +59,9 @@ export interface UpdateDocumentResponseLineage {
   editGeneration?: CapturedValue<number>;
   discardedGeneration?: CapturedValue<number>;
   attemptIdHash?: CapturedValue<string>;
-  attemptResult?: CapturedValue<"applied" | "replayed">;
+  attemptResult?: CapturedValue<
+    "applied" | "replayed" | "live_copy" | "displaced-preserved"
+  >;
   attemptRevision?: CapturedValue<CapturedRevision>;
   bodyIntentOutcome?: CapturedValue<"applied" | "displaced-preserved">;
   correlatedRequestGeneration?: CapturedValue<number>;
@@ -211,7 +213,9 @@ function correlateRequestGeneration(
   request: UpdateDocumentRequestLineage,
   status: number,
   responseAttemptId: CapturedValue<string>,
-  attemptResult: CapturedValue<"applied" | "replayed">,
+  attemptResult: CapturedValue<
+    "applied" | "replayed" | "live_copy" | "displaced-preserved"
+  >,
   responseState: PayloadState,
 ): CapturedValue<number> {
   const generation = request.editorEditGeneration;
@@ -346,12 +350,21 @@ export class SaveLineageCapture {
         : state;
     const attempt = nestedObject(object, state, "browserSaveAttempt");
     const intent = nestedObject(object, state, "bodyIntentOutcome");
-    const attemptResult = field<"applied" | "replayed">(
+    const attemptResult = field<
+      "applied" | "replayed" | "live_copy" | "displaced-preserved"
+    >(
       attempt.object,
       attempt.state,
       "result",
-      (value): CapturedValue<"applied" | "replayed"> =>
-        value === "applied" || value === "replayed"
+      (
+        value,
+      ): CapturedValue<
+        "applied" | "replayed" | "live_copy" | "displaced-preserved"
+      > =>
+        value === "applied" ||
+        value === "replayed" ||
+        value === "live_copy" ||
+        value === "displaced-preserved"
           ? { state: "valid", value }
           : { state: "invalid" },
     );

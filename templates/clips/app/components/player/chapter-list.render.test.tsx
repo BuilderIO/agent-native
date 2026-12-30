@@ -10,7 +10,8 @@ const mutationState = vi.hoisted(() => ({ pending: false }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
-vi.mock("@agent-native/core/client/hooks", () => ({
+vi.mock("@agent-native/core/client/hooks", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/hooks")>()),
   useActionMutation: () => ({
     mutate: vi.fn(),
     isPending: mutationState.pending,
@@ -68,6 +69,37 @@ function rows() {
 }
 
 describe("ChapterList", () => {
+  it("adds and removes the chapter command on guest updates while mounted", () => {
+    render(
+      <ChapterList
+        {...baseProps}
+        chapters={chapters}
+        editsJson={editsWithCut}
+      />,
+    );
+    const apply = (ids: string[]) =>
+      act(() => {
+        vi.stubGlobal("__agentNativeStarterMods", ids);
+        window.dispatchEvent(new Event("agent-native:starter-mods"));
+      });
+    try {
+      for (const ids of [
+        [],
+        ["clips-loop-selection"],
+        ["clips-copy-chapters"],
+        ["clips-copy-chapters", "clips-loop-selection"],
+        [],
+      ]) {
+        apply(ids);
+        expect(container.textContent.includes("chapterList.copyChapters")).toBe(
+          ids.includes("clips-copy-chapters"),
+        );
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("opens a requested edit after an in-flight save finishes", () => {
     const props = {
       ...baseProps,

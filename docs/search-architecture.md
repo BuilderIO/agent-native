@@ -48,6 +48,18 @@ namespaced tables; this layer adds its own fixed tables.
   the change feed, and hybrid search in Content's `search-documents`, which
   fuses word and meaning matches. Organizations can turn it off (see
   [Meaning lane](#meaning-lane)).
+- **Clips:** registers three kinds of item in
+  `templates/clips/server/db/search.ts`, with change capture as migrations
+  114 to 120: recordings (title and description), transcripts (filed under
+  their recording's id, with no title, so renaming a recording doesn't embed
+  its transcript again, and whole: `semanticChunkLimit` 160, about three hours
+  of talk), and meetings (title, AI summary and the owner's notes).
+  `search-recordings` and `search-meetings` read them as Content does, with
+  hybrid search, and fall back to their old scans while the index builds. They
+  keep their own access rules and check each meaning match against them; the
+  index only proposes candidates. Comments, attendees and dictations are
+  still scanned. A meaning match opens a recording at its start, since the
+  index doesn't say where in a transcript it matched.
 - **Not built yet:** the `searchResources` library call, `createSearchAction`,
   the per-app `search` action, cursors, chunks and passage snippets, audience
   tokens, `ts_rank_cd` ordering, the `search_vocabulary` table and typo
@@ -527,9 +539,11 @@ OpenAI's `text-embedding-3-small`.
   another later embeds every page again.
 - **Room for searches.** A family can set `documentBudget`: how many indexing
   calls its credentials may make in a window, and the account the provider
-  counts them against. Builder's family allows two calls a minute per key,
-  out of the three a minute its gateway allowed a free space, keyed by a hash
-  of the key rather than the key. Every drain on every server takes each call
+  counts them against. Builder's text model allows 20 calls a minute per key,
+  each up to 32 chunks, and its multimodal model two, out of the three a
+  minute its gateway allowed a free space in testing. Each is keyed by a
+  hash of the key rather than the key, and counted apart, since they reach
+  different providers. Every drain on every server takes each call
   from that budget, through the shared provider budgets in
   `provider-api/provider-budget.ts`, so indexing stays below the provider's
   rate limit and searches have room. That's headroom, not a promise: the
@@ -544,7 +558,15 @@ OpenAI's `text-embedding-3-small`.
   it. The budget's capacity and window are part of its key, so a release that
   changes them starts counting afresh.
 - **Chunks.** About 1,200 characters each, cut at sentence ends and led by the
-  title and summary (cut to 400 characters), with at most 12 per page. A page
+  title and summary (cut to 400 characters), with at most 12 per page. A
+  registration with long text, such as call transcripts, raises that with
+  `semanticChunkLimit` (at most 200, about three hours of talk). A page with
+  more chunks than one call carries is embedded in several calls, sent
+  together and taken from the provider's budget together, so it gets them all
+  or waits whole. A model is held to what it sends in eight calls and one
+  window of its budget, never fewer than 12 chunks: one that takes a single
+  input a call embeds 12 as before. Searches on such a registration read 200
+  chunk matches instead of 100, so a few long pages can't fill them. A page
   scores as its best chunk. A resource whose `load` returns `semantic: false`,
   such as a trashed or hidden Content page, stays in the word index but isn't
   embedded, and its vectors are deleted; restoring it embeds it again.
@@ -582,7 +604,11 @@ OpenAI's `text-embedding-3-small`.
   minutes; a check that fails isn't remembered, so the next drain or search
   checks again.
 - **Provider.** Pages embed with the organization's embedding family, Builder's
-  gateway by default. A page with no organization, such as one in a personal
+  gateway by default. The lane embeds text alone, so it asks for Builder's
+  text model (`builder-text-embedding`, OpenAI's `text-embedding-3-small` at
+  1,024 dimensions) rather than the multimodal one callers with images keep
+  (`builder-multimodal-embedding`, voyage-multimodal-3.5); other providers'
+  families are the same for both. A page with no organization, such as one in a personal
   space, embeds as its owner, whose credentials resolve to their active
   organization (else their first), so that organization's provider embeds it.
   With no provider, the row records `no-provider` and keeps any vectors it
@@ -623,10 +649,13 @@ OpenAI's `text-embedding-3-small`.
   ids in order, `off`, or `unavailable` with a reason: `no-provider`,
   `no-vector-store` or `error`.
 - **The similarity floor.** Each model scores on its own scale, so each family
-  sets its own floor, from an eval run. Builder's model and
-  voyage-multimodal-3.5 use 0.30. On the question-search eval corpus, every
-  judged page scored 0.326 or more, and no off-topic question scored above
-  0.250. Gemini and Cohere have none yet and keep every match.
+  sets its own floor, from an eval run over the question-search eval's 116
+  invented pages, 56 judged searches and 12 off-topic questions. Builder's
+  multimodal model and voyage-multimodal-3.5 use 0.30: every judged page
+  scored 0.326 or more, and no off-topic question scored above 0.250.
+  Builder's text model uses 0.22: every judged page scored 0.248 or more (the
+  typo "roadmpa"; the next lowest was 0.302), and no off-topic question scored
+  above 0.192. Gemini and Cohere have none yet and keep every match.
 
 ### Hybrid search in Content
 

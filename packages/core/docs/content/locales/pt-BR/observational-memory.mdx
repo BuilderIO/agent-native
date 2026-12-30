@@ -5,7 +5,7 @@ description: "Compactação de três camadas em segundo plano (brutos recentes �
 
 # Memória Observacional
 
-Um thread de agente de longa duração acumula uma enorme transcrição: cada mensagem, cada chamada de ferramenta, cada resultado. Repetir toda a história no modelo em cada turno é caro e eventualmente acaba com a janela de contexto. A **Memória Observacional (OM)** compacta a parte mais antiga de um thread longo em um resumo datado e em camadas para que o modelo ainda saiba o que aconteceu (por apenas uma fração do custo do token), enquanto as curvas mais recentes permanecem textuais.
+Um thread de agente de longa duração acumula uma enorme transcrição: cada mensagem, cada chamada de ferramenta, cada resultado. Repetir toda a história no modelo em cada turno é caro e eventualmente acaba com a janela de contexto. A **Memória Observacional (OM)** compacta a parte mais antiga de um thread longo em um resumo datado e em camadas para que o modelo ainda saiba o que aconteceu (por apenas uma fração do custo do token), enquanto os turnos mais recentes permanecem textuais.
 
 OM é totalmente automático e com escopo definido pelo proprietário. **Threads curtos não são afetados**: até que um thread ultrapasse o primeiro limite de compactação, o OM é autônomo e o contexto é, byte por byte, o que seria sem ele.
 
@@ -19,7 +19,7 @@ OM representa um fio longo em três camadas, do mais destilado ao mais recente:
 | **Observações**               | Entradas densas e datadas que reúnem uma série de mensagens brutas em um registro compacto do que aconteceu.                |
 | **Mensagens brutas recentes** | Os últimos N turnos são mantidos **literalmente** — nunca dobrados — para que o agente sempre veja o contexto mais recente. |
 
-<Diagram id="doc-block-19rljfz" title={"Três níveis, destilados até recentes"} summary={"O prefixo mais antigo se transforma em observações datadas e uma reflexão de arco longo; apenas as voltas mais recentes permanecem textuais."}>
+<Diagram id="doc-block-19rljfz" title={"Três níveis, destilados até recentes"} summary={"O prefixo mais antigo se transforma em observações datadas e uma reflexão de arco longo; apenas os turnos mais recentes permanecem textuais."}>
 
 ```html
 <div class="om">
@@ -73,12 +73,12 @@ Em cada turno, o lado de leitura os reúne em um único bloco `[Observational Me
 
 ## Como a compactação é executada {#compaction}
 
-Duas passagens são executadas como uma etapa de **disparar e esquecer, melhor esforço** _após_ uma curva limpa, para que nunca adicionem latência à resposta visível do usuário e qualquer falha seja engolida:
+Duas passagens são executadas como uma etapa de **disparar e esquecer, melhor esforço** _após_ um turno limpo, para que nunca adicionem latência à resposta visível do usuário e qualquer falha seja engolida:
 
 1. **Observador** — quando as mensagens _não observadas_ de um thread excedem o limite do token de observação, ele as agrupa em uma única entrada de observação densa.
 2. **Refletor** — quando o próprio registro de observação persistente excede o limite do token de reflexão, condensa as observações em uma reflexão de nível superior.
 
-<Diagram id="doc-block-udy915" title={"Dois passes de melhor esforço após uma curva limpa"} summary={"Cada operação autônoma passa abaixo de seu limite, portanto, operar o compactador a cada curva é barato. As falhas são engolidas e nunca adicionam latência."}>
+<Diagram id="doc-block-udy915" title={"Dois passes de melhor esforço após um turno limpo"} summary={"Cada operação autônoma passa abaixo de seu limite, portanto, operar o compactador a cada turno é barato. As falhas são engolidas e nunca adicionam latência."}>
 
 ```html
 <div class="om-pass">
@@ -126,7 +126,7 @@ Duas passagens são executadas como uma etapa de **disparar e esquecer, melhor e
 
 </Diagram>
 
-Ambos passam no modo autônomo abaixo de seus limites, portanto, chamar o compactador após cada curva é barato. Como o OM substitui o prefixo bruto volátil por texto compactado estável, ele também mantém o prompt **cache-stable** em voltas de um thread longo.
+Ambos passam no modo autônomo abaixo de seus limites, portanto, chamar o compactador após cada turno é barato. Como o OM substitui o prefixo bruto volátil por texto compactado estável, ele também mantém o prompt **cache-stable** ao longo dos turnos de um thread longo.
 
 Os dados do OM residem no próprio banco de dados SQL do aplicativo, com escopo definido para o proprietário (e organização, quando presente) — o mesmo modelo de escopo do restante da estrutura. Ele nunca é compartilhado entre os usuários.
 

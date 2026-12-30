@@ -9,11 +9,11 @@ import {
   type ActivityNotificationResult,
 } from "@agent-native/core/server";
 import { filterRecipientsByResourceAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 
 import { commentAttributionMessagesByLocale } from "../../shared/comment-attribution-messages.js";
 import { CONTENT_USER_PREFS_KEY } from "../../shared/content-user-prefs.js";
-import { getDb, schema } from "../db/index.js";
+import { getDb } from "../db/index.js";
+import { readDocumentCommentRows } from "./document-comment-store.js";
 import {
   CONTENT_DOCUMENT_COMMENT_EMAIL_ID,
   CONTENT_DOCUMENT_MENTION_EMAIL_ID,
@@ -41,15 +41,7 @@ async function threadParticipants(
   documentId: string,
   threadId: string,
 ): Promise<string[]> {
-  const rows = await getDb()
-    .select({ authorEmail: schema.documentComments.authorEmail })
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.threadId, threadId),
-      ),
-    );
+  const rows = await readDocumentCommentRows(getDb(), { documentId, threadId });
   return rows.map((row) => row.authorEmail);
 }
 

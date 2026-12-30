@@ -19,7 +19,7 @@ import {
   utcDate,
   type ItemRef,
 } from "./daily-metrics.js";
-import { sitePageRegex } from "./search-console.js";
+import { newSearchConsolePage, sitePageRegex } from "./search-console.js";
 
 export const SEARCH_CONSOLE_DAILY_ROW_LIMIT = 50_000;
 const MAX_ROWS_PER_DAY = 2 * SEARCH_CONSOLE_DAILY_ROW_LIMIT;
@@ -142,24 +142,9 @@ export const searchConsoleQueriesStep: ContentStep = {
             owned.set(key, siteIndex);
             let item: ItemRef | undefined = byKey.get(key);
             if (!item) {
-              const [url = page] = page.split("#");
-              const created: StoredContentItem = {
-                source: "search_console",
-                externalId: key,
-                url,
-                publishedAt: null,
-              };
+              const created = newSearchConsolePage(key, page, site.siteUrl);
               byKey.set(key, created);
-              newPages.set(key, {
-                source: "search_console",
-                externalId: key,
-                url,
-                title: null,
-                author: null,
-                authors: [],
-                publishedAt: null,
-                metadata: { siteUrl: site.siteUrl },
-              });
+              newPages.set(key, created);
               item = created;
             }
             const itemKey = `${item.source}\u0000${item.externalId}`;

@@ -44,7 +44,7 @@ function sanitizeSvgMarkup(svg: string): string {
   for (const element of Array.from(doc.querySelectorAll("*"))) {
     for (const attr of Array.from(element.attributes)) {
       const name = attr.name.toLowerCase();
-      const value = attr.value.trim().toLowerCase();
+      const value = attr.value.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
       if (
         name.startsWith("on") ||
         ((name === "href" || name.endsWith(":href")) &&

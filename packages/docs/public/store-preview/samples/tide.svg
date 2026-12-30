@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="408" viewBox="0 0 560 408" font-family="system-ui, sans-serif">
+  <title>Tide Study · First measure</title>
+  <desc>Each column is one beat. C, E, G and A rise two semitones to D, F sharp, A and B.</desc>
+  <rect width="560" height="408" rx="20" fill="#fbf7ed"/>
+  <g font-size="20" font-weight="600" fill="#1c343a">
+    <rect x="24" y="24" width="20" height="20" rx="5" fill="#35566a"/>
+    <text x="54" y="41">Original</text>
+    <rect x="220" y="24" width="20" height="20" rx="5" fill="#006e60"/>
+    <text x="250" y="41">Up a major second</text>
+  </g>
+  <g fill="#e8e5db">
+    <path d="M24 84h512v25H24zM24 134h512v25H24zM24 184h512v25H24zM24 259h512v25H24zM24 309h512v25H24z"/>
+  </g>
+  <g stroke="#cac7bd" stroke-width="1" fill="none">
+    <path d="M24 59h512v300H24zM152 59v300M280 59v300M408 59v300"/>
+  </g>
+  <g fill="#35566a">
+    <rect x="33" y="335" width="110" height="23" rx="5"/>
+    <rect x="161" y="235" width="110" height="23" rx="5"/>
+    <rect x="289" y="160" width="110" height="23" rx="5"/>
+    <rect x="417" y="110" width="110" height="23" rx="5"/>
+  </g>
+  <g fill="#006e60">
+    <rect x="33" y="285" width="110" height="23" rx="5"/>
+    <rect x="161" y="185" width="110" height="23" rx="5"/>
+    <rect x="289" y="110" width="110" height="23" rx="5"/>
+    <rect x="417" y="60" width="110" height="23" rx="5"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-size="18" font-weight="600">
+    <text x="88" y="353">C</text><text x="88" y="303">D</text>
+    <text x="216" y="253">E</text><text x="216" y="203">F♯</text>
+    <text x="344" y="178">G</text><text x="344" y="128">A</text>
+    <text x="472" y="128">A</text><text x="472" y="78">B</text>
+  </g>
+  <g fill="#495762" text-anchor="middle" font-size="18">
+    <text x="88" y="389">Beat 1</text><text x="216" y="389">Beat 2</text>
+    <text x="344" y="389">Beat 3</text><text x="472" y="389">Beat 4</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-preview-breakpoints",
+  "app": "openpencil",
+  "title": "Preview breakpoints",
+  "description": "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
+  "summary": "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Select one auto-layout frame and choose View > Preview breakpoints. Compare Phone (390 px), Tablet (768 px) and Desktop (1280 px). Press Escape to return to editing."
+  }
+}

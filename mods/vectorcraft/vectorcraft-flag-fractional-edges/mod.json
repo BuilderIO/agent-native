@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vectorcraft-flag-fractional-edges",
+  "app": "vectorcraft",
+  "title": "Flag fractional edges",
+  "description": "List shapes whose edges land between whole pixels at your export scale before you export.",
+  "summary": "List shapes whose edges land between whole pixels at your export scale before you export.",
+  "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Flag Fractional Edges command to the VectorCraft File > Export menu. At the document's saved export scale (1x when none is saved), check the selected objects, or every object when nothing is selected, and flag each whose left, top, right or bottom edge lands between whole output pixels. Outline the flagged objects on the canvas, mark the fractional edges, and name each object with how far its edges are off, with the full list in the status bar tooltip. Keep it read-only: never snap or edit anything, clear the marks on Escape, a selection change or a document change, and draw nothing when it is off."
+  }
+}

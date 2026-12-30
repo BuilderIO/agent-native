@@ -1,0 +1,49 @@
+app,task,round,ms
+Firefox,"Open a manual with 36,000 entries and jump to the end",1,1421
+Firefox,"Open a manual with 36,000 entries and jump to the end",2,1393
+Firefox,"Open a manual with 36,000 entries and jump to the end",3,1379
+Firefox,"Open a manual with 36,000 entries and jump to the end",4,1416
+Firefox,"Search and sort 2.4 million stock records into a table",1,1992
+Firefox,"Search and sort 2.4 million stock records into a table",2,1958
+Firefox,"Search and sort 2.4 million stock records into a table",3,1890
+Firefox,"Search and sort 2.4 million stock records into a table",4,1907
+Firefox,"Draw 3,072 pictures as one sheet of thumbnails",1,814
+Firefox,"Draw 3,072 pictures as one sheet of thumbnails",2,748
+Firefox,"Draw 3,072 pictures as one sheet of thumbnails",3,663
+Firefox,"Draw 3,072 pictures as one sheet of thumbnails",4,679
+Brave,"Open a manual with 36,000 entries and jump to the end",1,2731.8
+Brave,"Open a manual with 36,000 entries and jump to the end",2,2627
+Brave,"Open a manual with 36,000 entries and jump to the end",3,2732.3
+Brave,"Open a manual with 36,000 entries and jump to the end",4,2644.4
+Brave,"Search and sort 2.4 million stock records into a table",1,3175.6
+Brave,"Search and sort 2.4 million stock records into a table",2,3045.9
+Brave,"Search and sort 2.4 million stock records into a table",3,3136
+Brave,"Search and sort 2.4 million stock records into a table",4,3031.6
+Brave,"Draw 3,072 pictures as one sheet of thumbnails",1,4373.4
+Brave,"Draw 3,072 pictures as one sheet of thumbnails",2,4438.7
+Brave,"Draw 3,072 pictures as one sheet of thumbnails",3,4385.8
+Brave,"Draw 3,072 pictures as one sheet of thumbnails",4,4425.5
+Zen,"Open a manual with 36,000 entries and jump to the end",1,1372
+Zen,"Open a manual with 36,000 entries and jump to the end",2,1320
+Zen,"Open a manual with 36,000 entries and jump to the end",3,1336
+Zen,"Open a manual with 36,000 entries and jump to the end",4,1381
+Zen,"Search and sort 2.4 million stock records into a table",1,1981
+Zen,"Search and sort 2.4 million stock records into a table",2,1898
+Zen,"Search and sort 2.4 million stock records into a table",3,2051
+Zen,"Search and sort 2.4 million stock records into a table",4,1969
+Zen,"Draw 3,072 pictures as one sheet of thumbnails",1,662
+Zen,"Draw 3,072 pictures as one sheet of thumbnails",2,729
+Zen,"Draw 3,072 pictures as one sheet of thumbnails",3,677
+Zen,"Draw 3,072 pictures as one sheet of thumbnails",4,644
+Chromium,"Open a manual with 36,000 entries and jump to the end",1,3734.1
+Chromium,"Open a manual with 36,000 entries and jump to the end",2,3451.7
+Chromium,"Open a manual with 36,000 entries and jump to the end",3,3771.6
+Chromium,"Open a manual with 36,000 entries and jump to the end",4,3459.3
+Chromium,"Search and sort 2.4 million stock records into a table",1,4256.3
+Chromium,"Search and sort 2.4 million stock records into a table",2,3775.8
+Chromium,"Search and sort 2.4 million stock records into a table",3,4481.7
+Chromium,"Search and sort 2.4 million stock records into a table",4,3778.4
+Chromium,"Draw 3,072 pictures as one sheet of thumbnails",1,4391.8
+Chromium,"Draw 3,072 pictures as one sheet of thumbnails",2,4438.6
+Chromium,"Draw 3,072 pictures as one sheet of thumbnails",3,4425.8
+Chromium,"Draw 3,072 pictures as one sheet of thumbnails",4,4363.8

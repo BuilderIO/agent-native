@@ -114,7 +114,7 @@ Panel JSON:
 ```json
 {
   "title": "Daily pageviews",
-  "sql": "SELECT date_trunc('day', timestamp) AS day, COUNT(*) AS pageviews FROM analytics_events WHERE event_name = 'pageview' GROUP BY 1 ORDER BY 1",
+  "sql": "SELECT date_trunc('day', timestamp::timestamptz) AS day, COUNT(*) AS pageviews FROM analytics_events WHERE event_name = 'pageview' GROUP BY 1 ORDER BY 1",
   "source": "first-party",
   "chartType": "line"
 }
@@ -123,7 +123,7 @@ Panel JSON:
 Resulting embed:
 
 ```embed
-src: /chart?panel=eyJ0aXRsZSI6IkRhaWx5IHBhZ2V2aWV3cyIsInNxbCI6IlNFTEVDVCBkYXRlX3RydW5jKCdkYXknLCB0aW1lc3RhbXApIEFTIGRheSwgQ09VTlQoKikgQVMgcGFnZXZpZXdzIEZST00gYW5hbHl0aWNzX2V2ZW50cyBXSEVSRSBldmVudF9uYW1lID0gJ3BhZ2V2aWV3JyBHUk9VUCBCWSAxIE9SREVSIEJZIDEiLCJzb3VyY2UiOiJmaXJzdC1wYXJ0eSIsImNoYXJ0VHlwZSI6ImxpbmUifQ
+src: /chart?panel=eyJ0aXRsZSI6IkRhaWx5IHBhZ2V2aWV3cyIsInNxbCI6IlNFTEVDVCBkYXRlX3RydW5jKCdkYXknLCB0aW1lc3RhbXA6OnRpbWVzdGFtcHR6KSBBUyBkYXksIENPVU5UKCopIEFTIHBhZ2V2aWV3cyBGUk9NIGFuYWx5dGljc19ldmVudHMgV0hFUkUgZXZlbnRfbmFtZSA9ICdwYWdldmlldycgR1JPVVAgQlkgMSBPUkRFUiBCWSAxIiwic291cmNlIjoiZmlyc3QtcGFydHkiLCJjaGFydFR5cGUiOiJsaW5lIn0
 title: Daily pageviews
 height: 320
 ```

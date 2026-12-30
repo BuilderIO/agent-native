@@ -1,0 +1,19 @@
+app,task,round,ms
+MarkText,"Cut a 1,828,228-byte Markdown book and save it",1,3550
+MarkText,"Cut a 1,828,228-byte Markdown book and save it",2,3454
+MarkText,"Cut a 1,828,228-byte Markdown book and save it",3,3569
+MarkText,Export the book as HTML,1,456
+MarkText,Export the book as HTML,2,456
+MarkText,Export the book as HTML,3,456
+MarkText,Export the book as PDF,1,1810
+MarkText,Export the book as PDF,2,1760
+MarkText,Export the book as PDF,3,1810
+Zettlr,"Cut a 1,828,228-byte Markdown book and save it",1,303
+Zettlr,"Cut a 1,828,228-byte Markdown book and save it",2,303
+Zettlr,"Cut a 1,828,228-byte Markdown book and save it",3,303
+Zettlr,Export the book as HTML,1,4564
+Zettlr,Export the book as HTML,2,4563
+Zettlr,Export the book as HTML,3,4664
+Zettlr,Export the book as PDF,1,5715
+Zettlr,Export the book as PDF,2,5715
+Zettlr,Export the book as PDF,3,5716

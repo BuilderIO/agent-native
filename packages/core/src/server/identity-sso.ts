@@ -17,6 +17,7 @@ import {
   normalizeAppPath,
   SIGN_IN_ENTRY_PATH,
 } from "../shared/sign-in-journey.js";
+import { isEmailDerivedName } from "../user-profile/shared.js";
 import { getConfiguredAppBasePath } from "./app-base-path.js";
 import {
   addSignupAttributionHeader,
@@ -639,6 +640,19 @@ export async function ensureIdentityUser(
 
   if (!existing?.user?.id) {
     throw new Error("Local account could not be resolved.");
+  }
+
+  // Signup seeds the email's local part when the authority sent no name; a
+  // later sign-in that carries the real one replaces only that placeholder,
+  // never a name the person chose here.
+  const authorityName = name?.trim();
+  if (
+    authorityName &&
+    adapter.updateUser &&
+    isEmailDerivedName(existing.user.name, email) &&
+    !isEmailDerivedName(authorityName, email)
+  ) {
+    await adapter.updateUser(existing.user.id, { name: authorityName });
   }
 
   let emailVerified = existing.user.emailVerified === true;

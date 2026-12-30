@@ -24,6 +24,7 @@ const { values } = parseArgs({
     height: { type: "string" },
     "image-mp": { type: "string" },
     "images-per-screen": { type: "string" },
+    "html-padding-kib": { type: "string" },
     loops: { type: "string" },
     style: { type: "string" },
     "unique-images": { type: "boolean", default: false },
@@ -65,6 +66,11 @@ const imagesPerScreen = Math.floor(
   ),
 );
 const loops = Math.floor(positive("loops", values.loops, BASELINE.loops, 0));
+const htmlPaddingKiB = Math.floor(
+  positive("html-padding-kib", values["html-padding-kib"], 0, 0),
+);
+const htmlPadding =
+  htmlPaddingKiB > 0 ? `<!--${"x".repeat(htmlPaddingKiB * 1024)}-->` : "";
 const textKb = positive("text-kb", values["text-kb"], 0, 0);
 const textScreens = Math.min(
   screens,
@@ -272,7 +278,7 @@ ${prose ? `  .doc { margin: 8px; white-space: pre-wrap; font: 16px/1.5 Georgia, 
 <div id="spin"></div>
 ${nodes.join("\n")}
 ${images}${doc ? `\n${doc}` : ""}
-${script}
+${script}${htmlPadding}
 </body>
 </html>`;
 }
@@ -361,5 +367,5 @@ writeFileSync(
   }),
 );
 console.log(
-  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen${style === "none" ? "" : `, style ${style}`}${uniqueImages ? ", unique images" : ""}${textKb > 0 ? `, ${textKb} KB text in ${textScreens} screens` : ""}`,
+  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen${style === "none" ? "" : `, style ${style}`}${uniqueImages ? ", unique images" : ""}${textKb > 0 ? `, ${textKb} KB text in ${textScreens} screens` : ""}, ${htmlPaddingKiB} KiB HTML padding/screen`,
 );

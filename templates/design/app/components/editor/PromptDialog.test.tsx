@@ -16,10 +16,12 @@ import {
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "../../lib/attachment-only-generation";
 import { MAX_UPLOAD_BYTES } from "../../lib/upload-limits";
 import PromptPopover from "./PromptDialog";
 
 interface ComposerStubProps {
+  toolbarSlot?: React.ReactNode;
   disabled?: boolean;
   submissionDisabled?: boolean;
   attachButton?: unknown;
@@ -114,6 +116,7 @@ vi.mock("@agent-native/toolkit/composer", () => ({
         data-disabled={String(Boolean(props.disabled))}
         data-layout-variant={props.layoutVariant}
       >
+        {props.toolbarSlot}
         <textarea
           ref={editorRef}
           data-testid="prompt-editor"
@@ -327,6 +330,47 @@ describe("PromptPopover lazy editor composer", () => {
 });
 
 describe("PromptPopover inline home", () => {
+  it("toggles Diverge in one click without changing the brief", async () => {
+    const onSubmit = vi.fn();
+    await renderPopover({
+      inline: true,
+      showDesignControls: true,
+      initialText: "Make a chart",
+      onSubmit,
+    });
+    const experiment = container?.querySelector<HTMLButtonElement>(
+      'button[aria-label="promptDialog.experiment"]',
+    );
+    if (!experiment) throw new Error("Missing Diverge toggle");
+    expect(
+      container?.querySelector(
+        'button[aria-label^="promptDialog.selectedStyle"]',
+      ),
+    ).toBeNull();
+    expect(experiment.getAttribute("aria-pressed")).toBe("false");
+    const toggle = () =>
+      act(async () => {
+        experiment.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, detail: 1 }),
+        );
+      });
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("false");
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    expect(onSubmit).not.toHaveBeenCalled();
+    const submit = container?.querySelector<HTMLButtonElement>(
+      '[data-testid="composer-submit"]',
+    );
+    if (!submit) throw new Error("Missing composer submit button");
+    await act(async () => submit.click());
+    expect(onSubmit).toHaveBeenCalledWith("Make a chart", [], {
+      designOptions: { experiment: true },
+    });
+  });
+
   it("renders the large home composer with dictation", async () => {
     await renderPopover({ inline: true });
     expect(mockComposer.current?.layoutVariant).toBe("hero");
@@ -577,6 +621,25 @@ describe("PromptPopover inline home", () => {
       [{ path: "/uploads/reference.png", size: 9 }],
       { ...options, contextItems: freshContext },
     );
+  });
+
+  it("does not restore the generated sentinel after a file-only submit fails", async () => {
+    const onSubmit = vi.fn().mockRejectedValue(new Error("submit failed"));
+    await renderPopover({ onSubmit });
+    const file = new File(["%PDF"], "brief.pdf", { type: "application/pdf" });
+
+    await act(async () => {
+      await expect(
+        mockComposer.current?.onSubmit(
+          "Use the attached context.",
+          [file],
+          [],
+          {},
+        ),
+      ).rejects.toThrow("submit failed");
+    });
+
+    expect(mockComposer.current?.initialText).toBe("");
   });
 
   it("rejects a combined over-limit selection before uploading attached batches", async () => {
@@ -1345,6 +1408,62 @@ describe("PromptPopover submit failure recovery", () => {
     expect(composer?.getAttribute("data-initial-text-key")).not.toBe("");
     expect(composer?.getAttribute("data-initial-text-key")).not.toBe("0");
   });
+
+  it.each([false, true])(
+    "restores an empty prompt when a file-only submission fails (inline %s)",
+    async (inline) => {
+      const onSubmit = vi.fn().mockRejectedValue(new Error("network down"));
+      await renderPopover({ onSubmit, inline });
+
+      await act(async () => {
+        await Promise.resolve(
+          mockComposer.current?.onSubmit(
+            ATTACHMENT_ONLY_MESSAGE,
+            [new File(["brief"], "brief.pdf", { type: "application/pdf" })],
+            [],
+            {},
+          ),
+        ).catch(() => {});
+      });
+
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      const composer = container?.querySelector(
+        '[data-testid="prompt-composer"]',
+      );
+      expect(composer?.getAttribute("data-initial-text")).toBe("");
+      expect(composer?.getAttribute("data-initial-text-key")).toMatch(
+        /^restore:/,
+      );
+    },
+  );
+
+  it.each([false, true])(
+    "restores typed text that matches the generated message (inline %s)",
+    async (inline) => {
+      const onSubmit = vi.fn().mockRejectedValue(new Error("network down"));
+      await renderPopover({ onSubmit, inline });
+      await act(async () => {
+        mockComposer.current?.onTextChange?.(ATTACHMENT_ONLY_MESSAGE);
+      });
+
+      await act(async () => {
+        await Promise.resolve(
+          mockComposer.current?.onSubmit(
+            ATTACHMENT_ONLY_MESSAGE,
+            [new File(["brief"], "brief.pdf", { type: "application/pdf" })],
+            [],
+            {},
+          ),
+        ).catch(() => {});
+      });
+
+      expect(
+        container
+          ?.querySelector('[data-testid="prompt-composer"]')
+          ?.getAttribute("data-initial-text"),
+      ).toBe(ATTACHMENT_ONLY_MESSAGE);
+    },
+  );
 
   it("does not surface a restore when onSubmit succeeds", async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);

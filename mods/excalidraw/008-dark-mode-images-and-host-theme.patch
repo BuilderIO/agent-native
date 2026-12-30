@@ -1,0 +1,1556 @@
+diff --git a/excalidraw-app/useHandleAppTheme.ts b/excalidraw-app/useHandleAppTheme.ts
+index e3196117..c5e712b7 100644
+--- a/excalidraw-app/useHandleAppTheme.ts
++++ b/excalidraw-app/useHandleAppTheme.ts
+@@ -8,16 +8,28 @@ import { STORAGE_KEYS } from "./app_constants";
+ const getDarkThemeMediaQuery = (): MediaQueryList | undefined =>
+   window.matchMedia?.("(prefers-color-scheme: dark)");
+ 
++const resolveEditorTheme = (appTheme: Theme | "system"): Theme =>
++  appTheme === "system"
++    ? getDarkThemeMediaQuery()?.matches
++      ? THEME.DARK
++      : THEME.LIGHT
++    : appTheme;
++
+ export const useHandleAppTheme = () => {
+   const [appTheme, setAppTheme] = useState<Theme | "system">(() => {
++    if (window.parent !== window) {
++      return "system";
++    }
+     return (
+       (localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_THEME) as
+         | Theme
+         | "system"
+-        | null) || THEME.LIGHT
++        | null) || "system"
+     );
+   });
+-  const [editorTheme, setEditorTheme] = useState<Theme>(THEME.LIGHT);
++  const [editorTheme, setEditorTheme] = useState<Theme>(() =>
++    resolveEditorTheme(appTheme),
++  );
+ 
+   useEffect(() => {
+     const mediaQuery = getDarkThemeMediaQuery();
+@@ -54,15 +66,11 @@ export const useHandleAppTheme = () => {
+   }, [appTheme, editorTheme, setAppTheme]);
+ 
+   useLayoutEffect(() => {
+-    localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
+-
+-    if (appTheme === "system") {
+-      setEditorTheme(
+-        getDarkThemeMediaQuery()?.matches ? THEME.DARK : THEME.LIGHT,
+-      );
+-    } else {
+-      setEditorTheme(appTheme);
++    if (window.parent === window) {
++      localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
+     }
++
++    setEditorTheme(resolveEditorTheme(appTheme));
+   }, [appTheme]);
+ 
+   return { editorTheme, appTheme, setAppTheme };
+diff --git a/packages/excalidraw/colors.ts b/packages/excalidraw/colors.ts
+index e4cd67a9..fa209f85 100644
+--- a/packages/excalidraw/colors.ts
++++ b/packages/excalidraw/colors.ts
+@@ -164,7 +164,310 @@ export const getAllColorsSpecificShade = (index: 0 | 1 | 2 | 3 | 4) =>
+     COLOR_PALETTE.red[index],
+   ] as const;
+ 
+-export const rgbToHex = (r: number, g: number, b: number) =>
+-  `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
++export const rgbToHex = (r: number, g: number, b: number, a?: number) => {
++  const hex6 = `#${((1 << 24) + (r << 16) + (g << 8) + b)
++    .toString(16)
++    .slice(1)}`;
++  if (a !== undefined && a < 1) {
++    const alphaHex = Math.round(Math.max(0, Math.min(1, a)) * 255)
++      .toString(16)
++      .padStart(2, "0");
++    return `${hex6}${alphaHex}`;
++  }
++  return hex6;
++};
++
++const DARK_MODE_COLORS_CACHE: Map<string, string> | null =
++  typeof window !== "undefined" ? new Map() : null;
++
++const LIGHT_MODE_COLORS_CACHE: Map<string, string> | null =
++  typeof window !== "undefined" ? new Map() : null;
++
++const NAMED_COLORS: Record<string, [number, number, number]> = {
++  black: [0, 0, 0],
++  white: [255, 255, 255],
++  red: [255, 0, 0],
++  green: [0, 128, 0],
++  blue: [0, 0, 255],
++  yellow: [255, 255, 0],
++  orange: [255, 165, 0],
++  purple: [128, 0, 128],
++  pink: [255, 192, 203],
++  gray: [128, 128, 128],
++  grey: [128, 128, 128],
++  cyan: [0, 255, 255],
++  aqua: [0, 255, 255],
++  magenta: [255, 0, 255],
++  fuchsia: [255, 0, 255],
++  lime: [0, 255, 0],
++  navy: [0, 0, 128],
++  teal: [0, 128, 128],
++  maroon: [128, 0, 0],
++  olive: [128, 128, 0],
++  silver: [192, 192, 192],
++  rebeccapurple: [102, 51, 153],
++};
++
++let colorParserContext: CanvasRenderingContext2D | null | undefined;
++
++const clampChannel = (value: number) => Math.max(0, Math.min(255, Math.round(value)));
++
++const parseAlpha = (raw: string | undefined): number => {
++  if (!raw) {
++    return 1;
++  }
++  const trimmed = raw.trim();
++  const parsed = trimmed.endsWith("%")
++    ? parseFloat(trimmed) / 100
++    : parseFloat(trimmed);
++  return Number.isFinite(parsed) ? Math.max(0, Math.min(1, parsed)) : 1;
++};
++
++const parseRgbChannel = (raw: string): number | null => {
++  const trimmed = raw.trim();
++  const parsed = trimmed.endsWith("%")
++    ? (parseFloat(trimmed) / 100) * 255
++    : parseFloat(trimmed);
++  return Number.isFinite(parsed) ? clampChannel(parsed) : null;
++};
++
++const hslToRgb = (h: number, s: number, l: number): [number, number, number] => {
++  const hue = (((h % 360) + 360) % 360) / 360;
++  const sat = Math.max(0, Math.min(1, s));
++  const light = Math.max(0, Math.min(1, l));
++  if (sat === 0) {
++    const v = clampChannel(light * 255);
++    return [v, v, v];
++  }
++  const q = light < 0.5 ? light * (1 + sat) : light + sat - light * sat;
++  const p = 2 * light - q;
++  const channel = (t: number) => {
++    const wrapped = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
++    if (wrapped < 1 / 6) {
++      return p + (q - p) * 6 * wrapped;
++    }
++    if (wrapped < 1 / 2) {
++      return q;
++    }
++    if (wrapped < 2 / 3) {
++      return p + (q - p) * (2 / 3 - wrapped) * 6;
++    }
++    return p;
++  };
++  return [
++    clampChannel(channel(hue + 1 / 3) * 255),
++    clampChannel(channel(hue) * 255),
++    clampChannel(channel(hue - 1 / 3) * 255),
++  ];
++};
++
++const parseColorToRgba = (
++  input: string,
++): { r: number; g: number; b: number; a: number } | null => {
++  const trimmed = input.trim().toLowerCase();
++  if (!trimmed) {
++    return null;
++  }
++  if (trimmed === "transparent") {
++    return { r: 0, g: 0, b: 0, a: 0 };
++  }
++  if (trimmed.startsWith("#")) {
++    const hex = trimmed.slice(1);
++    if (/^[0-9a-f]{3,4}$/.test(hex)) {
++      const r = parseInt(hex[0] + hex[0], 16);
++      const g = parseInt(hex[1] + hex[1], 16);
++      const b = parseInt(hex[2] + hex[2], 16);
++      const a = hex.length === 4 ? parseInt(hex[3] + hex[3], 16) / 255 : 1;
++      return { r, g, b, a };
++    }
++    if (/^[0-9a-f]{6}$|^[0-9a-f]{8}$/.test(hex)) {
++      const r = parseInt(hex.slice(0, 2), 16);
++      const g = parseInt(hex.slice(2, 4), 16);
++      const b = parseInt(hex.slice(4, 6), 16);
++      const a = hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1;
++      return { r, g, b, a };
++    }
++    return null;
++  }
++
++  const rgbMatch = /^rgba?\(([^)]+)\)$/.exec(trimmed);
++  if (rgbMatch) {
++    const parts = rgbMatch[1].replace("/", " ").split(/[\s,]+/).filter(Boolean);
++    if (parts.length === 3 || parts.length === 4) {
++      const r = parseRgbChannel(parts[0]);
++      const g = parseRgbChannel(parts[1]);
++      const b = parseRgbChannel(parts[2]);
++      if (r !== null && g !== null && b !== null) {
++        return { r, g, b, a: parseAlpha(parts[3]) };
++      }
++    }
++    return null;
++  }
++
++  const hslMatch = /^hsla?\(([^)]+)\)$/.exec(trimmed);
++  if (hslMatch) {
++    const parts = hslMatch[1].replace("/", " ").split(/[\s,]+/).filter(Boolean);
++    if (parts.length === 3 || parts.length === 4) {
++      const hRaw = parts[0];
++      const hNum = parseFloat(hRaw);
++      const h = hRaw.endsWith("rad")
++        ? (hNum * 180) / Math.PI
++        : hRaw.endsWith("turn")
++        ? hNum * 360
++        : hRaw.endsWith("grad")
++        ? hNum * 0.9
++        : hNum;
++      const s = parseFloat(parts[1]) / 100;
++      const l = parseFloat(parts[2]) / 100;
++      if (Number.isFinite(h) && Number.isFinite(s) && Number.isFinite(l)) {
++        const [r, g, b] = hslToRgb(h, s, l);
++        return { r, g, b, a: parseAlpha(parts[3]) };
++      }
++    }
++    return null;
++  }
++
++  if (trimmed in NAMED_COLORS) {
++    const [r, g, b] = NAMED_COLORS[trimmed];
++    return { r, g, b, a: 1 };
++  }
++
++  if (typeof document !== "undefined") {
++    if (colorParserContext === undefined) {
++      colorParserContext = document.createElement("canvas").getContext("2d");
++    }
++    const ctx = colorParserContext;
++    if (ctx) {
++      ctx.fillStyle = "#000000";
++      ctx.fillStyle = trimmed;
++      const first = String(ctx.fillStyle);
++      ctx.fillStyle = "#ffffff";
++      ctx.fillStyle = trimmed;
++      const second = String(ctx.fillStyle);
++      if (first === second && first !== trimmed) {
++        return parseColorToRgba(first);
++      }
++    }
++  }
++
++  return null;
++};
++
++const cssHueRotate = (
++  red: number,
++  green: number,
++  blue: number,
++  degrees: number,
++): { r: number; g: number; b: number } => {
++  const r = red / 255;
++  const g = green / 255;
++  const b = blue / 255;
++  const a = (degrees * Math.PI) / 180;
++  const c = Math.cos(a);
++  const s = Math.sin(a);
++
++  const matrix = [
++    0.213 + c * 0.787 - s * 0.213,
++    0.715 - c * 0.715 - s * 0.715,
++    0.072 - c * 0.072 + s * 0.928,
++    0.213 - c * 0.213 + s * 0.143,
++    0.715 + c * 0.285 + s * 0.14,
++    0.072 - c * 0.072 - s * 0.283,
++    0.213 - c * 0.213 - s * 0.787,
++    0.715 - c * 0.715 + s * 0.715,
++    0.072 + c * 0.928 + s * 0.072,
++  ];
++
++  const newR = r * matrix[0] + g * matrix[1] + b * matrix[2];
++  const newG = r * matrix[3] + g * matrix[4] + b * matrix[5];
++  const newB = r * matrix[6] + g * matrix[7] + b * matrix[8];
++
++  return {
++    r: Math.round(Math.max(0, Math.min(1, newR)) * 255),
++    g: Math.round(Math.max(0, Math.min(1, newG)) * 255),
++    b: Math.round(Math.max(0, Math.min(1, newB)) * 255),
++  };
++};
++
++const cssInvert = (
++  r: number,
++  g: number,
++  b: number,
++  percent: number,
++): { r: number; g: number; b: number } => {
++  const p = Math.max(0, Math.min(100, percent)) / 100;
++  const invertComponent = (channel: number) =>
++    clampChannel(channel * (1 - p) + (255 - channel) * p);
++  return {
++    r: invertComponent(r),
++    g: invertComponent(g),
++    b: invertComponent(b),
++  };
++};
++
++export const applyDarkModeFilter = (color: string): string => {
++  const cached = DARK_MODE_COLORS_CACHE?.get(color);
++  if (cached) {
++    return cached;
++  }
++
++  const parsed = parseColorToRgba(color);
++  if (!parsed) {
++    return color;
++  }
++
++  const inverted = cssInvert(parsed.r, parsed.g, parsed.b, 93);
++  const rotated = cssHueRotate(inverted.r, inverted.g, inverted.b, 180);
++  const result = rgbToHex(rotated.r, rotated.g, rotated.b, parsed.a);
++
++  if (DARK_MODE_COLORS_CACHE) {
++    DARK_MODE_COLORS_CACHE.set(color, result);
++  }
++
++  return result;
++};
++
++const _reverseDarkModeInvert = (
++  r: number,
++  g: number,
++  b: number,
++): { r: number; g: number; b: number } => {
++  const p = 0.93;
++  const denominator = 1 - 2 * p;
++  const restore = (channel: number) =>
++    clampChannel((channel - 255 * p) / denominator);
++  return {
++    r: restore(r),
++    g: restore(g),
++    b: restore(b),
++  };
++};
++
++export const removeDarkModeFilter = (color: string): string => {
++  const cached = LIGHT_MODE_COLORS_CACHE?.get(color);
++  if (cached) {
++    return cached;
++  }
++
++  const parsed = parseColorToRgba(color);
++  if (!parsed) {
++    return color;
++  }
++
++  // 180deg hue rotation is its own inverse, so undo it before the inversion.
++  const rotatedBack = cssHueRotate(parsed.r, parsed.g, parsed.b, 180);
++  const restored = _reverseDarkModeInvert(
++    rotatedBack.r,
++    rotatedBack.g,
++    rotatedBack.b,
++  );
++  const result = rgbToHex(restored.r, restored.g, restored.b, parsed.a);
++
++  if (LIGHT_MODE_COLORS_CACHE) {
++    LIGHT_MODE_COLORS_CACHE.set(color, result);
++  }
++
++  return result;
++};
+ 
+ // -----------------------------------------------------------------------------
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index eeb7c07f..b69e4144 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -42,6 +42,7 @@ import { ActionManager } from "../actions/manager";
+ import { actions } from "../actions/register";
+ import type { Action, ActionResult } from "../actions/types";
+ import { trackEvent } from "../analytics";
++import { applyDarkModeFilter } from "../colors";
+ import {
+   getDefaultAppState,
+   isEraserActive,
+@@ -76,7 +77,6 @@ import {
+   TAP_TWICE_TIMEOUT,
+   TEXT_TO_CENTER_SNAP_THRESHOLD,
+   THEME,
+-  THEME_FILTER,
+   TOUCH_CTX_MENU_TIMEOUT,
+   VERTICAL_ALIGN,
+   YOUTUBE_STATES,
+@@ -1416,8 +1416,9 @@ class App extends React.Component<AppProps, AppState> {
+               }
+             }}
+             style={{
+-              background: this.state.viewBackgroundColor,
+-              filter: isDarkTheme ? THEME_FILTER : "none",
++              background: isDarkTheme
++                ? applyDarkModeFilter(this.state.viewBackgroundColor)
++                : this.state.viewBackgroundColor,
+               zIndex: 2,
+               border: "none",
+               display: "block",
+@@ -1427,7 +1428,9 @@ class App extends React.Component<AppProps, AppState> {
+               fontFamily: "Assistant",
+               fontSize: "14px",
+               transform: `translate(-${FRAME_NAME_EDIT_PADDING}px, ${FRAME_NAME_EDIT_PADDING}px)`,
+-              color: "var(--color-gray-80)",
++              color: isDarkTheme
++                ? FRAME_STYLE.nameColorDarkTheme
++                : FRAME_STYLE.nameColorLightTheme,
+               overflow: "hidden",
+               maxWidth: `${
+                 document.body.clientWidth - x1 - FRAME_NAME_EDIT_PADDING
+@@ -1743,6 +1746,7 @@ class App extends React.Component<AppProps, AppState> {
+                             renderGrid: isGridModeEnabled(this),
+                             canvasBackgroundColor:
+                               this.state.viewBackgroundColor,
++                            theme: this.state.theme,
+                             embedsValidationStatus: this.embedsValidationStatus,
+                             elementsPendingErasure: this.elementsPendingErasure,
+                             pendingFlowchartNodes:
+@@ -1762,6 +1766,7 @@ class App extends React.Component<AppProps, AppState> {
+                               renderGrid: false,
+                               canvasBackgroundColor:
+                                 this.state.viewBackgroundColor,
++                              theme: this.state.theme,
+                               embedsValidationStatus:
+                                 this.embedsValidationStatus,
+                               elementsPendingErasure:
+diff --git a/packages/excalidraw/components/EyeDropper.scss b/packages/excalidraw/components/EyeDropper.scss
+index da706b41..2559b507 100644
+--- a/packages/excalidraw/components/EyeDropper.scss
++++ b/packages/excalidraw/components/EyeDropper.scss
+@@ -24,7 +24,6 @@
+     z-index: var(--zIndex-eyeDropperPreview);
+     border-radius: 1rem;
+     border: 1px solid var(--default-border-color);
+-    filter: var(--theme-filter);
+   }
+ 
+   .excalidraw-eye-dropper-trigger {
+diff --git a/packages/excalidraw/components/EyeDropper.tsx b/packages/excalidraw/components/EyeDropper.tsx
+index 429c68a4..3248d025 100644
+--- a/packages/excalidraw/components/EyeDropper.tsx
++++ b/packages/excalidraw/components/EyeDropper.tsx
+@@ -1,7 +1,7 @@
+ import { useEffect, useRef } from "react";
+ import { createPortal } from "react-dom";
+-import { rgbToHex } from "../colors";
+-import { EVENT } from "../constants";
++import { removeDarkModeFilter, rgbToHex } from "../colors";
++import { EVENT, THEME } from "../constants";
+ import { useUIAppState } from "../context/ui-appState";
+ import { useCreatePortalContainer } from "../hooks/useCreatePortalContainer";
+ import { useOutsideClick } from "../hooks/useOutsideClick";
+@@ -90,6 +90,9 @@ export const EyeDropper: React.FC<{
+       return rgbToHex(pixel[0], pixel[1], pixel[2]);
+     };
+ 
++    const getColorToApply = (color: string) =>
++      appState.theme === THEME.DARK ? removeDarkModeFilter(color) : color;
++
+     const mouseMoveListener = ({
+       clientX,
+       clientY,
+@@ -108,7 +111,7 @@ export const EyeDropper: React.FC<{
+       if (isHoldingPointerDown) {
+         stableProps.onChange(
+           colorPickerType,
+-          currentColor,
++          getColorToApply(currentColor),
+           stableProps.selectedElements,
+           { altKey },
+         );
+@@ -145,7 +148,7 @@ export const EyeDropper: React.FC<{
+       event.stopImmediatePropagation();
+       event.preventDefault();
+ 
+-      onSelect(getCurrentColor(event), event);
++      onSelect(getColorToApply(getCurrentColor(event)), event);
+     };
+ 
+     const keyDownListener = (event: KeyboardEvent) => {
+@@ -202,6 +205,7 @@ export const EyeDropper: React.FC<{
+     excalidrawContainer,
+     appState.offsetLeft,
+     appState.offsetTop,
++    appState.theme,
+   ]);
+ 
+   const ref = useRef<HTMLDivElement>(null);
+diff --git a/packages/excalidraw/components/ImageExportDialog.tsx b/packages/excalidraw/components/ImageExportDialog.tsx
+index d06f4a84..97e66855 100644
+--- a/packages/excalidraw/components/ImageExportDialog.tsx
++++ b/packages/excalidraw/components/ImageExportDialog.tsx
+@@ -37,9 +37,6 @@ import { cloneJSON } from "../utils";
+ import { prepareElementsForExport } from "../data";
+ import { useCopyStatus } from "../hooks/useCopiedIndicator";
+ 
+-const supportsContextFilters =
+-  "filter" in document.createElement("canvas").getContext("2d")!;
+-
+ export const ErrorCanvasPreview = () => {
+   return (
+     <div>
+@@ -227,25 +224,23 @@ const ImageExportModal = ({
+             }}
+           />
+         </ExportSetting>
+-        {supportsContextFilters && (
+-          <ExportSetting
+-            label={t("imageExportDialog.label.darkMode")}
++        <ExportSetting
++          label={t("imageExportDialog.label.darkMode")}
++          name="exportDarkModeSwitch"
++        >
++          <Switch
+             name="exportDarkModeSwitch"
+-          >
+-            <Switch
+-              name="exportDarkModeSwitch"
+-              checked={exportDarkMode}
+-              onChange={(checked) => {
+-                setExportDarkMode(checked);
+-                actionManager.executeAction(
+-                  actionExportWithDarkMode,
+-                  "ui",
+-                  checked,
+-                );
+-              }}
+-            />
+-          </ExportSetting>
+-        )}
++            checked={exportDarkMode}
++            onChange={(checked) => {
++              setExportDarkMode(checked);
++              actionManager.executeAction(
++                actionExportWithDarkMode,
++                "ui",
++                checked,
++              );
++            }}
++          />
++        </ExportSetting>
+         <ExportSetting
+           label={t("imageExportDialog.label.embedScene")}
+           tooltip={t("imageExportDialog.tooltip.embedScene")}
+diff --git a/packages/excalidraw/components/TTDDialog/common.ts b/packages/excalidraw/components/TTDDialog/common.ts
+index b7504996..c141c6cc 100644
+--- a/packages/excalidraw/components/TTDDialog/common.ts
++++ b/packages/excalidraw/components/TTDDialog/common.ts
+@@ -97,6 +97,11 @@ export const convertMermaidToExcalidraw = async ({
+       maxWidthOrHeight:
+         Math.max(parent.offsetWidth, parent.offsetHeight) *
+         window.devicePixelRatio,
++      appState: {
++        exportWithDarkMode: document
++          .querySelector(".excalidraw-container")
++          ?.classList.contains("theme--dark"),
++      },
+     });
+     // if converting to blob fails, there's some problem that will
+     // likely prevent preview and export (e.g. canvas too big)
+diff --git a/packages/excalidraw/css/styles.scss b/packages/excalidraw/css/styles.scss
+index 5f704644..d5487d6d 100644
+--- a/packages/excalidraw/css/styles.scss
++++ b/packages/excalidraw/css/styles.scss
+@@ -90,6 +90,7 @@ body.excalidraw-cursor-resize * {
+ 
+     &.interactive {
+       z-index: var(--zIndex-interactiveCanvas);
++      filter: var(--theme-filter);
+     }
+ 
+     // Remove the main canvas from document flow to avoid resizeObserver
+@@ -118,16 +119,6 @@ body.excalidraw-cursor-resize * {
+     pointer-events: none;
+   }
+ 
+-  &.theme--dark {
+-    // The percentage is inspired by
+-    // https://material.io/design/color/dark-theme.html#properties, which
+-    // recommends surface color of #121212, 93% yields #111111 for #FFF
+-
+-    canvas {
+-      filter: var(--theme-filter);
+-    }
+-  }
+-
+   .FixedSideContainer {
+     padding-top: var(--sat, 0);
+     padding-right: var(--sar, 0);
+diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
+index a7570862..f1e36127 100644
+--- a/packages/excalidraw/element/textWysiwyg.tsx
++++ b/packages/excalidraw/element/textWysiwyg.tsx
+@@ -11,7 +11,8 @@ import {
+   isBoundToContainer,
+   isTextElement,
+ } from "./typeChecks";
+-import { CLASSES, POINTER_BUTTON } from "../constants";
++import { CLASSES, POINTER_BUTTON, THEME } from "../constants";
++import { applyDarkModeFilter } from "../colors";
+ import type {
+   ExcalidrawElement,
+   ExcalidrawLinearElement,
+@@ -266,9 +267,11 @@ export const textWysiwyg = ({
+         ),
+         textAlign,
+         verticalAlign,
+-        color: updatedTextElement.strokeColor,
++        color:
++          appState.theme === THEME.DARK
++            ? applyDarkModeFilter(updatedTextElement.strokeColor)
++            : updatedTextElement.strokeColor,
+         opacity: updatedTextElement.opacity / 100,
+-        filter: "var(--theme-filter)",
+         maxHeight: `${editorMaxHeight}px`,
+       });
+       editable.scrollTop = 0;
+diff --git a/packages/excalidraw/renderer/helpers.ts b/packages/excalidraw/renderer/helpers.ts
+index 90f40099..82110f1b 100644
+--- a/packages/excalidraw/renderer/helpers.ts
++++ b/packages/excalidraw/renderer/helpers.ts
+@@ -2,7 +2,8 @@ import type { StaticCanvasAppState, AppState } from "../types";
+ 
+ import type { StaticCanvasRenderConfig } from "../scene/types";
+ 
+-import { THEME, THEME_FILTER } from "../constants";
++import { THEME } from "../constants";
++import { applyDarkModeFilter } from "../colors";
+ 
+ export const fillCircle = (
+   context: CanvasRenderingContext2D,
+@@ -49,10 +50,6 @@ export const bootstrapCanvas = ({
+   context.setTransform(1, 0, 0, 1, 0, 0);
+   context.scale(scale, scale);
+ 
+-  if (isExporting && theme === THEME.DARK) {
+-    context.filter = THEME_FILTER;
+-  }
+-
+   // Paint background
+   if (typeof viewBackgroundColor === "string") {
+     const hasTransparence =
+@@ -64,7 +61,10 @@ export const bootstrapCanvas = ({
+       context.clearRect(0, 0, normalizedWidth, normalizedHeight);
+     }
+     context.save();
+-    context.fillStyle = viewBackgroundColor;
++    context.fillStyle =
++      theme === THEME.DARK
++        ? applyDarkModeFilter(viewBackgroundColor)
++        : viewBackgroundColor;
+     context.fillRect(0, 0, normalizedWidth, normalizedHeight);
+     context.restore();
+   } else {
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index d93469c2..931b972d 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -64,13 +64,7 @@ import { isRightAngleRads } from "@excalidraw/math";
+ import { getCornerRadius } from "../shapes";
+ import { getUncroppedImageElement } from "../element/cropElement";
+ import { getLineHeightInPx } from "../element/textMeasurements";
+-
+-// using a stronger invert (100% vs our regular 93%) and saturate
+-// as a temp hack to make images in dark theme look closer to original
+-// color scheme (it's still not quite there and the colors look slightly
+-// desatured, alas...)
+-export const IMAGE_INVERT_FILTER =
+-  "invert(100%) hue-rotate(180deg) saturate(1.25)";
++import { applyDarkModeFilter } from "../colors";
+ 
+ const defaultAppState = getDefaultAppState();
+ 
+@@ -81,19 +75,6 @@ const isPendingImageElement = (
+   isInitializedImageElement(element) &&
+   !renderConfig.imageCache.has(element.fileId);
+ 
+-const shouldResetImageFilter = (
+-  element: ExcalidrawElement,
+-  renderConfig: StaticCanvasRenderConfig,
+-  appState: StaticCanvasAppState,
+-) => {
+-  return (
+-    appState.theme === THEME.DARK &&
+-    isInitializedImageElement(element) &&
+-    !isPendingImageElement(element, renderConfig) &&
+-    renderConfig.imageCache.get(element.fileId)?.mimeType !== MIME_TYPES.svg
+-  );
+-};
+-
+ const getCanvasPadding = (element: ExcalidrawElement) => {
+   switch (element.type) {
+     case "freedraw":
+@@ -253,11 +234,6 @@ const generateElementCanvas = (
+ 
+   const rc = rough.canvas(canvas);
+ 
+-  // in dark theme, revert the image color filter
+-  if (shouldResetImageFilter(element, renderConfig, appState)) {
+-    context.filter = IMAGE_INVERT_FILTER;
+-  }
+-
+   drawElementOnCanvas(element, rc, context, renderConfig, appState);
+ 
+   context.restore();
+@@ -358,8 +334,10 @@ IMAGE_ERROR_PLACEHOLDER_IMG.src = `data:${MIME_TYPES.svg},${encodeURIComponent(
+ const drawImagePlaceholder = (
+   element: ExcalidrawImageElement,
+   context: CanvasRenderingContext2D,
++  theme: AppState["theme"],
+ ) => {
+-  context.fillStyle = "#E7E7E7";
++  context.fillStyle =
++    theme === THEME.DARK ? applyDarkModeFilter("#E7E7E7") : "#E7E7E7";
+   context.fillRect(0, 0, element.width, element.height);
+ 
+   const imageMinWidthOrHeight = Math.min(element.width, element.height);
+@@ -387,6 +365,9 @@ const drawElementOnCanvas = (
+   renderConfig: StaticCanvasRenderConfig,
+   appState: StaticCanvasAppState,
+ ) => {
++  const theme = renderConfig.theme ?? appState.theme;
++  const themedRenderConfig =
++    renderConfig.theme === theme ? renderConfig : { ...renderConfig, theme };
+   switch (element.type) {
+     case "rectangle":
+     case "iframe":
+@@ -395,7 +376,7 @@ const drawElementOnCanvas = (
+     case "ellipse": {
+       context.lineJoin = "round";
+       context.lineCap = "round";
+-      rc.draw(ShapeCache.get(element)!);
++      rc.draw(ShapeCache.generateElementShape(element, themedRenderConfig));
+       break;
+     }
+     case "arrow":
+@@ -403,24 +384,33 @@ const drawElementOnCanvas = (
+       context.lineJoin = "round";
+       context.lineCap = "round";
+ 
+-      ShapeCache.get(element)!.forEach((shape) => {
+-        rc.draw(shape);
+-      });
++      ShapeCache.generateElementShape(element, themedRenderConfig).forEach(
++        (shape) => {
++          rc.draw(shape);
++        },
++      );
+       break;
+     }
+     case "freedraw": {
+       // Draw directly to canvas
+       context.save();
+-      context.fillStyle = element.strokeColor;
++      const strokeColor =
++        theme === THEME.DARK
++          ? applyDarkModeFilter(element.strokeColor)
++          : element.strokeColor;
++      context.fillStyle = strokeColor;
+ 
++      const fillShape = ShapeCache.generateElementShape(
++        element,
++        themedRenderConfig,
++      );
+       const path = getFreeDrawPath2D(element) as Path2D;
+-      const fillShape = ShapeCache.get(element);
+ 
+       if (fillShape) {
+         rc.draw(fillShape);
+       }
+ 
+-      context.fillStyle = element.strokeColor;
++      context.fillStyle = strokeColor;
+       context.fill(path);
+ 
+       context.restore();
+@@ -464,7 +454,7 @@ const drawElementOnCanvas = (
+           element.height,
+         );
+       } else {
+-        drawImagePlaceholder(element, context);
++        drawImagePlaceholder(element, context, theme);
+       }
+       break;
+     }
+@@ -480,7 +470,10 @@ const drawElementOnCanvas = (
+         context.canvas.setAttribute("dir", rtl ? "rtl" : "ltr");
+         context.save();
+         context.font = getFontString(element);
+-        context.fillStyle = element.strokeColor;
++        context.fillStyle =
++          theme === THEME.DARK
++            ? applyDarkModeFilter(element.strokeColor)
++            : element.strokeColor;
+         context.textAlign = element.textAlign as CanvasTextAlign;
+ 
+         // Canvas does not support multiline text by default
+@@ -729,7 +722,10 @@ export const renderElement = (
+         context.fillStyle = "rgba(0, 0, 200, 0.04)";
+ 
+         context.lineWidth = FRAME_STYLE.strokeWidth / appState.zoom.value;
+-        context.strokeStyle = FRAME_STYLE.strokeColor;
++        context.strokeStyle =
++          appState.theme === THEME.DARK
++            ? applyDarkModeFilter(FRAME_STYLE.strokeColor)
++            : FRAME_STYLE.strokeColor;
+ 
+         // TODO change later to only affect AI frames
+         if (isMagicFrameElement(element)) {
+@@ -760,7 +756,10 @@ export const renderElement = (
+       // TODO investigate if we can do this in situ. Right now we need to call
+       // beforehand because math helpers (such as getElementAbsoluteCoords)
+       // rely on existing shapes
+-      ShapeCache.generateElementShape(element, null);
++      ShapeCache.generateElementShape(element, {
++        ...renderConfig,
++        theme: renderConfig.theme ?? appState.theme,
++      });
+ 
+       if (renderConfig.isExporting) {
+         const [x1, y1, x2, y2] = getElementAbsoluteCoords(element, elementsMap);
+@@ -808,7 +807,10 @@ export const renderElement = (
+       // TODO investigate if we can do this in situ. Right now we need to call
+       // beforehand because math helpers (such as getElementAbsoluteCoords)
+       // rely on existing shapes
+-      ShapeCache.generateElementShape(element, renderConfig);
++      ShapeCache.generateElementShape(element, {
++        ...renderConfig,
++        theme: renderConfig.theme ?? appState.theme,
++      });
+       if (renderConfig.isExporting) {
+         const [x1, y1, x2, y2] = getElementAbsoluteCoords(element, elementsMap);
+         const cx = (x1 + x2) / 2 + appState.scrollX;
+@@ -831,9 +833,6 @@ export const renderElement = (
+         context.save();
+         context.translate(cx, cy);
+ 
+-        if (shouldResetImageFilter(element, renderConfig, appState)) {
+-          context.filter = "none";
+-        }
+         const boundTextElement = getBoundTextElement(element, elementsMap);
+ 
+         if (isArrowElement(element) && boundTextElement) {
+diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
+index 90ed8af4..dc6f3651 100644
+--- a/packages/excalidraw/renderer/staticScene.ts
++++ b/packages/excalidraw/renderer/staticScene.ts
+@@ -1,4 +1,5 @@
+-import { FRAME_STYLE } from "../constants";
++import { FRAME_STYLE, THEME, THEME_FILTER } from "../constants";
++import { applyDarkModeFilter } from "../colors";
+ import { getElementAbsoluteCoords } from "../element";
+ 
+ import {
+@@ -49,7 +50,16 @@ const strokeGrid = (
+   zoom: Zoom,
+   width: number,
+   height: number,
++  theme?: StaticCanvasAppState["theme"],
+ ) => {
++  const boldColor =
++    theme === THEME.DARK
++      ? applyDarkModeFilter(GridLineColor.Bold)
++      : GridLineColor.Bold;
++  const regularColor =
++    theme === THEME.DARK
++      ? applyDarkModeFilter(GridLineColor.Regular)
++      : GridLineColor.Regular;
+   const offsetX = (scrollX % gridSize) - gridSize;
+   const offsetY = (scrollY % gridSize) - gridSize;
+ 
+@@ -82,7 +92,7 @@ const strokeGrid = (
+ 
+     context.beginPath();
+     context.setLineDash(isBold ? [] : lineDash);
+-    context.strokeStyle = isBold ? GridLineColor.Bold : GridLineColor.Regular;
++    context.strokeStyle = isBold ? boldColor : regularColor;
+     context.moveTo(x, offsetY - gridSize);
+     context.lineTo(x, Math.ceil(offsetY + height + gridSize * 2));
+     context.stroke();
+@@ -101,7 +111,7 @@ const strokeGrid = (
+ 
+     context.beginPath();
+     context.setLineDash(isBold ? [] : lineDash);
+-    context.strokeStyle = isBold ? GridLineColor.Bold : GridLineColor.Regular;
++    context.strokeStyle = isBold ? boldColor : regularColor;
+     context.moveTo(offsetX - gridSize, y);
+     context.lineTo(Math.ceil(offsetX + width + gridSize * 2), y);
+     context.stroke();
+@@ -135,7 +145,10 @@ const frameClip = (
+   );
+ };
+ 
+-type LinkIconCanvas = HTMLCanvasElement & { zoom: number };
++type LinkIconCanvas = HTMLCanvasElement & {
++  zoom: number;
++  theme: StaticCanvasAppState["theme"];
++};
+ 
+ const linkIconCanvasCache: {
+   regularLink: LinkIconCanvas | null;
+@@ -170,9 +183,14 @@ const renderLinkIcon = (
+ 
+     let linkCanvas = linkIconCanvasCache[canvasKey];
+ 
+-    if (!linkCanvas || linkCanvas.zoom !== appState.zoom.value) {
++    if (
++      !linkCanvas ||
++      linkCanvas.zoom !== appState.zoom.value ||
++      linkCanvas.theme !== appState.theme
++    ) {
+       linkCanvas = Object.assign(document.createElement("canvas"), {
+         zoom: appState.zoom.value,
++        theme: appState.theme,
+       });
+       linkCanvas.width = width * window.devicePixelRatio * appState.zoom.value;
+       linkCanvas.height =
+@@ -180,6 +198,9 @@ const renderLinkIcon = (
+       linkIconCanvasCache[canvasKey] = linkCanvas;
+ 
+       const linkCanvasCacheContext = linkCanvas.getContext("2d")!;
++      if (appState.theme === THEME.DARK) {
++        linkCanvasCacheContext.filter = THEME_FILTER;
++      }
+       linkCanvasCacheContext.scale(
+         window.devicePixelRatio * appState.zoom.value,
+         window.devicePixelRatio * appState.zoom.value,
+@@ -250,6 +271,7 @@ const _renderStaticScene = ({
+       appState.zoom,
+       normalizedWidth / appState.zoom.value,
+       normalizedHeight / appState.zoom.value,
++      appState.theme,
+     );
+   }
+ 
+diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
+index b14faf7f..f4ca8385 100644
+--- a/packages/excalidraw/renderer/staticSvgScene.ts
++++ b/packages/excalidraw/renderer/staticSvgScene.ts
+@@ -3,9 +3,10 @@ import type { RoughSVG } from "roughjs/bin/svg";
+ import {
+   FRAME_STYLE,
+   MAX_DECIMALS_FOR_SVG_EXPORT,
+-  MIME_TYPES,
+   SVG_NS,
++  THEME,
+ } from "../constants";
++import { applyDarkModeFilter } from "../colors";
+ import { normalizeLink, toValidURL } from "../data/url";
+ import { getElementAbsoluteCoords, hashString } from "../element";
+ import {
+@@ -33,7 +34,7 @@ import { ShapeCache } from "../scene/ShapeCache";
+ import type { RenderableElementsMap, SVGRenderConfig } from "../scene/types";
+ import type { AppState, BinaryFiles } from "../types";
+ import { getFontFamilyString, isRTL, isTestEnv } from "../utils";
+-import { getFreeDrawSvgPath, IMAGE_INVERT_FILTER } from "./renderElement";
++import { getFreeDrawSvgPath } from "./renderElement";
+ import { getVerticalOffset } from "../fonts";
+ import { getCornerRadius, isPathALoop } from "../shapes";
+ import { getUncroppedWidthAndHeight } from "../element/cropElement";
+@@ -131,6 +132,13 @@ const renderElementToSvg = (
+       element.opacity) /
+     10000;
+ 
++  const theme =
++    renderConfig.theme ??
++    (renderConfig.exportWithDarkMode ? THEME.DARK : THEME.LIGHT);
++  const isDarkMode = theme === THEME.DARK;
++  const themedRenderConfig =
++    renderConfig.theme === theme ? renderConfig : { ...renderConfig, theme };
++
+   switch (element.type) {
+     case "selection": {
+       // Since this is used only during editing experience, which is canvas based,
+@@ -140,7 +148,10 @@ const renderElementToSvg = (
+     case "rectangle":
+     case "diamond":
+     case "ellipse": {
+-      const shape = ShapeCache.generateElementShape(element, null);
++      const shape = ShapeCache.generateElementShape(
++        element,
++        themedRenderConfig,
++      );
+       const node = roughSVGDrawWithPrecision(
+         rsvg,
+         shape,
+@@ -172,7 +183,10 @@ const renderElementToSvg = (
+     case "iframe":
+     case "embeddable": {
+       // render placeholder rectangle
+-      const shape = ShapeCache.generateElementShape(element, renderConfig);
++      const shape = ShapeCache.generateElementShape(
++        element,
++        themedRenderConfig,
++      );
+       const node = roughSVGDrawWithPrecision(
+         rsvg,
+         shape,
+@@ -323,7 +337,10 @@ const renderElementToSvg = (
+       }
+       group.setAttribute("stroke-linecap", "round");
+ 
+-      const shapes = ShapeCache.generateElementShape(element, renderConfig);
++      const shapes = ShapeCache.generateElementShape(
++        element,
++        themedRenderConfig,
++      );
+       shapes.forEach((shape) => {
+         const node = roughSVGDrawWithPrecision(
+           rsvg,
+@@ -369,7 +386,7 @@ const renderElementToSvg = (
+     case "freedraw": {
+       const backgroundFillShape = ShapeCache.generateElementShape(
+         element,
+-        renderConfig,
++        themedRenderConfig,
+       );
+       const node = backgroundFillShape
+         ? roughSVGDrawWithPrecision(
+@@ -390,7 +407,12 @@ const renderElementToSvg = (
+       );
+       node.setAttribute("stroke", "none");
+       const path = svgRoot.ownerDocument!.createElementNS(SVG_NS, "path");
+-      path.setAttribute("fill", element.strokeColor);
++      path.setAttribute(
++        "fill",
++        isDarkMode
++          ? applyDarkModeFilter(element.strokeColor)
++          : element.strokeColor,
++      );
+       path.setAttribute("d", getFreeDrawSvgPath(element));
+       node.appendChild(path);
+ 
+@@ -455,14 +477,6 @@ const renderElementToSvg = (
+         const use = svgRoot.ownerDocument!.createElementNS(SVG_NS, "use");
+         use.setAttribute("href", `#${symbolId}`);
+ 
+-        // in dark theme, revert the image color filter
+-        if (
+-          renderConfig.exportWithDarkMode &&
+-          fileData.mimeType !== MIME_TYPES.svg
+-        ) {
+-          use.setAttribute("filter", IMAGE_INVERT_FILTER);
+-        }
+-
+         let normalizedCropX = 0;
+         let normalizedCropY = 0;
+ 
+@@ -587,7 +601,12 @@ const renderElementToSvg = (
+         rect.setAttribute("ry", FRAME_STYLE.radius.toString());
+ 
+         rect.setAttribute("fill", "none");
+-        rect.setAttribute("stroke", FRAME_STYLE.strokeColor);
++        rect.setAttribute(
++          "stroke",
++          isDarkMode
++            ? applyDarkModeFilter(FRAME_STYLE.strokeColor)
++            : FRAME_STYLE.strokeColor,
++        );
+         rect.setAttribute("stroke-width", FRAME_STYLE.strokeWidth.toString());
+ 
+         addToRoot(rect, element);
+@@ -638,7 +657,12 @@ const renderElementToSvg = (
+           text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
+           text.setAttribute("font-family", getFontFamilyString(element));
+           text.setAttribute("font-size", `${element.fontSize}px`);
+-          text.setAttribute("fill", element.strokeColor);
++          text.setAttribute(
++            "fill",
++            isDarkMode
++              ? applyDarkModeFilter(element.strokeColor)
++              : element.strokeColor,
++          );
+           text.setAttribute("text-anchor", textAnchor);
+           text.setAttribute("style", "white-space: pre;");
+           text.setAttribute("direction", direction);
+diff --git a/packages/excalidraw/scene/Shape.ts b/packages/excalidraw/scene/Shape.ts
+index 9c49db0c..890cf4d4 100644
+--- a/packages/excalidraw/scene/Shape.ts
++++ b/packages/excalidraw/scene/Shape.ts
+@@ -13,7 +13,8 @@ import type {
+ import { generateFreeDrawShape } from "../renderer/renderElement";
+ import { isTransparent, assertNever } from "../utils";
+ import { simplify } from "points-on-curve";
+-import { ROUGHNESS } from "../constants";
++import { ROUGHNESS, THEME } from "../constants";
++import { applyDarkModeFilter } from "../colors";
+ import {
+   isElbowArrow,
+   isEmbeddableElement,
+@@ -22,7 +23,7 @@ import {
+   isLinearElement,
+ } from "../element/typeChecks";
+ import { canChangeRoundness } from "./comparisons";
+-import type { EmbedsValidationStatus } from "../types";
++import type { AppState, EmbedsValidationStatus } from "../types";
+ import { pointFrom, pointDistance, type LocalPoint } from "@excalidraw/math";
+ import { getCornerRadius, isPathALoop } from "../shapes";
+ import { headingForPointIsHorizontal } from "../element/heading";
+@@ -57,6 +58,7 @@ function adjustRoughness(element: ExcalidrawElement): number {
+ export const generateRoughOptions = (
+   element: ExcalidrawElement,
+   continuousPath = false,
++  isDarkMode = false,
+ ): Options => {
+   const options: Options = {
+     seed: element.seed,
+@@ -81,7 +83,9 @@ export const generateRoughOptions = (
+     fillWeight: element.strokeWidth / 2,
+     hachureGap: element.strokeWidth * 4,
+     roughness: adjustRoughness(element),
+-    stroke: element.strokeColor,
++    stroke: isDarkMode
++      ? applyDarkModeFilter(element.strokeColor)
++      : element.strokeColor,
+     preserveVertices:
+       continuousPath || element.roughness < ROUGHNESS.cartoonist,
+   };
+@@ -95,6 +99,8 @@ export const generateRoughOptions = (
+       options.fillStyle = element.fillStyle;
+       options.fill = isTransparent(element.backgroundColor)
+         ? undefined
++        : isDarkMode
++        ? applyDarkModeFilter(element.backgroundColor)
+         : element.backgroundColor;
+       if (element.type === "ellipse") {
+         options.curveFitting = 1;
+@@ -108,6 +114,8 @@ export const generateRoughOptions = (
+         options.fill =
+           element.backgroundColor === "transparent"
+             ? undefined
++            : isDarkMode
++            ? applyDarkModeFilter(element.backgroundColor)
+             : element.backgroundColor;
+       }
+       return options;
+@@ -161,6 +169,7 @@ const getArrowheadShapes = (
+   generator: RoughGenerator,
+   options: Options,
+   canvasBackgroundColor: string,
++  isDarkMode = false,
+ ) => {
+   const arrowheadPoints = getArrowheadPoints(
+     element,
+@@ -186,6 +195,13 @@ const getArrowheadShapes = (
+     return [generator.line(x3, y3, x4, y4, options)];
+   };
+ 
++  const strokeColor = isDarkMode
++    ? applyDarkModeFilter(element.strokeColor)
++    : element.strokeColor;
++  const outlineFillColor = isDarkMode
++    ? applyDarkModeFilter(canvasBackgroundColor)
++    : canvasBackgroundColor;
++
+   switch (arrowhead) {
+     case "dot":
+     case "circle":
+@@ -200,11 +216,11 @@ const getArrowheadShapes = (
+           ...options,
+           fill:
+             arrowhead === "circle_outline"
+-              ? canvasBackgroundColor
+-              : element.strokeColor,
++              ? outlineFillColor
++              : strokeColor,
+ 
+           fillStyle: "solid",
+-          stroke: element.strokeColor,
++          stroke: strokeColor,
+           roughness: Math.min(0.5, options.roughness || 0),
+         }),
+       ];
+@@ -228,8 +244,8 @@ const getArrowheadShapes = (
+             ...options,
+             fill:
+               arrowhead === "triangle_outline"
+-                ? canvasBackgroundColor
+-                : element.strokeColor,
++                ? outlineFillColor
++                : strokeColor,
+             fillStyle: "solid",
+             roughness: Math.min(1, options.roughness || 0),
+           },
+@@ -256,8 +272,8 @@ const getArrowheadShapes = (
+             ...options,
+             fill:
+               arrowhead === "diamond_outline"
+-                ? canvasBackgroundColor
+-                : element.strokeColor,
++                ? outlineFillColor
++                : strokeColor,
+             fillStyle: "solid",
+             roughness: Math.min(1, options.roughness || 0),
+           },
+@@ -310,12 +326,15 @@ export const _generateElementShape = (
+     isExporting,
+     canvasBackgroundColor,
+     embedsValidationStatus,
++    theme,
+   }: {
+     isExporting: boolean;
+     canvasBackgroundColor: string;
+     embedsValidationStatus: EmbedsValidationStatus | null;
++    theme?: AppState["theme"];
+   },
+ ): Drawable | Drawable[] | null => {
++  const isDarkMode = theme === THEME.DARK;
+   switch (element.type) {
+     case "rectangle":
+     case "iframe":
+@@ -341,6 +360,7 @@ export const _generateElementShape = (
+               embedsValidationStatus,
+             ),
+             true,
++            isDarkMode,
+           ),
+         );
+       } else {
+@@ -356,6 +376,7 @@ export const _generateElementShape = (
+               embedsValidationStatus,
+             ),
+             false,
++            isDarkMode,
+           ),
+         );
+       }
+@@ -393,7 +414,7 @@ export const _generateElementShape = (
+             C ${topX} ${topY}, ${topX} ${topY}, ${topX + verticalRadius} ${
+             topY + horizontalRadius
+           }`,
+-          generateRoughOptions(element, true),
++          generateRoughOptions(element, true, isDarkMode),
+         );
+       } else {
+         shape = generator.polygon(
+@@ -403,7 +424,7 @@ export const _generateElementShape = (
+             [bottomX, bottomY],
+             [leftX, leftY],
+           ],
+-          generateRoughOptions(element),
++          generateRoughOptions(element, false, isDarkMode),
+         );
+       }
+       return shape;
+@@ -414,14 +435,14 @@ export const _generateElementShape = (
+         element.height / 2,
+         element.width,
+         element.height,
+-        generateRoughOptions(element),
++        generateRoughOptions(element, false, isDarkMode),
+       );
+       return shape;
+     }
+     case "line":
+     case "arrow": {
+       let shape: ElementShapes[typeof element.type];
+-      const options = generateRoughOptions(element);
++      const options = generateRoughOptions(element, false, isDarkMode);
+ 
+       // points array can be empty in the beginning, so it is important to add
+       // initial position to it
+@@ -446,7 +467,7 @@ export const _generateElementShape = (
+           shape = [
+             generator.path(
+               generateElbowArrowShape(points, 16),
+-              generateRoughOptions(element, true),
++              generateRoughOptions(element, true, isDarkMode),
+             ),
+           ];
+         }
+@@ -479,6 +500,7 @@ export const _generateElementShape = (
+             generator,
+             options,
+             canvasBackgroundColor,
++            isDarkMode,
+           );
+           shape.push(...shapes);
+         }
+@@ -496,6 +518,7 @@ export const _generateElementShape = (
+             generator,
+             options,
+             canvasBackgroundColor,
++            isDarkMode,
+           );
+           shape.push(...shapes);
+         }
+@@ -510,7 +533,7 @@ export const _generateElementShape = (
+         // generate rough polygon to fill freedraw shape
+         const simplifiedPoints = simplify(element.points, 0.75);
+         shape = generator.curve(simplifiedPoints as [number, number][], {
+-          ...generateRoughOptions(element),
++          ...generateRoughOptions(element, false, isDarkMode),
+           stroke: "none",
+         });
+       } else {
+diff --git a/packages/excalidraw/scene/ShapeCache.ts b/packages/excalidraw/scene/ShapeCache.ts
+index 39d388a7..443d7f08 100644
+--- a/packages/excalidraw/scene/ShapeCache.ts
++++ b/packages/excalidraw/scene/ShapeCache.ts
+@@ -8,22 +8,31 @@ import { elementWithCanvasCache } from "../renderer/renderElement";
+ import { _generateElementShape } from "./Shape";
+ import type { ElementShape, ElementShapes } from "./types";
+ import { COLOR_PALETTE } from "../colors";
++import { THEME } from "../constants";
+ import type { AppState, EmbedsValidationStatus } from "../types";
+ 
+ export class ShapeCache {
+   private static rg = new RoughGenerator();
+-  private static cache = new WeakMap<ExcalidrawElement, ElementShape>();
++  private static cache = new WeakMap<
++    ExcalidrawElement,
++    { shape: ElementShape; theme: AppState["theme"] }
++  >();
+ 
+   /**
+    * Retrieves shape from cache if available. Use this only if shape
+    * is optional and you have a fallback in case it's not cached.
+    */
+-  public static get = <T extends ExcalidrawElement>(element: T) => {
+-    return ShapeCache.cache.get(
+-      element,
+-    ) as T["type"] extends keyof ElementShapes
+-      ? ElementShapes[T["type"]] | undefined
+-      : ElementShape | undefined;
++  public static get = <T extends ExcalidrawElement>(
++    element: T,
++    theme: AppState["theme"] | null = null,
++  ) => {
++    const cached = ShapeCache.cache.get(element);
++    if (cached && (theme === null || cached.theme === theme)) {
++      return cached.shape as T["type"] extends keyof ElementShapes
++        ? ElementShapes[T["type"]] | undefined
++        : ElementShape | undefined;
++    }
++    return undefined;
+   };
+ 
+   public static set = <T extends ExcalidrawElement>(
+@@ -31,10 +40,13 @@ export class ShapeCache {
+     shape: T["type"] extends keyof ElementShapes
+       ? ElementShapes[T["type"]]
+       : Drawable,
+-  ) => ShapeCache.cache.set(element, shape);
++    theme: AppState["theme"] = THEME.LIGHT,
++  ) => ShapeCache.cache.set(element, { shape, theme });
+ 
+-  public static delete = (element: ExcalidrawElement) =>
++  public static delete = (element: ExcalidrawElement) => {
+     ShapeCache.cache.delete(element);
++    elementWithCanvasCache.delete(element);
++  };
+ 
+   public static destroy = () => {
+     ShapeCache.cache = new WeakMap();
+@@ -52,12 +64,13 @@ export class ShapeCache {
+       isExporting: boolean;
+       canvasBackgroundColor: AppState["viewBackgroundColor"];
+       embedsValidationStatus: EmbedsValidationStatus;
++      theme?: AppState["theme"];
+     } | null,
+   ) => {
+     // when exporting, always regenerated to guarantee the latest shape
+     const cachedShape = renderConfig?.isExporting
+       ? undefined
+-      : ShapeCache.get(element);
++      : ShapeCache.get(element, renderConfig ? renderConfig.theme ?? THEME.LIGHT : null);
+ 
+     // `null` indicates no rc shape applicable for this element type,
+     // but it's considered a valid cache value (= do not regenerate)
+@@ -74,12 +87,18 @@ export class ShapeCache {
+         isExporting: false,
+         canvasBackgroundColor: COLOR_PALETTE.white,
+         embedsValidationStatus: null,
++        theme: THEME.LIGHT,
+       },
+     ) as T["type"] extends keyof ElementShapes
+       ? ElementShapes[T["type"]]
+       : Drawable | null;
+ 
+-    ShapeCache.cache.set(element, shape);
++    if (!renderConfig?.isExporting) {
++      ShapeCache.cache.set(element, {
++        shape,
++        theme: renderConfig?.theme ?? THEME.LIGHT,
++      });
++    }
+ 
+     return shape;
+   };
+diff --git a/packages/excalidraw/scene/export.ts b/packages/excalidraw/scene/export.ts
+index 7b332569..8f0b8527 100644
+--- a/packages/excalidraw/scene/export.ts
++++ b/packages/excalidraw/scene/export.ts
+@@ -17,11 +17,11 @@ import {
+   FONT_FAMILY,
+   SVG_NS,
+   THEME,
+-  THEME_FILTER,
+   MIME_TYPES,
+   EXPORT_DATA_TYPES,
+ } from "../constants";
+ import { getDefaultAppState } from "../appState";
++import { applyDarkModeFilter } from "../colors";
+ import { serializeAsJSON } from "../data/json";
+ import {
+   getInitializedImageElements,
+@@ -249,6 +249,7 @@ export const exportToCanvas = async (
+       embedsValidationStatus: new Map(),
+       elementsPendingErasure: new Set(),
+       pendingFlowchartNodes: null,
++      theme: appState.exportWithDarkMode ? THEME.DARK : THEME.LIGHT,
+     },
+   });
+ 
+@@ -329,9 +330,6 @@ export const exportToSvg = async (
+   svgRoot.setAttribute("viewBox", `0 0 ${width} ${height}`);
+   svgRoot.setAttribute("width", `${width * exportScale}`);
+   svgRoot.setAttribute("height", `${height * exportScale}`);
+-  if (exportWithDarkMode) {
+-    svgRoot.setAttribute("filter", THEME_FILTER);
+-  }
+ 
+   const defsElement = svgRoot.ownerDocument.createElementNS(SVG_NS, "defs");
+ 
+@@ -436,7 +434,12 @@ export const exportToSvg = async (
+     rect.setAttribute("y", "0");
+     rect.setAttribute("width", `${width}`);
+     rect.setAttribute("height", `${height}`);
+-    rect.setAttribute("fill", viewBackgroundColor);
++    rect.setAttribute(
++      "fill",
++      exportWithDarkMode
++        ? applyDarkModeFilter(viewBackgroundColor)
++        : viewBackgroundColor,
++    );
+     svgRoot.appendChild(rect);
+   }
+ 
+@@ -470,6 +473,7 @@ export const exportToSvg = async (
+           )
+         : new Map(),
+       reuseImages: opts?.reuseImages ?? true,
++      theme: exportWithDarkMode ? THEME.DARK : THEME.LIGHT,
+     },
+   );
+ 
+diff --git a/packages/excalidraw/scene/types.ts b/packages/excalidraw/scene/types.ts
+index c0bfd1bb..de151437 100644
+--- a/packages/excalidraw/scene/types.ts
++++ b/packages/excalidraw/scene/types.ts
+@@ -35,6 +35,7 @@ export type StaticCanvasRenderConfig = {
+   embedsValidationStatus: EmbedsValidationStatus;
+   elementsPendingErasure: ElementsPendingErasure;
+   pendingFlowchartNodes: PendingExcalidrawElements | null;
++  theme?: AppState["theme"];
+ };
+ 
+ export type SVGRenderConfig = {
+@@ -53,6 +54,7 @@ export type SVGRenderConfig = {
+    * @default true
+    */
+   reuseImages: boolean;
++  theme?: AppState["theme"];
+ };
+ 
+ export type InteractiveCanvasRenderConfig = {
+diff --git a/packages/excalidraw/tests/colors.test.ts b/packages/excalidraw/tests/colors.test.ts
+new file mode 100644
+index 00000000..3f00bce2
+--- /dev/null
++++ b/packages/excalidraw/tests/colors.test.ts
+@@ -0,0 +1,78 @@
++import { applyDarkModeFilter, removeDarkModeFilter, rgbToHex } from "../colors";
++import { exportToSvg } from "../scene/export";
++import { getDefaultAppState } from "../appState";
++import { API } from "./helpers/api";
++import { MIME_TYPES } from "../constants";
++
++describe("applyDarkModeFilter", () => {
++  it("transforms standard light colors into dark mode equivalents", () => {
++    expect(applyDarkModeFilter("#ffffff")).toBe("#121212");
++    expect(applyDarkModeFilter("#000000")).toBe("#ededed");
++    expect(applyDarkModeFilter("#1e1e1e")).toBe("#d3d3d3");
++    expect(applyDarkModeFilter("#fff")).toBe("#121212");
++    expect(applyDarkModeFilter("rgb(255, 255, 255)")).toBe("#121212");
++    expect(applyDarkModeFilter("white")).toBe("#121212");
++    expect(applyDarkModeFilter("black")).toBe("#ededed");
++  });
++
++  it("preserves alpha channel and handles transparent colors", () => {
++    expect(applyDarkModeFilter("#ffffff80")).toBe("#12121280");
++    expect(applyDarkModeFilter("rgba(255, 255, 255, 0.5)")).toBe("#12121280");
++    expect(applyDarkModeFilter("transparent")).toBe("#ededed00");
++    expect(rgbToHex(37, 99, 235, 0.5)).toBe("#2563eb80");
++  });
++
++  it("exports dark mode SVG without root or image filters while darkening shapes", async () => {
++    const rect = API.createElement({
++      type: "rectangle",
++      strokeColor: "#1e1e1e",
++      backgroundColor: "#ffffff",
++      fillStyle: "solid",
++    });
++    const image = API.createElement({
++      type: "image",
++      fileId: "photo-1" as any,
++      status: "saved",
++    });
++    const svg = await exportToSvg(
++      [rect, image],
++      {
++        ...getDefaultAppState(),
++        exportBackground: true,
++        exportWithDarkMode: true,
++        viewBackgroundColor: "#ffffff",
++      },
++      {
++        ["photo-1" as any]: {
++          id: "photo-1" as any,
++          mimeType: MIME_TYPES.png,
++          dataURL: "data:image/png;base64,iVBORw0KGgo=" as any,
++          created: 1,
++        },
++      },
++    );
++    expect(svg.getAttribute("filter")).toBeNull();
++    const bgRect = svg.querySelector("rect");
++    expect(bgRect?.getAttribute("fill")).toBe("#121212");
++    const use = svg.querySelector("use");
++    expect(use?.getAttribute("filter")).toBeNull();
++  });
++});
++
++describe("removeDarkModeFilter", () => {
++  it("reverses dark mode colors back to their underlying light values", () => {
++    expect(removeDarkModeFilter("#121212")).toBe("#ffffff");
++    expect(removeDarkModeFilter("#ededed")).toBe("#000000");
++    expect(removeDarkModeFilter("#d3d3d3")).toBe("#1e1e1e");
++    const blueDark = applyDarkModeFilter("#1971c2");
++    expect(applyDarkModeFilter(removeDarkModeFilter(blueDark))).toBe(blueDark);
++    const photoMid = "#8d5d46";
++    expect(applyDarkModeFilter(removeDarkModeFilter(photoMid))).toBe(photoMid);
++  });
++
++  it("preserves alpha and passes through invalid color strings", () => {
++    expect(removeDarkModeFilter("#12121280")).toBe("#ffffff80");
++    expect(removeDarkModeFilter("rgba(18, 18, 18, 0.5)")).toBe("#ffffff80");
++    expect(removeDarkModeFilter("not-a-color")).toBe("not-a-color");
++  });
++});

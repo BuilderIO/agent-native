@@ -1,0 +1,57 @@
+.mod-cli-deck {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.mod-cli-example {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  padding: 1rem 1.5rem;
+}
+
+.mod-cli-example + .mod-cli-example {
+  border-top: 1px solid var(--b-border-default);
+}
+
+.mod-cli-example h3 svg {
+  flex-shrink: 0;
+}
+
+@container (width < 480px) {
+  .mod-cli-example {
+    gap: 0.5rem;
+    padding: 0.875rem 0.75rem;
+  }
+
+  .mod-cli-example h3 {
+    flex-direction: column;
+    align-items: start;
+    overflow-wrap: anywhere;
+  }
+
+  .mod-cli-example a {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* Reserve the tallest command so changing examples never moves a row. */
+.mod-cli-layers {
+  align-items: center;
+  display: grid;
+  flex: 1;
+  justify-items: end;
+  min-width: 0;
+}
+
+.mod-cli-layers > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.mod-cli-layers > [aria-hidden="true"] {
+  visibility: hidden;
+}

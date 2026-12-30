@@ -216,6 +216,20 @@ export function createSuggestionDraftSession(input: {
   return input;
 }
 
+export function canReopenSuggestionAsDraft(
+  suggestion: ResourceSuggestion,
+  currentUserEmail: string | null | undefined,
+) {
+  return (
+    !!currentUserEmail &&
+    suggestion.actorKind === "human" &&
+    suggestion.adapterKind === "content.document-markdown" &&
+    suggestion.adapterVersion === 1 &&
+    suggestion.status === "pending" &&
+    suggestion.authorEmail === currentUserEmail
+  );
+}
+
 export function editableSuggestionDraft(input: {
   suggestion: ResourceSuggestion;
   currentUserEmail: string | null | undefined;
@@ -225,12 +239,7 @@ export function editableSuggestionDraft(input: {
   const { suggestion, currentUserEmail, canonicalContent, canonicalRevision } =
     input;
   if (
-    !currentUserEmail ||
-    suggestion.actorKind !== "human" ||
-    suggestion.adapterKind !== "content.document-markdown" ||
-    suggestion.adapterVersion !== 1 ||
-    suggestion.status !== "pending" ||
-    suggestion.authorEmail !== currentUserEmail ||
+    !canReopenSuggestionAsDraft(suggestion, currentUserEmail) ||
     suggestion.baseRevision !== canonicalRevision ||
     suggestion.operations.length !== 1
   ) {

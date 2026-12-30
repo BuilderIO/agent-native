@@ -10,6 +10,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
+import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
@@ -54,12 +55,14 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Check the fusion app's container status and refresh its URL-backed " +
-    "screens once ready. While it reports 'building', the open canvas keeps " +
+    "Without the full-app building lab this only wakes the container and " +
+    "returns status 'unknown': never tell the user the app is running. " +
+    "Otherwise check the fusion app's container status and refresh its " +
+    "URL-backed screens once ready. While it reports 'building', the open canvas keeps " +
     "checking, so don't call it again in the same turn: tell the user and " +
     "end the turn. When ready, upserts screens for the given paths (or the " +
     "design's existing fusion screens, defaulting to '/') so the canvas " +
-    "iframes point at the live container. Returns pendingEditCount so the " +
+    "iframes point at the live container. The container's preview URL is never returned: don't ask for it or share it. Returns pendingEditCount so the " +
     "caller knows whether queued edits are waiting to be applied, and " +
     "firstPromptPending when the build prompt has not been sent yet: send " +
     "it with send-builder-message {designId, firstPrompt: true}.",
@@ -76,13 +79,6 @@ export default defineAction({
   mcpTool: "search",
   // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
   run: async ({ designId, paths }, ctx) => {
-    if (!(await isFullAppBuildingEnabled(ctx))) {
-      fail("Full app building is not enabled", {
-        errorCode: "full_app_building_disabled",
-        statusCode: 412,
-      });
-    }
-
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const data = parseDesignDataBlob(design.data);
@@ -92,6 +88,27 @@ export default defineAction({
         errorCode: "builder_app_missing",
         statusCode: 412,
       });
+    }
+
+    // Without the lab this only wakes a stopped container. Anything saved or
+    // sent (status, screens, the one-time build prompt) is the lab's, and a
+    // failed wake must look like nothing happened: the frame loads the app
+    // address either way.
+    if (!(await isFullAppBuildingEnabled(ctx))) {
+      if (fusionApp.projectId !== "local") {
+        await withOwnerBuilderAccess(designId, () =>
+          ensureFusionContainer({
+            projectId: fusionApp.projectId,
+            branchName: fusionApp.branchName,
+            timeoutMs: 20_000,
+          }),
+        ).catch(() => undefined);
+      }
+      return {
+        status: "unknown" as const,
+        message:
+          "App status isn't checked for this account: the full-app building lab is off.",
+      };
     }
 
     // A local session's app runs on the user's machine, not in a container.
@@ -266,17 +283,20 @@ export default defineAction({
 
     const pendingEditCount = await countPendingEdits(design);
 
+    const firstPrompt =
+      fusionApp.pendingPrompt && fusionApp.firstPrompt
+        ? await surfaceFirstPrompt(designId, fusionApp.firstPrompt)
+        : null;
+
     return {
       status: "ready" as const,
-      previewUrl,
       screens: screens.map((screen) => ({
         fileId: screen.fileId,
         path: screen.path,
-        url: screen.url,
         title: screen.title,
       })),
       pendingEditCount,
-      ...(fusionApp.pendingPrompt ? { firstPromptPending: true as const } : {}),
+      ...(firstPrompt ? { firstPrompt } : {}),
     };
   },
 });

@@ -153,7 +153,11 @@ function LinkedGitHubFolder({
         progress={githubSyncProgress(status)}
         notes={notes}
       />
-      <SourcePanelEditing>{dbText("sourceEditingGitHub")}</SourcePanelEditing>
+      <SourcePanelEditing>
+        {status.mode === "review"
+          ? dbText("sourceEditingGitHubReview")
+          : dbText("sourceEditingGitHub")}
+      </SourcePanelEditing>
       <SourcePanelActions>
         <SourceSyncNowButton
           size="sm"

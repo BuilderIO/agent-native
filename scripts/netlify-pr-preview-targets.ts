@@ -80,6 +80,7 @@ const sharedScriptFiles = new Set([
   "scripts/smoke-check-health.ts",
   "scripts/check-google-redirect-uris.ts",
   "scripts/check-production-cache-contract.mjs",
+  "scripts/check-redirected-host.ts",
 ]);
 
 const sharedPackageDirs = [

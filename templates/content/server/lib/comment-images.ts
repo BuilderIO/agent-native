@@ -14,11 +14,15 @@ import {
   commentImageMediaId,
   isCommentImageType,
   normalizeCommentImage,
-  readStoredCommentImages,
   type CommentImage,
 } from "../../shared/comment-images.js";
 import { privateMediaPath } from "../../shared/private-media.js";
 import { getDb, schema } from "../db/index.js";
+import {
+  documentCommentAttachments,
+  liveDocumentComments,
+  reviewComments,
+} from "./document-comments.js";
 import { readsWithoutSessionCookie } from "./private-media-agent-links.js";
 
 type Database = ReturnType<typeof getDb>;
@@ -158,46 +162,39 @@ async function someLiveCommentPage(
   for (let offset = 0; ; offset += COMMENT_PAGE_SIZE) {
     const rows = await db
       .select({
-        documentId: schema.documentComments.documentId,
-        attachmentsJson: schema.documentComments.attachmentsJson,
+        documentId: reviewComments.resourceId,
+        metadataJson: reviewComments.metadataJson,
       })
-      .from(schema.documentComments)
+      .from(reviewComments)
       .innerJoin(
         schema.documents,
-        and(
-          eq(schema.documents.id, schema.documentComments.documentId),
-          eq(schema.documents.ownerEmail, schema.documentComments.ownerEmail),
-        ),
+        eq(schema.documents.id, reviewComments.resourceId),
       )
       .innerJoin(
         schema.privateMediaReferences,
         and(
           eq(
             schema.privateMediaReferences.documentId,
-            schema.documentComments.documentId,
+            reviewComments.resourceId,
           ),
           eq(schema.privateMediaReferences.mediaId, mediaId),
         ),
       )
       .where(
         and(
-          like(schema.documentComments.attachmentsJson, `%${path}%`),
+          liveDocumentComments(schema.documents.ownerEmail),
+          like(reviewComments.metadataJson, `%${path}%`),
           isNull(schema.documents.trashedAt),
           ...softDeletedDatabaseDocumentExclusions(schema.documents.id),
         ),
       )
-      .orderBy(
-        asc(schema.documentComments.documentId),
-        asc(schema.documentComments.id),
-      )
+      .orderBy(asc(reviewComments.resourceId), asc(reviewComments.id))
       .limit(COMMENT_PAGE_SIZE)
       .offset(offset);
     for (const row of rows) {
       if (checked.has(row.documentId)) continue;
       if (
-        !readStoredCommentImages(row.attachmentsJson).some(
-          (image) => image.url === path,
-        )
+        !documentCommentAttachments(row).some((image) => image.url === path)
       ) {
         continue;
       }

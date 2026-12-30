@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { BuilderImage } from "../builder-image";
 import { GridInner, PageSection } from "./page-grid";
+import { SectionIntro } from "./section-intro";
 
 const GRID_CELLS = Array.from({ length: 9 });
 
@@ -11,18 +12,13 @@ export function FeaturesActions() {
 
   return (
     <PageSection>
-      <GridInner className="flex flex-col gap-[var(--spacing-6)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-8)] pt-[var(--spacing-40)] pb-[var(--spacing-20)]">
-        <h2 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)]">
-          {t("homepage.actions.title")}
-        </h2>
-        <p className="m-0 max-w-[633px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-          {t("homepage.actions.bodyLine1")}
-          <br />
-          {t("homepage.actions.bodyLine2")}
-        </p>
-      </GridInner>
+      <SectionIntro title={t("homepage.actions.title")}>
+        {t("homepage.actions.bodyLine1")}
+        <br />
+        {t("homepage.actions.bodyLine2")}
+      </SectionIntro>
 
-      <GridInner className="border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-surface)]">
+      <GridInner className="border-t border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)]">
         <div
           aria-hidden="true"
           className="absolute inset-0 grid grid-cols-3 grid-rows-3"

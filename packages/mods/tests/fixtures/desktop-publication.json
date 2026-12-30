@@ -1,0 +1,35 @@
+{
+  "README.md": "# Grid\n\nTurn on the grid\n\nEnable the grid",
+  "agent-native.json": {
+    "version": 1,
+    "app": "excalidraw",
+    "base": "7c0fb3aceb6085485ab956377ceaab2f2aabb853",
+    "appVersion": "0.18.0",
+    "name": "Grid",
+    "description": "Turn on the grid",
+    "icon": "🔍",
+    "tiles": ["tile-1.png", "tile-2.png"],
+    "readme": "README.md",
+    "patch": "change.patch",
+    "package": "mod.t3mod.json"
+  },
+  "change.patch": "diff --git a/packages/excalidraw/fixture.ts b/packages/excalidraw/fixture.ts\nindex 441f0a626171b40608b7a90f82bd01920d6bfdad..83649be6a50a96c00bb26e151231b4d3f26326ed 100644\n--- a/packages/excalidraw/fixture.ts\n+++ b/packages/excalidraw/fixture.ts\n@@ -1 +1 @@\n-export const grid = false;\n+export const grid = true;\n",
+  "listing.json": {
+    "title": "Grid",
+    "summary": "Turn on the grid",
+    "tags": [],
+    "screenshots": ["data:image/png;base64,AQ==", "data:image/png;base64,Ag=="],
+    "extras": {
+      "icon": "🔍"
+    }
+  },
+  "mod.t3mod.json": {
+    "version": 1,
+    "app": "excalidraw",
+    "base": "7c0fb3aceb6085485ab956377ceaab2f2aabb853",
+    "name": "Grid",
+    "instructions": "Enable the grid",
+    "patch": "diff --git a/packages/excalidraw/fixture.ts b/packages/excalidraw/fixture.ts\nindex 441f0a626171b40608b7a90f82bd01920d6bfdad..83649be6a50a96c00bb26e151231b4d3f26326ed 100644\n--- a/packages/excalidraw/fixture.ts\n+++ b/packages/excalidraw/fixture.ts\n@@ -1 +1 @@\n-export const grid = false;\n+export const grid = true;\n",
+    "appVersion": "0.18.0"
+  }
+}

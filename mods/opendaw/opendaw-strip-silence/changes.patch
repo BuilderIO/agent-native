@@ -1,0 +1,397 @@
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/AudioRegionSplitFades.test.ts b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/AudioRegionSplitFades.test.ts
+index 10822e4..5658dee 100644
+--- a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/AudioRegionSplitFades.test.ts
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/AudioRegionSplitFades.test.ts
+@@ -96,3 +96,33 @@ describe("audio split outer fades", () => {
+         project.terminate()
+     })
+ })
++
++describe("Strip silence", () => {
++    it("keeps both channels on the timeline and restores the source in one undo", async () => {
++        const {project, left, track} = await setup()
++        const {SilenceCuts} = await import("./SilenceCuts")
++        const {AudioData} = await import("@opendaw/lib-dsp")
++        const audio = AudioData.create(1000, 2000, 2)
++        audio.frames[0].fill(0.5, 200, 600)
++        audio.frames[1].fill(0.2, 1000, 1600)
++        const preview = SilenceCuts.analyze(left, project.tempoMap, audio)
++        expect(preview(-36, 500, 5)).toHaveLength(1)
++        expect(preview(-10, 200, 5)).toHaveLength(1)
++        expect(preview(0, 200, 5)).toHaveLength(0)
++        const phrases = preview(-36, 200, 5)
++        expect(phrases).toHaveLength(2)
++        expect(phrases.map(({start, end}) => [start, end])).toEqual([[374, 1162], [1910, 3082]])
++        project.editing.modify(() => SilenceCuts.apply(left, phrases))
++        const read = () => track.regions.collection.asArray().map(region => {
++            if (region.type !== "audio-region") {throw new Error("Expected audio")}
++            return [region.position, region.complete, region.loopOffset, ...fades(region)]
++        })
++        const expected = [[374, 1162, 374, 10, 10], [1910, 3082, 1910, 10, 10]]
++        expect(read()).toEqual(expected)
++        project.editing.undo()
++        expect(read()).toEqual([[0, 3840, 0, 480, 960]])
++        project.editing.redo()
++        expect(read()).toEqual(expected)
++        project.terminate()
++    })
++})
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionContextMenu.ts b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionContextMenu.ts
+index 613722a..eee825a 100644
+--- a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionContextMenu.ts
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionContextMenu.ts
+@@ -1,4 +1,4 @@
+-import {Editing, EmptyExec, isInstanceOf, isNull, RuntimeNotifier, Selection, Terminable} from "@opendaw/lib-std"
++import {Editing, EmptyExec, isInstanceOf, isNull, RuntimeNotifier, Selection, Terminable, Terminator} from "@opendaw/lib-std"
+ import {ppqn} from "@opendaw/lib-dsp"
+ import {
+     AudioBounce,
+@@ -32,9 +32,13 @@ import {MonoConversions} from "@/service/MonoConversions"
+ import {GrooveMenus} from "@/ui/grooves/GrooveMenus"
+ import {HarmonyDetection} from "@/service/HarmonyDetection"
+ import {Dialogs} from "@/ui/components/dialogs"
++import {TracksManager} from "../TracksManager"
++import {StripSilence} from "./StripSilence"
+
+ type Construct = {
+-    element: Element
++    lifecycle: Terminator
++    manager: TracksManager
++    element: HTMLElement
+     service: StudioService
+     capturing: ElementCapturing<RegionCaptureTarget>
+     selection: Selection<AnyRegionBoxAdapter>
+@@ -62,7 +66,8 @@ export const loopRegionSelection = (editing: Editing, timelineBox: TimelineBox,
+ }
+
+ export const installRegionContextMenu =
+-    ({element, service, capturing, selection, timelineBox, range}: Construct): Terminable => {
++    (context: Construct): Terminable => {
++        const {element, service, capturing, selection, timelineBox, range} = context
+         const {project} = service
+         const {editing, selection: vertexSelection} = project
+         return ContextMenu.subscribe(element, ({addItems, closeWhen, client}: ContextMenu.Collector) => {
+@@ -175,6 +180,15 @@ export const installRegionContextMenu =
+                     hidden: region.type !== "audio-region",
+                     shortcut: RegionsShortcuts["reverse-audio"].shortcut.format()
+                 }).setTriggerProcedure(() => AudioReversals.reverseSelection(service, selection.selected())),
++                MenuItem.default({
++                    label: "Strip silence",
++                    hidden: region.type !== "audio-region",
++                    selectable: region.type === "audio-region" && region.optFile.nonEmpty() && region.hasCollection
++                }).setTriggerProcedure(() => {
++                    if (region.type === "audio-region") {
++                        StripSilence.open(context.lifecycle.spawn(), context, region, client)
++                    }
++                }),
+                 MenuItem.default({label: "Edit in Sample Editor", hidden: region.type !== "audio-region"})
+                     .setTriggerProcedure(() => {
+                         if (isInstanceOf(region, AudioRegionBoxAdapter)) {
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx
+index 0b13a0e..3c2e5c5 100644
+--- a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx
+@@ -155,7 +155,7 @@ export namespace RegionPointerTool {
+             }),
+             shortcuts.register(RegionsShortcuts["loop-selection"].shortcut, () =>
+                 loopRegionSelection(editing, timelineBox, regionSelection)),
+-            installRegionContextMenu({timelineBox, element, service, capturing, selection: regionSelection, range}),
++            installRegionContextMenu({lifecycle, manager, timelineBox, element, service, capturing, selection: regionSelection, range}),
+             Events.subscribe(element, "pointerdown", (event: PointerEvent) => {
+                 const target = capturing.captureEvent(event)
+                 trackFocus.clear()
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/SilenceCuts.ts b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/SilenceCuts.ts
+new file mode 100644
+index 0000000..cd45694
+--- /dev/null
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/SilenceCuts.ts
+@@ -0,0 +1,89 @@
++import {AudioData, dbToGain, LoopableRegion, ppqn, TempoMap} from "@opendaw/lib-dsp"
++import {mod} from "@opendaw/lib-std"
++import {AudioRegionBoxAdapter} from "@opendaw/studio-adapters"
++import {TransientMarkerUtils} from "@/ui/timeline/editors/audio/TransientMarkerUtils"
++
++export namespace SilenceCuts {
++    export type Phrase = {start: ppqn, end: ppqn, fadeIn: ppqn, fadeOut: ppqn}
++    const step = 0.002
++
++    export const analyze = (region: AudioRegionBoxAdapter, tempo: TempoMap, data: AudioData) => {
++        const {position, complete, optWarpMarkers} = region
++        const startTime = tempo.ppqnToSeconds(position)
++        const duration = tempo.ppqnToSeconds(complete) - startTime
++        const peaks = new Float32Array(Math.ceil(duration / step))
++        const offset = region.waveformOffset.getValue()
++        const {sampleRate, numberOfFrames, frames} = data
++        for (const {rawStart, resultStart, resultEnd} of LoopableRegion.locateLoops(region, position, complete)) {
++            const origin = tempo.ppqnToSeconds(rawStart)
++            const from = tempo.ppqnToSeconds(resultStart) - startTime
++            const to = tempo.ppqnToSeconds(resultEnd) - startTime
++            const frameAt = (time: number) => {
++                const seconds = optWarpMarkers.mapOr(markers =>
++                    TransientMarkerUtils.unitsToSeconds(tempo.secondsToPPQN(startTime + time) - rawStart, markers),
++                    startTime + time - origin)
++                return Math.max(0, Math.min(numberOfFrames, Math.round((seconds + offset) * sampleRate)))
++            }
++            let left = frameAt(from)
++            for (let bin = Math.floor(from / step); bin * step < to; bin++) {
++                const right = frameAt(Math.min(to, (bin + 1) * step))
++                let peak = peaks[bin]
++                for (const channel of frames) {
++                    for (let index = left; index < right; index++) {peak = Math.max(peak, Math.abs(channel[index]))}
++                }
++                peaks[bin] = peak
++                left = right
++            }
++        }
++        const pulse = (time: number) => Math.round(tempo.secondsToPPQN(startTime + time))
++        return (threshold: number, gapMs: number, fadeMs: number): Array<Phrase> => {
++            const level = dbToGain(threshold - region.gain.getValue())
++            const phrases: Array<Phrase> = []
++            // The shortest gap leaves room for both fades, even at their maximum.
++            const fade = fadeMs / 1000
++            let begin = -1
++            let last = -1
++            const retain = (first: number, final: number) => {
++                const trimStart = first * step >= gapMs / 1000
++                const trimEnd = duration - final * step >= gapMs / 1000
++                const start = trimStart ? pulse(first * step - fade) : position
++                const end = trimEnd ? pulse(final * step + fade) : complete
++                const fadeIn = trimStart ? pulse(first * step) - start : region.fading.in
++                const fadeOut = trimEnd ? end - pulse(final * step) : region.fading.out
++                const scale = Math.min(1, (end - start) / Math.max(1, fadeIn + fadeOut))
++                if (end > start) {
++                    phrases.push({start, end, fadeIn: Math.floor(fadeIn * scale), fadeOut: Math.floor(fadeOut * scale)})
++                }
++            }
++            for (let bin = 0; bin < peaks.length; bin++) {
++                if (peaks[bin] < level) {continue}
++                if (begin >= 0 && (bin - last) * step >= gapMs / 1000) {
++                    retain(begin, last)
++                    begin = -1
++                }
++                if (begin < 0) {begin = bin}
++                last = bin + 1
++            }
++            if (begin >= 0) {retain(begin, last)}
++            return phrases
++        }
++    }
++
++    export const apply = (region: AudioRegionBoxAdapter, phrases: ReadonlyArray<Phrase>) => {
++        const {position, loopDuration, loopOffset} = region
++        // Copy before shortening the original so every phrase keeps the same source origin.
++        for (let index = phrases.length - 1; index >= 0; index--) {
++            const {start, end, fadeIn, fadeOut} = phrases[index]
++            const offset = mod(loopOffset + start - position, loopDuration)
++            const part = index === 0 ? region : region.copyTo({position: start, loopDuration, loopOffset: offset})
++            if (index === 0) {
++                part.position = start
++                part.loopDuration = loopDuration
++                part.loopOffset = offset
++            }
++            part.duration = end - start
++            part.fading.inField.setValue(fadeIn)
++            part.fading.outField.setValue(fadeOut)
++        }
++    }
++}
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.sass b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.sass
+new file mode 100644
+index 0000000..a519cae
+--- /dev/null
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.sass
+@@ -0,0 +1,48 @@
++@use "@/mixins"
++
++component:is(canvas)
++  z-index: 1
++  position: absolute
++  pointer-events: none
++  left: 0
++  width: 100%
++
++component:is(div)
++  @include mixins.floating(false)
++  position: fixed
++  pointer-events: all
++  padding: 12px 14px
++  flex-direction: column
++  gap: 10px
++
++  > header, > footer, > label
++    display: flex
++    align-items: center
++    gap: 12px
++
++  > header
++    justify-content: space-between
++    font-weight: 600
++
++    > output
++      color: var(--color-gray)
++      font-weight: normal
++
++  > label
++    font-size: 11px
++
++    > span
++      width: 58px
++
++    > input
++      width: 120px
++      height: 16px
++
++    > output
++      width: 46px
++      text-align: right
++      font-variant-numeric: tabular-nums
++
++  > footer
++    justify-content: end
++    margin-top: 2px
+diff --git a/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.tsx b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.tsx
+new file mode 100644
+index 0000000..61cf64e
+--- /dev/null
++++ b/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/StripSilence.tsx
+@@ -0,0 +1,140 @@
++import css from "./StripSilence.sass?inline"
++import {clamp, Client, DefaultObservableValue, isNull, RuntimeNotifier, Terminator, ValueMapping} from "@opendaw/lib-std"
++import {createElement} from "@opendaw/lib-jsx"
++import {Events, Html} from "@opendaw/lib-dom"
++import {AudioRegionBoxAdapter} from "@opendaw/studio-adapters"
++import {Colors} from "@opendaw/studio-enums"
++import {Button} from "@/ui/components/Button"
++import {Slider} from "@/ui/components/Slider"
++import {Layers} from "@/ui/surface/Layers"
++import {RegionLabel} from "@/ui/timeline/RegionLabel"
++import {RegionsToolContext} from "./RegionsToolContext"
++import {SilenceCuts} from "./SilenceCuts"
++
++const className = Html.adoptStyleSheet(css, "StripSilence")
++
++export namespace StripSilence {
++    export const open = (lifecycle: Terminator, {service, manager, element, range}: Pick<RegionsToolContext,
++        "service" | "manager" | "element" | "range">, region: AudioRegionBoxAdapter, client: Client) => {
++        const {project: {tempoMap, editing}} = service
++        const track = manager.getByIndex(region.trackBoxAdapter.unwrap("track").listIndex).unwrap("lane")
++        const layers = Layers.get(element)
++        const owner = layers.surface.owner
++        const close = () => lifecycle.terminate()
++        const threshold = lifecycle.own(new DefaultObservableValue(-36))
++        const gap = lifecycle.own(new DefaultObservableValue(200))
++        const fade = lifecycle.own(new DefaultObservableValue(5))
++        const disabled = lifecycle.own(new DefaultObservableValue(true))
++        let phrases: Array<SilenceCuts.Phrase> = []
++        const apply = () => {
++            if (disabled.getValue()) {return}
++            close()
++            editing.modify(() => SilenceCuts.apply(region, phrases))
++        }
++        const control = (name: string, model: DefaultObservableValue<number>, min: number, max: number, unit: string) => {
++            const slider = Slider({lifecycle, model, mapping: ValueMapping.linearInteger(min, max)})
++            const value: HTMLElement = <output/>
++            slider.step = String(1 / (max - min))
++            slider.setAttribute("aria-label", name)
++            lifecycle.own(model.catchupAndSubscribe(() => {
++                value.textContent = `${model.getValue()} ${unit}`
++                slider.setAttribute("aria-valuetext", value.textContent)
++            }))
++            return <label><span>{name}</span>{slider}{value}</label>
++        }
++        const count: HTMLElement = <output aria-live="polite">Analyzing...</output>
++        const panel: HTMLElement = (
++            <div className={className} role="dialog" aria-label="Strip silence" tabIndex={-1}>
++                <header>Strip silence{count}</header>
++                {control("Threshold", threshold, -72, -6, "dB")}
++                {control("Min gap", gap, 60, 1000, "ms")}
++                {control("Fade", fade, 0, 20, "ms")}
++                <footer>
++                    <Button lifecycle={lifecycle} onClick={close} appearance={{color: Colors.gray}}>Cancel</Button>
++                    <Button lifecycle={lifecycle} onClick={apply} disabled={disabled}
++                            appearance={{framed: true, color: Colors.green}}><span>Apply</span></Button>
++                </footer>
++            </div>
++        )
++        const canvas: HTMLCanvasElement = <canvas className={className}/>
++        const rect = track.element.getBoundingClientRect()
++        const area = element.getBoundingClientRect()
++        const top = rect.top + RegionLabel.labelHeight()
++        const height = rect.bottom - top
++        const scale = owner.devicePixelRatio
++        canvas.style.top = `${top - area.top}px`
++        canvas.style.height = `${height}px`
++        canvas.width = area.width * scale
++        canvas.height = height * scale
++        lifecycle.own(tempoMap.subscribe(() => {if (panel.isConnected) {close()}}))
++        element.appendChild(canvas)
++        layers.flyout.appendChild(panel)
++        const left = client.clientX - layers.origin.x - panel.offsetWidth / 2
++        const below = rect.bottom - layers.origin.y + 6
++        const above = rect.top - layers.origin.y - panel.offsetHeight - 6
++        const y = below + panel.offsetHeight < layers.height ? below : above
++        panel.style.left = `${clamp(left, 4, layers.width - panel.offsetWidth - 4)}px`
++        panel.style.top = `${clamp(y, 4, layers.height - panel.offsetHeight - 4)}px`
++        panel.focus({preventScroll: true})
++        lifecycle.ownAll(
++            {terminate: () => {panel.remove(); canvas.remove()}},
++            region.box.subscribeDeletion(close), region.subscribeChange(close),
++            range.subscribe(close), Events.subscribe(manager.scrollableContainer, "scroll", close),
++            Events.subscribe(owner, "resize", close),
++            Events.subscribe(owner, "pointerdown", event => {
++                if (!event.composedPath().includes(panel)) {close()}
++            }, true),
++            Events.subscribe(panel, "keydown", event => {
++                event.stopPropagation()
++                if (event.key === "Escape") {close()}
++                if (event.key === "Enter") {apply()}
++            })
++        )
++        region.file.audioData.then(data => {
++            if (!panel.isConnected) {return}
++            const analyze = SilenceCuts.analyze(region, tempoMap, data)
++            const update = () => {
++                phrases = analyze(threshold.getValue(), gap.getValue(), fade.getValue())
++                const unchanged = phrases.length === 1 && phrases[0].start === region.position && phrases[0].end === region.complete
++                disabled.setValue(unchanged || phrases.length === 0)
++                count.textContent = unchanged ? "No gaps" : phrases.length === 0 ? "Below threshold"
++                    : phrases.length === 1 ? "1 phrase" : `${phrases.length} phrases`
++                const context = canvas.getContext("2d")
++                if (isNull(context)) {return}
++                context.setTransform(scale, 0, 0, scale, 0, 0)
++                context.clearRect(0, 0, area.width, height)
++                if (disabled.getValue()) {return}
++                const shade = (from: number, to: number) => {
++                    if (from >= to) {return}
++                    const start = Math.floor(range.unitToX(from))
++                    const end = Math.floor(range.unitToX(to))
++                    context.fillStyle = Colors.panelBackgroundDark.toString()
++                    context.globalAlpha = 0.85
++                    context.fillRect(start, 0, end - start, height)
++                    context.globalAlpha = 1
++                    context.fillStyle = Colors.orange.toString()
++                    for (const edge of [start, end]) {
++                        context.fillRect(edge, 0, 1, height)
++                        context.beginPath()
++                        context.moveTo(edge - 3, 0)
++                        context.lineTo(edge + 4, 0)
++                        context.lineTo(edge + 0.5, 5)
++                        context.fill()
++                    }
++                }
++                let cursor = region.position
++                for (const {start, end} of phrases) {
++                    shade(cursor, start)
++                    cursor = end
++                }
++                shade(cursor, region.complete)
++            }
++            lifecycle.ownAll(threshold.subscribe(update), gap.subscribe(update), fade.subscribe(update))
++            update()
++        }, () => {
++            if (!panel.isConnected) {return}
++            close()
++            RuntimeNotifier.notify({message: "Could not load this audio file.", icon: "Warning"})
++        })
++    }
++}

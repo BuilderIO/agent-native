@@ -4,6 +4,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { preparePromptComposerAgentHandoff } from "../app/chat/prepare-prompt-composer-agent-handoff.js";
 import { getComposerDraftKey } from "./draft-key.js";
 import {
   PromptComposer,
@@ -552,5 +553,81 @@ describe("composer submission ownership", () => {
     });
     expect(onSubmit).not.toHaveBeenCalled();
     expect(container.querySelector('[role="alert"]')).toBeNull();
+  });
+});
+
+describe("pasted text and an upload named like it", () => {
+  const notes = "Meeting notes\n".repeat(30);
+
+  async function submitted(add: () => Promise<unknown> | void) {
+    const onSubmit = vi.fn<PromptComposerProps["onSubmit"]>();
+    const onAttachmentsChange = vi.fn();
+    await render({
+      onSubmit,
+      onAttachmentsChange,
+      initialText: "",
+      inlineTextAttachments: false,
+    });
+    await act(async () => {
+      await add();
+    });
+    await vi.waitFor(() =>
+      expect(
+        composerRef.current?.getDraftSnapshot?.().attachmentIds,
+      ).toHaveLength(1),
+    );
+    await act(async () => {
+      expect(await composerRef.current?.submit?.()).toBe(true);
+    });
+    expect(onSubmit).toHaveBeenCalledOnce();
+    const call = onSubmit.mock.lastCall;
+    if (!call) throw new Error("The composer did not submit.");
+    const [message, files, , options] = call;
+    return {
+      message,
+      files,
+      seen: onAttachmentsChange.mock.calls.flat(2),
+      handoff: await preparePromptComposerAgentHandoff(
+        files,
+        options,
+        "Upload failed",
+      ),
+    };
+  }
+
+  it("sends a long paste as the request with no file", async () => {
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: {
+        files: [],
+        getData: (type: string) => (type === "text/plain" ? notes : ""),
+      },
+    });
+    const sent = await submitted(() => {
+      container.querySelector(".ProseMirror")?.dispatchEvent(paste);
+    });
+
+    expect(sent).toEqual({ message: notes, files: [], seen: [], handoff: {} });
+  });
+
+  it("sends the same text uploaded as a file without making it the request", async () => {
+    const file = new File([notes], "pasted-text-notes.txt", {
+      type: "text/plain",
+    });
+    const sent = await submitted(() =>
+      composerRef.current?.addAttachment(file),
+    );
+
+    expect(sent.message).toBe("Use the attached context.");
+    expect(sent.files).toEqual([file]);
+    expect(sent.seen).toContain(file);
+    expect(sent.handoff.attachments).toEqual([
+      {
+        type: "file",
+        name: "pasted-text-notes.txt",
+        contentType: "text/plain",
+        data: `data:text/plain;base64,${btoa(notes)}`,
+      },
+    ]);
   });
 });

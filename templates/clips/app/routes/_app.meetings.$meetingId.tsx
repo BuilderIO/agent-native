@@ -4,6 +4,7 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
@@ -484,6 +485,7 @@ function ActionItemTextEditor({
 
 export default function MeetingDetailRoute() {
   const t = useT();
+  const desktopChat = useHostChat() === "desktop";
   const { meetingId } = useParams<{ meetingId: string }>();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -1567,11 +1569,13 @@ export default function MeetingDetailRoute() {
         </div>
       </div>
 
-      <QuickAskSidebar
-        meetingId={meeting.id}
-        meetingTitle={meeting.title}
-        segments={segments}
-      />
+      {desktopChat ? null : (
+        <QuickAskSidebar
+          meetingId={meeting.id}
+          meetingTitle={meeting.title}
+          segments={segments}
+        />
+      )}
     </div>
   );
 }

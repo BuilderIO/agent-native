@@ -8,6 +8,7 @@ import { parseEdits, serializeEdits } from "../app/lib/timestamp-mapping.js";
 import { otherOverlays, parseRedactions } from "../app/lib/video-redactions.js";
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { assertReadableTimeline } from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 const MAX_CAS_ATTEMPTS = 5;
@@ -94,6 +95,7 @@ export default defineAction({
       assertNativeRecordingMedia(existing);
 
       const previousEditsJson = existing.editsJson;
+      assertReadableTimeline(previousEditsJson);
       const previousOverlays = JSON.stringify(
         parseEdits(previousEditsJson).overlays ?? [],
       );

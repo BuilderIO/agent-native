@@ -4,8 +4,10 @@ import {
 } from "@agent-native/core/client/hooks";
 import type { ContentDatabase, ContentDatabaseSource } from "@shared/api";
 import type {
+  GitHubBotStatus,
   GitHubFolderPreview,
   GitHubLinkBlockedReason,
+  GitHubSourceMode,
   GitHubSourceProblemCode,
 } from "@shared/github-source";
 import { useQueryClient } from "@tanstack/react-query";
@@ -37,6 +39,7 @@ export interface GitHubFolderSyncSummary {
 export interface LinkGitHubFolderRequest {
   databaseId: string;
   url: string;
+  mode?: GitHubSourceMode;
   dryRun?: boolean;
 }
 
@@ -45,6 +48,8 @@ export type LinkGitHubFolderResponse =
       dryRun: true;
       database: ContentDatabase;
       preview: GitHubFolderPreview;
+      bot: GitHubBotStatus | null;
+      modes: GitHubSourceMode[];
       canLink: boolean;
       blocked: string | null;
       blockedReason: GitHubLinkBlockedReason | null;
@@ -63,6 +68,7 @@ export interface CreateGitHubCollectionRequest {
   url: string;
   spaceId: string;
   parentId?: string | null;
+  mode?: GitHubSourceMode;
   dryRun?: boolean;
   idempotencyKey?: string;
 }
@@ -72,6 +78,8 @@ export type CreateGitHubCollectionResponse =
       dryRun: true;
       preview: GitHubFolderPreview;
       title: string;
+      bot: GitHubBotStatus | null;
+      modes: GitHubSourceMode[];
       summary: string;
     }
   | {

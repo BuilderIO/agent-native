@@ -77,7 +77,7 @@ Deux passes s'exécutent comme une étape **de tir et d'oubli, au mieux** _apr�
 1. **Observateur** — une fois que les messages _non observés_ d'un fil dépassent le seuil du jeton d'observation, les regroupe en une seule entrée d'observation dense.
 2. **Réflecteur** — une fois que le journal d'observation persistant lui-même dépasse le seuil du jeton de réflexion, condense les observations en une réflexion de niveau supérieur.
 
-<Diagram id="doc-block-1oid3qh" title={"Deux passes au mieux après un virage propre"} summary={"Chaque passage sans opération en dessous de son seuil, donc faire fonctionner le compacteur à chaque tour est bon marché. Les échecs sont avalés et n’ajoutent jamais de latence."}>
+<Diagram id="doc-block-1oid3qh" title={"Deux passes au mieux après un tour propre"} summary={"Chaque passage sans opération en dessous de son seuil, donc faire fonctionner le compacteur à chaque tour est bon marché. Les échecs sont avalés et n’ajoutent jamais de latence."}>
 
 ```html
 <div class="om-pass">

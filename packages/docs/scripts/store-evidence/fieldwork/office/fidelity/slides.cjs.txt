@@ -1,0 +1,171 @@
+const Pptx = require("pptxgenjs");
+const topics = [
+  "Attendance",
+  "Quarterly sales",
+  "Route planning",
+  "Launch checklist",
+  "Brand review",
+  "Growth forecast",
+  "Safety zone",
+  "Field operations",
+  "Renewal targets",
+  "Regional totals",
+  "Team roster",
+  "Demand trend",
+  "Channel mix",
+  "Service layers",
+  "Bilingual outreach",
+  "Unit economics",
+  "Study protocol",
+  "Forecast risks",
+  "Partner rollout",
+  "Service roadmap",
+];
+(async () => {
+  for (let i = 1; i <= 20; i++) {
+    const p = new Pptx();
+    p.layout = "LAYOUT_16x9";
+    p.author = "QA";
+    for (let j = 0; j < 3; j++) {
+      let s = p.addSlide();
+      s.background = { color: ["123856", "253852", "184450"][j] };
+      const t = (str, opt = {}) =>
+        s.addText(str, {
+          x: 0.6,
+          y: 2,
+          w: 8.6,
+          h: 0.65,
+          fontSize: 22,
+          color: "FFFFFF",
+          ...opt,
+        });
+      t(topics[i - 1] + [" overview", " details", " next steps"][j], {
+        y: 0.4,
+        bold: true,
+        fontSize: 30,
+      });
+      if (j === 1) {
+        t("Baseline " + (10 + i) + " units");
+        continue;
+      }
+      const v = i * 3 + j;
+      const shape = (type, opt = {}) =>
+        s.addShape(type, {
+          x: 1,
+          y: 2,
+          w: 2,
+          h: 1,
+          fill: { color: "28AFA5" },
+          ...opt,
+        });
+      switch (i) {
+        case 1:
+          t("Confirmed participants: " + v);
+          break;
+        case 2:
+          for (let k = 0; k < 4; k++)
+            shape("rect", { x: 1 + k * 1.5, w: 1, h: 1 + k * 0.4 });
+          break;
+        case 3:
+          shape("rightArrow");
+          t("North terminal", { x: 3.5, w: 5 });
+          break;
+        case 4:
+          t("Review\nApprove\nShip", { bullet: true, h: 2 });
+          break;
+        case 5:
+          t([
+            { text: "New ", options: { bold: true } },
+            { text: "identity", options: { italic: true, color: "F8BB45" } },
+          ]);
+          break;
+        case 6:
+          t("Projected +" + v + "%", { align: "center", fontSize: 38 });
+          break;
+        case 7:
+          shape("ellipse");
+          shape("triangle", { x: 4 });
+          break;
+        case 8:
+          t("Field notes");
+          s.addNotes("Check equipment " + v);
+          break;
+        case 9:
+          t("Retain " + v + " accounts", { rotate: 15 });
+          break;
+        case 10:
+        case 11:
+          s.addTable(
+            i === 10
+              ? [
+                  ["Region", "Sales"],
+                  ["West", String(v)],
+                  ["East", "60"],
+                ]
+              : [
+                  ["Name", "Team", "Shift"],
+                  ["Alex", "QA", "AM"],
+                ],
+            { x: 1, y: 2, w: 7, color: "FFFFFF", fill: "215566" },
+          );
+          break;
+        case 12:
+        case 13:
+          s.addChart(
+            i === 12 ? "line" : "pie",
+            [
+              {
+                name: "Orders",
+                labels: ["Direct", "Retail", "Partner"],
+                values: [v, 25, 39],
+              },
+            ],
+            { x: 1, y: 1.5, w: 7, h: 3 },
+          );
+          break;
+        case 14:
+          shape("roundRect");
+          shape("ellipse", {
+            x: 2,
+            fill: { color: "EE8833", transparency: 30 },
+          });
+          break;
+        case 15:
+          t("Montréal · 東京 · São Paulo");
+          break;
+        case 16:
+          t("Cost per unit\n$" + v + ".75", { h: 1.6, align: "right" });
+          break;
+        case 17:
+          t("Study notes", {
+            hyperlink: { url: "https://example.invalid/study" },
+          });
+          break;
+        case 18:
+          t("Review by Friday", {
+            underline: true,
+            highlight: "FFEE11",
+            color: "223344",
+          });
+          break;
+        case 19:
+          shape("diamond");
+          shape("chevron", { x: 4 });
+          s.addNotes("Pilot first");
+          break;
+        case 20:
+          for (let k = 0; k < 3; k++)
+            t(["Plan", "Build", "Launch"][k], {
+              x: 0.5 + k * 3,
+              w: 2.6,
+              fill: { color: "086F74" },
+              align: "center",
+            });
+          break;
+      }
+    }
+    await p.writeFile({
+      fileName: "inputs/P" + String(i).padStart(2, "0") + ".pptx",
+    });
+  }
+})();

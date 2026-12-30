@@ -6,6 +6,7 @@ import {
   useAgentChatHomeHandoffLinks,
   type AssistantChatHistoryVersion,
 } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
@@ -131,6 +132,7 @@ export function Layout({ children }: LayoutProps) {
   const { flushDeckSave } = useDecks();
   const creativeContextEnabled = useCreativeContextLab();
   const mcpAppWidgetEmbed = useIsMcpAppWidgetEmbed();
+  const desktopChat = useHostChat() === "desktop";
   const isChatRoute =
     location.pathname === "/chat" || location.pathname.startsWith("/chat/");
   const chatHomeHandoffActive = useAgentChatHomeHandoff({
@@ -430,7 +432,7 @@ export function Layout({ children }: LayoutProps) {
           {children}
         </main>
       </div>
-      {!isChatRoute && <AgentWorkIndicator />}
+      {!isChatRoute && !desktopChat && <AgentWorkIndicator />}
     </div>
   );
 

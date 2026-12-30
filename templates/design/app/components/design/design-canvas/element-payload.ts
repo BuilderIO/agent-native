@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import type { ElementInfo } from "../types";
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
@@ -25,15 +27,218 @@ function isFiniteRect(value: unknown): value is ElementInfo["boundingRect"] {
   );
 }
 
+function isStringMap(value: unknown): value is Record<string, string> {
+  return (
+    isPlainRecord(value) &&
+    Object.values(value).every((entry) => typeof entry === "string")
+  );
+}
+
+function isEditCapabilities(value: unknown): boolean {
+  return (
+    value === undefined ||
+    (Array.isArray(value) &&
+      value.every(
+        (item) =>
+          isPlainRecord(item) &&
+          (item.kind === "deterministic-style-edit" ||
+            item.kind === "deterministic-class-edit" ||
+            item.kind === "agent-structural-edit" ||
+            item.kind === "unsupported") &&
+          typeof item.label === "string" &&
+          Number.isFinite(item.confidence) &&
+          (item.reason === undefined || typeof item.reason === "string"),
+      ))
+  );
+}
+
 export function isElementInfoPayload(value: unknown): value is ElementInfo {
   if (!isPlainRecord(value)) return false;
   return (
     typeof value.tagName === "string" &&
+    isEditCapabilities(value.editCapabilities) &&
     Array.isArray(value.classes) &&
-    isPlainRecord(value.computedStyles) &&
+    value.classes.every((name) => typeof name === "string") &&
+    isStringMap(value.computedStyles) &&
+    (value.inlineStyles === undefined || isStringMap(value.inlineStyles)) &&
+    (value.authoredSizeStyles === undefined ||
+      isStringMap(value.authoredSizeStyles)) &&
+    [
+      value.selector,
+      value.sourceId,
+      value.runtimeSelector,
+      value.runtimeSourceId,
+    ].every((entry) => entry === undefined || typeof entry === "string") &&
     isFiniteRect(value.boundingRect) &&
     typeof value.isFlexChild === "boolean" &&
     typeof value.isFlexContainer === "boolean"
+  );
+}
+
+const point = z.object({ x: z.number().finite(), y: z.number().finite() });
+const rect = point.extend({
+  width: z.number().finite(),
+  height: z.number().finite(),
+});
+const framework = z.enum(["html", "react", "vue", "svelte", "angular", "lwc"]);
+const method = z.enum([
+  "data-attribute",
+  "debug-source",
+  "debug-stack",
+  "debug-stack-remapped",
+  "vue-inspector",
+  "svelte-meta",
+]);
+
+function isPortableSnapshot(value: unknown): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const snapshot = value as Record<string, unknown>;
+  if (
+    snapshot.version !== 1 ||
+    !Array.isArray(snapshot.nodes) ||
+    (snapshot.rootSourceId !== undefined &&
+      typeof snapshot.rootSourceId !== "string")
+  )
+    return false;
+  return snapshot.nodes.every(
+    (node: unknown) =>
+      isPlainRecord(node) &&
+      (node.sourceId === undefined || typeof node.sourceId === "string") &&
+      Array.isArray(node.path) &&
+      node.path.every(Number.isFinite) &&
+      isStringMap(node.styles),
+  );
+}
+
+const selectionMetadata = z
+  .object({
+    sourceLayerIdentity: z.object({ screenId: z.string(), nodeId: z.string() }),
+    textFromData: z.string(),
+    needsLiveMeasurement: z.boolean(),
+    componentName: z.string(),
+    componentAnnotation: z.string(),
+    id: z.string(),
+    pendingNodeId: z.string(),
+    primitiveKind: z.string(),
+    textContent: z.string(),
+    htmlContent: z.string(),
+    imageSource: z.string(),
+    parentDisplay: z.string(),
+    hasOwnText: z.boolean(),
+    wholeTextStyleRoot: z.boolean(),
+    isGroup: z.boolean(),
+    vectorStrokeCanAlign: z.boolean(),
+    styleSnapshotCaptureFailed: z.boolean(),
+    styleSnapshotReadOnDemand: z.boolean(),
+    textContentTruncated: z.boolean(),
+    htmlContentTruncated: z.boolean(),
+    isGridContainer: z.boolean(),
+    childElementCount: z.number().finite(),
+    confidence: z.number().finite(),
+    parentBoundingRect: rect,
+    positionReferenceRect: rect,
+    positionContainingBlockOrigin: point,
+    absoluteSiblingVisualOrigin: point,
+    positionContainingBlockTransform: z.object({
+      a: z.number().finite(),
+      b: z.number().finite(),
+      c: z.number().finite(),
+      d: z.number().finite(),
+    }),
+    svgShapeOffset: point.nullable(),
+    relativeContainingBlockDirection: z.enum(["ltr", "rtl"]),
+    portableStyleSnapshot: z.custom(isPortableSnapshot),
+    childLayouts: z.object({
+      children: z.array(
+        z.object({
+          nodeId: z.string().optional(),
+          tagName: z.string(),
+          position: z.string(),
+          display: z.string(),
+          flexGrow: z.string(),
+          alignSelf: z.string(),
+          justifySelf: z.string(),
+          float: z.string(),
+          width: z.string().optional(),
+          height: z.string().optional(),
+          rect,
+        }),
+      ),
+      complete: z.boolean(),
+      looseText: z.boolean(),
+    }),
+    parentAutoLayout: z.object({
+      display: z.string().optional(),
+      selector: z.string().optional(),
+      sourceId: z.string().optional(),
+      boundingRect: rect,
+    }),
+    parentLayout: z
+      .object({
+        display: z.string(),
+        flexDirection: z.string(),
+        alignItems: z.string(),
+        justifyContent: z.string(),
+        gap: z.string(),
+        gridAutoFlow: z.string(),
+        gridTemplateColumns: z.string(),
+        gridTemplateRows: z.string(),
+        position: z.string(),
+      })
+      .partial(),
+    repeat: z.object({
+      sourceSelector: z.string(),
+      instanceCount: z.number().finite(),
+      instanceIndex: z.number().finite(),
+      xFor: z.string(),
+      itemIndex: z.number().finite(),
+      textBinding: z.string(),
+      keyExpression: z.string(),
+      itemKey: z.string(),
+    }),
+    provenance: z
+      .object({
+        framework,
+        sourceFile: z.string(),
+        line: z.number().finite(),
+        column: z.number().finite(),
+        component: z.string(),
+        ownerSourceFile: z.string(),
+        ownerLine: z.number().finite(),
+        ownerColumn: z.number().finite(),
+        ownerComponentName: z.string(),
+        ownerKey: z.string(),
+        method,
+        ownerMethod: method,
+        unavailableReason: z.enum([
+          "not-framework",
+          "not-react",
+          "no-debug-info",
+        ]),
+      })
+      .partial(),
+    runtimeComponent: z.object({
+      componentId: z.string(),
+      instanceId: z.string(),
+      name: z.string(),
+      framework,
+      sourceFile: z.string().optional(),
+      line: z.number().finite().optional(),
+      column: z.number().finite().optional(),
+      method: method.optional(),
+      ownerKey: z.string().optional(),
+      props: z.array(z.object({ name: z.string(), value: z.string() })),
+      writeCapability: z.enum(["authored-jsx-literal", "unsupported"]),
+      reason: z.string().optional(),
+    }),
+  })
+  .partial();
+
+export function isSelectionElementInfoPayload(
+  value: unknown,
+): value is ElementInfo {
+  return (
+    isElementInfoPayload(value) && selectionMetadata.safeParse(value).success
   );
 }
 

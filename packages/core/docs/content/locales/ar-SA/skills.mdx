@@ -1,0 +1,67 @@
+---
+title: "عدّل التطبيقات مفتوحة المصدر بوكيل البرمجة"
+description: "ثبّت Skills الخاصة بـ Agent-Native للبحث عن Mods وإضافتها وإزالتها في نسختك من تطبيق مفتوح المصدر."
+search: "skills, an-mod, install skills"
+---
+
+# عدّل التطبيقات مفتوحة المصدر بوكيل البرمجة {#skills-for-your-coding-agent}
+
+تعلّم Skills الخاصة بـ Agent-Native وكيل البرمجة أن يجد [Mod](/apps/mods/) ويضيفه إلى نسختك من التطبيق ويفتحه. تعمل مع Claude Code وCodex وOpenCode وAntigravity و[وكلاء آخرين](https://github.com/vercel-labs/skills#supported-agents).
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="لصق خلايا جدول بيانات كجدول على لوحة Excalidraw عن رحلة على ساحل أوريغون."
+  autoplay
+  loop
+/>
+
+## 1. ثبّت Skills {#skills}
+
+في المجلد الذي تستخدم فيه وكيلك، شغّل:
+
+```bash
+npx an-mod skills install
+```
+
+اختر وكيلك بمفتاح **Space**، ثم اضغط **Enter** واختر **Project**. تحتاج إلى [Node.js](https://nodejs.org/) 22.18 أو أحدث و[Git](https://git-scm.com/) مضبوطاً باسمك وبريدك.
+
+## 2. اطلب Mod {#ask-for-a-mod}
+
+ابدأ محادثة جديدة في المجلد نفسه واكتب:
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+إذا كان وكيلك لا يدعم أوامر الشرطة المائلة، فقل: «استخدم skill ‏an-mod لتشغيل Excalidraw مع excalidraw-paste-table».
+
+## 3. جرّبه {#try-it}
+
+انسخ خلايا من جدول بيانات أو هذه الأسطر. الصقها على اللوحة واختر **Table**.
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## ماذا يمكنك أن تطلب أيضاً {#other-skills}
+
+| اطلب من وكيلك              | Skill            |
+| -------------------------- | ---------------- |
+| البحث عن Mods لتطبيق       | `an-mod-search`  |
+| إضافة Mod أو إزالته        | `an-mod-add`     |
+| إعداد نسخة من تطبيق        | `an-install`     |
+| مشاركة تعديلك على هيئة Mod | `an-mod-publish` |
+
+لإزالة Skills، شغّل هذا في المجلد نفسه:
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `command not found: npx`: ثبّت [Node.js](https://nodejs.org/) ثم أعد فتح الطرفية.
+- لم يتم التعرف على skill: ابدأ محادثة جديدة في المجلد الذي ثبّتها فيه.
+- تعذّرت إضافة Mod: اسأل عمّا فشل، أو [شغّل الأمر بنفسك](/docs/mod-cli/).

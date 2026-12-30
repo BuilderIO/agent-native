@@ -715,7 +715,7 @@ describe("mountA2A auth", () => {
       ownerEmail: "owner@example.com",
       orgId: "org-1",
       tool: "send-email",
-      input: { to: "recipient@example.com" },
+      input: { draftId: "draft-123e4567-e89b-12d3-a456-426614174000" },
       status: "pending",
       result: null,
       expiresAt: Date.now() + 10_000,
@@ -729,6 +729,7 @@ describe("mountA2A auth", () => {
     });
 
     expect(response).toContain("Approve and run");
+    expect(response).toContain("draft-123e4567-e89b-12d3-a456-426614174000");
     expect(setResponseHeaderMock).toHaveBeenCalledWith(
       expect.anything(),
       "x-frame-options",
@@ -743,6 +744,129 @@ describe("mountA2A auth", () => {
       "approval-1",
       "owner@example.com",
       "org-1",
+    );
+  });
+
+  it("shows the action's notice on a pending approval and says when it can't", async () => {
+    const owner = { email: "owner@example.com", orgId: "org-1" };
+    getBrowserCookieSessionMock.mockResolvedValue(owner);
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: owner.email,
+      orgId: null,
+      tool: "delete-email",
+      input: { id: "message-1" },
+      status: "pending",
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    const approvalNotice = vi.fn(
+      async () => "Deletes this email:\n“<b>Lunch</b>”",
+    );
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      approvalNotice,
+    });
+    const open = (record: Record<string, unknown>) => {
+      getApprovalMock.mockResolvedValue({ ...approval, ...record });
+      return handler({
+        method: "GET",
+        path: "/approval-1",
+        headers: { cookie: "an_session=test-browser-session" },
+        context: {},
+      });
+    };
+
+    expect(await open({})).toContain(
+      "<div>Deletes this email:</div><div>“&lt;b&gt;Lunch&lt;/b&gt;”</div>",
+    );
+    // A personal task's notice reads in its own scope, not the open workspace.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      { userEmail: owner.email, orgScope: "personal" },
+      expect.any(Function),
+    );
+
+    await open({ status: "completed", result: "Done" });
+    expect(approvalNotice).toHaveBeenCalledTimes(1);
+
+    approvalNotice.mockRejectedValue(new Error("Lunch"));
+    const unread = await open({});
+    expect(unread).toContain(
+      "Details about this action couldn&#39;t be loaded, so it can&#39;t be approved right now.",
+    );
+    expect(unread).toContain('<button id="approve" disabled>');
+    expect(unread).not.toContain("Lunch");
+  });
+
+  it("runs an approval only while its notice is the one the owner read", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      tool: "send-draft",
+      input: { id: "draft-1" },
+      approvalKey: "server-private-key",
+      callId: "call-1",
+      status: "pending" as const,
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    getApprovalMock.mockResolvedValue(approval);
+    claimApprovalMock.mockResolvedValue({ ...approval, status: "processing" });
+    const executeApproval = vi.fn(async () => ({
+      status: "completed" as const,
+      output: "Sent",
+    }));
+    let recipient: string | undefined = "bob@example.com";
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      executeApproval,
+      approvalNotice: async () => {
+        if (!recipient) throw new Error("unreadable");
+        return `To: ${recipient}`;
+      },
+    });
+    const request = {
+      path: "/approval-1",
+      context: {},
+      headers: {
+        cookie: "an_session=test-browser-session",
+        "sec-fetch-site": "same-origin",
+      },
+    };
+    const page: string = await handler({ ...request, method: "GET" });
+    const noticeId = /noticeId="([0-9a-f]{64})"/.exec(page)?.[1];
+    const approve = { ...request, method: "POST", body: { noticeId } };
+
+    recipient = "other@example.com";
+    const refused = { ...approve };
+    await expect(handler(refused)).resolves.toMatchObject({ reload: true });
+    expect(refused).toMatchObject({ _status: 409 });
+
+    // Unreadable details don't use the approval up; it works after a reload.
+    recipient = undefined;
+    const unread = { ...approve, body: { noticeId: "" } };
+    await expect(handler(unread)).resolves.toMatchObject({ reload: true });
+    expect(unread).toMatchObject({ _status: 409 });
+    expect(claimApprovalMock).not.toHaveBeenCalled();
+
+    recipient = "bob@example.com";
+    await expect(handler({ ...approve })).resolves.toMatchObject({
+      status: "completed",
+    });
+    expect(executeApproval).toHaveBeenCalledOnce();
+    // The action can check what it is about to use against the same notice.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ approvedNoticeId: noticeId }),
+      expect.any(Function),
     );
   });
 
@@ -1897,6 +2021,216 @@ describe("mountA2A auth", () => {
       },
     });
     expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+  });
+
+  describe("refused token warning", () => {
+    const sign = (
+      options: {
+        secret?: string;
+        audience?: string;
+        claims?: jose.JWTPayload;
+      } = {},
+    ) =>
+      new jose.SignJWT({
+        sub: "member@example.test",
+        org_domain: "example.test",
+        org_id: "org-sender",
+        ...options.claims,
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuer("https://workspace.example.test/dispatch")
+        .setAudience(options.audience ?? "https://content.example.test")
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode(options.secret ?? "receiver-secret"));
+    const expectRefused = async (
+      handler: Awaited<ReturnType<typeof mountedA2AHandler>>,
+      token: string,
+    ) => {
+      const event = postEvent({ authorization: `Bearer ${token}` });
+      const response = await handler(event);
+      expect(event._status).toBe(401);
+      expect(response).toEqual({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32001, message: "Invalid or expired A2A token" },
+      });
+    };
+    let warn: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      process.env.A2A_SECRET = "receiver-secret";
+      process.env.APP_URL = "https://content.example.test";
+      delete process.env.APP_BASE_PATH;
+      delete process.env.VITE_APP_BASE_PATH;
+      resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue(null);
+      warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    });
+    afterEach(() => {
+      warn.mockRestore();
+    });
+
+    it("logs a token signed with another secret once, without the token, secrets or email", async () => {
+      const handler = await mountedA2AHandler(config);
+      const token = await sign({ secret: "sender-secret" });
+
+      await expectRefused(handler, token);
+      await expectRefused(handler, token);
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          {
+            cause: "signature",
+            expectedAudience: "https://content.example.test",
+            iss: "https://workspace.example.test/dispatch",
+            aud: "https://content.example.test",
+            typ: undefined,
+            orgDomain: "example.test",
+            hasOrgDomain: true,
+            hasOrgId: true,
+            hasSub: true,
+          },
+        ],
+      ]);
+      const logged = JSON.stringify(warn.mock.calls);
+      expect(logged).not.toContain(token);
+      expect(logged).not.toContain("sender-secret");
+      expect(logged).not.toContain("receiver-secret");
+      expect(logged).not.toContain("member@example.test");
+    });
+
+    it("logs both audiences when the token was minted for another address", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(
+        handler,
+        await sign({ audience: "https://other.example.test" }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            cause: "audience",
+            expectedAudience: "https://content.example.test",
+            aud: "https://other.example.test",
+          }),
+        ],
+      ]);
+    });
+
+    it("logs each distinct cause", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(handler, await sign({ secret: "sender-secret" }));
+      await expectRefused(handler, await sign());
+      await expectRefused(handler, "not-a-token");
+
+      expect(warn.mock.calls).toEqual([
+        [expect.any(String), expect.objectContaining({ cause: "signature" })],
+        [expect.any(String), expect.objectContaining({ cause: "org-binding" })],
+        [
+          expect.any(String),
+          {
+            cause: "malformed",
+            expectedAudience: "https://content.example.test",
+          },
+        ],
+      ]);
+    });
+
+    it("checks a custom mounted route against its own audience", async () => {
+      const handler = await mountedA2AHandler(config, "/rpc");
+
+      await expectRefused(
+        handler,
+        await sign({ audience: "https://content.example.test/rpc" }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            cause: "org-binding",
+            expectedAudience: "https://content.example.test/rpc",
+          }),
+        ],
+      ]);
+    });
+
+    it("strips email addresses and cuts long values from the claims it logs", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(
+        handler,
+        await sign({
+          secret: "sender-secret",
+          claims: { typ: "member@example.test", org_domain: "x".repeat(5_000) },
+        }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            typ: "[redacted]",
+            orgDomain: "x".repeat(200),
+          }),
+        ],
+      ]);
+    });
+
+    it("answers the same 401 when the diagnosis itself fails", async () => {
+      let verifierFinished = false;
+      resolveA2AOrganizationCredentialsByDomainMock.mockImplementation(
+        async () => {
+          verifierFinished = true;
+          return null;
+        },
+      );
+      vi.doMock("../server/credential-provider.js", async (importActual) => {
+        const actual =
+          await importActual<
+            typeof import("../server/credential-provider.js")
+          >();
+        return {
+          ...actual,
+          readDeployCredentialEnv: (key: string) => {
+            if (verifierFinished) throw new TypeError("receiver-secret");
+            return actual.readDeployCredentialEnv(key);
+          },
+        };
+      });
+      try {
+        const handler = await mountedA2AHandler(config);
+        await expectRefused(handler, await sign({ secret: "sender-secret" }));
+      } finally {
+        vi.doUnmock("../server/credential-provider.js");
+      }
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] could not diagnose a refused bearer token",
+          { error: "TypeError" },
+        ],
+      ]);
+    });
+
+    it("stays quiet for a token it accepts", async () => {
+      resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+        orgId: "org-sender",
+        orgDomain: "example.test",
+      });
+      const handler = await mountedA2AHandler(config);
+
+      const event = postEvent({ authorization: `Bearer ${await sign()}` });
+      await handler(event);
+
+      expect(event._status).toBeUndefined();
+      expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
+      expect(warn).not.toHaveBeenCalled();
+    });
   });
 
   it("treats hosted Netlify runtime as production for missing A2A auth", async () => {

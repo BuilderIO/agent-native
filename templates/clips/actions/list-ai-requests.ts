@@ -3,11 +3,12 @@ import { listAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
 import { accessFilter } from "@agent-native/core/sharing";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { recordingExpiryQuery } from "../server/lib/recording-expiry-query.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import { CLIPS_AI_REQUEST_KINDS } from "../shared/ai-request-status.js";
 import { listAutoTitleCandidates } from "./lib/auto-title-candidates.js";
 
@@ -154,7 +155,13 @@ async function listQueuedRequests(requesterEmail?: string | null): Promise<{
 
   const db = getDb();
   const accessible = await db
-    .select({ id: schema.recordings.id, title: schema.recordings.title })
+    .select({
+      id: schema.recordings.id,
+      title: schema.recordings.title,
+      ownerEmail: schema.recordings.ownerEmail,
+      editsJson: schema.recordings.editsJson,
+      editor: sql<boolean>`coalesce((${accessFilter(schema.recordings, schema.recordingShares, undefined, "editor")}),false)`,
+    })
     .from(schema.recordings)
     .where(
       and(
@@ -165,7 +172,15 @@ async function listQueuedRequests(requesterEmail?: string | null): Promise<{
       ),
     );
 
-  const titles = new Map(accessible.map((r) => [r.id, r.title]));
+  const titles = new Map(
+    accessible
+      .filter(
+        (r) =>
+          r.editor === true ||
+          viewerCuts(r.editsJson, r.ownerEmail) === "original",
+      )
+      .map((r) => [r.id, r.title]),
+  );
 
   // Not every request kind stores `currentTitle` when queued; fill it from the
   // recording so every delivered request tells the agent what the clip is.

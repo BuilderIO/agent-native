@@ -1,0 +1,900 @@
+{
+  "units": {
+    "alt:cursor:lead": {
+      "h": "e43e2b3ee2a4",
+      "t": "**هل تريد من المحرر أن يخطط ويجري التعديلات، أم لديك بالفعل وكيل برمجة تفضله؟**"
+    },
+    "alt:cursor:quickTake": {
+      "h": "1574c8eac8d6",
+      "t": "اختر **Cursor** لإكمالات Tab والخطط القابلة للتعديل ونقاط الحفظ.\nجرب **Zed** مع Claude Code أو Codex.\nاختر **VS Code (OSS)** لتخطيط مألوف إذا كانت إضافاتك متوفرة على Open VSX."
+    },
+    "alt:cursor:overview": {
+      "h": "53955bbbc502",
+      "t": "**يضع Cursor الوكيل أولًا** ويتيح لك الانتقال إلى الكود. **يبدو VS Code (OSS) الأقرب إليه**، لأن كليهما نشأ من VS Code. و**يضع Zed الكود أولًا** ويتيح لك جلب وكيل عندما تريد واحدًا."
+    },
+    "alt:cursor:orig.intro": {
+      "h": "0cf443cb2215",
+      "t": "**يتيح لك Cursor التبديل بين كتابة الكود وإدارة الوكلاء.** نشأ محرره من VS Code."
+    },
+    "alt:cursor:orig.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor مع قائمة وكلاء ومحادثة والملفات المتغيرة."
+    },
+    "alt:cursor:orig.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "ملف كود مفتوح في Cursor."
+    },
+    "alt:cursor:orig.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "مراجعة تغييرات وكيل في Cursor."
+    },
+    "alt:cursor:orig.rev.intro": {
+      "h": "93d260338750",
+      "t": "**اقتراحات Tab في Cursor هي الأصعب في الاستغناء عنها**، وأبرز عيوبه فاتورة قد تتجاوز الرسوم الشهرية."
+    },
+    "alt:cursor:orig.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**يخمّن Tab إلى أين تتجه.** يصف أحد المستخدمين أنه يملأ الأسماء عبر الملفات ويضيف استيرادات Python بضغطة Tab. اشتاق إليه بعض من جربوا المغادرة."
+    },
+    "alt:cursor:orig.rev.good[1]": {
+      "h": "b1221594b1a7",
+      "t": "**يمكنك التراجع عن تعديل سيئ أجراه الذكاء الاصطناعي.** تقول Cursor إنها تحفظ نقطة قبل كل تغيير كبير، بحيث يمكنك الرجوع إليها وطلب المحاولة مجددًا."
+    },
+    "alt:cursor:orig.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**يمكنك استيراد إعداد VS Code الخاص بك.** تنقل نقرة واحدة الإعدادات والاختصارات والإضافات، مستبدلة إعدادك الحالي. بعض إضافات Microsoft غير متاحة."
+    },
+    "alt:cursor:orig.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**قد تكون الرسوم الشهرية جزءًا فقط من الفاتورة.** في الخطط الفردية الجديدة، يكلف استخدام نماذج جهات خارجية في وكيل Cursor إضافيًا ويتطلب Premium ($30 شهريًا) أو أعلى."
+    },
+    "alt:cursor:orig.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**يمكن للمشاريع الكبيرة أن تعثر الوكيل.** يبني بعض الأشخاص ميزات كاملة به. ويقضي آخرون وقتهم في التنظيف بعده."
+    },
+    "alt:cursor:orig.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**تحتاج نافذة الوكلاء إلى بعض التعود.** فكر مطور في المغادرة عندما ابتعد Cursor عن تخطيط VS Code. لا يزال المحرر متاحًا بجانب نافذة الوكلاء."
+    },
+    "alt:cursor:orig.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "جربت Zed لبضعة أيام وأحببته، لكنني اضطررت إلى العودة إلى Cursor لأنني أصبحت معتمدًا على Cursor Tab."
+    },
+    "alt:cursor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:orig.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "… خاصة أن الإكمال التلقائي المضمن يشبه قراءة أفكاري ويجعل العمل أسرع بكثير."
+    },
+    "alt:cursor:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "أستخدم Cursor منذ عام وأكافح لجعل الوكيل يقوم بتغييرات مختصة في قاعدة كود متوسطة الحجم."
+    },
+    "alt:cursor:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.link": {
+      "h": "664c7467ca0c",
+      "t": "زيارة Cursor"
+    },
+    "alt:cursor:orig.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "ما الذي تغير عندما أصبح Cursor هو Grok Build؟"
+    },
+    "alt:cursor:orig.rev.qa[0].a": {
+      "h": "c177f2277113",
+      "t": "**ليس كثيرًا، حسب مطوّري Cursor.** يعمل التطبيق الأساسي كما كان قبل تغيير الاسم. نستخدم هنا اسم Cursor لأنه الاسم الأكثر شيوعًا."
+    },
+    "alt:cursor:orig.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "إعلان الصانعين"
+    },
+    "alt:cursor:orig.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "ما تكلفة Cursor حقًا؟"
+    },
+    "alt:cursor:orig.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**أكثر من سعر الخطة إذا أردت نماذج شركات أخرى.** في الخطط الفردية الجديدة، تمنح Free وPlus وكيل Cursor نماذج Grok Build الخاصة فقط. تبدأ Claude وGPT ونماذج الجهات الخارجية الأخرى في خطة Premium الشهرية $30 وتستهلك رصيدًا مدفوعًا مسبقًا بأسعار API لدى المزود. تحتفظ خطط Cursor الأقدم بشروطها."
+    },
+    "alt:cursor:orig.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "نماذج Cursor وأسعاره"
+    },
+    "alt:cursor:orig.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "أسعار Grok Build"
+    },
+    "alt:cursor:orig.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "ما مدى توافق المحرر والوكلاء معًا؟"
+    },
+    "alt:cursor:orig.rev.qa[2].a": {
+      "h": "03654dffb992",
+      "t": "**نعم، إذا كنت مرتاحًا لاستخدام نافذتين.** لدى Cursor نافذة منفصلة للوكلاء، ويُبقيها أحد المطوّرين مفتوحة بجانب المحرر للمشروع نفسه، ويتنقل بينهما. إذا كنت تكتب معظم التعليمات البرمجية بنفسك، فما زال المحرر يشبه VS Code كثيرًا."
+    },
+    "alt:cursor:orig.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "نافذة وكلاء Cursor"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "استخدام النافذتين معًا"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "افتقاد تخطيط VS Code"
+    },
+    "alt:cursor:app:code-server.intro": {
+      "h": "d3231958f239",
+      "t": "**يشارك VS Code (OSS) جذور Cursor في VS Code.** في إصدار Agent-Native، تتيح التعديلات تغيير التخطيط أو نقل تبويباتك إلى الجانب."
+    },
+    "alt:cursor:app:code-server.rev.intro": {
+      "h": "de35fd2ec8f1",
+      "t": "**الانتقال إلى VS Code (OSS) هو الأسهل على يديك وعلى إضافاتك**، لكن خطّط لإضافة أدوات الذكاء الاصطناعي الخاصة بك بدلًا من توقّع توفر أدوات Cursor."
+    },
+    "alt:cursor:app:code-server.rev.good[0]": {
+      "h": "e9a9214d28cb",
+      "t": "**كتالوج الإضافات مألوف.** يستخدم Cursor وcode-server كليهما Open VSX، وقد لا تعمل إضافة مدرجة هناك في VS Code (OSS) رغم ذلك."
+    },
+    "alt:cursor:app:code-server.rev.good[1]": {
+      "h": "f2fe1228b532",
+      "t": "**يمكنك جلب حساب ذكاء اصطناعي خاص بك للاقتراحات** عبر إضافة Twinny المجانية."
+    },
+    "alt:cursor:app:code-server.rev.good[2]": {
+      "h": "7091ea269cad",
+      "t": "**يمكنك العمل من جهاز لوحي إذا استضفت code-server بنفسك.** استخدم أحد المطورين iPad ولوحة مفاتيح في رحلة حافلة طويلة."
+    },
+    "alt:cursor:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**يحتاج الوصول عن بُعد إلى إعداد.** إذا استضفت code-server بنفسك، تحتاج إلى إبقاء ذلك الكمبيوتر مشغلًا والتحكم في من يمكنه الاتصال."
+    },
+    "alt:cursor:app:code-server.rev.bad[1]": {
+      "h": "10eebb928be4",
+      "t": "**تبقى إضافات Cursor الخاصة خلفك.** يوفر Cursor بدائل لبعض أدوات Microsoft، ولن تأتي تلك معك."
+    },
+    "alt:cursor:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**يمكن أن تكون أجهزة iPad صعبة المراس.** قد يوقف Safari التبويب مؤقتًا عندما تبدّل التطبيقات، وعندها تفقد اتصالك."
+    },
+    "alt:cursor:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "إذا فرّغت الكمبيوتر إلى السحابة، ولا تحتاج إلى فعل أي شيء رسومي مكثف، فإنه يجعل القيادة اليومية لجهاز لوحي ضعيف القدرة سهلة للغاية."
+    },
+    "alt:cursor:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:cursor:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "أستخدمه كثيرًا على جهاز Boox اللوحي مع لوحة مفاتيح بلوتوث ويعمل بشكل رائع."
+    },
+    "alt:cursor:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "لذا عندما تبدل من المحرر إلى صفحة الويب، فإنه غالبًا يعلق محررك مؤقتًا، مما يجبره على التحديث عندما تعود إليه وتفقد اتصال ssh أو مصحح الأخطاء أو أي شيء آخر تشغّله."
+    },
+    "alt:cursor:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].q": {
+      "h": "3b1c2d03a00a",
+      "t": "ما مساعدة الذكاء الاصطناعي التي تحصل عليها في VS Code (OSS)؟"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].a": {
+      "h": "9d2f43514e71",
+      "t": "**GitHub Copilot مدمج.** وصلنا إلى تسجيل الدخول إلى GitHub لكننا لم نتمكن من التحقق من الاقتراحات أو وضع الوكيل. تقدم إضافة Twinny المجانية أيضًا اقتراحات باستخدام مفتاح Mistral أو DeepSeek أو OpenRouter. قد يفرض هؤلاء المزودون رسومًا على الاستخدام."
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
+      "h": "8dffc492e80f",
+      "t": "إصدار Agent-Native"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[1]": {
+      "h": "4d40ef5bd31b",
+      "t": "الجهات المزودة المدعومة لدى Twinny"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].q": {
+      "h": "b283461a65b9",
+      "t": "هل تستضيفه بنفسك يستحق الجهد؟"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].a": {
+      "h": "e8f1862693f8",
+      "t": "**نعم، إذا أردت كتابة التعليمات البرمجية من جهاز لوحي أو أي متصفح بينما يجري العمل على جهاز آخر.** تكمن المخاطرة في الأمان، إذ يمكن لأي شخص يسجّل الدخول تشغيل الأوامر على الجهاز المضيف. أبقِ الخادم خاصًا واتصل عبر SSH، أو استخدم HTTPS مع كلمة مرور."
+    },
+    "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "دليل إعداد code-server"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].q": {
+      "h": "c8dd31e0aa1b",
+      "t": "هل يمكنه العمل كتطبيق سطح مكتب عادي؟"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].a": {
+      "h": "0c8373b972c3",
+      "t": "**ليس الإصدار في Apps & Mods، الذي يفتح داخل Agent-Native.** إذا أردت نواة VS Code المفتوحة في نافذتها الخاصة، فإن VSCodium يفعل ذلك."
+    },
+    "alt:cursor:app:code-server.rev.qa[2].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:cursor:app:zed.intro": {
+      "h": "0dea1d42a59c",
+      "t": "**Zed محرر سطح مكتب مفتوح المصدر** مع تعاون مباشر وخيار من وكلاء البرمجة."
+    },
+    "alt:cursor:app:zed.slides[0].alt": {
+      "h": "d5f3e507663a",
+      "t": "Zed مع مشروع trail-log على اليسار وشيفرة TypeScript لمسارات المشي في index.ts"
+    },
+    "alt:cursor:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "ملف TypeScript عن ميناء مفتوح في Zed، مع ملفات المشروع على اليمين. تُكتب عبارة قصيرة في نهاية السطر الثاني، ثم يُتراجع عنها."
+    },
+    "alt:cursor:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "ملف TypeScript عن ميناء مفتوح في Zed، مع ملفات المشروع على اليمين. تُكتب عبارة قصيرة في نهاية السطر الثاني، ثم يُتراجع عنها."
+    },
+    "alt:cursor:app:zed.slides[2].alt": {
+      "h": "5b851b84de2d",
+      "t": "Zed مع عدة وكلاء ومحادثة وملف كود."
+    },
+    "alt:cursor:app:zed.slides[3].alt": {
+      "h": "99a6a61d621d",
+      "t": "مراجعة التغييرات في Zed."
+    },
+    "alt:cursor:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "تعارض دمج في Zed."
+    },
+    "alt:cursor:app:zed.rev.intro": {
+      "h": "09f24306159d",
+      "t": "**Zed خيار أفضل إذا كنت تدفع بالفعل مقابل Claude Code أو Codex وتريد محرّرًا سريعًا تستخدمه معهما**، لكنك قد تفتقد Tab في Cursor إذا كنت تعتمد عليه."
+    },
+    "alt:cursor:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**يمدح الناس مدى سرعته في الشعور.** يقول أحد الأشخاص الذين انتقلوا إنه لا يتأخر ولا يأكل كل ذاكرتهم."
+    },
+    "alt:cursor:app:zed.rev.good[1]": {
+      "h": "747d51ff749e",
+      "t": "**يمكنك استخدام وكيلك المفضل.** تقول Zed إن Claude Code وCodex وحتى وكيل Cursor نفسه تعمل في لوحتها، ويمكنك تسجيل الدخول إلى كل منها بحسابك الخاص."
+    },
+    "alt:cursor:app:zed.rev.good[2]": {
+      "h": "fca1c8bab4ec",
+      "t": "**يمكنك استخدامه دون أي ذكاء اصطناعي.** يخفي إعداد واحد كل ذلك، وما يتبقى محرر كود مرتب."
+    },
+    "alt:cursor:app:zed.rev.bad[0]": {
+      "h": "6abe91f4a818",
+      "t": "**يبقى Cursor Tab في Cursor.** يقترح Zed تعديلات أيضًا، لكن أحد المطورين عاد إلى Cursor لطريقة Tab في التقاط تغيير عبر الملفات."
+    },
+    "alt:cursor:app:zed.rev.bad[1]": {
+      "h": "008ae53b4041",
+      "t": "**لا توفر Zed جهازًا سحابيًا.** تقول Zed إن بإمكانك تشغيل الوكلاء على جهازك أو على جهاز تتصل به. تواصل وكلاء Cursor السحابيون العمل بعد إغلاق حاسوبك المحمول. تبدأ الخطط الفردية الجديدة من $30 شهريًا مع Premium."
+    },
+    "alt:cursor:app:zed.rev.bad[2]": {
+      "h": "4bd221659856",
+      "t": "**الإضافات التي تضيف لوحة ليس لها مكان في Zed.** لا يمكن لإضافاته الخاصة إضافة واحدة، لذا لن تنتقل متصفح قاعدة بيانات أو معاينة مباشرة."
+    },
+    "alt:cursor:app:zed.rev.q[0].text": {
+      "h": "fa0da8e95f5c",
+      "t": "… الطريقة التي يُدمج بها الوكيل والمحرر لا تزال تبدو ناقصة قليلًا، والإكمال بالتبويب هو الأكبر بالنسبة لي."
+    },
+    "alt:cursor:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[1].text": {
+      "h": "043c1b6fb147",
+      "t": "انتقلت إلى Zed منذ حوالي ثلاثة أشهر، وبصراحة، أحبه. إنه يعمل فقط، ولا يتأخر، ولا يأكل كل RAM الخاص بي."
+    },
+    "alt:cursor:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[2].text": {
+      "h": "46fa95d26b3e",
+      "t": "انتقلت من VSCode إلى Zed ونقرت زر \"تعطيل الذكاء الاصطناعي\" فأصبح سريعًا جدًا. نعيم."
+    },
+    "alt:cursor:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.qa[0].q": {
+      "h": "eaa60a6215b7",
+      "t": "ما مدى صعوبة الانتقال من Cursor إلى Zed؟"
+    },
+    "alt:cursor:app:zed.rev.qa[0].a": {
+      "h": "639218be862a",
+      "t": "**تنتقل عاداتك أسهل من إعدادك.** لدى Zed مجموعة مدمجة من اختصارات Cursor: افتح Command Palette، وشغّل \"zed: toggle base keymap selector\" واختر Cursor. لن تأتي إضافات VS Code الخاصة بك معك، لذا أعد بناء ما يمكنك من كتالوج Zed الخاص باللغات والسمات."
+    },
+    "alt:cursor:app:zed.rev.qa[0].sources[0]": {
+      "h": "a41d989e383b",
+      "t": "Zed بشأن الاختصارات"
+    },
+    "alt:cursor:app:zed.rev.qa[1].q": {
+      "h": "a00a53f01a02",
+      "t": "هل يمكنك استخدام خطة الذكاء الاصطناعي التي تدفع مقابلها بالفعل؟"
+    },
+    "alt:cursor:app:zed.rev.qa[1].a": {
+      "h": "4ad11ba940c7",
+      "t": "**نعم، وهذا أحد أفضل أسباب تجربة Zed.** تعمل ChatGPT Plus وPro مع وكيل Zed الخاص. بالنسبة لخطة Claude، شغّل Claude Code داخل Zed وسجّل الدخول هناك."
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[0]": {
+      "h": "cc4197ba05ca",
+      "t": "Zed بشأن استخدام خطة لديك"
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[1]": {
+      "h": "28929dffefd8",
+      "t": "Zed بشأن الوكلاء الخارجيين"
+    },
+    "alt:cursor:app:zed.rev.qa[2].q": {
+      "h": "8215658dad44",
+      "t": "هل يمكن لاقتراحات Zed أن تحل محل Cursor Tab؟"
+    },
+    "alt:cursor:app:zed.rev.qa[2].a": {
+      "h": "893a5cd2b882",
+      "t": "**يقول عدة أشخاص جربوا كليهما لا.** يدرج Zed توقعاته غير المحدودة الخاصة في خطة Pro بقيمة $10، وفي الخطة المجانية يمكنك توصيل مزود آخر، مثل GitHub Copilot، أو استخدام نموذج محلي."
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[0]": {
+      "h": "dee778ae85b4",
+      "t": "خطط Zed"
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[1]": {
+      "h": "7adc446c98c5",
+      "t": "Zed بشأن الاقتراحات"
+    },
+    "alt:cursor:compat.heading": {
+      "h": "83c2241a5048",
+      "t": "هل يمكنك جلب إعدادك وإضافاتك معك؟"
+    },
+    "alt:cursor:compat.body": {
+      "h": "653da81afe2c",
+      "t": "**هل تنتقل إلى VS Code من Microsoft؟** صدّر ملف تعريف Cursor الخاص بك إلى ملف محلي. في VS Code، افتح Profiles، واختر Import Profile، ثم بدّل إلى ملف التعريف الجديد. انتقل المظهر والإعدادات وكلا الاختصارين المخصصين، لكن إضافة Remote Containers من Cursor لم تنتقل. ثبّت Dev Containers من Microsoft بشكل منفصل إذا كنت بحاجة إليها.\n\nيستخدم إصدار VS Code (OSS) في Agent-Native كتالوج Open VSX. تحقق من ذلك الكتالوج للعثور على الإضافات التي تحتاج إليها. يبقى Cursor Tab ووكلاء السحابة في Cursor."
+    },
+    "alt:cursor:compat.evidence": {
+      "h": "a41d989e383b",
+      "t": "Zed بشأن الاختصارات"
+    },
+    "alt:cursor:compat.table.takeaway": {
+      "h": "62260cb19a67",
+      "t": "**لا يسرد Open VSX كل إضافات Microsoft.** وإضافات Pylance وLive Share وأدوات C# وC++ من Microsoft مفقودة هناك."
+    },
+    "alt:cursor:compat.table.caption": {
+      "h": "ae921d6f28a4",
+      "t": "تعمل هذه المحررات مباشرة على ملفات المصدر الخاصة بك، لذا لا يوجد مشروع محرر لتحويله."
+    },
+    "alt:cursor:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "الإعدادات والاختصارات"
+    },
+    "alt:cursor:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "الإضافات"
+    },
+    "alt:cursor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:cursor:compat.table.row[0].c[0]": {
+      "h": "da27ef154ec9",
+      "t": "أعد ضبط اختصارات Cursor"
+    },
+    "alt:cursor:compat.table.row[0].c[1]": {
+      "h": "69b7871182a2",
+      "t": "كتالوج Open VSX مشترك"
+    },
+    "alt:cursor:compat.table.row[0].c[2]": {
+      "h": "1befbdbada98",
+      "t": "ثبّت إضافاتك مرة أخرى من Open VSX. تبقى بدائل Cursor الخاصة لبعض أدوات Microsoft خلفك."
+    },
+    "alt:cursor:compat.table.row[1].c[0]": {
+      "h": "53aeffeae3ba",
+      "t": "اختصارات Cursor مدمجة"
+    },
+    "alt:cursor:compat.table.row[1].c[1]": {
+      "h": "4879c703316c",
+      "t": "إضافات VS Code لا تعمل"
+    },
+    "alt:cursor:compat.table.row[1].c[2]": {
+      "h": "73285fd54fb9",
+      "t": "لدى Zed كتالوجه الخاص، ولا يمكن للإضافات إضافة لوحات مخصّصة، لذا **لا يمكن إعادة إنشاء بعض إضافات VS Code فيه إطلاقًا**."
+    },
+    "orig:cursor:win.alt": {
+      "h": "cd7f3fdbe4fc",
+      "t": "يعرض Cursor تغييرات Git على cart.js وindex.js واختبارًا ناجحًا في الطرفية."
+    },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "t": "لدى Cursor خطة مجانية بحدود استخدام. في الخطط الفردية الجديدة، تبدأ تكلفة الوكلاء السحابيين من $30 شهريًا مع Premium. استخدام نماذج خارجية في وكيل Cursor يكلّف مبلغًا إضافيًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "t": "مقارنة بدائل Cursor"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor مع قائمة بالوكلاء ومحادثة والملفات التي تغيّرت."
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "ملف برمجي مفتوح في Cursor."
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "مراجعة تغييرات أحد الوكلاء في Cursor."
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "fe64cef649a7",
+      "t": "إذا كنت تريد المحرر الذي انبثق منه Cursor، مجاني مع خطة Copilot مجانية محدودة"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "t": "الوكلاء"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "t": "يجمع Cursor وكلاءك والمحادثة والتغييرات في نافذة واحدة. وفي Zed، تبقى الوكلاء والشفرة مفتوحة معًا."
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "t": "الوكلاء في Cursor."
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "t": "الوكلاء في Zed."
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "t": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "t": "مراجعة التغييرات"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "t": "يعرض Cursor التغييرات أسفل زر الإيداع. أما Zed فيعرض تغييرات README وملف TypeScript متراصة في عرض واحد قابل للتمرير."
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "t": "مراجعة التغييرات في Cursor."
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "مراجعة التغييرات في Zed."
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "t": "كتابة الشفرة"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "t": "يشبه محرّر Cursor إلى حد كبير VS Code، مع عناصر أقل حوله."
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "t": "ملف برمجي في Cursor."
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "d5f3e507663a",
+      "t": "Zed مع مشروع trail-log على اليسار وشيفرة TypeScript لمسارات المشي في index.ts"
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "cmp:cursor:gridIntro": {
+      "h": "708140b9d917",
+      "t": "**يتيح لك Cursor النقر على جزء من صفحة وطلب تغييره من وكيله.** واقتراحات Tab فيه سبب لبقاء بعض المستخدمين.\n\n**يتيح لك Zed اختيار وكيل** لكنه يقدم إمكانات أقل للدفاتر البرمجية والاختبارات. يتضمن VS Code (OSS) في Agent-Native ميزة GitHub Copilot. وصلنا إلى تسجيل الدخول إلى GitHub لكننا لم نتمكن من التحقق من الاقتراحات أو وضع الوكيل."
+    },
+    "cmp:cursor:takeaway": {
+      "h": "4369f4935b2e",
+      "t": "إذا استمرت فاتورة Cursor في النمو، أو كنت تستخدم Claude Code أو Codex في الغالب على أي حال، **جرّب Zed أولًا**. تحتفظ بالوكلاء وتحصل على محرر مفتوح المصدر مجاني حولهم. لتخطيط مألوف، **جرّب VS Code (OSS)** وتحقق من إضافاتك قبل التبديل. إذا كنت ستفتقد Tab كل بضع دقائق، **ابقَ مع Cursor**.\n\n**تريد أساسًا الوكيل؟** قد لا تحتاج إلى محرر آخر. OpenCode وكيل برمجة مفتوح المصدر مجاني يعمل كتطبيق سطح مكتب أو في طرفيتك، ويعمل مع نماذج من شركات عديدة.\n\nلا يجب أن تختار في اليوم الأول. كل هذه يمكنها فتح المشروع نفسه، لذا **جرّب واحدًا لأسبوع** قبل إلغاء أي شيء."
+    },
+    "cmp:cursor:method": {
+      "h": "ed4b3515bebc",
+      "t": "قِسنا زمن ثلاثة تعديلات على ملفات كبيرة أثناء تسجيل الخروج. وبشكل منفصل، جرّبنا مهمة برمجية واحدة على خطة Cursor المجانية أثناء تسجيل الدخول. اجتازت النتيجة الاختبارات الأربعة كلها. لم نُشغّل المهمة نفسها في كل محرر، لذا لا تُحتسب ضمن السرعة. على جهاز Mac، نقلنا أيضًا ملف تعريف تجريبيًا من Cursor 3.36.4 إلى VS Code 1.151.1 من Microsoft أثناء تسجيل الخروج من كليهما. بالنسبة إلى VS Code (OSS)، قارنّا إصدار Agent-Native، الذي يشغّل code-server 4.150.0. قارنّا ملفين مرتين في Cursor 3.36.4 على Mac باستخدام الأمر المدمج. يُحتسب وكلاء Cursor السحابية بنصف نقطة لأنها تحتاج إلى خطة أعلى سعرًا.\n\nتأتي الميزات من وثائق كل منتج وشيفرته المصدرية وصفحات إضافاته. تُتحقق من المنتجات الثلاثة كلها مقابل الميزات الـ 36 نفسها، بما فيها التي يطلبها الناس في تعليقاتهم. يحصل المحرر على نقطة كاملة لكل ميزة لديه، حتى لو أضافتها إضافة مجانية، ونصف نقطة للدعم الجزئي.\n\nتأتي صور Cursor من موقعها. تأتي صورة الوكلاء المتوازين في Zed من موقع Zed. التقطنا صور Zed الأخرى. تأتي صورة VS Code (OSS) من قائمة إضافة Vertical Tabs. تحققنا من قوائم Open VSX لـ VS Code (OSS).\n\nتأتي آراء المستخدمين من أشخاص يصفون استخدامهم بأنفسهم في منشورات وتعليقات عمومية. تُحتسب الإيجابية كاملة والمختلطة بنصف نقطة. يحتاج المحرر إلى 3 تقارير على الأقل في المجموع للحصول على درجة.\n\nصاغ Claude هذا الدليل، وحرّره GPT، وساعد Gemini وMuse في فرز تقارير المستخدمين. صانعوهم، Anthropic وOpenAI وGoogle وMeta، يصنعون جميعًا وكلاء برمجة ينافسون Cursor."
+    },
+    "cmp:cursor:row:ai.note": {
+      "h": "9886ceb31f15",
+      "t": "يضم Cursor وZed وكلاء يمكنهم قراءة مشروعك وتعديل عدة ملفات. يتضمن VS Code (OSS) في Agent-Native ميزة GitHub Copilot. وصلنا إلى تسجيل الدخول إلى GitHub لكننا لم نتمكن من التحقق من الاقتراحات أو وضع الوكيل."
+    },
+    "cmp:cursor:row:predictions.note": {
+      "h": "82f56d6df168",
+      "t": "يتوقع Cursor Tab تعديلك التالي، حتى لو كان في ملف آخر. ويتيح لك Zed اختيار المزوّد. ولم نتمكن من تأكيد ما إذا كان VS Code (OSS) يقدّمها."
+    },
+    "cmp:cursor:row:review-ai.note": {
+      "h": "57ae7d1df9cf",
+      "t": "يتيح لك Cursor وZed الاحتفاظ بتعديل واحد من الوكيل والتراجع عن البقية. في VS Code (OSS)، تعمل هذه المراجعة مع إضافة وكيل مثل Claude Code أو Codex."
+    },
+    "cmp:cursor:row:terminal.note": {
+      "h": "d6636d37a356",
+      "t": "لدى المحررات الثلاثة كلها طرفية. في VS Code (OSS)، تعمل الأوامر على الكمبيوتر الذي يستضيف المحرر."
+    },
+    "cmp:cursor:row:git.note": {
+      "h": "285514f6665e",
+      "t": "يمكنك مراجعة التغييرات والالتزام دون مغادرة أي من الثلاثة."
+    },
+    "cmp:cursor:row:debugging.note": {
+      "h": "87a0d9a00ca4",
+      "t": "يتضمن Cursor وZed أدوات لتصحيح الأخطاء. تعرض Open VSX أداة تصحيح أخطاء Python. وفي VS Code (OSS)، يعمل تصحيح الأخطاء بالطريقة نفسها، بعد تثبيت أدوات تصحيح أخطاء اللغة كإضافات."
+    },
+    "cmp:cursor:row:vscode-extensions.note": {
+      "h": "fd7a6599cf33",
+      "t": "يحصل Cursor وVS Code (OSS) كلاهما على معظم الإضافات الشائعة من كتالوج مفتوح يسمى Open VSX. يصنع Cursor أيضًا إصداراته الخاصة لبعض ما تحتفظ به Microsoft لـ VS Code. لا يمكن لـ Zed تشغيلها."
+    },
+    "cmp:cursor:row:tests.note": {
+      "h": "79cab78d92c7",
+      "t": "في Cursor، تعرض إضافة DotRush المجانية الاختبارات ونتائجها لـ C#. وفي Zed، تبدأ الاختبار بجوار شفرته. ويشغّل VS Code (OSS) الاختبارات ويصحح أخطاءها بالطريقة نفسها."
+    },
+    "cmp:cursor:row:multi-file.note": {
+      "h": "6987fee99953",
+      "t": "يتيح لك Zed تعديل عدة ملفات دفعة واحدة، بما فيها نتائج البحث. وتذكر وثائق Cursor ذلك للملفات المعدّلة فقط. وينطبق الأمر نفسه على VS Code (OSS)."
+    },
+    "cmp:cursor:row:refactoring.note": {
+      "h": "abf48d8d4317",
+      "t": "يمكن لـ Cursor وZed وVS Code (OSS) إعادة تسمية رمز في أنحاء المشروع أو تحويل كتلة من الشفرة إلى دالة. وتعتمد الخيارات على اللغة. في Cursor، تضيف إضافة Java المجانية من Red Hat هذه الإمكانية للغة Java."
+    },
+    "cmp:cursor:row:compare.note": {
+      "h": "0dbfc8071846",
+      "t": "يمكن لـ Zed وVS Code (OSS) مقارنة ملفين. وفي Cursor، استخدم أمر Compare Active File With… المدمج."
+    },
+    "cmp:cursor:row:checkpoints.note": {
+      "h": "97e854a98b0c",
+      "t": "يحفظ Cursor نقطة يمكنك الرجوع إليها قبل كل تغيير كبير. ويتيح لك Zed رفض تعديلات الوكيل، لكنه لا يحتفظ بقائمة نقاط محفوظة. ولا يتضمن VS Code (OSS) نقاط تحقق للوكيل مثل الموجودة في Cursor."
+    },
+    "cmp:cursor:row:plan.note": {
+      "h": "59f33bc7f8d4",
+      "t": "يكتب Cursor خطة يمكنك تعديلها، ثم ينفذها عندما تطلب منه ذلك. في Zed، اطلب خطة في وضع Ask، ثم بدّل الأوضاع بنفسك. وفي VS Code (OSS)، تأتي ميزة التخطيط من إضافة وكيل، لا من المحرر نفسه."
+    },
+    "cmp:cursor:row:code-search.note": {
+      "h": "e97b0c34c584",
+      "t": "في Cursor وZed، يمكنك السؤال عن الشفرة من دون الإشارة إلى ملف، إذ يبحث الوكيل في المشروع نيابة عنك. وفي VS Code (OSS)، تتولى إضافة وكيل هذا البحث."
+    },
+    "cmp:cursor:row:extensions.note": {
+      "h": "b648d2d70250",
+      "t": "يستخدم Cursor وVS Code (OSS) Open VSX، وهو أكبر بكثير. لدى Zed كتالوج خاص به. طلبت منا إحدى جلسات Cursor دون تسجيل الدخول تسجيل الدخول للبحث. ولم تُرجع جلسة أخرى أي نتائج لـ Python. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
+    },
+    "cmp:cursor:row:panels.note": {
+      "h": "6086cfadf3d9",
+      "t": "يمكن لإضافات Cursor وVS Code (OSS) إضافة لوحة، مثل متصفح قاعدة بيانات أو معاينة مباشرة. أما إضافات Zed فلا يمكنها إضافة لوحات."
+    },
+    "cmp:cursor:row:shortcuts.note": {
+      "h": "82d0f85c2cc0",
+      "t": "يمكنك تغيير الاختصارات في الثلاثة كلها. إذا استضفت code-server بنفسك، فقد يعترض متصفحك بعض الاختصارات. تثبيته كتطبيق ويب في Chrome يعيدها."
+    },
+    "cmp:cursor:row:models.note": {
+      "h": "418ecd470118",
+      "t": "طلب منا Cursor 3.36.4 الترقية إلى خطة مدفوعة للحصول على مزيد من النماذج. في الخطط الفردية الجديدة، تتطلب الجهات المزودة الأخرى في وكيل Cursor Premium بـ $30 شهريًا بالإضافة إلى الاستخدام. للاقتراحات في Cursor وVS Code (OSS)، تدعم إضافة Twinny المجانية Mistral وDeepSeek وOpenRouter. يدعم Zed أيضًا مزودين متعددين. قد تفرض الجهات المزودة رسومًا على الاستخدام."
+    },
+    "cmp:cursor:row:rules.note": {
+      "h": "4bcaaa54fd4b",
+      "t": "يمكن لـ Cursor وZed وVS Code (OSS) اتباع تعليمات المشروع التي تكتبها في ملف AGENTS.md."
+    },
+    "cmp:cursor:row:mcp.note": {
+      "h": "961795d0943d",
+      "t": "يدعم Cursor وZed بروتوكول MCP، وهو وسيلة لمنح الوكيل إمكانية استخدام أدوات مثل قاعدة بيانات أو متتبع للمهام. ويقرأ VS Code (OSS) إعدادات خوادم MCP أيضًا، ويمكن للوكلاء الوصول إليها عبر إضافة."
+    },
+    "cmp:cursor:row:agents.note": {
+      "h": "dca8cebe2a9a",
+      "t": "يدعم Cursor وZed Claude Code وCodex. وتعرض Open VSX الإضافتين كلتيهما. يثبتهما VS Code (OSS) من Open VSX بدلًا من Marketplace التابعة لـ Microsoft."
+    },
+    "cmp:cursor:row:parallel.note": {
+      "h": "dfe4ad7cfcc1",
+      "t": "يمكن لـ Cursor وZed تشغيل أكثر من وكيل في الوقت نفسه. وفي VS Code (OSS)، تأتي الوكلاء من الإضافات، لذا يمكن تشغيل عدة وكلاء من خلالها."
+    },
+    "cmp:cursor:row:merge.note": {
+      "h": "0bef89135d84",
+      "t": "في Cursor، يمكنك الإبقاء على أي من التغييرين أو كليهما داخل الملف مباشرة دون استخدام الذكاء الاصطناعي. وعند تفعيل محرر الدمج الخاص بـ Git، عرض Cursor كلا التغييرين جنباً إلى جنب فوق النتيجة القابلة للتعديل. يعرض VS Code (OSS) النسختين فوق النتيجة، ويتيح Zed اختيار أحد الجانبين أو كليهما."
+    },
+    "cmp:cursor:row:notebooks.note": {
+      "h": "b2c673fb608e",
+      "t": "يفتح Cursor دفاتر Jupyter باستخدام إضافة مجانية. ويتضمن VS Code (OSS) محررًا لملفات دفاتر Jupyter. لم نتحقق مما إذا كان بإمكانه تشغيل الخلايا. ويمكن لـ Zed تشغيل الخلايا في ملف عادي، لكنه لا يتضمن محرر دفاتر كاملًا."
+    },
+    "cmp:cursor:row:web-requests.note": {
+      "h": "7697f529847d",
+      "t": "يتضمن Cursor إضافة httpYac المجانية. وتعرضها Open VSX أيضًا, وتعمل في VS Code (OSS) بالطريقة نفسها. أما إضافة Kulala HTTP في Zed فتتطلب أداة منفصلة."
+    },
+    "cmp:cursor:row:containers.note": {
+      "h": "c40a0533ceaf",
+      "t": "يمكن لـ Cursor فتح مشروع داخل حاويته الخاصة. يمكن لـ Zed أيضًا، لكن الميزة لا تزال قيد التطوير، وتعيد تشغيل الحاوية بنفسك بعد تغيير إعداداتها. مع VS Code (OSS)، تعد الحاوية أولًا وتشغّل المحرر داخلها."
+    },
+    "cmp:cursor:row:ports.note": {
+      "h": "f57a55afbd8b",
+      "t": "في VS Code (OSS) وZed، يمكنك فتح موقع يعمل على جهاز آخر. في Zed تدرج المنافذ في إعداداتك قبل الاتصال. تغطي وثائق Cursor هذا لوكلاء سحابته المدفوعين، لكنها لا تذكره للمشاريع عن بُعد الأخرى."
+    },
+    "cmp:cursor:row:remote.note": {
+      "h": "6a2d80d6853b",
+      "t": "يمكن لـ Cursor وZed فتح مشروع على جهاز آخر من تطبيق سطح المكتب. يعمل VS Code (OSS) على ذلك الجهاز وتتصل بمتصفح."
+    },
+    "cmp:cursor:row:collab.note": {
+      "h": "a22de049b25a",
+      "t": "لدى Zed تعاون مباشر مدمج. يقدم Cursor Open Collaboration Tools، وخادمه العام مخصص للمشاريع مفتوحة المصدر والتجارب. في VS Code (OSS)، تم تثبيت Open Collaboration Tools وعرضت بدء جلسة بدون حساب. لم نجرب التحرير معًا."
+    },
+    "cmp:cursor:row:cloud-agents.note": {
+      "h": "75744b1f3038",
+      "t": "لا تشمل خطتا Cursor الجديدتان Free وPlus الوكلاء السحابيين. تعمل وكلاء Zed على جهازك أو على جهاز تتصل به. ويشغّل VS Code (OSS) الوكلاء على جهازك عبر الإضافات، ولا يتضمن وكلاء سحابيين خاصين به."
+    },
+    "cmp:cursor:row:design-mode.note": {
+      "h": "2bd4cf7e094a",
+      "t": "في Cursor، يمكنك فتح موقعك والنقر على الجزء الذي تريد تغييره ووصف التغيير. وفي Zed، يمكنك وصفه بالكلمات أو لصق لقطة شاشة. ولا يتضمن VS Code (OSS) وضع تصميم للإشارة والوصف."
+    },
+    "cmp:cursor:row:vim.note": {
+      "h": "adf4ceccc752",
+      "t": "يتضمن Zed وضع Vim مدمجًا. ولدى Cursor إضافة مجانية. تعرض Open VSX إضافة Vim, ويثبّتها VS Code (OSS) من Open VSX."
+    },
+    "cmp:cursor:row:own-keys.note": {
+      "h": "908e82486f95",
+      "t": "للحصول على اقتراحات في Cursor وVS Code (OSS)، تقبل إضافة Twinny المجانية مفاتيح Mistral أو DeepSeek أو OpenRouter. في الخطط الفردية الجديدة، يتطلب استخدام مفتاحك في دردشة Cursor نفسها اشتراك Premium. ويقبل Zed المفاتيح للاقتراحات أيضًا. قد يفرض المزوّد رسومًا على الاستخدام."
+    },
+    "cmp:cursor:row:local-models.note": {
+      "h": "5a6eeba64200",
+      "t": "يفعل Zed هذا بنفسه، عبر أداة مثل Ollama. في Cursor وVS Code (OSS)، تفعل إضافة مجانية تسمى Cline. بالنسبة لـ VS Code (OSS)، يعني ذلك الكمبيوتر الذي يستضيفه. لا يمكن لوكيل Cursor الخاص."
+    },
+    "cmp:cursor:row:ai-off.note": {
+      "h": "f94c27f04560",
+      "t": "يتضمن Zed إعدادًا واحدًا لإخفاء أدوات الذكاء الاصطناعي. يتيح لك Cursor إيقاف اقتراحات Tab، لكنه لا يتضمن مفتاحًا واحدًا لإيقاف كل شيء. في VS Code (OSS)، يمكنك إيقاف عرض الدردشة من الإعدادات."
+    },
+    "cmp:cursor:row:browser.note": {
+      "h": "a437f0016d0f",
+      "t": "يمكنك استضافة code-server بنفسك لاستخدام VS Code (OSS) في متصفح. طلب منا موقع Cursor الترقية لاستخدام الوكلاء السحابيين على حساب مجاني. ومحرّرا Cursor وZed هما تطبيقا سطح مكتب."
+    },
+    "cmp:cursor:row:open-source.note": {
+      "h": "ce42faca9cc6",
+      "t": "بُني Cursor على نواة VS Code المفتوحة، لكن كوده الخاص مغلق. المصدر الكامل لـ VS Code (OSS) وZed عام، ويمكنك تغييره."
+    },
+    "cmp:cursor:fb[0].love": {
+      "h": "e68ac18209ee",
+      "t": "**اقتراحات Tab**، ووجود الذكاء الاصطناعي مدمجًا في المحرر بدل نافذة محادثة منفصلة."
+    },
+    "cmp:cursor:fb[0].miss": {
+      "h": "d0a871e87cba",
+      "t": "**تكاليف يمكنهم التنبؤ بها**، ووكيل أكثر اعتمادًا في المشاريع الأكبر."
+    },
+    "cmp:cursor:fb[0].q[0].text": {
+      "h": "4f9d3897df0d",
+      "t": "إكمال التبويب في Cursor مستوى آخر"
+    },
+    "cmp:cursor:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[0].q[1].text": {
+      "h": "407378e39996",
+      "t": "يمنحك Cursor القدرة على رؤية التغييرات وتحرير التغييرات كلها باستخدام واجهة رسومية قوية"
+    },
+    "cmp:cursor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[0].q[2].text": {
+      "h": "ba1996c9486b",
+      "t": "يصبح مكلفًا بسرعة إذا كنت تستخدم النماذج الأذكى"
+    },
+    "cmp:cursor:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**البرمجة من جهاز لوحي أو أي متصفح**، مع عمل حقيقي يعمل على جهاز آخر."
+    },
+    "cmp:cursor:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**كتالوج إضافات VS Code الكامل.** يفقد بعض الأشخاص أيضًا اختصارات للمتصفح أو ينقطع اتصالهم على جهاز لوحي."
+    },
+    "cmp:cursor:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "يجعل القيادة اليومية لجهاز لوحي ضعيف القدرة سهلة للغاية."
+    },
+    "cmp:cursor:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:cursor:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "يمنحني بيئة تطوير متكاملة مناسبة في المتصفح."
+    },
+    "cmp:cursor:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "يعلق iOS Safari التبويبات في الخلفية بقوة."
+    },
+    "cmp:cursor:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**السرعة** ووضع Vim، إلى جانب محادثة الذكاء الاصطناعي المدمجة وتحريره."
+    },
+    "cmp:cursor:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**إضافات VS Code ودعم لغوي أقوى**، وطرق أسهل لمراجعة التغييرات. يحصل وكيل الذكاء الاصطناعي الخاص به على آراء مختلطة."
+    },
+    "cmp:cursor:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "إنه يعمل فقط، ولا يتأخر، ولا يأكل كل RAM الخاص بي."
+    },
+    "cmp:cursor:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "إنه سريع للغاية، وبديهي في الاستخدام ومفتوح المصدر."
+    },
+    "cmp:cursor:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[2].text": {
+      "h": "813b61598564",
+      "t": "الطريقة التي يُدمج بها الوكيل والمحرر لا تزال تبدو ناقصة قليلًا، والإكمال بالتبويب هو الأكبر بالنسبة لي."
+    },
+    "cmp:cursor:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:qa[0][0]": {
+      "h": "dc946fefa23b",
+      "t": "هل Cursor هو نفسه Grok Build؟"
+    },
+    "cmp:cursor:qa[0][1]": {
+      "h": "88c7a235a73b",
+      "t": "نعم. أصبح Cursor هو Grok Build في 30 نوفمبر 2026."
+    },
+    "cmp:cursor:qa[0][2]": {
+      "h": "4aa51c748ac1",
+      "t": "أصبح Cursor هو Grok Build"
+    },
+    "cmp:cursor:qa[1][0]": {
+      "h": "c33c3e8c378a",
+      "t": "هل يمكنني مواصلة استخدام وكيل Cursor في Zed؟"
+    },
+    "cmp:cursor:qa[1][1]": {
+      "h": "162cda41e15f",
+      "t": "نعم. يمكن تشغيل وكيل Cursor داخل لوحة الوكلاء في Zed، وكذلك Claude Code وCodex. لكنك لن تحصل بهذه الطريقة على اقتراحات Cursor Tab."
+    },
+    "cmp:cursor:qa[1][2]": {
+      "h": "132fae682a06",
+      "t": "وكلاء تعمل في Zed"
+    },
+    "cmp:cursor:qa[2][0]": {
+      "h": "36beb40fb5ab",
+      "t": "هل لدى التطبيقات الأخرى ميزة تشبه Cursor Tab؟"
+    },
+    "cmp:cursor:qa[2][1]": {
+      "h": "7149ec2d71ac",
+      "t": "يتيح لك Zed اختيار الجهة التي توفّر توقعات التعديل. ولم نتمكن من التحقق من وجود توقعات للتعديل التالي في VS Code (OSS)."
+    },
+    "cmp:cursor:qa[2][2]": {
+      "h": "da042ffe25b3",
+      "t": "توقعات التعديل في Zed"
+    },
+    "cmp:cursor:qa[3][0]": {
+      "h": "7a5eae97a635",
+      "t": "هل ستعمل إضافات VS Code لدي؟"
+    },
+    "cmp:cursor:qa[3][1]": {
+      "h": "2f034c6c5bfb",
+      "t": "يستخدم Cursor وVS Code (OSS) Open VSX. وجدنا 36 من أكثر 50 إضافة لـ VS Code تثبيتًا مدرجة هناك. لا تعمل إضافات VS Code في Zed، الذي يضم كتالوجًا أصغر خاصًا به، لكن أدوات تصحيح الأخطاء ووضع Vim والمشاركة المباشرة مدمجة فيه."
+    },
+    "cmp:cursor:qa[3][2]": {
+      "h": "f595d7e37167",
+      "t": "إضافات Zed"
+    },
+    "cmp:cursor:qa[4][0]": {
+      "h": "f950b716ba3d",
+      "t": "هل يمكنني البرمجة من دون أي ذكاء اصطناعي؟"
+    },
+    "cmp:cursor:qa[4][1]": {
+      "h": "39be9ecbb75d",
+      "t": "في Zed، يخفي إعداد واحد أدوات الذكاء الاصطناعي. ولم نتمكن من التحقق من وجود إعداد مماثل في VS Code (OSS). يتيح لك Cursor إيقاف اقتراحاته، لكن وكيله جزء أساسي من التطبيق."
+    },
+    "cmp:cursor:qa[4][2]": {
+      "h": "122804bec589",
+      "t": "إيقاف الذكاء الاصطناعي في Zed"
+    },
+    "cmp:cursor:qa[5][0]": {
+      "h": "9822cf378e6b",
+      "t": "هل يمكنني نقل إعدادات Cursor معي؟"
+    },
+    "cmp:cursor:qa[5][1]": {
+      "h": "68a896562f63",
+      "t": "**استورد VS Code من Microsoft إعداداتنا وكلا الاختصارين المخصصين**، لكنه تخطى إضافة Remote Containers من Cursor. يستخدم VS Code (OSS) كتالوج Open VSX. يضم Zed خريطة مفاتيح Cursor، لكنه لا يستطيع تشغيل إضافات VS Code."
+    },
+    "cmp:cursor:qa[5][2]": {
+      "h": "510aff26ef80",
+      "t": "آلية عمل الإضافات في Cursor"
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "تعمل هذه المحررات مباشرة على ملفات المصدر الخاصة بك. لم نُقيّم مدى انتقال المشاريع والإعدادات. يُحتسب دعم الإضافات ضمن الميزات."
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/cursor:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "تحققنا من إصدارات سطح المكتب في سبعة أشهر، بما في ذلك تحديث يناير مع الوكلاء الفرعيين، لكننا لم نتمكن من تأكيد الأشهر الخمسة الأخرى."
+    },
+    "gr:alternatives/cursor:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "لم نتمكن من تأكيد ما إذا كان الإصدار الذي يثبّته Get يشمل Copilot أو يدعم دفاتر الملاحظات وتصحيح الأخطاء والاختبارات."
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "لم نتمكن من تقييم ميزاته، ولا نحسب درجة إجمالية من التطوير وحده."
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "cd6454198007",
+      "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "3ced30af05fc",
+      "t": "**أنهى Zed تعديلات الملفات الكبيرة الثلاثة أولًا**، تلاه VS Code من Microsoft، ثم Cursor وVS Code (OSS). تعمل هذه التعديلات دون تسجيل الدخول. لا تخبرك الدرجة شيئًا عن مدى سرعة اقتراح Tab للشيفرة أو إنهاء أحد الوكلاء لمهمة."
+    },
+    "cmp:cursor:trial.method": {
+      "h": "20fe9bcc4dd1",
+      "t": "28 ديسمبر 2026 · اختبرنا Microsoft VS Code 1.151.1 وCursor (الذي أصبح Grok Build) 3.36.4 وZed 1.33.0 وVS Code (OSS)، وهو code-server 4.150.0 يعمل داخل Agent-Native 0.2.2050. عملت البرامج الأربعة جميعها على جهاز M4 Mac mini واحد بذاكرة 16 GB ونظام macOS 26.6.2 من دون تسجيل دخول، باستخدام ملفات نصية تجريبية بحجم 27 و49 MB. لم نقس وقت البدء أو فتح الملفات أو الكتابة أو الذكاء الاصطناعي أو المشاريع ذات الملفات الكثيرة. وقد تعطي الملفات الصغيرة نتائج مختلفة.\n\nاستخدمنا اختصارات لوحة المفاتيح نفسها في التطبيقات الأربعة وحفظنا مباشرة بعد كل أمر. دار المؤقت من قبيل الاختصار مباشرة حتى آخر تغيير على الملف على القرص، وطابق كل ملف محفوظ النتيجة المتوقعة. وتناوبت التطبيقات في البدء أولًا. أعادت VS Code وCursor وZed التشغيل بملف تعريف جديد قبل كل مهمة، بينما أبقى VS Code (OSS) جلسة خادم واحدة مفتوحة، وفتحنا ملفًا جديدًا لكل مهمة. وحذّر من أن كل ملف كبير، فاخترنا Open Anyway قبل بدء المؤقت. كما بقي Agent-Native مفتوحًا ومخفيًا أثناء توقيت البرامج الثلاثة الأخرى.\n\nأعدنا الجولة 2 للتطبيقات الأربعة لأن عمليات أخرى استهلكت 11.6% من المعالج قبيل إزالة Zed للأسطر المكررة، مقارنةً بـ 0.1% إلى 0.3% لبقية التطبيقات. حدّنا هو فارق 10 نقاط بين التطبيقات في المهمة نفسها. أعاد السكربت المهام الثلاث، لكن إزالة التكرارات وحدها تجاوزت الحد، فأبقينا على أوقات الفرز وتحويل الأحرف الكبيرة الأصلية. وكانت أوقات إزالة التكرارات المستبعدة بالمللي ثانية 2,501.75 لـ VS Code، و3,127.18 لـ Cursor، و3,623.45 لـ VS Code (OSS)، و342.50 لـ Zed. وتحل هذه الأوقات محل اختباري 24 ديسمبر و27 ديسمبر."
+    },
+    "cmp:cursor:trial.gn[Cursor]": {
+      "h": "35013409a37a",
+      "t": "استغرق Cursor وقتًا أطول بنسبة تتراوح بين 9% و30% من VS Code في هذه التعديلات الكبيرة."
+    },
+    "cmp:cursor:trial.gn[VS Code]": {
+      "h": "4c0767947ab4",
+      "t": "فرز VS Code ‏800,000 سطر وحفظها أسرع من Cursor أو VS Code (OSS)، لكن Zed أنهى المهمة أولًا."
+    },
+    "cmp:cursor:trial.gn[VS Code (OSS)]": {
+      "h": "122546e6cdcb",
+      "t": "استغرق VS Code (OSS) وقتًا أطول بنحو الثلث مقارنةً بـ VS Code لفرز 800,000 سطر وحفظها."
+    },
+    "orig:cursor:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "December 2026"
+    },
+    "orig:cursor:ch[1].fit": {
+      "h": "57478d024f27",
+      "t": "إذا كان ما تريده أساسًا هو الوكيل، في تطبيق سطح مكتب أو في الطرفية"
+    },
+    "orig:cursor:ch[0].src": {
+      "h": "739196b7a8dd",
+      "t": "خطط Copilot"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dbgate-explain-plan",
+  "app": "dbgate",
+  "title": "Explain plan",
+  "description": "See whether a query scans a table or uses an index before you run it.",
+  "summary": "See whether a query scans a table or uses an index before you run it.",
+  "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add an Explain plan button to DbGate SQL query tabs for PostgreSQL, MySQL, MariaDB and SQLite. Explain one SELECT with plain EXPLAIN on a separate read-only transaction, refusing any semicolon or the word DELIMITER, in a read-only session; never ANALYZE and never running the query. Show the steps as a tree where the engine provides one, marking full table scans, full index scans, index use and joins."
+  }
+}

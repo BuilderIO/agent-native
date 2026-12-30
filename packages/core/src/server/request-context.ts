@@ -1,3 +1,4 @@
+import { actionArgumentsHash } from "../action-arguments-identity.js";
 import type { AgentActionScope } from "../agent/types.js";
 import { registerViewportModeProbe } from "../application-state/navigate-write-guard.js";
 import type { TrackingEventScope } from "../observability/tracing.js";
@@ -237,6 +238,8 @@ export interface RequestContext {
   userName?: string;
   orgId?: string;
   orgScope?: "personal";
+  /** `approvalNoticeId` of the notice the owner read when they approved this call. */
+  approvedNoticeId?: string;
   /** Explicitly selects deployment-wide agent defaults for shared no-org jobs. */
   defaultAgentEngineScope?: "deployment";
   /**
@@ -515,6 +518,29 @@ export function assertRequestActionSurfaceIsolation(): void {
   );
 }
 
+/**
+ * Names an `approvalNotice` without its text, so a page, a request or a context
+ * can carry which notice the owner read.
+ */
+export function approvalNoticeId(notice: string): string {
+  return actionArgumentsHash(notice);
+}
+
+/**
+ * Whether `notice()` is what the owner read when they approved this call on an
+ * A2A approval page; undefined when no page with a notice approved it. What the
+ * notice describes can change after the approval, so an action that must act on
+ * exactly that computes the notice again from the data it is about to use.
+ */
+export function matchesApprovedNotice(
+  notice: () => string,
+): boolean | undefined {
+  const approved = getRequestContext()?.approvedNoticeId;
+  return approved === undefined
+    ? undefined
+    : approved === approvalNoticeId(notice());
+}
+
 export function hasContinuationLocalRequestContext(): boolean {
   return globalRef[CONTINUATION_LOCAL_KEY] === true;
 }
@@ -669,6 +695,14 @@ export function runWithRequestContext<T>(
     }
     return fn();
   });
+}
+
+export function runWithIsolatedRequestContext<T>(
+  ctx: RequestContext,
+  fn: () => T | Promise<T>,
+): T | Promise<T> {
+  assertRequestActionSurfaceIsolation();
+  return als.run({}, () => runWithRequestContext(ctx, fn));
 }
 
 export function getRequestContext(): RequestContext | undefined {

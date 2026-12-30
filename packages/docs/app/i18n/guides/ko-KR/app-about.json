@@ -1,0 +1,1732 @@
+{
+  "units": {
+    "app:opendesign:overview": {
+      "h": "b06314c0ff2f",
+      "t": "OpenDesign의 로컬 빌드에서 프로토타입을 검토하고 각 요소에 질문을 남기세요."
+    },
+    "app:opendesign:features.0": {
+      "h": "08b248c9b039",
+      "t": "코드 살펴보기"
+    },
+    "app:opendesign:features.1": {
+      "h": "13e2ba87b71c",
+      "t": "요소에 댓글 고정하기"
+    },
+    "app:opendesign:features.2": {
+      "h": "3a6037b7a57a",
+      "t": "디자인 템플릿 둘러보기"
+    },
+    "app:pireel:overview": {
+      "h": "c44350bbb1c5",
+      "t": "타임라인에서 클립을 다듬고 배치한 다음, 첫 번째 동영상 클립에 캡션을 직접 추가하고 MP4로 내보내세요. 이 빌드에는 호스팅된 AI나 자동 전사 기능이 없습니다."
+    },
+    "app:pireel:features.0": {
+      "h": "017f2ccea45d",
+      "t": "동영상 클립 가져오기"
+    },
+    "app:pireel:features.1": {
+      "h": "4e7ebc4845c2",
+      "t": "캡션 텍스트 편집하기"
+    },
+    "app:pireel:features.2": {
+      "h": "8540dafed579",
+      "t": "MP4 내보내기"
+    },
+    "app:presenton:overview": {
+      "h": "56c907692ca7",
+      "t": "Presenton은 개요를 바탕으로 발표 자료를 만드는 슬라이드 편집기입니다. 슬라이드를 직접 작성하거나 AI 모델을 설정해 도움을 받을 수 있습니다."
+    },
+    "app:presenton:features.0": {
+      "h": "670f81b5033d",
+      "t": "슬라이드 텍스트 편집하기"
+    },
+    "app:presenton:features.1": {
+      "h": "c6ed191c18ee",
+      "t": "레이아웃 변경하기"
+    },
+    "app:presenton:features.2": {
+      "h": "83e252c4f199",
+      "t": "개요 검토하기"
+    },
+    "app:audacity:overview": {
+      "h": "1305a234d075",
+      "t": "Apple Silicon Mac에서 멀티트랙 오디오를 오프라인으로 녹음하고 편집하세요. 이 버전에서는 외부 플러그인과 클라우드 공유를 사용할 수 없습니다."
+    },
+    "app:audacity:features.0": {
+      "h": "3d925b3ca5d9",
+      "t": "여러 트랙 녹음하기"
+    },
+    "app:audacity:features.1": {
+      "h": "2c76640ccf0d",
+      "t": "파형에서 클립 다듬기"
+    },
+    "app:audacity:features.2": {
+      "h": "9737dced0a21",
+      "t": "내장 효과 적용하기"
+    },
+    "app:chrome-devtools:overview": {
+      "h": "8e0b5a703a4c",
+      "t": "별도의 세션에서 Chromium DevTools 옆에 로컬 페이지를 열어 살펴보세요. 개인 브라우저 프로필은 분리된 상태로 유지됩니다."
+    },
+    "app:chrome-devtools:features.0": {
+      "h": "10abb61f94f7",
+      "t": "요소와 계산된 스타일 살펴보기"
+    },
+    "app:chrome-devtools:features.1": {
+      "h": "583f37c20a28",
+      "t": "콘솔 메시지와 네트워크 요청 확인하기"
+    },
+    "app:chrome-devtools:features.2": {
+      "h": "4e23311f4a99",
+      "t": "미리 설정된 너비에서 반응형 레이아웃 확인하기"
+    },
+    "app:codeedit:overview": {
+      "h": "3cc3069ed902",
+      "t": "Apple Silicon Mac에서 네이티브 Swift 편집기로 프로젝트를 편집하세요. CodeEdit의 다른 복사본에서도 최근 프로젝트와 일부 macOS 환경설정을 공유할 수 있습니다."
+    },
+    "app:codeedit:features.0": {
+      "h": "97000dfad128",
+      "t": "프로젝트 트리 탐색하기"
+    },
+    "app:codeedit:features.1": {
+      "h": "0b0c62e5dca0",
+      "t": "분할 편집기에서 파일 비교하기"
+    },
+    "app:codeedit:features.2": {
+      "h": "ef777ec97803",
+      "t": "통합 터미널에서 명령어 실행하기"
+    },
+    "app:compositor:overview": {
+      "h": "4d96e6df51f4",
+      "t": "macOS 26 이상을 실행하는 Apple Silicon Mac의 확대·축소 가능한 캔버스에서 레이어가 있는 포스터와 표지를 만드세요. 최근 파일이 Compositor의 다른 복사본에 표시될 수 있습니다."
+    },
+    "app:compositor:features.0": {
+      "h": "9daf765fac5c",
+      "t": "레이어로 이미지 구성하기"
+    },
+    "app:compositor:features.1": {
+      "h": "5ad9c12b66a6",
+      "t": "세부 작업을 위해 확대하기"
+    },
+    "app:compositor:features.2": {
+      "h": "eb333ef82f0e",
+      "t": "내장 탐색기로 캔버스 전체 보기"
+    },
+    "app:helio:overview": {
+      "h": "6861c1c3d104",
+      "t": "Apple Silicon Mac의 피아노 롤에서 멜로디를 스케치하고 MIDI 파트를 편곡하세요. 작곡하면서 음계 하이라이트를 참고할 수 있습니다."
+    },
+    "app:helio:features.0": {
+      "h": "99bcd582617d",
+      "t": "여러 MIDI 트랙 편곡하기"
+    },
+    "app:helio:features.1": {
+      "h": "f340db93b783",
+      "t": "멜로디 음계 선택하기"
+    },
+    "app:helio:features.2": {
+      "h": "e2c1533ebe70",
+      "t": "작곡의 이전 버전 살펴보기"
+    },
+    "app:immich:overview": {
+      "h": "2d5c1592b2f7",
+      "t": "Docker와 64비트 Intel 또는 AMD 프로세서를 사용하는 Linux 컴퓨터 한 대에서 사진과 동영상을 정리하세요. 휴대폰 백업을 하려면 전체 서버 버전을 선택하세요."
+    },
+    "app:immich:features.0": {
+      "h": "7b425a4bb45c",
+      "t": "타임라인에서 사진 둘러보기"
+    },
+    "app:immich:features.1": {
+      "h": "6f58934fdf5b",
+      "t": "사진을 앨범으로 묶기"
+    },
+    "app:immich:features.2": {
+      "h": "02b6899f64e1",
+      "t": "쉽게 찾을 수 있도록 즐겨찾기로 표시하기"
+    },
+    "app:lapce:overview": {
+      "h": "0b6f8cedda11",
+      "t": "Apple Silicon Mac에서 언어 서버를 지원하는 Rust 편집기로 코드를 작성하세요. 키보드에서 손을 떼지 않고 탐색하려면 Vim 조작을 켜세요."
+    },
+    "app:lapce:features.0": {
+      "h": "c87b2ad9d94f",
+      "t": "작업 공간에서 파일 탐색하기"
+    },
+    "app:lapce:features.1": {
+      "h": "dd0cde7cd23d",
+      "t": "Vim 키 바인딩으로 편집하기"
+    },
+    "app:lapce:features.2": {
+      "h": "50ed35d6a291",
+      "t": "짝이 맞는 괄호 강조하기"
+    },
+    "app:musescore:overview": {
+      "h": "619f42b93a50",
+      "t": "Apple Silicon Mac에서 악보를 쓰고 결과를 들어보세요. 단일 악기 악보로 시작하거나 앙상블 파트를 편곡할 수 있습니다."
+    },
+    "app:musescore:features.0": {
+      "h": "02170e99fe4c",
+      "t": "악보에 사용할 악기 선택하기"
+    },
+    "app:musescore:features.1": {
+      "h": "b2b1afab25bd",
+      "t": "리드 시트와 기타 타브 악보 작성하기"
+    },
+    "app:musescore:features.2": {
+      "h": "889bed179925",
+      "t": "편집하면서 파트 재생하기"
+    },
+    "app:opendaw:overview": {
+      "h": "a82309ad8001",
+      "t": "멀티트랙 스튜디오에서 오디오와 MIDI를 편곡하세요. 이 첫 빌드는 Node.js와 nightly Rust 툴체인을 이미 설정해 둔 개발자를 위한 것입니다."
+    },
+    "app:opendaw:features.0": {
+      "h": "0400c7250e98",
+      "t": "피아노 롤에서 멜로디 편집하기"
+    },
+    "app:opendaw:features.1": {
+      "h": "abe9146a9d5e",
+      "t": "신시사이저와 샘플러로 트랙 믹싱하기"
+    },
+    "app:opendaw:features.2": {
+      "h": "1e37e0d2b9c5",
+      "t": "Strip silence로 조용한 구간 다듬기"
+    },
+    "app:rustyfiles:overview": {
+      "h": "b55ceaf41641",
+      "t": "macOS 26 이상을 실행하는 Apple Silicon Mac에서 파일을 타일이나 목록으로 둘러보세요. 주변 기기 공유와 자동 정리 기능은 사용할 수 없습니다."
+    },
+    "app:rustyfiles:features.0": {
+      "h": "19d0e79f23af",
+      "t": "경로 표시줄로 폴더 간 이동하기"
+    },
+    "app:rustyfiles:features.1": {
+      "h": "f72b44214975",
+      "t": "사진과 동영상을 타일로 둘러보기"
+    },
+    "app:rustyfiles:features.2": {
+      "h": "ef15cb7c02eb",
+      "t": "대비를 높이도록 불투명한 창 사용하기"
+    },
+    "app:storybook:overview": {
+      "h": "ec890ced8722",
+      "t": "실행 중인 로컬 Storybook을 코딩 에이전트 옆에 여세요. 로컬 주소를 입력하면 격리된 탭에서 컴포넌트 스토리를 살펴볼 수 있습니다."
+    },
+    "app:storybook:features.0": {
+      "h": "79eb1bcf3fe0",
+      "t": "개별 컴포넌트 스토리 둘러보기"
+    },
+    "app:storybook:features.1": {
+      "h": "a71926bd6731",
+      "t": "대화형 컨트롤로 props 변경하기"
+    },
+    "app:storybook:features.2": {
+      "h": "30bd243c7337",
+      "t": "다양한 뷰포트 너비에서 컴포넌트 확인하기"
+    },
+    "app:design:overview": {
+      "h": "fb6d7f12a0eb",
+      "t": "Agent-Native Design은 무한 캔버스에서 앱을 만들 수 있는 오픈 소스 Figma 대안입니다. 프롬프트, 시각 자료 또는 HTML 페이지로 시작한 다음, 하나를 선택하기 전에 아이디어를 나란히 비교해 보세요."
+    },
+    "app:design:features.0": {
+      "h": "9a8342fa6a7b",
+      "t": "무한 캔버스에서 앱 만들기"
+    },
+    "app:design:features.1": {
+      "h": "5aebbab55924",
+      "t": "프롬프트, 참고 자료 또는 HTML 페이지로 시작하기"
+    },
+    "app:design:features.2": {
+      "h": "7f21063c4508",
+      "t": "디자인 아이디어 나란히 비교하기"
+    },
+    "app:design:features.3": {
+      "h": "639c4948bd92",
+      "t": "캔버스나 채팅에서 앱을 다듬어 보세요"
+    },
+    "app:design:features.4": {
+      "h": "b4f74748bc89",
+      "t": "에이전트에게 편집기의 원하는 부분을 바꿔 달라고 요청하세요"
+    },
+    "app:clips:overview": {
+      "h": "ed2e4bde73e2",
+      "t": "Agent-Native Clips는 화면 안내, 데모, 피드백을 녹화할 수 있는 Loom의 오픈 소스 대안입니다. 화면에서 한 번 설명한 다음, 팀원들이 편한 시간에 볼 수 있는 링크를 보내세요."
+    },
+    "app:clips:features.0": {
+      "h": "22aba20face6",
+      "t": "설명하면서 화면을 녹화하세요"
+    },
+    "app:clips:features.1": {
+      "h": "13615f93c6d5",
+      "t": "팀원들이 볼 수 있도록 클립을 링크로 공유하세요"
+    },
+    "app:clips:features.2": {
+      "h": "bbd9795ebc52",
+      "t": "스크립트에서 원하는 부분을 검색하세요"
+    },
+    "app:clips:features.3": {
+      "h": "3dbbdbdee85f",
+      "t": "다시 재생하지 않고 필요한 부분으로 건너뛰세요"
+    },
+    "app:clips:features.4": {
+      "h": "9fcb6cff19b7",
+      "t": "에이전트에게 Clips 사용 방식을 맞춤 설정해 달라고 요청하세요"
+    },
+    "app:mail:overview": {
+      "h": "c426659241d1",
+      "t": "Agent-Native Mail은 대화를 읽고 답장하며 후속 조치를 할 수 있는 Superhuman의 무료 대안입니다. 확인이 필요한 메시지가 앞에 표시되어 바쁜 받은 편지함도 더 쉽게 정리할 수 있습니다."
+    },
+    "app:mail:features.0": {
+      "h": "301a305eb80c",
+      "t": "답장을 대화 기록 옆에서 확인하며 대화를 읽으세요"
+    },
+    "app:mail:features.1": {
+      "h": "4cf08bfb7088",
+      "t": "확인이 필요한 메시지를 앞으로 가져오세요"
+    },
+    "app:mail:features.2": {
+      "h": "1045c0a09be3",
+      "t": "키보드로 대기열의 항목을 처리하세요"
+    },
+    "app:mail:features.3": {
+      "h": "b053ae34c7f8",
+      "t": "특정 대화로 바로 이동하세요"
+    },
+    "app:mail:features.4": {
+      "h": "bedaff27df26",
+      "t": "전체 대화 기록을 보면서 답장하세요"
+    },
+    "app:calendar:overview": {
+      "h": "9885f3ac3f5a",
+      "t": "Agent-Native Calendar는 한 주를 계획하고 일정을 공유할 수 있는 Google Calendar의 무료 대안입니다. 회의 일정을 한눈에 확인하고, 게스트가 예약 가능한 시간 중에서 선택하도록 하세요."
+    },
+    "app:calendar:features.0": {
+      "h": "d318befc9fe2",
+      "t": "일정과 초대를 한곳에서 확인하세요"
+    },
+    "app:calendar:features.1": {
+      "h": "9c9deadbbd42",
+      "t": "동료와 맞는 시간을 찾으세요"
+    },
+    "app:calendar:features.2": {
+      "h": "d5961973adbb",
+      "t": "게스트가 예약 가능한 시간 중에서 선택하도록 하세요"
+    },
+    "app:calendar:features.3": {
+      "h": "5ce117c45061",
+      "t": "Google Calendar를 연결해 변경 사항을 동기화하세요"
+    },
+    "app:calendar:features.4": {
+      "h": "ec3100ab1276",
+      "t": "한 주 일정이 어떻게 맞물리는지 확인하세요"
+    },
+    "app:appflowy:overview": {
+      "h": "2c1f3c01aa93",
+      "t": "AppFlowy는 Notion 스타일의 페이지와 프로젝트 보드를 자신의 컴퓨터에서 사용하려는 사람들을 위한 무료 오픈 소스 워크스페이스입니다. 계정이나 서버 없이 시작할 수 있습니다."
+    },
+    "app:appflowy:features.0": {
+      "h": "f36acbbe4bee",
+      "t": "Mac에서 메모와 문서를 작성하세요"
+    },
+    "app:appflowy:features.1": {
+      "h": "53becc4fc8fa",
+      "t": "데이터베이스로 정보를 정리하세요"
+    },
+    "app:appflowy:features.2": {
+      "h": "27766bcfe4c8",
+      "t": "계정이나 서버 없이 사용하세요"
+    },
+    "app:appflowy:features.3": {
+      "h": "b25790e067c7",
+      "t": "콘텐츠를 컴퓨터에 비공개로 보관하세요"
+    },
+    "app:appflowy:features.4": {
+      "h": "30334d57f6ca",
+      "t": "오픈 소스 코드로 비공개 버전을 만드세요"
+    },
+    "app:memos:overview": {
+      "h": "0d0c542acc19",
+      "t": "Memos는 빠른 메모, 체크리스트, 사진을 저장할 수 있는 무료 오픈 소스 노트 앱입니다. 태그와 검색 기능은 개인 컬렉션에 적합하고, 공유 목록에는 Apple Notes가 더 잘 맞습니다."
+    },
+    "app:memos:features.0": {
+      "h": "fba0cca6d35c",
+      "t": "한두 줄로 메모를 남기세요"
+    },
+    "app:memos:features.1": {
+      "h": "ec8eb77e086a",
+      "t": "#주제로 메모에 태그를 추가하세요"
+    },
+    "app:memos:features.2": {
+      "h": "954653055148",
+      "t": "메모에 이미지와 파일을 첨부하세요"
+    },
+    "app:memos:features.3": {
+      "h": "c15ed9dd4b3b",
+      "t": "검색으로 원하는 메모를 다시 찾으세요"
+    },
+    "app:memos:features.4": {
+      "h": "22d7c24fcaa7",
+      "t": "메모를 비공개 로컬 데이터베이스에 보관하세요"
+    },
+    "app:open-webui:overview": {
+      "h": "b05ed8de205a",
+      "t": "Open WebUI를 사용하면 Mac에서 모델과 채팅하거나 제공업체에 연결할 수 있습니다. 원격 모델을 사용하면 메시지가 해당 제공업체로 전송됩니다. 코드는 공개되어 있지만, 30일 동안 50명을 초과하는 단체는 서면 허가를 받거나 라이선스를 구매하지 않는 한 이름과 로고를 유지해야 합니다."
+    },
+    "app:open-webui:features.0": {
+      "h": "890aeb58b992",
+      "t": "직접 실행하는 모델과 채팅하세요"
+    },
+    "app:open-webui:features.1": {
+      "h": "5e787a8fb910",
+      "t": "이미 사용하는 제공업체를 연결하세요"
+    },
+    "app:open-webui:features.2": {
+      "h": "49c4fe237896",
+      "t": "대화를 비공개 로컬 데이터베이스에 보관하세요"
+    },
+    "app:open-webui:features.3": {
+      "h": "f7297045594a",
+      "t": "프롬프트와 메모를 저장해 두고 나중에 사용하세요"
+    },
+    "app:zen:overview": {
+      "h": "28355fbc9341",
+      "t": "Zen Browser는 Firefox 기반의 무료 오픈 소스 Arc 대안입니다. 프로젝트마다 별도의 작업 공간을 두고, 현재 위치를 잃지 않으면서 초안 옆에 참고 자료를 여세요."
+    },
+    "app:zen:features.0": {
+      "h": "eec06deda9fb",
+      "t": "프로젝트마다 작업 공간을 두세요"
+    },
+    "app:zen:features.1": {
+      "h": "28b7ab8b4ac7",
+      "t": "Split View에서 초안 옆에 참고 자료를 여세요"
+    },
+    "app:zen:features.2": {
+      "h": "bdc6b5555039",
+      "t": "Glance로 링크를 미리 확인하세요"
+    },
+    "app:zen:features.3": {
+      "h": "30a04d2d382e",
+      "t": "Firefox 기반 엔진으로 웹을 탐색하세요"
+    },
+    "app:zen:features.4": {
+      "h": "e2e94c343224",
+      "t": "하나의 브라우저에서 프로젝트 사이를 오가세요"
+    },
+    "app:syncthing:overview": {
+      "h": "e0c6579c75b9",
+      "t": "Syncthing은 사용자의 기기끼리 폴더를 동기화하는 Dropbox의 무료 오픈 소스 대안입니다. 중간에 클라우드를 거치지 않으며, 직접 폴더와 기기를 추가하기 전에는 아무것도 공유되지 않습니다."
+    },
+    "app:syncthing:features.0": {
+      "h": "ba93ef2a8678",
+      "t": "사용자의 기기끼리 폴더를 직접 동기화하세요"
+    },
+    "app:syncthing:features.1": {
+      "h": "cedab1f02051",
+      "t": "기기를 추가하기 전까지 아무것도 공유하지 마세요"
+    },
+    "app:syncthing:features.2": {
+      "h": "afaca64394e0",
+      "t": "클라우드를 거치지 않고 파일을 기기에 보관하세요"
+    },
+    "app:syncthing:features.3": {
+      "h": "4914023663b4",
+      "t": "동기화할 폴더를 정확히 선택하세요"
+    },
+    "app:syncthing:features.4": {
+      "h": "46349b226149",
+      "t": "각 Mac의 설정을 해당 앱 폴더에 보관하세요"
+    },
+    "app:openslide:overview": {
+      "h": "bfe157f4d9f6",
+      "t": "Open Slide는 새로운 발표를 위한 무료 오픈 소스 프레젠테이션 편집기입니다. 여기서는 캔버스에서 편집하거나, 터미널 버전에서 코딩 에이전트와 함께 슬라이드 초안을 작성할 수 있습니다."
+    },
+    "app:openslide:features.0": {
+      "h": "a3632ec3f987",
+      "t": "슬라이드에 텍스트와 도형을 배치하세요"
+    },
+    "app:openslide:features.1": {
+      "h": "d3b776fa8463",
+      "t": "캔버스에서 바로 슬라이드를 편집하세요"
+    },
+    "app:openslide:features.2": {
+      "h": "2e861f16431c",
+      "t": "프레젠테이션의 흐름을 재구성하세요"
+    },
+    "app:openslide:features.3": {
+      "h": "72567a1d993a",
+      "t": "어떤 슬라이드에든 발표자 노트를 추가하세요"
+    },
+    "app:openslide:features.4": {
+      "h": "63f982c3d9d3",
+      "t": "발표 모드에서 슬라이드를 차례로 진행하세요"
+    },
+    "app:super-productivity:overview": {
+      "h": "428dbf9666c5",
+      "t": "Super Productivity는 할 일 목록, 시간 추적기, 일일 플래너를 하나로 결합한 Todoist의 무료 오픈 소스 대안입니다. 작업은 브라우저의 로컬 저장소에 보관되며 계정이 필요하지 않습니다."
+    },
+    "app:super-productivity:features.0": {
+      "h": "389df886129b",
+      "t": "프로젝트별로 작업을 정리하세요"
+    },
+    "app:super-productivity:features.1": {
+      "h": "e5293f6c96fb",
+      "t": "각 작업에 들인 시간을 기록하세요"
+    },
+    "app:super-productivity:features.2": {
+      "h": "a191c248889c",
+      "t": "플래너로 하루 일정을 정하세요"
+    },
+    "app:super-productivity:features.3": {
+      "h": "7b0deb1b720e",
+      "t": "계정 없이 작업을 로컬 저장소에 보관하세요"
+    },
+    "app:super-productivity:features.4": {
+      "h": "d3d842688e59",
+      "t": "우선순위 세 가지를 고정하거나 기한이 지난 작업의 일정을 다시 잡으세요"
+    },
+    "app:actual-budget:overview": {
+      "h": "3db930b452d2",
+      "t": "컴퓨터에 저장되는 예산으로 매달 계획을 세우세요. YNAB 파일을 가져오거나 새로 시작하세요. 이 버전은 계정 없이 사용할 수 있으며 은행 연결과 동기화를 차단합니다."
+    },
+    "app:actual-budget:features.0": {
+      "h": "65e0b2fcb687",
+      "t": "봉투 예산 방식으로 매달 계획을 세우세요"
+    },
+    "app:actual-budget:features.1": {
+      "h": "fa777f012200",
+      "t": "YNAB에서 예산 가져오기"
+    },
+    "app:actual-budget:features.2": {
+      "h": "ebd65fe38136",
+      "t": "보고서에서 돈이 어디에 쓰이는지 확인하세요"
+    },
+    "app:actual-budget:features.3": {
+      "h": "b90fa45b89e4",
+      "t": "공과금과 기타 정기 결제를 예약하세요"
+    },
+    "app:stackedit:overview": {
+      "h": "e1c8fa09fd67",
+      "t": "StackEdit는 브라우저에서 Markdown으로 글을 쓸 수 있는 무료 오픈 소스 Typora 대안입니다. 글, README 또는 메모를 작성하면 서식이 적용된 페이지가 바로 옆에 표시됩니다."
+    },
+    "app:stackedit:features.0": {
+      "h": "64c7ccaeae4f",
+      "t": "제목, 링크, 목록을 Markdown으로 작성하세요"
+    },
+    "app:stackedit:features.1": {
+      "h": "31d6427a72ee",
+      "t": "작성한 글 옆에서 서식이 적용된 페이지를 미리 보세요"
+    },
+    "app:stackedit:features.2": {
+      "h": "c965208c3b6b",
+      "t": "브라우저에서 글, README, 메모를 작성하세요"
+    },
+    "app:brave:overview": {
+      "h": "d941dfc35f0c",
+      "t": "Brave Browser는 광고와 추적기를 기본으로 차단하는 무료 오픈 소스 Google Chrome 대안입니다. 불필요한 요소 없이 페이지를 불러오고, 사이트별로 보호 설정을 조정할 수 있습니다."
+    },
+    "app:brave:features.0": {
+      "h": "b9d3c2ac7eee",
+      "t": "광고와 추적기를 기본으로 차단하세요"
+    },
+    "app:brave:features.1": {
+      "h": "3935306348c2",
+      "t": "사이트별로 Shields를 조정하세요"
+    },
+    "app:brave:features.2": {
+      "h": "9beb78365a7f",
+      "t": "Leo에게 긴 글을 요약해 달라고 요청하세요"
+    },
+    "app:brave:features.3": {
+      "h": "a2a89292f242",
+      "t": "Chromium 기반 엔진으로 웹을 탐색하세요"
+    },
+    "app:readest:overview": {
+      "h": "220a15496a33",
+      "t": "Readest는 내 기기에 있는 책을 읽을 수 있는 무료 오픈 소스 Kindle 대안입니다. 원하는 대로 읽기 화면을 조정한 다음 목차를 따라 읽고 메모를 남기세요."
+    },
+    "app:readest:features.0": {
+      "h": "53e2029761a8",
+      "t": "기기에 있는 책을 여세요"
+    },
+    "app:readest:features.1": {
+      "h": "2cbbc37cb87c",
+      "t": "원하는 대로 읽기 화면을 조정하세요"
+    },
+    "app:readest:features.2": {
+      "h": "1364c008f8b6",
+      "t": "목차를 따라 읽으세요"
+    },
+    "app:readest:features.3": {
+      "h": "dff1c1913c6b",
+      "t": "읽으면서 구절을 표시하세요"
+    },
+    "app:readest:features.4": {
+      "h": "e285c4a7a26c",
+      "t": "메모와 하이라이트를 다시 살펴보세요"
+    },
+    "app:pdfcraft:overview": {
+      "h": "232547adf04c",
+      "t": "PdfCraft는 초안을 검토하고 파일을 합칠 수 있는 무료 오픈 소스 PDF 편집기입니다. 민감한 정보를 제거하려면 다른 도구를 사용하세요. 파일 안에 텍스트가 숨겨진 채 남아 있을 수 있습니다."
+    },
+    "app:pdfcraft:features.0": {
+      "h": "e47831fe6020",
+      "t": "PDF 문서를 읽고 검토하세요"
+    },
+    "app:pdfcraft:features.1": {
+      "h": "cd06eeb6c5d2",
+      "t": "초안에 댓글을 달아 표시하세요"
+    },
+    "app:pdfcraft:features.2": {
+      "h": "9f1ebf53bfc9",
+      "t": "관련 구절 옆에 피드백을 모으세요"
+    },
+    "app:pdfcraft:features.3": {
+      "h": "3a61571ffea5",
+      "t": "여러 문서를 하나로 합치세요"
+    },
+    "app:pdfcraft:features.4": {
+      "h": "37ba0f185ec9",
+      "t": "옆으로 누운 페이지를 회전하고 빈 페이지를 삭제하세요"
+    },
+    "app:notecraft:overview": {
+      "h": "f371b447d910",
+      "t": "NoteCraft는 입력한 메모와 스케치를 함께 정리할 수 있는 무료 오픈 소스 노트 앱입니다. 이동할 수 있는 텍스트 상자는 OneNote를 써 본 뒤라면 익숙하게 느껴집니다. 노트북 내보내기에 실패할 수 있으니 백업을 보관하세요."
+    },
+    "app:notecraft:features.0": {
+      "h": "b3be6e29a320",
+      "t": "한 페이지에 메모, 스케치, 참고 자료를 모으세요"
+    },
+    "app:notecraft:features.1": {
+      "h": "edac58063b6b",
+      "t": "회의 메모 옆에 다이어그램을 배치하세요"
+    },
+    "app:notecraft:features.2": {
+      "h": "9b1f0fbd0328",
+      "t": "문단에 태그를 달거나 할 일을 추가하세요"
+    },
+    "app:wordcraft:overview": {
+      "h": "3633dab93cd4",
+      "t": "WordCraft는 익숙한 Word 리본 메뉴와 변경 내용 추적 기능을 원하는 개인 작가를 위한 무료 오픈 소스 워드 프로세서입니다. 다른 사람과 함께 작업하려면 초안을 서로 주고받아야 합니다."
+    },
+    "app:wordcraft:features.0": {
+      "h": "750a71534993",
+      "t": "편지, 에세이, 보고서를 작성하세요"
+    },
+    "app:wordcraft:features.1": {
+      "h": "2d6ff7926cbc",
+      "t": "초안을 여러 섹션으로 정리하세요"
+    },
+    "app:wordcraft:features.2": {
+      "h": "f77bf5c01a40",
+      "t": "변경 내용 추적으로 수정 사항을 검토하세요"
+    },
+    "app:wordcraft:features.3": {
+      "h": "2636fb0ff510",
+      "t": "익숙한 리본 메뉴를 사용하세요"
+    },
+    "app:wordcraft:features.4": {
+      "h": "a0823ec7e02a",
+      "t": "Word 문서를 열어 이어서 작성하세요"
+    },
+    "app:gridcraft:overview": {
+      "h": "c1a2e0b3f303",
+      "t": "GridCraft는 개인 예산과 판매 보고서를 작성할 수 있는 무료 오픈 소스 스프레드시트 편집기입니다. 익숙한 수식과 차트 도구로 Excel 통합 문서를 열 수 있지만 Excel 매크로는 실행할 수 없습니다."
+    },
+    "app:gridcraft:features.0": {
+      "h": "c140203c65f3",
+      "t": "스프레드시트에서 데이터를 정리하세요"
+    },
+    "app:gridcraft:features.1": {
+      "h": "c233d55bb57f",
+      "t": "수식으로 결과를 계산하세요"
+    },
+    "app:gridcraft:features.2": {
+      "h": "a4599b24b25b",
+      "t": "셀과 연결된 차트를 만드세요"
+    },
+    "app:gridcraft:features.3": {
+      "h": "fe167d6ea5a5",
+      "t": "월별 또는 항목별 수치를 비교하세요"
+    },
+    "app:gridcraft:features.4": {
+      "h": "91f5e3cc64e8",
+      "t": "표를 대시보드로 바꾸세요"
+    },
+    "app:univer:overview": {
+      "h": "d4fcc50b57fd",
+      "t": "Univer Sheets는 한 대의 Mac에 보관하는 목록과 계산을 위한 무료 오픈 소스 스프레드시트입니다. 수식과 필터를 사용할 수 있지만 Excel 파일과 차트에는 유료 도구가 필요합니다."
+    },
+    "app:univer:features.0": {
+      "h": "17373bc4c2ce",
+      "t": "수식으로 계산하세요"
+    },
+    "app:univer:features.1": {
+      "h": "39e3d668c154",
+      "t": "셀 서식을 지정해 데이터를 정리하세요"
+    },
+    "app:univer:features.2": {
+      "h": "7163036fec92",
+      "t": "행을 필터링하고 정렬하세요"
+    },
+    "app:univer:features.3": {
+      "h": "718a97ae55cc",
+      "t": "색상 막대로 금액을 비교하세요"
+    },
+    "app:univer:features.4": {
+      "h": "70894c16b816",
+      "t": "완료한 수정 사항을 Mac에 저장하세요"
+    },
+    "app:deckcraft:overview": {
+      "h": "adb7db13f164",
+      "t": "DeckCraft는 발표와 수업에 쓸 수 있는 무료 오픈 소스 슬라이드 편집기입니다. PowerPoint 프레젠테이션을 열 수 있지만 사용자 지정 글꼴을 사용한다면 발표 전에 레이아웃을 확인하세요."
+    },
+    "app:deckcraft:features.0": {
+      "h": "26923cb1ae27",
+      "t": "제안서와 수업용 슬라이드 자료를 만드세요"
+    },
+    "app:deckcraft:features.1": {
+      "h": "d2e4207d437d",
+      "t": "슬라이드에 텍스트, 이미지, 데이터를 배치하세요"
+    },
+    "app:deckcraft:features.2": {
+      "h": "42d6692a8028",
+      "t": "테마로 슬라이드의 일관성을 유지하세요"
+    },
+    "app:deckcraft:features.3": {
+      "h": "d1edbb092235",
+      "t": "프레젠테이션에서 레이아웃을 재사용하세요"
+    },
+    "app:deckcraft:features.4": {
+      "h": "f4162727b391",
+      "t": "앱에서 프레젠테이션을 진행하세요"
+    },
+    "app:mailcraft:overview": {
+      "h": "d90354d17ad5",
+      "t": "Mac에서는 Get이 컴퓨터에 MailCraft의 Mac edition을 빌드합니다. 다른 환경에서는 Get이 샘플 메일, 약속, 연락처, 작업과 가져올 수 있는 .eml 또는 .mbox 파일로 저장된 메일과 함께 browser edition을 엽니다. browser edition은 실시간 Gmail 또는 Outlook 계정에 연결할 수 없습니다."
+    },
+    "app:mailcraft:features.0": {
+      "h": "e509163a580c",
+      "t": "익숙한 폴더와 읽기 창에서 메시지를 살펴보세요"
+    },
+    "app:mailcraft:features.1": {
+      "h": "09c8091e2db0",
+      "t": "한 창에서 일정, 연락처, 작업을 관리하세요"
+    },
+    "app:mailcraft:features.2": {
+      "h": "e0efa634fc02",
+      "t": "메시지 목록으로 메일이 많은 받은편지함을 살펴보세요"
+    },
+    "app:mailcraft:features.3": {
+      "h": "134caa84e0cb",
+      "t": "현재 대화를 화면에 계속 표시하세요"
+    },
+    "app:mailcraft:features.4": {
+      "h": "f797ba36c86e",
+      "t": "샘플 메일로 레이아웃을 살펴보거나 저장된 .eml 및 .mbox 파일을 가져오세요"
+    },
+    "app:mailspring:overview": {
+      "h": "cd646dbbe230",
+      "t": "Mailspring은 Mac에서 이메일을 읽고 보내는 데 사용할 수 있는 무료 오픈 소스 Spark 대안입니다. 메일을 내 컴퓨터에 저장하고, IMAP으로 여러 계정을 동기화하며, 대화를 스레드로 보여줍니다."
+    },
+    "app:mailspring:features.0": {
+      "h": "5bf53b6bbfb7",
+      "t": "IMAP으로 여러 이메일 계정 동기화"
+    },
+    "app:mailspring:features.1": {
+      "h": "4bd4915680db",
+      "t": "대화 스레드별로 묶인 메시지 읽기"
+    },
+    "app:mailspring:features.2": {
+      "h": "7f9d99fd6bc4",
+      "t": "키보드 단축키로 받은 편지함 관리"
+    },
+    "app:mailspring:features.3": {
+      "h": "e3afd35019e0",
+      "t": "메일을 내 컴퓨터에 저장"
+    },
+    "app:code-server:overview": {
+      "h": "f2e62daeae91",
+      "t": "VS Code (OSS)는 자체 설정과 확장 기능을 갖춘 상태로 Agent-Native 안에서 열립니다. 세로 탭부터 새 레이아웃까지 모드로 오픈 소스 편집기를 맞춤 설정하세요. 로컬 폴더를 열고, 명령을 실행하고, Git 변경 사항을 한 창에서 확인하세요."
+    },
+    "app:code-server:features.0": {
+      "h": "3a101f808758",
+      "t": "익숙한 파일 트리에서 프로젝트 파일 탐색"
+    },
+    "app:code-server:features.1": {
+      "h": "7104621c605f",
+      "t": "내장 터미널에서 명령 실행"
+    },
+    "app:code-server:features.2": {
+      "h": "226f81603a63",
+      "t": "Git 도구로 변경 사항 확인 및 커밋"
+    },
+    "app:code-server:features.3": {
+      "h": "59632a055703",
+      "t": "Open VSX에서 확장 기능 설치"
+    },
+    "app:code-server:features.4": {
+      "h": "68465b41ae58",
+      "t": "Route 댓글로 @Claude 또는 @ChatGPT가 제안한 수정 사항 검토"
+    },
+    "app:zed:overview": {
+      "h": "a43750afe1af",
+      "t": "Zed는 Cursor의 무료 오픈 소스 대안으로, 현재 이름은 Grok Build이며 빠른 네이티브 편집기에서 코드를 작성할 수 있습니다. Rust와 GPU 가속 렌더링으로 제작되었으며, 개인 Zed 설정을 건드리지 않고 별도 창에서 열립니다."
+    },
+    "app:zed:features.0": {
+      "h": "3895064a8b46",
+      "t": "여러 버퍼 보기에서 여러 파일의 코드 편집"
+    },
+    "app:zed:features.1": {
+      "h": "d086df8a12da",
+      "t": "통합 Git 및 터미널 지원 사용"
+    },
+    "app:zed:features.2": {
+      "h": "cb15b910ada3",
+      "t": "GPU 가속 렌더링으로 Apple silicon에서 실행"
+    },
+    "app:zed:features.3": {
+      "h": "7cb9522e1359",
+      "t": "개인 Zed 설치 및 설정 유지"
+    },
+    "app:zed:features.4": {
+      "h": "b29dcfc4ed3b",
+      "t": "되돌릴 수 있는 모드로 격리된 프로필 맞춤 설정"
+    },
+    "app:ghostty:overview": {
+      "h": "8e5004c6f310",
+      "t": "Ghostty는 빠른 네이티브 macOS 터미널을 사용할 수 있는 무료 오픈 소스 Warp 대안입니다. 분할 화면과 탭을 지원하며, 격리된 설정으로 별도 창에서 실행됩니다."
+    },
+    "app:ghostty:features.0": {
+      "h": "c5a803f52687",
+      "t": "창을 여러 터미널 창으로 분할"
+    },
+    "app:ghostty:features.1": {
+      "h": "f58e57c17bd5",
+      "t": "한 창에서 여러 탭 열기"
+    },
+    "app:ghostty:features.2": {
+      "h": "4d74b1fac497",
+      "t": "GPU 가속으로 텍스트를 부드럽게 렌더링"
+    },
+    "app:ghostty:features.3": {
+      "h": "a3daf149be4b",
+      "t": "개인 Ghostty 설정 유지"
+    },
+    "app:ghostty:features.4": {
+      "h": "708e4386d30b",
+      "t": "되돌릴 수 있는 모드로 격리된 설정 맞춤화"
+    },
+    "app:opencode:overview": {
+      "h": "c7e8d43b9f27",
+      "t": "OpenCode는 AI 코딩 에이전트와 함께 작업할 수 있는 무료 오픈 소스 Claude Code 대안입니다. 원하는 AI 제공업체에 연결하고, 프로젝트를 지정한 다음, 세션에서 작업 내용을 검토하세요."
+    },
+    "app:opencode:features.0": {
+      "h": "433073ce573e",
+      "t": "원하는 AI 제공업체에 연결"
+    },
+    "app:opencode:features.1": {
+      "h": "f2cf11b7782f",
+      "t": "에이전트에 프로젝트 폴더 지정"
+    },
+    "app:opencode:features.2": {
+      "h": "438d4f098345",
+      "t": "세션에서 에이전트의 작업 확인"
+    },
+    "app:opencode:features.3": {
+      "h": "6016eff3ff1e",
+      "t": "각 세션에서 에이전트가 한 작업 검토"
+    },
+    "app:opencode:features.4": {
+      "h": "b3dc21c5a2c9",
+      "t": "Mac에서 공개된 OpenCode 웹 앱 실행"
+    },
+    "app:openclaw:overview": {
+      "h": "2120a483bcfb",
+      "t": "OpenClaw는 AI 에이전트와 채팅할 수 있는 무료 오픈 소스 Manus 대안입니다. 메시징 채널과 예약 작업을 사용하지 않도록 설정한 채 Mac의 비공개 폴더에서 실행됩니다."
+    },
+    "app:openclaw:features.0": {
+      "h": "ba0b955f1779",
+      "t": "Control UI에서 에이전트와 채팅"
+    },
+    "app:openclaw:features.1": {
+      "h": "44538e100322",
+      "t": "에이전트가 작업하는 동안 도구 실행 확인"
+    },
+    "app:openclaw:features.2": {
+      "h": "b60e44fd10a6",
+      "t": "Mac에서 로컬 세션 관리"
+    },
+    "app:openclaw:features.3": {
+      "h": "8d654fda79c3",
+      "t": "데이터를 비공개 폴더에 보관"
+    },
+    "app:t3:overview": {
+      "h": "3c7166dffd97",
+      "t": "T3 Code는 AI 코딩 에이전트와 함께 작업할 수 있는 무료 오픈 소스 Conductor 대안입니다. 에이전트, 프로젝트 파일, Git을 한 작업 공간에 모아 대화 옆에서 각 변경 사항을 검토할 수 있습니다."
+    },
+    "app:t3:features.0": {
+      "h": "bbf8b724af31",
+      "t": "변경 사항을 설명하고 에이전트가 작업하게 하기"
+    },
+    "app:t3:features.1": {
+      "h": "1f507c1615a9",
+      "t": "에이전트의 작업 과정 실시간 확인"
+    },
+    "app:t3:features.2": {
+      "h": "5c056beec34f",
+      "t": "대화 옆에서 결과 검토"
+    },
+    "app:t3:features.3": {
+      "h": "0e04e22fae67",
+      "t": "같은 작업 공간에서 프로젝트 파일 탐색"
+    },
+    "app:t3:features.4": {
+      "h": "8c31f013dc06",
+      "t": "같은 작업 공간에서 Git 사용"
+    },
+    "app:drawdb:overview": {
+      "h": "d765c90f3137",
+      "t": "drawDB는 캔버스에서 데이터베이스를 설계할 수 있는 무료 오픈 소스 dbdiagram.io 대안입니다. 생성된 SQL을 확인할 수 있으며, 계정 없이도 다이어그램이 이 데스크톱 프로필에 저장됩니다."
+    },
+    "app:drawdb:features.0": {
+      "h": "c9fd508385ea",
+      "t": "캔버스에서 테이블과 관계 설계"
+    },
+    "app:drawdb:features.1": {
+      "h": "171fe2df3594",
+      "t": "다이어그램이 생성하는 SQL 확인"
+    },
+    "app:drawdb:features.2": {
+      "h": "9d817ac1ca1a",
+      "t": "로그인 없이 로컬에서 다이어그램 편집"
+    },
+    "app:drawdb:features.3": {
+      "h": "1c16f1365be6",
+      "t": "다이어그램을 데스크톱 프로필에 저장"
+    },
+    "app:plannotator:overview": {
+      "h": "842182c4b682",
+      "t": "Plannotator를 사용하면 작업을 시작하기 전에 계획을 검토할 수 있습니다. 제안 내용을 읽고 문구를 수정한 뒤, 결정이 필요한 부분에 질문을 첨부하세요."
+    },
+    "app:plannotator:features.0": {
+      "h": "cbc089d37956",
+      "t": "작업을 시작하기 전에 계획 검토"
+    },
+    "app:plannotator:features.1": {
+      "h": "ca8bc72fa60f",
+      "t": "Markdown 편집기에서 제안 내용 수정"
+    },
+    "app:plannotator:features.2": {
+      "h": "0d809b44cc13",
+      "t": "특정 부분에 질문 첨부"
+    },
+    "app:plannotator:features.3": {
+      "h": "95ec62e0051e",
+      "t": "결정이 필요한 부분 표시"
+    },
+    "app:plannotator:features.4": {
+      "h": "bc44efb46825",
+      "t": "한 번에 로컬 계획 하나씩 작업"
+    },
+    "app:jsoncrack:overview": {
+      "h": "9e6db6b31eef",
+      "t": "JSON Crack은 JSON 응답을 시각화하는 데 도움이 됩니다. 길고 중첩된 파일을 다이어그램으로 바꿔 레코드가 어떻게 연결되는지 확인할 수 있습니다."
+    },
+    "app:jsoncrack:features.0": {
+      "h": "8c240873e52d",
+      "t": "중첩된 데이터를 시각적 다이어그램으로 변환"
+    },
+    "app:jsoncrack:features.1": {
+      "h": "afe22068d284",
+      "t": "레코드 간 관계를 한눈에 확인"
+    },
+    "app:jsoncrack:features.2": {
+      "h": "cb3bfa899a15",
+      "t": "웹 서비스 응답 파악"
+    },
+    "app:jsoncrack:features.3": {
+      "h": "7579c67400d2",
+      "t": "설정 파일을 시각적으로 디버깅"
+    },
+    "app:jsoncrack:features.4": {
+      "h": "8d00ccd53573",
+      "t": "팀원에게 데이터 구조 설명"
+    },
+    "app:marimo:overview": {
+      "h": "c3ab7485882a",
+      "t": "marimo는 브라우저 노트북에서 Python을 작성할 수 있는 무료 오픈 소스 Hex 대안입니다. 셀 하나를 변경하면 그에 의존하는 셀도 업데이트되어 코드에 맞춰 결과가 유지됩니다."
+    },
+    "app:marimo:features.0": {
+      "h": "ea8f076eb7c5",
+      "t": "브라우저 플레이그라운드에서 Python 작성"
+    },
+    "app:marimo:features.1": {
+      "h": "17a750ab9564",
+      "t": "셀을 변경하면 연결된 셀도 업데이트"
+    },
+    "app:marimo:features.2": {
+      "h": "c490f69f3fd5",
+      "t": "탭에서 WebAssembly 호환 패키지 실행"
+    },
+    "app:marimo:features.3": {
+      "h": "e6e9d2a37cb0",
+      "t": "닫기 전에 노트북 다운로드"
+    },
+    "app:dbeaver:overview": {
+      "h": "f907e51f50f9",
+      "t": "DBeaver는 테이블을 살펴보고 SQL을 작성하고 데이터를 옮길 수 있는 무료 오픈 소스 TablePlus 대안입니다. 하나의 창에서 PostgreSQL, MySQL, SQLite를 비롯한 여러 데이터베이스를 사용할 수 있습니다. 별도의 작업 공간에서 열리므로 기존 DBeaver 연결에는 영향을 주지 않습니다."
+    },
+    "app:dbeaver:features.0": {
+      "h": "b14d21153599",
+      "t": "PostgreSQL, MySQL, SQLite에서 테이블 살펴보기"
+    },
+    "app:dbeaver:features.1": {
+      "h": "7aac9860c5f0",
+      "t": "SQL 쿼리 작성 및 실행"
+    },
+    "app:dbeaver:features.2": {
+      "h": "c65f40dd7742",
+      "t": "데이터베이스 시스템 간에 데이터 이동"
+    },
+    "app:dbeaver:features.3": {
+      "h": "3b1475aa3450",
+      "t": "기존 DBeaver 연결 유지"
+    },
+    "app:dbeaver:features.4": {
+      "h": "6816d2cd2678",
+      "t": "선택한 SQL을 원하는 어시스턴트에 보내기"
+    },
+    "app:posthog:overview": {
+      "h": "c8d1a32a4e27",
+      "t": "PostHog는 대시보드와 퍼널을 통해 사람들이 제품을 어떻게 사용하는지 확인할 수 있는 무료 Amplitude 대안입니다. 본인의 PostHog Cloud 프로젝트에 연결하므로 PostHog 계정이 필요합니다. PostHog의 대부분은 오픈 소스이지만 Cloud의 엔터프라이즈 기능은 오픈 소스가 아닙니다."
+    },
+    "app:posthog:features.0": {
+      "h": "90b04a869a00",
+      "t": "대시보드에서 제품 사용 현황 확인"
+    },
+    "app:posthog:features.1": {
+      "h": "d5460af27b96",
+      "t": "퍼널을 단계별로 분석"
+    },
+    "app:posthog:features.2": {
+      "h": "bd5b22b650dd",
+      "t": "세션 인사이트 살펴보기"
+    },
+    "app:posthog:features.3": {
+      "h": "52870c660ba0",
+      "t": "본인의 PostHog Cloud 프로젝트에 연결"
+    },
+    "app:posthog:features.4": {
+      "h": "8c9f441b2f2f",
+      "t": "PostHog 프로젝트를 변경하지 않고 이 창 맞춤 설정"
+    },
+    "app:mermaid:overview": {
+      "h": "43cb2b8777a1",
+      "t": "Mermaid Live Editor는 짧은 텍스트를 다이어그램으로 바꿀 수 있는 무료 오픈 소스 Lucidchart 대안입니다. 요소 간의 관계를 설명하면 다이어그램이 바뀔 때 Mermaid가 레이아웃을 자동으로 조정합니다."
+    },
+    "app:mermaid:features.0": {
+      "h": "35fcfa101a5e",
+      "t": "짧은 텍스트로 다이어그램 설명"
+    },
+    "app:mermaid:features.1": {
+      "h": "76b5a1c9cb7f",
+      "t": "Mermaid가 도형 배치 자동 조정"
+    },
+    "app:mermaid:features.2": {
+      "h": "1f806568331a",
+      "t": "편집하면서 다이어그램 업데이트"
+    },
+    "app:mermaid:features.3": {
+      "h": "92293313bb61",
+      "t": "소프트웨어, 프로세스, 일정 설명"
+    },
+    "app:graphviz:overview": {
+      "h": "470475b7105f",
+      "t": "Graphviz Online은 연결 목록으로 다이어그램을 그릴 수 있는 무료 오픈 소스 OmniGraffle 대안입니다. DOT으로 어떤 요소가 연결되는지 설명하면 Graphviz가 도형을 배치하고 선을 그립니다."
+    },
+    "app:graphviz:features.0": {
+      "h": "c505aa9039b6",
+      "t": "DOT 그래프 언어로 연결 관계 설명"
+    },
+    "app:graphviz:features.1": {
+      "h": "c51d3a573287",
+      "t": "Graphviz가 도형과 선 배치"
+    },
+    "app:graphviz:features.2": {
+      "h": "ef1bc8e990d7",
+      "t": "시스템 구성 요소 간의 의존성 살펴보기"
+    },
+    "app:graphviz:features.3": {
+      "h": "69883d01aa5d",
+      "t": "조직과 네트워크 도식화"
+    },
+    "app:graphviz:features.4": {
+      "h": "7a53090dcc9f",
+      "t": "대규모 그래프를 직접 배치하는 수고 덜기"
+    },
+    "app:markmap:overview": {
+      "h": "fe466ead766a",
+      "t": "Markmap은 Markdown 개요를 마인드맵으로 바꿀 수 있는 무료 오픈 소스 MindMeister 대안입니다. 제목이 가지가 되므로 각 레이블을 직접 배치하지 않아도 아이디어의 관계를 살펴볼 수 있습니다."
+    },
+    "app:markmap:features.0": {
+      "h": "f543734ca9c3",
+      "t": "Markdown 개요를 마인드맵으로 변환"
+    },
+    "app:markmap:features.1": {
+      "h": "b7b867d35c24",
+      "t": "제목에서 가지 뻗기"
+    },
+    "app:markmap:features.2": {
+      "h": "8a2695ec1587",
+      "t": "메모를 관련 주제에 연결"
+    },
+    "app:markmap:features.3": {
+      "h": "291b66f025de",
+      "t": "맵을 대화형으로 살펴보기"
+    },
+    "app:markmap:features.4": {
+      "h": "0416b8c2f1c9",
+      "t": "직접 그리고 레이블을 배치하는 수고 덜기"
+    },
+    "app:worldmonitor:overview": {
+      "h": "97695ca65445",
+      "t": "World Monitor는 실시간 지도에서 전 세계 뉴스와 사건을 확인할 수 있도록 도와줍니다. 보도, 날씨, 경제 데이터를 하나의 대시보드에 모아 사건이 일어나는 위치를 확인할 수 있습니다."
+    },
+    "app:worldmonitor:features.0": {
+      "h": "17cbe604fa14",
+      "t": "실시간 지도에서 세계 뉴스 확인"
+    },
+    "app:worldmonitor:features.1": {
+      "h": "4d409a8525bf",
+      "t": "세계 사건과 함께 날씨 확인"
+    },
+    "app:worldmonitor:features.2": {
+      "h": "fbbd5e93327d",
+      "t": "하나의 대시보드에서 경제 데이터 확인"
+    },
+    "app:worldmonitor:features.3": {
+      "h": "adaf9ca5feb5",
+      "t": "사건과 주변 지역의 연관성 파악"
+    },
+    "app:worldmonitor:features.4": {
+      "h": "92c990726a12",
+      "t": "닫으면 설정이 초기화될 수 있습니다"
+    },
+    "app:excalidraw:overview": {
+      "h": "fa263240abcd",
+      "t": "Excalidraw는 화이트보드에서 함께 아이디어를 스케치할 수 있는 무료 오픈 소스 Miro 대안입니다. 손으로 그린 듯한 스타일 덕분에 초기 계획을 초안처럼 표현할 수 있어, 쉽게 바꿀 수 있는 단계에서 사람들이 아이디어에 집중할 수 있습니다."
+    },
+    "app:excalidraw:features.0": {
+      "h": "e101f437a850",
+      "t": "넓은 화이트보드에 아이디어 스케치"
+    },
+    "app:excalidraw:features.1": {
+      "h": "c085a7e87ce3",
+      "t": "손으로 그린 듯한 스타일로 그리기"
+    },
+    "app:excalidraw:features.2": {
+      "h": "568696cdab39",
+      "t": "그룹 워크숍 계획"
+    },
+    "app:excalidraw:features.3": {
+      "h": "0598d6b20002",
+      "t": "간단한 와이어프레임 만들기"
+    },
+    "app:excalidraw:features.4": {
+      "h": "0f4d29e6c9d8",
+      "t": "시스템 작동 방식 도식화"
+    },
+    "app:figcraft:overview": {
+      "h": "9de6fcdff725",
+      "t": "FigCraft는 웹사이트와 앱을 직접 디자인하는 사람을 위한 무료 오픈 소스 Figma 대안입니다. 오프라인으로 작업하고 화면을 연결해 클릭 가능한 프로토타입을 만들 수 있지만, 여러 사람이 실시간으로 함께 편집하려면 Figma가 필요합니다."
+    },
+    "app:figcraft:features.0": {
+      "h": "34df655668dc",
+      "t": "웹사이트와 앱 화면 디자인"
+    },
+    "app:figcraft:features.1": {
+      "h": "4250d3a61eb0",
+      "t": "화면을 나란히 배치"
+    },
+    "app:figcraft:features.2": {
+      "h": "a448541e45de",
+      "t": "화면을 클릭 가능한 프로토타입으로 만들기"
+    },
+    "app:figcraft:features.3": {
+      "h": "85fc247e740e",
+      "t": "가입이나 결제 같은 사용자 여정 살펴보기"
+    },
+    "app:photocraft:overview": {
+      "h": "8e5c05bfff3f",
+      "t": "PhotoCraft는 사진을 보정하거나 포스터를 만드는 사람을 위한 무료 오픈 소스 Photoshop 대안입니다. 레이어를 사용하면 텍스트와 아트워크를 계속 편집할 수 있지만, Photoshop 플러그인을 사용한다면 Photoshop이 필요합니다."
+    },
+    "app:photocraft:features.0": {
+      "h": "f35193c4d3ad",
+      "t": "사진 편집 및 인물 사진 보정"
+    },
+    "app:photocraft:features.1": {
+      "h": "55976d54b0cb",
+      "t": "풍경 사진의 하늘 바꾸기"
+    },
+    "app:photocraft:features.2": {
+      "h": "c360a96bcabc",
+      "t": "여러 사진을 합쳐 포스터 만들기"
+    },
+    "app:photocraft:features.3": {
+      "h": "49e603deba92",
+      "t": "레이어로 특정 부분만 수정"
+    },
+    "app:photocraft:features.4": {
+      "h": "67b5bc9dba2c",
+      "t": "그래픽을 처음부터 만들기"
+    },
+    "app:openpencil:overview": {
+      "h": "0d82c13305f6",
+      "t": "OpenPencil은 로컬 Figma 파일을 빠르게 수정할 수 있는 무료 오픈 소스 편집기입니다. 재사용 가능한 컴포넌트와 디자인 토큰으로 레이아웃을 시험해 볼 수 있지만, 팀 공유 라이브러리를 사용하려면 Figma가 필요합니다."
+    },
+    "app:openpencil:features.0": {
+      "h": "eb2852ea62fb",
+      "t": "로컬 캔버스에서 Figma 파일 열기"
+    },
+    "app:openpencil:features.1": {
+      "h": "f55ae590ff93",
+      "t": "프레임과 재사용 가능한 컴포넌트로 만들기"
+    },
+    "app:openpencil:features.2": {
+      "h": "0c0bb6e3cb66",
+      "t": "디자인 토큰 정의 및 적용"
+    },
+    "app:openpencil:features.3": {
+      "h": "1a9f87fa650e",
+      "t": "레이아웃을 시험하도록 컴포넌트 분해"
+    },
+    "app:openpencil:features.4": {
+      "h": "d456673162c0",
+      "t": "댓글에서 세부 내용을 @Claude에게 물어보세요"
+    },
+    "app:sculta:overview": {
+      "h": "aa69b4afd844",
+      "t": "Sculta는 부품을 설명하거나 스크립트로 작성하고 3D 형태로 만들어지는 모습을 확인할 수 있는 무료 오픈 소스 Autodesk Fusion 대안입니다. 브라우저에서 빈틈없는 솔리드를 만들 수 있어 내보내기 전에 치수와 뷰를 확인할 수 있습니다."
+    },
+    "app:sculta:features.0": {
+      "h": "8996916fb91a",
+      "t": "부품을 설명하거나 스크립트로 작성해 3D로 확인하세요"
+    },
+    "app:sculta:features.1": {
+      "h": "8de68c23b60a",
+      "t": "브라우저에서 바로 빈틈없는 솔리드를 만드세요"
+    },
+    "app:sculta:features.2": {
+      "h": "053902774c5b",
+      "t": "작업하면서 치수와 뷰를 확인하세요"
+    },
+    "app:sculta:features.3": {
+      "h": "205230845d30",
+      "t": "웹용 .glb 파일로 내보내세요"
+    },
+    "app:sculta:features.4": {
+      "h": "3cabc8bc7937",
+      "t": "출력 및 CAD용 .stl, .3mf, .step 파일로 내보내세요"
+    },
+    "app:comfyui:overview": {
+      "h": "bae0fcac2acc",
+      "t": "ComfyUI는 이미지를 생성하고 여러 이미지에 편집 작업을 반복 적용할 수 있는 오픈 소스 도구입니다. 캔버스에서 단계를 연결하고 직접 준비한 모델을 사용해 로컬에서 작업하세요."
+    },
+    "app:comfyui:features.0": {
+      "h": "fd36070d87ef",
+      "t": "캔버스에서 노드를 연결해 이미지 워크플로를 만드세요"
+    },
+    "app:comfyui:features.1": {
+      "h": "83c11c1a5c6e",
+      "t": "모델이 필요 없는 시작 워크플로에서 Run을 누르세요"
+    },
+    "app:comfyui:features.2": {
+      "h": "ee6c3908f653",
+      "t": "직접 준비한 모델 파일로 텍스트에서 이미지를 생성하세요"
+    },
+    "app:comfyui:features.3": {
+      "h": "77457d17b248",
+      "t": "직접 설계한 워크플로로 사진을 편집하세요"
+    },
+    "app:comfyui:features.4": {
+      "h": "efc11b29691f",
+      "t": "실행 결과를 Mac에서 확인하세요"
+    },
+    "app:squoosh:overview": {
+      "h": "976fe44b6f5a",
+      "t": "Squoosh는 세밀한 부분을 살리면서 이미지 용량을 줄이고 싶은 분을 위한 무료 오픈 소스 브라우저 도구입니다. 한 번에 한 장씩 저장하기 전에 원본과 압축본을 비교해 보세요."
+    },
+    "app:squoosh:features.0": {
+      "h": "c70f71f06c39",
+      "t": "품질을 직접 조절하며 이미지를 압축하세요"
+    },
+    "app:squoosh:features.1": {
+      "h": "2362867a4c49",
+      "t": "원본과 압축 결과를 나란히 비교하세요"
+    },
+    "app:squoosh:features.2": {
+      "h": "bca9c5e9ad22",
+      "t": "이미지를 여러 장 넣고 용량을 비교하세요"
+    },
+    "app:squoosh:features.3": {
+      "h": "b45df492c2a9",
+      "t": "결과를 JPEG 파일로 하나씩 저장하세요"
+    },
+    "app:squoosh:features.4": {
+      "h": "5b1dd1a76002",
+      "t": "웹사이트를 더 빠르게 만들 수 있도록 사진과 그래픽을 준비하세요"
+    },
+    "app:pixelorama:overview": {
+      "h": "b1eb142826a5",
+      "t": "Pixelorama는 픽셀 아트를 그리고 프레임별로 애니메이션을 만들 수 있는 무료 오픈 소스 Aseprite 대안입니다. 작은 캐릭터나 넓은 풍경을 만든 다음 타임라인에서 움직임을 확인해 보세요."
+    },
+    "app:pixelorama:features.0": {
+      "h": "9e4720a5dd9c",
+      "t": "픽셀 브러시로 캐릭터와 풍경을 그리세요"
+    },
+    "app:pixelorama:features.1": {
+      "h": "5552cdc61c44",
+      "t": "레이어에서 배경과 움직이는 개체를 분리하세요"
+    },
+    "app:pixelorama:features.2": {
+      "h": "ccb997bc3a5a",
+      "t": "타임라인에서 애니메이션을 확인하세요"
+    },
+    "app:pixelorama:features.3": {
+      "h": "d41347393b14",
+      "t": "게임용 스프라이트와 픽셀 아트를 만드세요"
+    },
+    "app:pixelorama:features.4": {
+      "h": "6f08ec7f51b5",
+      "t": "탭을 닫기 전에 작업물 사본을 저장하세요"
+    },
+    "app:svgedit:overview": {
+      "h": "dbca7c82cc86",
+      "t": "SVG-Edit는 SVG 아이콘과 다이어그램을 빠르게 수정할 수 있는 무료 오픈 소스 브라우저 편집기입니다. 개별 도형이나 그 뒤의 코드를 편집하고, 어떤 크기에서도 선명한 가장자리를 유지할 수 있습니다."
+    },
+    "app:svgedit:features.0": {
+      "h": "7870f78c1ba9",
+      "t": "브라우저에서 아이콘, 다이어그램, 일러스트를 그리세요"
+    },
+    "app:svgedit:features.1": {
+      "h": "903fa688758c",
+      "t": "기존 SVG 그래픽을 열어 계속 편집하세요"
+    },
+    "app:svgedit:features.2": {
+      "h": "9f0b89828a5e",
+      "t": "코드를 작성하지 않고 새 작품을 만드세요"
+    },
+    "app:svgedit:features.3": {
+      "h": "ee9c76bc0528",
+      "t": "어떤 크기에서도 작품을 선명하게 유지하세요"
+    },
+    "app:jspaint:overview": {
+      "h": "ad6cdd8f662e",
+      "t": "JS Paint는 고전적인 Microsoft Paint의 익숙한 느낌을 브라우저에서 제공합니다. 간단한 도구 모음과 눈에 잘 보이는 팔레트로 빠르게 스케치하거나 이미지를 간단히 편집해 보세요."
+    },
+    "app:jspaint:features.0": {
+      "h": "ac25fc8888df",
+      "t": "익숙한 간단한 도구 모음으로 빠르게 스케치하세요"
+    },
+    "app:jspaint:features.1": {
+      "h": "dff0697b0107",
+      "t": "마우스나 터치스크린으로 픽셀 아트를 그리세요"
+    },
+    "app:jspaint:features.2": {
+      "h": "f616d4685746",
+      "t": "눈에 보이는 팔레트에서 색을 고르세요"
+    },
+    "app:jspaint:features.3": {
+      "h": "4392ccddfe11",
+      "t": "기존 이미지를 간단히 편집하세요"
+    },
+    "app:jspaint:features.4": {
+      "h": "ec8c1174f993",
+      "t": "설정할 것 없이 브라우저에서 바로 그림을 시작하세요"
+    },
+    "app:vectorcraft:overview": {
+      "h": "db801efde61f",
+      "t": "VectorCraft는 로고, 아이콘, 레터링을 만드는 디자이너를 위한 무료 오픈 소스 드로잉 앱입니다. 편집 가능한 곡선은 어떤 크기에서도 선명하지만, 레이어가 있는 Illustrator 파일을 다시 전달하기 전에 확인하세요."
+    },
+    "app:vectorcraft:features.0": {
+      "h": "e26d4400008a",
+      "t": "편집 가능한 도형으로 로고, 아이콘, 레터링을 그리세요"
+    },
+    "app:vectorcraft:features.1": {
+      "h": "da4c3316f14c",
+      "t": "그린 다음에도 선과 도형을 편집하세요"
+    },
+    "app:vectorcraft:features.2": {
+      "h": "b2e60efd97ca",
+      "t": "명함 크기부터 매장 간판 크기까지 디자인을 조정하세요"
+    },
+    "app:vectorcraft:features.3": {
+      "h": "ce78c1683081",
+      "t": "어떤 크기에서도 선명한 작품을 만드세요"
+    },
+    "app:lightcraft:overview": {
+      "h": "96002c93b7e4",
+      "t": "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 프레임을 함께 확대하거나 선택형 Blink Compare 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 파일 이름이 포함된 PDF 컨택트 시트로 선택한 사진을 저장해 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다."
+    },
+    "app:lightcraft:features.0": {
+      "h": "a59f7aee5d11",
+      "t": "촬영한 사진을 한 컬렉션으로 가져오세요"
+    },
+    "app:lightcraft:features.1": {
+      "h": "2baf51fbcde3",
+      "t": "여러 사진 중 가장 좋은 프레임을 고르세요"
+    },
+    "app:lightcraft:features.2": {
+      "h": "0a32269838a9",
+      "t": "사진 시리즈에 일관된 느낌을 적용하세요"
+    },
+    "app:lightcraft:features.3": {
+      "h": "a1c1303dc308",
+      "t": "스타일을 적용한 뒤 사진을 하나씩 세밀하게 조정하세요"
+    },
+    "app:designcraft:overview": {
+      "h": "eb4ab7540540",
+      "t": "DesignCraft는 책, 잡지, 보고서의 레이아웃을 만들 수 있는 무료 오픈 소스 InDesign 대안입니다. PDF를 전달하고 DesignCraft에서 계속 편집할 수 있는 작업에 가장 적합합니다."
+    },
+    "app:designcraft:features.0": {
+      "h": "14cf0ca44fdd",
+      "t": "책, 잡지, 보고서의 레이아웃을 만드세요"
+    },
+    "app:designcraft:features.1": {
+      "h": "1852aee99fb0",
+      "t": "정밀한 페이지 레이아웃에 텍스트와 이미지를 배치하세요"
+    },
+    "app:designcraft:features.2": {
+      "h": "8a00e52d875d",
+      "t": "텍스트를 여러 단으로 이어 다음 페이지까지 흐르게 하세요"
+    },
+    "app:designcraft:features.3": {
+      "h": "115e80305039",
+      "t": "분량이 바뀌어도 원고를 수정하세요"
+    },
+    "app:designcraft:features.4": {
+      "h": "b7ef70b645ab",
+      "t": "여러 페이지로 된 출판물을 디자인하세요"
+    },
+    "app:cadcraft:overview": {
+      "h": "5dc37df36347",
+      "t": "CADCraft는 평면도나 기술 세부 도면 같은 정밀한 2D 도면을 그릴 수 있는 무료 오픈 소스 AutoCAD 대안입니다. 치수와 좌표로 형상을 정의해 무엇을 어떻게 만들어야 하는지 도면에 정확히 표시할 수 있습니다."
+    },
+    "app:cadcraft:features.0": {
+      "h": "8dd0443c205d",
+      "t": "평면도, 기술 세부 도면, 치수가 있는 배치도를 작성하세요"
+    },
+    "app:cadcraft:features.1": {
+      "h": "9e758dabfc20",
+      "t": "정확한 치수와 좌표로 형상을 정의하세요"
+    },
+    "app:cadcraft:features.2": {
+      "h": "ba0b20e3536e",
+      "t": "건축 및 엔지니어링용 정밀한 2D 도면을 만드세요"
+    },
+    "app:cadcraft:features.3": {
+      "h": "2c89a55b10fd",
+      "t": "무엇을 어떻게 만들어야 하는지 전달하세요"
+    },
+    "app:texturecraft:overview": {
+      "h": "0293044bfd90",
+      "t": "TextureCraft는 3D 모델에 직접 페인팅할 수 있는 무료 오픈 소스 Substance 3D Painter 대안입니다. 매끈하게 다듬은 모서리부터 긁힌 패널까지, 게임 소품과 캐릭터, 배경 세트를 사실적으로 표현하세요."
+    },
+    "app:texturecraft:features.0": {
+      "h": "0c17809225a1",
+      "t": "3D 모델 표면에 직접 페인팅하세요"
+    },
+    "app:texturecraft:features.1": {
+      "h": "b046a3c14938",
+      "t": "게임 소품, 캐릭터, 디지털 세트에 텍스처를 입히세요"
+    },
+    "app:texturecraft:features.2": {
+      "h": "5391bd89d38a",
+      "t": "빛이 매끄럽거나 긁힌 표면에 닿는 모습을 표현하세요"
+    },
+    "app:texturecraft:features.3": {
+      "h": "99c0c20e6eb3",
+      "t": "모델에서 시작해 원하는 모습으로 완성하세요"
+    },
+    "app:materialcraft:overview": {
+      "h": "4a250794d253",
+      "t": "MaterialCraft는 나무, 돌, 천, 금속 같은 디지털 재질을 만드는 무료 오픈 소스 Substance 3D Designer 대안입니다. 텍스처를 다시 칠하지 않고도 레시피를 바꿔 새로운 변형을 만들 수 있습니다."
+    },
+    "app:materialcraft:features.0": {
+      "h": "db9450d3cd5f",
+      "t": "나무, 돌, 천, 금속 재질을 만드세요"
+    },
+    "app:materialcraft:features.1": {
+      "h": "934aafa9b05c",
+      "t": "패턴과 효과를 연결해 표면을 만드세요"
+    },
+    "app:materialcraft:features.2": {
+      "h": "0b8fbf4f6da1",
+      "t": "레시피를 바꿔 여러 변형을 만드세요"
+    },
+    "app:materialcraft:features.3": {
+      "h": "8e601cab0b0d",
+      "t": "깔끔한 바닥 타일이나 낡은 포장도로를 만드세요"
+    },
+    "app:materialcraft:features.4": {
+      "h": "fc808cf12d37",
+      "t": "변형을 만들 때마다 텍스처를 다시 칠하지 않아도 됩니다"
+    },
+    "app:solidcraft:overview": {
+      "h": "671d44062930",
+      "t": "SolidCraft는 제작할 기계 부품과 물체를 설계하는 무료 오픈 소스 SOLIDWORKS 대안입니다. 모델에 설계 단계가 저장되어 치수를 바꾸면 그에 따라 달라지는 모든 피처가 업데이트됩니다."
+    },
+    "app:solidcraft:features.0": {
+      "h": "7c3d80a4631f",
+      "t": "치수가 표시된 도면에서 시작해 입체 모델을 만드세요"
+    },
+    "app:solidcraft:features.1": {
+      "h": "8594c7d6745d",
+      "t": "기계 부품의 형태를 다듬으세요"
+    },
+    "app:solidcraft:features.2": {
+      "h": "f55c3d9fe74d",
+      "t": "치수를 바꾸고 관련 피처를 업데이트하세요"
+    },
+    "app:solidcraft:features.3": {
+      "h": "b0091db454b2",
+      "t": "직접 제작할 물체를 설계하세요"
+    },
+    "app:solidcraft:features.4": {
+      "h": "993f062788fd",
+      "t": "설계 단계를 모델에 저장하세요"
+    },
+    "app:fontcraft:overview": {
+      "h": "9b8109f2a72f",
+      "t": "FontCraft로 브랜드, 출판물, 디지털 제품에 사용할 글꼴을 관리하세요. 글꼴 폴더를 하나의 시각적 라이브러리로 모아 글꼴 패밀리마다 같은 문구가 어떻게 보이는지 비교할 수 있습니다."
+    },
+    "app:fontcraft:features.0": {
+      "h": "a3f898f7c810",
+      "t": "글꼴 폴더를 하나의 시각적 라이브러리로 모으세요"
+    },
+    "app:fontcraft:features.1": {
+      "h": "a9fd70c96280",
+      "t": "서로 다른 글꼴 패밀리에서 같은 문구가 어떻게 보이는지 비교하세요"
+    },
+    "app:fontcraft:features.2": {
+      "h": "bde516192f55",
+      "t": "프로젝트별 글꼴 후보 목록을 저장하세요"
+    },
+    "app:fontcraft:features.3": {
+      "h": "2c9181e43bca",
+      "t": "브랜드와 출판물에 쓸 글꼴을 둘러보세요"
+    },
+    "app:stencilcraft:overview": {
+      "h": "497e6c09b2e5",
+      "t": "StencilCraft는 레터링, 로고, 일러스트를 잘려도 연결 부위가 유지되는 스텐실로 만드는 무료 오픈 소스 Cricut Design Space 대안입니다. 레이저, 비닐 커터, 칼날 커터에 맞춰 디자인을 준비하세요."
+    },
+    "app:stencilcraft:features.0": {
+      "h": "29cd5d7ff341",
+      "t": "레터링, 로고, 그림을 스텐실로 만드세요"
+    },
+    "app:stencilcraft:features.1": {
+      "h": "361e352b2623",
+      "t": "잘랐을 때 스텐실이 연결된 상태로 유지되는지 확인하세요"
+    },
+    "app:stencilcraft:features.2": {
+      "h": "36699fcb21be",
+      "t": "실물 시트에 사용할 디자인을 계획하세요"
+    },
+    "app:stencilcraft:features.3": {
+      "h": "c25fe1f05651",
+      "t": "레이저, 비닐 커터, 칼날 커터용 파일을 준비하세요"
+    },
+    "app:hyperframes:overview": {
+      "h": "51d1e3603965",
+      "t": "HyperFrames는 웹 기술로 만든 동영상을 위한 무료 오픈 소스 Adobe After Effects 대안입니다. HTML, CSS, JavaScript로 만든 그래픽에 영상, 사운드, 자막을 더해 제품 데모와 애니메이션 설명 영상을 제작하세요."
+    },
+    "app:hyperframes:features.0": {
+      "h": "13373892065f",
+      "t": "영상, 사운드, 자막을 하나의 동영상으로 합치세요"
+    },
+    "app:hyperframes:features.1": {
+      "h": "eb192104edf8",
+      "t": "HTML, CSS, JavaScript로 그래픽을 만드세요"
+    },
+    "app:hyperframes:features.2": {
+      "h": "b128fa97a6aa",
+      "t": "제품 데모와 애니메이션 설명 영상을 제작하세요"
+    },
+    "app:hyperframes:features.3": {
+      "h": "c698e66d980f",
+      "t": "변하는 데이터에 맞춰 동영상을 재생하세요"
+    },
+    "app:filmcraft:overview": {
+      "h": "2876592540f6",
+      "t": "FilmCraft는 원본 영상으로 완성된 이야기를 만드는 무료 오픈 소스 Final Cut Pro 대안입니다. 멀티트랙 타임라인에서 인터뷰 영상에 보조 영상, 음악, 자막을 함께 배치할 수 있습니다."
+    },
+    "app:filmcraft:features.0": {
+      "h": "a43dfc53c27d",
+      "t": "멀티트랙 타임라인에 장면을 배치하세요"
+    },
+    "app:filmcraft:features.1": {
+      "h": "c66de3922523",
+      "t": "하나의 프로젝트에서 장면을 이어 편집하세요"
+    },
+    "app:filmcraft:features.2": {
+      "h": "f09e2adf23e9",
+      "t": "영상과 함께 사운드를 믹싱하세요"
+    },
+    "app:filmcraft:features.3": {
+      "h": "a44de4a87b29",
+      "t": "타이틀과 자막을 추가하세요"
+    },
+    "app:filmcraft:features.4": {
+      "h": "82ebb4130d22",
+      "t": "인터뷰에 보조 영상과 음악을 더하세요"
+    },
+    "app:soundcraft:overview": {
+      "h": "9124f78e6981",
+      "t": "SoundCraft는 멀티트랙 오디오를 믹싱하는 무료 오픈 소스 Adobe Audition 대안입니다. 다른 앱에서 목소리를 녹음한 뒤 파일을 가져와 별도 트랙의 음악과 균형을 맞추세요."
+    },
+    "app:soundcraft:features.0": {
+      "h": "8a49acef37da",
+      "t": "믹스가 재생되는 동안 트랙 볼륨을 자동 조절하세요"
+    },
+    "app:soundcraft:features.1": {
+      "h": "2ad685b91570",
+      "t": "녹음 파일과 소프트웨어 악기를 함께 배치하세요"
+    },
+    "app:soundcraft:features.2": {
+      "h": "852d5126c853",
+      "t": "모든 소리를 믹싱해 완성된 트랙을 만드세요"
+    },
+    "app:soundcraft:features.3": {
+      "h": "cce8b9fea0fd",
+      "t": "나머지를 다시 녹음하지 않고 한 부분만 수정하세요"
+    },
+    "app:soundcraft:features.4": {
+      "h": "fe21a81a8ec2",
+      "t": "각 목소리와 악기를 별도 트랙으로 관리하세요"
+    },
+    "app:opencut:overview": {
+      "h": "c2e153cb2f46",
+      "t": "OpenCut Classic은 브라우저에서 클립, 이미지, 오디오로 짧은 동영상을 만드는 무료 오픈 소스 CapCut 대안입니다. 타임라인에서 초벌 편집을 하고 영상에 사운드트랙을 맞추세요."
+    },
+    "app:opencut:features.0": {
+      "h": "36547878b214",
+      "t": "클립, 이미지, 오디오로 짧은 동영상을 만드세요"
+    },
+    "app:opencut:features.1": {
+      "h": "4da15350764a",
+      "t": "타임라인에서 초벌 편집을 하세요"
+    },
+    "app:opencut:features.2": {
+      "h": "dc3509186ef9",
+      "t": "동영상에 타이틀을 추가하세요"
+    },
+    "app:opencut:features.3": {
+      "h": "b2e3d67dfb07",
+      "t": "영상에 사운드트랙을 맞추세요"
+    },
+    "app:opencut:features.4": {
+      "h": "c91b408f7b52",
+      "t": "설치할 필요 없이 브라우저에서 편집하세요"
+    },
+    "app:effectcraft:overview": {
+      "h": "dd159d2ec12f",
+      "t": "EffectCraft는 애니메이션 타이틀, 설명 영상, 여러 이미지를 합성한 장면을 만드는 무료 오픈 소스 Adobe After Effects 대안입니다. 컴포지션의 레이어에 영상, 아트워크, 글자를 배치하고 시간에 따라 조절하세요."
+    },
+    "app:effectcraft:features.0": {
+      "h": "df95e4d60055",
+      "t": "애니메이션 타이틀과 설명 영상을 만드세요"
+    },
+    "app:effectcraft:features.1": {
+      "h": "a59f820083c9",
+      "t": "영상, 아트워크, 글자, 효과를 레이어로 합치세요"
+    },
+    "app:effectcraft:features.2": {
+      "h": "b2e5c44ee7c5",
+      "t": "시간에 따른 각 레이어의 움직임을 조절하세요"
+    },
+    "app:effectcraft:features.3": {
+      "h": "8fc4a9ab9e44",
+      "t": "각 레이어가 서로 섞이는 방식을 설정하세요"
+    },
+    "app:effectcraft:features.4": {
+      "h": "1ea4b672b582",
+      "t": "여러 이미지를 합성해 장면을 만드세요"
+    },
+    "app:loopcraft:overview": {
+      "h": "f75ccda0a5f2",
+      "t": "LoopCraft는 비트, 멜로디, 루프로 곡을 만드는 무료 오픈 소스 Ableton Live 대안입니다. 짧은 패턴으로 시작해 악기를 더하고, 나머지 파트가 계속 재생되는 동안 리듬이나 화성을 바꿔 보세요."
+    },
+    "app:loopcraft:features.0": {
+      "h": "fa997f58e9e6",
+      "t": "짧은 비트나 루프로 곡을 시작하세요"
+    },
+    "app:loopcraft:features.1": {
+      "h": "ba2316309bfb",
+      "t": "패턴에 악기를 더하세요"
+    },
+    "app:loopcraft:features.2": {
+      "h": "edbbac0e6dd2",
+      "t": "파트를 구성해 하나의 트랙으로 완성하세요"
+    },
+    "app:loopcraft:features.3": {
+      "h": "5762b5683cae",
+      "t": "들으면서 리듬이나 화성을 바꾸세요"
+    },
+    "app:loopcraft:features.4": {
+      "h": "b8678b5c7efe",
+      "t": "비트와 멜로디로 곡을 만드세요"
+    },
+    "app:anicraft:overview": {
+      "h": "c5b5257adaa9",
+      "t": "AniCraft는 2D 만화, 캐릭터, 모션 그래픽을 만드는 무료 오픈 소스 Adobe Animate 대안입니다. 벡터 도구로 그림을 그리고 타임라인에서 프레임별로 또는 키 포즈 사이를 연결해 작품에 생동감을 더하세요."
+    },
+    "app:anicraft:features.0": {
+      "h": "d6374ef26bb4",
+      "t": "벡터 도구로 캐릭터와 장면을 그리세요"
+    },
+    "app:anicraft:features.1": {
+      "h": "e259a3e834e3",
+      "t": "스테이지에 작품을 배치하세요"
+    },
+    "app:anicraft:features.2": {
+      "h": "c6f1a874029f",
+      "t": "타임라인에서 프레임 단위로 애니메이션을 만드세요"
+    },
+    "app:anicraft:features.3": {
+      "h": "1e50a7ade8ae",
+      "t": "키 포즈 사이의 움직임을 자동으로 만드세요"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "여러 트랙에서 영상 자르기"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "대사와 음악 믹싱"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "자막 추가"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의 전사본과 함께 메모를 작성합니다."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "녹음하면서 메모 입력"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "전사본 읽기"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "회의 요약하기"
+    }
+  }
+}

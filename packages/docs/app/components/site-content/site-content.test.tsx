@@ -556,6 +556,11 @@ describe("public site content frontend", () => {
     const second = pageLoader(args({ page: "2" }));
     expect(second.articles.map((item) => item.slug)).toEqual(newest(10, 9));
     expect(second.hasMore).toBe(true);
+    const tags = siteContentRoute5.meta({ loaderData: second });
+    const title = "Practical Guides to Working with AI Agents · Page 2";
+    expect(tags).toContainEqual({ title: title + " | Agent-Native" });
+    expect(tags).toContainEqual({ property: "og:title", content: title });
+    expect(tags).toContainEqual({ name: "twitter:title", content: title });
     const third = pageLoader(args({ page: "3" }));
     expect(third.articles.map((item) => item.slug)).toEqual([
       "test-1",
@@ -1890,7 +1895,8 @@ describe("public site content frontend", () => {
       },
     });
     expect(meta).toContainEqual({
-      title: `${jaJP.siteContent.articles} | Agent-Native`,
+      // oracle-change: use a descriptive archive title instead of the navigation label.
+      title: `${jaJP.siteContent.articlesMetaTitle} | Agent-Native`,
     });
     expect(meta).toContainEqual({
       name: "description",

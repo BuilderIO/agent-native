@@ -1,9 +1,9 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import type { LEGACY_TRACKING_EVENT_NAME_ALIASES } from "@agent-native/core/shared";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
 import { sitePathForLocale } from "../components/docs-locale";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { ChatLandingMock } from "../components/template-landing/ChatLandingMock";
 import { templates, trackEvent } from "../components/TemplateCard";
@@ -106,6 +106,7 @@ const HERO_WRAPPER_CLASS =
 export default function ChatTemplate() {
   const t = useT();
   const { locale } = useLocale();
+  const downloadPath = useDesktopDownloadPath();
   const docsHref = sitePathForLocale("/docs/template-chat", locale);
 
   return (
@@ -129,10 +130,8 @@ export default function ChatTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl(template.demoUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
@@ -142,9 +141,8 @@ export default function ChatTemplate() {
                 });
               }}
             >
-              {t("templateLanding.chat.heroSecondaryCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.chat.heroDescription")}</p>}
           descriptionPlacement="below-title"

@@ -1,0 +1,37 @@
+---
+title: "Agent-Native と Next.js、Remix、Astro の比較"
+description: "各フレームワークに含まれるもの、AI エージェントを持つアプリに Agent-Native が加えるもの、ほかを選ぶべき場面をまとめます。"
+---
+
+# Agent-Native と Next.js、Remix、Astro の比較
+
+Next.js、Remix、Astro は Web フレームワークです。Agent-Native は人と AI エージェントが一緒に使うアプリ向けのフレームワークで、各アプリに画面と同じ操作ができるチャットエージェントが付きます。
+
+|                        | Agent-Native                                   | Next.js                                                      | Remix                                        | Astro                               |
+| ---------------------- | ---------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------- | ----------------------------------- |
+| 主な用途               | エージェントを内蔵したアプリ                   | React のフルスタックアプリとサイト                           | Web 標準に沿ったフルスタックアプリ           | コンテンツサイト                    |
+| UI                     | React と React Router                          | React                                                        | 独自のコンポーネント                         | React、Vue、Svelte など             |
+| レンダリング           | 公開ページはサーバー、サインイン後はブラウザー | サーバーとクライアントのコンポーネント、静的とストリーミング | サーバー、指定した部分をハイドレーション     | まず静的 HTML、操作部分はアイランド |
+| サーバーコード         | 画面とエージェントで同じアクション             | Server Functions と Route Handlers                           | ルートとコントローラー                       | Actions とエンドポイント            |
+| サインイン             | 標準で付属                                     | ライブラリを追加                                             | パッケージが付属                             | ライブラリを追加                    |
+| データベース           | PostgreSQL、ローカルですぐ使える               | 自分で用意                                                   | PostgreSQL、MySQL、SQLite 向けのクエリツール | 自分で用意                          |
+| アプリ内のエージェント | 標準で付属                                     | 自分で作る                                                   | 自分で作る                                   | 自分で作る                          |
+
+## Agent-Native が加えるもの {#what-agent-native-adds}
+
+[アクション](/docs/actions-overview)は一度書くだけです。画面から呼び出し、アプリのエージェントがツールとして使い、コマンドライン、HTTP、[MCP と A2A](/docs/actions-other-surfaces) を通じた他のエージェントからも利用できます。チャット、サインイン、データベースが付属し、エージェントは[いま見ているもの](/docs/context-awareness)を把握できます。
+
+## ほかのフレームワークが優れている点 {#where-the-others-are-better}
+
+- **Next.js** はコミュニティがずっと大きく、[キャッシュ](https://nextjs.org/docs/app/getting-started/caching)、画像、フォントを細かく制御できます。
+- **Remix** は[実行時の依存が 1 つでビルド手順がなく](https://github.com/remix-run/remix#readme)、Web 標準に近い作りです。
+- **Astro** はブログ、ドキュメント、マーケティングサイトに向いています。[指定しない限り JavaScript を送りません](https://docs.astro.build/en/concepts/why-astro/)。
+- **Agent-Native** は新しく、規模も小さめです。React と PostgreSQL が前提で、エージェントが不要なアプリには過剰です。
+
+3 つともコーディングエージェントを支援します。[Next.js](https://nextjs.org/docs/app/guides/ai-agents) と [Remix](https://docs.remix.run/) はドキュメントをパッケージに同梱し、[Astro](https://docs.astro.build/en/guides/build-with-ai/) はドキュメントサーバーを提供しています。
+
+## 組み合わせて使う {#using-them-together}
+
+乗り換える必要はありません。[`@agent-native/actions`](/docs/actions-package) は既存の [Next.js アプリ](/docs/actions-package-next)にアクションを追加します。Remix v2 を使っている場合、[直接の後継は React Router](https://v2.remix.run/docs) で、Agent-Native はその上に作られています。Remix 3 は独自の UI コンポーネントを持つ新しいフレームワークです。
+
+2026 年 12 月に各プロジェクトのドキュメントで確認しました。

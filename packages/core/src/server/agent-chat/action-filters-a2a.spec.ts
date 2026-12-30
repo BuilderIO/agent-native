@@ -18,6 +18,7 @@ import {
   runWithRequestContext,
 } from "../request-context.js";
 import {
+  a2aApprovalNotice,
   addAgentProfileExamples,
   assembleA2AFinalResponse,
   buildAuthenticatedAgentA2ASkills,
@@ -172,6 +173,46 @@ describe("executeApprovedA2AToolCall", () => {
       approval: "a2a-review",
     });
   });
+});
+
+it("reads an A2A approval's notice as its owner, over A2A", async () => {
+  const approvalNotice = vi.fn(async () => "Sends this draft");
+  const action = defineAction({
+    description: "Send a draft.",
+    schema: z.object({ id: z.string(), limit: z.number().default(5) }),
+    needsApproval: true,
+    approvalNotice,
+    run: async () => ({ ok: true }),
+  }) as unknown as ActionEntry;
+
+  await expect(
+    a2aApprovalNotice(
+      {
+        id: "approval-1",
+        taskId: "task-1",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        tool: "send-draft",
+        input: { id: "draft-1" },
+        approvalKey: "key",
+        callId: "call-1",
+        createdAt: 123,
+      },
+      {
+        actions: { "send-draft": action },
+        signal: new AbortController().signal,
+      },
+    ),
+  ).resolves.toBe("Sends this draft");
+  expect(approvalNotice).toHaveBeenCalledWith(
+    { id: "draft-1", limit: 5 },
+    expect.objectContaining({
+      networkProtocol: "a2a",
+      userEmail: "owner@example.com",
+      orgId: "org-1",
+      askedAt: 123,
+    }),
+  );
 });
 
 describe("filterDelegatedRegistry", () => {

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw-agent-mentions",
+  "app": "excalidraw",
+  "title": "Agent mentions",
+  "description": "Drop a comment pin on any diagram and tag @Claude or @ChatGPT to redraw flows or add missing steps.",
+  "summary": "Tag @Claude or @ChatGPT on a diagram.",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a comment from the canvas or a shape. Offer connected agents when I type @. Send only when I post, keep replies on the pin, and let me add a suggested flow as editable shapes in one undoable step."
+  }
+}

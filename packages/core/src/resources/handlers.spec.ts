@@ -14,6 +14,8 @@ const mockResourceListAccessible = vi.fn();
 const mockResourceListOrganization = vi.fn();
 const mockResourceMove = vi.fn();
 const mockResourceMoveIfCurrent = vi.fn();
+const mockResourceMoveSkillIfCurrent = vi.fn();
+const mockResourceDeleteSkillIfCurrent = vi.fn();
 const mockResourceStoredPathsTaken = vi.fn();
 const mockIsSameLocalWorkspaceFile = vi.fn();
 const mockResourceEffectiveContext = vi.fn();
@@ -67,9 +69,13 @@ vi.mock("./store.js", () => ({
     mockResourceListAccessible(...args),
   resourceListOrganization: (...args: any[]) =>
     mockResourceListOrganization(...args),
-  resourceMove: (...args: any[]) => mockResourceMove(...args),
   resourceMoveIfCurrent: (...args: unknown[]) =>
     mockResourceMoveIfCurrent(...args),
+  resourceMove: (...args: any[]) => mockResourceMove(...args),
+  resourceMoveSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceMoveSkillIfCurrent(...args),
+  resourceDeleteSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceDeleteSkillIfCurrent(...args),
   resourceStoredPathsTaken: (...args: unknown[]) =>
     mockResourceStoredPathsTaken(...args),
   resourceStoredSpellings: async () => [],
@@ -209,6 +215,8 @@ describe("resource handlers", () => {
     mockResourcePutIfSnapshot.mockReset().mockResolvedValue(null);
     mockResourceDeleteIfCurrent.mockResolvedValue(true);
     mockResourceMoveIfCurrent.mockReset();
+    mockResourceMoveSkillIfCurrent.mockReset();
+    mockResourceDeleteSkillIfCurrent.mockReset();
     mockCanWriteLocalWorkspaceResourcePath.mockResolvedValue(false);
     mockIsLocalWorkspaceResourceId.mockReturnValue(false);
     mockIsLegacyOrganizationWorkspaceFile.mockReturnValue(false);
@@ -1398,6 +1406,113 @@ Legacy webhook.`,
         undefined,
         undefined,
       );
+    });
+
+    it("keeps a shared job's original creator on create and update", async () => {
+      const path = "jobs/review.md";
+      const content = "---\ncreatedBy: test@test.com\n---\nReview.";
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path,
+        content: "---\ncreatedBy: other@test.com\n---\nReview.",
+        mimeType: "text/markdown",
+      };
+      mockResourceGetByPath.mockResolvedValue(existing);
+      mockResourceGet.mockResolvedValue(existing);
+      await handleCreateResource({ _body: { shared: true, path, content } });
+      expect(lastStatus).toBe(403);
+      lastStatus = 200;
+      await handleUpdateResource({
+        _params: { id: "job1" },
+        _body: { content },
+        context: {},
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourcePut).not.toHaveBeenCalled();
+      expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+    });
+
+    describe("renaming shared jobs", () => {
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path: "jobs/original.md",
+        content: "---\ncreatedBy: test@test.com\n---\nReview.",
+        mimeType: "text/markdown",
+        metadata: null,
+        updatedAt: 1,
+      };
+      const path = "jobs/renamed.md";
+      beforeEach(() => {
+        mockResourceGet.mockResolvedValue(existing);
+      });
+      it("rejects a concurrent change without retrying against a newer snapshot", async () => {
+        mockResourceMoveIfCurrent.mockResolvedValue(null);
+        await handleUpdateResource({
+          _params: { id: existing.id },
+          _body: { path },
+          context: {},
+        });
+        expect(lastStatus).toBe(409);
+        expect(mockResourceMoveIfCurrent).toHaveBeenCalledWith(existing, path);
+        expect(mockResourceGet).toHaveBeenCalledTimes(1);
+        expect(mockResourceMove).not.toHaveBeenCalled();
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+      });
+      it("returns the conditional move without writing again", async () => {
+        mockResourceMoveIfCurrent.mockResolvedValue({
+          ...existing,
+          path,
+          updatedAt: 2,
+        });
+        expect(
+          await handleUpdateResource({
+            _params: { id: existing.id },
+            _body: { path },
+            context: {},
+          }),
+        ).toMatchObject({ path, updatedAt: 2 });
+        expect(mockResourceMoveIfCurrent).toHaveBeenCalledTimes(1);
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+        expect(mockResourcePut).not.toHaveBeenCalled();
+      });
+      it.each([
+        { content: existing.content + " More." },
+        { metadata: null },
+        { mimeType: "text/plain" },
+      ])("refuses combined edits before moving", async (changes) => {
+        await handleUpdateResource({
+          _params: { id: existing.id },
+          _body: { path, ...changes },
+          context: {},
+        });
+        expect(lastStatus).toBe(400);
+        expect(mockResourceMoveIfCurrent).not.toHaveBeenCalled();
+        expect(mockResourceMove).not.toHaveBeenCalled();
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+      });
+    });
+
+    it("refuses to overwrite a shared job changed during a save", async () => {
+      const path = "jobs/review.md";
+      const content = "---\ncreatedBy: test@test.com\n---\nReview.";
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path,
+        content,
+        mimeType: "text/markdown",
+      };
+      mockResourceGetByPath.mockResolvedValue(existing);
+      await handleCreateResource({
+        _body: { shared: true, path, content: content + " More." },
+      });
+      expect(mockResourcePutIfSnapshot).toHaveBeenCalledWith(
+        expect.objectContaining({ previous: existing }),
+      );
+      expect(lastStatus).toBe(409);
+      expect(mockResourcePut).not.toHaveBeenCalled();
     });
 
     it("creates shared resource when shared flag is set", async () => {
@@ -2685,27 +2800,83 @@ Legacy webhook.`,
         path: `trash/skills/${skill.id}/${skill.path}`,
       };
       mockResourceGet.mockResolvedValue(skill);
-      mockResourceMoveIfCurrent.mockResolvedValue(trashed);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(trashed);
 
       const event = { _params: { id: skill.id }, context: {} };
       await expect(
         handleDeleteResource({ ...event, _query: { trashSkill: "true" } }),
       ).resolves.toEqual({ ok: true });
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         skill,
         trashed.path,
+        { orgId: null },
       );
       expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
 
       mockResourceGet.mockResolvedValue(trashed);
-      mockResourceMoveIfCurrent.mockResolvedValue(skill);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(skill);
       await expect(
         handleUpdateResource({ ...event, _body: { restoreSkill: true } }),
       ).resolves.toEqual(withRevision(skill));
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         trashed,
         skill.path,
+        { orgId: null },
       );
+    });
+
+    it("refuses to restore a whole deployment's skill for one organization", async () => {
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "Org One",
+        role: "admin",
+      });
+      mockResourceGet.mockResolvedValue({
+        id: "skill-1",
+        path: "trash/skills/skill-1/skills/review/SKILL.md",
+        owner: "__shared__",
+        content: "Review the current task",
+        metadata: null,
+      });
+
+      await expect(
+        handleUpdateResource({
+          _params: { id: "skill-1" },
+          _body: { restoreSkill: true },
+          context: {},
+        }),
+      ).resolves.toEqual({
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourceMoveSkillIfCurrent).not.toHaveBeenCalled();
+    });
+
+    it("deletes a skill with its folder only when asked to", async () => {
+      const skill = {
+        id: "skill-1",
+        path: "skills/review/SKILL.md",
+        owner: "test@test.com",
+        content: "Review the current task",
+        metadata: null,
+      };
+      mockResourceGet.mockResolvedValue(skill);
+      mockResourceDeleteSkillIfCurrent.mockResolvedValue(true);
+      const event = { _params: { id: skill.id }, context: {} };
+
+      await expect(
+        handleDeleteResource({ ...event, _query: { skillFolder: "true" } }),
+      ).resolves.toEqual({ ok: true });
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledWith(skill, {
+        orgId: null,
+      });
+      expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
+
+      await handleDeleteResource(event);
+      expect(mockResourceDeleteIfCurrent).toHaveBeenCalledWith(skill);
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledTimes(1);
     });
 
     it("deletes resource and returns ok", async () => {
@@ -3527,6 +3698,107 @@ Legacy webhook.`,
       await handleGetResourceTree({ _query: {} });
 
       expect(mockResourceGet).toHaveBeenCalledWith("r1", { orgId: "org-1" });
+    });
+
+    it("enriches job metadata, schedule descriptions, and inherited skill metadata", async () => {
+      const scheduledJob = {
+        id: "job-1",
+        path: "jobs/daily-digest.md",
+        owner: "test@test.com",
+        mimeType: "text/markdown",
+      };
+      const manualJob = {
+        id: "job-2",
+        path: "jobs/manual-task.md",
+        owner: "test@test.com",
+        mimeType: "text/markdown",
+      };
+      const sharedSkill = {
+        id: "skill-1",
+        path: "skills/review/SKILL.md",
+        owner: "__shared__",
+        mimeType: "text/markdown",
+      };
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "QA Org",
+        role: "member",
+      });
+      mockResourceListAccessible.mockResolvedValue([
+        scheduledJob,
+        manualJob,
+        sharedSkill,
+      ]);
+      const contentById: Record<string, string> = {
+        "job-1": `---
+schedule: "0 9 * * 1-5"
+enabled: true
+lastStatus: success
+lastRun: "2026-04-10T09:00:00.000Z"
+nextRun: "2026-04-13T09:00:00.000Z"
+---
+
+Send the morning digest.`,
+        "job-2": `---
+triggerType: manual
+enabled: false
+---
+
+Run on demand.`,
+        "skill-1": `---
+name: Code Review
+description: Check pull requests for regressions
+---
+
+Review instructions.`,
+      };
+      mockResourceGet.mockImplementation(async (id: string) => {
+        const resource = [scheduledJob, manualJob, sharedSkill].find(
+          (entry) => entry.id === id,
+        );
+        return resource
+          ? { ...resource, content: contentById[id] ?? "" }
+          : null;
+      });
+
+      const { tree } = await handleGetResourceTree({ _query: {} });
+
+      const jobsFolder = tree.find((node) => node.name === "jobs");
+      const dailyNode = jobsFolder?.children?.find(
+        (node) => node.name === "daily-digest.md",
+      );
+      expect(dailyNode?.jobMeta).toEqual({
+        schedule: "0 9 * * 1-5",
+        scheduleDescription: "Every weekday at 9 AM",
+        enabled: true,
+        lastStatus: "success",
+        lastRun: "2026-04-10T09:00:00.000Z",
+        nextRun: "2026-04-13T09:00:00.000Z",
+      });
+
+      const manualNode = jobsFolder?.children?.find(
+        (node) => node.name === "manual-task.md",
+      );
+      expect(manualNode?.jobMeta).toEqual({
+        schedule: "",
+        scheduleDescription: undefined,
+        enabled: false,
+        lastStatus: undefined,
+        lastRun: undefined,
+        nextRun: undefined,
+      });
+
+      const skillsFolder = tree.find((node) => node.name === "skills");
+      const skillNode = skillsFolder?.children?.[0]?.children?.[0];
+      expect(skillNode?.skillMeta).toEqual({
+        name: "Code Review",
+        description: "Check pull requests for regressions",
+      });
+      expect(skillNode?.resource).toMatchObject({
+        ...sharedSkill,
+        inheritedFromAppDefault: true,
+      });
     });
   });
 

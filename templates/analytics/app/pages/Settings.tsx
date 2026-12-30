@@ -36,6 +36,7 @@ import {
 import { ANALYTICS_SESSIONS_TRIAGE_LAB } from "../../shared/labs";
 import { AnalyticsReviewArtifactPreview } from "../components/AnalyticsReviewArtifactPreview";
 import { AlertRulesSettingsCard } from "./settings/AlertRulesSettingsCard";
+import { useDbtSettingsIntegration } from "./settings/DbtIntegrationSettings";
 import {
   ALERTS_KEYWORDS,
   ANALYTICS_SETTINGS_AREAS,
@@ -106,6 +107,8 @@ export default function Settings() {
   const t = useT();
   const creativeContextEnabled = useCreativeContextLab();
   const preferences = useNotificationPreferences();
+  const dbtIntegration = useDbtSettingsIntegration();
+  const appIntegrations = useMemo(() => [dbtIntegration], [dbtIntegration]);
   const {
     data: activeOrg,
     isLoading: orgLoading,
@@ -252,6 +255,7 @@ export default function Settings() {
       whatsNewLabel={t("root.whatsNew")}
       extraTabs={settingsTabs}
       appAreas={appAreas}
+      appIntegrations={appIntegrations}
       notifications={
         <div className="flex flex-col gap-8">
           <SettingsGroup title={t("settings.notificationsEmailGroup")}>

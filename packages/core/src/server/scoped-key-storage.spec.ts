@@ -72,6 +72,19 @@ describe("saveKeyValuesToScopedSecrets", () => {
     ).resolves.toMatchObject({ saved: ["S3_BUCKET"] });
   });
 
+  it.each(["dev@local.test", "anon-1234@agent-native.com"])(
+    "refuses to save keys for %s, which every visitor shares",
+    async (email) => {
+      mockGetSession.mockResolvedValue({ email });
+      await expect(
+        saveKeyValuesToScopedSecrets(event, [
+          { key: "S3_BUCKET", value: "clips" },
+        ]),
+      ).rejects.toMatchObject({ statusCode: 403 });
+      expect(mockWriteAppSecret).not.toHaveBeenCalled();
+    },
+  );
+
   it("saves arbitrary keys to the current user by default", async () => {
     const result = await saveKeyValuesToScopedSecrets(event, [
       { key: "S3_BUCKET", value: "clips" },

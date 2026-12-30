@@ -32,6 +32,10 @@ export type FrameworkToolGroup = (typeof FRAMEWORK_TOOL_GROUPS)[number];
 
 export interface FrameworkToolsOption {
   database?: DatabaseToolsOption;
+  /**
+   * @deprecated Extensions are deprecated. New apps should leave this off and
+   * customize the app with mods. Existing extensions keep working.
+   */
   extensions?: boolean;
   sharing?: boolean;
   review?: boolean;

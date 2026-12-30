@@ -1,0 +1,342 @@
+diff --git a/packages/desktop-client/src/components/modals/manager/ImportYNAB5Modal.tsx b/packages/desktop-client/src/components/modals/manager/ImportYNAB5Modal.tsx
+index 0bdf3d1..90ae239 100644
+--- a/packages/desktop-client/src/components/modals/manager/ImportYNAB5Modal.tsx
++++ b/packages/desktop-client/src/components/modals/manager/ImportYNAB5Modal.tsx
+@@ -1,8 +1,8 @@
+ // @ts-strict-ignore
+-import React, { useState } from 'react';
++import React, { useState, useRef } from 'react';
+ import { Trans, useTranslation } from 'react-i18next';
+
+ import { Block } from '@actual-app/components/block';
+-import { ButtonWithLoading } from '@actual-app/components/button';
++import { Button, ButtonWithLoading } from '@actual-app/components/button';
+ import { Paragraph } from '@actual-app/components/paragraph';
+ import { styles } from '@actual-app/components/styles';
+@@ -17,4 +17,6 @@ import { useNavigate } from '#hooks/useNavigate';
+ import { useDispatch } from '#redux';
+
++import { checkBalances } from './checkBalances';
++
+ export function ImportYNAB5Modal() {
+   const { t } = useTranslation();
+@@ -25,4 +27,6 @@ export function ImportYNAB5Modal() {
+   function getErrorMessage(error: string): string {
+     switch (error) {
++      case 'check-error':
++        return t('Choose a full YNAB plan JSON file up to 50 MB.');
+       case 'parse-error':
+         return t(
+@@ -42,4 +46,21 @@ export function ImportYNAB5Modal() {
+   const [importing, setImporting] = useState(false);
+
++  const picker = useRef<HTMLInputElement>(null);
++  const [rows, setRows] = useState<ReturnType<typeof checkBalances> | null>(
++    null,
++  );
++  const [reading, setReading] = useState(false);
++  async function check(file: File) {
++    setReading(true);
++    setError(null);
++    try {
++      if (file.size > 50 * 1024 * 1024) throw new Error();
++      setRows(checkBalances(await file.text()));
++    } catch {
++      setError('check-error');
++    } finally {
++      setReading(false);
++    }
++  }
+   async function onImport() {
+     const res = await window.Actual.openFileDialog({
+@@ -65,10 +86,10 @@ export function ImportYNAB5Modal() {
+       name="import-ynab5"
+       isDismissable={!importing}
+-      containerProps={{ style: { width: 400 } }}
++      containerProps={{ style: { width: rows ? 520 : 400 } }}
+     >
+       {({ state }) => (
+         <>
+           <ModalHeader
+-            title={t('Import from nYNAB')}
++            title={rows ? t('Check balances') : t('Import from nYNAB')}
+             rightContent={
+               !importing && <ModalCloseButton onPress={() => state.close()} />
+@@ -82,44 +103,132 @@ export function ImportYNAB5Modal() {
+             )}
+
+-            <View
+-              style={{
+-                alignItems: 'center',
+-                '& > div': { lineHeight: '1.7em' },
+-              }}
+-            >
+-              <Paragraph>
+-                <Trans>
+-                  <Link
+-                    variant="external"
+-                    to="https://actualbudget.org/docs/migration/nynab"
+-                  >
+-                    Read here
+-                  </Link>{' '}
+-                  for instructions on how to migrate your data from YNAB. You
+-                  need to export your data as JSON, and that page explains how
+-                  to do that.
+-                </Trans>
+-              </Paragraph>
+-              <Paragraph>
+-                <Trans>
+-                  Once you have exported your data, select the file and Actual
+-                  will import it. Budgets may not match up exactly because
+-                  things work slightly differently, but you should be able to
+-                  fix up any problems.
+-                </Trans>
+-              </Paragraph>
+-              {!importing && (
+-                <View>
+-                  <ButtonWithLoading
+-                    variant="primary"
+-                    autoFocus
+-                    onPress={onImport}
++            {rows ? (
++              <>
++                <Paragraph>
++                  {t(
++                    'Reported balances and transaction totals in your YNAB file. Nothing was imported.',
++                  )}
++                </Paragraph>
++                <div style={{ maxHeight: '40vh', overflow: 'auto' }}>
++                  <table
++                    style={{
++                      width: '100%',
++                      borderCollapse: 'collapse',
++                      textAlign: 'right',
++                      fontVariantNumeric: 'tabular-nums',
++                    }}
+                   >
+-                    <Trans>Select file...</Trans>
+-                  </ButtonWithLoading>
+-                </View>
+-              )}
+-              <ImportProgress />
+-            </View>
++                    <thead>
++                      <tr>
++                        <th style={{ textAlign: 'left' }}>{t('Account')}</th>
++                        <th>{t('Reported')}</th>
++                        <th>{t('Transactions')}</th>
++                      </tr>
++                    </thead>
++                    <tbody>
++                      {rows.map(row => (
++                        <tr
++                          key={row.id}
++                          style={{
++                            borderTop: '1px solid ' + theme.tableBorder,
++                          }}
++                        >
++                          <td
++                            style={{
++                              textAlign: 'left',
++                              padding: '10px 0',
++                              maxWidth: 180,
++                              overflowWrap: 'anywhere',
++                            }}
++                          >
++                            {row.name}
++                            <Block
++                              style={{
++                                color: row.matches
++                                  ? theme.pageTextPositive
++                                  : theme.errorText,
++                              }}
++                            >
++                              {row.matches ? t('Matches') : t('Different')}
++                            </Block>
++                          </td>
++                          <td>{row.balance}</td>
++                          <td>{row.total}</td>
++                        </tr>
++                      ))}
++                    </tbody>
++                  </table>
++                </div>
++                <Paragraph>
++                  {t(
++                    'Totals include future entries and count splits once. A difference can reflect the date of the export.',
++                  )}
++                </Paragraph>
++                <Button onPress={() => setRows(null)} autoFocus>
++                  {t('Back to import')}
++                </Button>
++              </>
++            ) : (
++              <View
++                style={{
++                  alignItems: 'center',
++                  '& > div': { lineHeight: '1.7em' },
++                }}
++              >
++                <Paragraph>
++                  <Trans>
++                    <Link
++                      variant="external"
++                      to="https://actualbudget.org/docs/migration/nynab"
++                    >
++                      Read here
++                    </Link>{' '}
++                    for instructions on how to migrate your data from YNAB. You
++                    need to export your data as JSON, and that page explains how
++                    to do that.
++                  </Trans>
++                </Paragraph>
++                <Paragraph>
++                  <Trans>
++                    Once you have exported your data, select the file and Actual
++                    will import it. Budgets may not match up exactly because
++                    things work slightly differently, but you should be able to
++                    fix up any problems.
++                  </Trans>
++                </Paragraph>
++                {!importing && (
++                  <View style={{ gap: 8, width: '100%' }}>
++                    <input
++                      hidden
++                      type="file"
++                      accept=".json"
++                      ref={picker}
++                      onChange={e => {
++                        const file = e.currentTarget.files?.[0];
++                        e.currentTarget.value = '';
++                        if (file) void check(file);
++                      }}
++                    />
++                    <Button
++                      isDisabled={reading}
++                      onPress={() => picker.current?.click()}
++                    >
++                      {reading
++                        ? t('Checking…')
++                        : t('Check balances without importing')}
++                    </Button>
++                    <ButtonWithLoading
++                      isDisabled={reading}
++                      variant="primary"
++                      autoFocus
++                      onPress={onImport}
++                    >
++                      <Trans>Select file to import...</Trans>
++                    </ButtonWithLoading>
++                  </View>
++                )}
++                <ImportProgress />
++              </View>
++            )}
+           </View>
+         </>
+diff --git a/packages/desktop-client/src/components/modals/manager/checkBalances.test.ts b/packages/desktop-client/src/components/modals/manager/checkBalances.test.ts
+new file mode 100644
+index 0000000..83f5020
+--- /dev/null
++++ b/packages/desktop-client/src/components/modals/manager/checkBalances.test.ts
+@@ -0,0 +1,43 @@
++import { checkBalances } from './checkBalances';
++
++it('checks both transfer legs without double-counting split details', () => {
++  const plan = {
++    accounts: [
++      { id: 'a', name: 'Daily', balance: 75000 },
++      { id: 'b', name: 'Reserve', balance: 25000 },
++    ],
++    transactions: [
++      { account_id: 'a', amount: 100000 },
++      { account_id: 'a', amount: -25000 },
++      { account_id: 'b', amount: 25000 },
++      { account_id: 'b', amount: 75000, deleted: true },
++    ],
++    subtransactions: [
++      { account_id: 'a', amount: -10000 },
++      { account_id: 'a', amount: -15000 },
++    ],
++  };
++  for (const data of [plan, { budget: plan }, { data: { plan } }]) {
++    expect(checkBalances(JSON.stringify(data)).map(row => row.matches)).toEqual(
++      [true, true],
++    );
++  }
++  plan.accounts[1].balance += 1;
++  expect(checkBalances(JSON.stringify(plan))[0]).toMatchObject({
++    name: 'Reserve',
++    matches: false,
++  });
++});
++
++it('rejects incomplete data instead of claiming a match', () => {
++  for (const data of [
++    '{',
++    '{}',
++    JSON.stringify({
++      accounts: [{ id: 'a', name: 'Daily', balance: 0 }],
++      transactions: [{ account_id: 'b', amount: 0 }],
++    }),
++  ]) {
++    expect(() => checkBalances(data)).toThrow();
++  }
++});
+diff --git a/packages/desktop-client/src/components/modals/manager/checkBalances.ts b/packages/desktop-client/src/components/modals/manager/checkBalances.ts
+new file mode 100644
+index 0000000..e73078f
+--- /dev/null
++++ b/packages/desktop-client/src/components/modals/manager/checkBalances.ts
+@@ -0,0 +1,51 @@
++export function checkBalances(text: string) {
++  const json = JSON.parse(text);
++  const data = json.data ?? json;
++  const budget = data.plan ?? data.budget ?? data;
++  if (!Array.isArray(budget.accounts) || !Array.isArray(budget.transactions)) {
++    throw new Error('Missing accounts or transactions');
++  }
++  const sums = new Map<string, number>();
++  const accounts = [];
++  for (const account of budget.accounts) {
++    if (account.deleted) continue;
++    if (
++      !account.id ||
++      typeof account.id !== 'string' ||
++      sums.has(account.id) ||
++      typeof account.name !== 'string' ||
++      !Number.isSafeInteger(account.balance)
++    ) {
++      throw new Error('Invalid account');
++    }
++    accounts.push(account);
++    sums.set(account.id, 0);
++  }
++  if (!accounts.length) throw new Error('No accounts');
++  // Each transfer leg belongs to its own account. Split parents already include their children.
++  for (const tx of budget.transactions) {
++    if (tx.deleted) continue;
++    const sum = sums.get(tx.account_id);
++    if (
++      sum == null ||
++      !Number.isSafeInteger(tx.amount) ||
++      !Number.isSafeInteger(sum + tx.amount)
++    ) {
++      throw new Error('Invalid transaction');
++    }
++    sums.set(tx.account_id, sum + tx.amount);
++  }
++  const format = new Intl.NumberFormat(undefined, {
++    minimumFractionDigits: 2,
++    maximumFractionDigits: 3,
++  });
++  return accounts
++    .map(({ id, name, balance }) => ({
++      id,
++      name,
++      balance: format.format(balance / 1000),
++      total: format.format(sums.get(id)! / 1000),
++      matches: balance === sums.get(id),
++    }))
++    .sort((a, b) => Number(a.matches) - Number(b.matches));
++}

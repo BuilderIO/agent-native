@@ -110,10 +110,32 @@ const AGENT_PRESET_INSTRUCTIONS: Record<CanvasAgentPreset, string> = {
   responsive: "Make this layer responsive so it adapts to narrow widths.",
 };
 
+type ElementsByNodeId = ReadonlyMap<string, HTMLElement | null>;
+
+function indexElementsByNodeId(preview: Window): ElementsByNodeId {
+  const byId = new Map<string, HTMLElement | null>();
+  let doc: Document;
+  try {
+    doc = preview.document;
+  } catch {
+    // coercion-ok: a cross-origin preview cannot be measured; callers refuse on null.
+    return byId;
+  }
+  for (const element of doc.querySelectorAll<HTMLElement>(
+    "[data-agent-native-node-id]",
+  )) {
+    const id = element.dataset.agentNativeNodeId;
+    if (!id) continue;
+    byId.set(id, byId.has(id) ? null : element);
+  }
+  return byId;
+}
+
 /** The one rendered element for `node` in a screen's preview, or null when it is missing or ambiguous. */
 function liveElementInPreview(
   preview: Window,
   node: CodeLayerNode,
+  elementsByNodeId?: ElementsByNodeId,
 ): HTMLElement | null {
   let doc: Document;
   try {
@@ -123,6 +145,8 @@ function liveElementInPreview(
     return null;
   }
   const stableId = node.dataAttributes["data-agent-native-node-id"];
+  const indexed = stableId ? elementsByNodeId?.get(stableId) : undefined;
+  if (indexed) return indexed;
   const selectors = [
     ...(stableId
       ? [`[data-agent-native-node-id="${CSS.escape(stableId)}"]`]
@@ -329,8 +353,9 @@ export function useEditorLayoutAndStructure({
         };
       }
       const targets: { id: string; element: Element }[] = [];
+      const elementsByNodeId = indexElementsByNodeId(preview);
       for (const node of nodes) {
-        const element = liveElementInPreview(preview, node);
+        const element = liveElementInPreview(preview, node, elementsByNodeId);
         if (!element) {
           return {
             status: "unmeasurable",

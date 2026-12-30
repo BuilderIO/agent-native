@@ -1,0 +1,498 @@
+diff --git a/packages/studio/src/hooks/useGsapScriptCommits.test.tsx b/packages/studio/src/hooks/useGsapScriptCommits.test.tsx
+index 46fca77..5ccdae4 100644
+--- a/packages/studio/src/hooks/useGsapScriptCommits.test.tsx
++++ b/packages/studio/src/hooks/useGsapScriptCommits.test.tsx
+@@ -44,6 +44,7 @@ import {
+   paintBackNewestStudioPendingEdit,
+ } from "../utils/studioPendingEdits";
+ import { observeGsapGesture } from "./gsapGestureOutcome";
++import { clickZoomFrames, clickZoomMutation } from "../player/components/clickZoom";
+ 
+ // ── applyPreviewSync (pure preview-sync decision) ────────────────────────────
+ 
+@@ -516,6 +517,30 @@ function mockFetchResult(over: Partial<MutationResult> = {}): void {
+ }
+ 
+ describe("a GSAP script commit", () => {
++  it("records click zooms as one undoable file edit and skips history on a rejected write", async () => {
++    const frames = clickZoomFrames([{ time: 1, x: 20, y: 30 }], {
++      duration: 3,
++      offset: 0,
++      rate: 1,
++      width: 100,
++      height: 100,
++    });
++    const mutation = clickZoomMutation("#a", 0, 3, frames);
++    const options = { label: "Zoom clicks" };
++    mockFetchResult();
++    const deps = renderCommitHook();
++    await deps.api.commitMutation(selection, mutation, options);
++    expect(deps.recordEdit).toHaveBeenCalledExactlyOnceWith(
++      expect.objectContaining({
++        label: "Zoom clicks",
++        files: { "index.html": { before: "BEFORE", after: "AFTER" } },
++      }),
++    );
++    mockFetchResult({ changed: false });
++    await deps.api.commitMutation(selection, mutation, options);
++    expect(deps.recordEdit).toHaveBeenCalledTimes(1);
++  });
++
+   it("counts as a pending edit from its call until it lands, so a quick Cmd+Z waits for it", async () => {
+     mockFetchResult();
+     const deps = renderCommitHook();
+diff --git a/packages/studio/src/player/components/KeyframeDiamondContextMenu.test.tsx b/packages/studio/src/player/components/KeyframeDiamondContextMenu.test.tsx
+index a7c2d4c..82fbaf7 100644
+--- a/packages/studio/src/player/components/KeyframeDiamondContextMenu.test.tsx
++++ b/packages/studio/src/player/components/KeyframeDiamondContextMenu.test.tsx
+@@ -51,6 +51,14 @@ function clickMenuItem(label: string, props: Partial<Record<string, unknown>>) {
+ }
+ 
+ describe("KeyframeDiamondContextMenu", () => {
++  it("opens the click log picker through the supplied recording action", () => {
++    const onZoomClicks = vi.fn();
++    const onClose = vi.fn();
++    clickMenuItem("Zoom clicks…", { onZoomClicks, onClose });
++    expect(onZoomClicks).toHaveBeenCalledTimes(1);
++    expect(onClose).toHaveBeenCalledTimes(1);
++  });
++
+   // Two animations can carry a keyframe at the same clip percentage. Dropping the
+   // property group / tween percentage / animation id here sends the mutation back
+   // to first-match-by-percentage, which retimes or deletes the wrong tween.
+diff --git a/packages/studio/src/player/components/KeyframeDiamondContextMenu.tsx b/packages/studio/src/player/components/KeyframeDiamondContextMenu.tsx
+index 339c4db..afe2a15 100644
+--- a/packages/studio/src/player/components/KeyframeDiamondContextMenu.tsx
++++ b/packages/studio/src/player/components/KeyframeDiamondContextMenu.tsx
+@@ -24,6 +24,7 @@ export interface KeyframeDiamondContextMenuState {
+ interface KeyframeDiamondContextMenuProps {
+   state: KeyframeDiamondContextMenuState;
+   onClose: () => void;
++  onZoomClicks?: (() => void) | undefined;
+   /** Omitted where this node cannot be deleted on its own (see the arc-waypoint
+    *  floor in removeMotionPathPointInScript): an entry that silently no-ops is
+    *  worse than no entry. */
+@@ -47,6 +48,7 @@ const DESTRUCTIVE_ITEM_CLS = `${menuClasses.row} text-danger-ink hover:bg-neutra
+ export function KeyframeDiamondContextMenu({
+   state,
+   onClose,
++  onZoomClicks,
+   onDelete,
+   onDeleteAll,
+   onEditEase,
+@@ -84,7 +86,8 @@ export function KeyframeDiamondContextMenu({
+     (onMoveToPlayhead ? 1 : 0) +
+     (onEditEase ? 1 : 0) +
+     (onCopyProperties ? 1 : 0) +
+-    (onDelete ? 1 : 0);
++    (onDelete ? 1 : 0) +
++    (onZoomClicks ? 1 : 0);
+   const { left, top } = placeMenu(pointAnchor(state.x, state.y), {
+     width: 200,
+     height: 10 + rows * 30 + 9,
+@@ -147,6 +150,20 @@ export function KeyframeDiamondContextMenu({
+         </button>
+       )}
+ 
++      {onZoomClicks && (
++        <button
++          type="button"
++          role="menuitem"
++          className={ITEM_CLS}
++          onClick={() => {
++            onZoomClicks();
++            onClose();
++          }}
++        >
++          Zoom clicks…
++        </button>
++      )}
++
+       {/* Delete */}
+       {onDelete && (
+         <button
+diff --git a/packages/studio/src/player/components/TimelineOverlays.tsx b/packages/studio/src/player/components/TimelineOverlays.tsx
+index 579da4e..2596e4f 100644
+--- a/packages/studio/src/player/components/TimelineOverlays.tsx
++++ b/packages/studio/src/player/components/TimelineOverlays.tsx
+@@ -1,3 +1,4 @@
++import { useClickZoom } from "./useClickZoom";
+ import { TimelineAudioGainOverlay } from "./AudioGainDialog";
+ import { useEffect, useMemo } from "react";
+ import type { TimelineElement } from "../store/playerStore";
+@@ -74,6 +75,7 @@ export function TimelineKeyframeMenuOverlay() {
+   useEffect(() => {
+     if (kfContextMenu && !element) setKfContextMenu(null);
+   }, [element, kfContextMenu, setKfContextMenu]);
++  const zoomClicks = useClickZoom(element);
+   if (!kfContextMenu || !element) return null;
+   const readCurrentElement = () =>
+     resolveTimelineContextElement({
+@@ -87,6 +89,7 @@ export function TimelineKeyframeMenuOverlay() {
+   return (
+     <KeyframeDiamondContextMenu
+       state={{ ...menu, element }}
++      onZoomClicks={zoomClicks}
+       onClose={() => setKfContextMenu(null)}
+       onDelete={(...args) => {
+         if (readCurrentElement()) overlay.onDeleteKeyframe?.(...args);
+@@ -154,6 +157,7 @@ export function TimelineClipMenuOverlay() {
+     if (clipContextMenu && !element) setClipContextMenu(null);
+   }, [element, clipContextMenu, setClipContextMenu]);
+   const { clipMenuItems } = overlay;
++  const zoomClicks = useClickZoom(element);
+   const hostItems = useMemo(
+     () => (element ? clipMenuItems?.(element) : undefined),
+     [clipMenuItems, element],
+@@ -188,7 +192,14 @@ export function TimelineClipMenuOverlay() {
+       onPaste={overlay.onPasteClip}
+       onDuplicate={overlay.onDuplicateClip}
+       canPaste={overlay.canPasteClip?.() ?? false}
+-      hostItems={hostItems}
++      hostItems={
++        zoomClicks
++          ? [
++              ...(hostItems ?? []),
++              { id: "zoom-clicks", label: "Zoom clicks…", onSelect: zoomClicks },
++            ]
++          : hostItems
++      }
+       splitShortcut={overlay.splitShortcut}
+     />
+   );
+diff --git a/packages/studio/src/player/components/clickZoom.test.ts b/packages/studio/src/player/components/clickZoom.test.ts
+new file mode 100644
+index 0000000..a5cdce8
+--- /dev/null
++++ b/packages/studio/src/player/components/clickZoom.test.ts
+@@ -0,0 +1,57 @@
++import { expect, it } from "vitest";
++import { clickZoomFrames, clickZoomMutation, parseClickLog } from "./clickZoom";
++
++it("imports sorted JSON and CSV data and rejects invalid logs", () => {
++  const clicks = parseClickLog("time,x,y\n2,80,40\n1,20,50", "video.csv");
++  expect(clicks).toEqual(
++    parseClickLog('[{"time":1,"x":20,"y":50},{"time":2,"x":80,"y":40}]', "video.json"),
++  );
++  expect(() => parseClickLog("time,x,y\n1,,20", "video.csv")).toThrow();
++  expect(() => parseClickLog("[]", "video.mp4")).toThrow();
++});
++
++it("merges bursts, keeps the first focus and returns to the original framing", () => {
++  const clicks = parseClickLog("time,x,y\n1,25,50\n1.1,75,0\n3,50,50", "video.csv");
++  const frames = clickZoomFrames(clicks, {
++    duration: 2,
++    offset: 0.5,
++    rate: 1,
++    width: 100,
++    height: 100,
++  });
++  expect(frames).toHaveLength(4);
++  expect(frames[1]?.properties).toEqual({ scale: 2, xPercent: 50, yPercent: 0 });
++  expect(frames.at(-1)?.properties).toEqual(frames[0]?.properties);
++  expect(frames[2]?.percentage).toBeCloseTo(45);
++});
++
++it("uses the native tween's per-segment easing with linear overall timing", () => {
++  const frames = clickZoomFrames([{ time: 0, x: 25, y: 25 }], {
++    duration: 2,
++    offset: 0,
++    rate: 1,
++    width: 100,
++    height: 100,
++  });
++  expect(clickZoomMutation("#recording", 10, 2, frames)).toMatchObject({
++    type: "add-with-keyframes",
++    targetSelector: "#recording",
++    position: 10,
++    duration: 2,
++    ease: "none",
++    easeEach: "power2.inOut",
++    keyframes: frames,
++  });
++  expect(frames[1]!.percentage).toBeGreaterThan(frames[0]!.percentage);
++});
++
++it("keeps the recording in frame when a click is near the edge", () => {
++  const frames = clickZoomFrames([{ time: 1, x: 100, y: 0 }], {
++    duration: 3,
++    offset: 0,
++    rate: 1,
++    width: 100,
++    height: 100,
++  });
++  expect(frames[1]?.properties).toEqual({ scale: 2, xPercent: -50, yPercent: 50 });
++});
+diff --git a/packages/studio/src/player/components/clickZoom.ts b/packages/studio/src/player/components/clickZoom.ts
+new file mode 100644
+index 0000000..ea190ee
+--- /dev/null
++++ b/packages/studio/src/player/components/clickZoom.ts
+@@ -0,0 +1,112 @@
++export function parseClickLog(text: string, filename: string) {
++  const content = text.trim();
++  const invalid = () => new Error("Choose a JSON or CSV click log with time, x and y columns.");
++  let rows: unknown;
++  if (/\.json$/i.test(filename)) {
++    try {
++      rows = JSON.parse(content);
++    } catch {
++      throw invalid();
++    }
++  } else if (/\.csv$/i.test(filename)) {
++    const [header, ...lines] = content.split(/\r?\n/);
++    if (
++      header
++        ?.split(",")
++        .map((value) => value.trim())
++        .join(",") !== "time,x,y"
++    )
++      throw invalid();
++    rows = lines.map((line) => {
++      const fields = line.split(",").map((value) => value.trim());
++      if (fields.length !== 3 || fields.some((value) => value === "")) throw invalid();
++      const [time, x, y] = fields.map(Number);
++      return { time, x, y };
++    });
++  }
++  if (!Array.isArray(rows) || rows.length === 0 || rows.length > 20_000) throw invalid();
++  return rows
++    .map((value: unknown) => {
++      if (typeof value !== "object" || value === null) throw invalid();
++      const { time, x, y } = value as Record<string, unknown>;
++      if (
++        typeof time !== "number" ||
++        typeof x !== "number" ||
++        typeof y !== "number" ||
++        ![time, x, y].every((number) => Number.isFinite(number) && number >= 0)
++      )
++        throw invalid();
++      return { time, x, y };
++    })
++    .sort((a, b) => a.time - b.time);
++}
++
++export function clickZoomFrames(
++  clicks: ReturnType<typeof parseClickLog>,
++  {
++    duration,
++    offset,
++    rate,
++    width,
++    height,
++  }: {
++    duration: number;
++    offset: number;
++    rate: number;
++    width: number;
++    height: number;
++  },
++) {
++  const groups: { first: number; last: number; x: number; y: number }[] = [];
++  for (const click of clicks) {
++    const time = (click.time - offset) / rate;
++    if (time < 0 || time >= duration || click.x > width || click.y > height) continue;
++    const previous = groups.at(-1);
++    if (previous && time - previous.last <= 0.85) {
++      previous.last = time;
++    } else {
++      groups.push({ first: time, last: time, x: click.x, y: click.y });
++    }
++  }
++
++  const normal = { scale: 1, xPercent: 0, yPercent: 0 };
++  return groups.flatMap(({ first, last, x, y }) => {
++    const start = Math.max(0, first - 0.25);
++    const end = Math.min(duration, last + 0.55);
++    const peak = Math.max(first, start + Math.min(0.12, (end - start) / 3));
++    const hold = Math.max(peak, end - 0.25);
++    const dx = 0.5 - x / width;
++    const dy = 0.5 - y / height;
++    const scale = Math.min(2, Math.max(1.5, 1 / (1 - 2 * Math.max(Math.abs(dx), Math.abs(dy)))));
++    const maxPan = 50 * (scale - 1);
++    const pan = (delta: number) => Math.max(-maxPan, Math.min(maxPan, 100 * scale * delta));
++    const zoom = { scale, xPercent: pan(dx), yPercent: pan(dy) };
++    const stops = [
++      { time: start, properties: normal },
++      { time: peak, properties: zoom },
++      ...(hold > peak ? [{ time: hold, properties: zoom }] : []),
++      { time: end, properties: normal },
++    ];
++    return stops.map(({ time, properties }) => ({
++      percentage: (100 * time) / duration,
++      properties,
++    }));
++  });
++}
++
++export function clickZoomMutation(
++  targetSelector: string,
++  position: number,
++  duration: number,
++  keyframes: ReturnType<typeof clickZoomFrames>,
++) {
++  return {
++    type: "add-with-keyframes",
++    targetSelector,
++    position,
++    duration,
++    keyframes,
++    ease: "none",
++    easeEach: "power2.inOut",
++  };
++}
+diff --git a/packages/studio/src/player/components/useClickZoom.ts b/packages/studio/src/player/components/useClickZoom.ts
+new file mode 100644
+index 0000000..9149657
+--- /dev/null
++++ b/packages/studio/src/player/components/useClickZoom.ts
+@@ -0,0 +1,132 @@
++import { useDomEditActionsContextOptional } from "../../contexts/DomEditContext";
++import { useStudioShellContextOptional } from "../../contexts/StudioContext";
++import { classifyPropertyGroup } from "@hyperframes/parsers/gsap-parser";
++import { fetchParsedAnimations, getAnimationsForElement } from "../../hooks/useGsapTweenCache";
++import { writeTargetSelector } from "../../hooks/gsapShared";
++import { resolveVideoAssetDimensions } from "../../utils/studioHelpers";
++import { authoredSrcPath, resolveMediaPreviewUrl } from "./thumbnailUtils";
++import { usePlayerStore, type TimelineElement } from "../store/playerStore";
++import { clickZoomFrames, clickZoomMutation, parseClickLog } from "./clickZoom";
++
++export function useClickZoom(element: TimelineElement | null) {
++  const editor = useDomEditActionsContextOptional();
++  const studio = useStudioShellContextOptional();
++  if (
++    !editor ||
++    !studio ||
++    studio.writeBlockedReason ||
++    !element ||
++    element.tag.toLowerCase() !== "video" ||
++    element.timelineLocked
++  )
++    return undefined;
++
++  return () => {
++    const { selectedElementId, timelineSessionEpoch, timelineProjectId } =
++      usePlayerStore.getState();
++    if (selectedElementId !== (element.key ?? element.id)) return;
++
++    const input = document.createElement("input");
++    input.type = "file";
++    input.accept = ".json,.csv";
++    input.setAttribute("aria-label", "Choose recording click log");
++    input.addEventListener(
++      "change",
++      async () => {
++        const file = input.files?.[0];
++        if (!file) return;
++        try {
++          const selection = await editor.buildDomSelectionForTimelineElement(element);
++          if (
++            !selection ||
++            selection.tagName.toLowerCase() !== "video" ||
++            selection.isInsideLockedComposition
++          ) {
++            throw new Error("Could not open the selected recording.");
++          }
++          const video = selection.element as HTMLVideoElement;
++          const source = resolveMediaPreviewUrl(
++            authoredSrcPath(element.src ?? ""),
++            studio.projectId,
++            window.location.origin,
++          );
++          const dimensions =
++            video.videoWidth && video.videoHeight
++              ? { width: video.videoWidth, height: video.videoHeight }
++              : source && (await resolveVideoAssetDimensions(source));
++          const targetSelector = writeTargetSelector(selection);
++          if (!dimensions || !targetSelector || element.duration <= 0 || element.loop) {
++            throw new Error("Could not read the recording’s size or playback range.");
++          }
++          if (file.size > 2_000_000) throw new Error("Choose a click log smaller than 2 MB.");
++          const keyframes = clickZoomFrames(parseClickLog(await file.text(), file.name), {
++            duration: element.duration,
++            offset: element.playbackStart ?? 0,
++            rate: element.playbackRate ?? 1,
++            ...dimensions,
++          });
++          const parsed = await fetchParsedAnimations(studio.projectId, selection.sourceFile);
++          const current = usePlayerStore.getState();
++          const clip = current.elements.find(
++            (entry) => (entry.key ?? entry.id) === selectedElementId,
++          );
++          if (
++            current.timelineProjectId !== timelineProjectId ||
++            current.timelineSessionEpoch !== timelineSessionEpoch ||
++            current.selectedElementId !== selectedElementId ||
++            !clip ||
++            clip.timelineLocked ||
++            clip.src !== element.src ||
++            clip.start !== element.start ||
++            clip.duration !== element.duration ||
++            clip.playbackStart !== element.playbackStart ||
++            clip.playbackRate !== element.playbackRate
++          )
++            return;
++          if (!keyframes.length)
++            throw new Error("No clicks fall within this recording’s visible range.");
++          if (!parsed) throw new Error("Could not read the recording’s keyframes.");
++          const animations = getAnimationsForElement(parsed.animations, selection, video);
++          const transformGroups = new Set(["position", "scale", "rotation"]);
++          const hasTransform = animations.some(
++            (animation) =>
++              animation.arcPath ||
++              animation.hasUnresolvedKeyframes ||
++              animation.hasUnresolvedVars ||
++              [
++                animation.properties,
++                animation.fromProperties,
++                ...(animation.keyframes?.keyframes.map((frame) => frame.properties) ?? []),
++              ].some((properties) =>
++                Object.keys(properties ?? {}).some((key) =>
++                  transformGroups.has(classifyPropertyGroup(key)),
++                ),
++              ),
++          );
++          if (hasTransform || (selection.computedStyles.transform ?? "none") !== "none") {
++            throw new Error(
++              "Remove the recording’s existing position, scale or rotation edits before zooming clicks.",
++            );
++          }
++          await editor.commitMutation(
++            clickZoomMutation(
++              targetSelector,
++              element.start - (element.parentCompositionStart ?? 0),
++              element.duration,
++              keyframes,
++            ),
++            { label: "Zoom clicks", softReload: true },
++            selection,
++          );
++        } catch (error) {
++          studio.showToast(
++            error instanceof Error ? error.message : "Could not zoom clicks.",
++            "error",
++          );
++        }
++      },
++      { once: true },
++    );
++    input.click();
++  };
++}
+diff --git a/packages/studio/src/utils/studioHelpers.ts b/packages/studio/src/utils/studioHelpers.ts
+index 06dcf0a..61a0244 100644
+--- a/packages/studio/src/utils/studioHelpers.ts
++++ b/packages/studio/src/utils/studioHelpers.ts
+@@ -458,6 +458,12 @@ export async function resolveDroppedAssetDimensions(
+     });
+   }
+ 
++  return resolveVideoAssetDimensions(src);
++}
++
++export function resolveVideoAssetDimensions(
++  src: string,
++): Promise<{ width: number; height: number } | null> {
+   return new Promise((resolve) => {
+     const video = document.createElement("video");
+     video.preload = "metadata";

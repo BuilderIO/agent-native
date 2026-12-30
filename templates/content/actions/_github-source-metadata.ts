@@ -7,6 +7,7 @@ import type {
 import {
   githubFolderWebUrl,
   type GitHubFolderLocation,
+  type GitHubSourceMode,
   type GitHubSourceProblemCode,
   type GitHubSourceSkipReason,
 } from "../shared/github-source.js";
@@ -42,7 +43,7 @@ export interface GitHubSourceState extends GitHubFolderLocation {
    */
   linkedOrgId: string | null;
   linkedAt: string;
-  mode: "view_only";
+  mode: GitHubSourceMode;
   headEtag: string | null;
   syncedCommitSha: string | null;
   syncedAt: string | null;
@@ -85,6 +86,37 @@ export interface GitHubSourceState extends GitHubFolderLocation {
   } | null;
   /** Lease held by the sync that's running, so two never overlap. */
   claim: { id: string; until: string } | null;
+  /**
+   * The branch Content's bot commits people's edits to, and its pull
+   * request, in a link for review. Each round is one branch and one pull
+   * request; a new round starts once the last pull request merges or closes.
+   */
+  outgoing?: GitHubOutgoingRound | null;
+}
+
+export interface GitHubOutgoingRound {
+  round: number;
+  branch: string;
+  /** The commit on the linked branch the round's branch starts from. */
+  baseCommitSha: string;
+  /** The round's last commit. */
+  headSha: string;
+  /** Null until the pull request opens, which the next send tries again. */
+  pullRequest: { number: number; url: string } | null;
+  at: string;
+  /**
+   * A commit the bot made but may not have moved the branch to yet, with
+   * what each row's record says once it has. The next send keeps it if the
+   * branch got there, and drops it if not.
+   */
+  pending?: GitHubPendingCommit | null;
+}
+
+export interface GitHubPendingCommit {
+  commitSha: string;
+  at: string;
+  /** Each row's sent version, by source row id, read with `readRowSent`. */
+  rows: Record<string, unknown>;
 }
 
 export function githubSourceId(databaseId: string, sourceTable: string) {
@@ -117,13 +149,23 @@ export function githubSourceMetadataRecord(state: GitHubSourceState) {
     titleField: "title",
     naturalKeyField: null,
     pushMode: "none",
-    pushModeLabel: "View only",
-    pushModeDescription:
-      "Rows follow the GitHub folder. Edit the files in GitHub; Content updates after each push.",
+    ...(state.mode === "review"
+      ? {
+          pushModeLabel: "Review",
+          pushModeDescription:
+            "Rows follow the GitHub folder and can be edited here. Each push merges with the edits people made.",
+          notes:
+            "Each Markdown file is a row. Its text, title and frontmatter columns can be edited; a push that changes what someone edited holds that row back.",
+        }
+      : {
+          pushModeLabel: "View only",
+          pushModeDescription:
+            "Rows follow the GitHub folder. Edit the files in GitHub; Content updates after each push.",
+          notes:
+            "Each Markdown file is a row. Frontmatter fields are read-only columns; Content-only columns and comments stay editable.",
+        }),
     readMode: "github-api",
     connectionId: state.connectionId,
-    notes:
-      "Each Markdown file is a row. Frontmatter fields are read-only columns; Content-only columns and comments stay editable.",
     github: state,
   };
 }
@@ -136,6 +178,45 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 
 function stringOrNull(value: unknown): string | null {
   return typeof value === "string" && value ? value : null;
+}
+
+function readOutgoingRound(value: unknown): GitHubOutgoingRound | null {
+  const round = asRecord(value);
+  if (
+    !round ||
+    typeof round.round !== "number" ||
+    typeof round.branch !== "string" ||
+    typeof round.baseCommitSha !== "string" ||
+    typeof round.headSha !== "string"
+  ) {
+    return null;
+  }
+  const pullRequest = asRecord(round.pullRequest);
+  return {
+    round: round.round,
+    branch: round.branch,
+    baseCommitSha: round.baseCommitSha,
+    headSha: round.headSha,
+    pullRequest:
+      pullRequest &&
+      typeof pullRequest.number === "number" &&
+      typeof pullRequest.url === "string"
+        ? { number: pullRequest.number, url: pullRequest.url }
+        : null,
+    at: typeof round.at === "string" ? round.at : "",
+    pending: readPendingCommit(round.pending),
+  };
+}
+
+function readPendingCommit(value: unknown): GitHubPendingCommit | null {
+  const pending = asRecord(value);
+  const rows = asRecord(pending?.rows);
+  return pending &&
+    rows &&
+    typeof pending.commitSha === "string" &&
+    typeof pending.at === "string"
+    ? { commitSha: pending.commitSha, at: pending.at, rows }
+    : null;
 }
 
 function readSkippedFiles(
@@ -191,7 +272,7 @@ export function readGitHubSourceState(
     linkedBy: typeof github.linkedBy === "string" ? github.linkedBy : "",
     linkedOrgId: stringOrNull(github.linkedOrgId),
     linkedAt: typeof github.linkedAt === "string" ? github.linkedAt : "",
-    mode: "view_only",
+    mode: github.mode === "review" ? "review" : "view_only",
     headEtag: stringOrNull(github.headEtag),
     syncedCommitSha: stringOrNull(github.syncedCommitSha),
     syncedAt: stringOrNull(github.syncedAt),
@@ -231,6 +312,7 @@ export function readGitHubSourceState(
       claim && typeof claim.id === "string" && typeof claim.until === "string"
         ? { id: claim.id, until: claim.until }
         : null,
+    outgoing: readOutgoingRound(github.outgoing),
   };
 }
 

@@ -5,10 +5,9 @@ import {
   getRequestUserName,
 } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
 import {
   attachableCommentImages,
   commentWriteByAgent,
@@ -21,9 +20,11 @@ import { notifyEditedCommentMentions } from "../server/lib/comment-notifications
 import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import {
-  mirrorDocumentComments,
-  prepareDocumentCommentMirror,
-} from "../server/lib/document-comment-mirror.js";
+  findDocumentComment,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "../server/lib/document-comment-store.js";
 import { firstRow } from "../server/lib/first-row.js";
 import {
   MAX_COMMENT_IMAGES,
@@ -80,19 +81,7 @@ export default defineAction({
     }
 
     const db = getDb();
-    const [comment] = await db
-      .select({
-        documentId: schema.documentComments.documentId,
-        threadId: schema.documentComments.threadId,
-        authorEmail: schema.documentComments.authorEmail,
-        content: schema.documentComments.content,
-        mentionsJson: schema.documentComments.mentionsJson,
-        attachmentsJson: schema.documentComments.attachmentsJson,
-      })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.id, args.id))
-      .limit(1);
-
+    const comment = await findDocumentComment(db, args.id);
     if (
       !comment ||
       (args.documentId && comment.documentId !== args.documentId)
@@ -146,67 +135,34 @@ export default defineAction({
             kept: readStoredCommentImages(comment.attachmentsJson),
             byAgent: commentWriteByAgent(ctx),
           });
-    const contentUpdates: Partial<typeof schema.documentComments.$inferInsert> =
-      {
-        updatedAt,
-        ...(args.content !== undefined ? { content: args.content } : {}),
-        ...(mentions !== undefined
-          ? {
-              mentionsJson: serializeStoredCommentMentions(mentions),
-            }
-          : {}),
-        ...(images !== undefined
-          ? { attachmentsJson: serializeStoredCommentImages(images) }
-          : {}),
-      };
-    const changesComment =
-      args.content !== undefined ||
-      args.mentions !== undefined ||
-      images !== undefined;
+    const contentUpdates = {
+      updatedAt,
+      ...(args.content !== undefined ? { content: args.content } : {}),
+      ...(mentions !== undefined
+        ? { mentionsJson: serializeStoredCommentMentions(mentions) }
+        : {}),
+      ...(images !== undefined
+        ? { attachmentsJson: serializeStoredCommentImages(images) }
+        : {}),
+    };
+    const { documentId, threadId } = comment;
 
     let webhookEvents = 0;
-    await prepareDocumentCommentMirror();
+    await prepareDocumentComments(comment.documentId);
     if (args.resolved !== undefined) {
       await db.transaction(async (tx) => {
         const root = firstRow(
-          await tx
-            .select({
-              id: schema.documentComments.id,
-              authorEmail: schema.documentComments.authorEmail,
-              content: schema.documentComments.content,
-              resolved: schema.documentComments.resolved,
-            })
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.id, comment.threadId),
-                eq(schema.documentComments.documentId, comment.documentId),
-              ),
-            )
-            .limit(1)
-            .for("update"),
+          await readDocumentCommentRows(
+            tx,
+            { documentId, ids: [threadId] },
+            "wait",
+          ),
         );
-        if (changesComment) {
-          await tx
-            .update(schema.documentComments)
-            .set(contentUpdates)
-            .where(
-              and(
-                eq(schema.documentComments.id, args.id),
-                eq(schema.documentComments.documentId, comment.documentId),
-              ),
-            );
-        }
-        const thread = await tx
-          .update(schema.documentComments)
-          .set({ resolved: args.resolved ? 1 : 0, updatedAt })
-          .where(
-            and(
-              eq(schema.documentComments.documentId, comment.documentId),
-              eq(schema.documentComments.threadId, comment.threadId),
-            ),
-          )
-          .returning({ id: schema.documentComments.id });
+        const thread = await readDocumentCommentRows(
+          tx,
+          { documentId, threadId },
+          "wait",
+        );
         if (args.resolved && root && !root.resolved) {
           webhookEvents = await enqueueCommentWebhooks(
             tx as unknown as ReturnType<typeof getDb>,
@@ -229,29 +185,29 @@ export default defineAction({
             },
           );
         }
-        await mirrorDocumentComments(
+        await saveDocumentComments(
           tx,
-          comment.documentId,
-          thread.map(({ id }) => id),
+          documentId,
+          thread.map((saved) => ({
+            ...saved,
+            ...(saved.id === args.id ? contentUpdates : {}),
+            resolved: args.resolved ? 1 : 0,
+            updatedAt,
+          })),
         );
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
       await db.transaction(async (tx) => {
-        const edited = await tx
-          .update(schema.documentComments)
-          .set(contentUpdates)
-          .where(
-            and(
-              eq(schema.documentComments.id, args.id),
-              eq(schema.documentComments.documentId, comment.documentId),
-            ),
-          )
-          .returning({ id: schema.documentComments.id });
-        await mirrorDocumentComments(
+        const edited = await readDocumentCommentRows(
           tx,
-          comment.documentId,
-          edited.map(({ id }) => id),
+          { documentId, ids: [args.id] },
+          "wait",
+        );
+        await saveDocumentComments(
+          tx,
+          documentId,
+          edited.map((saved) => ({ ...saved, ...contentUpdates })),
         );
       });
     }

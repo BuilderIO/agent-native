@@ -1,0 +1,432 @@
+{
+  "units": {
+    "rev:materialcraft:title": {
+      "h": "ec66648da2dc",
+      "t": "Avis sur MaterialCraft : une application gratuite pour créer des matériaux 3D, comparée à Substance 3D Designer"
+    },
+    "rev:materialcraft:edition": {
+      "h": "5b8f82afd649",
+      "t": "Testé en décembre 2026"
+    },
+    "rev:materialcraft:choice": {
+      "h": "207860f8b712",
+      "t": "Une alternative gratuite et open source à Substance 3D Designer"
+    },
+    "rev:materialcraft:reason": {
+      "h": "9380e77eb1ab",
+      "t": "**Créez une surface une seule fois et modifiez-la avec des curseurs.** Toute personne avec qui vous partagez le projet peut l’ouvrir dans un navigateur sans compte."
+    },
+    "rev:materialcraft:headline": {
+      "h": "5ff3b2d1aa32",
+      "t": "MaterialCraft vous semblera-t-il familier après Designer ?"
+    },
+    "rev:materialcraft:body": {
+      "h": "4b32f2b65d96",
+      "t": "**Vous reliez toujours des blocs pour créer un matériau et voir le résultat sur un modèle.** Vous pouvez transformer un réglage en curseur, mais vous ne pouvez pas envoyer ces commandes à Painter sous forme de fichier SBSAR."
+    },
+    "rev:materialcraft:result": {
+      "h": "e04179f2a42c",
+      "t": "Pour un mur simple ou une surface peinte, MaterialCraft couvre tout le processus. Vous pouvez créer le motif, le voir sur un modèle, le régler avec des curseurs et enregistrer les images nécessaires à un jeu ou à une application 3D."
+    },
+    "rev:materialcraft:snag": {
+      "h": "8ea8e6d795de",
+      "t": "**Certains blocs de bibliothèque échouent à des résolutions plus élevées.** Dirt 4 était l'un des motifs qui ne se rendait pas à 1024 pixels."
+    },
+    "rev:materialcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:materialcraft:tradeoff": {
+      "h": "c47391888c15",
+      "t": "**Choisissez Designer si vous devez ajuster un matériau dans une autre application.** Ses fichiers SBSAR conservent vos réglages de curseurs.\n\nMaterialCraft couvre les besoins de base avec une grande bibliothèque d’éléments prêts à l’emploi. Designer vous offre plus de liberté avec les polices."
+    },
+    "rev:materialcraft:takeaway": {
+      "h": "5010ad45f6a9",
+      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d'images terminées.** Gardez vos projets SBS d'origine dans Designer car les y ramener peut changer le fini ou briser les connexions entre blocs.\n\n**Restez avec Designer si les clients ont besoin de fichiers SBSAR ajustables.** C'est aussi plus sûr avec un délai serré, car simplifier un motif ou réduire sa taille ne réparera pas toujours un rendu échoué."
+    },
+    "rev:materialcraft:feedback": {
+      "h": "5a622464285f",
+      "t": "Designer vous donne plus de contrôle sur ce qui se passe après le partage d’un matériau. Comparez les 18 outils ci-dessous, notamment les curseurs qui restent fonctionnels dans une autre application."
+    },
+    "rev:materialcraft:desc": {
+      "h": "c009a38cdeaf",
+      "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
+    },
+    "rev:materialcraft:v.intro": {
+      "h": "1a3e1e7fee8a",
+      "t": "Une texture peut sembler correcte dans **MaterialCraft** tout en perdant des modifications quand votre collègue rouvre le projet dans Designer."
+    },
+    "rev:materialcraft:v.good[0]": {
+      "h": "cdd0e17d9cd3",
+      "t": "**Vous n’avez pas à tout créer vous-même.** MaterialCraft inclut une grande bibliothèque d’éléments prêts à relier et à régler."
+    },
+    "rev:materialcraft:v.good[1]": {
+      "h": "58b3dcc933f8",
+      "t": "**Un curseur peut modifier tout un mur.** Réduisez la taille des pierres et le motif se met à jour sur le modèle."
+    },
+    "rev:materialcraft:v.good[2]": {
+      "h": "31c968b6ed04",
+      "t": "**Vous pouvez partager un matériau sans payer l’application.** Vos collègues peuvent ouvrir le projet dans un navigateur sans compte."
+    },
+    "rev:materialcraft:v.bad[0]": {
+      "h": "9c7581695919",
+      "t": "**Les matériaux détaillés peuvent s’interrompre avec une erreur.** Certains blocs échouent quand un motif devient trop fin, et une personne qui a examiné le code n’a trouvé aucun réglage permettant d’augmenter la limite."
+    },
+    "rev:materialcraft:v.bad[1]": {
+      "h": "9888d12aba72",
+      "t": "**Les allers-retours avec Designer ne sont pas fiables.** Cinq projets sur 12 ont perdu des modifications et des connexions de blocs au retour, et trois autres avaient un aspect différent même lorsque les modifications ont survécu."
+    },
+    "rev:materialcraft:win.alt": {
+      "h": "2217bb9b3095",
+      "t": "Blocs reliés et carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
+    },
+    "rev:materialcraft:perf": {
+      "h": "2aaf0c35fe09",
+      "t": "Cette note concerne la version web de MaterialCraft, qui est celle installée par Get. L’application Mac de l’éditeur a ouvert, modifié et exporté le graphe plus vite, mais a également obtenu un D."
+    },
+    "rev:materialcraft:method[0][0]": {
+      "h": "1692883ed0a6",
+      "t": "Pour les fonctionnalités testées, nous avons utilisé l’édition web pour les projets Designer, et l’application Mac ainsi que son outil en ligne de commande pour le reste. Nous avons également consulté la documentation et le code source de ses créateurs."
+    },
+    "rev:materialcraft:method[1][0]": {
+      "h": "65e845ed1e97",
+      "t": "Nous avons créé et rendu le carreau émaillé avec l’outil en ligne de commande Mac de MaterialCraft (0.5.0), puis nous l’avons ouvert dans l’application Mac. Le même outil a rendu 163 éléments de la bibliothèque sur 180 en 1024 pixels et a échoué sur 17, dont Dirt 4."
+    },
+    "rev:materialcraft:method[2][0]": {
+      "h": "b777f48f0e70",
+      "t": "Le mur de pierre et l’aperçu rotatif montrent MaterialCraft dans un navigateur. MaterialCraft est également disponible sur Windows, Mac et Linux."
+    },
+    "rev:materialcraft:method[3][0]": {
+      "h": "93fd5bd676c5",
+      "t": "Toutes les lignes concernant Designer proviennent de la documentation d’Adobe."
+    },
+    "rev:materialcraft:method[4][0]": {
+      "h": "648fdc05115e",
+      "t": "Nous avons essayé 12 projets Designer dans l’édition web de MaterialCraft (0.5.0) et dans Designer 16.1.2, tous deux sur Mac."
+    },
+    "rev:materialcraft:method[5][0]": {
+      "h": "4be885fe516e",
+      "t": "Les 12 projets ont été créés et publiés par d’autres personnes. Cinq sont des métaux créés à partir des mêmes six blocs, avec des valeurs différentes."
+    },
+    "rev:materialcraft:method[6][0]": {
+      "h": "34b8dcc34bae",
+      "t": "Nous avons ouvert chaque projet dans MaterialCraft pendant 15 minutes, modifié une valeur, enregistré une copie au format SBS et ouvert cette copie dans Designer, à côté de l’original avec la même modification. En cours de test, nous avons fixé une limite de 30 minutes pour le recalcul après la modification."
+    },
+    "rev:materialcraft:method[7][0]": {
+      "h": "4476d96811ff",
+      "t": "Deux projets ont été retentés, car le premier essai s’est terminé sans résultat. Seul le deuxième essai est pris en compte. Les 12 projets se sont ouverts dans MaterialCraft, 7 copies sur 12 se sont ouvertes dans Designer avec notre modification conservée et sans réparation, et 4 de ces 7 ont semblé correctes à nos deux évaluateurs IA."
+    },
+    "rev:materialcraft:method[8][0]": {
+      "h": "1d5b98af0e2a",
+      "t": "Deux des 7 projets, une pierre et une rouille, montraient plus de détails que les originaux."
+    },
+    "rev:materialcraft:method[9][0]": {
+      "h": "65e7ac6af255",
+      "t": "MaterialCraft enregistre une taille d’image de 1024 px dans la copie. Les originaux n’en définissaient aucune, donc Designer les affiche en 256 px."
+    },
+    "rev:materialcraft:method[10][0]": {
+      "h": "d9774975625d",
+      "t": "Les évaluateurs n’étaient pas d’accord sur le dernier projet, un ensemble de planches en bois."
+    },
+    "rev:materialcraft:method[11][0]": {
+      "h": "1300de2b1ead",
+      "t": "Les cinq autres copies sont les métaux. Elles se sont ouvertes dans Designer sans les liens entre leurs blocs, et notre modification n’y était pas conservée."
+    },
+    "rev:materialcraft:method[12][0]": {
+      "h": "99828b566de0",
+      "t": "Dans MaterialCraft, leurs images spéculaires et de brillance étaient noires, alors que les originaux affichent des couleurs dans Designer."
+    },
+    "rev:materialcraft:method[13][0]": {
+      "h": "8b373096080f",
+      "t": "Nous n’avons pas noté l’apparence des sept autres projets dans MaterialCraft, car les deux applications n’étaient pas réglées sur la même taille d’image ni sur le même éclairage 3D. C’était notre erreur, et nous avons décidé d’exclure cette comparaison après avoir vu les réponses des évaluateurs."
+    },
+    "rev:materialcraft:method[14][0]": {
+      "h": "d77ce0934037",
+      "t": "SBS est le format propre à Designer : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
+    },
+    "rev:materialcraft:method[15][0]": {
+      "h": "71ca5762e775",
+      "t": "Les rapports de bugs illustrent des problèmes précis et ne comptent pas dans les notes des avis des utilisateurs."
+    },
+    "rev:materialcraft:compat.heading": {
+      "h": "40b7de4932a7",
+      "t": "Puis-je ouvrir mes projets Designer ?"
+    },
+    "rev:materialcraft:compat.body": {
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft peut changer la résolution d'un projet lors de l'enregistrement.** Ses créateurs ne promettent pas que chaque modification sera transférée en retour, et deux de nos copies sont revenues avec des détails plus fins parce que MaterialCraft a enregistré 1024 pixels là où les originaux n'en définissaient aucun."
+    },
+    "rev:materialcraft:compat.evidence": {
+      "h": "f34447b469e4",
+      "t": "Formats de fichiers de MaterialCraft"
+    },
+    "rev:materialcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous apportez"
+    },
+    "rev:materialcraft:compat.table.takeaway": {
+      "h": "e0741c9ec256",
+      "t": "**Les 12 projets Designer se sont tous ouverts, mais seuls 4 sont revenus avec le bon aspect.** Cinq ont perdu des modifications et des connexions de blocs, et un fichier .sbs a toujours besoin de son dossier de ressources séparé."
+    },
+    "rev:materialcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:materialcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:materialcraft:compat.table.row[0].c[0]": {
+      "h": "ee47f39c9b20",
+      "t": "7 sur 12 ont conservé les modifications, 4 semblaient corrects"
+    },
+    "rev:materialcraft:compat.table.row[0].c[1]": {
+      "h": "b62bdc518f2e",
+      "t": "Les 12 projets se sont ouverts, mais **cinq ont perdu des modifications et des connexions de blocs au retour vers Designer**. Sept ont conservé notre modification, et quatre d'entre eux avaient aussi l'apparence attendue."
+    },
+    "rev:materialcraft:compat.table.row[1].c[0]": {
+      "h": "8a160fdb8a84",
+      "t": "Impossible à ouvrir"
+    },
+    "rev:materialcraft:compat.table.row[1].c[1]": {
+      "h": "42c47c0c8e02",
+      "t": "MaterialCraft ne peut pas ouvrir un fichier SBSAR ni en créer un pour Painter ou le plug-in Substance d’un moteur de jeu. Si vous n’avez qu’un SBSAR publié, **demandez le projet SBS** pour pouvoir modifier les blocs."
+    },
+    "rev:materialcraft:story:ready-made-parts.heading": {
+      "h": "27338a62a6c7",
+      "t": "Dois-je dessiner chaque carreau à la main ?"
+    },
+    "rev:materialcraft:story:ready-made-parts.body": {
+      "h": "f8fa3560b3c8",
+      "t": "**Construisez une tuile et laissez le motif se répéter.** Dans ce motif verni, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi commencer avec un motif de bibliothèque. Certains, dont Dirt 4, n'ont pas réussi à se rendre à 1024 pixels."
+    },
+    "rev:materialcraft:story:ready-made-parts.img[0].alt": {
+      "h": "f46c83da3c61",
+      "t": "Blocs connectés au-dessus d’un carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[1].alt": {
+      "h": "2b23198f4728",
+      "t": "Carreaux verts à la finition émaillée sur une surface arrondie"
+    },
+    "rev:materialcraft:story:check-the-finish.heading": {
+      "h": "1eb999edae62",
+      "t": "Puis-je voir le rendu brillant d’un matériau sur un objet 3D ?"
+    },
+    "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
+      "h": "c9477262ba6d",
+      "t": "**Faites pivoter le cube pour voir où il accroche la lumière.** Les reflets se déplacent sur ses coins, ce qui rend la brillance plus facile à évaluer que dans la vue plate."
+    },
+    "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
+      "h": "07a7b0786156",
+      "t": "La vue plate permet mieux de repérer les répétitions du motif. L’aperçu 3D a son propre éclairage : le fini peut donc paraître différent dans votre scène."
+    },
+    "rev:materialcraft:story:share-a-material.heading": {
+      "h": "e93e100255f6",
+      "t": "Quelqu’un d’autre pourra-t-il modifier votre matériau plus tard ?"
+    },
+    "rev:materialcraft:story:share-a-material.b[0].t[0]": {
+      "h": "29058b5fc9b8",
+      "t": "**Partagez le projet MaterialCraft pour permettre à vos collègues de le modifier dans un navigateur sans compte.** Pour utiliser ses curseurs dans TextureCraft, ils doivent avoir installé les deux applications de bureau."
+    },
+    "rev:materialcraft:story:share-a-material.b[1].t[0]": {
+      "h": "d2fc98073e7d",
+      "t": "Un membre de votre équipe peut rendre le mur plus rugueux ou modifier l’espacement sans reconstruire le motif. Trois de ses curseurs contrôlent le nombre de pierres sur la largeur du mur, le grain de la surface et l’espace entre les pierres."
+    },
+    "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
+      "h": "748949bf1687",
+      "t": "Mur de pierre sur un cylindre et dans un aperçu à plat, à côté du graphe, avec Stones across réglé sur 11, Surface grain sur 0.55 et Gap width sur 2.50"
+    },
+    "rev:materialcraft:story:share-a-material.b[3].t[0]": {
+      "h": "24e807714acd",
+      "t": "MaterialCraft ne peut pas exporter de fichier SBSAR. Vous ne pouvez donc pas transmettre ces curseurs à quelqu’un qui utilise Substance 3D Painter ou un plug-in de moteur de jeu. Vous pouvez envoyer les images de texture finales à la place."
+    },
+    "rev:materialcraft:qa[0][0]": {
+      "h": "2a5b60a42237",
+      "t": "MaterialCraft est-elle vraiment gratuite ?"
+    },
+    "rev:materialcraft:qa[0][1]": {
+      "h": "00652b6857dc",
+      "t": "**Oui, et aucun compte n’est nécessaire.** Elle est open source sous licence MIT ou Apache 2.0. Designer est incluse dans la Substance 3D Collection d’Adobe à $59.99 par mois. Steam la propose aussi à $24.99 par mois avec l’offre Indie, ou à $199.99 en achat unique pour la version 2026."
+    },
+    "rev:materialcraft:qa[0][2]": {
+      "h": "77ad4c539476",
+      "t": "Tarifs de Substance 3D chez Adobe"
+    },
+    "rev:materialcraft:qa[1][0]": {
+      "h": "3fed46142496",
+      "t": "Puis-je utiliser les matériaux MaterialCraft dans Blender ou un moteur de jeu ?"
+    },
+    "rev:materialcraft:qa[1][1]": {
+      "h": "acd621e32caa",
+      "t": "**Oui, sous forme d’images.** Exportez la couleur de base, la normale, la rugosité, le métal et la hauteur, puis reliez-les dans votre application 3D. MaterialCraft peut aussi exporter au format MaterialX, pour les applications qui le prennent en charge."
+    },
+    "rev:materialcraft:qa[1][2]": {
+      "h": "da3bc1b6358c",
+      "t": "Formats exportés par MaterialCraft"
+    },
+    "rev:materialcraft:qa[2][0]": {
+      "h": "7bfee6dba687",
+      "t": "MaterialCraft peut-elle ouvrir un fichier SBSAR ?"
+    },
+    "rev:materialcraft:qa[2][1]": {
+      "h": "71432b4ac87e",
+      "t": "**Non. Demandez plutôt le projet SBS.** Un fichier SBSAR contient le matériau final et les curseurs choisis par son auteur, mais pas les blocs qui le composent."
+    },
+    "rev:materialcraft:qa[2][2]": {
+      "h": "681317bd2c7b",
+      "t": "Informations d’Adobe sur les fichiers SBSAR"
+    },
+    "rev:materialcraft:qa[3][0]": {
+      "h": "86b626dc4c32",
+      "t": "Quel fichier MaterialCraft dois-je envoyer à quelqu’un ?"
+    },
+    "rev:materialcraft:qa[3][1]": {
+      "h": "7393f6126015",
+      "t": "**Envoyez un fichier MCRAFT si la personne utilise MaterialCraft.** Il regroupe le projet et ses images. Un projet SBS stocke ses images dans un dossier séparé ; compressez donc ensemble le fichier SBS et ce dossier."
+    },
+    "rev:materialcraft:qa[3][2]": {
+      "h": "dd2966c06874",
+      "t": "Comment MaterialCraft enregistre les projets"
+    },
+    "rev:materialcraft:qa[4][0]": {
+      "h": "1d6f3f6128ff",
+      "t": "Puis-je ajouter des fonctionnalités à MaterialCraft ?"
+    },
+    "rev:materialcraft:qa[4][1]": {
+      "h": "16fd6a5d46c0",
+      "t": "**Oui, avec des mods, de petits modules complémentaires disponibles dans Apps & Mods.** “Find dead ends” signale les blocs qui ne mènent nulle part, et “Trace impact” montre les éléments qu’une modification affectera. Aucun des deux ne modifie votre matériau."
+    },
+    "rev:materialcraft:qa[4][2]": {
+      "h": "06b335fd52c4",
+      "t": "Parcourir les mods"
+    },
+    "rev:materialcraft:rep:fb[0].miss": {
+      "h": "0a4bb2f69677",
+      "t": "**Des motifs de bruit adaptés aux grandes tailles.**"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].text": {
+      "h": "b2b0894225b4",
+      "t": "certains bruits de la bibliothèque échouent à des échelles plus élevées"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:materialcraft:rep:fb[1].q[0].text": {
+      "h": "ee8558797768",
+      "t": "J’ai fait un peu de texturage avec Substance Designer et j’ai beaucoup aimé cette approche, mais je n’ai pas fait ce genre de travail 3D récemment."
+    },
+    "rev:materialcraft:rep:fb[1].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News, 4 juillet 2021"
+    },
+    "rev:materialcraft:note:publish-sbsar": {
+      "h": "c2f12ac8de71",
+      "t": "MaterialCraft enregistre plutôt ses propres fichiers MCMAT. Ses créateurs indiquent que TextureCraft est l’application qui les lit."
+    },
+    "rev:materialcraft:note:outside-fonts": {
+      "h": "3feff16122e0",
+      "t": "MaterialCraft utilise une police enregistrée avec le projet, mais ne propose aucune commande pour en ajouter une. Si la police est introuvable, elle est généralement remplacée par Liberation Mono, sans avertissement."
+    },
+    "rev:materialcraft:note:sbs-projects": {
+      "h": "9877ebca1a56",
+      "t": "Les 12 projets se sont tous ouverts, 7 sont revenus dans Designer avec leurs modifications intactes, et 4 correspondaient à l'aspect d'origine (cinq ont perdu des modifications et des connexions de blocs)."
+    },
+    "rev:materialcraft:note:adjust-in-painter": {
+      "h": "673d0ac308d7",
+      "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau TextureCraft si les deux applications sont installées. La version web les affiche uniquement."
+    },
+    "rev:materialcraft:note:ready-made-blocks": {
+      "h": "64cff94004ef",
+      "t": "À 1024 pixels, 163 éléments de bibliothèque se sont rendus proprement et 17 ont échoué, dont Dirt 4."
+    },
+    "rev:materialcraft:note:svg-artwork": {
+      "h": "c3f4e52400d8",
+      "t": "Designer et MaterialCraft n’affichent pas le texte d’un SVG, à moins de le convertir d’abord en formes. Designer ne prend pas non plus en charge les dégradés, et MaterialCraft n’affiche pas les images liées."
+    },
+    "rev:materialcraft:note:image-export": {
+      "h": "ef7b5c724323",
+      "t": "Designer et MaterialCraft enregistrent en PNG, TGA, EXR et dans d’autres formats. Dans l’application Mac, nous avons exporté une carte de hauteur en PNG 16 bits."
+    },
+    "rev:materialcraft:note:connected-blocks": {
+      "h": "118031331b5b",
+      "t": "Dans les deux applications, vous reliez des blocs pour créer un matériau."
+    },
+    "rev:materialcraft:note:3d-preview": {
+      "h": "0886aead9de7",
+      "t": "Les deux applications affichent le matériau sur un modèle pendant que vous travaillez."
+    },
+    "rev:materialcraft:note:value-functions": {
+      "h": "f5eaef58783f",
+      "t": "Calculez une valeur unique et utilisez-la où vous voulez."
+    },
+    "rev:materialcraft:note:fx-maps": {
+      "h": "630b990a3716",
+      "t": "Dispersez et répétez des formes selon des règles."
+    },
+    "rev:materialcraft:note:frames-and-comments": {
+      "h": "f4e31956c276",
+      "t": "Utilisez des cadres et des commentaires pour identifier les parties d’un grand projet."
+    },
+    "rev:materialcraft:note:navigation-pins": {
+      "h": "6b1eff67c9e4",
+      "t": "Passez d’un emplacement marqué à un autre."
+    },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "Adobe vend Designer dans la Substance 3D Collection à $59.99 par mois.\n\nSur Steam, l’offre Indie avec Designer et Painter coûte $24.99 par mois. Vous pouvez aussi **acheter directement la version 2026 pour $199.99**, avec des mises à jour jusqu’en mars 2027. Vérifié en décembre 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "Découvrez toutes les alternatives à Substance 3D Designer"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Un matériau en pierre dans Substance 3D Designer, représenté sous forme de blocs reliés, sur un cylindre et comme image à plat"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "e475e3e16be5",
+      "t": "**Sur Mac, Material Maker a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps le plus vite, devant MaterialCraft, Material Maker étant loin derrière.\n\nLe D à côté de Designer concerne l’application Mac MaterialCraft. Get installe la version web, plus lente, qui a également obtenu un D face à Material Maker."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "954b97b45b2a",
+      "t": "Trois tours sur un Mac en 4,096 × 4,096 pixels · 28 décembre 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "af614e13abe9",
+      "t": "Nous avons exécuté Substance 3D Designer 16.1.2, l’app Mac de MaterialCraft (0.5.0) et Material Maker 1.8 sur un Mac mini doté d’une puce M4, de 16 Go de mémoire et de macOS 26.6.2 le 28 décembre 2026. Les trois ont construit le même graphe et exporté les maps de couleur, de hauteur et de rugosité en 4,096 × 4,096 pixels au format PNG 8 bits. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche. Le même enregistreur d’écran a chronométré les trois. L’ouverture allait de l’appui sur Open au dernier changement à l’écran. La modification allait de l’application de la nouvelle valeur à la map de couleur terminée : le chiffre dans MaterialCraft, Entrée dans Designer et le premier mouvement du glissement dans Material Maker. L’export allait de l’appui sur Export jusqu’à ce que les fichiers soient écrits et que l’app annonce avoir terminé."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "029d12a3f483",
+      "t": "Avant les appuis chronométrés, un script a lu les commandes des deux apps gratuites, ce qui a pu les ralentir, surtout MaterialCraft. MaterialCraft et Designer ont utilisé une copie du graphe avec trois nœuds réglés sur 8 bits. Material Maker a utilisé un graphe équivalent avec sa propre précision, et sa vue 2D dessine à la taille de son panneau. À l’ouverture du graphe, Material Maker n’affiche que son aperçu 3D. Designer et MaterialCraft dessinent aussi l’image complète en 4096 pixels : le temps d’ouverture de Material Maker couvre donc moins de travail. Il s’agit d’un seul graphe bitmap, d’autres peuvent donc donner des résultats différents."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et tous les essais"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.s": {
+      "h": "6c968f0b846d",
+      "t": "MaterialCraft est sorti en novembre 2026. Il n’y a donc pas encore un mois complet de sorties à examiner."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "Nouveau"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "Aucun avis public pour l’instant."
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu d’avis"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "Un mur de pierre sur un cylindre et dans un aperçu plat à côté du graphe, avec Stones across réglé sur 11, Surface grain sur 0.55 et Gap width sur 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "Le graphe d’exemple Atomic et l’aperçu 3D du Rounded cube dans MaterialCraft. Régler Base Color sur cuivre et monter Metalness à 1 transforme le cube blanc en cuivre métallique brillant avec un relief pointillé, la vue 3D s’incline pour capter les reflets le long des coins, puis les réglages reviennent à la finition blanche."
+    }
+  }
+}

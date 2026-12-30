@@ -9,7 +9,7 @@ description: "server/plugins/의 시작 플러그인 — 무엇인지, 모든 �
 
 Nitro는 파일 시스템에서 플러그인을 자동으로 찾아냅니다. 별도의 등록이나 가져오기가 필요하지 않습니다. 파일은 알파벳 순서로 실행되므로 실행 순서는 파일 이름 접두사로 제어합니다.
 
-모든 에이전트 기반 앱은 기본적으로 두 개의 플러그인을 갖춥니다.
+모든 Agent-Native 앱은 기본적으로 두 개의 플러그인을 갖춥니다.
 
 ```text
 server/plugins/
@@ -53,7 +53,7 @@ export default createAuthPlugin({
 
 ## 에이전트 채팅 플러그인 {#agent-chat-plugin}
 
-`server/plugins/agent-chat.ts`는 앱의 액션, 시스템 프롬프트, 초기 도구 집합으로 에이전트 루프를 마운트합니다. 여러분의 앱을 에이전트 기반 앱으로 만들어 주는 플러그인이 바로 이것입니다.
+`server/plugins/agent-chat.ts`는 앱의 액션, 시스템 프롬프트, 초기 도구 집합으로 에이전트 루프를 마운트합니다. 여러분의 앱을 Agent-Native 앱으로 만들어 주는 플러그인이 바로 이것입니다.
 
 ```ts filename="server/plugins/agent-chat.ts"
 import { getOrgContext } from "@agent-native/core/org";

@@ -1,0 +1,205 @@
+diff --git a/packages/studio/src/player/components/ChapterMenu.test.ts b/packages/studio/src/player/components/ChapterMenu.test.ts
+new file mode 100644
+index 0000000..edfcef4
+--- /dev/null
++++ b/packages/studio/src/player/components/ChapterMenu.test.ts
+@@ -0,0 +1,23 @@
++import { expect, it } from "vitest";
++import { formatChapters } from "./ChapterMenu";
++import { deriveChapterSegments } from "./scrubberMarkers";
++
++it("copies the first chapter in each displayed second without changing the segments", () => {
++  const segments = deriveChapterSegments(
++    [0.5, 42.2, 42.8, 3602].map((time, i) => ({
++      id: String(i),
++      time,
++      kind: "scene",
++      label: ["Cut", "Walkthrough\n Part 1", "Detail", "End"][i]!,
++    })),
++    3700,
++  );
++  const original = structuredClone(segments);
++  expect(formatChapters(segments)).toBe("0:00 Intro\n0:42 Walkthrough Part 1\n1:00:02 End");
++  expect(segments).toEqual(original);
++});
++
++it("only lists Intro for an uncut video and nothing without a duration", () => {
++  expect(formatChapters(deriveChapterSegments([], 20))).toBe("0:00 Intro");
++  expect(formatChapters(deriveChapterSegments([], 0))).toBe("");
++});
+diff --git a/packages/studio/src/player/components/ChapterMenu.tsx b/packages/studio/src/player/components/ChapterMenu.tsx
+new file mode 100644
+index 0000000..5f4babb
+--- /dev/null
++++ b/packages/studio/src/player/components/ChapterMenu.tsx
+@@ -0,0 +1,107 @@
++import { Dialog } from "@base-ui/react/dialog";
++import { useState, type ComponentProps } from "react";
++import { Button } from "../../components/ui/Button";
++import { ContextMenu, MenuItem, popupSurface } from "../../components/ui/Menu";
++import { usePlayerStore } from "../store/playerStore";
++import { formatTime } from "../lib/time";
++import {
++  deriveChapterSegments,
++  deriveScrubberMarkers,
++  type ChapterSegment,
++} from "./scrubberMarkers";
++
++export function formatChapters(segments: readonly ChapterSegment[]) {
++  const lines = new Map<number, string>();
++  for (const { start, label } of segments) {
++    const second = Math.floor(start);
++    if (lines.has(second)) continue;
++    const stamp =
++      second >= 3600
++        ? `${Math.floor(second / 3600)}:${formatTime(second % 3600)}`
++        : formatTime(second).replace(/^0/, "");
++    lines.set(second, `${stamp} ${label.replace(/\s+/g, " ").trim()}`);
++  }
++  return [...lines.values()].join("\n");
++}
++
++export function ChapterMenu({
++  segments,
++  ...props
++}: ComponentProps<"div"> & {
++  segments?: readonly ChapterSegment[];
++}) {
++  const [text, setText] = useState("");
++  const [status, setStatus] = useState<"ready" | "copied" | "failed">("ready");
++
++  function open() {
++    const { elements, duration } = usePlayerStore.getState();
++    const chapters =
++      segments ?? deriveChapterSegments(deriveScrubberMarkers(elements, duration), duration);
++    setStatus("ready");
++    setText(formatChapters(chapters));
++  }
++
++  async function copy() {
++    try {
++      await navigator.clipboard.writeText(text);
++      setStatus("copied");
++    } catch {
++      setStatus("failed");
++    }
++  }
++
++  return (
++    <>
++      <ContextMenu
++        trigger={
++          <div
++            {...props}
++            onPointerDown={(event) => {
++              if (event.button === 2) event.stopPropagation();
++            }}
++          />
++        }
++        aria-label="Timeline"
++      >
++        <MenuItem
++          onPointerDown={(event) => event.stopPropagation()}
++          onClick={open}
++          disabled={segments?.length === 0}
++        >
++          Copy chapters
++        </MenuItem>
++      </ContextMenu>
++      {text && (
++        <Dialog.Root
++          defaultOpen
++          onOpenChange={(next) => {
++            if (!next) setText("");
++          }}
++        >
++          <Dialog.Portal onPointerDown={(event) => event.stopPropagation()}>
++            <Dialog.Backdrop className="fixed inset-0 z-150 bg-bg-0/60" />
++            <Dialog.Popup
++              className={`${popupSurface} fixed left-1/2 top-1/2 z-150 w-80 max-w-[92vw] -translate-x-1/2 -translate-y-1/2 p-4 shadow-menu text-text-0`}
++            >
++              <Dialog.Title className="text-step-14 font-semibold">Copy chapters</Dialog.Title>
++              <pre className="my-3 max-h-[50vh] overflow-auto rounded-md bg-input p-3 font-mono text-step-12 leading-6 whitespace-pre-wrap break-words select-text">
++                {text}
++              </pre>
++              {status === "failed" && (
++                <p role="alert" className="mb-3 text-step-11 text-danger-ink">
++                  Select the chapter list and copy it manually.
++                </p>
++              )}
++              <div className="flex justify-end gap-2">
++                <Dialog.Close render={<Button variant="ghost" />}>Close</Dialog.Close>
++                <Button variant="primary" onClick={copy} aria-live="polite">
++                  {status === "copied" ? "Copied" : "Copy"}
++                </Button>
++              </div>
++            </Dialog.Popup>
++          </Dialog.Portal>
++        </Dialog.Root>
++      )}
++    </>
++  );
++}
+diff --git a/packages/studio/src/player/components/PreviewSeekBar.tsx b/packages/studio/src/player/components/PreviewSeekBar.tsx
+index 9fd086b..9fc5c00 100644
+--- a/packages/studio/src/player/components/PreviewSeekBar.tsx
++++ b/packages/studio/src/player/components/PreviewSeekBar.tsx
+@@ -1,3 +1,4 @@
++import { ChapterMenu } from "./ChapterMenu";
+ import {
+   memo,
+   useCallback,
+@@ -356,7 +357,8 @@ function SeekRangeInput({
+         onTrackHover(null, null);
+       }}
+       onPointerMove={handlePointerMove}
+-      onPointerDown={() => {
++      onPointerDown={(event) => {
++        if (event.button !== 0) return;
+         settledRef.current = false;
+         draggingRef.current = true;
+         onDraggingChange(true);
+@@ -417,7 +419,7 @@ export const PreviewSeekBar = memo(function PreviewSeekBar({
+   };
+ 
+   return (
+-    <div className="hf-scrubber-seek">
++    <ChapterMenu segments={segments} className="hf-scrubber-seek">
+       <MarkerRow
+         markers={markers}
+         duration={duration}
+@@ -469,6 +471,6 @@ export const PreviewSeekBar = memo(function PreviewSeekBar({
+           }
+         />
+       </div>
+-    </div>
++    </ChapterMenu>
+   );
+ });
+diff --git a/packages/studio/src/player/components/TimelineRuler.tsx b/packages/studio/src/player/components/TimelineRuler.tsx
+index d7044f2..eb4bb41 100644
+--- a/packages/studio/src/player/components/TimelineRuler.tsx
++++ b/packages/studio/src/player/components/TimelineRuler.tsx
+@@ -1,3 +1,4 @@
++import { ChapterMenu } from "./ChapterMenu";
+ import { memo, type RefObject } from "react";
+ import { useSettledScrollLeft } from "./useSettledScrollLeft";
+ import type { TimelineTheme } from "./timelineTheme";
+@@ -137,7 +138,7 @@ export const TimelineRuler = memo(function TimelineRuler({
+           vertically. Opaque background (plus the label-column corner block) so clips
+           scrolling underneath don't bleed through; z-index sits above the track
+           rows and drag overlays but below the playhead (z 100). */}
+-      <div
++      <ChapterMenu
+         className="sticky top-0 flex"
+         style={{ height: RULER_H, width: contentOrigin + trackContentWidth, zIndex: 70 }}
+       >
+@@ -207,7 +208,7 @@ export const TimelineRuler = memo(function TimelineRuler({
+             />
+           )}
+         </div>
+-      </div>
++      </ChapterMenu>
+     </>
+   );
+ });

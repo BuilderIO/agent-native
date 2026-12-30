@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "DeckCraft 리뷰: 2027년에 PowerPoint를 대체할 수 있을까요?"
+    },
+    "rev:deckcraft:edition": {
+      "h": "f0fd76c5043c",
+      "t": "2026년 12월 테스트 기준입니다. 파일 및 속도 등급은 Get으로 설치되는 웹 버전을 기준으로 합니다."
+    },
+    "rev:deckcraft:choice": {
+      "h": "2dec089f6d2f",
+      "t": "Microsoft PowerPoint를 대체하는 무료 오픈소스 앱"
+    },
+    "rev:deckcraft:reason": {
+      "h": "34e5ffbf01e2",
+      "t": "DeckCraft는 PowerPoint 사용자에게 익숙한 위치에 탭과 발표자 노트를 배치합니다. **직접 만든 슬라이드로 리허설해 보세요.** 글꼴과 애니메이션이 달라질 수 있습니다."
+    },
+    "rev:deckcraft:headline": {
+      "h": "41d12b489e98",
+      "t": "PowerPoint 사용자도 익숙하게 느낄까요?"
+    },
+    "rev:deckcraft:body": {
+      "h": "b24e021fb6d8",
+      "t": "**슬라이드 정렬기는 PowerPoint와 매우 비슷하게 작동합니다.** 슬라이드를 순서대로 드래그한 뒤 슬라이드를 열어 제목을 편집하거나 아래에 발표자 노트를 추가하세요."
+    },
+    "rev:deckcraft:result": {
+      "h": "d5d76af82f34",
+      "t": "20분이 아니라 10분밖에 없다면 건너뛸 수 있는 슬라이드를 숨기세요. 더 긴 발표를 위해 덱에는 여전히 남아 있을 것입니다."
+    },
+    "rev:deckcraft:snag": {
+      "h": "89cf60aa50c8",
+      "t": "**일부 슬라이드는 편집 내용이 PowerPoint로 돌아갔는데도 발표용 컴퓨터에서 다르게 보였습니다.**"
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft는 일부 PowerPoint 애니메이션만 지원합니다.** 단계별로 쌓이는 슬라이드는 단계를 잃을 수 있습니다.\n\nDeckCraft는 코딩 에이전트가 슬라이드를 편집할 수 있게 하는 MCP 서버를 나열합니다. DeckCraft는 .pptm 파일을 열 수 없으므로 PowerPoint 매크로에는 여전히 PowerPoint가 필요합니다."
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "ecb440232039",
+      "t": "DeckCraft는 직접 작성하는 발표에 맞습니다. 회사 서체가 필요하다면 폰트를 설치한 Mac 앱을 사용하세요.\n\n**비디오, 복잡한 애니메이션, 동료가 업데이트해야 하는 차트에는 PowerPoint를 유지하세요.** 차트는 데이터를 잃은 뒤에도 멀쩡해 보일 수 있습니다."
+    },
+    "rev:deckcraft:feedback": {
+      "h": "615e661943df",
+      "t": "여기에 인용한 GitHub 이슈는 사용자가 겪은 문제를 설명합니다. 사용자 피드백 등급에는 반영되지 않습니다."
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft는 직접 작성한 발표 자료를 위한 무료 오픈 소스 편집기입니다. 탭, 미리 보기, 발표자 노트가 PowerPoint와 비슷한 위치에 있습니다. 발표 자료에 넣은 동영상과 복잡한 애니메이션은 리허설이 필요하며, 웹 버전에서는 컴퓨터에 설치된 글꼴을 사용할 수 없습니다."
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "daf140be2341",
+      "t": "**DeckCraft**는 PowerPoint 사용자에게 익숙한 위치에 슬라이드와 발표자 노트를 배치합니다. 특히 프레젠테이션에 맞춤 글꼴이나 애니메이션이 포함되어 있다면 발표 전에 리허설을 해보세요."
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "5574ede02ceb",
+      "t": "**일상적인 편집은 찾느라 시간을 많이 들이지 않아도 됩니다.** 슬라이드에서 제목을 다시 쓰고 슬라이드 정렬 보기에서 발표 자료의 순서를 바꿀 수 있습니다."
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**발표자 노트를 바로 볼 수 있습니다.** 작성하는 동안 슬라이드 바로 아래에 표시되므로 긴 설명을 화면에서 치워 둘 수 있습니다."
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "212ebd1a767f",
+      "t": "**계정이나 구독 없이 사용할 수 있습니다.** 데스크톱 앱은 Mac, Windows, Linux에서 오프라인으로 작동합니다. 기본 제공 AI 어시스턴트는 없습니다."
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "b8bd65ba52ae",
+      "t": "**회사 글꼴은 달라질 수 있습니다.** 여기서 설치하는 버전은 컴퓨터에 있는 글꼴을 사용할 수 없습니다. Mac용 DeckCraft에서는 사용할 수 있습니다."
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "03d9d9b64fe4",
+      "t": "**임베디드 데이터가 있는 차트를 편집하면 Excel 통합 문서를 지울 수 있습니다.** DeckCraft 자체 테스트에서는 차트를 편집한 뒤 임베디드 데이터가 사라진 것을 발견했습니다."
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "951d4365636e",
+      "t": "**충돌, 재생되지 않는 동영상, 청중 화면에 표시되는 발표자 노트가 보고되었습니다.**"
+    },
+    "rev:deckcraft:v.bad[3]": {
+      "h": "252e6cb76583",
+      "t": "**직접 저장해야 합니다.** DeckCraft는 앱이 갑자기 종료된 뒤 작업을 복구할 수 있지만, 작업 중 자동으로 저장하지는 않습니다."
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "DeckCraft의 여행 슬라이드쇼. 왼쪽에 슬라이드 미리 보기가 있고 가운데에는 제목 슬라이드가 열려 있습니다"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft의 NASA 표지 슬라이드."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "c6e1226f791d",
+      "t": "발표자 창, 유인물 인쇄, PDF 옵션, 글꼴 대체에 관한 설명은 Mac 앱 기준입니다. DeckCraft 0.21.0 웹 테스트에서는 Mac의 헤드리스 Chromium에서 웹 앱을 로컬로 실행했습니다. 같은 문구의 HTML과 일반 텍스트를 먼저 빈 텍스트 상자에서, 그다음 제목을 선택한 상태에서 제공했습니다. HTML에는 굵게, 기울임꼴, 링크, 글머리 기호 두 개가 포함되었습니다. 결과는 저장된 웹 파일이 아니라 화면에서 확인했습니다. Mac 앱에서는 HTML과 일반 텍스트 외에 리치 텍스트도 함께 제공해 빈 텍스트 상자에 붙여넣고 저장된 파일을 확인했습니다. 오른쪽 클릭 Paste 뒤에는 앱을 종료했다가 프레젠테이션을 다시 열었습니다. 동영상은 웹 편집기의 일반 텍스트를 보여줍니다. 영어 전용 메뉴는 DeckCraft 0.20을 가리킵니다."
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026년 12월 23일, PowerPoint for Mac 16.118에서 매크로, 서체 변경, 유인물 인쇄를 시험했습니다. 12월 24일에는 그곳에서 그림과 차트를 추가했습니다. Google의 PowerPoint 비교 안내에 따르면 SharePoint 또는 OneDrive에서 여러 사람이 함께 프레젠테이션을 편집할 수 있습니다. 저희가 직접 시험하지는 않았습니다."
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "확인한 12개월 모두 Homebrew에 PowerPoint for Mac의 새 버전이 등록되어 있습니다."
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "56024dd3216f",
+      "t": "DeckCraft 웹 버전은 공개된 PowerPoint 파일 19개 중 12개에서 세 가지 단계를 모두 통과했습니다. DeckCraft에서 12개가 제대로 보였고, 19개 모두 저희 편집 내용이 반영된 상태로 PowerPoint에서 열렸으며, 그중 18개가 PowerPoint에서 제대로 보였습니다."
+    },
+    "rev:deckcraft:method[5][0]": {
+      "h": "205a8c521444",
+      "t": "AI 모델 두 개가 각 프레젠테이션 파일의 슬라이드 다섯 장씩을 평가했으며, 모든 슬라이드를 확인한 것은 아닙니다. 두 모델의 평가가 다르면 세 번째 모델이 결정했습니다. 실패한 프레젠테이션 파일 일곱 개 중 두 개는 그림 하나 때문에만 실패했고, 그 판단은 2대 1로 갈렸습니다. 20개를 테스트할 계획이었지만, 그림 사용 권리와 비공개 정보 확인을 통과한 파일이 너무 적었습니다. 웹 버전은 Arial 같은 일부 설치된 서체를 대체했고, 테스트에서는 Rescan Installed Fonts 버튼을 눌러도 아무것도 불러오지 못했습니다. 서체가 다르다는 사실만으로는 오류로 보지 않았으며, 서체가 실패 원인이었는지도 확인할 수 없었습니다."
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "발표 자료를 돌려보내기 전에 무엇을 확인해야 하나요?"
+    },
+    "rev:deckcraft:compat.body": {
+      "h": "0179455dd769",
+      "t": "**동료에게 차트의 숫자를 바꿔 달라고 하세요.** 차트를 업데이트하는 데 필요한 스프레드시트가 없어져도 차트는 여전히 제대로 보일 수 있습니다."
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "포함된 통합 문서에 대한 DeckCraft 테스트"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비물"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "195ac04782c2",
+      "t": "**차트를 편집하면 연결된 Excel 통합 문서가 제거될 수 있습니다.**"
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 사항"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "5481e0f8ba0f",
+      "t": "두 앱 모두 19개 중 12개가 제대로 보였습니다"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "8f0ffaa2ecb7",
+      "t": "덱 19개 모두 저희 편집 내용을 유지했고, 18개는 PowerPoint에서 제대로 보였습니다. 19개 중 7개는 DeckCraft 웹 편집기 자체에서 다르게 보였습니다."
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "c0a3d0212a5c",
+      "t": "차트 데이터가 사라질 수 있음"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "02f330649228",
+      "t": "DeckCraft 자체 테스트에서 차트를 편집하면 **내장된 Excel 통합 문서가 제거될 수 있어서** 동료들이 숫자를 바꿀 수 없게 됩니다."
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "일부 내용이 손실된 채 열림"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "7107d74f860e",
+      "t": "**애니메이션과 링크가 사라질 수 있습니다.** 중요한 .ppt 파일은 먼저 PowerPoint에서 .pptx로 변환하세요."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "e28bdbc07153",
+      "t": "**발표자 한 명이 청중 디스플레이에서 발표자 노트를 봤습니다.** DeckCraft는 노트를 별도 창에서 열므로 화면을 공유할 때 그 위치가 중요합니다.\n\n슬라이드 전환은 PowerPoint와 같은 탭에 있지만, 일부는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 나고 Linux에서는 비디오가 시작되지 않았다고 보고했습니다."
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "NASA 슬라이드 위에 열린 PowerPoint for Mac의 전환 탭"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "NASA 슬라이드 위에 열린 DeckCraft의 전환 탭"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA와 STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "Touch Bar에서 충돌"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "Linux에서 동영상"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "공유 화면에 표시된 노트"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "애니메이션 효과"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "동영상 및 발표자 보기"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "7c18f7133c10",
+      "t": "내 PowerPoint 제목이 여전히 들어갈까요?"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "c0db9cc621f6",
+      "t": "**다른 글꼴을 사용하면 제목이 두 번째 줄로 밀릴 수 있습니다.** 슬라이드 정렬 보기에서는 제목이 너무 빽빽한 부분을 쉽게 찾을 수 있지만, 작은 레이블은 확대해서 확인하세요.\n\n선택 사항인 Flag overflow 모드는 상자 밖으로 넘친 텍스트를 찾아줍니다. 결과를 클릭하면 해당 슬라이드로 이동해 상자가 선택됩니다.\n\nDeckCraft는 아랍어나 히브리어 문자가 네모 상자로 표시될 수 있다고 경고합니다. Mac에서는 별도의 데스크톱 앱이 설치된 글꼴을 사용하지만, 한 사용자는 여전히 아랍어 글꼴에서 문제를 겪었습니다."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "PowerPoint for Mac에서 미리 보기 격자로 표시한 NASA 발표 자료"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft에서 미리 보기 격자로 표시한 NASA 발표 자료"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 및 STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "인식되지 않는 글꼴"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft의 웹 글꼴 및 언어 지원"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "37bd714e1f36",
+      "t": "기존 덱 중 얼마나 재사용할 수 있을까요?"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "d11bca60baa6",
+      "t": "**웹 버전은 일반 텍스트만 붙여넣습니다.** Command-V를 누르면 굵게, 링크, 글머리 기호가 사라집니다.\n\n**Mac 앱은 Command-V나 오른쪽 클릭 Paste로 굵게와 기울임꼴을 유지하지만**, 링크와 글머리 기호는 일반 텍스트가 됩니다."
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "Mac용 PowerPoint에서 NASA 슬라이드의 텍스트 상자를 선택한 모습"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "DeckCraft에서 NASA 슬라이드의 텍스트 상자를 선택한 모습"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 및 STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "붙여넣기 버튼"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "그림 붙여넣기"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "창 사이에서 복사하기"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "DeckCraft를 한국어로 사용할 수 있나요?"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "2c8d79426837",
+      "t": "다른 언어로 슬라이드를 작성할 수 있지만, 확인한 버전의 메뉴는 영어만 지원했습니다. 이후 버전에 추가될 독일어는 코드에 반영된 상태입니다."
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "DeckCraft 0.20에서 지원하는 언어"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "DeckCraft를 오프라인에서 사용할 수 있나요?"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "네, 데스크톱 앱은 가능합니다. 브라우저 버전은 컴퓨터에 설치된 글꼴을 사용할 수 없고 자체 글꼴도 두 개뿐이라, 아랍어와 히브리어 같은 문자 체계가 네모 상자로 표시될 수 있습니다."
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "DeckCraft의 언어 지원 공백 목록"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft에서 이전 버전의 .ppt 파일을 열 수 있나요?"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "네, 하지만 최신 파일보다 더 많은 내용이 손실됩니다. 애니메이션과 링크도 사라집니다. 중요한 파일은 먼저 PowerPoint에서 변환하고 복사본으로 작업하세요."
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": "DeckCraft에서 .ppt 파일을 열 때 사라지는 항목"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "0808b9fef99b",
+      "t": "**사양이 높지 않은 노트북에서의 실행**과 스크립트로 편집할 수 있는 옵션."
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "39e3d95a6bdc",
+      "t": "**비공개 발표자 노트.** GitHub 리포트에는 노트가 공유 화면에 표시된 사례가 보고되었으며, 위 집계에는 포함되지 않습니다."
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "성능이 낮은 노트북에서 늘 파워포인트 발표를 해야 하는데, DeckCraft가 LibreOffice보다 훨씬 잘 실행된다고 말할 수 있어요"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft를 만들어 주셔서 감사합니다. CLI도 쉽게 스크립트로 작성할 수 있게 해 주셔서 고맙습니다."
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "발표자 모드를 사용하면서 슬라이드 전용 화면만 공유해도 발표자 노트 창이 공유 화면에 함께 표시됩니다"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "943ecd89c86e",
+      "t": "DeckCraft는 PPTX 파일을 열고 저장하지만, 편집 과정에서 임베디드 차트 데이터와 일부 애니메이션을 잃을 수 있습니다."
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "DeckCraft 파일을 번갈아 편집하세요."
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "DeckCraft는 PPTM 파일을 지원하지 않습니다."
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "DeckCraft에서 슬라이드 레이아웃을 사용해 연속된 슬라이드에 같은 구조를 적용하세요."
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "8b437225fd84",
+      "t": "DeckCraft는 노트를 별도 창으로 엽니다. 시작하기 전에 본인 화면으로 옮기세요."
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "9145eac147fd",
+      "t": "PDF에 발표자 노트를 포함할 수 있습니다."
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "DeckCraft에서 슬라이드를 숨기면 삭제하지 않고 발표에서 제외할 수 있습니다."
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "a3126e4eb830",
+      "t": "레이아웃을 선택한 다음 열린 뷰어에서 인쇄를 마무리하세요."
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "DeckCraft의 슬라이드에 댓글을 남기세요."
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "66b2b0c29ef1",
+      "t": "일부 효과는 DeckCraft에서 다르게 보입니다."
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "f419f559bfe9",
+      "t": "DeckCraft는 서체를 한 번에 하나씩 바꾸므로, 작은 레이블은 따로 변경해야 합니다."
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal에는 데스크톱 PowerPoint가 포함되며 월 $9.99 또는 연 $99.99입니다. **웹용 PowerPoint는 무료입니다.** 2026년 12월 확인."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint 대안 비교"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Mac용 PowerPoint에서 열린 NASA 은하 슬라이드. 위쪽에는 리본 메뉴가 있고 왼쪽에는 축소판이 표시됩니다."
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Mac용 PowerPoint에서 열린 NASA 발표 자료의 은하 슬라이드. 위쪽에는 리본 메뉴가 있고 왼쪽에는 축소판, 아래쪽에는 노트가 표시됩니다."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Mac용 PowerPoint에서 열린 NASA 발표 자료의 표지."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Mac용 PowerPoint에서 은하 슬라이드 제목을 선택한 모습. 리본 메뉴에 글꼴이 표시됩니다."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Mac용 PowerPoint에서 NASA 프레젠테이션의 슬라이드 31개를 격자로 표시한 모습."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac용 PowerPoint의 전환 탭에서 은하 슬라이드에 페이드를 선택한 모습."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint 파일을 여는 완전한 무료 오피스 제품군을 찾는다면"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone 또는 iPad에서 세련된 발표 자료를 만들고 싶다면"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "19개 파일에서 명확한 결과를 확인했습니다."
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "두 앱 모두 이미지와 차트를 추가할 수 있습니다. Mac용 PowerPoint에서는 숫자를 바꾸자 차트가 업데이트됐습니다. DeckCraft는 차트의 원본 데이터 편집을 일부만 지원합니다."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "두 앱 모두 테마나 슬라이드 마스터로 프레젠테이션 전체의 색상, 글꼴, 레이아웃을 설정할 수 있습니다."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "두 앱 모두 도형 안에 글자를 입력하고, 정렬하고, 앞뒤 순서를 지정할 수 있습니다."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "두 앱 모두 슬라이드에 표를 삽입하고 셀을 직접 편집할 수 있습니다."
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft 웹 편집기에서 NASA 덱의 7번 슬라이드로, 제목과 글머리가 다시 줄바꿈되었지만 여전히 읽을 수 있는 모습"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft에 내장된 Northern Lights 덱을 슬라이드 정렬 보기에서 본 모습입니다. Flag overflow는 1번 슬라이드에서 높이가 너무 큰 텍스트 상자 하나를 표시합니다. 이를 클릭하면 해당 부제목이 선택된 상태로 슬라이드가 열리고, 두 번째 줄은 상자 아래에 표시됩니다. 그러면 슬라이드 목록으로 돌아갑니다."
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**아주 긴 덱의 PDF를 가장 빨리 만든 것은 PowerPoint였으며, Open Slide보다도 빨랐습니다.** DeckCraft 웹 버전은 크게 뒤처졌습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 약간 빨랐고, 덱을 먼저 연 것은 PowerPoint였습니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Northern Lights 제목 슬라이드가 한 줄에 표시되는 DeckCraft 웹 편집기에서 제목을 키우면 슬라이드와 축소판 모두에서 제목이 두 줄로 밀려나고, 실행 취소하면 한 줄 제목으로 복원됩니다"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights 덱의 DeckCraft 웹 편집기에서 Transitions 탭이 슬라이드 1에 Push 전환을 적용하고 Duration을 0.7s에서 1s로 바꾸며, 실행 취소하고 Home 탭을 열면 시작 화면으로 복원됩니다"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
+    }
+  }
+}

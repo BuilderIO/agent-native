@@ -1,3 +1,4 @@
+export * from "./AppIntegrationPage.js";
 export * from "./BuilderIntegrationPage.js";
 export * from "./channel-extensions.js";
 export { channelIcon, type ChannelIcon } from "./channel-icons.js";

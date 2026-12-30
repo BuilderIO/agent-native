@@ -1,0 +1,19 @@
+app,task,round,ms
+MuseScore Studio,Open a 240-measure MusicXML score,1,1055.6
+MuseScore Studio,Open a 240-measure MusicXML score,2,1055.2
+MuseScore Studio,Open a 240-measure MusicXML score,3,1055.0
+MuseScore Studio,Transpose the whole score up a major third,1,336.0
+MuseScore Studio,Transpose the whole score up a major third,2,327.4
+MuseScore Studio,Transpose the whole score up a major third,3,335.6
+MuseScore Studio,Export the transposed score as MIDI,1,281.8
+MuseScore Studio,Export the transposed score as MIDI,2,280.4
+MuseScore Studio,Export the transposed score as MIDI,3,281.0
+LilyPond and Frescobaldi,Open a 240-measure MusicXML score,1,11602.5
+LilyPond and Frescobaldi,Open a 240-measure MusicXML score,2,11673.2
+LilyPond and Frescobaldi,Open a 240-measure MusicXML score,3,11410.8
+LilyPond and Frescobaldi,Transpose the whole score up a major third,1,13464.0
+LilyPond and Frescobaldi,Transpose the whole score up a major third,2,13472.0
+LilyPond and Frescobaldi,Transpose the whole score up a major third,3,13807.4
+LilyPond and Frescobaldi,Export the transposed score as MIDI,1,6088.1
+LilyPond and Frescobaldi,Export the transposed score as MIDI,2,6253.6
+LilyPond and Frescobaldi,Export the transposed score as MIDI,3,6099.1

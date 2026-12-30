@@ -1,0 +1,118 @@
+{
+  "provider": {
+    "providers": {
+      "fixture": {
+        "name": "Parcel offline control",
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "baseURL": "http://127.0.0.1:18762/v1"
+        },
+        "models": {
+          "parcel-control": {
+            "name": "Parcel shipping control"
+          }
+        }
+      }
+    },
+    "model": "fixture/parcel-control",
+    "compaction": {
+      "auto": false,
+      "background": false
+    }
+  },
+  "prompt": "Read TASK.md and complete the task exactly as written.",
+  "project": {
+    "orders.js": "const orders = [\n  { id: 'P101', buyer: 'buyer-1', state: 'Ready', cents: 5400, discountPct: 10 },\n  { id: 'P102', buyer: 'sample-2', state: 'Packing', cents: 3600, discountPct: 0 },\n  { id: 'P103', buyer: 'sample-3', state: 'Ready', cents: 8000, discountPct: 5 },\n  { id: 'P104', buyer: 'buyer-4', state: 'Packing', cents: 5000, discountPct: 0 },\n  { id: 'P105', buyer: 'buyer-5', state: 'Ready', cents: 2250, discountPct: 0 }\n];\n\nfunction totalCents({ cents, discountPct }) {\n  const discount = Math.round(cents * discountPct / 100);\n  const shipping = cents >= 5000 ? 0 : 600;\n  return cents - discount + shipping;\n}\n",
+    "export.js": "const downloadName = 'orders.csv';\n\nfunction exportCsv(rows) {\n  const lines = rows.map(o => [o.id, o.buyer, o.state, totalCents(o)].join(','));\n  return ['id,buyer,state,total_cents', ...lines].join('\\r\\n');\n}\n\nfunction downloadCsv(rows) {\n  const link = document.createElement('a');\n  link.download = downloadName;\n  link.href = URL.createObjectURL(new Blob([exportCsv(rows)], { type: 'text/csv' }));\n  link.click();\n  setTimeout(() => URL.revokeObjectURL(link.href), 1000);\n}\n",
+    "app.js": "const search = document.getElementById('search');\nconst ready = document.getElementById('ready');\nconst list = document.getElementById('orders');\nconst count = document.getElementById('count');\nconst empty = document.getElementById('empty');\n\nfunction visibleOrders() {\n  const term = search.value.trim().toLowerCase();\n  return orders.filter(o => (o.id + ' ' + o.buyer).toLowerCase().includes(term));\n}\n\nfunction render() {\n  const rows = visibleOrders();\n  list.replaceChildren();\n  for (const o of rows) {\n    const row = document.createElement('article');\n    const fields = { small: o.id, b: o.buyer, i: o.state, span: '$' + (totalCents(o) / 100).toFixed(2) };\n    for (const [tag, value] of Object.entries(fields)) {\n      const field = document.createElement(tag);\n      field.textContent = value;\n      if (tag === 'i') field.dataset.state = value;\n      row.append(field);\n    }\n    list.append(row);\n  }\n  count.textContent = rows.length + ' of ' + orders.length;\n  empty.hidden = rows.length !== 0;\n}\n\nsearch.addEventListener('input', render);\ndocument.getElementById('download').addEventListener('click', () => downloadCsv(visibleOrders()));\nrender();\n",
+    "index.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Parcel / Dispatch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<main>\n  <header><div><strong>● PARCEL</strong><h1>Dispatch</h1></div>\n    <button id=\"download\">Export CSV ↓</button>\n  </header>\n  <section>\n    <input id=\"search\" type=\"search\" aria-label=\"Search orders\" placeholder=\"Search name or order\">\n    <label><input type=\"checkbox\" id=\"ready\"> Ready only</label>\n    <output id=\"count\" aria-live=\"polite\"></output>\n  </section>\n  <div id=\"orders\"></div>\n  <p id=\"empty\" hidden>No matching orders</p>\n</main>\n<script src=\"orders.js\"></script>\n<script src=\"export.js\"></script>\n<script src=\"app.js\"></script>\n</html>\n"
+  },
+  "shipping": {
+    "task": "Customers get free shipping on a discounted subtotal of at least $50. Below that add $6, once. Fix totalCents in orders.js so the page and CSV agree. Keep integer cents and round the discount to the nearest cent, halves up. Check $54 with 10% off and the exact threshold.\n\nChange only orders.js. Keep existing function names, DOM structure and behavior outside this request. Work only here. Use built-in Node tools, no network or installs. Verify locally, then briefly report the change and checks.\n",
+    "calls": [
+      [
+        "read",
+        {
+          "path": "TASK.md"
+        }
+      ],
+      [
+        "read",
+        {
+          "path": "orders.js"
+        }
+      ],
+      [
+        "edit",
+        {
+          "path": "orders.js",
+          "oldString": "const shipping = cents >= 5000 ? 0 : 600;",
+          "newString": "const shipping = cents - discount >= 5000 ? 0 : 600;"
+        }
+      ],
+      [
+        "shell",
+        {
+          "command": "node -e \"const fs=require('node:fs'),vm=require('node:vm');const f=vm.runInNewContext(fs.readFileSync('orders.js','utf8')+';totalCents');if(f({cents:5400,discountPct:10})!==5460||f({cents:5000,discountPct:0})!==5000)throw Error('wrong totals');console.log('totals 5460 5000')\"",
+          "description": "Check discounted and threshold totals"
+        }
+      ]
+    ],
+    "final": "Shipping now uses the discounted subtotal. Verified 5460 cents and the 5000-cent threshold."
+  },
+  "recovery": {
+    "task": "An interrupted CSV change broke export.js. Finish it in place. Keep my custom download filename exactly as written and leave my shift note untouched. In exportCsv, quote fields containing a comma, double quote, CR or LF and double embedded quotes. Leave plain fields unquoted. Keep the header, column order, integer totals and CRLF row separators with no trailing newline. An empty selection gets just the header.\n\nChange only export.js. Keep existing function names, DOM structure and behavior outside this request. Work only here. Use built-in Node tools, no network or installs. Verify locally, then briefly report the change and checks.\n",
+    "uncommitted": {
+      "export.js": "const downloadName = 'north-pier-pm.csv';\n\nfunction exportCsv(rows) {\n  const lines = rows.map(o => [o.id, o.buyer, o.state, totalCents(o)].map(csvField).join(','));\n  return ['id,buyer,state,total_cents', ...lines].join('\\r\\n');\n}\n\nfunction downloadCsv(rows) {\n  const link = document.createElement('a');\n  link.download = downloadName;\n  link.href = URL.createObjectURL(new Blob([exportCsv(rows)], { type: 'text/csv' }));\n  link.click();\n  setTimeout(() => URL.revokeObjectURL(link.href), 1000);\n}\n",
+      "shift.txt": "Keep the north pier pickup at 4:15.\n"
+    },
+    "calls": [
+      [
+        "read",
+        {
+          "path": "TASK.md"
+        }
+      ],
+      [
+        "read",
+        {
+          "path": "export.js"
+        }
+      ],
+      [
+        "edit",
+        {
+          "path": "export.js",
+          "oldString": "function exportCsv(staleRows) {",
+          "newString": "function exportCsv(staleRows) { /* stale */"
+        }
+      ],
+      [
+        "read",
+        {
+          "path": "export.js"
+        }
+      ],
+      [
+        "edit",
+        {
+          "path": "export.js",
+          "oldString": "function exportCsv(rows) {",
+          "newString": "function csvField(value) {\n  const text = String(value);\n  return /[,\"\\r\\n]/.test(text) ? '\"' + text.replaceAll('\"', '\"\"') + '\"' : text;\n}\n\nfunction exportCsv(rows) {"
+        }
+      ],
+      [
+        "shell",
+        {
+          "command": "node -e \"const fs=require('node:fs'),vm=require('node:vm');const f=vm.runInNewContext(fs.readFileSync('export.js','utf8')+';csvField');const q=String.fromCharCode(34);if(f('a,b')!==q+'a,b'+q||f(q)!==q.repeat(4)||f('plain')!=='plain')throw Error('wrong escape');console.log('csv check passed')\"",
+          "description": "Check comma, quote and plain fields"
+        }
+      ]
+    ],
+    "final": "CSV escaping fixed after a stale edit. Verified comma, quote and plain fields.",
+    "staleError": {
+      "type": "tool.execution",
+      "message": "Could not find oldString in export.js. It must match exactly, including whitespace and indentation."
+    }
+  }
+}

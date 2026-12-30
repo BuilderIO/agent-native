@@ -1,0 +1,656 @@
+{
+  "units": {
+    "alt:notion:lead": {
+      "h": "71aad5e09136",
+      "t": "Notionからメモだけを移すのは簡単です。しかし、何年もかけて作り上げた**データベースやリレーション、ワークフロー**はどうなるのでしょうか？"
+    },
+    "alt:notion:quickTake": {
+      "h": "0eeb40ace525",
+      "t": "自分のパソコン上で個人ワークスペースを持つなら**AppFlowy**を選びましょう。\nノートの隣にボードを置きたいなら**AFFiNE**を使用してください。\n共有権限やコメント機能が必要なら**Notion**を継続してください。"
+    },
+    "alt:notion:overview": {
+      "h": "86d21d0d3250",
+      "t": "AppFlowyではテーブル、ボード、カレンダーを自分のパソコンに保存できます。AFFiNEでは、すべてのページにホワイトボードが付いています。既存のNotionワークスペースを移すときは慎重に進めましょう。**どちらのアプリでも、ページを元の状態のままNotionに戻すことはできませんでした**。"
+    },
+    "alt:notion:orig.intro": {
+      "h": "12e56f0c8789",
+      "t": "Notion は、**メモ、計画、データベースをすべて同じブロックから作れる**共有ワークスペースです。Notion の無料ワークスペースは、1 人で使う場合もブロック数に上限があります。上限に達すると、ブロックを削除しても新しいブロックを追加できる枠は増えません。"
+    },
+    "alt:notion:orig.slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "マーケティングカレンダーとキャンペーンページを並べて開いた Notion"
+    },
+    "alt:notion:orig.rev.intro": {
+      "h": "3101a76934e0",
+      "t": "Notion はブロックを積み重ねて、必要なものを作る仕組みです。自分に合った形に整えるには、少し時間がかかります。"
+    },
+    "alt:notion:orig.rev.good[0]": {
+      "h": "e6848135d6c6",
+      "t": "**ひとつのテーブルをみんなで使えます。** Notionによると、同じデータを自分はボードで表示し、同僚はカレンダーで表示できます。"
+    },
+    "alt:notion:orig.rev.good[1]": {
+      "h": "352ada4417ef",
+      "t": "**ページを編集できる人を選べます。** Notionによると、ゲストを招待して下書きにコメントしてもらったり、チームメンバーに編集権限を付与したりできます。"
+    },
+    "alt:notion:orig.rev.good[2]": {
+      "h": "64ec87e1e7b2",
+      "t": "**テーブル同士を連携できます。** Notionによると、タスクをプロジェクトに紐付けて、作業時間や費用を合計できます。"
+    },
+    "alt:notion:orig.rev.bad[0]": {
+      "h": "c4b410ca0e68",
+      "t": "**オフライン作業は事前に準備しましょう。** Notionによると、無料プランでは、デスクトップアプリまたはスマホアプリで各ページとそのサブページを個別にダウンロードする必要があります。"
+    },
+    "alt:notion:orig.rev.q[0].text": {
+      "h": "f958423d3eef",
+      "t": "共同編集の機能はとても強力です。"
+    },
+    "alt:notion:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025"
+    },
+    "alt:notion:orig.rev.q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "情報が目の前に並びすぎていて、項目を階層化すると操作がわかりにくく感じます。"
+    },
+    "alt:notion:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025"
+    },
+    "alt:notion:orig.rev.qa[0].q": {
+      "h": "1309f802d5de",
+      "t": "Notion のエクスポート形式はどれを選べばよいですか？"
+    },
+    "alt:notion:orig.rev.qa[0].a": {
+      "h": "64b17b19ec0e",
+      "t": "**コンピューター上のAppFlowyにはMarkdownとCSVを選んでください。** 書き出しを解凍し、各ファイルを個別にインポートしてください。\n\nAFFiNEはHTMLを推奨していますが、それではページが見出しや箇条書きリストを失うことがあります。"
+    },
+    "alt:notion:orig.rev.qa[0].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion のヘルプページ"
+    },
+    "alt:notion:orig.rev.qa[0].sources[1]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE のガイド"
+    },
+    "alt:notion:orig.rev.qa[1].q": {
+      "h": "0ccc6a203b9a",
+      "t": "Notion のページを自分のコンピューターに保存できますか？"
+    },
+    "alt:notion:orig.rev.qa[1].a": {
+      "h": "773265fb1966",
+      "t": "**コピーとしてのみ利用できます。** Notionのデスクトップアプリではページをオフラインで使えますが、元のデータはサーバーに残ります。\n\nAppFlowyでは作業内容をパソコンに保存できます。AFFiNEによると、デスクトップアプリはアカウントなしでオフライン利用できます。"
+    },
+    "alt:notion:orig.rev.qa[1].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion のヘルプページ"
+    },
+    "alt:notion:orig.rev.qa[1].sources[1]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion のヘルプページ"
+    },
+    "alt:notion:orig.rev.qa[1].sources[2]": {
+      "h": "dd0d176fb92d",
+      "t": "AFFiNE のデスクトップアプリ"
+    },
+    "alt:notion:app:appflowy.intro": {
+      "h": "6e4cd71292ba",
+      "t": "AppFlowy は無料のワークスペースで、**ページ、テーブル、ボード、カレンダーを自分のコンピューターに保存できます**。"
+    },
+    "alt:notion:app:appflowy.slides[0].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowyで作成した架空のHarbor Crewチェックリスト。「MV Alderの自転車を点検する」にチェックを入れたあと、チェックを外しています。"
+    },
+    "alt:notion:app:appflowy.slides[1].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowyの1ページに、北斎の『神奈川沖浪裏』の一部、チェックリスト、版画のテーブルを表示"
+    },
+    "alt:notion:app:appflowy.slides[2].alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowyで、北斎の版画8点をテーブルに表示。部屋とステータスの色付きタグ付き"
+    },
+    "alt:notion:app:appflowy.slides[3].alt": {
+      "h": "32cda113d190",
+      "t": "AppFlowyで、同じ版画をカードで表示。「額装済み」「修復中」「額装予定」にグループ分け"
+    },
+    "alt:notion:app:appflowy.slides[4].alt": {
+      "h": "1cbd062cdc0b",
+      "t": "AppFlowyで、2027年3月のカレンダーに展示会のタスクを表示"
+    },
+    "alt:notion:app:appflowy.slides[5].alt": {
+      "h": "6ceca24cc969",
+      "t": "AppFlowyで、展示会プランのタイトルを北斎の『神奈川沖浪裏』の上に表示"
+    },
+    "alt:notion:app:appflowy.rev.intro": {
+      "h": "400c68355f6d",
+      "t": "AppFlowy と Notion の違いは、作業の保存場所です。AppFlowy では作業が自分のコンピューターに保存され、サインインせずに使い始められます。"
+    },
+    "alt:notion:app:appflowy.rev.good[0]": {
+      "h": "c4c49af606a6",
+      "t": "**ひとつのリストをいくつもの用途に使えます。** AppFlowyでは、テーブルをステータス別のボードや、日付付きタスクのカレンダーに切り替えられます。"
+    },
+    "alt:notion:app:appflowy.rev.good[1]": {
+      "h": "f0a8f9e6b7e6",
+      "t": "**ページごとにデータを書き出せます。** ページは画像と一緒にPDF、HTML、Markdownで、テーブルはCSVでエクスポートできます。"
+    },
+    "alt:notion:app:appflowy.rev.good[2]": {
+      "h": "3ab1c962c946",
+      "t": "**テーブル同士をリンクし、数式も書けます。** 商品名を変更すると、リンク先の注文に新しい名前がすぐ反映されました。CSV を読み込んだ後は数式を作り直す必要があります。"
+    },
+    "alt:notion:app:appflowy.rev.bad[0]": {
+      "h": "5f270d62c014",
+      "t": "**ページはNotionに戻る途中で書式を失いました。** 私たちのページ12件すべてが編集を保持しましたが、見出し、引用、表が、目に見える書式マーク付きの通常テキストに変わりました。"
+    },
+    "alt:notion:app:appflowy.rev.bad[1]": {
+      "h": "a9dba6cf44bd",
+      "t": "**インポートしたCSVの日付は1日早くずれることがあります。** 私たちのCSVファイルの日付はすべて、US Pacific timeで1日早く着地しました。"
+    },
+    "alt:notion:app:appflowy.rev.bad[2]": {
+      "h": "39f1009a6665",
+      "t": "**ワークスペース全体の移行にはクラウドアカウントが必要です。** AppFlowyではクラウドを使ってNotionのワークスペース全体をインポートします。アカウントがない場合は、MarkdownとCSVのファイルを個別にインポートします。"
+    },
+    "alt:notion:app:appflowy.rev.bad[3]": {
+      "h": "f14531bd8f22",
+      "t": "**メンバーを追加すると費用がかかる場合があります。** AppFlowyの無料クラウドプランは1人向けです。Proは年払いで1人あたり月額$12で、Notion Plusの$10より高くなります。"
+    },
+    "alt:notion:app:appflowy.rev.q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "計画やToDoリストの作成、プロジェクトの整理などに便利です。"
+    },
+    "alt:notion:app:appflowy.rev.q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store、2024"
+    },
+    "alt:notion:app:appflowy.rev.q[1].text": {
+      "h": "da065c900e6a",
+      "t": "以前は問題なく使えていましたが、直近のアップデート後にシステムでまったく動かなくなり、完全削除して再インストールしても直りませんでした。"
+    },
+    "alt:notion:app:appflowy.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store、2026"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].q": {
+      "h": "d62576bcb37d",
+      "t": "AppFlowy に Notion のワークスペース全体をインポートできますか？"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].a": {
+      "h": "4204b2bae477",
+      "t": "**AppFlowyはクラウド経由でワークスペース全体のインポートを提供します**。準備できるとメールで知らせます。アカウントがなければファイルを1つずつインポートし、Markdownページの横にある画像にはフルパスが必要な場合があります。"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].sources[0]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy のガイド"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].q": {
+      "h": "90c2dd95a435",
+      "t": "家族やチームで AppFlowy を無料で使えますか？"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].a": {
+      "h": "0e9b33d4e563",
+      "t": "AppFlowy の無料クラウドプランは1人向けです。無料のセルフホストサーバーではゲストを3人まで追加できますが、AppFlowy によると、このエディションはデスクトップアプリやスマートフォンアプリに接続できません。"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[0]": {
+      "h": "df8ffeacc5bb",
+      "t": "AppFlowy の料金"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[1]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy のガイド"
+    },
+    "alt:notion:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE は無料のワークスペースで、**ページをホワイトボードに切り替えたり、元に戻したりできます**。"
+    },
+    "alt:notion:app:affine.slides[0].alt": {
+      "h": "e9041582ee0e",
+      "t": "AFFiNE で Hilltop Terrace の作業計画を編集し、ボードをスクロールしてから変更を取り消している様子。"
+    },
+    "alt:notion:app:affine.slides[0].clip.alt": {
+      "h": "e9041582ee0e",
+      "t": "AFFiNE で Hilltop Terrace の作業計画を編集し、ボードをスクロールしてから変更を取り消している様子。"
+    },
+    "alt:notion:app:affine.slides[1].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE の Spring launch plan というボード。色付きのメモ3枚、チェックリスト、古いバスの写真、矢印でつないだ3つのボックスがあります。"
+    },
+    "alt:notion:app:affine.slides[2].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE の Spring catalogue plan というページ。チェックリスト、小さな価格テーブル、古いバスの写真があります。"
+    },
+    "alt:notion:app:affine.rev.intro": {
+      "h": "ef55fdb48252",
+      "t": "AFFiNE では、同じページでドキュメントとホワイトボードを切り替えられます。文章作成に Notion、計画に Miro を使っているなら、AFFiNE では両方の作業を1つのウィンドウでできます。"
+    },
+    "alt:notion:app:affine.rev.good[0]": {
+      "h": "2d7ec8b91bc8",
+      "t": "**計画と文章作成を1か所でできます。** ボードにアイデアを描き、ドキュメントに戻るだけで、内容をコピーする必要はありません。"
+    },
+    "alt:notion:app:affine.rev.good[1]": {
+      "h": "f7e7c2cba5e5",
+      "t": "**3人まで無料で共有できます。** AFFiNEの無料クラウドワークスペースは、最大3人で利用できます。"
+    },
+    "alt:notion:app:affine.rev.bad[0]": {
+      "h": "6b56fca4bd92",
+      "t": "**どちらのアプリでもページの書式を整え直す必要があります。** AFFiNEの実験的なNotionインポートでは、見出し、箇条書き、引用がプレーンテキストになりました。22ページのどれも、Notionに戻したときに正しく表示されませんでした。"
+    },
+    "alt:notion:app:affine.rev.bad[1]": {
+      "h": "ad07b5e665d7",
+      "t": "**テーブル機能はNotionよりシンプルです。** AFFiNEには数式とテーブル間のリンクがありません。"
+    },
+    "alt:notion:app:affine.rev.bad[2]": {
+      "h": "dd89824a341d",
+      "t": "**ブラウザーにのみ保存した作業は、ブラウザーデータを消すと消えます。** 大事なページは別々にコピーを保持してください。"
+    },
+    "alt:notion:app:affine.rev.bad[3]": {
+      "h": "9e2200355b7e",
+      "t": "**AFFiNEクラウドのページレベルの権限にはProが必要です。**"
+    },
+    "alt:notion:app:affine.rev.qa[0].q": {
+      "h": "a57726857739",
+      "t": "AFFiNEにNotionのデータベースをインポートできますか？"
+    },
+    "alt:notion:app:affine.rev.qa[0].a": {
+      "h": "024192783086",
+      "t": "**AFFiNEの実験的HTMLインポートは、私たちのNotionデータベース3件すべてを落としました**。書き出したファイルに表が含まれていたにもかかわらずです。"
+    },
+    "alt:notion:app:affine.rev.qa[0].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNEのガイド"
+    },
+    "alt:notion:app:affine.rev.qa[1].q": {
+      "h": "8dffca8db0a4",
+      "t": "スマートフォンでAFFiNEのホワイトボードを使えますか？"
+    },
+    "alt:notion:app:affine.rev.qa[1].a": {
+      "h": "2dca88c7f993",
+      "t": "AFFiNEには、ページを編集できるiPhoneとAndroidのアプリがあります。ホワイトボードをすべて使うには、パソコンが必要です。"
+    },
+    "alt:notion:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNEのダウンロードページ"
+    },
+    "alt:notion:app:affine.rev.qa[2].q": {
+      "h": "16b9704936fe",
+      "t": "AFFiNEを自分のサーバーで運用するのは無料ですか？"
+    },
+    "alt:notion:app:affine.rev.qa[2].a": {
+      "h": "6957fc84bae3",
+      "t": "はい、無料のセルフホストプランでは最大10人で使えます。サーバーは自分で管理する必要があります。"
+    },
+    "alt:notion:app:affine.rev.qa[2].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNEのガイド"
+    },
+    "alt:notion:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNEを見る"
+    },
+    "alt:notion:compat.heading": {
+      "h": "c1ee497dcbf9",
+      "t": "Notionのワークスペースを移行できますか？"
+    },
+    "alt:notion:compat.body": {
+      "h": "0f8607bfe2ab",
+      "t": "削除する前に、移動した各ページ、特に日付を、元のページと**比較してください**。"
+    },
+    "alt:notion:compat.evidence": {
+      "h": "bb0e7525c927",
+      "t": "Notionのエクスポート形式"
+    },
+    "alt:notion:compat.table.takeaway": {
+      "h": "dafdf3c8e1e4",
+      "t": "ページやプロジェクトをひとつずつ移し、**コピーを確認できるまでNotionの元データを残しておきましょう**。"
+    },
+    "alt:notion:compat.table.caption": {
+      "h": "db4cf0647b0c",
+      "t": "評価の基準は、Notion に戻したときのページの見た目です。アプリごとに書き出し形式が異なるため、件数を直接比較することはできません。"
+    },
+    "alt:notion:compat.table.col[0]": {
+      "h": "202a8009c56b",
+      "t": "Notionのページ / ワークスペース"
+    },
+    "alt:notion:compat.table.col[1]": {
+      "h": "e2fe43dd5821",
+      "t": "Notionに戻す"
+    },
+    "alt:notion:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "alt:notion:compat.table.row[0].c[0]": {
+      "h": "f256b55f3986",
+      "t": "個別ファイル、アカウント不要"
+    },
+    "alt:notion:compat.table.row[0].c[1]": {
+      "h": "d483646954fc",
+      "t": "12ページ中、正しく表示されたページは0ページ"
+    },
+    "alt:notion:compat.table.row[0].c[2]": {
+      "h": "c4596eabc960",
+      "t": "インポートした日付が、**AppFlowyで1日早く表示されることがあります（米国太平洋時間）**。Markdownページの横にある画像が表示されないことがあります。"
+    },
+    "alt:notion:compat.table.row[1].c[0]": {
+      "h": "41d4f046d268",
+      "t": "テキストは開けたが、レイアウトとデータベースは失われた"
+    },
+    "alt:notion:compat.table.row[1].c[1]": {
+      "h": "42a31f1a3f69",
+      "t": "22ページ中、正しく表示されたページは0ページ"
+    },
+    "alt:notion:compat.table.row[1].c[2]": {
+      "h": "558d54b5ea5d",
+      "t": "**データベースはインポート時に消えることがあります**（データベースのある私たちのページ3件すべてが、ファイルに表があったにもかかわらずそれを失いました）。AFFiNEはNotionインポートを実験的と表示しています。"
+    },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "遊歩道の整備作業 4 件の進捗を示す Notion の表"
+    },
+    "orig:notion:plans": {
+      "h": "a069b9de89f0",
+      "t": "**Notionには無料プランがあります。**年払いの場合、Plusは1人あたり月額$10、Businessは$20です。2026年12月に確認しました。"
+    },
+    "orig:notion:guideLink": {
+      "h": "d03699d14626",
+      "t": "Notionの代替アプリを見る"
+    },
+    "orig:notion:slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "マーケティングカレンダーとキャンペーンページを並べて開いたNotion"
+    },
+    "orig:notion:ch[0].fit": {
+      "h": "d2d095605af8",
+      "t": "オープンソースでなくてもよく、Markdownファイル内でメモをリンクしたい方に"
+    },
+    "orig:notion:perf.summary": {
+      "h": "b11d6774d2e8",
+      "t": "**非常に長いページの書き出しと再度開く動作は AppFlowy が最も速く、読み込みは AFFiNE が最も速かったです。** Notion は読み込みに大幅に時間がかかりました。また、空行のない長いファイルは、読み込みが完了したと表示されるにもかかわらず 100,000 文字で切り捨てられます。"
+    },
+    "orig:notion:perf.scope": {
+      "h": "407d7c4254e2",
+      "t": "非常に長いページを使う3つの作業の中央値、各3回 · 2026年12月27日"
+    },
+    "orig:notion:perf.method": {
+      "h": "c3860d147635",
+      "t": "2026年12月27日に、Apple M4チップと16 GBメモリを搭載したMac 1台でテストしました。Mac版のAppFlowy 0.16.0、Notion 7.48.0、AFFiNE 0.27.5を使いました。Notionはテスト用ワークスペースにサインインし、AppFlowyとAFFiNEはクラウドにサインインせず、Macはオンラインのままでした。3つとも同じ135,007語のファイルを使いました。各アプリは3回ずつ行い、中央の時間を採用します。AppFlowyとNotionは交互に実行し、AFFiNEはその後に3回続けて行いました。読み込みは、開始する最後のクリックから、アプリの完了通知が画面に完全に表示されるまでで、ページを開く前の時点です。その後に通知が表示され続ける時間は含みません。書き出しは、クリックから保存ウィンドウの準備ができるまでと、保存を押してからファイルが完成するまでです。再表示は、アプリを完全に終了し、起動してから長いページが表示されて静止するまでを計りました。各アプリは操作1回につき0.1秒まで減点なしです。"
+    },
+    "orig:notion:perf.limits": {
+      "h": "585fb3effdf7",
+      "t": "9回の書き出しすべてに全単語と最後の行が含まれていました。AFFiNEはMarkdownファイルを1つ保存し、ほかの2つはZIPを保存します。同じ単語を空行のない1ブロックにした場合も試しました。Notionは段落を100,000文字で切り、残ったのは12,346語でしたが、読み込みは完了と表示しました。10行ごとに空行を入れると、すべて残りました。読み込んだページを開く時間は含みません。AppFlowyとNotionでは1秒未満、AFFiNEでは約1.7秒でした。短いページでは差をずっと感じにくい可能性があります。"
+    },
+    "orig:notion:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "e53346a53763",
+      "t": "日付と画像はどうなりますか？"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy は、米国太平洋時間で 3 月 4 日のローンを 3 月 3 日と読み取り、その日付を書き出しでも保持しました。**\n\n**Markdown ページの横にある画像は、完全なファイル パスが指定されるまで “Loading image…” のままになりました。**"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "ローン一覧の表を開いたAppFlowy。The Great Waveの返済日は3月3日と表示されていますが、ファイルには3月4日と書かれています"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "印刷物があるはずの場所に「Loading image…」と表示された、インポート済みページを開いたAppFlowy"
+    },
+    "cmp:notion:gridIntro": {
+      "h": "7a51012a7b0d",
+      "t": "**AppFlowyでは同じ表をボードやカレンダーとして表示できます。** AFFiNEでは、各ページの背後にホワイトボードがあります。"
+    },
+    "cmp:notion:takeaway": {
+      "h": "b3ba5caa627d",
+      "t": "**ページ、ボード、カレンダーを自分のパソコンで使いたいなら、個人プロジェクトにAppFlowyを試してみましょう。** AppFlowyとAFFiNEは、どちらもアカウントなしで使い始められます。\n\n**ドキュメントと同じくらいホワイトボードも使うなら、または少人数のグループで1人ずつ料金を払わずに共有したいなら、AFFiNEに乗り換えましょう。** インポートしたNotionのページでは見出しと箇条書きが失われたため、新しいページから始めるのがおすすめです。\n\n**ワークスペースを他の人も使っているなら、Notionを使い続けましょう。** 共有データベース、権限設定、コメント機能は、最初に恋しくなる機能です。どちらの代替アプリでも、ページを元の状態のままNotionに戻すことはできませんでした。\n\nひとりで作業し、メモをオンラインに保存してもよいなら、Notionの無料プランが今も最もシンプルな選択肢です。"
+    },
+    "cmp:notion:method": {
+      "h": "93ae53904add",
+      "t": "AppFlowyの編集12件すべてがNotionに戻ってきましたが、Markdownには空白行がほとんどなく、##、>、| などの書式マークがテキストとして表示されました。Mac上のオフラインAFFiNE確認では、データベースを含む3ページすべてでデータベースが失われました。互換性のグレードは、Notionへ戻す往復テストに基づいています。公開されたMarkdownファイルを開く確認は別に行ったもので、グレードには含まれません。AppFlowyで開いた10ページはタイトルとテキストを保持し、AFFiNEで開いた記事も別の10件でした。\n\nAFFiNEの機能、列の種類、アプリ、プランは、その公開コード、ガイド、料金、ダウンロードページと照合して確認しました。写真のAFFiNEのボードとページは、Mac上のバージョン0.27.4で当社が作成しました。\n\nAFFiNEのファイルテストでは、22ページを作成し、NotionからHTMLとして書き出しました。実験的とされるAFFiNE自身のNotionインポートを使って、AFFiNE 0.27.4で開きました。データベースを含む3ページを含む21ページが、アカウントなし・インターネットなしでMac上で動作しました。1ページ目はインターネット接続のある別のMacで動作し、そこでAFFiNEにサインインしていたかどうかは記録していません。各ページで短いフレーズを変更し、ページをHTMLとして書き出して、Notionにインポートし戻しました。全22ページがNotionへの戻りでも当社の編集を保持しましたが、見た目が正しくなかったものは1件もありませんでした。写真のあるページはZIPファイルとして戻り、サブページが2つあるページについてはメインページのみを持ち戻しました。AFFiNEとNotion用のブラウザーは、Mac自身のパスワードストアではなく、代用品のキーチェーンで動作させました。ページが合格となるのは、AFFiNEでもNotionでも見た目が正しく、当社の編集が入っている場合です。当社は各ページの写真を非公開で保持しており、2つの異なるAIモデルが判定しました。AFFiNEの他のインポートコマンドはテストしていません。\n\nAppFlowyのファイルテストでは、同じ22ページのうち12ページを使用し、今回はNotionからMarkdownとして書き出しました。12ページは、2人の判定者がAppFlowyのページを何も見る前に決めました。AppFlowy 0.15.3で開きました。11ページがアカウントなしで、アプリのインターネットアクセスをブロックした状態でMac上で動作しました。1ページ目はオンラインの別のMacで動作し、AppFlowy自体がオンラインになったかどうか、サインインしていたかどうかは記録していません。各メインページで短いフレーズを変更し、ページをMarkdownとして書き出して、Notionにインポートし戻しました。Notionには、AppFlowyが保存したままのZIPファイルを渡しました。展開してMarkdownファイル単体でインポートすることは試していません。Notion用のブラウザーは、Mac自身のパスワードストアではなく、代用品のキーチェーンで動作させました。1ページにはデータベースがあり、CSVとして取り込んでAppFlowy内でのみ判定しました。別のページにはサブページが2つあり、そのメインページのみを判定しました。これらの部分は予定より遅く取り込んだため、別ページとして表示されたことをAppFlowyの不利にはしませんでした。12ページいずれにも写真はありませんでした。合格ルールはAFFiNEと同じでした。両テストとも、タイトルが2回表示されたりファイル名の余分なテキストを取り込んだりしても、それだけでページを不合格にしませんでした。判定者は2つの異なるAIモデルでした。各ページの写真を見て判定し、その写真は当社が非公開で保持しています。AppFlowyの数え方は12件中、AFFiNEは22件中で、2つのアプリは異なるファイル形式から開始しているため、数を直接比較しないでください。\n\nAppFlowy の機能と画像は、米国太平洋時間に設定した Mac でアカウントなしのままバージョン 0.15.3 を使用しました。その確認では Notion 形式の Markdown ファイルと CSV ファイルを自作しました。Mac 上の AppFlowy 0.16.0 の別々のローカルワークスペースで、数式とテーブル間の双方向リンクを確認しました。3 回の再起動後もすべて数式は再計算されました。アプリが予期せず終了した際に 1 件の編集が失われました。もう一方のワークスペースでは再起動後も双方のリンクを確認しました。クラウドワークスペースの読み込みやプラン制限は AppFlowy のガイド、リリースノート、料金ページに基づきます。ページの書き出しと再インポートのために Notion にサインインしました。機能表の大部分は、Notion のヘルプページ、料金ページ、利用者の声に基づいています。例外が 1 行あり、見出し、リスト、チェックボックス、画像は Notion 上の自作テストページで確認しました。全ページ検索は Notion で確認できなかったため機能表から外しています。Notion の画像は提供元によるものです。AFFiNE は自分で導入する別エディションが必要なため、自社サーバー運用は半分の評価としています。\n\n各レポートは、自分の利用を述べている1人の声です。各アプリの情報源は、そのレポートとともに一覧に記載しています。レポートは傾向を示すもので、全員の意見ではありません。スコアは賞賛を1、賛否両論の気持ちを0.5として数えるため、100は全員が賞賛したことを意味します。アプリがグレードを得るのは、そのアプリについてのレポートが3件ある場合のみで、何かが壊れたときに人々が集まるバグレポート一覧は決して数えません。\n\n当社の写真の展示はサンプルプランです。版画は、The MetのOpen Accessコレクションにある葛飾北斎の実作品です。"
+    },
+    "cmp:notion:row:format-pages.note": {
+      "h": "2acb3dfb086d",
+      "t": "3つのアプリすべてで、ページに見出し、リスト、チェックボックス、画像を追加できます。ファイルテストで使ったNotionのページには、これらがすべて含まれていました。"
+    },
+    "cmp:notion:row:calendar.note": {
+      "h": "ecd01992c188",
+      "t": "AFFiNEのカレンダーは2026年7月に追加されました。"
+    },
+    "cmp:notion:row:comments.note": {
+      "h": "17137baf67c1",
+      "t": "AFFiNEでは、先に同期を有効にしてください。"
+    },
+    "cmp:notion:row:page-access.note": {
+      "h": "ec056992a5bb",
+      "t": "AppFlowyとAFFiNEのクラウドでは、これを使うにはProが必要です。AppFlowyの無料サーバーでは、ゲスト最大3人まで利用できます。"
+    },
+    "cmp:notion:row:history.note": {
+      "h": "7a245145216c",
+      "t": "3つとも、無料のクラウドプランでは7日分を保持します。"
+    },
+    "cmp:notion:row:publish.note": {
+      "h": "a40f4d1fdb53",
+      "t": "AppFlowyのクラウドでは、公開機能にProが必要です。無料サーバーには公開機能が含まれています。AFFiNEでは、先に同期を有効にしてください。"
+    },
+    "cmp:notion:row:invite-free.note": {
+      "h": "5e776df8e58e",
+      "t": "Notionの無料プランでは、ゲストを最大10人まで招待できます。AppFlowyの無料クラウドプランは1人用で、無料サーバーは1人とゲスト最大3人で利用できます。AFFiNEの無料クラウドは3人まで利用でき、セルフホストは無料で10人まで利用できます。"
+    },
+    "cmp:notion:row:formulas.note": {
+      "h": "712568ff0249",
+      "t": "AppFlowyでは、アプリを開き直した後でも、数量を4から6に変更すると注文合計が100から150に更新されました。"
+    },
+    "cmp:notion:row:timeline.note": {
+      "h": "9b2c5b866074",
+      "t": "AppFlowyのクラウドでは、タイムライン機能はProに含まれています。アカウントなしで作業したときは無効になっていました。"
+    },
+    "cmp:notion:row:whiteboard.note": {
+      "h": "95fa9a15e24e",
+      "t": "AFFiNEでは、ボタン1つでページをホワイトボードに切り替えられます。Notionでは、Miroなど別のアプリのボードを表示できます。"
+    },
+    "cmp:notion:row:import-files.note": {
+      "h": "5c066f30a6b0",
+      "t": "AFFiNEはMarkdownを開けますが、インポート画面にはCSVがありません。"
+    },
+    "cmp:notion:row:export-pdf.note": {
+      "h": "5a4d3de43d00",
+      "t": "AFFiNEでは、ページをPDFに印刷します。"
+    },
+    "cmp:notion:row:offline.note": {
+      "h": "9b2fbe4d1fea",
+      "t": "Notionはデスクトップアプリとスマートフォンアプリではオフラインで使えますが、ブラウザーでは使えません。無料プランでは、出発前にページを1つずつ選ぶ必要があります。"
+    },
+    "cmp:notion:row:own-server.note": {
+      "h": "63f7435cf815",
+      "t": "AppFlowyの無料サーバーは1人とゲスト最大3人で利用できますが、デスクトップアプリやスマートフォンアプリには対応していません。AFFiNEのサーバーは、自分でインストールする別エディションです。最大10人まで無料で利用できます。"
+    },
+    "cmp:notion:row:open-source.note": {
+      "h": "31f900b5e4f0",
+      "t": "AppFlowyのアプリとAFFiNEのエディターはオープンソースです。それぞれサーバーには別のライセンスがあり、AFFiNEのデスクトップアプリに含まれる一部のネイティブコードにも別のライセンスがあります。"
+    },
+    "cmp:notion:fb[0].love": {
+      "h": "9c1bb18293e6",
+      "t": "共有ワークスペースでの**共同作業**。"
+    },
+    "cmp:notion:fb[0].miss": {
+      "h": "ff17f47d5167",
+      "t": "ネストされたページ間の**より簡単なナビゲーション**。"
+    },
+    "cmp:notion:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "t": "共同作業用の機能はとても強力です。"
+    },
+    "cmp:notion:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:notion:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "何もかもが目の前に表示され、項目を入れ子にして整理すると移動しにくく感じます。"
+    },
+    "cmp:notion:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:notion:fb[1].love": {
+      "h": "e114fb333f59",
+      "t": "計画やTo-Doリストを使った**プロジェクトの整理**。"
+    },
+    "cmp:notion:fb[1].miss": {
+      "h": "3f0c18db3d4a",
+      "t": "**信頼できるアップデート。** アップデート後にアプリを開けなくなった人もいます。大切なデータのコピーを残しておきましょう。"
+    },
+    "cmp:notion:fb[1].q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "計画を立てたり、ToDoリストを作ったり、プロジェクトを整理したりするのに便利です。"
+    },
+    "cmp:notion:fb[1].q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linuxアプリストア、2024年"
+    },
+    "cmp:notion:fb[1].q[1].text": {
+      "h": "da065c900e6a",
+      "t": "以前は問題なく動いていましたが、最新のアップデート後に自分のシステムで完全に動かなくなり、完全削除して再インストールしても解決しませんでした。"
+    },
+    "cmp:notion:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linuxアプリストア、2026年"
+    },
+    "cmp:notion:trial.summary": {
+      "h": "b11d6774d2e8",
+      "t": "**非常に長いページの書き出しと再度開く動作は AppFlowy が最も速く、読み込みは AFFiNE が最も速かったです。** Notion は読み込みに大幅に時間がかかりました。また、空行のない長いファイルは、読み込みが完了したと表示されるにもかかわらず 100,000 文字で切り捨てられます。"
+    },
+    "cmp:notion:trial.method": {
+      "h": "c19971a8a90c",
+      "t": "2026年12月27日に、Apple M4チップと16 GBメモリを搭載したMac 1台でテストしました。Mac版のAppFlowy 0.16.0、Notion 7.48.0、AFFiNE 0.27.5を使いました。Notionはテスト用ワークスペースにサインインし、AppFlowyとAFFiNEはクラウドにサインインせず、Macはオンラインのままでした。3つとも同じ135,007語のファイルを使いました。各アプリは3回ずつ行い、中央の時間を採用します。AppFlowyとNotionは交互に実行し、AFFiNEはその後に3回続けて行いました。読み込みは、開始する最後のクリックから、アプリの完了通知が画面に完全に表示されるまでで、ページを開く前の時点です。その後に通知が表示され続ける時間は含みません。書き出しは、クリックから保存ウィンドウの準備ができるまでと、保存を押してからファイルが完成するまでです。再表示は、アプリを完全に終了し、起動してから長いページが表示されて静止するまでを計りました。各アプリは操作1回につき0.1秒まで減点なしです。9回の書き出しすべてに全単語と最後の行が含まれていました。AFFiNEはMarkdownファイルを1つ保存し、ほかの2つはZIPを保存します。同じ単語を空行のない1ブロックにした場合も試しました。Notionは段落を100,000文字で切り、残ったのは12,346語でしたが、読み込みは完了と表示しました。10行ごとに空行を入れると、すべて残りました。読み込んだページを開く時間は含みません。AppFlowyとNotionでは1秒未満、AFFiNEでは約1.7秒でした。短いページでは差をずっと感じにくい可能性があります。"
+    },
+    "cmp:notion:qa[0][0]": {
+      "h": "210a60751104",
+      "t": "Notionは無料ですか？"
+    },
+    "cmp:notion:qa[0][1]": {
+      "h": "56491f9cead9",
+      "t": "**はい、1人で使うなら利用できます。** Plusは年払いで、1人あたり月額$10です。"
+    },
+    "cmp:notion:qa[0][2]": {
+      "h": "1f83f5708d08",
+      "t": "Notionの料金"
+    },
+    "cmp:notion:qa[1][0]": {
+      "h": "91027a78d3e8",
+      "t": "無料で使えるNotionの代替アプリはどれですか？"
+    },
+    "cmp:notion:qa[1][1]": {
+      "h": "5326de3a6585",
+      "t": "**データベースを使うならAppFlowy、ホワイトボードを内蔵したアプリがよければAFFiNEがおすすめです。**"
+    },
+    "cmp:notion:qa[1][2]": {
+      "h": "cca18ddc1253",
+      "t": "AppFlowyの料金"
+    },
+    "cmp:notion:qa[2][0]": {
+      "h": "8d4361c0248b",
+      "t": "Notionはオープンソースですか？"
+    },
+    "cmp:notion:qa[2][1]": {
+      "h": "766e6fc98c62",
+      "t": "**いいえ。** AppFlowyのアプリとAFFiNEのエディターはオープンソースですが、同期サーバーとAFFiNEデスクトップアプリの一部のネイティブコードには別のライセンスが適用されます。"
+    },
+    "cmp:notion:qa[2][2]": {
+      "h": "b70c10b98efc",
+      "t": "AppFlowyのサーバーとライセンス"
+    },
+    "cmp:notion:qa[3][0]": {
+      "h": "1f33dd92a7a8",
+      "t": "チームで使う場合、Notionの代替アプリはいくらかかりますか？"
+    },
+    "cmp:notion:qa[3][1]": {
+      "h": "aeefda68ef7b",
+      "t": "**小規模チームならAFFiNE Proのほうが安く、AppFlowy Proは1人あたりの料金が高めです。** 年払いの場合、AFFiNE Proは最大10人で合計月額$6.75、Teamは1人あたり月額$10です。AppFlowy Proは1人あたり月額$12で、Notion Plusは$10です。"
+    },
+    "cmp:notion:qa[3][2]": {
+      "h": "d08d797a54e0",
+      "t": "AFFiNEの料金とライセンス"
+    },
+    "cmp:notion:qa[4][0]": {
+      "h": "f88a6d240aa4",
+      "t": "Notionのデータベースを移行できますか？"
+    },
+    "cmp:notion:qa[4][1]": {
+      "h": "a48ed3e4a851",
+      "t": "**私たちのデータベース3件すべてが、AFFiNE推奨のHTMLインポートで消えました。**\n\nAppFlowyはCSVファイルのタグ、日付、チェックボックスを認識しましたが、日付はUS Pacific timeで1日早くずれました。AppFlowyでは数式とテーブル間のリンクを再構築する必要がありますし、AFFiNEにはそのどちらもありません。"
+    },
+    "cmp:notion:qa[4][2]": {
+      "h": "4536001f148d",
+      "t": "AFFiNEのNotionインポートガイド"
+    },
+    "gr:alternatives/notion:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "t": "他の人が作成したページを10件、利用許可を得て用意できていないため、評価していません。"
+    },
+    "gr:alternatives/notion:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/notion:Notion:Performance.s": {
+      "h": "4775826c9995",
+      "t": "NotionとAFFiNEの処理時間を比較しようとしました。90,000語のページでは、比較できるほど時間のかかる処理がほとんどありませんでした。180,000語分の通常の行を含むページでは、2回試しましたが、どちらも約5分以内にAFFiNEで開き終わりませんでした。"
+    },
+    "gr:alternatives/notion:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:notion:orig.rev.bad[1]": {
+      "h": "c9793a40e168",
+      "t": "**元のデータはNotionのサーバーに保存されます。** 利用を始めるにはアカウントが必要です。パソコンに保存したファイルはコピーで、メインのワークスペースではありません。"
+    },
+    "alt:notion:app:appflowy.slides[0].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowyで作成した架空のHarbor Crewチェックリスト。「MV Alderの自転車を点検する」にチェックを入れたあと、チェックを外しています。"
+    },
+    "alt:notion:app:appflowy.slides[6].alt": {
+      "h": "6cdcc6f19fa2",
+      "t": "AppFlowyのエクスポートメニュー。PDF、HTML、Markdown、クリップボードにコピーを表示"
+    },
+    "cmp:notion:trial.metric": {
+      "h": "fa60b9f7a80f",
+      "t": "Mac版のAppFlowy、Notion、AFFiNE"
+    },
+    "cmp:notion:row:relations.note": {
+      "h": "41a1f1ecb79c",
+      "t": "AppFlowy で Two-way relation をオンにし、注文を商品にリンクしました。商品名を変更すると注文側がすぐ更新され、どちらのリンクも再起動後に残っていました。"
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "自分のサーバーにバックアップできるノートとデータベース向け（無料プランあり、ソースは公開されているがオープンソースライセンスではない）"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "無料・オープンソースのアウトラインノート向け"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "すべてのページを検索"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "3つのアプリすべてで、タイトルや本文にのみ含まれる単語からページを見つけることができました。"
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "独自のテンプレートを作成"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Notionのテーブル内でテンプレートを作成して使用し、AFFiNEではページ全体のテンプレートを作成して使用しました。AppFlowyにはテーブル行用のテンプレートがありますが、通常のページ用のものは見つかりませんでした。"
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "デバイス間の同期を維持"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "これは各メーカーの公式ページの情報に基づいています。2台目のデバイスを使ったテストは行っていません。AFFiNEではこれを利用するのにアカウントが必要で、無料プランは3台のデバイスに対応しています。"
+    }
+  }
+}

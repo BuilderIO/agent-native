@@ -26,7 +26,11 @@ import {
   getCollabJson,
   postCollabPatch,
 } from "../collab/struct-routes.js";
-import { seedFromText, seedFromJson } from "../collab/ydoc-manager.js";
+import {
+  CollabWriteBusyError,
+  seedFromText,
+  seedFromJson,
+} from "../collab/ydoc-manager.js";
 import { getDbExec, withDbExec, type DbExec } from "../db/client.js";
 import { isTransientDatabaseError } from "../db/errors.js";
 import { getOrgContext } from "../org/context.js";
@@ -323,6 +327,11 @@ function collabErrorResponse(
       error: "The database is temporarily unavailable. Please retry.",
       code: "database_unavailable",
     };
+  }
+  if (error instanceof CollabWriteBusyError) {
+    setResponseStatus(event, 503);
+    setResponseHeader(event, "Retry-After", "1");
+    return { error: error.message, code: "document_busy" };
   }
   if (error instanceof LiveCopyError) {
     setResponseStatus(event, liveCopyErrorStatus(error));

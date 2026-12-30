@@ -308,6 +308,83 @@ describe("useVoiceDictation — browser speech path", () => {
   });
 });
 
+async function startOpenAiDictation(
+  onTranscript: Parameters<typeof renderVoiceDictation>[0],
+) {
+  stubSpeechEnvironment(vi.fn().mockResolvedValue({ getTracks: () => [] }));
+  vi.stubGlobal("MediaRecorder", FakeMediaRecorder);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((input: RequestInfo | URL) =>
+      String(input).endsWith("/application-state/voice-transcription-prefs")
+        ? Promise.resolve(
+            new Response(JSON.stringify({ provider: "openai" }), {
+              status: 200,
+            }),
+          )
+        : Promise.resolve(new Response("{}", { status: 404 })),
+    ),
+  );
+  const probe = await renderVoiceDictation(onTranscript);
+  await act(async () => {
+    await probe.latest().start();
+  });
+  const live = FakeSpeechRecognition.last;
+  const recorder = FakeMediaRecorder.last;
+  if (!live || !recorder?.started) throw new Error("recording did not start");
+  return {
+    probe,
+    live,
+    async stopWithoutAudio() {
+      await act(async () => {
+        probe.latest().stop();
+        await recorder.onstop?.();
+      });
+    },
+  };
+}
+
+describe("useVoiceDictation — upload path live preview", () => {
+  it("delivers a repeated final result once when no audio was recorded", async () => {
+    const onTranscript = vi.fn();
+    const { probe, live, stopWithoutAudio } =
+      await startOpenAiDictation(onTranscript);
+
+    const sentence = { 0: { transcript: "make it blue " }, isFinal: true };
+    await act(async () => {
+      live.onresult?.({ resultIndex: 0, results: [sentence] });
+      live.onresult?.({ resultIndex: 0, results: [sentence] });
+    });
+    await stopWithoutAudio();
+    expect(onTranscript).toHaveBeenCalledTimes(1);
+    expect(onTranscript).toHaveBeenCalledWith("make it blue");
+    await probe.cleanup();
+  });
+
+  it("keeps final results after the live recognizer restarts", async () => {
+    const onTranscript = vi.fn();
+    const { probe, live, stopWithoutAudio } =
+      await startOpenAiDictation(onTranscript);
+
+    await act(async () => {
+      live.onresult?.({
+        resultIndex: 0,
+        results: [{ 0: { transcript: "one " }, isFinal: true }],
+      });
+      live.onend?.();
+      live.onresult?.({
+        resultIndex: 0,
+        results: [{ 0: { transcript: "two" }, isFinal: true }],
+      });
+    });
+
+    await stopWithoutAudio();
+    expect(onTranscript).toHaveBeenCalledTimes(1);
+    expect(onTranscript).toHaveBeenCalledWith("one two");
+    await probe.cleanup();
+  });
+});
+
 function stubUploadEnvironment(getUserMedia: ReturnType<typeof vi.fn>) {
   stubSpeechEnvironment(getUserMedia);
   vi.stubGlobal("SpeechRecognition", undefined);

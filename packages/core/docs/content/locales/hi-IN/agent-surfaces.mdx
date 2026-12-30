@@ -80,7 +80,7 @@ Chat सबसे सामान्य प्रवेश बिंदु ह�
 | ----------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | **[Rich chat](#rich-chat)**                     | उपयोगकर्ता एजेंट से बात करते हैं, tool calls देखते हैं, और thread history रखते हैं।    | [Chat template](/docs/template-chat), `<AgentChatSurface>`            |
 | **[Native inline UI](#native-inline-ui)**       | Action परिणाम चैट में tables, charts, cards, या approvals के रूप में रेंडर होने चाहिए। | [Native Chat UI](/docs/native-chat-ui), `chatUI.renderer`             |
-| **[Generated inline UI](#generated-inline-ui)** | एजेंट को चैट के अंदर तुरंत temporary या reusable controls बनाने चाहिए।                 | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
+| **[Generated inline UI](#generated-inline-ui)** | जब एजेंट को चैट में तुरंत अस्थायी कंट्रोल बनाने हों।                                   | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
 | **[Full application](#full-application)**       | उपयोगकर्ताओं को टिकाऊ screens, shared data, navigation, और collaboration चाहिए।        | Templates, actions, SQL state, context awareness                      |
 | **[Embedded sidecar](#embedded-sidecar)**       | आपके पास पहले से SaaS ऐप है और उसके साथ page context वाला एजेंट चाहिए।                 | `createAgentNativeEmbeddedPlugin()`, `AgentNativeEmbedded`            |
 | **[Automation-first](#headless)**               | Jobs, scripts, या अन्य agents बिना ब्राउज़र UI के सीधे काम करते हैं।                   | `agent-native create --headless`, `defineAction`, HTTP, CLI, MCP, A2A |
@@ -283,9 +283,9 @@ callback नहीं बुलाया जाता। callback द्वा�
 
 इसका उपयोग तब करें जब एजेंट को ऐसा control बनाना हो जो अभी तक pre-built widget के रूप में मौजूद नहीं है — एक custom form, वर्तमान context के आधार पर बना picker, एक बार का calculator। native widgets के विपरीत, generated UI को एजेंट runtime पर Alpine.js और Tailwind से compose करता है, iframe में sandboxed चलता है, और चुने गए values को chat thread में वापस भेज सकता है।
 
-Generated UI transient (एक बार रेंडर होकर हटाई गई) या एक reusable extension के रूप में saved हो सकती है जो उपयोगकर्ता के लिए persist करती है।
+जनरेट किया गया UI अस्थायी है और उसी चैट तक सीमित है। अगर वही कंट्रोल दोबारा चाहिए, तो उसे ऐप के कोड में जोड़ें।
 
-पूर्ण API, sandbox constraints, और extension persistence model के लिए [Generative UI](/docs/generative-ui) देखें।
+पूरे API और सैंडबॉक्स की सीमाओं के लिए [जनरेटिव UI](/docs/generative-ui) देखें।
 
 ## Full application {#full-application}
 
@@ -315,9 +315,9 @@ Action परिणाम सीधे सही app view खोल सकते
 
 Tables, charts, cards, approvals, और typed results chat में first-party React components के रूप में इनलाइन रेंडर होते हैं।
 
-### Generative UI and extensions
+### जनरेटिव UI {#generative-ui}
 
-एजेंट तुरंत inline controls बना सकता है, और reusable mini-apps save कर सकता है जब किसी workflow को persist करना हो।
+एजेंट चैट में ज़रूरत पड़ते ही अस्थायी कंट्रोल बना सकता है।
 
 </Cards>
 
@@ -624,7 +624,7 @@ Typed action results को tables, charts, और cards के रूप मे
 
 ### [Generative UI](/docs/generative-ui)
 
-Chat में transient या persisted sandboxed UI इनलाइन generate करें।
+चैट में ही सैंडबॉक्स वाला अस्थायी UI जनरेट करें।
 
 ### [Automation-First Apps](/docs/pure-agent-apps)
 

@@ -144,7 +144,7 @@ jobs:
       apps: ${{ steps.matrix.outputs.apps }}
       grep: ${{ steps.matrix.outputs.grep }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
           sparse-checkout: scripts/netlify-beta-sites.json
@@ -213,7 +213,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate read-only recovery request
         if: ${{ inputs.diagnostic_run != '' }}
         run: |
@@ -276,7 +276,7 @@ jobs:
       BETA_E2E_REPORT_SLOT: public-${{ matrix.app }}
       BETA_E2E_GLOBAL_TIMEOUT_MINUTES: "7"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/beta-e2e-setup
       - name: Public sweep
         run: |
@@ -308,7 +308,7 @@ jobs:
       BETA_E2E_REPORT_SLOT: fleet
       BETA_E2E_GLOBAL_TIMEOUT_MINUTES: "7"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/beta-e2e-setup
       - name: Cross-host checks
         run: |
@@ -452,7 +452,7 @@ jobs:
       BETA_E2E_REPORT_SLOT: authed-${{ matrix.slot }}
       BETA_E2E_GLOBAL_TIMEOUT_MINUTES: ${{ matrix.global_timeout }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: ${{ env.SHARD_SELECTED == 'true' }}
       - uses: ./.github/actions/beta-e2e-setup
         if: ${{ env.SHARD_SELECTED == 'true' }}
@@ -534,7 +534,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/beta-e2e-setup
         with:
           browser: "false"
@@ -560,7 +560,7 @@ jobs:
       BETA_E2E_REPORT_SLOT: advisory
       BETA_E2E_GLOBAL_TIMEOUT_MINUTES: "7"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/beta-e2e-setup
       - name: Advisory findings
         continue-on-error: true
@@ -594,7 +594,7 @@ jobs:
       MAILOSAUR_SERVER_ID: ${{ secrets.MAILOSAUR_SERVER_ID }}
       PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/beta-e2e-setup
       - name: Test signup email provider contracts
         run: pnpm exec tsx --test e2e/signup/lib/mailosaur.spec.ts e2e/signup/lib/targets.spec.ts

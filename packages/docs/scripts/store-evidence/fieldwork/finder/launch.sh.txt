@@ -1,0 +1,15 @@
+set -eu
+root=$PWD
+mkdir -p fake/{Desktop,Downloads,Documents,Library,work,tmp}
+cat > isolate.sb <<SB
+(version 1)
+(allow default)
+(deny network*)
+(deny appleevent-send)
+(deny file-read* (subpath "/Users") (subpath "/Volumes") (subpath "/private/var/folders") (subpath "/private/tmp"))
+(deny file-write*)
+(allow file-read* (subpath "$root"))
+(allow file-write* (subpath "$root/fake") (literal "/dev/null"))
+SB
+cd fake/work
+exec env -i PATH=/usr/bin:/bin HOME="$root/fake" CFFIXED_USER_HOME="$root/fake" TMPDIR="$root/fake/tmp/" LANG=en_US.UTF-8 sandbox-exec -f "$root/isolate.sb" "$root/portable/rustyfiles.app/Contents/MacOS/RustyFiles" "$PWD"

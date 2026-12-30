@@ -1,0 +1,227 @@
+diff --git a/packages/core/src/app/components/command/slide-command-menu.tsx b/packages/core/src/app/components/command/slide-command-menu.tsx
+index b74d2df..3fef055 100644
+--- a/packages/core/src/app/components/command/slide-command-menu.tsx
++++ b/packages/core/src/app/components/command/slide-command-menu.tsx
+@@ -14,4 +14,5 @@ import {
+   Play,
+   Presentation,
++  Printer,
+   RectangleHorizontal,
+   Sparkles,
+@@ -19,4 +20,5 @@ import {
+ import { useNavigate } from 'react-router-dom';
+ import { openHomeInHost } from '@/lib/desktop';
++import { printHandouts } from '@/lib/handouts';
+ import { format, useLocale } from '@/lib/use-locale';
+ import { type CommandGroupSpec, CommandMenu, type CommandSpec } from './command-menu';
+@@ -35,4 +37,5 @@ export type SlideCommandHandlers = {
+   onToggleAgentPanel: () => void;
+   onExportHtml: () => void;
++  onPrintHandouts: () => void;
+   onExportPdf: () => void;
+   onExportPptx: () => void;
+@@ -166,4 +169,12 @@ export function SlideCommandMenu({
+             run: handlers.onExportPdf,
+           },
++          {
++            id: 'print-handouts',
++            label: printHandouts[t.id],
++            icon: <Printer />,
++            keywords: ['export', 'pdf', 'print', 'notes'],
++            disabled: exporting,
++            run: handlers.onPrintHandouts,
++          },
+           {
+             id: 'export-pptx',
+diff --git a/packages/core/src/app/lib/export-pdf.ts b/packages/core/src/app/lib/export-pdf.ts
+index 85e3f71..e12695e 100644
+--- a/packages/core/src/app/lib/export-pdf.ts
++++ b/packages/core/src/app/lib/export-pdf.ts
+@@ -4,4 +4,5 @@ import { designToCssVars } from './design';
+ import { desktopHost } from './desktop';
+ import { nextPaint, sleep } from './dom';
++import { appendHandout, handoutStyles } from './handouts';
+ import { SlidePageProvider } from './page-context';
+ import { isFrameAnimationSettled, waitForDataWaitfor, waitForFonts } from './print-ready';
+@@ -105,4 +106,5 @@ export async function exportSlideAsPdf(
+   slideId: string,
+   onProgress?: (progress: PdfExportProgress) => void,
++  handouts = false,
+ ): Promise<void> {
+   const pages = slide.default ?? [];
+@@ -113,5 +115,5 @@ export async function exportSlideAsPdf(
+   const style = document.createElement('style');
+   style.id = PRINT_STYLE_ID;
+-  style.textContent = PRINT_STYLES;
++  style.textContent = handouts ? PRINT_STYLES + handoutStyles : PRINT_STYLES;
+   document.head.appendChild(style);
+ 
+@@ -143,5 +145,6 @@ export async function exportSlideAsPdf(
+     inner.style.height = `${CANVAS_HEIGHT}px`;
+     host.appendChild(inner);
+-    root.appendChild(host);
++    if (handouts) appendHandout(root, host, slide.meta?.title ?? slideId, i, total);
++    else root.appendChild(host);
+     frames.push(host);
+     const r = createRoot(inner);
+diff --git a/packages/core/src/app/lib/handouts.ts b/packages/core/src/app/lib/handouts.ts
+new file mode 100644
+index 0000000..a2189f7
+--- /dev/null
++++ b/packages/core/src/app/lib/handouts.ts
+@@ -0,0 +1,103 @@
++import type { LocaleId } from './locale-store';
++import { CANVAS_WIDTH } from './sdk';
++
++export const printHandouts = {
++  en: 'Print handouts',
++  es: 'Imprimir folletos',
++  ja: '配布資料を印刷',
++  'zh-CN': '打印讲义',
++  'zh-TW': '列印講義',
++} satisfies Record<LocaleId, string>;
++
++const perSheet = 3;
++const widthMm = 96;
++
++export const handoutStyles = `
++@page { size: A4 portrait; margin: 0; }
++@media print {
++  .os-handout {
++    box-sizing: border-box;
++    width: 210mm;
++    height: 296mm;
++    padding: 13mm 14mm;
++    color: #222;
++    font: 500 11pt "Geist Variable", sans-serif;
++    font-variant-numeric: tabular-nums;
++    break-after: page;
++    display: grid;
++    grid-template-rows: 12mm repeat(${perSheet}, 1fr);
++  }
++  .os-handout:last-child { break-after: auto; }
++  .os-handout > header {
++    display: flex;
++    justify-content: space-between;
++    gap: 6mm;
++    border-bottom: .5pt solid #aaa;
++    min-width: 0;
++  }
++  .os-handout > header > strong {
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++  }
++  .os-handout > header > span,
++  .os-handout > figure > figcaption {
++    flex-shrink: 0;
++    color: #666;
++    font-size: 9pt;
++  }
++  .os-handout > figure {
++    margin: 0;
++    display: grid;
++    grid-template-columns: ${widthMm}mm 1fr;
++    grid-template-rows: 54mm 5mm;
++    gap: 3mm 10mm;
++    align-content: center;
++    break-inside: avoid;
++  }
++  .os-handout > figure > div {
++    overflow: hidden;
++    outline: .5pt solid #ddd;
++  }
++  .os-handout .os-print-frame {
++    transform-origin: top left;
++    transform: scale(${(widthMm * 96) / (25.4 * CANVAS_WIDTH)});
++    break-after: auto !important;
++  }
++  .os-handout > figure > aside {
++    grid-area: 1 / 2 / 3;
++    display: grid;
++  }
++  .os-handout > figure > aside > div { border-bottom: .5pt solid #bfc4ca; }
++}
++`;
++
++export function appendHandout(
++  root: HTMLElement,
++  frame: HTMLElement,
++  title: string,
++  index: number,
++  total: number,
++) {
++  if (index % perSheet === 0) {
++    const sheet = document.createElement('section');
++    sheet.className = 'os-handout';
++    const header = document.createElement('header');
++    const name = document.createElement('strong');
++    name.textContent = title;
++    const folio = document.createElement('span');
++    folio.textContent = `${index / perSheet + 1} / ${Math.ceil(total / perSheet)}`;
++    header.append(name, folio);
++    sheet.append(header);
++    root.append(sheet);
++  }
++  const row = document.createElement('figure');
++  const thumbnail = document.createElement('div');
++  thumbnail.append(frame);
++  const number = document.createElement('figcaption');
++  number.textContent = String(index + 1).padStart(2, '0');
++  const notes = document.createElement('aside');
++  for (let i = 0; i < 8; i++) notes.append(document.createElement('div'));
++  row.append(thumbnail, number, notes);
++  root.lastElementChild?.append(row);
++}
+diff --git a/packages/core/src/app/routes/slide.tsx b/packages/core/src/app/routes/slide.tsx
+index d8c7fad..24cab20 100644
+--- a/packages/core/src/app/routes/slide.tsx
++++ b/packages/core/src/app/routes/slide.tsx
+@@ -17,4 +17,5 @@ import {
+   Play,
+   Presentation,
++  Printer,
+   Share2,
+   Sparkles,
+@@ -76,4 +77,5 @@ import {
+ } from '@/lib/agent/use-agent';
+ import { openHomeInHost } from '@/lib/desktop';
++import { printHandouts } from '@/lib/handouts';
+ import { useFolders } from '@/lib/folders';
+ import {
+@@ -718,5 +720,5 @@ export function Slide() {
+   };
+ 
+-  const exportPdf = async () => {
++  const exportPdf = async (handouts = false) => {
+     if (!slide || exporting) return;
+     if (isSafari()) {
+@@ -729,5 +731,5 @@ export function Slide() {
+       failedMessage: t.slide.pdfExportFailed,
+       renderToast: (progress) => <PdfProgressToast progress={progress} />,
+-      run: (onProgress) => exportSlideAsPdf(slide, slideId, onProgress),
++      run: (onProgress) => exportSlideAsPdf(slide, slideId, onProgress, handouts),
+     });
+   };
+@@ -761,8 +763,12 @@ export function Slide() {
+         {t.slide.exportAsHtml}
+       </DropdownMenuItem>
+-      <DropdownMenuItem disabled={exporting} onClick={exportPdf}>
++      <DropdownMenuItem disabled={exporting} onClick={() => exportPdf()}>
+         <FileText />
+         {t.slide.exportAsPdf}
+       </DropdownMenuItem>
++      <DropdownMenuItem disabled={exporting} onClick={() => exportPdf(true)}>
++        <Printer />
++        {printHandouts[t.id]}
++      </DropdownMenuItem>
+       <DropdownMenuSeparator />
+       <DropdownMenuItem disabled={exporting} onClick={exportPptx}>
+@@ -1157,5 +1163,6 @@ export function Slide() {
+                 onToggleAgentPanel: toggleAgent,
+                 onExportHtml: exportHtml,
+-                onExportPdf: exportPdf,
++                onExportPdf: () => exportPdf(),
++                onPrintHandouts: () => exportPdf(true),
+                 onExportPptx: exportPptx,
+                 onExportImagePptx: exportImagePptx,

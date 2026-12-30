@@ -15,10 +15,6 @@ import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorHistory } from "../domains/use-editor-history";
 import type { EditorLiveEditsAndPresence } from "../domains/use-editor-live-edits-and-presence";
 
-/**
- * The docked layout's inspector on a phone. Minimal UI floats the inspector
- * panel at every width, so it never opens this sheet.
- */
 export function renderMobileInspectorSheet({
   editorCore,
   editorHistory,
@@ -36,7 +32,7 @@ export function renderMobileInspectorSheet({
   >;
 }) {
   const { hostOwnsChrome, mode, t } = editorCore;
-  const { isMobileViewport, minimalUi } = editorHistory;
+  const { isMobileViewport } = editorHistory;
   const { initialGenerationChromeLimited } = editorLiveEditsAndPresence;
   const { uiHidden } = editorContentAndComponents;
 
@@ -44,7 +40,6 @@ export function renderMobileInspectorSheet({
     <>
       {isMobileViewport &&
       !hostOwnsChrome &&
-      !minimalUi &&
       !uiHidden &&
       !initialGenerationChromeLimited &&
       mode === "edit" &&

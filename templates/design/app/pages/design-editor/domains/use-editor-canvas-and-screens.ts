@@ -46,6 +46,7 @@ import {
   elementInfoFromCodeLayerNode,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { subscribeDesignOutputSync } from "../collab-sync";
 import type {
   DesignCanvasEmbeddedFrame,
   RuntimeLayerSnapshot,
@@ -188,6 +189,8 @@ export function useEditorCanvasAndScreens({
     historyFilesRef,
     pendingLocalFileContentsRef,
     sourceLoader,
+    sourceMetadata,
+    leaseSources,
     createFileMutation,
     createFileAsync,
     currentPageId,
@@ -543,16 +546,38 @@ export function useEditorCanvasAndScreens({
           duplicateRecoveryRef,
           displayedCanvasFrameGeometryById,
           files,
-          getCurrentScreenContentForDuplicate: (targetScreenId) => {
-            const sourceType = resolveOverviewScreenSourceType(
-              overviewScreens.find((screen) => screen.id === targetScreenId),
-              designSourceType,
-            );
-            if (sourceType !== "inline") {
-              return files.find((file) => file.id === targetScreenId)?.content;
+          fileMetadata: sourceMetadata,
+          sourceSignal: sourceLoader?.signal,
+          loadSource: async (fileId) => {
+            const release = await leaseSources([fileId]);
+            try {
+              const file = historyFilesRef.current.find(
+                (entry) => entry.id === fileId,
+              );
+              if (file) return file;
+              // The loader can finish before the editor list reflects its read.
+              const state = sourceLoader?.get(fileId);
+              const metadata = sourceMetadata.find(
+                (entry) => entry.id === fileId,
+              );
+              if (
+                metadata &&
+                state?.status === "ready" &&
+                !state.refreshError
+              ) {
+                return {
+                  ...metadata,
+                  content: state.content,
+                  updatedAt: state.updatedAt,
+                };
+              }
+              return undefined;
+            } finally {
+              release();
             }
-            return historySourceReaderRef.current(targetScreenId);
           },
+          getCurrentScreenContentForDuplicate: (targetScreenId) =>
+            historySourceReaderRef.current(targetScreenId),
           focusCreatedScreen,
           id,
           liveFrameGeometryRef,
@@ -579,6 +604,10 @@ export function useEditorCanvasAndScreens({
       displayedCanvasFrameGeometryById,
       designSourceType,
       files,
+      historyFilesRef,
+      leaseSources,
+      sourceLoader,
+      sourceMetadata,
       focusCreatedScreen,
       recordFileCreationHistoryEntry,
       id,
@@ -731,6 +760,12 @@ export function useEditorCanvasAndScreens({
     user: currentUser,
   });
 
+  useEffect(
+    () =>
+      subscribeDesignOutputSync(window, () => sourceLoader?.refreshVisible()),
+    [sourceLoader],
+  );
+
   useViewerPresence({
     designId: id ?? null,
     isSignedIn,
@@ -791,10 +826,6 @@ export function useEditorCanvasAndScreens({
 
   const lastLocalContentRef = useRef<string | null>(null);
   const latestActiveContentRef = useRef<string | null>(null);
-  const livePreviewContentRef = useRef<{
-    fileId: string;
-    content: string;
-  } | null>(null);
   const staleAgentCollabRecoveryTimerRef = useRef<number | null>(null);
   const clearStaleAgentCollabRecovery = useCallback(() => {
     if (staleAgentCollabRecoveryTimerRef.current !== null) {
@@ -813,7 +844,6 @@ export function useEditorCanvasAndScreens({
   useEffect(() => {
     if (viewMode === "overview") {
       prevActiveFileIdRef.current = activeFileId;
-      livePreviewContentRef.current = null;
       setCollabContent(null);
       setCollabContentFileId(null);
       lastAppliedFileUpdatedAtRef.current = null;
@@ -825,7 +855,6 @@ export function useEditorCanvasAndScreens({
     }
     if (activeFileId !== prevActiveFileIdRef.current) {
       prevActiveFileIdRef.current = activeFileId;
-      livePreviewContentRef.current = null;
       setCollabContent(null);
       setCollabContentFileId(null);
       lastAppliedFileUpdatedAtRef.current = null;
@@ -1339,7 +1368,7 @@ export function useEditorCanvasAndScreens({
         routePath?: string;
         relativeOperations?: Record<string, PendingRelativeStyleOperation>;
       },
-    ) =>
+    ) => {
       runRecordPendingVisualStyleEdit(
         {
           activeBreakpointWidthState,
@@ -1378,7 +1407,9 @@ export function useEditorCanvasAndScreens({
         styles,
         elementInfo,
         metadata,
-      ),
+      );
+      syncUndoRedoState();
+    },
     [
       activeBreakpointWidthState,
       activeFile?.id,
@@ -1392,6 +1423,7 @@ export function useEditorCanvasAndScreens({
       selectedElement?.computedStyles,
       selectedElement?.inlineStyles,
       selectedElement?.sourceId,
+      syncUndoRedoState,
     ],
   );
 
@@ -1694,7 +1726,6 @@ export function useEditorCanvasAndScreens({
     lastAppliedFileContentRef,
     lastLocalContentRef,
     latestActiveContentRef,
-    livePreviewContentRef,
     staleAgentCollabRecoveryTimerRef,
     clearStaleAgentCollabRecovery,
     activeEditorDragRef,

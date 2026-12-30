@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gridcraft-compare-sheets",
+  "app": "gridcraft",
+  "title": "Compare sheets",
+  "description": "Compare two sheets cell by cell and highlight changed, added, and removed values right on the grid.",
+  "summary": "Compare two sheets cell by cell and highlight changed, added, and removed values right on the grid.",
+  "base": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Compare Sheets command to the GridCraft Review ribbon, sheet tab menu, and cell context menu. Compare the active sheet against another sheet in the workbook cell by cell using evaluated values, highlight changed, added, and removed cells directly on the grid with a native top bar for Prev/Next navigation, optional Summary sheet creation with atomic undo, and Esc to clear highlights without modifying either sheet."
+  }
+}

@@ -263,7 +263,7 @@ export async function upsertDataProgram(
     }
     if (input.background ?? existing?.background) {
       throw new Error(
-        "Background programs can't have a scheduled refresh yet: they don't share runs with the org. Save this one with background: false to schedule it as a foreground program.",
+        "Background programs can't have a scheduled refresh: they're queued when someone opens them. Save this one with background: false to schedule it as a foreground program.",
       );
     }
     if (refreshTtlMs < MIN_SCHEDULED_REFRESH_MS) {

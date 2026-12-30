@@ -147,7 +147,7 @@ describe("DispatchChatHomeApps", () => {
     vi.unstubAllGlobals();
   });
 
-  // oracle-change: the home grid dropped search, New app and Open buttons; tiles open the app.
+  // oracle-change: the home grid now offers search while tiles still open apps directly.
   it("draws the Apps heading, group labels and one tile per app", async () => {
     await act(async () => {
       renderChatHome(root);
@@ -162,7 +162,10 @@ describe("DispatchChatHomeApps", () => {
     expect(
       container.querySelectorAll(".dispatch-app-mark[data-size='lg']"),
     ).toHaveLength(2);
-    expect(container.querySelector("input")).toBeNull();
+    const search = container.querySelector<HTMLInputElement>(
+      '[role="search"] input',
+    );
+    expect(search).not.toBeNull();
     expect(container.textContent).not.toContain("New app");
 
     const pinnedGroup = groupByLabel(container, "Pinned");
@@ -175,6 +178,21 @@ describe("DispatchChatHomeApps", () => {
         ?.querySelector<HTMLAnchorElement>("a[aria-label='Manage apps']")
         ?.getAttribute("href"),
     ).toBe("/apps");
+    const setValue = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    const filter = async (text: string) => {
+      await act(async () => {
+        setValue?.call(search, text);
+        search?.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    };
+    await filter("  STRUCTURED ");
+    expect(groupNames(container, "Workspace")).toEqual(["Plan"]);
+    expect(groupByLabel(container, "Pinned")).toBeFalsy();
+    await filter("");
+    expect(groupNames(container, "Pinned")).toEqual(["Mail"]);
   });
 
   it("opens the app when its tile is chosen", async () => {

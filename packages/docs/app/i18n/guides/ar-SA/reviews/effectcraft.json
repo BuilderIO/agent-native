@@ -1,0 +1,524 @@
+{
+  "units": {
+    "rev:effectcraft:title": {
+      "h": "f00c0aad9dc6",
+      "t": "مراجعة EffectCraft: بديل مجاني لـ After Effects في 2027"
+    },
+    "rev:effectcraft:edition": {
+      "h": "d1f9475c3c70",
+      "t": "ديسمبر 2026 · اختبرنا ملفات المشاريع وعمليات التصدير في الإصدار الذي تثبته هنا (0.26.0 للويب)، وعمليات تصدير إضافية باستخدام أداة سطر الأوامر لنظام Mac بالإصدار 0.27.0"
+    },
+    "rev:effectcraft:choice": {
+      "h": "ed08e203c1cf",
+      "t": "بديل مجاني ومفتوح المصدر لـ Adobe After Effects"
+    },
+    "rev:effectcraft:reason": {
+      "h": "0e67585aca10",
+      "t": "يمنحك EffectCraft طبقات وإطارات رئيسية ومحررًا بيانيًا يشبه إلى حد كبير After Effects. لن تنتقل الإضافات معك."
+    },
+    "rev:effectcraft:headline": {
+      "h": "c362a46d2d06",
+      "t": "إلى أي مدى ستستفيد من خبرتك السابقة في After Effects؟"
+    },
+    "rev:effectcraft:body": {
+      "h": "2fa7fce2edcb",
+      "t": "**ستعرف طريقك بسهولة.** تقع الطبقات وتوقيتها أسفل الصورة، ويفتح محرر الرسوم البيانية هناك أيضاً، كما في After Effects."
+    },
+    "rev:effectcraft:result": {
+      "h": "2db2e975eea8",
+      "t": "**يناسب العناوين المتحركة والرسومات متعددة الطبقات**، مع إطارات رئيسية لتوقيت كل طبقة."
+    },
+    "rev:effectcraft:snag": {
+      "h": "282c7fa5e1cd",
+      "t": "**تتطلب عمليات العرض الطويلة ذاكرة وفيرة.** دون بطاقة رسوميات، استخدم فيلم مدته دقيقة واحدة نحو 8 GB في ذروته، وهو ما يترك مساحة قليلة لتطبيقات أخرى على حاسوب محمول بذاكرة 8 GB."
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "10effa68878b",
+      "t": "**تتوفر هنا معظم الأدوات اللازمة للرسوم المتحركة،** بما فيها التتبّع ومفتاح الكروما وكاميرات 3D والتعبيرات ومئات المؤثرات.\n\n**لكن لا يمكنه تشغيل الإضافات أو الإعدادات المسبقة بامتداد .ffx التي جمعتها.** إذا كان مظهرك المميز يعتمد على أحدها، فستحتاج إلى إعادة إنشائه يدويًا."
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "45c5a176c837",
+      "t": "**اختر EffectCraft إذا كنت تصمّم رسومات لقناتك أو شركتك، وكانت تكلفة الاشتراك هي ما يزعجك.** استمر في استخدام After Effects إذا كان العملاء يرسلون إليك مشاريعهم، أو إذا كان أحد المكوّنات الإضافية المدفوعة جزءًا من أسلوبك، أو إذا كان التأخر في التسليم سيكلّفك خسارة العميل.\n\nلا تنتقل المشاريع إلى After Effects بأمان. يصف مطوّرو EffectCraft تطبيقهم بأنه إصدار ألفا، ولا يوصون باستخدامه لأعمال العملاء حتى الآن."
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "يستخدم أحد الأشخاص EffectCraft على جهاز Mac أقدم من أن يشغّل الإصدارات الأحدث من After Effects. وذكر شخص آخر أن كل إطار يستهلك مزيدًا من ذاكرة الفيديو أثناء التصيير باستخدام بطاقة رسومات."
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "يقدّم لك EffectCraft الطبقات والإطارات المفتاحية ومحرر الرسوم البيانية مجانًا. تعرّف على طريقة تعامله مع العناوين والتصدير بخلفية شفافة."
+    },
+    "rev:effectcraft:v.intro": {
+      "h": "9c16b757cc4e",
+      "t": "قد تتحول اللقطات التي تعمل في **EffectCraft** إلى أشرطة ملونة عندما يفتح زميل المشروع في After Effects."
+    },
+    "rev:effectcraft:v.good[0]": {
+      "h": "0abf1fad152a",
+      "t": "**يمكنك ضبط حركة العنوان.** تتيح لك Easy Ease ومحرر الرسوم البيانية تعديل تسارع الطبقة وتباطؤها."
+    },
+    "rev:effectcraft:v.good[1]": {
+      "h": "4ff52c298d89",
+      "t": "**يمكنك استخدامه عندما لا يكون After Effects خيارًا متاحًا.** يعمل في المتصفح وعلى Linux، لكن أحد مستخدمي Linux اضطر إلى الانتظار مع كل عملية سحب. ولجأ إليه مستخدم آخر لأن إصدار macOS لديه أقدم من أن يشغّل أحدث إصدار من After Effects."
+    },
+    "rev:effectcraft:v.good[2]": {
+      "h": "d525a7331859",
+      "t": "**قد يحتفظ عنوان بخلفيته الشفافة.** يمكن لتصديرات ProRes 4444 من سطر الأوامر أن تبقى شفافة فوق مقطع آخر، رغم أننا لم نجرّب ذلك في الإصدار الذي تثبته هنا."
+    },
+    "rev:effectcraft:v.bad[0]": {
+      "h": "2082479d0222",
+      "t": "**جرّب تصديرًا قصيرًا أولًا.** صدّر EffectCraft 0.26.0 ملف MP4 بدقة 1080p ومدته 12 ثانية في Chrome على Mac. وفشلت ثلاث محاولات سابقة."
+    },
+    "rev:effectcraft:v.bad[1]": {
+      "h": "a0649cde7dc2",
+      "t": "**لا ينتقل عملك في After Effects بنظافة.** إعادة ربط اللقطات والحفظ إما أسقط طبقات الفيديو أو ترك أشرطة ألوان عائدة إلى After Effects في مشاريعنا، وإضافات After Effects وإعدادات .ffx المسبقة لا تعمل."
+    },
+    "rev:effectcraft:v.bad[2]": {
+      "h": "cbbe80914aef",
+      "t": "**تحتاج عمليات التصيير الطويلة إلى الكثير من الذاكرة.** لاحظ أحد الأشخاص أثناء التصيير على بطاقة الرسومات ارتفاع ذاكرة الفيديو مع كل إطار."
+    },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "0c3fd987c16f",
+      "t": "فيلم عن شمال النرويج القطبي مفتوح في EffectCraft، مع إعدادات تأثير التوهج على اليسار، والعنوان فوق نهر ثلجي، والطبقات على طول الجزء السفلي"
+    },
+    "rev:effectcraft:method[0][0]": {
+      "h": "9312a55f2b27",
+      "t": "After Effects هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:effectcraft:method[1][0]": {
+      "h": "8c398fb769f8",
+      "t": "تأتي درجة الملفات من 20 مشروعًا أنشأناها في After Effects باستخدام مقاطع فيديو عامة. ليست مشاريع نزّلناها من أشخاص آخرين."
+    },
+    "rev:effectcraft:method[2][0]": {
+      "h": "ba94fb74133d",
+      "t": "وبشكل منفصل، فحصنا الفتح فقط باستخدام 16 مشروعًا صغيرًا من مجموعة py-aep التابعة لـ Fortiche. وقارنّا 40 تركيبة ببياناتها المنشورة."
+    },
+    "rev:effectcraft:method[3][0]": {
+      "h": "26d91618b749",
+      "t": "في إصدار الويب من EffectCraft (0.26.0)، لم تظهر مقاطع الفيديو في المشاريع التي أنشأناها حتى اخترنا كل مقطع مرة أخرى."
+    },
+    "rev:effectcraft:method[4][0]": {
+      "h": "96f34b50c9b6",
+      "t": "لفحص الملفات، فتحنا كل مشروع في إصدار الويب من EffectCraft (0.26.0)، واخترنا كل مقطع مفقود مرة أخرى، وعدّلنا عنوانًا ونقلنا إطارًا مفتاحيًا. حفظنا كل مشروع ثم أعدنا فتحه في EffectCraft."
+    },
+    "rev:effectcraft:method[5][0]": {
+      "h": "f60ffa8c86d4",
+      "t": "اعتبرنا المشروع غير ناجح إذا فقد طبقة فيديو. فتحنا 13 نسخة محفوظة من أصل 20 في After Effects، بما فيها نسخة فقدت طبقة فيديو."
+    },
+    "rev:effectcraft:method[6][0]": {
+      "h": "e230fab8ba58",
+      "t": "لم نفتح النسخ السبع الأخرى في After Effects لأنها فقدت طبقات فيديو بالفعل في EffectCraft. ظل العنوان والإطار المفتاحي المنقول قابلين للتحرير في النسخ الـ13 كلها."
+    },
+    "rev:effectcraft:method[7][0]": {
+      "h": "ae3d1ae40d70",
+      "t": "قارن نموذجان للذكاء الاصطناعي، لم يعرفا أي ملف يعود لأي مشروع، صور المشاريع الـ12 التي احتفظت بطبقات الفيديو. ورفض النموذجان المشاريع الـ12 كلها."
+    },
+    "rev:effectcraft:method[8][0]": {
+      "h": "0f6e2b4f6a73",
+      "t": "فتحنا النسخ المحفوظة أولًا من مجلد منفصل. ثم فتحنا المشاريع الـ12 مرة أخرى من المجلد الذي يحتوي على المشاريع الأصلية، مع إبقاء المقاطع في أماكنها التي تتوقعها المشاريع الأصلية."
+    },
+    "rev:effectcraft:method[9][0]": {
+      "h": "f6532cef9b9d",
+      "t": "عرض After Effects أشرطة الألوان نفسها. وفي فحص منفصل، فتح After Effects مشروع تدريب بسيطًا وظل الإطار المفتاحي المنقول قابلًا للتحرير."
+    },
+    "rev:effectcraft:method[10][0]": {
+      "h": "de190d342c51",
+      "t": "لم يكن ذلك المشروع واحدًا من الـ20. شغّلنا المشاريع الـ20 نفسها مرتين."
+    },
+    "rev:effectcraft:method[11][0]": {
+      "h": "52447f6d0c01",
+      "t": "يستند العدد إلى التشغيل الأول، حين اخترنا المقاطع المفقودة مرة أخرى. وبعد ظهور النتيجة، أعدنا تشغيلها وتركنا المقاطع المفقودة كما هي."
+    },
+    "rev:effectcraft:method[12][0]": {
+      "h": "ec3602396bbf",
+      "t": "تحققنا من ميزات EffectCraft بالرجوع إلى وثائقه وشيفرته المصدرية. وجرّبنا تصدير H.264 في إصدار الويب (0.26.0) على أجهزة Mac mini بشريحة M4، مرة يدويًا على macOS 26.6.2 ومرتين باستخدام نص برمجي على 27.0.1. فشلت تلك المحاولات الثلاث. وفي اختبار لاحق على Chrome مع إيقاف التخزين المؤقت للإطارات الخاملة، أنتجت قائمة انتظار التصيير فيديو H.264 مدته 12 ثانية بسرعة 15 Mbps. فُكّ تشفير الإطارات الـ300 كلها."
+    },
+    "rev:effectcraft:method[13][0]": {
+      "h": "0ba78dbd829a",
+      "t": "قمنا بتصدير عنوان ProRes 4444 لمدة ثلاث ثوانٍ بأداة سطر الأوامر 0.27.0 على Mac. وتحققنا من إطار واحد فوق فيديو في FFmpeg. وظهرت الخلفية عبر الشريط نصف الشفاف وبقيت دون تغيير في المناطق الواضحة. واستخدم تصيير فيلم 1080p لمدة دقيقة واحدة على وحدة المعالجة المركزية بتلك الأداة حوالي 8 GB من الذاكرة في ذروته. ولم نقم بقياس تصيير GPU في تطبيق سطح المكتب."
+    },
+    "rev:effectcraft:method[14][0]": {
+      "h": "8ae849f7b3ac",
+      "t": "قارنّا عناوين Arial في إصدار الويب (0.26.0). تظهر قائمة العناصر التي لا ينقلها إصدار After Effects في الصورة الملتقطة من الإصدار 0.27.0، ويظهر العنوان فوق الفيديو في الإصدار 0.26.0."
+    },
+    "rev:effectcraft:cred[0].text": {
+      "h": "5c411e9400f0",
+      "t": "يوضّح الرسم البياني في After Effects حجم الشريط، لا سرعته."
+    },
+    "rev:effectcraft:compat.heading": {
+      "h": "a7fe1c43f976",
+      "t": "هل يمكن تبادل المشاريع بين EffectCraft وAfter Effects؟"
+    },
+    "rev:effectcraft:compat.body": {
+      "h": "6a8df2a0d3f7",
+      "t": "**إذا أظهر After Effects أشرطة ملونة، فقد يساعد وضع المقاطع في المجلد نفسه مثل المشروع.** أعاد ذلك الفيديو في المشروع الواحد الذي جربناه.\n\nقد تبدو عناوين Arial أوسع قليلًا في EffectCraft من After Effects، لكن الملفات المحفوظة احتفظت بـ Arial."
+    },
+    "rev:effectcraft:compat.evidence": {
+      "h": "115f27adba93",
+      "t": "تعرّف على ما يستطيع EffectCraft قراءته من مشروع After Effects"
+    },
+    "rev:effectcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله معك"
+    },
+    "rev:effectcraft:compat.table.takeaway": {
+      "h": "672ba400674e",
+      "t": "أدى إعادة ربط المقاطع المفقودة والحفظ إلى كسر الفيديو في جميع مشاريعنا الـ 20؛ وترك المقاطع المفقودة وحدها لتعديل خاص بالعنوان فقط أبقى الفيديو سليمًا."
+    },
+    "rev:effectcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:effectcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "تطابقت 13 من أصل 16 عند الفتح"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "f491cc06b8bf",
+      "t": "فتحت المشاريع الستة عشر كلها، لكن لم يستخدم أي منها لقطات خارجية. كان لدى ثلاثة إعدادات مختلفة للتركيبات المتداخلة، أو دقة المعاينة، أو حجم التركيبة ومدتها."
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
+      "h": "4093d35c32c3",
+      "t": "0 من أصل 20 سليمة"
+    },
+    "rev:effectcraft:compat.table.row[1].c[1]": {
+      "h": "023d1263f8f5",
+      "t": "يجب اختيار المقاطع المفقودة مرة أخرى قبل الحفظ. **فقدت ثمانية من مشاريعنا الـ 20 طبقات فيديو عند الحفظ.**"
+    },
+    "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "لم يعرض أي مشروع من أصل 12 الفيديو"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "aeff5fdca0ec",
+      "t": "في المشاريع الـ12 التي احتفظت بطبقات الفيديو، عرض After Effects **أشرطة ألوان بدلًا من الفيديو**."
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
+      "h": "75ec63744b00",
+      "t": "تظهر مقاطع الفيديو في جميع الملفات الـ20"
+    },
+    "rev:effectcraft:compat.table.row[3].c[1]": {
+      "h": "ff207f7f90d0",
+      "t": "قد يحتفظ تعديل صغير على عنوان أو إطار مفتاحي باللقطات سليمة إذا تخطيت إعادة الربط. افتح النسخة المحفوظة على الحاسوب الذي يعثر فيه After Effects على المقاطع الأصلية."
+    },
+    "rev:effectcraft:story:back-to-after-effects.heading": {
+      "h": "e8a107d3c96a",
+      "t": "هل يمكنك إعادة المشروع إلى After Effects؟"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
+      "h": "430fc638e5a2",
+      "t": "**ليس بأمان إذا احتوى على فيديو.** إعادة توصيل المقاطع المفقودة والحفظ إما أسقط طبقات الفيديو أو ترك After Effects يعرض أشرطة ألوان في مشاريعنا."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
+      "h": "ca3f97f08ded",
+      "t": "**تعديل عنوان صغير أكثر أماناً.** عندما عدلنا عنواناً واحداً وإطاراً رئيسياً واحداً فقط وتركنا المقاطع المفقودة وشأنها، ظل After Effects يعرض كل فيديو."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
+      "h": "e957ecb57ac7",
+      "t": "**يسرد EffectCraft ما ستتركه النسخة أو تغيره قبل التصدير.** بالنسبة إلى هذا الفيلم، سمى تأثيرين و 12 طبقة نصية."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
+      "h": "9f419f3f1b5a",
+      "t": "إذا كان العملاء يتوقعون استعادة المشروع، فابق مع After Effects، لأنه يفتح ملفاته الخاصة دون هذا التحويل."
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:effectcraft:story:easing.heading": {
+      "h": "e509622b9e6b",
+      "t": "هل يمكنني التحكم في كيفية تسارع العنوان وتباطئه؟"
+    },
+    "rev:effectcraft:story:easing.b[0].t[0]": {
+      "h": "8aa2ac5476ff",
+      "t": "كما في After Effects، تحدد الإطارات الرئيسية التوقيت لكل طبقة. **يتيح لك محرر المنحنى تشكيل السرعة بين الإطارات الرئيسية.**"
+    },
+    "rev:effectcraft:story:easing.b[1].t[0]": {
+      "h": "b0422403cf0c",
+      "t": "يوضح الخط سرعة حركة العنصر في كل لحظة. تشير القمة إلى أسرع حركة، وتوضح الأطراف المسطحة موضعي البدء والتوقف."
+    },
+    "rev:effectcraft:story:easing.b[2].t[0]": {
+      "h": "e6d455fdbae8",
+      "t": "يخفف Easy Ease البداية والنهاية دون الحاجة إلى تحرير المنحنى. وهناك أيضًا "
+    },
+    "rev:effectcraft:story:easing.b[2].t[1]": {
+      "h": "dded7da95de0",
+      "t": "ضبابية الحركة وتعبيرات مثل wiggle"
+    },
+    "rev:effectcraft:story:easing.b[2].t[2]": {
+      "h": "416698cad83e",
+      "t": "، لتحريك طبقة من دون إطارات رئيسية."
+    },
+    "rev:effectcraft:story:easing.b[3].img[0].alt": {
+      "h": "1399b6f9e073",
+      "t": "EffectCraft 0.26.0 يعرض حركة Signal Sweep مع فتح منحنى السرعة ومقابض السرعة أسفل المخطط الزمني"
+    },
+    "rev:effectcraft:story:easing.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:effectcraft:story:easing.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ما يدعمه EffectCraft"
+    },
+    "rev:effectcraft:story:easing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.heading": {
+      "h": "c6e60245bb69",
+      "t": "هل يمكنك إنشاء مشهد 3D في EffectCraft؟"
+    },
+    "rev:effectcraft:story:three-d.b[0].t[0]": {
+      "h": "6ca95c25f6ab",
+      "t": "**نعم، وهناك مشهد نموذجي للبدء منه.** يقف عنوان بين ألواح مسطحة، وتجعلها الأضواء جميعاً تلقي بظلالها. ولكل من الكاميرا والأضواء وكل لوح صفه الخاص في المخطط الزمني."
+    },
+    "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "7beaadba0fb6",
+      "t": "استكشفنا المشهد النموذجي فقط ولم نبنِ مشهد 3D من الصفر."
+    },
+    "rev:effectcraft:story:three-d.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:effectcraft:story:three-d.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ما يدعمه EffectCraft"
+    },
+    "rev:effectcraft:story:three-d.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.clip.alt": {
+      "h": "66b20a9d0c49",
+      "t": "مشهد 3D Showcase النموذجي في EffectCraft، مع عرض الكاميرا والأضواء والبطاقات في المخطط الزمني. يميل العنوان الذي يقرأ Classic 3D بمقدار خمس عشرة درجة حول المحور X ثم يعود إلى موضعه."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "هل يمكنك وضع عنوان فوق الفيديو الخاص بك؟"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "9b55abe55f38",
+      "t": "**يظهر العنوان على طبقة فوق مقطعك فوق الفيديو.**"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ما يدعمه EffectCraft"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:qa[0][0]": {
+      "h": "fa94a144e1ea",
+      "t": "هل EffectCraft مجاني فعلًا؟"
+    },
+    "rev:effectcraft:qa[0][1]": {
+      "h": "a93a2694ef80",
+      "t": "**نعم.** EffectCraft مفتوح المصدر.\n\nيسميه صانعوه إصدارًا ألفا ولا يوصون به بعد لأعمال العملاء أو المواعيد النهائية."
+    },
+    "rev:effectcraft:qa[0][2]": {
+      "h": "c908845869b0",
+      "t": "ترخيص EffectCraft"
+    },
+    "rev:effectcraft:qa[1][0]": {
+      "h": "bd4ba3867dec",
+      "t": "هل يعمل EffectCraft في المتصفح؟"
+    },
+    "rev:effectcraft:qa[1][1]": {
+      "h": "5c46750ffcb5",
+      "t": "**نعم، لكن جرّب تصدير مقطع قصير أولًا.** نجحنا في التصدير بصيغتَي MP4 وProRes في Chrome على جهاز Mac، رغم فشل محاولات سابقة لتصدير MP4."
+    },
+    "rev:effectcraft:qa[1][2]": {
+      "h": "0b40b9281ccb",
+      "t": "حول إصدار المتصفح"
+    },
+    "rev:effectcraft:qa[2][0]": {
+      "h": "2f7290db994a",
+      "t": "هل ستظل تعبيرات After Effects تعمل؟"
+    },
+    "rev:effectcraft:qa[2][1]": {
+      "h": "0ef1af72ed22",
+      "t": "**ينبغي أن يعمل العديد منها، رغم أن بعضها قد يكسر طبقة.** يشغّل EffectCraft تعبيرات JavaScript مثل wiggle و loopOut.\n\nكسر أول wiggle لأحد المراجعين طبقة؛ أبلغ عنه EffectCraft، واضطر إلى إعادة كتابته."
+    },
+    "rev:effectcraft:qa[2][2]": {
+      "h": "ba94591c8442",
+      "t": "ما الذي يدعمه EffectCraft"
+    },
+    "rev:effectcraft:qa[3][0]": {
+      "h": "863dfa20e4c8",
+      "t": "كيف أكتشف الفجوات في التركيب؟"
+    },
+    "rev:effectcraft:qa[3][1]": {
+      "h": "86ceeed69bae",
+      "t": "**أضف تعديل Find gaps إلى EffectCraft.** ينتقل إلى الإطارات في منطقة العمل التي لا تكون فيها أي طبقة مفعّلة، وهذا أسرع من البحث عن ومضة سوداء بتحريك مؤشر التشغيل.\n\nلا يفحص الصورة نفسها، لذا قد لا يكتشف طبقة سوداء أو شفافة بالكامل. ويعرض تعديل آخر، Find busy frames، المواضع التي تتداخل فيها طبقات كثيرة جدًا."
+    },
+    "rev:effectcraft:qa[3][2]": {
+      "h": "d5c038e7fce2",
+      "t": "التعديلات في EffectCraft"
+    },
+    "rev:effectcraft:note:open-aep": {
+      "h": "cf5c279164f6",
+      "t": "يقرأ EffectCraft مشاريع .aep و.aepx وينبّهك إلى ما لا يمكنه التعامل معه قبل فتحها."
+    },
+    "rev:effectcraft:note:tracking": {
+      "h": "22fd05ffe4c1",
+      "t": "يمكن لـ EffectCraft تطبيق الحركة المتتبعة على طبقة."
+    },
+    "rev:effectcraft:note:titles": {
+      "h": "2b7cb76bcb5d",
+      "t": "يحرّك EffectCraft الطبقات النصية على خط زمني."
+    },
+    "rev:effectcraft:note:easing": {
+      "h": "6d859693366f",
+      "t": "يتضمن EffectCraft ميزتَي Easy Ease وGraph Editor لضبط سرعة الحركة."
+    },
+    "rev:effectcraft:note:expressions": {
+      "h": "16aa64fab317",
+      "t": "يدعم EffectCraft تعبيرات JavaScript مثل wiggle و loopOut، رغم أن أول wiggle لأحد المراجعين كسر طبقة واضطر إلى إعادة كتابته."
+    },
+    "rev:effectcraft:note:cameras": {
+      "h": "8bc8aa9156c8",
+      "t": "يحتوي EffectCraft على كاميرات وأضواء للطبقات 3D."
+    },
+    "rev:effectcraft:note:keying": {
+      "h": "0b6726b88c49",
+      "t": "يتضمن EffectCraft أداة لإزالة الخلفية الخضراء."
+    },
+    "rev:effectcraft:note:mp4": {
+      "h": "a1d8cc3f2571",
+      "t": "صدّر EffectCraft 0.26.0 ملف MP4 بدقة 1080p ومدته 12 ثانية في Chrome على Mac. وفشلت ثلاث محاولات سابقة."
+    },
+    "rev:effectcraft:note:mattes": {
+      "h": "6509470e55db",
+      "t": "استخدم قناع المسار للتحكم في الأجزاء الظاهرة من طبقة أخرى."
+    },
+    "rev:effectcraft:note:nesting": {
+      "h": "91942df08b69",
+      "t": "يمكنك وضع تركيب داخل تركيب آخر."
+    },
+    "rev:effectcraft:note:motion-blur": {
+      "h": "1da29ea59a82",
+      "t": "يمكن لـ EffectCraft تمويه الطبقات المتحركة."
+    },
+    "rev:effectcraft:note:presets": {
+      "h": "1a22af13804d",
+      "t": "لدى EffectCraft 76 إعدادًا مسبقًا خاصًا به. ولا يمكنه تحميل الإعدادات المسبقة After Effects بصيغة .ffx."
+    },
+    "rev:effectcraft:note:plug-ins": {
+      "h": "e0e7c0d8a133",
+      "t": "لا يمكن لـ EffectCraft تشغيل إضافات After Effects. صدّر اللقطة من After Effects واستوردها كمادة فيديو."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "يتوفر After Effects ضمن اشتراك Adobe، بمفرده أو مع بقية تطبيقات Adobe. لا يمكنك شراءه نهائيًا. تعرض صفحة خطط Adobe السعر الحالي."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "استكشف كل البدائل لـ After Effects"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "فيلم عن شمال النرويج القطبي مفتوح في After Effects، مع عناصر التحكم بالتأثيرات على اليسار، والعنوان فوق نهر تغطيه الثلوج، والطبقات في الأسفل"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "مخطط لساعات ضوء النهار في After Effects مع فتح محرر الرسم البياني أسفله"
+    },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "يمكن لكليهما وضع إطارات رئيسية للموضع والمقياس والدوران والعتامة."
+    },
+    "rev:effectcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:slides[1].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "زيادة حجم طبقة عنوان Harbor Nights المختلقة في EffectCraft، من 72px إلى 92px."
+    },
+    "rev:effectcraft:slides[1].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "زيادة حجم طبقة عنوان Harbor Nights المختلقة في EffectCraft، من 72px إلى 92px."
+    },
+    "rev:effectcraft:perf": {
+      "h": "8d60d9824d63",
+      "t": "**تقاربت سرعة التصيير في After Effects وHyperFrames.** استغرق تصيير المقطع نفسه في نسخة الويب من EffectCraft نحو 11 ضعف الوقت، لكنها فتحت المشروع بأسرع وقت. وحفظ After Effects وEffectCraft صورة ثابتة أسرع من HyperFrames."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "قائمة EffectCraft بما ستتركه أو تغيره نسخة After Effects من المشروع"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "8d60d9824d63",
+      "t": "**تقاربت سرعة التصيير في After Effects وHyperFrames.** استغرق تصيير المقطع نفسه في نسخة الويب من EffectCraft نحو 11 ضعف الوقت، لكنها فتحت المشروع بأسرع وقت. وحفظ After Effects وEffectCraft صورة ثابتة أسرع من HyperFrames."
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "f841c80b9a0e",
+      "t": "ثلاث جولات للفتح وحفظ لقطة ثابتة، وخمس جولات للتصيير · Mac · 28 ديسمبر 2026"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "63ee3e1b5ce5",
+      "t": "على جهاز Mac نفسه، حرّكنا 2,400 مستطيل لمدة 12 ثانية بدقة 1080p ومعدل 25 إطاراً في الثانية. قسنا وقت الفتح حتى ظهور أول معاينة كاملة. وبالنسبة لفيديو H.264 واللقطة الثابتة بصيغة PNG، قسنا وقت التصدير حتى انتهاء كتابة الملف. تعرض الأشرطة الوقت الأوسط لكل مهمة."
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "a41b75d5c05d",
+      "t": "كان After Effects 27.0.1 وEffectCraft 0.26.0 في Chrome مفتوحَين مسبقاً في المهام الثلاث. بدأ توقيت HyperFrames 0.10.42 عند تشغيل الأمر، وفتح متصفحاً لكل عملية تصدير. استخدم الفيديو الافتراضي فيه 9.7 Mbps، مقارنة بـ 14.8 في After Effects و15.0 في EffectCraft. استغرقت عمليات التصيير الخمس في EffectCraft بين 106 و143 ثانية. ولم يتضمن المشهد أي مقاطع فيديو أو نصوص أو مؤثرات."
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف قسنا الوقت، وكل جولة"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "كان EffectCraft نقطة تحول لأولئك منا الذين يعملون على إصدارات macOS أقدم ولا يمكنهم تشغيل إصدارات أحدث من After Effects."
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "عند التصيير باستخدام وحدة معالجة الرسومات (GPU)، يرتفع استخدام ذاكرة VRAM مع كل إطار يتم تصييره ولا يتم تحريره."
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "9513d66fb992",
+      "t": "**للحصول على عنوان شفاف، استخدم أداة سطر الأوامر لنظام Mac.** حافظ تصدير ProRes 4444 الخاص بها على شفافية الخلفية في الإطار الذي فحصناه. لم نتحقق من الشفافية في محرر الويب."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "fec491ba3b2f",
+      "t": "ظهر الفيديو أسفل عبر شريط شفاف في عنواننا. وقمنا بالتصدير من سطر الأوامر ودمجنا المقاطع في FFmpeg. ولم نجرب هذا في الإصدار الذي تثبته هنا."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "فيلم عن شمال النرويج القطبي مفتوح في EffectCraft. تظهر كلمات شمال النرويج القطبي حرفًا بحرف فوق نهر ثلجي، ثم يظهر سطر أصغر بخفوت في الأسفل، وبعد ذلك يعود مؤشر التشغيل إلى البداية."
+    }
+  }
+}

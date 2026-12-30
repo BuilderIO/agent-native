@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { matchRoutes, type RouteObject } from "react-router";
 
 import { ROUTE_WARMUP_PRELOAD_ATTRIBUTE } from "../shared/route-chunk-recovery-bootstrap.js";
@@ -96,6 +96,12 @@ let cachedManifestRouteTree: WarmupRouteObject[] = [];
 
 export interface AgentNativeRouteWarmupProps {
   config?: AgentNativeRouteWarmupConfigInput;
+  /**
+   * Called for each link this warms, again whenever the visitor points at it.
+   * A route with a `clientLoader` decides for itself what it loads, so its data
+   * isn't warmed here. Use this to warm it, and skip work already done.
+   */
+  onWarm?: (href: string, fromIntent: boolean) => void;
 }
 
 export interface WarmRouteOptions {
@@ -759,7 +765,12 @@ function resetRouteWarmupCachesForTests() {
 
 export function AgentNativeRouteWarmup({
   config,
+  onWarm,
 }: AgentNativeRouteWarmupProps) {
+  const onWarmRef = useRef(onWarm);
+  useEffect(() => {
+    onWarmRef.current = onWarm;
+  }, [onWarm]);
   useEffect(() => {
     const resolved = getRouteWarmupConfig(config);
     if (resolved.strategy === "off") {
@@ -850,6 +861,7 @@ export function AgentNativeRouteWarmup({
     };
 
     function warmHref(href: string, fromIntent = false) {
+      onWarmRef.current?.(href, fromIntent);
       if (modulesHeld && !fromIntent) {
         heldModuleHrefs.add(href);
         fetchRouteAssetsForHref(href);

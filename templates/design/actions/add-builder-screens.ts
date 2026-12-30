@@ -84,7 +84,6 @@ export default defineAction({
       screens: screens.map((screen) => ({
         fileId: screen.fileId,
         path: screen.path,
-        url: screen.url,
         title: screen.title,
         width: screen.width,
         height: screen.height,

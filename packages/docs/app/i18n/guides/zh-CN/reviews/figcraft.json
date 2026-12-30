@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:figcraft:title": {
+      "h": "a4deb1175129",
+      "t": "FigCraft 评测 2027：它能取代 Figma 吗？"
+    },
+    "rev:figcraft:edition": {
+      "h": "28a5b0b0c715",
+      "t": "2026年12月评测 · Alpha"
+    },
+    "rev:figcraft:intro": {
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft 让你能在离线状态下设计界面并将其关联为原型。如果需要实时协同编辑，你仍需要 Figma。"
+    },
+    "rev:figcraft:choice": {
+      "h": "49a6d049000b",
+      "t": "免费的开源 Figma 替代品"
+    },
+    "rev:figcraft:reason": {
+      "h": "50246142f937",
+      "t": "FigCraft 的指南介绍了如何绘制界面、将它链接到下一个界面，以及如何向开发者交付尺寸标注和代码。您可以离线设计。"
+    },
+    "rev:figcraft:headline": {
+      "h": "1fdb2a1b8b3e",
+      "t": "FigCraft 用起来和 Figma 相比怎么样？"
+    },
+    "rev:figcraft:body": {
+      "h": "5cf2e198cc2a",
+      "t": "**如果您熟悉 Figma，绘制画框并连接屏幕会很容易上手。**选中一个按钮后，您可以在右侧面板中找到它的尺寸、位置和圆角半径。"
+    },
+    "rev:figcraft:result": {
+      "h": "e2b893e9c305",
+      "t": "与 Figma 相比，分享作品需要更多安排。互相传递文件时，请先商量好谁手里的是最新版本。"
+    },
+    "rev:figcraft:snag": {
+      "h": "2b10404cfe2b",
+      "t": "FigCraft 仍是 alpha 版，复杂的 Figma 文件导入时可能让它崩溃。"
+    },
+    "rev:figcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:figcraft:tradeoff": {
+      "h": "8cff731f677a",
+      "t": "**FigCraft 涵盖绘图、组件和布局。** 如需实时协作和更完善的开发工具，请选择 Figma。"
+    },
+    "rev:figcraft:takeaway": {
+      "h": "a760501e9a9b",
+      "t": "**如果您独立设计并准备开始新项目，可以切换到 FigCraft。** 作品集、个人项目或应用创意都很适合用来开始。\n\n**如果您依赖插件、团队共用一个素材库，或客户要求最终交付 Figma 文件，请继续使用 Figma。**"
+    },
+    "rev:figcraft:feedback": {
+      "h": "092be723aaa8",
+      "t": "一位用户表示，使用 FigCraft 几个月后，它已经取代了 Figma 的大部分日常工作。"
+    },
+    "rev:figcraft:desc": {
+      "h": "d0f28a27dc4e",
+      "t": "FigCraft 是一款免费的开源设计应用，可离线运行。它支持绘图、制作原型和向开发者交付设计，但导入 Figma 文件时可能会丢失注释和图案填充。"
+    },
+    "rev:figcraft:v.intro": {
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** 最适合用于你自己从头开始的设计。对于现有的 Figma 项目，请先用副本尝试，因为复杂文件在导入时可能会崩溃。"
+    },
+    "rev:figcraft:v.good[0]": {
+      "h": "1ca5f18d4161",
+      "t": "**先试着走一遍流程，再开始制作。**链接各个界面并逐一点击，找出遗漏的步骤。"
+    },
+    "rev:figcraft:v.good[1]": {
+      "h": "8d081b16a984",
+      "t": "**只需修改一次重复使用的部分。**编辑主组件后，与它关联的副本也会随之更新。"
+    },
+    "rev:figcraft:v.good[2]": {
+      "h": "96347e6ecda9",
+      "t": "**无需账号即可开始。**您的设计都是保存在自己电脑上的普通文件。"
+    },
+    "rev:figcraft:v.bad[0]": {
+      "h": "0573ea0b5c60",
+      "t": "**Figma 副本可能会丢失部分设计内容。** 图标可能会消失，FigCraft 导出的 Figma 文件也不包含评论、尺寸标注、开发者备注和图案填充。"
+    },
+    "rev:figcraft:v.bad[1]": {
+      "h": "33953078468c",
+      "t": "**计划好轮流编辑。** 您无法在这里实时编辑共享画布，所以请先确定谁手上的是最新版本。"
+    },
+    "rev:figcraft:v.bad[2]": {
+      "h": "ec6d063601b2",
+      "t": "**Figma 的插件跑不起来。** FigCraft 只有自己的一套小型插件系统。"
+    },
+    "rev:figcraft:perf": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
+    },
+    "rev:figcraft:method[0][0]": {
+      "h": "b075618d4baa",
+      "t": "Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:figcraft:method[1][0]": {
+      "h": "39a5b61baa64",
+      "t": "我们在 FigCraft 0.20.0 网页版可导入的每个设计中都修改了一个标题。Figma 打开所有返回的副本时都无需修复，且标题保留在原位。"
+    },
+    "rev:figcraft:method[2][0]": {
+      "h": "04d7633f93ec",
+      "t": "21 个设计中，有两个导入时崩溃，14 个在返回 Figma 后看起来有所不同，另有两个在 FigCraft 中看起来有所不同。还有三个设计无法确认它们最初在 FigCraft 中的样子，因此未纳入统计。"
+    },
+    "rev:figcraft:method[3][0]": {
+      "h": "002e364471a3",
+      "t": "由于桌面版登录失败，我们在 Safari 中使用 Figma 对比原始文件和返回的副本，并运行了 Figma 字体助手。对于两个设计，编辑和检查时使用的 Mac 上安装的 Avenir 和 Avenir Next 版本不同。"
+    },
+    "rev:figcraft:compat.heading": {
+      "h": "af517d68c6af",
+      "t": "可以把作品发回 Figma 吗？"
+    },
+    "rev:figcraft:compat.evidence": {
+      "h": "643e226bd21e",
+      "t": "FigCraft 在 Figma 文件中保留了什么"
+    },
+    "rev:figcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要准备什么"
+    },
+    "rev:figcraft:compat.table.takeaway": {
+      "h": "76ba4cc3df2c",
+      "t": "**导出为 .fig 会丢掉注释、尺寸和图案填充**，返回的大多数版式视觉上移位了（19 个中只有 5 个在 Figma 中一致）。"
+    },
+    "rev:figcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:figcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:figcraft:compat.table.row[0].c[0]": {
+      "h": "f47993c5f3b0",
+      "t": "21 个文件中成功导入 19 个"
+    },
+    "rev:figcraft:compat.table.row[0].c[1]": {
+      "h": "72671867afa3",
+      "t": "**复杂的 Figma 文件导入 FigCraft 时可能崩溃**（21 份中有两份如此），且我们能对比的导入结果在打开时看起来都不同。"
+    },
+    "rev:figcraft:compat.table.row[1].c[0]": {
+      "h": "f3c9df0c9897",
+      "t": "19 份中只有 5 份在修改之外完全一致"
+    },
+    "rev:figcraft:compat.table.row[1].c[1]": {
+      "h": "5c94c20dc9fd",
+      "t": "编辑过的文字在每份副本中都保持完好且可编辑，尽管大多数布局在视觉上发生了偏移。导出时**会省略批注、开发注记、尺寸标注和图案填充**。"
+    },
+    "rev:figcraft:compat.table.row[2].c[0]": {
+      "h": "b8fc38ebd99f",
+      "t": "比 Figma 更简单"
+    },
+    "rev:figcraft:compat.table.row[2].c[1]": {
+      "h": "7238784d7a9d",
+      "t": "页面跳转和 Back 在两个网页导出中都有效。浮层和页面内部滚动只在编辑器中有效。高于画框的整页内容在 0.21.0 导出中可以滚动，在 0.20.0 中不行。"
+    },
+    "rev:figcraft:story:back-in-figma.heading": {
+      "h": "3332dad4e1bb",
+      "t": "可以把完成的设计发回 Figma 吗？"
+    },
+    "rev:figcraft:story:back-in-figma.b[0].t[0]": {
+      "h": "b98be49fe29b",
+      "t": "**如果客户需要可编辑的 Figma 文件，请继续在 Figma 中完成设计。**在这个手机界面中，经过往返导入后，标题仍可编辑，但较长的标题被截断，两个彩色按钮上的图标也都丢失了。"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].alt": {
+      "h": "1e46b26e5d25",
+      "t": "Figma 中原始的 Mentor Queue 手机界面：绿色按钮上有箭头，数字 6 旁边有人物，黄色按钮上有滑块"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[0].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "在 Figma 中查看"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].alt": {
+      "h": "50c1d59b9720",
+      "t": "返回 Figma 的副本：较长的标题被屏幕边缘截断，绿色和黄色按钮为空白，数字 6 旁边的人物也消失了"
+    },
+    "rev:figcraft:story:back-in-figma.b[1].img[1].detail": {
+      "h": "c73a8f6e2ee3",
+      "t": "在 Figma 中查看"
+    },
+    "rev:figcraft:story:back-in-figma.b[2].t[0]": {
+      "h": "5c4db8651750",
+      "t": "Figma 打开了一个由 FigCraft 自带的徒步应用示例生成的 .fig 文件。其中的页面、三个界面、照片、关联组件、自动布局、颜色变量和可选文字都保留了下来。缺少一条开发者批注。FigCraft 提示遗漏了部分内容，但未说明具体是什么。当 FigCraft 重新打开其自己导出的文件时，显示了 205 个图层，并保留了全部 14 个组件链接。我们没有在 Figma 中检查字体或统计图层数量。这项测试没有涵盖导入 Figma 原始文件的情况。\n\n如果您已经在 FigCraft 中完成了设计，请把原始界面的截图和可编辑文件一起发给对方，这样对方就能看出哪些地方发生了变化。"
+    },
+    "rev:figcraft:story:trip-card-layout.heading": {
+      "h": "fcbc9fa2770c",
+      "t": "FigCraft 处理响应式布局的效果如何？"
+    },
+    "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
+      "h": "dbb8e79acb58",
+      "t": "**调整页面大小时，FigCraft 可以重新排列网格。**开启换行后，布局从四列变为两列时，前两个行程卡片会移到标题下方。"
+    },
+    "rev:figcraft:story:change-every-button.heading": {
+      "h": "49eaa7fd47d4",
+      "t": "能否一次更新按钮在所有位置的显示？"
+    },
+    "rev:figcraft:story:change-every-button.b[0].t[0]": {
+      "h": "c8e9544df599",
+      "t": "**更改主按钮的颜色，关联的副本会同步更新。**"
+    },
+    "rev:figcraft:story:change-every-button.b[1].t[0]": {
+      "h": "7d92cff03ded",
+      "t": "FigCraft 只在一个文件内让这些副本保持同步。Figma 的团队库则可以把更改发布到其他文件中。"
+    },
+    "rev:figcraft:story:developer-handoff.heading": {
+      "h": "4b29f2a551a9",
+      "t": "可以交付给开发者什么？"
+    },
+    "rev:figcraft:story:developer-handoff.b[0].t[0]": {
+      "h": "b634a02b1643",
+      "t": "**在 FigCraft 中选择一个图层即可查看其尺寸并复制其 CSS。**"
+    },
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+      "h": "4a212e5d1ca3",
+      "t": "Figma 的 Dev Mode 会在设计旁显示尺寸和代码，供拥有 Dev 或 Full 席位的团队成员使用。FigCraft 免费，但导出的 Figma 文件不包含尺寸和开发者备注，因此需要单独发送这些内容。"
+    },
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
+      "h": "39242f35f1f9",
+      "t": "**两者都支持 MCP，AI 编程助手可以通过它读取设计。**Figma 的服务器可以通过 Code Connect 将设计与代码库中的组件关联起来。"
+    },
+    "rev:figcraft:story:clickable-prototype.heading": {
+      "h": "356a369d6429",
+      "t": "可以在开发前先制作流程原型吗？"
+    },
+    "rev:figcraft:story:clickable-prototype.b[0].t[0]": {
+      "h": "385a48baf1f7",
+      "t": "**FigCraft 足以用来检查屏幕的先后顺序。**将按钮链接到它应打开的屏幕，然后播放流程，在开发开始前找出遗漏的步骤。"
+    },
+    "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
+      "h": "ce4c15f2f85d",
+      "t": "如果要把原型发给别人体验，它不是最佳选择。如果客户需要打开浮层或在页面局部区域滚动，请继续使用 Figma。FigCraft 0.21.0 在网页导出中支持滚动整个长页面。"
+    },
+    "rev:figcraft:qa[0][0]": {
+      "h": "36fc78355bbf",
+      "t": "FigCraft 真的免费吗？"
+    },
+    "rev:figcraft:qa[0][1]": {
+      "h": "d54d51ae3d50",
+      "t": "**是的。**它是开源软件，无需付费购买席位，也无需账号。"
+    },
+    "rev:figcraft:qa[0][2]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft 的项目页面"
+    },
+    "rev:figcraft:qa[1][0]": {
+      "h": "c779a39c6206",
+      "t": "FigCraft 可以离线使用吗？"
+    },
+    "rev:figcraft:qa[1][1]": {
+      "h": "a7a9fca720cd",
+      "t": "**可以，您可以离线设计，并将文件保存在自己的电脑上。**在线分享会将信息发送到服务器。"
+    },
+    "rev:figcraft:qa[1][2]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft 的项目页面"
+    },
+    "rev:figcraft:qa[2][0]": {
+      "h": "d3a2262cdb10",
+      "t": "FigCraft 内置 AI 吗？"
+    },
+    "rev:figcraft:qa[2][1]": {
+      "h": "fd4b8bd13e7b",
+      "t": "**只有桌面应用有 Agent 选项卡。**它可以使用您自己的 AI 账号或本地模型编辑设计，但我们还没有试用过。"
+    },
+    "rev:figcraft:qa[2][2]": {
+      "h": "4be5490fd260",
+      "t": "FigCraft 关于 Agent 选项卡的说明"
+    },
+    "rev:figcraft:qa[3][0]": {
+      "h": "33de92cd1343",
+      "t": "FigCraft 支持导出哪些格式？"
+    },
+    "rev:figcraft:qa[3][1]": {
+      "h": "b29a08cdb459",
+      "t": "**您可以导出 PNG、JPG、WebP、SVG 和 PDF。** PDF 会保留可选中的文本；如果接收者没有相应字体，SVG 中的文本可能会转换为形状。"
+    },
+    "rev:figcraft:qa[3][2]": {
+      "h": "c9c49a7d521a",
+      "t": "FigCraft 支持的文件格式"
+    },
+    "rev:figcraft:qa[4][0]": {
+      "h": "d22289688d90",
+      "t": "可以将 FigCraft 用于付费项目吗？"
+    },
+    "rev:figcraft:qa[4][1]": {
+      "h": "1dd0d2801791",
+      "t": "**可以。**它的开源许可证允许商业使用。"
+    },
+    "rev:figcraft:qa[4][2]": {
+      "h": "09b179ccc9c6",
+      "t": "FigCraft 的许可证"
+    },
+    "rev:figcraft:qa[5][0]": {
+      "h": "87e57b7ca90b",
+      "t": "FigCraft 支持图案填充吗？"
+    },
+    "rev:figcraft:qa[5][1]": {
+      "h": "e98801a7d288",
+      "t": "**部分支持。**您可以创建图案填充，但将文件保存为 Figma 格式时，图案填充不会保留。"
+    },
+    "rev:figcraft:qa[5][2]": {
+      "h": "643e226bd21e",
+      "t": "FigCraft 在 Figma 文件中保留的内容"
+    },
+    "rev:figcraft:note:prototypes": {
+      "h": "2ee1a73c9407",
+      "t": "在 FigCraft 中链接页面即可演示原型。在 0.21.0 网页导出中，整个长页面可以整体滚动，但缺少浮层和页面内部滚动。"
+    },
+    "rev:figcraft:note:plugins": {
+      "h": "4eb321b6a878",
+      "t": "Figma 的插件无法在 FigCraft 中运行，FigCraft 有自己的小型插件系统。"
+    },
+    "rev:figcraft:note:libraries": {
+      "h": "b63cc8e07db5",
+      "t": "FigCraft 通过团队服务器支持素材库。在此处安装的版本会阻止连接该服务器，而且我们无法验证在第二个文件中的复用情况。"
+    },
+    "rev:figcraft:note:live-editing": {
+      "h": "3c927b554c26",
+      "t": "您无法在这里主持实时会话，也无法连接外部团队服务器。"
+    },
+    "rev:figcraft:note:version-history": {
+      "h": "1375fa44742a",
+      "t": "您可以为早期版本命名，并将它们保存在同一个 FigCraft 文件中。"
+    },
+    "rev:figcraft:note:handoff": {
+      "h": "8c44853fdf7d",
+      "t": "FigCraft 提供尺寸、备注和代码，但不包含 Dev Mode 的全部工具。Figma 的完整 Dev Mode 需要 Dev 或 Full 席位。"
+    },
+    "rev:figcraft:note:ai": {
+      "h": "ad1e9540935f",
+      "t": "Figma 的 AI 有使用额度限制。只有 FigCraft 桌面应用有 Agent 选项卡，可连接您自己的 AI 账号；我们还没有试用过。"
+    },
+    "rev:figcraft:note:own-ai": {
+      "h": "8c0781e9bc04",
+      "t": "你可以连接外部 AI 智能体来编辑 Figma 设计。我们无法确认你能否用自己的账户使用 Figma 内置 AI。在 FigCraft 中，只有桌面应用可以连接你自己的账户。我们没有尝试过这个连接。"
+    },
+    "rev:figcraft:note:own-files": {
+      "h": "2292cab23512",
+      "t": "Figma 会将文件保存在自己的服务器上，您也可以保存副本。FigCraft 则会将普通文件保存在您的电脑上。"
+    },
+    "rev:figcraft:note:open-figma": {
+      "h": "1decec300af7",
+      "t": "FigCraft 能导入本地 Figma 文件，不过版式打开时可能看起来不同。"
+    },
+    "rev:figcraft:note:save-figma": {
+      "h": "4961cf27bbcc",
+      "t": "FigCraft 导出的 Figma 文件不包含评论、开发者备注、尺寸标注和图案填充。"
+    },
+    "rev:figcraft:note:components": {
+      "h": "65ec11eab954",
+      "t": "在 Figma 和 FigCraft 中，更改主按钮后，所有副本都会同步更新。"
+    },
+    "rev:figcraft:note:auto-layout": {
+      "h": "6dd2f4258bd1",
+      "t": "两者都可以随着内容变化调整设计的大小和间距。"
+    },
+    "rev:figcraft:note:comments": {
+      "h": "79c3ca06bbde",
+      "t": "您可以像在 Figma 中一样，将评论固定到设计中的某个位置。"
+    },
+    "rev:figcraft:note:shape-tools": {
+      "h": "45187050f701",
+      "t": "两者都可以绘制矩形、椭圆、直线和自定义形状。"
+    },
+    "orig:figma:plans": {
+      "h": "efd13c80f800",
+      "t": "您可以**免费查看和评论**。Figma 的免费套餐还包含无限草稿和每日 AI 积分额度。\n\nProfessional 套餐中，Full 设计席位按年计费每月 $16，按月计费每月 $20。Dev 席位按年计费每月 $12，按月计费每月 $15；Collab 席位按年计费每月 $3，按月计费每月 $5。\n\nOrganization 套餐的 Full 席位每月 $55，Enterprise 套餐每月 $90，均按年计费。核实于 2026 年 12 月。"
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "比较免费的 Figma 替代品"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "在 Figma 中打开的数字钱包网页，左侧是图层，右侧是页面设置"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "在 Figma 中打开的数字钱包网页"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "在 Figma 中选中的“Download PDF”按钮，右侧显示其组件设置"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "在 Figma 中选中的页面标题，右侧显示其文本样式"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "适合想要使用开源设计服务器和原型的团队"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
+    },
+    "orig:figma:perf.scope": {
+      "h": "99ae484e6bae",
+      "t": "自制图稿上三项任务的中间用时 · 2026年12月28日"
+    },
+    "orig:figma:perf.method": {
+      "h": "b14d6696cb19",
+      "t": "2026 年 12 月 28 日，我们运行了来自官网的 OpenPencil 0.19.0，以及由测试 Mac 提供的 FigCraft 网页版 0.20.0 和 Agent-Native Design（提交 a1d352b1）。三者使用同一个新建的 Chrome 159 配置文件，运行在一台 Mac mini 上（M4、10 核、16 GB 内存、macOS 26.6.2）。我们在关闭登录的情况下运行 Design 的生产版本，这需要服务器使用开发设置。我们没有测量该设置是否会改变用时。之后对 Design 粘贴功能的修复不在本次测试的版本中。本次测试不包含 Figma。\n\n图稿是自制的简单形状：粘贴 3,150 个、复制 315 个、导出 70 个。粘贴从在全新空白文件中按 Cmd+V 算起，到屏幕上最后一次变化为止。粘贴前我们点击画布，然后在 Design 中等待 10 秒，OpenPencil 中 1 秒，FigCraft 中半秒。这段等待不计时。复制从在菜单中选择“复制”算起，到屏幕上最后一次变化为止。导出从点击最后的导出按钮算起，到 1,600 × 1,000 的 PNG 完成为止。每项任务取三次的中间值，并给予十分之一秒的宽限。\n\nDesign 的画面在复制后闪烁过一次。只有当较晚变化前后的画面完全相同时，我们才在它之前停表。如果计入闪烁，复制用时约 3.9 秒，评级不变。Design 在练习中的首次导出用了约 4 秒。"
+    },
+    "orig:figma:perf.limits": {
+      "h": "1ae8fe637abf",
+      "t": "结果适用于 Mac 上的简单图稿。FigCraft 和 Agent-Native Design 由测试 Mac 提供，OpenPencil 来自官网。Figma 的评级仅针对查看。"
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试结果"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "在 FigCraft 中并排展示的 Weekends outside 旅行页面，左侧为较宽的四栏布局，右侧为较窄的两栏换行布局"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "ef2db0929437",
+      "t": "在一个从 Figma 导入的画框中，八个项目排成两行，每行四个。当我们在 Mac 版 FigCraft 0.21.0 中将画框从 200 像素收窄到 164 像素时，项目折行成三、三、二三行。画框裁掉了最下面一行。将画框恢复为 200 × 100 像素后，完整的两行又回来了。"
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "我已经使用 Figcraft 几个月了，它基本上已经取代了 Figma。"
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky，2026 年"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "……粘贴后变成了带有裁剪路径的扁平化矢量形状。文本、画框、自动布局、样式和组件全部丢失。"
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "14aac4ad2678",
+      "t": "在 FigCraft 的公开网页应用中，两个浏览器可以使用不过期的代码一起编辑。我们无法确认已发布的组件库能否在另一个文件中复用。Agent-Native 版本会拦截该服务器。"
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "对于 MCP，我们检查了"
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "FigCraft 0.20.0 的服务器代码"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "Figma 的 MCP 指南"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". 我们没有运行这两个服务器。FigCraft 的命令行应用可以与桌面应用一起运行本地服务器，也可以在无窗口模式下运行；这与您在此处安装的网页应用是分开的。"
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "我们在自己的设计上核验了换行、图层缩放、开发者视图（含间距）、主组件修改和链接原型。在 Mac 版 FigCraft 0.21.0 的另一项测试中，我们在检查器里为一个导入的 Figma 画框输入了新的宽度。导入后检查器在两个维度上都显示 Fill。Wrap 按钮看起来处于关闭状态，但元素依然换行了。开启 Clip content 后，画框高度只从 100 像素增至 104 像素，容不下第三行。我们在 0.20.0 和 0.21.0 版本中对比了 Mac 编辑器里的原型与其导出的网页，检查了页面跳转、Back、浮层、页面内部滚动以及整页滚动。我们关于评论、桌面端 Agent 标签页、插件和版本历史的说明来自 "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "FigCraft 文档"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": "。我们没有实际试用这些功能。"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "更改主按钮颜色后，徒步应用中的关联副本也会同步更新。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "在 FigCraft 中播放徒步应用原型。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "在徒步应用中选中的 Start hike 按钮。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 按钮宽 353 像素、高 52 像素，圆角为 16 像素。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    }
+  }
+}

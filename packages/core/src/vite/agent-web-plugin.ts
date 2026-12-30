@@ -23,6 +23,8 @@ export interface AgentWebVitePluginOptions {
   outputDirs?: string[];
   organization?: AgentWebOrganization;
   sitemapGroup?: (page: AgentWebPage) => string;
+  /** Selects entries for llms.txt without changing the full archive, mirrors or sitemaps. */
+  llmsTxtPages?: (pages: readonly AgentWebPage[]) => AgentWebPage[];
 }
 
 export function createAgentWebVitePlugin(
@@ -54,6 +56,7 @@ export function createAgentWebVitePlugin(
         whenToUse: options.whenToUse,
         organization: options.organization,
         sitemapGroup: options.sitemapGroup,
+        llmsTxtPages: options.llmsTxtPages,
       });
 
       const outputDirs = options.outputDirs ?? [

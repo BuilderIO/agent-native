@@ -1,0 +1,472 @@
+{
+  "units": {
+    "rev:opendaw:title": {
+      "h": "2f6dd37b6838",
+      "t": "openDAW レビュー：無料のブラウザスタジオで2027年に Ableton Live を置き換えられる？"
+    },
+    "rev:opendaw:edition": {
+      "h": "62d1076aaee2",
+      "t": "Agent-Native 版 · openDAW Studio、ビルド 8984bf5"
+    },
+    "rev:opendaw:choice": {
+      "h": "6286deef3346",
+      "t": "ビート制作やトラックアレンジ向けの無料Ableton Live代替アプリ"
+    },
+    "rev:opendaw:reason": {
+      "h": "67f91bfbf280",
+      "t": "openDAW では、内蔵の楽器を使ってビートや曲全体のアレンジを無料で作れます。すでに持っている VST プラグインは読み込めません。"
+    },
+    "rev:opendaw:headline": {
+      "h": "9ad1b61e16b5",
+      "t": "openDAW は Ableton Live とどう違いますか？"
+    },
+    "rev:opendaw:body": {
+      "h": "bc6284ed2b71",
+      "t": "**Ableton Liveでクリップを起動しているなら、openDAWにもなじみやすいでしょう。** Session Viewと同じように、クリップのグループをまとめて再生できます。サビに使うベースラインを決める前に、同じドラムに2つのベースラインを重ねて試せます。"
+    },
+    "rev:opendaw:result": {
+      "h": "cce083c82b0d",
+      "t": "**曲が完成したら、ミックスを音声としてエクスポートできる。** ノートやテンポの編集は openDAW プロジェクト内に留まる。"
+    },
+    "rev:opendaw:snag": {
+      "h": "b412c6a6fe60",
+      "t": "**VST インストゥルメントは openDAW では使えません。** ブラウザー向けに作られた新しい種類のプラグイン、WebCLAP を使います。"
+    },
+    "rev:opendaw:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:opendaw:tradeoff": {
+      "h": "8c25c0ba436f",
+      "t": "**ボーカルのコンピングには明確な差があります。** Ableton Liveでは複数のテイクから良い部分を選んで1つのボーカルにまとめられますが、openDAWでは各テイクが別々のトラックに配置され、つなぎ合わせる作業は自分で行います。"
+    },
+    "rev:opendaw:takeaway": {
+      "h": "4cb16374b801",
+      "t": "**openDAW の内蔵インストゥルメントを中心にビートやアレンジを作るなら、openDAW を選びましょう。** 特に、始めたばかりでプラグインを持っていない方におすすめです。\n\nほとんどの方には openDAW のウェブサイトがおすすめです。ここでインストールするバージョンには開発者向けツールが必要で、マイクや MIDI キーボードで録音できません。\n\n**VST プラグインを使っている方や、複数のテイクからボーカルを組み立てている方は、Ableton Live を使い続けましょう。**"
+    },
+    "rev:opendaw:desc": {
+      "h": "6dbc07571d1e",
+      "t": "openDAW は、楽器とクリップ起動機能を内蔵した無料のブラウザ音楽スタジオです。VST プラグインには対応しておらず、複数テイクを使ったボーカルのコンピングもできません。"
+    },
+    "rev:opendaw:v.intro": {
+      "h": "7ced24ff98df",
+      "t": "ビートに合わせて歌う準備はできましたか？**openDAW** ではウェブサイトでボーカルを録音できますが、インストール版ではマイクにアクセスできません。"
+    },
+    "rev:opendaw:v.good[0]": {
+      "h": "93386c804ca7",
+      "t": "**内蔵楽器は無料で使えます。**ドラム、シンセ、エフェクトが付属し、追加のインストールやライセンスは不要です。"
+    },
+    "rev:opendaw:v.good[1]": {
+      "h": "baaf79a1a0c0",
+      "t": "**ほとんどどのコンピューターでも使えます。** ウェブサイトはブラウザーで開くため、バンドメンバーと別々のマシンから同じスタジオを使えます。"
+    },
+    "rev:opendaw:v.good[2]": {
+      "h": "84897059277b",
+      "t": "**曲の途中でテンポを変えられます。** サビに向けて速くしたり、エンディングに向けて遅くしたりできます。"
+    },
+    "rev:opendaw:v.bad[0]": {
+      "h": "d69d4ef11a3a",
+      "t": "**VSTプラグインは読み込めません。** openDAWではブラウザー向けのWebCLAPプラグインを使います。Liveから該当パートを音声として書き出すか、新しい音を選びましょう。"
+    },
+    "rev:opendaw:v.bad[1]": {
+      "h": "443b57ad14f6",
+      "t": "**録音できるのはウェブサイトだけです。** ここでインストールするバージョンでは、マイクや MIDI キーボードの音を取り込めません。"
+    },
+    "rev:opendaw:v.bad[2]": {
+      "h": "339d83bae346",
+      "t": "**曲の規模が大きいと動作が遅くなることがあります。** ウェブサイトで非常に密度の高い曲を編集したり書き出したりすると、作業が中断されるほど時間がかかりました。"
+    },
+    "rev:opendaw:perf": {
+      "h": "9f95231f871f",
+      "t": "**曲が大きくなると待ち時間が出ると考えてください。** openDAW のウェブサイトで音符がぎっしり詰まった曲を使うと、全音符を新しいキーへ移すのに数秒、音声の保存に約16秒かかりました。\n\nグラフでは Ableton Live と、無料の音符エディタ Helio と並べています。どちらもそれぞれの作業をずっと早く終えました。小さな曲ではベースラインの移動は約0.5秒でしたが、デフォルトの音量で書き出すと音声がクリッピングしました。"
+    },
+    "rev:opendaw:method[0][0]": {
+      "h": "ecaa361f20a8",
+      "t": "12月28日に、16 GB のメモリと macOS 27.2 を搭載した M4 Mac mini の Chrome 159 で、opendaw.studio (fd15acfc) にて openDAW を単独で試しました。3分間の曲は8トラックに4,320ノートがあり、すべてサイン波を鳴らしていました。5回の計測で、MIDI ファイルを開いてピアノロールにベースが表示されるまでの中央値は0.68秒でした。ベースの720ノートを半音上げるのに0.51秒（0.32〜1.96秒）かかりました。16ビット WAV の書き出しには3.38秒かかりました。WAV はデフォルトの音量レベルでクリッピングしました。編集の有無にかかわらず、MIDI の書き出しでは22個のベースノートが短くなりました（400ティックではなく390ティック）。この単一アプリテストでは評価を付けていません。Get がインストールするエディションはテストしていません。"
+    },
+    "rev:opendaw:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton と Live は Ableton AG の商標です。同社はこのガイドとは関係ありません。"
+    },
+    "rev:opendaw:compat.heading": {
+      "h": "5e222c326963",
+      "t": "Ableton Live の曲を openDAW で開けますか？"
+    },
+    "rev:opendaw:compat.body": {
+      "h": "c9766987443b",
+      "t": "書き直したいベースラインは、**LiveからクリップをMIDIとして書き出します**。シンセの音を保つには、トラックを音声として書き出し、各音声トラックの開始位置をそろえてopenDAWに読み込みます。"
+    },
+    "rev:opendaw:compat.evidence": {
+      "h": "d33da6dbf2f9",
+      "t": "Ableton Live からオーディオと MIDI を書き出す"
+    },
+    "rev:opendaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込めるもの"
+    },
+    "rev:opendaw:compat.table.takeaway": {
+      "h": "9b2d621af2a8",
+      "t": "**openDAW は Ableton Live Sets (.als) を開けない。** 編集可能なノートは MIDI として、完成した音は整列した音声トラックとして移動する。"
+    },
+    "rev:opendaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:opendaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "できること"
+    },
+    "rev:opendaw:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "非対応"
+    },
+    "rev:opendaw:compat.table.row[0].c[1]": {
+      "h": "c93d5b5fccee",
+      "t": "openDAW では Live Sets を開けません。**独自のデバイスやシーングリッドは Live に残ります。**"
+    },
+    "rev:opendaw:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "非対応"
+    },
+    "rev:opendaw:compat.table.row[1].c[1]": {
+      "h": "86616b94c410",
+      "t": "openDAW は代わりに、ブラウザー向けに作られた WebCLAP プラグインを使います。"
+    },
+    "rev:opendaw:compat.table.row[2].c[0]": {
+      "h": "fa3b60f24ea3",
+      "t": "2 台目の Mac で再開しました"
+    },
+    "rev:opendaw:compat.table.row[2].c[1]": {
+      "h": "820a528f47c0",
+      "t": "ウェブサイトでは、2 台目の Mac で 16 本すべてのオーディオトラックが再生されました。エディション間の転送はテストしていません。"
+    },
+    "rev:opendaw:story:beats.heading": {
+      "h": "113ab4a49d16",
+      "t": "音源を買わずにビートを作れますか？"
+    },
+    "rev:opendaw:story:beats.b[0].t[0]": {
+      "h": "47702a097ad9",
+      "t": "**はい。openDAW にはドラム、シンセ、エフェクトが付属しています。** ここではドラム、サブベース、鍵盤がタイムラインに並び、下のエディターにはドラムの音符が表示されています。"
+    },
+    "rev:opendaw:story:beats.b[1].t[0]": {
+      "h": "fd532d5fff3f",
+      "t": "**お持ちの VST シンセを使ってビートを作っているなら、Ableton Live を使い続けましょう。** openDAW では読み込めません。"
+    },
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
+      "h": "789322f20411",
+      "t": "openDAW で作ったビート。タイムラインにはドラム、サブベース、鍵盤が並び、下にはドラムの音符が表示されています。ハイハットは2つおきに選択されています"
+    },
+    "rev:opendaw:story:beats.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:edit-a-melody.heading": {
+      "h": "645d5448076a",
+      "t": "別のテイクを録音せずに間違った音符を直せますか？"
+    },
+    "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
+      "h": "c169d514bfd6",
+      "t": "**ノートエディターでは、1つの音符のピッチ、タイミング、音量を変えられます。** 残りのメロディーはそのままの位置に留まります。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
+      "h": "2132ec5834a6",
+      "t": "録音したボーカルやギターパートは音声の1つのまとまりです。トリミングや移動はできますが、この方法で個々の音符は編集できません。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
+      "h": "727852851c28",
+      "t": "複数のテイクから良い部分を選んでボーカルを作るなら、まとめて1つにできる Ableton Live がおすすめです。"
+    },
+    "rev:opendaw:story:edit-a-melody.b[3].img[0].alt": {
+      "h": "1bf48e60c1d0",
+      "t": "openDAW のノートエディターでメロディを表示し、1つのノートを選択した画面"
+    },
+    "rev:opendaw:story:edit-a-melody.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:saving.heading": {
+      "h": "23e1af8659df",
+      "t": "曲を別のパソコンに移すには？"
+    },
+    "rev:opendaw:story:saving.b[0].t[0]": {
+      "h": "827f5f7b6a29",
+      "t": "**プロジェクトバンドル (.odb) として保存しましょう。** 音符をあとから編集でき、ウェブサイトでもここでインストールするバージョンでも保存できます。"
+    },
+    "rev:opendaw:story:saving.b[1].t[0]": {
+      "h": "23cf48daf4e8",
+      "t": "2 台目の Mac では、openDAW ウェブサイトの新しいブラウザープロファイルでバンドルを開きました。**16 本すべてのオーディオトラックが再生され、ステレオ WAV の書き出しは 1 台目の Mac のファイルとバイト単位で一致しました。**"
+    },
+    "rev:opendaw:story:saving.b[2].t[0]": {
+      "h": "94f8609bc990",
+      "t": "ウェブサイトとここでインストールするバージョンでは、ライブラリが別々に保持されます。エディション間でバンドルを移すことはまだ試していません。"
+    },
+    "rev:opendaw:story:vst-instruments.heading": {
+      "h": "f4e97b8afc2d",
+      "t": "Ableton Live から何を移せますか？"
+    },
+    "rev:opendaw:story:vst-instruments.b[0].t[0]": {
+      "h": "68c49171cafc",
+      "t": "**音とノートは移せますが、Live のプロジェクト自体は移せません。**インポートメニューにはオーディオファイル、ZIP 圧縮したステム、DAWproject ファイルなどが表示されますが、Ableton Live のプロジェクトはありません。"
+    },
+    "rev:opendaw:story:vst-instruments.b[1].t[0]": {
+      "h": "92dd836a5daa",
+      "t": "シンセの音を保つには、Live から各トラックを同じ開始位置でオーディオとして書き出します。"
+    },
+    "rev:opendaw:story:vst-instruments.b[2].t[0]": {
+      "h": "0ce11265e36c",
+      "t": "書き直したいパートは MIDI でも書き出し、openDAW でトラックごとのメニューから追加します。元のシンセの音色を変更するときは、Live のセットに戻ります。"
+    },
+    "rev:opendaw:story:vst-instruments.b[3].img[0].alt": {
+      "h": "19211d5abd23",
+      "t": "openDAW のインポートメニューを開いた画面。Audio Files、Stems (Zip)、Neural Demux、Soundfont Files、Preset Bundle、DAWproject が表示されています。"
+    },
+    "rev:opendaw:story:vst-instruments.credit[0]": {
+      "h": "4ada623e3d76",
+      "t": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:qa[0][0]": {
+      "h": "5b61a74386bf",
+      "t": "openDAW は本当に無料ですか？"
+    },
+    "rev:opendaw:qa[0][1]": {
+      "h": "61fdd0c310ad",
+      "t": "**はい。** openDAW は無料のオープンソースソフトウェアです。Ableton Live Intro は通常 $99 で、最大16トラックまで使えます。"
+    },
+    "rev:opendaw:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Ableton の料金"
+    },
+    "rev:opendaw:qa[1][0]": {
+      "h": "46d768c3fdb0",
+      "t": "openDAW で MIDI キーボードやマイクを使えますか？"
+    },
+    "rev:opendaw:qa[1][1]": {
+      "h": "b9cfea804f56",
+      "t": "**両方を使えるのは openDAW のウェブサイトだけです。** ここでインストールするバージョンでは使えません。"
+    },
+    "rev:opendaw:qa[1][2]": {
+      "h": "e6e02cb6eae6",
+      "t": "openDAWでの録音"
+    },
+    "rev:opendaw:qa[2][0]": {
+      "h": "0c9afc13f39b",
+      "t": "openDAWはインターネット接続なしで使えますか？"
+    },
+    "rev:opendaw:qa[2][1]": {
+      "h": "bd0ee4b4d380",
+      "t": "**はい。ここでインストールするバージョンなら使えます。** コンピューター上で動作し、openDAW のインストゥルメントと自分の音声ファイルを使えますが、オンラインサンプルとクラウドサービスは利用できません。\n\nウェブサイトをインターネット接続なしで試したところ、何も表示されなかったという人もいました。"
+    },
+    "rev:opendaw:qa[2][2]": {
+      "h": "8c1086039d84",
+      "t": "Agent-Native版で変わること"
+    },
+    "rev:opendaw:qa[3][0]": {
+      "h": "0861693c1450",
+      "t": "openDAWで2人が1つの曲を一緒に作れますか？"
+    },
+    "rev:opendaw:qa[3][1]": {
+      "h": "c026896ed5a5",
+      "t": "**はい。openDAW のウェブサイトでは、ライブルームと呼ばれる機能を使えます。** ここでインストールするバージョンにはありません。"
+    },
+    "rev:opendaw:qa[3][2]": {
+      "h": "79197496a540",
+      "t": "openDAWのライブルーム"
+    },
+    "rev:opendaw:qa[4][0]": {
+      "h": "859f8d358929",
+      "t": "openDAWは初心者にも向いていますか？"
+    },
+    "rev:opendaw:qa[4][1]": {
+      "h": "cd391f7bcfba",
+      "t": "**準備なしですぐにビートを作りたい方に向いています。**内蔵の音源やエフェクト、順を追って説明するマニュアルがあり、プラグインをインストールせずにブラウザーで始められます。"
+    },
+    "rev:opendaw:qa[4][2]": {
+      "h": "b7af3c15b9d8",
+      "t": "openDAWのガイド"
+    },
+    "rev:opendaw:rep:fb[0].love": {
+      "h": "ae56892ffa5b",
+      "t": "曲の構成を決める前に**Session Viewでアイデアを試すこと**。"
+    },
+    "rev:opendaw:rep:fb[0].miss": {
+      "h": "2c7ae385d863",
+      "t": "**ライブパフォーマンス中の安定性。** Linux上でのLiveの動作に関する問題もフィードバックで挙げられています。"
+    },
+    "rev:opendaw:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "Abletonが大好きでよく使っていますが、ほぼ毎回のセッションでクラッシュするんですよね"
+    },
+    "rev:opendaw:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:opendaw:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "趣味で音楽制作をしていますが、Ableton LiveはLinuxとうまく動きません"
+    },
+    "rev:opendaw:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:opendaw:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "t": "最近 Akai MPK Mini IV を買い、それをきっかけに Ableton を使い始めました。シンプルでとても気に入っています。"
+    },
+    "rev:opendaw:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording、2026年"
+    },
+    "rev:opendaw:rep:fb[1].love": {
+      "h": "7b0d09771654",
+      "t": "物理的な音をモデリングした**内蔵インストゥルメント**。"
+    },
+    "rev:opendaw:rep:fb[1].miss": {
+      "h": "a8699f12ba50",
+      "t": "ミュージシャンがすでに所有している**VSTプラグインへの対応**。"
+    },
+    "rev:opendaw:rep:fb[1].q[0].text": {
+      "h": "c00683519457",
+      "t": "VSTに対応していることを示すものが見当たりません"
+    },
+    "rev:opendaw:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:opendaw:rep:fb[1].q[1].text": {
+      "h": "76f048dc4eec",
+      "t": "インターネットを切ってみましたが、figmaもopenDAWも空白のページしか表示されませんでした"
+    },
+    "rev:opendaw:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:opendaw:note:loops": {
+      "h": "6f39d6aa29ab",
+      "t": "どちらも、曲の再生中にクリップのグループを再生したり停止したりできます。"
+    },
+    "rev:opendaw:note:midi-keyboard": {
+      "h": "a70ac2cc5e8a",
+      "t": "MIDIキーボードを録音に使えるのは、openDAWのウェブサイトだけです。"
+    },
+    "rev:opendaw:note:warping": {
+      "h": "69201832dffb",
+      "t": "Ableton Liveではこれをワーピングと呼びます。openDAWも、テンポに合わせてオーディオを伸縮できます。"
+    },
+    "rev:opendaw:note:takes": {
+      "h": "d5e90b6806b4",
+      "t": "Ableton Liveでは、各テイクの良い部分をつないで1つの演奏にできます。openDAWでは各テイクが別々のトラックに残り、録音できるのもウェブサイトだけです。"
+    },
+    "rev:opendaw:note:controller": {
+      "h": "20696685b624",
+      "t": "ノブやパッドを画面上のコントロールに割り当てられるのは、openDAWのウェブサイトだけです。"
+    },
+    "rev:opendaw:note:notes": {
+      "h": "a018efdefac3",
+      "t": "openDAWでは、パートを1音ずつ入力できます。"
+    },
+    "rev:opendaw:note:automation": {
+      "h": "aacc761c06aa",
+      "t": "openDAWでは、時間の経過に合わせてテンポを変えることもできます。"
+    },
+    "rev:opendaw:note:mix-export": {
+      "h": "bcf5b2f84263",
+      "t": "どちらも、完成したミックスをオーディオとして保存できます。"
+    },
+    "rev:opendaw:note:vst": {
+      "h": "6b057305ddb1",
+      "t": "openDAWでは、代わりにブラウザー向けに作られたWebCLAPプラグインを使います。"
+    },
+    "rev:opendaw:note:linux": {
+      "h": "196cb3492719",
+      "t": "openDAWはブラウザー上で動作します。"
+    },
+    "rev:opendaw:note:phone": {
+      "h": "1c27ae278536",
+      "t": "openDAW はコンピューターの画面が必要で、スマートフォンでは動作しません。"
+    },
+    "rev:opendaw:note:arpeggios": {
+      "h": "412321a6a9cd",
+      "t": "どちらにも、押さえたコードを1音ずつ鳴らすデバイスがあります。"
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Introの通常価格は買い切りで$99、最大16トラックまで使えます。2026年12月に確認した時点では、Abletonが期間限定価格として$79を掲載していました。他にStandardとSuiteがあります。"
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "Ableton Liveの代替アプリをすべて見る"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12のSession View。色付きのクリップが並ぶグリッドの下にデバイスのチェーンが表示されています"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "AbletonとLiveはAbleton AGの商標です。このガイドはAbleton AGとは関係ありません。"
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "93cec7dae87e",
+      "t": "**非常に密度の高い曲でも、Helio と Ableton Live は速いままでした。** openDAW は、すべてのノートを移動する操作と音声の保存で待たされました。小さな曲ではベースラインの移動は約0.5秒でしたが、デフォルトの音量で書き出すと音声がクリッピングしました。\n\nこれらの結果は openDAW のウェブサイトに適用されます。Get がインストールするのは別のエディションです。"
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "02b6503b64f9",
+      "t": "MIDI と WAV の3つの作業の中央値、各5回 · 2026年12月28日"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "71ed4295c37d",
+      "t": "2026年12月28日に、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac で Ableton Live 12.4.17 Suite（体験版）、Helio 3.18、openDAW Studio のウェブサイト（リリース fd15acfc、Chrome 159.0.8154.113）を計測しました。Helio は提供元の 3.18 のソースコードからこの Mac 向けにビルドしました。3つとも、24,000音符、125秒の同じ MIDI ファイルを使いました。各アプリは各作業を5回行い、順番は回ごとに入れ替え、中央の値を採用します。作業ごとに各アプリに0.1秒の減点なしの猶予があり、少なくとも1つのアプリが1秒以上かかった作業だけを数えます。読み込みは、ファイルを開く時間と音符エディタを開く時間の合計です。Live はファイルのテンポを受け入れるクリックも1回必要でした。移動は、全音符の選択と半音上げの時間の合計です。書き出しはステレオ WAV ファイルが書き終わるまでです。ファイルの選択は計っていません。Live は標準の楽器で、openDAW と Helio は単純な音で音符を鳴らしました。"
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "590eaaa8afbb",
+      "t": "各手順は、画面が2秒間静止する前の最後の変化で終わります。書き出しはファイルの書き込み完了で終わります。Live は24,000音符すべてを正確に移動しました。openDAW は528音符の長さが変わり、Helio は開始位置と音程を確認しました。Live の書き出しは他が約1.5秒のところ1回だけ約2.2秒でしたが、5回すべて採用しました。12月27日の別のテストでは、読み込んだ16本のオーディオトラックの表示に Live は約0.2秒、openDAW は約5.5秒かかりました。このテストは今回の評価に含みません。録音とミキシングは計っていません。"
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "押さえたコードを単音のパターンにできますか？"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Liveにはアルペジエーターがあります。**Helioでは、まずパターンを用意します。**選択した音から作成するか、Arpeggio patterns Modで5種類を追加できます。3音以上のコードで試してみてください。元に戻すとコードに戻ります。"
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helioのメニューにある5種類のアルペジオパターン。AlbertiからUp and downまでのパターンと、そのうち1つで作られた音符"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "どちらもタイムライン上で音声を分割、トリミング、移動できます。"
+    },
+    "hl:opendaw[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "インターフェースは素晴らしく見え、特に楽器、とりわけ物理モデリングシンセシスに感銘を受けました。"
+    },
+    "hl:opendaw[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:opendaw[1].text": {
+      "h": "81ee2e0b4231",
+      "t": "素敵なアイデアですが、VST をサポートしていることを示すものが見当たらず、ブラウザアプリで可能かどうかもわかりません。便利であるにはそれが必要です。"
+    },
+    "hl:opendaw[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "openDAW Studioのノートエディターに5音のメロディが表示され、中央のE3音が他の音はそのままにC3までドラッグされ、その後E3に戻されます"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "シードされたドラムとベースのプロジェクトを表示する openDAW Studio ウェブアプリで、アプリメニューがポータブルな .odb バンドル用の Save Bundle File to Disk をハイライトし、Escape でメニューが閉じてプロジェクトに戻ります"
+    },
+    "rev:opendaw:method[1][0]": {
+      "h": "ffc54f2df904",
+      "t": "Ableton Liveは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    }
+  }
+}

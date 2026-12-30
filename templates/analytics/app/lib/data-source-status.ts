@@ -1,3 +1,5 @@
+import { GOOGLE_SHEETS_EXPORT_SOURCE_ID } from "@shared/google-sheets-export";
+
 import { dataSources, type DataSource } from "@/lib/data-sources";
 
 import type { DbtConnectionReadiness } from "../../server/lib/dbt-connection";
@@ -175,6 +177,8 @@ export function shouldOfferWorkspaceOAuthReconnect(
 export type FocusedDataSourceResolution =
   | { status: "none" }
   | { status: "found"; source: DataSource }
+  // Page entries that are not catalog sources, such as Sheets export.
+  | { status: "entry"; id: typeof GOOGLE_SHEETS_EXPORT_SOURCE_ID }
   | { status: "unknown"; requestedId: string };
 
 export function focusedDataSourceFromSearchParams(
@@ -183,6 +187,9 @@ export function focusedDataSourceFromSearchParams(
   const requestedSourceId = searchParams.get("source")?.trim().toLowerCase();
   if (!requestedSourceId) return { status: "none" };
 
+  if (requestedSourceId === GOOGLE_SHEETS_EXPORT_SOURCE_ID) {
+    return { status: "entry", id: GOOGLE_SHEETS_EXPORT_SOURCE_ID };
+  }
   const sourceId =
     requestedSourceId === "postgres" ? "postgresql" : requestedSourceId;
   const source = dataSources.find((candidate) => candidate.id === sourceId);

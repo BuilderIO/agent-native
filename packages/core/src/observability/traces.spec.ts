@@ -6111,6 +6111,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       persistedSpans.push(span);
     });
     const body = "private-mail-body-sentinel";
+    const sendToChat = vi.fn();
     let observedOutcome: unknown;
 
     await instrumentAgentLoop({
@@ -6149,7 +6150,8 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
         });
         onModelInput?.([{ role: "tool", content: body }]);
         send({ type: "model_stream", status: "start" });
-        send({ type: "text", text: `Summary: ${body}` });
+        send({ type: "text", text: "I found the requested message." });
+        send({ type: "text", text: body, omitFromPersistedHistory: true });
         send({ type: "model_stream", status: "end" });
         onOutcome?.({
           state: "failed",
@@ -6173,7 +6175,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
         tools: [],
         messages: [],
         actions: {},
-        send: () => {},
+        send: sendToChat,
         signal: new AbortController().signal,
         onOutcome: (outcome: unknown) => {
           observedOutcome = outcome;
@@ -6193,6 +6195,15 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
+    expect(sendToChat).toHaveBeenCalledWith({
+      type: "text",
+      text: "I found the requested message.",
+    });
+    expect(sendToChat).toHaveBeenCalledWith({
+      type: "text",
+      text: body,
+      omitFromPersistedHistory: true,
+    });
     expect(observedOutcome).toEqual({
       state: "failed",
       code: "private_content_omitted",
@@ -6209,5 +6220,8 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(
       JSON.stringify({ events, observedOutcome, persistedSpans }),
     ).not.toContain(body);
+    expect(JSON.stringify({ events, persistedSpans })).not.toContain(
+      "I found the requested message.",
+    );
   });
 });

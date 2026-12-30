@@ -1,0 +1,85 @@
+product,version,profile_or_pair,round,task,elapsed_ms,validation
+Google Chrome,159.0.8154.108,1,1,Open a local record,416.398,pass
+Google Chrome,159.0.8154.108,1,1,Download the file,29.177,pass
+Google Chrome,159.0.8154.108,1,1,Return to the draft,15.118,pass
+Google Chrome,159.0.8154.108,1,2,Open a local record,40.705,pass
+Google Chrome,159.0.8154.108,1,2,Download the file,37.870,pass
+Google Chrome,159.0.8154.108,1,2,Return to the draft,16.544,pass
+Google Chrome,159.0.8154.108,1,3,Open a local record,41.727,pass
+Google Chrome,159.0.8154.108,1,3,Download the file,35.822,pass
+Google Chrome,159.0.8154.108,1,3,Return to the draft,22.245,pass
+Google Chrome,159.0.8154.108,1,4,Open a local record,55.486,pass
+Google Chrome,159.0.8154.108,1,4,Download the file,36.204,pass
+Google Chrome,159.0.8154.108,1,4,Return to the draft,19.490,pass
+Google Chrome,159.0.8154.108,1,5,Open a local record,43.961,pass
+Google Chrome,159.0.8154.108,1,5,Download the file,37.507,pass
+Google Chrome,159.0.8154.108,1,5,Return to the draft,15.772,pass
+Google Chrome,159.0.8154.108,2,1,Open a local record,65.320,pass
+Google Chrome,159.0.8154.108,2,1,Download the file,37.383,pass
+Google Chrome,159.0.8154.108,2,1,Return to the draft,18.487,pass
+Google Chrome,159.0.8154.108,2,2,Open a local record,40.995,pass
+Google Chrome,159.0.8154.108,2,2,Download the file,35.237,pass
+Google Chrome,159.0.8154.108,2,2,Return to the draft,15.416,pass
+Google Chrome,159.0.8154.108,2,3,Open a local record,50.217,pass
+Google Chrome,159.0.8154.108,2,3,Download the file,30.756,pass
+Google Chrome,159.0.8154.108,2,3,Return to the draft,16.710,pass
+Google Chrome,159.0.8154.108,2,4,Open a local record,49.643,pass
+Google Chrome,159.0.8154.108,2,4,Download the file,30.800,pass
+Google Chrome,159.0.8154.108,2,4,Return to the draft,15.580,pass
+Google Chrome,159.0.8154.108,2,5,Open a local record,50.853,pass
+Google Chrome,159.0.8154.108,2,5,Download the file,31.509,pass
+Google Chrome,159.0.8154.108,2,5,Return to the draft,15.226,pass
+Brave,116.1.57.62,1,1,Open a local record,35.484,pass
+Brave,116.1.57.62,1,1,Download the file,17.667,pass
+Brave,116.1.57.62,1,1,Return to the draft,12.192,pass
+Brave,116.1.57.62,1,2,Open a local record,28.925,pass
+Brave,116.1.57.62,1,2,Download the file,26.801,pass
+Brave,116.1.57.62,1,2,Return to the draft,13.125,pass
+Brave,116.1.57.62,1,3,Open a local record,30.558,pass
+Brave,116.1.57.62,1,3,Download the file,27.591,pass
+Brave,116.1.57.62,1,3,Return to the draft,12.664,pass
+Brave,116.1.57.62,1,4,Open a local record,34.789,pass
+Brave,116.1.57.62,1,4,Download the file,25.278,pass
+Brave,116.1.57.62,1,4,Return to the draft,13.355,pass
+Brave,116.1.57.62,1,5,Open a local record,35.018,pass
+Brave,116.1.57.62,1,5,Download the file,23.438,pass
+Brave,116.1.57.62,1,5,Return to the draft,13.832,pass
+Brave,116.1.57.62,2,1,Open a local record,37.970,pass
+Brave,116.1.57.62,2,1,Download the file,23.292,pass
+Brave,116.1.57.62,2,1,Return to the draft,13.284,pass
+Brave,116.1.57.62,2,2,Open a local record,31.247,pass
+Brave,116.1.57.62,2,2,Download the file,25.292,pass
+Brave,116.1.57.62,2,2,Return to the draft,12.346,pass
+Brave,116.1.57.62,2,3,Open a local record,28.282,pass
+Brave,116.1.57.62,2,3,Download the file,21.702,pass
+Brave,116.1.57.62,2,3,Return to the draft,12.558,pass
+Brave,116.1.57.62,2,4,Open a local record,30.119,pass
+Brave,116.1.57.62,2,4,Download the file,24.105,pass
+Brave,116.1.57.62,2,4,Return to the draft,12.785,pass
+Brave,116.1.57.62,2,5,Open a local record,37.451,pass
+Brave,116.1.57.62,2,5,Download the file,24.772,pass
+Brave,116.1.57.62,2,5,Return to the draft,13.487,pass
+Syncthing,2.2.0,1,1,Create a file,2282.726,pass
+Syncthing,2.2.0,1,1,Edit the contents,2277.460,pass
+Syncthing,2.2.0,1,1,Rename the file,2266.433,pass
+Syncthing,2.2.0,1,1,Delete the file,2299.182,pass
+Syncthing,2.2.0,1,2,Create a file,2280.852,pass
+Syncthing,2.2.0,1,2,Edit the contents,2292.348,pass
+Syncthing,2.2.0,1,2,Rename the file,2306.212,pass
+Syncthing,2.2.0,1,2,Delete the file,6501.039,pass
+Syncthing,2.2.0,1,3,Create a file,2290.367,pass
+Syncthing,2.2.0,1,3,Edit the contents,2295.794,pass
+Syncthing,2.2.0,1,3,Rename the file,2289.483,pass
+Syncthing,2.2.0,1,3,Delete the file,2287.881,pass
+Syncthing,2.2.0,2,1,Create a file,2335.794,pass
+Syncthing,2.2.0,2,1,Edit the contents,2295.078,pass
+Syncthing,2.2.0,2,1,Rename the file,2312.016,pass
+Syncthing,2.2.0,2,1,Delete the file,2267.271,pass
+Syncthing,2.2.0,2,2,Create a file,2293.032,pass
+Syncthing,2.2.0,2,2,Edit the contents,2302.591,pass
+Syncthing,2.2.0,2,2,Rename the file,2278.158,pass
+Syncthing,2.2.0,2,2,Delete the file,2275.453,pass
+Syncthing,2.2.0,2,3,Create a file,2312.043,pass
+Syncthing,2.2.0,2,3,Edit the contents,2289.156,pass
+Syncthing,2.2.0,2,3,Rename the file,2307.839,pass
+Syncthing,2.2.0,2,3,Delete the file,2285.078,pass

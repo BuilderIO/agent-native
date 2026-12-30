@@ -1,0 +1,389 @@
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a2100..e564266 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -107,6 +107,11 @@ pub static MENU: &[MenuItem] = &[
+     m!("View/Outlines", "Include hidden layers", "view.outlinesHiddenLayers"),
+     m!("View/Outlines", "Include object bounds", "view.outlinesObjectBounds"),
+     m!("View", "Pixel preview", "view.pixelPreview"),
++    m!("View/Color vision", "Normal", "view.visionNormal"),
++    m!("View/Color vision", "Protanopia", "view.visionProtanopia"),
++    m!("View/Color vision", "Deuteranopia", "view.visionDeuteranopia"),
++    m!("View/Color vision", "Tritanopia", "view.visionTritanopia"),
++    m!("View/Color vision", "Achromatopsia", "view.visionAchromatopsia"),
+     m!("View", "Mask outlines", "view.maskOutlines"),
+     m!("View", "Frame outlines", "view.frameOutlines"),
+     // FigCraft's own: the canvas shows sRGB, so Display P3 files can mark what it can't show.
+@@ -331,12 +336,16 @@ const OWN: [&str; 12] = [
+     "pref.liveDrag",
+ ];
+ 
++fn parity_items() -> impl Iterator<Item = &'static MenuItem> {
++    items().filter(|m| m.menu != "View/Color vision" && !m.id.starts_with("collab.") && !OWN.contains(&m.id))
++}
++
+ /// Coverage: (implemented, total, missing ids). `extra` lists ids implemented by the UI layer.
+ pub fn parity(extra: &[&str]) -> (usize, usize, Vec<&'static str>) {
+     let mut done = 0;
+     let mut missing = Vec::new();
+     let mut total = 0;
+-    for m in items().filter(|m| !m.id.starts_with("collab.") && !OWN.contains(&m.id)) {
++    for m in parity_items() {
+         total += 1;
+         if crate::find_command(m.id).is_some() || extra.contains(&m.id) {
+             done += 1;
+@@ -392,8 +401,7 @@ pub fn headless_of(
+ 
+ /// Every item [`parity`] counts, with its `headless:` value from the engine registry and [`HEADLESS`].
+ pub fn headless_rows() -> Vec<HeadlessRow> {
+-    items()
+-        .filter(|m| !m.id.starts_with("collab.") && !OWN.contains(&m.id))
++    parity_items()
+         .map(|m| {
+             let (value, reach, why) = headless_of(m.id, crate::find_command(m.id).is_some(), HEADLESS);
+             HeadlessRow { id: m.id, label: m.label, value, reach, why }
+diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
+index 762494c..64e8d97 100644
+--- a/crates/engine/src/cmd/view.rs
++++ b/crates/engine/src/cmd/view.rs
+@@ -6,7 +6,7 @@ use serde_json::{Value, json};
+ use super::{CommandSpec, ok};
+ use crate::params::{boolean, get, num, num_or, req_index, req_num, req_string, string};
+ use crate::tools::ToolId;
+-use crate::{EngineError, Result, Session, ViewState, bad, spec};
++use crate::{ColorVision, EngineError, Result, Session, ViewState, bad, spec};
+ 
+ /// The active document's view state, for changing it.
+ fn view(s: &mut Session) -> Result<&mut ViewState> {
+@@ -74,12 +74,26 @@ pub fn checked(s: &Session, id: &str) -> Option<bool> {
+         _ => {}
+     }
+     let mut v = s.ds().ok()?.view.clone();
++    let vision = v.color_vision;
++    match id {
++        "view.visionNormal" => return Some(vision == ColorVision::Normal),
++        "view.visionProtanopia" => return Some(vision == ColorVision::Protanopia),
++        "view.visionDeuteranopia" => return Some(vision == ColorVision::Deuteranopia),
++        "view.visionTritanopia" => return Some(vision == ColorVision::Tritanopia),
++        "view.visionAchromatopsia" => return Some(vision == ColorVision::Achromatopsia),
++        _ => {}
++    }
+     if id == "view.pixelPreview" {
+         return Some(v.pixel_preview);
+     }
+     TOGGLES.iter().find(|(k, ..)| *k == id).map(|(_, f, _)| *f(&mut v))
+ }
+ 
++fn set_vision(s: &mut Session, mode: ColorVision) -> Result<Value> {
++    view(s)?.color_vision = mode;
++    ok()
++}
++
+ /// Pixel preview: toggles, or turns on at a resolution of 1x or 2x.
+ fn pixel_preview(s: &mut Session, p: &Value) -> Result<Value> {
+     let scale = match p.get("scale") {
+@@ -437,6 +451,11 @@ pub fn specs() -> Vec<CommandSpec> {
+         ),
+         spec!("view.maskOutlines", "Mask outlines", "{on?}", false, |s, p| toggle(s, p, "view.maskOutlines")),
+         spec!("view.pixelPreview", "Pixel preview", "{on?, scale? (1|2: rendered pixels per page pixel; turns it on)}", false, pixel_preview),
++        spec!("view.visionNormal", "Color vision: Normal", "{}", false, |s, _| set_vision(s, ColorVision::Normal)),
++        spec!("view.visionProtanopia", "Color vision: Protanopia", "{}", false, |s, _| set_vision(s, ColorVision::Protanopia)),
++        spec!("view.visionDeuteranopia", "Color vision: Deuteranopia", "{}", false, |s, _| set_vision(s, ColorVision::Deuteranopia)),
++        spec!("view.visionTritanopia", "Color vision: Tritanopia", "{}", false, |s, _| set_vision(s, ColorVision::Tritanopia)),
++        spec!("view.visionAchromatopsia", "Color vision: Achromatopsia", "{}", false, |s, _| set_vision(s, ColorVision::Achromatopsia)),
+         spec!("view.frameOutlines", "Frame outlines", "{on?}", false, |s, p| toggle(s, p, "view.frameOutlines")),
+         spec!(
+             "view.proofSrgb",
+diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
+index 03fe0f8..2572eab 100644
+--- a/crates/engine/src/lib.rs
++++ b/crates/engine/src/lib.rs
+@@ -130,7 +130,7 @@ pub use prefs::{
+     clamp_ui_scale,
+ };
+ pub use session::Forward;
+-pub use view_state::ViewState;
++pub use view_state::{ColorVision, ViewState};
+ 
+ /// The editing session: open documents, the current tool, clipboard and prefs.
+ pub struct Session {
+diff --git a/crates/engine/src/pixel_preview_tests.rs b/crates/engine/src/pixel_preview_tests.rs
+index 39c4d42..3acd7da 100644
+--- a/crates/engine/src/pixel_preview_tests.rs
++++ b/crates/engine/src/pixel_preview_tests.rs
+@@ -9,6 +9,20 @@ fn preview(s: &Session) -> (bool, u8) {
+     (v.pixel_preview, v.pixel_scale)
+ }
+ 
++#[test]
++fn color_vision_is_exclusive_and_scoped_to_the_view() {
++    let mut s = Session::new();
++    let checked = crate::cmd::view::checked;
++    let normal = "view.visionNormal";
++    let simulated = "view.visionDeuteranopia";
++    let doc = s.ds().unwrap().doc.clone();
++    s.execute(simulated, &json!({})).unwrap();
++    assert_eq!((checked(&s, normal), checked(&s, simulated)), (Some(false), Some(true)));
++    assert!(std::sync::Arc::ptr_eq(&doc, &s.ds().unwrap().doc));
++    s.execute("file.new", &json!({})).unwrap();
++    assert_eq!((checked(&s, normal), checked(&s, simulated)), (Some(true), Some(false)));
++}
++
+ #[test]
+ fn toggles_and_sets_its_resolution() {
+     let mut s = Session::new();
+diff --git a/crates/engine/src/view_state.rs b/crates/engine/src/view_state.rs
+index bff3195..dc17c65 100644
+--- a/crates/engine/src/view_state.rs
++++ b/crates/engine/src/view_state.rs
+@@ -1,5 +1,15 @@
+ use super::{Deserialize, Serialize};
+ 
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum ColorVision {
++    #[default]
++    Normal,
++    Protanopia,
++    Deuteranopia,
++    Tritanopia,
++    Achromatopsia,
++}
++
+ /// The canvas view of a document: what's at the centre of the viewport and the zoom.
+ #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+ #[serde(default)]
+@@ -28,6 +38,8 @@ pub struct ViewState {
+     pub outline_bounds: bool,
+     /// Outline the masks (they don't draw themselves).
+     pub mask_outlines: bool,
++    #[serde(skip)]
++    pub color_vision: ColorVision,
+     pub pixel_preview: bool,
+     /// Pixel preview resolution: rendered pixels per page pixel (1 or 2).
+     pub pixel_scale: u8,
+@@ -64,6 +76,7 @@ impl Default for ViewState {
+             outline_hidden: false,
+             outline_bounds: false,
+             mask_outlines: false,
++            color_vision: Default::default(),
+             pixel_preview: false,
+             pixel_scale: 1,
+             show_slices: false,
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index d012aa6..0990a87 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -4,8 +4,8 @@ use std::sync::Arc;
+ 
+ use egui::{Align2, Color32, CornerRadius, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, Ui, pos2, vec2};
+ use figcraft_doc::{Document, NodeId, NodeKind};
+-use figcraft_engine::Preedit;
+ use figcraft_engine::tools::{PointerEvent, PointerKind, ToolId, selection_box, selection_frame};
++use figcraft_engine::{ColorVision, Preedit};
+ use figcraft_geom::Point;
+ use serde_json::json;
+ 
+@@ -17,6 +17,7 @@ use crate::theme::{COMPONENT, Tokens, doc_c32, regular, semibold};
+ mod autopan;
+ mod background;
+ mod builder;
++mod color_vision;
+ mod drag_sprite;
+ pub(crate) mod input;
+ pub(crate) use input::release_fields_for_press;
+@@ -27,6 +28,7 @@ mod rulers;
+ 
+ #[cfg(test)]
+ use builder::clean_poly;
++use color_vision::display_image;
+ use input::input;
+ pub use input::open_context_menu;
+ pub(crate) use outline::{TextOnScreen, node_quad};
+@@ -55,6 +57,7 @@ pub mod widget_bar;
+ pub struct CanvasState {
+     pub rect: Rect,
+     texture: Option<egui::TextureHandle>,
++    vision: ColorVision,
+     tex_pixels: Option<Arc<egui::ColorImage>>,
+     tex_view: Option<figcraft_render::View>,
+     /// The file ([`figcraft_engine::DocState::uid`]) and page the texture shows: it is drawn only
+@@ -173,6 +176,7 @@ impl Default for CanvasState {
+         Self {
+             rect: Rect::NOTHING,
+             texture: None,
++            vision: ColorVision::Normal,
+             tex_pixels: None,
+             tex_view: None,
+             tex_of: None,
+@@ -243,6 +247,25 @@ fn put_patch(image: &mut egui::ColorImage, at: [usize; 2], part: &egui::ColorIma
+ }
+ 
+ impl CanvasState {
++    fn set_vision(&mut self, vision: ColorVision, pixel_scale: Option<f64>) {
++        if self.vision == vision {
++            return;
++        }
++        self.vision = vision;
++        self.sharp = None;
++        self.kept.clear();
++        self.surround = None;
++        self.highlighter = None;
++        // Reuse the unfiltered pixels even when switching directly between simulations.
++        if let (Some(texture), Some(source)) = (&mut self.texture, &self.tex_pixels) {
++            let nearest = self.tex_view.as_ref().is_some_and(|v| pixel_scale == Some(v.scale));
++            let filter = if nearest { egui::TextureOptions::NEAREST } else { egui::TextureOptions::LINEAR };
++            texture.set(display_image(vision, Arc::clone(source)), filter);
++        } else {
++            self.texture = None;
++        }
++    }
++
+     fn requested_highlighter(&self) -> Option<u64> {
+         self.submitted.as_ref().and_then(|job| job.highlighter_generation)
+     }
+@@ -323,17 +346,17 @@ impl CanvasState {
+         self.sharp.as_ref().filter(|(_, v)| v.scale > preview.scale)
+     }
+ 
+-    /// Put a finished render's pixels on the texture, and on the copy kept of it
+-    /// ([`Self::pixel_under`] reads that, so the colour it gives is the one shown).
++    /// The eyedropper samples the original screen pixels, even under a simulation.
+     fn take_pixels(&mut self, ctx: &egui::Context, pixels: render_worker::Pixels, filter: egui::TextureOptions) {
+         match pixels {
+             render_worker::Pixels::Whole(image) => {
+-                let image = Arc::new(image);
++                let source = Arc::new(image);
++                let image = display_image(self.vision, Arc::clone(&source));
++                self.tex_pixels = Some(source);
+                 match &mut self.texture {
+-                    Some(t) => t.set(Arc::clone(&image), filter),
+-                    None => self.texture = Some(ctx.load_texture("figcraft-canvas", Arc::clone(&image), filter)),
++                    Some(t) => t.set(image, filter),
++                    None => self.texture = Some(ctx.load_texture("figcraft-canvas", image, filter)),
+                 }
+-                self.tex_pixels = Some(image);
+             }
+             // Patches of the image the texture holds (the worker was told which).
+             render_worker::Pixels::Patches(parts) => {
+@@ -342,7 +365,7 @@ impl CanvasState {
+                     if let Some(kept) = &mut self.tex_pixels {
+                         put_patch(Arc::make_mut(kept), at, &part);
+                     }
+-                    t.set_partial(at, part, filter);
++                    t.set_partial(at, display_image(self.vision, Arc::new(part)), filter);
+                 }
+             }
+         }
+@@ -536,6 +559,9 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+     let shown = app.session.ds().map(|ds| (ds.uid, ds.page)).ok();
+     let docs = &app.session.docs;
+     app.canvas.switch_texture(shown, |uid| docs.iter().any(|d| d.uid == uid));
++    if let Ok(ds) = app.session.ds() {
++        app.canvas.set_vision(ds.view.color_vision, ds.view.pixel_preview_scale());
++    }
+     // The browser's worker hands over only what changed of the image the texture holds.
+     #[cfg(target_arch = "wasm32")]
+     worker.texture_holds(app.canvas.tex_frame.filter(|_| app.canvas.texture.is_some() && app.canvas.tex_of == shown && !app.canvas.tex_coarse));
+@@ -548,6 +574,7 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+         && shown == Some((around.uid, around.page))
+         && let render_worker::Pixels::Whole(image) = around.image
+     {
++        let image = display_image(app.canvas.vision, Arc::new(image));
+         let of = (around.uid, around.page);
+         match &mut app.canvas.surround {
+             Some((t, view, at)) => {
+@@ -561,6 +588,7 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+         }
+     }
+     let painter = ui.painter_at(rect);
++    let bg = color_vision::display_color(app.canvas.vision, bg);
+     crate::theme::set_canvas_page(&ctx, bg);
+     let image = if let Some((tex, v)) = app.canvas.shown_texture(shown) {
+         // Re-project the last render onto the current view.
+@@ -668,6 +696,7 @@ fn accept_render(app: &mut FigApp, ctx: &egui::Context, done: Done, shown: Optio
+     if let Some(generation) = done.highlighter_generation {
+         // The worker hands a highlighter preview over whole (it has a texture of its own).
+         let crate::render_worker::Pixels::Whole(image) = done.image else { return };
++        let image = display_image(app.canvas.vision, Arc::new(image));
+         let texture = match app.canvas.highlighter.take() {
+             Some(p) if p.generation == generation => {
+                 let mut texture = p.texture;
+diff --git a/crates/ui-egui/src/canvas/color_vision.rs b/crates/ui-egui/src/canvas/color_vision.rs
+new file mode 100644
+index 0000000..6e29605
+--- /dev/null
++++ b/crates/ui-egui/src/canvas/color_vision.rs
+@@ -0,0 +1,61 @@
++use std::sync::{Arc, LazyLock};
++
++use egui::{Color32, ColorImage, ecolor};
++use figcraft_engine::ColorVision;
++
++/// Machado, Oliveira & Fernandes (2009), severity 1.0 in linear sRGB.
++/// For achromatopsia use relative luminance on all three channels.
++fn matrix(vision: ColorVision) -> Option<[[f32; 3]; 3]> {
++    Some(match vision {
++        ColorVision::Normal => return None,
++        ColorVision::Protanopia => [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
++        ColorVision::Deuteranopia => [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
++        ColorVision::Tritanopia => [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
++        ColorVision::Achromatopsia => [[0.2126, 0.7152, 0.0722]; 3],
++    })
++}
++
++fn simulate(color: Color32, matrix: &[[f32; 3]; 3]) -> Color32 {
++    if color.r() == color.g() && color.g() == color.b() {
++        return color;
++    }
++    static LINEAR: LazyLock<[f32; 256]> = LazyLock::new(|| std::array::from_fn(|i| ecolor::linear_f32_from_gamma_u8(i as u8)));
++    static SRGB: LazyLock<[u8; 4096]> = LazyLock::new(|| std::array::from_fn(|i| ecolor::gamma_u8_from_linear_f32(i as f32 / 4095.0)));
++    let [r, g, b, a] = color.to_srgba_unmultiplied();
++    let [r, g, b] = [r, g, b].map(|c| LINEAR[usize::from(c)]);
++    let [r, g, b] = matrix.map(|[x, y, z]| {
++        let value = (x * r + y * g + z * b).clamp(0.0, 1.0);
++        SRGB[(value * 4095.0 + 0.5) as usize]
++    });
++    Color32::from_rgba_unmultiplied(r, g, b, a)
++}
++
++pub(super) fn display_color(vision: ColorVision, color: Color32) -> Color32 {
++    matrix(vision).map_or(color, |m| simulate(color, &m))
++}
++
++pub(super) fn display_image(vision: ColorVision, mut image: Arc<ColorImage>) -> Arc<ColorImage> {
++    if let Some(m) = matrix(vision) {
++        for pixel in &mut Arc::make_mut(&mut image).pixels {
++            *pixel = simulate(*pixel, &m);
++        }
++    }
++    image
++}
++
++#[test]
++fn color_vision_leaves_source_pixels_intact() {
++    let series = [Color32::from_rgb(239, 66, 84), Color32::from_rgb(8, 172, 71)];
++    let source = Arc::new(ColorImage::new([2, 1], series.to_vec()));
++    let shown = display_image(ColorVision::Deuteranopia, Arc::clone(&source));
++    assert_eq!(source.pixels, series);
++    let (a, b) = (shown.pixels[0], shown.pixels[1]);
++    assert!(a.to_array().iter().zip(b.to_array()).all(|(x, y)| x.abs_diff(y) < 5));
++    assert!(Arc::ptr_eq(&source, &display_image(ColorVision::Normal, Arc::clone(&source))));
++    let red = Color32::from_rgba_unmultiplied(255, 0, 0, 128);
++    let grey = display_color(ColorVision::Achromatopsia, red);
++    assert_eq!(grey.a(), red.a());
++    assert_eq!(grey.r(), grey.g());
++    assert_eq!(grey.g(), grey.b());
++    assert!(grey.r() > 60, "linear luminance must be encoded back to sRGB");
++}
+diff --git a/crates/ui-egui/src/canvas/drag_sprite.rs b/crates/ui-egui/src/canvas/drag_sprite.rs
+index aadc793..a1f3721 100644
+--- a/crates/ui-egui/src/canvas/drag_sprite.rs
++++ b/crates/ui-egui/src/canvas/drag_sprite.rs
+@@ -239,6 +239,7 @@ fn view_allows(ds: &figcraft_engine::DocState) -> bool {
+         && !ds.view.outlines_selection
+         && !ds.view.outline_hidden
+         && ds.focused().is_none()
++        && ds.view.color_vision == figcraft_engine::ColorVision::Normal
+         && ds.view.pixel_preview_scale().is_none()
+         && !(ds.view.proof_srgb && !ds.doc.color_profile.is_srgb())
+ }

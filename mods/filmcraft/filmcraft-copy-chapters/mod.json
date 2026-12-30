@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "filmcraft-copy-chapters",
+  "app": "filmcraft",
+  "title": "Copy chapters",
+  "description": "Preview timeline markers as YouTube chapters and copy the timestamps.",
+  "summary": "Preview timeline markers as YouTube chapters and copy the timestamps.",
+  "base": "b2853f13f27f3bafdaf96666f9c5f121bf98f7df",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose Markers > Copy chapters. Start at 00:00 and allow at least 10 seconds for each of three or more chapters. The preview uses the marker name, then its comment, then a numbered title. Choose Copy timestamps or press Esc to cancel. Marker CSV export stays available."
+  }
+}

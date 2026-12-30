@@ -20,6 +20,7 @@ import {
 } from "../server/lib/content-operation-receipts.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
+import { recordFrameElementEdits } from "../server/lib/frame-element-edits.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
@@ -459,6 +460,7 @@ export default defineAction({
           previousContent: string | null,
           nextContent: string,
           persistedFileType: string | null,
+          storedContent: string | null,
         ) => {
           const lockedFileType = fileType ?? persistedFileType ?? file.fileType;
           const changesType =
@@ -493,6 +495,16 @@ export default defineAction({
             .update(schema.designs)
             .set({ updatedAt: now, ...(data === undefined ? {} : { data }) })
             .where(eq(schema.designs.id, file.designId));
+          // Diffed against the stored row: with collab on, the live text
+          // already holds a user's edit before the save arrives.
+          if (previousContent !== null && storedContent !== null) {
+            await recordFrameElementEdits(tx, {
+              designId: file.designId,
+              frameId: id,
+              before: storedContent,
+              after: nextContent,
+            });
+          }
         };
         await lockDesignFilesTable(tx);
         for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -860,6 +872,7 @@ export default defineAction({
                   null,
                   confirmed.content,
                   persistedFile.fileType,
+                  null,
                 );
                 return;
               }
@@ -888,6 +901,7 @@ export default defineAction({
             skippedStaleOperation || skippedStaleMirror ? null : liveContent,
             content !== undefined && !skipContentWrite ? content : liveContent,
             persistedFile.fileType,
+            persistedFile.content,
           );
           persistedUpdatedAt = now;
           return;

@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:graphviz:title": {
+      "h": "2ea60372d55b",
+      "t": "Graphviz Online 2027 评测：一款用于绘制网络图的免费 OmniGraffle 替代品"
+    },
+    "rev:graphviz:edition": {
+      "h": "f05fe2a68f97",
+      "t": "2026年12月 · 浏览器中的 Graphviz Online"
+    },
+    "rev:graphviz:choice": {
+      "h": "7a4531e80e1f",
+      "t": "一款用于绘制网络图的免费 OmniGraffle 替代品"
+    },
+    "rev:graphviz:reason": {
+      "h": "120d06823b4a",
+      "t": "把关系输入为列表，网页就会自动绘制布局。要手动移动标签或调整线条走向时，输入列表就帮不上忙了。"
+    },
+    "rev:graphviz:headline": {
+      "h": "9689874037a0",
+      "t": "用过 OmniGraffle 后，Graphviz Online 用起来怎么样？"
+    },
+    "rev:graphviz:body": {
+      "h": "752bc27d9e86",
+      "t": "**在 Graphviz Online 中，您可以用 DOT 描述连接关系，编辑器会自动排布图表。**如果需要把每个方框放在特定位置，OmniGraffle 能让您更好地控制布局。"
+    },
+    "rev:graphviz:result": {
+      "h": "f166f3b10298",
+      "t": "只需输入一行，就能在 Graphviz Online 地图中添加一座城市，网页会为它安排位置。"
+    },
+    "rev:graphviz:snag": {
+      "h": "562f4e358c52",
+      "t": "Graphviz Online 不支持拖动形状或标签。如果线条穿过标题，可以试试另一种布局。"
+    },
+    "rev:graphviz:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:graphviz:tradeoff": {
+      "h": "5e99adc9c600",
+      "t": "**自动布局用来绘制路线图比绘制平面图更得心应手。**Graphviz Online 可以将相连的城市归为一组。要精确摆放墙壁和门，OmniGraffle 提供标尺、图层，还能在一个文件中使用多个画布。"
+    },
+    "rev:graphviz:takeaway": {
+      "h": "006542b41739",
+      "t": "**如果您已经在电子表格或脚本中列好了连接关系，可以使用 Graphviz Online**。将 DOT 文本和图像放在一起，方便后续更新。\n\n您无法将线条拖到标签之外。**如果您需要绘制平面图、线框图，或要求每条线都位于特定位置的图表，请继续使用 OmniGraffle。**"
+    },
+    "rev:graphviz:feedback": {
+      "h": "f2a55cc69d63",
+      "t": "我们在浏览器中使用了 Graphviz Online。试用 OmniGraffle 需要注册账号，因此我们根据开发商的文档和用户反馈来比较它的编辑工具。"
+    },
+    "rev:graphviz:desc": {
+      "h": "8feb466d2d22",
+      "t": "Graphviz Online 是一个免费网页，可以根据你输入的列表自动绘制关系图。平面图、线框图以及需要手动放置标签的图表，则是 OmniGraffle 更擅长的领域。"
+    },
+    "rev:graphviz:v.intro": {
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** 会自动排列你的图表。让某个特定的箭头正好指向你想要的位置，会更难。"
+    },
+    "rev:graphviz:v.good[0]": {
+      "h": "6be4e98da184",
+      "t": "**无需重新输入路线，即可试用多种布局。** 圆形布局能让每座城市的路线更容易追踪，网络布局则会将相邻城市归在一起。"
+    },
+    "rev:graphviz:v.good[1]": {
+      "h": "5430cc62baf7",
+      "t": "**你的列表可以来自其他地方。**如果名称已经在电子表格里，只需添加箭头、引号，并在列表上方和下方各加一行。有位研究人员会用统计程序生成这段文本。"
+    },
+    "rev:graphviz:v.good[2]": {
+      "h": "048af177ad02",
+      "t": "**任何拿到链接的人都可以编辑副本，无需账号。** 请将敏感图表保存在本地文件中，并对链接保密，因为 Share 会通过两个外部服务传送图表。"
+    },
+    "rev:graphviz:v.good[3]": {
+      "h": "756af74acd7c",
+      "t": "**自动布局免费。** OmniGraffle 也使用 Graphviz 进行布局，并提供手动完善图形的工具。"
+    },
+    "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**它很少更新。**"
+    },
+    "rev:graphviz:v.bad[1]": {
+      "h": "735f4fd9c2cc",
+      "t": "**你无法把标签拖到别处。**Graphviz 文档介绍了在某些布局中固定形状的方法，但你需要输入它们的坐标。"
+    },
+    "rev:graphviz:v.bad[2]": {
+      "h": "6f67001de6f2",
+      "t": "**流程图可能不容易看懂。**线条可能穿过标题，也可能绕很远的路，而且你无法拖动线条避开标题。"
+    },
+    "rev:graphviz:v.bad[3]": {
+      "h": "bf4a829bede6",
+      "t": "**离线前请先保存 PNG 或 SVG**，因为没有网络连接时，编辑器无法重新加载。这里没有 PDF 选项，之后编辑还需要 DOT 文本。"
+    },
+    "rev:graphviz:win.alt": {
+      "h": "f0205664809a",
+      "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
+    },
+    "rev:graphviz:slides[0].alt": {
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online 中一张晚班航班计划，包含运营、机组和乘客分组"
+    },
+    "rev:graphviz:slides[1].alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+    },
+    "rev:graphviz:slides[1].clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+    },
+    "rev:graphviz:slides[2].alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 及其两个关联流程的示例图。该图向下滑并向右移，然后移回。接着第一个组的标签从 process #1 变为 process #1 revised，出现在文本和绘图中，然后又变回去。"
+    },
+    "rev:graphviz:slides[2].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 及其两个关联流程的示例图。该图向下滑并向右移，然后移回。接着第一个组的标签从 process #1 变为 process #1 revised，出现在文本和绘图中，然后又变回去。"
+    },
+    "rev:graphviz:slides[3].alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
+    },
+    "rev:graphviz:slides[4].alt": {
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online 中的相同城市，间距使任何两个圆圈都不接触"
+    },
+    "rev:graphviz:slides[5].alt": {
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隐藏文本后显示城市环形图及其航空路线。格式从 SVG 切换为 PNG，图像随之放大，然后再切回原格式。"
+    },
+    "rev:graphviz:slides[5].clip.alt": {
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隐藏文本后显示城市环形图及其航空路线。格式从 SVG 切换为 PNG，图像随之放大，然后再切回原格式。"
+    },
+    "rev:graphviz:slides[6].alt": {
+      "h": "38b2f8e14a4d",
+      "t": "在 Graphviz Online 中绘制成城市环形图的航空路线。"
+    },
+    "rev:graphviz:slides[6].clip.alt": {
+      "h": "38b2f8e14a4d",
+      "t": "在 Graphviz Online 中绘制成城市环形图的航空路线。"
+    },
+    "rev:graphviz:method[0][0]": {
+      "h": "45ad372ac0f9",
+      "t": "每款应用的用户反馈来源都与其报告一同列出。"
+    },
+    "rev:graphviz:method[1][0]": {
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:graphviz:method[2][0]": {
+      "h": "ca04be4e0439",
+      "t": "我们在 Mac 的 Chrome 159 里本地运行了 Graphviz Online 的网页编辑器（ecaf161a）。其代码把你输入的文本发送到 DOT 解析器。我们输入了两个公开 .graffle 文件的全文。两者第一行都报了语法错误。DOT 图在每次尝试前后都能正常工作。在同一个离线浏览器副本里，语法错误显示时重载会无警告擦除未保存的编辑；我们没有测试其他浏览器或 Agent-Native 的 Mac 版。"
+    },
+    "rev:graphviz:method[3][0]": {
+      "h": "338752ee6ef5",
+      "t": "我们使用相同的 18 个地点和 51 条路线比较了八种布局。Patchwork 显示了全部 18 个地点，但没有显示任何路线。其余七种布局都显示了所有路线。"
+    },
+    "rev:graphviz:compat.heading": {
+      "h": "75fa7d4c15cf",
+      "t": "我可以在 Graphviz Online 和 OmniGraffle 之间移动图表吗？"
+    },
+    "rev:graphviz:compat.body": {
+      "h": "677128cba6b8",
+      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**。"
+    },
+    "rev:graphviz:compat.evidence": {
+      "h": "dd0d3b016a74",
+      "t": "OmniGraffle 支持 DOT 的哪些部分"
+    },
+    "rev:graphviz:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要准备什么"
+    },
+    "rev:graphviz:compat.table.takeaway": {
+      "h": "01c3e8a4c980",
+      "t": "Graphviz Online 期望 DOT 文本，因此不能直接打开 OmniGraffle（.graffle）文件。"
+    },
+    "rev:graphviz:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:graphviz:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用体验"
+    },
+    "rev:graphviz:compat.table.row[0].c[0]": {
+      "h": "d3f114887a42",
+      "t": "自动绘制"
+    },
+    "rev:graphviz:compat.table.row[0].c[1]": {
+      "h": "df17547102ed",
+      "t": "输入或粘贴列表，然后从菜单中选择一种布局。"
+    },
+    "rev:graphviz:compat.table.row[1].c[0]": {
+      "h": "a1e073465097",
+      "t": "我们的 DOT 文件导入成功"
+    },
+    "rev:graphviz:compat.table.row[1].c[1]": {
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签。"
+    },
+    "rev:graphviz:compat.table.row[2].c[0]": {
+      "h": "4285c3b25dc4",
+      "t": "支持 PNG 和 SVG，不支持 PDF"
+    },
+    "rev:graphviz:compat.table.row[2].c[1]": {
+      "h": "aaea1e402909",
+      "t": "如果对方只需要查看图表，发给谁都可以。在 Agent-Native Mac 版中，**目前还无法下载图片**，因此请使用网站版。"
+    },
+    "rev:graphviz:story:arrange.heading": {
+      "h": "60ac6021c5fa",
+      "t": "怎样让密集的网络图更容易看懂？"
+    },
+    "rev:graphviz:story:arrange.b[0].t[0]": {
+      "h": "bc3a6089dfb5",
+      "t": "**您可以调整图表的视觉重点，无需重新绘制。**圆形布局会把所有城市排在边缘，网络布局则会将相连的城市归为一组。"
+    },
+    "rev:graphviz:story:arrange.b[1].img[0].alt": {
+      "h": "f0205664809a",
+      "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
+    },
+    "rev:graphviz:story:arrange.b[1].img[1].alt": {
+      "h": "06f42e70904f",
+      "t": "在 Graphviz Online 里平移查看航空路线网络，路线列表仍保持在视野内"
+    },
+    "rev:graphviz:story:arrange.b[1].img[2].alt": {
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online 中的同一组城市，彼此拉开间距，圆圈之间互不接触"
+    },
+    "rev:graphviz:story:arrange.b[2].t[0]": {
+      "h": "3fd358830aad",
+      "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
+    },
+    "rev:graphviz:story:arrange.b[3].t[0]": {
+      "h": "5882e73761d2",
+      "t": "**Patchwork 保留了全部 18 座城市，却丢掉了全部 51 条路线。**我们试的其他七种布局都显示了每条连线。"
+    },
+    "rev:graphviz:story:arrange.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:graphviz:story:arrange.credit[1]": {
+      "h": "122e04c00f2f",
+      "t": "路线来自 Postgres Professional 的 Airlines 演示"
+    },
+    "rev:graphviz:story:arrange.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:graphviz:story:flowchart.heading": {
+      "h": "b11317fa6a98",
+      "t": "如果流程图的箭头压到了标签怎么办？"
+    },
+    "rev:graphviz:story:flowchart.b[0].t[0]": {
+      "h": "9cd9450e4f4b",
+      "t": "**你没法把箭头拖开。**Graphviz Online 会替你布线，有时会穿过标题，或者在团队之间绕一大圈长路。"
+    },
+    "rev:graphviz:story:flowchart.b[1].img[0].alt": {
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online 中的晚点航班计划，按运营、机组人员和乘客分组"
+    },
+    "rev:graphviz:story:flowchart.b[1].img[1].alt": {
+      "h": "09fe3fc46925",
+      "t": "OmniGraffle 展示的大型流程图，步骤按列排列"
+    },
+    "rev:graphviz:story:flowchart.b[2].t[0]": {
+      "h": "0f7c81befb02",
+      "t": "**分组和颜色有助于区分团队。**不同形状可以区分判断和操作。"
+    },
+    "rev:graphviz:story:flowchart.b[3].t[0]": {
+      "h": "39eb29e559fb",
+      "t": "如果线条穿过标题，您可以更改布局或 DOT 文本。在 OmniGraffle 中，您可以直接调整线条。"
+    },
+    "rev:graphviz:story:exact.heading": {
+      "h": "8aba73b3bd38",
+      "t": "什么时候 OmniGraffle 更适合精确布局？"
+    },
+    "rev:graphviz:story:exact.b[0].t[0]": {
+      "h": "5994d54ef318",
+      "t": "**如果您需要标尺、参考线和绘图比例，请选择 OmniGraffle。**Graphviz Online 不支持拖动图形来调整位置，不过 Graphviz 文档介绍了如何在某些布局中使用坐标固定图形。"
+    },
+    "rev:graphviz:story:exact.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:graphviz:story:exact.credit[1]": {
+      "h": "50a5815a9857",
+      "t": "如何在 Graphviz 中固定位置"
+    },
+    "rev:graphviz:story:exact.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:graphviz:story:share.heading": {
+      "h": "b30600885140",
+      "t": "我可以不显示代码，只展示路线图吗？"
+    },
+    "rev:graphviz:story:share.b[0].t[0]": {
+      "h": "a3cb25fbba15",
+      "t": "**您可以隐藏 DOT 文本，让地图占满整个窗口。**圆形布局便于您从边缘的一座城市开始追踪路线。"
+    },
+    "rev:graphviz:story:share.b[1].img[0].alt": {
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隐藏文本后显示城市环形图及其航空路线。格式从 SVG 切换为 PNG，图像随之放大，然后再切回原格式。"
+    },
+    "rev:graphviz:story:share.b[2].t[0]": {
+      "h": "dc1678180944",
+      "t": "该网站可以导出可缩放的 SVG 或 PNG，PNG 在普通屏幕上的显示尺寸较小。在 Agent-Native Mac 版中，目前无法下载图片，因此请使用网站导出。"
+    },
+    "rev:graphviz:story:share.b[3].t[0]": {
+      "h": "2df1f60240d1",
+      "t": "如需可编辑的副本，请发送页面地址，其中包含 DOT 文本和布局。Share 代码会使用两个外部服务缩短链接，因此请将敏感作品作为文件私下发送。"
+    },
+    "rev:graphviz:story:share.b[4].t[0]": {
+      "h": "a48c989adbee",
+      "t": "请为图表添加书签或保存 DOT 文本，因为主页打开时会显示一个示例。**重新加载前请先修复所有错误。**"
+    },
+    "rev:graphviz:story:share.b[5].t[0]": {
+      "h": "d27af8e990b5",
+      "t": "语法错误显示时重载可能无警告擦除你最近的编辑。"
+    },
+    "rev:graphviz:story:share.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:graphviz:story:share.credit[1]": {
+      "h": "122e04c00f2f",
+      "t": "Postgres Professional 的 Airlines 演示中的航线"
+    },
+    "rev:graphviz:story:share.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:graphviz:story:share.credit[3]": {
+      "h": "b7e7b0175575",
+      "t": "Share 按钮背后的代码"
+    },
+    "rev:graphviz:story:share.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:graphviz:qa[0][0]": {
+      "h": "c1f2e5a05b36",
+      "t": "Graphviz Online 免费吗？"
+    },
+    "rev:graphviz:qa[0][1]": {
+      "h": "6f985f02a3ed",
+      "t": "**是的，无需账户，也无需安装任何东西。**它在浏览器中运行，代码采用 BSD 许可证开源。"
+    },
+    "rev:graphviz:qa[0][2]": {
+      "h": "1155b29f28d0",
+      "t": "Graphviz Online 的代码"
+    },
+    "rev:graphviz:qa[1][0]": {
+      "h": "c73508718a56",
+      "t": "DOT 难学吗？"
+    },
+    "rev:graphviz:qa[1][1]": {
+      "h": "2933c7cdb243",
+      "t": "**先从两个名称和一个箭头开始。**将 digraph { London -> Rome } 粘贴到 Graphviz Online，就能画出第一条连接。颜色和字体需要多学一点 DOT 语法。"
+    },
+    "rev:graphviz:qa[1][2]": {
+      "h": "587997401844",
+      "t": "可复制的示例"
+    },
+    "rev:graphviz:qa[2][0]": {
+      "h": "a21d3f6a3e33",
+      "t": "我可以把电子表格转换成图表吗？"
+    },
+    "rev:graphviz:qa[2][1]": {
+      "h": "b9949cc9d80a",
+      "t": "**可以，稍作准备即可。**让每一行都采用 \"London\" -> \"Rome\" 这样的格式，并使用直引号。然后在列表上方输入 digraph {，在下方输入 }，再将全部内容粘贴到 Graphviz Online。一位研究人员会用统计程序导出的连接列表来这样操作。"
+    },
+    "rev:graphviz:qa[2][2]": {
+      "h": "62ecfcb1dc4b",
+      "t": "这位研究人员的操作方法"
+    },
+    "rev:graphviz:qa[3][0]": {
+      "h": "60b7bf1be8c9",
+      "t": "我该选哪种布局？"
+    },
+    "rev:graphviz:qa[3][1]": {
+      "h": "37d048007545",
+      "t": "**有方向的内容先用标准布局 dot**，比如步骤或家谱。需要画圆形时试试 circo；所有元素彼此相连的网络则可以试试 fdp。"
+    },
+    "rev:graphviz:qa[3][2]": {
+      "h": "774df16cd495",
+      "t": "各布局的作用"
+    },
+    "rev:graphviz:qa[4][0]": {
+      "h": "0235deb5b728",
+      "t": "图表特别大怎么办？"
+    },
+    "rev:graphviz:qa[4][1]": {
+      "h": "3626b0e570ab",
+      "t": "**超大图表可能在浏览器中失败。** 有人在 2022 年反馈，一张大图表在网页编辑器中加载失败。"
+    },
+    "rev:graphviz:qa[4][2]": {
+      "h": "735292d5db0b",
+      "t": "2022 年的报告"
+    },
+    "rev:graphviz:qa[5][0]": {
+      "h": "d91260219395",
+      "t": "Graphviz Online 总是使用最新版本的 Graphviz 吗？"
+    },
+    "rev:graphviz:qa[5][1]": {
+      "h": "6623e90a77e7",
+      "t": "**网页编辑器自带一份 Graphviz 副本。** 绘图引擎出新版后，在编辑器更新自带副本之前，网站不会变，所以网页编辑器与已安装版本的版式可能不同。"
+    },
+    "rev:graphviz:qa[5][2]": {
+      "h": "3491e4c88e9f",
+      "t": "Graphviz Online 自带的绘图引擎"
+    },
+    "rev:graphviz:rep:fb[0].love": {
+      "h": "69870d204703",
+      "t": "手动排列图表时拥有**精细控制能力**。"
+    },
+    "rev:graphviz:rep:fb[0].miss": {
+      "h": "e02f3df4b51b",
+      "t": "**与没有 Mac 的人分享。**"
+    },
+    "rev:graphviz:rep:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "说真的，我离开 OSX 后唯一怀念的工具就是用来制作图表的 OmniGraffle。"
+    },
+    "rev:graphviz:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:graphviz:rep:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "需要手动排列图表时，它是我最喜欢的工具"
+    },
+    "rev:graphviz:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:graphviz:rep:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "因为其他人没有许可证，或者没有 Mac。"
+    },
+    "rev:graphviz:rep:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News，2020"
+    },
+    "rev:graphviz:rep:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "我渐渐不喜欢 OmniGraffle 了，因为我花在和它较劲上的时间比实际使用它的时间还多。"
+    },
+    "rev:graphviz:rep:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News，2020"
+    },
+    "rev:graphviz:rep:fb[1].love": {
+      "h": "b4db873ee068",
+      "t": "**快速出图。**粘贴列表就能看到图表，无需考虑元素该放在哪里。"
+    },
+    "rev:graphviz:rep:fb[1].miss": {
+      "h": "dfb4076f40a6",
+      "t": "**对大型图表的支持。** 一份较早的报告称，大型图表在网页编辑器中会出错。"
+    },
+    "rev:graphviz:rep:fb[1].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "对于使用 DOT 的人来说，我一直觉得直接把它复制粘贴到网页上查看结果非常方便。"
+    },
+    "rev:graphviz:rep:fb[1].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News，2020"
+    },
+    "rev:graphviz:rep:fb[1].q[1].text": {
+      "h": "f070eafb0155",
+      "t": "谢谢你做的工作，我一直用它快速画图。"
+    },
+    "rev:graphviz:rep:fb[1].q[1].source": {
+      "h": "12d20acc6218",
+      "t": "GitHub，2024"
+    },
+    "rev:graphviz:note:from-text": {
+      "h": "eb133029ad0e",
+      "t": "Graphviz Online 可读取 DOT。OmniGraffle 可以打开 DOT 文件，但只能识别其中一部分语言。"
+    },
+    "rev:graphviz:note:canvases": {
+      "h": "1059d3a35dc2",
+      "t": "OmniGraffle 可以在一个文件中保存多个画布。"
+    },
+    "rev:graphviz:note:shape-sets": {
+      "h": "067d95ce7802",
+      "t": "OmniGraffle 提供其他人制作的免费形状集。"
+    },
+    "rev:graphviz:note:png": {
+      "h": "6dba18bd458f",
+      "t": "两款编辑器都可以保存为 PNG。"
+    },
+    "rev:graphviz:note:pdf": {
+      "h": "5980c3a11b94",
+      "t": "OmniGraffle 可以保存为 PDF。Graphviz Online 不行。"
+    },
+    "rev:graphviz:note:present": {
+      "h": "0a1e425f0644",
+      "t": "要逐步演示，需要 OmniGraffle Pro。"
+    },
+    "rev:graphviz:note:automate": {
+      "h": "0a7c1bc7123b",
+      "t": "OmniGraffle 的脚本功能需要 Pro。Graphviz Online 没有自己的脚本，但可以用程序编写 DOT 文件。"
+    },
+    "rev:graphviz:note:offline": {
+      "h": "f6b26616e2df",
+      "t": "断开连接后，Graphviz Online 无法重新加载。Graphviz 本身是另一款免费的独立程序，可以读取相同的文本。"
+    },
+    "rev:graphviz:note:open-source": {
+      "h": "6091367ddf4a",
+      "t": "Graphviz Online 使用 BSD 许可证。"
+    },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**您可以一次性购买 Mac 版 OmniGraffle**，Standard 版售价 $149.99，Pro 版售价 $249.99。升级可享折扣。\n\niPhone 和 iPad 应用单独销售，一次性购买价格为 $59.99 或 $119.99。订阅价格为每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro 版。\n\n提供免费的 14 天试用。核实于 2026 年 12 月。"
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "查看 OmniGraffle 的替代应用"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "开发商提供的 OmniGraffle 界面图，展示大型彩色流程图"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle 中的大型彩色流程图，边缘带有标尺"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "OmniGraffle 中绘制的三个手机屏幕，左侧列出画布和图层"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "OmniGraffle 的侧边栏，显示单位、比例、网格和自动布局设置，旁边有一个徽标"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "适合想要使用带标准图形、可在任何电脑上运行的免费应用的用户"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "适合需要全团队共同编辑标准图表的用户"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "适合制作线框图和应用设计的用户"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "在 OmniGraffle 中，移动形状时连线会保持连接。在 Graphviz Online 中，您需要输入连接关系，而且无法拖动形状。"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "两者使用相同的布局引擎。OmniGraffle 还允许您手动调整结果。"
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我们在一台配备 M1 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，两个网站使用 Chrome 159。三者都使用包含 300 个节点和 450 条连接的网格。我们打开它、修改一个节点的标签，再替换为另一个 300 节点的图。每项时间算到屏幕上最后一次变化，由同一个屏幕录制工具读取。三轮测试中轮换先运行的应用，每项任务取中间值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 没有可打开的文件，因此我们打开一个携带节点图的网址。修改标签时，在 OmniGraffle 和 Excalidraw 中先选好节点再输入新标签，在 Graphviz Online 中修改文本里的一个词。输入时间计入各项时间。Excalidraw 的连线没有绑定到方框上。OmniGraffle 使用已经开始的免费试用版，两个网站在练习一次后已缓存。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "rev:graphviz:perf": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
+    }
+  }
+}

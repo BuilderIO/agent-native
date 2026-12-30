@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "openwhispr",
+  "name": "OpenWhispr",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/OpenWhispr/openwhispr/blob/v1.12.8/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/OpenWhispr/openwhispr",
+    "tag": "v1.12.8",
+    "commit": "58b4c8a60e56e3e1340295bcd886e287a84ec62c",
+    "macosArm64Dmg": {
+      "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.8/OpenWhispr-1.12.8-arm64.dmg",
+      "sha256": "287d7205d70b173503fcedf24a9850bb0fca23aaebef4f6937e9e2bf6679da87",
+      "bytes": 376235047,
+      "bundleName": "OpenWhispr.app",
+      "executableName": "OpenWhispr",
+      "bundleId": "com.gizmolabs.openwhispr",
+      "teamId": "T832773L2J",
+      "shortVersion": "1.12.8",
+      "minimumSystemVersion": "12.0"
+    }
+  },
+  "storeMods": ["transcript-corrections", "caption-check"]
+}

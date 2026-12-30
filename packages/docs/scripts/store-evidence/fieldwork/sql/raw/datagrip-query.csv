@@ -1,0 +1,7 @@
+result,warmup,display_ms,execution_ms,fetch_ms
+1,true,513,16,449
+2,false,386,19,355
+3,false,343,17,315
+4,false,344,16,318
+5,false,361,15,340
+6,false,340,14,320

@@ -1,0 +1,98 @@
+[
+  {
+    "app": "photocraft",
+    "date": "2026-12-01",
+    "sentiment": "negative",
+    "topic": "Moving layers",
+    "summary": "One editor saw an image disappear when toggling layer visibility and couldn’t drag content between documents.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thhl9p5oj1d/"
+  },
+  {
+    "app": "photocraft",
+    "date": "2026-12-02",
+    "sentiment": "negative",
+    "topic": "Large projects",
+    "summary": "One user went back to Photoshop after the menus stalled while opening a large project.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19ti05wbfhug0/"
+  },
+  {
+    "app": "photocraft",
+    "date": "2026-12-07",
+    "sentiment": "positive",
+    "topic": "Photoshop brushes",
+    "summary": "One person imported downloaded Photoshop brushes and said they appeared to load correctly.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqrqetrpeqr/"
+  },
+  {
+    "app": "photocraft",
+    "date": "2026-12-07",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "A daily user reported trouble-free resizing, annotation, layering and export.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqwz8xnqx9d/"
+  },
+  {
+    "app": "photocraft",
+    "date": "2026-12-01",
+    "sentiment": "mixed",
+    "topic": "Retouching",
+    "summary": "A Photoshop CS5 user found most of their tools familiar but preferred Adobe’s fill results and missed importing gradients and patterns.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thk5feim6lc/"
+  },
+  {
+    "app": "photocraft",
+    "date": "2026-12-01",
+    "sentiment": "positive",
+    "topic": "Video graphics",
+    "summary": "One creator replaced Photoshop for thumbnails, tutorial graphics and photo retouching.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thlt9kf0an8/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-11-14",
+    "sentiment": "mixed",
+    "topic": "Interface design",
+    "summary": "A designer liked building screens by hand and refining them with AI, but reported jumpy zoom and a reset view after switching pages.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-11-14",
+    "sentiment": "mixed",
+    "topic": "Large Figma projects",
+    "summary": "One person found the imported designs accurate but reported freezes or crashes on very large files.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19smq6270435v/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-12-04",
+    "sentiment": "mixed",
+    "topic": "Pasting from Figma",
+    "summary": "A designer could paste designs directly from Figma but the pasted components lost their links.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ycmocl/copy_and_paste_from_figma_into_figcraft_works/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-12-04",
+    "sentiment": "positive",
+    "topic": "Pasting from Excalidraw",
+    "summary": "A commenter reported that copying from Excalidraw worked from both the website and the Obsidian plugin.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ycmocl/comment/19tm57hymtf1h/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-10-18",
+    "sentiment": "negative",
+    "topic": "Auto layout",
+    "summary": "One designer found new items nested inside the selected item when they wanted them alongside it.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8vz6r/figcraft_feedback/"
+  },
+  {
+    "app": "figcraft",
+    "date": "2026-10-20",
+    "sentiment": "positive",
+    "topic": "Design systems",
+    "summary": "A user successfully turned brand guidelines into reusable designs and technical illustrations with coding agents.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8vz6r/comment/19rebtd4vdwn9/"
+  }
+]

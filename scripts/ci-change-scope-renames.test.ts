@@ -590,6 +590,7 @@ test("Build checks scoped results and requires editor evidence without manual ap
   const script = run[1].replace(/^ {10}/gm, "");
   const skipped = {
     CHANGE_SCOPE_RESULT: "success",
+    CHANGE_SCOPE_TESTS_RESULT: "success",
     DOCS_ONLY: "false",
     DOCS_BUILD_RESULT: "skipped",
     BUILD_REQUIRED: "false",

@@ -1,9 +1,9 @@
 ---
-title: "Skills指南"
+title: "应用 Skills"
 description: "skills 如何在代理原生中工作：框架 skills、域 skills 以及创建自定义 skills。"
 ---
 
-# Skills指南
+# 应用 Skills
 
 Skills 是为代理提供特定模式和工作流深度知识的 Markdown 文件。与其把每条规则都塞进一个系统提示词，不如将知识拆分成专门的文件，仅在任务确实需要时由代理加载——既保持默认上下文精简，又让代理能够按需深入。
 
@@ -141,6 +141,19 @@ Skills 位于 `.agents/skills/<name>/SKILL.md`，包含针对代理的详细指�
 - 该指导已存在于另一项技能中 - 请扩展它
 - 该指导是一次性的 - 将其放入 `AGENTS.md` 或代理内存中
 
+### 在设置中添加技能 {#adding-skills}
+
+在设置的技能页面点击 **添加技能**，会打开一个输入框，你手头有什么都可以放进去：
+
+- 指向仓库、文件夹或 `SKILL.md` 的 **GitHub 链接**。包含多个技能的仓库会列出这些技能，由你挑选要添加哪些。私有仓库通过你的 GitHub 连接读取；没有连接时，输入框会提示你连接。
+- **ZIP、文件夹或文件**：Claude 的 `.skill` 文件、从 ChatGPT 下载的技能、技能文件夹，或单个 `SKILL.md`。拖到输入框上或选择它。
+- **粘贴的文本**：带 frontmatter 的 `SKILL.md`，或带标题的 Markdown。
+- 对技能用途的 **描述**。智能体会编写这个技能。
+
+添加之前，输入框会显示找到的每个技能及其文件，并标记值得一读的行：隐藏字符、让智能体忽略其指令的文字，以及会访问互联网的脚本。标记只提醒，从不阻止添加。标记会保留在设置中的技能上，管理员之后也能看到。然后选择 **为我添加**，如果你是组织管理员，也可以选择 **为所有人添加**。
+
+每个技能都会把带来的所有文本文件保存在 `skills/<name>/` 下，所以智能体可以读取 `SKILL.md` 指向的文件。图片、字体和其他二进制文件会被跳过，并在框中列出。一次导入最多 300 个文件、10 MB。
+
 ## 技能格式 {#skill-format}
 
 每个技能都是一个 Markdown 文件，其 frontmatter 为 YAML：
@@ -195,7 +208,7 @@ frontmatter `name` 和 `description` 由代理的工具系统用于技能发现�
 | --------- | ------------------ | ---------------------------------------------------------- |
 | `both`    | 是（默认）         | Skills 对于应用内代理有用。当省略 `scope` 时，这是默认值。 |
 | `runtime` | 是                 | Skills 仅适用于应用内运行时代理。                          |
-| `dev`     | 否                 | Skills 仅适用于人类的编码代理（例如 Claude 代码）。        |
+| `dev`     | 否                 | Skills 仅适用于人类的编码代理（例如 Claude Code）。        |
 
 ```markdown
 ---
@@ -245,12 +258,12 @@ Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMEN
 
 ### 向您的编码代理公开仅限开发的技能 {#dev-only-skills}
 
-代理本机运行时从 `.agents/skills/` 读取 skills。 Claude 代码独立从 `.claude/skills/` 读取 skills。要使编码代理可用但对运行时代理隐藏的技能：
+Agent-Native 运行时从 `.agents/skills/` 读取 skills。 Claude Code 独立从 `.claude/skills/` 读取 skills。要使编码代理可用但对运行时代理隐藏的技能：
 
 - 将其标记为 `.agents/skills/<name>/SKILL.md` 中的 `scope: dev`，以便运行时代理永远不会加载它，和/或
-- 将技能放置或镜像到 `.claude/skills/<name>/SKILL.md` 下，以便 Claude 代码拾取它。
+- 将技能放置或镜像到 `.claude/skills/<name>/SKILL.md` 下，以便 Claude Code 拾取它。
 
-这取代了依赖 Claude 代码仅读取 `.claude/skills` 的旧技巧 - `scope: dev` 使开发与运行时分割成为一流的显式选择。
+这取代了依赖 Claude Code 仅读取 `.claude/skills` 的旧技巧 - `scope: dev` 使开发与运行时分割成为一流的显式选择。
 
 <Diagram id="doc-block-ua3x18" title={"哪个代理加载哪个技能"} summary={"范围决定应用程序内运行时代理是否看到技能。开发技能仅对您的编码代理可见。"}>
 
@@ -420,13 +433,13 @@ Vercel Labs `skills` 适配器是便携式 `skills/<name>/SKILL.md` 捆绑包
 Vercel/open Skills CLI 的存储库源； `skills.sh` 是一个发现，并且
 排行榜目录，而不是npm风格的包命名空间。
 
-Claude 代码市场适配器写入
+Claude Code 市场适配器写入
 `adapters/claude-marketplace/.claude-plugin/marketplace.json` 加一个嵌套
 包含 `skills/<name>/SKILL.md` 和 `.mcp.json` 的插件目录。在Claude
 编码，添加市场，安装`agent-native-assets@agent-native-apps`，
 重新加载插件，然后从 `/mcp` 验证仅限 URL 的 MCP 连接器。
 
-生成的插件清单设置为自动更新：Claude 代码
+生成的插件清单设置为自动更新：Claude Code
 市场入口集 `autoUpdate: true`（带有 commit-SHA 版本控制）和
 Codex 插件 `version` 嵌入捆绑的 skills 和 MCP 的内容哈希
 端点，因此安装的插件无需重新打包即可获取技能更改。
@@ -458,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` 和 `.agents/skills` 保持规范。更新命令还可以修复
-Claude 兼容性链接（`CLAUDE.md` 和 `.claude/skills`），因此 Claude 代码可见
+Claude 兼容性链接（`CLAUDE.md` 和 `.claude/skills`），因此 Claude Code 可以看到
 相同的说明，无需维护第二个副本。
 
 ## 接下来 {#whats-next}

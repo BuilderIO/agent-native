@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "univer-agent-mentions",
+  "app": "univer",
+  "title": "Agent mentions",
+  "description": "Tag @Claude or @ChatGPT in any cell comment to debug formulas, clean columns, or explain numbers in place.",
+  "summary": "Ask Claude or ChatGPT about a cell and get a reply in the same thread.",
+  "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Offer @Claude and @ChatGPT in Univer cell comments. Send only the posted comment and its cell address, displayed value and formula to the named agent. Put its answer in the same thread without editing the sheet."
+  }
+}

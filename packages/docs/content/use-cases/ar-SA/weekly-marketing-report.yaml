@@ -98,4 +98,4 @@ faqs:
     - q: "هل يمكنني الوثوق بالأرقام؟"
       a: "يشغّل الوكيل استعلامًا مباشرًا على بياناتك قبل أن يعطيك أي رقم، ويضع علامة «Unverified» على الرقم عندما لا يُشغَّل استعلام. ومع ذلك، قارن تقرير الأسبوع الأول بـ Google Analytics وHubSpot قبل أن ترسله إلى الفريق."
     - q: "كيف يختلف Agent-Native Analytics عن تقارير GA4 وHubSpot؟"
-      a: "يقدّم كل من Google Analytics وHubSpot تقارير عن بياناته وحده. أما Agent-Native Analytics فيجيب عن سؤال واحد عبر الاثنين، بكلمات بسيطة، ويحفظ الإجابات في لوحة تحكم واحدة تحسّنها بالسؤال. وهذا [تطبيق وكيلي](https://www.agent-native.com/articles/what-is-an-agent-native-app/): ذكاء الوكيل وسهولة التطبيق."
+      a: "يقدّم كل من Google Analytics وHubSpot تقارير عن بياناته وحده. أما Agent-Native Analytics فيجيب عن سؤال واحد عبر الاثنين، بكلمات بسيطة، ويحفظ الإجابات في لوحة تحكم واحدة تحسّنها بالسؤال. وهذا [تطبيق وكيلي](https://www.agent-native.com/docs/what-is-agent-native/): ذكاء الوكيل وسهولة التطبيق."

@@ -83,7 +83,6 @@ function realBuilderStart(deps: BuilderOperationDeps): ScriptedOperation {
     executeBuilderOperation({
       operation: request.operation,
       fields: request.fields,
-      owner: "owner@example.test",
       signal: request.signal,
       deps,
     });
@@ -206,7 +205,6 @@ describe("story 1 with the real builder.start", () => {
       expect.objectContaining({
         projectId: "project-1",
         branchName: "factory-m1",
-        userEmail: "reporter@example.test",
       }),
     );
     // The task is the model's instruction, then the report in its own words.

@@ -221,13 +221,24 @@ function documentUpdateResponse(
     source: serializeDocumentSource(doc),
     softDeletedDatabaseIds,
     ...(browserSaveAttempt ? { browserSaveAttempt } : {}),
-    // Only a save the live copy holds keeps a receipt.
-    ...(browserSaveAttempt?.bodySave
+    ...(browserSaveAttempt?.result === "displaced-preserved"
       ? {
-          bodySave: browserSaveAttempt.bodySave,
-          bodyIntentOutcome: { status: "applied" as const },
+          bodyIntentOutcome: {
+            status: "displaced-preserved" as const,
+            ...(browserSaveAttempt.displacedCheckpointId
+              ? {
+                  displacedCheckpointId:
+                    browserSaveAttempt.displacedCheckpointId,
+                }
+              : {}),
+          },
         }
-      : {}),
+      : browserSaveAttempt?.bodySave
+        ? {
+            bodySave: browserSaveAttempt.bodySave,
+            bodyIntentOutcome: { status: "applied" as const },
+          }
+        : {}),
   };
 }
 
@@ -1206,6 +1217,7 @@ const updateDocumentAction = defineAction({
 
       let softDeletedDatabaseIds: string[] = [];
       let browserSaveConfirmation: BrowserSaveAttemptConfirmation | undefined;
+      let replayedBrowserSaveAttempt = false;
       let bodyIntentOutcome: BrowserDocumentUpdateResponse["bodyIntentOutcome"];
       let discardedEditorGeneration: number | undefined;
       let liveCopyBodySave: LiveCopyBodySave | undefined;
@@ -1301,6 +1313,7 @@ const updateDocumentAction = defineAction({
                 };
               } else {
                 browserSaveConfirmation = receipt;
+                replayedBrowserSaveAttempt = true;
               }
               return;
             }
@@ -1451,8 +1464,7 @@ const updateDocumentAction = defineAction({
                 (args.title === undefined &&
                   args.editorSnapshotTitleBase === args.editorSnapshotTitle)) &&
               (snapshot.content === args.editorSnapshotContent ||
-                bodyIntentOutcome?.status === "applied" ||
-                bodyIntentOutcome?.status === "displaced-preserved")
+                bodyIntentOutcome?.status === "applied")
             ) {
               await settlePreviewDocumentDraft({
                 db: tx,
@@ -1479,9 +1491,19 @@ const updateDocumentAction = defineAction({
                   ),
                 )
                 .limit(1);
+              const displaced =
+                bodyIntentOutcome?.status === "displaced-preserved";
+              const displacedCheckpointId =
+                bodyIntentOutcome?.status === "displaced-preserved"
+                  ? bodyIntentOutcome.displacedCheckpointId
+                  : undefined;
               const confirmation: BrowserSaveAttemptConfirmation = {
                 attemptId: args.browserSaveAttemptId,
-                result: liveCopyBodySave ? "live_copy" : "applied",
+                result: liveCopyBodySave
+                  ? "live_copy"
+                  : displaced
+                    ? "displaced-preserved"
+                    : "applied",
                 revision: documentRevisionToken(
                   confirmed.bodyRevision,
                   confirmed.content,
@@ -1489,6 +1511,7 @@ const updateDocumentAction = defineAction({
                 updatedAt: confirmed.updatedAt,
                 softDeletedDatabaseIds,
                 ...(liveCopyBodySave ? { bodySave: liveCopyBodySave } : {}),
+                ...(displacedCheckpointId ? { displacedCheckpointId } : {}),
               };
               await tx.insert(schema.documentBrowserSaveAttempts).values({
                 id: randomUUID(),
@@ -2023,6 +2046,7 @@ const updateDocumentAction = defineAction({
               };
             } else {
               browserSaveConfirmation = receipt;
+              replayedBrowserSaveAttempt = true;
             }
           }
         }
@@ -2033,7 +2057,7 @@ const updateDocumentAction = defineAction({
 
         if (
           discardedEditorGeneration !== undefined ||
-          browserSaveConfirmation?.result === "replayed" ||
+          replayedBrowserSaveAttempt ||
           preservationRequired ||
           contentCasConflict
         ) {
@@ -2064,7 +2088,7 @@ const updateDocumentAction = defineAction({
             );
           }
 
-          if (browserSaveConfirmation?.result === "replayed") {
+          if (replayedBrowserSaveAttempt && browserSaveConfirmation) {
             return respond(
               documentUpdateResponse(
                 current,

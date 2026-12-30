@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "thread-compaction",
+  "app": "t3",
+  "title": "Thread Compaction Mode",
+  "description": "Choose how each thread keeps its history from the right-click menu, header, or agent tools: Standard, Eager (compact early), Stateless (start every turn fresh), or Loop (start every turn fresh with a bounded, replace-only per-thread Markdown note loaded as passive data). Includes a Usage -> Threads drilldown to scan high-context repeaters and apply or undo changes.",
+  "summary": "Per-thread Standard, Eager, Stateless, and opt-in Loop mode with a bounded replace-only Markdown note and Usage repeater scan.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 4,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.svg",
+  "screenshots": ["assets/preview-1.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose how each thread keeps its history (Standard, Eager, Stateless, or opt-in Loop mode with a bounded replace-only per-thread Markdown note loaded as passive data) via native right-click and header menus or agent tools, inspect/edit/clear the Loop note in the native Loop note dialog, and audit per-thread token usage in Usage -> Threads with an on-demand repeater scan, manual apply, memory implications, and undo.",
+    "checks": [
+      {
+        "file": "packages/contracts/src/orchestrationV2.ts",
+        "includes": "ThreadCompactionMode"
+      },
+      {
+        "file": "packages/contracts/src/loopNote.ts",
+        "includes": "validateLoopNoteInput"
+      },
+      {
+        "file": "apps/server/src/orchestration-v2/LoopNote.ts",
+        "includes": "formatLoopNoteTurnContext"
+      },
+      {
+        "file": "apps/server/src/usage/ThreadUsageAudit.ts",
+        "includes": "classifyThreadCompaction"
+      },
+      {
+        "file": "apps/web/src/components/chat/LoopNoteControls.tsx",
+        "includes": "LoopNoteDialogHost"
+      },
+      {
+        "file": "apps/web/src/components/usage/UsageThreadsDrilldown.tsx",
+        "includes": "Scan for repeaters"
+      }
+    ]
+  }
+}

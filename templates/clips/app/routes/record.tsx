@@ -123,6 +123,7 @@ import {
 } from "@/lib/recording-backup";
 import { isPolicyPermissionError } from "@/lib/recording-error-classification";
 import { copyFreshRecordingShareLink } from "@/lib/recording-link";
+import { recordingPlayerDataQueryKey } from "@/lib/recording-player-bootstrap";
 import {
   buildCaptureTitle,
   defaultRecordingTitle,
@@ -175,6 +176,7 @@ import { toast } from "sonner";
 import { CaptureInstallMenu } from "@/components/capture-install-options";
 import { CameraBubble } from "@/components/recorder/camera-bubble";
 import type { CameraBubbleSize } from "@/components/recorder/camera-bubble";
+import type { Corner } from "@/components/recorder/camera-positioner";
 import {
   ConfettiCanvas,
   type ConfettiHandle,
@@ -1421,6 +1423,8 @@ export default function RecordRoute() {
     [authSession, completeUploadToast, t],
   );
   const [uiState, setUiState] = useState<UiState>("idle");
+  const uiStateRef = useRef(uiState);
+  uiStateRef.current = uiState;
   const [firstRunStorageSetupIntent, setFirstRunStorageSetupIntent] =
     useState(false);
   const [savingKind, setSavingKind] = useState<"recording" | "upload" | null>(
@@ -1603,6 +1607,9 @@ export default function RecordRoute() {
   }, [bugReportContext, saveBugReportContext]);
 
   const engineRef = useRef<RecorderEngine | null>(null);
+  const handleCameraCornerChange = useCallback((corner: Corner) => {
+    engineRef.current?.setCameraCorner(corner);
+  }, []);
   const pendingRef = useRef<PendingRecording | null>(null);
   const [pendingLocal, setPendingLocal] = useState<PendingLocalUpload | null>(
     null,
@@ -2842,6 +2849,18 @@ export default function RecordRoute() {
       setSavingKind(null);
       setUiState("complete");
       const reportContext = bugReportContextRef.current;
+      if (!reportContext && !result.waitingForStorage) {
+        void queryClient.prefetchQuery({
+          queryKey: recordingPlayerDataQueryKey(recordingId),
+          queryFn: () =>
+            callAction(
+              "get-recording-player-data",
+              { recordingId },
+              { method: "GET", priority: "high" },
+            ),
+          staleTime: 30_000,
+        });
+      }
       if (result.waitingForStorage) {
         infoUploadToast(t("recordRoute.recordingReadyToUpload"), {
           description: t("recordRoute.connectStorageToFinish"),
@@ -2868,30 +2887,31 @@ export default function RecordRoute() {
           reportContext,
           clipIntakeRef.current,
         );
-        await writeAppState(`navigate:${getBrowserTabId()}`, {
+        void writeAppState(`navigate:${getBrowserTabId()}`, {
           view: "bug-report-done",
           recordingId,
           path,
-        }).catch(() => {});
-        setTimeout(() => {
-          void navigate(path);
-        }, 50);
+        }).catch(() => {
+          // coercion-ok: best-effort agent navigation telemetry must not block route transition.
+        });
+        void navigate(path);
         return;
       }
 
-      await writeAppState(`navigate:${getBrowserTabId()}`, {
+      void writeAppState(`navigate:${getBrowserTabId()}`, {
         view: "recording",
         recordingId,
-      }).catch(() => {});
-      setTimeout(() => {
-        void navigate(`/r/${recordingId}`);
-      }, 50);
+      }).catch(() => {
+        // coercion-ok: best-effort agent navigation telemetry must not block route transition.
+      });
+      void navigate(`/r/${recordingId}`);
     },
     [
       authSession,
       completeUploadToast,
       infoUploadToast,
       navigate,
+      queryClient,
       releaseLocalCopy,
       showSavedToast,
       t,
@@ -3186,7 +3206,16 @@ export default function RecordRoute() {
   // one that another tab owns is never uploaded or deleted from here.
   const openRecoveredCopy = useCallback(
     async (recordingId: string): Promise<boolean> => {
+      const startSession = startSessionRef.current;
+      const canRecover = () =>
+        uiStateRef.current === "idle" &&
+        startSessionRef.current === startSession;
+      if (!canRecover()) return false;
       const status = await holdLocalCopy(recordingId);
+      if (!canRecover()) {
+        if (ownsLocalCopy(recordingId)) releaseLocalCopy();
+        return false;
+      }
       if (status === "busy") {
         toast.info(t("recordRoute.localRecordingOpenElsewhere"));
         return false;
@@ -3194,7 +3223,7 @@ export default function RecordRoute() {
       enterPendingUploadRef.current(recordingId);
       return true;
     },
-    [holdLocalCopy, t],
+    [holdLocalCopy, ownsLocalCopy, releaseLocalCopy, t],
   );
   const openRecoveredCopyRef = useRef(openRecoveredCopy);
   openRecoveredCopyRef.current = openRecoveredCopy;
@@ -3267,6 +3296,7 @@ export default function RecordRoute() {
     useCallback((recordingId: string) => {
       void openRecoveredCopyRef.current(recordingId);
     }, []),
+    true,
   );
 
   const pendingRetryOnline =
@@ -3354,53 +3384,55 @@ export default function RecordRoute() {
         });
         return;
       }
-      if (trimmedTranscript) {
-        const transcriptRes = await fetch(
-          agentNativePath("/_agent-native/actions/save-browser-transcript"),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              recordingId: pending.id,
-              fullText: trimmedTranscript,
-              source: "web-speech",
-              failureReason: incompleteReason ?? undefined,
-            }),
-          },
-        ).catch((err) => {
-          console.warn("[recorder] native transcript save failed:", err);
-          return null;
-        });
-        if (transcriptRes && !transcriptRes.ok) {
-          console.warn(
-            "[recorder] native transcript save failed:",
-            transcriptRes.status,
-          );
-        }
-      } else {
-        await fetch(
-          agentNativePath("/_agent-native/actions/save-browser-transcript"),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              recordingId: pending.id,
-              fullText: "",
-              source: "web-speech",
-              failureReason:
-                incompleteReason ??
-                (liveTranscription.supported
-                  ? "Browser native transcription returned no speech before recording stopped."
-                  : "Browser Web Speech recognition is unavailable in this browser."),
-            }),
-          },
-        ).catch((err) => {
-          console.warn(
-            "[recorder] native transcript failure save failed:",
-            err,
-          );
-        });
-      }
+      const transcriptSave = trimmedTranscript
+        ? fetch(
+            agentNativePath("/_agent-native/actions/save-browser-transcript"),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                recordingId: pending.id,
+                fullText: trimmedTranscript,
+                source: "web-speech",
+                failureReason: incompleteReason ?? undefined,
+              }),
+            },
+          )
+            .then((transcriptRes) => {
+              if (!transcriptRes.ok) {
+                console.warn(
+                  "[recorder] native transcript save failed:",
+                  transcriptRes.status,
+                );
+              }
+            })
+            .catch((err) => {
+              // coercion-ok: browser transcript save is best-effort and must not abort recording stop.
+              console.warn("[recorder] native transcript save failed:", err);
+            })
+        : fetch(
+            agentNativePath("/_agent-native/actions/save-browser-transcript"),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                recordingId: pending.id,
+                fullText: "",
+                source: "web-speech",
+                failureReason:
+                  incompleteReason ??
+                  (liveTranscription.supported
+                    ? "Browser native transcription returned no speech before recording stopped."
+                    : "Browser Web Speech recognition is unavailable in this browser."),
+              }),
+            },
+          ).catch((err) => {
+            // coercion-ok: browser transcript failure metadata is best-effort and must not abort recording stop.
+            console.warn(
+              "[recorder] native transcript failure save failed:",
+              err,
+            );
+          });
 
       const stopResult = await engine.stop();
       const pendingCopy =
@@ -3410,6 +3442,7 @@ export default function RecordRoute() {
               () => false,
             );
       await diagnosticsSave;
+      await transcriptSave;
       await finishSavedRecording(pending.id, stopResult, pendingCopy);
     } catch (err) {
       const message =
@@ -4534,6 +4567,7 @@ export default function RecordRoute() {
           stream={cameraStream}
           size={cameraSize}
           onSizeChange={handleCameraSizeChange}
+          onCornerChange={handleCameraCornerChange}
           hidden={
             (uiState !== "recording" && uiState !== "countdown") ||
             hideBubbleForFullScreenCapture

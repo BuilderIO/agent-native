@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "kind": "source",
+  "id": "ghostty-natural-language-terminal",
+  "app": "ghostty",
+  "title": "Suggest commands",
+  "summary": "Press ⌘I in Ghostty to ask for a command, review it and insert it into the current pane.",
+  "description": "A native macOS command panel in Ghostty. Uses your signed-in Codex or Claude Code CLI and inserts only after you choose Insert.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+  "target": { "repo": "ghostty-org/ghostty", "subdir": "macos" },
+  "metadata": {
+    "intent": "Show suggestions inside the active Ghostty terminal window. Keep existing key bindings, send only the typed question and require explicit insertion.",
+    "checks": [
+      {
+        "file": "macos/Sources/App/AppDelegate.swift",
+        "includes": "controller.suggestionTarget = surface"
+      },
+      {
+        "file": "macos/Sources/Features/Terminal/TerminalView.swift",
+        "includes": "target.surfaceModel?.pasteText(command)"
+      },
+      {
+        "file": "macos/Sources/Features/Terminal/CommandSuggestion.swift",
+        "includes": "Ghostty.Shell.containsControlCharacters"
+      }
+    ]
+  }
+}

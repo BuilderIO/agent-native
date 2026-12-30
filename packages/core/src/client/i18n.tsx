@@ -675,8 +675,11 @@ function I18nRuntime({
     };
   }, [persistPreference, sessionAuthenticated, supportedLocales]);
 
+  // A page that sets its own language and saves no preference keeps it, even
+  // when another tab stores a different one.
+  const followsOtherTabs = persistPreference || !initialLocale;
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !followsOtherTabs) return;
     const onStorage = (event: StorageEvent) => {
       if (event.key !== LOCALE_STORAGE_KEY || event.newValue == null) return;
       setPreferenceState(
@@ -686,7 +689,7 @@ function I18nRuntime({
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [supportedLocales]);
+  }, [followsOtherTabs, supportedLocales]);
 
   useEffect(() => {
     if (!persistPreference || !sessionAuthenticated) return;
@@ -949,6 +952,22 @@ export function useFormatters() {
       },
       formatList(value: string[], options?: Intl.ListFormatOptions) {
         return new Intl.ListFormat(locale, options).format(value);
+      },
+      /** When a limit resets, in local time: "4:00 PM", "Thu 1:00 AM", or "December 31 at 4:00 PM". */
+      formatResetTime(value: Date | number | string, now = new Date()) {
+        const at = value instanceof Date ? value : new Date(value);
+        const options: Intl.DateTimeFormatOptions =
+          at.toDateString() === now.toDateString()
+            ? { timeStyle: "short" }
+            : at.getTime() - now.getTime() < 6 * 24 * 60 * 60 * 1000
+              ? { weekday: "short", hour: "numeric", minute: "2-digit" }
+              : {
+                  month: "long",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                };
+        return new Intl.DateTimeFormat(locale, options).format(at);
       },
     }),
     [locale],

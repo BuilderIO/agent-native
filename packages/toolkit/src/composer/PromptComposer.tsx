@@ -46,16 +46,17 @@ import { IMAGE_ATTACHMENT_ACCEPT } from "./attachment-accept.js";
 import {
   CHAT_DOCUMENT_ATTACHMENT_ACCEPT,
   PROMPT_DOCUMENT_ATTACHMENT_ACCEPT,
+  rasterImageContentType,
   TextAttachmentAdapter,
 } from "./attachment-accept.js";
 import { ComposerNotice } from "./composer-notice.js";
 import type { ComposerContextMenuItem } from "./ComposerContextMenu.js";
 import type { ComposerTerminalModeControl } from "./ComposerPlusMenu.js";
 import type { ComposerContextSnapshot } from "./context-items.js";
-import { isPastedTextAttachmentName } from "./pasted-text.js";
+import { isPastedTextFile } from "./pasted-text.js";
 import { PastedTextChip } from "./PastedTextChip.js";
 import {
-  escapePromptAttachmentAttribute,
+  formatUploadedTextFile,
   getUnshrinkableImageError,
   probeAgentPromptAttachment,
   type AgentPromptAttachmentReadError,
@@ -63,6 +64,7 @@ import {
 import {
   type ComposerTranslate,
   type EngineModelGroup,
+  type ComposerAgentEngineSource,
   type ComposerAgentEngineState,
   type AgentChatContextItem,
   type ReasoningEffort,
@@ -94,6 +96,7 @@ import type {
   SlashCommand,
 } from "./types.js";
 
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
 const MAX_INLINE_TEXT_FILE_CHARS = 60_000;
 
 /**
@@ -143,9 +146,13 @@ export interface PromptComposerProps {
   ) => void | Promise<void>;
   /** Run the host's empty-composer action when Enter is pressed. */
   onEmptySubmit?: () => void | Promise<void>;
-  /** Return false to stop a submit before it reaches the host runtime. */
+  /**
+   * Return false to stop a submit before it reaches the host runtime. The
+   * signal aborts when the user presses Cancel while the gate is waiting.
+   */
   onBeforeSubmit?: (
-    draft?: ComposerDraftSnapshot,
+    draft: ComposerDraftSnapshot | undefined,
+    signal: AbortSignal,
   ) => boolean | Promise<boolean>;
   onSubmissionPendingChange?: (pending: boolean) => void;
   /**
@@ -184,6 +191,7 @@ export interface PromptComposerProps {
   submissionScopeKey?: string;
   /** Require the Agent-Native readiness check for this agent chat composer. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: ComposerAgentEngineSource;
   /** Hide the local setup card when the host shows the same card beside the composer. */
   showMissingApiKeySetup?: boolean;
   /**
@@ -192,6 +200,11 @@ export interface PromptComposerProps {
    * whether this composer shows its own setup card.
    */
   setupCardVisible?: boolean;
+  /**
+   * The host already labels an unreadable provider status elsewhere, so this
+   * composer skips its own unavailable notice. Affects nothing else.
+   */
+  hideProviderStatusNotice?: boolean;
   /**
    * Reports whether the loaded model list offers only connect paths, so a
    * host that owns the setup card can show it before readiness answers.
@@ -473,18 +486,13 @@ function isInlineableTextFile(file: File): boolean {
 }
 
 function formatInlineTextFile(name: string, text: string): string {
-  const truncated = text.length > MAX_INLINE_TEXT_FILE_CHARS;
-  const body = truncated ? text.slice(0, MAX_INLINE_TEXT_FILE_CHARS) : text;
-  return [
-    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
-    body,
-    truncated
-      ? `[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`
-      : "",
-    "</uploaded-text-file>",
-  ]
-    .filter(Boolean)
-    .join("\n");
+  if (text.length <= MAX_INLINE_TEXT_FILE_CHARS) {
+    return formatUploadedTextFile(name, text);
+  }
+  return formatUploadedTextFile(
+    name,
+    `${text.slice(0, MAX_INLINE_TEXT_FILE_CHARS)}\n[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`,
+  );
 }
 
 /** Only a confirmed missing provider disables the composer. */
@@ -533,7 +541,7 @@ export async function buildPromptComposerSubmission(options: {
     const a = att as Attachment;
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
-      if (isPastedTextAttachmentName(file.name)) {
+      if (isPastedTextFile(file)) {
         try {
           pastedTextBlocks.push(await file.text());
         } catch {
@@ -562,10 +570,18 @@ export async function buildPromptComposerSubmission(options: {
     }
   }
 
+  const attachmentOnlyText =
+    options.inlineTextAttachments === false &&
+    !rawText.trim() &&
+    !pastedTextBlocks.some((block) => block.trim()) &&
+    files.some((file) => rasterImageContentType(file) === null);
+
   return {
-    text: pastedTextBlocks.length
-      ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
-      : rawText,
+    text: attachmentOnlyText
+      ? ATTACHMENT_ONLY_MESSAGE
+      : pastedTextBlocks.length
+        ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
+        : rawText,
     files,
   };
 }
@@ -733,7 +749,7 @@ export function AttachmentChip({
     );
   }
 
-  if (isPastedTextAttachmentName(attachment.name)) {
+  if (isPastedTextFile(attachment.file)) {
     return <PastedTextChip attachment={attachment} onRemove={onRemove} />;
   }
 
@@ -867,6 +883,7 @@ function PromptComposerInner({
   submissionScopeKey,
   showMissingApiKeySetup = true,
   setupCardVisible: hostSetupCardVisible,
+  hideProviderStatusNotice = false,
   onModelConnectionRequiredChange,
   sendButtonDisabled,
   submitting,
@@ -908,6 +925,7 @@ function PromptComposerInner({
   initialReferences,
   modeControl,
   requireAgentEngine = false,
+  agentEngineSource,
   planCommand,
   toolbarSlot,
   contextUsageSlot,
@@ -995,7 +1013,7 @@ function PromptComposerInner({
   const attachmentFiles = useMemo(
     () =>
       attachments.flatMap((attachment) =>
-        attachment.file && !isPastedTextAttachmentName(attachment.name)
+        attachment.file && !isPastedTextFile(attachment.file)
           ? [attachment.file]
           : [],
       ),
@@ -1060,10 +1078,15 @@ function PromptComposerInner({
     requireAgentEngine && !hostChat && !isLocalRuntimeEngine(readinessEngine);
   const agentEngineConfigured = modelsAdapter.useAgentEngineConfigured!(
     engineStatusChecksEnabled,
+    agentEngineSource ? { source: agentEngineSource } : undefined,
   );
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
     : "configured";
+  const setupHint =
+    engineStatusChecksEnabled && agentEngineConfigured.setupHint === true;
+  const statusUnavailable =
+    engineStatusChecksEnabled && engineState === "unavailable";
   const [modelListNeedsConnection, setModelListNeedsConnection] =
     useState(false);
   const handleModelConnectionRequiredChange = useCallback(
@@ -1078,10 +1101,14 @@ function PromptComposerInner({
   const missingApiKey =
     engineStatusChecksEnabled &&
     (engineState === "missing" ||
+      setupHint ||
       (engineState !== "configured" && modelListNeedsConnection));
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
   const [providerSetupRequired, setProviderSetupRequired] = useState(false);
+  const [sendCheckFailed, setSendCheckFailed] = useState(false);
+  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
+  const [gateAbort, setGateAbort] = useState<AbortController | null>(null);
   const ProviderSettingsLink = modelsAdapter.ProviderSettingsLink;
   const heldProviderDraftRef = useRef<ComposerDraftSnapshot | null>(null);
   const [heldProviderDraftRevision, setHeldProviderDraftRevision] = useState(0);
@@ -1121,11 +1148,13 @@ function PromptComposerInner({
       return await fetchConfiguredState(true, {
         fresh: false,
         timeoutMs: 10_000,
+        ...(agentEngineSource ? { source: agentEngineSource } : {}),
       });
     } catch {
       return "unavailable" as const;
     }
   }, [
+    agentEngineSource,
     engineStatusChecksEnabled,
     modelsAdapter.fetchAgentEngineConfiguredState,
   ]);
@@ -1141,6 +1170,7 @@ function PromptComposerInner({
       try {
         const state = await validateEngineBeforeSubmit();
         setProviderSetupRequired(state === "missing");
+        setSendCheckFailed(state !== "configured" && state !== "missing");
         if (state === "missing") {
           if (draft) {
             heldProviderDraftRef.current = draft;
@@ -1151,10 +1181,18 @@ function PromptComposerInner({
           return false;
         }
         if (state !== "configured") {
-          throw new Error(t("agentChat.setup.providerStatusUnavailable"));
+          setEngineNoticeDismissed(false);
+          return false;
         }
         heldProviderDraftRef.current = null;
-        return onBeforeSubmit ? await onBeforeSubmit(draft) : true;
+        if (!onBeforeSubmit) return true;
+        const controller = new AbortController();
+        setGateAbort(controller);
+        try {
+          return await onBeforeSubmit(draft, controller.signal);
+        } finally {
+          setGateAbort(null);
+        }
       } finally {
         setProviderCheckPending(false);
       }
@@ -1164,12 +1202,13 @@ function PromptComposerInner({
       onBeforeSubmit,
       onDisabledClick,
       submissionScopeKey,
-      t,
       validateEngineBeforeSubmit,
     ],
   );
   useEffect(() => {
-    if (engineState === "configured") setProviderSetupRequired(false);
+    if (engineState !== "configured") return;
+    setProviderSetupRequired(false);
+    setSendCheckFailed(false);
   }, [engineState]);
   useEffect(() => {
     if (!heldModel) return;
@@ -1203,13 +1242,29 @@ function PromptComposerInner({
   const [optimisticAttachmentIds, setOptimisticAttachmentIds] = useState<
     readonly string[]
   >(NO_HIDDEN_ATTACHMENTS);
-  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
     if (engineState !== "unavailable" && !composerModelListUnavailable) {
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
+  const modelListNotice =
+    composerModelListUnavailable &&
+    !sendCheckFailed &&
+    (!setupCardVisible ||
+      (hideProviderStatusNotice && engineState === "unavailable"));
+  const showEngineNotice =
+    modelListNotice ||
+    (!setupCardVisible &&
+      engineState === "unavailable" &&
+      !hideProviderStatusNotice) ||
+    (sendCheckFailed &&
+      !(
+        hideProviderStatusNotice &&
+        engineState === "unavailable" &&
+        !modelListNotice
+      ));
   const retryEngineStatus = useCallback(() => {
+    setSendCheckFailed(false);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
     }
@@ -1229,12 +1284,6 @@ function PromptComposerInner({
       attachments?: ReadonlyArray<unknown>,
       submitOptions?: TiptapComposerSubmitOptions,
     ) => {
-      // PromptComposer hosts (NewWorkspaceAppFlow, create-extension, create-deck,
-      // …) submit a single string prompt — they don't run the assistant-ui
-      // attachment send pipeline. TiptapComposer auto-converts large pastes
-      // into a "Pasted text" chip, which would otherwise disappear into an
-      // unprocessed File. Inline the chip body back into the prompt text so
-      // newlines and full content survive the round-trip.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,
@@ -1277,6 +1326,8 @@ function PromptComposerInner({
       {ownSetupCardVisible && BuilderSetupCard ? (
         <BuilderSetupCard
           onConnected={handleBuilderConnected}
+          onRetry={statusUnavailable ? handleBuilderConnected : undefined}
+          statusUnavailable={statusUnavailable}
           bouncePulse={setupBouncePulse}
           attached
           fullWidth
@@ -1304,6 +1355,24 @@ function PromptComposerInner({
             : undefined
         }
       >
+        {gateAbort ? (
+          <ComposerNotice
+            role="status"
+            noticeId="waiting-to-send"
+            actions={
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => gateAbort.abort()}
+              >
+                {t("composer.cancelSend")}
+              </Button>
+            }
+          >
+            {t("composer.buildingDesignChanges")}
+          </ComposerNotice>
+        ) : null}
         {providerSetupRequired ? (
           <ComposerNotice
             role="alert"
@@ -1315,30 +1384,32 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(composerModelListUnavailable || engineState === "unavailable") &&
-        !setupCardVisible &&
-        !engineNoticeDismissed ? (
+        {showEngineNotice && !engineNoticeDismissed ? (
           <ComposerNotice
+            role={sendCheckFailed ? "alert" : undefined}
             noticeId={
-              composerModelListUnavailable
+              modelListNotice
                 ? "model-list-unavailable"
                 : "provider-status-unavailable"
             }
             actions={
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={retryEngineStatus}
-              >
-                {t("agentChat.common.retry")}
-              </Button>
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={retryEngineStatus}
+                >
+                  {t("agentChat.common.retry")}
+                </Button>
+                {ProviderSettingsLink ? <ProviderSettingsLink /> : null}
+              </>
             }
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}
           >
             {t(
-              composerModelListUnavailable
+              modelListNotice
                 ? "agentChat.setup.modelListUnavailable"
                 : "agentChat.setup.providerStatusUnavailable",
             )}

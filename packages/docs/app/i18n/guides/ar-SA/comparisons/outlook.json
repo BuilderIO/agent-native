@@ -1,0 +1,632 @@
+{
+  "units": {
+    "alt:outlook:lead": {
+      "h": "ca2635120a28",
+      "t": "**دمج عدة صناديق بريد أسهل من نقل روتين الاجتماعات والأرشيفات التي بنيتها في Outlook.**"
+    },
+    "alt:outlook:quickTake": {
+      "h": "d98f3b9ead9a",
+      "t": "احتفظ بـ **Outlook** للاجتماعات والخطوات السريعة.\nاستخدم **Thunderbird** لتعدد الحسابات.\nجرب **MailCraft** لتخطيط مألوف بمجرد موافقة فريق تقنية المعلومات على الوصول واختبارك للإرسال."
+    },
+    "alt:outlook:overview": {
+      "h": "14a1bc71fb17",
+      "t": "يجمع Thunderbird وMailCraft البريد والتقويم معًا من دون رسوم شهرية، لكن نقطة انطلاق كل منهما مختلفة. يعرض Thunderbird البريد من Gmail وOutlook.com وحسابات العمل في Microsoft 365 ضمن قائمة واحدة، كما يعرض تقاويم Google.\n\nيعيد MailCraft تصميم Outlook الكلاسيكي. وقد رفضت النسخة في Agent-Native أرشيف .pst التجريبي لدينا."
+    },
+    "alt:outlook:orig.intro": {
+      "h": "5aa73f64427a",
+      "t": "Outlook هو تطبيق البريد والتقويم من Microsoft، مع جهات الاتصال والمهام في المكان نفسه."
+    },
+    "alt:outlook:orig.slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "إعدادات Message List في Microsoft Outlook مع تحديد Focused وOther"
+    },
+    "alt:outlook:orig.rev.intro": {
+      "h": "fad958f13a8d",
+      "t": "**من الصعب أن تجد ما يتفوّق على Outlook إذا كان يومك يعتمد على دعوات الاجتماعات**، لكن المستخدمين يشتكون من البحث والمزامنة."
+    },
+    "alt:outlook:orig.rev.good[0]": {
+      "h": "3f45788e8955",
+      "t": "**البريد والتقويم يعيشان معًا.** تصل دعوة، فترى ما لديك أيضًا في ذلك اليوم، وترد عليها. ونقل أحد الأشخاص هاتفه كليًا لهذا السبب وحده ولن يعود."
+    },
+    "alt:outlook:orig.rev.good[1]": {
+      "h": "d8805bbcd987",
+      "t": "**يمكنك فصل البريد المهم عن الباقي.** يضع Focused Inbox الرسائل في مجموعتين، Focused وOther."
+    },
+    "alt:outlook:orig.rev.good[2]": {
+      "h": "16263b905c63",
+      "t": "**نقرة واحدة يمكنها إنجاز مهام عدة.** تتيح Quick Steps في Outlook تجميع الإجراءات التي تكررها."
+    },
+    "alt:outlook:orig.rev.bad[0]": {
+      "h": "6b94400b4db1",
+      "t": "**يمكن أن يكون البريد المهم خارج النظر.** إذا كنت تستخدم Focused Inbox ولم تجد رسالة، ابحث في Other قبل أن تفترض أنها لم تصل أبدًا."
+    },
+    "alt:outlook:orig.rev.bad[1]": {
+      "h": "fad4c4327081",
+      "t": "**العثور على بريد قديم قد يكون صعبًا.** يقول الناس إن البحث يفوّت رسائل يعلمون أنها موجودة."
+    },
+    "alt:outlook:orig.rev.bad[2]": {
+      "h": "628f8eb937b4",
+      "t": "**قد يتوقف وصول البريد.** يصف بعض المراجعين مشكلات في تسجيل الدخول أو المزامنة. إذا بدت رسالة مفقودة، تحقق من صندوق الوارد على الويب قبل إعادة تثبيت Outlook."
+    },
+    "alt:outlook:orig.rev.q[0].text": {
+      "h": "54579989defb",
+      "t": "أكره فصل تطبيقي البريد والتقويم، لذا انتقلت على الهاتف من Apple Mail+Calendar إلى تطبيق Outlook على iOS. أستخدمه منذ بضع سنوات. لا أتخيل العودة."
+    },
+    "alt:outlook:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:outlook:orig.rev.qa[0].q": {
+      "h": "8eb3b91ff7f8",
+      "t": "ما الذي تتخلى عنه بمغادرة Outlook؟"
+    },
+    "alt:outlook:orig.rev.qa[0].a": {
+      "h": "48cb2f5e4c3f",
+      "t": "**في الغالب الاختصارات التي توفر النقرات.** ليس لدى MailCraft ‏Quick Steps. في Thunderbird، تتيح لك إضافة Quick Steps دمج إجراءات مثل نسخ رسالة وأرشفتها بنقرة واحدة. لم نجرّب الإضافة. وليس لدى MailCraft ‏Focused Inbox تلقائي، ويعتمد Thunderbird على مرشحات تضبطها بنفسك. جرّب تلك المهام يدويًا لبضعة أيام قبل التبديل."
+    },
+    "alt:outlook:orig.rev.qa[1].q": {
+      "h": "220ada3e8f8a",
+      "t": "هل يمكنك الاحتفاظ بـ Outlook أثناء تجربة شيء آخر؟"
+    },
+    "alt:outlook:orig.rev.qa[1].a": {
+      "h": "0a6952d14d8b",
+      "t": "**نعم، وهذه أأمن طريقة للتبديل.** البريد المحفوظ على خادم، كما في Microsoft 365 وGmail، يظهر في Outlook وتطبيق MailCraft لسطح المكتب في الوقت نفسه. شغّل كليهما لفترة قبل أن تقرر."
+    },
+    "alt:outlook:orig.rev.qa[1].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "وثائق MailCraft"
+    },
+    "alt:outlook:app:thunderbird.intro": {
+      "h": "fa5071c146c4",
+      "t": "Thunderbird تطبيق بريد وتقويم مجاني ومفتوح المصدر لـ Windows وMac وLinux. ويمكن لتقويمه عرض Google Calendar وتقويمات من خدمات أخرى."
+    },
+    "alt:outlook:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird مع المجلدات على اليسار وقائمة بالطلبات في المنتصف وطلب واحد مفتوح على اليمين"
+    },
+    "alt:outlook:app:thunderbird.slides[1].alt": {
+      "h": "b7021eff9ee4",
+      "t": "أسبوع عمل في تقويم Thunderbird مع أحداث من ثلاثة تقويمات بثلاثة ألوان"
+    },
+    "alt:outlook:app:thunderbird.slides[2].alt": {
+      "h": "6a76a8f6b778",
+      "t": "نافذة Filter Rules في Thunderbird، مضبوطة لنقل الرسائل المتعلقة بالطلبات إلى مجلد ووضع علامات عليها"
+    },
+    "alt:outlook:app:thunderbird.rev.intro": {
+      "h": "9d8860d6fcd4",
+      "t": "**يناسب Thunderbird كل من يدير عدة حسابات وتقويمًا من Google**، لكنه لن يرتّب بريدك نيابةً عنك."
+    },
+    "alt:outlook:app:thunderbird.rev.good[0]": {
+      "h": "4591fcb5ae5c",
+      "t": "**قائمة واحدة يمكنها استيعاب عدة حسابات.** يمكن لـ Unified Folders عرض كل صندوق وارد في قائمة واحدة، بما في ذلك Gmail وبريد العمل."
+    },
+    "alt:outlook:app:thunderbird.rev.good[1]": {
+      "h": "b478e7750088",
+      "t": "**دعوات التقويم تعمل بالبريد الإلكتروني.** يمكن لـ Thunderbird إرسال الدعوات بالبريد إلى الضيوف عند إنشاء حدث، وحفظ الدعوات التي يرسلها الناس إليك في تقويم متزامن."
+    },
+    "alt:outlook:app:thunderbird.rev.good[2]": {
+      "h": "6da2edd35cba",
+      "t": "**لا يكلف شيئًا ولا يحتاج إلى حساب جديد.** التطبيق مجاني. تحتاج فقط إلى حسابات البريد والتقويم الموجودة لديك مسبقًا."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[0]": {
+      "h": "5f2e3978ec6f",
+      "t": "**ملف .pst القديم لا يكفي.** يستورد Thunderbird بريد Outlook فقط عبر Outlook نفسه، على حاسوب Windows نفسه. ملف .pst وحده لا يجلب شيئا."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[1]": {
+      "h": "962853f86be7",
+      "t": "**فرز البريد متروك لك.** لدى Thunderbird مرشحات تضبطها بنفسك. لم نجد Focused Inbox تلقائيًا مثل Outlook، ولم نجد تأجيلًا لرسالة."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[2]": {
+      "h": "88730fbb1d46",
+      "t": "**هاتفك ما زال يحتاج مساعدة.** لدى Thunderbird تطبيق Android، لكن تطبيق iPhone الخاص به ما زال قيد التطوير. احتفظ بتنبيهات تقويم الهاتف مضبوطة في تطبيق آخر أيضًا."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].q": {
+      "h": "0fef4cea4ca8",
+      "t": "ما مدى جودة تعامل Thunderbird مع تقويمك؟"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].a": {
+      "h": "139bec9675e9",
+      "t": "**مناسب جيدًا إذا كنت تستخدم Google Calendar.** يمكن لـ Thunderbird عرض أحداث Google وتغييرها في تقويمه الخاص، وتبقى في Google Calendar. وللدعوات، يمكنه إرسال البريد إلى الضيوف عند إنشاء حدث."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "8895db7ff26f",
+      "t": "كود Thunderbird لتقويمات Google"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].q": {
+      "h": "003db7a26a85",
+      "t": "هل سيعمل Thunderbird مع حساب عملك؟"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].a": {
+      "h": "ac55992dcec8",
+      "t": "**نعم، إذا سمح صاحب عملك بتطبيق بريد آخر.** يمكن لـ Thunderbird إعداد حسابات عمل Microsoft 365 وعرضها في قائمة واحدة إلى جانب Gmail وOutlook.com. واستلام البريد لا يثبت عمل الإرسال، لذا أرسل رسالة اختبار قبل الاعتماد عليه."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "4c12479b4fe9",
+      "t": "إعداد حساب Thunderbird لـ Microsoft 365"
+    },
+    "alt:outlook:app:mailcraft.intro": {
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft هو تطبيق بريد وتقويم مجاني ومفتوح المصدر. يمكنك استكشاف تخطيط Outlook الكلاسيكي فيه في Apps & Mods. وعلى جهاز Mac، يبني Get إصدار Mac.\n\nوللاتصال بصندوق بريدك الخاص، نزّل تطبيق سطح المكتب من MailCraft وتحقّق منه بنفسك؛ لم نختبر حسابًا حقيقيًا في إصدار Mac."
+    },
+    "alt:outlook:app:mailcraft.slides[0].alt": {
+      "h": "8fab026ebd3d",
+      "t": "صندوق الوارد التجريبي في MailCraft مع الشريط في الأعلى والمجلدات على اليسار ورسالة مفتوحة على اليمين"
+    },
+    "alt:outlook:app:mailcraft.slides[1].alt": {
+      "h": "13aea84086d6",
+      "t": "نافذة الاستيراد في MailCraft مع خيارات لوجهة محتويات ملف Outlook قديم"
+    },
+    "alt:outlook:app:mailcraft.slides[1].caption": {
+      "h": "776d60c2a241",
+      "t": "رفضت نافذة الاستيراد ملف .pst الاصطناعي لدينا."
+    },
+    "alt:outlook:app:mailcraft.slides[2].alt": {
+      "h": "574a3d03d394",
+      "t": "أسبوع من الاجتماعات المختلقة في تقويم MailCraft"
+    },
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "تمرير داخل صندوق البريد التجريبي المضمّن في MailCraft 0.17.1. التسجيل مسرّع ويُظهر مؤشرًا."
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "t": "صندوق البريد التجريبي المضمّن، وليس صندوق بريد حقيقيًا."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "تمرير داخل صندوق البريد التجريبي المضمّن في MailCraft 0.17.1. التسجيل مسرّع ويُظهر مؤشرًا."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "صندوق البريد التجريبي المضمّن، وليس صندوق بريد حقيقيًا."
+    },
+    "alt:outlook:app:mailcraft.rev.intro": {
+      "h": "4f03bf836402",
+      "t": "**يناسب MailCraft من يفتقدون Outlook الكلاسيكي**، والاختبار الحقيقي هو ما إذا كان مكان عملك يسمح بتسجيل الدخول إليه."
+    },
+    "alt:outlook:app:mailcraft.rev.good[0]": {
+      "h": "f5efc8799459",
+      "t": "**يمكنك ترتيب الاجتماعات في تطبيق سطح المكتب.** يذكر MailCraft أنه يمكنك إرسال الدعوات والرد عليها ومعرفة أوقات فراغ الزملاء مع حساب عمل Microsoft 365، وإضافة رابط Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**إنه مهرب من Outlook الجديد.** يحتفظ بالتخطيط الكلاسيكي ولا يكلف شيئًا ويعمل على Windows وMac وLinux."
+    },
+    "alt:outlook:app:mailcraft.rev.good[2]": {
+      "h": "6f341c10bade",
+      "t": "**إنه مهرب من Outlook الجديد.** يحتفظ بالتخطيط الكلاسيكي ولا يكلف شيئًا ويعمل على Windows وMac وLinux."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[0]": {
+      "h": "c8847e4ad9b6",
+      "t": "**التطبيق جديد.** صدر MailCraft لأول مرة في أكتوبر 2026."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[1]": {
+      "h": "44fcf9429045",
+      "t": "**احتفظ بأرشيف Outlook الأصلي.** رفض MailCraft 0.19.0 في Agent-Native ملف .pst التجريبي لدينا على جهاز Mac. وقد استوردت أداة سطر الأوامر المنفصلة البريد في اختبار سابق."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[2]": {
+      "h": "d99ad76daa3e",
+      "t": "**قد لا تسمح شركتك بدخوله.** رفض حساب عمل لدى أحد الأشخاص لأنه لا يسمح بالتطبيقات الخارجية. اسأل فريق تقنية المعلومات أولًا."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].text": {
+      "h": "330ad7bd855a",
+      "t": "هذا الصباح، كان Outlook عالقًا على \"Trying to connect\"، بينما اتصل MailCraft وعمل دون مشكلات."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].text": {
+      "h": "89e4395288e0",
+      "t": "لا يسمح مستأجر Microsoft 365 في مؤسستي بالتطبيقات المخصصة (الخارجية)، لذا لا أستطيع تسجيل الدخول إلى MailCraft بحساب عملها."
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].text": {
+      "h": "240a868c25a5",
+      "t": "أستخدمه منذ مدة كمستخدم على عدة حسابات بريد مختلفة وأنا منبهر فعلًا بالأداء وواجهة المستخدم النظيفة والنهج العام."
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].text": {
+      "h": "5664ff7ef715",
+      "t": "أردت ضبط جميع حسابات pop3 الخاصة بي (لدي pop3 فقط) في MailCraft، لكن يبدو ذلك مستحيلًا."
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].q": {
+      "h": "cc6fd15eb4b5",
+      "t": "هل MailCraft بيت جيد لأرشيفات Outlook القديمة؟"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].a": {
+      "h": "c7eb14ea7215",
+      "t": "**احتفظ بـ Outlook لأرشيفك.** على Mac، تعذّر على MailCraft في Agent-Native فتح ملف ‎.pst الخاص بنا. في اختبار سابق، استوردت أداة منفصلة لسطر الأوامر الرسائل، لكن MailCraft لا يستطيع حفظها من جديد بصيغة ‎.pst."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "وثائق MailCraft"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].q": {
+      "h": "4f621a806852",
+      "t": "ما مدى جودة عمل MailCraft بعيدًا عن مكتبك؟"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].a": {
+      "h": "62b1c239351c",
+      "t": "**ليس بنفس كفاءة Outlook.** يتوفر تطبيق Android لحسابات Microsoft فقط، ولا يوجد تطبيق لـ iPhone، حيث يمكنك استخدام تطبيق Mail المدمج. وعلى الكمبيوتر، لا تظهر تنبيهات الاجتماعات إلا أثناء تشغيل MailCraft (ويمكن لإعداد إبقاؤه قيد التشغيل في الخلفية)، لذا أبقِ تنبيهات تقويم الهاتف مفعّلة إن كان لا يمكنك تفويت اجتماع."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
+      "h": "176d1e0b20f8",
+      "t": "MailCraft على Google Play"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[1]": {
+      "h": "d6d8def42958",
+      "t": "وثائق MailCraft"
+    },
+    "alt:outlook:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "زيارة Thunderbird"
+    },
+    "alt:outlook:compat.heading": {
+      "h": "4ab6841756c0",
+      "t": "هل يمكنك نقل بريد Outlook وأرشيفاته؟"
+    },
+    "alt:outlook:compat.body": {
+      "h": "f97f33c357be",
+      "t": "**البريد على الخادم ينتقل بنفسه.** عند ربط حساب Microsoft 365 أو Gmail، ينزل ذلك البريد تلقائيًا، لذا يهم ملف .pst فقط للبريد المخزن على جهازك."
+    },
+    "alt:outlook:compat.evidence": {
+      "h": "d6d8def42958",
+      "t": "وثائق MailCraft"
+    },
+    "alt:outlook:compat.table.takeaway": {
+      "h": "0680c838b946",
+      "t": "**يحتاج Thunderbird إلى Outlook على Windows. ورفض MailCraft المثبّت عبر Agent-Native ملف .pst لدينا.**"
+    },
+    "alt:outlook:compat.table.caption": {
+      "h": "0705d829823d",
+      "t": "رفض MailCraft 0.19.0 المثبّت عبر Agent-Native ملف .pst الاصطناعي لدينا على Mac. أما أداة سطر الأوامر المنفصلة فاستوردت البريد في اختبار سابق."
+    },
+    "alt:outlook:compat.table.col[0]": {
+      "h": "8afea86dc948",
+      "t": "أرشيف .pst قديم"
+    },
+    "alt:outlook:compat.table.col[1]": {
+      "h": "aeaab58fd2a7",
+      "t": "بريد الخادم (Microsoft 365 / Gmail)"
+    },
+    "alt:outlook:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:outlook:compat.table.row[0].c[0]": {
+      "h": "5a94064aabc7",
+      "t": "فقط عبر Outlook على جهاز Windows نفسه"
+    },
+    "alt:outlook:compat.table.row[0].c[1]": {
+      "h": "9d09144691ef",
+      "t": "عدة حسابات في قائمة واحدة"
+    },
+    "alt:outlook:compat.table.row[0].c[2]": {
+      "h": "3f3cfca446d9",
+      "t": "قد يظل عليك الحصول على موافقة جهة عملك لاستخدام تطبيق بريد آخر، ويجب أن يتمكن **حساب العمل من إرسال الرسائل، لا استقبالها فقط**."
+    },
+    "alt:outlook:compat.table.row[1].c[0]": {
+      "h": "9968951a5537",
+      "t": "رُفض أرشيفنا التجريبي"
+    },
+    "alt:outlook:compat.table.row[1].c[1]": {
+      "h": "bfcc14cf4248",
+      "t": "يمكن لتطبيق سطح المكتب عرض بريد الخادم نفسه (الوثائق)"
+    },
+    "alt:outlook:compat.table.row[1].c[2]": {
+      "h": "5df33e569475",
+      "t": "تستورد أداة سطر الأوامر المنفصلة نسخة. **لن تنتقل التغييرات اللاحقة.** ولا يوجد ما يعادل Quick Steps."
+    },
+    "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "صورة Outlook: أزلنا عناوين البريد الإلكتروني والصور الرمزية من صندوق الوارد التجريبي."
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "صورة MailCraft: رفضت نافذة الاستيراد ملف .pst التجريبي لدينا."
+    },
+    "orig:outlook:win.alt": {
+      "h": "22cbbb62a7c9",
+      "t": "Outlook لنظام Mac يعرض صندوق وارد Northpier Ferry مع رسالة حول رحلات الربيع البحرية مفتوحة على اليمين."
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Mac مجاني للاستخدام الشخصي. وتوفّر Microsoft بريدًا إلكترونيًا بلا إعلانات مقابل رسوم. تتضمن Microsoft 365 Personal تطبيقي Word وExcel، وتكلف $9.99 شهريًا أو $99.99 سنويًا في الولايات المتحدة. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "اطّلع على بدائل Outlook المجانية"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "إعدادات قائمة الرسائل في Microsoft Outlook مع تحديد Focused وOther"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "للبريد والتقويم مع تطبيقاته الخاصة للهواتف"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "لنقل بريد شركة صغيرة بعيدًا عن Microsoft"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "7837c4348a1e",
+      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث وفتح الرسائل.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "d78645debc43",
+      "t": "الوقت الأوسط لكل مهمة من ثلاث أو خمس جولات · Mac · 28 ديسمبر 2026"
+    },
+    "orig:outlook:perf.method": {
+      "h": "45f579407fe9",
+      "t": "في 28 ديسمبر 2026، قسنا توقيت Microsoft Outlook 16.118 وThunderbird 162.0 وتطبيق MailCraft 0.19.0 لسطح المكتب على Mac، على جهاز Mac mini نفسه (M2، 16 GB، macOS 26.6.2). استخدمت التطبيقات الثلاثة بريدًا مصطنعًا على خادمنا المحلي: 6,001 رسالة في الوارد و2,000 في Archive و300 في المرسلة. شغّلنا كل تطبيق بعد إغلاق الثلاثة، وأوقفنا التوقيت حين توقفت قائمة الوارد عن التغير. في Archive لصقنا ثلاث عمليات بحث عن ملاحظات معروفة، وتوقفنا حين ظهرت النتائج المطابقة. فتحنا سبع رسائل منزَّلة وقسنا كل نقرة حتى توقف جزء القراءة عن التغير. جمعنا أوقات الانتظار لكل مهمة دون التوقفات بين الإجراءات. تغير ترتيب التطبيقات في كل جولة. أُجريت مهمة التشغيل خمس مرات والمهام الأخرى ثلاث مرات. وأُجريت آخر مرتي تشغيل لاحقاً في اليوم نفسه بشهادة اختبار محلية جديدة."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "431ad580a0be",
+      "t": "بحث Thunderbird بالمرشّح السريع، وOutlook مع تحديد المجلد الحالي، وMailCraft بمربع البحث. وفي Outlook ضغطنا Return أيضًا. فتح كل تطبيق الرسائل السبع الأولى بحسب ترتيبه لمجلد Archive، فلم تكن الرسائل نفسها، وكانت قد فُتحت من قبل أثناء التدرّب. تحققنا من عدد الرسائل في المجلدات الثلاثة في MailCraft وThunderbird، ولم نتحقق من إجمالي Archive في Outlook. في إحدى الجولات استغرق بدء Thunderbird نحو خمس ثوانٍ: كانت صفوف الوارد مقروءة قبل أن يكتمل عرض القائمة بوصول عدّاد الردود متأخرًا. عند استبعاد جولة واحدة في كل مرة يبقى Thunderbird على C. استغرق فتح مرفق أقل من ثانية في الثلاثة، فلا يُحتسب. اتصل Outlook وMailCraft بالخادم عبر وسيط تشفير محلي، واتصل Thunderbird مباشرة. قد يغيّر خادم بعيد هذه الأوقات. لم نسجل النشاط في الخلفية لكل جولة."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "b389f939781e",
+      "t": "كيف قسنا توقيت التطبيقات الثلاثة وكل جولة"
+    },
+    "cmp:outlook:takeaway": {
+      "h": "645f35b77bd7",
+      "t": "**جرّب Thunderbird أولًا** إذا كنت تريد تطبيقًا مجانيًا للبريد والتقويم يدعم عدة حسابات.\n\n**جرّب تطبيق MailCraft لسطح المكتب** إذا كنت تفتقد Outlook الكلاسيكي، واحتفظ بـ Outlook أثناء ذلك. احتفظ بملفات .pst الأصلية؛ فالنسخة التي يثبّتها Agent-Native لم تتمكن من استيراد ملفنا.\n\nاستمر في استخدام Outlook إذا لم يوافق صاحب العمل على تطبيق بريد آخر."
+    },
+    "cmp:outlook:method": {
+      "h": "e59a80d476f9",
+      "t": "قارنا صفحات مساعدة Microsoft مع وثائق MailCraft وملاحظات الإصدار وقائمة الثغرات المعروفة. بالنسبة إلى Outlook for Mac 16.118، تحققنا من أوامر القائمة الإنجليزية وخيارات الحساب في ملفات التطبيق. لم نصل أي صندوق بريد ولم نرسل رسائل ولم نحجز غرفًا. في إصدار المتصفح، 0.17.1، اخترنا أمر استيراد .pst. قال MailCraft إن المتصفح لا يستطيع استيراد الملف. لم نحدد ملفًا ولم نصل حسابًا. وعلى Mac جرّبنا أيضًا استيراد ملف .pst اصطناعي يضم رسالتين إلى MailCraft 0.19.0 المثبّت عبر Agent-Native. ولم نجرّب أرشيفًا أنشأه Outlook. اعتمدنا على الوثائق وتقارير المستخدمين لتسجيل الدخول وإرسال البريد وترتيب الاجتماعات. تأتي إجابات Thunderbird من كود صانعيه في الإصدار المستقر الحالي. بالنسبة إلى الصور، فتحنا Thunderbird 153.9، إصداره طويل الأجل، على Linux مع بريد وأحداث مختلقة. لم نصل حسابًا ولم نختبر ميزاته هناك. لا تغطي مقارنة الميزات البحث في البريد أو إرفاق الملفات. في اختبار منفصل على Linux باستخدام 100,000 رسالة مختلقة، فتح تطبيق MailCraft المكتبي المجلد وفرز البريد وعثر عليه في نصف ثانية أو أقل لكل مهمة، بينما استغرق Thunderbird نحو ثانيتين ونصف لكل منها. لم يشمل ذلك الاختبار Outlook."
+    },
+    "cmp:outlook:row:all-inboxes.note": {
+      "h": "4d8516cdd836",
+      "t": "اكتسب Outlook الجديد لـ Windows هذه الميزة في أواخر 2026. وفي MailCraft تسمى All Inboxes. ويجمع وضع Unified Folders في Thunderbird الحسابات في قائمة واحدة."
+    },
+    "cmp:outlook:row:focused.note": {
+      "h": "52a3e5d19a26",
+      "t": "يسمي Outlook هذا Focused Inbox. لم نتمكن من تأكيد الحسابات التي لديها هذه الميزة. ويمكن لـ MailCraft عرض مجموعات Gmail الخاصة، مثل Promotions، لكن لحسابات Gmail فقط. لم نجد فرزًا تلقائيًا كهذا في Thunderbird. يمكنك فرز البريد بنفسك بمرشحات تضبطها."
+    },
+    "cmp:outlook:row:invites.note": {
+      "h": "e888fc8a126b",
+      "t": "يرسل MailCraft الدعوات ويتتبع الردود مع حسابات عمل Microsoft 365. وخوادم Exchange في مرحلة معاينة، وقد لا تصل الدعوات من حسابات Outlook.com، ولن يرسلها بالبريد من تقويم محفوظ على جهازك. ويرسل Thunderbird البريد إلى الضيوف عند إنشاء حدث، ويحفظ الدعوات التي يرسلها الناس إليك."
+    },
+    "cmp:outlook:row:rules.note": {
+      "h": "9d4296505ed4",
+      "t": "في MailCraft، تبقى قواعد حساب Microsoft على خادم Microsoft عندما يمكنه تشغيلها. وتعمل القواعد الأخرى على جهازك، لذا اترك التطبيق مفتوحًا. ويمكن لمرشحات رسائل Thunderbird العمل عند وصول بريد جديد."
+    },
+    "cmp:outlook:row:snooze.note": {
+      "h": "7054bfec02b8",
+      "t": "على Mac، يمكن لـ Outlook إعادة رسالة إلى صندوق الوارد في الوقت الذي تختاره. لا يتضمن MailCraft زرًا لتأجيل الرسائل بعد، لكن يمكنك تعيين تذكير لرسالة. لم نعثر على خيار لتأجيل رسالة في Thunderbird. يمكنك أرشفتها أو تركها غير مقروءة."
+    },
+    "cmp:outlook:row:send-later.note": {
+      "h": "8b78d209106a",
+      "t": "يسمي Outlook for Mac هذا Schedule Send. ويحتفظ MailCraft بالرسالة على جهازك حتى يحين موعدها. وإذا كان التطبيق مغلقًا في ذلك الوقت، تخرج الرسالة متأخرة، في المرة التالية التي تفتح فيها MailCraft. ويحفظ Send Later في Thunderbird رسالة لإرسالها لاحقًا بدل إرسالها الآن. ولم نجد خيار اختيار الوقت في إصدار المتصفح هنا."
+    },
+    "cmp:outlook:row:other-mail.note": {
+      "h": "cdab5eab1b26",
+      "t": "يعمل MailCraft مع Gmail وYahoo وغيرها من البريد الذي يستخدم IMAP، وهو معيار شائع لتطبيقات البريد. والمسودات التي تكتبها هناك تبقى على ذلك الجهاز، لذا لن تجدها على هاتفك. ويعمل Thunderbird مع Gmail وغيره من البريد الذي يستخدم IMAP أيضًا."
+    },
+    "cmp:outlook:row:google-calendar.note": {
+      "h": "ade9a0f62e4c",
+      "t": "يزامن Outlook for Mac تقاويم Google. في Windows، تتطلب أداة المزامنة من Google حساب Workspace. لا يستطيع MailCraft عرض تقويم Google إلا عبر رابط ويب، لذا لا يمكنك تغييره من هناك. يعرض Thunderbird أحداث Google ويتيح تغييرها من دون إضافة. وتبقى الأحداث في Google Calendar."
+    },
+    "cmp:outlook:row:shared.note": {
+      "h": "4d4bced7ed9e",
+      "t": "يتيح لك Outlook for Mac فتح صندوق بريد مشترك إذا كان لديك الإذن. في MailCraft، تحتاج إلى حساب عمل أو مدرسة لاستخدام هذه الميزة. وهي تعمل مع Microsoft 365، وليس مع خادم Exchange حتى الآن. يمكن لـ Thunderbird عرض المجلدات المشتركة التي يتيح لك خادم البريد الوصول إليها. ويتوقف ظهور صندوق بريد مشترك على الخادم."
+    },
+    "cmp:outlook:row:rooms.note": {
+      "h": "16bb2cc8ee28",
+      "t": "يستخدم Room Finder في Outlook قوائم الغرف التابعة لمؤسستك. يستطيع MailCraft عرض أوقات تفرغ الأشخاص، لكن ليس الغرف. في Thunderbird يمكنك إضافة غرفة كمدعو، لكن لا توجد قائمة غرف لتصفحها والحجز منها."
+    },
+    "cmp:outlook:row:encrypted.note": {
+      "h": "4f7d24d4c88d",
+      "t": "يدعم Outlook for Mac معيار S/MIME باستخدام شهادة. يستطيع تطبيق MailCraft لسطح المكتب توقيع البريد وتشفيره، لكن لا يمكنك فتح الملفات المرفقة برسالة مشفّرة أو حفظها حتى الآن. يستطيع Thunderbird توقيع البريد وتشفيره. عليك إعداد مفتاحك أو شهادتك أولًا."
+    },
+    "cmp:outlook:row:pst.note": {
+      "h": "ba2e8252570d",
+      "t": "يمكن لـ Outlook for Mac استيراد أرشيف .pst الخاص بـ Windows. ورفض MailCraft 0.19.0 المثبّت عبر Agent-Native ملف .pst الاصطناعي لدينا على Mac. أما أداة سطر الأوامر المنفصلة فاستوردت البريد في اختبار سابق. ويحتاج Thunderbird إلى Outlook على جهاز Windows نفسه."
+    },
+    "cmp:outlook:row:m365.note": {
+      "h": "0a52dcf350be",
+      "t": "يمكن لتطبيق سطح المكتب في MailCraft الاتصال به، رغم أن شركتك قد تحتاج إلى الموافقة على ذلك أولًا. ولا يستطيع إصدار المتصفح هنا ذلك. ويمكنك إعداد حساب Microsoft 365 في Thunderbird. ولم نؤكد أن الإرسال يعمل، لذا تحقق من ذلك قبل الاعتماد عليه في العمل."
+    },
+    "cmp:outlook:row:outlook-com.note": {
+      "h": "789c74f2058f",
+      "t": "يمكن لـ MailCraft استلام هذا البريد. بالنسبة إلى العديد من الحسابات الأحدث، أوقفت Microsoft الإرسال من تطبيقات أخرى، لذا تنتظر الرسائل في مجلد الصادر. قد لا تصل دعوات الاجتماعات والردود التي ترسلها. يمكن لـ Thunderbird تسجيل الدخول إلى حسابات Outlook.com وHotmail باستخدام تسجيل دخول Microsoft."
+    },
+    "cmp:outlook:row:phone.note": {
+      "h": "135640f155b4",
+      "t": "لدى MailCraft تطبيق Android لحسابات Microsoft فقط، ولا شيء لـ iPhone. ولدى Thunderbird تطبيق Android، لكن تطبيق iPhone الخاص به ما زال قيد التطوير. احتفظ بتنبيهات الهاتف مضبوطة في تطبيق آخر أيضًا."
+    },
+    "cmp:outlook:row:linux.note": {
+      "h": "688002d5e2b0",
+      "t": "على Linux، استخدم Outlook في المتصفح. يغلّف تطبيق Linux غير الرسمي إصدار الويب. لدى MailCraft تطبيقه الخاص على Linux. وكذلك Thunderbird، كما هو الحال على Windows وMac."
+    },
+    "cmp:outlook:fb[0].love": {
+      "h": "4f6bc5e45ca6",
+      "t": "**البريد والتقاويم معًا** على الجوال."
+    },
+    "cmp:outlook:fb[0].miss": {
+      "h": "8652ff0f7c76",
+      "t": "**مزامنة وبحث أكثر موثوقية** عبر حسابات البريد."
+    },
+    "cmp:outlook:fb[0].q[0].text": {
+      "h": "54579989defb",
+      "t": "أكره فصل تطبيقي البريد والتقويم، لذا انتقلت على الهاتف من Apple Mail+Calendar إلى تطبيق Outlook على iOS. أستخدمه منذ بضع سنوات. لا أتخيل العودة."
+    },
+    "cmp:outlook:fb[0].q[0].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News, أكتوبر 2025"
+    },
+    "cmp:outlook:fb[0].q[1].text": {
+      "h": "5976ec85d59c",
+      "t": "لم أتمكن حتى من مزامنة Outlook الجديد مع بعض حسابات البريد الإلكتروني."
+    },
+    "cmp:outlook:fb[0].q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, يونيو 2026"
+    },
+    "cmp:outlook:fb[0].q[2].text": {
+      "h": "b12e40d4141e",
+      "t": "لدي اشتراك Microsoft Copilot الاحترافي في العمل فقط لأتمكن من البحث في Outlook وTeams لأن البحث الأصلي لا يُظهر الأشياء عندما أبحث عن نصوص دقيقة موجودة في الرسائل أو أستخدم مرشحات لأشياء أخرى مثل المرسل أو المستلم."
+    },
+    "cmp:outlook:fb[0].q[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, نوفمبر 2026"
+    },
+    "cmp:outlook:fb[1].love": {
+      "h": "f39551b069a3",
+      "t": "**طريقة أخرى للوصول إلى صندوق البريد** عندما يتعذر على Outlook الاتصال."
+    },
+    "cmp:outlook:fb[1].miss": {
+      "h": "9d9edaa85b46",
+      "t": "**تسجيل الدخول في العمل.** قد تمنع سياسة Microsoft 365 لدى جهة العمل التطبيقات الخارجية.\n\nتأتي معظم التقارير من أشخاص واجهوا مشكلات ونشروها في متتبع الأخطاء الخاص بـ MailCraft. وهي تُظهر ما قد يسوء، لا مدى تكرار حدوثه."
+    },
+    "cmp:outlook:fb[1].q[0].text": {
+      "h": "4e6741bf202f",
+      "t": "هذا الصباح، كان Outlook عالقًا على \"Trying to connect\"، بينما اتصل MailCraft وعمل دون أي مشكلات. وميزة واحدة تمنعنا من التبديل هي نقص دعم زر KnowBe4 Phish Alert ‏(PAB)."
+    },
+    "cmp:outlook:fb[1].q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub، ديسمبر 2026"
+    },
+    "cmp:outlook:fb[1].q[1].text": {
+      "h": "89e4395288e0",
+      "t": "لا يسمح مستأجر Microsoft 365 في مؤسستي بالتطبيقات المخصصة (الخارجية)، لذا لا أستطيع تسجيل الدخول إلى MailCraft بحساب عملها."
+    },
+    "cmp:outlook:fb[1].q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub، ديسمبر 2026"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "d78645debc43",
+      "t": "الوقت الأوسط لكل مهمة من ثلاث أو خمس جولات · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "7837c4348a1e",
+      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث وفتح الرسائل.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
+    },
+    "cmp:outlook:trial.method": {
+      "h": "5ba7690fe316",
+      "t": "في 28 ديسمبر 2026، قسنا توقيت Microsoft Outlook 16.118 وThunderbird 162.0 وتطبيق MailCraft 0.19.0 لسطح المكتب على Mac، على جهاز Mac mini نفسه (M2، 16 GB، macOS 26.6.2). استخدمت التطبيقات الثلاثة بريدًا مصطنعًا على خادمنا المحلي: 6,001 رسالة في الوارد و2,000 في Archive و300 في المرسلة. شغّلنا كل تطبيق بعد إغلاق الثلاثة، وأوقفنا التوقيت حين توقفت قائمة الوارد عن التغير. في Archive لصقنا ثلاث عمليات بحث عن ملاحظات معروفة، وتوقفنا حين ظهرت النتائج المطابقة. فتحنا سبع رسائل منزَّلة وقسنا كل نقرة حتى توقف جزء القراءة عن التغير. جمعنا أوقات الانتظار لكل مهمة دون التوقفات بين الإجراءات. تغير ترتيب التطبيقات في كل جولة. أُجريت مهمة التشغيل خمس مرات والمهام الأخرى ثلاث مرات. وأُجريت آخر مرتي تشغيل لاحقاً في اليوم نفسه بشهادة اختبار محلية جديدة. بحث Thunderbird بالمرشّح السريع، وOutlook مع تحديد المجلد الحالي، وMailCraft بمربع البحث. وفي Outlook ضغطنا Return أيضًا. فتح كل تطبيق الرسائل السبع الأولى بحسب ترتيبه لمجلد Archive، فلم تكن الرسائل نفسها، وكانت قد فُتحت من قبل أثناء التدرّب. تحققنا من عدد الرسائل في المجلدات الثلاثة في MailCraft وThunderbird، ولم نتحقق من إجمالي Archive في Outlook. في إحدى الجولات استغرق بدء Thunderbird نحو خمس ثوانٍ: كانت صفوف الوارد مقروءة قبل أن يكتمل عرض القائمة بوصول عدّاد الردود متأخرًا. عند استبعاد جولة واحدة في كل مرة يبقى Thunderbird على C. استغرق فتح مرفق أقل من ثانية في الثلاثة، فلا يُحتسب. اتصل Outlook وMailCraft بالخادم عبر وسيط تشفير محلي، واتصل Thunderbird مباشرة. قد يغيّر خادم بعيد هذه الأوقات. لم نسجل النشاط في الخلفية لكل جولة."
+    },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "t": "هل سيعمل MailCraft مع حساب العمل؟"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "t": "**ربما، في تطبيق سطح المكتب.** جرّب تسجيل الدخول فيه قبل التخطيط لأي شيء آخر. تحظر بعض الشركات تطبيقات البريد التي لم توافق عليها، ويجب على المسؤول السماح باستخدام MailCraft. إذا رفضت شركتك، فلن يتمكن أي إعداد في MailCraft من تجاوز ذلك."
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "t": "إعداد الحساب في MailCraft"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "t": "هل يمكنني نقل بريد Outlook القديم إلى MailCraft؟"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "c7eb14ea7215",
+      "t": "**احتفظ بـ Outlook لأرشيفك.** على Mac، تعذّر على MailCraft في Agent-Native فتح ملف ‎.pst الخاص بنا. في اختبار سابق، استوردت أداة منفصلة لسطر الأوامر الرسائل، لكن MailCraft لا يستطيع حفظها من جديد بصيغة ‎.pst."
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "t": "ما الذي يمكن لـ MailCraft استيراده"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "t": "هل ستواصل قواعد Outlook فرز البريد إذا توقفت عن استخدام Outlook؟"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "t": "**تستمر قواعد الخادم في العمل.** أما القواعد المحددة على أنها “على هذا الكمبيوتر فقط” في Outlook الكلاسيكي على Windows فتعتمد على ذلك التطبيق. تحقّق من أي قاعدة تنقل البريد إلى مجلد محلي قبل التوقف عن استخدامه."
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "t": "دليل Microsoft لقواعد العميل والخادم"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "t": "هل يعمل إصدار Agent-Native من MailCraft مع بريدي الإلكتروني؟"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "4108cf6a0478",
+      "t": "**يفتح بريدًا تجريبيًا، ويمكنه قراءة البريد الذي حفظته على هذا الجهاز.** يمكنك استيراد ملفات .eml أو .mbox المحلية لقراءتها هنا. ولا يستطيع الاتصال بصندوق وارد مباشر أو إرسال البريد أو استقباله أو فتح ملفات .pst. وعلى جهاز Mac، يبني Get إصدار Mac بدلًا من ذلك؛ ولم نختبر حسابًا حقيقيًا فيه، لذا تحقق بنفسك من تطبيق سطح المكتب المجاني إذا أردت حسابًا مباشرًا."
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "t": "نزّل MailCraft"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "t": "هل يمكنني استخدام Thunderbird بدلًا من Outlook؟"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "t": "**نعم، للبريد والتقاويم المتزامنة.** يمكنك إعداد حسابات Gmail وOutlook.com وحسابات العمل في Microsoft 365 ضمن تطبيق واحد. أما ملف .pst قديم، فما زلت بحاجة إلى Outlook نفسه على Windows لاستيراده."
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "t": "إعداد حساب Microsoft 365 في Thunderbird"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "t": "هل سيُحذف بريدي إذا تركت Outlook؟"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "a4fd5dbd7ad7",
+      "t": "**لا يمكن إزالة Outlook إلا بعد أن يعرض MailCraft البريد نفسه.** أي شيء مخزن على حاسوبك فقط لا يوجد في أي مكان آخر."
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "t": "إعداد الحساب في MailCraft"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "لم نختبر ذلك، لأننا لا نملك 10 مسودات Outlook لأشخاص آخرين يُسمح لنا باستخدامها."
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "لم نختبر ذلك، لأننا لا نملك 10 مسودات Outlook لأشخاص آخرين يُسمح لنا باستخدامها."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "قائمة MailCraft للميزات المفقودة"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Quick Steps لـ Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**قد تعلق الرسائل الصادرة لبعض حسابات Outlook.com في مجلد الصادر.** يحذر صانعو MailCraft من ذلك."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**بعض الأدوات اليومية مفقودة.** لا يوجد زر Snooze ولا Quick Steps ولا Focused Inbox، ولا يمكنه حفظ بريدك مجددًا بصيغة .pst."
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "MailCraft وThunderbird مع 100,000 رسالة"
+    }
+  }
+}

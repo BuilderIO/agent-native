@@ -1,6 +1,14 @@
-import type { IconValue } from "@agent-native/core/icons";
+import { safeParseIconValue, type IconValue } from "@agent-native/core/icons";
 
 import type { InteractiveHtmlDisplaySources } from "./interactive-html.js";
+
+export function publicReaderIcon(raw: string | null): IconValue | null {
+  const parsed = safeParseIconValue(raw);
+  if (!parsed.success || !parsed.data) return null;
+  if (parsed.data.kind === "image" && parsed.data.authority === "private-icon")
+    return null;
+  return parsed.data;
+}
 
 export interface PublicReaderPage {
   id: string;

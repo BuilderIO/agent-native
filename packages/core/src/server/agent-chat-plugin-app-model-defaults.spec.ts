@@ -64,7 +64,9 @@ describe("agent app model-default ChatGPT options", () => {
     expect(listRoute).toContain(
       "requestOrigin: getForwardedRequestOrigin(event)",
     );
-    expect(listRoute).toContain("isLoopbackRequest: isLoopbackRequest(event)");
+    expect(listRoute).toContain(
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
+    );
     expect(listRoute).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",
     );
@@ -101,7 +103,9 @@ describe("agent app model-default ChatGPT options", () => {
     expect(putRoute).toContain(
       "requestOrigin: getForwardedRequestOrigin(event)",
     );
-    expect(putRoute).toContain("isLoopbackRequest: isLoopbackRequest(event)");
+    expect(putRoute).toContain(
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
+    );
     expect(putRoute).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",
     );

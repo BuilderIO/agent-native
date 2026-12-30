@@ -1,0 +1,23 @@
+{
+  "dateLocal": "2026-12-19",
+  "timezone": "America/Los_Angeles",
+  "hardware": "Apple M4 Max",
+  "browser": "Google Chrome 159.0.8154.108",
+  "Figma": {
+    "product": "Figma Design web",
+    "build": null,
+    "source": "storefront/figma/benchmark.txt and /tmp/figma27"
+  },
+  "FigCraft": {
+    "workspaceVersion": "0.20.0",
+    "revision": "f06c27840905765f90093251a72b0d800afb3be3",
+    "distribution": "figcraft-guest-1219/dist/stock",
+    "wasmSha256": "66896b73fdce67a1b9f9080322019ac49cb2c14925e7b81f42c0ed2a71e8767e"
+  },
+  "OpenPencil": {
+    "release": "https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0",
+    "build": "VITE_OPENPENCIL_CLOUD=off vite build",
+    "packageVersion": "0.18.0"
+  },
+  "localAutomation": { "playwright-core": "1.63.0", "node": "26.13.0" }
+}

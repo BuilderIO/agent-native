@@ -15,7 +15,9 @@ export function meta() {
 
 export default function SettingsRoute() {
   const t = useT();
-  const agentSettingsTabs = useAgentSettingsTabs({ extensionTools: true });
+  const agentSettingsTabs = useAgentSettingsTabs({
+    extensionTools: "existing",
+  });
   useSetPageTitle(t("header.pageSettings"));
 
   // Settings has no app rows here: core Preferences owns the interface

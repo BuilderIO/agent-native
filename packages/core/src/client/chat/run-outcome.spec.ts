@@ -287,6 +287,28 @@ describe("decideAfterStreamClosed", () => {
     });
   });
 
+  it("keeps lease loss terminal when the stream ended without its warning", () => {
+    expect(
+      decideAfterStreamClosed(
+        read({
+          status: "aborted",
+          runId: "run-1",
+          terminalReason: "aborted:execution_lease_lost",
+        }),
+        context({ drain: DRAINED }),
+      ),
+    ).toMatchObject({
+      type: "terminal",
+      outcome: "interrupted",
+      error: {
+        code: "aborted_execution_lease_lost",
+        message:
+          "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+        retryable: false,
+      },
+    });
+  });
+
   it("ends a drained run with the server's recorded outcome", () => {
     const drained = context({ drain: DRAINED });
     expect(

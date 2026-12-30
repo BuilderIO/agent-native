@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "univer-quick-pivot",
+  "app": "univer",
+  "title": "Quick pivot",
+  "description": "Turn a sales sheet into totals by region and month in one click.",
+  "summary": "Turn a sales sheet into totals by region and month in one click.",
+  "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Quick pivot to the range menu. Infer grouping and value fields from selected headers and data, group dates by month and write a static summary on a new sheet. Allow field swaps and aggregation changes in the Univer sidebar with one undo step."
+  }
+}

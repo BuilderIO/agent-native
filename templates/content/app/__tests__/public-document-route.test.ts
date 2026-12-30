@@ -87,6 +87,8 @@ vi.mock("../../server/db", () => ({
 
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { ReadOnlyMarkdownContent } from "@/components/public-reader/ReadOnlyMarkdownContent";
+
 import { messagesByLocale } from "../i18n-data";
 import {
   AgentReadableDocumentDiscovery,
@@ -94,7 +96,6 @@ import {
   loader,
   meta,
   PUBLIC_DOCUMENT_CACHE_SECONDS,
-  ReadOnlyMarkdownContent,
 } from "../routes/p.$id";
 
 function firstPaint(

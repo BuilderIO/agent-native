@@ -1,0 +1,437 @@
+diff --git a/crates/ui-egui/src/mail_view.rs b/crates/ui-egui/src/mail_view.rs
+index cfe677c..b66cf45 100644
+--- a/crates/ui-egui/src/mail_view.rs
++++ b/crates/ui-egui/src/mail_view.rs
+@@ -19,6 +19,7 @@ use crate::{MailApp, icons};
+ 
+ pub(crate) mod columns;
+ mod server_rows;
++mod split_inbox;
+ 
+ /// What a drag out of the message list carries: the messages to file in the folder they are
+ /// let go over (`nav::folder_row` takes them).
+@@ -397,6 +398,15 @@ fn list_header(app: &mut MailApp, ui: &mut Ui) {
+         for f in Filter::ALL {
+             crate::widgets::mi_check(ui, app, f.label(), f == filter, "view.filter", json!({"value": f}));
+         }
++        if split_inbox::is_inbox(&app.session) {
++            ui.separator();
++            let split_on = split_inbox::state(ui.ctx()).enabled;
++            let label = if split_on { "\u{2713} Split inbox" } else { "    Split inbox" };
++            if ui.button(label).clicked() {
++                split_inbox::toggle(ui.ctx());
++                ui.close();
++            }
++        }
+     });
+ 
+     // The tabs. A filter that has none (Flagged, Has Attachments, To Me) shows as a third one
+@@ -606,6 +616,7 @@ fn list(app: &mut MailApp, ui: &mut Ui) {
+     list_header(app, ui);
+     // Gmail's categories, when they are tabs above a Gmail Inbox's list (#911).
+     crate::gmail_tabs::row(app, ui);
++    split_inbox::row(app, ui);
+     list_notices(app, ui);
+     // Columns only where all of them fit, as the target falls back to its compact rows; the choice
+     // stays on, and they come back when the list is wide enough. Decided here, for this frame's
+@@ -664,7 +675,8 @@ fn list_notices(app: &mut MailApp, ui: &mut Ui) {
+ 
+ fn list_body(app: &mut MailApp, ui: &mut Ui, in_columns: bool) {
+     let t = Tokens::get(ui.ctx());
+-    let rows = app.session.rows();
++    let raw_rows = app.session.rows();
++    let rows = split_inbox::filter_rows(app, ui.ctx(), raw_rows);
+     let one_line = app.session.prefs.one_line || in_columns;
+     // The rows of a search on the server keep the height the preview lines ask for.
+     let server_h = if in_columns { ONE_LINE_H } else { row_height(app.session.prefs.preview_lines) };
+@@ -686,6 +698,8 @@ fn list_body(app: &mut MailApp, ui: &mut Ui, in_columns: bool) {
+         ui.expand_to_include_rect(r);
+         let msg = if searching {
+             tl!("Nothing matches the search.")
++        } else if split_inbox::is_active(app, ui.ctx()) {
++            split_inbox::empty_message(ui.ctx())
+         } else if app.session.view.filter != Filter::All {
+             tl!("Nothing matches this filter.")
+         } else {
+diff --git a/crates/ui-egui/src/mail_view/split_inbox.rs b/crates/ui-egui/src/mail_view/split_inbox.rs
+new file mode 100644
+index 0000000..c98866b
+--- /dev/null
++++ b/crates/ui-egui/src/mail_view/split_inbox.rs
+@@ -0,0 +1,376 @@
++// SPDX-FileCopyrightText: MailCraft contributors
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! Split inbox: separates mailing-list and automated mail from direct conversations in the Inbox.
++
++use std::sync::Arc;
++
++use egui::{Key, Modifiers, Rect, Sense, Stroke, Ui, pos2, vec2};
++use mailcraft_engine::list::Row;
++use mailcraft_model::{FolderKind, Message};
++
++use crate::MailApp;
++use crate::theme::{Tokens, bold, paint_clipped, regular, semibold};
++
++/// Which side of the split Inbox is in view.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) enum Bucket {
++    #[default]
++    Direct,
++    Lists,
++}
++
++impl Bucket {
++    const ALL: [Bucket; 2] = [Bucket::Direct, Bucket::Lists];
++
++    pub(crate) fn label(self) -> &'static str {
++        match self {
++            Bucket::Direct => "Direct",
++            Bucket::Lists => "Lists",
++        }
++    }
++}
++
++/// Per-context UI state for Split inbox. Off by default so idle chrome stays stock.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct State {
++    pub enabled: bool,
++    pub bucket: Bucket,
++}
++
++const ROW_H: f32 = 32.0;
++const LEFT: f32 = 22.0;
++const PAD: f32 = 8.0;
++const NAME_SIZE: f32 = 13.0;
++const COUNT_SIZE: f32 = 11.0;
++
++const LIST_HEADERS: &[&str] = &[
++    "list-id",
++    "list-unsubscribe",
++    "list-post",
++    "list-owner",
++    "list-archive",
++    "mailing-list",
++    "x-mailing-list",
++    "x-list",
++    "feedback-id",
++    "x-campaign-id",
++    "x-mailchimp-id",
++];
++
++const BULK_LOCALS: &[&str] = &[
++    "news",
++    "newsletter",
++    "newsletters",
++    "digest",
++    "updates",
++    "noreply",
++    "no-reply",
++    "do-not-reply",
++    "donotreply",
++    "notifications",
++    "notification",
++    "notify",
++    "billing",
++    "receipts",
++    "invoices",
++    "invoice",
++    "alerts",
++    "alert",
++    "mailer-daemon",
++    "bounce",
++    "bounces",
++    "list",
++    "lists",
++    "announce",
++    "announcements",
++    "marketing",
++    "promo",
++    "promotions",
++    "weekly",
++    "automated",
++];
++
++const BULK_SUBDOMAINS: &[&str] = &[
++    "lists.",
++    "list.",
++    "news.",
++    "newsletter.",
++    "notifications.",
++    "updates.",
++    "bounce.",
++    "mail.",
++    "email.",
++];
++
++fn state_id() -> egui::Id {
++    egui::Id::unique("mailcraft-split-inbox-state")
++}
++
++pub(crate) fn state(ctx: &egui::Context) -> State {
++    ctx.data(|d| d.get_temp::<State>(state_id())).unwrap_or_default()
++}
++
++pub(crate) fn set_state(ctx: &egui::Context, next: State) {
++    ctx.data_mut(|d| d.insert_temp(state_id(), next));
++}
++
++pub(crate) fn toggle(ctx: &egui::Context) {
++    let mut s = state(ctx);
++    s.enabled = !s.enabled;
++    if s.enabled {
++        s.bucket = Bucket::Direct;
++    }
++    set_state(ctx, s);
++}
++
++/// Whether the currently open folder is an Inbox.
++pub(crate) fn is_inbox(session: &mailcraft_engine::Session) -> bool {
++    session
++        .mailbox
++        .folder(session.view.folder)
++        .is_some_and(|folder| folder.kind == FolderKind::Inbox)
++}
++
++/// Whether Split inbox filtering is currently active in the message list.
++pub(crate) fn is_active(app: &MailApp, ctx: &egui::Context) -> bool {
++    is_inbox(&app.session) && app.session.view.search.trim().is_empty() && state(ctx).enabled
++}
++
++/// Classifies a single message as mailing-list / automated mail (`true`) or direct (`false`).
++pub(crate) fn is_list_message(m: &Message) -> bool {
++    for (name, value) in &m.headers {
++        let lower_name = name.trim().to_ascii_lowercase();
++        if LIST_HEADERS.contains(&lower_name.as_str()) {
++            return true;
++        }
++        if lower_name == "precedence" {
++            let v = value.trim().to_ascii_lowercase();
++            if v.contains("bulk") || v.contains("list") || v.contains("junk") {
++                return true;
++            }
++        }
++        if lower_name == "auto-submitted" {
++            let v = value.trim().to_ascii_lowercase();
++            if !v.is_empty() && v != "no" {
++                return true;
++            }
++        }
++    }
++
++    // Human replies in an existing thread stay in Direct.
++    if !m.in_reply_to.trim().is_empty() || !m.references.is_empty() {
++        return false;
++    }
++
++    let email = m.from.email.trim().to_ascii_lowercase();
++    let Some((local, domain)) = email.rsplit_once('@') else {
++        return false;
++    };
++    let local_base = local.split_once('+').map_or(local, |(base, _)| base);
++    if BULK_LOCALS.contains(&local_base) {
++        return true;
++    }
++    if BULK_SUBDOMAINS.iter().any(|prefix| domain.starts_with(prefix)) {
++        return true;
++    }
++    false
++}
++
++/// Classifies a list row into Direct or Lists.
++/// A conversation stays in Direct whenever any message in it is direct conversation mail.
++pub(crate) fn row_bucket(session: &mailcraft_engine::Session, row: &Row) -> Bucket {
++    let mut found_any = false;
++    for id in row.members.iter().chain(row.others.iter()) {
++        if let Some(m) = session.mailbox.message(*id) {
++            found_any = true;
++            if !is_list_message(m) {
++                return Bucket::Direct;
++            }
++        }
++    }
++    if found_any { Bucket::Lists } else { Bucket::Direct }
++}
++
++/// Filters `rows` to the active Split inbox bucket while preserving date/category group headings.
++pub(crate) fn filter_rows(app: &MailApp, ctx: &egui::Context, rows: Arc<Vec<Row>>) -> Arc<Vec<Row>> {
++    if !is_active(app, ctx) {
++        return rows;
++    }
++    let bucket = state(ctx).bucket;
++    Arc::new(filter_rows_for_bucket(&app.session, &rows, bucket))
++}
++
++fn filter_rows_for_bucket(session: &mailcraft_engine::Session, rows: &[Row], bucket: Bucket) -> Vec<Row> {
++    let mut out = Vec::with_capacity(rows.len());
++    let mut pending_group: Option<(String, bool)> = None;
++
++    for row in rows {
++        if let Some(group) = &row.group {
++            pending_group = Some((group.clone(), row.category));
++        }
++        if row.folded.is_some() {
++            continue;
++        }
++        if row_bucket(session, row) != bucket {
++            continue;
++        }
++        let mut kept = row.clone();
++        if let Some((group, category)) = pending_group.take() {
++            kept.group = Some(group);
++            kept.category = category;
++        }
++        out.push(kept);
++    }
++    out
++}
++
++/// Counts top-level rows in each bucket for the current Inbox view.
++fn bucket_counts(session: &mailcraft_engine::Session, rows: &[Row]) -> (usize, usize) {
++    let (mut direct, mut lists) = (0usize, 0usize);
++    for row in rows {
++        if row.under.is_some() || row.folded.is_some() {
++            continue;
++        }
++        match row_bucket(session, row) {
++            Bucket::Direct => direct += 1,
++            Bucket::Lists => lists += 1,
++        }
++    }
++    (direct, lists)
++}
++
++/// Empty-state message when Split inbox hides all rows in the active tab.
++pub(crate) fn empty_message(ctx: &egui::Context) -> &'static str {
++    match state(ctx).bucket {
++        Bucket::Direct => "No direct conversations here.",
++        Bucket::Lists => "No list mail here.",
++    }
++}
++
++/// Draws the Split inbox tab bar right below the list header when enabled in an Inbox.
++pub(crate) fn row(app: &mut MailApp, ui: &mut Ui) {
++    if !is_active(app, ui.ctx()) {
++        return;
++    }
++
++    // Pressing Escape when no dialog or text editor owns focus restores the unified Inbox.
++    if app.dialog.is_none()
++        && !ui.ctx().egui_wants_keyboard_input()
++        && ui.ctx().input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
++    {
++        set_state(ui.ctx(), State::default());
++        return;
++    }
++
++    let t = Tokens::get(ui.ctx());
++    let current = state(ui.ctx());
++    let rows = app.session.rows();
++    let (direct_count, lists_count) = bucket_counts(&app.session, &rows);
++
++    let ctx = ui.ctx().clone();
++    let measure = |text: String, font| ctx.fonts_mut(|f| f.layout_no_wrap(text, font, t.text).size().x);
++
++    let width = ui.available_width();
++    let (r, _) = ui.allocate_exact_size(vec2(width, ROW_H), Sense::hover());
++    ui.painter().hline(r.x_range(), r.max.y - 0.5, Stroke::new(1.0, t.border));
++
++    // Subtle right-aligned close button to return to the unified Inbox in one click.
++    let close_rect = Rect::from_center_size(pos2(r.max.x - 16.0, r.center().y), vec2(22.0, 22.0));
++    let close_resp = ui
++        .interact(close_rect, ui.scope_id().with("split_inbox_close"), Sense::click())
++        .on_hover_text("Turn off Split inbox (Esc)");
++    if close_resp.hovered() {
++        ui.painter().rect_filled(close_rect, 4.0, t.hover);
++    }
++    crate::icons::paint(ui.painter(), close_rect.shrink(5.0), "close", t.text_dim, t.accent);
++    if close_resp.clicked() {
++        set_state(&ctx, State::default());
++        return;
++    }
++
++    let mut x = LEFT - PAD;
++    let right_limit = (close_rect.min.x - 6.0).max(LEFT);
++
++    for bucket in Bucket::ALL {
++        let count = match bucket {
++            Bucket::Direct => direct_count,
++            Bucket::Lists => lists_count,
++        };
++        let name = bucket.label();
++        let name_w = measure(name.to_string(), semibold(NAME_SIZE));
++        let pill_w = (measure(count.to_string(), bold(COUNT_SIZE)) + 10.0).max(18.0) + 6.0;
++        let w = (name_w + pill_w + 2.0 * PAD).min((right_limit - x).max(0.0));
++        if w < 24.0 {
++            continue;
++        }
++        let tab = Rect::from_min_max(pos2(r.min.x + x, r.min.y + 2.0), pos2(r.min.x + x + w, r.max.y));
++        let resp = ui.interact(tab, ui.scope_id().with(("split_inbox_tab", name)), Sense::click());
++        app.hit.add("splitInboxTab", u64::from(bucket == Bucket::Lists), tab);
++
++        let on = current.bucket == bucket;
++        let under = Rect::from_min_max(pos2(tab.min.x + 2.0, tab.max.y - 2.5), pos2(tab.max.x - 2.0, tab.max.y));
++        if on {
++            ui.painter().rect_filled(under, 1.0, t.accent_text);
++        } else if resp.hovered() {
++            ui.painter().rect_filled(tab.shrink2(vec2(1.0, 3.0)), 4.0, t.hover_subtle);
++            ui.painter().rect_filled(under, 1.0, t.border_strong);
++        }
++        let mid = tab.center().y - 1.0;
++        let font = if on { semibold(NAME_SIZE) } else { regular(NAME_SIZE) };
++        let ink = if on { t.accent_text } else { t.text };
++        paint_clipped(ui.painter(), pos2(tab.min.x + PAD, mid), name_w + 1.0, name, font, ink);
++
++        let galley = ui.painter().layout_no_wrap(count.to_string(), bold(COUNT_SIZE), if on { t.accent_soft_text } else { t.text_dim });
++        let pw = pill_w - 6.0;
++        let pill = Rect::from_min_size(pos2(tab.min.x + PAD + name_w + 6.0, mid - 8.5), vec2(pw, 17.0));
++        ui.painter().rect_filled(pill, 8.5, if on { t.accent_soft } else { t.hover_subtle });
++        ui.painter().galley(pill.center() - galley.size() / 2.0, galley, if on { t.accent_soft_text } else { t.text_dim });
++
++        if resp.clicked() && !on {
++            set_state(&ctx, State { enabled: true, bucket });
++        }
++        x += w + 4.0;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use mailcraft_model::Address;
++
++    fn msg(from: &str, headers: &[(&str, &str)], in_reply_to: &str) -> Message {
++        let mut m = Message::default();
++        m.from = Address::new("", from);
++        m.headers = headers.iter().map(|(k, v)| ((*k).to_string(), (*v).to_string())).collect();
++        m.in_reply_to = in_reply_to.to_string();
++        m
++    }
++
++    #[test]
++    fn separates_rfc_list_headers_and_newsletters_from_direct_conversations() {
++        assert!(is_list_message(&msg("team@project.org", &[("List-Id", "<dev.project.org>")], "")));
++        assert!(is_list_message(&msg("updates@shop.example", &[("List-Unsubscribe", "<mailto:unsub@shop.example>")], "")));
++        assert!(is_list_message(&msg("ops@vendor.example", &[("Precedence", "bulk")], "")));
++        assert!(is_list_message(&msg("ci@vendor.example", &[("Auto-Submitted", "auto-generated")], "")));
++        assert!(is_list_message(&msg("news@harborbooks.example", &[], "")));
++        assert!(is_list_message(&msg("billing@cloudline.example", &[], "")));
++
++        assert!(!is_list_message(&msg("maya@lumen.example", &[], "")));
++        assert!(!is_list_message(&msg("tomas@lumen.example", &[("Auto-Submitted", "no")], "")));
++        assert!(!is_list_message(&msg("news@harborbooks.example", &[], "prev-msg-id")));
++    }
++
++    #[test]
++    fn sample_inbox_splits_cleanly_and_preserves_group_headings() {
++        let mut session = mailcraft_engine::Session::new(mailcraft_engine::sample::mailbox(1_760_000_000, 0));
++        let all = session.rows();
++        let direct = filter_rows_for_bucket(&session, &all, Bucket::Direct);
++        let lists = filter_rows_for_bucket(&session, &all, Bucket::Lists);
++
++        assert!(!direct.is_empty(), "sample inbox should contain direct conversations");
++        assert!(!lists.is_empty(), "sample inbox should contain list/automated messages");
++        assert_eq!(direct.len() + lists.len(), all.len());
++        assert!(lists[0].group.is_some(), "filtered lists bucket should keep its date group heading");
++        assert!(direct[0].group.is_some(), "filtered direct bucket should keep its date group heading");
++    }
++}

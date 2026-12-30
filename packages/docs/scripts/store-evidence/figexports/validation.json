@@ -1,0 +1,600 @@
+[
+  {
+    "file": "Figma/run-1.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-2.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-3.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-4.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-5.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-6.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-7.png",
+    "bytes": 147028,
+    "sha256": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-1.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-2.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-3.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-4.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-5.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-6.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-7.svg",
+    "bytes": 42241,
+    "sha256": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "Figma/run-1.pdf",
+    "bytes": 570440,
+    "sha256": "08845decd265b71f823628e177e15ce465eb1964bbe2db1e728b8dce8a71c20a",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-2.pdf",
+    "bytes": 570440,
+    "sha256": "52705d7a72d97e8affd4c018924111629a1967a94b94d071e4735003e6de8c88",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-3.pdf",
+    "bytes": 570440,
+    "sha256": "bd34edec715920717362e14d44fc2d65e7ede94798b73c0f02b2e5e6e8dea022",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-4.pdf",
+    "bytes": 570440,
+    "sha256": "66a6f54d0742a54e5f55d88bdbd78d12550d01ad412cf1ef60bd91c83bf83c26",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-5.pdf",
+    "bytes": 570440,
+    "sha256": "6da72b240f436c88913b66ede955de8862afc1fb27a91274bfd8e9d0a22dab57",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-6.pdf",
+    "bytes": 570440,
+    "sha256": "f2530a16271a601a4ab60bb68b1b7c06dcd0208ba150978621aaf927abd01534",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-7.pdf",
+    "bytes": 570440,
+    "sha256": "8b29c5fb1db9f0005b2ef2f8c43c0e344c3b7bebd8387b09f46fd2fec7da3310",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "Figma/run-1.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-2.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-3.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-4.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-5.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-6.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "Figma/run-7.jpg",
+    "bytes": 535588,
+    "sha256": "3dff61b4589e33f9e3d7b5a84533c22c5b7774fddd3b55d298b1d5f760d1e243",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-0.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-1.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-2.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-3.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-4.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-5.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-6.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/png/run-7.png",
+    "bytes": 142634,
+    "sha256": "9601aed8b18f24b622ac063802aeeecc844b237a0a172b2040d920ad414d601e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/svg/run-0.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-1.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-2.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-3.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-4.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-5.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-6.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/svg/run-7.svg",
+    "bytes": 56626,
+    "sha256": "29d30794a5d7a7d3e329a5c35b1719f203e1e2bd596822842148205e1b3fc6a2",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "FigCraft/pdf/run-0.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-1.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-2.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-3.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-4.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-5.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-6.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/pdf/run-7.pdf",
+    "bytes": 35428,
+    "sha256": "3c8e260c66076fe851b31f7bb5659b6c60b14c53519c550dfd07bf8453dfeacc",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-0.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-1.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-2.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-3.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-4.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-5.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-6.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "FigCraft/jpg/run-7.jpg",
+    "bytes": 223564,
+    "sha256": "77073ecb936e4a0601f1d26b5217faee08c2782ea3be409bbccbaaf031b352b4",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-0.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-1.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-2.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-3.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-4.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-5.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-6.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/png/run-7.png",
+    "bytes": 211807,
+    "sha256": "371b98f31621fd417610618b36cb8edbb8a7e1d0f5a51644ab3cb4b562ce2468",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/svg/run-0.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-1.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-2.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-3.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-4.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-5.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-6.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/svg/run-7.svg",
+    "bytes": 48118,
+    "sha256": "a5789593f449528d23cb76d29b6e9999e8c33a8663550baa6c7538124d2418f5",
+    "textElements": 62,
+    "viewBox": "0 0 1440 900"
+  },
+  {
+    "file": "OpenPencil/pdf/run-0.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-1.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-2.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-3.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-4.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-5.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-6.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/pdf/run-7.pdf",
+    "bytes": 118036,
+    "sha256": "6931e354f02d27bf68b31a1688c9b6eb51ecc4fdfdfeccae1c106ffc0c9b7b93",
+    "pages": 1,
+    "points": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-0.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-1.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-2.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-3.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-4.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-5.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-6.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  },
+  {
+    "file": "OpenPencil/jpg/run-7.jpg",
+    "bytes": 170456,
+    "sha256": "c1a5ee6174c99f18749e90b2825a6d03813141ab8bb6a9dd0836c72406df9a3e",
+    "dimensions": [1440, 900]
+  }
+]

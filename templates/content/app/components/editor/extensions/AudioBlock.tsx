@@ -20,6 +20,7 @@ import {
   type ChangeEvent,
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -50,11 +51,14 @@ import {
   useWorkingCopyEditor,
 } from "@/lib/working-copies";
 
+import { useChatMedia } from "../chat-media";
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
 import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { audioUploadErrorMessage, uploadAudioFile } from "../image-upload";
+import { MediaDownloadsContext } from "../media-downloads";
 import { useEditorEditable } from "../useEditorEditable";
 import type { ContentAudioOptions } from "./AudioNode";
+import { BrokenMedia } from "./BrokenMedia";
 import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type AudioSourceTab = "upload" | "link";
@@ -159,6 +163,7 @@ export function AudioBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -183,7 +188,15 @@ export function AudioBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
-  const src = useFormMediaSrc(node.attrs.src as string);
+  const linkedSrc = useFormMediaSrc(node.attrs.src as string);
+  const chatMedia = useChatMedia();
+  // A page shown in a chat loads only what its media rules allow, and shows a
+  // placeholder for audio they refuse or that fails to load.
+  const src =
+    chatMedia && linkedSrc ? (chatMedia.src(linkedSrc) ?? "") : linkedSrc;
+  const [chatLoadFailed, setChatLoadFailed] = useState<string | null>(null);
+  const chatBroken =
+    !!chatMedia && !!linkedSrc && (!src || chatLoadFailed === src);
   const workingCopyEditor = useWorkingCopyEditor();
   const localMediaHidden =
     workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
@@ -544,6 +557,12 @@ export function AudioBlock({
     return <WorkingCopyMediaPlaceholder icon={<IconMusic size={20} />} />;
   }
 
+  if (chatBroken) {
+    return (
+      <BrokenMedia icon={IconMusic} label={t("editor.media.audioBroken")} />
+    );
+  }
+
   if (!src) {
     const showSourcePanel =
       isEditable &&
@@ -614,6 +633,7 @@ export function AudioBlock({
           controls
           preload="metadata"
           draggable={false}
+          onError={chatMedia ? () => setChatLoadFailed(src) : undefined}
           onDoubleClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -877,20 +897,24 @@ export function AudioBlock({
                 className="media-lightbox__toolbar"
                 aria-label={t("editor.media.audioView")}
               >
-                <button
-                  type="button"
-                  className="media-lightbox__toolbar-btn"
-                  aria-label={t("editor.media.downloadAudio")}
-                  onClick={() =>
-                    void downloadAudio(src, {
-                      started: t("editor.media.audioDownloadStarted"),
-                      opened: t("editor.media.openedAudioInNewTab"),
-                    })
-                  }
-                >
-                  <IconDownload size={17} />
-                </button>
-                <span className="media-lightbox__separator" aria-hidden />
+                {downloads ? (
+                  <>
+                    <button
+                      type="button"
+                      className="media-lightbox__toolbar-btn"
+                      aria-label={t("editor.media.downloadAudio")}
+                      onClick={() =>
+                        void downloadAudio(src, {
+                          started: t("editor.media.audioDownloadStarted"),
+                          opened: t("editor.media.openedAudioInNewTab"),
+                        })
+                      }
+                    >
+                      <IconDownload size={17} />
+                    </button>
+                    <span className="media-lightbox__separator" aria-hidden />
+                  </>
+                ) : null}
                 <button
                   type="button"
                   className="media-lightbox__toolbar-btn"

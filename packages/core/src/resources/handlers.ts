@@ -12,6 +12,7 @@ import { canUpdateAutomationResource } from "../automations/service.js";
 import { isUniqueViolation } from "../db/client.js";
 import { uploadFile } from "../file-upload/index.js";
 import { nameTaken, nextFreeName } from "../free-name/server.js";
+import { describeCron } from "../jobs/cron.js";
 import { parseJobResource } from "../jobs/frontmatter.js";
 import { getOrgContext } from "../org/context.js";
 import { canManageDeploymentWithoutOrg } from "../org/orgless-access.js";
@@ -32,6 +33,7 @@ import {
   importResourcePackSchema,
   default as importResourcePack,
 } from "./actions/import-resource-pack.js";
+import { canWriteSharedJob, isJobPath } from "./job-write-policy.js";
 import {
   getFrontmatterValue,
   getResourceKind,
@@ -62,11 +64,13 @@ import {
   resourcePutIfSnapshot,
   resourceDelete,
   resourceDeleteIfCurrent,
+  resourceDeleteSkillIfCurrent,
   resourceList,
   resourceListAccessible,
   resourceListOrganization,
   resourceMove,
   resourceMoveIfCurrent,
+  resourceMoveSkillIfCurrent,
   resourceStoredPathsTaken,
   resourceStoredSpellings,
   resourceEffectiveContext,
@@ -395,17 +399,6 @@ async function enrichTreeNodes(
   nodes: TreeNode[],
   orgId: string | null,
 ): Promise<void> {
-  let parseFn: typeof import("../jobs/scheduler.js").parseJobFrontmatter;
-  let describeFn: typeof import("../jobs/cron.js").describeCron;
-  try {
-    const scheduler = await import("../jobs/scheduler.js");
-    const cron = await import("../jobs/cron.js");
-    parseFn = scheduler.parseJobFrontmatter;
-    describeFn = cron.describeCron;
-  } catch {
-    return;
-  }
-
   for (const node of nodes) {
     if (node.type === "folder" && node.children) {
       await enrichTreeNodes(node.children, orgId);
@@ -419,11 +412,11 @@ async function enrichTreeNodes(
           node.resource.path.startsWith("jobs/") &&
           node.resource.path.endsWith(".md")
         ) {
-          const { meta } = parseFn(full.content);
+          const { meta } = parseJobResource(full.content);
           node.jobMeta = {
             schedule: meta.schedule,
             scheduleDescription: meta.schedule
-              ? describeFn(meta.schedule)
+              ? describeCron(meta.schedule)
               : undefined,
             enabled: meta.enabled,
             lastStatus: meta.lastStatus,
@@ -566,6 +559,13 @@ export async function handleCreateResource(event: any) {
   }
 
   const owner = await resolveOwner(event, body.shared);
+  if (
+    body.shared &&
+    !canWriteSharedJob(body.path, body.content ?? "", await resolveEmail(event))
+  ) {
+    setResponseStatus(event, 403);
+    return { error: "Shared job files must name you as their creator." };
+  }
 
   if (body.uniquePath) {
     const path = canonicalResourcePath(body.path);
@@ -714,6 +714,29 @@ export async function handleCreateResource(event: any) {
     return { error: "The file kept changing while it was created" };
   }
 
+  if (body.shared && isJobPath(body.path)) {
+    const email = await resolveEmail(event);
+    const orgId = organizationIdFromResourceOwner(owner);
+    const current = await resourceNamed(owner, body.path, { orgId });
+    const previous =
+      current ??
+      (orgId ? await resourceNamed(SHARED_OWNER, body.path, { orgId }) : null);
+    if (previous && !canWriteSharedJob(body.path, previous.content, email)) {
+      setResponseStatus(event, 403);
+      return { error: "Only the creator can replace a shared job file." };
+    }
+    const saved = await resourcePutIfSnapshot({
+      previous: current,
+      owner,
+      path: current?.path ?? body.path,
+      content: body.content ?? "",
+      mimeType: body.mimeType,
+      ...(writeOptions ? { options: writeOptions } : {}),
+    });
+    if (!saved) return resourcePathTaken(event, owner, body.path, false);
+    setResponseStatus(event, 201);
+    return withContentRevision(saved.resource);
+  }
   const resource = writeOptions
     ? await resourcePut(
         owner,
@@ -916,7 +939,16 @@ export async function handleUpdateResource(event: any) {
       setResponseStatus(event, 404);
       return { error: "Trashed skill not found" };
     }
-    const restored = await resourceMoveIfCurrent(existing, restorePath);
+    if (isInheritedAppDefault(existing, orgId)) {
+      setResponseStatus(event, 403);
+      return {
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      };
+    }
+    const restored = await resourceMoveSkillIfCurrent(existing, restorePath, {
+      orgId,
+    });
     if (!restored) {
       setResponseStatus(event, 409);
       return {
@@ -957,6 +989,40 @@ export async function handleUpdateResource(event: any) {
     !requestedPath || requestedPath === canonicalResourcePath(existing.path)
       ? existing.path
       : requestedPath;
+  if (
+    (existing.owner === SHARED_OWNER || existingOrganizationId) &&
+    (!canWriteSharedJob(nextPath, body.content ?? existing.content, email) ||
+      !canWriteSharedJob(existing.path, existing.content, email) ||
+      !canWriteSharedJob(nextPath, existing.content, email))
+  ) {
+    setResponseStatus(event, 403);
+    return { error: "Shared job files must name you as their creator." };
+  }
+  const sharedJob =
+    (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
+    isJobPath(nextPath);
+  const renamingSharedJob =
+    (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
+    isJobPath(existing.path) &&
+    nextPath !== existing.path;
+  if (
+    renamingSharedJob &&
+    (body.content !== undefined ||
+      body.mimeType !== undefined ||
+      body.metadata !== undefined)
+  ) {
+    setResponseStatus(event, 400);
+    return {
+      error:
+        "Rename the shared job first, then save changes in a separate request.",
+    };
+  }
+  if (sharedJob && !isJobPath(existing.path)) {
+    setResponseStatus(event, 400);
+    return {
+      error: "Create the shared job at the new path instead of moving it.",
+    };
+  }
   // The move and the content write are separate statements, so a conflict
   // found after the move would leave the resource renamed but not saved.
   if (checksRevision && nextPath !== existing.path) {
@@ -1128,6 +1194,17 @@ export async function handleUpdateResource(event: any) {
 
   if (!isLocalWorkspaceResource && nextPath !== existing.path) {
     try {
+      if (renamingSharedJob) {
+        const moved = await resourceMoveIfCurrent(existing, nextPath);
+        if (!moved) {
+          setResponseStatus(event, 409);
+          return {
+            error:
+              "The job or destination changed. Read it again before renaming.",
+          };
+        }
+        return withContentRevision(moved);
+      }
       await resourceMove(id, nextPath);
     } catch (error) {
       // Another write took the path between the check and the move.
@@ -1204,6 +1281,13 @@ export async function handleUpdateResource(event: any) {
           };
         },
         write: async ({ resource }) => {
+          if (
+            sharedJob &&
+            (resource.owner !== existing.owner ||
+              resource.path !== existing.path ||
+              !canWriteSharedJob(resource.path, resource.content, email))
+          )
+            return false;
           const written = await resourcePutIfSnapshot({
             previous: resource,
             owner: resource.owner,
@@ -1221,6 +1305,24 @@ export async function handleUpdateResource(event: any) {
     } catch (error) {
       return contractErrorResponse(event, error);
     }
+  }
+  if (sharedJob) {
+    const previous = existing;
+    const saved = await resourcePutIfSnapshot({
+      previous,
+      owner: existing.owner,
+      path: nextPath,
+      content: body.content ?? previous.content,
+      mimeType: body.mimeType ?? previous.mimeType,
+      ...(writeOptions ? { options: writeOptions } : {}),
+    });
+    if (!saved) {
+      setResponseStatus(event, 409);
+      return {
+        error: "The job changed while saving. Read it again before retrying.",
+      };
+    }
+    return withContentRevision(saved.resource);
   }
   const resource = writeOptions
     ? await resourcePut(
@@ -1287,7 +1389,14 @@ export async function handleDeleteResource(event: any) {
     };
   }
 
-  const trashSkill = getQuery(event).trashSkill === "true";
+  const query = getQuery(event);
+  const trashSkill = query.trashSkill === "true";
+  // Settings removes a skill as a whole; the file tree deletes one file. A
+  // move to Trash never deletes a folder, since Restore couldn't bring it back.
+  const deleteCurrent = (resource: Resource) =>
+    query.skillFolder === "true" && !trashSkill
+      ? resourceDeleteSkillIfCurrent(resource, { orgId })
+      : resourceDeleteIfCurrent(resource);
   if (trashSkill && restorePathForTrashedSkill(existing)) return { ok: true };
   if (trashSkill && (!isSkillPath(existing.path) || isLocalWorkspaceResource)) {
     setResponseStatus(event, 400);
@@ -1296,19 +1405,15 @@ export async function handleDeleteResource(event: any) {
 
   const deleted = trashSkill
     ? Boolean(
-        await resourceMoveIfCurrent(
+        await resourceMoveSkillIfCurrent(
           existing,
           `${SKILL_TRASH_PREFIX}${existing.id}/${existing.path}`,
+          { orgId },
         ),
       )
-    : existing.owner === SHARED_OWNER &&
-        sharedResourceOwner(orgId) !== SHARED_OWNER &&
-        isLegacyOrganizationWorkspaceFile(existing, orgId) &&
-        typeof existing.metadata === "string"
-      ? await resourceDeleteIfCurrent(existing)
-      : isLocalWorkspaceResource
-        ? await resourceDelete(id)
-        : await resourceDeleteIfCurrent(existing);
+    : isLocalWorkspaceResource
+      ? await resourceDelete(id)
+      : await deleteCurrent(existing);
   if (deleted && existingOrganizationId === orgId) {
     const legacy = await resourceGetByPath(SHARED_OWNER, existing.path, {
       orgId,
@@ -1318,7 +1423,7 @@ export async function handleDeleteResource(event: any) {
       isLegacyOrganizationWorkspaceFile(legacy, orgId) &&
       typeof legacy.metadata === "string"
     ) {
-      await resourceDeleteIfCurrent(legacy);
+      await deleteCurrent(legacy);
     }
   }
   if (!deleted) {
@@ -1384,6 +1489,10 @@ export async function handleUploadResource(event: any) {
     }
   }
   const owner = await resolveOwner(event, shared);
+  if (shared && isJobPath(path)) {
+    setResponseStatus(event, 403);
+    return { error: "Use the automation editor to create a shared job." };
+  }
 
   const isText =
     mimeType.startsWith("text/") || mimeType === "application/json";
@@ -1581,3 +1690,5 @@ export async function handleImportResourcePack(event: any) {
     return contractErrorResponse(event, err);
   }
 }
+
+export { assertCanEditShared, resolveOwner };

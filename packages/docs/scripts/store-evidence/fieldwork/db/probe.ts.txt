@@ -1,0 +1,3 @@
+import {chromium} from 'playwright'
+export const urls={"drawdb":"https://www.drawdb.app/editor","dbdiagram":"https://dbdiagram.io/d","graphviz":"https://dreampuf.github.io/GraphvizOnline/","mermaid":"https://mermaid.live/edit","excalidraw":"https://excalidraw.com/","tldraw":"https://www.tldraw.com/","lucidchart":"https://lucid.app/documents","posthog":"https://us.posthog.com/","amplitude":"https://app.amplitude.com/"}
+export const launch=()=>chromium.launch({executablePath:process.env.CHROME||undefined})

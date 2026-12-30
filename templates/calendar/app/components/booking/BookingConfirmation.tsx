@@ -36,11 +36,14 @@ export function BookingConfirmation({
         <h2 className="text-2xl font-semibold">
           {t("bookingLinks.bookingConfirmed")}
         </h2>
-        <p className="text-muted-foreground">
-          {booking.meetingLinkPending
-            ? t("bookingLinks.meetingDetailsPending")
-            : t("bookingLinks.confirmationSent")}
-        </p>
+        {(booking.meetingLinkPending ||
+          booking.confirmationEmailSent === true) && (
+          <p className="text-muted-foreground">
+            {booking.meetingLinkPending
+              ? t("bookingLinks.meetingDetailsPending")
+              : t("bookingLinks.confirmationSent")}
+          </p>
+        )}
       </div>
 
       <div className="w-full max-w-sm rounded-lg border border-border bg-card p-4 text-left space-y-2">

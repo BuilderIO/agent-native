@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "musescore",
+  "name": "MuseScore Studio",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "url": "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/LICENSE.txt"
+  },
+  "upstream": {
+    "repository": "https://github.com/musescore/MuseScore",
+    "tag": "v4.7.8",
+    "commit": "f40e076428f6d549a05bb20cba7ac155c449a057",
+    "macosDmg": {
+      "url": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124.dmg",
+      "sha256": "9d6f24d9cdf7293a1c6e9c5486e8f281ea18c91bf6794c48bc20ded255e63207",
+      "bytes": 207020503,
+      "bundleName": "MuseScore 4.app",
+      "bundleId": "org.musescore.MuseScore",
+      "shortVersion": "4.7.8",
+      "executableName": "mscore",
+      "teamId": "6EPAF2X3PR",
+      "checksumSource": "https://api.github.com/repos/musescore/MuseScore/releases/tags/v4.7.8",
+      "teamSource": "https://github.com/Installomator/Installomator/blob/main/fragments/labels/musescore.sh"
+    }
+  }
+}

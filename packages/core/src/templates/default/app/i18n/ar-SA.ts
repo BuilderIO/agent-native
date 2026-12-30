@@ -530,6 +530,7 @@ const messages = {
     inviteMembers: "دعوة أعضاء",
     appRolesOptional: "أدوار التطبيق",
     noAppRolesFound: "لم يتم العثور على أدوار",
+    appAccessFromOrgRole: "وصول كامل",
     notAssigned: "غير معيّن",
     appPermissions: "أذونات التطبيق",
     applications: "التطبيقات",

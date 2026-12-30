@@ -33,6 +33,9 @@ export interface ReviewReactionBarProps {
   canReact?: boolean | undefined;
   /** Set false to show existing chips without the react button. */
   showAddButton?: boolean | undefined;
+  showSingleCount?: boolean | undefined;
+  addButtonClassName?: string | undefined;
+  chipClassName?: string | undefined;
   choices?: readonly string[] | undefined;
   addReactionLabel?: string | undefined;
   /** Accessible name of a reaction chip, which shows only the emoji and count. */
@@ -45,6 +48,9 @@ export function ReviewReactionBar({
   reactions = [],
   canReact = false,
   showAddButton = true,
+  showSingleCount = false,
+  addButtonClassName,
+  chipClassName,
   choices = DEFAULT_REACTION_CHOICES,
   addReactionLabel = "Add reaction",
   reactionLabel = defaultReactionLabel,
@@ -64,8 +70,11 @@ export function ReviewReactionBar({
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              className="size-7 rounded-[8px] text-muted-foreground hover:text-foreground"
+              size="icon-sm"
+              className={cn(
+                "text-muted-foreground hover:text-foreground",
+                addButtonClassName,
+              )}
               aria-label={addReactionLabel}
             >
               <IconMoodSmile className="size-4" />
@@ -99,6 +108,7 @@ export function ReviewReactionBar({
             item.reactedByMe
               ? "border-primary"
               : "border-transparent hover:bg-secondary/70 disabled:hover:bg-secondary",
+            chipClassName,
           )}
           onClick={() => onReact(item.reaction, !item.reactedByMe)}
           aria-label={reactionLabel({
@@ -109,7 +119,9 @@ export function ReviewReactionBar({
           aria-pressed={item.reactedByMe}
         >
           <span aria-hidden="true">{item.reaction}</span>
-          {item.count >= 2 ? <span>{item.count}</span> : null}
+          {item.count >= 2 || showSingleCount ? (
+            <span>{item.count}</span>
+          ) : null}
         </button>
       ))}
     </div>

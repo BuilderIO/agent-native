@@ -235,6 +235,21 @@ function addCustomDateRange(
   return { sql: result, supported: true };
 }
 
+const CONDITIONAL_BLOCK = /\{\{\?(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g;
+const PLACEHOLDER = /\{\{(\w+)(:list)?\}\}/g;
+
+/** Every variable name `interpolate` reads from `text`. */
+export function placeholderNames(text: string): Set<string> {
+  const names = new Set<string>();
+  for (const [, name] of text.matchAll(CONDITIONAL_BLOCK)) {
+    if (name) names.add(name);
+  }
+  for (const [, name] of text.matchAll(PLACEHOLDER)) {
+    if (name) names.add(name);
+  }
+  return names;
+}
+
 export function interpolate(
   sql: string | undefined | null,
   vars: Record<string, string> = {},
@@ -277,9 +292,8 @@ export function interpolate(
     }
   }
 
-  const conditionalRe = /\{\{\?(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g;
   const withConditionals = sourceSql.replace(
-    conditionalRe,
+    CONDITIONAL_BLOCK,
     (_match, name, body) => {
       const value = vars[name];
       return value && value.length > 0 ? body : "";
@@ -289,26 +303,25 @@ export function interpolate(
   const escapeValue = options.googleSqlValues
     ? escapeGoogleSqlValue
     : escapeSqlValue;
+  // A placeholder can name a variable that `vars` doesn't set.
+  const lookup: Partial<Record<string, string>> = vars;
   // One pass, so a value that itself contains "{{x}}" is never re-expanded.
-  return withConditionals.replace(
-    /\{\{(\w+)(:list)?\}\}/g,
-    (_match, name, list) => {
-      const value = vars[name];
-      if (list) {
-        // Multi-select values are comma-joined in the URL, so an option value containing "," splits into two items.
-        const items = (value ?? "").split(",").filter(Boolean);
-        if (items.length === 0) return "__empty_list_filter__";
-        return items.map((item) => `'${escapeValue(item)}'`).join(", ");
-      }
-      if (
-        options.failClosedTimeVariables &&
-        isTimeVariable(name) &&
-        (value == null || value.length === 0)
-      ) {
-        return "__missing_dashboard_time_filter__";
-      }
-      if (value == null) return "";
-      return escapeValue(String(value));
-    },
-  );
+  return withConditionals.replace(PLACEHOLDER, (_match, name, list) => {
+    const value = lookup[name];
+    if (list) {
+      // Multi-select values are comma-joined in the URL, so an option value containing "," splits into two items.
+      const items = (value ?? "").split(",").filter(Boolean);
+      if (items.length === 0) return "__empty_list_filter__";
+      return items.map((item) => `'${escapeValue(item)}'`).join(", ");
+    }
+    if (
+      options.failClosedTimeVariables &&
+      isTimeVariable(name) &&
+      (value == null || value.length === 0)
+    ) {
+      return "__missing_dashboard_time_filter__";
+    }
+    if (value == null) return "";
+    return escapeValue(String(value));
+  });
 }

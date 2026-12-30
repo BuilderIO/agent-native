@@ -1,0 +1,692 @@
+{
+  "units": {
+    "rev:openclaw:title": {
+      "h": "e285bb7d7c92",
+      "t": "OpenClaw 2027 評測：免費的 Manus 替代方案"
+    },
+    "rev:openclaw:edition": {
+      "h": "4e8b174e218c",
+      "t": "文件檢視日期：2026 年 12 月"
+    },
+    "rev:openclaw:choice": {
+      "h": "46060514bf37",
+      "t": "可自行架設的免費 Manus 替代方案"
+    },
+    "rev:openclaw:reason": {
+      "h": "3ce4ba487794",
+      "t": "OpenClaw 自家的下載版本可以依排程執行工作，並將結果傳送到聊天應用程式。在您透過 Agent-Native 取得的 OpenClaw 版本中，無法使用排程任務與聊天應用程式連線。"
+    },
+    "rev:openclaw:headline": {
+      "h": "c61323bdc6e5",
+      "t": "完成的成果看起來如何？"
+    },
+    "rev:openclaw:body": {
+      "h": "8c04f29f7e1a",
+      "t": "**OpenClaw 可以將成果保存在對話旁邊。**在它的發票範例中，您可以對照自己的需求，檢查客戶清單和圖表。"
+    },
+    "rev:openclaw:result": {
+      "h": "b627a4f45cfa",
+      "t": "Manus 也會把完成檔案放在任務旁邊，並提供編輯器讓你自行更改簡報和網站。"
+    },
+    "rev:openclaw:snag": {
+      "h": "e666a1007ce8",
+      "t": "我們在 OpenClaw 文件中找不到類似的編輯器。如果您常需要手動進行最後修改，Manus 會更適合。"
+    },
+    "rev:openclaw:comparison": {
+      "h": "a13f72e12506",
+      "t": "功能：OpenClaw 能取代 Manus 嗎？"
+    },
+    "rev:openclaw:tradeoff": {
+      "h": "452d5b0d9957",
+      "t": "**您在此安裝的版本會關閉排程和聊天應用程式；OpenClaw 自行提供的下載版本則包含這兩項功能。** Manus 的文件說明了如何在應用程式中編輯投影片和網站，但 OpenClaw 的指南中沒有提到類似的編輯器。"
+    },
+    "rev:openclaw:takeaway": {
+      "h": "ef68ba2bdb75",
+      "t": "**如果需要重複執行的工作，請選 OpenClaw 自行提供的下載版本。**Agent-Native 版本關閉了排程功能。託管模型的費用依模型差異很大，從低成本模型約每週 25¢，到昂貴模型一位使用者第一天就花了約 $500。\n\n**如果你需要在筆記型電腦休眠時工作仍能繼續，就留在 Manus**，而你又沒有其他電腦可以開著。Manus 會在雲端執行這些工作。"
+    },
+    "rev:openclaw:feedback": {
+      "h": "39d7f9a65e2e",
+      "t": "功能表參考了兩家廠商的文件，以及 Agent-Native 版 OpenClaw 的公開設定。發票和旅行的聊天內容是 OpenClaw 的範例。Manus 的圖片來自其指南。"
+    },
+    "rev:openclaw:activity": {
+      "h": "557e5bd2b0d8",
+      "t": "**從 2026 年 6 月到 11 月，OpenClaw 的公開程式碼每月變更超過 7,000 次。**"
+    },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "t": "OpenClaw 會在您管理的電腦上執行 AI 助理，您選擇的版本會決定它能否依排程工作。"
+    },
+    "rev:openclaw:v.intro": {
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** 讓你在自己的電腦上執行 AI 助理，並能以一般檔案編輯其記憶。若需要排程任務，請從其開發者處取得 OpenClaw。"
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "t": "**完整版可以將更新傳送到聊天應用程式。**OpenClaw 文件說明了與 WhatsApp、iMessage 和 Discord 的連線方式。"
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "b89af00ab0f0",
+      "t": "**您可以選擇模型的執行位置。**模型可以在您自己的電腦上執行，也可以在您選擇的服務商處執行。"
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "t": "**您可以查看並編輯它的記憶。**OpenClaw 會將筆記保存在您掌控的檔案中，因此您可以用版本控制追蹤變更。"
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "2ada48748ff8",
+      "t": "**這裡的版本功能有所精簡。**Agent-Native 版本關閉了排程和聊天應用程式。模型使用費由您支付，也由您決定助理可以存取哪些內容。"
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "7f6cfc6da40c",
+      "t": "**「Ask me」仍允許編輯工作資料夾。**它可以修改其中的檔案，而排程工作有各自的權限。"
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "f2c369c8f737",
+      "t": "**您需要維護電腦並安裝更新。**排程工作需要電腦保持開機；一位已停止使用的使用者表示：「每次更新都會有東西出問題。」"
+    },
+    "rev:openclaw:v.bad[3]": {
+      "h": "eca4f1ad92ce",
+      "t": "**您需要自行完成最後的調整。**Manus 內建可在畫面上編輯投影片和網站的工具，而我們在 OpenClaw 的文件中沒有找到相當的視覺化編輯器。"
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
+    },
+    "rev:openclaw:method[0][0]": {
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw 在排程或聊天應用程式方面未得分，因為您在此安裝的版本會停用這兩項功能。"
+    },
+    "rev:openclaw:method[1][0]": {
+      "h": "dff7fb960afc",
+      "t": "Manus 的部落格和 Homebrew 顯示，12 個月中有至少 11 個月都有更新。我們無法確認一月的更新是否送達所有人。"
+    },
+    "rev:openclaw:method[2][0]": {
+      "h": "650742775936",
+      "t": "Claude 草擬了這篇評測，GPT 進行編輯，Gemini 和 Muse 協助整理使用者回報。它們的開發商 Anthropic、OpenAI、Google 和 Meta 都提供與 OpenClaw 和 Manus 競爭的助理。"
+    },
+    "rev:openclaw:compat.heading": {
+      "h": "43650bdaa11b",
+      "t": "可以把 Manus 的工作成果帶過來嗎？"
+    },
+    "rev:openclaw:compat.body": {
+      "h": "11628d40169a",
+      "t": "**第三方技能由使用者發布，並以你助理的存取權執行。**OpenClaw 自己的文件警告，即使是「Ask me」也允許編輯工作資料夾內的檔案，而排程工作則以獨立權限執行。"
+    },
+    "rev:openclaw:compat.evidence": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 技能的運作方式"
+    },
+    "rev:openclaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要準備的項目"
+    },
+    "rev:openclaw:compat.table.takeaway": {
+      "h": "068a04b499d7",
+      "t": "您可以保留 Manus 製作的檔案。若要依排程執行相同工作，您需要 OpenClaw 自家的下載版本，並花時間重新設定。"
+    },
+    "rev:openclaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:openclaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用前須知"
+    },
+    "rev:openclaw:compat.table.row[0].c[0]": {
+      "h": "8addc0ccba60",
+      "t": "手動下載"
+    },
+    "rev:openclaw:compat.table.row[0].c[1]": {
+      "h": "e04bc0017823",
+      "t": "將 Manus 的檔案下載到 OpenClaw 的工作資料夾；已完成的報告不會包含產生該報告的任務。"
+    },
+    "rev:openclaw:compat.table.row[1].c[0]": {
+      "h": "8df539ea23b8",
+      "t": "10 個中有 8 個完全相符"
+    },
+    "rev:openclaw:compat.table.row[1].c[1]": {
+      "h": "fe51cd8699b1",
+      "t": "OpenClaw 讀取了 Anthropic 的全部 10 個本機技能檔案。它省略了兩份描述最後的換行，但保留了所有說明。我們沒有執行這些技能，也沒有將它們從 Manus 移過來。"
+    },
+    "rev:openclaw:compat.table.row[2].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "必須重新設定"
+    },
+    "rev:openclaw:compat.table.row[2].c[1]": {
+      "h": "0aa5fa2dbb79",
+      "t": "**請重新連結帳戶並再次設定排程**；Agent-Native 版本會關閉排程和聊天應用程式。"
+    },
+    "rev:openclaw:story:research.heading": {
+      "h": "587f38c777dc",
+      "t": "OpenClaw 能比對旅遊成本並追蹤票價嗎？"
+    },
+    "rev:openclaw:story:research.b[0].t[0]": {
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw 在比對兩趟旅程之後，還能持續追蹤票價。**它的文件展示了 Victoria 和 Vancouver 的費用比對，隨後在價格下跌時發出警示。"
+    },
+    "rev:openclaw:story:research.b[1].t[0]": {
+      "h": "56a8fd8ab9f3",
+      "t": "Manus 內建可在畫面上編輯投影片和網站的工具；我們在 OpenClaw 中沒有找到相當的視覺化編輯器。"
+    },
+    "rev:openclaw:story:research.b[2].img[0].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw 聊天中有一個表格，比較維多利亞和溫哥華的費用，之後還會在票價下降時發出通知"
+    },
+    "rev:openclaw:story:research.b[3].t[0]": {
+      "h": "d1fddd5b386f",
+      "t": "如果您想在聊天應用程式中收到後續票價通知，就需要 OpenClaw 自行提供的下載版本，以及一台保持開機的電腦。"
+    },
+    "rev:openclaw:story:research.b[4].t[0]": {
+      "h": "73b27ac8c97f",
+      "t": "研究品質和速度取決於你連接的模型。"
+    },
+    "rev:openclaw:story:research.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:openclaw:story:research.credit[1]": {
+      "h": "df54d2ca3089",
+      "t": "一位使用 OpenClaw 進行市場研究的人"
+    },
+    "rev:openclaw:story:research.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openclaw:story:research.credit[3]": {
+      "h": "4508749a11f9",
+      "t": "OpenClaw 自家的範例：比較兩趟行程，接著追蹤票價"
+    },
+    "rev:openclaw:story:research.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:openclaw:story:schedules.heading": {
+      "h": "7c6c7de8c905",
+      "t": "它能自動執行每週工作嗎？"
+    },
+    "rev:openclaw:story:schedules.b[0].t[0]": {
+      "h": "2d2f4721cb5f",
+      "t": "完整版可以排程定期工作，並將結果傳送到聊天；**Agent-Native 版本則會停用排程。**Manus 免費方案包含兩個排程。"
+    },
+    "rev:openclaw:story:schedules.b[1].img[0].alt": {
+      "h": "52395d45a112",
+      "t": "OpenClaw 每週望遠鏡新聞自動化，排程在週一早上執行並傳送到聊天，目前尚未有活動"
+    },
+    "rev:openclaw:story:schedules.b[2].t[0]": {
+      "h": "e38792ed824f",
+      "t": "有位使用者每天早上透過 OpenClaw 查詢白銀價格。我們自己沒有連續執行排程工作滿一整週。"
+    },
+    "rev:openclaw:story:schedules.b[3].t[0]": {
+      "h": "bc3317f81b22",
+      "t": "OpenClaw 建議排程工作使用持續開機的電腦。"
+    },
+    "rev:openclaw:story:schedules.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:openclaw:story:schedules.credit[1]": {
+      "h": "12793a046705",
+      "t": "每天透過 OpenClaw 查詢價格的人"
+    },
+    "rev:openclaw:story:schedules.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openclaw:story:schedules.credit[3]": {
+      "h": "cd706bda4b53",
+      "t": "OpenClaw 排程的運作方式"
+    },
+    "rev:openclaw:story:schedules.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openclaw:story:schedules.credit[5]": {
+      "h": "af9acd4bba4a",
+      "t": "Manus 提供三種自動啟動工作的方式"
+    },
+    "rev:openclaw:story:schedules.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:permissions.heading": {
+      "h": "17aabdb88d41",
+      "t": "OpenClaw 不用詢問就能做多少事？"
+    },
+    "rev:openclaw:story:permissions.b[0].t[0]": {
+      "h": "54337547e17a",
+      "t": "使用 Full access 時，助理可以變更檔案並執行指令，不必先詢問。**選擇「Read only」，即可限制檔案工具只能讀取，不能編輯。**"
+    },
+    "rev:openclaw:story:permissions.b[2].t[0]": {
+      "h": "015a8f7e7083",
+      "t": "**「詢問我」仍允許進行部分變更。**它可以編輯工作資料夾中的檔案，也可以執行您先前已允許的指令。"
+    },
+    "rev:openclaw:story:permissions.b[3].t[0]": {
+      "h": "dbbb8135b55f",
+      "t": "**排程工作有各自的權限。**一位使用者說，助理在幾分鐘內就將行銷預算花在假粉絲身上。"
+    },
+    "rev:openclaw:story:permissions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:openclaw:story:permissions.credit[1]": {
+      "h": "b711128ff3bd",
+      "t": "OpenClaw 的權限設定"
+    },
+    "rev:openclaw:story:permissions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openclaw:story:permissions.credit[3]": {
+      "h": "6ca98a2c1cb8",
+      "t": "OpenClaw 的誘導指令說明"
+    },
+    "rev:openclaw:story:permissions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openclaw:story:permissions.credit[5]": {
+      "h": "ee293b9ef79a",
+      "t": "一位使用者使用行銷預算的經驗"
+    },
+    "rev:openclaw:story:permissions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:openclaw:story:skills.heading": {
+      "h": "76910e9367d4",
+      "t": "我能在 OpenClaw 中重複使用 Manus 技能嗎？"
+    },
+    "rev:openclaw:story:skills.b[0].t[0]": {
+      "h": "3963bc248715",
+      "t": "**可以，如果您習慣在文字檔中撰寫指示。**OpenClaw 和 Manus 的文件都提到名為 SKILL.md 的檔案。"
+    },
+    "rev:openclaw:story:skills.b[1].t[0]": {
+      "h": "8df0f64c295c",
+      "t": "簡單的指示很適合做為起點。如果某個步驟會呼叫只有 Manus 才有的工具，您就需要改寫它。"
+    },
+    "rev:openclaw:story:skills.b[2].img[0].alt": {
+      "h": "48fece188d19",
+      "t": "OpenClaw Skills 頁面，顯示已安裝的 58 項技能，以及整合、自動化和研究等分類"
+    },
+    "rev:openclaw:story:skills.b[3].t[0]": {
+      "h": "2958d85eec79",
+      "t": "使用 Manus 時，您也可以透過描述需求來建立技能；如果您從未寫過這類指示，這樣會更容易上手。"
+    },
+    "rev:openclaw:story:skills.b[4].t[0]": {
+      "h": "4cbc5c30c92d",
+      "t": "任何人都可以發布技能。OpenClaw 自己的建議是，啟用前先閱讀別人寫的技能。"
+    },
+    "rev:openclaw:story:skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:openclaw:story:skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 技能的運作方式"
+    },
+    "rev:openclaw:story:skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:openclaw:story:skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus 可讓您透過描述需求來建立技能，或上傳技能"
+    },
+    "rev:openclaw:story:skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:openclaw:qa[0][0]": {
+      "h": "2dd7bcde5c4f",
+      "t": "OpenClaw 安全嗎？"
+    },
+    "rev:openclaw:qa[0][1]": {
+      "h": "cb6a1888f797",
+      "t": "**使用獨立的電腦或使用者帳戶，並且只開放它需要的檔案。**啟用任何第三方技能前請先詳讀內容，其中可能包含指令碼。文件記載，「Read only」會在該聊天中封鎖檔案編輯和指令，而排程工作則使用獨立權限。"
+    },
+    "rev:openclaw:qa[0][2]": {
+      "h": "6acd1f1ad09b",
+      "t": "OpenClaw 安全性"
+    },
+    "rev:openclaw:qa[1][0]": {
+      "h": "55ed67ce237d",
+      "t": "OpenClaw 要付費嗎？"
+    },
+    "rev:openclaw:qa[1][1]": {
+      "h": "200f1842a3c9",
+      "t": "**這款應用程式免費，但託管模型按使用量收費。**一個人回報，設定約花 $10 後，小工作約每週 25¢，另一人用昂貴模型第一天就花了約 $500。"
+    },
+    "rev:openclaw:qa[1][2]": {
+      "h": "1936ea27ee84",
+      "t": "每週花 25¢ 的使用回報"
+    },
+    "rev:openclaw:qa[2][0]": {
+      "h": "b7fb55e70e74",
+      "t": "OpenClaw 能在 Windows 上執行嗎？"
+    },
+    "rev:openclaw:qa[2][1]": {
+      "h": "c89c238660a5",
+      "t": "**可以，也支援 Mac 和 Linux。**"
+    },
+    "rev:openclaw:qa[2][2]": {
+      "h": "94c548706ca2",
+      "t": "OpenClaw 說明文件"
+    },
+    "rev:openclaw:qa[3][0]": {
+      "h": "d5fda842c11f",
+      "t": "電腦進入睡眠時，OpenClaw 還能運作嗎？"
+    },
+    "rev:openclaw:qa[3][1]": {
+      "h": "d01aa92166b5",
+      "t": "**不行。**請在會持續開機的電腦或租用的伺服器上執行。"
+    },
+    "rev:openclaw:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "t": "在另一台機器上執行 OpenClaw"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus 免費方案每天提供 300 點數、每月最多 1,500 點數，可用於最輕量的模型。Pro 方案每月 $20 起，提供 4,000 點數；年繳可享 17% 折扣。資料查核日期：2026 年 12 月。"
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "查看 Manus 替代方案"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus 左側列出已完成的檔案，右側顯示兩人在花園裡的影片"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Manus 模型選單中有四種選擇，旁邊列出可連接的外部模型服務商"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化等選項"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "可以重複使用 Manus 技能中的指示嗎？"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "兩家開發者都有說明 SKILL.md 格式。**一般指示可以沿用到 OpenClaw。**請檢查其中是否呼叫只有 Manus 提供的工具，這些部分需要改寫。"
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus Skills 頁面，選單中提供 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 技能的運作方式"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus 可讓您透過描述需求來建立技能，或上傳技能"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "t": "我們尚未測試過去的任務、指示和設定能否順利轉移到這些助理。"
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "rev:openclaw:story:browser-and-models.heading": {
+      "h": "f4b023e651ba",
+      "t": "OpenClaw 可以使用您瀏覽器的登入狀態或本機模型嗎？"
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[0]": {
+      "h": "8d8d7431039b",
+      "t": "**可以。預設會使用自己的瀏覽器設定檔，也讓您選擇本機或代管模型。**您也可以"
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[1]": {
+      "h": "e26aa8482dbf",
+      "t": "透過兩種方式連接自己的 Chrome"
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[2]": {
+      "h": "6a3be044ca73",
+      "t": "，但只有其中一種會在每次工作階段開始前詢問；Manus 的瀏覽器擴充功能則每次都會詢問。"
+    },
+    "rev:openclaw:story:browser-and-models.b[1].t[0]": {
+      "h": "2cc6304713fb",
+      "t": "在模型方面，使用者表示速度和成本之間取捨很大。筆電若沒有合適的設定，本機模型可能會很慢；即使提示很短，頂尖代管模型也可能很快耗掉大量 token。"
+    },
+    "rev:openclaw:story:browser-and-models.b[2].t[0]": {
+      "h": "bccb540b1612",
+      "t": "Agent-Native 版本會將閘道限制在 loopback，並使用 token 驗證；狀態會存在自己的資料夾，不會動到現有的 OpenClaw 設定。排程、聊天頻道、hooks、Tailscale 和自動更新也都已停用。"
+    },
+    "rev:openclaw:story:browser-and-models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:openclaw:story:browser-and-models.credit[1]": {
+      "h": "fb15251283c6",
+      "t": "OpenClaw 瀏覽器設定檔"
+    },
+    "rev:openclaw:story:browser-and-models.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openclaw:story:browser-and-models.credit[3]": {
+      "h": "74acbf5bf35b",
+      "t": "Agent-Native OpenClaw 本機啟動設定"
+    },
+    "rev:openclaw:story:browser-and-models.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:openclaw:qa[4][0]": {
+      "h": "5d31f229ee8e",
+      "t": "可以在 OpenClaw 加入缺少的工具嗎？"
+    },
+    "rev:openclaw:qa[4][1]": {
+      "h": "0941dc7b7b7f",
+      "t": "**「Check before sending」和「Copy a handoff」這兩個模組已可直接使用。**「Check before sending」會暫停符合高風險 shell、git、憑證或發布模式的提示；「Copy a handoff」則會建立可編輯的摘要，內容包括您的第一個請求和最近兩輪對話，並遮蔽系統辨識出的機密資訊。"
+    },
+    "rev:openclaw:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "什麼是模組"
+    },
+    "rev:openclaw:rep:fb[0].love": {
+      "h": "c864ae8ece5d",
+      "t": "**探索構想並深入研究主題。**"
+    },
+    "rev:openclaw:rep:fb[0].miss": {
+      "h": "95998b5df32d",
+      "t": "**更可預期的點數花費**與更可靠的結論。"
+    },
+    "rev:openclaw:rep:fb[0].q[0].text": {
+      "h": "282e671dd024",
+      "t": "它是更出色的研究代理。拿來做其他用途是在浪費它的長處。"
+    },
+    "rev:openclaw:rep:fb[0].q[0].source": {
+      "h": "71c8ab518231",
+      "t": "Bluesky，2026 年 5 月"
+    },
+    "rev:openclaw:rep:fb[0].q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "Manus 當然在這上面包了一層，還加了某種 token 系統，但最後變得很貴"
+    },
+    "rev:openclaw:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:openclaw:rep:fb[0].q[2].text": {
+      "h": "89b8baed7576",
+      "t": "Manus 做了研究，但它的結論……有時至少可以說很奇怪。"
+    },
+    "rev:openclaw:rep:fb[0].q[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "rev:openclaw:rep:fb[1].love": {
+      "h": "944377c9c2a1",
+      "t": "完全由使用者掌控的**日常規劃與個人記憶**。"
+    },
+    "rev:openclaw:rep:fb[1].miss": {
+      "h": "5f4ed124b24a",
+      "t": "**更穩定的輸出結果**，不必反覆微調或負擔高昂的模型費用。"
+    },
+    "rev:openclaw:rep:fb[1].q[0].text": {
+      "h": "4107fe4e7e36",
+      "t": "現在每週大約花 25¢"
+    },
+    "rev:openclaw:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:openclaw:rep:fb[1].q[1].text": {
+      "h": "4566d9f1579d",
+      "t": "我用了 OpenClaw bot 大約一個月，目前相當滿意。"
+    },
+    "rev:openclaw:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "rev:openclaw:rep:fb[1].q[2].text": {
+      "h": "8acc02fc683e",
+      "t": "在 openclaw 裡，有時候要跟模型周旋，真的讓人筋疲力盡。你選的主要模型要在智慧程度和成本之間取得平衡。大多時候還算平衡，直到某天不再平衡。"
+    },
+    "rev:openclaw:rep:fb[1].q[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "rev:openclaw:rep:fb[1].q[3].text": {
+      "h": "29eb125bf29a",
+      "t": "花了我大約 $500"
+    },
+    "rev:openclaw:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:openclaw:note:research-many": {
+      "h": "ea83c4e9de62",
+      "t": "兩款應用程式都能把大型工作分配給多個助手。"
+    },
+    "rev:openclaw:note:mcp": {
+      "h": "49d336e49a9d",
+      "t": "兩款應用程式都能透過 MCP 連接外部工具。MCP 是用來連接工具的共通標準。"
+    },
+    "rev:openclaw:note:local-files": {
+      "h": "b38f8ca7fb27",
+      "t": "Manus 需要搭配桌面應用程式才能做到這點。OpenClaw 可以處理您電腦上的檔案。"
+    },
+    "rev:openclaw:note:signed-in-sites": {
+      "h": "f251a5247373",
+      "t": "Manus 使用瀏覽器擴充功能，並會在每個工作階段開始前請您核准。OpenClaw 可以透過兩種方式使用自己的 Chrome，只有其中一種會先詢問。"
+    },
+    "rev:openclaw:note:slides-websites": {
+      "h": "dcd872a81872",
+      "t": "OpenClaw 可以寫入檔案，但沒有可視化的檔案編輯器。"
+    },
+    "rev:openclaw:note:schedules": {
+      "h": "aa6394a92766",
+      "t": "Manus 免費方案允許設定兩個排程。從 OpenClaw 自家網站取得的版本可以執行排程工作。Agent-Native 版本已停用排程。"
+    },
+    "rev:openclaw:note:chat-apps": {
+      "h": "8bba2d950602",
+      "t": "Manus 可以透過 Telegram、Slack 和電子郵件接收請求。從 OpenClaw 自家網站取得的版本可以透過聊天應用程式接收請求。Agent-Native 版本的 OpenClaw 已停用聊天應用程式。"
+    },
+    "rev:openclaw:note:laptop-closed": {
+      "h": "3b10c7b603a1",
+      "t": "OpenClaw 需要持續開機的裝置。請在伺服器或另一台電腦上執行。"
+    },
+    "rev:openclaw:note:separate-browser": {
+      "h": "d6ca60ecfa60",
+      "t": "Manus 會在自己的雲端電腦上瀏覽網頁。OpenClaw 則使用自己的瀏覽器設定檔。"
+    },
+    "rev:openclaw:note:skills": {
+      "h": "0ebfb8e4fb39",
+      "t": "Manus 和 OpenClaw 都以相同的開放格式儲存技能。若技能依賴 Manus 工具，就需要修改。"
+    },
+    "rev:openclaw:note:other-models": {
+      "h": "2425a6749981",
+      "t": "在 Manus 中，您可以加入自己的開發者金鑰，目前仍處於 beta。在 OpenClaw 中，您可以自行選擇模型。"
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "它為我們 WhatsApp 群組中的每個人張貼了每日行程，並處理了我作為負責訂「朋友群」旅行的人最討厭的所有「雜事」。"
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "4566d9f1579d",
+      "t": "我用 OpenClaw 機器人大約一個月了，一直相當滿意。"
+    },
+    "hl:openclaw[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, March 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "主要來說，它就是我透過 WhatsApp 存取的主要日常 LLM，但記憶不是鎖在特定廠商那裡，而是存放在版本控制中，讓我可以讀取和編輯。"
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "8acc02fc683e",
+      "t": "有時在 openclaw 裡跟模型搏鬥令人疲憊。你選的主要模型是智慧與成本之間的平衡。大部分時間平衡得不錯，直到失衡為止。"
+    },
+    "hl:openclaw[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, March 2026"
+    },
+    "hl:openclaw[4].text": {
+      "h": "e619becf9268",
+      "t": "嗯，我還是想用它，但我第一次試 openclaw + opus 的那天，花了我約 ~$500…"
+    },
+    "hl:openclaw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "我們無法確認當時啟用了哪些權限。"
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus 技能頁面，選單中有 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "OpenClaw 權限選單，提供 Agent default、Read only、Ask me、Auto-review 和 Full access 選項"
+    },
+    "rev:openclaw:perf": {
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "虛構示範工作區的 Linux 終端機中，cat 顯示 demo-notes SKILL.md 檔案，openclaw skills info demo-notes 在本機辨識該技能且不執行任何內容，然後 clear 回到乾淨的提示字元"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "隔離本機設定檔中的 OpenClaw Settings Models 頁面，顯示包括 OpenAI、Anthropic、Google 和 Copilot 在內的 15 個未連線的託管提供商，位於用於 Ollama 和 llmman 的本機 Pull a Model 部分之上，未連線任何帳戶也未傳送任何提示"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "模型設定"
+    }
+  }
+}

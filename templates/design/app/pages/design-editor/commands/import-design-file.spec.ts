@@ -318,6 +318,25 @@ describe("runImportDesignFile", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
+  it("names the layers a .fig import left out", async () => {
+    const translate = vi.fn((key: string) => key);
+    const { args } = setup({
+      importFigInBrowser: vi.fn(async () => ({
+        ...imported,
+        skippedLayers: ["Note", "Arrow", "Logo", "Line"],
+      })),
+    });
+
+    await runImportDesignFile({ ...args(kiwiFile(1024)), t: translate });
+
+    expect(translate).toHaveBeenCalledWith(
+      "designEditor.import.figImportLayersSkippedWarning",
+      { count: "4", names: "Note, Arrow, Logo, …" },
+    );
+    expect(toastMock.warning).toHaveBeenCalledTimes(1);
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
+
   it("imports a standalone HTML file", async () => {
     const { deps, onImported, args } = setup();
     const file = new File(["<main>Hello</main>"], "page.html");

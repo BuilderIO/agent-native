@@ -16,7 +16,7 @@ A2A es el sustrato para la delegación entre aplicaciones en este marco, sobre t
 Conceptos clave:
 
 - **Tarjeta de agente**: metadatos públicos en `/.well-known/agent-card.json` que describen skills y sus capacidades
-- **JSON-RPC**: las aplicaciones nativas del agente utilizan `POST /_agent-native/a2a`; los pares externos/heredados pueden usar `POST /a2a`
+- **JSON-RPC**: las aplicaciones Agent-Native utilizan `POST /_agent-native/a2a`; los pares externos/heredados pueden usar `POST /a2a`
 - **Tareas**: cada mensaje crea una tarea con un ciclo de vida (enviado, en funcionamiento, completado, fallido, cancelado)
 - **Autenticación de portador JWT**: la producción de A2A requiere `A2A_SECRET` o un `apiKeyEnv` heredado explícito
 
@@ -101,10 +101,10 @@ export default defineNitroPlugin((nitro) => {
 Esto monta:
 
 - `GET /.well-known/agent-card.json`: metadatos de descubrimiento públicos.
-- `POST /_agent-native/a2a`: punto final JSON-RPC nativo del agente principal.
+- `POST /_agent-native/a2a`: punto final JSON-RPC Agent-Native principal.
 - `POST /_agent-native/a2a/_process-task`: ruta interna del procesador asíncrono, firmada con `A2A_SECRET`.
 
-El cliente también recurre a `/a2a` para agentes externos que exponen la ruta heredada/simple. Las implementaciones nativas del agente de producción deben configurar `A2A_SECRET`; sin él, los tiempos de ejecución alojados no se cierran en lugar de aceptar trabajo remoto no autenticado.
+El cliente también recurre a `/a2a` para agentes externos que exponen la ruta heredada/simple. Las implementaciones Agent-Native de producción deben configurar `A2A_SECRET`; sin él, los tiempos de ejecución alojados no se cierran en lugar de aceptar trabajo remoto no autenticado.
 
 ## Tarjeta de agente {#agent-card}
 
@@ -523,7 +523,7 @@ const handler = createAnthropicManagedAgentsHandler({
 
 ## Invocación programática del espacio de trabajo {#programmatic-invoke}
 
-Para espacios de trabajo nativos del agente, prefiera el asistente `agentNative` cuando utilice código o
+Para espacios de trabajo Agent-Native, prefiera el asistente `agentNative` cuando utilice código o
 La aplicación sin cabeza necesita descubrir aplicaciones hermanas e invocarlas por ID, nombre o
 URL. Utiliza las mismas primitivas de descubrimiento e invocación A2A que
 Comandos `agent-native agents` y `agent-native invoke` CLI.
@@ -544,7 +544,7 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 
 Utilice esto para miniaplicaciones componibles: Dispatch o una aplicación de Orchestrator descubre
 hermanos del espacio de trabajo, luego invoca la aplicación especializada propietaria del proveedor,
-conjunto de datos o flujo de trabajo. En aplicaciones nativas del agente de producción, configure `A2A_SECRET` en cada
+conjunto de datos o flujo de trabajo. En aplicaciones Agent-Native de producción, configure `A2A_SECRET` en cada
 entorno de la aplicación y pasar la identidad de la persona que llama (`userEmail`) para que las llamadas salientes sean
 firmado como tokens al portador JWT. Utilice `apiKeyEnv` solo para pares externos heredados que
 espera un token de portador estático. Utilice actions local en lugar de invocarse a sí mismo.
@@ -629,7 +629,7 @@ Las tareas persisten en la tabla `a2a_tasks` SQL y se pueden recuperar más tard
 
 ## Seguridad {#security}
 
-Configure `A2A_SECRET` en cada aplicación de producción que llame o reciba tráfico A2A. Las personas que llaman desde el agente nativo firman tokens de portador JWT con este secreto para que los receptores puedan verificar la identidad de la persona que llama antes de que comience el ciclo del agente.
+Configure `A2A_SECRET` en cada aplicación de producción que llame o reciba tráfico A2A. Las personas que llaman desde Agent-Native firman tokens de portador JWT con este secreto para que los receptores puedan verificar la identidad de la persona que llama antes de que comience el ciclo del agente.
 
 Para pares externos que todavía usan un token estático compartido, establezca `apiKeyEnv` en su configuración con el nombre de una variable de entorno que contenga el token de portador esperado:
 

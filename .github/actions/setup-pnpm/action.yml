@@ -17,6 +17,10 @@ inputs:
     description: Node version to install.
     required: false
     default: "22"
+  docs-build:
+    description: Use the production docs Node version and restore its generated images.
+    required: false
+    default: "false"
   install:
     description: >-
       `full` runs `pnpm install --frozen-lockfile`. `no-scripts` adds
@@ -26,18 +30,22 @@ inputs:
     default: full
   filter:
     description: >-
-      A workspace project to install alone (`pnpm install --filter`), for jobs
-      that only run that project's own tools. Empty installs the workspace.
+      Space-separated workspace projects to install alone (`pnpm install
+      --filter`), for jobs that only run those projects' own tools. Empty
+      installs the workspace.
     required: false
     default: ""
   restore-dist-cache:
     description: >-
       Restore packages/*/dist and tsbuildinfo before installing. Must happen
-      before the install so the postinstall build chain finds the cached dist
-      instead of rebuilding it; that ordering is the reason this lives here
-      rather than in the calling workflow.
+      before the install so postinstall can rebuild incrementally.
     required: false
     default: "false"
+
+  ci-bundles:
+    description: Read the exact Actions and Pinpoint bundles in test lanes, or publish them after a full install.
+    required: false
+    default: "off"
 
   native-canvas-deps:
     description: >-
@@ -67,16 +75,52 @@ runs:
 
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
-        node-version: ${{ inputs.node-version }}
+        # The image generator keys entries on the exact Node version.
+        node-version: ${{ inputs.docs-build != 'true' && inputs.node-version || '' }}
+        node-version-file: ${{ inputs.docs-build == 'true' && '.nvmrc' || '' }}
+
+    - name: Restore docs images
+      if: inputs.docs-build == 'true'
+      continue-on-error: true
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: packages/docs/.generated/image-cache
+        key: docs-images-v1-latest
+        restore-keys: docs-images-v1-
 
     - name: Restore dist + tsBuildInfo cache
       if: inputs.restore-dist-cache == 'true'
-      uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      id: dist
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           packages/*/dist
           packages/*/node_modules/.cache/tsbuildinfo
         key: dist-${{ hashFiles('packages/*/src/**', 'packages/*/package.json', 'scripts/prebuild-workspace-packages.ts', 'pnpm-lock.yaml') }}
+        # A prefix match helps PRs rebuild incrementally, but can carry deleted files into a shared cache.
+        restore-keys: ${{ github.ref != 'refs/heads/main' && 'dist-' || '' }}
+
+    - name: Identify test bundle inputs
+      id: bundles
+      if: inputs.ci-bundles != 'off' && inputs.install == 'full' && inputs.filter == '' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        # Pinpoint loads Core at runtime via an external require. Neither tsup build bundles workspace packages.
+        # Tree IDs cover paths and deletions as well as contents, without walking restored dist files.
+        inputs=$(git ls-tree HEAD -- packages/actions packages/pinpoint package.json pnpm-lock.yaml \
+          pnpm-workspace.yaml .npmrc .pnpmfile.cjs .github/actions/setup-pnpm \
+          scripts/prebuild-workspace-packages.ts scripts/ci-tsup-cache.ts)
+        digest=$(printf '%s' "$inputs" | sha256sum)
+        echo "key=ci-tsup-${{ runner.arch }}-$(node -v)-${digest%% *}" >> "$GITHUB_OUTPUT"
+        rm -rf .tmp/ci-tsup
+
+    - name: Restore test bundles
+      id: tsup
+      if: steps.bundles.outputs.key != ''
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .tmp/ci-tsup
+        key: ${{ steps.bundles.outputs.key }}
 
     - name: Install native canvas build dependencies
       if: runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps == 'true'
@@ -98,17 +142,39 @@ runs:
       run: printf '{"version":true}\n' > "$HOME/.prebuild-installrc"
 
     - name: Install dependencies
+      env:
+        AGENT_NATIVE_CI_BUNDLES: ${{ steps.tsup.outputs.cache-hit == 'true' && 'restore' || (steps.bundles.outputs.key != '' && inputs.ci-bundles == 'publish' && 'publish' || '') }}
       shell: bash
       run: |
         filter=()
-        if [ -n "${{ inputs.filter }}" ]; then
-          filter=(--filter "${{ inputs.filter }}")
-        fi
+        for f in ${{ inputs.filter }}; do
+          filter+=(--filter "$f")
+        done
         if [ "${{ inputs.install }}" = "no-scripts" ]; then
           pnpm install --frozen-lockfile --ignore-scripts "${filter[@]}"
         else
           pnpm install --frozen-lockfile "${filter[@]}"
         fi
+
+    - name: Save incremental build outputs before running checks
+      if: >-
+        steps.dist.outputs.cache-primary-key != '' &&
+        steps.dist.outputs.cache-hit != 'true' &&
+        inputs.install == 'full' && inputs.filter == '' &&
+        (github.event_name != 'pull_request' || inputs.ci-bundles == 'publish')
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          packages/*/dist
+          packages/*/node_modules/.cache/tsbuildinfo
+        key: ${{ steps.dist.outputs.cache-primary-key }}
+
+    - name: Save test bundles before running checks
+      if: inputs.ci-bundles == 'publish' && steps.bundles.outputs.key != '' && steps.tsup.outputs.cache-hit != 'true' && hashFiles('.tmp/ci-tsup/manifest') != ''
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .tmp/ci-tsup
+        key: ${{ steps.bundles.outputs.key }}
 
     - name: Clean up prebuild-install override
       if: always() && runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps != 'true'

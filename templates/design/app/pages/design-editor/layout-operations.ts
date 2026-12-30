@@ -1101,6 +1101,10 @@ export function measureAlignNodes(
   options: { screenIsAlignable: boolean; checkNestedLayers: boolean },
 ): AlignMeasurement {
   const nodes: MeasuredAlignNode[] = [];
+  const measuredTargets: {
+    target: (typeof targets)[number];
+    node: MeasuredAlignNode;
+  }[] = [];
   for (const target of targets) {
     const measured = measureAlignNode(view, target, options);
     if ("reason" in measured) {
@@ -1110,19 +1114,29 @@ export function measureAlignNodes(
         reason: measured.reason,
       };
     }
-    nodes.push({ ...measured, selectedAncestorId: null });
+    const node: MeasuredAlignNode = { ...measured, selectedAncestorId: null };
+    nodes.push(node);
+    measuredTargets.push({ target, node });
   }
-  targets.forEach((target, index) => {
-    let nearest: Element | null = null;
-    let nearestId: string | null = null;
-    for (const other of targets) {
-      if (other === target || !other.element.contains(target.element)) continue;
-      if (!nearest || nearest.contains(other.element)) {
-        nearest = other.element;
-        nearestId = other.id;
+  const targetsByElement = new Map<Element, (typeof targets)[number][]>();
+  for (const target of targets) {
+    const sameElement = targetsByElement.get(target.element);
+    if (sameElement) sameElement.push(target);
+    else targetsByElement.set(target.element, [target]);
+  }
+  for (const { target, node } of measuredTargets) {
+    let element: Element | null = target.element;
+    while (element) {
+      const nearest = targetsByElement
+        .get(element)
+        ?.filter((other) => other !== target)
+        .pop();
+      if (nearest) {
+        node.selectedAncestorId = nearest.id;
+        break;
       }
+      element = element.parentElement;
     }
-    nodes[index]!.selectedAncestorId = nearestId;
-  });
+  }
   return { status: "measured", nodes };
 }

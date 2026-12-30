@@ -1,0 +1,600 @@
+{
+  "units": {
+    "rev:drawdb:title": {
+      "h": "3fc6f3cb7aba",
+      "t": "drawDB レビュー: dbdiagram.io の代わりになる？"
+    },
+    "rev:drawdb:edition": {
+      "h": "904a8572c7ca",
+      "t": "2026年12月 · ブラウザー版 drawDB"
+    },
+    "rev:drawdb:choice": {
+      "h": "4204a23580ac",
+      "t": "データベース設計に使える、無料のオープンソースな dbdiagram.io 代替ツール"
+    },
+    "rev:drawdb:reason": {
+      "h": "3577d71e61f7",
+      "t": "**drawDB なら、サインインせずにデータベースを設計して画像を保存できます。** チームで1つの図を一緒に編集する場合は、dbdiagram.io のゲスト利用の仕組みのほうが安くなることがあります。"
+    },
+    "rev:drawdb:headline": {
+      "h": "f796bada09c1",
+      "t": "dbdiagram.io と比べて、drawDB の使い心地は？"
+    },
+    "rev:drawdb:body": {
+      "h": "52f760f344d1",
+      "t": "**最初からやり直さずに、入力と描画を切り替えられます。** dbdiagram.io で DBML を書いている場合、drawDB でも同じ言語を使えます。"
+    },
+    "rev:drawdb:result": {
+      "h": "820a02f93679",
+      "t": "マウスで新しいテーブルを追加することも、DBML で入力することもできます。その後、関連するテーブルとつなげられます。"
+    },
+    "rev:drawdb:snag": {
+      "h": "e243f51ff89d",
+      "t": "**テーブルグループや付箋はインポート時に失われることがあります。** drawDB の DBML 書き出しからは引き継がれませんでした。"
+    },
+    "rev:drawdb:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:drawdb:tradeoff": {
+      "h": "b6b2ec0c1402",
+      "t": "**dbdiagram.io なら、2人の編集者をより安く利用できます。** 年払いで月額 $8 の Personal Pro に登録すると、1つの図に最大4人の無料編集者を招待できます。\n\ndrawDB Team Pro で編集者2人分を契約すると、年払いでも月額 $28 です。設計をコードと一緒に管理する場合は、dbdiagram.io の VS Code 拡張機能も利用できます。"
+    },
+    "rev:drawdb:takeaway": {
+      "h": "19c04c16c0e1",
+      "t": "**自分でデータベースを設計し**、アカウントなしで使いたいなら drawDB に切り替えましょう。dbdiagram.io のファイルの多くは開けなかったため、まずはご自身のファイルで試してください。作業しながらプロジェクトファイルを保存してください。\n\n**同僚と一緒に編集する**場合や、VS Code 拡張機能を使う場合は dbdiagram.io を使い続けましょう。Personal Pro のサブスクリプション1つでゲスト編集者を招待できます。一方、drawDB で2人が一緒に編集するには、Team Pro のシートが2つ必要です。\n\n共有デザインを移行する前に、コピーを作成してリンクとメモを確認してください。"
+    },
+    "rev:drawdb:feedback": {
+      "h": "8d48174410f0",
+      "t": "drawDB のウェブエディターをサインインせずに使いました。架空のデータベース、メモ付きの別個の DBML ファイル、ビューを含む PostgreSQL ファイルを試しました。"
+    },
+    "rev:drawdb:desc": {
+      "h": "682ad62854dc",
+      "t": "drawDB は、アカウントなしでブラウザーから使える無料のオープンソースのデータベース設計ツールです。無料の図は1つのブラウザー内に保存されます。同僚とリアルタイムで編集するには追加料金がかかります。"
+    },
+    "rev:drawdb:v.intro": {
+      "h": "55f0f27a0f14",
+      "t": "スキーマは**drawDB**では問題なく見えても、DBMLへ書き戻すときに詳細を失うことがあります。"
+    },
+    "rev:drawdb:v.good[0]": {
+      "h": "bd75aef4afa1",
+      "t": "**テキストまたは図から始められます。** dbdiagram.io の DBML またはテーブル作成用の SQL をインポートし、元の内容と照らし合わせて結果を確認します。"
+    },
+    "rev:drawdb:v.good[1]": {
+      "h": "12335c091d6b",
+      "t": "**複雑な図を整理できます。** 階層レイアウトを使うと、関連するテーブルが自動で配置されます。保存用の画像でリンク名が邪魔になる場合は、保存前に非表示にできます。"
+    },
+    "rev:drawdb:v.good[2]": {
+      "h": "2d820d3f8555",
+      "t": "**テーブルを無料でグループ化できます。** 関連するテーブルをまとめて領域を作り、同じ色を付けられます。dbdiagram.io では、グループと色付きの見出しは Personal Pro の機能です。"
+    },
+    "rev:drawdb:v.bad[0]": {
+      "h": "5d3529f03a55",
+      "t": "**リアルタイム編集には追加料金がかかります。** drawDB では Team Pro の機能として案内されており、月払いの場合は1人あたり月額 $17 です。設計を見るだけの同僚には、画像を共有できます。"
+    },
+    "rev:drawdb:v.bad[1]": {
+      "h": "9afdd7b0d065",
+      "t": "**非公開の設計には注意してください。** Share を開くと、コピーがオンラインに置かれることがあります。閲覧できる人を管理したい場合は、ファイルを直接送ってください。"
+    },
+    "rev:drawdb:v.bad[2]": {
+      "h": "9cede02f5dbd",
+      "t": "**無料の図は1つのブラウザー内に保存されます。** ブラウザーのデータを消去すると、作業内容が失われることがあります。自分のプロジェクトファイルを保存し、同じ図を2つのタブで編集しないようにしてください。"
+    },
+    "rev:drawdb:v.bad[3]": {
+      "h": "246ba1d71130",
+      "t": "**インポートでテーブルやビューが失われることがあります。** 多くの DBML ファイルが開けず、PostgreSQL ファイルのテーブルは引き継がれましたが、ビューは引き継がれませんでした。"
+    },
+    "rev:drawdb:v.bad[4]": {
+      "h": "1fbd5830fb8e",
+      "t": "**大きなインポートには少し時間がかかります。** 公開ウェブアプリでは図が表示された後に一時停止しましたが、その後回復しました。"
+    },
+    "rev:drawdb:win.alt": {
+      "h": "bbf4d8ea78ff",
+      "t": "自作の植物園データベースを使った drawDB ウェブエディター。11個のテーブルが関連付けられており、左側にテーブル一覧、作図エリアに図が表示されています。"
+    },
+    "rev:drawdb:slides[0].alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB に表示した架空の植物園スキーマ。サイドバーで gardens テーブルを展開し、Add column をクリックすると、テーブルカードに5行目が追加され、Problems が0から2に増えます。その後、操作を元に戻して折りたたむと、スキーマが最初の状態に戻ります。"
+    },
+    "rev:drawdb:slides[0].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "drawDB に表示した架空の植物園スキーマ。サイドバーで gardens テーブルを展開し、Add column をクリックすると、テーブルカードに5行目が追加され、Problems が0から2に増えます。その後、操作を元に戻して折りたたむと、スキーマが最初の状態に戻ります。"
+    },
+    "rev:drawdb:slides[1].alt": {
+      "h": "a531c3f8988c",
+      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
+    },
+    "rev:drawdb:slides[1].clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
+    },
+    "rev:drawdb:perf": {
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.ioは大きなデータベース図のインポートと配置が最も速く、ChartDBは列名の変更やテーブルの削除といった小さな編集に最も速く応答しました。**\n\ndrawDBは図を素早く表示してからフリーズしました。時間にはその待ち時間も含まれています。小さい図では、挙動が異なるかもしれません。"
+    },
+    "rev:drawdb:method[0][0]": {
+      "h": "379254ec29c1",
+      "t": "アプリで作成した20個のデザインのうち、ここでインストールするバージョンでは5個を開けませんでした。そのうち4個はすべてリンク付きのデザインでした。"
+    },
+    "rev:drawdb:method[1][0]": {
+      "h": "a8862cd1f0f7",
+      "t": "公開版 drawDB 1.9.0 で6回確認したところ、大きな図をインポートした後にアプリが約22秒間停止し、クラッシュせずに復帰しました。原因はわかっておらず、ここでインストールする改変版では同じ確認を繰り返していません。"
+    },
+    "rev:drawdb:method[2][0]": {
+      "h": "776aad8130f3",
+      "t": "dbdiagram.io の機能については、ドキュメント、料金ページ、ユーザーからの報告を確認し、自動レイアウトも自分で試しました。"
+    },
+    "rev:drawdb:method[3][0]": {
+      "h": "97c794ba093d",
+      "t": "dbdiagram.io を自分のサーバーで実行できるか確認できなかったため、その項目には点を付けていません。どちらにしても、機能の評価は C です。"
+    },
+    "rev:drawdb:method[4][0]": {
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.ioは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:drawdb:method[5][0]": {
+      "h": "a6fef926528c",
+      "t": "スクリプトを使って、アプリで作成した20個のデータベース設計を SQL に変換しました。それぞれの SQL ファイルを dbdiagram.io にインポートし、エディターから DBML テキストを保存しました。Export メニューに DBML がなかったためです。DBML を drawDB にインポートできるか、列名を変更できるか、DBML をエクスポートして両方のエディターで開き直したときにデータベース構造のほかの部分が失われないかを確認しました。1つのデザインでは、3列で構成されたキーが1行ではなく、各列に分けて記述されていました。dbdiagram.io では同じ3列がキーとして表示されました。これらのファイルはスクリプトで作成したため、件数だけを報告し、評価記号は付けていません。"
+    },
+    "rev:drawdb:method[6][0]": {
+      "h": "dcc9beccb513",
+      "t": "公開済みデザイン24個を用意しました。内訳は SQL が19個、DBML が5個です。dbdiagram.io で開けた16個のデザインから DBML を取り出し、drawDB で試しました。開けた6個については、列名を1つ変更し、DBML をエクスポートして、両方のエディターで各ファイルを開き直しました。完全な状態で戻ったのは16個中2個だけでした。dbdiagram.io を読み込む前に Sentry、Crisp、community.dbdiagram.io をブロックしました。この3つのうち、ページが接続を試みたのは Sentry だけでした。"
+    },
+    "rev:drawdb:method[7][0]": {
+      "h": "ab636ac18b7a",
+      "t": "ファイルを開くテスト、2026年12月26日：同じ公開済み DBML デザイン10個を Linux 上の drawDB と ChartDB で開き、ファイル内のすべてのテーブルが図に表示された場合だけ、そのデザインを開けたと数えました。drawDB は7個、ChartDB は4個を開けました。公開済みファイルの1つにはテーブルがなかったため対象から外し、どちらのエディターでもテストする前に、テーブル4個の代わりのスキーマを固定しました。このテストではファイルを開くだけで、列名の変更やコピーのエクスポートは行っていません。両方のエディターが同じファイルを試したため、評価にはこの開くテストの件数を使います。"
+    },
+    "rev:drawdb:method[8][0]": {
+      "h": "b707eb5d6594",
+      "t": "有料機能は、同じアプリ内でロック解除できる場合にのみ0.5点を獲得します。別のバージョンへの切り替えが必要な機能には点数が付きません。"
+    },
+    "rev:drawdb:compat.heading": {
+      "h": "6018e58654a1",
+      "t": "デザインを dbdiagram.io に戻せますか？"
+    },
+    "rev:drawdb:compat.body": {
+      "h": "d7d5bd954c6e",
+      "t": "**テーブル間のリンクは drawDB で確認されませんでした。** 自分のアプリからの連携設計はいずれも開けなかったため、drawDB がそれらを保持するかどうかは不明です。"
+    },
+    "rev:drawdb:compat.evidence": {
+      "h": "26dec76967c4",
+      "t": "drawDB が DBML ファイルに書き出す内容"
+    },
+    "rev:drawdb:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込むもの"
+    },
+    "rev:drawdb:compat.table.takeaway": {
+      "h": "e2675200ea80",
+      "t": "評価に数えるのは公開済みの設計 10 件を開く結果だけで、列名変更後の往復テストは含みません。移行するコピーの横には、元の DBML を保っておいてください。"
+    },
+    "rev:drawdb:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:drawdb:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "想定されること"
+    },
+    "rev:drawdb:compat.table.row[0].c[0]": {
+      "h": "c60e912d610e",
+      "t": "16件中2件が完全"
+    },
+    "rev:drawdb:compat.table.row[0].c[1]": {
+      "h": "fc5a3a31e085",
+      "t": "10 件のデザインが開けませんでした。編集した 6 件のうち、**3 件のエクスポートが drawDB でも dbdiagram.io でも再び開けませんでした**。1 件は名前付き複合キー定義を失い、2 件はインデックスに古いカラム名が残っていました。複数の問題があったエクスポートもありました。"
+    },
+    "rev:drawdb:compat.table.row[1].c[0]": {
+      "h": "15781b751ca7",
+      "t": "10件中7件で、すべてのテーブルが開けた"
+    },
+    "rev:drawdb:compat.table.row[1].c[1]": {
+      "h": "f97463e23439",
+      "t": "別のオープンテストでは、drawDB は 56 テーブルデザインから 1 テーブルを落とし、他の 2 ファイルを拒否しました。"
+    },
+    "rev:drawdb:compat.table.row[2].c[0]": {
+      "h": "41d2998ef9bc",
+      "t": "20件中1件が完全"
+    },
+    "rev:drawdb:compat.table.row[2].c[1]": {
+      "h": "5263f2d32163",
+      "t": "ほとんどの設計は、ここでインストールするバージョンでは開けなかったり、保存後に再び開けなかったり、空テキストの既定値が失われたりしました (開けなかったもの5件、再び開けなかったもの2件、空テキストの既定値が失われたもの12件)。"
+    },
+    "rev:drawdb:compat.table.row[3].c[0]": {
+      "h": "8a66a4e99f95",
+      "t": "エクスポートコードはテーブルと列のメモを保持"
+    },
+    "rev:drawdb:compat.table.row[3].c[1]": {
+      "h": "35113dfc492b",
+      "t": "drawDB の DBML エクスポートコードには、テーブルや列に付けたメモが含まれますが、エリアと付箋は含まれません。これらも保持するには、**drawDB のプロジェクトファイルを保存してください**。"
+    },
+    "rev:drawdb:story:type-or-click.heading": {
+      "h": "314c485dc02a",
+      "t": "テーブル定義を入力して図を作成できますか？"
+    },
+    "rev:drawdb:story:type-or-click.b[0].t[0]": {
+      "h": "994e528009cb",
+      "t": "**DBML で表を 1 回入力すると図面に現れます。** 表間のリンクは入力に合わせて更新されます。"
+    },
+    "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
+      "h": "6457c821296b",
+      "t": "drawDB のウェブエディターで作った架空の例。テーブル間のリンクを指定する DBML テキストが図の横に表示され、下部に crew_members テーブルが入力されています。"
+    },
+    "rev:drawdb:story:sql.heading": {
+      "h": "b8ea8cc03f5b",
+      "t": "drawDB はデータベース構造を保持できますか？"
+    },
+    "rev:drawdb:story:sql.b[0].t[0]": {
+      "h": "ecb5aa69fbee",
+      "t": "**SQL のインポートでは、警告なしにビューが落ちることがあります。** PostgreSQL のファイルではテーブルは取り込まれましたが、それらを使う保存済みクエリであるビューが失われました。SQLite ユーザーも同じ問題を報告しています。"
+    },
+    "rev:drawdb:story:sql.b[1].t[0]": {
+      "h": "dec27a92c91f",
+      "t": "DBML ファイルから始めた後に MySQL エラーを報告した人がいる。まず空のデータベースで SQL を試すと、本番データに触れずに問題を検出できる。"
+    },
+    "rev:drawdb:story:sql.credit[0]": {
+      "h": "ff360e203514",
+      "t": "SQLite の報告"
+    },
+    "rev:drawdb:story:sql.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " と "
+    },
+    "rev:drawdb:story:sql.credit[2]": {
+      "h": "252ba396ddde",
+      "t": "MySQL の報告"
+    },
+    "rev:drawdb:story:empty-default.heading": {
+      "h": "2f368139b77b",
+      "t": "インポートした列のデフォルト値は信頼できますか？"
+    },
+    "rev:drawdb:story:empty-default.b[0].t[0]": {
+      "h": "fe599b1f72cb",
+      "t": "**drawDB はインポート時に空文字列の既定値を落とすことがあります。** サンプルの books テーブルでは、note カラムの Default フィールドが空白で戻ってきました。テキストを含む既定値は保持されました。"
+    },
+    "rev:drawdb:story:empty-default.b[1].t[0]": {
+      "h": "ae0869feeabd",
+      "t": "空白のフィールドは無害に見えますが、その区別は重要です。空文字列は、そのカラムを省略しても新しい行に値を入れます。"
+    },
+    "rev:drawdb:story:empty-default.b[2].img[0].alt": {
+      "h": "e55dc00f55a3",
+      "t": "ここでインストールする drawDB バージョンで作った小さな架空の書籍テーブル。メモ列の設定を開き、Default 欄を空にした状態"
+    },
+    "rev:drawdb:story:arrange.heading": {
+      "h": "19c0be41aa25",
+      "t": "見づらい図をプレゼン用に整理できますか？"
+    },
+    "rev:drawdb:story:arrange.b[0].t[0]": {
+      "h": "d5d166cbf9bb",
+      "t": "**リンクを描き直さずに、テーブルを離して配置できます。** この12テーブルの図では、接続を表示したまま、1つのテーブルの周りにスペースを作れます。"
+    },
+    "rev:drawdb:story:arrange.b[1].t[0]": {
+      "h": "d8da2c17da77",
+      "t": "線がまだ多く交差する場合は、階層レイアウトを試すか、リンク名を非表示にしてください。サインインせずに、サブジェクトエリア全体を非表示にして、プレゼン用のシンプルな PNG をエクスポートすることもできます。"
+    },
+    "rev:drawdb:story:arrange.credit[0]": {
+      "h": "e458ce8d0fba",
+      "t": "drawDB のリリースノート"
+    },
+    "rev:drawdb:story:arrange.clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "組み込みの12テーブルのデータベーススキーマを使った drawDB。hosts テーブルのカードを左下にドラッグすると、リレーションシップの線がその場で引き直され、元の位置に戻すと線も戻ります。"
+    },
+    "rev:drawdb:story:share.heading": {
+      "h": "eb76d0bb5f38",
+      "t": "drawDB の図を非公開で共有できますか？"
+    },
+    "rev:drawdb:story:share.b[0].t[0]": {
+      "h": "bb7bfc8818a3",
+      "t": "**ファイルを直接送る方が、非公開の図には安全です。** テーブル定義を送るには、File → Export as → DBML を選択してください。drawDB のコードを見ると、Share を開くとリンクを送る前にコピーがオンラインに置かれることが分かります。dbdiagram.io によれば、新しい図は最初から非公開になっています。"
+    },
+    "rev:drawdb:story:share.credit[0]": {
+      "h": "6d490c2eb895",
+      "t": "drawDB で図を共有する方法"
+    },
+    "rev:drawdb:story:share.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " と "
+    },
+    "rev:drawdb:story:share.credit[2]": {
+      "h": "ad3552aa3111",
+      "t": "dbdiagram.io の非公開モードの仕組み"
+    },
+    "rev:drawdb:qa[0][0]": {
+      "h": "74b441546e7d",
+      "t": "drawDB は無料ですか？"
+    },
+    "rev:drawdb:qa[0][1]": {
+      "h": "d493eb16a347",
+      "t": "**アカウントなしで、ローカルの図を数に制限なく無料で保存できます。** drawDB の料金表では、オンラインストレージとバージョン履歴は Solo Pro に含まれ、月額 $14 です。Team Pro では、1人あたり月額 $17 でライブ編集も利用できます。年払いの場合、月額換算でそれぞれ $12 と $14 です。"
+    },
+    "rev:drawdb:qa[0][2]": {
+      "h": "5414fc27d6f6",
+      "t": "drawDB の料金"
+    },
+    "rev:drawdb:qa[1][0]": {
+      "h": "b4e432cf704e",
+      "t": "drawDB で作業内容を失うことはありますか？"
+    },
+    "rev:drawdb:qa[1][1]": {
+      "h": "a8af1f559ddb",
+      "t": "**ブラウザー内にしかコピーがない場合は、失う可能性があります。** ブラウザーのデータを消去したり、別のパソコンに替えたりする前に、プロジェクトファイルを保存してください。あるバグ報告では、別のタブで加えた変更がもう一方のタブに上書きされたとあります。図ごとにタブを1つだけ使ってください。"
+    },
+    "rev:drawdb:qa[1][2]": {
+      "h": "4377f9c66287",
+      "t": "2つのタブに関する報告"
+    },
+    "rev:drawdb:qa[2][0]": {
+      "h": "db9d3e54e68b",
+      "t": "drawDB をデータベースに接続できますか？"
+    },
+    "rev:drawdb:qa[2][1]": {
+      "h": "3957f23ec6a6",
+      "t": "**クエリを自分で実行し、結果を drawDB に貼り付けます。** PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、Oracle で使えます。"
+    },
+    "rev:drawdb:qa[2][2]": {
+      "h": "fe9289cf9000",
+      "t": "インポートの仕組み"
+    },
+    "rev:drawdb:qa[3][0]": {
+      "h": "567a7491f247",
+      "t": "会社で drawDB を使えますか？"
+    },
+    "rev:drawdb:qa[3][1]": {
+      "h": "91710579fdbf",
+      "t": "**はい。** drawDB のコードは AGPL ライセンスで公開されています。料金ページによると、自分のサーバーでコピーを動かせますが、有料機能の利用には drawDB のサイトが必要です。"
+    },
+    "rev:drawdb:qa[3][2]": {
+      "h": "5e5e9989f3d7",
+      "t": "drawDB のライセンス"
+    },
+    "rev:drawdb:qa[4][0]": {
+      "h": "d09efee03be4",
+      "t": "drawDB でフローチャートを作れますか？"
+    },
+    "rev:drawdb:qa[4][1]": {
+      "h": "de5bc218e4af",
+      "t": "**いいえ。データベース図のみです。** フローチャートには Excalidraw または Mermaid Live Editor をお試しください。"
+    },
+    "rev:drawdb:qa[4][2]": {
+      "h": "f92b3b1b31a6",
+      "t": "Mermaid Live Editor"
+    },
+    "rev:drawdb:qa[5][0]": {
+      "h": "a2573c1fc3c0",
+      "t": "データベース図には drawDB と Lucidchart のどちらが向いていますか？"
+    },
+    "rev:drawdb:qa[5][1]": {
+      "h": "3580208c30b0",
+      "t": "**SQL または DBML から始めるなら drawDB がおすすめです。** Lucidchart はフローチャートや組織図にも対応しています。Lucidchart からデータベース図を移す場合は、参照用に画像を残しておいてください。Lucid のヘルプページによると、SQL エクスポートにはテーブル間のリンクが含まれません。無料アカウントからは drawDB で使える SQL ファイルも得られませんでした。"
+    },
+    "rev:drawdb:qa[5][2]": {
+      "h": "2f97d16b1e01",
+      "t": "Lucidchart のデータベースエクスポートに含まれる内容"
+    },
+    "rev:drawdb:rep:fb[0].love": {
+      "h": "6f6546f6dfee",
+      "t": "データベース設計を共同で計画・改訂するための**学びやすいテキスト形式**。"
+    },
+    "rev:drawdb:rep:fb[0].miss": {
+      "h": "2b4b1e75972a",
+      "t": "**サインインなしでのエクスポート。**"
+    },
+    "rev:drawdb:rep:fb[0].q[0].text": {
+      "h": "30dcecd6797e",
+      "t": "データベース設計を一緒に検討したい少人数のグループなら、変更がとても簡単です。"
+    },
+    "rev:drawdb:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:drawdb:rep:fb[0].q[1].text": {
+      "h": "cada7ff5d2cd",
+      "t": "スキーマのドキュメント作成に使っている、素晴らしいツールです。"
+    },
+    "rev:drawdb:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:drawdb:rep:fb[0].q[2].text": {
+      "h": "0b37885bca55",
+      "t": "dbdiagram.io ではエクスポートにログインが必要です。"
+    },
+    "rev:drawdb:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:drawdb:rep:fb[1].love": {
+      "h": "17603750cbe9",
+      "t": "そのままの状態で**SQLiteテーブルをインポートすること**。"
+    },
+    "rev:drawdb:rep:fb[1].miss": {
+      "h": "baf69a8f2093",
+      "t": "SQLiteからインポートする際の**テーブルと並ぶビューの取り込み**。"
+    },
+    "rev:drawdb:rep:fb[1].q[0].text": {
+      "h": "2a099e8ddb43",
+      "t": "SQLite データベースの1つからスキーマをアップロードしたところ、テーブルは完璧に取り込まれましたが、ビューは無視されました。"
+    },
+    "rev:drawdb:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "図にテーブルがたくさんあると、左サイドバーのテーブル一覧がごちゃつき、操作しづらくなります。"
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub、2025"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "e5d79c6c2bfc",
+      "t": "dbdiagram.io は**10個までの図を無料で作成でき**、編集者は1人、図は非公開、閲覧者数に制限はありません。\n\n年払いの Personal Pro は月額 $8 です。図を無制限に作成でき、バージョン履歴、パスワード保護リンク、数人での共同編集が追加されます。\n\nTeam は年払いで編集者3人、月額 $75 です。学生、教員、研究者は Personal Pro を1年間無料で利用できます。\n\n料金確認日：2026年12月。"
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "dbdiagram.io の代替サービスを比較"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.ioは大きなデータベース図のインポートと配置が最も速く、ChartDBは列名の変更やテーブルの削除といった小さな編集に最も速く応答しました。**\n\ndrawDBは図を素早く表示してからフリーズしました。時間にはその待ち時間も含まれています。小さい図では、挙動が異なるかもしれません。"
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "5fb00ff78515",
+      "t": "ページが再び使用可能になるまでの中央値の所要時間、各項目につき4回または5回 · 2026年12月27日"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "55d0964ba279",
+      "t": "3つのアプリすべてに、1,600テーブルと1,599件のリンクを含む同じ架空のデータベースを使いました。ログインせずに dbdiagram.io のウェブサイトを使い、drawDB 1.9.0 と ChartDB 1.21.0 はソースからローカルで実行した公開版を使いました。Get でインストールされる drawDB は少し異なるバージョンです。2026年12月27日に、1台の Mac mini（M4、10コア、メモリ16 GB、macOS 26.7.4）で Chrome 159 をウィンドウを表示しない状態で使いました。各作業については、dbdiagram.io は5回、他の2つは4回の測定の中央値を使い、減点する前に1作業あたり0.1秒の余裕を持たせました。"
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "8af72af0cfe4",
+      "t": "各測定時間は、最初のクリックまたはキー入力の直前から、ページが再び使用可能になるまでを測ります。完成した図が表示され、ページが反応し、その後の2秒間に1秒を超えるフリーズが始まらない状態です。フリーズが始まった場合は、その終了時点をカウントします。dbdiagram.io では、名前の変更と削除はテキスト上で行います。テーブルとそのリンクの削除は「すべて置換」1回で行いました。一方、他の2つのアプリには削除ボタンがあります。各アプリは、それぞれの初期レイアウトからテーブルを整列しました。保存した図を開き直す操作は測定しませんでした。これは dbdiagram.io で保存した図を開くにはアカウントが必要なためです。2026年12月26日のテストでは、開き直し後は drawDB の方が ChartDB より早く用意できました。第3ラウンドの後は、誰にも見えない色の変化をカウントしないようにしました。その結果、ChartDB の測定時間が3件短くなりました。どちらでも評価は D です。"
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "図を開けても失われる可能性があるものは？"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**空の文字列とデフォルト値なしは、異なる設定です。** サンプルの DBML ファイルでは、Agent-Native からインストールした drawDB 版で、テキスト列の空のデフォルト値が失われました。2つ目のコピーでは空でない値は保持されました。図を使う前に、列の設定を確認してください。"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "e55dc00f55a3",
+      "t": "ここでインストールする drawDB バージョンで作った小さな架空の書籍テーブル。メモ列の設定を開き、Default 欄を空にした状態"
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "SQL は自分たちのアプリで設計したものからスクリプトで生成したため、評価を付けられません。"
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io では、DBML で表を記述する方法を確認できます。drawDB では同じテキストを入力すると、図が更新されます。"
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "どちらも2つの列を関連付けて、表同士の関係を表示できます。たとえば、1人の顧客に複数の注文がある場合です。"
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "どちらのエディターでも、マウスで関連線を描けます。表を追加するには、drawDB ではクリックし、dbdiagram.io では定義を入力します。"
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "どちらのエディターも、表を作成する SQL 文から図を生成できます。"
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io は VS Code 拡張機能を通じて接続します。drawDB では実行するクエリが表示されるので、自分で実行して結果を貼り付けます。"
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io と drawDB の無料プランには、SQL 書き出しが含まれています。drawDB の PostgreSQL 書き出しコードは、表同士の関連に外部キーを設定します。"
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io と drawDB の無料プランには、PNG、SVG、PDF 形式での書き出しが含まれています。"
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB では、関連する表を階層状に配置できます。dbdiagram.io では、サインインせずに「Left-right layout」で4つの表からなる図を並べ替えられました。より大きな図は確認していません。"
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io でグループを使うには Personal Pro が必要です。drawDB では無料で使え、「subject areas」と呼ばれています。"
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io で付箋を使うには Personal Pro が必要です。drawDB では無料で使えます。"
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io で表に色を付けるには Personal Pro が必要です。drawDB では無料で使えます。"
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "これはデータベース自体に保存されるビューです。dbdiagram.io のテキスト形式では、まだ対応が要望されている機能です。drawDB では結合と列を使ってビューを作成できます。"
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io ではサンプル行を表示し、SQL に変換できます。drawDB で設計できるのは表のみです。"
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB では、保存したバージョン間でデータベースを更新する SQL を作成できます。保存したバージョンの一覧表示には、有料プランの Solo Pro が必要です。dbdiagram.io のテキスト形式には、マイグレーション用 SQL はありません。"
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "バージョン履歴を使うには、drawDB では Solo Pro、dbdiagram.io では Personal Pro が必要です。"
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "drawDB では、エディターごとに Team Pro のライセンスが必要です。dbdiagram.io では、Personal Pro の契約者が1つの図に最大4人のゲストエディターを招待できます。"
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB の書き出し形式には Mermaid が含まれています。dbdiagram.io では SQL、PDF、PNG、SVG に書き出せます。"
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io では Personal Pro が必要です。drawDB の Team Pro では図を開ける人を設定できますが、各プランにパスワードの記載はありません。"
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "drawDB では「Share」ウィンドウから設定します。図のコピーがオンラインに公開されます。料金ページでは共有機能は Solo Pro に含まれると記載されていますが、無料のエディターでも使えます。"
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io のパートナーサイト dbdocs では、同じテキストからページを公開できます。drawDB では Markdown ファイルを書き出し、自分でホストできます。"
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io の拡張機能では、ファイルの横に図がリアルタイムで表示されます。drawDB には VS Code 拡張機能がありません。"
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io のツールでは、プロジェクト内のファイルに合わせて図を更新できます。drawDB では、まだ対応が要望されている機能です。"
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "チャットでデータベースを設計するには、drawDB では Solo Pro、dbdiagram.io では Personal Pro が必要です。"
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "dbdiagram.io のファイルは無料でエージェントが編集でき、図も更新できます。drawDB の有料接続では、エージェントは図を読み取れますが、変更はできません。"
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "c4d4ea5d5750",
+      "t": "有料機能なしで、Docker を使って自分のサーバーで drawDB を実行できます。見つけた公開コードは DBML ツールのみをカバーしているため、dbdiagram.io 自体をホストできるかどうかは確認できませんでした。"
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "dbdiagram.io では、書き出しにサインインが必要だったというユーザーの報告があります。drawDB ではアカウントなしで PNG を保存できました。"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "e2b12a2a29a7",
+      "t": "ダイアグラムのエクスポートメニューに DBML が用意されています。"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB の Web エディタがテーブル 3 つとビュー 1 つを持つ架空の PostgreSQL ファイルをインポートし、警告なしに Tables (3)、Views (0)、Problems 0 を表示してから、空白のキャンバスに戻すためにすべてをクリアします"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "インポートされた PostgreSQL の books テーブルを表示する drawDB エディターで、note 列のフィールドをクリックすると空文字列デフォルトのインポート後に Default: Not set ツールチップが表示され、status は Default: draft を保持します"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "2テーブル図の横に authors と books の DBML を表示する drawDB エディターで、loans テーブルブロックを入力すると loans カードと books への外部キーがライブで追加され、元に戻すと2テーブル図に戻ります"
+    }
+  }
+}

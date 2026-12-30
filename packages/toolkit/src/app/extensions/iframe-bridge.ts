@@ -23,6 +23,7 @@ const BLOCKED_HEADERS = new Set([
   "trailer",
   "transfer-encoding",
   "upgrade",
+  "x-agent-native-frontend",
   "x-forwarded-for",
   "x-forwarded-host",
   "x-forwarded-proto",

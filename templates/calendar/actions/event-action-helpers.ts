@@ -499,14 +499,14 @@ export function buildStatusEventFields(args: {
 }) {
   if (!args.eventType || args.eventType === "default") return {};
   if (args.eventType === "outOfOffice") {
+    const autoDeclineMode = args.autoDeclineMode ?? "declineNone";
     return {
       eventType: args.eventType,
       transparency: "opaque" as const,
       outOfOfficeProperties: {
-        autoDeclineMode:
-          args.autoDeclineMode ?? "declineAllConflictingInvitations",
+        autoDeclineMode,
         declineMessage:
-          args.autoDeclineMode === "declineNone"
+          autoDeclineMode === "declineNone"
             ? undefined
             : (args.declineMessage ?? "Declined because I am out of office"),
       },

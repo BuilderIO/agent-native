@@ -17,6 +17,7 @@ import {
 } from "./client.js";
 import {
   appMigratesAtRelease,
+  releaseOwnedSchemaRuntime,
   schemaEnsureSkipRequested,
 } from "./migration-policy.js";
 import {
@@ -81,13 +82,7 @@ function probeDiagnosticCode(error: unknown): string | undefined {
 function schemaEnsureDisabled(): boolean {
   if (isMigrationExecutingRuntime() || isMigrationAuthorizedRuntime())
     return false;
-  if (
-    appMigratesAtRelease() &&
-    (isHostedFunctionInvocationRuntime() ||
-      isProductionServerlessFunctionRuntime())
-  ) {
-    return true;
-  }
+  if (releaseOwnedSchemaRuntime() !== null) return true;
   return schemaEnsureSkipRequested();
 }
 

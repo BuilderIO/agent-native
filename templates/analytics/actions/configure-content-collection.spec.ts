@@ -134,12 +134,14 @@ describe("configure-content-collection", () => {
         enabled: true,
         searchConsole: false,
         searchConsoleHistoryMonths: "6",
+        searchConsoleAi: "false",
         searchConsoleQueries: "false",
         searchConsoleQueriesPerPage: 10,
       }),
     );
     const written = mocks.write.mock.lastCall?.[1].config;
     expect(written.searchConsole.historyMonths).toBe(6);
+    expect(written.searchConsoleAi).toEqual({ enabled: false });
     expect(written.searchConsoleQueries).toEqual({
       enabled: false,
       perPage: 10,
@@ -149,6 +151,7 @@ describe("configure-content-collection", () => {
     await configure.run(parsed({ enabled: true, searchConsole: false }));
     const rewritten = mocks.write.mock.lastCall?.[1].config;
     expect(rewritten.searchConsole.historyMonths).toBe(6);
+    expect(rewritten.searchConsoleAi).toEqual({ enabled: false });
     expect(rewritten.searchConsoleQueries).toEqual({
       enabled: false,
       perPage: 10,

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getCredentialContext: vi.fn(),
@@ -23,6 +23,22 @@ describe("save-integration-key", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getCredentialContext.mockReturnValue(ctx);
+    vi.stubEnv("AGENT_USER_EMAIL", ctx.userEmail);
+    onTestFinished(() => vi.unstubAllEnvs());
+  });
+
+  it("refuses the shared AUTH_DISABLED identity before saving", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+    await expect(
+      saveAction.run(
+        { provider: "gong", apiKey: "example-gong-key" },
+        { caller: "frontend" },
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "privileged_operation_refused",
+      statusCode: 403,
+    });
+    expect(mocks.saveIntegrationKey).not.toHaveBeenCalled();
   });
 
   it("is a private UI-only action the agent cannot call or read back", () => {

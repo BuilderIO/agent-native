@@ -1,0 +1,18 @@
+"""Download the three archived releases and verify each before extracting."""
+from hashlib import sha256
+import json
+from pathlib import Path
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+pins = json.loads(Path("pins.json").read_text())
+for app in ("gridcraft", "wordcraft", "deckcraft"):
+    release = pins[app]
+    archive = Path(app + ".zip")
+    with urlopen(release["url"], timeout=120) as response:
+        data = response.read()
+    if sha256(data).hexdigest() != release["sha256"]:
+        raise ValueError("Release checksum changed for " + app)
+    archive.write_bytes(data)
+    with ZipFile(archive) as package:
+        package.extractall(Path("builds") / app)

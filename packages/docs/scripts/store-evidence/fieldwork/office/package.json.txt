@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@univerjs/preset-sheets-core": "^1.6.3",
+    "@univerjs/presets": "^1.6.3",
+    "docx": "^9.18.0",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "pptxgenjs": "^4.0.1"
+  },
+  "type": "module"
+}

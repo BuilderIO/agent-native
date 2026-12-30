@@ -203,6 +203,9 @@ describe("normalizeModelForEngine", () => {
     expect(normalizeModelForEngine(builderEngine, "gemini-3-8-flash")).toBe(
       "gemini-4-hydrogen",
     );
+    expect(normalizeModelForEngine(builderEngine, "deepseek-v4-pro")).toBe(
+      BUILDER_MODEL_CONFIG.defaultModel,
+    );
     expect(normalizeModelForEngine(builderEngine, "totally-removed")).toBe(
       "totally-removed",
     );

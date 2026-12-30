@@ -14,12 +14,13 @@ export interface DesignViewer {
 
 export function useDesignViewers(
   designId: string,
+  hasDesign: boolean,
   self: { avatarUrl?: string | undefined; color?: string | undefined } | null,
 ) {
   const query = useActionQuery<{ viewers: DesignViewer[] }>(
     "list-design-viewers",
     { designId },
-    { enabled: Boolean(designId) },
+    { enabled: Boolean(designId) && hasDesign },
   );
   const record = useActionMutation("record-design-view");
   const recordedFor = useRef<string | null>(null);
@@ -29,9 +30,15 @@ export function useDesignViewers(
   const { mutate } = record;
   const { refetch } = query;
   useEffect(() => {
-    if (!designId || !signedIn || recordedFor.current === designId) return;
+    if (
+      !designId ||
+      !hasDesign ||
+      !signedIn ||
+      recordedFor.current === designId
+    )
+      return;
     recordedFor.current = designId;
     mutate({ designId, avatarUrl, color }, { onSuccess: () => void refetch() });
-  }, [designId, signedIn, avatarUrl, color, mutate, refetch]);
+  }, [designId, hasDesign, signedIn, avatarUrl, color, mutate, refetch]);
   return query.data?.viewers;
 }

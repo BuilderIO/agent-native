@@ -3,6 +3,20 @@ import { describe, expect, it } from "vitest";
 import { findBrandViolations } from "./guard-agent-native-brand.js";
 
 describe("agent-native brand guard", () => {
+  it("preserves upstream patches and attribution but still checks mod descriptions", () => {
+    const spaced = ["Agent", "Native"].join(" ");
+    expect(
+      findBrandViolations([
+        { path: "mods/app/example/changes.patch", text: "+" + spaced },
+        {
+          path: "mods/app/example/mod.json",
+          text: `"author": "${spaced}",\n"description": "${spaced}"`,
+        },
+        { path: "mods/README.md", text: spaced },
+      ]),
+    ).toEqual(["mods/app/example/mod.json:2", "mods/README.md:1"]);
+  });
+
   it("rejects spaced and incorrectly cased brand copy", () => {
     const spaced = ["Agent", "Native"].join(" ");
     const wrongTitleCase = ["Agent", "native"].join("-");

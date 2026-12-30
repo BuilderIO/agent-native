@@ -1,0 +1,668 @@
+{
+  "units": {
+    "alt:loom:lead": {
+      "h": "ae2d05617f72",
+      "t": "**錄影一結束就需要立刻傳送連結嗎？**如果你會先剪輯，本機影片檔案能提供更高的掌控度。"
+    },
+    "alt:loom:quickTake": {
+      "h": "5baba4a1d67b",
+      "t": "用手機錄影並分享雲端連結就選 **Loom**。\n**Cap** 支援本機剪輯，並可免費匯出最高 4K 影片。\n**Agent-Native Clips** 提供免費裁切，但長時間錄影可能會耗盡瀏覽器記憶體。"
+    },
+    "alt:loom:overview": {
+      "h": "a8dcbf427180",
+      "t": "Cap 的編輯器功能較完整。如果您從 Cap 下載桌面應用程式，工作錄影需要付費授權。Agent-Native Clips 也能免費用於工作，不過目前仍在測試版，而且需要自行設定儲存空間。**兩者都無法取代 Loom 的手機錄影功能。**"
+    },
+    "alt:loom:orig.intro": {
+      "h": "fa861e98ff79",
+      "t": "Loom 可以錄製螢幕和攝影機，**儲存影片並提供分享連結**。"
+    },
+    "alt:loom:orig.rev.intro": {
+      "h": "b56c02939a35",
+      "t": "Loom 讓您透過螢幕向別人說明變更。**停止錄製時傳送連結**，對方就能在想留言的確切時間點加上評論。"
+    },
+    "alt:loom:orig.rev.good[0]": {
+      "h": "4a708fb22bf9",
+      "t": "**省下一場會議。**有人說，自己已經數不清透過傳送影片徵求意見，省下了多少場會議。"
+    },
+    "alt:loom:orig.rev.good[1]": {
+      "h": "73b8d23dfbe6",
+      "t": "**錄完就能分享連結。**不必匯出或附加檔案，Loom 會替您儲存影片。"
+    },
+    "alt:loom:orig.rev.good[2]": {
+      "h": "f8783d69155a",
+      "t": "**幾乎隨處都能錄影。**有 Windows、Mac、iPhone 和 Android 應用程式，也有 Chrome 擴充功能。"
+    },
+    "alt:loom:orig.rev.bad[0]": {
+      "h": "e77950024efe",
+      "t": "**免費方案只能錄製短片。**最多可錄 25 部影片，每部最長五分鐘。"
+    },
+    "alt:loom:orig.rev.bad[1]": {
+      "h": "f596f39da0bd",
+      "t": "**修剪和下載需要 Business 方案。**2026 年 12 月，該方案每人每月 $18，偶爾修剪一下也會變得很花錢。"
+    },
+    "alt:loom:orig.rev.q[0].text": {
+      "h": "848e6237d07c",
+      "t": "我已經多到數不清，因為只要傳送影片徵求意見，就能省下一場場會議。"
+    },
+    "alt:loom:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:loom:orig.rev.q[1].text": {
+      "h": "e2cacca9a439",
+      "t": "Loom 的優點是，安裝桌面版或 Chrome 版後，只要按一下按鈕就能錄影、自動產生連結，然後馬上分享出去。"
+    },
+    "alt:loom:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:loom:orig.rev.qa[0].q": {
+      "h": "d1e914e536c8",
+      "t": "Loom 的費用是多少？"
+    },
+    "alt:loom:orig.rev.qa[0].a": {
+      "h": "56008b5bc887",
+      "t": "**Starter 可免費錄製最多 25 個影片，每個最長五分鐘。** 以月繳計費時，Business 為每人 $18，Business + AI 為每人 $24。"
+    },
+    "alt:loom:orig.rev.qa[0].sources[0]": {
+      "h": "d060e6b301b2",
+      "t": "Loom 方案與定價"
+    },
+    "alt:loom:orig.rev.qa[1].q": {
+      "h": "3098c68ab3e6",
+      "t": "哪個 Loom 方案有自動章節功能？"
+    },
+    "alt:loom:orig.rev.qa[1].a": {
+      "h": "b95e304c172b",
+      "t": "**Business + AI**，每人每月 $24。此方案也會提供摘要並移除贅詞。"
+    },
+    "alt:loom:orig.rev.qa[1].sources[0]": {
+      "h": "d060e6b301b2",
+      "t": "Loom 方案與定價"
+    },
+    "alt:loom:app:cap.intro": {
+      "h": "c4d913b6bf23",
+      "t": "Cap 是一款開源螢幕錄影工具，並附有可在自己電腦上使用的編輯器。**適合想先修整錄影內容再分享的人。**"
+    },
+    "alt:loom:app:cap.slides[0].alt": {
+      "h": "885993ca6ac1",
+      "t": "Cap 編輯器畫面，正在錄製某個市集的網頁；左側是工具，右側是樣式設定，下方是時間軸"
+    },
+    "alt:loom:app:cap.rev.intro": {
+      "h": "f375e5824223",
+      "t": "**Cap 會在每次錄製時讓您選擇模式。** Studio Mode 會將影片留在您的電腦上，直到您匯出或分享；Instant Mode 則會邊錄邊上傳，停止時就能取得連結。"
+    },
+    "alt:loom:app:cap.rev.good[0]": {
+      "h": "e3effcfd2595",
+      "t": "**免費修剪和整理影片。**免費的 Studio 編輯器包含修剪、分割、模糊遮罩和清除填充詞功能。Cap 表示，本機錄影沒有時間限制。"
+    },
+    "alt:loom:app:cap.rev.good[1]": {
+      "h": "332674822363",
+      "t": "**可在 Mac、Windows、Linux 和 Chrome 上執行。** 我們沒有找到可下載的手機 App。"
+    },
+    "alt:loom:app:cap.rev.good[2]": {
+      "h": "c5b2dd05111a",
+      "t": "**可以匯入 Loom 影片並使用自己的儲存空間。**使用 Cap Pro 時，您可以匯入 Loom 影片，也能將錄影存放在自行租用的儲存空間或 Google Drive。您也可以在自己的伺服器上執行 Cap。"
+    },
+    "alt:loom:app:cap.rev.bad[0]": {
+      "h": "ee64ce31bd15",
+      "t": "**Cap 的桌面下載版用於工作需要付費。**即使是向團隊展示產品也算在內。如果您自行從原始碼建置應用程式，則不適用商業授權。"
+    },
+    "alt:loom:app:cap.rev.bad[1]": {
+      "h": "f8b1ca6e0182",
+      "t": "**雲端分享有免費使用限制。**免費分享連結每月最多 25 個，每個最長五分鐘。密碼、觀看者分析，以及自動標題、摘要和章節功能都需要 Cap Pro。"
+    },
+    "alt:loom:app:cap.rev.bad[2]": {
+      "h": "b475f965c9ba",
+      "t": "**分享需要帳戶。**建立可分享的連結必須先登入。Studio 專案會留在您的電腦上，直到您選擇分享。"
+    },
+    "alt:loom:app:cap.rev.qa[0].q": {
+      "h": "5eee4429b1cf",
+      "t": "免費方案可以用 Cap 錄製工作內容嗎？"
+    },
+    "alt:loom:app:cap.rev.qa[0].a": {
+      "h": "37d7bb8eb486",
+      "t": "**只有在您自行建置應用程式時才可以。**對於 Cap 發行的桌面應用程式，您需要 Desktop License 或 Cap Pro 才能在工作時錄影。這包括傳送訊息給團隊成員以及展示雇主的產品。"
+    },
+    "alt:loom:app:cap.rev.qa[0].sources[0]": {
+      "h": "d5b1bc33dc5f",
+      "t": "Cap 的商業授權頁面"
+    },
+    "alt:loom:app:cap.rev.qa[0].sources[1]": {
+      "h": "c8672e11aa3b",
+      "t": "Cap 的價格"
+    },
+    "alt:loom:app:cap.rev.qa[1].q": {
+      "h": "de16765afbfe",
+      "t": "免費錄影可以錄多久？"
+    },
+    "alt:loom:app:cap.rev.qa[1].a": {
+      "h": "ff21300a9d75",
+      "t": "**Cap 表示，在自己的電腦上錄多久都可以。**但同一頁的表格只列出付費方案提供無限本機錄影，而且我們還沒試過長時間錄影。\n\n免費分享連結每部影片最多 5 分鐘，每月最多 25 部。"
+    },
+    "alt:loom:app:cap.rev.qa[1].sources[0]": {
+      "h": "c8672e11aa3b",
+      "t": "Cap 的價格"
+    },
+    "alt:loom:app:cap.rev.qa[2].q": {
+      "h": "eb1f749e2ce5",
+      "t": "可以把 Loom 影片搬到 Cap 嗎？"
+    },
+    "alt:loom:app:cap.rev.qa[2].a": {
+      "h": "8405f9fb21c7",
+      "t": "**可以，Cap Pro 支援。**Cap 提供 Loom 單部影片匯入和大量遷移工具，並建議您等每次匯入確認完成後，再保留 Loom。"
+    },
+    "alt:loom:app:cap.rev.qa[2].sources[0]": {
+      "h": "5d2ddf1cfc39",
+      "t": "Cap 的 Loom 搬遷指南"
+    },
+    "alt:loom:app:cap.rev.qa[2].sources[1]": {
+      "h": "7c0435afe747",
+      "t": "Cap 程式碼中的方案比較"
+    },
+    "alt:loom:app:clips.intro": {
+      "h": "3ba33ae06167",
+      "t": "Agent-Native Clips 是一款免費開源的螢幕錄影工具，提供分享連結和評論功能。**適合只為 Loom 的修剪或密碼功能付費的人。**這是我們製作的工具，目前仍在測試版。"
+    },
+    "alt:loom:app:clips.slides[0].alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 正在播放結帳流程導覽影片，影片下方列出章節，旁邊有兩則評論"
+    },
+    "alt:loom:app:clips.slides[1].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips 編輯器畫面，時間軸上錄影開頭和結尾部分呈灰色"
+    },
+    "alt:loom:app:clips.rev.intro": {
+      "h": "3b8214dea57b",
+      "t": "**Clips 的使用方式和 Loom 很像**，每段錄影都有自己的頁面，方便大家觀看和留言。您可以連接自己的儲存空間，因此沒有固定的 25 部影片上限。"
+    },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips 顯示一個虛構的 Juniper Supply 導覽畫面，暫停在開頭。點擊 0:08 留言時間戳，播放器會直接跳到 Delivery and settings，並在時間軸上標出該留言，接著往回拖曳即可回到開頭。"
+    },
+    "alt:loom:app:clips.rev.good[0]": {
+      "h": "61734300559b",
+      "t": "**免費修剪並設定密碼。**在時間軸上調整剪輯的起訖位置，如果改變心意，也可以復原。Loom 這兩項功能都要收費。"
+    },
+    "alt:loom:app:clips.rev.good[1]": {
+      "h": "0e1ef26db117",
+      "t": "**匯入公開的 Loom 影片。**如果 Loom 提供可下載的 MP4，Clips 會儲存一份副本；否則會使用 Loom 播放器。我們還沒有試過匯入。"
+    },
+    "alt:loom:app:clips.rev.bad[0]": {
+      "h": "d63f99533de5",
+      "t": "**儲存空間可能隨你的函式庫成長而產生額外費用。** 你可以連接具有免費方案的 Builder.io，或使用你自己的 S3 相容儲存空間。"
+    },
+    "alt:loom:app:clips.rev.bad[1]": {
+      "h": "ff327bce6210",
+      "t": "**新錄影預設為公開。** 除非你或管理員變更設定，否則任何擁有連結的人都能觀看。"
+    },
+    "alt:loom:app:clips.rev.qa[0].q": {
+      "h": "67fee0f73d21",
+      "t": "Clips 的剪輯和密碼功能免費嗎？誰看得到新的錄影？"
+    },
+    "alt:loom:app:clips.rev.qa[0].a": {
+      "h": "699b994f165f",
+      "t": "**開放原始碼中內建剪輯和分享密碼功能，沒有付費方案。** 新錄影預設為公開，複製連結後即可使用，除非您或管理員變更預設設定。"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[0]": {
+      "h": "be754e07453d",
+      "t": "Clips 的剪輯操作"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[1]": {
+      "h": "ad5a81bebe42",
+      "t": "Clips 的密碼處理方式"
+    },
+    "alt:loom:app:clips.rev.qa[1].q": {
+      "h": "3db9fc98c1c3",
+      "t": "如何確認自己有 Loom 影片的副本？"
+    },
+    "alt:loom:app:clips.rev.qa[1].a": {
+      "h": "6ee71e0823be",
+      "t": "**如果 Clips 編輯器沒有顯示，影片仍可從 Loom 播放。** 我們尚未自行嘗試匯入。"
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[0]": {
+      "h": "e78fa5ed74e6",
+      "t": "Clips 如何從 Loom 匯入"
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips 文件"
+    },
+    "alt:loom:out:cap.action": {
+      "h": "413271925b5c",
+      "t": "前往 Cap"
+    },
+    "alt:loom:compat.heading": {
+      "h": "4bb1ed01a7af",
+      "t": "您的 Loom 影片能在 Cap 或 Clips 中開啟嗎？"
+    },
+    "alt:loom:compat.body": {
+      "h": "8cd68ac76571",
+      "t": "**仍可從 Loom 播放的影片，還不是你自己的副本。** Cap 的 Loom 匯入器需要 Cap Pro。\n\nClips 需要你連接具有儲存空間的伺服器。"
+    },
+    "alt:loom:compat.evidence": {
+      "h": "5d2ddf1cfc39",
+      "t": "Cap 的 Loom 搬遷指南"
+    },
+    "alt:loom:compat.table.takeaway": {
+      "h": "b73ea064f539",
+      "t": "**只有在 Loom 未提供 MP4 時，Clips 才能嵌入 Loom 影片。**"
+    },
+    "alt:loom:compat.table.caption": {
+      "h": "428a621674e1",
+      "t": "Clips 和 Cap 都能開啟 Microsoft 的 VS Code 說明文件中的一般 MP4 錄影。我們沒有測試任一應用程式的 Loom 匯入功能。"
+    },
+    "alt:loom:compat.table.col[0]": {
+      "h": "7244613426bf",
+      "t": "匯入 Loom 影片"
+    },
+    "alt:loom:compat.table.col[1]": {
+      "h": "3b42503c0f24",
+      "t": "影片的儲存位置"
+    },
+    "alt:loom:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用前須知"
+    },
+    "alt:loom:compat.table.row[0].c[0]": {
+      "h": "02a7fbc9742c",
+      "t": "Cap Pro 提供匯入工具"
+    },
+    "alt:loom:compat.table.row[0].c[1]": {
+      "h": "599dc5ec71ca",
+      "t": "您的電腦或 Cap Cloud"
+    },
+    "alt:loom:compat.table.row[0].c[2]": {
+      "h": "6a5a7091b28a",
+      "t": "Cap Pro 提供 Loom 匯入工具，可匯入單支影片或進行大量移轉；Cap 也建議您在確認每次匯入完成前保留 Loom。**免費方案僅供個人使用。**"
+    },
+    "alt:loom:compat.table.row[1].c[0]": {
+      "h": "1a3a3e687e3c",
+      "t": "提供 MP4 的公開影片"
+    },
+    "alt:loom:compat.table.row[1].c[1]": {
+      "h": "d281daf6999a",
+      "t": "您連結的儲存空間"
+    },
+    "alt:loom:compat.table.row[1].c[2]": {
+      "h": "7ca3ef3538d1",
+      "t": "Clips 表示，如果 Loom 提供 MP4，就會複製公開的 Loom 影片。如果 Loom 沒有提供檔案，影片會繼續從 Loom 播放，而且**無法在 Clips 中編輯**。Loom 免費的 Starter 方案不提供下載。"
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter 免費，每人可錄製 25 部影片，每部螢幕錄影最多 5 分鐘。Business 每人每月 $18，增加無限影片、剪輯、密碼保護和下載功能。Business + AI 每月 $24，增加摘要、章節和自動清理功能。年繳最多可省 17%。美國價格，查詢於 2026 年 12 月。"
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "查看 Loom 免費替代方案"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "前往 Loom 官方網站查看"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "適合長時間錄影和直播，並儲存在自己的電腦上"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "適合製作課程和教學影片"
+    },
+    "cmp:loom:takeaway": {
+      "h": "df8d9df54638",
+      "t": "**如果您想在自己的電腦上錄影和編輯，可以試試 Cap。** 在工作方面，從 Cap 下載的桌面應用程式需要付費授權或 Cap Pro。您也可以自行從原始碼建置。\n\n**如果您遇到 Loom 的 25 部影片上限，或不想付費使用剪輯功能，可以試試 Agent-Native Clips。** 它目前仍處於 Beta 版，而且需要您自行連接儲存空間。\n\n**如果您用手機錄影，或希望由 Loom 管理影片，請繼續使用 Loom。**"
+    },
+    "cmp:loom:method": {
+      "h": "74d7c683813f",
+      "t": "我們沒有為 Loom 的自訂功能評分。\n\n2026 年 12 月 28 日，我們在其定價頁面核查了 Loom 的價格與錄製限制。模糊功能與瀏覽器記錄的相關說法來自 Atlassian 的說明頁面。我們沒有在登入帳戶中試用這兩項功能。其他功能註記參考了 ScreenOtter 於 2026 年 12 月 10 日發表的評測，該公司製作了一款競品錄製工具。\n\n對於 Agent-Native Clips 和 Cap，我們使用它們公開的文件與程式碼，其中包括 Cap 的定價程式碼。Cap 的價格表僅為付費方案列出無限的本機錄影，儘管同一個頁面表示免費方案沒有時間限制。\n\nClips 的發布說明提到超過 5 分鐘的錄影，以及一款可錄製攝影機影片的 Agent-Native 手機應用程式。Cap 的桌面應用程式以原生方式執行，並使用 Rust 與 GPUI。其程式碼以 AGPLv3 和 MIT 提供。Cap 的商業授權適用於其發行的應用程式，而非您從原始碼建置的副本。\n\n我們在 Mac 上的 Cap 0.7.1 和 Ubuntu 24.04 上 Chrome 159 中的 Clips 測試版檔案閱讀器中，開啟了 Microsoft 的 VS Code 文件中相同的 10 個 MP4 錄影檔。兩者都保留了原始尺寸。我們在持續時間上允許 0.1 秒的誤差，並比較了每段影片的 3 幀畫面。10 個檔案在兩個應用程式中全部通過。\n\n我們也在未登入的情況下從 Cap 匯出了全部 10 個檔案。預設的 MP4 設定改變了每個錄影檔的尺寸。例如，一個 668 × 146 的錄影檔變成了 1280 × 280。評分只看能否開啟。我們沒有測試音訊、上傳或 Loom 連結。\n\n為了配圖，我們於 2026年12月24日在未登入的情況下，於 Mac 的 Cap 0.7.1 中錄製了一個虛構的網頁。我們沒有使用過 Loom 或 Cap 帳戶。\n\n由於無法在 Loom 中查驗透過連結分享影片的功能，我們沒有把它列入功能表。我們製作了 Agent-Native Clips。"
+    },
+    "cmp:loom:row:record.note": {
+      "h": "5545ad571935",
+      "t": "Clips 和 Cap 都能在錄製畫面上疊加網路攝影機畫面。Cap 可讓您把畫面放在任何角落。"
+    },
+    "cmp:loom:row:trim.note": {
+      "h": "6249008910f5",
+      "t": "Loom 需要 Business 方案。Clips 和 Cap 都能免費在時間軸上剪輯影片。"
+    },
+    "cmp:loom:row:transcripts.note": {
+      "h": "822d7bf4fd55",
+      "t": "Loom 的所有方案都會產生逐字稿。Clips 會先嘗試在您的裝置上轉錄，失敗時則可使用 AI 點數。Cap 可在 Studio Mode 中於您的電腦上產生字幕，但這項工具目前仍是 beta 版。"
+    },
+    "cmp:loom:row:ai.note": {
+      "h": "0915ecb8e6fc",
+      "t": "Loom 的摘要和章節功能需要 Business + AI 方案。Clips 會使用 AI 點數，Builder.io 則提供部分免費點數。Cap 需要 Cap Pro。"
+    },
+    "cmp:loom:row:comments.note": {
+      "h": "c79156eeb50c",
+      "t": "三款應用程式都能讓觀眾在影片中特定時間留言。在 Cap 中，登入的觀眾可以在時間戳記處留言、回覆和表達感受。"
+    },
+    "cmp:loom:row:viewers.note": {
+      "h": "04db31db4f54",
+      "t": "Agent-Native Clips 會分開計算 AI 應用程式和一般觀眾的觀看次數。Cap 需要 Cap Pro，而且只顯示總觀看次數，不會列出每位觀眾的名稱。"
+    },
+    "cmp:loom:row:download.note": {
+      "h": "29b74f058b70",
+      "t": "Loom 免費 Starter 方案不提供下載。Clips 會在您的瀏覽器中產生 MP4，如果剪輯後的影片超過十分鐘，瀏覽器可能會耗盡記憶體。Cap 免費方案可匯出最高 4K 的檔案。"
+    },
+    "cmp:loom:row:join.note": {
+      "h": "0ed485f7303a",
+      "t": "Loom 需要 Business 方案。Clips 可將多段錄影合併成一支最高 2 GB 的影片，但我們沒有用長影片測試過。使用 Cap 的 Studio 編輯器時，您可以在專案中加入其他錄影或 MP4，再排好片段順序。"
+    },
+    "cmp:loom:row:cleanup.note": {
+      "h": "24bd9478e026",
+      "t": "Loom 需要 Business + AI 方案。Agent-Native Clips 會由 AI 助理處理，因此您需要 AI 帳戶。Cap 的逐字稿清理功能會移除填充詞並縮短停頓。您可以逐一聆聽，再決定保留或移除。"
+    },
+    "cmp:loom:row:hide.note": {
+      "h": "b1c1e1d4c9c9",
+      "t": "Loom 的 Chrome 擴充功能讓 Business、Business + AI 或 Enterprise 方案上的創作者與管理員可以在錄製前或錄製過程中模糊網站的部分內容。它無法模糊 Google Docs、Notion 或 Figma。在 Clips 中，您可以在錄影後畫出方框，但選擇 Burn in 前不會隱藏任何內容；選擇後，原始影片會永久刪除。Cap 的遮罩可模糊或像素化畫面，但位置固定，因此請遮住移動視窗經過的所有地方。分享前請看完整支影片。"
+    },
+    "cmp:loom:row:password.note": {
+      "h": "6ae8fbe25b92",
+      "t": "Loom 需要付費方案。使用 Agent-Native Clips 時，您可以在分享時加入一位協作者。Cap 需要 Cap Pro。"
+    },
+    "cmp:loom:row:storage.note": {
+      "h": "6c5c5053e8e9",
+      "t": "Loom 會替您儲存影片。使用 Agent-Native Clips 時，您可以連結提供免費方案的 Builder.io，或使用自己的儲存空間。Cap 會將錄影保存在您的電腦或 Cap Cloud。使用 Google Drive 或自己的儲存空間需要 Cap Pro。"
+    },
+    "cmp:loom:row:length.note": {
+      "h": "1740f143e5d0",
+      "t": "Loom 免費方案最多可儲存 25 支影片，每支最長五分鐘。Clips 沒有我們查得到的固定上限，但可能受您的儲存空間限制。Cap 表示，免費方案在電腦上的錄影沒有時間限制，但免費分享連結每月最多 25 個，每支影片最長五分鐘。我們沒有在任一應用程式中測試長時間錄影。"
+    },
+    "cmp:loom:row:logs.note": {
+      "h": "8e905a47d114",
+      "t": "Loom 需要 Business + AI 或 Enterprise 方案，以及 Chrome 擴充功能。Agent-Native Clips 需要免費的 Chrome 擴充功能。我們找不到在 Cap 中使用這項功能的方法。"
+    },
+    "cmp:loom:row:phone.note": {
+      "h": "b1423232d258",
+      "t": "Loom 有 iPhone 和 Android 應用程式。我們找不到可安裝的 Clips 或 Cap 手機應用程式，但 Cap 的程式碼包含一款 iPhone 應用程式。"
+    },
+    "cmp:loom:row:linux.note": {
+      "h": "378c10f608e4",
+      "t": "Loom 在這個平台上只有 Chrome 擴充功能。Clips 有應用程式，但無法在 Linux 上錄製電腦本身的聲音。Cap 有可下載的 Linux 應用程式。"
+    },
+    "cmp:loom:fb[0].love": {
+      "h": "0b976db87f73",
+      "t": "**不用開會也能說明事情。** 使用者喜歡 Loom 在停止錄影後就能立即產生分享連結。"
+    },
+    "cmp:loom:fb[0].q[0].text": {
+      "h": "848e6237d07c",
+      "t": "我都數不清因為可以直接傳送影片徵求意見，而省下了多少場會議。"
+    },
+    "cmp:loom:fb[0].q[0].source": {
+      "h": "3fc62a0e2ab1",
+      "t": "Hacker News，2023 年 10 月"
+    },
+    "cmp:loom:fb[0].q[1].text": {
+      "h": "e2cacca9a439",
+      "t": "Loom 最方便的地方在於，安裝 Desktop 或 Chrome 版後，只要按一下按鈕開始錄影，就會自動產生連結，您可以立刻傳出去。"
+    },
+    "cmp:loom:fb[0].q[1].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News，2025 年 12 月"
+    },
+    "cmp:loom:qa[0][0]": {
+      "h": "220dd74f481b",
+      "t": "我可以把 Loom 影片匯入 Agent-Native Clips 嗎？"
+    },
+    "cmp:loom:qa[0][1]": {
+      "h": "ae0eb0fa4f2d",
+      "t": "**是的，一次一個公開連結。** 當 Loom 提供該檔案時，Clips 會複製影片以及任何公開逐字稿。\n\n當 Loom 未提供時，影片仍從 Loom 播放，且無法在 Clips 中編輯。我們尚未自行嘗試此情況。"
+    },
+    "cmp:loom:qa[0][2]": {
+      "h": "e78fa5ed74e6",
+      "t": "Clips 如何從 Loom 匯入影片"
+    },
+    "cmp:loom:qa[1][0]": {
+      "h": "c25c14191db6",
+      "t": "Agent-Native Clips 真的免費嗎？"
+    },
+    "cmp:loom:qa[1][1]": {
+      "h": "faee7967c4e4",
+      "t": "**應用程式本身是，但儲存空間與 AI 可能不是。** 你可以連接具有免費方案的 Builder.io，或你自己的儲存空間，而儲存費用會隨你移轉的函式庫成長。"
+    },
+    "cmp:loom:qa[1][2]": {
+      "h": "8b78c2dc025a",
+      "t": "在 Clips 中設定儲存空間"
+    },
+    "cmp:loom:qa[2][0]": {
+      "h": "81daf1e9e008",
+      "t": "誰能觀看我在 Agent-Native Clips 錄製的內容？"
+    },
+    "cmp:loom:qa[2][1]": {
+      "h": "9a1c86c2c0d6",
+      "t": "**任何擁有連結的人都能觀看，除非你或團隊管理員變更此設定。** 你可以將影片限制為你的團隊或你自己，或加上密碼。"
+    },
+    "cmp:loom:qa[2][2]": {
+      "h": "333a1d661736",
+      "t": "在 Clips 中分享"
+    },
+    "cmp:loom:qa[3][0]": {
+      "h": "775f18388850",
+      "t": "我可以從 Loom 免費方案下載影片嗎？"
+    },
+    "cmp:loom:qa[3][1]": {
+      "h": "6664a0fb03ee",
+      "t": "**不行。** Loom 免費 Starter 方案不提供下載，規劃搬移影片前請先確認。"
+    },
+    "cmp:loom:qa[3][2]": {
+      "h": "676652a6fbce",
+      "t": "Loom 定價頁面"
+    },
+    "cmp:loom:qa[4][0]": {
+      "h": "7867c68be30b",
+      "t": "Agent-Native Clips 完成了嗎？"
+    },
+    "cmp:loom:qa[4][1]": {
+      "h": "981aa7fba93f",
+      "t": "**還沒，仍在 beta 階段**，可能有些地方不夠完善。請先錄一段短片並檢查結果，再用於重要用途。"
+    },
+    "cmp:loom:qa[4][2]": {
+      "h": "fbcab94a5f1f",
+      "t": "Clips 在公開程式碼中的狀態"
+    },
+    "cmp:loom:qa[5][0]": {
+      "h": "165aa96344ac",
+      "t": "我可以用 Agent-Native Clips 在手機上錄影嗎？"
+    },
+    "cmp:loom:qa[5][1]": {
+      "h": "63d2824fd362",
+      "t": "**無法錄製手機畫面。** 在手機上使用 Clips 網站時，沒有螢幕錄影功能，而且我們找不到可安裝的 Clips 手機應用程式。\n\n我們沒有試過用手機錄影。如果您常用手機錄影，請繼續使用 Loom。"
+    },
+    "cmp:loom:qa[5][2]": {
+      "h": "edbd686195c8",
+      "t": "Clips 在手機上的錄影選項"
+    },
+    "gr:alternatives/loom:Agent-Native Clips:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "尚無公開評論。"
+    },
+    "gr:alternatives/loom:Agent-Native Clips:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回饋太少"
+    },
+    "gr:alternatives/loom:Loom:Compatibility.s": {
+      "h": "fdc1f523ea9c",
+      "t": "我們沒有 Loom Business 付費方案，因此無法下載錄影並上傳剪輯後的版本來比較。"
+    },
+    "gr:alternatives/loom:Loom:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "在 clips.agent-native.com 上，我工作區中的每段影片都無法播放。該工作區使用自備的 S3 儲存空間（工作區 S3_* 金鑰）。"
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 預設的錄影可見度"
+    },
+    "alt:loom:app:clips.rev.qa[2].q": {
+      "h": "7669e292fa9a",
+      "t": "可以在自己的伺服器上執行 Clips 嗎？"
+    },
+    "alt:loom:app:clips.rev.qa[2].a": {
+      "h": "0f14d0388d8f",
+      "t": "**可以。** Clips 是開放原始碼。\n\n您需要一台執行 Clips 的伺服器，以及一個存放錄影的地方。"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
+      "h": "ede4619d81d0",
+      "t": "Agent-Native 的授權條款"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips 說明文件"
+    },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom 將儲存空間、手機錄影和逐字稿整合在一起。** Agent-Native Clips 和 Cap 都提供免費的時間軸剪輯功能；不過 Clips 需要您連接自己的儲存空間，而 Cap 的免費方案僅供個人使用。\n\n如果您用手機錄影，請繼續使用 Loom。這兩個免費選項都沒有可下載的手機螢幕錄影工具。"
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "Clips 程式碼中的剪輯操作"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Clips 的分享密碼處理方式"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 預設的錄影可見度"
+    },
+    "orig:loom:perf.summary": {
+      "h": "45cea2cbd532",
+      "t": "Cap 的命令列工具匯出影片的速度遠快於 Clips。Clips 產生的檔案較小。兩款應用程式匯入影片的速度大致相同。"
+    },
+    "orig:loom:perf.scope": {
+      "h": "81174657f166",
+      "t": "四次匯出的中位數，其他作業每次三輪的中位數 · Mac · 2026 年 12 月 27 日"
+    },
+    "orig:loom:perf.method": {
+      "h": "8f979f3c5e9e",
+      "t": "我們在搭載 16 GB 記憶體、執行 macOS 26.3.1 的 M4 Mac 上，使用每秒 30 幀的合成 720p 影片。Clips 在 Chrome 159 中執行，其伺服器與儲存空間也位於同一台 Mac。純匯出方面，我們使用 Cap 0.7.1 內建的指令列（Maximum 設定），以及 Clips 的 Export MP4 功能。兩者的計時都持續到新檔案完成為止，匯入計時則持續到第一幀畫面出現為止。第三項作業我們剪掉最初五秒，匯出剩餘的 15 秒。由於 Clips 無法剪輯沒有音訊軌道的影片，我們在兩款應用程式中都使用了無聲的音訊軌道，並已回報該錯誤。"
+    },
+    "orig:loom:perf.limits": {
+      "h": "c6d20139225a",
+      "t": "匯出佔三項作業中的兩項。即使第三項作業改為其他內容並給予滿分，Clips 的分數最高也只有 49.8，仍然是 D。我們在練習後交替執行順序，並採用中間的時間。Cap 的第一次匯出較慢。我們保留了每款應用程式的四次匯出結果，包括 Cap 時間有 74% 的差異，其他作業的每一輪三次結果也都保留。"
+    },
+    "cmp:loom:trial.scope": {
+      "h": "81174657f166",
+      "t": "四次匯出的中位數，其他作業每次三輪的中位數 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:loom:trial.summary": {
+      "h": "45cea2cbd532",
+      "t": "Cap 的命令列工具匯出影片的速度遠快於 Clips。Clips 產生的檔案較小。兩款應用程式匯入影片的速度大致相同。"
+    },
+    "cmp:loom:trial.method": {
+      "h": "5b1a2c0fe43d",
+      "t": "我們在搭載 16 GB 記憶體、執行 macOS 26.3.1 的 M4 Mac 上，使用每秒 30 幀的合成 720p 影片。Clips 在 Chrome 159 中執行，其伺服器與儲存空間也位於同一台 Mac。純匯出方面，我們使用 Cap 0.7.1 內建的指令列（Maximum 設定），以及 Clips 的 Export MP4 功能。兩者的計時都持續到新檔案完成為止，匯入計時則持續到第一幀畫面出現為止。第三項作業我們剪掉最初五秒，匯出剩餘的 15 秒。由於 Clips 無法剪輯沒有音訊軌道的影片，我們在兩款應用程式中都使用了無聲的音訊軌道，並已回報該錯誤。匯出佔三項作業中的兩項。即使第三項作業改為其他內容並給予滿分，Clips 的分數最高也只有 49.8，仍然是 D。我們在練習後交替執行順序，並採用中間的時間。Cap 的第一次匯出較慢。我們保留了每款應用程式的四次匯出結果，包括 Cap 時間有 74% 的差異，其他作業的每一輪三次結果也都保留。"
+    },
+    "cmp:loom:trial.gn[Loom]": {
+      "h": "039d88dd4483",
+      "t": "Clips 是我們製作的。我們比較了兩款線上服務。Loom 的開始時間包含倒數計時。Clips 的錄影分數為 76.0，接近 B/C 的分界線。Cap 的評分針對與 Loom 比較的錄影表現。"
+    },
+    "cmp:loom:trial.gn[Cap]": {
+      "h": "e08b3e35c279",
+      "t": "Cap 在純匯出時使用其內建指令列的 Maximum 設定。我們保留了全部四輪結果，包括較慢的第一輪。"
+    },
+    "cmp:loom:trial.gn[Agent-Native Clips]": {
+      "h": "9957dcb134f4",
+      "t": "Clips 產生的檔案較小。此比較涵蓋使用 Clips 與 Cap 進行編輯和匯出。主表格則比較使用 Clips 與 Loom 進行錄製。"
+    },
+    "cmp:loom:add[0].summary": {
+      "h": "791c9a7cce9a",
+      "t": "在 Linux 上，Cap 匯入錄影的速度遠快於 Clips。在影片中跳轉則較為接近：Cap 略快一些，但兩款應用程式的耗時差異都很大。"
+    },
+    "cmp:loom:add[0].method": {
+      "h": "cc889737c295",
+      "t": "我們在沒有顯示晶片的 16 核心 Ubuntu 24.04 電腦上，於兩款應用程式中使用同一支每秒 30 幀、長達十分鐘的合成 1080p 影片。兩款應用程式都是在未登入狀態下執行。Clips 與其儲存空間都在本機執行。我們在三輪測試中交替哪款應用程式先執行，並檢查每一次跳轉與兩個檔案。最後的作業處理方式不同。Clips 在 6.3 秒內未經修改地儲存了原始檔案（438 MB）。Cap 則使用處理器重新編碼成新影片，耗時 169 秒（1.42 GB）。這些 Linux 時間不計入評級分數。"
+    },
+    "orig:loom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "cmp:loom:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "86cd676614c0",
+      "t": "Mac 上 Cap 的 Export 視窗顯示了一段 Harbor Market 錄製內容，正準備以 1080p、每秒 30 影格的 MP4 格式儲存"
+    },
+    "orig:loom:win.alt": {
+      "h": "b2382efec80b",
+      "t": "Loom 在 Juniper Pass 海拔圖表錄影第七秒處暫停"
+    },
+    "cmp:loom:add[1].scope": {
+      "h": "17d897d1c96b",
+      "t": "線上錄影 · 在同一台 Mac 上進行五輪測試 · 2026 年 12 月 27 日"
+    },
+    "cmp:loom:add[1].summary": {
+      "h": "a2d69ef1c3ab",
+      "t": "在線上時，Clips 開始錄影稍快一些。要分享時，Loom 較快：錄影較快準備好播放，重新開啟也較快。"
+    },
+    "cmp:loom:add[1].method": {
+      "h": "8c9f80e7a629",
+      "t": "我們在配備 macOS 27.3 的 16 GB M4 Mac 上使用 Chrome 159 測試兩款線上服務，網路上傳速度為 650 Mbps。我們錄製同一個分頁，不使用音訊或攝影機。Loom 提供自動試用，我們只使用免費方案的功能。計時範圍如下：從 Share 點擊後倒數到開始錄影，從 Stop 經過上傳和處理到第一幀會動的畫面，以及在新分頁重新開啟直到開始播放。哪款應用程式先進行測試，我們會輪流交替。三輪之後，Loom 得到 97.5 分（A），Clips 得到 72.1 分（C）。由於時間差異較大，我們多加了兩輪。Loom 的停止時間相差 22.7%。Clips 的時間差異分別為：開始時間 33.5%、停止時間 17.0%、重新開啟時間 72.0%（3.1 秒至 5.6 秒）。每次排除其中一輪，Clips 的分數就會落在 73.6 至 77.1 之間，橫跨 C 與 B 的分界線。每項操作都採用五輪時間的中間值。"
+    },
+    "cmp:loom:add[1].gn[Loom]": {
+      "h": "039d88dd4483",
+      "t": "Clips 是我們製作的。我們比較了兩款線上服務。Loom 的開始時間包含倒數計時。Clips 的錄影分數為 76.0，接近 B/C 的分界線。Cap 的評分針對與 Loom 比較的錄影表現。"
+    },
+    "cmp:loom:add[1].gn[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips 是我們製作的。我們比較了兩款線上服務。Loom 的開始時間包含倒數計時。Clips 的錄影分數為 76.0，接近 B/C 的分界線。Cap 的評分針對與 Loom 比較的錄影表現。"
+    },
+    "cmp:loom:add[2].scope": {
+      "h": "da91f3222bcc",
+      "t": "在一部 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
+    },
+    "cmp:loom:add[2].summary": {
+      "h": "a668038df694",
+      "t": "**Cap 兩次都更早開始錄影，也更早播放影片。** Cap 會儲存在 Mac 上。Loom 會上載錄影，而且其開始時間包括倒數計時。Loom 的表格評級來自其與 Clips 的獨立比較。"
+    },
+    "cmp:loom:add[2].method": {
+      "h": "e7109f62b867",
+      "t": "我們在配備 macOS 27.3 的 M4 Mac 上錄製同一份無聲且未使用鏡頭的動畫報告。Cap Studio 0.7.1 在本機執行。Loom 在 Chrome 159 中執行，使用僅限免費功能的試用版。我們量測從 Start 或 Share 到開始錄影、從 Stop 再到 Play 直到畫面移動，以及開啟已儲存的檔案或連結後按下 Play 直到畫面移動的時間。我們不計入錄影本身。我們大約每 150 毫秒檢查一次 Cap 的播放情況，這只會讓它看起來較慢。Loom 重新開啟的時間介於 1.74 至 2.62 秒之間，差距為中位數的 50%。我們保留全部三輪測試。即使不計其三秒倒數計時，Loom 仍會得到 D 級。"
+    },
+    "cmp:loom:add[2].metric": {
+      "h": "dd89ddec49f8",
+      "t": "使用 Cap 在本機錄影，使用 Loom 在線上錄影"
+    },
+    "cmp:loom:add[3].scope": {
+      "h": "1b6639cec41b",
+      "t": "本機版 Clips 對線上版 Loom · 在同一台 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
+    },
+    "cmp:loom:add[3].summary": {
+      "h": "5f61168cc475",
+      "t": "Clips 在本機執行時，開始錄影遠快於線上版 Loom；按下停止後，錄影準備好觀看的速度也快得多。"
+    },
+    "cmp:loom:add[3].method": {
+      "h": "a6d480f7b663",
+      "t": "我們在執行 macOS 26.6.2 的 16 GB M4 Mac 上，使用 Chrome 159 且不開啟攝影機或麥克風，錄製同一份動畫範例報告。我們從 Share 測時至錄影開始，從 Stop 測時至第一格移動畫面，從在新分頁重新開啟測時至開始播放。我們輪流決定哪款應用先行。採用三次執行中的中間值。時間差異小於 13%。在 Loom 自動試用期間，我們僅使用免費方案功能。"
+    },
+    "cmp:loom:add[3].gn[Loom]": {
+      "h": "9acf7954450f",
+      "t": "Clips 是我們製作的。其伺服器在測試 Mac 上執行，因此沒有等待網路的時間。Loom 使用其線上服務，其開始時間包含倒數計時。"
+    },
+    "cmp:loom:add[3].gn[Agent-Native Clips]": {
+      "h": "0cee2afab961",
+      "t": "主表顯示與 Loom 比較的錄影評分。"
+    },
+    "cmp:loom:speed[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips 是我們製作的。我們比較了兩款線上服務。Loom 的開始時間包含倒數計時。Clips 的錄影分數為 76.0，接近 B/C 的分界線。Cap 的評分針對與 Loom 比較的錄影表現。"
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**編輯器目前仍是預覽版。** 你必須先手動開啟，而且在無聲影片上進行剪裁時失敗了。"
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**較長的剪輯可能無法匯出。** MP4 是由瀏覽器產生的，超過十分鐘後可能會耗盡記憶體。"
+    }
+  }
+}

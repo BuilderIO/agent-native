@@ -92,6 +92,9 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
+  ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
+  ["scripts/ci-tsup-cache.ts", "scripts/ci-tsup-cache.test.ts"],
+  ["scripts/prebuild-workspace-packages.ts", "scripts/ci-tsup-cache.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -111,7 +114,13 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ],
   [
     ".github/workflows/auto-publish.yml",
-    "scripts/package-release-workflow.test.ts",
+    [
+      "scripts/package-release-workflow.test.ts",
+      "scripts/auto-publish-build-options.test.ts",
+      "scripts/auto-publish-build-step.test.ts",
+      "scripts/nightly-publish-build.test.ts",
+      "scripts/package-release-nightly-timeout.test.ts",
+    ],
   ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
@@ -577,7 +586,12 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
 ]);
 
 const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
+  "templates/content/actions/_blocks-field-identity.ts",
+  "templates/content/actions/_database-membership-lock.ts",
+  "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-save-locks.ts",
   "templates/content/actions/_document-state-restore.ts",
+  "templates/content/actions/_row-lock-order.ts",
   "templates/content/actions/add-comment.ts",
   "templates/content/actions/create-document.ts",
   "templates/content/actions/delete-document.ts",
@@ -602,6 +616,13 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
   "templates/content/actions/update-comment.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/server/lib/chatgpt-directory-tools.ts",
+  "templates/content/server/lib/document-body-intents.ts",
+  "templates/content/server/lib/document-body-revision.ts",
+  "templates/content/server/lib/document-body-steps.ts",
+  "templates/content/server/lib/document-history.ts",
+  "templates/content/server/lib/document-revision.ts",
+  "templates/content/server/lib/document-updated-at.ts",
+  "templates/content/server/lib/live-body-writer.ts",
 ]);
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
@@ -609,6 +630,8 @@ const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
+  "templates/content/shared/document-intent-order.ts",
+  "templates/content/shared/document-text-edits.ts",
   "templates/content/shared/labs.ts",
   "templates/content/shared/nfm-registry.ts",
   "templates/content/shared/nfm.ts",
@@ -704,6 +727,8 @@ const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/cli/workspace-yaml.ts",
   "packages/core/src/cli/workspacify.ts",
   "packages/core/src/shared/workspace-app-id.ts",
+  "packages/core/src/vite/action-types-plugin.ts",
+  "packages/core/tsconfig.base.json",
 ]);
 
 const CORE_QUERY_BUDGET_REQUEST_FILES = new Set([
@@ -813,6 +838,8 @@ const CORE_INTEGRATION_PATH_PREFIXES = [
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
   "packages/core/src/application-state/store.ts",
+  "packages/core/src/collab/storage.ts",
+  "packages/core/src/collab/ydoc-manager.ts",
   "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
@@ -836,6 +863,7 @@ const CORE_INTEGRATION_RUNTIME_FILES = new Set([
 
 const CORE_INTEGRATION_TEST_FILES = new Set([
   "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+  "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
   "packages/core/src/agent/engine/translate-ai-sdk.integration.spec.ts",
   "packages/core/src/agent/run-loop-with-resume.integration.spec.ts",
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",
@@ -852,20 +880,22 @@ const CORE_INTEGRATION_TEST_FILES = new Set([
 // Every first-party template the cold-request query budget builds and
 // measures. A template change measures only that template; anything the
 // templates share measures all of them.
+// The four slowest builds come first: shards are dealt round-robin by index, so
+// each shard gets exactly one of them instead of analytics+design+mail sharing one.
 export const QUERY_BUDGET_APPS = [
   "analytics",
+  "design",
+  "content",
+  "mail",
   "assets",
   "brain",
   "calendar",
   "chat",
   "clips",
-  "content",
   "crm",
-  "design",
   "dispatch",
   "factory",
   "forms",
-  "mail",
   "plan",
   "slides",
   "tasks",
@@ -881,8 +911,8 @@ const CREATIVE_CONTEXT_QUERY_BUDGET_APPS = [
 ] as const satisfies readonly (typeof QUERY_BUDGET_APPS)[number][];
 
 // The query budget splits its apps across this many jobs. Each job pays for
-// its own checkout, install, and dist restore, so a third shard buys less.
-export const QUERY_BUDGET_SHARD_COUNT = 2;
+// its own checkout, install, and dist restore, so more shards trade runner time for wall-clock.
+export const QUERY_BUDGET_SHARD_COUNT = 4;
 
 // Apps the SSR cold-start smoke builds and imports. Shared packages rebuild
 // every one; a template change rebuilds only that template.
@@ -993,9 +1023,11 @@ export type ChangeScope = {
   designCanvasE2eSpecCount: number;
   designCanvasBroadWorkflowShards: string[];
   docsOnly: boolean;
+  docsChanged: boolean;
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
+  buildShards: number[];
   workspaceFilters: string[];
   testWorkspaceFilters: string[];
   visualTestCandidate: boolean;
@@ -1092,9 +1124,21 @@ export function runtimeSourceChangesInTestTitledPr(
     );
 }
 
+// The CLI snapshots the published index and pins the source packages. The
+// Store reads those packages and imports shared listing data outside pnpm.
+function isStoreModInput(path: string): boolean {
+  return (
+    (path.startsWith("mods/") && path !== "mods/README.md") ||
+    path === "packages/docs/public/mods/index.json" ||
+    path.startsWith("packages/mods/desktop/store/") ||
+    path === "packages/mods/src/native-apps.ts"
+  );
+}
+
 export function isDocsPath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
 
+  if (isStoreModInput(normalized)) return false;
   if (normalized.startsWith(".changeset/")) return true;
   // Prototypes are standalone design artifacts (one HTML page each, published as Claude artifacts) that no
   // workspace imports, so no build, typecheck, or test can be affected by them; classing them as docs keeps a
@@ -1127,6 +1171,8 @@ function isUnderBrowserRoot(path: string): boolean {
 
 function isMarkdownPath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
+  // A bundled README contributes to the mod's pinned digest.
+  if (isStoreModInput(normalized)) return false;
   // Any change under the execution-lease model keeps running its verifier.
   if (normalized.startsWith(EXECUTION_LEASE_MODEL_PREFIX)) return false;
   return /\.mdx?$/iu.test(normalized);
@@ -1289,6 +1335,9 @@ export function scriptTestsForPaths(
 }
 
 const STORYBOOK_TEST_PREFIXES = [
+  "templates/design/app/components/design/edit-panel/",
+  "templates/design/app/components/design/inspector/",
+  "templates/design/storybook/",
   "packages/design-system/",
   "packages/design-system-react/",
   "packages/toolkit/src/",
@@ -1297,6 +1346,10 @@ const STORYBOOK_TEST_PREFIXES = [
 ] as const;
 
 const STORYBOOK_TEST_FILES = new Set([
+  "templates/design/app/components/design/EditPanel.tsx",
+  "templates/design/app/global.css",
+  "templates/design/app/i18n/en-US.ts",
+  "templates/design/shared/layout-model.ts",
   "packages/toolkit/vitest.storybook.config.ts",
   "packages/toolkit/package.json",
   ".github/workflows/storybook-tests.yml",
@@ -1337,6 +1390,7 @@ export function isSlidesOraclePath(path: string): boolean {
 export function isWorkspacePath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
   return (
+    isStoreModInput(normalized) ||
     normalized.startsWith("packages/") ||
     normalized.startsWith("templates/") ||
     normalized.startsWith(`${COMMUNITY_TEMPLATES_ROOT}/`)
@@ -1377,6 +1431,11 @@ function workspaceRootForPath(path: string): string | undefined {
 function workspaceRootsForPaths(paths: readonly string[]): string[] {
   const roots = new Set<string>();
   for (const path of paths) {
+    if (isStoreModInput(normalizeChangedPath(path))) {
+      roots.add("packages/mods");
+      roots.add("packages/docs");
+      continue;
+    }
     const root = workspaceRootForPath(path);
     if (root) roots.add(root);
   }
@@ -1802,7 +1861,7 @@ function designCanvasE2eSourcePaths(repositoryRoot: string): string[] {
     const root = join(repositoryRoot, rootPath);
     if (existsSync(root)) visit(root);
   }
-  return paths.sort();
+  return paths;
 }
 
 function designCanvasE2ePathsFromGit(repositoryRoot: string): string[] {
@@ -1915,15 +1974,19 @@ export function designCanvasE2eSpecsForPaths(
     }
     return [...new Set([...directSpecs, ...specs])].sort();
   };
-  let uncertainDependency = false;
+  const serverLibOnly = changedHelpers.every(isDesignServerLibPath);
 
   try {
     for (const sourcePath of sourcePaths) {
       const modules = moduleSpecifiersInE2eSource(
         readFileSync(join(repositoryRoot, sourcePath), "utf8"),
       );
-      if (sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)) {
-        uncertainDependency ||= modules.uncertain;
+      if (
+        !serverLibOnly &&
+        modules.uncertain &&
+        sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)
+      ) {
+        return allEligibleSpecs();
       }
       for (const specifier of modules.specifiers) {
         for (const importedPath of relativeE2eImportTargets(
@@ -1944,9 +2007,6 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
-    return allEligibleSpecs();
-  }
 
   for (const helperPath of changedHelpers) {
     const visited = new Set<string>([helperPath]);
@@ -2260,6 +2320,7 @@ function isContentConvergenceRuntimePath(path: string): boolean {
     path.startsWith("templates/content/app/components/editor/");
   const contentDbRuntimeSource =
     path.startsWith("templates/content/server/db/") ||
+    path.startsWith("templates/content/server/live-copy/") ||
     [
       "templates/content/server/plugins/auth.ts",
       "templates/content/server/plugins/db.ts",
@@ -2892,6 +2953,40 @@ export function isExecutionLeasePath(
   );
 }
 
+export const CORE_SPEC_FILTER = "{packages/core}";
+
+function isCoreUnitSpec(path: string): boolean {
+  return (
+    path.startsWith("packages/core/src/") &&
+    /\.spec\.tsx?$/u.test(path) &&
+    !path.startsWith("packages/core/src/templates/") &&
+    !path.includes("/e2e/") &&
+    !/(?:\.(?:integration|e2e|live|perf)|\/create-e2e)\.spec\.tsx?$/u.test(path)
+  );
+}
+
+// These workspaces build their dependencies on the same runner. Extra shards
+// otherwise repeat those builds after another checkout, install and Postgres start.
+function buildShardsFor(full: boolean, filters: readonly string[]): number[] {
+  const shards = [1, 2, 3, 4];
+  const targets = filters.filter((filter) => !filter.startsWith("!"));
+  if (
+    !full &&
+    targets.length > 0 &&
+    targets.every(
+      (filter) =>
+        filter === CORE_SPEC_FILTER ||
+        filter.startsWith("...{templates/") ||
+        filter === "...{packages/docs}" ||
+        filter === "...{packages/mods}" ||
+        filter === "...{packages/an-mod}",
+    )
+  ) {
+    return shards.slice(0, targets.length);
+  }
+  return shards;
+}
+
 export function classifyChangedPaths(
   paths: readonly string[],
   sameDirectoryPureDesignSpecRenames: readonly string[] = [],
@@ -2907,19 +3002,27 @@ export function classifyChangedPaths(
     sameDirectoryPureDesignSpecRenames.map(normalizeChangedPath),
   );
   const docsOnly = changedPaths.length > 0 && nonDocsPaths.length === 0;
-  // Markdown can't fail a build, typecheck, or test, so a change set that is
-  // all markdown (skills, agent instructions, their factory copies) runs lint,
-  // plus the guards that read instructions (doc budgets, skill sync, template
-  // layers, hook docs) when any of it is outside the docs tree.
+  // Documentation and instruction changes run lint and relevant guards.
+  // Bundled mod READMEs must reach the CLI's pin tests.
   const markdownOnly =
     changedPaths.length > 0 &&
     changedPaths.every((path) => isDocsPath(path) || isMarkdownPath(path));
+  // Core excludes specs from its build. A rename can hide a runtime source
+  // deletion behind a spec destination, so require ordinary edits on both sides.
+  const coreSpecsOnly =
+    options?.regularEditsWithChangesetsOnly === true &&
+    paths.length > 0 &&
+    paths.every(isCoreUnitSpec);
   const workspaceFilters = markdownOnly
     ? []
-    : workspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [`${CORE_SPEC_FILTER}...`]
+      : workspaceFiltersForPaths(changedPaths);
   const testWorkspaceFilters = markdownOnly
     ? []
-    : testWorkspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [CORE_SPEC_FILTER]
+      : testWorkspaceFiltersForPaths(changedPaths);
   const allDesignCanvasE2eSpecs = designCanvasE2eSpecsForPaths(
     changedPaths,
     repositoryRoot,
@@ -2990,9 +3093,16 @@ export function classifyChangedPaths(
     designCanvasE2eSpecCount: designCanvasE2eSpecs.length,
     designCanvasBroadWorkflowShards,
     docsOnly,
+    docsChanged: changedPaths.some(
+      (path) =>
+        path.startsWith("packages/docs/") ||
+        isDocsPath(path) ||
+        isStoreModInput(path),
+    ),
     full,
     nonDocsPaths,
     checks,
+    buildShards: buildShardsFor(full, testWorkspaceFilters),
     workspaceFilters,
     testWorkspaceFilters,
     visualTestCandidate,
@@ -3240,6 +3350,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
   if (outputPath) {
     const lines = [
       `docs_only=${scope.docsOnly ? "true" : "false"}`,
+      `docs_changed=${scope.docsChanged ? "true" : "false"}`,
       `changelog_only=${changelogOnly ? "true" : "false"}`,
       `full=${scope.full ? "true" : "false"}`,
       `changed_count=${scope.changedPaths.length}`,
@@ -3247,6 +3358,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
       `design_canvas_e2e_diagnostic_specs=${JSON.stringify(scope.designCanvasE2eDiagnosticSpecs)}`,
       `design_canvas_e2e_diagnostic_shards=${JSON.stringify(scope.designCanvasE2eDiagnosticShards)}`,
       `design_canvas_broad_workflow_shards=${JSON.stringify(scope.designCanvasBroadWorkflowShards)}`,
+      `build_shards=${JSON.stringify(scope.buildShards)}`,
       `workspace_filters=${JSON.stringify(scope.workspaceFilters)}`,
       `script_tests=${JSON.stringify(scope.scriptTests)}`,
       `query_budget_matrix=${JSON.stringify({ include: scope.queryBudgetShards })}`,

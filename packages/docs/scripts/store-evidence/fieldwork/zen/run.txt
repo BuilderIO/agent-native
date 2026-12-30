@@ -1,0 +1,90 @@
+import base64,json,os,pathlib,socket,subprocess,tempfile,threading,time,http.server
+from pathlib import Path
+class Page(http.server.BaseHTTPRequestHandler):
+ def do_GET(self):
+  self.send_response(200); self.send_header("Content-type","text/html"); self.end_headers()
+  self.wfile.write(Path('fixture.html').read_bytes())
+ def log_message(self,*args):pass
+server=http.server.HTTPServer(('127.0.0.1',0),Page)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:%d/field-guide'%server.server_port
+def receive():
+ n=b''
+ while (c:=stream.read(1))!=b':':
+  if not c:raise EOFError
+  n+=c
+ return json.loads(stream.read(int(n)))
+def call(name,**params):
+ data=json.dumps([0,1,name,params]).encode()
+ sock.sendall(str(len(data)).encode()+b':'+data)
+ _,_,err,res=receive()
+ if err:raise RuntimeError(err['message'])
+ return res
+def js(code):
+ return call('WebDriver:ExecuteScript',script='return '+code,args=[],newSandbox=True)['value']
+def shot(name):
+ Path(name+'.png').write_bytes(base64.b64decode(call('WebDriver:TakeScreenshot',full=False)['value']))
+def launch(root,target):
+ global sock,stream,proc
+ with socket.socket() as s:
+  s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+ profile=root/'profile';profile.mkdir(exist_ok=True)
+ prefs={'zen.welcome-screen.seen':True,'browser.shell.checkDefaultBrowser':False,'browser.startup.page':0,'marionette.port':port,'datareporting.policy.dataSubmissionEnabled':False,'browser.startup.homepage_override.mstone':'ignore','app.normandy.enabled':False}
+ (profile/'user.js').write_text(''.join('user_pref("%s", %s);\n'%(k,json.dumps(v)) for k,v in prefs.items()))
+ proc=subprocess.Popen(['media/Zen.app/Contents/MacOS/zen','-no-remote','-profile',str(profile),'-marionette','-remote-allow-system-access',target],env=dict(os.environ,MOZ_REMOTE_ALLOW_SYSTEM_ACCESS='1',HOME=str(root),CFFIXED_USER_HOME=str(root),MOZ_CRASHREPORTER_DISABLE='1'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ for i in range(200):
+  if proc.poll()!=None:raise RuntimeError(proc.returncode)
+  try:sock=socket.create_connection(('127.0.0.1',port),timeout=15);break
+  except ConnectionRefusedError:time.sleep(.1)
+ else:raise TimeoutError()
+ stream=sock.makefile('rb');receive()
+ call('WebDriver:NewSession',capabilities={'alwaysMatch':{}})
+ if target!='about:blank':call('WebDriver:SetWindowRect',width=1180,height=780)
+ call('Marionette:SetContext',value='chrome')
+def close():
+ if proc.poll()==None:
+  try:call('Marionette:Quit',flags=['eAttemptQuit']);proc.wait(10)
+  finally:
+   if proc.poll()==None:proc.terminate();proc.wait(10)
+def wait_for(expr):
+ for _ in range(200):
+  if js(expr):return
+  time.sleep(.05)
+ raise TimeoutError(expr)
+pin='[...window.gBrowser.tabs].find(t=>t.pinned && t.label==="Field guide" && t.getBoundingClientRect().height>0)'
+rows=[]
+for i in range(3):
+ with tempfile.TemporaryDirectory(dir='.',ignore_cleanup_errors=True) as d:
+  root=Path(d)
+  try:
+   launch(root,'about:blank')
+   call('WebDriver:SetWindowRect',width=1180,height=780)
+   time.sleep(1)
+   js('void (window.gBrowser.selectedTab=window.gBrowser.addTrustedTab('+json.dumps(url)+'))')
+   wait_for('window.gBrowser.selectedTab.label==="Field guide" && !window.gBrowser.selectedTab.pinned')
+   time.sleep(.5)
+   js('document.getElementById("cmd_zenTogglePinTab").doCommand()')
+   wait_for('!!'+pin)
+   time.sleep(2)
+  finally:close()
+  try:
+   start=time.monotonic_ns()
+   launch(root,'about:blank')
+   wait_for('!!'+pin)
+   ms=round((time.monotonic_ns()-start)/1e6)
+   print(ms,js('[...window.gBrowser.tabs].map(t=>[t.label,t.pinned,t.selected])'),flush=True)
+   call('WebDriver:SetWindowRect',width=1180,height=780)
+   time.sleep(.5)
+   js('('+pin+').click()')
+   wait_for('window.gBrowser.selectedTab.pinned && window.gBrowser.currentURI.spec==='+json.dumps(url))
+   call('Marionette:SetContext',value='content')
+   for handle in call("WebDriver:GetWindowHandles"):
+    call("WebDriver:SwitchToWindow",handle=handle)
+    if js("location.href")==url:break
+   wait_for('document.querySelector("h1")?.textContent==="Point Reyes"')
+   call('Marionette:SetContext',value='chrome')
+   time.sleep(1)
+   shot('restored'+str(i))
+   rows.append(dict(relaunch_ms=ms,pinned=True,heading='Point Reyes',url=url))
+   Path('raw.json').write_text(json.dumps(rows,indent=2))
+  finally:close()

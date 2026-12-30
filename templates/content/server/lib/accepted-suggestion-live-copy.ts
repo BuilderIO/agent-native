@@ -736,6 +736,17 @@ export function writeAcceptedSuggestion(
   );
 }
 
+export function liveCopyComparer(
+  doc: Y.Doc,
+  schema: Schema,
+): ((page: ProseMirrorNode) => boolean) | null {
+  const fragment = doc.getXmlFragment("default");
+  const live = fragment.length ? readLiveCopy(fragment, schema) : null;
+  if (!live) return null;
+  const bare = withoutBlockIds(live);
+  return (page) => bare.eq(withoutBlockIds(page));
+}
+
 /** Makes the live copy read `page`, for a Page nobody has open. */
 export function replaceLiveCopy(
   doc: Y.Doc,

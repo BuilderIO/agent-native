@@ -1,3 +1,5 @@
+import { createHmac } from "node:crypto";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { signGatewayAccessToken } from "./short-lived-token.js";
@@ -61,6 +63,43 @@ describe("gateway access-check endpoint", () => {
       { userEmail: "sharee@example.com", orgId: "org-1" },
       { skipResourceBody: true },
     );
+  });
+
+  it("denies previously signed gateway requests after a custom policy is registered", async () => {
+    const { registerChangeDeliveryAccess } = await import("./poll.js");
+    const resolver = vi.fn(async () => true);
+    mockResolveAccess.mockResolvedValue({ role: "viewer" });
+
+    const signed = signGatewayAccessToken(
+      {
+        ...CLAIMS,
+        resourceType: "gateway-custom-ticket",
+        resourceId: "same-id",
+        orgId: "org-a",
+      },
+      SECRET,
+    );
+    registerChangeDeliveryAccess("gateway-custom-ticket", resolver);
+    expect((await invoke({ query: { token: signed } })).body).toEqual({
+      allowed: false,
+    });
+    const [encoded] = signed.split(".");
+    if (!encoded) throw new Error("Missing token payload");
+    const base = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+    for (const resourceOrgId of [undefined, "", 42, "org-a", "org-b"]) {
+      const payload = Buffer.from(
+        JSON.stringify({ ...base, resourceOrgId }),
+      ).toString("base64url");
+      const signature = createHmac("sha256", SECRET)
+        .update(payload)
+        .digest("base64url");
+      const token = `${payload}.${signature}`;
+      const { e, body } = await invoke({ query: { token } });
+      expect(e.status).toBeUndefined();
+      expect(body).toEqual({ allowed: false });
+    }
+    expect(resolver).not.toHaveBeenCalled();
+    expect(mockResolveAccess).not.toHaveBeenCalled();
   });
 
   it("returns allowed:false when the app denies (null)", async () => {

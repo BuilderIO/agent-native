@@ -1,0 +1,507 @@
+diff --git a/examples/src/mods/compare-sheets.ts b/examples/src/mods/compare-sheets.ts
+new file mode 100644
+index 0000000..f4c122b
+--- /dev/null
++++ b/examples/src/mods/compare-sheets.ts
+@@ -0,0 +1,24 @@
++import type { Univer } from '@univerjs/core';
++import { ILayoutService } from '@univerjs/ui';
++import type { FUniver } from '@univerjs/core/facade';
++import { strings } from './compare-sheets/strings';
++import { openComparison } from './compare-sheets/dialog';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI: api, univer } = window as typeof window & { univerAPI?: FUniver; univer?: Univer };
++        if (!api || !univer) return;
++        const layout = univer.__getInjector().get(ILayoutService);
++        const menu = api.createMenu({
++            id: 'compare-sheets',
++            title: strings.title,
++            icon: 'CopyDoubleIcon',
++            order: 2.5,
++            action: () => openComparison(api, layout),
++        });
++        menu.appendTo(['contextMenu.footerTabs', 'contextMenu.others']);
++        menu.appendTo(['contextMenu.mainArea', 'contextMenu.data']);
++    },
++    { once: true }
++);
+diff --git a/examples/src/mods/compare-sheets/__tests__/diff.spec.ts b/examples/src/mods/compare-sheets/__tests__/diff.spec.ts
+new file mode 100644
+index 0000000..5111b8a
+--- /dev/null
++++ b/examples/src/mods/compare-sheets/__tests__/diff.spec.ts
+@@ -0,0 +1,24 @@
++import { expect, it } from 'vitest';
++import { compare } from '../diff';
++
++const header = [{ v: 'Product' }, { v: 'Price' }];
++const line = (v: string, price: number) => [{ v }, { v: price }];
++
++it('aligns reordered items and repeated keys without losing additions, removals or zero prices', () => {
++    const before = [header, line('A', 12), line('B', 3), line('A', 5), line('D', 7)];
++    const after = [header, line('B', 3), line('A', 12), line('A', 0), line('C', 8)];
++    expect(compare(before, after, 0, true)).toEqual([
++        { kind: 'changed', item: 'A', field: 'Price', before: { v: 5 }, after: { v: 0 }, delta: -5 },
++        { kind: 'removed', item: 'D', field: 'Price', before: { v: 7 } },
++        { kind: 'added', item: 'C', field: 'Price', after: { v: 8 } },
++    ]);
++    expect(compare(before, before, 0, true)).toEqual([]);
++});
++
++it('can compare by row number with sparse rows, cleared cells and no headers', () => {
++    const changes = compare({ 2: line('A', 0) }, { 2: [{ v: 'B' }] }, -1, false);
++    expect(changes).toEqual([
++        { kind: 'changed', item: 3, field: 'A', before: { v: 'A' }, after: { v: 'B' } },
++        { kind: 'changed', item: 3, field: 'B', before: { v: 0 } },
++    ]);
++});
+diff --git a/examples/src/mods/compare-sheets/dialog.tsx b/examples/src/mods/compare-sheets/dialog.tsx
+new file mode 100644
+index 0000000..effb2b2
+--- /dev/null
++++ b/examples/src/mods/compare-sheets/dialog.tsx
+@@ -0,0 +1,134 @@
++import type { ICellData, IWorksheetData } from '@univerjs/core';
++import type { ILayoutService } from '@univerjs/ui';
++import type { FUniver } from '@univerjs/core/facade';
++import { numberToABC, VerticalAlign } from '@univerjs/core';
++import { Button, Checkbox, MessageType, Select } from '@univerjs/design';
++import { useState } from 'react';
++import { compare, field, readRows } from './diff';
++import { strings } from './strings';
++
++export function openComparison(api: FUniver, layout: ILayoutService) {
++    const book = api.getActiveWorkbook();
++    if (!book) return;
++    const source = book.getActiveSheet();
++    const others = book.getSheets().filter((s) => !s.isSheetHidden() && s.getSheetId() !== source.getSheetId());
++    const notify = (content: string) => api.showMessage({ content, type: MessageType.Info });
++    if (!book.getWorkbookPermission().canEdit()) return notify(strings.readOnly);
++    if (!others.length) return notify(strings.missing);
++
++    const rows = readRows(source.getSheet());
++    const header = Object.values(rows)[0];
++    const columns = Object.keys(header ?? {}).map(Number);
++    function Options() {
++        const [selected, select] = useState(others[0].getSheetId());
++        const [key, setKey] = useState(String(columns[0] ?? -1));
++        const [headers, check] = useState(
++            !!header && Object.values(header).every((cell) => typeof cell.v === 'string')
++        );
++        return (
++            <span className="univer-grid univer-gap-3">
++                <span className="univer-grid univer-gap-1">
++                    <span>{strings.original}</span>
++                    <strong className="univer-truncate" title={source.getSheetName()}>
++                        {source.getSheetName()}
++                    </strong>
++                </span>
++                <span className="univer-grid univer-gap-1">
++                    {strings.newer}
++                    <Select
++                        aria-label={strings.newer}
++                        value={selected}
++                        options={others.map((s) => ({ value: s.getSheetId(), label: s.getSheetName() }))}
++                        onChange={select}
++                    />
++                </span>
++                <span className="univer-grid univer-gap-1">
++                    {strings.match}
++                    <Select
++                        aria-label={strings.match}
++                        value={key}
++                        options={[
++                            ...columns.map((c) => ({
++                                value: String(c),
++                                label: headers ? `${numberToABC(c)} · ${field(header, c)}` : numberToABC(c),
++                            })),
++                            { value: '-1', label: strings.row },
++                        ]}
++                        onChange={setKey}
++                    />
++                </span>
++                <Checkbox checked={headers} onChange={(v) => check(Boolean(v))}>
++                    {strings.headers}
++                </Checkbox>
++                <span className="univer-flex univer-justify-end univer-gap-2">
++                    <Button onClick={() => dialog.dispose()}>{strings.cancel}</Button>
++                    <Button variant="primary" onClick={() => run(selected, Number(key), headers)}>
++                        {strings.compare}
++                    </Button>
++                </span>
++            </span>
++        );
++    }
++
++    function run(selected: string, column: number, headers: boolean) {
++        dialog.dispose();
++        if (!book?.getWorkbookPermission().canEdit()) return notify(strings.readOnly);
++        const target = others.find((s) => s.getSheetId() === selected)!;
++        const changes = compare(rows, readRows(target.getSheet()), column, headers);
++        if (!changes.length) return notify(strings.equal);
++        const colors = { changed: 'blue', added: 'green', removed: 'red' };
++        const labels = [
++            strings.change,
++            column < 0 ? strings.row : field(headers ? header : undefined, column),
++            strings.field,
++            source.getSheetName(),
++            target.getSheetName(),
++            strings.delta,
++        ];
++        const cellData: IWorksheetData['cellData'] = {
++            0: labels.map((v) => ({ v, s: { bl: 1, bg: { rgb: 'gray.700' }, cl: { rgb: 'gray.0' } } })),
++        };
++        const widths = [128, 202, 150, 168, 168, 132];
++        changes.forEach(({ kind, item, field, before, after, delta }, index) => {
++            const color = colors[kind];
++            const highlight = { bg: { rgb: `${color}.50` }, cl: { rgb: `${color}.800` } };
++            const row: ICellData[] = [
++                { v: strings[kind], s: { ...highlight, bl: 1 } },
++                { v: item },
++                { v: field },
++                before ?? {},
++                after ?? {},
++                delta == null ? {} : { v: delta, s: { ...highlight, bl: 1 } },
++            ];
++            const changed = after ? 4 : 3;
++            const cell = row[changed];
++            if (cell.v != null) {
++                const n = book.getWorkbook().getStyles().getStyleByCell(cell)?.n;
++                row[changed] = { ...cell, s: { ...highlight, n } };
++                if (delta != null && n) row[5].s = { ...highlight, bl: 1, n };
++            }
++            cellData[index + 1] = row;
++            row.forEach((value, i) => {
++                widths[i] = Math.max(widths[i], Math.min(360, String(value.v ?? '').length * 8 + 28));
++            });
++        });
++        book.insertSheet(strings.result, {
++            sheet: {
++                cellData,
++                columnData: widths.map((w, i) => ({ w: Math.max(w, labels[i].length * 8 + 28) })),
++                defaultStyle: { cl: { rgb: 'gray.900' }, vt: VerticalAlign.MIDDLE, pd: { l: 7, r: 7 } },
++                defaultRowHeight: 28,
++                rowCount: Math.max(100, changes.length + 1),
++                freeze: { startRow: 1, startColumn: -1, xSplit: 0, ySplit: 1 },
++            },
++        });
++        requestAnimationFrame(() => layout.focus(book.getId()));
++    }
++
++    const dialog = api.openDialog({
++        id: 'compare-sheets',
++        width: 380,
++        title: { label: strings.title },
++        children: { title: <Options /> },
++    });
++}
+diff --git a/examples/src/mods/compare-sheets/diff.ts b/examples/src/mods/compare-sheets/diff.ts
+new file mode 100644
+index 0000000..2c298b4
+--- /dev/null
++++ b/examples/src/mods/compare-sheets/diff.ts
+@@ -0,0 +1,90 @@
++import type { CellValue, ICellData, Worksheet } from '@univerjs/core';
++import { CellValueType, getOriginCellValue, numberToABC } from '@univerjs/core';
++
++type Row = Record<number, ICellData>;
++export type Rows = Record<number, Row>;
++
++export function readRows(sheet: Worksheet) {
++    const rows: Rows = {};
++    sheet.getCellMatrix().forValue((r, c, cell) => {
++        const raw = getOriginCellValue(cell);
++        const v =
++            cell?.t === CellValueType.NUMBER && typeof raw === 'string' && raw.trim() && Number.isFinite(Number(raw))
++                ? Number(raw)
++                : raw;
++        if (v == null || v === '') return;
++        (rows[r] ??= {})[c] = { v, t: cell?.t, s: cell?.s };
++    });
++    return rows;
++}
++
++export function field(header: Row | undefined, column: number) {
++    return String(header?.[column]?.v ?? numberToABC(column));
++}
++
++export interface Change {
++    kind: 'changed' | 'added' | 'removed';
++    item: CellValue;
++    field: string;
++    before?: ICellData;
++    after?: ICellData;
++    delta?: number;
++}
++
++export function compare(before: Rows, after: Rows, column: number, headers: boolean) {
++    const left = Object.entries(before);
++    const right = Object.entries(after);
++    const oldHeader = headers ? left.shift()?.[1] : undefined;
++    const newHeader = headers ? right.shift()?.[1] : undefined;
++    const changes: Change[] = [];
++
++    // Occurrence numbers keep repeated identifiers distinct without rescanning either sheet.
++    function index(entries: typeof left) {
++        const counts = new Map<CellValue, number>();
++        return new Map(
++            entries.map(([r, row]) => {
++                const id = row[column]?.v;
++                const item = id ?? Number(r) + 1;
++                if (id == null) return [r, { item, row }] as const;
++                const occurrence = counts.get(id) ?? 0;
++                counts.set(id, occurrence + 1);
++                const key = JSON.stringify([id, occurrence]);
++                return [key, { item, row }] as const;
++            })
++        );
++    }
++
++    const older = index(left);
++    const newer = index(right);
++    for (const key of new Set([...older.keys(), ...newer.keys()])) {
++        const old = older.get(key);
++        const next = newer.get(key);
++        const item = old?.item ?? next!.item;
++        const fields = new Set([...Object.keys(old?.row ?? {}), ...Object.keys(next?.row ?? {})]);
++        const kind = !old ? 'added' : !next ? 'removed' : 'changed';
++        const start = changes.length;
++        for (const c of fields) {
++            const i = Number(c);
++            if (i === column) continue;
++            const a = old?.row[i];
++            const b = next?.row[i];
++            const booleanA = a?.t === CellValueType.BOOLEAN;
++            const booleanB = b?.t === CellValueType.BOOLEAN;
++            if (a?.v === b?.v && booleanA === booleanB) continue;
++            const delta =
++                !booleanA && !booleanB && typeof a?.v === 'number' && typeof b?.v === 'number'
++                    ? Number((b.v - a.v).toPrecision(15))
++                    : undefined;
++            changes.push({
++                kind,
++                item,
++                field: field(newHeader?.[i] ? newHeader : oldHeader, i),
++                before: a,
++                after: b,
++                delta,
++            });
++        }
++        if (kind !== 'changed' && changes.length === start) changes.push({ kind, item, field: '' });
++    }
++    return changes;
++}
+diff --git a/examples/src/mods/compare-sheets/strings.ts b/examples/src/mods/compare-sheets/strings.ts
+new file mode 100644
+index 0000000..cc2def4
+--- /dev/null
++++ b/examples/src/mods/compare-sheets/strings.ts
+@@ -0,0 +1,205 @@
++const labels = {
++    en: {
++        title: 'Compare sheets',
++        original: 'Original sheet',
++        newer: 'New version',
++        match: 'Match rows by',
++        row: 'Row number',
++        headers: 'First row contains headers',
++        cancel: 'Cancel',
++        compare: 'Compare',
++        change: 'Change',
++        field: 'Field',
++        delta: 'Difference',
++        changed: 'Changed',
++        added: 'Added',
++        removed: 'Removed',
++        result: 'Comparison',
++        equal: 'No differences found.',
++        missing: 'Add a second sheet to compare.',
++        readOnly: 'This workbook is read-only.',
++    },
++    de: {
++        title: 'Blätter vergleichen',
++        original: 'Originalblatt',
++        newer: 'Neue Version',
++        match: 'Zeilen abgleichen nach',
++        row: 'Zeilennummer',
++        headers: 'Erste Zeile enthält Überschriften',
++        cancel: 'Abbrechen',
++        compare: 'Vergleichen',
++        change: 'Änderung',
++        field: 'Feld',
++        delta: 'Differenz',
++        changed: 'Geändert',
++        added: 'Hinzugefügt',
++        removed: 'Entfernt',
++        result: 'Vergleich',
++        equal: 'Keine Unterschiede gefunden.',
++        missing: 'Füge zum Vergleich ein zweites Blatt hinzu.',
++        readOnly: 'Diese Arbeitsmappe ist schreibgeschützt.',
++    },
++    es: {
++        title: 'Comparar hojas',
++        original: 'Hoja original',
++        newer: 'Nueva versión',
++        match: 'Emparejar filas por',
++        row: 'Número de fila',
++        headers: 'La primera fila contiene encabezados',
++        cancel: 'Cancelar',
++        compare: 'Comparar',
++        change: 'Cambio',
++        field: 'Campo',
++        delta: 'Diferencia',
++        changed: 'Modificado',
++        added: 'Añadido',
++        removed: 'Eliminado',
++        result: 'Comparación',
++        equal: 'No se encontraron diferencias.',
++        missing: 'Añade una segunda hoja para comparar.',
++        readOnly: 'Este libro es de solo lectura.',
++    },
++    fr: {
++        title: 'Comparer les feuilles',
++        original: 'Feuille d’origine',
++        newer: 'Nouvelle version',
++        match: 'Associer les lignes par',
++        row: 'Numéro de ligne',
++        headers: 'La première ligne contient les en-têtes',
++        cancel: 'Annuler',
++        compare: 'Comparer',
++        change: 'Modification',
++        field: 'Champ',
++        delta: 'Écart',
++        changed: 'Modifié',
++        added: 'Ajouté',
++        removed: 'Supprimé',
++        result: 'Comparaison',
++        equal: 'Aucune différence trouvée.',
++        missing: 'Ajoutez une deuxième feuille à comparer.',
++        readOnly: 'Ce classeur est en lecture seule.',
++    },
++    ja: {
++        title: 'シートを比較',
++        original: '元のシート',
++        newer: '新しいバージョン',
++        match: '行の照合基準',
++        row: '行番号',
++        headers: '先頭行を見出しとして使用',
++        cancel: 'キャンセル',
++        compare: '比較',
++        change: '変更',
++        field: '項目',
++        delta: '差分',
++        changed: '変更済み',
++        added: '追加',
++        removed: '削除',
++        result: '比較結果',
++        equal: '違いはありません。',
++        missing: '比較するシートをもう1枚追加してください。',
++        readOnly: 'このブックは読み取り専用です。',
++    },
++    ko: {
++        title: '시트 비교',
++        original: '원본 시트',
++        newer: '새 버전',
++        match: '행 일치 기준',
++        row: '행 번호',
++        headers: '첫 행에 머리글 포함',
++        cancel: '취소',
++        compare: '비교',
++        change: '변경',
++        field: '항목',
++        delta: '차이',
++        changed: '변경됨',
++        added: '추가됨',
++        removed: '삭제됨',
++        result: '비교 결과',
++        equal: '차이가 없습니다.',
++        missing: '비교할 시트를 추가하세요.',
++        readOnly: '이 통합 문서는 읽기 전용입니다.',
++    },
++    pt: {
++        title: 'Comparar planilhas',
++        original: 'Planilha original',
++        newer: 'Nova versão',
++        match: 'Associar linhas por',
++        row: 'Número da linha',
++        headers: 'A primeira linha contém cabeçalhos',
++        cancel: 'Cancelar',
++        compare: 'Comparar',
++        change: 'Alteração',
++        field: 'Campo',
++        delta: 'Diferença',
++        changed: 'Alterado',
++        added: 'Adicionado',
++        removed: 'Removido',
++        result: 'Comparação',
++        equal: 'Nenhuma diferença encontrada.',
++        missing: 'Adicione uma segunda planilha para comparar.',
++        readOnly: 'Esta pasta de trabalho é somente leitura.',
++    },
++    ru: {
++        title: 'Сравнить листы',
++        original: 'Исходный лист',
++        newer: 'Новая версия',
++        match: 'Сопоставлять строки по',
++        row: 'Номер строки',
++        headers: 'Первая строка содержит заголовки',
++        cancel: 'Отмена',
++        compare: 'Сравнить',
++        change: 'Изменение',
++        field: 'Поле',
++        delta: 'Разница',
++        changed: 'Изменено',
++        added: 'Добавлено',
++        removed: 'Удалено',
++        result: 'Сравнение',
++        equal: 'Различий не найдено.',
++        missing: 'Добавьте второй лист для сравнения.',
++        readOnly: 'Книга доступна только для чтения.',
++    },
++    sv: {
++        title: 'Jämför blad',
++        original: 'Ursprungligt blad',
++        newer: 'Ny version',
++        match: 'Matcha rader efter',
++        row: 'Radnummer',
++        headers: 'Första raden innehåller rubriker',
++        cancel: 'Avbryt',
++        compare: 'Jämför',
++        change: 'Ändring',
++        field: 'Fält',
++        delta: 'Skillnad',
++        changed: 'Ändrat',
++        added: 'Tillagt',
++        removed: 'Borttaget',
++        result: 'Jämförelse',
++        equal: 'Inga skillnader hittades.',
++        missing: 'Lägg till ett andra blad för att jämföra.',
++        readOnly: 'Arbetsboken är skrivskyddad.',
++    },
++    zh: {
++        title: '比较工作表',
++        original: '原始工作表',
++        newer: '新版本',
++        match: '行匹配依据',
++        row: '行号',
++        headers: '首行为标题',
++        cancel: '取消',
++        compare: '比较',
++        change: '变更',
++        field: '字段',
++        delta: '差值',
++        changed: '已更改',
++        added: '已添加',
++        removed: '已删除',
++        result: '比较结果',
++        equal: '未发现差异。',
++        missing: '请添加第二个工作表以进行比较。',
++        readOnly: '此工作簿为只读。',
++    },
++};
++
++const language = navigator.language.slice(0, 2);
++export const strings = labels[language as keyof typeof labels] ?? labels.en;

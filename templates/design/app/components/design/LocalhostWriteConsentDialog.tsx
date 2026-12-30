@@ -393,6 +393,15 @@ export function useLocalhostWriteConsent({
     LOCALHOST_CONSENT_RETURN_PARAM,
   );
 
+  // The editor already loads this list; the same query key shares its cache.
+  const connectionsQuery = useActionQuery<{ connections?: unknown[] }>(
+    "list-localhost-connections",
+    { designId: designId ?? "" },
+    { enabled: Boolean(designId && canEditDesign) },
+  );
+  const noLocalhostConnection =
+    connectionsQuery.data?.connections?.length === 0;
+
   // Agent requests run in a design-scoped capability session, separate from
   // the browser's app-state session, so retrieve the handoff through an editor
   // action instead of reading it from client app state.
@@ -408,6 +417,7 @@ export function useLocalhostWriteConsent({
             request && designId ? consentRequestKey(designId, request) : null,
           failedClearKey,
           queryFailed: query.state.status === "error",
+          noLocalhostConnection,
         });
       },
       notifyOnChangeProps: [

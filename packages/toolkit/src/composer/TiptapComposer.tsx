@@ -4002,6 +4002,10 @@ function TiptapComposerSurface({
   const profileEditorRef = useRef<Editor | null>(null);
   const profileChangeContentRef = useRef<ComposerProfileHandoff | null>(null);
   const profileMigratedEditorRef = useRef<MigratedComposerProfile | null>(null);
+  const voiceAnchorRef = useRef<number | null>(null);
+  const prevVoiceInsertRef = useRef("");
+  const voiceApplyingPreviewRef = useRef(false);
+  const voicePreviewEditedRef = useRef(false);
 
   const editorOptions = {
     extensions: createTiptapComposerExtensions(
@@ -4071,6 +4075,24 @@ function TiptapComposerSurface({
         !appendedTransactions.some((appended) => appended.docChanged)
       ) {
         return;
+      }
+      if (voiceAnchorRef.current !== null && !voiceApplyingPreviewRef.current) {
+        let anchor = voiceAnchorRef.current;
+        for (const changedTransaction of [
+          transaction,
+          ...appendedTransactions,
+        ]) {
+          if (changedTransaction.docChanged) {
+            anchor = changedTransaction.mapping.map(anchor, 1);
+          }
+        }
+        if (isVoicePreviewIntact(ed, anchor, prevVoiceInsertRef.current)) {
+          voiceAnchorRef.current = anchor;
+        } else {
+          voiceAnchorRef.current = null;
+          prevVoiceInsertRef.current = "";
+          voicePreviewEditedRef.current = true;
+        }
       }
       // An unconditional bump can loop through React node views and the
       // ProseMirror DOM observer, even when references have not changed.
@@ -5019,12 +5041,10 @@ function TiptapComposerSurface({
   );
 
   // --- Live voice transcription: text appears in the editor as the user speaks ---
-  const voiceAnchorRef = useRef<number | null>(null);
-  const prevVoiceInsertRef = useRef("");
   const handleLiveUpdate = useCallback(
     (finalText: string, interimText: string) => {
       const ed = editor;
-      if (!isComposerEditorUsable(ed)) return;
+      if (!isComposerEditorUsable(ed) || voicePreviewEditedRef.current) return;
 
       if (
         voiceAnchorRef.current != null &&
@@ -5036,6 +5056,8 @@ function TiptapComposerSurface({
       ) {
         voiceAnchorRef.current = null;
         prevVoiceInsertRef.current = "";
+        voicePreviewEditedRef.current = true;
+        return;
       }
 
       if (voiceAnchorRef.current == null) {
@@ -5055,10 +5077,15 @@ function TiptapComposerSurface({
 
       if (newText === prevVoiceInsertRef.current) return;
 
-      ed.chain()
-        .deleteRange({ from: anchor, to: anchor + prevLen })
-        .insertContentAt(anchor, newText)
-        .run();
+      voiceApplyingPreviewRef.current = true;
+      try {
+        ed.chain()
+          .deleteRange({ from: anchor, to: anchor + prevLen })
+          .insertContentAt(anchor, newText)
+          .run();
+      } finally {
+        voiceApplyingPreviewRef.current = false;
+      }
 
       prevVoiceInsertRef.current = newText;
     },
@@ -5069,36 +5096,50 @@ function TiptapComposerSurface({
     (text: string) => {
       const ed = editor;
       if (!isComposerEditorUsable(ed)) return;
-      let anchor = voiceAnchorRef.current;
+      if (voicePreviewEditedRef.current) {
+        voicePreviewEditedRef.current = false;
+        voiceAnchorRef.current = null;
+        prevVoiceInsertRef.current = "";
+        return;
+      }
+      const anchor = voiceAnchorRef.current;
       if (
         anchor != null &&
         !isVoicePreviewIntact(ed, anchor, prevVoiceInsertRef.current)
       ) {
-        anchor = null;
+        voiceAnchorRef.current = null;
+        prevVoiceInsertRef.current = "";
+        voicePreviewEditedRef.current = false;
+        return;
       }
       const formattedText = formatVoiceTranscriptForComposer(text);
-      if (anchor != null) {
-        const prevLen = prevVoiceInsertRef.current.length;
-        if (formattedText) {
+      voiceApplyingPreviewRef.current = true;
+      try {
+        if (anchor != null) {
+          const prevLen = prevVoiceInsertRef.current.length;
+          if (formattedText) {
+            ed.chain()
+              .focus()
+              .deleteRange({ from: anchor, to: anchor + prevLen })
+              .insertContentAt(anchor, formattedText)
+              .run();
+          } else if (prevLen > 0) {
+            ed.chain()
+              .deleteRange({ from: anchor, to: anchor + prevLen })
+              .run();
+          }
+        } else if (formattedText) {
+          const { from } = ed.state.selection;
+          const prevChar =
+            from > 1 ? ed.state.doc.textBetween(from - 1, from) : "";
+          const needsLead = prevChar && !/\s/.test(prevChar);
           ed.chain()
             .focus()
-            .deleteRange({ from: anchor, to: anchor + prevLen })
-            .insertContentAt(anchor, formattedText)
-            .run();
-        } else if (prevLen > 0) {
-          ed.chain()
-            .deleteRange({ from: anchor, to: anchor + prevLen })
+            .insertContent((needsLead ? " " : "") + formattedText)
             .run();
         }
-      } else if (formattedText) {
-        const { from } = ed.state.selection;
-        const prevChar =
-          from > 1 ? ed.state.doc.textBetween(from - 1, from) : "";
-        const needsLead = prevChar && !/\s/.test(prevChar);
-        ed.chain()
-          .focus()
-          .insertContent((needsLead ? " " : "") + formattedText)
-          .run();
+      } finally {
+        voiceApplyingPreviewRef.current = false;
       }
       voiceAnchorRef.current = null;
       prevVoiceInsertRef.current = "";
@@ -5185,6 +5226,14 @@ function TiptapComposerSurface({
     onLiveUpdate: handleLiveUpdate,
     contextPack: buildVoiceContextPack,
   });
+  const startVoiceDictation = useCallback(() => {
+    voicePreviewEditedRef.current = false;
+    return voice.start();
+  }, [voice.start]);
+  const voiceControls = useMemo(
+    () => ({ ...voice, start: startVoiceDictation }),
+    [voice, startVoiceDictation],
+  );
   const voiceCancelRef = useRef(voice.cancel);
   voiceCancelRef.current = voice.cancel;
   // Escape cancels dictation through the window listener below; it must not
@@ -5194,20 +5243,28 @@ function TiptapComposerSurface({
 
   // Clean up live text if voice session ends without a final transcript (cancel/error)
   useEffect(() => {
-    if (voice.state === "idle" && voiceAnchorRef.current != null) {
-      const anchor = voiceAnchorRef.current;
-      const prevLen = prevVoiceInsertRef.current.length;
-      if (isComposerEditorUsable(editor) && prevLen > 0) {
-        if (isVoicePreviewIntact(editor, anchor, prevVoiceInsertRef.current)) {
-          editor
-            .chain()
-            .deleteRange({ from: anchor, to: anchor + prevLen })
-            .run();
-        }
+    if (voice.state !== "idle") return;
+    const anchor = voiceAnchorRef.current;
+    const prevLen = prevVoiceInsertRef.current.length;
+    if (
+      anchor != null &&
+      isComposerEditorUsable(editor) &&
+      prevLen > 0 &&
+      isVoicePreviewIntact(editor, anchor, prevVoiceInsertRef.current)
+    ) {
+      voiceApplyingPreviewRef.current = true;
+      try {
+        editor
+          .chain()
+          .deleteRange({ from: anchor, to: anchor + prevLen })
+          .run();
+      } finally {
+        voiceApplyingPreviewRef.current = false;
       }
-      voiceAnchorRef.current = null;
-      prevVoiceInsertRef.current = "";
     }
+    voiceAnchorRef.current = null;
+    prevVoiceInsertRef.current = "";
+    voicePreviewEditedRef.current = false;
   }, [voice.state, editor]);
 
   const voiceChatActiveRef = useRef(false);
@@ -5237,14 +5294,14 @@ function TiptapComposerSurface({
         if (voice.state === "recording" || voice.state === "starting") {
           voice.stop();
         } else if (voice.state !== "transcribing") {
-          void voice.start();
+          void startVoiceDictation();
         }
         return;
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [voiceEnabled, voice, dictationShortcut]);
+  }, [voiceEnabled, voice, dictationShortcut, startVoiceDictation]);
 
   // Escape cancels a dictation or its start, on every host that shows dictation.
   useEffect(() => {
@@ -7322,7 +7379,7 @@ function TiptapComposerSurface({
           )}
         </EditorContent>
       </div>
-      {voiceEnabled && <VoiceRecordingOverlay voice={voice} />}
+      {voiceEnabled && <VoiceRecordingOverlay voice={voiceControls} />}
       {voiceChat?.state === "error" && voiceChat.errorMessage ? (
         <ComposerNotice
           noticeId="voice-chat"
@@ -7449,7 +7506,7 @@ function TiptapComposerSurface({
                 hides it; while recording it grows into the recording pill. */}
             {voiceEnabled && (
               <VoiceButton
-                voice={voice}
+                voice={voiceControls}
                 isMac={isMac}
                 disabled={disabled}
                 voiceChat={voiceChatEnabled}

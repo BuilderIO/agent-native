@@ -1,0 +1,884 @@
+{
+  "units": {
+    "alt:dropbox:lead": {
+      "h": "3e4d5d7ae5b5",
+      "t": "**NextcloudにはDropbox式の共有リンクにサーバーが必要です。** Syncthingは中央サーバーなしでコンピューター上にコピーを保持します。"
+    },
+    "alt:dropbox:quickTake": {
+      "h": "35130784148f",
+      "t": "誰でも開けるリンクで共有するなら**Google Drive**。\n自社サーバーから共有するなら**Nextcloud**。\n自分のパソコン間でプライベート同期するなら**Syncthing**。"
+    },
+    "alt:dropbox:overview": {
+      "h": "b6464aff823a",
+      "t": "**ノートパソコンの電源を切ったとき、写真はどこにありますか？** Dropbox はアップロード後にオンライン上にもコピーを保持します。Nextcloud は自宅やホスティング会社のサーバーにコピーを保持します。Syncthing はデバイス間で直接変更をやり取りするため、終了前に別のデバイスにもコピーが必要です。"
+    },
+    "alt:dropbox:orig.intro": {
+      "h": "d16cc973b72d",
+      "t": "Dropboxは**オンラインにファイルのコピーを保存する**ため、パソコンの電源が入っていなくてもファイルにアクセスできます。"
+    },
+    "alt:dropbox:orig.good": {
+      "h": "c72003860166",
+      "t": "**クライアントはアカウントなしでリンクを開けます。** Dropbox は大きなファイルを必要になるまでオンラインに保持することもでき、ドライブの空きを残します。"
+    },
+    "alt:dropbox:orig.bad": {
+      "h": "5bd2f8db338a",
+      "t": "**無料プランの容量は限られています。** Dropbox Basic には2 GB が含まれます。大きな写真ライブラリには有料プランが必要かもしれません。"
+    },
+    "alt:dropbox:orig.slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "チームフォルダ、ピンクのハイビスカスの写真、PDF があるウェブブラウザの Dropbox フォルダ。"
+    },
+    "alt:dropbox:orig.slides[1].alt": {
+      "h": "57d991258527",
+      "t": "空きを増やすためフォルダをオンラインへ移動する Mac の Dropbox。"
+    },
+    "alt:dropbox:orig.slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "右クリックから共有する Dropbox。"
+    },
+    "alt:dropbox:orig.slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "削除したファイルを取り戻す Dropbox。"
+    },
+    "alt:dropbox:orig.rev.intro": {
+      "h": "f373cd6a264e",
+      "t": "**ファイルをどこからでも使えて、クライアントが開けるリンクも必要なら、Dropboxが今でも3つの中で最も手軽です**が、写真ライブラリは無料の2 GBを超えることがあります。"
+    },
+    "alt:dropbox:orig.rev.good[0]": {
+      "h": "0eb037f72b8c",
+      "t": "**クライアントはサインアップなしでリンクを開けます。** 閲覧専用リンクにより、あなたのコピーを変えずにファイルを読めます。"
+    },
+    "alt:dropbox:orig.rev.good[1]": {
+      "h": "2e01056d1ffb",
+      "t": "**削除後に2つ目のチャンスが得られます。** Dropbox によれば無料の Basic プランでも30日間削除したファイルを復元できます。"
+    },
+    "alt:dropbox:orig.rev.good[2]": {
+      "h": "07b12ff9c73f",
+      "t": "**小さなドライブの空きを増やせます。** Dropbox のオンライン専用にするオプションはフォルダを Finder に残すので、インターネット接続があれば後で開けます。"
+    },
+    "alt:dropbox:orig.rev.bad[0]": {
+      "h": "36fa1fd435aa",
+      "t": "**写真ライブラリは無料プランを超えて育つことがあります。** Dropbox は Basic に2 GB を挙げています。Plus はそれを月額または年額料金で2 TB へ上げます。"
+    },
+    "alt:dropbox:orig.rev.bad[1]": {
+      "h": "190d3cdce86c",
+      "t": "**アプリはあなたを中断することがあります。** Windows ユーザーの1人は新しい機能とビジネス共有ツールについての繰り返されるメッセージを理由に離れました。"
+    },
+    "alt:dropbox:orig.rev.bad[2]": {
+      "h": "fec1d20328cc",
+      "t": "**小さなファイルがたくさんあると転送が遅くなります。** Dropbox ユーザーの1人は、ファイル100,000件を超えるフォルダの同期に1日かかったと述べています。"
+    },
+    "alt:dropbox:orig.rev.q[0].text": {
+      "h": "497a720d4481",
+      "t": "超低遅延の同期で、データを失ったことは一度もありません。"
+    },
+    "alt:dropbox:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dropbox:orig.rev.q[1].text": {
+      "h": "586b4e6584bf",
+      "t": "Nextcloud をホストしようとしたり Syncthing も試したりしましたが、私は問題を解決したいだけで、何かが落ちる心配をしたくないときは Dropbox が常に動作してきました。"
+    },
+    "alt:dropbox:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:orig.rev.q[2].text": {
+      "h": "6999b2e91325",
+      "t": "Windows のクライアントが新しい機能や企業向け共有ツールについて絶えずわめくのをうんざりして、Dropbox の使用をやめました。"
+    },
+    "alt:dropbox:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:orig.rev.q[3].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "実際は Dropbox から Syncthing へ移りました。Syncthing の方が信頼できると分かったためで、Dropbox はデスクトップデバイス同士でも時に 理由のない競合を作りました。"
+    },
+    "alt:dropbox:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:orig.rev.link": {
+      "h": "eff2ceea2db7",
+      "t": "Dropbox を見る"
+    },
+    "alt:dropbox:orig.rev.qa[0].q": {
+      "h": "2b96dff98ad8",
+      "t": "何かあっても Dropbox はどれくらい許容的ですか？"
+    },
+    "alt:dropbox:orig.rev.qa[0].a": {
+      "h": "48d56c5b908e",
+      "t": "**無料プランでも、かなり許容的です。** Dropbox によれば Basic は削除したファイルを30日間保持します。ウェブで Deleted files を開き、ファイルを選択して Restore を選んでください。共有編集はそれほど許容的ではありません。2人が同期前に別々のコピーを変更すると、手で統合する「conflicted copy」が残ることがあります。"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[0]": {
+      "h": "bdfc5383f2b7",
+      "t": "削除したファイルの復元についての Dropbox の説明"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[1]": {
+      "h": "d44af00a5654",
+      "t": "競合コピーについての Dropbox の説明"
+    },
+    "alt:dropbox:orig.rev.qa[1].q": {
+      "h": "b1d0e459391d",
+      "t": "インターネットなしで Dropbox を頼れますか？"
+    },
+    "alt:dropbox:orig.rev.qa[1].a": {
+      "h": "08dcaf25512b",
+      "t": "**用意したフォルダだけです。** オンライン専用ファイルはドライブの空きを節約しますが、開くには接続が必要です。旅行前に、必要なフォルダに Make available offline を選び、ダウンロードが終わるまで待ってください。"
+    },
+    "alt:dropbox:orig.rev.qa[1].sources[0]": {
+      "h": "3b763526f426",
+      "t": "オフラインアクセスについての Dropbox の説明"
+    },
+    "alt:dropbox:app:nextcloud.intro": {
+      "h": "db64442c1841",
+      "t": "**Nextcloud は、自分用のオンラインストレージを作れる無料のオープンソースソフトウェアです。** パソコンとスマートフォン向けのアプリがあります。サーバーは自分で運用するか、会社に運用を依頼できます。"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].alt": {
+      "h": "983c2886ef18",
+      "t": "キツネ、バス、フクロウの写真とテキストファイルがある Nextcloud ウェブページのフォルダ。左に最近のファイル、共有、削除したファイルへのリンクがあります。"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].alt": {
+      "h": "7f9241cfdc15",
+      "t": "Nextcloud で選択された古いバスの写真。リンクで共有するための右パネルで、パスワードと終了日がオンになっています。"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.rev.intro": {
+      "h": "730d0b92ad5a",
+      "t": "**Nextcloud はサーバーの管理に慣れた人がいる家庭や小規模ビジネスに適しています。**"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[0]": {
+      "h": "623b5e1813cc",
+      "t": "**人にリンクを送れます。** クライアントはアカウントなしで閲覧とダウンロードができ、許可しない限りあなたのコピーを変えられません。"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[1]": {
+      "h": "e0036f5b6688",
+      "t": "**コンピューターはオフにできます。** サーバーがオンラインコピーを保持し、削除したファイルは復元できるゴミ箱に待機します。"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[2]": {
+      "h": "9f487d0ab0f3",
+      "t": "**ファイルが住む場所は選べます。** サーバーを自宅に置くか、ホスティング会社に運用を支払います。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[0]": {
+      "h": "191bf8e8b028",
+      "t": "**サーバーが必要ですし、それにはお金がかかります。** ソフトウェアは無料ですが、自宅の常時オンのコンピューターやホスティング会社の月額請求は無料ではありません。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[1]": {
+      "h": "dda88ef0fcc7",
+      "t": "**設定は Dropbox より手間がかかります。** 誰かがサーバーをインストールし、更新し続け、バックアップする必要があります。それはあなた、または支払うホスティング会社です。"
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[2]": {
+      "h": "6e0edc5a69f0",
+      "t": "**Android の双方向同期はまだ完成していません。** Nextcloud によると、Android アプリではフォルダを両方向で完全に同期できません。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].q": {
+      "h": "ad4d36dabdea",
+      "t": "クライアントとの共有に Nextcloud はどれくらい良いですか？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].a": {
+      "h": "daf3a68aaf15",
+      "t": "**ほとんどのクライアントワークが必要とするものをカバーします。** 公開リンクにはアカウントが不要で、パスワードと、その後は動作しなくなる終了日を加えられます。フォルダリンクはアップロードと編集も許せるので、複数の人が1か所でファイルを追加したり変更したりできます。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].sources[0]": {
+      "h": "57f26a903d09",
+      "t": "ファイル共有についての Nextcloud の説明"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].q": {
+      "h": "74a35f4f88a0",
+      "t": "Nextcloud の日常はどのようなものですか？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].a": {
+      "h": "ac52d9f279bc",
+      "t": "**ブラウザでほとんどのことができます。** そこではインストールなしでファイルを開いたり、作ったり、検索したりでき、コンピューターとスマホ向けアプリがフォルダを同期します。アカウントは独自サーバーに、あるいは運用を支払うホスティング会社に住みます。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[0]": {
+      "h": "7da98a25fa4b",
+      "t": "ウェブインターフェイスの使用についての Nextcloud の説明"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[1]": {
+      "h": "02928c352406",
+      "t": "Nextcloud のダウンロードページ"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].q": {
+      "h": "156331f5e7bc",
+      "t": "Nextcloud 上のファイルはどれくらい安全ですか？"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].a": {
+      "h": "0836b3bd833e",
+      "t": "**間違いは簡単に元に戻せますが、サーバー自体はあなたの責任です。** 削除したファイルは復元できるゴミ箱に待機し、サーバーは変更したファイルの古いバージョンを Versions タブに保持します。サーバーが壊れれば何の助けにもならないので、それもバックアップしてください。"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[0]": {
+      "h": "7c26cbcafeb1",
+      "t": "削除したファイルについての Nextcloud の説明"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[1]": {
+      "h": "2768185d03c9",
+      "t": "バージョン管理についての Nextcloud の説明"
+    },
+    "alt:dropbox:app:syncthing.intro": {
+      "h": "3ea4d840e082",
+      "t": "**Syncthing は、選んだデバイス間でフォルダを同期する無料のオープンソースアプリです。**"
+    },
+    "alt:dropbox:app:syncthing.good": {
+      "h": "701734c360af",
+      "t": "**ドライブがストレージ上限を決めます。** どのデバイスが各フォルダを受け取るか選び、変更を受け取るだけで何も送り返さないよう1つを設定できます。"
+    },
+    "alt:dropbox:app:syncthing.bad": {
+      "h": "4b15a6c158ed",
+      "t": "**同期するには2台のデバイスが一緒にオンラインである必要があります。** ノートパソコンを早く閉じれば変更は待ちます。Syncthing にはクライアントに送るダウンロードリンクがありません。"
+    },
+    "alt:dropbox:app:syncthing.rev.intro": {
+      "h": "8ec669de7372",
+      "t": "**自分のパソコン同士のファイルを同期するなら、SyncthingはDropboxの代わりとして便利です**が、ほかの人とのファイル共有には向きません。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[0]": {
+      "h": "19ca86469028",
+      "t": "**ファイルはあなたのデバイスに留まります。** Syncthing は転送を暗号化すると述べており、リレーがデータを中継しなければならない場合でもそうです。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[1]": {
+      "h": "72525c5e3834",
+      "t": "**ストレージサブスクリプションはありません。** ドライブが上限を決めます。写真ライブラリをデスクトップと共有し、空きが厳しいならノートパソコンには残さないでください。"
+    },
+    "alt:dropbox:app:syncthing.rev.good[2]": {
+      "h": "8446251b0f4d",
+      "t": "**ホームサーバーで手近にコピーを保持できます。** ある人は約10年間、ホームサーバーを動かしながら Linux、Mac、Android をまたいでパスワードデータベースを同期したと述べています。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[0]": {
+      "h": "77eac7a206ec",
+      "t": "**コンピューター2台では、両方が一緒にオンラインである必要があります。** あるユーザーの説明によれば、両方のコンピューターを同時に動かすことがめったにない場合、常時オンのホームサーバーが助けになります。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[1]": {
+      "h": "fc278a54da79",
+      "t": "**共有にはリンクを送るだけでは済みません。** 相手には互換アプリと、あなたとペアリングしたデバイスが必要です。"
+    },
+    "alt:dropbox:app:syncthing.rev.bad[2]": {
+      "h": "965e46a61806",
+      "t": "**ファイル回復を設定する必要があります。** 必要になる前に、受け取るデバイスの各フォルダでバージョニングをオンにしてください。そのデバイスでの削除は自身のバージョン履歴には入りません。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].text": {
+      "h": "891960efcdfa",
+      "t": "私の使い方では、これは Dropbox の使い方に対する1対1の置き換えです。異なるマシン間で継続的に同期され、定期的なスナップショットバックアップが得られる永続的な中心コピーを持つファイルディレクトリです。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "補足として、Syncthing は驚くべきソフトウェアです。他のデバイスのすべてを中心の PC へ同期し、そこからバックアップを行います。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].text": {
+      "h": "a443b6822f94",
+      "t": "完璧ではありません。だいたい管理する中心サーバーが必要です。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].text": {
+      "h": "bd71ea1617cb",
+      "t": "Plot twist：Syncthing の方が iCloud Drive よりはるかに多くの同期競合が起きます。"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].q": {
+      "h": "645a4c033d55",
+      "t": "Syncthing の設定はどれくらい難しいですか？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].a": {
+      "h": "29e6ed3668df",
+      "t": "**Dropbox にサインインするより手順がかかります。** Syncthing は各コンピューターに ID を与えます。各IDを相手に追加し、1台のコンピューターからフォルダを共有して相手で受け入れてください。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[0]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing の設定ガイド"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[1]": {
+      "h": "41f695662a61",
+      "t": "Syncthing の FAQ"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].q": {
+      "h": "e1d4f28445db",
+      "t": "Syncthing はバックアップの代わりになりますか？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].a": {
+      "h": "4d7d9b0f35d5",
+      "t": "**いいえ。削除は他のデバイスにも広がることがあります。** Syncthing は、受信デバイスでそのフォルダのバージョン管理を有効にした場合のみ、以前のコピーを保存します。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
+      "h": "ae2fabfc9216",
+      "t": "バックアップについての Syncthing の FAQ"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[1]": {
+      "h": "7351f0c628c2",
+      "t": "ファイルバージョニングについての Syncthing の説明"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].q": {
+      "h": "fd5fa7bfaf20",
+      "t": "何をどこへ同期するかに対するコントロールはどれくらい得られますか？"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].a": {
+      "h": "b5245539afd0",
+      "t": "**フォルダごとに細かく設定できます。** 各フォルダを共有するデバイスを選べます。.stignore ファイルを使うと、そのフォルダ内のファイルを同期対象から外せます。受信専用フォルダは更新を受け取りますが、自分の編集内容は送り返しません。**同じ Mac で一方に追加した新しい下書きは、11秒後ももう一方のコピーにはありませんでした。** Dropbox のオンラインのみのファイルのように、Finder でファイルを見つけて、開くときだけダウンロードすることはできません。"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
+      "h": "66b21927ef59",
+      "t": "ファイルの無視についての Syncthing の説明"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[1]": {
+      "h": "aadd04d0876d",
+      "t": "オンライン専用ファイルについての Dropbox の説明"
+    },
+    "alt:dropbox:app:google-drive.intro": {
+      "h": "b9e64a19a359",
+      "t": "**Google Drive は、ファイルを保存する Google のオンラインストレージです。** Gmail や Google Photos と同じ Google Account で使います。アップロードしたファイルは、サブフォルダ内のものも含め、変更されずに戻ってきました。"
+    },
+    "alt:dropbox:app:google-drive.rev.intro": {
+      "h": "872f73a49671",
+      "t": "**サーバーを運用せずに、誰でも開けるリンクとオンラインコピーがほしいなら Google Drive が合います。**"
+    },
+    "alt:dropbox:app:google-drive.rev.good[0]": {
+      "h": "0bf504a4894a",
+      "t": "**Google アカウントを要求せずにファイルを共有できます。**「リンクを持つ人は誰でも」を選び、閲覧者、コメント者、編集者にアクセスを設定してください。"
+    },
+    "alt:dropbox:app:google-drive.rev.good[1]": {
+      "h": "70d5827fe573",
+      "t": "**削除したファイルと古いバージョンには2つ目のチャンスが得られます。** ファイルは Trash に30日間残り、その後は永遠に削除されますし、それまでに Trash からファイルを復元できます。PDF のようなアップロードしたファイルについては、Keep forever を選択しない限り Google は30日後か新しいバージョン100件の後に古いバージョンを削除することがあります。"
+    },
+    "alt:dropbox:app:google-drive.rev.good[2]": {
+      "h": "00944f194aa9",
+      "t": "**ファイルは開くまでオンラインに留まります。** デスクトップ版 Drive のストリーミングでは、ファイルはクラウドに保存され、コンピューター上のスペースをごくわずかしか使いません。ミラーリングでは完全なコピーがコンピューター上に留まり、常時オフラインで使えます。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[0]": {
+      "h": "1219543dfb97",
+      "t": "**Linux 向けデスクトップアプリはありません。** デスクトップ版 Drive は64ビット Windows 10 以降と macOS Ventura 13.0 以降で動作します。Linux ではデスクトップ版が使えないので、Google はウェブ版 Drive を案内します。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[1]": {
+      "h": "1470c337afff",
+      "t": "**ファイルは通常フォルダの権限を引き継ぎます。** 一部のファイルを制限するには、限られたアクセスを持つサブフォルダに入れてください。共有ドライブでは、管理者は依然として開けます。"
+    },
+    "alt:dropbox:app:google-drive.rev.bad[2]": {
+      "h": "3eeb2ec036ee",
+      "t": "**ストリームされたファイルもあなたの Google ストレージに数えられます。** コンピューター上のスペースはごくわずかしか使いませんが、所有している場合は Gmail と Google Photos と同じ共有スペースで数えられます。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].q": {
+      "h": "795c7a4e75f2",
+      "t": "Google Drive の料金はいくらですか？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].a": {
+      "h": "7562d1ee6722",
+      "t": "**Gmail と Google Photos と共有する15 GB のストレージ付きで無料です。** 米国では100 GB が月額 $1.99 です。米国の料金で、2026年12月に確認しました。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].sources[0]": {
+      "h": "5c4d0ec4ff9b",
+      "t": "Google One プラン"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].q": {
+      "h": "f043ae45e471",
+      "t": "Dropbox ファイルを Drive へ移したらどうなりますか？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].a": {
+      "h": "10b59c9903ea",
+      "t": "**Dropbox ファイルをダウンロードして Drive へアップロードしてください。** 元を削除する前にコピー数件を Drive で開いてください。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].q": {
+      "h": "a009bda3be20",
+      "t": "他の人と共有しているファイルを削除するとどうなりますか？"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].a": {
+      "h": "904010b83e71",
+      "t": "**所有している場合、それはあなたのゴミ箱へ行きます。** 協力者はあなたが完全に削除するまで依然として閲覧したり、コメントしたり、コピーを作ったりできます。ファイルの所有者でない場合は削除できません。共有フォルダから取り除くと、所有者の My Drive へ移動します。"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[0]": {
+      "h": "25da600ba666",
+      "t": "Google Drive でのファイルとフォルダの共有とアクセス管理"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[1]": {
+      "h": "86792a6c5c02",
+      "t": "Google Drive で削除したファイルを回復する"
+    },
+    "alt:dropbox:out:nextcloud.action": {
+      "h": "b5676c769a50",
+      "t": "Nextcloud を見る"
+    },
+    "alt:dropbox:out:google-drive.action": {
+      "h": "3f0db9e0acb7",
+      "t": "Google Drive を見る"
+    },
+    "alt:dropbox:compat.heading": {
+      "h": "6e5da8758c02",
+      "t": "ファイルを Nextcloud、Syncthing、Google Drive へ移せますか？"
+    },
+    "alt:dropbox:compat.body": {
+      "h": "ad62a165e2bf",
+      "t": "**Nextcloud では、共有リンクへのアクセスを**パスワードと有効期限で制限できます。"
+    },
+    "alt:dropbox:compat.evidence": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud の公開リンク共有についての説明"
+    },
+    "alt:dropbox:compat.table.takeaway": {
+      "h": "b1ce6add9b7e",
+      "t": "**フォルダの同期では、別のバックアップは得られません。** 削除は他のデバイスにも広がることがあります。"
+    },
+    "alt:dropbox:compat.table.col[0]": {
+      "h": "58854684dff0",
+      "t": "オンラインコピーとリンク"
+    },
+    "alt:dropbox:compat.table.col[1]": {
+      "h": "a05dbf669a93",
+      "t": "削除したバージョンと以前のバージョン"
+    },
+    "alt:dropbox:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "想定されること"
+    },
+    "alt:dropbox:compat.table.row[0].c[0]": {
+      "h": "acf952879656",
+      "t": "オンライン、リンク共有"
+    },
+    "alt:dropbox:compat.table.row[0].c[1]": {
+      "h": "b4ab15e0e8ee",
+      "t": "Basic では30日間"
+    },
+    "alt:dropbox:compat.table.row[0].c[2]": {
+      "h": "f1dec0770861",
+      "t": "無料 Basic の容量は2 GB に限られます。削除したファイルはその期間内にウェブから復元できます。"
+    },
+    "alt:dropbox:compat.table.row[1].c[0]": {
+      "h": "e40c763cfc2d",
+      "t": "オンラインコピーもリンクもなし"
+    },
+    "alt:dropbox:compat.table.row[1].c[1]": {
+      "h": "940d4106a69b",
+      "t": "オンにするバージョニング"
+    },
+    "alt:dropbox:compat.table.row[1].c[2]": {
+      "h": "4217a464d71b",
+      "t": "デバイスは両方がオンラインの場合にのみ同期します。削除は他のデバイスへ広がることがあるので、回復コピーを保持するには受け取るデバイスでそのフォルダのバージョニングをオンにしてください。"
+    },
+    "alt:dropbox:compat.table.row[2].c[0]": {
+      "h": "0d7be2a602a6",
+      "t": "あなたのサーバー上に"
+    },
+    "alt:dropbox:compat.table.row[2].c[1]": {
+      "h": "b69368f956b4",
+      "t": "ゴミ箱とバージョン"
+    },
+    "alt:dropbox:compat.table.row[2].c[2]": {
+      "h": "4142dc5a1e69",
+      "t": "自宅でサーバーを運用するか、ホスティング会社に依頼します。公開リンクはアカウントなしで使えます。Nextcloud によると、Android の双方向同期ではフォルダを完全に同期できません。"
+    },
+    "alt:dropbox:compat.table.row[3].c[0]": {
+      "h": "2afc7a33b385",
+      "t": "オンラインコピー、リンク共有"
+    },
+    "alt:dropbox:compat.table.row[3].c[1]": {
+      "h": "41afcaa183ab",
+      "t": "Trash に30日間"
+    },
+    "alt:dropbox:compat.table.row[3].c[2]": {
+      "h": "cd15cb4549de",
+      "t": "自分が所有するストリーミングファイルは、Google ストレージの容量に含まれます。削除したファイルは30日間ゴミ箱に残り、その後完全に削除されます。それまでにゴミ箱から復元してください。**ダウンロードした ZIP 内の17個のファイルは、名前、保存場所、内容がすべて保たれていました。**"
+    },
+    "orig:dropbox:win.alt": {
+      "h": "19362bbb2618",
+      "t": "Dropbox のリスト表示で Garden Club フォルダ内の 10 個のファイルを表示している画面。"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "DropboxのBasicプランは無料で2 GBです。個人向けのPlusプランには2 TBが含まれ、米国の通常価格は月払いで月額$11.99、年払いで月額$9.99です。2026年12月に確認しました。"
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropboxのおすすめ代替アプリ"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "ウェブブラウザで表示したDropboxフォルダ。チームフォルダ、ピンクのハイビスカスの写真、PDFが見える"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac版Dropboxで、空き容量を増やすためにフォルダをオンラインに移動"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropboxで右クリックから共有"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropboxで削除したファイルを復元"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "eedc17126d17",
+      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。"
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "436e9a7f1f6e",
+      "t": "2026年12月27日に、同じネットワーク上の2台のM4 Mac mini間で、macOS 26.6.2から27.2へファイルを同期しました。各保存は、2台目のMacに完全で同一のコピーがそろうまでを計測しました。すべてのファイルはSHA-256チェックサムで確認しました。20フォルダに16 KiBのファイルを400個、256 MiBのファイル1個、およびそのファイルの中央部分への8 MiBの変更を使用しました。順序はローテーションし、3ラウンドの中央値を採用しています。インターネット回線は上り約750 Mbps、下り775 Mbpsから845 Mbpsでした。"
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0は直接接続しました。同期前のデフォルトの待機時間、約10秒が含まれます。Dropbox Basic 283.4.6250とGoogle Drive 135.0はサーバーを使用しました。Driveはファイルをストリーミングするため、開いたときにダウンロードする時間も含まれます。これらの時間はネットワークの経路の影響を受けます。"
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "5回の計測で、400個のファイルの同期にかかった時間はSyncthingが12.0～13.9秒、Nextcloudが32.4～55.8秒でした。1 GiBのファイルはSyncthingが15.6～18.4秒、Nextcloudが30.1～54.1秒でした。編集後はSyncthingが15.94～15.96秒、Nextcloudが28.6～52.6秒でした。"
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400個のファイル"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiBのファイル"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiBの編集"
+    },
+    "cmp:dropbox:gridIntro": {
+      "h": "e11cf7b050b5",
+      "t": "Dropbox、Syncthing、Nextcloudはいずれも、パソコン間でファイルを同期でき、オフラインでも使えます。**リンク共有とオンライン上のコピーが必要なら、NextcloudがDropboxに最も近い選択肢です**が、サーバーを自分で運用するか、ホスティング会社に料金を払う必要があります。\n\nSyncthingはサーバーが不要で、プライバシーと容量の面で優れています。Google Driveは、Googleのストレージ容量の範囲内で、リンク共有とオンライン上のコピーに対応し、Dropboxに近い使い方ができます。"
+    },
+    "cmp:dropbox:takeaway": {
+      "h": "f4010c159b26",
+      "t": "毎日クライアントがリンクを開き、借りたパソコンでも作業し、すべてを任せたいなら、**Dropboxを使い続けましょう**。\n\nクライアントにリンクを渡すだけでよく、サーバーを管理したくないなら **Google ドライブ** が向いています。無料の 15 GB は Gmail、Google フォトと共用です。\n\nDropboxのようなリンク共有とオンライン上のコピーが必要で、サーバーを自分で運用するか、月額でホスティング会社に依頼できるなら、Nextcloudを選びましょう。ソフトウェアは無料ですが、サーバーは無料ではありません。「アプリと Mod」にはありません。\n\n自分と自分のパソコンで使うことがほとんどで、プライバシーを最優先し、自宅で何かを常時稼働させられるなら、Syncthingを選びましょう。サーバーは不要です。\n\n用途に合わせて複数を使う方法もあります。**共有するファイルにはNextcloud、自分のパソコン間で大きなフォルダを同期するにはSyncthing。**"
+    },
+    "cmp:dropbox:method": {
+      "h": "96afed66af02",
+      "t": "最終更新は2026年12月です。機能表は、2026年12月24日に確認した各メーカーのヘルプページとドキュメントページに基づいて作成しました。Dropbox Basic ではファイル名で検索できました。保存から4分後に本文の単語で検索しても見つかりませんでしたが、索引の作成が終わっていたかは不明です。他の人との共有は試していません。画像の撮影にはNextcloud 35.0.4を実行し、機能の確認にはそのマニュアルを使用しました。Syncthing、Dropbox、Google Driveについては、2026年12月27日にMac 2台の間で時間を計測しました。SyncthingとNextcloudについては、2026年12月26日にLinuxでも時間を計測しました。デバイスがオフラインのときや、2人が同じファイルを編集したときに何が起こるかについては、ユーザーの報告をもとにしました。"
+    },
+    "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud：可能です。選んだサーバーで運用します。サーバーを起動したままにするか、ホスティング会社に依頼してください。Google Drive：ファイルは Google のクラウドに保存され、パソコンと同期します。"
+    },
+    "cmp:dropbox:row:a-download-link-for-anyone.note": {
+      "h": "a1cf87059ac1",
+      "t": "Syncthing：ペアリングしたデバイス間でフォルダを共有します。リンクを開くだけでファイルをダウンロードすることはできません。Nextcloud：公開リンクを使えば、サーバーのアカウントがなくても誰でも閲覧・ダウンロードできます。Google Drive：リンクを知っている人は誰でもファイルを開けます。閲覧者、コメント可、編集者の権限を設定できます。"
+    },
+    "cmp:dropbox:row:work-offline.note": {
+      "h": "6148e71821cb",
+      "t": "Syncthing：ローカルにコピーを保存します。オフラインで作業し、デバイスが再接続したときに変更を同期できます。Nextcloud：ダウンロードして保存したファイルはオフラインでも使えます。従来の同期方式では、ローカルにコピーを保存します。Google Drive：ミラーリングしたファイルはオフラインでも使えます。ストリーミング中のファイルも、オフラインで使えるように設定できます。"
+    },
+    "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
+      "h": "fd179906bb9f",
+      "t": "Dropbox：Basic では30日間です。Syncthing：有効にすると、他のデバイスから届いた変更だけが保存されます。Nextcloud：削除したファイルは復元可能なゴミ箱に移動します。変更したファイルの以前のバージョンはサーバーに保存されます。Google Drive：削除したファイルは30日間ゴミ箱に残ります。アップロードしたファイルの以前のバージョンは、「Keep forever」を選ばない限り保存されます。"
+    },
+    "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
+      "h": "3a5de6886fa9",
+      "t": "Syncthing：「Send Only」に設定すると、ペアリングしたデバイスからの変更が自分のコピーに反映されません。Nextcloud：公開フォルダのリンクを閲覧専用にし、閲覧とダウンロードを許可できます。Google Drive：閲覧者はファイルを変更したり、コメントを追加したり、他の人に共有したりできません。"
+    },
+    "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
+      "h": "84abd339df71",
+      "t": "Syncthing：オンラインのみのファイルには対応していません。別の Mac アプリ Synctrain では、選んだファイルだけをダウンロードできます。こちらは試していません。Nextcloud：Mac では File Provider によりファイルをオンライン上に表示し、開くとダウンロードできます。従来の同期方式では、選んだフォルダをコピーします。Google Drive：ファイルをストリーミングすると、パソコンの容量をほとんど使いません。ミラーリングでは完全なコピーをダウンロードします。"
+    },
+    "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
+      "h": "5fe2851fba61",
+      "t": "Syncthing：ルールのリストを使って設定します。Nextcloud：各パソコンで同期する項目を選ぶか、Mac の File Provider を使ってファイルを開くまでオンライン上に保管できます。Google Drive：フォルダ全体をミラーリングするか、ストリーミング中の特定のファイルをオフラインで使えるようにできます。"
+    },
+    "cmp:dropbox:row:iphone-and-ipad-app.note": {
+      "h": "55f1c68f406f",
+      "t": "Syncthing：他の開発者が作っています。Nextcloud：iPhone と iPad 用アプリを開発しています。Google Drive：iPhone と iPad 用アプリを開発しています。"
+    },
+    "cmp:dropbox:row:android-app.note": {
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing：他の開発者が作っています。Nextcloud：Android アプリを開発していますが、マニュアルによると、Android での双方向同期はまだ完全には実装されていません。Google Drive：Android アプリを開発しています。"
+    },
+    "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
+      "h": "99b8bba6c443",
+      "t": "Dropbox：Dropbox が推奨する Mac 版には含まれていません。Nextcloud：コンピューターはサーバーと同期し、互いに直接同期しません。自宅サーバーによりそれらの転送はネットワーク内に留まります。Google Drive は各コンピューターを Google のクラウドと同期するため、1つのネットワーク上の2台のコンピューターも Google のサーバーを経由します。"
+    },
+    "cmp:dropbox:row:no-storage-limit.note": {
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud：自分のサーバーを使う場合はディスク容量が上限になり、管理者はアカウントごとに容量制限を設定できます。ホスティング会社を利用する場合は、プランで上限が決まります。Google Drive：15 GB まで無料で、Drive、Gmail、フォトで共有します。それ以上の容量には有料プランが必要です。"
+    },
+    "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
+      "h": "e7cac0e99832",
+      "t": "Nextcloud：自分で運用するサーバーを使えば、ファイルは Nextcloud のサーバーには保存されません。ホスティング会社を利用する場合は、その会社がファイルを保管します。Google Drive：仕組み上、ファイルは Google のクラウドに保存されます。"
+    },
+    "cmp:dropbox:fb[0].love": {
+      "h": "837603795218",
+      "t": "**ただ動作します。** ファイルはどこでも現れ、人々はそれを失わないと信頼しています。"
+    },
+    "cmp:dropbox:fb[0].miss": {
+      "h": "3bc8b6ba4951",
+      "t": "**よりシンプルなアプリ。** 一部は肥大化したと感じていますし、小さなファイルが大量にあるフォルダは長い時間がかかることがあります。"
+    },
+    "cmp:dropbox:fb[0].q[0].text": {
+      "h": "df95d00c141e",
+      "t": "超低遅延の同期で、データを失ったことは一度もありません。"
+    },
+    "cmp:dropbox:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dropbox:fb[0].q[1].text": {
+      "h": "92ce70f646a4",
+      "t": "私の組織の外への共有は Dropbox の方がはるかに簡単で信頼できます。"
+    },
+    "cmp:dropbox:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[0].q[2].text": {
+      "h": "dd7acf0ad2d5",
+      "t": "新しい機能や企業向け共有ツールについて絶えずわめいています。"
+    },
+    "cmp:dropbox:fb[0].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[0].q[3].text": {
+      "h": "c6190689a943",
+      "t": "小さなファイルがたくさんあると同期が這うように遅くなります。"
+    },
+    "cmp:dropbox:fb[0].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[1].love": {
+      "h": "3de0dc244df9",
+      "t": "**何年もの静かなサービス。** 複数の人が何年も問題なく動かし続けています。"
+    },
+    "cmp:dropbox:fb[1].miss": {
+      "h": "da1370d6a565",
+      "t": "**デバイスが眠るときの不足を埋めるもの。** 2か所で同じノートを編集すると、整理すべき余分なコピーが残ることもあります。"
+    },
+    "cmp:dropbox:fb[1].q[0].text": {
+      "h": "dcccd8729c1d",
+      "t": "約10年間で素晴らしく動作しています。"
+    },
+    "cmp:dropbox:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:dropbox:fb[1].q[1].text": {
+      "h": "43370c902bd6",
+      "t": "だいたい管理する中心サーバーが必要です。"
+    },
+    "cmp:dropbox:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[1].q[2].text": {
+      "h": "7abda04219a6",
+      "t": "定期的な競合があり、手で対処しています。"
+    },
+    "cmp:dropbox:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:dropbox:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
+    },
+    "cmp:dropbox:trial.summary": {
+      "h": "eedc17126d17",
+      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。"
+    },
+    "cmp:dropbox:trial.method": {
+      "h": "0778e167ed89",
+      "t": "2026年12月27日に、同じネットワーク上の2台のM4 Mac mini間で、macOS 26.6.2から27.2へファイルを同期しました。各保存は、2台目のMacに完全で同一のコピーがそろうまでを計測しました。すべてのファイルはSHA-256チェックサムで確認しました。20フォルダに16 KiBのファイルを400個、256 MiBのファイル1個、およびそのファイルの中央部分への8 MiBの変更を使用しました。順序はローテーションし、3ラウンドの中央値を採用しています。インターネット回線は上り約750 Mbps、下り775 Mbpsから845 Mbpsでした。Syncthing 2.2.0は直接接続しました。同期前のデフォルトの待機時間、約10秒が含まれます。Dropbox Basic 283.4.6250とGoogle Drive 135.0はサーバーを使用しました。Driveはファイルをストリーミングするため、開いたときにダウンロードする時間も含まれます。これらの時間はネットワークの経路の影響を受けます。"
+    },
+    "cmp:dropbox:trial.gn[Syncthing]": {
+      "h": "fe2989f25cf7",
+      "t": "Syncthingは2台のMac間でファイルを直接送信しました。デフォルトの待機時間、約10秒を含めています。"
+    },
+    "cmp:dropbox:qa[0][0]": {
+      "h": "c7ec3efb5d32",
+      "t": "私のファイルはそれぞれでどれくらい安全ですか？"
+    },
+    "cmp:dropbox:qa[0][1]": {
+      "h": "fc1e777d1ccc",
+      "t": "Dropbox によれば**無料の Basic プランは削除したファイルを30日間保持します。** Nextcloud は削除したファイルをゴミ箱に、古いバージョンをサーバーに保持します。\n\nSyncthing のガイドは、**写真を削除すると他のコンピューターからも消えることがある**と警告しています。そこにバージョニングがオンの場合、削除を受け取ったデバイスで回復コピーを探してください。ファイルを削除したデバイスでは1つも保存されません。\n\nどれも別バックアップの代わりにはなりません。"
+    },
+    "cmp:dropbox:qa[0][2]": {
+      "h": "0edef0b8bde2",
+      "t": "Syncthing のファイルバージョニングガイド"
+    },
+    "cmp:dropbox:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "料金はいくらですか？"
+    },
+    "cmp:dropbox:qa[1][1]": {
+      "h": "00672e98f018",
+      "t": "Dropbox Basic は無料で2 GB です。Plus は1人向け2 TB で、米国価格で年額払い月額 US$9.99、月額払い US$11.99 です。\n\nSyncthing はどんな使い方でも無料です。**本当のコストは常時オンのコンピューターです**。デバイスにいつの時間でも追いついてほしい場合です。古いノートパソコンや小さなホームサーバーで十分です。\n\nNextcloud のソフトウェアは無料ですが、**サーバーには依然として支払います**。自宅の常時オンのコンピューター、または使うスペースと月ごとに請求するホスティング会社です。Nextcloud 自身の Enterprise サポートは100ユーザーの場合、1ユーザーあたり年間71.29ユーロから始まります。ほとんどの家庭では不要です。"
+    },
+    "cmp:dropbox:qa[1][2]": {
+      "h": "a62e4e48c125",
+      "t": "Dropbox プラン"
+    },
+    "cmp:dropbox:qa[2][0]": {
+      "h": "b450859eba0b",
+      "t": "他のコンピューターがオフでも Syncthing でファイルを編集できますか？"
+    },
+    "cmp:dropbox:qa[2][1]": {
+      "h": "4d1881f2afe4",
+      "t": "はい。ローカルコピーを編集できます。コンピューター2台だけでは、Syncthing は両方が接続されるまであなたの編集を渡すのを待ちます。"
+    },
+    "cmp:dropbox:qa[2][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing の FAQ"
+    },
+    "cmp:dropbox:qa[3][0]": {
+      "h": "242d111ead44",
+      "t": "誰かに Syncthing でファイルを送れますか？"
+    },
+    "cmp:dropbox:qa[3][1]": {
+      "h": "fae766d6f4d2",
+      "t": "まず互いのデバイスIDを加え合い、フォルダを共有します。単発のファイルについては、Dropbox リンクにより受け手がそれらの手順を省けます。"
+    },
+    "cmp:dropbox:qa[3][2]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing の設定ガイド"
+    },
+    "cmp:dropbox:qa[4][0]": {
+      "h": "f6766e123fa9",
+      "t": "他の人は私の Syncthing ファイルを見られますか？"
+    },
+    "cmp:dropbox:qa[4][1]": {
+      "h": "618ca1a8c7e5",
+      "t": "Syncthing は転送を暗号化し、承認したデバイスとのみフォルダを共有します。ローカルコピーへのアクセスを持つ人は依然として読めます。"
+    },
+    "cmp:dropbox:qa[4][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "cmp:dropbox:qa[5][0]": {
+      "h": "96e3eb691d7a",
+      "t": "Syncthing 用 iPhone アプリはありますか？"
+    },
+    "cmp:dropbox:qa[5][1]": {
+      "h": "0213d27f0208",
+      "t": "Syncthing からの公式なものはありません。別の開発者による Synctrain が Syncthing と動作しますが、iPhone はアプリがバックグラウンドでできることを制限するので、たまに開くことを見込んでください。Nextcloud は独自の iPhone と iPad アプリを作っています。"
+    },
+    "cmp:dropbox:qa[5][2]": {
+      "h": "73efabd370a7",
+      "t": "コミュニティアプリについての Syncthing のリスト"
+    },
+    "cmp:dropbox:qa[6][0]": {
+      "h": "872f24ea5c62",
+      "t": "2台のデバイスで同じファイルを編集したら Syncthing ではどうなりますか？"
+    },
+    "cmp:dropbox:qa[6][1]": {
+      "h": "495901feaf7f",
+      "t": "**Syncthing は両方のコピーを保持し**、一方のファイル名に “sync-conflict” を付けます。保持する編集は自分で決める必要があります。"
+    },
+    "cmp:dropbox:qa[6][2]": {
+      "h": "116868e8f436",
+      "t": "Syncthing が競合を扱う方法"
+    },
+    "cmp:dropbox:qa[7][0]": {
+      "h": "fc2de2cd9c76",
+      "t": "Syncthing への移行はどうすればいいですか？"
+    },
+    "cmp:dropbox:qa[7][1]": {
+      "h": "bd7309022de4",
+      "t": "**Dropbox フォルダをオフラインで利用可能にして**から、Dropbox の外にコピーしてください。そのコピーを Syncthing 経由で共有し、もう一方のコンピュータで受け入れてください。\n\nNextcloud の場合は、サーバー上のフォルダにコピーを置き、そこから共有してください。"
+    },
+    "cmp:dropbox:qa[7][2]": {
+      "h": "e660a749f026",
+      "t": "Syncthing のドキュメント"
+    },
+    "cmp:dropbox:qa[8][0]": {
+      "h": "436f56a0fc56",
+      "t": "Nextcloud とは何ですか？サーバーは必要ですか？"
+    },
+    "cmp:dropbox:qa[8][1]": {
+      "h": "3d219d899d23",
+      "t": "Nextcloud はサーバープログラムに、コンピューターとスマホ向けアプリを加えたものです。サーバーがあなたのファイルを保持するので、コンピューターがオフでもそこにあります。サーバーを自宅のコンピューターで運用するか、運用をホスティング会社に支払い、あなたのために1つ運用してもらえます。サーバーなしではデスクトップアプリの同期先がありません。"
+    },
+    "cmp:dropbox:qa[8][2]": {
+      "h": "937907534487",
+      "t": "デスクトップとモバイルクライアントの使用についての Nextcloud の説明"
+    },
+    "cmp:dropbox:qa[9][0]": {
+      "h": "95c4d629d2a9",
+      "t": "Nextcloud を使うのにアカウントが必要ですか？"
+    },
+    "cmp:dropbox:qa[9][1]": {
+      "h": "d8c7d41406c9",
+      "t": "いいえ。独自サーバーかホスティング会社のサーバー上でアカウントを作ります。公開リンクを送った人にはアカウントは一切必要ありません。"
+    },
+    "cmp:dropbox:qa[9][2]": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud の公開リンク共有についての説明"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "3つすべてが既存のファイルを同期します。共有リンク、古いバージョン、設定がどれくらい引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox のリリースノートにはそのウェブサイトと管理ツールの変更が含まれているので、デスクトップ同期アプリのアップデート1年間全体を検証できませんでした。"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "3つすべてが既存のファイルを同期します。共有リンク、古いバージョン、設定がどれくらい引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "3つすべてが既存のファイルを同期します。共有リンク、古いバージョン、設定がどれくらい引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "cmp:dropbox:trial.gn[Dropbox]": {
+      "h": "3d07138535ac",
+      "t": "Dropboxはサーバーを経由して同期しました。時間にはネットワークを経由する分が含まれます。"
+    },
+    "cmp:dropbox:trial.gn[Google Drive]": {
+      "h": "a35078f51d6b",
+      "t": "ストリーミングモードを使用したため、ファイルを開くときのダウンロード時間が計測に含まれます。"
+    },
+    "cmp:dropbox:add[0].scope": {
+      "h": "3a7bfbb45666",
+      "t": "各作業5回の中央値 · Mac · 2026年12月28日"
+    },
+    "cmp:dropbox:add[0].summary": {
+      "h": "934166ec890f",
+      "t": "**2 台の Mac の間で多数の小さなファイルを移動するのは、Syncthing が Nextcloud より速く、Dropbox は大きく遅れました。** 大きなファイルの到着時間は 3 つともおおむね同程度でした。ファイルの編集では、Dropbox と Syncthing は Nextcloud よりはるかに速かったです。"
+    },
+    "cmp:dropbox:add[0].method": {
+      "h": "3da45e6b3c98",
+      "t": "2026年12月28日、同じネットワーク上のmacOS 26.6.2のM4 Mac mini 2台の間でファイルを同期しました。使用したのはDropbox Basic 283.4.6250、Syncthing 2.2.0、Nextcloud Desktop 35.0.7と送信側Mac上のNextcloud Server 35.0.4です。保存してから、2台目のMacに完全に同一のコピーができるまでを計測し、SHA-256で確認しました。20個のフォルダーに分けた16 KiBのファイル400個、256 MiBのファイル1個、そのファイルの中央部分の8 MiBの変更を使いました。各アプリは各作業を5回行い、先に実行するアプリを入れ替え、中央の値を採用しました。保存の前には毎回30〜60秒のランダムな時間を置きました。Dropboxは自社のサーバー経由で同期しました。Syncthingは直接接続し、同期を始める前に約10秒待ちます。Nextcloudは、こちらで転送した接続を通じて送信側Macのサーバーに接続しました。3回目にその接続が切れたため、Nextcloudの小さなファイルは新しいファイル一式でやり直しました。いくつかの作業では回ごとの時間のばらつきが大きいため、中央の値が近い場合は明確な差とはいえません。Google Driveはこのテストに含まれていません。"
+    }
+  }
+}

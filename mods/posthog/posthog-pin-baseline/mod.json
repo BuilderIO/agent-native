@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "posthog-pin-baseline",
+  "app": "posthog",
+  "title": "Pin baseline",
+  "description": "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+  "summary": "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+  "base": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Pin baseline to the dashboard header menu. Freeze the current number tiles locally and show signed changes after each refresh. Clear the baseline when filters or dates change or when I choose Clear baseline. Keep each dashboard separate."
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { builderBodyLineDiff } from "./builder-body-diff";
+import { builderBodyLineDiff, lineDiff } from "./builder-body-diff";
 
 function paragraphs(count: number, label = "Paragraph") {
   return Array.from(
@@ -119,5 +119,28 @@ describe("builderBodyLineDiff", () => {
     expect(diff?.hunks).toHaveLength(1);
     expect(diff?.hunks[0]?.lines).toHaveLength(24);
     expect(diff?.hunks[0]?.omittedLineCount).toBe(76);
+  });
+});
+
+describe("lineDiff", () => {
+  it("keeps every line, blank ones included, and marks paired changes", () => {
+    expect(lineDiff("one\n\ntwo\nthree", "one\n\ntwo 2\nthree")).toEqual([
+      { kind: "same", text: "one" },
+      { kind: "same", text: "" },
+      { kind: "removed", text: "two", changedFrom: 3, changedTo: 3 },
+      { kind: "added", text: "two 2", changedFrom: 3, changedTo: 5 },
+      { kind: "same", text: "three" },
+    ]);
+  });
+
+  it("lists a run's removed lines before its added ones, unclipped", () => {
+    const long = "x".repeat(500);
+    expect(lineDiff("a\nb", `${long}\n\nc`)).toEqual([
+      { kind: "removed", text: "a", changedFrom: 0, changedTo: 1 },
+      { kind: "removed", text: "b", changedFrom: 0, changedTo: 1 },
+      { kind: "added", text: long, changedFrom: 0, changedTo: 500 },
+      { kind: "added", text: "" },
+      { kind: "added", text: "c", changedFrom: 0, changedTo: 1 },
+    ]);
   });
 });

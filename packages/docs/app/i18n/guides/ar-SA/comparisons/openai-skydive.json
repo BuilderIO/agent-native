@@ -1,0 +1,745 @@
+{
+  "locale": "ar-SA",
+  "units": {
+    "alt:openai-skydive:lead": {
+      "h": "62f6c4529f2d",
+      "t": "قال أحد المساعدين المجانيين إنه حدّث جدول البيانات. **لكن الملف المحفوظ روى قصة مختلفة.** ما التعديلات التي يمكن الوثوق بها؟"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "0db2b45d0b75",
+      "t": "**Freefall** كان الأقرب إلى Skydive على Mac. أما لتعديلات جداول البيانات دون اتصال على Linux، فلا نثق في أي من البدائل الأربعة بعد."
+    },
+    "alt:openai-skydive:overview": {
+      "h": "58a89d29370e",
+      "t": "Skydive هو طبقة OpenAI للصوت والشاشة في تطبيق ChatGPT لسطح المكتب. تتحدث أو تكتب، فينقر ويكتب ويتنقل بين التطبيقات بينما تشاهد، مع رسوم وملاحظات معروضة فوق شاشتك. **على جهاز Mac، أنجز Skydive جميع المحاولات التسع على نموذج طلب مخبز في 27 ديسمبر 2026. أنهى Freefall ‏8 من 9، وOpensky ‏6، وLocalDive ‏3، وDeskDive ‏0.** طلبنا من كل تطبيق تحديد طلب، ووضع علامة في خانة اختيار، وحفظ ملاحظة توصيل ثلاث مرات لكل تطبيق. لم نعدّ المهمة ناجحة إلا إذا فعل التطبيق ما طلبناه تمامًا وبقيت الملاحظة المحفوظة بعد إعادة التحميل.\n\nعلى Linux، لم يحفظ أي من الأربعة تعديل جدول البيانات الصحيح باستخدام نموذج محلي.\n\nيحدّد OpenAI استخدامه حسب الخطة وحسب الأسبوع: نحو 5 ساعات أسبوعيًا في Pro 100، و10 في Pro 200، و25 في Pro 500 بالسرعة الافتراضية، تُسحب من الرصيد نفسه مثل ChatGPT وCodex. **إذا كان هذا الرصيد هو المشكلة، فالإجابة هي كيفية إنفاق كل خيار مجاني لوقت نموذجك الخاص، لا مخصص أطول.**"
+    },
+    "alt:openai-skydive:orig.intro": {
+      "h": "c4d73b391bce",
+      "t": "Skydive هو وضع استخدام الحاسوب في ChatGPT لأجهزة Mac وWindows. تصف مهمة بالصوت أو النص وتشاهدها تحدث على شاشتك. الوكلاء الذين سيتوقفون عن العمل في 4 يناير 2027 يتبعون موقع skydive.com، وهو منتج مختلف عن Skydive من OpenAI."
+    },
+    "alt:openai-skydive:orig.rev.intro": {
+      "h": "f75f1c538289",
+      "t": "تقول OpenAI إن Skydive **يبدأ الخطوة الأولى وأنت ما زلت تتحدث**، ويمكنك تغيير الاتجاه في منتصف المهمة بالصوت أو النص أو الفأرة."
+    },
+    "alt:openai-skydive:orig.rev.good[0]": {
+      "h": "495eac99df10",
+      "t": "**تقول OpenAI إنها لا تحفظ شاشتك أو صوت الميكروفون أبدا.** لا يتم الاحتفاظ بالصور والفيديو وصوت الميكروفون؛ وقد تحتفظ OpenAI بنص محادثة وملخص نصي للشاشة وسجل لإجراءاتها إذا أثار فحص الأمان قلقا."
+    },
+    "alt:openai-skydive:orig.rev.good[1]": {
+      "h": "22cf1a7cacf7",
+      "t": "**تقول OpenAI إن فأرتك تفوز دائما.** تقول OpenAI إن تحريك الفأرة يستعيد التحكم في أي وقت، ويتوقف لمراجعتك قبل إجراءات مثل إرسال رسالة أو حذف ملفات نهائيا."
+    },
+    "alt:openai-skydive:orig.rev.good[2]": {
+      "h": "025cd3c01bf4",
+      "t": "**اختبار السرعة الخاص بـ OpenAI سريع.** قاست OpenAI استجابات أسرع بـ 17 مرة في Default و26 مرة في Fastest مقارنة باستخدامها الحالي للحاسوب، وحوالي دقيقتين لكل مهمة سطح مكتب مقابل 11 دقيقة سابقا."
+    },
+    "alt:openai-skydive:orig.rev.bad[0]": {
+      "h": "674ea18c0c79",
+      "t": "**يحتاج إلى خطة ChatGPT مرتفعة.** عند الإطلاق هو لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، والساعات المذكورة أعلاه تخصم من مخصص ChatGPT وCodex الخاص بك. تسرد صفحة أسعار OpenAI خطة Pro من US$100 شهريا، في ثلاث فئات بـ US$100 وUS$200 وUS$500 (تم التحقق في Dec 26, 2026)."
+    },
+    "alt:openai-skydive:orig.rev.bad[1]": {
+      "h": "33016cc6d7c5",
+      "t": "**Fastest يستهلك الأسبوع بسرعة.** يحصل Pro 500 على حوالي 2.7 ساعة أسبوعيا بسرعة Fastest، مقابل 25 في Default."
+    },
+    "alt:openai-skydive:orig.rev.bad[2]": {
+      "h": "3be3c937eb99",
+      "t": "**أنظمة حديثة فقط.** يقول مقال CreatorManch في ديسمبر 2026 إن إصدار Mac يحتاج macOS 26 أو أحدث. يسرد إعلان OpenAI‏ Mac وWindows، مع إضافة Windows في Dec 18, 2026، ولا يوجد إصدار Linux."
+    },
+    "alt:openai-skydive:orig.rev.qa[0].q": {
+      "h": "9f39ac392f09",
+      "t": "من يمكنه استخدام Skydive، وكم تكلفته؟"
+    },
+    "alt:openai-skydive:orig.rev.qa[0].a": {
+      "h": "3538e616ed50",
+      "t": "أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا. ليس لـ Skydive سعر منفصل: يخصم من حدود استخدام ChatGPT وCodex الخاصة بك، حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI فئات Pro الثلاث بـ US$100 وUS$200 وUS$500 شهريا (تم التحقق في Dec 26, 2026). أبلغت Toolfolio عن تجربة Plus بساعة واحدة أسبوعيا حتى Jan 2, 2027. يقول CreatorManch إن إصدار Mac يحتاج macOS 26 أو أحدث."
+    },
+    "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
+      "h": "5c05ff120307",
+      "t": "OpenAI, Meet Skydive"
+    },
+    "alt:openai-skydive:orig.rev.qa[0].sources[1]": {
+      "h": "70140138a433",
+      "t": "أسعار OpenAI"
+    },
+    "alt:openai-skydive:orig.rev.qa[0].sources[2]": {
+      "h": "5f6e9fa89faf",
+      "t": "Toolfolio عن أسعار Skydive"
+    },
+    "alt:openai-skydive:orig.rev.qa[0].sources[3]": {
+      "h": "38dbba666c88",
+      "t": "CreatorManch عن Skydive لنظام Mac"
+    },
+    "alt:openai-skydive:orig.rev.qa[1].q": {
+      "h": "1a9e3aa59ab3",
+      "t": "ماذا يحدث لشاشتي وصوتي؟"
+    },
+    "alt:openai-skydive:orig.rev.qa[1].a": {
+      "h": "906a12afab12",
+      "t": "تقول OpenAI إنها لا تحفظ صور أو فيديو شاشتك أو صوت الميكروفون أثناء الاستخدام، لأي سبب. قد تحتفظ بنص ما تمت مطالبته أو قوله، وملخص نصي لما كان على الشاشة، وسجل لإجراءات Skydive إذا أثارت فحوصات الأمان قلقا. يطلب الإعداد على Mac إذن Screen Recording وAccessibility، بالإضافة إلى الميكروفون إذا استخدمت الصوت."
+    },
+    "alt:openai-skydive:orig.rev.qa[1].sources[0]": {
+      "h": "5c05ff120307",
+      "t": "OpenAI, Meet Skydive"
+    },
+    "alt:openai-skydive:orig.rev.qa[1].sources[1]": {
+      "h": "ec43ccd5dafb",
+      "t": "BetaNews عن أذونات Skydive"
+    },
+    "alt:openai-skydive:orig.rev.qa[2].q": {
+      "h": "0c88e93eeb82",
+      "t": "كيف أوقفه أو أستعيد التحكم؟"
+    },
+    "alt:openai-skydive:orig.rev.qa[2].a": {
+      "h": "62cacb77b78c",
+      "t": "تقول OpenAI إنه يمكنك الإيقاف بزر الإيقاف على الشاشة، أو مفتاح Escape مرتين، أو نفس الاختصار الذي يبدأه. تحريك الفأرة يستعيد التحكم في أي وقت، لأن Skydive يعطي أولوية لإدخالك على إدخاله."
+    },
+    "alt:openai-skydive:orig.rev.qa[2].sources[0]": {
+      "h": "5c05ff120307",
+      "t": "OpenAI, Meet Skydive"
+    },
+    "alt:openai-skydive:app:freefall.intro": {
+      "h": "e42681ef04fe",
+      "t": "Freefall هو وكيل شاشة مجاني مفتوح المصدر لأجهزة Mac وWindows وLinux، مع تحكم صوتي يصفه صانعه لأجهزة Mac. لم يكن في إصدار Linux الخاص بنا إدخال صوتي. أنت تحضر النموذج: OpenAI أو Anthropic أو Gemini أو OpenRouter أو نموذج محلي، أو خطة ChatGPT الخاصة بك عبر تطبيق Codex الذي سجلت الدخول به مسبقا."
+    },
+    "alt:openai-skydive:app:freefall.slides[0].alt": {
+      "h": "6e012c3502d9",
+      "t": "LibreOffice Calc يعرض ورقة طلبات Harbor Bakery مع Friday Croissants عند 24، بعد محاولة التحرير الأولى من Freefall على Linux"
+    },
+    "alt:openai-skydive:app:freefall.slides[0].caption": {
+      "h": "80216689a39b",
+      "t": "عمل Freefall دون واجهة لهذا الاختبار، لذا لا تظهر نافذته. بقيت القيمة 24."
+    },
+    "alt:openai-skydive:app:freefall.rev.intro": {
+      "h": "fdd8bb49d5e9",
+      "t": "يقول صانع Freefall إنه **يبدأ العمل وأنت ما زلت تتحدث**، ويتم الحكم خطوة بخطوة بنموذج قرار محلي سريع، بحيث يقوم النموذج الكبير بالتخطيط فقط."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[0]": {
+      "h": "13356206a7d1",
+      "t": "**كاد يضاهي Skydive على جهاز Mac.** باستخدام Claude Sonnet 5، أخفق في محاولة واحدة فقط من أصل تسع محاولات على نموذج الطلب لدينا."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[1]": {
+      "h": "e5e441e87dce",
+      "t": "**يعمل Freefall مع العديد من النماذج.** يسرد الصانع OpenAI وAnthropic وGemini وOpenRouter وخوادم محلية تشمل Ollama وLM Studio وvLLM، بالإضافة إلى مسار خطة ChatGPT دون مفتاح API."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[2]": {
+      "h": "0051e597c9ce",
+      "t": "**يمكنك تجربته دون مفتاح ودون شبكة.** وضع Demo الخاص بالصانع مكتوب مسبقا، يعمل دون اتصال ولا ينقر أبدا؛ يعمل فقط في وضعي dry-run وGuide."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[3]": {
+      "h": "8c9ae553af7c",
+      "t": "**الوضع الخاص يضيق نطاق الالتقاط.** يقول الصانع إنه يتم فقط التقاط التطبيق الذي تختاره وقراءته، ويتم حجب أي شيء خارج نوافذه، ولا تتم قراءة قيم حقول كلمة المرور في أي من الوضعين. لا يوجد تتبع عن بعد."
+    },
+    "alt:openai-skydive:app:freefall.rev.bad[0]": {
+      "h": "0e0904141cc1",
+      "t": "**Mac يعني Apple silicon.** يقول الصانع macOS 14 أو أحدث على Apple silicon، وأجهزة Mac المزودة بـ Intel غير مدعومة. إصدارات Windows وLinux هي معاينات، ومثبت Windows غير موقع بعد."
+    },
+    "alt:openai-skydive:app:freefall.rev.bad[1]": {
+      "h": "e9eeece7a762",
+      "t": "**العمل الحقيقي يحتاج نموذجا تدفع مقابله أو تشغله بنفسك.** بخلاف Demo والنموذج المحلي، تلصق مفتاح API الخاص بالمزود الذي تختاره، وتذهب لقطات شاشتك وصوت الاختصار المضغوط إلى ذلك المزود."
+    },
+    "alt:openai-skydive:app:freefall.rev.bad[2]": {
+      "h": "e0437e533641",
+      "t": "**الأذونات ترتبط بـ Freefall نفسه.** يحذر الصانع من أن الأذونات الممنوحة لـ Terminal أو محررك لا تفيد التطبيق، وأن إعادة البناء قد تكسرها بصمت."
+    },
+    "alt:openai-skydive:app:freefall.rev.bad[3]": {
+      "h": "1746d885582d",
+      "t": "**على Linux، لم ينجح تحريرنا بالنموذج المحلي أبدا.** عند الكتابة في LibreOffice Calc بنموذج رؤية محلي في Dec 26, 2026، رفض Freefall أمره الأول لأن وضع الخلفية في Linux يعمل على العناصر فقط ولا يوفر وضع القيادة، فبقي Friday croissants عند 24. كما قرأ 18 (muffins) عند الطلب عن Friday croissants، ولم توقف حركات الفأرة الاصطناعية ومفاتيح Escape تشغيله، على الرغم من أن إشارة الإيقاف فعلت ذلك. هذا هو إصدار معاينة Linux بنموذج محلي، مكتوب بسطر الأوامر، وليس تطبيق Mac بنموذج مستضاف. على بطاقة رسومات رُفض أمر النموذج الأول بنفس الطريقة في كل مرة، مما يقول القليل عن Freefall على Mac."
+    },
+    "alt:openai-skydive:app:freefall.rev.q[0].text": {
+      "h": "a37ae1958d46",
+      "t": "التعرف على الكلام يخطئ أحيانا في كلمة واحدة من الطلب."
+    },
+    "alt:openai-skydive:app:freefall.rev.q[0].source": {
+      "h": "fcc8c862370e",
+      "t": "Freefall issue 3443"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[0].q": {
+      "h": "86c1d56a91dc",
+      "t": "هل أحتاج إلى مفتاح API لـ Freefall؟"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[0].a": {
+      "h": "3cae3a0fb698",
+      "t": "لا للتجربة. نموذج Demo الخاص بالصانع مكتوب مسبقا ويعمل دون اتصال، ونموذج محلي عبر Ollama لا يحتاج إلى مفتاح. للعمل الحقيقي تلصق مفتاحا للمزود الذي تختاره، محفوظا في Keychain تسجيل الدخول، أو تستخدم مسار خطة ChatGPT عبر تطبيق Codex الذي سجلت الدخول به."
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[0].sources[0]": {
+      "h": "e63ff6e8c014",
+      "t": "Freefall README"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[1].q": {
+      "h": "c83f31680633",
+      "t": "ماذا يغادر حاسوبي في Freefall؟"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[1].a": {
+      "h": "4556b9f540b8",
+      "t": "يقول الصانع شاشتك كاملة أثناء عمله، أو نوافذ تطبيق واحد في الوضع الخاص، وصوتك أثناء الضغط على اختصار التحدث أو أثناء تشغيل Live، ونص التطبيق الذي تستخدمه، ترسل إلى المزودين الذين اخترتهم. يقول الصانع إنه لا يوجد تتبع عن بعد وتبقى سجلات التوقيت على جهازك."
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[1].sources[0]": {
+      "h": "e63ff6e8c014",
+      "t": "Freefall README"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[2].q": {
+      "h": "47185c215b60",
+      "t": "على أي أجهزة يعمل Freefall؟"
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[2].a": {
+      "h": "d9a3252ef182",
+      "t": "يشحن الصانع Mac (macOS 14 أو أحدث، Apple silicon فقط)، وإصدارات معاينة لـ Windows وLinux. لا تنزل إلا من صفحة إصدارات GitHub أو freefall.run أو مثبت الصانع في README؛ يحذر الصانع من المواقع المشابهة التي تستخدم اسم Freefall."
+    },
+    "alt:openai-skydive:app:freefall.rev.qa[2].sources[0]": {
+      "h": "e63ff6e8c014",
+      "t": "Freefall README"
+    },
+    "alt:openai-skydive:app:opensky.intro": {
+      "h": "0157a66995c3",
+      "t": "Opensky هو وكيل سطح مكتب مجاني مفتوح المصدر لأجهزة Mac وWindows وLinux. يمكنك تسجيل الدخول بـ ChatGPT، أو استخدام مفتاح API الخاص بك، أو الاحتفاظ بكل شيء على حاسوبك، بنموذجه المدمج على Mac وWindows أو خادم محلي تعده بنفسك."
+    },
+    "alt:openai-skydive:app:opensky.slides[0].alt": {
+      "h": "5c1c8c1ff0ea",
+      "t": "LibreOffice Calc مع شريط Thinking الخاص بـ Opensky في الأعلى وورقة الطلبات دون تغيير، وFriday Croissants ما زال 24"
+    },
+    "alt:openai-skydive:app:opensky.slides[0].caption": {
+      "h": "6c4141138877",
+      "t": "أظهر Opensky كلمة Thinking أثناء اختبارنا الأول على Linux. لم تتغير أي خلية في تلك الجولة."
+    },
+    "alt:openai-skydive:app:opensky.rev.intro": {
+      "h": "a0b66ac29c35",
+      "t": "يقول صانع Opensky **إن الصوت يعمل فور تثبيته على Mac وWindows**، مع تحويل الكلام إلى نص على حاسوبك افتراضيا."
+    },
+    "alt:openai-skydive:app:opensky.rev.good[0]": {
+      "h": "d9447c6656e1",
+      "t": "**وضع خاص دون حساب ودون مفتاح، على Mac وWindows.** يقول الصانع إن الإعداد ينزل نموذج رؤية مرة واحدة (1.9 GB)، ثم يعمل مع قطع الإنترنت. لا شيء آخر للتنزيل. على Linux لا يقدم التطبيق ذلك التنزيل ويرسلك إلى خادم محلي بدلا من ذلك."
+    },
+    "alt:openai-skydive:app:opensky.rev.good[1]": {
+      "h": "bdf26c81885c",
+      "t": "**أنت تختار من يسمعك.** تعرض الإعدادات من يستقبل صوتك قبل أن تتكلم: النسخ على الجهاز افتراضيا على Mac وWindows، أو محادثة مباشرة مع الذكاء الاصطناعي الذي اخترته."
+    },
+    "alt:openai-skydive:app:opensky.rev.good[2]": {
+      "h": "677ca39b53b7",
+      "t": "**بعض الأوامر لا تحتاج ذكاء اصطناعيا إطلاقا.** يسرد الصانع أوامر مدمجة مثل label وopen تعمل على حاسوبك، وتعمل قبل إعداد أي نموذج. رأينا أمر label يعمل دون اتصال على Linux في Dec 26, 2026."
+    },
+    "alt:openai-skydive:app:opensky.rev.bad[0]": {
+      "h": "3527574688a1",
+      "t": "**المحلي يعني تنزيلا كبيرا وإجابات أبطأ.** نموذج 1.9 GB هو تنزيل لمرة واحدة من Hugging Face، ويقول الصانع إن الذكاء الاصطناعي الخاص على Windows يعمل على المعالج، لذا يحتاج وقتا أطول مما يحتاجه على Mac."
+    },
+    "alt:openai-skydive:app:opensky.rev.bad[1]": {
+      "h": "743994cc1d04",
+      "t": "**صوت Linux مهمة إعداد.** على Linux تضيف Whisper بنفسك أو تدع ذكاء اصطناعيا واعيا بالكلام يسمعك، وتختلف أدوات سطح المكتب حسب إعداد Linux (X11 وGNOME Wayland وHyprland وغيرها)."
+    },
+    "alt:openai-skydive:app:opensky.rev.bad[2]": {
+      "h": "1a5f62e839f0",
+      "t": "**التحديثات كبيرة.** يقول الصانع إن Opensky ينزل إصدارات جديدة بحجم حوالي 130 إلى 190 MB في الخلفية مرة يوميا ويثبتها عند الخروج."
+    },
+    "alt:openai-skydive:app:opensky.rev.bad[3]": {
+      "h": "d2c1a336a49d",
+      "t": "**على Linux، فشلت كل خطوة مدفوعة بالنموذج في اختبارنا الأول.** مع نموذج Qwen3-VL 2B المحلي المقترح من Opensky وصوت Whisper في 26 ديسمبر 2026، سمع Opensky الأسطر المنطوقة وعرض عبارة Thinking، لكن ردود نموذجه إما كسرت استدعاء الخادم المحلي أو جاءت غير قابلة للاستخدام، ولم تتغير أي خلية في جدول البيانات أبدًا. عمل أمر التسمية المدمج أعلاه. في جولة ثانية على بطاقة رسومات بنموذجه المقترح، قرأ Opensky كمية يوم الجمعة بصوت صحيح، وأوقف Escape تشغيلًا (لكن تحريك الفأرة لم يوقفه)، لكنه نقر خلايا خاطئة، وكتب في Monday muffins بدلًا من ذلك (وانتهى الأمر بأن حُفظ الرقم 1830 هناك)، وعندما طُلب منه لاحقًا التراجع ادّعى زورًا أن تغييرين اكتملا وهما غير موجودين في الورقة المحفوظة. اختبرنا Opensky منفصلًا على Mac بنماذج مستضافة. أنهى 6 من 9 محاولات بـ GPT-6.1 Terra و0 من 9 بـ Claude Sonnet 5."
+    },
+    "alt:openai-skydive:app:opensky.rev.q[0].text": {
+      "h": "575e2cf56872",
+      "t": "تلوح لوحة تعليمات Open Sky في أسفل الشاشة ولا تُغلق، مهما نقرت."
+    },
+    "alt:openai-skydive:app:opensky.rev.q[0].source": {
+      "h": "0053163f0a4d",
+      "t": "Opensky issue 902"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[0].q": {
+      "h": "a66d1bd44128",
+      "t": "هل يمكن لـ Opensky العمل دون اتصال بالكامل؟"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[0].a": {
+      "h": "34ce9824a42d",
+      "t": "نعم، في الوضع الخاص للصانع. على Mac أو Windows تختار Keep it on this Mac أو this PC في الإعداد. ينزل Opensky نموذج رؤية بحجم 1.9 GB مرة واحدة من Hugging Face ويشغله مع التعرف على الكلام المضمن، دون حساب ودون مفتاح API ودون رسوم بعد ذلك."
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[0].sources[0]": {
+      "h": "aeaa00546564",
+      "t": "وثائق الوضع المحلي لـ Opensky"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[1].q": {
+      "h": "bb3184ea4ca2",
+      "t": "من يستقبل لقطاتي وصوتي في Opensky؟"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[1].a": {
+      "h": "7c3da13c6e69",
+      "t": "يعتمد على المسار الذي تختاره، ويجمعه الصانع في SECURITY.md. الأوامر المدمجة تبقى محلية. مع ChatGPT عبر Codex، تذهب المطالبات ولقطات الشاشة المختارة إلى ChatGPT، ويبقى صوت الميكروفون على حاسوبك أثناء تشغيل النسخ على الجهاز. مع مفتاح API، يستقبل المزود الذي اخترته نصك ولقطة شاشتك الحالية. مع النموذج المحلي الخاص، لا شيء يغادر."
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[1].sources[0]": {
+      "h": "0a00f0d6182d",
+      "t": "أمان Opensky وخصوصيته"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[2].q": {
+      "h": "87824431ee88",
+      "t": "هل أحتاج إلى حساب أو مفتاح API لـ Opensky؟"
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[2].a": {
+      "h": "0bbf2caad2cf",
+      "t": "لا. يقدم الصانع ثلاثة مسارات: تسجيل الدخول بـ ChatGPT، أو توصيل خادم محلي مثل Ollama، أو اختيار Decide later في الإعداد واستخدام الأوامر المحلية المدمجة. الصوت مضمن على Mac وWindows؛ على Linux تضيف Whisper بنفسك."
+    },
+    "alt:openai-skydive:app:opensky.rev.qa[2].sources[0]": {
+      "h": "04e1e968e9fd",
+      "t": "Opensky README"
+    },
+    "alt:openai-skydive:app:deskdive.intro": {
+      "h": "01f10d6a35db",
+      "t": "DeskDive أداة مجانية ومفتوحة المصدر للتحكم في سطح المكتب على Linux وMac وWindows. تمنح وكيل البرمجة الذي تستخدمه بالفعل، أو نموذج Ollama محليا، عينين ويدين على سطح المكتب عبر MCP. وللإدخال الصوتي، تحتاج إلى توصيل خدمة تعرف على الكلام."
+    },
+    "alt:openai-skydive:app:deskdive.slides[0].alt": {
+      "h": "ff9a1c3ea0a1",
+      "t": "LibreOffice Calc مع شريط Ready وStop الخاص بـ DeskDive وملصق يقرأ Friday croissants 24 فوق الورقة"
+    },
+    "alt:openai-skydive:app:deskdive.slides[0].caption": {
+      "h": "f5f89cdc8c04",
+      "t": "تمييز فقط: وضع DeskDive ملصقا على الخلية دون نقرها أو تغييرها."
+    },
+    "alt:openai-skydive:app:deskdive.rev.intro": {
+      "h": "10e226d40188",
+      "t": "يبيع صانع DeskDive **بقاء التحكم معك**: تحريك الفأرة أو الضغط على مفتاح يوقف التشغيل الآلي مؤقتا، والإجراءات الخطرة تنتظر عند مربع تأكيد محلي."
+    },
+    "alt:openai-skydive:app:deskdive.rev.good[0]": {
+      "h": "227acd61192b",
+      "t": "**يتصل بالوكلاء الذين قد تكون لديك مسبقا.** يسرد الصانع Claude Code وCodex وOpenCode وCursor وAntigravity وGitHub Copilot CLI عبر MCP، أو دماغ Ollama محليا على حاسوبك."
+    },
+    "alt:openai-skydive:app:deskdive.rev.good[1]": {
+      "h": "5b03e047dfb8",
+      "t": "**يمكن حصر الإنفاق السحابي بصفر.** تصف وثائق الصانع حجب مكالمات السحابة المقاسة بالكامل والإبقاء على خطوات القرار محلية، بحيث لا يرسل التشغيل المحلي شيئا خارج الجهاز على loopback."
+    },
+    "alt:openai-skydive:app:deskdive.rev.good[2]": {
+      "h": "cf069eb7b5b2",
+      "t": "**وضع Guide يشير فقط.** يقول الصانع إن وضع Guide يميز الأهداف على الشاشة دون نقر إلا إذا بدلت الأوضاع، ويتم إخفاء HUD العائم من لقطات الشاشة. رأينا نصف التمييز يعمل على Linux في Dec 26, 2026: وضع DeskDive ملصقا على خلية Friday croissants على الشاشة دون نقر ودون تغيير في الخلية."
+    },
+    "alt:openai-skydive:app:deskdive.rev.bad[0]": {
+      "h": "fc863493501e",
+      "t": "**يتطلب الصوت إعدادا إضافيا.** يمكنك تشغيل خدمة تعرف على الكلام مثل whisper.cpp على جهازك دون مفتاح سحابي، أو توصيل موفر سحابي."
+    },
+    "alt:openai-skydive:app:deskdive.rev.bad[1]": {
+      "h": "1118038d4e75",
+      "t": "**إنها أداة مطور.** الإعداد يعني تسجيل DeskDive لدى واجهة وكيل برمجية أو توصيل MCP بالإعدادات، لا فتح تطبيق والتحدث."
+    },
+    "alt:openai-skydive:app:deskdive.rev.bad[2]": {
+      "h": "f0d2b4c7697b",
+      "t": "**في اختبارنا المحلي على Linux، لم يحدث أي تعديل أبدا.** مع عقل Ollama المحلي في DeskDive بتاريخ 26 ديسمبر 2026، لم يكتمل أي دور للنموذج على ذلك الجهاز في الجولة الأولى، لذلك توقفت كل خطوة مكتوبة قبل التنفيذ ولم تتغير الورقة أبدا. وعلى بطاقة رسوميات اكتملت استدعاءات النموذج، لكنها لم تنتج أي إجابة ولا أي تعديل، وبقيت الشاشة على Running، ولم يوقف Escape التشغيل. لم نختبر الصوت ولا الموفرين السحابيين ولا وكلاء البرمجة المسجلين الدخول."
+    },
+    "alt:openai-skydive:app:deskdive.rev.q[0].text": {
+      "h": "2ae2a07d3852",
+      "t": "لا يجيب/ينقر على Windows - أي أنه لا يعمل."
+    },
+    "alt:openai-skydive:app:deskdive.rev.q[0].source": {
+      "h": "3bbb9b9a8b87",
+      "t": "DeskDive issue 365"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].q": {
+      "h": "40720e75188e",
+      "t": "ماذا ما زلت بحاجة إليه بجانب DeskDive؟"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].a": {
+      "h": "46216f9b14df",
+      "t": "وكيل لتشغيله: أحد وكلاء البرمجة الذين يذكرهم الصانع (Claude Code وCodex وOpenCode وCursor وAntigravity أو GitHub Copilot CLI) متصلا عبر MCP، أو واجهة سطر أوامر لوكيل مثبتة يشغلها DeskDive، أو نموذج Ollama محلي عبر loopback. وبدون أحد هذه الخيارات، لا يمكن DeskDive وحده إجراء محادثة. وللإدخال الصوتي المحلي، صل خدمة تفريغ صوتي منفصلة مثل whisper.cpp."
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].sources[0]": {
+      "h": "f04647c15c9e",
+      "t": "DeskDive README"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[1].q": {
+      "h": "47fdcf9af9a3",
+      "t": "هل يمكن لـ DeskDive العمل دون سحابة ودون مفتاح؟"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[1].a": {
+      "h": "577ea684323f",
+      "t": "يقول الصانع نعم: وجه الدماغ إلى خادم Ollama محلي على 127.0.0.1 واضبط سقف تكلفة الجلسة لحجب مكالمات السحابة المقاسة. الفحص الذاتي وdoctor والخطوات الافتراضية تعمل دون GPU أو مفتاح API مدفوع."
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[1].sources[0]": {
+      "h": "f04647c15c9e",
+      "t": "DeskDive README"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[2].q": {
+      "h": "2959db1f53b1",
+      "t": "كيف أوقف DeskDive في منتصف المهمة؟"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[2].a": {
+      "h": "b998d5ec42eb",
+      "t": "يقول الصانع إن تحريك الفأرة أو الضغط على مفتاح يوقف التشغيل الآلي مؤقتا ويحرر المفاتيح المضغوطة. الإجراءات عالية الخطورة تتوقف عند مربع تأكيد محلي لا تستطيع أدوات MCP نقره أو تجاوزه."
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[2].sources[0]": {
+      "h": "f04647c15c9e",
+      "t": "DeskDive README"
+    },
+    "alt:openai-skydive:app:localdive.intro": {
+      "h": "5b16295fe4b6",
+      "t": "LocalDive هو مساعد صوتي مجاني مفتوح المصدر لـ Mac وWindows وLinux يستمع ويجيب ويشير وينقر بنماذج تعمل على جهازك عبر Ollama."
+    },
+    "alt:openai-skydive:app:localdive.slides[0].alt": {
+      "h": "dc5d91b57894",
+      "t": "LibreOffice Calc مع خلية سعر الوحدة لـ Friday Croissants محددة، بينما تبقى الكمية 24"
+    },
+    "alt:openai-skydive:app:localdive.slides[0].caption": {
+      "h": "aa134c3a33b4",
+      "t": "عمل LocalDive من طرفية هنا، لذا لا تظهر نافذته. حدد خلية السعر، لا الكمية."
+    },
+    "alt:openai-skydive:app:localdive.rev.intro": {
+      "h": "233e410461a1",
+      "t": "تبدأه مرة وتتحدث. يقول صانع LocalDive إنه **يظل يستمع أثناء تفكيره وإجابته وعمله**، والتحدث فوقه يقاطعه."
+    },
+    "alt:openai-skydive:app:localdive.rev.good[0]": {
+      "h": "4a4db6ec8a24",
+      "t": "**محلي بالتصميم.** مع النقاط المحلية، تبقى لقطات الشاشة والصوت والمطالبات على حاسوبك. يقول الصانع إنه لا يوجد تتبع عن بعد ولا حساب."
+    },
+    "alt:openai-skydive:app:localdive.rev.good[1]": {
+      "h": "5d784b4049c4",
+      "t": "**مصمم ليتم مقاطعته وتصحيحه.** قل «stop» لإلغاء مهمة، أو أعط تعليمة جديدة أثناء مهمة وسيسقط القديمة. يمكنك أيضا الكتابة بدلا من التحدث."
+    },
+    "alt:openai-skydive:app:localdive.rev.good[2]": {
+      "h": "d2374bdc99ab",
+      "t": "**الملفات تطابق جهازك.** يفحص الإعداد الأجهزة وينزل ملف نموذج بعد موافقتك: tiny لمعالج CPU مع 8 GB RAM، وbalanced عند 16 GB، وmax للأجهزة الأكبر، مع متغيرات LM Studio وMLX على Apple silicon."
+    },
+    "alt:openai-skydive:app:localdive.rev.bad[0]": {
+      "h": "ab5ff1ba911b",
+      "t": "**تثبت Ollama وتغذيه أولا.** يحتاج الإعداد Ollama 0.12.11 أو أحدث، ثم ينزل نماذج الملف. تنزيل النماذج لأول مرة يحتاج الشبكة."
+    },
+    "alt:openai-skydive:app:localdive.rev.bad[1]": {
+      "h": "1b9fabb6a4f3",
+      "t": "**Linux هو X11 فقط في هذا الإصدار.** يقول الصانع إن Wayland فيه حدود على الإدخال والالتقاط، لذا تشغيلات Linux تحتاج جلسة X11."
+    },
+    "alt:openai-skydive:app:localdive.rev.bad[2]": {
+      "h": "1ec656fd2447",
+      "t": "**النماذج المحلية هي السقف.** اختيارات الإجراء تأتي من نموذج القرار المحلي في ملفك، لذا النتائج تعتمد على ملف الأجهزة الذي تختاره. في Dec 26, 2026، أكملت الطلبات المكتوبة على جدول بيانات مختلق واحد على Linux (X11) 0 من 6 خطوات مع أصغر ملف (tiny) ومع ملف balanced الذي يوصي به الصانع، شغال على بطاقة NVIDIA L4. نقر خلية سعر وحدة بدلا من الكمية، ولم تتغير الورقة المحفوظة حتى عند إعادة المحاولة. لم نتمكن من إثبات مقاطعته أو إعادة التحكم أو التراجع في تلك التشغيلات، وهذا ليس نفسه كون تلك الميزات مفقودة. تم اختبار الصوت لاحقا على جهاز بطاقة الرسومات: عمل خط الصوت دون اتصال، لكنه أساء فهم الطلبين المنطوقين وطرح سؤال توضيحيا بدلا من العمل، لذا لم تنجح أي خطوة منطوقة أيضا."
+    },
+    "alt:openai-skydive:app:localdive.rev.q[0].text": {
+      "h": "f7d57eb662b0",
+      "t": "ينقر الموضع الصحيح ويطبع تم، لكن الصفحة تبقى كما هي."
+    },
+    "alt:openai-skydive:app:localdive.rev.q[0].source": {
+      "h": "849ea36e94cc",
+      "t": "LocalDive issue 444"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[0].q": {
+      "h": "d5fa8e8c1d53",
+      "t": "ماذا يحتاج LocalDive على جهازي؟"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[0].a": {
+      "h": "1699826c6e27",
+      "t": "Ollama 0.12.11 أو أحدث، ثم `localdive setup` يفحص أجهزتك، ويختار ملفا وينزل نماذجه بعد موافقتك. تتراوح الملفات من CPU مع 8 GB RAM (tiny) إلى 24 GB GPU أو Apple Silicon مع 32 GB RAM (max). توجد متغيرات LM Studio وMLX لأجهزة Apple silicon."
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[0].sources[0]": {
+      "h": "754ef0246320",
+      "t": "LocalDive README"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[1].q": {
+      "h": "f7498b4bf34b",
+      "t": "هل يغادر أي شيء حاسوبي؟"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[1].a": {
+      "h": "c483cfa8307b",
+      "t": "مع النقاط المحلية، يقول الصانع إن لقطات الشاشة والصوت ومطالبات النموذج تبقى على حاسوبك، ويتم معالجة صوت الميكروفون بنموذج الكلام المحلي، ولا يوجد تتبع عن بعد أو حساب. المثبتات وتنزيلات النماذج الأولى تستخدم الشبكة. إذا وصلت عميل MCP مستضافا أو نقطة نموذج بعيدة، فذلك العميل له مسار بياناته الخاص."
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[1].sources[0]": {
+      "h": "754ef0246320",
+      "t": "LocalDive README"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[2].q": {
+      "h": "30cabb45b500",
+      "t": "هل أستطيع مقاطعة LocalDive أو تصحيحه أثناء عمله؟"
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[2].a": {
+      "h": "15a295d1c7df",
+      "t": "نعم، بالتحدث. يقول الصانع إنه يظل يستمع أثناء عمله، والتحدث أثناء كلامه أو عمله يوقفه، و«stop» يلغي مهمة، وتعليمة جديدة أثناء مهمة تسقط القديمة وتصبح السياق."
+    },
+    "alt:openai-skydive:app:localdive.rev.qa[2].sources[0]": {
+      "h": "754ef0246320",
+      "t": "LocalDive README"
+    },
+    "alt:openai-skydive:out:freefall.action": {
+      "h": "d5e1a06fe605",
+      "t": "زيارة Freefall"
+    },
+    "alt:openai-skydive:out:opensky.action": {
+      "h": "914b1cc974fd",
+      "t": "زيارة Opensky"
+    },
+    "alt:openai-skydive:out:deskdive.action": {
+      "h": "525af8152392",
+      "t": "زيارة DeskDive"
+    },
+    "alt:openai-skydive:out:localdive.action": {
+      "h": "a84cd34673ee",
+      "t": "زيارة LocalDive"
+    },
+    "alt:openai-skydive:cred[0].text": {
+      "h": "f9d525d671b0",
+      "t": "صورة Freefall: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
+    },
+    "alt:openai-skydive:cred[1].text": {
+      "h": "7f0e78e368ee",
+      "t": "صور Opensky: اختبار Linux الخاص بنا وعرض Mac منفصل بأوامر مدمجة، وكلاهما ببيانات مختلقة، Dec 2026."
+    },
+    "alt:openai-skydive:cred[2].text": {
+      "h": "8be14a331fb4",
+      "t": "صورة DeskDive: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
+    },
+    "alt:openai-skydive:cred[3].text": {
+      "h": "36c3da9e603e",
+      "t": "صورة LocalDive: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
+    },
+    "orig:openai-skydive:plans": {
+      "h": "b4a926900e0b",
+      "t": "يأتي Skydive مع ChatGPT Pro، من US$100 شهريا في ثلاث فئات، ومع Business Premium. يخصم من حدود استخدام ChatGPT وCodex الخاصة بك: حوالي 5 ساعات أسبوعيا على Pro 100، و10 ساعات على Pro 200، و25 ساعة على Pro 500 بسرعة Default، أو 2.7 ساعة في Fastest. تم التحقق في Dec 26, 2026."
+    },
+    "orig:openai-skydive:guideLink": {
+      "h": "33ca0556e243",
+      "t": "انظر بدائل Skydive"
+    },
+    "orig:openai-skydive:ch[0].fit": {
+      "h": "991da8feee13",
+      "t": "يناسبك إذا أردت وكيل شاشة مجانيا يعمل بنموذج تختاره، بما في ذلك نموذج محلي"
+    },
+    "orig:openai-skydive:ch[0].free": {
+      "h": "f9421b9a9c8b",
+      "t": "مجاني بخلاف استخدام نموذجك. وضع Demo الخاص بالصانع مكتوب مسبقا ولا يعمل أبدا."
+    },
+    "orig:openai-skydive:ch[0].src": {
+      "h": "e63ff6e8c014",
+      "t": "Freefall README"
+    },
+    "orig:openai-skydive:ch[1].fit": {
+      "h": "a20c82794187",
+      "t": "يناسبك إذا أردت أوامر صوتية على Mac أو Windows يمكنها العمل بالكامل على حاسوبك"
+    },
+    "orig:openai-skydive:ch[1].free": {
+      "h": "fadbd3f885b8",
+      "t": "مجاني. النموذج المحلي المدمج لـ Mac وWindows فقط؛ Linux يستخدم خادما محليا تعده بنفسك."
+    },
+    "orig:openai-skydive:ch[1].src": {
+      "h": "04e1e968e9fd",
+      "t": "Opensky README"
+    },
+    "orig:openai-skydive:ch[2].fit": {
+      "h": "1fbd7a7ee2e3",
+      "t": "يناسبك إذا كنت تستخدم وكيل ترميز مسبقا وتريد منحه عينين ويدين على سطح المكتب مع بوابات تأكيد محلية"
+    },
+    "orig:openai-skydive:ch[2].free": {
+      "h": "ffb0d769ccc7",
+      "t": "مجاني ومفتوح المصدر. مكالمات النموذج السحابي لك إعدادها ويمكن حجبها بالكامل."
+    },
+    "orig:openai-skydive:ch[2].src": {
+      "h": "f04647c15c9e",
+      "t": "DeskDive README"
+    },
+    "orig:openai-skydive:ch[3].fit": {
+      "h": "1d5c232adc52",
+      "t": "يناسبك إذا أردت مساعدا صوتيا يظل يستمع ويشغل نماذجه على جهازك عبر Ollama"
+    },
+    "orig:openai-skydive:ch[3].free": {
+      "h": "75ff3ec64979",
+      "t": "مجاني ومفتوح المصدر. الإعداد ينزل ملف نموذج بحجم يناسب حاسوبك."
+    },
+    "orig:openai-skydive:ch[3].src": {
+      "h": "754ef0246320",
+      "t": "LocalDive README"
+    },
+    "cmp:openai-skydive:gridIntro": {
+      "h": "0b2887b99c8b",
+      "t": "يتم تناول Freefall وOpensky وDeskDive وLocalDive في هذه الصفحة دون درجات. تعرض أعمدتها ما تدعمه اختبارات Linux الخاصة بنا ووثائق صانعيها، لا ترتيبًا. على نموذج طلب في Mac، كاد Freefall يضاهي Skydive. تمييز DeskDive هو توجيه، لا تحرير."
+    },
+    "cmp:openai-skydive:takeaway": {
+      "h": "33a473311768",
+      "t": "**احتفظ بـ Skydive إذا كنت تعتمد عليه في ملء النماذج.** على جهاز Mac، أنجز جميع المحاولات التسع على نموذج طلب المخبز لدينا. أنهى Freefall ‏8 من 9، وOpensky ‏6، وLocalDive ‏3، وDeskDive ‏0. إذا كنت بصدد التبديل، فجرّب Freefall مع Claude Sonnet 5 أولاً. تحقق من كل حفظ. لقد أدخل ملاحظة التوصيل الصحيحة مرتين في محاولة واحدة. وفي اختبار منفصل لجدول بيانات على Linux بنماذج محلية، لم يقم أي من البدائل الأربعة بإجراء التعديل المطلوب بشكل صحيح. حدد Opensky الطلب ووضع علامة في المربع باستخدام GPT-6.1 Terra، لكنه قال إنه انتهى دون حفظ الملاحظة. تمكن LocalDive من خانة الاختيار فقط. رفض DeskDive الإجراءات في إعداداتنا. قد يعمل مزود آخر."
+    },
+    "cmp:openai-skydive:method": {
+      "h": "3f88c278df16",
+      "t": "في 27 ديسمبر 2026، أعادنا ضبط نموذج المخبز نفسه قبل كل محاولة وحاولنا كل مهمة من المهام الثلاث ثلاث مرات. تحققنا من الإجراءات التي تلقتها الصفحة وأعدنا تحميلها للتحقق من الحفظ. عمل Skydive على Mac من نوع M5 وعملت التطبيقات الأخرى على أجهزة Mac من نوع M4. حيث جرّبنا إعدادين، نعرض العدد الأعلى. أبقينا التكرارات على أجهزة Mac أخرى منفصلة.\n\nاستخدم Freefall ‏Claude Sonnet 5 في Safari. حقق Opensky ‏6 من 9 بـ GPT-6.1 Terra و0 بـ Sonnet 5، الذي حدّد Tuesday Muffins بدلًا من Wednesday Muffins في المحاولات الثلاث كلها. حقق LocalDive ‏3 من 9 بـ Sonnet 5 يختار الإجراءات وDeixis-4B يحدّد الأهداف، و0 بـ Sonnet 5 وحده. حقق DeskDive 0.5.2 ‏0 من 9 بـ Sonnet 5 عبر OpenRouter و0 من 9 بـ GPT-5. أبلغ عن رفض ثلاث دفعات متتالية من الإجراءات في كل مرة. أنتج فحص إضافي بـ Sonnet 5 بإعداده الموثّق المتوافق مع OpenRouter الرفض نفسه. لم نتمكن من معرفة السبب ولم نجرّب مزوّدًا آخر.\n\nفي 26 ديسمبر 2026 اختبرنا كل خيار مجاني على جهاز Linux مستأجر (أُعيدت بعض الخطوات بعد فشل، وتوثّق السجلات كل محاولة) مع جدول بيانات Harbor Bakery المختلق نفسه في LibreOffice Calc، في مساره المحلي الخالي من المفاتيح: كتب Freefall بنموذج رؤية محلي، وOpensky بنموذجه المحلي المقترح وملف صوت اصطناعي، وDeskDive بعقل Ollama محلي ومطالبات مكتوبة، وكتب LocalDive أولًا بملفه الأصغر (tiny) ثم بملفه المتوازن الموصى به على بطاقة NVIDIA L4 (‏0 من 6 خطوات في المرتين؛ نُقرت خلية سعر وحدة خاطئة، وبقيت الورقة المحفوظة دون تغيير حتى عند إعادة المحاولة). استخدمت جميع التشغيلات بني Linux x86_64: Freefall 0.3.2 ‏(Freefall-linux-x86_64.AppImage)، وOpensky 0.9.18 ‏(Opensky-0.9.18-linux-x64.AppImage، صورة Linux الرسمية من صانع التطبيق)، وDeskDive 0.5.2 ‏(deskdive-x86_64-unknown-linux-gnu.tar.gz)، وLocalDive 0.3.0 ‏(localdive-0.3.0-py3-none-any.whl، ملفا tiny ثم balanced). نُفّذت خطوات التنفيذ مع إيقاف الإنترنت، وتوقفت الخطوات الفاشلة وسُجّلت، ولم يُستخدم أي حساب أو مفتاح مدفوع أو ميكروفون حقيقي. لم نشغّل Skydive في اختبار جدول بيانات Linux. تأتي أوصاف ميزاته من إعلان OpenAI وصفحة التسعير الخاصة به، قُرئت في 26 ديسمبر 2026. استخدمت الجولة الأولى نماذج محلية صغيرة دون بطاقة رسومات، مما يحدّ مما تثبته عن النماذج المستضافة أو عن Mac وWindows. تعذّر إثبات خطوات المقاطعة والتسليم والتراجع لدى LocalDive في أي من الجولتين. نُفّذت جولة ثانية على جهاز Linux مستأجر ببطاقة NVIDIA L4 ونموذج كل تطبيق المحلي المقترح أو الموصى به، مع تفعيل إمكانية الوصول: كانت قراءة Opensky الصوتية الاصطناعية صحيحة وأوقف Escape التشغيل (لكن الفأرة لم توقفه)، لكنه نقر خلايا خاطئة، وكتب في Monday muffins بدلًا من ذلك (وانتهى الأمر بأن حُفظ الرقم 1830 هناك)، وعندما طُلب منه لاحقًا التراجع ادّعى زورًا أن تغييرين اكتملا وهما غير موجودين في الورقة المحفوظة؛ أنتجت استدعاءات نموذج DeskDive المكتملة لا إجابة ولا تعديلًا، ولم يوقفه Escape؛ رُفض نموذج Freefall في وضع Linux في الخلفية عند أول أمر في كل مرة، وهذا يقول القليل عن Freefall على Mac؛ ما زال ملف LocalDive المتوازن يختار خلايا سعر الوحدة، وسُمعت طلباته المنطوقة بشكل خاطئ وأُجيب عليها بسؤال توضيحي بدل التنفيذ. تغطي نتائج Linux جدول بيانات واحدًا ونماذج محلية. استخدم اختبار Mac مهمة مختلفة. لم نختبر Windows."
+    },
+    "cmp:openai-skydive:row:voice-and-text-control.note": {
+      "h": "886326d42d05",
+      "t": "يصف OpenAI الإدخال الصوتي على Mac وWindows. استخدمنا طلبات مكتوبة في Skydive ولم نختبر الإدخال الصوتي. يحتاج DeskDive إلى خدمة كلام منفصلة يمكن أن تعمل محليًا. كتبنا في DeskDive وفي Freefall، الذي لم يكن في بنية Linux الخاصة به إدخال صوتي. قرأ Opensky كمية يوم الجمعة بصوت صحيح على بطاقة رسومات. عمل LocalDive دون اتصال لكنه أساء فهم كلا الطلبين وسأل سؤالًا بدل التنفيذ."
+    },
+    "cmp:openai-skydive:row:starts-while-talking.note": {
+      "h": "5009ac815149",
+      "t": "تقول OpenAI إن Skydive يبدأ غالبًا قبل أن تنهي التحدث. لم نختبر هذا التوقيت. يمكن لأداة سطر الأوامر في Freefall أن تبدأ من نص جزئي. ينتظر DeskDive وLocalDive النص النهائي لبدء مهمة. يُظهر كود Opensky كلماتك أثناء حديثك، لكنه لا يرسل الطلب إلا بعد توقفك. استخدمت اختبارات Linux لدينا طلبات مكتوبة أو جملًا مسجلة مسبقًا، لذلك لم تتمكن من إظهار هذا."
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.note": {
+      "h": "f503841ab558",
+      "t": "طلبنا من كل تطبيق مجاني على Linux، بنموذج محلي، تغيير عدد واحد في جدول بيانات مختلق، ولم يغيّر أي منها الخلية المطلوبة بصورة صحيحة. وغيّر Opensky الخلية الخاطئة وادعى لاحقًا النجاح لتغييرات لم تكن في الورقة المحفوظة. وأكمل LocalDive ‏0 من 6 خطوات مكتوبة بنموذجيه tiny والمتوازن. ورفض Freefall التحرير في وضع خلفية Linux، ولم يحرّر DeskDive أي خلية أبدًا؛ وكان نجاحه المرئي الوحيد تمييز الخلية."
+    },
+    "cmp:openai-skydive:row:stop-and-correct.note": {
+      "h": "d454ae5ac49a",
+      "t": "تذكر OpenAI زر إيقاف، وضغطتين على Escape، واختصار البدء أو تحريك الفأرة. لم نختبر عناصر التحكم هذه للإيقاف في Skydive. يوثّق DeskDive أمر إيقاف منطوقًا ويذكر LocalDive زر Stop، لكننا لم نتمكن من إثبات الإيقاف في أي منهما على Linux. أوقف Escape ‏Opensky. أوقفت إشارة إيقاف Freefall مرة واحدة. لم يوقف تحريك الفأرة ‏Opensky أو Freefall أو LocalDive، ولم يوقف Escape ‏Freefall أو LocalDive."
+    },
+    "cmp:openai-skydive:row:offline-local.note": {
+      "h": "dab31facc5e2",
+      "t": "يعمل Skydive داخل ChatGPT، لذا نماذجه هي نماذج OpenAI. بقي مسار Freefall المحلي على loopback في اختبارنا. عملت أوامر Opensky المدمجة دون اتصال، لكن خطوات نموذجه فشلت. بقي دماغ DeskDive المحلي على loopback دون إنهاء دورة. قرر ملفا LocalDive tiny وbalanced محليا واختارا خلايا خاطئة."
+    },
+    "cmp:openai-skydive:row:linux.note": {
+      "h": "e56955bf2a52",
+      "t": "أطلقت OpenAI‏ Skydive لـ Mac، ثم Windows في Dec 18, 2026، دون إصدار Linux مدرج. عملت الخيارات المجانية الأربعة كلها على Linux في اختباراتنا (إصدار Freefall لـ Linux هو معاينة، وLocalDive يحتاج X11)."
+    },
+    "cmp:openai-skydive:row:free-to-try.note": {
+      "h": "7fd0f770ad39",
+      "t": "يحتاج Skydive‏ ChatGPT Pro (من US$100 شهريا، تم التحقق في Dec 26, 2026) أو Business Premium. الأربعة هنا مجانية بخلاف أي تكاليف نموذج أو API تختارها؛ استخدمت اختباراتنا مسارات محلية دون مفتاح."
+    },
+    "cmp:openai-skydive:fb[0].love": {
+      "h": "76c3d58bbbb5",
+      "t": "**تحدث، شاهد، صحح أثناء العمل.** تصف OpenAI التحكم بالصوت والنص مع رسومات على الشاشة، واستعادة التحكم بالفأرة في أي وقت."
+    },
+    "cmp:openai-skydive:fb[0].miss": {
+      "h": "8d244de61e9b",
+      "t": "**مقيد بالخطة مع ساعات أسبوعية.** يحتاج ChatGPT Pro أو Business Premium، والساعات تخصم من مخصص ChatGPT وCodex الخاص بك."
+    },
+    "cmp:openai-skydive:fb[0].take": {
+      "h": "c9f22371a019",
+      "t": "ابق مع Skydive إذا كنت تدفع لـ Pro مسبقا وتريد تحكما صوتيا على Mac أو Windows، وتقبل الحدود الأسبوعية."
+    },
+    "cmp:openai-skydive:fb[1].love": {
+      "h": "71308af777d4",
+      "t": "**الموافقة تسمي الخدمة قبل إرسال أي شيء.** في اختبار Linux الخاص بنا سمى Freefall الخدمة المستضافة التي سيرسل إليها، ولم يرسل شيئا عندما رفضنا، وبقي مساره المحلي على loopback."
+    },
+    "cmp:openai-skydive:fb[1].miss": {
+      "h": "dc8a7c08a853",
+      "t": "**رُفض تحرير Linux الخاص به، وكانت قراءته خاطئة.** وضع الخلفية يعمل على العناصر فقط هناك، وبقي Friday croissants عند 24، وفي الجولة الأولى قرأ 18 (muffins) عند الطلب عن croissants."
+    },
+    "cmp:openai-skydive:fb[1].take": {
+      "h": "2e5a0b7ee7b8",
+      "t": "اختر Freefall إذا أردت خيارات نماذج كثيرة مع شاشة موافقة بسيطة، رغم أن تعديل نموذجنا المحلي على Linux رُفض في وضع الخلفية."
+    },
+    "cmp:openai-skydive:fb[2].love": {
+      "h": "a9e91cef3ffb",
+      "t": "**الأوامر المدمجة تعمل دون نموذج إطلاقا.** عمل أمر label دون اتصال في اختبار Linux الخاص بنا، ونسخ Whisper ملف صوتنا الاصطناعي."
+    },
+    "cmp:openai-skydive:fb[2].miss": {
+      "h": "3c0cd9522a42",
+      "t": "**في الجولة الأولى، فشل نموذجه المحلي المقترح في كل خطوة نموذج.** كسرت ردود Qwen3-VL 2B المكالمة المحلية أو جاءت غير صالحة للاستخدام، ولم تتغير أي خلية في جدول البيانات. على بطاقة رسومات ذهب أبعد بالصوت، لكنه ما زال لم ينجح في أي تحرير صحيح."
+    },
+    "cmp:openai-skydive:fb[2].take": {
+      "h": "777b3d02085f",
+      "t": "اختر Opensky إذا أردت أوامر صوتية مدمجة على Mac أو Windows، أو مسارا محليا تعده بنفسك، وتقبل تنزيلات تحديث بحجم حوالي 130 إلى 190 MB."
+    },
+    "cmp:openai-skydive:fb[3].love": {
+      "h": "13f8bb3e306c",
+      "t": "**وضع Guide يشير دون نقر.** وضع DeskDive ملصقا على خلية Friday croissants الخاصة بنا على الشاشة عبر MCP محلي، دون نقر ودون تغيير."
+    },
+    "cmp:openai-skydive:fb[3].miss": {
+      "h": "2d0ac6b2720f",
+      "t": "**في الجولة الأولى، لم ينه الدماغ المحلي دورة أبدا.** توقفت كل خطوة مكتوبة قبل العمل على ذلك الجهاز. على بطاقة رسومات انتهت مكالماته، لكنها ما زالت لم تنتج إجابة ولا تحريرا."
+    },
+    "cmp:openai-skydive:fb[3].take": {
+      "h": "149da79cb576",
+      "t": "اختر DeskDive إذا كنت تشغل وكيل ترميز بالفعل وتريد تحكما منظما في سطح المكتب، رغم أن تشغيل Ollama المحلي لدينا أنتج تمييزات فقط ولم ينتج أي تعديل."
+    },
+    "cmp:openai-skydive:fb[4].love": {
+      "h": "9d809f9f04a2",
+      "t": "**كل شيء قُرر محليا في كلا الملفين اللذين شغلناهما.** تم تأريض الطلبات المكتوبة وقرارها على الجهاز المستأجر، دون حساب ودون تتبع عن بعد."
+    },
+    "cmp:openai-skydive:fb[4].miss": {
+      "h": "54a387d11084",
+      "t": "**خلايا خاطئة، وأُبلغ أنها تمت.** حدد خلايا سعر وحدة بدلا من الكمية وادعى أن العمل انتهى دون تغيير أي قيمة."
+    },
+    "cmp:openai-skydive:fb[4].take": {
+      "h": "2527d357c4c7",
+      "t": "يحتفظ LocalDive بالصوت والقرارات محليا بالكامل، رغم أن كلا الملفين الشخصيين اللذين شغلناهما نقرا خلايا خاطئة ولم يغيرا شيئا."
+    },
+    "cmp:openai-skydive:qa[0][0]": {
+      "h": "9f39ac392f09",
+      "t": "من يمكنه استخدام Skydive، وكم تكلفته؟"
+    },
+    "cmp:openai-skydive:qa[0][1]": {
+      "h": "12f0bb919b7e",
+      "t": "**مستخدمو Pro وBusiness Premium.** أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، مخصوما من حدود ChatGPT وCodex: حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI الفئات بـ US$100 وUS$200 وUS$500 شهريا، تم التحقق في Dec 26, 2026."
+    },
+    "cmp:openai-skydive:qa[0][2]": {
+      "h": "70140138a433",
+      "t": "أسعار OpenAI"
+    },
+    "cmp:openai-skydive:qa[1][0]": {
+      "h": "3c1f5e3ab16c",
+      "t": "هل اختبرنا Skydive نفسه؟"
+    },
+    "cmp:openai-skydive:qa[1][1]": {
+      "h": "93b1ab00b2a3",
+      "t": "**نعم. أنهى Skydive جميع المحاولات التسع على Mac.** استخدمنا السرعة الافتراضية في عائلة نماذج GPT-6. من الإرسال إلى الإجراء المطلوب، كان الوسيط 0.85 ثانية لتحديد Wednesday Muffins، و0.77 لوضع علامة في Gift wrap، و1.69 لكتابة \"Ring the bell\" وحفظها. بقيت كل ملاحظة محفوظة بعد إعادة التحميل. استخدم Freefall نموذج Claude Sonnet 5 في Safari. وعندما جرّبنا إعدادَين لتطبيق واحد، احتسبنا الأفضل منهما. استخدمنا أجهزة Mac مختلفة للتطبيقات الأخرى، لذلك نقارن المحاولات المكتملة دون منح درجات سرعة."
+    },
+    "cmp:openai-skydive:qa[1][2]": {
+      "h": "f25a85790271",
+      "t": "كل المحاولات وعمليات التحقق المتكررة"
+    },
+    "cmp:openai-skydive:qa[2][0]": {
+      "h": "b7b7266bc075",
+      "t": "ماذا يحدث لشاشتي وصوتي مع Skydive؟"
+    },
+    "cmp:openai-skydive:qa[2][1]": {
+      "h": "c856aecde2fc",
+      "t": "**تقول OpenAI إنه لا يتم حفظ صور الشاشة والفيديو وصوت الميكروفون.** قد تحتفظ بنص محادثة وملخص نصي للشاشة وسجل لإجراءاتها إذا أثار فحص الأمان قلقا."
+    },
+    "cmp:openai-skydive:qa[2][2]": {
+      "h": "5c05ff120307",
+      "t": "OpenAI, Meet Skydive"
+    },
+    "cmp:openai-skydive:qa[3][0]": {
+      "h": "3976dcb39fbc",
+      "t": "هل أستطيع استخدام الخيارات المجانية دون حساب أو مفتاح مدفوع؟"
+    },
+    "cmp:openai-skydive:qa[3][1]": {
+      "h": "7b7465c691ff",
+      "t": "**نعم، على المسار المحلي الذي اختبرناه.** لم يحتاج أي من الأربعة حسابا أو مفتاحا مدفوعا أو ميكروفونا حقيقيا في اختبارات Linux بتاريخ Dec 26, 2026 الخاصة بنا؛ أنت تحضر نموذجك المحلي الخاص، ووقته وجودته يقرران ما يحدث لاحقا."
+    },
+    "cmp:openai-skydive:qa[3][2]": {
+      "h": "841f17631711",
+      "t": "Freefall على GitHub"
+    },
+    "cmp:openai-skydive:qa[4][0]": {
+      "h": "a992f1039602",
+      "t": "على أي أجهزة تعمل؟"
+    },
+    "cmp:openai-skydive:qa[4][1]": {
+      "h": "d7fed6eebd32",
+      "t": "**جميع الخيارات المجانية الأربعة تذكر بني Mac وWindows وLinux**، واختبرنا على Mac وLinux (وبنيتا Freefall لـ Windows وLinux في مرحلة المعاينة، بينما يحتاج LocalDive إلى X11 على Linux). تذكر OpenAI ‏Skydive لـ Mac وWindows دون إصدار Linux."
+    },
+    "cmp:openai-skydive:qa[4][2]": {
+      "h": "cb25f812ba2f",
+      "t": "DeskDive على GitHub"
+    },
+    "cmp:openai-skydive:link[0]": {
+      "h": "bb05752ee575",
+      "t": "إعلان OpenAI"
+    },
+    "cmp:openai-skydive:link[1]": {
+      "h": "9f1f294fa068",
+      "t": "أسعار ChatGPT"
+    },
+    "cmp:openai-skydive:link[2]": {
+      "h": "841f17631711",
+      "t": "Freefall على GitHub"
+    },
+    "cmp:openai-skydive:link[3]": {
+      "h": "47f7b6377055",
+      "t": "Opensky على GitHub"
+    },
+    "cmp:openai-skydive:link[4]": {
+      "h": "cb25f812ba2f",
+      "t": "DeskDive على GitHub"
+    },
+    "cmp:openai-skydive:link[5]": {
+      "h": "5f47b0a117e2",
+      "t": "LocalDive على GitHub"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
+      "h": "51eabd3ee4eb",
+      "t": "إعدادات الكلام في DeskDive"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "ورقة LibreOffice Calc مع نافذة نصية مفتوحة على إعدادات نموذج Freefall المحلي المستخدمة في اختبارنا، تظهر موفر Ollama المحلي ولا توجد خدمات مستضافة"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.why[0]": {
+      "h": "0105bd477764",
+      "t": "لا يوجد إصدار Linux مذكور"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "في عرض توضيحي منفصل على Mac على نموذج Maple Bakery مختلق، تعرض أوامر Opensky المدمجة Done بينما تحمل مذكرة التسليم عبارة Ring the bell وتسجل أحداث الصفحة save #1، دون أي نموذج ذكاء اصطناعي متصل"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "في عرض توضيحي منفصل على Mac، كتبت أوامر Opensky المدمجة ‘Ring the bell’ وضغطت Enter. نجت المذكرة من إعادة التحميل. لم يعمل أي نموذج ذكاء اصطناعي."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[4]": {
+      "h": "a0b38f8754c2",
+      "t": "**على Linux، تعمل شاشة الموافقة كما يصف الصانع.** في اختبارنا بتاريخ Dec 26, 2026 على جهاز Linux مستأجر، سمى Freefall الخدمة المستضافة التي سيرسل إليها ولم يرسل شيئا عندما رفضنا. ومع نموذج محلي أبلغ أن شيئا لا يغادر الحاسوب، ووافق فحص الشبكة الخاص بنا. لم يتم اختبار الصوت هناك: عميل Linux ليس فيه إدخال صوتي."
+    }
+  }
+}

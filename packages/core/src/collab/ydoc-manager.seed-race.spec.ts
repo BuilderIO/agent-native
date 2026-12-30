@@ -47,7 +47,7 @@ function createPgliteExec(
   pglite: Awaited<ReturnType<typeof createTestPglite>>,
   gate: { armed: boolean; paused: boolean; onMissingRead: () => Promise<void> },
 ) {
-  return {
+  const exec = {
     async execute(input: string | { sql: string; args?: unknown[] }) {
       const sql = typeof input === "string" ? input : input.sql;
       const args = typeof input === "string" ? [] : (input.args ?? []);
@@ -67,6 +67,10 @@ function createPgliteExec(
       const result = await pglite.prepare(sql).run(...args);
       return { rows: [], rowsAffected: result.changes };
     },
+  };
+  return {
+    ...exec,
+    transaction: <T>(fn: (tx: typeof exec) => Promise<T>) => fn(exec),
   };
 }
 
@@ -122,7 +126,9 @@ it.each(seedScenarios)(
       )
     `);
       vi.doMock("../db/client.js", () => ({
+        dbOpTimeoutMs: () => 8_000,
         getEnclosingTransactionDbExec: () => undefined,
+        insideDbTransactionCallback: () => false,
         getDbExec: () => exec,
       }));
       vi.doMock("../db/ddl-guard.js", () => ({
@@ -214,7 +220,9 @@ it.each([
         onMissingRead: async () => {},
       });
       vi.doMock("../db/client.js", () => ({
+        dbOpTimeoutMs: () => 8_000,
         getEnclosingTransactionDbExec: () => undefined,
+        insideDbTransactionCallback: () => false,
         getDbExec: () => exec,
       }));
       vi.doMock("../db/ddl-guard.js", () => ({
@@ -274,7 +282,9 @@ it("invalidates a cached empty doc after a client-backed seed before a write", a
       onMissingRead: async () => {},
     });
     vi.doMock("../db/client.js", () => ({
+      dbOpTimeoutMs: () => 8_000,
       getEnclosingTransactionDbExec: () => undefined,
+      insideDbTransactionCallback: () => false,
       getDbExec: () => exec,
     }));
     vi.doMock("../db/ddl-guard.js", () => ({
@@ -329,7 +339,9 @@ it("accepts one initial XmlFragment seed across independent manager instances", 
       )
     `);
     vi.doMock("../db/client.js", () => ({
+      dbOpTimeoutMs: () => 8_000,
       getEnclosingTransactionDbExec: () => undefined,
+      insideDbTransactionCallback: () => false,
       getDbExec: () => exec,
     }));
     vi.doMock("../db/ddl-guard.js", () => ({
@@ -414,7 +426,9 @@ it.each([
         onMissingRead: async () => {},
       });
       vi.doMock("../db/client.js", () => ({
+        dbOpTimeoutMs: () => 8_000,
         getEnclosingTransactionDbExec: () => undefined,
+        insideDbTransactionCallback: () => false,
         getDbExec: () => exec,
       }));
       vi.doMock("../db/ddl-guard.js", () => ({
@@ -496,7 +510,9 @@ it("replaces only an empty paragraph filler and broadcasts its removal", async (
       onMissingRead: async () => {},
     });
     vi.doMock("../db/client.js", () => ({
+      dbOpTimeoutMs: () => 8_000,
       getEnclosingTransactionDbExec: () => undefined,
+      insideDbTransactionCallback: () => false,
       getDbExec: () => exec,
     }));
     vi.doMock("../db/ddl-guard.js", () => ({
@@ -580,7 +596,9 @@ it("leaves a doc holding any write when asked for an unwritten one", async () =>
       onMissingRead: async () => {},
     });
     vi.doMock("../db/client.js", () => ({
+      dbOpTimeoutMs: () => 8_000,
       getEnclosingTransactionDbExec: () => undefined,
+      insideDbTransactionCallback: () => false,
       getDbExec: () => exec,
     }));
     vi.doMock("../db/ddl-guard.js", () => ({

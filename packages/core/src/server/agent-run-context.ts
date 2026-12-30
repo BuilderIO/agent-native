@@ -29,7 +29,8 @@ import {
   CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE,
   isCredentialMembershipUnavailable,
 } from "./credential-membership-unavailable.js";
-import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
+import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getRequestContext,
   getRequestIdentityAuthenticatedAtMs,
@@ -567,7 +568,7 @@ export async function resolveAgentRunRequestContext(options: {
       : getForwardedRequestOrigin(options.event),
     isLoopbackRequest: options.isBackgroundWorker
       ? false
-      : isLoopbackRequest(options.event),
+      : isLocalDevLoopbackRequest(options.event),
     isDirectLoopbackRequest: options.isBackgroundWorker
       ? false
       : isDirectLoopbackRequest(options.event),

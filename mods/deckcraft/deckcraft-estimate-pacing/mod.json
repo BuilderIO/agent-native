@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "deckcraft-estimate-pacing",
+  "app": "deckcraft",
+  "title": "Estimate pacing",
+  "description": "Spot slides whose speaker notes take longer to read than the time you set.",
+  "summary": "Spot slides whose speaker notes take longer to read than the time you set.",
+  "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Right-click in speaker notes or choose Slide Show > Estimate pacing. The estimate uses 130 words per minute and each visible slide’s saved timing, or one minute for an untimed slide. Choose a result to open its notes. Support Previous and Next, and restore the original selection on Escape without changing the document."
+  }
+}

@@ -811,10 +811,10 @@ describe("useChatModels", () => {
   });
 
   it("keeps a saved Builder model across a reload that finds it missing from the catalog", async () => {
-    const storageKey = "deepseek-reload-selection";
+    const storageKey = "kimi-reload-selection";
     const saved = {
       engine: "builder",
-      model: "deepseek-v4-pro",
+      model: "kimi-k2-5",
       effort: "auto",
     };
     window.localStorage.setItem(storageKey, JSON.stringify(saved));
@@ -849,9 +849,9 @@ describe("useChatModels", () => {
     await act(async () => root.unmount());
     root = createRoot(container);
 
-    await mount(["gpt-6-luna", "deepseek-v4-pro"]);
+    await mount(["gpt-6-luna", "kimi-k2-5"]);
 
-    expect(selectedModel()).toBe("deepseek-v4-pro");
+    expect(selectedModel()).toBe("kimi-k2-5");
     expect(JSON.parse(window.localStorage.getItem(storageKey) ?? "{}")).toEqual(
       saved,
     );

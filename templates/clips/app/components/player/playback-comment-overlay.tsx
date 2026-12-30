@@ -1,5 +1,10 @@
 import { useAvatarUrl } from "@agent-native/core/client/hooks";
-import { CommentBody } from "@agent-native/toolkit/app/review";
+import {
+  CommentBody,
+  ReviewCommentImageStrip,
+  reviewCommentImages,
+  type ReviewCommentImage,
+} from "@agent-native/toolkit/app/review";
 import { useEffect, useRef, useState } from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -19,6 +24,7 @@ export function getPlaybackCommentVisibleMs(playbackRate = 1): number {
 export interface PlaybackComment {
   id: string;
   content: string;
+  attachments?: ReviewCommentImage[];
   videoTimestampMs: number;
   authorEmail?: string | null;
   authorName?: string | null;
@@ -27,8 +33,14 @@ export interface PlaybackComment {
 
 export type CommentPreviewData = Pick<
   PlaybackComment,
-  "id" | "content" | "authorEmail" | "authorName"
+  "id" | "content" | "authorEmail" | "authorName" | "attachments"
 >;
+
+function previewImages(comment: CommentPreviewData) {
+  return reviewCommentImages({
+    metadata: { attachments: comment.attachments },
+  });
+}
 
 export function getActivePlaybackComments(
   comments: PlaybackComment[] | undefined,
@@ -46,7 +58,8 @@ export function getActivePlaybackComments(
       const timestamp = comment.videoTimestampMs;
       return (
         comment.parentId == null &&
-        comment.content.trim().length > 0 &&
+        (comment.content.trim().length > 0 ||
+          previewImages(comment).length > 0) &&
         Number.isFinite(timestamp) &&
         timestamp >= 0 &&
         currentMs >= timestamp &&
@@ -237,6 +250,7 @@ export function CommentPreview({
             linkClassName="text-background underline decoration-background/60 hover:decoration-background dark:text-foreground dark:decoration-foreground/60 dark:hover:decoration-foreground"
             codeClassName="bg-background/15 text-background dark:bg-foreground/15 dark:text-foreground"
           />
+          <ReviewCommentImageStrip images={previewImages(comment)} />
         </div>
       </div>
       {restCount > 0 && (

@@ -16,6 +16,7 @@ export {
 export {
   SettingsTabsPage,
   type SettingsAppArea,
+  type SettingsAppIntegration,
   type SettingsSearchEntry,
   type SettingsTabItem,
   type SettingsTabsPageProps,

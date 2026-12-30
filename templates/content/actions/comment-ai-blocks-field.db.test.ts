@@ -200,12 +200,9 @@ async function pageBody(row: string) {
 }
 
 async function storedComment(id: string) {
-  return firstRow(
-    await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.id, id)),
-  );
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  return fixture.storedComment(id);
 }
 
 async function storedRequest(id: string) {

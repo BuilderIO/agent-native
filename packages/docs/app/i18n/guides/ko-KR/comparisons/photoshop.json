@@ -1,0 +1,768 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "b30113a8b060",
+      "t": "일부 무료 Photoshop 대안은 아주 작은 디테일까지 우리 디자인을 매끄럽게 열어냈습니다. **그런데 직접 편집하려 하자 문제가 드러났습니다.** Photoshop을 실제로 얼마나 대체할 수 있을까요?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "ca4c12fc07ec",
+      "t": "간단한 텍스트 수정에는 **PhotoCraft**를 써보세요.\nMac에서 빠르게 보정할 때는 **Compositor**를 사용하세요.\n일괄 작업에는 **GIMP**를 선택하세요.\n다음 편집자가 살아 있는 Smart Objects를 필요로 한다면 **Photoshop**을 유지하세요."
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "플러그인, 액션, 섬세한 머리카락 선택 기능에서는 여전히 Photoshop이 앞섭니다. 전환하기 전에 클라이언트에게 보냈던 PSD에서 로고를 바꾸거나 제목을 편집해 보세요."
+    },
+    "alt:photoshop:heroNote": {
+      "h": "43ed2e771b1c",
+      "t": "포스터, 브러시, 오려내기 및 마스크 예시는 Mac용 PhotoCraft를 사용했습니다. 여기서 제공되는 버전은 브라우저에서 실행됩니다."
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "**클라이언트가 Smart Objects까지 편집할 수 있는 레이어 파일을 돌려받길 기대한다면** Photoshop을 계속 사용하는 편이 좋습니다."
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "클라이언트가 레이어가 있는 디자인을 보내고 편집 가능한 상태로 돌려받길 원한다면 **Photoshop이 가장 다양한 편집 옵션을 제공합니다**. 매달 요금을 내면서 그 기능을 충분히 사용하는지가 관건입니다."
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**까다로운 오려내기와 복원 작업에서는 Photoshop이 앞섰습니다.** 한 번 클릭으로 올빼미의 가느다란 깃털을 살렸고, Content-Aware Fill로 버스를 대체한 사막 풍경도 대체로 자연스러웠습니다."
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**PSD에서 편집 가능한 요소를 모두 그대로 유지할 수 있습니다.** 텍스트, 조정 레이어, Smart Objects(한 곳에서 바꿀 수 있는 아트워크)가 모두 편집 가능한 상태로 남습니다. 따라서 여러 목업에 들어간 로고도 한 번에 바꿀 수 있습니다."
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**플러그인과 액션을 실행할 수 있습니다.** Photoshop용 패널은 PhotoCraft에서 열리지 않으며, 지원하지 않는 단계에 이르면 액션이 멈출 수 있습니다."
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "85caa0312201",
+      "t": "**작은 브러시가 빠른 획을 따라갑니다.** 촘촘한 루프는 Photoshop에서는 부드럽게 그려졌고, Mac용 PhotoCraft에서는 각이 졌습니다."
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**미국 연간 요금제를 월별로 결제하면 Photoshop 단독은 월 $22.99, Lightroom 포함은 월 $19.99입니다.** 일찍 해지하면 수수료를 내야 할 수도 있습니다."
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**앱이 갑자기 종료되면 작업물이 사라질 수 있습니다.** Photoshop은 파일 복구를 시도하지만, 마지막 복구 사본을 만든 뒤의 변경 내용은 잃을 수 있습니다."
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**간단한 편집에도 메뉴를 많이 거쳐야 할 수 있습니다.** 주로 설명 문구를 넣고 색상을 조정한다면 Compositor를 사용하면 사진을 더 넓게 볼 수 있습니다."
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "Photoshop, Illustrator, Acrobat에 매달 $90이나 내는 게 정말 지긋지긋해요..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "Adobe Photoshop 방문"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "Photoshop을 일찍 해지하면 수수료가 있나요?"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "19f1596c839d",
+      "t": "미국 연 요금제를 월별 결제하는 경우, Adobe는 14일이 지난 뒤에 취소하면 남은 금액의 절반을 부담할 수 있다고 말합니다. $22.99로 세 달이 남아 있으면 약 $34입니다.\n\n조건은 캘리포니아와 미국 외 지역에서는 다릅니다."
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "해지 수수료에 관한 Adobe Acrobat FAQ"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "Adobe 구독 약관"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "Photoshop 요금제와 가격"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "Photoshop을 한 번만 결제해서 구매할 수 있나요?"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "Photoshop은 구독이 필요합니다. 더 간단한 Photoshop Elements는 한 번 결제하면 되지만, 3년 라이선스가 만료되면 편집기가 더 이상 열리지 않습니다."
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "Adobe Photoshop Elements 자주 묻는 질문"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "Photoshop의 AI 기능을 끌 수 있나요?"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "버전 28.1부터 Mac의 Settings 또는 Windows의 Preferences에서 Generative AI 아래에 있는 Enable Generative AI features의 체크를 해제하세요. Generative Fill 같은 Adobe 도구는 계속 표시되지만 비활성화되며, 설치된 AI 플러그인은 계속 작동합니다."
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "Adobe 안내"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "비활성화되는 기능에 관한 Adobe 설명"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "Photoshop이 갑자기 종료된 뒤 작업물을 복구할 수 있나요?"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "Photoshop은 보통 10분마다 복구 사본을 저장하고 다시 시작할 때 해당 사본을 열려고 합니다. 따라서 그보다 나중에 편집한 내용은 사라질 수 있습니다. 저장 간격을 줄이려면 Mac의 Settings 또는 Windows의 Preferences에서 File Handling을 열고 5분으로 설정하세요."
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "작업물 손실 방지에 관한 Adobe 안내"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraft는 Photoshop과 가장 비슷한 느낌을 주며** 계정 없이 오프라인으로 작동하지만, 이 초기 릴리스에서는 Photoshop 플러그인을 실행할 수 없습니다. 개발자는 PhotoCraft의 별도 명령줄 앱을 통해 MCP로 파일을 검사하고 레이어를 내보낼 수 있습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "07b029a11683",
+      "t": "**Photoshop을 사용해 본 분이라면 패널과 단축키가 익숙하실 거예요.** PhotoCraft는 계정이나 구독 없이 Mac, Windows, Linux에서 오프라인으로 사용할 수 있습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "d1fd0585de0d",
+      "t": "**팀원이 Photoshop에서 이어서 작업할 수 있습니다.** 포스터의 새 도시 이름은 PSD에서 편집 가능하게 유지되었으며 글꼴, 크기와 간격이 그대로 유지되었습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "ec282e19a838",
+      "t": "**사진을 오려내지 않고 두 장을 합쳐 보세요.** Screen 혼합 모드를 사용하면 Normal로 다시 전환할 때까지 산과 해안 사진에 등대와 해안선이 비쳐 보입니다."
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "a90e99b3fe5e",
+      "t": "**마스크와 Curves를 계속 편집할 수 있습니다.** 여기에서 설치하는 버전에서는 PSD를 다시 연 뒤에도 마스크에 계속 그리고 곡선의 포인트를 이동할 수 있었습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft 0.24.6은 604 MB 파일을 열었지만, 픽셀이 앱에서 허용하는 것보다 많은 메모리를 필요로 해 708 MB 파일은 거부했습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "564d5af29c83",
+      "t": "**사용자는 종료와 느린 메뉴를 보고합니다.** 한 사람은 메뉴가 열릴 때까지 몇 초를 기다렸습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "e6a11a6da05d",
+      "t": "**Mac 앱에서는 빠른 곡선이 각지게 보일 수 있습니다.** 작은 하드 브러시는 촘촘한 루프에 모서리를 남겼습니다. 웹 에디션에서 마우스로 빠르게 그린 획은 부드럽게 보였습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
+      "h": "a2f1520a5e0c",
+      "t": "**세밀한 가장자리는 손으로 마무리해야 합니다.** PhotoCraft는 부엉이 깃털 주변 배경을 많이 남겼고, Photoshop은 깔끔한 누끼를 만들었습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "…PhotoCraft를 다운로드했는데… 이제 다시 돌아갈 생각이 없어요."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "프로그램을 열어 보니 제가 잘 알고 좋아하는 프로그램과 아주 비슷했습니다. 하지만 버그 때문에 사용할 수가 없습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft는 매우 불안정해서 작업 중 갑자기 종료됩니다. 레이어 두 개를 선택해 병합할 때 가장 자주 발생합니다."
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "브러시가 움직이는 방식 때문에 제대로 사용할 수 없습니다. 제 작업 흐름에 꼭 필요한 기능입니다."
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "Photoshop 브러시를 PhotoCraft로 가져올 수 있나요?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "5c76dab52ed7",
+      "t": "Brushes 패널의 Import Brushes로 ABR 파일을 불러올 수 있습니다. 가져온 브러시를 Photoshop 원본과 비교하지는 않았습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "PhotoCraft 파일 형식 안내"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "기능 체크리스트"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "PhotoCraft는 드로잉 태블릿을 지원하나요?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "a84325712bf8",
+      "t": "태블릿은 시도하지 않았지만, PhotoCraft는 Mac, Windows와 Linux에서 압력 지원을 명시합니다. Windows에서는 기울임에 호환 태블릿과 WinTab을 활성화해야 합니다.\n\n한 Windows 사용자는 압력이 갑자기 뛰었다고 보고했고, 다른 보고서에서는 0.24.6에서 태블릿 버튼이 작동하지 않는다고 설명합니다."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "PhotoCraft 태블릿 지원 안내"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "Windows 필압 관련 보고"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "버튼 관련 보고"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "PhotoCraft에 Generative Fill 기능이 있나요?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "PhotoCraft에는 기본 Generative Fill 기능이 없습니다. 무료 OpenFill 베타는 최신 그래픽 카드나 Apple silicon Mac에서 프롬프트를 입력해 선택 영역을 채울 수 있다고 안내합니다.\n\n유료 클라우드 옵션을 사용하면 사진 사본이 서비스로 전송됩니다. 직접 사용해 보지는 않았으며, 안내 내용은 PhotoCraft 0.23까지만 다룹니다."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "GitHub의 OpenFill"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "PhotoCraft는 구형 Mac이나 Linux에서 실행되나요?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft는 Linux용 Flatpak과 AppImage를 제공하며, Apple silicon 및 Intel Mac을 지원합니다. macOS 15를 실행하도록 패치한 구형 Intel Mac 사용자 몇 명은 0.24.6을 포함해 Mac 앱을 시작하지 못했습니다."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "PhotoCraft 다운로드"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "구형 Mac에 관한 사용자 보고"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "macOS 26 이상을 실행하는 Apple silicon Mac에서는 **Compositor가 캔버스 공간을 더 넉넉하게 확보해 줍니다**. 선택 사항인 MCP 연결을 사용하면 AI 어시스턴트가 열린 프로젝트를 편집할 수 있습니다."
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor는 무료이며 한 명이 유지 관리합니다."
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "dc762a0ab207",
+      "t": "**패널이 적어 그림을 볼 공간이 넉넉합니다.** Photoshop 단축키를 많이 그대로 쓸 수 있고, ⌘F를 누르면 도구와 명령을 이름으로 찾을 수 있습니다."
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "54e7add5fa14",
+      "t": "**Compositor는 올빼미 깃털 주변에 PhotoCraft보다 배경을 적게 남겼습니다.** 가장자리는 아직 약간의 정리가 필요했습니다."
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**요청한 기능이 실제로 추가됩니다.** GitHub에서 자르기와 레이어 PSD 내보내기 기능을 모두 요청했고, 지금은 둘 다 앱에 포함되어 있습니다."
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "895d4bb4c4cb",
+      "t": "**색상이 변하고 글자가 사라질 수 있습니다.** Hubble 사진에서 녹색 그림자는 노란색으로 바뀌었고, 도시 이름의 마지막 글자는 화면에서도 내보낸 그림에서도 사라졌습니다."
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "afaa7de36f15",
+      "t": "**PSD 내보내기는 제목을 다시 입력하게 만들 수 있습니다.** Compositor는 조정을 삭제하고 도형이나 텍스트를 픽셀로 바꿀 수 있습니다."
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**모든 Mac에서 열리는 것은 아닙니다.** Apple silicon과 macOS 26 이상이 필요하며, macOS 15 사용자들이 이 조건을 미처 확인하지 못한 경우가 있었습니다."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "저는 특히 Apple Silicon에 최적화된 사용 경험, 비파괴 편집 작업 방식, 레이어 기반 편집, 전반적으로 Photoshop과 비슷한 접근 방식이 마음에 듭니다."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "9671133bbd36",
+      "t": "개발자가 Sequoia OS 15.x를 지원하지 않기로 명확히 결정한 것 같습니다. 따라서 Universal 바이너리인데도 지금 제 M1 iMac에서는 Compositor가 실행되지 않습니다."
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "b833b3b6eb19",
+      "t": "계속 사용해 보고 있습니다(빠르게 시작되고 깔끔해 보여서요). 그런데 작업 과정에서 늘 문제가 생깁니다."
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "Windows용 Compositor가 있나요?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**Windows와 Linux용으로는 비공식 버전만 있습니다.** Compositor 제작자는 해당 버전을 검토하거나 지원하지 않았으므로 Mac이 아니라면 PhotoCraft를 선택하는 편이 더 간편합니다."
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "다른 플랫폼에서 Compositor 사용하기"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "Compositor에서 모든 PSD 파일을 열 수 있나요?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "c8947b261774",
+      "t": "**아니요.** Compositor는 32비트 PSD 파일을 거부했고 Smart Objects가 포함된 두 샘플 모두에서 Smart Objects를 평면화했습니다. 가져오기 경고를 확인하고 원본 PSD를 보관하세요."
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "Compositor에서 가져올 수 있는 파일"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "PSD를 읽는 코드"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "PSD 테스트 결과"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "62632a019381",
+      "t": "**예.** Mac에서 Compositor로 RAW 파일을 열고 Develop에서 노출을 조정한 뒤 가져오면 계속 편집할 수 있습니다. Sony A7 III .ARW 파일에서 작동했습니다."
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "RAW 사진 열기"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "Camera Raw 필터"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "bd486e5a98f0",
+      "t": "GIMP는 **필터를 직접 커스터마이징하거나 여러 이미지를 일괄 자동 처리**하려는 사용자를 위한 무료 사진 편집기입니다. 우리의 속도 결과는 Mac용 GIMP 3.2.8과 Linux용 3.2.2를 다룹니다."
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "e0ad8b205087",
+      "t": "Photoshop에 익숙하다면 **GIMP를 익히는 데 시간을 들일 필요가 있습니다.**"
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**구독할 필요가 없습니다.** 이 커뮤니티 프로젝트는 GPL에 따라 무료로 제공되며 Linux, Windows, Mac 버전이 있습니다."
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "bd4b11e0bd17",
+      "t": "**마스크와 필터를 계속 편집하려면 GIMP 자체 형식으로 저장하세요.** 파일을 다시 연 뒤에도 마스크에 칠하거나 필터를 숨기고, 순서를 바꾸고, 조정할 수 있습니다."
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "1f8640b2f3bf",
+      "t": "**스크립트로 사진 여러 장을 한 번에 변환해 보세요.** GIMP는 플러그인도 지원합니다."
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**익숙한 편집 작업도 다시 배워야 할 수 있습니다.** Photoshop을 수년간 사용한 한 사용자는 GIMP에서 기본 작업을 하는 것도 여전히 어렵다고 했습니다."
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop 자동화는 미지수입니다.** GIMP에서 Photoshop 액션이나 패널을 테스트할 수 없었습니다."
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "b05f65a36245",
+      "t": "**텍스트는 픽셀이 되었고 Curves 레이어는 비어 돌아왔습니다.** 다른 레이어와 마스크는 이 PSD에서 가져오기와 내보내기 양쪽 모두에서 그대로 유지되었습니다."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "세월이 흘렀는데도 Photoshop에서는 당연히 쉬운 몇 가지 간단한 작업이 GIMP에서는 여전히 악몽 같습니다."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "각 파일을 직접 처리하는 대신 GIMP에서 일괄 작업용 스크립트를 사용할 수 있나요?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "9f70db577e9b",
+      "t": "**네, 스크립트를 사용하면 됩니다.** Linux에서 짧은 Python 스크립트로 용량이 큰 PNG 세 장을 한 번에 더 작은 JPEG로 변환했습니다. 기본 제공되는 일괄 변환 메뉴 항목은 찾지 못했으므로 스크립트를 직접 작성하거나 찾아야 합니다."
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "GIMP 프로젝트 메타데이터"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "GIMP는 계속 업데이트되나요, 아니면 오래된 소프트웨어인가요?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "274b02455f97",
+      "t": "**GIMP는 여전히 업데이트를 받습니다.** 2026년의 3.2 계열에는 Mac과 Windows 수정 사항이 포함됐습니다."
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "GIMP 릴리스 목록"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "GIMP 방문"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "PhotoCraft 이미지: 웹 버전."
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "미국에서 Adobe Photography 플랜은 Photoshop과 Lightroom을 포함하며 **월 $19.99**입니다. 연간 약정으로 매월 청구됩니다.\n\nLightroom을 쓰려고 이 플랜을 유지한다면 사진 편집기를 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "무료 Photoshop 대안 비교"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop에서 같은 고산 호수 사진을 연 상태"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop에서 Curves 속성 창을 연 석양 이미지"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop에서 같은 레이어로 연 Riviera 포스터"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "PSD를 편집하고 완성된 이미지를 전달하려는 경우. 포스터의 유일한 편집 가능 텍스트는 다시 PSD로 내보낼 때 픽셀로 변환되었습니다. Affinity는 개인에게 무료이며 비공개 소스이고 Canva 계정이 필요합니다. 생성형 AI에는 프리미엄 플랜이 필요합니다"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "3ef03d63a654",
+      "t": "아무것도 설치하지 않고 브라우저에서 편집하려는 경우"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "7c6e26b69910",
+      "t": "**Compositor는 Mac에서 큰 PSD를 Photoshop보다 훨씬 먼저 열었고**, Photoshop은 PhotoCraft나 GIMP보다 먼저 저장하고 크기를 조정했습니다."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "Mac 테스트 두 건과 Linux 테스트 한 건, 각 세 작업 · 2026년 12월 26~28일"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "16e4afc8b87e",
+      "t": "Compositor 1.9.5 (build 91)는 Mac 앱으로, PhotoCraft 0.24.6은 Google Chrome 159.0.8154.113에서 웹으로 실행했으며, 두 앱 모두 동일한 Mac mini (M4, 10코어, 16 GB 메모리, macOS 26.6.2, 1920 × 1080 디스플레이)에서 오프라인으로 실행했다. 이 페이지의 일부 기능 확인에 사용된 Compositor 2.1.1 버전은 시간을 측정하지 않았다. 압축하지 않은 합성 8192 × 6144 RGB PSD (604 MB) 파일에 불투명한 8-bit 래스터 레이어 3개를 사용했다. PhotoCraft 라운드마다 Folder 창을 동일한 시작 상태로 설정했다. 2026년 12월 26일에는 각 앱이 별도 세션에서 두 파일을 세 번씩 내보냈다. 12월 27일에는 같은 Mac에서 두 앱이 다섯 차례의 라운드 동안 번갈아 가며 먼저 파일을 여는 쪽을 맡았다. 각 작업에서는 중간값인 시간을 기준으로 했다. 열기 시간은 선택기에서 파일을 확인한 순간부터 마지막으로 보이는 변화까지 측정했으며, PhotoCraft의 메모리 안내 문구와 가운데 레이어를 클릭했을 때의 반응도 포함했다. PhotoCraft의 시간에는 선택된 레이어 주위에서 깜빡이는 윤곽선도 포함된다. 깜빡임을 제외하더라도 열기에는 약 3초가 걸리며 PhotoCraft는 여전히 C 등급을 받았다. PNG 내보내기와 레이어 PSD 저장은 명령 실행부터 파일에 마지막으로 변경된 시점까지 측정했으며, 경로 입력과 5초 안정성 검사는 제외했다. 시간을 확인하기 전에 완성된 각 이미지를 직접 검사했고 PNG와 PSD 미리보기, 세 레이어 모두의 모든 픽셀을 검증했다. 이러한 레이어는 단순한 이미지 레이어였으므로 이 테스트는 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지에 대해서는 말해주지 않는다. Photoshop은 아래에 표시된 별도 테스트에서 GIMP 및 PhotoCraft와 함께 시간을 측정했다."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "테스트 파일에는 단순한 이미지 레이어만 있었습니다."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "색상이 얼마나 비슷한가요?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "세 Mac 앱 모두 이 허블 사진의 레이어 12개를 유지했습니다. 원래 색상을 유지한 앱은 두 개뿐이었습니다. Photoshop은 원본을 정확히 재현했고 PhotoCraft 버전도 거의 구분하기 어려웠습니다. Compositor에서는 성운이 노랗게 바뀌었습니다. Compositor PNG의 모든 픽셀에서 파란색 값은 0이었습니다."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Photoshop에서 원본과 똑같이 재현한 Bug Nebula의 초록빛과 황금빛 구름"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft에서 같은 초록색 그림자와 황금빛 하이라이트"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor에서 노랗게 변한 구름과 그림자"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "두 가지 색상 테스트 보기"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Photoshop 템플릿을 계속 편집할 수 있나요?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "여행 포스터는 쉽게 재사용할 수 있어야 합니다. 디자인은 그대로 두고 도시 이름만 바꾸면 됩니다. Mac 앱에서 Nice를 Lyon으로 바꿔 보니 Photoshop과 PhotoCraft는 전체 이름을 내보냈습니다. Compositor PNG에는 LYO까지만 표시됐습니다."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "글꼴이 없으면 Photoshop에서도 레이아웃이 바뀔 수 있습니다. 여기서는 세 앱 모두 같은 Mac에 설치된 Arial Bold를 사용했습니다. PhotoCraft PSD의 이름은 Photoshop에서 계속 편집할 수 있었습니다. Compositor 1.9.5는 빠진 글자까지 포함해 이름을 이미지로 바꿨습니다."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "언덕과 석양 아래, 날짜 위에 NICE가 적힌 Riviera 여행 포스터"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "편집 가능한 포스터 다운로드 (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop에서 날짜 위 중앙에 표시된 LYON"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft에서 날짜 위에 표시된 LYON의 네 글자 전체"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor에서 날짜 위에 LYO만 표시됨"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "원본 텍스트와 내보낸 결과 비교"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "레이어와 Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "다음 주에 고객이 제품 사진을 바꿔야 한다면 Smart Object를 사용해 레이아웃 안에 원본 아트워크를 보관할 수 있습니다. Smart Objects가 포함된 작은 샘플 파일 두 개에서 PhotoCraft는 Smart Objects를 그대로 유지했습니다. Compositor는 일반 이미지 레이어로 바꿨습니다. 사진을 계속 이동할 수는 있지만 원본과 연결된 상태는 사라집니다."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "파일 결과 보기"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "잔털까지 살려 오려낼 수 있는 앱은 무엇인가요?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop은 한 번의 클릭으로 올빼미 얼굴 주변의 가는 깃털을 살렸습니다. **PhotoCraft는 배경이 많이 남았습니다.** 올빼미 주변에 상자를 그리면 나아졌지만 가는 깃털이 잘렸습니다. Compositor는 배경을 거의 모두 지웠고 얇은 테두리와 귀 깃털 사이의 일부가 남았습니다. Mac 앱 PhotoCraft 0.24.6과 Compositor 2.1.1을 사용했습니다."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop에서 깔끔하게 오려낸 올빼미와 속성 패널에 표시된 레이어 마스크"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "PhotoCraft에서 한 번 클릭한 뒤에도 배경이 대부분 붙어 있는 같은 올빼미"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft에서 올빼미 주변에 상자를 그린 뒤의 모습. 머리 뒤와 양쪽 귀 사이에 배경이 남아 있음"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor에서 오려낸 같은 올빼미. 왼쪽 귀 깃털 사이에 배경 일부가 남아 있음"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "큰 개체를 지운 뒤 얼마나 손봐야 하나요?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "6b345e7be323",
+      "t": "**버스 뒤편 언덕이 두 무료 앱 모두에서 편집 흔적을 드러냈다**. Compositor는 언덕을 날카롭게 잘라내고 하늘을 뭉개 버렸고, PhotoCraft는 바위 조각을 반복해서 붙이고 윤곽선을 남겼다.\n\nPhotoshop의 사막은 대체로 그럴듯해 보였다. 세 Mac 앱 모두 부드러운 배경에서는 작은 밝은 별을 깨끗하게 지웠다."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor에서 올가미로 윤곽을 표시한 사막의 버려진 버스"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop에서 버스를 지우고 사막 지면으로 채운 모습"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor에서 버스를 지우고 사막 지면으로 채운 모습. 언덕이 날카롭게 잘리고 하늘 일부가 희미하게 뭉개져 있음"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft에서 버스를 거칠고 반복되는 바위 패턴으로 덮은 모습"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "83e45d2b5490",
+      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 작업을 PhotoCraft보다 훨씬 빨리 끝냈습니다.** 레이어가 있는 PSD 저장도 조금 더 빨랐습니다."
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "16e4afc8b87e",
+      "t": "Compositor 1.9.5 (build 91)는 Mac 앱으로, PhotoCraft 0.24.6은 Google Chrome 159.0.8154.113에서 웹으로 실행했으며, 두 앱 모두 동일한 Mac mini (M4, 10코어, 16 GB 메모리, macOS 26.6.2, 1920 × 1080 디스플레이)에서 오프라인으로 실행했다. 이 페이지의 일부 기능 확인에 사용된 Compositor 2.1.1 버전은 시간을 측정하지 않았다. 압축하지 않은 합성 8192 × 6144 RGB PSD (604 MB) 파일에 불투명한 8-bit 래스터 레이어 3개를 사용했다. PhotoCraft 라운드마다 Folder 창을 동일한 시작 상태로 설정했다. 2026년 12월 26일에는 각 앱이 별도 세션에서 두 파일을 세 번씩 내보냈다. 12월 27일에는 같은 Mac에서 두 앱이 다섯 차례의 라운드 동안 번갈아 가며 먼저 파일을 여는 쪽을 맡았다. 각 작업에서는 중간값인 시간을 기준으로 했다. 열기 시간은 선택기에서 파일을 확인한 순간부터 마지막으로 보이는 변화까지 측정했으며, PhotoCraft의 메모리 안내 문구와 가운데 레이어를 클릭했을 때의 반응도 포함했다. PhotoCraft의 시간에는 선택된 레이어 주위에서 깜빡이는 윤곽선도 포함된다. 깜빡임을 제외하더라도 열기에는 약 3초가 걸리며 PhotoCraft는 여전히 C 등급을 받았다. PNG 내보내기와 레이어 PSD 저장은 명령 실행부터 파일에 마지막으로 변경된 시점까지 측정했으며, 경로 입력과 5초 안정성 검사는 제외했다. 시간을 확인하기 전에 완성된 각 이미지를 직접 검사했고 PNG와 PSD 미리보기, 세 레이어 모두의 모든 픽셀을 검증했다. 이러한 레이어는 단순한 이미지 레이어였으므로 이 테스트는 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지에 대해서는 말해주지 않는다. Photoshop은 아래에 표시된 별도 테스트에서 GIMP 및 PhotoCraft와 함께 시간을 측정했다."
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Mac에서 Compositor와 PhotoCraft"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "45144e553b05",
+      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "45144e553b05",
+      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "Linux에서 GIMP와 PhotoCraft"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "7994cc12ea75",
+      "t": "**Linux에서는 세 작업 모두 GIMP가 더 빨랐습니다.** 가장 큰 절감은 레이어가 있는 PSD를 쓸 때였으며 PhotoCraft보다 대략 절반이 걸렸습니다.\n\n양쪽 모두 PNG와 PSD에서 이미지를 보존했습니다. 레이어가 단순 이미지였으므로 텍스트나 효과가 편집 가능하게 유지되는지는 알 수 없습니다."
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "2026년 12월 26일에 NVIDIA L4를 탑재한 Linux 컴퓨터 한 대에서 Chromium 156.0.8078.159로 웹용 GIMP 3.2.2와 PhotoCraft 0.24.6을 실행했습니다. PNG, PSD 미리보기, 세 개의 래스터 레이어 모두 모든 픽셀이 일치했습니다. 각 앱으로 연습 실행을 두 차례씩 한 뒤 세 라운드 동안 어느 앱이 먼저 시작할지 번갈아 가며 각 작업의 중간 시간을 취했습니다. 열기는 PhotoCraft의 메모리 안내를 포함해 열기 버튼부터 마지막 다시 그리기까지 시간을 측정했습니다. 내보내기는 대화 상자를 포함해 명령부터 마지막 파일 변경까지 시간을 측정했습니다. GIMP는 내보내기 중에 Glycin 이미지 로더가 자체 샌드박스 없이 실행됐다고 보고했습니다. 이로 인해 GIMP의 시간이 다소 단축됐을 수 있습니다. 두 앱 모두 오프라인으로 실행됐습니다."
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "42243116a031",
+      "t": "GIMP의 Linux 결과는 PhotoCraft 웹 에디션과의 비교입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "PhotoCraft PSD를 Photoshop을 사용하는 사람에게 다시 보낼 수 있나요?"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**네, 저희가 시도한 수정본에 한해서는 그렇습니다.** PhotoCraft의 Mac 앱에서 포스터의 도시 이름을 변경하고 PSD로 저장했습니다. Photoshop에서도 여전히 텍스트를 편집할 수 있었습니다. 클라이언트가 Smart Object 안의 사진을 교체해야 한다면 전환을 결정하기 전에 별도로 테스트해 보세요."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "PhotoCraft 리뷰 읽기"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "Photoshop이 하는 모든 기능을 갖춘 무료 편집기가 있나요?"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft도 Compositor도 모든 Photoshop 워크플로를 지원하지 않습니다.** 예를 들어 PhotoCraft는 Photoshop의 UXP 패널을 실행할 수 없고, Compositor는 가져온 Smart Object를 픽셀로 변환합니다. 특정 플러그인이나 재사용 가능한 목업에 의존한다면 가장 먼저 확인해야 할 것은 그것입니다."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "편집 기능 비교하기"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "Compositor에서 만든 헤드라인을 Photoshop에서 계속 편집할 수 있나요?"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**.comp 프로젝트를 향후 수정을 위해 저장하세요.** Compositor는 PSD에서 텍스트를 픽셀로 내보냅니다. 팀원 중 누군가 Photoshop에서 헤드라인을 다시 써야 한다면 편집 가능한 텍스트 레이어가 있는 Photoshop 버전을 보관하세요."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Compositor 리뷰 읽기"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "모든 레이어가 그대로 있는데도 PSD가 다르게 보이는 이유는 무엇인가요?"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "편집기는 레이어를 보존하면서도 **효과를 다르게 그릴 수 있습니다**. 패턴과 색상 조정에서 이런 현상을 확인했습니다. 파일을 평탄화하거나 인쇄로 보내기 전에 내보낸 PNG와 원본을 비교해 보세요."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "픽셀 차이 검사하기"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "Photoshop 액션을 PhotoCraft에서 다시 사용할 수 있나요?"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**일부 액션은 수정이 필요합니다.** PhotoCraft는 실행할 수 없는 단계에서 멈추고 해당 단계를 알려줍니다. 전체 촬영본에 적용하기 전에 사진 한 장의 복사본으로 액션을 먼저 테스트해 보세요."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "액션 지원 여부 확인하기"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "오른쪽 Layers 패널에 Saturn, Ice rings, Twilight sky를 포함한 이름이 지정된 열 개 레이어가 있고, 캔버스에는 보라색 산 위에 Saturn과 그 고리가 그려진 합성 Saturn 포스터가 있는 GIMP"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "Saturn 포스터 위에 Hue-Saturation 대화상자를 분할 미리보기로 열어 둔 GIMP 화면으로, 왼쪽에는 보라색으로 바뀐 색조가, 오른쪽에는 원본 색상이 보이고 Layers 패널에서는 Saturn 레이어가 선택되어 있습니다"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "bb65e7d581a9",
+      "t": "**Compositor는 큰 PSD를 Photoshop의 절반도 안 되는 시간에 열었습니다.** 두 앱은 PNG 저장과 크기 조정 시간이 비슷했습니다. PhotoCraft 웹 버전은 Photoshop보다 먼저 열었지만, PhotoCraft와 GIMP는 크기 조정에 4초 넘게 걸렸습니다."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "02eee2996c14",
+      "t": "2026년 12월 28일 · 속도 테스트 대상은 Photoshop 2027(28.1.0), Compositor 1.9.5(빌드 91), GIMP 3.2.8, 그리고 Google Chrome에서 실행한 PhotoCraft 웹 버전(‘Get’이 설치하는 사본)입니다. 네 앱 모두 M4 칩, 메모리 16GB, macOS 26.6.2를 갖춘 같은 Mac을 사용했습니다. 모든 앱이 8,192 × 6,144픽셀, 레이어 세 개짜리 같은 604MB PSD의 새 사본으로 열기, 원본 크기 PNG 내보내기, 4,096 × 3,072로 크기 조정의 세 작업을 했습니다. 클릭과 키 입력은 스크립트가 보냈습니다. 시간은 작업을 확정하는 마지막 입력부터 쟀습니다. 열기와 크기 조정은 약 30분의 1초 정확도의 화면 녹화에서 완성된 그림이 나타날 때 끝났고, 내보내기는 파일의 마지막 쓰기에서 끝났습니다. 한 번에 한 앱만 실행했고 순서는 회차마다 바꿨으며 세 번 중 가운데 시간을 씁니다. 크기 조정 방식은 Photoshop은 자동, Compositor는 High quality, PhotoCraft는 Bicubic Sharper, GIMP는 LoHalo였습니다. 1회차 전에 PhotoCraft web 0.24.6은 10,240 × 7,680의 708MB PSD를 거부했습니다. 한도 2.15GB에 비해 픽셀 메모리를 2.84GB로 추정했기 때문에, 모든 앱이 연습에서 열린 8,192 × 6,144의 604MB PSD를 사용했습니다. PhotoCraft의 1회차는 이전 사본을 써서 다시 했습니다. Compositor에 이전 파일이 열린 채 남고 Photoshop이 충돌해, 3회차의 첫 시도도 네 앱 모두 다시 했습니다."
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Mac 한 대에서 세 번 · 2026년 12월 28일"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "3cd5315733e0",
+      "t": "Mac의 Photoshop, Compositor, GIMP, PhotoCraft"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "그리기와 디지털 페인팅을 하려는 경우"
+    }
+  }
+}

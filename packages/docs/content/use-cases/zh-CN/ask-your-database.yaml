@@ -100,4 +100,4 @@ faqs:
     - q: 我怎么知道答案是对的？
       a: 查看它背后的查询。让 agent 展示它的 SQL，或在仪表板图表上打开 **查看 SQL**。你也可以问它用了哪些表和筛选条件。如果没有运行实时查询，agent 会把数字标为 **Unverified**。
     - q: 这和把 CSV 导出后问 ChatGPT 有什么不同？
-      a: 聊天助手根据你导出的文件回答，所以每个新问题都要重新导出。Analytics 直接查询你的数据仓库，使用团队的指标定义，并把你还会用到的答案保留在仪表板上。这就是[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：既有 agent 的智能，又有应用的直观易用。
+      a: 聊天助手根据你导出的文件回答，所以每个新问题都要重新导出。Analytics 直接查询你的数据仓库，使用团队的指标定义，并把你还会用到的答案保留在仪表板上。这就是[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)：既有 agent 的智能，又有应用的直观易用。

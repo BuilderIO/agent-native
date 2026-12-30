@@ -60,11 +60,25 @@ export const CONTENT_DEPENDENCIES = defineLab({
     "dependencies blocked by blocking blockers depends on waiting tasks",
 });
 
+/**
+ * Compare what the editor saves with the page body built from the live copy,
+ * without changing what is saved. It never moves a page onto the live copy:
+ * the flags in `feature-flags.ts` do that.
+ */
+export const CONTENT_SAVE_CHECK = defineLab({
+  key: "content.save-check",
+  displayName: "Page saving check",
+  description:
+    "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",
+  keywords: "save saving page check compare live copy",
+});
+
 export const CONTENT_LABS = defineLabs([
   CONTENT_CREATIVE_CONTEXT,
   CONTENT_RULES,
   CONTENT_SUB_ITEMS,
   CONTENT_DEPENDENCIES,
+  CONTENT_SAVE_CHECK,
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,

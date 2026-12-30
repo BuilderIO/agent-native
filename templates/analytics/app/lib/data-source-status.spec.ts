@@ -765,6 +765,11 @@ describe("data source status", () => {
       status: "unknown",
       requestedId: "not-a-real-source",
     });
+    expect(
+      focusedDataSourceFromSearchParams(
+        new URLSearchParams("source=google-sheets-export"),
+      ),
+    ).toEqual({ status: "entry", id: "google-sheets-export" });
     expect(focusedDataSourceFromSearchParams(new URLSearchParams())).toEqual({
       status: "none",
     });

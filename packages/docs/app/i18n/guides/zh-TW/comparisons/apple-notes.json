@@ -1,0 +1,628 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "995d698d1654",
+      "t": "**Apple Notes 能在掃描收據裡找到店名。** 要把筆記匯出為 Markdown，每條都要單獨匯出一次。"
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "c4f5cb92d65d",
+      "t": "家庭清單、掃描文件、錄音與手寫筆記選 **Apple Notes**。\n想自架帶標籤的短筆記就用 **Memos**。\n需要在白板旁記筆記就選 **AFFiNE**。"
+    },
+    "alt:apple-notes:overview": {
+      "h": "c8baa866ae29",
+      "t": "Memos 會在您掌控的電腦上，以標籤動態牆整理快速筆記；AFFiNE 則讓每個頁面都能搭配白板使用。**Apple Notes 在掃描紙本和家庭清單方面仍然領先**，而且一次只能匯出一則 Markdown 筆記。"
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "b5f5860972d7",
+      "t": "Apple Notes 隨附於您的 Apple 裝置。在 iPhone 上，**您可以直接將收據掃描到筆記中**。"
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上的 Apple Notes，上方檢查清單有兩項已勾選，下方是燈塔照片"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示兩則相符的筆記：「週五在海邊」與「週六野餐」"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "Apple Notes 會把筆記放在資料夾裡。你也可以為筆記加上標籤、連結到另一則筆記，或將它上鎖。"
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**你可以在掃描檔裡搜尋。**輸入店名，就能找到掃進 Apple Notes 的收據。"
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**你不只能打字。**可以掃描紙本、手繪，或錄音並取得逐字稿，放在筆記裡。"
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**家人可以一起維護清單。**邀請他們加入筆記，他們就能新增項目並勾選完成。"
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**匯出是一次一則筆記。**在 Mac 上，你可以把筆記存成 PDF 或 Markdown。"
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**注意同時編輯的重疊問題。**有人說，他和妻子同時編輯購物清單時，清單被弄亂了。"
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "我喜歡 Apple Notes，因為它很簡單，在 Apple 生態系裡就是「直接能用」。和家人共用很方便，筆記也會在各裝置間同步更新，等等。"
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "我用它跟妻子共用購物清單這類東西。如果我編輯時她也在編輯，內容就會被弄亂。"
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "我可以試用另一款應用程式，之後再回來嗎？"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "ccba376d2f5e",
+      "t": "**是的：資料夾匯入會連同其子資料夾一併帶回。** Mac 上的 Apple Notes 匯入包含子資料夾的 Markdown 檔案資料夾，因此你在嘗試另一款應用程式時，原檔仍會保留原位。"
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 的指南"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE 是免費的工作空間，**頁面可以隨時變成白板，也能再切換回來**。"
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE 中名為「春季上市計畫」的看板，有三張彩色便箋、一份檢查清單、一張舊巴士照片，以及三個用箭頭連起來的方框"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE 中名為「春季型錄計畫」的頁面，有一份檢查清單、一張小小的價格表，以及一張舊巴士照片"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "AFFiNE 把文件與白板配在一起：頁面放細節，看板則描繪它們如何組合在一起。"
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7ffb7d967ead",
+      "t": "**您的筆記也能在 Apple 裝置以外的地方使用。** AFFiNE 除了支援 Mac 和 iPhone，也有 Windows、Linux 和 Android 版應用程式。"
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**一則快速筆記可以長成一份計畫。**關於廚房翻修的一行字，可以先加上報價表，再在看板上展開畫出房間配置。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**同步需要設定。**登入並開啟同步後，你的手機和電腦上才會出現相同的筆記。"
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**照片和 PDF 會塞滿免費雲端方案。**只存放在你電腦上的筆記沒有上限。免費同步有 10 GB，單檔上限 10 MB，最多三個裝置，有人就這樣把它用光了。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "我可以把 Apple Notes 帶進 AFFiNE 嗎？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "f5189992bf28",
+      "t": "**我們的筆記沒有任何一份能雙向完整保留。** 你可以在 Mac 上逐篇將筆記存為 Markdown。\n\n在一個案例中，AFFiNE 根本沒有建立任何文件。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 的指南"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 的下載頁面"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "我的家人可以在 AFFiNE 裡共用清單嗎？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "751a51b0d965",
+      "t": "**可以，只要開啟 AFFiNE 的雲端功能**，三個人就能免費共用一個工作區。每個人都需要帳號；如果大家都用 Apple 裝置，邀請他們使用 Apple Notes 會更省事。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE 的定價"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "AFFiNE 沒有網路時能用嗎？"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "可以。桌面應用程式離線可用，不需要帳戶。"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 的下載頁面"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "1beee08963db",
+      "t": "**Memos 會在可搜尋的動態中整理簡短筆記。**它是免費的，Agent-Native 版本會將筆記保存在一台 Mac 上。"
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "Memos 公開示範的時間軸，左側有標籤和行事曆。動態牆向下捲動到 Point Reyes 日落草圖筆記和引言筆記，再捲回最上方。"
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "Memos 公開示範的時間軸，左側有標籤和行事曆。動態牆向下捲動到 Point Reyes 日落草圖筆記和引言筆記，再捲回最上方。"
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos 中有一則筆記「陽台花園」、第一份工作、一份三項任務的檢查清單，側邊欄有 garden 和 spring 標籤"
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "Agent-Native 裡的 Memos 以「notebook」篩選，顯示相符的文具店筆記，搜尋字詞已標示，側邊欄有標籤"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos 是一串短筆記。你可以在自己的電腦上執行它，並在瀏覽器中開啟。"
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**用標籤找到相關筆記。**食譜上的 #dinner 這類標籤，可以在你找某種食材時，把搜尋範圍縮小到該標籤。"
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**你的筆記在 Memos 之外也讀得到。**它的匯出格式會把每則筆記存成 Markdown 檔案，附件則分開存放。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長筆記需要修改設定。** 預設情況下每則備忘錄上限為 8 KiB，管理員可以提高這個限制。"
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "688d8fbc17e9",
+      "t": "**共用檢查清單很弱。**一位 Memos 使用者回報，他們分享檢查清單的人無法勾選項目。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "這是我第一款全力投入使用的筆記應用程式，它似乎把「時間」當成一等公民來對待。"
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos 是 FOSS，我在自己的機器上執行它，不需要信任其他人。"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "最近發現，我的 memos 實例上的其他使用者無法編輯我分享給他們的筆記。他們連清單裡的勾選都無法標記。"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "這讓我很難找到我的筆記。"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "我可以把 Apple Notes 搬進 Memos 嗎？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "b532965800db",
+      "t": "**無法直接匯入。** Memos 需要由它自行匯出的 ZIP 檔案，而我們在其說明文件中找不到 Apple Notes 匯入功能。\n\n如果只有幾則筆記，可以在 Mac 上的 Apple Notes 選擇 Edit > Copy as Markdown，再貼到新的備忘錄中。我們尚未測試這個方法，照片和其他附件也需要另外移動。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文件"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "我可以在手機上讀 Memos 筆記嗎？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "1b171be50567",
+      "t": "**只有在手機能連上執行 Memos 的電腦時才可以。**只要那台電腦開著，您就能用瀏覽器存取；但透過 Get 安裝的版本會將筆記保存在一台 Mac 上。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文件"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "該應用程式的頁面"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "Memos 裡的筆記是私密的嗎？"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "看誰來執行它。執行 Memos 伺服器的人可以讀取上面的私人筆記。"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 文件"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "前往 AFFiNE"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "你能把 Apple Notes 一起帶走嗎？"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "da89ac314d3c",
+      "t": "**我們移轉的副本遺失了文字、清單或圖片。** Apple Notes 中的原檔保持原樣。"
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "Memos 的匯出與匯入"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "7488d3f179c2",
+      "t": "先匯出幾則筆記，並且**確認副本無誤前，將原始筆記保留在 Apple Notes 中**。"
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "Notes（Markdown 匯出）"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "回到 Apple Notes"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什麼"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "一次一則筆記"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "20 則筆記中，0 則通過"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "57132f2fea2a",
+      "t": "我們測試的 20 則筆記沒有一則完整匯入，而且**AFFiNE 有一則甚至完全沒有建立文件**。"
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "4674a8b5827f",
+      "t": "僅支援 Memos 自己的 ZIP"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "075ad3b15e0d",
+      "t": "找不到匯出到 Apple 備忘錄的功能"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "c2f1a10099c3",
+      "t": "Memos 預期您使用自己的 ZIP 備份；若只有幾則筆記，可以在 Mac 上試試 Edit > Copy as Markdown，再貼到新備忘錄中（未測試）。**請另外保留附件副本。**"
+    },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "每部 Mac、iPhone 和 iPad 都可免費使用 Apple Notes。**額外的 iCloud 儲存空間需付費。**於 2026 年 12 月確認。"
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "查看 Apple Notes 的替代選項"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac 上的 Apple Notes，顯示一張清單，其中兩個項目已勾選，清單上方是一張燈塔照片"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示兩則符合的筆記：Friday at the shore 和 Saturday picnic"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "56cebcac6600",
+      "t": "一篇約 176,000 字的筆記在每個應用程式的中位數時間，每個應用程式共測三輪 · 2026 年 12 月 26 日和 27 日"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8d3c474fdc0e",
+      "t": "我們於 2026 年 12 月 26 日，在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，為 Apple Notes 4.13、AFFiNE 0.27.4 和 Memos 26.11.3 計時。每個應用程式都使用同一份虛構的 Markdown 指南，內容約 176,000 字。每一項作業都測量三次，並輪流調整各應用程式的先後順序，採用中間值。落後最快應用程式前 0.1 秒不扣分。我們連續拍攝畫面。Apple Notes 的中位數差距為 19 毫秒，AFFiNE 為 22 毫秒，Memos 為 28 毫秒。12 月 27 日，我們在另一台 Mac mini（M4、16 GB 記憶體、macOS 26.7.4）上再次為 Apple Notes 和 Memos 的貼上時間計時，並交替調整先後順序。這次也將儲存時間計入。AFFiNE 的貼上時間取自 12 月 26 日。"
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "e8b7a511bbd6",
+      "t": "我們將內容貼入空白筆記，並等待最後一行出現。Apple Notes 保留了 Markdown 符號，將其視為純文字。AFFiNE 則將文字轉換為已排版的區塊。Memos 在我們點按「儲存」之前，就在編輯器中顯示了清單和核取方塊。Apple Notes 和 AFFiNE 都會自動儲存，因此計時在最後一行出現時結束。對於 Memos，我們加上了從點按「儲存」到已儲存的備忘錄出現在畫面上並完整寫入的時間。我們的指令碼在貼上與點按之間需要約 0.4 秒。當時 Memos 處於閒置狀態，因此未將這段時間計入。若計入，Memos 的總時間將為 1.10 秒，而 Apple Notes 將拿到 99.7 分，評級為 A。要開啟已儲存的筆記，我們在清單中點按該筆記，並等待第一屏文字出現。搜尋時，我們輸入一個只出現一次、位於最後一行的單字。經過早期未計時的嘗試後，我們決定同時等待該行出現並確認找到相符結果。我們在第一張正確畫面靜止 0.2 秒時停止計時，不將這段等待時間計入。Apple Notes 將筆記儲存在 Mac 上。Memos 在同一台 Mac 上透過 Chrome 159.0.8154.113 執行。管理員將每篇備忘錄的上限從 8 KiB 提高到 1,024 KiB，以便容納我們的 933 KiB 指南。Memos 無法在筆記內搜尋，因此我們使用 Chrome 的搜尋功能。AFFiNE 在拒絕連線的代理伺服器後方離線執行。每次在離線狀態下結束 AFFiNE 時，都會在計時結束後當機。我們重新開啟每份已儲存的指南，查看其第一行和最後一行。我們沒有發現任何遺失的工作內容。"
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "cmp:apple-notes:gridIntro": {
+      "h": "901beb181dd0",
+      "t": "Memos 會用標籤整理簡短筆記。**Apple Notes 可以直接將紙本掃描到筆記中**，而 AFFiNE 則讓您能在文字旁邊繪圖。"
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "2169446ea5d4",
+      "t": "**如果想在自己掌控的伺服器上，用標籤整理短筆記，就選 Memos**；如果想讓筆記搭配白板使用，並需要 Windows 或 Android 應用程式，**就選 AFFiNE**。\n\n**家庭共用清單、掃描、錄音和手寫內容，請繼續用 Apple Notes。**如果擔心日後搬移，請每年將重要筆記匯出成 Markdown 幾次。"
+    },
+    "cmp:apple-notes:method": {
+      "h": "1c2b977a9a84",
+      "t": "在 Linux 上的 Memos 26.11.3 中，我們在瀏覽器中繪製了草圖並對附加圖片加上標記。於全新瀏覽器工作階段重新登入後，兩者皆可重新開啟編輯且筆跡完整。我們沒有測試觸控筆或行動裝置。我們也參考了 Memos 的文件、公開程式碼和使用者報告。其圖片顯示我們自製的備註，版本為 26.11.3。圖片中的 AFFiNE 看板和頁面是我們在 Mac 上以版本 0.27.4 自行製作；AFFiNE 其他功能、手機應用程式範圍、方案和授權來自其文件、下載和定價頁面，以及公開程式碼。\n\n在 Mac 上，我們把其他人在開放授權下發布的 Markdown 文章匯入 Apple Notes，並把每則備註匯出為 Markdown。針對在 AFFiNE 0.27.4 桌面應用程式開啟的 19 則備註，我們更改第一個標題，並試著把編輯後的 Markdown 匯入回 Apple Notes 4.13。\n\n我們測試的 20 則備註無一通過。要通過，備註必須在 AFFiNE 中外觀正確、保留小幅編輯，並在 Apple Notes 中看起來正確回來。一則備註在 AFFiNE 中根本沒有建立文件。其餘 19 則在我們編輯前在 AFFiNE 中外觀就不正確。例如部分備註文字擠在一起。\n\n我們試過的 22 篇文章中有兩篇在五分鐘內未出現在 Apple Notes 中。我們以預先挑選的備用文章取代。該時點 AFFiNE 尚未開啟任何文章。我們略過頂部有設定區塊、表格下方緊接一行以 ::: 開頭，或列表編號超過 99999 的文章，因為懷疑這些可能阻礙 Apple Notes 匯入。\n\n標題在 AFFiNE 的全部 19 則備註中、以及我們可檢視的全部 18 次回傳中都出現兩次。判斷備註是否通過時，我們忽略重複標題。一則備註的新副本在五分鐘內未出現在 Apple Notes 中。AI 模型執行測試並判斷其圖片，每則備註由兩個模型分開判斷。19 則備註中，其中一個判斷模型與執行測試的模型同屬一個家族，只是設定不同。\n\n我們使用 Apple 的 App Store 說明、其 Mac 匯入匯出指南，以及使用 Notes 的使用者報告。我們在 Mac 上以 Apple Notes 4.13 製作待辦清單、加標籤的備註，並製作標題、粗體文字和項目列表。\n\n每份報告都是一人描述自己的使用。每款應用程式的使用者回饋來源都列在其報告旁。錯誤報告清單從不計分，因為人們只在出問題時才去那裡。"
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "Apple Notes 可以搜尋掃描文件中的文字。"
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "Memos 有「空間」可把筆記群組分開，但空間裡面沒有資料夾。"
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "開啟同步後，變更會自動出現在你的其他裝置上。AFFiNE 的免費雲端方案最多涵蓋 3 個登入裝置，我們提供的 Memos 副本則把筆記留在同一部 Mac 上。"
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "三款應用程式都有標題、粗體文字和清單。Memos 除了 Markdown，還有格式工具列和快速鍵。"
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "85cad1ee2e3c",
+      "t": "Apple Notes：儲存在裝置上的筆記可離線使用；重新連線後，iCloud 筆記會同步。Memos 需要連上執行它的電腦。由其他人開發的手機應用程式 Moe Memos 則可離線使用。"
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "4ffcacba027f",
+      "t": "Memos 會開啟獨立畫布供繪圖，並在你標記副本時保留原始圖片。AFFiNE 的筆工具在它的白板上。在 AFFiNE 的手機和平板應用程式裡，要在「實驗功能」下開啟，你才能在那裡畫圖。"
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "Apple Notes 還會寫出說過的話的文字。Memos 也可以，只要管理員連接 AI 服務。AFFiNE 會錄製會議，但只限 Mac。"
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "Apple Notes 用 iPhone 或 iPad 掃描。其他兩款應用程式可以新增照片。"
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "執行 Memos 伺服器的人可以讀取上面的私人筆記。AFFiNE 在 2026 年 5 月拒絕了新增密碼鎖定區塊的提案。"
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "一位 Memos 使用者回報，他們分享檢查清單的人無法勾選項目。AFFiNE 需要它的雲端或你自己的伺服器。"
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "Apple 的指南指出，Notes 可以匯入一個裝著 Markdown 檔案的資料夾。AFFiNE 的桌面應用程式讓你一次選取多個 Markdown 檔案。Memos 已說明如何還原它自己的備份。"
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "Apple 的指南描述一次匯出一則筆記。Memos 的匯出格式用 Markdown 檔案存筆記，附件則分開檔案。AFFiNE 把單一頁面存成一般檔案；它的桌面應用程式可以備份整個工作空間，備份檔是 AFFiNE 自有的格式。"
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "Apple 列出 iPhone 和 iPad 版 Notes。Memos 在手機瀏覽器中開啟，其他人也為它製作手機應用程式。"
+    },
+    "cmp:apple-notes:row:windows-linux.note": {
+      "h": "654d6e483b49",
+      "t": "Apple Notes：沒有 Windows 或 Linux 應用程式。您可以在瀏覽器中使用 iCloud.com 上的 Notes，變更內容會同步回 Apple 裝置。"
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "Memos 的完整版由你自己執行。Agent-Native 版本則把筆記留在同一部 Mac 上。"
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "373d695d0bd9",
+      "t": "完整版本的 Memos 可在您自己的伺服器上執行。Agent-Native 版本會將筆記保存在一台 Mac 上。AFFiNE 的伺服器版是另一個需要自行安裝的版本，最多十人可免費使用。Apple Notes：無需自行架設伺服器。筆記會儲存在裝置上或 Apple 的 iCloud 中。"
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE 的編輯器是開源的；它的伺服器與桌面應用程式部分原生程式碼則有各自獨立的授權。"
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "b50c502e3da6",
+      "t": "在 iPhone、iPad 與 Mac 之間**保持同步的筆記**。"
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "630f6681455e",
+      "t": "**可靠的共用清單。**多人同時編輯時容易互相干擾。"
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes 和提醒事項就做得很好，在各裝置間運作完美"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "我用它跟妻子共用購物清單這類東西。如果我編輯時她也在編輯，內容就會被弄亂。"
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "0cf1a44064c7",
+      "t": "**時間軸式筆記**，一眼就能看出某件事發生的時間點。"
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "3dd77e599938",
+      "t": "可讓他人勾選的**共用核取清單**，以及更快找到舊筆記的方式。"
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "我最近在用 https://www.usememos.com/，所以這個概念打動了我。這是我第一款全力投入使用的筆記應用程式，它似乎把時間當成一等公民來對待"
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "最近發現，我的 memos 實例上的其他使用者無法編輯我分享給他們的筆記。他們連清單裡的勾選都無法標記"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "我沒有一份所有筆記的完整清單……只有無限捲動中的大卡片。這讓我很難找到我的筆記"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:trial.summary": {
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "64d29b07a0d8",
+      "t": "我們於 2026 年 12 月 26 日，在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，為 Apple Notes 4.13、AFFiNE 0.27.4 和 Memos 26.11.3 計時。每個應用程式都使用同一份虛構的 Markdown 指南，內容約 176,000 字。每一項作業都測量三次，並輪流調整各應用程式的先後順序，採用中間值。落後最快應用程式前 0.1 秒不扣分。我們連續拍攝畫面。Apple Notes 的中位數差距為 19 毫秒，AFFiNE 為 22 毫秒，Memos 為 28 毫秒。12 月 27 日，我們在另一台 Mac mini（M4、16 GB 記憶體、macOS 26.7.4）上再次為 Apple Notes 和 Memos 的貼上時間計時，並交替調整先後順序。這次也將儲存時間計入。AFFiNE 的貼上時間取自 12 月 26 日。我們將內容貼入空白筆記，並等待最後一行出現。Apple Notes 保留了 Markdown 符號，將其視為純文字。AFFiNE 則將文字轉換為已排版的區塊。Memos 在我們點按「儲存」之前，就在編輯器中顯示了清單和核取方塊。Apple Notes 和 AFFiNE 都會自動儲存，因此計時在最後一行出現時結束。對於 Memos，我們加上了從點按「儲存」到已儲存的備忘錄出現在畫面上並完整寫入的時間。我們的指令碼在貼上與點按之間需要約 0.4 秒。當時 Memos 處於閒置狀態，因此未將這段時間計入。若計入，Memos 的總時間將為 1.10 秒，而 Apple Notes 將拿到 99.7 分，評級為 A。要開啟已儲存的筆記，我們在清單中點按該筆記，並等待第一屏文字出現。搜尋時，我們輸入一個只出現一次、位於最後一行的單字。經過早期未計時的嘗試後，我們決定同時等待該行出現並確認找到相符結果。我們在第一張正確畫面靜止 0.2 秒時停止計時，不將這段等待時間計入。Apple Notes 將筆記儲存在 Mac 上。Memos 在同一台 Mac 上透過 Chrome 159.0.8154.113 執行。管理員將每篇備忘錄的上限從 8 KiB 提高到 1,024 KiB，以便容納我們的 933 KiB 指南。Memos 無法在筆記內搜尋，因此我們使用 Chrome 的搜尋功能。AFFiNE 在拒絕連線的代理伺服器後方離線執行。每次在離線狀態下結束 AFFiNE 時，都會在計時結束後當機。我們重新開啟每份已儲存的指南，查看其第一行和最後一行。我們沒有發現任何遺失的工作內容。"
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "fc94dc57e352",
+      "t": "差距很接近：Apple Notes 得到 88.7 分，而 A 級需要 90 分。一次排除一輪貼上測試，結果介於 88.3 到 90.1 之間。"
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "33d74cfd4ab4",
+      "t": "Memos 無法在筆記內搜尋，因此其尋找時間使用 Chrome 的搜尋功能。它的貼上時間包含儲存時間。"
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "2ec995a3e5d4",
+      "t": "AFFiNE 會將貼上的文字轉成格式化區塊。我們離線結束它時每次都當機，但重新開啟時沒有遺失工作。"
+    },
+    "cmp:apple-notes:qa[0][0]": {
+      "h": "7f2f5078ac25",
+      "t": "我的筆記還會留在手機上嗎？"
+    },
+    "cmp:apple-notes:qa[0][1]": {
+      "h": "4530509197de",
+      "t": "**AFFiNE 可以**在 iPhone 和 Android 應用程式中使用，登入後即可操作（這些應用程式主要用來記錄和檢視筆記，桌面版功能較完整）。只有手機能連上執行 Memos 的電腦時，才能在手機瀏覽器中開啟 Memos。"
+    },
+    "cmp:apple-notes:qa[0][2]": {
+      "h": "8ae2babfee54",
+      "t": "AFFiNE 的應用程式"
+    },
+    "cmp:apple-notes:qa[1][0]": {
+      "h": "52621beccf3c",
+      "t": "這些 Apple Notes 替代品是開放原始碼嗎？"
+    },
+    "cmp:apple-notes:qa[1][1]": {
+      "h": "2c6a264775db",
+      "t": "**Memos 是開放原始碼**，AFFiNE 的編輯器也是。AFFiNE 的伺服器和部分原生桌面程式碼使用不同的授權。"
+    },
+    "cmp:apple-notes:qa[1][2]": {
+      "h": "943e2b35df34",
+      "t": "AFFiNE 的授權"
+    },
+    "cmp:apple-notes:qa[2][0]": {
+      "h": "8760f91205cd",
+      "t": "如何匯出 Apple Notes？"
+    },
+    "cmp:apple-notes:qa[2][1]": {
+      "h": "534f470fe29a",
+      "t": "在 Mac 上**一次一則筆記**，可匯出成 PDF 或 Markdown。"
+    },
+    "cmp:apple-notes:qa[2][2]": {
+      "h": "d259d29bd804",
+      "t": "在 Mac 上匯入和匯出筆記"
+    },
+    "cmp:apple-notes:qa[3][0]": {
+      "h": "12b52ec3f56b",
+      "t": "哪個是最好的免費 Apple Notes 替代品？"
+    },
+    "cmp:apple-notes:qa[3][1]": {
+      "h": "31aa97cbff50",
+      "t": "**如果您需要在多部裝置上使用相同的筆記，可以試試 AFFiNE。**它的免費方案可同步三部裝置；Memos 則適合在自己的伺服器上快速記錄筆記。"
+    },
+    "cmp:apple-notes:qa[3][2]": {
+      "h": "1b553d8db552",
+      "t": "AFFiNE 價格"
+    },
+    "cmp:apple-notes:qa[4][0]": {
+      "h": "57a49879a36d",
+      "t": "使用 Memos 需要伺服器嗎？"
+    },
+    "cmp:apple-notes:qa[4][1]": {
+      "h": "5a518045df26",
+      "t": "**您可以在自己的電腦上執行 Memos。**透過 Get 安裝的版本可在一台 Mac 上使用，無需管理伺服器。\n\n匯出後請查看 Downloads，因為 ZIP 檔案可能不會出現。"
+    },
+    "cmp:apple-notes:qa[4][2]": {
+      "h": "4432453aa03f",
+      "t": "應用程式與模組中的 Memos"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "我們沒有在這裡為 Apple Notes 評分，因為我們的測試檢查的是它的筆記經過 AFFiNE 再回來之後的狀況。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "有幾項功能無法確認，無法給出公平的評級。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "我們無法核實足夠的功能，或測試足夠多的匯出筆記，無法為 Apple Notes 給出整體評級。"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**維持運作的人是你自己。**更新前，資料庫和附件的備份很重要，而且匯出會略過帳戶與設定。"
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "適合以 Markdown 檔案儲存在裝置上的免費筆記；它並非開源"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "適合可在裝置間同步的免費開源筆記"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "適合免費的快速筆記與共用清單；它並非開源"
+    },
+    "cmp:apple-notes:add[0].metric": {
+      "h": "f2810856f6fe",
+      "t": "貼上、開啟與剪下超長筆記"
+    },
+    "cmp:apple-notes:add[0].scope": {
+      "h": "e9ccfd145654",
+      "t": "五輪的中位數，剪下為三輪 · Mac · 2026 年 12 月 28 日"
+    },
+    "cmp:apple-notes:add[0].summary": {
+      "h": "bf4993924965",
+      "t": "**Obsidian 貼上與開啟超長筆記的速度最快，並在此獲得唯一的 A。** Apple Notes 開啟它的速度幾乎一樣快，但貼上花費了更長時間。Memos 在這兩項作業上的速度都慢於 Obsidian。這三款應用程式剪下整篇筆記幾乎都在瞬間完成，而 AFFiNE 貼上花費了數分鐘，剪下則花費更久。\n\n各評級均將應用程式與同項測試中最快的應用程式進行比較。Apple Notes 在這裡的分數低於我們另一項測試，因為 Obsidian 貼上的速度更快。"
+    },
+    "cmp:apple-notes:add[0].method": {
+      "h": "289fab2bea9b",
+      "t": "我們於 2026 年 12 月 28 日，在一台配備 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac 上，為 Apple Notes 4.13、Obsidian 1.16.2、AFFiNE 0.27.4 和 Memos 26.11.3 計時。Memos 透過同一台 Mac 上的伺服器在 Chrome 159 中執行。每個應用程式都使用同一份約 176,000 字的虛構 Markdown 指南。我們將內容貼入空白筆記、從清單開啟已儲存的筆記、搜尋最後一行中的單字，並剪下整篇筆記。我們輪流調整各應用程式的先後順序，並採用五輪的中間值，剪下則為三輪。四款應用程式的搜尋時間均不到一秒，因此不計入評級。落後最快應用程式前 0.1 秒不扣分。\n\n當作業結果出現在畫面上並保持靜止時，計時即結束。Apple Notes、Obsidian 和 AFFiNE 都會自動儲存。對於 Memos，我們加上了從點按「儲存」起算的時間，並未計入點按前我們自行的停頓。對於 AFFiNE 長達數分鐘的作業，我們大約每秒檢查一次視窗截圖，因此這些時間可能存在最多一秒的誤差。在其他三項作業完成後，我們選擇了剪下作業，因為搜尋速度太快而無法納入計分。Apple Notes、Obsidian 和 Memos 剪下筆記的時間都在約 0.1 秒左右。\n\n剪下的文字在每個應用程式中均完整無缺。AFFiNE 的純文字複製會遺漏表格，但其格式化複製保留了表格，且當我們將其貼入新的 AFFiNE 頁面時，表格已恢復。AFFiNE 在未登入的情況下保持連線。Obsidian 的搜尋速度有時是其他時候的三倍快，我們尚不清楚原因。我們提高了 Memos 每篇備忘錄的上限，以容納該指南。"
+    }
+  }
+}

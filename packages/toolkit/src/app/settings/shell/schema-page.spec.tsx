@@ -2,7 +2,15 @@
 
 import { act, Suspense, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import type { SettingsSectionDefinition } from "../rows/schema.js";
 import { EMPTY_SETTINGS_BRIDGE } from "./bridge.js";
@@ -26,6 +34,12 @@ const context: SettingsPageContext = {
 describe("schema settings pages", () => {
   let container: HTMLDivElement;
   let root: Root;
+
+  // The page loads its rows lazily. On a busy runner that first import can
+  // outlast the render wait below, so load it before the test starts.
+  beforeAll(async () => {
+    await import("../rows/SettingsSections.js");
+  }, 60_000);
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

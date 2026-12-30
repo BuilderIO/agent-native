@@ -19,7 +19,11 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 
-import { effectiveDuration, parseEdits } from "../app/lib/timestamp-mapping.js";
+import {
+  cutRangesOf,
+  effectiveDuration,
+  parseEdits,
+} from "../app/lib/timestamp-mapping.js";
 import { parseRedactions } from "../app/lib/video-redactions.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -46,7 +50,9 @@ import {
   ownerEmailMatches,
   parseSpaceIds,
 } from "../server/lib/recordings.js";
+import { uncutRecordingQuery } from "../server/lib/uncut-recording-query.js";
 import { profileNameFor } from "../server/lib/user-identities.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import {
   isDefaultLibraryFilter,
   readLibraryFilter,
@@ -226,7 +232,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "List recordings visible to the current user. Supports filtering by view (library/shared/space/archive/trash/all/from-content), folder, space, tag, creation date, visibility, whether you've shared it with anyone, whether a person or an agent made it, where it came from, free-text, and sort. Public/unlisted recordings are discoverable only when owned by or previously viewed by the current user; the shared view returns accessible recordings owned by someone else. Library leaves out Clips uploaded from Agent-Native Content pages unless source or filters asks for them; each such Clip has `contentPageUrl`. Library lists only recordings outside folders until source or filters narrows it; then it looks inside every folder. The from-content view lists those uploads wherever they're filed, for older callers. For the exact list the user sees in Library, pass the filters from their Library link. Read-only: call navigate with view='library' and search='<query>' when showing matching clips in the Library UI.",
+    "List recordings visible to the current user. Supports filtering by view (library/shared/space/archive/trash/all/from-content), folder, space, tag, creation date, visibility, whether you've shared it with anyone, whether a person or an agent made it, where it came from, free-text, and sort. Trash returns only recordings owned by the current user, even when an organization share exists. Public/unlisted recordings are discoverable only when owned by or previously viewed by the current user; the shared view returns accessible recordings owned by someone else. Library leaves out Clips uploaded from Agent-Native Content pages unless source or filters asks for them; each such Clip has `contentPageUrl`. Library lists only recordings outside folders until source or filters narrows it; then it looks inside every folder. The from-content view lists those uploads wherever they're filed, for older callers. For the exact list the user sees in Library, pass the filters from their Library link. Read-only: call navigate with view='library' and search='<query>' when showing matching clips in the Library UI.",
   schema: listRecordingsSchema,
   http: { method: "GET" },
   mcpScript: "read",
@@ -315,6 +321,12 @@ export default defineAction({
     }
 
     if (args.view === "trash") {
+      const email = ctx?.userEmail ?? getRequestUserEmail();
+      whereClauses.push(
+        email
+          ? ownerEmailMatches(schema.recordings.ownerEmail, email)
+          : sql`1 = 0`,
+      );
       whereClauses.push(isNotNull(schema.recordings.trashedAt));
       if (orgId) {
         whereClauses.push(eq(schema.recordings.organizationId, orgId));
@@ -356,9 +368,10 @@ export default defineAction({
     if (searchTerm) {
       const pattern = buildCaseInsensitiveSearchPattern(searchTerm);
       const email = ctx?.userEmail ?? getRequestUserEmail();
-      const canSearchTranscript = email
-        ? sql`(${ownerEmailMatches(schema.recordings.ownerEmail, email)} OR ${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '')`
-        : sql`(${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '')`;
+      const owner = email
+        ? ownerEmailMatches(schema.recordings.ownerEmail, email)
+        : sql`false`;
+      const canSearchTranscript = sql`(${owner} OR (${uncutRecordingQuery(schema.recordings.editsJson)} AND (${schema.recordings.visibility} <> 'public' OR ${schema.recordings.password} IS NULL OR ${schema.recordings.password} = '')))`;
       whereClauses.push(
         sql`(lower(${schema.recordings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.recordings.description}) LIKE ${pattern} ESCAPE '\\' OR (${canSearchTranscript} AND EXISTS (SELECT 1 FROM ${schema.recordingTranscripts} rt WHERE rt.recording_id = ${schema.recordings.id} AND lower(rt.full_text) LIKE ${pattern} ESCAPE '\\')))`,
       );
@@ -618,15 +631,23 @@ export default defineAction({
       );
     }
 
+    const callerEmail = (ctx?.userEmail ?? getRequestUserEmail())
+      ?.trim()
+      .toLowerCase();
     const recordings = rows.map((row) => {
       const r = row.recording;
       const edits = parseEdits(r.editsJson);
+      const held =
+        (!callerEmail ||
+          !r.ownerEmail ||
+          callerEmail !== r.ownerEmail.trim().toLowerCase()) &&
+        viewerCuts(r.editsJson, r.ownerEmail) !== "original";
       return {
         id: r.id,
         title: r.title,
         titleSource: r.titleSource,
-        sourceAppName: r.sourceAppName,
-        sourceWindowTitle: r.sourceWindowTitle,
+        sourceAppName: held ? null : r.sourceAppName,
+        sourceWindowTitle: held ? null : r.sourceWindowTitle,
         description: r.description,
         // A screenshot card has no duration, play affordance or transcript,
         // so the grid has to be able to tell the two apart.
@@ -662,7 +683,12 @@ export default defineAction({
         hasCamera: Boolean(r.hasCamera),
         width: r.width,
         height: r.height,
-        ...resolveListRecordingMedia(r, args.includeMedia),
+        ...resolveListRecordingMedia(r, args.includeMedia && !held),
+        // Stitching re-encodes the stored media, so it needs the cuts and the
+        // media revision it can prove the export still matches.
+        ...(args.includeMedia && args.view === "library"
+          ? { cuts: cutRangesOf(edits), mediaUpdatedAt: r.mediaUpdatedAt }
+          : {}),
         transcriptStatus: row.transcriptStatus ?? null,
         transcriptHasText: Number(row.transcriptHasText ?? 0) > 0,
         ...(contentPages.has(r.id)

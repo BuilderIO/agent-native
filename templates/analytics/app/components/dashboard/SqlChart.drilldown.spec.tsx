@@ -524,4 +524,79 @@ describe("SqlChart drilldown clicks", () => {
 
     expect(onDatumClick).toHaveBeenCalledWith({ x: "visit", value: 100 });
   });
+
+  it("opens a metric tile's drill-down with its number and no point", async () => {
+    const onDatumClick = vi.fn<(datum: ChartDatum) => void>();
+
+    await act(async () => {
+      root.render(
+        <SqlChart
+          panel={{
+            id: "weekly-signups",
+            title: "Weekly signups",
+            sql: "SELECT signups FROM weekly",
+            source: "first-party",
+            chartType: "metric",
+            width: 1,
+            config: { yKey: "signups" },
+          }}
+          onDatumClick={onDatumClick}
+          resultOverride={{ rows: [{ signups: 4820 }] }}
+        />,
+      );
+    });
+
+    const tile = container.querySelector<HTMLButtonElement>(
+      'button[title="sqlDashboard.metricShowRows"]',
+    );
+    expect(tile).not.toBeNull();
+    await act(async () => tile?.click());
+
+    expect(onDatumClick).toHaveBeenCalledWith({ x: "", value: 4820 });
+  });
+
+  it("exports a chart's query rows as CSV and marks a cut-short result", async () => {
+    const handlers: ((() => void) | null)[] = [];
+    const blobs: Blob[] = [];
+    const createObjectURL = URL.createObjectURL;
+    const revokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = (blob: Blob) => {
+      blobs.push(blob);
+      return "blob:chart";
+    };
+    URL.revokeObjectURL = () => {};
+    try {
+      await act(async () => {
+        root.render(
+          <SqlChart
+            panel={panel("line")}
+            onExportCsvChange={(handler) => handlers.push(handler)}
+            resultOverride={{
+              rows: [
+                { day: "2026-10-15", template: "clips", count: 3 },
+                { day: "2026-10-15", template: "mail", count: 2 },
+              ],
+              truncated: true,
+            }}
+          />,
+        );
+      });
+
+      const exportCsv = handlers[handlers.length - 1];
+      expect(exportCsv).toBeTypeOf("function");
+      exportCsv?.();
+
+      expect(await blobs[0]?.text()).toBe(
+        [
+          "day,template,count",
+          "2026-10-15,clips,3",
+          "2026-10-15,mail,2",
+          "sqlDashboard.chartCsvIncomplete,,",
+        ].join("\n"),
+      );
+    } finally {
+      URL.createObjectURL = createObjectURL;
+      URL.revokeObjectURL = revokeObjectURL;
+    }
+  });
 });

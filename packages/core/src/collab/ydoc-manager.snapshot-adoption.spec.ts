@@ -98,9 +98,12 @@ async function setUp(docId: string) {
     },
   };
   const emit = vi.fn();
+  const transaction = <T>(fn: (tx: typeof exec) => Promise<T>) => fn(exec);
   vi.doMock("../db/client.js", () => ({
+    dbOpTimeoutMs: () => 8_000,
     getEnclosingTransactionDbExec: () => undefined,
-    getDbExec: () => exec,
+    insideDbTransactionCallback: () => false,
+    getDbExec: () => ({ ...exec, transaction }),
   }));
   vi.doMock("../db/ddl-guard.js", () => ({
     ensureColumnExists: vi.fn().mockResolvedValue(undefined),
@@ -370,6 +373,29 @@ it("does not put a live edit in twice when a proposal lacks it", async () => {
   } finally {
     typing.destroy();
     lagging.destroy();
+    manager.releaseDoc(docId);
+    await pglite.close();
+  }
+});
+
+it("publishes nothing when a required pre-adoption write fails", async () => {
+  const docId = "adopt:failed-backup";
+  const { pglite, emit } = await setUp(docId);
+  const manager = await import("./ydoc-manager.js");
+  try {
+    await expect(
+      manager.adoptSnapshotOnce(docId, proposal(10), "revision-2", {
+        beforeCommit: async (current) => {
+          expect(xmlBody(current)).toBe("<paragraph>Alpha</paragraph>");
+          throw new Error("History unavailable");
+        },
+      }),
+    ).rejects.toThrow("History unavailable");
+    expect(emit).not.toHaveBeenCalled();
+    expect(xmlBody(await manager.getState(docId))).toBe(
+      "<paragraph>Alpha</paragraph>",
+    );
+  } finally {
     manager.releaseDoc(docId);
     await pglite.close();
   }

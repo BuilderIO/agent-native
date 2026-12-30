@@ -476,12 +476,18 @@ test("the Screen panel's segments and size fields fit it on every device kind", 
       `${DEVICE_PANEL} [data-design-interact-device-kind] [aria-label="${label}"]`,
     );
   const measure = () =>
-    page.evaluate((panelSelector) => {
+    page.evaluate(async (panelSelector) => {
       const panel = document.querySelector<HTMLElement>(panelSelector);
       const control = panel?.querySelector<HTMLElement>(
         "[data-design-interact-device-kind]",
       );
       if (!panel || !control) return null;
+      // The selection thumb springs past the last segment before settling.
+      await Promise.all(
+        control
+          .getAnimations({ subtree: true })
+          .map((animation) => animation.finished),
+      );
       return {
         panelRight: panel.getBoundingClientRect().right,
         controlRight: control.getBoundingClientRect().right,

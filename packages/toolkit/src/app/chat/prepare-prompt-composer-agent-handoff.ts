@@ -1,10 +1,13 @@
 import { isPersistableAttachmentReferenceUrl } from "@agent-native/agentkit/protocol";
 import type { AgentChatMessage } from "@agent-native/core/client/agent-chat";
 
-import { MAX_ESTIMATED_BODY_BYTES } from "../../composer/attachment-accept.js";
-import { isPastedTextAttachmentName } from "../../composer/pasted-text.js";
+import {
+  MAX_ESTIMATED_BODY_BYTES,
+  rasterImageContentType,
+} from "../../composer/attachment-accept.js";
+import { isPastedTextFile } from "../../composer/pasted-text.js";
 
-function readFile(file: File): Promise<string> {
+function readFile(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () =>
@@ -40,11 +43,7 @@ async function prepareHandoff(
         );
       if (hasDurableContent) pending.delete(value.file);
       else {
-        if (
-          !isPastedTextAttachmentName(value.file.name) ||
-          pending.has(value.file)
-        )
-          pending.add(value.file);
+        if (!isPastedTextFile(value.file)) pending.add(value.file);
         continue;
       }
     }
@@ -103,13 +102,21 @@ async function prepareHandoff(
     throw Object.assign(new Error("upload_too_large"), {
       code: "upload_too_large",
     });
-  for (const file of pending)
+  for (const file of pending) {
+    const contentType =
+      (file.type.startsWith("image/") ? null : rasterImageContentType(file)) ??
+      (file.type || "application/octet-stream");
     attachments.push({
-      type: file.type.startsWith("image/") ? "image" : "file",
+      type: contentType.startsWith("image/") ? "image" : "file",
       name: file.name,
-      contentType: file.type || "application/octet-stream",
-      data: await readFile(file),
+      contentType,
+      data: await readFile(
+        contentType === file.type || !contentType.startsWith("image/")
+          ? file
+          : file.slice(0, file.size, contentType),
+      ),
     });
+  }
   return attachments.length ? { attachments } : {};
 }
 

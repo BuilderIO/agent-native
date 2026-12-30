@@ -1,0 +1,692 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "4e7e038a1c4c",
+      "t": "Reseña de Compositor 2027: ¿Puede sustituir a Photoshop?"
+    },
+    "rev:compositor:edition": {
+      "h": "eb94f945afd4",
+      "t": "Revisado en diciembre de 2026 · Apple silicon, macOS 26 o posterior"
+    },
+    "rev:compositor:intro": {
+      "h": "e0c9a210c64f",
+      "t": "Un cartel que hoy ya está listo para imprimir quizá necesite **otra ronda de retoques en Photoshop** el mes que viene. ¿Se conservarán los colores, las letras y las capas al abrirlo y volverlo a guardar?"
+    },
+    "rev:compositor:choice": {
+      "h": "8b24839d118a",
+      "t": "Una alternativa gratuita y de código abierto a Photoshop"
+    },
+    "rev:compositor:reason": {
+      "h": "0114cd63a590",
+      "t": "Compositor mantiene el lienzo despejado y permite editar el texto en sus propios proyectos. Necesita un Mac con chip de Apple y macOS 26 o posterior."
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "¿Qué tal se compara Compositor con Photoshop?"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "t": "**La barra de herramientas y la pila de capas de Photoshop son fáciles de encontrar.** Seleccione un titular y verá su tamaño y alineación encima del lienzo."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "Mover elementos por un cartel resulta muy parecido a Photoshop, y es fácil localizar las capas en el panel. Use Import en lugar de Open Project para abrir un archivo PSD."
+    },
+    "rev:compositor:snag": {
+      "h": "53d43ce69290",
+      "t": "Compositor te avisa cuando convierte Smart Objects en capas de imagen normales, así que sustituir un logotipo en varias maquetas se vuelve un trabajo manual."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "cambiar-una-palabra-en-un-proyecto-guardado-de-compositor"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "7219ca0633f1",
+      "t": "**El proyecto conserva más capas editables que el PSD.** Compositor te permite editar el texto, las capas, las máscaras y los ajustes de color, pero una copia en Photoshop convierte el texto en píxeles y elimina capas de ajuste como Curves."
+    },
+    "rev:compositor:takeaway": {
+      "h": "7e782bdd8bb4",
+      "t": "**Elige Compositor para crear tus propios gráficos en Mac** si tienes Apple silicon y macOS 26 o posterior. Reutiliza el mismo proyecto .comp para cada portada de pódcast o cartel de gira y exporta un PNG nuevo.\n\n**Los clientes pueden perder capas editables.** Compositor convierte el texto en píxeles al exportar a PSD, elimina las capas de ajuste y aplana los Smart Objects, y los colores o las letras pueden cambiar al importar.\n\n**Quédate con Photoshop si intercambias PSD con capas** o dependes de acciones, paneles UXP o un Mac antiguo. Si necesitas Windows, Linux o un editor en el navegador, prueba PhotoCraft."
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor es ideal si tiene un Mac reciente, quiere un editor de fotos sencillo y suele compartir las imágenes terminadas. Siga usando Photoshop si intercambia archivos PSD con capas."
+    },
+    "rev:compositor:v.intro": {
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** es una buena opción para retoques rápidos de fotos en un Mac con Apple silicon. Quédate con Photoshop si un cliente necesita editar el texto en tu PSD."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "62e667f35c5d",
+      "t": "**Reutilice un proyecto para una serie de carteles.** Los titulares y las capas se mantienen editables al volver a abrirlo, así que puede cambiar la fecha y exportar una imagen nueva."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "9bbd03d147cf",
+      "t": "**La foto ocupa casi toda la ventana.** Seleccione un titular y verá su tamaño y alineación justo encima del lienzo."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "6ee78a735e58",
+      "t": "**Quitó más fondo que PhotoCraft.** Photoshop conservó más plumas finas y vaporosas del búho."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "3cae72f0a8bf",
+      "t": "**Los colores pueden cambiar y las letras pueden desaparecer.** Las sombras verdes se volvieron amarillas en nuestra foto del Hubble, y el nombre de una ciudad perdió su última letra tanto en pantalla como en la imagen exportada."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "d13ab6d0535e",
+      "t": "**Un PSD puede perder el texto editable.** Al devolver nuestro cartel como PSD, el texto se convirtió en píxeles, y un logotipo repetido en un Smart Object hay que reemplazarlo a mano."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "d5f911130579",
+      "t": "**Necesita un Mac con chip de Apple y macOS 26 o posterior.** No hay una versión oficial para Windows ni Linux, pero puede usar PhotoCraft gratis en un navegador."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "La foto de un lago alpino abierta en Compositor, con la barra de herramientas y el panel Layers a la vista"
+    },
+    "rev:compositor:perf": {
+      "h": "83e45d2b5490",
+      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft conservó los Smart Objects en ambas muestras pequeñas que probamos."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "Usamos Compositor 2.1.1 para los PSD de muestra y sus copias guardadas, los recortes, la eliminación de objetos, la foto espacial y el nombre de la ciudad. Nuestra copia funcionó sin conexión, con las comprobaciones de actualización y el acceso a los ajustes de ChatGPT y Claude desactivados."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "También intentamos abrir 10 archivos de Pixelmator Pro (.pxd) publicados en Compositor 2.1.1 en un Mac con Apple silicon; ninguno se abrió. Usamos la versión 1.9.5 sin esas limitaciones para mover el sol, enviar el póster de vuelta a Photoshop y volver a abrir un proyecto guardado."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "50bcea770e22",
+      "t": "Usamos plantillas gratuitas de Photoshop de dos sitios de diseño con la versión web de PhotoCraft 0.24.6 y Compositor 1.9.5. Comparamos el aspecto de cada plantilla en la app y en Photoshop. Después, hicimos una edición en la app, guardamos un PSD y lo comparamos en Photoshop con la misma edición hecha allí. Un script comprobó que cada edición estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app había usado cada una. Cuando no coincidían, decidía un tercero. Pensábamos usar 20 plantillas, pero solo 19 cumplían los requisitos de la prueba. Una descarga superaba nuestro límite habitual de 100 MB. Tras descartar otras, subimos el límite a 250 MB para incluirla. Principales problemas de las plantillas que fallaron en Compositor: textura, luz o sombreado ausentes o más planos (7) y colores claramente distintos (2)."
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "13bf3a279762",
+      "t": "Los archivos de muestra pequeños no cuentan para la nota. Compositor abrió 23 de los 26 PSD de muestra. Excluimos los tres archivos de 32 bits que no pudo abrir y una mesa de trabajo. De los 22 que comparamos, diez se veían bien en Compositor. Añadimos una capa vacía a esos diez y exportamos los PSD. Un script los volvió a abrir en Photoshop. Nueve seguían viéndose bien con la edición aplicada, aunque cinco eran menos editables. Permitimos una diferencia de hasta ocho niveles por canal de color, en una escala de 0 a 255."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Compartir archivos con Photoshop"
+    },
+    "rev:compositor:compat.body": {
+      "h": "9b3208c0a55e",
+      "t": "**Una importación puede cambiar sin avisar.** Compositor enumeró la mayoría de los problemas, pero no avisó cuando un archivo que combinaba recorte y modos de fusión cambió."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "Ver los 26 resultados"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Qué debe tener en cuenta"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "edc759a9b4ab",
+      "t": "**Un PSD puede verse bien y aun así perder capas editables.** El formato de proyecto propio de Compositor mantiene el texto editable."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "0a0bf2aa3b9c",
+      "t": "Cada uno de los 22 PSD pequeños aísla una función de Photoshop. Excluimos tres archivos de 32 bits y una mesa de trabajo de los 26 originales."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "10 de 19 aprobadas"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "5cc0634f7def",
+      "t": "**Siete plantillas perdieron textura o sombreado** y dos cambiaron de color. Diez de 19 conservaron su aspecto y nuestra edición en ambas apps."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "10 de 22 se veían bien"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "d2be943d7419",
+      "t": "**Algunos ajustes no tuvieron efecto.** Compositor omitió las capas Brightness/Contrast, Exposure, Invert y Threshold, y Curves no produjo ninguna diferencia visible."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "9 de 10 se veían bien"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "ddaeb00b6d86",
+      "t": "Cinco de las nueve copias que se veían bien en Photoshop eran más difíciles de editar, aunque solo habíamos añadido una capa vacía. En un póster aparte, Compositor **convirtió el texto en píxeles**."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "Sigue siendo editable"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "e137d6ce385d",
+      "t": "Pudimos seguir editando los titulares y las capas después de volver a abrir el proyecto."
+    },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "Rechazó los 10 que probamos"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor no puede abrir archivos PXD.** Pixelmator Pro puede exportar un PNG o un PSD en su lugar."
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "3dfb237b5140",
+      "t": "¿Puedo seguir editando un póster con capas?"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor es adecuado para gráficos con capas en Mac que se guardan en su propio formato .comp.** Los titulares, las capas y las máscaras siguen siendo editables al volver a abrir un proyecto y, en nuestra prueba de velocidad en Mac, abrió y exportó un archivo grande con capas más rápido que PhotoCraft."
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "0fb133acc3d5",
+      "t": "Los usuarios del rastreador de errores dicen que cambiar el tamaño de la fuente o el interletraje a veces cambiaba toda la capa cuando seleccionaban solo unas palabras. Otros tuvieron problemas para borrar una selección, cambiar de capa o usar atajos de teclado en teclados que no sean en inglés."
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor tampoco puede ejecutar acciones de Photoshop ni cargar complementos UXP, y convierte los objetos inteligentes importados en píxeles normales. En Agent-Native, el mod opcional Compare edits añade un separador de antes y después a las imágenes guardadas o a las vistas previas de Quick Look de archivos .comp."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "¿Qué tal quedan los recortes?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "19296a05b1a4",
+      "t": "**Nuestro recorte tenía los bordes irregulares.** Compositor eliminó casi todo el fondo, pero dejó un resto entre las plumas de las orejas del búho y un borde dentado alrededor de la cara."
+    },
+    "rev:compositor:story:cutouts.b[1].t[0]": {
+      "h": "2f1edff9af18",
+      "t": "La opción Advanced suavizó el borde, pero dejó la mancha. PhotoCraft conservó más fondo en la misma foto, mientras que Photoshop mantuvo más plumas finas y es la mejor opción para pelo o pelaje."
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un búho recortado limpiamente en Photoshop, con su máscara de capa visible en el panel Propiedades"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "un clic"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "El mismo búho recortado en Compositor, con una mancha de fondo entre las plumas de la oreja izquierda"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Eliminar fondo, Básico"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "8f4852c6f8a1",
+      "t": "¿Puede ChatGPT o Claude editar las capas de mi proyecto?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "350bb4a74ca6",
+      "t": "La app para Mac de Compositor incluye código que permite a un asistente inspeccionar y editar capas mediante MCP, aunque no lo hemos probado con ChatGPT ni con Claude. **La versión de Agent-Native desactiva la automatización mediante MCP.**"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "t": "La app estándar para Mac tiene "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "permiso para cambiar la carpeta de ajustes de ChatGPT y leer algunos ajustes de Claude"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "t": ". La app usa esos permisos para los botones "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
+      "h": "beca264a1f45",
+      "t": "Connect de Settings"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "c494bb2e1e11",
+      "t": "Puedes hacer todo lo demás de esta reseña sin conectar ninguno de los dos. La versión de Agent-Native usa una carpeta de ajustes privada, aunque macOS aún puede compartir archivos recientes con otras copias de Compositor."
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "¿Puede eliminar un objeto de una foto?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "8feb682a9c1f",
+      "t": "**Los objetos pequeños sobre un fondo suave son más fáciles de eliminar.** Ambas estrellas brillantes desaparecieron limpiamente de nuestra foto de nebulosa."
+    },
+    "rev:compositor:story:removing-objects.b[1].t[0]": {
+      "h": "7012530331dc",
+      "t": "Al quitar un autobús quedó un suelo convincente, pero la colina terminaba de golpe y el cielo tenía una mancha clara. El relleno de Photoshop requiere menos retoques si hace este tipo de trabajo a menudo."
+    },
+    "rev:compositor:story:removing-objects.b[2].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un autobús abandonado en el desierto, delineado con el Lazo en Compositor"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "El autobús sustituido por suelo desértico en Photoshop"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "El autobús sustituido por suelo desértico en Compositor, con una colina cortada bruscamente y una mancha clara en el cielo"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "¿Qué formato debería usar para un diseño que voy a actualizar?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**Conserva el proyecto de Compositor.** Al exportar a PSD, un titular puede convertirse en una imagen, así que quizá haya que volver a maquetarlo en Photoshop."
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "Compara las letras"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "¿Por qué cambiaron los colores al importar un PSD?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**Una capa de ajuste puede comportarse de forma distinta en otro editor.** Nuestra imagen de Hubble conservó todas sus capas, pero los colores cambiaron en cuanto la abrimos. Compara tu diseño con una exportación de referencia de Photoshop."
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "Compara los colores"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "¿Puede Compositor abrir un archivo de Photoshop en un Mac?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**Usa Importar para abrir un PSD.** Compositor importó las cinco capas del póster de viajes original, pero los diseños más complejos perdieron las capas de ajuste y los objetos inteligentes editables."
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "Mira el póster importado"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "¿Necesito un Mac nuevo para usar Compositor?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**Necesitas Apple silicon y macOS 26 o posterior.** Eso deja fuera a los Mac con Intel, aunque una versión anterior de Photoshop todavía funcione en el tuyo."
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "Consulta los requisitos de la app"
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "9c86e2ec5b35",
+      "t": "**Herramientas profesionales de edición**, incluido Generative Fill para retoques rutinarios."
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "cd485ae24534",
+      "t": "**Menús más sencillos y un precio más bajo.**"
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "Por mi experiencia, las funciones de IA de Photoshop son las mejores y me vienen bien constantemente para todo tipo de retoques."
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News, 11 de abril de 2025"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "Volví a probar Photoshop brevemente por las funciones de IA generativa y fue lento, poco fiable y se cerró varias veces."
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News, 8 de julio de 2024"
+    },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor abrió 23 de nuestros 26 PSD de muestra y rechazó los tres archivos de 32 bits. Omitió algunos ajustes de color y representó otros de forma distinta a Photoshop."
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "Ambos admiten máscaras de capa. Compositor importa las máscaras de capa de Photoshop y conserva sus ajustes de vínculo."
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "El código de Compositor lee los ajustes de Curvas, pero en nuestro archivo de muestra no produjeron ningún cambio visible. Además, al exportar archivos PSD, omite las capas de ajuste."
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "cbbdae994797",
+      "t": "Una capa de filtro de Desenfoque gaussiano siguió siendo editable después de guardar, cerrar y volver a abrir el archivo en Compositor 2.2.1 para Mac. Solo probamos ese filtro. Los objetos inteligentes de Photoshop importados se convierten en capas de píxeles."
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop permite volver a las instantáneas desde el panel History. Compositor conserva el historial de deshacer durante la sesión actual."
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop incluye View > Quick Compare. En Agent-Native, el mod opcional Compare edits añade un separador deslizante entre dos imágenes guardadas o vistas previas de proyectos."
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor conserva las máscaras al exportar a PSD, pero convierte el texto en píxeles, así que no se puede volver a editar el texto en Photoshop."
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop ejecuta conjuntos de acciones .atn para procesar archivos en lote. Compositor no puede ejecutar acciones de Photoshop."
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop permite usar paneles de complementos UXP. Compositor no puede ejecutar paneles UXP de Photoshop."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45eb3791b87",
+      "t": "¿Se conservarán los colores de Photoshop al cambiar de programa?"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "bef1be746956",
+      "t": "**Las 12 capas sobrevivieron, pero los colores cambiaron.** En nuestra foto de la nebulosa, las sombras verdes se volvieron amarillo mostaza y la exportación no contenía nada de azul.\n\nCompositor nos avisó de que los ajustes podrían verse diferentes."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "656caf8e5e06",
+      "t": "¿Caben las letras de mi póster?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "bfedb0dcad0f",
+      "t": "**Los nombres de nuestras ciudades perdieron su última letra.** Compositor mostró NICE como NIC y LYON como LYO en pantalla y en la exportación, incluso con la fuente instalada.\n\nPhotoshop y PhotoCraft mostraron ambas palabras completas."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "3fe96e08a4bf",
+      "t": "Al ensanchar nuestro cuadro de texto recuperamos la última letra, pero tuvimos que volver a centrar la palabra."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "Compare las capas de texto y las exportaciones"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "El plan Fotografía de Adobe incluye Photoshop y Lightroom por **$19.99 al mes** en EE. UU., con facturación mensual y compromiso anual.\n\nSi mantienes ese plan para usar Lightroom, cambiar de editor de fotos no te ahorra nada. Precios consultados en diciembre de 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Compara alternativas gratuitas a Photoshop"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "La misma fotografía de un lago alpino abierta en Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Una puesta de sol en Photoshop con las propiedades de Curvas abiertas"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Póster de la Riviera con las mismas capas en Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "para editar en el navegador sin instalar nada"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "para dibujar y pintar en digital"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "6067ec3fa046",
+      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 28 de diciembre de 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "379077ebf2a4",
+      "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Cronometramos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra a continuación."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "Los archivos de prueba solo tenían capas de imagen sencillas."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo cronometramos y cada ronda"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "¿Hasta qué punto coinciden los colores?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Las tres apps para Mac conservaron las 12 capas de esta fotografía del Hubble. Solo dos conservaron sus colores. Photoshop reprodujo el original exactamente y apenas pudimos distinguir la versión de PhotoCraft. Compositor volvió amarilla la nebulosa. Todos los píxeles de su PNG tenían un valor de azul de cero."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Nubes verdes y doradas en la Nebulosa del Insecto, idénticas al original en Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Las mismas sombras verdes y luces doradas en PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Las nubes y las sombras se vuelven amarillas en Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Ver las dos pruebas de color"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "¿Puedes seguir editando una plantilla de Photoshop?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Un póster de viaje debería ser fácil de reutilizar. Cambia la ciudad y conserva el diseño. Al cambiar Nice por Lyon en las apps para Mac, Photoshop y PhotoCraft exportaron el nombre completo. El PNG de Compositor se quedó en LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Una fuente que falta también puede cambiar una composición en Photoshop. En este caso, Arial Bold estaba instalada en el mismo Mac para las tres apps. El PSD de PhotoCraft mantuvo el nombre editable en Photoshop. Compositor 1.9.5 lo convirtió en una imagen, con la letra que faltaba incluida."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Póster de viaje de la Riviera con NICE sobre la fecha, debajo de las colinas y del sol poniente"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Descargar el póster editable (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON centrado sobre la fecha en Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Las cuatro letras de LYON sobre la fecha en PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "En Compositor solo aparece LYO sobre la fecha"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Compara la tipografía original y las exportaciones"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Capas y objetos inteligentes"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Si un cliente necesita cambiar la foto de un producto la semana que viene, un objeto inteligente conserva la ilustración original dentro de la composición. En los dos pequeños archivos de muestra con objetos inteligentes, PhotoCraft los mantuvo como objetos inteligentes. Compositor los convirtió en capas de imagen normales. Aún puedes mover las imágenes, pero pierdes el vínculo con los originales."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Ver los resultados de los archivos"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "¿Qué recorte conserva las plumas más finas?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop conservó de una sola pasada las plumas finas alrededor de la cara del búho. **PhotoCraft dejó gran parte del fondo en su sitio.** Dibujar un recuadro alrededor del búho ayudó, pero recortó las plumas finas. Compositor eliminó casi todo el fondo, pero dejó un borde fino y una mancha entre las plumas de las orejas. Estas son las apps para Mac, PhotoCraft 0.24.6 y Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un búho recortado limpiamente en Photoshop, con su máscara de capa visible en el panel Propiedades"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "El mismo búho en PhotoCraft después de un solo clic, con la mayor parte del fondo aún alrededor"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con fondo detrás de la cabeza y entre las orejas"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "El mismo búho recortado en Compositor, con una mancha de fondo entre las plumas de la oreja izquierda"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "¿Cuánto trabajo queda después de eliminar un objeto grande?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Fíjate en la ladera detrás del autobús.** El desierto de Photoshop resulta bastante creíble. Compositor cortó la colina de forma brusca y emborronó el cielo. PhotoCraft repitió zonas de roca y dejó un contorno que hay que limpiar. En las tres apps para Mac, las estrellas pequeñas y brillantes sobre un fondo suave quedaron bien recortadas."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un autobús abandonado en el desierto, perfilado con el Lazo en Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "El autobús sustituido por suelo desértico en Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "El autobús sustituido por suelo desértico en Compositor, con una colina cortada bruscamente y una zona de cielo pálida y emborronada"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "El autobús cubierto de roca tosca y repetida en PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "En un ejemplo asombroso del poder del desarrollo moderno de código abierto, pedí que se añadieran las capas de filtro (como las capas de ajuste, pero para desenfoques y enfoque) y se añadieron a la aplicación en un día."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "Parece que el desarrollador ha decidido específicamente no dar soporte a Sequoia OS 15.x, así que Compositor no se ejecutará en mi iMac M1 ahora mismo, a pesar de ser un binario universal."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "da5df6de8837",
+      "t": "Mantuvimos los ajustes predeterminados para el recorte y la eliminación de objetos. También probamos Advanced para el recorte. En la nota de funciones, una herramienta que solo funciona en parte cuenta la mitad."
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Pasos y resultados"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "El póster de Riviera se abre en Compositor con cinco capas separadas."
+    }
+  }
+}

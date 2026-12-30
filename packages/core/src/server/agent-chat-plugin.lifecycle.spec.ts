@@ -20,17 +20,32 @@ vi.mock("./framework-request-handler.js", async (importOriginal) => {
   return {
     ...actual,
     awaitBootstrap: () => lifecycle.bootstrap,
-    getH3App: (nitroApp: any) => nitroApp.h3App,
+    getH3App: (nitroApp: TestNitroApp) =>
+      nitroApp.gate ? actual.getH3App(nitroApp.gate) : nitroApp.h3App,
     markDefaultPluginProvided: vi.fn(),
     trackPluginInit: (
-      _nitroApp: any,
+      nitroApp: TestNitroApp,
       promise: Promise<void>,
       options?: { paths?: string[] },
     ) => {
       lifecycle.initPromises.push(promise);
       lifecycle.gatedPaths.push(options?.paths ?? []);
+      if (nitroApp.gate) {
+        actual.trackPluginInit(nitroApp.gate, promise, options);
+      }
     },
   };
+});
+
+vi.mock("../deploy/route-discovery.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../deploy/route-discovery.js")>();
+  return { ...actual, getMissingDefaultPlugins: vi.fn(async () => []) };
+});
+
+vi.mock("./auth.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./auth.js")>();
+  return { ...actual, getSession: vi.fn(async () => null) };
 });
 
 vi.mock("../settings/store.js", async (importOriginal) => {
@@ -90,6 +105,12 @@ vi.mock("./social-og-image.js", () => ({
 
 import { RECURRING_JOBS_SWEEP_PATH } from "../jobs/scheduler-dispatch.js";
 import { createAgentChatPlugin } from "./agent-chat-plugin.js";
+
+interface TestNitroApp {
+  h3App: ReturnType<typeof createApp>;
+  /** When set, routes and startup waits go through the real readiness gate. */
+  gate?: { h3: ReturnType<typeof createApp> };
+}
 
 interface TestHooks {
   hook(name: string, callback: () => void | Promise<void>): void;
@@ -198,6 +219,58 @@ describe("agent chat plugin Nitro lifecycle", () => {
   it("holds a scheduler's sweep request until initialization registers its handlers", async () => {
     await initializeGeneration();
     expect(lifecycle.gatedPaths.at(-1)).toContain(RECURRING_JOBS_SWEEP_PATH);
+  });
+
+  it("holds a WebMCP manifest request until agent chat has started", async () => {
+    let releaseBootstrap!: () => void;
+    lifecycle.bootstrap = new Promise<void>((resolve) => {
+      releaseBootstrap = resolve;
+    });
+    const h3App = createApp();
+    const nitroApp = {
+      h3App,
+      gate: { h3: h3App },
+      hooks: createTestHooks(),
+    };
+    openedApps.push(nitroApp);
+    void createAgentChatPlugin({
+      actions: () => ({
+        "list-docs": {
+          tool: {
+            description: "List docs",
+            parameters: { type: "object", properties: {} },
+          },
+          run: async () => "",
+          http: false,
+          requiresAuth: false,
+          readOnly: true,
+          publicAgent: { expose: true, readOnly: true, requiresAuth: false },
+        },
+      }),
+      a2aAgentDelegation: false,
+      frameworkTools: "minimal",
+      leanPrompt: true,
+      mcp: { enabled: false },
+    })(nitroApp);
+
+    let answered = false;
+    const pending = Promise.resolve(
+      h3App.fetch(
+        new Request("http://example.test/_agent-native/webmcp/manifest"),
+      ),
+    ).then((response) => {
+      answered = true;
+      return response;
+    });
+    try {
+      await vi.advanceTimersByTimeAsync(10);
+      expect(answered).toBe(false);
+    } finally {
+      releaseBootstrap();
+    }
+    const response = await pending;
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain("list-docs");
   });
 
   it("advertises server-enforced submission deadlines without caching", async () => {

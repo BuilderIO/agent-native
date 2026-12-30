@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "playwright": "^1.66.1"
+  },
+  "type": "module"
+}

@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
+import { prepareBundles, stageBundles } from "./ci-tsup-cache.ts";
 import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 type PrebuildMode = "agentkit-acceptance" | "dev" | "postinstall";
@@ -189,7 +190,10 @@ const targets: PackageTarget[] = [
     id: "pinpoint",
     name: "@agent-native/pinpoint",
     dir: "packages/pinpoint",
-    expectedOutputs: exportedDistOutputs("packages/pinpoint"),
+    expectedOutputs: [
+      ...exportedDistOutputs("packages/pinpoint"),
+      "dist/cli.js",
+    ],
   },
   {
     id: "scheduling",
@@ -310,8 +314,14 @@ const modeSelection = modeTargets[mode].map((id) => {
   if (!target) throw new Error(`Unknown prebuild target: ${id}`);
   return target;
 });
-const isInstalled = (target: PackageTarget) =>
-  existsSync(path.join(target.dir, "node_modules"));
+// The CI dist cache restores node_modules/.cache, so that alone doesn't mean pnpm installed the package.
+const isInstalled = (target: PackageTarget) => {
+  const modules = path.join(target.dir, "node_modules");
+  return (
+    existsSync(modules) &&
+    readdirSync(modules).some((entry) => entry !== ".cache")
+  );
+};
 const selectedTargets =
   mode === "postinstall" ? modeSelection.filter(isInstalled) : modeSelection;
 const skippedTargets = modeSelection.filter(
@@ -327,13 +337,50 @@ if (skippedTargets.length > 0) {
 }
 if (selectedTargets.length === 0) process.exit(0);
 
+const docsWorkspaceSha = process.env.AGENT_NATIVE_DOCS_WORKSPACE_SHA;
+if (
+  mode === "postinstall" &&
+  process.env.GITHUB_ACTIONS === "true" &&
+  docsWorkspaceSha &&
+  /^[0-9a-f]{40}$/.test(docsWorkspaceSha) &&
+  docsWorkspaceSha === process.env.AGENT_NATIVE_BUILD_ID &&
+  skippedTargets.length === 0 &&
+  selectedTargets.every((target) => !firstMissingOutput(target))
+) {
+  console.log(
+    "[prebuild-workspace-packages] Reusing the packages built for the docs migration.",
+  );
+  process.exit(0);
+}
+
 for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });
 }
 
-const filters = selectedTargets.flatMap((target) => ["--filter", target.name]);
+const bundleMode = process.env.AGENT_NATIVE_CI_BUNDLES;
+const bundles = selectedTargets.filter(
+  (target) => target.id === "actions" || target.id === "pinpoint",
+);
+const useBundles =
+  mode === "postinstall" &&
+  process.env.GITHUB_ACTIONS === "true" &&
+  skippedTargets.length === 0 &&
+  (bundleMode === "restore" || bundleMode === "publish");
+let buildTargets = selectedTargets;
+if (useBundles && prepareBundles(bundles, bundleMode)) {
+  console.log(
+    "[prebuild-workspace-packages] Reusing verified Actions and Pinpoint bundles.",
+  );
+  buildTargets = selectedTargets.filter((target) => !bundles.includes(target));
+} else if (useBundles && bundleMode === "restore") {
+  console.warn(
+    "[prebuild-workspace-packages] Incomplete or changed CI bundles. Rebuilding.",
+  );
+}
+
+const filters = buildTargets.flatMap((target) => ["--filter", target.name]);
 console.log(
-  `[prebuild-workspace-packages] Building ${selectedTargets
+  `[prebuild-workspace-packages] Building ${buildTargets
     .map((target) => target.name)
     .join(", ")}`,
 );
@@ -343,3 +390,5 @@ execFileSync(pnpm.command, pnpm.args, {
   stdio: "inherit",
   shell: pnpm.shell,
 });
+
+if (useBundles && bundleMode === "publish") stageBundles(bundles);

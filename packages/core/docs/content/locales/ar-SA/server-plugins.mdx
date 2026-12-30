@@ -9,7 +9,7 @@ description: "إضافات بدء التشغيل في server/plugins/ — ما �
 
 يكتشف Nitro الإضافات تلقائيًا من نظام الملفات. لا حاجة إلى أي تسجيل أو استيراد. تعمل الملفات بالترتيب الأبجدي، لذا يُتحكم في ترتيب التنفيذ عبر بادئة اسم الملف.
 
-يشحن كل تطبيق أصلي للوكيل إضافتين افتراضيًا:
+يشحن كل تطبيق Agent-Native إضافتين افتراضيًا:
 
 ```text
 server/plugins/
@@ -53,7 +53,7 @@ export default createAuthPlugin({
 
 ## إضافة دردشة الوكيل {#agent-chat-plugin}
 
-يُثبّت `server/plugins/agent-chat.ts` حلقة الوكيل مع actions تطبيقك، وتعليمات النظام (system prompt)، ومجموعة الأدوات الأولية. هذه هي الإضافة التي تجعل تطبيقك تطبيقًا أصليًا للوكيل.
+يُثبّت `server/plugins/agent-chat.ts` حلقة الوكيل مع actions تطبيقك، وتعليمات النظام (system prompt)، ومجموعة الأدوات الأولية. هذه هي الإضافة التي تجعل تطبيقك تطبيقًا Agent-Native.
 
 ```ts filename="server/plugins/agent-chat.ts"
 import { getOrgContext } from "@agent-native/core/org";

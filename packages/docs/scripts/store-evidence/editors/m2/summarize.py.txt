@@ -1,0 +1,16 @@
+import json,csv,pathlib
+P=pathlib.Path
+out=csv.writer(open('times.csv','w',newline=''))
+out.writerow('id window_ms health_ms enter_from_server_ms body_prior_ms body_ms server_to_body_ms edit_prior_ms edit_ms delay_ms persistence_ms edit_to_bytes_ms verified L F'.split())
+for line in open('raw.jsonl'):
+ r=json.loads(line)
+ l,f=r['indices']
+ a=[(float(x.split()[1])-r['start'])*1000 for x in r['launch'].splitlines()]
+ b=r['probe'].splitlines()
+ _,hit,save,_,delay=b[0].split()
+ e=[float(x.split()[1]) for x in b[1:]]
+ assert hit=='true'
+ web='server_start' in r
+ offset=(r['start']-r['server_start'])*1000 if web else 0
+ row=[r['id'],r['window_ms'],r.get('health_ms',''),offset if web else '',a[l-1] if l else '',a[l],offset+a[l] if web else '',e[f-1] if f else '',e[f],float(delay),float(save),float(delay)+float(save),hit,l,f]
+ out.writerow([round(v,3) if isinstance(v,float) else v for v in row])

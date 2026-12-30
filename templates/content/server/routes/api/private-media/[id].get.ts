@@ -17,6 +17,7 @@ import {
   setResponseHeader,
 } from "h3";
 
+import { PRIVATE_MEDIA_LINK_ONLY_PARAM } from "../../../../shared/private-media.js";
 import {
   canReadPrivateMediaThroughComment,
   liveCommentCarriesPrivateMedia,
@@ -47,7 +48,8 @@ export default defineEventHandler(async (event) => {
       headers: RESPONSE_HEADERS,
     });
   if (!isPrivateMediaId(id)) throw notFound();
-  const session = await getSession(event);
+  const linkOnly = getQuery(event)[PRIVATE_MEDIA_LINK_ONLY_PARAM] === "1";
+  const session = linkOnly ? null : await getSession(event);
   return runWithRequestContext(
     {
       ...(session?.email ? { userEmail: session.email } : {}),
@@ -56,16 +58,25 @@ export default defineEventHandler(async (event) => {
     async () => {
       const query = getQuery(event)[AGENT_ACCESS_PARAM];
       const token = typeof query === "string" ? query : "";
+      const openedByLink = agentLinkOpensPrivateMedia(token, id);
       const readable =
-        agentLinkOpensPrivateMedia(token, id) ||
-        (!!token &&
-          (await liveCommentCarriesPrivateMedia(id, (documentId) =>
-            agentLinkOpensCommentImage(token, documentId, id),
-          ))) ||
-        (await canReadPrivateMediaThroughDocument(id)) ||
-        (await canReadPrivateMediaThroughComment(id)) ||
-        (await ownsPrivateMedia(id, session?.email));
+        openedByLink ||
+        (!linkOnly &&
+          ((!!token &&
+            (await liveCommentCarriesPrivateMedia(id, (documentId) =>
+              agentLinkOpensCommentImage(token, documentId, id),
+            ))) ||
+            (await canReadPrivateMediaThroughDocument(id)) ||
+            (await canReadPrivateMediaThroughComment(id)) ||
+            (await ownsPrivateMedia(id, session?.email))));
       if (!readable) throw notFound();
+      if (openedByLink) {
+        setResponseHeader(
+          event,
+          "Cross-Origin-Resource-Policy",
+          "cross-origin",
+        );
+      }
       const opened = await openPrivateMediaForAuthorizedReader(id);
       if (!opened) throw notFound();
       const bytes = getQuery(event).bytes === "1";

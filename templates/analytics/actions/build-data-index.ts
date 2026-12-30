@@ -59,7 +59,10 @@ async function readDbtRepository(orgId: string): Promise<DbtRepository> {
   const value = await getOrgSetting(orgId, DBT_REPOSITORY_SETTING_KEY);
   if (!value) {
     fail(
-      "Set the organization's dbt GitHub repository before building the source index.",
+      // The Settings form was removed; until the index reads dbt's Discovery
+      // API, the in-app agent's set-dbt-repository action (in-app only, not
+      // external MCP) is the way to set it.
+      "Set the organization's dbt GitHub repository before building the source index: ask the Analytics agent in this app's chat to save it with set-dbt-repository.",
       { errorCode: "dbt_repository_not_configured", statusCode: 409 },
     );
   }

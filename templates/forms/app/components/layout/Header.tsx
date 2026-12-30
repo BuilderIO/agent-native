@@ -31,7 +31,7 @@ export function Header() {
   const t = useT();
 
   return (
-    <header className="flex h-12 items-center gap-3 border-b border-border bg-background px-4 lg:px-6 shrink-0">
+    <header className="forms-page-header h-12 gap-3 bg-background pe-4 lg:px-6">
       <div className="flex items-center gap-3 flex-1 min-w-0">
         {title ?? (
           <h1 className="text-lg font-semibold tracking-tight truncate">

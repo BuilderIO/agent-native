@@ -65,7 +65,7 @@ In Chat, `rootAuth: true` can serve the sign-in page at `/` before React Router 
 | -------------------------- | ---------------------- | ------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | Index route                                                               |
 | `dashboard.tsx`            | `/dashboard`           | Simple page                                                               |
-| `extensions.$id.tsx`       | `/extensions/:id`      | Nests inside `extensions.tsx`'s `<Outlet/>`. `$` is a dynamic param       |
+| `reports.$id.tsx`          | `/reports/:id`         | Nests inside `reports.tsx`'s `<Outlet/>`. `$` is a dynamic param          |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | Trailing `_` skips nesting under `dashboard.tsx`, so this is its own page |
 | `_app.tsx`                 | (no URL segment)       | Pathless layout. Prefix with `_`                                          |
 | `inbox/route.tsx`          | `/inbox`               | Folder form. `route.tsx` is the index                                     |

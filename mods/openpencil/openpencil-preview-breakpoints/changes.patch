@@ -1,0 +1,559 @@
+diff --git a/packages/core/src/editor/read-only/actions.ts b/packages/core/src/editor/read-only/actions.ts
+index 8085dff..cea02f6 100644
+--- a/packages/core/src/editor/read-only/actions.ts
++++ b/packages/core/src/editor/read-only/actions.ts
+@@ -149,6 +149,7 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
+   'leaveCanvasView',
+   'resetPlay',
+   'startPlay',
++  'startBreakpointPreview',
+   'playMotionState',
+   'playTimelineTime',
+   'stopPlay',
+diff --git a/packages/core/src/editor/views/actions.ts b/packages/core/src/editor/views/actions.ts
+index c816fa3..1d9628d 100644
+--- a/packages/core/src/editor/views/actions.ts
++++ b/packages/core/src/editor/views/actions.ts
+@@ -39,7 +39,7 @@ export function createCanvasViewActions(
+     cancelFrame?.()
+     cancelFrame = null
+     const view = ctx.state.canvasView
+-    if (view.id !== 'play' || view.motion.pausedAt !== null) return
++    if (view.id !== 'play' || view.breakpointFrame || view.motion.pausedAt !== null) return
+     const { frames } = previewPage(ctx.graph, ctx.state)
+     if (frames.length === 0) return
+     ctx.requestRepaint('scene')
+@@ -87,7 +87,7 @@ export function createCanvasViewActions(
+   function resetPlay(): void {
+     const view = ctx.state.canvasView
+     if (view.id !== 'play') return
+-    ctx.state.canvasView = { id: 'play', revision: view.revision + 1, motion: startedMotion(true) }
++    ctx.state.canvasView = { ...view, revision: view.revision + 1, motion: startedMotion(true) }
+     playFrames()
+   }
+ 
+@@ -114,7 +114,12 @@ export function createCanvasViewActions(
+    */
+   function playMotionState(): 'playing' | 'paused' | null {
+     const view = ctx.state.canvasView
+-    if (view.id !== 'play' || previewPage(ctx.graph, ctx.state).frames.length === 0) return null
++    if (
++      view.id !== 'play' ||
++      view.breakpointFrame ||
++      previewPage(ctx.graph, ctx.state).frames.length === 0
++    )
++      return null
+     return view.motion.pausedAt === null ? 'playing' : 'paused'
+   }
+ 
+@@ -140,6 +145,18 @@ export function createCanvasViewActions(
+ 
+   return {
+     leaveCanvasView,
++    startBreakpointPreview() {
++      const ids = [...ctx.state.selectedIds]
++      const frame = ids.length === 1 ? ctx.graph.getNode(ids[0]) : undefined
++      if (frame?.type !== 'FRAME' || frame.layoutMode === 'NONE') return
++      ctx.state.hoveredNodeId = null
++      setCanvasView({
++        id: 'play',
++        breakpointFrame: frame.id,
++        revision: 0,
++        motion: startedMotion(false)
++      })
++    },
+     startPlay,
+     stopPlay,
+     togglePlay,
+diff --git a/packages/core/src/editor/views/types.ts b/packages/core/src/editor/views/types.ts
+index 7fcea04..fef2ca2 100644
+--- a/packages/core/src/editor/views/types.ts
++++ b/packages/core/src/editor/views/types.ts
+@@ -57,7 +57,7 @@ export interface PreviewMotion {
+  */
+ export type CanvasView =
+   | { id: 'edit' }
+-  | { id: 'play'; revision: number; motion: PreviewMotion }
++  | { id: 'play'; breakpointFrame?: string; revision: number; motion: PreviewMotion }
+   | { id: 'present'; scene: () => PlayerScene }
+ 
+ /**
+diff --git a/packages/core/src/io/formats/raster/breakpoints.test.ts b/packages/core/src/io/formats/raster/breakpoints.test.ts
+new file mode 100644
+index 0000000..7cc0cbb
+--- /dev/null
++++ b/packages/core/src/io/formats/raster/breakpoints.test.ts
+@@ -0,0 +1,66 @@
++import { expect, test } from 'bun:test'
++
++import { SceneGraph } from '@open-pencil/scene-graph'
++
++import { computeAllLayouts } from '#core/layout'
++
++import { breakpointGraph } from './breakpoints'
++
++test('only auto-layout frames qualify', () => {
++  const graph = new SceneGraph()
++  const page = graph.getPages()[0]
++  const frame = graph.createNode('FRAME', page.id)
++  expect(breakpointGraph(graph, frame.id, 390)).toBeNull()
++  expect(breakpointGraph(graph, page.id, 390)).toBeNull()
++})
++
++test('reflows isolated nested frames with current text at all three widths', () => {
++  const graph = new SceneGraph()
++  const parent = graph.createNode('FRAME', graph.getPages()[0].id)
++  const frame = graph.createNode('FRAME', parent.id, {
++    layoutMode: 'HORIZONTAL',
++    primaryAxisSizing: 'HUG',
++    primaryAxisAlign: 'CENTER',
++    width: 500
++  })
++  const child = graph.createNode('FRAME', frame.id, { width: 100 })
++  const text = graph.createNode('TEXT', child.id)
++  graph.updateNode(text.id, {
++    text: 'Proceed to checkout',
++    fontFamily: 'Inter',
++    derivedTextHeight: 22
++  })
++  const before = structuredClone(graph.nodes)
++  for (const width of [390, 768, 1280]) {
++    const staged = breakpointGraph(graph, frame.id, width)!
++    computeAllLayouts(staged.graph, staged.pageId)
++    expect(staged.graph.getNode(frame.id)?.width).toBe(width)
++    expect(staged.graph.getNode(child.id)?.x).toBe((width - 100) / 2)
++    expect(staged.graph.getNode(text.id)).toMatchObject({
++      text: 'Proceed to checkout',
++      fontFamily: 'Inter',
++      derivedTextHeight: null
++    })
++  }
++  expect(graph.nodes).toEqual(before)
++})
++
++test('Preview leaves through the normal Escape action without editing the selection', async () => {
++  const { createEditor, resolveEditorProfile } = await import('@open-pencil/core')
++  const editor = createEditor()
++  const frame = editor.graph.createNode('FRAME', editor.state.currentPageId, {
++    layoutMode: 'VERTICAL',
++    counterAxisSizing: 'HUG',
++    height: 120
++  })
++  editor.state.selectedIds = new Set([frame.id])
++  const before = structuredClone(editor.graph.nodes)
++  editor.startBreakpointPreview()
++  expect(editor.state.canvasView).toMatchObject({ id: 'play', breakpointFrame: frame.id })
++  expect(resolveEditorProfile(editor.state).editChrome).toBe(false)
++  editor.resetPlay()
++  expect(editor.state.canvasView).toMatchObject({ breakpointFrame: frame.id, revision: 1 })
++  expect(editor.leaveCanvasView()).toBe(true)
++  expect(editor.state.selectedIds).toEqual(new Set([frame.id]))
++  expect(editor.graph.nodes).toEqual(before)
++})
+diff --git a/packages/core/src/io/formats/raster/breakpoints.ts b/packages/core/src/io/formats/raster/breakpoints.ts
+new file mode 100644
+index 0000000..b28bf82
+--- /dev/null
++++ b/packages/core/src/io/formats/raster/breakpoints.ts
+@@ -0,0 +1,52 @@
++import type { CanvasKit } from '@open-pencil/canvaskit'
++import type { SceneGraph } from '@open-pencil/scene-graph'
++
++import { withOffscreenRenderer } from '#core/canvas/renderer/offscreen'
++import { extractExportGraph } from '#core/io/subgraph'
++
++import { renderNodesToImage } from './render'
++
++export function breakpointGraph(source: SceneGraph, id: string, width: number) {
++  const frame = source.getNode(id)
++  if (frame?.type !== 'FRAME' || frame.layoutMode === 'NONE') return null
++  const { graph, pageId } = extractExportGraph(source, { scope: 'node', nodeId: id })
++  if (!pageId) return null
++  graph.reparentNode(id, pageId)
++  graph.updateNode(id, {
++    x: 0,
++    y: 0,
++    rotation: 0,
++    width,
++    minWidth: null,
++    maxWidth: null,
++    ...(frame.layoutMode === 'HORIZONTAL'
++      ? { primaryAxisSizing: 'FIXED' }
++      : { counterAxisSizing: 'FIXED' })
++  })
++  for (const { node } of graph.flattenTree(id)) {
++    if (node.type === 'TEXT')
++      graph.updateNode(node.id, { derivedTextGlyphs: null, derivedTextHeight: null })
++  }
++  return { graph, pageId }
++}
++
++export async function renderBreakpoint(
++  ck: CanvasKit,
++  source: SceneGraph,
++  id: string,
++  width: number
++) {
++  const staged = breakpointGraph(source, id, width)
++  if (!staged) return null
++  const { graph, pageId } = staged
++  return withOffscreenRenderer(ck, async (renderer) => {
++    await renderer.prepareForExport(graph, pageId, [id])
++    const height = graph.getNode(id)?.height
++    if (!height || height <= 0) return null
++    return renderNodesToImage(ck, renderer, graph, pageId, [id], {
++      scale: Math.min(2, 8192 / height),
++      format: 'PNG',
++      useAbsoluteBounds: true
++    })
++  })
++}
+diff --git a/packages/core/src/io/formats/raster/index.ts b/packages/core/src/io/formats/raster/index.ts
+index 88306bc..d89eae8 100644
+--- a/packages/core/src/io/formats/raster/index.ts
++++ b/packages/core/src/io/formats/raster/index.ts
+@@ -36,3 +36,4 @@ export {
+ export { comparePNGs, type PixelComparison, type PixelComparisonOptions } from './compare'
+ export { renderRegionToImage, type RegionRenderOptions } from './region'
+ export { readCachedThumbnail, renderCachedThumbnail } from './cached'
++export { renderBreakpoint } from './breakpoints'
+diff --git a/packages/vue/src/i18n/locales/ar/menu.json b/packages/vue/src/i18n/locales/ar/menu.json
+index 579fe7a..3899eea 100644
+--- a/packages/vue/src/i18n/locales/ar/menu.json
++++ b/packages/vue/src/i18n/locales/ar/menu.json
+@@ -77,6 +77,10 @@
+   "front": "الأمام",
+   "back": "الخلف",
+   "toggleUI": "إظهار/إخفاء الواجهة",
++  "previewBreakpoints": "معاينة نقاط التوقف",
++  "breakpointPhone": "هاتف",
++  "breakpointTablet": "جهاز لوحي",
++  "breakpointDesktop": "سطح المكتب",
+   "togglePreview": "معاينة",
+   "toggleAIChat": "إظهار/إخفاء محادثة الذكاء الاصطناعي",
+   "bold": "غامق",
+diff --git a/packages/vue/src/i18n/locales/de/menu.json b/packages/vue/src/i18n/locales/de/menu.json
+index e251f24..b3359ee 100644
+--- a/packages/vue/src/i18n/locales/de/menu.json
++++ b/packages/vue/src/i18n/locales/de/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Auswahl als PPTX exportieren",
+   "exportSelectionAsDrawIO": "Auswahl als draw.io exportieren",
+   "exportSelectionAsFig": "Auswahl als .fig exportieren",
++  "previewBreakpoints": "Haltepunkte anzeigen",
++  "breakpointPhone": "Smartphone",
++  "breakpointTablet": "Tablet",
++  "breakpointDesktop": "Desktop",
+   "togglePreview": "Vorschau",
+   "saveTo": "Speichern in…",
+   "showVersionHistory": "Versionsverlauf anzeigen",
+diff --git a/packages/vue/src/i18n/locales/es/menu.json b/packages/vue/src/i18n/locales/es/menu.json
+index c170f6e..0b8ec8b 100644
+--- a/packages/vue/src/i18n/locales/es/menu.json
++++ b/packages/vue/src/i18n/locales/es/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Exportar selección como PPTX",
+   "exportSelectionAsDrawIO": "Exportar selección como draw.io",
+   "exportSelectionAsFig": "Exportar selección como .fig",
++  "previewBreakpoints": "Vista previa de puntos de ruptura",
++  "breakpointPhone": "Teléfono",
++  "breakpointTablet": "Tableta",
++  "breakpointDesktop": "Escritorio",
+   "togglePreview": "Vista previa",
+   "saveTo": "Guardar en…",
+   "showVersionHistory": "Mostrar historial de versiones",
+diff --git a/packages/vue/src/i18n/locales/fr/menu.json b/packages/vue/src/i18n/locales/fr/menu.json
+index 33f5b2f..fe06de2 100644
+--- a/packages/vue/src/i18n/locales/fr/menu.json
++++ b/packages/vue/src/i18n/locales/fr/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Exporter la sélection en PPTX",
+   "exportSelectionAsDrawIO": "Exporter la sélection en draw.io",
+   "exportSelectionAsFig": "Exporter la sélection en .fig",
++  "previewBreakpoints": "Aperçu des points de rupture",
++  "breakpointPhone": "Téléphone",
++  "breakpointTablet": "Tablette",
++  "breakpointDesktop": "Ordinateur",
+   "togglePreview": "Aperçu",
+   "saveTo": "Enregistrer dans…",
+   "showVersionHistory": "Afficher l’historique des versions",
+diff --git a/packages/vue/src/i18n/locales/it/menu.json b/packages/vue/src/i18n/locales/it/menu.json
+index dfb9751..5c58ec7 100644
+--- a/packages/vue/src/i18n/locales/it/menu.json
++++ b/packages/vue/src/i18n/locales/it/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Esporta selezione come PPTX",
+   "exportSelectionAsDrawIO": "Esporta selezione come draw.io",
+   "exportSelectionAsFig": "Esporta selezione come .fig",
++  "previewBreakpoints": "Anteprima dei breakpoint",
++  "breakpointPhone": "Telefono",
++  "breakpointTablet": "Tablet",
++  "breakpointDesktop": "Desktop",
+   "togglePreview": "Anteprima",
+   "saveTo": "Salva in…",
+   "showVersionHistory": "Mostra cronologia versioni",
+diff --git a/packages/vue/src/i18n/locales/ja/menu.json b/packages/vue/src/i18n/locales/ja/menu.json
+index 6fdb4ee..d002ca5 100644
+--- a/packages/vue/src/i18n/locales/ja/menu.json
++++ b/packages/vue/src/i18n/locales/ja/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "選択範囲を PPTX としてエクスポート",
+   "exportSelectionAsDrawIO": "選択範囲を draw.io としてエクスポート",
+   "exportSelectionAsFig": "選択範囲を .fig としてエクスポート",
++  "previewBreakpoints": "ブレークポイントのプレビュー",
++  "breakpointPhone": "スマートフォン",
++  "breakpointTablet": "タブレット",
++  "breakpointDesktop": "デスクトップ",
+   "togglePreview": "プレビュー",
+   "saveTo": "保存先を選んで保存…",
+   "showVersionHistory": "バージョン履歴を表示",
+diff --git a/packages/vue/src/i18n/locales/ko/menu.json b/packages/vue/src/i18n/locales/ko/menu.json
+index 8d20e91..4a9ad63 100644
+--- a/packages/vue/src/i18n/locales/ko/menu.json
++++ b/packages/vue/src/i18n/locales/ko/menu.json
+@@ -77,6 +77,10 @@
+   "front": "맨 앞으로",
+   "back": "맨 뒤로",
+   "toggleUI": "UI 전환",
++  "previewBreakpoints": "중단점 미리보기",
++  "breakpointPhone": "휴대폰",
++  "breakpointTablet": "태블릿",
++  "breakpointDesktop": "데스크톱",
+   "togglePreview": "미리보기",
+   "toggleAIChat": "AI 채팅 전환",
+   "bold": "굵게",
+diff --git a/packages/vue/src/i18n/locales/pl/menu.json b/packages/vue/src/i18n/locales/pl/menu.json
+index 149b883..b6cc824 100644
+--- a/packages/vue/src/i18n/locales/pl/menu.json
++++ b/packages/vue/src/i18n/locales/pl/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Eksportuj zaznaczenie jako PPTX",
+   "exportSelectionAsDrawIO": "Eksportuj zaznaczenie jako draw.io",
+   "exportSelectionAsFig": "Eksportuj zaznaczenie jako .fig",
++  "previewBreakpoints": "Podgląd punktów przerwania",
++  "breakpointPhone": "Telefon",
++  "breakpointTablet": "Tablet",
++  "breakpointDesktop": "Komputer",
+   "togglePreview": "Podgląd",
+   "saveTo": "Zapisz w…",
+   "showVersionHistory": "Pokaż historię wersji",
+diff --git a/packages/vue/src/i18n/locales/pt-br/menu.json b/packages/vue/src/i18n/locales/pt-br/menu.json
+index 8849296..2330d35 100644
+--- a/packages/vue/src/i18n/locales/pt-br/menu.json
++++ b/packages/vue/src/i18n/locales/pt-br/menu.json
+@@ -76,6 +76,10 @@
+   "front": "Frente",
+   "back": "Trás",
+   "toggleUI": "Alternar interface",
++  "previewBreakpoints": "Prévia dos pontos de quebra",
++  "breakpointPhone": "Celular",
++  "breakpointTablet": "Tablet",
++  "breakpointDesktop": "Computador",
+   "togglePreview": "Pré-visualizar",
+   "bold": "Negrito",
+   "italic": "Itálico",
+diff --git a/packages/vue/src/i18n/locales/ru/menu.json b/packages/vue/src/i18n/locales/ru/menu.json
+index 938898e..acec173 100644
+--- a/packages/vue/src/i18n/locales/ru/menu.json
++++ b/packages/vue/src/i18n/locales/ru/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "Экспортировать выделение как PPTX",
+   "exportSelectionAsDrawIO": "Экспортировать выделение как draw.io",
+   "exportSelectionAsFig": "Экспортировать выделение как .fig",
++  "previewBreakpoints": "Просмотр контрольных точек",
++  "breakpointPhone": "Телефон",
++  "breakpointTablet": "Планшет",
++  "breakpointDesktop": "Компьютер",
+   "togglePreview": "Просмотр",
+   "saveTo": "Сохранить в…",
+   "showVersionHistory": "Показать историю версий",
+diff --git a/packages/vue/src/i18n/locales/zh-cn/menu.json b/packages/vue/src/i18n/locales/zh-cn/menu.json
+index 77b934f..e9b7766 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/menu.json
++++ b/packages/vue/src/i18n/locales/zh-cn/menu.json
+@@ -103,6 +103,10 @@
+   "exportSelectionAsPPTX": "将所选内容导出为 PPTX",
+   "exportSelectionAsDrawIO": "将所选内容导出为 draw.io",
+   "exportSelectionAsFig": "将所选内容导出为 .fig",
++  "previewBreakpoints": "预览断点",
++  "breakpointPhone": "手机",
++  "breakpointTablet": "平板",
++  "breakpointDesktop": "桌面",
+   "togglePreview": "预览",
+   "saveTo": "保存到…",
+   "showVersionHistory": "显示版本历史",
+diff --git a/packages/vue/src/i18n/messages/menu.ts b/packages/vue/src/i18n/messages/menu.ts
+index bd24340..466b179 100644
+--- a/packages/vue/src/i18n/messages/menu.ts
++++ b/packages/vue/src/i18n/messages/menu.ts
+@@ -81,6 +81,10 @@ export const menuMessageDefaults = {
+   front: 'Front',
+   back: 'Back',
+   toggleUI: 'Toggle UI',
++  previewBreakpoints: 'Preview breakpoints',
++  breakpointPhone: 'Phone',
++  breakpointTablet: 'Tablet',
++  breakpointDesktop: 'Desktop',
+   togglePreview: 'Preview',
+   toggleAIChat: 'Toggle AI chat',
+ 
+diff --git a/src/app/shell/menu/actions/editor.ts b/src/app/shell/menu/actions/editor.ts
+index 6968db1..e0a45da 100644
+--- a/src/app/shell/menu/actions/editor.ts
++++ b/src/app/shell/menu/actions/editor.ts
+@@ -105,6 +105,7 @@ export function createSharedEditorMenuActions(
+     'toggle-ui': () => {
+       store.state.showUI = !store.state.showUI
+     },
++    'preview-breakpoints': () => store.startBreakpointPreview(),
+     'toggle-preview': () => store.togglePlay(),
+     'toggle-ai': () => toggleChatPanel(store, isMobile.value),
+     'insert-icon': () => {
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c..a71881e 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -159,6 +159,7 @@ export function useAppMenu() {
+     'snap-pixel-grid': 'snapToPixelGrid',
+     profiler: 'profiler',
+     'toggle-ui': 'toggleUI',
++    'preview-breakpoints': 'previewBreakpoints',
+     'toggle-preview': 'togglePreview',
+     'toggle-ai': 'toggleAIChat',
+     theme: 'theme',
+@@ -301,6 +302,10 @@ export function useAppMenu() {
+       case 'copy-properties':
+       case 'paste-properties':
+         return store.state.selectedIds.size === 0
++      case 'preview-breakpoints': {
++        const frame = store.selectedNode.value
++        return frame?.type !== 'FRAME' || frame.layoutMode === 'NONE'
++      }
+       default:
+         return undefined
+     }
+diff --git a/src/app/shell/menu/schema/view.ts b/src/app/shell/menu/schema/view.ts
+index 6e7780e..f9dd85e 100644
+--- a/src/app/shell/menu/schema/view.ts
++++ b/src/app/shell/menu/schema/view.ts
+@@ -170,6 +170,7 @@ export const VIEW_MENU: AppMenuGroupSchema = {
+       shortcut: 'Mod+J',
+       palette: { keywords: ['assistant', 'agent', 'chat', 'prompt'] }
+     },
++    { id: 'preview-breakpoints', feature: 'document', label: 'Preview breakpoints' },
+     { id: 'toggle-preview', feature: 'document', label: 'Preview', shortcut: 'Mod+Alt+Enter' },
+     { type: 'separator' },
+     { id: 'profiler', label: 'Profiler', checkbox: true, target: 'browser' },
+diff --git a/src/components/canvas/BreakpointPreview.vue b/src/components/canvas/BreakpointPreview.vue
+new file mode 100644
+index 0000000..01f0b7b
+--- /dev/null
++++ b/src/components/canvas/BreakpointPreview.vue
+@@ -0,0 +1,65 @@
++<script setup lang="ts">
++import { ref, watch } from 'vue'
++
++import { renderBreakpoint } from '@open-pencil/core/io/formats/raster'
++import { useMessages } from '@open-pencil/vue/i18n'
++
++import { useEditorStore } from '@/app/editor/active-store'
++
++const props = defineProps<{ frameId: string; paneId: string }>()
++const store = useEditorStore()
++const menu = useMessages('menu')
++const devices = [
++  { label: 'breakpointPhone', width: 390 },
++  { label: 'breakpointTablet', width: 768 },
++  { label: 'breakpointDesktop', width: 1280 }
++] as const
++const images = ref<string[]>([])
++
++watch(
++  [() => props.frameId, () => store.state.sceneVersion],
++  async ([id], _, onCleanup) => {
++    let cancelled = false
++    const urls: string[] = []
++    onCleanup(() => {
++      cancelled = true
++      urls.forEach((url) => URL.revokeObjectURL(url))
++    })
++    const renderer = store.renderer
++    if (!renderer) {
++      if (store.activePaneId.value === props.paneId) store.stopPlay()
++      return
++    }
++    for (const { width } of devices) {
++      const bytes = await renderBreakpoint(renderer.ck, store.graph, id, width).catch(() => null)
++      if (cancelled) return
++      if (!bytes) {
++        if (store.activePaneId.value === props.paneId) store.stopPlay()
++        return
++      }
++      urls.push(URL.createObjectURL(new Blob([bytes], { type: 'image/png' })))
++    }
++    images.value = urls
++  },
++  { immediate: true }
++)
++</script>
++
++<template>
++  <div class="min-h-0 flex-1 overflow-auto bg-canvas px-7 pt-20 pb-7">
++    <div class="mx-auto flex min-w-[920px] max-w-[2486px] items-start gap-6">
++      <figure
++        v-for="({ label, width }, i) in devices"
++        :key="width"
++        class="min-w-0 basis-0"
++        :style="{ flexGrow: width }"
++      >
++        <figcaption class="mb-2 flex items-baseline gap-2 text-xs font-medium text-surface">
++          {{ menu[label] }}
++          <span class="text-2xs font-normal text-muted tabular-nums">{{ width }} px</span>
++        </figcaption>
++        <img v-if="images[i]" :src="images[i]" :alt="menu[label]" class="w-full shadow-sm" />
++      </figure>
++    </div>
++  </div>
++</template>
+diff --git a/src/components/canvas/CanvasSplitNode.vue b/src/components/canvas/CanvasSplitNode.vue
+index 452cb37..47c8295 100644
+--- a/src/components/canvas/CanvasSplitNode.vue
++++ b/src/components/canvas/CanvasSplitNode.vue
+@@ -5,6 +5,7 @@ import { computed } from 'vue'
+ 
+ import { useEditorStore } from '@/app/editor/active-store'
+ import type { CanvasSplitNode } from '@/app/editor/panes/split-tree'
++import BreakpointPreview from './BreakpointPreview.vue'
+ import CanvasPaneHeader from '@/components/canvas/CanvasPaneHeader.vue'
+ import EditorCanvas from '@/components/EditorCanvas.vue'
+ import splitterTheme from '@/theme/splitter'
+@@ -14,6 +15,11 @@ const { node } = defineProps<{
+ }>()
+ 
+ const store = useEditorStore()
++const preview = computed(() => {
++  if (node.type !== 'pane') return
++  const view = store.getPaneView(node.paneId)?.canvasView
++  if (view?.id === 'play' && view.breakpointFrame) return view
++})
+ const direction = computed(() => (node.type === 'split' ? node.direction : 'horizontal'))
+ const splitterStyles = tv(splitterTheme)
+ 
+@@ -32,7 +38,16 @@ function setLayout(sizes: number[]) {
+       v-if="store.state.showUI && store.visiblePaneCount.value > 1"
+       :pane-id="node.paneId"
+     />
+-    <EditorCanvas :pane-id="node.paneId" />
++    <div v-show="!preview" class="relative flex min-h-0 min-w-0 flex-1">
++      <EditorCanvas :pane-id="node.paneId" />
++    </div>
++    <BreakpointPreview
++      v-if="preview?.breakpointFrame"
++      :key="preview.revision"
++      :frame-id="preview.breakpointFrame"
++      :pane-id="node.paneId"
++      @pointerdown="store.setActivePane(node.paneId)"
++    />
+   </div>
+ 
+   <SplitterGroup

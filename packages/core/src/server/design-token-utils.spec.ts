@@ -22,6 +22,11 @@ import {
   validateUrl,
 } from "./design-token-utils.js";
 
+// The URL safety check resolves the host before reaching the mocked fetch.
+vi.mock("node:dns/promises", () => ({
+  lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+}));
+
 describe("design-token GitHub helpers", () => {
   afterEach(() => {
     vi.unstubAllGlobals();

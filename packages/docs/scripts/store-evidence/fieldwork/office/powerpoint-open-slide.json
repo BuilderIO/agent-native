@@ -1,0 +1,32 @@
+[
+  {
+    "app": "Microsoft PowerPoint",
+    "tasks": [
+      {
+        "task": "Click the first thumbnail from slide 3",
+        "attempts": 6,
+        "ms": [78.703084, 86.9945, 84.239666, 91.485917, 70.785042, 69.010542]
+      },
+      {
+        "task": "Press Down Arrow from slide 1 to slide 2",
+        "attempts": 6,
+        "ms": [68.119125, 68.212375, 41.550625, 53.974542, 63.772416, 55.84]
+      }
+    ]
+  },
+  {
+    "app": "Open Slide",
+    "tasks": [
+      {
+        "task": "Click the first thumbnail from slide 3",
+        "attempts": 6,
+        "ms": [79.787375, 80.876458, 80.812334, 70.593708, 65.95225, 103.46225]
+      },
+      {
+        "task": "Press Down Arrow from slide 1 to slide 2",
+        "attempts": 6,
+        "ms": [42.190917, 50.253875, 49.92, 53.849875, 46.735375, 52.280083]
+      }
+    ]
+  }
+]

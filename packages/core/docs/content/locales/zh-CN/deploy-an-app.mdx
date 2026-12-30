@@ -21,12 +21,21 @@ description: "每次部署独立 Agent-Native 应用都要遵循的步骤，以�
 | --------------------------------------------------------- | ---------------------------------- |
 | [Node.js](/docs/node-js)                                  | 由你管理的服务器，例如虚拟机       |
 | [Docker](/docs/docker)                                    | 由你管理的服务器或容器主机上的容器 |
+| [Render](/docs/render)                                    | Render 用你的 Git 仓库构建的服务   |
 | [Vercel](/docs/vercel)                                    | Vercel 的托管服务，无需管理服务器  |
 | [Netlify](/docs/netlify)                                  | Netlify 的托管服务，无需管理服务器 |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare 的网络，无需管理服务器  |
 
 如果你想完全掌控运行应用的机器，请选择 Node.js 或 Docker。如果你希望由主机替你运行应用，
-并为它提供一个支持 HTTPS 的公共地址，请选择 Vercel、Netlify 或 Cloudflare Workers。
+并为它提供一个支持 HTTPS 的公共地址，请选择 其他任一平台。
+
+我们还提供了 [Koyeb](/docs/koyeb)、[Deno Deploy](/docs/deno-deploy)、[AWS Amplify](/docs/aws-amplify)、[AWS Lambda](/docs/aws-lambda) 和 [Azure Static Web Apps](/docs/azure-static-web-apps) 的指南。
+
+<Callout tone="warning">
+
+默认情况下，任何打开 Chat 应用的人都能创建账号。如果应用仅供团队内部使用，请在分享地址前[限制注册](/docs/administered-deployments#close-signup-and-organization-creation)。
+
+</Callout>
 
 ## 每次部署都要遵循的步骤 {#the-steps-every-deployment-follows}
 
@@ -58,7 +67,7 @@ description: "每次部署独立 Agent-Native 应用都要遵循的步骤，以�
 ### 第 3 步：迁移 {#step-3-migrate}
 
 迁移会在你的数据库中创建和更新应用所需的表。请在首次访问之前针对生产数据库运行它，
-并在每次升级之后再次运行：
+并在每次升级之后再次运行。请在运行以下命令的终端中设置 `DATABASE_URL`：
 
 ```bash
 pnpm migrate:production
@@ -69,12 +78,12 @@ pnpm migrate:production
 
 ### 第 4 步：构建 {#step-4-build}
 
-为你的主机构建应用。每篇指南都会设置 `NITRO_PRESET`，让构建生成该主机期望的格式，
+为你的主机构建应用。大多数指南会设置 `NITRO_PRESET`，让构建生成该主机期望的格式，
 例如 `node`、`vercel`、`netlify` 或 `cloudflare_module`。
 
 ### 第 5 步：部署 {#step-5-deploy}
 
-启动或上传构建。在 Node.js 和 Docker 上，你需要自己启动服务器或容器。在 Vercel、Netlify
+启动或上传构建。在 Node.js 和 Docker 上，你需要自己启动服务器或容器。在 Render 上，你需要连接 Git 仓库。在 Vercel、Netlify
 和 Cloudflare Workers 上，命令行工具会上传构建并输出应用的公共地址。
 
 <Callout tone="warning">
@@ -92,6 +101,20 @@ pnpm migrate:production
 - 你可以创建账户并登录。
 - 你创建的数据在重新加载页面后仍然存在。
 - 应用使用的所有 OAuth 登录或 webhook 都指向该公共地址。
+
+## 先测试生产服务器 {#test-the-production-server-locally}
+
+在付费购买托管服务前，你可以先在自己的计算机上运行生产版本。请单独准备一个空的 PostgreSQL 数据库，用它的连接字符串替换示例中的地址。在应用目录中打开一个新终端，运行以下命令：
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+打开 `http://127.0.0.1:3000`，用测试数据创建账号。在终端中按 **Ctrl+C** 停止服务器。此密钥仅供测试使用。
 
 ## 下一步 {#whats-next}
 

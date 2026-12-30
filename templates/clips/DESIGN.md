@@ -52,6 +52,10 @@ replies, and the composer form one conversation surface instead of competing
 with reaction controls. The right rail is reserved for contextual inspection:
 transcript, agent, insights, and settings.
 
+## Space names
+
+Should organization space names be unique, or may an organization intentionally have multiple spaces with the same name? Recommended default: unique after trimming whitespace and ignoring case, so each space remains distinguishable.
+
 ## Progressive disclosure
 
 The viewer presents jobs, not inventories. Human sharing and agent continuity
@@ -88,3 +92,9 @@ operations should enter Studio as complete non-destructive edit capabilities:
 guided zooms, cursor treatment, recording backgrounds, aspect-ratio canvases,
 and motion treatment. Do not expose placeholder controls before the edit model,
 preview, export, actions, and agent context can all represent the operation.
+
+## Trash access
+
+Trashed recordings are visible only to their owner, regardless of organization or
+public sharing. Trash lists, recording pages, thumbnails, and video media follow
+the same owner-only rule.

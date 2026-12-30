@@ -57,7 +57,7 @@ const LIBRARY_RECORDINGS: Array<{
   viewCount: number;
 }> = [
   {
-    title: "Introducing Agent-Native Clips",
+    title: "Bug repro: upload retry stalls",
     thumbnail: "/clips/build-your-own.jpg",
     duration: "1:58",
     relative: "2 days ago",
@@ -67,7 +67,7 @@ const LIBRARY_RECORDINGS: Array<{
     viewCount: 214,
   },
   {
-    title: "Show Claude how to perform a task",
+    title: "Walkthrough of the new share dialog",
     thumbnail: "/clips/webcam-bubble.jpg",
     duration: "3:12",
     relative: "5 days ago",
@@ -77,7 +77,7 @@ const LIBRARY_RECORDINGS: Array<{
     viewCount: 58,
   },
   {
-    title: "Record browser workflows with Clips",
+    title: "Kickoff notes for Q3 planning",
     thumbnail: "/clips/growth-plan.jpg",
     duration: "2:41",
     relative: "1 week ago",
@@ -115,36 +115,6 @@ const LIBRARY_RECORDINGS: Array<{
     ownerName: "Priya Shah",
     ownerInitials: "PS",
     viewCount: 91,
-  },
-  {
-    title: "Bug repro: upload retry stalls",
-    thumbnail: "/clips/U1f0uKYYKGF2.jpg",
-    duration: "1:24",
-    relative: "3 weeks ago",
-    visibility: "org",
-    ownerName: "Marcus Webb",
-    ownerInitials: "MW",
-    viewCount: 27,
-  },
-  {
-    title: "Walkthrough of the new share dialog",
-    thumbnail: "/clips/1J2KR4ryo2Wg.jpg",
-    duration: "5:09",
-    relative: "1 month ago",
-    visibility: "public",
-    ownerName: "Rafael Mendes",
-    ownerInitials: "RM",
-    viewCount: 143,
-  },
-  {
-    title: "Kickoff notes for Q3 planning",
-    thumbnail: "/clips/B0AgxdvzuZ7H.jpg",
-    duration: "12:48",
-    relative: "1 month ago",
-    visibility: "private",
-    ownerName: "Priya Shah",
-    ownerInitials: "PS",
-    viewCount: 8,
   },
 ];
 

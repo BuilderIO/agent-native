@@ -3,6 +3,7 @@
 import type { DataSourceType } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { STALE_RESULT_AGE_MS } from "@/lib/sql-query-freshness";
@@ -584,12 +585,14 @@ describe("SqlChart freshness", () => {
         act(async () => {
           root.render(
             <TooltipProvider>
-              <SqlChartCard
-                panel={{ ...panel, source }}
-                dashboardId="metadata-free"
-                eagerLoad
-                onRemove={() => {}}
-              />
+              <MemoryRouter>
+                <SqlChartCard
+                  panel={{ ...panel, source }}
+                  dashboardId="metadata-free"
+                  eagerLoad
+                  onRemove={() => {}}
+                />
+              </MemoryRouter>
             </TooltipProvider>,
           );
         });

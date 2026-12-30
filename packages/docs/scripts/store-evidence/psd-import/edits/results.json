@@ -1,0 +1,80 @@
+[
+  {
+    "id": "reeds",
+    "source": "https://raw.githubusercontent.com/34j/cc0-psds/fe9f046ad2cc7feacebfb52344399d873222a4e4/1.psd",
+    "sha256": "b96daf49f82ccd89d33f1165b143d17c0f2760636c4b243b823c507d18bf93b8",
+    "editedPsdSha256": "821415ac44a2cfea89bd76232a65960db5538d02c8096431fd054344b86e1d7c",
+    "width": 648,
+    "height": 968,
+    "pixelCount": 627264,
+    "baseline": {
+      "changedPixels": 46587,
+      "maxDelta": 1,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "edited": {
+      "changedPixels": 58691,
+      "maxDelta": 1,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "photoshopReturn": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "photoshopReversal": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "photocraftReopen": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    }
+  },
+  {
+    "id": "retro",
+    "source": "https://raw.githubusercontent.com/darriagada/Vapor-Kit/e2a18ce594f428cca59782f2847e2987e7b82d9b/beta/Win31_Navbar.psd",
+    "sha256": "a9183f11b82ae063f6fb061eb8f0bd7cf97710032e8877f2305211e308b49f7f",
+    "editedPsdSha256": "d32ab1a0db62d6e37a5579641731dcc32770060cc187bd9d6f1be653d5864ccf",
+    "width": 1440,
+    "height": 1040,
+    "pixelCount": 1497600,
+    "baseline": {
+      "changedPixels": 1094780,
+      "maxDelta": 41,
+      "over8": 941,
+      "over8Percent": 0.0628
+    },
+    "edited": {
+      "changedPixels": 209649,
+      "maxDelta": 40,
+      "over8": 924,
+      "over8Percent": 0.0617
+    },
+    "photoshopReturn": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "photoshopReversal": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    },
+    "photocraftReopen": {
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "over8": 0,
+      "over8Percent": 0
+    }
+  }
+]

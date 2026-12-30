@@ -1,0 +1,858 @@
+diff --git a/crates/engine/src/cmd/mod.rs b/crates/engine/src/cmd/mod.rs
+index 4fcfcc9dde..be311fe33c 100644
+--- a/crates/engine/src/cmd/mod.rs
++++ b/crates/engine/src/cmd/mod.rs
+@@ -45,6 +45,7 @@ mod clipboard;
+ mod clipboard_foreign;
+ mod compare;
+ mod compare_picture;
++pub mod stock_blanks;
+ #[cfg(test)]
+ mod compare_picture_tests;
+ mod component;
+@@ -960,6 +961,7 @@ fn gather_command_specs() -> Vec<&'static CommandSpec> {
+     v.extend(silhouette::COMMANDS.iter());
+     v.extend(materials::COMMANDS.iter());
+     v.extend(material_properties::COMMANDS.iter());
++    v.extend(stock_blanks::COMMANDS.iter());
+     v.extend(libraries::COMMANDS.iter());
+     v.extend(section::COMMANDS.iter());
+     v.extend(view_navigation::COMMANDS.iter());
+diff --git a/crates/engine/src/cmd/stock_blanks.rs b/crates/engine/src/cmd/stock_blanks.rs
+new file mode 100644
+index 0000000000..0c0354e15a
+--- /dev/null
++++ b/crates/engine/src/cmd/stock_blanks.rs
+@@ -0,0 +1,297 @@
++//! Compare Blanks: compares rectangular billet and round bar stock options per solid, including
++//! per-side machining allowance, blank volume, volume removed, and material yield. Read-only.
++
++use serde_json::{Value, json};
++
++use super::CommandSpec;
++use crate::params::{bad, bool_, num, str_, string_list};
++use crate::{Result, Session};
++
++pub const DEFAULT_ALLOWANCE_MM: f64 = 2.0;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum RoundAxis {
++    Auto,
++    X,
++    Y,
++    Z,
++}
++
++impl RoundAxis {
++    pub fn from_str_opt(s: Option<&str>) -> Self {
++        match s.map(str::to_ascii_lowercase).as_deref() {
++            Some("x") => RoundAxis::X,
++            Some("y") => RoundAxis::Y,
++            Some("z") => RoundAxis::Z,
++            _ => RoundAxis::Auto,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum StockWinner {
++    Rectangular,
++    Round,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct RectangularBlank {
++    pub dims_mm: [f64; 3],
++    pub volume_mm3: f64,
++    pub removed_mm3: Option<f64>,
++    pub yield_pct: Option<f64>,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct RoundBlank {
++    pub axis: &'static str,
++    pub diameter_mm: f64,
++    pub length_mm: f64,
++    pub volume_mm3: f64,
++    pub removed_mm3: Option<f64>,
++    pub yield_pct: Option<f64>,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct BlankComparison {
++    pub bounds_mm: [f64; 3],
++    pub part_volume_mm3: Option<f64>,
++    pub allowance_mm: f64,
++    pub standard_sizes: bool,
++    pub rectangular: RectangularBlank,
++    pub round: RoundBlank,
++    pub winner: StockWinner,
++    pub volume_saved_mm3: f64,
++    pub volume_saved_pct: f64,
++}
++
++/// Round a dimension in mm up to a common workshop metric stock increment.
++pub fn snap_standard_mm(mm: f64) -> f64 {
++    if !(mm.is_finite() && mm > 0.0) {
++        return 0.0;
++    }
++    let step = if mm <= 20.0 {
++        2.0
++    } else if mm <= 100.0 {
++        5.0
++    } else {
++        10.0
++    };
++    (mm / step).ceil() * step
++}
++
++fn eval_yield(blank_vol: f64, part_vol: Option<f64>) -> (Option<f64>, Option<f64>) {
++    match part_vol.filter(|v| v.is_finite() && *v > 0.0) {
++        Some(pv) if blank_vol > 0.0 => {
++            let removed = (blank_vol - pv).max(0.0);
++            let yield_pct = (pv / blank_vol * 100.0).clamp(0.0, 100.0);
++            (Some(removed), Some(yield_pct))
++        }
++        _ => (None, None),
++    }
++}
++
++fn eval_round_for_axis(
++    bounds_mm: [f64; 3],
++    part_volume_mm3: Option<f64>,
++    allowance_mm: f64,
++    axis: &'static str,
++    standard_sizes: bool,
++) -> RoundBlank {
++    let (u, v, len) = match axis {
++        "X" => (bounds_mm[1], bounds_mm[2], bounds_mm[0]),
++        "Y" => (bounds_mm[0], bounds_mm[2], bounds_mm[1]),
++        _ => (bounds_mm[0], bounds_mm[1], bounds_mm[2]),
++    };
++    let raw_dia = (u * u + v * v).sqrt() + 2.0 * allowance_mm;
++    let raw_len = len + 2.0 * allowance_mm;
++    let diameter_mm = if standard_sizes { snap_standard_mm(raw_dia) } else { raw_dia };
++    let length_mm = if standard_sizes { snap_standard_mm(raw_len) } else { raw_len };
++    let radius = diameter_mm * 0.5;
++    let volume_mm3 = std::f64::consts::PI * radius * radius * length_mm;
++    let (removed_mm3, yield_pct) = eval_yield(volume_mm3, part_volume_mm3);
++    RoundBlank { axis, diameter_mm, length_mm, volume_mm3, removed_mm3, yield_pct }
++}
++
++/// Compare rectangular billet vs round bar stock for a body's axis-aligned bounds and optional
++/// exact closed volume.
++pub fn evaluate_blanks(
++    bounds_mm: [f64; 3],
++    part_volume_mm3: Option<f64>,
++    allowance_mm: f64,
++    axis: RoundAxis,
++    standard_sizes: bool,
++) -> BlankComparison {
++    let b = [bounds_mm[0].max(0.0), bounds_mm[1].max(0.0), bounds_mm[2].max(0.0)];
++    let a = if allowance_mm.is_finite() { allowance_mm.max(0.0) } else { 0.0 };
++
++    let dims_mm = b.map(|d| {
++        let raw = d + 2.0 * a;
++        if standard_sizes { snap_standard_mm(raw) } else { raw }
++    });
++    let rect_vol = dims_mm[0] * dims_mm[1] * dims_mm[2];
++    let (rect_removed, rect_yield) = eval_yield(rect_vol, part_volume_mm3);
++    let rectangular = RectangularBlank { dims_mm, volume_mm3: rect_vol, removed_mm3: rect_removed, yield_pct: rect_yield };
++
++    let round = match axis {
++        RoundAxis::X => eval_round_for_axis(b, part_volume_mm3, a, "X", standard_sizes),
++        RoundAxis::Y => eval_round_for_axis(b, part_volume_mm3, a, "Y", standard_sizes),
++        RoundAxis::Z => eval_round_for_axis(b, part_volume_mm3, a, "Z", standard_sizes),
++        RoundAxis::Auto => {
++            let candidates = [
++                eval_round_for_axis(b, part_volume_mm3, a, "X", standard_sizes),
++                eval_round_for_axis(b, part_volume_mm3, a, "Y", standard_sizes),
++                eval_round_for_axis(b, part_volume_mm3, a, "Z", standard_sizes),
++            ];
++            let mut best = candidates[0];
++            for cand in &candidates[1..] {
++                if cand.volume_mm3 < best.volume_mm3 {
++                    best = *cand;
++                }
++            }
++            best
++        }
++    };
++
++    let (winner, smaller, larger) = if round.volume_mm3 + 1e-6 < rectangular.volume_mm3 {
++        (StockWinner::Round, round.volume_mm3, rectangular.volume_mm3)
++    } else {
++        (StockWinner::Rectangular, rectangular.volume_mm3, round.volume_mm3)
++    };
++    let volume_saved_mm3 = (larger - smaller).max(0.0);
++    let volume_saved_pct = if larger > 0.0 { (volume_saved_mm3 / larger * 100.0).clamp(0.0, 100.0) } else { 0.0 };
++
++    BlankComparison {
++        bounds_mm: b,
++        part_volume_mm3,
++        allowance_mm: a,
++        standard_sizes,
++        rectangular,
++        round,
++        winner,
++        volume_saved_mm3,
++        volume_saved_pct,
++    }
++}
++
++pub static COMMANDS: &[CommandSpec] = &[CommandSpec::new("inspect.stock_blanks", "Compare Blanks", run_stock_blanks)
++    .icon("box")
++    .noundo()
++    .read_only()
++    .params(
++        "bodies?: [names] (default all); allowance_mm?: f64 (default 2.0); axis?: auto|x|y|z (default auto); \
++         standard_sizes?: bool (default false) -> units, solids[{name, bounds_mm, closed, part_volume_mm3, \
++         rectangular, round, winner, volume_saved_mm3, volume_saved_pct}]. Read-only",
++    )];
++
++fn run_stock_blanks(s: &mut Session, p: &Value) -> Result<Value> {
++    let cmd = "inspect.stock_blanks";
++    let names = string_list(cmd, p, "bodies")?;
++    let allowance = num(p, "allowance_mm").unwrap_or(DEFAULT_ALLOWANCE_MM);
++    if allowance < 0.0 {
++        return Err(bad(cmd, "allowance_mm must be non-negative"));
++    }
++    let axis = RoundAxis::from_str_opt(str_(p, "axis"));
++    let standard_sizes = bool_(p, "standard_sizes").unwrap_or(false);
++
++    let measured = s.execute("inspect.measure", &if names.is_empty() { json!({}) } else { json!({"bodies": names}) })?;
++    let mut rows = Vec::new();
++    if let Some(arr) = measured["bodies"].as_array() {
++        for entry in arr {
++            let Some(name) = entry["name"].as_str() else { continue };
++            let min = &entry["bbox"]["min"];
++            let max = &entry["bbox"]["max"];
++            let (Some(x0), Some(y0), Some(z0), Some(x1), Some(y1), Some(z1)) = (
++                min[0].as_f64(),
++                min[1].as_f64(),
++                min[2].as_f64(),
++                max[0].as_f64(),
++                max[1].as_f64(),
++                max[2].as_f64(),
++            ) else {
++                continue;
++            };
++            let bounds_mm = [(x1 - x0).max(0.0), (y1 - y0).max(0.0), (z1 - z0).max(0.0)];
++            let closed = entry["closed"].as_bool().unwrap_or(false);
++            let part_vol = if closed { entry["volume_mm3"].as_f64() } else { None };
++            let cmp = evaluate_blanks(bounds_mm, part_vol, allowance, axis, standard_sizes);
++            rows.push(json!({
++                "name": name,
++                "closed": closed,
++                "bounds_mm": cmp.bounds_mm,
++                "part_volume_mm3": cmp.part_volume_mm3,
++                "winner": match cmp.winner {
++                    StockWinner::Rectangular => "rectangular",
++                    StockWinner::Round => "round",
++                },
++                "volume_saved_mm3": cmp.volume_saved_mm3,
++                "volume_saved_pct": cmp.volume_saved_pct,
++                "rectangular": {
++                    "dims_mm": cmp.rectangular.dims_mm,
++                    "volume_mm3": cmp.rectangular.volume_mm3,
++                    "removed_mm3": cmp.rectangular.removed_mm3,
++                    "yield_pct": cmp.rectangular.yield_pct,
++                },
++                "round": {
++                    "axis": cmp.round.axis,
++                    "diameter_mm": cmp.round.diameter_mm,
++                    "length_mm": cmp.round.length_mm,
++                    "volume_mm3": cmp.round.volume_mm3,
++                    "removed_mm3": cmp.round.removed_mm3,
++                    "yield_pct": cmp.round.yield_pct,
++                },
++            }));
++        }
++    }
++
++    Ok(json!({
++        "units": s.doc.units,
++        "empty": rows.is_empty(),
++        "allowance_mm": allowance,
++        "standard_sizes": standard_sizes,
++        "solids": rows,
++    }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn flat_plate_prefers_rectangular_billet_with_accurate_yield() {
++        // 100 x 60 x 20 mm solid block (volume 120,000 mm3), 2 mm per-side allowance.
++        // Rectangular billet: 104 x 64 x 24 = 159,744 mm3 -> 75.12% yield.
++        let cmp = evaluate_blanks([100.0, 60.0, 20.0], Some(120_000.0), 2.0, RoundAxis::Auto, false);
++        assert_eq!(cmp.winner, StockWinner::Rectangular);
++        assert!((cmp.rectangular.volume_mm3 - 159_744.0).abs() < 1e-3);
++        let y = cmp.rectangular.yield_pct.unwrap();
++        assert!((y - 75.12).abs() < 0.05, "expected ~75.12% yield, got {y}");
++        let removed = cmp.rectangular.removed_mm3.unwrap();
++        assert!((removed - 39_744.0).abs() < 1e-3);
++    }
++
++    #[test]
++    fn standard_sizing_snaps_dimensions_up_to_workshop_increments() {
++        assert_eq!(snap_standard_mm(13.1), 14.0);
++        assert_eq!(snap_standard_mm(42.3), 45.0);
++        assert_eq!(snap_standard_mm(121.0), 130.0);
++        let exact = evaluate_blanks([40.0, 40.0, 80.0], Some(100_000.0), 2.0, RoundAxis::Z, false);
++        let std_cmp = evaluate_blanks([40.0, 40.0, 80.0], Some(100_000.0), 2.0, RoundAxis::Z, true);
++        assert!(std_cmp.rectangular.volume_mm3 >= exact.rectangular.volume_mm3);
++        assert!(std_cmp.round.diameter_mm >= exact.round.diameter_mm);
++    }
++
++    #[test]
++    fn engine_command_handles_empty_design_and_solid_body() {
++        let mut s = Session::new(solidcraft_doc::Document::default());
++        let empty = s.execute("inspect.stock_blanks", &json!({})).unwrap();
++        assert_eq!(empty["empty"], true);
++
++        s.execute("solid.box", &json!({"length": 80, "width": 50, "height": 20})).unwrap();
++        let res = s.execute("inspect.stock_blanks", &json!({"allowance_mm": 2.0})).unwrap();
++        assert_eq!(res["empty"], false);
++        let solid = &res["solids"][0];
++        assert_eq!(solid["winner"], "rectangular");
++        assert!(solid["rectangular"]["yield_pct"].as_f64().unwrap() > 60.0);
++    }
++}
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index bcb6ad02d8..ab66633763 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -240,6 +240,7 @@ fn open_windows(app: &SolveApp) -> Vec<&'static str> {
+         (app.issue_report.draft.is_some(), "report"),
+         (app.messages.open, "messages"),
+         (app.review.open, "view.review"),
++        (app.compare_blanks.is_some(), "inspect.stock_blanks"),
+     ]
+     .into_iter()
+     .filter_map(|(open, command)| open.then_some(command))
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b22deb0664..1ea784c50e 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -58,6 +58,7 @@ mod context_menu_history;
+ mod context_menu_selection;
+ mod context_menu_view;
+ pub mod control;
++pub mod stock_blanks;
+ mod control_click;
+ #[cfg(test)]
+ mod control_click_view_tests;
+@@ -1067,6 +1068,7 @@ pub struct SolveApp {
+     pub design_report: Option<design_report::DesignReport>,
+     /// The Bill of Materials window, when open.
+     pub bom: Option<bom_panel::BomPanel>,
++    pub compare_blanks: Option<stock_blanks::CompareBlanksWindow>,
+     material_card_review: Option<material_card_review::ReviewWindow>,
+     /// Context menus, rename box and Properties window.
+     pub menu: context_menu::MenuState,
+@@ -1610,6 +1612,7 @@ impl SolveApp {
+             help: help::HelpState::default(),
+             messages: messages::Messages::default(),
+             issue_report: issue_report::ReportState::default(),
++            compare_blanks: None,
+             review: review_pins::State::default(),
+             tickets: tickets::Tickets::new(),
+             crashes: crash_ui::CrashUi::default(),
+@@ -3998,6 +4001,10 @@ impl SolveApp {
+             design_properties::open_selected(self);
+             return;
+         }
++        if id == "inspect.stock_blanks" {
++            stock_blanks::open(self);
++            return;
++        }
+         if id == "sketch.edit" {
+             self.start_sketch_edit(opener);
+             return;
+@@ -6467,6 +6474,7 @@ impl SolveApp {
+         plugin_menu::show(self, ui.ctx());
+         stand_up::show(self, ui.ctx());
+         prefs_notice::show(self, ui.ctx());
++        stock_blanks::show(self, ui.ctx());
+         file_load::show_refusal(self, ui.ctx());
+         context_menu::show(self, ui.ctx());
+         mouse_gesture::show(self, ui.ctx());
+diff --git a/crates/ui-egui/src/stock_blanks.rs b/crates/ui-egui/src/stock_blanks.rs
+new file mode 100644
+index 0000000000..7818b53bec
+--- /dev/null
++++ b/crates/ui-egui/src/stock_blanks.rs
+@@ -0,0 +1,438 @@
++//! Compare Blanks window: compares rectangular billet and round bar stock options per solid,
++//! showing allowance, blank volume, volume removed, and material yield in active design units.
++//! Zero idle chrome when closed; Escape closes cleanly without modifying undo history.
++
++use std::time::Duration;
++
++use serde_json::{Value, json};
++use solidcraft_engine::cmd::stock_blanks::{DEFAULT_ALLOWANCE_MM, RoundAxis, StockWinner, evaluate_blanks};
++use solidcraft_theme::Tokens;
++use web_time::Instant;
++
++use crate::SolveApp;
++use crate::ui_kit;
++
++const REFRESH: Duration = Duration::from_millis(250);
++
++#[derive(Clone, Debug)]
++struct MeasuredSolid {
++    name: String,
++    bounds_mm: [f64; 3],
++    closed: bool,
++    volume_mm3: Option<f64>,
++}
++
++pub struct CompareBlanksWindow {
++    read: u64,
++    read_at: Instant,
++    solids: Vec<MeasuredSolid>,
++    error: Option<String>,
++    selected_solid: usize,
++    allowance_text: String,
++    axis_index: usize,
++    sizing_index: usize,
++    last_units: String,
++}
++
++fn read_solids(app: &mut SolveApp) -> Result<Vec<MeasuredSolid>, String> {
++    let val = app.session.execute("inspect.measure", &json!({})).map_err(|e| e.to_string())?;
++    let mut out = Vec::new();
++    if let Some(arr) = val["bodies"].as_array() {
++        for entry in arr {
++            let Some(name) = entry["name"].as_str() else { continue };
++            let min = &entry["bbox"]["min"];
++            let max = &entry["bbox"]["max"];
++            let (Some(x0), Some(y0), Some(z0), Some(x1), Some(y1), Some(z1)) = (
++                min[0].as_f64(),
++                min[1].as_f64(),
++                min[2].as_f64(),
++                max[0].as_f64(),
++                max[1].as_f64(),
++                max[2].as_f64(),
++            ) else {
++                continue;
++            };
++            let bounds_mm = [(x1 - x0).max(0.0), (y1 - y0).max(0.0), (z1 - z0).max(0.0)];
++            let closed = entry["closed"].as_bool().unwrap_or(false);
++            let volume_mm3 = if closed { entry["volume_mm3"].as_f64() } else { None };
++            out.push(MeasuredSolid { name: name.to_string(), bounds_mm, closed, volume_mm3 });
++        }
++    }
++    Ok(out)
++}
++
++fn format_edit_mm(mm: f64, units: &str) -> String {
++    let (scale, _) = crate::prefs::unit_scale(units);
++    let val = mm * scale;
++    let decimals = if units == "in" { 3 } else { 1 };
++    format!("{val:.decimals$}")
++}
++
++fn parse_to_mm(text: &str, units: &str) -> Option<f64> {
++    let trimmed = text.trim();
++    if trimmed.is_empty() {
++        return None;
++    }
++    let val: f64 = trimmed.parse().ok()?;
++    if !val.is_finite() {
++        return None;
++    }
++    let (scale, _) = crate::prefs::unit_scale(units);
++    if scale <= 0.0 {
++        return None;
++    }
++    Some(val / scale)
++}
++
++fn format_dims(app: &SolveApp, dims_mm: [f64; 3]) -> String {
++    let units = &app.session.doc.units;
++    let decimals = app.preferences.length_decimals.min(2);
++    let (_, suffix) = crate::prefs::unit_scale(units);
++    format!(
++        "{} x {} x {} {suffix}",
++        crate::prefs::length_number(dims_mm[0], units, decimals),
++        crate::prefs::length_number(dims_mm[1], units, decimals),
++        crate::prefs::length_number(dims_mm[2], units, decimals),
++    )
++}
++
++fn format_round_dims(app: &SolveApp, dia_mm: f64, len_mm: f64, axis: &str) -> String {
++    let units = &app.session.doc.units;
++    let decimals = app.preferences.length_decimals.min(2);
++    let (_, suffix) = crate::prefs::unit_scale(units);
++    format!(
++        "D {} x {} {suffix} ({axis})",
++        crate::prefs::length_number(dia_mm, units, decimals),
++        crate::prefs::length_number(len_mm, units, decimals),
++    )
++}
++
++fn axis_from_index(idx: usize) -> RoundAxis {
++    match idx {
++        1 => RoundAxis::X,
++        2 => RoundAxis::Y,
++        3 => RoundAxis::Z,
++        _ => RoundAxis::Auto,
++    }
++}
++
++/// Open the Compare Blanks window.
++pub fn open(app: &mut SolveApp) {
++    let units = app.session.doc.units.clone();
++    let (solids, error) = match read_solids(app) {
++        Ok(s) => (s, None),
++        Err(e) => (Vec::new(), Some(e)),
++    };
++    app.compare_blanks = Some(CompareBlanksWindow {
++        read: app.session.revision,
++        read_at: Instant::now(),
++        solids,
++        error,
++        selected_solid: 0,
++        allowance_text: format_edit_mm(DEFAULT_ALLOWANCE_MM, &units),
++        axis_index: 0,
++        sizing_index: 0,
++        last_units: units,
++    });
++}
++
++/// Draw the Compare Blanks window when open. Called once per frame.
++pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
++    let Some(mut win) = app.compare_blanks.take() else { return };
++
++    let units = app.session.doc.units.clone();
++    if win.last_units != units {
++        let prev = parse_to_mm(&win.allowance_text, &win.last_units).unwrap_or(DEFAULT_ALLOWANCE_MM);
++        win.allowance_text = format_edit_mm(prev, &units);
++        win.last_units = units.clone();
++    }
++
++    if app.session.revision != win.read {
++        let since = win.read_at.elapsed();
++        if since >= REFRESH {
++            win.read = app.session.revision;
++            win.read_at = Instant::now();
++            match read_solids(app) {
++                Ok(s) => {
++                    win.solids = s;
++                    win.error = None;
++                }
++                Err(e) => {
++                    win.error = Some(e);
++                }
++            }
++            if win.selected_solid >= win.solids.len() {
++                win.selected_solid = 0;
++            }
++        } else {
++            ctx.request_repaint_after(REFRESH - since);
++        }
++    }
++
++    let t = Tokens::get();
++    let title = solidcraft_ui_text::tr_label("Compare Blanks");
++    let (_, unit_suffix) = crate::prefs::unit_scale(&units);
++
++    let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_compare_blanks"), "box", title)
++        .cards(2.25)
++        .fields()
++        .actions("", tr!("ui.close"), None)
++        .show(ctx, true, |ui| {
++            // Solid selector when > 1 solid exists
++            if win.solids.len() > 1 {
++                let labels: Vec<&str> = win.solids.iter().map(|s| s.name.as_str()).collect();
++                ui_kit::row(ui, "Solid", |ui| {
++                    ui_kit::dropdown(ui, "sc_blanks_solid", &mut win.selected_solid, &labels);
++                });
++            }
++
++            let allowance_parsed = parse_to_mm(&win.allowance_text, &units).filter(|v| *v >= 0.0);
++            ui_kit::row(ui, &format!("Allowance / side ({unit_suffix})"), |ui| {
++                ui_kit::checked_field(ui, &mut win.allowance_text, "2.0", allowance_parsed.is_none());
++            });
++
++            ui_kit::row(ui, "Round bar axis", |ui| {
++                ui_kit::segmented(ui, &mut win.axis_index, &["Auto", "X", "Y", "Z"], ui_kit::Segments::default());
++            });
++
++            ui_kit::row(ui, "Stock sizing", |ui| {
++                ui_kit::segmented(ui, &mut win.sizing_index, &["Exact", "Standard"], ui_kit::Segments::default());
++            });
++
++            if let Some(err) = &win.error {
++                ui_kit::text(ui, err, ui_kit::Text::Error("error"));
++                return;
++            }
++
++            let Some(allowance_mm) = allowance_parsed else {
++                ui_kit::text(ui, "Enter a non-negative per-side stock allowance.", ui_kit::Text::Error("invalid_allowance"));
++                return;
++            };
++
++            let Some(solid) = win.solids.get(win.selected_solid) else {
++                ui_kit::text(
++                    ui,
++                    "No solid bodies in this design yet. Create or import a closed solid to compare rectangular and round stock.",
++                    ui_kit::Text::Hint("empty"),
++                );
++                ui_kit::text(
++                    ui,
++                    &format!("Units: {unit_suffix}. Allowance applies uniformly on all faces."),
++                    ui_kit::Text::Hint("assumptions"),
++                );
++                return;
++            };
++
++            let standard = win.sizing_index == 1;
++            let axis = axis_from_index(win.axis_index);
++            let cmp = evaluate_blanks(solid.bounds_mm, solid.volume_mm3, allowance_mm, axis, standard);
++
++            ui_kit::row(ui, "Part bounds", |ui| {
++                let vol_note = match solid.volume_mm3 {
++                    Some(v) => format!("{} ({})", format_dims(app, solid.bounds_mm), crate::prefs::show_mm(app, v, 3)),
++                    None => format!("{} (open surface)", format_dims(app, solid.bounds_mm)),
++                };
++                ui_kit::text(ui, &format!("{}: {vol_note}", solid.name), ui_kit::Text::Cell);
++            });
++
++            let winner_msg = match cmp.winner {
++                StockWinner::Rectangular => format!(
++                    "Rectangular billet uses {:.1}% less stock (saves {})",
++                    cmp.volume_saved_pct,
++                    crate::prefs::show_mm(app, cmp.volume_saved_mm3, 3),
++                ),
++                StockWinner::Round => format!(
++                    "Round bar ({} axis) uses {:.1}% less stock (saves {})",
++                    cmp.round.axis,
++                    cmp.volume_saved_pct,
++                    crate::prefs::show_mm(app, cmp.volume_saved_mm3, 3),
++                ),
++            };
++            ui_kit::text(ui, &winner_msg, ui_kit::Text::SuccessReport("blanks_winner"));
++
++            let rect_color = if cmp.winner == StockWinner::Rectangular { t.form_success } else { t.form_ink };
++            let round_color = if cmp.winner == StockWinner::Round { t.form_success } else { t.form_ink };
++
++            ui_kit::section(ui, "sc_blanks_table", "Stock comparison", true, |ui| {
++                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
++                egui::Grid::new("sc_blanks_grid")
++                    .num_columns(3)
++                    .striped(true)
++                    .spacing([t.space_16, t.space_4])
++                    .show(ui, |ui| {
++                        ui.add(egui::Label::new(egui::RichText::new("Metric").strong().size(t.font_caption).color(t.form_dim)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new("Rectangular billet").strong().size(t.font_caption).color(rect_color)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new("Round bar").strong().size(t.font_caption).color(round_color)).extend());
++                        ui.end_row();
++
++                        ui.add(egui::Label::new(egui::RichText::new("Stock size").size(t.font_caption).color(t.form_dim)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new(format_dims(app, cmp.rectangular.dims_mm)).monospace().size(t.font_caption).color(t.form_ink)).extend());
++                        ui.add(
++                            egui::Label::new(
++                                egui::RichText::new(format_round_dims(app, cmp.round.diameter_mm, cmp.round.length_mm, cmp.round.axis))
++                                    .monospace()
++                                    .size(t.font_caption)
++                                    .color(t.form_ink),
++                            )
++                            .extend(),
++                        );
++                        ui.end_row();
++
++                        ui.add(egui::Label::new(egui::RichText::new("Blank volume").size(t.font_caption).color(t.form_dim)).extend());
++                        ui.add(
++                            egui::Label::new(
++                                egui::RichText::new(crate::prefs::show_mm(app, cmp.rectangular.volume_mm3, 3))
++                                    .monospace()
++                                    .size(t.font_caption)
++                                    .color(t.form_ink),
++                            )
++                            .extend(),
++                        );
++                        ui.add(
++                            egui::Label::new(
++                                egui::RichText::new(crate::prefs::show_mm(app, cmp.round.volume_mm3, 3))
++                                    .monospace()
++                                    .size(t.font_caption)
++                                    .color(t.form_ink),
++                            )
++                            .extend(),
++                        );
++                        ui.end_row();
++
++                        ui.add(egui::Label::new(egui::RichText::new("Removed").size(t.font_caption).color(t.form_dim)).extend());
++                        let rect_rem = cmp
++                            .rectangular
++                            .removed_mm3
++                            .map_or_else(|| "Open body".to_string(), |v| crate::prefs::show_mm(app, v, 3));
++                        let round_rem = cmp
++                            .round
++                            .removed_mm3
++                            .map_or_else(|| "Open body".to_string(), |v| crate::prefs::show_mm(app, v, 3));
++                        ui.add(egui::Label::new(egui::RichText::new(rect_rem).monospace().size(t.font_caption).color(t.form_ink)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new(round_rem).monospace().size(t.font_caption).color(t.form_ink)).extend());
++                        ui.end_row();
++
++                        ui.add(egui::Label::new(egui::RichText::new("Material yield").size(t.font_caption).color(t.form_dim)).extend());
++                        let rect_y = cmp.rectangular.yield_pct.map_or_else(|| "n/a".to_string(), |y| format!("{y:.1}%"));
++                        let round_y = cmp.round.yield_pct.map_or_else(|| "n/a".to_string(), |y| format!("{y:.1}%"));
++                        ui.add(egui::Label::new(egui::RichText::new(rect_y).monospace().strong().size(t.font_caption).color(rect_color)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new(round_y).monospace().strong().size(t.font_caption).color(round_color)).extend());
++                        ui.end_row();
++                    });
++            });
++
++            if !solid.closed {
++                ui_kit::text(ui, "Open surface body: envelope volume shown; chip removal and yield require a closed solid.", ui_kit::Text::Hint("open_note"));
++            }
++
++            if win.solids.len() > 1 {
++                ui_kit::section(ui, "sc_blanks_all", "All solids summary", false, |ui| {
++                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
++                    egui::Grid::new("sc_blanks_all_grid")
++                        .num_columns(4)
++                        .striped(true)
++                        .spacing([t.space_12, t.space_4])
++                        .show(ui, |ui| {
++                            ui.add(egui::Label::new(egui::RichText::new("Solid").strong().size(t.font_caption).color(t.form_dim)).extend());
++                            ui.add(egui::Label::new(egui::RichText::new("Best stock").strong().size(t.font_caption).color(t.form_dim)).extend());
++                            ui.add(egui::Label::new(egui::RichText::new("Rect yield").strong().size(t.font_caption).color(t.form_dim)).extend());
++                            ui.add(egui::Label::new(egui::RichText::new("Round yield").strong().size(t.font_caption).color(t.form_dim)).extend());
++                            ui.end_row();
++
++                            for s in &win.solids {
++                                let row_cmp = evaluate_blanks(s.bounds_mm, s.volume_mm3, allowance_mm, axis, standard);
++                                let best = match row_cmp.winner {
++                                    StockWinner::Rectangular => "Rectangular",
++                                    StockWinner::Round => "Round",
++                                };
++                                ui.add(egui::Label::new(egui::RichText::new(&s.name).size(t.font_caption).color(t.form_ink)).extend());
++                                ui.add(egui::Label::new(egui::RichText::new(best).size(t.font_caption).color(t.form_success)).extend());
++                                ui.add(
++                                    egui::Label::new(
++                                        egui::RichText::new(row_cmp.rectangular.yield_pct.map_or_else(|| "n/a".into(), |y| format!("{y:.1}%")))
++                                            .monospace()
++                                            .size(t.font_caption)
++                                            .color(t.form_ink),
++                                    )
++                                    .extend(),
++                                );
++                                ui.add(
++                                    egui::Label::new(
++                                        egui::RichText::new(row_cmp.round.yield_pct.map_or_else(|| "n/a".into(), |y| format!("{y:.1}%")))
++                                            .monospace()
++                                            .size(t.font_caption)
++                                            .color(t.form_ink),
++                                    )
++                                    .extend(),
++                                );
++                                ui.end_row();
++                            }
++                        });
++                });
++            }
++
++            ui_kit::text(
++                ui,
++                &format!("Assumptions: axis-aligned envelope in {unit_suffix} with uniform per-side allowance; round diameter circumscribes transverse bounds."),
++                ui_kit::Text::Hint("blanks_assumptions"),
++            );
++
++            if ui_kit::icon_label_button(ui, "Copy report", "copy", true, false).clicked() {
++                let report: Value = json!({
++                    "solid": solid.name,
++                    "units": units,
++                    "allowance_mm": allowance_mm,
++                    "standard_sizes": standard,
++                    "part_volume_mm3": cmp.part_volume_mm3,
++                    "winner": match cmp.winner { StockWinner::Rectangular => "rectangular", StockWinner::Round => "round" },
++                    "rectangular": {
++                        "dims_mm": cmp.rectangular.dims_mm,
++                        "volume_mm3": cmp.rectangular.volume_mm3,
++                        "removed_mm3": cmp.rectangular.removed_mm3,
++                        "yield_pct": cmp.rectangular.yield_pct,
++                    },
++                    "round": {
++                        "axis": cmp.round.axis,
++                        "diameter_mm": cmp.round.diameter_mm,
++                        "length_mm": cmp.round.length_mm,
++                        "volume_mm3": cmp.round.volume_mm3,
++                        "removed_mm3": cmp.round.removed_mm3,
++                        "yield_pct": cmp.round.yield_pct,
++                    },
++                });
++                ctx.copy_text(serde_json::to_string_pretty(&report).unwrap_or_default());
++            }
++        });
++
++    if closed || action != ui_kit::Action::None {
++        return;
++    }
++    app.compare_blanks = Some(win);
++}
++
++#[cfg(test)]
++mod tests {
++    use serde_json::json;
++
++    use crate::scenario::Harness;
++
++    #[test]
++    fn ribbon_button_opens_compare_blanks_and_escape_closes_without_touching_undo() {
++        let mut h = Harness::new();
++        h.app.home.open = false;
++        h.app.run("solid.box", json!({"length": 120, "width": 70, "height": 25})).unwrap();
++        let undo_before = h.app.session.undo.len();
++
++        h.app.ui.tab = "INSPECT".into();
++        h.frames(3);
++        let at = crate::scenario::handle_at("toolbar:inspect.stock_blanks").expect("Compare Blanks is on the INSPECT ribbon");
++        h.step(&json!({"click": [at.x, at.y]})).unwrap();
++        h.frames(2);
++        assert!(h.app.compare_blanks.is_some(), "clicking Blanks opens Compare Blanks window");
++
++        h.step(&json!({"key": "Escape"})).unwrap();
++        h.frames(2);
++        assert!(h.app.compare_blanks.is_none(), "Escape closes Compare Blanks");
++        assert_eq!(h.app.session.undo.len(), undo_before, "Compare Blanks never mutates undo history");
++    }
++}
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 5458dfe60f..429722648b 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -125,6 +125,7 @@ const OPEN_WINDOWS: &[OpenWindow] = &[
+             let _ = app.run("view.shots_strip", json!({"visible": false}));
+         },
+     },
++    OpenWindow { commands: &["inspect.stock_blanks"], open: |app| app.compare_blanks.is_some(), close: |app| app.compare_blanks = None },
+ ];
+ 
+ /// The window of [`OPEN_WINDOWS`] that command `id` opened and that is open now.
+diff --git a/crates/ui-egui/src/workspace.rs b/crates/ui-egui/src/workspace.rs
+index 86e11f0545..cb4372c190 100644
+--- a/crates/ui-egui/src/workspace.rs
++++ b/crates/ui-egui/src/workspace.rs
+@@ -934,6 +934,7 @@ pub const SECTIONS: &[Section] = &[
+         promoted: 4,
+         ids: &["inspect.measure", "note.add", "inspect.center_of_mass", "component.properties"],
+     },
++    Section { tab: "INSPECT", panel: "STOCK", promoted: 1, ids: &["inspect.stock_blanks"] },
+     Section { tab: "INSPECT", panel: "SECTION", promoted: 1, ids: &["inspect.section"] },
+     Section {
+         tab: "INSPECT",
+@@ -1259,6 +1260,7 @@ pub const RIBBON_LABELS: &[(&str, &str)] = &[
+     ("inspect.overhang", "Overhang"),
+     ("inspect.section", "Section"),
+     ("inspect.socket_reach", "Socket Reach"),
++    ("inspect.stock_blanks", "Blanks"),
+     ("inspect.zebra", "Zebra"),
+     ("joint.as_built", "As-Built"),
+     ("material.assign", "Material"),

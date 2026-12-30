@@ -3,12 +3,44 @@ import { describe, expect, it } from "vitest";
 import { runUndo } from "./commands/undo";
 import {
   insertFileCreationHistoryEntry,
+  MAX_DESIGN_UNDO_STACK,
   type FileCreationHistoryEntry,
 } from "./history";
 
 const ref = <T>(current: T) => ({ current });
 
 describe("file creation history batches", () => {
+  it("evicts whole actions without splitting a large selection", () => {
+    const copies = Array.from({ length: 70 }, (_, index) => ({
+      filename: `copy-${index}.html`,
+      content: "",
+      fileType: "html",
+      historyBatchId: "selection",
+    }));
+    let stack: FileCreationHistoryEntry[] = [];
+    for (const copy of copies) {
+      stack = insertFileCreationHistoryEntry(stack, copy).stack;
+    }
+    // oracle-change: 70 file writes represent one undoable command.
+    expect(stack).toEqual(copies);
+    const large = "x".repeat(128 * 1024);
+    const trimmed = insertFileCreationHistoryEntry(
+      copies.map((copy) => ({ ...copy, content: large })),
+      { filename: "new.html", content: "", fileType: "html" },
+    );
+    // oracle-change: evict the entire older batch when its sources exceed budget.
+    expect(trimmed.stack.map((entry) => entry.filename)).toEqual(["new.html"]);
+    for (let index = 0; index < MAX_DESIGN_UNDO_STACK; index++) {
+      stack = insertFileCreationHistoryEntry(stack, {
+        filename: `single-${index}.html`,
+        content: "",
+        fileType: "html",
+      }).stack;
+    }
+    expect(stack).toHaveLength(MAX_DESIGN_UNDO_STACK);
+    expect(stack.some((entry) => entry.historyBatchId)).toBe(false);
+  });
+
   it("keeps delayed duplicate completions contiguous behind newer actions", () => {
     const first = {
       filename: "first-copy.html",

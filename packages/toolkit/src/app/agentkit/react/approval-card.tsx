@@ -2,7 +2,7 @@ import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
 import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import { ActionButton, IconButton, Menu } from "../../../agentkit.js";
+import { ActionButton, Menu } from "../../../agentkit.js";
 import { Badge } from "../../../ui/base-ui/badge.js";
 import { ItemMedia } from "../../../ui/base-ui/item.js";
 import { cn } from "../../../utils.js";
@@ -205,17 +205,18 @@ export function ApprovalCard({
                 disabled: busy,
               }))}
               trigger={
-                <IconButton
+                // Same component as the button beside it, so an app that swaps
+                // in its own button gets one matching pair.
+                <ActionButton
                   size="default"
                   intent="primary"
                   emphasis="solid"
-                  label={menu.label}
+                  aria-label={menu.label}
                   disabled={busy}
-                  className="rounded-s-none border-s border-fg-on-brand/25"
-                  icon={
-                    <IconChevronDown aria-hidden="true" className="size-4" />
-                  }
-                />
+                  className="rounded-s-none border-0 border-s border-solid border-current/25 px-2"
+                >
+                  <IconChevronDown aria-hidden="true" className="size-4" />
+                </ActionButton>
               }
             />
           </div>
@@ -243,7 +244,7 @@ export function ApprovalCard({
             </span>
           </Badge>
         </div>
-        <p className="m-0 whitespace-pre-line text-sm font-medium wrap-anywhere">
+        <p className="m-0 whitespace-pre-wrap text-sm font-medium wrap-anywhere">
           {title}
         </p>
         {detail ? (

@@ -1,0 +1,14 @@
+import fs from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import path from 'node:path'
+const exe=path.resolve('builds/cli/materialcraft-cli-0.5.0-macos-universal/materialcraft-cli')
+for(let n=1;n<=3;n++){
+let cwd='run'+n+'/cli';fs.mkdirSync(cwd,{recursive:true})
+let events=[]
+for(let args of [['--version'],['new','atomics','Dial.sbs','--size','1024','--name','Dial'],['info','Dial.sbs'],['export','Dial.sbs','maps','--format','png','--depth','16','--size','1024'],['render','Dial.sbs','dial.png','--size','512x512','--scene','rounded_cube'],['export','Dial.sbs','bad','--format','png','--depth','7']]){
+const t=performance.now(),r=spawnSync(exe,args,{env:{HOME:path.resolve('builds/home'),PATH:'/usr/bin:/bin',RAYON_NUM_THREADS:'1'},cwd,encoding:'utf8',timeout:30000})
+events.push({args,ms:+(performance.now()-t).toFixed(2),status:r.status,stdout:r.stdout,stderr:r.stderr})
+console.log(n,args[0],r.status,r.stderr.slice(0,100))
+fs.writeFileSync(cwd+'/raw.json',JSON.stringify(events,null,2))
+}
+}

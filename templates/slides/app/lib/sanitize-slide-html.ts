@@ -1,4 +1,11 @@
 import { parseBase64DataUrl } from "@agent-native/core/shared";
+import {
+  defaultTreeAdapter as tree,
+  html as htmlSpec,
+  parse,
+  serialize,
+  type DefaultTreeAdapterTypes as P5,
+} from "parse5";
 
 const SAFE_INLINE_IMAGE_DATA_URL_TYPES = new Set([
   "image/gif",
@@ -124,16 +131,6 @@ const BOOLEAN_VIDEO_ATTRS = new Set([
   "muted",
   "playsinline",
 ]);
-const VIDEO_OPENING_TAG_REGEX = /<video\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function decodeHtmlEntities(value: string): string {
   let decoded = value;
@@ -352,65 +349,38 @@ function sanitizeStyleSheet(css: string, scopeSelector?: string): string {
       return safeBody && safeSelector ? `${safeSelector} { ${safeBody}; }` : "";
     },
   );
-  return [...keyframes, rules].filter(Boolean).join(" ");
+  return [...keyframes, rules]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/<\/style/gi, "<\\/style");
 }
 
-function cleanNode(
-  node: Node,
-  doc: Document,
-  scopeSelector?: string,
-  allowBlobImages = false,
-  allowBlobVideos = false,
-  disableVideoAutoplay = false,
-): Node | null {
-  if (node.nodeType === Node.TEXT_NODE) {
-    return doc.createTextNode(node.textContent ?? "");
-  }
-  if (node.nodeType !== Node.ELEMENT_NODE) return null;
+interface CleanOptions {
+  scopeSelector: string | undefined;
+  allowBlobImages: boolean;
+  allowBlobVideos: boolean;
+  disableVideoAutoplay: boolean;
+}
 
-  const el = node as Element;
-  const tag = el.tagName.toLowerCase();
+function isAllowedAttribute(tag: string, name: string): boolean {
+  return (
+    ALLOWED_ATTRS.has(name) ||
+    TAG_ATTRS[tag]?.has(name) === true ||
+    /^(?:data|aria)-[\w:.-]+$/.test(name)
+  );
+}
 
-  if (DROP_WITH_CHILDREN.has(tag)) return null;
-
-  if (tag === "style") {
-    const safeCss = sanitizeStyleSheet(el.textContent ?? "", scopeSelector);
-    if (!safeCss.trim()) return null;
-    const out = doc.createElement("style");
-    out.textContent = safeCss;
-    return out;
-  }
-
-  if (!ALLOWED_TAGS.has(tag)) {
-    const fragment = doc.createDocumentFragment();
-    for (const child of Array.from(el.childNodes)) {
-      const cleaned = cleanNode(
-        child,
-        doc,
-        undefined,
-        allowBlobImages,
-        allowBlobVideos,
-        disableVideoAutoplay,
-      );
-      if (cleaned) fragment.appendChild(cleaned);
-    }
-    return fragment;
-  }
-
-  const out = doc.createElement(tag);
-  for (const attr of Array.from(el.attributes)) {
+/** The attributes an allowed element keeps, for the DOM and the parsed tree alike. */
+function cleanAttributes(
+  tag: string,
+  attributes: Iterable<{ name: string; value: string }>,
+  options: CleanOptions,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const attr of attributes) {
     const name = attr.name.toLowerCase();
     const value = attr.value;
-    if (name.startsWith("on")) continue;
-    if (name === "srcdoc" || name === "srcset") continue;
-    if (
-      !ALLOWED_ATTRS.has(name) &&
-      !TAG_ATTRS[tag]?.has(name) &&
-      !name.startsWith("data-") &&
-      !name.startsWith("aria-")
-    ) {
-      continue;
-    }
+    if (!isAllowedAttribute(tag, name)) continue;
     if (URL_ATTRS.has(name)) {
       const kind =
         name === "poster" || tag === "img"
@@ -419,26 +389,27 @@ function cleanNode(
             ? "media"
             : "link";
       const safeUrl = sanitizeSlideUrl(value, kind, {
-        allowBlob: kind === "image" ? allowBlobImages : allowBlobVideos,
+        allowBlob:
+          kind === "image" ? options.allowBlobImages : options.allowBlobVideos,
       });
       if (!safeUrl) continue;
-      out.setAttribute(name, safeUrl);
+      out.set(name, safeUrl);
       continue;
     }
     if (name === "style") {
       const safeStyle = sanitizeStyle(value);
-      if (safeStyle) out.setAttribute("style", safeStyle);
+      if (safeStyle) out.set("style", safeStyle);
       continue;
     }
     if (tag === "video" && BOOLEAN_VIDEO_ATTRS.has(name)) {
       if (value.toLowerCase() === "false") {
         continue;
       }
-      if (name === "autoplay" && disableVideoAutoplay) {
-        out.setAttribute("data-video-autoplay", "true");
+      if (name === "autoplay" && options.disableVideoAutoplay) {
+        out.set("data-video-autoplay", "true");
         continue;
       }
-      out.setAttribute(name, "");
+      out.set(name, "");
       continue;
     }
     if (name === "preload" && !["none", "metadata", "auto"].includes(value)) {
@@ -454,248 +425,182 @@ function cleanNode(
       continue;
     }
     if (name === "target" && value !== "_blank") continue;
-    out.setAttribute(name, value);
+    out.set(name, value);
   }
 
   if (tag === "video") {
     const autoplayConfigured =
-      out.hasAttribute("autoplay") ||
-      out.getAttribute("data-video-autoplay") === "true";
+      out.has("autoplay") || out.get("data-video-autoplay") === "true";
     if (
       autoplayConfigured &&
-      !disableVideoAutoplay &&
-      out.hasAttribute("data-video-autoplay")
+      !options.disableVideoAutoplay &&
+      out.has("data-video-autoplay")
     ) {
-      out.setAttribute("autoplay", "");
+      out.set("autoplay", "");
     }
     if (autoplayConfigured) {
-      out.setAttribute("muted", "");
-      out.setAttribute("playsinline", "");
+      out.set("muted", "");
+      out.set("playsinline", "");
     }
   }
 
   if (tag === "a") {
-    out.setAttribute("target", "_blank");
-    out.setAttribute("rel", "noopener noreferrer");
+    out.set("target", "_blank");
+    out.set("rel", "noopener noreferrer");
+  }
+  return out;
+}
+
+function cleanNode(
+  node: Node,
+  doc: Document,
+  options: CleanOptions,
+): Node | null {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return doc.createTextNode(node.textContent ?? "");
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+  const el = node as Element;
+  const tag = el.tagName.toLowerCase();
+
+  if (DROP_WITH_CHILDREN.has(tag)) return null;
+
+  if (tag === "style") {
+    const safeCss = sanitizeStyleSheet(el.textContent, options.scopeSelector);
+    if (!safeCss.trim()) return null;
+    const out = doc.createElement("style");
+    out.textContent = safeCss;
+    return out;
+  }
+
+  if (!ALLOWED_TAGS.has(tag)) {
+    const fragment = doc.createDocumentFragment();
+    for (const child of Array.from(el.childNodes)) {
+      const cleaned = cleanNode(child, doc, {
+        ...options,
+        scopeSelector: undefined,
+      });
+      if (cleaned) fragment.appendChild(cleaned);
+    }
+    return fragment;
+  }
+
+  const out = doc.createElement(tag);
+  for (const [name, value] of cleanAttributes(
+    tag,
+    Array.from(el.attributes),
+    options,
+  )) {
+    out.setAttribute(name, value);
   }
 
   for (const child of Array.from(el.childNodes)) {
-    const cleaned = cleanNode(
-      child,
-      doc,
-      scopeSelector,
-      allowBlobImages,
-      allowBlobVideos,
-      disableVideoAutoplay,
-    );
+    const cleaned = cleanNode(child, doc, options);
     if (cleaned) out.appendChild(cleaned);
   }
 
   return out;
 }
 
-const SWALLOWING_ELEMENTS = /^(script|style|textarea|iframe|object|svg|math)$/i;
+/** `cleanNode` for a parsed tree, where there is no DOM. */
+function cleanParsedNode(
+  node: P5.ChildNode,
+  options: CleanOptions,
+): P5.ChildNode[] {
+  if (tree.isTextNode(node)) return [tree.createTextNode(node.value)];
+  if (!tree.isElementNode(node)) return [];
 
-const RAW_TEXT_ELEMENTS = /^(script|style|textarea|title)$/i;
+  const tag = node.tagName;
+  if (DROP_WITH_CHILDREN.has(tag)) return [];
 
-function startTagPositions(
-  html: string,
-): { name: string; index: number; end: number }[] {
-  const found: { name: string; index: number; end: number }[] = [];
-  for (let i = 0; i < html.length; i++) {
-    if (html[i] !== "<") continue;
-    if (html.startsWith("<!--", i)) {
-      const end = html.indexOf("-->", i + 4);
-      i = end === -1 ? html.length : end + 2;
-      continue;
-    }
-    const name = /^<([a-z][a-z0-9-]*)/i.exec(html.slice(i, i + 32))?.[1];
-    let cursor = i + 1;
-    let quote = "";
-    while (cursor < html.length) {
-      const char = html[cursor];
-      if (quote) {
-        if (char === quote) quote = "";
-      } else if (char === '"' || char === "'") {
-        quote = char;
-      } else if (char === ">") {
-        break;
-      }
-      cursor++;
-    }
-    if (!name) {
-      i = cursor;
-      continue;
-    }
-    const lower = name.toLowerCase();
-    found.push({ name: lower, index: i, end: cursor });
-    if (RAW_TEXT_ELEMENTS.test(lower)) {
-      const closing = new RegExp(`</\\s*${lower}\\s*>`, "i").exec(
-        html.slice(cursor),
-      );
-      if (!closing) return found;
-      i = cursor + closing.index + closing[0].length - 1;
-      continue;
-    }
-    i = cursor;
+  if (tag === "style") {
+    // A stylesheet that never closes has swallowed the rest of the slide.
+    if (!node.sourceCodeLocation?.endTag) return [];
+    const css = node.childNodes
+      .map((child) => (tree.isTextNode(child) ? child.value : ""))
+      .join("");
+    const safeCss = sanitizeStyleSheet(css, options.scopeSelector);
+    if (!safeCss.trim()) return [];
+    const out = tree.createElement("style", htmlSpec.NS.HTML, []);
+    tree.appendChild(out, tree.createTextNode(safeCss));
+    return [out];
   }
-  return found;
-}
 
-function dropFromFirstUnclosedRawText(html: string): string {
-  for (const { name, index } of startTagPositions(html)) {
-    if (!SWALLOWING_ELEMENTS.test(name)) continue;
-    const closing = new RegExp(`</\\s*${name}\\s*>`, "i");
-    if (!closing.test(html.slice(index))) return html.slice(0, index);
-  }
-  return html;
-}
-
-function normalizeTagAttributeSeparators(html: string): string {
-  const tags = startTagPositions(html);
-  if (!tags.length) return html;
-  let out = "";
-  let copied = 0;
-  for (const { index, end } of tags) {
-    const nameEnd = /^<[a-z][a-z0-9-]*/i.exec(html.slice(index, end))?.[0]
-      .length;
-    if (nameEnd === undefined) continue;
-    const from = index + nameEnd;
-    let region = "";
-    let quote = "";
-    for (let i = from; i < end; i++) {
-      const char = html[i];
-      if (quote) {
-        if (char === quote) quote = "";
-        region += char;
-      } else if (char === '"' || char === "'") {
-        quote = char;
-        region += char;
-      } else if (char === "/") {
-        region += " ";
-      } else {
-        region += char;
-      }
-    }
-    out += html.slice(copied, from) + region;
-    copied = end;
-  }
-  return out + html.slice(copied);
-}
-
-function sanitizeHtmlString(
-  html: string,
-  scopeSelector?: string,
-  allowBlobImages = false,
-  allowBlobVideos = false,
-  disableVideoAutoplay = false,
-): string {
-  const normalized = normalizeTagAttributeSeparators(html);
-  const sanitized = normalized
-    .replace(/<style\b[^>]*>([\s\S]*?)<\/\s*style\s*>/gi, (_match, css) => {
-      const safeCss = sanitizeStyleSheet(String(css), scopeSelector);
-      return safeCss
-        ? `<style>${safeCss.replace(/<\/style/gi, "<\\/style")}</style>`
-        : "";
-    })
-    .replace(
-      /<(script|iframe|object|embed|form|input|button|select|textarea|meta|base|link|svg|math)\b[\s\S]*?<\/\s*\1\s*>/gi,
-      "",
-    )
-    // Anything left here is a blocked element that never closed. The opening-tag
-    // pass below would strip only its tag and leave the body behind as slide
-    // text — which is how a script's JavaScript renders as visible copy on the
-    // SSR'd share/present pages, where DOMParser is undefined and this regex
-    // twin runs instead of cleanNode(). An unclosed raw-text or embedding
-    // element swallows the rest of the document in a real parser, so dropping
-    // the remainder is what keeps this path agreeing with the DOM path.
-    .replace(/[\s\S]*/, dropFromFirstUnclosedRawText)
-    .replace(
-      /<(script|iframe|object|embed|form|input|button|select|textarea|meta|base|link|svg|math)\b[^>]*\/?>/gi,
-      "",
-    )
-    .replace(/\s+on[a-z][\w:-]*\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\s+srcset\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(
-      /\s+(href|src|poster|xlink:href)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi,
-      (match, attr, _raw, dq, sq, bare, offset: number, source: string) => {
-        const value = dq ?? sq ?? bare ?? "";
-        const tagName = /<([a-z][\w-]*)\b[^<>]*$/i
-          .exec(source.slice(0, offset))?.[1]
-          ?.toLowerCase();
-        const kind =
-          String(attr).toLowerCase() === "poster" || tagName === "img"
-            ? "image"
-            : tagName === "video" || tagName === "source"
-              ? "media"
-              : "link";
-        const safe = sanitizeSlideUrl(value, kind, {
-          allowBlob: kind === "image" ? allowBlobImages : allowBlobVideos,
-        });
-        return safe ? ` ${attr}="${escapeHtml(safe)}"` : "";
-      },
-    )
-    .replace(
-      /\s+style\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi,
-      (_match, _raw, dq, sq, bare) => {
-        const safe = sanitizeStyle(dq ?? sq ?? bare ?? "");
-        return safe ? ` style="${escapeHtml(safe)}"` : "";
-      },
+  if (!ALLOWED_TAGS.has(tag)) {
+    return node.childNodes.flatMap((child) =>
+      cleanParsedNode(child, { ...options, scopeSelector: undefined }),
     );
-  const withoutFalseBooleanMediaAttrs = sanitized.replace(
-    VIDEO_OPENING_TAG_REGEX,
-    (tag) =>
-      tag.replace(
-        /"[^"]*"|'[^']*'|\s+(autoplay|controls|loop|muted|playsinline)\s*=\s*(?:"false"|'false'|false)(?=\s|\/?>)/gi,
-        (match, attribute: string | undefined) => (attribute ? "" : match),
-      ),
+  }
+
+  const out = tree.createElement(
+    tag,
+    htmlSpec.NS.HTML,
+    Array.from(cleanAttributes(tag, node.attrs, options), ([name, value]) => ({
+      name,
+      value,
+    })),
   );
-  return withoutFalseBooleanMediaAttrs.replace(
-    VIDEO_OPENING_TAG_REGEX,
-    (tag) => {
-      const hasAutoplay = /\sautoplay(?:\s|=|\/?>)/i.test(tag);
-      const hasAutoplayMarker =
-        /\sdata-video-autoplay\s*=\s*(?:"true"|'true'|true)(?=\s|\/?>)/i.test(
+  for (const child of node.childNodes) {
+    for (const cleaned of cleanParsedNode(child, options)) {
+      tree.appendChild(out, cleaned);
+    }
+  }
+  return [out];
+}
+
+function sanitizeWithoutDom(source: string, options: CleanOptions): string {
+  const root = parse(source, {
+    scriptingEnabled: false,
+    sourceCodeLocationInfo: true,
+  }).childNodes.find((node) => tree.isElementNode(node));
+  const section = (name: string) =>
+    root?.childNodes
+      .filter((node) => tree.isElementNode(node))
+      .find((node) => node.tagName === name)?.childNodes ?? [];
+  const out = tree.createDocumentFragment();
+  for (const node of [
+    ...section("head").filter((child) => child.nodeName === "style"),
+    ...section("body"),
+  ]) {
+    for (const cleaned of cleanParsedNode(node, options)) {
+      tree.appendChild(out, cleaned);
+    }
+  }
+  return serialize(out);
+}
+
+interface MarkdownNode {
+  type: string;
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: MarkdownNode[];
+}
+
+/**
+ * Holds the inline HTML of a Markdown slide to the elements and attributes an
+ * HTML slide keeps. `ReactMarkdown` checks the URLs itself.
+ */
+export function cleanMarkdownTree(node: MarkdownNode): void {
+  if (!node.children) return;
+  node.children = node.children.flatMap((child) => {
+    const tag = child.tagName;
+    if (child.type !== "element" || !tag) return [child];
+    if (DROP_WITH_CHILDREN.has(tag)) return [];
+    cleanMarkdownTree(child);
+    if (!ALLOWED_TAGS.has(tag)) return child.children ?? [];
+    child.properties = Object.fromEntries(
+      Object.entries(child.properties ?? {}).filter(([property]) =>
+        isAllowedAttribute(
           tag,
-        );
-      const autoplayConfigured = hasAutoplay || hasAutoplayMarker;
-      let normalizedTag = tag;
-
-      if (disableVideoAutoplay && hasAutoplay) {
-        normalizedTag = normalizedTag.replace(
-          /\sautoplay(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi,
-          "",
-        );
-        normalizedTag = normalizedTag.replace(
-          /\s*\/?\s*>$/,
-          (end) => ` data-video-autoplay="true"${end}`,
-        );
-      } else if (!disableVideoAutoplay && hasAutoplayMarker && !hasAutoplay) {
-        normalizedTag = normalizedTag.replace(
-          /\s*\/?\s*>$/,
-          (end) => ` autoplay${end}`,
-        );
-      }
-
-      if (autoplayConfigured) {
-        for (const attribute of ["muted", "playsinline"]) {
-          if (
-            new RegExp(`\\s${attribute}(?:\\s|=|\\/>|>)`, "i").test(
-              normalizedTag,
-            )
-          ) {
-            continue;
-          }
-          normalizedTag = normalizedTag.replace(
-            /\s*\/?\s*>$/,
-            (end) => ` ${attribute}${end}`,
-          );
-        }
-      }
-      return normalizedTag;
-    },
-  );
+          property === "className"
+            ? "class"
+            : property.replace(/^(data|aria)(?=[A-Z])/, "$1-").toLowerCase(),
+        ),
+      ),
+    );
+    return [child];
+  });
 }
 
 export function sanitizeSlideHtml(
@@ -707,42 +612,23 @@ export function sanitizeSlideHtml(
     disableVideoAutoplay?: boolean;
   },
 ): string {
-  const scopeSelector = options?.scopeSelector;
-  const allowBlobImages = options?.allowBlobImages ?? false;
-  const allowBlobVideos = options?.allowBlobVideos ?? false;
-  const disableVideoAutoplay = options?.disableVideoAutoplay ?? false;
+  const cleanOptions: CleanOptions = {
+    scopeSelector: options?.scopeSelector,
+    allowBlobImages: options?.allowBlobImages ?? false,
+    allowBlobVideos: options?.allowBlobVideos ?? false,
+    disableVideoAutoplay: options?.disableVideoAutoplay ?? false,
+  };
   if (typeof DOMParser === "undefined") {
-    return sanitizeHtmlString(
-      html,
-      scopeSelector,
-      allowBlobImages,
-      allowBlobVideos,
-      disableVideoAutoplay,
-    );
+    return sanitizeWithoutDom(html, cleanOptions);
   }
 
   const doc = new DOMParser().parseFromString(html, "text/html");
   const fragment = doc.createDocumentFragment();
-  for (const style of Array.from(doc.head.querySelectorAll("style"))) {
-    const cleaned = cleanNode(
-      style,
-      doc,
-      scopeSelector,
-      allowBlobImages,
-      allowBlobVideos,
-      disableVideoAutoplay,
-    );
-    if (cleaned) fragment.appendChild(cleaned);
-  }
-  for (const child of Array.from(doc.body.childNodes)) {
-    const cleaned = cleanNode(
-      child,
-      doc,
-      scopeSelector,
-      allowBlobImages,
-      allowBlobVideos,
-      disableVideoAutoplay,
-    );
+  for (const node of [
+    ...Array.from(doc.head.querySelectorAll("style")),
+    ...Array.from(doc.body.childNodes),
+  ]) {
+    const cleaned = cleanNode(node, doc, cleanOptions);
     if (cleaned) fragment.appendChild(cleaned);
   }
 

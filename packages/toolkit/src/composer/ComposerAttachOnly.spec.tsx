@@ -145,6 +145,51 @@ describe("composer attach-only mode", () => {
     ).toBeNull();
   });
 
+  it.each(["attach-only", "upload-only"] as const)(
+    "names a rejected file and keeps its valid neighbor in %s mode",
+    async (plusMenuMode) => {
+      const onAttachmentError = vi.fn();
+      await mount({
+        plusMenuMode,
+        attachmentsEnabled: true,
+        onAttachmentError,
+      });
+      const input =
+        container.querySelector<HTMLInputElement>('input[type="file"]');
+      if (!input) throw new Error("Missing file picker");
+      const pick = async (...files: File[]) => {
+        Object.defineProperty(input, "files", {
+          configurable: true,
+          value: files,
+        });
+        await act(async () => {
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      };
+      const brief = new File(["brief"], "brief.txt", { type: "text/plain" });
+      const rejected = new File(["bad"], "outline.zzz", {
+        type: "application/octet-stream",
+      });
+      await pick(
+        brief,
+        rejected,
+        new File(["bad"], "other.zzz", { type: "application/octet-stream" }),
+      );
+      expect(onAttachmentError).toHaveBeenCalledOnce();
+      const alert = container.querySelector('[role="alert"]');
+      expect(alert?.textContent).toContain("outline.zzz");
+      expect(alert?.textContent).not.toContain("Accepted types:");
+      expect(
+        container.querySelector('[aria-label="Remove brief.txt"]'),
+      ).not.toBeNull();
+      await pick(new File(["notes"], "notes.txt", { type: "text/plain" }));
+      expect(container.querySelector('[role="alert"]')).toBeNull();
+      expect(
+        container.querySelector('[aria-label="Remove notes.txt"]'),
+      ).not.toBeNull();
+    },
+  );
+
   it("still shows the context menu trigger in upload-only mode", async () => {
     await mount({ plusMenuMode: "upload-only", attachmentsEnabled: true });
 

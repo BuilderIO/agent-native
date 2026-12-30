@@ -2,6 +2,7 @@ import { safeParseIconValue, type IconValue } from "@agent-native/core/icons";
 import { ResourceIcon } from "@agent-native/toolkit/icons";
 import type { ReactNode } from "react";
 
+import { useChatMedia } from "@/components/editor/chat-media";
 import { useWorkingCopyEditor } from "@/lib/working-copies";
 
 import {
@@ -40,6 +41,7 @@ export function ContentIcon({
   label,
 }: ContentIconProps) {
   const workingCopyEditor = useWorkingCopyEditor();
+  const chatMedia = useChatMedia();
   return (
     <ResourceIcon
       value={contentIconValue(value)}
@@ -48,7 +50,11 @@ export function ContentIcon({
       fallback={fallback}
       label={label}
       resolveImageUrl={
-        workingCopyEditor ? workingCopyImageIconUrl : contentImageIconUrl
+        chatMedia
+          ? chatMedia.iconUrl
+          : workingCopyEditor
+            ? workingCopyImageIconUrl
+            : contentImageIconUrl
       }
     />
   );

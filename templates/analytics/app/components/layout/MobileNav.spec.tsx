@@ -5,6 +5,10 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const hostChat = vi.hoisted(() => ({ value: null as string | null }));
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => hostChat.value,
+}));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
@@ -28,6 +32,7 @@ describe("MobileNav", () => {
   });
 
   afterEach(() => {
+    hostChat.value = null;
     act(() => root.unmount());
     container.remove();
   });
@@ -41,6 +46,12 @@ describe("MobileNav", () => {
       );
     });
   }
+
+  it("offers no local new-chat control in the Desktop host", () => {
+    hostChat.value = "desktop";
+    render(true);
+    expect(container.querySelector("[aria-label='chat.newChat']")).toBeNull();
+  });
 
   it("opens the agent from the phone bar outside Ask", () => {
     render(false);

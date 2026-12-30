@@ -1,0 +1,194 @@
+diff --git a/locales/en-US/browser/browser/zen-vertical-tabs.ftl b/locales/en-US/browser/browser/zen-vertical-tabs.ftl
+index ea4bd42..c224cea 100644
+--- a/locales/en-US/browser/browser/zen-vertical-tabs.ftl
++++ b/locales/en-US/browser/browser/zen-vertical-tabs.ftl
+@@ -37,6 +37,10 @@ zen-scroll-to-selected-tab =
+ sidebar-zen-expand =
+   .label = Expand Sidebar
+ 
++sidebar-zen-compact-layout =
++  .label = Compact Sidebar Layout
++  .tooltiptext = Toggle compact sidebar layout
++
+ sidebar-zen-create-new =
+   .label = Create New
+ 
+diff --git a/prefs/zen/view.yaml b/prefs/zen/view.yaml
+index 813c702..25c526a 100644
+--- a/prefs/zen/view.yaml
++++ b/prefs/zen/view.yaml
+@@ -19,6 +19,9 @@
+ - name: zen.view.sidebar-expanded
+   value: true
+ 
++- name: zen.view.sidebar.compact-layout
++  value: true
++
+ - name: zen.view.experimental-force-window-controls-left
+   value: false
+ 
+diff --git a/src/browser/base/content/zen-commands.inc.xhtml b/src/browser/base/content/zen-commands.inc.xhtml
+index fa752f1..68dcb01 100644
+--- a/src/browser/base/content/zen-commands.inc.xhtml
++++ b/src/browser/base/content/zen-commands.inc.xhtml
+@@ -63,6 +63,7 @@
+   <command id="cmd_zenPinnedTabResetNoTab" />
+ 
+   <command id="cmd_zenToggleSidebar" />
++  <command id="cmd_zenToggleCompactSidebarLayout" />
+ 
+   <command id="cmd_zenCopyCurrentURL" />
+   <command id="cmd_zenCopyCurrentURLMarkdown" />
+diff --git a/src/browser/base/content/zen-sidebar-icons.inc.xhtml b/src/browser/base/content/zen-sidebar-icons.inc.xhtml
+index b2de2d9..f549135 100644
+--- a/src/browser/base/content/zen-sidebar-icons.inc.xhtml
++++ b/src/browser/base/content/zen-sidebar-icons.inc.xhtml
+@@ -12,6 +12,7 @@
+   context="toolbar-context-menu"
+   mode="icons">
+   <toolbarbutton removable="true" class="chromeclass-toolbar-additional toolbarbutton-1 zen-sidebar-action-button" id="zen-expand-sidebar-button" command="cmd_zenToggleSidebar" data-l10n-id="sidebar-zen-expand"></toolbarbutton>
++  <toolbarbutton removable="true" class="chromeclass-toolbar-additional toolbarbutton-1 zen-sidebar-action-button" id="zen-compact-sidebar-layout-button" command="cmd_zenToggleCompactSidebarLayout" data-l10n-id="sidebar-zen-compact-layout"></toolbarbutton>
+   <zen-workspace-icons id="zen-workspaces-button" overflows="false" removable="false"></zen-workspace-icons>
+   <toolbarbutton removable="true" class="chromeclass-toolbar-additional toolbarbutton-1 zen-sidebar-action-button" id="zen-create-new-button" context="zenCreateNewPopup" data-l10n-id="sidebar-zen-create-new"></toolbarbutton>
+ </toolbar>
+diff --git a/src/zen/common/modules/ZenVerticalTabsManager.mjs b/src/zen/common/modules/ZenVerticalTabsManager.mjs
+index ee959ba..5b3badc 100644
+--- a/src/zen/common/modules/ZenVerticalTabsManager.mjs
++++ b/src/zen/common/modules/ZenVerticalTabsManager.mjs
+@@ -48,6 +48,14 @@ window.gZenVerticalTabsManager = {
+     Services.prefs.setBoolPref("zen.view.use-single-toolbar", false);
+   },
+ 
++  toggleCompactSidebarLayout() {
++    const newVal = !Services.prefs.getBoolPref(
++      "zen.view.sidebar.compact-layout",
++      false
++    );
++    Services.prefs.setBoolPref("zen.view.sidebar.compact-layout", newVal);
++  },
++
+   get navigatorToolbox() {
+     return gNavToolbox;
+   },
+@@ -289,6 +297,13 @@ window.gZenVerticalTabsManager = {
+       300,
+       updateEvent
+     );
++    XPCOMUtils.defineLazyPreferenceGetter(
++      this,
++      "_prefsCompactSidebarLayout",
++      "zen.view.sidebar.compact-layout",
++      false,
++      updateEvent
++    );
+   },
+ 
+   _initWaitPromise() {
+@@ -351,8 +366,9 @@ window.gZenVerticalTabsManager = {
+   },
+ 
+   getSidebarMinWidth() {
++    const compactLayout = Boolean(this._prefsCompactSidebarLayout);
+     if (AppConstants.platform === "macosx") {
+-      return 169;
++      return compactLayout ? 144 : 169;
+     }
+ 
+     let useCaptionButtons = this._prefsUseSingleToolbar;
+@@ -365,10 +381,10 @@ window.gZenVerticalTabsManager = {
+       let captionButtons = this.actualWindowButtons;
+       let captionButtonsWidth =
+         window.windowUtils.getBoundsWithoutFlushing(captionButtons).width;
+-      return 117 + captionButtonsWidth;
++      return (compactLayout ? 96 : 117) + captionButtonsWidth;
+     }
+ 
+-    return 152;
++    return compactLayout ? 132 : 152;
+   },
+ 
+   // eslint-disable-next-line complexity
+@@ -448,6 +464,32 @@ window.gZenVerticalTabsManager = {
+         }
+       }
+ 
++      const isCompactSidebarLayout =
++        Boolean(this._prefsCompactSidebarLayout) &&
++        isVerticalTabs &&
++        isSidebarExpanded &&
++        !isLittleWindow;
++      const compactLayoutButton = document.getElementById(
++        "zen-compact-sidebar-layout-button"
++      );
++      if (isCompactSidebarLayout) {
++        this.navigatorToolbox.setAttribute(
++          "zen-compact-sidebar-layout",
++          "true"
++        );
++        document.documentElement.setAttribute(
++          "zen-compact-sidebar-layout",
++          "true"
++        );
++        compactLayoutButton?.setAttribute("checked", "true");
++        compactLayoutButton?.setAttribute("aria-pressed", "true");
++      } else {
++        this.navigatorToolbox.removeAttribute("zen-compact-sidebar-layout");
++        document.documentElement.removeAttribute("zen-compact-sidebar-layout");
++        compactLayoutButton?.removeAttribute("checked");
++        compactLayoutButton?.setAttribute("aria-pressed", "false");
++      }
++
+       const appContentNavbarContaienr = document.getElementById(
+         "zen-appcontent-navbar-container"
+       );
+diff --git a/src/zen/common/zen-sets.js b/src/zen/common/zen-sets.js
+index 64a0787..d0f57c2 100644
+--- a/src/zen/common/zen-sets.js
++++ b/src/zen/common/zen-sets.js
+@@ -158,6 +158,8 @@
+ 
+     // Sidebar, theme and windows
+     cmd_zenToggleSidebar: () => gZenVerticalTabsManager.toggleExpand(),
++    cmd_zenToggleCompactSidebarLayout: () =>
++      gZenVerticalTabsManager.toggleCompactSidebarLayout(),
+     cmd_zenToggleTabsOnRight: () => gZenVerticalTabsManager.toggleTabsOnRight(),
+     cmd_zenOpenZenThemePicker: event => gZenThemePicker.openThemePicker(event),
+     cmd_zenNewNavigatorUnsynced: () =>
+diff --git a/src/zen/tabs/zen-tabs/vertical-tabs.css b/src/zen/tabs/zen-tabs/vertical-tabs.css
+index 5d79044..d9764af 100644
+--- a/src/zen/tabs/zen-tabs/vertical-tabs.css
++++ b/src/zen/tabs/zen-tabs/vertical-tabs.css
+@@ -561,6 +561,15 @@ zen-library {
+   padding: var(--zen-toolbox-padding);
+   padding-top: 0;
+ 
++  &[zen-compact-sidebar-layout="true"] {
++    --zen-toolbox-min-width: var(--zen-sidebar-compact-min-width);
++    --zen-toolbox-padding: var(--zen-sidebar-compact-padding);
++
++    & #zen-sidebar-foot-buttons {
++      gap: var(--zen-sidebar-compact-footer-gap);
++    }
++  }
++
+   #PersonalToolbar:not([collapsed]) {
+     padding-left: 0;
+   }
+diff --git a/src/zen/tokens/components/tabs.tokens.json b/src/zen/tokens/components/tabs.tokens.json
+index 188f02d..12152bf 100644
+--- a/src/zen/tokens/components/tabs.tokens.json
++++ b/src/zen/tokens/components/tabs.tokens.json
+@@ -28,7 +28,12 @@
+     "--zen-essential-tab-hover-bg": { "external": true }
+   },
+   "size": {
+-    "--zen-tab-button-line-length": { "external": true }
++    "--zen-tab-button-line-length": { "external": true },
++    "--zen-sidebar-compact-min-width": { "value": "144px" }
++  },
++  "space": {
++    "--zen-sidebar-compact-padding": { "value": "4px" },
++    "--zen-sidebar-compact-footer-gap": { "value": "2px" }
+   },
+   "font-size": {
+     "--zen-tabs-macos-font-size": { "value": "1.25rem" }

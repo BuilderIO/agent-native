@@ -82,6 +82,26 @@ describe("querySearchAnalytics", () => {
     );
   });
 
+  it("asks for generative AI traffic only when the caller does", async () => {
+    fetchMock.mockImplementation(async () => json({ rows: [] }));
+    const request = {
+      siteUrl: "sc-domain:example.test",
+      startDate: "2026-10-01",
+      endDate: "2026-10-10",
+      dimensions: ["date", "page"],
+      maxRows: 100,
+    };
+
+    await querySearchAnalytics(request);
+    await querySearchAnalytics({ ...request, scope: "generativeAi" });
+
+    const bodies = fetchMock.mock.calls.map(([, init]) =>
+      JSON.parse(init.body),
+    );
+    expect(bodies[0]).not.toHaveProperty("scope");
+    expect(bodies[1]).toMatchObject({ type: "web", scope: "generativeAi" });
+  });
+
   it("names the service account to grant when the property denies access", async () => {
     fetchMock.mockResolvedValueOnce(
       json(

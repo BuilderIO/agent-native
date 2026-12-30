@@ -1,7 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
-import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import type { AppEventProperties } from "@shared/app-events";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -53,9 +52,9 @@ import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
 import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
-import type { EditorMode } from "./design-editor/types";
 import { useAppEvents } from "./design-editor/use-app-events";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { useLivePatches } from "./design-editor/use-live-patches";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
 const NO_FRAME_ELEMENTS = {};
@@ -77,10 +76,29 @@ function DesignEditor() {
     editorCore,
     editorHistory,
   });
+  const [outOfDateFileIds, setFileOutOfDates] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const outOfDateMarksRef = useRef(new Map<string, number>());
+  const setFileOutOfDate = useCallback((fileId: string, outOfDate: boolean) => {
+    if (outOfDate) {
+      const marks = outOfDateMarksRef.current;
+      marks.set(fileId, (marks.get(fileId) ?? 0) + 1);
+    }
+    setFileOutOfDates((current) => {
+      if (current.has(fileId) === outOfDate) return current;
+      const next = new Set(current);
+      if (outOfDate) next.add(fileId);
+      else next.delete(fileId);
+      return next;
+    });
+  }, []);
   const editorFilesAndSaving = useEditorFilesAndSaving({
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
+    setFileOutOfDate,
+    outOfDateMarksRef,
   });
   const editorActiveScreenAndGeometry = useEditorActiveScreenAndGeometry({
     editorCore,
@@ -102,6 +120,7 @@ function DesignEditor() {
     editorFilesAndSaving,
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
+    setFileOutOfDate,
   });
   const editorContentAndComponents = useEditorContentAndComponents({
     editorCore,
@@ -111,6 +130,9 @@ function DesignEditor() {
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
     editorLiveEditsAndPresence,
+    outOfDateFileIds,
+    setFileOutOfDate,
+    outOfDateMarksRef,
   });
   // Built here, not in a provider component, because the card menu's handler
   // (inside `useEditorToolsAndVectors`) starts runs too.
@@ -324,6 +346,15 @@ function DesignEditor() {
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const appFramePreview = useLivePatches({
+    designId: editorCore.id ?? "",
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    changes: pendingChanges.changes,
+    elementsByFrame: pendingChanges.elementsByFrame,
+    captureByFrame: pendingChanges.captureByFrame,
+    liveRoutePaths: editorCore.liveRoutePathsByScreenId,
+  });
   const sourceChipScreenId =
     editorLiveEditsAndPresence.anStudioEnabled &&
     editorLiveEditsAndPresence.fullAppBuildingEnabled &&
@@ -352,29 +383,6 @@ function DesignEditor() {
     return (surface) =>
       trackAppEventRelay("app_review_commented", { role, surface });
   }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
-  const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
-  const [turnResolver, setTurnResolver] = useState<
-    ((go: boolean) => void) | null
-  >(null);
-  const pendingCount = useRef(0);
-  pendingCount.current = pendingChanges.changes.length;
-  const anStudioOn = editorLiveEditsAndPresence.anStudioEnabled;
-  useEffect(() => {
-    if (!anStudioOn) return;
-    let waiting: ((go: boolean) => void) | null = null;
-    const unregister = registerBeforeAgentTurnGate(() => {
-      if (pendingCount.current === 0) return true;
-      waiting?.(false);
-      return new Promise<boolean>((resolve) => {
-        waiting = resolve;
-        setTurnResolver(() => resolve);
-      });
-    });
-    return () => {
-      unregister();
-      waiting?.(false);
-    };
-  }, [anStudioOn]);
   const boot = useDesignEditorBoot({
     designLoading: editorGenerationAndAccess.designLoading,
     canvasImagesReady,
@@ -394,10 +402,7 @@ function DesignEditor() {
     canvasImagesReady,
     bootLoading: boot.loading,
     pendingChanges,
-    switchTarget,
-    setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
+    appFramePreview,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

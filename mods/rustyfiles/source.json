@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "rustyfiles",
+  "name": "RustyFiles",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/gelenmedya/rustyfiles",
+    "tag": "v1.3.0",
+    "commit": "e8df0b4388445d16aad6bc0143b88ce3465b6105",
+    "macosUniversalDmg": {
+      "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.0/rustyfiles-mac.dmg",
+      "sha256": "0fc5fa1ca9731cb1cba5e48ef8b57798196204054e15451341d46052caf71052",
+      "bytes": 20930362,
+      "bundleName": "rustyfiles.app",
+      "bundleId": "com.rustyfiles.mac",
+      "bundleVersion": "1.3.0",
+      "shortVersion": "1.3.0",
+      "teamId": "866R66G7BU",
+      "executableName": "RustyFiles",
+      "architectures": ["x86_64", "arm64"],
+      "minimumSystemVersion": "26.0"
+    }
+  },
+  "storeMods": ["compare-folders", "solid-surface", "adaptive-layout"]
+}

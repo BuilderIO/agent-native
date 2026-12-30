@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:audacity:title": {
+      "h": "b0f10a1ea5a8",
+      "t": "Audacity レビュー：2027年、Auditionの無料代替ソフトとして使える？"
+    },
+    "rev:audacity:edition": {
+      "h": "c93231461f5f",
+      "t": "2026年12月 · Mac、Windows、Linux向け Audacity 4.0.2 · Agent-Native版にはApple シリコン搭載の Mac が必要です"
+    },
+    "rev:audacity:choice": {
+      "h": "353f43e2f029",
+      "t": "音声録音向けの無料Adobe Audition代替アプリ"
+    },
+    "rev:audacity:reason": {
+      "h": "08e58e9932a6",
+      "t": "Audacityは、録音、一定のノイズの除去、MP3でのエクスポートを無料で扱えます。バージョン4でAudacity 3のプロジェクトを開くと、バージョン3では読み取れない形式に変換されます。"
+    },
+    "rev:audacity:headline": {
+      "h": "f39783fc2043",
+      "t": "Adobe Auditionと比べて、Audacityの使い心地は？"
+    },
+    "rev:audacity:body": {
+      "h": "c3cc7bcd0c12",
+      "t": "**ポッドキャスト、ナレーション、インタビューでよく使う基本機能は引き続き使えます。** 音声を録音し、一定のノイズを減らし、クリップ上でナレーションの下に音楽を小さく流し、MP3 に書き出せます。\n\n大きな違いは、ミキサーウィンドウがないことです。バージョン 4 では見た目も新しくなり、波形の色に慣れなかったという人もいました。"
+    },
+    "rev:audacity:result": {
+      "h": "39be32df3b44",
+      "t": "**スペクトログラム上で不要な音を見つけ、どちらのアプリでも選択できます。** Audacity では録音を短くせずに、話し声に重なった高いビープ音をカットしました。声と同じ高さのビープ音は分離しにくくなります。"
+    },
+    "rev:audacity:snag": {
+      "h": "b436585880d7",
+      "t": "**バージョン 4 で古いプロジェクトを変換すると、バージョン 3 では開けないコピーが作成されます。**バージョン 3 のユーザーと共有するプロジェクトがある場合は、バージョン 4 に移行する前に仕上げておきましょう。"
+    },
+    "rev:audacity:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:audacity:tradeoff": {
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity は、ほとんどのボイスワークに必要なクリーニングとカットをカバーします。**大規模なバッチや複雑なミックスには Audition が依然として優れています。フォルダ内のファイルに同じエフェクトセットを実行でき、Audacity 4 にはまだマクロがありません。"
+    },
+    "rev:audacity:takeaway": {
+      "h": "838cc056b329",
+      "t": "**人の話し声を録音していて、Auditionへの課金をやめたいなら、Audacityを選んでください。**\n\n**フォルダ単位でファイルを処理する場合**、フルミキサーで多数のトラックから長い番組を作る場合、またはAuditionを使っている他の人とセッションをやり取りする場合は、Auditionを使い続けてください。\n\n**すでにAudacity 3で満足していますか？ 急ぐ必要はありません。** バージョン4.1がまもなく公開され、マクロも復活しますが、ご自身のマクロは作り直す必要があります。"
+    },
+    "rev:audacity:desc": {
+      "h": "b4d2ab3e24c3",
+      "t": "録音した音声のノイズを取り除き、料金を払わずに使いたい人にはAudacityが向いています。ファイルをフォルダ単位で処理したり、セッションをやり取りしたりするなら、Auditionを使い続けましょう。"
+    },
+    "rev:audacity:v.intro": {
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** を使えば、無料でインタビューの編集や背景ノイズの除去ができます。フォルダ全体に同じエフェクトを適用する必要がある場合は、Audition のほうが時間を節約できます。"
+    },
+    "rev:audacity:v.good[0]": {
+      "h": "90dc46e799c5",
+      "t": "**一定のノイズは軽減できます。**ファンの音やテープのヒスノイズだけの状態を数秒録音すると、その音をもとに録音の残りの部分からノイズを除去します。"
+    },
+    "rev:audacity:v.good[1]": {
+      "h": "a6c35ac35fd2",
+      "t": "**一緒に作業する人全員が使えます。** AudacityはWindows、Mac、Linuxで無料で使えるため、共同司会者やクラス全員がAuditionの料金を払わずに同じソフトを使えます。"
+    },
+    "rev:audacity:v.good[2]": {
+      "h": "a764b85d6916",
+      "t": "**複数のクリップをまとめて移動できます。** インタビュー音声とその下に流れる音楽を、同時にずらしたいときに便利です。"
+    },
+    "rev:audacity:v.bad[0]": {
+      "h": "c24ce05a8549",
+      "t": "**バージョン4には、現時点で使えない機能があります。** 複数のファイルに同じエフェクトを適用するマクロや、タイムトラック、MIDIトラックはありません。これらが必要なら、バージョン3を使い続けましょう。"
+    },
+    "rev:audacity:v.bad[1]": {
+      "h": "e6c2a39b371a",
+      "t": "**ミキサーウィンドウはありません。** 各トラックに個別の音量とエフェクトがあります。インタビューには十分ですが、20トラックの番組ならAuditionのほうが適しています。"
+    },
+    "rev:audacity:v.bad[2]": {
+      "h": "d741e5c33f6d",
+      "t": "**クラッシュや作業内容の消失が依然として報告されています。** Audacityは録音中に保存を行いますが、バージョン4.0には自動クラッシュ復旧機能はまだ含まれていません。"
+    },
+    "rev:audacity:win.alt": {
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4でナレーション付きのエピソードを作成。ナレーター、テーマ曲、BGM、エンディング曲にそれぞれ色付きのトラックを使用"
+    },
+    "rev:audacity:slides[0].alt": {
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4 のナレーション付きエピソード。ナレーター、テーマ、アンダースコア、クロージングミュージック向けにそれぞれ色付きトラックがあります"
+    },
+    "rev:audacity:perf": {
+      "h": "69b385ed53ee",
+      "t": "**長い録音を書き出す準備ができたとき、Audition と Audacity は SoundCraft よりはるかに待ち時間が短くなります。** この待ち時間は、書き出しをやり直すたびに感じられるでしょう。\n\n長い録音を開くことと、短いトラックを十数本ミックスすることは 3 つとも十分速かったため、この比較の決め手にはなりません。その他の編集作業とエフェクトは計測していません。"
+    },
+    "rev:audacity:method[0][0]": {
+      "h": "e5e4098b2a26",
+      "t": "20 件の録音は、音認識研究用に公開されたコレクションから選んだ、各 5 秒の抜粋です。編集した 20 件すべてを Audition で開いたところ、編集内容は保たれていました。"
+    },
+    "rev:audacity:method[1][0]": {
+      "h": "067ea157bd8a",
+      "t": "Linux で Audacity 4.0.2 を使い、5 秒間のモノラル録音 20 件それぞれについて、1 秒間の音量を 3 dB 下げました。その後、WAV のコピーを Audition で開きました。"
+    },
+    "rev:audacity:method[2][0]": {
+      "h": "09466659e4b0",
+      "t": "Audition 自体で同じ変更を同じ20件の録音に加えました。1秒間に3 dB下げ、WAV形式で保存して閉じ、もう一度開きました。20件中20件すべて、正しく保存されていました。"
+    },
+    "rev:audacity:method[3][0]": {
+      "h": "902de8782583",
+      "t": "どのファイルも編集した 1 秒間以外は変わっておらず、20 件すべてで編集量は 3 dB でした。短いモノラル録音に対する 1 種類の編集なので、マルチトラックのプロジェクト、エフェクト、ステレオ、長いファイルについては分かりません。"
+    },
+    "rev:audacity:method[4][0]": {
+      "h": "660ce7e08ff0",
+      "t": "AI モデルは音声ではなく波形の画像を判定し、ファイルを人が聴くことはありませんでした。1 件は 3 票中 2 票で合格しました。Audacity が加えたかすかなノイズは、SoundCraft で同じように編集したコピーには見られませんでした。"
+    },
+    "rev:audacity:method[5][0]": {
+      "h": "f01c24829335",
+      "t": "ノイズ低減、ピー音、ビープ音の画像は Mac 版 Audacity 4.0.2 のものです。ピー音を入れた文はコンピューター音声で読み上げました。別のテストでは、1.82 秒から 4.08 秒まで合成音声に重なる 4,000 Hz のトーンを選択しました。2.2 秒から 3.8 秒の間で、3,900 から 4,100 Hz のレベルが 125 dB 低下しました。150 から 2,500 Hz のレベル変化は 0.001 dB 未満でした。どちらのファイルも 396,042 サンプルでした。耳での音質評価はしていません。"
+    },
+    "rev:audacity:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:audacity:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:compat.heading": {
+      "h": "a411f62c892d",
+      "t": "AuditionのセッションをAudacityで開けますか？"
+    },
+    "rev:audacity:compat.body": {
+      "h": "4141d830a1a1",
+      "t": "**書き出した Audition のトラックを新しい Audacity プロジェクトの先頭に置く**と、位置をそろえられます。"
+    },
+    "rev:audacity:compat.evidence": {
+      "h": "0318f19e95bb",
+      "t": "Audacity 3から4への変更点"
+    },
+    "rev:audacity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継ぐもの"
+    },
+    "rev:audacity:compat.table.takeaway": {
+      "h": "84e55644796e",
+      "t": "**Auditionのカットとエフェクトは、Audacityでは編集可能なまま保持されません。** プロジェクトを移行するには各トラックをオーディオとしてエクスポートする必要があり、一方で編集したWAVファイルはAuditionにそのまま戻ってきました。"
+    },
+    "rev:audacity:compat.table.caption": {
+      "h": "2f5f09137923",
+      "t": "この結果は、短いモノラル WAV ファイルが Audition の波形表示でどのように見えるかを対象としています。音は比較していません。"
+    },
+    "rev:audacity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:audacity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:audacity:compat.table.row[0].c[0]": {
+      "h": "1229dbd0e5c8",
+      "t": "セッションの読み込みは記載なし"
+    },
+    "rev:audacity:compat.table.row[0].c[1]": {
+      "h": "c1a19f335808",
+      "t": "Auditionからのこの移行方法はテストしていません。各トラックを個別の音声ファイルとして書き出してください。"
+    },
+    "rev:audacity:compat.table.row[1].c[0]": {
+      "h": "38fb0906fed7",
+      "t": "20件中20件が合格"
+    },
+    "rev:audacity:compat.table.row[1].c[1]": {
+      "h": "ea7b2842e030",
+      "t": "短いモノラルWAVの編集はAuditionでもそのまま戻ってきましたが、Audacityは編集した部分の外側にノイズを加えることがあり、Auditionの通常表示では見えないほど小さいものです。"
+    },
+    "rev:audacity:compat.table.row[2].c[0]": {
+      "h": "95437deb43c9",
+      "t": "4で開けます（片方向）"
+    },
+    "rev:audacity:compat.table.row[2].c[1]": {
+      "h": "b0dc74202022",
+      "t": "バージョン 4 では、**バージョン 3 で開けないコピーが作成されます**。まだタイムトラックや MIDI トラックには対応していません。"
+    },
+    "rev:audacity:story:steady-noise.heading": {
+      "h": "2b7a91685078",
+      "t": "Audacityでノイズの多い録音をきれいにできますか？"
+    },
+    "rev:audacity:story:steady-noise.b[0].t[0]": {
+      "h": "0f2f4a381704",
+      "t": "**ファンの音やハム音など、一定して続くノイズなら除去できます。**誰も話していない間の音を覚えさせ、その音を録音の残りの部分から取り除きます。"
+    },
+    "rev:audacity:story:steady-noise.b[1].t[0]": {
+      "h": "fc578c20b71c",
+      "t": "取り除く予定の音を事前に聴けるので、声まで削っていないか確認できます。"
+    },
+    "rev:audacity:story:steady-noise.b[2].img[0].alt": {
+      "h": "7394e107a6a3",
+      "t": "Audacity の Noise reduction ウィンドウ。ノイズを学習するためのボタンと、除去量を調整するスライダーがあります"
+    },
+    "rev:audacity:story:steady-noise.b[3].t[0]": {
+      "h": "b259b02e4d25",
+      "t": "**Audition も同じ方法で使えます。**2 つのアプリの音質は比較していません。"
+    },
+    "rev:audacity:story:steady-noise.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:audacity:story:steady-noise.credit[1]": {
+      "h": "8c9e082c6527",
+      "t": "Audacityでのノイズ除去の仕組み"
+    },
+    "rev:audacity:story:steady-noise.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:audacity:story:voice-and-music.heading": {
+      "h": "d5ed35a14027",
+      "t": "Audacityで声と音楽をミックスできますか？"
+    },
+    "rev:audacity:story:voice-and-music.b[0].t[0]": {
+      "h": "4fb50cf8d305",
+      "t": "私たちのポッドキャストには色分けされたトラックが4つあります。ナレーター、オープニングテーマ、背景音楽、エンディング音楽はそれぞれ別々の音量コントロールを持っています。"
+    },
+    "rev:audacity:story:voice-and-music.b[1].t[0]": {
+      "h": "0cd1f8e9545e",
+      "t": "**クリップ上で、声の下に流れる音楽の音量を下げられます**。話し声が止まったら、音量を戻せます。"
+    },
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "ミキサーウィンドウはないため、音量とエフェクトは1トラックずつ設定します。インタビューなら問題ありません。20 トラックある番組では、Audition の方が管理しやすくなります。"
+    },
+    "rev:audacity:story:beep.heading": {
+      "h": "006c1ef7bb7c",
+      "t": "スピーチと重なったピー音を取り除けますか？"
+    },
+    "rev:audacity:story:beep.b[0].t[0]": {
+      "h": "09823281cf50",
+      "t": "**音の選択は時間だけでなく音程でもできます**。そのため、迷子のビープ音1つでその瞬間全体を失わなくて済みます。AudacityもAuditionもこの方法で1つのトーンを囲めます。"
+    },
+    "rev:audacity:story:beep.b[1].img[0].alt": {
+      "h": "1fdfc29859d5",
+      "t": "Audacityのスペクトログラムに明るい帯で表示された5つのビープ音。3つ目が選択されています"
+    },
+    "rev:audacity:story:beep.b[2].t[0]": {
+      "h": "5b074918b93b",
+      "t": "Audacity の"
+    },
+    "rev:audacity:story:beep.b[2].t[1]": {
+      "h": "fc9376b4c24b",
+      "t": "スペクトル削除ツール"
+    },
+    "rev:audacity:story:beep.b[2].t[2]": {
+      "h": "0f4ae25b50e5",
+      "t": "は選択した周波数帯だけを対象にします。Mac 版 Audacity 4.0.2 でスペクトログラム上の高いビープ音を選び、Edit > Delete (Leave gap) を実行しました。ビープ音は大きく下がった一方、低い話し声の周波数帯はほとんど変化しませんでした。ビープ音が同じ高さで単語の一部と重なっていると、単語の一部も欠けることがあります。"
+    },
+    "rev:audacity:story:sibilance.heading": {
+      "h": "168d5913a953",
+      "t": "Audacityで耳に刺さる「ス」の音を和らげられますか？"
+    },
+    "rev:audacity:story:sibilance.body": {
+      "h": "4676454d2783",
+      "t": "**はい、Apps & ModsのTame sibilance modを使います。** 音声やマイクによっては、すべてのS音がシューシューと鳴ってしまいます。\n\nこのmodは、刺さるような高音が急に強くなったときだけ下げ、それ以外の声はそのままにします。\n\n**ここで示すように、初期設定は最大強度なので、適用前にReductionを下げてください。** このmodはAgent-Native版のAudacityで動作し、Apple silicon搭載Macが必要で、ファイルは専用フォルダ内のものしか開けません。\n\nAuditionには、最初からde-esserが含まれています。"
+    },
+    "rev:audacity:story:sibilance.img[0].alt": {
+      "h": "dcc78f07e86d",
+      "t": "5,500ヘルツに設定したAudacityのTame sibilance"
+    },
+    "rev:audacity:qa[0][0]": {
+      "h": "d8e5203dcac8",
+      "t": "Audacityでマイクや古いテープから録音できますか？"
+    },
+    "rev:audacity:qa[0][1]": {
+      "h": "404995e1d72c",
+      "t": "**はい。**Audacity は、コンピューターが認識するあらゆるマイクから録音できます。また、コンピューターの音声入力や USB オーディオアダプターを使ってテープをデジタル化できます。\n\n録音には Audacity の公式サイトから入手したアプリをお使いください。Agent-Native 版でのマイク録音は確認していません。"
+    },
+    "rev:audacity:qa[0][2]": {
+      "h": "8331dfc80bcb",
+      "t": "Audacityでの録音"
+    },
+    "rev:audacity:qa[1][0]": {
+      "h": "40b851694f6a",
+      "t": "Audacityなら録音を安全に保てますか？"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "82b3fdd3791a",
+      "t": "**自動保存は戻ってきましたが、クラッシュ復旧はまだです。** バージョン4.0.2で、録音中の自動保存が復活しました。\n\nクラッシュ後の自動復旧は、これまでのところ4.1のテスト版にのみ含まれており、ユーザーはバージョン4.0で引き続きクラッシュと作業内容の消失を報告しています。"
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "f0eed38ad345",
+      "t": "Audacity 4.0.2で修正された点"
+    },
+    "rev:audacity:qa[2][0]": {
+      "h": "50f357c2d947",
+      "t": "Audacityで声の高さを変えずに再生速度を変えられますか？"
+    },
+    "rev:audacity:qa[2][1]": {
+      "h": "1b561436478c",
+      "t": "**はい。**タイムライン上でクリップを伸縮したり、ピッチを別に保ったまま速度をパーセントで指定したりできます。\n\nAudacity 4.0 では、聴くときだけファイルを速く再生する機能は使えません。この機能は 4.1 で復活します。"
+    },
+    "rev:audacity:qa[2][2]": {
+      "h": "2cc0389905a9",
+      "t": "Audacityで速度を変更する"
+    },
+    "rev:audacity:qa[3][0]": {
+      "h": "982c58570e66",
+      "t": "Audacityは「アプリとMod」から入手すべきですか？それとも公式サイトからですか？"
+    },
+    "rev:audacity:qa[3][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**録音する場合、録音済みのファイルがすでにコンピューターにある場合、Windows または Linux を使う場合、あるいは独自のプラグインを追加したい場合は、公式サイトから入手してください。**Agent-Native 版は Apple シリコン搭載の Mac 向けで、独自の Mod が追加されています。\n\nMac のほかの部分から隔離されているため、専用フォルダの外にあるファイルを開いたり、外部のプラグインを読み込んだり、クラウドに保存したりできません。この版での録音は確認していません。"
+    },
+    "rev:audacity:qa[3][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native版Audacityの違い"
+    },
+    "rev:audacity:rep:fb[0].love": {
+      "h": "c1e7bd367a54",
+      "t": "**破損した録音データの修復。**"
+    },
+    "rev:audacity:rep:fb[0].miss": {
+      "h": "875685d9c7a2",
+      "t": "旧エディションを使い続けている人向けの**買い切り購入**。"
+    },
+    "rev:audacity:rep:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "t": "Audition のほうが audacity よりずっと使いやすいけど、音声を何百ドルもする年間サブスクリプションが必要なほど使い込んではいない。"
+    },
+    "rev:audacity:rep:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "t": "Hacker News、2023 年 12 月 18 日"
+    },
+    "rev:audacity:rep:fb[1].love": {
+      "h": "fbe751475fd4",
+      "t": "サブスクリプションなしで行える**素早いカットとシンプルな音声クリーンアップ**。"
+    },
+    "rev:audacity:rep:fb[1].miss": {
+      "h": "39afb5870ee7",
+      "t": "**以前のように安心して使えないと感じている人もいます。** 録音が失われたという報告があり、バージョン 3 に満足していた人の中には、バージョン 4 への移行を見送る人もいます。Audacity は以前から使いにくいと感じている人もいます。"
+    },
+    "rev:audacity:rep:fb[1].q[0].text": {
+      "h": "9c8adfd7bd9b",
+      "t": "その後、Audacity を使ってひどい録音を、作っていたビデオゲームに使える程度の効果音に仕上げました。"
+    },
+    "rev:audacity:rep:fb[1].q[0].source": {
+      "h": "2838749a0961",
+      "t": "Hacker News、2024 年 11 月 27 日"
+    },
+    "rev:audacity:note:noise-reduction": {
+      "h": "df9015402b71",
+      "t": "どちらも静かな部分のノイズを学習し、残りの部分から取り除きます。"
+    },
+    "rev:audacity:note:spectral-selection": {
+      "h": "c5ff12962863",
+      "t": "どちらのアプリも時間と周波数でビープ音を選択できます。Audacity では低減を確認し、Audition での除去はテストしていません。"
+    },
+    "rev:audacity:note:multitrack": {
+      "h": "46915439c07f",
+      "t": "Audacity 4にはミキサーウィンドウがありません。トラックごとに音量とエフェクトを設定します。"
+    },
+    "rev:audacity:note:recording": {
+      "h": "630d5f8f5fc5",
+      "t": "標準アプリではマイクから録音できます。Agent-Native 版での録音は確認していません。"
+    },
+    "rev:audacity:note:wav-mix": {
+      "h": "5068b08859e7",
+      "t": "モノラルで録音した声を1つ書き出す場合は、Audacityの書き出し設定でモノラルを選びます。"
+    },
+    "rev:audacity:note:omf": {
+      "h": "533742888d89",
+      "t": "Audacityでは各トラックを別々の音声ファイルとして書き出すこともできますが、カットやフェードは編集できなくなります。"
+    },
+    "rev:audacity:note:macros": {
+      "h": "ce1777d34ffa",
+      "t": "Audacity 3ではこれらをマクロと呼びます。テスト版のAudacity 4.1で復活しています。"
+    },
+    "rev:audacity:note:sibilance": {
+      "h": "9c22ea2c0dfe",
+      "t": "Auditionにはディエッサーが内蔵されています。AudacityではTame sibilance Modを使って追加できます。"
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "AuditionはAdobeのサブスクリプションに含まれ、単体でもほかのAdobeアプリとのセットでも利用できます。買い切りはできません。最新の料金はAdobeのプランページで確認できます。"
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Auditionの代替アプリをすべて見る"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Auditionのマルチトラック表示でナレーションを収録したエピソード。1つのトラックに声のクリップ、ほかの3つのトラックに音楽を配置"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Auditionのスペクトル表示で声の録音を確認中。明るい色の2本のバーのうち、1本を選択"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "エピソードの再生中に表示したAuditionのミキサー。ナレーターのメーターが高く、音楽のメーターが低い"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "69b385ed53ee",
+      "t": "**長い録音を書き出す準備ができたとき、Audition と Audacity は SoundCraft よりはるかに待ち時間が短くなります。** この待ち時間は、書き出しをやり直すたびに感じられるでしょう。\n\n長い録音を開くことと、短いトラックを十数本ミックスすることは 3 つとも十分速かったため、この比較の決め手にはなりません。その他の編集作業とエフェクトは計測していません。"
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "30分の録音1本と短いトラック12本を使った3つの作業の中央値。各5回 · 2026年12月25日から26日"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "同じモデルの Mac mini 3 台（M4、メモリ 16 GB、macOS 26.6.2）でアプリを計測しました。Adobe Audition 27.0.1、Audacity 4.0.2、Chrome 上の SoundCraft 0.21.0 を、それぞれ 1 台ずつで実行しました。各アプリで各作業を 5 回行い、中央の計測値を採用しています。主な数値は、3 つのアプリすべてでタイマーの終了基準を統一し、画面の変化が止まるかファイルの作成が完了した時点で計測しています。各アプリには作業ごとに 0.1 秒の猶予を設け、どれか 1 つのアプリで 1 秒以上かかった作業だけを対象にしています。アプリごとの待ち時間を合計しました。ファイルを開く時間は、「File」メニューを最初にクリックしてから、波形全体が表示され、2 回目のクリックに答えるまでです。リミッター処理の時間は、録音全体を選択し、リミッターと書き出しのウィンドウを操作してから、新しい WAV ファイルの書き込みが完了するまでです。ミックスの時間は、「File」メニューを最初にクリックしてから、新しいファイルの書き込みが完了するまでです。トラックの読み込みと位置合わせの時間は含みません。文字入力やポインターの移動にかかった時間も含みません。録音には、長さ 30 分、サイズ 518 MB、48 kHz、24-bit のステレオ WAV ファイルを使いました。ミックスには、各 35 MB のステレオ WAV ファイルを 12 件使いました。"
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "リミッター処理では Audition と Audacity の差が 0.03 秒（6.93 秒と 6.95 秒）なので、どちらが速いかは判断していません。どのマシンも 5% 速い、または遅い場合、Audacity のスコアは 87.2（B）から 95.9（A）まで変わります。Audition は A（92.1 から 100）、SoundCraft は D（39.2 から 47.4）のままです。3 つのアプリすべてで、リミッターは事前に −6 dB に設定しました。SoundCraft では空のセッションに録音を読み込みました。Audition と Audacity では録音を直接開きました。採点時には、SoundCraft のリミッター処理とミックスに 0.11 秒を加算しています。SoundCraft の進行状況アイコンは保存ウィンドウが表示される少し前に終わります。タイマーはそのアイコンを基準にしています。表には計測した時間を示しています。SoundCraft の D 評価は主にリミッター処理によるものです。この作業を除くと、スコアは 75.5 で B になります。"
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "ナレーションの下で音楽を小さくするには？"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "白い線はナレーション中に音楽が小さくなる位置を示しています。**SoundCraftでは点を動かしてフェードを調整できます。**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraftの2つの音楽トラックで、ナレーターの声に合わせて音量の線が下がっている様子"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "どちらも録画の一部をカット、トリミングして移動できます。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "どちらもクリップの開始と終了にフェードをかけ、つなぎ目で2つのクリップをクロスフェードできます。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Auditionでは複数のクリップの音量を一度にそろえられます。Audacityでは選択した音声を1つの目標音量に設定するため、クリップを1つずつ調整します。"
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "Audacity で単語をピー音で消せますか?"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "451a5079b4af",
+      "t": "単語を選択して Generate > Tone を選びます。**ピー音が単語を置き換えますが、文の残りの部分はずれません。**"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 における、話し言葉の文の波形です。「audio」という言葉が選択されています"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "同じ文で、単語があった場所に均一なトーンのブロックがあり、両側の音声は変わっていません"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "354e9734b423",
+      "t": "**振幅0.8では、ピー音が周囲の音声より大きくなっていました**。振幅を下げると、声のレベルに近づきます。Undoでその単語を戻せます。"
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "ほとんどのことは REAPER で行いますが、音声クリップの録音に関しては Audacity が手軽で素敵なニッチを見つけています。手間が少ないためです。"
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Audacity 4.0 には非常に失望しており、このバージョンの使用をやめることにしました。数多くの問題により、基本的な音声編集さえ不必要に難しくなっているためです。"
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 用 Audacity 4.0.2 で生成したポッドキャストイントロトラックに定常60Hzハムと架空ナレーションを表示し、ハムのみの導入部を選択してノイズプロファイルを取得し Noise Reduction を適用するとナレーションを保ったままハム帯が細くなり、元に戻すと太いハム波形に戻ります"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity のナレーター波形の下に、声の下で下がり、その後上がる緑の Theme トラックの音量エンベロープがあり、クリップ内にトラックラベルが見えます"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量エンベロープ"
+    }
+  }
+}

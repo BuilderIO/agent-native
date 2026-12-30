@@ -11,7 +11,6 @@ import {
   BuildOnlinePopover,
   BuilderLaunchLink,
 } from "./BuilderWaitlistPopover";
-import { installAppLinkAttribution } from "./marketing-attribution";
 import { TemplateLandingActions } from "./template-landing/TemplateLandingActions";
 import { templates } from "./TemplateCard";
 import { Button } from "./website-redesign/ds/button";
@@ -124,24 +123,14 @@ describe("docs popover controls", () => {
     expect(launchUrl.searchParams.get("useFusion")).toBe("true");
   });
 
-  it("passes stored first-touch attribution to demo links", () => {
-    window.localStorage.setItem(
-      "an_attribution",
-      JSON.stringify({
-        utm_source: "newsletter",
-        utm_campaign: "launch",
-      }),
-    );
-    // The site root installs this for every app link.
-    const uninstall = installAppLinkAttribution();
+  // oracle-change: the primary action downloads the desktop app instead of opening the hosted app.
+  it("sends the primary action to the desktop download page", () => {
     renderWithProviders(<TemplateLandingActions template={clips} />);
 
-    const demoLink = screen.getByRole("link", { name: "Try Clips free" });
-    fireEvent.click(demoLink);
-    uninstall();
-
-    const url = new URL(demoLink.getAttribute("href") ?? "");
-    expect(url.searchParams.get("utm_source")).toBe("newsletter");
-    expect(url.searchParams.get("utm_campaign")).toBe("launch");
+    const link = screen.getByRole("link", {
+      name: "Download the desktop app",
+    });
+    expect(link.getAttribute("href")).toBe("/download/");
+    expect(link.getAttribute("target")).toBeNull();
   });
 });

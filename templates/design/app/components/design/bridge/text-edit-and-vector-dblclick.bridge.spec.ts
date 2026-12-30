@@ -140,6 +140,28 @@ describe("clip regressions: text caret and vector double-click", () => {
     }
   });
 
+  it("opens data-backed text for editing on double-click", async () => {
+    // cold-setup-ok: matches the sibling tests, which each launch their own browser
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await install(
+        page,
+        TEXT.replace(
+          'data-an-primitive="text"',
+          'data-an-primitive="text" data-agent-native-text-from-data="items[0].title"',
+        ),
+      );
+      const start = await centerOf(page, "t1", 0.2);
+      await page.mouse.dblclick(start.x, start.y);
+      await page.waitForSelector(
+        '[data-agent-native-node-id="t1"][contenteditable="true"]',
+      );
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("keeps a text edit live when a click inside the text follows the host's mode replay", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

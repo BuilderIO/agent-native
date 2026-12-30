@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:excalidraw:title": {
+      "h": "85173fa2ace4",
+      "t": "Excalidraw 評測 2027：能取代 Miro 嗎？"
+    },
+    "rev:excalidraw:edition": {
+      "h": "d90c24e07460",
+      "t": "2026 年 12 月 23 日 · Excalidraw 免費網頁編輯器"
+    },
+    "rev:excalidraw:choice": {
+      "h": "98354e5b0874",
+      "t": "手繪風格的免費開源 Miro 替代工具"
+    },
+    "rev:excalidraw:reason": {
+      "h": "42ad6e98fb04",
+      "t": "**想快速畫草圖就選 Excalidraw。**Miro 有更多工具可用來主持工作坊並追蹤後續工作。"
+    },
+    "rev:excalidraw:headline": {
+      "h": "a78c6de1b911",
+      "t": "Excalidraw 和 Miro 用起來有什麼不同？"
+    },
+    "rev:excalidraw:body": {
+      "h": "99a3dc0fdcce",
+      "t": "**在選取圖形進行編輯之前，Excalidraw 會讓畫布保持清爽。** Miro 把表格和文件列為白板工具，Excalidraw 則讓您在會議後自行到別處追蹤任務。"
+    },
+    "rev:excalidraw:result": {
+      "h": "4e8a669e6d99",
+      "t": "搜尋功能可幫您找到要修改的步驟，不必逐一檢查整張圖。"
+    },
+    "rev:excalidraw:snag": {
+      "h": "078cf795ea92",
+      "t": "有使用者反映箭頭會連到錯誤的方框。Excalidraw 的工具提示建議按住 Ctrl 來避免這種情況。"
+    },
+    "rev:excalidraw:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:excalidraw:tradeoff": {
+      "h": "2897316d78dc",
+      "t": "Excalidraw 的圖形庫能為草圖提供起點。**Miro 更進一步，提供範本、任務看板和投影片**，讓團隊能在同一個白板上處理更多專案工作。"
+    },
+    "rev:excalidraw:takeaway": {
+      "h": "f7988014de0e",
+      "t": "**選擇 Excalidraw，和小組成員一起規劃。**來賓可透過連結加入免費工作階段，不必建立帳戶。\n\n計畫有變時，您可以移動各個步驟。\n\n**舉辦有投票和計時器的工作坊時，或團隊需要回到放滿任務和文件的白板時，請繼續使用 Miro。**"
+    },
+    "rev:excalidraw:feedback": {
+      "h": "af0fe023cd7c",
+      "t": "我們在同一台 Mac 上，用兩個未登入的 Chrome 設定檔加入同一張免費圖面。主持人保持連線的同時，來賓在幾秒內就重新開啟了連結。至於離線工作，我們查閱了 Excalidraw 的文件和程式碼。"
+    },
+    "rev:excalidraw:desc": {
+      "h": "a956f520950e",
+      "t": "Excalidraw 是免費白板工具，採用手繪風格，能把簡短的流程圖轉成可移動的方框。Miro 的付費方案則提供投票和計時器，方便舉辦工作坊。"
+    },
+    "rev:excalidraw:v.intro": {
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** 非常適合與隊友一起繪製草圖。若是需要投票和計時器的工作坊，你還會需要搭配其他工具。"
+    },
+    "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**訪客可透過連結加入並免帳號繪圖。**"
+    },
+    "rev:excalidraw:v.good[1]": {
+      "h": "4b5cfbc59391",
+      "t": "**從大綱開始。**將簡短的 Mermaid 流程圖轉成可編輯的圖形。"
+    },
+    "rev:excalidraw:v.good[2]": {
+      "h": "c9252bcad33f",
+      "t": "**突顯一個決策。**只要更改單一方框的顏色和外框，不必重新設定整張圖。"
+    },
+    "rev:excalidraw:v.good[3]": {
+      "h": "835b33fd8dac",
+      "t": "**分享靜態副本。**匯出成 PNG 和 SVG，別人不用開啟編輯器也能查看圖表。"
+    },
+    "rev:excalidraw:v.bad[0]": {
+      "h": "762f7a76d504",
+      "t": "**免費版 Excalidraw 只會在瀏覽器中保留一張圖。** 清除瀏覽器資料可能會把它刪掉，而且線上資料夾需要 Plus。"
+    },
+    "rev:excalidraw:v.bad[1]": {
+      "h": "98212befda3b",
+      "t": "**工作坊需要額外工具。**Excalidraw 免費方案未列出投票或計時器。您得自行計票和掌握時間。"
+    },
+    "rev:excalidraw:v.bad[2]": {
+      "h": "470e48f66ade",
+      "t": "**文字格式選項有限。**您可以拉直線條並選擇一般字型，但無法只將標籤中的一個字設為粗體。"
+    },
+    "rev:excalidraw:v.bad[3]": {
+      "h": "f77129582b7c",
+      "t": "**保留 Miro 原始看板。**如果還需要修改看板，就繼續留在 Miro，下一張草圖再用 Excalidraw。"
+    },
+    "rev:excalidraw:slides[0].alt": {
+      "h": "bf9e841e49f9",
+      "t": "Excalidraw 流程圖說明航班延誤時，營運人員、機組員與乘客各要做什麼"
+    },
+    "rev:excalidraw:slides[1].alt": {
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
+    },
+    "rev:excalidraw:slides[1].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
+    },
+    "rev:excalidraw:method[0][0]": {
+      "h": "06d76198e07f",
+      "t": "我們對 Miro 的介紹來自 Miro 自家的網頁和使用者。價格則依各家開發商的方案而定。"
+    },
+    "rev:excalidraw:method[1][0]": {
+      "h": "3002e55bf0c8",
+      "t": "Excalidraw 的使用者回饋大多來自 Hacker News，這裡聚集了許多程式設計師。"
+    },
+    "rev:excalidraw:method[2][0]": {
+      "h": "7953db50480d",
+      "t": "Miro 至少在 12 個月中的 11 個月有更新。Homebrew 記錄的版本是 0.11.134，日期為 March 1, 2026。我們無法確認 1 月的情況，但無論如何評等都是 A。"
+    },
+    "rev:excalidraw:compat.heading": {
+      "h": "874b2fe02e1e",
+      "t": "隊友能接手您的 Excalidraw 圖嗎？"
+    },
+    "rev:excalidraw:compat.body": {
+      "h": "a46e236b195c",
+      "t": "**如果隊友需要在 Excalidraw 中編輯你的 PNG 或 SVG，請開啟 Embed scene。** 開啟後，我們在兩種格式中都能分別修改文字並移動矩形。關閉時，我們只能將整張圖當作一個整體移動。"
+    },
+    "rev:excalidraw:compat.evidence": {
+      "h": "e7f9699633a3",
+      "t": "各 Excalidraw 方案可匯出的內容"
+    },
+    "rev:excalidraw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您要提供的檔案"
+    },
+    "rev:excalidraw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:excalidraw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:excalidraw:compat.table.row[0].c[0]": {
+      "h": "b2c506e57c95",
+      "t": "開啟 Embed scene 後可編輯"
+    },
+    "rev:excalidraw:compat.table.row[0].c[1]": {
+      "h": "9a8ae37b1a76",
+      "t": "將 PNG 或 SVG 拖曳到空白的 Excalidraw 畫布上。沒有嵌入場景時，整張圖會當作單一張圖片移動。"
+    },
+    "rev:excalidraw:compat.table.row[1].c[0]": {
+      "h": "b79c23205215",
+      "t": "10 個中有 10 個已開啟"
+    },
+    "rev:excalidraw:compat.table.row[1].c[1]": {
+      "h": "1c9738839365",
+      "t": "將文字貼到 Excalidraw 的 Mermaid 工具中，就能得到可編輯的方框和箭頭。我們使用的是 Miro 匯出格式的已發佈檔案，沒有測試回程。"
+    },
+    "rev:excalidraw:compat.table.row[2].c[0]": {
+      "h": "91d046eb5129",
+      "t": "來源文字不會更新"
+    },
+    "rev:excalidraw:compat.table.row[2].c[1]": {
+      "h": "6df8382c1420",
+      "t": "**請另外保持 Mermaid 文字最新。** 編輯轉換後的圖表不會更新原始的 Mermaid 文字（在我們用 Excalidraw 轉換函式庫檢查時，修改標籤後原始文字沒有改變）。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.heading": {
+      "h": "2a1e77ec09d9",
+      "t": "免費版夠用來開團隊會議嗎？"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
+      "h": "981a4fd6258e",
+      "t": "**訪客只要用連結加入，就能不辦帳戶直接作畫。**Excalidraw 表示，它會對共用的工作階段做端到端加密。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
+      "h": "bbe46c4e0600",
+      "t": "來賓畫的一個形狀出現在主持人的畫布上。當來賓關閉分頁並重新開啟連結時，該形狀仍然存在。由於主持人一直保持連線，我們無法說明所有人離開後會發生什麼情況。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
+      "h": "f626bba9dd3f",
+      "t": "Miro 從 Starter 方案開始就提供訪客編輯功能。其付費工作坊工具能讓您使用計時器並收集投票。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
+      "h": "e276c44e1888",
+      "t": "如果客戶只需要查看，Excalidraw 提供唯讀連結。即時唯讀連結則需要 Plus。"
+    },
+    "rev:excalidraw:story:typed-flowchart.heading": {
+      "h": "d44bdf74fa2a",
+      "t": "能把書面計畫轉成可編輯的圖表嗎？"
+    },
+    "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
+      "h": "9a26943baec5",
+      "t": "**Excalidraw 能把簡單的 Mermaid 流程圖轉成可編輯的圖形。**當我們移動「Request access」方框時，「No」箭頭會跟著移動。"
+    },
+    "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
+      "h": "9f55d946fd0e",
+      "t": "簡報時，您可以直接在畫布上完成圖表。如果您的團隊在文件中保留圖表，請先在那裡編輯 Mermaid 文字。"
+    },
+    "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
+      "h": "3121853408aa",
+      "t": "畫布上的修改不會更新 Mermaid 原始碼。當我們在 Excalidraw 的轉換函式庫中變更標籤時，原始文字保持不變。"
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[1]": {
+      "h": "22db1a8c3191",
+      "t": "Excalidraw 的 Mermaid 轉換器"
+    },
+    "rev:excalidraw:story:typed-flowchart.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:excalidraw:story:typed-flowchart.clip.alt": {
+      "h": "4153e8faa828",
+      "t": "Excalidraw 空白畫布上，開啟 Mermaid to Excalidraw 會預覽一張四步 Brief、Draft、Review、Ship 流程圖，並把它作為可編輯形狀插入畫布，然後復原把畫布清空回到起點"
+    },
+    "rev:excalidraw:story:customer-ready.heading": {
+      "h": "06ee05065cb8",
+      "t": "草圖夠清楚，可以傳給客戶看嗎？"
+    },
+    "rev:excalidraw:story:customer-ready.b[0].t[0]": {
+      "h": "69be926c74ea",
+      "t": "**草圖能邀請大家對尚未完成的設計提供回饋。** 一位 Excalidraw 使用者表示，這種風格「讓人一看就知道設計還很粗略，並非施工藍圖」。"
+    },
+    "rev:excalidraw:story:customer-ready.b[1].t[0]": {
+      "h": "212b881e6b45",
+      "t": "這裡客戶首先要問的是，誰應該處理中斷問題。要正式交付時，你可以拉直線條，選用簡單字型。你沒辦法在標籤中把單一字詞加粗，但可以凸顯整個步驟。選取兩個方塊，變更描邊顏色，就能同時為兩者的外框和標籤上色。"
+    },
+    "rev:excalidraw:story:customer-ready.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:excalidraw:story:customer-ready.credit[1]": {
+      "h": "6b45f1eda877",
+      "t": "喜歡粗略風格的使用者"
+    },
+    "rev:excalidraw:story:customer-ready.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.heading": {
+      "h": "d1d0ead5cbb1",
+      "t": "移動步驟時，箭頭會保持連接嗎？"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
+      "h": "2ce3f5429059",
+      "t": "把 Triage 方框往上移，**兩支箭頭都會跟著它走。**連到 File report 和 Ship fix 的連結保持完整。如果團隊也需要在畫板上追蹤後續任務，Miro 會更合適。"
+    },
+    "rev:excalidraw:story:many-drawings.heading": {
+      "h": "4dcf7f646e24",
+      "t": "要在哪裡保存一系列繪圖？"
+    },
+    "rev:excalidraw:story:many-drawings.b[0].t[0]": {
+      "h": "28e6a815f064",
+      "t": "**Miro 的免費方案讓三塊看板保持可編輯，每週回去查看會更方便。** 免費版 Excalidraw 只會在瀏覽器中記住一張圖，而 Plus 則增加了線上資料夾。"
+    },
+    "rev:excalidraw:story:many-drawings.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:excalidraw:story:many-drawings.credit[1]": {
+      "h": "a7967142a299",
+      "t": "Excalidraw 免費版與 Plus 方案包含的內容"
+    },
+    "rev:excalidraw:story:many-drawings.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:excalidraw:story:many-drawings.credit[3]": {
+      "h": "70eb4a40bd8d",
+      "t": "Miro 的方案"
+    },
+    "rev:excalidraw:story:many-drawings.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:excalidraw:qa[0][0]": {
+      "h": "c0908439652a",
+      "t": "Excalidraw 真的免費嗎？"
+    },
+    "rev:excalidraw:qa[0][1]": {
+      "h": "a71b87442e1f",
+      "t": "**是。**您不必登入就能開始繪圖。Excalidraw 的免費方案包含協作功能。Excalidraw Plus 每人每月 $6（按年付款），或每月付款 $7。另提供資料夾、留言、簡報、雲端儲存，以及 PDF 和 PowerPoint 匯出功能。"
+    },
+    "rev:excalidraw:qa[0][2]": {
+      "h": "7599f53b9d6b",
+      "t": "Excalidraw 的價格"
+    },
+    "rev:excalidraw:qa[1][0]": {
+      "h": "cd25e6d0b38b",
+      "t": "團隊該選 Excalidraw Plus 還是 Miro？"
+    },
+    "rev:excalidraw:qa[1][1]": {
+      "h": "ef828cb4b950",
+      "t": "**依照團隊的需求選擇。**Excalidraw Plus 提供資料夾和留言。Miro 從 Starter 方案起提供投票和計時器。"
+    },
+    "rev:excalidraw:qa[1][2]": {
+      "h": "70eb4a40bd8d",
+      "t": "Miro 的方案"
+    },
+    "rev:excalidraw:qa[2][0]": {
+      "h": "cf81a663be64",
+      "t": "我可能會弄丟 Excalidraw 裡的作品嗎？"
+    },
+    "rev:excalidraw:qa[2][1]": {
+      "h": "db5c3c0ea83a",
+      "t": "**可以，但前提是你只用瀏覽器。** 清除瀏覽器的資料可能會刪掉它保留的那一張圖。"
+    },
+    "rev:excalidraw:qa[2][2]": {
+      "h": "9097373b4ebc",
+      "t": "Excalidraw 免費版包含的內容"
+    },
+    "rev:excalidraw:qa[3][0]": {
+      "h": "be413c4be091",
+      "t": "我可以用 Excalidraw 處理私人工作嗎？"
+    },
+    "rev:excalidraw:qa[3][1]": {
+      "h": "ea8b15fe1785",
+      "t": "Excalidraw 表示即時工作階段採用端對端加密。請將邀請連結留在群組內。其自架指南說明了如何在自己的伺服器上執行共用工作階段，以及所需的額外設定。"
+    },
+    "rev:excalidraw:qa[3][2]": {
+      "h": "97995c821d3b",
+      "t": "在自己的伺服器上執行 Excalidraw"
+    },
+    "rev:excalidraw:qa[4][0]": {
+      "h": "f0f21260894f",
+      "t": "Excalidraw 可以離線使用嗎？"
+    },
+    "rev:excalidraw:qa[4][1]": {
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw 表示其網頁應用程式支援離線使用。** 我們的圖在連線時重新整理後仍保留下來，不過我們尚未測試離線重新整理的情況。"
+    },
+    "rev:excalidraw:qa[4][2]": {
+      "h": "b263ba30e2c9",
+      "t": "Excalidraw 的功能"
+    },
+    "rev:excalidraw:qa[5][0]": {
+      "h": "d24e3cfa8b43",
+      "t": "我可以在 Excalidraw 中請 AI 幫我畫圖嗎？"
+    },
+    "rev:excalidraw:qa[5][1]": {
+      "h": "689456f45705",
+      "t": "免費版每天提供**十次 AI 請求**。您也可以請助理產生 Mermaid 文字，再輸入 Mermaid 工具中。"
+    },
+    "rev:excalidraw:qa[5][2]": {
+      "h": "834dd145e37b",
+      "t": "Excalidraw 的 AI 使用限制"
+    },
+    "rev:excalidraw:rep:fb[0].love": {
+      "h": "e5b45753cbc3",
+      "t": "**所有內容集中在一個地方。**團隊會用 Miro 製作圖表、進行回顧並分享初步想法。使用者表示，它能幫助每個人參與其中。"
+    },
+    "rev:excalidraw:rep:fb[0].miss": {
+      "h": "f648a87b40c0",
+      "t": "**在大型畫板上尋找內容。**費用、載入時間與工具數量過多也常招致批評。"
+    },
+    "rev:excalidraw:rep:fb[0].q[0].text": {
+      "h": "1453930b6b09",
+      "t": "它基本上就像瑞士刀，是一種能用在很多情境的工具。"
+    },
+    "rev:excalidraw:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:rep:fb[0].q[1].text": {
+      "h": "86c23444bf30",
+      "t": "在 1D 文件中，我找別人畫的東西，總是沒有找測試內容那麼快。"
+    },
+    "rev:excalidraw:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:excalidraw:rep:fb[0].q[2].text": {
+      "h": "123f0b4471ec",
+      "t": "我工作時會用 Miro，但在不穩定的網路連線下真的很糟，像是在英國搭火車時那樣。"
+    },
+    "rev:excalidraw:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:excalidraw:rep:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**快速又輕鬆。**使用者打開它、畫下想法並分享，不必請任何人註冊。"
+    },
+    "rev:excalidraw:rep:fb[1].miss": {
+      "h": "a60beda212ca",
+      "t": "**為客戶專案帶來更高的完成度**，並提供更輕鬆的方式來整理圖面、調整文字樣式與排列箭頭。"
+    },
+    "rev:excalidraw:rep:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "不必登入，所以我常用它進行遠端求職面試。"
+    },
+    "rev:excalidraw:rep:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:excalidraw:rep:fb[1].q[1].text": {
+      "h": "17507e468d6e",
+      "t": "我常在不同的數位白板之間切換，而 Excalidraw 通常是我快速上手的首選。"
+    },
+    "rev:excalidraw:rep:fb[1].q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk，2025"
+    },
+    "rev:excalidraw:rep:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "我常用 excalidraw，但要管理不同的圖畫不太容易。"
+    },
+    "rev:excalidraw:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:rep:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "它看起來也很不專業，所以如果你得撰寫面向客戶的圖表，就會遇到工具分散的問題。"
+    },
+    "rev:excalidraw:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro 和 Excalidraw 都能將 Mermaid 文字轉成可移動圖形的圖表。"
+    },
+    "rev:excalidraw:note:guests": {
+      "h": "216894a7cf31",
+      "t": "Excalidraw 的程式碼允許訪客透過連結加入，無須帳戶。Miro 從 Starter 方案起提供訪客編輯功能。"
+    },
+    "rev:excalidraw:note:together": {
+      "h": "dcfb45c6eb83",
+      "t": "兩者都能讓多人同時在同一個白板上繪圖。"
+    },
+    "rev:excalidraw:note:templates": {
+      "h": "203559f1400e",
+      "t": "Miro 提供超過 7,000 個範本。Excalidraw 則提供圖形素材庫。"
+    },
+    "rev:excalidraw:note:sticky-notes": {
+      "h": "04bd90bd5f8e",
+      "t": "兩者都有便利貼工具。"
+    },
+    "rev:excalidraw:note:place-shapes": {
+      "h": "e753e8d3ae7c",
+      "t": "兩者都能讓您拖曳方框並放到適當位置。"
+    },
+    "rev:excalidraw:note:keep-boards": {
+      "h": "d5d83b76bd06",
+      "t": "Miro 免費方案可編輯三個白板。Excalidraw 免費版會在瀏覽器中保留一張圖畫。Plus 方案則提供資料夾。"
+    },
+    "rev:excalidraw:note:tasks": {
+      "h": "f4963d7c113c",
+      "t": "Miro 包含任務看板。"
+    },
+    "rev:excalidraw:note:tables": {
+      "h": "220893709dfe",
+      "t": "Miro 將表格列為一項功能。在 Agent-Native 版 Excalidraw 中，Paste table 模組可將複製的試算表儲存格轉成可編輯的表格。"
+    },
+    "rev:excalidraw:note:ai": {
+      "h": "fdcf0e097ebe",
+      "t": "Excalidraw 每天提供十次免費請求。"
+    },
+    "rev:excalidraw:note:offline": {
+      "h": "90508242d027",
+      "t": "Excalidraw 表示其網頁應用程式支援離線使用。Miro 表示目前沒有規劃離線模式。"
+    },
+    "rev:excalidraw:note:open-source": {
+      "h": "1c0615c05cbb",
+      "t": "Excalidraw 採用 MIT 授權條款。"
+    },
+    "orig:miro:plans": {
+      "h": "c16180f45e9a",
+      "t": "Miro 的免費方案可讓您**編輯三個白板**。付費 Starter 方案另外提供投票和計時器。"
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "看看 Miro 的替代方案"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "適合製作正式且提供給客戶的圖表"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "適合尋找另一款不用帳戶就能開啟的快速白板"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "適合已經使用 Figma 的團隊"
+    },
+    "gr:reviews/excalidraw:Miro:Compatibility.s": {
+      "h": "2eb83ebf38e7",
+      "t": "我們尚未測試這項功能。您需要 Miro 帳號。"
+    },
+    "gr:reviews/excalidraw:Miro:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "rev:excalidraw:compat.table.takeaway": {
+      "h": "fb2f8212d43b",
+      "t": "評級僅涵蓋開啟 Mermaid 流程圖。你可以從 Miro 帶入一張流程圖，但無法匯入整個看板。"
+    },
+    "hl:excalidraw[0].text": {
+      "h": "06b62cede5f7",
+      "t": "我能和同儕即時進行餐巾紙草圖式的繪圖會議…"
+    },
+    "hl:excalidraw[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "不需要登入，所以我經常在遠端求職面試時使用它。"
+    },
+    "hl:excalidraw[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[2].text": {
+      "h": "17507e468d6e",
+      "t": "我常在不同的數位白板之間切換，而且常發現 Excalidraw 是我快速的首選。"
+    },
+    "hl:excalidraw[2].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "hl:excalidraw[3].text": {
+      "h": "9e1a29021a2f",
+      "t": "是啊，我用過一段時間 Excalidraw，但手繪風格的新鮮感消退後，它其實只是一個很基本的繪圖程式。"
+    },
+    "hl:excalidraw[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:excalidraw[4].text": {
+      "h": "9eb09db14953",
+      "t": "如果 Excalidraw 能讓管理多個場景更容易，那就太好了。"
+    },
+    "hl:excalidraw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "在 Excalidraw 中將 Triage 方塊往上拖曳後的三步驟錯誤分類流程圖，從 File report 和到 Ship fix 的箭頭仍保持連接"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "支援工單在中斷期間會送給值班工程師，否則會送到支援佇列。兩條路徑最後都會回覆客戶。"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "在中斷期間回答支援工單的人"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "Excalidraw 網頁版應用裡畫出 On-call engineer 和 Support queue 兩個帶標籤的框，選取兩者並單擊紅色 Stroke 色票會同時把兩個輪廓和標籤文字染紅，然後恢復黑色並刪除即回到空白畫布"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "同一個即時房間中並列的兩個未登入 Excalidraw 視窗裡，訪客畫出一個 Guest idea 方框，它即時出現在主機的畫布上，然後 Undo 在兩個畫面中都將其移除"
+    },
+    "rev:excalidraw:perf": {
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw 從瀏覽器幾乎瞬間重新開啟了一個擁擠的畫板。Miro 透過網際網路載入它，花了三秒多一點。較小的畫板感覺起來可能要接近得多。"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    }
+  }
+}

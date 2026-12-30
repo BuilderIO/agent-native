@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-inbox",
+  "app": "t3",
+  "title": "Inbox",
+  "description": "See questions and approvals waiting for you across projects. Open a request to respond in its original chat.",
+  "summary": "Find chats that need a response.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 4,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Inbox appears at the top of the sidebar, above Pinned and Recents. Empty sections stay hidden. Settled chats stay out of Inbox, even when a request is still pending. Questions, approvals and plans appear in one-line rows. Each chat appears once while it waits, even if pinned, and goes back to Pinned when you answer. Open a row to answer or review in the chat. Hover over its title for the full request. Clear hides only that request. Show brings cleared requests back. Nothing is approved for you. The Inbox disappears when there are no pending requests.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/Sidebar.browser.test.tsx",
+        "includes": "Inbox first with $name"
+      },
+      {
+        "file": "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
+        "includes": "showHeading: boolean;"
+      },
+      {
+        "file": "apps/web/src/components/Sidebar.tsx",
+        "includes": "showHeading={pinnedThreads.length > 0}"
+      },
+      {
+        "file": "apps/web/src/components/sidebar/SidebarInbox.tsx",
+        "includes": "export function useInboxThreadKeys(): ReadonlySet<string> {"
+      },
+      {
+        "file": "apps/web/src/components/sidebar/inbox.logic.test.ts",
+        "includes": "describe(\"deriveInboxRequests\", () => {"
+      },
+      {
+        "file": "apps/web/src/components/sidebar/inbox.logic.ts",
+        "includes": "export function partitionInbox("
+      },
+      {
+        "file": "apps/web/src/i18n/translations/de.json",
+        "includes": "\"ece2d30367237c96\": \"Zuletzt\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/en.json",
+        "includes": "\"ece2d30367237c96\": \"Recents\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/es.json",
+        "includes": "\"ece2d30367237c96\": \"Recientes\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/fr.json",
+        "includes": "\"ece2d30367237c96\": \"Récents\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ja.json",
+        "includes": "\"ece2d30367237c96\": \"最近\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ko.json",
+        "includes": "\"ece2d30367237c96\": \"최근 항목\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/pl.json",
+        "includes": "\"ece2d30367237c96\": \"Ostatnie\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/pt-BR.json",
+        "includes": "\"ece2d30367237c96\": \"Recentes\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ru.json",
+        "includes": "\"ece2d30367237c96\": \"Недавние\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/sv.json",
+        "includes": "\"ece2d30367237c96\": \"Senaste\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/zh.json",
+        "includes": "\"ece2d30367237c96\": \"最近\","
+      }
+    ]
+  }
+}

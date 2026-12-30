@@ -1,0 +1,328 @@
+diff --git a/packages/core/src/app/components/player.tsx b/packages/core/src/app/components/player.tsx
+index 01d53e1..f99f93d 100644
+--- a/packages/core/src/app/components/player.tsx
++++ b/packages/core/src/app/components/player.tsx
+@@ -1,3 +1,3 @@
+-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
++import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+ import { hasModifier, isBackwardKey, isForwardKey, isTypingTarget } from '@/lib/keys';
+ import { useClickPageNavigation } from '@/lib/use-click-page-navigation';
+@@ -49,4 +49,5 @@ type Props = {
+   allowExit?: boolean;
+   controls?: boolean;
++  loop?: { start: number; seconds: number };
+   slideId?: string;
+   onSwitchSlide?: (slideId: string) => void;
+@@ -70,4 +71,5 @@ export function Player({
+   allowExit = true,
+   controls = false,
++  loop,
+   slideId,
+   onSwitchSlide,
+@@ -121,5 +123,6 @@ export function Player({
+ 
+   const canPrev = index > 0;
+-  const canNext = index < pages.length - 1;
++  const canNext = index < pages.length - 1 || !!loop;
++  const [replay, setReplay] = useState(0);
+ 
+   // Stepping past either end nudges the slide like a rubber band so the
+@@ -146,5 +149,5 @@ export function Player({
+ 
+   const stepControllerRef = useRef<StepController | null>(null);
+-  const [entryDirection, setEntryDirection] = useState<EntryDirection>('jump');
++  const [entryDirection, setEntryDirection] = useState<EntryDirection>(loop ? 'forward' : 'jump');
+   const [stepAggregate, setStepAggregate] = useState<StepAggregate>({
+     revealed: 0,
+@@ -194,8 +197,30 @@ export function Player({
+     if (stepControllerRef.current?.advance()) return;
+     if (index < pages.length - 1) handleIndexChange(index + 1);
+-    else bumpEdge('end');
+-  }, [index, pages.length, handleIndexChange, bumpEdge]);
++    else if (loop) {
++      setEntryDirection('forward');
++      if (loop.start === index) setReplay((n) => n + 1);
++      else onIndexChange(loop.start);
++    } else bumpEdge('end');
++  }, [index, pages.length, handleIndexChange, bumpEdge, loop, onIndexChange]);
+ 
+   const overlayActive = controls && (overviewOpen || helpOpen);
++  const advanceLoop = useEffectEvent(goNext);
++  const seconds = loop?.seconds;
++  // biome-ignore lint/correctness/useExhaustiveDependencies: Each slide and reveal needs a full interval, including after manual navigation.
++  useEffect(() => {
++    if (!seconds || overlayActive || blackout || curtainOpaque) return;
++    const timer = window.setTimeout(() => advanceLoop(), seconds * 1000);
++    return () => window.clearTimeout(timer);
++  }, [
++    seconds,
++    slideId,
++    index,
++    replay,
++    stepAggregate.revealed,
++    overlayActive,
++    blackout,
++    curtainOpaque,
++  ]);
++
+   const overlayActiveRef = useRef(overlayActive);
+   const showMobileChrome = useCallback(() => {
+@@ -327,4 +352,5 @@ export function Player({
+       index,
+       pageCount: pages.length,
++      loopStart: loop?.start,
+       blackout,
+       startedAt,
+@@ -333,5 +359,5 @@ export function Player({
+       pageTimes,
+     }),
+-    [index, pages.length, blackout, startedAt, stepAggregate, pageTimes],
++    [index, pages.length, blackout, startedAt, stepAggregate, pageTimes, loop?.start],
+   );
+   const presenterStateRef = useRef(presenterState);
+@@ -507,5 +533,5 @@ export function Player({
+             animating a transition between two unrelated decks. */}
+           <SlideTransitionLayer
+-            key={slideId}
++            key={replay ? `${slideId}:${replay}` : slideId}
+             pages={pages}
+             index={index}
+@@ -538,4 +564,5 @@ export function Player({
+             windowed={windowed}
+             onPrev={goPrev}
++            canNext={canNext}
+             onNext={goNext}
+             onMobileInteraction={showMobileChrome}
+@@ -570,5 +597,5 @@ export function Player({
+ export function openPresenterWindow(slideId: string) {
+   if (typeof window === 'undefined') return;
+-  const url = `${import.meta.env.BASE_URL}s/${encodeURIComponent(slideId)}/presenter`;
++  const url = `#/s/${encodeURIComponent(slideId)}/presenter`;
+   window.open(url, `open-slide-presenter-${slideId}`, 'popup,width=1280,height=800');
+ }
+diff --git a/packages/core/src/app/components/present/control-bar.tsx b/packages/core/src/app/components/present/control-bar.tsx
+index 161b28e..681319f 100644
+--- a/packages/core/src/app/components/present/control-bar.tsx
++++ b/packages/core/src/app/components/present/control-bar.tsx
+@@ -30,4 +30,5 @@ type Props = {
+   windowed: boolean;
+   onPrev: () => void;
++  canNext: boolean;
+   onNext: () => void;
+   onMobileInteraction: () => void;
+@@ -57,4 +58,5 @@ export function PresentControlBar({
+   windowed,
+   onPrev,
++  canNext,
+   onNext,
+   onMobileInteraction,
+@@ -98,9 +100,5 @@ export function PresentControlBar({
+               <ChevronLeft className="size-4" />
+             </BarButton>
+-            <BarButton
+-              label={t.present.nextSlideAria}
+-              onClick={onNext}
+-              disabled={index >= total - 1}
+-            >
++            <BarButton label={t.present.nextSlideAria} onClick={onNext} disabled={!canNext}>
+               <ChevronRight className="size-4" />
+             </BarButton>
+@@ -182,5 +180,5 @@ export function PresentControlBar({
+                 label={t.present.nextSlideAria}
+                 onClick={() => handleMobileAction(onNext)}
+-                disabled={index >= total - 1}
++                disabled={!canNext}
+               >
+                 <ChevronRight className="size-4" />
+diff --git a/packages/core/src/app/components/present/loop-options.tsx b/packages/core/src/app/components/present/loop-options.tsx
+new file mode 100644
+index 0000000..7c664f4
+--- /dev/null
++++ b/packages/core/src/app/components/present/loop-options.tsx
+@@ -0,0 +1,133 @@
++import { useState } from 'react';
++import {
++  DropdownMenuCheckboxItem,
++  DropdownMenuGroup,
++  DropdownMenuRadioGroup,
++  DropdownMenuRadioItem,
++  DropdownMenuSeparator,
++  DropdownMenuSub,
++  DropdownMenuSubContent,
++  DropdownMenuSubTrigger,
++} from '@/components/ui/dropdown-menu';
++import { useLocale } from '@/lib/use-locale';
++
++const labels = {
++  en: ['Loop slides', 'Loop from', 'Advance every', 'Slide'],
++  es: ['Repetir diapositivas', 'Repetir desde', 'Avanzar cada', 'Diapositiva'],
++  ja: ['スライドを繰り返す', '繰り返し開始', '自動送り', 'スライド'],
++  'zh-CN': ['循环播放幻灯片', '循环起点', '自动换片间隔', '幻灯片'],
++  'zh-TW': ['循環播放投影片', '循環起點', '自動換片間隔', '投影片'],
++};
++const intervals = [3, 5, 10, 15, 30, 60];
++const defaults = { enabled: false, start: 0, seconds: 5 };
++
++function readLoop(key: string) {
++  try {
++    const value = JSON.parse(localStorage.getItem(key) ?? 'null');
++    if (
++      value &&
++      Number.isSafeInteger(value.start) &&
++      value.start >= 0 &&
++      intervals.includes(value.seconds)
++    ) {
++      return {
++        enabled: value.enabled === true,
++        start: Number(value.start),
++        seconds: Number(value.seconds),
++      };
++    }
++  } catch {}
++  return defaults;
++}
++
++export function useLoopOptions(slideId: string, count: number) {
++  const key = `open-slide:loop:${slideId}`;
++  const [saved, setSaved] = useState(() => ({ key, options: readLoop(key) }));
++  if (saved.key !== key) setSaved({ key, options: readLoop(key) });
++  const options = {
++    ...saved.options,
++    start: Math.max(0, Math.min(saved.options.start, count - 1)),
++  };
++  function update(change: Partial<typeof defaults>) {
++    const next = { ...options, ...change };
++    setSaved({ key, options: next });
++    try {
++      localStorage.setItem(key, JSON.stringify(next));
++    } catch {}
++  }
++  return { options, count, update };
++}
++
++export function LoopOptions({ options, count, update }: ReturnType<typeof useLoopOptions>) {
++  const { id } = useLocale();
++  const [toggle, from, every, slide] = labels[id];
++  const seconds = new Intl.NumberFormat(id, {
++    style: 'unit',
++    unit: 'second',
++    unitDisplay: 'short',
++  });
++  return (
++    <>
++      <DropdownMenuSeparator />
++      <DropdownMenuGroup>
++        <DropdownMenuCheckboxItem
++          checked={options.enabled}
++          closeOnClick={false}
++          onCheckedChange={(enabled) => update({ enabled })}
++        >
++          {toggle}
++        </DropdownMenuCheckboxItem>
++        {options.enabled && (
++          <>
++            <LoopChoice
++              label={from}
++              value={options.start}
++              choices={Array.from({ length: count }, (_, i) => i)}
++              format={(i) => `${slide} ${i + 1}`}
++              onChange={(start) => update({ start })}
++            />
++            <LoopChoice
++              label={every}
++              value={options.seconds}
++              choices={intervals}
++              format={seconds.format}
++              onChange={(seconds) => update({ seconds })}
++            />
++          </>
++        )}
++      </DropdownMenuGroup>
++    </>
++  );
++}
++
++function LoopChoice({
++  label,
++  value,
++  choices,
++  format,
++  onChange,
++}: {
++  label: string;
++  value: number;
++  choices: number[];
++  format: (n: number) => string;
++  onChange: (n: number) => void;
++}) {
++  return (
++    <DropdownMenuSub>
++      <DropdownMenuSubTrigger inset className="[&>svg]:ml-0">
++        {label}
++        <span className="ml-auto text-muted-foreground tabular-nums">{format(value)}</span>
++      </DropdownMenuSubTrigger>
++      <DropdownMenuSubContent className="max-h-(--available-height) overflow-y-auto">
++        <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
++          {choices.map((n) => (
++            <DropdownMenuRadioItem key={n} value={n} closeOnClick={false}>
++              {format(n)}
++            </DropdownMenuRadioItem>
++          ))}
++        </DropdownMenuRadioGroup>
++      </DropdownMenuSubContent>
++    </DropdownMenuSub>
++  );
++}
+diff --git a/packages/core/src/app/components/present/use-presenter-channel.ts b/packages/core/src/app/components/present/use-presenter-channel.ts
+index 276bc3a..354f6b3 100644
+--- a/packages/core/src/app/components/present/use-presenter-channel.ts
++++ b/packages/core/src/app/components/present/use-presenter-channel.ts
+@@ -5,4 +5,5 @@ export type PresenterState = {
+   index: number;
+   pageCount: number;
++  loopStart?: number;
+   blackout: 'black' | 'white' | null;
+   startedAt: number; // epoch ms when present mode began
+diff --git a/packages/core/src/app/routes/presenter.tsx b/packages/core/src/app/routes/presenter.tsx
+index 1722b75..95bd1bc 100644
+--- a/packages/core/src/app/routes/presenter.tsx
++++ b/packages/core/src/app/routes/presenter.tsx
+@@ -222,7 +222,7 @@ export function Presenter() {
+ 
+   const stepsRemaining = stepIndex < stepCount;
+-  const hasNextSlide = index < total - 1;
+-  const hasNext = stepsRemaining || hasNextSlide;
+-  const nextPageIndex = stepsRemaining ? index : Math.min(total - 1, index + 1);
++  const following = index < total - 1 ? index + 1 : state?.loopStart;
++  const hasNext = stepsRemaining || following !== undefined;
++  const nextPageIndex = stepsRemaining ? index : (following ?? index);
+   const nextRevealed = stepsRemaining ? stepIndex + 1 : 0;
+ 
+diff --git a/packages/core/src/app/routes/slide.tsx b/packages/core/src/app/routes/slide.tsx
+index d8c7fad..175ae5b 100644
+--- a/packages/core/src/app/routes/slide.tsx
++++ b/packages/core/src/app/routes/slide.tsx
+@@ -93,4 +93,5 @@ import { useWheelPageNavigation } from '@/lib/use-wheel-page-navigation';
+ import { cn } from '@/lib/utils';
+ import type { AgentTurnContext } from '../../agent/types';
++import { LoopOptions, useLoopOptions } from '../components/present/loop-options';
+ import { SlideCommandMenu } from '../components/command/slide-command-menu';
+ import { PdfProgressToast, PptxProgressToast } from '../components/export-progress-toast';
+@@ -267,4 +268,5 @@ export function Slide() {
+   const pages = deck.pages;
+   const pageCount = pages.length;
++  const loop = useLoopOptions(slideId, pageCount);
+   const rawIndex = Number(searchParams.get('p') ?? '1') - 1;
+   const index = Number.isFinite(rawIndex) ? Math.max(0, Math.min(pageCount - 1, rawIndex)) : 0;
+@@ -549,4 +551,5 @@ export function Slide() {
+         <Player
+           pages={presented.pages}
++          loop={presentReady && loop.options.enabled ? loop.options : undefined}
+           design={presented.slide.design}
+           transition={presented.slide.transition}
+@@ -1009,4 +1012,5 @@ export function Slide() {
+                         </DropdownMenuItem>
+                       </DropdownMenuGroup>
++                      <LoopOptions {...loop} />
+                     </DropdownMenuContent>
+                   </DropdownMenu>

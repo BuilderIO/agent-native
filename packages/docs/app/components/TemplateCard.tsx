@@ -3,7 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
-import { appsDomainUrl, type LaunchAppSlug } from "./apps-domain-cutover";
+import type { LaunchAppSlug } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -143,9 +143,9 @@ export const featuredTemplates = [
   "mail",
   "assets",
   "content",
-  "dispatch",
   "forms",
   "plan",
+  "dispatch",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
 export function TemplateCard(
@@ -161,7 +161,7 @@ export function TemplateCard(
       ? t(`templatesPage.launchApps.${props.launchApp}.name`)
       : props.template.name;
   const href = launchApp
-    ? appsDomainUrl(launchApp)
+    ? sitePathForLocale("/download", locale)
     : sitePathForLocale(`/apps/${slug}`, locale);
   const description = launchApp
     ? t(`templatesPage.launchApps.${launchApp}.description`)
@@ -171,12 +171,14 @@ export function TemplateCard(
         ? t("templateLanding.slides.s007")
         : t(`templates.${slug}.description`);
   const screenshots =
-    "launchApp" in props
-      ? {
-          dark: `/app-launch-screenshots/${props.launchApp}-dark.webp`,
-          light: `/app-launch-screenshots/${props.launchApp}-light.webp`,
-        }
-      : props.template.screenshot;
+    slug === "clips"
+      ? TEMPLATE_SCREENSHOTS.clips
+      : "launchApp" in props
+        ? {
+            dark: `/app-launch-screenshots/${props.launchApp}-dark.webp`,
+            light: `/app-launch-screenshots/${props.launchApp}-light.webp`,
+          }
+        : props.template.screenshot;
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] transition-[background-color] duration-150 ease-[ease] hover:bg-[var(--b-bg-raised)]">

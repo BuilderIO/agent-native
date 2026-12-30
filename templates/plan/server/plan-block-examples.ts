@@ -1,10 +1,11 @@
-import matter from "gray-matter";
-
 import {
   PLAN_CONTENT_VERSION,
   type PlanBlock,
 } from "../shared/plan-content.js";
-import { exportPlanContentToMdxFolder } from "./plan-mdx.js";
+import {
+  exportPlanContentToMdxFolder,
+  parseSimpleFrontmatter,
+} from "./plan-mdx.js";
 
 export const PRIORITY_EXAMPLE_BLOCK_TYPES = [
   "columns",
@@ -384,7 +385,7 @@ export async function serializeExampleBlockToMdx(
       blocks: [block],
     },
   });
-  return matter(folder["plan.mdx"]).content.trim();
+  return parseSimpleFrontmatter(folder["plan.mdx"]).content.trim();
 }
 
 export async function renderPlanBlockAuthoringExamples(): Promise<string> {

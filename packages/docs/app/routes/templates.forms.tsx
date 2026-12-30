@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { FormsProductMock } from "../components/template-landing/FormsProductMock";
 import { templates, trackEvent } from "../components/TemplateCard";
@@ -118,6 +118,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function FormsTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -141,10 +142,8 @@ export default function FormsTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://forms.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
@@ -154,9 +153,8 @@ export default function FormsTemplate() {
                 });
               }}
             >
-              {t("templateLanding.forms.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.forms.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -301,9 +299,7 @@ export default function FormsTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://forms.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
               trackEvent("create form", {
@@ -312,7 +308,7 @@ export default function FormsTemplate() {
               });
             }}
           >
-            {t("templateLanding.forms.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

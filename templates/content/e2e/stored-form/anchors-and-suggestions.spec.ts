@@ -6,7 +6,6 @@ import {
   type Response,
 } from "@playwright/test";
 
-import { knownLossSpec } from "../../acceptance/known-loss";
 import {
   ACTION_HEADERS,
   AgentClient,
@@ -19,6 +18,7 @@ import {
   Markers,
   noiseFailures,
   postAction,
+  SaveGate,
   TabSet,
   typeAtParagraphEnd,
 } from "../helpers";
@@ -587,35 +587,39 @@ test.describe(
       },
     );
 
-    test(
-      "a tab opened after the edits saves nothing",
-      knownLossSpec({
-        lane: "unowned",
-        outcome: "SF-05",
-        reason:
-          'A tab opened just after two tabs and an agent finished editing replays an open tab\'s draft-journal entry as its own save, which goes to History and shows "Your edits were saved to Version History" though nothing was typed in it (intermittent; seen in CI on Linux). #7683 fixes it.',
-      }),
-      async ({ page, context }) => {
-        const scene = await editAround(
-          page,
-          context,
-          agent,
-          "SF-05 tab opened after edits",
-        );
-        const fresh = await scene.tabs.open("fresh", scene.id);
-        await expectHighlight(
-          fresh,
-          "fresh tab",
-          scene.threadId,
-          QUOTE,
-          "Bravo",
-        );
-        for (const id of [scene.accepted, scene.rejected])
-          expect(await suggestionStatus(page, scene.id, id)).toBe("pending");
-        await scene.tabs.quiet();
-        expectNoNoise(scene.tabs);
-      },
-    );
+    test("a tab opened after the edits saves nothing", async ({
+      page,
+      context,
+    }) => {
+      const scene = await editAround(
+        page,
+        context,
+        agent,
+        "SF-05 tab opened after edits",
+      );
+      const gate = await SaveGate.install(scene.first);
+      await scene.tabs.showOnly(scene.first);
+      gate.holdArrivals();
+      await typeAtParagraphEnd(
+        scene.first,
+        "Alpha paragraph",
+        ` ${scene.markers.next("A")}`,
+      );
+      await gate.waitForHeld();
+      const fresh = await scene.tabs.open("fresh", scene.id);
+      await expectHighlight(fresh, "fresh tab", scene.threadId, QUOTE, "Bravo");
+      for (const id of [scene.accepted, scene.rejected])
+        expect(await suggestionStatus(page, scene.id, id)).toBe("pending");
+      await delay(POLL_INTERVAL_MS + 3_000);
+      expect(
+        scene.tabs.record(fresh).saveRequests,
+        "saves the untouched tab sent",
+      ).toBe(0);
+      gate.pass();
+      await gate.release();
+      await scene.tabs.quiet();
+      expectNoNoise(scene.tabs);
+    });
 
     test("accepting a suggestion after the edits applies its change once, in both tabs", async ({
       page,
@@ -748,153 +752,135 @@ test.describe(
     // A find/replace suggestion paints only the characters that change.
     const PRICE_MARKS = { deleted: "60", inserted: "75" };
 
-    const AGENT_FORM_LOSS =
-      "A pending suggestion on an agent-form page with an escaped underscore before it and a pipe table after it never renders in the editor, and once the first browser save rewrites the page in the stored form, accepting it fails with suggestion_stale.";
+    test("an agent-form page keeps its comments anchored and its suggestion placeable after the first browser save", async ({
+      page,
+      context,
+    }) => {
+      const { id } = await agent.createPage("SF-05 agent form", AGENT_FORM);
+      await enterGateArm(page, id);
+      test.info().annotations.push({
+        type: "agent-form body kept as sent",
+        description: String(
+          (await getDocument(page, id)).content === AGENT_FORM,
+        ),
+      });
+      const price = await suggest(
+        agent,
+        page,
+        id,
+        priceIn((await getDocument(page, id)).content),
+      );
 
-    test(
-      "an agent-form page keeps its comments anchored and its suggestion placeable after the first browser save",
-      knownLossOnArm({
-        // SF-11 keeps gate off on main's body path, which stores the agent's
-        // bytes as sent, so no lane flips this arm before the old path goes.
-        off: { lane: "unowned", outcome: "SF-05", reason: AGENT_FORM_LOSS },
-      }),
-      async ({ page, context }) => {
-        const { id } = await agent.createPage("SF-05 agent form", AGENT_FORM);
-        await enterGateArm(page, id);
-        test.info().annotations.push({
-          type: "agent-form body kept as sent",
-          description: String(
-            (await getDocument(page, id)).content === AGENT_FORM,
-          ),
-        });
-        const price = await suggest(
-          agent,
-          page,
-          id,
-          priceIn((await getDocument(page, id)).content),
-        );
-
-        const tabs = await TabSet.create(context);
-        const tab = await tabs.open("A", id);
-        // A person's comment quotes the text the editor shows, which on an
-        // agent-form page need not be the text its Markdown means.
-        const blocks = await renderedBlocks(tab);
-        const bravo = blocks.findIndex((block) => block.startsWith("Bravo"));
-        const starter = blocks.indexOf("Starter seat");
-        expect([bravo, starter], JSON.stringify(blocks)).not.toContain(-1);
-        const quote = blocks[bravo].slice(
-          blocks[bravo].indexOf("with ") + "with ".length,
-          blocks[bravo].indexOf(" words"),
-        );
-        const words = await addComment(
-          page,
-          id,
-          anchorIn(blocks, bravo, quote),
-        );
-        const cell = await addComment(
-          page,
-          id,
-          anchorIn(blocks, starter, "Starter seat"),
-        );
-        // An open tab does not pick up comments added elsewhere until it loads
-        // them again.
-        await tab.reload({ waitUntil: "domcontentloaded" });
-        await expectEditorReady(tab);
-        test.info().annotations.push(
-          { type: "quote as the editor shows it", description: quote },
-          {
-            type: "saves before the keystroke",
-            description: String(tabs.record(tab).saveRequests),
-          },
-        );
-        const anchored = async (label: string) => {
-          await expectHighlight(tab, label, words, quote, "Bravo");
-          await expectHighlight(
-            tab,
-            label,
-            cell,
-            "Starter seat",
-            "Starter seat",
-          );
-          await expect(
-            tab.locator("[data-unanchored-comments]"),
-            `${label}: nothing sits under "Highlight unavailable"`,
-          ).toHaveCount(0);
-          // Soft, so a suggestion the tab cannot place still lets the comment
-          // and accept checks after it report.
-          await expect.soft
-            .poll(() => suggestionMarks(tab, price), {
-              message: `${label}: the suggestion paints "${PRICE_MARKS.deleted}" → "${PRICE_MARKS.inserted}" in the Charlie paragraph`,
-              timeout: 30_000,
-            })
-            .toEqual({
-              ...PRICE_MARKS,
-              blocks: [expect.stringMatching(/^Charlie paragraph/)],
-            });
-        };
-        await anchored("before the first save");
-
-        await typeAtParagraphEnd(tab, "Delta paragraph", "!");
-        await tabs.waitForSaveAnswers(tab, 1);
-        await expect
-          .poll(async () => (await getDocument(page, id)).content, {
-            message: "the keystroke is saved",
+      const tabs = await TabSet.create(context);
+      const tab = await tabs.open("A", id);
+      // A person's comment quotes the text the editor shows, which on an
+      // agent-form page need not be the text its Markdown means.
+      const blocks = await renderedBlocks(tab);
+      const bravo = blocks.findIndex((block) => block.startsWith("Bravo"));
+      const starter = blocks.indexOf("Starter seat");
+      expect([bravo, starter], JSON.stringify(blocks)).not.toContain(-1);
+      const quote = blocks[bravo].slice(
+        blocks[bravo].indexOf("with ") + "with ".length,
+        blocks[bravo].indexOf(" words"),
+      );
+      const words = await addComment(page, id, anchorIn(blocks, bravo, quote));
+      const cell = await addComment(
+        page,
+        id,
+        anchorIn(blocks, starter, "Starter seat"),
+      );
+      // An open tab does not pick up comments added elsewhere until it loads
+      // them again.
+      await tab.reload({ waitUntil: "domcontentloaded" });
+      await expectEditorReady(tab);
+      test.info().annotations.push(
+        { type: "quote as the editor shows it", description: quote },
+        {
+          type: "saves before the keystroke",
+          description: String(tabs.record(tab).saveRequests),
+        },
+      );
+      const anchored = async (label: string) => {
+        await expectHighlight(tab, label, words, quote, "Bravo");
+        await expectHighlight(tab, label, cell, "Starter seat", "Starter seat");
+        await expect(
+          tab.locator("[data-unanchored-comments]"),
+          `${label}: nothing sits under "Highlight unavailable"`,
+        ).toHaveCount(0);
+        // Soft, so a suggestion the tab cannot place still lets the comment
+        // and accept checks after it report.
+        await expect.soft
+          .poll(() => suggestionMarks(tab, price), {
+            message: `${label}: the suggestion paints "${PRICE_MARKS.deleted}" → "${PRICE_MARKS.inserted}" in the Charlie paragraph`,
             timeout: 30_000,
           })
-          .toContain("types after.!");
-        await tabs.quiet();
-        test.info().annotations.push({
-          type: "body after the first browser save",
-          description: JSON.stringify((await getDocument(page, id)).content),
-        });
-        await anchored("after the first save");
-        await tab.reload({ waitUntil: "domcontentloaded" });
-        await expectEditorReady(tab);
-        await anchored("reopened after the first save");
+          .toEqual({
+            ...PRICE_MARKS,
+            blocks: [expect.stringMatching(/^Charlie paragraph/)],
+          });
+      };
+      await anchored("before the first save");
 
-        // Accept through the action the Accept button calls: a suggestion the
-        // first save left stale fails here as suggestion_stale.
-        const pending = (await listSuggestions(page, id)).find(
-          (suggestion) => suggestion.id === price,
-        );
-        expect(pending?.status, "the suggestion before the accept").toBe(
-          "pending",
-        );
-        const decided = await postAction<{ suggestion?: { status?: string } }>(
-          page,
-          "decide-resource-suggestion",
-          {
-            id: price,
-            decision: "accepted",
-            idempotencyKey: `${price}-sf05-accept`,
-            observedBase: pending?.baseRevision,
-            observedRevision: pending?.revision,
-          },
-        );
-        expect(decided.suggestion?.status, JSON.stringify(decided)).toBe(
-          "accepted",
-        );
-        const after = (await getDocument(page, id)).content ?? "";
-        expect(
-          after.split("\n").filter((line) => line.startsWith("Charlie")),
-          "the accepted line",
-        ).toEqual([
-          expect.stringMatching(/^Charlie paragraph costs \\?\$75 per seat\.$/),
-        ]);
-        expect(
-          after.match(/\$60/g) ?? [],
-          "the table keeps its $60",
-        ).toHaveLength(1);
-        await expect
-          .poll(() => editorText(tab), {
-            message: "the tab shows the accepted price",
-            timeout: POLL_INTERVAL_MS * 3,
-          })
-          .toContain("costs $75 per seat.");
-        await tabs.quiet();
-        expectNoNoise(tabs);
-      },
-    );
+      await typeAtParagraphEnd(tab, "Delta paragraph", "!");
+      await tabs.waitForSaveAnswers(tab, 1);
+      await expect
+        .poll(async () => (await getDocument(page, id)).content, {
+          message: "the keystroke is saved",
+          timeout: 30_000,
+        })
+        .toContain("types after.!");
+      await tabs.quiet();
+      test.info().annotations.push({
+        type: "body after the first browser save",
+        description: JSON.stringify((await getDocument(page, id)).content),
+      });
+      await anchored("after the first save");
+      await tab.reload({ waitUntil: "domcontentloaded" });
+      await expectEditorReady(tab);
+      await anchored("reopened after the first save");
+
+      // Accept through the action the Accept button calls: a suggestion the
+      // first save left stale fails here as suggestion_stale.
+      const pending = (await listSuggestions(page, id)).find(
+        (suggestion) => suggestion.id === price,
+      );
+      expect(pending?.status, "the suggestion before the accept").toBe(
+        "pending",
+      );
+      const decided = await postAction<{ suggestion?: { status?: string } }>(
+        page,
+        "decide-resource-suggestion",
+        {
+          id: price,
+          decision: "accepted",
+          idempotencyKey: `${price}-sf05-accept`,
+          observedBase: pending?.baseRevision,
+          observedRevision: pending?.revision,
+        },
+      );
+      expect(decided.suggestion?.status, JSON.stringify(decided)).toBe(
+        "accepted",
+      );
+      const after = (await getDocument(page, id)).content ?? "";
+      expect(
+        after.split("\n").filter((line) => line.startsWith("Charlie")),
+        "the accepted line",
+      ).toEqual([
+        expect.stringMatching(/^Charlie paragraph costs \\?\$75 per seat\.$/),
+      ]);
+      expect(
+        after.match(/\$60/g) ?? [],
+        "the table keeps its $60",
+      ).toHaveLength(1);
+      await expect
+        .poll(() => editorText(tab), {
+          message: "the tab shows the accepted price",
+          timeout: POLL_INTERVAL_MS * 3,
+        })
+        .toContain("costs $75 per seat.");
+      await tabs.quiet();
+      expectNoNoise(tabs);
+    });
 
     test("the stored-form backfill keeps anchors, suggestions and drafts", async () => {
       test.skip(

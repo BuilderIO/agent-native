@@ -1,5 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { __resetStoreLedgerSnapshotForTests } from "../db/store-registry.js";
 
@@ -62,8 +62,12 @@ const {
   replaceAutomationSharingState,
 } = await import("./sharing-store.js");
 
+const sharedDatabase = await PGlite.create("memory://");
+
 beforeEach(async () => {
-  database = await PGlite.create("memory://");
+  // A fresh PGlite per test dominated this spec on CI; resetting the schema is milliseconds.
+  database = sharedDatabase;
+  await database.exec("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
   execute.mockReset();
   execute.mockImplementation(async (input, connection = database) => {
     const { sql, args } = queryParts(input);
@@ -78,7 +82,7 @@ beforeEach(async () => {
   await ensureAutomationSharingTables();
 });
 
-afterEach(async () => database.close());
+afterAll(async () => sharedDatabase.close());
 
 describe("automation sharing store", () => {
   it("initializes the additive tables and indexes idempotently", async () => {

@@ -8,6 +8,7 @@ import { defineStore } from "../db/store-registry.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 
 export const MAX_PENDING_TASK_ATTEMPTS = 3;
+export const MAX_LOST_BACKGROUND_ATTEMPTS = 2;
 // A task is an agent turn answering a message. A day later that reply would no
 // longer answer it, so older unfinished rows are never run again and no longer
 // hold their thread's queue. The rows themselves are left exactly as they are.
@@ -481,6 +482,38 @@ export async function markTaskDeliveryRetryable(
       "Integration task is no longer claimable for delivery retry",
     );
   }
+}
+
+export async function requeueTaskForDelivery(
+  task: Pick<PendingTask, "id" | "status" | "updatedAt">,
+  payload: string,
+  errorMessage: string,
+): Promise<boolean> {
+  validatePendingTaskPayload(payload);
+  await ensureTable();
+  const now = Date.now();
+  const result = await getDbExec().execute({
+    sql: `UPDATE integration_pending_tasks
+          SET status = 'pending', attempts = 0, payload = ?, error_message = ?,
+              updated_at = ?
+          WHERE id = ? AND status = ? AND updated_at = ? AND created_at >= ?`,
+    args: [
+      payload,
+      errorMessage.slice(0, 2000),
+      now,
+      task.id,
+      task.status,
+      task.updatedAt,
+      now - MAX_RECOVERABLE_PENDING_TASK_AGE_MS,
+    ],
+  });
+  return (
+    Number(
+      (result as { rowsAffected?: number }).rowsAffected ??
+        (result as { rowCount?: number }).rowCount ??
+        0,
+    ) > 0
+  );
 }
 
 export async function failTaskDeliveryTransition(

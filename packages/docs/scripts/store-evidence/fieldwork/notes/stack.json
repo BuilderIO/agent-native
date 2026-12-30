@@ -1,0 +1,67 @@
+{
+  "https://stackedit.io/app": {
+    "id": "8b8c4211fa6cb5314d6835312618da1635c91af2c0901f4f60a1e345a95536ec",
+    "type": "text/html; charset=UTF-8",
+    "status": 200
+  },
+  "https://stackedit.io/static/css/app.0f559a71b94c52a61c5e8a24d7f9e56d.css": {
+    "id": "ac2e30b6e0e7d56bcf8e6c734efdec166886e4bb78dbcccdd6f36e28ea740c35",
+    "type": "text/css; charset=UTF-8",
+    "status": 200
+  },
+  "https://stackedit.io/static/js/manifest.9841283e03f435423068.js": {
+    "id": "5cdecfc2ccb5b97b4e4a8e735cc334015bcea7141785e990634205c95d017f67",
+    "type": "application/javascript; charset=UTF-8",
+    "status": 200
+  },
+  "https://stackedit.io/static/js/app.4a860d498cf8c210e5e8.js": {
+    "id": "22b7592066be7e4319e43acdf34a15ab46982faf24d002150153b8e40a18d6ae",
+    "type": "application/javascript; charset=UTF-8",
+    "status": 200
+  },
+  "https://stackedit.io/static/js/vendor.bc2ba2c5746645190c07.js": {
+    "id": "a0e61379993dac0c83c3d186e6d82b31d2ec4227e4fe507b99531f042ad95572",
+    "type": "application/javascript; charset=UTF-8",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/lato-normal.27bd77b.woff": {
+    "id": "5b9025dda4d7688e3311b0c17eddc501133b807def33effaef6593843cf5416e",
+    "type": "application/font-woff",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/KaTeX_Main-Regular.f30e3b2.woff2": {
+    "id": "7b7be7af132561e043a429328fcde231634bfeace1c9e3024887fc4a6f09b6bf",
+    "type": "application/font-woff2",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/RobotoMono-Regular.0b6a547.woff": {
+    "id": "f352620ad39e6ac588bbb4c505611295d971da5fdf65c8c0dbbc06b754070b2f",
+    "type": "application/font-woff",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/lato-black.f80bda6.woff": {
+    "id": "659bd5ede5d3ef9c2373704ddaab613313a6c323e631bb9c536f592f4a5092ce",
+    "type": "application/font-woff",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/KaTeX_Size2-Regular.96a09bf.woff2": {
+    "id": "579306c793600772ef7171c2a304aec8d6de7bc30ab2b4598ace25699ee6d1e2",
+    "type": "application/font-woff2",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/KaTeX_Math-Italic.2a39f38.woff2": {
+    "id": "9339484861f622622c4d4fecffcb05da810407cc23305e8799bc1100329223b9",
+    "type": "application/font-woff2",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/KaTeX_AMS-Regular.38a68f7.woff2": {
+    "id": "15df487e2d49d960851524efb8c1fcca6b1197890cf4309f05c29d5010adcf32",
+    "type": "application/font-woff2",
+    "status": 200
+  },
+  "https://stackedit.io/static/fonts/lato-normal-italic.f28f2d6.woff": {
+    "id": "26318a1467a5e5caf10b04cfa942d079632560cd7a29cec565fd1dc9f7ec5081",
+    "type": "application/font-woff",
+    "status": 200
+  }
+}

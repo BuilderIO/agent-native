@@ -22,7 +22,7 @@ vi.mock("@agent-native/core/client/use-session", async (importOriginal) => ({
   }),
 }));
 
-async function submitWithGate(allow: boolean) {
+async function submitWithGate(allow: boolean | "hang") {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -82,9 +82,22 @@ async function submitWithGate(allow: boolean) {
     );
     if (!send) throw new Error("The shared Send button did not render");
     await act(async () => {
-      unregister = registerBeforeAgentTurnGate(async () => allow);
+      unregister =
+        allow === "hang"
+          ? registerBeforeAgentTurnGate(() => new Promise<boolean>(() => {}))
+          : registerBeforeAgentTurnGate(async () => allow);
     });
     await act(async () => send.click());
+    if (allow === "hang") {
+      const cancel = await vi.waitFor(() => {
+        const button = host.querySelector<HTMLButtonElement>(
+          '[role="status"] button',
+        );
+        if (!button) throw new Error("The Cancel button did not render");
+        return button;
+      });
+      await act(async () => cancel.click());
+    }
     await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
     return {
       admitComposerMessage,
@@ -110,4 +123,10 @@ it("keeps the draft, shows no error and sends nothing when a before-turn gate ca
   expect(result.admitComposerMessage).not.toHaveBeenCalled();
   expect(result.draft).toBe("Held question");
   expect(result.alerts).toBe(0);
+});
+
+it("lets Cancel abort a gate that is still waiting, keeping the draft", async () => {
+  const result = await submitWithGate("hang");
+  expect(result.admitComposerMessage).not.toHaveBeenCalled();
+  expect(result.draft).toBe("Held question");
 });

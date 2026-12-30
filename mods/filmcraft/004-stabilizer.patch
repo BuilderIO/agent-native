@@ -1,0 +1,172 @@
+diff --git a/apps/filmcraft-web/src/webcodecs.rs b/apps/filmcraft-web/src/webcodecs.rs
+index 1a9d1ab..23cc186 100644
+--- a/apps/filmcraft-web/src/webcodecs.rs
++++ b/apps/filmcraft-web/src/webcodecs.rs
+@@ -573,6 +573,6 @@ impl WcSource {
+     fn collect(&self, c: &mut Cache, want: i64) {
+-        let out = SESSIONS.with(|ss| {
++        let (out, target) = SESSIONS.with(|ss| {
+             let ss = ss.borrow();
+-            let Some(s) = ss.get(&self.id) else { return Vec::new() };
+-            std::mem::take(&mut *s.out.borrow_mut())
++            let Some(s) = ss.get(&self.id) else { return (Vec::new(), i64::MIN) };
++            (std::mem::take(&mut *s.out.borrow_mut()), s.target)
+         });
+@@ -582,4 +582,7 @@ impl WcSource {
+         }
++        // A render retry first reads the playhead, then the frame requested
++        // by the stabilizer. Keep both neighborhoods or a long clip evicts
++        // the very response it was waiting for before the effect sees it.
+         while c.frames.len() > CACHE_FRAMES {
+-            let Some(far) = c.frames.keys().copied().max_by_key(|p| (p - want).abs()) else { break };
++            let Some(far) = c.frames.keys().copied().max_by_key(|p| p.abs_diff(want).min(p.abs_diff(target))) else { break };
+             c.frames.remove(&far);
+diff --git a/crates/render/src/vfx/temporal.rs b/crates/render/src/vfx/temporal.rs
+index 4ea42a5..c724b61 100644
+--- a/crates/render/src/vfx/temporal.rs
++++ b/crates/render/src/vfx/temporal.rs
+@@ -238,2 +238,3 @@ fn path_cache() -> &'static PathCache {
+ pub fn clear_stabilizer_cache() {
++    ANALYSES.with_borrow_mut(|a| a.clear());
+     if let Ok(mut c) = path_cache().lock() {
+@@ -295,5 +296,61 @@ pub(super) fn chunked_steps<T: Send + Sync>(
+ 
++// The browser can only deliver decoded frames after this call returns. A
++// deferred frame is not a gap in the footage. Keep one pyramid per active
++// analysis so a retry can resume even after earlier frames have been evicted.
++#[derive(Default)]
++struct Analysis {
++    next: usize,
++    previous: Option<Prepared>,
++    dims: Option<(usize, usize)>,
++    steps: Vec<Affine>,
++}
++
++thread_local! {
++    static ANALYSES: std::cell::RefCell<HashMap<u64, Analysis>> = std::cell::RefCell::new(HashMap::new());
++}
++
++pub(super) fn browser_steps(
++    key: u64,
++    n: usize,
++    decode: impl Fn(usize) -> Option<Prepared>,
++    step: impl Fn(&Prepared, &Prepared, (usize, usize)) -> Affine,
++) -> Option<(Vec<Affine>, (usize, usize))> {
++    if filmcraft_media::pending::is_set() {
++        return None;
++    }
++    let mut a = ANALYSES.with_borrow_mut(|all| all.remove(&key)).unwrap_or_default();
++    while a.next < n {
++        if filmcraft_media::cancel::cancelled() {
++            return None;
++        }
++        let frame = decode(a.next);
++        if filmcraft_media::pending::is_set() {
++            ANALYSES.with_borrow_mut(|all| {
++                if all.len() >= 8
++                    && let Some(old) = all.keys().next().copied()
++                {
++                    all.remove(&old);
++                }
++                all.insert(key, a);
++            });
++            return None;
++        }
++        if let Some(f) = &frame {
++            a.dims.get_or_insert((f.base().w, f.base().h));
++        }
++        if a.next > 0 {
++            a.steps.push(match (&a.previous, &frame, a.dims) {
++                (Some(x), Some(y), Some(d)) if x.base().w == y.base().w => step(x, y, d),
++                _ => Affine::IDENTITY,
++            });
++        }
++        a.previous = frame;
++        a.next += 1;
++    }
++    Some((a.steps, a.dims?))
++}
++
+ /// Analyse (or fetch the cached analysis of) the clip `env` describes.
+ pub fn stabilizer_path(env: &dyn FxEnv, now: f64, method: TrackMethod, detailed: bool) -> Option<Arc<StabilizerPath>> {
+-    let key = env.clip_key() ^ (method as u64).wrapping_mul(0x9E37) ^ (detailed as u64).wrapping_mul(0x51_7CC1);
++    let key = env.clip_key() ^ env.frame_rate().to_bits() ^ (method as u64).wrapping_mul(0x9E37) ^ (detailed as u64).wrapping_mul(0x51_7CC1);
+     if let Some(p) = path_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
+@@ -308,14 +365,13 @@ pub fn stabilizer_path(env: &dyn FxEnv, now: f64, method: TrackMethod, detailed:
+     // at 30 fps is 18,000 of them) took tens of gigabytes and ended the process (#1381).
+-    let (steps, (w, h)) = chunked_steps(
+-        n,
+-        ANALYSIS_BLOCK,
+-        |k| env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f))),
+-        |p: &Prepared| (p.base().w, p.base().h),
+-        |a: &Prepared, b: &Prepared, (w, h)| {
+-            let m = 8.0;
+-            let region = [Vec2::new(m, m), Vec2::new(w as f64 - m, m), Vec2::new(w as f64 - m, h as f64 - m), Vec2::new(m, h as f64 - m)];
+-            track_step(a, b, &region, method).map(|s| s.transform).unwrap_or(Affine::IDENTITY)
+-        },
+-        filmcraft_media::cancel::cancelled,
+-    )?;
++    let decode = |k: usize| env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
++    let step = |a: &Prepared, b: &Prepared, (w, h): (usize, usize)| {
++        let m = 8.0;
++        let region = [Vec2::new(m, m), Vec2::new(w as f64 - m, m), Vec2::new(w as f64 - m, h as f64 - m), Vec2::new(m, h as f64 - m)];
++        track_step(a, b, &region, method).map(|s| s.transform).unwrap_or(Affine::IDENTITY)
++    };
++    let (steps, (w, h)) = if cfg!(target_arch = "wasm32") {
++        browser_steps(key, n, decode, step)
++    } else {
++        chunked_steps(n, ANALYSIS_BLOCK, decode, |p: &Prepared| (p.base().w, p.base().h), step, filmcraft_media::cancel::cancelled)
++    }?;
+     let path = Arc::new(StabilizerPath { w, h, steps, fps });
+diff --git a/crates/render/src/vfx/tests.rs b/crates/render/src/vfx/tests.rs
+index 66ae137..0c65b56 100644
+--- a/crates/render/src/vfx/tests.rs
++++ b/crates/render/src/vfx/tests.rs
+@@ -1171,2 +1171,47 @@ mod stabilizer_analysis {
+ 
++    #[test]
++    fn deferred_frames_resume_in_order_without_replaying_or_inventing_motion() {
++        use super::super::temporal::browser_steps;
++        use crate::track::{Gray, Prepared};
++        use filmcraft_media::pending;
++        use std::cell::Cell;
++
++        let key = 51703;
++        let next = Cell::new(0);
++        let calls = Cell::new(0);
++        let frame = |k| Prepared::new(Gray::new(16, 16, vec![k as f32; 256]));
++        // Longer than the 40-frame browser decoder cache. Once the reader
++        // advances, previous frames are no longer available from the source.
++        for end in [1, 13, 40, 65, 73] {
++            let path = browser_steps(
++                key,
++                73,
++                |k| {
++                    assert_eq!(k, next.get());
++                    if k == end {
++                        pending::mark();
++                        return None;
++                    }
++                    next.set(k + 1);
++                    Some(frame(k))
++                },
++                |a, b, _| {
++                    assert_eq!(b.base().px[0], a.base().px[0] + 1.0);
++                    calls.set(calls.get() + 1);
++                    Affine::translate(2.0, 0.0)
++                },
++            );
++            if end < 73 {
++                assert!(path.is_none());
++                assert!(pending::take());
++            } else {
++                let (steps, size) = path.unwrap();
++                assert_eq!(size, (16, 16));
++                assert_eq!(steps.len(), 72);
++                assert_eq!(calls.get(), 72);
++                assert!(!pending::take());
++            }
++        }
++    }
++
+     /// A decoded frame that counts how many exist at once.

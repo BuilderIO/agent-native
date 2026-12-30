@@ -1,0 +1,687 @@
+diff --git a/crates/ui-egui/src/compose.rs b/crates/ui-egui/src/compose.rs
+index d80ffd7..070cfaa 100644
+--- a/crates/ui-egui/src/compose.rs
++++ b/crates/ui-egui/src/compose.rs
+@@ -13,6 +13,7 @@ use crate::{MailApp, icons};
+ mod align_tests;
+ #[cfg(test)]
+ mod attachment_tests;
++pub(crate) mod audience;
+ pub(crate) mod editor;
+ #[cfg(test)]
+ mod font_tests;
+@@ -300,13 +301,19 @@ pub(crate) fn show_in(app: &mut MailApp, ui: &mut Ui, window: Option<u64>, keybo
+ 
+     if window.is_some() {
+         ui.horizontal_top(|ui| {
+-            send_beside(app, ui);
++            ui.vertical(|ui| {
++                send_beside(app, ui);
++                if c.mode == ComposeMode::ReplyAll {
++                    audience::button(app, ui, c.id, false);
++                }
++            });
+             ui.vertical(|ui| header(app, ui, &c, focus_to));
+         });
+     } else {
+         header(app, ui, &c, focus_to);
+     }
+ 
++    audience::show(app, ui, c.id, c.mode);
+     signing_line(app, ui, &c);
+     encryption_line(app, ui);
+ 
+@@ -558,9 +565,11 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
+         let status_width = ui.painter().layout_no_wrap(status.clone(), regular(11.5), t.text_dim).size().x;
+         let right_width = status_width + GAP + if window.is_none() { 2.0 * (WINDOW_ICON + 8.0 + GAP) } else { 0.0 };
+         let recent_width = if app.services.recent_attachments.is_some() { crate::recent_attachments::ARROW + 8.0 + GAP } else { 0.0 };
+-        let labeled_width = tools.iter().map(|(_, label, _, _)| icon_text_width(ui, label) + GAP).sum::<f32>() + recent_width;
++        let check = c.mode == ComposeMode::ReplyAll;
++        let check_width = if check { icon_text_width(ui, "Check audience") + GAP } else { 0.0 };
++        let labeled_width = check_width + tools.iter().map(|(_, label, _, _)| icon_text_width(ui, label) + GAP).sum::<f32>() + recent_width;
+         let labeled = send_width + labeled_width + right_width <= room;
+-        let stacked = send_width + tools.len() as f32 * (ACTION_ICON + 8.0 + GAP) + recent_width + right_width > room;
++        let stacked = send_width + (tools.len() + usize::from(check)) as f32 * (ACTION_ICON + 8.0 + GAP) + recent_width + right_width > room;
+ 
+         let actions = |app: &mut MailApp, ui: &mut Ui| {
+             let shortcut = crate::widgets::shortcut_text(app, "compose.send");
+@@ -568,6 +577,9 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
+                 let _ = app.run("compose.send", json!({}));
+             }
+             crate::send_later::arrow(ui, app);
++            if check {
++                audience::button(app, ui, c.id, labeled);
++            }
+             for (icon, label, command, enabled) in tools {
+                 let button = if labeled { icon_text_button(ui, icon, label, enabled) } else { icon_button(ui, icon, label, ACTION_ICON, enabled) };
+                 button.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, label));
+diff --git a/crates/ui-egui/src/compose/audience.rs b/crates/ui-egui/src/compose/audience.rs
+new file mode 100644
+index 0000000..48e7f6a
+--- /dev/null
++++ b/crates/ui-egui/src/compose/audience.rs
+@@ -0,0 +1,596 @@
++// SPDX-FileCopyrightText: MailCraft contributors
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! Check audience (Reply All): highlights recipients added since the previous reply in the
++//! thread alongside MailCraft's existing external-address and lookalike-domain checks.
++
++use std::collections::HashSet;
++
++use egui::{Rect, Sense, Stroke, Ui, pos2, vec2};
++use mailcraft_engine::{Compose, ComposeMode, Session};
++use mailcraft_model::send_warnings::{self, is_outsider, lookalike};
++use mailcraft_model::sender_warnings::{Facts, FactsBuilder, address_key};
++use mailcraft_model::{Address, FolderKind, Message, format_list};
++use serde_json::json;
++
++use crate::theme::{Tokens, paint_clipped, regular, semibold};
++use crate::{MailApp, icons};
++
++/// Which recipient line an audited address sits on.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Field {
++    To,
++    Cc,
++    Bcc,
++}
++
++impl Field {
++    pub(crate) fn label(self) -> &'static str {
++        match self {
++            Field::To => "To",
++            Field::Cc => "Cc",
++            Field::Bcc => "Bcc",
++        }
++    }
++
++    pub(crate) fn key(self) -> &'static str {
++        match self {
++            Field::To => "to",
++            Field::Cc => "cc",
++            Field::Bcc => "bcc",
++        }
++    }
++}
++
++/// One recipient flagged by Check audience.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct FlaggedRecipient {
++    pub field: Field,
++    pub display: String,
++    pub email: String,
++    pub key: String,
++    /// True when the recipient was not on the previous message in thread history.
++    pub added_since_previous: bool,
++    /// True when the recipient was not on the message being replied to (added in this draft).
++    pub added_in_draft: bool,
++    /// True when outside the owner's organisation (`send_warnings::is_outsider`).
++    pub external: bool,
++    /// Known correspondent or domain this address looks like (`send_warnings::lookalike`).
++    pub lookalike: Option<String>,
++}
++
++impl FlaggedRecipient {
++    pub(crate) fn reason(&self) -> String {
++        let mut parts = Vec::new();
++        if self.added_in_draft {
++            parts.push("Added in draft".to_string());
++        } else if self.added_since_previous {
++            parts.push("Added since previous reply".to_string());
++        }
++        if let Some(like) = &self.lookalike {
++            parts.push(format!("Looks like {like}"));
++        } else if self.external {
++            parts.push("External".to_string());
++        }
++        parts.join(" · ")
++    }
++}
++
++/// Complete audience audit for a Reply All draft.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Report {
++    pub total_recipients: usize,
++    pub has_previous_reply: bool,
++    pub flagged: Vec<FlaggedRecipient>,
++}
++
++impl Report {
++    pub(crate) fn added_count(&self) -> usize {
++        self.flagged.iter().filter(|r| r.added_since_previous || r.added_in_draft).count()
++    }
++
++    pub(crate) fn summary(&self) -> String {
++        let added = self.added_count();
++        let external = self.flagged.iter().filter(|r| r.external && r.lookalike.is_none()).count();
++        let lookalike = self.flagged.iter().filter(|r| r.lookalike.is_some()).count();
++
++        if self.flagged.is_empty() {
++            return if self.has_previous_reply {
++                "Audience matches the previous reply.".to_string()
++            } else {
++                "No added, external, or lookalike recipients.".to_string()
++            };
++        }
++
++        let mut parts = Vec::new();
++        if added == 1 {
++            parts.push("1 recipient added since previous reply".to_string());
++        } else if added > 1 {
++            parts.push(format!("{added} recipients added since previous reply"));
++        }
++        if lookalike == 1 {
++            parts.push("1 lookalike".to_string());
++        } else if lookalike > 1 {
++            parts.push(format!("{lookalike} lookalikes"));
++        }
++        if external == 1 {
++            parts.push("1 external".to_string());
++        } else if external > 1 {
++            parts.push(format!("{external} external"));
++        }
++        parts.join(", ")
++    }
++}
++
++#[derive(Clone, Debug, Default)]
++struct PanelState {
++    open: bool,
++    undo: Option<(Field, String, String)>,
++    report: Option<(u64, std::sync::Arc<Report>)>,
++}
++
++fn state_id(compose_id: u64) -> egui::Id {
++    egui::Id::unique("mailcraft-check-audience").with(compose_id)
++}
++
++pub(crate) fn is_open(ctx: &egui::Context, compose_id: u64) -> bool {
++    ctx.data(|d| d.get_temp::<PanelState>(state_id(compose_id))).is_some_and(|s| s.open)
++}
++
++pub(super) fn button(app: &mut MailApp, ui: &mut Ui, compose_id: u64, labeled: bool) {
++    let label = "Check audience";
++    let button = if labeled {
++        crate::widgets::icon_text_button(ui, "checkNames", label, true)
++    } else {
++        crate::widgets::icon_button(ui, "checkNames", label, 16.0, true)
++    };
++    button.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
++    app.hit.add("checkAudience", 0, button.rect);
++    if button.clicked() {
++        toggle(ui.ctx(), compose_id);
++    }
++}
++
++pub(crate) fn escape(ctx: &egui::Context, layer: egui::LayerId, compose_id: u64) {
++    if is_open(ctx, compose_id) && crate::keys::take_escape_any(ctx, layer) {
++        set_state(ctx, compose_id, PanelState::default());
++    }
++}
++
++fn toggle(ctx: &egui::Context, compose_id: u64) {
++    let mut s = ctx.data(|d| d.get_temp::<PanelState>(state_id(compose_id))).unwrap_or_default();
++    s.open = !s.open;
++    if !s.open {
++        s = PanelState::default();
++    }
++    ctx.data_mut(|d| d.insert_temp(state_id(compose_id), s));
++}
++
++fn set_state(ctx: &egui::Context, compose_id: u64, next: PanelState) {
++    ctx.data_mut(|d| d.insert_temp(state_id(compose_id), next));
++}
++
++fn normalize_msg_id(id: &str) -> String {
++    id.trim().trim_start_matches('<').trim_end_matches('>').trim().to_ascii_lowercase()
++}
++
++fn find_message_by_message_id<'a>(session: &'a Session, msg_id: &str) -> Option<&'a Message> {
++    let want = normalize_msg_id(msg_id);
++    if want.is_empty() {
++        return None;
++    }
++    for folder in &session.mailbox.folders {
++        for m in session.mailbox.messages_in(folder.id) {
++            if normalize_msg_id(&m.message_id) == want {
++                return Some(m.as_ref());
++            }
++        }
++    }
++    None
++}
++
++/// Builds the owner's organisation and known-correspondent facts directly from the mailbox,
++/// matching `Session::known_facts`.
++fn build_facts(session: &Session) -> Facts {
++    let mut builder = FactsBuilder::default().accounts(&session.mailbox.accounts);
++    for contact in session.mailbox.contacts.values() {
++        let name = contact.name();
++        for email in &contact.emails {
++            builder.known(&email.value, &name);
++        }
++    }
++    for folder in &session.mailbox.folders {
++        if matches!(folder.kind, FolderKind::Sent | FolderKind::Outbox) {
++            for m in session.mailbox.messages_in(folder.id) {
++                for addr in m.to.iter().chain(&m.cc).chain(&m.bcc) {
++                    builder.known(&addr.email, &addr.name);
++                }
++            }
++        }
++    }
++    builder.build()
++}
++
++/// Resolves the message being replied to (`source`) and the message before it in thread history (`previous`).
++fn resolve_thread_context<'a>(session: &'a Session, compose: &Compose) -> (Option<&'a Message>, Option<&'a Message>) {
++    let source = compose
++        .source
++        .and_then(|id| session.mailbox.message(id))
++        .or_else(|| {
++            compose
++                .draft
++                .and_then(|id| session.mailbox.message(id))
++                .and_then(|d| d.answers.as_ref())
++                .and_then(|a| session.mailbox.message(a.message))
++        })
++        .or_else(|| find_message_by_message_id(session, &compose.in_reply_to));
++
++    let Some(source) = source else {
++        return (None, None);
++    };
++
++    let source_mid = normalize_msg_id(&source.message_id);
++    let previous = if !source.in_reply_to.trim().is_empty() {
++        find_message_by_message_id(session, &source.in_reply_to)
++    } else {
++        None
++    }
++    .or_else(|| {
++        source.references.iter().rev().find_map(|ref_id| {
++            let norm = normalize_msg_id(ref_id);
++            if norm.is_empty() || norm == source_mid {
++                None
++            } else {
++                find_message_by_message_id(session, ref_id)
++            }
++        })
++    });
++
++    (Some(source), previous)
++}
++
++/// Everyone a message went to or came from, Bcc included (a reply of the owner's own keeps its Bcc).
++fn audience_keys(m: &Message) -> HashSet<String> {
++    std::iter::once(&m.from).chain(&m.to).chain(&m.cc).chain(&m.bcc).filter_map(|a| address_key(&a.email)).collect()
++}
++
++/// Analyzes a Reply All compose draft against thread history and MailCraft's send-warning rules.
++pub(crate) fn analyze(session: &Session, compose: &Compose) -> Report {
++    let facts = build_facts(session);
++    let (source, previous) = resolve_thread_context(session, compose);
++
++    let source_keys: HashSet<String> = source.map(audience_keys).unwrap_or_default();
++    let prior_keys: HashSet<String> = previous.map(audience_keys).unwrap_or_else(|| source_keys.clone());
++    let has_previous_reply = previous.is_some();
++
++    let mut seen_draft: HashSet<String> = HashSet::new();
++    let mut total_recipients = 0usize;
++    let mut flagged = Vec::new();
++
++    for (field, line) in [(Field::To, compose.to.as_str()), (Field::Cc, compose.cc.as_str()), (Field::Bcc, compose.bcc.as_str())] {
++        for addr in Address::parse_list(line).into_iter().filter(Address::is_valid) {
++            let Some(key) = address_key(&addr.email) else {
++                continue;
++            };
++            if !seen_draft.insert(key.clone()) {
++                continue;
++            }
++            total_recipients += 1;
++            if facts.is_own(&addr.email) {
++                continue;
++            }
++            let added_in_draft = !source_keys.is_empty() && !source_keys.contains(&key);
++            let added_since_previous = !prior_keys.is_empty() && !prior_keys.contains(&key);
++            let external = is_outsider(&facts, &addr.email);
++            let lookalike_match = lookalike(&facts, &addr.email);
++
++            if added_in_draft || added_since_previous || external || lookalike_match.is_some() {
++                let display = if addr.name.trim().is_empty() {
++                    send_warnings::shown(&addr.email)
++                } else {
++                    format!("{} <{}>", addr.name.trim(), send_warnings::shown(&addr.email))
++                };
++                flagged.push(FlaggedRecipient {
++                    field,
++                    display,
++                    email: addr.email,
++                    key,
++                    added_since_previous,
++                    added_in_draft,
++                    external,
++                    lookalike: lookalike_match,
++                });
++            }
++        }
++    }
++
++    Report { total_recipients, has_previous_reply, flagged }
++}
++
++/// Removes every address matching `target_key` from a single recipient line.
++pub(crate) fn remove_recipient_from_line(line: &str, target_key: &str) -> String {
++    let remaining: Vec<Address> = Address::parse_list(line)
++        .into_iter()
++        .filter(|addr| address_key(&addr.email).as_deref() != Some(target_key))
++        .collect();
++    format_list(&remaining)
++}
++
++/// Renders the inline Check audience audit strip right below the recipient headers when open.
++pub(crate) fn show(app: &mut MailApp, ui: &mut Ui, compose_id: u64, mode: ComposeMode) {
++    if mode != ComposeMode::ReplyAll || !is_open(ui.ctx(), compose_id) {
++        return;
++    }
++
++    let Some(compose) = app.session.compose.as_ref() else {
++        return;
++    };
++    let line = |field: Field| match field {
++        Field::To => &compose.to,
++        Field::Cc => &compose.cc,
++        Field::Bcc => &compose.bcc,
++    };
++    let mut panel_state = ui.ctx().data(|d| d.get_temp::<PanelState>(state_id(compose_id))).unwrap_or_default();
++    if panel_state.undo.as_ref().is_some_and(|(field, _, after)| line(*field) != after) {
++        panel_state.undo = None;
++        set_state(ui.ctx(), compose_id, panel_state.clone());
++    }
++    // Avoid scanning thread history and Sent Items again on every repaint.
++    let rev = app.session.rev();
++    let report = match &panel_state.report {
++        Some((at, report)) if *at == rev => report.clone(),
++        _ => {
++            let report = std::sync::Arc::new(analyze(&app.session, compose));
++            panel_state.report = Some((rev, report.clone()));
++            set_state(ui.ctx(), compose_id, panel_state.clone());
++            report
++        }
++    };
++    let t = Tokens::get(ui.ctx());
++
++    let mut close = false;
++    let mut undo = false;
++    let mut remove_target: Option<(Field, String)> = None;
++
++    let frame_fill = if report.flagged.is_empty() { t.panel } else { t.hover_subtle };
++    let resp = egui::Frame::NONE
++        .fill(frame_fill)
++        .inner_margin(egui::Margin { left: 16, right: 12, top: 8, bottom: 8 })
++        .show(ui, |ui| {
++            ui.set_width((ui.available_width()).max(0.0));
++            ui.horizontal_wrapped(|ui| {
++                let (icon_slot, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
++                let has_attention = !report.flagged.is_empty();
++                icons::paint(
++                    ui.painter(),
++                    icon_slot,
++                    if has_attention { "warning" } else { "checkNames" },
++                    if has_attention { t.orange } else { t.accent },
++                    t.accent,
++                );
++                ui.add_space(6.0);
++                ui.label(egui::RichText::new("Check audience").font(semibold(12.5)).color(t.text));
++                ui.add_space(6.0);
++                ui.label(egui::RichText::new(report.summary()).font(regular(12.0)).color(t.text_dim));
++
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.small_button("Close").clicked() {
++                        close = true;
++                    }
++                    if panel_state.undo.is_some() && ui.small_button("Undo remove").clicked() {
++                        undo = true;
++                    }
++                });
++            });
++
++            if !report.flagged.is_empty() {
++                ui.add_space(6.0);
++                ui.horizontal_wrapped(|ui| {
++                    ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
++                    for (idx, item) in report.flagged.iter().enumerate() {
++                        if recipient_pill(ui, &t, compose_id, idx, item) {
++                            remove_target = Some((item.field, item.key.clone()));
++                        }
++                    }
++                });
++            }
++        });
++
++    let r = resp.response.rect;
++    ui.painter().line_segment([pos2(r.min.x, r.max.y), pos2(r.max.x, r.max.y)], Stroke::new(1.0, t.border));
++
++    if close {
++        set_state(ui.ctx(), compose_id, PanelState::default());
++        return;
++    }
++    if undo && let Some((field, before, _)) = panel_state.undo {
++        let _ = app.execute("compose.set", json!({ field.key(): before }));
++        set_state(ui.ctx(), compose_id, PanelState { open: true, ..Default::default() });
++        return;
++    }
++    if let Some((field, target_key)) = remove_target {
++        let before = line(field).clone();
++        let after = remove_recipient_from_line(&before, &target_key);
++        if app.execute("compose.set", json!({ field.key(): after })).is_ok() {
++            set_state(ui.ctx(), compose_id, PanelState { open: true, undo: Some((field, before, after)), report: None });
++        }
++    }
++}
++
++fn recipient_pill(ui: &mut Ui, t: &Tokens, compose_id: u64, idx: usize, item: &FlaggedRecipient) -> bool {
++    let reason = item.reason();
++    let label = format!("{}: {}  ({})", item.field.label(), item.display, reason);
++    let max_text = (ui.available_width() - 36.0).clamp(120.0, 460.0);
++    let text_w = ui.ctx().fonts_mut(|f| f.layout_no_wrap(label.clone(), regular(12.0), t.text).size().x).min(max_text);
++
++    let (rect, _) = ui.allocate_exact_size(vec2(text_w + 32.0, 24.0), Sense::hover());
++    let x_rect = Rect::from_center_size(pos2(rect.max.x - 12.0, rect.center().y), vec2(16.0, 16.0));
++    let remove = ui
++        .interact(x_rect, ui.scope_id().with(("audience_remove", compose_id, idx)), Sense::click())
++        .on_hover_text(format!("Remove {} from {}", item.email, item.field.label()));
++
++    let stroke_color = if item.lookalike.is_some() || item.added_in_draft || item.added_since_previous {
++        t.orange
++    } else {
++        t.border_strong
++    };
++    ui.painter().rect(rect, 5.0, t.panel, Stroke::new(1.0, stroke_color), egui::StrokeKind::Inside);
++    paint_clipped(ui.painter(), pos2(rect.min.x + 8.0, rect.center().y), text_w + 1.0, &label, regular(12.0), t.text);
++    if remove.hovered() {
++        ui.painter().rect_filled(x_rect, 3.0, t.hover);
++    }
++    icons::paint(ui.painter(), x_rect.shrink(3.5), "close", t.text_dim, t.accent);
++    remove.clicked()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use mailcraft_model::{Account, Folder, Mailbox};
++
++    fn test_session_with_thread() -> (Session, u64) {
++        let mut mailbox = Mailbox::default();
++        let account_id = 1;
++        let mut account = Account::default();
++        account.id = account_id;
++        account.email = "avery@lumen.example".into();
++        account.name = "Avery Quinn".into();
++        mailbox.accounts.push(account);
++
++        let inbox_id = 10;
++        let sent_id = 11;
++        let mut inbox = Folder::default();
++        inbox.id = inbox_id;
++        inbox.account = account_id;
++        inbox.kind = FolderKind::Inbox;
++        inbox.name = "Inbox".into();
++        let mut sent = Folder::default();
++        sent.id = sent_id;
++        sent.account = account_id;
++        sent.kind = FolderKind::Sent;
++        sent.name = "Sent Items".into();
++        mailbox.folders.push(inbox);
++        mailbox.folders.push(sent);
++
++        // Previous reply in Sent Items: Avery -> Tomas, Maya (establishes known correspondents too).
++        let mut prev = Message::default();
++        prev.id = 100;
++        prev.account = account_id;
++        prev.folder = sent_id;
++        prev.message_id = "reply-1@lumen.example".into();
++        prev.from = Address::new("Avery Quinn", "avery@lumen.example");
++        prev.to = vec![
++            Address::new("Tomás Rivera", "tomas@lumen.example"),
++            Address::new("Maya Okafor", "maya@lumen.example"),
++        ];
++        prev.subject = "RE: Release checklist".into();
++        let _ = mailbox.add_message(prev).expect("add prev");
++
++        // Latest reply in Inbox: Maya replies and adds Priya on Cc.
++        let mut latest = Message::default();
++        latest.account = account_id;
++        latest.folder = inbox_id;
++        latest.message_id = "reply-2@lumen.example".into();
++        latest.in_reply_to = "reply-1@lumen.example".into();
++        latest.references = vec!["reply-1@lumen.example".into()];
++        latest.from = Address::new("Maya Okafor", "maya@lumen.example");
++        latest.to = vec![
++            Address::new("Avery Quinn", "avery@lumen.example"),
++            Address::new("Tomás Rivera", "tomas@lumen.example"),
++        ];
++        latest.cc = vec![Address::new("Priya Nair", "priya@lumen.example")];
++        latest.subject = "RE: Release checklist".into();
++        let latest_id = mailbox.add_message(latest).expect("add latest");
++
++        (Session::new(mailbox), latest_id)
++    }
++
++    #[test]
++    fn highlights_recipients_added_since_previous_reply_plus_external_and_lookalike() {
++        let (session, latest_id) = test_session_with_thread();
++
++        let mut compose = Compose::default();
++        compose.mode = ComposeMode::ReplyAll;
++        compose.source = Some(latest_id);
++        compose.to = "Maya Okafor <maya@lumen.example>; Tomás Rivera <tomas@lumen.example>".into();
++        compose.cc = "Priya Nair <priya@lumen.example>; Alex Stone <alex@partner.example>; Lookalike <maya@lumem.example>".into();
++
++        let report = analyze(&session, &compose);
++        assert!(report.has_previous_reply);
++        assert_eq!(report.total_recipients, 5);
++        assert_eq!(report.flagged.len(), 3);
++
++        let priya = report.flagged.iter().find(|r| r.email == "priya@lumen.example").expect("priya flagged");
++        assert!(priya.added_since_previous);
++        assert!(!priya.added_in_draft);
++        assert!(!priya.external);
++        assert!(priya.lookalike.is_none());
++
++        let alex = report.flagged.iter().find(|r| r.email == "alex@partner.example").expect("alex flagged");
++        assert!(alex.added_since_previous);
++        assert!(alex.added_in_draft);
++        assert!(alex.external);
++
++        let typo = report.flagged.iter().find(|r| r.email == "maya@lumem.example").expect("lookalike flagged");
++        assert!(typo.added_in_draft);
++        assert!(typo.lookalike.is_some());
++        assert_eq!(report.summary(), "3 recipients added since previous reply, 1 lookalike, 1 external");
++    }
++
++    #[test]
++    fn bcc_on_the_previous_reply_is_not_added() {
++        let (mut session, latest_id) = test_session_with_thread();
++        session.mailbox.message_mut(100).unwrap().bcc = vec![Address::new("Priya Nair", "priya@lumen.example")];
++        let mut compose = Compose::default();
++        compose.mode = ComposeMode::ReplyAll;
++        compose.source = Some(latest_id);
++        compose.to = "maya@lumen.example".into();
++        compose.bcc = "priya@lumen.example".into();
++        let report = analyze(&session, &compose);
++        assert!(report.flagged.iter().all(|r| !r.added_since_previous), "{:?}", report.flagged);
++    }
++
++    #[test]
++    fn clean_reply_all_reports_no_added_recipients() {
++        let (session, latest_id) = test_session_with_thread();
++
++        let mut compose = Compose::default();
++        compose.mode = ComposeMode::ReplyAll;
++        compose.source = Some(latest_id);
++        compose.to = "Maya Okafor <maya@lumen.example>; Tomás Rivera <tomas@lumen.example>".into();
++        compose.cc = String::new();
++
++        let report = analyze(&session, &compose);
++        assert!(report.flagged.is_empty());
++        assert_eq!(report.summary(), "Audience matches the previous reply.");
++    }
++
++    #[test]
++    fn check_audience_opens_and_escape_preserves_reply() {
++        use crate::compose::tests::{key, window};
++
++        let (session, latest) = test_session_with_thread();
++        let mut app = MailApp::new(session, crate::Services::default());
++        app.execute("mail.replyAll", json!({"id": latest})).unwrap();
++        let id = app.session.compose_id().unwrap();
++        let mut h = window(app);
++        let at = h.state().hit.rect("checkAudience", 0).unwrap().center();
++        h.event(egui::Event::PointerMoved(at));
++        h.step();
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            h.step();
++        }
++        assert!(is_open(&h.ctx, id));
++        key(&mut h, egui::Key::Escape);
++        assert!(!is_open(&h.ctx, id));
++        assert_eq!(h.state().session.compose_id(), Some(id));
++    }
++
++    #[test]
++    fn removes_flagged_recipient_cleanly_from_line() {
++        let line = "Priya Nair <priya@lumen.example>; Alex Stone <alex@partner.example>";
++        let updated = remove_recipient_from_line(line, "alex@partner.example");
++        assert!(updated.contains("priya@lumen.example"));
++        assert!(!updated.contains("alex@partner.example"));
++    }
++}
+diff --git a/crates/ui-egui/src/keys.rs b/crates/ui-egui/src/keys.rs
+index 3403710..fea10a0 100644
+--- a/crates/ui-egui/src/keys.rs
++++ b/crates/ui-egui/src/keys.rs
+@@ -763,6 +763,9 @@ pub fn global_shortcuts(app: &mut MailApp, ctx: &egui::Context) {
+         app.search_text.clear();
+         let _ = app.run("view.clearSearch", json!({}));
+     }
++    if let Some(id) = crate::windows::compose_window::pane_compose(app) {
++        crate::compose::audience::escape(ctx, main_layer(), id);
++    }
+     // Otherwise it is the registry's: it closes a message being written, from one of its fields
+     // too (#365).
+     if (!typing || crate::windows::compose_window::pane_compose(app).is_some())
+diff --git a/crates/ui-egui/src/windows.rs b/crates/ui-egui/src/windows.rs
+index 3646125..9bf3fe8 100644
+--- a/crates/ui-egui/src/windows.rs
++++ b/crates/ui-egui/src/windows.rs
+@@ -911,6 +911,9 @@ struct Keys {
+ fn keys_of(ctx: &egui::Context, window: &Open, layer: egui::LayerId) -> Keys {
+     let engaged = window.asking || window.what.form().is_some_and(Form::engaged);
+     let form = window.what.form().is_some();
++    if !engaged && let Some(id) = window.what.compose() {
++        crate::compose::audience::escape(ctx, layer, id);
++    }
+     let escape = crate::keys::take_escape(ctx, layer);
+     ctx.input_mut(|i| {
+         let mut keys = Keys { close: take_key(i, Modifiers::COMMAND, Key::W) | escape, ask: None, mine: true };

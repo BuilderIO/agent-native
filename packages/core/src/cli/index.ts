@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { execFileSync, execSync, spawn } from "child_process";
+import { execFileSync, spawn } from "child_process";
 import fs from "fs";
 import { createRequire } from "module";
 import os from "os";
@@ -25,10 +25,15 @@ import {
   reportAtExit,
   startDevReadyReport,
 } from "./activation-telemetry.js";
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+  settleBuildStep,
+} from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
+  tsxInvocation,
   runDevServer,
   WORKSPACE_DEPLOY_BUILD_ENV,
 } from "./process.js";
@@ -239,6 +244,11 @@ function findViteJsEntry(): string | null {
 
 function findTsxBin(): string {
   return findBinUpwards("tsx") ?? "tsx";
+}
+
+function runTsx(args: string[]): void {
+  const target = tsxInvocation(args, findTsxBin());
+  run(target.command, target.args, { shell: target.shell });
 }
 
 function findTypeScriptCompilerBin(): string | undefined {
@@ -473,51 +483,66 @@ function runBuildStep(
       env: opts.env ?? process.env,
     });
 
+    const output = { stdout: "", stderr: "" };
+    let pendingWrites = 0;
+    let writesFinished: (() => void) | undefined;
+    const relay = (stream: NodeJS.WriteStream, chunk: Buffer) => {
+      pendingWrites++;
+      stream.write(chunk, () => {
+        if (--pendingWrites === 0) writesFinished?.();
+      });
+    };
     child.stdout?.on("data", (chunk: Buffer) => {
-      if (!buildStdoutClosed) process.stdout.write(chunk);
+      output.stdout = appendOutputTail(output.stdout, chunk);
+      if (!buildStdoutClosed) relay(process.stdout, chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
-      process.stderr.write(chunk);
+      output.stderr = appendOutputTail(output.stderr, chunk);
+      relay(process.stderr, chunk);
     });
 
-    child.on("error", (err) => {
-      const template = inferFirstPartyTemplate(process.cwd());
-      const tags = {
-        source: "build-step",
-        buildStep: opts.label,
-        ...(template ? { template } : {}),
-      };
-      captureCliException(err, {
-        handled: false,
-        tags,
-        extra: { stage: "spawn" },
-      });
-      reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
-    });
-
-    child.on("exit", (code, signal) => {
-      const exitCode = code ?? (signal ? 1 : 0);
-      if (exitCode === 0) {
-        resolve();
-        return;
-      }
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal: signal ?? null,
-        template: inferFirstPartyTemplate(process.cwd()),
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
+    settleBuildStep(child, {
+      waitForWrites(done) {
+        if (pendingWrites === 0) done();
+        else writesFinished = done;
+      },
+      onError: (err) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const tags = {
+          source: "build-step",
+          buildStep: opts.label,
+          ...(template ? { template } : {}),
+        };
+        captureCliException(err, {
+          handled: false,
+          tags,
+          extra: { stage: "spawn" },
+        });
+        reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
+      },
+      onSuccess: resolve,
+      onFailure: (exitCode, signal, outputDrainTimedOut) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const report = buildStepFailureReport({
+          label: opts.label,
+          exitCode,
+          signal,
+          outputDrainTimedOut,
+          ...(template ? { template } : {}),
+          output,
+        });
+        const err = report.error;
+        captureCliException(err, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+        reportToSentryAndExit(exitCode, err, {
+          fingerprint: report.fingerprint,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      },
     });
   });
 }
@@ -553,17 +578,29 @@ switch (command) {
     });
     const vite = findViteBin();
     const { inspectFlag, rest } = extractNodeInspectFlag(args);
-    if (!inspectFlag) {
-      runDevServer(vite, rest, { env: devEnv });
+    if (!inspectFlag && process.platform !== "win32") {
+      runDevServer(vite, rest, { env: devEnv, shell: false });
       break;
     }
     const viteJsEntry = findViteJsEntry();
+    if (!viteJsEntry && process.platform === "win32") {
+      throw new Error(
+        "Install Vite in this project to run the development server.",
+      );
+    }
     if (!viteJsEntry) {
       console.warn(
         "[agent-native] Could not resolve Vite's JS entry; starting dev " +
           "server without the debugger.",
       );
       runDevServer(vite, rest, { env: devEnv });
+      break;
+    }
+    if (!inspectFlag) {
+      runDevServer(process.execPath, [viteJsEntry, ...rest], {
+        env: devEnv,
+        shell: false,
+      });
       break;
     }
     const parsed = inspectFlag.match(/^--(inspect(?:-brk)?)(?:=(.+))?$/);
@@ -701,11 +738,10 @@ switch (command) {
       );
       process.exit(1);
     }
-    const tsxAction = findTsxBin();
     const actionsRun = path.resolve("actions/run.ts");
     const scriptsRun = path.resolve("scripts/run.ts");
     const runFile = fs.existsSync(actionsRun) ? actionsRun : scriptsRun;
-    run(tsxAction, [runFile, ...args]);
+    runTsx([runFile, ...args]);
     break;
   }
 
@@ -723,7 +759,7 @@ switch (command) {
     // database plugin. Without it the rekey refuses every app-owned column.
     const declarations = path.resolve("server/plugins/db.ts");
     if (fs.existsSync(declarations))
-      run(findTsxBin(), [
+      runTsx([
         script,
         "--identity-declarations",
         declarations,
@@ -753,13 +789,12 @@ switch (command) {
       console.error("Usage: agent-native script <name> [--args]");
       process.exit(1);
     }
-    const tsx = findTsxBin();
     const actionsRunScript = path.resolve("actions/run.ts");
     const scriptsRunScript = path.resolve("scripts/run.ts");
     const runFileScript = fs.existsSync(actionsRunScript)
       ? actionsRunScript
       : scriptsRunScript;
-    run(tsx, [runFileScript, ...args]);
+    runTsx([runFileScript, ...args]);
     break;
   }
 
@@ -789,11 +824,11 @@ switch (command) {
         typegenViteConfig,
       ]);
       try {
-        if (rr.shell) {
-          execSync(`${rr.command} ${rr.args.join(" ")}`, { stdio: "inherit" });
-        } else {
-          execFileSync(rr.command, rr.args, { stdio: "inherit" });
-        }
+        if (rr.shell)
+          throw new Error(
+            "Could not locate the React Router typegen entry point.",
+          );
+        execFileSync(rr.command, rr.args, { stdio: "inherit", shell: false });
       } catch (error) {
         console.error(
           "\nreact-router typegen failed, so this app's route types are missing or stale. Fix the error above, then rerun typecheck.",

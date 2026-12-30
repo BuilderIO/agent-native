@@ -2,6 +2,7 @@ export {
   WORKSPACE_CONNECTION_PROVIDERS,
   defineWorkspaceConnectionProvider,
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   isWorkspaceConnectionProviderId,
   listWorkspaceConnectionProviders,
   listWorkspaceConnectionProvidersForCapability,

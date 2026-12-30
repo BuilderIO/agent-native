@@ -35,6 +35,7 @@ import {
   DEV_ACTION_USER_HEADER,
   devActionHandoffUrl,
   hashDatabaseKey,
+  isForwardedDevDbScript,
   isLoopbackDevActionOrigin,
   isValidDevActionHandoffUrl,
   readDevActionDiscoveryFile,
@@ -325,6 +326,20 @@ export async function tryForwardToDevServer(
   actionName: string,
   args: string[],
 ): Promise<void> {
+  if (
+    isForwardedDevDbScript(actionName, args) &&
+    (fs.existsSync(
+      path.resolve(process.cwd(), "actions", `${actionName}.ts`),
+    ) ||
+      fs.existsSync(
+        path.resolve(process.cwd(), "scripts", `${actionName}.ts`),
+      ) ||
+      (actionName === "db-reset-dev-owner" &&
+        process.env.NODE_ENV === "production"))
+  ) {
+    // Local actions and scripts keep their precedence, and the caller's production check stays local.
+    return;
+  }
   const discovery = readDevActionDiscoveryFile(process.cwd());
   if (!discovery || !isProcessAlive(discovery.pid)) return;
   if (!isLoopbackDevActionOrigin(discovery.origin)) return;
@@ -346,6 +361,11 @@ export async function tryForwardToDevServer(
     process.exit(1);
   }
 
+  // The dev server runs these core scripts in its own request context, so it
+  // needs the original argv rather than the parsed action input.
+  const dbScriptArgs = isForwardedDevDbScript(actionName, cli.args)
+    ? { cliArgs: cli.args }
+    : {};
   let response: Response;
   // Vite's local HTTPS mode commonly uses a self-signed certificate. This
   // dispatcher is created only after the strict loopback-origin check above,
@@ -370,6 +390,7 @@ export async function tryForwardToDevServer(
       body: JSON.stringify({
         name: actionName,
         input,
+        ...dbScriptArgs,
         ...(cli.approved ? { approved: true, approvalSource: "flag" } : {}),
       }),
       ...(tlsDispatcher ? { dispatcher: tlsDispatcher } : {}),
@@ -409,6 +430,7 @@ export async function tryForwardToDevServer(
           body: JSON.stringify({
             name: actionName,
             input,
+            ...dbScriptArgs,
             approved: true,
             approvalSource,
             approvalArgumentsHash: challenge.argumentsHash,
@@ -449,6 +471,7 @@ export async function tryForwardToDevServer(
   }))) as {
     ok: boolean;
     result?: unknown;
+    exitCode?: unknown;
     error?: string;
     devHandoffUrl?: unknown;
   };
@@ -457,6 +480,19 @@ export async function tryForwardToDevServer(
     console.error(
       `Action "${actionName}" failed:`,
       withoutCliHandoffText(body.error ?? "Unknown error"),
+    );
+    process.exit(1);
+  }
+  const exitCode = body.exitCode ?? 0;
+  if (
+    typeof exitCode !== "number" ||
+    !Number.isInteger(exitCode) ||
+    exitCode < 0 ||
+    exitCode > 255
+  ) {
+    console.error(
+      `Action "${actionName}" failed:`,
+      "Invalid exit code from dev server.",
     );
     process.exit(1);
   }
@@ -478,7 +514,7 @@ export async function tryForwardToDevServer(
       ? openCliHandoff(validHandoffUrl, { baseUrl: discovery.origin })
       : null,
   );
-  process.exit(0);
+  process.exit(exitCode);
 }
 
 function coerceCliValue(
@@ -674,7 +710,7 @@ async function dispatchAction(
     try {
       await coreScript(args);
       await closeDbExec().catch(() => {});
-      process.exit(0);
+      process.exit(typeof process.exitCode === "number" ? process.exitCode : 0);
     } catch (err: any) {
       await closeDbExec().catch(() => {});
       console.error(

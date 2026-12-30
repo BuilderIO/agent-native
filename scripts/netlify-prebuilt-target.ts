@@ -10,6 +10,7 @@ export type ResolvedNetlifyPrebuiltTarget = {
   host: string;
   migrationSiteId: string;
   publishDirectory: string;
+  redirectsTo: string;
   siteId: string;
   siteName: string;
   sourceRef: "beta" | "main" | "preview";
@@ -52,6 +53,7 @@ type SourceProject = {
 
 type ProductionSite = {
   host: string;
+  redirectsTo?: string;
   siteId: string;
 };
 
@@ -151,6 +153,7 @@ export function resolveNetlifyPrebuiltTarget(
     host: site.host,
     migrationSiteId: site.siteId,
     publishDirectory: project.publishDirectory,
+    redirectsTo: site.redirectsTo ?? "",
     siteId: site.siteId,
     siteName,
     sourceRef:
@@ -169,6 +172,7 @@ export function writeGitHubOutputs(
     host: target.host,
     migration_site_id: target.migrationSiteId,
     publish_directory: target.publishDirectory,
+    redirects_to: target.redirectsTo,
     site_id: target.siteId,
     site_name: target.siteName,
     source_ref: target.sourceRef,

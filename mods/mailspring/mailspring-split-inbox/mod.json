@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mailspring-split-inbox",
+  "app": "mailspring",
+  "title": "Split inbox",
+  "description": "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
+  "summary": "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
+  "base": "4de23b01338843c07615238d12de1931ff54680c",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "extension",
+  "metadata": {
+    "packageName": "mailspring-split-inbox",
+    "packageVersion": "1.0.0",
+    "license": "GPL-3.0"
+  }
+}

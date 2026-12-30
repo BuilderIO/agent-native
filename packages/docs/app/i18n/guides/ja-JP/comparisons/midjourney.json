@@ -1,0 +1,784 @@
+{
+  "units": {
+    "alt:midjourney:lead": {
+      "h": "5270a8cc8b5f",
+      "t": "**ComfyUIのPNGは、それを作った手順を取り戻せます。**ワークフローデータを取り除くと、残るのは画像だけです。"
+    },
+    "alt:midjourney:quickTake": {
+      "h": "f8a07cc8f51a",
+      "t": "一文でカバー案を作るなら**Midjourney**。\n部分ごとにレタッチするなら**InvokeAI**。\n保存した手順をカタログ全体で再実行するなら**ComfyUI**。"
+    },
+    "alt:midjourney:overview": {
+      "h": "477e8489253a",
+      "t": "Midjourney は設定を済ませてくれるので、画像を選ぶことに集中できます。InvokeAI には画像を作るフォームと修正用のキャンバスがあり、ComfyUI ではプロンプトから完成ファイルまでの各手順を変更できます。"
+    },
+    "alt:midjourney:orig.intro": {
+      "h": "41af392b883d",
+      "t": "シーンを一文で説明して、**細部は Midjourney に任せましょう**。"
+    },
+    "alt:midjourney:orig.unique": {
+      "h": "6afff6d8b9e3",
+      "t": "Midjourney には独自の見た目があり、あなたの見た目も学べます。**写真をランク付けしてスタイルプロフィールを作ります。** 新しいプロンプトで使えます。"
+    },
+    "alt:midjourney:orig.good": {
+      "h": "73a159932902",
+      "t": "**漠然としたアイデアから始められます。** まずモデルを設定しなくても、やわらかな窓辺の光に照らされた青いホーローのやかんのように、シーンを説明できます。"
+    },
+    "alt:midjourney:orig.bad": {
+      "h": "39db7a855df7",
+      "t": "**細部を思いどおりに仕上げるには、何度か試すことがあります。** 参照画像は Midjourney の着想になりますが、どれほど忠実に反映されるかはテストしていません。"
+    },
+    "alt:midjourney:orig.slides[0].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "夕日の森の丘にある城の、完成した Midjourney 画像"
+    },
+    "alt:midjourney:orig.slides[0].caption": {
+      "h": "537b4c6184e4",
+      "t": "古いバージョンで作りました。"
+    },
+    "alt:midjourney:orig.slides[0].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:orig.slides[1].alt": {
+      "h": "af96648210ff",
+      "t": "ガラスドームと吊り庭を持つ川辺の町の、完成した Midjourney 画像"
+    },
+    "alt:midjourney:orig.slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "雪の中のふわふわした白い子熊の、完成した Midjourney 画像"
+    },
+    "alt:midjourney:orig.slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "古いバージョンで作りました。"
+    },
+    "alt:midjourney:orig.slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:orig.rev.intro": {
+      "h": "d4bc92b46e91",
+      "t": "**場面をふつうの言葉で説明すれば、Midjourney がスタイルを加えてくれます。** ダウンロードするモデルはありませんが、プロンプトに書いた細部が反映されないことがあります。"
+    },
+    "alt:midjourney:orig.rev.good[0]": {
+      "h": "0506f29db838",
+      "t": "**意図を写真で示せます。** 「昔風」がいつも間違った年代を出すなら、正しい年代の参照画像を試してください。"
+    },
+    "alt:midjourney:orig.rev.good[1]": {
+      "h": "123c0ec33779",
+      "t": "**プレゼンテーションを動かせます。** Photoshop で手直しした後でも、スライドのイラストで数時間を節約したと語る人がいます。"
+    },
+    "alt:midjourney:orig.rev.good[2]": {
+      "h": "738de4845b16",
+      "t": "**絵の一部を直せます。** 城は正しく見えても塔が間違っているなら、エディタで塔だけを消して再度試してください。"
+    },
+    "alt:midjourney:orig.rev.bad[0]": {
+      "h": "009ba3390452",
+      "t": "**細かなディテールが欠けることがあります。** あるユーザーは、ほかのモデルの方がプロンプトの細かな指定により忠実だったと述べています。"
+    },
+    "alt:midjourney:orig.rev.bad[1]": {
+      "h": "a50178e8eed0",
+      "t": "**シードだけではレシピ全体は保存されません。** 写真に戻る予定があるなら、プロンプト、モデルバージョン、設定も保持してください。"
+    },
+    "alt:midjourney:orig.rev.bad[2]": {
+      "h": "d797c6f2f08b",
+      "t": "**サブスクリプションがかさみます。** Midjourney Basic は月額 $10、年額払いなら $96 です。"
+    },
+    "alt:midjourney:orig.rev.q[0].text": {
+      "h": "59c2451e478c",
+      "t": "いまだに Midjourney を使っています。これら主要プレイヤーはどれも、様式や創造的な作業がとても下手だからです。"
+    },
+    "alt:midjourney:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:midjourney:orig.rev.q[1].text": {
+      "h": "574e37c72f08",
+      "t": "多くの人が試してから Midjourney に戻ってくると思います。私もそうでした。"
+    },
+    "alt:midjourney:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:midjourney:orig.rev.q[2].text": {
+      "h": "44960f16bba4",
+      "t": "Midjourney のサブスクリプションを解約したばかりです。やりたいことにはあまりにも遅れを取っているように感じます。"
+    },
+    "alt:midjourney:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:midjourney:orig.rev.q[3].text": {
+      "h": "c277ffbfac31",
+      "t": "Midjourney しか使っていませんが、あなたが紹介する他のモデルは、プロンプトの細部にはるかに忠実に従います。"
+    },
+    "alt:midjourney:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:midjourney:orig.rev.link": {
+      "h": "7eda137d1d63",
+      "t": "Midjourney にアクセス"
+    },
+    "alt:midjourney:orig.rev.qa[0].q": {
+      "h": "18de3b97a81a",
+      "t": "Midjourney で写真を出発点に使えますか？"
+    },
+    "alt:midjourney:orig.rev.qa[0].a": {
+      "h": "95d697b62927",
+      "t": "**はい。そっくりに複製するのではなく、参考として使えます。** 参考画像を Midjourney に渡して場面を説明すると、細部は変わることがあります。"
+    },
+    "alt:midjourney:orig.rev.qa[0].sources[0]": {
+      "h": "24b14ad59a22",
+      "t": "参照画像を使う"
+    },
+    "alt:midjourney:orig.rev.qa[1].q": {
+      "h": "369709bb9cc0",
+      "t": "Midjourney の絵を大きくできますか？"
+    },
+    "alt:midjourney:orig.rev.qa[1].a": {
+      "h": "5785bd884e92",
+      "t": "**はい、ただしクリエイティブアップスケーリングの場合です。** アップスケーリングで元の画像の細部が変わることがあります。"
+    },
+    "alt:midjourney:orig.rev.qa[1].sources[0]": {
+      "h": "8fa3a904b3a6",
+      "t": "Midjourney のアップスケーラー"
+    },
+    "alt:midjourney:orig.rev.qa[2].q": {
+      "h": "4c3e357918e8",
+      "t": "一連の写真に似た見た目をどう与えますか？"
+    },
+    "alt:midjourney:orig.rev.qa[2].a": {
+      "h": "70517edda351",
+      "t": "**画像に順位を付けて、自分のスタイルプロファイルを作れます。** シリーズの各プロンプトにそのプロファイルを適用しましょう。"
+    },
+    "alt:midjourney:orig.rev.qa[2].sources[0]": {
+      "h": "336b93867f2b",
+      "t": "Midjourney のパーソナライゼーション"
+    },
+    "alt:midjourney:app:invokeai.intro": {
+      "h": "bd1d61fd1e57",
+      "t": "InvokeAI には画像を作るプロンプト欄と、**選んだ部分だけを変更できるキャンバス**があります。無料で使えるオープンソースアプリです。"
+    },
+    "alt:midjourney:app:invokeai.unique": {
+      "h": "8f4e2ea14af3",
+      "t": "すべての写真は、設定をファイル内部に保ちます。**Recall all はモデル、言葉、開始番号をすべて戻します。** 1つだけ変更する準備ができています。"
+    },
+    "alt:midjourney:app:invokeai.good": {
+      "h": "c74240f7226c",
+      "t": "**フォームから始めましょう。** モデルを選び、画像を説明してサイズを設定します。"
+    },
+    "alt:midjourney:app:invokeai.bad": {
+      "h": "e050d8d0bdb5",
+      "t": "**最初の画像を作る前に、モデルをダウンロードしましょう。** Model Manager ではスターターバンドルをワンクリックで入手できますが、大きなファイルのダウンロードには時間がかかります。"
+    },
+    "alt:midjourney:app:invokeai.slides[0].alt": {
+      "h": "c539f7d61682",
+      "t": "左にプロンプトとサイズ設定、中央に木のテーブル上の青いやかんの画像、右にギャラリーを表示した InvokeAI"
+    },
+    "alt:midjourney:app:invokeai.slides[1].alt": {
+      "h": "70aa9ea91c4f",
+      "t": "InvokeAI のキャンバス。木のテーブル上の青いやかんと白いレモンのボウル、レイヤー一覧に2つのインペイントマスク、［Accept］してレイヤー化するボタンがあります"
+    },
+    "alt:midjourney:app:invokeai.rev.intro": {
+      "h": "bc41d5c6e916",
+      "t": "InvokeAIなら、手順を図でつなぐ必要はなく、**フォームから始められます**。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[0]": {
+      "h": "7d3a185a43dd",
+      "t": "**画像の一部を直せます。** 間違って見える角にマスクを描き、そこにあるべきものを説明して、結果を新しいレイヤーとして承認します。マスクの外側はすべて保持されます。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[1]": {
+      "h": "7b6119479aa0",
+      "t": "**古い写真を置いたところから再開できます。** InvokeAI は各画像を作るために使った設定をファイル内に保存するため、Recall all はダウンロードしたコピーからでも、モデル、言葉、開始番号、サイズを復元できます。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[2]": {
+      "h": "b68f473c486e",
+      "t": "**クライアントワークを自分のコンピュータに保てます。** ローカルモデルを使えば、プロンプトも写真もあなたのマシンに留まり、インターネットが必要なのはモデルをダウンロードするときだけです。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[0]": {
+      "h": "5651daab4d50",
+      "t": "**初期設定ではローカルでのサインインが必要です。** 管理者アカウントはサーバー上に保存され、メールアドレスは必要ありません。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[1]": {
+      "h": "d33ed586909c",
+      "t": "**十分なメモリを確保しましょう。** 開発元は Apple シリコン搭載 Mac で 16 GB 以上、大きなモデルではさらに多くのメモリを推奨しています。また、動画機能は試作段階と説明しています。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[2]": {
+      "h": "de69aaaef6c8",
+      "t": "**モデルの系統に合ったスタイルファイルを選びましょう。** Midjourney のように画像を評価する代わりに、対応するコンセプトや LoRA を追加します。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].q": {
+      "h": "534072b0dfb5",
+      "t": "同じ手順を一度に多くの写真で実行できますか？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].a": {
+      "h": "ad4afd6f373e",
+      "t": "**はい。ワークフローのループノードを使います。** コレクション内の各項目に同じ手順を繰り返したり、開始番号を1つずつ変えていくつか試したりできます。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].sources[0]": {
+      "h": "d87d6ae894c4",
+      "t": "ワークフローのループノードに関する InvokeAI"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].q": {
+      "h": "0811e76d9b00",
+      "t": "InvokeAI にアカウントは必要ですか？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].a": {
+      "h": "4eeaac9eabe2",
+      "t": "**InvokeAI では通常、ローカルの管理者アカウントが必要です**。メールアドレスは任意です。開発元はシングルユーザーモードに戻す方法も説明しています。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].sources[0]": {
+      "h": "0f18c0398604",
+      "t": "InvokeAI のインストール"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].sources[1]": {
+      "h": "11c1b1816bd8",
+      "t": "InvokeAI 7 へのアップグレード"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].q": {
+      "h": "36bece86f4f7",
+      "t": "写真の設定は保存するとどこへ行きますか？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].a": {
+      "h": "10cc78024c51",
+      "t": "**プロンプトと設定はダウンロードファイルの中に入って移動します。** そのファイルを持つ人は誰でもメタデータを読んだり、Recall all で設定を復元したりできます。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].sources[0]": {
+      "h": "09af763e1320",
+      "t": "写真から設定を呼び戻すことに関する InvokeAI"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].q": {
+      "h": "1161fcfcf1f0",
+      "t": "InvokeAI は画像を大きくできますか？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].a": {
+      "h": "9f12b7edf56f",
+      "t": "**はい。Upscale は専用モデルで画像を拡大します。** その後、Refine でプロンプトに基づいて細部を加えられます。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].sources[0]": {
+      "h": "531a54b5c923",
+      "t": "InvokeAI のアップスケーリング"
+    },
+    "alt:midjourney:app:comfyui.intro": {
+      "h": "e20a2d745e30",
+      "t": "無料でオープンソースのアプリで、言葉を画像に変えるステップを**モデルを選んでつなぐ**ことができます。ComfyUIの画像にある蝶は、生成したイラストではなく、それらのステップでリサイズした実写真です。"
+    },
+    "alt:midjourney:app:comfyui.unique": {
+      "h": "eacf9a8987e9",
+      "t": "ComfyUI の PNG は、どう作られたかを覚えられます。**キャンバスにドラッグし戻すとレシピが再び開きます。** 変更する準備ができています。"
+    },
+    "alt:midjourney:app:comfyui.good": {
+      "h": "34705a291839",
+      "t": "**作業を再利用できます。** お店の商品写真のサイズが決まったら、次の納品にも同じ手順を使ってください。ローカルモデルを使えばオフラインでも作業できます。"
+    },
+    "alt:midjourney:app:comfyui.bad": {
+      "h": "feb25734889c",
+      "t": "**セットアップすることがもっとあります。** Agent-Native 版で言葉から画像を作るには、モデルファイルを用意します。1回のダウンロードで数ギガバイトかかることがあります。"
+    },
+    "alt:midjourney:app:comfyui.slides[0].alt": {
+      "h": "efbb8e486645",
+      "t": "保存したPNGを戻した後のComfyUIキャンバス：蝶の写真の横に、設定とともに復元された6ステップ"
+    },
+    "alt:midjourney:app:comfyui.slides[0].caption": {
+      "h": "0889e9d102cf",
+      "t": "保存した画像を再読み込みしました。AIモデルは使用していません。"
+    },
+    "alt:midjourney:app:comfyui.rev.intro": {
+      "h": "112e6ca4990d",
+      "t": "**線をたどると、画像ができあがる手順を確認できます。** 1つの手順を変更し、ほかはそのまま次の画像に使えます。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[0]": {
+      "h": "637570c354d0",
+      "t": "**一度に1つずつ直せます。** 絵を背の高い書籍カバーに合わせる必要があるなら、寸法を変えて言葉とモデルはそのままにしてください。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[1]": {
+      "h": "4b194688b196",
+      "t": "**自分のスタイルを持ち込めます。** 自分の描いた絵で学習させたモデルでコミックを作ったユーザーがいます。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[2]": {
+      "h": "9bbd233640ac",
+      "t": "**クライアントワークを自分のコンピュータに保てます。** 必要なモデルとファイルが揃えば、オフラインで作業できます。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[0]": {
+      "h": "cb635134fd0b",
+      "t": "**テンプレートから始めましょう。** 手順のつながりがわかり、必要なモデルファイルも一覧で確認できます。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[1]": {
+      "h": "dc0297c0fd13",
+      "t": "**速度を決めるのはコンピューターです。** ローカルでの画像生成は、16 GB の Mac で 1 枚あたり少なくとも 1 分かかり、サイズが大きい場合や重いモデルではさらに長くかかりました。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[2]": {
+      "h": "6fe1151f337f",
+      "t": "**締め切りが過ぎてから更新しましょう。** Windows ユーザーから、ComfyUI の更新で問題が起きたという報告がありました。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…慣れてしまえば素敵なインターフェイスだと感じました。迷ったらワークフローをコピー／貼り付けて始めるとよいでしょう。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:midjourney:app:comfyui.rev.q[1].text": {
+      "h": "de0458251f0c",
+      "t": "最近 ComfyUI を使っていて、ドキュメントはノード設定のスクリーンショットをドラッグして読み込むよう教えてくれました。信じられなかったですが機能しました。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:midjourney:app:comfyui.rev.q[2].text": {
+      "h": "2dda1759d981",
+      "t": "ComfyUI 経由で Flux2 をローカルで動かすのが大好きです。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:midjourney:app:comfyui.rev.q[3].text": {
+      "h": "e4091a16e312",
+      "t": "ComfyUI でデフォルトの z-image ワークフローを使い、画像1枚を作るのに399秒かかり、その間コンピュータが固まり AirPods の音声が途切れました。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:midjourney:app:comfyui.rev.q[4].text": {
+      "h": "a647514b3392",
+      "t": "9070（XT ではありません）を搭載したAMDのみのシステムを使っています。Comfy UI と何週間も格闘しています…"
+    },
+    "alt:midjourney:app:comfyui.rev.q[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].q": {
+      "h": "e939cc15fe75",
+      "t": "ComfyUI には NVIDIA グラフィックスカードが必要ですか？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].a": {
+      "h": "faeea0c481ba",
+      "t": "**いいえ。AMD や Intel の一部のカードも使えます。** Mac では、ComfyUI Desktop の利用に Apple シリコンと 8 GB 以上のメモリが必要です。16 GB 以上がおすすめで、大きなモデルにはさらに多くのメモリが必要です。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].sources[0]": {
+      "h": "663b077264fe",
+      "t": "ComfyUI の要件"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].sources[1]": {
+      "h": "25ef123dc171",
+      "t": "Mac 版 ComfyUI Desktop"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].q": {
+      "h": "b29cd8e6d506",
+      "t": "他人の ComfyUI レシピをコピーできますか？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].a": {
+      "h": "cd86ec594741",
+      "t": "**保存済みのワークフローを読み込むには、PNGをキャンバスにドロップします。** 画像しか表示されない場合は、ワークフローファイルを頼んでください。実行するには対応するモデルとアドオンが必要です。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
+      "h": "27200461804a",
+      "t": "ComfyUI のワークフローガイド"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].q": {
+      "h": "60bd801614a7",
+      "t": "ComfyUI は動画を作れますか？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].a": {
+      "h": "78f974312144",
+      "t": "**はい、ただし短いクリップでも時間とメモリをかなり使います。** MacBook Pro のユーザー 1 人は、9 秒の動画を作るのに 1 時間以上かけました。別のユーザーは写真をアニメーション化していてメモリがほぼ不足しました。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
+      "h": "e866c9eddf22",
+      "t": "写真からクリップを作る"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].sources[1]": {
+      "h": "178dece9b7c1",
+      "t": "MacBook Pro で動画を作る"
+    },
+    "alt:midjourney:out:invokeai.action": {
+      "h": "8067db715175",
+      "t": "InvokeAI にアクセス"
+    },
+    "alt:midjourney:compat.heading": {
+      "h": "84ecdb5e7db9",
+      "t": "Midjourney の写真を持ち出せますか？"
+    },
+    "alt:midjourney:compat.body": {
+      "h": "7ae96cd7d9f0",
+      "t": "**画像だけでなく、プロンプトも一緒に保管してください。** InvokeAI や ComfyUI のファイルを共有すると、受け取った人がファイル内に保存された設定を見られる場合があります。"
+    },
+    "alt:midjourney:compat.evidence": {
+      "h": "b1764008c2b5",
+      "t": "ComfyUI がワークフローを保存する方法"
+    },
+    "alt:midjourney:compat.table.takeaway": {
+      "h": "4f7f48ff1986",
+      "t": "**画像と一緒にプロンプトと設定を持っていきましょう。** 新しいツールでは、手順を組み直すことになるでしょう。"
+    },
+    "alt:midjourney:compat.table.caption": {
+      "h": "05ce46b4f201",
+      "t": "完成した Midjourney 写真には、編集して送り返すことのできるワークフローは含まれていません。"
+    },
+    "alt:midjourney:compat.table.col[0]": {
+      "h": "e84d2bf2f881",
+      "t": "完成した Midjourney 写真"
+    },
+    "alt:midjourney:compat.table.col[1]": {
+      "h": "58c0877c9747",
+      "t": "新しいアプリで作る写真"
+    },
+    "alt:midjourney:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:midjourney:compat.table.row[0].c[0]": {
+      "h": "fc8d83c63b9e",
+      "t": "写真として編集可能"
+    },
+    "alt:midjourney:compat.table.row[0].c[1]": {
+      "h": "57c5ae7e4894",
+      "t": "ファイルに保存された設定（ドキュメント）"
+    },
+    "alt:midjourney:compat.table.row[0].c[2]": {
+      "h": "efae03beac7d",
+      "t": "Recallでは、InvokeAIで作った画像の作品をすべて確認できます。**Midjourneyからダウンロードした画像は対象外です**。同じ言葉を使っても、モデルが違えば見た目も変わることがあります。"
+    },
+    "alt:midjourney:compat.table.row[1].c[0]": {
+      "h": "fc8d83c63b9e",
+      "t": "写真として編集可能"
+    },
+    "alt:midjourney:compat.table.row[1].c[1]": {
+      "h": "266f91a5a45d",
+      "t": "PNGに手順を埋め込める"
+    },
+    "alt:midjourney:compat.table.row[1].c[2]": {
+      "h": "82aee576c241",
+      "t": "ComfyUIで作ったPNGをキャンバスにドラッグし直すと、その手順を再び開けます。**手順を実行するには、使うモデルとアドオンが必要です。**"
+    },
+    "alt:midjourney:cred[0].text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:cred[1].text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:cred[2].text": {
+      "h": "40214e142360",
+      "t": "Midjourney の写真：古いバージョンで作りました。"
+    },
+    "alt:midjourney:cred[3].text": {
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI の画像: AI モデルなしでリサイズした実写真と、保存した画像を開き直したもの、それに SD 1.5 のインペインティングでローカルで描き直した砂漠のバスです。"
+    },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "MidjourneyのBasicプランは月額$10、年払いなら$96です。"
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "無料で使えるMidjourneyの代替アプリを比較"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "ガラスのドームと空中庭園がある川沿いの町を描いた、Midjourneyで完成した画像"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "ガラスのドームと空中庭園がある川沿いの町を描いた、Midjourneyで完成した画像"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "夕暮れの、森に覆われた丘の上の城を描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "以前のバージョンで作成。"
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "チコリータ"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "雪の中にいる、ふわふわの白いクマの子を描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "以前のバージョンで作成。"
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "チコリータ"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "854206201558",
+      "t": "16 GBのMacで比べると、3つの画像作業はすべてMidjourneyがComfyUIやInvokeAIよりはるかに速く終わりました。"
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "c7bbff7041ca",
+      "t": "3つの作業を各3回行った場合の中央値 · 2026年12月27日"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "f67ffa3a5a0e",
+      "t": "Midjourney は 2026年12月9日に V9 をデフォルトにしました。V9 の計測は行っていません。2026年12月27日に、月額BasicプランのMidjourneyのウェブサイト（V7、Fastモード、正方形、Standard、パーソナライズはオフ）と、メモリー16 GBのM4 Macで動くComfyUI 0.50.0（SDXL Base 1.0）を計測しました。ComfyUIはそのMac上で処理し、Midjourneyは当社のインターネット接続を介して自社サーバーで処理しました。各作業は画像4枚を作る1回のリクエストで、3回ずつ実行しました。リクエストを送ってから、完成した4枚がすべて表示され、進行中の表示が消えるまでを、順番待ちも含めて計りました。ComfyUIの画像は1024 × 1024です。プロンプトの入力、Remixの選択、マスクの塗り、手順の読み込みは、計時を始める前に済ませました。画像の一部を変える方法は2つのアプリで異なります。MidjourneyはRemix Strongで新しいプロンプトから画像を作り直し、ComfyUIは当社が塗った範囲を描き直しました。Midjourneyの計時はリクエストを受け付けた最初の画面表示から、ComfyUIはRunを押した時点から始めました。Midjourneyの編集の1回では、4枚を原寸で確認できる前に最後の画像がサイドの一覧に表示されたため、その早い時点を採用しました。"
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "084c74bdb636",
+      "t": "計測したのは時間で、画質や操作の反応ではありません。ComfyUIの時間はコンピューターによって変わります。InvokeAI 7.0.1は同じMac（macOS 26.7）で、同じモデルファイル、プロンプト、シード、設定を使って同じ3つの作業を行いました。InvokeAIはtorch 2.7.1、ComfyUIはtorch 2.16.0を使いました。2つは交互には実行せず、ComfyUIの全回を先に終えました。InvokeAIの計測はInvokeを押した時点で始めました。InvokeAIはサンプリングのステップの刻み方と部分の描き直し方が独自なため、2つのアプリの画像は異なります。"
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:midjourney:gridIntro": {
+      "h": "04535f86e43a",
+      "t": "**Midjourneyはローカルでのセットアップが不要です。** 3つのアプリはいずれも、言葉から画像を作り、画像の一部を編集できます。\n\nInvokeAIは自分のコンピューターで手軽に始められます。ComfyUIなら、同じ手順を別の画像にも使えます。"
+    },
+    "cmp:midjourney:takeaway": {
+      "h": "2455f13f59b9",
+      "t": "**すばやいアイデア出しには Midjourney を使い続けてください**。本の表紙やスライドのイラストのように、文章を入力してモデル設定を省きたい場合に適しています。\n\n**プロンプトから絵を作り、部分ごとにレタッチするには InvokeAI を選んでください。** Generate パネルはフォームで、Model Manager がスターター用モデルをインストールします。\n\n**同じ処理が必要な商品写真のカタログには ComfyUI を選んでください。** 手順を保存し、1 か所を変更して再実行できます。\n\nどちらのローカルツールも、ローカルモデルと十分なメモリー（Mac では少なくとも 16 GB を推奨）を用意すれば、クライアントの写真をコンピューター上に保てます。"
+    },
+    "cmp:midjourney:method": {
+      "h": "5d46bddf9971",
+      "t": "3アプリすべてのドキュメントを確認し、現場の報告を読みました。2026年12月26日に ClickUp のハードウェア比較と Zapier の Midjourney ウェブアプリガイドを確認しました。個々のブラウザーやオペレーティングシステムはテストしていません。InvokeAI の行はバージョン7.0.1 ドキュメントから取得しました。アプリで画像を作りましたが、表の機能はテストしていません。速度テストには Midjourney の Basic プランを使いました。アプリが参照画像にどれだけ忠実かは比較していません。\n\n2026年12月28日に、1つの AI 審査員がどのアプリで作成されたかを知らない状態で、3ラウンド分・各アプリ12枚すべての画像を評価しました。プロンプトは「A red ceramic teapot on blue linen, soft window light, square studio photograph」です。どちらも 1024 × 1024 の画像を生成しました。Midjourney V9 はオンラインの Fast モード、Standard 設定、パーソナライズオフで実行しました。InvokeAI 7.0.1 は 16 GB のメモリと macOS 26.6.2 を搭載した M4 Mac mini で SDXL Base 1.0 を実行し、30ステップ、CFG 7.0、euler_a、固定シード、リファイナーなしとしました。編集では「red」を「green」に置き換えました。2回目の編集は開始時の色が異なっていたため除外しました。この確認では評価を付けていません。\n\n画像のバリエーション作成は機能表から除外しました。Get はテストしていない ComfyUI 0.49.0 の改変コピーをインストールします。\n\nMac上のComfyUI 0.50.0で行った別の確認では、Chromeで空のキャンバスにPNGをドロップする操作を再現しました。モデルがなくても16個のノードと30本のリンクがすべて戻りました。同じピクセルでテキストメタデータのないコピーは画像としてのみ読み込まれました。ワークフローは実行していません。\n\nInvokeAI のやかん画像は2026年12月24日にメモリー16 GB の Mac で、同 Mac 上のモデルで作成しました。完成した Midjourney 画像は Dennis Sylvester Hurd と Chikorita が共有した例です。\n\n最終更新 2026年12月です。"
+    },
+    "cmp:midjourney:row:pictures-from-a-description.note": {
+      "h": "4d684e8dd2cf",
+      "t": "Midjourney は独自のスタイルを追加します。ComfyUI では見た目は選ぶモデルによります。InvokeAI の Generate パネルはモデル、プロンプト、サイズを求め、その後写真を作ります。"
+    },
+    "cmp:midjourney:row:change-one-part-of-a-picture.note": {
+      "h": "6395539544e9",
+      "t": "Midjourney のエディタで領域を消すか、ComfyUI でマスクを描いてください。InvokeAI の Canvas では、変更する部分にマスクを描き、そこにあるべきものを説明します。"
+    },
+    "cmp:midjourney:row:follow-a-reference-picture.note": {
+      "h": "7bca7b243c3e",
+      "t": "Midjourney はそれをインスピレーションとして使います。ComfyUI も、正しいモデルを使えばその輪郭やポーズに従えます。InvokeAI は追加モデルを通じて参照画像を使い、コントロールレイヤーは縁、深度、ポーズに従えます。"
+    },
+    "cmp:midjourney:row:make-a-picture-larger.note": {
+      "h": "67e1d8d48e35",
+      "t": "Midjourney はクリエイティブアップスケールを提供します。ComfyUI は普通にリサイズするか、拡大モデルを使えます。InvokeAI の Upscale パネルはまずアップスケーラーモデルで拡大し、その後メインモデルで細部を追加できます。"
+    },
+    "cmp:midjourney:row:browse-other-people-s-pictures-for-ideas.note": {
+      "h": "23e3cd8d88cb",
+      "t": "Midjourney の Explore ページでは、ほかの人の画像や動画を、プロンプトや設定と一緒に見られます。ComfyUI には、すぐに使えるレシピの一覧があります。InvokeAI の Gallery には、自分のメディアと、同じサーバー上でほかの人が共有したボードが保存されます。InvokeAI には、アイデアを得るためにほかの人の画像を閲覧する場所は見つかりませんでした。"
+    },
+    "cmp:midjourney:row:works-without-setting-up-a-model.note": {
+      "h": "95130380c7c9",
+      "t": "ComfyUI のテンプレートは不足分を一覧し、取得できます。数ギガバイトのダウンロードを覚悟してください。InvokeAI は1クリックでインストールするスターターバンドルへ案内するか、外部プロバイダーのキーを追加して写真ごとにそのプロバイダーへ支払う方法があります。"
+    },
+    "cmp:midjourney:row:keep-pictures-private.note": {
+      "h": "efd0e636b25a",
+      "t": "Midjourney で作成したものは、初期設定では公開されます。Pro と Mega プランでのみ使える Stealth mode を有効にすると、ウェブサイト上でほかのユーザーから見えなくなります。ComfyUI はクラウドモデルを使わない限り、画像を自分のコンピューターに保存します。ローカルモデルを使う場合、InvokeAI はプロンプトと画像を自分のマシンに保存します。外部プロバイダーを使う場合は、プロンプトと画像がそちらに送信されます。"
+    },
+    "cmp:midjourney:row:short-videos.note": {
+      "h": "5b7dd419fe6a",
+      "t": "Midjourney では、どのプランでも元の画像から5秒の動画を作り、延長できます。ComfyUI の動画の長さは、モデルとメモリによって異なります。InvokeAI は言葉や元の画像から短い動画を作れますが、開発元は動画を試作機能と説明しているため、未完成な部分があります。"
+    },
+    "cmp:midjourney:row:learns-your-taste.note": {
+      "h": "dbf71c92b428",
+      "t": "Midjourney はランク付けした写真からスタイルを作ります。ComfyUI と InvokeAI では、見た目をコピーするコンセプトや LoRA と呼ばれる小さなファイルを追加できます。"
+    },
+    "cmp:midjourney:row:choose-your-model.note": {
+      "h": "f2e6f5f6f8a2",
+      "t": "Midjourney は自社のモデルから選択できます。V9 がデフォルトです。ここでの速度結果は V7 を対象としています。ComfyUI は多くのモデルファミリーを動かします。InvokeAI は FLUX、SDXL、Z-Image のようなオープンファミリーを自分のコンピュータで動かし、外部プロバイダーも呼べます。"
+    },
+    "cmp:midjourney:row:reopen-the-steps-behind-a-picture.note": {
+      "h": "5678dd6f1143",
+      "t": "保存したワークフロー付きの ComfyUI PNG をキャンバスにドロップすると、そのステップが再開します。Midjourney では言葉と、シードと呼ばれる開始番号を再利用できます。InvokeAI は各写真の設定をファイル内に保存し、Recall all が戻します。"
+    },
+    "cmp:midjourney:row:run-a-job-on-many-files-by-itself.note": {
+      "h": "ab659844dd01",
+      "t": "ComfyUI はスクリプトで操作できます。Midjourney の規約では自動入力が認められていないため、スクリプトに作業を任せることはできません。InvokeAI では、ワークフローを使ってコレクション内の各項目に同じ手順を繰り返せます。"
+    },
+    "cmp:midjourney:row:works-on-any-computer.note": {
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney は自社サーバーで画像を作るため、強力なグラフィックスカードなしでウェブブラウザーを使えます。ComfyUI は Mac デスクトップアプリについてメモリー16 GB 以上を推奨します。これには Apple チップとメモリー8 GB 以上が必要です。InvokeAI は macOS 14 以降で動作し、メモリー16 GB 以上を推奨してすべての Apple silicon Mac が機能します。"
+    },
+    "cmp:midjourney:row:work-offline.note": {
+      "h": "67e812d30e05",
+      "t": "モデルを自分のコンピューターに置けば、ComfyUI でオフラインのまま画像を作れます。Midjourney はサーバーの GPU で画像を作るため、オフラインでは使えません。モデルをコンピューターにダウンロードした場合、InvokeAI でインターネットが必要なのはダウンロード時だけです。外部プロバイダーのモデルを使う場合は、画像を作るたびにインターネット接続が必要です。"
+    },
+    "cmp:midjourney:fb[0].love": {
+      "h": "98a9b11a837e",
+      "t": "**人々はそのスタイルを愛しています。** 実験中に思いつくアイデアも含めてです。"
+    },
+    "cmp:midjourney:fb[0].miss": {
+      "h": "12f14941084c",
+      "t": "プロンプトで指定した細部に対する**より精密な制御**。"
+    },
+    "cmp:midjourney:fb[0].q[0].text": {
+      "h": "59c2451e478c",
+      "t": "いまだに Midjourney を使っています。これら主要プレイヤーはどれも、様式や創造的な作業がとても下手だからです。"
+    },
+    "cmp:midjourney:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:midjourney:fb[0].q[1].text": {
+      "h": "c1c12e50d9b8",
+      "t": "私の経験では、Midjourney は全体として最もよい見た目の画像を作りますが、プロンプトに忠実でいる点では最悪です。"
+    },
+    "cmp:midjourney:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:midjourney:fb[0].q[2].text": {
+      "h": "c277ffbfac31",
+      "t": "Midjourney しか使っていませんが、あなたが紹介する他のモデルは、プロンプトの細部にはるかに忠実に従います。"
+    },
+    "cmp:midjourney:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:midjourney:fb[1].love": {
+      "h": "bfe9f7634728",
+      "t": "**自分のコンピュータで、保存して変更して再実行できるレシピ。**"
+    },
+    "cmp:midjourney:fb[1].miss": {
+      "h": "7307c8dd87e9",
+      "t": "**十分なグラフィックスメモリと、より簡単なスタート。** 控えめなコンピュータでは痛いほど遅くなることがあります。"
+    },
+    "cmp:midjourney:fb[1].q[0].text": {
+      "h": "4fe7651e3a87",
+      "t": "あなたに合うワークフローを作って保存できます。"
+    },
+    "cmp:midjourney:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:midjourney:fb[1].q[1].text": {
+      "h": "fce0d0c58cc4",
+      "t": "ComfyUI は確実にそれをサポートしますし、慣れてしまえば素敵なインターフェイスだと感じました。"
+    },
+    "cmp:midjourney:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:midjourney:fb[1].q[2].text": {
+      "h": "a647514b3392",
+      "t": "AMD のみのシステムで 9070（XT ではありません）を使っています。Comfy UI に何週間も手こずっています…"
+    },
+    "cmp:midjourney:fb[1].q[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025年"
+    },
+    "cmp:midjourney:trial.summary": {
+      "h": "854206201558",
+      "t": "16 GBのMacで比べると、3つの画像作業はすべてMidjourneyがComfyUIやInvokeAIよりはるかに速く終わりました。"
+    },
+    "cmp:midjourney:trial.method": {
+      "h": "0a224deffc98",
+      "t": "Midjourney は 2026年12月9日に V9 をデフォルトにしました。V9 の計測は行っていません。2026年12月27日に、月額BasicプランのMidjourneyのウェブサイト（V7、Fastモード、正方形、Standard、パーソナライズはオフ）と、メモリー16 GBのM4 Macで動くComfyUI 0.50.0（SDXL Base 1.0）を計測しました。ComfyUIはそのMac上で処理し、Midjourneyは当社のインターネット接続を介して自社サーバーで処理しました。各作業は画像4枚を作る1回のリクエストで、3回ずつ実行しました。リクエストを送ってから、完成した4枚がすべて表示され、進行中の表示が消えるまでを、順番待ちも含めて計りました。ComfyUIの画像は1024 × 1024です。プロンプトの入力、Remixの選択、マスクの塗り、手順の読み込みは、計時を始める前に済ませました。画像の一部を変える方法は2つのアプリで異なります。MidjourneyはRemix Strongで新しいプロンプトから画像を作り直し、ComfyUIは当社が塗った範囲を描き直しました。Midjourneyの計時はリクエストを受け付けた最初の画面表示から、ComfyUIはRunを押した時点から始めました。Midjourneyの編集の1回では、4枚を原寸で確認できる前に最後の画像がサイドの一覧に表示されたため、その早い時点を採用しました。計測したのは時間で、画質や操作の反応ではありません。ComfyUIの時間はコンピューターによって変わります。InvokeAI 7.0.1は同じMac（macOS 26.7）で、同じモデルファイル、プロンプト、シード、設定を使って同じ3つの作業を行いました。InvokeAIはtorch 2.7.1、ComfyUIはtorch 2.16.0を使いました。2つは交互には実行せず、ComfyUIの全回を先に終えました。InvokeAIの計測はInvokeを押した時点で始めました。InvokeAIはサンプリングのステップの刻み方と部分の描き直し方が独自なため、2つのアプリの画像は異なります。"
+    },
+    "cmp:midjourney:qa[0][0]": {
+      "h": "303b751dadc9",
+      "t": "ComfyUI は本当に無料ですか？"
+    },
+    "cmp:midjourney:qa[0][1]": {
+      "h": "399784f899e0",
+      "t": "**はい。自分のコンピューターで使えます。** クラウドコンピューターやアプリ内の一部のホスト型モデルは追加料金がかかりますが、どちらも任意です。"
+    },
+    "cmp:midjourney:qa[0][2]": {
+      "h": "ed9c9e88c8b4",
+      "t": "ComfyUI の料金"
+    },
+    "cmp:midjourney:qa[1][0]": {
+      "h": "6495fa5369ca",
+      "t": "InvokeAI は本当に無料ですか？"
+    },
+    "cmp:midjourney:qa[1][1]": {
+      "h": "739ca6dd0903",
+      "t": "**ローカルモデルを使えば、自分のコンピューターで利用できます。** ハードウェアと電気代は別途かかります。外部プロバイダーを利用する場合は、リクエストごとに料金が発生します。"
+    },
+    "cmp:midjourney:qa[1][2]": {
+      "h": "8de462a500ab",
+      "t": "InvokeAI のモデルガイド"
+    },
+    "cmp:midjourney:qa[2][0]": {
+      "h": "4323ab4f098c",
+      "t": "ComfyUI と InvokeAI は私の Mac で動きますか？"
+    },
+    "cmp:midjourney:qa[2][1]": {
+      "h": "f9010b03b3ef",
+      "t": "**どちらも Apple シリコンが必要で、メモリは 16 GB 以上がおすすめです。** ComfyUI Desktop は 8 GB から使えます。InvokeAI は macOS 14 以降が必要です。どちらのアプリでも、大きなモデルにはより多くのメモリが必要です。"
+    },
+    "cmp:midjourney:qa[2][2]": {
+      "h": "cc0c2be9ac35",
+      "t": "InvokeAI の要件"
+    },
+    "cmp:midjourney:qa[3][0]": {
+      "h": "45a3c6fb420f",
+      "t": "作ったものを販売できますか？"
+    },
+    "cmp:midjourney:qa[3][1]": {
+      "h": "44ad49eb5b63",
+      "t": "**ローカルアプリではモデル自体のライセンスが決め手になります。** InvokeAI と ComfyUI はオープンソースですが、オープンなモデルには商用利用を制限するものがあり、Midjourney は利用規約で商用ルールを定めています。"
+    },
+    "cmp:midjourney:qa[3][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney の規約"
+    },
+    "cmp:midjourney:qa[4][0]": {
+      "h": "6057ae9e4d83",
+      "t": "箱のキャンバスを使う必要がありますか？"
+    },
+    "cmp:midjourney:qa[4][1]": {
+      "h": "35a133219908",
+      "t": "**どちらのアプリも、最初の画像を作る段階では必要ありません。** ComfyUI ではテンプレートまたは App Mode、InvokeAI では Generate パネルから始め、すべての手順を確認したいときにフルノードビューを開きましょう。"
+    },
+    "cmp:midjourney:qa[4][2]": {
+      "h": "a487ee9c2ce9",
+      "t": "InvokeAI のワークフロー"
+    },
+    "cmp:midjourney:qa[5][0]": {
+      "h": "25a3f51146ec",
+      "t": "私の写真はプライベートですか？"
+    },
+    "cmp:midjourney:qa[5][1]": {
+      "h": "51f73e48c0c4",
+      "t": "**ComfyUI や InvokeAI のローカルモデルを使えば、作業内容を自分のコンピューター内に保管できます。** 外部モデルには送信した内容が渡ります。Midjourney で作成したものは、Pro または Mega で Stealth mode を利用しない限り、デフォルトで公開されます。"
+    },
+    "cmp:midjourney:qa[5][2]": {
+      "h": "8de462a500ab",
+      "t": "InvokeAI のモデルガイド"
+    },
+    "gr:alternatives/midjourney:ComfyUI:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成した Midjourney 写真には ComfyUI ワークフローは含まれていません。プロンプトや参照画像がどれほど引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成した Midjourney 写真には ComfyUI ワークフローは含まれていません。プロンプトや参照画像がどれほど引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/midjourney:Midjourney:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/midjourney:InvokeAI:Compatibility.s": {
+      "h": "c1134774bc54",
+      "t": "完成した Midjourney 写真には InvokeAI 設定は含まれていません。プロンプトや参照画像がどれほど引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/midjourney:InvokeAI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "cmp:midjourney:qa[6][0]": {
+      "h": "1ce0f03ae807",
+      "t": "Midjourney と InvokeAI は同じプロンプトにどれだけ忠実でしたか？"
+    },
+    "cmp:midjourney:qa[6][1]": {
+      "h": "1fbfd76deca3",
+      "t": "**Midjourneyのほうが安定してスタジオ写真を生成しました。SDXL Baseを使うInvokeAIのほうが柔らかな窓光を多く再現しました。** 私たちは、柔らかな窓辺の光の下で青いリネンの上に置かれた赤い陶器のティーポットを依頼しました。1つの AI 審査員が画像をブラインドで採点しました。Midjourney の12枚すべてが正方形のスタジオ写真のように見えたのに対し、InvokeAI は6枚でした。品質の平均スコアは5点満点中それぞれ4.25点と3.17点でした。柔らかな窓辺の光は InvokeAI の方が多く再現でき、1回に対して9回でした。\n\n代わりに緑色を依頼したところ、Midjourney の Remix Strong は12個の緑のポットを生成しました（そのうち1つは審査員が青緑と評しました）。マスクなしで強度0.75に設定した InvokeAI の image-to-image ツールでは1つも生成されませんでした。青いリネンはそれぞれ12枚と10枚に現れました。品質の平均は4.17点と3.25点でした。\n\nツールの仕組みは異なります。Midjourney の各編集がどの画像から始まったかを確認できなかったため、元の画像をどれだけ保持したかは比較できません。これはアプリごとに1つのプロンプトと1つのモデルを対象としています。マスク編集用の InvokeAI キャンバスは試していません。"
+    },
+    "cmp:midjourney:qa[6][2]": {
+      "h": "b361e7b16c39",
+      "t": "画像のブラインド比較"
+    }
+  }
+}

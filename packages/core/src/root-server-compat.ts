@@ -18,6 +18,7 @@ type NitroPluginDef = (nitroApp: any) => void | Promise<void>;
 const AGENT_CHAT_PLUGIN_PATHS = [
   "/_agent-native/agent-chat",
   "/_agent-native/actions",
+  "/_agent-native/webmcp",
   "/_agent-native/agent-model-defaults",
   "/_agent-native/mcp",
   "/mcp",

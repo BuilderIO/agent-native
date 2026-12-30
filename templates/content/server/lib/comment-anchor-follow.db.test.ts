@@ -55,32 +55,35 @@ async function addComment(markdown: string, quote: string, fieldId?: string) {
   const text = commentAnchorText(markdown);
   const at = text.lastIndexOf(quote);
   await getDb()
-    .insert(schema.documentComments)
-    .values({
-      id,
-      ownerEmail,
-      documentId,
-      threadId: id,
-      content: "Look at this",
-      quotedText: quote,
-      anchorPrefix: text.slice(Math.max(0, at - 32), at),
-      anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
-      anchorStartOffset: at,
-      fieldId: fieldId ?? null,
-      fieldName: fieldId ? "Notes" : null,
-      authorEmail: ownerEmail,
-      createdAt: created,
-      updatedAt: created,
-    });
+    .insert(schema.documents)
+    .values({ id: documentId, ownerEmail, title: "Page" });
+  const { seedDocumentComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
+    id,
+    ownerEmail,
+    documentId,
+    threadId: id,
+    content: "Look at this",
+    quotedText: quote,
+    anchorPrefix: text.slice(Math.max(0, at - 32), at),
+    anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
+    anchorStartOffset: at,
+    fieldId: fieldId ?? null,
+    fieldName: fieldId ? "Notes" : null,
+    authorEmail: ownerEmail,
+    createdAt: created,
+    updatedAt: created,
+  });
   return { documentId, id };
 }
 
 async function commentRow(id: string) {
-  const [row] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, id));
-  return row!;
+  const { storedComment } =
+    await import("./document-comment-mirror.test-fixture.js");
+  const row = await storedComment(id);
+  if (!row) throw new Error(`Comment ${id} isn't stored`);
+  return row;
 }
 
 function commit(documentId: string, before: string, after: string) {
@@ -134,24 +137,36 @@ describe("followCommentAnchors", () => {
     expect(followed.updatedAt).toBe(created);
   });
 
-  it("moves the review kit's copy of the quote too", async () => {
-    const { copyDocumentComments } =
-      await import("./document-comment-mirror.js");
-    const { commentCopyDifferences } =
+  it("keeps the comment's time and leaves Content's old table alone", async () => {
+    const { kitComment } =
       await import("./document-comment-mirror.test-fixture.js");
     const { documentId, id } = await addComment(page, "the plan");
-    await getDb()
-      .insert(schema.documents)
-      .values({ id: documentId, ownerEmail, title: "Page" });
-    await copyDocumentComments(documentId);
+    const oldRow = () =>
+      getDb()
+        .select()
+        .from(schema.documentComments)
+        .where(eq(schema.documentComments.id, id));
+    const before = await oldRow();
     const next = `Here first. ${page}`;
     expect(await commit(documentId, page, next)).toEqual([id]);
-    expect(await commentCopyDifferences(documentId)).toEqual([]);
+    expect(await oldRow()).toEqual(before);
+    expect((await kitComment(id))?.updated_at).toBe(created);
   });
 
-  it("saves a page whose comments haven't been copied yet", async () => {
+  it("moves a comment that only the review kit holds", async () => {
+    const { kitComment } =
+      await import("./document-comment-mirror.test-fixture.js");
     const { documentId, id } = await addComment(page, "the plan");
+    const captured = await commentRow(id);
+    await getDb()
+      .delete(schema.documentComments)
+      .where(eq(schema.documentComments.id, id));
     expect(await commit(documentId, page, `Here first. ${page}`)).toEqual([id]);
+    expect(
+      JSON.parse(String((await kitComment(id))?.anchor_json)),
+    ).toMatchObject({
+      startOffset: Number(captured.anchorStartOffset) + "Here first. ".length,
+    });
   });
 
   it("leaves the anchor of a quote the commit cut into", async () => {

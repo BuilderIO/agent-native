@@ -154,6 +154,25 @@ describe("list-data-dictionary", () => {
     ]);
   });
 
+  it("leaves out generated entries of an excluded source kind", async () => {
+    mocks.sourceIndexDictionaryEntries.mockReturnValue([
+      { id: "index-dbt", metric: "dbt model", sourceKind: "dbt" },
+      { id: "index-code", metric: "Tracking call", sourceKind: "code" },
+    ]);
+
+    const result = await action.run(
+      { limit: 50, excludeSourceKind: "dbt" },
+      {} as never,
+    );
+
+    expect(result.results).toContainEqual(
+      expect.objectContaining({ id: "index-code" }),
+    );
+    expect(result.results).not.toContainEqual(
+      expect.objectContaining({ id: "index-dbt" }),
+    );
+  });
+
   it("keeps saved entries browsable and reports an unreadable source index", async () => {
     mocks.readSourceIndex.mockResolvedValue({ status: "unavailable" });
 

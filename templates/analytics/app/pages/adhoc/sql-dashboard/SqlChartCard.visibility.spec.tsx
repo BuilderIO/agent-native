@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -180,13 +181,15 @@ describe("SqlChartCard visibility", () => {
     return act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
-          <SqlChartCard
-            panel={panel}
-            resolvedSql={sql}
-            onRemove={() => {}}
-            dashboardId="dashboard-1"
-            {...rest}
-          />
+          <MemoryRouter>
+            <SqlChartCard
+              panel={panel}
+              resolvedSql={sql}
+              onRemove={() => {}}
+              dashboardId="dashboard-1"
+              {...rest}
+            />
+          </MemoryRouter>
         </QueryClientProvider>,
       );
     });

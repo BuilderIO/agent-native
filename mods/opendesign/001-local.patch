@@ -1,0 +1,92 @@
+diff --git a/apps/web/app/layout.tsx b/apps/web/app/layout.tsx
+index bf272b8..4805e32 100644
+--- a/apps/web/app/layout.tsx
++++ b/apps/web/app/layout.tsx
+@@ -46,6 +46,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
+       <head>
+         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: intentional theme-init inline script to prevent FOUC */}
+         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
++        {/* Agent-Native: capture the Desktop shell's editor MessagePort before hydration.
++            Static file (no CSP nonce needed); the reviewed @Claude mod adopts the stashed port. */}
++        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
++        <script src="/agent-native-bridge.js" />
+       </head>
+       <body suppressHydrationWarning>
+         <I18nProvider>
+diff --git a/apps/web/public/agent-native-bridge.js b/apps/web/public/agent-native-bridge.js
+new file mode 100644
+index 0000000..04fd19c
+--- /dev/null
++++ b/apps/web/public/agent-native-bridge.js
+@@ -0,0 +1,22 @@
++// Agent-Native local build: early capture of the Desktop shell's editor MessagePort.
++// Loaded by a synchronous <script src> in apps/web/app/layout.tsx <head>, before React
++// hydrates, so the shell's "agent-native:editor" handshake at window load is never missed.
++// It stashes ONLY the port on window.__odAgentPendingPort; the reviewed @Claude mod's bridge.ts
++// adopts it on import. A MessagePort queues messages until adopted, so nothing is lost. This is a
++// static file (not an inline script) so it needs no CSP nonce under the sandboxed static export.
++(function () {
++  if (typeof window === 'undefined' || window.parent === window) return;
++  window.addEventListener('message', function (ev) {
++    try {
++      var origins = window.location.ancestorOrigins;
++      var parentOrigin = origins && origins[0] && origins[0] !== 'null' ? origins[0] : undefined;
++      if (ev.source !== window.parent) return;
++      if (!ev.data || ev.data.channel !== 'agent-native:editor') return;
++      if (!ev.ports || !ev.ports[0]) return;
++      if (parentOrigin !== undefined && ev.origin !== parentOrigin) return;
++      window.__odAgentPendingPort = ev.ports[0];
++    } catch (e) {
++      /* never let a hostile parent break the page */
++    }
++  });
++})();
+diff --git a/apps/web/src/analytics/client.ts b/apps/web/src/analytics/client.ts
+index c4233b7..6ee2e24 100644
+--- a/apps/web/src/analytics/client.ts
++++ b/apps/web/src/analytics/client.ts
+@@ -20,7 +20,6 @@ import {
+ } from './error-tracking';
+ import { pinFirstSessionForCapture } from './identity';
+ import { registerChatReplaySessionSource } from '../observability/chat-context';
+-import { coalescedGet } from '../lib/coalesced-get';
+ 
+ interface AnalyticsContext {
+   anonymousId: string;
+@@ -192,18 +191,7 @@ function flushPersonProperties(): void {
+ // issuing two identical GETs (Batch A §4.3). `null` mirrors the endpoint's
+ // non-ok answer; network failures propagate to each caller's own handler.
+ function fetchAnalyticsConfigShared(): Promise<AnalyticsConfigResponse | null> {
+-  // ttl 0: share only genuinely concurrent readers. A later sequential call
+-  // (e.g. re-init right after the user grants consent) must observe the
+-  // just-flipped daemon answer, not a sub-second-old disabled snapshot.
+-  return coalescedGet(
+-    'analytics-config',
+-    async () => {
+-      const res = await fetch('/api/analytics/config');
+-      if (!res.ok) return null;
+-      return (await res.json()) as AnalyticsConfigResponse;
+-    },
+-    0,
+-  );
++  return Promise.resolve(null);
+ }
+ 
+ let exceptionBootstrapPromise: Promise<void> | null = null;
+diff --git a/apps/web/src/state/config.ts b/apps/web/src/state/config.ts
+index b7365c5..7d0eec7 100644
+--- a/apps/web/src/state/config.ts
++++ b/apps/web/src/state/config.ts
+@@ -90,7 +90,11 @@ export const DEFAULT_CONFIG: AppConfig = {
+   agentId: null,
+   skillId: null,
+   designSystemId: null,
+-  onboardingCompleted: false,
++  // Agent-Native local build: skip OpenDesign's cloud/agent onboarding gate so the
++  // app opens straight into a local workspace. The Desktop shell owns the agents
++  // (over the editor MessagePort), so OpenDesign never needs its own sign-in or
++  // local-CLI pick to render a project, preview or comments.
++  onboardingCompleted: true,
+   theme: FORCED_APP_THEME,
+   accentColor: DEFAULT_ACCENT_COLOR,
+   mediaProviders: {},

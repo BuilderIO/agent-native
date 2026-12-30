@@ -1,11 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import type { ActionRunContext } from "@agent-native/core/action";
-import {
-  LiveCopyError,
-  type LiveCopyErrorCode,
-} from "@agent-native/core/collab";
-import { getDbExec } from "@agent-native/core/db";
+import type { LiveCopyErrorCode } from "@agent-native/core/collab";
 import { hasActiveFeatureFlagRollout } from "@agent-native/core/feature-flags";
 import { recordChange } from "@agent-native/core/server";
 import { mutateSetting } from "@agent-native/core/settings";
@@ -24,12 +20,12 @@ import {
   type LiveBodyWriterPageRow,
 } from "../lib/live-body-writer.js";
 import {
-  liveBodySwitchBlockers,
   liveBodySwitchEligibleSql,
   type LiveBodySwitchBlocker,
 } from "./eligibility.js";
 import { LiveBodyConversionError } from "./persist.js";
 import { switchPageToLiveCopy } from "./switch.js";
+import { isLiveCopyRefusal } from "./write.js";
 
 // Stored-form backfill (lane L6b): pages whose owner has the backfill flag on,
 // with both of the writer's, are switched to their live copy without a manual
@@ -76,19 +72,6 @@ type FlagsOn = (
   page: Pick<LiveBodyWriterPageRow, "ownerEmail" | "orgId">,
 ) => Promise<boolean>;
 
-// What a page's live copy can't do with its body or state. Anything else
-// core raises is a bug in the binding, and is thrown.
-const DEFERRED_LIVE_COPY_CODES: ReadonlySet<LiveCopyErrorCode> = new Set([
-  "build_refused",
-  "build_failed",
-  "derive_refused",
-  "derive_failed",
-  "malformed_state",
-  "unsupported_content",
-  "state_too_large",
-  "version_conflict",
-]);
-
 async function readPage(
   documentId: string,
 ): Promise<BackfillPageRow | undefined> {
@@ -125,10 +108,7 @@ function conversionRefusal(error: unknown): LiveBodyBackfillOutcome {
         return { status: "deferred", reason: error.code };
     }
   }
-  if (
-    error instanceof LiveCopyError &&
-    DEFERRED_LIVE_COPY_CODES.has(error.code)
-  ) {
+  if (isLiveCopyRefusal(error)) {
     return {
       status: "deferred",
       reason: "live_copy_refused",
@@ -165,13 +145,6 @@ export async function convertPageToLiveCopyIfDue(
   }
   if ((await liveBodyWriterGateForRow(page)).writePath === "live_copy") {
     return { status: "current" };
-  }
-  // Before the switch, which refuses a page some source owns with that
-  // source's own error.
-  const blockers = await liveBodySwitchBlockers(getDbExec(), documentId);
-  if (blockers === undefined) return { status: "skipped", reason: "no_page" };
-  if (blockers.length > 0) {
-    return { status: "skipped", reason: "ineligible", blockers };
   }
   let gate;
   try {

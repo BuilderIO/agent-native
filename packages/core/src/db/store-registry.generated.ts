@@ -207,6 +207,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "identity_rekeys",
+    () =>
+      import("../identity/rekey-ledger.js").then((m) => m.identityRekeysStore),
+  ],
+  [
     "identity_retired_emails",
     () =>
       import("../identity/retired-emails.js").then(
@@ -217,6 +222,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     "identity_sso",
     () =>
       import("../server/identity-sso-store.js").then((m) => m.identitySsoStore),
+  ],
+  [
+    "identity_subjects",
+    () =>
+      import("../identity/subjects.js").then((m) => m.identitySubjectsStore),
   ],
   [
     "integration_campaigns",

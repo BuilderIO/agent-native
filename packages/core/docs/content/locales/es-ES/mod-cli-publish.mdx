@@ -1,0 +1,106 @@
+---
+title: "Crea y publica mods"
+description: "La CLI puede convertir un diff de Git en un mod, comprobarlo en local y mostrarte qué compartirías en GitHub."
+search: "publish"
+---
+
+# Crea y publica mods {#create-and-publish-mods}
+
+Un mod empaqueta un cambio de código para que otras personas lo instalen. Lo más fácil es pedírselo a tu agente, con la [skill `an-mod-publish`](/docs/skills/):
+
+```text
+Usa an-mod para guardar este cambio como mod y publicarlo.
+```
+
+`publish` muestra lo que va a compartir y pregunta antes de subirlo. Para hacer cada paso tú mismo, sigue el resto de la página.
+
+## Captura un solo cambio {#capture}
+
+Empieza con una copia de trabajo limpia de [Excalidraw del catálogo](/docs/mod-cli-manage/#source). Abre `packages/excalidraw/locales/en.json`. Cambia el valor de `exportImage` de `Export image...` a `Export drawing as image...` y guarda el archivo. No hagas commit del cambio.
+
+```bash
+npx an-mod@latest diff --base HEAD
+```
+
+Comprueba que solo haya cambiado una línea. El diff respecto al commit actual (`HEAD`) incluye tanto los cambios preparados para el commit como los que no lo están. Excluye los archivos sin seguimiento y la carpeta `.agent-native` del nivel superior.
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
+
+## Completa el paquete {#package}
+
+Deja exactamente tres archivos en `.agent-native/mods/clear-menu-label/`.
+
+- **mod.json** identifica la aplicación. Comprueba `app` (`excalidraw`), `target.repo` (`excalidraw/excalidraw`) y `target.subdir` (`.` para la raíz del repositorio).
+- **README.md** debe explicar cómo probar y deshacer el cambio.
+- **changes.patch** contiene el diff. Solo se permite añadir y modificar texto dentro de la carpeta de destino, hasta un máximo de 2 MiB.
+
+Sustituye estos campos en `mod.json`. Usa tu nombre público de autor. Conserva los demás campos generados, incluidos `schemaVersion` con valor 2 y `version` con valor 1.
+
+```json
+{
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
+  "metadata": {
+    "intent": "Clarify the image export command",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export drawing as image..."
+      }
+    ]
+  }
+}
+```
+
+Valida el paquete desde la raíz de la copia de trabajo.
+
+```bash
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
+```
+
+`validate` comprueba el formato. `add` busca el texto literal de `includes`. Usa `"checks": []` para omitir las comprobaciones de texto.
+
+## Prueba el mod {#test-the-mod}
+
+Desde la misma carpeta, prueba el mod en una segunda copia.
+
+```bash
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Abre el menú de arriba a la izquierda y busca **Export drawing as image...**. Detén la aplicación con **Ctrl+C**. Quita el mod y vuelve a abrir la copia de prueba para comprobar que reaparece **Export image...**.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Pulsa **Ctrl+C** de nuevo antes de continuar.
+
+## Comparte un enlace a un commit concreto {#share}
+
+Sustituye `owner/repo` por un repositorio de GitHub que controles.
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+Busca `planned` y el mismo `digest` (huella de los archivos) que en `validate`. Esta vista previa no contacta con GitHub. Comprueba que puedes hacer push al repositorio.
+
+Cuando quieras compartirlo, repite el comando sin `--dry-run`. `publish` muestra lo que va a compartir y pregunta `Publish this mod? [y/N]` antes de subir una rama nueva. En un script, añade `--yes`. Comparte la `url` devuelta para que tu equipo pueda [instalar ese commit exacto](/docs/mod-cli-manage/#github). Publicar en GitHub no envía el mod a Apps & Mods.
+
+Para actualizarlo, fusiona primero la rama con la rama predeterminada del repositorio de destino. Conserva `id` y `app` e incrementa el entero `version`.
+
+## Si algo sale mal {#if-something-goes-wrong}
+
+- `Package already exists` Abre el paquete existente. Volver a ejecutar `init` no actualiza su parche.
+- `Missing manifest text or intent` Rellena `title`, `summary`, `description`, `author` y `metadata.intent`.
+- `Supply a stable owner/repo/path destination` Incluye una carpeta después del nombre del repositorio y omite `@ref`.

@@ -1,0 +1,588 @@
+{
+  "units": {
+    "rev:syncthing:title": {
+      "h": "53ad3dae8d7f",
+      "t": "Syncthing レビュー 2027: Dropbox の代わりになる？"
+    },
+    "rev:syncthing:edition": {
+      "h": "ff2bd041bfde",
+      "t": "Mac版のSyncthing 2.2.0 · 2026年12月"
+    },
+    "rev:syncthing:intro": {
+      "h": "3b52e28264f3",
+      "t": "Syncthing は、自分のコンピューター同士でフォルダを直接同期します。費用はかかりません。ただし、**すべてのコンピューターがオフのときにファイルが必要になった場合**は利用できません。"
+    },
+    "rev:syncthing:choice": {
+      "h": "b4d00f71b4cd",
+      "t": "自分のデバイス間を同期できる無料のDropbox代替アプリ"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "Syncthing は、自分のコンピューター間でフォルダを同期します。Dropbox と違い、クライアントに送れるリンクはありません。"
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "フォルダを共有するにはどうすればよいですか？"
+    },
+    "rev:syncthing:body": {
+      "h": "d82b4fb1afb4",
+      "t": "**接続したい2台のパソコンから始めます。** それぞれのパソコンで、もう一方のデバイス ID を追加します。一方からフォルダを共有し、もう一方で承認して保存先を選びます。\n\nファイルをクライアントに届けるなら、Dropboxのほうが簡単です。MacではFinderからリンクをコピーでき、クライアントはブラウザで開けます。"
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**削除も編集と同じように同期されます。** 片方のコンピューターで写真を削除すると、もう片方からも消えることがあります。別途バックアップを取ってください。"
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "PDFを読むだけの人にデバイスのペアリングを求めるのは、かなり大変です。"
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "ea5133fb198f",
+      "t": "**Syncthingでは、各フォルダをどのデバイスに保存するか**、また変更を送り返せるデバイスを選べます。すべてのパソコンがオフのときに使えるオンライン上のコピーはなく、他の人に送るリンクもありません。"
+    },
+    "rev:syncthing:takeaway": {
+      "h": "fe1b3b04cb18",
+      "t": "自分のパソコン間でファイルを移動することが多く、それらを同時にオンラインにしておけるなら、**Syncthingに乗り換えましょう**。オンラインになる時間が重ならないことが多い場合は、ホームサーバーに最新のコピーを保存できます。\n\n購入が必要な場合は、費用も考慮してください。\n\nクライアントにリンクを送る、借りたパソコンでファイルを開く、ディスク容量を節約するためにオンライン専用フォルダが必要な場合は、**Dropboxを使い続けましょう**。\n\n乗り換える前に、オフラインで利用できるようにしたフォルダを1つ試してください。別のバックアップを用意し、変更を受け取るデバイスでバージョン管理を有効にします。"
+    },
+    "rev:syncthing:desc": {
+      "h": "31d0817689bc",
+      "t": "Syncthing は、自分のデバイス間でフォルダを無料で同期できます。両方のデバイスが同時にオンラインである必要があり、クライアントに送れる Dropbox のようなリンクはありません。"
+    },
+    "rev:syncthing:v.intro": {
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** は、自分のデバイス間でフォルダを直接同期し続けます。変更を反映させるには、両方のデバイスが同時にオンラインである必要があります。"
+    },
+    "rev:syncthing:v.good[0]": {
+      "h": "c803e199c7c8",
+      "t": "**ファイルはローカルに保存されます。** 各デバイスにそれぞれコピーが残ります。オフラインでファイルを編集し、あとから同期できます。"
+    },
+    "rev:syncthing:v.good[1]": {
+      "h": "177d6f42a3b1",
+      "t": "**ストレージは自分で用意します。** Syncthing は無料で、アカウントも必要ありません。保存容量はドライブの空き容量で決まり、ファイルは転送中に暗号化されると Syncthing は説明しています。"
+    },
+    "rev:syncthing:v.good[2]": {
+      "h": "dd35edaf9d13",
+      "t": "**ホームサーバーで最新のコピーを保管できます。** あるユーザーは、ファイルのバックアップも兼ねた中央のコンピューターを経由して同期していると話しています。"
+    },
+    "rev:syncthing:v.good[3]": {
+      "h": "d75968137976",
+      "t": "**どの編集内容を同期するかを選べます。** フォルダを、変更の受信のみで送信はしない設定にできます。"
+    },
+    "rev:syncthing:v.bad[0]": {
+      "h": "ed917a53064d",
+      "t": "**コンピューターが2台の場合、同期のタイミングが重要です。** デスクトップに変更が届く前にノートパソコンを閉じると、両方が再びオンラインになるまで同期されません。"
+    },
+    "rev:syncthing:v.bad[1]": {
+      "h": "4c90331681fa",
+      "t": "**クライアントにも接続済みのデバイスが必要です。** Syncthing では、承認したデバイスとフォルダを共有します。Dropbox なら、クライアントは登録せずに閲覧専用リンクを開けると説明しています。"
+    },
+    "rev:syncthing:v.bad[2]": {
+      "h": "b702bc69e452",
+      "t": "**削除も同期されます。** 保護したい各フォルダで、あらかじめファイルのバージョン管理を有効にしてください。削除を受け取ったデバイスに、復元用のコピーを残せます。"
+    },
+    "rev:syncthing:v.bad[3]": {
+      "h": "800d3495ec99",
+      "t": "**競合した編集の整理には手間がかかります。** 同期前に2台のデバイスで同じメモを変更すると、手作業で整理が必要なコピーが2つできることがあります。"
+    },
+    "rev:syncthing:slides[0].alt": {
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
+    },
+    "rev:syncthing:slides[0].clip.alt": {
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
+    },
+    "rev:syncthing:slides[1].alt": {
+      "h": "8551677208a8",
+      "t": "Syncthing の Earth from Above。Laptop と共有され、「Up to Date」と表示されています"
+    },
+    "rev:syncthing:slides[2].alt": {
+      "h": "15e4ee61c4f6",
+      "t": "Earth from Above フォルダの Ignore Patterns。「/Archive」と「*.tmp」が別々の行に表示されています"
+    },
+    "rev:syncthing:perf": {
+      "h": "eedc17126d17",
+      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。"
+    },
+    "rev:syncthing:method[0][0]": {
+      "h": "9f750f89f4b3",
+      "t": "スクリプトを使って、1台のMac上にSyncthing 2.2.0のローカルコピーを2つセットアップしました。共有した3つのフォルダのうち1つで、無視ルールを確認しました。\n\nSyncthingには、キャプションファイルと削除したJPEGのそれぞれについて、バージョンが1つ表示されました。どちらのファイルも復元していません。\n\n機能表は、SyncthingのドキュメントとDropboxのヘルプページ、料金ページを参考にしています。"
+    },
+    "rev:syncthing:method[1][0]": {
+      "h": "6dc611a2e4d9",
+      "t": "Syncthing の説明: "
+    },
+    "rev:syncthing:method[1][1]": {
+      "h": "01b481217c63",
+      "t": "デバイスをペアリングしてフォルダを共有する"
+    },
+    "rev:syncthing:method[1][2]": {
+      "h": "2bac7607784b",
+      "t": "方法、および"
+    },
+    "rev:syncthing:method[1][3]": {
+      "h": "8037dcf9117f",
+      "t": "変更を送信できるデバイスを制限する"
+    },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "方法。"
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Syncthing が"
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "競合した編集"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "古いバージョン"
+    },
+    "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": "をどう扱うか、また Dropbox が"
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "競合したコピー"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "削除されたファイル"
+    },
+    "rev:syncthing:method[2][8]": {
+      "h": "cdb4ee2aea69",
+      "t": "をどう扱うかをご覧ください。"
+    },
+    "rev:syncthing:method[3][0]": {
+      "h": "1a163a33a171",
+      "t": "画像：1台のMac上にあるSyncthingの2つのコピーを示しています。名前はStudio（Studio Macとして表示）とLaptopです。Studio Macの1つのフォルダに無視ルールを設定しました。Archiveサブフォルダと.tmpファイルは、そのコピーに残りました。\n\nCaptions.txtの3つの項目は、最初の同期と、その後の2回の編集を示しています。どちらのファイルも復元していません。\n\nLaptopの受信専用フォルダに下書きを追加しました。追加から11秒後、その下書きはStudioにありませんでした。"
+    },
+    "rev:syncthing:compat.heading": {
+      "h": "65663ba70e12",
+      "t": "Dropbox からフォルダを移す"
+    },
+    "rev:syncthing:compat.body": {
+      "h": "6e66cb422ff7",
+      "t": "**まずファイルをオフラインで利用できるようにします。** Mac の Dropbox で「Make available offline」を選び、ダウンロードが完了してからフォルダをコピーしてください。"
+    },
+    "rev:syncthing:compat.evidence": {
+      "h": "3b763526f426",
+      "t": "オフラインでのアクセスに関する Dropbox の説明"
+    },
+    "rev:syncthing:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移すもの"
+    },
+    "rev:syncthing:compat.table.takeaway": {
+      "h": "f718778a9e38",
+      "t": "**Dropboxのフォルダを1つコピーして、解約する前にSyncthingを1週間試してみましょう。**"
+    },
+    "rev:syncthing:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:syncthing:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:syncthing:compat.table.row[0].c[0]": {
+      "h": "8b40439cd234",
+      "t": "先にコピーする"
+    },
+    "rev:syncthing:compat.table.row[0].c[1]": {
+      "h": "df5b8180a23b",
+      "t": "フォルダを Dropbox の外にコピーし、そのコピーを Syncthing で2台のコンピューター間に共有します。"
+    },
+    "rev:syncthing:compat.table.row[1].c[0]": {
+      "h": "b574266f7183",
+      "t": "編集と削除が同期された"
+    },
+    "rev:syncthing:compat.table.row[1].c[1]": {
+      "h": "995a36c5d5ac",
+      "t": "キャプションへの編集と削除されたJPEGはもう一方のコピーに届きました。速度テストでは、2台のMac間でもファイルが同期されました。"
+    },
+    "rev:syncthing:compat.table.row[2].c[0]": {
+      "h": "7bba6ab20633",
+      "t": "もう片方のコピーには反映されなかった"
+    },
+    "rev:syncthing:compat.table.row[2].c[1]": {
+      "h": "f5772b500b39",
+      "t": "受信専用フォルダはローカルの編集を送り返さずに変更を受け取れます。**新しい下書きは11秒後でももう一方のコピーにありませんでした。**"
+    },
+    "rev:syncthing:compat.table.row[3].c[0]": {
+      "h": "8f39e7d7882e",
+      "t": "バージョン管理は事前に有効にする必要がある"
+    },
+    "rev:syncthing:compat.table.row[3].c[1]": {
+      "h": "8716b1f83940",
+      "t": "受信側デバイスで各フォルダのバージョン管理をオンにしてください。自身の削除は保存されません。\n\nSyncthingは削除されたJPEGの古いコピーを一覧に表示しましたが、**復元は試していません**。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
+      "h": "4bb78a869825",
+      "t": "ノートパソコンがスリープ中でも同期できますか？"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
+      "h": "a9cfccb01743",
+      "t": "**直接転送するには、両方のコンピューターが同時にオンラインである必要があります。** ノートパソコンがスリープしている間にデスクトップで写真を編集したら、ノートパソコンが写真を受け取れるまでデスクトップを起動したままにしてください。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "t": "Studio Mac での最近の変更。Captions.txt の3件と Red Dunes.jpg の削除"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "t": "1台のMacに2つのコピー"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+      "h": "3873550876b2",
+      "t": "Hacker News のある Syncthing ユーザーは、自宅のサーバーを常時オンラインにしていると話しています。サーバーにコピーを置いて電源を入れたままにしておけば、デスクトップとノートパソコンはそれぞれ別のタイミングで接続できます。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
+      "h": "80e96d1b1d54",
+      "t": "Dropbox では、アップロードしたコピーはパソコンをシャットダウンした後もオンラインで利用できます。自宅でサーバーを動かし続ける必要はありません。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.heading": {
+      "h": "eba8e955e3dd",
+      "t": "2人で同じファイルを編集できますか？"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[0].t[0]": {
+      "h": "1833ae3ab871",
+      "t": "**Syncthing は、1つのドキュメントを一緒に編集する用途には向いていません。**2人で同じファイルを編集できますが、変更内容を自分たちでまとめる必要がある場合があります。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
+      "h": "15c863350f72",
+      "t": "**同期前に変更があると、両方のコピーが残ります。** どちらかのファイル名に「sync-conflict」がないか確認し、もう一方のコピーと比べます。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
+      "h": "49256621b149",
+      "t": "あるObsidianユーザーは、競合したノートを手作業で整理したと説明しています。Dropboxも、2人がオフラインで編集した場合に同じ問題が起きると説明しています。競合したコピーを整理する必要があります。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
+      "h": "391dee7211d4",
+      "t": "削除したファイルを復元できますか？"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
+      "h": "c97792800b34",
+      "t": "**事前にバージョン管理を有効にしている場合に限ります。** デバイスが変更を受け取ると、古いコピーを保存できます。初期設定ではオフで、デバイスごと、フォルダごとに設定します。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "t": "Staggered File Versioning。最大保存期間は365日、クリーンアップ間隔は3,600秒"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "t": "バージョン管理の設定"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "t": "Restore Versions に Captions.txt と Red Dunes.jpg が表示され、どちらも選択されていない"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "t": "Restore Versions"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "e1a8a89a5dca",
+      "t": "デスクトップで写真を削除したら、ノートパソコンで確認してください。削除が届いた時点でノートパソコンのバージョン管理が有効になっていれば、写真が残っている場合があります。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "82c9eba88705",
+      "t": "デスクトップでは、自分で削除したファイルのコピーは保存されません。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[4].t[0]": {
+      "h": "a3759f5b1e4e",
+      "t": "Dropboxによると、無料のBasicプランでは、削除したファイルが自動的に30日間保存されます。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
+      "h": "547ab142d584",
+      "t": "一方のコピーから変更が送られないようにできますか？"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
+      "h": "3fcd7c02434e",
+      "t": "受信専用フォルダーは、他のコンピューターからの更新を受け付けますが、編集内容はローカルに留めます。同じ Mac で動作する2つのコピーのうち1つに下書きを追加しました。11 秒後、もう一方のコピーにはまだその下書きがありませんでした。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
+      "h": "7c3dbcdda673",
+      "t": "受信のみモードの Earth from Above。ローカルで追加した項目が1つあり、もう一方のデバイスとして Studio Mac が表示されている"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
+      "h": "05aa4d718b6f",
+      "t": "Syncthing はその下書きをローカルの追加としてマークしました。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
+      "h": "86695a0ef4fb",
+      "t": "**受信のみのフォルダにも削除は反映されます。**送信側のデバイスでファイルを削除すると、受信のみのコピーからも消えます。別途バックアップを保存してください。"
+    },
+    "rev:syncthing:qa[0][0]": {
+      "h": "db3231532e68",
+      "t": "Syncthing は安全ですか？"
+    },
+    "rev:syncthing:qa[0][1]": {
+      "h": "aaa1dc215a3c",
+      "t": "**Syncthingによると、ペアリングしたデバイス間の転送は暗号化されます。** ファイルは各パソコンにも保存されるため、そこでフォルダを開ける人はファイルを読めます。"
+    },
+    "rev:syncthing:qa[0][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "rev:syncthing:qa[1][0]": {
+      "h": "348790117739",
+      "t": "スマートフォンでも使えますか？"
+    },
+    "rev:syncthing:qa[1][1]": {
+      "h": "ea04bce3a1c0",
+      "t": "**Android または iPhone ではコミュニティアプリを使用してください。** Syncthing は各スマートフォン向けの選択肢を掲載しています。モバイルでの同期は確認していません。"
+    },
+    "rev:syncthing:qa[1][2]": {
+      "h": "73efabd370a7",
+      "t": "Syncthing のコミュニティアプリ一覧"
+    },
+    "rev:syncthing:qa[2][0]": {
+      "h": "3e18d7a314fd",
+      "t": "ノートパソコンに置かないフォルダを設定できますか？"
+    },
+    "rev:syncthing:qa[2][1]": {
+      "h": "86df826f4ddc",
+      "t": "**はい。そのフォルダは共有しないでください。** または、スキップするファイルのルールを追加します。"
+    },
+    "rev:syncthing:qa[2][2]": {
+      "h": "05d6dd4e5d1f",
+      "t": "ファイルを無視するルール"
+    },
+    "rev:syncthing:qa[3][0]": {
+      "h": "f6fb4c5ca7a1",
+      "t": "自宅以外でも使えますか？"
+    },
+    "rev:syncthing:qa[3][1]": {
+      "h": "05372d7da917",
+      "t": "**はい。リレー経由でできます。** Syncthingによると、デバイスが直接接続できない場合、リレーを使って暗号化されたファイルを転送できます。どちらのデバイスもオンラインである必要があります。"
+    },
+    "rev:syncthing:qa[3][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing のよくある質問"
+    },
+    "rev:syncthing:qa[4][0]": {
+      "h": "83e3969b8a95",
+      "t": "Syncthing をバックアップの代わりにできますか？"
+    },
+    "rev:syncthing:qa[4][1]": {
+      "h": "4ebae3ea625e",
+      "t": "**いいえ。** ファイルを削除すると、他のデバイスからも削除されることがあります。ファイルのバージョン管理を有効にしていても、別途バックアップを保管してください。"
+    },
+    "rev:syncthing:qa[4][2]": {
+      "h": "84063d79ca79",
+      "t": "バックアップに関する Syncthing のアドバイス"
+    },
+    "rev:syncthing:rep:fb[0].love": {
+      "h": "e7524594ba0b",
+      "t": "**手軽なフォルダ同期。** 長年のユーザーが何年も安定した同期を報告しています。"
+    },
+    "rev:syncthing:rep:fb[0].miss": {
+      "h": "7e45d1e6c0f9",
+      "t": "**常時稼働するデバイス**があれば、同じノートの編集内容が競合したときに整理する手間も減ります。"
+    },
+    "rev:syncthing:rep:fb[0].q[0].text": {
+      "h": "5b85fea21cf1",
+      "t": "これまで問題は一度もありません。この設定を何年も使い続けています"
+    },
+    "rev:syncthing:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:syncthing:rep:fb[0].q[1].text": {
+      "h": "eb4094cf91db",
+      "t": "ほとんど手間がかかりません"
+    },
+    "rev:syncthing:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "rev:syncthing:rep:fb[0].q[2].text": {
+      "h": "52e690852c57",
+      "t": "同期するには少なくとも2台のマシンが起動している必要がありますが、自宅にサーバーがあれば問題ありません"
+    },
+    "rev:syncthing:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:syncthing:rep:fb[0].q[3].text": {
+      "h": "7abda04219a6",
+      "t": "定期的に競合しますが、手作業で対処しています"
+    },
+    "rev:syncthing:rep:fb[0].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox の Basic プランでは2 GBを無料で利用できます。1人向けの Plus には2 TBが含まれ、米国の通常料金は月額 $11.99、年払いでは月額 $9.99です。2026年12月確認。"
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox のおすすめ代替サービス"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "ウェブブラウザで開いた Dropbox フォルダ。チームフォルダ、ピンクのハイビスカスの写真、PDFが表示されている"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac の Dropbox で、空き容量を増やすためにフォルダをオンラインに移動している"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox で右クリックから共有"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox で削除したファイルを復元"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "eedc17126d17",
+      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。"
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "436e9a7f1f6e",
+      "t": "2026年12月27日に、同じネットワーク上の2台のM4 Mac mini間で、macOS 26.6.2から27.2へファイルを同期しました。各保存は、2台目のMacに完全で同一のコピーがそろうまでを計測しました。すべてのファイルはSHA-256チェックサムで確認しました。20フォルダに16 KiBのファイルを400個、256 MiBのファイル1個、およびそのファイルの中央部分への8 MiBの変更を使用しました。順序はローテーションし、3ラウンドの中央値を採用しています。インターネット回線は上り約750 Mbps、下り775 Mbpsから845 Mbpsでした。"
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0は直接接続しました。同期前のデフォルトの待機時間、約10秒が含まれます。Dropbox Basic 283.4.6250とGoogle Drive 135.0はサーバーを使用しました。Driveはファイルをストリーミングするため、開いたときにダウンロードする時間も含まれます。これらの時間はネットワークの経路の影響を受けます。"
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "5回の計測で、400個のファイルの同期にかかった時間はSyncthingが12.0～13.9秒、Nextcloudが32.4～55.8秒でした。1 GiBのファイルはSyncthingが15.6～18.4秒、Nextcloudが30.1～54.1秒でした。編集後はSyncthingが15.94～15.96秒、Nextcloudが28.6～52.6秒でした。"
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400個のファイル"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiBのファイル"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiBの編集"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "どちらも既存のファイルを同期します。共有リンク、古いバージョン、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox のリリースノートにはウェブサイトや管理ツールの変更も含まれているため、デスクトップ同期アプリの更新状況を1年分すべて確認できませんでした。"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "どちらも既存のファイルを同期します。共有リンク、古いバージョン、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic では30日間です。Syncthing：有効にすると、ほかのデバイスからの変更のみが保存されます。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：フォルダのリンクは閲覧とダウンロードのみ可能にできます。Syncthing：フォルダを Send Only に設定すると、ペアリング済みデバイスからの変更が自分のコピーに反映されません。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：ルールのリストで設定します。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox が推奨する Mac 版にはありません。Syncthing：パソコン同士が直接同期します。"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "私の使い方では、Dropbox で使っていた方法と 1:1 で置き換えられます。異なるマシン間で継続的に同期されるファイルディレクトリで、定期的なスナップショットバックアップが得られる耐久性のある中央コピーがあります。"
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "実際は Dropbox から Syncthing に移行しました。Syncthing の方が信頼性が高いと感じたためです。Dropbox はデスクトップ機同士でも時折不要な競合を作り出すためです。"
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "Syncthing が大好きです。1 年以上、すべての作業をサーバーにバックアップするのに使っていて、問題はありませんでした。もちろん、バカな iPad で実行しようとしたときを除いては"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "SyncThing では iCloud Drive よりはるかに多くの同期競合が発生します。"
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "Syncthing の設定ミスで、随分前に FFVI と Symphony of the Night のセーブを失ってしまい、本当に精神的に回復していません"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Syncthing の Workshop Notes フォルダーの最近の変更で、Desk Mac の meeting-notes.md と、競合するコピー meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（Studio Laptop から）の両方が一覧表示されています"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近の変更"
+    }
+  }
+}

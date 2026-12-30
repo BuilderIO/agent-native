@@ -207,6 +207,11 @@ export function setBuildState(
 ): void {
   elements.forEach((element, index) => {
     if (!element) return;
+    // Play clones the editor canvas without the step markers that Present
+    // adds before mounting. The visibility rule needs both attributes.
+    if (!element.hasAttribute("data-pstep")) {
+      element.setAttribute("data-pstep", String(index));
+    }
     const click = steps[index]?.click ?? Number.POSITIVE_INFINITY;
     const reached = click <= buildStep;
     const seen = previousStep !== null && click <= previousStep;

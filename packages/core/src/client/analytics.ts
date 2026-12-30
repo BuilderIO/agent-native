@@ -62,6 +62,7 @@ import { installAgentChatPageLeaveTracking } from "./chat/page-leave-telemetry.j
 import {
   consentAllowsNow,
   consentDecision,
+  flushHeldConsentDecisions,
   getConsentChoice,
   whenConsentAllows,
   whenConsentDecided,
@@ -73,6 +74,7 @@ export {
   clearAnalyticsSessionId,
   setAnalyticsSessionId,
 } from "./analytics-session.js";
+export { getAnalyticsPageLoadId };
 import {
   fetchAgentEngineStatus,
   fetchAuthSessionStatus,
@@ -166,6 +168,8 @@ type GetDefaultProps = (
 type PageviewTrackingState = {
   installed: boolean;
   lastPageviewKey: string | null;
+  /** Pageviews scheduled but not yet emitted; flushed when the page hides. */
+  pendingPageviews?: PageviewSnapshot[];
   webVitalsInstalled?: boolean;
   webVitals?: WebVitalsController | null;
 };
@@ -2664,7 +2668,16 @@ function schedulePageview(reason: string): void {
     void stopSessionReplay("local-plan-privacy");
   }
   const snapshot = snapshotPageview(reason);
-  const run = () => emitPageview(snapshot);
+  const pageviewState = getPageviewTrackingState();
+  (pageviewState.pendingPageviews ??= []).push(snapshot);
+  const run = () => {
+    const pending = pageviewState.pendingPageviews;
+    if (pending) {
+      const index = pending.indexOf(snapshot);
+      if (index !== -1) pending.splice(index, 1);
+    }
+    emitPageview(snapshot);
+  };
   const deferredBootRefresh =
     _llmConnectionBootRefresh && !_llmConnectionStatus
       ? _llmConnectionBootRefresh
@@ -2741,6 +2754,19 @@ function installPageviewTracking(): void {
     syncTrackingContentCaptureForLocation();
     state.webVitals?.navigate("push");
     schedulePageview("popstate");
+  });
+
+  // A pageview still waiting on startup context (the boot refresh, the auth
+  // session, replay start) dies with the page unless it goes now: a fast
+  // redirect to sign-in is exactly the navigation that follows it. Flushing
+  // held consent decisions after emitting covers events queued during this
+  // same pagehide, too late for the consent module's own listener.
+  window.addEventListener("pagehide", () => {
+    const pending = getPageviewTrackingState().pendingPageviews;
+    if (pending?.length) {
+      for (const snapshot of pending.splice(0)) emitPageview(snapshot);
+    }
+    flushHeldConsentDecisions();
   });
 }
 

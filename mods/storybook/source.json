@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "storybook",
+  "name": "Storybook",
+  "kind": "electron-local-storybook-tab",
+  "license": {
+    "spdx": "MIT",
+    "note": "Connects directly to the user's running local Storybook instance and includes CSF3 starter story examples. Never runs package scripts or launches arbitrary servers."
+  },
+  "isolation": {
+    "ephemeralSession": true,
+    "autoScanPorts": false,
+    "autoRunScripts": false,
+    "loopbackOnly": true,
+    "preload": false
+  },
+  "mods": [
+    {
+      "id": "story-jump",
+      "name": "Quick Story Jump"
+    },
+    {
+      "id": "viewport-bar",
+      "name": "Responsive Viewport Bar"
+    }
+  ]
+}

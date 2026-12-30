@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "df15c04f5a5e423a0b779385dbc82a53e460c421",
+    "syncCommit": "d0f4f0061a3e867d89fd177eac33be9286bdc440",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -218,7 +218,7 @@
       {
         "file": "packages/core/src/agent/production-agent.ts",
         "name": "invokeAction",
-        "sha256": "56c76e786c209b83e122550c8bcb11aa2e6253f81fc1755d8ef027cdbf2c983f"
+        "sha256": "04b3c0259f5a7d2b9c046198e13c8e46f7418ecd02463d8bc4b80178853e8dd1"
       },
       {
         "file": "packages/core/src/jobs/background-automation-runner.ts",

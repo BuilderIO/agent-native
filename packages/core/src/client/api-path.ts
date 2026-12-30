@@ -418,13 +418,40 @@ export function appHomePath(): string {
   const appsJson =
     env?.VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON ??
     env?.AGENT_NATIVE_WORKSPACE_APPS_JSON;
+  const homePath =
+    typeof projected === "string" ? projected : serverConfiguredHomePath();
   return resolveAppHomePath(
     {
-      ...(typeof projected === "string" ? { homePath: projected } : {}),
+      ...(homePath === undefined ? {} : { homePath }),
       ...(typeof workspaceId === "string" ? { workspaceId } : {}),
     },
     typeof appsJson === "string" ? { appsJson } : undefined,
   );
+}
+
+/**
+ * A route loader such as the templates' `_index` runs in the server process,
+ * where there is no window projection. Without this, every SSR entry ignored
+ * `defineAppConfig({ app: { homePath } })` and redirected to `/home`. Importing
+ * the config store here would bundle it into the browser, so this reads the
+ * store's process-global layers (app over legacy, as `getAppConfig` merges).
+ */
+function serverConfiguredHomePath(): string | undefined {
+  if (typeof window !== "undefined") return undefined;
+  const layers = (
+    globalThis as typeof globalThis & {
+      __agentNativeAppConfig?: {
+        layers?: Partial<
+          Record<string, { app?: { homePath?: unknown } } | undefined>
+        >;
+      };
+    }
+  ).__agentNativeAppConfig?.layers;
+  for (const layer of [layers?.app, layers?.legacy]) {
+    const homePath = layer?.app?.homePath;
+    if (typeof homePath === "string") return homePath;
+  }
+  return undefined;
 }
 
 function workspaceAppMountPaths(): Set<string> | null {

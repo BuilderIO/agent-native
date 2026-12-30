@@ -21,12 +21,21 @@ description: "每次部署獨立 Agent-Native 應用程式都要遵循的步驟�
 | --------------------------------------------------------- | ------------------------------------ |
 | [Node.js](/docs/node-js)                                  | 由你管理的伺服器，例如虛擬機器       |
 | [Docker](/docs/docker)                                    | 由你管理的伺服器或容器主機上的容器   |
+| [Render](/docs/render)                                    | Render 從你的 Git 存放庫建置的服務   |
 | [Vercel](/docs/vercel)                                    | Vercel 的代管服務，不需要管理伺服器  |
 | [Netlify](/docs/netlify)                                  | Netlify 的代管服務，不需要管理伺服器 |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare 的網路，不需要管理伺服器  |
 
 如果你想完全掌控執行應用程式的機器，請選擇 Node.js 或 Docker。如果你希望由主機替你執行
-應用程式，並為它提供一個支援 HTTPS 的公開網址，請選擇 Vercel、Netlify 或 Cloudflare Workers。
+應用程式，並為它提供一個支援 HTTPS 的公開網址，請選擇 其他任一平台。
+
+我們也提供 [Koyeb](/docs/koyeb)、[Deno Deploy](/docs/deno-deploy)、[AWS Amplify](/docs/aws-amplify)、[AWS Lambda](/docs/aws-lambda) 和 [Azure Static Web Apps](/docs/azure-static-web-apps) 的指南。
+
+<Callout tone="warning">
+
+在預設設定下，任何開啟 Chat 應用程式的人都能建立帳戶。如果應用程式僅供團隊使用，請在分享網址前[限制註冊](/docs/administered-deployments#close-signup-and-organization-creation)。
+
+</Callout>
 
 ## 每次部署都要遵循的步驟 {#the-steps-every-deployment-follows}
 
@@ -59,7 +68,7 @@ description: "每次部署獨立 Agent-Native 應用程式都要遵循的步驟�
 ### 步驟 3：遷移 {#step-3-migrate}
 
 遷移會在你的資料庫中建立和更新應用程式所需的資料表。請在第一次造訪之前針對正式環境資料庫
-執行它，並在每次升級之後再執行一次：
+執行它，並在每次升級之後再執行一次。請在執行下列指令的終端機中設定 `DATABASE_URL`：
 
 ```bash
 pnpm migrate:production
@@ -70,12 +79,12 @@ pnpm migrate:production
 
 ### 步驟 4：建置 {#step-4-build}
 
-為你的主機建置應用程式。每篇指南都會設定 `NITRO_PRESET`，讓建置產生該主機預期的格式，
+為你的主機建置應用程式。大多數指南會設定 `NITRO_PRESET`，讓建置產生該主機預期的格式，
 例如 `node`、`vercel`、`netlify` 或 `cloudflare_module`。
 
 ### 步驟 5：部署 {#step-5-deploy}
 
-啟動或上傳建置。在 Node.js 和 Docker 上，你需要自行啟動伺服器或容器。在 Vercel、Netlify
+啟動或上傳建置。在 Node.js 和 Docker 上，你需要自行啟動伺服器或容器。在 Render 上，你需要連接 Git 存放庫。在 Vercel、Netlify
 和 Cloudflare Workers 上，命令列工具會上傳建置並輸出應用程式的公開網址。
 
 <Callout tone="warning">
@@ -93,6 +102,20 @@ pnpm migrate:production
 - 你可以建立帳號並登入。
 - 你建立的資料在重新載入頁面後仍然存在。
 - 應用程式使用的所有 OAuth 登入或 webhook 都指向該公開網址。
+
+## 先測試正式環境伺服器 {#test-the-production-server-locally}
+
+在付費購買代管服務前，你可以先在自己的電腦上執行正式版本。請另外準備一個空的 PostgreSQL 資料庫，用它的連線字串取代範例中的網址。在應用程式資料夾中開啟新的終端機，執行下列指令：
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+開啟 `http://127.0.0.1:3000`，使用測試資料建立帳戶。在終端機按 **Ctrl+C** 即可停止伺服器。這個密鑰僅供測試使用。
 
 ## 接下來呢 {#whats-next}
 

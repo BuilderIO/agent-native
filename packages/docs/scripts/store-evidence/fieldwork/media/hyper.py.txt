@@ -1,0 +1,8 @@
+import os,time,subprocess,json,pathlib
+root=pathlib.Path('../runtime').resolve()
+env=dict(os.environ,HOME=str(root/'profile'),DO_NOT_TRACK='1',HYPERFRAMES_NO_TELEMETRY='1',HYPERFRAMES_BROWSER_PATH=os.environ['CHROME'],PUPPETEER_EXECUTABLE_PATH=os.environ['CHROME'])
+for i in range(1,4):
+ t=time.perf_counter()
+ r=subprocess.run([root/'node_modules/.bin/hyperframes','render','scene','--fps','24','--workers','1','-o',f'hyper-{i}.mp4'],env=env,capture_output=True,text=True,timeout=180)
+ json.dump(dict(ms=(time.perf_counter()-t)*1000,exit=r.returncode),open(f'hyper-{i}.json','w'))
+ if r.returncode: print((r.stdout+r.stderr)[-1200:]);break

@@ -1,6 +1,6 @@
 ---
 title: "Agent-Native Code UI"
-description: "Erstellen und passen Sie Agent-Native-Codeoberflächen mit dem gemeinsam genutzten UI-Paket, der Desktop-Host-Bridge und dem CLI-Run-Store an."
+description: "Erstellen und passen Sie Agent-Native Codeoberflächen mit dem gemeinsam genutzten UI-Paket, der Desktop-Host-Bridge und dem CLI-Run-Store an."
 ---
 
 # Agent-Native Code UI
@@ -94,7 +94,7 @@ Es gibt drei Ebenen:
 
 </Diagram>
 
-Die aktuelle Aufteilung ist absichtlich konvergierend: Die Standard-Agenten-Seitenleiste und die Agenten-Teams werden im zentralen `run-manager`-Lebenszyklus ausgeführt, während Agent-Native-Code lokale, lang laufende Sitzungen verwendet, die durch den dateibasierten Code-Ausführungsspeicher und das gemeinsame Controller-Vokabular für die Hintergrundausführung unterstützt werden.
+Die aktuelle Aufteilung ist absichtlich konvergierend: Die Standard-Agenten-Seitenleiste und die Agenten-Teams werden im zentralen `run-manager`-Lebenszyklus ausgeführt, während Agent-Native Code lokale, lang laufende Sitzungen verwendet, die durch den dateibasierten Code-Ausführungsspeicher und das gemeinsame Controller-Vokabular für die Hintergrundausführung unterstützt werden.
 
 Das gemeinsam genutzte UI ist hostgesteuert. Es weiß nicht, ob es in Electron, einer Browservorlage oder einer künftig gehosteten Shell ausgeführt wird. Hosts stellen eine `CodeAgentsHost`-Implementierung bereit.
 
@@ -122,7 +122,7 @@ export function CodeSurface() {
 }
 ```
 
-Hosts können Ausführungsquellen in derselben Liste mischen. Lokale Agent-Native-Codesitzungen
+Hosts können Ausführungsquellen in derselben Liste mischen. Lokale Agent-Native Codesitzungen
 kann neben Agent Teams oder anderen im Hintergrund ausgeführten Adaptern angezeigt werden, solange jeder
 normalisiert sich zu `CodeAgentRun`. Wenn ein Host `sourceLabel` bereitstellt,
 `source` oder `kind`, der Hub rendert eine kleine Quellbezeichnung wie „Lokaler Code“
@@ -145,7 +145,7 @@ Diese Trennung ist wichtig. Der UI kann von Vorlagen wiederverwendet werden, die
 
 ## Codex CLI Auth {#codex-cli-auth}
 
-Agent-Native-Code kann ein lokales Codex CLI-Login anstelle eines OpenAI API-Schlüssels verwenden.
+Agent-Native Code kann ein lokales Codex CLI-Login anstelle eines OpenAI API-Schlüssels verwenden.
 Installieren Sie Codex CLI auf Ihrem `PATH`, melden Sie sich einmal an und starten Sie dann Desktop oder
 Code UI, wenn es bereits geöffnet war:
 
@@ -191,7 +191,7 @@ dateigestützter Ausführungsspeicher und Executor, der vom CLI verwendet wird.
 
 ## CLI Laufkontrollen
 
-Der CLI der obersten Ebene verhält sich wie der Claude-Code oder der Codex:
+Der CLI der obersten Ebene verhält sich wie Claude Code oder Codex:
 
 ```bash
 npx @agent-native/core@latest
@@ -275,7 +275,7 @@ Adaptergestützte Hosts können auch Quellmetadaten anhängen:
 
 ## Store ausführen
 
-Lokale Agent-Native-Codeausführungen werden gespeichert unter:
+Lokale Agent-Native Codeausführungen werden gespeichert unter:
 
 ```text
 ~/.agent-native/code-agents
@@ -309,7 +309,7 @@ Browser-Hosts sollten einen ordnungsgemäßen `openTerminal`-Fehler zurückgeben
 
 ## Gemeinsamer Komponist
 
-Agent-Native-Code verwendet dasselbe `AgentComposerFrame` + `PromptComposer` /
+Agent-Native Code verwendet dasselbe `AgentComposerFrame` + `PromptComposer` /
 `TiptapComposer`-Stack wurde aus `@agent-native/toolkit/app/chat/composer` als
 Framework-Agent-Seitenleiste. Verzweigen Sie kein separates
 Textbereich, Codierungstool-Auswahl, Upload-Auswahl, Sprachschaltfläche, Modellauswahl oder Enter-to-Submit
@@ -323,7 +323,7 @@ ist für die Lauferstellung, die Transkripte und die Nachbereitung verantwortlic
 
 ## Gemeinsame Codierungstools
 
-Der Sidebar-Entwicklungsagent und der Agent-Native-Code verwenden beide dasselbe Minimum
+Der Sidebar-Entwicklungsagent und der Agent-Native Code verwenden beide dasselbe Minimum
 Coding-Tool-Profil: `bash`, `read`, `edit` und `write`. `bash` ist die Standardeinstellung
 zum Auflisten/Durchsuchen von Dateien, Ausführen von Tests und Aufrufen von Projekt-CLIs; `read`
 zeigt zeilennummerierte Dateiabschnitte; `edit` wendet exakte Textersetzungen an; und
@@ -379,7 +379,7 @@ Projekt skills live in:
 .agents/skills/*/SKILL.md
 ```
 
-Wenn der Host `listCodePacks` implementiert, zeigt der gemeinsam genutzte UI Projektbefehle und skills in der Schiene an. Befehlszeilen fügen `/<command>` ein, und Fertigkeitszeilen fügen eine fokussierte Eingabeaufforderung „Verwenden Sie die Fertigkeit `<skill>`…“ ein, damit die Schiene umsetzbar bleibt. Die integrierten Slash-Ziele `/migrate` und `/audit` bleiben für die globalen Agent-Native-Codesteuerelemente reserviert, ebenso wie Run-Control-Namen wie `status` und `resume` – das sind Unterbefehle, die ohne Schrägstrich aufgerufen werden (`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`), keine Slash-Ziele.
+Wenn der Host `listCodePacks` implementiert, zeigt der gemeinsam genutzte UI Projektbefehle und skills in der Schiene an. Befehlszeilen fügen `/<command>` ein, und Fertigkeitszeilen fügen eine fokussierte Eingabeaufforderung „Verwenden Sie die Fertigkeit `<skill>`…“ ein, damit die Schiene umsetzbar bleibt. Die integrierten Slash-Ziele `/migrate` und `/audit` bleiben für die globalen Agent-Native Codesteuerelemente reserviert, ebenso wie Run-Control-Namen wie `status` und `resume` – das sind Unterbefehle, die ohne Schrägstrich aufgerufen werden (`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`), keine Slash-Ziele.
 
 Erstellen Sie keine separate Slash-Befehls-Registrierung für einen neuen Code-Host. Projekt
 Befehle und skills werden von `.agents/commands/*.md` und
@@ -399,31 +399,31 @@ Rest von Agent-Native:
 - Verwenden Sie `agent-teams` / `spawnTask()`, wenn der UI Arbeit an a delegiert
   Hintergrund-Subagent aus einem normalen App-Chat.
 
-Fügen Sie keinen parallelen Hintergrundagenten-Läufer hinzu, nur weil eine neue Oberfläche einen benötigt
-anderes Layout. Bauen Sie einen Host-Adapter oder einen UI-Steckplatz auf dem gemeinsam genutzten
-Run-Manager Foundation stattdessen.
+Fügen Sie keinen parallelen Hintergrundagenten-Runner hinzu, nur weil eine neue Oberfläche ein
+anderes Layout benötigt. Bauen Sie stattdessen einen Host-Adapter oder einen UI-Slot auf der gemeinsamen
+Run-Manager-Grundlage.
 
 ## Follow-ups
 
 Follow-ups zu aktiven Läufen unterstützen zwei Bereitstellungsmodi:
 
-- Durch Drücken der Eingabetaste oder Klicken auf „Senden“ wird eine sofortige Steuerungsaufforderung aufgezeichnet, die
-  aktiver Läufer wendet sich am nächsten sicheren Fortsetzungspunkt an.
-- Durch Drücken von Cmd+Enter unter macOS oder Strg+Enter an anderer Stelle wird die Eingabeaufforderung zur Ausführung in die Warteschlange gestellt
-  nachdem die aktuelle Runde beendet ist.
+- Durch Drücken der Eingabetaste oder Klicken auf „Senden“ wird ein sofortiger Steuerungs-Prompt aufgezeichnet, den der
+  aktive Runner am nächsten sicheren Fortsetzungspunkt anwendet.
+- Durch Drücken von Cmd+Enter unter macOS oder Strg+Enter auf anderen Systemen wird der Prompt in die Warteschlange gestellt
+  und nach dem Ende der aktuellen Runde ausgeführt.
 
 Inaktive Läufe behalten das kompatible Verhalten bei: Das Follow-up wird angehängt und der Lauf wird sofort fortgesetzt.
 
-Dadurch erhält Code die gleiche benutzerorientierte bidirektionale Nachrichtenform wie Agent Teams:
-Der Benutzer kann weiterhin mit der aktiven Arbeit kommunizieren, aber die Ausführung verbraucht nur diese
-Nachricht an einem sicheren Fortsetzungspunkt. Wenn ein Läufer nicht sofort steuern kann, dann
-Die Nachverfolgung muss als Arbeit in der Warteschlange bestehen bleiben, anstatt sie zu verwerfen oder zu beschleunigen.
+Dadurch erhält Code dieselbe bidirektionale Nachrichtenform wie Agent Teams:
+Der Benutzer kann weiter mit der laufenden Arbeit sprechen, aber die Ausführung übernimmt diese
+Nachricht nur an einem sicheren Fortsetzungspunkt. Wenn ein Runner nicht sofort umsteuern kann, muss er
+das Follow-up als Arbeit in der Warteschlange speichern, statt es zu verwerfen oder mit ihm zu konkurrieren.
 
-## Fernversand
+## Dispatch aus der Ferne
 
-Desktop kann den lokalen Code-Agent-Läufer einem bereitgestellten Dispatch-Relay zur Verfügung stellen
-Telefon- oder Telegram-Chat kann währenddessen Sitzungen starten, überwachen und fortsetzen
-Computer ist wach.
+Die Desktop-App kann den lokalen Code-Agent-Runner für ein bereitgestelltes Dispatch-Relay freigeben, sodass
+Sitzungen per Telefon oder Telegram-Chat gestartet, überwacht und fortgesetzt werden können, solange
+der Computer wach ist.
 
 Die Verbindung ist nur ausgehend vom Desktop:
 

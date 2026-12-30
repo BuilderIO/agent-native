@@ -152,10 +152,48 @@ vi.mock("../../../../actions/export-to-brain.js", () => ({
   default: { run: vi.fn() },
 }));
 
+import exportToBrain from "../../../../actions/export-to-brain.js";
 import requestTranscript from "../../../../actions/request-transcript.js";
 import handler from "./post-finalize-worker.post";
 
+const mockRenderViewer = vi.hoisted(() => vi.fn());
+vi.mock("../../../lib/viewer-copy.js", () => ({
+  runViewerCopy: mockRenderViewer,
+}));
 describe("post-finalize worker", () => {
+  it.each([undefined, 3])(
+    "marks Brain deliveries as automatic (%s)",
+    async (retryAttempt) => {
+      mockReadBody.mockResolvedValue({
+        recordingId: "rec-1",
+        kind: "brain-export",
+        token: "valid-token",
+        retryAttempt,
+      });
+      mockRecordingWithStatus("ready");
+      await handler({} as Parameters<typeof handler>[0]);
+      expect(exportToBrain.run).toHaveBeenCalledWith({
+        recordingId: "rec-1",
+        retryAttempt: retryAttempt ?? 1,
+      });
+    },
+  );
+
+  it("awaits the signed viewer job in the recording owner context", async () => {
+    mockReadBody.mockResolvedValue({
+      recordingId: "rec-1",
+      kind: "viewer-copy",
+      token: "valid-token",
+    });
+    mockRecordingWithStatus("ready");
+    await expect(
+      handler({} as Parameters<typeof handler>[0]),
+    ).resolves.toMatchObject({ ok: true, kind: "viewer-copy" });
+    expect(mockRenderViewer).toHaveBeenCalledWith(
+      "rec-1",
+      "owner@example.test",
+    );
+  });
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers();

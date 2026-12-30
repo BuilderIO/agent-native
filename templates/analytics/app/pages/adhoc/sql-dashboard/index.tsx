@@ -233,6 +233,7 @@ import { serializePanelSql } from "./panel-sql";
 import { AddPanelPopover, PanelEditorDialog } from "./PanelEditorDialog";
 import { listReportablePanelIds } from "./report-panel-window";
 import { dashboardTileElementId, SqlChartCard } from "./SqlChartCard";
+import { tabFilterIds } from "./tab-filters";
 import {
   dashboardFiltersWithTraffic,
   dashboardTrafficEnvironment,
@@ -2477,6 +2478,12 @@ function SqlDashboardPageContent({
     [groupedTabs.groups, handleTabChange],
   );
 
+  const tabFilters = useMemo(
+    () =>
+      tabFilterIds(shownFilters, dashboard?.panels ?? [], activeTab ?? null),
+    [shownFilters, dashboard?.panels, activeTab],
+  );
+
   const visiblePanels = useMemo(() => {
     if (!dashboard) return [];
     return activeTab
@@ -3368,11 +3375,12 @@ function SqlDashboardPageContent({
       )}
 
       {/* Filters */}
-      {!reportScreenshot && shownFilters.length > 0 && (
+      {!reportScreenshot && (tabFilters?.size ?? shownFilters.length) > 0 && (
         <DashboardFilterBar
           key={`filters:${loadedDashboardId}`}
           loadedDashboardId={loadedDashboardId}
           filters={shownFilters}
+          visibleFilterIds={tabFilters}
           trailing={
             shownFilters.some((f) => f.id === TRAFFIC_FILTER_ID) &&
             dashboardTrafficEnvironment(vars) !== "beta" ? (

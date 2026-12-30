@@ -7,11 +7,15 @@ import {
 } from "@shared/code-layer";
 
 import type { ElementInfo } from "@/components/design/types";
-import { extractDesignClipboardManagedStyles } from "@/lib/design-clipboard-managed-styles";
+import {
+  designClipboardManagedStylesReader,
+  extractDesignClipboardManagedStyles,
+} from "@/lib/design-clipboard-managed-styles";
 import { resolveClipboardLayerSourceHtml } from "@/pages/design-editor/clipboard-layer-source";
 import { getElementOuterHtml } from "@/pages/design-editor/clone-and-pen-edit";
 import {
   collectCodeLayerAncestors,
+  indexNodesById,
   resolveCodeLayerNodeFromElementInfo,
 } from "@/pages/design-editor/code-layer-state";
 import type {
@@ -110,13 +114,11 @@ export function runGetSelectedLayerSnapshots({
     });
     if (!content) continue;
     const projection = buildCodeLayerProjection(content, { source });
+    const nodesById = indexNodesById(projection.nodes);
+    const readManagedStyles = designClipboardManagedStylesReader(content);
     let tree: CodeLayerTreeNode[] | undefined;
     for (const layerId of candidateIds) {
-      const node = projection.nodes.find(
-        (candidate) =>
-          candidate.id === layerId ||
-          candidate.dataAttributes["data-agent-native-node-id"] === layerId,
-      );
+      const node = nodesById.get(layerId);
       if (!node?.source) continue;
       const nodeSourceId = node.dataAttributes["data-agent-native-node-id"];
       const selectedInfo =
@@ -152,10 +154,7 @@ export function runGetSelectedLayerSnapshots({
           : {}),
         portableStyleSnapshot,
         styleSnapshotCaptureFailed,
-        managedStyleSnapshot: extractDesignClipboardManagedStyles(
-          content,
-          html,
-        ),
+        managedStyleSnapshot: readManagedStyles(html),
         node,
         repeat: selectedInfo?.repeat,
         styleSnapshotReadOnDemand: selectedInfo?.styleSnapshotReadOnDemand,

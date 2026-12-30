@@ -1,0 +1,37 @@
+from grid import *
+z=ZipFile(base+'brief.docx')
+k='word/document.xml'
+raw=z.read(k).decode()
+def run(t,style=''):return '<w:r><w:rPr>'+style+'</w:rPr><w:t xml:space="preserve">'+t+'</w:t></w:r>'
+def para(t,pr=''):return '<w:p><w:pPr>'+pr+'</w:pPr>'+t+'</w:p>'
+def heading(t,n):return para(run(t),f'<w:pStyle w:val="Heading{n}"/>')
+def bullet(t,n):return para(run(t),f'<w:numPr><w:ilvl w:val="{n}"/><w:numId w:val="1"/></w:numPr>')
+def table(rows):return '<w:tbl><w:tblPr><w:tblW w:w="8000" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/><w:gridCol w:w="4000"/></w:tblGrid>'+''.join('<w:tr>'+''.join('<w:tc><w:tcPr><w:tcW w:w="4000" w:type="dxa"/></w:tcPr>'+para(run(t))+'</w:tc>' for t in row)+'</w:tr>' for row in rows)+'</w:tbl>'
+cases=[
+('Project handoff',para(run('Transfer ownership on Monday.'))),
+('Field guide',heading('Safety',1)+heading('Clothing',2)+para(run('Wear gloves.'))),
+('Packing checklist',bullet('Shelter',0)+bullet('Tent poles',1)+bullet('Meals',0)),
+('Purchase order',table([['Item','Units'],['Washers','42'],['Nuts','18']])),
+('Incident bulletin',para(run('Priority: ')+run('Critical','<w:b/>')+run(' until Friday','<w:i/>'))),
+('Travel memo',para(run('Check in')+'<w:r><w:br/></w:r>'+run('Gate B'))),
+('Board packet',para(run('Motion A')+'<w:r><w:br w:type="page"/></w:r>')+heading('Appendix',1)),
+('Price schedule',para(run('Service')+'<w:r><w:tab/></w:r>'+run('$380'),'<w:tabs><w:tab w:val="left" w:pos="3500"/></w:tabs>')),
+('Research index','<w:p><w:hyperlink r:id="rIdStudy">'+run('Study protocol')+'</w:hyperlink></w:p>'),
+('Shipping notice',para(run('São Paulo — 東京 · €35'))),
+('Release policy',para(run('Deprecated','<w:strike/>')+run(' Active','<w:u w:val="single"/>'))),
+('Lab notebook',para(run('H')+run('2','<w:vertAlign w:val="subscript"/>')+run('O at 20 °C'))),
+('Award citation',para(run('Outstanding service'),'<w:jc w:val="center"/>')),
+('Budget approval',para(run('Approved'),'<w:jc w:val="right"/>')+table([['Team','Cap'],['Design','$2000']])),
+('Minutes',heading('Actions',1)+bullet('Call supplier',0)+bullet('Send invoices',0)),
+('Reading list',para(run('See ' )+'<w:bookmarkStart w:id="3" w:name="Sources"/>'+run('Sources')+'<w:bookmarkEnd w:id="3"/>')),
+('Survey form',para(run('Location'))+para('')+para(run('Observer'))),
+('Press statement',para(run('For immediate release','<w:highlight w:val="yellow"/>'))),
+('Contract scope',heading('Terms',1)+para(run('Renewal is optional.'),'<w:ind w:left="720"/>')+heading('Limits',2)),
+('Stock audit',table([['Depot','Balance'],['East','45']])+heading('Returns',2)+table([['Reason','Count'],['Damage','3']]))]
+for i,(title,feature) in enumerate(cases,1):
+ body=para(run(title))+feature+para(run('End of record '+str(i)))
+ patch={k:raw.split('<w:body>')[0]+'<w:body>'+body+raw[raw.rindex('<w:sectPr'):]}
+ if i==9:
+  rel='word/_rels/document.xml.rels'
+  patch[rel]=z.read(rel).decode().replace('</Relationships>','<Relationship Id="rIdStudy" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.invalid/protocol" TargetMode="External"/></Relationships>')
+ pack('brief.docx',f'W{i:02}.docx',patch)

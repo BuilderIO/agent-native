@@ -1,6 +1,6 @@
 # Agent-Native Privacy Policy
 
-Updated September 3, 2026
+Updated December 16, 2026
 Effective date: September 3, 2026
 
 The operator of the hosted services covered by this policy is referred to as
@@ -128,6 +128,20 @@ policies and practices.
 
 We do not sell personal information from hosted applications or use hosted
 application content for third-party advertising.
+
+## Google account data
+
+When you sign in with Google, we use your Google account identifier, name, email address and profile photo to identify you and display your profile. Connecting Google Workspace features requires additional permissions.
+
+- Mail reads Gmail messages and attachments so you can search and open them. It sends messages you compose, updates labels and read status, archives threads, and reads or updates Gmail settings such as filters and vacation replies.
+- Mail looks up saved Google contacts and previous correspondents in Other Contacts to display contact details.
+- Calendar lists your calendars and reads availability and event details. You can create, reschedule and delete events on calendars you can edit.
+
+We use Google data to provide and improve the features you choose. We share it with service providers only as permitted by Google's policies for those features, security and legal obligations. We do not sell Google user data, use it for advertising or use it to train generalized AI models.
+
+You can [revoke access in your Google Account](https://myaccount.google.com/connections). Revoking access stops future access through that connection. For deletion of information already stored by Agent-Native, use the contact method in this policy. See Data Retention for details about deletion and backups.
+
+Agent-Native’s use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 ## Cookies and Tracking
 

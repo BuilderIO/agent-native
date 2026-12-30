@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import {
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -23,6 +24,8 @@ import {
   DialogPortal,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+import { MediaDownloadsContext } from "./media-downloads";
 
 function imageDownloadName(src: string, alt: string): string {
   const cleanAlt = alt.trim().replace(/[^a-z0-9._-]+/gi, "-");
@@ -147,6 +150,7 @@ export function ImageLightbox({
   origin?: HTMLImageElement | null;
 }) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const [zoomed, setZoomed] = useState(false);
   const [gallery, setGallery] = useState<Gallery | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -319,20 +323,24 @@ export function ImageLightbox({
               <IconPlus size={17} />
             </button>
             <span className="media-lightbox__separator" aria-hidden />
-            <button
-              type="button"
-              className="media-lightbox__toolbar-btn"
-              aria-label={t("editor.media.downloadImage")}
-              onClick={() =>
-                void downloadImage(shownSrc, shownAlt, {
-                  started: t("editor.media.imageDownloadStarted"),
-                  opened: t("editor.media.openedImageInNewTab"),
-                })
-              }
-            >
-              <IconDownload size={17} />
-            </button>
-            <span className="media-lightbox__separator" aria-hidden />
+            {downloads ? (
+              <>
+                <button
+                  type="button"
+                  className="media-lightbox__toolbar-btn"
+                  aria-label={t("editor.media.downloadImage")}
+                  onClick={() =>
+                    void downloadImage(shownSrc, shownAlt, {
+                      started: t("editor.media.imageDownloadStarted"),
+                      opened: t("editor.media.openedImageInNewTab"),
+                    })
+                  }
+                >
+                  <IconDownload size={17} />
+                </button>
+                <span className="media-lightbox__separator" aria-hidden />
+              </>
+            ) : null}
             <button
               type="button"
               className="media-lightbox__toolbar-btn"

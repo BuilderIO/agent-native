@@ -183,6 +183,46 @@ function sortableMonthNameDate(text: string): string | null {
   return date.getUTCDate() === day ? date.toISOString() : null;
 }
 
+const DAY_MS = 86_400_000;
+
+/**
+ * A date or period value as UTC epoch milliseconds, or null when it is not one.
+ * A week (`2026-W01`) starts on its ISO Monday and a quarter on its first day,
+ * so periods plot on the same time axis as dates.
+ */
+export function dateInstant(value: unknown): number | null {
+  if (value instanceof Date) {
+    const time = value.getTime();
+    return Number.isNaN(time) ? null : time;
+  }
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  const sortable =
+    ISO_DATE_VALUE.test(text) || COMPACT_DATE_VALUE.test(text)
+      ? sortableDate(text)
+      : MONTH_NAME_DATE.test(text)
+        ? sortableMonthNameDate(text)
+        : null;
+  if (sortable) return Date.parse(sortable);
+  const week = /^(\d{4})-?W(\d{1,2})$/i.exec(text);
+  if (week) {
+    const number = Number(week[2]);
+    if (number < 1 || number > 53) return null;
+    const jan4 = Date.UTC(Number(week[1]), 0, 4);
+    const mondayOffset = (new Date(jan4).getUTCDay() + 6) % 7;
+    return jan4 - mondayOffset * DAY_MS + (number - 1) * 7 * DAY_MS;
+  }
+  const yearFirst = /^(\d{4})-?Q([1-4])$/i.exec(text);
+  if (yearFirst) {
+    return Date.UTC(Number(yearFirst[1]), (Number(yearFirst[2]) - 1) * 3);
+  }
+  const quarterFirst = /^Q([1-4])[ -](\d{4})$/i.exec(text);
+  if (quarterFirst) {
+    return Date.UTC(Number(quarterFirst[2]), (Number(quarterFirst[1]) - 1) * 3);
+  }
+  return null;
+}
+
 function sortableAxisValue(value: unknown): number | string | null {
   if (value instanceof Date) {
     return Number.isNaN(value.getTime()) ? null : value.toISOString();

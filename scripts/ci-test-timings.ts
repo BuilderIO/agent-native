@@ -9,91 +9,93 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import type { Reporter, TestModule } from "vitest/node";
+
 export const WALL_RATIO_PREFIX = "wall-ratio:";
-const WALL_PREFIX = "wall:";
+export const WALL_PREFIX = "wall:";
 const SUM_PREFIX = "sum:";
 
 export type TestTimings = ReadonlyMap<string, number>;
 
-interface VitestJsonReport {
-  testResults?: { name?: unknown; startTime?: unknown; endTime?: unknown }[];
-}
+const REPORT_DIR = ".tmp/vitest-timings";
 
-export function timingsFromReport(
-  report: unknown,
-  root: string,
-): Map<string, number> {
-  const results = (report as VitestJsonReport).testResults;
-  if (!Array.isArray(results)) {
-    throw new Error("Vitest JSON report has no testResults array");
+// Vitest's JSON reporter times only the span between individual assertions.
+// Module diagnostics also cover imports, environments and beforeAll/afterAll.
+export default class TestTimingsReporter implements Reporter {
+  private start = 0;
+
+  onTestRunStart() {
+    this.start = performance.now();
   }
-  const out = new Map<string, number>();
-  for (const result of results) {
-    const { name, startTime, endTime } = result;
-    if (typeof name !== "string") {
-      throw new Error("Vitest JSON report has an entry without a file name");
+
+  onTestRunEnd(files: readonly TestModule[]) {
+    const wall = (performance.now() - this.start) / 1000;
+    const root = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "..",
+    );
+    const dir = path.relative(root, process.cwd()).split(path.sep).join("/");
+    const timings: Record<string, number> = {};
+    let sum = 0;
+    for (const file of files) {
+      const {
+        duration,
+        collectDuration,
+        setupDuration,
+        prepareDuration,
+        environmentSetupDuration,
+      } = file.diagnostic();
+      const seconds =
+        (duration +
+          collectDuration +
+          setupDuration +
+          prepareDuration +
+          environmentSetupDuration) /
+        1000;
+      const name = path.relative(root, file.moduleId).split(path.sep).join("/");
+      timings[name] = (timings[name] ?? 0) + seconds;
+      sum += seconds;
     }
-    if (
-      !Number.isFinite(startTime) ||
-      !Number.isFinite(endTime) ||
-      (endTime as number) < (startTime as number)
-    ) {
-      console.warn(`::warning::Skipping ${name}: no usable duration.`);
-      continue;
-    }
-    const file = path.relative(root, name).split(path.sep).join(path.posix.sep);
-    out.set(file, ((endTime as number) - (startTime as number)) / 1000);
+    if (!sum) return;
+    timings[WALL_PREFIX + dir] = wall;
+    timings[SUM_PREFIX + dir] = sum;
+    const out = path.join(root, REPORT_DIR);
+    mkdirSync(out, { recursive: true });
+    writeFileSync(
+      path.join(out, `${process.pid}.json`),
+      JSON.stringify(timings),
+    );
   }
-  return out;
-}
-
-export function wallSeconds(report: unknown): number | null {
-  const results = (report as VitestJsonReport).testResults ?? [];
-  const starts = results
-    .map((r) => r.startTime)
-    .filter(Number.isFinite) as number[];
-  const ends = results
-    .map((r) => r.endTime)
-    .filter(Number.isFinite) as number[];
-  if (starts.length === 0 || ends.length === 0) return null;
-  return (Math.max(...ends) - Math.min(...starts)) / 1000;
-}
-
-function findReports(dir: string, found: string[] = []): string[] {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === ".git") continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) findReports(full, found);
-    else if (/^vitest-timings.*\.json$/.test(entry.name)) found.push(full);
-  }
-  return found;
 }
 
 export function collectTimings(root: string): Record<string, number> {
-  const merged = new Map<string, number>();
-  const totals = new Map<string, { wall: number; sum: number }>();
-  for (const report of findReports(root)) {
-    const json = JSON.parse(readFileSync(report, "utf8"));
-    const parsed = timingsFromReport(json, root);
-    for (const [file, seconds] of parsed) merged.set(file, seconds);
-    const wall = wallSeconds(json);
-    const sum = [...parsed.values()].reduce((a, b) => a + b, 0);
-    if (wall === null || sum <= 0) continue;
-    const dir = path
-      .relative(root, path.dirname(report))
-      .split(path.sep)
-      .join("/");
-    const total = totals.get(dir) ?? { wall: 0, sum: 0 };
-    totals.set(dir, { wall: total.wall + wall, sum: total.sum + sum });
-  }
-  for (const [dir, { wall, sum }] of totals) {
-    merged.set(`${WALL_PREFIX}${dir}`, wall);
-    merged.set(`${SUM_PREFIX}${dir}`, sum);
+  const reports = path.join(root, REPORT_DIR);
+  const merged = mergeTimingFiles(
+    existsSync(reports)
+      ? readdirSync(reports)
+          .filter((name) => name.endsWith(".json"))
+          .map((name) => path.join(reports, name))
+      : [],
+  );
+  const summary = path.join(root, "pnpm-exec-summary.json");
+  if (existsSync(summary)) {
+    const { executionStatus } = JSON.parse(readFileSync(summary, "utf8")) as {
+      executionStatus: Record<string, { status: string; duration: number }>;
+    };
+    for (const [cwd, { status, duration }] of Object.entries(executionStatus)) {
+      const dir = path.relative(root, cwd).split(path.sep).join("/");
+      if (status !== "passed" || merged.has(WALL_PREFIX + dir)) continue;
+      if (!Number.isFinite(duration) || duration < 0)
+        throw new Error(`Invalid pnpm duration for ${dir}`);
+      merged.set(WALL_PREFIX + dir, duration / 1000);
+    }
   }
   return Object.fromEntries(merged);
 }
 
-export function mergeTimingFiles(files: readonly string[]): TestTimings {
+export function mergeTimingFiles(
+  files: readonly string[],
+): Map<string, number> {
   const merged = new Map<string, number>();
   for (const file of files) {
     const parsed = JSON.parse(readFileSync(file, "utf8")) as Record<

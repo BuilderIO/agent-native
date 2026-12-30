@@ -572,6 +572,177 @@ describe("workspace app chat proxy", () => {
     );
   });
 
+  function chatCalls(fetchImpl: typeof fetch): string[] {
+    return (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock.calls
+      .map(([input]) => String(input))
+      .filter((url) => url.includes("/_agent-native/agent-chat"));
+  }
+
+  it.each([
+    ["runs/list", 502],
+    ["mode", 503],
+    ["threads", 504],
+  ])(
+    "retries a cold app's gateway error on GET %s and returns the recovered response",
+    async (subPath, status) => {
+      let attempts = 0;
+      const fetchImpl = stubFetch(() => {
+        attempts += 1;
+        return attempts === 1
+          ? new Response("bad gateway", { status })
+          : new Response('{"ok":true}', { status: 200 });
+      });
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const response = await handler(
+        proxyEvent(`/_agent-native/workspace-app-chat/analytics/${subPath}`),
+      );
+
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true });
+      expect(chatCalls(fetchImpl)).toEqual([
+        `${APP_ORIGIN}/_agent-native/agent-chat/${subPath}`,
+        `${APP_ORIGIN}/_agent-native/agent-chat/${subPath}`,
+      ]);
+    },
+  );
+
+  it("retries a GET whose connection failed before the app answered", async () => {
+    let attempts = 0;
+    const fetchImpl = stubFetch(() => {
+      attempts += 1;
+      if (attempts === 1) {
+        throw Object.assign(new Error("fetch failed"), { code: "ECONNRESET" });
+      }
+      return new Response("[]", { status: 200 });
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/threads"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(chatCalls(fetchImpl)).toHaveLength(2);
+  });
+
+  it("never replays a POST after a gateway error, so a chat turn cannot run twice", async () => {
+    const fetchImpl = stubFetch(
+      () => new Response("bad gateway", { status: 502 }),
+    );
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics", {
+        method: "POST",
+        body: JSON.stringify({ messages: [] }),
+        headers: { "content-type": "application/json" },
+      }),
+    );
+
+    expect(response.status).toBe(502);
+    expect(chatCalls(fetchImpl)).toHaveLength(1);
+  });
+
+  it("never replays a POST whose connection failed", async () => {
+    const fetchImpl = stubFetch(() => {
+      throw new Error("socket hang up");
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics", {
+        method: "POST",
+        body: "{}",
+      }),
+    );
+
+    expect(response.status).toBe(502);
+    expect(chatCalls(fetchImpl)).toHaveLength(1);
+  });
+
+  it("stops after a bounded number of GET attempts and returns the app's last gateway error", async () => {
+    const fetchImpl = stubFetch(
+      () => new Response("still deploying", { status: 503 }),
+    );
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/runs/list"),
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.text()).toBe("still deploying");
+    expect(chatCalls(fetchImpl)).toHaveLength(3);
+  });
+
+  it("reports a clear 502 once every GET attempt failed to connect", async () => {
+    const fetchImpl = stubFetch(() => {
+      throw new Error("connect ETIMEDOUT");
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+    );
+
+    expect(response.status).toBe(502);
+    expect(((await response.json()) as { error: string }).error).toBe(
+      "analytics chat did not respond: connect ETIMEDOUT",
+    );
+    expect(chatCalls(fetchImpl)).toHaveLength(3);
+  });
+
+  it("does not retry past the request budget", async () => {
+    const fetchImpl = stubFetch(
+      () => new Response("bad gateway", { status: 502 }),
+    );
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 60_000,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+    );
+
+    expect(response.status).toBe(502);
+    expect(chatCalls(fetchImpl)).toHaveLength(1);
+  });
+
+  it("passes non-gateway errors through on the first GET attempt", async () => {
+    const fetchImpl = stubFetch(() => new Response("missing", { status: 500 }));
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl,
+      retryDelayMs: () => 0,
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+    );
+
+    expect(response.status).toBe(500);
+    expect(chatCalls(fetchImpl)).toHaveLength(1);
+  });
+
   it("requires a signed-in Dispatch user", async () => {
     mocks.getSession.mockResolvedValue(null);
     const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }));

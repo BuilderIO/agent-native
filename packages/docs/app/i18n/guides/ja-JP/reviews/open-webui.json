@@ -1,0 +1,740 @@
+{
+  "units": {
+    "rev:open-webui:title": {
+      "h": "5d9462e4891d",
+      "t": "Open WebUI レビュー 2027：ChatGPT の代わりになる？"
+    },
+    "rev:open-webui:edition": {
+      "h": "4e8b174e218c",
+      "t": "ドキュメントを 2026 年 12 月に確認"
+    },
+    "rev:open-webui:intro": {
+      "h": "e2c7ddf22640",
+      "t": "OpenAIのホスト型チャットから乗り換えると、**実行するコンピューター、選ぶモデル、それに伴う料金**を自分で管理することになります。ウェブ検索と画像生成は、設定によって変わります。"
+    },
+    "rev:open-webui:choice": {
+      "h": "6e2460da6b68",
+      "t": "モデルを自由に選べる無料のChatGPT代替アプリ"
+    },
+    "rev:open-webui:reason": {
+      "h": "614c8d92cfcc",
+      "t": "**質問に答えるモデルを自分で選べます**。コンピューター上でローカルに動かすことも、ホスト型プロバイダーを通じて使うこともできます。"
+    },
+    "rev:open-webui:headline": {
+      "h": "3bce1d95cd3d",
+      "t": "ChatGPTを使っている人には、Open WebUIも使い慣れた感じがしますか？"
+    },
+    "rev:open-webui:body": {
+      "h": "375125007f6c",
+      "t": "**はい。チャット画面は見慣れた印象で、回答をもう一度試せる点も同じです。** 回答のメニューを開くと、再試行したり、詳しくしたり、簡潔にしたりできます。横にある矢印で回答のバージョンを切り替えられます。"
+    },
+    "rev:open-webui:result": {
+      "h": "7ff788def2c1",
+      "t": "同じプロンプトを2つのモデルに並べて送り、続けて使いたい回答を選ぶこともできます。次のメッセージはその回答をもとに続き、両方のモデルにその回答がコンテキストとして渡されます。"
+    },
+    "rev:open-webui:snag": {
+      "h": "f5b5540fedd7",
+      "t": "管理者は複数モデルでのチャットを無効にできます。"
+    },
+    "rev:open-webui:comparison": {
+      "h": "05a0762591c5",
+      "t": "機能：Open WebUI は ChatGPT の代わりになる？"
+    },
+    "rev:open-webui:tradeoff": {
+      "h": "77128ea2c3db",
+      "t": "ChatGPTにはウェブ検索と画像生成が含まれています。Open WebUIでは、どちらも自分で設定します。**ここでインストールするバージョンにはドキュメント検索がありません。**"
+    },
+    "rev:open-webui:takeaway": {
+      "h": "266498d576de",
+      "t": "**モデルをローカルで動かしたいなら、Open WebUIに乗り換えましょう。** チャットを移す前に、答えを知っている質問を試してみてください。\n\nOpen WebUIによると、共有サーバーの管理者がチャットを読める場合があります。\n\n**モデルの運用を任せたいなら、ChatGPTを使い続けましょう。** OpenAIのガイドでは、標準搭載のツールとしてウェブ検索と画像生成が挙げられています。"
+    },
+    "rev:open-webui:activity": {
+      "h": "50e19415217a",
+      "t": "**Open WebUIは安定して開発が進んでおり、最近はそのペースも上がっています。** 公開コードは2026年6月から11月まで毎月少なくとも400回変更され、10月と11月は自動変更を含め、それぞれ1,200回を超えました。"
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "t": "Open WebUI は、自分で管理できる無料のチャット画面で、ローカルまたはホスト型の AI モデルを利用できます。ChatGPT に標準搭載された検索、画像ツール、ホスティングを手放す代わりに、モデルを選べてオフラインでも使えます。"
+    },
+    "rev:open-webui:v.intro": {
+      "h": "24270fdb1537",
+      "t": "**Open WebUI** ではチャットの途中でモデルを切り替えられます。ホスト型モデルを選ぶとメッセージはそのプロバイダーに送られます。"
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "t": "**チャットの途中でモデルを切り替えられます。** /model コマンドを使うと、新しいスレッドを始めずに、次の回答をするモデルを変更できます。"
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "a004f43bdc6a",
+      "t": "**オフラインでチャットできます。** ローカルモデルならチャットはパソコンに保存されます。ホスト型モデルには、送信した内容が届きます。"
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "eb93c04330e0",
+      "t": "**1つの設定を家族で使えます。** それぞれ別のアカウントを使えますが、管理者が他のユーザーのチャットを読める場合があります。"
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "f271309bb024",
+      "t": "**モデルは自分で用意します。** ローカルモデルは自分のハードウェアで動き、ホスト型モデルの料金はChatGPTのプランとは別にかかります。"
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "t": "**ウェブ検索と画像生成には追加の設定が必要です。** ウェブ検索は管理者が有効にする必要があり、画像生成には外部の画像サービスへの接続が必要です。"
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "bba0346e758d",
+      "t": "**Store 版はコンピューター上でのみ開きます。** スマートフォンでチャットするには、スマートフォンから接続できる独自の Open WebUI サーバーを実行してください。"
+    },
+    "rev:open-webui:method[0][0]": {
+      "h": "981015cd512d",
+      "t": "Open WebUI の"
+    },
+    "rev:open-webui:method[0][1]": {
+      "h": "ce7d8a880dba",
+      "t": "初期設定画面"
+    },
+    "rev:open-webui:method[0][2]": {
+      "h": "d96279b468c7",
+      "t": "では、最初の利用者に管理者アカウントの作成を求めます。私たちはオフラインの Linux サーバー上で作成しました。OpenAI Cookbook のレシピデータから 2 メッセージ構成のチャットを 10 件作成し、ChatGPT の conversations.json 形式で保存しました。Open WebUI 0.14.3 は Linux 上で 10 件すべてを読み込みました。保存されたタイトル、各チャットの 2 件のメッセージ、発言者、順序を確認しました。Linux の Chromium で行った別のテストでは、ファイル選択画面で架空のチャット 2 件を含む ZIP が非表示になりました。conversations.json を展開して読み込み、再読み込み後に両方のチャットを開きました。添付ファイルや ChatGPT へチャットを戻す操作はテストしていません。"
+    },
+    "rev:open-webui:method[1][0]": {
+      "h": "024f5c7f08c3",
+      "t": "ここで紹介する機能と制限は、Open WebUI と OpenAI のドキュメント、および Agent-Native エディションの公開時の設定に基づいています。アプリの利用例は Hacker News と Bluesky から引用しています。"
+    },
+    "rev:open-webui:method[2][0]": {
+      "h": "b2ebe964c5ff",
+      "t": "アプリが提供する機能を確認しました。回答の質は、選ぶモデルによって異なります。"
+    },
+    "rev:open-webui:method[3][0]": {
+      "h": "d1a5366dce5b",
+      "t": "アクティビティのグラフはコード変更の回数を示しています。"
+    },
+    "rev:open-webui:method[4][0]": {
+      "h": "03e9926f9894",
+      "t": "デスクトップアプリには5 GBのディスク容量が必要です。macOS 12以降、Windows 10以降、またはLinuxで利用できます。"
+    },
+    "rev:open-webui:method[5][0]": {
+      "h": "7e871e7a2efa",
+      "t": "このレビューはClaudeが下書きを作成し、GPTが編集しました。ユーザーからの報告の整理にはGeminiとMuseが協力しました。GPTとChatGPTはOpenAIが、競合するアシスタントはAnthropic、Google、Metaが提供しています。"
+    },
+    "rev:open-webui:compat.heading": {
+      "h": "6ccd99195477",
+      "t": "ChatGPT の履歴を Open WebUI に移せる？"
+    },
+    "rev:open-webui:compat.body": {
+      "h": "63b3ad24c3fe",
+      "t": "どちらの方法でも、**画像と添付ファイルは別々に保存**してください。Open WebUI のエクスポートは、別の Open WebUI でも読み込めます。"
+    },
+    "rev:open-webui:compat.evidence": {
+      "h": "18a753992f16",
+      "t": "チャットのインポートに関する Open WebUI のガイド"
+    },
+    "rev:open-webui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行できるもの"
+    },
+    "rev:open-webui:compat.table.takeaway": {
+      "h": "4bec88348399",
+      "t": "個人用の ChatGPT チャットを移す前に、画像と添付ファイルを別々に保存してください。"
+    },
+    "rev:open-webui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:open-webui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "rev:open-webui:compat.table.row[0].c[0]": {
+      "h": "7e136b111e9e",
+      "t": "サンプルチャット10件中10件"
+    },
+    "rev:open-webui:compat.table.row[0].c[1]": {
+      "h": "3ae98a566192",
+      "t": "確認したのは conversations.json のテキストだけです。"
+    },
+    "rev:open-webui:compat.table.row[1].c[0]": {
+      "h": "e34d04022186",
+      "t": "エクスポート不可"
+    },
+    "rev:open-webui:compat.table.row[1].c[1]": {
+      "h": "7ed0d7aa906d",
+      "t": "ChatGPT Business と Enterprise のアカウントでは、**自分のチャットをエクスポートできません**。"
+    },
+    "rev:open-webui:compat.table.row[2].c[0]": {
+      "h": "127a99958175",
+      "t": "ChatGPT への読み込みは記載なし"
+    },
+    "rev:open-webui:compat.table.row[2].c[1]": {
+      "h": "3e9a552b4ecd",
+      "t": "Open WebUI はすべてのメッセージをファイルにエクスポートできますが、ChatGPT にそのファイルをインポートする方法はドキュメントに記載されていません。"
+    },
+    "rev:open-webui:story:another-try.heading": {
+      "h": "c7f1cd26414a",
+      "t": "最初の返信を失わずに、別の返信を試せますか？"
+    },
+    "rev:open-webui:story:another-try.b[0].t[0]": {
+      "h": "acecd216d190",
+      "t": "**Open WebUI は両方の返信を保持します。** 「再試行」を選べば新しい回答、「より簡潔に」を選べば短い回答が得られます。2/2 カウンターの横にある矢印で、最初のバージョンに戻ったり、書き直し版に進んだりできます。"
+    },
+    "rev:open-webui:story:another-try.b[1].t[0]": {
+      "h": "e95999223ca3",
+      "t": "Overviewマップで、会話が分岐した場所を確認できます。"
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].alt": {
+      "h": "ce1985862b1a",
+      "t": "「Suggest a change」メニューを開き、「Try Again」「Add Details」「More Concise」を表示するOpen WebUIの回答"
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].detail": {
+      "h": "172254a8e41e",
+      "t": "Suggest a changeメニュー"
+    },
+    "rev:open-webui:story:another-try.b[2].img[1].alt": {
+      "h": "4d40a7788c7f",
+      "t": "同じプロンプトへの書き直された2番目の回答で、その下に2つの矢印の間に2/2カウンターを表示するOpen WebUIの回答"
+    },
+    "rev:open-webui:story:another-try.b[2].img[1].detail": {
+      "h": "83c0c1cf45c0",
+      "t": "2/2カウンター付きの書き直された返信"
+    },
+    "rev:open-webui:story:another-try.b[3].t[0]": {
+      "h": "55414ea82710",
+      "t": "ある通常ユーザーは、分岐機能について「他のほとんどのインターフェースを使うのが物足りなくなった」と言っています。"
+    },
+    "rev:open-webui:story:another-try.b[4].t[0]": {
+      "h": "079094d2983f",
+      "t": "同じユーザーは、地図が時々間違った場所に表示されることも見つけました。**2 件目の返信でも同じエラーが繰り返されることがあります**。別のモデルから来た返信でも同様です。"
+    },
+    "rev:open-webui:story:another-try.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:open-webui:story:another-try.credit[1]": {
+      "h": "d985e4035a9d",
+      "t": "分岐機能を使い続けているユーザー"
+    },
+    "rev:open-webui:story:another-try.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:another-try.credit[3]": {
+      "h": "eb652eaee0b4",
+      "t": "Open WebUI のチャットガイド"
+    },
+    "rev:open-webui:story:another-try.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:story:documents.heading": {
+      "h": "81f88483d517",
+      "t": "Open WebUI で自分のドキュメントを読める？"
+    },
+    "rev:open-webui:story:documents.b[0].t[0]": {
+      "h": "34b0b055f29b",
+      "t": "**Agent-Native を通じて入手するバージョンでは、ドキュメント検索は省かれています。** フルバージョンではサポートされています。"
+    },
+    "rev:open-webui:story:documents.b[1].t[0]": {
+      "h": "f4064fa85ffd",
+      "t": "フルバージョンでは、ファイルを添付して一度だけ聞くか、よく使うドキュメントをグループ化して、チャットをまたいで検索できるコレクションにできます。"
+    },
+    "rev:open-webui:story:documents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:open-webui:story:documents.credit[1]": {
+      "h": "ecf6ce7a100e",
+      "t": "ドキュメントに関する Open WebUI のガイド"
+    },
+    "rev:open-webui:story:documents.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Open WebUIは本当に無料ですか？"
+    },
+    "rev:open-webui:qa[0][1]": {
+      "h": "dec2dc5aa7a0",
+      "t": "**無料でホストできます。** ホスト型モデルやレンタルサーバーには追加料金がかかる場合があります。30日間に50人を超える場合は、許可またはエンタープライズライセンスがない限り、Open WebUIの名前とロゴをそのまま使用してください。"
+    },
+    "rev:open-webui:qa[0][2]": {
+      "h": "0394042439e1",
+      "t": "Open WebUIのライセンスを解説"
+    },
+    "rev:open-webui:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Open WebUIはプライベートに使えますか？"
+    },
+    "rev:open-webui:qa[1][1]": {
+      "h": "4ecc6e40d2e3",
+      "t": "**どこで動かすかによって異なります。** アプリとローカルモデルを自分のパソコンで使えば、チャットをオフラインに保てます。ホスト型モデルには送信した内容が届き、共有サーバーの管理者がチャットを読める場合があります。"
+    },
+    "rev:open-webui:qa[1][2]": {
+      "h": "0be522089fd6",
+      "t": "Open WebUIのチャットとプライバシー"
+    },
+    "rev:open-webui:qa[2][0]": {
+      "h": "cd947812c694",
+      "t": "Open WebUIにはどんなコンピューターが必要ですか？"
+    },
+    "rev:open-webui:qa[2][1]": {
+      "h": "47259d070a5a",
+      "t": "**必要なメモリ容量はモデルによって異なります。** ホスト型モデルはプロバイダーのサーバーで動作します。"
+    },
+    "rev:open-webui:qa[2][2]": {
+      "h": "930ffac2fb13",
+      "t": "Open WebUIのデスクトップアプリ"
+    },
+    "rev:open-webui:qa[3][0]": {
+      "h": "2f72ca47fb27",
+      "t": "ChatGPTのプランをOpen WebUIで使えますか？"
+    },
+    "rev:open-webui:qa[3][1]": {
+      "h": "6d54104f60a8",
+      "t": "**通常のチャットには使えません。** OpenAIのモデルを使うには開発者アカウントが必要で、料金はChatGPT Plusとは別にかかります。OpenAIのCodexエージェントとOpen WebUIのOpen Terminalアドオンを設定すれば、コーディングにはChatGPTのプランを使えます。"
+    },
+    "rev:open-webui:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUIでCodexを使う"
+    },
+    "rev:open-webui:qa[4][0]": {
+      "h": "b45865727f5b",
+      "t": "後からChatGPTに戻せますか？"
+    },
+    "rev:open-webui:qa[4][1]": {
+      "h": "17f0a0f51862",
+      "t": "**チャットはエクスポートできますが、ChatGPTにはインポートできません。** すべてのメッセージを含むファイルを取得できますが、画像や添付ファイルは含まれないため、別に保存してください。Open WebUIの別のインスタンスなら、そのファイルを読み込めます。"
+    },
+    "rev:open-webui:qa[4][2]": {
+      "h": "0184e73ee6ff",
+      "t": "Open WebUIからチャットを書き出す"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPTは利用制限付きで無料です。米国ではGoが月額$8で、広告が表示される場合があります。Plusは月額$20、Proは月額$100からです。2026年12月確認。"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPTの代替サービスを見る"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "スペイン語のメニュー写真を添付して翻訳を依頼し、料理名が英語で表示されたChatGPTの会話"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "生成された異星の風景と、続けて別の依頼で作った南国のビーチが表示されたChatGPTの会話"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "グループ向けのチャットアプリをホストでき、複数のモデル企業を一か所で利用できます"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "これまでのチャット、指示、設定をアプリ間でどれだけ移行できるかはテストしていません。"
+    },
+    "gr:reviews/open-webui:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "2つのアプリでは異なるAIモデルやサーバーを使えるため、返答を待つ時間も変わります。"
+    },
+    "gr:reviews/open-webui:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "rev:open-webui:story:models-and-tools.heading": {
+      "h": "eb1cd0d72366",
+      "t": "チャットの途中でモデルを切り替えられますか？"
+    },
+    "rev:open-webui:story:models-and-tools.b[0].t[0]": {
+      "h": "a691e28f81a6",
+      "t": "**次に回答するモデルを選ぶには /model と入力します。** 会話は同じスレッドで続けられます。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+      "h": "bd5c4d03f407",
+      "t": "できます "
+    },
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
+      "h": "d34d5b4d0dd2",
+      "t": "**共有サーバーの管理者は、他のユーザーのチャットを読める可能性があります。** ホストすること自体にもリソースがかかります。ユーザーは、大規模な Docker ダウンロードを途中で諦めたことや、モデルをすべて別の場所でホストしてもメモリ使用量がほぼ 1 GB に達したことを報告しています。"
+    },
+    "rev:open-webui:story:models-and-tools.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:open-webui:story:models-and-tools.credit[1]": {
+      "h": "e923bc47d1e1",
+      "t": "Open WebUI の再利用可能なモデル"
+    },
+    "rev:open-webui:story:models-and-tools.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:models-and-tools.credit[3]": {
+      "h": "87bd10899a28",
+      "t": "ブラウザーでのコード実行"
+    },
+    "rev:open-webui:story:models-and-tools.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:models-and-tools.credit[5]": {
+      "h": "a193def6141b",
+      "t": "スケジュール実行の自動化"
+    },
+    "rev:open-webui:story:models-and-tools.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:story:extra-setup.heading": {
+      "h": "37bb938f14cf",
+      "t": "Open WebUI で使うには追加設定が必要な ChatGPT の機能は？"
+    },
+    "rev:open-webui:story:extra-setup.b[0].t[0]": {
+      "h": "83d64e902ec1",
+      "t": "**ウェブ検索と画像生成には追加設定が必要です。** スマートフォンから利用するには、別の Open WebUI サーバーが必要です。"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[0]": {
+      "h": "6a67cb370030",
+      "t": "管理者が"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[1]": {
+      "h": "185474f7f146",
+      "t": "ウェブ検索"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[2]": {
+      "h": "90d91adfdb78",
+      "t": "を有効にする必要があります。キー不要の方法もあります。また、"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[3]": {
+      "h": "612bd3010bd5",
+      "t": "画像生成"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[4]": {
+      "h": "69a237a2e4d1",
+      "t": "には外部の画像サービスへの接続が必要です。ローカルモデルと一緒に画像ツールを使うのに手間取ったり、検索結果に満足できなかったりしたという声もあります。"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[0]": {
+      "h": "ee171682db88",
+      "t": "Open WebUI には"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[1]": {
+      "h": "9422da61b28f",
+      "t": "音声モード"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[2]": {
+      "h": "0b77c768eda3",
+      "t": "があり、カメラの映像を静止画としてビジョンモデルに共有できます。一方、ChatGPT ではライブ動画を Plus で利用できます。Tailscale を使ってスマートフォンから独自の Open WebUI サーバーに接続する人もいます。"
+    },
+    "rev:open-webui:story:extra-setup.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:open-webui:story:extra-setup.credit[1]": {
+      "h": "e60274735a23",
+      "t": "Open WebUI のウェブ検索"
+    },
+    "rev:open-webui:story:extra-setup.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:extra-setup.credit[3]": {
+      "h": "612bd3010bd5",
+      "t": "画像生成"
+    },
+    "rev:open-webui:story:extra-setup.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:extra-setup.credit[5]": {
+      "h": "9422da61b28f",
+      "t": "音声モード"
+    },
+    "rev:open-webui:story:extra-setup.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:qa[5][0]": {
+      "h": "493ea9c94a44",
+      "t": "Open WebUI に足りないツールを追加できますか？"
+    },
+    "rev:open-webui:qa[5][1]": {
+      "h": "e236d6edc1ae",
+      "t": "**Compare answers と Collect code は Mod としてすぐに使えます。** Compare answers は 2 つの回答の単語や行の違いを強調表示します。Collect code は、1 つの回答に含まれるすべてのコードブロックを 1 つの Markdown ファイルに保存します。"
+    },
+    "rev:open-webui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Mod とは"
+    },
+    "rev:open-webui:rep:fb[0].love": {
+      "h": "eb2550fdd745",
+      "t": "1つのアプリにまとまった**コード、検索、音声、画像、メモリ機能**。"
+    },
+    "rev:open-webui:rep:fb[0].miss": {
+      "h": "297e6b2e7842",
+      "t": "**より軽快なタイピング**と、チャットを見つけやすくするサイドバー。"
+    },
+    "rev:open-webui:rep:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "とにかくずっと先を行っている"
+    },
+    "rev:open-webui:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024 年"
+    },
+    "rev:open-webui:rep:fb[0].q[1].text": {
+      "h": "89b059a8e352",
+      "t": "最近は ChatGPT に相談するような Python プログラミングをあまりしていませんでしたが、久しぶりに Django でやろうとしたことがあって ChatGPT に聞いたら、完璧に答えてくれました。"
+    },
+    "rev:open-webui:rep:fb[0].q[1].source": {
+      "h": "dbeb01cb6c95",
+      "t": "Bluesky、2023 年 3 月"
+    },
+    "rev:open-webui:rep:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "キーを押してから入力されるまで 1 秒以上遅れる"
+    },
+    "rev:open-webui:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "rev:open-webui:rep:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "サイドバーはごちゃごちゃで、チャットを探すのが大変"
+    },
+    "rev:open-webui:rep:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "rev:open-webui:rep:fb[1].love": {
+      "h": "82f05a123e6e",
+      "t": "**ローカルモデル向けの馴染みあるインターフェース**と、プライベートサーバー上でのシンプルな運用管理。"
+    },
+    "rev:open-webui:rep:fb[1].miss": {
+      "h": "bf9015b52142",
+      "t": "**ダウンロードサイズの縮小**とメモリ使用量の削減。"
+    },
+    "rev:open-webui:rep:fb[1].q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUI を使い始めて、そのすごさに驚きました。ChatGPT より優れた ChatGPT のインターフェースです！"
+    },
+    "rev:open-webui:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025 年"
+    },
+    "rev:open-webui:rep:fb[1].q[1].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama と Open WebUI を使えば、一般向けのハードウェアで完全オフラインの ChatGPT のような環境を実現できます。プライバシーに配慮が必要な作業や、API 料金をかけずに試してみたいときには、かなり優れた選択肢です。"
+    },
+    "rev:open-webui:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky、2026 年 3 月"
+    },
+    "rev:open-webui:rep:fb[1].q[2].text": {
+      "h": "355a5a8b7469",
+      "t": "機能が充実していて、MCP にもしっかり対応しています。簡単に導入でき、管理もしやすいです。"
+    },
+    "rev:open-webui:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025 年"
+    },
+    "rev:open-webui:rep:fb[1].q[3].text": {
+      "h": "5e23505469ea",
+      "t": "Open WebUI はよく使っていますが、UI や巨大な Docker イメージなど、いくつか気になる点があります。商用化を重視する姿勢も、貢献する意欲につながりません。"
+    },
+    "rev:open-webui:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025 年"
+    },
+    "rev:open-webui:note:web-search": {
+      "h": "cc629f42bc8b",
+      "t": "Open WebUI では管理者がウェブ検索を有効にする必要があります。検索方法のひとつはキー不要です。ChatGPT ではウェブ検索がデフォルトで有効です。"
+    },
+    "rev:open-webui:note:ask-about-picture": {
+      "h": "9ca5754a73a4",
+      "t": "Open WebUI では、画像を認識できるモデルが必要です。"
+    },
+    "rev:open-webui:note:ask-documents": {
+      "h": "4a3736b42484",
+      "t": "ChatGPT では参照ファイルをプロジェクトに保存しますが、フル版の Open WebUI ではナレッジベースに保存します。Agent-Native 版にはドキュメント検索機能がありません。"
+    },
+    "rev:open-webui:note:make-images": {
+      "h": "c92604fc8fef",
+      "t": "ChatGPT の無料プランでは画像の利用に制限があります。Open WebUI では、外部の画像サービスに接続してから画像を作成できます。"
+    },
+    "rev:open-webui:note:voice": {
+      "h": "bffd4fad1c87",
+      "t": "ChatGPT で会話中にライブ動画を使うには Plus が必要です。Open WebUI では、ビジョンモデルとカメラを共有し、静止画を送れます。"
+    },
+    "rev:open-webui:note:phone": {
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT には iPhone と Android のアプリがあります。Get でインストールされる Open WebUI のバージョンは、コンピューター上でのみ開きます。スマートフォンのブラウザーからは、自身で実行している別のサーバーに接続できます。"
+    },
+    "rev:open-webui:note:group-chats": {
+      "h": "cb2c9d147ee5",
+      "t": "ChatGPT では「プロジェクト」、Open WebUI では「フォルダー」と呼びます。"
+    },
+    "rev:open-webui:note:memory": {
+      "h": "b7debf63c1c4",
+      "t": "どちらも、チャット間で記憶された内容を確認して削除できます。"
+    },
+    "rev:open-webui:note:run-python": {
+      "h": "1a99c0217189",
+      "t": "Open WebUI は、決まったパッケージ一式を使ってブラウザー内で Python を実行します。"
+    },
+    "rev:open-webui:note:reusable-assistant": {
+      "h": "e1447bdcc4e8",
+      "t": "OpenAI は 2026年12月11日に標準プランでのカスタム GPT を終了し、プラグインの利用を案内しています。Open WebUI では、独自のプロンプト、ファイル、ツールを設定したモデルを保存できます。"
+    },
+    "rev:open-webui:note:scheduled-prompts": {
+      "h": "e14d3e4ef7ee",
+      "t": "ChatGPT の無料プランでは、実行中のタスクは3件までです。Open WebUI にはスケジュール設定可能な自動化機能が含まれています。"
+    },
+    "rev:open-webui:note:local-model": {
+      "h": "542afb1dd604",
+      "t": "ChatGPT が実行するのは OpenAI のホスト型モデルのみです。Open WebUI はローカルモデルやホスト型プロバイダーに接続できます。"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUI を使っていて圧倒されています。ChatGPT より優れた ChatGPT インターフェースです!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "優れた機能セット、MCP への良好なサポートがあり、立ち上げや保守も簡単です。"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI は、コンシューマー向けハードウェアで完全にオフラインに動作しながら ChatGPT のような体験を提供します。プライバシーに配慮が必要な作業や、API コストなしに試す場合には比類がありません。"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky、2026 年 3 月"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Open WebUI をよく使いますが、いくつか不足した面 (UI、巨大な Docker イメージ) があり、商業化に注力する姿勢は貢献意欲を削ぎます。"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "788726ec0b8d",
+      "t": "引用を開くと、回答の横にソースが表示されます。ギャラリーのブリーフでは、回答も 13 行目も、ベンチは南壁から 2 メートルの位置にあると述べています。文書を横断して該当箇所をどれだけ確実に見つけられるかは、まだ測定していません。"
+    },
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI で、チャットに望遠鏡の画像が添付され、モデルが提案したギャラリーラベルが表示されている"
+    },
+    "rev:open-webui:perf": {
+      "h": "f1cc9587942c",
+      "t": "**長い下書きの貼り付けは Jan が最も速く**、置き換えは Gemini が大きく差をつけて最も遅い結果でした。起動の体感は4つともほぼ同じでした。"
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "ChatGPT からは何を引き継げますか？"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "acb204847c7a",
+      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。別のテストでは、ページを再読み込みしても、取り込んだチャットは2件とも残っていました。"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "9d065c737d4d",
+      "t": "Open WebUI では、インポートボタンの上に「Successfully imported 3 chats.」と表示されます"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "3 件のチャットを別途インポートしたもの"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "チャットで /model と入力すると、Model コマンドが表示されます"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Qwen 2.5 7B が選択された Open WebUI のモデルピッカー"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "回答では、ベンチは南壁から 2 メートルの位置にあるとされています。横にハイライトされたギャラリーのブリーフでも、13 行目に同じ距離が示されています。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "独自のプロンプト、ファイル、ツールを設定したモデルを保存"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "したり、"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "ブラウザーで Python を実行"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": "したり、"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "スケジュール実行の自動化"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". 共有サーバーを家族と共有したり、チーム向けに MCP ツールを接続したりする人もいます。"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Mac で自分だけが使うなら、"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Docker で Open WebUI を起動し"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": "、チャットをボリュームに保存しておくと、コンテナを入れ替えても履歴が残ります。"
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native エディションはオフラインで起動し、アップデート確認とテレメトリーはオフになっています。そのため、設定で接続を追加するまでモデルプロバイダーに通信しません。"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**検索では長いファイルの箇所を見逃すことがあります。** ドキュメント全体を送るには「ファイルをプリロード」を有効にする必要があり、テキスト全体がモデルのメモリに収まる必要があります。"
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 のチャットホームに llama3.2:3b モデルセレクターが表示され、/model と入力するとモデルリストが開き、qwen2.5:7b を選択すると同じチャットでセレクターが更新され、llama3.2:3b を再選択すると元のモデルに戻ります"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Settings、Data Controls、Import Chats の経路で合成 ChatGPT 会話3件をインポートし、Garden watering schedule を開き、インポートしたチャットを削除するとクリーンなホームに戻る Open WebUI ホーム"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "合成ファイル garden-handbook.md を添付し When should I water the tomatoes? と入力するとコンポーザーの横にレンダリングされたドキュメントプレビューペインが開き、ファイルを削除して入力をクリアするとクリーンなホームに戻る Open WebUI ホーム"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "合成 Garden Guide モデルを表示する Open WebUI 0.14.3 ホームで、When should I water the tomatoes? と尋ねると最初の回答が得られ、Regenerate で Suggest a change が開き、Try Again で Previous と Next の矢印付き 2/2 の2つ目の回答が生成され、戻ると 1/2 が表示され、チャットを削除するとクリーンなホームに戻ります"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔離された Open WebUI 0.14.3 の Admin Settings Web Search ページで、Enable Web Search をオンにすると Web Search Confirmation トグル、閉じた Web Search Engine セレクター、Search Limits、Domain Filter List が表示され、オフに戻すと再び隠れ、API キーの入力、エンジンの選択、検索の実行はいずれもありません"
+    }
+  }
+}

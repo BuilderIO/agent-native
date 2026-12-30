@@ -16,6 +16,7 @@ import {
   type FigNode,
   type SkippedRenderFrame,
 } from "./fig-file-to-html.js";
+import { wrapLoosePictures } from "./fig-loose-layers.js";
 import { MAX_FIG_FRAME_HTML_BYTES } from "./import-limits.js";
 import type { ImportedDesignFile } from "./imported-design-file.js";
 
@@ -33,6 +34,7 @@ export interface FigFileImportResult {
   files: ImportedDesignFile[];
   warnings: string[];
   skippedFrames: SkippedRenderFrame[];
+  skippedLayers: string[];
   cleanup?: () => Promise<number>;
   finalize?: () => Promise<number>;
   stats: {
@@ -126,8 +128,9 @@ export function inspectDecodedFig(
   ) as FigNode[];
   assertEmbeddedImageBudget(decoded.images, limits);
 
+  const importedNodes = wrapLoosePictures(nodeChanges, limits.frames);
   const childrenOf = new Map<string, FigNode[]>();
-  for (const node of nodeChanges) {
+  for (const node of importedNodes) {
     const parentKey = guidKey(node.parentIndex?.guid);
     if (!parentKey) continue;
     const children = childrenOf.get(parentKey) ?? [];
@@ -304,6 +307,7 @@ export interface RenderedFigImport {
   skipCounts: FigImportSkipCounts;
   frames: RenderedFigImportFrame[];
   skippedFrames: SkippedRenderFrame[];
+  skippedLayers: string[];
   imagePlaceholderPrefix: string;
   images: Array<DecodedFigImage & { placeholder: string }>;
 }
@@ -336,7 +340,7 @@ export function renderFigImport(
     decoded.document,
     decoded.decodeError,
     limits,
-  );
+  ) as FigNode[];
   assertEmbeddedImageBudget(decoded.images, limits);
 
   const selection =
@@ -355,14 +359,18 @@ export function renderFigImport(
     if (size && size.width > 0 && size.height > 0)
       imageSizes.set(image.hash, size);
   }
-  const rendered = renderHtmlTemplates(decoded.document, {
+  const document = {
+    ...(decoded.document as object),
+    nodeChanges: wrapLoosePictures(nodeChanges, limits.frames),
+  };
+  const rendered = renderHtmlTemplates(document, {
     imageMap: new Map(
       decoded.images.map((image, index) => [image.hash, placeholders[index]!]),
     ),
     imageSizes,
     missingImageUrl: "about:blank",
     trackUnresolvedImageRefs: true,
-    selection,
+    ...(selection ? { selection } : {}),
     maxFrames: limits.frames,
     maxRenderedNodes: limits.renderedNodes,
     maxFrameOutputBytes: maxFrameHtmlBytes,
@@ -418,6 +426,7 @@ export function renderFigImport(
     imageCount: decoded.images.length,
     approximatedNodeCount: rendered.approximatedNodes.length,
     unresolvedImageRefCount: rendered.unresolvedImageRefs?.size ?? 0,
+    skippedLayers: rendered.skippedLayers,
     skipCounts: rendered.skipCounts,
     frames,
     skippedFrames,
@@ -563,6 +572,7 @@ export async function completeFigImport(
       files,
       warnings,
       skippedFrames,
+      skippedLayers: rendered.skippedLayers,
       cleanup: uploadedImages.cleanup,
       finalize: uploadedImages.finalize,
       stats: {

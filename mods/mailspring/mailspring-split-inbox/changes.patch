@@ -1,0 +1,187 @@
+diff --git a/lib/inbox.js b/lib/inbox.js
+new file mode 100644
+index 0000000..206f741
+--- /dev/null
++++ b/lib/inbox.js
+@@ -0,0 +1,30 @@
++// Use the latest non-draft so a personal reply brings a conversation back to People.
++// Mailspring stores List-Unsubscribe as hListUnsub. Older caches can lack headers.
++exports.partition = async function partition(db, inbox) {
++  const ids = inbox.clone().offset(0).limit(-1).idsOnly().sql();
++  // Mailspring's database agent only returns rows when SQL starts with SELECT.
++  const [{ total, lists }] = await db._query(`SELECT count(*) AS total,
++    json_group_array(inbox.id) FILTER (WHERE CASE WHEN json_valid(data) THEN
++      (json_type(data, '$.hListUnsub') = 'text' AND length(trim(json_extract(data, '$.hListUnsub'))) > 0)
++      OR EXISTS (
++        SELECT 1 FROM json_each(data, '$.headers') WHERE type = 'text' AND (
++          (lower(key) IN ('list-id', 'list-unsubscribe') AND length(trim(value)) > 0)
++          OR (lower(key) = 'precedence' AND lower(trim(value)) IN ('bulk', 'list'))
++        )
++      )
++    END) AS lists
++    FROM (${ids}) AS inbox LEFT JOIN Message m ON m.rowid = (
++      SELECT rowid FROM Message
++      WHERE threadId = inbox.id AND draft = 0
++      ORDER BY date DESC, id DESC LIMIT 1
++    )`, [], true);
++  return { total, lists: JSON.parse(lists) };
++};
++
++exports.filter = function filter(subscription, base, id, view, lists) {
++  const { limit, offset } = subscription.query().range();
++  const query = base.clone().limit(limit).offset(offset);
++  if (view === 'People' && lists.length) query.where(id.notIn(lists));
++  if (view === 'Lists') query.where(id.in(lists.length ? lists : ['']));
++  subscription.replaceQuery(query);
++};
+diff --git a/lib/main.js b/lib/main.js
+new file mode 100644
+index 0000000..17fd418
+--- /dev/null
++++ b/lib/main.js
+@@ -0,0 +1,112 @@
++const {
++  ComponentRegistry, DatabaseStore, FocusedPerspectiveStore, QuerySubscriptionPool,
++  React, Thread, WorkspaceStore, localized,
++} = require('mailspring-exports');
++const { partition, filter } = require('./inbox');
++
++const current = () => QuerySubscriptionPool._subscriptions['thread-list'];
++
++class InboxHeading extends React.Component {
++  static displayName = 'SplitInboxHeading';
++  state = { view: 'All' };
++
++  componentDidMount() {
++    this.stop = FocusedPerspectiveStore.listen(() => {
++      this.reset();
++      this.setState({ view: 'All' });
++    });
++  }
++
++  componentWillUnmount() {
++    this.stop();
++    this.reset();
++  }
++
++  reset() {
++    this.changed.clear();
++    clearTimeout(this.timer);
++    this.unlisten?.();
++    this.unlisten = null;
++    if (this.source && this.source === current()) this.apply('All', []);
++    this.source = null;
++  }
++
++  apply(view, lists) {
++    filter(this.source, this.base, Thread.attributes.id, view, lists);
++  }
++
++  changed = new Set();
++
++  onChange = change => {
++    if (change.objectClass !== 'Message' && change.objectClass !== 'Thread') return;
++    for (const item of change.objects) {
++      const id = change.objectClass === 'Message' ? item.threadId : item.id;
++      if (id) this.changed.add(id);
++    }
++    clearTimeout(this.timer);
++    this.timer = setTimeout(this.refresh, 250);
++  };
++
++  refresh = async () => {
++    const source = this.source;
++    if (!source || source !== current() || !this.changed.size) return;
++    const changed = [...this.changed];
++    this.changed.clear();
++    const query = this.base.clone().where(Thread.attributes.id.in(changed));
++    const { lists } = await partition(DatabaseStore, query);
++    if (source !== this.source || source !== current()) return;
++    const next = new Set(lists);
++    let dirty = false;
++    for (const id of changed) {
++      if (next.has(id) === this.lists.has(id)) continue;
++      if (next.has(id)) this.lists.add(id);
++      else this.lists.delete(id);
++      dirty = true;
++    }
++    if (dirty) this.apply(this.state.view, [...this.lists]);
++  };
++
++  open = async () => {
++    const source = current();
++    if (!source) return;
++    if (source !== this.source) {
++      this.source = source;
++      this.base = source.query().clone();
++    }
++    const { total, lists } = await partition(DatabaseStore, this.base);
++    if (source !== this.source || source !== current()) return;
++    const counts = { All: total, People: total - lists.length, Lists: lists.length };
++    const menu = require('@electron/remote').Menu.buildFromTemplate(
++      Object.entries(counts).map(([view, count]) => ({
++        label: localized(view) + '  ' + count.toLocaleString(),
++        type: 'radio',
++        checked: view === this.state.view,
++        click: () => {
++          if (source !== this.source || source !== current()) return;
++          this.lists = new Set(lists);
++          this.apply(view, lists);
++          this.setState({ view });
++          this.unlisten?.();
++          this.unlisten = view === 'All' ? null : DatabaseStore.listen(this.onChange);
++        },
++      }))
++    );
++    menu.popup({});
++  };
++
++  render() {
++    const perspective = FocusedPerspectiveStore.current();
++    if (!perspective.isInbox()) return null;
++    const title = this.state.view === 'All' ? perspective.name :
++      perspective.name + ' · ' + localized(this.state.view);
++    return React.createElement('button', {
++      type: 'button', className: 'btn btn-toolbar split-inbox-heading',
++      'aria-haspopup': 'menu', onClick: this.open,
++    }, title + ' ▾');
++  }
++}
++
++exports.activate = () => ComponentRegistry.register(InboxHeading, {
++  location: WorkspaceStore.Location.ThreadList,
++});
++exports.deactivate = () => ComponentRegistry.unregister(InboxHeading);
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..9bfbf0f
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,11 @@
++{
++  "name": "mailspring-split-inbox",
++  "version": "1.0.0",
++  "title": "Split inbox",
++  "description": "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
++  "main": "./lib/main",
++  "author": "Steve Sewell",
++  "license": "GPL-3.0",
++  "engines": { "mailspring": "*" },
++  "windowTypes": { "default": true }
++}
+diff --git a/styles/inbox.less b/styles/inbox.less
+new file mode 100644
+index 0000000..b96aceb
+--- /dev/null
++++ b/styles/inbox.less
+@@ -0,0 +1,10 @@
++@import 'ui-variables';
++
++.btn.split-inbox-heading {
++  order: -1;
++  flex: none;
++  align-self: flex-start;
++  margin: 4px 8px;
++  color: @text-color;
++  font-weight: 600;
++}

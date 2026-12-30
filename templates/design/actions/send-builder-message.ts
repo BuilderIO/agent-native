@@ -11,7 +11,9 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { getAnStudioOwner } from "../server/lib/an-studio.js";
 import { runFusionAgent } from "../server/lib/app-runs.js";
+import { isContainerToolsEnabled } from "../server/lib/container-tools.js";
 import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import "../server/db/index.js";
@@ -29,7 +31,22 @@ export default defineAction({
     "are broader than a single visual tweak (new features, pages, data model " +
     "changes, bug fixes) for designs backed by a running app container. For " +
     "small scoped visual edits on a specific screen/element, prefer " +
-    "queue-builder-edit + apply-builder-edits instead so edits can be batched.",
+    "queue-builder-edit + apply-builder-edits instead so edits can be batched. " +
+    "To change only what a live frame shows, copy it with navigate " +
+    "copyLiveFrame and edit the copy instead, unless the user asks to build. " +
+    "On a design with a fusionApp the app code lives in that Builder branch: " +
+    "unless the container tools are on (then use them instead), make every app code change (styles, components, source copy, data, " +
+    "routes) here or through the queued-edit tools, with a precise prompt. It " +
+    "streams Builder's work into the chat and returns when the screens reload. " +
+    "When the canvas reports the app is waiting for its build prompt, call it " +
+    "with firstPrompt: true. One delegation per request, then report what " +
+    "changed. Never ask the user to connect Builder or copy a prompt. Pending " +
+    "live visual edits on such a design are app code changes too: pass the " +
+    "get-visual-edit-pending prompt here with visualEditRevision (the handoff " +
+    "clears when Builder finishes), never through localhost source tools or " +
+    "write consent. Canvas annotations (strokes and notes from Annotate) are " +
+    "the user describing app changes: work out what each mark asks for and " +
+    "send that change here; never edit or delete the strokes.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
     prompt: z
@@ -74,6 +91,18 @@ export default defineAction({
       });
     }
 
+    if (
+      !firstPrompt &&
+      !isOutsideAgentCall(ctx) &&
+      (await isContainerToolsEnabled()) &&
+      !(await getAnStudioOwner(designId))
+    ) {
+      fail(
+        "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
+        { errorCode: "use_container_tools", statusCode: 409 },
+      );
+    }
+
     const ownerEmail = getRequestUserEmail();
     // Delegate to the Builder coding agent as a sub-agent: its reasoning,
     // tools and file edits stream into this chat as they happen, and the
@@ -97,6 +126,7 @@ export default defineAction({
             designId,
             { ...fusionApp, pendingPrompt },
             send,
+            ctx,
           )
         : null;
       if (!sent) {
@@ -116,7 +146,7 @@ export default defineAction({
         });
       }
       result = await runFusionAgent(
-        { designId, kind: "interact-chat" },
+        { designId, kind: "interact-chat", ctx },
         {
           ...send,
           projectId: fusionApp.projectId,
@@ -154,7 +184,7 @@ export default defineAction({
   },
 });
 
-async function settleVisualEditHandoff(
+export async function settleVisualEditHandoff(
   designId: string,
   revision: number,
 ): Promise<"cleared" | "stale"> {

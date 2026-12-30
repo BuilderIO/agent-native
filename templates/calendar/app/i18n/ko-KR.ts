@@ -490,7 +490,8 @@ export default {
   bookingLinks: {
     add: "추가",
     availability: "가용성",
-    availabilityDescription: "예약 가능한 시간을 설정하세요.",
+    availabilityDescription:
+      "예약 시 연결된 각 Google 계정의 기본 캘린더를 확인합니다. 보조 캘린더와 공유 캘린더의 일정은 예약 가능 시간에 영향을 주지 않습니다.",
     availabilitySaved: "가용성이 저장되었습니다.",
     availabilitySaveFailed: "참석 여부를 저장하지 못했습니다.",
     availabilityUnavailable:

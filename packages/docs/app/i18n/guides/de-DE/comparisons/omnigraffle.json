@@ -1,0 +1,820 @@
+{
+  "units": {
+    "alt:omnigraffle:lead": {
+      "h": "8ed7f2bd2591",
+      "t": "**Musst du jede Form präzise positionieren oder nur zeigen, wie Dinge zusammenhängen?**"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "12f94d1956e8",
+      "t": "Nutze **OmniGraffle** für maßstabsgetreue Zeichnungen auf Apple-Geräten.\nProbiere **Excalidraw**, um mit Gästen ohne Konto zu skizzieren.\nWähle **Graphviz Online**, um Verbindungen direkt aus Text anzuordnen."
+    },
+    "alt:omnigraffle:overview": {
+      "h": "a7bff0543d2a",
+      "t": "Mit Excalidraw können Gäste ohne Konto zeichnen, aber OmniGraffle-Dateien lassen sich damit nicht öffnen. Graphviz Online verarbeitet DOT-Text, und wir haben in OmniGraffle keinen DOT-Export gefunden."
+    },
+    "alt:omnigraffle:orig.intro": {
+      "h": "c8408187efcf",
+      "t": "OmniGraffle eignet sich für **Diagramme und Pläne, bei denen es auf präzise Platzierung ankommt**. Die App läuft nur auf Apple-Geräten."
+    },
+    "alt:omnigraffle:orig.slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "Ein großes, farbcodiertes Prozessdiagramm in OmniGraffle mit Linealen an den Rändern"
+    },
+    "alt:omnigraffle:orig.slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "Drei in OmniGraffle gezeichnete Smartphone-Bildschirme mit einer Liste von Arbeitsflächen und Ebenen links"
+    },
+    "alt:omnigraffle:orig.slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "Die Seitenleiste von OmniGraffle mit Einheiten, Maßstab, Raster und Einstellungen für automatische Layouts neben einem Logo"
+    },
+    "alt:omnigraffle:orig.rev.intro": {
+      "h": "231a1acda812",
+      "t": "OmniGraffle ist die richtige Wahl für Mac-Nutzer, denen **Präzision, Maßstab und ein hochwertiges Ergebnis** wichtig sind."
+    },
+    "alt:omnigraffle:orig.rev.good[0]": {
+      "h": "3122959cba0b",
+      "t": "**Zeichnungen im Maßstab und Ebenen sind integriert.** Laut Omni können Sie einen realen Zeichnungsmaßstab festlegen und Beschriftungen auf einer Arbeitsfläche in separaten Ebenen platzieren."
+    },
+    "alt:omnigraffle:orig.rev.good[1]": {
+      "h": "834cd42f57b8",
+      "t": "**Automatische Layouts lassen sich von Hand bearbeiten.** Laut Omni kann die Graphviz-Engine zunächst ein verworrenes Netzwerk aus Knoten anordnen. Anschließend können Sie einzelne Kästen verschieben, um unübersichtliche Verbindungen aufzuräumen."
+    },
+    "alt:omnigraffle:orig.rev.good[2]": {
+      "h": "6cf69055cba2",
+      "t": "**Besitzer loben den Feinschliff.** Ein Besitzer nennt die App seinen Favoriten für von Hand angelegte Diagramme. Ein anderer vermisst sie noch Jahre nach dem Abschied von macOS."
+    },
+    "alt:omnigraffle:orig.rev.bad[0]": {
+      "h": "1d056416b8c3",
+      "t": "**Die App bindet Sie an Apple-Geräte.** OmniGraffle läuft nur auf Mac, iPhone und iPad. Kollegen mit Windows erhalten daher Bilder, PDFs oder ältere Visio-Exporte aus Pro."
+    },
+    "alt:omnigraffle:orig.rev.bad[1]": {
+      "h": "e2730bda4b7b",
+      "t": "**Wichtige Exportfunktionen gibt es nur mit Pro.** SVG-Export, Visio-Unterstützung, Tabellen und Präsentationsmodus erfordern Pro. Das kostet beim einmaligen Kauf für Mac $100 zusätzlich."
+    },
+    "alt:omnigraffle:orig.rev.bad[2]": {
+      "h": "130c214aedb1",
+      "t": "**Einmalkäufe für Mac und iPad sind getrennt.** Ein einmaliger Kauf für Mac beinhaltet nicht die iPhone- und iPad-App."
+    },
+    "alt:omnigraffle:orig.rev.q[0].text": {
+      "h": "32206c9cad0f",
+      "t": "Wenn ich ein Diagramm von Hand anordnen muss, ist es mein absoluter Favorit"
+    },
+    "alt:omnigraffle:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[1].text": {
+      "h": "666d816bbb7c",
+      "t": "Ich erstelle in OmniGraffle viele einfache und komplexe Diagramme für wissenschaftliche Artikel."
+    },
+    "alt:omnigraffle:orig.rev.q[1].source": {
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
+    },
+    "alt:omnigraffle:orig.rev.q[2].text": {
+      "h": "0939daaaf1b8",
+      "t": "Da es aber eine eigenständige App nur für Mac und nur für den Desktop ist, nutze ich sie nur für meine privaten Projekte und kann sie bei der Arbeit nie voll einsetzen."
+    },
+    "alt:omnigraffle:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[3].text": {
+      "h": "ab7ed7524a11",
+      "t": "Ich finde nicht, dass es $150-$250 besser als draw.io war, besonders weil es nicht plattformübergreifend ist."
+    },
+    "alt:omnigraffle:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:omnigraffle:orig.rev.link": {
+      "h": "e6c3bf6f2111",
+      "t": "OmniGraffle besuchen"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].q": {
+      "h": "92e49e1a91b0",
+      "t": "Deckt eine OmniGraffle-Lizenz meinen Mac und mein iPad ab?"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].a": {
+      "h": "b6d48329f5df",
+      "t": "Das hängt davon ab, wie Sie bezahlen. Das Jahresabo für $129.99 gilt für Mac, iPhone und iPad. Beim Einmalkauf sind die Mac-App und die iPhone- und iPad-App getrennte Käufe."
+    },
+    "alt:omnigraffle:orig.rev.qa[0].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "Preise von OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].q": {
+      "h": "563f6ada57bb",
+      "t": "Läuft OmniGraffle auf meinem älteren Mac?"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].a": {
+      "h": "95c7be72c54e",
+      "t": "Du brauchst macOS 14 oder neuer auf einem Mac oder Version 16 oder neuer auf einem iPhone oder iPad. Omni Group bietet eine kostenlose 14-tägige Testversion an."
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "Preise von OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[1]": {
+      "h": "8070c3e5a70d",
+      "t": "OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].q": {
+      "h": "7d15927e2280",
+      "t": "Bekomme ich mein Geld zurück, wenn OmniGraffle nicht das Richtige für mich ist?"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].a": {
+      "h": "c97bd38bc84f",
+      "t": "Ja, wenn Sie die App einmalig bei der Omni Group kaufen, können Sie innerhalb von 30 Tagen eine Rückerstattung erhalten. Das Angebot finden Sie auf der Preisseite. Für Abos gelten andere Bedingungen: Laut Omnis Support-Seite sind sie nicht erstattungsfähig."
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "Preise von OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[1]": {
+      "h": "ce67e658563e",
+      "t": "Omnis Rückerstattungsrichtlinien"
+    },
+    "alt:omnigraffle:app:excalidraw.intro": {
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw ist ein kostenloses Whiteboard zum Skizzieren mit Kollegen. Sie können **im Browser mitmachen, ohne ein Konto anzulegen**."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].alt": {
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.intro": {
+      "h": "a53890c4d8a1",
+      "t": "Excalidraw tauscht die Präzision und den Feinschliff von OmniGraffle gegen sofortige plattformübergreifende Zusammenarbeit ohne Registrierung."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[0]": {
+      "h": "dc3c6aa5a355",
+      "t": "**Gäste können ohne Konto zeichnen.** Excalidraw nennt die Ende-zu-Ende-verschlüsselte Live-Zusammenarbeit als Teil des kostenlosen Tarifs."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[1]": {
+      "h": "0911424c1b82",
+      "t": "**Flussdiagramme bleiben beim Bearbeiten verbunden.** Ziehen Sie einen Kasten in eine neue Zeile, und die verbundenen Pfeile folgen ihm sauber."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[2]": {
+      "h": "281ebffb2e3f",
+      "t": "**SVG-Export ist kostenlos.** SVG- und PNG-Export finden Sie im kostenlosen Menü. OmniGraffle bietet SVG dagegen nur mit Pro an."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[0]": {
+      "h": "57f7c83b0866",
+      "t": "**Es gibt keinen Zeichenmaßstab und keinen formellen Feinschliff.** Für Grundrisse stehen weder Lineale noch reale Maße zur Verfügung. Ein Nutzer warnt, der skizzenhafte Stil wirke bei Diagrammen für Kunden unprofessionell."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
+      "h": "d55917223d36",
+      "t": "**Vorhandene OmniGraffle-Zeichnungen kommen nicht mit.** Excalidraw kann keine OmniGraffle-Dateien öffnen, und ein exportiertes SVG kann als ein flaches, nicht bearbeitbares Bild ankommen (bei uns geschah das)."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
+      "h": "201f01b76c3d",
+      "t": "**Mehrere Zeichnungen zu verwalten ist umständlich.** Im kostenlosen Editor bleibt eine Zeichnung im Browserspeicher. Wenn Sie die Browserdaten löschen, kann sie verloren gehen."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].text": {
+      "h": "25d3149ec3b4",
+      "t": "Es ist nicht so leistungsfähig wie draw.io oder Ähnliches, aber die kleine Werkzeugauswahl und die Standardfarben sind perfekt für mich, wenn ich ein Diagramm skizzieren muss …"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
+      "h": "17507e468d6e",
+      "t": "Ich wechsle häufig zwischen verschiedenen digitalen Boards und greife oft schnell auf Excalidraw zurück."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "Ja, ich habe Excalidraw eine Weile verwendet. Aber wenn der Reiz des skizzenhaften Stils nachlässt, bleibt ein sehr einfaches Zeichenprogramm."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "Es wäre toll gewesen, wenn Excalidraw die Verwaltung mehrerer Szenen einfacher gemacht hätte."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].q": {
+      "h": "c4a414fb268b",
+      "t": "Kann ich eigene Formen speichern und in Excalidraw wiederverwenden?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
+      "h": "90df5ed194e0",
+      "t": "Ja. Laut Excalidraw können Sie eine Gruppe von Formen in Ihrer Bibliothek speichern und in einer anderen Zeichnung wiederverwenden. Im kostenlosen Tarif wird sie im Browser gespeichert."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Tarife von Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "86bf690d97a4",
+      "t": "Formbibliotheken von Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].q": {
+      "h": "a24ac161f8e0",
+      "t": "Kann ich die Linien in Excalidraw gerade machen?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].a": {
+      "h": "cf075ca67b14",
+      "t": "Ja. Wählen Sie eine Form und den geradesten Linienstil aus. Wählen Sie anschließend für den Text die einfache Schriftart."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Projektseite von Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].q": {
+      "h": "b71c7a5d649c",
+      "t": "Wie kann ich eine Excalidraw-Zeichnung zum Ansehen freigeben?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].a": {
+      "h": "5fb0950d140f",
+      "t": "Excalidraw erklärt, dass Live-Sitzungen Ende-zu-Ende-verschlüsselt sind. Außerdem gibt es Links mit Leserechten für Personen, die sich nur das Ergebnis ansehen möchten."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Die Projektseite von Excalidraw"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Die Tarife von Excalidraw"
+    },
+    "alt:omnigraffle:app:graphviz.intro": {
+      "h": "9496652514fc",
+      "t": "Graphviz Online **ordnet ein Netzwerk anhand einer Liste von Verbindungen kostenlos an**. Das Tool eignet sich für Diagramme, die Sie in Text beschreiben können, besonders wenn Sie bereits eine Tabelle haben."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online mit dem Beispieldiagramm aus zwei verbundenen Prozessen. Das Diagramm rutscht nach unten und rechts und dann wieder zurück. Anschließend ändert sich die Bezeichnung der ersten Gruppe von process #1 zu process #1 revised, im Text und in der Zeichnung, und wieder zurück."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online mit dem Beispieldiagramm aus zwei verbundenen Prozessen. Das Diagramm rutscht nach unten und rechts und dann wieder zurück. Anschließend ändert sich die Bezeichnung der ersten Gruppe von process #1 zu process #1 revised, im Text und in der Zeichnung, und wieder zurück."
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].alt": {
+      "h": "d39a5a827868",
+      "t": "Achtzehn Flughäfen, die in Graphviz Online im Kreis angeordnet sind, mit Linien für die Flugverbindungen zwischen ihnen"
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:omnigraffle:app:graphviz.slides[2].alt": {
+      "h": "125b38c3b197",
+      "t": "Dieselben Flughäfen in Graphviz Online als lockeres Netzwerk, in dem verbundene Flughäfen nahe beieinander liegen"
+    },
+    "alt:omnigraffle:app:graphviz.slides[3].alt": {
+      "h": "e0d0700f1f93",
+      "t": "Dieselben Flughäfen in Graphviz Online, mit so viel Abstand, dass sich keine Kreise berühren"
+    },
+    "alt:omnigraffle:app:graphviz.slides[4].alt": {
+      "h": "6b309331b400",
+      "t": "Der Flugplan für den verspäteten Flug in Graphviz Online, mit Gruppen für Betrieb, Crew und Passagiere"
+    },
+    "alt:omnigraffle:app:graphviz.rev.intro": {
+      "h": "f4b0e958c85d",
+      "t": "Graphviz Online bietet Ihnen dieselbe automatische Layout-Engine, die OmniGraffle verwendet, kostenlos in jedem Browser, wenn Sie Verbindungen als einfachen Text eingeben möchten."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[0]": {
+      "h": "dfae0e47518e",
+      "t": "**Ein anderes Layout bedeutet nicht, dass Sie alles neu zeichnen müssen.** Dieselbe DOT-Liste mit Verbindungen lässt sich als Kreis, gruppiertes Netzwerk oder weitläufiger Graph darstellen."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[1]": {
+      "h": "532eecc1f2ec",
+      "t": "**Andere Tools können das Diagramm für Sie erzeugen.** Ein Tabellenkalkulations- oder Statistikprogramm kann die DOT-Liste mit Verbindungen erstellen, die Sie direkt einfügen können."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[2]": {
+      "h": "3fa042a6db53",
+      "t": "**Sie brauchen weder ein Konto noch einen Mac.** Sie erhalten die zugrunde liegende Layout-Engine von OmniGraffle kostenlos in jedem Browser."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[0]": {
+      "h": "2fabc7b56072",
+      "t": "**Sie können keine einzelne Box und keine einzelne Beschriftung verschieben.** Anders als in OmniGraffle müssen Sie jede Änderung als DOT-Text eingeben oder einen anderen Layout-Algorithmus wählen."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[1]": {
+      "h": "bce993e2e3c9",
+      "t": "**Sie können eine Linie nicht aus dem Weg ziehen.** Flussdiagramme können mit langen Umwegen enden, und Ihre einzigen Kontrollen sind DOT-Styling oder das Wechseln von Layouts."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[2]": {
+      "h": "0aeb1cf416fb",
+      "t": "**Sehr große Netzwerke können im Browser scheitern.** Ein Nutzer meldete, ein großes Diagramm sei im Web-Editor gescheitert."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "Für alle, die mit DOT arbeiten, war es meiner Erfahrung nach immer toll, den Code direkt auf eine Webseite kopieren und einfügen zu können und das Ergebnis zu sehen."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].text": {
+      "h": "069c4716172f",
+      "t": "Ich verwende dieses Tool auch, um schnell Graphen zu skizzieren"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].q": {
+      "h": "ad2dd117fb7f",
+      "t": "Kann ich mit einer Tabellenkalkulation eine Graphviz-Karte erstellen?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
+      "h": "0d59b26f5963",
+      "t": "Ja, eine Tabellenkalkulation kann die Liste der Verbindungen für Sie erstellen. Zwei Spalten benennen die verbundenen Orte, eine dritte verbindet sie, etwa so: \"London\" -> \"Rome\". Eingefasst in digraph { … } ergibt das eine DOT-Karte, die Sie in Graphviz Online einfügen können."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
+      "h": "1880457c0c6d",
+      "t": "Graphviz über seine Sprache"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].q": {
+      "h": "0080d5cb0128",
+      "t": "Kann ich Graphviz Online für ein Ablaufdiagramm verwenden?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
+      "h": "b328fa5d2e8d",
+      "t": "Ja, allerdings gab es bei uns ein paar Linien mit langen Umwegen. Excalidraw eignet sich besser, wenn andere den Schritten folgen müssen."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
+      "h": "2e0afc9d9399",
+      "t": "Graphviz Online"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].q": {
+      "h": "b5b214136ed7",
+      "t": "Was gibt Graphviz Online weiter?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
+      "h": "621b97eef3b6",
+      "t": "Die gesamte Grafik kann in der Seitenadresse enthalten sein. Beim Teilen wird der Text über zwei externe Dienste geschickt, um den Link zu verkürzen. Für eine private Karte sollten Sie die Adresse und die DOT-Datei in Ihrem Team behalten."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
+      "h": "1155b29f28d0",
+      "t": "Der Code von Graphviz Online"
+    },
+    "alt:omnigraffle:compat.heading": {
+      "h": "2a0b731a4110",
+      "t": "Kann ich meine OmniGraffle-Zeichnungen weiterbearbeiten?"
+    },
+    "alt:omnigraffle:compat.body": {
+      "h": "7f179ab1bd27",
+      "t": "**Planen Sie den Wechsel weg von OmniGraffle als Neuzeichnen ein und exportieren Sie eine fertige PDF-Datei oder ein Bild für die Leser**, wenn das Original weiterhin bearbeitbar bleiben muss."
+    },
+    "alt:omnigraffle:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "Die Migrationswerkzeuge von Excalidraw"
+    },
+    "alt:omnigraffle:compat.table.takeaway": {
+      "h": "5bbc63995d30",
+      "t": "**Behalten Sie die OmniGraffle-Datei, wenn die Zeichnung noch geändert werden muss**; betrachten Sie den Wechsel als Neuzeichnen."
+    },
+    "alt:omnigraffle:compat.table.caption": {
+      "h": "a0714afa434c",
+      "t": "Graphviz Online kann OmniGraffle-Dateien (.graffle) nicht direkt öffnen, und OmniGraffle führt DOT nur als Importformat auf."
+    },
+    "alt:omnigraffle:compat.table.col[0]": {
+      "h": "1620f5db1ff8",
+      "t": "OmniGraffle-Datei"
+    },
+    "alt:omnigraffle:compat.table.col[1]": {
+      "h": "eaff272723e9",
+      "t": "Exportierte Zeichnung / DOT-Liste"
+    },
+    "alt:omnigraffle:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "Kann OmniGraffle-Dateien nicht öffnen"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[1]": {
+      "h": "2055b6e8c2d9",
+      "t": "SVG kann sich als ein flaches Bild öffnen"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[2]": {
+      "h": "3eebd3a6af4f",
+      "t": "Sie müssen **alle Formen neu zeichnen, die Sie separat bearbeiten möchten**."
+    },
+    "alt:omnigraffle:compat.table.row[1].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "Kann OmniGraffle-Dateien nicht öffnen"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[1]": {
+      "h": "1bcb6e159fc6",
+      "t": "Akzeptiert nur DOT-Text"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[2]": {
+      "h": "e2b3aa70d4fd",
+      "t": "In Graphviz Online können Sie Kästchen nicht ziehen, bearbeiten Sie also den DOT-Text oder wechseln Sie das Layout. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen, liest jedoch nur einen Teil der Sprache."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "OmniGraffle-Flussdiagramm einer Bestellung von der Bestandsprüfung bis zum Versand"
+    },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**Sie können OmniGraffle für Mac einmalig kaufen**: Standard kostet $149.99, Pro $249.99. Upgrades gibt es günstiger.\n\nDie iPhone- und iPad-App ist separat erhältlich und kostet einmalig $59.99 oder $119.99. Ein Abo kostet $129.99 pro Jahr und umfasst Pro auf Mac, iPhone und iPad.\n\nEs gibt eine kostenlose 14-tägige Testversion. Stand: Dezember 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "OmniGraffle-Alternativen ansehen"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "Ein großes, farbcodiertes Prozessdiagramm in OmniGraffle, mit Linealen an den Rändern"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "Drei in OmniGraffle gezeichnete Smartphone-Bildschirme, links eine Liste mit Arbeitsflächen und Ebenen"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "OmniGraffles Seitenleiste mit Einstellungen für Einheiten, Maßstab, Raster und automatisches Layout neben einem Logo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "für eine kostenlose App mit formalen Formen, die auf jedem Computer läuft"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "für formale Diagramme, die ein ganzes Team gemeinsam bearbeitet"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "für Wireframes und App-Designs"
+    },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "8daac10a1db0",
+      "t": "**Behalten Sie OmniGraffle für Zeichnungen im Maßstab.** In Excalidraw können Sie eine Skizze von Hand neu anordnen, während Graphviz Online das Layout für Sie erstellt."
+    },
+    "cmp:omnigraffle:takeaway": {
+      "h": "54dc1ac594f4",
+      "t": "**Wechseln Sie zu Excalidraw für schnelle Flussdiagramme und grobe Wireframes** oder wenn Ihre Kollegen nicht alle einen Mac nutzen.\n\n**Wechseln Sie zu Graphviz Online, wenn Sie hauptsächlich Verbindungen darstellen**, etwa zwischen Systemen, Routen oder in Stammbäumen, und gerne tippen.\n\n**Bleiben Sie bei OmniGraffle, wenn Sie im Maßstab zeichnen** oder Elemente präzise über Ebenen hinweg platzieren müssen. Dafür bietet keine andere App auf dieser Seite Vergleichbares."
+    },
+    "cmp:omnigraffle:method": {
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nIn Excalidraw haben wir Mermaid-Text in drei Kästchen und zwei Pfeile umgewandelt. Außerdem haben wir zwei OmniGraffle-Dateien und eine SVG-Datei ausprobiert, die andere Personen in OmniGraffle erstellt und öffentlich geteilt hatten. Excalidraw lehnte beide Dateien ab, und die SVG-Datei wurde als ein einziges flaches Bild eingefügt. Wir haben den Web-Editor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem Mac ausgeführt. Sein Code sendet den eingegebenen Text an den DOT-Parser. Außerdem haben wir den Code geprüft und bestätigt, dass Share den Diagrammtext über zwei externe Dienste zum Kürzen von Links schickt. Wir haben den vollständigen Text zweier öffentlicher .graffle-Dateien eingegeben. Bei beiden erschien in der ersten Zeile ein Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch. Die nicht getesteten Funktionen von Excalidraw, einschließlich der Formenbibliotheken, stammen aus der Dokumentation und dem Quellcode. Alle anderen Informationen zu OmniGraffle stammen von den eigenen Seiten und von Nutzern. Wir haben versucht, eine DOT-Datei ohne Konto in OmniGraffle zu öffnen, aber das funktionierte nicht. Die Abbildungen stammen mit freundlicher Genehmigung der Omni Group und zeigen eigene Diagramme des Herstellers. OmniGraffle ist eine Marke der Omni Group. Die Routen stammen aus der Airlines-Demodatenbank von Postgres Professional. Zitate verlinken auf die Originalbeiträge."
+    },
+    "cmp:omnigraffle:row:place-shapes.note": {
+      "h": "8c6e177d6f0c",
+      "t": "Graphviz Online entscheidet, wo die Elemente platziert werden."
+    },
+    "cmp:omnigraffle:row:connectors.note": {
+      "h": "32f790df7e72",
+      "t": "In OmniGraffle und Excalidraw bleibt die Linie zwischen zwei Formen befestigt, wenn Sie eine davon verschieben. In Graphviz Online geben Sie die Linien als Text ein und können die Formen nicht ziehen."
+    },
+    "cmp:omnigraffle:row:scale.note": {
+      "h": "b2951685896e",
+      "t": "Mit OmniGraffle können Sie einen Raum oder ein ganzes Gebäude mit realen Maßeinheiten planen."
+    },
+    "cmp:omnigraffle:row:arrange.note": {
+      "h": "be71b54af47d",
+      "t": "OmniGraffle und Graphviz Online verwenden dieselbe Layout-Engine. In OmniGraffle können Sie das Ergebnis außerdem von Hand anpassen. In der Agent-Native-Version von Excalidraw ordnet der Mod Tidy diagram ein unübersichtliches Ablaufdiagramm in gut lesbare Zeilen und lässt die Pfeile verbunden."
+    },
+    "cmp:omnigraffle:row:layers.note": {
+      "h": "17dea8846441",
+      "t": "OmniGraffle kann jede Ebene ein- und ausblenden sowie sperren."
+    },
+    "cmp:omnigraffle:row:canvases.note": {
+      "h": "092bd9365c00",
+      "t": "In Excalidraw würden Sie jedes Thema in einen eigenen Rahmen auf einer großen Zeichenfläche setzen."
+    },
+    "cmp:omnigraffle:row:shape-sets.note": {
+      "h": "1b5b0adb200c",
+      "t": "Für OmniGraffle und Excalidraw gibt es kostenlose Sets, die von anderen erstellt wurden."
+    },
+    "cmp:omnigraffle:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "Für den PDF-Export in Excalidraw ist Plus erforderlich."
+    },
+    "cmp:omnigraffle:row:present.note": {
+      "h": "38bcb59827e8",
+      "t": "Für OmniGraffle ist Pro und für Excalidraw Plus erforderlich. In der Agent-Native-Version von Excalidraw können Sie mit dem Mod Present frames die Rahmen nacheinander durchgehen."
+    },
+    "cmp:omnigraffle:row:svg.note": {
+      "h": "89db751dde22",
+      "t": "Dafür benötigen Sie die Pro-Version von OmniGraffle."
+    },
+    "cmp:omnigraffle:row:png.note": {
+      "h": "f789e3c88ab0",
+      "t": "Mit allen drei Tools können Sie ein Bild erstellen, das Sie überall einsetzen können."
+    },
+    "cmp:omnigraffle:row:from-text.note": {
+      "h": "745078155881",
+      "t": "Graphviz Online verarbeitet eine Sprache namens DOT, Excalidraw verarbeitet Mermaid. OmniGraffle öffnet DOT-Dateien, versteht aber nur einen Teil der Sprache."
+    },
+    "cmp:omnigraffle:row:together.note": {
+      "h": "c2cc7fb7cebf",
+      "t": "Auf den Seiten von OmniGraffle wird dies nicht aufgeführt. Ein ehemaliger Nutzer nennt es als Grund für seinen Wechsel."
+    },
+    "cmp:omnigraffle:row:visio.note": {
+      "h": "89db751dde22",
+      "t": "Dafür benötigen Sie die Pro-Version von OmniGraffle."
+    },
+    "cmp:omnigraffle:row:automate.note": {
+      "h": "b2937e8c7e9c",
+      "t": "Die Skripte von OmniGraffle erfordern Pro. Die beiden anderen Apps haben keine eigenen Skripte, aber jedes Programm kann ihre Dateien erstellen."
+    },
+    "cmp:omnigraffle:row:offline.note": {
+      "h": "fca46ef964e4",
+      "t": "Laut den Entwicklern funktioniert die Web-App von Excalidraw auch offline. Für die Offline-Arbeit mit DOT-Dateien bietet Graphviz ein separates kostenloses Programm an."
+    },
+    "cmp:omnigraffle:row:any-computer.note": {
+      "h": "d7a7d9a0a7ce",
+      "t": "OmniGraffle läuft nur auf Mac, iPhone und iPad."
+    },
+    "cmp:omnigraffle:row:free.note": {
+      "h": "044b44eeb2bc",
+      "t": "OmniGraffle bietet eine 14-tägige Testphase."
+    },
+    "cmp:omnigraffle:row:open-source.note": {
+      "h": "752d52d5b988",
+      "t": "Excalidraw verwendet die MIT-Lizenz, Graphviz Online die BSD-Lizenz."
+    },
+    "cmp:omnigraffle:fb[0].love": {
+      "h": "bab09e271f5b",
+      "t": "**Kontrolle und Feinschliff.** Nutzer greifen zu OmniGraffle, wenn ein Diagramm genau richtig aussehen muss. Manche vermissen es noch Jahre, nachdem sie den Mac verlassen haben."
+    },
+    "cmp:omnigraffle:fb[0].miss": {
+      "h": "fad142ca5d7b",
+      "t": "**Zusammenarbeit mit Menschen ohne Mac.** Auch der Preis und kostenpflichtige Upgrades werden angesprochen."
+    },
+    "cmp:omnigraffle:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "Ehrlich gesagt ist OmniGraffle das einzige Tool von OSX, das ich zum Erstellen von Diagrammen vermisse."
+    },
+    "cmp:omnigraffle:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:omnigraffle:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "Wenn ich ein Diagramm von Hand anordnen muss, ist es mein absolutes Lieblingstool"
+    },
+    "cmp:omnigraffle:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "Weil die anderen keine Lizenzen haben oder keinen Mac nutzen."
+    },
+    "cmp:omnigraffle:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "Ich mag OmniGraffle nicht mehr so sehr, weil ich mehr Zeit damit verbringe, mich damit herumzuschlagen, als damit zu arbeiten."
+    },
+    "cmp:omnigraffle:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**Schnell und unkompliziert.** Man kann die App öffnen, eine Idee skizzieren und teilen, ohne jemanden zur Registrierung aufzufordern."
+    },
+    "cmp:omnigraffle:fb[1].miss": {
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
+    },
+    "cmp:omnigraffle:fb[1].q[0].text": {
+      "h": "17507e468d6e",
+      "t": "Ich wechsle oft zwischen verschiedenen digitalen Boards und greife dabei häufig schnell zu Excalidraw."
+    },
+    "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "Man muss sich nicht anmelden, deshalb habe ich es oft für Bewerbungsgespräche aus der Ferne genutzt."
+    },
+    "cmp:omnigraffle:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:omnigraffle:fb[1].q[2].text": {
+      "h": "bca7e4bb8847",
+      "t": "In Excalidraw reicht mir ein gutes genuges Design."
+    },
+    "cmp:omnigraffle:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[3].text": {
+      "h": "0cf117bb5964",
+      "t": "Ich nutze Excalidraw oft, aber es ist schwierig, verschiedene Zeichnungen zu verwalten."
+    },
+    "cmp:omnigraffle:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:fb[2].love": {
+      "h": "b4db873ee068",
+      "t": "**Schnelle Antworten.** Füge eine Liste ein und sieh dir das Diagramm an, ohne darüber nachzudenken, wo etwas hingehört."
+    },
+    "cmp:omnigraffle:fb[2].miss": {
+      "h": "96e1d52e3cdc",
+      "t": "**Elemente an ihren Platz ziehen** und bessere Unterstützung für große Diagramme im Web-Editor."
+    },
+    "cmp:omnigraffle:fb[2].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "Wer mit DOT arbeitet, kann den Code einfach auf eine Webseite kopieren und einfügen und sofort das Ergebnis sehen. Das fand ich schon immer toll."
+    },
+    "cmp:omnigraffle:fb[2].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[2].q[1].text": {
+      "h": "069c4716172f",
+      "t": "Außerdem verwende ich dieses Tool, um schnell Diagramme zu skizzieren"
+    },
+    "cmp:omnigraffle:fb[2].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:qa[0][0]": {
+      "h": "248854efce2a",
+      "t": "Kann ich OmniGraffle einmalig kaufen?"
+    },
+    "cmp:omnigraffle:qa[0][1]": {
+      "h": "867a9ecab627",
+      "t": "**Ja.** Die Mac-Version kostet $149.99 für Standard oder $249.99 für Pro. Damit sind alle Updates der Version 7.x abgedeckt; spätere Versionen gibt es vergünstigt. Der Kauf von Standard kostet ungefähr so viel wie 14 Monate des Abos, das allerdings Pro einschließt."
+    },
+    "cmp:omnigraffle:qa[0][2]": {
+      "h": "0f2947f6762e",
+      "t": "Die Preise von OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[1][0]": {
+      "h": "8f63f0ae57d6",
+      "t": "Kann ich meine OmniGraffle-Dateien in einer kostenlosen App öffnen?"
+    },
+    "cmp:omnigraffle:qa[1][1]": {
+      "h": "08d9b735a410",
+      "t": "**Nein, behalten Sie die Originalzeichnung.** Excalidraw kann keine OmniGraffle-Dateien öffnen. Eine aus OmniGraffle Pro exportierte SVG-Datei wurde als ein einziges flaches Bild eingefügt.\n\nGraphviz Online verwendet DOT-Listen mit Verbindungen statt OmniGraffle-Dateien. Sie müssten das Diagramm also neu erstellen."
+    },
+    "cmp:omnigraffle:qa[1][2]": {
+      "h": "e65b6c1b26c4",
+      "t": "Exportmöglichkeiten von OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[2][0]": {
+      "h": "8136c28d88ca",
+      "t": "Kann eine kostenlose App ein unübersichtliches Diagramm für mich anordnen?"
+    },
+    "cmp:omnigraffle:qa[2][1]": {
+      "h": "9146e794d48b",
+      "t": "**Ja, Graphviz Online.** Es verwendet dieselbe Engine für die automatische Anordnung wie OmniGraffle. Der Unterschied zeigt sich danach: In OmniGraffle kannst du Elemente verschieben, um das Diagramm fertigzustellen, in Graphviz Online nicht. In der Agent-Native-Version von Excalidraw kann der Mod Tidy diagram ein unübersichtliches Flussdiagramm für dich anordnen."
+    },
+    "cmp:omnigraffle:qa[2][2]": {
+      "h": "27a631932847",
+      "t": "So funktioniert die Anordnung in OmniGraffle"
+    },
+    "cmp:omnigraffle:qa[3][0]": {
+      "h": "244ca6c5ec8e",
+      "t": "Was funktioniert unter Windows oder für Menschen ohne Mac?"
+    },
+    "cmp:omnigraffle:qa[3][1]": {
+      "h": "4683364a01d3",
+      "t": "**Excalidraw und Graphviz Online laufen beide in jedem Browser.** Mit OmniGraffle würdest du ein Bild oder PDF schicken. Pro kann außerdem eine Visio-Datei exportieren, die sich in den entsprechenden Apps öffnen lässt."
+    },
+    "cmp:omnigraffle:qa[3][2]": {
+      "h": "cc13c8d9aff4",
+      "t": "Wo OmniGraffle läuft"
+    },
+    "cmp:omnigraffle:qa[4][0]": {
+      "h": "9c278c1cf666",
+      "t": "Welche App kann Visio-Dateien öffnen?"
+    },
+    "cmp:omnigraffle:qa[4][1]": {
+      "h": "f5f38ce681f0",
+      "t": "**Nur OmniGraffle, mit Pro.** Omni Group führt den Visio-Import als Pro-Funktion; wir haben hier keine Visio-Datei getestet."
+    },
+    "cmp:omnigraffle:qa[4][2]": {
+      "h": "8b2748fcd748",
+      "t": "Dateien in OmniGraffle öffnen"
+    },
+    "cmp:omnigraffle:qa[5][0]": {
+      "h": "58f512e6df59",
+      "t": "Gibt es eine kostenlose App, die OmniGraffle ähnlicher ist?"
+    },
+    "cmp:omnigraffle:qa[5][1]": {
+      "h": "243c88ff8073",
+      "t": "**Probieren Sie draw.io für formale Diagramme.** Sein kostenloser Browser-Editor hat fertige Formen und Vorlagen sowohl auf Mac als auch auf Windows."
+    },
+    "cmp:omnigraffle:qa[5][2]": {
+      "h": "0468da0ddde9",
+      "t": "Jemand, der zu draw.io gewechselt ist"
+    },
+    "cmp:omnigraffle:qa[6][0]": {
+      "h": "087cc3d392ae",
+      "t": "Wer sollte wechseln und wer bei OmniGraffle bleiben?"
+    },
+    "cmp:omnigraffle:qa[6][1]": {
+      "h": "e92cb514f83c",
+      "t": "**Behalten Sie OmniGraffle für präzise Zeichnungen im Maßstab.** Die kostenlosen Tools machen es leichter, mit Personen auf verschiedenen Computern zu skizzieren. Wenn Sie formale Formen sowohl auf Windows als auch auf Mac brauchen, schauen Sie sich auch draw.io an, das im Stil näher liegt als jedes der beiden Browser-Tools hier."
+    },
+    "cmp:omnigraffle:qa[6][2]": {
+      "h": "00ce8159e51f",
+      "t": "Alles zu OmniGraffle Standard und Pro"
+    },
+    "cmp:omnigraffle:fb[1].q[4].text": {
+      "h": "80c2dff53313",
+      "t": "Es sieht außerdem sehr unprofessionell aus. Wenn Sie also Diagramme für Kunden erstellen müssen, brauchen Sie mehrere Tools."
+    },
+    "cmp:omnigraffle:fb[1].q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. OmniGraffle war in diesem Test nicht dabei."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "aa1d0188f272",
+      "t": "**Mermaid Live Editor hat ein großes Flussdiagramm deutlich schneller neu gezeichnet als Graphviz Online**, nach einer Beschriftungsänderung oder einem Einfügen, das das gesamte Diagramm ersetzte. Mermaid hat das Diagramm außerdem schneller geöffnet. Beide haben ein PNG etwa gleich schnell gespeichert."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "Am 27. Dezember 2026 haben wir Graphviz Online und den Mermaid Live Editor von lokalen Kopien auf einem Linux-Computer (8 Kerne, 30 GB Arbeitsspeicher) gemessen, offline in Chromium 156, ohne Anmeldung und mit einem neuen leeren Profil für jeden Durchlauf einer App. Wir haben ein Flussdiagramm mit 300 Knoten und 450 Verbindungen erstellt und es sowohl als DOT-Text als auch als Mermaid-Text geschrieben. Beim Öffnen haben wir die Navigation gemessen, bis die gesamte Zeichnung auf dem Bildschirm zu sehen war. Beim Ändern einer Bezeichnung haben wir die Bearbeitung des Namens eines Knotens per Tastatur gemessen, bis die neue Zeichnung erschien. Beim Ersetzen haben wir das Einfügen eines zweiten Diagramms gleicher Größe gemessen, bis es gezeichnet war. Beim Export haben wir vom Klick auf den Download gemessen, bis die PNG-Datei vollständig war, in beiden Editoren bei einer Breite von 1.216 Pixeln. Nach jeder Aufgabe haben wir alle 300 Knoten, 450 Verbindungen und Bezeichnungen überprüft. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte. Der Export dauerte in beiden Editoren unter einer Sekunde und zählt daher nicht für die Bewertung. Über drei Durchläufe haben wir abwechselnd den jeweils anderen Editor zuerst ausgeführt. Die Layouts sehen in jedem Editor anders aus. Graphviz Online zeichnete das Diagramm als eine hohe Spalte, sodass das Gesamtbild auf einen Blick schwer zu lesen ist. Diese Bewertungen vergleichen nur diese beiden Editoren unter Linux. Sie umfassen nicht die gehosteten Seiten, Excalidraw, draw.io oder tldraw und werden nicht mit diesen Tests zusammengefasst."
+    },
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "Dieser separate Linux-Test vergleicht nur Graphviz Online und Mermaid Live Editor. Die Noten umfassen nicht draw.io, Excalidraw oder tldraw."
+    },
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "Dieser separate Linux-Test vergleicht nur Graphviz Online und Mermaid Live Editor. Die Noten umfassen nicht draw.io, Excalidraw oder tldraw."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "4c8bde0c9645",
+      "t": "Die Linux-Ergebnisse vergleichen Graphviz Online mit Mermaid Live Editor. OmniGraffle war nicht in diesem Test."
+    },
+    "cmp:omnigraffle:add[1].scope": {
+      "h": "77bb340d2881",
+      "t": "Drei Runden pro Durchgang · 27. Dezember 2026"
+    },
+    "cmp:omnigraffle:add[1].metric": {
+      "h": "9e7f6efbec66",
+      "t": "OmniGraffle und Excalidraw auf einem Mac"
+    },
+    "cmp:omnigraffle:add[1].summary": {
+      "h": "0419060dc328",
+      "t": "**Excalidraw hat eine komplexe Zeichnung deutlich schneller geöffnet als OmniGraffle.** Auf demselben Mac hat es außerdem eine große Gruppe von Formen deutlich schneller dupliziert und gelöscht."
+    },
+    "cmp:omnigraffle:add[1].method": {
+      "h": "1a68b0283caa",
+      "t": "27. Dezember 2026 · Wir haben OmniGraffle 7.26.1 und Excalidraw in Chrome 159 auf einem Mac mit macOS 26.6.2 ausgeführt. Wir haben Excalidraw geladen, bevor wir offline gegangen sind. Wir haben dieselben Zeichnungen im jeweiligen eigenen Format der beiden Apps erstellt. Beide Apps liefen bereits. Das Öffnen endete, als das Fenster von OmniGraffle erschien, weil wir seinen Bildschirm nicht aufzeichnen konnten. Für Excalidraw haben wir gewartet, bis die Zeichnung erschien. Das gibt OmniGraffle einen Vorsprung. Wir haben das Öffnen wiederholt, nachdem ein früherer Test auch den Start von OmniGraffle umfasst hatte.\n\nWir haben alle 10,000 Formen ausgewählt, bevor die Uhr startete. Wir haben ab dem Tastendruck gemessen, bis es 20,000 Formen gab oder die Zeichenfläche leer war. Wir haben den Auswahlstatus von OmniGraffle und die Zeichenfläche von Excalidraw geprüft. Die Zeitmesswerkzeuge liefen bereits, sodass die Uhren weder den Start der Skripte noch Wartezeiten umfassen. Wir haben Move vor der ersten Runde durch Delete ersetzt, weil das Verschieben der Auswahl mit einem Tastendruck in der OmniGraffle-Übung zu einem Timeout führte. Wir haben den PNG-Export weggelassen, weil die Apps an unterschiedlichen Stellen des Speicher-Dialogs mit dem Schreiben begannen. Wir haben abgewechselt, welche App zuerst an der Reihe war, und alle drei Runden behalten. Die Löschzeiten von Excalidraw lagen zwischen 144 und 191 ms, eine Spanne von 32.4% des Medians. Der Unterschied von 47 ms lag innerhalb unserer Toleranz von 100 ms."
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "Am 28. Dezember 2026 haben wir OmniGraffle 7.26.1, Excalidraw auf excalidraw.com und Graphviz Online auf einem Mac mini mit M1-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt, die beiden Websites in Chrome 159. Alle drei verwendeten ein Raster aus 300 Knoten und 450 Verbindungen. Wir haben es geöffnet, die Beschriftung eines Knotens geändert und es durch einen zweiten Graphen mit 300 Knoten ersetzt. Jede Zeit lief bis zur letzten Änderung auf dem Bildschirm, abgelesen von einem Bildschirmrekorder. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit. Graphviz Online hat keine Datei zum Öffnen, deshalb haben wir eine Webadresse geöffnet, die den Graphen enthält. Zum Ändern der Beschriftung haben wir in OmniGraffle und Excalidraw bei bereits ausgewähltem Knoten eine neue eingetippt und in Graphviz Online ein Wort im Text geändert. Das Tippen zählt jeweils mit. Die Linien in Excalidraw waren nicht mit den Kästen verbunden. OmniGraffle lief in einer bereits bestehenden Testversion, und die Websites waren nach einem Übungsdurchgang im Cache."
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Am 28. Dezember 2026 haben wir OmniGraffle 7.26.1, Excalidraw auf excalidraw.com und Graphviz Online auf einem Mac mini mit M1-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt, die beiden Websites in Chrome 159. Alle drei verwendeten ein Raster aus 300 Knoten und 450 Verbindungen. Wir haben es geöffnet, die Beschriftung eines Knotens geändert und es durch einen zweiten Graphen mit 300 Knoten ersetzt. Jede Zeit lief bis zur letzten Änderung auf dem Bildschirm, abgelesen von einem Bildschirmrekorder. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online hat keine Datei zum Öffnen, deshalb haben wir eine Webadresse geöffnet, die den Graphen enthält. Zum Ändern der Beschriftung haben wir in OmniGraffle und Excalidraw bei bereits ausgewähltem Knoten eine neue eingetippt und in Graphviz Online ein Wort im Text geändert. Das Tippen zählt jeweils mit. Die Linien in Excalidraw waren nicht mit den Kästen verbunden. OmniGraffle lief in einer bereits bestehenden Testversion, und die Websites waren nach einem Übungsdurchgang im Cache."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    }
+  }
+}

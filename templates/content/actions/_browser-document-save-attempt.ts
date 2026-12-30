@@ -8,11 +8,12 @@ import type { LiveCopyBodySave } from "../shared/api.js";
 
 export interface BrowserSaveAttemptConfirmation {
   attemptId: string;
-  result: "applied" | "replayed" | "live_copy";
+  result: "applied" | "replayed" | "live_copy" | "displaced-preserved";
   revision: string;
   updatedAt: string;
   softDeletedDatabaseIds?: string[];
   bodySave?: LiveCopyBodySave;
+  displacedCheckpointId?: string;
 }
 
 export interface BrowserSaveAttemptPreservation {
@@ -69,10 +70,12 @@ export function readBrowserSaveAttempt(
   }
   const result = JSON.parse(stored.resultJson) as {
     kind?: unknown;
+    result?: unknown;
     revision?: unknown;
     updatedAt?: unknown;
     reason?: unknown;
     checkpointId?: unknown;
+    displacedCheckpointId?: unknown;
     softDeletedDatabaseIds?: unknown;
     bodySave?: unknown;
   };
@@ -127,6 +130,30 @@ export function readBrowserSaveAttempt(
       "The stored browser save receipt has an invalid live-copy body save.",
       { errorCode: "BROWSER_SAVE_RECEIPT_INVALID", statusCode: 500 },
     );
+  }
+  if (
+    result.displacedCheckpointId !== undefined &&
+    (typeof result.displacedCheckpointId !== "string" ||
+      !result.displacedCheckpointId)
+  ) {
+    throw new ActionContractError(
+      "The stored browser save receipt has an invalid displaced checkpoint ID.",
+      { errorCode: "BROWSER_SAVE_RECEIPT_INVALID", statusCode: 500 },
+    );
+  }
+  if (result.result === "displaced-preserved") {
+    return {
+      attemptId: stored.attemptId,
+      result: "displaced-preserved",
+      revision: result.revision,
+      updatedAt: result.updatedAt,
+      ...(result.softDeletedDatabaseIds !== undefined
+        ? { softDeletedDatabaseIds: result.softDeletedDatabaseIds as string[] }
+        : {}),
+      ...(typeof result.displacedCheckpointId === "string"
+        ? { displacedCheckpointId: result.displacedCheckpointId }
+        : {}),
+    };
   }
   return {
     attemptId: stored.attemptId,

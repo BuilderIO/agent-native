@@ -1,4 +1,5 @@
 import {
+  AgentSqlSyntaxError,
   lexAgentSql,
   readAgentSqlQuery,
   readAgentPostgresStatement,
@@ -17,7 +18,10 @@ import {
   runWithRequestContext,
   testIdentitySql,
 } from "@agent-native/core/server";
-import { testIdentityEmailSql } from "@agent-native/core/shared";
+import {
+  legacyStoredTestIdentityEmailSql,
+  testIdentityEmailSql,
+} from "@agent-native/core/shared";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, eq, getTableName, isNull, lt, or, sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -1067,7 +1071,18 @@ export async function recordAnalyticsEvents(
 }
 
 function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
-  const tokens = lexAgentSql(sql, { dialect: "postgres" });
+  let tokens: ReturnType<typeof lexAgentSql>;
+  try {
+    tokens = lexAgentSql(sql, { dialect: "postgres" });
+    assertNoSessionRecordingFilterTables(sql);
+  } catch (error) {
+    if (error instanceof FirstPartyAnalyticsValidationError) throw error;
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error.message || "First-party Analytics query validation failed",
+    );
+  }
   if (
     tokens[0]?.kind !== "word" ||
     !["select", "with"].includes(tokens[0].value)
@@ -1128,8 +1143,16 @@ function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
       "First-party analytics queries cannot read session replay chunks",
     );
   }
-  assertNoSessionRecordingFilterTables(sql);
-  const query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  let query: AgentSqlQuery;
+  try {
+    query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  } catch (error) {
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error.message || "First-party Analytics query validation failed",
+    );
+  }
   for (const cte of query.ctes) {
     if (FIRST_PARTY_QUERY_TABLES.has(cte.name.toLowerCase())) {
       throw new FirstPartyAnalyticsValidationError(
@@ -1490,14 +1513,20 @@ function freshnessClause(tableName: string, parameter: number): string {
 function withConfiguredTestIdentities(sql: string): string {
   const marker = "an_test_identity_column";
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const [head, ...rest] = testIdentityEmailSql(marker).split(marker);
-  const builtIn = new RegExp(
-    `${escape(head!)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
-    "g",
-  );
-  return sql.replace(builtIn, (_match, column: string) =>
-    testIdentitySql(column),
-  );
+  for (const render of [
+    testIdentityEmailSql,
+    legacyStoredTestIdentityEmailSql,
+  ]) {
+    const [head = "", ...rest] = render(marker).split(marker);
+    const builtIn = new RegExp(
+      `${escape(head)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
+      "g",
+    );
+    sql = sql.replace(builtIn, (_match, column: string) =>
+      testIdentitySql(column),
+    );
+  }
+  return sql;
 }
 
 export function scopedAnalyticsSql(

@@ -125,6 +125,26 @@ function PublicReaderPath({
   );
 }
 
+export function PublicReaderTitle({
+  title,
+  icon,
+}: Pick<PublicReaderPage, "title" | "icon">) {
+  const t = useT();
+  return (
+    <>
+      {icon ? <ContentIcon value={icon} size={52} /> : null}
+      <h1
+        className={cn(
+          "break-words text-4xl font-semibold tracking-normal text-foreground sm:text-5xl",
+          icon && "mt-4",
+        )}
+      >
+        {title.trim() || t("sidebar.untitled")}
+      </h1>
+    </>
+  );
+}
+
 /**
  * The page a reader without an account sees: Content's top bar with the
  * page's public path and a way in, the page, its public sub-pages, and an
@@ -208,15 +228,7 @@ export function PublicReader({
           document.fullWidth ? "max-w-none" : "max-w-3xl",
         )}
       >
-        {reader.icon ? <ContentIcon value={reader.icon} size={52} /> : null}
-        <h1
-          className={cn(
-            "break-words text-4xl font-semibold tracking-normal text-foreground sm:text-5xl",
-            reader.icon && "mt-4",
-          )}
-        >
-          {document.title.trim() || untitled}
-        </h1>
+        <PublicReaderTitle title={document.title} icon={reader.icon} />
         <p className="mt-4 text-sm text-muted-foreground">
           {t("publicDocument.updated", {
             date: formatUpdatedAt(document.updatedAt),

@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "t": "مراجعة Brave Browser لعام 2027: هل يستحق الانتقال من Chrome؟"
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "t": "ديسمبر 2026 · Brave 1.101.67 لنظام Mac · استنادًا إلى الوثائق، بالإضافة إلى اختبار السرعة الذي أجريناه على 1.101.68"
+    },
+    "rev:brave:intro": {
+      "h": "9cfa666d3326",
+      "t": "Brave متصفح شبيه بمتصفح Chrome، مع حظر الإعلانات مدمجًا. **هل يمنحك إعلانات أقل من دون التخلي عن إضافاتك وعلامات التبويب وكلمات المرور؟**"
+    },
+    "rev:brave:choice": {
+      "h": "d056c20885ae",
+      "t": "بديل مجاني لمتصفح Google Chrome مع حظر إعلانات مدمج"
+    },
+    "rev:brave:reason": {
+      "h": "732eada9e502",
+      "t": "يقول Brave إنه يحظر إعلانات الجهات الخارجية من البداية، ويدعم إضافات Chrome."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "ما الذي يمكنني الاحتفاظ به من Chrome؟"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**يمكن أن تبدو مجموعات علامات التبويب في Brave شبيهةً بما اعتدت عليه في Chrome.** مثل Chrome، يمكنك تسمية مجموعة، أو نقل علامات التبويب إلى الشريط الجانبي، أو وضع صفحتين جنبًا إلى جنب."
+    },
+    "rev:brave:result": {
+      "h": "5a26d8657cfa",
+      "t": "تقول Brave إنه يمكنك تثبيت الإضافات من Chrome Web Store."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "لن يزامن Brave كلمات المرور أو علامات التبويب عبر حساب Google. فهو يستخدم خدمة المزامنة الخاصة به."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:brave:tradeoff": {
+      "h": "845b342f8901",
+      "t": "**أكبر اختلاف هو ما يحدث قبل تثبيت أداة حظر الإعلانات.** يحظر Chrome الإعلانات الأكثر إزعاجًا فقط، بينما تقول Brave إن Shields تحظر إعلانات الجهات الخارجية وأدوات التتبع تلقائيًا."
+    },
+    "rev:brave:takeaway": {
+      "h": "88605428cf0b",
+      "t": "**جرّب Brave إذا أعجبك تخطيط Chrome وأردت إعلانات أقل.** لا تنتقل كلمات المرور من Chrome إلى Brave، لذا احتفظ بـ Chrome لتسجيلات الدخول في البداية.\n\nابقَ مع Chrome إذا أدارته جهة عملك أو إذا أردت أن يبقى هاتفك وحاسوبك يشاركان علامات التبويب عبر Google.\n\nجرّب Zen إذا أردت مساحة منفصلة لكل مشروع ويمكنك استخدام إضافات Firefox. انقل كلمات المرور المحفوظة عبر CSV لأن مستورد Chrome في Brave لم يعرض كلمات المرور في اختبارنا."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "تقارن هذه المراجعة Brave مع Google Chrome. يستخدم دليل Arc قائمة تحقق مختلفة."
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "يناسب Brave مستخدمي Chrome الذين يريدون حظر الإعلانات المدمج والوصول إلى Chrome Web Store. ابقَ على Chrome إذا كنت تعتمد على Google لمزامنة أجهزتك."
+    },
+    "rev:brave:v.intro": {
+      "h": "ba08ea5aa724",
+      "t": "يشغّل **Brave** إضافات Chrome. ولمتابعة تصفح علامة تبويب من حاسوبك المحمول على هاتفك، تحتاج إلى Brave على الهاتف أيضًا."
+    },
+    "rev:brave:v.good[0]": {
+      "h": "1de928c44e5f",
+      "t": "**حظر الإعلانات مفعّل من البداية.** يقول Brave إن Shields يحظر إعلانات الجهات الخارجية وأدوات التتبع من دون أي إعداد."
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "t": "**لا يزال بإمكانك استخدام الإصدار الكامل من uBlock Origin.** لم يعد Chrome يشغّله، بينما يحتفظ Brave بنسخته ضمن إعدادات الإضافات لتوفير تحكّم أدق، إلى جانب Chrome Web Store."
+    },
+    "rev:brave:v.good[2]": {
+      "h": "9ee943956e14",
+      "t": "**يمكنك نقل إشاراتك المرجعية.** وصلت إشاراتنا من Chrome مع مجلداتها. أبقِ المتصفحين معًا أثناء تحققك من المواقع التي تعتمد عليها."
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "t": "**يمكن لهاتفك المزامنة دون حساب.** ثبّت Brave عليه واربط أجهزتك باستخدام رمز خاص. تقول Brave إن ذلك يزامن الإشارات المرجعية وكلمات المرور وعلامات التبويب المفتوحة."
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "3219ab53938d",
+      "t": "**قد تظل ترى إعلانات على صفحة البداية.** تبقى محفظة العملات الرقمية وبرنامج المكافآت متوقفين ما لم تقم بتفعيلهما."
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "t": "**تطلب بعض المواقع عمليات تحقق إضافية.** يقول أحد المستخدمين إن مواقع كانت تُفتح مباشرةً أصبحت تطلب منه إثبات أنه إنسان."
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "2f36037dbd38",
+      "t": "**لن يحافظ Google Account على مزامنة المتصفحين.** لا تنتقل كلمات المرور وعلامات التبويب عبره."
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "t": "**مجموعات علامات التبويب محدودة الإمكانات.** يمكنك إنشاء مجموعات بأسماء، ووضعها في الأعلى أو على الجانب. إذا كنت تريد مساحة منفصلة لكل مشروع، فألقِ نظرة على Zen."
+    },
+    "rev:brave:slides[0].alt": {
+      "h": "437b52a5484b",
+      "t": "دليل لوفوتن على Wikivoyage في Brave، مع صورة بانورامية للجبال وصورة جوية لبلدة Reine."
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "d10c4ad11c9b",
+      "t": "تصفح لوفوتن في Brave، ثم التبديل إلى عرض منقسم يجمع هالشتات وماتيرا جنبًا إلى جنب."
+    },
+    "rev:brave:perf": {
+      "h": "80b89a621d60",
+      "t": "**أنهى Zen المهام الثلاث كلها قبل Chrome وBrave.** وكان أكبر فارق في رسم الصور المصغرة."
+    },
+    "rev:brave:method[0][0]": {
+      "h": "cf1ef947663f",
+      "t": "آخر تحديث في ديسمبر 2026. قارنا Brave 1.101.67 وGoogle Chrome 159.0.8154.113 على Mac بالاستناد إلى وثائق المتصفحين وملاحظات الإصدارات."
+    },
+    "rev:brave:method[1][0]": {
+      "h": "cb38e180059d",
+      "t": "جرّبنا استيراد الإشارات المرجعية من ملف شخصي تجريبي في Chrome دون نقل الملف الشخصي بالكامل. إجاباتنا حول مزامنة الأجهزة وحظر الإعلانات مأخوذة من Brave. شغّلنا فيديو اختباريًا محميًا في Brave 1.101.68 على جهاز Mac بعد تفعيل Widevine."
+    },
+    "rev:brave:method[2][0]": {
+      "h": "36e091155fba",
+      "t": "ساعد نموذج Gemini في تصنيف آراء المستخدمين في هذه الصفحة. وتُنتج Google، الشركة المطوّرة له، متصفح Google Chrome أيضًا."
+    },
+    "rev:brave:method[3][0]": {
+      "h": "c6255beb4b62",
+      "t": "Google Chrome علامة تجارية لشركة Google LLC. هذه المراجعة غير معتمدة من Google ولا تربطها بها أي علاقة."
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "أرشيف كارول م. هايسميث، مكتبة الكونغرس"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "6c5b14f942db",
+      "t": "في صفحتينا النموذجيتين، تُظهر لوحة Shields في Brave حظر 5 عناصر على Harbor Ferries و0 على Larkhollow Journal."
+    },
+    "rev:brave:cred[2].text": {
+      "h": "bc6c3b1dbe24",
+      "t": "Brave (MPL-2.0) لصورة صفحة البداية."
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "t": "الانتقال من Chrome"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "t": "**أبقِ Chrome مثبتًا إلى أن تتمكن من فتح المواقع المحفوظة وتسجيل الدخول إليها من Brave.**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "خطوات Google لتصدير كلمات المرور"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي يمكنك نقله"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "710aa442d03f",
+      "t": "لن ينقل حساب Google الخاص بك كلمات مرورك وعلامات تبويبك إلى Brave."
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "d32779564a3f",
+      "t": "شيفرة Brave تستوردها"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "96767188e3ba",
+      "t": "**يستورد Brave إشارات Chrome المرجعية.** وصلت إشاراتنا التجريبية الثلاث كلها مع مجلداتها."
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "4e27a1114fe0",
+      "t": "إضافات متجر Chrome فقط"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "t": "تقول Brave إنه يمكنك تثبيت إضافات من Chrome Web Store. كما توفّر نسختها الخاصة من uBlock Origin."
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ce2731d5b486",
+      "t": "عبر ملف، دون استيراد مباشر"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "a38a0a81d4cf",
+      "t": "تشرح Google كيفية تصدير كلمات المرور من Chrome. **يمكن لأي شخص يفتح الملف قراءتها، لذا احذفه عند الانتهاء.**"
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "غير مدعوم"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "t": "يستخدم Brave رمز مزامنة خاصًا به بدلًا من Google؛ ثبّت Brave على هاتفك لمشاركة علامات التبويب وكلمات المرور."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "2598e25371a5",
+      "t": "ما الذي ينتقل من Chrome؟"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "d149657d8875",
+      "t": "**يقول Brave إنه يستطيع استيراد إشارات Chrome المرجعية الخاصة بك.** ويمكنك تثبيت الإضافات من متجر Chrome الإلكتروني."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "749371180074",
+      "t": "**لن يزامن حساب Google المتصفحين معًا.** لمشاركة علامات التبويب وكلمات المرور مع هاتفك، ثبّت Brave عليه واربط أجهزتك باستخدام رمز مزامنة خاص."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
+      "h": "d1510f73f375",
+      "t": "يمكنك إبقاء Chrome مثبتًا بجانب Brave أثناء التبديل."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "t": "هل يحظر الإعلانات دون أي إعداد؟"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "bbb4a5d0b4ef",
+      "t": "**لا يوجد شيء إضافي لتثبيته.** يقول Brave إن Shields يحجب الإعلانات وأدوات التتبع التابعة لجهات خارجية افتراضيًا. وفي صفحتي العينة لدينا، أبلغ الأسد في شريط العنوان عن خمسة عناصر محظورة في Harbor Ferries وصفر في Larkhollow Journal."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
+      "h": "18a990319449",
+      "t": "قد تظل ترى إعلانات على صفحة البداية الخاصة بـ Brave."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields فوق صورة Cosmic Cliffs من تلسكوب Webb على صفحة NASA، ويُظهر حظر أربعة متتبعات وإعلانات وعناصر أخرى."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
+      "h": "106bd5433860",
+      "t": "Shields مفعّلة"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave مع الخيارات المتقدمة لـ Shields مفتوحة فوق صفحة Larkhollow Journal المحلية، وتُظهر عناصر التحكم في أدوات التتبّع والإعلانات، وترقية HTTPS، والبرامج النصية، وبصمة المتصفح، وملفات تعريف الارتباط التابعة لجهات خارجية"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
+      "h": "9443ff69463e",
+      "t": "الخيارات المتقدمة"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "b6b01201d22c",
+      "t": "إذا توقفت صفحة عن العمل، أوقف Shields لهذا الموقع وجرّب مجددًا. تتيح لك الخيارات المتقدمة تغيير إعداد واحد في كل مرة، مثل البرامج النصية أو ملفات تعريف الارتباط التابعة لجهات خارجية."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[4].t[0]": {
+      "h": "05049a416874",
+      "t": "لمزيد من التحكم، توفّر Brave أيضًا نسخة خاصة بها من uBlock Origin، أداة الحظر التي لم يعد Chrome يشغّلها."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "لاحظ أحد مستخدمي Brave مزيدًا من المقاطعات أثناء التصفح. وكتب: "
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
+      "h": "7e6d88d73c57",
+      "t": "«بدأت تظهر بانتظام طبقات حماية Cloudflare واختبارات CAPTCHA على مواقع كثيرة لم تكن تعرضها لي من قبل.»"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "t": "هل يجب أن أستخدم ميزات العملات الرقمية؟"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "30605395428d",
+      "t": "**تقول Brave إن محفظتها وبرنامج المكافآت يظلان متوقفين إلى أن تفعّلهما.**"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "t": "يقول أحد الأشخاص إن إيقاف الإضافات غير المرغوب فيها استغرق "
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "t": "«حوالي 20 ثانية»"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "t": "**قد يعرض المتصفح نفسه إعلانات.** ترك أحد المستخدمين Brave بسبب الإعلانات في صفحة البدء."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
+      "h": "74b79a55e9a6",
+      "t": "صفحة علامة التبويب الجديدة في Brave مع عدّاد المتتبعات والإعلانات المحظورة."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
+      "h": "d0b3b9edd263",
+      "t": "صفحة البداية"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "t": "هل يمكنني وضع علامات التبويب على الجانب؟"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "t": "**يمكنك تجربة الشريط الجانبي من دون التخلي نهائيًا عن الصف العلوي.** يتيح لك Brave التبديل والعودة. ويوفر Chrome كلا التنسيقين أيضًا، لذا فإن علامات التبويب العمودية وحدها سبب ضعيف للانتقال."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "متصفح Brave مع خمس علامات تبويب في الشريط الجانبي الأيسر، يعرض مجلة خيالية باسم Larkhollow Journal مع صور لبحيرة وقمة جبل ومنارة ساحلية"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "t": "إذا كنت تريد مجموعة منفصلة من علامات التبويب لكل مشروع، فاطّلع على "
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "t": "مراجعة Zen"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "t": "هل تتم المزامنة في Brave عبر Google؟"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "208e8aed4921",
+      "t": "**لا، تزامن Brave بطريقتها الخاصة.** فهي تربط الأجهزة برمز خاص لمزامنة الإشارات المرجعية وكلمات المرور وعلامات التبويب المفتوحة، بدلًا من استخدام حساب Google."
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "t": "آلية عمل Brave Sync"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "t": "كيف أنقل كلمات المرور المحفوظة في Chrome؟"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "576b0570ad37",
+      "t": "**صدّرها من Chrome، واستوردها إلى Brave، ثم احذف الملف.** يمكن لأي شخص يفتح ملف كلمات مرور نصي عادي قراءة جميع كلمات المرور فيه."
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "t": "خطوات Google لتصدير كلمات المرور"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "t": "ما الإعلانات التي يحظرها Brave؟"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "456480404fcd",
+      "t": "**تقول Brave إن Shields يحظر إعلانات ومتعقبات الطرف الثالث افتراضيًا.** لا يزال بإمكان Brave عرض إعلانات على صفحة البداية الخاصة به."
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "t": "آلية عمل Brave Shields"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "t": "هل ستعمل إضافات Chrome لديّ؟"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "9c7d4963e9d7",
+      "t": "**يثبّت Brave الإضافات من Chrome Web Store.** لم تُختبر الإضافات الفردية، لذا قد لا يعمل مدير كلمات مرور هناك."
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "t": "مقارنة Brave مع Chrome"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "618233a7a903",
+      "t": "كيف أشغّل الفيديو المحمي في Brave؟"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "bc625e548246",
+      "t": "**فعّل Widevine.** تم تشغيل عينة الفيديو المحمية لدينا بمجرد تفعيله."
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "t": "ما يقوله Brave عن تثبيت Widevine"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "69dfeb2c7e5d",
+      "t": "**حظر الإعلانات دون إعداد إضافي.**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "7c8ec8246125",
+      "t": "**إعلانات أقل على صفحة البداية** وأداء أفضل."
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "t": "ما شفت أي إعلانات من يوم استخدمت Brave. كل شيء مدمج فيه وما يحتاج حتى تفكر فيه."
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "t": "كثير من المواقع التي ما كانت تعرض لي اختبارات التحقق هذه وطبقات الحماية من Cloudflare، صارت تظهر لي باستمرار."
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "t": "بعد ما بدأوا يحشرون إعلانات في شاشة البداية"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "4fba28da2d4f",
+      "t": "**مواقع تعمل دون تعقيد** وكلمات مرور تبقى متزامنة."
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "t": "**أداة حظر الإعلانات، وتأثير أخف على الكمبيوتر.**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "حاليًا أستمر في استخدامه لأن كلمات مروري تظل متزامنة عبر حساب Google"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News، 2019"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "كان يرفع حرارة جهاز Mac عندي كثيرًا"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "انتقلت من chrome إلى edge حتى أتمكن من مواصلة استخدام ublock origin"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "5a26d8657cfa",
+      "t": "تقول Brave إنه يمكنك تثبيت الإضافات من Chrome Web Store."
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "t": "يربط Brave الأجهزة باستخدام رمز خاص."
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "0330b1e7ba22",
+      "t": "لا يحظر Chrome سوى الإعلانات المزعجة جدًا. ويقول Brave إن Shields يحظر إعلانات الجهات الخارجية."
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "t": "يوفر Brave نسخة خاصة به من الإضافة."
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "t": "لدى Chrome Gemini، ولدى Brave Leo."
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "77c45ce60a7e",
+      "t": "تم تشغيل عينة الفيديو المحمية لدينا بعد تفعيل Widevine."
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "t": "يستخدم Chrome حساب Google. أما Brave فيستخدم رمز مزامنة خاصًا."
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "t": "يوفر كلا المتصفحين شريطًا جانبيًا لعلامات التبويب."
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "t": "يدعم كلا المتصفحين العرض المقسوم."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome مجاني على أجهزة الكمبيوتر والهواتف. تتطلب بعض ميزات Gemini فيه خطة Google AI مدفوعة. تم التحقق في ديسمبر 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "أفضل بدائل Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome مع خمس علامات تبويب في الأعلى، ثلاث منها ضمن مجموعة علامات تبويب زرقاء باسم Winter trip، تعرض مقالًا خياليًا من Larkhollow Journal مع صورة لمنارة ساحلية"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "a1947ce5c235",
+      "t": "**أنهى Firefox وZen المهام الثلاث أسرع من Chrome وBrave**، ورسما صفحة من الصور المصغرة أسرع بكثير. وكان Chrome وBrave متقاربين في المهام الثلاث."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "ثلاث مهام، ثلاث جولات لكل منها على جهاز Mac mini واحد."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 ديسمبر 2026 · أجرينا هذه الاختبارات على جهاز Mac mini مزوّد بشريحة M4 وذاكرة 16 GB ونظام macOS 26.6.2. فتح Chrome 159.0.8154.113 وBrave 1.101.68 وZen 1.27.1b صفحات الاختبار الخاصة بنا، المخزّنة على ذلك الجهاز، ضمن ملفات شخصية جديدة لم نسجّل الدخول إليها. استخدم كل متصفح علامة تبويب عادية واحدة. كانت نافذة Zen أصغر من النافذتين الأخريين، لكن الجزء الذي اختبرناه كان بالحجم نفسه ظاهرًا بالكامل في المتصفحات الثلاثة. قبل كل مهمة وبعدها مباشرة، تحققنا من عدم وجود ما يحجب الجزء الذي قسناه من النافذة. يفعّل Zen وضع المطوّر تلقائيًا للصفحات المخزّنة على الجهاز. عطّلناه لصفحة الاختبار. يُرجّح أن إشعارًا من macOS كان ظاهرًا أثناء الاختبار، لكنه كان خارج نوافذ المتصفحات الثلاثة. أعدنا جولة واحدة لأن أداة تحديث برامج كانت تعمل. وفحصنا المتصفحات الثلاثة بالطريقة نفسها بحثًا عن أدوات تحديث قيد التشغيل. وبالنسبة إلى Chrome وBrave، تحققنا أيضًا مما إذا كان سجل أداة التحديث نفسها قد تغيّر. لم نتمكن من إجراء هذا الفحص الثاني في Zen. أجرينا توقيتًا لهذه المتصفحات مرتين. استخدمنا نتائج الجولة الثانية فقط، لأن Zen فتح الصفحات في نوافذ صغيرة في الجولة الأولى وغطّت تلميحة جزءًا من الصفحة."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "لا تشمل الأوقات تشغيل المتصفح أو تحميل المواقع أو التبديل بين علامات التبويب. توقفت إحدى الجولات بعد Chrome بسبب عمل أداة تحديث برمجيات. لا نحتسب وقتها، وأعدنا الجولة كاملة."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "عرض جميع أوقات المتصفحات"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "فتح دليل"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "البحث والفرز"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "رسم صور مصغّرة"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "لم نختبر مدى سهولة نقل الإشارات المرجعية وكلمات المرور والإضافات والإعدادات بين هذين المتصفحين."
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "لم نختبر مدى سهولة نقل الإشارات المرجعية وكلمات المرور والإضافات والإعدادات بين هذين المتصفحين."
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم الاختبار"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "يترجم Chrome وBrave صفحة كاملة دون إضافة."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "يمنح Chrome كل ملف شخصي إشارات مرجعية وكلمات مرور وإضافات خاصة به. ويفعل Brave الشيء نفسه."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "يسمّي Chrome وBrave هذه المجموعات «مجموعات علامات التبويب»."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "يحتوي Chrome وBrave على قائمة قراءة منفصلة للصفحات المحفوظة لقراءتها لاحقًا."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: مع نافذة Tor اختيارية."
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "سريع، يعمل خفيفا على البطارية، لم أر أي إعلانات منذ استخدام Brave."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave هو متصفح Chromium الوحيد الذي أعرفه ويستمر في دعم Manifest V2 لـ UBlock Origin، وهو حاسم لحالتي الاستخدام."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "أستخدم متصفح Brave للاستخدام الشخصي منذ 2019 تقريبا، وهذا الأسبوع أخيرا انزعجت من بطئه الشديد وانتقلت إلى Firefox."
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon، 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "توقفت عن استخدام Brave بعد أن بدأوا بدفع إعلانات في شاشة البداية."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "77bc36bb29a1",
+      "t": "أربعة أماكن مفتوحة كعلامات تبويب عمودية في Brave، تفصل بينها نقرة واحدة."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Brave على Linux مع مربع حوار Import bookmarks and settings مفتوحًا لملف تعريف Fieldnotes تجريبي في Google Chrome، مع تحديد Browsing history وFavorites/Bookmarks وExtensions بجانب زري Cancel وImport، والخيارات معروضة فقط مع النقر على Cancel وعدم اكتمال أي استيراد"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "خيارات الاستيراد"
+    }
+  }
+}

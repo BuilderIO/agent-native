@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
+import { commentAttachmentsSchema } from "../server/lib/recording-comment-attachments.js";
 import {
   commentIdempotencyKeySchema,
   saveRecordingComment,
@@ -13,13 +14,16 @@ const mentionSchema = z.object({
 
 export default defineAction({
   description:
-    "Add a comment to a recording at a specific video timestamp. Comment text supports inline Markdown such as bold, italic, inline code, and links; headings are flattened in comment surfaces. Organization members can be mentioned with @. For new threads, omit threadId/parentId. For replies, pass both.",
+    "Comment at a recording timestamp with text, up to five uploaded images, or both. Text supports inline Markdown and @ mentions of organization members. Omit threadId and parentId for a new thread. Pass both for a reply.",
   schema: z.object({
     recordingId: z.string().describe("Recording ID"),
     content: z
       .string()
-      .min(1)
-      .describe("Comment text; inline Markdown is supported, without headings"),
+      .default("")
+      .describe("Inline Markdown without headings. Optional with an image."),
+    attachments: commentAttachmentsSchema
+      .optional()
+      .describe("Uploaded comment images"),
     videoTimestampMs: z
       .number()
       .int()

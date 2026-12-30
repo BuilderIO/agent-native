@@ -35,6 +35,9 @@ vi.mock("../db/client.js", async () => {
       if (/^\s*CREATE TABLE/i.test(sql) || /^\s*ALTER TABLE/i.test(sql)) {
         return { rows: [], rowsAffected: 0 };
       }
+      if (/^\s*SELECT set_config\('lock_timeout'/i.test(sql)) {
+        return { rows: [], rowsAffected: 0 };
+      }
       if (/^\s*SELECT yjs_state, version FROM _collab_docs/i.test(sql)) {
         loadRecordCalls.push(String(args[0]));
         const row = store.rows.get(String(args[0]));
@@ -83,9 +86,12 @@ vi.mock("../db/client.js", async () => {
       throw new Error(`Unexpected SQL: ${sql}`);
     },
   };
+  const transaction = <T>(fn: (tx: typeof exec) => Promise<T>) => fn(exec);
   return {
+    dbOpTimeoutMs: () => 8_000,
     getEnclosingTransactionDbExec: () => undefined,
-    getDbExec: () => exec,
+    insideDbTransactionCallback: () => false,
+    getDbExec: () => ({ ...exec, transaction }),
   };
 });
 

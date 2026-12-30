@@ -1,0 +1,692 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "4e7e038a1c4c",
+      "t": "Compositor समीक्षा 2027: क्या यह Photoshop की जगह ले सकता है?"
+    },
+    "rev:compositor:edition": {
+      "h": "eb94f945afd4",
+      "t": "दिसंबर 2026 में समीक्षा की गई · Apple सिलिकॉन, macOS 26 या बाद का"
+    },
+    "rev:compositor:intro": {
+      "h": "e0c9a210c64f",
+      "t": "आज प्रिंट के लिए तैयार पोस्टर को अगले महीने भी **Photoshop में एक और बार संपादित करने की ज़रूरत पड़ सकती है**। क्या आपके रंग, अक्षर और लेयर इस प्रक्रिया में सही-सलामत रहेंगे?"
+    },
+    "rev:compositor:choice": {
+      "h": "8b24839d118a",
+      "t": "Photoshop का मुफ़्त, ओपन-सोर्स विकल्प"
+    },
+    "rev:compositor:reason": {
+      "h": "0114cd63a590",
+      "t": "Compositor कैनवस को साफ़-सुथरा रखता है और अपने प्रोजेक्ट में टेक्स्ट को संपादन योग्य रखता है। इसके लिए Apple सिलिकॉन और macOS 26 या बाद का वर्शन चाहिए।"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Photoshop के मुकाबले Compositor इस्तेमाल करना कैसा लगता है?"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "t": "**Photoshop की टूल पट्टी और लेयर स्टैक यहाँ आसानी से मिल जाते हैं।** कोई शीर्षक चुनें, तो उसका आकार और अलाइनमेंट कैनवस के ऊपर दिखता है।"
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "पोस्टर पर आर्टवर्क को इधर-उधर करना Photoshop जैसा ही लगता है और पैनल में लेयर पहचानना आसान है। PSD फ़ाइल खोलने के लिए Open Project के बजाय Import चुनें।"
+    },
+    "rev:compositor:snag": {
+      "h": "53d43ce69290",
+      "t": "Compositor आपको तब चेतावनी देता है जब वह Smart Objects को साधारण छवि लेयर में बदल देता है, इसलिए मॉकअपों में लोगो बदलना मैनुअल कार्य बन जाता है।"
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "सहेजे गए Compositor प्रोजेक्ट में एक शब्द बदलना"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "सुविधाएँ"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "7219ca0633f1",
+      "t": "**प्रोजेक्ट में PSD की तुलना में ज़्यादा संपादित किए जा सकने वाले लेयर रहते हैं।** Compositor आपको type, layers, masks और color adjustments संपादित करने देता है, लेकिन Photoshop कॉपी type को pixels में बदल देती है और Curves जैसी adjustment layers हटा देती है।"
+    },
+    "rev:compositor:takeaway": {
+      "h": "7e782bdd8bb4",
+      "t": "**अपने स्वयं के Mac ग्राफ़िक्स बनाने के लिए Compositor चुनें** यदि आपके पास Apple silicon और macOS 26 या बाद का संस्करण है। हर podcast कवर या tour poster के लिए वही .comp प्रोजेक्ट दोबारा इस्तेमाल करें और नया PNG निर्यात करें।\n\n**क्लाइंट संपादित किए जा सकने वाले लेयर खो सकते हैं।** Compositor PSD निर्यात पर टेक्स्ट को pixels में बदल देता है, adjustment layers हटा देता है और Smart Objects को समतल कर देता है, और आयात पर रंग या अक्षर बदल सकते हैं।\n\n**यदि आप लेयर वाली PSD फ़ाइलों का आदान प्रदान करते हैं** या actions, UXP panels या पुराने Mac पर निर्भर हैं, तो Photoshop रखें। यदि आपको Windows, Linux या ब्राउज़र एडिटर चाहिए, तो PhotoCraft आज़माएँ।"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor उन लोगों के लिए अच्छा है जिनके पास नया Mac है, जो आसान फ़ोटो एडिटर चाहते हैं और तैयार तस्वीरें ज़्यादातर साझा करते हैं। अगर आप लेयर्ड PSD फ़ाइलों का लेन-देन करते हैं, तो Photoshop रखें।"
+    },
+    "rev:compositor:v.intro": {
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** Apple सिलिकॉन Mac पर फ़ोटो के त्वरित संपादन के लिए एक अच्छा विकल्प है। यदि किसी क्लाइंट को आपकी PSD में टेक्स्ट संपादित करने की आवश्यकता है, तो Photoshop का ही उपयोग करें।"
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "62e667f35c5d",
+      "t": "**पोस्टरों की सीरीज़ के लिए एक ही प्रोजेक्ट दोबारा इस्तेमाल करें।** दोबारा खोलने पर शीर्षक और लेयरें संपादन योग्य रहती हैं, इसलिए आप तारीख बदलकर नई इमेज एक्सपोर्ट कर सकते हैं।"
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "9bbd03d147cf",
+      "t": "**विंडो की ज़्यादातर जगह तस्वीर को मिलती है।** कोई शीर्षक चुनें, तो उसका आकार और अलाइनमेंट कैनवस के ठीक ऊपर दिखता है।"
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "6ee78a735e58",
+      "t": "**इसने PhotoCraft के मुकाबले ज़्यादा बैकग्राउंड हटाया।** Photoshop ने उल्लू के बारीक, मुलायम पंख ज़्यादा बनाए रखे।"
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "3cae72f0a8bf",
+      "t": "**रंग बदल सकते हैं और अक्षर गायब हो सकते हैं।** हमारी Hubble तस्वीर में हरे रंग की छायाएँ पीली हो गईं, और एक शहर के नाम का आखिरी अक्षर स्क्रीन पर और निर्यात की गई तस्वीर दोनों में खो गया।"
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "d13ab6d0535e",
+      "t": "**PSD संपादित किए जा सकने वाले type खो सकती है।** हमारे poster को वापस PSD के रूप में भेजने से टेक्स्ट pixels में बदल गया, और Smart Object में दोहराए गए logo को हाथ से बदलना पड़ता है।"
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "d5f911130579",
+      "t": "**इसके लिए Apple सिलिकॉन और macOS 26 या बाद का वर्शन चाहिए।** Windows या Linux का आधिकारिक वर्शन नहीं है, लेकिन आप ब्राउज़र में PhotoCraft मुफ़्त इस्तेमाल कर सकते हैं।"
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "Compositor में खुली अल्पाइन झील की तस्वीर, जिसमें टूलबार और Layers पैनल दिख रहे हैं"
+    },
+    "rev:compositor:perf": {
+      "h": "83e45d2b5490",
+      "t": "उसी Mac पर **Compositor ने बड़ी Photoshop फ़ाइल खोली और पूरे आकार का PNG PhotoCraft से कहीं जल्दी निर्यात किया।** लेयर वाली PSD भी थोड़ी तेज़ी से सहेजी।"
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।"
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft ने हमने आज़माए दोनों छोटे नमूनों में Smart Objects बनाए रखे।"
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "हमने Compositor 2.1.1 इस्तेमाल किया नमूना PSD, उनकी सहेजी प्रतियों, कटआउट, वस्तु हटाने, अंतरिक्ष तस्वीर और शहर के नाम के लिए। हमारी प्रति ऑफ़लाइन चली, अपडेट जाँचों और ChatGPT तथा Claude की सेटिंग्स तक पहुँच के साथ बंद।"
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "हमने Apple silicon Mac पर Compositor 2.1.1 में 10 प्रकाशित Pixelmator Pro (.pxd) फ़ाइलें खोलने का भी प्रयास किया; कोई नहीं खुली। हमने सूर्य खिसकाने, पोस्टर को Photoshop में वापस भेजने और सहेजा प्रोजेक्ट फिर से खोलने के लिए उन सीमाओं के बिना संस्करण 1.9.5 इस्तेमाल किया।"
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "50bcea770e22",
+      "t": "हमने दो डिज़ाइन साइटों से मुफ़्त Photoshop टेम्पलेट लेकर PhotoCraft का वेब वर्शन 0.24.6 और Compositor 1.9.5 इस्तेमाल किया। हमने हर टेम्पलेट का ऐप और Photoshop में दिखने वाला रूप मिलाया। फिर ऐप में एक बदलाव किया, PSD सहेजी और Photoshop में उसे वहाँ किए गए उसी बदलाव से मिलाया। एक स्क्रिप्ट ने जाँचा कि हर बदलाव मौजूद था। दो AI समीक्षकों ने यह जाने बिना तस्वीरों की तुलना की कि कौन-सा ऐप इस्तेमाल हुआ था। असहमति होने पर तीसरे समीक्षक ने फ़ैसला किया। हमने 20 टेम्पलेट इस्तेमाल करने की योजना बनाई थी, लेकिन परीक्षण के लिए सिर्फ़ 19 ठीक पाए गए। एक डाउनलोड हमारी आम 100 MB सीमा से बड़ा था। बाकी कुछ टेम्पलेट हटने के बाद हमने उसे शामिल करने के लिए सीमा 250 MB कर दी। Compositor में विफल टेम्पलेट की मुख्य समस्याएँ थीं: टेक्सचर, रोशनी या शेडिंग का गायब होना या कम उभरा दिखना (7) और रंगों का साफ़ तौर पर अलग होना (2)।"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "13bf3a279762",
+      "t": "छोटी सैंपल फ़ाइलों को ग्रेड में नहीं गिना जाता। Compositor ने 26 में से 23 सैंपल PSD खोलीं। जिन तीन 32-बिट फ़ाइलों को वह खोल नहीं पाया और एक आर्टबोर्ड को हमने हटा दिया। जिन 22 की हमने तुलना की, उनमें से दस Compositor में सही दिखीं। हमने उन दस में एक खाली लेयर जोड़ी और PSD एक्सपोर्ट की। एक स्क्रिप्ट ने उन्हें Photoshop में फिर खोला। उनमें से नौ बदलाव के साथ सही दिखीं, हालाँकि पाँच में बदलाव करना मुश्किल हो गया। हमने 0 से 255 के पैमाने पर हर रंग चैनल में आठ स्तर तक का अंतर स्वीकार किया।"
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Photoshop के साथ फ़ाइलें साझा करना"
+    },
+    "rev:compositor:compat.body": {
+      "h": "9b3208c0a55e",
+      "t": "**आयात बिना चेतावनी के बदल सकता है।** Compositor ने ज़्यादातर समस्याएँ सूचीबद्ध कीं, लेकिन जब clipping और blend modes वाली फ़ाइल बदली, तो कोई चेतावनी नहीं दी।"
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "सभी 26 नतीजे देखें"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या करते हैं"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "edc759a9b4ab",
+      "t": "**PSD सही दिख सकती है और फिर भी संपादित किए जा सकने वाले लेयर खो सकती है।** Compositor का अपना प्रोजेक्ट प्रारूप type को संपादित करने योग्य रखता है।"
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "0a0bf2aa3b9c",
+      "t": "22 छोटी PSD फ़ाइलों में से हर एक में Photoshop की एक ही सुविधा अलग से दिखाई गई है। मूल 26 में से हमने तीन 32-बिट फ़ाइलें और एक आर्टबोर्ड शामिल नहीं किया।"
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या अपेक्षा रखें"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "19 में से 10 सफल"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "5cc0634f7def",
+      "t": "**सात टेम्पलेटों में बनावट या छाया खो गई** और दो का रंग बदला। 19 में से 10 ने दोनों ऐप्स में अपनी दिखावट और हमारा संपादन बनाए रखा।"
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "22 में से 10 सही दिखे"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "d2be943d7419",
+      "t": "**कुछ समायोजनों का कोई प्रभाव नहीं हुआ।** Compositor ने Brightness/Contrast, Exposure, Invert और Threshold लेयर छोड़ दीं, और Curves से कोई साफ़ अंतर नहीं आया।"
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "10 में से 9 सही दिखे"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "ddaeb00b6d86",
+      "t": "Photoshop में सही दिखने वाली नौ प्रतियों में से पाँच संपादित करने में कठिन थीं, हालाँकि हमने केवल खाली लेयर जोड़ी थी। अलग पोस्टर पर, Compositor ने **टेक्स्ट को पिक्सेल में बदल दिया**।"
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "संपादन योग्य रहता है"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "e137d6ce385d",
+      "t": "प्रोजेक्ट दोबारा खोलने के बाद भी हम हेडलाइन और लेयर संपादित कर पाए।"
+    },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "आज़माई गईं सभी 10 फ़ाइलें नहीं खुलीं"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor PXD फ़ाइलें नहीं खोल सकता है।** Pixelmator Pro इसके बजाय PNG या PSD निर्यात कर सकता है।"
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "3dfb237b5140",
+      "t": "क्या मैं लेयर वाले पोस्टर को संपादित करते रह सकता हूँ?"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor उन लेयर वाले Mac ग्राफ़िक्स के लिए उपयुक्त है जिन्हें आप इसके अपने .comp फ़ॉर्मैट में रखते हैं।** प्रोजेक्ट दोबारा खोलने पर हेडलाइन, लेयर और मास्क संपादन योग्य रहते हैं। हमारे Mac टाइमिंग टेस्ट में इसने PhotoCraft से बड़ी लेयर वाली फ़ाइल तेज़ी से खोली और एक्सपोर्ट की।"
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "0fb133acc3d5",
+      "t": "बग ट्रैकर पर मौजूद उपयोगकर्ताओं का कहना है कि जब उन्होंने कुछ ही शब्द चुने, तो फ़ॉन्ट आकार या अक्षर-अंतर बदलने से कभी-कभी पूरी लेयर बदल गई। दूसरों को चयन हटाने, लेयर बदलने या अंग्रेज़ी के अलावा अन्य कीबोर्डों पर शॉर्टकट इस्तेमाल करने में दिक्कत हुई।"
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor, Photoshop actions नहीं चला सकता और UXP प्लग-इन लोड नहीं कर सकता। इंपोर्ट किए गए Smart Objects को भी यह साधारण पिक्सेल में बदल देता है। Agent-Native में वैकल्पिक Compare edits मॉड सेव की गई इमेज या .comp Quick Look प्रीव्यू के लिए पहले और बाद की तस्वीरों के बीच खिसकाने वाला डिवाइडर जोड़ता है।"
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "कटआउट कितने साफ़ हैं?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "19296a05b1a4",
+      "t": "**हमारे कटआउट के किनारे खुरदरे थे।** Compositor ने लगभग सारी पृष्ठभूमि हटा दी, लेकिन उल्लू के कान के पंखों के बीच एक धब्बा और चेहरे के आसपास कटा हुआ किनारा छोड़ दिया।"
+    },
+    "rev:compositor:story:cutouts.b[1].t[0]": {
+      "h": "2f1edff9af18",
+      "t": "Advanced ने किनारे को मुलायम किया, लेकिन वह हिस्सा बना रहा। उसी तस्वीर में PhotoCraft ने ज़्यादा बैकग्राउंड छोड़ा, जबकि Photoshop ने बारीक पंख ज़्यादा बनाए रखे। बाल या फर के लिए Photoshop बेहतर विकल्प है।"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop में साफ़-सुथरा कटआउट किया गया उल्लू, जिसका लेयर मास्क Properties पैनल में दिख रहा है"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "एक क्लिक"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor में कटआउट किया गया वही उल्लू, जिसके बाएँ कान के पंखों के बीच बैकग्राउंड का एक हिस्सा बचा हुआ है"
+    },
+    "rev:compositor:story:cutouts.b[2].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "Remove Background, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "8f4852c6f8a1",
+      "t": "क्या ChatGPT या Claude मेरे प्रोजेक्ट की लेयर संपादित कर सकते हैं?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "350bb4a74ca6",
+      "t": "Compositor के Mac ऐप में ऐसा कोड है जो किसी असिस्टेंट को MCP के ज़रिए लेयर देखने और संपादित करने देता है, हालाँकि हमने इसे ChatGPT या Claude के साथ आज़माया नहीं है। **Agent-Native वाला वर्शन MCP ऑटोमेशन को बंद कर देता है।**"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "t": "Mac ऐप के मानक वर्शन को "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "ChatGPT के सेटिंग फ़ोल्डर में बदलाव करने और Claude की कुछ सेटिंग पढ़ने की अनुमति"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "t": "है। ऐप इन अनुमतियों का इस्तेमाल "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
+      "h": "beca264a1f45",
+      "t": "Settings में मौजूद Connect बटनों"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "t": " के लिए करता है।"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "c494bb2e1e11",
+      "t": "आप इस समीक्षा की बाकी हर चीज़ बिना इनमें से किसी को भी कनेक्ट किए कर सकते हैं। Agent-Native वाला वर्शन किसी निजी सेटिंग फ़ोल्डर का इस्तेमाल करता है, हालाँकि macOS फिर भी हाल की फ़ाइलों को Compositor की अन्य प्रतियों के साथ साझा कर सकता है।"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "क्या यह तस्वीर से कोई चीज़ हटा सकता है?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "8feb682a9c1f",
+      "t": "**नरम पृष्ठभूमि पर छोटी वस्तुएँ हटाना आसान होता है।** दोनों चमकीले तारे हमारी नेब्युला तस्वीर से साफ़ गायब हुए।"
+    },
+    "rev:compositor:story:removing-objects.b[1].t[0]": {
+      "h": "7012530331dc",
+      "t": "बस हटाने पर ज़मीन असली जैसी दिखी, लेकिन पहाड़ी का सिरा अचानक कट गया और आसमान पर हल्का धब्बा रह गया। अगर आप यह काम अक्सर करते हैं, तो Photoshop के फ़िल से सफ़ाई कम करनी पड़ती है।"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor में Lasso से घेरा गया रेगिस्तान में छोड़ा हुआ बस"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop में बस की जगह रेगिस्तान की ज़मीन"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor में बस की जगह रेगिस्तान की ज़मीन, जिसमें पहाड़ी का सिरा अचानक कटा हुआ और आसमान पर हल्का धब्बेदार हिस्सा है"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "पाब्लो गार्सिया साल्दान्या"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "जिस डिज़ाइन को आप अपडेट करेंगे, उसके लिए कौन सा फ़ॉर्मैट इस्तेमाल करना चाहिए?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**Compositor प्रोजेक्ट बनाए रखें।** PSD एक्सपोर्ट किसी हेडलाइन को चित्र में बदल सकता है, इसलिए Photoshop में डिज़ाइनर को उसे फिर से टाइपसेट करना पड़ सकता है।"
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "अक्षरों की तुलना करें"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "PSD इंपोर्ट करने पर रंग क्यों बदल गए?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**किसी दूसरे एडिटर में एडजस्टमेंट लेयर अलग तरह से काम कर सकती है।** हमारी Hubble इमेज की सभी लेयर बनी रहीं, लेकिन उसे खोलते ही रंग बदल गए। अपने डिज़ाइन की तुलना Photoshop से किए गए रेफ़रेंस एक्सपोर्ट से करें।"
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "रंगों की तुलना करें"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "क्या Compositor Mac पर Photoshop फ़ाइल खोल सकता है?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**PSD के लिए Import इस्तेमाल करें।** Compositor ने मूल ट्रैवल पोस्टर की सभी पाँच लेयरें ला दीं, लेकिन ज़्यादा जटिल डिज़ाइनों में एडजस्टमेंट लेयरें और एडिट किए जा सकने वाले Smart Objects खो गए।"
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "आयात किया गया पोस्टर देखें"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "क्या Compositor के लिए मुझे नया Mac चाहिए?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**आपको Apple सिलिकॉन और macOS 26 या उसके बाद का वर्शन चाहिए।** इससे Intel Mac इस्तेमाल नहीं कर पाएँगे, भले ही आपके Mac पर Photoshop का पुराना वर्शन अब भी चलता हो।"
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "ऐप की आवश्यकताएँ देखें"
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "9c86e2ec5b35",
+      "t": "**प्रोफेशनल एडिटिंग टूल्स**, जिनमें रूटीन रीटचिंग के लिए Generative Fill शामिल है।"
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "cd485ae24534",
+      "t": "**सरल मेन्यू और कम कीमत।**"
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "मेरे अनुभव में Photoshop के AI फ़ीचर सबसे अच्छे हैं और हर तरह के सुधार के काम में लगातार काम आते हैं।"
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News, 11 अप्रैल 2025"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "Generative AI वाली सुविधाओं के लिए Photoshop फिर से थोड़ी देर आज़माया। यह धीमा और भरोसेमंद नहीं था, और कई बार क्रैश हुआ।"
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News, 8 जुलाई 2024"
+    },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor ने हमारे 26 नमूना PSD में से 23 खोलीं और तीन 32-bit फ़ाइलें नहीं खोलीं। इसने कुछ रंग एडजस्टमेंट छोड़ दिए और कुछ को Photoshop से अलग तरीके से दिखाया।"
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "दोनों में लेयर मास्क का समर्थन है। Compositor, Photoshop के लेयर मास्क इंपोर्ट करता है और उनकी लिंक सेटिंग बनाए रखता है।"
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "Compositor के कोड में Curves एडजस्टमेंट पढ़ने की सुविधा है, लेकिन हमारी नमूना फ़ाइल में उनसे कोई दिखने वाला बदलाव नहीं आया। यह एक्सपोर्ट किए गए PSD में एडजस्टमेंट लेयर भी शामिल नहीं करता।"
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "cbbdae994797",
+      "t": "Mac के लिए Compositor 2.2.1 में फ़ाइल सहेजने, बंद करने और फिर से खोलने के बाद Gaussian Blur फ़िल्टर लेयर संपादन योग्य बनी रही। हमने केवल उसी फ़िल्टर को आज़माया। इंपोर्ट किए गए Photoshop Smart Objects पिक्सेल लेयर बन जाते हैं।"
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop के History पैनल में आप पुराने स्नैपशॉट फिर देख सकते हैं। Compositor में अनडू हिस्ट्री सिर्फ़ मौजूदा सेशन के लिए रहती है।"
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop में View > Quick Compare है। Agent-Native में वैकल्पिक Compare edits मॉड दो सेव की गई इमेज या प्रोजेक्ट प्रीव्यू के बीच खिसकाने वाला डिवाइडर जोड़ता है।"
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor, PSD एक्सपोर्ट करते समय मास्क बनाए रखता है, लेकिन टेक्स्ट को पिक्सेल में बदल देता है, इसलिए Photoshop में लिखे हुए शब्द फिर से संपादित नहीं किए जा सकते।"
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop बैच काम के लिए .atn action सेट चलाता है। Compositor, Photoshop actions नहीं चला सकता।"
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop में UXP प्लग-इन पैनल चलते हैं। Compositor, Photoshop UXP पैनल नहीं चला सकता।"
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45eb3791b87",
+      "t": "क्या Photoshop के रंग बदलाव के बाद भी वैसे ही रहेंगे?"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "bef1be746956",
+      "t": "**सभी 12 लेयर बच गईं, लेकिन रंग बदल गए।** हमारी नेबुला तस्वीर में, हरी छायाएँ सरसों जैसी पीली हो गईं और निर्यात में नीला रंग बिल्कुल नहीं था।\n\nCompositor ने हमें चेतावनी दी कि समायोजन अलग दिख सकते हैं।"
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "656caf8e5e06",
+      "t": "क्या मेरे पोस्टर की अक्षर-रचना उसमें समा जाएगी?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "bfedb0dcad0f",
+      "t": "**हमारे शहर के नामों का आखिरी अक्षर खो गया।** Compositor ने NICE को NIC और LYON को LYO के रूप में स्क्रीन पर और निर्यात में दिखाया, भले ही फ़ॉन्ट इंस्टॉल था।\n\nPhotoshop और PhotoCraft ने दोनों शब्द पूरे दिखाए।"
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "3fe96e08a4bf",
+      "t": "हमारे टेक्स्ट बॉक्स को चौड़ा करने से आखिरी अक्षर वापस आ गया, लेकिन हमें शब्द को फिर से बीच में करना पड़ा।"
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "टेक्स्ट लेयर और एक्सपोर्ट की गई फ़ाइलों की तुलना करें"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Adobe के Photography प्लान में Photoshop और Lightroom शामिल हैं। अमेरिका में इसकी कीमत **$19.99 प्रति माह** है। बिल हर महीने आता है और सालाना प्रतिबद्धता होती है।\n\nअगर आप Lightroom के लिए यह प्लान लेते हैं, तो फ़ोटो एडिटर बदलने से आपकी कोई बचत नहीं होगी। कीमतें दिसंबर 2026 में जाँची गईं।"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Photoshop के मुफ़्त विकल्पों की तुलना करें"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop में वही पहाड़ी झील की फ़ोटो खुली हुई है"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop में सूर्यास्त की तस्वीर और Curves की प्रॉपर्टीज़ खुली हुई हैं"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop में वही लेयर वाला Riviera पोस्टर"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "बिना कुछ इंस्टॉल किए ब्राउज़र में संपादन करने के लिए"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "चित्र बनाने और डिजिटल पेंटिंग के लिए"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "6067ec3fa046",
+      "t": "**Mac पर Compositor ने Photoshop से पहले बड़ी PSD खोली और PNG सहेजी।** छोटी फ़ाइल वाले एक दूसरे Mac टेस्ट में Photoshop, GIMP और PhotoCraft में सबसे तेज़ Photoshop रहा।"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "7d2abc706ee1",
+      "t": "दो Mac परीक्षण और एक Linux परीक्षण, हर एक में तीन काम · 26 से 28 दिसंबर 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "379077ebf2a4",
+      "t": "26 दिसंबर, 2026 को हमने उसी Mac mini (M4, 10 cores, 16 GB memory, macOS 26.6.2, 1920 × 1080 display) पर Compositor 1.9.5 (build 91) को Mac ऐप के रूप में और PhotoCraft 0.24.6 को Google Chrome 159.0.8154.113 में वेब के लिए चलाया। दोनों ऐप उसी Mac पर अलग-अलग सत्रों में ऑफ़लाइन चले, बारी-बारी से नहीं। हमने Compositor 2.1.1 का समय नहीं नापा है, जो इस पेज पर कुछ फ़ीचर जाँचों के लिए इस्तेमाल किया गया वर्शन है। अभ्यास के बाद, हर ऐप ने एक सिंथेटिक uncompressed 8192 × 6144 RGB PSD (604 MB) पर, जिसमें तीन opaque 8-bit raster layers थीं, तीन गिने जाने वाले दौर चलाए, और हर काम के लिए बीच वाला समय गिना जाता है। हर PhotoCraft दौर से पहले हमने Folder विंडो को वही शुरुआती हालत में सेट किया। खोलने का समय picker में फ़ाइल की पुष्टि करने से लेकर canvas के आख़िरी दिखने वाले redraw और बीच वाली layer पर एक क्लिक तक नापा गया, जिससे यह पुष्टि हो कि एडिटर प्रतिक्रिया दे रहा है, जिसमें PhotoCraft की memory confirmation prompt भी शामिल है। PhotoCraft को 74.66 स्कोर मिला, जो B threshold 75 से बस नीचे था। Compositor में, जब हमारे timer ने तस्वीर को तैयार गिना, तब खुले हुए dialog का हल्का निशान अभी भी फीका पड़ रहा था। इसका खोलने का समय लगभग 53 ms तक बहुत कम गिना जा सकता है, और तब PhotoCraft का ग्रेड B हो सकता है। PNG एक्सपोर्ट और layered PSD save कमांड से लेकर फ़ाइल में आख़िरी बदलाव तक नापे गए, जिसमें path दर्ज करना और पाँच सेकंड की स्थिरता जाँच शामिल नहीं हैं। समय देखने से पहले हमने हर तैयार तस्वीर की खुद जाँच की और PNG, PSD preview और तीनों layers के हर pixel की पुष्टि की। ये साधारण image layers थीं, इसलिए यह परीक्षण टेक्स्ट, mask या effect को संपादन योग्य बनाए रखने के बारे में कुछ नहीं कहता। हमने Photoshop का समय GIMP और PhotoCraft के साथ एक अलग परीक्षण में नापा, जो नीचे दिखाया गया है।"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "a0ce20177179",
+      "t": "परीक्षण फ़ाइलों में केवल साधारण इमेज लेयर थीं।"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "हमने समय कैसे मापा और हर रन"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "रंग कितने मिलते-जुलते हैं?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "तीनों Mac ऐप्स ने इस Hubble फ़ोटो की सभी 12 लेयर रखीं। केवल दो ने इसके रंग बरकरार रखे। Photoshop ने मूल तस्वीर को हूबहू दिखाया और PhotoCraft का वर्शन उससे लगभग अलग नहीं दिखा। Compositor ने नेबुला को पीला कर दिया। उसकी PNG के हर पिक्सेल में नीले रंग की वैल्यू शून्य थी।"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Bug Nebula के हरे और सुनहरे बादल, Photoshop में मूल तस्वीर जैसे ही"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft में वही हरी छायाएँ और सुनहरी झलक"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor में बादल और छायाएँ पीली हो गई हैं"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA और Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "रंग के दोनों परीक्षण देखें"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "क्या आप Photoshop का टेम्पलेट संपादित करते रह सकते हैं?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "ट्रैवल पोस्टर को दोबारा इस्तेमाल करना आसान होना चाहिए: शहर बदलें और डिज़ाइन वही रखें। जब हमने Mac ऐप्स में Nice को Lyon से बदला, तो Photoshop और PhotoCraft ने पूरा नाम एक्सपोर्ट किया। Compositor की PNG में नाम LYO पर ही रुक गया।"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Photoshop में भी फ़ॉन्ट न होने से लेआउट बदल सकता है। यहाँ, तीनों ऐप्स के लिए उसी Mac पर Arial Bold इंस्टॉल था। PhotoCraft की PSD में नाम Photoshop में संपादन योग्य रहा। Compositor 1.9.5 ने उसे तस्वीर में बदल दिया, और आखिरी अक्षर भी गायब था।"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "पहाड़ियों और ढलते सूरज के नीचे, तारीख के ऊपर NICE लिखा हुआ Riviera ट्रैवल पोस्टर"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "संपादन योग्य पोस्टर डाउनलोड करें (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop में तारीख के ऊपर बीच में LYON"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft में तारीख के ऊपर LYON के चारों अक्षर"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor में तारीख के ऊपर सिर्फ़ LYO दिखता है"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "मूल टेक्स्ट और एक्सपोर्ट की गई फ़ाइलों की तुलना करें"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "लेयर और Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "अगर अगले हफ़्ते किसी क्लाइंट को प्रोडक्ट की तस्वीर बदलनी हो, तो Smart Object लेआउट के अंदर मूल आर्टवर्क को उपलब्ध रखता है। Smart Objects वाली दो छोटी सैंपल फ़ाइलों में PhotoCraft ने उन्हें Smart Objects के रूप में बनाए रखा। Compositor ने उन्हें सामान्य इमेज लेयर में बदल दिया। आप तस्वीरों को अब भी खिसका सकते हैं, लेकिन मूल फ़ाइलों से उनका लिंक हट जाता है।"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "फ़ाइल के नतीजे देखें"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "कौन सा कटआउट बारीक पंखों को सुरक्षित रखता है?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop ने एक क्लिक में उल्लू के चेहरे के आसपास के महीन पंख बनाए रखे। **PhotoCraft में बैकग्राउंड का बड़ा हिस्सा जस का तस रहा।** उल्लू के चारों ओर बॉक्स बनाने से मदद मिली, लेकिन बारीक पंख कट गए। Compositor ने लगभग पूरा बैकग्राउंड हटा दिया, लेकिन किनारे पर पतली पट्टी और कान के पंखों के बीच एक हिस्सा छोड़ दिया। ये Mac ऐप्स हैं, PhotoCraft 0.24.6 और Compositor 2.1.1।"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop में साफ़ कटआउट किया गया उल्लू, Properties पैनल में उसका लेयर मास्क दिख रहा है"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "PhotoCraft में वही उल्लू, एक क्लिक के बाद, ज़्यादातर बैकग्राउंड अब भी जुड़ा हुआ है"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft में वही उल्लू, उसके चारों ओर बॉक्स बनाने के बाद, सिर के पीछे और कानों के बीच बैकग्राउंड बचा हुआ है"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor में उसी उल्लू का कटआउट, बाएँ कान के पंखों के बीच बैकग्राउंड का एक हिस्सा बचा हुआ है"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "किसी बड़ी चीज़ को हटाने के बाद कितना काम बाकी रहता है?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**बस के पीछे की पहाड़ी देखें।** Photoshop का रेगिस्तान ज़्यादातर असली जैसा लगता है। Compositor ने पहाड़ी को अचानक काट दिया और आसमान को धुंधला कर दिया। PhotoCraft में चट्टान के कुछ हिस्से बार-बार दोहराए गए और साफ़ करने के लिए एक आउटलाइन बची रही। हल्के बैकग्राउंड पर छोटे चमकीले सितारे तीनों Mac ऐप्स में साफ़ निकले।"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "रेगिस्तान में छोड़ी गई बस, Compositor में Lasso से उसकी आउटलाइन बनाई गई है"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop में बस की जगह रेगिस्तानी ज़मीन दिखाई गई है"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor में बस की जगह रेगिस्तानी ज़मीन दिखाई गई है। पहाड़ी का हिस्सा अचानक कट गया है और आसमान का हल्का रंग धुंधला सा दिखता है"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft में बस खुरदरी, बार-बार दोहराई गई चट्टानों से ढकी हुई है"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "पाब्लो गार्सिया साल्दान्या"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "आधुनिक ओपन सोर्स विकास की शक्ति का अद्भुत उदाहरण देते हुए, मैंने Filter Layers जोड़ने का अनुरोध किया था (समायोजन परतों जैसी, लेकिन धुंधलापन और तीखापन के लिए) और एक दिन के भीतर इसे ऐप में जोड़ दिया गया।"
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "ऐसा लगता है कि डेवलपर ने विशेष रूप से Sequoia OS 15.x का समर्थन न करने का निर्णय लिया है, इसलिए Compositor अभी मेरे M1 iMac पर नहीं चलेगा, भले ही यह Universal binary हो।"
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "da5df6de8837",
+      "t": "कटआउट और ऑब्जेक्ट हटाने के लिए हमने डिफ़ॉल्ट सेटिंग रखी, फिर कटआउट पर Advanced भी आज़माया। सुविधाओं के ग्रेड में केवल आंशिक रूप से काम करने वाला टूल आधा गिना जाता है।"
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "कदम और नतीजे"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop की तस्वीर: इस फ़ाइल में शीर्षक एक तस्वीर है, इसलिए शब्द बदलने के लिए अक्षरों की जगह नई तस्वीर लगानी होगी।"
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac के लिए Compositor 1.9.5 के साथ समुद्र और रेत ग्रेडिएंट, सूर्य डिस्क और WORKSHOP शीर्षक टेक्स्ट लेयर वाला सिंथेटिक लेयर्ड पोस्टर जहाँ शीर्षक पर डबल-क्लिक करके ATELIER टाइप करने से कैनवस शब्द बदलता है जबकि लेयर नाम WORKSHOP ही रहता है, फिर Undo करने से WORKSHOP वापस आ जाता है"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera पोस्टर Compositor में पाँच अलग-अलग लेयर्स के साथ खुलता है."
+    }
+  }
+}

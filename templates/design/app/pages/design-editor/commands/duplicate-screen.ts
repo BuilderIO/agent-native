@@ -71,8 +71,11 @@ const WIDGET_DUPLICATE_SCREEN_METADATA_KEYS = [
 interface DuplicateBatchState {
   sourceIds: Set<string>;
   completedSourceIds: Set<string>;
+  succeededSourceIds: Set<string>;
   copyIds: Set<string>;
   pendingFilenames: Set<string>;
+  failedFilenames: string[];
+  toastId?: string;
 }
 
 const duplicateBatchStatesByPendingMap = new WeakMap<
@@ -96,8 +99,10 @@ function duplicateBatchState(
     state = {
       sourceIds: new Set(),
       completedSourceIds: new Set(),
+      succeededSourceIds: new Set(),
       copyIds: new Set(),
       pendingFilenames: new Set(),
+      failedFilenames: [],
     };
     batches.set(historyBatchId, state);
   }
@@ -354,6 +359,9 @@ export interface DuplicateScreenArgs {
   duplicateRecoveryRef: RefObject<Map<string, DuplicateScreenRecoveryEntry>>;
   displayedCanvasFrameGeometryById?: CanvasFrameGeometryById;
   files: DesignFile[];
+  fileMetadata?: readonly Pick<DesignFile, "id" | "filename">[];
+  sourceSignal?: AbortSignal;
+  loadSource?: (id: string) => Promise<DesignFile | undefined>;
   getCurrentScreenContentForDuplicate?: (
     screenId: string,
   ) => string | undefined;
@@ -394,7 +402,7 @@ export interface DuplicateScreenArgs {
   ) => void;
 }
 
-export function runDuplicateScreen(
+export async function runDuplicateScreen(
   {
     canEditDesign,
     widgetEmbed,
@@ -404,6 +412,9 @@ export function runDuplicateScreen(
     duplicateRecoveryRef,
     displayedCanvasFrameGeometryById,
     files,
+    fileMetadata = files,
+    sourceSignal,
+    loadSource,
     getCurrentScreenContentForDuplicate,
     focusCreatedScreen,
     id,
@@ -429,9 +440,43 @@ export function runDuplicateScreen(
     historyBatchId?: string;
   },
 ) {
-  if (!id || !canEditDesign) return Promise.resolve(undefined);
-  const source = files.find((file) => file.id === screenId);
-  if (!source) return Promise.resolve(undefined);
+  if (!id || !canEditDesign) return undefined;
+  const duplicateStackSourceIds = request?.duplicateStackSourceIds ?? [
+    screenId,
+  ];
+  const duplicateBatch = duplicateBatchState(
+    pendingDuplicateGeometriesRef.current,
+    request?.historyBatchId,
+    duplicateStackSourceIds,
+  );
+  const reportMissing = (filename: string, message: string) => {
+    if (!duplicateBatch || duplicateBatch.sourceIds.size === 1) {
+      toast.add({ type: "error", title: message });
+      return;
+    }
+    const failed = duplicateBatch.failedFilenames;
+    failed.push(filename);
+    duplicateBatch.toastId = toast.add({
+      id: duplicateBatch.toastId,
+      type: "error",
+      title: `${t("designEditor.toasts.screenDuplicateError")} (${failed.length}/${duplicateBatch.sourceIds.size})`,
+      description: failed.join(", "),
+    });
+  };
+  const settleSource = () =>
+    settleDuplicateBatchSource(
+      pendingDuplicateGeometriesRef.current,
+      request?.historyBatchId,
+      duplicateBatch,
+      screenId,
+    );
+  const loaded = files.find((file) => file.id === screenId);
+  const metadata = loaded ?? fileMetadata.find((file) => file.id === screenId);
+  if (!metadata) {
+    reportMissing(screenId, t("designEditor.sourceLoadFailed"));
+    settleSource();
+    return undefined;
+  }
   const canvasFrameGeometryById = {
     ...displayedCanvasFrameGeometryById,
     ...request?.canvasFrameGeometryById,
@@ -440,7 +485,9 @@ export function runDuplicateScreen(
   const recoveries = duplicateRecoveryRef.current;
   const persistedGeometry = getCanvasFrameGeometry(designDataJsonRef.current);
   for (const [pendingFilename] of pendingDuplicateGeometriesRef.current) {
-    const file = files.find(({ filename }) => filename === pendingFilename);
+    const file = fileMetadata.find(
+      ({ filename }) => filename === pendingFilename,
+    );
     if (!file) {
       if (
         !pendingFilenames.has(pendingFilename) &&
@@ -463,7 +510,7 @@ export function runDuplicateScreen(
   }
   for (const pendingFilename of pendingFilenames) {
     if (
-      files.some((file) => file.filename === pendingFilename) &&
+      fileMetadata.some((file) => file.filename === pendingFilename) &&
       !recoveries.has(pendingFilename)
     ) {
       pendingFilenames.delete(pendingFilename);
@@ -481,29 +528,19 @@ export function runDuplicateScreen(
     recoveryEntry?.[0] ??
     nextDuplicatedFilename(
       [
+        ...fileMetadata,
         ...files,
-        ...[...pendingFilenames].map(
-          (pendingFilename) =>
-            ({
-              filename: pendingFilename,
-            }) as DesignFile,
-        ),
+        ...[...pendingFilenames].map((name) => ({ filename: name })),
       ],
-      source.filename,
+      metadata.filename,
     );
   const recoveredFileId = recoveryEntry?.[1].fileId;
-  if (!recoveryEntry) pendingFilenames.add(filename);
   if (duplicateInFlightRef.current.has(filename)) {
-    return Promise.resolve(undefined);
+    settleSource();
+    return undefined;
   }
+  if (!recoveryEntry) pendingFilenames.add(filename);
   duplicateInFlightRef.current.add(filename);
-  const content =
-    recoveryState?.content ??
-    reassignDuplicatedNodeIds(
-      getCurrentScreenContentForDuplicate?.(screenId) ?? source.content,
-    );
-  const fileType =
-    recoveryState?.fileType ?? normalizedDesignFileType(source.fileType);
   const sourceOverviewScreen = overviewScreens.find(
     (screen) => screen.id === screenId,
   );
@@ -550,14 +587,6 @@ export function runDuplicateScreen(
     ...sourceGeometry,
     z: persistedGeometry[screenId]?.z ?? sourceGeometry.z,
   };
-  const duplicateStackSourceIds = request?.duplicateStackSourceIds ?? [
-    screenId,
-  ];
-  const duplicateBatch = duplicateBatchState(
-    pendingDuplicateGeometriesRef.current,
-    request?.historyBatchId,
-    duplicateStackSourceIds,
-  );
   const batchCopyIds = duplicateBatch?.copyIds ?? new Set<string>();
   const stackScreens = new Map(
     overviewScreens
@@ -677,10 +706,38 @@ export function runDuplicateScreen(
   const localhostScreen = widgetEmbed
     ? undefined
     : copiedOrRecoveredLocalhostScreen;
+  let placedFileId: string | undefined;
   let createdFileId: string | undefined;
   let duplicateBatchCopyId: string | undefined;
   let appliedDuplicateStackChange: DuplicateStackHistoryChange | undefined;
   const canCleanupCreatedFile = recoveredFileId === undefined;
+  // Reserve the entire selection synchronously. A slow source read must not
+  // reinterpret a later move or a sibling copy as part of the initial canvas.
+  // coercion-ok: a rejected read follows the named failure path below.
+  const source =
+    loaded ?? (await loadSource?.(screenId).catch(() => undefined));
+  if (!source || sourceSignal?.aborted) {
+    duplicateInFlightRef.current.delete(filename);
+    if (!recoveryEntry) {
+      pendingFilenames.delete(filename);
+      pendingDuplicateGeometriesRef.current.delete(filename);
+      duplicateBatch?.pendingFilenames.delete(filename);
+    }
+    settleSource();
+    if (!sourceSignal?.aborted) {
+      reportMissing(metadata.filename, t("designEditor.sourceLoadFailed"));
+    }
+    return undefined;
+  }
+  const content =
+    recoveryState?.content ??
+    reassignDuplicatedNodeIds(
+      loaded
+        ? (getCurrentScreenContentForDuplicate?.(screenId) ?? source.content)
+        : source.content,
+    );
+  const fileType =
+    recoveryState?.fileType ?? normalizedDesignFileType(source.fileType);
   const frameType = screenFrameTypeForCopy({
     designData: designDataJsonRef.current,
     fileId: screenId,
@@ -970,6 +1027,7 @@ export function runDuplicateScreen(
         id,
         dataOperations,
       } as any);
+      placedFileId = nextId;
       // Another tab or the agent may have taken the name first, so the copy
       // can be saved under a free one near it. Pending bookkeeping stays keyed
       // by the name this duplicate asked for.
@@ -981,10 +1039,17 @@ export function runDuplicateScreen(
         content,
         result,
       });
-      focusCreatedScreen(nextId, createdGeometry, {
-        preserveCamera: request?.preserveCamera,
-        suppressLineupRecenter: request?.preserveCamera,
-      });
+      // The canvas selects the completed group. Switching the active editor
+      // for every intermediate save loads each copy and moves the camera.
+      if (
+        request?.mode !== "cmd-d" ||
+        !duplicateBatch?.succeededSourceIds.size
+      ) {
+        focusCreatedScreen(nextId, createdGeometry, {
+          preserveCamera: Boolean(request?.preserveCamera),
+          suppressLineupRecenter: Boolean(request?.preserveCamera),
+        });
+      }
       recordFileCreationHistoryEntry({
         filename: savedFilename,
         content,
@@ -1008,10 +1073,16 @@ export function runDuplicateScreen(
       );
       recoveries.delete(filename);
       pendingFilenames.delete(filename);
-      toast.add({
-        type: "success",
-        title: t("designEditor.toasts.screenDuplicated"),
-      });
+      duplicateBatch?.succeededSourceIds.add(screenId);
+      if (
+        !duplicateBatch ||
+        duplicateBatch.succeededSourceIds.size === duplicateBatch.sourceIds.size
+      ) {
+        toast.add({
+          type: "success",
+          title: t("designEditor.toasts.screenDuplicated"),
+        });
+      }
       return nextId;
     })
     .catch(async (error: unknown) => {
@@ -1019,6 +1090,17 @@ export function runDuplicateScreen(
         error instanceof Error
           ? error.message
           : t("designEditor.toasts.screenDuplicateError");
+      // A client-side error after placement cannot undo a committed copy.
+      if (placedFileId) {
+        recoveries.delete(filename);
+        pendingFilenames.delete(filename);
+        settleSource();
+        await queryClient.invalidateQueries({
+          queryKey: ["action", "get-design"],
+        });
+        toast.add({ type: "error", title: errorMessage });
+        return placedFileId;
+      }
       let survivingFileId = createdFileId ?? recoveredFileId;
       if (createdFileId && canCleanupCreatedFile) {
         try {
@@ -1150,7 +1232,11 @@ export function runDuplicateScreen(
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.add({ type: "error", title: errorMessage });
+      if (!survivingFileId && (duplicateFileId || !createMayHaveSaved(error))) {
+        reportMissing(filename, errorMessage);
+      } else {
+        toast.add({ type: "error", title: errorMessage });
+      }
       return undefined;
     })
     .finally(() => {

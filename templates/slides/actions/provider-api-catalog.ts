@@ -20,6 +20,6 @@ export default createProviderApiCatalogAction(
     }),
     http: { method: "GET" },
     guidance:
-      "Slides actions like import-google-doc and export-google-slides are workflow shortcuts, not capability limits. When the provider API can answer the question with a better endpoint, query, body, pagination mode, metadata field, export format, or API version, inspect docs/spec URLs and call provider-api-request directly.",
+      "Slides actions like import-google-doc and export-google-slides are workflow shortcuts, not capability limits. When a provider API can answer the question with a better endpoint, query, body, pagination mode, metadata field, export format, or API version, inspect docs/spec URLs and call provider-api-request directly.",
   },
 );

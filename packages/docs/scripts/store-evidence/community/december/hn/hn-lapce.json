@@ -1,0 +1,149 @@
+[
+  {
+    "date": "2025-07-23T17:11:16Z",
+    "url": "https://news.ycombinator.com/item?id=44661549",
+    "sentiment": "mixed",
+    "summary": "Enjoyed Lapce but missed the ecosystem of other editors.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2025-01-29T19:50:11Z",
+    "url": "https://news.ycombinator.com/item?id=42870197",
+    "sentiment": "negative",
+    "summary": "Encountered random crashes and found the interface awkward.",
+    "topic": "stability"
+  },
+  {
+    "date": "2025-01-29T11:26:03Z",
+    "url": "https://news.ycombinator.com/item?id=42863769",
+    "sentiment": "positive",
+    "summary": "Found the editor increasingly appealing for everyday use.",
+    "topic": "fit"
+  },
+  {
+    "date": "2024-04-14T23:05:41Z",
+    "url": "https://news.ycombinator.com/item?id=40035296",
+    "sentiment": "positive",
+    "summary": "Liked the responsiveness and shortcuts for Rust work.",
+    "topic": "performance"
+  },
+  {
+    "date": "2024-02-19T18:58:10Z",
+    "url": "https://news.ycombinator.com/item?id=39433328",
+    "sentiment": "positive",
+    "summary": "Found it easy to use for occasional editing.",
+    "topic": "interface"
+  },
+  {
+    "date": "2024-02-19T01:35:33Z",
+    "url": "https://news.ycombinator.com/item?id=39425348",
+    "sentiment": "negative",
+    "summary": "Measured higher memory use than VS Code even after disabling Rust Analyzer.",
+    "topic": "memory"
+  },
+  {
+    "date": "2024-02-18T23:25:32Z",
+    "url": "https://news.ycombinator.com/item?id=39424608",
+    "sentiment": "mixed",
+    "summary": "Liked the fast editor but stopped using it while investigating unexpected changes in a configuration file.",
+    "topic": "reliability"
+  },
+  {
+    "date": "2024-02-18T19:58:54Z",
+    "url": "https://news.ycombinator.com/item?id=39422522",
+    "sentiment": "negative",
+    "summary": "Experienced repeated hangs or crashes during short sessions.",
+    "topic": "stability"
+  },
+  {
+    "date": "2024-02-18T19:06:21Z",
+    "url": "https://news.ycombinator.com/item?id=39422023",
+    "sentiment": "negative",
+    "summary": "Needed a writable data folder for the portable version and found the error unclear.",
+    "topic": "install"
+  },
+  {
+    "date": "2024-02-18T16:12:48Z",
+    "url": "https://news.ycombinator.com/item?id=39420212",
+    "sentiment": "mixed",
+    "summary": "Was impressed with an early release despite rough edges.",
+    "topic": "fit"
+  },
+  {
+    "date": "2024-02-18T15:43:20Z",
+    "url": "https://news.ycombinator.com/item?id=39419956",
+    "sentiment": "positive",
+    "summary": "Switched from Zed and found comparable performance across platforms.",
+    "topic": "performance"
+  },
+  {
+    "date": "2023-11-14T16:06:21Z",
+    "url": "https://news.ycombinator.com/item?id=38265038",
+    "sentiment": "negative",
+    "summary": "Said the lack of folding at the time ruled it out.",
+    "topic": "features"
+  },
+  {
+    "date": "2023-08-13T15:07:05Z",
+    "url": "https://news.ycombinator.com/item?id=37110679",
+    "sentiment": "positive",
+    "summary": "Found it covered the integrations needed for hobby projects.",
+    "topic": "fit"
+  },
+  {
+    "date": "2023-03-22T16:46:58Z",
+    "url": "https://news.ycombinator.com/item?id=35263759",
+    "sentiment": "negative",
+    "summary": "Reported high CPU use with a single empty tab on a Mac.",
+    "topic": "performance"
+  },
+  {
+    "date": "2023-03-22T15:15:44Z",
+    "url": "https://news.ycombinator.com/item?id=35262305",
+    "sentiment": "positive",
+    "summary": "Found it noticeably more responsive than VS Code.",
+    "topic": "performance"
+  },
+  {
+    "date": "2022-12-27T20:49:37Z",
+    "url": "https://news.ycombinator.com/item?id=34153599",
+    "sentiment": "negative",
+    "summary": "Found it sluggish on an older Chromebook.",
+    "topic": "performance"
+  },
+  {
+    "date": "2022-11-11T22:22:30Z",
+    "url": "https://news.ycombinator.com/item?id=33567677",
+    "sentiment": "positive",
+    "summary": "Switched from Sublime for faster editing.",
+    "topic": "performance"
+  },
+  {
+    "date": "2022-11-06T23:36:15Z",
+    "url": "https://news.ycombinator.com/item?id=33498849",
+    "sentiment": "negative",
+    "summary": "Could find only a limited range of language server integrations.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2022-04-11T15:23:19Z",
+    "url": "https://news.ycombinator.com/item?id=30990076",
+    "sentiment": "positive",
+    "summary": "Liked remote development and WSL support.",
+    "topic": "remote"
+  },
+  {
+    "date": "2022-03-17T11:27:21Z",
+    "url": "https://news.ycombinator.com/item?id=30709891",
+    "sentiment": "mixed",
+    "summary": "Liked the single executable and startup speed but encountered bugs in an early build.",
+    "topic": "stability"
+  },
+  {
+    "date": "2022-03-17T11:21:32Z",
+    "url": "https://news.ycombinator.com/item?id=30709852",
+    "sentiment": "negative",
+    "summary": "Saw an almost entirely black window on Ubuntu.",
+    "topic": "display"
+  }
+]

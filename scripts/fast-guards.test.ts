@@ -142,3 +142,31 @@ test("fast-guards detects real violations and respects opt-out pragmas", () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("brand guard distinguishes immutable mod content from editable copy", () => {
+  const spaced = ["Agent", "Native"].join(" ");
+  const legacy = "mods/dbeaver/dbeaver-assistant/README.md";
+  const readme = fs.readFileSync(path.join(REPO_ROOT, legacy), "utf8");
+  const dir = makeTempGitRepo({
+    [legacy]: readme,
+    "mods/app/example/changes.patch": "+" + spaced,
+    "mods/app/example/mod.json": `"author": "${spaced}",\n"description": "${spaced}"`,
+    "mods/audacity/example/README.md": `Nyquist > ${spaced} > Effect`,
+    "mods/README.md": spaced,
+  });
+  try {
+    const check = () => {
+      const [report] = runFastGuards(dir, ["guard:agent-native-brand"]).reports;
+      assert.ok(report);
+      return report.violations;
+    };
+    assert.deepEqual(check(), [
+      "mods/README.md:1",
+      "mods/app/example/mod.json:2",
+    ]);
+    fs.writeFileSync(path.join(dir, legacy), spaced);
+    assert.ok(check().includes(legacy + ":1"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

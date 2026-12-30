@@ -1,0 +1,824 @@
+diff --git a/crates/engine/src/cmd/bed_fit.rs b/crates/engine/src/cmd/bed_fit.rs
+new file mode 100644
+index 0000000000..af1c557a84
+--- /dev/null
++++ b/crates/engine/src/cmd/bed_fit.rs
+@@ -0,0 +1,293 @@
++//! Printer bed fit check: compare body bounds in all six orthogonal axis orientations against a
++//! chosen printer build volume and edge clearance. Read-only; never modifies the document.
++
++use serde_json::{Value, json};
++
++use super::CommandSpec;
++use crate::params::{bad, num, str_, string_list};
++use crate::{Result, Session};
++
++pub const DEFAULT_CLEARANCE_MM: f64 = 5.0;
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct PrinterPreset {
++    pub id: &'static str,
++    pub name: &'static str,
++    pub volume_mm: [f64; 3],
++}
++
++pub const PRINTER_PRESETS: &[PrinterPreset] = &[
++    PrinterPreset { id: "bambu_x1c", name: "Bambu Lab X1C / P1S (256 x 256 x 256 mm)", volume_mm: [256.0, 256.0, 256.0] },
++    PrinterPreset { id: "bambu_a1_mini", name: "Bambu Lab A1 mini (180 x 180 x 180 mm)", volume_mm: [180.0, 180.0, 180.0] },
++    PrinterPreset { id: "prusa_mk4s", name: "Prusa MK4S (250 x 210 x 220 mm)", volume_mm: [250.0, 210.0, 220.0] },
++    PrinterPreset { id: "prusa_core_one", name: "Prusa CORE One (250 x 220 x 270 mm)", volume_mm: [250.0, 220.0, 270.0] },
++    PrinterPreset { id: "voron_350", name: "Voron 2.4 350 (350 x 350 x 350 mm)", volume_mm: [350.0, 350.0, 350.0] },
++    PrinterPreset { id: "formlabs_form4", name: "Formlabs Form 4 (200 x 125 x 210 mm)", volume_mm: [200.0, 125.0, 210.0] },
++];
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct OrientationFit {
++    pub id: &'static str,
++    pub label: &'static str,
++    pub mapped_mm: [f64; 3],
++    pub margin_mm: [f64; 3],
++    pub fits: bool,
++    pub min_margin_mm: f64,
++    pub max_overage_mm: f64,
++    pub total_overage_mm: f64,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct BedFitAnalysis {
++    pub body_bounds_mm: [f64; 3],
++    pub printer_mm: [f64; 3],
++    pub clearance_mm: f64,
++    pub usable_mm: [f64; 3],
++    pub orientations: [OrientationFit; 6],
++    pub best_index: usize,
++    pub fits_count: usize,
++}
++
++/// Compute usable build volume after applying edge clearance on both sides of X/Y and top of Z.
++pub fn usable_volume_mm(printer_mm: [f64; 3], clearance_mm: f64) -> [f64; 3] {
++    let c = if clearance_mm.is_finite() { clearance_mm.max(0.0) } else { 0.0 };
++    [
++        (printer_mm[0].max(0.0) - 2.0 * c).max(0.0),
++        (printer_mm[1].max(0.0) - 2.0 * c).max(0.0),
++        (printer_mm[2].max(0.0) - c).max(0.0),
++    ]
++}
++
++/// Compare axis-aligned body bounds `[dx, dy, dz]` in all six orthogonal orientations against
++/// `printer_mm` with `clearance_mm` margin.
++pub fn evaluate_bed_fit(body_bounds_mm: [f64; 3], printer_mm: [f64; 3], clearance_mm: f64) -> BedFitAnalysis {
++    let dx = body_bounds_mm[0].max(0.0);
++    let dy = body_bounds_mm[1].max(0.0);
++    let dz = body_bounds_mm[2].max(0.0);
++    let clearance = if clearance_mm.is_finite() { clearance_mm.max(0.0) } else { 0.0 };
++    let usable = usable_volume_mm(printer_mm, clearance);
++
++    let candidates: [(&'static str, &'static str, [f64; 3]); 6] = [
++        ("xyz", "X-Y-Z (As modeled)", [dx, dy, dz]),
++        ("yxz", "Y-X-Z (Turn 90 deg)", [dy, dx, dz]),
++        ("xzy", "X-Z-Y (Tip on Y)", [dx, dz, dy]),
++        ("zxy", "Z-X-Y (Tip on X)", [dz, dx, dy]),
++        ("yzx", "Y-Z-X (Lay X up)", [dy, dz, dx]),
++        ("zyx", "Z-Y-X (X up, turn 90)", [dz, dy, dx]),
++    ];
++
++    let orientations = candidates.map(|(id, label, mapped_mm)| {
++        let margin_mm = [usable[0] - mapped_mm[0], usable[1] - mapped_mm[1], usable[2] - mapped_mm[2]];
++        let fits = margin_mm[0] >= -1e-6 && margin_mm[1] >= -1e-6 && margin_mm[2] >= -1e-6;
++        let min_margin_mm = margin_mm[0].min(margin_mm[1]).min(margin_mm[2]);
++        let over_x = (-margin_mm[0]).max(0.0);
++        let over_y = (-margin_mm[1]).max(0.0);
++        let over_z = (-margin_mm[2]).max(0.0);
++        let max_overage_mm = over_x.max(over_y).max(over_z);
++        let total_overage_mm = over_x + over_y + over_z;
++        OrientationFit { id, label, mapped_mm, margin_mm, fits, min_margin_mm, max_overage_mm, total_overage_mm }
++    });
++
++    let fits_count = orientations.iter().filter(|o| o.fits).count();
++    let best_index = pick_best_orientation(&orientations);
++
++    BedFitAnalysis {
++        body_bounds_mm: [dx, dy, dz],
++        printer_mm,
++        clearance_mm: clearance,
++        usable_mm: usable,
++        orientations,
++        best_index,
++        fits_count,
++    }
++}
++
++fn pick_best_orientation(orientations: &[OrientationFit; 6]) -> usize {
++    let mut best = 0usize;
++    for idx in 1..orientations.len() {
++        let a = &orientations[best];
++        let b = &orientations[idx];
++        let b_better = match (a.fits, b.fits) {
++            (false, true) => true,
++            (true, false) => false,
++            (true, true) => {
++                // Among fitting orientations, prefer lower Z height (faster print, stability),
++                // then greater minimum XY clearance.
++                let z_diff = b.mapped_mm[2] - a.mapped_mm[2];
++                if z_diff.abs() > 1e-4 {
++                    z_diff < 0.0
++                } else {
++                    b.min_margin_mm > a.min_margin_mm + 1e-4
++                }
++            }
++            (false, false) => {
++                // Among overflowing orientations, prefer smaller worst axis overage, then smaller
++                // total overage across all three axes.
++                let max_diff = b.max_overage_mm - a.max_overage_mm;
++                if max_diff.abs() > 1e-4 {
++                    max_diff < 0.0
++                } else {
++                    b.total_overage_mm < a.total_overage_mm - 1e-4
++                }
++            }
++        };
++        if b_better {
++            best = idx;
++        }
++    }
++    best
++}
++
++pub static COMMANDS: &[CommandSpec] = &[CommandSpec::new("inspect.bed_fit", "Check Bed Fit", run_bed_fit)
++    .icon("bounding_solid")
++    .noundo()
++    .read_only()
++    .params(
++        "bodies?: [names] (default all); preset?: bambu_x1c|bambu_a1_mini|prusa_mk4s|prusa_core_one|voron_350|formlabs_form4; \
++         bed_x_mm?: f64; bed_y_mm?: f64; bed_z_mm?: f64; clearance_mm?: f64 (default 5.0) -> \
++         bounds_mm, usable_mm, fits_count, best, orientations[6]. Read-only",
++    )];
++
++fn run_bed_fit(s: &mut Session, p: &Value) -> Result<Value> {
++    let cmd = "inspect.bed_fit";
++    let names = string_list(cmd, p, "bodies")?;
++    let preset_id = str_(p, "preset");
++    let default_bed = preset_id
++        .and_then(|id| PRINTER_PRESETS.iter().find(|pr| pr.id == id))
++        .unwrap_or(&PRINTER_PRESETS[0])
++        .volume_mm;
++    let bed_x = num(p, "bed_x_mm").unwrap_or(default_bed[0]);
++    let bed_y = num(p, "bed_y_mm").unwrap_or(default_bed[1]);
++    let bed_z = num(p, "bed_z_mm").unwrap_or(default_bed[2]);
++    let clearance = num(p, "clearance_mm").unwrap_or(DEFAULT_CLEARANCE_MM);
++    if !(bed_x > 0.0 && bed_y > 0.0 && bed_z > 0.0) || clearance < 0.0 {
++        return Err(bad(cmd, "printer dimensions must be positive and clearance non-negative"));
++    }
++
++    let world = s.world_state()?;
++    let selected: Vec<&solidcraft_doc::ModelBody> = if names.is_empty() {
++        world.bodies.iter().collect()
++    } else {
++        world.bodies.iter().filter(|b| names.iter().any(|n| n == &b.name)).collect()
++    };
++
++    if selected.is_empty() {
++        return Ok(json!({
++            "units": s.doc.units,
++            "bodies": [],
++            "empty": true,
++            "printer_mm": [bed_x, bed_y, bed_z],
++            "clearance_mm": clearance,
++            "usable_mm": usable_volume_mm([bed_x, bed_y, bed_z], clearance),
++        }));
++    }
++
++    let mut min_pt = [f64::INFINITY; 3];
++    let mut max_pt = [f64::NEG_INFINITY; 3];
++    let mut body_names = Vec::with_capacity(selected.len());
++    for body in &selected {
++        let bb = body.body.exact_bounds().unwrap_or_else(|_| body.outline_bounds());
++        if bb.is_empty() || !bb.min.is_finite() || !bb.max.is_finite() {
++            continue;
++        }
++        body_names.push(body.name.clone());
++        min_pt[0] = min_pt[0].min(bb.min.x);
++        min_pt[1] = min_pt[1].min(bb.min.y);
++        min_pt[2] = min_pt[2].min(bb.min.z);
++        max_pt[0] = max_pt[0].max(bb.max.x);
++        max_pt[1] = max_pt[1].max(bb.max.y);
++        max_pt[2] = max_pt[2].max(bb.max.z);
++    }
++
++    if body_names.is_empty() {
++        return Ok(json!({
++            "units": s.doc.units,
++            "bodies": [],
++            "empty": true,
++            "printer_mm": [bed_x, bed_y, bed_z],
++            "clearance_mm": clearance,
++            "usable_mm": usable_volume_mm([bed_x, bed_y, bed_z], clearance),
++        }));
++    }
++
++    let bounds_mm = [max_pt[0] - min_pt[0], max_pt[1] - min_pt[1], max_pt[2] - min_pt[2]];
++    let analysis = evaluate_bed_fit(bounds_mm, [bed_x, bed_y, bed_z], clearance);
++    let best = &analysis.orientations[analysis.best_index];
++    let orientations: Vec<Value> = analysis
++        .orientations
++        .iter()
++        .map(|o| {
++            json!({
++                "id": o.id,
++                "label": o.label,
++                "mapped_mm": o.mapped_mm,
++                "margin_mm": o.margin_mm,
++                "fits": o.fits,
++                "min_margin_mm": o.min_margin_mm,
++                "max_overage_mm": o.max_overage_mm,
++            })
++        })
++        .collect();
++
++    Ok(json!({
++        "units": s.doc.units,
++        "bodies": body_names,
++        "empty": false,
++        "bounds_mm": analysis.body_bounds_mm,
++        "printer_mm": analysis.printer_mm,
++        "clearance_mm": analysis.clearance_mm,
++        "usable_mm": analysis.usable_mm,
++        "fits_count": analysis.fits_count,
++        "best": {
++            "id": best.id,
++            "label": best.label,
++            "fits": best.fits,
++            "mapped_mm": best.mapped_mm,
++            "min_margin_mm": best.min_margin_mm,
++            "max_overage_mm": best.max_overage_mm,
++        },
++        "orientations": orientations,
++    }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn picks_lowest_z_fitting_orientation_when_tall_part_tips_flat() {
++        // Part is 40 x 30 x 210 mm; Prusa MK4S usable with 5 mm clearance is 240 x 200 x 215 mm.
++        // Tipping the 210 mm axis onto X gives Z = 30 mm (fits cleanly and prints lowest).
++        let fit = evaluate_bed_fit([40.0, 30.0, 210.0], [250.0, 210.0, 220.0], 5.0);
++        assert_eq!(fit.usable_mm, [240.0, 200.0, 215.0]);
++        assert!(fit.fits_count >= 2);
++        let best = &fit.orientations[fit.best_index];
++        assert!(best.fits);
++        assert!((best.mapped_mm[2] - 30.0).abs() < 1e-6, "expected lowest Z = 30 mm, got {:?}", best);
++    }
++
++    #[test]
++    fn reports_overages_and_closest_orientation_when_part_exceeds_bed() {
++        // Part is 210 x 195 x 190 mm on an A1 mini (180 x 180 x 180, usable 170 x 170 x 175).
++        let fit = evaluate_bed_fit([210.0, 195.0, 190.0], [180.0, 180.0, 180.0], 5.0);
++        assert_eq!(fit.fits_count, 0);
++        let best = &fit.orientations[fit.best_index];
++        assert!(!best.fits);
++        // Putting 210 along Z (usable 175 -> +35 overage) beats putting 210 along X/Y (usable 170 -> +40).
++        assert!((best.max_overage_mm - 35.0).abs() < 1e-6, "expected +35 mm overage, got {:?}", best);
++    }
++
++    #[test]
++    fn engine_command_handles_empty_design_and_solid_body() {
++        let mut s = Session::new(solidcraft_doc::Document::default());
++        let empty = s.execute("inspect.bed_fit", &json!({})).unwrap();
++        assert_eq!(empty["empty"], true);
++        assert_eq!(empty["bodies"], json!([]));
++
++        s.execute("solid.box", &json!({"length": 190, "width": 80, "height": 40})).unwrap();
++        let res = s.execute("inspect.bed_fit", &json!({"preset": "bambu_a1_mini", "clearance_mm": 5.0})).unwrap();
++        assert_eq!(res["empty"], false);
++        assert_eq!(res["fits_count"], 0);
++        assert!((res["best"]["max_overage_mm"].as_f64().unwrap() - 15.0).abs() < 1e-6);
++    }
++}
+diff --git a/crates/engine/src/cmd/mod.rs b/crates/engine/src/cmd/mod.rs
+index 4fcfcc9dde..a1e6ac7eae 100644
+--- a/crates/engine/src/cmd/mod.rs
++++ b/crates/engine/src/cmd/mod.rs
+@@ -33,6 +33,7 @@ pub(crate) mod annotation_check;
+ pub(crate) mod annotation_mode;
+ pub(crate) mod assemble_mode;
+ pub mod assembly_stability;
++pub mod bed_fit;
+ mod bend_notes;
+ mod board_import;
+ mod board_layers;
+@@ -951,6 +952,7 @@ fn gather_command_specs() -> Vec<&'static CommandSpec> {
+     v.extend(file_library::COMMANDS.iter());
+     v.extend(file_locks::COMMANDS.iter());
+     v.extend(board_import::COMMANDS.iter());
++    v.extend(bed_fit::COMMANDS.iter());
+     v.extend(print_face::COMMANDS.iter());
+     v.extend(metadata::COMMANDS.iter());
+     v.extend(inspect::COMMANDS.iter());
+diff --git a/crates/ui-egui/src/bed_fit.rs b/crates/ui-egui/src/bed_fit.rs
+new file mode 100644
+index 0000000000..6a257512fc
+--- /dev/null
++++ b/crates/ui-egui/src/bed_fit.rs
+@@ -0,0 +1,408 @@
++//! Check Bed Fit window: compares body bounding boxes in six orthogonal orientations against a
++//! chosen printer build volume and edge clearance. Zero idle chrome when closed; Escape closes.
++
++use std::time::Duration;
++
++use serde_json::{Value, json};
++use solidcraft_engine::cmd::bed_fit::{DEFAULT_CLEARANCE_MM, PRINTER_PRESETS, evaluate_bed_fit};
++use solidcraft_theme::Tokens;
++use web_time::Instant;
++
++use crate::SolveApp;
++use crate::ui_kit;
++
++const REFRESH: Duration = Duration::from_millis(250);
++
++#[derive(Clone, Debug)]
++struct MeasuredBodyBounds {
++    name: String,
++    bounds_mm: [f64; 3],
++    min_mm: [f64; 3],
++    max_mm: [f64; 3],
++}
++
++pub struct BedFitWindow {
++    read: u64,
++    read_at: Instant,
++    bodies: Vec<MeasuredBodyBounds>,
++    error: Option<String>,
++    /// 0 = All bodies (when >1 body), or 1-based index into `bodies`.
++    selected_body: usize,
++    preset_index: usize,
++    custom_x: String,
++    custom_y: String,
++    custom_z: String,
++    clearance_text: String,
++    last_units: String,
++}
++
++fn read_bodies(app: &mut SolveApp) -> Result<Vec<MeasuredBodyBounds>, String> {
++    let val = app.session.execute("inspect.measure", &json!({})).map_err(|e| e.to_string())?;
++    let mut out = Vec::new();
++    if let Some(arr) = val["bodies"].as_array() {
++        for entry in arr {
++            let Some(name) = entry["name"].as_str() else { continue };
++            let min = &entry["bbox"]["min"];
++            let max = &entry["bbox"]["max"];
++            let (Some(x0), Some(y0), Some(z0), Some(x1), Some(y1), Some(z1)) = (
++                min[0].as_f64(),
++                min[1].as_f64(),
++                min[2].as_f64(),
++                max[0].as_f64(),
++                max[1].as_f64(),
++                max[2].as_f64(),
++            ) else {
++                continue;
++            };
++            let bounds_mm = [(x1 - x0).max(0.0), (y1 - y0).max(0.0), (z1 - z0).max(0.0)];
++            out.push(MeasuredBodyBounds {
++                name: name.to_string(),
++                bounds_mm,
++                min_mm: [x0, y0, z0],
++                max_mm: [x1, y1, z1],
++            });
++        }
++    }
++    Ok(out)
++}
++
++fn format_edit_mm(mm: f64, units: &str) -> String {
++    let (scale, _) = crate::prefs::unit_scale(units);
++    let val = mm * scale;
++    let decimals = if units == "in" { 3 } else { 1 };
++    format!("{val:.decimals$}")
++}
++
++fn parse_to_mm(text: &str, units: &str) -> Option<f64> {
++    let trimmed = text.trim();
++    if trimmed.is_empty() {
++        return None;
++    }
++    let val: f64 = trimmed.parse().ok()?;
++    if !val.is_finite() {
++        return None;
++    }
++    let (scale, _) = crate::prefs::unit_scale(units);
++    if scale <= 0.0 {
++        return None;
++    }
++    Some(val / scale)
++}
++
++fn format_dims(app: &SolveApp, dims_mm: [f64; 3]) -> String {
++    let units = &app.session.doc.units;
++    let decimals = app.preferences.length_decimals.min(2);
++    let (_, suffix) = crate::prefs::unit_scale(units);
++    format!(
++        "{} x {} x {} {suffix}",
++        crate::prefs::length_number(dims_mm[0], units, decimals),
++        crate::prefs::length_number(dims_mm[1], units, decimals),
++        crate::prefs::length_number(dims_mm[2], units, decimals),
++    )
++}
++
++fn format_signed_len(app: &SolveApp, mm: f64, plus: bool) -> String {
++    let units = &app.session.doc.units;
++    let decimals = app.preferences.length_decimals.min(2);
++    let formatted = crate::prefs::format_length(mm.abs(), units, decimals);
++    if plus { format!("+{formatted}") } else { formatted }
++}
++
++fn active_bounds(bodies: &[MeasuredBodyBounds], selected: usize) -> Option<(String, [f64; 3])> {
++    if bodies.is_empty() {
++        return None;
++    }
++    if bodies.len() == 1 {
++        let b = &bodies[0];
++        return Some((b.name.clone(), b.bounds_mm));
++    }
++    if selected == 0 {
++        let mut min_pt = [f64::INFINITY; 3];
++        let mut max_pt = [f64::NEG_INFINITY; 3];
++        for b in bodies {
++            for i in 0..3 {
++                min_pt[i] = min_pt[i].min(b.min_mm[i]);
++                max_pt[i] = max_pt[i].max(b.max_mm[i]);
++            }
++        }
++        return Some((
++            format!("All bodies ({})", bodies.len()),
++            [(max_pt[0] - min_pt[0]).max(0.0), (max_pt[1] - min_pt[1]).max(0.0), (max_pt[2] - min_pt[2]).max(0.0)],
++        ));
++    }
++    let idx = (selected - 1).min(bodies.len() - 1);
++    let b = &bodies[idx];
++    Some((b.name.clone(), b.bounds_mm))
++}
++
++fn axis_overages_text(app: &SolveApp, margin_mm: [f64; 3]) -> String {
++    let mut parts = Vec::new();
++    for (axis, m) in [("X", margin_mm[0]), ("Y", margin_mm[1]), ("Z", margin_mm[2])] {
++        if m < -1e-6 {
++            parts.push(format!("{} {axis}", format_signed_len(app, -m, true)));
++        }
++    }
++    parts.join(", ")
++}
++
++/// Open the Check Bed Fit window.
++pub fn open(app: &mut SolveApp) {
++    let units = app.session.doc.units.clone();
++    let (bodies, error) = match read_bodies(app) {
++        Ok(b) => (b, None),
++        Err(e) => (Vec::new(), Some(e)),
++    };
++    let default_bed = PRINTER_PRESETS[0].volume_mm;
++    app.bed_fit = Some(BedFitWindow {
++        read: app.session.revision,
++        read_at: Instant::now(),
++        bodies,
++        error,
++        selected_body: 0,
++        preset_index: 0,
++        custom_x: format_edit_mm(default_bed[0], &units),
++        custom_y: format_edit_mm(default_bed[1], &units),
++        custom_z: format_edit_mm(default_bed[2], &units),
++        clearance_text: format_edit_mm(DEFAULT_CLEARANCE_MM, &units),
++        last_units: units,
++    });
++}
++
++/// Draw the Check Bed Fit window when open. Called once per frame.
++pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
++    let Some(mut win) = app.bed_fit.take() else { return };
++
++    let units = app.session.doc.units.clone();
++    if win.last_units != units {
++        // Reformat custom inputs into the new design units cleanly.
++        let prev_x = parse_to_mm(&win.custom_x, &win.last_units).unwrap_or(PRINTER_PRESETS[0].volume_mm[0]);
++        let prev_y = parse_to_mm(&win.custom_y, &win.last_units).unwrap_or(PRINTER_PRESETS[0].volume_mm[1]);
++        let prev_z = parse_to_mm(&win.custom_z, &win.last_units).unwrap_or(PRINTER_PRESETS[0].volume_mm[2]);
++        let prev_c = parse_to_mm(&win.clearance_text, &win.last_units).unwrap_or(DEFAULT_CLEARANCE_MM);
++        win.custom_x = format_edit_mm(prev_x, &units);
++        win.custom_y = format_edit_mm(prev_y, &units);
++        win.custom_z = format_edit_mm(prev_z, &units);
++        win.clearance_text = format_edit_mm(prev_c, &units);
++        win.last_units = units.clone();
++    }
++
++    if app.session.revision != win.read {
++        let since = win.read_at.elapsed();
++        if since >= REFRESH {
++            win.read = app.session.revision;
++            win.read_at = Instant::now();
++            match read_bodies(app) {
++                Ok(b) => {
++                    win.bodies = b;
++                    win.error = None;
++                }
++                Err(e) => {
++                    win.error = Some(e);
++                }
++            }
++            if win.bodies.len() <= 1 || win.selected_body > win.bodies.len() {
++                win.selected_body = 0;
++            }
++        } else {
++            ctx.request_repaint_after(REFRESH - since);
++        }
++    }
++
++    let t = Tokens::get();
++    let title = solidcraft_ui_text::tr_label("Check Bed Fit");
++    let (_, unit_suffix) = crate::prefs::unit_scale(&units);
++
++    let mut preset_labels: Vec<&str> = PRINTER_PRESETS.iter().map(|p| p.name).collect();
++    preset_labels.push("Custom volume");
++
++    let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_bed_fit"), "bounding_solid", title)
++        .cards(2.25)
++        .fields()
++        .actions("", tr!("ui.close"), None)
++        .show(ctx, true, |ui| {
++            // Printer preset selector
++            ui_kit::row(ui, "Printer", |ui| {
++                ui_kit::dropdown(ui, "sc_bed_fit_preset", &mut win.preset_index, &preset_labels);
++            });
++
++            // Custom volume inputs when Custom is selected
++            let mut custom_valid = true;
++            let printer_mm = if win.preset_index < PRINTER_PRESETS.len() {
++                PRINTER_PRESETS[win.preset_index].volume_mm
++            } else {
++                let x = parse_to_mm(&win.custom_x, &units).filter(|v| *v > 0.0);
++                let y = parse_to_mm(&win.custom_y, &units).filter(|v| *v > 0.0);
++                let z = parse_to_mm(&win.custom_z, &units).filter(|v| *v > 0.0);
++                if x.is_none() || y.is_none() || z.is_none() {
++                    custom_valid = false;
++                }
++                ui_kit::row(ui, &format!("Build X ({unit_suffix})"), |ui| {
++                    ui_kit::checked_field(ui, &mut win.custom_x, "250", x.is_none());
++                });
++                ui_kit::row(ui, &format!("Build Y ({unit_suffix})"), |ui| {
++                    ui_kit::checked_field(ui, &mut win.custom_y, "250", y.is_none());
++                });
++                ui_kit::row(ui, &format!("Build Z ({unit_suffix})"), |ui| {
++                    ui_kit::checked_field(ui, &mut win.custom_z, "250", z.is_none());
++                });
++                [x.unwrap_or(0.0), y.unwrap_or(0.0), z.unwrap_or(0.0)]
++            };
++
++            // Edge clearance field
++            let clearance_parsed = parse_to_mm(&win.clearance_text, &units).filter(|v| *v >= 0.0);
++            ui_kit::row(ui, &format!("Edge clearance ({unit_suffix})"), |ui| {
++                ui_kit::checked_field(ui, &mut win.clearance_text, "5.0", clearance_parsed.is_none());
++            });
++
++            // Body selector when multiple bodies exist
++            if win.bodies.len() > 1 {
++                let mut body_labels: Vec<String> = Vec::with_capacity(win.bodies.len() + 1);
++                body_labels.push(format!("All bodies combined ({})", win.bodies.len()));
++                for b in &win.bodies {
++                    body_labels.push(b.name.clone());
++                }
++                let body_refs: Vec<&str> = body_labels.iter().map(String::as_str).collect();
++                ui_kit::row(ui, "Target", |ui| {
++                    ui_kit::dropdown(ui, "sc_bed_fit_body", &mut win.selected_body, &body_refs);
++                });
++            }
++
++            if let Some(err) = &win.error {
++                ui_kit::text(ui, err, ui_kit::Text::Error("error"));
++                return;
++            }
++
++            let Some(clearance_mm) = clearance_parsed else {
++                ui_kit::text(ui, "Enter a non-negative edge clearance.", ui_kit::Text::Error("invalid_clearance"));
++                return;
++            };
++            if !custom_valid {
++                ui_kit::text(ui, "Enter positive X, Y, and Z printer dimensions.", ui_kit::Text::Error("invalid_volume"));
++                return;
++            }
++
++            let Some((target_name, bounds_mm)) = active_bounds(&win.bodies, win.selected_body) else {
++                ui_kit::text(
++                    ui,
++                    "No solid bodies in this design yet. Create or import a body to check printer bed fit.",
++                    ui_kit::Text::Hint("empty"),
++                );
++                ui_kit::text(
++                    ui,
++                    &format!("Units: {unit_suffix}. Clearance reserves both X/Y edges and top Z."),
++                    ui_kit::Text::Hint("assumptions"),
++                );
++                return;
++            };
++
++            let analysis = evaluate_bed_fit(bounds_mm, printer_mm, clearance_mm);
++            let best = &analysis.orientations[analysis.best_index];
++
++            ui_kit::row(ui, "Part bounds", |ui| {
++                ui_kit::text(ui, &format!("{target_name}: {}", format_dims(app, bounds_mm)), ui_kit::Text::Cell);
++            });
++            ui_kit::row(ui, "Usable volume", |ui| {
++                ui_kit::text(ui, &format_dims(app, analysis.usable_mm), ui_kit::Text::Cell);
++            });
++
++            if best.fits {
++                let msg = format!(
++                    "Fits in {} of 6 orientations. Best: {} ({} spare)",
++                    analysis.fits_count,
++                    best.label,
++                    format_signed_len(app, best.min_margin_mm, false),
++                );
++                ui_kit::text(ui, &msg, ui_kit::Text::SuccessReport("bed_fit_ok"));
++            } else {
++                let over = axis_overages_text(app, best.margin_mm);
++                let msg = format!("Exceeds usable bed in all 6 orientations. Closest: {} ({over})", best.label);
++                ui_kit::text(ui, &msg, ui_kit::Text::Error("bed_fit_over"));
++            }
++
++            ui_kit::section(ui, "sc_bed_fit_orientations", "Six axis orientations", true, |ui| {
++                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
++                egui::Grid::new("sc_bed_fit_grid")
++                    .num_columns(3)
++                    .striped(true)
++                    .spacing([t.space_16, t.space_4])
++                    .show(ui, |ui| {
++                        ui.add(egui::Label::new(egui::RichText::new("Orientation").strong().size(t.font_caption).color(t.form_dim)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new("X x Y x Z").strong().size(t.font_caption).color(t.form_dim)).extend());
++                        ui.add(egui::Label::new(egui::RichText::new("Clearance / Overage").strong().size(t.font_caption).color(t.form_dim)).extend());
++                        ui.end_row();
++
++                        for (idx, o) in analysis.orientations.iter().enumerate() {
++                            let is_best = idx == analysis.best_index;
++                            let name_color = if is_best { t.form_ink } else { t.form_dim };
++                            ui.add(egui::Label::new(egui::RichText::new(o.label).size(t.font_caption).color(name_color)).extend());
++                            ui.add(egui::Label::new(egui::RichText::new(format_dims(app, o.mapped_mm)).monospace().size(t.font_caption).color(t.form_ink)).extend());
++                            if o.fits {
++                                let status = if is_best {
++                                    format!("Best ({} spare)", format_signed_len(app, o.min_margin_mm, false))
++                                } else {
++                                    format!("Fits ({} spare)", format_signed_len(app, o.min_margin_mm, false))
++                                };
++                                ui.add(egui::Label::new(egui::RichText::new(status).size(t.font_caption).color(t.form_success)).extend());
++                            } else {
++                                let over = axis_overages_text(app, o.margin_mm);
++                                ui.add(egui::Label::new(egui::RichText::new(over).size(t.font_caption).color(t.form_error)).extend());
++                            }
++                            ui.end_row();
++                        }
++                    });
++            });
++
++            ui_kit::text(
++                ui,
++                &format!("Assumptions: axis-aligned bounds in {unit_suffix}; clearance applied on both X/Y sides and top Z."),
++                ui_kit::Text::Hint("bed_fit_assumptions"),
++            );
++
++            if ui_kit::icon_label_button(ui, "Copy report", "copy", true, false).clicked() {
++                let report: Value = json!({
++                    "target": target_name,
++                    "units": units,
++                    "bounds_mm": analysis.body_bounds_mm,
++                    "printer_mm": analysis.printer_mm,
++                    "clearance_mm": analysis.clearance_mm,
++                    "usable_mm": analysis.usable_mm,
++                    "fits_count": analysis.fits_count,
++                    "best_orientation": best.label,
++                    "best_fits": best.fits,
++                });
++                ctx.copy_text(serde_json::to_string_pretty(&report).unwrap_or_default());
++            }
++        });
++
++    if closed || action != ui_kit::Action::None {
++        return;
++    }
++    app.bed_fit = Some(win);
++}
++
++#[cfg(test)]
++mod tests {
++    use serde_json::json;
++
++    use crate::scenario::Harness;
++
++    #[test]
++    fn ribbon_button_opens_bed_fit_window_and_escape_closes_without_touching_undo() {
++        let mut h = Harness::new();
++        h.app.home.open = false;
++        h.app.run("solid.box", json!({"length": 160, "width": 90, "height": 45})).unwrap();
++        let undo_before = h.app.session.undo.len();
++
++        h.app.ui.tab = "INSPECT".into();
++        h.frames(3);
++        let at = crate::scenario::handle_at("toolbar:inspect.bed_fit").expect("Check Bed Fit is on the INSPECT ribbon");
++        h.step(&json!({"click": [at.x, at.y]})).unwrap();
++        h.frames(2);
++        assert!(h.app.bed_fit.is_some(), "clicking Bed Fit opens the window");
++
++        h.step(&json!({"key": "Escape"})).unwrap();
++        h.frames(2);
++        assert!(h.app.bed_fit.is_none(), "Escape closes Check Bed Fit");
++        assert_eq!(h.app.session.undo.len(), undo_before, "Check Bed Fit never mutates undo history");
++    }
++}
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index bcb6ad02d8..4c91df24c6 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -226,6 +226,7 @@ fn dialog_state(app: &SolveApp) -> Value {
+ fn open_windows(app: &SolveApp) -> Vec<&'static str> {
+     let configuration_options = app.insert_design_options.as_ref();
+     [
++        (app.bed_fit.is_some(), "inspect.bed_fit"),
+         (app.params.is_some(), "parameters.change"),
+         (app.design_properties.is_some(), "document.metadata"),
+         (app.sketch_report.is_some(), "sketch.inspect"),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b22deb0664..dceaac59b2 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -31,6 +31,7 @@ pub(crate) mod assemble_snap;
+ #[doc(hidden)]
+ pub mod bench_support;
+ pub use solidcraft_ui_kit::blur;
++pub mod bed_fit;
+ pub mod bom_panel;
+ mod boundary_curves;
+ pub mod broken_view_preview;
+@@ -1052,6 +1053,7 @@ pub struct SolveApp {
+     /// egui's persisted memory (where it is kept across sessions) when the window first draws.
+     pub(crate) flange_profile_sketch: Option<bool>,
+     /// The Change Parameters window, when open.
++    pub bed_fit: Option<bed_fit::BedFitWindow>,
+     pub params: Option<params_dialog::ParamsDialog>,
+     /// The Design Properties window, when open.
+     pub design_properties: Option<design_properties::DesignProperties>,
+@@ -1593,6 +1595,7 @@ impl SolveApp {
+             remembered_commands: Vec::new(),
+             last_fillet_radius: String::new(),
+             flange_profile_sketch: None,
++            bed_fit: None,
+             params: None,
+             design_properties: None,
+             existing_drawing: None,
+@@ -3977,6 +3980,10 @@ impl SolveApp {
+             }
+             return;
+         }
++        if id == "inspect.bed_fit" {
++            bed_fit::open(self);
++            return;
++        }
+         if id == "sketch.inspect" {
+             sketch_report::open(self);
+             return;
+@@ -6456,6 +6463,7 @@ impl SolveApp {
+             self.viewport.host_confirm = None;
+         }
+         issue_report::CadInput::block(self, ui, report_input);
++        bed_fit::show(self, ui.ctx());
+         params_dialog::show(self, ui.ctx());
+         design_properties::show(self, ui.ctx());
+         new_linked::show(self, ui.ctx());
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 5458dfe60f..6be053894f 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -109,6 +109,7 @@ struct OpenWindow {
+ /// The windows and panels a command opens in a place of its own. A panel that moves into the
+ /// panel runtime keeps its row here, with the panel's visibility as `open`.
+ const OPEN_WINDOWS: &[OpenWindow] = &[
++    OpenWindow { commands: &["inspect.bed_fit"], open: |app| app.bed_fit.is_some(), close: |app| app.bed_fit = None },
+     OpenWindow { commands: &["parameters.change"], open: crate::params_dialog::is_open, close: crate::params_dialog::close },
+     OpenWindow {
+         commands: &["document.metadata", "document.metadata.set"],
+diff --git a/crates/ui-egui/src/workspace.rs b/crates/ui-egui/src/workspace.rs
+index 86e11f0545..8ab16f3adf 100644
+--- a/crates/ui-egui/src/workspace.rs
++++ b/crates/ui-egui/src/workspace.rs
+@@ -950,6 +950,7 @@ pub const SECTIONS: &[Section] = &[
+             "inspect.thickness",
+         ],
+     },
++    Section { tab: "INSPECT", panel: "BED FIT", promoted: 1, ids: &["inspect.bed_fit"] },
+     Section {
+         tab: "INSPECT",
+         panel: "SURFACE QUALITY",
+@@ -1250,6 +1251,7 @@ pub const RIBBON_LABELS: &[(&str, &str)] = &[
+     ("frame.trim", "Trim"),
+     ("generator.insert", "Ordering Code"),
+     ("inspect.accessibility", "Access"),
++    ("inspect.bed_fit", "Bed Fit"),
+     ("inspect.center_of_mass", "Mass Center"),
+     ("inspect.curvature_comb", "Curv. Comb"),
+     ("inspect.curvature_map", "Curvature"),

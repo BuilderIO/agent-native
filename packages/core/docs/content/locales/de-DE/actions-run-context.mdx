@@ -165,6 +165,22 @@ Die meisten Actions lesen nur `ctx?.userEmail` und `ctx?.orgId`, das [Zugriffsko
 
 `run()` bleibt abwärtskompatibel: bestehende 1-Argument-Handler und Handler, die nur `{ send }` destrukturieren, funktionieren weiterhin unverändert.
 
+### Abbruch-Prüfpunkte {#cancellation}
+
+Datenbankaufrufe über die Framework-Helper `getDb()` und `getDbExec()` prüfen das aktive Signal der Action automatisch, bevor ein Statement gestartet wird. Benutzerdefinierte Actions können dasselbe Signal für Arbeit außerhalb der Datenbank mit `throwIfActionAborted(ctx)` verwenden:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+Verwenden Sie den Prüfpunkt nach einem abgewarteten Vorgang und bevor Sie einen weiteren Seiteneffekt starten; Datenbank-Statements benötigen keine manuellen Prüfungen nach jedem Aufruf. Ein vom Treiber bereits angenommenes Statement wird durch diese Prüfung nicht unterbrochen und kann abgeschlossen werden. Ein Abbruch garantiert nicht, dass bereits bestätigte Arbeit zurückgesetzt wird. Unter [Datenbankabbruch](/docs/server-database#cancellation) finden Sie das Verhalten von Warteschlangen, Statements und Transaktionen.
+
 ### Die Union `caller` {#caller}
 
 `caller` ist die Union `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

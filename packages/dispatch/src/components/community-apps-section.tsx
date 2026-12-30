@@ -126,7 +126,7 @@ export function CommunityAppsSection() {
       <h2 className="text-sm font-semibold text-foreground">
         {t("dispatch.pages.communityApps")}
       </h2>
-      {catalogQuery.isError ? (
+      {catalogQuery.isError && catalogQuery.data === undefined ? (
         <ActionQueryError
           error={catalogQuery.error}
           onRetry={() => void catalogQuery.refetch()}

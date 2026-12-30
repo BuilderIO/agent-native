@@ -1,0 +1,512 @@
+{
+  "units": {
+    "rev:super-productivity:title": {
+      "h": "1916a5dad4e5",
+      "t": "Reseña de Super Productivity: ¿sabe Todoist cuánto dura tu día?"
+    },
+    "rev:super-productivity:edition": {
+      "h": "b6e9386a5b09",
+      "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android y web"
+    },
+    "rev:super-productivity:choice": {
+      "h": "08de31679f00",
+      "t": "Una alternativa gratuita y de código abierto a Todoist con temporizador"
+    },
+    "rev:super-productivity:reason": {
+      "h": "ce34abd5ae21",
+      "t": "Asigna un tiempo estimado a cada tarea y el planificador lo suma para que puedas detectar si el día está demasiado cargado antes de empezarlo."
+    },
+    "rev:super-productivity:headline": {
+      "h": "5ac0303f8b3f",
+      "t": "¿Qué te indica el temporizador que no te diga una lista de tareas?"
+    },
+    "rev:super-productivity:body": {
+      "h": "f8bbd88ea1b0",
+      "t": "**Una tarea puede estar a tiempo y aun así tardar el doble de lo previsto.** Imagine que se da media hora para revisar una propuesta.\n\nCuando el temporizador llega a una hora, sabe adónde se ha ido esa media hora extra."
+    },
+    "rev:super-productivity:result": {
+      "h": "dcfdf08851d7",
+      "t": "Usa esa hora como estimación inicial la próxima vez que recibas una propuesta."
+    },
+    "rev:super-productivity:snag": {
+      "h": "479fde5eb56b",
+      "t": "Si rara vez calculas o registras el tiempo de tu trabajo, el planificador tendrá pocos datos en los que basarse."
+    },
+    "rev:super-productivity:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:super-productivity:tradeoff": {
+      "h": "6beeafb19597",
+      "t": "Super Productivity añade **un temporizador, un plan diario y recordatorios gratis**. Todoist se sincroniza cuando inicia sesión y le permite asignar tareas a otras personas."
+    },
+    "rev:super-productivity:takeaway": {
+      "h": "39d0ea306699",
+      "t": "**Cámbiese a Super Productivity si factura por horas, llena demasiado sus días de tareas o trabaja casi siempre en un mismo ordenador.** Quédese con Todoist si añade tareas desde el móvil durante todo el día o comparte proyectos con otras personas.\n\nTodoist requiere menos esfuerzo si solo necesita fechas límite."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** te ayuda a planificar tu día y a realizar un seguimiento del tiempo que lleva cada tarea. Todoist es mejor para planificar el trabajo con compañeros de equipo."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "8fd6c051f0d3",
+      "t": "**Puede comparar su estimación con el tiempo que ha dedicado.** Un temporizador en cada tarea muestra en qué se han ido las horas, algo útil si cobra por horas."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**Puede ver si el trabajo cabe en el día.** El planificador suma las estimaciones de cada día, y las tareas sin estimación no se añaden al total, así que tendrá que contar con ellas por su cuenta."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea; el plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "3953ea2db873",
+      "t": "**Use la aplicación oficial para Mac para importar desde Todoist.** El importador no se abrió en Agent-Native. Se transfieren los proyectos, las tareas, las etiquetas y las fechas de vencimiento, y la mayoría de las tareas repetitivas en inglés siguen repitiéndose. Las secciones, los recordatorios y las tareas terminadas no se transfieren, así que revise uno o dos proyectos antes de cancelar Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**La versión de Agent-Native guarda las tareas en un solo ordenador.** Para ver la misma lista en el móvil, descarga Super Productivity de su creador y configura la sincronización en cada dispositivo."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "b374ead7b67c",
+      "t": "**Un recordatorio puede llegar tarde al iPhone.** Abra primero la app en el teléfono; de lo contrario, no recogerá un recordatorio configurado en otro dispositivo."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**No sirve para proyectos compartidos.** La función de equipo es una versión de prueba que depende de un servicio aparte, así que sigue con Todoist si vas a planificar trabajo con otras personas."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
+    },
+    "rev:super-productivity:method[0][0]": {
+      "h": "d1c1295e38d2",
+      "t": "Importamos un proyecto de prueba desde Todoist a la aplicación oficial para Mac de Super Productivity 20.3.2. En Agent-Native Desktop 0.2.2439, probamos ambos importadores y comprobamos qué plugins estaban instalados. También usamos las guías de la aplicación, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store."
+    },
+    "rev:super-productivity:compat.heading": {
+      "h": "c679699442dc",
+      "t": "¿Puedes importar tus tareas de Todoist a Super Productivity?"
+    },
+    "rev:super-productivity:compat.body": {
+      "h": "d5f2fedaa4ae",
+      "t": "En la aplicación para Mac, busca **Todoist** en Settings y elige **Import from Todoist**.\n\nEn Todoist, abre **Settings → Integrations → Developer** y copia tu token de API. **Trátalo como una contraseña.** Pégalo en Super Productivity y elige **Load preview** para seleccionar los proyectos antes de importar."
+    },
+    "rev:super-productivity:compat.evidence": {
+      "h": "a3afd41eb11d",
+      "t": "Descarga Super Productivity para Mac"
+    },
+    "rev:super-productivity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Qué se importa"
+    },
+    "rev:super-productivity:compat.table.takeaway": {
+      "h": "25558a03d72d",
+      "t": "**Estos resultados corresponden a la aplicación oficial para Mac.** En Agent-Native, no se abrió el importador de Todoist ni el de Microsoft To Do."
+    },
+    "rev:super-productivity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:super-productivity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:super-productivity:compat.table.row[0].c[0]": {
+      "h": "9c4e1702c712",
+      "t": "Se importa casi todo"
+    },
+    "rev:super-productivity:compat.table.row[0].c[1]": {
+      "h": "ad6063110273",
+      "t": "Las secciones, los recordatorios, **los archivos adjuntos, las tareas terminadas y las etiquetas de las subtareas no se transfieren**. Las prioridades solo se transfieren si elige cómo hacerlo, y no se pueden leer archivos CSV."
+    },
+    "rev:super-productivity:compat.table.row[1].c[0]": {
+      "h": "ce6cddc89cb0",
+      "t": "La mayoría sigue repitiéndose"
+    },
+    "rev:super-productivity:compat.table.row[1].c[1]": {
+      "h": "786089421145",
+      "t": "Nuestra tarea recurrente mantuvo su programación. La guía del importador cubre las repeticiones escritas en inglés."
+    },
+    "rev:super-productivity:compat.table.row[2].c[0]": {
+      "h": "75854e7c18ea",
+      "t": "Importadas en la aplicación oficial para Mac"
+    },
+    "rev:super-productivity:compat.table.row[2].c[1]": {
+      "h": "8f4cd5173743",
+      "t": "Super Productivity transfirió nuestras seis tareas y una subtarea, incluyendo las fechas de vencimiento, una programación recurrente y una nota."
+    },
+    "rev:super-productivity:story:plan-a-day.heading": {
+      "h": "400d67bba585",
+      "t": "¿Puedo darme cuenta de cuándo he planificado demasiado para un día?"
+    },
+    "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
+      "h": "44dcf287fb60",
+      "t": "**Solo las tareas con estimaciones de tiempo cuentan para el total de tu día.** Si la lista suma nueve horas y tienes ocho, puedes ver cuánto pasar a mañana."
+    },
+    "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "Las tareas sin estimación no se añaden al total, aunque ocupen toda la tarde."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
+      "h": "004ea8d7199a",
+      "t": "Todoist requiere menos. Puede anotar lo que tiene pendiente sin calcular cuánto tardará, pero para indicar la duración de las tareas necesita Pro."
+    },
+    "rev:super-productivity:story:track-time.heading": {
+      "h": "b0674261b1cf",
+      "t": "¿Es útil si cobras por horas?"
+    },
+    "rev:super-productivity:story:track-time.b[0].t[0]": {
+      "h": "5839c15cd9cb",
+      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** En la app web, nuestra tarea de prueba mostró 1m gastados frente a una estimación de 30m, mientras que Working today también marcaba 1m."
+    },
+    "rev:super-productivity:story:use-on-a-phone.heading": {
+      "h": "0513e6033d1a",
+      "t": "¿Puedes usarla desde el móvil?"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
+      "h": "74a5f51127ea",
+      "t": "**Elija Todoist si añade la mayoría de sus tareas desde el móvil.** Super Productivity tiene apps para móvil, pero tendrá que configurar la sincronización en cada dispositivo por su cuenta."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "026121158fa5",
+      "t": "El iPhone solo recoge un recordatorio configurado en otro dispositivo después de abrir la app, así que puede llegar tarde."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
+      "h": "a51021b084cc",
+      "t": "La versión Agent-Native guarda las tareas en un solo ordenador y no se puede conectar a un servicio de sincronización. Descargue la versión completa de su creador si quiere tener las mismas tareas en el móvil."
+    },
+    "rev:super-productivity:qa[0][0]": {
+      "h": "26793fb8b3f2",
+      "t": "¿Super Productivity es realmente gratis?"
+    },
+    "rev:super-productivity:qa[0][1]": {
+      "h": "37fb37d718a4",
+      "t": "**Sí, no tiene versión de pago, anuncios ni cuenta.** Si quieren, pueden hacer una donación."
+    },
+    "rev:super-productivity:qa[0][2]": {
+      "h": "5a6b4c6a1ee7",
+      "t": "Precio de Super Productivity"
+    },
+    "rev:super-productivity:qa[1][0]": {
+      "h": "ee0f81a478fb",
+      "t": "¿Super Productivity funciona sin internet?"
+    },
+    "rev:super-productivity:qa[1][1]": {
+      "h": "392491fb959f",
+      "t": "**Sí.** Puedes planificar tu día y registrar el tiempo sin conexión. La aplicación oficial necesita conexión para sincronizar u obtener incidencias de GitHub."
+    },
+    "rev:super-productivity:qa[1][2]": {
+      "h": "ec018a238ea7",
+      "t": "Super Productivity en el ordenador y en el navegador"
+    },
+    "rev:super-productivity:qa[2][0]": {
+      "h": "ac5606c6a786",
+      "t": "¿Super Productivity funciona con Jira y GitHub?"
+    },
+    "rev:super-productivity:qa[2][1]": {
+      "h": "c0fa264b6d4e",
+      "t": "**Usa la aplicación oficial para GitHub.** El plugin de GitHub no está disponible en Agent-Native. Los usuarios informan que registran el tiempo en Jira en la aplicación oficial. No probamos Jira en Agent-Native."
+    },
+    "rev:super-productivity:qa[2][2]": {
+      "h": "0b231b93ddc4",
+      "t": "Servicios con los que se conecta Super Productivity"
+    },
+    "rev:super-productivity:qa[3][0]": {
+      "h": "f1c4c9091266",
+      "t": "¿Super Productivity puede recordarme una tarea?"
+    },
+    "rev:super-productivity:qa[3][1]": {
+      "h": "cae8c5b5a5bb",
+      "t": "**Sí, gratis y cuando tú quieras.** En iPhone, los recordatorios configurados en otro dispositivo solo aparecen al abrir la aplicación; en Todoist, un ajuste permite recibir gratis recordatorios para todas las tareas, pero configurar uno para cada tarea requiere Pro."
+    },
+    "rev:super-productivity:qa[3][2]": {
+      "h": "224bb1be9799",
+      "t": "Recordatorios en Super Productivity"
+    },
+    "rev:super-productivity:qa[4][0]": {
+      "h": "976fde135be3",
+      "t": "¿Qué diferencia hay en la versión de Agent-Native de Super Productivity?"
+    },
+    "rev:super-productivity:qa[4][1]": {
+      "h": "b939c4ca7993",
+      "t": "**Guarda las tareas en un solo ordenador y no puede conectarse a un servicio de sincronización.** Añadir o quitar mods conserva las tareas locales, y puedes usar la versión completa de sus creadores si quieres tener las mismas tareas en el teléfono."
+    },
+    "rev:super-productivity:qa[4][2]": {
+      "h": "471f3512531c",
+      "t": "Super Productivity en Apps & Mods"
+    },
+    "rev:super-productivity:note:time-tracking": {
+      "h": "e7a26a72dca3",
+      "t": "Para esto, Todoist necesita la extensión de navegador de Toggl Track y una cuenta, y solo funciona en la aplicación web de Todoist. Toggl dice que no hace falta contratar uno de sus planes de pago."
+    },
+    "rev:super-productivity:note:plan-day": {
+      "h": "9f2acbe1488d",
+      "t": "Super Productivity suma las estimaciones de cada día. Con Todoist Pro, puedes asignar una duración a las tareas y colocarlas en un calendario."
+    },
+    "rev:super-productivity:note:focus-timer": {
+      "h": "a9d75332e1fb",
+      "t": "El complemento 2day de Todoist inicia sesiones de concentración de 25 minutos desde una tarea y te recuerda que hagas descansos. En Super Productivity, activa primero el modo de concentración en los ajustes."
+    },
+    "rev:super-productivity:note:calendar": {
+      "h": "9508ffc7b85d",
+      "t": "El calendario de Todoist requiere Pro. En Super Productivity, activa primero Schedule en los ajustes."
+    },
+    "rev:super-productivity:note:custom-reminders": {
+      "h": "b3c1c1458acd",
+      "t": "En el plan gratuito de Todoist, todas las tareas con una hora tienen un recordatorio y un único ajuste determina con cuánta antelación se envían todos. Para añadir un recordatorio independiente a una tarea, necesitas Pro."
+    },
+    "rev:super-productivity:note:share-project": {
+      "h": "2f952ece7ed2",
+      "t": "El plan gratuito de Todoist permite añadir a cinco personas a un proyecto personal y hasta 250 a cada uno de cinco proyectos de equipo. La función de equipo de Super Productivity es una versión de prueba que requiere un servicio aparte."
+    },
+    "rev:super-productivity:note:widget": {
+      "h": "996b71b525f9",
+      "t": "El widget de Super Productivity para iPhone llegó en diciembre de 2026."
+    },
+    "rev:super-productivity:note:import": {
+      "h": "3f7266244cc8",
+      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. La aplicación oficial para Mac de Super Productivity importó nuestras tareas de Todoist. Ninguno de los dos importadores se abrió en Agent-Native."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist es gratis con cinco proyectos personales y cinco de equipo. Pro cuesta $5 al mes con pago anual o $7 mes a mes. Business cuesta $8 por persona al mes con pago anual o $10 mes a mes. Los impuestos se cobran aparte. Cada plan admite 300 tareas abiertas por proyecto. Comprobado en diciembre de 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Ver alternativas a Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Ver Todoist en su sitio web"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "No hemos puntuado este aspecto. No probamos a guardar y volver a abrir archivos en Todoist."
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "rev:super-productivity:story:integrations-and-focus.heading": {
+      "h": "75113b9a3418",
+      "t": "¿Puedo planificar un día en torno a incidencias de Jira o GitHub?"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
+      "h": "635ce106a8a2",
+      "t": "**Para incidencias de GitHub, usa la aplicación oficial.** El plugin de GitHub no está disponible en Agent-Native. Activar "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
+      "h": "047cfdebdd83",
+      "t": "Modo de concentración"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[2]": {
+      "h": "ab899ea7b227",
+      "t": " en los ajustes para usar sesiones con temporizador y descansos, y "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[3]": {
+      "h": "29d175711059",
+      "t": "Vista de agenda"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[4]": {
+      "h": "86d087ed1594",
+      "t": " para tener un calendario integrado, que en Todoist solo está disponible con Pro."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
+      "h": "2d2876e0be69",
+      "t": "Para escribir fechas, Super Productivity reconoce expresiones como “every friday” o “next tuesday 10am” solo si las precedes de una @. La aplicación oficial también puede importar incidencias de "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
+      "h": "1d85814fcc90",
+      "t": "Jira, GitHub y otros gestores similares"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[2]": {
+      "h": "b714fd8cb051",
+      "t": ", y los usuarios cuentan que pueden registrar el tiempo directamente en Jira y guardar sus datos en su propio ordenador."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
+      "h": "7be3d8b9b020",
+      "t": "La sincronización entre dispositivos requiere una configuración manual mediante Dropbox, WebDAV o un servidor local. Un usuario perdió la capacidad de editar tareas tras sincronizar un archivo mediante Nextcloud. Otro informó de fallos al minimizar la app durante el modo de enfoque."
+    },
+    "rev:super-productivity:qa[5][0]": {
+      "h": "75ae0d1d16cf",
+      "t": "¿Puedo añadir a Super Productivity una herramienta que le falte?"
+    },
+    "rev:super-productivity:qa[5][1]": {
+      "h": "1e1b1492e0d0",
+      "t": "**Captura rápida, Tres para hoy y Reprogramar tareas atrasadas están disponibles como mods.** Añaden la entrada de tareas en una línea con fechas en lenguaje natural, la opción de fijar hasta tres prioridades y plegar las demás, y la reprogramación en bloque de tareas flexibles atrasadas sin mover fechas límite fijas."
+    },
+    "rev:super-productivity:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Qué son los mods"
+    },
+    "rev:super-productivity:rep:fb[0].love": {
+      "h": "210adc33f3db",
+      "t": "**Tareas recurrentes y horarios** que funcionan bien incluso a largo plazo."
+    },
+    "rev:super-productivity:rep:fb[0].miss": {
+      "h": "eb96ac1299d5",
+      "t": "**Fechas de inicio** sin soluciones improvisadas y sincronización más fiable con Google Calendar."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "Las tareas recurrentes o las que quedan muy lejos en el futuro son lo que me tiene enganchado a Todoist."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].text": {
+      "h": "bdf2984794dd",
+      "t": "Para las tareas en concreto, Todoist me gusta mucho. Puede ser un poco complicado de configurar, pero una vez listo funciona de maravilla, sobre todo para las tareas y quehaceres recurrentes."
+    },
+    "rev:super-productivity:rep:fb[0].q[1].source": {
+      "h": "8da06752f9a2",
+      "t": "Bluesky, marzo de 2024"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].text": {
+      "h": "2de32f3ee17d",
+      "t": "Paso varias horas a la semana intentando apañármelas con la falta de fechas de inicio en Todoist, jaja."
+    },
+    "rev:super-productivity:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].text": {
+      "h": "acebef64f198",
+      "t": "Por algún motivo, mi Todoist lleva un tiempo fallando. Sospecho que la integración con Google Calendar está haciendo que vuelvan a aparecer tareas antiguas como no completadas, pero la tenía configurada así y funcionaba bien desde hacía unos 11 meses..."
+    },
+    "rev:super-productivity:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky, abril de 2024"
+    },
+    "rev:super-productivity:rep:fb[1].love": {
+      "h": "8bb0a8283063",
+      "t": "**Planificar el día y registrar el tiempo** en el mismo lugar."
+    },
+    "rev:super-productivity:rep:fb[1].miss": {
+      "h": "1e2894d298d9",
+      "t": "**Modo de concentración más fiable.** Minimizar la app ha provocado un cierre inesperado."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Me facilita mucho llevar el control del tiempo y planificar el día."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "Llevo 2 meses usando la aplicación de productividad #opensource \"Super Productivity\" y la recomiendo mucho."
+    },
+    "rev:super-productivity:rep:fb[1].q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, febrero de 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "Al minimizar la aplicación en modo de concentración, se bloquea y desaparece."
+    },
+    "rev:super-productivity:rep:fb[1].q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:super-productivity:note:priorities": {
+      "h": "d0fab25dc1b0",
+      "t": "Cada aplicación permite asignar un nivel de prioridad a las tareas. Todoist tiene cuatro niveles y Super Productivity tiene Alta, Media y Baja."
+    },
+    "rev:super-productivity:perf": {
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity abre y vuelve a cargar un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar se siente igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "bc23906f083f",
+      "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "cf65dac04adf",
+      "t": "Usamos Chrome 159 en un Mac con chip M5 Pro e importamos las mismas 300 tareas ficticias desde un archivo CSV a un proyecto nuevo en cada aplicación. Todoist funcionó en sus propios servidores. Ejecutamos Vikunja 2.9.1 en un M4 Mac mini aparte y accedimos por una conexión a internet privada, con 300 tareas por página en lugar de las 50 habituales. Los tiempos incluyen la conexión; una petición pequeña tardó unos 0,2 segundos en cualquiera de los dos. Las aplicaciones se turnaron para empezar. Detuvimos el cronómetro de la importación cuando el proyecto nuevo mostró las 300 tareas. Para la segunda tarea cerramos Chrome, vaciamos su caché en disco, lo iniciamos con la dirección del proyecto y paramos al abrirse los detalles de la primera tarea. Para la última tarea paramos cuando solo quedaron en la lista las 50 tareas pendientes. Tras cada tarea recargamos y comprobamos todas las tareas, su fecha y si estaban completadas."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "1c8a5774a9a4",
+      "t": "Añadimos dos rondas porque algunos tiempos variaron más de un 15 %. Las tres primeras por sí solas daban una B a Todoist y una C a Vikunja. Durante la tercera ronda se ejecutó un proceso en segundo plano, pero el uso del procesador se mantuvo dentro de los límites fijados de antemano. Sin esa ronda, Todoist obtiene 70,16 y Vikunja 70,69; ambos siguen con una C. Mantuvimos la sesión iniciada y conservamos los datos que cada sitio guarda en el navegador. Todoist guarda ahí parte de su aplicación, lo que pudo ayudarle a arrancar más rápido, así que una primera visita podría tardar más. Otro servidor de Vikunja o una conexión distinta podrían cambiar los resultados."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Cómo cronometramos las tareas y cada ejecución"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Hace que controlar mi tiempo y planificar mi día sea muchísimo más fácil."
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "Lo uso como una herramienta ligera de gestión de proyectos para ayudarme a planificar y centrarme en el trabajo con distintos clientes y proyectos."
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "Llevo usando la aplicación de #productividad #opensource \"Super Productivity\" los últimos 2 meses y puedo recomendarla de verdad."
+    },
+    "hl:super-productivity[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, febrero de 2026"
+    },
+    "hl:super-productivity[3].text": {
+      "h": "5334d4ef9eea",
+      "t": "En el modo de concentración, minimizar la aplicación hace que se cierre de golpe y se oculte."
+    },
+    "hl:super-productivity[3].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "En Todoist tendría que añadir la extensión de navegador Toggl Track y crear una cuenta para usarla. Solo funciona en la aplicación web de Todoist."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Pantalla Hoy de Super Productivity en la app web: el temporizador está en marcha en la tarea Sketch the garden layout, mostrando 1m empleado frente a su estimación de 30m, y Working today marca 1m en el encabezado"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "App web de Super Productivity 20.4.0WB en Linux, 27 de diciembre de 2026. Recorte nativo de la parte superior de la pantalla Hoy. Al abrir Settings sin conexión apareció un error NG0750 debajo del recorte, por lo que no se muestran Focus mode ni Schedule."
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "La aplicación web Super Productivity 20.4.0WB con dos tareas ficticias de Hoy donde Settings, Plugins e Integrations enumera los complementos de proveedores de incidencias, incluido GitHub Issues, sin ninguno conectado, y luego Hoy vuelve a la lista inicial"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Lista de tareas Hoy de la app Android para teléfono de Super Productivity con tareas de demostración de ejemplo, navegación inferior para Hoy, Planificador, añadir, Paneles y Menú, y el titular Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "Captura de pantalla del teléfono"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity muestra tres tareas y unas nueve horas de trabajo pendientes para hoy."
+    }
+  }
+}

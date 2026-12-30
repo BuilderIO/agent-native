@@ -1,217 +1,93 @@
 ---
-title: "개요"
-description: "Actions는 여러분의 앱이 하는 모든 일에 대한 단일 진실 공급원입니다. defineAction()으로 하나를 정의하면 에이전트 도구, UI 후크, HTTP, MCP 도구, A2A 도구, CLI 명령으로 자동 확장됩니다."
+title: "액션 개요"
+description: "Chat 예제에서 액션 하나를 추가하고 터미널, React 페이지, 에이전트에서 호출해 봅니다."
 ---
 
-# 개요
+# 첫 번째 액션 만들기 {#overview}
 
-Actions는 여러분의 앱이 하는 모든 일에 대한 단일 진실 공급원입니다. `defineAction()`을 호출해 `actions/`에 넣으면 아래의 모든 표면이 이를 자동으로 인식합니다. 로직은 한 번만 작성하면 됩니다. 어떤 표면도 별도의 사본을 갖지 않으며, 서로 어긋날 수도 없습니다.
+액션은 앱과 에이전트가 모두 호출할 수 있는 서버 함수입니다. [Chat 템플릿](/docs/getting-started)에서 `package.json`이 있는 폴더로 이동해 기본 인사말을 실행해 보세요.
 
-<Cards columns={2}>
-
-### :robot: [에이전트 도구](/docs/agent-surfaces)
-
-에이전트는 description과 schema를 읽어 호출 가능한 도구로 취급합니다. "이 티켓에 답장해줘"나 "이 스레드를 요약해줘"처럼 채팅에서 요청하세요.
-
-### :components: [UI 후크](/docs/client-data)
-
-`useActionQuery()`, `useActionMutation()`, `callAction()`은 React에서 동일한 action을 호출합니다. 클릭과 채팅 메시지가 정확히 같은 작업을 실행합니다.
-
-### :server: [프레임워크 트랜스포트](/docs/http-api)
-
-시작 시 `/_agent-native/actions/<name>`에 자동으로 마운트됩니다. UI 후크는 내부적으로 이 경로를 호출하며, 외부 HTTP 클라이언트도 이를 직접 호출할 수 있습니다.
-
-### :plug: [MCP 도구](/docs/actions-other-surfaces#mcp)
-
-Claude, Claude Desktop, Cursor, Codex 등 모든 MCP 호스트에 도구로 나타납니다. 다른 AI 클라이언트가 여러분의 앱을 조작해야 할 때 사용하세요.
-
-### :network: [A2A 도구](/docs/actions-other-surfaces#a2a)
-
-다른 에이전트 네이티브 앱이 A2A를 통해 이를 발견하고 호출합니다. 워크스페이스 안의 두 번째 앱이 이 앱을 대신 동작시켜야 할 때 사용하세요.
-
-### :terminal: [CLI 명령](/docs/actions-other-surfaces#cli)
-
-`pnpm action <name>`으로 터미널에서 실행합니다. 스크립트, cron 작업, 빠른 수동 테스트에 사용하세요.
-
-</Cards>
-
-대부분의 앱은 프런트엔드와 데이터베이스 사이에 브라우저만 호출할 수 있는 별도의 API 레이어를 만듭니다. 같은 기능을 원하는 에이전트는 다시 작성하고 유지 관리해야 하는 자신만의 별도 통합이 필요합니다. 에이전트 네이티브 앱은 이 분리를 건너뜁니다. UI와 에이전트가 정확히 같은 action을 호출하므로, 구현은 하나만 작성하면 되고 버그가 숨을 곳도 한 곳뿐입니다.
-
-<Diagram id="doc-block-actions-overview-2" title="전통적인 프런트엔드 vs. Agent-Native" summary="전통적인 프런트엔드는 자신만 접근할 수 있는 자체 API 레이어를 호출합니다. Agent-Native에서는 app/과 에이전트가 동일한 actions를 호출하므로, 여기서 만든 모든 기능이 별도의 작업 없이 에이전트도 호출할 수 있게 됩니다.">
-
-```html
-<div class="diagram-cocmp">
-  <div class="cocmp-col">
-    <div class="cocmp-label diagram-muted">전통적인 방식</div>
-    <div class="diagram-node">app/ (React 프런트엔드)</div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-panel" data-rough>
-      <strong>API 레이어</strong>
-      <small class="diagram-muted">프런트엔드만 호출 가능</small>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-box" data-rough>데이터베이스</div>
-  </div>
-  <div class="cocmp-vs diagram-muted">vs</div>
-  <div class="cocmp-col">
-    <div class="cocmp-label diagram-muted">Agent-Native</div>
-    <div class="cocmp-callers">
-      <div class="diagram-node">app/ (React 프런트엔드)</div>
-      <div class="diagram-node">에이전트</div>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-panel" data-rough>
-      <span class="diagram-pill accent">Actions</span
-      ><small class="diagram-muted">동등한 파트너, 동일한 작업</small>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-box" data-rough>SQL 데이터베이스</div>
-  </div>
-</div>
+```bash
+pnpm action hello --name Sam
 ```
 
-```css
-.diagram-cocmp {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-.cocmp-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 180px;
-}
-.cocmp-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-.cocmp-callers {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.cocmp-vs {
-  font-size: 13px;
-  font-weight: 600;
-  padding-top: 52px;
-}
-.diagram-cocmp .diagram-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 16px;
-  align-self: stretch;
-  align-items: center;
-}
-.cocmp-arrow {
-  font-size: 18px;
-  line-height: 1;
-}
-```
+`{ message: 'Hello, Sam!' }`이 표시됩니다. 모델을 연결하지 않아도 터미널과 React에서 액션을 실행할 수 있습니다.
 
-</Diagram>
+## 액션 하나로 시작하기 {#hello-action}
 
-UI와 에이전트 둘 다 무언가를 해야 한다면, 커스텀 라우트 대신 action을 사용하세요. 라우트 형태의 프로토콜이 실제로 옳은 선택인 드문 경우에는 [앱 작업에는 Actions를 우선하세요](/docs/server-overview#actions-first)를 참고하세요.
+Chat에는 이미 `actions/hello.ts`가 있습니다. 이 파일은 그대로 두고 채팅에 참여한 사람을 환영하는 액션을 하나 더 추가하세요. 파일 이름에 따라 액션 이름이 `welcome`으로 정해집니다.
 
-## Actions의 역할 {#role}
-
-`app/`([클라이언트 개요](/docs/client-overview#role) 참고)와 에이전트는 모두 동일한 actions와 동일한 SQL 데이터베이스로 귀결됩니다. 에이전트가 접근할 수 없는 별도의 "앱 백엔드"가 이 레이어와 대화하는 일은 없습니다. 기능을 만든다는 것은 여기서 하나의 작업을 정의하고, 동시에 UI, 에이전트 도구, 그리고 다른 모든 표면을 얻는다는 뜻입니다.
-
-`actions/` 자체는 평평한 폴더입니다. 각 파일이 하나의 action입니다. `defineAction()` 호출을 파일의 기본 내보내기(default export)로 내보냅니다. 프레임워크는 시작 시 이 폴더를 스캔하여 찾은 모든 파일을 마운트합니다. 별도의 등록 단계도, 최신 상태로 유지해야 할 인덱스 파일도 없습니다.
-
-action의 `run()` 본문은 일반적인 서버 코드이므로, 흔히 몇 개의 다른 디렉터리에 접근합니다.
-
-<FileTree
-  id="doc-block-actions-overview-filetree"
-  entries={[
-    {
-      path: "actions/reply-to-email.ts",
-      note: "파일당 하나의 action입니다. defineAction() 호출을 내보내면 프레임워크가 자동으로 마운트합니다.",
-    },
-    {
-      path: "server/db/schema.ts",
-      note: "대부분의 actions가 읽고 쓰는 데 사용하는 Drizzle 테이블 정의입니다.",
-    },
-    {
-      path: "server/lib/access.ts",
-      note: "actions 전반에서 재사용되는 공유 액세스 가드(accessFilter, assertAccess, authorize)입니다.",
-    },
-    {
-      path: "shared/feature-flags.ts",
-      note: "action과 서버 플러그인이 함께 확인하는 플래그 정의입니다.",
-    },
-    {
-      path: "app/components/ReplyButton.tsx",
-      note: "useActionMutation으로 UI에서 action을 호출합니다.",
-    },
-  ]}
-/>
-
-`actions/` 바깥의 어떤 코드도 action의 `run` 함수를 직접 임포트해서는 안 됩니다. 대신 위의 표면들, 즉 에이전트 도구, UI 후크, HTTP, MCP, A2A, CLI 중 하나를 통해 호출하세요. 이 경로들은 모두 동일한 스키마 검증, 액세스 확인, 감사 기록을 거칩니다.
-
-## 하나의 action으로 시작하기 {#hello-action}
-
-채팅 우선 앱의 첫 작업은 아주 작아도 됩니다. Chat 템플릿에서
-`actions/hello.ts`를 교체하거나 그 옆에 새 파일을 추가하세요.
-
-```ts
-// actions/hello.ts
+```ts filename="actions/welcome.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
-  description: "Say hello from the local agent.",
-  schema: z.object({
-    name: z.string().default("world"),
-  }),
+  description: "Welcome someone to the chat by name.",
+  schema: z.object({ name: z.string().trim().min(1) }),
+  outputSchema: z.object({ message: z.string() }),
   http: { method: "GET" },
   readOnly: true,
-  run: async ({ name }) => {
-    return { message: `Hello, ${name}!` };
-  },
+  run: async ({ name }) => ({ message: `Welcome, ${name}!` }),
 });
 ```
 
-같은 폴더에서 실행하세요.
+`defineAction()`은 객체 하나를 받습니다. `description`은 에이전트에게 이 액션을 언제 사용할지 알려 줍니다. 두 개의 [Zod](https://zod.dev/) 스키마는 각각 입력과 결과를 정의합니다. 이 예제에서는 `schema`가 이름 앞뒤의 공백을 제거하고 빈 이름을 거부합니다. 검증을 통과하면 `run()`이 메시지를 만들고 `outputSchema`가 결과를 확인합니다. 데이터를 변경하지 않는 액션이므로 HTTP `GET`을 사용하고 `readOnly: true`를 선언합니다.
+
+### 터미널에서 실행하기 {#cli-command}
+
+두 명령은 같은 입력을 전달합니다. 두 번째 형식은 JSON 객체를 받으므로 중첩된 값을 전달할 때 유용합니다.
 
 ```bash
-pnpm action hello '{"name":"Steve"}'
+pnpm action welcome --name Sam
+pnpm action welcome '{"name":"Sam"}'
 ```
 
-CLI는 action의 입력으로 JSON 객체를 받아들이며, 이는 에이전트가 이미
-만드는 구조화된 도구 호출과 일치합니다. 빠른 수동 실행을 위한 단순한
-플래그도 여전히 동작합니다.
+두 명령 모두 `{ message: 'Welcome, Sam!' }`을 출력합니다. 입력 검증을 확인하려면 `pnpm action welcome '{}'`를 실행하세요. `name`이 누락되었다는 오류가 표시됩니다.
 
-```bash
-pnpm action hello --name Steve
+### React에서 호출하기 {#ui-hooks}
+
+`app/routes/`에 다음 파일을 추가하세요. Chat이 이 파일로 `/welcome` 페이지를 만듭니다.
+
+```tsx filename="app/routes/welcome.tsx"
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import { useSearchParams } from "react-router";
+
+export default function WelcomePage() {
+  const [params] = useSearchParams();
+  const name = params.get("name") ?? "Sam";
+  const { data, error } = useActionQuery("welcome", { name });
+
+  if (error) return <p role="alert">{error.message}</p>;
+  return <h1>{data?.message ?? "Loading…"}</h1>;
+}
 ```
 
-그런 다음 이 폴더를 대상으로 앱-에이전트 루프를 실행하세요.
+`pnpm dev`로 개발 서버를 다시 시작하세요. 로그인한 다음 같은 로컬 주소에서 `/welcome`을 열면 제목에 **Welcome, Sam!** 이 표시됩니다. 경로를 `/welcome?name=Lee`로 바꾸면 **Welcome, Lee!** 이 표시됩니다.
 
-```bash
-npx agent-native agent "Call hello for Steve and explain the result"
-```
+[`useActionQuery()`](/docs/client-data#use-action-query)는 액션 이름과 입력값으로 데이터를 읽습니다. 두 인사말은 각각 따로 캐시됩니다. 데이터를 변경하는 액션에는 [`useActionMutation()`](/docs/client-data#use-action-mutation)을 사용하세요.
 
-이것이 여러분의 예약 작업(jobs), 채팅 UI, 외부 MCP 도구, 그리고 앞으로
-만들 화면들이 사용할 것과 동일한 앱-에이전트 루프입니다. Chat 및 도메인
-템플릿은 actions 주위에 UI를 추가하기 위한 것이지, action 자체를 위해
-반드시 필요한 전제 조건은 아닙니다.
+### 채팅에서 사용해 보기 {#agent-tool}
 
-## 다음 단계
+[모델을 연결](/docs/onboarding)한 다음 **새 채팅**을 열고 “이름을 Lee로 지정해서 welcome 액션을 호출해 줘. 반환된 메시지를 보여 줘.”라고 요청하세요. 대화에 인사말과 함께 `welcome` 도구 호출이 표시되는지 확인하세요.
 
-- [**Actions 정의하기**](/docs/actions-defining) — `defineAction()`의 구조, schema, HTTP 설정
-- [**액세스 및 권한 부여**](/docs/actions-access-control) — 노출 플래그, `ctx` 범위 지정, `authorize`
-- [**실행 컨텍스트**](/docs/actions-run-context) — 전체 `ctx` 필드 표
-- [**다른 표면들**](/docs/actions-other-surfaces) — 네이티브 채팅 UI, CLI, A2A, MCP, 표준 actions
-- [**고급 및 레거시**](/docs/actions-advanced) — 기능 플래그 게이팅과 레거시 CLI 스타일 actions
-- [**개요**](/docs/client-overview) — 동일한 계약의 `app/` 쪽
-- [**데이터 및 동기화**](/docs/client-data) — UI에서의 `useActionQuery`, `useActionMutation`, `callAction`
-- [**에이전트 표면**](/docs/agent-surfaces) — 하나의 action이 채팅 도구에서 전체 화면으로 성장하는 방법
+## 액션을 호출하는 방법 {#role}
+
+어디에서 호출하든 같은 `run()` 함수가 실행됩니다. 페이지를 거치지 않아도 [권한 검사](/docs/actions-access-control)가 적용되도록 액션 안에서 권한을 확인하세요.
+
+### HTTP 요청 {#framework-transport}
+
+로그인한 브라우저에서 앱 주소 뒤에 `/_agent-native/actions/welcome?name=Lee`를 붙여 열면 JSON 결과가 표시됩니다. `401`이 반환되면 먼저 로그인하세요. 브라우저 외부에서 호출하는 방법은 [HTTP API](/docs/http-api#get-actions)를 참고하세요.
+
+### 다른 AI 클라이언트 {#mcp-tool}
+
+[Model Context Protocol(MCP)](/docs/actions-other-surfaces#mcp)을 사용하면 외부 AI 클라이언트에서 앱의 도구를 사용할 수 있습니다. 클라이언트에 표시되는 액션은 서버 구성과 액션의 `mcpTool` 설정에 따라 달라집니다.
+
+### 다른 앱 {#a2a-tool}
+
+[에이전트 간 호출(A2A)](/docs/actions-other-surfaces#a2a)을 사용하면 한 앱에서 다른 앱에 작업을 요청할 수 있습니다. 예를 들어 프로젝트 관리 앱에서 캘린더 앱에 회의 일정을 잡아 달라고 요청할 수 있습니다.
+
+## 다음 단계 {#whats-next}
+
+- [액션 정의하기](/docs/actions-defining)에서는 `defineAction()`의 옵션을 설명합니다.
+- [실행 컨텍스트](/docs/actions-run-context)에서는 호출자를 식별하는 방법을 소개합니다.
+- [앱 배포](/docs/deploy-an-app)에 따라 페이지와 액션을 함께 온라인에 공개하세요.

@@ -1,0 +1,252 @@
+diff --git a/src/app/features/tasks/task-bulk-action.service.ts b/src/app/features/tasks/task-bulk-action.service.ts
+index 70f43e9..4082249 100644
+--- a/src/app/features/tasks/task-bulk-action.service.ts
++++ b/src/app/features/tasks/task-bulk-action.service.ts
+@@ -118,6 +118,61 @@ export class TaskBulkActionService {
+     return tasks;
+   });
+ 
++  readonly missedPlans = computed(() => {
++    const today = this._dateService.todayStr();
++    return this.selectedTasks().filter(
++      (task): task is Task & { dueDay: string } =>
++        !!task.dueDay && task.dueDay < today && this._isFlexible(task),
++    );
++  });
++
++  private _isFlexible(task: Task): boolean {
++    return (
++      !task.isDone &&
++      !task.deadlineDay &&
++      !task.deadlineWithTime &&
++      !task.repeatCfgId &&
++      !task.dueWithTime &&
++      !task.remindAt
++    );
++  }
++
++  async rescheduleMissedPlans(date: Date | null): Promise<void> {
++    const tasks = this.missedPlans();
++    if (!date || !tasks.length) return;
++    const day = getDbDateStr(date);
++    if (day < this._dateService.todayStr()) return;
++    const focusTargetId = this._getFocusTargetAfterRemoval();
++    const plan = (task: Task, target: string): void => {
++      this._store.dispatch(
++        PlannerActions.planTaskForDay({ task, day: target, isShowSnack: false }),
++      );
++    };
++    await this._runSuppressed(() => tasks.forEach((task) => plan(task, day)));
++    this._multiSelect.clear();
++    this._finish(focusTargetId);
++    this._snackService.open({
++      type: 'SUCCESS',
++      ico: 'event_available',
++      msg: this._plural('F.TASK.MULTI_SELECT.S.SCHEDULED', tasks.length),
++      translateParams: {
++        count: tasks.length,
++        date: this._datePipe.transform(date, 'mediumDate') ?? day,
++      },
++      actionStr: T.G.UNDO,
++      actionFn: () =>
++        this._runSuppressed(() => {
++          for (const { id, dueDay } of tasks) {
++            const current = this._taskEntities()[id];
++            if (current?.dueDay === day && this._isFlexible(current)) {
++              plan(current, dueDay);
++            }
++          }
++        }),
++      config: { duration: 10000 },
++    });
++  }
++
+   readonly hasUndone = computed(() => this.selectedTasks().some((t) => !t.isDone));
+   readonly hasParentTasks = computed(() => this.selectedTasks().some((t) => !t.parentId));
+   readonly hasScheduled = computed(() =>
+diff --git a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.html b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.html
+index ec385b4..f2a6c81 100644
+--- a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.html
++++ b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.html
+@@ -20,16 +20,42 @@
+       >{{ T.F.TASK.MULTI_SELECT.SELECTED_COUNT | translate: { count: count() } }}</span
+     >
+     <span class="spacer"></span>
++    @if (bulk.missedPlans().length; as movable) {
++      <div class="reschedule">
++        <input
++          class="date-anchor"
++          tabindex="-1"
++          aria-hidden="true"
++          [min]="dates.getLogicalTodayDate()"
++          [matDatepicker]="picker"
++          (dateChange)="bulk.rescheduleMissedPlans($event.value)"
++        />
++        <mat-datepicker #picker />
++        <button
++          mat-flat-button
++          color="primary"
++          (click)="picker.open()"
++          aria-haspopup="dialog"
++        >
++          <mat-icon>edit_calendar</mat-icon>
++          {{ T.F.TASK.CMP.EDIT_SCHEDULED | translate }}
++          @if (movable !== count()) {
++            ({{ movable }})
++          }
++        </button>
++      </div>
++    }
+     <button
+       #actionsTrigger="matMenuTrigger"
+       [matMenuTriggerFor]="bulkMenu"
+       (menuOpened)="onMenuOpened()"
+       [disabled]="!count()"
++      [attr.aria-label]="T.F.TASK.MULTI_SELECT.ACTIONS | translate"
+       class="actions-btn"
+       mat-flat-button
+     >
+       <mat-icon>more_horiz</mat-icon>
+-      {{ T.F.TASK.MULTI_SELECT.ACTIONS | translate }}
++      <span class="actions-label">{{ T.F.TASK.MULTI_SELECT.ACTIONS | translate }}</span>
+     </button>
+   </div>
+ }
+diff --git a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.scss b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.scss
+index 65eb98a..8a1c6c2 100644
+--- a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.scss
++++ b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.scss
+@@ -70,3 +70,27 @@
+   text-transform: uppercase;
+   letter-spacing: 0.06em;
+ }
++
++.reschedule {
++  position: relative;
++  white-space: nowrap;
++}
++
++.date-anchor {
++  position: absolute;
++  inset: 0;
++  width: 100%;
++  opacity: 0;
++  pointer-events: none;
++}
++
++@include mq(xs, max) {
++  .bar:has(.reschedule) {
++    flex-wrap: wrap;
++    justify-content: center;
++
++    .actions-label {
++      display: none;
++    }
++  }
++}
+diff --git a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.ts b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.ts
+index ef6c6e8..7787886 100644
+--- a/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.ts
++++ b/src/app/features/tasks/task-multi-select-bar/task-multi-select-bar.component.ts
+@@ -1,3 +1,5 @@
++import { MatDatepickerModule } from '@angular/material/datepicker';
++import { DateService } from '../../../core/date/date.service';
+ import { TaskPriorityIndicatorComponent } from '../task-priority-indicator/task-priority-indicator.component';
+ import { TASK_PRIORITY_LABEL_KEY, TASK_PRIORITY_LEVELS } from '../task-priority.const';
+ import {
+@@ -59,6 +61,7 @@ const EMPTY_KB = {} as KeyboardConfig;
+   styleUrl: './task-multi-select-bar.component.scss',
+   changeDetection: ChangeDetectionStrategy.OnPush,
+   imports: [
++    MatDatepickerModule,
+     MatMenu,
+     MatMenuContent,
+     MatMenuItem,
+@@ -98,6 +101,7 @@ export class TaskMultiSelectBarComponent {
+   readonly ESTIMATE_OPTIONS = ESTIMATE_OPTIONS;
+   readonly DEFAULT_PROJECT_ICON = DEFAULT_PROJECT_ICON;
+ 
++  readonly dates = inject(DateService);
+   readonly count = this.multiSelect.count;
+   readonly tasksTitleKey = computed(() =>
+     getPluralKey(
+diff --git a/src/app/features/work-view/work-view.component.html b/src/app/features/work-view/work-view.component.html
+index 1ad6b13..605c80b 100644
+--- a/src/app/features/work-view/work-view.component.html
++++ b/src/app/features/work-view/work-view.component.html
+@@ -473,25 +473,6 @@
+                 [isIconBefore]="true"
+                 [isGroup]="true"
+               >
+-                <div class="overdue-btn-wrapper">
+-                  <button
+-                    mat-stroked-button
+-                    color="primary"
+-                    (click)="addAllOverdueToMyDay()"
+-                  >
+-                    <mat-icon>wb_sunny</mat-icon>
+-                    {{ T.F.TASK.CMP.ADD_TO_MY_DAY | translate }}
+-                  </button>
+-                  <!--                <button-->
+-                  <!--                  mat-stroked-button-->
+-                  <!--                  color="primary"-->
+-                  <!--                  tabindex="1"-->
+-                  <!--                >-->
+-                  <!--                  <mat-icon>edit_calendar</mat-icon>-->
+-                  <!--                  {{ T.F.PLANNER.D.ADD_PLANNED.RE_PLAN_ALL | translate }}-->
+-                  <!--                </button>-->
+-                </div>
+-
+                 <div>
+                   @if (overdueGroups(); as groups) {
+                     @for (group of groups; track group.key) {
+diff --git a/src/app/features/work-view/work-view.component.scss b/src/app/features/work-view/work-view.component.scss
+index e3653f6..992829e 100644
+--- a/src/app/features/work-view/work-view.component.scss
++++ b/src/app/features/work-view/work-view.component.scss
+@@ -345,15 +345,6 @@ finish-day-btn,
+   margin-top: var(--s2);
+ }
+ 
+-.overdue-btn-wrapper {
+-  display: flex;
+-  gap: var(--s2);
+-  justify-content: center;
+-  align-items: center;
+-  padding-bottom: var(--s);
+-  padding-top: var(--s);
+-}
+-
+ .repeat-cfg-list {
+   // No top padding: the first row's own top hairline has to land exactly on the
+   // section heading's bottom border, the way the task lists do. Any gap here
+diff --git a/src/app/features/work-view/work-view.component.ts b/src/app/features/work-view/work-view.component.ts
+index 8c9f292..bc63332 100644
+--- a/src/app/features/work-view/work-view.component.ts
++++ b/src/app/features/work-view/work-view.component.ts
+@@ -114,7 +114,6 @@ import { CollapsibleComponent } from '../../ui/collapsible/collapsible.component
+ import { SnackService } from '../../core/snack/snack.service';
+ import { GlobalConfigService } from '../config/global-config.service';
+ import { Store } from '@ngrx/store';
+-import { TaskSharedActions } from '../../root-store/meta/task-shared.actions';
+ import { TODAY_TAG } from '../tag/tag.const';
+ import { getEmptyStateHint } from './get-empty-state-hint';
+ import { LS } from '../../core/persistence/storage-keys.const';
+@@ -870,17 +869,6 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+     });
+   }
+ 
+-  addAllOverdueToMyDay(): void {
+-    const overdueTasks = this.overdueTasks();
+-    this._store.dispatch(
+-      TaskSharedActions.planTasksForToday({
+-        taskIds: overdueTasks.map((t) => t.id),
+-        today: this._dateService.todayStr(),
+-        startOfNextDayDiffMs: this._dateService.getStartOfNextDayDiffMs(),
+-      }),
+-    );
+-  }
+-
+   // Reject task drags into the section-reorder list (cdkDropListGroup
+   // shares targets). `contextType` is section-exclusive.
+   acceptSectionDragOnly = (drag: CdkDrag): boolean => {

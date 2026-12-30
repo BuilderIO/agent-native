@@ -21,7 +21,7 @@ how_to:
   heading: So erstellen Sie einen Landingpage-Prototyp mit KI
   steps:
     - title: Ihren Launch beschreiben
-      body: "Fügen Sie Ihr Launch-Briefing auf dem Design-Startbildschirm ins Feld **Neues Design** ein: [Angebot, Zielgruppe und Call-to-Action](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/). Oder hängen Sie das Briefing als Datei an und wählen Sie darunter das Designsystem Ihrer Marke."
+      body: "Fügen Sie Ihr Launch-Briefing auf dem Design-Startbildschirm ins Feld **Neues Design** ein: Angebot, Zielgruppe und Call-to-Action. Oder hängen Sie das Briefing als Datei an und wählen Sie darunter das Designsystem Ihrer Marke."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: Was erhalte ich beim Export der Landingpage?
       a: "**HTML herunterladen** liefert eine Datei, die in jedem Browser öffnet und ihre Styles aus dem Internet lädt. **ZIP herunterladen** enthält alle Dateien der Seite, und **Für Figma herunterladen (SVG)** liefert Ebenen, die Sie in Figma bearbeiten können. Die Doku listet [alle Exportoptionen](https://www.agent-native.com/docs/template-design-features/#export)."
     - q: Worin unterscheidet sich Design davon, einen Chatbot nach einer Landingpage zu fragen?
-      a: "Ein Chatbot gibt Ihnen Code, den Sie erst irgendwo einfügen müssen, bevor Sie die Seite sehen. In Design baut der Agent die Seite in einem Editor, den Sie sehen und anklicken können, in mehreren Versionen. Sie ändern sie selbst oder per Frage, auf derselben Seite. Das ist eine [agentische App](https://www.agent-native.com/articles/what-is-an-agent-native-app/): die Intelligenz eines Agenten, die Intuitivität einer App."
+      a: "Ein Chatbot gibt Ihnen Code, den Sie erst irgendwo einfügen müssen, bevor Sie die Seite sehen. In Design baut der Agent die Seite in einem Editor, den Sie sehen und anklicken können, in mehreren Versionen. Sie ändern sie selbst oder per Frage, auf derselben Seite. Das ist eine [agentische App](https://www.agent-native.com/docs/what-is-agent-native/): die Intelligenz eines Agenten, die Intuitivität einer App."

@@ -1,0 +1,40 @@
+---
+title: "Inicio rápido de la CLI"
+description: "Añade un mod a una app de código abierto desde la terminal con un solo comando."
+---
+
+# Inicio rápido de la CLI {#mod-cli}
+
+Añade un mod a una app de código abierto desde la terminal. ¿Usas un agente de programación? Las [skills](/docs/skills/) lo ejecutan por ti.
+
+Necesitas [Node.js](https://nodejs.org/) 22.18 o posterior y [Git](https://git-scm.com/) con tu nombre y correo configurados.
+
+## Añade un mod y abre la app {#paste-table}
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table
+```
+
+Pulsa **Enter** para instalar una copia nueva. Tu navegador abre Excalidraw con el mod. Para poder detenerlo con **Ctrl+C**, añade `--foreground`.
+
+![Una tabla pegada en un tablero de Excalidraw sobre un viaje por la costa de Oregón.](/store-preview/mods/excalidraw-paste-table-result.webp)
+
+## Busca otro mod {#find}
+
+```bash
+npx an-mod@latest find "dark mode"
+```
+
+## Quítalo {#remove}
+
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
+
+Para hacer más, consulta [Gestionar apps y mods](/docs/mod-cli-manage/) o la [referencia de la CLI](/docs/mod-cli-reference/).
+
+## Si algo falla {#if-something-goes-wrong}
+
+- `an-mod requires Node.js 22.18.0 or newer.` Actualiza Node.js y vuelve a ejecutar el comando.
+- Algunas apps necesitan más herramientas. Ghostty necesita Xcode y Zig, y PhotoCraft necesita Rust.
+- En Windows, Excalidraw también necesita Node.js 22 y Yarn 1.22.22.

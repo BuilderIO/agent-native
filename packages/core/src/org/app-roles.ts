@@ -22,6 +22,12 @@ export interface AppRolesDescriptor<
   permissions?: Partial<Record<P, readonly R[]>>;
   permissionLabels?: Partial<Record<P, string>>;
   label?: string;
+  /**
+   * Org owners and admins pass every permission check without an app role.
+   * Pass it to `defineAppRoles` as `allowOrgAdmins` so the members list and
+   * the server guard agree.
+   */
+  orgAdminsHaveAccess?: boolean;
 }
 
 export type AppRoleLookup<R extends string = string> =

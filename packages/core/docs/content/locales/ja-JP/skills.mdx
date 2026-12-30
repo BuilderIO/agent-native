@@ -1,0 +1,67 @@
+---
+title: "コーディングエージェントでオープンソースアプリに Mod を適用"
+description: "Agent-Native の Skills をインストールして、自分用のアプリのコピーで Mod を検索、追加、削除します。"
+search: "skills, an-mod, install skills"
+---
+
+# コーディングエージェントでオープンソースアプリに Mod を適用 {#skills-for-your-coding-agent}
+
+Agent-Native の Skills を使うと、コーディングエージェントが [Mod](/apps/mods/) を探し、自分用のアプリのコピーに追加して開きます。Claude Code、Codex、OpenCode、Antigravity や[その他のエージェント](https://github.com/vercel-labs/skills#supported-agents)で使えます。
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="表計算のセルを、オレゴン海岸の旅の Excalidraw ボードに表として貼り付ける様子。"
+  autoplay
+  loop
+/>
+
+## 1. Skills をインストール {#skills}
+
+エージェントを使うフォルダーで実行します:
+
+```bash
+npx an-mod skills install
+```
+
+**Space** でエージェントを選び、**Enter** を押して **Project** を選びます。[Node.js](https://nodejs.org/) 22.18 以降と、名前とメールを設定した [Git](https://git-scm.com/) が必要です。
+
+## 2. Mod を頼む {#ask-for-a-mod}
+
+同じフォルダーで新しいチャットを開き、次を入力します:
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+エージェントがスラッシュコマンドに対応していない場合は、「an-mod スキルを使って excalidraw-paste-table を入れた Excalidraw を起動して」と伝えます。
+
+## 3. 試す {#try-it}
+
+表計算のセル、または次の行をコピーします。キャンバスに貼り付けて **Table** を選びます。
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## ほかに頼めること {#other-skills}
+
+| エージェントに頼むこと          | Skill            |
+| ------------------------------- | ---------------- |
+| アプリの Mod を探す             | `an-mod-search`  |
+| Mod を追加または削除する        | `an-mod-add`     |
+| アプリのコピーを用意する        | `an-install`     |
+| 自分の変更を Mod として共有する | `an-mod-publish` |
+
+Skills を削除するには、同じフォルダーで実行します:
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## うまくいかないとき {#if-something-goes-wrong}
+
+- `command not found: npx`: [Node.js](https://nodejs.org/) をインストールして、ターミナルを開き直します。
+- スキルが認識されない: インストールしたフォルダーで新しいチャットを始めます。
+- Mod を追加できない: 何が失敗したかを聞くか、[自分でコマンドを実行](/docs/mod-cli/)します。

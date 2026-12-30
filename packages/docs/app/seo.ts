@@ -1,16 +1,27 @@
 import {
-  AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE,
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
-  defaultSocialImageMeta as coreDefaultSocialImageMeta,
+  defaultSocialImageMeta,
   withAgentNativeSocialImageCacheBuster,
   withDefaultSocialImage as coreWithDefaultSocialImage,
 } from "@agent-native/core/shared";
 import type { MetaDescriptor } from "react-router";
 
-const SITE_URL = "https://www.agent-native.com";
+export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-export const DEFAULT_SOCIAL_IMAGE = AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE;
+const SOCIAL_IMAGE_ALT = "Apps that adapt to every person.";
+
+// Raise the version with every new picture. Caches and social sites keep the old one under the same address.
+export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png?v=2";
+
+// The text renderer lacks CJK and Devanagari glyphs.
+export function socialImageTitle(title: string, english: string) {
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Devanagari}]/u.test(
+    title,
+  )
+    ? english
+    : title;
+}
 
 export function agentNativeSocialImageUrl(
   title: string,
@@ -25,10 +36,6 @@ export function agentNativeSocialImageUrl(
     url.searchParams.set("accentText", accentText);
   }
   return url.toString();
-}
-
-export function defaultSocialImageMeta(): MetaDescriptor[] {
-  return coreDefaultSocialImageMeta() as MetaDescriptor[];
 }
 
 function hasMetaProperty(meta: MetaDescriptor[], property: string): boolean {
@@ -69,10 +76,45 @@ export function withDefaultSocialImage(
     withOgText.push({ property: "og:type", content: "website" });
   }
 
+  if (
+    image === DEFAULT_SOCIAL_IMAGE &&
+    !hasMetaProperty(meta, "og:image") &&
+    !meta.some(
+      (item) =>
+        "name" in item &&
+        (item.name === "twitter:image" || item.name === "twitter:card"),
+    )
+  ) {
+    return [...withOgText, ...defaultSocialImageMeta(image, SOCIAL_IMAGE_ALT)];
+  }
+
   return coreWithDefaultSocialImage(
     withOgText as any,
     image,
   ) as MetaDescriptor[];
+}
+
+export function storeSocialImageMeta(
+  image: string | undefined,
+  title: string,
+): MetaDescriptor[] {
+  if (!image) return [];
+  return [
+    { property: "og:image", content: image },
+    { property: "og:image:secure_url", content: image },
+    {
+      property: "og:image:type",
+      content: new URL(image).pathname.endsWith(".png")
+        ? "image/png"
+        : "image/jpeg",
+    },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: title },
+    { name: "twitter:card", content: "summary_large_image" },
+  ];
 }
 
 export function withTemplateSocialImage(

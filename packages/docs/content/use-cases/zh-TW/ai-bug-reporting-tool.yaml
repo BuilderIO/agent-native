@@ -105,4 +105,4 @@ faqs:
     - q: Clips 會擷取其他瀏覽器或桌面應用程式的記錄嗎？
       a: 不會。主控台和網路記錄只來自 Clips Chrome 擴充功能。Clips Desktop 和網頁版應用程式仍會錄下你的螢幕、相機和聲音，並附上逐字稿和摘要，但錄影內容不會包含瀏覽器記錄。
     - q: Clips 是像 Jira 那樣的錯誤追蹤工具嗎？
-      a: 不是。Clips 製作的是[工程師能直接處理的錯誤回報](https://www.agent-native.com/articles/how-to-write-a-bug-report/)，由你的追蹤工具負責存放：把連結貼到 Jira、GitHub、Linear 或 Slack 即可。你的程式開發 agent 或 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) 會直接讀取錄影本身和它的記錄。這就是 Clips 之所以是 [agentic 應用程式](https://www.agent-native.com/articles/what-is-an-agent-native-app/) 的原因：擁有 agent 的智慧，也有應用程式的直覺易用。
+      a: 不是。Clips 製作的是工程師能直接處理的錯誤回報，由你的追蹤工具負責存放：把連結貼到 Jira、GitHub、Linear 或 Slack 即可。你的程式開發 agent 或 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) 會直接讀取錄影本身和它的記錄。這就是 Clips 之所以是 [agentic 應用程式](https://www.agent-native.com/docs/what-is-agent-native/) 的原因：擁有 agent 的智慧，也有應用程式的直覺易用。

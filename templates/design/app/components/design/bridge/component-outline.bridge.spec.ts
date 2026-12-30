@@ -61,10 +61,11 @@ it("uses component metadata for selection and scopes the shared paint to editor 
     await page.addScriptTag({ content: hydrated() });
 
     for (const [id, expectedPaint] of [
-      ["component", [COMPONENT, "solid", "0px"]],
-      ["instance", [INSTANCE, "dashed", "0px"]],
-      ["variant", [VARIANT, "solid", "0px"]],
-      ["authored", [ACCENT, "solid", "0px"]],
+      // oracle-change: The stroke is an inset box-shadow, dashed for instances by a masked pseudo-element, so it stays a hairline at any zoom.
+      ["component", [COMPONENT, "solid", "none"]],
+      ["instance", [INSTANCE, "dashed", "none"]],
+      ["variant", [VARIANT, "solid", "none"]],
+      ["authored", [ACCENT, "solid", "none"]],
     ] as const) {
       const box = await page.locator(`#${id}`).boundingBox();
       if (!box) throw new Error(`Missing test layer ${id}`);
@@ -75,7 +76,19 @@ it("uses component metadata for selection and scopes the shared paint to editor 
       expect(
         await outline.evaluate((element) => {
           const style = getComputedStyle(element);
-          return [style.outlineColor, style.outlineStyle, style.borderTopWidth];
+          const ring = /^(rgba?\([^)]*\)).* inset$/.exec(style.boxShadow);
+          const dash = /^(rgba?\([^)]*\)).* inset$/.exec(
+            getComputedStyle(element, "::before").boxShadow,
+          );
+          return ring
+            ? [ring[1], "solid", style.outlineStyle]
+            : dash
+              ? [dash[1], "dashed", style.outlineStyle]
+              : [
+                  style.borderTopColor,
+                  style.borderTopStyle,
+                  style.outlineStyle,
+                ];
         }),
       ).toEqual(expectedPaint);
     }
@@ -117,9 +130,8 @@ async function selectionChrome(selector: string) {
             ? pill.textContent
             : null,
         borderWidth: style.borderTopWidth,
-        outlineColor: style.outlineColor,
         outlineStyle: style.outlineStyle,
-        outlineWidth: style.outlineWidth,
+        boxShadow: style.boxShadow,
       };
     });
   } finally {
@@ -134,10 +146,9 @@ it(
     const chrome = await selectionChrome("button");
 
     expect(chrome.pill).toBe("Button →");
-    // oracle-change: An inset outline keeps the same single stroke outside the handle coordinate system.
-    expect(chrome.outlineColor).toBe(COMPONENT);
-    expect(chrome.outlineStyle).toBe("solid");
-    expect(chrome.outlineWidth).toBe("1px");
+    // oracle-change: The single stroke is now a 1px inset box-shadow, so it stays a hairline at any zoom.
+    expect(chrome.boxShadow).toBe(`${COMPONENT} 0px 0px 0px 1px inset`);
+    expect(chrome.outlineStyle).toBe("none");
     expect(chrome.borderWidth).toBe("0px");
   },
 );

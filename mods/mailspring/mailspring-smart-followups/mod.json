@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mailspring-smart-followups",
+  "app": "mailspring",
+  "title": "Follow-up nudges",
+  "description": "Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+  "summary": "Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+  "base": "4de23b01338843c07615238d12de1931ff54680c",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "extension",
+  "metadata": {
+    "packageName": "mailspring-smart-followups",
+    "packageVersion": "1.0.0",
+    "license": "GPL-3.0"
+  }
+}

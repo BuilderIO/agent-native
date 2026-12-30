@@ -17,7 +17,7 @@ export function parseRetryAfterSeconds(
   if (!/[a-z]/i.test(raw)) return null;
   const dateMs = Date.parse(raw);
   if (!Number.isFinite(dateMs)) return null;
-  return Math.max(0, Math.round((dateMs - nowMs) / 1000));
+  return Math.max(0, Math.ceil((dateMs - nowMs) / 1000));
 }
 
 export function decideReplayQuotaResponse(

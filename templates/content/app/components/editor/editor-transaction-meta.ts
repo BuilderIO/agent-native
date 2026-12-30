@@ -1,5 +1,10 @@
 import type { Editor } from "@tiptap/core";
-import { closeHistory, undoDepth } from "@tiptap/pm/history";
+import {
+  closeHistory,
+  isHistoryTransaction,
+  redoDepth,
+  undoDepth,
+} from "@tiptap/pm/history";
 import type { NodeViewProps } from "@tiptap/react";
 import { yUndoPluginKey } from "@tiptap/y-tiptap";
 
@@ -48,19 +53,70 @@ export function isActiveSlashCommandDraft(editor: Editor): boolean {
 // being typed is skipped as one step only in the body: the body's selection
 // says nothing about an edit made in a field.
 export function editorUndoMarker(editor: Editor): unknown {
+  closeEditorHistory(editor);
+  return currentEditorUndoMarker(editor);
+}
+
+function closeEditorHistory(editor: Editor) {
   const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
-  if (manager) {
-    manager.stopCapturing();
-    return manager.undoStack[manager.undoStack.length - 1] ?? null;
-  }
-  editor.view.dispatch(closeHistory(editor.state.tr));
-  return undoDepth(editor.state);
+  if (manager) manager.stopCapturing();
+  else editor.view.dispatch(closeHistory(editor.state.tr));
 }
 
 export function currentEditorUndoMarker(editor: Editor): unknown {
   const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
   if (manager) return manager.undoStack[manager.undoStack.length - 1] ?? null;
   return undoDepth(editor.state);
+}
+
+interface HistoryEdits {
+  id: number;
+  edits: number;
+}
+
+const historyEdits = new WeakMap<object, HistoryEdits>();
+let lastHistoryId = 0;
+
+function watchHistoryEdits(editor: Editor): HistoryEdits {
+  const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
+  const source: object = manager ?? editor;
+  const known = historyEdits.get(source);
+  if (known) return known;
+  lastHistoryId += 1;
+  const watched = { id: lastHistoryId, edits: 0 };
+  historyEdits.set(source, watched);
+  const countEdit = () => {
+    watched.edits += 1;
+  };
+  if (manager) {
+    manager.on("stack-item-added", ({ type }: { type: "undo" | "redo" }) => {
+      if (type === "undo" && !manager.redoing) countEdit();
+    });
+    manager.on("stack-item-updated", countEdit);
+    manager.on("stack-cleared", countEdit);
+  } else
+    editor.on("transaction", ({ transaction }) => {
+      if (
+        transaction.docChanged &&
+        transaction.getMeta("addToHistory") !== false &&
+        !isHistoryTransaction(transaction)
+      )
+        countEdit();
+    });
+  return watched;
+}
+
+export function editorHistoryPosition(editor: Editor): string {
+  closeEditorHistory(editor);
+  return currentEditorHistoryPosition(editor);
+}
+
+export function currentEditorHistoryPosition(editor: Editor): string {
+  const { id, edits } = watchHistoryEdits(editor);
+  const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
+  const undo = manager ? manager.undoStack.length : undoDepth(editor.state);
+  const redo = manager ? manager.redoStack.length : redoDepth(editor.state);
+  return `${id}:${edits}:${undo}:${redo}`;
 }
 
 export function runPersistableHistoryCommand(

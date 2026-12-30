@@ -29,9 +29,14 @@ import { OrgPageGate } from "./OrgPageGate.js";
 const SOCIAL_METHOD_NAMES: Record<SocialSignInMethod, string> = {
   google: "Google",
   github: "GitHub",
+  chatgpt: "ChatGPT",
 };
 
-const SOCIAL_METHODS: readonly SocialSignInMethod[] = ["google", "github"];
+const SOCIAL_METHODS: readonly SocialSignInMethod[] = [
+  "google",
+  "github",
+  "chatgpt",
+];
 
 export function describeSignInMethods(
   methods: OrgSignInMethods,
@@ -47,8 +52,8 @@ export function describeSignInMethods(
     });
   }
   return t("agentChat.settingsOrg.auth.methodsEmailAndTwo", {
-    first: on[0],
-    second: on[1],
+    first: on.slice(0, -1).join(", "),
+    second: on[on.length - 1],
   });
 }
 

@@ -190,6 +190,36 @@ async function readWorkspaceAppChatProxyError(
   return body.trim() || `Agent chat proxy returned ${response.status}.`;
 }
 
+// The proxy already retries the app; this covers Dispatch's own cold start after a deploy.
+const APP_CHAT_PROBE_ATTEMPTS = 2;
+const APP_CHAT_PROBE_RETRY_DELAY_MS = 1_500;
+const APP_CHAT_PROBE_TRANSIENT_STATUSES = new Set([502, 503, 504]);
+
+type AppChatProbeResult =
+  | { ok: true }
+  | { ok: false; transient: boolean; cause: unknown };
+
+async function probeWorkspaceAppChat(
+  apiUrl: string,
+  signal: AbortSignal,
+): Promise<AppChatProbeResult> {
+  let response: Response;
+  try {
+    response = await fetch(`${apiUrl}/mode`, {
+      credentials: "include",
+      signal,
+    });
+  } catch (cause) {
+    return { ok: false, transient: true, cause };
+  }
+  if (response.ok) return { ok: true };
+  return {
+    ok: false,
+    transient: APP_CHAT_PROBE_TRANSIENT_STATUSES.has(response.status),
+    cause: new Error(await readWorkspaceAppChatProxyError(response)),
+  };
+}
+
 function useWorkspaceAppChatApi(appId: string) {
   const apiUrl = useMemo(
     () => agentNativePath(workspaceAppChatProxyPath(appId)),
@@ -199,23 +229,29 @@ function useWorkspaceAppChatApi(appId: string) {
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
     setUnavailable(false);
-    void fetch(`${apiUrl}/mode`, { credentials: "include" })
-      .then(async (response) => {
-        if (response.ok) return;
-        throw new Error(await readWorkspaceAppChatProxyError(response));
-      })
-      .catch((cause: unknown) => {
-        if (cancelled) return;
-        console.warn(
-          `[dispatch] app chat proxy unavailable for ${appId}`,
-          cause,
-        );
-        setUnavailable(true);
-      });
+    void (async () => {
+      for (let probe = 1; ; probe += 1) {
+        const result = await probeWorkspaceAppChat(apiUrl, controller.signal);
+        if (controller.signal.aborted || result.ok) return;
+        if (!result.transient || probe >= APP_CHAT_PROBE_ATTEMPTS) {
+          console.warn(
+            `[dispatch] app chat proxy unavailable for ${appId}`,
+            result.cause,
+          );
+          setUnavailable(true);
+          return;
+        }
+        await new Promise((resolve) => {
+          timer = setTimeout(resolve, APP_CHAT_PROBE_RETRY_DELAY_MS);
+        });
+      }
+    })();
     return () => {
-      cancelled = true;
+      controller.abort();
+      clearTimeout(timer);
     };
   }, [apiUrl, appId, attempt]);
 

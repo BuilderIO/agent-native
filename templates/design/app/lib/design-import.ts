@@ -45,6 +45,7 @@ export interface ImportResult {
   skippedEmbeddedImageCount?: number;
   /** Names of .fig frames left out because their generated HTML was too large. */
   skippedFrames?: string[];
+  skippedLayers?: string[];
   matchStatus?: "matched" | "ambiguous" | "none" | "error";
   rateLimitRetryAfter?: number;
   rateLimitPlanTier?: string;

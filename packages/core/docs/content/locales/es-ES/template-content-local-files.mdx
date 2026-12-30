@@ -164,7 +164,6 @@ adaptador:
         }
       ],
       "components": "components",
-      "extensions": "extensions",
       "hide": ["**/_*.md", "**/_*.mdx"]
     }
   }
@@ -185,8 +184,7 @@ identidad de la página en lugar de crear duplicados.
 Las herramientas que editan el origen deben conservar el frontmatter
 desconocido, los imports, JSX y el MDX personalizado. Los componentes locales
 permanecen en la carpeta `components/` configurada y solo se cargan a través
-del puente local de confianza. Las extensiones locales permanecen aisladas
-bajo `extensions/`.
+del puente local de confianza.
 
 ## Migrar desde el modo de archivos locales
 

@@ -10,6 +10,10 @@ import {
 import { writeAppSecret } from "../secrets/storage.js";
 import { getSession } from "./auth.js";
 import { resolvePersonalProviderKeySaveDenial } from "./personal-provider-key-policy.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
 
 const KEY_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -127,6 +131,9 @@ async function resolveScopeId(
 }> {
   const session = await getSession(event);
   const email = session?.email ?? null;
+  if (email && refusesPrivilegedOperation(email, event)) {
+    throw new ScopedKeyStorageError(403, PRIVILEGED_OPERATION_REFUSED_MESSAGE);
+  }
 
   if (scope === "user") {
     if (!email) {

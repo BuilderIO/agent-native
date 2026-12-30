@@ -1,0 +1,1056 @@
+{
+  "units": {
+    "alt:vs-code:lead": {
+      "h": "65d5919694ee",
+      "t": "大多数 VS Code 替代编辑器几分钟就能上手。但你能把多少**自己的配置**一起带走？"
+    },
+    "alt:vs-code:quickTake": {
+      "h": "1f7bdfe97b04",
+      "t": "看重插件生态规模、Copilot、Live Share 和 Notebook 选 **VS Code**。\n需要 Open VSX 智能体插件用 **VS Code (OSS)**。\n追求速度、Vim 模式和实时协作选 **Zed**。"
+    },
+    "alt:vs-code:overview": {
+      "h": "27fa375708e3",
+      "t": "**VS Code (OSS) 在 Agent-Native 中保留了熟悉的布局**，你也可以自行托管，这样就能从其他设备访问同一个工作区。**Zed 为代码留出了更多窗口空间。** **Cursor 优先展示智能代理**，也让你可以切换到代码。"
+    },
+    "alt:vs-code:orig.intro": {
+      "h": "8d5fe7e1fdf9",
+      "t": "**Microsoft 的免费编辑器**提供了丰富的扩展，包括 Microsoft 自家的工具，例如用于 Python 的 Pylance。"
+    },
+    "alt:vs-code:orig.slides[0].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code 中打开了一个项目。"
+    },
+    "alt:vs-code:orig.slides[1].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中查看更改。"
+    },
+    "alt:vs-code:orig.slides[2].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中调试。"
+    },
+    "alt:vs-code:orig.slides[3].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的终端。"
+    },
+    "alt:vs-code:orig.rev.intro": {
+      "h": "a09232df47db",
+      "t": "**你可以根据需要通过扩展逐步配置编辑器。**"
+    },
+    "alt:vs-code:orig.rev.good[0]": {
+      "h": "80054216bd68",
+      "t": "**你可以随时添加语言支持。**一位开发者说，在大多数语言中，安装扩展就足以开始使用。"
+    },
+    "alt:vs-code:orig.rev.good[1]": {
+      "h": "bc7ec59725d0",
+      "t": "**你可以把项目留在服务器上。**Microsoft 的 Remote SSH 扩展让你可以在笔记本电脑的编辑器中打开服务器上的文件并运行命令。"
+    },
+    "alt:vs-code:orig.rev.good[2]": {
+      "h": "81c766ed3075",
+      "t": "**笔记本可以和代码一起使用。**Microsoft 的 Jupyter 扩展让你可以在项目所在的同一窗口中运行笔记本。一位 PyCharm 用户仍会打开 VS Code 来处理笔记本。"
+    },
+    "alt:vs-code:orig.rev.bad[0]": {
+      "h": "2935e1e00016",
+      "t": "**有时会卡顿。**有人提到输入时会有延迟。Microsoft 的 Extension Bisect 命令可以帮你检查问题是否由某个扩展引起。"
+    },
+    "alt:vs-code:orig.rev.bad[1]": {
+      "h": "97263ff28e3b",
+      "t": "**安装扩展需要信任其来源。**一位开发者会限制安装的扩展数量，因为这些扩展能访问电脑。"
+    },
+    "alt:vs-code:orig.rev.q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "说实话，通过 SSH 使用 VSCode 真的很棒。我一直用它连接我的服务器。"
+    },
+    "alt:vs-code:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:orig.rev.q[1].text": {
+      "h": "b35a666564d4",
+      "t": "我用 PyCharm 打开 .py 文件，它处理笔记本时还是有点问题，所以笔记本我总是用 VSC 打开。"
+    },
+    "alt:vs-code:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:orig.rev.q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "……有时它会拖慢我的系统，真让我抓狂。"
+    },
+    "alt:vs-code:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:orig.rev.link": {
+      "h": "09a2fc5549ff",
+      "t": "访问 VS Code"
+    },
+    "alt:vs-code:orig.rev.qa[0].q": {
+      "h": "1811ca48bae4",
+      "t": "VS Code 不是已经开源了吗？"
+    },
+    "alt:vs-code:orig.rev.qa[0].a": {
+      "h": "13c486c32187",
+      "t": "**大部分开源。** 核心代码是开源的，但从 Microsoft 下载的应用还加入了专有部分。一些知名扩展，例如 Pylance，也不是开源的。"
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[0]": {
+      "h": "be5caa1c91fa",
+      "t": "Microsoft 对应用新增内容的说明"
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[1]": {
+      "h": "bbef22147d2e",
+      "t": "Microsoft 对 Pylance 的说明"
+    },
+    "alt:vs-code:orig.rev.qa[1].q": {
+      "h": "e2c8b065ab9d",
+      "t": "为什么 VS Code 突然变慢了？"
+    },
+    "alt:vs-code:orig.rev.qa[1].a": {
+      "h": "cb3e34013a64",
+      "t": "先检查你的扩展。Microsoft 的 Extension Bisect 会一次禁用一半扩展，并询问问题是否仍然存在，直到找到导致问题的扩展。"
+    },
+    "alt:vs-code:orig.rev.qa[1].sources[0]": {
+      "h": "04fd36c7872a",
+      "t": "VS Code 关于查找问题扩展的说明"
+    },
+    "alt:vs-code:orig.rev.qa[2].q": {
+      "h": "20f29f229ae4",
+      "t": "我可以移除 Copilot 吗？"
+    },
+    "alt:vs-code:orig.rev.qa[2].a": {
+      "h": "703356fd6f35",
+      "t": "可以。启用名为 chat.disableAIFeatures 的设置即可。它会隐藏聊天和建议，并禁用 Copilot 扩展。"
+    },
+    "alt:vs-code:orig.rev.qa[2].sources[0]": {
+      "h": "52c2ac611c6a",
+      "t": "VS Code 关于关闭 AI 功能的说明"
+    },
+    "alt:vs-code:app:code-server.intro": {
+      "h": "d66495d76f61",
+      "t": "**VS Code (OSS) 保留了熟悉的编辑器布局**，但使用 Open VSX 提供扩展，我们在那里没有找到 Pylance。"
+    },
+    "alt:vs-code:app:code-server.rev.intro": {
+      "h": "ea194d37962a",
+      "t": "**你会发现布局、菜单和设置都很熟悉。**Agent-Native 会在你的电脑上运行 code-server。你也可以自行托管，从其他设备访问同一个工作区。"
+    },
+    "alt:vs-code:app:code-server.rev.good[0]": {
+      "h": "7091ea269cad",
+      "t": "**自行托管 code-server 后，你可以用平板工作。**一位开发者曾在长途公交通勤时使用 iPad 和键盘。"
+    },
+    "alt:vs-code:app:code-server.rev.good[1]": {
+      "h": "430216922f83",
+      "t": "**你可以修改应用本身。**模组能做到扩展无法实现的更多事情。例如，有一个模组会把打开的文件移到可搜索的侧边栏中。"
+    },
+    "alt:vs-code:app:code-server.rev.good[2]": {
+      "h": "da67e840fbf0",
+      "t": "**我们的自定义快捷键在重启后依然有效。** 在自托管的 code-server 中，复制过来的 VS Code 设置也保留了浅色主题、相对行号和自动换行。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**远程访问需要进行设置。**如果你自行托管 code-server，就需要让那台电脑保持开机，并管理哪些人可以连接。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[1]": {
+      "h": "4b691a356557",
+      "t": "**Open VSX 缺少了一些微软最受欢迎的扩展。** Pylance、Live Share 以及微软的 C# 和 C++ 工具未在那里列出。Python 和 Jupyter 则在列。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**iPad 有时不太好用。**切换应用时，Safari 可能会暂停标签页，导致连接断开。"
+    },
+    "alt:vs-code:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果把电脑放在云端，而且不需要进行高强度图形处理，用性能较弱的平板处理日常工作会轻松很多。"
+    },
+    "alt:vs-code:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我经常在 Boox 平板上配蓝牙键盘使用，效果很好。"
+    },
+    "alt:vs-code:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:vs-code:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "所以，从编辑器切换到网页时，它经常会暂停编辑器，导致你切回去时必须刷新，SSH 连接、调试器或其他正在运行的内容也会断开。"
+    },
+    "alt:vs-code:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].q": {
+      "h": "336b5c37842a",
+      "t": "我真的可以用它在 iPad 上写代码吗？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].a": {
+      "h": "918146553caa",
+      "t": "**可以，前提是您在另一台电脑上托管 code-server**，并通过 iPad 的浏览器连接。一位 iPad 用户将它添加到主屏幕后恢复了 Cmd+N，但从 Safari 切换到其他应用再切回来后，键盘就停止响应。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
+      "h": "c9dc80d337b4",
+      "t": "code-server 的 iPad 指南"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[1]": {
+      "h": "bcdba04d5928",
+      "t": "一位 iPad 用户的使用体验"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].q": {
+      "h": "a40ae14d1613",
+      "t": "如何保护我自行托管的服务器？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].a": {
+      "h": "fc074854025f",
+      "t": "**请将服务器设为私有，并通过 SSH 连接，或使用带密码的 HTTPS。** 登录用户都能在主机上运行命令，因此请将访问权限视为对这台电脑的控制权。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "code-server 的设置指南"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].q": {
+      "h": "ec258554e3b0",
+      "t": "如果扩展不在目录中怎么办？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].a": {
+      "h": "ea3366b6cb92",
+      "t": "**查看发布者是否为其他编辑器提供 .vsix 文件。** 您可以手动安装。使用 Pylance 时，则需要换用其他 Python 工具。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
+      "h": "9b1e9a7645af",
+      "t": "code-server 常见问题解答"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].q": {
+      "h": "b411b0635a4b",
+      "t": "这和 VSCodium 有什么区别？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].a": {
+      "h": "3c39192aaaa0",
+      "t": "**“应用和模组”中的版本是 Coder 的 code-server，会在 Agent-Native 内打开；VSCodium 则会在自己的窗口中打开。** 两者都基于 VS Code 的开源核心构建。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[1]": {
+      "h": "2de29ca47aa0",
+      "t": "GitHub 上的 code-server"
+    },
+    "alt:vs-code:app:zed.intro": {
+      "h": "a1cbe7637bf2",
+      "t": "**Zed 会在一个可滚动视图中显示多个文件的改动**，方便您一起检查。"
+    },
+    "alt:vs-code:app:zed.slides[0].alt": {
+      "h": "d5f3e507663a",
+      "t": "左侧为 trail-log 项目、index.ts 中打开徒步 TypeScript 代码的 Zed"
+    },
+    "alt:vs-code:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "在 Zed 中打开的一个关于港口的 TypeScript 文件，右侧显示项目文件。第二行末尾输入了一小段文字，随后又撤销了。"
+    },
+    "alt:vs-code:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "在 Zed 中打开的一个关于港口的 TypeScript 文件，右侧显示项目文件。第二行末尾输入了一小段文字，随后又撤销了。"
+    },
+    "alt:vs-code:app:zed.slides[2].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中查看更改。"
+    },
+    "alt:vs-code:app:zed.slides[3].alt": {
+      "h": "afc464271c87",
+      "t": "Zed 中的终端。"
+    },
+    "alt:vs-code:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合并冲突。"
+    },
+    "alt:vs-code:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**大家都称赞它用起来很快。**一位转用 Zed 的用户说，它不卡顿，也不会占满内存。"
+    },
+    "alt:vs-code:app:zed.rev.good[1]": {
+      "h": "f32b153cd9ac",
+      "t": "**您可以直接在搜索结果中编辑。** Zed 展示了如何搜索项目，并在一个可滚动的视图中修复匹配项，无需逐个打开文件。"
+    },
+    "alt:vs-code:app:zed.rev.good[2]": {
+      "h": "d27a28e6e157",
+      "t": "**结对协作不需要扩展。** Zed 介绍了如何共享项目、共同编辑同一批文件，并在工作时与队友交流。"
+    },
+    "alt:vs-code:app:zed.rev.bad[0]": {
+      "h": "6e72c4ae33dc",
+      "t": "**您的 VS Code 扩展无法迁移过来。**Zed 自带的扩展无法添加自定义面板，因此有些扩展根本无法为它重做。"
+    },
+    "alt:vs-code:app:zed.rev.bad[1]": {
+      "h": "37a144aaed54",
+      "t": "**从 PyCharm 转过来的人常常又会回去。** 一位 Python 开发者不断回到 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更出色。"
+    },
+    "alt:vs-code:app:zed.rev.bad[2]": {
+      "h": "661f39694cfc",
+      "t": "**运行单元格和编辑笔记本不是一回事。** Zed 展示了如何运行普通文件中的各个部分。Microsoft 的 Jupyter 扩展则为 VS Code 提供专用的笔记本编辑器。"
+    },
+    "alt:vs-code:app:zed.rev.q[0].text": {
+      "h": "043c1b6fb147",
+      "t": "大约三个月前我转用了 Zed，说实话，我很喜欢。它用起来顺畅，不会卡，也不会占满我的内存。"
+    },
+    "alt:vs-code:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.q[1].text": {
+      "h": "fb432c0bdf93",
+      "t": "multibuffer 的结果视图很适合“动手”搜索和替换。"
+    },
+    "alt:vs-code:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.q[2].text": {
+      "h": "e4a2089dd39b",
+      "t": "我真的很喜欢 Zed，也想用它，但当我需要专心高效地写代码，而不是折腾编辑器时，总会回到 VSCode。"
+    },
+    "alt:vs-code:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].q": {
+      "h": "069c22013189",
+      "t": "Zed 会迁移我的 VS Code 设置吗？"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].a": {
+      "h": "bd46b9fada8b",
+      "t": "**能带过来不少设置。** 设置时，它会询问您是否要导入字体、制表符大小和格式偏好。扩展和您自定义的快捷键不会一并导入。"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
+      "h": "832db87c9575",
+      "t": "Zed 关于从 VS Code 迁移的说明"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].q": {
+      "h": "643614495980",
+      "t": "Zed 适合用来写 Python 吗？"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].a": {
+      "h": "638d9d34d878",
+      "t": "**Zed 涵盖了 Python 的错误检查、格式化和调试。**"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
+      "h": "37e25a587ac7",
+      "t": "Zed 的 Python 指南"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].q": {
+      "h": "42d3374e0e9c",
+      "t": "不使用 AI 也能用 Zed 吗？"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].a": {
+      "h": "2640399e0437",
+      "t": "可以。一个设置就能隐藏所有 AI 功能，而且编辑代码不需要账号。"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[0]": {
+      "h": "6cc939507190",
+      "t": "Zed 的 AI 指南"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[1]": {
+      "h": "4b5d94b1a40b",
+      "t": "Zed 关于登录的说明"
+    },
+    "alt:vs-code:app:cursor.intro": {
+      "h": "e965ce4471db",
+      "t": "**Cursor 可让你在编写代码与管理智能体之间切换。** 其编辑器源自 VS Code，因此界面布局会让你感到熟悉。本次对比仅涵盖未登录状态。"
+    },
+    "alt:vs-code:app:cursor.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor 中显示智能体列表、聊天窗口和已更改文件。"
+    },
+    "alt:vs-code:app:cursor.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Cursor 中打开的代码文件。"
+    },
+    "alt:vs-code:app:cursor.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "在 Cursor 中查看智能体所做的更改。"
+    },
+    "alt:vs-code:app:cursor.rev.intro": {
+      "h": "3052338f3de6",
+      "t": "**Cursor 的 Tab 建议最难替代。**账单可能会超过月费。"
+    },
+    "alt:vs-code:app:cursor.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**Tab 会猜测您接下来要写什么。**一位用户说，它能补全多个文件中的名称，还能按一下 Tab 就添加 Python 导入语句。有些试过离开的用户会想念这个功能。"
+    },
+    "alt:vs-code:app:cursor.rev.good[1]": {
+      "h": "b1221594b1a7",
+      "t": "**您可以撤销不理想的 AI 编辑。** Cursor 表示，每次重大更改前都会保存一个检查点，您可以恢复到该检查点并重新提出要求。"
+    },
+    "alt:vs-code:app:cursor.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**您可以导入 VS Code 配置。**点击一次即可导入设置、快捷键和扩展，并替换当前配置。有些 Microsoft 扩展无法使用。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**月费可能只是账单的一部分。**在新的个人套餐中，使用第三方模型运行 Cursor 智能体需要额外付费，并且必须订阅 Premium（每月 $30）或更高套餐。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**大型项目可能让智能体应付不来。**有人用它构建完整功能，也有人得花时间收拾它留下的问题。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**智能体窗口需要时间适应。**Cursor 改用不同于 VS Code 的布局后，一位开发者曾考虑离开。编辑器仍可与智能体窗口同时使用。"
+    },
+    "alt:vs-code:app:cursor.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "我试用了几天 Zed，很喜欢，但后来不得不切回 Cursor，因为我已经离不开 Cursor Tab 了。"
+    },
+    "alt:vs-code:app:cursor.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:cursor.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "……尤其是行内自动补全，简直像读懂了我的想法，让工作快了很多。"
+    },
+    "alt:vs-code:app:cursor.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:app:cursor.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "我用了 Cursor 一年，但在中等规模的代码库里，还是很难让智能体做出靠谱的修改。"
+    },
+    "alt:vs-code:app:cursor.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "Cursor 变成 Grok Build 后有什么变化？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].a": {
+      "h": "a1214801fae9",
+      "t": "**变化不大，Cursor 的开发者表示。** SpaceX 于 August 2026 收购了 Cursor，它于 November 30 更名为 Grok Build。开发者称核心应用仍和以前一样。这里称它为 Cursor，因为大多数人更熟悉这个名字。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "开发者的公告"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "Cursor 实际要花多少钱？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**如果您想使用其他公司的模型，费用会高于套餐价格。**在新的个人套餐中，Free 和 Plus 仅允许 Cursor 智能体使用 Grok Build 自有模型。Claude、GPT 和其他第三方模型需要订阅每月 $30 的 Premium 套餐，并使用按服务商 API 费率计费的预付额度。旧版 Cursor 套餐仍按原有条款执行。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "Cursor 的模型和价格"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "Grok Build 价格"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "编辑器和智能体配合得怎么样？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].a": {
+      "h": "03654dffb992",
+      "t": "**如果您能接受两个窗口，配合得很好。**Cursor 有单独的智能体窗口。一位开发者会让它与编辑器同时打开，并在两个窗口间切换处理同一个项目。如果您主要自己编写代码，编辑器看起来仍与 VS Code 很相似。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "Cursor 的智能体窗口"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "同时使用两个窗口"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "想念 VS Code 的布局"
+    },
+    "alt:vs-code:out:cursor.action": {
+      "h": "664c7467ca0c",
+      "t": "访问 Cursor"
+    },
+    "alt:vs-code:compat.heading": {
+      "h": "68eaa9faabdd",
+      "t": "可以迁移我的 VS Code 配置吗？"
+    },
+    "alt:vs-code:compat.body": {
+      "h": "d2348d920b08",
+      "t": "**缺少的几个工具比熟悉的布局更重要。**"
+    },
+    "alt:vs-code:compat.evidence": {
+      "h": "10edbe83cfcf",
+      "t": "code-server 指南"
+    },
+    "alt:vs-code:compat.table.takeaway": {
+      "h": "f5bc09324b90",
+      "t": "**先复制设置，**再检查新市场中的扩展。"
+    },
+    "alt:vs-code:compat.table.caption": {
+      "h": "1fa9fb3cf5fc",
+      "t": "我们检查时，Open VSX 上没有 Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具。"
+    },
+    "alt:vs-code:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "设置和快捷键"
+    },
+    "alt:vs-code:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "扩展"
+    },
+    "alt:vs-code:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用体验"
+    },
+    "alt:vs-code:compat.table.row[0].c[0]": {
+      "h": "499be10c56c5",
+      "t": "可复制"
+    },
+    "alt:vs-code:compat.table.row[0].c[1]": {
+      "h": "2ec2930c02c8",
+      "t": "来自 Open VSX"
+    },
+    "alt:vs-code:compat.table.row[0].c[2]": {
+      "h": "ade878de0c9a",
+      "t": "**我们的设置和一个快捷键在自托管的 code-server 中生效了。** Python 和 Jupyter 可在 Open VSX 中找到。"
+    },
+    "alt:vs-code:compat.table.row[1].c[0]": {
+      "h": "9d1eca48679d",
+      "t": "导入基本设置"
+    },
+    "alt:vs-code:compat.table.row[1].c[1]": {
+      "h": "6db60ea6e1ba",
+      "t": "不会一并导入"
+    },
+    "alt:vs-code:compat.table.row[1].c[2]": {
+      "h": "df41307b49da",
+      "t": "Zed 导入了字体、字号、制表符宽度、自动保存设置和终端字号。**自定义快捷键需要重新设置。**VS Code 扩展无法迁移。"
+    },
+    "alt:vs-code:compat.table.row[2].c[0]": {
+      "h": "ea19ed8c6033",
+      "t": "一键从 VS Code 导入"
+    },
+    "alt:vs-code:compat.table.row[2].c[1]": {
+      "h": "97d1d0686737",
+      "t": "来自 Open VSX，缺少一些 Microsoft 工具"
+    },
+    "alt:vs-code:compat.table.row[2].c[2]": {
+      "h": "45f92c2741fe",
+      "t": "Cursor 可以一键导入 VS Code 的设置、快捷键和扩展，并替换当前配置。部分 Microsoft 扩展无法使用。"
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code 可在 Windows、macOS 和 Linux 上免费使用。AI 方案可选。信息核实于 2026年12月。"
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "比较 VS Code 的替代品"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code 中左侧打开了 scheduling 项目，右侧打开了 round-robin.ts"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code 中的 scheduling 项目和 round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "打开了一个项目的 VS Code。"
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中检查更改。"
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中调试。"
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的终端。"
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "适用于基于相同开源核心构建的桌面应用"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026 年 12 月 28 日"
+    },
+    "orig:vs-code:perf.method": {
+      "h": "20fe9bcc4dd1",
+      "t": "2026 年 12 月 28 日 · 我们测试了 Microsoft VS Code 1.151.1、Cursor（现为 Grok Build）3.36.4、Zed 1.33.0，以及在 Agent-Native 0.2.2050 中运行 code-server 4.150.0 的 VS Code (OSS)。四款编辑器都在同一台 16 GB 内存、macOS 26.6.2 的 M4 Mac mini 上未登录运行，使用 27 MB 和 49 MB 的自制文本文件。我们未测量启动、打开文件、输入、AI 或多文件项目。小文件可能得出不同结果。\n\n我们在四款应用中使用相同的键盘快捷键，并在每条命令后立即保存。计时从快捷键前一瞬开始，到磁盘上文件的最后一次写入为止。每个保存后的文件都与预期结果一致。四款应用轮流先测。VS Code、Cursor 和 Zed 在每项任务前都会以全新配置重启；VS Code (OSS) 保持同一个服务器会话开启，每项任务打开一个新文件。它提示文件较大时，我们在计时开始前点击 Open Anyway。测试另外三款编辑器时，Agent-Native 也保持隐藏开启。\n\n由于在 Zed 去重前夕其他进程占用了 11.6% 的处理器（其他应用为 0.1% 到 0.3%），我们为四款应用重跑了第 2 轮。我们的上限是同一任务下应用间相差 10 个百分点。脚本重跑了全部三项任务，但只有去重超限，因此保留了原来的排序和大写转换时间。被剔除的去重耗时（毫秒）为：VS Code 2,501.75、Cursor 3,127.18、VS Code (OSS) 3,623.45、Zed 342.50。这组时间替代我们 12 月 24 日和 12 月 27 日的测试。"
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "cf3cd670fdbb",
+      "t": "我们仅计时了大批量编辑和保存。打开文件以及在 VS Code (OSS) 中确认大文件警告均不计入计时任务。"
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "速度评分方式"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "替换 390,000 处"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "排序 1,560,000 行"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "一次更改 10,000 处"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "两个人更改同一行时会怎样？"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code 能更好地帮您处理复杂冲突。** 它将两个版本并排显示，并在下方展示合并结果，您可以从每个版本中选取内容。Zed 会在文件中标出冲突，并提供三个按钮：保留一方、保留另一方或保留双方。如果一方显然正确，这样处理更快。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code 中的合并编辑器。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合并冲突。"
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "提交前能检查更改吗？"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "可以，两款都支持。修改多个文件时，差异就显现出来了。VS Code 也能同时显示多个已更改文件，但这里它只打开了一个文件，左侧是旧行，右侧是新行。**Zed 会在同一页面显示所有已更改文件**，因此您可以从 README 一直向下滚动到代码。"
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中检查更改。"
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中检查更改。"
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "能暂停代码并查看运行情况吗？"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "可以。我们在两款编辑器中都让同一个脚本停在同一行。**Zed 会将调试器放在代码下方的一个面板中。** VS Code 则将其分开，调用堆栈和断点在左侧，控制台在下方。"
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中调试。"
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "在 Zed 中调试。"
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "能在编辑器中运行命令吗？"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "可以。两款编辑器都会在代码下方打开终端。我们都运行了一个小脚本，结果会显示在正在编辑的文件正下方。"
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的终端。"
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed 中的终端。"
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "只记得文件名中的几个字母，也能找到文件吗？"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "在任一款编辑器中输入文件名中的几个字母即可。**Zed 的搜索范围更广。** 搜索“slot”时，VS Code 列出了五个文件。Zed 的列表更长，还包含 time.ts 这样的宽泛匹配。我们要找的 slots.ts 在 VS Code 中排第一，在 Zed 中排第二，位于当前已打开的文件下方。"
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "在 VS Code 中查找文件。"
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "在 Zed 中查找文件。"
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "能并排打开两个文件吗？"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "可以。拆分窗口后，两侧各自拥有标签页，这样您可以在一侧查看规则，同时在另一侧修改使用这些规则的代码。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code 中的分屏。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed 中的分屏。"
+    },
+    "cmp:vs-code:gridIntro": {
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed 无需借用 VS Code 的代码，就能实现它的大部分功能。** 您将失去 VS Code 的扩展、并排查看合并冲突的功能和浏览器内使用功能，而且笔记本支持有限。\n\n作为回报，它更擅长同时编辑多个文件。**VS Code (OSS) 与 VS Code 共享开源核心。**\n\n实时协作、开发容器和快捷键只需多做一些设置。**Cursor 涵盖了大致相同的功能。** 实时协作、端口转发和浏览器内使用仅得到部分支持，而且它的代码是闭源的。"
+    },
+    "cmp:vs-code:takeaway": {
+      "h": "641daa1c8eb8",
+      "t": "如果 VS Code 开始让你觉得慢或臃肿，**先看看 Zed**。用户称赞它的速度和 Vim 模式，而且它仍具备主要功能。如果你喜欢 VS Code 并想要一个可以自己打开修改的版本，**选择 VS Code (OSS)**。在我们的大文件测试中，它的耗时大约是 VS Code 的 1.3 到 2 倍。\n\n前几周先保留已安装的 VS Code。一些试过 Zed 的用户仍会**因为扩展而回到 VS Code**。\n\n如果想让 Tab 跨文件建议下一处修改，可以试试 **Cursor**。切换前先看看常用模型的费用。\n\n如果你依赖 Pylance 或 Microsoft 的远程工具，就继续使用 VS Code。如果你依赖 Jupyter 笔记本，也请保留已安装的 VS Code。"
+    },
+    "cmp:vs-code:method": {
+      "h": "da3cdcca12ce",
+      "t": "对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。我们在 Mac 上使用内置命令在 Cursor 3.36.4 中对比了两次两个文件。\n\n功能依据每个项目的文档、源代码和扩展页面。四款编辑器按相同的 28 项功能核查，包括用户在评论中要求的功能。编辑器具备某项功能即得 1 分，部分支持得 0.5 分。由免费扩展添加的功能计满分。我们尚未以登录状态试用 Cursor，因此其栏目依据文档、条款和扩展页面。\n\nVS Code 和 Zed 的图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。对于 VS Code (OSS)，我们核查了其在 Open VSX 上的扩展列表。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 VS Code 中的编程智能体之一 GitHub Copilot 竞争的产品。"
+    },
+    "cmp:vs-code:row:git.note": {
+      "h": "51b9ee65652c",
+      "t": "你可以在 VS Code、VS Code (OSS)、Zed 或 Cursor 中查看更改并提交，无需离开编辑器。"
+    },
+    "cmp:vs-code:row:terminal.note": {
+      "h": "bb68e07536e7",
+      "t": "四款编辑器都有终端。在 VS Code (OSS) 中，命令会在运行编辑器的那台机器上执行。"
+    },
+    "cmp:vs-code:row:debugging.note": {
+      "h": "df465886686d",
+      "t": "VS Code、Zed 和 Cursor 都有调试器。Open VSX 上列有 Python 调试器，。在 VS Code (OSS) 中，调试方式相同，只需通过扩展安装对应语言的调试器。"
+    },
+    "cmp:vs-code:row:vscode-extensions.note": {
+      "h": "bc883ba2e196",
+      "t": "VS Code (OSS) 可以运行这些扩展，但它从名为 Open VSX 的开放目录获取扩展，而不是 Microsoft 的市场。大多数热门扩展都在其中。Zed 无法运行这些扩展。Cursor 也使用 Open VSX，并用自家的扩展替代了 Microsoft 的部分扩展。"
+    },
+    "cmp:vs-code:row:ai.note": {
+      "h": "3470b83a02f4",
+      "t": "VS Code 包含 Copilot。Zed 和 Cursor 拥有自己的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
+    },
+    "cmp:vs-code:row:predictions.note": {
+      "h": "99c9c20102a4",
+      "t": "在 VS Code 中，Copilot 会建议你下一步的编辑内容。Zed 允许你选择服务商。Cursor Tab 也能做到这一点，还能跨文件提供建议。我们无法确认 VS Code (OSS) 是否提供此功能。"
+    },
+    "cmp:vs-code:row:tests.note": {
+      "h": "84914aacfa3c",
+      "t": "VS Code 会在侧边栏列出测试及其结果。在 Zed 中，你可以在代码旁启动测试。VS Code (OSS) 运行和调试测试的方式相同。在 Cursor 中，免费的 DotRush 扩展可以列出 C# 测试及其结果。"
+    },
+    "cmp:vs-code:row:review-ai.note": {
+      "h": "0c86fd132b5e",
+      "t": "VS Code、Zed 和 Cursor 都允许你保留智能体生成的某项更改，并舍弃其他更改。在 VS Code (OSS) 中，这类审查可通过智能体扩展实现，例如 Claude Code 或 Codex。"
+    },
+    "cmp:vs-code:row:multi-file.note": {
+      "h": "61ac61b32059",
+      "t": "Zed 可以在同一视图中编辑多个文件，包括搜索结果。VS Code 和 VS Code (OSS) 可以一起编辑已更改的文件，但无法直接编辑搜索结果。Cursor 的差异视图允许你在审查更改时进行编辑。"
+    },
+    "cmp:vs-code:row:refactoring.note": {
+      "h": "b93d878f1183",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都可以在整个项目中重命名符号，或将一段代码提取为函数。可用选项取决于语言。在 Cursor 中，Red Hat 的免费 Java 扩展为 Java 提供了此功能。"
+    },
+    "cmp:vs-code:row:compare.note": {
+      "h": "6770c4e57e2a",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都可以让你选择两个文件来查看差异。在 Cursor 中，使用内置的 Compare Active File With… 命令。"
+    },
+    "cmp:vs-code:row:extensions.note": {
+      "h": "f66b9f1988bd",
+      "t": "VS Code 的扩展目录规模最大。VS Code (OSS) 使用较小的扩展目录 Open VSX，Cursor 也一样。Zed 有自己的扩展目录。一个未登录的 Cursor 会话要求我们登录才能搜索。另一个会话搜索 Python 返回无结果。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
+    },
+    "cmp:vs-code:row:panels.note": {
+      "h": "d005645f757f",
+      "t": "VS Code、VS Code (OSS) 和 Cursor 中的扩展可以添加面板，例如数据库浏览器或实时预览。Zed 的扩展无法添加面板。"
+    },
+    "cmp:vs-code:row:shortcuts.note": {
+      "h": "0b23b099bbb5",
+      "t": "你可以更改 VS Code、VS Code (OSS)、Zed 和 Cursor 中的快捷键。如果你自行托管 code-server，浏览器可能会拦截部分快捷键。在 Chrome 中将它安装为网页应用即可恢复这些快捷键。"
+    },
+    "cmp:vs-code:row:models.note": {
+      "h": "4f319bd2cc09",
+      "t": "VS Code 和 Zed 都允许切换模型。在 VS Code (OSS) 中，免费扩展 Twinny 支持 Mistral、DeepSeek 和 OpenRouter，可用于获取建议。Cursor 3.36.4 要求我们升级到付费套餐才能使用更多模型。在新的个人套餐中，要在其智能体里使用其他公司的模型，需要订阅每月 $30 或更高的套餐，另加用量费用。服务商可能会按使用量收费。"
+    },
+    "cmp:vs-code:row:agents.note": {
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。在 VS Code 中，我们在配置了本地 Ollama 模型和自定义模型目录后，Codex 无需登录即可编辑文件并运行命令。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
+    },
+    "cmp:vs-code:row:parallel.note": {
+      "h": "767026dcd7b4",
+      "t": "VS Code、Zed 和 Cursor 都可以同时运行多个智能体。在 VS Code (OSS) 中，智能体通过扩展提供，因此可以通过这些扩展同时运行多个智能体。"
+    },
+    "cmp:vs-code:row:merge.note": {
+      "h": "f7ba1921560a",
+      "t": "VS Code 和 VS Code (OSS) 会在结果上方显示两个版本。Zed 会在文件中标出冲突，并允许你选择任意一方或双方。在 Cursor 中，无需 AI 即可直接在文件内保留其中一方或双方的更改。启用 Git 合并编辑器后，Cursor 会在可编辑结果上方并排显示两处更改。"
+    },
+    "cmp:vs-code:row:notebooks.note": {
+      "h": "2a1142ad1eae",
+      "t": "VS Code 可以通过免费扩展打开 Jupyter 笔记本。VS Code (OSS) 内置 Jupyter 笔记本文件编辑器。我们尚未确认它能否运行单元格。Zed 可以运行普通文件中的单元格，但没有完整的笔记本编辑器。Cursor 可以通过免费的 Jupyter 扩展运行笔记本单元格。"
+    },
+    "cmp:vs-code:row:web-requests.note": {
+      "h": "df8cd66ea991",
+      "t": "VS Code 有免费的 httpYac 扩展。Open VSX 上也列有它，，而且它在 VS Code (OSS) 中的使用方式相同。Zed 的 Kulala HTTP 扩展需要单独的工具。Cursor 可以使用来自 Open VSX 的 httpYac。"
+    },
+    "cmp:vs-code:row:containers.note": {
+      "h": "7cad32c94b3c",
+      "t": "VS Code 可以在自己的容器中打开项目。Zed 也可以，但此功能仍在开发中，而且更改设置后需要手动重启容器。Microsoft 的相关扩展不在 VS Code (OSS) 的扩展目录中，因此你需要先设置容器，再在容器中运行编辑器。Cursor 可以在自己的容器中重新打开项目。"
+    },
+    "cmp:vs-code:row:ports.note": {
+      "h": "7aa845425bb6",
+      "t": "你可以通过 VS Code、VS Code (OSS) 或 Zed 打开在另一台机器上运行的网站。在 Zed 中，连接前需要先在设置中列出端口。Cursor 可以转发云端智能体的端口，但使用云端智能体需要付费套餐。"
+    },
+    "cmp:vs-code:row:remote.note": {
+      "h": "5cb6d92a2480",
+      "t": "Zed 的桌面应用可以打开另一台机器上的项目。VS Code (OSS) 在那台机器上运行，你可以通过浏览器连接。Cursor 的桌面应用可以通过 SSH 连接。"
+    },
+    "cmp:vs-code:row:collab.note": {
+      "h": "7219a9c04e03",
+      "t": "Zed 内置实时协作功能。在 VS Code 中，协作者可以使用 Microsoft 的免费 Live Share 扩展。在 VS Code (OSS) 中，Open Collaboration Tools 已安装并提供无需账户即可启动会话的功能。我们没有尝试共同编辑。Cursor 可以使用 Open Collaboration Tools，其公开服务器面向试用和开源项目。"
+    },
+    "cmp:vs-code:row:vim.note": {
+      "h": "98b937b0a6df",
+      "t": "Zed 内置 Vim 模式。VS Code 有免费的扩展。Open VSX 上列有 Vim，VS Code (OSS) 和 Cursor 也都从 Open VSX 安装它。"
+    },
+    "cmp:vs-code:row:local-models.note": {
+      "h": "0eaadfc80b69",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都可以通过 Ollama 等工具使用你自己机器上运行的模型。对于 VS Code (OSS)，这指的是运行它的那台电脑，并由名为 Cline 的免费扩展完成连接。Cline 在 Cursor 中也能使用。"
+    },
+    "cmp:vs-code:row:ai-off.note": {
+      "h": "efb836a2ce05",
+      "t": "VS Code 和 Zed 都各有一项设置，可隐藏内置 AI 工具。在 VS Code (OSS) 中，你可以在设置中关闭聊天视图。在 Cursor 中，你可以关闭 Tab 建议。"
+    },
+    "cmp:vs-code:row:browser.note": {
+      "h": "9bdc16054579",
+      "t": "你可以自行托管 code-server，以便在浏览器中使用 VS Code。Microsoft 的网页编辑器无需隧道即可进行简单编辑。要使用终端和调试器，请连接到一台持续运行 VS Code 的电脑。Zed 只有桌面应用。Cursor 的网站可以在浏览器中运行云端智能体，但需要付费套餐。"
+    },
+    "cmp:vs-code:row:open-source.note": {
+      "h": "277da88adf25",
+      "t": "VS Code 的核心代码是开源的。从 Microsoft 下载的应用还加入了专有部分。Cursor 的使用条款不允许你获取它的源代码。"
+    },
+    "cmp:vs-code:fb[0].love": {
+      "h": "a6154856265f",
+      "t": "**扩展**、内置 AI 助手，以及通过 SSH 在另一台机器上工作。"
+    },
+    "cmp:vs-code:fb[0].miss": {
+      "h": "bfaea2fa7fc9",
+      "t": "**轻快的编辑器。** 也有人觉得它的 AI 功能响应慢或不够可靠。"
+    },
+    "cmp:vs-code:fb[0].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "说真的，通过 SSH 使用 VSCode 体验很棒。我一直用它连接我的服务器。"
+    },
+    "cmp:vs-code:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:vs-code:fb[0].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "安装一个扩展，就能立刻配置好大多数语言的开发环境"
+    },
+    "cmp:vs-code:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[0].q[2].text": {
+      "h": "c26c9dbdb732",
+      "t": "vscode 还是远没有 (n)vim 那么灵敏。"
+    },
+    "cmp:vs-code:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**用平板电脑或任何浏览器编写代码**，实际工作则在另一台机器上运行。"
+    },
+    "cmp:vs-code:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**VS Code 的完整扩展目录。** 也有人遇到浏览器拦截快捷键，或在平板电脑上断开连接的情况。"
+    },
+    "cmp:vs-code:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "用性能较弱的平板电脑作为日常设备也很轻松。"
+    },
+    "cmp:vs-code:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "让我在浏览器里拥有了一整套真正的 IDE。"
+    },
+    "cmp:vs-code:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:vs-code:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari 会积极暂停在后台的标签页。"
+    },
+    "cmp:vs-code:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:vs-code:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**速度**和 Vim 模式，还有内置的 AI 聊天和编辑功能。"
+    },
+    "cmp:vs-code:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**VS Code 的扩展和更强的语言支持**，以及更方便的更改审查方式。它的 AI 智能体评价褒贬不一。"
+    },
+    "cmp:vs-code:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "它就是好用，不会卡顿，也不会占满我的 RAM。"
+    },
+    "cmp:vs-code:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:vs-code:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "速度非常快，用起来直观，而且是开源的。"
+    },
+    "cmp:vs-code:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:vs-code:fb[2].q[2].text": {
+      "h": "c34c15680ed4",
+      "t": "我很想把它移植到 Zed，但做不到，因为它是一个带自定义 webview 的可视化扩展。"
+    },
+    "cmp:vs-code:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:vs-code:trial.summary": {
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
+    },
+    "cmp:vs-code:trial.method": {
+      "h": "20fe9bcc4dd1",
+      "t": "2026 年 12 月 28 日 · 我们测试了 Microsoft VS Code 1.151.1、Cursor（现为 Grok Build）3.36.4、Zed 1.33.0，以及在 Agent-Native 0.2.2050 中运行 code-server 4.150.0 的 VS Code (OSS)。四款编辑器都在同一台 16 GB 内存、macOS 26.6.2 的 M4 Mac mini 上未登录运行，使用 27 MB 和 49 MB 的自制文本文件。我们未测量启动、打开文件、输入、AI 或多文件项目。小文件可能得出不同结果。\n\n我们在四款应用中使用相同的键盘快捷键，并在每条命令后立即保存。计时从快捷键前一瞬开始，到磁盘上文件的最后一次写入为止。每个保存后的文件都与预期结果一致。四款应用轮流先测。VS Code、Cursor 和 Zed 在每项任务前都会以全新配置重启；VS Code (OSS) 保持同一个服务器会话开启，每项任务打开一个新文件。它提示文件较大时，我们在计时开始前点击 Open Anyway。测试另外三款编辑器时，Agent-Native 也保持隐藏开启。\n\n由于在 Zed 去重前夕其他进程占用了 11.6% 的处理器（其他应用为 0.1% 到 0.3%），我们为四款应用重跑了第 2 轮。我们的上限是同一任务下应用间相差 10 个百分点。脚本重跑了全部三项任务，但只有去重超限，因此保留了原来的排序和大写转换时间。被剔除的去重耗时（毫秒）为：VS Code 2,501.75、Cursor 3,127.18、VS Code (OSS) 3,623.45、Zed 342.50。这组时间替代我们 12 月 24 日和 12 月 27 日的测试。"
+    },
+    "cmp:vs-code:qa[0][0]": {
+      "h": "1811ca48bae4",
+      "t": "VS Code 本来不就是开源的吗？"
+    },
+    "cmp:vs-code:qa[0][1]": {
+      "h": "af3d7992d297",
+      "t": "基本上是。核心部分是开源的，但从 Microsoft 下载的应用还添加了专有部分。VS Code (OSS) 基于开源核心构建。Apps & Mods 中的版本使用 code-server，并在 Agent-Native 内打开。如果您更想用桌面应用，可以看看 VSCodium，它是基于同一开源核心的独立构建版本。"
+    },
+    "cmp:vs-code:qa[0][2]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "cmp:vs-code:qa[1][0]": {
+      "h": "06d2bc82cfbb",
+      "t": "我能继续使用 VS Code 扩展吗？"
+    },
+    "cmp:vs-code:qa[1][1]": {
+      "h": "ba4f97bc604b",
+      "t": "VS Code (OSS) 使用 Open VSX，其中列有 Python 和 Jupyter 扩展。但仅仅列在目录中，并不能说明扩展能否在该编辑器中运行。Pylance、C/C++、C#、Live Share 和 Microsoft 的远程工具都不可用。Zed 则有自己的扩展系统。"
+    },
+    "cmp:vs-code:qa[1][2]": {
+      "h": "345b68c043cd",
+      "t": "VS Code (OSS) 中的扩展"
+    },
+    "cmp:vs-code:qa[2][0]": {
+      "h": "ffda4d535734",
+      "t": "VS Code (OSS) 会获得 VS Code 的更新吗？"
+    },
+    "cmp:vs-code:qa[2][1]": {
+      "h": "6325b878253c",
+      "t": "会。它基于 VS Code 自身代码构建，新版本通常会在几天内发布，不过有些版本会跳过。"
+    },
+    "cmp:vs-code:qa[2][2]": {
+      "h": "c60144938e8e",
+      "t": "VS Code (OSS) 发布记录"
+    },
+    "cmp:vs-code:qa[3][0]": {
+      "h": "edf27fbd6f98",
+      "t": "我可以用 iPad 编程吗？"
+    },
+    "cmp:vs-code:qa[3][1]": {
+      "h": "116e0b002091",
+      "t": "可以，使用 VS Code (OSS) 即可。在您控制的电脑或服务器上运行它，然后通过平板电脑的浏览器打开。请配备实体键盘。"
+    },
+    "cmp:vs-code:qa[3][2]": {
+      "h": "bb89f4114315",
+      "t": "在 iPad 上使用 VS Code (OSS)"
+    },
+    "cmp:vs-code:qa[4][0]": {
+      "h": "b58a9b86a854",
+      "t": "队友可以加入我的会话吗？"
+    },
+    "cmp:vs-code:qa[4][1]": {
+      "h": "606e5678b1c9",
+      "t": "在 Zed 中可以，而且该功能是内置的。我们无法确认 VS Code 是否支持实时协作。Coder 的指南说明了如何在 code-server 中设置 CodeTogether。免费会话最长可持续一小时。"
+    },
+    "cmp:vs-code:qa[4][2]": {
+      "h": "c243f4e31c79",
+      "t": "在 Zed 中协作"
+    },
+    "gr:alternatives/vs-code:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "我们在七个月内确认了桌面版本发布情况，包括一月推出子智能体的更新，但无法确认另外五个月的情况。"
+    },
+    "gr:alternatives/vs-code:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "我们无法确认通过 Get 安装的版本是否包含 Copilot，或是否支持笔记本、调试和测试。"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "我们还无法评估它的功能，也不会仅根据开发情况计算总体评分。"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "这些编辑器会直接操作您的源文件。我们尚未评估项目和设置迁移得如何。扩展支持计入功能评分。"
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "alt:vs-code:app:zed.rev.intro": {
+      "h": "06380d5327a5",
+      "t": "**Zed 以代码为中心，并允许您选择 AI 代理，也可以不选。**"
+    },
+    "cmp:vs-code:trial.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026 年 12 月 28 日"
+    },
+    "cmp:vs-code:trial.gn[Cursor]": {
+      "h": "35013409a37a",
+      "t": "在这些大批量编辑中，Cursor 比 VS Code 多耗时 9% 到 30%。"
+    },
+    "cmp:vs-code:trial.gn[VS Code]": {
+      "h": "4c0767947ab4",
+      "t": "VS Code 排序并保存 800,000 行比 Cursor 和 VS Code (OSS) 都快，但 Zed 最先完成。"
+    },
+    "cmp:vs-code:trial.gn[VS Code (OSS)]": {
+      "h": "122546e6cdcb",
+      "t": "排序并保存 800,000 行时，VS Code (OSS) 比 VS Code 多用了大约三分之一的时间。"
+    },
+    "cmp:vs-code:speed[Visual Studio Code]": {
+      "h": "4c0767947ab4",
+      "t": "VS Code 排序并保存 800,000 行比 Cursor 和 VS Code (OSS) 都快，但 Zed 最先完成。"
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { agentNativeSignupsStep } from "./steps/agent-native-signups.js";
 import { builderBlogStep } from "./steps/builder-blog.js";
 import { dailyDevStep } from "./steps/daily-dev.js";
 import { ga4Step } from "./steps/ga4.js";
+import { searchConsoleAiStep } from "./steps/search-console-ai.js";
 import { searchConsoleQueriesStep } from "./steps/search-console-queries.js";
 import { searchConsoleStep } from "./steps/search-console.js";
 import { signupsStep } from "./steps/signups.js";
@@ -35,6 +36,7 @@ const STEPS: Record<ContentCollectionStepId, ContentStep> = {
   ga4: ga4Step,
   daily_dev: dailyDevStep,
   search_console: searchConsoleStep,
+  search_console_ai: searchConsoleAiStep,
   search_console_queries: searchConsoleQueriesStep,
   signups: signupsStep,
   agent_native_signups: agentNativeSignupsStep,

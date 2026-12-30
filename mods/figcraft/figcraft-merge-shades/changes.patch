@@ -1,0 +1,474 @@
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a2100..5f5bf22 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -80,6 +80,7 @@ pub static MENU: &[MenuItem] = &[
+     m!("Edit", "Copy properties", "edit.copyProperties"),
+     m!("Edit", "Paste properties", "edit.pasteProperties"),
+     m!("Edit", "Pick color", "edit.pickColor"),
++    m!("Edit", "Merge shades", "selection.mergeShades"),
+     m!("Edit", "Set default properties", "edit.setDefaultProperties"),
+     m!("Edit", SEP, ""),
+     m!("Edit", "Select all", "select.all"),
+@@ -316,7 +317,8 @@ pub fn items() -> impl Iterator<Item = &'static MenuItem> {
+ 
+ /// Items the parity count leaves out (as it does the `collab.` ones): FigCraft's own, and the
+ /// navigation bar's auto-hide, whose place in the reference menu isn't recorded here.
+-const OWN: [&str; 12] = [
++const OWN: [&str; 13] = [
++    "selection.mergeShades",
+     "edit.duplicateAsInstances",
+     "file.exportPrototypeHtml",
+     "file.newFromTemplate",
+diff --git a/crates/engine/src/paint_tests.rs b/crates/engine/src/paint_tests.rs
+index 892a348..2eb0444 100644
+--- a/crates/engine/src/paint_tests.rs
++++ b/crates/engine/src/paint_tests.rs
+@@ -201,3 +201,64 @@ fn saved_image_presets() {
+     let plain = red_rect(&mut s);
+     assert!(s.execute("image.savePreset", &json!({"ids": [plain], "name": "X"})).is_err(), "no image to save from");
+ }
++
++fn shade_rect(s: &mut Session, color: &str) -> figcraft_doc::NodeId {
++    let r = s.execute("shape.rectangle", &json!({"width":40,"height":40,"props":{"fill":color}})).unwrap();
++    id_of(&r["id"]).unwrap()
++}
++
++#[test]
++fn merge_shades_picks_existing_colors_across_groups_in_one_edit() {
++    let mut s = Session::new();
++    let [a, b, c, d, outside] = ["#6b7280", "#70768580", "#FF6600", "#FF6603", "#707685"].map(|hex| shade_rect(&mut s, hex));
++    s.execute("stroke.add", &json!({"id":c,"color":"#696f7e"})).unwrap();
++    s.set_selection(vec![a, b, c, d]);
++    let before = s.undo_depth();
++    let opacity = fill(&s, b).a;
++    let result = s.execute("selection.mergeShades", &json!({"keep":["#6B7280","#FF6603"]})).unwrap();
++    assert_eq!(result["changed"], 3);
++    assert_eq!(fill(&s, b).to_hex(), "6B7280");
++    assert_eq!(fill(&s, b).a, opacity);
++    let stroke = |s: &Session| s.doc().unwrap().node(c).unwrap().strokes[0].solid_color().unwrap().to_hex();
++    assert_eq!(stroke(&s), "6B7280");
++    assert_eq!(fill(&s, c).to_hex(), "FF6603");
++    assert_eq!(fill(&s, outside).to_hex(), "707685");
++    assert_eq!(s.undo_depth().0, before.0 + 1);
++    s.undo().unwrap();
++    assert_eq!(fill(&s, b).to_hex(), "707685");
++    assert_eq!(fill(&s, c).to_hex(), "FF6600");
++    assert_eq!(stroke(&s), "696F7E");
++    s.redo().unwrap();
++    assert_eq!(fill(&s, c).to_hex(), "FF6603");
++}
++
++#[test]
++fn merge_shades_does_not_chain_a_ramp_or_edit_skipped_groups() {
++    let mut s = Session::new();
++    let ids = ["#606060", "#686868", "#707070", "#00ff00", "#01ff00"].map(|hex| shade_rect(&mut s, hex));
++    s.set_selection(ids.to_vec());
++    s.execute("selection.mergeShades", &json!({"keep":["#686868",null]})).unwrap();
++    assert_eq!(fill(&s, ids[0]).to_hex(), "686868");
++    assert_eq!(fill(&s, ids[2]).to_hex(), "707070");
++    assert_eq!(fill(&s, ids[3]).to_hex(), "00FF00");
++    assert_eq!(fill(&s, ids[4]).to_hex(), "01FF00");
++}
++
++#[test]
++fn merge_shades_leaves_linked_and_locked_colors_alone() {
++    let mut s = Session::new();
++    let [a, b, c, linked, bound, locked] = ["#617284", "#617284", "#627385", "#627385", "#627385", "#627385"].map(|hex| shade_rect(&mut s, hex));
++    let style = s.execute("style.create", &json!({"type":"paint","name":"Brand","value":"#627385"})).unwrap()["id"].clone();
++    s.execute("style.apply", &json!({"id":linked,"style":style,"target":"fill"})).unwrap();
++    s.execute("variable.createCollection", &json!({"name":"Theme"})).unwrap();
++    let variable =
++        s.execute("variable.create", &json!({"collection":"Theme","name":"Accent","type":"color","value":"#627385"})).unwrap()["id"].clone();
++    s.execute("variable.bind", &json!({"id":bound,"field":"fill","variable":variable})).unwrap();
++    s.execute("node.set", &json!({"id":locked,"props":{"locked":true}})).unwrap();
++    s.set_selection(vec![a, b, c, linked, bound, locked]);
++    s.execute("selection.mergeShades", &json!({})).unwrap();
++    assert_eq!(fill(&s, c), fill(&s, a));
++    for protected in [linked, bound, locked] {
++        assert_eq!(fill(&s, protected).to_hex(), "627385");
++    }
++}
+diff --git a/crates/engine/src/selection/selection_colors.rs b/crates/engine/src/selection/selection_colors.rs
+index 3c54048..0686bea 100644
+--- a/crates/engine/src/selection/selection_colors.rs
++++ b/crates/engine/src/selection/selection_colors.rs
+@@ -2,6 +2,8 @@
+ //! Targets name paint slots rather than colors: a live edit must not capture other slots when
+ //! its color happens to become equal to another selection color.
+ 
++pub mod shades;
++
+ use std::collections::{BTreeMap, BTreeSet};
+ 
+ use figcraft_color::{Paint, PaintKind};
+@@ -123,6 +125,13 @@ pub fn specs() -> Vec<CommandSpec> {
+             false,
+             |s, p| { Ok(json!({"colors": collect(s.doc()?, &targets(s, p))})) }
+         ),
++        spec!(
++            "selection.mergeShades",
++            "Merge shades",
++            "{keep?: [#RRGGBB or null per group]} → {changed}; defaults to the most used shades",
++            true,
++            shades::merge
++        ),
+         spec!("selection.setPaint", "Change selection color", "{targets: [{id, fills, index, range: [start,end] | null}], paint}", true, set_paint),
+         spec!(
+             "selection.applyColorStyle",
+@@ -179,10 +188,16 @@ fn set_paint(s: &mut Session, p: &Value) -> Result<Value> {
+     const CMD: &str = "selection.setPaint";
+     let targets = checked_targets(s, p, CMD)?;
+     let paint = get(p, "paint").and_then(paint_of).ok_or_else(|| bad(CMD, "`paint` must be a paint"))?;
+-    for target in &targets {
++    replace_paint(s, &targets, &paint)?;
++    Ok(json!({"ok": true}))
++}
++
++fn replace_paint(s: &mut Session, targets: &[PaintTarget], paint: &Paint) -> Result<()> {
++    const CMD: &str = "selection.setPaint";
++    for target in targets {
+         let mut paints = target.paints(s.doc()?).ok_or_else(|| bad(CMD, "invalid target"))?;
+         let Some(slot) = paints.get_mut(target.index) else { return Err(bad(CMD, "invalid paint index")) };
+-        if *slot == paint {
++        if slot == paint {
+             continue;
+         }
+         let old = slot.clone();
+@@ -205,7 +220,7 @@ fn set_paint(s: &mut Session, p: &Value) -> Result<Value> {
+         }
+         rebind_edited_paint(n, target.fills, target.index, &old);
+     }
+-    Ok(json!({"ok": true}))
++    Ok(())
+ }
+ 
+ fn apply_style(s: &mut Session, p: &Value) -> Result<Value> {
+diff --git a/crates/engine/src/selection/selection_colors/shades.rs b/crates/engine/src/selection/selection_colors/shades.rs
+new file mode 100644
+index 0000000..6c92536
+--- /dev/null
++++ b/crates/engine/src/selection/selection_colors/shades.rs
+@@ -0,0 +1,96 @@
++use std::collections::BTreeMap;
++
++use figcraft_color::{Color, Lch, PaintKind};
++use figcraft_doc::{Document, NodeId};
++use serde_json::{Value, json};
++
++use super::{SelectionColor, collect, replace_paint};
++use crate::{Result, Session, bad, params::parse};
++
++const DELTA_E: f32 = 4.0;
++
++pub struct Shade {
++    pub color: Color,
++    lab: [f32; 3],
++    paints: Vec<SelectionColor>,
++}
++
++impl Shade {
++    fn new(color: Color) -> Self {
++        let Lch { l, c, h } = Lch::from_color(color);
++        let (sin, cos) = h.to_radians().sin_cos();
++        Self { color, lab: [l, c * cos, c * sin], paints: Vec::new() }
++    }
++
++    fn similar(&self, other: &Self) -> bool {
++        self.lab.iter().zip(other.lab).map(|(a, b)| (a - b).powi(2)).sum::<f32>() <= DELTA_E * DELTA_E
++    }
++
++    fn uses(&self) -> usize {
++        self.paints.iter().map(|row| row.targets.len()).sum()
++    }
++}
++
++pub fn groups(doc: &Document, ids: &[NodeId]) -> Vec<Vec<Shade>> {
++    let mut colors = BTreeMap::new();
++    for mut row in collect(doc, ids) {
++        let Some(color) = row.paint.solid_color() else { continue };
++        if row.style.is_some() || row.variable.is_some() || color.a <= 0.0 {
++            continue;
++        }
++        let editable = |id| doc.node(id).is_some_and(|n| n.visible && !n.locked);
++        row.targets.retain(|t| editable(t.id) && doc.ancestors(t.id).into_iter().all(editable));
++        if !row.targets.is_empty() {
++            colors.entry(color.to_hex()).or_insert_with(|| Shade::new(color.with_alpha(1.0))).paints.push(row);
++        }
++    }
++    let mut shades: Vec<_> = colors.into_values().collect();
++    shades.sort_by(|a, b| a.lab[0].total_cmp(&b.lab[0]));
++    // Bound every pair by Delta E76 so a chain of small steps can't swallow a ramp.
++    let mut groups: Vec<Vec<Shade>> = Vec::new();
++    for shade in shades {
++        let mut nearby = groups.iter_mut().rev().take_while(|group| shade.lab[0] - group[0].lab[0] <= DELTA_E);
++        if let Some(group) = nearby.find(|group| group.iter().all(|s| s.similar(&shade))) {
++            group.push(shade);
++        } else {
++            groups.push(vec![shade]);
++        }
++    }
++    groups.retain(|group| group.len() > 1);
++    for group in &mut groups {
++        group.sort_by_key(|s| std::cmp::Reverse(s.uses()));
++    }
++    groups.sort_by_key(|group| std::cmp::Reverse(group.len()));
++    groups
++}
++
++pub(super) fn merge(s: &mut Session, p: &Value) -> Result<Value> {
++    const CMD: &str = "selection.mergeShades";
++    let groups = groups(s.doc()?, &s.selection());
++    let keep: Option<Vec<Option<String>>> = parse(CMD, p, "keep")?;
++    if keep.as_ref().is_some_and(|list| list.len() != groups.len()) {
++        return Err(bad(CMD, "Expected one choice per group"));
++    }
++    let mut changed = 0;
++    for (i, group) in groups.into_iter().enumerate() {
++        let color = if let Some(list) = &keep {
++            let Some(hex) = &list[i] else { continue };
++            group.iter().find(|s| s.color.to_css_hex().eq_ignore_ascii_case(hex)).ok_or_else(|| bad(CMD, "Choose a shade in this group"))?.color
++        } else {
++            group[0].color
++        };
++        for shade in group {
++            if shade.color == color {
++                continue;
++            }
++            for mut row in shade.paints {
++                if let PaintKind::Solid { color: old } = &mut row.paint.kind {
++                    *old = color.with_alpha(old.a);
++                    replace_paint(s, &row.targets, &row.paint)?;
++                    changed += row.targets.len();
++                }
++            }
++        }
++    }
++    Ok(json!({"changed": changed}))
++}
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index dbe624a..8c7a1cf 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -481,6 +481,7 @@ impl FigApp {
+         menus::popups(self, &ctx);
+         variable_ui::picker(self, &ctx);
+         style_picker::show(self, &ctx);
++        crate::selection_colors::merge::show(self, &ctx);
+         crate::component_panel::prop_edit_window(self, &ctx);
+         crate::layout_panel::show(self, &ctx);
+         crate::right::show_stroke_settings(self, &ctx);
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 0a7a13a..b826a39 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -749,6 +749,7 @@ pub struct UiState {
+     pub style_picker: Option<style_picker::Picker>,
+     /// The style picker's popover while it is open (its place survives a drag).
+     pub style_picker_popover: Option<popover::Popover>,
++    pub(crate) merge_shades: Option<selection_colors::merge::Merge>,
+     /// The Edit property window of a component set's variant property, while it is open.
+     pub prop_edit: Option<component_panel::PropEdit>,
+     /// The auto layout section's settings popover (strokes, stacking, baselines), the gap row's
+@@ -954,6 +955,7 @@ impl Default for UiState {
+             color_profile: None,
+             style_picker: None,
+             style_picker_popover: None,
++            merge_shades: None,
+             prop_edit: None,
+             layout_settings: None,
+             layout_settings_button: None,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 782d86c..ca1b318 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -164,6 +164,7 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+                 copy_link(app, id);
+             }
+         }
++        "selection.mergeShades" => crate::selection_colors::merge::open(app, Rect::NOTHING),
+         "edit.findReplace" => app.ui.find = Some((String::new(), String::new())),
+         // The Actions palette invokes commands without parameters. These values are edited in
+         // Preferences; sending an empty object would either fail or silently reset a preference.
+diff --git a/crates/ui-egui/src/panels/selection_colors.rs b/crates/ui-egui/src/panels/selection_colors.rs
+index e99b197..cc4fb23 100644
+--- a/crates/ui-egui/src/panels/selection_colors.rs
++++ b/crates/ui-egui/src/panels/selection_colors.rs
+@@ -1,6 +1,8 @@
+ //! Selection colors lives below Effects. A picker edits frozen paint slots, so color groups
+ //! merging while scrubbing cannot accidentally recolor other objects.
+ 
++pub(crate) mod merge;
++
+ use std::sync::Arc;
+ 
+ use egui::{Id, Ui};
+@@ -79,7 +81,13 @@ pub fn section(app: &mut FigApp, ui: &mut Ui, doc: &Arc<Document>, ids: &[NodeId
+         return;
+     }
+     let t = Tokens::get(ui.ctx());
+-    widgets::section_header(ui, tr("Selection colors"), &[], false);
++    let header = egui::Rect::from_min_size(ui.next_widget_position(), egui::vec2(ui.available_width(), 40.0));
++    let show_merge = colors.len() > 1 && !interacting && (ui.rect_contains_pointer(header) || app.ui.merge_shades.is_some());
++    let actions = [(Icon::Blend, tr("Merge shades"))];
++    let (clicked, response) = widgets::section_header_resp(ui, tr("Selection colors"), if show_merge { &actions } else { &[] }, false);
++    if clicked.is_some() {
++        merge::open(app, response.rect);
++    }
+     // Bound the panel's height; a document with many distinct colors stays scrollable.
+     let scrub_key = Id::unique("selection_color_scrub");
+     if !interacting {
+diff --git a/crates/ui-egui/src/panels/selection_colors/merge.rs b/crates/ui-egui/src/panels/selection_colors/merge.rs
+new file mode 100644
+index 0000000..40620ed
+--- /dev/null
++++ b/crates/ui-egui/src/panels/selection_colors/merge.rs
+@@ -0,0 +1,134 @@
++use std::sync::Arc;
++
++use egui::{Context, Layout, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
++use figcraft_color::Color;
++use figcraft_doc::{Document, NodeId};
++use figcraft_engine::selection_colors::shades;
++use serde_json::json;
++
++use crate::a11y::Tip;
++use crate::i18n::{tr, trn};
++use crate::icons::{self, Icon};
++use crate::popover::{self, Hold, Open, Popover};
++use crate::theme::{Tokens, doc_c32};
++use crate::{FigApp, widgets};
++
++struct Group {
++    colors: Vec<Color>,
++    keep: usize,
++    enabled: bool,
++}
++
++pub(crate) struct Merge {
++    popover: Popover,
++    anchor: Rect,
++    doc: Arc<Document>,
++    ids: Vec<NodeId>,
++    groups: Vec<Group>,
++}
++
++pub(crate) fn open(app: &mut FigApp, anchor: Rect) {
++    if app.ui.merge_shades.take().is_some() {
++        return;
++    }
++    let Ok(ds) = app.session.ds() else { return };
++    if ds.interaction.is_some() {
++        return;
++    }
++    let groups = shades::groups(&ds.doc, &ds.selection);
++    if groups.is_empty() {
++        app.toast(tr("No similar shades in the selection"));
++        return;
++    }
++    app.ui.merge_shades = Some(Merge {
++        popover: Popover::new("merge_shades", tr("Merge shades")).width(264.0),
++        anchor,
++        doc: ds.doc.clone(),
++        ids: ds.selection.clone(),
++        groups: groups
++            .into_iter()
++            .map(|group| Group { colors: group.into_iter().map(|shade| shade.color).collect(), keep: 0, enabled: true })
++            .collect(),
++    });
++}
++
++fn row(ui: &mut Ui, group: &mut Group) {
++    let t = Tokens::get(ui.ctx());
++    ui.horizontal(|ui| {
++        let count = trn("{n} similar shades", group.colors.len(), &[]);
++        ui.allocate_ui(vec2(ui.available_width() - 80.0, widgets::FIELD_H), |ui| {
++            if widgets::checkbox(ui, group.enabled, &count) {
++                group.enabled = !group.enabled;
++            }
++        });
++        ui.with_layout(Layout::right_to_left(egui::Align::Center), |ui| {
++            widgets::label(ui, &group.colors[group.keep].to_css_hex(), if group.enabled { t.text } else { t.text_tertiary });
++        });
++    });
++    ui.add_enabled_ui(group.enabled, |ui| {
++        ui.horizontal_wrapped(|ui| {
++            ui.spacing_mut().item_spacing = vec2(10.0, 8.0);
++            for (i, &color) in group.colors.iter().enumerate() {
++                let hex = color.to_css_hex();
++                let (rect, response) = ui.allocate_exact_size(vec2(30.0, 30.0), egui::Sense::click());
++                let response = response.tip(&hex);
++                crate::a11y::radio(&response, &hex, group.keep == i);
++                ui.painter().rect_filled(rect, 4, doc_c32(ui.ctx(), color));
++                if color.luminance() > 0.85 {
++                    ui.painter().rect_stroke(rect, 4, Stroke::new(1.0, t.border), StrokeKind::Inside);
++                }
++                if response.clicked() {
++                    group.keep = i;
++                }
++                if group.keep == i {
++                    let ink = if color.luminance() > 0.18 { egui::Color32::BLACK } else { egui::Color32::WHITE };
++                    icons::paint(ui.painter(), rect.shrink(7.0), Icon::Check, ink);
++                }
++                if group.keep == i || response.hovered() || response.has_focus() {
++                    let stroke = Stroke::new(1.5, if group.keep == i { t.accent } else { t.border_strong });
++                    ui.painter().rect_stroke(rect.expand(3.0), 7, stroke, StrokeKind::Inside);
++                }
++            }
++        });
++    });
++}
++
++pub(crate) fn show(app: &mut FigApp, ctx: &Context) {
++    let Some(mut state) = app.ui.merge_shades.take() else { return };
++    let Ok(ds) = app.session.ds() else { return };
++    if ds.selection != state.ids || !Arc::ptr_eq(&ds.doc, &state.doc) || ds.interaction.is_some() || app.ui.right_tab == crate::RightTab::Inspect {
++        return;
++    }
++    let screen = ctx.content_rect();
++    let panel = app.ui.right_panel_rect.unwrap_or(screen);
++    let y = if state.anchor.is_positive() { state.anchor.top() } else { screen.top() + 96.0 };
++    let open = if app.ui.mirrored { Open::AnchorMirrored(pos2(panel.right() + 12.0, y)) } else { Open::Anchor(pos2(panel.left() - 12.0, y)) };
++    let mut apply = false;
++    let mut cancel = false;
++    let hold = Hold { rects: &[state.anchor], escape: false };
++    let closed = state.popover.show(ctx, open, hold, |ui| {
++        let t = Tokens::get(ctx);
++        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
++        widgets::label(ui, tr("Choose a shade to keep in each group."), t.text_secondary);
++        egui::ScrollArea::vertical().max_height((popover::max_height(screen) - 140.0).clamp(72.0, 340.0)).show(ui, |ui| {
++            for (i, group) in state.groups.iter_mut().enumerate() {
++                if i > 0 {
++                    ui.separator();
++                }
++                ui.push_id(i, |ui| row(ui, group));
++                ui.add_space(4.0);
++            }
++        });
++        ui.separator();
++        ui.allocate_ui_with_layout(vec2(ui.available_width(), widgets::FIELD_H), Layout::right_to_left(egui::Align::Center), |ui| {
++            apply = widgets::button(ui, tr("Merge shades"), true, state.groups.iter().any(|g| g.enabled)).clicked();
++            cancel = widgets::button(ui, tr("Cancel"), false, true).clicked();
++        });
++    });
++    if apply {
++        let keep: Vec<_> = state.groups.iter().map(|g| g.enabled.then(|| g.colors[g.keep].to_css_hex())).collect();
++        app.run("selection.mergeShades", json!({"keep": keep}));
++    } else if !closed && !cancel {
++        app.ui.merge_shades = Some(state);
++    }
++}
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index e79020e..cac0da0 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -455,6 +455,9 @@ fn key_event(app: &mut FigApp, key: Key, physical: Option<Key>, m: Modifiers, re
+     if key == Key::Escape && crate::proto_panel::close_editor(ctx) {
+         return true;
+     }
++    if key == Key::Escape && app.ui.merge_shades.take().is_some() {
++        return true;
++    }
+     if key == Key::Escape && crate::selection_spacing::cancel(app, ctx) {
+         return true;
+     }

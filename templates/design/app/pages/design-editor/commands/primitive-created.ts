@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import type * as Y from "yjs";
 
 import {
+  adoptPendingTextCapture,
   armPendingTextCapture,
   beginTextEditForOwner,
   failPendingTextCapture,
@@ -10,6 +11,7 @@ import {
   isPendingTextRequestLive,
   isPendingTextWriteInFlight,
   onPendingTextCaptureCancel,
+  pendingTextCaptureSettled,
 } from "@/components/design/design-canvas/pending-text-capture";
 import { PENDING_TEXT_EDIT_TIMEOUT_MS } from "@/components/design/design-canvas/pending-text-edit";
 import type { ElementInfo } from "@/components/design/types";
@@ -182,9 +184,22 @@ export function runPrimitiveCreated(
   pendingTextEditNodeIdRef.current = null;
   if (textNodeId) {
     pendingEmptyTextEditRef.current?.cancel();
-    const capture = armPendingTextCapture({ owner: screenId });
-    capture.bind(textNodeId);
-    beginTextEditForOwner(screenId, textNodeId, { afterPointerGesture: true });
+    // The request-time capture may already have settled the creation (typed
+    // Escape committed it, empty Escape canceled it) while the insert effect
+    // was still in flight. Arm no duplicate session over it; the cleanup
+    // teardown below still runs (immediately, via the settled tombstone) so
+    // an empty canceled node is removed.
+    const settled = pendingTextCaptureSettled(screenId, textNodeId);
+    let capture: ReturnType<typeof armPendingTextCapture> | null = null;
+    if (!settled) {
+      capture =
+        adoptPendingTextCapture(screenId, textNodeId) ??
+        armPendingTextCapture({ owner: screenId });
+      capture.bind(textNodeId);
+      beginTextEditForOwner(screenId, textNodeId, {
+        afterPointerGesture: true,
+      });
+    }
     let abandoned = false;
     let canceledByPendingOwner = false;
     let cleanedUp = false;
@@ -192,7 +207,7 @@ export function runPrimitiveCreated(
       if (cleanedUp) return;
       if (isPendingTextWriteInFlight(screenId, textNodeId)) return;
       cleanedUp = true;
-      capture.cancel();
+      capture?.cancel();
       removeEmptyTextNodeWithRetry(screenId, textNodeId);
     };
     // Pointer-away (and Escape/undo/supersede) stands this creation's request
@@ -215,47 +230,51 @@ export function runPrimitiveCreated(
       },
       { kind: "cleanup" },
     );
-    const cancel = scheduleBeginTextEditForScreen(screenId, textNodeId, {
-      boardFileId,
-      afterPointerGesture: true,
-      isAbandoned: () =>
-        abandoned ||
-        !isPendingTextRequestLive(screenId, textNodeId) ||
-        isPendingTextDeliveryInFlight(screenId, textNodeId),
-      onExhausted: (finalStatus) => {
-        if (canceledByPendingOwner) return;
-        const pending = pendingEmptyTextEditRef.current;
-        if (!pending || pending.nodeId !== textNodeId || pending.settled) {
-          return;
-        }
-        pending.settled = true;
-        if (!abandoned && isTextEditSessionOutcome(finalStatus)) return;
-        if (finalStatus === "node-missing") {
-          if (failPendingTextCapture(screenId, textNodeId) === "write-queued") {
+    if (!settled) {
+      const cancel = scheduleBeginTextEditForScreen(screenId, textNodeId, {
+        ...(boardFileId !== undefined ? { boardFileId } : {}),
+        afterPointerGesture: true,
+        isAbandoned: () =>
+          abandoned ||
+          !isPendingTextRequestLive(screenId, textNodeId) ||
+          isPendingTextDeliveryInFlight(screenId, textNodeId),
+        onExhausted: (finalStatus) => {
+          if (canceledByPendingOwner) return;
+          const pending = pendingEmptyTextEditRef.current;
+          if (!pending || pending.nodeId !== textNodeId || pending.settled) {
             return;
           }
-        }
-        if (isPendingTextRequestLive(screenId, textNodeId)) return;
-        if (finalStatus === "no-iframe" || finalStatus === "no-reply") {
-          console.warn(
-            `[design] text edit never reached a surface for ${screenId}/${textNodeId} (${finalStatus})`,
-          );
-        }
-        cleanUpIfUntouched();
-      },
-    });
-    pendingEmptyTextEditRef.current = {
-      screenId,
-      nodeId: textNodeId,
-      cancel: () => {
-        canceledByPendingOwner = true;
-        cancel();
-        window.setTimeout(() => {
+          pending.settled = true;
+          if (!abandoned && isTextEditSessionOutcome(finalStatus)) return;
+          if (finalStatus === "node-missing") {
+            if (
+              failPendingTextCapture(screenId, textNodeId) === "write-queued"
+            ) {
+              return;
+            }
+          }
           if (isPendingTextRequestLive(screenId, textNodeId)) return;
+          if (finalStatus === "no-iframe" || finalStatus === "no-reply") {
+            console.warn(
+              `[design] text edit never reached a surface for ${screenId}/${textNodeId} (${finalStatus})`,
+            );
+          }
           cleanUpIfUntouched();
-        }, PENDING_TEXT_EDIT_TIMEOUT_MS);
-      },
-      settled: false,
-    };
+        },
+      });
+      pendingEmptyTextEditRef.current = {
+        screenId,
+        nodeId: textNodeId,
+        cancel: () => {
+          canceledByPendingOwner = true;
+          cancel();
+          window.setTimeout(() => {
+            if (isPendingTextRequestLive(screenId, textNodeId)) return;
+            cleanUpIfUntouched();
+          }, PENDING_TEXT_EDIT_TIMEOUT_MS);
+        },
+        settled: false,
+      };
+    }
   }
 }

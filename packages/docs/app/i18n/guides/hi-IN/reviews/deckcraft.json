@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "DeckCraft की समीक्षा: क्या यह 2027 में PowerPoint की जगह ले सकता है?"
+    },
+    "rev:deckcraft:edition": {
+      "h": "f0fd76c5043c",
+      "t": "दिसंबर 2026 में जाँचा गया। फ़ाइल और स्पीड ग्रेड उस वेब संस्करण के लिए हैं जिसे Get इंस्टॉल करता है।"
+    },
+    "rev:deckcraft:choice": {
+      "h": "2dec089f6d2f",
+      "t": "Microsoft PowerPoint का एक मुफ़्त, ओपन-सोर्स विकल्प"
+    },
+    "rev:deckcraft:reason": {
+      "h": "34e5ffbf01e2",
+      "t": "DeckCraft में टैब और स्पीकर नोट्स वहीं मिलते हैं जहाँ PowerPoint के उपयोगकर्ता उन्हें देखने की उम्मीद करते हैं। **अपनी स्लाइड्स के साथ रिहर्सल करें**, क्योंकि फ़ॉन्ट और ऐनिमेशन बदल सकते हैं।"
+    },
+    "rev:deckcraft:headline": {
+      "h": "41d12b489e98",
+      "t": "क्या PowerPoint इस्तेमाल करने वालों को DeckCraft जाना-पहचाना लगेगा?"
+    },
+    "rev:deckcraft:body": {
+      "h": "b24e021fb6d8",
+      "t": "**स्लाइड सॉर्टर PowerPoint जैसा ही काम करता है।** स्लाइडों को क्रम में खींचें, फिर किसी स्लाइड को खोलकर उसका शीर्षक संपादित करें या नीचे वक्ता नोट्स जोड़ें।"
+    },
+    "rev:deckcraft:result": {
+      "h": "d5d76af82f34",
+      "t": "यदि आपके पास बीस के बजाय दस मिनट हों, तो वे स्लाइड छिपा दें जिन्हें आप छोड़ सकते हैं। वे लंबे भाषण के लिए डेक में बनी रहेंगी।"
+    },
+    "rev:deckcraft:snag": {
+      "h": "89cf60aa50c8",
+      "t": "**कुछ स्लाइड प्रस्तुत करने वाले कंप्यूटर पर अलग दिखीं, भले ही संपादन PowerPoint में वापस आ गए।**"
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "सुविधाएँ"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft केवल कुछ PowerPoint एनिमेशन का समर्थन करता है।** एक-एक करके बनने वाली स्लाइडों के चरण खो सकते हैं।\n\nDeckCraft एक MCP सर्वर सूचीबद्ध करता है जो कोडिंग एजेंट को स्लाइड संपादित करने देता है। PowerPoint मैक्रो के लिए आपको अभी भी PowerPoint की ज़रूरत होगी क्योंकि DeckCraft .pptm फ़ाइलें नहीं खोल सकता।"
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "ecb440232039",
+      "t": "DeckCraft उन वार्ताओं के लिए उपयुक्त है जिन्हें आप स्वयं लिखते हैं। कंपनी टाइपफ़ेस के लिए, फ़ॉन्ट इंस्टॉल होने के साथ Mac ऐप इस्तेमाल करें।\n\n**वीडियो, जटिल एनिमेशन या ऐसे चार्टों के लिए PowerPoint रखें जिन्हें सहकर्मी को अद्यतन करना है।** चार्ट ठीक दिख सकता है जबकि उसने अपना डेटा खो दिया है।"
+    },
+    "rev:deckcraft:feedback": {
+      "h": "615e661943df",
+      "t": "यहाँ उद्धृत GitHub इश्यू उन समस्याओं का वर्णन करते हैं जिनका सामना लोगों ने किया। इन्हें उपयोगकर्ता प्रतिक्रिया के ग्रेड में शामिल नहीं किया जाता।"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft अपनी प्रस्तुतियाँ खुद लिखने वाले लोगों के लिए एक मुफ़्त, ओपन-सोर्स एडिटर है। इसमें टैब, थंबनेल और स्पीकर नोट्स वहीं मिलते हैं जहाँ PowerPoint में होते हैं। प्रस्तुति में वीडियो और जटिल ऐनिमेशन के लिए अभ्यास ज़रूरी है, और वेब संस्करण आपके कंप्यूटर पर इंस्टॉल किए गए फ़ॉन्ट इस्तेमाल नहीं कर सकता।"
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "daf140be2341",
+      "t": "**DeckCraft** स्लाइड्स और स्पीकर नोट्स को वहीं रखता है जहाँ PowerPoint उपयोगकर्ता उम्मीद करते हैं। प्रस्तुत करने से पहले पूर्वाभ्यास करें, खासकर यदि डेक कस्टम फ़ॉन्ट या एनिमेशन का उपयोग करता है।"
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "5574ede02ceb",
+      "t": "**रोज़मर्रा के बदलावों के लिए ज़्यादा खोजने की ज़रूरत नहीं पड़ती।** आप स्लाइड पर ही शीर्षक दोबारा लिख सकते हैं और स्लाइड सॉर्टर में प्रस्तुति का क्रम बदल सकते हैं।"
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**बोलने के नोट्स पास ही रहते हैं।** लिखते समय वे स्लाइड के ठीक नीचे दिखते हैं, इसलिए आप लंबी व्याख्या को स्क्रीन से हटाकर नोट्स में रख सकते हैं।"
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "212ebd1a767f",
+      "t": "**आप बिना खाते या सब्सक्रिप्शन के काम कर सकते हैं।** डेस्कटॉप ऐप Mac, Windows और Linux पर ऑफ़लाइन काम करता है। इसमें AI असिस्टेंट पहले से शामिल नहीं है।"
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "b8bd65ba52ae",
+      "t": "**कंपनी के फ़ॉन्ट बदल सकते हैं।** यहाँ इंस्टॉल किया गया वर्शन आपके कंप्यूटर के फ़ॉन्ट इस्तेमाल नहीं कर सकता। Mac के लिए DeckCraft ऐसा कर सकता है।"
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "03d9d9b64fe4",
+      "t": "**एम्बेडेड डेटा वाला चार्ट संपादित करने से उसकी Excel वर्कबुक हट सकती है।** DeckCraft के अपने परीक्षणों में चार्ट संपादित करने के बाद एम्बेडेड डेटा गायब मिला।"
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "951d4365636e",
+      "t": "**क्रैश, न चलने वाले वीडियो और दर्शक स्क्रीन पर स्पीकर नोटों की सूचना मिली है।**"
+    },
+    "rev:deckcraft:v.bad[3]": {
+      "h": "252e6cb76583",
+      "t": "**आपको फ़ाइल सहेजना याद रखना होगा।** क्रैश के बाद DeckCraft काम वापस ला सकता है, लेकिन काम करते समय अपने आप सहेजता नहीं है।"
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "DeckCraft में यात्रा की स्लाइडशो, बाईं ओर स्लाइडों के थंबनेल और बीच में खुली शीर्षक स्लाइड"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft में NASA आवरण स्लाइड।"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft सॉर्टर मनगढंत फ़ेरी स्लाइडों को नए क्रम में व्यवस्थित करता हुआ।"
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "c6e1226f791d",
+      "t": "प्रेज़ेंटर विंडो, हैंडआउट प्रिंटिंग, PDF विकल्प और फ़ॉन्ट बदलने पर हमारे नोट्स Mac ऐप के लिए हैं। DeckCraft 0.21.0 वेब परीक्षण के लिए, हमने Mac पर हेडलेस Chromium में वेब ऐप को स्थानीय रूप से चलाया। हमने एक ही शब्दों में HTML और सादा टेक्स्ट दिया, पहले एक खाली टेक्स्ट बॉक्स में और फिर शीर्षक चुनकर। HTML में बोल्ड और इटैलिक टेक्स्ट, एक लिंक और दो बुलेट पॉइंट शामिल थे। हमने परिणाम स्क्रीन पर जाँचे, किसी सहेजी गई वेब फ़ाइल में नहीं। Mac ऐप में, हमने HTML और सादे टेक्स्ट के साथ रिच टेक्स्ट भी दिया, खाली टेक्स्ट बॉक्स में पेस्ट किया और सहेजी गई फ़ाइलों की जाँच की। राइट-क्लिक Paste के बाद, हमने ऐप बंद किया और प्रेज़ेंटेशन दोबारा खोला। वीडियो वेब एडिटर में सादा टेक्स्ट दिखाता है। केवल अंग्रेज़ी मेन्यू DeckCraft 0.20 के लिए हैं।"
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।"
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "89b8ea548bc2",
+      "t": "23 दिसंबर, 2026 को हमने PowerPoint for Mac 16.118 में मैक्रो, फ़ॉन्ट बदलने और हैंडआउट प्रिंट करने की कोशिश की। 24 दिसंबर को हमने वहाँ एक तस्वीर और चार्ट जोड़ा। Google की PowerPoint से तुलना से पुष्टि होती है कि लोग SharePoint या OneDrive पर मिलकर डेक संपादित कर सकते हैं। हमने खुद यह आज़माया नहीं।"
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "हमने जिन 12 महीनों की जाँच की, उनमें से हर महीने Homebrew पर PowerPoint for Mac का नया संस्करण सूचीबद्ध था।"
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "56024dd3216f",
+      "t": "DeckCraft के वेब संस्करण ने प्रकाशित 19 PowerPoint फ़ाइलों में से 12 के साथ तीनों चरण पूरे किए: DeckCraft में 12 सही दिखीं, हमारी एडिट के साथ सभी 19 PowerPoint में खुलीं, और PowerPoint में 18 कॉपियाँ सही दिखीं।"
+    },
+    "rev:deckcraft:method[5][0]": {
+      "h": "205a8c521444",
+      "t": "हर डेक की पाँच स्लाइड की तस्वीरों को दो AI मॉडल ने परखा, हर स्लाइड को नहीं। जहाँ उनकी राय अलग थी, वहाँ तीसरे मॉडल ने फ़ैसला किया। असफल हुए सात डेक में से दो सिर्फ़ एक तस्वीर की वजह से असफल हुए, जिसका फ़ैसला 2 के मुकाबले 1 था। हमने 20 डेक लेने की योजना बनाई थी, लेकिन तस्वीरों के अधिकार और निजी जानकारी की जाँच में बहुत कम डेक पास हुए। वेब संस्करण ने कुछ इंस्टॉल किए गए फ़ॉन्ट, जैसे Arial, बदल दिए। हमारे परीक्षण में उसका Rescan Installed Fonts बटन कुछ भी लोड नहीं कर पाया। सिर्फ़ अलग फ़ॉन्ट दिखना गलती नहीं माना गया, और हम यह पता नहीं लगा सके कि फ़ॉन्ट की वजह से कोई डेक असफल हुआ था या नहीं।"
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "प्रस्तुति वापस भेजने से पहले मुझे क्या जाँचना चाहिए?"
+    },
+    "rev:deckcraft:compat.body": {
+      "h": "0179455dd769",
+      "t": "**अपने सहकर्मी से चार्ट में एक संख्या बदलने को कहें।** स्प्रेडशीट हट जाने पर भी चार्ट सही दिख सकता है, जबकि अब कोई उसे अपडेट नहीं कर पाएगा।"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "एम्बेड की गई वर्कबुक के लिए DeckCraft के परीक्षण"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या लेकर आते हैं"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "195ac04782c2",
+      "t": "**चार्ट संपादित करने से उसकी लिंक की गई Excel वर्कबुक हट सकती है।**"
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "5481e0f8ba0f",
+      "t": "19 में से 12 दोनों ऐप्स में सही लग रहे थे"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "8f0ffaa2ecb7",
+      "t": "सभी 19 डेक ने हमारा संपादन रखा, और 18 PowerPoint में वापस सही दिखे। 19 में से सात DeckCraft के अपने वेब एडिटर में अलग दिखे।"
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "c0a3d0212a5c",
+      "t": "चार्ट डेटा खो सकता है"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "02f330649228",
+      "t": "DeckCraft के अपने परीक्षणों में, चार्ट संपादित करने से **अंतर्निहित Excel वर्कबुक हट सकती है**, जिससे साथी नंबर नहीं बदल पाते।"
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "खुलती हैं, लेकिन कुछ चीज़ें खो जाती हैं"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "7107d74f860e",
+      "t": "**एनिमेशन और लिंक खो सकते हैं।** महत्वपूर्ण .ppt फ़ाइलों को पहले PowerPoint में .pptx में बदलें।"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "क्या मैं लाइव प्रस्तुति के लिए DeckCraft पर भरोसा कर सकता हूँ?"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "e28bdbc07153",
+      "t": "**एक प्रस्तुतकर्ता ने अपने श्रोता डिस्प्ले पर अपने स्पीकर नोट्स देखे।** DeckCraft नोट्स को अलग विंडो में खोलता है, इसलिए स्क्रीन साझा करते समय उसका स्थान मायने रखता है।\n\nआपको स्लाइड संक्रमण PowerPoint जैसी ही टैब पर मिलेंगे, लेकिन कुछ DeckCraft में अलग दिखते हैं।\n\nDeckCraft 64 एनीमेशन प्रभाव सूचीबद्ध करता है और WMV वीडियो का समर्थन नहीं करता। उपयोगकर्ताओं ने Touch Bar वाले MacBook Pro पर क्रैश और Linux पर न शुरू होने वाले वीडियो की सूचना दी।"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "NASA स्लाइड के ऊपर PowerPoint for Mac का Transitions टैब"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "NASA स्लाइड के ऊपर DeckCraft का Transitions टैब"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA और STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "Touch Bar के साथ क्रैश"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "Linux पर वीडियो"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "साझा स्क्रीन पर नोट्स"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "ऐनिमेशन इफ़ेक्ट"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "वीडियो और प्रस्तुतकर्ता दृश्य"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "7c18f7133c10",
+      "t": "क्या मेरी PowerPoint हेडिंग फिर भी समा जाएँगी?"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "c0db9cc621f6",
+      "t": "**अलग फॉन्ट शीर्षक को दूसरी पंक्ति में धकेल सकता है।** स्लाइड सॉर्टर आपको भीड़-भाड़ वाले शीर्षकों को पहचानने में मदद करता है, लेकिन छोटे लेबलों की जाँच के लिए जूम इन करें।\n\nवैकल्पिक Flag overflow mod उस टेक्स्ट को खोजता है जो अपने बॉक्स से बाहर निकल जाता है। किसी परिणाम पर क्लिक करने से आप सीधे उस स्लाइड पर पहुँच जाएँगे और बॉक्स चुना हुआ दिखेगा।\n\nDeckCraft चेतावनी देता है कि अरबी या हिब्रू अक्षर बॉक्स के रूप में दिखाई दे सकते हैं। Mac पर, अलग डेस्कटॉप ऐप इंस्टॉल किए गए फॉन्टों का उपयोग करता है, हालाँकि एक उपयोगकर्ता को अरबी टाइपफेस में फिर भी परेशानी हुई थी।"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "PowerPoint for Mac में NASA प्रस्तुति थंबनेल की ग्रिड के रूप में"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft में NASA प्रस्तुति थंबनेल की ग्रिड के रूप में"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA और STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "पहचाना न गया फ़ॉन्ट"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft के वेब फ़ॉन्ट और भाषा समर्थन"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "37bd714e1f36",
+      "t": "मौजूदा डेक का मैं कितना हिस्सा फिर से इस्तेमाल कर सकता हूँ?"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "d11bca60baa6",
+      "t": "**वेब संस्करण सादा टेक्स्ट पेस्ट करता है।** Command-V बोल्ड, लिंक और बुलेट हटा देता है।\n\n**Mac ऐप Command-V या राइट-क्लिक Paste के साथ बोल्ड और इटैलिक बनाए रखता है**, लेकिन लिंक और बुलेट सामान्य टेक्स्ट बन जाते हैं।"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "PowerPoint for Mac में NASA स्लाइड पर चुना हुआ टेक्स्ट बॉक्स"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "DeckCraft में NASA स्लाइड पर चुना हुआ टेक्स्ट बॉक्स"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA और STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "Paste बटन"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "तस्वीरें पेस्ट करना"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "विंडो के बीच कॉपी करना"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "क्या मैं DeckCraft अपनी भाषा में इस्तेमाल कर सकता हूँ?"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "2c8d79426837",
+      "t": "आप दूसरी भाषाओं में स्लाइड लिख सकते हैं, लेकिन हमने जिस रिलीज़ की जाँच की उसमें मेनू सिर्फ़ अंग्रेज़ी में थे। बाद की रिलीज़ के लिए कोड में जर्मन जोड़ा जा चुका है।"
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "DeckCraft 0.20 में भाषाएँ"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "क्या DeckCraft ऑफ़लाइन काम करता है?"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "हाँ, डेस्कटॉप ऐप ऑफ़लाइन काम करता है। ब्राउज़र वर्शन आपके कंप्यूटर के फ़ॉन्ट इस्तेमाल नहीं कर सकता और इसमें अपने केवल दो फ़ॉन्ट हैं, इसलिए अरबी और हिब्रू जैसी लिपियाँ डिब्बों के रूप में दिख सकती हैं।"
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "DeckCraft में भाषा से जुड़ी कमियों की सूची"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "क्या DeckCraft पुरानी .ppt फ़ाइलें खोल सकता है?"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "हाँ, लेकिन नई फ़ाइलों की तुलना में इनमें ज़्यादा चीज़ें गायब हो जाती हैं, जिनमें ऐनिमेशन और लिंक भी शामिल हैं। ज़रूरी फ़ाइलों को पहले PowerPoint में बदलें और उनकी कॉपी पर काम करें।"
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": ".ppt फ़ाइलों से DeckCraft में क्या छूट जाता है"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "0808b9fef99b",
+      "t": "**साधारण लैपटॉप पर चलना** और स्क्रिप्ट के जरिए एडिट करने का विकल्प।"
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "39e3d95a6bdc",
+      "t": "**निजी प्रेजेंटर नोट्स।** एक GitHub रिपोर्ट में साझा स्क्रीन पर नोट्स दिखने का जिक्र है। इसे ऊपर की गिनती में शामिल नहीं किया गया है।"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "मुझे कमज़ोर लैपटॉप पर हर समय पावरपॉइंट प्रस्तुतियाँ देनी पड़ती हैं और मैं कह सकता हूँ कि Deckcraft, LibreOffice से कहीं बेहतर चलता है"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft के लिए धन्यवाद, और CLI को स्क्रिप्ट करना इतना आसान बनाने के लिए भी धन्यवाद।"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "जब मैं प्रेज़ेंटर मोड में प्रस्तुति देता हूँ और केवल स्लाइडों वाली स्क्रीन साझा करता हूँ, तो साझा स्क्रीन पर प्रेज़ेंटर नोट्स की विंडो भी दिखाई देती है"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "943ecd89c86e",
+      "t": "DeckCraft PPTX फ़ाइलें खोलता और सहेजता है, लेकिन संपादन से एम्बेडेड चार्ट डेटा और कुछ एनिमेशन खो सकते हैं।"
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "बारी-बारी से DeckCraft फ़ाइल में बदलाव करें।"
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "DeckCraft PPTM फ़ाइलों का समर्थन नहीं करता।"
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "लगातार आने वाली स्लाइडों को एक जैसी संरचना देने के लिए DeckCraft में स्लाइड लेआउट इस्तेमाल करें।"
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "8b437225fd84",
+      "t": "DeckCraft आपके नोट्स अलग विंडो में खोलता है। शुरू करने से पहले इसे अपनी स्क्रीन पर ले जाएँ।"
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "9145eac147fd",
+      "t": "आप PDF में वक्ता के नोट्स शामिल कर सकते हैं।"
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "बिना मिटाए किसी स्लाइड को प्रस्तुति से हटाने के लिए उसे DeckCraft में छिपाएँ।"
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "a3126e4eb830",
+      "t": "लेआउट चुनें और खुलने वाले व्यूअर में प्रिंट करना पूरा करें।"
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "DeckCraft में किसी स्लाइड पर टिप्पणी करें।"
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "66b2b0c29ef1",
+      "t": "कुछ प्रभाव DeckCraft में अलग दिखते हैं।"
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "f419f559bfe9",
+      "t": "DeckCraft एक बार में एक टाइपफ़ेस बदलता है, इसलिए छोटे लेबलों को अलग बदलाव चाहिए।"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal में डेस्कटॉप PowerPoint शामिल है। इसकी कीमत $9.99 प्रति माह या $99.99 प्रति वर्ष है। **PowerPoint on the web मुफ़्त है।** दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint के विकल्पों की तुलना करें"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac में खुली NASA की गैलेक्सी स्लाइड, ऊपर रिबन और बाईं ओर थंबनेल"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac में NASA की प्रस्तुति की गैलेक्सी स्लाइड, ऊपर रिबन, बाईं ओर थंबनेल और नीचे नोट्स के साथ।"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac में NASA प्रस्तुति का कवर।"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac में चुनी हुई गैलेक्सी स्लाइड का शीर्षक, रिबन में उसका फ़ॉन्ट दिख रहा है।"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac में NASA डेक की सभी 31 स्लाइडों का ग्रिड।"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac में Transitions टैब, गैलेक्सी स्लाइड के लिए Fade चुना हुआ है।"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint फ़ाइलें खोलने वाले पूरे मुफ़्त ऑफ़िस सूट के लिए"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone या iPad पर शानदार प्रस्तुतियों के लिए"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "19 फ़ाइलों के नतीजे स्पष्ट थे।"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "दोनों में तस्वीरें और चार्ट जोड़े जा सकते हैं। PowerPoint for Mac में नंबर बदलने पर चार्ट अपडेट हुआ। DeckCraft में उसके मूल डेटा को एडिट करने का सपोर्ट कुछ हद तक ही है।"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "दोनों में थीम या स्लाइड मास्टर से पूरे डेक के रंग, फ़ॉन्ट और लेआउट सेट किए जा सकते हैं।"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "दोनों में शेप के अंदर टाइप किया जा सकता है, उन्हें अलाइन किया जा सकता है और तय किया जा सकता है कि कौन-सी शेप आगे रहे।"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "दोनों में टेबल जोड़ी जा सकती है और उसकी सेल सीधे स्लाइड पर एडिट की जा सकती हैं।"
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft सॉर्टर मनगढंत फ़ेरी स्लाइडों को नए क्रम में व्यवस्थित करता हुआ।"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft के वेब एडिटर में NASA डेक की स्लाइड 7, जिसमें शीर्षक और बुलेट फिर से लिपटे हुए और अभी भी पढ़ने योग्य"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft की अंतर्निहित Northern Lights डेक Slide Sorter में दिखाई गई है। Flag overflow में एक टेक्स्ट बॉक्स सूचीबद्ध है जो बहुत लंबा है, यह स्लाइड 1 पर है। उस पर क्लिक करने से वह स्लाइड खुलती है और वही उपशीर्षक चुना हुआ दिखता है, जिसकी दूसरी पंक्ति बॉक्स के नीचे है। फिर स्लाइडें वापस आ जाती हैं।"
+    },
+    "rev:deckcraft:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**बहुत लंबे डेक का PDF सबसे जल्दी PowerPoint ने बनाया, Open Slide से भी आगे, जबकि DeckCraft का वेब संस्करण काफ़ी पीछे रहा।** PowerPoint फ़ाइल को DeckCraft ने PowerPoint से थोड़ा जल्दी सहेजा, लेकिन डेक पहले PowerPoint ने खोला। तब से DeckCraft का PDF निर्यात और तेज़ हो गया है।"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "एक पंक्ति में Northern Lights टाइटल स्लाइड दिखाता DeckCraft वेब एडिटर जहाँ टाइटल बड़ा करने से शीर्षक स्लाइड और थंबनेल दोनों में दो पंक्तियों पर चला जाता है, फिर Undo करने से एक-पंक्ति शीर्षक वापस आ जाता है"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights डेक पर DeckCraft वेब एडिटर जहाँ Transitions टैब स्लाइड 1 पर Push ट्रांज़िशन लगाता है और Duration को 0.7s से 1s बदलता है, फिर Undo करके Home टैब खोलने से शुरुआती दृश्य वापस आ जाता है"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "स्लाइड 1 पर Northern Lights टाइटल चयनित के साथ DeckCraft वेब एडिटर जहाँ Command-V मिलते-जुलते स्टाइल में सादा पाठ Aurora Season Guide पेस्ट करता है, फिर Undo करने से Northern Lights वापस आ जाता है"
+    }
+  }
+}

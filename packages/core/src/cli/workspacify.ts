@@ -6,6 +6,7 @@ import { isMap, parseDocument } from "yaml";
 import { releasedFrameworkPackageVersion } from "./framework-package-versions.js";
 import {
   BUILDER_CODE_STARTER_LOCAL_SKILLS,
+  BUILDER_CODE_STARTER_PATCHED_SKILLS,
   FACTORY_TEMPLATE_LOCAL_SKILLS,
   FRAMEWORK_TEMPLATE_SHARED_SKILLS,
   WORKSPACE_SKILLS,
@@ -232,7 +233,10 @@ function renameInheritedChatAppId(appDir: string, appId: string): void {
 // Skills a template ships as its own; workspace linking must not prune them.
 const TEMPLATE_LOCAL_SKILLS: Record<string, readonly string[]> = {
   factory: FACTORY_TEMPLATE_LOCAL_SKILLS,
-  "builder-code-starter": BUILDER_CODE_STARTER_LOCAL_SKILLS,
+  "builder-code-starter": [
+    ...BUILDER_CODE_STARTER_LOCAL_SKILLS,
+    ...BUILDER_CODE_STARTER_PATCHED_SKILLS,
+  ],
 };
 
 function linkInheritedWorkspaceSkills(opts: WorkspacifyOptions): void {

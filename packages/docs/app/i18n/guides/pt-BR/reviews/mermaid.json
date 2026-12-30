@@ -1,0 +1,604 @@
+{
+  "units": {
+    "rev:mermaid:title": {
+      "h": "130a14dc5514",
+      "t": "Análise do Mermaid Live Editor 2027: uma alternativa gratuita ao Lucidchart para diagramas digitados"
+    },
+    "rev:mermaid:edition": {
+      "h": "4f86757940ab",
+      "t": "Dezembro de 2026 · Mermaid Live Editor no navegador"
+    },
+    "rev:mermaid:choice": {
+      "h": "c0dc4e2c7836",
+      "t": "Uma alternativa gratuita ao Lucidchart para diagramas que você digita"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "t": "Para diagramas que mudam com frequência, **edite uma linha de texto e a imagem toda se reorganiza.** Salve o texto junto da documentação para que a próxima pessoa possa atualizá-lo."
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "t": "Como é usar o Mermaid Live Editor depois do Lucidchart?"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "t": "**O Mermaid redesenha o diagrama enquanto você edita o texto.** Isso evita que você tenha de mover as caixas quando uma etapa muda, mas oferece menos controle sobre o posicionamento delas do que o Lucidchart."
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "t": "Adicione uma etapa no meio de um diagrama Mermaid e todo o resto se move para abrir espaço."
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "t": "Fique de olho em erros de digitação. O último desenho pode continuar na tela, esmaecido. Corrija a linha indicada pelo editor antes de compartilhar o diagrama."
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "t": "**Escolha o Mermaid Live Editor quando a ordem das etapas for mais importante do que a posição de cada caixa.** O Lucidchart oferece colaboração em tempo real, layout manual e exportação para PDF, recursos úteis se várias pessoas precisarem preparar um diagrama para impressão."
+    },
+    "rev:mermaid:takeaway": {
+      "h": "b9a3edc95b14",
+      "t": "**Troque para o Mermaid Live Editor para criar sequências, diagramas de banco de dados e fluxogramas pequenos que mudam com frequência.** Edite o texto e o diagrama se reorganiza sozinho.\n\nMantenha o texto junto com o projeto e envie um novo link a cada alteração. Um link compartilhado é um retrato do diagrama naquele momento.\n\n**Continue com o Lucidchart se precisar organizar formas manualmente, trocar arquivos do Visio ou editar em conjunto.**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "681871a2794f",
+      "t": "Usamos o Mermaid Live Editor 13.0.0 em um navegador. A comparação com o Lucidchart se baseia na documentação da Lucid e em relatos de usuários."
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "t": "O Mermaid Live Editor transforma texto em diagramas de sequência, fluxogramas e diagramas de banco de dados que se reorganizam enquanto você digita. Veja em que situações o layout manual ainda é melhor."
+    },
+    "rev:mermaid:v.intro": {
+      "h": "4e645bbd5217",
+      "t": "Altere um diagrama no **Mermaid Live Editor** e a pré-visualização se atualiza na hora. O link da sua equipe ainda mostra o plano antigo."
+    },
+    "rev:mermaid:v.good[0]": {
+      "h": "a5b125dc2d1c",
+      "t": "**Ele funciona melhor para mostrar quem faz o quê e quando.** Liste as mensagens na ordem, e o layout se organiza sozinho. Etapas numeradas, observações e caixas de “uma coisa ou outra” precisam de apenas uma linha cada."
+    },
+    "rev:mermaid:v.good[1]": {
+      "h": "b138e0806c16",
+      "t": "**Comece com um diagrama pronto para usar.** Carregue um exemplo na barra lateral e troque os rótulos pelos seus. A imagem muda enquanto você digita."
+    },
+    "rev:mermaid:v.good[2]": {
+      "h": "7abb4ce83966",
+      "t": "**Mantenha o diagrama junto da documentação.** Salve o texto Mermaid ao lado das instruções que ele explica. A documentação do GitHub mostra como exibi-lo em um arquivo Markdown."
+    },
+    "rev:mermaid:v.good[3]": {
+      "h": "9b0caa3808fb",
+      "t": "**Desenhar e baixar imagens é grátis.** Você pode salvar um PNG ou SVG sem uma conta. O plano gratuito do Lucidchart permite editar três diagramas."
+    },
+    "rev:mermaid:v.bad[0]": {
+      "h": "3a0a58daf530",
+      "t": "**Não dá para arrastar uma caixa para outro lugar.** Quando as setas fazem desvios longos, experimente criar uma raia para cada equipe. Para ter mais controle, use o layout em grade e digite uma linha e uma coluna para a caixa."
+    },
+    "rev:mermaid:v.bad[1]": {
+      "h": "5a68cd85fcd3",
+      "t": "**Um link compartilhado mostra uma versão estática.** As notas de compartilhamento do editor dizem que o link mantém o diagrama como estava quando foi compartilhado. Depois de fazer uma alteração, envie um novo link."
+    },
+    "rev:mermaid:v.bad[2]": {
+      "h": "ad9815372c18",
+      "t": "**Mantenha seus arquivos originais do Lucidchart.** O Mermaid Live Editor usa texto. O Lucid descreve uma forma de converter diagramas com um assistente de IA, mas não verificamos o que é preservado na conversão."
+    },
+    "rev:mermaid:v.bad[3]": {
+      "h": "b7c08cd816a1",
+      "t": "**Não há exportação para PDF.** Se um colega não conseguir abrir o SVG, envie um PNG. Um leitor relatou problemas ao usar o SVG no PowerPoint e no Inkscape."
+    },
+    "rev:mermaid:win.alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor com linhas digitadas à esquerda e um diagrama à direita mostrando quem avisa quem sobre um voo atrasado"
+    },
+    "rev:mermaid:slides[0].alt": {
+      "h": "7b5c4fb71700",
+      "t": "Um diagrama Mermaid que liga “Escolha uma data” a “Reserve o salão” amplia e volta ao normal."
+    },
+    "rev:mermaid:slides[0].clip.alt": {
+      "h": "7b5c4fb71700",
+      "t": "Um diagrama Mermaid que liga “Escolha uma data” a “Reserve o salão” amplia e volta ao normal."
+    },
+    "rev:mermaid:slides[1].alt": {
+      "h": "fbbab9831c96",
+      "t": "Fluxograma fictício de um chamado de suporte no Mermaid Live Editor. Digitar três linhas adiciona as caixas amarelas Ship fix e Post reply na parte inferior; depois, Undo as remove e restaura o estado inicial."
+    },
+    "rev:mermaid:slides[1].clip.alt": {
+      "h": "fbbab9831c96",
+      "t": "Fluxograma fictício de um chamado de suporte no Mermaid Live Editor. Digitar três linhas adiciona as caixas amarelas Ship fix e Post reply na parte inferior; depois, Undo as remove e restaura o estado inicial."
+    },
+    "rev:mermaid:slides[2].alt": {
+      "h": "004050f73a27",
+      "t": "Plano para o voo atrasado no Mermaid Live Editor, com o texto à esquerda e uma raia para operações, tripulação e passageiros à direita"
+    },
+    "rev:mermaid:slides[3].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Aeroportos, voos, reservas e passagens como tabelas relacionadas no Mermaid Live Editor"
+    },
+    "rev:mermaid:slides[3].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:mermaid:slides[4].alt": {
+      "h": "2148a93b1cd2",
+      "t": "Botões do Mermaid Live Editor para salvar um diagrama como imagem ou texto"
+    },
+    "rev:mermaid:method[0][0]": {
+      "h": "0fd0653b2f88",
+      "t": "Para avaliar o editor, desconsideramos publicações sobre a linguagem Mermaid por si só."
+    },
+    "rev:mermaid:method[1][0]": {
+      "h": "9580325eb8bc",
+      "t": "O que dizemos sobre transferir um diagrama do Lucidchart para o Mermaid vem das próprias páginas da Lucid. Uma delas lista "
+    },
+    "rev:mermaid:method[1][1]": {
+      "h": "8efe879f8ac4",
+      "t": "os planos que podem se conectar a um assistente de IA"
+    },
+    "rev:mermaid:method[1][2]": {
+      "h": "4044a011a80a",
+      "t": ". Outra, de novembro de 2026, diz que "
+    },
+    "rev:mermaid:method[1][3]": {
+      "h": "746ce0726c11",
+      "t": "a Lucid não exporta para Mermaid atualmente"
+    },
+    "rev:mermaid:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:compat.heading": {
+      "h": "1f7f935e3c8a",
+      "t": "Posso transferir diagramas de e para o Lucidchart?"
+    },
+    "rev:mermaid:compat.body": {
+      "h": "d8ccde314389",
+      "t": "**Salve o texto do Mermaid junto com a imagem**, para que a próxima pessoa possa atualizá-lo. Não há exportação para PDF, então envie um PNG se alguém da equipe não conseguir abrir o SVG."
+    },
+    "rev:mermaid:compat.evidence": {
+      "h": "0526692fcc5d",
+      "t": "Como o Lucidchart lida com texto Mermaid"
+    },
+    "rev:mermaid:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você leva"
+    },
+    "rev:mermaid:compat.table.takeaway": {
+      "h": "a561470ad070",
+      "t": "A nota cobre apenas a abertura de arquivos Mermaid. Não encontramos uma forma direta de trazer para cá um diagrama do Lucidchart."
+    },
+    "rev:mermaid:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:mermaid:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "55c3b16c903d",
+      "t": "10 de 10 exibidos"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "6c83190a8a64",
+      "t": "Todos os dez fluxogramas publicados foram renderizados no Mermaid Live Editor. Nenhum veio do Lucidchart."
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "4ed3122b9e3a",
+      "t": "Planos pagos, segundo a Lucid"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "A Lucid diz que usuários pagos do Lucidchart podem colar texto Mermaid suportado e editá-lo como código. “Disconnect from code” transforma o diagrama em formas que eles podem mover. Swimlanes não estão na lista de suporte da Lucid. Não testamos isso."
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
+      "h": "4c3a2c0884d1",
+      "t": "Via Lucid MCP, não testado"
+    },
+    "rev:mermaid:compat.table.row[2].c[1]": {
+      "h": "f08c755a8abc",
+      "t": "O menu de exportação do Lucidchart não lista Mermaid, e no nosso teste não houve arquivo que este editor pudesse abrir. O servidor MCP da Lucid pode exportar um diagrama como código Mermaid para salvar como .mmd, mas não experimentamos esse caminho."
+    },
+    "rev:mermaid:story:sequence.heading": {
+      "h": "437f166c930c",
+      "t": "O Mermaid pode mostrar quem faz o quê e quando?"
+    },
+    "rev:mermaid:story:sequence.b[0].t[0]": {
+      "h": "a4e4836d5959",
+      "t": "**Cada etapa aparece na ordem em que você a escreve.** Quando um voo atrasa, o diagrama mostra quem verifica as horas da equipe e quem avisa os passageiros."
+    },
+    "rev:mermaid:story:sequence.b[1].img[0].alt": {
+      "h": "adae04593c3e",
+      "t": "Mermaid Live Editor com linhas digitadas à esquerda e um diagrama à direita mostrando quem avisa quem sobre um voo atrasado"
+    },
+    "rev:mermaid:story:sequence.b[2].t[0]": {
+      "h": "e23c0d64e191",
+      "t": "Adicione uma etapa sem precisar mover manualmente as mensagens seguintes. Você pode numerar as etapas, adicionar notas ou mostrar dois resultados possíveis, cada um com uma linha curta de texto."
+    },
+    "rev:mermaid:story:flowchart.heading": {
+      "h": "4299d7fd8b1b",
+      "t": "O que acontece quando uma equipe adiciona uma etapa a um fluxograma?"
+    },
+    "rev:mermaid:story:flowchart.b[0].t[0]": {
+      "h": "ebf8fe7c65ff",
+      "t": "**O Mermaid reorganiza as caixas quando você edita o texto.** Neste plano de atraso de voo, faixas separadas mostram o que acontece com operações, tripulação e passageiros em cada decisão."
+    },
+    "rev:mermaid:story:flowchart.b[1].img[0].alt": {
+      "h": "004050f73a27",
+      "t": "Plano para o voo atrasado no Mermaid Live Editor, com o texto à esquerda e uma raia para operações, tripulação e passageiros à direita"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[0]": {
+      "h": "d45751c4d8f3",
+      "t": "No Lucidchart, você pode posicionar cada caixa onde quiser. Se o fluxograma do Mermaid for simples, também dá para "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "mover as caixas no Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Guarde o código do Mermaid, pois as alterações na tela de desenho não atualizam o código."
+    },
+    "rev:mermaid:story:database.heading": {
+      "h": "c93773057184",
+      "t": "O Mermaid consegue criar um diagrama de banco de dados?"
+    },
+    "rev:mermaid:story:database.b[0].t[0]": {
+      "h": "92169c17de2e",
+      "t": "**O Mermaid funciona bem quando você consegue descrever as tabelas, as chaves e as relações em texto.** O Lucidchart pode criar o diagrama diretamente do banco de dados."
+    },
+    "rev:mermaid:story:database.b[1].img[0].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Aeroportos, voos, reservas e passagens como tabelas relacionadas no Mermaid Live Editor"
+    },
+    "rev:mermaid:story:database.b[2].t[0]": {
+      "h": "67b8bf824df2",
+      "t": "Cada relação pode incluir uma expressão como “parte de”, o que ajuda quem não lê SQL."
+    },
+    "rev:mermaid:story:database.b[3].t[0]": {
+      "h": "0a4e2aec97a2",
+      "t": "Você pode manter o texto do Mermaid junto com o código, mas ainda precisa escrever SQL para criar as tabelas."
+    },
+    "rev:mermaid:story:database.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "rev:mermaid:story:database.credit[1]": {
+      "h": "8e6ab5001cc5",
+      "t": "Guia da Lucidchart sobre diagramas de banco de dados"
+    },
+    "rev:mermaid:story:database.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:mermaid:story:database.credit[3]": {
+      "h": "45dfabf36a9d",
+      "t": "Demonstração de companhias aéreas da Postgres Professional"
+    },
+    "rev:mermaid:story:database.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:story:picture.heading": {
+      "h": "509dd94eebe0",
+      "t": "Posso salvar uma imagem nítida de um diagrama do Mermaid?"
+    },
+    "rev:mermaid:story:picture.b[0].t[0]": {
+      "h": "346da026b4e5",
+      "t": "**Use SVG quando o diagrama precisar ser ampliado, e PNG quando o software de quem vai recebê-lo tiver dificuldade com SVG.** Nenhuma das exportações exige login."
+    },
+    "rev:mermaid:story:picture.b[1].img[0].alt": {
+      "h": "c0f717ec026b",
+      "t": "Mermaid Live Editor com botões para salvar um PNG, um SVG ou o texto, ao lado do plano de voo atrasado"
+    },
+    "rev:mermaid:story:picture.b[1].img[1].alt": {
+      "h": "e15cf502f06e",
+      "t": "O plano de voo atrasado salvo como imagem, com uma faixa para operações, tripulação e passageiros"
+    },
+    "rev:mermaid:story:picture.b[2].t[0]": {
+      "h": "a71f374aefe9",
+      "t": "Um SVG continua nítido em qualquer tamanho. Guarde o código-fonte do Mermaid para poder revisar o diagrama depois."
+    },
+    "rev:mermaid:story:picture.b[3].t[0]": {
+      "h": "b9d743e8fdcc",
+      "t": "Uma pessoa conseguiu abrir um SVG no navegador, mas não conseguiu usá-lo no PowerPoint ou no Inkscape. Se isso acontecer, experimente um PNG."
+    },
+    "rev:mermaid:story:picture.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "rev:mermaid:story:picture.credit[1]": {
+      "h": "c4078816ee7b",
+      "t": "Um relato sobre o SVG"
+    },
+    "rev:mermaid:story:picture.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:qa[0][0]": {
+      "h": "ea5a48bcead0",
+      "t": "O Mermaid Live Editor é grátis?"
+    },
+    "rev:mermaid:qa[0][1]": {
+      "h": "59c9829cfc8c",
+      "t": "**Você pode criar diagramas e exportar imagens de graça, sem fazer login.** O recurso de correção com IA exige uma conta. Mermaid AI é um serviço separado. A página de preços informa que são permitidos três diagramas grátis e oferece o plano Plus por $10 por pessoa ao mês, com cobrança anual."
+    },
+    "rev:mermaid:qa[0][2]": {
+      "h": "39edf098e764",
+      "t": "Quanto custa o Mermaid AI"
+    },
+    "rev:mermaid:qa[1][0]": {
+      "h": "b81bce03b472",
+      "t": "Preciso saber programar?"
+    },
+    "rev:mermaid:qa[1][1]": {
+      "h": "6110dd3fbffc",
+      "t": "**Não.** Um fluxograma simples é uma lista de etapas com setas digitadas entre elas. Comece com um exemplo e altere as palavras."
+    },
+    "rev:mermaid:qa[1][2]": {
+      "h": "10310228496f",
+      "t": "Como criar um fluxograma no Mermaid"
+    },
+    "rev:mermaid:qa[2][0]": {
+      "h": "d4d11b7c0801",
+      "t": "Duas pessoas podem editar o mesmo diagrama do Mermaid?"
+    },
+    "rev:mermaid:qa[2][1]": {
+      "h": "7d9f1d1242ac",
+      "t": "**Não no Mermaid Live Editor.** O link contém uma cópia do diagrama tal como estava quando você o compartilhou. Por isso, envie um link novo depois de cada alteração. Se várias pessoas forem editá-lo, guarde o texto em um lugar que todas possam acessar."
+    },
+    "rev:mermaid:qa[2][2]": {
+      "h": "9385cd4e08ea",
+      "t": "Como funciona o compartilhamento no Mermaid Live Editor"
+    },
+    "rev:mermaid:qa[3][0]": {
+      "h": "dd7d3761f018",
+      "t": "Meu diagrama é privado?"
+    },
+    "rev:mermaid:qa[3][1]": {
+      "h": "d9bd8eb17591",
+      "t": "**Qualquer pessoa com o endereço da página pode ler seu diagrama.** O editor o armazena no navegador e no próprio endereço.\n\nO reparo com IA e algumas opções de exportação enviam seu diagrama a outros serviços. Passe o cursor sobre um botão para conferir antes de usá-lo."
+    },
+    "rev:mermaid:qa[3][2]": {
+      "h": "1e2894035a6d",
+      "t": "Aviso de privacidade do Mermaid Live Editor"
+    },
+    "rev:mermaid:qa[4][0]": {
+      "h": "cca01c989fd6",
+      "t": "Posso abrir meus diagramas do Lucidchart no Mermaid?"
+    },
+    "rev:mermaid:qa[4][1]": {
+      "h": "fb2ff25a6830",
+      "t": "**Não há exportação direta.** A Lucid descreve uma opção separada que usa um assistente de IA conectado ao Lucidchart. Nos planos Team e Enterprise, um administrador precisa permitir a conexão. As contas FedRAMP da Lucid não podem usar esse recurso. Peça ao assistente o texto Mermaid, cole-o no editor e confira cada ramificação com o original. Não testamos esse método."
+    },
+    "rev:mermaid:qa[4][2]": {
+      "h": "06e465de67d7",
+      "t": "Como transformar diagramas em texto Mermaid com a Lucid"
+    },
+    "rev:mermaid:qa[5][0]": {
+      "h": "72f4c82f006a",
+      "t": "Posso rodar o Mermaid Live Editor no meu próprio servidor?"
+    },
+    "rev:mermaid:qa[5][1]": {
+      "h": "12843942e523",
+      "t": "**Sim.** O código é aberto sob a licença MIT, então uma empresa pode manter sua própria cópia."
+    },
+    "rev:mermaid:qa[5][2]": {
+      "h": "0c99f435890d",
+      "t": "Código do Mermaid Live Editor"
+    },
+    "rev:mermaid:rep:fb[0].love": {
+      "h": "3baa9295427f",
+      "t": "**Diagramas prontos para apresentação** e ícones integrados da AWS."
+    },
+    "rev:mermaid:rep:fb[0].miss": {
+      "h": "89e9cace7a41",
+      "t": "**Um preço mais baixo** para tarefas que ferramentas gratuitas também resolvem."
+    },
+    "rev:mermaid:rep:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "O Lucidchart funcionou bem para mim no passado, com pacotes de ícones da AWS integrados."
+    },
+    "rev:mermaid:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:mermaid:rep:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "Adoro o Lucidchart, mas o draw oferece os mesmos recursos de graça"
+    },
+    "rev:mermaid:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:mermaid:rep:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "Uso o Excalidraw para criar diagramas ao vivo e o LucidChart para nossos documentos externos ou apresentações mais formais."
+    },
+    "rev:mermaid:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:mermaid:rep:fb[1].take": {
+      "h": "d208caee45d5",
+      "t": "**Edite o texto e o diagrama será atualizado.** Salve o texto junto com a imagem."
+    },
+    "rev:mermaid:rep:fb[1].q[0].text": {
+      "h": "94ee550ba9bc",
+      "t": "Também acho o mermaid.live ótimo para incorporar diagramas em PRs do GitHub."
+    },
+    "rev:mermaid:rep:fb[1].q[0].source": {
+      "h": "56664789fe78",
+      "t": "Bluesky, 21 de março de 2025"
+    },
+    "rev:mermaid:note:visio": {
+      "h": "eb8f6fba24eb",
+      "t": "O plano gratuito do Lucidchart permite abrir um arquivo do Visio. Para editá-lo ou salvar um arquivo, é necessário um plano pago. Já o Mermaid Live Editor usa texto."
+    },
+    "rev:mermaid:note:flowcharts": {
+      "h": "f9eb38809264",
+      "t": "Os dois editores criam fluxogramas."
+    },
+    "rev:mermaid:note:swimlanes": {
+      "h": "d9f577e40d93",
+      "t": "O Mermaid Live Editor monta as faixas a partir do seu texto."
+    },
+    "rev:mermaid:note:sequence": {
+      "h": "e21b5abf4f74",
+      "t": "Diagramas de sequência mostram quem fala com quem, em ordem."
+    },
+    "rev:mermaid:note:timelines": {
+      "h": "1c1490c398e7",
+      "t": "A ferramenta de linha do tempo da Lucidchart exige um plano pago."
+    },
+    "rev:mermaid:note:place-shapes": {
+      "h": "8b280dc078f7",
+      "t": "O layout em grade do Mermaid permite posicionar uma caixa por linha e coluna no texto."
+    },
+    "rev:mermaid:note:database": {
+      "h": "80296dd4eee1",
+      "t": "No Mermaid Live Editor, digite ou cole as tabelas, chaves e relações."
+    },
+    "rev:mermaid:note:sql": {
+      "h": "d0fabd8a21a5",
+      "t": "A ajuda da Lucidchart informa que a exportação SQL não inclui as relações entre tabelas. O Mermaid Live Editor cria um diagrama a partir do texto."
+    },
+    "rev:mermaid:note:spreadsheet": {
+      "h": "12d24684f0eb",
+      "t": "A Lucidchart importa os dados uma vez. Para mantê-los atualizados, é preciso ter o plano Enterprise."
+    },
+    "rev:mermaid:note:icons": {
+      "h": "92c93f98c949",
+      "t": "Os conjuntos de formas premium da Lucidchart exigem um plano pago. No Mermaid Live Editor, digite o nome de um ícone, como fa:plane."
+    },
+    "rev:mermaid:note:templates": {
+      "h": "7053d0d124b3",
+      "t": "Os modelos premium da Lucidchart exigem um plano pago. O Mermaid Live Editor oferece diagramas de exemplo."
+    },
+    "rev:mermaid:note:keep-many": {
+      "h": "7733f198a84c",
+      "t": "O plano grátis da Lucidchart permite editar três diagramas. O Mermaid Live Editor mantém um histórico no navegador."
+    },
+    "rev:mermaid:note:together": {
+      "h": "3b55070ce110",
+      "t": "No Mermaid Live Editor, o link abre uma cópia."
+    },
+    "rev:mermaid:note:comments": {
+      "h": "a2f7a732ebf9",
+      "t": "A Lucidchart permite comentários. O Mermaid Live Editor, não."
+    },
+    "rev:mermaid:note:from-text": {
+      "h": "4ff3bcbf3a1e",
+      "t": "A Lucidchart exige um plano pago para transformar texto Mermaid em diagrama."
+    },
+    "rev:mermaid:note:ai": {
+      "h": "73dbca9193d8",
+      "t": "Por enquanto, a Lucidchart inclui IA em todos os planos. O Mermaid Live Editor pede que você crie uma conta."
+    },
+    "rev:mermaid:note:pdf": {
+      "h": "4e6cfc0458d5",
+      "t": "O Mermaid Live Editor salva arquivos PNG e SVG. Não oferece exportação em PDF."
+    },
+    "rev:mermaid:note:history": {
+      "h": "549c67c69b2e",
+      "t": "O Lucidchart exige o plano Team. O Mermaid Live Editor mantém um histórico no navegador."
+    },
+    "rev:mermaid:note:offline": {
+      "h": "0dfd9d188c4d",
+      "t": "No Lucidchart, abra o diagrama antes de perder a conexão e mantenha a aba aberta. Para trabalhar offline no Mermaid Live Editor, execute uma cópia local."
+    },
+    "rev:mermaid:note:phone": {
+      "h": "6862405ec8aa",
+      "t": "O app do Lucidchart para iPhone e iPad exige o plano Team. O Mermaid Live Editor permite editar o texto do diagrama no celular."
+    },
+    "rev:mermaid:note:confluence": {
+      "h": "8cdad37b6656",
+      "t": "O Lucidchart exige o plano Team. Os criadores do Mermaid têm um app separado para Confluence que pede uma conta."
+    },
+    "rev:mermaid:note:open-source": {
+      "h": "2605746ac3d2",
+      "t": "O Mermaid Live Editor usa a licença MIT."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "O plano gratuito do Lucidchart permite **editar três diagramas**."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "Veja alternativas ao Lucidchart"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "para escritórios que trocam arquivos do Visio todos os dias"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "para desenhos precisos no Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "O Excalidraw foi mais rápido nas três tarefas. **Desfazer fez a maior diferença** quando reorganizamos um mapa de assentos grande. Cada mapa levou cerca de 0,17 segundo no Excalidraw e 0,37 segundo no draw.io."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "Mediana do total de oito gráficos de assentos em três rodadas · 26 de dezembro de 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "22ec5c9d1e93",
+      "t": "Usamos o mesmo diagrama fictício com 80 formas e 79 conectores no Chrome em um Mac M4. Os dois apps rodaram online e os tempos incluem a conexão. Não registramos quantos outros programas estavam ocupando o Mac durante este teste. Importar um arquivo .drawio favorece o draw.io porque é o formato próprio do app. Usamos sua entrada de arquivo padrão com o seletor mais novo do navegador desativado. Para o Lucidchart, somamos a espera da importação à espera desde o clique em Abrir documento até o diagrama aparecer, excluindo o intervalo antes desse clique. O plano gratuito tornou nosso diagrama original somente para visualização depois que passamos de três documentos."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "a3a040f81e0d",
+      "t": "Cronometramos as importações do draw.io novamente depois que o relógio original parou antes de o desenho se estabilizar. Repetimos um clique perdido no menu de PDF. O limite do plano gratuito impediu mais duas execuções de PDF no Lucidchart, então ele tem cinco. Mantivemos todas as sete rodadas de PDF do draw.io, que levaram de 3 a 4 segundos ou de 9 a 11 segundos. Não conseguimos estabelecer o motivo. Com 74.86, o draw.io ficou 0.14 pontos abaixo de um B. Excluir uma rodada por vez resultou em 71.9 a 83.3 para o draw.io e 20.0 a 22.6 para o Lucidchart, sempre um D."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos, e cada execução"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Abrir gráficos"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Mover assentos"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Desfazer movimentos"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
+      "h": "ea659ef067bd",
+      "t": "Não testamos isso."
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "Instantâneo no momento do compartilhamento"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "As notas de compartilhamento do editor dizem que **um link guarda o diagrama como estava quando você o compartilhou**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor com um fluxograma fictício de atrasos de voos em três faixas onde digitar D --> E adiciona uma seta entre faixas de Notify gate agent a Post boarding time e reorganiza o layout, e excluir a linha restaura o diagrama original"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor com um diagrama de sequência fictício de atraso de voo onde digitar Gate->>Passengers: Boarding time adiciona uma nova seta de passagem e desloca para baixo a mensagem seguinte Gate change, e excluir a linha restaura o diagrama original"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor com um diagrama de relações de banco de dados aeroportuário fictício onde digitar BOOKING ||--|{ TICKET : \"issues\" adiciona uma tabela TICKET ligada abaixo de BOOKING, e excluir a linha restaura o diagrama de três tabelas"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "O Mermaid Live Editor com um fluxograma fictício de plano de voo de cinco nós onde abrir o menu Export destaca Download PNG ao lado de SVG, e pressionar Escape fecha o menu e restaura o editor"
+    }
+  }
+}

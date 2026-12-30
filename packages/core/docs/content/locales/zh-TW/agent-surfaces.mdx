@@ -6,7 +6,7 @@ search: "代理應用程式 豐富對話 原生對話 UI 完整應用程式 自�
 
 # Agent 介面
 
-**介面（surface）**是使用者（或其他系統）與應用程式互動的方式：對話視窗、儀表板頁面、背景工作，或來自另一個代理的 API 呼叫。Agent-Native 讓你可以自由搭配這些介面，無需重建核心邏輯，因為每個介面都執行相同的底層 actions。如果你是 Agent-Native 的新手，請先閱讀[關鍵概念](/docs/key-concepts)。
+**介面（surface）** 是使用者（或其他系統）與應用程式互動的方式：對話視窗、儀表板頁面、背景工作，或來自另一個代理的 API 呼叫。Agent-Native 讓你可以自由搭配這些介面，無需重建核心邏輯，因為每個介面都執行相同的底層 actions。如果你是 Agent-Native 的新手，請先閱讀[關鍵概念](/docs/key-concepts)。
 
 ## 介面之間的關係
 
@@ -80,7 +80,7 @@ search: "代理應用程式 豐富對話 原生對話 UI 完整應用程式 自�
 | ------------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------- |
 | **[豐富對話](#rich-chat)**                 | 使用者與代理對話、查看工具呼叫，並保留對話串歷史紀錄。     | [Chat template](/docs/template-chat), `<AgentChatSurface>`            |
 | **[原生內嵌 UI](#native-inline-ui)**       | Action 結果應在對話中以表格、圖表、卡片或審核介面呈現。    | [Native Chat UI](/docs/native-chat-ui), `chatUI.renderer`             |
-| **[生成式內嵌 UI](#generated-inline-ui)**  | 代理應在對話中即時建立臨時或可重複使用的控制項。           | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
+| **[生成式內嵌 UI](#generated-inline-ui)**  | 需要代理在對話中即時建立暫時的控制項時。                   | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
 | **[完整應用程式](#full-application)**      | 使用者需要持久畫面、共享資料、導覽和協作功能。             | 範本、actions、SQL 狀態、context awareness                            |
 | **[嵌入式側邊欄](#embedded-sidecar)**      | 你已有 SaaS 應用程式，想在旁邊加入具有頁面情境感知的代理。 | `createAgentNativeEmbeddedPlugin()`, `AgentNativeEmbedded`            |
 | **[自動化優先](#headless)**                | 工作、腳本或其他代理直接呼叫，無需瀏覽器 UI。              | `agent-native create --headless`, `defineAction`, HTTP, CLI, MCP, A2A |
@@ -262,9 +262,9 @@ createAgentChatPlugin({
 
 當代理需要建立一個尚不存在於預建 widget 中的控制項時，請使用此功能——例如自訂表單、根據當前情境建立的選擇器，或一次性計算機。與原生 widget 不同，生成式 UI 由代理在執行時從 Alpine.js 和 Tailwind 組合而成，在 iframe 中沙盒化執行，並能將選取的值回傳至對話串。
 
-生成式 UI 可以是暫時性的（渲染一次後捨棄），也可以儲存為為使用者持久化的可重複使用擴充功能。
+產生的 UI 僅供當次對話暫時使用。如果還會用到同一個控制項，請將它加入應用程式的程式碼。
 
-完整 API、沙盒限制和擴充功能持久化模型，請參閱 [Generative UI](/docs/generative-ui)。
+完整 API 和沙盒限制請參閱[生成式 UI](/docs/generative-ui)。
 
 ## 完整應用程式 {#full-application}
 
@@ -294,9 +294,9 @@ Action 結果可以直接開啟正確的應用程式檢視：圖表連結至儀�
 
 表格、圖表、卡片、審核項目和類型化結果，在對話中以第一方 React 元件呈現。
 
-### 生成式 UI 和擴充功能
+### 生成式 UI {#generative-ui}
 
-代理可以即時建立內嵌控制項，並在工作流程需要持久化時儲存可重複使用的迷你應用程式。
+代理可以在對話中即時建立暫時的控制項。
 
 </Cards>
 
@@ -603,7 +603,7 @@ export function SupportAgentChat() {
 
 ### [Generative UI](/docs/generative-ui)
 
-在對話中內嵌生成臨時或持久化的沙盒 UI。
+在對話中產生內嵌的暫時性沙盒 UI。
 
 ### [Automation-First Apps](/docs/pure-agent-apps)
 

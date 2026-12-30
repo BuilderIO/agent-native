@@ -167,6 +167,35 @@ describe("RunStuckBanner", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 
+  it("stops checking an idle thread until the chat starts waiting again", async () => {
+    const fetchSpy = vi.fn(async () =>
+      jsonResponse({ active: false, heartbeatAt: null }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    let awaiting = false;
+    const render = () =>
+      renderWithCatalog(
+        <RunStuckBanner
+          threadId="thread-1"
+          isAwaitingResponse={() => awaiting}
+        />,
+      );
+
+    await act(async () => render());
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(120_000);
+    });
+    // One idle answer, then its confirmation; nothing after that.
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+
+    awaiting = true;
+    await act(async () => render());
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+  });
+
   it("does not poll when disabled for an inactive tab", async () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);

@@ -1,0 +1,736 @@
+{
+  "units": {
+    "rev:shotcut:title": {
+      "h": "08130b5eef15",
+      "t": "Shotcut 评测：2027 年，它是不错的免费 Premiere Pro 替代品吗？"
+    },
+    "rev:shotcut:edition": {
+      "h": "0ba18a4c5696",
+      "t": "2026 年 12 月 · 适用于 Mac、Windows 和 Linux 的 Shotcut 26.11.15"
+    },
+    "rev:shotcut:choice": {
+      "h": "57d26b7f4a24",
+      "t": "一款适合简单剪辑的免费 Adobe Premiere Pro 替代品"
+    },
+    "rev:shotcut:reason": {
+      "h": "7c4714ca791b",
+      "t": "Shotcut 提供剪辑、标题、字幕和调色功能，无需订阅。它适合自己剪完视频、不与其他剪辑者交换项目的人。"
+    },
+    "rev:shotcut:headline": {
+      "h": "b04ac5300da7",
+      "t": "从 Premiere Pro 转到 Shotcut 后，用起来怎么样？"
+    },
+    "rev:shotcut:body": {
+      "h": "226438a402f3",
+      "t": "**您会熟悉时间线，但会发现周边工具少了一些。** Shotcut 有多层轨道、修剪、标记和许多常用快捷键，包括用 J、K 和 L 播放，以及用 I 和 O 标记片段。\n\n**Shotcut 用滤镜完成各种操作，从放大画面到校正颜色、清理人声。** 标题可以作为片段上的滤镜，也可以单独做成文字片段；它还带有一个小型素材库，里面有一些动画文字。"
+    },
+    "rev:shotcut:result": {
+      "h": "50e96b11338b",
+      "t": "**每次只能看到一个画面。**Premiere Pro 可以并排显示原始素材和剪辑成品，但在 Shotcut 中你需要在两者之间切换。你可以保存自己的工作区布局。"
+    },
+    "rev:shotcut:snag": {
+      "h": "77bbf34ac876",
+      "t": "**目前还没有滑移和滑动工具**，因此如果想在不移动镜头位置的情况下更改播放片段的内容，就得多操作几步。您仍然可以拖动两个片段之间的剪切点，并在修剪时关闭间隙。"
+    },
+    "rev:shotcut:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:shotcut:tradeoff": {
+      "h": "3e37bb81e3d0",
+      "t": "**从功能上看，Shotcut 能满足大多数简单剪辑需求：**字幕、色轮、稳定抖动画面、动画缩放和响度表。\n\n**处理更大的项目时，它的不足就显现出来了。**它不支持多机位剪辑，无法在没有绿幕的情况下抠出人物，目前也没有色彩曲线。"
+    },
+    "rev:shotcut:takeaway": {
+      "h": "ba9e5ec25420",
+      "t": "**如果你从头到尾自己制作视频，请选择 Shotcut。** 它适合教程、口播、学校项目和家庭影片。\n\n**如果别人会发给你项目，如果你用多台摄像机拍摄，或者你的标题和图形来自 After Effects，请继续使用 Premiere Pro。**\n\n**如果你依赖 Final Cut Pro 的磁性时间线、多机位或素材搜索，请继续使用 Final Cut Pro。**"
+    },
+    "rev:shotcut:feedback": {
+      "h": "ea11937c59c3",
+      "t": "Shotcut 的用户反馈大多来自 Linux 应用商店评论和 Hacker News。"
+    },
+    "rev:shotcut:desc": {
+      "h": "259eb7171a8b",
+      "t": "Shotcut 适合自己制作教程、访谈视频和家庭影片的人。如果别人会把项目文件发给您，或者您会使用多台摄像机，请继续使用 Premiere Pro。"
+    },
+    "rev:shotcut:v.intro": {
+      "h": "e33f03e7fda9",
+      "t": "在项目进行到一半时转到 **Shotcut**，意味着要重建你的剪辑。它无法打开 Premiere Pro 时间线。"
+    },
+    "rev:shotcut:v.good[0]": {
+      "h": "8c483f2b854d",
+      "t": "**您可以打开片段并开始剪辑。**无需导入，也可以在同一条时间线上混用不同尺寸和帧率的素材。"
+    },
+    "rev:shotcut:v.good[1]": {
+      "h": "bb8369a48e46",
+      "t": "**内置字幕功能。**在 Shotcut 中下载语音模型即可在电脑上生成字幕。"
+    },
+    "rev:shotcut:v.good[2]": {
+      "h": "7505bc607459",
+      "t": "**它可以在有人声时降低音乐音量。**在音乐音轨上使用自动闪避。"
+    },
+    "rev:shotcut:v.bad[0]": {
+      "h": "7570191ac221",
+      "t": "**你的 Premiere Pro 项目无法打开。** 我们也没有找到从 Premiere 导入可编辑时间线的方法。"
+    },
+    "rev:shotcut:v.bad[1]": {
+      "h": "f0b203a6cec6",
+      "t": "**退出前请先关闭项目。** 每当我们在项目打开的情况下退出时，Shotcut 都会崩溃。我们保存的工作则完好无损。"
+    },
+    "rev:shotcut:v.bad[2]": {
+      "h": "2b4b56e0d496",
+      "t": "**第一天使用时可能会觉得困惑。** 文字、大小、位置和颜色都通过滤镜设置，因此您得知道要找什么；一位评测者建议针对手头的任务查找教程。现成标题素材也不多。"
+    },
+    "rev:shotcut:win.alt": {
+      "h": "63db6670c378",
+      "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
+    },
+    "rev:shotcut:slides[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
+    },
+    "rev:shotcut:method[0][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:shotcut:method[1][0]": {
+      "h": "4ca5efd418ee",
+      "t": "我们在 Mac 上的 Shotcut 窗口中打开了三个已完成的项目，浏览了其菜单、工具和滤镜。我们没有在其中手工剪完整部影片。我们在 Linux 上的 Shotcut 26.11.15 中尝试了三个公开的 Premiere 项目及其他四种格式各一个文件，并在 Windows 上再次尝试了 Final Cut Pro 7 XML。“打开文件”会拒绝那一个，因为 "
+    },
+    "rev:shotcut:method[1][1]": {
+      "h": "641fff4fb3e5",
+      "t": "Shotcut 的代码只接受它自己的 XML 格式"
+    },
+    "rev:shotcut:method[1][2]": {
+      "h": "4496f9c133bd",
+      "t": "。其余信息来自 Shotcut 的"
+    },
+    "rev:shotcut:method[1][3]": {
+      "h": "d4e98119529f",
+      "t": "功能列表"
+    },
+    "rev:shotcut:method[1][4]": {
+      "h": "c2720bc27ac2",
+      "t": "、文档和"
+    },
+    "rev:shotcut:method[1][5]": {
+      "h": "3405b749b256",
+      "t": "路线图"
+    },
+    "rev:shotcut:method[1][6]": {
+      "h": "c7ac34f2f502",
+      "t": "。我们在文档中查阅了 Audio Mixing Assistant 和 Reframe。在 Mac 上，Shotcut 根据语音生成了字幕并导出了 SRT 文件。当闪避阈值设为 −30 dB 时，有人声处的音乐测得降低了约 8 到 10 dB。我们还尝试了画面稳定并导出了 EDL。在 Mac 版 Shotcut 26.11.15 中，我们将跟踪器的关键帧加载到 Text: Simple 中。在导出的 MP4 中，标签在第 1、4 和 7 秒跟住了有纹理的色块。跟踪在平坦方块上发生了漂移。我们没有测试贴纸、蒙版或模糊。在 Mac 版 Shotcut 26.11.15 中，我们在 30 fps 项目里将播放头停在 10 秒处导入了一份 UTF-8 格式的 SRT 文件。导出的字幕保留了重音符号、标点、换行和持续时间。每条字幕的开始和结束时间都向后顺延了 10 秒。退出 Shotcut 并重新打开项目后，字幕仍然存在。在使用相同视频和 SRT 文件的新项目中，我们在导入前将播放头归零。导出时三条字幕都准确保留了文字、开始时间和结束时间。"
+    },
+    "rev:shotcut:method[2][0]": {
+      "h": "00a4cfb6d8ee",
+      "t": "在两台 Mac 上，只要项目开着，我们退出 Shotcut 26.11.15 时就会崩溃，共发生 14 次；先关闭项目再退出的 11 次中，软件一次也没有崩溃。"
+    },
+    "rev:shotcut:method[3][0]": {
+      "h": "8e452fd88f67",
+      "t": "一部五分钟的影片在 Mac 上用 Shotcut 导出需要 186 秒，用 Final Cut Pro 则需要 43 秒。"
+    },
+    "rev:shotcut:method[4][0]": {
+      "h": "81ac9958921f",
+      "t": "在 Mac 版 Shotcut 26.11.15 中，我们使用 File > Open MLT XML As Clip 将一个已保存的项目添加到另一条时间线中。新项目链接到了原始 .mlt 文件。退出并重新打开 Shotcut 后，我们检查了两个场景是否按顺序播放，以及是否出现在导出的 MP4 中。我们没有测试之后对原项目的编辑是否会同步过来。\n\n我们在 Mac 上看到了 Shotcut 的示波器和轨道音量控制。使用色轮进行的颜色调整也成功保留在导出的视频中。"
+    },
+    "rev:shotcut:method[5][0]": {
+      "h": "4c2bb922327b",
+      "t": "2026 年 12 月，我们在一台 M5 Pro MacBook Pro 上测量了 Shotcut 26.11.15 和 Final Cut Pro 13.0.1 的导出时间，每款软件各测三轮。测试项目事先准备好。这些项目只用于测试速度，不能说明文件在不同应用之间的迁移效果。 "
+    },
+    "rev:shotcut:method[5][1]": {
+      "h": "1052a52cad97",
+      "t": "查看我们的计时方法"
+    },
+    "rev:shotcut:method[5][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:shotcut:method[6][0]": {
+      "h": "2a7b3520d615",
+      "t": "其他用户的崩溃反馈来自公开帖子和评测。其中一组反馈只涉及 Linux，因此 Linux 的情况看起来可能比实际更差。"
+    },
+    "rev:shotcut:method[7][0]": {
+      "h": "f5f2ee11f499",
+      "t": "在 Premiere Pro 27.0.1 中，我们根据语音生成了字幕，导入并导出字幕文件，使用了色轮，设置了片段大小关键帧，并在一帧中抠出了人物。我们找到了它的多机位、修剪、嵌套、代理、稳定、响度和录音混音器工具，但没有实际运行这些工具。"
+    },
+    "rev:shotcut:method[8][0]": {
+      "h": "6deb5600c304",
+      "t": "每一行都链接到公开来源，主要来自 Adobe 或 Adobe 收购的 Frame.io。"
+    },
+    "rev:shotcut:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "我可以把 Premiere Pro 项目带过来吗？"
+    },
+    "rev:shotcut:compat.body": {
+      "h": "e28078bf4b1c",
+      "t": "**Shotcut 项目并不包含你的素材。** 它只指向你的片段，所以只移动项目会把素材留在原地。"
+    },
+    "rev:shotcut:compat.evidence": {
+      "h": "4c5aaa3915f7",
+      "t": "Shotcut 的视频引擎可识别的文件类型"
+    },
+    "rev:shotcut:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您带来的内容"
+    },
+    "rev:shotcut:compat.table.takeaway": {
+      "h": "4d0fe2c2592b",
+      "t": "**你的素材和成品视频可以带走，但编辑带不走。** 我们尝试的项目和时间线没有一个能以编辑形式打开。"
+    },
+    "rev:shotcut:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:shotcut:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:shotcut:compat.table.row[0].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "Linux 不支持"
+    },
+    "rev:shotcut:compat.table.row[0].c[1]": {
+      "h": "e833d8d96bd6",
+      "t": "Shotcut 没有导入它们的方法，我们尝试的三个示例项目没有一个能打开。"
+    },
+    "rev:shotcut:compat.table.row[1].c[0]": {
+      "h": "e348a0880736",
+      "t": "没有一个能作为可编辑项目打开"
+    },
+    "rev:shotcut:compat.table.row[1].c[1]": {
+      "h": "3f3d49b030de",
+      "t": "我们每种都试了一个，没有一个能以编辑形式打开。EDL 和 OpenTimelineIO 导入尚在计划中，所以目前**只有素材和成品视频能迁移**。"
+    },
+    "rev:shotcut:compat.table.row[2].c[0]": {
+      "h": "afc2e6af09e6",
+      "t": "单条视频轨道的剪辑点"
+    },
+    "rev:shotcut:compat.table.row[2].c[1]": {
+      "h": "dc7132f6f40c",
+      "t": "Premiere 应该能读取，但有限制。它只涵盖一条视频轨道，而且**通常会省略标题、特效、颜色和速度变化**。我们没有在 Premiere 中试过。"
+    },
+    "rev:shotcut:story:sound.heading": {
+      "h": "d93f9b830cfd",
+      "t": "在 Shotcut 中如何平衡音乐与对白？"
+    },
+    "rev:shotcut:story:sound.b[0].t[0]": {
+      "h": "7e7099199809",
+      "t": "**每个轨道都有音量滑杆，你可以逐点设置音量变化。**我们没有发现播放时录制推子动作的方法，而 Premiere Pro 可以做到。"
+    },
+    "rev:shotcut:story:sound.b[1].t[0]": {
+      "h": "494558b186d5",
+      "t": "**将人声音轨置于音乐上方。**开启自动闪避可在有人声时降低音乐音量。对于精细的音频修复，Shotcut 的开发者推荐使用 Audacity。"
+    },
+    "rev:shotcut:story:sound.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:sound.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:sound.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:sound.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:sound.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:vertical.heading": {
+      "h": "042781ff62a6",
+      "t": "Shotcut 能为 TikTok 或 Reels 制作竖屏视频吗？"
+    },
+    "rev:shotcut:story:vertical.b[0].t[0]": {
+      "h": "dcdc7e16a141",
+      "t": "在竖屏项目中，您需要把每个宽镜头放大，直到填满画面。**Shotcut 不会为您找到主体**，所以每个镜头都需要您自己摆放。"
+    },
+    "rev:shotcut:story:vertical.b[1].t[0]": {
+      "h": "ea6253596a99",
+      "t": "若想保留一次广角剪辑并在导出时裁剪，"
+    },
+    "rev:shotcut:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "rev:shotcut:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:shotcut:story:vertical.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:vertical.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:vertical.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.heading": {
+      "h": "e7f06b937e1a",
+      "t": "Shotcut 能跟踪移动的主体吗？"
+    },
+    "rev:shotcut:story:tracking.b[0].t[0]": {
+      "h": "c035b27e03a3",
+      "t": "**Shotcut 让标签跟住了移动主体。** 选择有一定纹理的位置。跟踪器在纯色方块上发生了漂移。 "
+    },
+    "rev:shotcut:story:tracking.b[0].t[1]": {
+      "h": "a03a7b49345b",
+      "t": "Shotcut 的运动跟踪器指南"
+    },
+    "rev:shotcut:story:tracking.b[0].t[2]": {
+      "h": "e5687ce272d5",
+      "t": " 讲解了如何跟踪主体。在 Motion Tracker 中选择 Analyze，然后在 Text: Simple 滤镜中选择 Load Keyframes from Motion Tracker。"
+    },
+    "rev:shotcut:story:tracking.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:tracking.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:tracking.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:tracking.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:tracking.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:qa[0][0]": {
+      "h": "36710c02810f",
+      "t": "Shotcut 能自动添加字幕吗？"
+    },
+    "rev:shotcut:qa[0][1]": {
+      "h": "4d61f31db2e1",
+      "t": "**可以。** 打开时间线上的 Subtitles，选择 Speech to Text，然后在出现提示时下载语音模型。\n\n你也可以导入已有的字幕文件。"
+    },
+    "rev:shotcut:qa[0][2]": {
+      "h": "c119e77abbfc",
+      "t": "Shotcut 的语音模型下载"
+    },
+    "rev:shotcut:qa[1][0]": {
+      "h": "18fb1c770ef3",
+      "t": "Shotcut 真的完全免费吗？包括付费项目也能用吗？"
+    },
+    "rev:shotcut:qa[1][1]": {
+      "h": "ba8c0ad2b6d7",
+      "t": "**可以。**Shotcut 是开源软件，您可以将它用于任何用途，包括商业项目。\n\n它无需联网激活，也不会检查订阅。在美国，Premiere Pro 年付方案每月 $22.99。"
+    },
+    "rev:shotcut:qa[1][2]": {
+      "h": "6b611943bdc2",
+      "t": "Shotcut 对价格和隐私问题的答复"
+    },
+    "rev:shotcut:qa[2][0]": {
+      "h": "4654f12b1f00",
+      "t": "Shotcut 需要什么样的电脑？"
+    },
+    "rev:shotcut:qa[2][1]": {
+      "h": "c79607120fa7",
+      "t": "**处理 HD 视频至少需要 8 GB 内存和四个处理器核心。**处理 4K 视频则需要 16 GB 内存和八个核心。\n\nShotcut 可在 Windows 10 或 11、macOS 12 或更高版本，以及大多数较新的 Linux 版本上运行。如果您的 Mac 只能运行 macOS 11，请改用 24.11.17 版本。"
+    },
+    "rev:shotcut:qa[2][2]": {
+      "h": "80b6866caafe",
+      "t": "Shotcut 的系统要求"
+    },
+    "rev:shotcut:qa[3][0]": {
+      "h": "d3f99a8bb822",
+      "t": "我应该选 Shotcut 还是 Kdenlive？"
+    },
+    "rev:shotcut:qa[3][1]": {
+      "h": "7c7348b06e8b",
+      "t": "**如果你的视频简短直接，可以先用 Shotcut。** 如果你用多台相机拍摄，可以看看 Kdenlive。播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\nKdenlive 也能与其他编辑器交换时间线，但我们试过的项目都没能完整还原。一位用过这两款软件的人觉得 Shotcut 更简单，Kdenlive 功能更齐全，并建议您都试试看。"
+    },
+    "rev:shotcut:qa[3][2]": {
+      "h": "cdc0bed39dda",
+      "t": "一位用过 Premiere Pro、Kdenlive 和 Shotcut 的用户"
+    },
+    "rev:shotcut:qa[4][0]": {
+      "h": "bc682c11b79e",
+      "t": "Shotcut 适合替代 Final Cut Pro 吗？"
+    },
+    "rev:shotcut:qa[4][1]": {
+      "h": "73a9dd1fd3b0",
+      "t": "**简单视频可以**，而且它也能在 Windows 和 Linux 上运行。你会失去磁性时间线、多机位、按画面内容搜索素材，以及无需绿幕抠出人物等功能。\n\nFinal Cut Pro 还能自动把宽镜头为手机重新取景。在我们这台 Mac 上，一部五分钟短片在 Shotcut 里导出约需 Final Cut Pro 四倍的时间。\n\n我们试过的那个 Final Cut Pro XML 文件没有以编辑形式打开。"
+    },
+    "rev:shotcut:qa[4][2]": {
+      "h": "c22c6c95fb7f",
+      "t": "Shotcut 包含的功能"
+    },
+    "rev:shotcut:qa[5][0]": {
+      "h": "c5e44f354d35",
+      "t": "安装 Shotcut 安全吗？"
+    },
+    "rev:shotcut:qa[5][1]": {
+      "h": "2c7aea745c59",
+      "t": "**请从 shotcut.org 下载并保持更新。**26.9 版本修复了 Shotcut 下载文件方式中的安全问题，开发者建议所有人升级。\n\n开发者还表示，Shotcut 不会收集任何个人信息，也不会跟踪您的使用情况。Microsoft Store 版本遵循 Microsoft 的隐私条款。"
+    },
+    "rev:shotcut:qa[5][2]": {
+      "h": "1b661dd1d6e4",
+      "t": "26.9 版的安全公告"
+    },
+    "rev:shotcut:note:prproj": {
+      "h": "caf5c7f779e4",
+      "t": "我们在 Linux 上试过的三个 Premiere Pro 项目都无法在 Shotcut 中打开，因为它没有导入这些项目的功能。"
+    },
+    "rev:shotcut:note:exchange": {
+      "h": "a0ecbaa034b5",
+      "t": "Shotcut 可以将基本剪辑列表导出为 EDL。我们在 Linux 上尝试的 EDL、OpenTimelineIO 和两个 XML 文件都无法作为可编辑项目打开。"
+    },
+    "rev:shotcut:note:captions": {
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro 可以转录语音，但需要做一些修正。在应用中下载语音模型后，Shotcut 也可以生成字幕。"
+    },
+    "rev:shotcut:note:steady": {
+      "h": "7d1a37222367",
+      "t": "Shotcut 的 Stabilize 滤镜成功稳定了抖动的片段。"
+    },
+    "rev:shotcut:note:cutout": {
+      "h": "fa3b3f963914",
+      "t": "Premiere Pro 在一帧画面中勾勒出了人物轮廓。我们没有测试追踪功能。我们没有在 Shotcut 中找到自动抠像滤镜。"
+    },
+    "rev:shotcut:note:mixer": {
+      "h": "99f0c2390e80",
+      "t": "Shotcut 的每条轨道都有音量滑块，您也可以逐点设置音量变化。我们没找到录制推子操作的方法。"
+    },
+    "rev:shotcut:note:loudness": {
+      "h": "cc2625e82048",
+      "t": "两款软件都有响度计。我们还没在任何一款中测量过混音。"
+    },
+    "rev:shotcut:note:srt": {
+      "h": "eac732d7dae7",
+      "t": "两款剪辑软件都完成了 SRT 文件的导入和导出。导入前将 Shotcut 的播放头移到开头，即可保留原有的字幕时间。"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro 在美国的年付月结套餐价格为每月 $22.99。价格核查于 December 2026。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027 年最佳免费 Premiere Pro 替代品"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "打开 Arctic Norway 旅行影片的 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 的调色工具，旁边是冰冻的瀑布"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 为 Tears of Steel 中的场景添加字幕"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "打开音频混音器的 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "适合在 Linux 上使用完整的视频编辑器"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "适合修剪长录音且不损失画质"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "标题和主体都能放进手机画面吗？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**用横向镜头填满竖屏画面会裁掉大约三分之二的宽度。** 在 FilmCraft 中，Vertical 工作区会显示标题是否仍能完整呈现。开发者称自动重新构图只是近似处理，因此请检查主体是否始终在画面中。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中带有三行标题的竖屏极光视频"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.s": {
+      "h": "cb8df975949b",
+      "t": "我们在 [CapCut 对比](/apps/alternatives/capcut/#performance) 中评估了 Shotcut 的速度。"
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "不仅非常稳定，而且在 1080p 60fps 下的剪辑体验也非常出色。"
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026 年 4 月"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "当你尝试播放带有文字或效果的片段时，画面会变模糊、音频会失真，而且卡顿不断，让回放变得十分痛苦。"
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026 年 4 月"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 款 Macbook Pro 上运行得很流畅"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022 年"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "频繁卡死和崩溃！"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店，2026 年 5 月"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.heading": {
+      "h": "e987b2d110c9",
+      "t": "从编辑到导出，Shotcut 能处理多轨道影片吗？"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
+      "h": "c52e8f158226",
+      "t": "标题、溶解、色彩和音乐都能放在一条时间线上。**我们的五分钟影片在同一台 Mac 上的导出时间约为 Final Cut Pro 的四倍**。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
+      "h": "c2a9603cd6d0",
+      "t": "硬件编解码在你开启之前是关闭的。我们还没有手动剪完一部完整的影片，一位评审报告称，播放带文字或效果的片段时会有卡顿。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
+      "h": "75e7eb32381f",
+      "t": "**每当我们在项目打开的情况下退出时，Shotcut 都会崩溃。** 先关闭项目可以防止崩溃。我们保存的工作完好无损。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
+      "h": "347cb643c17c",
+      "t": "除非你把 Backup 改为 Hourly，否则旧副本大约每天只保留一份。Shotcut 还会在崩溃后提供一份恢复副本，不过我们还没有在长剪辑上测试过。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[4].t[0]": {
+      "h": "93ff046ed8e2",
+      "t": "**没有多机位切换器。**Shotcut 可以按声音对齐两台摄像机，但你得在各轨道上手动在机位之间切镜。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].detail": {
+      "h": "ef3b3c1f02fc",
+      "t": "带视频示波器的色彩工作区"
+    },
+    "rev:shotcut:story:tracking.b[2].t[0]": {
+      "h": "cc6c15785bfb",
+      "t": "再次加载轨道会抹除你手动做的调整。"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].detail": {
+      "h": "5386f6cc5bc6",
+      "t": "增益/音量滤镜为 -6.0 dB，带峰值表"
+    },
+    "rev:shotcut:story:vertical.b[1].t[2]": {
+      "h": "65e72108e219",
+      "t": " 会把一个高大的裁剪框滑过成品视频。它全程保持一种尺寸，在 Linear 10-bit GPU/CPU 模式下不可用，我们还没有试过。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+      "h": "cd38245cf916",
+      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+      "h": "814eec7ed5f4",
+      "t": "绿色方框正在跟随小木屋"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut 打开了音频布局"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "Premiere Pro，轨道混音器已打开，并显示音乐的闪避控制"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "轨道混音器，右侧为闪避控制"
+    },
+    "rev:shotcut:story:vertical.b[1].t[1]": {
+      "h": "a955f76c37cf",
+      "t": "Shotcut 的 Reframe 滤镜"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut 中一段竖屏的极光视频，画面文字为「这就是从上方看到的极光」"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "一个竖屏项目，宽幅片段被放大以填满画面"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "74c42656f29b",
+      "t": "macOS 上的 Shotcut 26.11.15，显示时间线上的海岸线标题卡，以及 Jobs 面板中已勾选完成的导出"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "e4e678b07706",
+      "t": "单独的导出示例"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一个垂直 720 比 1280 的 Shotcut 项目，显示 NASA 极光画面，带有 NORTHERN LIGHTS 标题。向前拖动会穿过绿色的极光漩涡，然后向后拖动会回到起点。"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一个垂直 720 比 1280 的 Shotcut 项目，显示 NASA 极光画面，带有 NORTHERN LIGHTS 标题。向前拖动会穿过绿色的极光漩涡，然后向后拖动会回到起点。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，一个绿色的 Motion Tracker 方框跟随在预览中向右骑浪冲浪的人，然后逐步退回起点。"
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，一个绿色的 Motion Tracker 方框跟随在预览中向右骑浪冲浪的人，然后逐步退回起点。"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut 的 9:16 竖屏项目时间线上有一条宽幅气球片段，把 Size, Position & Rotate 里的 Position X 从 -545 改为 -260 会让气球居中于竖框内，然后恢复为 -545 回到初始构图"
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "脚本或 AI 助手可以编辑我的 Shotcut 时间线吗？"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**仅在 Shotcut 27.1 的早期预览版中支持。** 其 Coproducer 面板可以运行脚本，并且您可以让 AI 助手编辑打开的项目。您可以撤销这些编辑。我们评测的是 26.11.15 版本，尚未尝试过该预览版。"
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcut 关于 27.1 预览版的公告"
+    }
+  }
+}

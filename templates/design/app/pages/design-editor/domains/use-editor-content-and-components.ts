@@ -14,7 +14,7 @@ import {
 import { readLiteralJsxPropsAtAnchor } from "@shared/local-jsx-visual-edit";
 import { sourcePositionPrecision } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
-import { useState, useCallback, useRef, useMemo } from "react";
+import { useState, useCallback, useRef, useMemo, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
 import { inspectCodeDataForElement } from "@/components/design/edit-panel/inspect-code-source";
@@ -30,6 +30,7 @@ import {
   acknowledgeClipboardContentMutation,
   type ClipboardContentMutationPublication,
 } from "@/lib/clipboard-content-lineage";
+import { designSaveErrorMessage } from "@/pages/design-editor/save-failure";
 
 import { getElementOuterHtml } from "../clone-and-pen-edit";
 import {
@@ -53,11 +54,15 @@ import {
   type LinkedComponentActionResult,
   type LinkedComponentMutationQueueArgs,
 } from "../commands/linked-component-mutation";
-import { resolveLinkedComponentSelection } from "../commands/linked-component-structure";
+import {
+  linkedComponentSelectionContent,
+  resolveLinkedComponentSelection,
+} from "../commands/linked-component-structure";
 import { runOverviewPrimitiveReparent } from "../commands/overview-primitive-reparent";
 import { runShaderSourceEdit } from "../commands/shader-source-edit";
 import { runtimeMultiplicityForElementProvenance } from "../editor-helpers";
 import { createPersistedContentHostSyncHandler } from "../editor-state";
+import { reloadOutOfDateFrame } from "../effects/observe-collab-text";
 import {
   type ContentHistorySelectionAfterMap,
   reserveLinkedComponentContentHistory,
@@ -96,6 +101,13 @@ type LinkedComponentQueueRuntime = Omit<
 
 class LinkedSourceSizeLimitError extends Error {}
 
+const RELOAD_BLOCKED_MESSAGE_KEYS = {
+  "local-delete": "designEditor.toasts.reloadBlockedByLocalDelete",
+  "local-duplicate": "designEditor.toasts.reloadBlockedByLocalDuplicate",
+  "page-conflict": "designEditor.toasts.reloadBlockedByPageConflict",
+  "newer-change": "designEditor.toasts.reloadNeedsManualMerge",
+} as const;
+
 export function useEditorContentAndComponents({
   editorCore,
   editorHistory,
@@ -104,6 +116,9 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
   editorLiveEditsAndPresence,
+  outOfDateFileIds,
+  setFileOutOfDate,
+  outOfDateMarksRef,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -112,6 +127,9 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
   editorLiveEditsAndPresence: EditorLiveEditsAndPresence;
+  outOfDateFileIds: ReadonlySet<string>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: RefObject<Map<string, number>>;
 }) {
   const {
     t,
@@ -127,6 +145,8 @@ export function useEditorContentAndComponents({
   } = editorCore;
   const {
     setActiveLeftPanel,
+    uiHidden,
+    setUiHidden,
     setMinimalUi,
     setSelectedLayerIdsState,
     invalidateRenderedElementInfo,
@@ -166,6 +186,7 @@ export function useEditorContentAndComponents({
     latestFileSaveForUnloadRef,
     fileSaveTimersRef,
     cancelQueuedFileContentSave,
+    readLiveFileContent,
     queueFileContentSave,
     flushPendingFileContentSavesForBackground,
     files,
@@ -202,7 +223,6 @@ export function useEditorContentAndComponents({
     replacePreviewContent,
   } = editorLiveEditsAndPresence;
   const requestLocalhostWriteRef = useRef<RequestLocalhostWrite | null>(null);
-  const [uiHidden, setUiHidden] = useState(false);
   const contentHistorySelectionAfterRef =
     useRef<ContentHistorySelectionAfterMap>(new WeakMap());
   const suppressContentHistoryRef = useRef(false);
@@ -810,6 +830,58 @@ export function useEditorContentAndComponents({
     ],
   );
 
+  const reloadingFileIdsRef = useRef(new Set<string>());
+  const reloadOutOfDate = async (fileId: string) => {
+    // A second read could answer first and then be overwritten by an older one.
+    if (reloadingFileIdsRef.current.has(fileId)) return;
+    reloadingFileIdsRef.current.add(fileId);
+    let merged: Awaited<ReturnType<typeof reloadOutOfDateFrame>>;
+    try {
+      merged = await reloadOutOfDateFrame({
+        fileId,
+        readLiveFileContent,
+        pendingLocalFileContentsRef,
+        cancelQueuedFileContentSave,
+        queueFileContentSave,
+        applyFileContentUpdate,
+        setFileOutOfDate,
+        outOfDateMarksRef,
+      });
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title: designSaveErrorMessage(error) ?? t("common.genericError"),
+      });
+      return;
+    } finally {
+      reloadingFileIdsRef.current.delete(fileId);
+    }
+    if (!merged) return;
+    if (merged.blocked) {
+      toast.add({
+        type: "error",
+        title: t(RELOAD_BLOCKED_MESSAGE_KEYS[merged.blocked]),
+        timeout: 5000,
+      });
+      return;
+    }
+    if (merged.replaced.length === 0) return;
+    toast.add({
+      type: "info",
+      title: t("designEditor.toasts.reloadReplacedAgentChanges", {
+        elements: merged.replaced.map((node) => node.label).join(", "),
+      }),
+      timeout: 8000,
+    });
+  };
+  // Stable so the canvas can keep its screens memoized.
+  const reloadOutOfDateRef = useRef(reloadOutOfDate);
+  reloadOutOfDateRef.current = reloadOutOfDate;
+  const reloadOutOfDateScreen = useCallback(
+    (fileId: string) => void reloadOutOfDateRef.current(fileId),
+    [],
+  );
+
   const applyFileContentUpdateRef = useRef(applyFileContentUpdate);
   applyFileContentUpdateRef.current = applyFileContentUpdate;
   const getScreenContentRef = useRef(getScreenContent);
@@ -1075,11 +1147,12 @@ export function useEditorContentAndComponents({
       ) {
         throw new Error(t("common.genericError"));
       }
-      const content =
-        file && file.sourceState !== "error"
-          ? getScreenContent(selection.fileId)
-          : hydratedContent;
-      if (content === undefined) throw new Error(t("common.genericError"));
+      const currentContent = getScreenContent(selection.fileId);
+      const content = linkedComponentSelectionContent({
+        sourceState: file?.sourceState,
+        currentContent,
+        hydratedContent,
+      });
       const { snapshot, nodes } = resolveLinkedComponentSelection({
         ...selection,
         content,
@@ -1129,6 +1202,12 @@ export function useEditorContentAndComponents({
       }
     },
     [applyLinkedComponentSelection, sourceLoader, t],
+  );
+
+  const handleSelectComponentFromLibrary = useCallback(
+    (target: { fileId: string; nodeId: string }) =>
+      selectLinkedComponentNode(target),
+    [selectLinkedComponentNode],
   );
 
   const handleGoToMainComponentMenuAction = useCallback(() => {
@@ -1277,6 +1356,8 @@ export function useEditorContentAndComponents({
   }, []);
 
   return {
+    reloadOutOfDateScreen,
+    outOfDateFileIds,
     requestLocalhostWriteRef,
     uiHidden,
     setUiHidden,
@@ -1303,6 +1384,7 @@ export function useEditorContentAndComponents({
     handleComponentPropApplied,
     handleShaderSourceApplied,
     handleShaderSourceEdit,
+    handleSelectComponentFromLibrary,
     handleGoToMainComponentMenuAction,
     handleDetachInstanceMenuAction,
     handleSwapInstanceMenuAction,

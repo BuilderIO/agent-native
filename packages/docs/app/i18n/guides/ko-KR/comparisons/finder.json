@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:finder:lead": {
+      "h": "82fed7394a02",
+      "t": "**일상적인 Mac 작업에는 Finder를 그대로 쓰고, 폴더 간 파일을 정리할 때만 보조 파일 관리자를 열어 둘 수 있습니다.**"
+    },
+    "alt:finder:quickTake": {
+      "h": "75afb61d1baf",
+      "t": "iCloud, AirDrop, 구형 Mac에는 **Finder**를 사용하세요.\nmacOS 26에서 나란히 정렬하려면 **RustyFiles**를 추가하세요.\n잦은 파일 이동과 서버 연결에는 **muCommander**를 선택하세요."
+    },
+    "alt:finder:overview": {
+      "h": "3de42817d03a",
+      "t": "Finder, RustyFiles, muCommander 모두 기존 폴더와 함께 작동합니다. **RustyFiles와 muCommander는 ZIP을 먼저 압축 해제하지 않고 폴더처럼 둘러볼 수도 있습니다.**"
+    },
+    "alt:finder:orig.intro": {
+      "h": "0ab7f89e321b",
+      "t": "Finder는 모든 Mac에 기본으로 제공되며 **iCloud, AirDrop, Quick Look, Smart Folders와 바로 연동됩니다.**"
+    },
+    "alt:finder:orig.good": {
+      "h": "cb4f175de6ed",
+      "t": "**Finder는 Mac과 함께 옵니다.** Apple 가이드는 파일 미리보기, 검색을 Smart Folder로 저장, AirDrop으로 파일 보내기를 보여 줍니다."
+    },
+    "alt:finder:orig.bad": {
+      "h": "3693dffc32dd",
+      "t": "**Finder에는 탭은 있지만 분할 보기는 없습니다.** 관련 없는 폴더 둘을 나란히 보려면 창 두 개를 맞추세요. ZIP을 두 번 클릭하면 압축이 풀립니다."
+    },
+    "alt:finder:orig.rev.intro": {
+      "h": "279da0fc6f0c",
+      "t": "**Finder는 여전히 Mac과 가장 잘 연결된 파일 관리자**이지만, 폴더 두 개 사이에서 파일을 정리하려면 창을 오가야 합니다."
+    },
+    "alt:finder:orig.rev.good[0]": {
+      "h": "a511f86027b5",
+      "t": "**파일을 열지 않고 미리 볼 수 있어요.** 파일을 선택하고 Space를 누르면 Quick Look으로 미리 볼 수 있어요."
+    },
+    "alt:finder:orig.rev.good[1]": {
+      "h": "43f7d24bcef6",
+      "t": "**RustyFiles는 Finder 색상 태그를 표시합니다.** 같은 파일에 두 번 태그하지 않고도 두 앱 사이를 전환할 수 있습니다."
+    },
+    "alt:finder:orig.rev.bad[0]": {
+      "h": "ecc32808f455",
+      "t": "**검색이 폴더 밖으로 샐 수 있습니다.** 이름으로 파일을 찾던 한 사람은 관련 없는 이메일에서 일치를 받았습니다."
+    },
+    "alt:finder:orig.rev.bad[1]": {
+      "h": "01b7eb678ff2",
+      "t": "**단순한 것들이 숨어 있습니다.** 한 Mac 사용자는 폴더를 오른쪽 클릭해 안에 새 폴더를 만드는 일을 여전히 기다립니다."
+    },
+    "alt:finder:orig.rev.bad[2]": {
+      "h": "9366be703dd1",
+      "t": "**이것저것 옮기는 일은 저글링입니다.** 폴더 둘을 나란히 보려면 창 두 개가 필요하고 직접 맞춥니다."
+    },
+    "alt:finder:orig.rev.q[0].text": {
+      "h": "5efe9c87736b",
+      "t": "반대로 Finder에는 Miller 열이 있는데 제게는 파일을 관리하고 탐색하는 가장 좋은 방식입니다."
+    },
+    "alt:finder:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:finder:orig.rev.q[1].text": {
+      "h": "a39dda8a1711",
+      "t": "Linux나 Windows에서 많은 파일을 분류해야 할 때마다 SMB 공유를 내보내 Mac에서 분류하는 편이 더 좋은 경험을 얻습니다."
+    },
+    "alt:finder:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:finder:orig.rev.q[2].text": {
+      "h": "f39de896d502",
+      "t": "폴더를 오른쪽 클릭해 그 안에 폴더를 만들 수 있는 날이 오기 전까지 Finder를 Windows 98 탐색기보다 열등하다고 생각하겠습니다."
+    },
+    "alt:finder:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:finder:orig.rev.qa[0].q": {
+      "h": "237337c7fbbf",
+      "t": "Finder는 사진 큰 묶음을 분류하는 데 얼마나 좋은가요?"
+    },
+    "alt:finder:orig.rev.qa[0].a": {
+      "h": "026895136256",
+      "t": "**도구가 어디 있는지 알면 가능합니다.** 사진을 선택하고 이름 바꾸기를 고른 뒤 텍스트 바꾸기로 공유하는 이름 부품을 바꾸세요. 반복하는 검색은 Smart Folder로 저장하고 나중에 편집할 수 있습니다."
+    },
+    "alt:finder:orig.rev.qa[0].sources[0]": {
+      "h": "878a87fbafac",
+      "t": "파일 이름 바꾸기 관련 Apple 안내"
+    },
+    "alt:finder:orig.rev.qa[0].sources[1]": {
+      "h": "9743846a1ed2",
+      "t": "Smart Folder 관련 Apple 안내"
+    },
+    "alt:finder:orig.rev.qa[1].q": {
+      "h": "bcfae0d25ce2",
+      "t": "Finder는 ZIP 파일을 어떻게 처리하나요?"
+    },
+    "alt:finder:orig.rev.qa[1].a": {
+      "h": "bd264ea1034f",
+      "t": "**ZIP을 열면 아카이브 전체 압축이 풀립니다.** RustyFiles와 muCommander는 폴더처럼 안을 둘러보고 필요한 것만 꺼내게 합니다."
+    },
+    "alt:finder:orig.rev.qa[1].sources[0]": {
+      "h": "108e2378f002",
+      "t": "ZIP 파일 열기 관련 Apple 안내"
+    },
+    "alt:finder:app:rustyfiles.intro": {
+      "h": "5784d4e77d06",
+      "t": "RustyFiles는 무료 오픈 소스 파일 관리자이며 **한 창에서 폴더 두 개 보기, ZIP 탐색, 일괄 이름 변경** 기능을 제공해요."
+    },
+    "alt:finder:app:rustyfiles.good": {
+      "h": "6c65d5ff935a",
+      "t": "**Finder 창 두 개가 필요한 일이 여기서는 하나로 끝납니다.** 폴더 둘 다 나란히 앉고 ZIP을 압축 해제 없이 둘러볼 수 있습니다. 묶음 이름 바꾸기는 무엇도 바뀌기 전에 새 이름을 모두 보여 줍니다. Finder에서 이미 쓰는 색상 태그를 그대로 가져옵니다."
+    },
+    "alt:finder:app:rustyfiles.bad": {
+      "h": "5fdf7b8e9101",
+      "t": "**RustyFiles는 경고 없이 링크된 파일을 ZIP에서 누락할 수 있습니다.** 열려 있는 버그 보고서는 압축을 푸는 작업도 마찬가지라고 말하며 파일을 조용히 건너뛰는 다른 작업들도 나열하고 있습니다."
+    },
+    "alt:finder:app:rustyfiles.slides[0].alt": {
+      "h": "0f3067becb57",
+      "t": "프로젝트 전체 옆에 있는 사진 폴더 RustyFiles"
+    },
+    "alt:finder:app:rustyfiles.slides[1].alt": {
+      "h": "e19e59934759",
+      "t": "ZIP을 압축 해제하지 않고 안을 들여다보는 RustyFiles"
+    },
+    "alt:finder:app:rustyfiles.slides[2].alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
+    },
+    "alt:finder:app:rustyfiles.slides[2].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
+    },
+    "alt:finder:app:rustyfiles.slides[3].alt": {
+      "h": "7dd16a640e21",
+      "t": "RustyFiles, 이름을 바꾸기 전에 새 이름 확인하기"
+    },
+    "alt:finder:app:rustyfiles.slides[4].alt": {
+      "h": "8d53c2209c61",
+      "t": "RustyFiles, 폴더에서 가장 많은 공간을 차지하는 항목 확인하기"
+    },
+    "alt:finder:app:rustyfiles.slides[5].alt": {
+      "h": "1c4e2a0bb076",
+      "t": "NASA 사진을 썸네일로 보여 주는 RustyFiles"
+    },
+    "alt:finder:app:rustyfiles.rev.intro": {
+      "h": "1a9e86bac3f8",
+      "t": "**많은 파일을 정리하고 이름을 바꾸려면 RustyFiles가 더 나은 선택**이지만, Mac 앱은 아직 베타 버전이므로 무엇을 복사하는지 확인하세요."
+    },
+    "alt:finder:app:rustyfiles.rev.good[0]": {
+      "h": "f61af9480c33",
+      "t": "**압축을 해제하기 전에 ZIP을 둘러볼 수 있습니다.** 아카이브를 두 번 클릭해 안을 보세요. RustyFiles 소스 코드도 파일 하나를 꺼내는 법을 보여 줍니다."
+    },
+    "alt:finder:app:rustyfiles.rev.good[1]": {
+      "h": "4bd18711f2a9",
+      "t": "**묶음 이름을 바꾸기 전에 새 이름을 모두 봅니다.** 나중에 마음이 바뀌면 실행 취소 하나로 원래 이름을 모두 되돌립니다."
+    },
+    "alt:finder:app:rustyfiles.rev.good[2]": {
+      "h": "a8a2f552bf8f",
+      "t": "**공간이 어디로 갔는지 보여 줍니다.** 가장 큰 폴더가 먼저 오고 범인을 찾을 때까지 계속 열 수 있습니다."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[0]": {
+      "h": "fa93b92a09cd",
+      "t": "**RustyFiles는 경고 없이 링크된 파일을 ZIP에서 누락할 수 있습니다.** 이 링크들은 다른 파일이나 폴더를 가리킵니다. 링크가 없으면 앱이나 코드 프로젝트가 작동을 멈출 수 있습니다."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[1]": {
+      "h": "acf98888178c",
+      "t": "**Windows 11 사용자 한 명이 드래그가 때때로 시작되지 않는다고 보고했습니다.** 저희에게는 창 사이 드래그가 작동했습니다. 메뉴를 이용하면 다른 창으로 파일을 복사할 수도 있습니다."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[2]": {
+      "h": "6af4e50ac137",
+      "t": "**Return은 다른 일을 합니다.** RustyFiles Mac 키보드 단축키 목록은 Return을 파일 열기로 제시합니다. Finder에서는 이름 바꾸기를 시작합니다."
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].text": {
+      "h": "ecd655053235",
+      "t": "사진 폴더 하나를 열었는데 큰 컬렉션을 스크롤하는 동안 썸네일이 거의 즉시 나타났습니다."
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026, Windows 관련"
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "파일이나 폴더 끌기 작업 시작이 간헐적으로 실패합니다."
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026, Windows 11 관련"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].q": {
+      "h": "8620bfcc1fb0",
+      "t": "RustyFiles는 Finder와 얼마나 잘 맞나요?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].a": {
+      "h": "225fa3c7fb29",
+      "t": "**대체제가 아니라 두 번째 창으로 잘 맞습니다.** macOS 26 이상에서 Finder 옆에 실행되고 소스 코드는 기존 Smart Folder를 열 수 있다고 보여 줍니다."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[0]": {
+      "h": "f53fc97e9a32",
+      "t": "Mac의 RustyFiles 안내"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[1]": {
+      "h": "13b42cc18f37",
+      "t": "RustyFiles가 Smart Folder를 여는 방법"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].q": {
+      "h": "3cfe3117934e",
+      "t": "RustyFiles는 스스로 업데이트하나요?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].a": {
+      "h": "2b4e9e6b1856",
+      "t": "**Agent-Native 버전은 해당되지 않아요.** RustyFiles에 따르면 Mac 다운로드 버전은 업데이트를 확인하지만 Agent-Native 버전은 자동 확인이 꺼져 있으므로 Apps & Mods에서 새 버전을 확인하세요."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
+      "h": "fab8f7a1b718",
+      "t": "RustyFiles 자체 가이드"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[1]": {
+      "h": "1c93484836f6",
+      "t": "Agent-Native 버전에 대한 저희 메모"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].q": {
+      "h": "54839e77e816",
+      "t": "RustyFiles를 큰 이름 바꾸기에 믿을 수 있나요?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].a": {
+      "h": "9ae7a5ae44ad",
+      "t": "**네, 그건 강점 중 하나입니다.** 무엇도 바뀌기 전에 새 이름을 모두 보고 이름 바꾸기 코드는 시작 전에 중복 이름을 확인하며 실행 취소 하나로 옛 이름을 모두 되돌립니다."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].sources[0]": {
+      "h": "89736ac0c15d",
+      "t": "이름 바꾸기 코드"
+    },
+    "alt:finder:app:mucommander.intro": {
+      "h": "ebb1b3bbb108",
+      "t": "muCommander는 무료 오픈 소스 듀얼 패널 파일 관리자이며 **폴더 비교와 서버 연결 기능이 내장되어 있어요**."
+    },
+    "alt:finder:app:mucommander.slides[0].alt": {
+      "h": "ca92e5d8fdbb",
+      "t": "사진 폴더가 왼쪽에 있고 셋이 빨간색 표시되며 오른쪽에 배달 폴더가 있는 muCommander"
+    },
+    "alt:finder:app:mucommander.slides[1].alt": {
+      "h": "4ba2d2ec0806",
+      "t": "사진 폴더가 왼쪽에 있고 Night Sky.zip 안 사진 세 개가 오른쪽에 있는 muCommander"
+    },
+    "alt:finder:app:mucommander.rev.intro": {
+      "h": "cd24e34157a9",
+      "t": "**폴더와 서버 사이에서 하루 종일 파일을 옮기는 사람에게 muCommander가 잘 맞습니다.** Finder에서 익숙한 사용 방식 몇 가지를 새로 익힐 수 있다면요."
+    },
+    "alt:finder:app:mucommander.rev.good[0]": {
+      "h": "38567e2e6d00",
+      "t": "**더 최신 파일과 다른 폴더에 없는 파일을 표시합니다.** 날짜가 같을 때는 크기와 내용 차이를 놓쳤습니다."
+    },
+    "alt:finder:app:mucommander.rev.good[1]": {
+      "h": "27605443a50a",
+      "t": "**같은 창에서 서버에 연결합니다.** 웹사이트는 자기 폴더 옆에 FTP, SFTP, SMB, NFS를 제시합니다."
+    },
+    "alt:finder:app:mucommander.rev.good[2]": {
+      "h": "a25098ed82aa",
+      "t": "**압축을 해제하기 전에 ZIP을 둘러볼 수 있습니다.** muCommander는 ZIP을 폴더로 열고 표시한 파일로 ZIP을 만들 수도 있습니다."
+    },
+    "alt:finder:app:mucommander.rev.bad[0]": {
+      "h": "84d03aed08be",
+      "t": "**읽기 전용 디스크 이미지에서 복사하니 10개 폴더 모두에서 사용 권한이 변경되었습니다.** 파일 내용은 그대로 유지되었습니다."
+    },
+    "alt:finder:app:mucommander.rev.bad[1]": {
+      "h": "0bd4999c4c25",
+      "t": "**스페이스 바를 누르면 미리보기가 아니라 파일이 표시됩니다.** muCommander의 단축키 목록에 따르면 파일 표시에는 Space, 뷰어에는 F3을 사용합니다."
+    },
+    "alt:finder:app:mucommander.rev.bad[2]": {
+      "h": "56a5b8b5ca79",
+      "t": "**어디에서 복사하느냐가 중요합니다.** 읽기 전용 디스크 이미지에서 복사했을 때 10개 폴더 모두 태그와 댓글을 잃었습니다. 쓰기 가능한 저장소에서 복사했을 때는 같은 폴더들이 둘 다 유지되었습니다."
+    },
+    "alt:finder:app:mucommander.rev.bad[3]": {
+      "h": "cc8712ab5b14",
+      "t": "**Finder 열 보기 대신 폴더 트리를 제공합니다.** 목록 옆에 폴더 계층 구조가 표시됩니다."
+    },
+    "alt:finder:app:mucommander.rev.qa[0].q": {
+      "h": "b614a9392a78",
+      "t": "Finder 중 얼마나 muCommander가 대신할 수 있나요?"
+    },
+    "alt:finder:app:mucommander.rev.qa[0].a": {
+      "h": "589bd156baa5",
+      "t": "**전부는 아닙니다.** Finder 옆 자체 창에서 열리고 Finder는 여전히 데스크톱을 운영합니다. 제작자 기능 목록에서는 AirDrop이나 Smart Folder 지원을 찾지 못했으니 그건 Finder에 두세요."
+    },
+    "alt:finder:app:mucommander.rev.qa[0].sources[0]": {
+      "h": "187f75149164",
+      "t": "muCommander 웹사이트"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].q": {
+      "h": "61539c039b6a",
+      "t": "어떤 Finder 습관을 다시 배워야 하나요?"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].a": {
+      "h": "5c1ea4140dba",
+      "t": "**주로 몇 개의 키입니다.** 스페이스 바는 파일을 미리 보는 대신 표시하므로, 대신 F3를 눌러 뷰어를 여세요. 색상 태그는 여전히 Finder에서 설정합니다. 읽기 전용 디스크 이미지에서 복사하는 경우 나중에 태그를 확인하세요."
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[0]": {
+      "h": "b01bfc7f038b",
+      "t": "보기용 muCommander 단축키"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[1]": {
+      "h": "e2f83e9721be",
+      "t": "macOS에서 muCommander가 태그를 복사하는 방법"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].q": {
+      "h": "fdf27650b11e",
+      "t": "muCommander는 Finder 위에 무엇을 더하나요?"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].a": {
+      "h": "8ea65b227cc8",
+      "t": "**두 폴더를 나란히 비교할 수 있습니다.** Compare folders는 더 최신이거나 한쪽에만 있는 파일을 표시했습니다. 날짜가 일치하는 파일은 내용이 달라도 표시되지 않았습니다. 웹사이트에는 FTP, SFTP, SMB, NFS 연결도 나와 있지만 시험해 보지 않았습니다."
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[0]": {
+      "h": "750138ed85f4",
+      "t": "muCommander 소스의 비교 동작"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[1]": {
+      "h": "187f75149164",
+      "t": "muCommander 웹사이트"
+    },
+    "alt:finder:out:mucommander.action": {
+      "h": "2eafc4ead377",
+      "t": "muCommander 방문하기"
+    },
+    "alt:finder:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "RustyFiles 사진: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI"
+    },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "Finder는 모든 Mac에 기본으로 제공됩니다. 구매할 필요가 없습니다."
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Finder의 추천 대안"
+    },
+    "orig:finder:win.alt": {
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "두 개 창을 지원하는 유료 Mac 파일 관리자를 찾는 경우"
+    },
+    "orig:finder:perf.summary": {
+      "h": "b11049167cf2",
+      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** RustyFiles는 ZIP에서 연결된 파일과 실행 권한 표시를 잃어버리기 때문에 테스트 폴더에서 이 항목들은 뺐습니다. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
+    },
+    "orig:finder:perf.scope": {
+      "h": "df8127dd4e88",
+      "t": "Finder와 RustyFiles는 5회, muCommander는 7회 테스트 · 2026년 12월 24일~27일"
+    },
+    "orig:finder:perf.method": {
+      "h": "651a05a484aa",
+      "t": "2026년 12월 24일 및 25일 · 12월 24일에 macOS 26.6.2의 Finder와 RustyFiles 1.3.0을 각각 5회, 12월 25일에 muCommander 1.6.2를 3회 측정했습니다. 테스트에는 10코어 및 메모리 16 GB를 갖춘 M4 Mac mini를 사용했습니다. 스크립트가 컨트롤을 클릭했습니다. 마우스 버튼을 놓은 시점부터 마지막 파일이 기록될 때까지 측정했습니다. Finder와 RustyFiles는 한 Mac mini에서, muCommander는 같은 모델의 다른 Mac에서 연속된 날짜에 테스트했으며, 모두 macOS 26.6.2를 사용했습니다. 같은 모델의 두 번째 Mac에서 Finder 테스트를 반복했을 때 모든 작업이 5~9% 빨랐습니다. Finder의 등급은 경계에 가깝습니다. 2회차나 4회차를 제외하면 C 대신 D를 받으며, 각 회차를 하나씩 제외했을 때 점수 범위는 49.1~54.5입니다. Finder의 시간에 20% 차이가 나더라도 나머지 두 앱의 등급은 그대로입니다. Mac 자체의 zip 명령으로 압축을 풀 수 있도록 ZIP 파일을 만들었습니다. muCommander에서는 같은 내용에 타임스탬프만 다르게 해서 다시 압축했습니다. 테스트 폴더는 Linux 6.12 소스 코드로, 5,758개 폴더에 86,602개 파일이 있으며 용량은 1.48 GB입니다. 이 폴더에는 보통 한 번에 옮기는 파일보다 작은 파일이 훨씬 많습니다. 복사 테스트에서는 폴더를 비어 있는 두 번째 디스크 이미지로 드래그하고 마우스 버튼을 놓은 시점부터 시간을 측정했습니다. 압축 테스트에서는 Finder의 Compress 명령, RustyFiles의 Compress to ZIP 또는 muCommander의 Pack 버튼을 누른 시점부터 측정했습니다. 압축 해제 테스트에서는 Finder의 Open, RustyFiles의 Extract smartly 또는 muCommander의 Unpack 버튼을 누른 시점부터 측정했습니다. 마지막 파일 기록이 끝나면 측정을 마쳤습니다. 설정, 메뉴 이동, 완료된 파일 확인 시간은 포함하지 않았습니다. 세 가지 테스트 모두에서 창을 확인하는 작업도 했지만, 걸린 시간은 기록하지 않았습니다. 다른 프로그램의 프로세서 사용량이 달라 Finder와 RustyFiles의 첫 압축 해제 테스트는 반복했습니다. 1, 3, 5회차에서는 Finder를 먼저 테스트했습니다. 1회차에서 Finder 테스트 중 다른 프로그램은 Mac의 17.2%를 사용했고, RustyFiles 테스트 중에는 4.0%를 사용했습니다. RustyFiles의 압축 시간 5회는 2.6~5.9초로 차이가 났습니다. 이유는 알 수 없습니다. 1, 2회차에서는 두 앱 모두 이후 회차보다 압축 해제에 오래 걸렸습니다. 첫 압축 해제 테스트에는 두 앱 모두 반복 측정값을 사용했습니다. 표시된 시간은 채택한 회차 중 중간값입니다. muCommander는 12월 27일에 같은 모델의 세 번째 Mac mini에서 같은 폴더와 절차로 4회를 더 측정했습니다. 표시된 시간은 7회 전체의 중앙값입니다."
+    },
+    "orig:finder:perf.limits": {
+      "h": "1558050f5249",
+      "t": "이름, 크기, 내용, 실행 가능 표시를 확인했습니다. 날짜, 다른 권한, 확장 속성은 비교하지 않았습니다. Finder는 이미 실행 중이었습니다. RustyFiles는 매 라운드마다 새로 시작했으며, 로그아웃 상태에 기본 설정으로 두었고 업데이트 확인은 꺼 두었습니다. Finder의 압축 해제 시간에는 Archive Utility 시작이 포함됩니다. RustyFiles는 압축을 풀려면 메뉴 단계가 한 단계 더 필요합니다. 어느 앱이든 메뉴 단계는 시간에 포함하지 않습니다."
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "모든 측정 시간 보기"
+    },
+    "cmp:finder:gridIntro": {
+      "h": "24ab6d28976e",
+      "t": "세 앱 모두 일상적인 복사, 이동, 이름 변경 작업을 처리해요. **RustyFiles와 muCommander는 폴더 두 개를 나란히 표시하고 ZIP을 압축 해제하지 않고 열 수 있어요.** iCloud, AirDrop 및 Mac의 다른 기능과는 Finder가 가장 잘 연동돼요."
+    },
+    "cmp:finder:takeaway": {
+      "h": "c9a7f7079c2c",
+      "t": "**Finder를 계속 사용하세요** - 필요한 작업을 해 주거나, iCloud를 주로 사용하거나, Mac이 macOS 26보다 오래된 버전을 실행한다면.\n\n**사진을 정리하거나, 프로젝트를 납품하거나, 두 폴더 사이에서 자주 작업한다면 Finder와 함께 RustyFiles를 추가하세요.** Mac 앱은 여전히 베타 단계이며, ZIP 파일에서는 연결 파일과 실행 표시가 사라질 수도 있습니다.\n\n**하루 종일 폴더 사이에서 파일을 옮기거나, 폴더를 비교하거나, 서버에 연결한다면 muCommander를 추가하세요.** 별도로 다운로드해야 합니다.\n\n더 오래된 Mac 앱에서 두 패널을 사용하고 싶고 비용을 지불해도 괜찮다면 ForkLift를 살펴보세요."
+    },
+    "cmp:finder:method": {
+      "h": "b86997167ea2",
+      "t": "2026년 12월 마지막 업데이트입니다. Finder 기능은 Apple 가이드와 지원 페이지를 사용했습니다. Finder 26.3 on macOS 26.3.1에서 네 가지를 직접 시도했습니다. Calculate all sizes를 켜고 폴더를 크기순으로 정렬했으며 열에서 중첩 폴더를 열었습니다. 파일에 녹색 태그를 지정했습니다. 사이드바 Green 태그에는 처음에 아무것도 표시되지 않았고 바탕 화면으로 복사한 뒤에야 파일이 나열됐습니다. 바탕 화면에서는 파일을 미리 보고 새 폴더로 이동했지만 아이콘은 재배열하지 않았습니다. 2026년 12월 24일 Finder 27.3에서는 파일을 휴지통으로 이동하고 이름과 내용 속 단어로 다른 파일을 찾았습니다. Connect to Server에 서버 주소를 입력하기도 했지만 연결하지는 않았습니다. 열 보기 의견은 Mac 사용자에게서 왔습니다. RustyFiles 답변은 문서와 공개 소스, 열린 버그 리포트, Mac에서 버전 1.3.3을 직접 사용한 경험을 근거로 합니다. Agent-Native는 1.3.0을 설치합니다. 표 기능은 코드와 문서를 대조해 확인했습니다. RustyFiles 1.3.3은 공개 코드에서 볼 수 있듯이 ZIP을 만들 때 연결된 파일을 건너뜁니다. Agent-Native 버전 1.3.0에도 같은 코드가 있습니다. ZIP과 건너뛴 파일에 관한 열린 버그 리포트는 RustyFiles GitHub 페이지의 issue 4021입니다. 등급에는 리포트 총 최소 3건이 필요하며 버그 리포트는 세지 않습니다. 리포트에는 이전 버전도 포함됩니다. Finder 사진은 Finder 26.4 이전 폴더 복사 테스트에서 가져왔습니다. RustyFiles 사진 속 사진은 NASA 것입니다. muCommander는 웹사이트와 버전 1.6.2 소스 코드를 읽었습니다. 버전 1.6.2는 사진 두 장 촬영 목적으로만 2026년 12월 24일에 열었습니다. 사진에서는 파일을 표시하고 ZIP을 열었습니다. 파일 목록 날짜 일부는 가상입니다. 이후 Mac의 muCommander 1.6.2에서 두 로컬 폴더로 Compare folders를 두 번 실행했습니다. 더 최신 복사본과 한쪽에만 있는 파일은 표시했습니다. 수정 날짜가 같을 때는 6바이트 파일과 그에 대응하는 39바이트 파일 모두 표시하지 않았습니다. 크기와 날짜가 같은 파일의 서로 다른 내용도 놓쳤습니다. 하위 폴더는 확인하지 않았습니다.\n\n호환성입니다. 읽기 전용 디스크 이미지에서 같은 폴더 10개를 복사하고 각 사본을 Finder 사본과 비교했습니다. RustyFiles는 10개 모두 일치했습니다. muCommander는 복사 10개를 모두 마쳤고 파일 내용과 이름, 폴더, 링크 대상, Finder aliases, 앱 번들을 보존했습니다. 모든 검사를 Finder와 일치한 사본은 없었습니다. 각 사본마다 태그와 댓글을 잃고 파일 권한을 변경했으며 심볼릭 링크 수정 날짜를 변경했습니다.\n\n쓰기 가능 저장소에서 수행한 별도 검사에서는 muCommander가 태그와 댓글 10개 모두를 유지했습니다. 링크 수정 날짜는 폴더 10개 모두에서 변경됐고 메인 문서 권한은 8개에서 변경됐습니다. 이 검사는 등급에 영향을 주지 않았습니다.\n\n각 앱으로 작은 파일 네 개를 복사하고 ZIP으로 묶었으며 macOS 자체 zip 명령으로 만든 ZIP을 풀었습니다. RustyFiles는 ZIP을 만들 때와 풀 때 모두 링크와 파일을 실행 가능하게 만드는 표시를 잃었습니다. 압축을 풀 때는 aux.c를 aux_.c로 바꾸기도 했습니다. Finder는 모두 유지했습니다. 복사할 때는 두 앱 모두 모두 유지했습니다. 그래서 두 앱 모두 테스트 폴더에서 링크와 실행 표시, 파일 세 개를 제거했습니다. 원래 폴더였다면 RustyFiles는 저희 검사를 통과하지 못했을 것입니다. 이 별도 검사는 속도 등급에 반영되지 않았습니다.\n\nFinder 테스트 창은 목록 보기였고 RustyFiles는 자체 기본 보기였습니다. Finder는 파일을 열 때 자체 작은 창을 잠시 표시합니다. 열기 효과라고 생각합니다. 시간은 변경할 수 없습니다. ZIP 두 개 크기는 조금 다릅니다. Finder 300.1 MB, RustyFiles 296.7 MB입니다. Mac 자체 설정에서 자동 업데이트를 껐지만 Mac 관리 프로그램이 업데이트 확인과 다운로드를 계속 켜 둡니다. macOS 로그에는 시간 측정 라운드 중 업데이트 확인이나 다운로드가 없습니다.\n\n이는 두 번째이자 완전히 새로운 테스트입니다. 첫 테스트는 12월 24일 두 번의 완전한 라운드 뒤에 중단됐고 등급이 없습니다. 스크립트는 세 번째 라운드를 세 번 버린 뒤 자체 규칙으로 중단됐습니다. 두 번은 Finder 진행 창 너비가 연습 라운드에 없던 너비여서였고 한 번은 두 앱 사이 Mac 다른 작업량이 너무 달랐기 때문입니다. 첫 테스트 시간은 아무도 읽지 않았고 저희도 아무것도 사용하지 않았습니다.\n\n두 번째 테스트 전에 두 앱 모두 같은 한계 두 가지를 변경했습니다. 진행 창은 최대 600 by 220 points까지 어떤 너비도 가능합니다. 그리고 macOS가 Finder 파일 복사에 사용하는 프로그램 DesktopServicesHelper는 더 이상 다른 작업으로 세지 않습니다. 저희 규칙은 항상 이를 Finder 자체 작업으로 셌지만 스크립트가 잘못된 경로에서 찾았습니다. 저희 실수입니다.\n\n시간 제한 없는 연습 라운드에서 발견했습니다. 그곳에서 헬퍼는 Finder 복사 중 Mac 전체의 12.2%를 사용했고 앞뒤로는 거의 사용하지 않았습니다. 헬퍼를 포함해도 해당 복사에서 두 앱 간 차이는 한계 10보다 작은 6.7 points였습니다. 시간 측정 라운드에서 헬퍼는 Finder 복사 중 12.6%부터 16.0%까지 사용했습니다.\n\n검사 두 가지는 첫 테스트보다 엄격합니다. 작업 중 macOS가 시계를 보정하면 종료 주변 모든 시계 읽기가 10 milliseconds 이내에 일치해야 합니다. 그리고 안정성 검사 전에 Apple 업데이트 활동 없이 연속 열 분이 있어야 합니다. 둘 다 테스트를 중단시킬 수만 있고 살릴 수는 없습니다.\n\n첫 테스트 전에는 어떤 라운드도 시간이 측정되기 전에 연습 시작 여러 건이 중단됐습니다. 안정성 검사가 중단으로 처리하는 Apple 업데이트 활동으로 Mac이 바쁠 때 중단된 경우도 한 번 있었습니다. 해당 시작에서는 시간이 생성되지 않았습니다."
+    },
+    "cmp:finder:row:copy-move-delete.note": {
+      "h": "4d47e47b7a8c",
+      "t": "세 앱 모두 파일을 복사하고 옮기고 이름 바꾸고 지우며 지운 파일은 휴지통으로 갑니다. muCommander에서는 두 창 사이 합니다."
+    },
+    "cmp:finder:row:search-files.note": {
+      "h": "229acfeaedfe",
+      "t": "Finder는 이름과 안에 있는 단어로 파일을 찾습니다. RustyFiles는 파일 안에 있는 단어가 아니라 파일 이름을 검색합니다. muCommander는 이름으로 검색하고 파일 안 단어도 찾을 수 있습니다."
+    },
+    "cmp:finder:row:columns.note": {
+      "h": "00acd5920fc6",
+      "t": "muCommander: 폴더 트리는 있지만 Finder 열은 없습니다."
+    },
+    "cmp:finder:row:preview-with-the-space-bar.note": {
+      "h": "8571c7e709ad",
+      "t": "muCommander: Space는 대신 파일을 표시합니다. F3가 뷰어를 엽니다."
+    },
+    "cmp:finder:row:folder-tabs.note": {
+      "h": "eb3c54d97eb4",
+      "t": "muCommander: 탭이 여러 개 있습니다."
+    },
+    "cmp:finder:row:make-and-open-zip-files.note": {
+      "h": "ff9449ae36bf",
+      "t": "RustyFiles: 만드는 ZIP에서 연결 파일을 빼 냅니다. muCommander: 표시한 파일로 ZIP을 만듭니다."
+    },
+    "cmp:finder:row:color-tags.note": {
+      "h": "6b47fe4678b1",
+      "t": "RustyFiles는 Finder의 색상 태그를 표시합니다. muCommander는 쓰기 가능한 저장소에서 복사할 때는 그 태그를 유지했지만 읽기 전용 디스크 이미지에서 복사할 때는 잃었습니다."
+    },
+    "cmp:finder:row:rename-many-files-at-once.note": {
+      "h": "d5443ccd4dbd",
+      "t": "RustyFiles: 충돌을 경고합니다. muCommander: 일괄 이름 바꾸기 대화 상자는 선택한 파일 이름을 바꿉니다."
+    },
+    "cmp:finder:row:airdrop.note": {
+      "h": "6eecb3762933",
+      "t": "RustyFiles: Agent-Native 버전은 근처 공유가 꺼져 있습니다. 제작자 자체 Mac 다운로드에는 AirDrop이 있습니다. muCommander 출시 README에는 AirDrop이 제시되지 않습니다."
+    },
+    "cmp:finder:row:two-folders-side-by-side-in-one-window.note": {
+      "h": "e27b7498c811",
+      "t": "muCommander: 폴더 둘은 두 창에 나란히 앉습니다."
+    },
+    "cmp:finder:row:smart-folders.note": {
+      "h": "139821171600",
+      "t": "RustyFiles: Finder에서 만든 Smart Folder를 엽니다. muCommander: 기능 목록에서 Smart Folder 지원을 찾지 못했습니다."
+    },
+    "cmp:finder:row:connect-to-a-server.note": {
+      "h": "9f597dc0fd29",
+      "t": "Finder에서는 이동 > 서버에 연결을 선택하고 서버 주소를 입력합니다. RustyFiles는 문서에 서버 연결을 나열합니다. muCommander는 FTP, SFTP, SMB, NFS를 지원 항목으로 나열합니다."
+    },
+    "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
+      "h": "1485b30a1071",
+      "t": "muCommander: ZIP은 폴더처럼 열립니다."
+    },
+    "cmp:finder:row:run-the-desktop-and-its-icons.note": {
+      "h": "b27ca661bb0a",
+      "t": "RustyFiles: Windows 버전만 가능합니다. muCommander: 데스크톱 코드에서 Mac 데스크톱 실행이나 아이콘 정렬 방법은 찾지 못했고 그 코드는 휴지통, 알림, 배지, 단축키를 다룹니다."
+    },
+    "cmp:finder:row:see-whats-filling-your-disk.note": {
+      "h": "d59c73a8e3de",
+      "t": "Finder: 모든 크기 계산을 켜면 폴더 크기를 보여 주고 그 순으로 정렬할 수 있습니다. muCommander: 물으면 폴더 크기를 더합니다."
+    },
+    "cmp:finder:row:compare-two-folders.note": {
+      "h": "457b21f8c759",
+      "t": "RustyFiles는 이 기능에 Compare folders 모드가 필요합니다. muCommander는 기본 제공하지만 날짜가 같은 파일의 변경은 놓쳤습니다."
+    },
+    "cmp:finder:fb[0].love": {
+      "h": "c57d8ad18455",
+      "t": "**열과 Mac 나머지와 똑같이 동작하는 앱.**"
+    },
+    "cmp:finder:fb[0].miss": {
+      "h": "6f62eb30a095",
+      "t": "**믿을 수 있는 검색과 단순하게 유지되는 단순한 것.**"
+    },
+    "cmp:finder:fb[0].q[0].text": {
+      "h": "feade28551fa",
+      "t": "Finder에는 Miller 열이 있는데 제게는 파일을 관리하고 탐색하는 가장 좋은 방식입니다."
+    },
+    "cmp:finder:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:finder:fb[0].q[1].text": {
+      "h": "902219343da7",
+      "t": "일관성이 있고 macOS가 작동하는 방식으로 작동합니다"
+    },
+    "cmp:finder:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:finder:fb[0].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "Finder 검색은 형편없습니다"
+    },
+    "cmp:finder:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:finder:fb[0].q[3].text": {
+      "h": "f39de896d502",
+      "t": "폴더를 오른쪽 클릭해 그 안에 폴더를 만들 수 있는 날이 오기 전까지 Finder를 Windows 98 탐색기보다 열등하다고 생각하겠습니다."
+    },
+    "cmp:finder:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:finder:fb[1].q[0].text": {
+      "h": "ecd655053235",
+      "t": "사진 폴더 하나를 열었는데 큰 컬렉션을 스크롤하는 동안 썸네일이 거의 즉시 나타났습니다."
+    },
+    "cmp:finder:fb[1].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026, Windows 관련"
+    },
+    "cmp:finder:fb[1].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "파일이나 폴더 끌기 작업 시작이 간헐적으로 실패합니다."
+    },
+    "cmp:finder:fb[1].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026, Windows 11 관련"
+    },
+    "cmp:finder:trial.summary": {
+      "h": "b11049167cf2",
+      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** RustyFiles는 ZIP에서 연결된 파일과 실행 권한 표시를 잃어버리기 때문에 테스트 폴더에서 이 항목들은 뺐습니다. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
+    },
+    "cmp:finder:trial.method": {
+      "h": "5ca6c1ab9c6d",
+      "t": "2026년 12월 24일과 25일 · macOS 26.6.2에서 Finder와 RustyFiles 1.3.0을 12월 24일에 각각 다섯 라운드, muCommander 1.6.2를 12월 25일에 세 라운드 측정했으며, 기기는 코어 10개와 메모리 16 GB를 갖춘 M4 Mac mini였습니다. 스크립트가 컨트롤을 클릭했습니다. 마우스를 놓는 순간부터 마지막 파일이 쓰일 때까지 측정했습니다. Finder와 RustyFiles는 Mac mini 한 대에서, muCommander는 같은 기종의 다른 Mac mini에서 연속된 날짜에 모두 macOS 26.6.2로 테스트했습니다. 같은 기종의 두 번째 Mac에서 Finder 테스트를 반복했을 때는 모든 작업에서 5%에서 9% 더 빨랐습니다. Finder의 등급은 근소한 차이입니다. 라운드 2나 라운드 4를 제외하면 C 대신 D가 되며, 라운드 하나를 제외한 점수는 49.1에서 54.5까지입니다. Finder 시간에 20% 차이가 나더라도 다른 두 등급은 그대로 유지됩니다. 압축 해제에 사용할 ZIP은 Mac 자체 zip 명령으로 만들었습니다. muCommander용으로는 내용물이 같고 타임스탬프만 다른 ZIP을 다시 만들었습니다. 폴더는 Linux 6.12 소스 코드입니다. 폴더 5,758개에 파일 86,602개, 1.48 GB입니다. 이 폴더에는 대부분의 사람이 한 번에 전송하는 것보다 훨씬 많은 작은 파일이 들어 있습니다. 복사를 위해서는 빈 두 번째 디스크 이미지로 끌어다 놓고 폴더를 놓는 순간부터 시간을 쟀습니다. 압축은 Finder의 Compress 명령, RustyFiles의 Compress to ZIP, muCommander의 Pack 버튼부터 시간을 쟀습니다. 압축 해제는 Finder의 Open, RustyFiles의 Extract smartly, muCommander의 Unpack 버튼부터 시간을 쟀습니다. 측정은 마지막 파일 쓰기에서 끝났습니다. 설정, 메뉴 이동, 완료된 파일 검사는 시간에 포함하지 않습니다. 창 검사는 세 가지 테스트 모두에서 실행했지만 시간이 얼마나 걸렸는지는 기록하지 않았습니다. 다른 프로그램이 사용한 프로세서 시간이 달랐기 때문에 Finder와 RustyFiles의 첫 번째 압축 해제를 반복했습니다. Finder가 라운드 1, 3, 5에서 먼저 시작했습니다. 라운드 1에서는 Finder 차례에 다른 프로그램이 Mac의 17.2%를 사용했고 RustyFiles 차례에는 4.0%를 사용했습니다. RustyFiles의 압축 시간 다섯 개는 2.6초에서 5.9초까지였습니다. 이유는 알지 못합니다. 라운드 1과 2에서는 두 앱 모두 이후 라운드보다 압축 해제에 더 오래 걸렸습니다. 첫 번째 압축 해제에 대해서는 두 앱 모두 반복한 수치를 사용했습니다. 표시된 시간은 모두 승인된 라운드 중 중간 시간입니다. 이름, 크기, 내용, 실행 가능 표시를 확인했습니다. 날짜, 다른 권한, 확장 속성은 비교하지 않았습니다. Finder는 이미 실행 중이었습니다. RustyFiles는 매 라운드마다 새로 시작했으며, 로그아웃 상태에 기본 설정으로 두었고 업데이트 확인은 꺼 두었습니다. Finder의 압축 해제 시간에는 Archive Utility 시작이 포함됩니다. RustyFiles는 압축을 풀려면 메뉴 단계가 한 단계 더 필요합니다. 어느 앱이든 메뉴 단계는 시간에 포함하지 않습니다. muCommander는 12월 27일에 같은 모델의 세 번째 Mac mini에서 같은 폴더와 절차로 4회를 더 측정했습니다. 표시된 시간은 7회 전체의 중앙값입니다."
+    },
+    "cmp:finder:qa[0][0]": {
+      "h": "7e255535901b",
+      "t": "RustyFiles를 제 파일에 믿을 수 있나요?"
+    },
+    "cmp:finder:qa[0][1]": {
+      "h": "e223b2eb4e7e",
+      "t": "Finder는 수십 년의 역사를 가지고 있습니다.\n\n**RustyFiles는 ZIP 파일에서 연결 파일을 빠뜨리고 실행 표시를 잃을 수 있습니다.** 보기, 정리, 이름 변경에는 사용하세요. 앱과 코드 프로젝트에는 Finder가 더 안전합니다."
+    },
+    "cmp:finder:qa[0][2]": {
+      "h": "da417993d9c9",
+      "t": "RustyFiles 소스와 출시"
+    },
+    "cmp:finder:qa[1][0]": {
+      "h": "a997689714e0",
+      "t": "RustyFiles는 안전한가요?"
+    },
+    "cmp:finder:qa[1][1]": {
+      "h": "7b9184c51b62",
+      "t": "**공식 출처에서 다운로드하면 괜찮아요.** 소스 코드가 공개되어 있고 계정이 필요하지 않아요. 제작사에서 rustyfiles.org가 암호화폐 채굴기가 숨겨진 사본을 제공한다고 경고하므로 Apps & Mods, rustyfiles.com 또는 GitHub 페이지에서만 다운로드하세요."
+    },
+    "cmp:finder:qa[1][2]": {
+      "h": "5b3be13b29bd",
+      "t": "흉내 사이트에 대한 제작자 경고"
+    },
+    "cmp:finder:qa[2][0]": {
+      "h": "686fa9965278",
+      "t": "RustyFiles가 Finder를 대신할까요?"
+    },
+    "cmp:finder:qa[2][1]": {
+      "h": "9df822b3f80e",
+      "t": "**완전히 그렇지는 않아요.** RustyFiles는 Finder 옆의 별도 창에서 열리고, 데스크톱 버전은 현재 Windows에서만 사용할 수 있어요."
+    },
+    "cmp:finder:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "cmp:finder:qa[3][0]": {
+      "h": "93ef64a48deb",
+      "t": "제 태그와 폴더가 그대로 남나요?"
+    },
+    "cmp:finder:qa[3][1]": {
+      "h": "0c1042bee428",
+      "t": "**Finder와 RustyFiles는 10개 폴더 모두에서 같은 태그를 유지했습니다.** muCommander는 폴더 구조는 유지했지만 읽기 전용 디스크 이미지에서 복사할 때는 태그와 주석을 잃었습니다. 쓰기 가능한 저장소에서 테스트를 반복했을 때는 둘 다 유지했습니다."
+    },
+    "cmp:finder:qa[3][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "cmp:finder:qa[4][0]": {
+      "h": "1e864a5ff7e8",
+      "t": "압축을 해제하기 전에 ZIP 안을 볼 수 있나요?"
+    },
+    "cmp:finder:qa[4][1]": {
+      "h": "68653ea66404",
+      "t": "**네, RustyFiles와 muCommander에서는 가능해요.** ZIP을 두 번 클릭하면 폴더처럼 탐색할 수 있어요."
+    },
+    "cmp:finder:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "cmp:finder:qa[5][0]": {
+      "h": "02b361b0d644",
+      "t": "RustyFiles에서 AirDrop을 쓸 수 있나요?"
+    },
+    "cmp:finder:qa[5][1]": {
+      "h": "afd51bda621a",
+      "t": "**Apps & Mods에 있는 사본에서는 사용할 수 없어요.** 근거리 공유가 꺼져 있어요. 제작사 Mac 다운로드 버전에서는 파일을 마우스 오른쪽 버튼으로 클릭하면 Send with Ferry 아래에 AirDrop이 표시돼요. 이 기능으로 파일을 보내 보지는 않았어요."
+    },
+    "cmp:finder:qa[5][2]": {
+      "h": "6e36aea99143",
+      "t": "Agent-Native 버전 설정 방법"
+    },
+    "cmp:finder:qa[6][0]": {
+      "h": "02b9f9e1b673",
+      "t": "RustyFiles가 오래된 Mac에서 작동하나요?"
+    },
+    "cmp:finder:qa[6][1]": {
+      "h": "8039b1feca0c",
+      "t": "**아니요. macOS 26 이상이 필요해요.**"
+    },
+    "cmp:finder:qa[6][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 문서"
+    },
+    "gr:alternatives/finder:Finder:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "세 앱 모두 기존 파일과 함께 작동합니다. 즐겨찾기, 단축키, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
+    },
+    "gr:alternatives/finder:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "세 앱 모두 기존 파일과 함께 작동합니다. 즐겨찾기, 단축키, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/finder:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "RustyFiles는 2026년 11월에 처음 나왔으니 아직 확인할 출시 완전한 달이 없습니다."
+    },
+    "gr:alternatives/finder:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "신규"
+    },
+    "cmp:finder:fb[1].love": {
+      "h": "77da2029247a",
+      "t": "Windows에서 폴더를 스크롤할 때의 **빠른 사진 썸네일**."
+    },
+    "cmp:finder:fb[1].miss": {
+      "h": "68a11a19ed3d",
+      "t": "Windows 11에서 파일과 폴더의 **안정적인 드래그**."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "나란히 놓인 Finder 창 두 개: 왼쪽에는 Coast Field Guide 폴더와 사진, 오른쪽에는 Print selections의 갤러리 보기가 보입니다"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "나란히 놓인 Finder 창 두 개: 왼쪽에는 Coast Field Guide 폴더와 사진, 오른쪽에는 Print selections의 갤러리 보기가 보입니다"
+    }
+  }
+}
