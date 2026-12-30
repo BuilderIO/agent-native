@@ -625,7 +625,8 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
     rows.find((row) => row.app === app)?.performance;
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
-  expect(speed("Univer Sheets")).toBeCloseTo(4.747, 2);
+  // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
+  expect(speed("Univer Sheets")).toBeCloseTo(3.712, 2);
   // oracle-change: LibreOffice Calc ran the same three jobs against GridCraft’s web edition on December 28.
   expect(speed("LibreOffice Calc")).toBeCloseTo(54.86, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
@@ -650,7 +651,8 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
     100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
-  ).toBeCloseTo(19.73833113299, 8);
+    // oracle-change: Univer’s December 30 sort ends at its late summary cell.
+  ).toBeCloseTo(15.461607867328786, 8);
 });
 
 // oracle-change: One Mac session on Dec 28 timed all three apps on the same MIDI song, so it replaces the separate audio and MIDI tests.
