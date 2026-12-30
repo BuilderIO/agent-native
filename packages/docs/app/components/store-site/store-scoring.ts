@@ -765,6 +765,8 @@ export const retimings = {
       "LibreOffice Calc",
       "GridCraft",
       "GenOffice Sheets",
+      "Google Slides",
+      "DeckCraft",
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
