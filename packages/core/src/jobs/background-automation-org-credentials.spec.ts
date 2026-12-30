@@ -583,7 +583,9 @@ describe("a personal automation on the organization's OpenAI key", () => {
     const { check } = await credentialCheckFor(MEMBER);
 
     expect(check).toMatchObject({ ok: true });
-    expect((check as any).engine.baseUrl).toBe(OPENAI_DEFAULT_BASE_URL);
+    expect((check as { engine: { baseUrl?: string } }).engine.baseUrl).toBe(
+      OPENAI_DEFAULT_BASE_URL,
+    );
   });
 });
 
