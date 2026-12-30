@@ -4859,6 +4859,10 @@ const esES = {
       "draw.io obtuvo una B, muy cerca de la A. Consiguió 89,9 puntos y la A empieza en 90. Al omitir una ronda cada vez, la puntuación varió entre 89,79 y 90,15. Está justo en el límite entre la B y la A. Evaluamos draw.io frente a Excalidraw con ocho planos de 3240 asientos cada uno. Ambos editores se ejecutaron en local y sin conexión. Lucidchart no participó en esta prueba. La A de Excalidraw procede de otra prueba con tldraw.",
     retiming:
       "Estamos volviendo a medir el arranque de estas dos apps, así que estas notas de velocidad pueden cambiar.",
+    retimingExport:
+      "Estamos volviendo a medir la exportación de estas dos apps, así que estas notas de velocidad pueden cambiar.",
+    retimingSpreadsheets:
+      "Estamos volviendo a medir cómo recalculan, pegan y ordenan estas hojas de cálculo, así que estas notas de velocidad pueden cambiar.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
   },

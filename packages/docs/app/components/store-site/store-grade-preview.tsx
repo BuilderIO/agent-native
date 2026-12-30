@@ -49,7 +49,8 @@ import {
   testedText,
   type RankingRows,
   onlyWaitsForReviews,
-  isRetiming,
+  type Retiming,
+  retimings,
 } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
@@ -399,9 +400,9 @@ function DevelopmentPanel({ product }: { product: GradedProduct }) {
   );
 }
 
-function RetimingNote() {
+function RetimingNote({ retiming }: { retiming: Retiming }) {
   const t = useT();
-  return <p className="mt-2 mb-0 text-sm">{t("speed.retiming")}</p>;
+  return <p className="mt-2 mb-0 text-sm">{t(retimings[retiming].textKey)}</p>;
 }
 
 /** Medians for the tasks this app and the original both ran. */
@@ -1007,7 +1008,9 @@ export function gradePanels({
           trials={trials}
           taskLabels={taskLabels}
         />
-        {isRetiming(product.name, product.listed) && <RetimingNote />}
+        {product.cells[2]?.retiming && (
+          <RetimingNote retiming={product.cells[2].retiming} />
+        )}
       </>
     ),
     Development: <DevelopmentPanel product={product} />,

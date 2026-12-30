@@ -72,6 +72,7 @@ import {
   overallValue,
   rankApps,
   rankingNote,
+  retimings,
   testedText,
   testingNote,
   unrankedNote,
@@ -880,8 +881,15 @@ function benchmarkPages() {
       gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
       const text = line.slice(2);
-      if (row.performanceNote && line.startsWith("- Performance"))
-        return `${text} (${row.performanceNote})`;
+      if (line.startsWith("- Performance")) {
+        const beside = [
+          row.performanceNote,
+          row.retiming && retimings[row.retiming].note,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        if (beside) return `${text} (${beside})`;
+      }
       if (!row.reports || !line.startsWith("- User feedback")) return text;
       const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
       return text.includes("/100")

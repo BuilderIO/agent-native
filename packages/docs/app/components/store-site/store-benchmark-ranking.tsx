@@ -24,6 +24,7 @@ import {
   rankApps,
   rankedFrom,
   rankingNote,
+  retimings,
   testedText,
   unrankedNote,
   type RankedApp,
@@ -485,6 +486,7 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
         ? [
             r.performanceRange && borderlineNote(r.performanceRange),
             r.performanceNote,
+            r.retiming && retimings[r.retiming].note,
           ]
         : [
             reason?.sentence ??
@@ -560,6 +562,12 @@ function Row({
             {connections[r.id] && (
               <span className={"block font-normal " + fine}>
                 {connections[r.id]}
+              </span>
+            )}
+            {/* Narrow screens leave out the speed grade, and its note. */}
+            {r.retiming && (
+              <span className={"hidden font-normal lg:block " + fine}>
+                {retimings[r.retiming].note}
               </span>
             )}
           </span>

@@ -6,6 +6,7 @@ const univerMethod =
   "On December 30, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. Each clock started just before the command and stopped when every result cell on screen showed its new value. We checked every result. Univer Sheets was still working out formulas when its paste clock stopped, so a finished paste takes at least this long. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
 
 export const univerGridcraftMacTrial: Trial = {
+  retiming: "spreadsheet",
   graded: true,
   apart: true,
   fullGroup: true,
@@ -65,6 +66,7 @@ const calcSummary =
   "**LibreOffice Calc recalculated and pasted far sooner than GridCraft’s web edition on a Mac.** GridCraft sorted 120,000 rows much sooner.";
 
 export const calcGridcraftMacTrial: Trial = {
+  retiming: "spreadsheet",
   graded: true,
   apart: true,
   fullGroup: true,
@@ -121,6 +123,7 @@ const sheetsSummary =
   "**GridCraft recalculated a large sheet much sooner than Google Sheets.**";
 
 export const googleSheetsTrial: Trial = {
+  retiming: "spreadsheet",
   fullGroup: true,
   platform: "mac",
   separateGradeSources: {

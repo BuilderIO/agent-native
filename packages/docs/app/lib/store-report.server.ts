@@ -30,6 +30,7 @@ import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
   type Fieldwork,
+  gradingTests,
   speedScores,
   type Trial,
   trialNames,
@@ -44,6 +45,8 @@ import {
   comparesFiles,
   appValues,
   featureScore,
+  retimingFor,
+  type OriginalScores,
   type RankingRows,
 } from "../components/store-site/store-scoring";
 import { gradeReasons } from "./grade-reasons.server";
@@ -387,10 +390,14 @@ function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
   const source = storeFieldwork("en-US", slug);
   const names = speedParticipants(source);
+  const index = names.indexOf(name);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[
-    names.indexOf(name)
+    index
   ];
-  return { result, note: source?.trial?.gradeNotes?.[name] };
+  const test = gradingTests(names, source?.trial, source?.additionalTrials)[
+    index
+  ];
+  return { result, test, note: source?.trial?.gradeNotes?.[name] };
 }
 
 // Both editions use the same fieldwork snapshot for scores and observations.
@@ -422,6 +429,14 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
           originalTimed,
         )
       : [];
+  const tests = speeds.length
+    ? gradingTests(
+        participants,
+        trial,
+        fieldwork?.additionalTrials,
+        originalTimed,
+      )
+    : [];
   const hasRun = (test: Trial | undefined, app: string | undefined) =>
     Boolean(test?.runs.some((run) => run.app === app));
   // When the main test lacks the page's product, a separate test with both
@@ -433,7 +448,12 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
           (test) =>
             test.graded && hasRun(test, originalTimed) && hasRun(test, app),
         );
-  const speed = (index: number) => {
+  const speed = (
+    index: number,
+  ): Pick<
+    OriginalScores,
+    "performance" | "performanceRange" | "performanceNote" | "retiming"
+  > & { performanceHref?: string } => {
     const name = grid.apps[index] ?? "";
     // The comparison can time a different edition from the one Get installs.
     const reviewedEdition =
@@ -467,7 +487,14 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
                 .filter(Boolean)
                 .join(" ")
             : notes?.[timed]);
+    const retiming =
+      result &&
+      retimingFor(
+        shared ? from?.test : tests[participants.indexOf(timed)],
+        shared ? name : timed,
+      );
     return {
+      ...(retiming && { retiming }),
       ...(result &&
         shared?.note && {
           performanceHref:
@@ -672,12 +699,14 @@ export function withoutSpeed<
     performanceHref?: unknown;
     performanceNote?: unknown;
     performanceRange?: unknown;
+    retiming?: unknown;
   },
 >(row: T) {
   const {
     performanceHref: _href,
     performanceNote: _note,
     performanceRange: _range,
+    retiming: _retiming,
     ...rest
   } = row;
   return { ...rest, performance: null };

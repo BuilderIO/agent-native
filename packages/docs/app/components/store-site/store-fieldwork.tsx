@@ -18,9 +18,11 @@ import {
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
-import { isRetiming } from "./store-scoring";
+import { type Retiming, retimingFor, retimings } from "./store-scoring";
 
 export type Trial = {
+  /** Set while we’re timing this test again, so its speed grades carry a note. */
+  retiming?: Retiming;
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
   pairedGradeNotice?: string;
@@ -423,12 +425,15 @@ export type SpeedScore = {
 type TestScores = {
   now: (number | null)[];
   without: (number | null)[][];
+  /** The test each app’s times come from: this one, or one linked to it. */
+  from: Trial[];
 };
 
 /** A linked test’s apps that join another test’s scale, and its times by job. */
 type Join = {
   via: string;
   apps: string[];
+  test: Trial;
   jobs: Map<string, ReturnType<typeof matchedSeries>[number]>;
 };
 
@@ -470,7 +475,7 @@ function joinFor(
     if (Math.abs(after / before - 1) > sharedDrift)
       throw new Error("The shared app’s time moved too far: " + row.task);
   }
-  return { via, apps, jobs };
+  return { via, apps, test: linked.test, jobs };
 }
 
 /**
@@ -559,7 +564,7 @@ function testScores(
     group.push(joinFor(via, apps, linked, anchor));
     apps.forEach((app) => taken.add(app));
   }
-  return unlinked.map(({ rows }, i) => {
+  return unlinked.map(({ test: own, rows }, i) => {
     const linked = joins[i] ?? [];
     const scores = (left?: { test: number; round: number }) =>
       scoresFrom(ratiosFor(names, joinedRows(rows, linked, left)));
@@ -572,8 +577,25 @@ function testScores(
       without: series.flatMap((list, test) =>
         everyRound(list).map((round) => scores({ test, round })),
       ),
+      from: names.map(
+        (name) => linked.find((join) => join.apps.includes(name))?.test ?? own,
+      ),
     };
   });
+}
+
+/** The test behind each app’s speed grade, chosen the way speedScores does. */
+export function gradingTests(
+  names: readonly string[],
+  trial?: Trial,
+  extras: readonly Trial[] = [],
+  original?: string,
+): (Trial | undefined)[] {
+  if (!trial || trial.unranked) return names.map(() => undefined);
+  const tests = testScores(names, trial, extras, original);
+  return names.map(
+    (_, i) => tests.find((item) => item.now[i] != null)?.from[i],
+  );
 }
 
 /**
@@ -863,11 +885,12 @@ export function ApartGrades({ trial }: { trial: Trial }) {
       ))}
     </ul>
   );
-  return isRetiming(...apps) ? (
+  const retiming = apps.map((app) => retimingFor(trial, app)).find(Boolean);
+  return retiming ? (
     <div>
       {list}
       <p className="mt-0 mb-4 text-sm text-[var(--b-text-secondary)]">
-        {t("speed.retiming")}
+        {t(retimings[retiming].textKey)}
       </p>
     </div>
   ) : (

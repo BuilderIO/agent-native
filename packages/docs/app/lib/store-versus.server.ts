@@ -113,6 +113,7 @@ export function versusReport(guide: VersusGuide) {
       performanceHref: _href,
       performanceNote: _note,
       performanceRange: _range,
+      retiming: _retiming,
       reasons,
       ...rest
     } = row;
