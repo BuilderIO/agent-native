@@ -273,6 +273,25 @@ describe("credential read order", () => {
     expect(mocks.settings.has(CHOICES)).toBe(false);
   });
 
+  it.each([{ shared: "OPENAI_API_KEY" }, { shared: [1] }, {}])(
+    "throws on malformed stored choices %j and keeps them",
+    async (stored) => {
+      mocks.settings.set(CHOICES, stored);
+      await expect(
+        readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+      ).rejects.toThrow("credential-choices:org-1");
+      await expect(
+        writeCredentialChoice({
+          email: EMAIL,
+          orgId: "org-1",
+          key: "OPENAI_API_KEY",
+          use: "shared",
+        }),
+      ).rejects.toThrow("credential-choices:org-1");
+      expect(mocks.settings.get(CHOICES)).toEqual(stored);
+    },
+  );
+
   it("treats missing org tables as no managers", async () => {
     mocks.readRole.mockRejectedValueOnce(
       Object.assign(new Error("missing"), { code: "42P01" }),

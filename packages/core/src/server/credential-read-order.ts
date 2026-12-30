@@ -77,11 +77,17 @@ function choicesSettingKey(orgId: string): string {
   return `${CREDENTIAL_CHOICES_SETTING_PREFIX}${orgId}`;
 }
 
-function sharedNames(value: unknown): string[] {
+function sharedNames(value: unknown, orgId: string): string[] {
   const shared = (value as { shared?: unknown } | null)?.shared;
-  return Array.isArray(shared)
-    ? shared.filter((name): name is string => typeof name === "string")
-    : [];
+  if (
+    Array.isArray(shared) &&
+    shared.every((name): name is string => typeof name === "string")
+  ) {
+    return shared;
+  }
+  throw new Error(
+    `User setting ${choicesSettingKey(orgId)} is not { shared: string[] }.`,
+  );
 }
 
 const requestCache = requestScopedMap<Promise<Set<string>>>();
@@ -146,12 +152,12 @@ async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
     choicesSettingKey(orgId),
     (current) => current ?? { shared: seeded },
   );
-  return new Set(sharedNames(stored));
+  return new Set(sharedNames(stored, orgId));
 }
 
 async function readChoices(email: string, orgId: string): Promise<Set<string>> {
   const entry = await getUserSettingEntry(email, choicesSettingKey(orgId));
-  if (entry.found) return new Set(sharedNames(entry.value));
+  if (entry.found) return new Set(sharedNames(entry.value, orgId));
   if (getRequestContext()?.a2aIdentityAssurance === "org-member") {
     return new Set(await firstReadChoices(email, orgId));
   }
@@ -211,7 +217,7 @@ export async function writeCredentialChoice(input: {
   try {
     await readChoices(email, orgId);
     await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
-      const shared = new Set(sharedNames(current));
+      const shared = new Set(sharedNames(current, orgId));
       for (const name of names) {
         if (input.use === "shared") shared.add(name);
         else shared.delete(name);
