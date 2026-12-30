@@ -6,7 +6,7 @@
   "description": "Right-click a thread to turn on alerts, play a sound, or mute it without changing your other chats.",
   "summary": "Choose which threads can interrupt you.",
   "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-  "version": 1,
+  "version": 2,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/promo.svg",
