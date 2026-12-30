@@ -378,18 +378,7 @@ export function createListSecretsHandler() {
       base.effectiveScope = hit.scope;
       const meta = await readAppSecretMeta(hit);
       base.source = secretSource(hit.scope, meta);
-      // Members see that a shared key is set, never its fingerprint, and
-      // cannot rotate or delete it.
-      if (hit.scope !== "user" && !(await canManageSharedScope())) {
-        base.managedHere = false;
-        payload.push(base);
-        continue;
-      }
-      base.last4 = meta?.last4 || last4(effective.value);
-      base.updatedAt = meta?.updatedAt;
-      base.managedHere = hit.scope === secret.scope && hit.scopeId === scopeId;
       if (
-        !base.managedHere &&
         secret.scope === "user" &&
         scopeId &&
         !isPersonalCredentialScope(hit) &&
@@ -405,6 +394,16 @@ export function createListSecretsHandler() {
           }));
         base.personalUnused = restricted ? "policy" : "choice";
       }
+      // Members see that a shared key is set, never its fingerprint, and
+      // cannot rotate or delete it.
+      if (hit.scope !== "user" && !(await canManageSharedScope())) {
+        base.managedHere = false;
+        payload.push(base);
+        continue;
+      }
+      base.last4 = meta?.last4 || last4(effective.value);
+      base.updatedAt = meta?.updatedAt;
+      base.managedHere = hit.scope === secret.scope && hit.scopeId === scopeId;
       if (base.managedHere && secret.scope === "user") {
         const shared = await asRequestUser(
           event,
