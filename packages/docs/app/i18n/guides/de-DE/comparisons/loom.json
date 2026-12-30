@@ -565,8 +565,8 @@
       "t": "Für sich allein bewertet, gibt dieser Bearbeitungstest Cap ein C und Clips ein D. Die Geschwindigkeitsnote oben stammt aus dem Aufnahmetest. Clips ist hier bei zwei Aufgaben langsamer: beim Exportieren eines Videos (Cap 1,52 s, Clips 12,33 s) und beim Schneiden und Exportieren (Cap 1,24 s, Clips 9,63 s)."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "ab91adb878e2",
@@ -601,24 +601,24 @@
       "t": "Loom pausierte sieben Sekunden nach Beginn einer Aufnahme des Höhenprofils vom Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "17d897d1c96b",
-      "t": "Online-Aufnahme · Fünf Runden auf einem Mac · 27. Dezember 2026"
+      "h": "35924cf6baa6",
+      "t": "Online-Aufnahme · Drei Runden auf einem Mac · 30. Dezember 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "a2d69ef1c3ab",
-      "t": "Online begann Clips die Aufnahme etwas früher. Loom war beim Teilen schneller: Die Aufnahme war früher abspielbereit und ließ sich schneller wieder öffnen."
+      "h": "c04b29ce0b75",
+      "t": "Beide begannen die Aufnahme etwa gleich schnell. In unserem Test dieser Versionen vom 30. Dezember 2026 spielte Clips die gespeicherte Aufnahme nach Stop früher ab und öffnete sie schneller wieder."
     },
     "cmp:loom:add[1].method": {
-      "h": "8c9f80e7a629",
-      "t": "Wir haben beide Online-Dienste in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 27.3 bei 650 Mbps Upload verwendet. Wir haben denselben Tab ohne Ton oder Kamera aufgenommen. Loom stellte uns automatisch eine Testversion bereit, und wir haben nur Funktionen des kostenlosen Tarifs verwendet. Wir haben von Share über den Countdown bis zum Start der Aufnahme, von Stop über Upload und Verarbeitung bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe gemessen. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete. Nach drei Runden erreichte Loom 97.5 Punkte (A) und Clips 72.1 Punkte (C). Wir haben zwei weitere Runden hinzugefügt, weil die Zeiten variierten. Looms Zeiten beim Stoppen variierten um 22.7%. Bei Clips betrug die Streuung 33.5% beim Starten, 17.0% beim Stoppen und 72.0% beim erneuten Öffnen (3.1 bis 5.6 Sekunden). Wenn man jeweils eine Runde auslässt, erreicht Clips 73.6 bis 77.1 Punkte und überschreitet damit die Grenze zwischen C und B. Für jede Aufgabe haben wir die mittlere Zeit aus allen fünf Runden verwendet."
+      "h": "3a3d65adb7f0",
+      "t": "Wir haben beide Online-Dienste in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 27.3 bei 797 Mbps Upload verwendet. Wir haben denselben Tab ohne Ton oder Kamera aufgenommen. Das Loom-Konto befand sich in einer kostenlosen Testphase, und wir haben nur Funktionen des kostenlosen Tarifs verwendet. Wir haben von Share über den Countdown bis zum Start der Aufnahme, von Stop über Upload und Verarbeitung bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe gemessen. Stop war in beiden Apps ein Klick. Vor jeder gemessenen Aufnahme und jedem erneuten Öffnen haben wir die Tabs der App geschlossen und einen neuen geöffnet, ohne Chrome neu zu starten. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete, und für jede Aufgabe die mittlere Zeit aus drei Runden verwendet. Beide Apps machen neue Aufnahmen standardmäßig öffentlich. Wir haben die von Loom vor jeder Aufnahme auf eingeschränkt gesetzt. Jede Aufnahme wurde vom angemeldeten Eigentümer abgespielt. Bei Stop war der Loom-Link eingeschränkt und der von Clips noch öffentlich; beim erneuten Öffnen waren beide eingeschränkt. Beide Apps zählen vor der Aufnahme herunter, und beide Startzeiten enthalten den Countdown. Clips lief auf clips.agent-native.com. Die automatische Weiterleitung zur Beta-Seite, die nur für @builder.io-Konten gilt, war ausgeschaltet. Eine weitere Clips-Aufnahme, von Anfang an eingeschränkt, wurde nach 4.76 s abgespielt."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "cmp:loom:add[2].scope": {
       "h": "da91f3222bcc",
@@ -637,8 +637,8 @@
       "t": "Lokal mit Cap aufnehmen und online mit Loom"
     },
     "cmp:loom:speed[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Beide Startzeiten enthalten den Countdown der jeweiligen App. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
     },
     "alt:loom:app:clips.rev.bad[2]": {
       "h": "c7938ecd1859",

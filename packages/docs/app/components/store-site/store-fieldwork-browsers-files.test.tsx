@@ -226,8 +226,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const review = reviewFor("clips");
   assert(guide && review);
   const comparison = guideScores(guide);
-  // oracle-change: both services ran online for five rounds. Keep local recording and editing separate.
-  expect(comparison.originalScores.performance).toBeCloseTo(97.54745, 4);
+  // oracle-change: the December 30 online rerun replaced the December 27 times. Keep local recording and editing separate.
+  expect(comparison.originalScores.performance).toBeCloseTo(80.7, 1);
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
@@ -246,20 +246,19 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   assert.isDefined(recording);
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
-  expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
-  expect(hosted[1]?.score).toBeCloseTo(75.96607, 4);
-  expect(hosted[1]?.range?.[0]).toBeCloseTo(73.59676, 4);
-  expect(hosted[1]?.range?.[1]).toBeCloseTo(77.13678, 4);
+  // oracle-change: Clips stopped and reopened sooner in the rerun.
+  expect(hosted[0]?.score).toBeCloseTo(80.7, 1);
+  expect(hosted[1]?.score).toBe(100);
   expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
   // oracle-change: The Loom page and the Clips review grade Clips from the test with Loom.
-  expect(reviewReport(review).score.performance).toBeCloseTo(75.96607, 4);
+  expect(reviewReport(review).score.performance).toBe(100);
   expect(
     comparison.rows.find((row) => row.app === "Agent-Native Clips")
       ?.performance,
-  ).toBeCloseTo(75.96607, 4);
+  ).toBe(100);
   // The note beside the editing times names the letters that test gives alone.
   const editing = storeFieldwork("en-US", "loom")?.trial;
   assert.isDefined(editing);

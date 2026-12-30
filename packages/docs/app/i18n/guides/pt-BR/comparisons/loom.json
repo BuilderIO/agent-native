@@ -565,8 +565,8 @@
       "t": "Avaliado sozinho, este teste de edição dá C ao Cap e D ao Clips. A nota de velocidade acima vem do teste de gravação. Aqui o Clips é mais lento em duas tarefas: exportar um vídeo (Cap 1,52 s, Clips 12,33 s) e cortar e exportar (Cap 1,24 s, Clips 9,63 s)."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "72288dc5e55a",
+      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "ab91adb878e2",
@@ -601,24 +601,24 @@
       "t": "O Loom pausou aos sete segundos de uma gravação do gráfico de elevação de Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "17d897d1c96b",
-      "t": "Gravação online · Cinco rodadas em um Mac · 27 de dezembro de 2026"
+      "h": "35924cf6baa6",
+      "t": "Gravação online · Três rodadas em um Mac · 30 de dezembro de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "a2d69ef1c3ab",
-      "t": "Online, o Clips começou a gravar um pouco mais cedo. O Loom foi mais rápido na hora de compartilhar: a gravação ficou pronta para reproduzir e reabriu mais cedo."
+      "h": "c04b29ce0b75",
+      "t": "Os dois começaram a gravar quase na mesma velocidade. No nosso teste destas versões em 30 de dezembro de 2026, o Clips reproduziu antes a gravação salva depois de Stop e a reabriu antes."
     },
     "cmp:loom:add[1].method": {
-      "h": "8c9f80e7a629",
-      "t": "Usamos os dois serviços online no Chrome 159 em um Mac M4 de 16 GB com macOS 27.3 e upload de 650 Mbps. Gravamos a mesma aba sem áudio nem câmera. O Loom nos deu um período de teste automático e usamos apenas recursos do plano gratuito. Medimos o tempo do Compartilhar, passando pela contagem regressiva, até o início da gravação; do Parar, passando pelo upload e pelo processamento, até o primeiro quadro em movimento; e da reabertura em uma nova aba até a reprodução. Alternamos qual aplicativo ia primeiro. Depois de três rodadas, o Loom obteve 97.5 (A) e o Clips, 72.1 (C). Adicionamos duas rodadas porque os tempos variaram. Os tempos de parada do Loom variaram 22.7%. No Clips, a variação foi de 33.5% para começar, 17.0% para parar e 72.0% para reabrir (3.1 a 5.6 segundos). Omitir uma rodada por vez resulta em 73.6 a 77.1 para o Clips, cruzando o limite entre C e B. Usamos o tempo mediano das cinco rodadas para cada tarefa."
+      "h": "3a3d65adb7f0",
+      "t": "Usamos os dois serviços online no Chrome 159 em um Mac M4 de 16 GB com macOS 27.3 e 797 Mbps de upload. Gravamos a mesma aba sem áudio nem câmera. A conta do Loom estava em um teste gratuito e usamos apenas recursos do plano gratuito. Medimos de Share, incluindo a contagem regressiva, até o início da gravação; de Stop, incluindo upload e processamento, até o primeiro quadro em movimento; e da reabertura em uma nova aba até a reprodução. Stop foi um clique nos dois apps. Antes de cada gravação medida e de cada reabertura, fechamos as abas do app e abrimos uma nova, sem reiniciar o Chrome. Alternamos qual app vinha primeiro e usamos o tempo do meio de três rodadas em cada tarefa. Os dois apps tornam as novas gravações públicas por padrão. Definimos as do Loom como restritas antes de cada gravação. O proprietário, conectado à conta, reproduziu todas as gravações. No Stop, o link do Loom estava restrito e o do Clips ainda era público; na reabertura, os dois estavam restritos. Os dois apps fazem uma contagem regressiva antes de gravar, e os dois tempos de início a incluem. O Clips rodou em clips.agent-native.com. O redirecionamento automático para o site beta, que vale apenas para contas @builder.io, estava desativado. Mais uma gravação do Clips, restrita desde o início, foi reproduzida após 4.76 s."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "72288dc5e55a",
+      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "72288dc5e55a",
+      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
     },
     "cmp:loom:add[2].scope": {
       "h": "da91f3222bcc",
@@ -637,8 +637,8 @@
       "t": "Gravação local com o Cap e online com o Loom"
     },
     "cmp:loom:speed[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "72288dc5e55a",
+      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
     },
     "alt:loom:app:clips.rev.bad[2]": {
       "h": "c7938ecd1859",

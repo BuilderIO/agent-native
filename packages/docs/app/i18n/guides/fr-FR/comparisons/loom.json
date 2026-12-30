@@ -565,8 +565,8 @@
       "t": "Noté seul, ce test de montage donne un C à Cap et un D à Clips. La note de vitesse ci-dessus vient du test d’enregistrement. Ici, Clips est plus lent sur deux tâches : exporter une vidéo (Cap 1,52 s, Clips 12,33 s), puis la couper et l’exporter (Cap 1,24 s, Clips 9,63 s)."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Les deux temps de démarrage incluent le compte à rebours de chaque application. La note de Cap porte sur l’enregistrement comparé à Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "ab91adb878e2",
@@ -601,24 +601,24 @@
       "t": "Loom a marqué une pause sept secondes après le début d’un enregistrement du graphique d’altitude du Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "17d897d1c96b",
-      "t": "Enregistrement en ligne · Cinq essais sur un seul Mac · 27 décembre 2026"
+      "h": "35924cf6baa6",
+      "t": "Enregistrement en ligne · Trois séries sur un Mac · 30 décembre 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "a2d69ef1c3ab",
-      "t": "En ligne, Clips a commencé l'enregistrement un peu plus tôt. Loom était plus rapide au moment de partager : l'enregistrement était prêt à être lu et s'est rouvert plus tôt."
+      "h": "c04b29ce0b75",
+      "t": "Les deux ont commencé à enregistrer à peu près aussi vite. Lors de notre test de ces versions du 30 décembre 2026, Clips a lu plus tôt la vidéo enregistrée après Stop et l’a rouverte plus vite."
     },
     "cmp:loom:add[1].method": {
-      "h": "8c9f80e7a629",
-      "t": "Nous avons utilisé les deux services en ligne dans Chrome 159 sur un Mac M4 de 16 GB sous macOS 27.3, avec un téléversement de 650 Mbps. Nous avons enregistré le même onglet sans audio ni caméra. Loom nous a accordé un essai automatique et nous n’avons utilisé que les fonctions de l’offre gratuite. Nous avons chronométré Share, du compte à rebours jusqu’au début de l’enregistrement, Stop, du téléversement et du traitement jusqu’à la première image en mouvement, et la réouverture dans un nouvel onglet jusqu’à la lecture. Nous avons alterné l’application qui passait en premier. Après trois essais, Loom a obtenu 97.5 (A) et Clips 72.1 (C). Nous avons ajouté deux essais, car les temps variaient. Les temps d’arrêt de Loom variaient de 22.7%. Pour Clips, l’écart était de 33.5% pour le démarrage, de 17.0% pour l’arrêt et de 72.0% pour la réouverture (3.1 à 5.6 secondes). En excluant un essai à la fois, Clips obtient de 73.6 à 77.1, ce qui franchit la limite entre C et B. Nous avons utilisé le temps médian des cinq essais pour chaque tâche."
+      "h": "3a3d65adb7f0",
+      "t": "Nous avons utilisé les deux services en ligne dans Chrome 159 sur un Mac M4 avec 16 Go et macOS 27.3, avec un débit montant de 797 Mbps. Nous avons enregistré le même onglet sans son ni caméra. Le compte Loom était en période d’essai gratuite et nous n’avons utilisé que les fonctions de l’offre gratuite. Nous avons chronométré de Share, compte à rebours compris, au début de l’enregistrement ; de Stop, envoi et traitement compris, à la première image en mouvement ; et de la réouverture dans un nouvel onglet à la lecture. Stop était un clic dans les deux applications. Avant chaque enregistrement chronométré et chaque réouverture, nous avons fermé les onglets de l’application et en avons ouvert un nouveau, sans redémarrer Chrome. Nous avons alterné l’application qui passait en premier et retenu le temps du milieu sur trois séries pour chaque tâche. Les deux applications rendent les nouveaux enregistrements publics par défaut. Nous avons passé ceux de Loom en accès restreint avant chaque enregistrement. Le propriétaire connecté a lu tous les enregistrements. Au moment de Stop, le lien Loom était restreint et celui de Clips encore public ; à la réouverture, les deux étaient restreints. Les deux applications affichent un compte à rebours avant d’enregistrer, et les deux temps de démarrage l’incluent. Clips tournait sur clips.agent-native.com. La redirection automatique vers le site bêta, qui ne concerne que les comptes @builder.io, était désactivée. Une prise de plus avec Clips, restreinte dès le départ, a été lue après 4.76 s."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "039d88dd4483",
-      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Les deux temps de démarrage incluent le compte à rebours de chaque application. La note de Cap porte sur l’enregistrement comparé à Loom."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Les deux temps de démarrage incluent le compte à rebours de chaque application. La note de Cap porte sur l’enregistrement comparé à Loom."
     },
     "cmp:loom:add[2].scope": {
       "h": "da91f3222bcc",
@@ -637,8 +637,8 @@
       "t": "Enregistrement en local avec Cap et en ligne avec Loom"
     },
     "cmp:loom:speed[Agent-Native Clips]": {
-      "h": "039d88dd4483",
-      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
+      "h": "72288dc5e55a",
+      "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Les deux temps de démarrage incluent le compte à rebours de chaque application. La note de Cap porte sur l’enregistrement comparé à Loom."
     },
     "alt:loom:app:clips.rev.bad[2]": {
       "h": "c7938ecd1859",
