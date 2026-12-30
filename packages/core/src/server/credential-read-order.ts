@@ -104,6 +104,7 @@ function isMissingOrgMembersTable(error: unknown): boolean {
   );
 }
 
+/** Solo and legacy rows match their email exactly, so read both casings. */
 async function listPersonalCredentialNames(email: string): Promise<string[]> {
   const [{ listAppSecretSummaries }, { listSettingsByPrefix }, builderOAuth] =
     await Promise.all([
@@ -111,22 +112,56 @@ async function listPersonalCredentialNames(email: string): Promise<string[]> {
       import("../settings/store.js"),
       import("./builder-oauth.js"),
     ]);
-  const legacyPrefix = `u:${email}:credential:`;
-  const [userRows, soloRows, legacyRows, builderGrant] = await Promise.all([
-    listAppSecretSummaries("user", email),
-    listAppSecretSummaries("workspace", `solo:${email}`),
-    listSettingsByPrefix(legacyPrefix),
-    builderOAuth.hasStoredBuilderOAuthGrant(email, "user"),
-  ]);
+  const emails = [...new Set([email, email.toLowerCase()])];
   const names = new Set<string>();
-  for (const row of [...userRows, ...soloRows]) {
-    names.add(credentialChoiceName(row.key));
-  }
-  for (const row of legacyRows) {
-    names.add(credentialChoiceName(row.key.slice(legacyPrefix.length)));
+  const [userRows, builderGrant, ...perEmail] = await Promise.all([
+    listAppSecretSummaries("user", email),
+    builderOAuth.hasStoredBuilderOAuthGrant(email, "user"),
+    ...emails.map(async (address) => {
+      const legacyPrefix = `u:${address}:credential:`;
+      const [soloRows, legacyRows] = await Promise.all([
+        listAppSecretSummaries("workspace", `solo:${address}`),
+        listSettingsByPrefix(legacyPrefix),
+      ]);
+      return [
+        ...soloRows.map((row) => row.key),
+        ...legacyRows.map((row) => row.key.slice(legacyPrefix.length)),
+      ];
+    }),
+  ]);
+  for (const key of [...userRows.map((row) => row.key), ...perEmail.flat()]) {
+    names.add(credentialChoiceName(key));
   }
   if (builderGrant) names.add(BUILDER_CONNECTION_CHOICE);
   return [...names].sort();
+}
+
+/** True when `email` or `orgId` saved a credential in `key`'s connector. */
+export async function holdsCredential(input: {
+  email: string;
+  orgId: string;
+  key: string;
+}): Promise<boolean> {
+  const [{ listAppSecretSummaries }, builderOAuth] = await Promise.all([
+    import("../secrets/storage.js"),
+    import("./builder-oauth.js"),
+  ]);
+  const [personal, orgRows, workspaceRows, orgBuilderGrant] = await Promise.all(
+    [
+      listPersonalCredentialNames(input.email),
+      listAppSecretSummaries("org", input.orgId),
+      listAppSecretSummaries("workspace", input.orgId),
+      builderOAuth.hasStoredBuilderOAuthGrant(input.email, "org", input.orgId),
+    ],
+  );
+  const saved = new Set([
+    ...personal,
+    ...[...orgRows, ...workspaceRows].map((row) =>
+      credentialChoiceName(row.key),
+    ),
+    ...(orgBuilderGrant ? [BUILDER_CONNECTION_CHOICE] : []),
+  ]);
+  return credentialChoiceGroup(input.key).some((name) => saved.has(name));
 }
 
 async function firstReadChoices(
@@ -148,7 +183,7 @@ async function firstReadChoices(
 async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
   const seeded = await firstReadChoices(email, orgId);
   const stored = await mutateUserSetting(
-    email,
+    email.toLowerCase(),
     choicesSettingKey(orgId),
     (current) => current ?? { shared: seeded },
   );
@@ -156,7 +191,10 @@ async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
 }
 
 async function readChoices(email: string, orgId: string): Promise<Set<string>> {
-  const entry = await getUserSettingEntry(email, choicesSettingKey(orgId));
+  const entry = await getUserSettingEntry(
+    email.toLowerCase(),
+    choicesSettingKey(orgId),
+  );
   if (entry.found) return new Set(sharedNames(entry.value, orgId));
   if (getRequestContext()?.a2aIdentityAssurance === "org-member") {
     return new Set(await firstReadChoices(email, orgId));
@@ -180,7 +218,7 @@ export async function readSharedCredentialChoices(
   const cacheKey = `${member}\u0000${orgId}`;
   const cached = cache?.get(cacheKey);
   if (cached) return cached;
-  const pending = readChoices(member, orgId);
+  const pending = readChoices(email.trim(), orgId);
   if (cache) {
     cache.set(cacheKey, pending);
     // A failed read must be retried, not remembered.
@@ -198,9 +236,8 @@ export async function readsSharedCredentialFirst(
   email: string,
 ): Promise<boolean> {
   const org = orgId?.trim();
-  const member = email.trim().toLowerCase();
-  if (!org || !member) return false;
-  const choices = await readSharedCredentialChoices(org, member);
+  if (!org || !email.trim()) return false;
+  const choices = await readSharedCredentialChoices(org, email);
   return choosesSharedCredential(choices, key);
 }
 
@@ -211,12 +248,13 @@ export async function writeCredentialChoice(input: {
   key: string;
   use: CredentialChoice;
 }): Promise<void> {
-  const email = input.email.trim().toLowerCase();
+  const email = input.email.trim();
+  const member = email.toLowerCase();
   const orgId = input.orgId.trim();
   const names = credentialChoiceGroup(input.key);
   try {
     await readChoices(email, orgId);
-    await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
+    await mutateUserSetting(member, choicesSettingKey(orgId), (current) => {
       const shared = new Set(sharedNames(current, orgId));
       for (const name of names) {
         if (input.use === "shared") shared.add(name);
@@ -225,7 +263,7 @@ export async function writeCredentialChoice(input: {
       return { shared: [...shared].sort() };
     });
   } finally {
-    forgetRequestAnswer(email, orgId);
+    forgetRequestAnswer(member, orgId);
     invalidateAgentEngineStatusCache();
   }
 }

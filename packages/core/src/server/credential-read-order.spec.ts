@@ -41,6 +41,7 @@ import {
   memoizeAgentEngineStatus,
 } from "./agent-engine-status-cache.js";
 import {
+  holdsCredential,
   orderCredentialScopes,
   readsSharedCredentialFirst,
   writeCredentialChoice,
@@ -375,5 +376,60 @@ describe("credential read order", () => {
     expect(mocks.settings.get(CHOICES)).toEqual({
       shared: ["STRIPE_SECRET_KEY"],
     });
+  });
+
+  it("seeds solo and legacy rows kept under the email as the request gives it", async () => {
+    mocks.readRole.mockResolvedValue("owner");
+    mocks.userRows.mockImplementation(async (scope: string, scopeId: string) =>
+      scope === "workspace" && scopeId === "solo:A@b.com"
+        ? [{ key: "ANTHROPIC_API_KEY" }]
+        : [],
+    );
+    mocks.legacyRows.mockImplementation(async (prefix: string) =>
+      prefix === "u:A@b.com:credential:"
+        ? [{ key: "u:A@b.com:credential:SLACK_BOT_TOKEN", value: {} }]
+        : [],
+    );
+    await expect(
+      readsSharedCredentialFirst("ANTHROPIC_API_KEY", "org-1", "A@b.com"),
+    ).resolves.toBe(true);
+    expect(mocks.settings.get(CHOICES)).toEqual({
+      shared: ["ANTHROPIC_API_KEY", "SLACK_BOT_TOKEN"],
+    });
+  });
+});
+
+describe("holdsCredential", () => {
+  it("knows a key the caller or the organization saved under any name of its connector", async () => {
+    mocks.userRows.mockImplementation(async (scope: string, scopeId: string) =>
+      scope === "user" && scopeId === EMAIL
+        ? [{ key: "OPENAI_API_KEY" }]
+        : scope === "org" && scopeId === "org-1"
+          ? [{ key: "JIRA_API_TOKEN" }]
+          : [],
+    );
+    for (const key of ["OPENAI_API_KEY", "OPENAI_BASE_URL", "JIRA_BASE_URL"]) {
+      await expect(
+        holdsCredential({ email: EMAIL, orgId: "org-1", key }),
+      ).resolves.toBe(true);
+    }
+    for (const key of ["openai_api_key", "ANTHROPIC_API_KEY"]) {
+      await expect(
+        holdsCredential({ email: EMAIL, orgId: "org-1", key }),
+      ).resolves.toBe(false);
+    }
+  });
+
+  it("knows a Builder.io key when either side has a Builder connection", async () => {
+    mocks.builderGrant.mockImplementation(
+      async (_email: string, scope: string) => scope === "org",
+    );
+    await expect(
+      holdsCredential({
+        email: EMAIL,
+        orgId: "org-1",
+        key: "BUILDER_PRIVATE_KEY",
+      }),
+    ).resolves.toBe(true);
   });
 });
