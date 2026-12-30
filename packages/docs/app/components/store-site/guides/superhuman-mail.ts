@@ -5,12 +5,11 @@ const superhumanSummary =
 
 export const superhumanPerformance = {
   summary: superhumanSummary,
-  scope:
-    "Five rounds for the inbox and three for each other job · Mac · December 27, 2026",
+  scope: "Five rounds of each job · Mac · December 30, 2026",
   method:
-    "We opened the same mailbox in Chrome 159 on one M4 Mac, using Superhuman’s official extension and the hosted version of Agent-Native Mail. We alternated which app went first. From a link in a new signed-in tab, we waited until we could read ten inbox rows or the subject and first line of a message. For seven different subject searches, we added up the waits from pressing Return to seeing the matching row, leaving out typing and pauses.",
+    "We opened the same mailbox in Chrome on one M2 Pro Mac, using Superhuman’s official extension and the hosted version of Agent-Native Mail. We alternated which app went first. Times were read from frame-by-frame screen recordings. From a link in a new signed-in tab, we waited until every visible mail row, or the subject and conversation, was complete. For seven subject searches, we added up the waits from pressing Return to the finished result, including Superhuman’s loading spinner and any late change to Mail’s preview. Typing and pauses are left out.",
   limits:
-    "The times include network and server delays. Chrome may have reused cached data. Mail’s inbox times varied by 22%, so we added two rounds for both apps. Mail scored 50.53, just above the 50 needed for a C. Leaving out one round at a time gave Mail 50.6 to 50.9 and Superhuman 85.3 to 86.0. Neither letter changed. Our Gmail page uses a separate test, so don’t compare times or grades between the two pages. There, each search started from a link in a new tab, so the time includes loading the app. Here, both apps were already open. Both tests timed the inbox from a link in a new tab, but in separate sessions. Mail took 2.53 seconds here and 1.52 seconds there, and we don’t know why.",
+    "The times include network and server delays. Chrome may have reused cached data. Mail’s inbox times ranged from 1.67 to 2.76 seconds and its message times from 1.94 to 2.90 seconds. We left out one Superhuman inbox round because a new draft arrived during it. Our Gmail page uses a separate test, so don’t compare times or grades between the two pages. There, each search started from a link in a new tab, so the time includes loading the app. Here, both apps were already open. Both tests timed the inbox from a link in a new tab, but on different days and Macs, and they waited for different things to appear. Mail took 1.87 seconds here and 1.52 seconds there.",
   evidence: "How we timed both apps and every round",
 };
 
@@ -35,19 +34,20 @@ export const superhumanTrial = {
       tasks: [
         {
           task: "Open the inbox",
-          ms: [644.7, 647.7, 647, 647.6, 647.5],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [617, 608, 613, 624],
+          rounds: [1, 2, 3, 5],
+          voided: [4],
         },
         {
           task: "Open a message from a link",
-          ms: [731.1, 714, 697.6],
-          rounds: [1, 2, 3],
+          ms: [741, 730, 734, 729, 743],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Search by subject seven times",
           actions: 7,
-          ms: [2093.8, 2143.2, 2192.9],
-          rounds: [1, 2, 3],
+          ms: [2215, 1945, 1889, 1703, 1798],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -56,19 +56,19 @@ export const superhumanTrial = {
       tasks: [
         {
           task: "Open the inbox",
-          ms: [2163.2, 2480.2, 2714.3, 2547, 2530.7],
+          ms: [2015, 1712, 2763, 1871, 1668],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Open a message from a link",
-          ms: [1864.5, 1863.9, 1797.6],
-          rounds: [1, 2, 3],
+          ms: [1944, 2632, 2900, 2221, 2032],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Search by subject seven times",
           actions: 7,
-          ms: [644.2, 648.5, 638.9],
-          rounds: [1, 2, 3],
+          ms: [823, 809, 821, 780, 758],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

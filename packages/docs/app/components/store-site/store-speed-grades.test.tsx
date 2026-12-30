@@ -354,6 +354,33 @@ it("scores an app from its own session, and shows times without a grade", () => 
   expect(() => speedScores(all, gap)).toThrow("Apps ran different rounds");
 });
 
+// oracle-change: A round one app lost can be marked void instead of dropped for every app.
+it("keeps the other apps’ times when one app’s round is void", () => {
+  const run = (app: string, rounds: number[], voided?: number[]) => ({
+    app,
+    tasks: [0, 1, 2].map((job) => ({
+      task: "Job " + job,
+      ms: rounds.map(() => (app === "Fast" ? 1900 : 4000)),
+      rounds,
+      voided,
+    })),
+  });
+  const names = ["Fast", "Slow"];
+  const trial = (voided?: number[]): Trial => ({
+    ...trialOf([]),
+    runs: [run("Fast", [1, 2, 3, 5], voided), run("Slow", [1, 2, 3, 4, 5])],
+  });
+  expect(speedScores(names, trial([4])).map((s) => s?.score)).toEqual([
+    100, 50,
+  ]);
+  expect(() => speedScores(names, trial())).toThrow(
+    "Apps ran different rounds",
+  );
+  expect(() => speedScores(names, trial([3, 4]))).toThrow(
+    "Missing round numbers",
+  );
+});
+
 it.each([
   { rounds: [1, 2, 3, 3], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, 3.5], problem: "Missing round numbers" },
