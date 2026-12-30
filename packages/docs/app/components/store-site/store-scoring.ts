@@ -764,10 +764,20 @@ export const retimings = {
     textKey: "speed.retimingPsd",
     note: "We’re retiming how these apps handle large Photoshop files, so these speed grades may change.",
   },
+  painting: {
+    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
+    textKey: "speed.retimingPainting",
+    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
+  },
   viewing: {
     apps: ["Figma", "FigCraft"],
     textKey: "speed.retimingViewing",
     note: "We’re retiming how these two apps show a design, so these speed grades may change.",
+  },
+  slides: {
+    apps: ["Pitch", "Open Slide", "DeckCraft"],
+    textKey: "speed.retimingSlides",
+    note: "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;
