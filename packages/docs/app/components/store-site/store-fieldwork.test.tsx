@@ -1843,6 +1843,7 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 // oracle-change: ArmorPaint 1.1 was timed on Linux on December 26 (three rounds on a second machine of the same type, verified within 0.7% on Material Maker) and added alongside TextureCraft and Material Maker; ArmorPaint scores A (94.2), TextureCraft moves from A to C (68.2), and Material Maker scores D (19.6).
 // oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
 // oracle-change: The December 28 Mac session, with a matched bake, replaces the December 27 times.
+// oracle-change: The December 30 Mac rerun, with an 8-of-255 end rule, replaces the December 28 times.
 it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
@@ -1875,11 +1876,11 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   );
   expect(
     rows.find((row) => row.app === "TextureCraft")?.performance,
-  ).toBeCloseTo(80.2, 1);
+  ).toBeCloseTo(78.5, 1);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
-  expect(originalScores.performance).toBeCloseTo(70.9, 1);
+  expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);
   expect(reviewReport(review).score.performance).toBeCloseTo(8.17, 1);

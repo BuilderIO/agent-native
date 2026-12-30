@@ -371,7 +371,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         expected.performance = 31.98126137075;
       }
       if (slug === "substance-3d-painter" && row.id === "texturecraft") {
-        expected.performance = 80.18955191135;
+        // oracle-change: The December 30 Mac rerun changes the Painter guide’s TextureCraft speed grade.
+        expected.performance = 78.51622431595;
       }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
