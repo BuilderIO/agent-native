@@ -489,8 +489,8 @@
       "t": "20 张 RAW 照片的三项任务中位耗时 · 每项五轮 · 2026 年 12 月 24 日至 26 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "510647f24cd1",
-      "t": "我们于 2026 年 12 月 25 日在三台同型号 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上计时测试了 darktable 5.8.0 和 Lightroom Classic 16.1，并于 2026 年 12 月 24 日测试了 RawTherapee 5.13。我们计时的是自制的 Agent-Native 网页版 LightCraft 0.23.0（发布于 Agent-Native Desktop 0.2.2233），其中包含我们修复大型 RAW 导出崩溃问题的补丁；LightCraft 官方版本不含此修复。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 上，通过 Google Chrome 159.0.8154.113 运行该版本。在四台 Mac 上进行的标准速度检查中，处理器速度差异不超过 0.6%（单核 0.05%，多核 0.59%），磁盘写入差异不超过 8.0%，均在我们的处理器 5%、磁盘 25% 限值内。RawTherapee 使用了计时器的较早构建版本进行测试，规则相同。每个应用都使用同一组 20 张 RAW 照片，来自 Canon、Sony、Nikon 和 Fujifilm 相机。结果取中间值。四个应用都对每项任务进行了五次测试。JPEG 以质量 90、sRGB 格式保存。画面停止变化或最后一个文件完成时，计时停止。每项任务允许每个应用有十分之一秒的余量，不扣分。另一位检查者在看不到耗时的情况下检查了图片。"
+      "h": "92f9c2bfc30d",
+      "t": "我们于 2026 年 12 月 25 日在三台同型号 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上计时测试了 darktable 5.8.0 和 Lightroom Classic 16.1，并于 2026 年 12 月 24 日测试了 RawTherapee 5.13。我们计时的是自制的 Agent-Native 网页版 LightCraft 0.23.0（发布于 Agent-Native Desktop 0.2.2233），其中包含我们修复大型 RAW 导出崩溃问题的补丁；LightCraft 官方版本不含此修复。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 上，通过 Google Chrome 159.0.8154.113 运行该版本。在我们的速度检查中，四台 Mac 存在差异。RawTherapee 使用了计时器的较早构建版本进行测试，规则相同。每个应用都使用同一组 20 张 RAW 照片，来自 Canon、Sony、Nikon 和 Fujifilm 相机。结果取中间值。四个应用都对每项任务进行了五次测试。JPEG 以质量 90、sRGB 格式保存。画面停止变化或最后一个文件完成时，计时停止。每项任务允许每个应用有十分之一秒的余量，不扣分。另一位检查者在看不到耗时的情况下检查了图片。"
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

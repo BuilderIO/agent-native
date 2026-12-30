@@ -4904,8 +4904,6 @@ const esES = {
       "Estamos volviendo a medir cómo recalculan, pegan y ordenan estas hojas de cálculo, así que estas notas de velocidad pueden cambiar.",
     retimingPhotos:
       "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
-    retimingOpen:
-      "Estamos volviendo a medir cómo se abren estas apps, así que estas notas de velocidad pueden cambiar.",
     retimingTest:
       "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar.",
     retimingCopies:

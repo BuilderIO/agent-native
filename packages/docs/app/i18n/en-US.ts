@@ -4819,8 +4819,6 @@ const enUS = {
       "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
     retimingPhotos:
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
-    retimingOpen:
-      "We’re retiming how these apps open, so these speed grades may change.",
     retimingTest: "We’re retiming this test, so these speed grades may change.",
     retimingCopies:
       "We’re retiming this test, so these speed grades may change. The copy times are being redone because we can’t confirm they were all copies.",

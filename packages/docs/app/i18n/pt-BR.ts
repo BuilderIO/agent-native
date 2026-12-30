@@ -4883,8 +4883,6 @@ const ptBR = {
       "Estamos medindo novamente como estas planilhas recalculam, colam e classificam, por isso estas notas de velocidade podem mudar.",
     retimingPhotos:
       "Estamos medindo novamente como estes dois apps de fotos enviam fotos e criam álbuns, por isso estas notas de velocidade podem mudar.",
-    retimingOpen:
-      "Estamos medindo novamente como estes apps abrem, por isso estas notas de velocidade podem mudar.",
     retimingTest:
       "Estamos cronometrando este teste novamente, então essas notas de velocidade podem mudar.",
     retimingCopies:
