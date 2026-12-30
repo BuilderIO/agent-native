@@ -606,6 +606,33 @@ describe("BuilderConnectCard", () => {
         ),
       ).toBeNull();
     });
+
+    it("hides Reconnect in the Manage menu when only a restricted personal grant needs reconnect", () => {
+      const flow = scopedFlow({
+        configured: false,
+        effective: null,
+        grants: {
+          personal: {
+            connectedAt: 2_000,
+            needsReconnect: true,
+            restricted: true,
+          },
+        },
+        canConnect: { org: false, personal: false },
+      });
+      renderManaged(flow);
+
+      const manage = container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Manage Builder.io connection"]',
+      );
+      expect(manage).not.toBeNull();
+      act(() => manage?.click());
+      expect(
+        Array.from(document.body.querySelectorAll("button")).find(
+          (button) => button.textContent === "Reconnect Builder.io",
+        ),
+      ).toBeUndefined();
+    });
   });
 
   it("falls back to the default view when a product renderer fails", () => {

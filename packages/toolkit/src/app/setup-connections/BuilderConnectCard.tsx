@@ -102,7 +102,8 @@ function builderReconnectTarget(
   }
   if (flow.canConnect.org) return { scope: "org" };
   if (
-    flow.grants?.org?.needsReconnect &&
+    (flow.grants?.org?.needsReconnect ||
+      flow.grants?.personal?.needsReconnect) &&
     !(flow.grants.personal?.needsReconnect && flow.canConnect.personal)
   ) {
     return null;

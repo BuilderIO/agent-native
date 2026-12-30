@@ -86,7 +86,7 @@ export function useBuilderConnectCardController({
     ((orgNeedsReconnect &&
       !flow.canConnect.org &&
       !(personalNeedsReconnect && flow.canConnect.personal)) ||
-      (personalNeedsReconnect &&
+      ((personalNeedsReconnect || Boolean(flow.authError)) &&
         !flow.canConnect.personal &&
         !flow.canConnect.org));
   const canConnect = scope

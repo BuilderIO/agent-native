@@ -391,7 +391,7 @@ export function BuilderConnectCta({
     ((orgNeedsReconnect &&
       !flow.canConnect.org &&
       !(personalNeedsReconnect && flow.canConnect.personal)) ||
-      (personalNeedsReconnect &&
+      ((personalNeedsReconnect || Boolean(flow.authError)) &&
         !flow.canConnect.personal &&
         !flow.canConnect.org));
   const needsReconnect =
@@ -1260,7 +1260,7 @@ export function RunErrorRecoveryCard({
     ((orgGrantNeedsReconnect &&
       !builderReconnect.canConnect.org &&
       !(personalGrantNeedsReconnect && builderReconnect.canConnect.personal)) ||
-      (personalGrantNeedsReconnect &&
+      ((personalGrantNeedsReconnect || Boolean(builderReconnect.authError)) &&
         !builderReconnect.canConnect.personal &&
         !builderReconnect.canConnect.org));
   const canReconnectBuilder =
