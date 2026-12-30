@@ -341,6 +341,8 @@ export type AlternativesGuide = {
   heroNote?: string;
   /** Example agent prompt shown under the guide’s mod list. */
   modPrompt?: string;
+  /** Related Store apps discussed in the guide, shown only in its mod section. */
+  modHosts?: string[];
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];

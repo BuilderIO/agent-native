@@ -246,6 +246,34 @@ const enUS = {
           "Right-click a thread, open Compaction and choose Loop. Each turn starts fresh with the thread’s note. Click the loop icon to edit it. You can still scroll back through the full conversation.",
         alt: "The Compaction menu shows Standard, Eager, Stateless and Loop with Loop selected.",
       },
+      captains: {
+        task: "Give each agent a regular job",
+        workflow:
+          "Choose New captain in the sidebar and describe a job. Open the captain to pick up its conversation or find the threads it started.",
+        alt: "Pixel portraits of captains above their threads in T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Give T3 Code a compact glass-like workspace",
+        workflow:
+          "Keep chats in a compact one-line list by default, open skills first in the / menu, and archive settled chats after confirming. Includes Workspace Panel and Image Switcher.",
+        alt: "Launch checklist chat and compact threads with workspace details.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Keep workspace details and usage in one side panel",
+        workflow:
+          "Open Thread details to see your branch and context usage. Click a heading to collapse the section.",
+        alt: "Workspace and usage in a side panel.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Jump directly between images in a group",
+        workflow:
+          "Open a group of images in T3 Code on desktop and click the named buttons below the preview to switch directly between them. Arrow keys still work.",
+        alt: "Glacier.png selected between Dusk.png and Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Check a YNAB export before you import it",
         workflow:
@@ -822,6 +850,10 @@ const enUS = {
       "figcraft-pdf-page-order": "PDF page order",
       "thread-notifications": "Thread Notifications",
       "thread-compaction": "Thread Compaction Mode",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Workspace Panel",
+      "image-switcher": "Image Switcher",
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
@@ -1049,6 +1081,13 @@ const enUS = {
         "Right-click a thread to choose alerts, sound or mute for just that chat.",
       "thread-compaction":
         "Control how much history each thread keeps. Start each loop with a short handoff note.",
+      captains:
+        "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+      "j3-code":
+        "Fit more chats in the sidebar, group workspace details and jump between images.",
+      "workspace-panel":
+        "Check your branch, context and usage in a collapsible right sidebar.",
+      "image-switcher": "Jump to an image by filename or use the arrow keys.",
       "excalidraw-run-diagram":
         "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":

@@ -13,6 +13,7 @@ import {
 
 // Lead with visually distinct tools on hosts that have many illustrated mods.
 const detailPicks = new Set([
+  "j3-code",
   "excalidraw-tidy-diagram",
   "excalidraw-paste-table",
   "excalidraw-export-grid",

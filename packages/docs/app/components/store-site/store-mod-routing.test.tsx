@@ -82,6 +82,18 @@ async function openMod(id: string) {
     heading: await screen.findByRole("heading", { level: 1 }),
   };
 }
+
+it.each(["j3-code", "workspace-panel", "image-switcher"])(
+  "credits the original video on the %s listing",
+  async (id) => {
+    await openMod(id);
+    const link = screen.getByRole("link", { name: /J3 Code video by @worlz_/ });
+    expect(link.getAttribute("href")).toBe(
+      "https://x.com/worlz_/status/2138319201064419771",
+    );
+  },
+);
+
 // oracle-change: the command opens from a button beside Get, or on its own where Desktop can't install the mod.
 it.each(published)(
   "offers $id only the ways it can be installed",

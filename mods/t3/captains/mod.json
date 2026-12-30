@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "captains",
+  "app": "t3",
+  "title": "Captains",
+  "description": "Choose New captain, give the agent a job and pick a pixel portrait. Return to its home thread or open its crew to see what it started.",
+  "summary": "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "SoulSniper-V2 (@be_arsh)",
+  "kind": "source",
+  "metadata": {
+    "intent": "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/captains/CaptainSidebar.tsx",
+        "includes": "export function CaptainSidebar"
+      }
+    ]
+  }
+}

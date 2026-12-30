@@ -1,0 +1,48 @@
+diff --git a/apps/web/src/components/chat/ExpandedImageDialog.tsx b/apps/web/src/components/chat/ExpandedImageDialog.tsx
+--- a/apps/web/src/components/chat/ExpandedImageDialog.tsx
++++ b/apps/web/src/components/chat/ExpandedImageDialog.tsx
+@@ -213,7 +213,7 @@
+     if (!editStatus.saving) exitEdit();
+   };
+ 
+-  const navigateImage = (direction: -1 | 1) => {
++  const navigateImage = (direction: number) => {
+     if (editing) {
+       if (editStatus.dirty) return;
+       exitEdit();
+@@ -382,7 +382,34 @@
+               />
+             )}
+             <div className="mt-2 flex max-w-[var(--media-width)] items-center justify-center gap-1.5 text-xs text-white/80 max-sm:px-10">
+-              <span className="truncate" aria-live="polite" aria-atomic="true">
++              {imageCount > 1 && !editing && (
++                <div className="hidden min-w-0 gap-1 overflow-x-auto rounded-full bg-white/10 p-1 sm:flex [scrollbar-width:none]">
++                  {preview.images.map((media, position) => (
++                    <button
++                      type="button"
++                      key={position}
++                      aria-current={index === position}
++                      title={media.name}
++                      ref={
++                        index === position
++                          ? (element) => {
++                              element?.scrollIntoView({ block: "nearest", inline: "nearest" });
++                            }
++                          : undefined
++                      }
++                      className="max-w-36 shrink-0 truncate rounded-full px-3 py-1 text-white/75 hover:bg-white/10 aria-current:bg-white/20 aria-current:text-white"
++                      onClick={() => navigateImage(position - index)}
++                    >
++                      {position + 1}. {media.name}
++                    </button>
++                  ))}
++                </div>
++              )}
++              <span
++                className={imageCount > 1 && !editing ? "truncate sm:sr-only" : "truncate"}
++                aria-live="polite"
++                aria-atomic="true"
++              >
+                 {item.name}
+                 {preview.images.length > 1 ? ` (${index + 1}/${preview.images.length})` : ""}
+               </span>

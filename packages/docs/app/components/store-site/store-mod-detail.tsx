@@ -440,7 +440,13 @@ function OfficialModDetail({
                           defaultValue: detail.alt,
                         })}
                       />
-                      <ModCredit src={detail.screenshot} />
+                      <ModCredit
+                        src={
+                          pictureCredit(video.src)
+                            ? video.src
+                            : detail.screenshot
+                        }
+                      />
                     </div>
                   );
                 const frame = before

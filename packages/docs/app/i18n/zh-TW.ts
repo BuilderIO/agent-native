@@ -198,6 +198,34 @@ const messages = {
           "在對話上按右鍵，選擇 Compaction → Loop。每一輪都從對話筆記重新開始。按一下迴圈圖示即可編輯筆記，完整記錄仍可查閱。",
         alt: "Compaction 選單列出 Standard、Eager、Stateless 和 Loop，已選取 Loop。",
       },
+      captains: {
+        task: "為每個代理程式指派固定工作",
+        workflow:
+          "在側邊欄新增隊長並說明工作。開啟隊長即可繼續對話或尋找它建立的討論串。",
+        alt: "T3 Code 討論串上方的隊長像素頭像。",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "為 T3 Code 打造精簡的玻璃質感工作區",
+        workflow:
+          "預設以精簡單行顯示對話，在 / 選單中優先顯示技能，並在確認後封存已結束的對話。同時包含工作區面板與圖片切換器。",
+        alt: "發佈檢查清單對話以及附帶工作區詳細資訊的精簡對話列表。",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "在單一側邊欄檢視工作區詳細資訊與用量",
+        workflow:
+          "透過原生對話詳細資訊控制項開啟受 J3 啟發的精簡右側面板，集中檢視工作區詳細資訊與用量，並可摺疊不需要的區塊。",
+        alt: "側邊欄中的工作區詳細資訊與用量。",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "在一組圖片之間直接切換",
+        workflow:
+          "在桌面版 T3 Code 中開啟一組圖片，點擊預覽下方的具名按鈕即可直接跳轉，方向鍵仍可繼續使用。",
+        alt: "在 Dusk.png 與 Sunrise.png 之間已選取 Glacier.png。",
+      },
       "actual-budget-check-balances": {
         task: "匯入前檢查 YNAB 匯出檔案",
         workflow:
@@ -763,6 +791,10 @@ const messages = {
       "figcraft-pdf-page-order": "PDF 頁面順序",
       "thread-notifications": "對話通知",
       "thread-compaction": "對話壓縮模式",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "工作區面板",
+      "image-switcher": "圖片切換器",
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
@@ -989,6 +1021,13 @@ const messages = {
       "thread-notifications": "按右鍵為單一對話設定通知、音效或靜音。",
       "thread-compaction":
         "設定每個 T3 Code 對話保留的歷程。每次迴圈都從簡短的交接筆記開始。",
+      captains: "將代理程式與討論串集中在側邊欄頂端。作者 @be_arsh。",
+      "j3-code":
+        "預設單行精簡對話、玻璃質感工作區、/ 選單優先顯示技能，以及確認後封存已結束對話。包含工作區面板與圖片切換器。",
+      "workspace-panel":
+        "受 J3 啟發的精簡右側面板，將工作區詳細資訊與用量整合在可摺疊區塊中，可透過原生對話詳細資訊控制項開啟。",
+      "image-switcher":
+        "在桌面版 T3 Code 開啟一組圖片，透過預覽下方的具名按鈕直接切換，同時保留方向鍵操作。",
       "excalidraw-run-diagram": "按下播放按鈕，觀察光點沿著圖中的箭頭移動。",
       "mailspring-check-recipients":
         "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",

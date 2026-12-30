@@ -250,6 +250,34 @@ const frFR = {
           "Faites un clic droit sur un fil et choisissez Compaction → Loop. Chaque tour commence avec la note du fil. Cliquez sur l’icône de boucle pour la modifier. L’historique reste visible.",
         alt: "Le menu Compaction affiche Standard, Eager, Stateless et Loop. Loop est sélectionné.",
       },
+      captains: {
+        task: "Confiez un rôle à chaque agent",
+        workflow:
+          "Créez un capitaine dans la barre latérale et décrivez sa mission. Ouvrez son profil pour reprendre la conversation ou retrouver ses fils.",
+        alt: "Les portraits pixelisés des capitaines au-dessus des fils dans T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Offrez à T3 Code un espace compact effet verre",
+        workflow:
+          "Affichez les discussions sur une seule ligne par défaut, placez les compétences en tête du menu / et archivez les discussions terminées après confirmation. Inclut Panneau d’espace de travail et Sélecteur d’images.",
+        alt: "Discussion de liste de lancement et fils compacts avec détails de l’espace de travail.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Rassemblez détails de l’espace de travail et utilisation dans un panneau latéral",
+        workflow:
+          "Ouvrez le panneau latéral droit compact inspiré de J3 via le contrôle natif des détails du fil pour consulter l’espace de travail et l’utilisation ensemble. Repliez les sections au besoin.",
+        alt: "Espace de travail et utilisation dans le panneau latéral.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Passez directement d’une image à l’autre dans un groupe",
+        workflow:
+          "Ouvrez un groupe d’images dans T3 Code sur ordinateur et cliquez sur les boutons nommés sous l’aperçu pour basculer directement entre elles. Les touches fléchées fonctionnent toujours.",
+        alt: "Glacier.png sélectionnée entre Dusk.png et Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Vérifie un export YNAB avant de l’importer",
         workflow:
@@ -826,6 +854,10 @@ const frFR = {
       "figcraft-pdf-page-order": "Ordre des pages PDF",
       "thread-notifications": "Notifications par fil",
       "thread-compaction": "Mode de compactage des fils",
+      captains: "Captains",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Panneau d’espace de travail",
+      "image-switcher": "Sélecteur d’images",
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
@@ -1055,6 +1087,14 @@ const frFR = {
         "Faites un clic droit sur un fil pour activer les alertes, le son ou le mode silencieux pour ce fil.",
       "thread-compaction":
         "Choisissez l’historique à conserver dans chaque fil T3 Code. Lancez chaque boucle avec une courte note.",
+      captains:
+        "Gardez vos agents et leurs fils en haut de la barre latérale. Par @be_arsh.",
+      "j3-code":
+        "Discussions sur une ligne par défaut, espace effet verre, compétences en premier dans le menu / et archivage des discussions terminées après confirmation. Inclut Panneau d’espace de travail et Sélecteur d’images.",
+      "workspace-panel":
+        "Panneau latéral droit compact inspiré de J3 regroupant les détails de l’espace de travail et l’utilisation avec sections repliables, ouvert via le contrôle natif des détails du fil.",
+      "image-switcher":
+        "Ouvrez un groupe d’images dans T3 Code sur ordinateur et passez directement de l’une à l’autre grâce aux boutons nommés sous l’aperçu, tout en gardant les touches fléchées.",
       "excalidraw-run-diagram":
         "Appuyez sur le bouton de lecture pour suivre une impulsion le long des flèches.",
       "mailspring-check-recipients":

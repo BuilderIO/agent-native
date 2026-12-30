@@ -80,6 +80,13 @@ it.each(DOCS_LOCALES.slice(1))(
   },
 );
 
+it("includes the T3 sidebar example in the Claude Code mod section", () => {
+  const guide = alternatives.find((g) => g.slug === "claude-code");
+  assert(guide);
+  const { tasks } = comparisonPage("en-US", en, guide);
+  expect(tasks.map(({ mod }) => mod.id)).toContain("j3-code");
+});
+
 it("shows a non-indexed mod only with its translated name and summary", () => {
   const guide = alternatives.find((g) => g.slug === "google-photos");
   assert(guide);

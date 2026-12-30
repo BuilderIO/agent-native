@@ -63,6 +63,10 @@ const details: Partial<
 
 type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
+  captains: "https://github.com/SoulSniper-V2/captains",
+  "j3-code": "https://github.com/jeremy-prt/j3-code",
+  "workspace-panel": "https://github.com/jeremy-prt/j3-code",
+  "image-switcher": "https://github.com/jeremy-prt/j3-code",
   "appflowy-export-markdown":
     "https://github.com/AppFlowy-IO/AppFlowy/issues/3334",
   "dbeaver-copy-mermaid": "https://github.com/dbeaver/dbeaver/issues/36058",

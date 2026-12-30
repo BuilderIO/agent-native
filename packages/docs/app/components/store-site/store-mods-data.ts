@@ -1152,6 +1152,10 @@ export const mods = [
     width: 1000,
     height: 670,
   },
+  { id: "j3-code", app: "t3", width: 1280, height: 800 },
+  { id: "workspace-panel", app: "t3", width: 1280, height: 800 },
+  { id: "image-switcher", app: "t3", width: 1280, height: 800 },
+  { id: "captains", app: "t3", width: 1280, height: 800 },
   {
     id: "thread-compaction",
     app: "t3",
@@ -2172,6 +2176,10 @@ export const illustratedMods = [
   "figcraft-compare-gaps",
   "excalidraw-tidy-diagram",
   "excalidraw-code-window",
+  "j3-code",
+  "workspace-panel",
+  "image-switcher",
+  "captains",
   "thread-compaction",
   "simple-sidebar",
   "browser-element-picker",
@@ -2273,6 +2281,7 @@ export const featuredMods = illustratedMods.filter(
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
+  "j3-code",
   "excalidraw-tidy-diagram",
   "figcraft-explode-layers",
   "figcraft-classic-tools",

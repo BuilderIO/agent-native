@@ -4,6 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
+  modHosts: ["t3"],
   lead: "Would you rather keep your **Claude Code automations** or choose a different model for each project?",
   quickTake:
     "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules.\n**OpenCode** supports local and free public models.\nChoose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
