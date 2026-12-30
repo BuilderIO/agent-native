@@ -697,8 +697,8 @@
       "t": "Mediana de tres rondas por tarea en un Mac · 30 de diciembre de 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent mostró la lista de skills y abrió la ayuda más rápido. OpenClaw volvió al último mensaje en una conversación larga más rápido. Medimos comandos locales sin pedir una respuesta a un modelo de IA."
+      "h": "71dcc2b19fdf",
+      "t": "Hermes Agent mostró la lista de skills más rápido. OpenClaw volvió al último mensaje en una conversación larga más rápido. Medimos comandos locales sin pedir una respuesta a un modelo de IA."
     }
   }
 }
