@@ -359,6 +359,8 @@ async function readMaxUpdatedAtRaw(
     if (appPrefix) {
       whereClauses.push("key LIKE ? ESCAPE '!'");
       args.push(`${appPrefix.replace(/[!%_]/g, (m) => `!${m}`)}%`);
+    } else if (table === "application_state") {
+      whereClauses.push("key NOT LIKE 'app:%'");
     }
     const whereSql =
       whereClauses.length > 0 ? ` WHERE ${whereClauses.join(" AND ")}` : "";
@@ -2706,7 +2708,7 @@ export class AppSyncState {
                           ],
                         }
                       : {
-                          sql: "SELECT session_id, key, updated_at FROM application_state WHERE updated_at > ? ORDER BY updated_at ASC",
+                          sql: "SELECT session_id, key, updated_at FROM application_state WHERE updated_at > ? AND key NOT LIKE 'app:%' ORDER BY updated_at ASC",
                           args: [this.lastAppStateTs],
                         },
                   )

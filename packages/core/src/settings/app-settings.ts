@@ -45,7 +45,12 @@ export function resolveAppSettingsScope(explicitScope?: string): string {
   if (config.database.schema !== DEFAULT_DB_SCHEMA) {
     return encodeURIComponent(config.database.schema);
   }
-  const fallback = config.app.slug ?? config.app.id ?? "app";
+  const fallback = config.app.slug ?? config.app.id;
+  if (!fallback) {
+    throw new Error(
+      "Cannot resolve app settings scope: configure database.schema, app.slug, app.id, or pass appScope explicitly.",
+    );
+  }
   return encodeURIComponent(fallback);
 }
 
@@ -117,7 +122,7 @@ export async function listAppSettings(
     const match = APP_PREFIX_RE.exec(fullKey);
     if (!match || match[1] !== scope) continue;
     const key = match[2];
-    if (subPrefix && !key.startsWith(subPrefix)) continue;
+    if (!key || (subPrefix && !key.startsWith(subPrefix))) continue;
     out[key] = value;
   }
   return out;
