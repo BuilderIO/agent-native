@@ -105,8 +105,8 @@
       "t": "Photoshop 按一下就移除了貓頭鷹周圍的背景"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。**"
+      "h": "4c19bf7efcd8",
+      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案的速度快於 PhotoCraft。**"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

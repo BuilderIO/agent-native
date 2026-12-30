@@ -105,8 +105,8 @@
       "t": "单击一次，Photoshop 就去除了猫头鹰周围的背景"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "在每项任务使用同一台 Mac 的情况下，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 的速度远快于 PhotoCraft。**"
+      "h": "4c19bf7efcd8",
+      "t": "在每项任务使用同一台 Mac 的情况下，**Compositor 打开大型 Photoshop 文件的速度快于 PhotoCraft。**"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

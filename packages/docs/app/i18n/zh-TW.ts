@@ -4574,6 +4574,8 @@ const messages = {
       "我們正在重新測量這兩款相片應用程式上傳和建立相簿的時間，因此這些速度評分可能會改變。",
     retimingOpen:
       "我們正在重新測量這些應用程式的開啟時間，因此這些速度評分可能會改變。",
+    retimingPsd:
+      "我們正在重新測試這些應用程式處理大型 Photoshop 檔案的速度，因此這些速度評等可能會變更。",
     retimingPainting:
       "我們正在重新測試 ArmorPaint 與 TextureCraft 的速度，因此該測試得出的速度評級可能會改變。",
     retimingSlides:

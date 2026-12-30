@@ -89,8 +89,8 @@
       "t": "La foto de un lago alpino abierta en Compositor, con la barra de herramientas y el panel Layers a la vista"
     },
     "rev:compositor:perf": {
-      "h": "708138025df8",
-      "t": "En el mismo Mac para cada tarea, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "En el mismo Mac para cada tarea, **Compositor abrió un archivo grande de Photoshop antes que PhotoCraft.**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "¿Puedo seguir editando un póster con capas?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "3805c4fa8f4f",
-      "t": "**Compositor es adecuado para gráficos con capas en Mac que se guardan en su propio formato .comp.** Los titulares, las capas y las máscaras siguen siendo editables al volver a abrir un proyecto y, en nuestra prueba de velocidad en Mac, abrió y exportó un archivo grande con capas más rápido que PhotoCraft."
+      "h": "0fce397c279b",
+      "t": "**Compositor es adecuado para gráficos con capas en Mac que se guardan en su propio formato .comp.** Los titulares, las capas y las máscaras siguen siendo editables al volver a abrir un proyecto y, en nuestra prueba de velocidad en Mac, abrió un archivo grande con capas más rápido que PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

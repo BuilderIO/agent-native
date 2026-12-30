@@ -4867,6 +4867,8 @@ const esES = {
       "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
     retimingOpen:
       "Estamos volviendo a medir cómo se abren estas apps, así que estas notas de velocidad pueden cambiar.",
+    retimingPsd:
+      "Estamos volviendo a cronometrar cómo manejan estas apps archivos grandes de Photoshop, así que estas notas de velocidad pueden cambiar.",
     retimingPainting:
       "Estamos volviendo a cronometrar ArmorPaint frente a TextureCraft, así que las notas de velocidad de esa prueba pueden cambiar.",
     retimingSlides:

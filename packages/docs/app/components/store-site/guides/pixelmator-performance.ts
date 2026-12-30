@@ -79,6 +79,7 @@ export const pixelmatorPerformance = {
 const saveNote =
   "Times include work the apps did while the save window was open.";
 export const layeredTrial: Trial = {
+  retiming: "psd",
   platform: "mac",
   graded: true,
   apart: true,

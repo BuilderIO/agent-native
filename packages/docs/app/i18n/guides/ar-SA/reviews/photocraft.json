@@ -497,8 +497,8 @@
       "t": "GitHub، 2026"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "على الجهاز نفسه في كل مهمة، **فتح Compositor ملف Photoshop كبيرًا وصدّر صورة PNG بالحجم الكامل أسرع بكثير من PhotoCraft.**"
+      "h": "4c19bf7efcd8",
+      "t": "على الجهاز نفسه في كل مهمة، **فتح Compositor ملف Photoshop كبيرًا قبل PhotoCraft.**"
     },
     "rev:photocraft:method[3][1]": {
       "h": "71ed0d84539a",

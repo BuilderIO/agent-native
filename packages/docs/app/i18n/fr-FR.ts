@@ -4902,6 +4902,8 @@ const frFR = {
       "Nous chronométrons de nouveau l’envoi de photos et la création d’albums dans ces deux applications photo : ces notes de vitesse peuvent donc changer.",
     retimingOpen:
       "Nous chronométrons de nouveau l’ouverture dans ces applications : ces notes de vitesse peuvent donc changer.",
+    retimingPsd:
+      "Nous chronométrons à nouveau la façon dont ces apps gèrent les gros fichiers Photoshop : ces notes de vitesse peuvent donc changer.",
     retimingPainting:
       "Nous rechronométrons ArmorPaint face à TextureCraft ; les notes de vitesse issues de ce test peuvent donc changer.",
     retimingSlides:

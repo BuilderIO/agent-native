@@ -105,8 +105,8 @@
       "t": "Photoshop はフクロウの周りの背景を 1 回のクリックで除去した"
     },
     "rev:photocraft:perf": {
-      "h": "708138025df8",
-      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** "
+      "h": "4c19bf7efcd8",
+      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを PhotoCraft より早く開きました。**"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
