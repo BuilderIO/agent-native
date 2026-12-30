@@ -3222,9 +3222,8 @@ describe("mountActionRoutes", () => {
         url: "http://app.test/_agent-native/actions/get-document?id=doc-1&__an_embed_token=revoked-widget-token",
       },
     };
-    const mountedRoute = mounted[0];
-    if (!mountedRoute) throw new Error("Expected action route to be mounted");
-    await expect(mountedRoute.handler(event)).rejects.toMatchObject({
+    expect(mounted.length).toBeGreaterThan(0);
+    await expect(mounted[0].handler(event)).rejects.toMatchObject({
       statusCode: 401,
     });
     expect(
