@@ -1672,7 +1672,8 @@ it("grades all four editors on the Final Cut Pro page from one test", () => {
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
   expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual(
     [
-      [1398.1, 4003.5, 687.8, 5469.3],
+      // oracle-change: Our own 60 ms pause inside Final Cut Pro’s double-click no longer counts toward opening.
+      [1338.1, 4003.5, 687.8, 5469.3],
       [3323.8, 2046.8, 1589.8, 2278.6],
       [5840, 16610.1, 73576.5, 32341.7],
     ].map((row) => row.map((value) => expect.closeTo(value, 1))),
@@ -1685,7 +1686,12 @@ it("grades all four editors on the Final Cut Pro page from one test", () => {
   const guide = alternatives.find((page) => page.slug === "final-cut-pro");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(73.99, 2);
+  // oracle-change: Without that pause Final Cut Pro scores 75.08, close to the C/B line.
+  expect(originalScores.performance).toBeCloseTo(75.08, 2);
+  expect(originalScores.performanceRange?.map((v) => v.toFixed(1))).toEqual([
+    "74.8",
+    "75.1",
+  ]);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Kdenlive")).toBeCloseTo(41.29, 2);
