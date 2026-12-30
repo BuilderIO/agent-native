@@ -58,8 +58,10 @@ export default defineEventHandler(async (event) => {
     ["track-recovery", tracks],
     ["brain-export", brainExport],
   ] as const;
+  const failedJobs: string[] = [];
   for (const [name, result] of failures) {
     if (result.status === "rejected") {
+      failedJobs.push(name);
       console.error(`[${name}] scheduled run failed:`, result.reason);
     }
   }
@@ -70,7 +72,7 @@ export default defineEventHandler(async (event) => {
   ) {
     throw createError({
       statusCode: 500,
-      statusMessage: "One or more scheduled Clips jobs failed",
+      statusMessage: `Scheduled Clips jobs failed: ${failedJobs.join(", ")}`,
     });
   }
   return {
