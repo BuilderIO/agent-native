@@ -565,12 +565,12 @@
       "t": "Trois séries par tâche · Un Mac · 27 décembre 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "a60d80386876",
-      "t": "**Agent-Native Calendar a importé un calendrier complet bien plus vite que Thunderbird.** Sur le même Mac, Thunderbird était légèrement plus rapide pour trouver des événements."
+      "h": "5d4bee2cf38e",
+      "t": "**Agent-Native Calendar a importé un calendrier complet bien plus vite que Thunderbird.** Sur le même Mac, Thunderbird était plus rapide pour passer à la vue mensuelle."
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "72d464465857",
-      "t": "Nous avons lancé les deux applications en local sur un seul Mac et alterné celle qui commençait en premier. Nous avons utilisé les mêmes 5,000 événements inventés. Agent-Native Calendar accepte jusqu’à 250 événements par fichier, nous avons donc déposé 20 fichiers ensemble. Thunderbird a pris un seul fichier avec les 5,000 événements. Nous avons sélectionné les fichiers avant de lancer le chronomètre et nous nous sommes arrêtés au premier écran confirmant l’importation.\n\nUne recherche prenait moins d’une seconde dans les deux applications. Nous avons additionné les attentes pour cinq recherches d’événements connus. Nous avons exclu les intervalles entre les actions. Chaque attente se terminait lorsque le résultat était lisible. Nous avons capturé Agent-Native Calendar environ toutes les 16 millisecondes et Thunderbird environ toutes les 200 à 470 millisecondes, les petites différences sont donc moins certaines. Nous chronométrons de nouveau les changements de mois. Google Calendar ne faisait pas partie de cette comparaison."
+      "h": "8be433cf427c",
+      "t": "Nous avons lancé les deux applications en local sur un seul Mac et alterné celle qui commençait en premier. Nous avons utilisé les mêmes 5,000 événements inventés. Agent-Native Calendar accepte jusqu’à 250 événements par fichier, nous avons donc déposé 20 fichiers ensemble. Thunderbird a pris un seul fichier avec les 5,000 événements. Nous avons sélectionné les fichiers avant de lancer le chronomètre et nous nous sommes arrêtés au premier écran confirmant l’importation.\n\nUne recherche prenait moins d’une seconde dans les deux applications. Nous avons additionné les attentes pour cinq recherches d’événements connus. Nous avons exclu les intervalles entre les actions. Chaque attente se terminait lorsque le résultat était lisible. Nous avons capturé Agent-Native Calendar environ toutes les 16 millisecondes et Thunderbird environ toutes les 200 à 470 millisecondes, les petites différences sont donc moins certaines. Pour passer à la vue mensuelle, Thunderbird demande un clic et Agent-Native Calendar deux. Google Calendar ne faisait pas partie de cette comparaison."
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

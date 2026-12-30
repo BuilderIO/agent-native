@@ -565,12 +565,12 @@
       "t": "Tres rondas por trabajo · Un Mac · 27 de diciembre de 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "a60d80386876",
-      "t": "**Agent-Native Calendar importó un calendario completo mucho antes que Thunderbird.** En el mismo Mac, Thunderbird fue ligeramente más rápido para encontrar eventos."
+      "h": "5d4bee2cf38e",
+      "t": "**Agent-Native Calendar importó un calendario completo mucho antes que Thunderbird.** En el mismo Mac, Thunderbird fue más rápido para cambiar a la vista de mes."
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "72d464465857",
-      "t": "Ejecutamos ambas aplicaciones localmente en un Mac y alternamos cuál iba primero. Usamos los mismos 5,000 eventos inventados. Agent-Native Calendar acepta hasta 250 eventos por archivo, así que soltamos 20 archivos juntos. Thunderbird aceptó un solo archivo con los 5,000. Seleccionamos los archivos antes de cronometrar y nos detuvimos en la primera pantalla que confirmaba la importación.\n\nUna búsqueda tardó menos de un segundo en ambas aplicaciones. Sumamos los tiempos de espera de cinco búsquedas de eventos conocidos. Dejamos fuera los intervalos entre acciones. Cada espera terminaba cuando el resultado se podía leer. Capturamos Agent-Native Calendar aproximadamente cada 16 milisegundos y Thunderbird aproximadamente cada 200 a 470 milisegundos, así que las diferencias pequeñas son menos seguras. Estamos volviendo a medir los cambios de mes. Google Calendar no formó parte de esta comparación."
+      "h": "8be433cf427c",
+      "t": "Ejecutamos ambas aplicaciones localmente en un Mac y alternamos cuál iba primero. Usamos los mismos 5,000 eventos inventados. Agent-Native Calendar acepta hasta 250 eventos por archivo, así que soltamos 20 archivos juntos. Thunderbird aceptó un solo archivo con los 5,000. Seleccionamos los archivos antes de cronometrar y nos detuvimos en la primera pantalla que confirmaba la importación.\n\nUna búsqueda tardó menos de un segundo en ambas aplicaciones. Sumamos los tiempos de espera de cinco búsquedas de eventos conocidos. Dejamos fuera los intervalos entre acciones. Cada espera terminaba cuando el resultado se podía leer. Capturamos Agent-Native Calendar aproximadamente cada 16 milisegundos y Thunderbird aproximadamente cada 200 a 470 milisegundos, así que las diferencias pequeñas son menos seguras. Para cambiar a la vista de mes, Thunderbird necesita un clic y Agent-Native Calendar, dos. Google Calendar no formó parte de esta comparación."
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

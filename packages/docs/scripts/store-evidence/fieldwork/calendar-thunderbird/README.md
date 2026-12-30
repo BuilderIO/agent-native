@@ -14,4 +14,6 @@ We allow 100 ms for the import and 500 ms each for the five moves and five searc
 
 ## Correction, December 30, 2026
 
-The five month changes are off the page, along with the statement that Agent-Native Calendar switched months faster. Thunderbird’s scrollbars were still fading after the new month was on screen, and our end points rested partly on that fade. The month times above are kept as recorded but shouldn’t be compared. We’re timing month changes again. Import and search times are unchanged, and no grade used this test’s month times.
+Thunderbird was quicker at switching to month view. We rechecked the frames without counting the scrollbars that were still fading after the new month was on screen, and Thunderbird was quicker in all three rounds, even with our script’s wait left out of Agent-Native Calendar’s times. Thunderbird takes one click to switch and Agent-Native Calendar takes two. The month times above are kept as recorded but shouldn’t be compared.
+
+We removed the statement that Thunderbird was slightly quicker at finding events. Our captures can’t separate the two apps on search. Import and search times are unchanged, and no grade used this test’s month times.
