@@ -46,6 +46,8 @@ export type Trial = {
   source: string;
   /** What readers need to know beside an app’s speed grade, by app. */
   gradeNotes?: Partial<Record<string, string>>;
+  /** Shown with this test’s times, when the grade above them comes from another test. */
+  timesNote?: string;
   detailNotes?: Partial<Record<string, string>>;
   /** Apps timed in another version than the one most checks on the page used. */
   timedVersions?: {

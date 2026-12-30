@@ -260,6 +260,15 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     comparison.rows.find((row) => row.app === "Agent-Native Clips")
       ?.performance,
   ).toBeCloseTo(75.96607, 4);
+  // The note beside the editing times names the letters that test gives alone.
+  const editing = storeFieldwork("en-US", "loom")?.trial;
+  assert.isDefined(editing);
+  expect(
+    speedScores(["Cap", "Agent-Native Clips"], editing).map((result) =>
+      result?.score.toFixed(2),
+    ),
+  ).toEqual(["52.96", "26.36"]);
+  expect(editing.timesNote).toContain("gives Cap a C and Clips a D");
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();

@@ -21,6 +21,8 @@ export const videoTrial = {
   scope: videoPerformance.scope,
   summary: videoPerformance.summary,
   method: videoPerformance.method + " " + videoPerformance.limits,
+  timesNote:
+    "Graded on its own, this editing test gives Cap a C and Clips a D. The speed grade above comes from the recording test. Clips is slower here at two jobs: exporting a video (Cap 1.52 s, Clips 12.33 s), and cutting and exporting one (Cap 1.24 s, Clips 9.63 s).",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/README.md",
   gradeNotes: {

@@ -560,6 +560,10 @@
       "h": "3ac81260a657",
       "t": "Usamos vídeos sintéticos em 720p a 30 quadros por segundo em um Mac M4 com 16 GB de memória e macOS 26.3.1. O Clips rodou no Chrome 159 como build de produção, com banco de dados e armazenamento locais no mesmo Mac. O editor de vídeo do Clips é uma configuração do Labs desativada por padrão, então nós a ativamos. Para a exportação simples, usamos a linha de comando integrada do Cap 0.7.1 com a qualidade padrão e Export MP4 no Clips. Cronometramos ambos até a conclusão do novo arquivo. Para importar, escolhemos um vídeo de dois minutos na janela de arquivos do Mac e apertamos reproduzir assim que o botão apareceu. Cronometramos até o primeiro quadro em movimento depois da reprodução. Vale a primeira importação depois de abrir cada aplicativo: 9,12 s no Cap e 1,25 s no Clips. A seguinte levou 9,06 s no Cap e 1,19 s no Clips. Para a terceira tarefa, cortamos os primeiros cinco segundos e exportamos os 15 restantes. Usamos uma faixa de áudio silenciosa nos dois aplicativos porque o Clips falhou ao cortar um vídeo sem faixa de áudio. Relatamos esse bug. A exportação conta em duas das três tarefas. Alternamos a ordem depois de um treino e usamos o tempo do meio de três execuções."
     },
+    "cmp:loom:trial.timesNote": {
+      "h": "b7b6cf8dbe58",
+      "t": "Avaliado sozinho, este teste de edição dá C ao Cap e D ao Clips. A nota de velocidade acima vem do teste de gravação. Aqui o Clips é mais lento em duas tarefas: exportar um vídeo (Cap 1,52 s, Clips 12,33 s) e cortar e exportar (Cap 1,24 s, Clips 9,63 s)."
+    },
     "cmp:loom:trial.gn[Loom]": {
       "h": "039d88dd4483",
       "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."

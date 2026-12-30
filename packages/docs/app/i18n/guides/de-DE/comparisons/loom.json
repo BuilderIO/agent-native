@@ -560,6 +560,10 @@
       "h": "3ac81260a657",
       "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159 als Produktions-Build mit lokaler Datenbank und lokalem Speicher auf demselben Mac. Der Video-Editor in Clips ist eine Labs-Einstellung, die standardmäßig ausgeschaltet ist, deshalb haben wir sie eingeschaltet. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 mit Standardqualität und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Für den Import wählten wir ein zweiminütiges Video im Dateifenster des Mac aus und drückten auf Wiedergabe, sobald die Taste erschien. Gemessen wurde bis zum ersten bewegten Bild nach der Wiedergabe. Es zählt der erste Import nach dem Start der jeweiligen App: 9,12 s in Cap und 1,25 s in Clips. Der nächste Import dauerte 9,06 s in Cap und 1,19 s in Clips. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet. Der Export zählt bei zwei der drei Aufgaben. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert aus drei Durchläufen."
     },
+    "cmp:loom:trial.timesNote": {
+      "h": "b7b6cf8dbe58",
+      "t": "Für sich allein bewertet, gibt dieser Bearbeitungstest Cap ein C und Clips ein D. Die Geschwindigkeitsnote oben stammt aus dem Aufnahmetest. Clips ist hier bei zwei Aufgaben langsamer: beim Exportieren eines Videos (Cap 1,52 s, Clips 12,33 s) und beim Schneiden und Exportieren (Cap 1,24 s, Clips 9,63 s)."
+    },
     "cmp:loom:trial.gn[Loom]": {
       "h": "039d88dd4483",
       "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."

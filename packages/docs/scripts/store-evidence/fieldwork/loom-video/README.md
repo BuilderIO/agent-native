@@ -8,7 +8,7 @@ We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of
 
 Export counts in two of the three jobs. We alternated the order after practice and used the middle time of three runs.
 
-The clock for import starts at Return in the file window. We read its end from screen recordings, and a second reader who did not see our numbers got the same times. One Clips recording stopped early (round 3, first import after a fresh start), after its end had been captured. The export and cut times come from a script that waits for the finished file, with no screen recording.
+The clock for import starts at Return in the file window. We read its end from screen recordings, and a second reader who did not see our numbers got the same times. One Clips recording stopped early (round 3, first import after a fresh start), after its end had been captured. The export and cut ends come from the finished file, not from a second reader: a script waits for the file, with no screen recording.
 
 Times in milliseconds, in round order. Each job uses the median of all recorded runs. We give each app a tenth of a second beyond the fastest median before deducting points.
 

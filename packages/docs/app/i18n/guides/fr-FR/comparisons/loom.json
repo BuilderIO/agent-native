@@ -560,6 +560,10 @@
       "h": "3ac81260a657",
       "t": "Nous avons utilisé des vidéos synthétiques en 720p à 30 images par seconde sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.3.1. Clips tournait dans Chrome 159 sous forme de version de production, avec une base de données et un stockage locaux sur le même Mac. L’éditeur vidéo de Clips est un réglage Labs désactivé par défaut ; nous l’avons donc activé. Pour l’export simple, nous avons utilisé la ligne de commande intégrée de Cap 0.7.1 avec sa qualité par défaut et Export MP4 dans Clips. Nous avons chronométré les deux jusqu’à ce que le nouveau fichier soit terminé. Pour l’importation, nous avons choisi une vidéo de deux minutes dans la fenêtre de fichiers du Mac et appuyé sur lecture dès que le bouton est apparu. Nous avons chronométré jusqu’à la première image en mouvement après la lecture. C’est la première importation après le démarrage de chaque application qui compte : 9,12 s dans Cap et 1,25 s dans Clips. La suivante a pris 9,06 s dans Cap et 1,19 s dans Clips. Pour la troisième tâche, nous avons retiré les cinq premières secondes et exporté les 15 restantes. Nous avons utilisé une piste audio silencieuse dans les deux applications, car Clips ne parvenait pas à couper une vidéo sans piste audio. Nous avons signalé ce bug. L’export compte dans deux des trois tâches. Après un essai, nous avons alterné l’ordre et retenu le temps médian de trois exécutions."
     },
+    "cmp:loom:trial.timesNote": {
+      "h": "b7b6cf8dbe58",
+      "t": "Noté seul, ce test de montage donne un C à Cap et un D à Clips. La note de vitesse ci-dessus vient du test d’enregistrement. Ici, Clips est plus lent sur deux tâches : exporter une vidéo (Cap 1,52 s, Clips 12,33 s), puis la couper et l’exporter (Cap 1,24 s, Clips 9,63 s)."
+    },
     "cmp:loom:trial.gn[Loom]": {
       "h": "039d88dd4483",
       "t": "Clips est à nous. Nous avons comparé les deux services en ligne. Le temps de démarrage de Loom inclut son compte à rebours. Clips a obtenu 76.0 pour l’enregistrement, proche du seuil entre B et C. La note de Cap porte sur l’enregistrement comparé à Loom."
