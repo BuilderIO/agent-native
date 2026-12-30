@@ -3251,16 +3251,17 @@ index 00000000000..536a0365450
 +  const tooltip =
 +    mode === "loop"
 +      ? activeNote
-+        ? gt`Loaded as passive data on each fresh Loop turn (rev ${{ rev: activeNote.revision }}). Click to view, edit, or clear.`
-+        : gt`Loop mode active: each new turn starts fresh. Click to add a bounded replace-only Markdown note.`
-+      : gt`Dormant Loop note (not loaded while this thread is not in Loop mode). Click to view or clear.`;
++        ? gt`${{ label }} (rev ${{ rev: activeNote.revision }}). Loaded as passive data on each fresh Loop turn. Click to view, edit, or clear.`
++        : gt`Loop note. Loop mode active: each new turn starts fresh. Click to add a bounded replace-only Markdown note.`
++      : gt`Saved loop note (not loaded while this thread is not in Loop mode). Click to view or clear.`;
 +
 +  return (
 +    <SharedTooltipTrigger
 +      render={
 +        <Button
-+          size="xs"
++          size="icon-xs"
 +          variant="ghost-muted"
++          aria-label={label}
 +          data-loop-note-indicator
 +          onClick={() => openLoopNoteDialog(threadRef)}
 +        />
@@ -3268,7 +3269,6 @@ index 00000000000..536a0365450
 +      label={tooltip}
 +    >
 +      <RepeatIcon aria-hidden className="size-3.5" />
-+      <span>{label}</span>
 +    </SharedTooltipTrigger>
 +  );
 +}
