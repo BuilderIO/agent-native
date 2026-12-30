@@ -18,6 +18,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({ formatDate: () => "" }),
 }));
 vi.mock("@agent-native/core/client/agent-chat", () => ({
+  AGENT_CHAT_RUNNING_EVENT: "agentNative.chatRunning",
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
   useAgentChatRunningThreads: () => ({ runningThreadIds: new Set<string>() }),
