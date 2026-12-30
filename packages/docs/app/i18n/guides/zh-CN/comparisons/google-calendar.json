@@ -565,12 +565,12 @@
       "t": "每项任务三轮 · 一台 Mac · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar 导入完整日历的速度远快于 Thunderbird。** 在同一台 Mac 上，Agent-Native Calendar 切换月份也更快，而 Thunderbird 查找活动略快一些。"
+      "h": "a60d80386876",
+      "t": "**Agent-Native Calendar 导入完整日历的速度远快于 Thunderbird。**在同一台 Mac 上，Thunderbird 查找活动略快一些。"
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "我们在一台 Mac 上本地运行了这两款应用，并交替调整先运行哪一款。我们使用同一批 5,000 个虚构事件。Agent-Native Calendar 每个文件最多接受 250 个事件，所以我们一次拖入了 20 个文件。Thunderbird 则用一个包含全部 5,000 个事件的文件。我们在计时前选好文件，并在确认导入的第一个画面出现时停止计时。\n\n切换一个月或搜索一次，在两款应用里都不到一秒。我们把五次切换月份的等待时间加总，并单独把搜索已知事件的五次等待时间加总，但不计操作之间的间隔。每次等待在结果可读时结束。我们大约每 16 毫秒采集一次 Agent-Native Calendar，每 200 到 470 毫秒采集一次 Thunderbird，所以微小差异的可信度更低。Google Calendar 不在这次比较范围内。"
+      "h": "72d464465857",
+      "t": "我们在一台 Mac 上本地运行了这两款应用，并交替调整先运行哪一款。我们使用同一批 5,000 个虚构事件。Agent-Native Calendar 每个文件最多接受 250 个事件，所以我们一次拖入了 20 个文件。Thunderbird 则用一个包含全部 5,000 个事件的文件。我们在计时前选好文件，并在确认导入的第一个画面出现时停止计时。\n\n搜索一次，在两款应用里都不到一秒。我们把搜索已知事件的五次等待时间加总，但不计操作之间的间隔。每次等待在结果可读时结束。我们大约每 16 毫秒采集一次 Agent-Native Calendar，每 200 到 470 毫秒采集一次 Thunderbird，所以微小差异的可信度更低。切换月份的时间我们正在重新测量。Google Calendar 不在这次比较范围内。"
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",

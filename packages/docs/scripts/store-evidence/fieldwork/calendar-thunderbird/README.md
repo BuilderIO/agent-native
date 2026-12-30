@@ -11,3 +11,7 @@ One month switch and one search each took under a second in both apps. We timed 
 | Five searches      | 2768, 2478, 2548      | 2356, 2283, 2252       |
 
 We allow 100 ms for the import and 500 ms each for the five moves and five searches. The scores are Agent-Native Calendar 100 (A) and Thunderbird calendar 19.46 (D). The original calculation allowed only 100 ms for each group of five.
+
+## Correction, December 30, 2026
+
+The five month changes are off the page, along with the statement that Agent-Native Calendar switched months faster. Thunderbird’s scrollbars were still fading after the new month was on screen, and our end points rested partly on that fade. The month times above are kept as recorded but shouldn’t be compared. We’re timing month changes again. Import and search times are unchanged, and no grade used this test’s month times.

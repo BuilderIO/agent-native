@@ -565,12 +565,12 @@
       "t": "Drei Durchgänge pro Aufgabe · Ein Mac · 27. Dezember 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "347376540405",
-      "t": "**Agent-Native Calendar hat einen vollständigen Kalender deutlich schneller importiert als Thunderbird.** Auf demselben Mac wechselte Agent-Native Calendar außerdem schneller zwischen Monaten, während Thunderbird beim Finden von Terminen etwas schneller war."
+      "h": "a60d80386876",
+      "t": "**Agent-Native Calendar hat einen vollständigen Kalender deutlich schneller importiert als Thunderbird.** Auf demselben Mac war Thunderbird beim Finden von Terminen etwas schneller."
     },
     "cmp:google-calendar:add[1].method": {
-      "h": "a48a41fa4de1",
-      "t": "Wir haben beide Apps lokal auf einem Mac ausgeführt und uns dabei abgewechselt, welche zuerst an der Reihe war. Wir verwendeten dieselben 5,000 erfundenen Termine. Agent-Native Calendar nimmt bis zu 250 Termine pro Datei an, also haben wir 20 Dateien zusammen abgelegt. Thunderbird nahm eine Datei mit allen 5,000 entgegen. Wir haben die Dateien vor der Zeitmessung ausgewählt und bei dem ersten Bildschirm gestoppt, der den Import bestätigte.\n\nEin Monatswechsel oder eine Suche dauerte in beiden Apps unter einer Sekunde. Wir haben die Wartezeiten für fünf Monatswechsel und, getrennt davon, fünf Suchen nach bekannten Terminen addiert. Die Lücken zwischen den Aktionen haben wir ausgelassen. Jede Wartezeit endete, sobald das Ergebnis lesbar war. Wir haben Agent-Native Calendar etwa alle 16 Millisekunden erfasst und Thunderbird etwa alle 200 bis 470 Millisekunden, sodass kleine Unterschiede weniger sicher sind. Google Calendar war nicht Teil dieses Vergleichs."
+      "h": "72d464465857",
+      "t": "Wir haben beide Apps lokal auf einem Mac ausgeführt und uns dabei abgewechselt, welche zuerst an der Reihe war. Wir verwendeten dieselben 5,000 erfundenen Termine. Agent-Native Calendar nimmt bis zu 250 Termine pro Datei an, also haben wir 20 Dateien zusammen abgelegt. Thunderbird nahm eine Datei mit allen 5,000 entgegen. Wir haben die Dateien vor der Zeitmessung ausgewählt und bei dem ersten Bildschirm gestoppt, der den Import bestätigte.\n\nEine Suche dauerte in beiden Apps unter einer Sekunde. Wir haben die Wartezeiten für fünf Suchen nach bekannten Terminen addiert. Die Lücken zwischen den Aktionen haben wir ausgelassen. Jede Wartezeit endete, sobald das Ergebnis lesbar war. Wir haben Agent-Native Calendar etwa alle 16 Millisekunden erfasst und Thunderbird etwa alle 200 bis 470 Millisekunden, sodass kleine Unterschiede weniger sicher sind. Die Monatswechsel messen wir gerade neu. Google Calendar war nicht Teil dieses Vergleichs."
     },
     "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
       "h": "fba5d7f0c18e",
