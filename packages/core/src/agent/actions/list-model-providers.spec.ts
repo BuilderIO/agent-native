@@ -583,3 +583,13 @@ it("keeps list-model-providers in the app, off MCP", async () => {
   const { default: action } = await import("./list-model-providers.js");
   expect(action.mcpTool).toBe(false);
 });
+
+it("tells an agent which key name switches a credential and when no switch is offered", async () => {
+  const { default: action } = await import("./list-model-providers.js");
+  expect(action.tool.description).toContain(
+    "given the provider's key name as list-api-keys lists it",
+  );
+  expect(action.tool.description).toContain(
+    "inUse is absent when the caller's own key is a pre-organization solo row",
+  );
+});
