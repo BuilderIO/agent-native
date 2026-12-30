@@ -63,7 +63,7 @@ it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
     expect(
       container.querySelector('#score-compositor a[href="#performance"]')
         ?.textContent,
-    ).toContain("100");
+    ).toContain("85.5");
     const section = container.querySelector("#file-compatibility");
     assert(section, `#file-compatibility missing in ${locale}`);
     expect(section.querySelectorAll("details tbody tr")).toHaveLength(26);

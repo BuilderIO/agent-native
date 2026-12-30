@@ -461,12 +461,12 @@
       "t": "para editar en un navegador sin instalar nada"
     },
     "orig:photoshop:perf.summary": {
-      "h": "a8b1e522e733",
-      "t": "**En un Mac, Photoshop guardó y redimensionó un PSD grande antes que PhotoCraft o GIMP.**"
+      "h": "07453b26b599",
+      "t": "**En un Mac, Photoshop fue el que antes abrió un PSD grande y lo redimensionó.** Compositor y Photoshop lo exportaron en un tiempo parecido."
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 28 de diciembre de 2026"
+      "h": "12640775bc1f",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 30 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "4f01036773e0",
@@ -745,16 +745,16 @@
       "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "da3e8504f311",
-      "t": "**Photoshop y Compositor guardaron un PNG del PSD grande en un tiempo parecido.** La edición web de PhotoCraft y GIMP tardaron más de cuatro segundos en redimensionarlo."
+      "h": "edaa59d81054",
+      "t": "**Photoshop fue el que antes abrió el archivo y lo redimensionó.** Compositor y Photoshop lo exportaron en un tiempo parecido."
     },
     "cmp:photoshop:add[1].method": {
-      "h": "02eee2996c14",
-      "t": "28 de diciembre de 2026 · La prueba de velocidad incluyó Photoshop 2027 (28.1.0), Compositor 1.9.5 (compilación 91), GIMP 3.2.8 y la edición web de PhotoCraft, la copia que instala «Get», en Google Chrome. Los cuatro compartieron un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Cada app hizo las mismas tres tareas con una copia nueva del mismo PSD de 604 MB, de 8192 × 6144 píxeles y tres capas: abrirlo, exportar un PNG a tamaño completo y redimensionarlo a 4096 × 3072. Un script envió los clics y las teclas. Cada reloj empezaba con la última pulsación que confirmaba la tarea. Abrir y redimensionar terminaban con la imagen acabada en una grabación de pantalla, precisa hasta una treintava de segundo, aproximadamente. La exportación terminaba con la última escritura del archivo. Solo funcionaba una app a la vez, el orden cambiaba en cada ronda y cuenta el tiempo del medio de tres rondas. Para redimensionar se usó Automático en Photoshop, High quality en Compositor, Bicubic Sharper en PhotoCraft y LoHalo en GIMP. Antes de la ronda 1, PhotoCraft web 0.24.6 rechazó el PSD de 708 MB de 10 240 × 7680 píxeles, al calcular 2,84 GB de memoria de píxeles frente a un límite de 2,15 GB, así que todas las apps usaron el PSD más pequeño de 604 MB y 8192 × 6144 píxeles, que se abrió en los ensayos. Repetimos la primera ronda de PhotoCraft porque había usado una copia antigua. También repetimos en las cuatro apps el primer intento de la ronda tres, después de que un archivo antiguo quedara abierto en Compositor y Photoshop se colgara."
+      "h": "4adc272c5717",
+      "t": "30 de diciembre de 2026 · La prueba de velocidad incluyó Photoshop 2027 (28.1.0), Compositor 1.9.5 (compilación 91), GIMP 3.2.8 y PhotoCraft 0.24.6, la copia web que instala «Get», en Google Chrome. Los cuatro compartieron un mismo Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2. Cada app hizo las mismas tres tareas con una copia nueva del mismo PSD de 604 MB, de 8192 × 6144 píxeles y tres capas: abrirlo, exportar un PNG a tamaño completo y redimensionarlo a 4096 × 3072. Un script envió los clics y las teclas. Cada reloj empezaba al pulsar la tecla o el botón que confirmaba la tarea y paraba en el último cambio en pantalla, sin contar la forma del puntero ni los botones de la ventana. La exportación esperaba además a que se escribiera el archivo y desapareciera cualquier indicador de progreso o cuadro de diálogo. Solo funcionaba una app a la vez y el orden cambiaba en cada ronda. La apertura tiene cinco rondas porque los tiempos de GIMP fueron los que más variaron; exportar y redimensionar tienen tres. Cuenta el tiempo del medio. Para redimensionar se usó Automático en Photoshop, High quality en Compositor, Bicubic Sharper en PhotoCraft y LoHalo en GIMP. Nuestro tiempo anterior de apertura de Photoshop contó unos cinco segundos de más después de que el archivo ya estuviera abierto."
     },
     "cmp:photoshop:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Tres rondas en un Mac · 28 de diciembre de 2026"
+      "h": "6175e1449e2e",
+      "t": "Tres o cinco rondas por tarea · Un Mac · 30 de diciembre de 2026"
     },
     "cmp:photoshop:add[1].metric": {
       "h": "3cd5315733e0",

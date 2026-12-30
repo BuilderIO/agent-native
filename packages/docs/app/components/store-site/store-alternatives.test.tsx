@@ -399,7 +399,7 @@ it.each([
   // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
-    // oracle-change: Compositor is now first, because PhotoCraft’s speed grade fell from C to D.
+    // oracle-change: Compositor and PhotoCraft both show 66.5 overall, so the page’s tie order keeps Compositor first.
     "compositor",
     "History wipe",
     "https://www.adobe.com/products/photoshop/plans.html",

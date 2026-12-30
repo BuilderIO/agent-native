@@ -604,13 +604,14 @@ function arrange<T>(
   );
 }
 
-/** A page’s app ids, best Overall first. Equal scores keep the guide’s order. */
+/** A page’s app ids, best Overall first. Equal scores keep the guide’s tie order. */
 export function scoreOrder(
   slug: string,
   rows: RankingRows,
   last = ungradedLast,
 ): string[] {
-  return arrange(Object.keys(alternativesGuide(slug)?.apps ?? {}), (id) => {
+  const guide = alternativesGuide(slug);
+  return arrange(guide?.tieOrder ?? Object.keys(guide?.apps ?? {}), (id) => {
     const row = rows.find((item) => item.id === id);
     const overall = row ? appValues(guideScore(row)).overall : null;
     // The score readers see, so two that look the same count as equal.

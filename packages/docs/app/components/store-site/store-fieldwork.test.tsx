@@ -1428,7 +1428,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const review = reviews.find(({ id }) => id === "compositor");
   assert(review);
   const { score } = reviewReport(review);
-  expect(score.performance).toBeCloseTo(100, 2);
+  expect(score.performance).toBeCloseTo(85.49, 2);
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   // oracle-change: The four-app test has no remark beside Compositor’s grade.
@@ -1750,9 +1750,9 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     [9444.14, 10925.34],
     [8929.38, 19123.57],
   ]);
-  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the December 28 test with Photoshop.
+  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the December 30 test with Photoshop.
   expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
-    38.6,
+    28.35,
     2,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
@@ -1780,12 +1780,12 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
     [3872.0, 4171.7],
   ]);
   expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
-    100.0,
+    85.49,
     2,
   );
-  // oracle-change: PhotoCraft’s grade comes from the December 28 test with Photoshop.
+  // oracle-change: PhotoCraft’s grade comes from the December 30 test with Photoshop.
   expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
-    39.5,
+    28.91,
     2,
   );
 });
@@ -1802,21 +1802,18 @@ it("grades Photoshop, Compositor, GIMP and PhotoCraft from their Mac test", () =
   // oracle-change: Compositor ran in the same test as the other three.
   const apps = ["Photoshop", "Compositor", "PhotoCraft", "GIMP"];
   expect(trial.runs.map(({ app }) => app)).toEqual(apps);
-  // oracle-change: The December 28 rounds replace the two earlier Photoshop tests.
-  expect(originalScores.performance).toBeCloseTo(75.92, 2);
+  // oracle-change: The December 30 rounds, timed from the recorded press, replace December 28.
+  expect(originalScores.performance).toBeCloseTo(100, 2);
   for (const id of ["compositor", "photocraft"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).originalScores.performance).toBeCloseTo(
-      75.92,
-      2,
-    );
+    expect(reviewReport(review).originalScores.performance).toBeCloseTo(100, 2);
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("Compositor")).toBeCloseTo(100, 2);
-  expect(speed("GIMP")).toBeCloseTo(38.6, 2);
-  expect(speed("PhotoCraft")).toBeCloseTo(39.5, 2);
+  expect(speed("Compositor")).toBeCloseTo(85.49, 2);
+  expect(speed("GIMP")).toBeCloseTo(28.35, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(28.91, 2);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

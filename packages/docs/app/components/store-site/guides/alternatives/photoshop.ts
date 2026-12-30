@@ -3,6 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
+  tieOrder: ["compositor", "photocraft", "gimp"],
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",

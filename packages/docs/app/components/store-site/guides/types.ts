@@ -332,6 +332,8 @@ export type ProductSection = {
 /** The words on one alternatives page. */
 export type AlternativesGuide = {
   keepAppOrder?: boolean;
+  /** Which app goes first when two show the same Overall. Defaults to `apps`. */
+  tieOrder?: string[];
   slug: string;
   lead?: string;
   quickTake?: string;

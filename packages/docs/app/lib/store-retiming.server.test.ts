@@ -60,12 +60,8 @@ describe("notes on speed tests we’re timing again", () => {
       "Microsoft PowerPoint": "open",
       DeckCraft: "open",
     });
-    expect(noted("photoshop")).toMatchObject({
-      "Adobe Photoshop": "psd",
-      Compositor: "psd",
-      PhotoCraft: "psd",
-      GIMP: "psd",
-    });
+    // The December 30 retiming of these four is published.
+    expect(noted("photoshop")).toEqual({});
     // TextureCraft’s table grade there comes from the Mac test against Painter.
     expect(noted("substance-3d-painter")).toEqual({ ArmorPaint: "painting" });
     expect(noted("figma")).toMatchObject({

@@ -641,8 +641,8 @@
       "t": "**فتح Compositor ملف PSD كبيرًا وحفظ صورة PNG قبل Photoshop** على جهاز Mac. وفي اختبار آخر على Mac بملف أصغر، كان Photoshop الأسرع بينه وبين GIMP وPhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "اختباران على Mac واختبار على Linux، بثلاث مهام لكل منها · من 26 إلى 28 ديسمبر 2026"
+      "h": "12640775bc1f",
+      "t": "اختباران على Mac وآخر على Linux، بثلاث مهام لكل منها · 26 إلى 30 ديسمبر 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
