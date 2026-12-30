@@ -813,8 +813,8 @@
       "t": "**不評分。** FreeCAD 將全部零件大小加倍的速度略快於 SolidCraft。"
     },
     "cmp:solidworks:add[1].method": {
-      "h": "77077078a0f6",
-      "t": "2026年12月25日 · 我們在一台配備 M4 晶片、執行 macOS 26.6.2 的 Mac mini 上使用 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac App，取三次時間的中間值。FreeCAD 在四次計時嘗試中當機一次，我們剔除該次並重做這一輪。目前的測試不含這項工作，因為在練習中 SOLIDWORKS 未能在我們 10 分鐘的時限內完成。"
+      "h": "260ea0500662",
+      "t": "2026年12月25日 · 我們在一台配備 M4 晶片、執行 macOS 26.6.2 的 Mac mini 上使用 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac App，取三次時間的中間值。FreeCAD 在四次計時嘗試中當機一次，我們剔除該次並重做這一輪。目前的測試不含這項工作，因為在練習中 SOLIDWORKS 未能在我們 10 分鐘的時限內完成，且 FreeCAD 當機兩次。"
     }
   }
 }

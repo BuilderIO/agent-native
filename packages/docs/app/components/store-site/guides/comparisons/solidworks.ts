@@ -14,7 +14,7 @@ export const solidworks: GuideData = {
       summary:
         "**Not graded.** FreeCAD doubled the size of all the parts a little sooner than SolidCraft.",
       method:
-        "December 25, 2026 · We used FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on one Mac mini with an M4 chip and macOS 26.6.2, and used the middle of three times. FreeCAD crashed once in four timed attempts, so we left that attempt out and repeated the round. The current test leaves this job out because SOLIDWORKS didn’t finish it within our 10-minute limit in practice.",
+        "December 25, 2026 · We used FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on one Mac mini with an M4 chip and macOS 26.6.2, and used the middle of three times. FreeCAD crashed once in four timed attempts, so we left that attempt out and repeated the round. The current test leaves this job out because, in practice, SOLIDWORKS didn’t finish it within our 10-minute limit and FreeCAD crashed twice.",
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/solidcraft-freecad/README.md",
       images: [],

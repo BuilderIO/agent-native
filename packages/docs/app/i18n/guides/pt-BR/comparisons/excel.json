@@ -1093,8 +1093,8 @@
       "t": "Também medimos a inicialização de cada app com a abertura da pasta de trabalho, mas esses tempos não contam na nota, porque cada app abriu com seu próprio tamanho de janela. Nas outras cinco tarefas, todas as janelas tinham o mesmo tamanho."
     },
     "cmp:excel:add[1].timesNote": {
-      "h": "8ac5c53ac9fe",
-      "t": "Quando retiramos a nota em 28 de dezembro, o Excel tinha B (88,0) e o GridCraft D (35,9) nessas três tarefas. Uma nova rodada com quatro tarefas está em andamento."
+      "h": "1d94f6531024",
+      "t": "Quando retiramos a nota em 28 de dezembro, o Excel tinha B (88,0) e o GridCraft D (35,9) nessas três tarefas. Uma nova rodada com quatro tarefas está em andamento. A colagem cronometrada usou Return, porque Command-V na versão web 0.20.0 do GridCraft colava só parte das linhas. O Agent-Native Desktop 0.2.2395 corrigiu isso."
     }
   }
 }

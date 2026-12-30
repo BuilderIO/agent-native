@@ -813,8 +813,8 @@
       "t": "**Não avaliado.** O FreeCAD dobrou o tamanho de todas as peças um pouco antes do SolidCraft."
     },
     "cmp:solidworks:add[1].method": {
-      "h": "77077078a0f6",
-      "t": "25 de dezembro de 2026 · Usamos o FreeCAD 26.3.0 e o app SolidCraft 0.71.0 para Mac em um Mac mini com chip M4 e macOS 26.6.2, e ficamos com o tempo do meio entre três. O FreeCAD travou uma vez em quatro tentativas cronometradas, então descartamos essa tentativa e repetimos a rodada. O teste atual deixa esta tarefa de fora porque, no ensaio, o SOLIDWORKS não a concluiu dentro do nosso limite de 10 minutos."
+      "h": "260ea0500662",
+      "t": "25 de dezembro de 2026 · Usamos o FreeCAD 26.3.0 e o app SolidCraft 0.71.0 para Mac em um Mac mini com chip M4 e macOS 26.6.2, e ficamos com o tempo do meio entre três. O FreeCAD travou uma vez em quatro tentativas cronometradas, então descartamos essa tentativa e repetimos a rodada. O teste atual deixa esta tarefa de fora porque, no ensaio, o SOLIDWORKS não a concluiu dentro do nosso limite de 10 minutos e o FreeCAD travou duas vezes."
     }
   }
 }

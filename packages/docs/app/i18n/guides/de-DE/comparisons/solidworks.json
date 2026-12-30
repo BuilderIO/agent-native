@@ -813,8 +813,8 @@
       "t": "**Nicht bewertet.** FreeCAD verdoppelte die Größe aller Teile etwas früher als SolidCraft."
     },
     "cmp:solidworks:add[1].method": {
-      "h": "77077078a0f6",
-      "t": "25. Dezember 2026 · Wir nutzten FreeCAD 26.3.0 und die Mac-App SolidCraft 0.71.0 auf einem Mac mini mit M4-Chip und macOS 26.6.2 und nahmen den mittleren von drei Werten. FreeCAD stürzte bei vier gemessenen Versuchen einmal ab; diesen Versuch ließen wir weg und wiederholten den Durchgang. Der aktuelle Test lässt diese Aufgabe weg, weil SOLIDWORKS sie im Probelauf nicht innerhalb unserer 10-Minuten-Grenze schaffte."
+      "h": "260ea0500662",
+      "t": "25. Dezember 2026 · Wir nutzten FreeCAD 26.3.0 und die Mac-App SolidCraft 0.71.0 auf einem Mac mini mit M4-Chip und macOS 26.6.2 und nahmen den mittleren von drei Werten. FreeCAD stürzte bei vier gemessenen Versuchen einmal ab; diesen Versuch ließen wir weg und wiederholten den Durchgang. Der aktuelle Test lässt diese Aufgabe weg, weil SOLIDWORKS sie im Probelauf nicht innerhalb unserer 10-Minuten-Grenze schaffte und FreeCAD zweimal abstürzte."
     }
   }
 }
