@@ -853,12 +853,12 @@
       "t": "各作業 3 ラウンド · Mac · 2026年12月30日"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "1006e90155e5",
-      "t": "**非常に長いデッキの PDF 作成は、LibreOffice Impress が DeckCraft よりはるかに早く、Open Slide はさらに早かったです。** デッキを開いて最後のスライドに到達するまでの時間は、DeckCraft が 2.7 秒、Impress が 3.9 秒、Open Slide が 4.6 秒で、PowerPoint のコピーの保存は DeckCraft が最も速かったです。総合では Impress と Open Slide はほぼ互角でした。このテストでは PowerPoint の時間を計測していないため、Impress の評価を PowerPoint の評価と比べないでください。"
+      "h": "5a91381da99d",
+      "t": "**非常に長いデッキの PDF 作成は、LibreOffice Impress が DeckCraft よりはるかに早く、Open Slide はさらに早かったです。** デッキを開いて最後のスライドに到達するのは DeckCraft が最も早く、次いで Impress、Open Slide の順で、PowerPoint のコピーの保存は DeckCraft が最も速かったです。総合では Impress と Open Slide はほぼ互角でした。このテストでは PowerPoint の時間を計測していないため、Impress の評価を PowerPoint の評価と比べないでください。"
     },
     "cmp:powerpoint:add[3].method": {
-      "h": "d2e96d76fe9c",
-      "t": "2026年12月30日 · M4チップ、16 GBのメモリ、macOS 26.6.2を搭載した1台のMac mini上で、LibreOffice Impress 26.8.4.1、GetがインストールするDeckCraft 0.20.0の版、およびOpen Slide 2.6.0を使用しました。DeckCraftとOpen Slideは同じMacから、Chrome 159.0.8154.113で実行しました。アプリは3ラウンド交代で実行し、各作業については中央値を採用しました。いずれの作業でもばらつきは最大3%でした。\n\nImpressとDeckCraftは毎回、同じ465スライドのPowerPointファイルの新しいコピーを開きました。Open Slideはそれらを開けないため、独自の形式で作り直したデッキのコピーを使用しました。デッキを開く時間と、最後のスライドに移動する時間を合計しました。Open Slideはその移動にクリックが1回多く必要でした。計時はキーまたはマウスボタンを押した時点から始めたため、クリックの時間にはボタンを押していた約35ミリ秒が含まれます。開く操作と移動は、スライド、表示されているすべてのサムネイル、アプリのウインドウの残りの部分が変化しなくなった時点で終了としました。どちらのエクスポートも、完成したファイルの増加が止まった時点で終了としました。すべてのPDFは465ページあり、すべてのPowerPointコピーは465スライドありました。\n\nこのMacにはPowerPointのライセンスがなかったため、PowerPointは除外しました。このページにあるPowerPoint自身の時間はより高速なMacによるものであるため、時間を直接比較することはできません。PDFのサイズはImpressから38 MB、Open Slideから55 MB、DeckCraftから285 MBでした。いずれか1ラウンドを除外しても同じ評価になります。"
+      "h": "1389aa164502",
+      "t": "2026年12月30日 · M4チップ、16 GBのメモリ、macOS 26.6.2を搭載した1台のMac mini上で、LibreOffice Impress 26.8.4.1、GetがインストールするDeckCraft 0.20.0の版、およびOpen Slide 2.6.0を使用しました。DeckCraftとOpen Slideは同じMacから、Chrome 159.0.8154.113で実行しました。アプリは3ラウンド交代で実行し、各作業については中央値を採用しました。いずれの作業でもばらつきは最大3%でした。\n\nImpressとDeckCraftは毎回、同じ465スライドのPowerPointファイルの新しいコピーを開きました。Open Slideはそれらを開けないため、独自の形式で作り直したデッキのコピーを使用しました。デッキを開く時間と、最後のスライドに移動する時間を合計しました。Open Slideはその移動にクリックが1回多く必要でした。2つの合計は、DeckCraftが2.7秒、Impressが3.9秒、Open Slideが4.6秒でした。計時はキーまたはマウスボタンを押した時点から始めたため、クリックの時間にはボタンを押していた約35ミリ秒が含まれます。開く操作と移動は、スライド、表示されているすべてのサムネイル、アプリのウインドウの残りの部分が変化しなくなった時点で終了としました。どちらのエクスポートも、完成したファイルの増加が止まった時点で終了としました。すべてのPDFは465ページあり、すべてのPowerPointコピーは465スライドありました。\n\nこのMacにはPowerPointのライセンスがなかったため、PowerPointは除外しました。このページにあるPowerPoint自身の時間はより高速なMacによるものであるため、時間を直接比較することはできません。PDFのサイズはImpressから38 MB、Open Slideから55 MB、DeckCraftから285 MBでした。いずれか1ラウンドを除外しても同じ評価になります。"
     }
   }
 }
