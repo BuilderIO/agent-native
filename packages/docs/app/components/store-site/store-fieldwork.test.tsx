@@ -470,15 +470,16 @@ it("uses all five and seven PDF rounds and retains the separate seating chart gr
 });
 
 // oracle-change: The new three-app test includes the wait for a usable page.
+// oracle-change: One end rule for every speed test (Dec 30): a fading highlight no longer counts in ChartDB's rename.
 it("grades three diagram editors on the same 1,600 tables", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(74.4, 1);
+  expect(originalScores.performance).toBeCloseTo(73.04, 1);
   expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeCloseTo(19.3, 1);
+  expect(speed("drawdb")).toBeCloseTo(18.92, 1);
   expect(speed("chartdb")).toBeCloseTo(38.3, 1);
   // oracle-change: Lead with which edits were faster and keep workload counts in the method.
   expect(summary).toContain("ChartDB responded fastest to smaller edits");

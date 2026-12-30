@@ -7,7 +7,7 @@ December 27, 2026 · We gave all three the same made-up PostgreSQL file with 1,6
 | Job                                               | dbdiagram.io | drawDB | ChartDB |
 | ------------------------------------------------- | -----------: | -----: | ------: |
 | Turn an SQL file with 1,600 tables into a diagram |          5.0 |   18.5 |     7.1 |
-| Rename a column                                   |          4.3 |   12.5 |     3.4 |
+| Rename a column                                   |          4.3 |   12.5 |     3.2 |
 | Delete a table                                    |          8.8 |   12.6 |     3.2 |
 | Arrange all tables automatically                  |          0.9 |   14.6 |    33.0 |
 
@@ -17,9 +17,9 @@ December 27, 2026 · We gave all three the same made-up PostgreSQL file with 1,6
 
 For each job we divide an app's middle time by the fastest middle time plus a tenth of a second, and use 1 if the result is lower. The score is 100 divided by the geometric mean of the four results.
 
-dbdiagram.io C (74.4), ChartDB D (38.3), drawDB D (19.3).
+dbdiagram.io C (73.0), ChartDB D (38.3), drawDB D (18.9).
 
-dbdiagram.io is just under the 75 points needed for a B. It stays a C without any one of the rounds (74.2 to 74.8).
+dbdiagram.io is just under the 75 points needed for a B. It stays a C without any one of the rounds (72.8 to 73.4).
 
 ## How we timed it
 
@@ -28,6 +28,10 @@ dbdiagram.io is just under the 75 points needed for a B. It stays a C without an
 - One practice round, then three rounds. One job in dbdiagram.io varied by 30%, so we added rounds 4 and 5. In round 5 our recording didn't start in drawDB and ChartDB, twice each, before any clock ran. So dbdiagram.io has five times per job, the other two have four.
 - A few seconds after each job we scrolled the diagram to check that the page works. We looked at the finished picture of all 52 runs.
 - Other programs used at most 5% of the Mac's processor.
+
+## Correction, Dec 30, 2026
+
+We now use one end rule for every speed test: the clock stops when the result is complete and readable on screen, and a highlight fading on content that’s already there doesn’t count. ChartDB’s rename clock had waited for such a fade. Its four rename times were 3423.1, 3447.4, 3433 and 3398.9 ms and are now 3170, 3188, 3170 and 3132 ms. A second reader recomputed them without seeing our results and got these times when the dashed relationship lines turning solid are treated as part of the fade. Scores before: dbdiagram.io 74.4, drawDB 19.3, ChartDB 38.3. No letter changed. In runs.csv the column ms_before_picture_rule_change holds the old ChartDB rename times.
 
 ## Rule changed after round 3
 

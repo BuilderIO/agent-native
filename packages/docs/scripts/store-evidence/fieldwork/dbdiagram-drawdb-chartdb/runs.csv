@@ -8,7 +8,7 @@ round,app,version,task,ms,ms_before_picture_rule_change,other_programs_percent_o
 1,drawDB,1.9.0,"Delete a table",12383.1,12383.1,2.3,yes
 1,drawDB,1.9.0,"Arrange all tables automatically",14470.5,14470.5,2.4,yes
 1,ChartDB,1.21.0,"Turn an SQL file with 1,600 tables into a diagram",7127.9,7127.9,1.8,yes
-1,ChartDB,1.21.0,"Rename a column",3423.1,3423.1,2.9,yes
+1,ChartDB,1.21.0,"Rename a column",3170,3423.1,2.9,yes
 1,ChartDB,1.21.0,"Delete a table",3243.1,3243.1,4.7,yes
 1,ChartDB,1.21.0,"Arrange all tables automatically",32845,62338.9,2.2,yes
 2,drawDB,1.9.0,"Turn an SQL file with 1,600 tables into a diagram",18474.6,18474.6,2.2,yes
@@ -16,7 +16,7 @@ round,app,version,task,ms,ms_before_picture_rule_change,other_programs_percent_o
 2,drawDB,1.9.0,"Delete a table",12730.2,12730.2,1.8,yes
 2,drawDB,1.9.0,"Arrange all tables automatically",14717.3,14717.3,2.2,yes
 2,ChartDB,1.21.0,"Turn an SQL file with 1,600 tables into a diagram",7157.2,7157.2,2.6,yes
-2,ChartDB,1.21.0,"Rename a column",3447.4,3447.4,2.2,yes
+2,ChartDB,1.21.0,"Rename a column",3188,3447.4,2.2,yes
 2,ChartDB,1.21.0,"Delete a table",3271.9,3271.9,2.5,yes
 2,ChartDB,1.21.0,"Arrange all tables automatically",34188.1,62641.8,2.4,yes
 2,dbdiagram.io,website on Dec 27 2026,"Turn an SQL file with 1,600 tables into a diagram",5036,5036,2.4,yes
@@ -24,7 +24,7 @@ round,app,version,task,ms,ms_before_picture_rule_change,other_programs_percent_o
 2,dbdiagram.io,website on Dec 27 2026,"Delete a table",8828.6,8828.6,2.5,yes
 2,dbdiagram.io,website on Dec 27 2026,"Arrange all tables automatically",1151.9,1151.9,2.7,yes
 3,ChartDB,1.21.0,"Turn an SQL file with 1,600 tables into a diagram",7039.2,7039.2,2.5,yes
-3,ChartDB,1.21.0,"Rename a column",3433,3433,1.9,yes
+3,ChartDB,1.21.0,"Rename a column",3170,3433,1.9,yes
 3,ChartDB,1.21.0,"Delete a table",3202.9,3202.9,1.7,yes
 3,ChartDB,1.21.0,"Arrange all tables automatically",32561.1,63003.8,2.1,yes
 3,dbdiagram.io,website on Dec 27 2026,"Turn an SQL file with 1,600 tables into a diagram",5237.3,5237.3,3.0,yes
@@ -44,7 +44,7 @@ round,app,version,task,ms,ms_before_picture_rule_change,other_programs_percent_o
 4,drawDB,1.9.0,"Delete a table",12533,12533,2.0,yes
 4,drawDB,1.9.0,"Arrange all tables automatically",14588.3,14588.3,2.9,yes
 4,ChartDB,1.21.0,"Turn an SQL file with 1,600 tables into a diagram",7037.7,7037.7,1.8,yes
-4,ChartDB,1.21.0,"Rename a column",3398.9,3398.9,3.7,yes
+4,ChartDB,1.21.0,"Rename a column",3132,3398.9,3.7,yes
 4,ChartDB,1.21.0,"Delete a table",3198.3,3198.3,2.1,yes
 4,ChartDB,1.21.0,"Arrange all tables automatically",33120.8,33120.8,2.3,yes
 5,dbdiagram.io,website on Dec 27 2026,"Turn an SQL file with 1,600 tables into a diagram",4985.3,4985.3,3.2,yes
