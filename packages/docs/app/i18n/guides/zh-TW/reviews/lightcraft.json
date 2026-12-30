@@ -489,8 +489,8 @@
       "t": "三項工作各以 20 張 raw 照片測試五輪的中位時間 · 2026 年 12 月 24 日至 26 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "510647f24cd1",
-      "t": "我們在 2026 年 12 月 25 日測試 darktable 5.8.0 和 Lightroom Classic 16.1，並於 2026 年 12 月 24 日測試 RawTherapee 5.13。測試使用三台相同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）。我們也計時測試了自家的 LightCraft 0.23.0 Agent-Native 網頁版，該版本發布於 Agent-Native Desktop 0.2.2233，並包含我們針對大型 RAW 匯出當機問題的修補程式；LightCraft 自家的版本沒有這項修正。我們於 2026 年 12 月 26 日在第四台相同型號的 Mac mini 上，以 Google Chrome 159.0.8154.113 執行測試。四台 Mac 的標準速度檢查結果顯示，處理器速度差異在 0.6% 以內（單核心 0.05%，多核心 0.59%），磁碟寫入速度差異在 8.0% 以內，符合我們設定的處理器 5% 和磁碟 25% 限制。RawTherapee 使用我們計時器的較早版本測試，規則相同。每個應用程式都使用來自 Canon、Sony、Nikon 和 Fujifilm 相機的相同 20 張 raw 照片。採用中間的測試時間。四個應用程式都各執行每項工作五次。JPEG 以 sRGB 色彩空間、品質 90 儲存。等到照片停止變化或最後一個檔案完成時，計時即停止。每個應用程式每項工作都有十分之一秒的寬限時間，不會扣分。另一位檢查者在不知道測試時間的情況下檢查照片。"
+      "h": "92f9c2bfc30d",
+      "t": "我們在 2026 年 12 月 25 日測試 darktable 5.8.0 和 Lightroom Classic 16.1，並於 2026 年 12 月 24 日測試 RawTherapee 5.13。測試使用三台相同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）。我們也計時測試了自家的 LightCraft 0.23.0 Agent-Native 網頁版，該版本發布於 Agent-Native Desktop 0.2.2233，並包含我們針對大型 RAW 匯出當機問題的修補程式；LightCraft 自家的版本沒有這項修正。我們於 2026 年 12 月 26 日在第四台相同型號的 Mac mini 上，以 Google Chrome 159.0.8154.113 執行測試。在我們的速度檢查中，四台 Mac 存在差異。RawTherapee 使用我們計時器的較早版本測試，規則相同。每個應用程式都使用來自 Canon、Sony、Nikon 和 Fujifilm 相機的相同 20 張 raw 照片。採用中間的測試時間。四個應用程式都各執行每項工作五次。JPEG 以 sRGB 色彩空間、品質 90 儲存。等到照片停止變化或最後一個檔案完成時，計時即停止。每個應用程式每項工作都有十分之一秒的寬限時間，不會扣分。另一位檢查者在不知道測試時間的情況下檢查照片。"
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

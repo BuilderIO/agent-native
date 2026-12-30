@@ -72,6 +72,10 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("illustrator")).toEqual(
       retest("Adobe Illustrator", "Inkscape", "VectorCraft", "SVG-Edit"),
     );
+    // oracle-change: The RAW photo test and the three-app PowerPoint test are being timed again.
+    expect(noted("lightroom")).toMatchObject(
+      retest("Adobe Lightroom", "darktable", "RawTherapee", "LightCraft"),
+    );
     expect(noted("typora")).toEqual({});
     expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.
@@ -89,8 +93,9 @@ describe("notes on speed tests we’re timing again", () => {
       Immich: "photos",
     });
     expect(noted("powerpoint")).toMatchObject({
-      "Microsoft PowerPoint": "open",
-      DeckCraft: "open",
+      "Microsoft PowerPoint": "retest",
+      DeckCraft: "retest",
+      "Open Slide": "retest",
     });
     // The December 30 retiming of these four is published.
     expect(noted("photoshop")).toEqual({});

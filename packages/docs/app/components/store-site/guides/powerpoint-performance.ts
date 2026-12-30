@@ -130,7 +130,7 @@ const threeScope =
   "Three or five rounds for each job · Mac · December 27 and 28, 2026";
 
 export const powerpointThreeTrial: Trial = {
-  retiming: "open",
+  retiming: "retest",
   fullGroup: true,
   platform: "mac",
   noSeparateNote: true,

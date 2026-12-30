@@ -737,11 +737,6 @@ export const retimings = {
     textKey: "speed.retimingPhotos",
     note: "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
   },
-  open: {
-    apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
-    textKey: "speed.retimingOpen",
-    note: "We’re retiming how these apps open, so these speed grades may change.",
-  },
   retest: {
     apps: [
       "FilmCraft",
@@ -769,6 +764,12 @@ export const retimings = {
       "VectorCraft",
       "SVG-Edit",
       "Inkscape",
+      "darktable",
+      "Lightroom Classic",
+      "RawTherapee",
+      "LightCraft",
+      "Microsoft PowerPoint",
+      "Open Slide",
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
