@@ -9,6 +9,7 @@ const limits =
   "We stopped each job at the last change to the map, menu or dialog. The status bar and side panels sometimes changed later. In VectorCraft, the status bar changed several seconds after a recolor to say it couldn’t save recovery data. It keeps that data in the browser’s storage for the site, which is too small for this map. To check whether late changes hold you up, we selected a shape and zoomed right after opening and after recoloring. Every app responded within a second of its usual time. We didn’t try while VectorCraft was saving its recovery data. Illustrator’s open time is being rechecked.";
 
 export const illustratorTrial: Trial = {
+  retiming: "retest",
   platform: "mac",
   // Inkscape has fewer rounds, because our own script failed in the others.
   extendedTasks: [
