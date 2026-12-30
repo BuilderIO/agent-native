@@ -361,8 +361,8 @@
       "t": "छोटी कंपनी का मेल Microsoft से हटाने के लिए"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
+      "h": "569f3fedc466",
+      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने और खोजने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",
@@ -513,8 +513,8 @@
       "t": "प्रति कार्य तीन या पाँच दौरों का मध्य समय · Mac · December 28, 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
+      "h": "569f3fedc466",
+      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने और खोजने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
     },
     "cmp:outlook:trial.method": {
       "h": "5ba7690fe316",

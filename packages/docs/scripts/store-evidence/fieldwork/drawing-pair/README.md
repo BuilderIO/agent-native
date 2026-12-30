@@ -26,7 +26,7 @@ Scores: VectorCraft A (100), Illustrator B (84.1) and SVG-Edit B (80.7), shown r
 
 - When we left out the same round for all three apps, SVG-Edit scored between 73.4 and 81.1. When we left out just VectorCraft’s first, third or fourth round, one at a time, SVG-Edit scored between 73.2 and 73.6, a C.
 - Leaving out any one round never changes Illustrator’s B (77.0 to 85.4).
-- With 5% taken off or added because Illustrator ran on another Mac, Illustrator gets 81.0 to 87.0, VectorCraft 99.1 to 100 and SVG-Edit 79.2 to 81.1. No letter changes.
+- With 5% taken off or added because Illustrator ran on another Mac, Illustrator gets 81.0 to 87.0, VectorCraft 99.1 to 100 and SVG-Edit 79.4 to 80.9. No letter changes.
 - All three apps kept using the processor between steps after the result was visible. We stopped timing each step when its result appeared. Over a full round, that background work used about 28 to 30 seconds of processor time in Illustrator, 23 to 25 in VectorCraft and 10 to 11 in SVG-Edit.
 - We give every job a tenth of a second of leeway. Counted for each click instead, all three would get an A.
 - VectorCraft opened the map in about 2.1 seconds in two rounds and 3.5 seconds in the other three. We don’t know why.

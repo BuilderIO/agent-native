@@ -69,7 +69,7 @@ export const mailcraftTrial: Trial = {
 };
 
 const macSummary =
-  "**MailCraft’s desktop app was fastest on Mac at showing the inbox, searching and opening messages.** Outlook opened a batch of messages more slowly than MailCraft and Thunderbird. It showed the inbox sooner than Thunderbird but searched more slowly.";
+  "**MailCraft’s desktop app was fastest on Mac at showing the inbox and searching.** Outlook opened a batch of messages more slowly than MailCraft and Thunderbird. It showed the inbox sooner than Thunderbird but searched more slowly.";
 export const outlookPerformance = {
   summary: macSummary,
   scope:
@@ -107,7 +107,7 @@ export const outlookTrial: Trial = {
         },
         {
           task: "Open seven messages",
-          ms: [3020, 3035, 2960],
+          ms: [2880, 2895, 2820],
           rounds: [1, 2, 3],
           actions: 7,
         },
@@ -130,7 +130,7 @@ export const outlookTrial: Trial = {
         },
         {
           task: "Open seven messages",
-          ms: [914, 896, 996],
+          ms: [774, 756, 856],
           rounds: [1, 2, 3],
           actions: 7,
         },
@@ -153,7 +153,7 @@ export const outlookTrial: Trial = {
         },
         {
           task: "Open seven messages",
-          ms: [798, 809, 842],
+          ms: [658, 669, 702],
           rounds: [1, 2, 3],
           actions: 7,
         },

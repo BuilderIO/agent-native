@@ -18,7 +18,9 @@ Open seven: all three left running. We timed each click until the reading pane s
 
 A fourth job, opening an attachment, took under a second in every app (Outlook 656, 645, 648; Thunderbird 165, 132, 115; MailCraft 774, 737, 746), so it does not count toward the grade.
 
-Each action gets a 100 ms allowance. MailCraft scored 100 (A), Thunderbird 57.71 (C) and Outlook 42.11 (D). Omitting one round at a time gave Thunderbird 57.05 to 57.78 and Outlook 42.10 to 42.63. With the first three starts only, the scores were 57.04 and 42.31. We did not log background apps for each round. A remote mail server could change these results.
+**Correction, December 30:** the open-seven times in the table include our own waits, 20 ms per message. The page takes these 140 ms off every round for all three apps, so its middle times are Thunderbird 774, MailCraft 669 and Outlook 2880 ms. The frames can’t tell whether a message opened when the button went down or came up.
+
+Each action gets a 100 ms allowance. MailCraft scored 100 (A), Thunderbird 57.71 (C) and Outlook 41.42 (D). Omitting one round at a time gave Thunderbird 57.05 to 57.78 and Outlook 41.40 to 41.95. With the first three starts only, the scores were 57.04 and 41.61. We did not log background apps for each round. A remote mail server could change these results.
 
 For rounds 4 and 5 the local test certificate was new, MailCraft's sort had been left ascending and was set back to newest first, Outlook had an extra draft and local folder from later checks, and Zettlr stayed running. Load was 1.9 to 2.9.
 

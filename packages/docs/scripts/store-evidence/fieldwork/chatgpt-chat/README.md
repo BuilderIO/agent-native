@@ -34,7 +34,7 @@ The file is a pump on/off log: a heading, 14,400 lines of 0 or 1 and a closing l
 | Gemini     | Replace the whole draft      | 11629.262 | 11942.111 | 11528.055 | 8240.332 | 9248.330 | 8246.053 | 8237.146 |
 | Gemini     | Clear the whole draft        |   189.929 |   212.411 |   220.719 |  204.064 |  194.446 |  207.009 |  203.898 |
 
-Each job uses the median of all seven rounds. We give each app a tenth of a second beyond the fastest median before deducting points. Jan scores 99.95 (A), Open WebUI 52.9 (C), ChatGPT 52.5 (C) and Gemini 36.0 (D). The letters stay the same whichever round is left out. Spreads over 15%: ChatGPT opening 41%, Gemini replacing 40%, Jan clearing 15.3% and Gemini clearing 15.2%.
+Each job uses the median of all seven rounds. We give each app a tenth of a second beyond the fastest median before deducting points. Jan scores 99.95 (A), Open WebUI 52.9 (C), ChatGPT 52.5 (C) and Gemini 36.0 (D). The letters stay the same whichever round is left out. Spreads over 15%: ChatGPT opening 41%, Gemini replacing 40%, Jan clearing 15.6% and Gemini clearing 15.1%.
 
 ## Earlier test: saved chats in Open WebUI and Jan (not graded)
 

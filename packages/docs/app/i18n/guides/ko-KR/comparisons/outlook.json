@@ -361,8 +361,8 @@
       "t": "소규모 회사의 메일을 Microsoft에서 이전할 때 적합"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
+      "h": "569f3fedc466",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",
@@ -513,8 +513,8 @@
       "t": "작업당 3회 또는 5회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
     },
     "cmp:outlook:trial.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
+      "h": "569f3fedc466",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "cmp:outlook:trial.method": {
       "h": "5ba7690fe316",

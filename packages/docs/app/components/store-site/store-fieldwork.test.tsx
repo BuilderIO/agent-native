@@ -507,9 +507,10 @@ it("grades Outlook, Thunderbird and MailCraft from one Mac test", () => {
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 3, 7]);
   expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(2))).toEqual(
     // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
-    ["42.11", "57.71", "100.00"],
+    // oracle-change: Our own waits come off the message opening times of all three.
+    ["41.42", "57.71", "100.00"],
   );
-  expect(originalScores.performance).toBeCloseTo(42.11, 2);
+  expect(originalScores.performance).toBeCloseTo(41.42, 2);
   expect(rows.find((item) => item.id === "mailcraft")?.performance).toBe(100);
   expect(
     rows.find((item) => item.app === "Thunderbird")?.performance,
