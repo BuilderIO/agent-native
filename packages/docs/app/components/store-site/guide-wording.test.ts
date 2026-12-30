@@ -245,9 +245,9 @@ function boldSpans(text: string): string[] {
 
 it("keeps the highlight in an alternatives opening to a short phrase", () => {
   for (const group of groups) {
-    for (const { slug, lead = "" } of group.alternatives) {
+    for (const { lead = "" } of group.alternatives) {
       const highlighted = boldSpans(lead).join(" ");
-      expect(highlighted.length, slug).toBeLessThanOrEqual(
+      expect(highlighted.length).toBeLessThanOrEqual(
         lead.replaceAll("**", "").length / 3,
       );
     }

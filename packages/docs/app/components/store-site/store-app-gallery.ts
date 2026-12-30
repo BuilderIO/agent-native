@@ -15,7 +15,7 @@ export function appGallery(app: App) {
       ? listed
       : [{ src: clip.poster, width: clip.width, height: clip.height }];
   const more = appPictures(app);
-  const path = (src: string) => src.split("?")[0];
+  const path = (src: string) => src.replace(/\?.*$/, "");
   const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [
     ...(clip ? [{ src: clip.poster, alt: clip.alt, clip }] : []),
     ...more.filter((picture) => picture.clip),
@@ -27,7 +27,10 @@ export function appGallery(app: App) {
           (!clip || path(src) !== path(clip.poster)) &&
           !more.some((picture) => path(picture.src) === path(src)),
       )
-      .map((shot) => ({ ...shot, alt: listingDescriptions[path(shot.src)] })),
+      .map((shot) => {
+        const alt = listingDescriptions[path(shot.src)];
+        return alt ? { ...shot, alt } : shot;
+      }),
     ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
   return { clip, slides, more, shot: shots.at(0) };
