@@ -2354,13 +2354,6 @@ export const ExpandedMessageCard = forwardRef<
             searchTerm={searchTerm}
             activeLocalIdx={activeLocalIdx}
           />
-        ) : email.snippet ? (
-          <div className="space-y-2.5">
-            <p className="text-[13px] text-foreground/80 leading-relaxed">
-              {email.snippet}
-            </p>
-            <BodySkeleton />
-          </div>
         ) : (
           <BodySkeleton />
         )}
