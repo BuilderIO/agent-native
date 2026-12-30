@@ -697,8 +697,8 @@
       "t": "Mediana de três rodadas por tarefa em um Mac · 30 de dezembro de 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "9183e173fa67",
-      "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
+      "h": "71dcc2b19fdf",
+      "t": "O Hermes Agent listou skills mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
     }
   }
 }
