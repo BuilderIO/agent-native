@@ -1,4 +1,5 @@
 import type { ActionEntry } from "../agent/production-agent.js";
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import type { CredentialContext } from "../credentials/index.js";
 import { frameworkMcpTools } from "../mcp/framework-tools.js";
 import {
@@ -174,12 +175,22 @@ function createRuntime(options: GitHubRepoToolOptions) {
     }
 
     if (canUseDeployCredentialFallbackForRequest()) {
-      const value =
-        readDeployCredentialEnv(lookup.key) ??
-        (lookup.key === "GITHUB_TOKEN"
-          ? readDeployCredentialEnv("GH_TOKEN")
-          : undefined);
+      let value = readDeployCredentialEnv(lookup.key);
+      if (!value && lookup.key === "GITHUB_TOKEN") {
+        value = readDeployCredentialEnv("GH_TOKEN");
+        if (value) {
+          recordCredentialFallback("github-gh-token-env", {
+            name: "GITHUB_TOKEN",
+            answeredBy: "GH_TOKEN",
+            provider: lookup.provider,
+          });
+        }
+      }
       if (value) {
+        recordCredentialFallback("deploy-env", {
+          name: lookup.key,
+          provider: lookup.provider,
+        });
         return {
           key: lookup.key,
           value,

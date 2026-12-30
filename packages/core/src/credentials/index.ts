@@ -26,6 +26,7 @@ import {
 import { getRequestContext } from "../server/request-context.js";
 import { getSetting, putSetting, deleteSetting } from "../settings/store.js";
 import { ForbiddenError } from "../sharing/errors.js";
+import { recordCredentialFallback } from "./fallback-telemetry.js";
 import { recordCredentialUse } from "./use-ledger.js";
 
 const SETTING_PREFIX = "credential:";
@@ -328,9 +329,12 @@ async function readCredentialDetailed(
   let personalReadError: AppSecretDecryptionError | undefined;
   if (ctx.credentialScope !== "org" && !personalRestricted) {
     try {
-      const value =
-        (await readScopedAppSecret(key, "user", ctx.userEmail)) ??
-        (await resolveCredentialForScope(key, { ...ctx, scope: "user" }));
+      let value = await readScopedAppSecret(key, "user", ctx.userEmail);
+      if (!value) {
+        value = await resolveCredentialForScope(key, { ...ctx, scope: "user" });
+        if (value)
+          recordCredentialFallback("legacy-settings-credential", { name: key });
+      }
       if (value) personal = { value, scope: "user", scopeId: ctx.userEmail };
     } catch (error) {
       if (!(error instanceof AppSecretDecryptionError)) throw error;
@@ -351,6 +355,7 @@ async function readCredentialDetailed(
 
     const workspaceSecret = await readScopedAppSecret(key, "workspace", orgId);
     if (workspaceSecret) {
+      recordCredentialFallback("legacy-workspace-row", { name: key });
       return { value: workspaceSecret, scope: "workspace", scopeId: orgId };
     }
 
@@ -360,13 +365,19 @@ async function readCredentialDetailed(
       scope: "org",
     });
     if (orgSetting) {
+      recordCredentialFallback("legacy-settings-credential", { name: key });
       return { value: orgSetting, scope: "org", scopeId: orgId };
     }
   }
 
   if (ctx.credentialScope === "org") return undefined;
   if (personalReadError) throw personalReadError;
-  if (personal) return personal;
+  if (personal) {
+    if (orgCredentialFirst) {
+      recordCredentialFallback("credential-choice-other-side", { name: key });
+    }
+    return personal;
+  }
 
   // Solo-workspace fallback: always checked, even when an org id was found
   // above. A credential written before the user joined/created an org lives
@@ -378,13 +389,13 @@ async function readCredentialDetailed(
     "workspace",
     `solo:${ctx.userEmail}`,
   );
-  return soloWorkspaceSecret
-    ? {
-        value: soloWorkspaceSecret,
-        scope: "workspace",
-        scopeId: `solo:${ctx.userEmail}`,
-      }
-    : undefined;
+  if (!soloWorkspaceSecret) return undefined;
+  recordCredentialFallback("solo-row", { name: key });
+  return {
+    value: soloWorkspaceSecret,
+    scope: "workspace",
+    scopeId: `solo:${ctx.userEmail}`,
+  };
 }
 
 export async function resolveCredential(

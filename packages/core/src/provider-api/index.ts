@@ -10,6 +10,7 @@ import {
   normalizeSigmaApiBaseUrl,
   normalizeSigmaDirectApiBaseUrl,
 } from "../connections/sigma-api.js";
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import {
   assertCredentialCanReachEndpoint,
   describeCredentialScopeGap,
@@ -4225,6 +4226,12 @@ export async function defaultProviderApiCredentialResolver(
 
   const credential = await resolveCredentialDetailed(options.key, options.ctx);
   if (!credential) return null;
+  if (options.workspaceProvider) {
+    recordCredentialFallback("provider-app-local-store", {
+      name: options.key,
+      provider: options.provider,
+    });
+  }
   return {
     key: options.key,
     value: credential.value,
@@ -4912,6 +4919,10 @@ async function resolveAuth(
         if (args.connectionId?.trim() || args.accountId?.trim()) {
           throw error;
         }
+        recordCredentialFallback("bigquery-service-account-after-oauth", {
+          name: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
+          provider: config.id,
+        });
         oauthCredential = null;
       }
       if (oauthCredential) {
@@ -5030,6 +5041,7 @@ async function resolveAuth(
       ctx,
       runtime,
       connectionId: args.connectionId,
+      insteadOfOAuth: true,
     });
     return {
       headers: { [auth.header]: credential.value },
@@ -5100,6 +5112,7 @@ async function resolveAuth(
       ctx,
       runtime,
       connectionId: args.connectionId,
+      insteadOfOAuth: true,
     });
     return {
       headers: { Authorization: `Bearer ${credential.value}` },
@@ -5144,6 +5157,10 @@ async function resolveAuth(
       ctx,
       runtime,
       connectionId: args.connectionId,
+    });
+    recordCredentialFallback("provider-key-instead-of-oauth", {
+      name: auth.passwordKey,
+      provider: config.id,
     });
     const encoded = Buffer.from(`${username.value}:${password.value}`).toString(
       "base64",
@@ -5199,6 +5216,10 @@ async function resolveAuth(
       secretValues: [username.value, password.value, encoded],
     };
   }
+  recordCredentialFallback("prometheus-no-auth", {
+    name: "PROMETHEUS_BEARER_TOKEN",
+    provider: config.id,
+  });
   return emptyAuth();
 }
 
@@ -5216,14 +5237,21 @@ async function resolveHybridFallbackCredential(options: {
   args: ProviderApiRequestArgs;
 }): Promise<ProviderApiResolvedCredential | null> {
   if (!options.runtime.resolveCredential) return null;
-  return resolveOptionalCredential({
+  const credential = await resolveOptionalCredential({
     provider: options.config.id,
     workspaceProvider: options.auth.workspaceProvider,
     key: options.auth.key,
     ctx: options.ctx,
     runtime: options.runtime,
-    connectionId: options.args.connectionId,
+    connectionId: options.args.connectionId ?? null,
   });
+  if (credential?.value) {
+    recordCredentialFallback("provider-key-instead-of-oauth", {
+      name: credential.key,
+      provider: options.config.id,
+    });
+  }
+  return credential;
 }
 
 async function resolveAnyCredential(options: {
@@ -5233,10 +5261,26 @@ async function resolveAnyCredential(options: {
   ctx: CredentialContext;
   runtime: ProviderApiRuntimeOptions;
   connectionId?: string | null;
+  insteadOfOAuth?: boolean;
 }): Promise<ProviderApiResolvedCredential> {
   for (const key of options.keys) {
     const credential = await resolveOptionalCredential({ ...options, key });
-    if (credential?.value) return credential;
+    if (!credential?.value) continue;
+    if (options.insteadOfOAuth) {
+      recordCredentialFallback("provider-key-instead-of-oauth", {
+        name: credential.key,
+        provider: options.provider,
+      });
+    }
+    const primaryKey = options.keys[0];
+    if (primaryKey && key !== primaryKey) {
+      recordCredentialFallback("provider-secondary-key-name", {
+        name: primaryKey,
+        answeredBy: key,
+        provider: options.provider,
+      });
+    }
+    return credential;
   }
   const scopeGap = await describeGenericScopeGap(options.keys, options);
   if (options.workspaceProvider && !scopeGap) {
@@ -5572,6 +5616,12 @@ async function resolveOAuthBearerToken(options: {
   const account = requestedAccountId
     ? eligibleAccounts.find((entry) => entry.accountId === requestedAccountId)
     : eligibleAccounts[0];
+  if (!requestedAccountId && eligibleAccounts.length > 1) {
+    recordCredentialFallback("provider-first-oauth-account", {
+      name: options.auth.oauthProvider,
+      provider: options.auth.oauthProvider,
+    });
+  }
   if (
     !account &&
     options.auth.oauthProvider === "google_sheets" &&
@@ -5605,6 +5655,11 @@ async function resolveOAuthBearerToken(options: {
       (legacyExpiresAt > Date.now() + 60_000 ||
         (typeof legacyRefreshToken === "string" && legacyRefreshToken))
     ) {
+      recordCredentialFallback("google-sheets-legacy-account", {
+        name: "google_sheets",
+        answeredBy: "google",
+        provider: "google_sheets",
+      });
       let accessToken = legacyAccessToken;
       if (legacyExpiresAt <= Date.now() + 60_000) {
         try {

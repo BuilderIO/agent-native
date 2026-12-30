@@ -7,6 +7,11 @@ const mocks = vi.hoisted(() => ({
   rows: new Map<string, ResolvedSecretDetail>(),
   env: new Map<string, string>(),
   resolveSecret: vi.fn(),
+  recordCredentialFallback: vi.fn(),
+}));
+
+vi.mock("../credentials/fallback-telemetry.js", () => ({
+  recordCredentialFallback: mocks.recordCredentialFallback,
 }));
 
 vi.mock("./credential-provider.js", async (importOriginal) => {
@@ -57,6 +62,7 @@ describe("Gemini key aliases", () => {
     mocks.rows.clear();
     mocks.env.clear();
     mocks.resolveSecret.mockReset();
+    mocks.recordCredentialFallback.mockReset();
   });
 
   it("names the chat key as the one Gemini key", () => {
@@ -90,6 +96,10 @@ describe("Gemini key aliases", () => {
       key: LEGACY_GEMINI_API_KEY,
       source: "org",
     });
+    expect(mocks.recordCredentialFallback).toHaveBeenCalledWith(
+      "gemini-key-alias",
+      { name: GEMINI_API_KEY, answeredBy: LEGACY_GEMINI_API_KEY },
+    );
   });
 
   it("prefers the chat name when both are saved at the same scope", async () => {
@@ -100,6 +110,7 @@ describe("Gemini key aliases", () => {
     );
 
     await expect(resolveGeminiApiKey()).resolves.toBe("chat-key");
+    expect(mocks.recordCredentialFallback).not.toHaveBeenCalled();
   });
 
   it("ignores a corrupt lower-priority legacy workspace alias", async () => {

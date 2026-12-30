@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 import { OAuthError, OAuthErrorCode } from "@modelcontextprotocol/client";
 
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import {
   finishMcpOAuthAuthorization,
   getMcpOAuthConnectionState,
@@ -472,6 +473,7 @@ export async function getBuilderOAuthSession(
   access: { forceRefresh?: boolean; orgOnly?: boolean } = {},
 ): Promise<BuilderOAuthSession | null> {
   let missingRequiredScope = false;
+  let storedGrants = 0;
   let transientRefreshFailure: McpOAuthRefreshUnavailableError | null = null;
   for (const options of await resolveBuilderOAuthOptions(ownerEmail, orgId, {
     forUse: true,
@@ -483,6 +485,7 @@ export async function getBuilderOAuthSession(
       `${options.scope}:${options.scopeId}`,
     );
     if (stored === null) continue;
+    storedGrants += 1;
     let accessToken: string | null;
     try {
       accessToken = await getMcpOAuthAccessToken({
@@ -506,6 +509,11 @@ export async function getBuilderOAuthSession(
     if (requiredScope && !scopes.includes(requiredScope)) {
       missingRequiredScope = true;
       continue;
+    }
+    if (storedGrants > 1) {
+      recordCredentialFallback("builder-org-grant-after-personal", {
+        name: "builder",
+      });
     }
     return {
       accessToken,
@@ -851,6 +859,7 @@ export async function resolveBuilderOAuthRequestAccessState(input: {
       continue;
     }
     if (resolved.state.kind === "missing") continue;
+    const skippedStoredGrant = storedGrant && input.connectionId === undefined;
     storedGrant = true;
     if (
       resolved.state.kind === "malformed" &&
@@ -872,6 +881,11 @@ export async function resolveBuilderOAuthRequestAccessState(input: {
     if (!scopes.includes(input.requiredScope)) {
       unusable = true;
       continue;
+    }
+    if (skippedStoredGrant) {
+      recordCredentialFallback("builder-org-grant-after-personal", {
+        name: "builder",
+      });
     }
     return {
       kind: "available",

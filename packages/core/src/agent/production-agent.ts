@@ -95,6 +95,7 @@ import type {
 import { scrubLocationHash } from "../client/url-scrub.js";
 import { isReadOnlyShellCommand } from "../coding-tools/index.js";
 import type { AgentNativeHarnessSetting } from "../config.js";
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import {
   CredentialEndpointMismatchError,
   type CredentialProvenance,
@@ -910,18 +911,36 @@ async function getOwnerApiKeyDetailed(
           scope: ref.scope,
           scopeId: ref.scopeId,
         });
+        if (!fromSecrets?.value) continue;
         if (
-          fromSecrets?.value &&
-          !(await getProviderCredentialAuthFailure({
+          await getProviderCredentialAuthFailure({
             key: secretKey,
             value: fromSecrets.value,
-          }))
+          })
         ) {
-          return {
-            apiKey: fromSecrets.value,
-            credentialProvenance: { ...ref, source: "app_secrets" },
-          };
+          recordCredentialFallback("owner-key-rejected-skipped", {
+            name: storedKey,
+          });
+          continue;
         }
+        if (storedKey !== secretKey) {
+          recordCredentialFallback("gemini-key-alias", {
+            name: secretKey,
+            answeredBy: storedKey,
+          });
+        }
+        if (ref.scope === "workspace") {
+          recordCredentialFallback(
+            ref.scopeId.startsWith("solo:")
+              ? "solo-row"
+              : "legacy-workspace-row",
+            { name: secretKey },
+          );
+        }
+        return {
+          apiKey: fromSecrets.value,
+          credentialProvenance: { ...ref, source: "app_secrets" },
+        };
       }
     }
   } catch (error) {
@@ -938,6 +957,7 @@ async function getOwnerApiKeyDetailed(
       key &&
       !(await getProviderCredentialAuthFailure({ key: secretKey, value: key }))
     ) {
+      recordCredentialFallback("owner-key-legacy-setting", { name: secretKey });
       return {
         apiKey: key,
         credentialProvenance: {
@@ -958,6 +978,9 @@ async function getOwnerApiKeyDetailed(
           value: legacyKey,
         }))
       ) {
+        recordCredentialFallback("owner-key-legacy-setting", {
+          name: secretKey,
+        });
         return {
           apiKey: legacyKey,
           credentialProvenance: {

@@ -1,3 +1,4 @@
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import {
   resolveCredentialForScope,
   type CredentialContext,
@@ -280,6 +281,21 @@ async function readCandidate(
   return null;
 }
 
+function recordKeyAlias(
+  provider: string,
+  requestedKey: string,
+  answeredBy: string,
+): void {
+  if (requestedKey.trim().toUpperCase() === answeredBy.trim().toUpperCase()) {
+    return;
+  }
+  recordCredentialFallback("hubspot-key-alias", {
+    name: requestedKey,
+    answeredBy,
+    provider,
+  });
+}
+
 async function readFirstCredentialForRef({
   provider,
   requestedKey,
@@ -295,7 +311,13 @@ async function readFirstCredentialForRef({
     const candidates = credentialCandidatesForRef({ ...ref, key }, ctx);
     for (const candidate of candidates) {
       const hit = await readCandidate(candidate, ctx);
-      if (hit) return hit;
+      if (!hit) continue;
+      recordCredentialFallback("unmarked-connection-ref", {
+        name: requestedKey,
+        provider,
+      });
+      recordKeyAlias(provider, requestedKey, key);
+      return hit;
     }
   }
 
@@ -531,6 +553,7 @@ async function resolveInRequestContext(
             missingContextReason ??= outcome.reason;
           }
           if (outcome.status === "resolved") {
+            recordKeyAlias(provider, key, outcome.key);
             const hit: CredentialReadHit = {
               value: outcome.value,
               key: outcome.key,

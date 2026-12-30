@@ -1,3 +1,4 @@
+import { recordCredentialFallback } from "../../credentials/fallback-telemetry.js";
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
   AnStudioAccountError,
@@ -381,6 +382,11 @@ class BuilderEngine implements AgentEngine {
         : !hasStoredOAuth && creds.privateKey
           ? `Bearer ${creds.privateKey}`
           : null;
+    if (!studio && !oauthAccess && authHeader) {
+      recordCredentialFallback("builder-key-pair", {
+        name: "BUILDER_PRIVATE_KEY",
+      });
+    }
     const spaceId = studio ? studio.key.spaceId : creds.publicKey;
     const builderUserId = studio || oauthAccess ? undefined : creds.userId;
     const creditsLane =

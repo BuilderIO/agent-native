@@ -9,6 +9,7 @@ import {
   ProviderAuthenticationError,
 } from "../agent/engine/provider-auth-error.js";
 import { getAppConfig } from "../app-config/index.js";
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import { getDbExec, isLocalDatabase } from "../db/client.js";
 import { isTransientDatabaseError } from "../db/errors.js";
 import { AppSecretDecryptionError } from "../secrets/errors.js";
@@ -483,6 +484,11 @@ async function isCompleteBuilderConnection(
     privateKey: creds.privateKey,
     publicKey: creds.publicKey,
   });
+  if (failure) {
+    recordCredentialFallback("builder-rejected-pair-skipped", {
+      name: "BUILDER_PRIVATE_KEY",
+    });
+  }
   return !failure;
 }
 
@@ -1320,6 +1326,9 @@ export async function resolveBuilderCredentialsDetailed(
       ? await getBuilderCredentialAuthFailure({ privateKey, publicKey })
       : null;
   if (envFailure) {
+    recordCredentialFallback("builder-rejected-pair-skipped", {
+      name: "BUILDER_PRIVATE_KEY",
+    });
     return {
       privateKey: null,
       publicKey: null,
@@ -1435,7 +1444,13 @@ export async function resolveUsableBuilderGatewayDeployCredentials(): Promise<{
     key: BUILDER_GATEWAY_TOKEN_ENV_VAR,
     value: token,
   });
-  return failure ? null : { token, spaceId };
+  if (failure) {
+    recordCredentialFallback("builder-rejected-pair-skipped", {
+      name: BUILDER_GATEWAY_TOKEN_ENV_VAR,
+    });
+    return null;
+  }
+  return { token, spaceId };
 }
 
 export function isBuilderGatewayDeployConfigured(): boolean {
@@ -2457,6 +2472,14 @@ export async function resolveSecretPairs(
 
   const allowUserScope = options?.allowUserScope ?? true;
   const preferWorkspaceScope = options?.preferWorkspaceScope ?? false;
+  const noteAlternatePair = (keys: SecretPairKeys) => {
+    const primaryPair = keyPairs.at(0);
+    if (!primaryPair || keys === primaryPair) return;
+    recordCredentialFallback("alternate-client-pair", {
+      name: primaryPair[0],
+      answeredBy: keys[0],
+    });
+  };
   const readPair = async (
     keys: SecretPairKeys,
     scope: "user" | "org" | "workspace",
@@ -2475,12 +2498,15 @@ export async function resolveSecretPairs(
   ): Promise<[string, string] | null> => {
     for (const keys of keyPairs) {
       const pair = await readPair(keys, scope, scopeId);
-      if (pair) return pair;
+      if (!pair) continue;
+      noteAlternatePair(keys);
+      return pair;
     }
     return null;
   };
   const readEnvironmentPairs = (): [string, string] | null => {
-    for (const [firstKey, secondKey] of keyPairs) {
+    for (const keys of keyPairs) {
+      const [firstKey, secondKey] = keys;
       if (
         !canUseDeployCredentialFallbackForRequest(firstKey) ||
         !canUseDeployCredentialFallbackForRequest(secondKey)
@@ -2489,7 +2515,10 @@ export async function resolveSecretPairs(
       }
       const first = process.env[firstKey];
       const second = process.env[secondKey];
-      if (first && second) return [first, second];
+      if (!first || !second) continue;
+      noteAlternatePair(keys);
+      recordCredentialFallback("deploy-env", { name: firstKey });
+      return [first, second];
     }
     return null;
   };
@@ -2574,7 +2603,10 @@ export async function resolveSecretPairs(
           }
           if (access.every((result) => result.status === "allowed")) {
             const pair = await readPair(keys, scope, vaultOrgId);
-            if (pair) return pair;
+            if (!pair) continue;
+            noteAlternatePair(keys);
+            recordCredentialFallback("vault-org", { name: keys[0] });
+            return pair;
           }
         }
         return null;
@@ -2665,6 +2697,7 @@ async function readOrgScopedSecret(
         `[resolve-secret] key=${key} email=${email} orgId=${orgId} scope=workspace hit=true`,
       );
     }
+    recordCredentialFallback("legacy-workspace-row", { name: key });
     return {
       value: workspaceSecret.value,
       lookupFailed: false,
@@ -2795,7 +2828,10 @@ export async function resolveSecretDetailed(
           afterSharedChoice: true,
         };
       }
-      if (personal) return { ...personal, afterSharedChoice: true };
+      if (personal) {
+        recordCredentialFallback("credential-choice-other-side", { name: key });
+        return { ...personal, afterSharedChoice: true };
+      }
 
       // Solo-workspace fallback: always checked, even when an org id was found
       // above. A secret written before the user joined/created an org lives
@@ -2816,6 +2852,7 @@ export async function resolveSecretDetailed(
             `[resolve-secret] key=${key} email=${email} orgId=${orgId ?? "(none)"} scope=workspace-solo hit=true`,
           );
         }
+        recordCredentialFallback("solo-row", { name: key });
         return {
           value: soloWorkspaceSecret.value,
           lookupFailed: false,
@@ -2854,6 +2891,7 @@ export async function resolveSecretDetailed(
                 `[resolve-secret] key=${key} email=${email} vaultOrgId=${vaultOrgId} scope=org-vault hit=true`,
               );
             }
+            recordCredentialFallback("vault-org", { name: key });
             return {
               value: vaultOrgSecret.value,
               lookupFailed: false,
@@ -2868,6 +2906,7 @@ export async function resolveSecretDetailed(
                 `[resolve-secret] key=${key} email=${email} vaultOrgId=${vaultOrgId} scope=workspace-vault hit=true`,
               );
             }
+            recordCredentialFallback("vault-org", { name: key });
             return {
               value: vaultWorkspaceSecret.value,
               lookupFailed: false,
@@ -2912,11 +2951,15 @@ export async function resolveSecretDetailed(
     if (fallbackOrgId && !lookupFailed && (!envFallback || isEndpointLookup)) {
       try {
         const fromOrg = await readOrgScopedSecret(key, fallbackOrgId, email);
-        if (fromOrg) return { ...fromOrg, personalRunOrgFallback: true };
+        if (fromOrg) {
+          recordCredentialFallback("personal-run-org", { name: key });
+          return { ...fromOrg, personalRunOrgFallback: true };
+        }
       } catch (err) {
         return { value: null, lookupFailed: true, cause: err };
       }
     }
+    if (envFallback) recordCredentialFallback("deploy-env", { name: key });
     return {
       value: envFallback,
       lookupFailed,
@@ -2932,6 +2975,7 @@ export async function resolveSecretDetailed(
       `[resolve-secret] key=${key} email=(none) scope=env-anonymous hit=${!!value}`,
     );
   }
+  if (value) recordCredentialFallback("deploy-env", { name: key });
   return {
     value,
     lookupFailed: false,

@@ -3,6 +3,7 @@
  * and why they exist, are in `secrets/key-aliases.ts`.
  */
 
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { GEMINI_API_KEY, secretKeyNames } from "../secrets/key-aliases.js";
 import {
@@ -114,6 +115,13 @@ export async function resolveSecretWithAliasesDetailed(
   if (!best) {
     return { value: null, lookupFailed, ...(lookupFailed ? { cause } : {}) };
   }
+  const canonicalName = names[0];
+  if (canonicalName && best.name !== canonicalName) {
+    recordCredentialFallback("gemini-key-alias", {
+      name: canonicalName,
+      answeredBy: best.name,
+    });
+  }
   return {
     ...best.detail,
     key: best.name,
@@ -154,7 +162,14 @@ export function resolveGeminiApiKeyDetailed(options?: {
 export function readGeminiDeployCredentialEnv(): string | undefined {
   for (const name of secretKeyNames(GEMINI_API_KEY)) {
     const value = readDeployCredentialEnv(name);
-    if (value) return value;
+    if (!value) continue;
+    if (name !== GEMINI_API_KEY) {
+      recordCredentialFallback("gemini-key-alias", {
+        name: GEMINI_API_KEY,
+        answeredBy: name,
+      });
+    }
+    return value;
   }
   return undefined;
 }

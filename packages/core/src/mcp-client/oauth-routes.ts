@@ -12,6 +12,7 @@ import {
   type H3Event,
 } from "h3";
 
+import { recordCredentialFallback } from "../credentials/fallback-telemetry.js";
 import { T3_CODE_AGENTS_LAB } from "../labs/core-labs.js";
 import { getUserLabEnabled } from "../labs/store.js";
 import { mcpSettingsMessagesForLocale } from "../localization/mcp-settings-messages.js";
@@ -414,6 +415,12 @@ async function handleMcpOAuthStart(
         ).mcpOAuthBackToApp,
       },
     );
+  }
+  const startUrl = urlCheck.url;
+  if (managedMcpOAuthClientFor(startUrl) && !clientInformation) {
+    recordCredentialFallback("mcp-dynamic-registration", {
+      name: startUrl.origin,
+    });
   }
   // A pre-registered client has a fixed redirect URI on the shared workspace
   // callback. A dynamically registered client registers whatever URI this
