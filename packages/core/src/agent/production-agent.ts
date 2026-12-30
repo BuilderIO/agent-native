@@ -13665,10 +13665,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     if (!continuationReason || opts.signal.aborted) {
       return usage;
     }
-    if (
-      !resumeResumableErrorsInProcess &&
-      continuationReason === "run_timeout"
-    ) {
+    if (continuationReason === "run_timeout") {
       await opts.send({ type: "auto_continue", reason: continuationReason });
       return usage;
     }

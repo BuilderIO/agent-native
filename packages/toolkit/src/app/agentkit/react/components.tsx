@@ -4550,14 +4550,17 @@ function subagentStepTask(
   agentIds?: ReadonlySet<string>,
 ): AgentTask | undefined {
   const agent = agentId in thread.agents ? thread.agents[agentId] : undefined;
+  const ownsTask = (candidate: AgentTask) =>
+    candidate.assignedAgentId === agentId ||
+    (agentIds !== undefined &&
+      candidate.assignedAgentId !== undefined &&
+      agentIds.has(candidate.assignedAgentId));
   return Object.values(thread.tasks).find(
     (candidate) =>
       (agent?.activeTaskId !== undefined &&
-        candidate.id === agent.activeTaskId) ||
-      ((candidate.assignedAgentId === agentId ||
-        (agentIds !== undefined &&
-          candidate.assignedAgentId !== undefined &&
-          agentIds.has(candidate.assignedAgentId))) &&
+        candidate.id === agent.activeTaskId &&
+        (candidate.assignedAgentId === undefined || ownsTask(candidate))) ||
+      (ownsTask(candidate) &&
         (agent?.activeTaskId === undefined ||
           candidate.id === agent.activeTaskId)),
   );

@@ -255,13 +255,53 @@ function isPrivateTargetEndpoint(endpoint: string): boolean {
   }
 }
 
+const MAX_MCP_MINT_RESPONSE_BYTES = 64 * 1024;
+
+async function readResponseTextWithLimit(
+  response: Response,
+  maxBytes: number,
+): Promise<string> {
+  if (!response.body) {
+    const text = await response.text();
+    if (Buffer.byteLength(text, "utf8") > maxBytes) {
+      throw new Error(
+        `Target app MCP response exceeded ${maxBytes} byte limit.`,
+      );
+    }
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        throw new Error(
+          `Target app MCP response exceeded ${maxBytes} byte limit.`,
+        );
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, totalBytes).toString("utf8");
+}
+
 async function parseMcpJsonRpcResponse(
   response: Response,
 ): Promise<Record<string, unknown>> {
   const contentType = (
     response.headers.get("content-type") ?? ""
   ).toLowerCase();
-  const text = await response.text();
+  const text = await readResponseTextWithLimit(
+    response,
+    MAX_MCP_MINT_RESPONSE_BYTES,
+  );
   if (contentType.includes("text/event-stream")) {
     let lastPayload: Record<string, unknown> | undefined;
     for (const rawLine of text.split(/\r?\n/)) {

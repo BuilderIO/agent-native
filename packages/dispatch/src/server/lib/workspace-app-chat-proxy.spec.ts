@@ -1327,5 +1327,37 @@ describe("workspace app chat proxy", () => {
       expect(seenSignal?.aborted).toBe(true);
       expect(fetchImpl).toHaveBeenCalledTimes(1);
     });
+
+    it("cancels and rejects oversized MCP mint responses above the byte cap", async () => {
+      let cancelled = false;
+      const chunk = new Uint8Array(32 * 1024).fill(97);
+      const stream = new ReadableStream<Uint8Array>({
+        pull(controller) {
+          controller.enqueue(chunk);
+        },
+        cancel() {
+          cancelled = true;
+        },
+      });
+      const fetchImpl = vi.fn(async () => {
+        return new Response(stream, {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const response = await handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        ),
+      );
+      expect(response.status).toBe(502);
+      expect(cancelled).toBe(true);
+    });
   });
 });

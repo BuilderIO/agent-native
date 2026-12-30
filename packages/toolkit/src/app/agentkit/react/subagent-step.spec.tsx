@@ -748,6 +748,72 @@ describe("AgentSubagentStep", () => {
       ),
     ).toEqual(["Alpha", "Beta"]);
   });
+
+  it("does not attach another agent's task when two agents share the same activeTaskId", async () => {
+    const alpha = { id: "Alpha", kind: "agent" as const, label: "Alpha" };
+    const beta = { id: "Beta", kind: "agent" as const, label: "Beta" };
+    await render(
+      threadFrom([
+        { type: "run.started" },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-alpha",
+            name: "Alpha",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "1",
+            origin: alpha,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-alpha:paused:1",
+            kind: "paused",
+            agentId: "call-alpha",
+            scope: "external",
+            source: alpha,
+          },
+        },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-beta",
+            name: "Beta",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "1",
+            origin: beta,
+          },
+        },
+        {
+          type: "task.created",
+          task: {
+            id: "1",
+            title: "Beta only task",
+            status: "paused",
+            assignedAgentId: "call-beta",
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-beta:paused:2",
+            kind: "paused",
+            agentId: "call-beta",
+            scope: "external",
+            source: beta,
+          },
+        },
+      ]),
+    );
+
+    expect(steps()).toHaveLength(2);
+    const headers = steps().map((step) => header(step)?.textContent ?? "");
+    expect(headers[0]).not.toContain("Beta only task");
+    expect(headers[1]).toContain("Beta only task");
+  });
 });
 
 describe("AgentTaskGroup progress", () => {

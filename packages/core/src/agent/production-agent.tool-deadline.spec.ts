@@ -184,6 +184,80 @@ describe("tool deadline", () => {
     }
   });
 
+  it("hands off run_timeout even when resumeResumableErrorsInProcess is true instead of re-entering with an expired budget", async () => {
+    vi.useFakeTimers({ now: 3_000_000 });
+    try {
+      let modelCalls = 0;
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test",
+        supportedModels: ["test"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          modelCalls += 1;
+          yield {
+            type: "tool-call",
+            id: `call-${modelCalls}`,
+            name: "call-agent",
+            input: { agent: "team-pulse", message: "summarize standups" },
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      };
+
+      const callAgentAction = defineAction({
+        description: "Call peer agent",
+        readOnly: true,
+        schema: z.object({ agent: z.string(), message: z.string().optional() }),
+        run: async (_args, ctx?: ActionRunContext) => {
+          const targetTime = (ctx?.deadlineAt ?? Date.now()) - 1_500;
+          if (targetTime > Date.now()) vi.setSystemTime(targetTime);
+          return formatExistingTaskWaitInstruction(
+            "Team Pulse",
+            "task-remote-bg-1",
+            "team-pulse",
+          );
+        },
+      });
+
+      const events: AgentChatEvent[] = [];
+      await runAgentLoopWithMainChatInternalContinuations({
+        engine,
+        model: "test",
+        systemPrompt: "Test",
+        tools: [],
+        messages: [
+          {
+            role: "user",
+            content: [{ type: "text", text: "Summarize today's standups" }],
+          },
+        ],
+        actions: { "call-agent": callAgentAction as unknown as ActionEntry },
+        runSoftTimeoutMs: 40_000,
+        budgetStartedAt: 3_000_000,
+        resumeResumableErrorsInProcess: true,
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      expect(modelCalls).toBe(1);
+      expect(events.filter((e) => e.type === "tool_done")).toHaveLength(1);
+      expect(events.at(-1)).toEqual({
+        type: "auto_continue",
+        reason: "run_timeout",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("does not trigger slice auto_continue when call-agent pauses for user input-required", async () => {
     vi.useFakeTimers({ now: 2_000_000 });
     try {
