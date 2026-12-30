@@ -115,7 +115,7 @@ describe("getThreadMessages first load", () => {
     );
 
     let settled = false;
-    const pending = (getThreadMessages as any)(event).then(
+    const pending = getThreadMessages(event).then(
       (result: unknown) => {
         settled = true;
         return result;
