@@ -632,26 +632,6 @@
       "h": "dd89ddec49f8",
       "t": "Gravação local com o Cap e online com o Loom"
     },
-    "cmp:loom:add[3].scope": {
-      "h": "1b6639cec41b",
-      "t": "Clips local contra Loom online · Três rodadas em um Mac · 27 de dezembro de 2026"
-    },
-    "cmp:loom:add[3].summary": {
-      "h": "5f61168cc475",
-      "t": "Com o Clips rodando localmente, a gravação começou antes do que no Loom online, e depois que apertamos Parar, a gravação ficou pronta para assistir bem mais cedo."
-    },
-    "cmp:loom:add[3].method": {
-      "h": "a6d480f7b663",
-      "t": "Gravamos o mesmo relatório de exemplo animado no Chrome 159 em um Mac M4 de 16 GB rodando macOS 26.6.2, sem câmera nem microfone. Cronometramos de Share até a gravação começar, de Stop até o primeiro quadro em movimento, e de reabrir em uma nova aba até a reprodução. Alternamos quem ia primeiro. Vale o resultado do meio entre três execuções. Os tempos variaram menos de 13%. Usamos apenas recursos do plano gratuito durante o teste automático do Loom."
-    },
-    "cmp:loom:add[3].gn[Loom]": {
-      "h": "9acf7954450f",
-      "t": "O Clips é nosso. Seu servidor rodou no Mac de teste, então não houve espera pela internet. O Loom usou seu serviço online, e seu tempo de início inclui a contagem regressiva."
-    },
-    "cmp:loom:add[3].gn[Agent-Native Clips]": {
-      "h": "0cee2afab961",
-      "t": "A tabela principal mostra a nota de gravação em comparação com o Loom."
-    },
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."

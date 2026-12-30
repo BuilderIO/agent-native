@@ -3,9 +3,6 @@ import type { Trial } from "../store-fieldwork";
 const recordingNote =
   "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade covers recording, compared with Loom.";
 
-const localRecordingNote =
-  "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
-
 const summary =
   "Cap’s command-line tool exported a video much sooner than Clips. Clips made a smaller file. Both apps imported a video about equally fast.";
 export const videoPerformance = {
@@ -135,71 +132,6 @@ export const recordingTrial: Trial = {
           task: "Reopen the recording",
           ms: [4049.699458, 5637.668792, 3516.96075, 3568.804167, 3067.915667],
           rounds: [1, 2, 3, 4, 5],
-        },
-      ],
-    },
-  ],
-};
-
-const localRecordingSummary =
-  "With Clips running locally, recording started sooner than in online Loom, and after we pressed Stop, the recording was ready to watch much sooner.";
-
-export const localRecordingTrial: Trial = {
-  apart: true,
-  graded: true,
-  fullGroup: true,
-  platform: "mac",
-  scope:
-    "Local Clips against online Loom · Three rounds on one Mac · December 27, 2026",
-  summary: localRecordingSummary,
-  method:
-    "We recorded the same animated sample report in Chrome 159 on a 16 GB M4 Mac running macOS 26.6.2, without a camera or microphone. We timed from Share until recording started, from Stop until the first moving frame, and from reopening in a new tab until playback. We alternated which app went first. The middle of three runs counts. Times varied by less than 13%. We used only free-plan features during Loom’s automatic trial.",
-  gradeNotes: {
-    Loom: localRecordingNote,
-    "Agent-Native Clips":
-      "The main table shows the grade for recording against Loom.",
-  },
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#local-clips-and-online-loom-december-27-2026",
-  images: [],
-  runs: [
-    {
-      app: "Loom",
-      tasks: [
-        {
-          task: "Start recording",
-          ms: [4917.395125, 4968.708791, 4958.16375],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Stop and play the recording",
-          ms: [4989.273042, 5469.090917, 5372.211542],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Reopen the recording",
-          ms: [1852.166375, 1817.405041, 1822.230625],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "Agent-Native Clips",
-      tasks: [
-        {
-          task: "Start recording",
-          ms: [3442.420792, 3448.122458, 3451.110167],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Stop and play the recording",
-          ms: [2141.054333, 2126.578167, 2127.770459],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Reopen the recording",
-          ms: [764.509709, 797.393625, 703.039583],
-          rounds: [1, 2, 3],
         },
       ],
     },
