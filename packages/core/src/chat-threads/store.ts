@@ -95,7 +95,10 @@ const _threadDataLocks = new Map<string, Promise<unknown>>();
 const DEFAULT_THREAD_DATA_UPDATE_ATTEMPTS = 12;
 const THREAD_DATA_CONFLICT_BACKOFF_MS = 25;
 const MAX_QUEUED_RECEIPTS_TO_CHECK_FOR_RUN_BARRIER = 100;
-const getChatThreadsDb = createGetDb({ chatThreads, chatThreadShares });
+const getChatThreadsDb = createGetDb(
+  { chatThreads, chatThreadShares },
+  { frameworkStore: true },
+);
 
 export function withThreadDataLock<T>(
   threadId: string,
