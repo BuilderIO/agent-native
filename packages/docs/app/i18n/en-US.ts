@@ -4782,6 +4782,8 @@ const enUS = {
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
     retimingOpen:
       "We’re retiming how these apps open, so these speed grades may change.",
+    retimingPainting:
+      "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
     retimingSlides:
       "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
     retimingViewing:

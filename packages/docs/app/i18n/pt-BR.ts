@@ -4846,6 +4846,8 @@ const ptBR = {
       "Estamos medindo novamente como estes dois apps de fotos enviam fotos e criam álbuns, por isso estas notas de velocidade podem mudar.",
     retimingOpen:
       "Estamos medindo novamente como estes apps abrem, por isso estas notas de velocidade podem mudar.",
+    retimingPainting:
+      "Estamos cronometrando de novo o ArmorPaint contra o TextureCraft, então as notas de velocidade desse teste podem mudar.",
     retimingSlides:
       "Estamos cronometrando novamente como esses três apps de slides abrem apresentações, substituem imagens e exportam PDFs, então as notas de velocidade podem mudar.",
     retimingViewing:

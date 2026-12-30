@@ -4877,6 +4877,8 @@ const deDE = {
       "Wir messen neu, wie diese beiden Foto-Apps hochladen und Alben erstellen, daher können sich diese Tempo-Noten ändern.",
     retimingOpen:
       "Wir messen das Öffnen dieser Apps neu, daher können sich diese Tempo-Noten ändern.",
+    retimingPainting:
+      "Wir messen ArmorPaint gegen TextureCraft neu, deshalb können sich die Tempo-Noten aus diesem Test ändern.",
     retimingSlides:
       "Wir messen neu, wie schnell diese drei Präsentations-Apps Decks öffnen, Bilder ersetzen und PDFs exportieren. Die Geschwindigkeitsnoten können sich daher ändern.",
     retimingViewing:

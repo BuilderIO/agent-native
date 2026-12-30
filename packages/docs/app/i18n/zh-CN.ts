@@ -4557,6 +4557,8 @@ const zhCN = {
       "我们正在重新测量这两款照片应用上传和创建相册的时间，因此这些速度评分可能会变化。",
     retimingOpen:
       "我们正在重新测量这些应用的打开时间，因此这些速度评分可能会变化。",
+    retimingPainting:
+      "我们正在重新测试 ArmorPaint 与 TextureCraft 的速度，因此该测试得出的速度评级可能会改变。",
     retimingSlides:
       "我们正在重新测量这三款幻灯片应用打开文稿、替换图片和导出 PDF 的时间，因此速度评级可能会变化。",
     retimingViewing:
