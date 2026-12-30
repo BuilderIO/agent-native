@@ -168,6 +168,24 @@ describe("Gemini key aliases", () => {
     await expect(resolveGeminiApiKey()).resolves.toBe("chat-key");
   });
 
+  it("takes the chat name's personal key over a corrupt older name at the same rank", async () => {
+    mocks.rows.set(GEMINI_API_KEY, {
+      ...row("chat-key", "user", "a@example.com"),
+      afterSharedChoice: true,
+    });
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      value: null,
+      lookupFailed: true,
+      cause: new AppSecretDecryptionError({
+        scope: "user",
+        scopeId: "a@example.com",
+      }),
+      afterSharedChoice: true,
+    });
+
+    await expect(resolveGeminiApiKey()).resolves.toBe("chat-key");
+  });
+
   it("keeps an alias read failure without scope evidence blocking", async () => {
     mocks.rows.set(GEMINI_API_KEY, row("chat-key", "org", "org-1"));
     const cause = Object.assign(new Error("connection terminated"), {
