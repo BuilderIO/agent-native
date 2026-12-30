@@ -28,6 +28,7 @@ import {
 } from "./migration-runtime.js";
 import { retainRequestDbPoolScope } from "./request-pool-context.js";
 import { dbClientGeneration } from "./runtime-facts.js";
+import { DEFAULT_DB_SCHEMA, isValidDbSchemaName } from "./schema-name.js";
 
 const PLAIN_IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -129,17 +130,21 @@ async function loadSchemaSnapshot(
   try {
     const [columnRows, indexRows] = await Promise.all([
       client.execute(
-        `SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'`,
+        `SELECT table_schema, table_name, column_name
+         FROM information_schema.columns
+         WHERE table_schema NOT IN ('information_schema', 'drizzle')
+           AND table_schema NOT LIKE 'pg_%'`,
       ),
       client.execute(
-        `SELECT indexes.indexname
+        `SELECT indexes.schemaname, indexes.indexname
          FROM pg_indexes AS indexes
          JOIN pg_class AS index_class ON index_class.relname = indexes.indexname
          JOIN pg_namespace AS index_namespace
            ON index_namespace.oid = index_class.relnamespace
           AND index_namespace.nspname = indexes.schemaname
          JOIN pg_index AS index_state ON index_state.indexrelid = index_class.oid
-         WHERE indexes.schemaname = 'public'
+         WHERE indexes.schemaname NOT IN ('information_schema', 'drizzle')
+           AND indexes.schemaname NOT LIKE 'pg_%'
            AND index_state.indisvalid
            AND index_state.indisready`,
       ),
@@ -152,16 +157,22 @@ async function loadSchemaSnapshot(
     const tables = new Set<string>();
     const columns = new Set<string>();
     for (const row of columnData) {
+      const schema = (
+        stringifyValue(row.table_schema ?? "") || DEFAULT_DB_SCHEMA
+      ).toLowerCase();
       const table = stringifyValue(row.table_name ?? "").toLowerCase();
       const column = stringifyValue(row.column_name ?? "").toLowerCase();
       if (!table) continue;
-      tables.add(table);
-      if (column) columns.add(`${table}.${column}`);
+      tables.add(`${schema}.${table}`);
+      if (column) columns.add(`${schema}.${table}.${column}`);
     }
     const indexes = new Set<string>();
     for (const row of indexData) {
+      const schema = (
+        stringifyValue(row.schemaname ?? "") || DEFAULT_DB_SCHEMA
+      ).toLowerCase();
       const name = stringifyValue(row.indexname ?? "").toLowerCase();
-      if (name) indexes.add(name);
+      if (name) indexes.add(`${schema}.${name}`);
     }
     return { tables, columns, indexes };
   } catch {
@@ -224,26 +235,32 @@ async function snapshotHas(
 export async function pgTableExists(
   table: string,
   injectedClient?: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<boolean | undefined> {
-  if (!PLAIN_IDENTIFIER.test(table)) {
+  if (!PLAIN_IDENTIFIER.test(table) || !isValidDbSchemaName(schema)) {
     return false;
   }
   if (schemaEnsureDisabled()) return true;
   const client = injectedClient ?? getDbExec();
-  const cached = await snapshotHas("table", table, client, !!injectedClient);
+  const cached = await snapshotHas(
+    "table",
+    `${schema}.${table}`,
+    client,
+    !!injectedClient,
+  );
   if (cached !== undefined) return cached;
   try {
     const { rows } = await client.execute({
       sql: `SELECT 1 FROM information_schema.tables
-            WHERE table_schema = 'public' AND table_name = ? LIMIT 1`,
-      args: [table],
+            WHERE table_schema = ? AND table_name = ? LIMIT 1`,
+      args: [schema, table],
     });
     return rows.length > 0;
   } catch (err) {
     const code = probeDiagnosticCode(err) ?? "unknown";
     warnOnce(
-      `probe-unreadable:${table}:${code}`,
-      `[db] schema probe unreadable for table "${table}" (code: ${code})`,
+      `probe-unreadable:${schema}.${table}:${code}`,
+      `[db] schema probe unreadable for table "${schema}.${table}" (code: ${code})`,
     );
     // coercion-ok: undefined is a typed unreadable state; callers throw rather
     // than issuing DDL against an unverified schema.
@@ -257,15 +274,20 @@ export async function pgColumnExists(
   table: string,
   column: string,
   injectedClient?: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<boolean | undefined> {
-  if (!PLAIN_IDENTIFIER.test(table) || !PLAIN_IDENTIFIER.test(column)) {
+  if (
+    !PLAIN_IDENTIFIER.test(table) ||
+    !PLAIN_IDENTIFIER.test(column) ||
+    !isValidDbSchemaName(schema)
+  ) {
     return false;
   }
   if (schemaEnsureDisabled()) return true;
   const client = injectedClient ?? getDbExec();
   const cached = await snapshotHas(
     "column",
-    `${table}.${column}`,
+    `${schema}.${table}.${column}`,
     client,
     !!injectedClient,
   );
@@ -273,9 +295,9 @@ export async function pgColumnExists(
   try {
     const { rows } = await client.execute({
       sql: `SELECT 1 FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = ? AND column_name = ?
+            WHERE table_schema = ? AND table_name = ? AND column_name = ?
             LIMIT 1`,
-      args: [table, column],
+      args: [schema, table, column],
     });
     return rows.length > 0;
   } catch {
@@ -288,15 +310,16 @@ export async function pgColumnExists(
 export async function pgIndexExists(
   indexName: string,
   injectedClient?: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<boolean | undefined> {
-  if (!PLAIN_IDENTIFIER.test(indexName)) {
+  if (!PLAIN_IDENTIFIER.test(indexName) || !isValidDbSchemaName(schema)) {
     return false;
   }
   if (schemaEnsureDisabled()) return true;
   const client = injectedClient ?? getDbExec();
   const cached = await snapshotHas(
     "index",
-    indexName,
+    `${schema}.${indexName}`,
     client,
     !!injectedClient,
   );
@@ -312,12 +335,12 @@ export async function pgIndexExists(
              AND index_namespace.nspname = indexes.schemaname
             JOIN pg_index AS index_state
               ON index_state.indexrelid = index_class.oid
-            WHERE indexes.schemaname = 'public'
+            WHERE indexes.schemaname = ?
               AND indexes.indexname = ?
               AND index_state.indisvalid
               AND index_state.indisready
             LIMIT 1`,
-      args: [indexName],
+      args: [schema, indexName],
     });
     return rows.length > 0;
   } catch {
@@ -446,10 +469,13 @@ async function assertExistingTableMatches(
   table: string,
   createSql: string,
   injectedClient?: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<void> {
   const missing: string[] = [];
   for (const column of requiredColumnsOf(createSql)) {
-    if ((await pgColumnExists(table, column, injectedClient)) === false) {
+    if (
+      (await pgColumnExists(table, column, injectedClient, schema)) === false
+    ) {
       missing.push(column);
     }
   }
@@ -462,22 +488,28 @@ export async function ensureTableExists(
   options: {
     lockTimeout?: string;
     injectedClient?: DbExec;
+    schema?: string;
   } = {},
 ): Promise<boolean> {
+  const schema = options.schema ?? DEFAULT_DB_SCHEMA;
   return ensureSchemaObject({
     probe: async () => {
-      const exists = await pgTableExists(table, options.injectedClient);
+      const exists = await pgTableExists(table, options.injectedClient, schema);
       if (exists === true) {
         await assertExistingTableMatches(
           table,
           createSql,
           options.injectedClient,
+          schema,
         );
       }
       return exists;
     },
     ddl: createSql,
-    label: `table ${table}`,
+    label:
+      schema !== DEFAULT_DB_SCHEMA
+        ? `table ${schema}.${table}`
+        : `table ${table}`,
     lockTimeout: options.lockTimeout,
     injectedClient: options.injectedClient,
   });
@@ -487,12 +519,20 @@ export async function ensureColumnExists(
   table: string,
   column: string,
   addColumnSql: string,
-  options: { lockTimeout?: string; injectedClient?: DbExec } = {},
+  options: {
+    lockTimeout?: string;
+    injectedClient?: DbExec;
+    schema?: string;
+  } = {},
 ): Promise<boolean> {
+  const schema = options.schema ?? DEFAULT_DB_SCHEMA;
   return ensureSchemaObject({
-    probe: () => pgColumnExists(table, column, options.injectedClient),
+    probe: () => pgColumnExists(table, column, options.injectedClient, schema),
     ddl: addColumnSql,
-    label: `column ${table}.${column}`,
+    label:
+      schema !== DEFAULT_DB_SCHEMA
+        ? `column ${schema}.${table}.${column}`
+        : `column ${table}.${column}`,
     lockTimeout: options.lockTimeout,
     injectedClient: options.injectedClient,
   });
@@ -501,27 +541,33 @@ export async function ensureColumnExists(
 async function dropInvalidIndex(
   indexName: string,
   client: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<void> {
-  if (!PLAIN_IDENTIFIER.test(indexName)) return;
+  if (!PLAIN_IDENTIFIER.test(indexName) || !isValidDbSchemaName(schema)) return;
   const { rows } = await client.execute({
     sql: `SELECT 1
           FROM pg_class AS index_class
           JOIN pg_namespace AS index_namespace
             ON index_namespace.oid = index_class.relnamespace
-           AND index_namespace.nspname = 'public'
+           AND index_namespace.nspname = ?
           JOIN pg_index AS index_state
             ON index_state.indexrelid = index_class.oid
           WHERE index_class.relname = ?
             AND NOT index_state.indisvalid
           LIMIT 1`,
-    args: [indexName],
+    args: [schema, indexName],
   });
   if (rows.length === 0) return;
+  const qualifiedIndex =
+    schema !== DEFAULT_DB_SCHEMA
+      ? `"${schema}"."${indexName}"`
+      : `"${indexName}"`;
   console.warn(
-    `[db] dropping INVALID index "${indexName}" so it can be rebuilt; ` +
+    `[db] dropping INVALID index ${qualifiedIndex} so it can be rebuilt; ` +
       `a previous CREATE INDEX left it unusable.`,
   );
-  await client.execute(`DROP INDEX IF EXISTS "${indexName}"`);
+  // raw-sql-ok: schema validated by isValidDbSchemaName and indexName by PLAIN_IDENTIFIER
+  await client.execute(`DROP INDEX IF EXISTS ${qualifiedIndex}`);
   invalidateSchemaSnapshot(client);
 }
 
@@ -532,18 +578,23 @@ export async function ensureIndexExists(
     lockTimeout?: string;
     timeoutMs?: number;
     injectedClient?: DbExec;
+    schema?: string;
   } = {},
 ): Promise<boolean> {
+  const schema = options.schema ?? DEFAULT_DB_SCHEMA;
   if (!schemaEnsureDisabled()) {
     const client = options.injectedClient ?? getDbExec();
     await withLegacyServerlessSchemaDdl(() =>
-      dropInvalidIndex(indexName, client),
+      dropInvalidIndex(indexName, client, schema),
     );
   }
   return ensureSchemaObject({
-    probe: () => pgIndexExists(indexName, options.injectedClient),
+    probe: () => pgIndexExists(indexName, options.injectedClient, schema),
     ddl: createIndexSql,
-    label: `index ${indexName}`,
+    label:
+      schema !== DEFAULT_DB_SCHEMA
+        ? `index ${schema}.${indexName}`
+        : `index ${indexName}`,
     lockTimeout: options.lockTimeout,
     timeoutMs: options.timeoutMs,
     injectedClient: options.injectedClient,
@@ -564,11 +615,13 @@ export async function ensureIndexExistsConcurrently(
   createIndexSql: string,
   options: {
     injectedClient?: DbExec;
+    schema?: string;
   } = {},
 ): Promise<boolean> {
   if (schemaEnsureDisabled()) return false;
+  const schema = options.schema ?? DEFAULT_DB_SCHEMA;
   const client = options.injectedClient ?? getDbExec();
-  const initiallyExists = await pgIndexExists(indexName, client);
+  const initiallyExists = await pgIndexExists(indexName, client, schema);
   if (initiallyExists === true) return false;
   if (initiallyExists === undefined) {
     throw new Error(
@@ -577,12 +630,12 @@ export async function ensureIndexExistsConcurrently(
   }
 
   await withLegacyServerlessSchemaDdl(() =>
-    dropInvalidIndex(indexName, client),
+    dropInvalidIndex(indexName, client, schema),
   );
 
   await withLegacyServerlessSchemaDdl(() => client.execute(createIndexSql));
   invalidateSchemaSnapshot(client);
-  const existsAfterCreate = await pgIndexExists(indexName, client);
+  const existsAfterCreate = await pgIndexExists(indexName, client, schema);
   if (existsAfterCreate !== true) {
     throw new Error(
       `ensureIndexExistsConcurrently: index "${indexName}" is still missing after CREATE INDEX CONCURRENTLY`,

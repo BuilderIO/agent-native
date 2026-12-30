@@ -7,6 +7,7 @@ import {
   isProductionServerlessFunctionRuntime,
 } from "./migration-runtime.js";
 import { isRecordingStoreMigration } from "./runtime-facts.js";
+import { DEFAULT_DB_SCHEMA, isValidDbSchemaName } from "./schema-name.js";
 
 const PLAIN_IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -39,6 +40,7 @@ export async function widenIntColumnsToBigInt(
   table: string,
   columns: string[],
   injectedClient?: DbExec,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<void> {
   if (
     columns.length === 0 ||
@@ -50,14 +52,14 @@ export async function widenIntColumnsToBigInt(
   ) {
     return;
   }
-  if (!PLAIN_IDENTIFIER.test(table)) return;
+  if (!PLAIN_IDENTIFIER.test(table) || !isValidDbSchemaName(schema)) return;
   const client = injectedClient ?? getDbExec();
   let int4Columns: Set<string>;
   try {
     const { rows } = await client.execute({
       sql: `SELECT column_name FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = ? AND data_type = 'integer'`,
-      args: [table],
+            WHERE table_schema = ? AND table_name = ? AND data_type = 'integer'`,
+      args: [schema, table],
     });
     int4Columns = new Set(rows.map((r) => String(r.column_name)));
   } catch (err) {
@@ -67,11 +69,14 @@ export async function widenIntColumnsToBigInt(
     }
     return;
   }
+  const targetTable =
+    schema !== DEFAULT_DB_SCHEMA ? `"${schema}"."${table}"` : table;
   for (const col of columns) {
     if (!int4Columns.has(col) || !PLAIN_IDENTIFIER.test(col)) continue;
     try {
+      // raw-sql-ok: schema validated by isValidDbSchemaName, table and col by PLAIN_IDENTIFIER
       await client.execute(
-        `ALTER TABLE ${table} ALTER COLUMN ${col} TYPE BIGINT`,
+        `ALTER TABLE ${targetTable} ALTER COLUMN ${col} TYPE BIGINT`,
       );
     } catch (err) {
       if (isMigrationAuthorizedRuntime() || isRecordingStoreMigration()) {

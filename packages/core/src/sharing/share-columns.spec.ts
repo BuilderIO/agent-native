@@ -70,4 +70,23 @@ describe("ensureSharesTableColumns", () => {
     expect(() => sharesTableMigrationSql("bad name;")).toThrow();
     await pg.close();
   });
+
+  it("adds notified_at to share tables inside dedicated app schemas", async () => {
+    const { pg, exec } = await createDb();
+    await pg.exec(`CREATE SCHEMA "app_crm"`);
+    await pg.exec(OLD_SHARES(`"app_crm"."deal_shares"`));
+    expect(await ensureSharesTableColumns({ injectedClient: exec })).toBe(1);
+    const { rows } = await pg.query(
+      `SELECT column_name FROM information_schema.columns WHERE table_schema = 'app_crm' AND table_name = 'deal_shares'`,
+    );
+    expect(
+      (rows as { column_name: string }[]).map((r) => r.column_name),
+    ).toContain("notified_at");
+    expect(
+      sharesTableMigrationSql("deal_shares", { schema: "app_crm" }),
+    ).toEqual([
+      'ALTER TABLE "app_crm"."deal_shares" ADD COLUMN IF NOT EXISTS "notified_at" TEXT',
+    ]);
+    await pg.close();
+  });
 });

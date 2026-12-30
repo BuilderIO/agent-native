@@ -9,6 +9,7 @@ import {
   isLocalDatabase,
   type DbExec,
 } from "./client.js";
+import { DEFAULT_DB_SCHEMA } from "./schema-name.js";
 
 export interface DatabaseRuntimeFingerprint {
   configured: boolean;
@@ -301,10 +302,12 @@ const SCHEMA_HEALTH_MEMO_MS = 5_000;
 // a hard-coded list is deliberate: the list differs per template, and a
 // hard-coded one silently stops covering the next app that adds its own ledger —
 // which is exactly the blind spot that let a publish ship ahead of its ledger.
-const LEDGER_DISCOVERY_SQL = `select table_name from information_schema.columns
-  where table_schema = 'public' and column_name = 'version'
+const LEDGER_DISCOVERY_SQL = `select table_schema, table_name from information_schema.columns
+  where table_schema not in ('information_schema', 'drizzle')
+    and table_schema not like 'pg_%'
+    and column_name = 'version'
     and (table_name like '%_migrations' or table_name like '%_migration' or table_name = 'schema_migrations')
-  order by table_name`;
+  order by table_schema, table_name`;
 const INVALID_INDEXES_SQL = `select count(*)::int as n from pg_index where not indisvalid`;
 // A migration takes an exclusive/advisory lock; a waiting lock means one is
 // live. This is a whole-database read, so it is reported as a number, never
@@ -334,20 +337,37 @@ export async function readMigrationSchemaClause(
   };
   try {
     const found = await exec.execute(LEDGER_DISCOVERY_SQL);
-    const names = found.rows
-      .map((row) => String((row as { table_name?: unknown }).table_name ?? ""))
-      .filter((name) => /^[a-z0-9_]+$/i.test(name));
-    for (const table of names) {
-      // raw-sql-ok: ledger names come from the catalog and match /^[a-z0-9_]+$/
+    const ledgers = found.rows
+      .map((row) => {
+        const record = row as {
+          table_schema?: unknown;
+          table_name?: unknown;
+        };
+        const schema =
+          record.table_schema === undefined || record.table_schema === null
+            ? DEFAULT_DB_SCHEMA
+            : String(record.table_schema);
+        const table = String(record.table_name ?? "");
+        return { schema, table };
+      })
+      .filter(
+        ({ schema, table }) =>
+          /^[a-z0-9_]+$/i.test(schema) && /^[a-z0-9_]+$/i.test(table),
+      );
+    for (const { schema, table } of ledgers) {
+      const qualified =
+        schema !== DEFAULT_DB_SCHEMA ? `"${schema}"."${table}"` : `"${table}"`;
+      const label = schema !== DEFAULT_DB_SCHEMA ? `${schema}.${table}` : table;
+      // raw-sql-ok: schema and ledger names come from the catalog and match /^[a-z0-9_]+$/i
       const res = await exec.execute(
-        `select count(*)::int as rows, max(version) as max_version from "${table}"`,
+        `select count(*)::int as rows, max(version) as max_version from ${qualified}`,
       );
       const row = (res.rows[0] ?? {}) as {
         rows?: unknown;
         max_version?: unknown;
       };
       clause.ledgers.push({
-        table,
+        table: label,
         rows: Number(row.rows ?? 0),
         maxVersion:
           row.max_version === null || row.max_version === undefined

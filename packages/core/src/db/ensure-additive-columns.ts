@@ -268,15 +268,21 @@ export async function ensureAdditiveColumns(
   }
 
   for (const config of declaredTables) {
+    const schemaName = config.schema || "public";
     const tableName = config.name;
+    const targetTable =
+      schemaName !== "public"
+        ? `${quoteIdent(schemaName)}.${quoteIdent(tableName)}`
+        : quoteIdent(tableName);
     let liveColumns: Set<string> | null;
     try {
-      liveColumns =
-        postgresColumns?.get(`${config.schema || "public"}.${tableName}`) ??
-        null;
+      liveColumns = postgresColumns?.get(`${schemaName}.${tableName}`) ?? null;
     } catch (err) {
       result.errors.push({
-        column: `${tableName}.*`,
+        column:
+          schemaName !== "public"
+            ? `${schemaName}.${tableName}.*`
+            : `${tableName}.*`,
         error: describeSchemaDriftError(err),
       });
       continue;
@@ -289,7 +295,10 @@ export async function ensureAdditiveColumns(
       if (!columnName || !PLAIN_IDENTIFIER.test(columnName)) continue;
       if (liveColumns.has(columnName)) continue;
 
-      const label = `${tableName}.${columnName}`;
+      const label =
+        schemaName !== "public"
+          ? `${schemaName}.${tableName}.${columnName}`
+          : `${tableName}.${columnName}`;
       const sqlType = safeSQLType(column, label, logger);
       if (!sqlType) {
         result.skipped.push({
@@ -319,7 +328,7 @@ export async function ensureAdditiveColumns(
 
       const defaultClause =
         defaultLiteral != null ? ` DEFAULT ${defaultLiteral}` : "";
-      const ddl = `ALTER TABLE ${quoteIdent(tableName)} ADD COLUMN ${quoteIdent(columnName)} ${sqlType}${defaultClause}${notNullClause}`;
+      const ddl = `ALTER TABLE ${targetTable} ADD COLUMN ${quoteIdent(columnName)} ${sqlType}${defaultClause}${notNullClause}`;
 
       try {
         await db.execute(ddl);

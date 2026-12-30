@@ -404,4 +404,45 @@ describe("ensureAdditiveColumns", () => {
       ),
     ).toBe(true);
   });
+
+  it("qualifies ALTER TABLE when a Drizzle table lives in a dedicated app schema", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+    const { pgSchema, text } = await import("drizzle-orm/pg-core");
+    const { ensureAdditiveColumns } =
+      await import("./ensure-additive-columns.js");
+    const appSchema = pgSchema("app_forms");
+    const appForms = appSchema.table("forms", {
+      id: text("id").primaryKey(),
+      description: text("description"),
+    });
+    const calls: string[] = [];
+    const client = {
+      execute: async (stmt: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof stmt === "string" ? stmt : stmt.sql;
+        calls.push(sql);
+        if (/information_schema\.columns/i.test(sql)) {
+          return {
+            rows: [
+              {
+                table_schema: "app_forms",
+                table_name: "forms",
+                column_name: "id",
+              },
+            ],
+            rowsAffected: 0,
+          };
+        }
+        return { rows: [], rowsAffected: 0 };
+      },
+    };
+
+    const result = await ensureAdditiveColumns({
+      db: client,
+      tables: [appForms],
+    });
+    expect(result.applied).toEqual(["app_forms.forms.description"]);
+    expect(calls).toContain(
+      'ALTER TABLE "app_forms"."forms" ADD COLUMN "description" text',
+    );
+  });
 });

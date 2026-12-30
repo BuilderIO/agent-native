@@ -189,12 +189,33 @@ async function catalogHas(
   }
 }
 
+import {
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+} from "../db/schema-name.js";
+
 /** Where a registered resource lives, for generating its triggers. */
 export interface ResourceChangeSource {
   app: string;
   resourceType: string;
   table: string;
   idColumn: string;
+  schema?: string;
+}
+
+function resolveSourceSchema(source: ResourceChangeSource): string {
+  return source.schema
+    ? assertValidDbSchemaName(source.schema)
+    : DEFAULT_DB_SCHEMA;
+}
+
+function qualifiedSourceTable(
+  source: ResourceChangeSource,
+  table: string,
+): string {
+  const schema = resolveSourceSchema(source);
+  // raw-sql-ok: schema passed assertValidDbSchemaName and table passed assertIdentifier
+  return schema !== DEFAULT_DB_SCHEMA ? `"${schema}"."${table}"` : `"${table}"`;
 }
 
 const IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -239,10 +260,15 @@ function shortHash(value: string): string {
  */
 export function resourceChangeTriggerNames(source: ResourceChangeSource) {
   const table = assertIdentifier(source.table, "Resource table");
+  const schema = resolveSourceSchema(source);
   const app = assertResourceKey(source.app, "App");
   const type = assertResourceKey(source.resourceType, "Resource type");
   const readable = `an_rc_${table}__${type.replace(/-/g, "_")}`.slice(0, 42);
-  const base = `${readable}_${shortHash(`${app}\u0000${table}\u0000${type}`)}`;
+  const hashKey =
+    schema !== DEFAULT_DB_SCHEMA
+      ? `${app}\u0000${schema}.${table}\u0000${type}`
+      : `${app}\u0000${table}\u0000${type}`;
+  const base = `${readable}_${shortHash(hashKey)}`;
   return {
     function: base,
     insertDeleteTrigger: `${base}_iud`,
@@ -268,6 +294,7 @@ export function resourceChangeTriggerSql(
   source: ResourceChangeSource,
 ): string[] {
   const table = assertIdentifier(source.table, "Resource table");
+  const targetTable = qualifiedSourceTable(source, table);
   const id = assertIdentifier(source.idColumn, "Resource id column");
   const app = assertResourceKey(source.app, "App");
   const type = assertResourceKey(source.resourceType, "Resource type");
@@ -279,7 +306,7 @@ export function resourceChangeTriggerSql(
     `CREATE OR REPLACE FUNCTION "${names.function}"() RETURNS trigger LANGUAGE plpgsql AS $an_rc$
 BEGIN
   IF TG_OP = 'TRUNCATE' THEN
-    PERFORM ${changed("truncated", "delete")} FROM "${table}" AS truncated;
+    PERFORM ${changed("truncated", "delete")} FROM ${targetTable} AS truncated;
   ELSIF TG_OP = 'INSERT' THEN
     PERFORM ${changed("NEW", "insert")};
   ELSIF TG_OP = 'DELETE' THEN
@@ -293,10 +320,10 @@ BEGIN
   RETURN NULL;
 END
 $an_rc$`,
-    `CREATE OR REPLACE TRIGGER "${names.insertDeleteTrigger}" AFTER INSERT OR DELETE ON "${table}" FOR EACH ROW EXECUTE FUNCTION "${names.function}"()`,
-    `CREATE OR REPLACE TRIGGER "${names.updateTrigger}" AFTER UPDATE ON "${table}" FOR EACH ROW WHEN (OLD *<> NEW) EXECUTE FUNCTION "${names.function}"()`,
+    `CREATE OR REPLACE TRIGGER "${names.insertDeleteTrigger}" AFTER INSERT OR DELETE ON ${targetTable} FOR EACH ROW EXECUTE FUNCTION "${names.function}"()`,
+    `CREATE OR REPLACE TRIGGER "${names.updateTrigger}" AFTER UPDATE ON ${targetTable} FOR EACH ROW WHEN (OLD *<> NEW) EXECUTE FUNCTION "${names.function}"()`,
     // guard:allow-destructive-ddl — fires on TRUNCATE; it never truncates
-    `CREATE OR REPLACE TRIGGER "${names.truncateTrigger}" BEFORE TRUNCATE ON "${table}" FOR EACH STATEMENT EXECUTE FUNCTION "${names.function}"()`,
+    `CREATE OR REPLACE TRIGGER "${names.truncateTrigger}" BEFORE TRUNCATE ON ${targetTable} FOR EACH STATEMENT EXECUTE FUNCTION "${names.function}"()`,
   ];
 }
 
@@ -354,14 +381,16 @@ export async function resourceChangeCaptureInstalled(
   source: ResourceChangeSource,
 ): Promise<boolean> {
   const names = resourceChangeTriggerNames(source);
+  const schema = resolveSourceSchema(source);
   const { rows } = await exec.execute({
     sql: `SELECT t.tgname
           FROM pg_trigger t
           JOIN pg_class c ON c.oid = t.tgrelid
           JOIN pg_namespace n ON n.oid = c.relnamespace
-          WHERE n.nspname = 'public' AND c.relname = ? AND t.tgname IN (?, ?, ?)
+          WHERE n.nspname = ? AND c.relname = ? AND t.tgname IN (?, ?, ?)
             AND NOT t.tgisinternal AND t.tgenabled IN ('O', 'A')`,
     args: [
+      schema,
       source.table,
       names.insertDeleteTrigger,
       names.updateTrigger,
@@ -654,12 +683,14 @@ export async function enqueueAllResourceChanges(
   reason: string,
 ): Promise<string> {
   const table = assertIdentifier(source.table, "Resource table");
+  const targetTable = qualifiedSourceTable(source, table);
   const id = assertIdentifier(source.idColumn, "Resource id column");
   // As in the producer function, the replacement seq is taken after the
   // row lock, so it is newer than any change a writer committed meanwhile.
+  // raw-sql-ok: targetTable and id passed identifier validation
   await exec.execute({
     sql: `INSERT INTO ${RESOURCE_CHANGES_TABLE} (consumer, app, resource_type, resource_id, reason, seq)
-          SELECT ?, ?, ?, "${id}"::text, ?, nextval('${RESOURCE_CHANGE_SEQUENCE}') FROM "${table}"
+          SELECT ?, ?, ?, "${id}"::text, ?, nextval('${RESOURCE_CHANGE_SEQUENCE}') FROM ${targetTable}
           ON CONFLICT (consumer, app, resource_type, resource_id) DO UPDATE SET
             reason = EXCLUDED.reason,
             seq = nextval('${RESOURCE_CHANGE_SEQUENCE}'),

@@ -126,4 +126,14 @@ describe("widenIntColumnsToBigInt", () => {
       widenIntColumnsToBigInt("agent_runs", ["started_at"], throwing),
     ).resolves.toBeUndefined();
   });
+
+  it("qualifies ALTER TABLE when targeting a dedicated app schema", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+    const { widenIntColumnsToBigInt } = await import("./widen-columns.js");
+    const { client, calls } = fakeClient(["created_at"]);
+    await widenIntColumnsToBigInt("deals", ["created_at"], client, "app_crm");
+    expect(calls).toContain(
+      'ALTER TABLE "app_crm"."deals" ALTER COLUMN created_at TYPE BIGINT',
+    );
+  });
 });

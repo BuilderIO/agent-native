@@ -1,8 +1,17 @@
 import { getAppConfig } from "../app-config/index.js";
 import { type DbExec } from "../db/client.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import { getSetting, mutateSetting } from "../settings/store.js";
 
 export const DATABASE_IDENTITY_SETTING_KEY = "framework.database_identity";
+
+export function databaseIdentitySettingKey(
+  schema: string = getAppConfig().database.schema,
+): string {
+  return schema !== DEFAULT_DB_SCHEMA
+    ? `${DATABASE_IDENTITY_SETTING_KEY}:${schema}`
+    : DATABASE_IDENTITY_SETTING_KEY;
+}
 
 export interface DatabaseIdentityRecord {
   app: string;
@@ -55,12 +64,13 @@ export async function recordDatabaseIdentity(): Promise<DatabaseIdentityRecordRe
     return { state: "skipped", reason: "no-app-identity" };
   }
   const recordedAt = new Date().toISOString();
-  const stored = await mutateSetting(DATABASE_IDENTITY_SETTING_KEY, (current) =>
+  const key = databaseIdentitySettingKey();
+  const stored = await mutateSetting(key, (current) =>
     isDatabaseIdentityRecord(current) ? current : { app, recordedAt },
   );
   if (!isDatabaseIdentityRecord(stored)) {
     throw new Error(
-      `[database-identity] value at ${DATABASE_IDENTITY_SETTING_KEY} is malformed: ${JSON.stringify(stored)}`,
+      `[database-identity] value at ${key} is malformed: ${JSON.stringify(stored)}`,
     );
   }
   if (stored.app !== app) {
@@ -73,11 +83,11 @@ export async function recordDatabaseIdentity(): Promise<DatabaseIdentityRecordRe
 
 async function readRawViaExec(
   exec: DbExec,
+  key: string,
 ): Promise<Record<string, unknown> | null> {
-  const table = "public.settings";
   const { rows } = await exec.execute({
-    sql: `SELECT value FROM ${table} WHERE key = ?`,
-    args: [DATABASE_IDENTITY_SETTING_KEY],
+    sql: `SELECT value FROM public.settings WHERE key = ?`,
+    args: [key],
   });
   const raw = rows.length === 0 ? undefined : rows[0]?.value;
   return raw == null ? null : JSON.parse(raw);
@@ -86,15 +96,14 @@ async function readRawViaExec(
 export async function readDatabaseIdentity(
   exec?: DbExec,
 ): Promise<DatabaseIdentityReadResult> {
+  const key = databaseIdentitySettingKey();
   try {
-    const raw = exec
-      ? await readRawViaExec(exec)
-      : await getSetting(DATABASE_IDENTITY_SETTING_KEY);
+    const raw = exec ? await readRawViaExec(exec, key) : await getSetting(key);
     if (raw == null) return { state: "unrecorded" };
     if (!isDatabaseIdentityRecord(raw)) {
       return {
         state: "unreadable",
-        error: `malformed value at ${DATABASE_IDENTITY_SETTING_KEY}: ${JSON.stringify(raw)}`,
+        error: `malformed value at ${key}: ${JSON.stringify(raw)}`,
       };
     }
     return { state: "recorded", app: raw.app, recordedAt: raw.recordedAt };

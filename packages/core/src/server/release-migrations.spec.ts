@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => {
     getDatabaseUrl: vi.fn(() => "postgres://db.example/app"),
     getAppConfig: vi.fn(() => ({
       migration: { deployContext: undefined as string | undefined },
+      database: { schema: "public" },
     })),
     identityRows,
     mutateSetting: vi.fn(
@@ -130,6 +131,7 @@ describe("runFrameworkReleaseMigrations", () => {
     vi.clearAllMocks();
     mocks.getAppConfig.mockReturnValue({
       migration: { deployContext: undefined },
+      database: { schema: "public" },
     });
     mocks.isLocalDatabase.mockReturnValue(false);
     mocks.getDatabaseUrl.mockReturnValue("postgres://db.example/app");
@@ -166,6 +168,7 @@ describe("runFrameworkReleaseMigrations", () => {
     it("records identity after schema ensures, before the sharing indexes", async () => {
       mocks.getAppConfig.mockReturnValue({
         migration: { deployContext: undefined },
+        database: { schema: "public" },
         app: { slug: "chat" },
       });
 
@@ -187,12 +190,14 @@ describe("runFrameworkReleaseMigrations", () => {
     it("never lets a second app overwrite the first app recorded for this database (CAS)", async () => {
       mocks.getAppConfig.mockReturnValue({
         migration: { deployContext: undefined },
+        database: { schema: "public" },
         app: { slug: "factory" },
       });
       await runFrameworkReleaseMigrations(null);
 
       mocks.getAppConfig.mockReturnValue({
         migration: { deployContext: undefined },
+        database: { schema: "public" },
         app: { slug: "chat" },
       });
       await runFrameworkReleaseMigrations(null);
@@ -205,6 +210,7 @@ describe("runFrameworkReleaseMigrations", () => {
     it("skips without failing the release when no app identity is configured", async () => {
       mocks.getAppConfig.mockReturnValue({
         migration: { deployContext: undefined },
+        database: { schema: "public" },
       });
 
       await expect(
@@ -218,6 +224,7 @@ describe("runFrameworkReleaseMigrations", () => {
     it("fails the release when recording identity fails, like a schema-ensure failure", async () => {
       mocks.getAppConfig.mockReturnValue({
         migration: { deployContext: undefined },
+        database: { schema: "public" },
         app: { slug: "chat" },
       });
       mocks.mutateSetting.mockRejectedValueOnce(new Error("db unreachable"));

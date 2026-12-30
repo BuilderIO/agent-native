@@ -7,11 +7,17 @@ import {
   retryOnDdlRace,
   type DbExec,
 } from "./client.js";
+import { ensureAppSchema } from "./ensure-app-schema.js";
 import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   isMigrationAuthorizedRuntime,
   withMigrationExecutionRuntime,
 } from "./migration-runtime.js";
+import {
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+  quoteQualifiedTable,
+} from "./schema-name.js";
 import { markServerRuntimeStarted } from "./server-runtime.js";
 
 // Core plugins must serialize boot-time DDL for each database. The same
@@ -200,6 +206,7 @@ export function splitSqlStatements(sql: string): string[] {
 export interface RunMigrationsOptions {
   runInServerlessRequest?: boolean;
   table: string;
+  schema?: string;
 }
 
 export type MigrationSql = string | { postgres?: string };
@@ -319,7 +326,18 @@ export function runMigrations(
     if (migrationSource.length === 0) return async () => {};
   }
 
+  const validSchema = options.schema
+    ? assertValidDbSchemaName(options.schema)
+    : DEFAULT_DB_SCHEMA;
   const namedTable = `${table}_named`;
+  const qualifiedTable =
+    validSchema !== DEFAULT_DB_SCHEMA
+      ? quoteQualifiedTable(validSchema, table)
+      : table;
+  const qualifiedNamedTable =
+    validSchema !== DEFAULT_DB_SCHEMA
+      ? quoteQualifiedTable(validSchema, namedTable)
+      : namedTable;
   const releaseOwned = () =>
     options.runInServerlessRequest === true || isMigrationAuthorizedRuntime()
       ? null
@@ -356,8 +374,9 @@ export function runMigrations(
       let appliedNames = new Set<string>();
 
       try {
+        // raw-sql-ok: qualifiedTable passed assertValidDbSchemaName + plain identifier check
         const { rows } = await getDbExec().execute(
-          `SELECT MAX(version) as v FROM ${table}`,
+          `SELECT MAX(version) as v FROM ${qualifiedTable}`,
         );
         current = (rows[0]?.v as number) ?? 0;
       } catch (err) {
@@ -365,8 +384,9 @@ export function runMigrations(
       }
       if (hasNamedMigrations) {
         try {
+          // raw-sql-ok: qualifiedNamedTable passed assertValidDbSchemaName + plain identifier check
           const { rows } = await getDbExec().execute(
-            `SELECT name FROM ${namedTable}`,
+            `SELECT name FROM ${qualifiedNamedTable}`,
           );
           appliedNames = new Set(rows.map((row) => String(row.name)));
         } catch (err) {
@@ -407,14 +427,17 @@ export function runMigrations(
 
       try {
         if (!runOnlyPending) {
+          if (validSchema !== DEFAULT_DB_SCHEMA) {
+            await ensureAppSchema(exec, validSchema);
+          }
           await retryOnDdlRace(() =>
             exec.execute(
-              `CREATE TABLE IF NOT EXISTS ${table} (version BIGINT PRIMARY KEY)`,
+              `CREATE TABLE IF NOT EXISTS ${qualifiedTable} (version BIGINT PRIMARY KEY)`,
             ),
           );
           await retryOnDdlRace(() =>
             exec.execute(
-              `CREATE TABLE IF NOT EXISTS ${namedTable} (name TEXT PRIMARY KEY, version BIGINT, applied_at TIMESTAMP NOT NULL DEFAULT now())`,
+              `CREATE TABLE IF NOT EXISTS ${qualifiedNamedTable} (name TEXT PRIMARY KEY, version BIGINT, applied_at TIMESTAMP NOT NULL DEFAULT now())`,
             ),
           );
         }
@@ -422,20 +445,22 @@ export function runMigrations(
         if (current === -1 || (hasNamedMigrations && namedRowsMissing)) {
           if (current === -1) {
             const { rows } = await exec.execute(
-              `SELECT MAX(version) as v FROM ${table}`,
+              `SELECT MAX(version) as v FROM ${qualifiedTable}`,
             );
             current = (rows[0]?.v as number) ?? 0;
           }
           if (hasNamedMigrations && namedRowsMissing) {
             const { rows } = await exec.execute(
-              `SELECT name FROM ${namedTable}`,
+              `SELECT name FROM ${qualifiedNamedTable}`,
             );
             appliedNames = new Set(rows.map((row) => String(row.name)));
           }
         }
 
-        const insertVersionSql = `INSERT INTO ${table} (version) VALUES (?) ON CONFLICT DO NOTHING`;
-        const insertNamedSql = `INSERT INTO ${namedTable} (name, version) VALUES (?, ?) ON CONFLICT DO NOTHING`;
+        // raw-sql-ok: qualifiedTable passed assertValidDbSchemaName + plain identifier check
+        const insertVersionSql = `INSERT INTO ${qualifiedTable} (version) VALUES (?) ON CONFLICT DO NOTHING`;
+        // raw-sql-ok: qualifiedNamedTable passed assertValidDbSchemaName + plain identifier check
+        const insertNamedSql = `INSERT INTO ${qualifiedNamedTable} (name, version) VALUES (?, ?) ON CONFLICT DO NOTHING`;
         const pending = runOnlyPending
           ? pendingFast
           : orderedMigrations.filter((migration) =>
@@ -472,8 +497,36 @@ export function runMigrations(
           // the same way), so a concurrent CREATE TABLE losing a pg_type race
           // retries instead of escaping and exiting the server.
           const run = migration.run;
+          const runInSchemaTx =
+            validSchema !== DEFAULT_DB_SCHEMA &&
+            typeof exec.transaction === "function";
+          const executeScoped = async (
+            fn: (scopedExec: DbExec) => Promise<void>,
+          ) => {
+            if (!runInSchemaTx || typeof exec.transaction !== "function") {
+              return fn(exec);
+            }
+            return exec.transaction(async (tx) => {
+              // raw-sql-ok: validSchema passed assertValidDbSchemaName
+              await tx.execute(
+                `SET LOCAL search_path = "${validSchema}", pg_catalog`,
+              );
+              await fn(tx);
+            });
+          };
           const runResult = run
-            ? await retryOnDdlRace(() => run(exec)).catch((err: unknown) => {
+            ? await retryOnDdlRace(async () => {
+                if (!runInSchemaTx || typeof exec.transaction !== "function") {
+                  return run(exec);
+                }
+                return exec.transaction(async (tx) => {
+                  // raw-sql-ok: validSchema passed assertValidDbSchemaName
+                  await tx.execute(
+                    `SET LOCAL search_path = "${validSchema}", pg_catalog`,
+                  );
+                  return run(tx);
+                });
+              }).catch((err: unknown) => {
                 console.error(
                   `[db] Migration ${label} FAILED:`,
                   (err as Error).message,
@@ -498,11 +551,17 @@ export function runMigrations(
           const statements = splitSqlStatements(raw);
           let currentStatement = "";
           try {
-            for (const statement of statements) {
-              currentStatement = statement;
-              await retryOnDdlRace(() => exec.execute(statement));
-            }
-            for (const statement of recordSql) await exec.execute(statement);
+            await executeScoped(async (scopedExec) => {
+              for (const statement of statements) {
+                currentStatement = statement;
+                // raw-sql-ok: migration statements are static developer-authored SQL
+                await retryOnDdlRace(() => scopedExec.execute(statement));
+              }
+              for (const statement of recordSql) {
+                // raw-sql-ok: recordSql uses validated ledger identifier and bound params
+                await scopedExec.execute(statement);
+              }
+            });
             if (advancesLegacyVersion) current = migration.version;
             if (migration.name) appliedNames.add(migration.name);
             console.log(
