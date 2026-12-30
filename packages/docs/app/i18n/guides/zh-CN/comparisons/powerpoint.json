@@ -785,16 +785,16 @@
       "t": "打开和导出一份 465 张幻灯片的演示文稿"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "6eca7df8aacc",
-      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日和28日"
+      "h": "f3a525350424",
+      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
     },
     "cmp:powerpoint:add[0].summary": {
       "h": "c5dc81822f63",
       "t": "**Google Slides 将长演示文稿保存为 PDF 的速度远快于 DeckCraft。** 对于 PowerPoint 文件，优势则反转，DeckCraft 的保存速度远快于对方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "a34fdc09cc17",
-      "t": "我们在 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google Slides 的计时来自 2026年12月27日，DeckCraft 的计时来自 12月28日，测试在两台同型号的 Mac mini 上进行，每台均配备 M4 芯片和 16 GB 内存。\n\n12月27日两款应用都运行了测试，但当时 DeckCraft 运行的是其开发者发布的版本。Get 安装的是 Agent-Native 自行构建的版本，生成 PDF 的时间大约只有一半，因此我们改测了该版本。为了对比两台 Mac，我们先在第二台 Mac 上运行了一次开发者版本。它生成 PDF 用了 195.9 秒，第一台 Mac 上为 196.7 秒，另外两项任务的耗时也相近。\n\nGoogle 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。在我们对比的页面中，两份 DeckCraft PDF 里的图片在 200% 缩放下看起来一致。Get 的构建版本使用了更粗的字体，因此部分标签多折了一行。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止，且每份计入统计的文件都有 465 页或 465 张幻灯片。我们在第一轮重试了 Google 生成的占位 PDF。我们进行了三轮，并因为 Google 的时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，Google 打开文件为 28.4%。对于 DeckCraft，PowerPoint 文件为 12.2%，PDF 不足 1%。"
+      "h": "238bcc50ac08",
+      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。\n\nDeckCraft 是在其开发者发布的网页版中计时的。Get 安装的是 Agent-Native 自行构建的同一版本。后来单独计时时它生成 PDF 更快，因此那些时间不计入这里。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

@@ -1,6 +1,6 @@
 # Pitch, Open Slide and DeckCraft speed test on one Mac
 
-December 26, 2026, with DeckCraft timed again on December 28. We timed three jobs in one deck of 93 slides in Pitch (on the web, free plan), Open Slide 2.6.0 (the version installed from a terminal) and DeckCraft 0.20.0 (web edition). All ran in Chrome 159.0.8154.113 on the same Mac mini with M4, 10 cores and 16 GB, running macOS 26.6.2, except DeckCraft's December 28 rounds, which ran on a second Mac mini of the same model. This test replaces the one of December 24, which had no times for Pitch. No time from that test is used here.
+December 26, 2026. We timed three jobs in one deck of 93 slides in Pitch (on the web, free plan), Open Slide 2.6.0 (the version installed from a terminal) and DeckCraft 0.20.0 (web edition). All ran in Chrome 159.0.8154.113 on the same Mac mini with M4, 10 cores and 16 GB, running macOS 26.6.2. This test replaces the one of December 24, which had no times for Pitch. No time from that test is used here.
 
 Counted rounds: 5 for every job in every app. [All times in milliseconds](runs.csv)
 
@@ -9,29 +9,9 @@ Median times and grades:
 | Job                                     | Pitch        | Open Slide   | DeckCraft    |
 | --------------------------------------- | ------------ | ------------ | ------------ |
 | Open a 93-slide deck to the first slide | 1.29 seconds | 0.91 seconds | 1.12 seconds |
-| Replace 8 pictures in a 93-slide deck   | 28.2 seconds | 1.11 seconds | 3.35 seconds |
-| Export 93 pages as a PDF                | 56.7 seconds | 7.8 seconds  | 26.0 seconds |
-| Score                                   | 19.5 (D)     | 100 (A)      | 53.8 (C)     |
-
-## Why DeckCraft was timed again
-
-The December 26 rounds used DeckCraft's web edition from its makers. Get installs Agent-Native's own build of 0.20.0 (deckcraft.zip from release v0.2.2425, SHA-256 5bbeeb25045d41a6af3ce8fe2c66ee28a28027eae1d42ca4a87c32a7995fd01a), and it makes PDFs faster. The page now uses that build's times: five rounds on December 28, planned before the first one, without the other two apps.
-
-Before those rounds, we ran the makers' edition once on the second Mac. It took 1137, 3176 and 42,170 ms, within 1.5% of its earlier medians, so the two Macs are close enough to compare.
-
-DeckCraft's C is close to a D. Without the opening job, it would score 41.6, a D. Rounds 1 to 3 alone give 54.0.
-
-The December 26 times for the makers' edition are kept here as a record. They gave DeckCraft 46.7 (D).
-
-| Job, in milliseconds                    | Makers' edition, rounds 1 to 5              |
-| --------------------------------------- | ------------------------------------------- |
-| Open a 93-slide deck to the first slide | 1122.5, 1127.1, 1121.9, 1121.5, 1122.1      |
-| Replace 8 pictures in a 93-slide deck   | 3190.5, 3187.4, 3177.3, 3183.0, 3192.8      |
-| Export 93 pages as a PDF                | 41728.8, 41783.7, 41814.0, 41678.8, 41668.4 |
-
-On December 28, only the test's browser was in front, all 5 opened decks, 40 replaced pictures and 5 PDFs passed the same checks, and our own checks used about 10% of one processor core while the deck opened, 6% during the pictures and 1% during the export. An independent reader who knew neither the app nor the times agreed with where the timer stopped in the practice run. The browser window was 20 pixels shorter than on December 26 so that the page kept the same size on the second Mac.
-
-The rounds, checks and margins below describe December 26, with the makers' edition of DeckCraft.
+| Replace 8 pictures in a 93-slide deck   | 28.2 seconds | 1.11 seconds | 3.19 seconds |
+| Export 93 pages as a PDF                | 56.7 seconds | 7.8 seconds  | 41.7 seconds |
+| Score                                   | 19.5 (D)     | 100 (A)      | 46.7 (D)     |
 
 ## Rounds
 
@@ -61,7 +41,7 @@ The PDF comes from Pitch's servers: the file names Chromium 153 as the program t
 
 ## PDF sizes
 
-About 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft's makers' edition. The edition Get installs makes a file of about 305 MB. Open Slide uses Chrome's own printing. Our test browser saved the file without showing the print window, where you would also click Save.
+About 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Open Slide uses Chrome's own printing. Our test browser saved the file without showing the print window, where you would also click Save.
 
 ## Checks
 
@@ -78,3 +58,13 @@ Before the test, we had written down a harsher version of this check. It takes o
 Our written rule asked us to stop for a separate decision if this check changed a grade. We first put the grades into this repository before that decision was made. It was then made, after the times were known: the check is left out and the grades stay.
 
 A log kept about four times a second showed no other program in front of the browser during the rounds. It could miss something shorter.
+
+## December 28: DeckCraft timed by itself (not used)
+
+Get installs Agent-Native’s own build of 0.20.0 (deckcraft.zip from release v0.2.2425). We timed that build alone on a second Mac mini of the same model. The page doesn’t use these rounds, because the three apps didn’t share one Mac. It exported the PDF faster; with these times DeckCraft would score 53.8 (C) instead of 46.7 (D).
+
+| Job, in milliseconds                    | Agent-Native’s build, rounds 1 to 5         |
+| --------------------------------------- | ------------------------------------------- |
+| Open a 93-slide deck to the first slide | 1121.2, 1127.4, 1123.0, 1122.1, 1121.9      |
+| Replace 8 pictures in a 93-slide deck   | 3369.9, 3348.8, 3354.8, 3311.2, 3349.6      |
+| Export 93 pages as a PDF                | 26203.6, 26014.0, 26017.7, 26125.2, 26009.2 |
