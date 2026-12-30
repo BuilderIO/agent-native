@@ -251,8 +251,8 @@ function ArticleVideo({
       typeof IntersectionObserver === "undefined"
     )
       return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.at(0)?.isIntersecting) {
         // Browsers may decline autoplay. The native play control stays available.
         void video.play().catch(() => {});
       } else {
@@ -352,7 +352,7 @@ export function MarkdownBlocks({
             );
             const first = only?.length === 1 ? only[0] : undefined;
             if (first?.type === "link" && first.tokens?.length === 1) {
-              const poster = first.tokens[0];
+              const poster = first.tokens.at(0);
               const src = safeHref(first.href);
               if (
                 poster?.type === "image" &&
