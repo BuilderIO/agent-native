@@ -461,12 +461,12 @@
       "t": "適合不安裝任何軟體、直接在瀏覽器中編輯"
     },
     "orig:photoshop:perf.summary": {
-      "h": "a8b1e522e733",
-      "t": "**在 Mac 上，Photoshop 儲存和調整大型 PSD 尺寸快於 PhotoCraft 和 GIMP。**"
+      "h": "07453b26b599",
+      "t": "**在 Mac 上，Photoshop 開啟大型 PSD 和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至28日"
+      "h": "12640775bc1f",
+      "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至30日"
     },
     "orig:photoshop:perf.method": {
       "h": "4f01036773e0",
@@ -745,16 +745,16 @@
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "da3e8504f311",
-      "t": "**Photoshop 和 Compositor 從大型 PSD 儲存 PNG 的時間相近。** PhotoCraft 網頁版和 GIMP 調整尺寸都超過四秒。"
+      "h": "edaa59d81054",
+      "t": "**Photoshop 開啟檔案和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
     },
     "cmp:photoshop:add[1].method": {
-      "h": "02eee2996c14",
-      "t": "2026年12月28日 · 速度測試包括 Photoshop 2027（28.1.0）、Compositor 1.9.5（build 91）、GIMP 3.2.8，以及在 Google Chrome 中執行的 PhotoCraft 網頁版（即「Get」安裝的版本）。四者使用同一台配備 M4 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac。每個應用程式都用同一個 604 MB、8,192 × 6,144 像素、三個圖層的 PSD 全新副本完成相同的三項工作：開啟、匯出原尺寸 PNG、調整為 4,096 × 3,072。點擊和按鍵由指令稿傳送。計時從確認工作的最後一次按鍵開始。開啟和調整尺寸以螢幕錄影中畫面完成為終點，精確度約三十分之一秒。匯出以檔案最後一次寫入為終點。每次只執行一個應用程式，每輪更換順序，取三輪的中間值。調整尺寸時，Photoshop 使用「自動」，Compositor 使用 High quality，PhotoCraft 使用 Bicubic Sharper，GIMP 使用 LoHalo。第一輪之前，PhotoCraft web 0.24.6 拒絕開啟 708 MB、10,240 × 7,680 的 PSD，估計像素記憶體為 2.84 GB，超過 2.15 GB 上限，因此所有應用程式改用練習時能開啟的 604 MB、8,192 × 6,144 PSD。PhotoCraft 的第一輪用了舊版本，我們重做了。由於 Compositor 中殘留開啟的舊檔案且 Photoshop 當機，第三輪的首次嘗試也在四個應用程式中全部重做。"
+      "h": "4adc272c5717",
+      "t": "2026年12月30日 · 速度測試包括 Photoshop 2027 (28.1.0)、Compositor 1.9.5（build 91）、GIMP 3.2.8，以及透過「Get」安裝、在 Google Chrome 中執行的網頁版 PhotoCraft 0.24.6。四款應用程式使用同一台 Mac mini：M4 晶片、16 GB 記憶體、macOS 26.6.2。每款應用程式都用同一個 604 MB PSD（8,192 × 6,144 像素、三個圖層）的全新副本完成三項工作：開啟、匯出全尺寸 PNG、縮小為 4,096 × 3,072。點按和按鍵由指令碼送出。計時從按下確認工作的按鍵或按鈕開始，到畫面上最後一次變化為止，不計指標形狀和視窗按鈕的變化。匯出還要等檔案寫入完成、進度提示或對話框消失。每次只執行一款應用程式，每輪順序輪換。由於 GIMP 的時間波動最大，開啟測了五輪；匯出和調整尺寸各三輪。取中間值。調整尺寸時，Photoshop 用「自動」，Compositor 用 High quality，PhotoCraft 用 Bicubic Sharper，GIMP 用 LoHalo。我們先前公布的 Photoshop 開啟時間，在檔案開啟後多計了約五秒。"
     },
     "cmp:photoshop:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "同一台 Mac 上三輪 · 2026年12月28日"
+      "h": "6175e1449e2e",
+      "t": "每項工作三輪或五輪 · 一台 Mac · 2026年12月30日"
     },
     "cmp:photoshop:add[1].metric": {
       "h": "3cd5315733e0",

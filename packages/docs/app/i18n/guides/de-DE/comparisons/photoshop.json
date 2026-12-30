@@ -461,12 +461,12 @@
       "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
     },
     "orig:photoshop:perf.summary": {
-      "h": "a8b1e522e733",
-      "t": "**Auf einem Mac speicherte und verkleinerte Photoshop eine große PSD früher als PhotoCraft oder GIMP.**"
+      "h": "07453b26b599",
+      "t": "**Auf einem Mac öffnete Photoshop eine große PSD und verkleinerte sie am schnellsten.** Compositor und Photoshop exportierten sie etwa gleich schnell."
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "Zwei Mac-Tests und ein Linux-Test mit je drei Aufgaben · 26. bis 28. Dezember 2026"
+      "h": "12640775bc1f",
+      "t": "Zwei Tests auf dem Mac und einer unter Linux mit je drei Aufgaben · 26. bis 30. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "4f01036773e0",
@@ -745,16 +745,16 @@
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "da3e8504f311",
-      "t": "**Photoshop und Compositor speicherten ein PNG der großen PSD etwa gleich schnell.** Die Web-Edition von PhotoCraft und GIMP brauchten über vier Sekunden, um die Datei zu verkleinern."
+      "h": "edaa59d81054",
+      "t": "**Photoshop öffnete die Datei und verkleinerte sie am schnellsten.** Compositor und Photoshop exportierten sie etwa gleich schnell."
     },
     "cmp:photoshop:add[1].method": {
-      "h": "02eee2996c14",
-      "t": "28. Dezember 2026 · Der Geschwindigkeitstest umfasste Photoshop 2027 (28.1.0), Compositor 1.9.5 (Build 91), GIMP 3.2.8 und die Web-Edition von PhotoCraft, also die Kopie, die „Get“ installiert, in Google Chrome. Alle vier liefen auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. Jede App erledigte dieselben drei Aufgaben an einer frischen Kopie derselben 604 MB großen PSD mit 8.192 × 6.144 Pixeln und drei Ebenen: öffnen, eine PNG in voller Größe exportieren und auf 4.096 × 3.072 verkleinern. Ein Skript sendete die Klicks und Tasten. Jede Uhr startete beim letzten Druck, der die Aufgabe bestätigte. Öffnen und Verkleinern endeten beim fertigen Bild in einer Bildschirmaufnahme, die auf etwa eine Dreißigstelsekunde genau ist. Der Export endete beim letzten Schreiben der Datei. Es lief immer nur eine App, die Reihenfolge wechselte in jedem Durchgang und die mittlere Zeit aus drei Durchgängen zählt. Zum Verkleinern nutzte Photoshop „Automatisch“, Compositor „High quality“, PhotoCraft „Bicubic Sharper“ und GIMP LoHalo. Vor dem ersten Durchgang lehnte PhotoCraft Web 0.24.6 die 708 MB große PSD mit 10.240 × 7.680 Pixeln ab und schätzte 2,84 GB Pixelspeicher bei einer Grenze von 2,15 GB. Deshalb nutzten alle Apps die kleinere 604 MB große PSD mit 8.192 × 6.144 Pixeln, die sich beim Üben öffnen ließ. Den ersten Durchgang von PhotoCraft haben wir wiederholt, weil er eine ältere Kopie genutzt hatte. Auch den ersten Versuch des dritten Durchgangs haben wir in allen vier Apps wiederholt, nachdem eine alte Datei in Compositor offen geblieben und Photoshop abgestürzt war."
+      "h": "4adc272c5717",
+      "t": "30. Dezember 2026 · Der Geschwindigkeitstest umfasste Photoshop 2027 (28.1.0), Compositor 1.9.5 (Build 91), GIMP 3.2.8 und PhotoCraft 0.24.6, die Web-Kopie, die „Get“ installiert, in Google Chrome. Alle vier liefen auf demselben Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. Jede App erledigte dieselben drei Aufgaben mit einer frischen Kopie derselben 604-MB-PSD mit 8.192 × 6.144 Pixeln und drei Ebenen: öffnen, ein PNG in voller Größe exportieren und auf 4.096 × 3.072 verkleinern. Ein Skript sendete Klicks und Tasten. Jede Uhr startete, als die bestätigende Taste oder Schaltfläche gedrückt wurde, und stoppte bei der letzten Änderung auf dem Bildschirm, ohne die Zeigerform und die Fensterknöpfe zu berücksichtigen. Beim Export wartete sie außerdem, bis die Datei geschrieben und jede Fortschrittsanzeige und jeder Dialog verschwunden war. Es lief immer nur eine App, und die Reihenfolge wechselte jede Runde. Das Öffnen hat fünf Runden, weil die Zeiten von GIMP am stärksten schwankten; Export und Verkleinern haben drei. Es zählt die mittlere Zeit. Zum Verkleinern dienten „Automatisch“ in Photoshop, „High quality“ in Compositor, „Bicubic Sharper“ in PhotoCraft und „LoHalo“ in GIMP. Unsere frühere Öffnungszeit für Photoshop zählte etwa fünf zusätzliche Sekunden, nachdem die Datei bereits offen war."
     },
     "cmp:photoshop:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Drei Durchgänge auf einem Mac · 28. Dezember 2026"
+      "h": "6175e1449e2e",
+      "t": "Drei oder fünf Runden je Aufgabe · Ein Mac · 30. Dezember 2026"
     },
     "cmp:photoshop:add[1].metric": {
       "h": "3cd5315733e0",

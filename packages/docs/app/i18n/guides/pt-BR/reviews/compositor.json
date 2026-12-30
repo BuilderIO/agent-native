@@ -477,8 +477,8 @@
       "t": "**O Compositor abriu um PSD grande e salvou um PNG antes do Photoshop** em um Mac. Em outro teste no Mac com um arquivo menor, o Photoshop foi o mais rápido entre ele, o GIMP e o PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "Dois testes em Mac e um em Linux, com três tarefas cada · 26 a 28 de dezembro de 2026"
+      "h": "12640775bc1f",
+      "t": "Dois testes no Mac e um no Linux, com três tarefas cada · 26 a 30 de dezembro de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",

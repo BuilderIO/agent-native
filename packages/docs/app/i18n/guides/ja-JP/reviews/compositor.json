@@ -477,8 +477,8 @@
       "t": "**Mac では、Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました。** より小さいファイルを使った別の Mac テストでは、Photoshop、GIMP、PhotoCraft の中で Photoshop が最速でした。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "Macのテスト2件とLinuxのテスト1件、各3作業 · 2026年12月26〜28日"
+      "h": "12640775bc1f",
+      "t": "Mac で2件、Linux で1件のテスト、各3作業 · 2026年12月26日〜30日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",

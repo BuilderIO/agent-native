@@ -477,8 +477,8 @@
       "t": "**在 Mac 上，Compositor 比 Photoshop 更早開啟大型 PSD 並存好 PNG。** 在另一項使用較小檔案的 Mac 測試中，Photoshop 在它與 GIMP、PhotoCraft 之間最快。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "7d2abc706ee1",
-      "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至28日"
+      "h": "12640775bc1f",
+      "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至30日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
