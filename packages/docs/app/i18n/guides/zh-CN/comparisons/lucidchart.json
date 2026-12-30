@@ -1029,8 +1029,8 @@
       "t": "在 Mac 上打开、导入和导出图表"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "导入 draw.io 自有格式的图表时，Lucidchart 用时超过对方的 20 倍。对于同一图表的 PDF，Lucidchart 用时不到 draw.io 的一半。"
+      "h": "aee14f88a915",
+      "t": "对于同一图表的 PDF，Lucidchart 用时不到 draw.io 的一半。"
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",

@@ -98,7 +98,7 @@ export const lucidchartMacTrial: Trial = {
   extendedTasks: ["Export a PDF"],
   gradeNotes: {
     Lucidchart:
-      "Lucidchart took over 20 times as long to import a diagram in draw.io’s own format. For a PDF of the same diagram, Lucidchart took less than half as long as draw.io.",
+      "For a PDF of the same diagram, Lucidchart took less than half as long as draw.io.",
     "draw.io":
       "At 74.86, draw.io just missed a B. Opening and importing the diagram each took under half a second, but the slowest PDF export took more than three times as long as the fastest.",
   },

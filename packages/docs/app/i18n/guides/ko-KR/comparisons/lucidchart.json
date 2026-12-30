@@ -1029,8 +1029,8 @@
       "t": "Mac에서 다이어그램 열기, 가져오기 및 내보내기"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "Lucidchart는 draw.io 자체 형식으로 다이어그램을 가져오는 데 20배 이상 오래 걸렸습니다. 같은 다이어그램의 PDF에서는 Lucidchart가 draw.io보다 절반도 안 되는 시간이 걸렸습니다."
+      "h": "aee14f88a915",
+      "t": "같은 다이어그램의 PDF에서는 Lucidchart가 draw.io보다 절반도 안 되는 시간이 걸렸습니다."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
