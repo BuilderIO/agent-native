@@ -1540,6 +1540,7 @@ export function IntegrationsPanel() {
                       flow={viewModel.connectFlow}
                       trackingSource="settings_connections"
                       variant="text"
+                      scope={builderReconnectScope}
                     />
                   ) : null}
                 </div>

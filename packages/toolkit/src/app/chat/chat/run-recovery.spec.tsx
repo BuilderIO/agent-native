@@ -1784,6 +1784,25 @@ describe("run recovery surfaces", () => {
     expect(builderFlowMock.start).not.toHaveBeenCalled();
   });
 
+  it("hides the active Reconnect Builder.io button for non-admin members when a restricted personal grant needs reconnect", async () => {
+    builderFlowMock.state.grants = { personal: { needsReconnect: true } };
+    builderFlowMock.state.canConnect = { org: false, personal: false };
+    await act(async () => root.render(<BuilderSetupCard attached />));
+
+    expect(
+      container.querySelector(
+        '[data-agent-builder-setup-slot="builder-button"]',
+      ),
+    ).toBeNull();
+    const notice = container.querySelector(
+      '[data-agent-builder-setup-slot="builder-admin-reconnect-notice"]',
+    );
+    expect(notice?.textContent).toBe(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(builderFlowMock.start).not.toHaveBeenCalled();
+  });
+
   it("still shows the Reconnect Builder.io button for workspace admins when the org grant needs reconnect", async () => {
     builderFlowMock.state.grants = { org: { needsReconnect: true } };
     builderFlowMock.state.canConnect = { org: true, personal: false };

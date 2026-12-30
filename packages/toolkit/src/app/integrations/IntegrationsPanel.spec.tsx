@@ -344,6 +344,59 @@ describe("IntegrationsPanel MCP connection errors", () => {
     ).toBeUndefined();
   });
 
+  it("scopes the Manage menu reconnect to personal when an admin's personal grant needs reconnect", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("connection-status/builder")
+          ? Response.json({
+              configured: false,
+              builderEnabled: true,
+              effective: null,
+              grants: {
+                personal: {
+                  connectedAt: 1,
+                  needsReconnect: true,
+                  restricted: false,
+                },
+              },
+              canConnect: { org: true, personal: true },
+              builderReauthorizationRequired: true,
+            })
+          : Response.json({}),
+      ),
+    );
+    const popup = {
+      closed: false,
+      close: vi.fn(),
+      document: document.implementation.createHTMLDocument(),
+      location: { href: "" },
+    };
+    const openPopup = vi.fn(() => popup);
+    vi.stubGlobal("open", openPopup);
+
+    await act(async () => root.render(<IntegrationsPanel />));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
+    });
+    const manage = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Manage Builder.io connection"]',
+    );
+    expect(manage).not.toBeNull();
+    act(() => manage?.click());
+    const reconnect = [...document.body.querySelectorAll("button")].find(
+      (button) => button.textContent === "Reconnect Builder.io",
+    );
+    expect(reconnect).toBeDefined();
+    await act(async () => reconnect?.click());
+
+    expect(openPopup).toHaveBeenCalledOnce();
+    const url = new URL(popup.location.href);
+    expect(url.pathname).toBe("/_agent-native/builder/connect");
+    expect(url.searchParams.get("scope")).toBe("personal");
+  });
+
   it("shows the connection cause and reconnects the saved server", async () => {
     await act(async () => {
       root.render(<IntegrationsPanel />);
