@@ -25,9 +25,9 @@
  * idempotent .sql files under a template's supabase/migrations directory.
  * It fails on:
  *
- *   - Destructive DDL: DROP TABLE, DROP COLUMN, DROP INDEX (IF EXISTS is
- *     only accepted for indexes — Postgres' own safe-drop escape hatch),
- *     TRUNCATE, ALTER COLUMN ... TYPE, RENAME TO, RENAME COLUMN, and
+ *   - Destructive DDL: DROP TABLE, DROP SCHEMA, DROP COLUMN, DROP INDEX (IF
+ *     EXISTS is only accepted for indexes — Postgres' own safe-drop escape
+ *     hatch), TRUNCATE, ALTER COLUMN ... TYPE, RENAME TO, RENAME COLUMN, and
  *     DELETE FROM without a WHERE clause.
  *   - Two migration entries in the same array declaring the same
  *     `version` number — the exact parallel-branch collision above.
@@ -268,6 +268,7 @@ function splitStatements(sql) {
 
 const DESTRUCTIVE_CHECKS = [
   { name: "DROP TABLE", re: /\bDROP\s+TABLE\b/i },
+  { name: "DROP SCHEMA", re: /\bDROP\s+SCHEMA\b/i },
   { name: "DROP COLUMN", re: /\bDROP\s+COLUMN\b/i },
   {
     name: "DROP INDEX without IF EXISTS",

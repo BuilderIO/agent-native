@@ -22,6 +22,7 @@ import {
   _downloadAndExtract,
   _downloadToFile,
   _ensureScaffoldEmailBrandingConfig,
+  _ensureScaffoldAppDbSchema,
   _fixPackageJsonName,
   _fixWebManifestName,
   _discoverEnclosingRepo,
@@ -552,6 +553,44 @@ describe("createApp", { timeout: 30000 }, () => {
         ),
       ).not.toContain("homePath");
     }
+  });
+
+  it("scaffolds dedicated app schemas for blank starters and rewrites app_starter in drizzle scaffolds", () => {
+    const blankRoot = path.join(tmpDir, "crm-app");
+    fs.mkdirSync(blankRoot, { recursive: true });
+    _ensureScaffoldAppDbSchema(blankRoot, "crm-app", "chat");
+
+    const schemaFile = path.join(blankRoot, "server/db/schema.ts");
+    const configFile = path.join(blankRoot, "server/plugins/database.ts");
+    expect(fs.readFileSync(schemaFile, "utf-8")).toContain(
+      'defineAppSchema("app_crm_app")',
+    );
+    expect(fs.readFileSync(configFile, "utf-8")).toContain(
+      "schema: appSchema.schemaName",
+    );
+
+    const drizzleRoot = path.join(tmpDir, "billing");
+    fs.mkdirSync(path.join(drizzleRoot, "drizzle"), { recursive: true });
+    fs.writeFileSync(
+      path.join(drizzleRoot, "drizzle/schema.ts"),
+      'export const appSchema = defineAppSchema("app_starter");\n',
+    );
+    _ensureScaffoldAppDbSchema(drizzleRoot, "billing", "builder-code-starter");
+    expect(
+      fs.readFileSync(path.join(drizzleRoot, "drizzle/schema.ts"), "utf-8"),
+    ).toContain('defineAppSchema("app_billing")');
+
+    const existingRoot = path.join(tmpDir, "legacy");
+    fs.mkdirSync(path.join(existingRoot, "server/db"), { recursive: true });
+    const legacySchema = 'export const notes = pgTable("notes", {});\n';
+    fs.writeFileSync(
+      path.join(existingRoot, "server/db/schema.ts"),
+      legacySchema,
+    );
+    _ensureScaffoldAppDbSchema(existingRoot, "legacy", "mail");
+    expect(
+      fs.readFileSync(path.join(existingRoot, "server/db/schema.ts"), "utf-8"),
+    ).toBe(legacySchema);
   });
 
   it("keeps the blank scaffold headless instead of generating UI files", async () => {

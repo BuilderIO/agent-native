@@ -954,6 +954,37 @@ switch (command) {
     break;
   }
 
+  case "db-move-schema": {
+    import("./db-move-schema.js")
+      .then(async (m) => {
+        const code = await m.runDbMoveSchema(args);
+        process.exit(code);
+      })
+      .catch((err) => {
+        console.error(err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
+  case "db": {
+    if (args[0] === "move-schema") {
+      import("./db-move-schema.js")
+        .then(async (m) => {
+          const code = await m.runDbMoveSchema(args.slice(1));
+          process.exit(code);
+        })
+        .catch((err) => {
+          console.error(err?.message ?? err);
+          process.exit(1);
+        });
+      break;
+    }
+    console.error(`Unknown db subcommand: ${args[0] ?? "(none)"}`);
+    console.error("Available: agent-native db move-schema");
+    process.exit(1);
+  }
+
   case "clean": {
     import("./clean.js")
       .then(async (m) => {
@@ -1398,6 +1429,8 @@ Usage:
                                 dev server, applies them through that server
                                 (reads drizzle.config.ts, or --config <path>);
                                 otherwise runs drizzle-kit migrate.
+  agent-native db-move-schema   Print (or --apply) a 3-deploy search_path bridge
+                                plan to move app tables into a dedicated schema.
   agent-native clean            Reclaim disk by deleting regenerable build
                                 caches (node_modules/.vite, .nitro). Dry-run
                                 unless --apply; --builds also selects build/,

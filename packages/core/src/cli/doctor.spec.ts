@@ -1471,3 +1471,35 @@ describe("native manifest validation", () => {
     );
   });
 });
+
+describe("workspace database schema uniqueness", () => {
+  it("fails when two workspace apps claim the same dedicated schema", async () => {
+    const root = makeTempAppRoot({
+      "package.json": JSON.stringify({
+        name: "workspace",
+        "agent-native": { workspaceCore: "packages/shared" },
+      }),
+      "apps/alpha/package.json": JSON.stringify({ name: "alpha" }),
+      "apps/alpha/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "apps/beta/package.json": JSON.stringify({ name: "beta" }),
+      "apps/beta/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+    });
+    const { io, out } = captureIo();
+    const code = await runDoctor(["--cwd", root, "--json"], io);
+    expect(code).toBe(1);
+    const parsed = JSON.parse(out.join(""));
+    expect(parsed.ok).toBe(false);
+    expect(parsed.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          guard: "database-schema",
+          message: expect.stringContaining(
+            'Duplicate PostgreSQL schema "app_shared"',
+          ),
+        }),
+      ]),
+    );
+  });
+});

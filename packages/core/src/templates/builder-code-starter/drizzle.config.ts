@@ -1,8 +1,11 @@
 import "dotenv/config";
 import { createDrizzleConfig } from "@agent-native/core/db/drizzle-config";
 
+import { appSchema } from "./drizzle/schema";
+
 export default createDrizzleConfig({
   schema: "./drizzle/schema.ts",
+  schemaName: appSchema.schemaName,
   out: "./drizzle/migrations",
   dialect: "postgresql",
   url:

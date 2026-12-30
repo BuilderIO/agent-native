@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { nativeManifestSchema } from "../app-config/schema.js";
 import {
+  scanDatabaseSchema,
   scanDbToolScoping,
   scanDrizzlePush,
   scanEmptyMigrations,
@@ -15,6 +16,7 @@ import {
   scanServerPluginDefaultExport,
   scanUnscopedCredentials,
   scanUnscopedQueries,
+  scanWorkspaceDatabaseSchemas,
   parseTestEnvKeys,
 } from "../guards/index.js";
 import type { GuardFinding, GuardResult } from "../guards/index.js";
@@ -51,6 +53,7 @@ function resolveRemovedExportMigrationGuide(guide?: string): string {
 }
 
 export type GuardName =
+  | "database-schema"
   | "no-drizzle-push"
   | "no-empty-migrations"
   | "no-unscoped-credentials"
@@ -68,6 +71,7 @@ export type GuardName =
   | "native-manifest";
 
 export const ALL_GUARD_NAMES: GuardName[] = [
+  "database-schema",
   "no-drizzle-push",
   "no-empty-migrations",
   "no-unscoped-credentials",
@@ -199,6 +203,8 @@ function runGuard(
             })),
       };
     }
+    case "database-schema":
+      return scanDatabaseSchema({ root });
     case "no-drizzle-push":
       return scanDrizzlePush({ root });
     case "no-empty-migrations":
@@ -433,6 +439,7 @@ function prefixWorkspaceFindings(
 
 function runWorkspaceDoctorScan(
   root: string,
+  appRoots: string[],
   scanRoots: string[],
   only?: string[],
 ): DoctorReport {
@@ -444,12 +451,23 @@ function runWorkspaceDoctorScan(
   const guardsRun = Array.from(
     new Set(reports.flatMap(({ report }) => report.guardsRun)),
   );
+  const findings = reports.flatMap(({ scanRoot, report }) =>
+    prefixWorkspaceFindings(report.findings, root, scanRoot),
+  );
+  if (!only || only.length === 0 || only.includes("database-schema")) {
+    for (const conflict of scanWorkspaceDatabaseSchemas(root, appRoots)) {
+      findings.push({
+        guard: "database-schema",
+        file: conflict.file,
+        line: conflict.line,
+        message: conflict.message,
+      });
+    }
+  }
 
   return {
-    ok: reports.every(({ report }) => report.ok),
-    findings: reports.flatMap(({ scanRoot, report }) =>
-      prefixWorkspaceFindings(report.findings, root, scanRoot),
-    ),
+    ok: findings.length === 0,
+    findings,
     warnings: reports.flatMap(({ scanRoot, report }) =>
       prefixWorkspaceFindings(report.warnings, root, scanRoot),
     ),
@@ -692,7 +710,12 @@ export async function runDoctor(
   const report =
     workspaceRoots === null
       ? runDoctorScan({ root, only: opts.only })
-      : runWorkspaceDoctorScan(root, workspaceRoots.scanRoots, opts.only);
+      : runWorkspaceDoctorScan(
+          root,
+          workspaceRoots.appRoots,
+          workspaceRoots.scanRoots,
+          opts.only,
+        );
   const disk = checkDisk(root, { measureReclaimable: Boolean(opts.disk) });
 
   if (opts.json) {
@@ -756,7 +779,11 @@ export async function runDoctorBuildHook(
   const report =
     workspaceRoots === null
       ? runDoctorScan({ root })
-      : runWorkspaceDoctorScan(root, workspaceRoots.scanRoots);
+      : runWorkspaceDoctorScan(
+          root,
+          workspaceRoots.appRoots,
+          workspaceRoots.scanRoots,
+        );
 
   if (report.findings.length > 0) {
     io.err(

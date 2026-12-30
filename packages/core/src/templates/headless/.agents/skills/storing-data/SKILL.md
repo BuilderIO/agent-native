@@ -112,6 +112,26 @@ const rows = await db.select().from(tasks).where(eq(tasks.id, taskId));
 
 Use `drizzle-orm/pg-core` so app schemas state their PostgreSQL types directly.
 
+#### Per-app PostgreSQL schemas
+
+Core framework stores remain singletons in `public`. New apps keep their domain
+tables in a dedicated per-app schema declared once in `server/db/schema.ts` (or
+`drizzle/schema.ts`):
+
+```ts
+import { defineAppSchema } from "@agent-native/core/db/schema";
+
+export const appSchema = defineAppSchema("app_<slug>");
+```
+
+Define tables with `appSchema.table(...)` and pass `{ schema: appSchema }` to
+`createSharesTable()` / `createDashboardStorageSchema()`. Wire
+`appSchema.schemaName` into `defineAppConfig({ database: { schema: appSchema.schemaName } })`,
+`createDrizzleConfig({ schemaName: appSchema.schemaName })`, and
+`runMigrations([...], { schema: appSchema.schemaName, table })`. Legacy apps
+still in `public` migrate with `agent-native db-move-schema` and the two-deploy
+`search_path` bridge.
+
 #### Identity-shaped columns need a policy
 
 Member offboarding and email changes refuse to run while any column named

@@ -60,7 +60,8 @@ export function scanIdentityColumnsRegistered({
 
 function schemaColumns(contents: string): ColumnUse[] {
   const uses: ColumnUse[] = [];
-  const tablePattern = /\b(?:pg)?table\s*\(\s*["']([^"']+)["']\s*,\s*\{/gi;
+  const tablePattern =
+    /(?:[A-Za-z_$][\w$]*\.)?(?:pg)?table\s*\(\s*["']([^"']+)["']\s*,\s*\{/gi;
   for (const match of contents.matchAll(tablePattern)) {
     const table = match[1];
     const bodyStart = (match.index ?? 0) + match[0].length;
@@ -79,7 +80,7 @@ function schemaColumns(contents: string): ColumnUse[] {
   }
 
   const createTable =
-    /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?["`]?([a-z_][\w]*)["`]?\s*\(/gi;
+    /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:["`]?[a-z_][\w]*["`]?\.)?["`]?([a-z_][\w]*)["`]?\s*\(/gi;
   for (const match of contents.matchAll(createTable)) {
     const table = match[1];
     const bodyStart = (match.index ?? 0) + match[0].length;
@@ -98,7 +99,7 @@ function schemaColumns(contents: string): ColumnUse[] {
   }
 
   const addedColumn =
-    /ALTER\s+TABLE\s+(?:ONLY\s+)?(?:public\.)?["`]?([a-z_][\w]*)["`]?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gi;
+    /ALTER\s+TABLE\s+(?:ONLY\s+)?(?:["`]?[a-z_][\w]*["`]?\.)?["`]?([a-z_][\w]*)["`]?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gi;
   for (const match of contents.matchAll(addedColumn)) {
     uses.push({
       table: match[1],

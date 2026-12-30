@@ -48,7 +48,7 @@ interface TableCall {
 function extractTableCalls(contents: string): TableCall[] {
   const out: TableCall[] = [];
   const headerRegex =
-    /export\s+const\s+([a-zA-Z_$][\w$]*)\s*=\s*(?:[a-zA-Z_$][\w$]*Table|table)\s*\(\s*"([^"]+)"\s*,\s*\{/gm;
+    /export\s+const\s+([a-zA-Z_$][\w$]*)\s*=\s*(?:(?:[a-zA-Z_$][\w$]*\.)?table|[a-zA-Z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/gm;
   let match: RegExpExecArray | null;
   while ((match = headerRegex.exec(contents)) !== null) {
     const exportName = match[1];
@@ -274,11 +274,17 @@ function composedScopedTables(contents: string): Set<string> {
         continue;
       for (const decl of stmt.declaration.declarations) {
         const call = decl.init;
+        const isTableCallee =
+          call?.type === "CallExpression" &&
+          ((call.callee.type === "Identifier" &&
+            /(?:Table|^table)$/.test(call.callee.name)) ||
+            (call.callee.type === "MemberExpression" &&
+              !call.callee.computed &&
+              call.callee.property.type === "Identifier" &&
+              call.callee.property.name === "table"));
         if (
           decl.id.type !== "Identifier" ||
-          call?.type !== "CallExpression" ||
-          call.callee.type !== "Identifier" ||
-          !/(?:Table|^table)$/.test(call.callee.name) ||
+          !isTableCallee ||
           call.arguments[0]?.type !== "StringLiteral" ||
           call.arguments[1]?.type !== "ObjectExpression"
         )

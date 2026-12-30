@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from "url";
 
 import { fetch as fetchWithProxy } from "undici";
 
+import { defaultAppDbSchemaName } from "../db/schema-name.js";
 import { resolveScaffoldWorkspaceAppPaths } from "../deploy/workspace-app-paths.js";
 import {
   DISPATCH_WORKSPACE_ROOT_REDIRECTS,
@@ -1113,6 +1114,7 @@ async function scaffoldOneAppIntoWorkspace(
     });
     _addConfiguredFeatureDependencies(appDir, workspace.workspaceRoot);
     ensureScaffoldEmailBrandingConfig(appDir, appName, templateName);
+    ensureScaffoldAppDbSchema(appDir, appName, templateName);
     ensureGuardedScaffold(appDir);
     ensureAppQualityScaffold(appDir, appName, templateName);
     fixWebManifestName(
@@ -2445,6 +2447,7 @@ function postProcessStandalone(
     shape: "standalone",
   });
   ensureScaffoldEmailBrandingConfig(targetDir, name, templateName);
+  ensureScaffoldAppDbSchema(targetDir, name, templateName);
   ensureGuardedScaffold(targetDir);
   ensureAppQualityScaffold(targetDir, name, templateName);
   fixWebManifestName(targetDir, name, templateName, resolution?.sourceIdentity);
@@ -2827,6 +2830,7 @@ export {
   rewriteAgentChatAppId as _rewriteAgentChatAppId,
   applyScaffoldIdentity as _applyScaffoldIdentity,
   ensureScaffoldEmailBrandingConfig as _ensureScaffoldEmailBrandingConfig,
+  ensureScaffoldAppDbSchema as _ensureScaffoldAppDbSchema,
   fixWebManifestName as _fixWebManifestName,
   copyDir as _copyDir,
   copyTemplateTree as _copyTemplateTree,
@@ -3990,6 +3994,77 @@ function ensureScaffoldEmailBrandingConfig(
     configPath,
     `import { defineAppConfig } from "@agent-native/core/server";\n\nexport default defineAppConfig({\n  app: {\n    // This name appears in transactional emails. Change it to your product name.\n    name: ${appTitle},\n    // The source template keeps a renamed app from inheriting first-party email branding.\n    sourceTemplate: ${sourceTemplate},\n${homePathConfig}    // Optional: use your own absolute HTTPS logo URL in transactional emails.\n    // logoUrl: "https://example.com/logo.png",\n  },\n});\n`,
   );
+}
+
+function ensureScaffoldAppDbSchema(
+  appDir: string,
+  appName: string,
+  templateName?: string,
+): void {
+  const schemaName = defaultAppDbSchemaName(appName);
+  const drizzleSchemaPath = path.join(appDir, "drizzle", "schema.ts");
+  if (fs.existsSync(drizzleSchemaPath)) {
+    const content = fs.readFileSync(drizzleSchemaPath, "utf-8");
+    const updated = content.replaceAll(
+      'defineAppSchema("app_starter")',
+      `defineAppSchema(${JSON.stringify(schemaName)})`,
+    );
+    if (updated !== content) {
+      fs.writeFileSync(drizzleSchemaPath, updated);
+    }
+    return;
+  }
+
+  const serverSchemaPath = path.join(appDir, "server", "db", "schema.ts");
+  if (fs.existsSync(serverSchemaPath)) return;
+
+  const normalized = templateName
+    ? normalizeTemplateName(templateName)
+    : undefined;
+  const isBlankStarter =
+    !normalized ||
+    normalized === "default" ||
+    normalized === "chat" ||
+    normalized === "headless";
+  if (!isBlankStarter) return;
+
+  fs.mkdirSync(path.dirname(serverSchemaPath), { recursive: true });
+  fs.writeFileSync(
+    serverSchemaPath,
+    [
+      'import { defineAppSchema } from "@agent-native/core/db/schema";',
+      "",
+      `export const appSchema = defineAppSchema(${JSON.stringify(schemaName)});`,
+      "",
+      "// Define app tables inside `appSchema` so they live outside `public`:",
+      '// import { text } from "drizzle-orm/pg-core";',
+      '// import { createSharesTable, ownableColumns } from "@agent-native/core/db/schema";',
+      '// export const items = appSchema.table("items", { id: text("id").primaryKey(), ...ownableColumns() });',
+      '// export const itemShares = createSharesTable("item_shares", { schema: appSchema });',
+      "",
+    ].join("\n"),
+  );
+
+  const pluginsDir = path.join(appDir, "server", "plugins");
+  const dbConfigPath = path.join(pluginsDir, "database.ts");
+  if (!fs.existsSync(dbConfigPath)) {
+    fs.mkdirSync(pluginsDir, { recursive: true });
+    fs.writeFileSync(
+      dbConfigPath,
+      [
+        'import { defineAppConfig } from "@agent-native/core/server";',
+        "",
+        'import { appSchema } from "../db/schema.js";',
+        "",
+        "export default defineAppConfig({",
+        "  database: {",
+        "    schema: appSchema.schemaName,",
+        "  },",
+        "});",
+        "",
+      ].join("\n"),
+    );
+  }
 }
 
 function scaffoldGuidanceForTemplate(

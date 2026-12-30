@@ -245,4 +245,35 @@ describe("composed table scope", () => {
         .message,
     ).toMatch(/Stale/);
   });
+
+  it("scans appSchema.table(...) declarations including composed ownableColumns()", () => {
+    const unscopedRoot = makeTempAppRoot({
+      "server/db/schema.ts": [
+        'import { text } from "drizzle-orm/pg-core";',
+        'import { defineAppSchema } from "@agent-native/core/db/schema";',
+        'export const appSchema = defineAppSchema("app_crm");',
+        'export const deals = appSchema.table("deals", {',
+        '  id: text("id").primaryKey(),',
+        "});",
+      ].join("\n"),
+    });
+    expect(scanDbToolScoping({ root: unscopedRoot }).findings).toHaveLength(1);
+    expect(
+      scanDbToolScoping({ root: unscopedRoot }).findings[0].message,
+    ).toMatch(/deals/);
+
+    const scopedRoot = makeTempAppRoot({
+      "server/db/schema.ts": [
+        'import { text } from "drizzle-orm/pg-core";',
+        'import { defineAppSchema, ownableColumns } from "@agent-native/core/db/schema";',
+        'export const appSchema = defineAppSchema("app_crm");',
+        "function dealCols() { return { ...ownableColumns() }; }",
+        'export const deals = appSchema.table("deals", {',
+        '  id: text("id").primaryKey(),',
+        "  ...dealCols(),",
+        "});",
+      ].join("\n"),
+    });
+    expect(scanDbToolScoping({ root: scopedRoot }).findings).toHaveLength(0);
+  });
 });

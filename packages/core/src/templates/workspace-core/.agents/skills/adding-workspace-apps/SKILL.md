@@ -85,6 +85,13 @@ for additive migrations, health checks, or carefully scoped maintenance. Do not 
 storage; file bytes belong in upload/private-blob providers with only references
 saved to app tables.
 
+New apps should place domain tables in their own schema via
+`export const appSchema = defineAppSchema("app_<slug>")` and wire
+`appSchema.schemaName` into `defineAppConfig({ database: { schema: appSchema.schemaName } })`.
+Never query another app's schema directly — call that app's actions or A2A/MCP
+endpoints instead. `agent-native doctor` flags duplicate schema names across apps
+in a workspace.
+
 ## Scaffolding
 
 In local development, run
