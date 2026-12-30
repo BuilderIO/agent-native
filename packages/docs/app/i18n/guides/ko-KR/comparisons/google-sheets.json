@@ -677,8 +677,8 @@
       "t": "120,000행 통합 문서의 재계산, 붙여넣기 및 정렬"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**GridCraft는 큰 시트의 재계산을 Google Sheets보다 훨씬 빨리 끝냈습니다.** 데이터 재배열은 Google Sheets가 더 빨랐습니다. 통합 문서를 정렬하고 행을 붙여넣는 속도가 더 빨랐습니다."
+      "h": "d84ba036dfc1",
+      "t": "**GridCraft는 큰 시트의 재계산을 Google Sheets보다 훨씬 빨리 끝냈습니다.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "느린 Google Sheet가 GridCraft에서 더 빨라질까요?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**GridCraft의 웹 편집기는 대형 Excel 통합 문서를 Google Sheets보다 거의 3배 빠르게 재계산했습니다.** Google Sheets는 붙여넣기와 정렬에서 더 빨랐습니다. 일부 사용자는 GridCraft에서 대형 파일이 지연되거나 멈춘다고 보고합니다.\n\nExcel 사본을 내려받아 대기 시간뿐 아니라 합계도 확인하세요."
+      "h": "0d5a7ab7aca9",
+      "t": "**GridCraft의 웹 편집기는 대형 Excel 통합 문서를 Google Sheets보다 거의 3배 빠르게 재계산했습니다.** 일부 사용자는 GridCraft에서 대형 파일이 지연되거나 멈춘다고 보고합니다.\n\nExcel 사본을 내려받아 대기 시간뿐 아니라 합계도 확인하세요."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

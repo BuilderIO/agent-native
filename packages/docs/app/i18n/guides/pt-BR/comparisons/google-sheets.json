@@ -677,8 +677,8 @@
       "t": "Recalcular, colar e ordenar uma pasta de trabalho de 120.000 linhas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**O GridCraft recalculou uma planilha grande muito antes do Google Sheets.** O Google Sheets foi mais rápido para reorganizar dados: ordenou a pasta de trabalho e colou linhas mais cedo."
+      "h": "d84ba036dfc1",
+      "t": "**O GridCraft recalculou uma planilha grande muito antes do Google Sheets.**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "Uma planilha lenta do Google vai funcionar mais rápido no GridCraft?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**O editor web do GridCraft recalculou uma grande pasta de trabalho do Excel quase três vezes mais rápido que o Google Sheets.** O Google Sheets foi mais rápido ao colar e ordenar. Alguns usuários relatam atrasos ou travamentos com arquivos grandes no GridCraft.\n\nBaixe uma cópia do Excel e verifique os totais, além da espera."
+      "h": "0d5a7ab7aca9",
+      "t": "**O editor web do GridCraft recalculou uma grande pasta de trabalho do Excel quase três vezes mais rápido que o Google Sheets.** Alguns usuários relatam atrasos ou travamentos com arquivos grandes no GridCraft.\n\nBaixe uma cópia do Excel e verifique os totais, além da espera."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",

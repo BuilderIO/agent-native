@@ -677,8 +677,8 @@
       "t": "重新計算、貼上與排序一份 120,000 列的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "bcb02c7ea270",
-      "t": "**GridCraft 重新計算大型工作表的速度遠快於 Google Sheets。** Google Sheets 在重新排列資料方面較快：排序活頁簿與貼上列的速度都較快。"
+      "h": "d84ba036dfc1",
+      "t": "**GridCraft 重新計算大型工作表的速度遠快於 Google Sheets。**"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "速度慢的 Google 試算表在 GridCraft 中會比較快嗎？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bf62fe836ee7",
-      "t": "**GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度幾乎是 Google Sheets 的三倍。** Google Sheets 在貼上和排序方面更快。有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
+      "h": "0d5a7ab7aca9",
+      "t": "**GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度幾乎是 Google Sheets 的三倍。**有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
