@@ -8,7 +8,7 @@ const scope = "Median of three rounds · December 26, 2026";
 const method =
   "We opened and reloaded a project with 3,000 made-up tasks and searched for eight of them in headless Chrome on the same Mac, with Vikunja’s server running on that Mac. We used Super Productivity 20.3.2 and Vikunja 2.9.1. We ran three rounds, switching which app went first. We timed each search from the last keystroke until the right task appeared and the page responded. We added the eight waits, allowing a tenth of a second per search before deducting points.";
 const limits =
-  "Vikunja displayed 50 tasks at a time. Super Productivity drew all 3,000 rows. We used the first picture that stayed visibly unchanged, ignoring changes too faint to see. Counting from when the titles were readable gave Vikunja 59 points instead of 69, still a C. These times exclude starting the apps and don’t tell you how long a remote server would take to respond.";
+  "Vikunja displayed 50 tasks at a time. Super Productivity drew all 3,000 rows. We used the first picture where the result was complete and readable, ignoring fading scroll bars, blinking cursors, pop-up hints and changes too faint to see. Counting from when the titles were readable gave Vikunja 59 points instead of 64, still a C. These times exclude starting the apps and don’t tell you how long a remote server would take to respond.";
 
 export const localTasksTrial: Trial = {
   graded: true,
@@ -35,7 +35,7 @@ export const localTasksTrial: Trial = {
         },
         {
           task: "Reload the project",
-          ms: [1916.9, 1955.4, 1828.1],
+          ms: [1553.6, 1569.3, 1455.9],
           rounds: [1, 2, 3],
         },
         {

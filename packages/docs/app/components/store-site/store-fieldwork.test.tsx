@@ -1182,8 +1182,8 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   const local = fieldwork?.additionalTrials?.at(0);
   expect(
     speedScores(["Super Productivity", "Vikunja"], local)[1]?.score,
-    // oracle-change: Super Productivity's ends moved to the last visible change (Dec 30).
-  ).toBeCloseTo(68.74, 2);
+    // oracle-change: One end rule for every speed test (Dec 30): the result complete and readable.
+  ).toBeCloseTo(64.34, 2);
   for (const [id, score, apps] of [
     ["super-productivity", 100, ["Super Productivity", "Vikunja"]],
     ["vikunja", 69.8898, ["Todoist", "Vikunja"]],
