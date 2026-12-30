@@ -765,20 +765,20 @@
       "t": "このスピード評価は、PowerPointではなく、Open SlideをPitchとDeckCraftと比較した計時に基づきます。より厳しい数え方ではCに近いです。"
     },
     "cmp:powerpoint:add[2].scope": {
-      "h": "15bf56ebb1cc",
-      "t": "各作業 5 回 · Mac · 2026年12月27日"
+      "h": "bf9639f96283",
+      "t": "各作業 3 回 · Mac · 2026 年 12 月 30 日"
     },
     "cmp:powerpoint:trial.scope": {
       "h": "89bc25f3d5f9",
       "t": "作業ごとに3または5ラウンド · Mac · 2026年12月27日・28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "5b6a263504ba",
-      "t": "**長いプレゼンテーションの PDF 保存は、PowerPoint が DeckCraft のウェブ版よりはるかに早く、プレゼンテーションを開くのも少し早いです。** DeckCraft はすべてのスライドを複製するのがはるかに速いです。DeckCraft の PDF 書き出しはその後速くなりました。"
+      "h": "39a35161410e",
+      "t": "**PowerPoint は、長いプレゼンテーションを DeckCraft の Web 版よりずっと早く PDF に保存します。** 全スライドの複製は DeckCraft がはるかに高速です。プレゼンテーションを開いて最後のスライドに到達する時間は、両者ほぼ同じでした。DeckCraft の PDF 書き出しはその後速くなっています。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "0b40a68f8af0",
-      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
+      "h": "2e4ec6871322",
+      "t": "**非常に長いプレゼンテーションの PDF を最も早く作成したのは PowerPoint** で、次が Open Slide、DeckCraft の Web 版は大きく遅れました。開いて最後のスライドに到達する時間は、3 つともほぼ同じでした。DeckCraft の PDF 書き出しはその後速くなっています。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "DeckCraft の Mac アプリで、スライド 31 枚のプレゼンテーションを開く、複製する、保存する"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "0b40a68f8af0",
-      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
+      "h": "2e4ec6871322",
+      "t": "**非常に長いプレゼンテーションの PDF を最も早く作成したのは PowerPoint** で、次が Open Slide、DeckCraft の Web 版は大きく遅れました。開いて最後のスライドに到達する時間は、3 つともほぼ同じでした。DeckCraft の PDF 書き出しはその後速くなっています。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -833,8 +833,8 @@
       "t": "これは画像の多い長いデッキです。31枚のスライドでは、PowerPointとDeckCraftのMacアプリはほぼ同じ時間で開きました。スライドショーの再生は比較していません。"
     },
     "cmp:powerpoint:add[2].method": {
-      "h": "ceacdab1ac91",
-      "t": "2026年12月27日 · PowerPoint for Mac 16.118とDeckCraftのWeb版0.20.0をChromeでローカル実行し、M4 Max搭載のMac 1台で使用しました。どちらも同じ465スライドのプレゼンテーションの新しいコピーを開き、どちらのアプリを先に実行するかを交互に変えました。各作業については中央値を採用しました。\n\n開く操作は、計測した2つの手順の合計です。ファイルを開くこと、そしてスライド465が描画されるまでEndキーを押すことです。複製は、PowerPointではCommand-Dから始まり、DeckCraftでは「Duplicate Selected Slides」のクリックから始まり、画面の変化が止まった時点で終了しました。PDFは完全なファイルが保存された時点で終了しました。すべてのPDFは465ページでした。\n\nPowerPointには2種類のPDFがあります。私たちはMac上で作成される「Best for printing」を計測しました。以前の5ラウンドではクリックがその選択肢を外し、Microsoftのオンラインサービスがファイルを作成するのに20秒から58秒かかりました。私たちはそれらの時間をカウントせず、それらを含めてもどちらの評価も変わりません。\n\nこのMacでは他の作業も実行されていたため、プロセッサが少なくとも半分アイドル状態のときだけ作業を開始しました。時間のばらつきが15%を超えたため、5ラウンド実施しました。範囲を中央値で割った値は、PowerPointの複製で43.2%、DeckCraftの複製で20.6%、PowerPointのPDFで15.5%でした。保存と元に戻す操作はどちらのアプリでも1秒未満で、評価するには速すぎました。\n\nこのテストの後、DeckCraftには新しいPDF書き出し機能が導入されました。12月28日に別の低速なMacで試したところ、同じ465スライドの処理に約104秒かかりました。この時間は評価に含まれていません。"
+      "h": "fbf6f77175bd",
+      "t": "2026 年 12 月 30 日 · M4 Max を搭載した 1 台の Mac で、Mac 版 PowerPoint 16.118 と、ローカルで動かした Chrome 上の DeckCraft Web 版 0.20.0 を、同じ 465 枚のプレゼンテーションで使いました。各作業を 3 回行い、中央の時間を採用しました。\n\n開く時間は、ファイルを開く操作と、End を押してスライド 465 とサムネイルが描画されるまでの 2 つを足したものです。開くたびに両アプリを起動し直しました。複製は PowerPoint では Command-D、DeckCraft では Duplicate Selected Slides のクリックで開始し、サムネイルとスライド数が変わった時点で終了としました。3 回とも PowerPoint のサムネイルとスライド数は正しかったものの、メイン画面は別のスライドを表示したままでした。PDF はファイル全体が保存された時点で終了です。どの PDF も 465 ページでした。\n\n各作業の計時は、アプリが反応するイベントから始めます。キー操作はキーを押し下げた時点、クリックはボタンを離した時点からです。PowerPoint の PDF は、Mac 上で作成される「Best for printing」を採用しました。\n\nこのテストの後、DeckCraft の PDF 書き出しが新しくなりました。12 月 28 日に別の遅い Mac で試したところ、同じ 465 枚で約 104 秒でした。この時間は評価に含みません。"
     },
     "cmp:powerpoint:trial.method": {
       "h": "e6d4d12ad81c",

@@ -441,8 +441,8 @@
       "t": "مجموعة الشرائح التي صدّرها Open Slide، مفتوحة في PowerPoint مع تحديد مربع نص SCIENCE الخاص بها للتحرير"
     },
     "rev:openslide:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+      "h": "2e4ec6871322",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض طويل جدًا أولًا**، قبل Open Slide، وتأخرت نسخة الويب من DeckCraft كثيرًا. واستغرقت التطبيقات الثلاثة الوقت نفسه تقريبًا لفتح العرض والوصول إلى آخر شريحة. وأصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
