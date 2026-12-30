@@ -752,6 +752,11 @@ export const retimings = {
     textKey: "speed.retimingOpen",
     note: "We’re retiming how these apps open, so these speed grades may change.",
   },
+  painting: {
+    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
+    textKey: "speed.retimingPainting",
+    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
+  },
 } as const;
 export type Retiming = keyof typeof retimings;
 
