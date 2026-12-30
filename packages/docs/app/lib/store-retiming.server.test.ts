@@ -65,6 +65,13 @@ describe("notes on speed tests we’re timing again", () => {
       "Agent-Native Calendar": "retest",
       Thunderbird: "month",
     });
+    // oracle-change: The audio test and the vector drawing test are being timed again.
+    expect(noted("audition")).toEqual(
+      retest("Adobe Audition", "Audacity", "SoundCraft"),
+    );
+    expect(noted("illustrator")).toEqual(
+      retest("Adobe Illustrator", "Inkscape", "VectorCraft", "SVG-Edit"),
+    );
     expect(noted("typora")).toEqual({});
     expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.

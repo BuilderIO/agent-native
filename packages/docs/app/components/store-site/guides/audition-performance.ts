@@ -12,6 +12,7 @@ const memory =
   "One SoundCraft export failed in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds.";
 
 export const auditionTrial: Trial = {
+  retiming: "retest",
   fullGroup: true,
   summary,
   method: method + " " + limits + " " + memory,
