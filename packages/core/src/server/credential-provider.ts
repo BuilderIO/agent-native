@@ -2702,6 +2702,9 @@ export async function resolveSecretDetailed(
     (endpointFor?.scope === "workspace" && !keyIsPersonal);
   const skipPersonalEndpoint = endpointFor !== undefined && !keyIsPersonal;
   const skipSharedEndpoint = endpointFor !== undefined && !keyIsShared;
+  const sharedEndpointFrom = (scopeId: string) =>
+    endpointFor === undefined ||
+    (keyIsShared && endpointFor.scopeId === scopeId);
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
@@ -2780,12 +2783,17 @@ export async function resolveSecretDetailed(
         return personal;
       }
 
-      if (orgId && !skipSharedEndpoint) {
+      if (orgId && sharedEndpointFrom(orgId)) {
         const fromOrg = await readOrgScopedSecret(key, orgId, email);
         if (fromOrg) return fromOrg;
       }
       if (personalReadError) {
-        return { value: null, lookupFailed: true, cause: personalReadError };
+        return {
+          value: null,
+          lookupFailed: true,
+          cause: personalReadError,
+          afterSharedChoice: true,
+        };
       }
       if (personal) return { ...personal, afterSharedChoice: true };
 
@@ -2817,7 +2825,11 @@ export async function resolveSecretDetailed(
       }
 
       const vaultOrgId = process.env.AGENT_VAULT_ORG_ID?.trim();
-      if (vaultOrgId && vaultOrgId !== orgId && !skipSharedEndpoint) {
+      if (
+        vaultOrgId &&
+        vaultOrgId !== orgId &&
+        sharedEndpointFrom(vaultOrgId)
+      ) {
         const designatedVaultAccess = await canReadDesignatedVaultFallback(
           vaultOrgId,
           key,
