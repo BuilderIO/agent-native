@@ -3,7 +3,6 @@ import { marked, type Token, type Tokens } from "marked";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 
-import { usePrefersReducedMotion } from "../use-prefers-reduced-motion";
 import { TemplateLandingFaq } from "../template-landing";
 import {
   Dialog,
@@ -12,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
+import { usePrefersReducedMotion } from "../use-prefers-reduced-motion";
 import { CodeBlock } from "../website-redesign/ds/code-block";
 import { siteContentHref, safeHref, type Article } from "./public-content";
 import { SiteContentCallout, CopyControl } from "./shared";
@@ -302,7 +302,11 @@ export function MarkdownBlocks({
             headingIds.set(base, count + 1);
             const id = count ? `${base}-${count + 1}` : base;
             const Heading = `h${Math.max(2, token.depth)}` as
-              "h2" | "h3" | "h4" | "h5" | "h6";
+              | "h2"
+              | "h3"
+              | "h4"
+              | "h5"
+              | "h6";
             const step =
               token.depth === 3
                 ? STEP.exec(inlineText(token.tokens))?.[1]

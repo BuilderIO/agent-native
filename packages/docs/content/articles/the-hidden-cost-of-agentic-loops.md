@@ -25,7 +25,7 @@ Then I looked at mine.
 
 At the rate I was going that week, I was using the equivalent of **over $3 million a year** in tokens across a bunch of monthly plans.
 
-I didn’t feel like I was doing *that* much more than usual. But I was draining my subscriptions faster than ever and I couldn’t figure out why.
+I didn’t feel like I was doing _that_ much more than usual. But I was draining my subscriptions faster than ever and I couldn’t figure out why.
 
 ## The surprise line item
 
