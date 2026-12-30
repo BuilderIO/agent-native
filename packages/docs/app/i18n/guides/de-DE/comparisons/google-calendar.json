@@ -533,8 +533,8 @@
       "t": "Einen Monat öffnen, zwischen Monaten navigieren und Termine finden"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar hat Termine deutlich schneller gefunden als Google Calendar.** Agent-Native Calendar lief lokal. Die Zeiten von Google Calendar enthalten die Internetverbindung."
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar lief lokal. Die Zeiten von Google Calendar enthalten die Internetverbindung."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",

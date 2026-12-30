@@ -89,8 +89,8 @@
       "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
     },
     "rev:compositor:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "各作業を同じ Mac で実行したところ、**Compositor は大きな Photoshop ファイルを PhotoCraft より早く開きました。**"
+      "h": "8239a45acc2a",
+      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** PNG の書き出しは PhotoCraft が先でした。ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "レイヤーを含むポスターを編集し続けられますか？"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "0fce397c279b",
-      "t": "**Compositor は、独自の .comp 形式で保存するレイヤー付きの Mac 用グラフィックに向いています。** プロジェクトを開き直しても、見出し、レイヤー、マスクは編集可能なままです。Mac での計測では、大きなレイヤー付きファイルの読み込みが PhotoCraft より高速でした。"
+      "h": "0835f2be8e48",
+      "t": "**Compositor は、独自の .comp 形式で保存するレイヤー付きの Mac 用グラフィックに向いています。** プロジェクトを開き直しても、見出し、レイヤー、マスクは編集可能なままです。Mac での計測では、大きなレイヤー付きファイルの読み込みが PhotoCraft より高速でした。ただし、Pixelmator Pro はさらに早く開きました。"
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

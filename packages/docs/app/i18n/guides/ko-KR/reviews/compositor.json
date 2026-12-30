@@ -89,8 +89,8 @@
       "t": "도구 막대와 레이어 패널이 보이는 Compositor에서 열린 알프스 호수 사진"
     },
     "rev:compositor:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "각 작업을 같은 Mac에서 실행한 결과, **Compositor는 큰 Photoshop 파일을 PhotoCraft보다 먼저 열었습니다.**"
+      "h": "8239a45acc2a",
+      "t": "같은 Mac에서 **Compositor는 PhotoCraft보다 큰 Photoshop 파일을 먼저 열고 저장했습니다.** PNG는 PhotoCraft가 먼저 내보냈습니다. Pixelmator Pro는 두 앱보다 먼저 파일을 열었습니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -193,8 +193,8 @@
       "t": "레이어가 포함된 포스터를 계속 편집할 수 있나요?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
-      "h": "0fce397c279b",
-      "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열었습니다."
+      "h": "0835f2be8e48",
+      "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열었습니다. 다만 Pixelmator Pro는 더 일찍 열었습니다."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
       "h": "0fb133acc3d5",

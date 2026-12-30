@@ -51,6 +51,28 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.249.0
+
+### Minor Changes
+
+- d336dd2: Credential read order no longer depends on role. Everyone runs on their own credential first unless they chose the organization's for that key with the new `set-credential-choice` action; their own is then the fallback. The choice is per person and per organization, stored in the `credential-choices:<orgId>` user setting. On an owner's or admin's first read after upgrading, each credential they hold personally is recorded as "use the organization's", so nothing they run on changes.
+- 689a9a4: Settings shows which of two same-name credentials you run on. When you and your organization both saved a key, its row on API keys, Model and the secrets list says which one is used, with "Use the organization's" or "Use mine" to switch. `list-api-keys` and `list-model-providers` report it as `inUse`, and the secrets status reports `personalUnused` for a saved personal key the organization's replaces.
+
+### Patch Changes
+
+- 2793be7: The API keys and Model provider listings now tell agents which key name to pass when switching credentials, and when no switch is offered.
+- 8862305: `chooseDesignStyle` no longer ignores the requested tone when a layout has no preset for it. It now uses the closest tone the layout has, from the new `nearestTones` ranking, instead of the layout's first preset. The new `resolveDesignStyle` returns the same style with the tone it used and a `fallback` field when the requested tone had no preset.
+- 25f52f3: Fold the Design app's art direction into the synced `frontend-design` skill: who decides the look (brand, then a style preset, then a chosen direction), defaults to refuse, a type scale per product mode, contrast pairs, and imagery. The Builder Code starter's skill and `DESIGN.md` now defer to `ChooseDesignStyle` when it is offered.
+
+  The Builder Code starter now applies its palette to the Base UI parts itself: an `app-palette` Vite plugin regenerates `app/tokens/palette.css` from the shadcn values in `app/global.css`, with the toolkit's full brand, gray and status scales, `--primary-foreground` as the solid label, and the part radius scale following `--radius`. Workspace linking keeps the starter's own `frontend-design` skill instead of replacing it with the shared copy.
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [99f803f]
+  - @agent-native/actions@0.1.29
+  - @agent-native/agentkit@0.249.0
+  - @agent-native/recap-cli@0.5.140
+
 ## 0.248.3
 
 ### Patch Changes
@@ -4028,22 +4050,5 @@
   - @agent-native/agentkit@0.2.12
   - @agent-native/recap-cli@0.5.42
   - @agent-native/toolkit@0.21.2
-
-## 0.189.0
-
-### Minor Changes
-
-- debfb07: Add a primary Continue with Agent-Native action to hosted sign-in pages.
-- d261070: Add per-message and beginning-of-chat revert controls for autosaved resources.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 34822ca: Improve the mobile login and signup layout.
-- 08b601f: Integration logos now use each brand's current official mark. Figma, GitLab, Cloudflare, PayPal, Supabase, Neon, Asana, Canva, Intercom, Netlify, Zapier, Notion, HubSpot, Stripe, Linear, Sentry, and GitHub replace single-color glyphs or retired versions; FullStory, PostHog, monday.com, and Grafana replace stand-in, outdated, or 16px favicon icons; and the Jira entry and Jira API key tile show Jira's mark instead of the Atlassian triangle. Intercom, Linear, Netlify, and Sentry now invert in dark mode like the other dark marks, and Notion no longer does because its official block carries its own white face.
-- Updated dependencies
-  - @agent-native/agentkit@0.2.11
-  - @agent-native/recap-cli@0.5.41
-  - @agent-native/toolkit@0.21.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

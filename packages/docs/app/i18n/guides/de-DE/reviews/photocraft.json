@@ -105,8 +105,8 @@
       "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "4c19bf7efcd8",
-      "t": "Bei jeder Aufgabe auf demselben Mac **öffnete Compositor eine große Photoshop-Datei früher als PhotoCraft.**"
+      "h": "8239a45acc2a",
+      "t": "Auf demselben Mac **öffnete und speicherte Compositor eine große Photoshop-Datei früher als PhotoCraft.** PhotoCraft exportierte das PNG früher. Pixelmator Pro öffnete die Datei früher als beide."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

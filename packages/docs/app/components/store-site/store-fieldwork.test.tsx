@@ -507,9 +507,10 @@ it("grades Outlook, Thunderbird and MailCraft from one Mac test", () => {
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 3, 7]);
   expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(2))).toEqual(
     // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
-    ["42.11", "57.71", "100.00"],
+    // oracle-change: Our own waits come off the message opening times of all three.
+    ["41.42", "57.71", "100.00"],
   );
-  expect(originalScores.performance).toBeCloseTo(42.11, 2);
+  expect(originalScores.performance).toBeCloseTo(41.42, 2);
   expect(rows.find((item) => item.id === "mailcraft")?.performance).toBe(100);
   expect(
     rows.find((item) => item.app === "Thunderbird")?.performance,
@@ -1407,8 +1408,8 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
-  // oracle-change: PhotoCraft uses the Compositor result, not a Pixelmator timing.
-  expect(speed("PhotoCraft")).toBeCloseTo(60.16, 2);
+  // oracle-change: PhotoCraft’s grade follows the December 30 rerun, linked through Compositor.
+  expect(speed("PhotoCraft")).toBeCloseTo(31.57, 2);
   assert(fieldwork?.trial);
   // oracle-change: The M5 comparison has its own grades and leaves the table above unchanged.
   const layered = fieldwork.additionalTrials?.at(0);
@@ -1418,7 +1419,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     layered,
   );
   expect(ratios.map((r) => r && Number((100 / r).toFixed(2)))).toEqual([
-    51.96, 92.36, 79.9,
+    69.73, 88.77, 29.46,
   ]);
   expect(fieldwork.trial.timedVersions).toEqual([
     { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
@@ -1767,7 +1768,7 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
 
-// oracle-change: Mac runs grade Compositor (A, 100) and PhotoCraft (C, 60.16) on the Photoshop page.
+// oracle-change: The December 30 rerun grades Compositor A (93.82) and PhotoCraft D (31.57) on this trial.
 it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
@@ -1784,9 +1785,10 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
       ({ values }) => values,
     ),
   ).toEqual([
-    [1561.9, 3632.1],
-    [1565.2, 3331.6],
-    [3872.0, 4171.7],
+    // oracle-change: The December 30 rerun; PhotoCraft’s save was still running after 90 seconds.
+    [2343, 3288],
+    [4190, 3360],
+    [3710, 90000],
   ]);
   expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
     85.49,
@@ -1936,7 +1938,7 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 
 it.each([
   // oracle-change: Google Docs and GenOffice Docs now share a test, so that row needs no link.
-  ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
+  ["pixelmator", "PhotoCraft", 31.57, "Compositor"],
 ] as const)(
   "links %s to the test that graded %s",
   (slug, name, score, against) => {

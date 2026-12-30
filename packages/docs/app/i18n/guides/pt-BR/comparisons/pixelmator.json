@@ -445,8 +445,8 @@
       "t": "para editar um PSD rapidamente no navegador"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "69939e7279c9",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição. Nessa imagem, os dois apps exportaram o PNG quase na mesma velocidade.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
+      "h": "3ad7f0729bac",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -457,8 +457,8 @@
       "t": "Cronometramos abertura e redimensionamento em 25 de dezembro de 2026, com cada app em seu próprio Mac mini do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Voltamos a cronometrar a exportação em PNG em 28 de dezembro, com os dois apps em um único Mac M5 com 48 GB de memória e macOS 27.2. Nossos primeiros tempos de PNG deixaram de fora trabalho que o Pixelmator Pro fazia enquanto a janela de salvamento estava aberta e não esperaram pelo aviso “Working...” do Compositor. Usamos o Pixelmator Pro 5.0 da App Store e o Compositor 1.9.5 em uma cópia de teste separada. Não cronometramos o Compositor 2.1.1, a versão usada na maioria das verificações desta página. Cada app executou cada tarefa três vezes e vale o tempo do meio. Cada app recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só entra se pelo menos um app precisar de um segundo ou mais. A imagem foi feita por nós: um PSD de 10.240 por 7.680 pixels com duas camadas. Abrir e redimensionar incluem um clique na outra camada para sabermos que o app voltou a responder. Exportar vai do primeiro clique até o PNG estar completamente gravado, a imagem parada e nenhum sinal de progresso visível. Digitar o nome do arquivo e a pasta não conta, a menos que o app esteja trabalhando durante esse tempo. Abrir o app não conta. Antes da abertura cronometrada, o app já havia aberto esta imagem e uma segunda. Conferimos cada resultado: o PNG tinha de coincidir com o original em cada pixel, e a imagem menor precisava ter o tamanho certo e as duas camadas. O PhotoCraft não participou deste teste."
     },
     "orig:pixelmator:perf.limits": {
-      "h": "b4055c0e7336",
-      "t": "O Pixelmator Pro ficou ocupado durante todo o tempo em que sua janela de salvamento esperou pelo nome do arquivo, cerca de meio segundo, e contamos isso. Deixar esse tempo de fora mantém o Pixelmator Pro com A e leva o Compositor a cerca de 80, ainda um B. No teste separado com três apps, a janela de salvamento ficou aberta por mais tempo e esse trabalho acrescentou 6,7 segundos à exportação em PNG do Pixelmator Pro. Na abertura e no redimensionamento, os apps rodaram em dois Macs, e gravar em disco foi cerca de 5% mais lento no Mac do Compositor. Tornar os tempos de qualquer um dos dois apps 5% mais rápidos ou mais lentos ali não muda nenhuma letra. Concedemos um décimo de segundo para cada tarefa. Se fosse contado por clique, o Compositor tiraria A. Se as imagens do Pixelmator Pro realmente terminassem 0,06 segundo mais tarde do que medimos ao abrir e redimensionar, o Compositor também tiraria A. Para o redimensionamento escolhemos Nearest Neighbor nos dois apps. O Pixelmator Pro normalmente usa Bilinear, e voltamos para essa opção antes de cada rodada. Escolher o método não conta em nenhum dos dois apps. Ao abrir e redimensionar, esperamos dois segundos antes de clicar na outra camada; essa pausa não conta. O aviso “Working...” do Compositor ficava fora da área que observamos ao abrir e redimensionar, então esses tempos não esperam por ele. O PNG do Compositor tem um quarto canal para transparência; o do Pixelmator Pro não. Todos os pixels nos dois são totalmente opacos."
+      "h": "6bcf0e183719",
+      "t": "O Pixelmator Pro ficou ocupado durante todo o tempo em que sua janela de salvamento esperou pelo nome do arquivo, cerca de meio segundo, e contamos isso. Deixar esse tempo de fora mantém o Pixelmator Pro com A e leva o Compositor a cerca de 80, ainda um B. Na abertura e no redimensionamento, os apps rodaram em dois Macs, e gravar em disco foi cerca de 5% mais lento no Mac do Compositor. Tornar os tempos de qualquer um dos dois apps 5% mais rápidos ou mais lentos ali não muda nenhuma letra. Concedemos um décimo de segundo para cada tarefa. Se fosse contado por clique, o Compositor tiraria A. Se as imagens do Pixelmator Pro realmente terminassem 0,06 segundo mais tarde do que medimos ao abrir e redimensionar, o Compositor também tiraria A. Para o redimensionamento escolhemos Nearest Neighbor nos dois apps. O Pixelmator Pro normalmente usa Bilinear, e voltamos para essa opção antes de cada rodada. Escolher o método não conta em nenhum dos dois apps. Ao abrir e redimensionar, esperamos dois segundos antes de clicar na outra camada; essa pausa não conta. O aviso “Working...” do Compositor ficava fora da área que observamos ao abrir e redimensionar, então esses tempos não esperam por ele. O PNG do Compositor tem um quarto canal para transparência; o do Pixelmator Pro não. Todos os pixels nos dois são totalmente opacos."
     },
     "orig:pixelmator:perf.evidence": {
       "h": "807d499e54d6",
@@ -653,8 +653,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "69939e7279c9",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição. Nessa imagem, os dois apps exportaram o PNG quase na mesma velocidade.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
+      "h": "3ad7f0729bac",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",
@@ -741,32 +741,20 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "5b934bb12fde",
-      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M4 Mac com um PSD em camadas de 604 MB. O PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro."
+      "h": "b00316911e26",
+      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M5 Pro Mac com um PSD em camadas de 604 MB. O PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro."
     },
     "cmp:pixelmator:add[0].scope": {
-      "h": "d29af73a8ecd",
-      "t": "Três rodadas em um M5 Mac · 27 de dezembro de 2026"
+      "h": "d139854e875f",
+      "t": "Três rodadas em um M5 Mac · 30 de dezembro de 2026"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "fc19d0952dd4",
-      "t": "O PhotoCraft exportou o PNG completo mais rápido. O Compositor salvou o PSD em camadas mais rápido. Esses resultados são separados das notas principais."
+      "h": "8a7754653864",
+      "t": "O Pixelmator Pro abriu o arquivo primeiro, antes do Compositor e do PhotoCraft. O PhotoCraft exportou o PNG completo primeiro. O Compositor salvou o PSD com camadas primeiro. Esses resultados são separados das notas principais."
     },
     "cmp:pixelmator:add[0].method": {
-      "h": "8c56fd6b0512",
-      "t": "Abrimos o mesmo PSD de três camadas em um M5 Mac com 48 GB de memória e macOS 27.2. A abertura incluiu selecionar outra camada e confirmar o aviso de memória do PhotoCraft. Contamos o trabalho durante a caixa de diálogo de salvamento até a última alteração no arquivo. Todos os nove PSDs salvos foram reabertos com suas três camadas nomeadas. A nota deste teste depende de contar o trabalho na janela de salvamento: sem ele, o Pixelmator Pro teria um A (100), e o Compositor (74.5) e o PhotoCraft (73.9) um C."
-    },
-    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
-      "h": "272e81a301ff",
-      "t": "Os tempos incluem o trabalho que os apps fizeram enquanto a janela de salvamento estava aberta."
-    },
-    "cmp:pixelmator:add[0].gn[Compositor]": {
-      "h": "272e81a301ff",
-      "t": "Os tempos incluem o trabalho que os apps fizeram enquanto a janela de salvamento estava aberta."
-    },
-    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
-      "h": "272e81a301ff",
-      "t": "Os tempos incluem o trabalho que os apps fizeram enquanto a janela de salvamento estava aberta."
+      "h": "28d1e3201ac7",
+      "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 1.9.5 (build 91), no Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) e no PhotoCraft 0.24.6 para a web, rodando localmente no Chrome for Testing 159.0.8154.6, em um Mac M5 Pro com 48 GB de memória e macOS 27.2. Cada tarefa teve três rodadas válidas, e vale o tempo do meio. Na abertura, os apps se revezaram para ir primeiro. Cada tempo vai do toque que iniciou a tarefa até a tela mostrar o resultado pronto e o arquivo salvo, se houver, parar de mudar, o que acontecesse por último. A exportação do Compositor abre em PSD, então escolher PNG exige um clique a mais, que contamos. O PhotoCraft ainda mostrava “Saving…” 90 segundos depois de gravar o PSD, por isso o salvamento conta como mais de 90 segundos. O arquivo em si estava completo."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",

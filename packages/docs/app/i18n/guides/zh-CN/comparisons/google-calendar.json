@@ -533,8 +533,8 @@
       "t": "打开月份、切换月份并查找事件"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar 查找活动的速度远快于 Google Calendar。** Agent-Native Calendar 在本地运行。Google Calendar 的时间包含网络连接的时间。"
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar 在本地运行。Google Calendar 的时间包含网络连接的时间。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",

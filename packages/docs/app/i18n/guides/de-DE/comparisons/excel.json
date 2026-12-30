@@ -573,8 +573,8 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets fast vier Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\nAm 30. Dezember haben wir alle vier Apps erneut getestet, und die langsameren Zeiten von Calc vom 28. Dezember traten nicht wieder auf.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets fast vier Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\nAm 30. Dezember haben wir alle vier Apps erneut getestet, und die langsameren Zeiten von Calc vom 28. Dezember traten nicht wieder auf.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Dieser Test mit fünf Aufgaben nutzte die Mac-Apps mit Skripten und gab Excel ein C, GridCraft ein D und LibreOffice Calc ein B. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Öffnen, Einfügen und Speichern einer großen Arbeitsmappe"
     },
     "cmp:excel:trial.summary": {
-      "h": "875dc8c838fc",
-      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets fast vier Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\nAm 30. Dezember haben wir alle vier Apps erneut getestet, und die langsameren Zeiten von Calc vom 28. Dezember traten nicht wieder auf.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
+      "h": "1d1425384330",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets fast vier Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\nAm 30. Dezember haben wir alle vier Apps erneut getestet, und die langsameren Zeiten von Calc vom 28. Dezember traten nicht wieder auf.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Dieser Test mit fünf Aufgaben nutzte die Mac-Apps mit Skripten und gab Excel ein C, GridCraft ein D und LibreOffice Calc ein B. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "cmp:excel:trial.method": {
       "h": "60c469a483ab",
@@ -1025,8 +1025,8 @@
       "t": "**Eine große Arbeitsmappe zu sortieren war in GridCrafts Mac-App und Calc viel schneller als in Excel.** Beim Neuberechnen und Filtern führte Calc vor Excel, und Excel schlug GridCraft.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten. Dieser frühere Test ist nicht Teil der Geschwindigkeitsnoten."
     },
     "cmp:excel:add[0].method": {
-      "h": "ec12e6a133bf",
-      "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCrafts Mac-App 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Bei diesen fünf Aufgaben erzielte Calc 77,0, ein B, Excel 58,4, ein C, und GridCrafts Mac-App 29,0, ein D. Wir haben diesen Test in den Noten am 28. Dezember ersetzt, weil GenOffice Sheets dieselben Aufgaben nicht abschließen konnte. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
+      "h": "10c772447c06",
+      "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCrafts Mac-App 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Bei diesen fünf Aufgaben erzielte Calc 77,0, ein B, Excel 58,4, ein C, und GridCrafts Mac-App 29,0, ein D. Wir haben diesen Test in den Noten am 28. Dezember ersetzt. GenOffice Sheets 0.15.893 konnte diese Datei filtern, aber weder neu berechnen noch sortieren. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
@@ -1060,7 +1060,39 @@
       "h": "788907bc57ba",
       "t": "für Microsofts eigene kostenlose Browserversion; sie ist nicht Open Source"
     },
-    "cmp:excel:add[0].timesNote": {
+    "cmp:excel:add[3].scope": {
+      "h": "54d2b4f47aa3",
+      "t": "Ohne Note · Drei Runden auf einem Mac · 27. Dezember 2026"
+    },
+    "cmp:excel:add[3].metric": {
+      "h": "757953630159",
+      "t": "Öffnen, Einfügen und Speichern auf einem Mac"
+    },
+    "cmp:excel:add[3].summary": {
+      "h": "2ecf9868b258",
+      "t": "**Ohne Note.** GenOffice Sheets öffnete die Excel-Arbeitsmappe in weniger als der Hälfte der Zeit, die GridCrafts Mac-App brauchte: . GridCrafts Mac-App öffnete die CSV, fügte 20.001 Zeilen ein und speicherte eine Kopie früher.\n\nWir benoten diesen Test nicht, weil er GridCrafts Mac-App verwendete, nicht die Edition, die Get installiert."
+    },
+    "cmp:excel:add[3].method": {
+      "h": "9f9b1608966d",
+      "t": "GenOffice Sheets öffnete die Excel-Arbeitsmappe in 1,9 Sekunden, GridCrafts Mac-App in 4,0. Wir haben uns abgewechselt, welche App zuerst startet, und dabei frische Kopien in GenOffice Sheets 0.15.893 und GridCraft 0.20.0 verwendet. Wir haben jeden Start gemessen, bis die letzte Zeile lesbar war. Beim Einfügen haben wir die letzte Zelle der eingefügten Daten geprüft. Wir haben den Dialog „Speichern unter“ in GenOffice und den Speicherbefehl in GridCraft verwendet und dann beide Kopien geprüft und Stichproben ihrer Zellen genommen. Wir haben die ersten drei Messungen aus einem unterbrochenen Durchgang behalten und nur das fehlende Speichern für diese App wiederholt. Für jede Aufgabe haben wir die mittlere Zeit verwendet."
+    },
+    "cmp:excel:add[4].scope": {
+      "h": "0b4840c45ffe",
+      "t": "Ohne Note · GridCrafts Mac-App, Excel und LibreOffice Calc · 22. Dezember 2026"
+    },
+    "cmp:excel:add[4].metric": {
+      "h": "a5adaaed7521",
+      "t": "App starten und eine große Arbeitsmappe öffnen"
+    },
+    "cmp:excel:add[4].summary": {
+      "h": "db2d006fd5d4",
+      "t": "**Ohne Note.** Beim Start aus dem geschlossenen Zustand öffnete Excel die Arbeitsmappe etwa anderthalb Sekunden früher als GridCrafts Mac-App."
+    },
+    "cmp:excel:add[4].method": {
+      "h": "63d8c0541f68",
+      "t": "Wir haben auch den Start jeder App samt Öffnen der Arbeitsmappe gemessen. Diese Zeiten zählen aber nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß."
+    },
+    "cmp:excel:add[1].timesNote": {
       "h": "a642f2902256",
       "t": "Als wir die Note am 28. Dezember entfernten, hatte Excel für diese drei Aufgaben B (88,0) und GridCraft D (35,9). Ein neuer Test mit vier Apps läuft."
     }

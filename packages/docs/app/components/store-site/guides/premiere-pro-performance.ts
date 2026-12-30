@@ -35,9 +35,10 @@ const jobs = (
 ];
 
 const premiereSummary =
-  "**FilmCraft for Mac opened the project far sooner than Premiere Pro, and exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. Its export took much longer on a different Mac because it couldn’t use the Mac’s video hardware.";
+  "**FilmCraft for Mac exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. Its export took much longer on a different Mac because it couldn’t use the Mac’s video hardware.";
 
 export const premiereProTrial: Trial = {
+  retiming: "retest",
   fullGroup: true,
   ownSession: ["Premiere Pro"],
   gradeNotes: {

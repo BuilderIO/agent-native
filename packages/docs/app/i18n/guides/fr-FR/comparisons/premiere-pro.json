@@ -937,8 +937,8 @@
       "t": "Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "47c36b3ac10f",
-      "t": "**FilmCraft pour Mac a ouvert le projet bien plus tôt que Premiere Pro et exporté une minute de vidéo en moins de 10 secondes.** « Get » installe l’édition web de FilmCraft. Son export a pris beaucoup plus de temps sur un autre Mac car elle ne pouvait pas utiliser le matériel vidéo du Mac."
+      "h": "dd2ef975c07d",
+      "t": "**FilmCraft pour Mac a exporté une minute de vidéo en moins de 10 secondes.** « Get » installe l’édition web de FilmCraft. Son export a pris beaucoup plus de temps sur un autre Mac car elle ne pouvait pas utiliser le matériel vidéo du Mac."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",

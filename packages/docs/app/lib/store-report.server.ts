@@ -291,7 +291,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "photoshop",
       replacesSourceNote: true,
-      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M5 Pro Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
     };
   if (slug === "excel" && name === "Univer Sheets")
     return {

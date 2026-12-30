@@ -97,8 +97,8 @@
       "t": "أسبوع اجتماعات مختلقة في تقويم MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "7837c4348a1e",
-      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث وفتح الرسائل.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
+      "h": "569f3fedc466",
+      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "لنقل بريد شركة صغيرة بعيدًا عن Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث وفتح الرسائل.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
+      "h": "569f3fedc466",
+      "t": "**كان تطبيق سطح المكتب من MailCraft الأسرع على Mac في عرض صندوق الوارد والبحث.** فتح Outlook دفعة من الرسائل ببطء أكبر من MailCraft وThunderbird. أظهر صندوق الوارد أسرع من Thunderbird، لكنه بحث ببطء أكبر."
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",

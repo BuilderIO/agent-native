@@ -533,8 +533,8 @@
       "t": "Abrir un mes, moverse por los meses y buscar eventos"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "24a64a575c50",
-      "t": "**Agent-Native Calendar encontró eventos mucho antes que Google Calendar.** Agent-Native Calendar se ejecutó en local. Los tiempos de Google Calendar incluyen la conexión a Internet."
+      "h": "5c44e29ea095",
+      "t": "Agent-Native Calendar se ejecutó en local. Los tiempos de Google Calendar incluyen la conexión a Internet."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",

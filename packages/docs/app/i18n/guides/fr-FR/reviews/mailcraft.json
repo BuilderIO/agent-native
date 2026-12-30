@@ -97,8 +97,8 @@
       "t": "Une semaine de réunions inventées dans le calendrier de MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "7837c4348a1e",
-      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
+      "h": "569f3fedc466",
+      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception et rechercher.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "pour transférer la messagerie d’une petite entreprise hors de Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
+      "h": "569f3fedc466",
+      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception et rechercher.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",

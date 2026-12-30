@@ -2,6 +2,8 @@
 
 ## December 28, 2026
 
+**Retiming:** FilmCraft’s opening time here was probably a reopen in the same session. FilmCraft’s Recent list doesn’t survive a restart or reload on the current build, and we couldn’t prove which it was.
+
 This set replaces the December 24 to 26 grades kept below.
 
 | App                  | Score | Letter |
@@ -61,7 +63,7 @@ We had seen practice times before the Import rule was settled. The first version
 
 No earlier pictures exist, so 0.75 seconds is an upper limit. The listed time is 749 ms, the median of rounds 1, 3 and 4. With it Concat’s score is 90.27, close to the line for an A, and the other four scores stay the same (85.27, 57.65, 23.93, 14.98).
 
-Leaving out any one round changes no letter and no order. Before FilmCraft and Concat joined, CapCut had 100.00 (A), Shotcut 43.23 (D) and Kdenlive 27.07 (D) from the same rounds. The score compares each app with the fastest app in each job.
+Concat’s A is close to the line (90.27) and per-round times weren’t kept, so we can’t show how it holds up round by round. Before FilmCraft and Concat joined, CapCut had 100.00 (A), Shotcut 43.23 (D) and Kdenlive 27.07 (D) from the same rounds. The score compares each app with the fastest app in each job.
 
 We timed opening until the screen stopped changing. CapCut starts on its Home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive already had an empty editor open. Concat also starts on a home screen and builds its editor when a project opens. Shotcut’s “Opening” message disappeared 4.5 to 5 seconds after the project appeared. Without that wait, Shotcut showed the project in 0.39 seconds. We didn’t test when any app would accept the next click.
 

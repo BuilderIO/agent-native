@@ -97,8 +97,8 @@
       "t": "MailCraft 캘린더의 가상의 회의 일주일"
     },
     "rev:mailcraft:perf": {
-      "h": "7837c4348a1e",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
+      "h": "569f3fedc466",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "소규모 회사의 메일을 Microsoft에서 옮길 수 있습니다"
     },
     "orig:outlook:perf.summary": {
-      "h": "7837c4348a1e",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
+      "h": "569f3fedc466",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "orig:outlook:perf.scope": {
       "h": "d78645debc43",

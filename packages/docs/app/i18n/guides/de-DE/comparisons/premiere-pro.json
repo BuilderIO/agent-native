@@ -937,8 +937,8 @@
       "t": "Die Zeiten von Kdenlive fürs Öffnen und Importieren enthalten kleine eigene Meldungen, die verschwinden, sobald alles geladen ist. Ohne sie bekäme Kdenlive D (30,1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "47c36b3ac10f",
-      "t": "**FilmCraft für Mac öffnete das Projekt weit früher als Premiere Pro und exportierte eine Minute Video in unter 10 Sekunden.** „Get“ installiert die Web-Edition von FilmCraft. Ihr Export dauerte auf einem anderen Mac deutlich länger, weil sie die Videohardware des Mac nicht nutzen konnte."
+      "h": "dd2ef975c07d",
+      "t": "**FilmCraft für Mac exportierte eine Minute Video in unter 10 Sekunden.** „Get“ installiert die Web-Edition von FilmCraft. Ihr Export dauerte auf einem anderen Mac deutlich länger, weil sie die Videohardware des Mac nicht nutzen konnte."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
