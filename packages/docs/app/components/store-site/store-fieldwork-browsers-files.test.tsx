@@ -352,8 +352,8 @@ it("grades local commands separately from Manus and AI answers", () => {
   // oracle-change: Manus’s screen switches are now timed until its fade has finished.
   expect(scores[0]?.score).toBeCloseTo(79.7882, 4);
   expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
-  // oracle-change: The December 30 rerun times both apps again, from screen recordings.
-  expect(scores[2]?.score).toBeCloseTo(91.060783, 3);
+  // oracle-change: A later December 30 run times five rounds and adds a question job, with Hermes starting from nothing running.
+  expect(scores[2]?.score).toBeCloseTo(35.68625, 3);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
@@ -362,15 +362,15 @@ it("grades local commands separately from Manus and AI answers", () => {
   expect(comparison.originalScores.performance).toBeCloseTo(79.7882, 4);
   const terminal = speedScores(names, data.additionalTrials?.[0]);
   expect(terminal[0]).toBeNull();
-  // oracle-change: Same December 30 rerun.
-  expect(terminal[1]?.score).toBeCloseTo(68.103483, 3);
-  expect(terminal[2]?.score).toBeCloseTo(91.060783, 3);
+  // oracle-change: Same five-round December 30 run.
+  expect(terminal[1]?.score).toBeCloseTo(100, 3);
+  expect(terminal[2]?.score).toBeCloseTo(35.68625, 3);
   expect(
     comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
   ).toBeCloseTo(85.5597, 4);
-  // oracle-change: Same December 30 rerun.
+  // oracle-change: Same five-round December 30 run.
   expect(
     comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
-  ).toBeCloseTo(91.060783, 3);
+  ).toBeCloseTo(35.68625, 3);
   expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
 });

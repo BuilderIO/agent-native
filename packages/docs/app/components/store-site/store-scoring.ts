@@ -727,11 +727,6 @@ export function fileNotes(products: ProductGrades[]) {
  * one it is, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  start: {
-    apps: ["OpenClaw", "Hermes Agent"],
-    textKey: "speed.retiming",
-    note: "We’re retiming how these two apps start, so these speed grades may change.",
-  },
   export: {
     apps: ["Lucidchart", "draw.io"],
     textKey: "speed.retimingExport",

@@ -685,20 +685,20 @@
       "t": "La note de Hermes Agent porte sur les commandes de terminal, pas sur l’application de bureau."
     },
     "cmp:manus:add[0].method": {
-      "h": "ae74d6ad52ba",
-      "t": "Nous avons chronométré OpenClaw 2026.12.22 et Hermes Agent 0.23.5. Les deux ont listé une compétence de test locale, affiché le résultat de /help après le lancement et rouvert une conversation enregistrée de 4,800 messages. OpenClaw utilisait une passerelle locale. Hermes pointait vers une adresse locale sans modèle en marche. Nous avons enregistré l’écran et démarré chaque chronomètre au lancement de la commande. Nous nous sommes arrêtés quand la liste terminée, le panneau d’aide ou la conversation était complet et lisible à l’écran. Pour chaque tâche, OpenClaw passait en premier aux première et troisième séries et Hermes à la deuxième. L'écart divisé par la médiane était de 22% pour la reprise d'une conversation dans OpenClaw et de 7% ou moins pour tout le reste. Manus ne faisait pas partie de ce test."
+      "h": "57c97e304572",
+      "t": "Nous avons chronométré OpenClaw 2026.12.22 et Hermes Agent 0.23.5 sur un Mac avec puce M4 et 16 GB de mémoire. Avant chaque tâche, le service d’arrière-plan d’OpenClaw tournait et rien de Hermes Agent, car c’est ainsi que chacun s’installe. Les deux ont listé une skill de test locale, affiché /help après le lancement dans une nouvelle conversation, rouvert une conversation enregistrée de 4 800 messages et répondu à une question saisie comme commande. Pour cette seule question, un modèle de substitution sur le même Mac répondait immédiatement ; les réponses d’un vrai modèle prennent donc plus de temps. OpenClaw rouvre normalement votre dernière conversation au démarrage ; nous en avons commencé une nouvelle à chaque fois. Chaque chronomètre partait avec la commande et s’arrêtait quand le résultat était complet et lisible et, pour la question, quand l’invite était revenue. Les applications passaient en premier à tour de rôle. Lister les skills a pris moins d’une seconde dans les deux (672 ms dans OpenClaw et 380 ms dans Hermes Agent, qui a été plus rapide), ce n’est donc pas noté. Manus ne faisait pas partie de ce test."
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus ne faisait pas partie de ce test."
     },
     "cmp:manus:add[0].scope": {
-      "h": "e90f2d46ebb1",
-      "t": "Médiane de trois passages par tâche sur un seul Mac · 30 décembre 2026"
+      "h": "cb81ecaa90d1",
+      "t": "Médiane de cinq séries par tâche sur un Mac · 30 décembre 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "dee054ccbc80",
-      "t": "OpenClaw est revenu plus vite au dernier message d’une longue conversation. Nous avons mesuré des commandes locales sans demander de réponse à un modèle d’IA."
+      "h": "decde1570675",
+      "t": "OpenClaw a démarré, rouvert une longue conversation et affiché la réponse à une question plus vite. Nous avons utilisé un modèle de substitution qui répond immédiatement : ces temps ne montrent donc pas la vitesse de réponse d’un vrai modèle."
     }
   }
 }
