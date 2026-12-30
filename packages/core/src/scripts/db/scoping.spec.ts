@@ -578,5 +578,36 @@ describe("scoping", () => {
       ]);
       expect(predicates.get("decks")).toBe(memberRows("owner_email"));
     });
+
+    it("scopes dedicated app schema views to that schema without applying public framework rules", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_USER_EMAIL", "alice@example.com");
+      vi.stubEnv("AGENT_ORG_ID", "org-1");
+      const { buildScopingPostgres } = await import("./scoping.js");
+
+      const mockClient = {
+        unsafe: vi.fn().mockResolvedValue([
+          { table_name: "resources", column_name: "id" },
+          { table_name: "resources", column_name: "owner_email" },
+          { table_name: "notifications", column_name: "id" },
+          { table_name: "notifications", column_name: "org_id" },
+        ]),
+      };
+
+      const ctx = await buildScopingPostgres(mockClient, { schema: "app_crm" });
+      expect(ctx.schema).toBe("app_crm");
+      expect(mockClient.unsafe).toHaveBeenCalledWith(
+        expect.stringContaining("WHERE table_schema = $1"),
+        ["app_crm"],
+      );
+      expect(ctx.setup).toEqual([
+        expect.stringContaining(
+          'FROM "app_crm"."resources" WHERE "owner_email" = \'alice@example.com\'',
+        ),
+        expect.stringContaining(
+          'FROM "app_crm"."notifications" WHERE "org_id" = \'org-1\'',
+        ),
+      ]);
+    });
   });
 });

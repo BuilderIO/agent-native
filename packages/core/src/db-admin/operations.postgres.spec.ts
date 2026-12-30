@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-let executed: string[] = [];
+let executed: Array<{ sql: string; args?: unknown[] }> = [];
 
 vi.mock("../db/client.js", () => {
   const execute = async (sqlOrObj: unknown) => {
@@ -8,7 +8,12 @@ vi.mock("../db/client.js", () => {
       typeof sqlOrObj === "string"
         ? sqlOrObj
         : (sqlOrObj as { sql: string }).sql;
-    executed.push(sql);
+    const args =
+      typeof sqlOrObj === "string"
+        ? undefined
+        : (sqlOrObj as { args?: unknown[] }).args;
+    // raw-sql-ok: test mock capturing query text and args
+    executed.push({ sql, args });
     const norm = sql.replace(/\s+/g, " ").trim();
 
     if (
@@ -80,7 +85,8 @@ vi.mock("../db/client.js", () => {
   };
 });
 
-const { listTables, getTableSchema } = await import("./operations.js");
+const { listTables, getTableSchema, getRows, applyMutations } =
+  await import("./operations.js");
 
 beforeEach(() => {
   executed = [];
@@ -93,7 +99,7 @@ describe("db-admin operations - Postgres (mocked)", () => {
       { name: "orders", type: "table", rowCount: 5 },
       { name: "order_summary", type: "view", rowCount: null },
     ]);
-    expect(executed.some((s) => /information_schema\.tables/.test(s))).toBe(
+    expect(executed.some((s) => /information_schema\.tables/.test(s.sql))).toBe(
       true,
     );
   });
@@ -123,8 +129,60 @@ describe("db-admin operations - Postgres (mocked)", () => {
       { name: "orders_customer_idx", unique: false, columns: ["customer_id"] },
     ]);
 
-    expect(executed.some((s) => /information_schema\.columns/.test(s))).toBe(
+    expect(
+      executed.some((s) => /information_schema\.columns/.test(s.sql)),
+    ).toBe(true);
+  });
+
+  it("scopes introspection, row reads, and mutations to runtime.schema", async () => {
+    await listTables({ schema: "app_crm" });
+    expect(
+      executed.some(
+        (s) =>
+          /information_schema\.tables/.test(s.sql) && s.args?.[0] === "app_crm",
+      ),
+    ).toBe(true);
+    expect(executed.some((s) => /FROM "app_crm"\."orders"/.test(s.sql))).toBe(
       true,
     );
+
+    executed = [];
+    await getTableSchema("orders", { schema: "app_crm" });
+    expect(
+      executed.some(
+        (s) =>
+          /information_schema\.columns/.test(s.sql) &&
+          s.args?.[0] === "app_crm",
+      ),
+    ).toBe(true);
+    expect(
+      executed.some(
+        (s) => /pg_indexes/.test(s.sql) && s.args?.[0] === "app_crm",
+      ),
+    ).toBe(true);
+
+    executed = [];
+    await getRows("orders", { page: 1, pageSize: 10 }, { schema: "app_crm" });
+    expect(
+      executed.some((s) =>
+        /SELECT COUNT\(\*\) AS c FROM "app_crm"\."orders"/.test(s.sql),
+      ),
+    ).toBe(true);
+
+    const mutated = await applyMutations(
+      "orders",
+      {
+        inserts: [{ id: 1 }],
+        updates: [{ set: { note: "ok" }, where: { id: 1 } }],
+        deletes: [{ id: 1 }],
+        dryRun: true,
+      },
+      { schema: "app_crm" },
+    );
+    expect(mutated.sql).toEqual([
+      'INSERT INTO "app_crm"."orders" ("id") VALUES (?)',
+      'UPDATE "app_crm"."orders" SET "note" = ? WHERE "id" = ?',
+      'DELETE FROM "app_crm"."orders" WHERE "id" = ?',
+    ]);
   });
 });

@@ -1,7 +1,11 @@
 import type { DbExec } from "../db/client.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import {
-  assertIdentityColumnRows,
+  IDENTITY_COLUMNS_SETTING_PREFIX,
   IDENTITY_SCHEMA_COLUMNS_QUERY,
+  parsePersistedIdentityColumnsRows,
+  resolveIdentityColumns,
+  type AppIdentityColumn,
 } from "../identity/rekey.js";
 
 function lazyFunction<TModule, TKey extends keyof TModule>(
@@ -143,7 +147,28 @@ export async function assertIdentityColumnsRegistered(
 ): Promise<void> {
   // raw-sql-ok: this imported fragment contains only the fixed schema query shared with rekey.
   const { rows } = await db.execute(IDENTITY_SCHEMA_COLUMNS_QUERY);
-  assertIdentityColumnRows(rows);
+  const settingsCols = new Set(
+    rows
+      .filter((row) => {
+        const schema =
+          typeof row.table_schema === "string" && row.table_schema
+            ? row.table_schema
+            : DEFAULT_DB_SCHEMA;
+        return schema === DEFAULT_DB_SCHEMA && row.table_name === "settings";
+      })
+      .map((row) => String(row.column_name ?? "")),
+  );
+  let persisted: AppIdentityColumn[] = [];
+  if (settingsCols.has("key") && settingsCols.has("value")) {
+    const settingsRes = await db.execute({
+      sql: `SELECT key, value FROM public.settings WHERE key LIKE ?`,
+      args: [`${IDENTITY_COLUMNS_SETTING_PREFIX}%`],
+    });
+    persisted = parsePersistedIdentityColumnsRows(
+      settingsRes.rows as Array<Record<string, unknown>>,
+    );
+  }
+  resolveIdentityColumns(rows, persisted);
 }
 export {
   checkWorkspaceAppAccess,

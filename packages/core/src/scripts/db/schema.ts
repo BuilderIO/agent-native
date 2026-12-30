@@ -1,6 +1,11 @@
 import path from "node:path";
 
+import { getAppConfig } from "../../app-config/index.js";
 import { getDatabaseUrl } from "../../db/client.js";
+import {
+  assertValidDbSchemaName,
+  isDedicatedAppDbSchema,
+} from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
 
@@ -33,13 +38,15 @@ function databaseLabel(url: string): string {
 async function inspectDatabase(
   client: Awaited<ReturnType<typeof createPostgresScriptClient>>,
   url: string,
+  schema: string,
   format?: string,
 ): Promise<void> {
   const tables = (await client.unsafe(
     `SELECT table_name AS name
        FROM information_schema.tables
-      WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
+      WHERE table_schema = $1 AND table_type = 'BASE TABLE'
       ORDER BY table_name`,
+    [schema],
   )) as Array<{ name: string }>;
   const tableInfos: TableInfo[] = [];
 
@@ -50,9 +57,9 @@ async function inspectDatabase(
               (is_nullable = 'NO') AS notnull,
               column_default AS dflt_value
          FROM information_schema.columns
-        WHERE table_schema = 'public' AND table_name = $1
+        WHERE table_schema = $1 AND table_name = $2
         ORDER BY ordinal_position`,
-      [table.name],
+      [schema, table.name],
     )) as Array<{
       name: string;
       type: string;
@@ -65,10 +72,10 @@ async function inspectDatabase(
          JOIN information_schema.key_column_usage kcu
            ON tc.constraint_name = kcu.constraint_name
           AND tc.table_schema = kcu.table_schema
-        WHERE tc.table_schema = 'public'
-          AND tc.table_name = $1
+        WHERE tc.table_schema = $1
+          AND tc.table_name = $2
           AND tc.constraint_type = 'PRIMARY KEY'`,
-      [table.name],
+      [schema, table.name],
     )) as Array<{ name: string }>;
     const primaryKeyNames = new Set(primaryKeys.map((key) => key.name));
     const foreignKeys = (await client.unsafe(
@@ -82,16 +89,16 @@ async function inspectDatabase(
          JOIN information_schema.constraint_column_usage ccu
            ON tc.constraint_name = ccu.constraint_name
           AND tc.table_schema = ccu.table_schema
-        WHERE tc.table_schema = 'public'
-          AND tc.table_name = $1
+        WHERE tc.table_schema = $1
+          AND tc.table_name = $2
           AND tc.constraint_type = 'FOREIGN KEY'`,
-      [table.name],
+      [schema, table.name],
     )) as Array<{ from: string; table: string; to: string }>;
     const indexRows = (await client.unsafe(
       `SELECT indexname AS name, indexdef
          FROM pg_indexes
-        WHERE schemaname = 'public' AND tablename = $1`,
-      [table.name],
+        WHERE schemaname = $1 AND tablename = $2`,
+      [schema, table.name],
     )) as Array<{ name: string; indexdef: string }>;
 
     tableInfos.push({
@@ -117,7 +124,7 @@ async function inspectDatabase(
   if (format === "json") {
     console.log(
       JSON.stringify(
-        { database: databaseLabel(url), tables: tableInfos },
+        { database: databaseLabel(url), schema, tables: tableInfos },
         null,
         2,
       ),
@@ -125,6 +132,9 @@ async function inspectDatabase(
     return;
   }
   console.log(`Database: ${databaseLabel(url)}`);
+  if (isDedicatedAppDbSchema(schema)) {
+    console.log(`Schema: ${schema}`);
+  }
   console.log(`Tables: ${tableInfos.length}\n`);
   for (const table of tableInfos) {
     console.log(`Table: ${table.name} (${table.columns.length} columns)`);
@@ -162,20 +172,24 @@ async function inspectDatabase(
 export default async function dbSchema(args: string[]): Promise<void> {
   const parsed = parseArgs(args);
   if (parsed.help === "true") {
-    console.log(`Usage: pnpm action db-schema [--db <path>] [--format json]
+    console.log(`Usage: pnpm action db-schema [--db <path>] [--schema <name>] [--format json]
 
 Options:
   --db <path>     PGlite data directory (default: data/pglite)
+  --schema <name> PostgreSQL schema to inspect (default: configured database.schema)
   --format json   Output as JSON instead of human-readable text
   --help          Show this help message`);
     return;
   }
+  const schema = assertValidDbSchemaName(
+    (parsed.schema || "").trim() || getAppConfig().database.schema,
+  );
   const url = parsed.db
     ? `pglite:${path.resolve(parsed.db)}`
     : getDatabaseUrl("pglite:./data/pglite");
   const client = await createPostgresScriptClient(url);
   try {
-    await inspectDatabase(client, url, parsed.format);
+    await inspectDatabase(client, url, schema, parsed.format);
   } finally {
     await client.end();
   }

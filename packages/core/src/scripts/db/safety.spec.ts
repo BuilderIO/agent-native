@@ -394,3 +394,32 @@ describe("db-patch --where", () => {
     ).not.toThrow();
   });
 });
+
+describe("dedicated app schema sensitivity rules", () => {
+  it("allows bare app tables like accounts in a dedicated schema while still blocking catalog tokens and public schema", () => {
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM accounts",
+        "read",
+        "public",
+      ),
+    ).toThrow(/Sensitive framework table "accounts"/);
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM accounts",
+        "read",
+        "app_crm",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM pg_class",
+        "read",
+        "app_crm",
+      ),
+    ).toThrow(/Sensitive framework table "pg_class"/);
+    expect(() =>
+      readRawDbReadStatement("SELECT * FROM public.accounts"),
+    ).toThrow(/schema/i);
+  });
+});

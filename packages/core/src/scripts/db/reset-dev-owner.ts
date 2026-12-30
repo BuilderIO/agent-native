@@ -1,6 +1,12 @@
 import path from "node:path";
 
+import { getAppConfig } from "../../app-config/index.js";
 import { getDatabaseUrl } from "../../db/client.js";
+import {
+  assertValidDbSchemaName,
+  isDedicatedAppDbSchema,
+  quoteQualifiedTable,
+} from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
 
@@ -19,6 +25,7 @@ Reassign rows owned by '${DEV_FALLBACK_EMAIL}' across tables with an owner_email
 
 Options:
   --table <name>  Only reset one table
+  --schema <name> PostgreSQL schema to reset (default: configured database.schema)
   --dry-run       Print what would change without writing
   --db <path>     PGlite data directory (default: data/pglite)
   --help          Show this help message`);
@@ -44,14 +51,18 @@ function quoteIdentifier(value: string): string {
   return `"${value}"`;
 }
 
-async function discoverOwnerTables(client: {
-  unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
-}): Promise<string[]> {
+async function discoverOwnerTables(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  schema: string,
+): Promise<string[]> {
   const rows = (await client.unsafe(
     `SELECT DISTINCT table_name
        FROM information_schema.columns
-      WHERE table_schema = 'public' AND column_name = 'owner_email'
+      WHERE table_schema = $1 AND column_name = 'owner_email'
       ORDER BY table_name`,
+    [schema],
   )) as Array<{ table_name: string }>;
   return rows.map((row) => row.table_name);
 }
@@ -66,7 +77,12 @@ export default async function dbResetDevOwner(args: string[]): Promise<void> {
     throw new Error("Refusing to run db-reset-dev-owner in production.");
   }
 
-  const dbPath = parseArgs(args).db?.trim();
+  const rawArgs = parseArgs(args);
+  const schema = assertValidDbSchemaName(
+    (rawArgs.schema || "").trim() || getAppConfig().database.schema,
+  );
+  const dedicatedSchema = isDedicatedAppDbSchema(schema);
+  const dbPath = (rawArgs.db || "").trim();
   const url = dbPath
     ? `pglite:${path.resolve(dbPath)}`
     : getDatabaseUrl("pglite:./data/pglite");
@@ -75,10 +91,13 @@ export default async function dbResetDevOwner(args: string[]): Promise<void> {
     await client.begin(async (tx) => {
       const tables = parsed.table
         ? [parsed.table]
-        : await discoverOwnerTables(tx);
+        : await discoverOwnerTables(tx, schema);
       let totalUpdated = 0;
       for (const table of tables) {
-        const identifier = quoteIdentifier(table);
+        const identifier = dedicatedSchema
+          ? quoteQualifiedTable(schema, table)
+          : quoteIdentifier(table);
+        // raw-sql-ok: validated schema and table identifiers
         const countRows = (await tx.unsafe(
           `SELECT COUNT(*)::int AS count FROM ${identifier} WHERE owner_email = $1`,
           [DEV_FALLBACK_EMAIL],
@@ -88,6 +107,7 @@ export default async function dbResetDevOwner(args: string[]): Promise<void> {
           `  ${table}: ${count} row(s)${parsed.dryRun ? " (dry-run)" : ""}`,
         );
         if (parsed.dryRun || count === 0) continue;
+        // raw-sql-ok: validated schema and table identifiers
         const result = await tx.unsafe(
           `UPDATE ${identifier} SET owner_email = $1 WHERE owner_email = $2`,
           [parsed.to, DEV_FALLBACK_EMAIL],

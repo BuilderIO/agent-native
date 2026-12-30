@@ -1,4 +1,10 @@
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
+import {
+  assertValidDbSchemaName,
+  isDedicatedAppDbSchema,
+  quoteQualifiedTable,
+} from "../db/schema-name.js";
 import { notifyActionChange } from "../server/action-change.js";
 import type {
   DbAdminColumn,
@@ -21,7 +27,14 @@ const LARGE_CELL_SUFFIX =
 
 export interface DbAdminRuntime {
   db?: DbExec;
+  schema?: string;
   notifyChange?: () => Promise<void>;
+}
+
+function resolveDbAdminSchema(runtime?: DbAdminRuntime): string {
+  return assertValidDbSchemaName(
+    runtime?.schema ?? getAppConfig().database.schema,
+  );
 }
 
 function assertIdent(name: string, kind = "identifier"): string {
@@ -33,6 +46,14 @@ function assertIdent(name: string, kind = "identifier"): string {
 
 function quoteIdent(name: string): string {
   return `"${assertIdent(name)}"`;
+}
+
+function targetTableSql(table: string, runtime?: DbAdminRuntime): string {
+  assertIdent(table, "table name");
+  const schema = resolveDbAdminSchema(runtime);
+  return isDedicatedAppDbSchema(schema)
+    ? quoteQualifiedTable(schema, table)
+    : quoteIdent(table);
 }
 
 function db(runtime?: DbAdminRuntime): DbExec {
@@ -163,13 +184,15 @@ export async function listTables(
     return safeRowCount(name, runtime);
   };
 
-  const res = await client.execute(
-    `SELECT table_name AS name, table_type AS type
+  const schema = resolveDbAdminSchema(runtime);
+  const res = await client.execute({
+    sql: `SELECT table_name AS name, table_type AS type
      FROM information_schema.tables
-     WHERE table_schema = 'public'
+     WHERE table_schema = ?
        AND table_type IN ('BASE TABLE', 'VIEW')
      ORDER BY table_name`,
-  );
+    args: [schema],
+  });
   for (const row of res.rows) {
     const name = String((row as any).name);
     const type = (row as any).type === "VIEW" ? "view" : "table";
@@ -189,9 +212,9 @@ async function safeRowCount(
 ): Promise<number | null> {
   try {
     const client = db(runtime);
-    const res = await client.execute(
-      `SELECT COUNT(*) AS c FROM ${quoteIdent(table)}`,
-    );
+    const target = targetTableSql(table, runtime);
+    // raw-sql-ok: validated schema and table identifiers
+    const res = await client.execute(`SELECT COUNT(*) AS c FROM ${target}`);
     const c = (res.rows[0] as any)?.c;
     const n = Number(c);
     return Number.isFinite(n) ? n : null;
@@ -213,11 +236,12 @@ async function getTableSchemaPostgres(
   runtime?: DbAdminRuntime,
 ): Promise<DbAdminTableSchema> {
   const client = db(runtime);
+  const schema = resolveDbAdminSchema(runtime);
 
   const typeRes = await client.execute({
     sql: `SELECT table_type AS type FROM information_schema.tables
-          WHERE table_schema = 'public' AND table_name = ?`,
-    args: [table],
+          WHERE table_schema = ? AND table_name = ?`,
+    args: [schema, table],
   });
   const type = (typeRes.rows[0] as any)?.type === "VIEW" ? "view" : "table";
 
@@ -228,9 +252,9 @@ async function getTableSchemaPostgres(
             CASE WHEN is_nullable = 'NO' THEN 0 ELSE 1 END AS nullable,
             column_default AS dflt
           FROM information_schema.columns
-          WHERE table_schema = 'public' AND table_name = ?
+          WHERE table_schema = ? AND table_name = ?
           ORDER BY ordinal_position`,
-    args: [table],
+    args: [schema, table],
   });
 
   const pkRes = await client.execute({
@@ -240,10 +264,10 @@ async function getTableSchemaPostgres(
             ON tc.constraint_name = kcu.constraint_name
             AND tc.table_schema = kcu.table_schema
           WHERE tc.table_name = ?
-            AND tc.table_schema = 'public'
+            AND tc.table_schema = ?
             AND tc.constraint_type = 'PRIMARY KEY'
           ORDER BY kcu.ordinal_position`,
-    args: [table],
+    args: [table, schema],
   });
   const primaryKey = pkRes.rows.map((r) => String((r as any).col));
   const pkSet = new Set(primaryKey);
@@ -261,9 +285,9 @@ async function getTableSchemaPostgres(
             ON tc.constraint_name = ccu.constraint_name
             AND tc.table_schema = ccu.table_schema
           WHERE tc.table_name = ?
-            AND tc.table_schema = 'public'
+            AND tc.table_schema = ?
             AND tc.constraint_type = 'FOREIGN KEY'`,
-    args: [table],
+    args: [table, schema],
   });
   const foreignKeys: DbAdminForeignKey[] = fkRes.rows.map((r) => ({
     column: String((r as any).col),
@@ -274,8 +298,8 @@ async function getTableSchemaPostgres(
   const idxRes = await client.execute({
     sql: `SELECT indexname AS name, indexdef AS def
           FROM pg_indexes
-          WHERE schemaname = 'public' AND tablename = ?`,
-    args: [table],
+          WHERE schemaname = ? AND tablename = ?`,
+    args: [schema, table],
   });
   const indexes: DbAdminIndex[] = idxRes.rows.map((r) => {
     const def = String((r as any).def ?? "");
@@ -412,16 +436,18 @@ export async function getRows(
 
   const where = buildWhere(req.filters);
   const orderBy = buildOrderBy(req.sort);
-  const quoted = quoteIdent(table);
+  const quoted = targetTableSql(table, runtime);
   const includeLargeCells = req.includeLargeCells === true;
   const selectList = buildRowsSelectList(schema.columns, includeLargeCells);
 
+  // raw-sql-ok: validated schema/table/column identifiers
   const countRes = await client.execute({
     sql: `SELECT COUNT(*) AS c FROM ${quoted}${where.clause}`,
     args: where.args,
   });
   const total = Number((countRes.rows[0] as any)?.c ?? 0) || 0;
 
+  // raw-sql-ok: validated schema/table/column identifiers
   const rowsRes = await client.execute({
     sql: `SELECT ${selectList} FROM ${quoted}${where.clause}${orderBy} LIMIT ? OFFSET ?`,
     args: [...where.args, pageSize, offset],
@@ -441,6 +467,7 @@ export async function getRows(
 function buildInsert(
   table: string,
   row: Record<string, unknown>,
+  runtime?: DbAdminRuntime,
 ): { sql: string; args: unknown[] } {
   const cols = Object.keys(row);
   if (cols.length === 0) {
@@ -448,7 +475,7 @@ function buildInsert(
   }
   assertNoLargeCellPreviewMutation(row, "insert");
   cols.forEach((c) => assertIdent(c, "column name"));
-  const sql = `INSERT INTO ${quoteIdent(table)} (${cols
+  const sql = `INSERT INTO ${targetTableSql(table, runtime)} (${cols
     .map(quoteIdent)
     .join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`;
   return { sql, args: cols.map((c) => row[c]) };
@@ -458,6 +485,7 @@ function buildUpdate(
   table: string,
   set: Record<string, unknown>,
   where: Record<string, unknown>,
+  runtime?: DbAdminRuntime,
 ): { sql: string; args: unknown[] } {
   const setCols = Object.keys(set);
   const whereCols = Object.keys(where);
@@ -471,7 +499,7 @@ function buildUpdate(
   whereCols.forEach((c) => assertIdent(c, "column name"));
   const setSql = setCols.map((c) => `${quoteIdent(c)} = ?`).join(", ");
   const whereSql = whereCols.map((c) => `${quoteIdent(c)} = ?`).join(" AND ");
-  const sql = `UPDATE ${quoteIdent(table)} SET ${setSql} WHERE ${whereSql}`;
+  const sql = `UPDATE ${targetTableSql(table, runtime)} SET ${setSql} WHERE ${whereSql}`;
   return {
     sql,
     args: [...setCols.map((c) => set[c]), ...whereCols.map((c) => where[c])],
@@ -481,6 +509,7 @@ function buildUpdate(
 function buildDelete(
   table: string,
   where: Record<string, unknown>,
+  runtime?: DbAdminRuntime,
 ): { sql: string; args: unknown[] } {
   const whereCols = Object.keys(where);
   if (whereCols.length === 0) {
@@ -489,7 +518,7 @@ function buildDelete(
   assertNoLargeCellPreviewMutation(where, "delete");
   whereCols.forEach((c) => assertIdent(c, "column name"));
   const whereSql = whereCols.map((c) => `${quoteIdent(c)} = ?`).join(" AND ");
-  const sql = `DELETE FROM ${quoteIdent(table)} WHERE ${whereSql}`;
+  const sql = `DELETE FROM ${targetTableSql(table, runtime)} WHERE ${whereSql}`;
   return { sql, args: whereCols.map((c) => where[c]) };
 }
 
@@ -501,12 +530,13 @@ export async function applyMutations(
   assertIdent(table, "table name");
 
   const statements: { sql: string; args: unknown[] }[] = [];
-  for (const row of m.inserts ?? []) statements.push(buildInsert(table, row));
+  for (const row of m.inserts ?? [])
+    statements.push(buildInsert(table, row, runtime));
   for (const u of m.updates ?? []) {
-    statements.push(buildUpdate(table, u.set, u.where));
+    statements.push(buildUpdate(table, u.set, u.where, runtime));
   }
   for (const where of m.deletes ?? []) {
-    statements.push(buildDelete(table, where));
+    statements.push(buildDelete(table, where, runtime));
   }
 
   const result: DbAdminMutationResult = {

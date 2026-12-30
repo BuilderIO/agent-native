@@ -7,7 +7,9 @@ import {
   type AgentPostgresStatement,
   type AgentSqlQueryRunner,
 } from "../../agent-sql/postgres.js";
+import { getAppConfig } from "../../app-config/index.js";
 import { toPostgresParams } from "../../db/client.js";
+import { isDedicatedAppDbSchema } from "../../db/schema-name.js";
 import { fail } from "../utils.js";
 
 // Every guard here reads the SQL with the shared agent-SQL lexer, so strings,
@@ -55,7 +57,20 @@ function isPunctuation(token: AgentSqlToken | undefined, text: string) {
   return token?.kind === "punctuation" && token.text === text;
 }
 
+const SYSTEM_CATALOG_TOKENS = new Set([
+  "pg_catalog",
+  "information_schema",
+  "pg_class",
+  "pg_proc",
+  "pg_namespace",
+  "pg_user",
+  "pg_roles",
+  "pg_authid",
+  "pg_shadow",
+]);
+
 const SENSITIVE_FRAMEWORK_TABLES = new Set([
+  ...SYSTEM_CATALOG_TOKENS,
   "app_secrets",
   "custom_api_providers",
   "vault_secrets",
@@ -89,15 +104,6 @@ const SENSITIVE_FRAMEWORK_TABLES = new Set([
   "agent_instruction_updates",
   // App-defined (templates/analytics): its actions enforce migrator and claim-token ownership raw SQL would bypass.
   "bi_migration_external_dashboards",
-  "pg_catalog",
-  "information_schema",
-  "pg_class",
-  "pg_proc",
-  "pg_namespace",
-  "pg_user",
-  "pg_roles",
-  "pg_authid",
-  "pg_shadow",
 ]);
 
 function sensitiveVerb(operation: "read" | "write" | "patch"): string {
@@ -111,11 +117,18 @@ function sensitiveVerb(operation: "read" | "write" | "patch"): string {
 function assertNoSensitiveFrameworkTableTokens(
   tokens: AgentSqlToken[],
   operation: "read" | "write" | "patch",
+  schema: string = getAppConfig().database.schema,
 ): void {
+  // On a dedicated app schema, pg_temp only exposes that schema's tables and
+  // verifyAgentPostgresResolution blocks schema-qualified references to public.
+  // Keep catalog tokens blocked while allowing app tables like `accounts`.
+  const blocked = isDedicatedAppDbSchema(schema)
+    ? SYSTEM_CATALOG_TOKENS
+    : SENSITIVE_FRAMEWORK_TABLES;
   for (const token of tokens) {
     if (!isName(token)) continue;
     const name = token.value.toLowerCase();
-    if (!SENSITIVE_FRAMEWORK_TABLES.has(name)) continue;
+    if (!blocked.has(name)) continue;
     fail(
       `Sensitive framework table "${name}" is not ${sensitiveVerb(operation)} through raw DB tools. Use the appropriate framework API instead.`,
     );
@@ -125,9 +138,10 @@ function assertNoSensitiveFrameworkTableTokens(
 export function assertNoSensitiveFrameworkTables(
   sql: string,
   operation: "read" | "write" | "patch",
+  schema?: string,
 ): void {
   const statement = guarded(() => readAgentPostgresStatement(sql));
-  assertNoSensitiveFrameworkTableTokens(statement.tokens, operation);
+  assertNoSensitiveFrameworkTableTokens(statement.tokens, operation, schema);
 }
 
 const READ_KEYWORDS = new Set(["select", "with", "explain"]);
