@@ -5,10 +5,10 @@ import { gridcraftWebTrial } from "../components/store-site/guides/excel-perform
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   gradingTests,
-  letterGrade,
   speedScores,
   type Trial,
 } from "../components/store-site/store-fieldwork";
+import { letterGrade } from "../components/store-site/store-grade";
 import { benchmarkRows, guideScores } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
 
