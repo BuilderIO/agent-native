@@ -389,12 +389,12 @@
       "t": "**Sur Mac, Material Maker a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps le plus vite, devant MaterialCraft, Material Maker étant loin derrière.\n\nLe D à côté de Designer concerne l’application Mac MaterialCraft. Get installe la version web, plus lente, qui a également obtenu un D face à Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "Trois tours sur un Mac en 4,096 × 4,096 pixels · 28 décembre 2026"
+      "h": "57ca47ea60a2",
+      "t": "Trois tours sur un Mac en 4,096 × 4,096 pixels · 30 décembre 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "Nous avons exécuté Substance 3D Designer 16.1.2, l’app Mac de MaterialCraft (0.5.0) et Material Maker 1.8 sur un Mac mini doté d’une puce M4, de 16 Go de mémoire et de macOS 26.6.2 le 28 décembre 2026. Les trois ont construit le même graphe et exporté les maps de couleur, de hauteur et de rugosité en 4,096 × 4,096 pixels au format PNG 8 bits. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche. Le même enregistreur d’écran a chronométré les trois. L’ouverture allait de l’appui sur Open au dernier changement à l’écran. La modification allait de l’application de la nouvelle valeur à la map de couleur terminée : le chiffre dans MaterialCraft, Entrée dans Designer et le premier mouvement du glissement dans Material Maker. L’export allait de l’appui sur Export jusqu’à ce que les fichiers soient écrits et que l’app annonce avoir terminé."
+      "h": "f4e20537240d",
+      "t": "Nous avons exécuté Substance 3D Designer 16.1.2, l’app Mac de MaterialCraft (0.5.0) et Material Maker 1.8 sur un Mac mini doté d’une puce M4, de 16 Go de mémoire et de macOS 26.6.2 le 30 décembre 2026. Les trois ont construit le même graphe et exporté les maps de couleur, de hauteur et de rugosité en 4,096 × 4,096 pixels au format PNG 8 bits. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche. Le même enregistreur d’écran a chronométré les trois. L’ouverture allait de l’appui sur Open au dernier changement à l’écran. La modification allait de l’application de la nouvelle valeur à la map de couleur terminée. La valeur a été changée par une frappe au clavier dans MaterialCraft (le chiffre 0) et dans Designer (Entrée, après avoir saisi 0), et par un glissement dans Material Maker. Le chronomètre démarrait à cette frappe ou au premier mouvement du glissement. L’export allait de l’appui sur Export à la dernière écriture de fichier ou au dernier changement à l’écran, selon ce qui arrivait en dernier. Les notifications qui disparaissent d’elles-mêmes ne comptaient pas : le texte « Export done » de Designer et la notification de MaterialCraft en bas à droite."
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",
