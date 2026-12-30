@@ -685,20 +685,20 @@
       "t": "A nota do Hermes Agent se refere a comandos de terminal, não a controles de desktop."
     },
     "cmp:manus:add[0].method": {
-      "h": "ae74d6ad52ba",
-      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Ambos listaram uma skill de teste local, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Gravamos a tela e iniciamos cada cronômetro ao executar o comando. Paramos quando a lista concluída, o painel de ajuda ou a conversa estava completo e legível na tela. Em todas as tarefas, o OpenClaw foi primeiro nas rodadas um e três e o Hermes na rodada dois. A amplitude dividida pela mediana foi de 22% para retomar uma conversa no OpenClaw e de 7% ou menos em todo o resto. O Manus não fez parte deste teste."
+      "h": "57c97e304572",
+      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5 em um Mac com chip M4 e 16 GB de memória. Antes de cada tarefa, o serviço em segundo plano do OpenClaw estava rodando e nada do Hermes Agent, porque é assim que cada um é instalado. Os dois listaram uma skill local de teste, mostraram /help após iniciar em uma conversa nova, reabriram uma conversa salva de 4.800 mensagens e responderam a uma pergunta digitada como comando. Somente nessa pergunta, um modelo substituto no mesmo Mac respondia na hora, então respostas de um modelo real demoram mais. O OpenClaw normalmente reabre sua última conversa ao iniciar; começamos uma nova a cada vez. Cada cronômetro começava com o comando e parava quando o resultado estava completo e legível e, na pergunta, quando o prompt voltava. Os apps se revezavam para ir primeiro. Listar as skills levou menos de um segundo nos dois (672 ms no OpenClaw e 380 ms no Hermes Agent, que foi mais rápido), por isso não recebe nota. O Manus não participou deste teste."
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "O Manus não fez parte deste teste."
     },
     "cmp:manus:add[0].scope": {
-      "h": "e90f2d46ebb1",
-      "t": "Mediana de três rodadas por tarefa em um Mac · 30 de dezembro de 2026"
+      "h": "cb81ecaa90d1",
+      "t": "Mediana de cinco rodadas por tarefa em um Mac · 30 de dezembro de 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "dee054ccbc80",
-      "t": "O OpenClaw voltou mais rápido à última mensagem de uma conversa longa. Medimos comandos locais sem pedir resposta a nenhum modelo de IA."
+      "h": "decde1570675",
+      "t": "O OpenClaw iniciou, reabriu uma conversa longa e mostrou antes a resposta a uma pergunta. Usamos um modelo substituto que responde na hora, então esses tempos não mostram a velocidade de resposta de um modelo real."
     }
   }
 }

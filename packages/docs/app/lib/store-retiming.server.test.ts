@@ -41,10 +41,8 @@ const noted = (slug: string) =>
 
 describe("notes on speed tests we’re timing again", () => {
   it("goes beside the grades from those tests only", () => {
-    expect(noted("manus")).toEqual({
-      OpenClaw: "start",
-      "Hermes Agent": "start",
-    });
+    // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.
+    expect(noted("manus")).toEqual({});
     expect(noted("lucidchart")).toEqual({
       Lucidchart: "export",
       "draw.io": "export",
@@ -79,7 +77,6 @@ describe("notes on speed tests we’re timing again", () => {
 
   it("says each note once under the table’s text edition", () => {
     for (const [slug, key] of [
-      ["manus", "start"],
       ["lucidchart", "export"],
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
