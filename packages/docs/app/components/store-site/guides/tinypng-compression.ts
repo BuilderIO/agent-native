@@ -8,7 +8,7 @@ export const compressionPerformance = {
   method:
     "We timed each job three times in Chrome 159 on one M4 Mac with 16 GB of memory. We used the middle time from handing over the file to saving the result on disk. TinyPNG’s times include upload, server work and download on a fast connection (736 Mbps up, 829 Mbps down). Squoosh and MAZANOKE worked locally. We chose OxiPNG and WebP after opening the file in Squoosh and set the other apps up beforehand. OxiPNG timed out after 90 seconds at 8000 × 4200, so we used the same synthetic 6000 × 3200 PNG in all three apps. We used fresh crops of Hannes Röst’s Fronalpstock photo (CC BY-SA 3.0), identical across apps within each round.",
   limits:
-    "All 27 files opened at the original dimensions and took less space. The quality settings and file sizes differed. TinyPNG made the smallest compressed JPEGs and MAZANOKE the largest. Only the three jobs all three apps completed count toward these grades.",
+    "All 27 files opened at the original dimensions and took less space. The quality settings and file sizes differed. TinyPNG made the smallest compressed JPEGs and MAZANOKE the largest. Only the three jobs all three apps completed count toward these grades. We checked for the end of TinyPNG’s and MAZANOKE’s PNG and WebP jobs twice a second, so those times may be up to half a second too long.",
   evidence: "How we timed it, and every run",
 };
 
