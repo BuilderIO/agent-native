@@ -1286,5 +1286,46 @@ describe("workspace app chat proxy", () => {
       expect(mocks.signA2AToken).not.toHaveBeenCalled();
       expect(fetchImpl).not.toHaveBeenCalled();
     });
+
+    it("threads caller abort and remaining-budget timeout signals into the MCP mint fetch", async () => {
+      const caller = new AbortController();
+      let seenSignal: AbortSignal | null | undefined;
+      const fetchImpl = vi.fn(
+        async (_input: string | URL, init: RequestInit = {}) => {
+          seenSignal = init.signal;
+          return new Promise<Response>((_resolve, reject) => {
+            init.signal?.addEventListener(
+              "abort",
+              () => reject(init.signal?.reason ?? new Error("aborted")),
+              { once: true },
+            );
+          });
+        },
+      ) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const pending = handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+          { signal: caller.signal },
+        ),
+      );
+
+      await vi.waitFor(() => {
+        expect(fetchImpl).toHaveBeenCalledTimes(1);
+      });
+      expect(seenSignal).toBeInstanceOf(AbortSignal);
+      expect(seenSignal?.aborted).toBe(false);
+
+      caller.abort(new Error("client disconnected"));
+      const response = await pending;
+      expect(response.status).toBe(502);
+      expect(seenSignal?.aborted).toBe(true);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
   });
 });

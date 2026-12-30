@@ -182,6 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
+import { isPendingA2ATaskWaitResult } from "../scripts/call-agent.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
@@ -8521,14 +8522,6 @@ async function runAgentLoopInternal(opts: {
       ? Math.max(0, opts.priorTurnInputTokens)
       : 0;
   const SLICE_CONTINUATION_AFTER_PENDING_A2A_HEADROOM_MS = 2_000;
-
-  function isPendingA2ATaskWaitResult(content: string): boolean {
-    return (
-      content.includes("is still working on this request") &&
-      content.includes("Call call-agent again with ") &&
-      content.includes('taskId="')
-    );
-  }
 
   const runToolTimeoutCeilingMs = resolveRunToolTimeoutCeilingMs(
     opts.runSoftTimeoutMs ??

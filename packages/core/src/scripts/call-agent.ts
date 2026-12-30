@@ -1795,19 +1795,31 @@ async function invokeReadOnlyAppAction(
   }
 }
 
-function formatExistingTaskWaitInstruction(
+const EXISTING_TASK_RUNNING_MARKER = ' task is still running under taskId "';
+const EXISTING_TASK_CONTINUE_MARKER = "Call call-agent again with ";
+
+export function formatExistingTaskWaitInstruction(
   agentName: string,
   taskId: string,
   agentIdOrName: string,
 ): string {
   return (
-    `The ${agentName} task is still running under taskId "${taskId}". ` +
+    `The ${agentName}${EXISTING_TASK_RUNNING_MARKER}${taskId}". ` +
     `Do not send ${agentName} a new check-in or follow-up message; that would start duplicate work. ` +
-    `Call call-agent again with agent="${agentIdOrName}" and taskId="${taskId}" (omit message) to continue waiting for this same task.`
+    `${EXISTING_TASK_CONTINUE_MARKER}agent="${agentIdOrName}" and taskId="${taskId}" (omit message) to continue waiting for this same task.`
   );
 }
 
-function formatInputRequiredWaitInstruction(
+/** True for `formatExistingTaskWaitInstruction` output (and false for `input-required` pauses). */
+export function isPendingA2ATaskWaitResult(content: string): boolean {
+  return (
+    content.includes(EXISTING_TASK_RUNNING_MARKER) &&
+    content.includes(EXISTING_TASK_CONTINUE_MARKER) &&
+    content.includes('taskId="')
+  );
+}
+
+export function formatInputRequiredWaitInstruction(
   agentName: string,
   terminal: {
     taskId?: string;

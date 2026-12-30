@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { defineAction, type ActionRunContext } from "../action.js";
+import {
+  formatExistingTaskWaitInstruction,
+  formatInputRequiredWaitInstruction,
+} from "../scripts/call-agent.js";
 import type { AgentChatEvent } from "../shared/agent-chat.js";
 import type { AgentEngine, EngineEvent } from "./engine/types.js";
 import {
@@ -140,9 +144,10 @@ describe("tool deadline", () => {
           if (targetTime > Date.now()) {
             vi.setSystemTime(targetTime);
           }
-          return (
-            "The Team Pulse agent is still working on this request (taskId: task-remote-1).\n" +
-            'Call call-agent again with agent="team-pulse" and taskId="task-remote-1" (omit message) to continue waiting for this same task.'
+          return formatExistingTaskWaitInstruction(
+            "Team Pulse",
+            "task-remote-1",
+            "team-pulse",
           );
         },
       });
@@ -226,9 +231,13 @@ describe("tool deadline", () => {
         schema: z.object({ agent: z.string(), message: z.string().optional() }),
         run: async (_args, ctx?: ActionRunContext) => {
           vi.setSystemTime((ctx?.deadlineAt ?? Date.now()) - 1_000);
-          return (
-            "The Team Pulse agent is waiting for user approval (taskId: task-approval-1).\n" +
-            'After providing or approving the requested input, call call-agent with agent="team-pulse" and taskId="task-approval-1" (omit message) to continue this same task.'
+          return formatInputRequiredWaitInstruction(
+            "Team Pulse",
+            {
+              taskId: "task-approval-1",
+              responseText: "Approval required to publish standup.",
+            },
+            "team-pulse",
           );
         },
       });

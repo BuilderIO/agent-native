@@ -459,6 +459,19 @@ async function mintSameOriginMountedAppChatSession(input: {
   for (let attempt = 1; ; attempt += 1) {
     response = undefined;
     failure = undefined;
+    if (input.signal?.aborted) {
+      failure = input.signal.reason ?? new Error("Request aborted.");
+      break;
+    }
+    const remainingMs = retryDeadline - Date.now();
+    if (remainingMs <= 0) {
+      failure = new Error("Mounted app MCP session mint timed out.");
+      break;
+    }
+    const timeoutSignal = AbortSignal.timeout(remainingMs);
+    const attemptSignal = input.signal
+      ? AbortSignal.any([input.signal, timeoutSignal])
+      : timeoutSignal;
     try {
       response = await input.fetchImpl(targetMcpUrl, {
         method: "POST",
@@ -470,6 +483,7 @@ async function mintSameOriginMountedAppChatSession(input: {
         },
         body: payload,
         redirect: "manual",
+        signal: attemptSignal,
       });
       if (!UPSTREAM_RETRY_STATUSES.has(response.status)) break;
     } catch (error) {
@@ -482,7 +496,21 @@ async function mintSameOriginMountedAppChatSession(input: {
       Date.now() + delay < retryDeadline;
     if (!canRetry) break;
     await response?.body?.cancel().catch(() => undefined);
-    await new Promise((resolve) => setTimeout(resolve, delay));
+    await new Promise<void>((resolve) => {
+      if (input.signal?.aborted) {
+        resolve();
+        return;
+      }
+      const onAbort = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(() => {
+        input.signal?.removeEventListener("abort", onAbort);
+        resolve();
+      }, delay);
+      input.signal?.addEventListener("abort", onAbort, { once: true });
+    });
   }
 
   if (!response) {

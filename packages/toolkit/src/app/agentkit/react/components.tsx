@@ -4466,9 +4466,16 @@ function agentCollaborationItems(
     const participant =
       agentId in thread.agents ? thread.agents[agentId] : undefined;
     const activeTaskId = participant?.activeTaskId?.trim();
+    const delegateKey = delegatedAgentIdentityKey(thread, agentId, [entry]);
     // Repeated polls of the same remote A2A task carry distinct agentCallIds
-    // but share one activeTaskId; coalesce them into one step.
-    const groupKey = activeTaskId ? `task:${activeTaskId}` : `agent:${agentId}`;
+    // but share one activeTaskId; include agent identity so two different
+    // third-party A2A servers reusing a simple id like "1" stay separate.
+    const participantNameKey = participant?.name.trim().toLocaleLowerCase();
+    const taskOwnerKey =
+      delegateKey ?? (participantNameKey ? participantNameKey : agentId);
+    const groupKey = activeTaskId
+      ? `task:${taskOwnerKey}:${activeTaskId}`
+      : `agent:${agentId}`;
     const grouped = subagents.get(groupKey);
     if (grouped) {
       grouped.entries.push(entry);
@@ -4486,12 +4493,24 @@ function agentCollaborationItems(
     subagents.set(groupKey, created);
     items.push(created);
   }
+  const itemActiveTaskId = (
+    item: Extract<AgentCollaborationItem, { type: "subagent" }>,
+  ): string | undefined => {
+    const primary = thread.agents[item.agentId]?.activeTaskId?.trim();
+    if (primary) return primary;
+    for (const id of item.agentIds) {
+      const candidate = thread.agents[id]?.activeTaskId?.trim();
+      if (candidate) return candidate;
+    }
+    return undefined;
+  };
   // Never stack duplicate "paused" rows for the same delegated agent in a run
-  // (e.g. when a retry or timeout emits two paused polls without matching taskId).
+  // when task ids are absent or match, while keeping distinct parallel tasks
+  // (different non-empty activeTaskIds) separate.
   const deduped: AgentCollaborationItem[] = [];
   const pausedByDelegate = new Map<
     string,
-    Extract<AgentCollaborationItem, { type: "subagent" }>
+    Array<Extract<AgentCollaborationItem, { type: "subagent" }>>
   >();
   for (const item of items) {
     if (item.type === "subagent") {
@@ -4502,14 +4521,21 @@ function agentCollaborationItems(
       );
       const state = subagentState(thread.agents[item.agentId], item.entries);
       if (delegateKey && state === "paused") {
-        const prior = pausedByDelegate.get(delegateKey);
+        const itemTaskId = itemActiveTaskId(item);
+        const existing = pausedByDelegate.get(delegateKey);
+        const prior = existing?.find((candidate) => {
+          const priorTaskId = itemActiveTaskId(candidate);
+          return !itemTaskId || !priorTaskId || itemTaskId === priorTaskId;
+        });
         if (prior) {
+          const priorTaskId = itemActiveTaskId(prior);
           prior.entries.push(...item.entries);
-          prior.agentId = item.agentId;
+          if (itemTaskId || !priorTaskId) prior.agentId = item.agentId;
           for (const id of item.agentIds) prior.agentIds.add(id);
           continue;
         }
-        pausedByDelegate.set(delegateKey, item);
+        if (existing) existing.push(item);
+        else pausedByDelegate.set(delegateKey, [item]);
       }
     }
     deduped.push(item);

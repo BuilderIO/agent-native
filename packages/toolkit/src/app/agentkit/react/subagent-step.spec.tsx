@@ -607,6 +607,147 @@ describe("AgentSubagentStep", () => {
     expect(steps()[0]?.dataset.status).toBe("paused");
     expect(container.textContent.match(/Team Pulse/g)).toHaveLength(1);
   });
+
+  it("keeps distinct parallel paused tasks for the same delegated agent separate with their own task titles", async () => {
+    const teamPulse = {
+      id: "Team Pulse",
+      kind: "agent" as const,
+      label: "Team Pulse",
+    };
+    await render(
+      threadFrom([
+        { type: "run.started" },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-1",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "task-approval-1",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "task.created",
+          task: {
+            id: "task-approval-1",
+            title: "Approve engineering standup",
+            status: "pending",
+            assignedAgentId: "call-1",
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-1:paused:1",
+            kind: "paused",
+            agentId: "call-1",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-2",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "task-approval-2",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "task.created",
+          task: {
+            id: "task-approval-2",
+            title: "Approve design standup",
+            status: "pending",
+            assignedAgentId: "call-2",
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-2:paused:2",
+            kind: "paused",
+            agentId: "call-2",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+      ]),
+    );
+
+    expect(steps()).toHaveLength(2);
+    expect(
+      steps().map(
+        (step) =>
+          header(step)?.querySelector(".agentkit-activity-detail")?.textContent,
+      ),
+    ).toEqual(["Approve engineering standup", "Approve design standup"]);
+  });
+
+  it("keeps different delegated agents separate when they reuse the same simple task id", async () => {
+    const alpha = { id: "Alpha", kind: "agent" as const, label: "Alpha" };
+    const beta = { id: "Beta", kind: "agent" as const, label: "Beta" };
+    await render(
+      threadFrom([
+        { type: "run.started" },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-alpha",
+            name: "Alpha",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "1",
+            origin: alpha,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-alpha:paused:1",
+            kind: "paused",
+            agentId: "call-alpha",
+            scope: "external",
+            source: alpha,
+          },
+        },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-beta",
+            name: "Beta",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "1",
+            origin: beta,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-beta:paused:2",
+            kind: "paused",
+            agentId: "call-beta",
+            scope: "external",
+            source: beta,
+          },
+        },
+      ]),
+    );
+
+    expect(steps()).toHaveLength(2);
+    expect(
+      steps().map(
+        (step) =>
+          header(step)?.querySelector(".agentkit-agent-name")?.textContent,
+      ),
+    ).toEqual(["Alpha", "Beta"]);
+  });
 });
 
 describe("AgentTaskGroup progress", () => {
