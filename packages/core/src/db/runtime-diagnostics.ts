@@ -304,7 +304,7 @@ const SCHEMA_HEALTH_MEMO_MS = 5_000;
 // which is exactly the blind spot that let a publish ship ahead of its ledger.
 const LEDGER_DISCOVERY_SQL = `select table_schema, table_name from information_schema.columns
   where table_schema not in ('information_schema', 'drizzle')
-    and table_schema not like 'pg_%'
+    and table_schema not like 'pg\\_%' escape '\\'
     and column_name = 'version'
     and (table_name like '%_migrations' or table_name like '%_migration' or table_name = 'schema_migrations')
   order by table_schema, table_name`;

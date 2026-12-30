@@ -386,7 +386,7 @@ export function runMigrations(
         try {
           // raw-sql-ok: qualifiedNamedTable passed assertValidDbSchemaName + plain identifier check
           const { rows } = await getDbExec().execute(
-            `SELECT name FROM ${qualifiedNamedTable}`,
+            `SELECT name FROM ${qualifiedNamedTable} LIMIT 10000`,
           );
           appliedNames = new Set(rows.map((row) => String(row.name)));
         } catch (err) {
@@ -451,7 +451,7 @@ export function runMigrations(
           }
           if (hasNamedMigrations && namedRowsMissing) {
             const { rows } = await exec.execute(
-              `SELECT name FROM ${qualifiedNamedTable}`,
+              `SELECT name FROM ${qualifiedNamedTable} LIMIT 10000`,
             );
             appliedNames = new Set(rows.map((row) => String(row.name)));
           }
@@ -497,9 +497,12 @@ export function runMigrations(
           // the same way), so a concurrent CREATE TABLE losing a pg_type race
           // retries instead of escaping and exiting the server.
           const run = migration.run;
-          const runInSchemaTx =
-            validSchema !== DEFAULT_DB_SCHEMA &&
-            typeof exec.transaction === "function";
+          const runInSchemaTx = validSchema !== DEFAULT_DB_SCHEMA;
+          if (runInSchemaTx && typeof exec.transaction !== "function") {
+            throw new Error(
+              `Cannot apply schema-scoped migrations to "${validSchema}" because the database executor does not support transactions.`,
+            );
+          }
           const executeScoped = async (
             fn: (scopedExec: DbExec) => Promise<void>,
           ) => {
@@ -509,7 +512,7 @@ export function runMigrations(
             return exec.transaction(async (tx) => {
               // raw-sql-ok: validSchema passed assertValidDbSchemaName
               await tx.execute(
-                `SET LOCAL search_path = "${validSchema}", pg_catalog`,
+                `SET LOCAL search_path = "${validSchema}", public, pg_catalog`,
               );
               await fn(tx);
             });
@@ -522,7 +525,7 @@ export function runMigrations(
                 return exec.transaction(async (tx) => {
                   // raw-sql-ok: validSchema passed assertValidDbSchemaName
                   await tx.execute(
-                    `SET LOCAL search_path = "${validSchema}", pg_catalog`,
+                    `SET LOCAL search_path = "${validSchema}", public, pg_catalog`,
                   );
                   return run(tx);
                 });
@@ -549,19 +552,36 @@ export function runMigrations(
           }
 
           const statements = splitSqlStatements(raw);
+          const hasConcurrently = statements.some((statement) =>
+            /\bCONCURRENTLY\b/i.test(statement),
+          );
           let currentStatement = "";
           try {
-            await executeScoped(async (scopedExec) => {
+            if (hasConcurrently || !runInSchemaTx) {
               for (const statement of statements) {
                 currentStatement = statement;
                 // raw-sql-ok: migration statements are static developer-authored SQL
-                await retryOnDdlRace(() => scopedExec.execute(statement));
+                await retryOnDdlRace(() => exec.execute(statement));
               }
               for (const statement of recordSql) {
                 // raw-sql-ok: recordSql uses validated ledger identifier and bound params
-                await scopedExec.execute(statement);
+                await exec.execute(statement);
               }
-            });
+            } else {
+              await retryOnDdlRace(() =>
+                executeScoped(async (scopedExec) => {
+                  for (const statement of statements) {
+                    currentStatement = statement;
+                    // raw-sql-ok: migration statements are static developer-authored SQL
+                    await scopedExec.execute(statement);
+                  }
+                  for (const statement of recordSql) {
+                    // raw-sql-ok: recordSql uses validated ledger identifier and bound params
+                    await scopedExec.execute(statement);
+                  }
+                }),
+              );
+            }
             if (advancesLegacyVersion) current = migration.version;
             if (migration.name) appliedNames.add(migration.name);
             console.log(
