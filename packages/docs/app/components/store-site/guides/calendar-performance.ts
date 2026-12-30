@@ -17,7 +17,7 @@ export const calendarTrial: Trial = {
       "We timed Thunderbird’s calendar against Agent-Native Calendar. Its mail results come from a different test.",
   },
   method:
-    "We ran both apps locally on one Mac and alternated which went first. We used the same 5,000 made-up events. Agent-Native Calendar accepts up to 250 events per file, so we dropped 20 files together. Thunderbird took one file with all 5,000. We selected the files before timing and stopped at the first screen confirming the import.\n\nOne search took under a second in both apps. We added the waits for five searches for known events. We left out the gaps between actions. Each wait ended when the result was readable. We captured Agent-Native Calendar about every 16 milliseconds and Thunderbird about every 200 to 470 milliseconds, so small differences are less certain. We’re timing month changes again. Google Calendar wasn’t part of this comparison.",
+    "We ran both apps locally on one Mac and alternated which went first. We used the same 5,000 made-up events. Agent-Native Calendar accepts up to 250 events per file, so we dropped 20 files together. Thunderbird took one file with all 5,000. We selected the files before timing and stopped when the message confirming the import had fully appeared.\n\nOne search took under a second in both apps. We added the waits for five searches for known events. We left out the gaps between actions. Each wait ended when the result was readable. We captured Agent-Native Calendar about every 16 milliseconds and Thunderbird about every 200 to 470 milliseconds, so small differences are less certain. We’re timing month changes again. Google Calendar wasn’t part of this comparison.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/calendar-thunderbird/README.md",
   images: [],
@@ -27,7 +27,7 @@ export const calendarTrial: Trial = {
       tasks: [
         {
           task: "Import 5,000 events",
-          ms: [1306, 1197, 1174],
+          ms: [1506, 1480, 1424],
           rounds: [1, 2, 3],
         },
         {

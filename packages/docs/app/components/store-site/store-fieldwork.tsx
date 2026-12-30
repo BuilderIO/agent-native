@@ -84,6 +84,11 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
+      /**
+       * Rounds where we stopped recording before the result appeared. Their
+       * time is how long we watched, so the real one is longer.
+       */
+      moreThan?: number[];
       /** Number of timed actions in the job. Defaults to one. */
       actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /**
@@ -658,6 +663,10 @@ const labels: Partial<Record<string, string>> = {
   "Open Sample Plate, save SC and export STL": "Open, save SC and export STL",
 };
 
+/** Marks a time that only says how long we watched. */
+export const overSign = ({ moreThan, ...series }: Measurement, i: number) =>
+  moreThan?.includes(roundsOf(series)[i] ?? 0) ? "> " : "";
+
 function sampleCount({ ms, attempts }: Measurement) {
   return attempts === undefined
     ? ms.length + " " + (ms.length === 1 ? copy.run : copy.runs)
@@ -798,15 +807,15 @@ export function MeasurementsDownload({
       trial?.runs.flatMap((run) =>
         run.tasks
           .filter(validSeries)
-          .flatMap(({ task, ms }) =>
-            ms.map((time, i) => [
+          .flatMap((entry) =>
+            entry.ms.map((time, i) => [
               severalTests
                 ? trial.runs.map((r) => r.app).join(" and ")
                 : (trial.metric ?? copy.timing),
               run.app,
-              task,
+              entry.task,
               i + 1,
-              time,
+              overSign(entry, i) + time,
             ]),
           ),
       ) ?? [],
@@ -1015,7 +1024,10 @@ export function WorkflowTrial({
               {taskLabels?.[measurement.task] ?? measurement.task} (
               {countText(measurement)})<br />
               {measurement.ms
-                .map((t) => milliseconds.format(t) + " ms")
+                .map(
+                  (t, i) =>
+                    overSign(measurement, i) + milliseconds.format(t) + " ms",
+                )
                 .join(" · ")}
             </p>
           ))}
