@@ -389,12 +389,12 @@
       "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung am schnellsten angezeigt.** Designer hat die drei Maps am schnellsten gespeichert, vor MaterialCraft, während Material Maker weit zurücklag.\n\nDas D neben Designer gilt für die Mac-App von MaterialCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen Material Maker ebenfalls ein D erhielt."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "954b97b45b2a",
-      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 28. Dezember 2026"
+      "h": "57ca47ea60a2",
+      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 30. Dezember 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "af614e13abe9",
-      "t": "Wir haben Substance 3D Designer 16.1.2, die Mac-App von MaterialCraft (0.5.0) und Material Maker 1.8 am 28. Dezember 2026 auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Alle drei haben denselben Graphen aufgebaut und die Farb-, Höhen- und Rauheits-Map mit 4,096 × 4,096 Pixeln als 8-Bit-PNG-Dateien exportiert. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit. Alle drei wurden mit demselben Bildschirmrekorder gemessen. Das Öffnen lief vom Klick auf „Open“ bis zur letzten Änderung auf dem Bildschirm. Die Bearbeitung lief vom Anwenden des neuen Werts bis zur fertigen Farbkarte: ab der Ziffer in MaterialCraft, ab der Eingabetaste in Designer und ab der ersten Bewegung beim Ziehen in Material Maker. Der Export lief vom Klick auf „Export“, bis die Dateien geschrieben waren und die App meldete, dass sie fertig ist."
+      "h": "f4e20537240d",
+      "t": "Wir haben Substance 3D Designer 16.1.2, die Mac-App von MaterialCraft (0.5.0) und Material Maker 1.8 am 30. Dezember 2026 auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Alle drei haben denselben Graphen aufgebaut und die Farb-, Höhen- und Rauheits-Map mit 4,096 × 4,096 Pixeln als 8-Bit-PNG-Dateien exportiert. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit. Alle drei wurden mit demselben Bildschirmrekorder gemessen. Das Öffnen lief vom Klick auf „Open“ bis zur letzten Änderung auf dem Bildschirm. Die Bearbeitung lief vom Anwenden des neuen Werts bis zur fertigen Farbkarte. Der Wert wurde in MaterialCraft (Ziffer 0) und in Designer (Eingabetaste nach Eintippen der 0) per Tastendruck geändert und in Material Maker durch Ziehen. Die Uhr startete mit diesem Tastendruck oder mit der ersten Bewegung beim Ziehen. Der Export lief vom Klick auf „Export“ bis zum letzten Schreiben einer Datei oder zur letzten Änderung auf dem Bildschirm, je nachdem, was später kam. Hinweise, die von selbst verschwinden, zählten nicht: der Text „Export done“ in Designer und die Einblendung von MaterialCraft unten rechts."
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "029d12a3f483",

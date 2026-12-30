@@ -68,10 +68,10 @@ const macSummary =
 export const substance3dDesignerPerformance = {
   summary: macSummary,
   method:
-    "We ran Substance 3D Designer 16.1.2, MaterialCraft’s Mac app (0.5.0) and Material Maker 1.8 on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 on December 28, 2026. All three built the same graph and exported the color, height and roughness maps at 4,096 × 4,096 pixels as 8-bit PNG files. We rotated which app went first over three rounds and used the middle time for each job. One screen recorder timed all three. Opening ran from pressing Open to the last change on screen. The edit ran from applying the new value to the finished color map: the digit in MaterialCraft, Return in Designer and the first movement of the drag in Material Maker. Exporting ran from pressing Export until the files were written and the app said it had finished.",
+    "We ran Substance 3D Designer 16.1.2, MaterialCraft’s Mac app (0.5.0) and Material Maker 1.8 on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 on December 30, 2026. All three built the same graph and exported the color, height and roughness maps at 4,096 × 4,096 pixels as 8-bit PNG files. We rotated which app went first over three rounds and used the middle time for each job. One screen recorder timed all three. Opening ran from pressing Open to the last change on screen. The edit ran from applying the new value to the finished color map. The value was changed with a key press in MaterialCraft (the digit 0) and in Designer (Return, after typing 0), and with a drag in Material Maker. The clock started at that key press or the first movement of the drag. Exporting ran from pressing Export to the last file write or the last screen change, whichever came later. Notices that go away by themselves didn’t count: Designer’s “Export done” text and MaterialCraft’s pop-up at the bottom right.",
   limits:
     "Before timed presses, a script read the two free apps’ controls, which may have slowed them, MaterialCraft most. MaterialCraft and Designer used a copy of the graph with three nodes set to 8 bit. Material Maker used a matching graph at its own precision, and its 2D view draws at the size of its panel. When it opens the graph, Material Maker shows only its 3D preview. Designer and MaterialCraft also draw the full 4096-pixel picture, so Material Maker’s opening time covers less work. This is one bitmap graph, so others may give different results.",
-  scope: "Three rounds on one Mac at 4,096 × 4,096 pixels · December 28, 2026",
+  scope: "Three rounds on one Mac at 4,096 × 4,096 pixels · December 30, 2026",
   evidence: "How we timed it, and every run",
 };
 export const substance3dDesignerTrial: Trial = {
@@ -95,17 +95,17 @@ export const substance3dDesignerTrial: Trial = {
       tasks: [
         {
           task: "Open a material graph",
-          ms: [2528, 2509, 2657],
+          ms: [2500.3, 2522.2, 3515.3],
           rounds: [1, 2, 3],
         },
         {
           task: "Change one value and update the color map",
-          ms: [392, 391, 402],
+          ms: [385.8, 399.3, 376.4],
           rounds: [1, 2, 3],
         },
         {
           task: "Export three 4096-pixel maps",
-          ms: [605, 602, 600],
+          ms: [550.9, 548.5, 551.8],
           rounds: [1, 2, 3],
         },
       ],
@@ -115,17 +115,17 @@ export const substance3dDesignerTrial: Trial = {
       tasks: [
         {
           task: "Open a material graph",
-          ms: [3989, 3417, 3948],
+          ms: [3863.8, 3893.3, 3358],
           rounds: [1, 2, 3],
         },
         {
           task: "Change one value and update the color map",
-          ms: [1451, 1432, 1460],
+          ms: [1434.7, 1422.2, 1425.8],
           rounds: [1, 2, 3],
         },
         {
           task: "Export three 4096-pixel maps",
-          ms: [2039, 2179, 2183],
+          ms: [1995.7, 2016.2, 2013.6],
           rounds: [1, 2, 3],
         },
       ],
@@ -135,17 +135,17 @@ export const substance3dDesignerTrial: Trial = {
       tasks: [
         {
           task: "Open a material graph",
-          ms: [2076, 2141, 2025],
+          ms: [2062.9, 2107.7, 2091.3],
           rounds: [1, 2, 3],
         },
         {
           task: "Change one value and update the color map",
-          ms: [241, 242, 212],
+          ms: [154.4, 156.5, 147],
           rounds: [1, 2, 3],
         },
         {
           task: "Export three 4096-pixel maps",
-          ms: [10565, 10595, 10523],
+          ms: [10492.1, 10443.3, 10447.6],
           rounds: [1, 2, 3],
         },
       ],
