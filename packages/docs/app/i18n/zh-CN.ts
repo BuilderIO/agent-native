@@ -4546,7 +4546,7 @@ const zhCN = {
     whiteboardAppsTimed:
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
-      "draw.io 刚好达到 A 级。去掉第一轮后就会降至 B 级。每次去掉一轮，得分在 89.9 到 93.0 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
+      "draw.io 获得 B 级，距 A 级只差一点。它得了 89.9 分，A 级从 90 分起。每次去掉一轮，得分在 89.79 到 90.04 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

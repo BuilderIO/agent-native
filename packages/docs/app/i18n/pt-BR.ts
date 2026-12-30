@@ -4835,7 +4835,7 @@ const ptBR = {
     whiteboardAppsTimed:
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
     drawioTimed:
-      "O draw.io conseguiu A por pouco. Sem a primeira rodada, ficaria com B. Ao excluir uma rodada de cada vez, a pontuação variou de 89,9 a 93,0. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
+      "O draw.io recebeu B, muito perto de A. Fez 89,9 pontos, e o A começa em 90. Ao excluir uma rodada de cada vez, a pontuação variou de 89,79 a 90,04. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

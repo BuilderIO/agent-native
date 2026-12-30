@@ -1041,20 +1041,20 @@
       "t": "Lucidchart no participó en esta prueba. Su calificación y la de draw.io en la tabla proceden de nuestra prueba del 27 de diciembre."
     },
     "cmp:lucidchart:add[1].scope": {
-      "h": "289b1890d2c8",
-      "t": "Mediana del total de ocho planos de asientos en tres rondas · 26 de diciembre de 2026"
+      "h": "798f29c8d245",
+      "t": "Mediana del total de ocho planos de asientos en cinco rondas · 30 de diciembre de 2026"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "39e188c317fc",
-      "t": "**Excalidraw deshizo un movimiento en menos de la mitad del tiempo que draw.io** en un gráfico de asientos grande. Abrir el gráfico y mover los asientos fue solo ligeramente más rápido en Excalidraw."
+      "h": "f62cc8744a2e",
+      "t": "**Excalidraw deshizo un movimiento en menos de la mitad del tiempo que draw.io** en un gráfico de asientos grande. Excalidraw también abrió el gráfico y movió los asientos antes, por menos de una décima de segundo por gráfico."
     },
     "cmp:lucidchart:add[1].method": {
-      "h": "5933354f771b",
-      "t": "El 26 de diciembre de 2026, ejecutamos nuestras copias locales completas del editor web draw.io 33.0.9 y Excalidraw 0.18.1 sin conexión, dentro de nuestras páginas de prueba. Usamos Chrome headless 159.0.8154.113 en un Mac mini M4 con 10 núcleos de CPU, 16 GB de memoria y macOS 26.6.2. Alternamos qué editor se probaba primero. Cada tiempo mostrado es el valor intermedio de tres rondas, cada una con ocho diagramas. Consideramos iguales las diferencias de hasta 100 ms por diagrama, así que solo el coste de Deshacer restó puntos a draw.io. En un diagrama con 3,240 asientos, Excalidraw lo abrió unos 31 ms antes y movió todos los asientos unos 49 ms antes. Dos acciones de Deshacer en Excalidraw durante la primera ronda tardaron unos 0.4 segundos cada una. Las conservamos. Cronometramos cada acción hasta que apareció el diagrama terminado y la página volvió a responder. Seleccionamos los asientos antes de cronometrar el arrastre. La apertura incluye la pregunta de Chrome sobre si salir de un diagrama de draw.io editado. La confirmamos automáticamente; en una comprobación aparte, esto tardó unos 11 ms por aviso y no afectó a la nota. Lucidchart no formó parte de esta prueba. Estos resultados no abarcan los servicios alojados, la app de escritorio de draw.io ni los diagramas con texto y conectores."
+      "h": "436858ef7ebf",
+      "t": "El 30 de diciembre de 2026, ejecutamos nuestras copias locales completas del editor web draw.io 33.0.9 y Excalidraw 0.18.1 sin conexión, dentro de nuestras páginas de prueba. Usamos Chrome headless 159.0.8154.113 en un Mac mini M4 con 10 núcleos de CPU, 16 GB de memoria y macOS 26.6.2. Alternamos qué editor se probaba primero. Cada tiempo mostrado es el valor intermedio de cinco rondas, cada una con ocho diagramas. Consideramos iguales las diferencias de hasta 100 ms por diagrama, así que solo el coste de Deshacer restó puntos a draw.io. En un diagrama con 3,240 asientos, Excalidraw lo abrió unos 73 ms antes y movió todos los asientos unos 55 ms antes. En las cinco rondas, los totales de ocho diagramas, en segundos, fueron de 2,38 a 2,42 en draw.io y de 1,77 a 1,84 en Excalidraw al abrir, de 2,41 a 2,47 y de 1,91 a 2,03 al mover, y de 2,72 a 2,76 y de 1,19 a 1,24 al deshacer. Cronometramos cada acción hasta que el diagrama terminado estaba en pantalla. Incluimos cualquier bloqueo de más de un segundo que empezara en los dos segundos siguientes. Seleccionamos los asientos antes de cronometrar el arrastre. La apertura incluye la pregunta de Chrome sobre si salir de un diagrama de draw.io editado. La confirmamos automáticamente; en una comprobación aparte, esto tardó unos 11 ms por aviso y no afectó a la nota. Lucidchart no formó parte de esta prueba. Estos resultados no abarcan los servicios alojados, la app de escritorio de draw.io ni los diagramas con texto y conectores."
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "519a8c4b431a",
-      "t": "draw.io consiguió por poco una A. Sin la primera ronda obtendría una B. Dejar fuera una ronda cada vez dio puntuaciones de 89,9 a 93,0. Aquí draw.io compitió solo con Excalidraw, sin conexión en ocho gráficos de asientos con 3.240 asientos cada uno. Lucidchart no estaba en esta prueba. La A de Excalidraw refleja su rendimiento frente a tldraw."
+      "h": "bf2fe7d9f461",
+      "t": "draw.io obtuvo una B, muy cerca de la A. Consiguió 89,9 puntos y la A empieza en 90. Al dejar fuera una ronda cada vez, la puntuación varió de 89,79 a 90,04. Aquí draw.io compitió solo con Excalidraw, sin conexión en ocho gráficos de asientos con 3.240 asientos cada uno. Lucidchart no estaba en esta prueba. La A de Excalidraw refleja su rendimiento frente a tldraw."
     }
   }
 }

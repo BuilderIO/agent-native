@@ -1041,20 +1041,20 @@
       "t": "O Lucidchart não estava neste teste. A nota dele e a do draw.io na tabela vêm do nosso teste de 27 de dezembro."
     },
     "cmp:lucidchart:add[1].scope": {
-      "h": "289b1890d2c8",
-      "t": "Mediana do total de oito mapas de assentos em três rodadas · 26 de dezembro de 2026"
+      "h": "798f29c8d245",
+      "t": "Mediana do total de oito mapas de assentos em cinco rodadas · 30 de dezembro de 2026"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "39e188c317fc",
-      "t": "**O Excalidraw desfez um movimento em menos da metade do tempo que o draw.io levou** em um mapa de assentos grande. Abrir o gráfico e mover os assentos foram apenas ligeiramente mais rápidos no Excalidraw."
+      "h": "f62cc8744a2e",
+      "t": "**O Excalidraw desfez um movimento em menos da metade do tempo que o draw.io levou** em um mapa de assentos grande. O Excalidraw também abriu o gráfico e moveu os assentos antes, por menos de um décimo de segundo por gráfico."
     },
     "cmp:lucidchart:add[1].method": {
-      "h": "5933354f771b",
-      "t": "Em 26 de dezembro de 2026, executamos cópias locais do editor web completo do draw.io 33.0.9 e do Excalidraw 0.18.1 offline em nossas páginas de teste. Usamos o Chrome sem interface 159.0.8154.113 em um Mac mini M4 com 10 núcleos de CPU, 16 GB de memória e macOS 26.6.2. Alternamos qual editor era usado primeiro. Cada tempo mostrado é o valor intermediário dos totais de três rodadas, cada uma com oito plantas. Consideramos iguais diferenças de até 100 ms por planta, então só o tempo de Desfazer tirou pontos do draw.io. Em uma planta com 3,240 assentos, o Excalidraw abriu o arquivo cerca de 31 ms antes e moveu todos os assentos cerca de 49 ms antes. Dois comandos de Desfazer no Excalidraw na primeira rodada levaram cerca de 0,4 segundo cada. Mantivemos ambos. Medimos cada ação até a planta finalizada aparecer e a página voltar a responder. Selecionamos os assentos antes de medir o arraste. A abertura inclui a pergunta do Chrome sobre sair de uma planta editada no draw.io. Confirmamos automaticamente. Em uma verificação separada, isso levou cerca de 11 ms por aviso e não alterou a nota. O Lucidchart não participou deste teste. Os resultados não abrangem os serviços hospedados, o aplicativo desktop do draw.io nem diagramas com texto e conectores."
+      "h": "436858ef7ebf",
+      "t": "Em 30 de dezembro de 2026, executamos cópias locais do editor web completo do draw.io 33.0.9 e do Excalidraw 0.18.1 offline em nossas páginas de teste. Usamos o Chrome sem interface 159.0.8154.113 em um Mac mini M4 com 10 núcleos de CPU, 16 GB de memória e macOS 26.6.2. Alternamos qual editor era usado primeiro. Cada tempo mostrado é o valor intermediário dos totais de cinco rodadas, cada uma com oito plantas. Consideramos iguais diferenças de até 100 ms por planta, então só o tempo de Desfazer tirou pontos do draw.io. Em uma planta com 3,240 assentos, o Excalidraw abriu o arquivo cerca de 73 ms antes e moveu todos os assentos cerca de 55 ms antes. Nas cinco rodadas, os totais de oito plantas, em segundos, variaram na abertura de 2,38 a 2,42 no draw.io e de 1,77 a 1,84 no Excalidraw, ao mover de 2,41 a 2,47 e de 1,91 a 2,03, e ao desfazer de 2,72 a 2,76 e de 1,19 a 1,24. Medimos cada ação até a planta finalizada aparecer na tela. Incluímos qualquer travamento de mais de um segundo que começasse nos dois segundos seguintes. Selecionamos os assentos antes de medir o arraste. A abertura inclui a pergunta do Chrome sobre sair de uma planta editada no draw.io. Confirmamos automaticamente. Em uma verificação separada, isso levou cerca de 11 ms por aviso e não alterou a nota. O Lucidchart não participou deste teste. Os resultados não abrangem os serviços hospedados, o aplicativo desktop do draw.io nem diagramas com texto e conectores."
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "519a8c4b431a",
-      "t": "O draw.io por pouco conseguiu um A. Sem a primeira rodada, conseguiria um B. Omitir uma rodada por vez deu notas de 89.9 a 93.0. Aqui o draw.io competiu apenas com o Excalidraw, offline, em oito mapas de assentos com 3,240 assentos cada. O Lucidchart não estava neste teste. O A do Excalidraw reflete seu desempenho contra o tldraw."
+      "h": "bf2fe7d9f461",
+      "t": "O draw.io recebeu B, muito perto de A. Fez 89,9 pontos, e o A começa em 90. Ao omitir uma rodada por vez, as notas variaram de 89,79 a 90,04. Aqui o draw.io competiu apenas com o Excalidraw, offline, em oito mapas de assentos com 3,240 assentos cada. O Lucidchart não estava neste teste. O A do Excalidraw reflete seu desempenho contra o tldraw."
     }
   }
 }

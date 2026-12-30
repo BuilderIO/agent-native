@@ -1,20 +1,31 @@
 # draw.io and Excalidraw on eight seating charts
 
-December 26, 2026. draw.io scored 90.01, just above the cutoff of 90 for an A. Excalidraw was faster at all three jobs. Only Undo exceeded our allowance for small differences.
+December 30, 2026. draw.io scored 89.90, a B, just under the cutoff of 90 for an A. Excalidraw was faster at all three jobs. Only Undo exceeded our allowance for small differences.
 
-| Job across eight charts | draw.io median (ms) | Excalidraw median (ms) |
-| ----------------------- | ------------------: | ---------------------: |
-| Open                    |            2529.209 |               2280.305 |
-| Move all seats          |            2573.632 |               2185.267 |
-| Undo                    |            2969.562 |               1365.732 |
+This five-round run replaces our three-round run of December 26, in which draw.io scored 90.01. The December 30 run stops each clock at the finished picture.
 
-[Every round and all 144 waits](runs.csv) are in milliseconds. Each row gives the total for one job in one round and its eight individual waits. The CSV and page data retain the full precision of the timer and the sums in chart order. The table above rounds the medians to three decimal places.
+| Job across eight charts | draw.io median (range), ms | Excalidraw median (range), ms |
+| ----------------------- | -------------------------: | ----------------------------: |
+| Open                    |    2407.377 (2377 to 2424) |       1820.462 (1773 to 1843) |
+| Move all seats          |    2433.321 (2412 to 2470) |       1995.216 (1914 to 2028) |
+| Undo                    |    2755.542 (2721 to 2763) |       1201.987 (1185 to 1244) |
+
+| Job, round total (ms) |    1 |    2 |    3 |    4 |    5 |
+| --------------------- | ---: | ---: | ---: | ---: | ---: |
+| draw.io open          | 2377 | 2408 | 2424 | 2407 | 2400 |
+| draw.io move          | 2412 | 2433 | 2418 | 2470 | 2439 |
+| draw.io undo          | 2761 | 2721 | 2763 | 2756 | 2755 |
+| Excalidraw open       | 1843 | 1820 | 1798 | 1773 | 1824 |
+| Excalidraw move       | 1995 | 2010 | 1967 | 1914 | 2028 |
+| Excalidraw undo       | 1220 | 1244 | 1191 | 1185 | 1202 |
+
+[Every round and all 240 waits](runs.csv) are in milliseconds. Each row gives the total for one job in one round and its eight individual waits. The CSV and page data retain the full precision of the timer and the sums in chart order.
 
 ## Editors and setup
 
 We ran the full [draw.io 33.0.9 web editor](https://github.com/jgraph/drawio/releases/tag/v33.0.9) from the maker’s public release (commit `cdf72adce764bcc945fab900b1213df3013418ec`). We served its `src/main/webapp` directory unchanged and loaded a normal uncompressed `.drawio` file through its embedded editor. We used [Excalidraw 0.18.1](https://www.npmjs.com/package/@excalidraw/excalidraw/v/0.18.1) in a production build with React 19.2.7, passing the equivalent native elements to the editor as initial data.
 
-Each editor ran inside a local test page in headless Google Chrome 159.0.8154.113 on the same Mac mini with an Apple M4, 10 CPU cores, 16 GB of memory and macOS 26.6.2. We used a 1,600 by 1,000 pixel viewport, light mode, device scale 1 and 100% zoom. The pages and assets came from a local server. Chrome blocked outside connections. We used no accounts, cloud storage or collaboration.
+Each editor ran inside a local test page in headless Google Chrome 159.0.8154.113 on the same Mac mini with an Apple M4, 10 CPU cores, 16 GB of memory and macOS 26.6.2. The December 30 run used the same Mac, built pages, data files and run scripts. We used a 1,600 by 1,000 pixel viewport, light mode, device scale 1 and 100% zoom. The pages and assets came from a local server. Chrome blocked outside connections. We used no accounts, cloud storage or collaboration.
 
 ## The charts
 
@@ -24,17 +35,17 @@ The first setup picture clipped some seats behind the right panel in draw.io. Be
 
 ## Rounds and timing
 
-Our first practice stopped when the runner closed Chrome on a request to confirm leaving a draw.io chart, even after Undo. We kept that attempt, changed the runner to confirm leaving the disposable chart automatically and repeated the whole practice in both editors. Neither practice counts. The three counted rounds started with Excalidraw, draw.io and Excalidraw in that order. Each editor’s turn began in a fresh signed-out browser profile with an untimed warmup on a separate chart of 60 seats. We opened, moved and undid on section 1, then repeated the same steps on sections 2 through 8.
+Our first practice on December 26 stopped when the runner closed Chrome on a request to confirm leaving a draw.io chart, even after Undo. We kept that attempt, changed the runner to confirm leaving the disposable chart automatically and repeated the whole practice in both editors. Neither practice counts. On December 30 we practiced again (48 of 48 actions). Excalidraw went first in counted rounds 1, 3 and 5, and draw.io first in rounds 2 and 4. Rounds 4 and 5 were added after the first three, with the rule that all five would count whatever letter they gave. Round 4 was run again because another process read about 27,000 files during the first attempt; the first attempt is kept and not used. No counted action failed. Each editor’s turn began in a fresh signed-out browser profile with an untimed warmup on a separate chart of 60 seats. We opened, moved and undid on section 1, then repeated the same steps on sections 2 through 8.
 
 - **Open** began just before navigating to the next chart in the same tab. This included loading the local page, editor and chart. We checked the entire new grid, including the new red row and diagonals.
 - **Move** began on mouse down after selecting all the seats outside the timed interval. We dragged the selection 48 pixels right and 32 down and released. All 3,240 seats had to move together.
 - **Undo** began when we sent Command-Z. Every seat had to return to its original position.
 
-We recorded Chrome’s frames and the editor page’s animation callbacks. We took the first frame in the final uninterrupted sequence showing the finished drawing, checked against two later stills at least two seconds apart. We counted through the second callback after that frame. If a freeze longer than a second began during the following two seconds, we counted through recovery and checked again. Time spent confirming a result added no wait by itself.
+We recorded Chrome’s frames. Each clock stops at the timestamp of the first frame that matches the finished drawing within 8 of 255 in every color channel, inside the same area for both editors (x 300 to 1340, y 180 to 852 of the 1,600 by 1,000 frame, which holds the whole chart). If a freeze longer than a second began during the following two seconds, we would have counted through recovery. None did.
 
-We checked the 144 end pictures before reading the times. We inspected each distinct grid and checked that repeat images matched exactly. We checked every seat’s color and position, the gaps, the count of selected seats after the move and Undo, and each editor’s shape data. All three rounds counted.
+We checked the end pictures of all 240 actions. In rounds 4 and 5, 82 were identical to the checked pictures of round 1, and 14 draw.io pictures differed slightly on a few dozen values. We looked at those and they showed the full, correct charts. A second checker reproduced all five rounds.
 
-The embedded draw.io editor still flags an edited chart as modified after Undo. Our Excalidraw page has no such warning. The draw.io opening times include 21 automatic confirmations, on charts 2 through 8 in each round. The original log counted these prompts without recording their duration. In three separate passes on the same machine we measured from Chrome reporting the prompt to Chrome reporting the next page request. This includes the automatic response, with no human reaction time.
+The embedded draw.io editor still flags an edited chart as modified after Undo. Our Excalidraw page has no such warning. The draw.io opening times include 35 automatic confirmations, on charts 2 through 8 in each round. The logs count these prompts without recording their duration. In three separate passes on December 26 on the same machine we measured from Chrome reporting the prompt to Chrome reporting the next page request. This includes the automatic response, with no human reaction time.
 
 | Separate pass | Chart 2 |     3 |     4 |     5 |     6 |     7 |     8 | Total (ms) |
 | ------------- | ------: | ----: | ----: | ----: | ----: | ----: | ----: | ---------: |
@@ -42,12 +53,14 @@ The embedded draw.io editor still flags an edited chart as modified after Undo. 
 | 2             |   15.42 | 11.52 | 11.29 | 11.11 | 11.56 | 11.34 | 11.24 |      83.48 |
 | 3             |   11.44 | 10.56 | 13.31 | 11.44 | 11.20 | 11.16 | 11.40 |      80.51 |
 
-The median was 11.4 ms per prompt. Subtracting each pass’s total from the corresponding draw.io opening total as a check gave the same score of 90.01. The published times include the prompts.
+The median was 11.4 ms per prompt. The published times include the prompts. draw.io’s Open time is within the allowance, so they don’t affect the score.
 
 ## Grades and limits
 
-We added the eight waits for each job in each round, then used the median of the three totals. We required at least one editor to take a second or longer by median for each job, both with all rounds and with each paired round left out in turn. We allowed 100 milliseconds per action, or 800 milliseconds per job, before deducting points. For each job we divided the editor’s median by the sum of the faster median and 800 milliseconds. We used 1 for any ratio below 1. The score is 100 divided by the geometric mean of the three ratios.
+We added the eight waits for each job in each round, then used the median of the five totals. Each median total is over one second for both editors. We allowed 100 milliseconds per action, or 800 milliseconds per job, before deducting points. For each job we divided the editor’s median by the sum of the faster median and 800 milliseconds. We used 1 for any ratio below 1. The score is 100 divided by the geometric mean of the three ratios.
 
-Leaving out round 1, 2 or 3 in turn gave draw.io 89.90 (B), 92.95 (A) and 92.71 (A). That makes its A a close call. Excalidraw took about 0.4 seconds to undo the moves on charts 2 and 3 in the first round, compared with about 0.15 to 0.18 seconds on the other charts. We kept both slower waits.
+Leaving out round 1, 2, 3, 4 or 5 in turn gave draw.io 89.82 (B), 89.79 (B), 90.04 (A), 90.00 (A) and 89.92 (B). The B is a close call.
+
+The recorded start of Move and Undo is just before the button or key goes down, while the editors act on the first movement or on the Z key. In a separate uncounted probe that gap was longer for Excalidraw. Taking it off every round would give draw.io 87.86, still a B.
 
 Only draw.io receives a new grade. Excalidraw’s published A comes from the test with tldraw. Lucidchart was outside this comparison. The results cover large grids of rectangles in local web editors. They don’t establish how fast the hosted sites load, how the draw.io desktop app performs, or what to expect from complex diagrams with text and connectors.
