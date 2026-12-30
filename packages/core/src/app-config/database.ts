@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-import { DEFAULT_DB_SCHEMA, isValidDbSchemaName } from "../db/schema-name.js";
+import {
+  DEFAULT_DB_SCHEMA,
+  isValidDbSchemaName,
+} from "../shared/db-schema-name.js";
 
 export const databaseConfig = z.object({
   schema: z

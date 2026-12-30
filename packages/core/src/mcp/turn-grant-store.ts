@@ -20,7 +20,7 @@ const turnGrants = pgTable("mcp_turn_grants", {
   expiresAt: bigint("expires_at", { mode: "number" }).notNull(),
   revokedAt: bigint("revoked_at", { mode: "number" }),
 });
-const getDb = createGetDb({ turnGrants });
+const getDb = createGetDb({ turnGrants }, { frameworkStore: true });
 
 export const mcpTurnGrantsStore = defineStore({
   id: "mcp_turn_grants",

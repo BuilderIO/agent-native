@@ -91,7 +91,7 @@ export const privateMediaStore = defineStore({
   ],
 });
 
-const getDb = createGetDb({ privateMedia });
+const getDb = createGetDb({ privateMedia }, { frameworkStore: true });
 
 export interface PrivateMedia {
   id: string;
