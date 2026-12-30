@@ -125,8 +125,10 @@ it("features J3 Code with its video on the T3 shelf and guide cards", () => {
   expect(storeModOrder.byApp.t3[0]).toBe("j3-code");
   expect(storeModOrder.featured).toContain("j3-code");
   const [lead] = guideModSelection(["t3"], list).featured;
-  expect(lead?.mod.id).toBe("j3-code");
-  expect(lead?.clip?.src).toContain("/mods/j3-code.mp4");
+  expect(lead).toMatchObject({
+    mod: { id: "j3-code" },
+    clip: { src: expect.stringContaining("/mods/j3-code.mp4") },
+  });
 });
 
 it("marks Linux-only mods in a review", () => {
