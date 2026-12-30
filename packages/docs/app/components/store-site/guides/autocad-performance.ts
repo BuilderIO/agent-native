@@ -4,7 +4,7 @@ import type { Trial } from "../store-fieldwork";
 const summary =
   "**LibreCAD moved a large drawing soonest, while CADCraft opened it and made the PDF sooner.** QCAD Community took longest to open it and to make the PDF.";
 const method =
-  "On December 28, 2026 we timed all four apps on one MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2): AutoCAD 2027 (26.0.119.246, trial version), CADCraft 0.21.0 in Chrome with an empty profile, LibreCAD 2.2.1.7 and QCAD Community 3.33.1 (its maker’s download with the trial add-ons removed). The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. Each app did every job three times and the middle time counts. Each app gets a tenth of a second per job without a deduction. The clock runs from the last click or Return until the screen stops visibly changing, or, for the PDF, until the file stops growing. We ignore changes too faint to see.\n\nOpening runs from pressing Return in the file window until the whole drawing appears. LibreCAD needed one more click to fit it on screen, and that click is counted. For moving, we add up the waits after each step: select everything, choose Move, click a start point, click the target and, in LibreCAD and QCAD, confirm. The PDF is one A3 page showing the whole drawing. Zooming out took under a second in every app, so it doesn’t count.";
+  "On December 28, 2026 we timed all four apps on one MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2): AutoCAD 2027 (26.0.119.246, trial version), CADCraft 0.21.0 in Chrome with an empty profile, LibreCAD 2.2.1.7 and QCAD Community 3.33.1 (its maker’s download with the trial add-ons removed). The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. Each app did every job three times and the middle time counts. Each app gets a tenth of a second per job without a deduction. The clock runs from the last click or Return until the result is complete and readable on screen and any menu or dialog has closed, or, for the PDF, until the file stops growing. We don’t count scroll bars fading, blinking cursors, pop-up hints or changes too faint to see.\n\nOpening runs from pressing Return in the file window until the whole drawing appears. LibreCAD needed one more click to fit it on screen, and that click is counted. For moving, we add up the waits after each step: select everything, choose Move, click a start point, click the target and, in LibreCAD and QCAD, confirm. The move is smaller than a screen pixel, so QCAD’s last step ends when its dialog has closed. The PDF is one A3 page showing the whole drawing. Zooming out took under a second in every app, so it doesn’t count.";
 const limits =
   "Most of AutoCAD’s wait when moving comes after the start point is clicked, about eight seconds, while it redraws the drawing band by band. We typed AutoCAD’s commands and turned off its typing box, object snaps and hover tips. LibreCAD, QCAD and CADCraft took turns going first. AutoCAD ran afterwards, alternating with CADCraft, whose times stayed within 15% of its earlier ones. One QCAD move was confirmed before its window had closed, so we replaced it with an extra round. Other programs kept the Mac busy during one CADCraft PDF and that extra QCAD round. The results cover one large drawing on a Mac.";
 
@@ -32,7 +32,7 @@ export const autocadTrial: Trial = {
         },
         {
           task: "Select and move all 300,000 objects",
-          ms: [9924, 9766, 10355],
+          ms: [9915.6, 9757.9, 10355.4],
           rounds: [1, 2, 3],
         },
         {
@@ -72,7 +72,7 @@ export const autocadTrial: Trial = {
       tasks: [
         {
           task: "Open a drawing with 300,000 objects (28.8 MB DXF)",
-          ms: [2149.4, 2155.3, 2099.4],
+          ms: [1482.8, 1496.9, 1432.7],
           rounds: [1, 2, 3],
         },
         {
@@ -82,7 +82,7 @@ export const autocadTrial: Trial = {
         },
         {
           task: "Select and move all 300,000 objects",
-          ms: [1710.5, 1667.9, 1674.1],
+          ms: [1593.8, 1559.6, 1549.1],
           rounds: [1, 2, 3],
         },
         {
@@ -97,7 +97,7 @@ export const autocadTrial: Trial = {
       tasks: [
         {
           task: "Open a drawing with 300,000 objects (28.8 MB DXF)",
-          ms: [3674.1, 3889.9, 3725.3],
+          ms: [3390.7, 3623.3, 3433.6],
           rounds: [1, 2, 3],
         },
         {
@@ -107,7 +107,7 @@ export const autocadTrial: Trial = {
         },
         {
           task: "Select and move all 300,000 objects",
-          ms: [7533.6, 7409.3, 7643],
+          ms: [5559.1, 5434.3, 5668.3],
           rounds: [1, 2, 3],
         },
         {
