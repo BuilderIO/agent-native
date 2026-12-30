@@ -1,5 +1,4 @@
 import { defineAction } from "@agent-native/core/action";
-import { getBuilderWorkspaceUrl } from "@agent-native/core/server";
 import {
   getWorkspaceAppIdValidationError,
   normalizeWorkspaceAppId,
@@ -9,6 +8,7 @@ import { z } from "zod";
 import {
   builderManagedCreationResult,
   isLocalAppCreationRuntime,
+  resolvedBuilderWorkspaceUrl,
   scaffoldWorkspaceAppFromTemplate,
   startWorkspaceAppCreation,
 } from "../server/lib/app-creation-store.js";
@@ -70,7 +70,7 @@ export default defineAction({
   run: async (input) => {
     const sourceTemplate = getCuratedWorkspaceTemplate(input.templateId);
     // A Builder-linked workspace builds apps in Builder, local runtime or not.
-    const builderWorkspaceUrl = getBuilderWorkspaceUrl();
+    const builderWorkspaceUrl = resolvedBuilderWorkspaceUrl();
     if (builderWorkspaceUrl) {
       return {
         ...builderManagedCreationResult(builderWorkspaceUrl),

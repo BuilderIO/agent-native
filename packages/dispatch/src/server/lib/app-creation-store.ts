@@ -126,7 +126,11 @@ const AGENT_CARD_FETCH_TIMEOUT_MS = 1_500;
 const DEFAULT_WORKSPACE_APP_AUDIENCE = "internal";
 const DEFAULT_BUILDER_APP_ORIGIN = "https://builder.io";
 const DEFAULT_BUILDER_API_HOST = "https://api.builder.io";
-const BUILDER_APP_CREATION_TIMEOUT_MS = 30_000;
+// ai-services races first-branch naming against a 30s DEFAULT_BRANCH_NAME_TIMEOUT_MS
+// before returning `{ projectId, branchName: null }`. Keep client timeout above
+// 30s so Dispatch receives that response instead of aborting early and leaving
+// an already-registered child project behind on retry.
+const BUILDER_APP_CREATION_TIMEOUT_MS = 45_000;
 const AUTONOMOUS_WORKSPACE_APP_CREATION_CONTRACT = [
   "Autonomous Builder handoff contract:",
   "- This is a background implementation run launched by the turn-into-app workflow. Treat the source brief and latest user request as authorization to build the app now; do not return a proposal or wait for another turn.",
@@ -3563,9 +3567,13 @@ function applyBuilderAppOrigin(
   return `${resolvedOrigin}${parsed.pathname}${parsed.search}${parsed.hash}`;
 }
 
-function resolvedBuilderWorkspaceUrl(): string | null {
+export function resolvedBuilderWorkspaceUrl(): string | null {
   const url = getBuilderWorkspaceUrl();
-  return url ? applyBuilderAppOrigin(url) : null;
+  if (!url) return null;
+  // Preserve explicit non-builder.io hosts (e.g. http://localhost:1234 during
+  // local Builder dev) instead of rejecting them in applyBuilderAppOrigin.
+  if (!parseBuilderOrigin(url)) return url;
+  return applyBuilderAppOrigin(url);
 }
 
 function builderApiFailure(
@@ -3937,6 +3945,36 @@ async function remoteAppCreationAuthorization(): Promise<
       `${source} app creation needs a trusted Dispatch owner before Builder can start a branch. ` +
       "Link the messaging identity to a Dispatch user with /link, start the app from Dispatch while signed in, or explicitly set ENABLE_BUILDER=true for this deployment.",
   };
+}
+
+function buildWorkspaceAppUserPrompt(input: {
+  prompt: string;
+  template?: string | null | undefined;
+  selectedKeys?: string[] | undefined;
+  selectedResources?: WorkspaceResourceOption[] | undefined;
+}): string {
+  const base = input.prompt.trim();
+  const details: string[] = [];
+  const template = input.template?.trim();
+  if (template && template !== "chat") {
+    details.push(`Start from template: ${template}`);
+  }
+  const selectedKeys = input.selectedKeys ?? [];
+  if (selectedKeys.length > 0) {
+    details.push(`Selected vault keys: ${selectedKeys.join(", ")}`);
+  }
+  const selectedResources = input.selectedResources ?? [];
+  if (selectedResources.length > 0) {
+    details.push(
+      `Selected workspace resources: ${selectedResources
+        .map(
+          (resource) => `${resource.name} (${resource.kind}, ${resource.path})`,
+        )
+        .join(", ")}`,
+    );
+  }
+  if (details.length === 0) return base;
+  return `${base}\n\n${details.join("\n")}`;
 }
 
 function buildWorkspaceAppPrompt(input: {
@@ -4485,6 +4523,12 @@ export async function startWorkspaceAppCreation(input: {
   }
 
   const cleanUserPrompt = input.prompt.trim();
+  const workspaceAppPrompt = buildWorkspaceAppUserPrompt({
+    prompt: cleanUserPrompt,
+    template: input.template,
+    selectedKeys,
+    selectedResources,
+  });
   let result: {
     projectId: string;
     branchName: string;
@@ -4497,7 +4541,7 @@ export async function startWorkspaceAppCreation(input: {
       appId: built.appId,
       name: titleCase(built.appId),
       description: appDescription,
-      prompt: cleanUserPrompt,
+      prompt: workspaceAppPrompt,
       ...(input.attachments ? { attachments: input.attachments } : {}),
     });
     if (workspaceOutcome.kind === "app-id-taken") {

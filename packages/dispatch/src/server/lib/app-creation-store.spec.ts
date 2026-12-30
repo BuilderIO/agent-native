@@ -27,6 +27,7 @@ import {
   listWorkspaceApps,
   getWorkspaceInfo,
   resolveBuilderAppOrigin,
+  resolvedBuilderWorkspaceUrl,
   scaffoldWorkspaceAppFromTemplate,
   setAppCreationSettings,
   startWorkspaceAppCreation,
@@ -168,6 +169,16 @@ const mocks = vi.hoisted(() => {
     readConfiguredWorkspaceAppHomePath: vi.fn(async () => undefined),
     writeAppSecret: vi.fn(async () => "secret-id"),
     deleteAppSecret: vi.fn(async () => true),
+    listSecretOptions: vi.fn(
+      async (): Promise<Array<{ id: string; credentialKey: string }>> => [],
+    ),
+    createVaultRequest: vi.fn(async () => ({})),
+    listWorkspaceResourceOptions: vi.fn(
+      async (): Promise<
+        Array<{ id: string; name: string; kind: string; path: string }>
+      > => [],
+    ),
+    grantWorkspaceResourcesToApp: vi.fn(async () => ({})),
   };
 });
 
@@ -308,6 +319,26 @@ vi.mock("./dispatch-store.js", async (importOriginal) => {
   };
 });
 
+vi.mock("./vault-store.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./vault-store.js")>();
+  return {
+    ...actual,
+    listSecretOptions: () => mocks.listSecretOptions(),
+    createRequest: (input: unknown) => mocks.createVaultRequest(input),
+  };
+});
+
+vi.mock("./workspace-resources-store.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("./workspace-resources-store.js")>();
+  return {
+    ...actual,
+    listWorkspaceResourceOptions: () => mocks.listWorkspaceResourceOptions(),
+    grantWorkspaceResourcesToApp: (input: unknown) =>
+      mocks.grantWorkspaceResourcesToApp(input),
+  };
+});
+
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -402,6 +433,14 @@ afterEach(() => {
     browserUrl: "https://builder.io/app/projects/project-created",
     created: true,
   });
+  mocks.listSecretOptions.mockReset();
+  mocks.listSecretOptions.mockResolvedValue([]);
+  mocks.createVaultRequest.mockReset();
+  mocks.createVaultRequest.mockResolvedValue({});
+  mocks.listWorkspaceResourceOptions.mockReset();
+  mocks.listWorkspaceResourceOptions.mockResolvedValue([]);
+  mocks.grantWorkspaceResourcesToApp.mockReset();
+  mocks.grantWorkspaceResourcesToApp.mockResolvedValue({});
   globalThis.fetch = originalFetch;
 });
 
@@ -4563,6 +4602,22 @@ describe("startWorkspaceAppCreation", () => {
       expect(mocks.createBuilderProject).not.toHaveBeenCalled();
     });
 
+    it("preserves non-builder.io BUILDER_APP_HOST values like localhost without throwing", async () => {
+      vi.stubEnv("BUILDER_APP_HOST", "http://localhost:1234");
+
+      expect(resolvedBuilderWorkspaceUrl()).toBe(
+        "http://localhost:1234/app/workspaces/ws-123",
+      );
+      await expect(getWorkspaceInfo()).resolves.toMatchObject({
+        builderWorkspaceUrl: "http://localhost:1234/app/workspaces/ws-123",
+      });
+      await expect(create("onboarding")).resolves.toEqual({
+        mode: "builder-managed",
+        url: "http://localhost:1234/app/workspaces/ws-123",
+        message: expect.stringContaining("built in Builder"),
+      });
+    });
+
     it("refuses to scaffold a template", async () => {
       await expect(
         runWithRequestContext(
@@ -4650,6 +4705,76 @@ describe("startWorkspaceAppCreation", () => {
           builderUrl: `https://builder.io/app/projects/${childAppProjectId}/onboarding-branch-1`,
         }),
       ],
+    });
+  });
+
+  it("includes user-selected template, vault keys, and workspace resources in the workspace app prompt without leaking handoff boilerplate", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    mocks.listSecretOptions.mockResolvedValue([
+      { id: "sec-1", credentialKey: "STRIPE_API_KEY" },
+      { id: "sec-2", credentialKey: "UNUSED_KEY" },
+    ]);
+    mocks.listWorkspaceResourceOptions.mockResolvedValue([
+      {
+        id: "res-1",
+        name: "Brand Guide",
+        kind: "skill",
+        path: "/skills/brand-guide.md",
+      },
+      {
+        id: "res-2",
+        name: "Other Pack",
+        kind: "reference",
+        path: "/refs/other.md",
+      },
+    ]);
+    const fetchMock = stubWorkspaceAppCreateFetch();
+
+    const result = await runWithRequestContext(
+      { userEmail: "dev@example.test", orgId: "org-123" },
+      () =>
+        startWorkspaceAppCreation({
+          prompt: "Build a deal tracker",
+          appId: "deals",
+          template: "crm",
+          secretIds: ["sec-1"],
+          resourceIds: ["res-1"],
+        }),
+    );
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      appId: "deals",
+      projectId: childAppProjectId,
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const sentBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sentBody.prompt).toBe(
+      [
+        "Build a deal tracker",
+        "",
+        "Start from template: crm",
+        "Selected vault keys: STRIPE_API_KEY",
+        "Selected workspace resources: Brand Guide (skill, /skills/brand-guide.md)",
+      ].join("\n"),
+    );
+    expect(sentBody.prompt).not.toContain(
+      "Autonomous Builder handoff contract",
+    );
+    expect(sentBody.prompt).not.toContain(
+      "Create a new agent-native app in this workspace",
+    );
+    expect(mocks.createVaultRequest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        appId: "deals",
+        credentialKey: "STRIPE_API_KEY",
+      }),
+    );
+    expect(mocks.grantWorkspaceResourcesToApp).toHaveBeenCalledWith({
+      appId: "deals",
+      resourceIds: ["res-1"],
     });
   });
 
@@ -5363,7 +5488,7 @@ describe("startWorkspaceAppCreation", () => {
 
     await expect(create()).resolves.toMatchObject({
       reason: "builder-error",
-      detail: expect.stringContaining("timed out after 30000ms"),
+      detail: expect.stringContaining("timed out after 45000ms"),
       message:
         "Builder could not start the app branch. This is usually temporary — try again.",
     });
