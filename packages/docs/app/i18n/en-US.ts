@@ -216,6 +216,30 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "Separate a subject from its background",
+        workflow:
+          "Use Remove Background or Select Subject with Apple subject detection on macOS 14 or later.",
+        alt: "A leaf on transparency beside a leaf with its selection outline.",
+      },
+      "lightcraft-darkroom": {
+        task: "Give your photo more room",
+        workflow:
+          "Choose View → Appearance → Darkroom. Switch back to Charcoal from the same menu. The theme leaves photo colors untouched.",
+        alt: "The dark editor surrounds a landscape with a floating tool rail, filmstrip and adjustment panels.",
+      },
+      "figcraft-pdf-page-order": {
+        task: "Arrange frames for a PDF export",
+        workflow:
+          "Choose File → PDF page order. Drag frames into reading order or sort by name, then export a single PDF.",
+        alt: "A page order dialog over a canvas of presentation frames.",
+      },
+      "thread-notifications": {
+        task: "Mute a busy thread without silencing the rest",
+        workflow:
+          "Right-click a thread, open Notifications and choose Mute. Switch back to Default to follow your usual settings.",
+        alt: "A thread menu with Notify + sound selected and separate options for sound only and mute.",
+      },
       "thread-compaction": {
         task: "Choose what your agent remembers",
         workflow:
@@ -793,6 +817,10 @@ const enUS = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "Clean cutout",
+      "lightcraft-darkroom": "Darkroom theme",
+      "figcraft-pdf-page-order": "PDF page order",
+      "thread-notifications": "Thread Notifications",
       "thread-compaction": "Thread Compaction Mode",
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
@@ -1013,6 +1041,12 @@ const enUS = {
       "storybook-viewport-bar": "Responsive Viewport Bar",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "Choose Darkroom in View → Appearance for floating panels and a slim tool rail.",
+      "figcraft-pdf-page-order":
+        "Open PDF page order in File to reorder frames without moving them on the canvas.",
+      "thread-notifications":
+        "Right-click a thread to choose alerts, sound or mute for just that chat.",
       "thread-compaction":
         "Control how much history each thread keeps. Start each loop with a short handoff note.",
       "excalidraw-run-diagram":

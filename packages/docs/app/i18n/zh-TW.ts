@@ -171,6 +171,27 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "精準去背",
+        workflow:
+          "在 macOS 14 或以上版本使用 Apple 主體偵測來移除背景或選取主體。",
+        alt: "精準去背",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom 主題",
+        workflow: "在「檢視」→「外觀」選擇 Darkroom，使用浮動面板和窄工具列。",
+        alt: "Darkroom 主題",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF 頁面順序",
+        workflow: "在「檔案」中調整 PDF 的畫框順序，無須移動畫布上的畫框。",
+        alt: "PDF 頁面順序",
+      },
+      "thread-notifications": {
+        task: "對話通知",
+        workflow: "按右鍵為單一對話設定通知、音效或靜音。",
+        alt: "對話通知",
+      },
       "thread-compaction": {
         task: "選擇代理程式要記住的內容",
         workflow:
@@ -737,6 +758,10 @@ const messages = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "精準去背",
+      "lightcraft-darkroom": "Darkroom 主題",
+      "figcraft-pdf-page-order": "PDF 頁面順序",
+      "thread-notifications": "對話通知",
       "thread-compaction": "對話壓縮模式",
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
@@ -957,6 +982,11 @@ const messages = {
       "storybook-viewport-bar": "響應式視埠工具列",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "在「檢視」→「外觀」選擇 Darkroom，使用浮動面板和窄工具列。",
+      "figcraft-pdf-page-order":
+        "在「檔案」中調整 PDF 的畫框順序，無須移動畫布上的畫框。",
+      "thread-notifications": "按右鍵為單一對話設定通知、音效或靜音。",
       "thread-compaction":
         "設定每個 T3 Code 對話保留的歷程。每次迴圈都從簡短的交接筆記開始。",
       "excalidraw-run-diagram": "按下播放按鈕，觀察光點沿著圖中的箭頭移動。",

@@ -65,6 +65,7 @@
       "figcraft-export-presets",
       "figcraft-simulate-colorblindness",
       "figcraft-swatch-pinning",
+      "figcraft-pdf-page-order",
       "figcraft-original-tabs",
       "figcraft-agent-mentions"
     ],
@@ -95,7 +96,11 @@
     "jspaint": ["jspaint-mirror-brush", "jspaint-tile-preview"],
     "kdenlive": ["kdenlive-cut-pauses", "kdenlive-vertical-copy"],
     "lapce": ["lapce-review-changes"],
-    "lightcraft": ["lightcraft-focus-peaking", "lightcraft-blink-compare"],
+    "lightcraft": [
+      "lightcraft-focus-peaking",
+      "lightcraft-blink-compare",
+      "lightcraft-darkroom"
+    ],
     "mail": [
       "mail-priority-inbox",
       "mail-split-pane",
@@ -156,6 +161,7 @@
       "photocraft-check-fringes",
       "photocraft-layer-names",
       "photocraft-keep-the-warp",
+      "photocraft-clean-cutout",
       "photocraft-smooth-brush",
       "photocraft-agent-mentions"
     ],
@@ -186,6 +192,7 @@
       "simple-sidebar",
       "browser-element-picker",
       "thread-compaction",
+      "thread-notifications",
       "agent-inbox",
       "last-project"
     ],

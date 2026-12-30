@@ -207,6 +207,30 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "피사체 오려내기",
+        workflow:
+          "macOS 14 이상에서 Apple의 피사체 감지로 배경을 제거하거나 피사체를 선택하세요.",
+        alt: "피사체 오려내기",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom 테마",
+        workflow:
+          "보기 → 모양에서 Darkroom을 선택해 플로팅 패널과 얇은 도구 모음을 사용하세요.",
+        alt: "Darkroom 테마",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF 페이지 순서",
+        workflow:
+          "파일 메뉴에서 캔버스의 프레임을 옮기지 않고 PDF 순서를 바꾸세요.",
+        alt: "PDF 페이지 순서",
+      },
+      "thread-notifications": {
+        task: "스레드별 알림",
+        workflow:
+          "스레드를 우클릭해 해당 대화만 알림, 소리 또는 무음으로 설정하세요.",
+        alt: "스레드별 알림",
+      },
       "thread-compaction": {
         task: "에이전트가 기억할 내용 선택",
         workflow:
@@ -781,6 +805,10 @@ const koKR = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "피사체 오려내기",
+      "lightcraft-darkroom": "Darkroom 테마",
+      "figcraft-pdf-page-order": "PDF 페이지 순서",
+      "thread-notifications": "스레드별 알림",
       "thread-compaction": "스레드 압축 모드",
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
@@ -1001,6 +1029,12 @@ const koKR = {
       "storybook-viewport-bar": "반응형 뷰포트 바",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "보기 → 모양에서 Darkroom을 선택해 플로팅 패널과 얇은 도구 모음을 사용하세요.",
+      "figcraft-pdf-page-order":
+        "파일 메뉴에서 캔버스의 프레임을 옮기지 않고 PDF 순서를 바꾸세요.",
+      "thread-notifications":
+        "스레드를 우클릭해 해당 대화만 알림, 소리 또는 무음으로 설정하세요.",
       "thread-compaction":
         "T3 Code 스레드마다 유지할 기록을 정하고 짧은 인계 메모로 루프를 시작하세요.",
       "excalidraw-run-diagram":

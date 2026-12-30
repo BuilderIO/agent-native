@@ -198,6 +198,29 @@ const arSA = {
     },
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "قص دقيق",
+        workflow:
+          "أزل الخلفية أو حدد العنصر باستخدام تقنية Apple في macOS 14 أو أحدث.",
+        alt: "قص دقيق",
+      },
+      "lightcraft-darkroom": {
+        task: "سمة Darkroom",
+        workflow:
+          "اختر Darkroom من عرض ← المظهر لاستخدام لوحات عائمة وشريط أدوات نحيف.",
+        alt: "سمة Darkroom",
+      },
+      "figcraft-pdf-page-order": {
+        task: "ترتيب صفحات PDF",
+        workflow: "من قائمة ملف، رتّب إطارات PDF دون تحريكها على اللوحة.",
+        alt: "ترتيب صفحات PDF",
+      },
+      "thread-notifications": {
+        task: "إشعارات المحادثة",
+        workflow:
+          "انقر بزر الماوس الأيمن على محادثة لاختيار التنبيهات أو الصوت أو الكتم لها وحدها.",
+        alt: "إشعارات المحادثة",
+      },
       "thread-compaction": {
         task: "اختر ما يتذكّره الوكيل",
         workflow:
@@ -772,6 +795,10 @@ const arSA = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "قص دقيق",
+      "lightcraft-darkroom": "سمة Darkroom",
+      "figcraft-pdf-page-order": "ترتيب صفحات PDF",
+      "thread-notifications": "إشعارات المحادثة",
       "thread-compaction": "وضع ضغط المحادثات",
       "excalidraw-run-diagram": "تشغيل المخطط",
       "drawdb-copy-join": "نسخ الربط",
@@ -992,6 +1019,12 @@ const arSA = {
       "storybook-viewport-bar": "شريط عرض الاستجابة",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "اختر Darkroom من عرض ← المظهر لاستخدام لوحات عائمة وشريط أدوات نحيف.",
+      "figcraft-pdf-page-order":
+        "من قائمة ملف، رتّب إطارات PDF دون تحريكها على اللوحة.",
+      "thread-notifications":
+        "انقر بزر الماوس الأيمن على محادثة لاختيار التنبيهات أو الصوت أو الكتم لها وحدها.",
       "thread-compaction":
         "حدّد مقدار السجل المحفوظ لكل محادثة في T3 Code. ابدأ كل دورة بملاحظة قصيرة.",
       "excalidraw-run-diagram":

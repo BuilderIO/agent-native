@@ -532,6 +532,7 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   }
   expect(new Set(index.mods.map(({ id }) => id)).size).toBe(index.mods.length);
   for (const entry of index.mods.slice(mods.length)) {
+    expect(publicHost(entry.app), entry.id).toBeUndefined();
     expect(entry).toMatchObject({
       status: "source",
       source: { id: entry.id },

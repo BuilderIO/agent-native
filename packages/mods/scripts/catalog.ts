@@ -11,12 +11,15 @@ import {
   withdrawnMods,
 } from "../../docs/app/components/store-site/store-content";
 import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
+import { publicHost } from "../../docs/app/components/store-site/store-mod-hosts";
 import { modsInOrder } from "../../docs/app/components/store-site/store-mod-order";
 import {
   everydayMods,
   mods,
   modsForApp,
   modVideo,
+  modIcon,
+  modPoster,
 } from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
@@ -114,7 +117,19 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
     };
   }
   if (withdrawnMods.has(slug)) continue;
-  if (!mods.some((m) => m.id === slug)) {
+  const listing = mods.find((m) => m.id === slug);
+  if (publicHost(app)) {
+    if (!listing)
+      throw Error("Add a Store listing for " + path + " in store-mods-data.ts");
+    for (const src of [modIcon(listing), modPoster(listing)]) {
+      if (
+        !src ||
+        !existsSync(join(root, "../packages/docs/public", src.split("?")[0]))
+      )
+        throw Error("Missing Store icon or preview for " + path);
+    }
+  }
+  if (!listing) {
     const { title, summary } = metadata;
     extra.push({
       id: slug,

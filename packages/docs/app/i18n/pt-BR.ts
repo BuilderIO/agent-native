@@ -217,6 +217,30 @@ const ptBR = {
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "Recorte preciso",
+        workflow:
+          "Remova o fundo ou selecione o assunto com a detecção da Apple no macOS 14 ou posterior.",
+        alt: "Recorte preciso",
+      },
+      "lightcraft-darkroom": {
+        task: "Tema Darkroom",
+        workflow:
+          "Escolha Darkroom em Exibir → Aparência para ter painéis flutuantes e uma barra estreita.",
+        alt: "Tema Darkroom",
+      },
+      "figcraft-pdf-page-order": {
+        task: "Ordem das páginas do PDF",
+        workflow:
+          "Em Arquivo, reordene os quadros no PDF sem movê-los na tela.",
+        alt: "Ordem das páginas do PDF",
+      },
+      "thread-notifications": {
+        task: "Notificações por conversa",
+        workflow:
+          "Clique com o botão direito na conversa para escolher alertas, som ou silêncio só para ela.",
+        alt: "Notificações por conversa",
+      },
       "thread-compaction": {
         task: "Escolha o que o agente lembra",
         workflow:
@@ -793,6 +817,10 @@ const ptBR = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "Recorte preciso",
+      "lightcraft-darkroom": "Tema Darkroom",
+      "figcraft-pdf-page-order": "Ordem das páginas do PDF",
+      "thread-notifications": "Notificações por conversa",
       "thread-compaction": "Modo de compactação de conversas",
       "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
@@ -1015,6 +1043,12 @@ const ptBR = {
       "storybook-viewport-bar": "Barra de viewport responsiva",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "Escolha Darkroom em Exibir → Aparência para ter painéis flutuantes e uma barra estreita.",
+      "figcraft-pdf-page-order":
+        "Em Arquivo, reordene os quadros no PDF sem movê-los na tela.",
+      "thread-notifications":
+        "Clique com o botão direito na conversa para escolher alertas, som ou silêncio só para ela.",
       "thread-compaction":
         "Escolha quanto histórico manter em cada conversa do T3 Code. Inicie cada ciclo com uma nota curta.",
       "excalidraw-run-diagram":

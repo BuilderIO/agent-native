@@ -491,7 +491,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
   ).toEqual({
     // oracle-change: excalidraw-dark was retired from the Store catalog, and public Desktop 0.2.2600 opens 25 more mods directly on their own mod pages (including Ghostty, Kdenlive, Audacity, MuseScore, Helio, draw.io, CodeEdit, Compositor, Lapce, RustyFiles, Zed, OpenClaw, code-server, Syncthing).
     // oracle-change: Thread Compaction Mode now has its own T3 mod page.
-    mod: 194,
+    // oracle-change: Four existing source packages now have their own Store listings.
+    mod: 198,
     app: 4,
     search: 0,
     terminal: terminal.length,

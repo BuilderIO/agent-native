@@ -217,6 +217,30 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "Motiv freistellen",
+        workflow:
+          "Entferne den Hintergrund oder wähle das Motiv mit Apples Motiverkennung ab macOS 14 aus.",
+        alt: "Motiv freistellen",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom-Design",
+        workflow:
+          "Wähle Darkroom unter Ansicht → Darstellung für schwebende Bedienfelder und eine schmale Werkzeugleiste.",
+        alt: "Darkroom-Design",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF-Seitenfolge",
+        workflow:
+          "Ordne im Menü Datei die PDF-Seiten neu, ohne die Rahmen auf der Leinwand zu verschieben.",
+        alt: "PDF-Seitenfolge",
+      },
+      "thread-notifications": {
+        task: "Thread-Benachrichtigungen",
+        workflow:
+          "Wähle per Rechtsklick für einen Chat Hinweise, Ton oder Stummschaltung.",
+        alt: "Thread-Benachrichtigungen",
+      },
       "thread-compaction": {
         task: "Bestimme, was dein Agent behält",
         workflow:
@@ -794,6 +818,10 @@ const deDE = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "Motiv freistellen",
+      "lightcraft-darkroom": "Darkroom-Design",
+      "figcraft-pdf-page-order": "PDF-Seitenfolge",
+      "thread-notifications": "Thread-Benachrichtigungen",
       "thread-compaction": "Komprimierungsmodus für Threads",
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
@@ -1015,6 +1043,12 @@ const deDE = {
       "storybook-viewport-bar": "Responsive-Viewport-Leiste",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "Wähle Darkroom unter Ansicht → Darstellung für schwebende Bedienfelder und eine schmale Werkzeugleiste.",
+      "figcraft-pdf-page-order":
+        "Ordne im Menü Datei die PDF-Seiten neu, ohne die Rahmen auf der Leinwand zu verschieben.",
+      "thread-notifications":
+        "Wähle per Rechtsklick für einen Chat Hinweise, Ton oder Stummschaltung.",
       "thread-compaction":
         "Lege den Verlauf für jeden T3 Code-Thread fest. Starte jede Schleife mit einer kurzen Notiz.",
       "excalidraw-run-diagram":

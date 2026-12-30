@@ -191,6 +191,28 @@ const hiIN = {
     univerLimit:
       "Univer के इस संस्करण में Excel फ़ाइलों का आयात या निर्यात नहीं हो सकता।",
     modGuides: {
+      "photocraft-clean-cutout": {
+        task: "साफ़ कटआउट",
+        workflow:
+          "macOS 14 या नए संस्करण में Apple की पहचान सुविधा से बैकग्राउंड हटाएँ या विषय चुनें।",
+        alt: "साफ़ कटआउट",
+      },
+      "lightcraft-darkroom": {
+        task: "Darkroom थीम",
+        workflow: "फ़्लोटिंग पैनल और पतले टूलबार के लिए व्यू → अपीयरेंस में Darkroom चुनें।",
+        alt: "Darkroom थीम",
+      },
+      "figcraft-pdf-page-order": {
+        task: "PDF पेजों का क्रम",
+        workflow: "फ़ाइल मेन्यू से कैनवस पर फ़्रेम हटाए बिना PDF में उनका क्रम बदलें।",
+        alt: "PDF पेजों का क्रम",
+      },
+      "thread-notifications": {
+        task: "थ्रेड की सूचनाएँ",
+        workflow:
+          "किसी थ्रेड पर राइट-क्लिक करके सिर्फ़ उसी चैट के लिए अलर्ट, आवाज़ या म्यूट चुनें।",
+        alt: "थ्रेड की सूचनाएँ",
+      },
       "thread-compaction": {
         task: "चुनें कि एजेंट क्या याद रखे",
         workflow:
@@ -763,6 +785,10 @@ const hiIN = {
       },
     },
     modNames: {
+      "photocraft-clean-cutout": "साफ़ कटआउट",
+      "lightcraft-darkroom": "Darkroom थीम",
+      "figcraft-pdf-page-order": "PDF पेजों का क्रम",
+      "thread-notifications": "थ्रेड की सूचनाएँ",
       "thread-compaction": "थ्रेड संक्षेपण मोड",
       "excalidraw-run-diagram": "डायग्राम चलाएँ",
       "drawdb-copy-join": "जॉइन कॉपी करें",
@@ -983,6 +1009,12 @@ const hiIN = {
       "storybook-viewport-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
     },
     modSummaries: {
+      "lightcraft-darkroom":
+        "फ़्लोटिंग पैनल और पतले टूलबार के लिए व्यू → अपीयरेंस में Darkroom चुनें।",
+      "figcraft-pdf-page-order":
+        "फ़ाइल मेन्यू से कैनवस पर फ़्रेम हटाए बिना PDF में उनका क्रम बदलें।",
+      "thread-notifications":
+        "किसी थ्रेड पर राइट-क्लिक करके सिर्फ़ उसी चैट के लिए अलर्ट, आवाज़ या म्यूट चुनें।",
       "thread-compaction":
         "तय करें कि हर T3 Code थ्रेड में कितना इतिहास रहे। हर लूप एक छोटे नोट से शुरू करें।",
       "excalidraw-run-diagram": "प्ले बटन दबाएँ और तीरों के साथ आगे बढ़ती रोशनी देखें।",
