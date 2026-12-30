@@ -248,14 +248,17 @@ export async function listApiKeys(
   const stored = new Set<string>();
   // The row each side answers with, by stored name. Solo rows are read after
   // the org's whatever the choice, so they are never one.
-  const answering = {
-    user: new Map<string, ApiKeyEntry>(),
-    org: new Map<string, ApiKeyEntry>(),
+  type Answering = {
+    entry: ApiKeyEntry;
+    source: StoredRowSource;
+    rank: number;
   };
-  for (const {
-    source: { owner, scope },
-    rows,
-  } of reads) {
+  const answering = {
+    user: new Map<string, Answering>(),
+    org: new Map<string, Answering>(),
+  };
+  for (const { source, rows } of reads) {
+    const { owner, scope } = source;
     for (const meta of rows) {
       stored.add(canonicalSecretKey(meta.key));
       const entry = toEntry(caller, meta, owner, manages);
@@ -265,7 +268,12 @@ export async function listApiKeys(
       }
       if (owner === "org" || scope === "user") {
         const name = canonicalSecretKey(meta.key);
-        if (!answering[owner].has(name)) answering[owner].set(name, entry);
+        const rank = secretKeyNames(meta.key).indexOf(meta.key);
+        const current = answering[owner].get(name);
+        // Within one scope the resolver takes the current name over an alias.
+        if (!current || (current.source === source && rank < current.rank)) {
+          answering[owner].set(name, { entry, source, rank });
+        }
       }
       if (owner === "user" || manages) keys.push(entry);
     }
@@ -274,13 +282,12 @@ export async function listApiKeys(
     user: new Set([...answering.user.keys()].map(credentialChoiceName)),
     org: new Set([...answering.org.keys()].map(credentialChoiceName)),
   };
-  const overlapping = [
-    ...answering.user.values(),
-    ...answering.org.values(),
-  ].filter((entry) => {
-    const name = credentialChoiceName(entry.name);
-    return savedBy.user.has(name) && savedBy.org.has(name);
-  });
+  const overlapping = [...answering.user.values(), ...answering.org.values()]
+    .map(({ entry }) => entry)
+    .filter((entry) => {
+      const name = credentialChoiceName(entry.name);
+      return savedBy.user.has(name) && savedBy.org.has(name);
+    });
   if (caller.orgId && overlapping.length > 0) {
     const restricted =
       overlapping.some((entry) => isPersonalProviderPolicyKey(entry.name)) &&

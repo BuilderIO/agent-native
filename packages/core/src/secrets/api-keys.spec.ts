@@ -374,6 +374,26 @@ describe("listApiKeys in-use rows", () => {
     ]);
   });
 
+  it("marks the current Gemini name over a newer row under its older name", async () => {
+    mocks.roles.set(`${ORG}:${ME}`, "admin");
+    put("user", ME, {
+      key: "GOOGLE_GENERATIVE_AI_API_KEY",
+      value: "fake-gemini-1111",
+    });
+    put("org", ORG, { key: "GEMINI_API_KEY", value: "fake-gemini-2222" });
+    put("org", ORG, {
+      key: "GOOGLE_GENERATIVE_AI_API_KEY",
+      value: "fake-gemini-3333",
+    });
+    mocks.shared.add("GOOGLE_GENERATIVE_AI_API_KEY");
+
+    expect(inUse((await listApiKeys({ email: ME, orgId: ORG })).keys)).toEqual([
+      ["user", "GOOGLE_GENERATIVE_AI_API_KEY", false],
+      ["org", "GEMINI_API_KEY", undefined],
+      ["org", "GOOGLE_GENERATIVE_AI_API_KEY", true],
+    ]);
+  });
+
   it("reads the restriction policy only for a provider key saved on both sides", async () => {
     mocks.roles.set(`${ORG}:${ME}`, "member");
     put("user", ME, { key: "STRIPE_SECRET_KEY", value: "fake-stripe-1111" });
