@@ -1414,6 +1414,31 @@ describe("design connect bridge endpoints", () => {
       url: "http://127.0.0.1:4173",
       port,
     });
+    // Seed 255 retained marks through the persisted file the bridge loads at
+    // startup, then fill the last slot over HTTP. Reaching capacity via 256
+    // sequential register+publish round trips made this test's duration a
+    // function of runner load (512 requests, each publish rewriting the
+    // whole marks file) and timed out on a loaded CI runner.
+    const revisionFile = path.join(
+      root,
+      ".agent-native",
+      "live-edit-revisions.json",
+    );
+    fs.mkdirSync(path.dirname(revisionFile), { recursive: true });
+    fs.writeFileSync(
+      revisionFile,
+      JSON.stringify({
+        version: 1,
+        revisions: Object.fromEntries([
+          ["bounded-design-0", 5],
+          ...Array.from({ length: 254 }, (_, index) => [
+            `bounded-design-${index + 1}`,
+            1,
+          ]),
+        ]),
+      }),
+      "utf8",
+    );
     const bridge = await startDesignConnectBridge(manifest);
     const base = `http://127.0.0.1:${port}`;
     const register = (designId: string) =>
@@ -1442,29 +1467,28 @@ describe("design connect bridge endpoints", () => {
         liveEditAuth(bridge, designId),
       );
     try {
-      for (let index = 0; index < 256; index += 1) {
-        const designId = `bounded-design-${index}`;
-        expect((await register(designId)).status).toBe(200);
-        expect((await publish(designId, index === 0 ? 5 : 1)).status).toBe(200);
-      }
+      expect((await register("bounded-design-255")).status).toBe(200);
+      expect((await publish("bounded-design-255", 1)).status).toBe(200);
 
-      const file = path.join(root, ".agent-native", "live-edit-revisions.json");
-      const stored = JSON.parse(fs.readFileSync(file, "utf8")) as {
+      const stored = JSON.parse(fs.readFileSync(revisionFile, "utf8")) as {
         revisions: Record<string, number>;
       };
       expect(Object.keys(stored.revisions)).toHaveLength(256);
+      expect(stored.revisions["bounded-design-0"]).toBe(5);
 
       expect((await register("bounded-design-overflow")).status).toBe(200);
       expect((await publish("bounded-design-overflow", 1)).status).toBe(503);
       expect((await register("bounded-design-0")).status).toBe(200);
       expect((await publish("bounded-design-0", 4)).status).toBe(409);
       expect(
-        JSON.parse(fs.readFileSync(file, "utf8")).revisions["bounded-design-0"],
+        JSON.parse(fs.readFileSync(revisionFile, "utf8")).revisions[
+          "bounded-design-0"
+        ],
       ).toBe(5);
     } finally {
       await new Promise<void>((resolve) => bridge.server.close(resolve));
     }
-  }, 15_000);
+  });
 
   it("serializes concurrent pending revisions so a queued lower revision is stale", async () => {
     const root = tmpDir();
