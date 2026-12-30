@@ -362,7 +362,7 @@ it("keeps the other apps’ times when one app’s round is void", () => {
       task: "Job " + job,
       ms: rounds.map(() => (app === "Fast" ? 1900 : 4000)),
       rounds,
-      voided,
+      ...(voided && { voided }),
     })),
   });
   const names = ["Fast", "Slow"];
