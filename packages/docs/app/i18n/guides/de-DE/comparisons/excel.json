@@ -1070,7 +1070,7 @@
     },
     "cmp:excel:add[3].summary": {
       "h": "2ecf9868b258",
-      "t": "**Ohne Note.** GenOffice Sheets öffnete die Excel-Arbeitsmappe in weniger als der Hälfte der Zeit, die GridCrafts Mac-App brauchte: . GridCrafts Mac-App öffnete die CSV, fügte 20.001 Zeilen ein und speicherte eine Kopie früher.\n\nWir benoten diesen Test nicht, weil er GridCrafts Mac-App verwendete, nicht die Edition, die Get installiert."
+      "t": "**Ohne Note.** GenOffice Sheets öffnete die Excel-Arbeitsmappe in weniger als der Hälfte der Zeit, die GridCrafts Mac-App brauchte. GridCrafts Mac-App öffnete die CSV, fügte 20.001 Zeilen ein und speicherte eine Kopie früher.\n\nWir benoten diesen Test nicht, weil er GridCrafts Mac-App verwendete, nicht die Edition, die Get installiert."
     },
     "cmp:excel:add[3].method": {
       "h": "9f9b1608966d",
