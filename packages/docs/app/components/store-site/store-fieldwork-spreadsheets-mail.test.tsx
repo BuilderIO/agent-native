@@ -217,6 +217,6 @@ it("keeps GridCraft’s December 27 result on its own review", () => {
   const speed = html.split('id="performance"').at(1)?.split("</section>").at(0);
   expect(speed).toContain("35.9");
   expect(speed).toContain(
-    "These grades come from our December 27 test of three other jobs, so they differ from the table.",
+    "These grades come from our December 27 test, which timed different jobs, so they differ from the table.",
   );
 });
