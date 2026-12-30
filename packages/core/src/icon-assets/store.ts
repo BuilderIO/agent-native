@@ -13,7 +13,7 @@ import { iconAssets } from "./schema.js";
 import { sanitizeIconSvg } from "./svg.js";
 
 export const MAX_ICON_ASSET_BYTES = 5 * 1024 * 1024;
-const getDb = createGetDb({ iconAssets });
+const getDb = createGetDb({ iconAssets }, { frameworkStore: true });
 
 export interface IconAssetScope {
   ownerEmail: string;

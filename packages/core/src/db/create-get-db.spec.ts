@@ -2069,7 +2069,7 @@ describe("createGetDb app schema consistency guard", () => {
     );
   });
 
-  it("allows core framework public store tables when a dedicated schema is configured", async () => {
+  it("allows core framework public store handles when a dedicated schema is configured", async () => {
     vi.stubEnv("DATABASE_URL", "pglite:memory");
     const { defineAppConfig } = await import("../app-config/index.js");
     const { createGetDb } = await import("./create-get-db.js");
@@ -2080,9 +2080,27 @@ describe("createGetDb app schema consistency guard", () => {
     const privateIconAssets = pgTable("private_icon_assets", {
       id: text("id").primaryKey(),
     });
-    const getDb = createGetDb({ chatThreads, privateIconAssets });
+    const getDb = createGetDb(
+      { chatThreads, privateIconAssets },
+      { frameworkStore: true },
+    );
 
     await getDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects an app table colliding with a core public table name without frameworkStore", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const appTools = pgTable("tools", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb({ appTools });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_forms.*appTools.*tools.*public/i,
+    );
   });
 
   it("rejects public pgEnum exports alongside defineAppSchema and accepts appSchema.enum", async () => {
