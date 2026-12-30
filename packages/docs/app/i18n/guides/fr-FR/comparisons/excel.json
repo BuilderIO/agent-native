@@ -861,8 +861,8 @@
       "t": "Recalcul, collage et tri dans Excel pour Mac et l’édition web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "24825462dcf9",
-      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt."
+      "h": "b293f1e31f61",
+      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCes notes viennent de notre test du 27 décembre sur trois autres tâches, elles diffèrent donc de celles du tableau."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",

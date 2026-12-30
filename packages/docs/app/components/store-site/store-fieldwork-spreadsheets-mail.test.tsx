@@ -209,3 +209,18 @@ it("grades Excel and GridCraft’s web edition beside their own test", () => {
   expect(scores[0]).toBeCloseTo(87.99, 2);
   expect(scores[1]).toBeCloseTo(35.88, 2);
 });
+
+it("keeps GridCraft’s December 27 result on its own review", () => {
+  const review = reviewFor("gridcraft");
+  assert(review);
+  const html = render(<StoreReview {...reviewReport(review)} />);
+  const speed = html
+    .split('id="performance"')
+    .at(1)
+    ?.split("</section>")
+    .at(0);
+  expect(speed).toContain("35.9");
+  expect(speed).toContain(
+    "These grades come from our December 27 test of three other jobs, so they differ from the table.",
+  );
+});

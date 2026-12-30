@@ -861,8 +861,8 @@
       "t": "Mac용 Excel과 GridCraft 웹 에디션의 재계산, 붙여넣기, 정렬"
     },
     "cmp:excel:add[1].summary": {
-      "h": "24825462dcf9",
-      "t": "**Excel은 대개 큰 통합 문서 재계산과 큰 표 붙여넣기를 GridCraft 웹 버전보다 빨리 끝냈습니다.** 통합 문서 전체 정렬은 GridCraft가 더 빨랐습니다."
+      "h": "b293f1e31f61",
+      "t": "**Excel은 대개 큰 통합 문서 재계산과 큰 표 붙여넣기를 GridCraft 웹 버전보다 빨리 끝냈습니다.** 통합 문서 전체 정렬은 GridCraft가 더 빨랐습니다.\n\n이 등급은 다른 세 가지 작업을 대상으로 한 12월 27일 테스트에서 나온 것이므로 표의 등급과 다릅니다."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",

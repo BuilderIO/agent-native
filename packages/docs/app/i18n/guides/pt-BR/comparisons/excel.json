@@ -861,8 +861,8 @@
       "t": "Recalcular, colar e classificar no Excel para Mac e na edição web do GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "24825462dcf9",
-      "t": "**O Excel normalmente recalculou uma pasta de trabalho grande e colou uma tabela grande antes da edição web do GridCraft.** O GridCraft ordenou a pasta de trabalho inteira mais cedo."
+      "h": "b293f1e31f61",
+      "t": "**O Excel normalmente recalculou uma pasta de trabalho grande e colou uma tabela grande antes da edição web do GridCraft.** O GridCraft ordenou a pasta de trabalho inteira mais cedo.\n\nEstas notas vêm do nosso teste de 27 de dezembro com outras três tarefas, por isso são diferentes das da tabela."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",

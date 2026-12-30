@@ -39,6 +39,8 @@ export type Trial = {
   graded?: boolean;
   platform?: "mac" | "linux";
   apart?: boolean;
+  /** An app’s own review shows this apart test beside the main one. */
+  keepOnReview?: boolean;
   scope?: string;
   metric?: string;
   summary: string;

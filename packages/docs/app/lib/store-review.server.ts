@@ -148,7 +148,9 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               has(trial) &&
-              (trial === drawn || !(trial.apart && shared && has(shared))) &&
+              (trial === drawn ||
+                trial.keepOnReview ||
+                !(trial.apart && shared && has(shared))) &&
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
