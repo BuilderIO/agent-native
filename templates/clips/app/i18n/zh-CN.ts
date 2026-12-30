@@ -655,6 +655,8 @@ const messages = {
     backupFailed:
       "本地未捕获任何语音，备份转录未完成。重试或检查麦克风和语音权限。",
     backupNotSetup: "本地未捕获任何语音，且未设置备份转录。",
+    ffmpegUnavailable:
+      "Clips 无法启动 ffmpeg 来准备此录制的音频。请让工作区管理员检查 Clips 服务器上的 ffmpeg 配置，然后重试转录。",
     cleanupKept: "清理工作无法完成。保留了本机转录本。",
     cleanupBuilderFailed:
       "即使 Builder.io 已连接，清理也无法完成。保留了本机转录本。",

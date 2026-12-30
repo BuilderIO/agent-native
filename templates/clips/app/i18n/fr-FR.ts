@@ -729,6 +729,8 @@ const messages = {
       "Aucune parole n’a été capturée localement et la transcription de sauvegarde n’a pas été terminée. Réessayez ou vérifiez les autorisations du microphone et de la parole.",
     backupNotSetup:
       "Aucune parole n’a été capturée localement et la transcription de sauvegarde n’est pas configurée.",
+    ffmpegUnavailable:
+      "Clips n’a pas pu démarrer ffmpeg pour préparer l’audio de cet enregistrement. Demandez à l’administrateur de votre espace de travail de vérifier la configuration de ffmpeg sur le serveur Clips, puis réessayez la transcription.",
     cleanupKept:
       "Le nettoyage n'a pas pu se terminer. La transcription native a été conservée.",
     cleanupBuilderFailed:

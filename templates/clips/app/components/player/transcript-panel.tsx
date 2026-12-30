@@ -9,6 +9,7 @@ import {
   BUILDER_CREDITS_UPGRADE_URL,
   isBuilderCreditsExhaustedMessage,
 } from "@shared/builder-credits";
+import type { TranscriptFailureCode } from "@shared/transcript-failure";
 import {
   formatSrt,
   IMPORTED_TRANSCRIPT_SOURCE,
@@ -71,6 +72,7 @@ export interface TranscriptPanelProps {
   onSeek: (ms: number) => void;
   status?: "pending" | "ready" | "failed";
   failureReason?: string | null;
+  failureCode?: TranscriptFailureCode | null;
   /** Saved lines that can't be read, which isn't having no transcript. */
   unreadable?: boolean;
   recordingTitle?: string;
@@ -182,6 +184,7 @@ export function TranscriptPanel(props: TranscriptPanelProps) {
     onSeek,
     status,
     failureReason,
+    failureCode,
     unreadable = false,
     recordingTitle,
     audience = "creator",
@@ -396,7 +399,7 @@ export function TranscriptPanel(props: TranscriptPanelProps) {
       <div className="p-4 space-y-3">
         <div className="text-sm text-destructive">
           {t("transcriptPanel.transcriptUnavailable", {
-            reason: friendlyTranscriptFailure(failureReason, t),
+            reason: friendlyTranscriptFailure(failureReason, t, failureCode),
           })}
         </div>
         <div className="flex items-center gap-2">
@@ -805,7 +808,11 @@ function isNoSpeechTranscriptFailure(
 function friendlyTranscriptFailure(
   reason: string | null | undefined,
   t: ReturnType<typeof useT>,
+  failureCode?: TranscriptFailureCode | null,
 ): string {
+  if (failureCode === "FFMPEG_UNAVAILABLE") {
+    return t("transcriptPanel.ffmpegUnavailable");
+  }
   if (!reason) return t("transcriptPanel.noTranscriptCaptured");
   const normalized = reason.toLowerCase();
   if (

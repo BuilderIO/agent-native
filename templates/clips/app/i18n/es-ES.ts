@@ -729,6 +729,8 @@ const messages = {
       "No se capturó ningún discurso localmente y la transcripción de respaldo no finalizó. Vuelva a intentarlo o verifique los permisos de micrófono y voz.",
     backupNotSetup:
       "No se capturó ninguna voz localmente y no se configuró la transcripción de respaldo.",
+    ffmpegUnavailable:
+      "Clips no pudo iniciar ffmpeg para preparar el audio de esta grabación. Pide al administrador de tu espacio de trabajo que revise la configuración de ffmpeg en el servidor de Clips y vuelve a intentar la transcripción.",
     cleanupKept:
       "La limpieza no pudo terminar. Se mantuvo la transcripción nativa.",
     cleanupBuilderFailed:
