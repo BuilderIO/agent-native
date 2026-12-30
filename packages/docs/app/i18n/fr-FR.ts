@@ -220,6 +220,12 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "thread-compaction": {
+        task: "Choisissez ce que votre agent retient",
+        workflow:
+          "Faites un clic droit sur un fil et choisissez Compaction → Loop. Chaque tour commence avec la note du fil. Cliquez sur l’icône de boucle pour la modifier. L’historique reste visible.",
+        alt: "Le menu Compaction affiche Standard, Eager, Stateless et Loop. Loop est sélectionné.",
+      },
       "actual-budget-check-balances": {
         task: "Vérifie un export YNAB avant de l’importer",
         workflow:
@@ -791,6 +797,7 @@ const frFR = {
       },
     },
     modNames: {
+      "thread-compaction": "Mode de compactage des fils",
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
@@ -1012,6 +1019,8 @@ const frFR = {
       "storybook-viewport-bar": "Barre de formats d’écran",
     },
     modSummaries: {
+      "thread-compaction":
+        "Choisissez l’historique à conserver dans chaque fil T3 Code. Lancez chaque boucle avec une courte note.",
       "excalidraw-run-diagram":
         "Appuyez sur le bouton de lecture pour suivre une impulsion le long des flèches.",
       "mailspring-check-recipients":

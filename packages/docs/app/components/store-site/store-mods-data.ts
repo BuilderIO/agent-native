@@ -1152,6 +1152,13 @@ export const mods = [
     width: 1000,
     height: 670,
   },
+  {
+    id: "thread-compaction",
+    app: "t3",
+    width: 1280,
+    height: 800,
+    icon: "t3.png",
+  },
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
@@ -2157,6 +2164,7 @@ export const illustratedMods = [
   "figcraft-compare-gaps",
   "excalidraw-tidy-diagram",
   "excalidraw-code-window",
+  "thread-compaction",
   "simple-sidebar",
   "browser-element-picker",
   "photocraft-history-wipe",
@@ -2301,6 +2309,7 @@ export const modsInGroup = (id: AppGroupId) =>
   publicMods.filter((mod) => groups.get(mod.app) === id);
 
 export function modIcon(mod: Mod) {
+  if ("icon" in mod) return `/store-preview/icons/${mod.icon}`;
   const id =
     mod.id === "figcraft-agent-mentions" ||
     mod.id === "photocraft-agent-mentions"

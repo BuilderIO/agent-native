@@ -171,6 +171,12 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "thread-compaction": {
+        task: "選擇代理程式要記住的內容",
+        workflow:
+          "在對話上按右鍵，選擇 Compaction → Loop。每一輪都從對話筆記重新開始。按一下迴圈圖示即可編輯筆記，完整記錄仍可查閱。",
+        alt: "Compaction 選單列出 Standard、Eager、Stateless 和 Loop，已選取 Loop。",
+      },
       "actual-budget-check-balances": {
         task: "匯入前檢查 YNAB 匯出檔案",
         workflow:
@@ -731,6 +737,7 @@ const messages = {
       },
     },
     modNames: {
+      "thread-compaction": "對話壓縮模式",
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
@@ -950,6 +957,8 @@ const messages = {
       "storybook-viewport-bar": "響應式視埠工具列",
     },
     modSummaries: {
+      "thread-compaction":
+        "設定每個 T3 Code 對話保留的歷程。每次迴圈都從簡短的交接筆記開始。",
       "excalidraw-run-diagram": "按下播放按鈕，觀察光點沿著圖中的箭頭移動。",
       "mailspring-check-recipients":
         "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",

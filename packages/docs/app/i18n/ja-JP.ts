@@ -209,6 +209,12 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "thread-compaction": {
+        task: "エージェントが覚えておく内容を選ぶ",
+        workflow:
+          "スレッドを右クリックし、Compaction → Loop を選びます。毎回スレッドのメモから始まります。ループアイコンでメモを編集できます。履歴はすべて閲覧できます。",
+        alt: "Compaction メニューの Standard、Eager、Stateless、Loop のうち Loop が選択されています。",
+      },
       "actual-budget-check-balances": {
         task: "YNAB の書き出しファイルを読み込む前に確認する",
         workflow:
@@ -778,6 +784,7 @@ const jaJP = {
       },
     },
     modNames: {
+      "thread-compaction": "スレッドの圧縮モード",
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
@@ -998,6 +1005,8 @@ const jaJP = {
       "storybook-viewport-bar": "レスポンシブビューポートバー",
     },
     modSummaries: {
+      "thread-compaction":
+        "T3 Code のスレッドごとに残す履歴を選び、短い引き継ぎメモでループを開始できます。",
       "excalidraw-run-diagram":
         "再生ボタンを押すと、光の点が図の矢印に沿って進みます。",
       "mailspring-check-recipients":

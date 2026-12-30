@@ -197,6 +197,15 @@ describe("SearchModal", () => {
       screen.getByRole("link", { name: /T3 Code/ }).getAttribute("href"),
     ).toBe("/apps/store/t3/");
 
+    for (const term of ["compact", "thread compaction"]) {
+      fireEvent.change(search, { target: { value: term } });
+      expect(
+        screen
+          .getByRole("link", { name: /Thread Compaction Mode/ })
+          .getAttribute("href"),
+      ).toBe("/apps/mods/thread-compaction/");
+    }
+
     fireEvent.change(search, { target: { value: "Simple Sidebar" } });
     expect(
       screen.getByRole("link", { name: /Simple Sidebar/ }).getAttribute("href"),

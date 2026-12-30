@@ -216,6 +216,12 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "thread-compaction": {
+        task: "Choose what your agent remembers",
+        workflow:
+          "Right-click a thread, open Compaction and choose Loop. Each turn starts fresh with the thread’s note. Click the loop icon to edit it. You can still scroll back through the full conversation.",
+        alt: "The Compaction menu shows Standard, Eager, Stateless and Loop with Loop selected.",
+      },
       "actual-budget-check-balances": {
         task: "Check a YNAB export before you import it",
         workflow:
@@ -787,6 +793,7 @@ const enUS = {
       },
     },
     modNames: {
+      "thread-compaction": "Thread Compaction Mode",
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
@@ -1006,6 +1013,8 @@ const enUS = {
       "storybook-viewport-bar": "Responsive Viewport Bar",
     },
     modSummaries: {
+      "thread-compaction":
+        "Control how much history each thread keeps. Start each loop with a short handoff note.",
       "excalidraw-run-diagram":
         "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":

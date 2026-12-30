@@ -185,6 +185,7 @@
     "t3": [
       "simple-sidebar",
       "browser-element-picker",
+      "thread-compaction",
       "agent-inbox",
       "last-project"
     ],

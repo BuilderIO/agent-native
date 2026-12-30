@@ -207,6 +207,12 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "thread-compaction": {
+        task: "에이전트가 기억할 내용 선택",
+        workflow:
+          "스레드를 우클릭하고 Compaction → Loop를 선택하세요. 매번 스레드 메모로 새로 시작합니다. 루프 아이콘으로 메모를 편집할 수 있으며 전체 기록도 그대로 볼 수 있습니다.",
+        alt: "Compaction 메뉴에 Standard, Eager, Stateless, Loop가 있고 Loop가 선택되어 있습니다.",
+      },
       "actual-budget-check-balances": {
         task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
         workflow:
@@ -775,6 +781,7 @@ const koKR = {
       },
     },
     modNames: {
+      "thread-compaction": "스레드 압축 모드",
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
@@ -994,6 +1001,8 @@ const koKR = {
       "storybook-viewport-bar": "반응형 뷰포트 바",
     },
     modSummaries: {
+      "thread-compaction":
+        "T3 Code 스레드마다 유지할 기록을 정하고 짧은 인계 메모로 루프를 시작하세요.",
       "excalidraw-run-diagram":
         "재생 버튼을 눌러 화살표를 따라 움직이는 빛을 확인하세요.",
       "mailspring-check-recipients":
