@@ -3,6 +3,7 @@ import { z } from "zod";
 import { defineAction, fail } from "../../action.js";
 import {
   credentialChoiceName,
+  holdsCredential,
   writeCredentialChoice,
 } from "../../server/credential-read-order.js";
 
@@ -42,13 +43,19 @@ export default defineAction({
   },
   mcpTool: false,
   run: async (args, ctx) => {
-    const email = ctx?.userEmail?.trim().toLowerCase();
+    const email = ctx?.userEmail?.trim();
     if (!email) fail("Not authenticated.", { statusCode: 401 });
     const orgId = ctx?.orgId?.trim();
     if (!orgId) {
       fail("Select an organization to choose its credentials.", {
         statusCode: 400,
       });
+    }
+    if (!(await holdsCredential({ email, orgId, key: args.key }))) {
+      fail(
+        `Neither you nor this organization saved a credential named ${args.key}.`,
+        { statusCode: 400 },
+      );
     }
     await writeCredentialChoice({ email, orgId, key: args.key, use: args.use });
     return { key: credentialChoiceName(args.key), use: args.use };
