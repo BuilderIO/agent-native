@@ -1100,7 +1100,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   zen: [
     [1280, 800, "0e9328477efa"],
     [1280, 859],
-    [1280, 859],
+    [1280, 800],
   ],
 };
 

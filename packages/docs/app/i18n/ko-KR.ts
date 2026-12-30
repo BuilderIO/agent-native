@@ -266,7 +266,7 @@ const koKR = {
         task: "휘어진 사진을 휘어짐 그대로 교체",
         workflow:
           "PSD를 열고 휘어진 스마트 오브젝트를 선택한 뒤 콘텐츠 교체를 선택하세요. 새 사진을 고르면 같은 곡선을 따릅니다. 실행 취소하면 이전 사진으로 돌아오고 다시 실행하면 새 사진으로 돌아옵니다. PSD를 저장해 다시 열어도 휘어짐은 그대로 있습니다. 이 예시의 물결 모양에는 4×2 워프 메시를 사용했습니다.",
-        alt: "Sheet — PhotoCraft에서 휘어진 스마트 오브젝트의 콘텐츠 교체 후에도 녹색과 금색의 성운이 같은 물결을 따릅니다.",
+        alt: "PhotoCraft에서 휘어진 스마트 오브젝트의 콘텐츠 교체 후에도 녹색과 금색의 성운이 같은 물결을 따릅니다.",
         beforeAlt:
           "모드가 없으면 Sheet 레이어의 새 성운이 평평하게 표시됩니다.",
       },
@@ -602,7 +602,7 @@ const koKR = {
         alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색 세 가지로 된 도형 다섯 개가 묶여 있습니다.",
       },
       "squoosh-limit-size": {
-        task: "50 KB 제한에 맞게 JPEG 압축하기",
+        task: "파일 크기 제한에 맞게 JPEG 압축하기",
         workflow:
           "MozJPEG를 선택하고 Limit size에 50 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 꽃잎 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
         alt: "Squoosh의 레서판다 사진 위에 있는 구분선과 Limit size 입력란.",
@@ -735,7 +735,7 @@ const koKR = {
       },
       hex: {
         overview:
-          "macOS 15 이상을 실행하는 Apple silicon Mac에서 메시지나 초안을 받아쓰세요.\n\n저희 Mac에서는 Hex를 처음 열었을 때 음성 모델 파일 약 733 MB를 자동으로 다운로드했습니다. 49.8 MB 앱은 별도입니다. 모델이 준비되면 오프라인으로 받아쓸 수 있습니다.\n\n데모에서는 Linux에서 실행되는 Hex를 보여줍니다.",
+          "macOS 15 이상을 실행하는 Apple silicon Mac에서 메시지나 초안을 받아쓰세요.\n\n저희 Mac에서는 Hex를 처음 열었을 때 음성 모델 파일 약 733 MB를 자동으로 다운로드했습니다. 49.8 MB 앱은 별도입니다. 모델이 준비되면 오프라인으로 받아쓸 수 있습니다.",
         features: {
           "0": "받아쓴 텍스트를 커서 위치에 붙여넣기",
           "1": "군더더기 단어 제거",
@@ -1183,7 +1183,7 @@ const koKR = {
       "excalidraw-paste-table":
         "복사한 스프레드시트 셀을 한 번 붙여넣어 편집 가능한 화이트보드 표로 바꿉니다.",
       "univer-compare-sheets":
-        "견적서의 두 버전에서 어떤 가격이 바뀌었는지 정확히 확인합니다.",
+        "시트의 두 버전에서 어떤 값이 바뀌었는지 정확히 확인합니다.",
       "univer-formula-auditor":
         "수식을 단계별로 살펴보며 입력 셀과 결과를 직접 사용하는 셀을 강조하세요.",
       "univer-match-names":
@@ -1355,7 +1355,7 @@ const koKR = {
       "dbeaver-copy-mermaid":
         "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
       "ghostty-toggle-tabs":
-        "Command+B를 눌러 Shell과 Logs 사이를 전환합니다. 데모에서는 가상의 출력을 사용합니다.",
+        "Command+B를 누르면 Ghostty의 이전 탭으로 돌아가고, 다시 누르면 원래 탭으로 돌아옵니다.",
       "zed-compare-syntax":
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":
@@ -4753,7 +4753,7 @@ const koKR = {
     whiteboardAppsTimed:
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     drawioTimed:
-      "draw.io는 간신히 A를 받았습니다. 첫 회를 빼면 B입니다. 한 회씩 제외한 점수는 89.9점에서 93.0점 사이였습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
+      "draw.io는 B를 받았고 A에 조금 못 미쳤습니다. 점수는 89.9점이며 A는 90점부터입니다. 한 회씩 제외한 점수는 89.79점에서 90.15점 사이였습니다. 즉, B와 A의 경계선에 딱 걸쳐 있습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },

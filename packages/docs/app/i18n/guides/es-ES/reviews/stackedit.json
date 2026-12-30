@@ -369,20 +369,20 @@
       "t": "La nota de velocidad de StackEdit lo compara con Zettlr en un Mac. Typora no formaba parte de esta prueba."
     },
     "rev:stackedit:perf": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit terminó de pegar antes, pero Zettlr fue mucho más rápido al reemplazar y deshacer.** Zettlr mostró las tablas en unos 0,23 s, aunque su pegado tardó 2,92 s en terminar, frente a 1,53 s en StackEdit. La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "3eb6b84cc3a5",
-      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
+      "h": "c0e15ac80e14",
+      "t": "**StackEdit terminó de pegar antes, pero Zettlr fue mucho más rápido al reemplazar y deshacer.** Zettlr mostró las tablas en unos 0,23 s, aunque su pegado tardó 2,92 s en terminar, frente a 1,53 s en StackEdit. La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
       "t": "La nota de velocidad de StackEdit lo compara con Zettlr en un Mac. Typora no formaba parte de esta prueba."
     },
     "rev:stackedit:perfText.method": {
-      "h": "31e2169a89e2",
-      "t": "El 26 de diciembre de 2026 ejecutamos StackEdit en Chrome y Zettlr 4.11.1 como aplicación de escritorio en el mismo Mac. Cargamos StackEdit sin sesión iniciada y nos desconectamos antes de editar. Un script pegó el mismo documento Markdown en cada editor vacío. Reemplazamos cada aparición de Draft por Final y luego deshicimos ese cambio. Cronometramos cada edición hasta que el texto con formato terminó de actualizarse y comprobamos todo el documento después. Hicimos tres rondas, alternando qué editor iba primero. Cuenta el tiempo intermedio."
+      "h": "096485b3d36d",
+      "t": "El 26 de diciembre de 2026 ejecutamos StackEdit en Chrome y Zettlr 4.11.1 como aplicación de escritorio en el mismo Mac. Cargamos StackEdit sin sesión iniciada y nos desconectamos antes de editar. Un script pegó el mismo documento Markdown en cada editor vacío. Reemplazamos cada aparición de Draft por Final y luego deshicimos ese cambio. Cronometramos cada edición hasta que el editor terminó de actualizarse y comprobamos todo el documento después. Al pegar en Zettlr también apareció un icono de advertencia en el margen, y contamos esa espera: el icono estuvo en las tres rondas, y nuestra grabación captó su aparición en dos. Hicimos tres rondas, alternando qué editor iba primero. Cuenta el tiempo intermedio."
     },
     "rev:stackedit:perfText.limits": {
       "h": "a37d3f89f2ff",

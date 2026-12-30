@@ -273,40 +273,40 @@
       "t": "Audacity에서 녹음하기"
     },
     "rev:audacity:qa[1][0]": {
+      "h": "cd6b1047101e",
+      "t": "Audacity로 브라우저나 앱의 컴퓨터 오디오를 녹음할 수 있나요?"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "141a379f5006",
+      "t": "**예, Mac에서는 BlackHole 2ch, Windows에서는 WASAPI 루프백을 사용하면 됩니다.** Windows는 오디오가 재생되기만 하면 추가 드라이버 없이 컴퓨터 재생음을 녹음하지만, macOS에는 무료 가상 루프백 드라이버와 다중 출력 장치가 필요합니다."
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "0e1884be0e26",
+      "t": "Mac과 Windows의 Audacity에서 시스템 오디오를 녹음하는 방법"
+    },
+    "rev:audacity:qa[2][0]": {
       "h": "40b851694f6a",
       "t": "Audacity가 녹음을 안전하게 보관해 주나요?"
     },
-    "rev:audacity:qa[1][1]": {
+    "rev:audacity:qa[2][1]": {
       "h": "82b3fdd3791a",
       "t": "**자동 저장이 돌아왔지만 충돌 복구는 없습니다.** 버전 4.0.2에서 녹음 중 자동 저장이 복원되었습니다.\n\n충돌 후 자동 복구는 아직 4.1 테스트 버전에만 있고, 사용자는 여전히 4.0에서 충돌과 작업 손실을 보고합니다."
     },
-    "rev:audacity:qa[1][2]": {
+    "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
       "t": "Audacity 4.0.2에서 수정된 점"
     },
-    "rev:audacity:qa[2][0]": {
+    "rev:audacity:qa[3][0]": {
       "h": "50f357c2d947",
       "t": "Audacity에서 목소리의 음높이는 바꾸지 않고 속도만 조절할 수 있나요?"
     },
-    "rev:audacity:qa[2][1]": {
+    "rev:audacity:qa[3][1]": {
       "h": "1b561436478c",
       "t": "**네.** 타임라인에서 클립을 늘리거나 정확한 속도 비율을 입력해 재생 속도를 조절할 수 있으며, 음높이는 별도로 유지할 수 있습니다.\n\nAudacity 4.0에서는 듣기만 빠르게 재생할 수 없습니다. 이 기능은 4.1에서 다시 제공됩니다."
     },
-    "rev:audacity:qa[2][2]": {
+    "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",
       "t": "Audacity에서 속도 조절하기"
-    },
-    "rev:audacity:qa[3][0]": {
-      "h": "982c58570e66",
-      "t": "Audacity는 앱 및 모드에서 받을까요, 공식 사이트에서 받을까요?"
-    },
-    "rev:audacity:qa[3][1]": {
-      "h": "1bc2e51e3830",
-      "t": "**녹음하려는 경우**, 녹음 파일이 이미 컴퓨터에 있는 경우, Windows 또는 Linux를 사용하는 경우, 직접 플러그인을 추가하려는 경우에는 Audacity 공식 사이트에서 다운로드하세요. Agent-Native 버전은 Apple 실리콘이 탑재된 Mac용이며 저희 모드가 추가되어 있습니다.\n\n이 버전은 Mac의 나머지 부분과 분리되어 있어 자체 폴더 밖의 파일을 열거나 외부 플러그인을 불러오거나 클라우드에 저장할 수 없습니다. 이 버전에서 녹음이 되는지는 확인하지 않았습니다."
-    },
-    "rev:audacity:qa[3][2]": {
-      "h": "5d4d69fa9cf3",
-      "t": "Agent-Native 버전 Audacity의 차이점"
     },
     "rev:audacity:rep:fb[0].love": {
       "h": "c1e7bd367a54",
@@ -515,6 +515,18 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "볼륨 엔벨로프"
+    },
+    "rev:audacity:qa[4][0]": {
+      "h": "982c58570e66",
+      "t": "Audacity는 앱 및 모드에서 받을까요, 공식 사이트에서 받을까요?"
+    },
+    "rev:audacity:qa[4][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**녹음하려는 경우**, 녹음 파일이 이미 컴퓨터에 있는 경우, Windows 또는 Linux를 사용하는 경우, 직접 플러그인을 추가하려는 경우에는 Audacity 공식 사이트에서 다운로드하세요. Agent-Native 버전은 Apple 실리콘이 탑재된 Mac용이며 저희 모드가 추가되어 있습니다.\n\n이 버전은 Mac의 나머지 부분과 분리되어 있어 자체 폴더 밖의 파일을 열거나 외부 플러그인을 불러오거나 클라우드에 저장할 수 없습니다. 이 버전에서 녹음이 되는지는 확인하지 않았습니다."
+    },
+    "rev:audacity:qa[4][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native 버전 Audacity의 차이점"
     }
   }
 }

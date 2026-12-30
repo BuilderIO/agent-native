@@ -127,7 +127,7 @@ export const hyperframesVsRemotion: VersusGuide = {
       ),
       interfaceClip: clip(
         "remotion-studio-edit",
-        "Editing Zod-typed headline and badge props live in the right-hand Schema panel inside Remotion Studio.",
+        "Changing the noise floor from -68 dB to -74 dB in Remotion Studio’s properties panel.",
         800,
       ),
       text: {

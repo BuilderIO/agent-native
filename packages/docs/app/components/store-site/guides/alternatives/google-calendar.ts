@@ -9,9 +9,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   ],
   heroNote:
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
-  lead: "**Thunderbird can edit your Google events.** Your public booking page and payments stay outside the app.",
+  lead: "Editing your Google events from a desktop app is easy. What happens to your **booking page and payments**?",
   quickTake:
-    "**Keep Google Calendar** for paid bookings on an eligible plan.\n**Thunderbird** lets you edit Google events on your desktop.\n**Agent-Native Calendar** shows free times across calendars.",
+    "Keep **Google Calendar** for paid bookings on an eligible plan.\n**Thunderbird** lets you edit Google events on your desktop.\n**Agent-Native Calendar** shows free times across calendars.",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {

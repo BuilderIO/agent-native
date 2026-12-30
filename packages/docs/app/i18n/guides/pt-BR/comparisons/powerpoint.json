@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "5263adff7a00",
-      "t": "**Sua equipe vai escrever os slides junta ou você precisa que uma apresentação existente rode exatamente como foi ensaiada?**"
+      "h": "f94059571021",
+      "t": "Sua equipe vai escrever os slides junta ou você precisa que uma apresentação existente **rode exatamente como foi ensaiada**?"
     },
     "alt:powerpoint:quickTake": {
       "h": "ab2c51c489b7",
@@ -793,8 +793,8 @@
       "t": "**O Google Slides salvou uma apresentação longa em PDF muito antes do DeckCraft.** Para um arquivo do PowerPoint, a vantagem se inverteu, e o DeckCraft salvou bem antes."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "e484ecb53467",
-      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. Os tempos do Google Slides são de 27 de dezembro de 2026 e os do DeckCraft de 28 de dezembro, em dois Mac minis do mesmo modelo, cada um com chip M4 e 16 GB de memória.\n\nOs dois apps rodaram em 27 de dezembro, mas o DeckCraft na edição publicada por seus criadores. O Get instala o build próprio do Agent-Native, que gera PDFs em cerca de metade do tempo, então cronometramos esse em vez do outro. Para comparar os dois Macs, primeiro rodamos a edição dos criadores uma vez no segundo. Ele gerou o PDF em 195.9 segundos, contra 196.7 no primeiro Mac, e as outras duas tarefas também ficaram próximas.\n\nO Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Nas páginas que comparamos, as imagens nos dois PDFs do DeckCraft pareceram iguais com 200% de zoom. O build do Get usa uma fonte mais espessa, então alguns rótulos quebram para uma linha extra. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído, e todo arquivo contado tinha 465 páginas ou slides. Tentamos de novo um PDF provisório do Google na rodada um. Rodamos três rodadas e adicionamos duas para as duas exportações, porque os tempos do Google variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download e 23.3% no PDF do Google. Para o DeckCraft, foi de 12.2% no arquivo do PowerPoint e menos de 1% no PDF."
+      "h": "a34fdc09cc17",
+      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. Os tempos do Google Slides são de 27 de dezembro de 2026 e os do DeckCraft de 28 de dezembro, em dois Mac minis do mesmo modelo, cada um com chip M4 e 16 GB de memória.\n\nOs dois apps rodaram em 27 de dezembro, mas o DeckCraft na edição publicada por seus criadores. O Get instala o build próprio do Agent-Native, que gera PDFs em cerca de metade do tempo, então cronometramos esse em vez do outro. Para comparar os dois Macs, primeiro rodamos a edição dos criadores uma vez no segundo. Ele gerou o PDF em 195.9 segundos, contra 196.7 no primeiro Mac, e as outras duas tarefas também ficaram próximas.\n\nO Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Nas páginas que comparamos, as imagens nos dois PDFs do DeckCraft pareceram iguais com 200% de zoom. O build do Get usa uma fonte mais espessa, então alguns rótulos quebram para uma linha extra. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído, e todo arquivo contado tinha 465 páginas ou slides. Tentamos de novo um PDF provisório do Google na rodada um. Rodamos três rodadas e adicionamos duas para as duas exportações, porque os tempos do Google variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download, 23.3% no PDF do Google e 28.4% na abertura dele. Para o DeckCraft, foi de 12.2% no arquivo do PowerPoint e menos de 1% no PDF."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

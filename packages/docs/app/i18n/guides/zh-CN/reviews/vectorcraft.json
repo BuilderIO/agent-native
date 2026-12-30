@@ -45,8 +45,8 @@
       "t": "**您可以在一个文件中绘制一整套徽标**，使用多个画板、渐变网格和图像描摹。VectorCraft 没有客户审阅链接，也无法根据文字描述绘图。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**如果你能交付 PDF 或 SVG，可以用 VectorCraft 做你自己的标志、图标和海报。** 它的工具和快捷键用起来接近 Illustrator，打开一张大地图的速度与 Illustrator 持平，保存 SVG 也更快。\n\n**可编辑的 .ai 文件、可变字体控件，或日常用平板工作，就保留 Illustrator。** VectorCraft 仍是 alpha 版，已有崩溃、PDF 笔触不均和 SVG 字体问题反馈。\n\n如果你想要一款成熟的免费 SVG 编辑器并支持多页，可以考虑 Inkscape。"
+      "h": "34d39d0379ef",
+      "t": "**如果你能交付 PDF 或 SVG，自己的标志、图标和海报可以选 VectorCraft。**它的工具和快捷键与 Illustrator 很接近，保存 SVG 的速度也比 Illustrator 快。\n\n**需要可编辑的 .ai 文件、可变字体控制或日常平板工作，请继续用 Illustrator。**VectorCraft 仍是 alpha 版，有崩溃、PDF 描边不均匀和 SVG 字体错误的报告。\n\n如果你想要一款成熟的、支持多页的免费 SVG 编辑器，Inkscape 是另一个选择。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -101,8 +101,8 @@
       "t": "VectorCraft 贡献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "0c4e792f2332",
-      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
+      "h": "ac0421b46302",
+      "t": "**保存细节丰富的地图，VectorCraft 最快。**改色用时最长的是 Inkscape。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "比较所有免费的 Illustrator 替代品"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
+      "h": "ac0421b46302",
+      "t": "**保存细节丰富的地图，VectorCraft 最快。**改色用时最长的是 Inkscape。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

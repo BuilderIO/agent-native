@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "48f44db19e5e",
-      "t": "**Dein Lieferant kann das Bauteil öffnen und die zugrunde liegende Skizze womöglich trotzdem nicht bearbeiten.** Was muss bei der Übergabe erhalten bleiben?"
+      "h": "5504a8607ad6",
+      "t": "Dein Lieferant kann das Bauteil öffnen und **die zugrunde liegende Skizze womöglich trotzdem nicht bearbeiten**. Was muss bei der Übergabe erhalten bleiben?"
     },
     "alt:solidworks:quickTake": {
       "h": "9d56177a659d",

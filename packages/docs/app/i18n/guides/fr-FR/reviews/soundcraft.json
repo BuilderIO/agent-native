@@ -357,8 +357,8 @@
       "t": "SoundCraft ne peut pas regrouper une session dans un fichier OMF. Envoyez des fichiers WAV séparés qui commencent au même moment."
     },
     "rev:soundcraft:note:macros": {
-      "h": "10044ed27aae",
-      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. Nous n’avons trouvé aucune macro dans la version de SoundCraft proposée dans la boutique. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
+      "h": "6fc1dc5dcace",
+      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. Nous n’avons trouvé aucune macro dans la version de SoundCraft que vous installez ici. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

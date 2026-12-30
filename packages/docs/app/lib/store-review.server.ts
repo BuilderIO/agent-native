@@ -37,7 +37,10 @@ import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
-import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
+import {
+  overSign,
+  withoutQuickTasks,
+} from "../components/store-site/store-fieldwork";
 import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import { modIntro } from "../components/store-site/store-mod-ideas";
@@ -426,7 +429,11 @@ export function buildReviewPages(
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>
-              r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
+              r.app +
+              " · " +
+              task.task +
+              " (ms) · " +
+              task.ms.map((ms, i) => overSign(task, i) + ms).join(", "),
           ),
         ),
         ...new Set(t.runs.flatMap(({ app }) => t.detailNotes?.[app] ?? [])),

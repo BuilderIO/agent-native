@@ -33,8 +33,8 @@ export default function DeletePdfPage() {
         src={media + "/step1-select-page"}
         caption={t("store.howto.deletePage.step1.caption")}
       >
-        <Instruction text={t("store.howto.deletePage.step1.text1")} />
         <TaskGet app="pdfcraft" />
+        <Instruction text={t("store.howto.deletePage.step1.text1")} />
         <Instruction text={t("store.howto.deletePage.step1.text2")} />
         <Instruction text={t("store.howto.deletePage.step1.text3")} />
       </TaskStep>

@@ -97,8 +97,8 @@
       "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
     },
     "rev:svgedit:perf": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8e29b114b0d6",
-      "t": "**Vérifiez l’extension avant de déplacer des diagrammes Visio vers draw.io.** Il ouvre les fichiers VSDX modernes mais laisse les anciens fichiers VDX derrière."
+      "h": "6e6351aea801",
+      "t": "Pouvez-vous modifier **d’anciens diagrammes Visio** dans une application gratuite ? Tout dépend de l’extension du fichier, .vsdx ou .vdx."
     },
     "alt:lucidchart:quickTake": {
       "h": "e69744da3894",
@@ -1029,8 +1029,8 @@
       "t": "Ouverture, importation et exportation d’un diagramme sur un Mac"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "4243b19f3f92",
-      "t": "Lucidchart a mis plus de 20 fois plus de temps à importer un diagramme au format propre de draw.io. Pour un PDF du même diagramme, Lucidchart a pris moins de la moitié du temps de draw.io."
+      "h": "aee14f88a915",
+      "t": "Pour un PDF du même diagramme, Lucidchart a pris moins de la moitié du temps de draw.io."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
@@ -1041,20 +1041,20 @@
       "t": "Lucidchart n'était pas dans ce test. Sa note et celle de draw.io dans le tableau viennent de notre test du 27 décembre."
     },
     "cmp:lucidchart:add[1].scope": {
-      "h": "289b1890d2c8",
-      "t": "Médiane du temps total pour huit plans de salle sur trois séries · 26 décembre 2026"
+      "h": "798f29c8d245",
+      "t": "Médiane du temps total pour huit plans de salle sur cinq séries · 30 décembre 2026"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "39e188c317fc",
-      "t": "**Excalidraw a annulé un déplacement en moins de la moitié du temps de draw.io** sur un grand plan de salle. L’ouverture du graphique et le déplacement des sièges n’ont été que légèrement plus rapides dans Excalidraw."
+      "h": "f62cc8744a2e",
+      "t": "**Excalidraw a annulé un déplacement en moins de la moitié du temps de draw.io** sur un grand plan de salle. Excalidraw a aussi ouvert le graphique et déplacé les sièges plus vite, de moins d’un dixième de seconde par graphique."
     },
     "cmp:lucidchart:add[1].method": {
-      "h": "5933354f771b",
-      "t": "Le 26 décembre 2026, nous avons exécuté nos copies locales de l’éditeur web draw.io 33.0.9 complet et d’Excalidraw 0.18.1 hors ligne, dans nos pages de test. Nous avons utilisé Chrome sans interface 159.0.8154.113 sur un Mac mini M4 doté de 10 cœurs CPU, de 16 GB de mémoire et de macOS 26.6.2. Nous avons alterné l’éditeur utilisé en premier. Chaque durée indiquée correspond à la valeur médiane de trois totaux, chacun portant sur huit diagrammes. Nous avons considéré comme équivalents les écarts allant jusqu’à 100 ms par diagramme. Seul le coût de l’action Annuler a donc fait perdre des points à draw.io. Sur un diagramme de 3,240 sièges, Excalidraw a ouvert le diagramme environ 31 ms plus vite et déplacé tous les sièges environ 49 ms plus vite. Deux annulations dans Excalidraw ont pris environ 0.4 seconde chacune au premier passage. Nous les avons conservées toutes les deux. Nous avons chronométré chaque action jusqu’à l’affichage du diagramme terminé et au retour de la réactivité de la page. Nous avons sélectionné les sièges avant de chronométrer le glissement. L’ouverture comprend la question de Chrome demandant si vous souhaitez quitter un diagramme draw.io modifié. Nous avons confirmé automatiquement. Lors d’un contrôle distinct, cela a pris environ 11 ms par fenêtre et n’a pas changé la note. Lucidchart ne faisait pas partie de ce test. Ces résultats ne concernent pas les services hébergés, l’application de bureau draw.io ni les diagrammes contenant du texte et des connecteurs."
+      "h": "5855377d1d63",
+      "t": "Le 30 décembre 2026, nous avons exécuté nos copies locales de l’éditeur web draw.io 33.0.9 complet et d’Excalidraw 0.18.1 hors ligne, dans nos pages de test. Nous avons utilisé Chrome sans interface 159.0.8154.113 sur un Mac mini M4 doté de 10 cœurs CPU, de 16 GB de mémoire et de macOS 26.6.2. Nous avons alterné l’éditeur utilisé en premier. Chaque durée indiquée correspond à la valeur médiane de cinq totaux, chacun portant sur huit diagrammes. Nous avons considéré comme équivalents les écarts allant jusqu’à 100 ms par diagramme. Seul le coût de l’action Annuler a donc fait perdre des points à draw.io. Sur un diagramme de 3,240 sièges, Excalidraw a ouvert le diagramme environ 73 ms plus vite et déplacé tous les sièges environ 53 ms plus vite. Sur les cinq passages, les totaux pour huit diagrammes, en secondes, allaient de 2,38 à 2,44 pour draw.io et de 1,80 à 1,84 pour Excalidraw à l’ouverture, de 2,41 à 2,44 et de 1,96 à 2,03 au déplacement, et de 2,72 à 2,76 et de 1,17 à 1,24 à l’annulation. Nous avons chronométré chaque action jusqu’à l’affichage du diagramme terminé à l’écran. Nous avons compté tout blocage de plus d’une seconde commençant dans les deux secondes suivantes. Nous avons sélectionné les sièges avant de chronométrer le glissement. L’ouverture comprend la question de Chrome demandant si vous souhaitez quitter un diagramme draw.io modifié. Nous avons confirmé automatiquement. Lors d’un contrôle distinct, cela a pris environ 11 ms par fenêtre et n’a pas changé la note. Lucidchart ne faisait pas partie de ce test. Ces résultats ne concernent pas les services hébergés, l’application de bureau draw.io ni les diagrammes contenant du texte et des connecteurs."
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "519a8c4b431a",
-      "t": "draw.io a obtenu de justesse un A. Sans la manche un, il obtiendrait un B. Le fait de retirer une manche à la fois a donné des scores de 89.9 à 93.0. Ici, draw.io n’était en compétition qu’avec Excalidraw, hors ligne sur huit plans de salle avec 3 240 sièges chacun. Lucidchart n’était pas dans ce test. Le A d’Excalidraw reflète sa performance face à tldraw."
+      "h": "6f6716550acc",
+      "t": "draw.io a obtenu un B, tout près d’un A. Il a marqué 89,9 points et le A commence à 90. En retirant une manche à la fois, les scores vont de 89,79 à 90,15. Il est donc juste à la limite entre B et A. Ici, draw.io n’était en compétition qu’avec Excalidraw, hors ligne sur huit plans de salle avec 3 240 sièges chacun. Lucidchart n’était pas dans ce test. Le A d’Excalidraw reflète sa performance face à tldraw."
     }
   }
 }

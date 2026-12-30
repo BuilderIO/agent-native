@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "4dfb3a777efb",
-      "t": "**Qui assurera la sauvegarde de vos photos ?** Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
+      "h": "2a967e279600",
+      "t": "Qui assurera **la sauvegarde de vos photos** ? Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
     },
     "alt:google-photos:quickTake": {
       "h": "ce20c747f54d",
@@ -769,12 +769,12 @@
       "t": "Votre connexion et le temps de réponse de chaque serveur peuvent affecter les trois tâches."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "4507ca56dd74",
-      "t": "Le 28 décembre 2026, nous avons chronométré les applications web auto-hébergées d’Immich 4.0.1 et d’Ente Photos sur un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2, dans Chrome 159 sans fenêtre visible. Les deux serveurs tournaient sur ce Mac dans une machine virtuelle Linux locale, une application à la fois. Nous avons utilisé 300 fichiers créés à partir de 13 photos du domaine public en changeant leurs dates et leurs noms. Chaque tâche a été effectuée trois fois dans chaque application, en alternant celle qui commençait, et le temps médian compte. L’envoi allait de la remise des fichiers au chargement du premier écran de nouvelles photos. Immich a nécessité des rechargements pour cela. Le téléchargement allait du bouton de téléchargement de l’album à l’enregistrement du ZIP, et nous avons vérifié chaque fichier. Nous nous sommes ensuite connectés dans un nouveau navigateur et avons chronométré du premier envoi jusqu’à ce que la grille de photos ne change plus. Ente demande le mot de passe sur un second écran, et nous avons retiré le temps pendant lequel cet écran nous attendait. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. C’était un test distinct de celui avec Google Photos. Nous avons lu dans la page la fin de l’envoi. Ouvrir la bibliothèque, aller à un mois plus ancien et chercher par nom de fichier a pris moins d’une seconde dans les deux, cela ne compte donc pas. Les temps d’Ente incluent le chiffrement et le déchiffrement. Nous avons utilisé les dernières versions publiées du serveur et du web d’Ente au 26 décembre."
+      "h": "e8145d2c3c43",
+      "t": "Le 28 décembre 2026, nous avons chronométré les applications web auto-hébergées d’Immich 4.0.1 et d’Ente Photos sur un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2, dans Chrome 159 sans fenêtre visible. Les deux serveurs tournaient sur ce Mac dans une machine virtuelle Linux locale, une application à la fois. Nous avons utilisé 300 fichiers créés à partir de 13 photos du domaine public en changeant leurs dates et leurs noms. Chaque tâche a été effectuée trois fois dans chaque application, en alternant celle qui commençait, et le temps médian compte. L’envoi allait de la remise des fichiers au chargement du premier écran de nouvelles photos. Immich a nécessité des rechargements pour cela. Le téléchargement allait du bouton de téléchargement de l’album à l’enregistrement du ZIP, et nous avons vérifié chaque fichier. Le 30 décembre, nous nous sommes connectés dans un nouveau navigateur et avons chronométré du premier envoi jusqu’à ce que la grille de photos soit complète. Ente demande le mot de passe sur un second écran, et nous avons retiré le temps pendant lequel cet écran nous attendait. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. C’était un test distinct de celui avec Google Photos. Nous avons lu dans la page la fin de l’envoi. Ouvrir la bibliothèque, aller à un mois plus ancien et chercher par nom de fichier a pris moins d’une seconde dans les deux, cela ne compte donc pas. Les temps d’Ente incluent le chiffrement et le déchiffrement. Nous avons utilisé les dernières versions publiées du serveur et du web d’Ente au 26 décembre."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "18bbff5f9773",
-      "t": "Médiane de trois séries par tâche · Mac · 28 décembre 2026"
+      "h": "b4d4a1c88401",
+      "t": "Médiane de trois séries par tâche · Mac · 28 et 30 décembre 2026"
     },
     "cmp:google-photos:add[0].summary": {
       "h": "90f094f8f5fc",

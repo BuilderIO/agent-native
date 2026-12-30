@@ -41,8 +41,8 @@
       "t": "OpenCode zeigt zwei Diffs. Beim Filtern sinkt die Zahl der angezeigten Datensätze von acht auf zwei, dann auf null und steigt wieder auf acht."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "OpenCode Desktop 2.7.0 direkt vom Herausgeber. Die bei Agent-Native verfügbare Version hat derzeit den Bereich Review, aber keinen Browser-Bereich."
+      "h": "a43d3023bae1",
+      "t": "OpenCode Desktop direkt vom Herausgeber. Die bei Agent-Native verfügbare Version hat den Bereich Review, aber keinen Browser-Bereich."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

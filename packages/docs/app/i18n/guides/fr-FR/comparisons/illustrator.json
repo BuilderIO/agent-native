@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "f856588738c7",
-      "t": "Vous repérez une faute dans un fichier Illustrator. **Pouvez-vous encore la corriger si les lettres sont devenues des formes ?**"
+      "h": "95b3e63106f4",
+      "t": "Vous repérez une faute dans un fichier Illustrator. Pouvez-vous encore la corriger si les lettres sont devenues **des formes** ?"
     },
     "alt:illustrator:quickTake": {
       "h": "832151428cb6",
@@ -437,8 +437,8 @@
       "t": "Comparez toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft a été le plus rapide sur les trois tâches avec une carte détaillée.** SVG-Edit a recoloré presque aussi vite. Inkscape a mis le plus de temps à recolorer, et Illustrator à ouvrir la carte. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft a été le plus rapide sur les trois tâches avec une carte détaillée.** SVG-Edit a recoloré presque aussi vite. Inkscape a mis le plus de temps à recolorer, et Illustrator à ouvrir la carte. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "cmp:illustrator:trial.method": {
       "h": "2c006f38f3df",

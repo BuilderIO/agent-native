@@ -11,7 +11,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "**Check the extension before moving Visio diagrams to draw.io.** It opens modern VSDX files but leaves older VDX files behind.",
+  lead: "Can you still edit **older Visio diagrams** in a free app? The answer depends on whether the file ends in .vsdx or .vdx.",
   quickTake:
     "**Lucidchart** for formal team diagrams and Visio exchange.\n**draw.io** for polished formal templates.\n**Excalidraw** for live sketches, even started from Mermaid text.",
   overview:
@@ -144,6 +144,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "easier to do manage multiple scenes",
             text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47576890",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus 能把一份需求做成成品幻灯片。** 用 OpenClaw 或 Hermes Agent 时，排版要自己收尾。"
+      "h": "57cd8ae698d4",
+      "t": "Manus 能直接交给你一份做好的幻灯片。如果**自己运行智能体**，会有什么不同？"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Hermes Agent 的一个例行任务，名为 Monday supplier check，设置为每周一 8:00 AM 执行，尚未运行"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "例行任务示例，从未运行。"
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent 已设为每周一早上 8 点检查供应商。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",
@@ -649,12 +649,12 @@
       "t": "在一台 Mac 上每个任务的中间时间 · 打字和删除各测五轮，切换测三轮 · 2026年12月27日"
     },
     "orig:manus:perf.method": {
-      "h": "d1e484a9a7c5",
-      "t": "我们在一台配备 M5 Pro 芯片并运行 macOS 27.2 的 MacBook Pro 上使用了 Manus 2.1.15 和 OpenClaw 2026.12.21。我们用脚本一次性发送 2,000 次按键，输入到空消息框中，然后再一次性发送删除文本。每次发送至多耗时 0.17 秒。我们还统计了七次在消息框和空列表之间的切换，Manus 中是 Library，OpenClaw 中是 People。我们一直计到每个单词都可读为止。测试后我们修正了时间，以排除 Manus 中淡出效果的结尾部分。我们轮流决定哪个应用先测。打字和删除的差异可达 22%，因此我们对两者各测了五轮。"
+      "h": "2f0e01099898",
+      "t": "我们在一台配备 M5 Pro 芯片并运行 macOS 27.2 的 MacBook Pro 上使用了 Manus 2.1.15 和 OpenClaw 2026.12.21。我们用脚本一次性发送 2,000 次按键，输入到空消息框中，然后再一次性发送删除文本。每次发送至多耗时 0.17 秒。我们还统计了七次在消息框和空列表之间的切换，Manus 中是 Library，OpenClaw 中是 People。计时到每个画面完全显示为止，包括 Manus 的淡入效果。我们轮流决定哪个应用先测。打字和删除的差异可达 22%，因此我们对两者各测了五轮。"
     },
     "orig:manus:perf.limits": {
-      "h": "f71d9628ceed",
-      "t": "我们没有发送任何消息，OpenClaw 也没有连接任何 AI 模型。Manus 得分为 88.71，略低于 A 级。每次去掉一轮，Manus 的得分在 88.2 到 88.8 之间，OpenClaw 在 84.5 到 87.1 之间。两者都保持 B 级。"
+      "h": "743e7995d16c",
+      "t": "我们没有发送任何消息，OpenClaw 也没有连接任何 AI 模型。"
     },
     "orig:manus:perf.evidence": {
       "h": "376ee62811ea",
@@ -669,8 +669,8 @@
       "t": "Manus 在桌面消息框中输入文字的速度更快。OpenClaw 切换界面的速度更快。我们没有测量任一助手的回答速度。"
     },
     "cmp:manus:trial.method": {
-      "h": "b06aeabb0448",
-      "t": "我们在一台配备 M5 Pro 芯片并运行 macOS 27.2 的 MacBook Pro 上使用了 Manus 2.1.15 和 OpenClaw 2026.12.21。我们用脚本一次性发送 2,000 次按键，输入到空消息框中，然后再一次性发送删除文本。每次发送至多耗时 0.17 秒。我们还统计了七次在消息框和空列表之间的切换，Manus 中是 Library，OpenClaw 中是 People。我们一直计到每个单词都可读为止。测试后我们修正了时间，以排除 Manus 中淡出效果的结尾部分。我们轮流决定哪个应用先测。打字和删除的差异可达 22%，因此我们对两者各测了五轮。我们没有发送任何消息，OpenClaw 也没有连接任何 AI 模型。Manus 得分为 88.71，略低于 A 级。每次去掉一轮，Manus 的得分在 88.2 到 88.8 之间，OpenClaw 在 84.5 到 87.1 之间。两者都保持 B 级。"
+      "h": "d6c3971c32cc",
+      "t": "我们在一台配备 M5 Pro 芯片并运行 macOS 27.2 的 MacBook Pro 上使用了 Manus 2.1.15 和 OpenClaw 2026.12.21。我们用脚本一次性发送 2,000 次按键，输入到空消息框中，然后再一次性发送删除文本。每次发送至多耗时 0.17 秒。我们还统计了七次在消息框和空列表之间的切换，Manus 中是 Library，OpenClaw 中是 People。计时到每个画面完全显示为止，包括 Manus 的淡入效果。我们轮流决定哪个应用先测。打字和删除的差异可达 22%，因此我们对两者各测了五轮。我们没有发送任何消息，OpenClaw 也没有连接任何 AI 模型。"
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "ed382dcb93b9",
@@ -681,20 +681,20 @@
       "t": "OpenClaw 在与 Manus 的桌面控制对比中获得了 B 级，在与 Hermes Agent 的终端命令对比中获得了 C 级。表格显示的是桌面等级。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 B 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
+      "h": "4ed8ffa72634",
+      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 A 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
     },
     "cmp:manus:add[0].method": {
-      "h": "182fb2d385d0",
-      "t": "我们测量了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。两者都列出了一个本地测试技能，启动后都显示了 /help 的结果，并都重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用本地网关。Hermes 指向本地地址，但没有运行任何模型。我们在启动命令时开始计时。我们在列表完成、帮助出现或最后一条消息可见时停止计时。对于技能列表，第一轮由 OpenClaw 先测，第二轮和第三轮由 Hermes 先测。启动和恢复对话的每一轮都由 OpenClaw 先测。在这两项任务中，Hermes 第一轮耗时是后续任意一轮的两倍多。极差除以中位数：Hermes 启动并显示帮助为 132%，Hermes 恢复对话为 151%，OpenClaw 恢复对话为 32%。Hermes 的技能列表差异为 18%。Manus 不属于本次测试。"
+      "h": "ae74d6ad52ba",
+      "t": "我们测量了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。两者都列出了一个本地测试技能，启动后都显示了 /help 的结果，并都重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用本地网关。Hermes 指向本地地址，但没有运行任何模型。我们录制了屏幕，并在启动命令时开始计时。当完整的列表、帮助面板或对话在屏幕上显示完毕且清晰可读时，我们停止计时。每项任务都由 OpenClaw 在第一轮和第三轮先测，Hermes 在第二轮先测。极差除以中位数：OpenClaw 恢复对话为 22%，其余各项均不超过 7%。Manus 不属于本次测试。"
     },
     "cmp:manus:add[0].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus 不属于本次测试。"
     },
     "cmp:manus:add[0].scope": {
-      "h": "433120d6f232",
-      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 27 日"
+      "h": "e90f2d46ebb1",
+      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 30 日"
     },
     "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",

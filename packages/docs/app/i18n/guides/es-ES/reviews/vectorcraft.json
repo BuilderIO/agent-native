@@ -45,8 +45,8 @@
       "t": "**Puede dibujar una colección completa de logotipos en un solo archivo** con varias mesas de trabajo, malla de degradado y vectorización de imágenes. VectorCraft no tiene enlaces para que los clientes revisen el trabajo y no puede dibujar a partir de una descripción escrita."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**Elige VectorCraft para tus propios logotipos, iconos y carteles si puedes entregarlos en PDF o SVG.** Sus herramientas y atajos se sienten cercanos a Illustrator, e igualó la velocidad de apertura de Illustrator en un mapa grande mientras guardaba SVG más rápido.\n\n**Quédate con Illustrator para archivos .ai editables, controles de fuentes variables o trabajo diario con tableta.** VectorCraft aún está en alfa, con bloqueos notificados, trazos PDF irregulares y errores de fuentes en SVG.\n\nSi quieres un editor SVG gratuito y maduro con soporte multipágina, Inkscape es otra opción."
+      "h": "34d39d0379ef",
+      "t": "**Elige VectorCraft para tus propios logotipos, iconos y pósteres si puedes entregar un PDF o un SVG.** Sus herramientas y atajos se parecen a los de Illustrator, y guardó SVG más rápido que Illustrator.\n\n**Quédate con Illustrator para archivos .ai editables, controles de fuentes variables o trabajo diario con tableta.** VectorCraft sigue siendo una alfa, con fallos notificados, trazos de PDF irregulares y errores de fuentes en SVG.\n\nSi quieres un editor SVG gratuito y maduro con compatibilidad multipágina, Inkscape es otra opción."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -101,8 +101,8 @@
       "t": "Colaboradores de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

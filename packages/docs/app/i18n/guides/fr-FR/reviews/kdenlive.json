@@ -25,8 +25,8 @@
       "t": "**Comme Premiere Pro, Kdenlive propose des espaces de travail distincts selon les tâches.** Dans un même projet, vous pouvez passer du tri des séquences au montage, au mixage audio et à l’étalonnage des couleurs."
     },
     "rev:kdenlive:result": {
-      "h": "915db2b8c65d",
-      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper d’une caméra à l’autre, cliquez sur l’angle voulu pendant la lecture. Dans Kdenlive 26.12.0 pour Mac, nous sommes passés d’un angle à l’autre puis revenus au premier. Le MP4 exporté a conservé les deux coupes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
+      "h": "150c9488287e",
+      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper d’une caméra à l’autre, cliquez sur l’angle voulu pendant la lecture. Dans Kdenlive pour Mac, nous sommes passés d’un angle à l’autre puis revenus au premier. Le MP4 exporté a conservé les deux coupes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -305,8 +305,8 @@
       "t": "Que puis-je récupérer si un montage tourne mal ?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "c99d6be95f71",
-      "t": "**Choisissez File > Open Backup File pour revenir à un montage antérieur.** Dans Kdenlive 26.12.0 pour Mac, nous avons ouvert la version d’avant l’ajout d’un second clip. La version la plus récente est restée sur le disque avec les deux clips intacts."
+      "h": "a9f2e05800d9",
+      "t": "**Choisissez File > Open Backup File pour revenir à un montage antérieur.** Dans Kdenlive pour Mac, nous avons ouvert la version d’avant l’ajout d’un second clip. La version la plus récente est restée sur le disque avec les deux clips intacts."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",

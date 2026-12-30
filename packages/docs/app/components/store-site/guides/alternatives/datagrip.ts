@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**Do you mostly browse and export data, or change the structure of the database?** A column rename can break saved queries.",
+  lead: "Do you mostly browse and export data, or change the structure of the database? A column rename can **break saved queries**.",
   quickTake:
     "Choose **DataGrip** to preview renames and generate schema scripts.\n**DBeaver** connects to many database types for free.\n**DbGate** handles MongoDB and exports CSV or JSON.",
   overview:
@@ -57,6 +57,7 @@ export const datagripAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
+          emphasis: "quickly get across the data model",
           text: "100%… any new project I get involved I use DataGrip to build visualization to quickly get across the data model",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43817152",
@@ -155,6 +156,7 @@ export const datagripAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "the main reason I've used it at all",
             text: "DBeaver can show a relationship diagram between tables. It's the main reason I've used it at all.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47781039",

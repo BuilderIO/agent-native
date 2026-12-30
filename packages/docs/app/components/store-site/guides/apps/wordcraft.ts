@@ -52,7 +52,7 @@ export const wordcraft: AppGuide = {
     ],
     bad: [
       "**PDF export gave us no file in the version you install here.** It worked on a short document in WordCraft’s Mac app. Comparing two drafts needs the desktop app too.",
-      "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
+      "**Save a copy before you reload.** In WordCraft on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
     ],

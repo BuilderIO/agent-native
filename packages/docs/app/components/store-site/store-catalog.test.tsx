@@ -95,7 +95,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       ]),
     }),
   });
-  const zen = "Zen Browser - Make it your own with mods";
+  const zen = "Zen Browser - Workspaces and split views";
   expect(tags("zen")).toEqual(
     expect.arrayContaining([
       { title: zen },

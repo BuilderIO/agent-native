@@ -231,7 +231,7 @@ const zhCN = {
         task: "替换弯曲图片并保持其弯曲",
         workflow:
           "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
-        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        alt: "在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
         beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
       },
       "photocraft-smooth-brush": {
@@ -563,7 +563,7 @@ const zhCN = {
         alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 压缩到 50 KB 限制内",
+        task: "把 JPEG 压缩到文件大小限制内",
         workflow:
           "选择 MozJPEG，在 Limit size 中输入 50 KB，点击 Fit。拖动分隔线，检查花瓣细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
         alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
@@ -693,7 +693,7 @@ const zhCN = {
       },
       hex: {
         overview:
-          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
+          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。",
         features: {
           "0": "将口述文本粘贴到光标处",
           "1": "删除填充词",
@@ -1105,7 +1105,7 @@ const zhCN = {
         "将页面或空间导出为 Markdown，保留标题、清单、简单表格和代码。",
       "excalidraw-paste-table":
         "一次粘贴即可将复制的电子表格单元格变成可编辑的白板表格。",
-      "univer-compare-sheets": "准确查看报价的两个版本之间哪些价格发生了变化。",
+      "univer-compare-sheets": "准确查看工作表的两个版本之间哪些值发生了变化。",
       "univer-formula-auditor":
         "逐步查看公式，并高亮其输入以及直接使用其结果的单元格。",
       "univer-match-names":
@@ -1248,7 +1248,7 @@ const zhCN = {
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
       "ghostty-toggle-tabs":
-        "按 Command+B 在 Shell 和 Logs 之间切换。演示中使用虚构输出。",
+        "按 Command+B 跳回 Ghostty 的上一个标签页，再按一次即可返回。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
@@ -4546,7 +4546,7 @@ const zhCN = {
     whiteboardAppsTimed:
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
-      "draw.io 刚好达到 A 级。去掉第一轮后就会降至 B 级。每次去掉一轮，得分在 89.9 到 93.0 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
+      "draw.io 获得 B 级，距 A 级只差一点。它得了 89.9 分，A 级从 90 分起。每次去掉一轮，得分在 89.79 到 90.15 之间。也就是说，它正好处在 B 级和 A 级的分界线上。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

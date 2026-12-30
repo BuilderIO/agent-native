@@ -280,7 +280,7 @@ const frFR = {
         task: "Remplacer une image déformée en gardant sa courbure",
         workflow:
           "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. La vague illustrée ici utilise un maillage de déformation de 4×2.",
-        alt: "Sheet — Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
+        alt: "Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
         beforeAlt:
           "Sans le mod, la nouvelle nébuleuse du calque Sheet reste plate.",
       },
@@ -617,7 +617,7 @@ const frFR = {
         alt: "La fenêtre Merge shades de SVG-Edit regroupe cinq formes de trois bleus proches.",
       },
       "squoosh-limit-size": {
-        task: "Compresse un JPEG pour tenir dans une limite de 50 KB",
+        task: "Compresse un JPEG pour tenir dans une limite de taille",
         workflow:
           "Sélectionnez MozJPEG, entrez 50 KB dans Limit size et cliquez sur Fit. Faites glisser la séparation sur les pétales pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
         alt: "Squoosh affiche le séparateur sur un panda roux et le champ Limit size.",
@@ -751,7 +751,7 @@ const frFR = {
       },
       hex: {
         overview:
-          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.\n\nLa démo montre Hex sous Linux.",
+          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.",
         features: {
           "0": "Collez le texte dicté au curseur",
           "1": "Supprimez les mots parasites",
@@ -1205,7 +1205,7 @@ const frFR = {
       "excalidraw-paste-table":
         "Collez des cellules copiées depuis un tableur et obtenez aussitôt un tableau modifiable sur votre tableau blanc.",
       "univer-compare-sheets":
-        "Voyez exactement quels prix ont changé entre deux versions d’un devis.",
+        "Voyez exactement quelles valeurs ont changé entre deux versions d’une feuille.",
       "univer-formula-auditor":
         "Parcourez une formule étape par étape et mettez en évidence ses entrées et les cellules qui utilisent directement son résultat.",
       "univer-match-names":
@@ -1383,7 +1383,7 @@ const frFR = {
       "dbeaver-copy-mermaid":
         "Collez directement dans un README un diagramme modifiable des relations de la base de données.",
       "ghostty-toggle-tabs":
-        "Appuyez sur Command+B pour basculer entre Shell et Logs. La démo utilise une sortie fictive.",
+        "Appuyez sur Command+B pour revenir à l’onglet Ghostty précédent, puis de nouveau pour y retourner.",
       "zed-compare-syntax":
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":
@@ -4891,7 +4891,7 @@ const frFR = {
     whiteboardAppsTimed:
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
-      "draw.io a obtenu un A de justesse. Sans le premier tour, il aurait eu un B. En écartant un tour à la fois, nous avons obtenu des scores de 89,9 à 93,0. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
+      "draw.io a obtenu un B, tout près d’un A. Il a marqué 89,9 points et le A commence à 90. En écartant un tour à la fois, nous avons obtenu des scores de 89,79 à 90,15. Il est donc juste à la limite entre B et A. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },

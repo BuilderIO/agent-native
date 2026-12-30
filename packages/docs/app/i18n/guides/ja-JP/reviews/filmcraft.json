@@ -61,8 +61,8 @@
       "t": "**字幕は編集可能な状態で残ります。** SRT ファイルを読み込み、文字を修正して、別ファイルとして保存し直せます。"
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**聞きながら音量の変化を記録します。** FilmCraft 0.21.1 for Mac では、Write モードがフェーダーの動きを保存し、プロジェクトを開き直したときに再生しました。"
+      "h": "be7d4eca60c6",
+      "t": "**聞きながら音量の変化を記録します。** FilmCraft for Mac では、Write モードがフェーダーの動きを保存し、プロジェクトを開き直したときに再生しました。"
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -497,8 +497,8 @@
       "t": "Premiere の Object Mask は1つのフレームで人物の輪郭を捉えました。追跡機能は確認していません。FilmCraft にはこのツールがありません。Ultra Key では、描いた図形の単色の緑の背景を取り除けましたが、境界が狭まり、わずかに色が付きました。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive はクロップとズームインによりシミュレートしたカメラの手ぶれを低減しました。FilmCraft の Warp Stabilizer はエクスポートしたテストクリップに手ぶれを残しました。"
+      "h": "a01c87735ce2",
+      "t": "FilmCraft の Warp Stabilizer は、書き出したテストクリップの手ぶれを残しました。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

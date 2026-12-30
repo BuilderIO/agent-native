@@ -73,8 +73,8 @@
       "t": "**Você pode salvar páginas como PDF, HTML ou Markdown e tabelas como CSV.** O mod Export Markdown salva uma pasta de páginas de uma só vez, mas mantenha cópias separadas dos anexos, chats e bancos de dados."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "32681585e366",
-      "t": "**Datas de CSV importadas podem recuar um dia.** Imagens armazenadas ao lado de páginas Markdown podem não carregar, a menos que você informe o caminho completo de cada arquivo (as nossas não carregaram sem caminhos completos)."
+      "h": "3669e29ee2a6",
+      "t": "**Confira as datas e as imagens depois de importar.** As datas de um CSV podem adiantar um dia, e as imagens salvas ao lado das páginas Markdown só carregaram depois que informamos o caminho completo de cada arquivo."
     },
     "rev:appflowy:v.bad[1]": {
       "h": "5f270d62c014",

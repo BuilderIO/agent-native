@@ -157,8 +157,8 @@
       "t": "O que você traz"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**O OpenCode diz que normalmente lê CLAUDE.md** quando não há um AGENTS.md na mesma pasta. Ao entrar pelo modo Claude Agent, ele ignora completamente o CLAUDE.md."
+      "h": "9ddea9c39960",
+      "t": "**A documentação de instruções e skills do OpenCode** diz que o OpenCode padrão lê o CLAUDE.md quando não há AGENTS.md e descobre as .claude/skills globais e do projeto. A documentação do Claude Agent afirma que ele repassa o AGENTS.md e as skills do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Ignora a configuração do Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**O OpenCode diz que o Claude Agent executa o Claude Code depois que você entra**, mas ignora suas configurações, CLAUDE.md, hooks, skills, memória e servidores MCP."
+      "h": "e67b5c733c98",
+      "t": "**A documentação do Claude Agent do OpenCode diz que ele executa o Claude Code após o login** usando o AGENTS.md, as skills, as ferramentas e as permissões do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "Seletor de modelo do OpenCode aberto, listando modelos locais Ollama ao lado de modelos hospedados OpenCode Free"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**Você pode combinar modelos locais e hospedados em diferentes tarefas**, de acordo com a privacidade e o orçamento."
+      "h": "862d2640f951",
+      "t": "**Você pode combinar modelos locais e hospedados entre as tarefas**, conforme a privacidade e o orçamento. Veja como "
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -421,8 +421,8 @@
       "t": "Posso usar meu plano do Claude no OpenCode?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**Sim, pelo modo Claude Agent**, depois de entrar no Claude Code. Ele executa o Claude Code por baixo, mas ignora as configurações do Claude Code, CLAUDE.md, hooks, skills, memória e servidores MCP."
+      "h": "49b080866fce",
+      "t": "**Sim, pelo modo Claude Agent**, depois de entrar no Claude Code. A documentação do OpenCode diz que o Claude Agent repassa o AGENTS.md, as skills, as ferramentas e as permissões do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "O terminal Linux do OpenCode 2.6.7 em um espaço de notas fictício onde abrir o seletor de modelo com sua tecla líder lista o catálogo de modelos desconectado com uma seleção, e Escape fecha o seletor de volta ao prompt"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "executar o OpenCode com um modelo local do Ollama"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

@@ -9,7 +9,7 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "**You can keep Finder for everyday Mac tasks and open a second file manager when you’re sorting files across folders.**",
+  lead: "You can keep Finder for everyday Mac tasks and **open a second file manager** when you’re sorting files across folders.",
   quickTake:
     "Use **Finder** for iCloud, AirDrop and older Macs.\nAdd **RustyFiles** on macOS 26 for side-by-side sorting.\nChoose **muCommander** for frequent moves and server connections.",
   overview:

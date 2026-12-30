@@ -5,6 +5,7 @@ import { useLoaderData } from "react-router";
 import {
   FurtherReading,
   TaskCustomization,
+  TaskGet,
   TaskGuide,
   TaskHero,
   TaskStep,
@@ -30,6 +31,7 @@ export default function Page() {
           Capture the sound of a product demo directly from your computer,
           without picking up your keyboard or the room around you.
         </p>
+        <TaskGet app="audacity" />
         <nav
           aria-label="Jump to platform steps"
           className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-base font-medium"
@@ -218,8 +220,8 @@ export default function Page() {
             </h3>
             <p className="m-0">
               Windows WASAPI loopback pauses until sound is playing and captures
-              everything playing through that output (including other open apps
-              and alerts). Pause other apps first, start your demo or the{" "}
+              everything playing through that output. Pause other apps first,
+              start your demo or the{" "}
               <a href="#test-cue">stereo test cue below</a> (with{" "}
               <strong>Repeat</strong> enabled), switch to Audacity and click{" "}
               <strong>Record</strong> (<kbd>R</kbd>), then click back in
@@ -333,11 +335,9 @@ export default function Page() {
           <div className="space-y-1.5">
             <h3 className="m-0 text-lg font-semibold">Recording limits</h3>
             <p className="m-0 text-sm">
-              System audio captures everything playing through that output,
-              including other apps and notification pings, not your own
-              microphone (for a call or voiceover, record your mic separately).
-              Mute other apps and turn on Focus or Do Not Disturb before
-              recording.
+              This records system audio, not your own microphone, so record a
+              call or voiceover separately. Turn on Focus or Do Not Disturb
+              before recording so notification pings stay out.
             </p>
           </div>
         </div>
@@ -365,12 +365,6 @@ export default function Page() {
               </strong>
               , and <strong>Audio setup → Recording device</strong> is{" "}
               <strong>BlackHole 2ch</strong>.
-            </p>
-            <p>
-              <strong>Mac volume keys stopped working?</strong> That is expected
-              while Multi-Output Device is active. Change volume inside your
-              source app while recording, then switch back in{" "}
-              <strong>System Settings → Sound → Output</strong>.
             </p>
           </div>
           <div className="min-w-0 space-y-4">

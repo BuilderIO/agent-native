@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "**Starting with a sketch or an existing database?** One calls for easy design changes, the other for an import you can trust.",
+  lead: "Starting with a sketch or **an existing database**? One calls for easy design changes, the other for an import you can trust.",
   quickTake:
     "Use **drawDB** for new DBML designs and free SQL export.\nPick **ChartDB** to start from SQL or a live database.\nChoose **dbdiagram.io** to publish diagrams or work in VS Code.",
   overview:

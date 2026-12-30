@@ -6,7 +6,7 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "**DesignCraft can rescue the words in an old InDesign file.** You may still have to rebuild the layout.",
+  lead: "An old InDesign file can give up its words. What happens to **the layout**?",
   quickTake:
     "**Scribus** is the pick for a new print job.\nTry **DesignCraft** to rescue text from an old layout.\nStick with **InDesign** when the client expects an editable .indd file.",
   overview:

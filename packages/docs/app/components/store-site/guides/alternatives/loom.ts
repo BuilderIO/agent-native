@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "**Need to send a link as soon as you stop recording?** If you’ll edit first, a local video file gives you more control.",
+  lead: "Need to **send a link** as soon as you stop recording? If you’ll edit first, a local video file gives you more control.",
   quickTake:
     "Use **Loom** to record on your phone and share a hosted link.\n**Cap** edits locally and exports up to 4K for free.\n**Agent-Native Clips** offers free trimming, but long recordings can exhaust browser memory.",
   overview:

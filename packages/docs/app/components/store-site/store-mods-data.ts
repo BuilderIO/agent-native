@@ -36,27 +36,27 @@ export type ModClip = StoreClip & {
 
 const siteClips: Record<string, ModClip> = {
   "dbeaver-copy-mermaid": {
-    src: "/store-preview/mods/dbeaver-copy-mermaid.mp4?v=90a5c0d732",
+    src: "/store-preview/mods/dbeaver-copy-mermaid.mp4?v=f132b6f7bb",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/dbeaver-copy-mermaid-result.webp?v=c35b4b7843",
+        "/store-preview/mods/dbeaver-copy-mermaid-result.webp?v=6212a8c2c8",
       alt: "DBeaver links teams, projects and issues in a diagram and copies the Mermaid code to the clipboard.",
     },
   },
   "dbeaver-compare-results": {
-    src: "/store-preview/mods/dbeaver-compare-results.mp4?v=d2a9704bf5",
+    src: "/store-preview/mods/dbeaver-compare-results.mp4?v=762ab0b9a0",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/dbeaver-compare-results-result.webp?v=f353f4b6cf",
+        "/store-preview/mods/dbeaver-compare-results-result.webp?v=cedd9d4d9b",
       alt: "Matching by id reveals seven differences. The amount for row 2 changes from 20 to 25, row 3 disappears and row 4 appears.",
     },
   },
   "photocraft-history-wipe": {
-    src: "/store-preview/mods/photocraft-history-wipe.mp4?v=1fe874453c",
+    src: "/store-preview/mods/photocraft-history-wipe.mp4?v=1648a38ab0",
     width: 720,
     height: 646,
     alone: {
@@ -66,18 +66,18 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "cadcraft-total-paths": {
-    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=431f3993ea",
+    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=76be0bca3f",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/cadcraft-total-paths-result.webp?v=6aa3e5ae9e",
+        "/store-preview/mods/cadcraft-total-paths-result.webp?v=3e8206261c",
       alt: "Total Paths adds up the selected path lengths in CADCraft.",
     },
   },
   "cadcraft-group-circles": cadcraftGroupCircles,
   "ghostty-toggle-tabs": {
-    src: "/store-preview/mods/ghostty-toggle-tabs.mp4?v=5b52e5ddd4",
+    src: "/store-preview/mods/ghostty-toggle-tabs.mp4?v=fadf91f9a5",
     width: 1280,
     height: 800,
     alone: {
@@ -87,7 +87,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "notecraft-show-backlinks": {
-    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=d465b2a794",
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=3c78182112",
     width: 1280,
     height: 800,
     alone: {
@@ -97,7 +97,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "notecraft-find-broken-links": {
-    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=1d89960ac8",
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=b50f733b01",
     width: 1280,
     height: 800,
     alone: {
@@ -107,17 +107,17 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "svgedit-select-matching-paint": {
-    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=82728ccd79",
+    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=3b7647a88e",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=e036d3720f",
+        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=b0ca4803bc",
       alt: "Select matching paint selects three coral roofs in SVG-Edit. Choosing teal changes all three.",
     },
   },
   "excalidraw-code-window": {
-    src: "/store-preview/mods/excalidraw-code-window.mp4?v=65c8dca5a9",
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=dda15fe757",
     width: 1280,
     height: 800,
     alone: {
@@ -127,7 +127,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-highlight-words": {
-    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=b2055ffa53",
+    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=3bbc224ac5",
     width: 1280,
     height: 800,
     alone: {
@@ -137,7 +137,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-paste-table": {
-    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=1ac32e60e5",
+    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=e5131b3209",
     width: 1280,
     height: 800,
     alone: {
@@ -147,7 +147,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-select-branch": {
-    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=7c2635e60d",
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=f55fbe1c3f",
     width: 1280,
     height: 800,
     alone: {
@@ -157,7 +157,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-tidy-diagram": {
-    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=fb51cb7db4",
+    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=cb4e914aa5",
     width: 1280,
     height: 800,
     alone: {
@@ -177,7 +177,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "opendaw-strip-silence": {
-    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=74b7e2939c",
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=f7e44fd8c6",
     width: 1280,
     height: 800,
     alone: {
@@ -309,7 +309,7 @@ const siteClips: Record<string, ModClip> = {
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/super-productivity-focus3-result.webp?v=1df6d9631b",
+        "/store-preview/mods/super-productivity-focus3-result.webp?v=b6f844a0ee",
       alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
     },
   },
@@ -355,12 +355,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pireel-import-captions": {
-    src: "/store-preview/mods/pireel-import-captions.mp4?v=13ef5ee9f5",
+    src: "/store-preview/mods/pireel-import-captions.mp4?v=50e894a511",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/pireel-import-captions-result.webp?v=78ba9cb7f5",
+        "/store-preview/mods/pireel-import-captions-result.webp?v=4d5bb8913e",
       alt: "Click Import SRT and pick your .srt file. The captions appear in the transcript, timeline and video.",
     },
   },
@@ -371,7 +371,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openslide-speaker-teleprompter-result.webp?v=1c17c9b3b1",
-      alt: "OpenSlide’s starter Product Launch Brief deck with a made-up speaker note. Choosing Speaker teleprompter from the Present menu shows the current slide, the next one and a timer beside the note. The note scrolls by itself at 2×, then the text grows from 36 to 40 px. Exit returns to the editor.",
+      alt: "Open Slide’s starter Product Launch Brief deck with a made-up speaker note. Choosing Speaker teleprompter from the Present menu shows the current slide, the next one and a timer beside the note. The note scrolls by itself at 2×, then the text grows from 36 to 40 px. Exit returns to the editor.",
     },
   },
   "openpencil-export-sets": {
@@ -395,12 +395,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-export-grid": {
-    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=4e93b06fbc",
+    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=eff03544ef",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-export-grid-result.webp?v=c862511716",
+        "/store-preview/mods/excalidraw-export-grid-result.webp?v=2f4942f863",
       alt: "Exporting a drawing with the grid in Excalidraw.",
     },
   },
@@ -441,7 +441,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openslide-speaker-notes-result.webp?v=f69153782e",
-      alt: "The OpenSlide presenter console with the Product Launch Brief deck. After a 2-second target is set for the slide, its timer turns amber at 0:03. Then the target is cleared and the timer starts again from 0:00.",
+      alt: "The Open Slide presenter console with the Product Launch Brief deck. After a 2-second target is set for the slide, its timer turns amber at 0:03. Then the target is cleared and the timer starts again from 0:00.",
     },
   },
   "univer-unpivot-columns": {
@@ -587,29 +587,29 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "gridcraft-compare-sheets": {
-    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=82db03a854",
+    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=4c908da83a",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/gridcraft-compare-sheets.webp?v=e67d42dfcb",
+      poster: "/store-preview/mods/gridcraft-compare-sheets.webp?v=f9d753c7d5",
       alt: "GridCraft highlights three differences between Actual and Budget. Next visits C2, D3 and B4.",
     },
   },
   "gridcraft-unpivot-columns": {
-    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=31ad4824d2",
+    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=f2799d147c",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/gridcraft-unpivot-columns.webp?v=0ded855033",
+      poster: "/store-preview/mods/gridcraft-unpivot-columns.webp?v=ddf8121bda",
       alt: "GridCraft turns three expenses across three months into nine rows with Item, Month and Value.",
     },
   },
   "openslide-loop-slides": {
-    src: "/store-preview/mods/openslide-loop-slides.mp4?v=b870a8c4a6",
+    src: "/store-preview/mods/openslide-loop-slides.mp4?v=a7d3a0752f",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/openslide-loop-slides.webp?v=896fcdd300",
+      poster: "/store-preview/mods/openslide-loop-slides.webp?v=e5151e69ae",
       alt: "With Loop slides set to start at slide 2, the title plays once. After slide 4 the deck returns to slide 2.",
     },
   },
@@ -679,7 +679,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openslide-skip-slides-result.webp?v=cd69284cee",
-      alt: "The Product Launch Brief deck in OpenSlide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
+      alt: "The Product Launch Brief deck in Open Slide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
     },
   },
   "syncthing-test-ignores": {
@@ -703,11 +703,11 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pireel-correct-all": {
-    src: "/store-preview/mods/pireel-correct-all.mp4?v=0505e63146",
+    src: "/store-preview/mods/pireel-correct-all.mp4?v=34c502fd84",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=f0a4fe9d00",
+      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=c337353f1b",
       alt: "Replacing Brigton with Brighton updates all three matches in Pireel and the caption on screen.",
     },
   },
@@ -812,12 +812,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "filmcraft-copy-chapters": {
-    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=58ca5b3b4a",
+    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=04a58de531",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=7062b0856a",
+        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=9fcdddfc92",
       alt: "Copy Chapters copies chapter timestamps from your markers in FilmCraft.",
     },
   },
@@ -863,12 +863,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pdfcraft-split-spreads": {
-    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=db60a01312",
+    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=f614c1ba0a",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=b469361301",
+        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=f02ca43f41",
       alt: "PdfCraft splits three two-page spreads into six individual pages.",
     },
   },
@@ -923,17 +923,17 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openslide-print-handouts": {
-    src: "/store-preview/mods/openslide-print-handouts.mp4?v=bf3764741d",
+    src: "/store-preview/mods/openslide-print-handouts.mp4?v=0b3926b145",
     width: 1280,
     height: 800,
     alone: {
       poster:
         "/store-preview/mods/openslide-print-handouts-result.webp?v=333041ad65",
-      alt: "A sample slide deck in OpenSlide. Print handouts formats the slides into handout pages with thumbnails and ruled note lines, then returns to the editor.",
+      alt: "A sample slide deck in Open Slide. Print handouts formats the slides into handout pages with thumbnails and ruled note lines, then returns to the editor.",
     },
   },
   "excalidraw-slides": {
-    src: "/store-preview/mods/excalidraw-slides.mp4?v=f0383aa864",
+    src: "/store-preview/mods/excalidraw-slides.mp4?v=2c23f9518b",
     width: 1280,
     height: 800,
     alone: {
@@ -948,7 +948,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/code-server-route-comments-result.webp?v=6b73dd4b97",
-      alt: "A made-up TypeScript file in code-server with a comment addressed to Claude. Choosing Review with Claude opens a side-by-side diff proposing padded hours and minutes, then closes without applying it.",
+      alt: "A made-up TypeScript file in VS Code (OSS) with a comment addressed to Claude. Choosing Review with Claude opens a side-by-side diff proposing padded hours and minutes, then closes without applying it.",
     },
   },
   "jsoncrack-create-patch": {
@@ -1003,7 +1003,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-check-tap-zones": {
-    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=6567b952d8",
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=da3baa9911",
     width: 800,
     height: 1056,
     alone: {
@@ -1013,7 +1013,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-export-presets": {
-    src: "/store-preview/mods/figcraft-export-presets.mp4?v=f6ef3571f7",
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=beca84b255",
     width: 800,
     height: 900,
     alone: {
@@ -1033,7 +1033,7 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-swatch-pinning": {
-    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=22f2960a2d",
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=ca52b8ea6c",
     width: 800,
     height: 834,
     alone: {
@@ -1044,13 +1044,13 @@ const siteClips: Record<string, ModClip> = {
   },
 
   "opendesign-comments": {
-    src: "/store-preview/mods/opendesign-comments.mp4?v=68349c0c53",
+    src: "/store-preview/mods/opendesign-comments.mp4?v=4d76891da5",
     width: 1280,
     height: 800,
     alone: {
       poster:
         "/store-preview/mods/opendesign-comments-result.webp?v=f4d1a9c5d9",
-      alt: "In an OpenDesign preview of Harbor Ferries, a click on the booking button in comment mode opens a feedback card. A note is typed, posted and then deleted. The comment count returns to zero.",
+      alt: "In an OpenDesign preview of Harbor Ferries, a click on the booking button in comment mode opens a feedback card. Posting a note leaves a comment pin on the button.",
     },
   },
   "univer-match-names": {
@@ -2023,8 +2023,8 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-stress-test-text": "ceff54bc41",
   "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
-  "gridcraft-unpivot-columns": "0ded855033",
-  "gridcraft-compare-sheets": "e67d42dfcb",
+  "gridcraft-unpivot-columns": "ddf8121bda",
+  "gridcraft-compare-sheets": "f9d753c7d5",
   "graphviz-trace-branch": "7d65edc257",
   "hyperframes-copy-chapters": "b03e8883d9",
   "hyperframes-linked-narration": "43edf933a8",
@@ -2042,7 +2042,7 @@ export const pictureRevisions: Record<string, string> = {
   "musescore-check-page-turns": "3eb62763dd",
   "opendaw-select-alternates": "ae9572e193",
   "opendaw-strip-silence": "b3d23a2a0e",
-  "openslide-loop-slides": "896fcdd300",
+  "openslide-loop-slides": "e5151e69ae",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",
   "openslide-speaker-teleprompter": "6ce9462039",

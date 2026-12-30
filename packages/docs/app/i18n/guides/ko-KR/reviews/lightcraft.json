@@ -73,8 +73,8 @@
       "t": "**원본은 그대로 유지됩니다.** 데스크톱 앱은 편집 내용을 컴퓨터에 별도로 저장합니다."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.**"
+      "h": "c8a36c86d394",
+      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.** 여기서 설치하는 버전은 가져올 수 없고, Mac 앱에서도 스마트 컬렉션은 일반 앨범으로 바뀝니다."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

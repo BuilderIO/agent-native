@@ -25,8 +25,8 @@
       "t": "**Stellen Sie sich auf eine andere Arbeitsweise ein.** Alle Teile teilen sich ein großes Notenraster, jedes in einer eigenen Farbe. So sehen Sie, wie sich eine Melodie zum Bass bewegt.\n\nVerwenden Sie eine andere App, um Audio aufzunehmen, Spuren zu mischen oder Clips live zu starten."
     },
     "rev:helio:result": {
-      "h": "ad59943d0e91",
-      "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Exportierte MIDI-Noten können ihre Tonhöhen und ihr Timing behalten, obwohl unsere etwas leiser herauskamen.\n\nWir haben eine Helio-MIDI-Datei noch nicht in einer anderen App geöffnet."
+      "h": "f6e1633745c2",
+      "t": "**Sie können die Melodie als MIDI exportieren.** Tonhöhen und Timing blieben erhalten, obwohl unsere etwas leiser herauskamen.\n\nWir haben eine Helio-MIDI-Datei noch nicht in einer anderen App geöffnet."
     },
     "rev:helio:snag": {
       "h": "db3985b9a21e",

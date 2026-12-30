@@ -77,8 +77,8 @@
       "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**Beim Umbenennen einer Spalte ist mehr Sorgfalt nötig.** JetBrains zeigt, wie DataGrip die betroffenen Abfragen auflistet. DBeaver 26.3.1 hat unsere in einem SQLite-Test nicht aufgelistet. Suchen Sie deshalb in gespeichertem SQL nach dem alten Namen."
+      "h": "c8097c17dc59",
+      "t": "**Beim Umbenennen einer Spalte ist mehr Sorgfalt nötig.** JetBrains zeigt, wie DataGrip die betroffenen Abfragen auflistet. DBeaver hat unsere in einem SQLite-Test nicht aufgelistet. Suchen Sie deshalb in gespeichertem SQL nach dem alten Namen."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",

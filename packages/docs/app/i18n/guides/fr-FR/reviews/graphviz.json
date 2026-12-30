@@ -73,8 +73,8 @@
       "t": "**La mise en page automatique est gratuite.** OmniGraffle utilise aussi Graphviz pour la mise en page et propose des outils pour peaufiner un dessin à la main."
     },
     "rev:graphviz:v.bad[0]": {
-      "h": "508a57b5f2c9",
-      "t": "**Il est rarement mis à jour.**"
+      "h": "5a87963666a6",
+      "t": "**Il est rarement mis à jour.** Ne comptez pas sur des corrections rapides pour les problèmes que vous rencontrez."
     },
     "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",

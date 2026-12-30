@@ -9,7 +9,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "**Starting a track from loops is easier than moving a Live set with its instruments and plug-ins intact.**",
+  lead: "Starting a track from loops is easier than moving a Live set with its **instruments and plug-ins** intact.",
   quickTake:
     "Keep **Ableton Live** for VST plug-ins.\nTry **Helio** for writing melodies.\nChoose **openDAW** for its built-in instruments. To record vocals, use the website. The Get edition lacks microphone recording.",
   overview:

@@ -41,8 +41,8 @@
       "t": "OpenCode affiche deux diffs, puis applique des filtres qui font passer le nombre de disques affichés de huit à deux, puis à zéro et enfin à huit."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "Version 2.7.0 d’OpenCode Desktop fournie par l’éditeur. La version téléchargeable sur Agent-Native propose actuellement Review, mais il lui manque le panneau Browser."
+      "h": "a43d3023bae1",
+      "t": "Version d’OpenCode Desktop fournie par l’éditeur. La version téléchargeable sur Agent-Native propose Review, mais il lui manque le panneau Browser."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

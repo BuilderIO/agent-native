@@ -44,7 +44,7 @@ export const helio: AppGuide = {
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "**You can write the tune here and finish it in another app.** Exported MIDI notes can keep their pitches and timing, though ours came out slightly softer.\n\nWe haven’t opened a Helio MIDI file in another app yet.",
+    "**You can export the tune as MIDI.** Pitches and timing carried through, though ours came out slightly softer.\n\nWe haven’t opened a Helio MIDI file in another app yet.",
   snag: "**The same note can have different names in two editors.** Helio labels MIDI note 72 as C5, which can sit an octave off from another editor’s octave numbering.",
   comparison: "Features",
   tradeoff:

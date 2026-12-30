@@ -93,8 +93,8 @@
       "t": "La plantilla Open Studio Handbook en WordCraft 0.21.0. Hacer clic en el encabezado Why share a studio? y elegir Center align centra el encabezado en la página, y luego hacer clic en Left align lo devuelve al margen izquierdo. Un último clic coloca el cursor de nuevo en el título."
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer abrió y guardó documentos largos con ilustraciones más rápido, mientras que WordCraft fue el más rápido al reemplazar texto en todo un borrador.** Esa edición tardó más de cinco minutos en ONLYOFFICE y solo unos segundos en Word y los otros dos editores."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer abrió un documento ilustrado larguísimo y reemplazó el texto antes que nadie, y WordCraft lo guardó un poco antes.** Reemplazar tardó más de un minuto y medio en ONLYOFFICE y más de veinte segundos en GenOffice Docs, frente a un segundo y medio aproximadamente en Word y WordCraft."
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**Es para que escriba una persona cada vez.** Conserva Word si necesitas editar en equipo o ejecutar macros de Word."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**Guarda una copia antes de recargar.** En WordCraft 0.21.0 en la web, AutoSave estaba desactivado. Aceptamos la advertencia del navegador y perdimos nuestra edición no guardada. No hay un historial de versiones al que recurrir."
+      "h": "04a4678c3b89",
+      "t": "**Guarda una copia antes de recargar.** En WordCraft en la web, AutoSave estaba desactivado. Aceptamos la advertencia del navegador y perdimos nuestra edición no guardada. No hay un historial de versiones al que recurrir."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

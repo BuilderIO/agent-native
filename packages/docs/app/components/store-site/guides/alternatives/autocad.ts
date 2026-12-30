@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "**You can keep the drawing and still lose parts of the sheets you need to print.** What will your client get when you switch from AutoCAD?",
+  lead: "You can keep the drawing and still **lose parts of the sheets** you need to print. What will your client get when you switch from AutoCAD?",
   quickTake:
     "Use **CADCraft** for DXF plans you deliver as PDFs. It’s still pre-alpha.\nKeep **AutoCAD** if a client needs an editable drawing back.",
   overview:

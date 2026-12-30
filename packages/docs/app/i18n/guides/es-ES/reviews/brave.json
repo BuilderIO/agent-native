@@ -77,8 +77,8 @@
       "t": "**Puedes sincronizar el teléfono sin una cuenta.** Instala Brave allí y vincula tus dispositivos con un código privado. Brave afirma que así se sincronizan los marcadores, las contraseñas y las pestañas abiertas."
     },
     "rev:brave:v.bad[0]": {
-      "h": "3219ab53938d",
-      "t": "**Puede que sigas viendo anuncios en la página de inicio.** Su monedero de criptomonedas y su programa de recompensas permanecen desactivados salvo que los actives."
+      "h": "89142420602c",
+      "t": "**Puede que sigas viendo anuncios en la página de inicio.** Una persona dejó Brave por ese motivo. El monedero de criptomonedas y el programa de recompensas permanecen desactivados salvo que los actives."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -101,8 +101,8 @@
       "t": "Navegando por Lofoten en Brave y luego cambiando a vista dividida con Hallstatt y Matera lado a lado."
     },
     "rev:brave:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
+      "h": "84afbc615f21",
+      "t": "**Zen dibujó las miniaturas más rápido que Chrome y Brave.** Fue la mayor diferencia en tres páginas locales exigentes en macOS. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

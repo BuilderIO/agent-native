@@ -97,8 +97,8 @@
       "t": "Um boletim informativo com uma foto panorâmica de nebulosa no ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**O LibreOffice Writer abriu e salvou documentos longos com imagens mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto ao longo de um rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+      "h": "10b1b3eb7788",
+      "t": "**O LibreOffice Writer abriu um documento ilustrado muito longo e substituiu o texto nele mais cedo, e o WordCraft o salvou um pouco antes.** A substituição levou mais de um minuto e meio no ONLYOFFICE e mais de vinte segundos no GenOffice Docs, contra cerca de um segundo e meio no Word e no WordCraft."
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "Coedição ao vivo"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "Uma pessoa teve **dificuldade para estilizar palavras e frases individuais**."
+      "h": "caaf608d0dc3",
+      "t": "**Estilizar palavras e frases individuais pode ser frustrante.** Uma pessoa relatou dificuldades com isso."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

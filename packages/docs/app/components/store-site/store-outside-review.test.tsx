@@ -207,7 +207,8 @@ it("links StackEdit’s speed grade to its own test without changing the alterna
   const review = reviewFor("stackedit");
   assert.isDefined(review);
   const { score, trials, separateSpeedNotice } = reviewReport(review);
-  expect(score.performance).toBeCloseTo(20.2418, 3);
+  // oracle-change: Zettlr’s paste now waits for its warning icon, so StackEdit scores higher (Dec 30).
+  expect(score.performance).toBeCloseTo(33.7976, 3);
   expect(score.performanceHref).toBe("/apps/reviews/stackedit/#performance");
   expect(trials.map((trial) => trial.runs.map((run) => run.app))).toEqual([
     ["StackEdit", "Zettlr"],
@@ -223,6 +224,13 @@ it("links StackEdit’s speed grade to its own test without changing the alterna
   expect(html).toContain('id="performance"');
   expect(html).toContain("5,881");
   expect(html).toContain("294 tables");
+  // Zettlr’s paste time includes the wait for its warning icon.
+  expect(html).toContain("2.92 s");
+  // The Markdown copy lists every round, so the unfinished one shows as a lower bound.
+  const copy = buildReviewPages(guideScore, siteUrl).find(
+    (page) => page.path === review.path,
+  );
+  expect(copy?.markdown).toContain("> 2911.545, 2918.482, 2917.441");
   expect(html).not.toContain("couldn’t time every job fairly");
   for (const slug of ["typora", "notion"]) {
     const page = await loader({

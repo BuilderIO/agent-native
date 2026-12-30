@@ -5,7 +5,6 @@ import {
 } from "../../workflow-clips";
 import {
   clipSlide,
-  squooshFormatsLimits,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -312,14 +311,14 @@ export const squoosh: AppGuide = {
               label: "Squoosh",
               detail: "1,600 pixels wide, about 320 kB",
               ...clipSlide({
-                src: "/store-preview/guides/squoosh/resize-photo.mp4?v=9c42d58b0a",
+                src: "/store-preview/guides/squoosh/resize-photo.mp4?v=2fbb963320",
                 poster:
-                  "/store-preview/guides/squoosh/resize-photo.webp?v=3ab8d40221",
-                width: 1280,
+                  "/store-preview/guides/squoosh/resize-photo.webp?v=9e183434c4",
+                width: 884,
                 height: 800,
                 alt: "Turning on Resize and setting the lighthouse photo’s width to 1,600 pixels in Squoosh.",
               }),
-              width: 1280,
+              width: 884,
               height: 800,
             },
           ],
@@ -335,14 +334,14 @@ export const squoosh: AppGuide = {
               label: "Squoosh",
               detail: "Quality 50, 194 kB",
               ...clipSlide({
-                src: "/store-preview/guides/squoosh/lower-quality.mp4?v=6ab9e029aa",
+                src: "/store-preview/guides/squoosh/lower-quality.mp4?v=6661ee1680",
                 poster:
-                  "/store-preview/guides/squoosh/lower-quality.webp?v=6557750e2f",
-                width: 1280,
+                  "/store-preview/guides/squoosh/lower-quality.webp?v=41db03b652",
+                width: 884,
                 height: 800,
                 alt: "Lowering MozJPEG quality to 50 brings the estimated file size to 194 kB.",
               }),
-              width: 1280,
+              width: 884,
               height: 800,
             },
           ],
@@ -358,14 +357,14 @@ export const squoosh: AppGuide = {
               label: "Squoosh",
               detail: "Saving lighthouse-small.jpg",
               ...clipSlide({
-                src: "/store-preview/guides/squoosh/save-photo.mp4?v=07043a745b",
+                src: "/store-preview/guides/squoosh/save-photo.mp4?v=2037004bf0",
                 poster:
-                  "/store-preview/guides/squoosh/save-photo.webp?v=3d39a1053e",
-                width: 1280,
+                  "/store-preview/guides/squoosh/save-photo.webp?v=940e663254",
+                width: 1156,
                 height: 800,
                 alt: "Saving the smaller JPEG as lighthouse-small.jpg and checking it in Finder.",
               }),
-              width: 1280,
+              width: 1156,
               height: 800,
             },
           ],
@@ -413,7 +412,6 @@ export const squoosh: AppGuide = {
           ],
         },
       ],
-      clip: squooshFormatsLimits,
       credit: [
         {
           text: "Heceta Head Lighthouse",

@@ -93,8 +93,8 @@
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 배치되고, Left align을 클릭하면 왼쪽 여백으로 돌아갑니다. 마지막 클릭으로 커서가 제목으로 돌아갑니다."
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**긴 삽화 문서는 LibreOffice Writer가 가장 빠르게 열고 저장했고, 초안 전체의 텍스트 바꾸기는 WordCraft가 가장 빨랐습니다.** 이 편집은 ONLYOFFICE에서 5분 넘게 걸렸지만 Word와 나머지 두 편집기에서는 몇 초밖에 걸리지 않았습니다."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer가 매우 긴 그림 문서를 가장 먼저 열고 텍스트도 가장 먼저 바꿨으며, WordCraft는 저장이 조금 더 빨랐습니다.** 바꾸는 데 ONLYOFFICE에서는 1분 30초 넘게, GenOffice Docs에서는 20초 넘게 걸렸지만 Word와 WordCraft에서는 약 1.5초였습니다."
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**한 번에 한 명만 작성할 수 있습니다.** 함께 편집하거나 Word 매크로를 실행해야 한다면 Word를 계속 사용하세요."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**새로고침하기 전에 사본을 저장하세요.** 웹용 WordCraft 0.21.0에서는 AutoSave가 꺼져 있었습니다. 브라우저 경고를 수락하자 저장하지 않은 편집 내용이 사라졌습니다. 되돌아갈 수 있는 버전 기록도 없습니다."
+      "h": "04a4678c3b89",
+      "t": "**새로고침하기 전에 사본을 저장하세요.** 웹용 WordCraft에서는 AutoSave가 꺼져 있었습니다. 브라우저 경고를 수락하자 저장하지 않은 편집 내용이 사라졌습니다. 되돌아갈 수 있는 버전 기록도 없습니다."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "5263adff7a00",
-      "t": "**你的團隊是要一起撰寫投影片，還是需要讓現有簡報完全按照排練的效果播放？**"
+      "h": "f94059571021",
+      "t": "你的團隊是要一起撰寫投影片，還是需要讓現有簡報**完全按照排練的效果播放**？"
     },
     "alt:powerpoint:quickTake": {
       "h": "ab2c51c489b7",
@@ -793,8 +793,8 @@
       "t": "**Google Slides 將長簡報儲存為 PDF 的速度遠快於 DeckCraft。** 換成 PowerPoint 檔案時優勢反轉，DeckCraft 的儲存速度遠快於對方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "e484ecb53467",
-      "t": "我們在 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google Slides 的時間測於 2026 年 12 月 27 日，DeckCraft 測於 12 月 28 日，分別在兩台同型號的 Mac mini 上進行，兩台皆配備 M4 晶片與 16 GB 記憶體。\n\n兩款應用程式在 12 月 27 日都有執行，但當時 DeckCraft 使用的是開發者發布的版本。Get 安裝的是 Agent-Native 自行建置的版本，產生 PDF 只需約一半時間，因此我們改測該版本。為了比較兩台 Mac，我們先在第二台 Mac 上執行了一次開發者版本。它產生 PDF 花了 195.9 秒，第一台 Mac 為 196.7 秒，其餘兩項工作也相當接近。\n\nGoogle 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。在我們比較的頁面中，兩份 DeckCraft PDF 的圖片在 200% 縮放下看起來相同。Get 建置的版本使用較粗的字型，因此部分標籤會多換一行。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止，且每份計入的檔案都有 465 頁或 465 張投影片。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。我們進行了三輪測試，並因 Google 的時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%。DeckCraft 方面，PowerPoint 檔案為 12.2%，PDF 則低於 1%。"
+      "h": "a34fdc09cc17",
+      "t": "我們在 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google Slides 的時間測於 2026 年 12 月 27 日，DeckCraft 測於 12 月 28 日，分別在兩台同型號的 Mac mini 上進行，兩台皆配備 M4 晶片與 16 GB 記憶體。\n\n兩款應用程式在 12 月 27 日都有執行，但當時 DeckCraft 使用的是開發者發布的版本。Get 安裝的是 Agent-Native 自行建置的版本，產生 PDF 只需約一半時間，因此我們改測該版本。為了比較兩台 Mac，我們先在第二台 Mac 上執行了一次開發者版本。它產生 PDF 花了 195.9 秒，第一台 Mac 為 196.7 秒，其餘兩項工作也相當接近。\n\nGoogle 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。在我們比較的頁面中，兩份 DeckCraft PDF 的圖片在 200% 縮放下看起來相同。Get 建置的版本使用較粗的字型，因此部分標籤會多換一行。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止，且每份計入的檔案都有 465 頁或 465 張投影片。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。我們進行了三輪測試，並因 Google 的時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，Google 開啟檔案為 28.4%。DeckCraft 方面，PowerPoint 檔案為 12.2%，PDF 則低於 1%。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",

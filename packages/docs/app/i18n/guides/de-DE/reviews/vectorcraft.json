@@ -45,8 +45,8 @@
       "t": "**Sie können eine ganze Reihe von Logos in einer Datei zeichnen** und dabei mehrere Zeichenflächen, Verlaufsnetze und Bildnachzeichnen nutzen. VectorCraft bietet keine Links zur Kundenprüfung und kann nicht nach einer schriftlichen Beschreibung zeichnen."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**Wähle VectorCraft für deine eigenen Logos, Icons und Plakate, wenn du ein PDF oder ein SVG liefern kannst.** Seine Werkzeuge und Tastenkürzel fühlen sich Illustrator nahe an, und es hielt beim Öffnen einer großen Karte mit Illustrator Schritt, während es SVGs schneller speicherte.\n\n**Behalte Illustrator für bearbeitbare .ai-Dateien, Steuerungen für variable Schriften oder tägliche Tablet-Arbeit.** VectorCraft ist noch eine Alpha mit gemeldeten Abstürzen, ungleichmäßigen PDF-Strichen und SVG-Schriftfehlern.\n\nWenn du einen ausgereiften kostenlosen SVG-Editor mit mehrseitiger Unterstützung willst, ist Inkscape eine weitere Option."
+      "h": "34d39d0379ef",
+      "t": "**Wählen Sie VectorCraft für eigene Logos, Icons und Poster, wenn Sie ein PDF oder SVG abliefern können.** Werkzeuge und Tastenkürzel fühlen sich ähnlich wie in Illustrator an, und es speicherte SVGs schneller als Illustrator.\n\n**Bleiben Sie bei Illustrator für bearbeitbare .ai-Dateien, Steuerelemente für variable Schriften oder die tägliche Arbeit mit dem Tablet.** VectorCraft ist noch eine Alpha mit gemeldeten Abstürzen, ungleichmäßigen PDF-Konturen und SVG-Schriftfehlern.\n\nWenn Sie einen ausgereiften kostenlosen SVG-Editor mit Mehrseiten-Unterstützung möchten, ist Inkscape eine weitere Option."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -101,8 +101,8 @@
       "t": "Mitwirkende an VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "0c4e792f2332",
-      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "ac0421b46302",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

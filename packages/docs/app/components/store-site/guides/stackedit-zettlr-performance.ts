@@ -1,10 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Zettlr finished all three edits almost at once.** The biggest difference came when replacing a word thousands of times, where StackEdit took much longer to update the text and the formatted preview beside it, and to undo the change.";
+  "**StackEdit finished pasting sooner, but Zettlr was much quicker at replacing and undoing.** Zettlr showed the tables in about 0.23 s, though its paste took 2.92 s to finish, compared with 1.53 s in StackEdit. The biggest difference came when replacing a word thousands of times, where StackEdit took much longer to update the text and the formatted preview beside it, and to undo the change.";
 
 const method =
-  "On December 26, 2026, we ran StackEdit in Chrome and Zettlr 4.11.1 as a desktop app on the same Mac. We loaded StackEdit while signed out and went offline before editing. A script pasted the same Markdown document into each empty editor. We replaced every occurrence of Draft with Final, then undid that change. We timed each edit until the formatted text finished updating and checked the entire document afterwards. We ran three rounds, alternating which editor went first. The middle time counts.";
+  "On December 26, 2026, we ran StackEdit in Chrome and Zettlr 4.11.1 as a desktop app on the same Mac. We loaded StackEdit while signed out and went offline before editing. A script pasted the same Markdown document into each empty editor. We replaced every occurrence of Draft with Final, then undid that change. We timed each edit until the editor finished updating and checked the entire document afterwards. Pasting in Zettlr also brought up a warning icon in the margin, and we counted that wait: the icon was there in all three rounds, and our recording caught it arriving in two. We ran three rounds, alternating which editor went first. The middle time counts.";
 
 export const stackeditPerformance = {
   summary,
@@ -51,8 +51,10 @@ export const stackeditZettlrTrial: Trial = {
       tasks: [
         {
           task: "Paste the document",
-          ms: [238.865, 227.907, 214.166],
+          // Round 1 stopped recording before the warning icon appeared.
+          ms: [2911.545, 2918.482, 2917.441],
           rounds: [1, 2, 3],
+          moreThan: [1],
         },
         {
           task: "Replace a word in 5,881 places",

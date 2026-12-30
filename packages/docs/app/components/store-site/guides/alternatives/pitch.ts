@@ -11,7 +11,7 @@ export const pitchAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "**Will your team build the slides together or present a PowerPoint deck that needs to look exactly as it did before?**",
+  lead: "Will your team build the slides together or present a PowerPoint deck that needs to **look exactly as it did before**?",
   quickTake:
     "Choose **Pitch** for live team editing.\nUse **DeckCraft** to edit and send PowerPoint files for free.\nBuild with a coding agent in **Open Slide** to publish a new deck on your site.",
   overview:

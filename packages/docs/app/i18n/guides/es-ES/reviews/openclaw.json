@@ -41,8 +41,8 @@
       "t": "**La versión que instalas aquí desactiva las tareas programadas y las apps de chat; la descarga propia de OpenClaw incluye ambas.** Manus explica cómo editar presentaciones y sitios web en la app, pero en la guía de OpenClaw no aparece un editor comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "ef68ba2bdb75",
-      "t": "**Elige la descarga propia de OpenClaw para tareas recurrentes.** La edición de Agent-Native desactiva la programación de tareas. Los costes de los modelos alojados varían mucho según el modelo, desde unos 25¢ a la semana con un modelo económico hasta unos $500 en el primer día de un usuario con un modelo caro.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en suspensión** y no tienes otro ordenador que dejar encendido. Manus los ejecuta en la nube."
+      "h": "036585dc5dab",
+      "t": "**Elige la descarga propia de OpenClaw para tareas recurrentes.** La edición de Agent-Native desactiva la programación de tareas. Los costes de los modelos alojados varían mucho según el modelo, desde unos 25¢ a la semana con un modelo económico hasta unos $500 en el primer día de un usuario con un modelo caro.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en suspensión** y no tienes otro ordenador que dejar encendido. Manus ejecuta tus tareas en la nube."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6030b88f453a",
-      "t": "**你是更想保留现有的 Claude Code 自动化配置，还是为每个项目选择不同的模型？**"
+      "h": "c41d62034d4f",
+      "t": "你是更想保留现有的 **Claude Code 自动化**配置，还是为每个项目选择不同的模型？"
     },
     "alt:claude-code:quickTake": {
       "h": "e91f110b5c9f",

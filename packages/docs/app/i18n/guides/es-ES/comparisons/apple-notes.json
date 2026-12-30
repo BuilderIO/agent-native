@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "995d698d1654",
-      "t": "**Apple Notes puede encontrar el nombre de una tienda dentro de un recibo escaneado.** Sacar las notas en Markdown requiere una exportación por nota."
+      "h": "5b18c5d8aaab",
+      "t": "Apple Notes puede encontrar **el nombre de una tienda dentro de un recibo escaneado**. Sacar las notas en Markdown requiere una exportación por nota."
     },
     "alt:apple-notes:quickTake": {
       "h": "c4f5cb92d65d",

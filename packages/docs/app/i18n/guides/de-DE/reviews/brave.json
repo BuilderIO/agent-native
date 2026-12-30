@@ -77,8 +77,8 @@
       "t": "**Ihr Smartphone lässt sich auch ohne Konto synchronisieren.** Installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Code. Laut Brave werden so Lesezeichen, Passwörter und offene Tabs synchronisiert."
     },
     "rev:brave:v.bad[0]": {
-      "h": "3219ab53938d",
-      "t": "**Auf der Startseite siehst du möglicherweise trotzdem Werbung.** Krypto-Wallet und Belohnungsprogramm bleiben ausgeschaltet, solange du sie nicht aktivierst."
+      "h": "89142420602c",
+      "t": "**Auf der Startseite siehst du möglicherweise trotzdem Werbung.** Eine Person hat Brave deswegen verlassen. Krypto-Wallet und Belohnungsprogramm bleiben ausgeschaltet, solange du sie nicht aktivierst."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -101,8 +101,8 @@
       "t": "Stöbern im Lofoten-Artikel in Brave, dann Wechsel in die geteilte Ansicht mit Hallstatt und Matera nebeneinander."
     },
     "rev:brave:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

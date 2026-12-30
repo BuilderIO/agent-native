@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "**Both free editors can warp a photo.** Neither can reopen your Pixelmator Pro project to change a layer.",
+  lead: "Both free editors can warp a photo. Neither can reopen your **Pixelmator Pro project** to change a layer.",
   quickTake:
     "Choose **Compositor** for quick touch-ups on an Apple silicon Mac.\nTry **PhotoCraft** if you also work on Windows or Linux.\nKeep **Pixelmator Pro** for your .pxd archive.",
   overview:
