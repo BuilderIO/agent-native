@@ -1328,7 +1328,7 @@ export const wordcraftTrackedChanges: StudyClip = {
 };
 
 export const photocraftBrushClip: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=16db9205f4",
+  src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=a86f9fb69d",
   poster:
     "/store-preview/guides/photocraft/photocraft-brush-clip.webp?v=b824ac6154",
   width: 1280,

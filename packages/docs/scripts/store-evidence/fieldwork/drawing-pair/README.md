@@ -20,7 +20,7 @@ Median times:
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Scores: VectorCraft A (100), Illustrator B (84.1) and SVG-Edit B (80.7), shown rounded. VectorCraft was fastest at saving. Nobody was fastest at opening, where Illustrator and VectorCraft were within 1%, or at turning the island black, where the two web apps can change places.
+Scores: VectorCraft A (100), Illustrator B (84.1) and SVG-Edit B (80.7), shown rounded. VectorCraft was fastest at saving. Nobody was fastest at turning the island black, where the two web apps can change places.
 
 ## Details
 
