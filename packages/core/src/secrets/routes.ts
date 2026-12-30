@@ -14,6 +14,7 @@ import {
   type H3Event,
 } from "h3";
 
+import { isPersonalCredentialScope } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -76,6 +77,8 @@ async function canMutateOrgScope(
 }
 import { listOAuthAccountsByOwner } from "../oauth-tokens/store.js";
 import {
+  isPersonalProviderKeyUseRestricted,
+  isPersonalProviderPolicyKey,
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
   resolvePersonalProviderKeySaveDenial,
 } from "../server/personal-provider-key-policy.js";
@@ -98,6 +101,7 @@ import {
   updateAppSecretUrlAllowlist,
   deleteAppSecret,
   last4,
+  listAppSecretSummaries,
   listAppSecretsForScope,
   readAppSecretMeta,
   type SecretMeta,
@@ -169,6 +173,14 @@ export interface SecretStatusPayload {
   managedHere?: boolean;
   overrides?: Exclude<SecretSource, "personal">;
   overriddenScope?: Exclude<SecretScope, "user">;
+  /** The value `overrides` names is the active organization's own, so `set-credential-choice` can switch to it. */
+  orgChoosable?: true;
+  /**
+   * The caller saved their own value, but the organization's answers instead:
+   * by their choice (`set-credential-choice` switches back), or because the
+   * organization restricts personal provider keys.
+   */
+  personalUnused?: "choice" | "policy";
   /** Last 4 chars — for api-key kind when status is "set" or "invalid". */
   last4?: string;
   /** Timestamp (ms) of the last write — when status is "set" or "invalid". */
@@ -279,6 +291,15 @@ export function createListSecretsHandler() {
       rejections = null;
     }
     const payload: SecretStatusPayload[] = [];
+    // Solo rows are read after the org's whatever the choice, so only `user`
+    // rows can be chosen over it.
+    let personalNames: Promise<Set<string>> | undefined;
+    const savedPersonally = async (key: string, email: string) => {
+      personalNames ??= listAppSecretSummaries("user", email).then(
+        (rows) => new Set(rows.map((row) => canonicalSecretKey(row.key))),
+      );
+      return (await personalNames).has(canonicalSecretKey(key));
+    };
     let sharedScopeAccess: Promise<boolean> | undefined;
     const canManageSharedScope = () =>
       (sharedScopeAccess ??= callerManagesSharedSecrets(event));
@@ -353,6 +374,23 @@ export function createListSecretsHandler() {
       base.effectiveScope = hit.scope;
       const meta = await readAppSecretMeta(hit);
       base.source = secretSource(hit.scope, meta);
+      if (
+        secret.scope === "user" &&
+        scopeId &&
+        !isPersonalCredentialScope(hit)
+      ) {
+        const ctx = await getSecretOrgContext(event);
+        if (ctx.orgId && (await savedPersonally(secret.key, scopeId))) {
+          const restricted =
+            isPersonalProviderPolicyKey(secret.key) &&
+            (await isPersonalProviderKeyUseRestricted({
+              email: scopeId,
+              orgId: ctx.orgId,
+              role: ctx.role,
+            }));
+          base.personalUnused = restricted ? "policy" : "choice";
+        }
+      }
       // Members see that a shared key is set, never its fingerprint, and
       // cannot rotate or delete it.
       if (hit.scope !== "user" && !(await canManageSharedScope())) {
@@ -375,6 +413,10 @@ export function createListSecretsHandler() {
         if (shared.value && shared.source && shared.source !== "env") {
           if (shared.source === "org" || shared.source === "workspace") {
             base.overriddenScope = shared.source;
+            const ctx = await getSecretOrgContext(event);
+            if (ctx.orgId && shared.scopeId === ctx.orgId) {
+              base.orgChoosable = true;
+            }
           }
           const sharedMeta = shared.scopeId
             ? await readAppSecretMeta({

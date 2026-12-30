@@ -1420,6 +1420,23 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "مطلوب",
   "secrets.searchKeys": "البحث عن مفاتيح...",
   "secrets.usePersonalKey": "استخدام مفتاح شخصي بدلاً من ذلك",
+  "credentialChoice.useOrgs": "استخدام الخاص بالمؤسسة",
+  "credentialChoice.useMine": "استخدام الخاص بي",
+  "credentialChoice.mineInUse": "يُستخدم بدلًا من مفتاح المؤسسة",
+  "credentialChoice.orgsInUse": "يُستخدم مفتاح المؤسسة بدلًا منه",
+  "credentialChoice.orgRowInUse": "يُستخدم بدلًا من مفتاحك الخاص",
+  "credentialChoice.orgRowMineInUse": "يُستخدم مفتاحك الخاص بدلًا منه",
+  "credentialChoice.secretsOrgsInUse":
+    "مفتاحك الشخصي محفوظ، لكن تُستخدم قيمة مساحة العمل بدلًا منه.",
+  "credentialChoice.secretsMineInUse":
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة مساحة العمل.",
+  "credentialChoice.secretsMineInUseVault":
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة Vault الخاصة بمساحة العمل.",
+  "credentialChoice.secretsOrgRequired":
+    "مفتاحك الشخصي محفوظ، لكن مسؤولي مؤسستك يشترطون أن يستخدم الجميع قيمة مساحة العمل.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "مفتاحك الشخصي محفوظ، لكن مسؤولي مؤسستك يشترطون أن يستخدم الجميع قيمة Vault لمساحة العمل.",
+  "credentialChoice.switchFailed": "تعذّر تبديل المفتاح",
   "secrets.testing": "جارٍ الاختبار…",
   "secrets.cannotCheckAlone": "لا يمكن التحقق من هذا المفتاح بمفرده",
   "selection.attached": "تم إرفاق {{formattedCount}} حرفًا من التحديد",
@@ -3567,6 +3584,7 @@ const messages: ToolkitAgentChatTranslation = {
     "متصل · {{space}}. يُستخدم بدلًا من اتصال المؤسسة.",
   "settingsModel.builderPersonalOverOrgPlain":
     "متصل. يُستخدم بدلًا من اتصال المؤسسة.",
+  "settingsModel.builderOrgOverPersonal": "متصل. يُستخدم اتصال المؤسسة بدلًا منه.",
   "settingsModel.builderUnknown": "تعذّر التحقق من اتصال Builder.io.",
   "settingsModel.cancel": "إلغاء",
   "settingsModel.change": "تغيير",

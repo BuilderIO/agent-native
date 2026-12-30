@@ -89,6 +89,8 @@ export interface ProviderKeyRow {
   modelCount: number | null;
   /** A member's personal key while personal API keys are restricted. */
   restricted: boolean;
+  /** With both keys saved: whether chats run on this one. */
+  inUse?: boolean;
 }
 
 export interface ProviderRows {
@@ -110,6 +112,7 @@ export function providerRows(
         modelCount:
           selectedModelsAt(models, entry.provider, "org")?.length ?? null,
         restricted: false,
+        ...(entry.inUse ? { inUse: entry.inUse === "org" } : {}),
       });
     }
     if (entry.personal) {
@@ -120,6 +123,7 @@ export function providerRows(
         modelCount:
           selectedModelsAt(models, entry.provider, "user")?.length ?? null,
         restricted: listing.personalKeysRestricted,
+        ...(entry.inUse ? { inUse: entry.inUse === "user" } : {}),
       });
     }
   }
@@ -145,8 +149,7 @@ export function addableProviders(
 
 /**
  * The saved key of `provider` the viewer may overwrite, or null. A rejected
- * key wins, then the personal one, which chats use before the
- * organization's.
+ * key wins, then the one chats run on.
  */
 export function replaceableKey(
   listing: ModelProvidersListing,
@@ -159,6 +162,12 @@ export function replaceableKey(
     listing.personalKeysRestricted ? null : entry.personal,
     listing.canManageOrg ? entry.org : null,
   ].filter((key): key is ModelProviderKey => key !== null);
+  if (entry.inUse) {
+    keys.sort(
+      (a, b) =>
+        Number(b.scope === entry.inUse) - Number(a.scope === entry.inUse),
+    );
+  }
   return (
     keys.find((key) => key.rejectedAt) ??
     (options.rejectedOnly ? null : (keys[0] ?? null))

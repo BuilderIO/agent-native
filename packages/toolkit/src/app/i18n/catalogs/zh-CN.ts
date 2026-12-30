@@ -1325,6 +1325,22 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "必填",
   "secrets.searchKeys": "搜索密钥...",
   "secrets.usePersonalKey": "改用个人密钥",
+  "credentialChoice.useOrgs": "使用组织的",
+  "credentialChoice.useMine": "使用我的",
+  "credentialChoice.mineInUse": "代替组织的密钥使用",
+  "credentialChoice.orgsInUse": "改为使用组织的密钥",
+  "credentialChoice.orgRowInUse": "代替你自己的密钥使用",
+  "credentialChoice.orgRowMineInUse": "改为使用你自己的密钥",
+  "credentialChoice.secretsOrgsInUse":
+    "你的个人密钥已保存，但改为使用工作区的值。",
+  "credentialChoice.secretsMineInUse": "此个人密钥代替工作区的值使用。",
+  "credentialChoice.secretsMineInUseVault":
+    "此个人密钥代替工作区 Vault 的值使用。",
+  "credentialChoice.secretsOrgRequired":
+    "你的个人密钥已保存，但你所在组织的管理员要求所有人使用工作区的值。",
+  "credentialChoice.secretsOrgRequiredVault":
+    "你的个人密钥已保存，但你所在组织的管理员要求所有人使用工作区 Vault 中的值。",
+  "credentialChoice.switchFailed": "无法切换密钥",
   "secrets.testing": "正在测试…",
   "secrets.cannotCheckAlone": "无法单独检查此密钥",
   "selection.attached": "已附加选中内容的 {{formattedCount}} 个字符",
@@ -3058,6 +3074,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.builderPersonalOverOrg":
     "已连接 · {{space}}。代替组织的连接使用。",
   "settingsModel.builderPersonalOverOrgPlain": "已连接。代替组织的连接使用。",
+  "settingsModel.builderOrgOverPersonal": "已连接。改为使用组织的连接。",
   "settingsModel.builderUnknown": "无法检查 Builder.io 连接。",
   "settingsModel.cancel": "取消",
   "settingsModel.change": "更改",

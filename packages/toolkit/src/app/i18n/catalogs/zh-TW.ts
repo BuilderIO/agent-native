@@ -1329,6 +1329,21 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "必填",
   "secrets.searchKeys": "搜尋金鑰...",
   "secrets.usePersonalKey": "改用個人金鑰",
+  "credentialChoice.useOrgs": "使用組織的",
+  "credentialChoice.useMine": "使用我的",
+  "credentialChoice.mineInUse": "取代組織的金鑰使用",
+  "credentialChoice.orgsInUse": "改用組織的金鑰",
+  "credentialChoice.orgRowInUse": "取代您自己的金鑰使用",
+  "credentialChoice.orgRowMineInUse": "改用您自己的金鑰",
+  "credentialChoice.secretsOrgsInUse": "您的個人金鑰已儲存，但改用工作區的值。",
+  "credentialChoice.secretsMineInUse": "此個人金鑰取代工作區的值使用。",
+  "credentialChoice.secretsMineInUseVault":
+    "此個人金鑰取代工作區 Vault 的值使用。",
+  "credentialChoice.secretsOrgRequired":
+    "您的個人金鑰已儲存，但您組織的管理員要求所有人使用工作區的值。",
+  "credentialChoice.secretsOrgRequiredVault":
+    "您的個人金鑰已儲存，但您組織的管理員要求所有人使用工作區 Vault 中的值。",
+  "credentialChoice.switchFailed": "無法切換金鑰",
   "secrets.testing": "測試中…",
   "secrets.cannotCheckAlone": "無法單獨檢查此金鑰",
   "selection.attached": "已附加所選內容的 {{formattedCount}} 個字元",
@@ -3073,6 +3088,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.builderPersonalOverOrg":
     "已連線 · {{space}}。取代組織的連線使用。",
   "settingsModel.builderPersonalOverOrgPlain": "已連線。取代組織的連線使用。",
+  "settingsModel.builderOrgOverPersonal": "已連線。改用組織的連線。",
   "settingsModel.builderUnknown": "無法檢查 Builder.io 連線。",
   "settingsModel.cancel": "取消",
   "settingsModel.change": "變更",

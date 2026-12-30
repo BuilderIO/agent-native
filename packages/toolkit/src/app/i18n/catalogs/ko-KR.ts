@@ -1411,6 +1411,23 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "필수",
   "secrets.searchKeys": "키 검색...",
   "secrets.usePersonalKey": "대신 개인 키 사용",
+  "credentialChoice.useOrgs": "조직의 것 사용",
+  "credentialChoice.useMine": "내 것 사용",
+  "credentialChoice.mineInUse": "조직 키 대신 사용됩니다",
+  "credentialChoice.orgsInUse": "대신 조직 키가 사용됩니다",
+  "credentialChoice.orgRowInUse": "내 키 대신 사용됩니다",
+  "credentialChoice.orgRowMineInUse": "대신 내 키가 사용됩니다",
+  "credentialChoice.secretsOrgsInUse":
+    "개인 키가 저장되어 있지만 대신 워크스페이스 값이 사용됩니다.",
+  "credentialChoice.secretsMineInUse":
+    "이 개인 키는 워크스페이스 값 대신 사용됩니다.",
+  "credentialChoice.secretsMineInUseVault":
+    "이 개인 키는 워크스페이스 Vault 값 대신 사용됩니다.",
+  "credentialChoice.secretsOrgRequired":
+    "개인 키가 저장되어 있지만 조직 관리자가 모두 워크스페이스 값을 사용하도록 요구합니다.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "개인 키가 저장되어 있지만 조직 관리자가 모두 워크스페이스 Vault 값을 사용하도록 요구합니다.",
+  "credentialChoice.switchFailed": "키를 전환하지 못했습니다",
   "secrets.testing": "테스트 중…",
   "secrets.cannotCheckAlone": "이 키는 단독으로 확인할 수 없습니다",
   "selection.attached": "선택한 내용의 {{formattedCount}}자가 첨부되었습니다",
@@ -3308,6 +3325,8 @@ const messages: ToolkitAgentChatTranslation = {
     "연결됨 · {{space}}. 조직 연결 대신 사용됩니다.",
   "settingsModel.builderPersonalOverOrgPlain":
     "연결됨. 조직 연결 대신 사용됩니다.",
+  "settingsModel.builderOrgOverPersonal":
+    "연결됨. 대신 조직 연결이 사용됩니다.",
   "settingsModel.builderUnknown": "Builder.io 연결을 확인할 수 없습니다.",
   "settingsModel.cancel": "취소",
   "settingsModel.change": "변경",

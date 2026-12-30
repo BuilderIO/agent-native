@@ -54,6 +54,7 @@ import {
 import { useLocation, useNavigate } from "react-router";
 
 import { ErrorRow, SettingsEmpty } from "../../resources/index.js";
+import { CredentialChoiceButton } from "../CredentialChoiceButton.js";
 import { DeferredBuilderConnectPopover } from "../deferred-builder-connect-popover.js";
 import { SettingsGroup, SettingsRow } from "../SettingsRow.js";
 import { useSettingsPageHeader, useSettingsShell } from "../shell/context.js";
@@ -83,6 +84,13 @@ import { RestrictKeysDialog } from "./RestrictKeysDialog.js";
 import { T3CodeRow } from "./T3CodeRow.js";
 
 const K = "agentChat.settingsModel.";
+const C = "agentChat.credentialChoice.";
+const BUILDER_CHOICE_KEY = "BUILDER_PRIVATE_KEY";
+
+function providerChoiceKey(provider: AgentProviderId): string {
+  const option = getAgentProviderOption(provider);
+  return option.key ?? option.endpointKey ?? provider;
+}
 // The row labels settings search already uses for these rows.
 const DEFAULT_MODEL_LABEL = "agentChat.settingsShell.search.defaultModel";
 const MAX_ITERATIONS_LABEL = "agentChat.settingsShell.search.maxIterations";
@@ -606,6 +614,9 @@ function BuilderRow({
     ? !!grant && !grant.needsReconnect
     : flow.configured;
   const orgConnected = !!flow.grants?.org && !flow.grants.org.needsReconnect;
+  // The org's workspace row has no grant. Over a working personal connection
+  // nothing else answers as "workspace": the solo row is read after both.
+  const workspaceInUse = flow.effective === "workspace";
   const space =
     flow.orgName &&
     (!hasOrganization ||
@@ -634,15 +645,25 @@ function BuilderRow({
         : t(`${K}builderOrgNotConnectedMember`);
   } else if (connected && restricted) {
     description = t(`${K}restrictedRow`);
+  } else if (connected && hasOrganization && (orgConnected || workspaceInUse)) {
+    const orgInUse = flow.effective === "org" || workspaceInUse;
+    description = (
+      <>
+        {orgInUse
+          ? t(`${K}builderOrgOverPersonal`)
+          : space
+            ? t(`${K}builderPersonalOverOrg`, { space })
+            : t(`${K}builderPersonalOverOrgPlain`)}{" "}
+        <CredentialChoiceButton
+          name={BUILDER_CHOICE_KEY}
+          use={orgInUse ? "personal" : "shared"}
+        />
+      </>
+    );
   } else if (connected) {
-    description =
-      hasOrganization && orgConnected
-        ? space
-          ? t(`${K}builderPersonalOverOrg`, { space })
-          : t(`${K}builderPersonalOverOrgPlain`)
-        : space
-          ? t(`${K}builderConnected`, { space })
-          : t(`${K}builderConnectedPlain`);
+    description = space
+      ? t(`${K}builderConnected`, { space })
+      : t(`${K}builderConnectedPlain`);
   } else {
     description = orgConnected
       ? t(`${K}builderPersonalInsteadOfOrg`)
@@ -779,6 +800,23 @@ function KeyProviderRow({
     const text = [...keyDetailParts(key), ...(count ? [count] : [])].join(
       " · ",
     );
+    const choice =
+      row.inUse === undefined ? null : key.scope === "user" ? (
+        <>
+          {" · "}
+          {t(row.inUse ? `${C}mineInUse` : `${C}orgsInUse`)}
+          {" · "}
+          <CredentialChoiceButton
+            name={providerChoiceKey(row.provider)}
+            use={row.inUse ? "shared" : "personal"}
+          />
+        </>
+      ) : (
+        <>
+          {" · "}
+          {t(row.inUse ? `${C}orgRowInUse` : `${C}orgRowMineInUse`)}
+        </>
+      );
     description =
       count === null && modelsLoading ? (
         // The description renders in a <p>, so the count's placeholder is inline.
@@ -789,9 +827,13 @@ function KeyProviderRow({
             data-model-count-loading=""
             className="skeleton-shimmer inline-block h-4 w-16 rounded-md bg-muted align-middle"
           />
+          {choice}
         </>
       ) : (
-        text
+        <>
+          {text}
+          {choice}
+        </>
       );
     if (canManage) {
       control = <RowButton onClick={onManage}>{t(`${K}manage`)}</RowButton>;

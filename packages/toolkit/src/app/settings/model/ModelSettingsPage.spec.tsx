@@ -476,6 +476,87 @@ describe("ModelSettingsPage", () => {
     expect(navigateMock).toHaveBeenCalledWith("integrations", "builder");
   });
 
+  it("says which of a member's two keys and connections chats run on, and switches", async () => {
+    state.listing = listing(
+      {},
+      {
+        anthropic: {
+          org: { scope: "org", updatedAt: 1 },
+          personal: { scope: "user", masked: "••••1234", updatedAt: 1 },
+          inUse: "org",
+        },
+      },
+    );
+    state.builder = builderFlow({
+      effective: "org",
+      grants: {
+        org: { connectedAt: 1, needsReconnect: false },
+        personal: { connectedAt: 2, needsReconnect: false },
+      },
+    });
+    callActionMock.mockResolvedValue({
+      key: "ANTHROPIC_API_KEY",
+      use: "personal",
+    });
+    await render();
+
+    const personal = row("provider-personal-anthropic");
+    expect(personal.textContent).toContain(
+      "The organization's key is used instead · Use mine",
+    );
+    expect(row("provider-org-anthropic").textContent).toContain(
+      "Used instead of your own key",
+    );
+    expect(row("provider-personal-builder").textContent).toContain(
+      "Connected. The organization's connection is used instead. Use mine",
+    );
+
+    const useMine = [...personal.querySelectorAll("button")].find(
+      (button) => button.textContent.trim() === "Use mine",
+    );
+    if (!useMine) throw new Error("No Use mine button");
+    await act(async () => useMine.click());
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "ANTHROPIC_API_KEY", use: "personal" },
+      { method: "POST" },
+    );
+  });
+
+  it("counts the organization's older Builder connection when it is the one in use", async () => {
+    state.listing = listing({}, {});
+    state.builder = builderFlow({
+      effective: "workspace",
+      grants: { personal: { connectedAt: 2, needsReconnect: false } },
+    });
+    await render();
+
+    expect(row("provider-personal-builder").textContent).toContain(
+      "Connected. The organization's connection is used instead. Use mine",
+    );
+  });
+
+  it("does not credit the organization for a member's own older connection", async () => {
+    state.listing = listing(
+      {},
+      {
+        anthropic: {
+          personal: { scope: "user", masked: "••••1234", updatedAt: 1 },
+        },
+      },
+    );
+    state.builder = builderFlow({
+      effective: "workspace",
+      grants: {},
+      canConnect: { org: false, personal: true },
+    });
+    await render();
+
+    expect(row("provider-personal-builder").textContent).not.toContain(
+      "organization",
+    );
+  });
+
   it("gives admins the organization key, the default select, and the restriction", async () => {
     state.listing = listing(
       { canManageOrg: true, canUpdateDefault: true },

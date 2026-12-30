@@ -1066,6 +1066,23 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "Obrigatório",
   "secrets.searchKeys": "Pesquisar chaves...",
   "secrets.usePersonalKey": "Usar uma chave pessoal",
+  "credentialChoice.useOrgs": "Usar a da organização",
+  "credentialChoice.useMine": "Usar a minha",
+  "credentialChoice.mineInUse": "Usada no lugar da chave da organização",
+  "credentialChoice.orgsInUse": "A chave da organização é usada no lugar",
+  "credentialChoice.orgRowInUse": "Usada no lugar da sua própria chave",
+  "credentialChoice.orgRowMineInUse": "Sua própria chave é usada no lugar",
+  "credentialChoice.secretsOrgsInUse":
+    "Sua chave pessoal está salva, mas o valor do espaço de trabalho é usado no lugar.",
+  "credentialChoice.secretsMineInUse":
+    "Esta chave pessoal é usada no lugar do valor do espaço de trabalho.",
+  "credentialChoice.secretsMineInUseVault":
+    "Esta chave pessoal é usada no lugar do valor do Vault do espaço de trabalho.",
+  "credentialChoice.secretsOrgRequired":
+    "Sua chave pessoal está salva, mas os administradores da sua organização exigem que todos usem o valor do espaço de trabalho.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Sua chave pessoal está salva, mas os administradores da sua organização exigem que todos usem o valor do Vault do espaço de trabalho.",
+  "credentialChoice.switchFailed": "Não foi possível trocar de chave",
   "secrets.testing": "Testando…",
   "secrets.cannotCheckAlone": "Esta chave não pode ser verificada isoladamente",
   "selection.attached": "{{formattedCount}} caracteres da seleção anexados",
@@ -3560,6 +3577,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Conectado · {{space}}. Usado no lugar da conexão da organização.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Conectado. Usado no lugar da conexão da organização.",
+  "settingsModel.builderOrgOverPersonal":
+    "Conectado. A conexão da organização é usada no lugar.",
   "settingsModel.builderUnknown":
     "Não foi possível verificar a conexão com o Builder.io.",
   "settingsModel.cancel": "Cancelar",
