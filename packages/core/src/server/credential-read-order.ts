@@ -7,6 +7,7 @@ import {
   getUserSettingEntry,
   mutateUserSetting,
 } from "../settings/user-settings.js";
+import { invalidateAgentEngineStatusCache } from "./agent-engine-status-cache.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { readOrgMemberRole } from "./personal-provider-key-policy.js";
 import { getRequestContext } from "./request-context.js";
@@ -219,6 +220,7 @@ export async function writeCredentialChoice(input: {
     });
   } finally {
     forgetRequestAnswer(email, orgId);
+    invalidateAgentEngineStatusCache();
   }
 }
 

@@ -37,6 +37,10 @@ vi.mock("./builder-oauth.js", () => ({
 }));
 
 import {
+  getAgentEngineStatusCacheSizeForTests,
+  memoizeAgentEngineStatus,
+} from "./agent-engine-status-cache.js";
+import {
   orderCredentialScopes,
   readsSharedCredentialFirst,
   writeCredentialChoice,
@@ -163,6 +167,20 @@ describe("credential read order", () => {
       use: "personal",
     });
     expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["ACME_API_TOKEN"] });
+  });
+
+  it("drops cached agent engine status when a choice changes", async () => {
+    await memoizeAgentEngineStatus({ userEmail: EMAIL, orgId: "org-1" }, () =>
+      Promise.resolve("before"),
+    );
+    expect(getAgentEngineStatusCacheSizeForTests()).toBe(1);
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: "OPENAI_API_KEY",
+      use: "shared",
+    });
+    expect(getAgentEngineStatusCacheSizeForTests()).toBe(0);
   });
 
   it("makes one choice for a Builder.io connection's keys", async () => {
