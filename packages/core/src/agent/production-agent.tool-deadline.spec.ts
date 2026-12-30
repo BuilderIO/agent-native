@@ -5,7 +5,7 @@ import { defineAction, type ActionRunContext } from "../action.js";
 import {
   formatExistingTaskWaitInstruction,
   formatInputRequiredWaitInstruction,
-} from "../scripts/call-agent.js";
+} from "../scripts/call-agent-wait-instruction.js";
 import type { AgentChatEvent } from "../shared/agent-chat.js";
 import type { AgentEngine, EngineEvent } from "./engine/types.js";
 import {

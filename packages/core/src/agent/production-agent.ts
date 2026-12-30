@@ -182,7 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
-import { isPendingA2ATaskWaitResult } from "../scripts/call-agent.js";
+import { isPendingA2ATaskWaitResult } from "../scripts/call-agent-wait-instruction.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
