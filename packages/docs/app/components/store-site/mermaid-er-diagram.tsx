@@ -51,6 +51,7 @@ export default function MermaidEr() {
       <TaskStep
         title={t("store.howto.mermaidEr.connect")}
         src={media + "/step2"}
+        height={750}
         caption={t("store.howto.mermaidEr.connectCaption")}
       >
         <Text text={t("store.howto.mermaidEr.relationship")} />
