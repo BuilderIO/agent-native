@@ -10,7 +10,7 @@ This tests simple raster layers. It says nothing about keeping text, masks, effe
 
 ## How we timed it
 
-Both apps ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). PhotoCraft’s web edition ran locally in Google Chrome 159.0.8154.113. We timed exports in separate sessions on December 26 and alternated the opening order over five rounds on December 27. The middle time counts for each job. We set the Folder window to the same starting state before each PhotoCraft round.
+Both apps ran offline on Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). Openings ran on one Mac mini and exports on another, with the same Mac for both apps within each job. PhotoCraft’s web edition ran locally in Google Chrome 159.0.8154.113. We timed exports in separate sessions on December 26 and alternated the opening order over five rounds on December 27. The middle time counts for each job. We set the Folder window to the same starting state before each PhotoCraft round.
 
 - **Open the 604 MB PSD.** Timed from confirming the file in the picker through the last visible canvas redraw and a click on `Tile02` to confirm the editor responded, including PhotoCraft’s memory confirmation prompt.
 - **Export a full-size PNG.** Timed from the export command through the last change to the exported PNG file, excluding typing the file path and the five-second stability check.
@@ -27,7 +27,7 @@ Both apps ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS
 | PhotoCraft | Export a full-size PNG |  3331.6 |  3342.1 |  3291.5 |         |         | 3331.6 |
 | PhotoCraft | Write a layered PSD    |  3988.5 |  4384.8 |  4171.7 |         |         | 4171.7 |
 
-Compositor was faster on all three jobs. For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios.
+For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios.
 
 ## Opening, timed again on December 27
 

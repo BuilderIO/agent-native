@@ -89,8 +89,8 @@
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
     },
     "rev:compositor:perf": {
-      "h": "83e45d2b5490",
-      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.** Il a aussi enregistré un PSD avec calques un peu plus vite."
+      "h": "708138025df8",
+      "t": "Sur le même Mac pour chaque tâche, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

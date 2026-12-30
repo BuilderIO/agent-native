@@ -89,8 +89,8 @@
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
     },
     "rev:compositor:perf": {
-      "h": "83e45d2b5490",
-      "t": "在同一台 Mac 上，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。** 儲存分層 PSD 也略快一些。"
+      "h": "708138025df8",
+      "t": "在每項工作使用同一台 Mac 的情況下，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

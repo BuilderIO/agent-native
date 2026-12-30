@@ -89,8 +89,8 @@
       "t": "Foto de um lago alpino aberta no Compositor, com a barra de ferramentas e o painel Layers visíveis"
     },
     "rev:compositor:perf": {
-      "h": "83e45d2b5490",
-      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.** Ele também salvou um PSD com camadas um pouco mais rápido."
+      "h": "708138025df8",
+      "t": "No mesmo Mac em cada tarefa, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.**"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
