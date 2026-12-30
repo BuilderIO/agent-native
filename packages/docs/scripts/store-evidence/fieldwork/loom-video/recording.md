@@ -1,18 +1,22 @@
 # Browser recording on December 27, 2026
 
-## Both services online, December 27, 2026
+## Both services online, December 30, 2026
 
-We chose this setup for Loom’s grade before timing it. Clips is ours. Its editing grade still comes from the Cap comparison. Both online services ran in signed-in Chrome 159 tabs on one M4 Mac with 16 GB of memory and macOS 27.3. Upload measured 650 Mbps and download 834 Mbps. Loom started an automatic trial. We used only free-plan features.
+These results replace the December 27 run of this comparison. Clips is ours. Its editing grade still comes from the Cap comparison. Both online services ran in signed-in Chrome 159.0.8154.113 on one M4 Mac with 16 GB of memory and macOS 27.3, in a 1500 × 960 window. Upload measured 797 Mbps and download 724 Mbps. Loom was on the free plan during its trial, and we used only free-plan features. Clips ran on clips.agent-native.com (client build manifest-dfb34cf3.js). The automatic redirect to the beta site, which applies only to @builder.io accounts, was turned off.
 
-After practice we alternated the first app, starting with Loom. We recorded the same animated report without audio or camera. We timed Share to active recording including the countdown, Stop to the first moving frame including upload, processing and pressing Play, then opening the saved link in a fresh tab to playback. The 11.5 seconds of recording between actions were outside the timers. All ten videos played both times at 1500 × 966.
+We recorded the same animated report, about 12 seconds long, without audio or camera. We timed Share to active recording, Stop to the first moving frame of the saved recording on its recording page, including upload, processing and pressing Play, then opening the saved link in a fresh tab to playback. Stop was a click in both apps. Both apps count down before recording, and both start times include it. Before each timed recording and each reopening we closed that app’s tabs and opened a new one, without restarting Chrome. We ran three rounds: Loom first, then Clips first, then Loom first. The first try at round two was voided because a setup step failed, and we redid both apps’ round two before reading any time.
 
-| Job              | Loom (ms)                                                  | Hosted Clips (ms)                                           |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
-| Start            | 4925.395292,4830.609,4925.513458,4929.358542,4943.913417   | 4963.816458,4460.878458,4463.150542,4471.926167,5957.063917 |
-| Stop to playback | 5928.437458,4983.998583,6273.629583,5286.03725,5687.383458 | 6776.729,7418.494334,7545.478458,6367.028875,6915.5185      |
-| Reopen           | 1752.145,1769.49425,1821.853041,1816.472584,1678.914709    | 4049.699458,5637.668792,3516.96075,3568.804167,3067.915667  |
+Both apps make new recordings public by default. We set Loom’s to restricted before each recording. The signed-in owner played every recording. For Stop, Loom’s link was restricted and Clips’ was still public; for reopening, both were restricted. One more Clips take, restricted from the start, played after 4.76 s. It isn’t scored.
 
-The first three rounds gave Loom 97.49 and Clips 72.12. We added two rounds because the times varied. Using all five gives Loom 97.55 and Clips 75.97. The range divided by the median was 22.7% for Loom stopping and 33.5%, 17.0% and 72.0% for Clips starting, stopping and reopening. Clips reopened in 3.1 to 5.6 seconds. Dropping each round in turn gives Clips 73.6 to 77.1, spanning C and B.
+| Job              | Loom (ms)      | Hosted Clips (ms) |
+| ---------------- | -------------- | ----------------- |
+| Start            | 4798,4814,4766 | 4340,4480,4566    |
+| Stop to playback | 6924,5584,5624 | 4331,4826,4159    |
+| Reopen           | 1772,1990,1807 | 1164,1125,1440    |
+
+Loom scored 80.7 (B) and Clips 100 (A). Loom’s stop times varied by 24% of the middle time and Clips’ reopening times by 27%.
+
+The December 27 middle times were 4926 ms and 4472 ms to start, 5687 ms and 6916 ms from Stop, and 1769 ms and 3569 ms to reopen (Loom, then Clips). The two runs differ in more than the date. Stop was the Escape key then. That run’s script also waited for the reopened video to report its length before pressing Play, and Clips changed its recording page later that day. We can’t separate how much of the change in Clips’ times comes from each.
 
 ## Local Clips and online Loom, December 27, 2026
 
