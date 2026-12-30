@@ -1422,7 +1422,6 @@ export function EmailThread({
             subject: previewMessage.subject,
             from: previewMessage.from,
             date: previewMessage.date,
-            snippet: previewMessage.snippet,
             to: previewMessage.to,
           }}
         />
@@ -1920,7 +1919,6 @@ function ThreadLoadingState({
     subject: string;
     from: { name: string; email: string };
     date: string;
-    snippet: string;
     to: { name: string; email: string }[];
   };
 }) {
@@ -1988,12 +1986,7 @@ function ThreadLoadingState({
                   <div className="text-[12px] text-muted-foreground/50">
                     To: {preview.to.map((r) => r.name || r.email).join(", ")}
                   </div>
-                  <div className="space-y-2.5 pt-1">
-                    <p className="text-[13px] text-foreground/80 leading-relaxed">
-                      {preview.snippet}
-                    </p>
-                    <BodySkeleton />
-                  </div>
+                  <BodySkeleton />
                 </div>
               </div>
             </div>
