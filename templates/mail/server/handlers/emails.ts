@@ -902,11 +902,12 @@ export const getThreadMessages = defineEventHandler(async (event: H3Event) => {
         );
       }
       setMailAccountErrorsHeader(event, errors);
-      const labelMap = await getCachedLabelMap(accountTokens);
+      const labelMapPromise = getCachedLabelMap(accountTokens);
 
       for (const { email: acctEmail, accessToken } of candidateTokens) {
         try {
           const threadRes = await gmailGetThread(accessToken, threadId, "full");
+          const labelMap = await labelMapPromise;
           const messages = (threadRes.messages || []).map((m: any) =>
             gmailToEmailMessage(
               { ...m, _accountEmail: acctEmail },
