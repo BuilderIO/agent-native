@@ -8,6 +8,7 @@ const mockUpdateAppSecretUrlAllowlist = vi.fn();
 const mockDeleteAppSecret = vi.fn();
 const mockReadAppSecretMeta = vi.fn();
 const mockListAppSecretsForScope = vi.fn();
+const mockListAppSecretSummaries = vi.fn();
 const mockGetRequiredSecret = vi.fn();
 const mockListRequiredSecrets = vi.fn();
 const mockHasOAuthTokens = vi.fn();
@@ -69,6 +70,8 @@ vi.mock("./storage.js", () => ({
   readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
   listAppSecretsForScope: (...args: any[]) =>
     mockListAppSecretsForScope(...args),
+  listAppSecretSummaries: (...args: unknown[]) =>
+    mockListAppSecretSummaries(...args),
   last4: (value: string) => (value ? value.slice(-4) : ""),
   VAULT_SYNC_DESCRIPTION_PREFIX: "Synced from Dispatch vault:",
 }));
@@ -94,7 +97,7 @@ import {
 } from "./routes.js";
 
 function savePersonalRows(keys: string[]) {
-  mockListAppSecretsForScope.mockImplementation(
+  mockListAppSecretSummaries.mockImplementation(
     async (scope: string, scopeId: string) =>
       scope === "user" && scopeId === "alice+qa@example.com"
         ? keys.map((key) => ({ key, scope, scopeId }))
@@ -133,6 +136,7 @@ describe("secrets routes", () => {
     });
     mockReadAppSecretMeta.mockResolvedValue(null);
     mockListAppSecretsForScope.mockResolvedValue([]);
+    mockListAppSecretSummaries.mockReset().mockResolvedValue([]);
     mockReadProviderCredentialRejections.mockResolvedValue(new Map());
     mockGetOrgSetting.mockResolvedValue(null);
   });
@@ -1291,10 +1295,11 @@ describe("secrets routes", () => {
       result.map((entry: { personalUnused?: string }) => entry.personalUnused),
     ).toEqual(["choice", "choice"]);
     expect(
-      mockListAppSecretsForScope.mock.calls.filter(
+      mockListAppSecretSummaries.mock.calls.filter(
         ([scope]) => scope === "user",
       ),
     ).toHaveLength(1);
+    expect(mockListAppSecretsForScope).not.toHaveBeenCalled();
   });
 
   it("reports nothing unused without an active organization", async () => {

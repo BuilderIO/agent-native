@@ -101,6 +101,7 @@ import {
   updateAppSecretUrlAllowlist,
   deleteAppSecret,
   last4,
+  listAppSecretSummaries,
   listAppSecretsForScope,
   readAppSecretMeta,
   type SecretMeta,
@@ -294,7 +295,7 @@ export function createListSecretsHandler() {
     // rows can be chosen over it.
     let personalNames: Promise<Set<string>> | undefined;
     const savedPersonally = async (key: string, email: string) => {
-      personalNames ??= listAppSecretsForScope("user", email).then(
+      personalNames ??= listAppSecretSummaries("user", email).then(
         (rows) => new Set(rows.map((row) => canonicalSecretKey(row.key))),
       );
       return (await personalNames).has(canonicalSecretKey(key));
