@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { is, sql, Subquery, WithSubquery } from "drizzle-orm";
 import {
   getTableConfig,
+  isPgEnum,
   PgDatabase,
   PgDialect,
   PgTable,
@@ -49,7 +50,10 @@ import {
 } from "./pool-self-deadlock.js";
 import { getDbDependencies } from "./readiness.js";
 import { DEFAULT_DB_SCHEMA } from "./schema-name.js";
+import { SCHEMA_SNAPSHOT } from "./schema-snapshot.generated.js";
 import { isAppDbSchema, type AppDbSchema } from "./schema.js";
+
+const CORE_PUBLIC_TABLES: ReadonlySet<string> = new Set(SCHEMA_SNAPSHOT.tables);
 import { getSqlFragmentParameterOffsets, isSqlFragment } from "./sql.js";
 
 let _pgDrizzle: Promise<{ drizzle: any; postgres: any }> | undefined;
@@ -1065,13 +1069,28 @@ function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
   if (!firstDeclared) {
     if (configured !== DEFAULT_DB_SCHEMA) {
       for (const [key, value] of Object.entries(schemaObj)) {
-        if (!is(value, PgTable)) continue;
-        const config = getTableConfig(value);
-        const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
-        if (tableSchema !== configured) {
-          throw new Error(
-            `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
-          );
+        if (is(value, PgTable)) {
+          const config = getTableConfig(value);
+          const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+          // Core framework stores remain singletons in `public` even when an app opts into a dedicated schema.
+          if (
+            tableSchema === DEFAULT_DB_SCHEMA &&
+            CORE_PUBLIC_TABLES.has(config.name)
+          ) {
+            continue;
+          }
+          if (tableSchema !== configured) {
+            throw new Error(
+              `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
+            );
+          }
+        } else if (isPgEnum(value)) {
+          const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
+          if (enumSchema !== configured) {
+            throw new Error(
+              `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Define app enums with defineAppSchema("${configured}").enum(...).`,
+            );
+          }
         }
       }
     }
@@ -1086,13 +1105,21 @@ function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
 
   const expected = firstDeclared.schemaName;
   for (const [key, value] of Object.entries(schemaObj)) {
-    if (!is(value, PgTable)) continue;
-    const config = getTableConfig(value);
-    const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
-    if (tableSchema !== expected) {
-      throw new Error(
-        `Table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}", expected "${expected}". Define app tables with appSchema.table(...) or appSchema.createSharesTable(...) so all app tables stay in one schema.`,
-      );
+    if (is(value, PgTable)) {
+      const config = getTableConfig(value);
+      const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+      if (tableSchema !== expected) {
+        throw new Error(
+          `Table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}", expected "${expected}". Define app tables with appSchema.table(...) or appSchema.createSharesTable(...) so all app tables stay in one schema.`,
+        );
+      }
+    } else if (isPgEnum(value)) {
+      const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
+      if (enumSchema !== expected) {
+        throw new Error(
+          `Enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}", expected "${expected}". Define app enums with appSchema.enum(...) so all app types stay in one schema.`,
+        );
+      }
     }
   }
 

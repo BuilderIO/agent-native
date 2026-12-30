@@ -5,6 +5,7 @@ import path from "node:path";
 import { eq, inArray, is, sql, Subquery, WithSubquery } from "drizzle-orm";
 import {
   PgDialect,
+  pgEnum,
   pgTable,
   QueryBuilder,
   text,
@@ -2065,6 +2066,55 @@ describe("createGetDb app schema consistency guard", () => {
 
     await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
       /multiple distinct app postgresql schemas/i,
+    );
+  });
+
+  it("allows core framework public store tables when a dedicated schema is configured", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const chatThreads = pgTable("chat_threads", {
+      id: text("id").primaryKey(),
+    });
+    const privateIconAssets = pgTable("private_icon_assets", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb({ chatThreads, privateIconAssets });
+
+    await getDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects public pgEnum exports alongside defineAppSchema and accepts appSchema.enum", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const badStatus = pgEnum("status", ["open", "closed"]);
+    const badDb = createGetDb({ appSchema, forms, badStatus });
+
+    await expect(badDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /enum.*badStatus.*public.*expected "app_forms"/i,
+    );
+
+    const goodStatus = appSchema.enum("status", ["open", "closed"]);
+    const goodDb = createGetDb({ appSchema, forms, goodStatus });
+    await goodDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects public pgEnum exports when config specifies a dedicated schema without defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const status = pgEnum("status", ["open", "closed"]);
+    const getDb = createGetDb({ status });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*enum.*status.*public/i,
     );
   });
 });
