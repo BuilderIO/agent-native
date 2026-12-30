@@ -113,6 +113,7 @@ export const FormatSelect: Story = {
     );
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(await page.findByRole("option", { name: "OKLCH" }));
+    await expect(page.queryByRole("option", { name: "RGB" })).toBeNull();
     await expect(canvas.getByRole("textbox", { name: "Chroma" })).toHaveValue(
       "0.183",
     );

@@ -188,6 +188,34 @@ type PositionerProps = Pick<
   | "alignItemWithTrigger"
 >;
 
+const SelectPositionerElement = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<"div"> & { open: boolean }
+>(({ open, onFocusCapture, onBlurCapture, ...props }, ref) => {
+  const [focusWithin, setFocusWithin] = React.useState(false);
+  return (
+    <div
+      {...props}
+      ref={ref}
+      // Browsers reject aria-hidden around the focused element, and a closing list
+      // can keep focus until Base UI returns it, or for good with finalFocus={false}.
+      aria-hidden={(!open && !focusWithin) || undefined}
+      onFocusCapture={(event) => {
+        onFocusCapture?.(event);
+        setFocusWithin(true);
+      }}
+      onBlurCapture={(event) => {
+        onBlurCapture?.(event);
+        // A window losing focus blurs without a next target; the element stays focused.
+        const next =
+          event.relatedTarget ?? activeElementInRoot(event.currentTarget);
+        if (!event.currentTarget.contains(next)) setFocusWithin(false);
+      }}
+    />
+  );
+});
+SelectPositionerElement.displayName = "SelectPositionerElement";
+
 export type SelectPopupProps = Omit<BaseSelect.Popup.Props, "color"> &
   PositionerProps &
   SelectPopupOwnProps & {
@@ -225,6 +253,10 @@ const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(
           sideOffset={4}
           alignItemWithTrigger={alignItemWithTrigger}
           {...positioner}
+          // Base UI drops pointer input on close but stays mounted while fading out.
+          render={(positionerProps, { open }) => (
+            <SelectPositionerElement {...positionerProps} open={open} />
+          )}
         >
           <BaseSelect.Popup
             ref={ref}
