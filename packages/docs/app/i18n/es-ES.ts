@@ -218,6 +218,12 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "thread-compaction": {
+        task: "Elige qué recuerda tu agente",
+        workflow:
+          "Haz clic derecho en un hilo y elige Compaction → Loop. Cada turno empieza con la nota del hilo. Pulsa el icono de bucle para editarla. El historial completo sigue visible.",
+        alt: "El menú Compaction muestra Standard, Eager, Stateless y Loop, con Loop seleccionado.",
+      },
       "actual-budget-check-balances": {
         task: "Revisa una exportación de YNAB antes de importarla",
         workflow:
@@ -789,6 +795,7 @@ const esES = {
       },
     },
     modNames: {
+      "thread-compaction": "Modo de compactación de hilos",
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
@@ -1011,6 +1018,8 @@ const esES = {
       "storybook-viewport-bar": "Barra de vista adaptable",
     },
     modSummaries: {
+      "thread-compaction":
+        "Elige cuánto historial conserva cada hilo de T3 Code. Inicia cada ciclo con una nota breve.",
       "excalidraw-run-diagram":
         "Pulsa el botón de reproducción y sigue un pulso por las flechas del diagrama.",
       "mailspring-check-recipients":

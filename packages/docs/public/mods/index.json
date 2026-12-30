@@ -867,6 +867,22 @@
       "status": "desktop"
     },
     {
+      "id": "thread-compaction",
+      "app": "t3",
+      "title": "Thread Compaction Mode",
+      "summary": "Control how much history each thread keeps. Start each loop with a short handoff note.",
+      "url": "https://www.agent-native.com/apps/mods/thread-compaction/",
+      "status": "source",
+      "source": {
+        "id": "thread-compaction",
+        "version": 6,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "02bdbff7ec6f0b6377391fbbd100f769c84c1e524e9676a334eaacdd254aa27b",
+        "patch": "af109b8c0249a587bb6bb8b266bf142075312e8b45f762e4d42808db1ef32121",
+        "identity": "63be84d5315b76fb4439cb96305d9ff264661ae45f5fb1b3d498c840f9907f86"
+      }
+    },
+    {
       "id": "simple-sidebar",
       "app": "t3",
       "title": "Simple Sidebar",
@@ -3693,22 +3709,6 @@
         "manifest": "43d8bd55849b199d0491cd5dc4720adf17d37c26f6a2fb34ca28cbb9b52ff950",
         "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
         "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
-      }
-    },
-    {
-      "id": "thread-compaction",
-      "app": "t3",
-      "title": "Thread Compaction Mode",
-      "summary": "Per-thread Standard, Eager, Stateless, and opt-in Loop mode with a bounded replace-only Markdown note and Usage repeater scan.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
-      "status": "source",
-      "source": {
-        "id": "thread-compaction",
-        "version": 6,
-        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "02bdbff7ec6f0b6377391fbbd100f769c84c1e524e9676a334eaacdd254aa27b",
-        "patch": "af109b8c0249a587bb6bb8b266bf142075312e8b45f762e4d42808db1ef32121",
-        "identity": "63be84d5315b76fb4439cb96305d9ff264661ae45f5fb1b3d498c840f9907f86"
       }
     },
     {

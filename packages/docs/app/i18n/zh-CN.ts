@@ -172,6 +172,12 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "thread-compaction": {
+        task: "选择智能体记住的内容",
+        workflow:
+          "右键点击会话，选择 Compaction → Loop。每轮都会从会话笔记重新开始。点击循环图标可编辑笔记，完整记录仍可查看。",
+        alt: "Compaction 菜单列出 Standard、Eager、Stateless 和 Loop，已选中 Loop。",
+      },
       "actual-budget-check-balances": {
         task: "导入前检查 YNAB 导出文件",
         workflow:
@@ -728,6 +734,7 @@ const zhCN = {
       },
     },
     modNames: {
+      "thread-compaction": "会话压缩模式",
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
@@ -947,6 +954,8 @@ const zhCN = {
       "storybook-viewport-bar": "响应式视口工具栏",
     },
     modSummaries: {
+      "thread-compaction":
+        "为每个 T3 Code 会话设置保留的历史记录。每轮循环从简短的交接笔记开始。",
       "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",

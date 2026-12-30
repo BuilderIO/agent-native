@@ -191,6 +191,12 @@ const hiIN = {
     univerLimit:
       "Univer के इस संस्करण में Excel फ़ाइलों का आयात या निर्यात नहीं हो सकता।",
     modGuides: {
+      "thread-compaction": {
+        task: "चुनें कि एजेंट क्या याद रखे",
+        workflow:
+          "थ्रेड पर राइट क्लिक करें और Compaction → Loop चुनें। हर बार थ्रेड के नोट से नई शुरुआत होती है। नोट बदलने के लिए लूप आइकन पर क्लिक करें। पूरा इतिहास उपलब्ध रहता है।",
+        alt: "Compaction मेन्यू में Standard, Eager, Stateless और Loop में से Loop चुना गया है।",
+      },
       "actual-budget-check-balances": {
         task: "आयात से पहले YNAB एक्सपोर्ट जाँचें",
         workflow:
@@ -757,6 +763,7 @@ const hiIN = {
       },
     },
     modNames: {
+      "thread-compaction": "थ्रेड संक्षेपण मोड",
       "excalidraw-run-diagram": "डायग्राम चलाएँ",
       "drawdb-copy-join": "जॉइन कॉपी करें",
       "drawdb-find-unindexed-keys": "बिना इंडेक्स की कुंजियाँ खोजें",
@@ -976,6 +983,8 @@ const hiIN = {
       "storybook-viewport-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
     },
     modSummaries: {
+      "thread-compaction":
+        "तय करें कि हर T3 Code थ्रेड में कितना इतिहास रहे। हर लूप एक छोटे नोट से शुरू करें।",
       "excalidraw-run-diagram": "प्ले बटन दबाएँ और तीरों के साथ आगे बढ़ती रोशनी देखें।",
       "mailspring-check-recipients":
         "उन लोगों के लिए जिनके पास Mailspring पहले से इंस्टॉल है। भेजने से पहले देखें कि जवाब पूरे समूह को तो नहीं जा रहा और चाहें तो सिर्फ़ भेजने वाले को जवाब दें।",

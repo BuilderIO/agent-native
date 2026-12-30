@@ -289,7 +289,7 @@ Either way, you get a custom build of T3 Code with the mod applied.
 
 [![Staged Desktop demo. Clicking Get on Thread Compaction Mode shows progress, then a checkmark and Installed. Build time is compressed.](/videos/agentic-loops/12-desktop.png)](/videos/agentic-loops/12-desktop.mp4)
 
-[Check out the mod](https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction) and let me know what you think.
+[Check out the mod](https://www.agent-native.com/apps/mods/thread-compaction/) and let me know what you think.
 
 There are a bunch of other mods you can try, too.
 

@@ -217,6 +217,12 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "thread-compaction": {
+        task: "Bestimme, was dein Agent behält",
+        workflow:
+          "Klicke mit der rechten Maustaste auf einen Thread und wähle Compaction → Loop. Jeder Durchlauf beginnt mit der Notiz. Zum Bearbeiten klicke auf das Schleifensymbol. Der Verlauf bleibt sichtbar.",
+        alt: "Im Menü Compaction ist Loop neben Standard, Eager und Stateless ausgewählt.",
+      },
       "actual-budget-check-balances": {
         task: "Einen YNAB-Export vor dem Import prüfen",
         workflow:
@@ -788,6 +794,7 @@ const deDE = {
       },
     },
     modNames: {
+      "thread-compaction": "Komprimierungsmodus für Threads",
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
@@ -1008,6 +1015,8 @@ const deDE = {
       "storybook-viewport-bar": "Responsive-Viewport-Leiste",
     },
     modSummaries: {
+      "thread-compaction":
+        "Lege den Verlauf für jeden T3 Code-Thread fest. Starte jede Schleife mit einer kurzen Notiz.",
       "excalidraw-run-diagram":
         "Drücke auf die Wiedergabetaste und folge dem Impuls entlang der Pfeile.",
       "mailspring-check-recipients":

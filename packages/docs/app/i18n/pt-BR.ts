@@ -217,6 +217,12 @@ const ptBR = {
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
+      "thread-compaction": {
+        task: "Escolha o que o agente lembra",
+        workflow:
+          "Clique com o botão direito na conversa e escolha Compaction → Loop. Cada rodada começa com a nota da conversa. Clique no ícone de ciclo para editá-la. Todo o histórico continua visível.",
+        alt: "O menu Compaction mostra Standard, Eager, Stateless e Loop, com Loop selecionado.",
+      },
       "actual-budget-check-balances": {
         task: "Confira uma exportação do YNAB antes de importar",
         workflow:
@@ -787,6 +793,7 @@ const ptBR = {
       },
     },
     modNames: {
+      "thread-compaction": "Modo de compactação de conversas",
       "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
@@ -1008,6 +1015,8 @@ const ptBR = {
       "storybook-viewport-bar": "Barra de viewport responsiva",
     },
     modSummaries: {
+      "thread-compaction":
+        "Escolha quanto histórico manter em cada conversa do T3 Code. Inicie cada ciclo com uma nota curta.",
       "excalidraw-run-diagram":
         "Pressione o botão de reprodução e acompanhe um pulso pelas setas do diagrama.",
       "mailspring-check-recipients":

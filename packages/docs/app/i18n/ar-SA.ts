@@ -198,6 +198,12 @@ const arSA = {
     },
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
     modGuides: {
+      "thread-compaction": {
+        task: "اختر ما يتذكّره الوكيل",
+        workflow:
+          "انقر بزر الفأرة الأيمن على المحادثة واختر Loop من قائمة Compaction. تبدأ كل دورة بملاحظة المحادثة. انقر على رمز الحلقة لتعديلها. يبقى السجل الكامل متاحًا.",
+        alt: "تعرض قائمة Compaction الخيارات Standard وEager وStateless وLoop مع تحديد Loop.",
+      },
       "actual-budget-check-balances": {
         task: "افحص ملف YNAB المُصدَّر قبل استيراده",
         workflow:
@@ -766,6 +772,7 @@ const arSA = {
       },
     },
     modNames: {
+      "thread-compaction": "وضع ضغط المحادثات",
       "excalidraw-run-diagram": "تشغيل المخطط",
       "drawdb-copy-join": "نسخ الربط",
       "drawdb-find-unindexed-keys": "العثور على مفاتيح بلا فهرس",
@@ -985,6 +992,8 @@ const arSA = {
       "storybook-viewport-bar": "شريط عرض الاستجابة",
     },
     modSummaries: {
+      "thread-compaction":
+        "حدّد مقدار السجل المحفوظ لكل محادثة في T3 Code. ابدأ كل دورة بملاحظة قصيرة.",
       "excalidraw-run-diagram":
         "اضغط على زر التشغيل لتتبّع نبضة تسير مع أسهم المخطط.",
       "mailspring-check-recipients":
