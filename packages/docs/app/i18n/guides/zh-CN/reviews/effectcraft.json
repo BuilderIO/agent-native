@@ -485,8 +485,8 @@
       "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "a41b75d5c05d",
-      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。"
+      "h": "15d873120512",
+      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。不评分：早前对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三应用测试取代。我们没有记录原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

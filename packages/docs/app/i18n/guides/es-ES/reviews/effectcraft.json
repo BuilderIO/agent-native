@@ -485,8 +485,8 @@
       "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea."
     },
     "orig:after-effects:perf.limits": {
-      "h": "a41b75d5c05d",
-      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos."
+      "h": "15d873120512",
+      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos. Sin puntuar: una prueba anterior de After Effects y la versión web de EffectCraft. Preparar los 300 fotogramas para una reproducción fluida llevó 9,36 y 12,83 segundos. Mostrar 8 fotogramas a resolución completa llevó 1,15 y 3,15 segundos. La sustituyó la prueba de tres apps con HyperFrames. No anotamos el motivo."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

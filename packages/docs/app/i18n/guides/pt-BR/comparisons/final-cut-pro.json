@@ -657,8 +657,8 @@
       "t": "Cronometramos o Final Cut Pro 13.0.1, o Kdenlive 26.12.0, o app para Mac do FilmCraft 0.21.1 e o Shotcut 26.11.15 nos dias 27 e 28 de dezembro de 2026, em uma única sessão no mesmo MacBook Pro (M5 Pro, 18 núcleos, 48 GB de memória, macOS 27.2). Cada um fez três rodadas, revezando-se, e vale o tempo do meio. Cada app recebe um décimo de segundo por tarefa sem desconto, nos saltos um décimo por salto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai da confirmação da troca para uma edição de dez minutos até tudo parar de mudar na tela, com o app já aberto. O Final Cut Pro precisou de três ações para isso e os outros de uma, e nossas pausas entre as ações não contam. Nos saltos, clicamos nos mesmos oito pontos da linha do tempo e somamos as oito esperas, cada uma até a imagem final aparecer. A exportação é uma edição separada de um minuto em 1080p a 25 quadros por segundo em ProRes 422 Proxy com som estéreo. Ela termina quando o arquivo pronto muda pela última vez. As edições usam os mesmos arquivos de origem, um título e música."
     },
     "orig:final-cut-pro:perf.limits": {
-      "h": "b3d73df6a892",
-      "t": "O Kdenlive fechou duas vezes enquanto preparávamos o teste. O Shotcut fechou duas vezes durante a preparação e uma vez durante uma gravação que depois repetimos. Nenhum tempo contado foi afetado. Não sabemos se a causa foram os apps ou nossa ferramenta de teste. O Shotcut parou de fechar quando a ferramenta deixou de examinar sua janela de arquivos. Os quatro mostravam a imagem no mesmo tamanho. Conferimos duração, formato, título e som dos 12 arquivos exportados, mas não comparamos a qualidade da imagem."
+      "h": "8abc48faf483",
+      "t": "O Kdenlive fechou duas vezes enquanto preparávamos o teste. O Shotcut fechou duas vezes durante a preparação e uma vez durante uma gravação que depois repetimos. Nenhum tempo contado foi afetado. Não sabemos se a causa foram os apps ou nossa ferramenta de teste. O Shotcut parou de fechar quando a ferramenta deixou de examinar sua janela de arquivos. Os quatro mostravam a imagem no mesmo tamanho. Conferimos duração, formato, título e som dos 12 arquivos exportados, mas não comparamos a qualidade da imagem. Não avaliado: um teste anterior exportou um filme de cinco minutos. O Final Cut Pro levou 42,8 segundos, o Kdenlive 98,7, o app do FilmCraft para Mac 99,8 e o Shotcut 186,1. A exportação de um minuto, em outra configuração, o substituiu; por isso, não compare os dois conjuntos de tempos. Não registramos o motivo."
     },
     "orig:final-cut-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -673,8 +673,8 @@
       "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Olhe para o Kdenlive se você filma com várias câmeras no Windows ou Linux.** Clique em um ângulo durante a reprodução para cortar para ele. Os dois cortes que fizemos no Mac permaneceram no MP4 exportado.\n\n**Escolha o Shotcut para uma edição de câmera única com legendas.** Mova o indicador de reprodução para o início antes de importar um arquivo SRT. Isso manteve nossos tempos de legenda intactos. Com o indicador em 10 segundos, cada legenda avançou 10 segundos.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
-      "h": "dc553e8a87de",
-      "t": "22 de dezembro de 2026 · Três rodadas cada no Final Cut Pro 13.0.1, Kdenlive 26.12.0 e Shotcut 26.11.15 em um MacBook Pro M5 Pro."
+      "h": "524dd7a7a861",
+      "t": "22 de dezembro de 2026 · Três rodadas em cada um: Final Cut Pro 13.0.1, Kdenlive 26.12.0, o app FilmCraft 0.21.1 para Mac e Shotcut 26.11.15 em um MacBook Pro M5 Pro."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -853,20 +853,20 @@
       "t": "**O Final Cut Pro exporta muito mais rápido que os editores gratuitos.**\n\nO FilmCraft foi o mais rápido para abrir um projeto longo e para navegar por ele."
     },
     "cmp:final-cut-pro:trial.method": {
-      "h": "bc658f622c70",
-      "t": "Cronometramos o Final Cut Pro 13.0.1, o Kdenlive 26.12.0, o app para Mac do FilmCraft 0.21.1 e o Shotcut 26.11.15 nos dias 27 e 28 de dezembro de 2026, em uma única sessão no mesmo MacBook Pro (M5 Pro, 18 núcleos, 48 GB de memória, macOS 27.2). Cada um fez três rodadas, revezando-se, e vale o tempo do meio. Cada app recebe um décimo de segundo por tarefa sem desconto, nos saltos um décimo por salto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai da confirmação da troca para uma edição de dez minutos até tudo parar de mudar na tela, com o app já aberto. O Final Cut Pro precisou de três ações para isso e os outros de uma, e nossas pausas entre as ações não contam. Nos saltos, clicamos nos mesmos oito pontos da linha do tempo e somamos as oito esperas, cada uma até a imagem final aparecer. A exportação é uma edição separada de um minuto em 1080p a 25 quadros por segundo em ProRes 422 Proxy com som estéreo. Ela termina quando o arquivo pronto muda pela última vez. As edições usam os mesmos arquivos de origem, um título e música. O Kdenlive fechou duas vezes enquanto preparávamos o teste. O Shotcut fechou duas vezes durante a preparação e uma vez durante uma gravação que depois repetimos. Nenhum tempo contado foi afetado. Não sabemos se a causa foram os apps ou nossa ferramenta de teste. O Shotcut parou de fechar quando a ferramenta deixou de examinar sua janela de arquivos. Os quatro mostravam a imagem no mesmo tamanho. Conferimos duração, formato, título e som dos 12 arquivos exportados, mas não comparamos a qualidade da imagem."
+      "h": "8c272ce7694a",
+      "t": "Cronometramos o Final Cut Pro 13.0.1, o Kdenlive 26.12.0, o app para Mac do FilmCraft 0.21.1 e o Shotcut 26.11.15 nos dias 27 e 28 de dezembro de 2026, em uma única sessão no mesmo MacBook Pro (M5 Pro, 18 núcleos, 48 GB de memória, macOS 27.2). Cada um fez três rodadas, revezando-se, e vale o tempo do meio. Cada app recebe um décimo de segundo por tarefa sem desconto, nos saltos um décimo por salto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai da confirmação da troca para uma edição de dez minutos até tudo parar de mudar na tela, com o app já aberto. O Final Cut Pro precisou de três ações para isso e os outros de uma, e nossas pausas entre as ações não contam. Nos saltos, clicamos nos mesmos oito pontos da linha do tempo e somamos as oito esperas, cada uma até a imagem final aparecer. A exportação é uma edição separada de um minuto em 1080p a 25 quadros por segundo em ProRes 422 Proxy com som estéreo. Ela termina quando o arquivo pronto muda pela última vez. As edições usam os mesmos arquivos de origem, um título e música. O Kdenlive fechou duas vezes enquanto preparávamos o teste. O Shotcut fechou duas vezes durante a preparação e uma vez durante uma gravação que depois repetimos. Nenhum tempo contado foi afetado. Não sabemos se a causa foram os apps ou nossa ferramenta de teste. O Shotcut parou de fechar quando a ferramenta deixou de examinar sua janela de arquivos. Os quatro mostravam a imagem no mesmo tamanho. Conferimos duração, formato, título e som dos 12 arquivos exportados, mas não comparamos a qualidade da imagem. Não avaliado: um teste anterior exportou um filme de cinco minutos. O Final Cut Pro levou 42,8 segundos, o Kdenlive 98,7, o app do FilmCraft para Mac 99,8 e o Shotcut 186,1. A exportação de um minuto, em outra configuração, o substituiu; por isso, não compare os dois conjuntos de tempos. Não registramos o motivo."
     },
     "cmp:final-cut-pro:add[0].metric": {
       "h": "ae8e2f2db3fc",
       "t": "Exportação de um filme pronto"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "eff4901a8155",
-      "t": "**O Final Cut Pro é muito mais rápido para exportar** que o Kdenlive e o Shotcut."
+      "h": "193d980d0be4",
+      "t": "**Não avaliado.** O Final Cut Pro exportou um filme de cinco minutos bem antes do Kdenlive, do app do FilmCraft para Mac e do Shotcut."
     },
     "cmp:final-cut-pro:add[0].method": {
-      "h": "dc553e8a87de",
-      "t": "22 de dezembro de 2026 · Três rodadas em cada app: Final Cut Pro 13.0.1, Kdenlive 26.12.0 e Shotcut 26.11.15, em um MacBook Pro M5 Pro."
+      "h": "524dd7a7a861",
+      "t": "22 de dezembro de 2026 · Três rodadas em cada um: Final Cut Pro 13.0.1, Kdenlive 26.12.0, o app FilmCraft 0.21.1 para Mac e Shotcut 26.11.15 em um MacBook Pro M5 Pro."
     },
     "cmp:final-cut-pro:qa[0][0]": {
       "h": "dbf144416fe8",

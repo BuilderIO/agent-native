@@ -247,6 +247,18 @@ export function EditorPerformance({
           showAll
           taskLabels={taskLabels}
         />
+        {extras.map(
+          (extra) =>
+            !gradedExtras.includes(extra) &&
+            extra.timesNote && (
+              <p
+                key={extra.source}
+                className="mt-4 mb-0 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]"
+              >
+                {extra.timesNote}
+              </p>
+            ),
+        )}
         {gradedExtras.map((extra) => {
           const extraNames = extra.runs.map((r) => r.app);
           return (
