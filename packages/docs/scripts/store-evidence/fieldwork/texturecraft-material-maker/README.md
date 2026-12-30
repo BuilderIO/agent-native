@@ -35,8 +35,10 @@ Scores (`0.10 s` grace per job, geometric mean of ratios, `100 / gm`): **ArmorPa
   - ArmorPaint spreads: Job 1 `91.6 ms` (`5.7%`, `1605.5` to `1697.1 ms`), Job 2 `14.4 ms` (`0.6%`, `2540.8` to `2555.2 ms`), Job 3 `3.7 ms` (`0.1%`, `2627.0` to `2630.7 ms`).
   - Leave-one-round-out across all 8 single-round drops (3 ArmorPaint drops + 5 TextureCraft/Material Maker drops): ArmorPaint stays **A** (`94.18` to `94.20`), TextureCraft stays **C** (`67.74` to `68.34`), and Material Maker stays **D** (`19.51` to `19.68`). Zero rank or letter changes.
 
+The Linux times came from two identical machines, and we kept no screen recordings of them.
+
 ## Mac check, December 30, 2026
 
-On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake, so it wrote no ambient occlusion map. Only the bake was tried. Export wasn’t run.
+On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake at default settings, so it wrote no ambient occlusion map. Only the bake was tried. Export wasn’t run.
 
 We also timed ArmorPaint, built from tag 26.11, and TextureCraft 0.7.4 on an M4 Mac with macOS 26.6.2 on December 30, 2026, with matched bake settings. These times aren’t graded. The middle of three times for opening, baking and exporting was 0.56, 1.99 and 1.06 seconds in ArmorPaint, and 1.27, 9.98 and 0.64 seconds in TextureCraft. They don’t change any grade.
