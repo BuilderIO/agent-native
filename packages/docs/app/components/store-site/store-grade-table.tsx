@@ -33,7 +33,6 @@ import {
   appValues,
   gradeColumns,
   gradeCoverage,
-  isRetiming,
   gradeText,
   originalValues,
   overallValue,
