@@ -581,12 +581,12 @@
       "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "orig:vs-code:perf.scope": {
-      "h": "cd6454198007",
-      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
+      "h": "f60543f8a999",
+      "t": "Trois tours par tâche · Mac · 30 décembre 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "20fe9bcc4dd1",
-      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
+      "h": "249260040329",
+      "t": "30 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait de juste avant le raccourci jusqu’à ce que l’écran affiche le résultat terminé et que le fichier enregistré cesse de changer, selon le dernier des deux. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres. Cursor était lancé avec son option qui saute l’écran de connexion du premier démarrage.\n\nCes temps remplacent notre test du 28 décembre."
     },
     "orig:vs-code:perf.limits": {
       "h": "cf3cd670fdbb",
@@ -933,8 +933,8 @@
       "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "cmp:vs-code:trial.method": {
-      "h": "20fe9bcc4dd1",
-      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
+      "h": "249260040329",
+      "t": "30 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait de juste avant le raccourci jusqu’à ce que l’écran affiche le résultat terminé et que le fichier enregistré cesse de changer, selon le dernier des deux. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres. Cursor était lancé avec son option qui saute l’écran de connexion du premier démarrage.\n\nCes temps remplacent notre test du 28 décembre."
     },
     "cmp:vs-code:qa[0][0]": {
       "h": "1811ca48bae4",
@@ -1033,12 +1033,12 @@
       "t": "**Zed met le code au premier plan et vous laisse choisir un agent d’IA, ou aucun.**"
     },
     "cmp:vs-code:trial.scope": {
-      "h": "cd6454198007",
-      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
+      "h": "f60543f8a999",
+      "t": "Trois tours par tâche · Mac · 30 décembre 2026"
     },
     "cmp:vs-code:trial.gn[Cursor]": {
-      "h": "35013409a37a",
-      "t": "Cursor a mis entre 9 % et 30 % de temps en plus que VS Code sur ces grosses modifications."
+      "h": "cbabbdf2012a",
+      "t": "Cursor a mis entre 8 % et 26 % de temps en plus que VS Code sur ces grosses modifications."
     },
     "cmp:vs-code:trial.gn[VS Code]": {
       "h": "4c0767947ab4",
