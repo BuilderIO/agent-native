@@ -10,20 +10,20 @@ Resize methods: Photoshop Automatic, Compositor "High quality", PhotoCraft Bicub
 
 ## Results in milliseconds
 
-| App | Job | R1 | R2 | R3 | R4 | R5 | Middle |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Photoshop | Open | 1038 | 1087 | 1071 | 1053 | 1054 | 1054 |
-| Photoshop | Export | 864 | 819 | 850 | – | – | 850 |
-| Photoshop | Resize | 467 | 450 | 453 | – | – | 453 |
-| Compositor | Open | 1463 | 1496 | 1449 | 1459 | 1443 | 1459 |
-| Compositor | Export | 769 | 763 | 756 | – | – | 763 |
-| Compositor | Resize | 699 | 700 | 700 | – | – | 700 |
-| PhotoCraft | Open | 2288 | 2189 | 2219 | 2219 | 2258 | 2219 |
-| PhotoCraft | Export | 2697 | 2670 | 2669 | – | – | 2670 |
-| PhotoCraft | Resize | 3814 | 3857 | 3848 | – | – | 3848 |
-| GIMP | Open | 3904 | 2969 | 3092 | 3111 | 3094 | 3094 |
-| GIMP | Export | 1697 | 1698 | 1697 | – | – | 1697 |
-| GIMP | Resize | 4957 | 4603 | 4562 | – | – | 4603 |
+| App        | Job    |   R1 |   R2 |   R3 |   R4 |   R5 | Middle |
+| ---------- | ------ | ---: | ---: | ---: | ---: | ---: | -----: |
+| Photoshop  | Open   | 1038 | 1087 | 1071 | 1053 | 1054 |   1054 |
+| Photoshop  | Export |  864 |  819 |  850 |    – |    – |    850 |
+| Photoshop  | Resize |  467 |  450 |  453 |    – |    – |    453 |
+| Compositor | Open   | 1463 | 1496 | 1449 | 1459 | 1443 |   1459 |
+| Compositor | Export |  769 |  763 |  756 |    – |    – |    763 |
+| Compositor | Resize |  699 |  700 |  700 |    – |    – |    700 |
+| PhotoCraft | Open   | 2288 | 2189 | 2219 | 2219 | 2258 |   2219 |
+| PhotoCraft | Export | 2697 | 2670 | 2669 |    – |    – |   2670 |
+| PhotoCraft | Resize | 3814 | 3857 | 3848 |    – |    – |   3848 |
+| GIMP       | Open   | 3904 | 2969 | 3092 | 3111 | 3094 |   3094 |
+| GIMP       | Export | 1697 | 1698 | 1697 |    – |    – |   1697 |
+| GIMP       | Resize | 4957 | 4603 | 4562 |    – |    – |   4603 |
 
 Grades: Photoshop A (100), Compositor B (85.49), PhotoCraft D (28.91), GIMP D (28.35).
 
