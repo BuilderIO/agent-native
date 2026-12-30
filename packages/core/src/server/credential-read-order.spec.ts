@@ -216,6 +216,17 @@ describe("credential read order", () => {
       "GOOGLE_CLIENT_SECRET",
       "GOOGLE_CLIENT_ID",
     ],
+    [
+      "a workspace OAuth client's fallback pairs",
+      "GITHUB_INTEGRATION_CLIENT_SECRET",
+      "GITHUB_CLIENT_ID",
+    ],
+    [
+      "a Salesforce consumer key and client secret",
+      "SALESFORCE_CONSUMER_KEY",
+      "SALESFORCE_CLIENT_SECRET",
+    ],
+    ["a workspace OAuth client", "SLACK_CLIENT_SECRET", "SLACK_CLIENT_ID"],
   ])("makes one choice for %s", async (_label, switched, sibling) => {
     mocks.settings.set(CHOICES, { shared: [] });
     await writeCredentialChoice({
