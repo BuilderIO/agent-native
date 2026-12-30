@@ -1,6 +1,6 @@
 # Substance 3D Designer, MaterialCraft and Material Maker on a Mac
 
-December 30, 2026 · Substance 3D Designer 16.1.2, MaterialCraft 0.5.0 (Mac app) and Material Maker 1.8 on one Mac mini with an M4 chip (Mac16,10), 16 GB of memory, macOS 26.6.2 and a 1920 × 1080 display, in one session. A ScreenCaptureKit recorder timed all three. The window was 1600 × 960, the Dock was hidden, and the inputs were the same files as in the December 28 run.
+December 30, 2026 · Substance 3D Designer 16.1.2, MaterialCraft 0.5.0 (Mac app) and Material Maker 1.8 on one Mac mini with an M4 chip (Mac16,10), 16 GB of memory, macOS 26.6.2 and a 1920 × 1080 display, in one session. A ScreenCaptureKit recorder timed all three. The window was 1600 × 960 and the Dock was hidden.
 
 ## Jobs
 
@@ -28,7 +28,7 @@ MaterialCraft and Designer used the shared graph with only the three nodes befor
 | Material Maker        | Change one value and update the color map |   154.4 |   156.5 |   147.0 |
 | Material Maker        | Export three 4096-pixel maps              | 10492.1 | 10443.3 | 10447.6 |
 
-Designer scores 83.0 (B), Material Maker 39.6 (D) and MaterialCraft 32.0 (D). Round 1 ran MaterialCraft, Material Maker, Designer; round 2 Material Maker, Designer, MaterialCraft; round 3 Designer, MaterialCraft, Material Maker, the same in every job.
+Designer scores 83.1 (B), Material Maker 39.6 (D) and MaterialCraft 32.0 (D). Round 1 ran MaterialCraft, Material Maker, Designer; round 2 Material Maker, Designer, MaterialCraft; round 3 Designer, MaterialCraft, Material Maker, the same in every job.
 
 ## Limits
 
