@@ -7,6 +7,7 @@ import {
   getUserSettingEntry,
   mutateUserSetting,
 } from "../settings/user-settings.js";
+import { invalidateAgentEngineStatusCache } from "./agent-engine-status-cache.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { readOrgMemberRole } from "./personal-provider-key-policy.js";
 import { getRequestContext } from "./request-context.js";
@@ -76,11 +77,17 @@ function choicesSettingKey(orgId: string): string {
   return `${CREDENTIAL_CHOICES_SETTING_PREFIX}${orgId}`;
 }
 
-function sharedNames(value: unknown): string[] {
+function sharedNames(value: unknown, orgId: string): string[] {
   const shared = (value as { shared?: unknown } | null)?.shared;
-  return Array.isArray(shared)
-    ? shared.filter((name): name is string => typeof name === "string")
-    : [];
+  if (
+    Array.isArray(shared) &&
+    shared.every((name): name is string => typeof name === "string")
+  ) {
+    return shared;
+  }
+  throw new Error(
+    `User setting ${choicesSettingKey(orgId)} is not { shared: string[] }.`,
+  );
 }
 
 const requestCache = requestScopedMap<Promise<Set<string>>>();
@@ -122,7 +129,10 @@ async function listPersonalCredentialNames(email: string): Promise<string[]> {
   return [...names].sort();
 }
 
-async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
+async function firstReadChoices(
+  email: string,
+  orgId: string,
+): Promise<string[]> {
   let role: string | null;
   try {
     role = await readOrgMemberRole(orgId, email);
@@ -130,23 +140,26 @@ async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
     if (!isMissingOrgMembersTable(error)) throw error;
     role = null;
   }
-  const seeded =
-    role === "owner" || role === "admin"
-      ? await listPersonalCredentialNames(email)
-      : [];
+  return role === "owner" || role === "admin"
+    ? listPersonalCredentialNames(email)
+    : [];
+}
+
+async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
+  const seeded = await firstReadChoices(email, orgId);
   const stored = await mutateUserSetting(
     email,
     choicesSettingKey(orgId),
     (current) => current ?? { shared: seeded },
   );
-  return new Set(sharedNames(stored));
+  return new Set(sharedNames(stored, orgId));
 }
 
 async function readChoices(email: string, orgId: string): Promise<Set<string>> {
   const entry = await getUserSettingEntry(email, choicesSettingKey(orgId));
-  if (entry.found) return new Set(sharedNames(entry.value));
+  if (entry.found) return new Set(sharedNames(entry.value, orgId));
   if (getRequestContext()?.a2aIdentityAssurance === "org-member") {
-    return new Set();
+    return new Set(await firstReadChoices(email, orgId));
   }
   return seedChoices(email, orgId);
 }
@@ -156,7 +169,7 @@ async function readChoices(email: string, orgId: string): Promise<Set<string>> {
  * credential is then the fallback. The first read records the choices: an
  * owner or admin, who ran on the organization's credentials first, gets every
  * credential they hold personally, anyone else none. A delegated request
- * records nothing and reads none. Throws when the choices cannot be read.
+ * gets that same answer without recording it. Throws when the choices cannot be read.
  */
 export async function readSharedCredentialChoices(
   orgId: string,
@@ -204,7 +217,7 @@ export async function writeCredentialChoice(input: {
   try {
     await readChoices(email, orgId);
     await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
-      const shared = new Set(sharedNames(current));
+      const shared = new Set(sharedNames(current, orgId));
       for (const name of names) {
         if (input.use === "shared") shared.add(name);
         else shared.delete(name);
@@ -213,6 +226,7 @@ export async function writeCredentialChoice(input: {
     });
   } finally {
     forgetRequestAnswer(email, orgId);
+    invalidateAgentEngineStatusCache();
   }
 }
 

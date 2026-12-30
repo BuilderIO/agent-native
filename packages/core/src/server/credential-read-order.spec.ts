@@ -37,6 +37,10 @@ vi.mock("./builder-oauth.js", () => ({
 }));
 
 import {
+  getAgentEngineStatusCacheSizeForTests,
+  memoizeAgentEngineStatus,
+} from "./agent-engine-status-cache.js";
+import {
   orderCredentialScopes,
   readsSharedCredentialFirst,
   writeCredentialChoice,
@@ -165,6 +169,20 @@ describe("credential read order", () => {
     expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["ACME_API_TOKEN"] });
   });
 
+  it("drops cached agent engine status when a choice changes", async () => {
+    await memoizeAgentEngineStatus({ userEmail: EMAIL, orgId: "org-1" }, () =>
+      Promise.resolve("before"),
+    );
+    expect(getAgentEngineStatusCacheSizeForTests()).toBe(1);
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: "OPENAI_API_KEY",
+      use: "shared",
+    });
+    expect(getAgentEngineStatusCacheSizeForTests()).toBe(0);
+  });
+
   it("makes one choice for a Builder.io connection's keys", async () => {
     mocks.settings.set(CHOICES, { shared: ["builder"] });
     for (const key of ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"]) {
@@ -255,6 +273,25 @@ describe("credential read order", () => {
     expect(mocks.settings.has(CHOICES)).toBe(false);
   });
 
+  it.each([{ shared: "OPENAI_API_KEY" }, { shared: [1] }, {}])(
+    "throws on malformed stored choices %j and keeps them",
+    async (stored) => {
+      mocks.settings.set(CHOICES, stored);
+      await expect(
+        readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+      ).rejects.toThrow("credential-choices:org-1");
+      await expect(
+        writeCredentialChoice({
+          email: EMAIL,
+          orgId: "org-1",
+          key: "OPENAI_API_KEY",
+          use: "shared",
+        }),
+      ).rejects.toThrow("credential-choices:org-1");
+      expect(mocks.settings.get(CHOICES)).toEqual(stored);
+    },
+  );
+
   it("treats missing org tables as no managers", async () => {
     mocks.readRole.mockRejectedValueOnce(
       Object.assign(new Error("missing"), { code: "42P01" }),
@@ -266,16 +303,26 @@ describe("credential read order", () => {
     expect(mocks.settings.get(CHOICES)).toEqual({ shared: [] });
   });
 
-  it("records nothing during a request another app makes for the person", async () => {
-    await runWithRequestContext(
-      { userEmail: EMAIL, orgId: "org-1", a2aIdentityAssurance: "org-member" },
-      async () => {
-        await expect(
-          readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
-        ).resolves.toBe(false);
-      },
-    );
-    expect(mocks.readRole).not.toHaveBeenCalled();
+  it("answers a request another app makes for the person as a first read would, recording nothing", async () => {
+    holdsPersonally(["OPENAI_API_KEY"]);
+    for (const [role, shared] of [
+      ["owner", true],
+      ["member", false],
+    ] as const) {
+      mocks.readRole.mockResolvedValue(role);
+      await runWithRequestContext(
+        {
+          userEmail: EMAIL,
+          orgId: "org-1",
+          a2aIdentityAssurance: "org-member",
+        },
+        async () => {
+          await expect(
+            readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+          ).resolves.toBe(shared);
+        },
+      );
+    }
     expect(mocks.settings.has(CHOICES)).toBe(false);
 
     mocks.settings.set(CHOICES, { shared: ["OPENAI_API_KEY"] });
