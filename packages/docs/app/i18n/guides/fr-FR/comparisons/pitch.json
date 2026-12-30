@@ -757,16 +757,16 @@
       "t": "**Avec une présentation très longue, DeckCraft a été plus rapide que Pitch pour tout, sauf pour l'ouverture.**"
     },
     "cmp:pitch:add[0].method": {
-      "h": "b0c9eefa0ea8",
-      "t": "27 décembre 2026 · Nous avons utilisé un même fichier PowerPoint de 465 diapositives dans les deux applications. Il répète cinq fois notre présentation de 93 diapositives et fait 51.5 MB. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un Mac avec une puce M4, 16 GB de mémoire et macOS 26.6.2.\n\nL’ouverture n’était pas le même travail. Pitch a ouvert une présentation que nous avions déjà importée en ligne, et DeckCraft web 0.20.0 a ouvert le fichier depuis le Mac, où DeckCraft lui-même tournait aussi. Les temps de Pitch incluent ses serveurs et notre connexion.\n\nNous avons sélectionné toutes les diapositives avant de lancer le compteur. Nous les avons dupliquées avec un raccourci dans Pitch et avec copier-coller dans DeckCraft. Chaque temps s’arrête au dernier changement dans la diapositive et dans la liste des diapositives. Nous avons vérifié le nombre de diapositives après la duplication et après l’annulation.\n\nNous avons utilisé la valeur du milieu sur trois temps pour chaque tâche. Nous avons chronométré de nouveau l’ouverture et le saut parce qu’une attente dans notre script s’était glissée dans les premiers temps de Pitch. Les temps de Pitch pour l’ouverture et l’annulation ont varié de plus de 15 %, tout comme ceux de DeckCraft pour le saut et la duplication, alors nous avons lancé une quatrième série pour vérifier. En la comptant, les lettres restent les mêmes. Nous n’avons pas lancé de cinquième série, qui n’aurait pas pu les changer."
+      "h": "94c2aebcab8d",
+      "t": "27 décembre 2026 · Nous avons utilisé un même fichier PowerPoint de 465 diapositives dans les deux applications. Il répète cinq fois notre présentation de 93 diapositives et fait 51.5 MB. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un Mac avec une puce M4, 16 GB de mémoire et macOS 26.6.2.\n\nL’ouverture n’était pas le même travail. Pitch a ouvert une présentation que nous avions déjà importée en ligne, et DeckCraft web 0.20.0 a ouvert le fichier depuis le Mac, où DeckCraft lui-même tournait aussi. Les temps de Pitch incluent ses serveurs et notre connexion.\n\nNous avons sélectionné toutes les diapositives avant de lancer le compteur. Nous les avons dupliquées avec un raccourci dans Pitch et avec copier-coller dans DeckCraft. Chaque temps s’arrête au dernier changement dans la diapositive et dans la liste des diapositives. Nous avons vérifié le nombre de diapositives après la duplication et après l’annulation.\n\nNous avons utilisé la valeur du milieu sur trois temps pour chaque tâche. Nous avons chronométré de nouveau l’ouverture et le saut parce qu’une attente dans notre script s’était glissée dans les premiers temps de Pitch. Les temps de Pitch pour l’annulation ont varié de plus de 15 %, tout comme ceux de DeckCraft pour le saut et la duplication, alors nous avons lancé une quatrième série pour vérifier. En la comptant, les lettres restent les mêmes. Nous n’avons pas lancé de cinquième série, qui n’aurait pas pu les changer."
     },
     "cmp:pitch:add[0].gn[Pitch]": {
       "h": "b372414ae0cb",
       "t": "Pitch a ouvert la présentation le plus vite, et elle était déjà importée. Il a pris plus de temps aux trois autres tâches."
     },
     "cmp:pitch:add[0].gn[DeckCraft]": {
-      "h": "c616ac457416",
-      "t": "L’édition web de DeckCraft a obtenu un A ici et un C sur la présentation de 93 diapositives. Ce test chronométrait des tâches différentes, notamment le remplacement d’images et l’export d’un PDF. Le tableau montre la note de ce test."
+      "h": "27bf7f099275",
+      "t": "L’édition web de DeckCraft a obtenu un B ici et un C sur la présentation de 93 diapositives. Ce test chronométrait des tâches différentes, notamment le remplacement d’images et l’export d’un PDF. Le tableau montre la note de ce test."
     },
     "orig:pitch:ch[3].fit": {
       "h": "12ea36e4d1c7",

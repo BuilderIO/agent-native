@@ -8,7 +8,7 @@ Milliseconds in round order
 
 | App       | Task                        | Times            |
 | --------- | --------------------------- | ---------------- |
-| Pitch     | Open a 465-slide deck       | 1495, 1235, 1454 |
+| Pitch     | Open a 465-slide deck       | 932, 958, 973    |
 | Pitch     | Jump to slide 465           | 1613, 1621, 1623 |
 | Pitch     | Duplicate all 465 slides    | 2240, 2232, 2261 |
 | Pitch     | Undo duplicating 465 slides | 2132, 2513, 2153 |
@@ -28,6 +28,7 @@ Milliseconds in round order
 ## What to know
 
 - In the first runs, opening and jumping were recorded together, and a wait in our script got into Pitch's times. We timed those two jobs again, three rounds each in both apps, and use only the new times.
-- Pitch's times for opening and undoing varied by more than 15%, as did DeckCraft's for jumping and duplicating, so we ran a fourth round. It gave Pitch 1546, 1613, 2230 and 2145 ms and DeckCraft 1801, 647, 413 and 333 ms, in the order of the table. The table and grades use the first three. Counting the fourth gives the same letters. We didn't run a fifth. Whatever its times, Pitch would score 37.3 to 38.5 and DeckCraft 96.4 to 97.1.
+- Pitch's times for undoing varied by more than 15%, as did DeckCraft's for jumping and duplicating, so we ran a fourth round. It gave Pitch 1546, 1613, 2230 and 2145 ms and DeckCraft 1801, 647, 413 and 333 ms, in the order of the table. The table and grades use the first three. Counting the fourth gives the same letters. We didn't run a fifth. Whatever its times, Pitch would score 37.3 to 38.5 and DeckCraft 87.5 to 87.9.
+- We read Pitch's first three opening times again, and a second reader confirmed 932, 958 and 973 ms. Our earlier readings were 1495, 1235 and 1454 ms. The new readings cover the first three rounds, not the fourth.
 - Three Pitch attempts opened the wrong deck or missed a click. We threw them out and ran them again.
 - We tried 465 slides as repeated links to the same slides first. DeckCraft opened those as 93, so we made real copies.
