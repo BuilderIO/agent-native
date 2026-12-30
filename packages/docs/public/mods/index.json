@@ -3700,11 +3700,11 @@
       "status": "source",
       "source": {
         "id": "thread-compaction",
-        "version": 4,
+        "version": 5,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "47da88a8090cecd99fee5f00322d57056864f193633617dc6723226e37160d99",
-        "patch": "629efb9c539ac5e426c76fe02ebce764cacad2e54952678fb354526b88a55da5",
-        "identity": "9882b91dbf34a8ee95c98e81d0c81d61720bd5dead8c6fc59bde11bef82e061b"
+        "manifest": "27015bc6fa54c1a4f17557a1840809bf10f8829247069c49b83050e7199c3a91",
+        "patch": "7e0d20edc8df72d17ba64ec2007fe327537c70114e059ae58e53517cfbeeda4f",
+        "identity": "871928ad6af71f1e4ea1e19cd9eae97ea43da1607fc3932fe114af2fbfb58917"
       }
     },
     {
