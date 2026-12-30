@@ -677,12 +677,12 @@
       "t": "Wir haben das Nachrichtenfeld und die Menüs von Manus mit denen von OpenClaw verglichen. Wir haben keine KI-Antworten gestoppt."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw erhielt ein B für Desktop-Steuerungen gegen Manus und ein C für Terminalbefehle gegen Hermes Agent. Die Tabelle zeigt die Desktop-Note."
+      "h": "82d14f77c180",
+      "t": "OpenClaw erhielt für die Desktop-Bedienung im Vergleich mit Manus ein B. Die Tabelle zeigt die Desktop-Note."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "Hermes Agent erhielt sein A für Terminalbefehle gegen OpenClaw. Wir haben Hermes Agent gegen Manus zeitlich nicht gemessen."
+      "h": "c0b767402840",
+      "t": "Die Note von Hermes Agent gilt für Terminalbefehle, nicht für die Desktop-Bedienung."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "Median aus drei Runden pro Aufgabe auf einem Mac · 30. Dezember 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "Hermes Agent listete Skills schneller auf. OpenClaw kehrte schneller zur letzten Nachricht in einem langen Gespräch zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
+      "h": "dee054ccbc80",
+      "t": "OpenClaw kehrte in einer langen Unterhaltung schneller zur letzten Nachricht zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
     }
   }
 }

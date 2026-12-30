@@ -240,7 +240,7 @@ export function GradeTable({
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
   const textCopy = gradeTextCopy(t);
-  const { shown, files, details, note, reasons, native } =
+  const { shown, files, details, note, reasons, native, retiming } =
     gradeCoverage(products);
   const translate = useEvidenceLabel();
   const lines = (notes: typeof reasons) =>
@@ -385,6 +385,11 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {retiming && (
+        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+          {t("speed.retiming")}
+        </p>
+      )}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">

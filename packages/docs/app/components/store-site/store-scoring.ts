@@ -716,13 +716,22 @@ export function fileNotes(products: ProductGrades[]) {
   );
 }
 
+/** Apps whose start times we’re measuring again, so their speed grades may move. */
+const retimingApps = ["OpenClaw", "Hermes Agent"];
+export const retimingNote =
+  "We’re retiming how these two apps start, so these speed grades may change.";
+export const isRetiming = (...names: (string | undefined)[]) =>
+  names.some((name) => name !== undefined && retimingApps.includes(name));
+
 export function gradeNotesMarkdown({
+  retiming,
   files,
   reasons,
   note,
   unfinished,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    ...(retiming ? [retimingNote] : []),
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     [note, unfinished].filter(Boolean).join(" "),
@@ -826,6 +835,11 @@ export function gradeCoverage(products: ProductGrades[]) {
     native: products.some((product) =>
       everyGrade(product).some(({ native }, i) => shown[i] && native),
     ),
+    retiming:
+      !!shown[2] &&
+      products.some(
+        ({ name, cells }) => cells[1]?.value != null && isRetiming(name),
+      ),
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),

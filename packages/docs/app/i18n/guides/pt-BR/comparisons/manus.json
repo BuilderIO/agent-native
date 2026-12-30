@@ -677,12 +677,12 @@
       "t": "Comparamos a caixa de mensagem e os menus do Manus com os do OpenClaw. Não cronometramos as respostas de IA."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "O OpenClaw recebeu um B nos controles da área de trabalho contra o Manus e um C nos comandos de terminal contra o Hermes Agent. A tabela mostra a nota da área de trabalho."
+      "h": "82d14f77c180",
+      "t": "O OpenClaw recebeu B nos controles de desktop em comparação com o Manus. A tabela mostra a nota de desktop."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "O Hermes Agent recebeu seu A nos comandos de terminal contra o OpenClaw. Não cronometramos o Hermes Agent contra o Manus."
+      "h": "c0b767402840",
+      "t": "A nota do Hermes Agent se refere a comandos de terminal, não a controles de desktop."
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "Mediana de três rodadas por tarefa em um Mac · 30 de dezembro de 2026"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "O Hermes Agent listou skills mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
+      "h": "dee054ccbc80",
+      "t": "O OpenClaw voltou mais rápido à última mensagem de uma conversa longa. Medimos comandos locais sem pedir resposta a nenhum modelo de IA."
     }
   }
 }

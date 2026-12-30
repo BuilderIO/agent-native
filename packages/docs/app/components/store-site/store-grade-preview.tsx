@@ -49,6 +49,7 @@ import {
   testedText,
   type RankingRows,
   onlyWaitsForReviews,
+  isRetiming,
 } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
@@ -396,6 +397,11 @@ function DevelopmentPanel({ product }: { product: GradedProduct }) {
       )}
     </>
   );
+}
+
+function RetimingNote() {
+  const t = useT();
+  return <p className="mt-2 mb-0 text-sm">{t("speed.retiming")}</p>;
 }
 
 /** Medians for the tasks this app and the original both ran. */
@@ -994,12 +1000,15 @@ export function gradePanels({
       />
     ),
     Performance: (
-      <PerformancePanel
-        product={product}
-        products={products}
-        trials={trials}
-        taskLabels={taskLabels}
-      />
+      <>
+        <PerformancePanel
+          product={product}
+          products={products}
+          trials={trials}
+          taskLabels={taskLabels}
+        />
+        {isRetiming(product.name, product.listed) && <RetimingNote />}
+      </>
     ),
     Development: <DevelopmentPanel product={product} />,
   };

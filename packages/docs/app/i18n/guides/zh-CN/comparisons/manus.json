@@ -677,12 +677,12 @@
       "t": "我们将 Manus 的消息框和菜单与 OpenClaw 的进行了对比。我们没有测量 AI 回复的时间。"
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw 在与 Manus 的桌面控制对比中获得了 B 级，在与 Hermes Agent 的终端命令对比中获得了 C 级。表格显示的是桌面等级。"
+      "h": "82d14f77c180",
+      "t": "与 Manus 相比，OpenClaw 的桌面操作评级为 B。表格显示的是桌面评级。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "4ed8ffa72634",
-      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 A 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
+      "h": "c0b767402840",
+      "t": "Hermes Agent 的评级针对终端命令，不涉及桌面操作。"
     },
     "cmp:manus:add[0].method": {
       "h": "ae74d6ad52ba",
@@ -697,8 +697,8 @@
       "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 30 日"
     },
     "cmp:manus:add[0].summary": {
-      "h": "71dcc2b19fdf",
-      "t": "Hermes Agent 列出技能的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
+      "h": "dee054ccbc80",
+      "t": "在长对话中，OpenClaw 返回最后一条消息更快。我们测量的是本地命令，没有让任何 AI 模型作答。"
     }
   }
 }
