@@ -183,6 +183,56 @@ jobs:
         working-directory: ${{ env.MOBILE_APP_PATH }}
         run: pnpm exec expo export --platform android --output-dir .expo-ci-export
 
+      - name: Pre-install Android NDK with retries
+        if: steps.native.outputs.changed == 'true'
+        working-directory: ${{ env.MOBILE_APP_PATH }}
+        run: |
+          ndk_version="$(node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const readIfExists = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
+            let ndk =
+              readIfExists("android/build.gradle").match(/\bndkVersion\s*=\s*["\x27]([^"\x27]+)["\x27]/)?.[1] ||
+              readIfExists("android/gradle/libs.versions.toml").match(/\bndkVersion\s*=\s*["\x27]([^"\x27]+)["\x27]/)?.[1];
+            if (!ndk) {
+              const expoDir = fs.realpathSync("node_modules/expo");
+              const autolinkingDir = path.dirname(
+                require.resolve("expo-modules-autolinking/package.json", { paths: [expoDir] }),
+              );
+              const pluginPath = path.join(
+                autolinkingDir,
+                "android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/ExpoRootProjectPlugin.kt",
+              );
+              ndk = readIfExists(pluginPath).match(/getVersionOrDefault\(\s*"ndkVersion"\s*,\s*"([^"]+)"\s*\)/)?.[1];
+            }
+            if (ndk) process.stdout.write(ndk);
+          ')"
+          if [ -z "$ndk_version" ]; then
+            echo "Could not resolve Android NDK version; letting Gradle install it."
+            exit 0
+          fi
+          android_home="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ -d "$android_home/ndk/$ndk_version" ]; then
+            echo "Android NDK $ndk_version is already installed."
+            exit 0
+          fi
+          sdkmanager="${android_home}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(command -v sdkmanager)"
+          fi
+          for attempt in 1 2 3; do
+            echo "Installing Android NDK $ndk_version (attempt $attempt/3)..."
+            if yes 2>/dev/null | "$sdkmanager" --install "ndk;$ndk_version"; then
+              exit 0
+            fi
+            rm -rf "$android_home/ndk/$ndk_version" "$android_home/.temp"
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+          echo "Failed to install Android NDK $ndk_version after 3 attempts." >&2
+          exit 1
+
       - name: Compile Android debug APK
         if: steps.native.outputs.changed == 'true'
         working-directory: ${{ env.MOBILE_APP_PATH }}/android
