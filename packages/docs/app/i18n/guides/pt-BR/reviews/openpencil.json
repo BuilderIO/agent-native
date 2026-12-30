@@ -97,8 +97,8 @@
       "t": "O cartão Summit Pass no OpenPencil. O preenchimento coral do selo EARLY ACCESS é arrastado no seletor de cores até o azul-claro #4AB7FF e depois desfeito de volta para coral."
     },
     "rev:openpencil:perf": {
-      "h": "426e602933c5",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**O FigCraft foi o mais rápido para colar e duplicar, e ficou praticamente empatado com o OpenPencil na exportação.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -493,8 +493,8 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**O FigCraft foi o mais rápido para colar e duplicar, e ficou praticamente empatado com o OpenPencil na exportação.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nOs três levaram pouco mais de um segundo para exportar um pôster grande. O Design foi o mais lento."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",

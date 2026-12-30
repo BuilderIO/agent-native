@@ -85,8 +85,8 @@
       "t": "**Les plugins de Figma ne fonctionneront pas.** FigCraft ne possède que son propre petit système de plugins."
     },
     "rev:figcraft:perf": {
-      "h": "426e602933c5",
-      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft a été le plus rapide pour coller et dupliquer, et à peu près à égalité avec OpenPencil pour l’export.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -401,8 +401,8 @@
       "t": "pour les équipes qui veulent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft a été le plus rapide pour coller et dupliquer, et à peu près à égalité avec OpenPencil pour l’export.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",

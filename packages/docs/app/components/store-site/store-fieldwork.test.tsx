@@ -371,6 +371,8 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
   expect(summary).toContain("Agent-Native Design (which we make)");
+  // oracle-change: FigCraft no longer leads every job; export is about level with OpenPencil.
+  expect(summary).toContain("about level with OpenPencil on export");
 });
 
 // oracle-change: All three public web editors completed the same picture board.

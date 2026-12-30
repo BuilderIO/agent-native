@@ -97,8 +97,8 @@
       "t": "Die Summit Pass Karte in OpenPencil. Die korallenrote Füllung des EARLY ACCESS Abzeichens wird in der Farbauswahl zu Hellblau #4AB7FF gezogen und dann zu Korallenrot zurückgesetzt."
     },
     "rev:openpencil:perf": {
-      "h": "426e602933c5",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft war beim Einfügen und Duplizieren am schnellsten und lag beim Export etwa gleichauf mit OpenPencil.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -493,8 +493,8 @@
       "t": "für Teams, die einen Open-Source-Designserver und Prototypen möchten"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft war beim Einfügen und Duplizieren am schnellsten und lag beim Export etwa gleichauf mit OpenPencil.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",

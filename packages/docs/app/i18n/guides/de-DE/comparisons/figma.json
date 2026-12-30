@@ -497,8 +497,8 @@
       "t": "für Teams, die einen Open-Source-Designserver, geteilte Bibliotheken und klickbare Prototypen suchen"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft war beim Einfügen und Duplizieren am schnellsten und lag beim Export etwa gleichauf mit OpenPencil.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",
@@ -661,8 +661,8 @@
       "t": "Open Source Design forum, 2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft war beim Einfügen und Duplizieren am schnellsten und lag beim Export etwa gleichauf mit OpenPencil.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
     },
     "cmp:figma:trial.method": {
       "h": "d3ff8eb3f08d",

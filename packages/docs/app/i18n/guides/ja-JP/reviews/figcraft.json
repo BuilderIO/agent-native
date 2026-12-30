@@ -85,8 +85,8 @@
       "t": "**Figma のプラグインは動きません。** FigCraft には独自の小さなプラグインシステムしかありません。"
     },
     "rev:figcraft:perf": {
-      "h": "426e602933c5",
-      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n大きなポスターの書き出しは、3 つとも 1 秒少々かかりました。最も遅かったのは Design です。"
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft は貼り付けと複製が最も速く、書き出しは OpenPencil とほぼ同等でした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n大きなポスターの書き出しは、3 つとも 1 秒少々かかりました。最も遅かったのは Design です。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -401,8 +401,8 @@
       "t": "オープンソースのデザインサーバーとプロトタイプを求めるチーム向け"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n大きなポスターの書き出しは、3 つとも 1 秒少々かかりました。最も遅かったのは Design です。"
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft は貼り付けと複製が最も速く、書き出しは OpenPencil とほぼ同等でした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n大きなポスターの書き出しは、3 つとも 1 秒少々かかりました。最も遅かったのは Design です。"
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",

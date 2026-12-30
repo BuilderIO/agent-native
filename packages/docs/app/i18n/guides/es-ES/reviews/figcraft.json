@@ -85,8 +85,8 @@
       "t": "**Los complementos de Figma no funcionarán.** FigCraft solo tiene un pequeño sistema propio de complementos."
     },
     "rev:figcraft:perf": {
-      "h": "426e602933c5",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nLos tres tardaron poco más de un segundo en exportar un póster grande. Design fue el más lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft fue el más rápido al pegar y duplicar, y quedó casi igualado con OpenPencil al exportar.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nLos tres tardaron poco más de un segundo en exportar un póster grande. Design fue el más lento."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -401,8 +401,8 @@
       "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nLos tres tardaron poco más de un segundo en exportar un póster grande. Design fue el más lento."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft fue el más rápido al pegar y duplicar, y quedó casi igualado con OpenPencil al exportar.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nLos tres tardaron poco más de un segundo en exportar un póster grande. Design fue el más lento."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",

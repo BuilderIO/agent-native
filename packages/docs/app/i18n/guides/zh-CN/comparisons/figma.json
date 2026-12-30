@@ -497,8 +497,8 @@
       "t": "适合需要开源设计服务器、共享组件库和可点击原型的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n三者导出一张大海报都用了一秒多一点。Design 最慢。"
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft 粘贴和复制最快，导出则与 OpenPencil 大致持平。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n三者导出一张大海报都用了一秒多一点。Design 最慢。"
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",
@@ -661,8 +661,8 @@
       "t": "Open Source Design 论坛，2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n三者导出一张大海报都用了一秒多一点。Design 最慢。"
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft 粘贴和复制最快，导出则与 OpenPencil 大致持平。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n三者导出一张大海报都用了一秒多一点。Design 最慢。"
     },
     "cmp:figma:trial.method": {
       "h": "d3ff8eb3f08d",

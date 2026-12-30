@@ -85,8 +85,8 @@
       "t": "**Figma 플러그인은 실행되지 않습니다.** FigCraft에는 자체 소규모 플러그인 시스템만 있습니다."
     },
     "rev:figcraft:perf": {
-      "h": "426e602933c5",
-      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n큰 포스터를 내보내는 데 세 앱 모두 1초 조금 넘게 걸렸습니다. Design이 가장 느렸습니다."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft는 붙여넣기와 복제가 가장 빨랐고, 내보내기는 OpenPencil과 비슷했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n큰 포스터를 내보내는 데 세 앱 모두 1초 조금 넘게 걸렸습니다. Design이 가장 느렸습니다."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -401,8 +401,8 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀을 위한 선택지"
     },
     "orig:figma:perf.summary": {
-      "h": "426e602933c5",
-      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n큰 포스터를 내보내는 데 세 앱 모두 1초 조금 넘게 걸렸습니다. Design이 가장 느렸습니다."
+      "h": "0d58cdd5c3ee",
+      "t": "**FigCraft는 붙여넣기와 복제가 가장 빨랐고, 내보내기는 OpenPencil과 비슷했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n큰 포스터를 내보내는 데 세 앱 모두 1초 조금 넘게 걸렸습니다. Design이 가장 느렸습니다."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",
