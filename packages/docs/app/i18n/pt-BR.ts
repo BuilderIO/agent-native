@@ -277,7 +277,7 @@ const ptBR = {
         task: "Substituir uma imagem deformada mantendo sua curva",
         workflow:
           "Abra o PSD, selecione o objeto inteligente deformado e escolha Substituir conteúdo. Escolha a nova imagem e ela seguirá a mesma curva. Desfazer traz a imagem antiga de volta, Refazer traz a nova. Salve o PSD e abra-o de novo: a curva continua lá. A onda deste exemplo usa uma malha de distorção de 4×2.",
-        alt: "Sheet — No PhotoCraft, uma nebulosa verde e dourada segue a mesma onda após Substituir conteúdo em um objeto inteligente deformado.",
+        alt: "No PhotoCraft, uma nebulosa verde e dourada segue a mesma onda após Substituir conteúdo em um objeto inteligente deformado.",
         beforeAlt: "Sem o mod, a nova nebulosa na camada Sheet fica plana.",
       },
       "photocraft-smooth-brush": {
@@ -613,7 +613,7 @@ const ptBR = {
         alt: "A janela Merge shades do SVG-Edit agrupa cinco formas em três azuis parecidos.",
       },
       "squoosh-limit-size": {
-        task: "Comprima um JPEG para caber em um limite de 50 KB",
+        task: "Comprima um JPEG para caber em um limite de tamanho",
         workflow:
           "Escolha MozJPEG, digite 50 KB em Limit size e clique em Fit. Arraste o divisor sobre as pétalas para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
         alt: "O Squoosh mostra o divisor sobre um panda-vermelho e o campo Limit size.",
@@ -720,7 +720,7 @@ const ptBR = {
       },
       openwhispr: {
         overview:
-          "Dite diretamente no aplicativo em que você escreve ou converta uma gravação em texto. Escolha um modelo de reconhecimento de fala local para manter o áudio no computador ou conecte um serviço de nuvem.\n\nO botão “Get” instala o OpenWhispr em Macs com chip da Apple. O vídeo mostra o aplicativo para Linux.\n\nQuando transcrevemos uma gravação de 10,7 segundos com o Ribbon, a legenda exportada em SRT cobriu apenas os três primeiros segundos.",
+          "Dite diretamente no aplicativo em que você escreve ou converta uma gravação em texto. Escolha um modelo de reconhecimento de fala local para manter o áudio no computador ou conecte um serviço de nuvem.\n\nO botão “Get” instala o OpenWhispr em Macs com chip da Apple. O vídeo mostra o aplicativo para Linux.\n\nQuando transcrevemos uma gravação curta com o Ribbon, a legenda exportada em SRT cobriu apenas os três primeiros segundos.",
         features: {
           "0": "Ditar uma nota",
           "1": "Importar arquivos de áudio",
@@ -747,7 +747,7 @@ const ptBR = {
       },
       hex: {
         overview:
-          "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNo nosso Mac, o Hex baixou automaticamente cerca de 733 MB de arquivos de modelo de fala na primeira vez que o abrimos. O app de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.\n\nA demonstração mostra o Hex no Linux.",
+          "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNo nosso Mac, o Hex baixou automaticamente cerca de 733 MB de arquivos de modelo de fala na primeira vez que o abrimos. O app de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.",
         features: {
           "0": "Cole o texto ditado no cursor",
           "1": "Remova palavras de preenchimento",
@@ -1199,7 +1199,7 @@ const ptBR = {
       "excalidraw-paste-table":
         "Cole células copiadas de uma planilha e transforme-as de uma vez em uma tabela editável no quadro branco.",
       "univer-compare-sheets":
-        "Veja exatamente quais preços mudaram entre duas versões de um orçamento.",
+        "Veja exatamente quais valores mudaram entre duas versões de uma planilha.",
       "univer-formula-auditor":
         "Percorra uma fórmula passo a passo e destaque as entradas e as células que usam diretamente o resultado.",
       "univer-match-names":
@@ -1375,7 +1375,7 @@ const ptBR = {
       "dbeaver-copy-mermaid":
         "Cole direto em um README um diagrama editável dos relacionamentos do banco de dados.",
       "ghostty-toggle-tabs":
-        "Pressione Command+B para alternar entre Shell e Logs. A demonstração usa saída fictícia.",
+        "Pressione Command+B para voltar à aba anterior do Ghostty e de novo para retornar.",
       "zed-compare-syntax":
         "Veja a única expressão alterada em um arquivo cheio de edições de formatação.",
       "zed-open-workspace":

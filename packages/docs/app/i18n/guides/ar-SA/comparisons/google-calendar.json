@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**يستطيع Thunderbird تحرير أحداثك في Google.** تبقى صفحة الحجز العامة والمدفوعات خارج التطبيق."
+      "h": "ce7766ea740a",
+      "t": "تحرير أحداث Google من تطبيق سطح المكتب أمر سهل. فماذا عن **صفحة الحجز والمدفوعات**؟"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
-      "t": "**احتفظ بـ Google Calendar** للحجوزات المدفوعة ضمن خطة مؤهلة.\n**Thunderbird** يتيح لك تعديل أحداث Google على سطح المكتب.\n**Agent-Native Calendar** يعرض الأوقات المتاحة عبر التقاويم."
+      "h": "89308bbf331c",
+      "t": "احتفظ بـ **Google Calendar** للحجوزات المدفوعة ضمن خطة مؤهلة.\n**Thunderbird** يتيح لك تعديل أحداث Google على سطح المكتب.\n**Agent-Native Calendar** يعرض الأوقات المتاحة عبر التقاويم."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

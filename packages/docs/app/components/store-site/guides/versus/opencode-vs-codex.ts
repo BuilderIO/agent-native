@@ -210,9 +210,9 @@ export const openCodeVsCodex: VersusGuide = {
       opening: clip(
         "codex-desktop-fix",
         "Codex inside the ChatGPT desktop app editing retry.py, adding test_caps_at_max_seconds in test_retry.py and passing all four Python unit tests.",
-        800,
-        1280,
-        "Codex in the ChatGPT desktop app applying the same bug fix and verifying the tests.",
+        540,
+        864,
+        "Codex in the ChatGPT desktop app applying the same bug fix and verifying the tests. Waiting time shortened.",
       ),
       interfaceClip: cxDesktopModels,
       text: {

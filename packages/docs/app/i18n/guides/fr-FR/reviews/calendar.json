@@ -61,8 +61,8 @@
       "t": "**Planifiez entre comptes et collègues sans déplacer votre calendrier.** Les événements restent dans Google Calendar, avec des vues jour, semaine et mois, des superpositions de collègues, des lieux de travail et une recherche de créneaux multi-calendriers."
     },
     "rev:calendar:v.good[1]": {
-      "h": "20d229f2d6cd",
-      "t": "**Les liens de réservation couvrent des extras que Google réserve aux offres payantes.** Le code du modèle open source prend en charge plusieurs durées, des questions personnalisées, des co-organisateurs obligatoires, des liens à usage unique, des courriels de rappel aux invités et des liens Zoom ou Google Meet, même si nous ne les avons pas testés en réel."
+      "h": "448b9f494e17",
+      "t": "**Les liens de réservation sont conçus pour couvrir des extras que Google réserve aux offres payantes.** Le code du modèle open source qui les sous-tend prend en charge plusieurs durées, des questions personnalisées, des co-organisateurs obligatoires, des liens à usage unique, des courriels de rappel aux invités et des liens Zoom ou Google Meet, même si nous ne les avons pas testés en conditions réelles."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",

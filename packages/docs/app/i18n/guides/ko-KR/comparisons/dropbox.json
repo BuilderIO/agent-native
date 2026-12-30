@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "3e4d5d7ae5b5",
-      "t": "**Nextcloud는 Dropbox식 공유 링크에 서버가 필요합니다.** Syncthing은 중앙 서버 없이 내 컴퓨터들에 사본을 둡니다."
+      "h": "58d45a295f72",
+      "t": "내 컴퓨터끼리 동기화한다고 별도의 백업이 생기는 것은 아닙니다. Dropbox를 떠난 뒤 **온라인 사본은 어디에 둘까요**?"
     },
     "alt:dropbox:quickTake": {
-      "h": "35130784148f",
-      "t": "누구나 열 수 있는 링크 공유에는 **Google Drive**가 편해요.\n자체 서버에서 파일을 공유하려면 **Nextcloud**가 적합해요.\n내 컴퓨터들 사이의 비공개 동기화에는 **Syncthing**이 좋아요."
+      "h": "4264c2de7829",
+      "t": "누구나 열 수 있는 링크 공유에는 **Google Drive**가 편해요.\n자체 서버에서 파일을 공유하려면 **Nextcloud**가 적합해요.\n내 컴퓨터들 사이의 비공개 동기화에는 **Syncthing**이 좋아요.\n어디서나 파일을 쓰고 싶고 서버는 운영하기 싫다면 **Dropbox**를 유지하세요."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

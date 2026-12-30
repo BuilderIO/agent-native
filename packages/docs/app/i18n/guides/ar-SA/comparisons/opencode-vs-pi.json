@@ -41,8 +41,8 @@
       "t": "يعرض OpenCode مجموعتين من الفروق، ثم يصفّي ثمانية سجلات ليعرض سجلّين، ثم لا يعرض أي سجل، ثم يعرض الثمانية مجددًا."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "نسخة OpenCode Desktop 2.7.0 من الناشر. تتضمن النسخة المتاحة للتنزيل من Agent-Native حاليًا لوحة Review لكنها تفتقر إلى لوحة Browser."
+      "h": "a43d3023bae1",
+      "t": "نسخة OpenCode Desktop من الناشر. تتضمن النسخة المتاحة للتنزيل من Agent-Native لوحة Review لكنها تفتقر إلى لوحة Browser."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manusはブリーフを完成したスライドデッキにできます。** OpenClawやHermes Agentでは、レイアウトの仕上げは自分で行うことになります。"
+      "h": "57cd8ae698d4",
+      "t": "Manusなら完成したスライドをそのまま受け取れます。では、**エージェントを自分で動かす**と何が変わるのでしょうか？"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "毎週月曜日の8:00 AMに設定され、まだ実行されていない「Monday supplier check」というHermes Agentのルーティン"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "ルーティンの例。実行されたことはありません。"
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent で毎週月曜の午前 8 時に仕入先を確認する設定です。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

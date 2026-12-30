@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus 能把一份需求做成成品簡報。** 用 OpenClaw 或 Hermes Agent 時，排版要自己收尾。"
+      "h": "57cd8ae698d4",
+      "t": "Manus 能直接交給你一份做好的簡報。如果**自己執行代理**，會有什麼不同？"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Hermes Agent 的例行工作「Monday supplier check」，設為每週一上午 8:00 執行，目前尚未執行"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "例行工作範例，從未執行。"
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent 已設定為每週一早上 8 點檢查供應商。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

@@ -16,7 +16,7 @@ export const excelAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc recalculation picture: our test workbook in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "**What has to keep working in your Excel files?** Starting a spreadsheet is easier than moving a workbook full of macros and queries.",
+  lead: "What has to **keep working in your Excel files**? Starting a spreadsheet is easier than moving a workbook full of macros and queries.",
   quickTake:
     "Keep **Excel** for Power Query, VBA and live co-editing.\n**LibreOffice Calc** runs some Excel macros for free.\n**GridCraft** has the most familiar layout.",
   overview:

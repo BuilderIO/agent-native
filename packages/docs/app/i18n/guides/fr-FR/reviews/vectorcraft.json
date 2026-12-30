@@ -45,8 +45,8 @@
       "t": "**Vous pouvez créer toute une série de logos dans un seul fichier** avec plusieurs plans de travail, un filet de dégradé et la vectorisation d’images. VectorCraft ne propose pas de liens pour faire valider les créations par les clients et ne peut pas dessiner à partir d’une description écrite."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**Choisissez VectorCraft pour vos propres logos, icônes et affiches si vous pouvez livrer un PDF ou un SVG.** Ses outils et ses raccourcis ressemblent à ceux d’Illustrator, et il a égalé Illustrator en vitesse d’ouverture sur une grande carte tout en enregistrant les SVG plus vite.\n\n**Gardez Illustrator pour les fichiers .ai modifiables, les contrôles de polices variables ou le travail quotidien sur tablette.** VectorCraft est toujours en alpha, avec des plantages signalés, des traits PDF irréguliers et des bugs de polices en SVG.\n\nSi vous voulez un éditeur SVG gratuit et mature avec prise en charge multipage, Inkscape est une autre option."
+      "h": "a8501f009f31",
+      "t": "**Choisissez VectorCraft pour vos propres logos, icônes et affiches si vous pouvez livrer un PDF ou un SVG.** Ses outils et raccourcis rappellent ceux d’Illustrator, et il a ouvert une grande carte et enregistré des SVG plus vite qu’Illustrator.\n\n**Gardez Illustrator pour les fichiers .ai modifiables, les commandes de polices variables ou le travail quotidien sur tablette.** VectorCraft reste une version alpha, avec des plantages signalés, des traits PDF irréguliers et des bogues de polices SVG.\n\nSi vous voulez un éditeur SVG gratuit et mature avec prise en charge multipage, Inkscape est une autre option."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",

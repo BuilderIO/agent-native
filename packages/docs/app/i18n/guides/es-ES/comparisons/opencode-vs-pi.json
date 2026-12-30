@@ -41,8 +41,8 @@
       "t": "OpenCode muestra dos comparaciones de código y luego filtra ocho registros hasta dejar dos, después ninguno y por último los ocho de nuevo."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "OpenCode Desktop 2.7.0, descargado directamente del desarrollador. La versión que se descarga desde Agent-Native incluye Review, pero de momento le falta el panel Browser."
+      "h": "a43d3023bae1",
+      "t": "OpenCode Desktop, descargado directamente del desarrollador. La versión que se descarga desde Agent-Native incluye Review, pero le falta el panel Browser."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

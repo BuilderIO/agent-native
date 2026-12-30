@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "**A ready-made template can get a short video posted quickly.** For longer edits, control over timing and color matters more.",
+  lead: "A ready-made template can **get a short video posted quickly**. For longer edits, control over timing and color matters more.",
   quickTake:
     "Stay with **CapCut** for phone templates.\nUse **Concat** for captioned shorts on your device.\nChoose **Kdenlive** to match color across interview shots.",
   overview:

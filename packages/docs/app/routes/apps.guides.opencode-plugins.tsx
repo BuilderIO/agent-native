@@ -86,6 +86,9 @@ export default function Page() {
           oversized sessions on demand, or split work across specialist agents
           with switchable model presets.
         </p>
+        <p className="text-base text-[var(--b-text-secondary)]">
+          Run each install command in Terminal, then restart OpenCode.
+        </p>
       </TaskHero>
 
       <section aria-label="Recommended OpenCode plugins" className="pb-8">

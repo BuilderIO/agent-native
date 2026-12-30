@@ -11,7 +11,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**Writing on your own gives you more freedom to switch editors.** When documents go back to Word, page breaks, footnotes and tracked changes can shift.",
+  lead: "Writing on your own gives you **more freedom to switch editors**. When documents go back to Word, page breaks, footnotes and tracked changes can shift.",
   quickTake:
     "Keep **Microsoft Word** for exact layout and macros.\nTry **LibreOffice Writer** for long solo projects.\nUse **ONLYOFFICE** for shared drafts through a connected service.",
   overview:

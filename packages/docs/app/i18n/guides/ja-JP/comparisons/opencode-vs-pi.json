@@ -41,8 +41,8 @@
       "t": "OpenCodeが2つの差分を表示した後、8件のレコードを2件、0件と絞り込み、再び8件に戻しています。"
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "開発元が配布するOpenCode Desktop 2.7.0です。現在、Agent-Nativeからダウンロードできる版にはReviewがありますが、Browserパネルはありません。"
+      "h": "a43d3023bae1",
+      "t": "開発元が配布するOpenCode Desktopです。Agent-Nativeからダウンロードできる版にはReviewがありますが、Browserパネルはありません。"
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

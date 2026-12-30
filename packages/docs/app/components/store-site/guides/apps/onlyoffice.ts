@@ -28,7 +28,7 @@ export const onlyoffice: AppGuide = {
       "**Thousands of replacements are very slow.** In an 836,000-word document, replacing 2,584 matches took more than a minute and a half, against about a second and a half in Word.",
       "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We edited one Word document together in two browser sessions on our own ONLYOFFICE Docs server. We haven’t tested coauthoring in Desktop Editors.",
       "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript.",
-      "One person had **trouble styling individual words and phrases**.",
+      "**Styling individual words and phrases can be frustrating.** One person reported trouble with it.",
     ],
   },
   window: {

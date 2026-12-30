@@ -357,8 +357,8 @@
       "t": "O SoundCraft não consegue empacotar uma sessão como arquivo OMF. Envie arquivos WAV separados que comecem no mesmo instante."
     },
     "rev:soundcraft:note:macros": {
-      "h": "10044ed27aae",
-      "t": "O Audition pode processar uma pasta de gravações de uma só vez. Não encontramos macros na versão do SoundCraft disponível na loja. A ferramenta de linha de comando é separada e executa comandos salvos em uma sessão por vez."
+      "h": "6fc1dc5dcace",
+      "t": "O Audition pode processar uma pasta de gravações de uma só vez. Não encontramos macros na versão do SoundCraft que você instala aqui. A ferramenta de linha de comando é separada e executa comandos salvos em uma sessão por vez."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

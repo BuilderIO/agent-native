@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8e29b114b0d6",
-      "t": "**将 Visio 图表移至 draw.io 前请检查扩展名。** 它能打开现代 VSDX 文件，但旧版 VDX 文件会被留下。"
+      "h": "6e6351aea801",
+      "t": "免费应用还能编辑**旧版 Visio 图表**吗？这取决于文件的扩展名是 .vsdx 还是 .vdx。"
     },
     "alt:lucidchart:quickTake": {
       "h": "e69744da3894",

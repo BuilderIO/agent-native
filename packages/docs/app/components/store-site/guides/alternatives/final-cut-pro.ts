@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "**Starting a new cut gives you more options than reopening a Final Cut library.** Moving editors also changes how clips stay together.",
+  lead: "Starting a new cut gives you more options than **reopening a Final Cut library**. Moving editors also changes how clips stay together.",
   quickTake:
     "Keep **Final Cut Pro** for existing libraries and connected clips.\nUse **Kdenlive** for multicamera edits on Windows or Linux.\nTry **Shotcut** for single-camera footage with captions.",
   overview:

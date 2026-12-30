@@ -593,8 +593,8 @@
       "t": "Flathub, 2026"
     },
     "rev:zen:win.alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "rev:zen:slides[0].credit[0]": {
       "h": "5a09f629c258",

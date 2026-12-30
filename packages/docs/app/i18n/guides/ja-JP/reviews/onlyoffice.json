@@ -97,8 +97,8 @@
       "t": "ONLYOFFICE の広い星雲写真を含むニュースレター。"
     },
     "rev:onlyoffice:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**長い画像入り文書を開いて保存する速さは LibreOffice Writer が最も優れ、原稿全体のテキスト置換は WordCraft が最速でした。** この置換には ONLYOFFICE では5分以上かかりましたが、Word とほかの2つのエディターでは数秒でした。"
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer は非常に長い図入りの文書を最も早く開き、その中のテキストも最も早く置換しました。保存は WordCraft がわずかに早かったです。** 置換には ONLYOFFICE で 1 分半以上、GenOffice Docs で 20 秒以上かかりましたが、Word と WordCraft では約 1.5 秒でした。"
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "80ebfcb601cf",
@@ -701,8 +701,8 @@
       "t": "ライブ共同編集"
     },
     "rev:onlyoffice:v.bad[3]": {
-      "h": "9656bc3fde6c",
-      "t": "ある人は**単語やフレーズを個別にスタイル設定するのに苦労しました**。"
+      "h": "caaf608d0dc3",
+      "t": "**単語やフレーズを個別にスタイル設定するのは面倒なことがあります。** ある人が、その作業で問題があったと報告しています。"
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

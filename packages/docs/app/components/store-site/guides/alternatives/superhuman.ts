@@ -11,7 +11,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
-  lead: "**What are you paying for with Superhuman?** A keyboard-driven inbox, while Gmail or Microsoft 365 still holds your mail.",
+  lead: "What are you paying for with Superhuman? **A keyboard-driven inbox**, while Gmail or Microsoft 365 still holds your mail.",
   quickTake:
     "**Superhuman** for keyboard shortcuts at $25/mo billed yearly or $30 month to month, plus any mailbox fees.\n**Thunderbird** is free offline, with Unified Folders.\n**Agent-Native Mail** beside Gmail adds browser split tabs and snooze.",
   overview:

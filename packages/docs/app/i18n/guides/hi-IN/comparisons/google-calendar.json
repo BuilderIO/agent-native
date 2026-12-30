@@ -1,11 +1,11 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird आपके Google इवेंट संपादित कर सकता है।** आपका सार्वजनिक बुकिंग पेज और भुगतान ऐप के बाहर रहते हैं।"
+      "h": "ce7766ea740a",
+      "t": "डेस्कटॉप ऐप से अपने Google इवेंट्स एडिट करना आसान है। आपके **बुकिंग पेज और भुगतानों** का क्या होगा?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
+      "h": "89308bbf331c",
       "t": "पात्र प्लान पर पेड बुकिंग के लिए **Google Calendar** ही रखें।\n**Thunderbird** आपको डेस्कटॉप पर Google इवेंट्स एडिट करने देता है।\n**Agent-Native Calendar** सभी कैलेंडर में खाली समय दिखाता है।"
     },
     "alt:google-calendar:overview": {

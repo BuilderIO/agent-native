@@ -76,7 +76,7 @@ export const openCodeVsPi: VersusGuide = {
           "OpenCode shows two diffs, then filters eight records down to two, zero and back to eight.",
           710,
           1280,
-          "OpenCode Desktop 2.7.0 from the publisher. The Agent-Native download currently has Review but lacks the Browser panel.",
+          "OpenCode Desktop from the publisher. The Agent-Native download has Review but lacks the Browser panel.",
         ),
         questions: [],
         quotes: [

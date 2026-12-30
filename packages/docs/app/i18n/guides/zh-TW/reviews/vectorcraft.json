@@ -45,8 +45,8 @@
       "t": "**您可以在一個檔案中繪製一整套標誌**，並使用多個畫板、漸層網格和影像描圖。VectorCraft 沒有客戶審閱連結，也無法根據文字描述繪圖。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "8ab22fa40e68",
-      "t": "**如果你能交付 PDF 或 SVG，可以選 VectorCraft 來製作自己的標誌、圖示和海報。** 它的工具和快捷鍵用起來接近 Illustrator，而且開啟大型地圖的速度與 Illustrator 不相上下，儲存 SVG 也更快。\n\n**若需要可編輯的 .ai 檔案、可變字體控制，或每天使用平板工作，就應該保留 Illustrator。** VectorCraft 仍是 alpha 版本，已有當機、PDF 筆觸不均和 SVG 字體錯誤等回報。\n\n如果你想要一款成熟的免費 SVG 編輯器，而且支援多頁，Inkscape 是另一個選擇。"
+      "h": "a8501f009f31",
+      "t": "**如果你能交付 PDF 或 SVG，自己的標誌、圖示和海報可以選 VectorCraft。**它的工具和快捷鍵與 Illustrator 很接近，開啟大型地圖和儲存 SVG 的速度也比 Illustrator 快。\n\n**需要可編輯的 .ai 檔案、可變字型控制或日常平板工作，請繼續用 Illustrator。**VectorCraft 仍是 alpha 版，有崩潰、PDF 描邊不均勻和 SVG 字型錯誤的報告。\n\n如果你想要一款成熟的、支援多頁的免費 SVG 編輯器，Inkscape 是另一個選擇。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",

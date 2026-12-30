@@ -87,7 +87,7 @@ export const vsCodeThemesGuide = {
   path: "/apps/guides/vs-code-themes/",
   title: "The Best and Most Popular VS Code Themes",
   description:
-    "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
+    "Preview the VS Code themes people use most on the same code and Git diff, pick a dark and light pair, then install it and switch automatically with your system.",
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
@@ -173,7 +173,7 @@ export const opencodePluginsGuide = {
   path: "/apps/guides/opencode-plugins/",
   title: "The best OpenCode plugins",
   description:
-    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+    "Three OpenCode plugins for reviewing plans and diffs, trimming long sessions and splitting work across specialist agents, each with a clip, a drawback, a user quote and an install command.",
 };
 export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",

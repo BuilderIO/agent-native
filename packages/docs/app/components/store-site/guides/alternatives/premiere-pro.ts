@@ -8,7 +8,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Ask what the client wants back before you start cutting.** A finished video gives you more choice than an editable Premiere project.",
+  lead: "Ask **what the client wants back** before you start cutting. A finished video gives you more choice than an editable Premiere project.",
   quickTake:
     "Keep **Premiere Pro** for project handoffs.\nChoose **Kdenlive** to grade interviews.\nTry **Shotcut** for simpler cuts you’ll deliver as video.",
   overview:

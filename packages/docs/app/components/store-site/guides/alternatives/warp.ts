@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
-  lead: "**Do you share command results with teammates or mostly work in your own shell?**",
+  lead: "Do you share **command results** with teammates or mostly work in your own shell?",
   quickTake:
     "Pick **Warp** for command blocks, output links or Windows.\n**Ghostty** needs no account on Mac or Linux.\n**iTerm2** offers Mac settings and suggestions from your history.",
   overview:

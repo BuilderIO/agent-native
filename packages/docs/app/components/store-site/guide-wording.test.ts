@@ -243,6 +243,17 @@ function boldSpans(text: string): string[] {
   return spans;
 }
 
+it("keeps the highlight in an alternatives opening to a short phrase", () => {
+  for (const group of groups) {
+    for (const { slug, lead = "" } of group.alternatives) {
+      const highlighted = boldSpans(lead).join(" ");
+      expect(highlighted.length, slug).toBeLessThanOrEqual(
+        lead.replaceAll("**", "").length / 3,
+      );
+    }
+  }
+});
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

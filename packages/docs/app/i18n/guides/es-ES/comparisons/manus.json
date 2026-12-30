@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus puede convertir un encargo en un mazo de diapositivas terminado.** Con OpenClaw o Hermes Agent, espera terminar el diseño tú mismo."
+      "h": "57cd8ae698d4",
+      "t": "Manus puede entregarte una presentación terminada. ¿Qué cambia cuando **ejecutas el agente tú mismo**?"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Una rutina de Hermes Agent llamada revisión de proveedores del lunes, programada para todos los lunes a las 8:00 AM y aún sin ejecutar"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Una rutina de ejemplo, nunca ejecutada."
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent está configurado para revisar los proveedores cada lunes a las 8 de la mañana."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

@@ -61,8 +61,8 @@
       "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
+      "h": "be7d4eca60c6",
+      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -497,8 +497,8 @@
       "t": "Le masque d’objet de Premiere a détouré une personne sur une image. Nous n’avons pas vérifié le suivi. FilmCraft ne propose pas cet outil. Ultra Key a supprimé un fond vert uni d’une forme dessinée, mais le contour doux s’est rétréci et a pris une légère teinte."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive a réduit les tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans notre clip de test exporté."
+      "h": "a01c87735ce2",
+      "t": "Le Warp Stabilizer de FilmCraft a laissé le tremblement dans notre clip de test exporté."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

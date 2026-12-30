@@ -61,8 +61,8 @@
       "t": "**캡션을 계속 편집할 수 있습니다.** SRT 파일을 가져와 문구를 수정한 다음 별도 파일로 다시 저장할 수 있습니다."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**들으면서 볼륨 변화를 기록하세요.** FilmCraft 0.21.1 for Mac에서는 Write 모드가 페이더 움직임을 저장하고 프로젝트를 다시 열 때 재생했습니다."
+      "h": "be7d4eca60c6",
+      "t": "**들으면서 볼륨 변화를 기록하세요.** FilmCraft for Mac에서는 Write 모드가 페이더 움직임을 저장하고 프로젝트를 다시 열 때 재생했습니다."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -497,8 +497,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 이 도구가 없습니다. FilmCraft의 Ultra Key는 그림으로 만든 도형에서 단색 녹색 배경을 제거했지만, 가장자리가 흐려지고 약간의 색조가 남았습니다."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive는 크롭 및 줌인으로 모의 카메라 흔들림을 줄였습니다. FilmCraft의 Warp Stabilizer는 내보낸 테스트 클립에 흔들림이 그대로 남았습니다."
+      "h": "a01c87735ce2",
+      "t": "FilmCraft의 Warp Stabilizer는 내보낸 테스트 클립의 흔들림을 그대로 남겼습니다."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

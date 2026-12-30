@@ -92,20 +92,27 @@ export default function OpenAiFile() {
           text={t("store.howto.openAi.spacing")}
           links={{ pink: <strong>{t("store.howto.openAi.pink")}</strong> }}
         />
-        <Text
-          text={t("store.howto.openAi.mapExample")}
-          links={{
-            map: (
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.nps.gov/npgallery/AssetDetail/c51f64fd-51dc-400e-b562-d02789c95933"
-              >
-                {t("store.howto.openAi.map")}
-              </a>
-            ),
-          }}
-        />
+        <details>
+          <summary className="cursor-pointer font-medium">
+            {t("store.howto.openAi.map")}
+          </summary>
+          <div className="mt-3">
+            <Text
+              text={t("store.howto.openAi.mapExample")}
+              links={{
+                map: (
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.nps.gov/npgallery/AssetDetail/c51f64fd-51dc-400e-b562-d02789c95933"
+                  >
+                    {t("store.howto.openAi.map")}
+                  </a>
+                ),
+              }}
+            />
+          </div>
+        </details>
       </TaskStep>
       <TaskStep
         title={t("store.howto.openAi.edit")}

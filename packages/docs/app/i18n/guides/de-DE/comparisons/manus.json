@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus kann aus einem Briefing ein fertiges Foliendeck machen.** Mit OpenClaw oder Hermes Agent müssen Sie das Layout selbst fertigstellen."
+      "h": "57cd8ae698d4",
+      "t": "Manus kann dir ein fertiges Foliendeck liefern. Was ändert sich, wenn **du den Agenten selbst betreibst**?"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Eine Hermes-Agent-Routine namens Lieferantenprüfung am Montag, eingestellt auf jeden Montag um 8:00 AM und noch nicht ausgeführt"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Eine Beispielroutine, nie ausgeführt."
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent ist so eingestellt, dass er jeden Montag um 8 Uhr die Lieferanten prüft."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

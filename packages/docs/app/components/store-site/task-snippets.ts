@@ -30,7 +30,7 @@ export const snippets = {
   },
   dailyDate: {
     lang: "markdown",
-    code: '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}',
+    code: '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}\n\n## Focus\n- \n\n## Decisions\n| Decision | Why | Revisit if |\n| --- | --- | --- |\n|  |  |  |\n\n## Next experiment\n- Hypothesis: \n- Smallest test: \n- Stop condition: \n\n## Open questions\n- ',
   },
   splitKeys: {
     lang: "ini",

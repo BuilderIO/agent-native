@@ -35,7 +35,7 @@ export const graphviz: AppGuide = {
       "**Automatic layout is free.** OmniGraffle also uses Graphviz for layout and adds tools for finishing a drawing by hand.",
     ],
     bad: [
-      "**It’s rarely updated.**",
+      "**It’s rarely updated.** Don’t count on quick fixes for problems you run into.",
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
       "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a PNG or SVG before you go offline**, because the editor wouldn’t reload without a connection. There’s no PDF option, and you’ll need the DOT text for later edits.",

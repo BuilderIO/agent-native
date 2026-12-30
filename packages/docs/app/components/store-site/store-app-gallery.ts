@@ -1,5 +1,9 @@
 import { appClip } from "./store-app-clips";
-import { type AppPicture, appPictures } from "./store-app-pictures";
+import {
+  type AppPicture,
+  appPictures,
+  listingDescriptions,
+} from "./store-app-pictures";
 import { type App, appScreenshots } from "./store-content";
 
 // Store and Desktop use this same order. A clip alone shouldn't hide a distinct listing picture.
@@ -22,7 +26,8 @@ export function appGallery(app: App) {
         ({ src }) =>
           (!clip || path(src) !== path(clip.poster)) &&
           !more.some((picture) => path(picture.src) === path(src)),
-      ),
+      )
+      .map((shot) => ({ ...shot, alt: listingDescriptions[path(shot.src)] })),
     ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
   return { clip, slides, more, shot: shots.at(0) };

@@ -61,8 +61,8 @@
       "t": "**Ihre Untertitel bleiben bearbeitbar.** Sie können eine SRT-Datei importieren, den Text korrigieren und ihn wieder als separate Datei speichern."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "9b9cc432359a",
-      "t": "**Nimm Lautstärkeänderungen beim Hören auf.** In FilmCraft 0.21.1 für Mac speicherte der Write-Modus die Faderbewegungen und spielte sie beim Wiederöffnen des Projekts ab."
+      "h": "be7d4eca60c6",
+      "t": "**Nimm Lautstärkeänderungen beim Hören auf.** In FilmCraft für Mac speicherte der Write-Modus die Faderbewegungen und spielte sie beim Wiederöffnen des Projekts ab."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -497,8 +497,8 @@
       "t": "Die Objektmaske von Premiere hat eine Person in einem Einzelbild umrandet. Das Tracking haben wir nicht geprüft. FilmCraft hat dieses Werkzeug nicht. Mit Ultra Key entfernte FilmCraft einen einfarbigen grünen Hintergrund aus einer gezeichneten Form, doch die weiche Kante wurde schmaler und bekam einen leichten Farbstich."
     },
     "rev:filmcraft:note:steady": {
-      "h": "a1d0780a9666",
-      "t": "Kdenlive reduzierte simulierte Kamerabewegungen durch Zuschneiden und Heranzoomen. Der Warp-Stabilisator von FilmCraft beließ das Verwackeln in unserem exportierten Testclip."
+      "h": "a01c87735ce2",
+      "t": "Der Warp Stabilizer von FilmCraft ließ das Wackeln in unserem exportierten Testclip stehen."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

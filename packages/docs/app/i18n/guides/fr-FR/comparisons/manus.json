@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "67ea07282f41",
-      "t": "**Manus peut transformer un brief en diaporama terminé.** Avec OpenClaw ou Hermes Agent, attendez-vous à finir la mise en page vous-même."
+      "h": "57cd8ae698d4",
+      "t": "Manus peut vous remettre une présentation terminée. Qu’est-ce qui change quand **vous faites tourner l’agent vous-même** ?"
     },
     "alt:manus:quickTake": {
       "h": "01036c6156a8",
@@ -113,8 +113,8 @@
       "t": "Une routine Hermes Agent appelée Vérification des fournisseurs du lundi, programmée tous les lundis à 8:00 AM et pas encore exécutée"
     },
     "alt:manus:app:hermes-agent.slides[1].caption": {
-      "h": "5495b361cb18",
-      "t": "Exemple de routine, jamais exécutée."
+      "h": "41f0f278bad6",
+      "t": "Hermes Agent est configuré pour vérifier les fournisseurs chaque lundi à 8 h."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
       "h": "7f75ad87d206",

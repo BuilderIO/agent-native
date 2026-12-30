@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "**Will guests sketch with you once, or will the board grow into a collection of pages and notes?**",
+  lead: "Will guests sketch with you once, or will the board grow into **a collection of pages and notes**?",
   quickTake:
     "Use **Excalidraw** for guest sketches or an embedded canvas.\nChoose **tldraw** for multiple pages and live view-only links.\nTry **AFFiNE** to keep drawings beside notes.",
   overview:

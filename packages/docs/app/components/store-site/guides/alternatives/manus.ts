@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "**Manus can turn a brief into a finished slide deck.** With OpenClaw or Hermes Agent, expect to finish the layout yourself.",
+  lead: "Manus can hand you a finished slide deck. What changes when **you run the agent yourself**?",
   quickTake:
     "**Manus** for hosted, presentable slides with no setup.\n**Hermes Agent** if you will run schedules and chat apps yourself.\n**OpenClaw** for local files and memory you can edit yourself.",
   overview:
@@ -100,7 +100,8 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/hermes-agent-routine.webp",
           alt: "A Hermes Agent routine called Monday supplier check, set for every Monday at 8:00 AM and not run yet",
-          caption: "An example routine, never run.",
+          caption:
+            "Hermes Agent is set to check suppliers every Monday at 8 a.m.",
           width: 1920,
           height: 1012,
         },

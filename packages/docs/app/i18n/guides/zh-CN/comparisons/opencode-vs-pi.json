@@ -41,8 +41,8 @@
       "t": "OpenCode 展示两处代码差异，随后把八条记录筛选到只剩两条，再到零条，最后恢复显示全部八条。"
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "这里用的是发布方提供的 OpenCode Desktop 2.7.0。目前从 Agent-Native 下载的版本有 Review，但没有 Browser 面板。"
+      "h": "a43d3023bae1",
+      "t": "这里用的是发布方提供的 OpenCode Desktop。从 Agent-Native 下载的版本有 Review，但没有 Browser 面板。"
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

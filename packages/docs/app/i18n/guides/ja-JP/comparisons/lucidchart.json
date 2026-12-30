@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8e29b114b0d6",
-      "t": "**Visio 図面を draw.io へ移す前に拡張子を確認してください。** 現行の VSDX ファイルは開けますが、古い VDX ファイルは残ります。"
+      "h": "6e6351aea801",
+      "t": "無料アプリで**古い Visio 図面**を編集できますか？ ファイルの拡張子が .vsdx か .vdx かによって変わります。"
     },
     "alt:lucidchart:quickTake": {
       "h": "e69744da3894",

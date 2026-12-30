@@ -8,7 +8,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "**A task can survive the move from Todoist and lose its next deadline.** Can you trust your Friday reminders to keep repeating?",
+  lead: "A task can survive the move from Todoist and **lose its next deadline**. Can you trust your Friday reminders to keep repeating?",
   quickTake:
     "Choose **Super Productivity** to bill by the hour and plan around estimates.\nUse **Vikunja** for shared projects on your own server.\nKeep **Todoist** for phone-first lists already shared.",
   overview:

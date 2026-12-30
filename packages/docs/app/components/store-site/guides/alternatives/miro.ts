@@ -170,6 +170,7 @@ export const miroAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "easier to do manage multiple scenes",
             text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47576890",

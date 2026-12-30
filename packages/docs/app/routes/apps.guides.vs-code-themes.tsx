@@ -1,15 +1,10 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useLoaderData } from "react-router";
 
-import { ModRows } from "../components/store-site/store-mod-rows";
-import {
-  isReleasedMod,
-  modsForApp,
-} from "../components/store-site/store-mods-data";
-import { StoreActions } from "../components/store-site/store-open";
 import {
   FurtherReading,
   TaskCode,
+  TaskCustomization,
   TaskGuide,
   TaskHero,
   TaskStep,
@@ -27,15 +22,6 @@ export const meta = () => [
   { title: vsCodeThemesGuide.title + " | Agent-Native" },
   { name: "description", content: vsCodeThemesGuide.description },
 ];
-
-const highlightedModIds = new Set([
-  "code-server-vertical-tabs",
-  "code-server-modern-workbench",
-]);
-
-const extraVsCodeMods = modsForApp("code-server").filter(
-  (mod) => isReleasedMod(mod) && !highlightedModIds.has(mod.id),
-);
 
 interface WorkflowPick {
   name: string;
@@ -207,117 +193,17 @@ export default function Page() {
         </div>
       </section>
 
-      <section
-        id="customize"
-        aria-labelledby="customize-heading"
-        className="mt-10 grid min-w-0 border-t border-[var(--b-border-subtle)] pt-8"
-      >
-        <div className="grid max-w-[74ch] gap-3 pb-6">
-          <h2
-            id="customize-heading"
-            className="m-0 text-2xl font-semibold tracking-tight"
-          >
-            Customize VS Code further
-          </h2>
-          <p className="m-0">
-            With{" "}
-            <a
-              href="/apps/store/code-server/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Agent-Native
-            </a>
-            , you can use your own agent to customize VS Code (OSS).
-          </p>
-          <p className="m-0">
-            Try “Add a status bar button that toggles between Catppuccin Mocha
-            and Catppuccin Latte and remembers my choice per workspace.”
-          </p>
-          <p className="m-0">
-            Or try a{" "}
-            <a
-              href="/apps/store/code-server/#mods"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              community mod
-            </a>{" "}
-            like Vertical Tabs or Modern Workbench.
-          </p>
-          <StoreActions
-            type="app"
-            id="code-server"
-            guide="task"
-            agentNativeLabel="Get VS Code (OSS) with Agent-Native"
-            agentNativeDescription="Add features with your own coding agent."
-          />
-        </div>
-
-        <TaskStep
-          title="Vertical Tabs"
-          src="/store-preview/mods/code-server-vertical-tabs"
-          poster="/store-preview/mods/code-server-vertical-tabs-result.webp?v=be5a12baf1"
-          width={1280}
-          height={800}
-          caption="Filter and jump across open files in a vertical sidebar list grouped by editor pane."
-        >
-          <p className="m-0">
-            <a href="/apps/mods/code-server-vertical-tabs/">Vertical Tabs</a>{" "}
-            moves your open files into a searchable sidebar list grouped by
-            editor group so long filenames stay readable when a top tab bar runs
-            out of room.
-          </p>
-          <p className="m-0">
-            Toggle the list with <kbd>Option+Shift+V</kbd>, type part of a
-            filename to narrow it down, and select a file without changing your
-            layout.
-          </p>
-          <StoreActions
-            type="mod"
-            id="code-server-vertical-tabs"
-            outline
-            align="start"
-          />
-        </TaskStep>
-
-        <TaskStep
-          title="Modern Workbench"
-          src="/store-preview/mods/code-server-modern-workbench"
-          poster="/store-preview/mods/code-server-modern-workbench-result.webp?v=8585bd00f7"
-          width={1280}
-          height={800}
-          caption="Select code and press Command+K (or Ctrl+K) to ask an agent inline with file and line context."
-        >
-          <p className="m-0">
-            <a href="/apps/mods/code-server-modern-workbench/">
-              Modern Workbench
-            </a>{" "}
-            opens an inline question box right over your selected lines with a
-            file and line-number label, sending the prompt straight to the
-            Agents panel.
-          </p>
-          <p className="m-0">
-            Press <kbd>Enter</kbd> to submit or <kbd>Esc</kbd> to dismiss
-            without leaving the editor.
-          </p>
-          <StoreActions
-            type="mod"
-            id="code-server-modern-workbench"
-            outline
-            align="start"
-          />
-        </TaskStep>
-
-        {extraVsCodeMods.length > 0 && (
-          <div className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
-            <h3 className="m-0 text-lg font-semibold">
-              More VS Code (OSS) mods
-            </h3>
-            <ModRows list={extraVsCodeMods} />
-          </div>
-        )}
-      </section>
+      <TaskCustomization
+        title="Customize VS Code further"
+        src="/store-preview/mods/code-server-vertical-tabs"
+        width={1280}
+        height={800}
+        caption="Filter and jump across open files in a vertical sidebar list grouped by editor pane."
+        app="VS Code (OSS)"
+        id="code-server"
+        mods={["code-server-vertical-tabs", "code-server-modern-workbench"]}
+        prompt="Add a status bar button that toggles between Catppuccin Mocha and Catppuccin Latte and remembers my choice per workspace."
+      />
 
       <FurtherReading
         links={[

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird kann deine Google-Termine bearbeiten.** Deine öffentliche Buchungsseite und Zahlungen bleiben außerhalb der App."
+      "h": "ce7766ea740a",
+      "t": "Google-Termine in einer Desktop-App zu bearbeiten ist einfach. Was passiert mit deiner **Buchungsseite und den Zahlungen**?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
-      "t": "**Bleib bei Google Calendar** für bezahlte Buchungen in einem passenden Tarif.\n**Thunderbird** lässt dich Google-Termine auf dem Desktop bearbeiten.\n**Agent-Native Calendar** zeigt freie Zeiten kalenderübergreifend an."
+      "h": "89308bbf331c",
+      "t": "Bleib bei **Google Calendar** für bezahlte Buchungen in einem passenden Tarif.\n**Thunderbird** lässt dich Google-Termine auf dem Desktop bearbeiten.\n**Agent-Native Calendar** zeigt freie Zeiten kalenderübergreifend an."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

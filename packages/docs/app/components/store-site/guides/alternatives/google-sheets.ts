@@ -17,7 +17,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc pivot picture: our test workbook pivot table in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "**Does your sheet need live updates from people or other sheets?** A local workbook can look right while showing old results.",
+  lead: "Does your sheet need **live updates from people** or other sheets? A local workbook can look right while showing old results.",
   quickTake:
     "Keep **Google Sheets** for shared budgets and IMPORTRANGE.\nUse **LibreOffice Calc** for local Excel files.\nIn **GridCraft**, check formula results after you edit.",
   overview:

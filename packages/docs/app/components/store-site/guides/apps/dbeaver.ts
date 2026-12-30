@@ -26,7 +26,7 @@ export const dbeaver: AppGuide = {
     bad: [
       "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
       "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate.",
-      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver 26.3.1 didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
+      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
     ],
   },
   window: {

@@ -1583,7 +1583,7 @@
       "id": "ghostty-toggle-tabs",
       "app": "ghostty",
       "title": "Toggle tabs",
-      "summary": "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
+      "summary": "Press Command+B to jump back to your previous Ghostty tab, and again to return.",
       "url": "https://www.agent-native.com/apps/mods/ghostty-toggle-tabs/",
       "status": "desktop"
     },
@@ -2079,14 +2079,14 @@
       "id": "univer-compare-sheets",
       "app": "univer",
       "title": "Compare sheets",
-      "summary": "See exactly which prices changed between two versions of a quote.",
+      "summary": "See exactly which values changed between two versions of a sheet.",
       "url": "https://www.agent-native.com/apps/mods/univer-compare-sheets/",
       "status": "source",
       "source": {
         "id": "univer-compare-sheets",
         "version": 1,
         "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
-        "manifest": "69827bcd1cb0a88d2521b6f0a6fa5a76c094d7fe65eada7853ab3ae150d2e034",
+        "manifest": "17a9d5ef8c340cb0d530bf0a4e3e6df0fe5404839b64d54cf69db7da6d0fe280",
         "patch": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869",
         "identity": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869"
       }
@@ -3215,7 +3215,7 @@
       "id": "mailcraft-split-inbox",
       "app": "mailcraft",
       "title": "Split inbox",
-      "summary": "Try Direct and Lists tabs in MailCraft’s sample inbox. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. You can import saved .eml and .mbox files in the browser edition, but you can’t connect a live inbox here.",
+      "summary": "Read personal messages separately from newsletters with Direct and Lists tabs in MailCraft’s sample inbox.",
       "url": "https://www.agent-native.com/apps/mods/mailcraft-split-inbox/",
       "status": "source",
       "source": {

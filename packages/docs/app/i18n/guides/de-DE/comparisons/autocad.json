@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "b19a2282df8c",
-      "t": "**Die Zeichnung bleibt beim Wechsel von AutoCAD womöglich erhalten, aber auf den Druckbögen fehlen Teile.** Was bekommt dein Kunde?"
+      "h": "8d4e9572d75a",
+      "t": "Die Zeichnung bleibt beim Wechsel von AutoCAD womöglich erhalten, aber **auf den Druckbögen fehlen Teile**. Was bekommt dein Kunde?"
     },
     "alt:autocad:quickTake": {
       "h": "086e5938ae54",

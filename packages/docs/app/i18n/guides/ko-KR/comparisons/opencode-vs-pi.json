@@ -41,8 +41,8 @@
       "t": "OpenCode가 코드 변경 내역 두 건을 보여 준 뒤 필터를 조정해 레코드 8개를 2개, 0개로 줄였다가 다시 8개 모두 표시합니다."
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "개발사가 직접 배포하는 OpenCode Desktop 2.7.0입니다. 현재 Agent-Native에서 내려받는 버전에는 Review 패널은 있지만 Browser 패널은 없습니다."
+      "h": "a43d3023bae1",
+      "t": "개발사가 직접 배포하는 OpenCode Desktop입니다. Agent-Native에서 내려받는 버전에는 Review 패널은 있지만 Browser 패널은 없습니다."
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

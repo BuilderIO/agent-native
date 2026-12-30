@@ -391,7 +391,7 @@
   },
   "MailCraft": {
     "label": "Free",
-    "note": "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. The Store version opens saved .eml and .mbox files. To connect a live inbox, get MailCraft’s desktop app.",
+    "note": "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. The version you install here opens saved .eml and .mbox files. To connect a live inbox, get MailCraft’s desktop app.",
     "url": "https://github.com/UCSLabs/mailcraft"
   },
   "Manus": {

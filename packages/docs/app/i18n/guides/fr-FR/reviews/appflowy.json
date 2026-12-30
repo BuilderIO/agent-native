@@ -73,8 +73,8 @@
       "t": "**Vous pouvez enregistrer des pages au format PDF, HTML ou Markdown et des tableaux au format CSV.** Le mod Export Markdown enregistre un dossier de pages à la fois, mais conservez des copies séparées des pièces jointes, des discussions et des bases de données."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "32681585e366",
-      "t": "**Les dates CSV importées peuvent être décalées d’un jour plus tôt.** Les images stockées à côté des pages Markdown peuvent ne pas se charger si vous ne donnez pas le chemin complet de chaque fichier (les nôtres ne se chargeaient pas sans les chemins complets)."
+      "h": "3669e29ee2a6",
+      "t": "**Vérifiez les dates et les images après l’import.** Les dates d’un CSV peuvent être décalées d’un jour en arrière, et les images stockées à côté des pages Markdown ne se sont chargées qu’une fois le chemin complet de chaque fichier indiqué."
     },
     "rev:appflowy:v.bad[1]": {
       "h": "5f270d62c014",

@@ -1,11 +1,11 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "bce95af6eb1c",
-      "t": "**Thunderbird は Google イベントを編集できます。** 公開予約ページと支払いはアプリの外に残ります。"
+      "h": "ce7766ea740a",
+      "t": "デスクトップアプリからGoogleの予定を編集するのは簡単です。では、**予約ページや支払い**はどうなるのでしょうか？"
     },
     "alt:google-calendar:quickTake": {
-      "h": "6f49c5b52c62",
+      "h": "89308bbf331c",
       "t": "対象プランで有料の予約機能を使うなら**Google Calendar**を継続してください。\n**Thunderbird**ならデスクトップ上でGoogleの予定を編集できます。\n**Agent-Native Calendar**は複数カレンダーをまたいで空き時間を表示します。"
     },
     "alt:google-calendar:overview": {

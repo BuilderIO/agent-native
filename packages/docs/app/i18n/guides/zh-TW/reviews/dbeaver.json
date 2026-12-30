@@ -77,8 +77,8 @@
       "t": "**有些常用工具需要付費。**DBeaver 將查詢結果圖表和 MongoDB 支援列在 Lite 版中，年費為 $113。若要比較兩個完整資料表的資料列，則需要年費 $255 的 Enterprise 或 Ultimate。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e1cfe3cb6af4",
-      "t": "**重新命名欄位需要更小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 26.3.1 沒有列出我們的查詢，請在儲存的 SQL 中尋找舊名稱。"
+      "h": "c8097c17dc59",
+      "t": "**重新命名列需要更加小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 沒有列出我們的查詢，請在儲存的 SQL 中查詢舊名稱。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",

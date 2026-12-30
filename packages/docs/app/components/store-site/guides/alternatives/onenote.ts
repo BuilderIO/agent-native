@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**Moving years of OneNote notebooks is harder than starting a new one.** Pen marks can shift even when the words come through.",
+  lead: "Moving years of OneNote notebooks is harder than starting a new one. **Pen marks can shift** even when the words come through.",
   quickTake:
     "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The Get edition couldn’t import our notebooks.\nTry **AFFiNE** for new notes and sketches.",
   overview:

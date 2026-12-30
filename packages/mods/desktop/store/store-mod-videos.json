@@ -40,13 +40,13 @@
   },
   "photocraft-history-wipe": {
     "id": "photocraft-history",
-    "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=1fe874453c",
-    "width": 1280,
-    "height": 800
+    "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=1648a38ab0",
+    "width": 720,
+    "height": 646
   },
   "photocraft-keep-the-warp": {
     "id": "photocraft-keep-the-warp",
-    "src": "/store-preview/mods/photocraft-keep-the-warp.mp4?v=05b6f32117",
+    "src": "/store-preview/mods/photocraft-keep-the-warp.mp4?v=3964dd99a7",
     "width": 1280,
     "height": 800
   },

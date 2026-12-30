@@ -157,8 +157,8 @@
       "t": "ما الذي تستخدمه"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**يذكر OpenCode أنه يقرأ CLAUDE.md عادةً** عندما لا يكون هناك AGENTS.md في المجلد نفسه. سجّل الدخول عبر وضع Claude Agent وسيتجاوز CLAUDE.md بالكامل."
+      "h": "9ddea9c39960",
+      "t": "**تقول وثائق التعليمات والمهارات في OpenCode** إن OpenCode القياسي يقرأ CLAUDE.md عند غياب AGENTS.md ويكتشف مجلدات .claude/skills العامة وتلك الخاصة بالمشروع. وتنص وثائق Claude Agent فيه على أن Claude Agent يمرّر AGENTS.md والمهارات الخاصة بـ OpenCode، بينما لا تُحمَّل إعدادات Claude Code نفسه ولا CLAUDE.md ولا الخطافات ولا المهارات ولا الذاكرة ولا خوادم MCP."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "يتجاوز إعداد Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**يذكر OpenCode أن Claude Agent يشغّل Claude Code بعد تسجيل الدخول** لكنه يتجاوز إعداداتك وCLAUDE.md وhooks والمهارات والذاكرة وخوادم MCP."
+      "h": "e67b5c733c98",
+      "t": "**تقول وثائق Claude Agent في OpenCode إنه يشغّل Claude Code بعد تسجيل الدخول** باستخدام AGENTS.md والمهارات والأدوات والأذونات الخاصة بـ OpenCode، بينما لا تُحمَّل إعدادات Claude Code نفسه ولا CLAUDE.md ولا الخطافات ولا المهارات ولا الذاكرة ولا خوادم MCP."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -205,8 +205,8 @@
       "t": "منتقي نموذج OpenCode مفتوحًا، يُدرج نماذج Ollama المحلية بجانب نماذج OpenCode Free المستضافة"
     },
     "rev:opencode:story:models.b[2].t[0]": {
-      "h": "ff9461c7ba5d",
-      "t": "**يمكنك المزج بين النماذج المحلية والمستضافة عبر المهام** بحسب متطلبات الخصوصية والميزانية."
+      "h": "862d2640f951",
+      "t": "**يمكنك المزج بين النماذج المحلية والمستضافة بين المهام**، بحسب الخصوصية والميزانية. اطّلع على كيفية "
     },
     "rev:opencode:story:models.b[3].t[0]": {
       "h": "3da3956f47b4",
@@ -421,8 +421,8 @@
       "t": "هل يمكنني استخدام خطة Claude في OpenCode؟"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "9705f810bdd0",
-      "t": "**نعم، عبر وضع Claude Agent** بعد تسجيل الدخول إلى Claude Code. فهو يشغّل Claude Code في الخلفية، لكنه يتجاوز إعدادات Claude Code وملف CLAUDE.md وhooks وskills وmemory وخوادم MCP."
+      "h": "49b080866fce",
+      "t": "**نعم، عبر وضع Claude Agent** بعد تسجيل الدخول إلى Claude Code. تقول وثائق OpenCode إن Claude Agent يمرّر AGENTS.md والمهارات والأدوات والأذونات الخاصة بـ OpenCode، بينما لا تُحمَّل إعدادات Claude Code نفسه ولا CLAUDE.md ولا الخطافات ولا المهارات ولا الذاكرة ولا خوادم MCP."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -675,6 +675,14 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "طرفية OpenCode 2.6.7 على Linux في مساحة عمل ملاحظات خيالية حيث تُدرج فتح منتقي النموذج بمفتاح القائد كتالوج النماذج غير المسجل مع تحديد، ثم يغلق Escape المنتقي ويعيد الموجه"
+    },
+    "rev:opencode:story:models.b[2].t[1]": {
+      "h": "bed14d769d39",
+      "t": "تشغيل OpenCode مع نموذج Ollama محلي"
+    },
+    "rev:opencode:story:models.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

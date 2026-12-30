@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "3e4d5d7ae5b5",
-      "t": "**Nextcloud 需要服务器来提供 Dropbox 式分享链接。** Syncthing 无需中央服务器，把副本放在你的电脑上。"
+      "h": "58d45a295f72",
+      "t": "在自己的电脑之间同步，并不等于有了单独的备份。离开 Dropbox 后，**你的在线副本放在哪里**？"
     },
     "alt:dropbox:quickTake": {
-      "h": "35130784148f",
-      "t": "生成任何人都能打开的分享链接用 **Google Drive**。\n从自有服务器分享文件选 **Nextcloud**。\n在多台自己的电脑之间私密同步用 **Syncthing**。"
+      "h": "4264c2de7829",
+      "t": "生成任何人都能打开的分享链接用 **Google Drive**。\n从自有服务器分享文件选 **Nextcloud**。\n在多台自己的电脑之间私密同步用 **Syncthing**。\n想在任何地方使用文件、又不想自己运行服务器，就继续用 **Dropbox**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

@@ -55,7 +55,7 @@ export const filmcraft: AppGuide = {
     good: [
       "**Your source and your cut stay in view.** They sit side by side above the timeline, and the ripple, roll, slip and slide tools are there too.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",
-      "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, Write mode saved the fader movements and replayed them when the project reopened.",
+      "**Record volume changes as you listen.** In FilmCraft for Mac, Write mode saved the fader movements and replayed them when the project reopened.",
     ],
     bad: [
       "**Moving an edit from Premiere can mean rebuilding it.** FilmCraft can’t open Premiere projects, and every timeline we exported from Premiere lost the link to its clips.",

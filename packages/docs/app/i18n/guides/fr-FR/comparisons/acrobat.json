@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "703b85abbc63",
-      "t": "**Supprimer une page PDF peut en laisser le contenu.** Nous avons récupéré l’original de copies enregistrées dans ONLYOFFICE."
+      "h": "ef3144e56d3a",
+      "t": "Quand vous supprimez une page d’un PDF, peut-on encore **récupérer le texte** ? Quels éditeurs gratuits le suppriment définitivement ?"
     },
     "alt:acrobat:quickTake": {
       "h": "f4f7eb3448b9",
@@ -473,8 +473,8 @@
       "t": "Nous avons signé des PDF avec des certificats dans Acrobat Pro tout en étant connecté et dans Acrobat Reader gratuit tout en étant déconnecté. Chaque app a marqué notre propre signature comme valide quand nous avons rouvert la copie sur le même Mac.\n\nLe lecteur PDF d’un destinataire peut ne pas faire confiance à un certificat que vous créez vous-même.\n\nPdfCraft peut ajouter une signature ou signer avec un certificat. Un autre programme a confirmé que la signature créée avec l’outil en ligne de commande de PdfCraft était intacte.\n\nONLYOFFICE insère une signature dessinée, tapée ou téléversée comme une image. Nous n’avons trouvé aucune documentation sur la signature de PDF avec un certificat dans ONLYOFFICE."
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "bbea161e7e23",
-      "t": "L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Les créateurs de PdfCraft indiquent que la modification fiable du texte est limitée ou absente. Dans Acrobat Pro, nous avons remplacé un mot dans du texte courant, et la modification a été conservée après l’enregistrement et la réouverture, avec les mêmes retours à la ligne. Nous n’avons pas essayé les colonnes, les tableaux ou les pages numérisées. L’éditeur PDF d’ONLYOFFICE comporte un bouton Edit Text qui balise les zones de texte pour les modifier."
+      "h": "c9bb168b150b",
+      "t": "Sur Mac, les puces sont restées alignées après de petites modifications dans PdfCraft, jusqu’à ce que le texte passe à la ligne. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Les créateurs de PdfCraft indiquent que la modification fiable du texte est limitée ou absente. Dans Acrobat Pro, nous avons remplacé un mot dans du texte courant, et la modification a été conservée après l’enregistrement et la réouverture, avec les mêmes retours à la ligne. Nous n’avons pas essayé les colonnes, les tableaux ou les pages numérisées. L’éditeur PDF d’ONLYOFFICE comporte un bouton Edit Text qui balise les zones de texte pour les modifier."
     },
     "cmp:acrobat:row:review-comments.note": {
       "h": "ff071c15cb22",
@@ -605,8 +605,8 @@
       "t": "Existe-t-il un éditeur PDF gratuit aussi performant qu’Acrobat ?"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "17fa8de5ca24",
-      "t": "**Pour les tâches courantes, PdfCraft s’en sort bien, et ONLYOFFICE permet de modifier gratuitement le texte des PDF dans son application de bureau.** L’application Mac de PdfCraft a enregistré une petite modification du texte, mais nous n’avons pas vérifié la mise en page. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page."
+      "h": "fa2cd6aa7215",
+      "t": "**Pour les tâches courantes, PdfCraft s’en sort bien, et ONLYOFFICE permet de modifier gratuitement le texte des PDF dans son application de bureau.** Sur Mac, les puces sont restées alignées après de petites modifications dans PdfCraft, jusqu’à ce que le texte passe à la ligne. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page."
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",

@@ -93,8 +93,8 @@
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
     },
     "rev:wordcraft:perf": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a ouvert un très long document illustré et y a remplacé le texte le plus vite, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "rev:wordcraft:method[0][0]": {
       "h": "1c78a435c037",
@@ -717,8 +717,8 @@
       "t": "**L’outil est conçu pour une seule personne à la fois.** Gardez Word si vous devez modifier des documents à plusieurs ou exécuter des macros Word."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "de736bcb675c",
-      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft 0.21.0 sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
+      "h": "04a4678c3b89",
+      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",

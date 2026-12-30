@@ -73,8 +73,8 @@
       "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "2dfdf4584f30",
-      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**"
+      "h": "c8a36c86d394",
+      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**这里安装的版本无法导入，而且即使是 Mac 版，也会把智能收藏集变成普通相册。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",

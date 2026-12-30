@@ -2,12 +2,12 @@
   "locale": "zh-CN",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "62f6c4529f2d",
-      "t": "一款免费助手声称更新了我们的电子表格，**保存的文件却并非如此。** 哪些修改可以放心交给它？"
+      "h": "dc823670aeb2",
+      "t": "一款免费助手声称更新了我们的电子表格，**保存的文件却并非如此**。 哪些修改可以放心交给它？"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "0db2b45d0b75",
-      "t": "**Freefall** 在 Mac 上最接近 Skydive。至于在 Linux 上离线编辑电子表格，这四个替代品目前我们都不放心使用。"
+      "h": "db2689d7e70a",
+      "t": "在 Mac 上选 **Freefall**，它最接近 Skydive。\n如果每项任务都必须完成，且每周额度够用，就继续用 **Skydive**。\n至于在 Linux 上离线编辑电子表格，这四个替代品目前我们都不放心使用。"
     },
     "alt:openai-skydive:overview": {
       "h": "58a89d29370e",
@@ -538,8 +538,8 @@
       "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本页无评级地介绍。它们的列显示我们的 Linux 测试和制造方文档支持什么，不是排名。在 Mac 订单表上，Freefall 几乎追平了 Skydive。DeskDive 的高亮是指导，不是编辑。"
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "33a473311768",
-      "t": "**如果你依赖 Skydive 填写表单，请保留它。**在 Mac 上，它在我们的面包店订单表上完成了全部 9 次尝试。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。如果你打算切换，请先尝试搭配 Claude Sonnet 5 的 Freefall。检查每次保存。在一次尝试中，它把正确的配送备注输入了两次。在另一项使用本地模型的 Linux 电子表格测试中，四款替代方案均未能正确完成所要求的编辑。Opensky 搭配 GPT-6.1 Terra 选择了订单并勾选了复选框，但它未保存备注就表示已完成。LocalDive 仅搞定了复选框。DeskDive 在我们的配置中拒绝执行这些操作。换个服务商或许可以。"
+      "h": "0f5ce0cdac23",
+      "t": "**如果你依赖 Skydive 填写表单，请保留它。**在 Mac 上，它在我们的面包店订单表上完成了全部 9 次尝试。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。如果你打算切换，请先尝试 Freefall，并检查每次保存，因为在一次尝试中，它把配送备注输入了两次。在另一项使用本地模型的 Linux 电子表格测试中，四款替代方案均未能正确完成所要求的编辑。"
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",

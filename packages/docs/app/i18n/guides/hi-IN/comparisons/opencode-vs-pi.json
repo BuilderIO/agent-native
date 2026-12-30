@@ -41,8 +41,8 @@
       "t": "OpenCode दो डिफ़ दिखाता है। फिर फ़िल्टर करने पर आठ रिकॉर्ड में से पहले दो दिखते हैं, फिर एक भी नहीं और फिर से आठों दिखते हैं।"
     },
     "vs:opencode-vs-pi.apps[0].text.clip.caption": {
-      "h": "107b500cc65f",
-      "t": "यह प्रकाशक से लिया गया OpenCode Desktop 2.7.0 है। Agent-Native से डाउनलोड किए गए संस्करण में अभी Review है, लेकिन Browser पैनल नहीं है।"
+      "h": "a43d3023bae1",
+      "t": "यह प्रकाशक से लिया गया OpenCode Desktop है। Agent-Native से डाउनलोड किए गए संस्करण में Review है, लेकिन Browser पैनल नहीं है।"
     },
     "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
       "h": "724b3755322c",

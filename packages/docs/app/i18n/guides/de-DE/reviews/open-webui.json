@@ -81,8 +81,8 @@
       "t": "**Websuche und Bilder erfordern zusätzliche Einrichtung.** Ein Administrator muss die Websuche aktivieren. Für die Bilderzeugung muss ein externer Bilddienst verbunden werden."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "bba0346e758d",
-      "t": "**Die Store-Version lässt sich nur auf Ihrem Computer öffnen.** Um auf einem Smartphone zu chatten, betreiben Sie Ihren eigenen Open-WebUI-Server, den das Smartphone erreichen kann."
+      "h": "ba6b3d256073",
+      "t": "**Die Version, die Sie hier installieren, lässt sich nur auf Ihrem Computer öffnen.** Um auf einem Smartphone zu chatten, betreiben Sie Ihren eigenen Open-WebUI-Server, den das Smartphone erreichen kann."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",

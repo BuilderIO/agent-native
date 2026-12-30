@@ -81,8 +81,8 @@
       "t": "**La búsqueda web y las imágenes requieren configuración adicional.** Un administrador debe activar la búsqueda web, y para generar imágenes hay que conectar un servicio externo de imágenes."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "bba0346e758d",
-      "t": "**La versión de Store solo se abre en tu ordenador.** Para chatear en un teléfono, ejecuta tu propio servidor de Open WebUI al que el teléfono pueda conectarse."
+      "h": "ba6b3d256073",
+      "t": "**La versión que instalas aquí solo se abre en tu ordenador.** Para chatear en un teléfono, ejecuta tu propio servidor de Open WebUI al que el teléfono pueda conectarse."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
