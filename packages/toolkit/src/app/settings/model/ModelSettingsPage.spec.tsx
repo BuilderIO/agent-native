@@ -523,6 +523,40 @@ describe("ModelSettingsPage", () => {
     );
   });
 
+  it("counts the organization's older Builder connection when it is the one in use", async () => {
+    state.listing = listing({}, {});
+    state.builder = builderFlow({
+      effective: "workspace",
+      grants: { personal: { connectedAt: 2, needsReconnect: false } },
+    });
+    await render();
+
+    expect(row("provider-personal-builder").textContent).toContain(
+      "Connected. The organization's connection is used instead. Use mine",
+    );
+  });
+
+  it("does not credit the organization for a member's own older connection", async () => {
+    state.listing = listing(
+      {},
+      {
+        anthropic: {
+          personal: { scope: "user", masked: "••••1234", updatedAt: 1 },
+        },
+      },
+    );
+    state.builder = builderFlow({
+      effective: "workspace",
+      grants: {},
+      canConnect: { org: false, personal: true },
+    });
+    await render();
+
+    expect(row("provider-personal-builder").textContent).not.toContain(
+      "organization",
+    );
+  });
+
   it("gives admins the organization key, the default select, and the restriction", async () => {
     state.listing = listing(
       { canManageOrg: true, canUpdateDefault: true },

@@ -614,6 +614,9 @@ function BuilderRow({
     ? !!grant && !grant.needsReconnect
     : flow.configured;
   const orgConnected = !!flow.grants?.org && !flow.grants.org.needsReconnect;
+  // The org's workspace row has no grant. Over a working personal connection
+  // nothing else answers as "workspace": the solo row is read after both.
+  const workspaceInUse = flow.effective === "workspace";
   const space =
     flow.orgName &&
     (!hasOrganization ||
@@ -642,8 +645,8 @@ function BuilderRow({
         : t(`${K}builderOrgNotConnectedMember`);
   } else if (connected && restricted) {
     description = t(`${K}restrictedRow`);
-  } else if (connected && hasOrganization && orgConnected) {
-    const orgInUse = flow.effective === "org";
+  } else if (connected && hasOrganization && (orgConnected || workspaceInUse)) {
+    const orgInUse = flow.effective === "org" || workspaceInUse;
     description = (
       <>
         {orgInUse
