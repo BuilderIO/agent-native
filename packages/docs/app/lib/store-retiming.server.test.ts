@@ -44,9 +44,12 @@ describe("notes on speed tests we’re timing again", () => {
     // oracle-change: Seven more tests are being timed again, and two calendars have their month job redone.
     const retest = (...apps: string[]) =>
       Object.fromEntries(apps.map((app) => [app, "retest"]));
-    expect(noted("finder")).toEqual(
-      retest("Finder", "RustyFiles", "muCommander"),
-    );
+    // oracle-change: The Finder test also says its copy times are being redone.
+    expect(noted("finder")).toEqual({
+      Finder: "copies",
+      RustyFiles: "copies",
+      muCommander: "copies",
+    });
     expect(noted("final-cut-pro")).toEqual(
       retest("Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
     );

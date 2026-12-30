@@ -19,7 +19,7 @@ export const finderNotes = [
 ];
 
 export const finderTrial: Trial = {
-  retiming: "retest",
+  retiming: "copies",
   fullGroup: true,
   ownSession: ["muCommander"],
   // muCommander ran seven rounds.
