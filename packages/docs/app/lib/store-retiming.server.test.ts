@@ -13,6 +13,8 @@ import {
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { ApartGrades } from "../components/store-site/store-fieldwork";
 import { guideScore } from "../components/store-site/store-file-results";
+import { gradePanels } from "../components/store-site/store-grade-preview";
+import { originalGrades } from "../components/store-site/store-grade-table";
 import {
   appValues,
   gradeCoverage,
@@ -134,6 +136,41 @@ describe("notes on speed tests we’re timing again", () => {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
+  });
+
+  it("stays in the panel of a letter that comes from another test", () => {
+    const guide = alternatives.find((entry) => entry.slug === "excel");
+    if (!guide) throw new Error("No alternatives page: excel");
+    const scores = guideScores(guide);
+    const row = scores.rows.find(({ app }) => app === "Univer Sheets");
+    if (!row?.performanceHref) throw new Error("Univer’s letter moved");
+    const base = originalGrades(
+      row.app,
+      row.app,
+      "",
+      scores.originalScores,
+      "reports-univer",
+    );
+    const product = {
+      ...base,
+      cells: base.cells.map((cell, i) =>
+        i === 2
+          ? {
+              ...cell,
+              value: row.performance,
+              performanceHref: row.performanceHref,
+              retiming: row.retiming,
+            }
+          : cell,
+      ),
+    };
+    const panel = gradePanels({ product, products: [product] }).find(
+      ({ label }) => label === "Performance",
+    );
+    // Without a language provider the note reads as its key’s name.
+    expect(
+      renderToStaticMarkup(createElement("div", null, panel?.panel)),
+    ).toContain("Retiming spreadsheets");
   });
 
   it("goes beside the Linux painting test’s own grades", () => {
