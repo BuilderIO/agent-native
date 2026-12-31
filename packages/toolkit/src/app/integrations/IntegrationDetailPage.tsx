@@ -81,6 +81,7 @@ import {
   useSettingsShell,
 } from "../settings/shell/context.js";
 import type { SettingsPageContext } from "../settings/shell/registry.js";
+import { credentialMethodLabelKey } from "../shared/credential-label.js";
 import { submitToAgent } from "../shared/index.js";
 import { toast } from "../shared/toast.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
@@ -332,10 +333,18 @@ function ConnectedRow({
   reconnectError: string | null;
 }) {
   const t = useT();
-  const scope =
+  const scope = [
+    server.authMode === "oauth"
+      ? t("agentChat.credentials.method.oauth")
+      : server.authMode === "headers"
+        ? t("agentChat.credentials.method.apiKey")
+        : undefined,
     server.scope === "user"
       ? t("mcpIntegrations.personal")
-      : t("mcpIntegrations.sharedWithWorkspace");
+      : t("mcpIntegrations.sharedWithWorkspace"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <SettingsRow
       label={
@@ -472,11 +481,16 @@ function TokenConnectedRow({
           ? t("mcpIntegrations.connectionError")
           : t("mcpIntegrations.connected")
       }
-      description={
-        secret.scope === "user"
+      description={[
+        secret.method && credentialMethodLabelKey(secret.method)
+          ? t(credentialMethodLabelKey(secret.method) as string)
+          : undefined,
+        (secret.secretScope ?? secret.scope) === "user"
           ? t("mcpIntegrations.personal")
-          : t("mcpIntegrations.sharedWithWorkspace")
-      }
+          : t("mcpIntegrations.sharedWithWorkspace"),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
       control={
         secret.managedHere === false ? null : (
           <Button

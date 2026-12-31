@@ -675,6 +675,30 @@ describe("SecretsSection", () => {
     );
   });
 
+  it("shows how a key authenticates and whose value is in use", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "STRIPE_SECRET_KEY",
+        label: "Stripe secret key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "workspace",
+        managedHere: false,
+        method: "api-key",
+        secretScope: "org",
+        last4: "1234",
+      },
+    ]);
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+
+    expect(container.textContent).toContain("API key · Organization's");
+  });
+
   it("draws the Set status in a shade that stays legible on a light card", async () => {
     mockFetchWithSecrets([
       {

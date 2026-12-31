@@ -10,6 +10,11 @@ import type { ActionChatUIConfig } from "../action-ui.js";
 import type { WriteReceipt } from "../action.js";
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
+import type {
+  CredentialGrantType,
+  CredentialMethod,
+  CredentialSecretScope,
+} from "../secrets/errors.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
 
 export const ASSISTANT_RUN_DURATION_METADATA_KEY = "agentNativeRunDurationMs";
@@ -486,6 +491,8 @@ type AgentChatEventPayload =
       notExecuted?: true;
       /** Compact action write evidence retained even when `result` is truncated. */
       receipt?: WriteReceipt;
+      /** The credentials the call ran with, retained even when `result` is truncated. */
+      credentialSources?: ToolCredentialSource[];
       /** A successful invocation explicitly settled its work. */
       actionSettled?: true;
       /** The model completed the tool-call round before the action ran. */
@@ -703,3 +710,14 @@ export type RunStatus =
   | "truncated"
   | "errored"
   | "aborted";
+
+/** One credential a tool call ran with, as chat shows it ("Ran with: ..."). */
+export interface ToolCredentialSource {
+  provider: string;
+  providerLabel?: string;
+  method?: CredentialMethod;
+  grantType?: CredentialGrantType;
+  secretScope?: CredentialSecretScope;
+  accountLabel?: string;
+  connectionLabel?: string;
+}

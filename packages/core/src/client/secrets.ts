@@ -18,6 +18,10 @@ export interface SecretStatus {
    * can't decrypt it.
    */
   status: "set" | "unset" | "invalid" | "unknown" | "unreadable";
+  /** How the credential authenticates, e.g. "oauth" or "api-key". */
+  method?: string;
+  /** Whose value is in effect: the caller's own, or the organization's. */
+  secretScope?: "user" | "org";
   /** When the provider last rejected the value in effect (ms). */
   rejectedAt?: number;
   source?: SecretSource;

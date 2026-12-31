@@ -18,6 +18,10 @@ import {
 import { getDbExec } from "../db/client.js";
 import { withDatabaseErrorProvenance } from "../db/errors.js";
 import type { OrgRole } from "../org/types.js";
+import {
+  type CredentialDescriptor,
+  CredentialUnavailableError,
+} from "../secrets/errors.js";
 import { getOrgSetting, mutateOrgSetting } from "../settings/org-settings.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import {
@@ -114,11 +118,15 @@ export interface PersonalProviderKeyPolicy {
   updatedBy: string | null;
 }
 
-export class PersonalProviderKeysRestrictedError extends Error {
+export class PersonalProviderKeysRestrictedError extends CredentialUnavailableError {
   readonly statusCode = 403;
-  readonly errorCode = PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE;
-  constructor() {
-    super(PERSONAL_PROVIDER_KEYS_RESTRICTED_MESSAGE);
+  override readonly errorCode = PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE;
+  constructor(credential: CredentialDescriptor = {}) {
+    super(
+      "policy",
+      { ...credential, secretScope: "user" },
+      PERSONAL_PROVIDER_KEYS_RESTRICTED_MESSAGE,
+    );
     this.name = "PersonalProviderKeysRestrictedError";
   }
 }

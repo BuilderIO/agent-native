@@ -895,6 +895,7 @@ describe("secrets routes", () => {
         status: "set",
         source: "vault",
         effectiveScope: "org",
+        secretScope: "org",
         managedHere: false,
         last4: "vaul",
       }),
@@ -904,6 +905,37 @@ describe("secrets routes", () => {
       scope: "org",
       scopeId: "org-qa",
     });
+  });
+
+  it("names a key's method from the provider that reads it, and OAuth rows as OAuth", async () => {
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "STRIPE_SECRET_KEY",
+        label: "Stripe",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+      {
+        key: "HUBSPOT_CONNECTED",
+        label: "HubSpot",
+        scope: "user",
+        kind: "oauth",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: null,
+      lookupFailed: false,
+    });
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({ key: "STRIPE_SECRET_KEY", method: "api-key" }),
+      expect.objectContaining({ key: "HUBSPOT_CONNECTED", method: "oauth" }),
+    ]);
   });
 
   it("hides a shared key's fingerprint and controls from an organization member", async () => {

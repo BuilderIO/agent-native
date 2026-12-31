@@ -24,7 +24,11 @@ import {
   sessionResolutionFailure,
 } from "../server/session-resolution-errors.js";
 import { ForbiddenError } from "../sharing/errors.js";
-import { AppSecretDecryptionError } from "./errors.js";
+import {
+  AppSecretDecryptionError,
+  type CredentialMethod,
+  type CredentialSecretScope,
+} from "./errors.js";
 
 async function getSecretOrgContext(event: H3Event) {
   const org = await import("../org/context.js");
@@ -163,6 +167,10 @@ export interface SecretStatusPayload {
    * but this deployment can't decrypt it.
    */
   status: "set" | "unset" | "invalid" | "unknown" | "unreadable";
+  /** How the credential authenticates, when its provider says. */
+  method?: CredentialMethod;
+  /** Whose value is in effect: the caller's own, or the organization's. */
+  secretScope?: CredentialSecretScope;
   /**
    * When the provider last rejected the value in effect (ms). Stays until a
    * call with it succeeds or the value is replaced. Metadata such as `last4`
@@ -254,6 +262,11 @@ export function createListSecretsHandler() {
       return { error: "Method not allowed" };
     }
 
+    const { credentialMethodForKey } = await import("../provider-api/index.js");
+    const methodForKey = (key: string) => {
+      const method = credentialMethodForKey(key);
+      return method ? { method } : {};
+    };
     const secrets = listRequiredSecrets();
     const apiKeys = secrets
       .filter((secret) => secret.kind !== "oauth")
@@ -317,6 +330,9 @@ export function createListSecretsHandler() {
         required: !!secret.required,
         status: "unset",
         usedFor: describeSecretUsage(secret.key),
+        ...(secret.kind === "oauth"
+          ? { method: "oauth" as const }
+          : methodForKey(secret.key)),
         ...(secret.managedBy ? { managedBy: secret.managedBy } : {}),
       };
 
@@ -377,6 +393,7 @@ export function createListSecretsHandler() {
         scopeId: effective.scopeId,
       };
       base.effectiveScope = hit.scope;
+      base.secretScope = isPersonalCredentialScope(hit) ? "user" : "org";
       const meta = await readAppSecretMeta(hit);
       base.source = secretSource(hit.scope, meta);
       if (

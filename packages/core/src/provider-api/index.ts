@@ -40,6 +40,13 @@ import {
   resolveOAuthTokenBundleAccess,
   saveOAuthTokens,
 } from "../oauth-tokens/index.js";
+import {
+  type CredentialMethod,
+  type CredentialSecretScope,
+  type CredentialUnavailableReason,
+  CredentialUnavailableError,
+  credentialUnavailableMessage,
+} from "../secrets/errors.js";
 import type { SecretScope } from "../secrets/register.js";
 import { keyAddressPolicy } from "../secrets/substitution.js";
 import { resolveSecret } from "../server/credential-provider.js";
@@ -1938,6 +1945,16 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   },
 };
 
+/** The auth method a stored key serves, from the provider that reads it. */
+export function credentialMethodForKey(
+  key: string,
+): CredentialMethod | undefined {
+  const config = mergeProviderApiConfigs([]).find((candidate) =>
+    candidate.credentialKeys.includes(key),
+  );
+  return config ? KEY_METHOD_BY_AUTH_TYPE[config.auth.type] : undefined;
+}
+
 export function getProviderApiConfig(
   provider: ProviderApiId | string,
   overrides: readonly ProviderApiConfig[] = [],
@@ -2771,6 +2788,11 @@ export async function executeProviderApiRequest(
       auth: args.auth === "none" ? "none" : describeAuth(config.auth),
       credentialSources: auth.credentialSources.map((source) => ({
         ...source,
+        ...describeCredentialSource(
+          config.auth.type,
+          configDisplayName(config),
+          source,
+        ),
         fingerprint: fingerprint(source.key),
       })),
       headerNames: Object.keys(headers).filter(
@@ -3897,6 +3919,11 @@ async function executeCustomProviderApiRequest(
         args.auth === "none" ? "none" : describeCustomAuth(customConfig.auth),
       credentialSources: auth.credentialSources.map((source) => ({
         ...source,
+        ...describeCredentialSource(
+          customConfig.auth.type,
+          customConfig.label,
+          source,
+        ),
         fingerprint: fingerprint(source.key),
       })),
       headerNames: Object.keys(headers).filter(
@@ -4061,9 +4088,10 @@ async function resolveRequiredCredentialByKey(options: {
     options.connectionId,
   );
   if (!credential?.value) {
-    throw new Error(
-      `Credential "${options.key}" not configured for custom provider "${options.provider}".`,
-    );
+    throw new CredentialUnavailableError("missing", {
+      provider: options.provider,
+      key: options.key,
+    });
   }
   return credential;
 }
@@ -5247,7 +5275,15 @@ async function resolveAnyCredential(options: {
       message: `${options.provider} requires an available workspace connection.`,
     });
   }
-  throw new Error(
+  throw new CredentialUnavailableError(
+    "missing",
+    {
+      provider: options.provider,
+      providerLabel: providerDisplayName(
+        options.workspaceProvider ?? options.provider,
+      ),
+      key: options.keys[0],
+    },
     `${options.provider} credential not configured. ` +
       `${scopeGap ? `${scopeGap} ` : ""}Tried: ${options.keys.join(", ")}`,
   );
@@ -5272,10 +5308,18 @@ async function resolveRequiredCredential(options: {
       message: `${options.provider} requires an available workspace connection.`,
     });
   }
-  throw new Error(
+  throw new CredentialUnavailableError(
+    "missing",
+    {
+      provider: options.provider,
+      providerLabel: providerDisplayName(
+        options.workspaceProvider ?? options.provider,
+      ),
+      key: options.key,
+    },
     scopeGap
       ? `${options.provider} credential not configured. ${scopeGap} Tried: ${options.key}`
-      : `${options.key} not configured`,
+      : undefined,
   );
 }
 
@@ -5440,12 +5484,17 @@ async function getGoogleServiceAccountToken(
         credential.source !== "workspace_connection" ||
         credential.connectionId !== connectionId)
     ) {
-      throw new Error(
-        "The selected service account credential is not available.",
-      );
+      throw new CredentialUnavailableError("missing", {
+        provider: "Google",
+        method: "service-account",
+      });
     }
     if (!credential?.value) {
-      throw new Error("GOOGLE_APPLICATION_CREDENTIALS_JSON not configured");
+      throw new CredentialUnavailableError("missing", {
+        provider: "Google",
+        method: "service-account",
+        key: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
+      });
     }
     signal.throwIfAborted();
     const credsJson = credential.value;
@@ -5659,12 +5708,28 @@ async function resolveOAuthBearerToken(options: {
             : {}),
         });
       }
-      throw new Error(
-        `${options.auth.tokenLabel} is not connected for ${ownerEmail}.`,
-      );
+      throw new CredentialUnavailableError("missing", {
+        provider: options.auth.oauthProvider,
+        providerLabel: providerDisplayName(
+          options.auth.workspaceProvider ?? options.auth.oauthProvider,
+        ),
+        method: "oauth",
+        grantType: "user",
+        secretScope: "user",
+      });
     }
-    throw new Error(
-      `${options.auth.tokenLabel} account ${requestedAccountId} is not available to ${ownerEmail}.`,
+    throw new CredentialUnavailableError(
+      "missing",
+      {
+        provider: options.auth.oauthProvider,
+        providerLabel: providerDisplayName(
+          options.auth.workspaceProvider ?? options.auth.oauthProvider,
+        ),
+        method: "oauth",
+        grantType: "user",
+        secretScope: "user",
+      },
+      `${options.auth.tokenLabel} account ${requestedAccountId} is not connected for you. Connect it, or pick one of your connected accounts.`,
     );
   }
   const tokens = account.tokens as OAuthTokens;
@@ -5677,7 +5742,13 @@ async function resolveOAuthBearerToken(options: {
       runtime: options.runtime,
       provider: options.auth.oauthProvider,
       connectionId: options.connectionId ?? null,
-      message: `${options.auth.tokenLabel} is missing required OAuth scopes.`,
+      message: credentialUnavailableMessage("insufficient-scope", {
+        providerLabel: providerDisplayName(
+          options.auth.workspaceProvider ?? options.auth.oauthProvider,
+        ),
+        method: "oauth",
+        secretScope: "user",
+      }),
       reason: "reauthorize",
     });
   }
@@ -5982,9 +6053,11 @@ async function getValidOAuthAccessToken(options: {
   const accessToken =
     options.tokens.access_token ?? options.tokens.accessToken ?? "";
   if (!accessToken) {
-    throw new Error(
-      `${options.oauthProvider} OAuth account has no access token.`,
-    );
+    throw new CredentialUnavailableError("missing", {
+      provider: options.oauthProvider,
+      providerLabel: providerDisplayName(options.oauthProvider),
+      method: "oauth",
+    });
   }
   const expiresAt = options.tokens.expiry_date ?? options.tokens.expiresAt;
   if (
@@ -5999,7 +6072,11 @@ async function getValidOAuthAccessToken(options: {
     options.tokens.refresh_token ?? options.tokens.refreshToken;
   if (!refreshToken) {
     if (options.oauthProvider === "zoom" && expiresAt <= Date.now()) {
-      throw new Error("Zoom OAuth token has expired.");
+      throw new CredentialUnavailableError("expired", {
+        provider: "zoom",
+        providerLabel: "Zoom",
+        method: "oauth",
+      });
     }
     return accessToken;
   }
@@ -6037,12 +6114,28 @@ async function getValidOAuthAccessToken(options: {
   if (options.oauthProvider === "zoom") {
     return refreshZoomOAuthToken(options, refreshToken);
   }
-  throw new Error(
-    `${options.oauthProvider} OAuth token is expired and automatic refresh is not configured for provider-api.`,
-  );
+  throw new CredentialUnavailableError("expired", {
+    provider: options.oauthProvider,
+    providerLabel: providerDisplayName(options.oauthProvider),
+    method: "oauth",
+  });
 }
 
-class PersonalOAuthReauthorizationError extends Error {}
+class PersonalOAuthReauthorizationError extends CredentialUnavailableError {
+  constructor(
+    reason: CredentialUnavailableReason,
+    provider: string,
+    label: string,
+  ) {
+    super(reason, {
+      provider,
+      providerLabel: label,
+      method: "oauth",
+      grantType: "user",
+      secretScope: "user",
+    });
+  }
+}
 
 function oauthTokenScopes(tokens: OAuthTokens): string[] {
   return typeof tokens.scope === "string"
@@ -6077,7 +6170,9 @@ async function resolvePersonalProviderOAuthAccess(options: {
             const refreshToken = stored.refresh_token;
             if (!refreshToken)
               throw new PersonalOAuthReauthorizationError(
-                `${label} OAuth token has expired.`,
+                "expired",
+                options.provider,
+                label,
               );
             const prefix = options.provider.toUpperCase();
             const [clientId, clientSecret] = await Promise.all([
@@ -6085,9 +6180,7 @@ async function resolvePersonalProviderOAuthAccess(options: {
               resolveSecret(`${prefix}_CLIENT_SECRET`),
             ]);
             if (!clientId || !clientSecret) {
-              throw new Error(
-                `${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET are required to refresh ${label} OAuth tokens.`,
-              );
+              throw oauthClientMissing(prefix, label);
             }
             const { response, data } = await fetchBoundedOAuthRefreshJson<{
               ok?: boolean;
@@ -6129,7 +6222,9 @@ async function resolvePersonalProviderOAuthAccess(options: {
               )
             ) {
               throw new PersonalOAuthReauthorizationError(
-                `${label} OAuth refresh was refused. Reconnect the account.`,
+                "revoked",
+                options.provider,
+                label,
               );
             }
             const { expires_in: expiresIn } = data;
@@ -6168,11 +6263,19 @@ async function resolvePersonalProviderOAuthAccess(options: {
     (tokens.expiry_date !== undefined &&
       (!Number.isFinite(tokens.expiry_date) ||
         tokens.expiry_date <= Date.now())) ||
-    !heldScopes.length ||
-    options.requiredScopes?.some((scope) => !heldScopes.includes(scope))
+    !heldScopes.length
   ) {
     throw new PersonalOAuthReauthorizationError(
-      `${label} OAuth credential is expired or missing required access.`,
+      "expired",
+      options.provider,
+      label,
+    );
+  }
+  if (options.requiredScopes?.some((scope) => !heldScopes.includes(scope))) {
+    throw new PersonalOAuthReauthorizationError(
+      "insufficient-scope",
+      options.provider,
+      label,
     );
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
@@ -6201,7 +6304,15 @@ async function resolvePersonalProviderOAuthAccess(options: {
       ].some((code) => data.error === code))
   ) {
     throw new PersonalOAuthReauthorizationError(
-      `${label} OAuth credential was revoked or has expired.`,
+      slack && data.error === "token_expired"
+        ? "expired"
+        : slack &&
+            (data.error === "token_revoked" ||
+              data.error === "account_inactive")
+          ? "revoked"
+          : "rejected",
+      options.provider,
+      label,
     );
   }
   if (
@@ -6241,7 +6352,12 @@ async function refreshSigmaOAuthToken(options: {
   );
   const accessToken = tokens.access_token ?? tokens.accessToken;
   if (typeof accessToken !== "string" || !accessToken) {
-    throw new Error("Sigma OAuth connection has no access token.");
+    throw new CredentialUnavailableError("missing", {
+      provider: "sigma",
+      providerLabel: "Sigma",
+      method: "client-credentials",
+      secretScope: "org",
+    });
   }
   return accessToken;
 }
@@ -6355,9 +6471,7 @@ async function refreshFigmaOAuthToken(
     resolveSecret("FIGMA_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw new Error(
-      "FIGMA_CLIENT_ID and FIGMA_CLIENT_SECRET are required to refresh Figma OAuth tokens.",
-    );
+    throw oauthClientMissing("FIGMA", "Figma");
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6412,9 +6526,7 @@ async function refreshNotionOAuthToken(
     resolveSecret("NOTION_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw new Error(
-      "NOTION_CLIENT_ID and NOTION_CLIENT_SECRET are required to refresh Notion OAuth tokens.",
-    );
+    throw oauthClientMissing("NOTION", "Notion");
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6470,9 +6582,7 @@ async function refreshZoomOAuthToken(
     resolveSecret("ZOOM_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw new Error(
-      "ZOOM_CLIENT_ID and ZOOM_CLIENT_SECRET are required to refresh Zoom OAuth tokens.",
-    );
+    throw oauthClientMissing("ZOOM", "Zoom");
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6524,9 +6634,7 @@ async function refreshGitHubOAuthToken(
 ): Promise<string> {
   const credentials = await resolveOAuthClientCredentialCandidates("GITHUB");
   if (!credentials.length) {
-    throw new Error(
-      "GITHUB_CLIENT_ID/SECRET not set for GitHub OAuth refresh.",
-    );
+    throw oauthClientMissing("GITHUB", "GitHub");
   }
 
   let response: Response | null = null;
@@ -6636,9 +6744,7 @@ async function refreshHubSpotOAuthToken(
 ): Promise<string> {
   const credentials = await resolveOAuthClientCredentialCandidates("HUBSPOT");
   if (!credentials.length) {
-    throw new Error(
-      "HUBSPOT_CLIENT_ID/SECRET not set for HubSpot OAuth refresh.",
-    );
+    throw oauthClientMissing("HUBSPOT", "HubSpot");
   }
 
   let response: Response | null = null;
@@ -6707,9 +6813,7 @@ async function refreshSalesforceOAuthToken(
   const credentials =
     await resolveOAuthClientCredentialCandidates("SALESFORCE");
   if (!credentials.length) {
-    throw new Error(
-      "SALESFORCE_CLIENT_ID/SECRET not set for Salesforce OAuth refresh.",
-    );
+    throw oauthClientMissing("SALESFORCE", "Salesforce");
   }
 
   let response: Response | null = null;
@@ -6801,7 +6905,7 @@ async function refreshJiraOAuthToken(
 ): Promise<string> {
   const credentials = await resolveOAuthClientCredentialCandidates("JIRA");
   if (!credentials.length) {
-    throw new Error("JIRA_CLIENT_ID/SECRET not set for Jira OAuth refresh.");
+    throw oauthClientMissing("JIRA", "Jira");
   }
 
   let response: Response | null = null;
@@ -6867,9 +6971,7 @@ async function refreshSentryOAuthToken(
 ): Promise<string> {
   const credentials = await resolveOAuthClientCredentialCandidates("SENTRY");
   if (!credentials.length) {
-    throw new Error(
-      "SENTRY_CLIENT_ID/SECRET not set for Sentry OAuth refresh.",
-    );
+    throw oauthClientMissing("SENTRY", "Sentry");
   }
 
   let response: Response | null = null;
@@ -7009,9 +7111,7 @@ async function refreshGoogleOAuthToken(
     ...resolveGoogleProviderCredentialCandidates(),
   ]);
   if (!credentialCandidates.length) {
-    throw new Error(
-      "GOOGLE_CLIENT_ID/SECRET not set for Google OAuth refresh.",
-    );
+    throw oauthClientMissing("GOOGLE", "Google");
   }
 
   let data: {
@@ -8111,6 +8211,92 @@ async function fetchAllPages(
     lastContentType,
     truncated,
     nextCursor: truncated ? (cursor ?? null) : null,
+  };
+}
+
+const KEY_METHOD_BY_AUTH_TYPE: Record<string, CredentialMethod | undefined> = {
+  none: "none",
+  bearer: "api-key",
+  "api-key-header": "api-key",
+  basic: "basic",
+  "basic-raw": "basic",
+  "google-service-account": "service-account",
+  "oauth-bearer": "oauth",
+  "oauth-client-credentials": "client-credentials",
+  "oauth-bearer-or-client-credentials": "client-credentials",
+  "oauth-bearer-or-api-key-header": "api-key",
+  "oauth-bearer-or-bearer-key": "api-key",
+  "oauth-bearer-or-basic": "basic",
+};
+
+function oauthClientMissing(
+  prefix: string,
+  label: string,
+): CredentialUnavailableError {
+  return new CredentialUnavailableError("missing", {
+    provider: prefix.toLowerCase(),
+    providerLabel: label,
+    method: "oauth-client",
+    secretScope: "org",
+    key: `${prefix}_CLIENT_ID`,
+  });
+}
+
+/** The plain provider name people know, e.g. "Slack" for the Slack Web API. */
+function providerDisplayName(
+  id: string | undefined,
+  fallback?: string,
+): string | undefined {
+  return (id && getWorkspaceConnectionProvider(id)?.label) || fallback || id;
+}
+
+function configDisplayName(config: {
+  id: string;
+  label: string;
+  auth: { type: string };
+}): string {
+  const auth = config.auth as {
+    workspaceProvider?: string;
+    oauthProvider?: string;
+  };
+  return (
+    providerDisplayName(
+      auth.workspaceProvider ?? auth.oauthProvider ?? config.id,
+      config.label,
+    ) ?? config.label
+  );
+}
+
+/** How and whose: the display facts "Ran with" and failures name. */
+function describeCredentialSource(
+  authType: string,
+  providerLabel: string,
+  source: Pick<ProviderApiResolvedCredential, "source" | "scope" | "scopeId">,
+): {
+  providerLabel: string;
+  method?: CredentialMethod;
+  grantType?: "user";
+  secretScope?: CredentialSecretScope;
+} {
+  if (source.source === "oauth_token") {
+    return {
+      providerLabel,
+      method: "oauth",
+      grantType: "user",
+      secretScope: "user",
+    };
+  }
+  const method = KEY_METHOD_BY_AUTH_TYPE[authType];
+  const secretScope: CredentialSecretScope | undefined =
+    source.scope === "user" || source.scopeId?.startsWith("solo:")
+      ? "user"
+      : source.scope === "org" || source.scope === "workspace"
+        ? "org"
+        : undefined;
+  return {
+    providerLabel,
+    ...(method ? { method } : {}),
+    ...(secretScope ? { secretScope } : {}),
   };
 }
 

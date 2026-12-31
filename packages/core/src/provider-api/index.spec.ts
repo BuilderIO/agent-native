@@ -3044,9 +3044,12 @@ describe("provider API runtime", () => {
         connectionId: "fake-connection",
       });
 
-    await expect(request()).rejects.toThrow(
-      "ZOOM_CLIENT_ID and ZOOM_CLIENT_SECRET are required",
-    );
+    await expect(request()).rejects.toMatchObject({
+      reason: "missing",
+      method: "oauth-client",
+      secretScope: "org",
+      credential: "ZOOM_CLIENT_ID",
+    });
     expect(fetchMock).not.toHaveBeenCalled();
     resolveSecret.mockResolvedValue("fake-credential");
     fetchMock.mockResolvedValueOnce(
@@ -4924,7 +4927,9 @@ describe("provider API runtime", () => {
         (err: Error) => err,
       );
 
-    expect(error?.message).toBe("APOLLO_API_KEY not configured");
+    expect(error?.message).toBe(
+      "APOLLO_API_KEY isn't set up. Add it in Settings.",
+    );
   });
 
   it("gives no shared-key advice when the selected connection lacks the key", async () => {

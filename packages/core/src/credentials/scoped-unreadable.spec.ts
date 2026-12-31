@@ -479,6 +479,7 @@ describe("scoped credential read", () => {
       expect(error.message, scoped.label).toBe(STABLE_ERROR_MESSAGE);
       expect(error.credential).toBe(CREDENTIAL_KEY);
       expect(error.details).toEqual({
+        reason: "unreadable",
         credential: CREDENTIAL_KEY,
       });
       // Intentional, authorized getters still report the exact reference.

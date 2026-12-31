@@ -182,7 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
-import { AppSecretDecryptionError } from "../secrets/errors.js";
+import { CredentialUnavailableError } from "../secrets/errors.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
@@ -622,6 +622,7 @@ import {
   RESPONSE_GUARD_DRAFT_KEPT_EVENT,
   RESPONSE_GUARD_RICH_EVENT_NAMESPACE,
   UNKNOWN_TOOL_ERROR_CODE,
+  type ToolCredentialSource,
   type ToolErrorClass,
   type UnknownWriteCause,
 } from "./types.js";
@@ -671,9 +672,42 @@ export type BackgroundDispatchOutcome =
       reason: "dispatch-failed" | "worker-never-claimed" | "no-row";
     };
 
+/** The display facts of `request.credentialSources`, never keys or values. */
+function readToolCredentialSources(
+  value: unknown,
+): ToolCredentialSource[] | undefined {
+  const request = (
+    value as { request?: { credentialSources?: unknown } } | null | undefined
+  )?.request;
+  if (!Array.isArray(request?.credentialSources)) return undefined;
+  const sources = request.credentialSources.flatMap(
+    (raw): ToolCredentialSource[] => {
+      if (!raw || typeof raw !== "object") return [];
+      const source = raw as Record<string, unknown>;
+      const text = (field: string) =>
+        typeof source[field] === "string" && source[field]
+          ? { [field]: source[field] as string }
+          : {};
+      if (typeof source.provider !== "string") return [];
+      return [
+        {
+          provider: source.provider,
+          ...text("providerLabel"),
+          ...text("method"),
+          ...text("grantType"),
+          ...text("secretScope"),
+          ...text("accountLabel"),
+          ...text("connectionLabel"),
+        } as ToolCredentialSource,
+      ];
+    },
+  );
+  return sources.length > 0 ? sources : undefined;
+}
+
 function typedToolErrorCode(err: unknown): string | undefined {
   if (isActionContractError(err)) return err.errorCode;
-  if (err instanceof AppSecretDecryptionError) return err.errorCode;
+  if (err instanceof CredentialUnavailableError) return err.errorCode;
   return undefined;
 }
 
@@ -12090,6 +12124,7 @@ async function runAgentLoopInternal(opts: {
         let toolArtifacts: ArtifactReceipt[] = [];
         let fileMutation: AgentFileMutationProof | undefined;
         let receipt: WriteReceipt | undefined;
+        let credentialSources: ToolCredentialSource[] | undefined;
         let requestedSettlement = false;
         const settlementWasRequested = () => requestedSettlement;
         let settlementOnReturn = false;
@@ -12480,6 +12515,7 @@ async function runAgentLoopInternal(opts: {
           // Before stringify and truncation: a large result must not lose it.
           const resultMetadata = mcpResult?.raw ?? resultForAgent;
           receipt = readWriteReceipt(resultMetadata);
+          credentialSources = readToolCredentialSources(resultMetadata);
           toolArtifacts = detectArtifactReceipts(resultMetadata, toolCall.name);
           if (toolResultImages) {
             imageNotes = [
@@ -12778,6 +12814,9 @@ async function runAgentLoopInternal(opts: {
                   : {}),
                 ...(isPrivateCall() ? {} : { artifacts: toolArtifacts }),
                 ...(!isPrivateCall() && receipt ? { receipt } : {}),
+                ...(!isPrivateCall() && credentialSources
+                  ? { credentialSources }
+                  : {}),
                 ...(!isPrivateCall() && mcpApp ? { mcpApp } : {}),
                 ...(!isPrivateCall() && resolvedChatUI
                   ? {
@@ -12824,6 +12863,7 @@ async function runAgentLoopInternal(opts: {
           ...(fileMutation ? { fileMutation } : {}),
           ...(toolArtifacts.length > 0 ? { artifacts: toolArtifacts } : {}),
           ...(receipt ? { receipt } : {}),
+          ...(credentialSources ? { credentialSources } : {}),
           ...(actionSettled
             ? {
                 actionSettled: true as const,

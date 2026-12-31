@@ -8248,7 +8248,7 @@ describe("action boundary error classification", () => {
       error:
         "HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again.",
       errorCode: "app_secret_unreadable",
-      details: { credential: "HUBSPOT_ACCESS_TOKEN" },
+      details: { reason: "unreadable", credential: "HUBSPOT_ACCESS_TOKEN" },
     });
     expect(JSON.stringify(result)).not.toContain("org-private-id");
     expect(captured).not.toHaveBeenCalled();

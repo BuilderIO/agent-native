@@ -65,7 +65,7 @@ import {
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
 import {
   APP_SECRET_KEY_MISMATCH_ERROR_CODE,
-  APP_SECRET_UNREADABLE_ERROR_CODE,
+  CredentialUnavailableError,
 } from "../secrets/errors.js";
 import {
   ACTION_BROWSER_PERSIST_ALLOW,
@@ -617,10 +617,10 @@ function isLlmProviderMissingError(error: unknown): boolean {
 
 /** Credential errors whose message tells the person which key to re-save. */
 function isCredentialKeyError(error: unknown): boolean {
-  const code = (error as { errorCode?: unknown } | null | undefined)?.errorCode;
   return (
-    code === APP_SECRET_UNREADABLE_ERROR_CODE ||
-    code === APP_SECRET_KEY_MISMATCH_ERROR_CODE
+    error instanceof CredentialUnavailableError ||
+    (error as { errorCode?: unknown } | null | undefined)?.errorCode ===
+      APP_SECRET_KEY_MISMATCH_ERROR_CODE
   );
 }
 

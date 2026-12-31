@@ -8743,6 +8743,81 @@ describe("createAgentNativeAgentKitTransport", () => {
     await transport.dispose();
   });
 
+  it("carries the credentials a tool ran with into its metadata", async () => {
+    const fetcher = vi.fn(async () => {
+      const stream = [
+        {
+          type: "tool_start",
+          id: "tool-edit",
+          tool: "update-file",
+          input: { path: "src/app.ts" },
+        },
+        {
+          type: "tool_done",
+          id: "tool-edit",
+          tool: "update-file",
+          result: "Updated src/app.ts",
+          credentialSources: [
+            {
+              provider: "hubspot",
+              providerLabel: "HubSpot",
+              method: "oauth",
+              secretScope: "user",
+            },
+          ],
+        },
+        { type: "done" },
+      ]
+        .map((event) => `data: ${JSON.stringify(event)}\n\n`)
+        .join("");
+      return new Response(stream, {
+        headers: {
+          "content-type": "text/event-stream",
+          "x-run-id": "run-tool-meta",
+        },
+      });
+    });
+    const transport = createAgentNativeAgentKitTransport({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetcher as typeof fetch,
+    });
+
+    const { runId } = await transport.startRun({
+      threadId: "thread-1",
+      messages: [
+        {
+          id: "user-1",
+          role: "user",
+          parts: [{ type: "text", text: "Update src/app.ts" }],
+        },
+      ],
+    });
+    const events: AgentEvent[] = [];
+    for await (const event of transport.subscribeToRun({
+      threadId: "thread-1",
+      runId,
+    })) {
+      events.push(event);
+    }
+
+    const credentialSources = [
+      {
+        provider: "hubspot",
+        providerLabel: "HubSpot",
+        method: "oauth",
+        secretScope: "user",
+      },
+    ];
+    expect(events.find((event) => event.type === "tool.updated")).toMatchObject(
+      {
+        type: "tool.updated",
+        metadata: { credentialSources },
+        toolCall: { metadata: { credentialSources } },
+      },
+    );
+    await transport.dispose();
+  });
+
   it("shows the missing-final-response notice for a completed tool-only turn", async () => {
     const fetcher = vi.fn(async () => {
       const stream = [

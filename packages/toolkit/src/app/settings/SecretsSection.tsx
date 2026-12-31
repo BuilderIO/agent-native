@@ -39,6 +39,7 @@ import React, {
 
 import { useOrgSwitcherAppLinks } from "../org/workspace-app-links.js";
 import { PrimitiveButton as Button } from "../PrimitiveButton.js";
+import { credentialMethodLabelKey } from "../shared/credential-label.js";
 import { CredentialChoiceButton } from "./CredentialChoiceButton.js";
 import { KeyProviderTile } from "./KeyProviderTile.js";
 import { NewKeyMenu, normalizeKeyName } from "./NewKeyMenu.js";
@@ -633,6 +634,19 @@ function SecretCard({
     t,
   ]);
 
+  const methodKey = secret.method
+    ? credentialMethodLabelKey(secret.method)
+    : undefined;
+  const credentialSummary = [
+    methodKey ? t(methodKey) : undefined,
+    secret.secretScope === "user"
+      ? t("agentChat.credentials.scopeUser")
+      : secret.secretScope === "org"
+        ? t("agentChat.credentials.scopeOrg")
+        : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const isOAuth = secret.kind === "oauth";
   const showRotationForm =
     (!hasValueInEffect(secret) && secret.status !== "unknown") || isRotating;
@@ -654,6 +668,11 @@ function SecretCard({
         <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-foreground">
           {secret.label}
         </span>
+        {hasValueInEffect(secret) && credentialSummary && (
+          <span className="shrink-0 text-[10px] text-muted-foreground">
+            {credentialSummary}
+          </span>
+        )}
         {hasValueInEffect(secret) && secret.last4 && (
           <code className="text-[10px] text-muted-foreground">
             ••••{secret.last4}

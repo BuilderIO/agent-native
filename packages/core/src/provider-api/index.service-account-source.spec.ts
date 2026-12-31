@@ -124,6 +124,9 @@ describe("service-account exact source identity", () => {
             connectionId: "source-a",
             scope: "org",
             scopeId: "source-org",
+            providerLabel: "BigQuery",
+            method: "service-account",
+            secretScope: "org",
           },
         ],
       },
@@ -153,7 +156,7 @@ describe("service-account exact source identity", () => {
     ]);
     values.delete("source-a");
     await expect(run("source-a")).rejects.toThrow(
-      "The selected service account credential is not available.",
+      "The Google service account isn't set up. Add it in Settings.",
     );
     expect(authorizations).toHaveLength(3);
     expect(tokenExchanges).toBe(2);
@@ -235,7 +238,7 @@ describe("service-account exact source identity", () => {
           path: "/projects/test-project/datasets",
         }),
       ).rejects.toThrow(
-        "The selected service account credential is not available.",
+        "The Google service account isn't set up. Add it in Settings.",
       );
       expect(fetchMock).not.toHaveBeenCalled();
     },
