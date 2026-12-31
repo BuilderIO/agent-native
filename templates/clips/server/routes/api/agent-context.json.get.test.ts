@@ -10,8 +10,11 @@ const mockLoadAgentBrowserDiagnostics = vi.hoisted(() => vi.fn());
 const mockLoadAgentBugReport = vi.hoisted(() => vi.fn());
 const mockParseAgentChapters = vi.hoisted(() => vi.fn());
 const mockGetDb = vi.hoisted(() => vi.fn());
+const mockCanReadAppActivityEvents = vi.hoisted(() =>
+  vi.fn(async (..._args: unknown[]) => false),
+);
 const mockListComments = vi.hoisted(() =>
-  vi.fn(async (_recordingId: string) => [] as unknown[]),
+  vi.fn(async (_recordingId: string, _viewer?: unknown) => [] as unknown[]),
 );
 const mockHydrateCommentAuthorNames = vi.hoisted(() =>
   vi.fn(async (rows: unknown[]) => rows),
@@ -27,7 +30,8 @@ vi.mock("../../lib/public-agent-context.js", () => ({
   applyAgentJsonHeaders: vi.fn(),
   buildPublicAgentContext: (...args: unknown[]) =>
     mockBuildPublicAgentContext(...args),
-  canReadAppActivityEvents: async () => false,
+  canReadAppActivityEvents: (access: unknown) =>
+    mockCanReadAppActivityEvents(access),
   describeAgentAccessFailure: (failure: unknown) => failure,
   loadAgentBugReport: (...args: unknown[]) => mockLoadAgentBugReport(...args),
   loadAgentBrowserDiagnostics: (...args: unknown[]) =>
@@ -43,7 +47,8 @@ vi.mock("../../lib/public-agent-context.js", () => ({
 }));
 
 vi.mock("../../lib/recording-comments.js", () => ({
-  listRecordingComments: (recordingId: string) => mockListComments(recordingId),
+  listRecordingComments: (recordingId: string, viewer?: unknown) =>
+    mockListComments(recordingId, viewer),
 }));
 
 vi.mock("../../lib/user-identities.js", () => ({
@@ -58,19 +63,62 @@ vi.mock("../../db/index.js", () => ({
       id: "reactions.id",
       recordingId: "reactions.recordingId",
       emoji: "reactions.emoji",
+      videoTimestampMs: "reactions.videoTimestampMs",
+      viewerEmail: "reactions.viewerEmail",
       viewerName: "reactions.viewerName",
       createdAt: "reactions.createdAt",
     },
   },
 }));
 
-vi.mock("drizzle-orm", () => ({
-  asc: vi.fn((value) => value),
-  count: vi.fn(() => "count"),
-  eq: vi.fn((left, right) => ({ left, right })),
-}));
+vi.mock("drizzle-orm", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("drizzle-orm")>();
+  return {
+    ...actual,
+    asc: vi.fn((value) => value),
+    count: vi.fn(() => "count"),
+    eq: vi.fn((left, right) => ({ left, right })),
+  };
+});
 
 import handler from "./agent-context.json.get";
+
+type AgentContextPayloadArgs = {
+  comments: Array<{ id: string; authorName: string | null }>;
+  reactions: Array<{ id: string; viewerName: string | null }>;
+};
+
+type QueryBuilder = {
+  from: () => QueryBuilder;
+  where: () => QueryBuilder;
+  orderBy: () => QueryBuilder;
+  limit: (limit?: number) => Promise<unknown[]>;
+  then: (resolve: (value: unknown[]) => unknown) => unknown;
+};
+
+function makeQueryBuilder(rows: unknown[]): QueryBuilder {
+  const builder: QueryBuilder = {
+    from: vi.fn(() => builder),
+    where: vi.fn(() => builder),
+    orderBy: vi.fn(() => builder),
+    limit: vi.fn(async () => rows),
+    then: (resolve) => Promise.resolve(rows).then(resolve),
+  };
+  return builder;
+}
+
+function pickPublicPayload(args: AgentContextPayloadArgs) {
+  return {
+    comments: args.comments.map((comment) => ({
+      id: comment.id,
+      authorName: comment.authorName,
+    })),
+    reactions: args.reactions.map((reaction) => ({
+      id: reaction.id,
+      viewerName: reaction.viewerName,
+    })),
+  };
+}
 
 describe("/api/agent-context route", () => {
   beforeEach(() => {
@@ -85,13 +133,17 @@ describe("/api/agent-context route", () => {
           ownerEmail: "owner@example.com",
           editsJson: "{}",
           status: "ready",
+          visibility: "public",
           enableComments: true,
           enableReactions: true,
         },
         viewerIsOwner: false,
+        viewerEmail: null,
+        agentLinkCreatorEmail: null,
         apiToken: null,
       },
     });
+    mockCanReadAppActivityEvents.mockResolvedValue(false);
     mockLoadAgentTranscript.mockResolvedValue({
       transcript: null,
       agentSegments: [],
@@ -156,9 +208,12 @@ describe("/api/agent-context route", () => {
     const comments = Array.from({ length: 250 }, (_, index) => ({
       id: `c${index}`,
       videoTimestampMs: index,
+      authorEmail: null,
+      authorName: "Commenter",
     }));
     const reactions = Array.from({ length: 101 }, (_, index) => ({
       id: `r${index}`,
+      viewerName: "Reactor",
     }));
     const limitValues: number[] = [];
     const makeBuilder = (rows: unknown[]) => {
@@ -196,9 +251,226 @@ describe("/api/agent-context route", () => {
         reactionsTruncated: true,
       }),
     );
-    expect(mockListComments).toHaveBeenCalledWith("rec-1");
+    expect(mockListComments).toHaveBeenCalledWith("rec-1", {
+      role: "viewer",
+      visibility: "public",
+      userEmail: null,
+    });
     expect(limitValues).toEqual([101]);
-    const selected = db.select.mock.calls.map(([fields]) => fields);
-    expect(selected[0]).not.toHaveProperty("viewerEmail");
+    const calls = mockBuildPublicAgentContext.mock.calls;
+    const passed = calls[calls.length - 1]?.[0] as {
+      reactions: Array<Record<string, unknown>>;
+    };
+    expect(passed.reactions[0]).not.toHaveProperty("viewerEmail");
+  });
+
+  it("redacts public commenter and reactor identities from the anonymous response", async () => {
+    mockBuildPublicAgentContext.mockImplementationOnce(pickPublicPayload);
+    mockListComments.mockResolvedValueOnce([
+      {
+        id: "comment-1",
+        recordingId: "rec-1",
+        threadId: "comment-1",
+        parentId: null,
+        authorEmail: "pat.lee@example.com",
+        authorName: "Pat Lee",
+        content: "Public comment",
+        attachments: [],
+        mentions: [],
+        videoTimestampMs: 1000,
+        emojiReactionsJson: "{}",
+        resolved: false,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      {
+        id: "comment-2",
+        recordingId: "rec-1",
+        threadId: "comment-2",
+        parentId: null,
+        authorEmail: "alex@example.com",
+        authorName: "Alexandra Rivera",
+        content: "Named commenter",
+        attachments: [],
+        mentions: [],
+        videoTimestampMs: 2000,
+        emojiReactionsJson: "{}",
+        resolved: false,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]);
+    mockGetDb.mockReturnValue({
+      select: vi
+        .fn()
+        .mockReturnValueOnce(
+          makeQueryBuilder([
+            {
+              id: "reaction-1",
+              emoji: "👍",
+              videoTimestampMs: 1500,
+              viewerEmail: "jordan.kim@example.com",
+              viewerName: "Jordan Kim",
+              createdAt: "2026-01-01T00:00:01.000Z",
+            },
+          ]),
+        )
+        .mockReturnValueOnce(makeQueryBuilder([{ count: 1 }])),
+    });
+
+    const result = (await handler(
+      {} as unknown as Parameters<typeof handler>[0],
+    )) as {
+      comments: Array<{ id: string; authorName: string | null }>;
+      reactions: Array<{ id: string; viewerName: string | null }>;
+    };
+
+    expect(mockListComments).toHaveBeenCalledWith("rec-1", {
+      role: "viewer",
+      visibility: "public",
+      userEmail: null,
+    });
+    expect(result.comments).toEqual([
+      { id: "comment-1", authorName: null },
+      { id: "comment-2", authorName: "Alexandra Rivera" },
+    ]);
+    expect(result.reactions).toEqual([{ id: "reaction-1", viewerName: null }]);
+    const serialized = JSON.stringify(result);
+    expect(serialized).not.toContain("pat.lee@example.com");
+    expect(serialized).not.toContain("Pat Lee");
+    expect(serialized).not.toContain("alex@example.com");
+    expect(serialized).not.toContain("jordan.kim@example.com");
+    expect(serialized).not.toContain("Jordan Kim");
+  });
+
+  it("preserves owner identities in the owner's response", async () => {
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: {
+        recording: {
+          id: "rec-1",
+          durationMs: 1234,
+          ownerEmail: "owner@example.com",
+          editsJson: "{}",
+          status: "ready",
+          visibility: "public",
+          enableComments: true,
+          enableReactions: true,
+        },
+        viewerIsOwner: true,
+        viewerEmail: "owner@example.com",
+        agentLinkCreatorEmail: null,
+        apiToken: null,
+      },
+    });
+    mockBuildPublicAgentContext.mockImplementationOnce(pickPublicPayload);
+    mockListComments.mockResolvedValueOnce([
+      {
+        id: "comment-1",
+        recordingId: "rec-1",
+        threadId: "comment-1",
+        parentId: null,
+        authorEmail: "owner@example.com",
+        authorName: "Owner",
+        content: "Owner comment",
+        attachments: [],
+        mentions: [],
+        videoTimestampMs: 1000,
+        emojiReactionsJson: "{}",
+        resolved: false,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]);
+    mockGetDb.mockReturnValue({
+      select: vi
+        .fn()
+        .mockReturnValueOnce(
+          makeQueryBuilder([
+            {
+              id: "reaction-1",
+              emoji: "👍",
+              videoTimestampMs: 1500,
+              viewerEmail: "owner@example.com",
+              viewerName: "Owner",
+              createdAt: "2026-01-01T00:00:01.000Z",
+            },
+          ]),
+        )
+        .mockReturnValueOnce(makeQueryBuilder([{ count: 1 }])),
+    });
+
+    const result = (await handler(
+      {} as unknown as Parameters<typeof handler>[0],
+    )) as {
+      comments: Array<{ authorName: string | null }>;
+      reactions: Array<{ viewerName: string | null }>;
+    };
+
+    expect(mockListComments).toHaveBeenCalledWith("rec-1", {
+      role: "owner",
+      visibility: "public",
+      userEmail: "owner@example.com",
+    });
+    expect(result.comments[0]?.authorName).toBe("Owner");
+    expect(result.reactions[0]?.viewerName).toBe("Owner");
+  });
+
+  it("preserves editor identities for a Share with agents link", async () => {
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: {
+        recording: {
+          id: "rec-1",
+          durationMs: 1234,
+          ownerEmail: "owner@example.com",
+          editsJson: "{}",
+          status: "ready",
+          visibility: "public",
+          enableComments: true,
+          enableReactions: true,
+        },
+        viewerIsOwner: false,
+        viewerEmail: null,
+        agentLinkCreatorEmail: "editor@example.com",
+        apiToken: "agent-token",
+      },
+    });
+    mockCanReadAppActivityEvents.mockResolvedValueOnce(true);
+    mockBuildPublicAgentContext.mockImplementationOnce(
+      (args: AgentContextPayloadArgs) =>
+        pickPublicPayload({ ...args, reactions: [] }),
+    );
+    mockListComments.mockResolvedValueOnce([
+      {
+        id: "comment-1",
+        recordingId: "rec-1",
+        threadId: "comment-1",
+        parentId: null,
+        authorEmail: "editor@example.com",
+        authorName: "Editor",
+        content: "Editor comment",
+        attachments: [],
+        mentions: [],
+        videoTimestampMs: 1000,
+        emojiReactionsJson: "{}",
+        resolved: false,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]);
+
+    const result = (await handler(
+      {} as unknown as Parameters<typeof handler>[0],
+    )) as {
+      comments: Array<{ authorName: string | null }>;
+    };
+
+    expect(mockListComments).toHaveBeenCalledWith("rec-1", {
+      role: "editor",
+      visibility: "public",
+      userEmail: "editor@example.com",
+    });
+    expect(result.comments[0]?.authorName).toBe("Editor");
   });
 });

@@ -287,6 +287,7 @@ async function resolveFramesAccess(
   return {
     recording,
     viewerIsOwner,
+    viewerEmail,
     agentLinkCreatorEmail: null,
     apiToken: null,
   };
