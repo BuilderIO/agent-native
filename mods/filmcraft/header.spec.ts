@@ -9,7 +9,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const mac of [true, false]) {
-  const host = mac ? "Macintosh; Intel Mac OS X 10_15_7" : "Windows NT 10.0; Win64; x64";
+  const host = mac
+    ? "Macintosh; Intel Mac OS X 10_15_7"
+    : "Windows NT 10.0; Win64; x64";
   test.describe(host, () => {
     test.use({
       userAgent: `Mozilla/5.0 (${host}) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36`,
@@ -18,7 +20,9 @@ for (const mac of [true, false]) {
       const labels =
         await page.evaluate(`Promise.all(["file.open", "file.save", "file.closeProject"].map(async command =>
       (await filmcraft.execute("shortcuts.get", { command })).shortcuts[0].display))`);
-      expect(labels).toEqual(mac ? ["⌘O", "⌘S", "⇧⌘W"] : ["Ctrl+O", "Ctrl+S", "Ctrl+Shift+W"]);
+      expect(labels).toEqual(
+        mac ? ["⌘O", "⌘S", "⇧⌘W"] : ["Ctrl+O", "Ctrl+S", "Ctrl+Shift+W"],
+      );
     });
   });
 }
@@ -28,7 +32,9 @@ test("Home stays selected only in Import", async ({ page }) => {
     'filmcraft.request("ui.elements", {prefix:"header."})',
   );
   function bounds(id: string) {
-    const [x, y, width, height] = controls.find((c) => c.id === "header." + id)!.rect;
+    const [x, y, width, height] = controls.find(
+      (c) => c.id === "header." + id,
+    )!.rect;
     return { x, y, width, height };
   }
   const click = async (id: string) => {
@@ -42,7 +48,8 @@ test("Home stays selected only in Import", async ({ page }) => {
   await expect.poll(home).not.toEqual(inactive);
   const active = await home();
   await click("home");
-  const mode = () => page.evaluate("filmcraft.uiInspect().then(state => state.ui.mode)");
+  const mode = () =>
+    page.evaluate("filmcraft.uiInspect().then(state => state.ui.mode)");
   await expect.poll(mode).toBe("Import");
   await click("mode.export");
   await expect.poll(home).toEqual(inactive);
