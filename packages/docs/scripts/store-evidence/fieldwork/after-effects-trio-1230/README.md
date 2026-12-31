@@ -55,6 +55,10 @@ The rule was to run rounds 4 and 5 of open, still and H.264 render for every app
 
 Speed letters (B, D, C) and Overall letters (B, C, C) stay the same in every row and with any one round left out.
 
+## Graphics warning during H.264 renders
+
+We checked the last 30 captured frames of each EffectCraft H.264 render on this Mac. In three of the four counted renders (rounds 2 to 4), a warning that the graphics device had been lost appeared before the video file was written. All 300 frames of the video decoded. We don’t know whether the loss changed the render time. One of the two stopped tries also showed the warning. Neither stopped try counts. The times, grades and reason for stopping are unchanged.
+
 ## Other readings
 
 These are not graded.
