@@ -93,6 +93,8 @@ describe("notes on speed tests we’re timing again", () => {
     // oracle-change: The December 30 rerun of PowerPoint, DeckCraft and Open Slide is published.
     expect(noted("powerpoint")).not.toHaveProperty("Microsoft PowerPoint");
     expect(noted("powerpoint")).not.toHaveProperty("DeckCraft");
+    // oracle-change: The Google Slides run was read again, so it no longer carries a note.
+    expect(noted("powerpoint")).not.toHaveProperty("Google Slides");
     expect(noted("powerpoint")).not.toHaveProperty("Open Slide");
     // The December 30 retiming of these four is published.
     expect(noted("photoshop")).toEqual({});
