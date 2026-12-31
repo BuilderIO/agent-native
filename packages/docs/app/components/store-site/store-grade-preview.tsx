@@ -661,7 +661,8 @@ function OverallPanel({
   grades: Graded[];
 }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const textCopy = english ? undefined : gradeTextCopy(t);
   const translate = useEvidenceLabel();
   const { pending, overall } = product;
