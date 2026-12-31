@@ -1,8 +1,16 @@
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index c8b5e8b..a5bb426 100644
+index c8b5e8b..bd9f30a 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -52,6 +52,7 @@ impl SheetApp {
+@@ -20,6 +20,7 @@ pub(crate) use editing::{DRAFT_CODE_HIDDEN, DRAFT_SHEET_GONE};
+ mod files;
+ mod fonts;
+ mod input;
++pub(crate) use input::HeldKeys;
+ mod keys;
+ mod prefs;
+ mod print;
+@@ -52,6 +53,7 @@ impl SheetApp {
              ctrl_wheel: false,
              synthetic_pending: false,
              synthetic_injected_at_pass: None,
@@ -11,7 +19,7 @@ index c8b5e8b..a5bb426 100644
              grid: grid::GridState {
                  last_border: "bottom".into(),
 diff --git a/crates/ui-egui/src/app/input.rs b/crates/ui-egui/src/app/input.rs
-index 050ce06..9caf3b6 100644
+index 050ce06..1ae509f 100644
 --- a/crates/ui-egui/src/app/input.rs
 +++ b/crates/ui-egui/src/app/input.rs
 @@ -1,5 +1,48 @@
@@ -71,7 +79,7 @@ index 050ce06..9caf3b6 100644
          self.keep_long_pastes(&raw.events);
          // Wayland never ends a wheel touch, so egui would keep an earlier Ctrl+wheel's Ctrl (#2213).
          // After the synthetic batch is added, so agent-sent wheel events are tracked too.
-@@ -31,4 +75,97 @@ impl SheetApp {
+@@ -31,4 +75,86 @@ impl SheetApp {
              crate::grid::end_stuck_ctrl_wheel(&mut raw.events, &mut self.ctrl_wheel);
          }
      }
@@ -90,20 +98,9 @@ index 050ce06..9caf3b6 100644
 +            return;
 +        }
 +        self.held_keys.held_at = None;
-+        let waited = !self.held_keys.events.is_empty();
-+        if waited {
-+            raw.events.splice(0..0, std::mem::take(&mut self.held_keys.events));
-+        }
++        raw.events.splice(0..0, std::mem::take(&mut self.held_keys.events));
 +        let given = if self.editor.is_some() { events_for_editor(&raw.events) } else { raw.events.len() };
 +        let held = raw.events.split_off(given);
-+        if waited || !held.is_empty() {
-+            // The frame's modifiers are those of the latest key; a key that waited had its own.
-+            let own = raw.events.iter().rev().find_map(|event| match event {
-+                egui::Event::Key { pressed: true, modifiers, .. } => Some(*modifiers),
-+                _ => None,
-+            });
-+            raw.modifiers = own.unwrap_or(raw.modifiers);
-+        }
 +        if !held.is_empty() {
 +            self.held_keys = HeldKeys { events: held, held_at: Some((pass, given)) };
 +            ctx.request_repaint();
@@ -117,7 +114,7 @@ index 050ce06..9caf3b6 100644
 +            let mut index = 0;
 +            let mut held = vec![];
 +            i.events.retain(|event| {
-+                let keep = index <= at || !is_typing(event);
++                let keep = index <= at || !(is_typing(event) || matches!(event, egui::Event::ModifiersChanged(_)));
 +                index += 1;
 +                if !keep {
 +                    held.push(event.clone());
@@ -265,10 +262,10 @@ index f6a54f1..ff14a28 100644
      pub perf: Perf,
 diff --git a/crates/ui-egui/tests/it/keys_in_one_update.rs b/crates/ui-egui/tests/it/keys_in_one_update.rs
 new file mode 100644
-index 0000000..c42491e
+index 0000000..c36b230
 --- /dev/null
 +++ b/crates/ui-egui/tests/it/keys_in_one_update.rs
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,84 @@
 +//! A busy window handles several typed keys in one screen update. None of them may be lost, and each
 +//! goes to whatever has the keyboard by then: the grid or the cell editor.
 +
@@ -303,7 +300,6 @@ index 0000000..c42491e
 +        let ctx = h.ctx.clone();
 +        let mut raw = RawInput { events: std::mem::take(&mut events), ..Default::default() };
 +        h.state_mut().raw_input_hook(&ctx, &mut raw);
-+        h.input_mut().modifiers = raw.modifiers;
 +        h.input_mut().events.append(&mut raw.events);
 +        h.step();
 +    }
