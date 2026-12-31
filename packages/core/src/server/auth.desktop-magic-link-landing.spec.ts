@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  assert,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 
@@ -92,21 +100,24 @@ describe("desktop magic-link landing page", () => {
     vi.resetModules();
   });
 
-  async function landingPage(acceptLanguage?: string) {
+  async function mount(auth?: unknown) {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("RESEND_API_KEY", "resend-example-key");
     const getSession = vi.fn(async () => null);
     vi.doMock("./better-auth-instance.js", () => ({
-      getBetterAuth: vi.fn(async () => ({
-        handler: vi.fn(),
-        api: {
-          getSession,
-          signInEmail: vi.fn(),
-          signInMagicLink: vi.fn(async () => ({ status: true })),
-          signUpEmail: vi.fn(),
-          signOut: vi.fn(),
-        },
-      })),
+      getBetterAuth: vi.fn(
+        async () =>
+          auth ?? {
+            handler: vi.fn(),
+            api: {
+              getSession,
+              signInEmail: vi.fn(),
+              signInMagicLink: vi.fn(async () => ({ status: true })),
+              signUpEmail: vi.fn(),
+              signOut: vi.fn(),
+            },
+          },
+      ),
       getBetterAuthSync: vi.fn(() => ({ api: { getSession } })),
     }));
     vi.doMock("../db/client.js", () => ({
@@ -129,6 +140,11 @@ describe("desktop magic-link landing page", () => {
       if (!handler) throw new Error(`No handler mounted at ${path}`);
       return handler;
     };
+    return handlerFor;
+  }
+
+  async function landingPage(acceptLanguage?: string) {
+    const handlerFor = await mount();
     const flow = (await handlerFor("/_agent-native/auth/magic-link")(
       createJsonPostEvent("/_agent-native/auth/magic-link", {
         email: "person@example.com",
@@ -153,6 +169,67 @@ describe("desktop magic-link landing page", () => {
     )) as Response;
     return { response, html: await response.text() };
   }
+
+  it("keeps the desktop exchange intact through Better Auth's first sign-in redirect", async () => {
+    const { betterAuth } = await import("better-auth");
+    const { memoryAdapter } = await import("better-auth/adapters/memory");
+    const { magicLink } = await import("better-auth/plugins");
+    let fields = new URLSearchParams();
+    const auth = betterAuth({
+      baseURL: "http://localhost",
+      advanced: { disableOriginCheck: false },
+      basePath: "/_agent-native/auth/ba",
+      secret: "synthetic in-memory magic link fixture secret",
+      database: memoryAdapter({
+        user: [],
+        session: [],
+        account: [],
+        verification: [],
+      }),
+      plugins: [
+        magicLink({
+          sendMagicLink: async ({ url }) => {
+            fields = new URL(url).searchParams;
+          },
+        }),
+      ],
+    });
+    const handlerFor = await mount(auth);
+    const path = "/_agent-native/auth/magic-link";
+    const flow = (await handlerFor(path)(
+      createJsonPostEvent(path, {
+        email: "first@example.com",
+        callbackURL: DESKTOP_CALLBACK_PATH,
+      }),
+    )) as { flowId: string; verifier: string };
+    const landing = path + "/desktop-landing";
+    const response = (await handlerFor(landing)(
+      createMockEvent({
+        path: landing,
+        request: new Request("http://localhost" + landing, {
+          method: "POST",
+          body: fields,
+        }),
+      }),
+    )) as Response;
+    expect(response.status).toBe(302);
+    const signupLocation = response.headers.get("location");
+    assert.isString(signupLocation);
+    const signup = new URL(signupLocation);
+    expect(signup.pathname).toBe(path + "/new-user");
+    const next = (await handlerFor(signup.pathname)(
+      createMockEvent({
+        path: signup.pathname,
+        query: Object.fromEntries(signup.searchParams),
+      }),
+    )) as Response;
+    const nextLocation = next.headers.get("location");
+    assert.isString(nextLocation);
+    const callback = new URL(nextLocation, signup);
+    expect(callback.pathname).toBe(DESKTOP_CALLBACK_PATH);
+    expect(callback.searchParams.get("flow_id") === flow.flowId).toBe(true);
+    expect(callback.searchParams.get("verifier") === flow.verifier).toBe(true);
+  });
 
   it("renders the styled, localized confirmation page instead of raw HTML", async () => {
     const { response, html } = await landingPage();
