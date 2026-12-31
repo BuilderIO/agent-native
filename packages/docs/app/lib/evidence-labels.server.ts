@@ -1,5 +1,10 @@
+import {
+  notEnoughReviews,
+} from "../components/store-site/store-community-data";
 import { options } from "../components/store-site/store-comparison-sources";
 import translations from "../components/store-site/store-evidence-labels.json";
+import { fileNotesFor } from "../components/store-site/store-file-results";
+import { editionNotes } from "../components/store-site/store-scoring";
 
 const catalogs: Partial<Record<string, Record<string, string>>> = translations;
 
@@ -26,9 +31,13 @@ export function localizedEvidenceLabels(
   }
   add("Customization");
   add("Customize with mods");
+  add(notEnoughReviews + ".");
   for (const name of new Set(names)) {
     add(name);
     add(options[name]?.note);
+    add(options[name]?.docs?.label);
+    add(editionNotes[name]);
+    for (const note of fileNotesFor(name)) add(note);
   }
   return labels;
 }

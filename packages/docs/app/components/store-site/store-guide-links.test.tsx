@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
@@ -12,8 +13,43 @@ import { creditTexts } from "./guides/picture-credits";
 import { switchingCopy } from "./guides/switching";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import { notEnoughReviews } from "./store-community-data";
+import { options } from "./store-comparison-sources";
 import evidence from "./store-evidence-labels.json";
+import { fileNotesFor } from "./store-file-results";
 import { StoreReview } from "./store-review";
+import { editionNotes } from "./store-scoring";
+
+// The notes a reader can see beside a grade or an editor. A new one needs a line
+// in every language of store-evidence-labels.json.
+const readerNotes = [
+  ...new Set(
+    [
+      ...Object.values(fileGrades).flatMap((test) =>
+        Object.keys({
+          ...test.passed,
+          ...("counts" in test ? (test.counts as object) : {}),
+          ...("separate" in test ? (test.separate as object) : {}),
+        }).flatMap(fileNotesFor),
+      ),
+      ...Object.values(editionNotes),
+      notEnoughReviews + ".",
+      ...Object.values(options).flatMap((item) => [
+        item?.note,
+        item?.docs?.label,
+      ]),
+    ].filter((note): note is string => Boolean(note)),
+  ),
+];
+
+it("translates every file, edition and editor note", () => {
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    readerNotes
+      .filter((note) => !(note in catalog))
+      .map((note) => locale + ": " + note),
+  );
+  expect(missing).toEqual([]);
+});
 
 it.each(DOCS_LOCALES)(
   "resolves every guide fragment in %s",
@@ -26,6 +62,7 @@ it.each(DOCS_LOCALES)(
     const comparisonIntros: string[] = [];
     const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
+    const englishNotes: string[] = [];
     const openingErrors: string[] = [];
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
@@ -48,6 +85,10 @@ it.each(DOCS_LOCALES)(
         </AgentNativeI18nProvider>,
       );
       const slug = path.split("/").at(-2);
+      if (locale !== "en-US")
+        for (const note of readerNotes)
+          if (note.includes(" ") && html.includes(">" + note + "<"))
+            englishNotes.push(path + ": " + note);
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
@@ -147,6 +188,7 @@ it.each(DOCS_LOCALES)(
       figcraft: 4,
     });
     expect(openingErrors).toEqual([]);
+    expect(englishNotes).toEqual([]);
     // Filtering isn’t graded, so its times must still be listed on the page.
     expect(filterPages).toHaveLength(2);
     const filterShown = locale === "en-US" ? filterPages : [];

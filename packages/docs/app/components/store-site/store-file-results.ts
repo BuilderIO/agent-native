@@ -129,6 +129,10 @@ export function fileGrade(
     : undefined;
 }
 
+/** Every note a file test can put beside this app, on any page. */
+export const fileNotesFor = (app: string) =>
+  Object.keys(fileGrades).map((slug) => fileGrade(slug, app)?.note);
+
 export const fileResult = (app: string) =>
   results.get(app) ??
   Object.keys(fileGrades)

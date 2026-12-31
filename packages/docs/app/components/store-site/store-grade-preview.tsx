@@ -584,6 +584,7 @@ function FeedbackPanel({
   reports: Reports | undefined;
 }) {
   const { t, locale, english } = usePreviewLocale();
+  const translate = useEvidenceLabel();
   const explanation = product.cells
     .at(3)
     ?.reason?.sentence?.replaceAll("'", "’");
@@ -594,7 +595,7 @@ function FeedbackPanel({
   if (!reports || !summary?.counts)
     return (
       <p className={line}>
-        {explanation ??
+        {(explanation && translate(explanation)) ??
           (english ? (summary?.text ?? fewReportsText) : fewReportsText)}
       </p>
     );
@@ -818,6 +819,7 @@ function CompatibilityPanel({
   tested: string | undefined;
 }) {
   const { t, english } = usePreviewLocale();
+  const translate = useEvidenceLabel();
   if (files?.native) {
     return (
       <p className={line}>
@@ -909,8 +911,7 @@ function CompatibilityPanel({
   }
   return (
     <p className={line}>
-      {files?.note ??
-        compatibility?.note ??
+      {translate(files?.note ?? compatibility?.note ?? "") ||
         (english
           ? about(product.id ? copy.noFiles : copy.untested, product)
           : t(product.id ? "gradePreview.noFiles" : "gradePreview.untested", {
@@ -934,7 +935,13 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
   );
 }
 
-function GradeNote({ note }: { note: string }) {
+function GradeNote({
+  note,
+  slug,
+}: {
+  note: string;
+  slug: string | undefined;
+}) {
   const { t, english } = usePreviewLocale();
   let text = useEvidenceLabel()(note);
   if (!english) {
@@ -942,10 +949,13 @@ function GradeNote({ note }: { note: string }) {
       note,
     );
     if (own) text = t("grades.nativeNote", { app: own[1] });
+    // Excel and Google Sheets share one test, and the caveat differs.
     if (note === fileGrade("excel", "LibreOffice Calc")?.note)
-      text = t("guideSections.excelSample");
-    if (note === fileGrade("google-sheets", "GridCraft")?.note)
-      text = t("guideSections.sheetsSample");
+      text = t(
+        slug === "google-sheets"
+          ? "guideSections.sheetsSample"
+          : "guideSections.excelSample",
+      );
   }
   return <p className={line + " mt-1.5"}>{text}</p>;
 }
@@ -1098,7 +1108,7 @@ export function gradePanels({
               {label === "Performance" && product.cells[2]?.retiming && (
                 <RetimingNote retiming={product.cells[2].retiming} />
               )}
-              {note && <GradeNote note={note} />}
+              {note && <GradeNote note={note} slug={row?.slug} />}
               {range && <BorderlineLine range={range} />}
             </>
           ),
