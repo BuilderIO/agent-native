@@ -219,10 +219,10 @@ index 0000000..f862bda
 +}
 diff --git a/apps/gridcraft-web/src/kept_work.rs b/apps/gridcraft-web/src/kept_work.rs
 new file mode 100644
-index 0000000..7208238
+index 0000000..28e91ec
 --- /dev/null
 +++ b/apps/gridcraft-web/src/kept_work.rs
-@@ -0,0 +1,561 @@
+@@ -0,0 +1,565 @@
 +//! Unsaved work outlives the page: a copy of every document with unsaved changes is kept in the
 +//! browser's own storage (`js/kept_work.js`) as it is edited, and the next page brings back what a
 +//! reload, crash, force-quit or power cut left there. Saving or closing a document drops its copy.
@@ -566,9 +566,13 @@ index 0000000..7208238
 +                }
 +                match doc.timing.due(time, self.touched) {
 +                    Some(wait) if wait <= 0.0 || hurry != Hurry::No => {
++                        // Some copies are made here, in one go.
++                        let start = clock();
 +                        let (about, slices) = copy(uid).unwrap_or_else(|| (String::new(), Box::new(std::iter::once(None))));
++                        let took = clock() - start;
 +                        doc.timing.began();
-+                        *doc.copying.borrow_mut() = Some(Copying { slices, parts: js_sys::Array::new(), size: 0, cost: Cost::default(), fits: None });
++                        let cost = Cost { took, held: took, size: 0.0 };
++                        *doc.copying.borrow_mut() = Some(Copying { slices, parts: js_sys::Array::new(), size: 0, cost, fits: None });
 +                        write(ctx, doc.id.clone(), about, &doc.copying, &self.ended);
 +                    }
 +                    Some(wait) => wake(ctx, wait),
