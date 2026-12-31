@@ -229,7 +229,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   assert(guide && review);
   const comparison = guideScores(guide);
   // oracle-change: the December 30 online rerun replaced the December 27 times. Keep local recording and editing separate.
-  expect(comparison.originalScores.performance).toBeCloseTo(80.7, 1);
+  // oracle-change: A December 31 five-round rerun with a stricter end replaces the December 30 times.
+  expect(comparison.originalScores.performance).toBeCloseTo(82.39, 1);
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
@@ -249,9 +250,13 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   // oracle-change: Clips stopped and reopened sooner in the rerun.
-  expect(hosted[0]?.score).toBeCloseTo(80.7, 1);
+  // oracle-change: Same December 31 rerun.
+  expect(hosted[0]?.score).toBeCloseTo(82.39, 1);
   expect(hosted[1]?.score).toBe(100);
   expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
+  expect(recording.gradeNotes?.Loom).toContain("Loom would get a C (74.6)");
+  // Clips had not finished one Stop when the screen recording ended.
+  expect(recording.runs[1]?.tasks[1]).toMatchObject({ moreThan: [4] });
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );

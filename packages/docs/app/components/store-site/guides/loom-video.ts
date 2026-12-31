@@ -3,6 +3,9 @@ import type { Trial } from "../store-fieldwork";
 const recordingNote =
   "Clips is ours. We compared the two online services. Both start times include each app’s countdown. Cap’s grade covers recording, compared with Loom.";
 
+const loomRecordingNote =
+  "Clips is ours. We compared the two online services. Both start times include each app’s countdown. Cap’s grade covers recording, compared with Loom. Leaving out round one, Loom would get a C (74.6) instead of a B.";
+
 const summary =
   "**Cap was much faster than Clips, our own app, at all three editing jobs.** It was about eight times as fast at both exports, and about three times as fast at importing a two-minute video, which Clips also uploads. In all five rounds Clips started playing the import, then jumped back to the start. In four it loaded again and played; in the fifth it hadn’t resumed when we stopped recording. One of its 11 timed uploads failed. At the export settings we used, Clips’ files were about a third of the size; Cap exported from its command line.";
 export const videoPerformance = {
@@ -23,11 +26,11 @@ export const videoTrial = {
   summary: videoPerformance.summary,
   method: videoPerformance.method + " " + videoPerformance.limits,
   timesNote:
-    "Graded on its own, this editing test gives Cap an A and Clips a D. The speed grade above comes from the recording test, which doesn’t include these jobs. It used an earlier Clips build from the same day; the editing test used the build Get opened that evening. We’re repeating the recording test on the current build, so that grade may change.",
+    "Graded on its own, this editing test gives Cap an A and Clips a D. The speed grade above comes from the recording test of December 31, 2026, which doesn’t include these jobs. That test used a newer Clips build than this editing test.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/README.md",
   gradeNotes: {
-    Loom: recordingNote,
+    Loom: loomRecordingNote,
     Cap: "Cap used its own command line for both exports.",
     "Agent-Native Clips":
       "At the export settings we used, Clips’ files were about a third of the size; Cap exported from its command line. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
@@ -79,24 +82,23 @@ export const videoTrial = {
 } satisfies Trial;
 
 const recordingSummary =
-  "Both started recording at about the same speed. In our December 30, 2026 test of these versions, Clips had the saved recording playing sooner after Stop and reopened it sooner.";
+  "Both started recording at about the same speed. In our December 31, 2026 test, Clips, our own app, had the saved recording playing sooner after Stop and reopened it sooner, going by the middle times. In one of five rounds Clips was still transcribing 34 seconds after Stop.";
 
 export const recordingTrial: Trial = {
-  retiming: "retest",
   apart: true,
   graded: true,
   fullGroup: true,
   platform: "mac",
-  scope: "Online recording · Three rounds on one Mac · December 30, 2026",
+  scope: "Online recording · Five rounds on one Mac · December 31, 2026",
   summary: recordingSummary,
   method:
-    "We used both online services in Chrome 159 on a 16 GB M4 Mac running macOS 27.3 with 797 Mbps upload. We recorded the same tab without audio or camera. Loom’s account was in a free trial, and we used only free-plan features. We timed Share through the countdown to recording, Stop through upload and processing to the first moving frame, and reopening in a new tab until playback. Stop was a click in both apps. Before each timed recording and each reopening, we closed that app’s tabs and opened a new one, without restarting Chrome. We alternated which app went first and used the middle time from three rounds for each job. Both apps make new recordings public by default. We set Loom’s to restricted before each recording. The signed-in owner played every recording. For Stop, Loom’s link was restricted and Clips’ was still public; for reopening, both were restricted. Both apps count down before recording, and both start times include it. Clips ran on clips.agent-native.com. The automatic redirect to the beta site, which applies only to @builder.io accounts, was turned off. One more Clips take, restricted from the start, played after 4.76 s.",
+    "We used both online services in Chrome 159 on an M4 Mac with 16 GB of memory and macOS 27.3, with 749 to 826 Mbps upload. We recorded the same animated tab for about 11 seconds without audio or camera. Loom’s account was in a free trial, and we used only free-plan features. We ran five rounds and alternated which app went first. Before each timed recording and each reopening, we closed that app’s tabs and opened a new one, without restarting Chrome. The signed-in owner played every recording. We set Loom’s to restricted before each recording. For Stop, Loom’s link was restricted and Clips’ was still public; for reopening, both were restricted.\n\nStart runs from releasing Share until recording began, countdown included. Stop and reopening end when the saved recording was playing and everything on screen had finished, including Loom’s automatic AI edits and Clips’ transcription. That end is stricter than in our December 30 test and in the Cap test, which stop at the first moving picture, so don’t compare those times. By the first moving picture, the middle Stop times were 5.41 seconds for Loom and 4.64 for Clips, and reopening took 1.86 and 1.13 seconds. On that reading, Loom gets a B with any round left out. On the stricter one, leaving out round one gives Loom a C.\n\nClips is ours. We retested it after fixing problems our tests found. In one round it was still transcribing when our recording ended, about 34 seconds after Stop, so we show that time as more than 34 seconds. Two AI readers who saw no times or file names agreed on all 30 end points, though the apps are recognizable on screen.",
   gradeNotes: {
-    Loom: recordingNote,
+    Loom: loomRecordingNote,
     "Agent-Native Clips": recordingNote,
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#both-services-online-december-30-2026",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#both-services-online-december-31-2026",
   images: [],
   runs: [
     {
@@ -104,18 +106,18 @@ export const recordingTrial: Trial = {
       tasks: [
         {
           task: "Start recording",
-          ms: [4798, 4814, 4766],
-          rounds: [1, 2, 3],
+          ms: [4882, 4860, 4894, 4809, 4864],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Stop and play the recording",
-          ms: [6924, 5584, 5624],
-          rounds: [1, 2, 3],
+          ms: [11017, 13083, 11893, 11364, 10535],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Reopen the recording",
-          ms: [1772, 1990, 1807],
-          rounds: [1, 2, 3],
+          ms: [2519, 2807, 2648, 3124, 2590],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -124,18 +126,19 @@ export const recordingTrial: Trial = {
       tasks: [
         {
           task: "Start recording",
-          ms: [4340, 4480, 4566],
-          rounds: [1, 2, 3],
+          ms: [4731, 4357, 4565, 4568, 4565],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Stop and play the recording",
-          ms: [4331, 4826, 4159],
-          rounds: [1, 2, 3],
+          ms: [8735, 3948, 8855, 34383, 4953],
+          rounds: [1, 2, 3, 4, 5],
+          moreThan: [4],
         },
         {
           task: "Reopen the recording",
-          ms: [1164, 1125, 1440],
-          rounds: [1, 2, 3],
+          ms: [1990, 1886, 1819, 1832, 2007],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
