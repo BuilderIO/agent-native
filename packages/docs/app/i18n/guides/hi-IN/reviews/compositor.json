@@ -89,8 +89,8 @@
       "t": "Compositor में खुली अल्पाइन झील की तस्वीर, जिसमें टूलबार और Layers पैनल दिख रहे हैं"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से पहले खोली और सहेजी।** PhotoCraft ने PNG पहले एक्सपोर्ट किया। Pixelmator Pro ने फ़ाइल दोनों से पहले खोली।"
+      "h": "799595b62aba",
+      "t": "एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से पहले खोली और सहेजी।** Pixelmator Pro ने फ़ाइल दोनों से पहले खोली।"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

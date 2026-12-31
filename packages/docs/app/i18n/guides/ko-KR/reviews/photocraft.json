@@ -105,8 +105,8 @@
       "t": "Photoshop은 클릭 한 번으로 부엉이 주변 배경을 제거했습니다"
     },
     "rev:photocraft:perf": {
-      "h": "8239a45acc2a",
-      "t": "같은 Mac에서 **Compositor는 PhotoCraft보다 큰 Photoshop 파일을 먼저 열고 저장했습니다.** PNG는 PhotoCraft가 먼저 내보냈습니다. Pixelmator Pro는 두 앱보다 먼저 파일을 열었습니다."
+      "h": "799595b62aba",
+      "t": "같은 Mac에서 **Compositor는 PhotoCraft보다 큰 Photoshop 파일을 먼저 열고 저장했습니다.** Pixelmator Pro는 두 앱보다 먼저 파일을 열었습니다."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

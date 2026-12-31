@@ -193,8 +193,8 @@
       "t": "¿Qué pasa si WordCraft se bloquea mientras escribo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**Guarda antes de recargar WordCraft en el navegador.** En la edición web, AutoSave parecía estar desactivado. Confirmamos el aviso de recarga del navegador y perdimos nuestro cambio sin guardar.\n\nWordCraft dice que su aplicación de escritorio guarda copias de recuperación salvo en archivos protegidos con contraseña. No probamos la recuperación tras un cierre inesperado ni recargar con AutoSave activado."
+      "h": "4b011c141ae9",
+      "t": "**WordCraft de la Store no recupera el trabajo sin guardar tras un cierre inesperado, así que guarda a menudo.** En la edición web, AutoSave parecía estar desactivado. Confirmamos el aviso de recarga del navegador y perdimos nuestro cambio sin guardar.\n\nWordCraft dice que la aplicación de escritorio de sus creadores guarda copias de recuperación, salvo en archivos protegidos con contraseña. No probamos esa aplicación."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

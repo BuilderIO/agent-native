@@ -509,10 +509,13 @@
         {
           "file": "007-keep-unsaved.patch",
           "digest": "8bee51ae2f64d26e39fdc9a0b2ee3d04b41572b1cf4a248fdcf89b794e605140"
+<<<<<<< origin/steve8708/deck-list-scroll
         },
         {
           "file": "008-scroll-while-dragging-slides.patch",
           "digest": "eb92cfa242b58e40b2b11db454fe2fa4bf0ccee796a310d77a5f3f1fa1134225"
+=======
+>>>>>>> origin/main
         }
       ]
     },

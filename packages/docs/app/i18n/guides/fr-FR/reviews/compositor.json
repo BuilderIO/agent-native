@@ -89,8 +89,8 @@
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "Sur le même Mac, **Compositor a ouvert et enregistré un gros fichier Photoshop plus tôt que PhotoCraft.** PhotoCraft a exporté le PNG plus tôt. Pixelmator Pro a ouvert le fichier avant les deux."
+      "h": "799595b62aba",
+      "t": "Sur le même Mac, **Compositor a ouvert et enregistré un gros fichier Photoshop plus tôt que PhotoCraft.** Pixelmator Pro a ouvert le fichier avant les deux."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

@@ -83,7 +83,9 @@ export const layeredTrial: Trial = {
   fullGroup: true,
   scope: "Three rounds on one M5 Mac · December 30, 2026",
   summary:
-    "Pixelmator Pro opened the file soonest, sooner than Compositor or PhotoCraft. PhotoCraft exported the full PNG soonest. Compositor saved the layered PSD soonest. These results are separate from the main grades.",
+    "Pixelmator Pro opened the file soonest, sooner than Compositor or PhotoCraft. Compositor saved the layered PSD soonest. These results are separate from the main grades.",
+  timesNote:
+    "A newer test on a Mac mini found Compositor faster at the PNG export. We’re updating this chart after one more test.",
   method:
     "We opened the same synthetic 604 MB PSD (8192 × 6144, three raster layers) in Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) and PhotoCraft 0.24.6 for the web, running locally in Chrome for Testing 159.0.8154.6, on one M5 Pro Mac with 48 GB of memory and macOS 27.2 on December 30, 2026. Each job ran three counted rounds, and the middle time counts. For opening, the apps took turns going first. Each time runs from the press that started the job until the screen showed the finished result and any saved file had stopped changing, whichever came later. Compositor’s export opens on PSD, so choosing PNG takes one extra click, which is included in its time. PhotoCraft still showed “Saving…” 90 seconds after it had written the PSD, so its save counts as more than 90 seconds. The file itself was complete.",
   source:

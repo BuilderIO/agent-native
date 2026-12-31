@@ -821,12 +821,12 @@
       "t": "La edición web de GridCraft también participó en esta prueba. La tabla muestra su calificación de nuestra prueba con Excel."
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "96d09bd4763d",
-      "t": "**LibreOffice Calc recalculó y pegó mucho antes que la edición web de GridCraft en un Mac.** GridCraft ordenó 120.000 filas mucho antes."
+      "h": "8430414f7303",
+      "t": "**LibreOffice Calc recalculó y pegó mucho antes que la edición web de GridCraft en un Mac.**"
     },
     "cmp:google-sheets:add[1].method": {
-      "h": "163dc3d37970",
-      "t": "El 28 de diciembre de 2026 medimos LibreOffice Calc 26.8.4.1 y la edición web 0.20.0 de GridCraft en Chrome 159.0.8154.113 en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Ambos tenían el mismo libro de 120.000 filas, y cada tarea empezó con una copia nueva. Cada app recalculó tras cambiar una tasa, pegó 60.000 filas y ordenó por tres columnas, tres veces, alternando cuál iba primero. Un script dio a ambas apps sus órdenes directamente, así que los tiempos no incluyen menús. Paramos en el último cambio grande de las celdas y comprobamos cada resultado. GridCraft hizo las mismas tareas en nuestra prueba con Google Sheets, así que lo usamos para poner a LibreOffice Calc en la escala de Google Sheets."
+      "h": "18da382b78c2",
+      "t": "El 28 de diciembre de 2026 medimos LibreOffice Calc 26.8.4.1 y la edición web 0.20.0 de GridCraft en Chrome 159.0.8154.113 en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Ambos tenían el mismo libro de 120.000 filas, y cada tarea empezó con una copia nueva. Cada app recalculó tras cambiar una tasa, pegó 60.000 filas y ordenó por tres columnas, tres veces, alternando cuál iba primero. Un script dio a ambas apps sus órdenes directamente, así que los tiempos no incluyen menús. Paramos en el último cambio grande de las celdas y comprobamos cada resultado. GridCraft hizo las mismas tareas en nuestra prueba con Google Sheets, así que lo usamos para poner a LibreOffice Calc en la escala de Google Sheets. Dos pruebas más recientes mostraron que Calc también ordena antes. Vamos a sustituir esta prueba."
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",

@@ -821,12 +821,12 @@
       "t": "A edição web do GridCraft também participou deste teste. A tabela mostra sua nota no nosso teste do Excel."
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "96d09bd4763d",
-      "t": "**O LibreOffice Calc recalculou e colou muito antes da edição web do GridCraft em um Mac.** O GridCraft classificou 120.000 linhas muito antes."
+      "h": "8430414f7303",
+      "t": "**O LibreOffice Calc recalculou e colou muito antes da edição web do GridCraft em um Mac.**"
     },
     "cmp:google-sheets:add[1].method": {
-      "h": "163dc3d37970",
-      "t": "Em 28 de dezembro de 2026, medimos o LibreOffice Calc 26.8.4.1 e a edição web 0.20.0 do GridCraft no Chrome 159.0.8154.113 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120.000 linhas, e cada tarefa começou com uma cópia nova. Cada app recalculou após mudar uma taxa, colou 60.000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois apps, então os tempos não incluem menus. Paramos na última mudança grande nas células e conferimos cada resultado. O GridCraft fez as mesmas tarefas no nosso teste com o Google Sheets, então o usamos para colocar o LibreOffice Calc na escala do Google Sheets."
+      "h": "18da382b78c2",
+      "t": "Em 28 de dezembro de 2026, medimos o LibreOffice Calc 26.8.4.1 e a edição web 0.20.0 do GridCraft no Chrome 159.0.8154.113 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120.000 linhas, e cada tarefa começou com uma cópia nova. Cada app recalculou após mudar uma taxa, colou 60.000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois apps, então os tempos não incluem menus. Paramos na última mudança grande nas células e conferimos cada resultado. O GridCraft fez as mesmas tarefas no nosso teste com o Google Sheets, então o usamos para colocar o LibreOffice Calc na escala do Google Sheets. Dois testes mais recentes mostraram que o Calc também classifica antes. Vamos substituir este teste."
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",

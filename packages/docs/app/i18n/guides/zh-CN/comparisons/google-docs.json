@@ -213,8 +213,8 @@
       "t": "我写作时 WordCraft 崩溃了会怎样？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**在浏览器中重新加载 WordCraft 前请先保存。** 在网页版中，AutoSave 似乎处于关闭状态。我们确认了浏览器的重新加载警告后，丢失了未保存的修改。\n\nWordCraft 表示其桌面应用会为非密码保护的文件保存恢复副本。我们没有测试崩溃恢复，也没有测试开启 AutoSave 后的重新加载。"
+      "h": "4b011c141ae9",
+      "t": "**从 Store 获取的 WordCraft 在崩溃后不会找回未保存的内容，请经常保存。** 在网页版中，AutoSave 似乎处于关闭状态。我们确认了浏览器的重新加载警告后，丢失了未保存的修改。\n\nWordCraft 表示，其开发者自己的桌面应用会保存恢复副本，但密码保护文件除外。我们没有测试该应用。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

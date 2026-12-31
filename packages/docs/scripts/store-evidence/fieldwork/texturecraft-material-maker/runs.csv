@@ -1,40 +1,37 @@
 app,task,round,ms
-ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",1,1668.5
-ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",2,1605.5
-ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",3,1697.1
-ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",1,2540.8
-ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",2,2552.6
-ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",3,2555.2
-ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,2630.7
-ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,2627
-ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,2628.3
-TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",1,2374.7
-TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",2,2628
-TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",3,2600.1
-TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",4,2595.5
-TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",5,2605.5
-TextureCraft,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",1,5652
-TextureCraft,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",2,5675
-TextureCraft,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",3,6470.1
-TextureCraft,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",4,5688.1
-TextureCraft,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",5,5721.7
-TextureCraft,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,2093
-TextureCraft,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,2102.2
-TextureCraft,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,2096.7
-TextureCraft,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",4,2096.1
-TextureCraft,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",5,2097.1
-Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",1,8648.1
-Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",2,7647.1
-Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",3,8660.7
-Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",4,8494.1
-Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",5,8511
-Material Maker,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",1,24751.9
-Material Maker,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",2,24948.4
-Material Maker,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",3,24849.7
-Material Maker,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",4,24943.8
-Material Maker,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",5,24952.5
-Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,6404.8
-Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,6496.5
-Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,6396.3
-Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",4,6394.7
-Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",5,6494.2
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",1,1234
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",2,1234
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",3,1200
+ArmorPaint,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",1,2000
+ArmorPaint,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",2,2100
+ArmorPaint,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",3,2033
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,2867
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,2934
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,2900
+TextureCraft web 0.7.3,"Open a 65,536-triangle sculpted mesh for 2K painting",1,13866
+TextureCraft web 0.7.3,"Open a 65,536-triangle sculpted mesh for 2K painting",2,13833
+TextureCraft web 0.7.3,"Open a 65,536-triangle sculpted mesh for 2K painting",3,14000
+TextureCraft web 0.7.3,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",1,2791951
+TextureCraft web 0.7.3,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",2,2793459
+TextureCraft web 0.7.3,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",3,2814676
+TextureCraft web 0.7.3,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,23800
+TextureCraft web 0.7.3,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,24034
+TextureCraft web 0.7.3,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,24134
+Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",1,12533
+Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",2,12667
+Material Maker,"Open a 65,536-triangle sculpted mesh for 2K painting",3,12800
+Material Maker,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",1,25167
+Material Maker,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",2,25267
+Material Maker,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",3,25200
+Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,7200
+Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,7267
+Material Maker,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,7600
+TextureCraft 0.7.4 desktop,"Open a 65,536-triangle sculpted mesh for 2K painting",1,1867
+TextureCraft 0.7.4 desktop,"Open a 65,536-triangle sculpted mesh for 2K painting",2,1767
+TextureCraft 0.7.4 desktop,"Open a 65,536-triangle sculpted mesh for 2K painting",3,1766
+TextureCraft 0.7.4 desktop,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",1,4000
+TextureCraft 0.7.4 desktop,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",2,3934
+TextureCraft 0.7.4 desktop,"Bake a 4096-pixel 64-ray ambient occlusion map to 8-bit PNG",3,4067
+TextureCraft 0.7.4 desktop,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,1933
+TextureCraft 0.7.4 desktop,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,1933
+TextureCraft 0.7.4 desktop,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,1967
