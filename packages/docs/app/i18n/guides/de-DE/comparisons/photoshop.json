@@ -145,8 +145,8 @@
       "t": "**Du kannst Masken und Kurven weiter bearbeiten.** In der Version, die du hier installierst, konnten wir nach dem erneuten Öffnen der PSD weiterhin auf der Maske malen und den Punkt auf der Kurve verschieben."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**Große PSDs können das Speicherlimit der Web-App überschreiten.** PhotoCraft 0.24.6 öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab, weil ihre Pixel mehr Speicher benötigten, als die App zuließ."
+      "h": "049a888c4169",
+      "t": "**Sehr große PSDs können das Speicherlimit der Web-App überschreiten.** Die Web-Version 0.24.6 von PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber unsere 708-MB-Datei ab. Am 30. Dezember 2026 öffnete Version 0.25.0 die größere Datei, ebenso die Version, die unser Store installiert: 0.24.6 mit unseren Änderungen für große Dateien."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",

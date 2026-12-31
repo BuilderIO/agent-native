@@ -117,8 +117,8 @@
       "t": "O Photoshop é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:photocraft:method[2][0]": {
-      "h": "efaf87d299a4",
-      "t": "Em uma verificação separada no Chrome em um Mac, tentamos abrir dois PSDs de três camadas com Command-O no PhotoCraft web 0.24.6. O arquivo de 8.192 × 6.144 abriu após um aviso de memória. O aplicativo recusou o arquivo de 10.240 × 7.680. Nenhum dos resultados entra na nota de compatibilidade.\n\nUsamos modelos gratuitos do Photoshop de dois sites de design com a edição web do PhotoCraft, versão 0.24.6, e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois avaliadores de IA compararam as imagens sem saber qual app as criou. Quando discordaram, um terceiro decidiu. Planejamos usar 20 modelos, mas apenas 19 se qualificaram para o teste. Um download ultrapassou nosso limite habitual de 100 MB. Depois que outros foram excluídos, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que não passaram no PhotoCraft: textura, brilho ou sombreamento ausentes ou mais achatados ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop."
+      "h": "19f35dc03acd",
+      "t": "Em uma verificação separada no Chrome em um Mac, tentamos abrir dois PSDs com camadas com Command-O no PhotoCraft web 0.24.6. O arquivo de 8.192 × 6.144 abriu após um aviso de memória. O aplicativo recusou o arquivo de 10.240 × 7.680. Nenhum dos resultados entra na nota de compatibilidade. Em 30 de dezembro de 2026, a versão web 0.25.0 abriu esse arquivo maior, que tem duas camadas, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes.\n\nUsamos modelos gratuitos do Photoshop de dois sites de design com a edição web do PhotoCraft, versão 0.24.6, e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois avaliadores de IA compararam as imagens sem saber qual app as criou. Quando discordaram, um terceiro decidiu. Planejamos usar 20 modelos, mas apenas 19 se qualificaram para o teste. Um download ultrapassou nosso limite habitual de 100 MB. Depois que outros foram excluídos, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que não passaram no PhotoCraft: textura, brilho ou sombreamento ausentes ou mais achatados ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop."
     },
     "rev:photocraft:method[3][0]": {
       "h": "a500be5de97d",
@@ -733,8 +733,8 @@
       "t": "Arquivos PSD muito grandes podem não abrir no aplicativo web."
     },
     "rev:photocraft:compat.sampleDetails": {
-      "h": "b8acfac569b9",
-      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** O PhotoCraft abriu nosso arquivo de 604 MB, mas recusou um de 708 MB. Ele estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB."
+      "h": "4032290aba40",
+      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** A versão web 0.24.6 do PhotoCraft abriu nosso arquivo de 604 MB, mas recusou o nosso de 708 MB. Ela estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB. Em 30 de dezembro de 2026, a versão 0.25.0 abriu o arquivo maior, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes."
     },
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",

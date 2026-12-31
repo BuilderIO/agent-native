@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "b00316911e26",
-      "t": "Wir maßen das Öffnen, den PNG-Export und das Speichern der PSD im Vergleich zu Compositor auf einem M5 Pro Mac mit einer 604 MB großen PSD mit Ebenen. PhotoCraft konnte die größere Datei im Haupttest von Pixelmator Pro nicht öffnen."
+      "h": "1439b851615e",
+      "t": "Wir maßen das Öffnen, den PNG-Export und das Speichern der PSD im Vergleich zu Compositor auf einem M5 Pro Mac mit einer 604 MB großen PSD mit Ebenen. Die Web-Version 0.24.6 von PhotoCraft konnte die größere Datei im Haupttest von Pixelmator Pro nicht öffnen. Am 30. Dezember 2026 öffnete Version 0.25.0 sie, ebenso die Version, die unser Store installiert: 0.24.6 mit unseren Änderungen für große Dateien. Keine der beiden haben wir mit dieser Datei gegen Pixelmator Pro gemessen."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
