@@ -105,8 +105,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。"
+      "h": "a0068fef7c7d",
+      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。Get で入る TextureCraft は、Linux で 4096 のアンビエントオクルージョンマップのベイクに約47分かかりました。ArmorPaint は2秒でした。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "12件すべて開けませんでした。このテストはウェブ版では繰り返していません。"
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "MacでTextureCraft 0.7.4をSubstance 3D Painter 12.2.1と比較して計測しました。NVIDIA L4グラフィックカードを使った別のLinuxテストでは、ArmorPaint 1.1とMaterial Maker 1.8と比較しました。"
+      "h": "8f70bb63d3f6",
+      "t": "MacでTextureCraft 0.7.4をSubstance 3D Painter 12.2.1と比較して計測しました。NVIDIA L4グラフィックカードを使った別のLinuxテストでは、Web版をArmorPaint 1.1およびMaterial Maker 1.8と比較しました。"
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

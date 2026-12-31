@@ -6,10 +6,6 @@ import {
   lucidchartMacTrial,
   lucidchartTrial,
 } from "../components/store-site/guides/lucidchart-performance";
-import {
-  substance3dPainterLinuxTrial,
-  substance3dPainterTrial,
-} from "../components/store-site/guides/substance-3d-painter-performance";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { ApartGrades } from "../components/store-site/store-fieldwork";
 import { guideScore } from "../components/store-site/store-file-results";
@@ -20,7 +16,6 @@ import {
   gradeCoverage,
   gradeNotesMarkdown,
   originalValues,
-  retimingFor,
   retimings,
 } from "../components/store-site/store-scoring";
 import { guideScores } from "./store-report.server";
@@ -98,7 +93,8 @@ describe("notes on speed tests we’re timing again", () => {
     // The December 30 retiming of these four is published.
     expect(noted("photoshop")).toEqual({});
     // TextureCraft’s table grade there comes from the Mac test against Painter.
-    expect(noted("substance-3d-painter")).toEqual({ ArmorPaint: "painting" });
+    // oracle-change: The December 30 Linux rerun of ArmorPaint is published.
+    expect(noted("substance-3d-painter")).toEqual({});
     // oracle-change: The Dec 30 viewing retiming is published.
     expect(noted("figma")).not.toHaveProperty("Figma");
     expect(noted("figma")).not.toHaveProperty("FigCraft");
@@ -115,7 +111,6 @@ describe("notes on speed tests we’re timing again", () => {
     for (const [slug, key] of [
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
-      ["substance-3d-painter", "painting"],
       ["pitch", "slides"],
     ] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
@@ -156,16 +151,6 @@ describe("notes on speed tests we’re timing again", () => {
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
     ).toContain("Retiming spreadsheets");
-  });
-
-  it("goes beside the Linux painting test’s own grades", () => {
-    const html = (trial: typeof lucidchartTrial) =>
-      renderToStaticMarkup(createElement(ApartGrades, { trial }));
-    expect(html(substance3dPainterLinuxTrial)).toContain("<p");
-    expect(retimingFor(substance3dPainterLinuxTrial, "Material Maker")).toBe(
-      undefined,
-    );
-    expect(html(substance3dPainterTrial)).not.toContain("<p");
   });
 
   it("leaves draw.io’s separate seating chart grade without one", () => {
