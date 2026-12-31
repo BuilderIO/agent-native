@@ -7,6 +7,7 @@ import {
   resolveAppRole,
 } from "../org/app-roles.js";
 import { validateFederatedOrganizationMembershipForCurrentRequest } from "../org/federation.js";
+import { workspaceAccessCache } from "../org/request-org-cache.js";
 import {
   implicitServiceOrgRole,
   parseServiceIdentityEmail,
@@ -130,15 +131,29 @@ async function verifyOrgMembership(
     return { isMember: true, effectiveRole: serviceRole };
   }
 
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT role FROM org_members
-          WHERE org_id = ? AND LOWER(email) = LOWER(?)
-            AND federation_removal_pending_at IS NULL
-          LIMIT 1`,
-    args: [target.orgId, target.userEmail],
-  });
-  const row = rows[0] as { role?: unknown } | undefined;
-  if (!row) {
+  const normalizedEmail = target.userEmail.trim().toLowerCase();
+  const existingWorkspaceMember = await workspaceAccessCache<{
+    role?: unknown;
+  } | null>().get(`member:${target.orgId}:${normalizedEmail}`);
+  const memberRow =
+    existingWorkspaceMember !== undefined
+      ? existingWorkspaceMember
+      : await workspaceAccessCache<{ role: string } | null>().getOrLoad(
+          `org-member:${target.orgId}\0${normalizedEmail}`,
+          async () => {
+            const { rows } = await getDbExec().execute({
+              sql: `SELECT role FROM org_members
+                    WHERE org_id = ? AND LOWER(email) = LOWER(?)
+                      AND federation_removal_pending_at IS NULL
+                    LIMIT 1`,
+              args: [target.orgId, target.userEmail],
+            });
+            const row = rows[0] as { role?: unknown } | undefined;
+            return row ? { role: String(row.role ?? "member") } : null;
+          },
+          { cacheIf: (member) => member !== null },
+        );
+  if (!memberRow) {
     return { isMember: false, effectiveRole: null };
   }
 

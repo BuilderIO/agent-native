@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defineAction } from "../action.js";
 import { defineAppRoles } from "../org/app-roles.js";
+import { invalidateMemberOrgCaches } from "../org/request-org-cache.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { ForbiddenError } from "../sharing/errors.js";
 
@@ -67,6 +68,7 @@ const nextApp = (prefix: string) => `${prefix}-${++appSeq}`;
 describe("checkAction", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invalidateMemberOrgCaches();
     clearRegisteredAppPermissionsForTests();
     mocks.checkWorkspaceAppAccess.mockResolvedValue(true);
     mocks.validateFederated.mockResolvedValue({ active: true, role: "member" });
@@ -583,6 +585,7 @@ describe("checkAction", () => {
     });
 
     // Non-empty admin override allows via batchCheckAuthz.
+    invalidateMemberOrgCaches();
     mocks.dbExecute
       .mockResolvedValueOnce({ rows: [{ role: "member" }] })
       .mockResolvedValueOnce({
@@ -607,5 +610,55 @@ describe("checkAction", () => {
         },
       ),
     ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
+  });
+
+  it("caches org_members and app_permission_overrides across repeat manifest checks", async () => {
+    const appId = nextApp("warm-cache");
+    defineAppPermissions({
+      appId,
+      label: "Warm",
+      roles: { editor: { label: "Editor" } },
+      permissions: { "warm.edit": { label: "Edit", roles: ["editor"] } },
+    });
+    mocks.readOrgAuthzTuples.mockResolvedValue([
+      {
+        object: `app_${appId.replace(/-/g, "_")}:acme/${appId}`,
+        relation: "role_editor",
+        user: "user:member@acme.com",
+      },
+    ]);
+    mocks.dbExecute
+      .mockResolvedValueOnce({ rows: [{ role: "member" }] })
+      .mockResolvedValueOnce({ rows: [] });
+    mocks.validateFederated.mockResolvedValue({ active: true, role: "member" });
+    mocks.checkAuthz.mockResolvedValue({ allowed: true, trace: ["ok"] });
+
+    await expect(
+      checkAction(
+        { scope: "app", permission: "warm.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "member@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
+    expect(mocks.dbExecute).toHaveBeenCalledTimes(2);
+
+    await expect(
+      checkAction(
+        { scope: "app", permission: "warm.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "member@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
+    expect(mocks.dbExecute).toHaveBeenCalledTimes(2);
   });
 });
