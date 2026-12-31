@@ -40,10 +40,10 @@ const chosenName = rustTest(`
         assert_eq!(app.session.active().unwrap().title(), "keep-a");
         app.save_as_dialog("deckcraft");
         assert_eq!(asked.borrow()[1], "keep-a.deckcraft");
-        app.name_download("blob:2", "keep-b.pptx".into());
+        app.name_download("blob:2", "keep-b.deckcraft".into());
         app.finish_download("blob:2", "completed");
         app.save();
-        assert_eq!(asked.borrow()[2], "keep-b.pptx");`);
+        assert_eq!(asked.borrow()[2], "keep-b.deckcraft");`);
 
 // Without name_download there is no way to deliver the chosen name.
 const completionOnly = rustTest(`
@@ -78,8 +78,7 @@ function failure(output) {
 
 // A filter that matches no test also exits 0.
 const passed = (result) =>
-  result.status === 0 &&
-  /test result: ok\. [1-9]\d* passed/.test(result.output);
+  result.status === 0 && /test result: ok\. [1-9]\d* passed/.test(result.output);
 
 test("DeckCraft Save As keeps the chosen file name for later saves", async (t) => {
   const work = await mkdtemp(join(tmpdir(), "deckcraft-test-"));
@@ -92,9 +91,7 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
   };
   const cargoVersion = run("cargo", ["--version"], { env });
   if (cargoVersion.status !== 0)
-    throw new Error(
-      `Cargo is required for the DeckCraft regression\n${cargoVersion.output}`,
-    );
+    throw new Error(`Cargo is required for the DeckCraft regression\n${cargoVersion.output}`);
 
   const archive = join(work, "source.tar.gz");
   const download = run("curl", [
@@ -115,8 +112,7 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
 
   const options = { cwd: source, env };
   const fetch = run("cargo", ["fetch", "--locked"], options);
-  if (fetch.status !== 0)
-    throw new Error(`DeckCraft crate download failed\n${fetch.output}`);
+  if (fetch.status !== 0) throw new Error(`DeckCraft crate download failed\n${fetch.output}`);
 
   const optionsFor = (filter) => [
     "test",
@@ -127,10 +123,7 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
     "--",
     "--nocapture",
   ];
-  const existing = run("cargo", optionsFor("desktop_save_tests"), {
-    cwd: source,
-    env,
-  });
+  const existing = run("cargo", optionsFor("desktop_save_tests"), { cwd: source, env });
   if (!passed(existing)) throw failure(existing.output);
 
   const file = join(source, "crates/ui-egui/src/app/files.rs");
