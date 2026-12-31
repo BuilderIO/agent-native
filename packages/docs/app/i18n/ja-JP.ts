@@ -5010,6 +5010,7 @@ const jaJP = {
       "{{name}} に**追加したい機能**を Agent-Native に伝えてください。以下の Mod はまだインストールできません。",
   },
   guideSections: {
+    switchHeading: "{{from}}から{{apps}}へ何を引き継げますか？",
     chartScale:
       "目盛りはグラフごとに異なります。棒の高さではなく数字で比べてください。「ふだん」は、件数があった週または月の中央値です。",
     downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",

@@ -4977,6 +4977,7 @@ const enUS = {
       "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    switchHeading: "What can I bring with me from {{from}} to {{apps}}?",
     chartScale:
       "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",

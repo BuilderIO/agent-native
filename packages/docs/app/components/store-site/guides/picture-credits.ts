@@ -1258,3 +1258,9 @@ credit({
   text: "ChatGPT desktop app showing Codex in the sidebar · OpenAI",
   href: "https://openai.com/codex/",
 });
+
+/** Every credit line, for looking up the ones written in English words. */
+export const creditTexts = () =>
+  [...pictures.values()].flatMap(({ credits }) =>
+    credits.map(({ text }) => text),
+  );

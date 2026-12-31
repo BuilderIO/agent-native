@@ -449,8 +449,8 @@
       "t": "¿Perderé el trabajo si GridCraft se cierra inesperadamente?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "ce06f8c0a58f",
-      "t": "**Una persona perdió trabajo cuando GridCraft se cerró sin pedir guardar.** No hemos comprobado qué recupera tras un fallo."
+      "h": "75a943ee6cee",
+      "t": "**La versión que instala Agent-Native recupera los cambios sin guardar tras un cierre inesperado.** En diciembre de 2026 forzamos el cierre de la aplicación con un libro sin guardar y volvió marcado como “(Recovered)”. Los libros con contraseña no se conservan así, por lo que conviene guardarlos a menudo. Una persona perdió trabajo cuando GridCraft se cerró sin pedir que guardara."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",

@@ -528,6 +528,10 @@
       "h": "5fcc3d09d48c",
       "t": "Le 30 décembre 2026, nous avons lancé les apps Mac Substance 3D Painter 12.2.1 et TextureCraft 0.7.4 sur un Mac mini équipé d’une puce Apple M4, de 16 Go de mémoire et de macOS 26.6.2. Notre sphère de test a un modèle basse définition de 12 288 faces et un modèle haute définition de 589 824 faces. Les tâches étaient de créer un projet en 4 096 pixels à partir du modèle basse définition avec trois ensembles de textures, de précalculer les maps de normales, d’occlusion ambiante et de courbure de la sphère en un seul ensemble de textures en 4 096 pixels sans anticrénelage, et d’exporter 18 fichiers PNG en 4 096 pixels et 8 bits. Le précalcul utilisait 64 rayons d’occlusion ambiante. Nous avons fermé et rouvert chaque app avant chaque passage, seule cette app étant ouverte, hormis Adobe Creative Cloud, qui tournait en arrière-plan avec sa fenêtre fermée. Chaque chronomètre démarre à l’action qui lance la tâche et s’arrête quand le résultat est complet et lisible à l’écran. Le précalcul se termine quand les trois maps sont terminées et visibles, et l’exportation quand le dernier fichier est écrit ou que son résultat est complet à l’écran, selon ce qui arrive en dernier. Les notifications qui disparaissent d’elles-mêmes, les messages de réussite et les changements discrets de 8 sur 255 ou moins sur un pixel ne comptaient pas. L’un de ces changements est un rafraîchissement de la fenêtre de Painter environ une seconde après chaque exportation. En le comptant, l’exportation de Painter prendrait environ 2,57 secondes au lieu de 1,55. Les apps ont commencé à tour de rôle et le temps médian de trois passages compte. Une exportation de Painter, du premier passage, a été chronométrée environ 22 minutes après le reste de son passage. Chaque app dispose d’un dixième de seconde par tâche sans pénalité. Painter a précalculé sur le processeur, car il ne propose pas le précalcul sur la puce graphique de ce Mac. TextureCraft a précalculé sur la puce graphique. Les 18 fichiers de TextureCraft pesaient au total 26 % de plus, car il remplit aussi les zones vides de certaines maps. ArmorPaint et Material Maker ont été chronométrés sous Linux, Painter et TextureCraft sur un Mac."
     },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
+      "h": "f985a0e10be7",
+      "t": "Cette note concerne l’app Mac de TextureCraft. Get installe la version web, plus lente, qui a obtenu un D en vitesse face à l’application Mac."
+    },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
       "t": "TextureCraft prend-il en charge la pression du stylet ?"
@@ -697,16 +701,16 @@
       "t": "Temps médians pour trois tâches sur un Mac à puce M4 · 30 décembre 2026"
     },
     "cmp:substance-3d-painter:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Trois séries sur un même Mac · 28 décembre 2026"
+      "h": "211fa9bae973",
+      "t": "Nouveau test : cinq passages sur un Mac mini avec puce M4 · 30 décembre 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "30c861037af8",
-      "t": "**L’application Mac a précalculé les maps bien plus vite que TextureCraft dans un navigateur.** Elle a aussi importé le modèle et exporté les images plus vite. Painter ne faisait pas partie de cette comparaison."
+      "h": "ec2041dfaa30",
+      "t": "**Le TextureCraft que vous obtenez dans notre boutique a été bien plus lent que l’app Mac de son éditeur pour les trois tâches**, environ 29 fois plus lent au baking. La version web fait le baking sur un seul cœur du processeur, alors que l’app Mac utilise la puce graphique. Painter ne faisait pas partie de cette comparaison."
     },
     "cmp:substance-3d-painter:add[1].method": {
-      "h": "4a25b8de0039",
-      "t": "Get installe TextureCraft 0.7.3 pour le web. Nous l’avons comparé à l’application Mac 0.7.4 de l’éditeur sur trois séries alternées sur un même Mac équipé d’une puce M4 et de 16 Go de mémoire. Chrome utilisait la puce graphique. Le temps médian de précalcul était d’environ 11 minutes sur le web et 23 secondes dans l’application. L’exportation de 18 images a pris environ 26 secondes et 3,5 secondes respectivement, et l’importation 5,3 et 0,5 seconde. La page web s’est figée pendant le précalcul, nous avons donc utilisé un chronomètre jusqu’à l’apparition de Bake finished. Le temps sur Mac inclut le retour au mode peinture. Les temps d’exportation sur le web sont approximatifs. Nous avons retenu la fin visible avant un redessin tardif. L’enregistreur a signalé un essai parce que le bouton a changé de couleur avant le clic."
+      "h": "66f844979ba1",
+      "t": "Nous avons comparé TextureCraft 0.7.3 dans ses deux versions : la version web installée par Get, ouverte dans notre app de bureau Agent-Native Desktop 0.2.2685, et l’app Mac de son éditeur. L’éditeur a depuis mis à jour l’app Mac en 0.7.4, que cette comparaison n’a pas mesurée. Les deux ont tourné sur un Mac mini avec puce M4, 16 Go de mémoire et macOS 26.6.2, cinq passages chacune, à tour de rôle. Le temps médian pour créer un projet était de 5,2 secondes sur le web et d’une demi-seconde dans l’app Mac. Le baking a pris environ 11 minutes sur le web et 23 secondes dans l’app, et l’export de 18 images 26 secondes et 3,3 secondes. La version web a fait le baking sur un cœur du processeur, la puce graphique restant presque inactive. Chaque chronomètre démarre au clic et s’arrête quand l’écran est terminé pour la dernière fois ou quand le dernier fichier est complet. Les passages 1 et 2 du baking web ont eu lieu après le passage 5 : une vérification de notre part avait laissé la version web sur un autre panneau, ces départs ont donc été refusés avant toute mesure. La version web ouvre une fenêtre d’enregistrement à l’export, et nous avons retiré notre propre attente avant de cliquer sur Enregistrer. Les fenêtres se sont ouvertes à des tailles différentes (page web 1204x854, app Mac 1600x960). Les cartes de hauteur sont exportées en 16 bits et les autres images en 8 bits dans les deux cas. Après la création d’un projet, la version web redessine une fois de plus le modèle 3D, et nous l’avons compté. Si la création et le baking se terminent quand seuls quelques pixels changent encore, et l’export quand l’écran se termine, les temps médians sont de 4,0, 654 et 28 secondes sur le web et de 0,5, 23 et 3,4 secondes dans l’app Mac, avec les mêmes notes. L’app Mac s’est mise à jour toute seule en 0.7.4 pendant l’entraînement ; nous avons remis la 0.7.3 et bloqué les mises à jour pour chaque passage compté."
     }
   }
 }

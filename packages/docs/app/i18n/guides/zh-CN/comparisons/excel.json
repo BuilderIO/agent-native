@@ -909,8 +909,8 @@
       "t": "哪些应用在崩溃时能保住我的工作？"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc 在工作时会保存恢复副本。** 在 GenOffice Sheets 里，先保存一次文件，再打开 AutoSave。在 GridCraft 网页版里，“保存”会下载一份副本。我们还没有测这两款应用在崩溃后能恢复什么。Univer Sheets 把保存交给它所嵌入的应用。"
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc 会在你工作时保存恢复副本。** 在 GenOffice Sheets 中，先保存一次文件，然后开启自动保存。我们没有测试它在崩溃后能恢复什么。Agent-Native 安装的 GridCraft 会在崩溃后恢复未保存的更改，带密码的工作簿除外。Univer Sheets 将保存交给嵌入它的应用。"
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",

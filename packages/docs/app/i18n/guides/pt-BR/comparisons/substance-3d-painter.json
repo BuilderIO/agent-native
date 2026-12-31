@@ -528,6 +528,10 @@
       "h": "5fcc3d09d48c",
       "t": "Em 30 de dezembro de 2026, rodamos os apps para Mac Substance 3D Painter 12.2.1 e TextureCraft 0.7.4 em um Mac mini com chip Apple M4, 16 GB de memória e macOS 26.6.2. Nossa esfera de teste tem um modelo de baixo detalhe com 12.288 faces e um de alto detalhe com 589.824. As tarefas foram criar um projeto em 4.096 pixels com três conjuntos de texturas a partir do modelo de baixo detalhe, fazer o bake dos mapas de normais, oclusão de ambiente e curvatura da esfera como um único conjunto de texturas em 4.096 pixels sem anti-aliasing e exportar 18 arquivos PNG em 4.096 pixels e 8 bits. O bake usou 64 raios de oclusão de ambiente. Fechamos e reabrimos cada app antes de cada execução, com apenas ele aberto, além do Adobe Creative Cloud, que rodava em segundo plano com a janela fechada. Cada cronômetro começa no toque que inicia a tarefa e para quando o resultado está completo e legível na tela. O bake termina quando os três mapas estão prontos e visíveis, e a exportação quando o último arquivo é gravado ou seu resultado está completo na tela, o que acontecer depois. Avisos que somem sozinhos, mensagens de sucesso e mudanças tênues de 8 ou menos em 255 em qualquer pixel não contaram. Uma dessas mudanças é o Painter redesenhar a janela cerca de um segundo depois de cada exportação. Contando isso, a exportação do Painter levaria cerca de 2,57 segundos em vez de 1,55. Os apps se revezaram para começar, e usamos o tempo do meio de três rodadas. Uma exportação do Painter, da primeira rodada, foi cronometrada cerca de 22 minutos depois do restante da rodada. Cada app tem um décimo de segundo por tarefa sem desconto. O Painter fez o bake no processador, porque não oferece bake no chip gráfico deste Mac. O TextureCraft fez o bake no chip gráfico. Os 18 arquivos do TextureCraft ficaram no total 26 % maiores, porque ele também preenche as partes vazias de alguns mapas. ArmorPaint e Material Maker foram medidos no Linux; Painter e TextureCraft, em um Mac."
     },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
+      "h": "f985a0e10be7",
+      "t": "Esta nota é do app para Mac do TextureCraft. O Get instala a edição web, mais lenta, que recebeu nota D em velocidade contra o aplicativo para Mac."
+    },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
       "t": "O TextureCraft suporta pressão da caneta?"
@@ -697,16 +701,16 @@
       "t": "Tempos medianos de três tarefas em um Mac com chip M4 · 30 de dezembro de 2026"
     },
     "cmp:substance-3d-painter:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Três rodadas em um Mac · 28 de dezembro de 2026"
+      "h": "211fa9bae973",
+      "t": "Novo teste: cinco rodadas em um Mac mini com chip M4 · 30 de dezembro de 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "30c861037af8",
-      "t": "**O aplicativo para Mac fez o bake dos mapas muito antes do TextureCraft no navegador.** Ele também importou o modelo e exportou as imagens mais rápido. O Painter não entrou nesta comparação."
+      "h": "ec2041dfaa30",
+      "t": "**O TextureCraft que você baixa na nossa loja foi muito mais lento que o app para Mac do desenvolvedor nas três tarefas**, cerca de 29 vezes mais lento no bake. A versão web faz o bake em um único núcleo do processador, enquanto o app para Mac usa o chip gráfico. O Painter não fez parte desta comparação."
     },
     "cmp:substance-3d-painter:add[1].method": {
-      "h": "4a25b8de0039",
-      "t": "O Get instala o TextureCraft 0.7.3 para web. Nós o comparamos com o aplicativo para Mac 0.7.4 da desenvolvedora em três rodadas alternadas em um Mac com chip M4 e 16 GB de memória. O Chrome usou o chip gráfico. O tempo do meio para o bake foi de cerca de 11 minutos na web e 23 segundos no aplicativo. Exportar 18 imagens levou cerca de 26 segundos e 3,5 segundos, respectivamente, e importar levou 5,3 e 0,5 segundos. A página web travou durante o bake, então usamos um cronômetro até aparecer Bake finished. O tempo no Mac inclui o retorno ao modo de pintura. Os tempos de exportação na web são aproximados. Usamos a conclusão visível antes de um redesenho tardio. O gravador sinalizou uma rodada porque o botão mudou de cor antes do clique."
+      "h": "66f844979ba1",
+      "t": "Comparamos o TextureCraft 0.7.3 nas duas versões: a versão web que o Get instala, aberta dentro do nosso app para computador, Agent-Native Desktop 0.2.2685, e o app para Mac do desenvolvedor. Desde então, o desenvolvedor atualizou o app para Mac para a 0.7.4, que esta comparação não mediu. Os dois rodaram em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2, cinco rodadas cada, alternadamente. O tempo mediano para criar um projeto foi de 5,2 segundos na web e meio segundo no app para Mac. O bake levou cerca de 11 minutos na web e 23 segundos no app, e exportar 18 imagens, 26 segundos e 3,3 segundos. A versão web fez o bake em um núcleo do processador, com o chip gráfico quase parado. Cada cronômetro começa no clique e para quando a tela termina pela última vez ou quando o último arquivo está completo. As rodadas 1 e 2 do bake na web foram feitas depois da rodada 5: uma verificação nossa tinha deixado a versão web em outro painel, por isso esses inícios foram recusados antes de qualquer medição. A versão web abre uma caixa de salvar ao exportar, e descontamos a nossa própria espera antes de clicar em Salvar. As janelas abriram em tamanhos diferentes (página web 1204x854, app para Mac 1600x960). Os mapas de altura são exportados em 16 bits e as demais imagens em 8 bits nas duas versões. Depois de criar um projeto, a versão web redesenha o modelo 3D mais uma vez, e nós contamos isso. Se criar e fazer o bake terminam quando só poucos pixels ainda mudam, e exportar quando a tela termina, os tempos medianos são 4,0, 654 e 28 segundos na web e 0,5, 23 e 3,4 segundos no app para Mac, com as mesmas notas. O app para Mac se atualizou sozinho para a 0.7.4 durante o treino; voltamos para a 0.7.3 e bloqueamos atualizações em todas as rodadas contadas."
     }
   }
 }

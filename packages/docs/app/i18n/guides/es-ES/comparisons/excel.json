@@ -909,8 +909,8 @@
       "t": "¿Qué apps protegen mi trabajo si se cierran?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc guarda copias de recuperación mientras trabajas.** En GenOffice Sheets, guarda el archivo una vez y activa AutoSave. En la versión web de GridCraft, Guardar descarga una copia. No hemos probado qué recupera cada app tras un cierre. Univer Sheets deja el guardado a la app en la que está integrada."
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc guarda copias de recuperación mientras trabajas.** En GenOffice Sheets, guarda el archivo una vez y activa el autoguardado. No hemos probado qué recupera tras un cierre inesperado. El GridCraft que instala Agent-Native recupera los cambios sin guardar tras un cierre inesperado, salvo en libros con contraseña. Univer Sheets deja el guardado a la aplicación en la que está integrado."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",

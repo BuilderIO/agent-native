@@ -714,24 +714,25 @@ it("grades all three PDF editors on the same extract, merge and organize jobs", 
   ]);
 });
 
-// oracle-change: The December 28 H.264 test includes HyperFrames and extends only rendering to five rounds.
+// oracle-change: The December 30 run restarts every app before each try and grades two opens and two renders.
 it("uses the shared H.264 test for all three motion graphics grades", () => {
   const guide = alternatives.find((page) => page.slug === "after-effects");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(72.63, 2);
+  expect(originalScores.performance).toBeCloseTo(87.73, 2);
   expect(
     rows.find((row) => row.app === "EffectCraft")?.performance,
-  ).toBeCloseTo(44.71, 2);
+  ).toBeCloseTo(31.43, 2);
   expect(
     rows.find((row) => row.app === "HyperFrames")?.performance,
-  ).toBeCloseTo(41.22, 2);
+  ).toBeCloseTo(53.81, 2);
   expect(
     fieldwork?.trial?.runs.map(({ tasks }) => tasks.map(({ ms }) => ms.length)),
   ).toEqual([
-    [3, 5, 3],
-    [3, 5, 3],
-    [3, 5, 3],
+    // The still takes every app under a second, so the graded jobs leave it out.
+    [5, 4, 3, 3],
+    [5, 4, 3, 3],
+    [5, 4, 3, 3],
   ]);
 });
 
@@ -1905,7 +1906,8 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);
-  expect(reviewReport(review).score.performance).toBeCloseTo(8.17, 1);
+  // oracle-change: A new five-round test of the web edition and Mac app, December 30, 2026.
+  expect(reviewReport(review).score.performance).toBeCloseTo(8.04, 1);
   expect(reviewReport(review).trials[0]?.runs[0]?.app).toBe("TextureCraft");
 });
 

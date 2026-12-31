@@ -81,8 +81,8 @@
       "t": "**Abstürze, Videos, die nicht abgespielt werden, und Referentennotizen auf dem Publikum-Bildschirm wurden gemeldet.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "355078293404",
-      "t": "**Sie müssen daran denken, zu speichern.** DeckCraft speichert nicht automatisch während der Bearbeitung. Als wir Version 0.20.0 im Dezember 2026 in Chrome neu geladen haben, waren unsere nicht gespeicherten Änderungen ohne Warnung weg."
+      "h": "6b202edcf29b",
+      "t": "**Speichern Sie Ihre Datei selbst.** Die von Agent-Native installierte Version bewahrt eine Kopie nicht gespeicherter Änderungen auf und stellt sie nach einem Neuladen oder Absturz wieder her, gekennzeichnet mit „(Recovered)“. Ihre Datei wird dabei nicht aktualisiert. Die Version 0.20.0 der Entwickler verlor beim Neuladen unsere nicht gespeicherten Änderungen. Beides haben wir im Dezember 2026 geprüft."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
