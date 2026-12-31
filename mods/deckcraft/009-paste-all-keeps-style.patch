@@ -1,0 +1,53 @@
+diff --git a/crates/model/src/edit.rs b/crates/model/src/edit.rs
+index 464ba6e..184ca7c 100644
+--- a/crates/model/src/edit.rs
++++ b/crates/model/src/edit.rs
+@@ -166,10 +166,14 @@ pub fn delete(body: &mut TextBody, a: Pos, b: Pos) -> Pos {
+         None => vec![],
+     };
+     if let Some(p) = body.paragraphs.get_mut(s.0) {
++        let end_props = props_of_range(p, s.1);
+         let i = split_at(p, s.1);
+         p.runs.truncate(i);
+         p.runs.extend(tail);
+         p.normalize();
++        if p.runs.is_empty() {
++            p.end_props = end_props;
++        }
+     }
+     if e.0 > s.0 && e.0 < body.paragraphs.len() {
+         body.paragraphs.drain(s.0 + 1..=e.0);
+@@ -950,4 +954,33 @@ mod tests {
+         replace_text(&mut e, "a\nb");
+         assert_eq!(e.text(), "a\nb");
+     }
++
++    #[test]
++    fn delete_all_across_paragraphs_preserves_first_run_props() {
++        let mut b = body("Stars\nby the billions");
++        format(&mut b, (0, 0), (0, 5), &|p| {
++            p.font = Some("Helvetica".into());
++            p.size = Some(54.0);
++            p.bold = Some(true);
++        });
++        format(&mut b, (1, 0), (1, 15), &|p| {
++            p.font = Some("Helvetica".into());
++            p.size = Some(28.0);
++            p.bold = Some(false);
++        });
++        // Deleting all text across two paragraphs (Cmd-A then Cmd-V) must keep the first run's style.
++        let to = end(&b);
++        let at = delete(&mut b, (0, 0), to);
++        assert_eq!(at, (0, 0));
++        let props = props_at(&b, at);
++        assert_eq!(props.font.as_deref(), Some("Helvetica"));
++        assert_eq!(props.size, Some(54.0));
++        assert_eq!(props.bold, Some(true));
++        insert(&mut b, at, "Why we look far and wide", Some(props));
++        assert_eq!(b.text(), "Why we look far and wide");
++        assert_eq!(b.paragraphs.len(), 1);
++        assert_eq!(b.paragraphs[0].runs[0].props.font.as_deref(), Some("Helvetica"));
++        assert_eq!(b.paragraphs[0].runs[0].props.size, Some(54.0));
++        assert_eq!(b.paragraphs[0].runs[0].props.bold, Some(true));
++    }
+ }

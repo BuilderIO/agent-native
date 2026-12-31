@@ -366,6 +366,10 @@
         {
           "file": "006-mask-tracking.patch",
           "digest": "bca11a6c35ec954b3cfb5490b8a2809e6fee0ad27d13f4c077e1532f41168c68"
+        },
+        {
+          "file": "007-header-overflow.patch",
+          "digest": "afc5aaf40dfc8191e1ce8841eff82260a0bbe74b319452e7a8697f17d3b5c674"
         }
       ]
     },
@@ -422,6 +426,10 @@
         {
           "file": "002-await-save-before-open.patch",
           "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
+        },
+        {
+          "file": "003-destroy-gpu-buffers-and-textures.patch",
+          "digest": "bd518a8b78d6440a48d2124c75e7e85974782efb2d98d22f54ff8583786b44b8"
         }
       ]
     },
@@ -513,6 +521,10 @@
         {
           "file": "008-scroll-while-dragging-slides.patch",
           "digest": "eb92cfa242b58e40b2b11db454fe2fa4bf0ccee796a310d77a5f3f1fa1134225"
+        },
+        {
+          "file": "009-paste-all-keeps-style.patch",
+          "digest": "321d318a3983187860a49bc17035b01fe0d6d608a7d0ad80585575b87960e4bf"
         }
       ]
     },
