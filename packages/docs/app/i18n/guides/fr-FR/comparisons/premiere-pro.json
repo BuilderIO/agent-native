@@ -925,8 +925,8 @@
       "t": "Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,11 seconde, importé les médias en 1,73, fait les huit sauts en 1,12 et mis 121,6 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
+      "h": "0a3dc9747fbb",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,08 seconde, importé les médias en 2,52, fait les huit sauts en 1,38 et mis 119,3 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -953,8 +953,8 @@
       "t": "Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,11 seconde, importé les médias en 1,73, fait les huit sauts en 1,12 et mis 121,6 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
+      "h": "0a3dc9747fbb",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,08 seconde, importé les médias en 2,52, fait les huit sauts en 1,38 et mis 119,3 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",

@@ -925,8 +925,8 @@
       "t": "Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。"
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出耗时 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
+      "h": "0a3dc9747fbb",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.08 秒，导入素材 2.52 秒，八次跳转 1.38 秒，导出耗时 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -953,8 +953,8 @@
       "t": "Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。"
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出耗时 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
+      "h": "0a3dc9747fbb",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.08 秒，导入素材 2.52 秒，八次跳转 1.38 秒，导出耗时 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
