@@ -1583,12 +1583,12 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Deck(?:\s+"([^"]+)")?(?:\s+\([^)]*\))?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (deck) {
-    const id = deck[3];
-    if (!artifactUrlReferencesId(deck[2], "deck", id)) return null;
+    const [, title, url, id] = deck;
+    if (!url || !id || !artifactUrlReferencesId(url, "deck", id)) return null;
     return {
       kind: "deck",
-      title: deck[1],
-      url: deck[2],
+      ...(title ? { title } : {}),
+      url,
       id,
     };
   }
@@ -1597,12 +1597,14 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Document(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (document) {
-    const id = document[3];
-    if (!artifactUrlReferencesId(document[2], "document", id)) return null;
+    const [, title, url, id] = document;
+    if (!url || !id || !artifactUrlReferencesId(url, "document", id)) {
+      return null;
+    }
     return {
       kind: "document",
-      title: document[1],
-      url: document[2],
+      ...(title ? { title } : {}),
+      url,
       id,
     };
   }
@@ -1611,12 +1613,14 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Dashboard(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (dashboard) {
-    const id = dashboard[3];
-    if (!artifactUrlReferencesId(dashboard[2], "dashboard", id)) return null;
+    const [, title, url, id] = dashboard;
+    if (!url || !id || !artifactUrlReferencesId(url, "dashboard", id)) {
+      return null;
+    }
     return {
       kind: "dashboard",
-      title: dashboard[1],
-      url: dashboard[2],
+      ...(title ? { title } : {}),
+      url,
       id,
     };
   }
@@ -1625,12 +1629,14 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- (?:Analysis|Report)(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (analysis) {
-    const id = analysis[3];
-    if (!artifactUrlReferencesId(analysis[2], "analysis", id)) return null;
+    const [, title, url, id] = analysis;
+    if (!url || !id || !artifactUrlReferencesId(url, "analysis", id)) {
+      return null;
+    }
     return {
       kind: "analysis",
-      title: analysis[1],
-      url: analysis[2],
+      ...(title ? { title } : {}),
+      url,
       id,
     };
   }
@@ -1639,14 +1645,16 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Image(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)(?:,\s*Run:\s*([A-Za-z0-9_-]+))?\)$/,
   );
   if (image) {
-    const id = image[3];
-    if (!artifactUrlReferencesId(image[2], "image", id)) return null;
+    const [, title, url, id, runId] = image;
+    if (!url || !id || !artifactUrlReferencesId(url, "image", id)) {
+      return null;
+    }
     return {
       kind: "image",
-      title: image[1],
-      url: image[2],
+      ...(title ? { title } : {}),
+      url,
       id,
-      runId: image[4],
+      ...(runId ? { runId } : {}),
     };
   }
 
@@ -1654,13 +1662,20 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Design:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+),\s*(\d+)\s+files?\)$/,
   );
   if (design) {
-    const id = design[2];
-    if (!artifactUrlReferencesId(design[1], "design", id)) return null;
+    const [, url, id, fileCount] = design;
+    if (
+      !url ||
+      !id ||
+      !fileCount ||
+      !artifactUrlReferencesId(url, "design", id)
+    ) {
+      return null;
+    }
     return {
       kind: "design",
-      url: design[1],
+      url,
       id,
-      fileCount: Number(design[3]),
+      fileCount: Number(fileCount),
     };
   }
 
@@ -1668,12 +1683,13 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- Monitor(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (monitor) {
-    if (!isHttpArtifactUrl(monitor[2])) return null;
+    const [, title, url, id] = monitor;
+    if (!url || !id || !isHttpArtifactUrl(url)) return null;
     return {
       kind: "monitor",
-      title: monitor[1],
-      url: monitor[2],
-      id: monitor[3],
+      ...(title ? { title } : {}),
+      url,
+      id,
     };
   }
 
@@ -1681,12 +1697,13 @@ function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
     /^- (?:Public form|Anonymous form)(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
   );
   if (form) {
-    if (!isHttpArtifactUrl(form[2])) return null;
+    const [, title, url, id] = form;
+    if (!url || !id || !isHttpArtifactUrl(url)) return null;
     return {
       kind: "form",
-      title: form[1],
-      url: form[2],
-      id: form[3],
+      ...(title ? { title } : {}),
+      url,
+      id,
     };
   }
 
@@ -1708,7 +1725,7 @@ function downstreamArtifactLines(result: string): string[] {
 
   let heading = -1;
   for (let i = lines.length - 1; i >= 0; i -= 1) {
-    if (lines[i].trim() === "Artifacts:") {
+    if (lines[i]?.trim() === "Artifacts:") {
       heading = i;
       break;
     }
@@ -1716,12 +1733,12 @@ function downstreamArtifactLines(result: string): string[] {
   if (heading === -1) return [];
 
   let start = heading + 1;
-  while (start < lines.length && !lines[start].trim()) start += 1;
+  while (start < lines.length && !lines[start]?.trim()) start += 1;
   if (start >= lines.length) return [];
 
   const artifactLines: string[] = [];
   for (let i = start; i < lines.length; i += 1) {
-    const trimmed = lines[i].trim();
+    const trimmed = lines[i]?.trim();
     if (!trimmed) break;
     if (!trimmed.startsWith("- ")) return [];
     artifactLines.push(trimmed);
@@ -1804,7 +1821,7 @@ export function stripA2AArtifactTextBlock(text: string): string {
   const lines = withoutMarkers.split(/\r?\n/);
   let heading = -1;
   for (let i = lines.length - 1; i >= 0; i -= 1) {
-    if (lines[i].trim() === "Artifacts:") {
+    if (lines[i]?.trim() === "Artifacts:") {
       heading = i;
       break;
     }
@@ -1814,7 +1831,7 @@ export function stripA2AArtifactTextBlock(text: string): string {
   let end = heading + 1;
   let sawBlockLine = false;
   for (let i = heading + 1; i < lines.length; i += 1) {
-    const trimmed = lines[i].trim();
+    const trimmed = lines[i]?.trim();
     if (!trimmed) {
       if (!sawBlockLine) continue;
       break;
@@ -1836,7 +1853,7 @@ export function stripA2AArtifactTextBlock(text: string): string {
   const beforeLines = lines.slice(0, heading);
   while (
     beforeLines.length > 0 &&
-    !beforeLines[beforeLines.length - 1].trim()
+    !beforeLines[beforeLines.length - 1]?.trim()
   ) {
     beforeLines.pop();
   }

@@ -380,19 +380,34 @@ export async function invokeAgent(
   );
   const callAgent = options.runtime?.callAgent ?? defaultCallAgent;
   let taskId: string | undefined;
+  const optionalAuthOptions = {
+    ...(options.apiKey !== undefined ? { apiKey: options.apiKey } : {}),
+    ...(options.userEmail !== undefined
+      ? { userEmail: options.userEmail }
+      : {}),
+    ...(options.orgDomain !== undefined
+      ? { orgDomain: options.orgDomain }
+      : {}),
+    ...(options.orgSecret !== undefined
+      ? { orgSecret: options.orgSecret }
+      : {}),
+  };
   const rawResponseText = await callAgent(target.url, promptToSend, {
     ...(auth
-      ? { apiKey: authOptions.token }
-      : {
-          apiKey: options.apiKey,
-          userEmail: options.userEmail,
-          orgDomain: options.orgDomain,
-          orgSecret: options.orgSecret,
-        }),
-    contextId: options.contextId,
-    async: options.async,
-    timeoutMs: options.timeoutMs,
-    pollIntervalMs: options.pollIntervalMs,
+      ? authOptions.token !== undefined
+        ? { apiKey: authOptions.token }
+        : {}
+      : optionalAuthOptions),
+    ...(options.contextId !== undefined
+      ? { contextId: options.contextId }
+      : {}),
+    ...(options.async !== undefined ? { async: options.async } : {}),
+    ...(options.timeoutMs !== undefined
+      ? { timeoutMs: options.timeoutMs }
+      : {}),
+    ...(options.pollIntervalMs !== undefined
+      ? { pollIntervalMs: options.pollIntervalMs }
+      : {}),
     ...(options.returnRecoverableArtifactsOnTimeout !== undefined
       ? {
           returnRecoverableArtifactsOnTimeout:
@@ -402,8 +417,12 @@ export async function invokeAgent(
     onUpdate: (task) => {
       taskId = task.id;
     },
-    correlation: options.correlation,
-    idempotencyKey: options.idempotencyKey,
+    ...(options.correlation !== undefined
+      ? { correlation: options.correlation }
+      : {}),
+    ...(options.idempotencyKey !== undefined
+      ? { idempotencyKey: options.idempotencyKey }
+      : {}),
     ...((options.cardUrl ?? target.cardUrl)
       ? { cardUrl: options.cardUrl ?? target.cardUrl }
       : {}),
