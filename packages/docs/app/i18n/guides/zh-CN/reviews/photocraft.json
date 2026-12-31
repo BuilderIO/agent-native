@@ -105,8 +105,8 @@
       "t": "单击一次，Photoshop 就去除了猫头鹰周围的背景"
     },
     "rev:photocraft:perf": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早打开并保存了大型 Photoshop 文件。** PhotoCraft 更早导出 PNG。Pixelmator Pro 打开该文件比两者都早。"
+      "h": "799595b62aba",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早打开并保存了大型 Photoshop 文件。** Pixelmator Pro 打开该文件比两者都早。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

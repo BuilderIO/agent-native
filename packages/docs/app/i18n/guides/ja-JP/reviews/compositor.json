@@ -89,8 +89,8 @@
       "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** PNG の書き出しは PhotoCraft が先でした。ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
+      "h": "799595b62aba",
+      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

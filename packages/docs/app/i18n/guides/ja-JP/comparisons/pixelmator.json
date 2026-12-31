@@ -298,7 +298,7 @@
     },
     "alt:pixelmator:app:photocraft.rev.qa[0].a": {
       "h": "cefa0b98823e",
-      "t": "**いいえ。ただし、パネルやメニューの配置は Photoshop に沿っています。**Pixelmator Pro から乗り換える場合は、ツールを見つけるまで少し時間がかかるかもしれません。"
+      "t": "**いいえ。ただし、パネルやメニューの配置は Photoshop に沿っています。** Pixelmator Pro から乗り換える場合は、ツールを見つけるまで少し時間がかかるかもしれません。"
     },
     "alt:pixelmator:app:photocraft.rev.qa[0].sources[0]": {
       "h": "1b53f9d167b4",
@@ -749,8 +749,8 @@
       "t": "M5 Mac 1台で3ラウンド · 2026年12月30日"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "8a7754653864",
-      "t": "ファイルを最も早く開いたのは Pixelmator Pro で、Compositor や PhotoCraft より早く開きました。フル PNG の書き出しは PhotoCraft が最も早く、レイヤー付き PSD の保存は Compositor が最も早かったです。これらの結果はメインの評価とは別です。"
+      "h": "d9f7f8cfe502",
+      "t": "ファイルを最も早く開いたのは Pixelmator Pro で、Compositor や PhotoCraft より早く開きました。レイヤー付き PSD の保存は Compositor が最も早かったです。これらの結果はメインの評価とは別です。Mac mini で行った新しいテストでは、PNG の書き出しは Compositor のほうが高速でした。もう一度テストした後、このグラフを更新します。"
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
