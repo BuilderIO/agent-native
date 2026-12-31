@@ -232,10 +232,13 @@ describe("uploadBlobInChunks", () => {
       .fn()
       .mockResolvedValueOnce(json({ ok: true }))
       .mockResolvedValueOnce(
-        new Response("<!DOCTYPE html><html><body>504 Gateway Timeout</body></html>", {
-          status: 504,
-          headers: { "content-type": "text/html" },
-        }),
+        new Response(
+          "<!DOCTYPE html><html><body>504 Gateway Timeout</body></html>",
+          {
+            status: 504,
+            headers: { "content-type": "text/html" },
+          },
+        ),
       )
       .mockResolvedValueOnce(json({ ok: true }))
       .mockResolvedValueOnce(json({ ok: true, status: "ready" }));
@@ -357,13 +360,15 @@ describe("createRecordingRequest", () => {
 
     expect(response.status).toBe(200);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject(
-      { id: "rec-attempt-1" },
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)),
+    ).toMatchObject({ id: "rec-attempt-1" });
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body)),
+    ).toMatchObject({ id: "rec-attempt-2" });
+    await vi.waitFor(() =>
+      expect(dropRow).toHaveBeenCalledWith("rec-attempt-1"),
     );
-    expect(JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body))).toMatchObject(
-      { id: "rec-attempt-2" },
-    );
-    await vi.waitFor(() => expect(dropRow).toHaveBeenCalledWith("rec-attempt-1"));
   });
 
   it("does not retry non-retryable auth failures on create-recording", async () => {
