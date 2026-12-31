@@ -5,8 +5,8 @@
       "t": "Google-Termine in einer Desktop-App zu bearbeiten ist einfach. Was passiert mit deiner **Buchungsseite und den Zahlungen**?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "89308bbf331c",
-      "t": "Bleib bei **Google Calendar** für bezahlte Buchungen in einem passenden Tarif.\n**Thunderbird** lässt dich Google-Termine auf dem Desktop bearbeiten.\n**Agent-Native Calendar** zeigt freie Zeiten kalenderübergreifend an."
+      "h": "b4d20a455253",
+      "t": "Bleib bei **Google Calendar** für bezahlte Buchungen in einem passenden Tarif.\n**Thunderbird** lässt dich Google-Termine auf dem Desktop bearbeiten."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -265,8 +265,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie einen kostenlosen Desktop-Kalender für Ihre Google-Termine suchen. Probieren Sie Agent-Native Calendar aus, wenn Sie sich für die Mods interessieren und ein Google-Konto ohne wichtige Inhalte haben. Bleiben Sie bei Google Calendar, wenn Kunden Termine mit Ihnen vereinbaren, Sie für Termine Geld verlangen oder Ihre Planung am Smartphone erledigen."
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "Die Angaben zu Google Calendar stammen aus den Hilfeseiten von Google. Diese Seite behandelt die neuere Web-App Agent-Native Calendar. Der Mod Focus Blocks stammt aus unserem veröffentlichten Screenshot. Funktionen, die wir nicht bestätigen konnten, haben wir als unbekannt markiert. Agent-Native Calendar importierte 12 veröffentlichte Kalenderdateien und zwei eigene ohne wiederkehrende Termine. Vier Dateien mit wiederkehrenden Terminen, die wir für einen Test erstellt hatten, konnte es nicht importieren und forderte uns auf, sie stattdessen in Google Calendar zu importieren. Wir entwickeln Agent-Native Calendar. Die Angaben zu Thunderbird beziehen sich auf den kostenlosen Desktop-Kalender in der aktuellen stabilen Version und basieren auf dem Code seiner Entwickler. Appointment wird nur als deren separater Buchungsdienst mit Anmeldung erwähnt. Für die Screenshots haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und die Funktionen nicht getestet.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Entwickler des Modells, entwickelt auch Google Calendar.\n\nGoogle Calendar ist eine Marke von Google LLC. Dieser Leitfaden wird nicht von Google unterstützt und steht in keiner Weise mit Google in Verbindung."
+      "h": "37a439671b96",
+      "t": "Die Angaben zu Google Calendar stammen aus den Hilfeseiten von Google. Diese Seite behandelt die neuere Web-App Agent-Native Calendar. Der Mod Focus Blocks stammt aus unserem veröffentlichten Screenshot. Funktionen, die wir nicht bestätigen konnten, haben wir als unbekannt markiert. Agent-Native Calendar importierte 12 veröffentlichte Kalenderdateien und zwei eigene ohne wiederkehrende Termine. Vier Dateien mit wiederkehrenden Terminen, die wir für einen Test erstellt hatten, konnte es nicht importieren und forderte uns auf, sie stattdessen in Google Calendar zu importieren. Wir entwickeln Agent-Native Calendar. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Die Angaben zu Thunderbird beziehen sich auf den kostenlosen Desktop-Kalender in der aktuellen stabilen Version und basieren auf dem Code seiner Entwickler. Appointment wird nur als deren separater Buchungsdienst mit Anmeldung erwähnt. Für die Screenshots haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und die Funktionen nicht getestet.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Entwickler des Modells, entwickelt auch Google Calendar.\n\nGoogle Calendar ist eine Marke von Google LLC. Dieser Leitfaden wird nicht von Google unterstützt und steht in keiner Weise mit Google in Verbindung."
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -317,12 +317,12 @@
       "t": "Google bietet Fokuszeit in einigen Tarifen für Arbeit und Schule an, etwa Workspace Business Standard. Dabei kann Google Besprechungen für Sie ablehnen. Unser veröffentlichter Screenshot zeigt, wie der Mod Focus Blocks freie Zeitfenster in Agent-Native Calendar vorschlägt. Wir haben den Mod nicht ausprobiert. In Thunderbird haben wir keine Funktion gefunden, die Besprechungen während der Fokuszeit für Sie ablehnt."
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google verschickt diese Nachrichten in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar sendet Buchenden Erinnerungen per E-Mail. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment sendet Gästen bei einer Buchung und bei Änderungen einer Buchung eine E-Mail. Eine Erinnerungs-E-Mail vor dem Termin haben wir in Appointment nicht gefunden."
+      "h": "bf40b053cc9f",
+      "t": "Google verschickt diese Nachrichten in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar verschickt keine. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment sendet Gästen bei einer Buchung und bei Änderungen einer Buchung eine E-Mail. Eine Erinnerungs-E-Mail vor dem Termin haben wir in Appointment nicht gefunden."
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Der Code von Agent-Native Calendar unterstützt eigene Buchungsfragen. Wir haben sie nicht live getestet. In Google Calendar fügen Sie Ihrer Buchungsseite Fragen hinzu. Workspace Frontline und Essentials enthalten keine Buchungsseite. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment fragt Buchende nur nach Name, E-Mail-Adresse, Zeitzone und Sprache, ohne Einstellung für eigene Fragen."
+      "h": "25ec668de353",
+      "t": "Agent-Native Calendar fügt eine Frage hinzu, wenn Sie seinen Agenten darum bitten, und die Buchungsseite zeigt sie an. Das Link-Formular hat dafür kein Feld. In Google Calendar fügen Sie Ihrer Buchungsseite Fragen hinzu. Workspace Frontline und Essentials enthalten keine Buchungsseite. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment fragt Buchende nur nach Name, E-Mail-Adresse, Zeitzone und Sprache, ohne Einstellung für eigene Fragen."
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",

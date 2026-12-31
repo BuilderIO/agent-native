@@ -20,7 +20,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar offers all three views. Agent-Native Calendar has day, week and month views. Thunderbird offers day, week, multiweek and month views.",
         sources: [
           "https://support.google.com/calendar/answer/6110849?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/README.md",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-widgets.ftl#L85",
         ],
       },
@@ -31,7 +31,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar lets you add anyone with an email address as a guest, and the guest should receive a new invitation email. Agent-Native Calendar lets you invite guests by email address too. Thunderbird lets you add guests to an event and offers to email them.",
         sources: [
           "https://support.google.com/calendar/answer/37161?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/create-event.ts",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-itip.ftl",
         ],
       },
@@ -42,7 +42,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar’s phone apps can show these calendars and add events to them. On a computer, you can only add one from a link, and only if it’s public. Agent-Native Calendar adds other calendars from a shareable link, including iCloud and Outlook links. Thunderbird can add calendars that use CalDAV, a common calendar standard, and calendars shared by link.",
         sources: [
           "https://support.google.com/calendar/answer/37100?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/app/components/layout/Sidebar.tsx",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/docs/calendars.md",
         ],
       },
@@ -64,7 +64,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across the calendars you connect. Thunderbird shows several people’s free and busy times in one grid when you invite them, where their calendar offers that information, so you can find a time that suits everyone.",
         sources: [
           "https://support.google.com/calendar/answer/37161?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/find-a-time.ts",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavCalendar.sys.mjs",
         ],
       },
@@ -75,7 +75,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar search finds past and future events by your search terms. Agent-Native Calendar searches your events from its command bar. Thunderbird’s Find Events pane searches your calendars.",
         sources: [
           "https://support.google.com/calendar/answer/37176?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/search-events.ts",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-widgets.ftl",
         ],
       },
@@ -86,7 +86,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar shows events in your local time zone. Agent-Native Calendar lets you set the calendar time zone and clear it back to automatic. Thunderbird stores events with their time zones, and its calendar time zone can be set automatically or by hand.",
         sources: [
           "https://support.google.com/calendar/answer/37064?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/app/i18n/en-US.ts",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/preferences.ftl#L22",
         ],
       },
@@ -119,7 +119,7 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar checks your connected calendars when it finds a time for a booking. Thunderbird’s desktop calendar has no booking page to check calendars for. Its makers’ separate Appointment service checks the one calendar behind a booking page.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/check-availability.ts",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/backend/src/appointment/database/models.py",
         ],
       },
@@ -130,7 +130,7 @@ export const googleCalendar: GuideData = {
         note: "Google offers working location on some Workspace plans, such as Business Standard and Education. Free personal accounts don’t have it. Agent-Native Calendar has working locations too. We found no working location setting in Thunderbird.",
         sources: [
           "https://support.google.com/calendar/answer/18616218?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/app/components/calendar/WorkingLocationEditor.tsx",
+          "https://calendar.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/graph/GraphCalendar.sys.mjs",
         ],
       },
@@ -149,22 +149,22 @@ export const googleCalendar: GuideData = {
       {
         id: "guest-reminders",
         name: "Email reminders to people who book",
-        values: ["partial", "verified", "missing"],
-        note: "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar emails reminders to people who book. Thunderbird’s desktop calendar has no booking page. Appointment emails guests when they book and when a booking changes. We found no reminder email before the meeting in Appointment.",
+        values: ["partial", "missing", "missing"],
+        note: "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar doesn’t send them. Thunderbird’s desktop calendar has no booking page. Appointment emails guests when they book and when a booking changes. We found no reminder email before the meeting in Appointment.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/server/lib/booking-reminders.ts",
+          "https://www.agent-native.com/store-preview/evidence/calendar-booking-link-form-2026-12-30.jpg",
           "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/backend/src/appointment/tasks/emails.py",
         ],
       },
       {
         id: "questions",
         name: "Ask guests your own questions",
-        values: ["verified", "verified", "missing"],
-        note: "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
+        values: ["verified", "partial", "missing"],
+        note: "Agent-Native Calendar adds a question when you ask its agent, and the booking page shows it. The link form has no field for one. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
         sources: [
           "https://support.google.com/calendar/answer/10729749?hl=en",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/README.md",
+          "https://www.agent-native.com/store-preview/evidence/calendar-booking-question-2026-12-30.jpg",
           "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/backend/src/appointment/database/models.py",
         ],
       },
@@ -254,5 +254,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop calendar for your Google events. Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. We marked features we couldn’t confirm as unknown. Agent-Native Calendar imported 12 published calendar files and two of our own without repeating events. It couldn’t import four files with repeating events that we made for a test, and told us to import them in Google Calendar instead. We make Agent-Native Calendar. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. We marked features we couldn’t confirm as unknown. Agent-Native Calendar imported 12 published calendar files and two of our own without repeating events. It couldn’t import four files with repeating events that we made for a test, and told us to import them in Google Calendar instead. We make Agent-Native Calendar. Our own app’s source links open the hosted app, which asks you to sign in, or a screenshot of it from December 30, 2026. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -19,7 +19,7 @@ export const calendar: AppGuide = {
       "**Agent-Native Calendar** helps you find a time across several Google calendars at your desk. Keep Google Calendar on your phone for alerts.",
     good: [
       "**Plan across accounts and teammates without moving your calendar.** Events stay in Google Calendar, with day, week and month views, teammate overlays, working locations and multi-calendar slot finding.",
-      "**Booking links are built to cover extras Google keeps on paid plans.** The open-source template code behind them supports multiple durations, custom questions, required co-hosts, single-use links, guest reminder emails and Zoom or Google Meet links, though we haven’t tested them live.",
+      "**Booking links include some extras Google keeps on paid plans.** Agent-Native Calendar offers single-use links, Zoom or Google Meet links and conflict checks, and its agent can add your own booking questions. We haven’t booked through a single-use or video link.",
       "**Keyboard navigation mirrors Google Calendar.** Switch views with D, W or M, step with J or K, show teammate calendars with P, and search events from / or ⌘K.",
     ],
     bad: [
@@ -52,7 +52,7 @@ export const calendar: AppGuide = {
   snag: "**Phone alerts and repeating events in .ics files still need Google Calendar.** Agent-Native Calendar has no phone app, and it rejected all four repeating-event files we tried.",
   comparison: "Features",
   tradeoff:
-    "**Agent-Native Calendar’s code bundles multi-calendar conflict checks, booking links with custom questions, guest reminder emails and working locations in one free workspace**, though we haven’t tested them live. We found no payment option, tasks list or phone app.\n\nGoogle Calendar gives every personal account one free booking page, while multi-calendar checks, reminders and Stripe payments sit on eligible paid plans, and working location and focus time need eligible work or school Google Workspace plans.",
+    "**Agent-Native Calendar puts multi-calendar conflict checks, booking links and working locations in one free workspace**, and its agent can add your own booking questions. We found no payment option, guest reminder emails, tasks list or phone app.\n\nGoogle Calendar gives every personal account one free booking page, while multi-calendar checks, reminders and Stripe payments sit on eligible paid plans, and working location and focus time need eligible work or school Google Workspace plans.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
     table: {
@@ -75,7 +75,7 @@ export const calendar: AppGuide = {
           app: "Outlook or iCloud calendar",
           cells: [
             { status: "partial", text: "Read-only share link" },
-            "Agent-Native Calendar’s code adds external calendars from shareable ICS links, much like Google Calendar on the web. **Keep Google Calendar on your phone** to edit Outlook or iCloud events directly.",
+            "Agent-Native Calendar adds external calendars from shareable ICS links, much like Google Calendar on the web. **Keep Google Calendar on your phone** to edit Outlook or iCloud events directly.",
           ],
         },
         {
@@ -132,9 +132,9 @@ export const calendar: AppGuide = {
     focus:
       "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. Our published picture shows the Focus Blocks mod suggesting free slots in Agent-Native Calendar. We haven’t tried the mod.",
     "guest-reminders":
-      "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar emails reminders to people who book.",
+      "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar doesn’t send them.",
     questions:
-      "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
+      "Agent-Native Calendar adds a question when you ask its agent, and the booking page shows it. The link form has no field for one. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
     payments:
       "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We found no payment option in Agent-Native Calendar.",
     phone:
@@ -195,20 +195,20 @@ export const calendar: AppGuide = {
         },
         {
           text: [
-            "Agent-Native Calendar’s code includes ",
-            {
-              text: "multiple duration choices, custom questions, required co-hosts and guest reminder emails",
-              href: "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/create-booking-link.ts",
-            },
-            ", plus ",
+            "Agent-Native Calendar has ",
             {
               text: "single-use links",
-              href: "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/create-single-use-link.ts",
+              href: "https://calendar.agent-native.com/",
             },
-            " that expire after one booking and ",
+            " meant for one booking, settings for ",
             {
               text: "Zoom and Google Meet links",
-              href: "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/server/lib/event-video-conferencing.ts",
+              href: "https://calendar.agent-native.com/",
+            },
+            ", and its agent can add ",
+            {
+              text: "your own booking questions",
+              href: "https://www.agent-native.com/store-preview/evidence/calendar-booking-question-2026-12-30.jpg",
             },
             ".",
           ],
@@ -324,7 +324,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. On the hosted site, a separate signed-out guest saw the correct availability. The 9:30 submission showed no confirmation or error, the time remained available and there was no event on the host calendar. We haven’t checked sync-back, external feeds or mods live.",
+      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the hosted app, checked on December 30, 2026, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. On the hosted site, a separate signed-out guest saw the correct availability. The 9:30 submission showed no confirmation or error, the time remained available and there was no event on the host calendar. We haven’t checked sync-back, external feeds or mods live.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

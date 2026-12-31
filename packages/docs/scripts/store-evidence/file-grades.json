@@ -78,7 +78,8 @@
         "passed": 21,
         "total": 21,
         "label": "Designs that kept their heading text",
-        "detail": "On Linux, all 21 published Figma designs kept their heading text. We didn’t check the layout or send copies back to Figma."
+        "detail": "On Linux, all 21 published Figma designs kept their heading text. We didn’t check the layout or send copies back to Figma. Not everything came through: Design skipped 10 very complex screens and some pictures, and one of the 21 designs came out largely blank.",
+        "notImported": "Screens skipped: 10 (file 13: 1, file 18: 7, R07: 2). Pictures missing: 119 in file 21, 2 in file 18, 1 in file 29. In file 21 the pictures are in the file, but Design’s import doesn’t read them; 46 of its 68 screens are affected (5 seen blank, 41 inferred)."
       }
     }
   },

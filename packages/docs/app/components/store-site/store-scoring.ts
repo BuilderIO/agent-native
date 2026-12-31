@@ -767,6 +767,7 @@ export const retimings = {
       "LightCraft",
       "Microsoft PowerPoint",
       "Open Slide",
+      "Agent-Native Clips",
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
