@@ -448,7 +448,7 @@ describe("org permissions actions & safe defaults", () => {
     expect(seededEnt.rows[0]).toEqual({
       owner_email: "owner@a.com",
       status: "disabled",
-      access_mode: "all",
+      access_mode: "restricted",
     });
 
     // Missing-entitlement admins-only fallback denies disabled workspace_apps rows.

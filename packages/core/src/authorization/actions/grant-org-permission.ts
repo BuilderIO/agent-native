@@ -209,13 +209,16 @@ export default defineAction({
         (workspaceRow.org_enabled === false || workspaceRow.org_enabled === 0)
           ? "disabled"
           : "active";
-      const accessMode: "restricted" | "all" = workspaceRow
-        ? workspaceRow.visibility === "org"
-          ? "all"
-          : "restricted"
-        : manifest?.catalog.defaultOrgAccess === "all-members"
-          ? "all"
-          : "restricted";
+      const accessMode: "restricted" | "all" =
+        manifest?.catalog.defaultOrgAccess === "admins-only"
+          ? "restricted"
+          : workspaceRow
+            ? workspaceRow.visibility === "org"
+              ? "all"
+              : "restricted"
+            : manifest?.catalog.defaultOrgAccess === "all-members"
+              ? "all"
+              : "restricted";
       await syncOrgAppEntitlement(caller.orgId, args.appId, {
         ownerEmail,
         status,

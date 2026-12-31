@@ -995,7 +995,22 @@ export async function checkWorkspaceAppAccess(
     context,
     email,
   );
-  if (hostedAccess !== null) return hostedAccess;
+  if (hostedAccess !== null) {
+    if (hostedAccess === true) {
+      const requestOrgId = context.orgId?.trim() || null;
+      if (requestOrgId) {
+        const entitlementVerdict = await evaluateOrgAppEntitlementAccess(
+          getDbExec(),
+          requestOrgId,
+          normalizedAppId,
+          email,
+          () => false,
+        );
+        if (entitlementVerdict === false) return false;
+      }
+    }
+    return hostedAccess;
+  }
 
   return checkWorkspaceAppRowAccess(normalizedAppId, context, email, true);
 }
@@ -1069,6 +1084,98 @@ async function cachedOrgAppEntitlement(
   );
 }
 
+async function evaluateOrgAppEntitlementAccess(
+  db: DbExec,
+  requestOrgId: string,
+  normalizedAppId: string,
+  email: string,
+  deny: (branch: string, extra?: Record<string, unknown>) => false,
+): Promise<boolean | null> {
+  const entitlement = await cachedOrgAppEntitlement(
+    db,
+    requestOrgId,
+    normalizedAppId,
+  );
+  if (!entitlement) return null;
+  if (entitlement.status === "disabled") {
+    return deny("entitlement-disabled", {
+      row: true,
+      org: true,
+    });
+  }
+  const member = await cachedWorkspaceOrgMember(db, requestOrgId, email);
+  if (
+    !member ||
+    !(await isActiveWorkspaceOrgMember(member, requestOrgId, email))
+  ) {
+    return deny("entitlement-not-a-member", {
+      row: true,
+      org: true,
+    });
+  }
+  const memberRole = effectiveOrgMemberRole(member.role, requestOrgId, email);
+  if (!memberRole) return false;
+  if (entitlement.access_mode === "all") return true;
+  if (normalizedEmail(entitlement.owner_email) === email) return true;
+  if (memberRole === "owner" || memberRole === "admin") return true;
+  const manifest = getRegisteredAppPermissions(normalizedAppId);
+  const subject = formatOpenFgaSubject("user", email);
+  if (manifest && manifest.catalog.defaultOrgAccess === "all-members") {
+    const object = formatOpenFgaObject(
+      appTypeName(normalizedAppId),
+      appObjectId(requestOrgId, normalizedAppId),
+    );
+    const explicitRelations = [
+      "creator",
+      ...manifest.catalog.relations
+        .filter((r) => r.classification === "assignable_role")
+        .map((r) => r.relation),
+    ];
+    const results = await batchCheckAuthz(
+      requestOrgId,
+      explicitRelations.map((relation) => ({
+        user: subject,
+        relation,
+        object,
+      })),
+    );
+    return results.some((r) => r.allowed)
+      ? true
+      : deny("entitlement-restricted", { row: true, org: true });
+  }
+  const objectType = manifest
+    ? appTypeName(normalizedAppId)
+    : "app_installation";
+  const decision = await checkAuthz(requestOrgId, {
+    user: subject,
+    relation: "can_access",
+    object: formatOpenFgaObject(
+      objectType,
+      appObjectId(requestOrgId, normalizedAppId),
+    ),
+  });
+  if (decision.allowed) return true;
+  if (!manifest) {
+    try {
+      const roleRes = await db.execute({
+        sql: `SELECT 1 FROM app_member_roles
+              WHERE org_id = ? AND app_id = ? AND LOWER(email) = ?
+              LIMIT 1`,
+        args: [requestOrgId, normalizedAppId, email],
+      });
+      if (roleRes.rows.length > 0) return true;
+    } catch (error) {
+      const code =
+        error && typeof error === "object"
+          ? ((error as { code?: unknown; cause?: { code?: unknown } }).code ??
+            (error as { cause?: { code?: unknown } }).cause?.code)
+          : undefined;
+      if (code !== "42P01") throw error;
+    }
+  }
+  return deny("entitlement-restricted", { row: true, org: true });
+}
+
 async function checkWorkspaceAppRowAccess(
   normalizedAppId: string,
   context: WorkspaceAppAccessContext,
@@ -1095,95 +1202,14 @@ async function checkWorkspaceAppRowAccess(
     const db = getDbExec();
     const requestOrgId = context.orgId?.trim() || null;
     if (requestOrgId) {
-      const entitlement = await cachedOrgAppEntitlement(
+      const entitlementVerdict = await evaluateOrgAppEntitlementAccess(
         db,
         requestOrgId,
         normalizedAppId,
+        email,
+        deny,
       );
-      if (entitlement) {
-        if (entitlement.status === "disabled") {
-          return deny("entitlement-disabled", {
-            row: true,
-            org: true,
-          });
-        }
-        const member = await cachedWorkspaceOrgMember(db, requestOrgId, email);
-        if (
-          !member ||
-          !(await isActiveWorkspaceOrgMember(member, requestOrgId, email))
-        ) {
-          return deny("entitlement-not-a-member", {
-            row: true,
-            org: true,
-          });
-        }
-        const memberRole = effectiveOrgMemberRole(
-          member.role,
-          requestOrgId,
-          email,
-        );
-        if (!memberRole) return false;
-        if (entitlement.access_mode === "all") return true;
-        if (normalizedEmail(entitlement.owner_email) === email) return true;
-        if (memberRole === "owner" || memberRole === "admin") return true;
-        const manifest = getRegisteredAppPermissions(normalizedAppId);
-        const subject = formatOpenFgaSubject("user", email);
-        if (manifest && manifest.catalog.defaultOrgAccess === "all-members") {
-          const object = formatOpenFgaObject(
-            appTypeName(normalizedAppId),
-            appObjectId(requestOrgId, normalizedAppId),
-          );
-          const explicitRelations = [
-            "creator",
-            ...manifest.catalog.relations
-              .filter((r) => r.classification === "assignable_role")
-              .map((r) => r.relation),
-          ];
-          const results = await batchCheckAuthz(
-            requestOrgId,
-            explicitRelations.map((relation) => ({
-              user: subject,
-              relation,
-              object,
-            })),
-          );
-          return results.some((r) => r.allowed)
-            ? true
-            : deny("entitlement-restricted", { row: true, org: true });
-        }
-        const objectType = manifest
-          ? appTypeName(normalizedAppId)
-          : "app_installation";
-        const decision = await checkAuthz(requestOrgId, {
-          user: subject,
-          relation: "can_access",
-          object: formatOpenFgaObject(
-            objectType,
-            appObjectId(requestOrgId, normalizedAppId),
-          ),
-        });
-        if (decision.allowed) return true;
-        if (!manifest) {
-          try {
-            const roleRes = await db.execute({
-              sql: `SELECT 1 FROM app_member_roles
-                    WHERE org_id = ? AND app_id = ? AND LOWER(email) = ?
-                    LIMIT 1`,
-              args: [requestOrgId, normalizedAppId, email],
-            });
-            if (roleRes.rows.length > 0) return true;
-          } catch (error) {
-            const code =
-              error && typeof error === "object"
-                ? ((error as { code?: unknown; cause?: { code?: unknown } })
-                    .code ??
-                  (error as { cause?: { code?: unknown } }).cause?.code)
-                : undefined;
-            if (code !== "42P01") throw error;
-          }
-        }
-        return deny("entitlement-restricted", { row: true, org: true });
-      }
+      if (entitlementVerdict !== null) return entitlementVerdict;
       const manifest = getRegisteredAppPermissions(normalizedAppId);
       if (manifest?.catalog.defaultOrgAccess === "admins-only") {
         const existingApp = await cachedWorkspaceAppRow(db, normalizedAppId);
