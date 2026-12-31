@@ -375,7 +375,8 @@ We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on Decemb
 - **Double-clicks:** timed from the first click instead, the letters and order are the same (Shotcut C 62.01).
 - **One job run again:** in round 4, Premiere Pro was still behind a startup dialog of its own when the click to open the project was sent, and the click missed. The next try stopped before any input because Premiere was still open. We kept both failed tries, added an untimed check that Premiere's window is up, and ran the job again.
 - **Leaving a round out:** no letter changes.
-- **Not recorded:** this run’s records hold no app version numbers and no export bitrates, so none are given here.
+- **Versions:** read from the installed apps after the runs: Premiere Pro 27.0.1, FilmCraft 0.21.1, Shotcut 26.11.15 and Kdenlive 26.12.0. The run records themselves hold no version numbers.
+- **What the exports differ in:** every export is 60 seconds of 1920 × 1080 H.264 at 25 frames a second. From the size of the video track alone, FilmCraft wrote 19.8 Mbit/s, Shotcut and Kdenlive 19.0 and Premiere Pro 18.0, the same in all five rounds.
 - **Checking the pictures:** a second AI checker that saw no times was given each step’s frames up to the proposed end, and agreed on all 305. Because it could see which end was proposed, this mainly tests for ends that are too late.
 
 | App          | Open   | Import | Jumps  | Export | Speed      |
