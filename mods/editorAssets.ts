@@ -65,9 +65,11 @@ export async function finishEditorAssets(
     })) {
       if (entry.isFile()) {
         if (
-          !/(?:licen[cs]e|notice|copyright|ofl|attribution|\.(?:txt|md)$)/i.test(
-            entry.name,
-          ) ||
+          // CADCraft keeps JPEG encoder provenance beside its license texts.
+          (entry.name !== "SOURCE.json" &&
+            !/(?:licen[cs]e|notice|copyright|ofl|attribution|\.(?:txt|md)$)/i.test(
+              entry.name,
+            )) ||
           /\.(js|html?|wasm|svg|mjs|css)$/i.test(entry.name)
         )
           throw new Error("Unexpected file in license notices");

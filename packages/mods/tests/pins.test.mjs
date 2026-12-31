@@ -185,7 +185,18 @@ test("local and release editor assets require notices and matching translations"
   const finish = () => finishEditorAssets("example", root, out, "", locale);
   await assert.rejects(finish(), /Missing editor translations/);
   writeFileSync(join(locale, "locales/de/example.tsv"), "open\tÖffnen\n");
+  const source = "licenses/jpeg-encoder-0.6.1/SOURCE.json";
+  mkdirSync(join(root, "licenses/jpeg-encoder-0.6.1"), { recursive: true });
+  writeFileSync(join(root, source), '{"name":"jpeg-encoder"}');
   await finish();
+  assert.equal(
+    readFileSync(join(out, source), "utf8"),
+    '{"name":"jpeg-encoder"}',
+  );
+  const script = join(root, "licenses/NOTICE.js");
+  writeFileSync(script, "alert(1)");
+  await assert.rejects(finish(), /Unexpected file in license notices/);
+  rmSync(script);
   assert.equal(readFileSync(join(out, "NOTICE"), "utf8"), "credits");
   assert.equal(
     readFileSync(join(out, "i18n-notices/LICENSE-MIT"), "utf8"),
