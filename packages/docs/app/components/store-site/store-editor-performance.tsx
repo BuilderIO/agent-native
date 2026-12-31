@@ -268,6 +268,11 @@ export function EditorPerformance({
               <p className="text-sm font-medium">
                 {localizedList(extraNames)} · {roundLabel(extra)}
               </p>
+              {extra.apart && extra.timesNote && (
+                <p className="m-0 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                  {extra.timesNote}
+                </p>
+              )}
               <TimingChart
                 names={extraNames}
                 rows={rowsFor(extra)}

@@ -749,8 +749,12 @@
       "t": "Drei Runden auf einem M5 Mac · 30. Dezember 2026"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "8a7754653864",
-      "t": "Pixelmator Pro öffnete die Datei am frühesten, früher als Compositor oder PhotoCraft. PhotoCraft exportierte das vollständige PNG am frühesten. Compositor speicherte die PSD mit Ebenen am frühesten. Diese Ergebnisse sind von den Hauptnoten getrennt."
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro öffnete die Datei am frühesten, früher als Compositor oder PhotoCraft. Compositor speicherte die PSD mit Ebenen am frühesten. Diese Ergebnisse sind von den Hauptnoten getrennt."
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "Ein neuerer Test auf einem Mac mini ergab, dass Compositor beim PNG-Export schneller ist. Wir aktualisieren dieses Diagramm nach einem weiteren Test."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",

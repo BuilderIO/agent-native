@@ -89,8 +89,8 @@
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** PhotoCraft 更早匯出 PNG。Pixelmator Pro 開啟該檔案比兩者都早。"
+      "h": "799595b62aba",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** Pixelmator Pro 開啟該檔案比兩者都早。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

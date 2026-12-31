@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "같은 Mac에서 **Compositor는 PhotoCraft보다 큰 Photoshop 파일을 먼저 열고 저장했습니다.** PNG는 PhotoCraft가 먼저 내보냈습니다. Pixelmator Pro는 두 앱보다 먼저 파일을 열었습니다."
+      "h": "799595b62aba",
+      "t": "같은 Mac에서 **Compositor는 PhotoCraft보다 큰 Photoshop 파일을 먼저 열고 저장했습니다.** Pixelmator Pro는 두 앱보다 먼저 파일을 열었습니다."
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -651,6 +651,10 @@
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac에서 Compositor와 PhotoCraft"
+    },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
     },
     "cmp:photoshop:trial.gn[Compositor]": {
       "h": "45144e553b05",

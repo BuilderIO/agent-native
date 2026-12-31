@@ -749,8 +749,12 @@
       "t": "एक M5 Mac पर तीन दौर · 30 दिसंबर, 2026"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "8a7754653864",
-      "t": "Pixelmator Pro ने फ़ाइल सबसे पहले खोली, Compositor और PhotoCraft से पहले। PhotoCraft ने पूरा PNG सबसे पहले एक्सपोर्ट किया। Compositor ने लेयर वाली PSD सबसे पहले सहेजी। ये नतीजे मुख्य ग्रेड से अलग हैं।"
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro ने फ़ाइल सबसे पहले खोली, Compositor और PhotoCraft से पहले। Compositor ने लेयर वाली PSD सबसे पहले सहेजी। ये नतीजे मुख्य ग्रेड से अलग हैं।"
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "Mac mini पर हुए एक नए टेस्ट में PNG एक्सपोर्ट में Compositor तेज़ निकला। हम एक और टेस्ट के बाद यह चार्ट अपडेट करेंगे।"
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
