@@ -100,10 +100,9 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("photoshop")).toEqual({});
     // TextureCraft’s table grade there comes from the Mac test against Painter.
     expect(noted("substance-3d-painter")).toEqual({ ArmorPaint: "painting" });
-    expect(noted("figma")).toMatchObject({
-      Figma: "viewing",
-      FigCraft: "viewing",
-    });
+    // oracle-change: The Dec 30 viewing retiming is published.
+    expect(noted("figma")).not.toHaveProperty("Figma");
+    expect(noted("figma")).not.toHaveProperty("FigCraft");
     expect(noted("pitch")).toMatchObject({
       Pitch: "slides",
       "Open Slide": "slides",
@@ -126,7 +125,6 @@ describe("notes on speed tests we’re timing again", () => {
       ["google-sheets", "spreadsheet"],
       ["excel", "spreadsheet"],
       ["substance-3d-painter", "painting"],
-      ["figma", "viewing"],
       ["pitch", "slides"],
     ] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
