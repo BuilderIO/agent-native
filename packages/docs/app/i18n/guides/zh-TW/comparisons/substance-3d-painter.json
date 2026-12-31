@@ -706,7 +706,7 @@
     },
     "cmp:substance-3d-painter:add[1].summary": {
       "h": "17008e8132d4",
-      "t": "**本次比較中的 TextureCraft 網頁版 在三項工作上都遠慢於開發者的 Mac App**，烘焙約慢 29 倍。我們測試的網頁版只用處理器的一個核心烘焙。新版本我們還沒有計時。本次比較不包括 Painter。"
+      "t": "**本次比較中的 TextureCraft 網頁版在三項工作上都遠慢於開發者的 Mac App**，烘焙約慢 29 倍。我們測試的網頁版只用處理器的一個核心烘焙。新版本我們還沒有計時。本次比較不包括 Painter。"
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "66f844979ba1",
