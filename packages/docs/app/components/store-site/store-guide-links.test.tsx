@@ -34,6 +34,12 @@ const readerNotes = [
       ),
       ...Object.values(editionNotes),
       notEnoughReviews + ".",
+      // A review also shows the other app’s pictures.
+      ...reviews.flatMap((review) =>
+        reviewOriginal(review).slides.map((slide) =>
+          "caption" in slide ? slide.caption : undefined,
+        ),
+      ),
       ...Object.values(options).flatMap((item) => [
         item?.note,
         item?.docs?.label,
@@ -41,6 +47,19 @@ const readerNotes = [
     ].filter((note): note is string => Boolean(note)),
   ),
 ];
+
+// Screen readers hear a picture’s description, so it is checked as an attribute.
+const originalDescriptions = reviews.flatMap((review) =>
+  reviewOriginal(review).slides.map(
+    ({ alt }) =>
+      'alt="' +
+      alt
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#x27;") +
+      '"',
+  ),
+);
 
 it("translates every file, edition and editor note", () => {
   const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
@@ -89,6 +108,19 @@ it.each(DOCS_LOCALES)(
         for (const note of readerNotes)
           if (note.includes(" ") && html.includes(note))
             englishNotes.push(path + ": " + note);
+      if (locale !== "en-US" && path.includes("/reviews/"))
+        for (const alt of originalDescriptions)
+          if (html.includes(alt)) englishNotes.push(path + ": " + alt);
+      // English pages keep both.
+      if (
+        locale === "en-US" &&
+        path.endsWith("/reviews/freecad/") &&
+        !(
+          html.includes("Needs the Premium plan.") &&
+          originalDescriptions.some((alt) => html.includes(alt))
+        )
+      )
+        englishNotes.push(path + ": lost its English caption or description");
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
@@ -315,18 +347,5 @@ it("translates every switching table and worded picture credit", () => {
       .map((text) => locale + ": " + text),
   );
   expect(missing).toEqual([]);
-});
-
-// A review shows the other app’s pictures with their English captions.
-it("translates every caption on a reviewed app’s pictures", () => {
-  const captions = reviews
-    .flatMap((review) => reviewOriginal(review).slides)
-    .flatMap((slide) => ("caption" in slide ? [slide.caption] : []))
-    .filter((caption): caption is string => Boolean(caption));
-  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
-    captions
-      .filter((caption) => !(caption in catalog))
-      .map((caption) => locale + ": " + caption),
-  );
-  expect(missing).toEqual([]);
+  // oracle-change: review pictures' captions are now checked with the other notes above, and on the rendered pages.
 });
