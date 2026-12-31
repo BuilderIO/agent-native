@@ -62,7 +62,7 @@ jobs:
       # tagName, tauri-action builds and uploads nothing. Tauri refuses to
       # write updater artifacts without the signing key, so turn them off.
       - name: Build Tauri app (no signing, no publish)
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         with:
           projectPath: ${{ env.TAURI_APP_PATH }}
           args: ${{ matrix.args }} --config '{"bundle":{"createUpdaterArtifacts":false}}'
