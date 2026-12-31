@@ -360,21 +360,32 @@ Concat opens its preview at half quality. We left it there for opening, importin
 
 ## Premiere Pro speed test
 
-We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on December 27, 2026, with the same clips and the same four jobs. FilmCraft is our own app. Each time runs from the click or key press to the last change in the watched part of the window. The export ends when the video file is complete. The grade uses each job's middle time.
+We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on December 31, 2026, with the same clips and the same four jobs. FilmCraft is our own app. The export ends when the video file is complete. The grade uses each job's middle time.
 
-- **Rounds:** Premiere Pro ran five, the other three editors ran three each. Under our rule, an editor whose times for any job vary by more than 15% runs two more rounds. Only Premiere Pro's time for opening varied that much: rounds 1 and 3 took about 1.5 seconds, rounds 2, 4 and 5 about 6, because the timeline was still filling in. We don't know why. With its first three rounds alone, Premiere Pro would get C (62.0) instead of D (44.4). We decided to count all five before anyone saw a time.
-- **Order:** Kdenlive 1, Premiere Pro 1, Kdenlive 2, Premiere Pro 2, Premiere Pro 3, Kdenlive 3, Premiere Pro 4, FilmCraft and Shotcut 1, Premiere Pro 5, FilmCraft and Shotcut 2, FilmCraft and Shotcut 3. We had planned a fixed order and gave it up because some runs stopped and because only one Adobe app could be open at a time. Nobody had seen a time when we changed it.
-- **Starting point:** Before each job we restored the same saved project, settings and cache. We opened and closed Kdenlive, FilmCraft and Shotcut once before each of their later turns, without timing it. Premiere Pro didn't get that extra start.
-- **Premiere Pro's status icon:** The Progress Dashboard icon changes a second time about five seconds after the project has opened, right where our clock stops waiting. We left that second change out, so chance doesn't decide whether it counts. With it, Premiere Pro would get D (38.1). We set this rule before any counted Premiere Pro round.
-- **Kdenlive’s own messages:** In Kdenlive, the last change when opening is a small time label disappearing from the preview, and when importing it is the message “Loading done” disappearing. Both count, like the messages of the other editors. Without them, Kdenlive would get D (30.1).
-- **Premiere Pro's fourth round:** After the timed steps, its Home window was still empty when our check compared the picture. We kept the round. The record of other programs' load is missing for it, and Adobe's background helpers were busier than in the earlier rounds. Our test program had stopped that round and we first treated it as void. We let it in because the fault came after the last timed step. Nobody had seen a time from any round at that point.
-- **A connection during a round:** In the second round of FilmCraft and Shotcut, one of our agents connected to the test Mac for about five seconds to read files. That fell in none of the timed steps, and our load check kept the round.
-- **Checking the pictures:** AI models that saw no times checked where each step ended. They confirmed 182 of 199 steps. We looked at the other 17 ourselves and kept them all: nine ended on a small message of Kdenlive's or Shotcut's own, six on a change that our partly covered pictures did not show, with the import window already complete, and in two the models misread a Premiere Pro panel that hadn't changed. We made these decisions before we saw a time.
-- **What the exports differ in:** The files weren't the same size. FilmCraft wrote 19.8 Mbit/s, Shotcut and Kdenlive 19.0 and Premiere Pro 18.0.
+**Shotcut's C depends on a filled cache.** With an empty cache for every app when opening, Shotcut gets D (35.8), below Premiere Pro (D, 42.3).
+
+- **Rounds:** all four editors ran five rounds, one app at a time. Rounds 1 and 5: Premiere Pro, FilmCraft, Kdenlive, Shotcut. Round 2: Shotcut, Kdenlive, FilmCraft, Premiere Pro. Round 3: FilmCraft, Premiere Pro, Shotcut, Kdenlive. Round 4: Kdenlive, Shotcut, Premiere Pro, FilmCraft. The order was written down before round 1.
+- **Same treatment:** starting the app isn't timed, one program posted every click and key, and every app's saved project, settings and cache were restored before each job.
+- **Where the clock stops:** at the last change that belongs to the result. A message that closes by itself doesn't count, in any app. A double-click counts from the second click.
+- **What that changes:** the December 27 test counted such messages. Shotcut's “Opening” message is the largest case: its open is 0.32 seconds without it and about 5.3 with it. Shotcut did not get faster. Counted the December 27 way, this test's pictures give FilmCraft A (100), Premiere Pro D (43.7), Shotcut D (32.4) and Kdenlive D (18.2).
+- **Empty cache:** each app also opened the project a second time with its cache emptied. That is not part of the grade. Used in place of the first open, it gives Premiere Pro D (42.3), Shotcut D (35.8), Kdenlive D (31.7) and FilmCraft A (100), so Shotcut's C and its place above Premiere Pro depend on the filled cache.
+- **Premiere Pro's opens:** 8.68, 5.65, 1.44, 5.63 and 1.47 seconds. In the slow rounds the clips were still listed as pending and the timeline was empty. We don't know why. With only rounds 3 and 5 it would get C (59.1).
+- **Premiere Pro's status icon:** the Progress Dashboard ring counts. The check mark after it and the return to the idle icon don't. With the return counted, Premiere Pro would get D (35.7).
+- **Kdenlive's messages:** with its messages at opening and importing counted, Kdenlive would get D (18.4). A clip-name label fading off the preview after importing is treated as a message.
+- **Double-clicks:** timed from the first click instead, the letters and order are the same (Shotcut C 62.01).
+- **One job run again:** in round 4, Premiere Pro was still behind a startup dialog of its own when the click to open the project was sent, and the click missed. The next try stopped before any input because Premiere was still open. We kept both failed tries, added an untimed check that Premiere's window is up, and ran the job again.
+- **Leaving a round out:** no letter changes.
+- **Versions:** read after the runs, on December 31 at 14:19 PT, from each installed app (short version / build): Premiere Pro 2027 27.0.1 / 27.0.1.7, FilmCraft 0.21.1 / 0.21.1, Shotcut 26.11.15 / 26.11.15 and Kdenlive 26.12 / 26.12.0. Those version files were last changed before the test, but the run records do not hold the version that actually ran.
+- **What the exports differ in:** all 20 exports are H.264, 1920 × 1080, 25 frames a second, with a 60-second video track, and each app’s track was the same size in all five rounds. Average video rate, from track bytes × 8 / 60, without sound or container: FilmCraft 148,750,932 bytes (19.83 Mbit/s), Shotcut 142,507,701 (19.00), Kdenlive 142,489,980 (19.00) and Premiere Pro 135,256,029 (18.03). These are results, not the settings asked for.
+- **Checking the pictures:** a second AI checker that saw no times was given each step’s frames up to the proposed end, and agreed on all 305. Because it could see which end was proposed, this mainly tests for ends that are too late.
 
 | App          | Open   | Import | Jumps  | Export | Speed      |
 | ------------ | ------ | ------ | ------ | ------ | ---------- |
-| Premiere Pro | 5.91 s | 1.60 s | 0.56 s | 7.25 s | D (44.38)  |
-| Kdenlive     | 4.31 s | 8.63 s | 4.79 s | 9.11 s | D (21.75)  |
-| FilmCraft    | 0.27 s | 0.97 s | 0.69 s | 6.64 s | A (100.00) |
-| Shotcut      | 5.01 s | 2.44 s | 3.22 s | 8.85 s | D (31.95)  |
+| FilmCraft    | 0.19 s | 1.08 s | 0.60 s | 6.62 s | A (100.00) |
+| Shotcut      | 0.32 s | 2.55 s | 2.72 s | 9.07 s | C (62.35)  |
+| Premiere Pro | 5.63 s | 1.68 s | 0.54 s | 7.61 s | D (42.13)  |
+| Kdenlive     | 2.11 s | 4.11 s | 3.93 s | 9.20 s | D (31.37)  |
+
+### The December 27 test
+
+The earlier test counted self-closing messages, and Premiere Pro ran five rounds and the other editors three. It gave FilmCraft A (100.00), Premiere Pro D (44.38), Shotcut D (31.95) and Kdenlive D (21.75).

@@ -921,20 +921,28 @@
       "t": "**누락된 영상을 안정적으로 다시 연결하는 방법.**"
     },
     "cmp:premiere-pro:trial.scope": {
-      "h": "eeb2145dde0d",
-      "t": "Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다."
+      "h": "8000d84ed11a",
+      "t": "네 편집기 모두 다섯 라운드씩 실행했습니다. 등급에는 가운데 시간을 사용합니다."
+    },
+    "cmp:premiere-pro:trial.tableNote": {
+      "h": "95a3d34f37c5",
+      "t": "Shotcut의 C 등급은 채워진 캐시에 달려 있습니다. 열 때 모든 앱의 캐시를 비우면 Shotcut은 D(35.8)를 받아 Premiere Pro보다 낮아집니다."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "0a3dc9747fbb",
-      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. FilmCraft 웹 버전은 다른 Mac에서 실행했습니다. 프로젝트 열기 1.08초, 소재 가져오기 2.52초, 여덟 번 이동 1.38초, 내보내기 119.3초가 걸렸습니다. Premiere Pro, Kdenlive, Shotcut 등급은 Premiere Pro가 포함된 테스트에서 나온 것입니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다."
+      "h": "7999a88794f2",
+      "t": "2026년 12월 31일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 저절로 닫히는 메시지는 계산하지 않고, 더블 클릭은 두 번째 클릭부터 잽니다. 시간을 보지 않은 두 번째 AI 검토자가 모든 단계의 종료 지점에 동의했습니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 5.6~8.7초가 걸렸습니다. FilmCraft 웹 버전은 다른 Mac에서 실행했습니다. 프로젝트 열기 1.08초, 소재 가져오기 2.52초, 여덟 번 이동 1.38초, 내보내기 119.3초가 걸렸습니다. Premiere Pro, Kdenlive, Shotcut 등급은 Premiere Pro가 포함된 테스트에서 나온 것입니다. 어느 한 라운드를 빼도 어떤 앱의 등급도 바뀌지 않습니다."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
-      "h": "978d6075de3c",
-      "t": "Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다."
+      "h": "70f03276c0b6",
+      "t": "Premiere Pro는 때때로 프로젝트를 여는 데 훨씬 오래 걸렸고, 그동안 타임라인이 계속 채워지고 있었습니다. 매번 빠를 때처럼 열렸다면 C(59.1)를 받습니다. 이후 상태 아이콘이 대기 모양으로 돌아가지만 계산하지 않았습니다. 이를 계산하면 Premiere Pro는 D(35.7)를 받습니다."
     },
     "cmp:premiere-pro:trial.gn[Kdenlive]": {
-      "h": "e47f44791987",
-      "t": "Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다."
+      "h": "d8cef18d1d61",
+      "t": "Kdenlive는 자체 작은 메시지를 표시하며, 모두 불러오면 사라집니다. 이 메시지는 계산하지 않습니다. 열기와 가져오기 때의 메시지를 계산하면 Kdenlive는 D(18.4)를 받습니다."
+    },
+    "cmp:premiere-pro:trial.gn[Shotcut]": {
+      "h": "fb0869a7b1e6",
+      "t": "Shotcut의 등급은 무엇을 계산하느냐에 달려 있습니다. “Opening” 메시지는 저절로 닫히므로 계산하지 않습니다. 계산하면 Shotcut은 D(30.9)를 받습니다. 표 위의 설명처럼 채워진 캐시에도 달려 있습니다."
     },
     "cmp:premiere-pro:trial.summary": {
       "h": "dd2ef975c07d",
@@ -961,8 +969,8 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. Premiere Pro의 Progress Dashboard 아이콘은 프로젝트가 열린 뒤 약 5초 후에 두 번째로 바뀝니다. 저희는 그 두 번째 변경을 제외했습니다. 포함했다면 Premiere Pro는 D (38.1)를 받았을 것입니다."
+      "h": "b3507298c1d5",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. Premiere Pro는 때때로 프로젝트를 여는 데 훨씬 오래 걸렸고, 그동안 타임라인이 계속 채워지고 있었습니다. 매번 빠를 때처럼 열렸다면 C(59.1)를 받습니다. 이후 상태 아이콘이 대기 모양으로 돌아가지만 계산하지 않았습니다. 이를 계산하면 Premiere Pro는 D(35.7)를 받습니다."
     },
     "cmp:premiere-pro:speed[Kdenlive]": {
       "h": "1749257d0029",

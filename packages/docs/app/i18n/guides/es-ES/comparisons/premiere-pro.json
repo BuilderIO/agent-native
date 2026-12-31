@@ -921,20 +921,28 @@
       "t": "**Una forma fiable de reconectar material perdido.**"
     },
     "cmp:premiere-pro:trial.scope": {
-      "h": "eeb2145dde0d",
-      "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
+      "h": "8000d84ed11a",
+      "t": "Los cuatro editores hicieron cinco rondas cada uno. La nota usa el tiempo central."
+    },
+    "cmp:premiere-pro:trial.tableNote": {
+      "h": "95a3d34f37c5",
+      "t": "La C de Shotcut depende de una caché llena. Con la caché vacía al abrir en todas las apps, Shotcut obtendría una D (35,8), por debajo de Premiere Pro."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "0a3dc9747fbb",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,08 segundos, importó el material en 2,52, hizo los ocho saltos en 1,38 y tardó 119,3 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "7999a88794f2",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 31 de diciembre de 2026. Un mensaje que se cierra solo no cuenta, y un doble clic cuenta desde el segundo clic. Un segundo revisor de IA que no vio los tiempos coincidió en dónde terminaba cada paso. Premiere Pro abrió el proyecto en unos 1,5 segundos en dos rondas y en entre 5,6 y 8,7 segundos en las otras tres. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,08 segundos, importó el material en 2,52, hizo los ocho saltos en 1,38 y tardó 119,3 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Al quitar cualquiera de las rondas, la nota de ninguna app cambia."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
-      "h": "978d6075de3c",
-      "t": "El icono «Progress Dashboard» de Premiere Pro cambia por segunda vez unos cinco segundos después de abrirse el proyecto. No contamos ese segundo cambio. Con él, Premiere Pro obtendría D (38.1)."
+      "h": "70f03276c0b6",
+      "t": "A veces Premiere Pro tardó mucho más en abrir el proyecto, mientras su línea de tiempo aún se llenaba. Si todas las aperturas hubieran sido como las rápidas, obtendría una C (59,1). Después, su icono de estado vuelve al reposo, y eso no lo contamos. Contándolo, Premiere Pro obtendría una D (35,7)."
     },
     "cmp:premiere-pro:trial.gn[Kdenlive]": {
-      "h": "e47f44791987",
-      "t": "Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
+      "h": "d8cef18d1d61",
+      "t": "Kdenlive muestra pequeños mensajes propios que desaparecen cuando todo se ha cargado. No los contamos. Con los de abrir e importar, Kdenlive obtendría una D (18,4)."
+    },
+    "cmp:premiere-pro:trial.gn[Shotcut]": {
+      "h": "fb0869a7b1e6",
+      "t": "La nota de Shotcut depende de lo que se cuente. Su mensaje «Opening» se cierra solo, así que no lo contamos. Contándolo, Shotcut obtendría una D (30,9). La nota también depende de una caché llena, como indica la nota sobre la tabla."
     },
     "cmp:premiere-pro:trial.summary": {
       "h": "dd2ef975c07d",
@@ -961,8 +969,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. El icono del Progress Dashboard de Premiere Pro cambia una segunda vez unos cinco segundos después de abrirse el proyecto. Dejamos fuera ese segundo cambio. Con él, Premiere Pro obtendría una D (38.1)."
+      "h": "b3507298c1d5",
+      "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. A veces Premiere Pro tardó mucho más en abrir el proyecto, mientras su línea de tiempo aún se llenaba. Si todas las aperturas hubieran sido como las rápidas, obtendría una C (59,1). Después, su icono de estado vuelve al reposo, y eso no lo contamos. Contándolo, Premiere Pro obtendría una D (35,7)."
     },
     "cmp:premiere-pro:speed[Kdenlive]": {
       "h": "1749257d0029",
