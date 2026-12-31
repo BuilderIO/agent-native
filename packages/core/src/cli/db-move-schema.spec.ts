@@ -28,8 +28,10 @@ describe("db-move-schema", () => {
       'GRANT USAGE ON SCHEMA "app_crm" TO "crm_app";',
       'ALTER TABLE "public"."deals" SET SCHEMA "app_crm";',
       'ALTER TABLE "public"."contacts" SET SCHEMA "app_crm";',
-      'CREATE VIEW "public"."deals" AS SELECT * FROM "app_crm"."deals";',
-      'CREATE VIEW "public"."contacts" AS SELECT * FROM "app_crm"."contacts";',
+      'CREATE VIEW "public"."deals" WITH (security_invoker = true) AS SELECT * FROM "app_crm"."deals";',
+      'GRANT SELECT, INSERT, UPDATE, DELETE ON "public"."deals" TO "crm_app";',
+      'CREATE VIEW "public"."contacts" WITH (security_invoker = true) AS SELECT * FROM "app_crm"."contacts";',
+      'GRANT SELECT, INSERT, UPDATE, DELETE ON "public"."contacts" TO "crm_app";',
     ]);
     expect(plan.deploy2CleanupViewsSql).toEqual([
       'DROP VIEW IF EXISTS "public"."deals";',
@@ -59,9 +61,9 @@ describe("db-move-schema", () => {
       'ALTER TABLE "public"."deals" SET SCHEMA "app_crm";',
       'ALTER TABLE "public"."_app_migrations" SET SCHEMA "app_crm";',
       'ALTER TABLE "public"."_app_migrations_named" SET SCHEMA "app_crm";',
-      'CREATE VIEW "public"."deals" AS SELECT * FROM "app_crm"."deals";',
-      'CREATE VIEW "public"."_app_migrations" AS SELECT * FROM "app_crm"."_app_migrations";',
-      'CREATE VIEW "public"."_app_migrations_named" AS SELECT * FROM "app_crm"."_app_migrations_named";',
+      'CREATE VIEW "public"."deals" WITH (security_invoker = true) AS SELECT * FROM "app_crm"."deals";',
+      'CREATE VIEW "public"."_app_migrations" WITH (security_invoker = true) AS SELECT * FROM "app_crm"."_app_migrations";',
+      'CREATE VIEW "public"."_app_migrations_named" WITH (security_invoker = true) AS SELECT * FROM "app_crm"."_app_migrations_named";',
     ]);
     expect(plan.deploy2CleanupViewsSql).toEqual([
       'DROP VIEW IF EXISTS "public"."deals";',

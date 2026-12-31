@@ -92,8 +92,13 @@ export async function buildSchemaMovePlan(
   if (from === DEFAULT_DB_SCHEMA) {
     for (const table of tables) {
       deploy1MoveWithViewsSql.push(
-        `CREATE VIEW ${quoteQualifiedTable(DEFAULT_DB_SCHEMA, table)} AS SELECT * FROM ${quoteQualifiedTable(to, table)};`,
+        `CREATE VIEW ${quoteQualifiedTable(DEFAULT_DB_SCHEMA, table)} WITH (security_invoker = true) AS SELECT * FROM ${quoteQualifiedTable(to, table)};`,
       );
+      if (options.role) {
+        deploy1MoveWithViewsSql.push(
+          `GRANT SELECT, INSERT, UPDATE, DELETE ON ${quoteQualifiedTable(DEFAULT_DB_SCHEMA, table)} TO ${quoteIdent(options.role)};`,
+        );
+      }
     }
   }
 
