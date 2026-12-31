@@ -13,26 +13,26 @@ outside a frame were skipped with a notice. No picture stored in a file was
 missing. The earlier run skipped 10 very complex screens (file 13: 1, file 18: 7,
 R07: 2) and missed 122 pictures (file 21: 119, file 18: 2, file 29: 1).
 
-| File | Result | Screens | Pictures loaded | Notice |
-| ---- | ------ | ------: | --------------- | ------ |
-| 11   | Pass   |       1 | none in file    |        |
-| 13   | Pass   |      95 | none in file    | one screen skipped |
+| File | Result | Screens | Pictures loaded | Notice                 |
+| ---- | ------ | ------: | --------------- | ---------------------- |
+| 11   | Pass   |       1 | none in file    |                        |
+| 13   | Pass   |      95 | none in file    | one screen skipped     |
 | 14   | Pass   |      11 | none in file    | layers outside a frame |
 | 18   | Pass   |      68 | 2 of 2          | layers outside a frame |
-| 21   | Pass   |      68 | 119 of 119      |        |
-| 22   | Pass   |      24 | none in file    |        |
-| 23   | Pass   |      70 | 35 of 35        |        |
-| 26   | Pass   |       6 | none in file    |        |
-| 29   | Pass   |       3 | 1 of 1          |        |
-| 31   | Pass   |      11 | 40 of 40        |        |
-| 32   | Pass   |      11 | 43 of 43        |        |
+| 21   | Pass   |      68 | 119 of 119      |                        |
+| 22   | Pass   |      24 | none in file    |                        |
+| 23   | Pass   |      70 | 35 of 35        |                        |
+| 26   | Pass   |       6 | none in file    |                        |
+| 29   | Pass   |       3 | 1 of 1          |                        |
+| 31   | Pass   |      11 | 40 of 40        |                        |
+| 32   | Pass   |      11 | 43 of 43        |                        |
 | 33   | Pass   |      10 | none in file    | layers outside a frame |
-| 37   | Pass   |       1 | none in file    |        |
+| 37   | Pass   |       1 | none in file    |                        |
 | 39   | Pass   |      15 | 1 of 1          | layers outside a frame |
-| 40   | Pass   |       5 | none in file    |        |
+| 40   | Pass   |       5 | none in file    |                        |
 | R01  | Pass   |      22 | 1 of 1          | layers outside a frame |
-| R02  | Pass   |       2 | none in file    |        |
-| R03  | Pass   |       6 | none in file    |        |
-| R04  | Pass   |       1 | 6 of 6          |        |
-| R06  | Pass   |       2 | none in file    |        |
+| R02  | Pass   |       2 | none in file    |                        |
+| R03  | Pass   |       6 | none in file    |                        |
+| R04  | Pass   |       1 | 6 of 6          |                        |
+| R06  | Pass   |       2 | none in file    |                        |
 | R07  | Pass   |     211 | none in file    | layers outside a frame |
