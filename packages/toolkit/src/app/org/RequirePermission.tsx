@@ -23,6 +23,9 @@ export function RequirePermission({
   if (capabilities.isLoading) {
     return loadingFallback ?? fallback;
   }
+  if (capabilities.error) {
+    return fallback;
+  }
   if (capabilities.hasCatalogEntry) {
     return capabilities.can(permission) ? children : fallback;
   }

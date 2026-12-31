@@ -86,16 +86,22 @@ export function OrgPermissionsSection() {
     }
   }, [catalog, selectedAppId]);
 
+  const isLegacySelectedApp = selectedApp?.source === "legacy";
+
   useEffect(() => {
-    if (
-      assignableRoles.length > 0 &&
-      !assignableRoles.some((rel) => rel.key === selectedRole)
-    ) {
-      setSelectedRole(assignableRoles[0].key);
-    } else if (assignableRoles.length === 0 && selectedRole) {
+    const firstRole = assignableRoles.at(0);
+    if (firstRole && !assignableRoles.some((rel) => rel.key === selectedRole)) {
+      setSelectedRole(firstRole.key);
+    } else if (!firstRole && selectedRole) {
       setSelectedRole("");
     }
   }, [assignableRoles, selectedRole]);
+
+  useEffect(() => {
+    if (isLegacySelectedApp && principalType !== "user") {
+      setPrincipalType("user");
+    }
+  }, [isLegacySelectedApp, principalType]);
 
   useEffect(() => {
     if (!data) return;
@@ -244,21 +250,25 @@ export function OrgPermissionsSection() {
                   defaultValue: "Member",
                 })}
               </SelectItem>
-              <SelectItem value="group">
-                {t("agentChat.orgPermissions.typeGroup", {
-                  defaultValue: "Group",
-                })}
-              </SelectItem>
-              <SelectItem value="org">
-                {t("agentChat.orgPermissions.typeOrg", {
-                  defaultValue: "Organization",
-                })}
-              </SelectItem>
-              <SelectItem value="service_principal">
-                {t("agentChat.orgPermissions.typeServicePrincipal", {
-                  defaultValue: "Service principal",
-                })}
-              </SelectItem>
+              {!isLegacySelectedApp ? (
+                <>
+                  <SelectItem value="group">
+                    {t("agentChat.orgPermissions.typeGroup", {
+                      defaultValue: "Group",
+                    })}
+                  </SelectItem>
+                  <SelectItem value="org">
+                    {t("agentChat.orgPermissions.typeOrg", {
+                      defaultValue: "Organization",
+                    })}
+                  </SelectItem>
+                  <SelectItem value="service_principal">
+                    {t("agentChat.orgPermissions.typeServicePrincipal", {
+                      defaultValue: "Service principal",
+                    })}
+                  </SelectItem>
+                </>
+              ) : null}
             </SelectContent>
           </Select>
 

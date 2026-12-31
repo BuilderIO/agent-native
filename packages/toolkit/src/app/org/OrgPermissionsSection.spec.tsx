@@ -215,4 +215,46 @@ describe("OrgPermissionsSection", () => {
     render();
     expect(container.textContent).toContain("Denied by policy");
   });
+
+  it("restricts legacy-only apps to member grants", () => {
+    mocks.query = {
+      ...mocks.query,
+      data: snapshot({
+        catalog: [
+          {
+            appId: "legacy_app",
+            label: "Legacy App",
+            typeName: "app_legacy_app",
+            source: "legacy",
+            defaultOrgAccess: "restricted",
+            allowOrgAdmins: true,
+            relations: [
+              {
+                key: "editor",
+                relation: "role_editor",
+                label: "Editor",
+                classification: "assignable_role",
+              },
+            ],
+            legacyRoleAliases: {},
+          },
+        ],
+      }),
+    };
+    render();
+
+    const grantButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Grant",
+    );
+    act(() => grantButton?.click());
+    expect(mocks.grant.mutate).toHaveBeenCalledWith(
+      {
+        appId: "legacy_app",
+        role: "editor",
+        principalType: "user",
+        principalId: "admin@example.test",
+      },
+      expect.any(Object),
+    );
+  });
 });

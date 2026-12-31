@@ -506,9 +506,12 @@ export function useSetWorkspaceAppAccess() {
   return useActionMutation("set-workspace-app-access", {
     errorNotification: "caller",
     onSuccess: async () => {
-      await qc.invalidateQueries({
-        queryKey: ["action", "list-workspace-app-access"],
-      });
+      await Promise.all([
+        qc.invalidateQueries({
+          queryKey: ["action", "list-workspace-app-access"],
+        }),
+        qc.invalidateQueries({ queryKey: ["action", "list-org-permissions"] }),
+      ]);
     },
   });
 }
@@ -830,6 +833,7 @@ export interface OrgPermissionCatalogApp {
   appId: string;
   label: string;
   typeName: string;
+  source?: "manifest" | "legacy";
   defaultOrgAccess: "restricted" | "all-members";
   allowOrgAdmins: boolean;
   relations: OrgPermissionCatalogRelation[];
@@ -864,7 +868,10 @@ export interface OrgPermissionsSnapshot {
 }
 
 export function useOrgPermissions(
-  options: { appId?: string; enabled?: boolean } = {},
+  options: {
+    appId?: string | undefined;
+    enabled?: boolean | undefined;
+  } = {},
 ) {
   const args = options.appId ? { appId: options.appId } : {};
   return useActionQuery<OrgPermissionsSnapshot>("list-org-permissions", args, {
