@@ -1603,6 +1603,29 @@ const messages: ToolkitAgentChatTranslation = {
   "accessGate.deniedTitle": "Você não tem acesso",
   "accessGate.deniedDescription":
     "Peça ao proprietário para compartilhar com você.",
+  "accessGate.deniedOrgAdminDescription":
+    "Peça a um administrador da organização para conceder acesso a este app.",
+  "accessGate.deniedOrgPermissionDescription":
+    "Peça a um administrador da organização para conceder a função necessária neste app.",
+  "orgPermissions.title": "Atribuições de função",
+  "orgPermissions.loadFailed":
+    "Não foi possível carregar as atribuições de função.",
+  "orgPermissions.app": "App",
+  "orgPermissions.principalType": "Tipo de principal",
+  "orgPermissions.typeUser": "Membro",
+  "orgPermissions.typeGroup": "Grupo",
+  "orgPermissions.typeOrg": "Organização",
+  "orgPermissions.typeServicePrincipal": "Principal de serviço",
+  "orgPermissions.allOrgMembers": "Todos os membros da organização",
+  "orgPermissions.principal": "Principal",
+  "orgPermissions.selectGroup": "Selecionar grupo",
+  "orgPermissions.selectMember": "Selecionar membro",
+  "orgPermissions.servicePrincipalPlaceholder": "nome-do-servico",
+  "orgPermissions.role": "Função",
+  "orgPermissions.grant": "Conceder",
+  "orgPermissions.empty": "Nenhuma atribuição de função ainda.",
+  "orgPermissions.memberCount": "{{count}} membros",
+  "orgPermissions.revokeFor": "Revogar {{role}} de {{principal}} em {{app}}",
   "accessGate.missingTitle": "Isto não existe",
   "accessGate.missingDescription":
     "O link pode estar errado ou o item pode ter sido excluído.",

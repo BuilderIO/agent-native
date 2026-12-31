@@ -788,8 +788,146 @@ export function useSetAppMemberRoles() {
   return useActionMutation("set-app-member-roles", {
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["org-app-roles"] });
+      await qc.invalidateQueries({
+        queryKey: ["action", "list-org-permissions"],
+      });
     },
   });
+}
+
+export type OrgPermissionPrincipalType =
+  | "user"
+  | "service_principal"
+  | "group"
+  | "org";
+
+export interface OrgPermissionBinding {
+  appId: string;
+  role: string;
+  roleLabel: string;
+  principalType: OrgPermissionPrincipalType;
+  principalId: string;
+  principalLabel: string;
+  affectedMemberCount: number;
+}
+
+export interface OrgAppCapability {
+  canAccess: boolean;
+  roles: string[];
+  permissions: string[];
+}
+
+export interface OrgPermissionCatalogRelation {
+  key: string;
+  relation: string;
+  label: string;
+  classification: "assignable_role" | "computed_permission" | "system_relation";
+  inheritsFrom?: string[];
+  grantedByRoles?: string[];
+}
+
+export interface OrgPermissionCatalogApp {
+  appId: string;
+  label: string;
+  typeName: string;
+  defaultOrgAccess: "restricted" | "all-members";
+  allowOrgAdmins: boolean;
+  relations: OrgPermissionCatalogRelation[];
+  legacyRoleAliases: Record<string, string>;
+}
+
+export interface OrgPermissionsSnapshot {
+  orgId: string;
+  isAdmin: boolean;
+  caller: {
+    email: string;
+    orgRole: OrgRole;
+    capabilitiesByApp: Record<string, OrgAppCapability>;
+  };
+  catalog: OrgPermissionCatalogApp[];
+  entitlements: Array<{
+    appId: string;
+    ownerEmail: string;
+    status: "active" | "disabled";
+    accessMode: "restricted" | "all";
+  }>;
+  bindings: OrgPermissionBinding[];
+  members: Array<{
+    email: string;
+    role: OrgRole;
+  }>;
+  groups: Array<{
+    id: string;
+    name: string;
+    memberCount: number;
+  }>;
+}
+
+export function useOrgPermissions(
+  options: { appId?: string; enabled?: boolean } = {},
+) {
+  const args = options.appId ? { appId: options.appId } : {};
+  return useActionQuery<OrgPermissionsSnapshot>("list-org-permissions", args, {
+    enabled: options.enabled ?? true,
+  });
+}
+
+export function useGrantOrgPermission() {
+  const qc = useQueryClient();
+  return useActionMutation("grant-org-permission", {
+    errorNotification: "caller",
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["action", "list-org-permissions"] }),
+        qc.invalidateQueries({
+          queryKey: ["action", "list-workspace-app-access"],
+        }),
+        qc.invalidateQueries({ queryKey: ["org-app-roles"] }),
+      ]);
+    },
+  });
+}
+
+export function useRevokeOrgPermission() {
+  const qc = useQueryClient();
+  return useActionMutation("revoke-org-permission", {
+    errorNotification: "caller",
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["action", "list-org-permissions"] }),
+        qc.invalidateQueries({
+          queryKey: ["action", "list-workspace-app-access"],
+        }),
+        qc.invalidateQueries({ queryKey: ["org-app-roles"] }),
+      ]);
+    },
+  });
+}
+
+export function useAppCapabilities(appId: string | undefined) {
+  const query = useOrgPermissions({
+    appId,
+    enabled: Boolean(appId),
+  });
+  const targetAppId = appId ?? "";
+  const capability = targetAppId
+    ? query.data?.caller.capabilitiesByApp[targetAppId]
+    : undefined;
+  const hasCatalogEntry = Boolean(
+    targetAppId &&
+    query.data?.catalog.some((entry) => entry.appId === targetAppId),
+  );
+  const permissions = capability?.permissions ?? [];
+  return {
+    appId: targetAppId,
+    canAccess: capability?.canAccess ?? false,
+    roles: capability?.roles ?? [],
+    permissions,
+    hasCatalogEntry,
+    can: (permission: string) => permissions.includes(permission),
+    isLoading: query.isLoading,
+    error: query.error ?? null,
+  };
 }
 
 /**

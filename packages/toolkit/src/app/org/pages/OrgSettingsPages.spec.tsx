@@ -81,12 +81,25 @@ vi.mock("@agent-native/core/client/org", () => ({
     refetch: vi.fn(),
   }),
   useSetWorkspaceAppAccess: () => mutationStub,
+  useOrgPermissions: () => ({
+    data: undefined,
+    isLoading: false,
+    error: null,
+    isFetching: false,
+    refetch: vi.fn(),
+  }),
+  useGrantOrgPermission: () => mutationStub,
+  useRevokeOrgPermission: () => mutationStub,
 }));
 
 const mutationStub = { error: null, isPending: false, mutate: vi.fn() };
 
 vi.mock("../AppsAccessSection.js", () => ({
   WorkspaceAppPrivacySettingsSection: () => <div id="app-privacy" />,
+}));
+
+vi.mock("../OrgPermissionsSection.js", () => ({
+  OrgPermissionsSection: () => <div id="org-permissions" />,
 }));
 
 vi.mock("../workspace-app-links.js", () => ({

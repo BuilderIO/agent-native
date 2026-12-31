@@ -39,11 +39,21 @@ export interface ResourceAccessScreenRequest {
   error?: { errorCode: string | null } | null;
 }
 
+const ORG_ADMIN_DENIAL_CODES = new Set([
+  "app_entitlement",
+  "app_permission",
+  "org_membership",
+]);
+
 export interface ResourceAccessScreenProps {
   state: ResourceAccessScreenState;
   /** The app's heading for this state, such as "This page doesn't exist". */
   title?: ReactNode;
   description?: ReactNode;
+  /** Optional typed authorization denial code from the server. */
+  denialCode?: string | null;
+  /** Who can grant access when denied. */
+  approver?: "org_admin" | "resource_owner" | null;
   /** The account the viewer is signed in as, shown as text. */
   signedInEmail?: string | null;
   /** The app's own actions, such as a link back to the viewer's work. */
@@ -87,6 +97,8 @@ export function ResourceAccessScreen({
   state,
   title,
   description,
+  denialCode,
+  approver,
   signedInEmail,
   actions,
   onSwitchAccount,
@@ -107,7 +119,11 @@ export function ResourceAccessScreen({
     state === "signed-out"
       ? (onSignIn ?? (() => window.location.assign(buildSignInReturnHref())))
       : undefined;
-  const offersRequest = state === "denied" && request !== undefined;
+  const requiresOrgAdmin =
+    approver === "org_admin" ||
+    (denialCode != null && ORG_ADMIN_DENIAL_CODES.has(denialCode));
+  const offersRequest =
+    state === "denied" && request !== undefined && !requiresOrgAdmin;
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -118,17 +134,27 @@ export function ResourceAccessScreen({
       title: t("agentChat.accessGate.deniedTitle", {
         defaultValue: "You don't have access",
       }),
-      description: request
-        ? request.sent
-          ? t("agentChat.accessGate.requestSent", {
-              defaultValue: "Request sent. The owner has been notified.",
+      description: requiresOrgAdmin
+        ? denialCode === "app_permission"
+          ? t("agentChat.accessGate.deniedOrgPermissionDescription", {
+              defaultValue:
+                "Ask an organization admin to grant the required app role.",
             })
-          : t("agentChat.accessGate.requestDescription", {
-              defaultValue: "Request access and the owner will be notified.",
+          : t("agentChat.accessGate.deniedOrgAdminDescription", {
+              defaultValue:
+                "Ask an organization admin to grant access to this app.",
             })
-        : t("agentChat.accessGate.deniedDescription", {
-            defaultValue: "Ask the owner to share it with you.",
-          }),
+        : request
+          ? request.sent
+            ? t("agentChat.accessGate.requestSent", {
+                defaultValue: "Request sent. The owner has been notified.",
+              })
+            : t("agentChat.accessGate.requestDescription", {
+                defaultValue: "Request access and the owner will be notified.",
+              })
+          : t("agentChat.accessGate.deniedDescription", {
+              defaultValue: "Ask the owner to share it with you.",
+            }),
     },
     missing: {
       title: t("agentChat.accessGate.missingTitle", {

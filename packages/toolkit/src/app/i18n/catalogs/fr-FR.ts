@@ -1628,6 +1628,30 @@ const messages: ToolkitAgentChatTranslation = {
   "accessGate.deniedTitle": "Vous n’avez pas accès",
   "accessGate.deniedDescription":
     "Demandez au propriétaire de le partager avec vous.",
+  "accessGate.deniedOrgAdminDescription":
+    "Demandez à un administrateur de l’organisation de vous accorder l’accès à cette application.",
+  "accessGate.deniedOrgPermissionDescription":
+    "Demandez à un administrateur de l’organisation de vous attribuer le rôle requis.",
+  "orgPermissions.title": "Attributions de rôles",
+  "orgPermissions.loadFailed":
+    "Impossible de charger les attributions de rôles.",
+  "orgPermissions.app": "Application",
+  "orgPermissions.principalType": "Type de principal",
+  "orgPermissions.typeUser": "Membre",
+  "orgPermissions.typeGroup": "Groupe",
+  "orgPermissions.typeOrg": "Organisation",
+  "orgPermissions.typeServicePrincipal": "Principal de service",
+  "orgPermissions.allOrgMembers": "Tous les membres de l’organisation",
+  "orgPermissions.principal": "Principal",
+  "orgPermissions.selectGroup": "Sélectionner un groupe",
+  "orgPermissions.selectMember": "Sélectionner un membre",
+  "orgPermissions.servicePrincipalPlaceholder": "nom-du-service",
+  "orgPermissions.role": "Rôle",
+  "orgPermissions.grant": "Accorder",
+  "orgPermissions.empty": "Aucune attribution de rôle pour le moment.",
+  "orgPermissions.memberCount": "{{count}} membres",
+  "orgPermissions.revokeFor":
+    "Révoquer {{role}} pour {{principal}} sur {{app}}",
   "accessGate.missingTitle": "Cet élément n’existe pas",
   "accessGate.missingDescription":
     "Le lien est peut-être incorrect, ou l’élément a été supprimé.",
