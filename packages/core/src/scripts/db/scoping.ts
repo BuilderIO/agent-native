@@ -145,7 +145,10 @@ function buildScopedTables(
         // by the agent-SQL guards in safety.ts.
         whereSql =
           `"${coreScoping.column}" LIKE '${prefix}%' ESCAPE '\\'` +
-          ` AND "${coreScoping.column}" NOT LIKE '${prefix}credential:%' ESCAPE '\\'`;
+          ` AND "${coreScoping.column}" NOT LIKE '${prefix}credential:%' ESCAPE '\\'` +
+          ` AND "${coreScoping.column}" NOT LIKE '${prefix}app:%' ESCAPE '\\'`;
+      } else if (table === "application_state") {
+        whereSql = `"${coreScoping.column}" = '${safeEmail}' AND "key" NOT LIKE 'app:%'`;
       } else {
         whereSql = `"${coreScoping.column}" = '${safeEmail}'`;
       }

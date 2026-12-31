@@ -12,6 +12,8 @@ import {
   appStateGetMany,
   appStateKeyPrefix,
   appStateList,
+  appStateListByKeyPrefix,
+  appStateListUpdatedAt,
   appStatePut,
   fromAppStateStorageKey,
   toAppStateStorageKey,
@@ -72,6 +74,37 @@ describe("application_state per-app schema scoping", () => {
     });
     expect(await appStateGet("alice@example.com", "draft:1")).toEqual({
       title: "Form draft",
+    });
+  });
+
+  it("excludes dedicated-app app:% keys from public prefix scans and deletes", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+
+    defineAppConfig({ database: { schema: "app_forms" } });
+    await appStatePut("alice@example.com", "navigation", { view: "forms" });
+
+    resetAppConfigForTests();
+    defineAppConfig({ database: { schema: "public" } });
+    await appStatePut("alice@example.com", "navigation", { view: "legacy" });
+
+    expect(await appStateList("alice@example.com", "")).toEqual([
+      { key: "navigation", value: { view: "legacy" } },
+    ]);
+    const updated = await appStateListUpdatedAt("alice@example.com", "");
+    expect(updated.map((row) => row.key)).toEqual(["navigation"]);
+    expect(await appStateListByKeyPrefix("")).toEqual([
+      {
+        sessionId: "alice@example.com",
+        key: "navigation",
+        value: { view: "legacy" },
+      },
+    ]);
+    expect(await appStateDeleteByPrefix("alice@example.com", "")).toBe(1);
+
+    resetAppConfigForTests();
+    defineAppConfig({ database: { schema: "app_forms" } });
+    expect(await appStateGet("alice@example.com", "navigation")).toEqual({
+      view: "forms",
     });
   });
 });

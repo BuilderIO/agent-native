@@ -371,7 +371,7 @@ async function readMaxUpdatedAtRaw(
             sql: `SELECT MAX(updated_at) as max_ts FROM ${table}${whereSql}`,
             args,
           }
-        : `SELECT MAX(updated_at) as max_ts FROM ${table}`,
+        : `SELECT MAX(updated_at) as max_ts FROM ${table}${whereSql}`,
     );
     return result.rows[0]?.max_ts;
   } catch {
