@@ -237,6 +237,19 @@ export interface ScopingContext {
   columnsByTable: Map<string, string[]>;
 }
 
+export function resolveDbScriptSchemaArg(
+  rawSchema: string | undefined,
+): string {
+  if (rawSchema === undefined) {
+    return assertValidDbSchemaName(getAppConfig().database.schema);
+  }
+  const trimmed = rawSchema.trim();
+  if (trimmed === "" || trimmed === "true") {
+    throw new Error("Missing value for --schema <name>.");
+  }
+  return assertValidDbSchemaName(trimmed);
+}
+
 export async function buildScopingPostgres(
   client: {
     unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;

@@ -219,5 +219,16 @@ describe("db-schema", () => {
     await expect(
       runSchema(["--db", dbFile, "--schema", "--format", "json"]),
     ).rejects.toThrow(/Missing value for --schema/);
+    await expect(runSchema(["--db", dbFile, "--schema="])).rejects.toThrow(
+      /Missing value for --schema/,
+    );
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "   "]),
+    ).rejects.toThrow(/Missing value for --schema/);
+
+    const { default: dbResetDevOwner } = await import("./reset-dev-owner.js");
+    await expect(
+      dbResetDevOwner(["--to", "alice@example.com", "--schema="]),
+    ).rejects.toThrow(/Missing value for --schema/);
   });
 });

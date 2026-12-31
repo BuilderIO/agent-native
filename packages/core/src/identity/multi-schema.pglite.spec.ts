@@ -248,4 +248,58 @@ describe("multi-schema identity offboarding and rekeying", () => {
       rekeyIdentity(rekeyDb, "renamed@example.test", "third@example.test"),
     ).rejects.toThrow(/^app_crm\.leads\.rep_email /);
   });
+
+  it("rekeys owner_email in custom schemas recorded only via framework.database_identity:<schema>", async () => {
+    registerIdentityColumns([
+      {
+        schema: "app_crm",
+        table: "deals",
+        column: "assignee_email",
+        emailChange: "rekey",
+        offboard: "transfer",
+        reason: "Deals follow the renamed member email.",
+      },
+    ]);
+    await syncRegisteredIdentityColumns();
+    await pglite.exec(`
+      CREATE SCHEMA custom_crm;
+      CREATE TABLE custom_crm.notes (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL);
+      INSERT INTO custom_crm.notes (id, owner_email) VALUES ('n1', 'leaver@example.test');
+      INSERT INTO public.settings (key, value, updated_at) VALUES ('framework.database_identity:custom_crm', '{"schema":"custom_crm"}', 0);
+    `);
+    __resetAppIdentityColumnsForTests();
+    vi.stubEnv("AGENT_NATIVE_DB_SCHEMA", "app_mail");
+
+    await rekeyIdentity(rekeyDb, "leaver@example.test", "renamed@example.test");
+
+    const notes = await pglite.query<{ owner_email: string }>(
+      `SELECT owner_email FROM custom_crm.notes WHERE id = 'n1'`,
+    );
+    expect(notes.rows[0]?.owner_email).toBe("renamed@example.test");
+  });
+
+  it("rejects conflicting identity policies registered with implicit vs explicit schema", () => {
+    vi.stubEnv("AGENT_NATIVE_DB_SCHEMA", "app_crm");
+    registerIdentityColumns([
+      {
+        table: "deals",
+        column: "reviewer_email",
+        emailChange: "rekey",
+        offboard: "transfer",
+        reason: "Deals track their reviewer.",
+      },
+    ]);
+    expect(() =>
+      registerIdentityColumns([
+        {
+          schema: "app_crm",
+          table: "deals",
+          column: "reviewer_email",
+          emailChange: "rekey",
+          offboard: "retain",
+          reason: "Conflicting explicit schema policy.",
+        },
+      ]),
+    ).toThrow(/declared twice with different policies/i);
+  });
 });

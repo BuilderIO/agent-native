@@ -2135,4 +2135,36 @@ describe("createGetDb app schema consistency guard", () => {
       /mismatch.*app_crm.*enum.*status.*public/i,
     );
   });
+
+  it("rejects raw pgSchema tables and enums when config remains public", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { pgSchema } = await import("drizzle-orm/pg-core");
+    const { createGetDb } = await import("./create-get-db.js");
+    const rawSchema = pgSchema("app_forms");
+    const forms = rawSchema.table("forms", { id: text("id").primaryKey() });
+    const status = rawSchema.enum("status", ["open", "closed"]);
+
+    await expect(
+      createGetDb({ forms })().execute(sql.raw("SELECT 1")),
+    ).rejects.toThrow(/defaults to "public".*forms.*app_forms/i);
+    await expect(
+      createGetDb({ status })().execute(sql.raw("SELECT 1")),
+    ).rejects.toThrow(/defaults to "public".*enum.*status.*app_forms/i);
+  });
+
+  it("does not expose frameworkStore bypass on the public db/index createGetDb export", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb: publicCreateGetDb } = await import("./index.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const stray = pgTable("stray", { id: text("id").primaryKey() });
+    const getDb = (publicCreateGetDb as any)(
+      { stray },
+      { frameworkStore: true },
+    );
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_forms.*stray.*public/i,
+    );
+  });
 });

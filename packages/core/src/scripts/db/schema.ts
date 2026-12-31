@@ -1,13 +1,10 @@
 import path from "node:path";
 
-import { getAppConfig } from "../../app-config/index.js";
 import { getDatabaseUrl } from "../../db/client.js";
-import {
-  assertValidDbSchemaName,
-  isDedicatedAppDbSchema,
-} from "../../db/schema-name.js";
+import { isDedicatedAppDbSchema } from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
+import { resolveDbScriptSchemaArg } from "./scoping.js";
 
 interface ColumnInfo {
   name: string;
@@ -185,12 +182,7 @@ Options:
   --help          Show this help message`);
     return;
   }
-  if (parsed.schema === "true") {
-    throw new Error("Missing value for --schema <name>.");
-  }
-  const schema = assertValidDbSchemaName(
-    (parsed.schema || "").trim() || getAppConfig().database.schema,
-  );
+  const schema = resolveDbScriptSchemaArg(parsed.schema);
   const url = parsed.db
     ? `pglite:${path.resolve(parsed.db)}`
     : getDatabaseUrl("pglite:./data/pglite");
