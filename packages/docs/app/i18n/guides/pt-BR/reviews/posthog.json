@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     }
   }
 }

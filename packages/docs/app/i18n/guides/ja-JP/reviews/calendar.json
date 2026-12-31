@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "ae5aef23fced",
+      "t": "Mac 1 台 · 2026年12月27日 · 起動 5 回、月切り替え 3 ラウンド、検索 5 ラウンド"
     }
   }
 }

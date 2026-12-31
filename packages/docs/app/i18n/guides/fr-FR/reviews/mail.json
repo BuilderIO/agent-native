@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "Médiane de cinq passages par tâche · Mac · 27 décembre 2026"
     }
   }
 }

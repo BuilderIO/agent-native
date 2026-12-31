@@ -4606,6 +4606,9 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
+    timedApart:
+      "{{app}} 和 {{original}} 是在不同的测试中计时的，因此两者的速度评级不能直接比较。",
+    stepsOnly: "这些时间只涵盖所示步骤。细微差异可能来自后台活动。",
     linkedTests:
       "{{shared}} 参加了两项测试，我们借此把 {{extra}} 换算到与 {{other}} 测试相同的标尺上。这里假设在那些任务上 {{extra}} 与 {{shared}} 的差距相同。",
     separateTests:
@@ -4639,6 +4642,9 @@ const zhCN = {
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },
   grades: {
+    noScores: "这些应用在本次对比中没有评分。",
+    seeResults: "查看编辑结果",
+    notGradedWeighted: "未评级：{{columns}}。此分数是其余评级的加权平均值。",
     app: "应用",
     tableLabel: "各应用评分",
     about: "关于这些评分",

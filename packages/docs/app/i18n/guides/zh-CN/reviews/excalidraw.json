@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "移动“Request access”时，“No”箭头仍与其相连。"
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "在有 1,600 张便利贴的白板上完成三个任务的中位耗时，每款应用测三轮 · 2026 年 12 月 27 日"
     }
   }
 }

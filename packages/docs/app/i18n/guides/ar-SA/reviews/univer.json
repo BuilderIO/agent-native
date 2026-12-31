@@ -561,12 +561,12 @@
       "t": "Univer Sheets مع جدول إمدادات مستودع مُختلق ولوحة Quick pivot مفتوحة. يعرض التبديل إلى علامة التبويب Quick pivot إجماليات الحالات حسب المستودع والعنصر، ثم يعود Sheet1."
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "جدول إحصاء الطيور في Univer Sheets حيث تؤدي كتابة =SUM(B2:E2) في خلية Annual الفارغة لـ Pine Ridge إلى حساب 190 عند Enter، ويعرض النقر على الخلية الصيغة بينما يبقى 190 ظاهرًا، ثم تؤدي إزالتها إلى استعادة الخلية الفارغة"
+      "h": "649ee0bfad6d",
+      "t": "إدخال =SUM(B2:E2) في Univer Sheets يجمع إحصاءات الطيور الموسمية الأربع لـ Pine Ridge. والمجموع السنوي هو 190."
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "جدول Regional sales الخيالي في Univer Sheets حيث يمسح منسدل مرشح Region التحديد ويعلّم West فقط بحيث يترك Confirm الطلبات الغربية الثلاثة فقط، ثم يعيد Select All وConfirm الطلبات التسعة كلها"
+      "h": "f3572e443ef9",
+      "t": "تصفية تسعة طلبات حسب المنطقة في Univer Sheets تُبقي ثلاثة طلبات لمنطقة West. ومسح التصفية يُعيد الطلبات التسعة كلها."
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",

@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Le graphe d’exemple Atomic et l’aperçu 3D du Rounded cube dans MaterialCraft. Régler Base Color sur cuivre et monter Metalness à 1 transforme le cube blanc en cuivre métallique brillant avec un relief pointillé, la vue 3D s’incline pour capter les reflets le long des coins, puis les réglages reviennent à la finition blanche."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "Le C de MaterialCraft est proche de la limite : 51,5, et le C commence à 50. Il vient d’un nouveau test sur Mac avec quatre tâches, qui remplace un test sous Linux avec trois. Il ne montre pas que MaterialCraft est devenu plus rapide."
     }
   }
 }

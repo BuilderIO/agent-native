@@ -649,12 +649,12 @@
       "t": "Dans un test séparé sur Mac, nous avons exporté des rectangles en mouvement, des titres en fondu et un mélange d'images et de vidéo en ProRes 422 HQ. Chaque scène durait 12 secondes en 1080p à 25 images par seconde. Nous avons chronométré chaque exportation jusqu'à la fin de l'écriture du fichier. Ces résultats couvrent uniquement le rendu."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
+      "h": "744289aad285",
+      "t": "Lecture d’une animation de titre sur la timeline d’EffectCraft."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
+      "h": "744289aad285",
+      "t": "Lecture d’une animation de titre sur la timeline d’EffectCraft."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

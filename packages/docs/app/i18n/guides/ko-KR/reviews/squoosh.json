@@ -365,8 +365,8 @@
       "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "orig:tinypng:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "세 작업을 각각 세 차례 수행한 중앙값 · 2026년 12월 25일"
+      "h": "5bf7b7385b8b",
+      "t": "작업당 다섯 번의 라운드 중앙값 · Mac · 2026년 12월 30일"
     },
     "orig:tinypng:perf.method": {
       "h": "ee2479247349",

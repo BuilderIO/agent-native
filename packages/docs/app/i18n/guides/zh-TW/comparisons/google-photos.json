@@ -761,8 +761,8 @@
       "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。"
     },
     "cmp:google-photos:trial.method": {
-      "h": "bea4385ebfcf",
-      "t": "我們在配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們將同一批 24 張新裁切的 JPEG 相片以原始畫質上傳到每個服務，從選取的相片建立相簿，並將相簿以下載為 ZIP。我們確認每個 ZIP 逐位元組包含全部 24 張原始相片。我們採用每項作業三組有效配對中的中間值。由於漏記完成數量而排除一組上傳配對，由於選取失敗而排除一組相簿配對。Immich 4.0.1 執行於透過中繼連線的租用八核心雲端伺服器上。託管環境與網路影響了測時結果。Google Photos 的 ZIP 時間差異達 81%，Immich 相簿時間差異為 15%。我們裁切了 Hannes Röst 的 Fronalpstock 相片 (CC BY-SA 3.0)。"
+      "h": "810bd34265bc",
+      "t": "我們在配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們將同一批 24 張新裁切的 JPEG 相片以原始畫質上傳到每個服務，從選取的相片建立相簿，並將相簿下載為 ZIP。我們確認每個 ZIP 逐位元組包含全部 24 張原始相片。我們採用每項作業三組有效配對中的中間值。由於漏記完成數量而排除一組上傳配對，由於選取失敗而排除一組相簿配對。Immich 4.0.1 執行於透過中繼連線的租用八核心雲端伺服器上。託管環境與網路影響了測時結果。另一項與 Ente Photos 的比較使用了不同任務，且兩台伺服器都執行於 Mac 上的 Linux 虛擬機器中。Google Photos 的 ZIP 時間差異達 81%，Immich 相簿時間差異為 15%。我們裁切了 Hannes Röst 的 Fronalpstock 相片（CC BY-SA 3.0）。Google Photos 的上傳時間包含我們自行檢查結束的時間，每次最多約半秒。"
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",

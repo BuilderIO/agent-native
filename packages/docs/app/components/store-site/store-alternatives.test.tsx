@@ -964,7 +964,7 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     en.html.indexOf("</table>"),
     en.html.indexOf('id="interface"'),
   );
-  // oracle-change: The December 28 test has no notes beside its grades; the facts are in how we timed it.
+  // oracle-change: The notes are about close calls and opening; they don’t bring the old Mac app note back.
   for (const text of [introduction, en.markdown]) {
     expect(text).not.toContain("Without the opening job");
     expect(text).not.toContain("applies to the Mac app");
@@ -976,9 +976,10 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     expect(headers).toContain(performance);
     // oracle-change: There is no shared note now, so the translated test itself must load.
     expect(page.fieldwork?.trial?.runs).toHaveLength(5);
-    expect(page.translatedSpeedNotes).toEqual([]);
-    // oracle-change: Timed again on December 28.
-    expect(page.originalScores?.performance).toBeCloseTo(63.84, 2);
+    // oracle-change: CapCut, Concat and Shotcut now have a note beside the grade.
+    expect(page.translatedSpeedNotes).toHaveLength(3);
+    // oracle-change: Timed again on December 30.
+    expect(page.originalScores?.performance).toBeCloseTo(57.62, 2);
     expect(page.scores?.map((row) => row.performance)).toHaveLength(4);
     for (const row of page.scores ?? [])
       expect(row.performance).toBeTypeOf("number");

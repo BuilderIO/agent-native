@@ -649,12 +649,12 @@
       "t": "別のMacテストでは、動く長方形、フェードするタイトル、写真と動画を組み合わせたシーンをProRes 422 HQで書き出しました。各シーンは12秒、1080p、毎秒25フレームです。書き出しは毎回ファイルの書き込み完了まで計測しました。これらの結果はレンダリングのみを対象としています。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
+      "h": "744289aad285",
+      "t": "EffectCraft のタイムラインでタイトルアニメーションを再生している様子。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
+      "h": "744289aad285",
+      "t": "EffectCraft のタイムラインでタイトルアニメーションを再生している様子。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

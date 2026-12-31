@@ -409,12 +409,16 @@
       "t": "**La lecture depuis votre propre stockage.** Un ticket GitHub fermé décrit un échec de lecture. Il n’est pas compté comme un avis."
     },
     "rev:clips:perf": {
-      "h": "62b0e3965c88",
-      "t": "Clips a importé une vidéo de deux minutes beaucoup plus vite : en 1,25 s, contre 9,12 s pour Cap. Nous avions déjà autorisé Clips à lire le presse-papiers. Pour un nouvel utilisateur, le navigateur le demande environ 1,1 s après le début de l’importation, et celle-ci attend la réponse. Cap a exporté une vidéo beaucoup plus vite, en 1,52 s contre 12,33 s pour Clips, et en a coupé et exporté une beaucoup plus vite, en 1,24 s contre 9,63 s. Cap convertit toute la vidéo en sa propre copie avant l’ouverture de son éditeur, tandis que Clips conserve votre fichier tel quel et ne crée un nouveau MP4 qu’au moment de l’export. Clips a produit un fichier plus petit."
+      "h": "70887480b401",
+      "t": "**Cap a été bien plus rapide que Clips, notre propre app, pour les trois tâches de montage.** Il a été environ huit fois plus rapide aux deux exports, et environ trois fois plus rapide pour importer une vidéo de deux minutes, que Clips met aussi en ligne. Aux cinq manches, Clips a commencé à lire la vidéo importée, puis est revenu au début. Lors de quatre d’entre elles, il a rechargé et lu la vidéo ; lors de la cinquième, la lecture n’avait pas repris quand nous avons arrêté l’enregistrement. Un de ses 11 envois chronométrés a échoué. Avec les réglages d’export que nous avons utilisés, les fichiers de Clips pesaient environ un tiers de ceux de Cap ; Cap exportait en ligne de commande."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Médiane de cinq essais par tâche · Mac · 30 décembre 2026"
     }
   }
 }

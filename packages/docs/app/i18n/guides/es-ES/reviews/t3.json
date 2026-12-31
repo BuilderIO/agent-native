@@ -759,6 +759,10 @@
     "rev:t3:method[1][7]": {
       "h": "e22dac9e208a",
       "t": "Pruebas de deshacer y permisos"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "f60543f8a999",
+      "t": "Tres rondas por tarea · Mac · 30 de diciembre de 2026"
     }
   }
 }

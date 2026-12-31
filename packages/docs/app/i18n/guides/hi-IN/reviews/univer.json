@@ -561,12 +561,12 @@
       "t": "बनाई हुई गोदाम आपूर्ति तालिका और खुले हुए Quick pivot पैनल के साथ Univer Sheets। Quick pivot टैब पर जाने से गोदाम और आइटम के अनुसार केस कुल दिखाई देते हैं, फिर Sheet1 वापस आ जाती है।"
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "Univer Sheets की पक्षी-गणना तालिका जहाँ Pine Ridge की खाली Annual सेल में =SUM(B2:E2) टाइप करने से Enter पर 190 की गणना होती है, सेल पर क्लिक करने से सूत्र दिखता है जबकि 190 प्रदर्शित रहता है, फिर उसे हटाने से खाली सेल वापस आ जाता है"
+      "h": "649ee0bfad6d",
+      "t": "Univer Sheets में =SUM(B2:E2) दर्ज करने से Pine Ridge की चारों मौसमी पक्षी गणनाएँ जुड़ जाती हैं। वार्षिक कुल 190 है।"
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
+      "h": "f3572e443ef9",
+      "t": "Univer Sheets में नौ ऑर्डर को क्षेत्र के अनुसार फ़िल्टर करने पर तीन West ऑर्डर बचते हैं। फ़िल्टर हटाने पर सभी नौ वापस आ जाते हैं।"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",

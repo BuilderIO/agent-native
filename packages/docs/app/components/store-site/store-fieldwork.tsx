@@ -1049,7 +1049,9 @@ export function WorkflowTrial({
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
           {!singleApp &&
             (rows.length ? (
-              <p>{trial.scope ?? copy.matched}</p>
+              <p>
+                {trial.scope ?? (english ? copy.matched : t("speed.stepsOnly"))}
+              </p>
             ) : (
               trial.summary
                 .split("\n\n")

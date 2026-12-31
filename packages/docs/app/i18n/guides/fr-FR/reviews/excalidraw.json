@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "La flèche « No » reste attachée au bloc « Request access » quand on le déplace."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Durées médianes pour trois tâches sur un tableau de 1,600 notes autocollantes, trois manches par application · 27 décembre 2026"
     }
   }
 }

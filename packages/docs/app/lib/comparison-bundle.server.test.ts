@@ -241,3 +241,20 @@ it("keeps a feature row but hides its note when the translation is stale", async
     spy.mockRestore();
   }
 });
+
+it("keeps every test note current in every comparison catalog", () => {
+  const stale: string[] = [];
+  for (const { slug } of alternatives) {
+    const { trial, additionalTrials } = comparisonBundleInput(slug);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const bundle = bundles.loadGuideI18n(locale, "comparison", slug);
+      walkGuideData({ slug, trial, additionalTrials }, (id, source) => {
+        if (!bundles.resolveUnit(bundle, id, source))
+          stale.push(locale + "/" + id);
+        return source;
+      });
+    }
+  }
+  expect(stale).toEqual([]);
+});

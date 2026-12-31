@@ -365,8 +365,8 @@
       "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
     },
     "orig:tinypng:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Temps médians pour trois tâches, trois essais chacune · 25 décembre 2026"
+      "h": "5bf7b7385b8b",
+      "t": "Médiane de cinq passages par tâche · Mac · 30 décembre 2026"
     },
     "orig:tinypng:perf.method": {
       "h": "ee2479247349",

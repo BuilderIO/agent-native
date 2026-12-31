@@ -32,7 +32,9 @@ import {
   WorkflowTrial,
   unlinkedSpeeds,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable } from "./store-grade-table";
+import { appValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -801,9 +803,11 @@ it("grades the five timed apps on CapCut and names the different starting screen
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  // oracle-change: All five were timed again on December 28, with FilmCraft’s web edition and no notes beside the grades.
-  expect(originalScores.performance).toBeCloseTo(63.84, 2);
-  expect(originalScores.performanceNote).toBeUndefined();
+  // oracle-change: All five were timed again on December 30, and CapCut’s grade now says how opening was timed.
+  expect(originalScores.performance).toBeCloseTo(57.62, 2);
+  expect(originalScores.performanceNote).toContain(
+    "With those deleted, CapCut and Concat would both get a B for speed.",
+  );
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app).sort()).toEqual([
     "Concat",
@@ -812,11 +816,11 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  // oracle-change: The December 28 rounds replace the earlier times.
-  expect(speed("Concat")?.performance).toBeCloseTo(64.64, 2);
-  expect(speed("FilmCraft")?.performance).toBeCloseTo(28.53, 2);
-  expect(speed("Shotcut")?.performance).toBeCloseTo(27.6, 2);
-  expect(speed("Kdenlive")?.performance).toBeCloseTo(20.97, 2);
+  // oracle-change: The December 30 rounds replace the earlier times.
+  expect(speed("Concat")?.performance).toBeCloseTo(89.3, 2);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(21.95, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(27.52, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(21.09, 2);
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
@@ -2037,6 +2041,7 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
 // oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
 // oracle-change: The review grades Get’s web edition against Material Maker on Linux.
 // oracle-change: The December 30 rerun stops the clock at the finished result, not at self-dismissing notices.
+// oracle-change: The web edition’s test moved from Linux with three jobs to a Mac with four.
 it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
@@ -2049,7 +2054,11 @@ it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
     31.98,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(18.6, 1);
+  const web = reviewReport(review).score;
+  expect(web.performance).toBeCloseTo(26.56, 2);
+  // The note under the grade quotes this Overall.
+  expect(appValues(guideScore(web)).overall).toBeCloseTo(51.53, 2);
+  expect(review.gradeNote).toContain("51.5, where C starts at 50");
   expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
     39.64,
     2,

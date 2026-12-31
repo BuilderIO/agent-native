@@ -365,8 +365,8 @@
       "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
     },
     "orig:tinypng:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "三项任务各进行三轮后的中位用时 · 2026 年 12 月 25 日"
+      "h": "5bf7b7385b8b",
+      "t": "每项任务五轮的中位数 · Mac · 2026年12月30日"
     },
     "orig:tinypng:perf.method": {
       "h": "ee2479247349",

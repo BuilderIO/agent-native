@@ -761,8 +761,8 @@
       "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
     },
     "cmp:google-photos:trial.method": {
-      "h": "bea4385ebfcf",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou. O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "810bd34265bc",
+      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou. O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). Os tempos de envio do Google Photos incluem nossa própria verificação do término, até cerca de meio segundo cada."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",

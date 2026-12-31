@@ -93,8 +93,8 @@
       "t": "Die NASA-Titelfolie in DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
+      "h": "e3e25828b5e5",
+      "t": "Folien über die Mondphasen im Foliensortierer von DeckCraft neu anordnen."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "In beiden können Sie eine Tabelle einfügen und ihre Zellen direkt auf der Folie bearbeiten."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
+      "h": "e3e25828b5e5",
+      "t": "Folien über die Mondphasen im Foliensortierer von DeckCraft neu anordnen."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie brauchten alle drei etwa gleich lang. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "Der DeckCraft-Webeditor mit ausgewähltem Northern-Lights-Titel auf Folie 1, bei dem Command-V den Klartext Aurora Season Guide in passender Formatierung einfügt und Undo dann Northern Lights wiederherstellt"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Fünf Durchgänge pro Aufgabe · Mac · 30. Dezember 2026"
     }
   }
 }

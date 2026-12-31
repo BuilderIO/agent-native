@@ -93,8 +93,8 @@
       "t": "DeckCraft 中的 NASA 封面投影片。"
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的投影片排序器中重新排列關於月相的投影片。"
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "兩者都能插入表格，並直接在投影片上編輯儲存格。"
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的投影片排序器中重新排列關於月相的投影片。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。三者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。DeckCraft 與 PowerPoint 開啟簡報並到達最後一張投影片的速度相近。DeckCraft 略為領先，但若不等待 PowerPoint 的 Copilot 按鈕，其領先幅度小到不足以分出勝負。DeckCraft 的 PDF 匯出此後已變快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。DeckCraft 與 PowerPoint 開啟簡報並到達最後一張投影片的速度相近。DeckCraft 略為領先，但若不等待 PowerPoint 的 Copilot 按鈕，其領先幅度小到不足以分出勝負。DeckCraft 的 PDF 匯出此後已變快。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "每項任務五輪 · Mac · 2026 年 12 月 30 日"
     }
   }
 }

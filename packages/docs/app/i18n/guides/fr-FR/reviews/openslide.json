@@ -441,8 +441,8 @@
       "t": "La présentation exportée par Open Slide, ouverte dans PowerPoint avec sa zone de texte SCIENCE sélectionnée pour modification"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint a produit le premier le PDF d’une très longue présentation**, devant Open Slide, l’édition web de DeckCraft étant loin derrière. Les trois ont mis à peu près le même temps à ouvrir la présentation et à atteindre la dernière diapo. L’export PDF de DeckCraft est depuis devenu plus rapide."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint a produit le premier le PDF d’une très longue présentation**, devant Open Slide, l’édition web de DeckCraft étant loin derrière. DeckCraft et PowerPoint étaient proches pour ouvrir la présentation et atteindre la dernière diapo. DeckCraft avait une légère avance, mais son écart devient trop faible pour désigner un gagnant si nous n’attendons pas le bouton Copilot de PowerPoint. L’export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide sur l’exportation"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint a produit le premier le PDF d’une très longue présentation**, devant Open Slide, l’édition web de DeckCraft étant loin derrière. DeckCraft et PowerPoint étaient proches pour ouvrir la présentation et atteindre la dernière diapo. DeckCraft avait une légère avance, mais son écart devient trop faible pour désigner un gagnant si nous n’attendons pas le bouton Copilot de PowerPoint. L’export PDF de DeckCraft est depuis devenu plus rapide."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Cinq manches par tâche · Mac · 30 décembre 2026"
     }
   }
 }

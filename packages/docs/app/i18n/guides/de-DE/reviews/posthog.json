@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog unter Linux zeigt einen fiktiven Anmelde-Funnel. Von 403 Besuchern der Startseite erreichten 42 die Anmeldeseite und 21 meldeten sich an. Das Diagramm zeigt, dass 361 Besucher im ersten Schritt abgesprungen sind. Ein Klick auf diesen Schritt öffnet eine Besucherliste."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     }
   }
 }

@@ -441,8 +441,8 @@
       "t": "Open Slide 匯出的簡報，在 PowerPoint 中開啟，並選取其 SCIENCE 文字方塊以進行編輯"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。三者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。DeckCraft 與 PowerPoint 開啟簡報並到達最後一張投影片的速度相近。DeckCraft 略為領先，但若不等待 PowerPoint 的 Copilot 按鈕，其領先幅度小到不足以分出勝負。DeckCraft 的 PDF 匯出此後已變快。"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide 的匯出功能"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。DeckCraft 與 PowerPoint 開啟簡報並到達最後一張投影片的速度相近。DeckCraft 略為領先，但若不等待 PowerPoint 的 Copilot 按鈕，其領先幅度小到不足以分出勝負。DeckCraft 的 PDF 匯出此後已變快。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "每項任務五輪 · Mac · 2026 年 12 月 30 日"
     }
   }
 }

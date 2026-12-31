@@ -925,8 +925,8 @@
       "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,11 segundos, importó el material en 1,73, hizo los ocho saltos en 1,12 y tardó 121,6 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "0a3dc9747fbb",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,08 segundos, importó el material en 2,52, hizo los ocho saltos en 1,38 y tardó 119,3 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -953,8 +953,8 @@
       "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,11 segundos, importó el material en 1,73, hizo los ocho saltos en 1,12 y tardó 121,6 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "0a3dc9747fbb",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,08 segundos, importó el material en 2,52, hizo los ocho saltos en 1,38 y tardó 119,3 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -969,8 +969,8 @@
       "t": "Kdenlive obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba."
+      "h": "1298afe235d8",
+      "t": "Shotcut obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. Por muy poco en la nota global: en las reseñas de FilmCraft, Kdenlive y Shotcut, Shotcut obtiene 49,8 puntos y para una C hacen falta 50."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",

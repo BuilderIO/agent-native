@@ -409,12 +409,16 @@
       "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "62b0e3965c88",
-      "t": "O Clips importou um vídeo de dois minutos muito antes: em 1,25 s, contra 9,12 s do Cap. Já tínhamos permitido que o Clips lesse a área de transferência. Para um usuário novo, o navegador pergunta cerca de 1,1 s depois do início da importação, e a importação espera a resposta. O Cap exportou um vídeo muito antes, em 1,52 s contra 12,33 s do Clips, e cortou e exportou um muito antes, em 1,24 s contra 9,63 s. O Cap converte o vídeo inteiro em uma cópia própria antes de abrir o editor, enquanto o Clips mantém seu arquivo como está e só cria um novo MP4 quando você exporta. O Clips gerou um arquivo menor."
+      "h": "70887480b401",
+      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou. Com os ajustes de exportação que usamos, os arquivos do Clips ficaram com cerca de um terço do tamanho dos do Cap; o Cap exportou pela linha de comando."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 30 de dezembro de 2026"
     }
   }
 }

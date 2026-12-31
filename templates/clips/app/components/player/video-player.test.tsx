@@ -1285,6 +1285,106 @@ describe("VideoPlayer playback", () => {
     expect(video.getAttribute("src")).toContain("media=v2");
   });
 
+  it("keeps <video src> intact during active MP4 playback with MediaSource enabled when mediaUpdatedAt bumps", async () => {
+    const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/video/")) {
+        return Promise.resolve({
+          ok: true,
+          status: 206,
+          // Non-fragmented MP4 header (ftyp + mdat, no mvex)
+          arrayBuffer: async () => new Uint8Array(64).buffer,
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({ playbackPosition: null }),
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal(
+      "MediaSource",
+      class {
+        static isTypeSupported() {
+          return true;
+        }
+      },
+    );
+
+    try {
+      await act(async () => {
+        root.render(
+          <TooltipProvider>
+            <VideoPlayer
+              recordingId="recording-1"
+              videoUrl="/api/video/recording-1"
+              mediaVersion="v1"
+              videoFormat="mp4"
+              durationMs={120_000}
+            />
+          </TooltipProvider>,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      const video = getVideo();
+      expect(video.getAttribute("src")).toContain("media=v1");
+      Object.defineProperty(video, "readyState", {
+        configurable: true,
+        value: 3,
+      });
+
+      act(() => {
+        container
+          .querySelector<HTMLButtonElement>(
+            'button[aria-label="videoPlayer.playClip"]',
+          )
+          ?.click();
+      });
+      expect(video.paused).toBe(false);
+
+      const sniffCallsBeforeRefresh = fetchMock.mock.calls.filter(([u]) =>
+        String(u).includes("/api/video/"),
+      ).length;
+
+      await act(async () => {
+        root.render(
+          <TooltipProvider>
+            <VideoPlayer
+              recordingId="recording-1"
+              videoUrl="/api/video/recording-1"
+              mediaVersion="v2"
+              videoFormat="mp4"
+              durationMs={120_000}
+            />
+          </TooltipProvider>,
+        );
+        await Promise.resolve();
+      });
+
+      // Must NOT clear src to undefined (mse.mode = "pending") or re-sniff v2
+      // while playback is active.
+      expect(video.paused).toBe(false);
+      expect(video.getAttribute("src")).toContain("media=v1");
+      const sniffCallsAfterRefresh = fetchMock.mock.calls.filter(([u]) =>
+        String(u).includes("/api/video/"),
+      ).length;
+      expect(sniffCallsAfterRefresh).toBe(sniffCallsBeforeRefresh);
+
+      await act(async () => {
+        video.pause();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(video.getAttribute("src")).toContain("media=v2");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    }
+  });
+
   it("resumes playback automatically after one click when a background media refresh aborts play()", async () => {
     act(() => {
       root.render(

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, beforeEach, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { guideScores } from "../../lib/store-report.server";
 import { buildReviewPages, reviewReport } from "../../lib/store-review.server";
@@ -232,6 +232,19 @@ it("links StackEdit’s speed grade to its own test without changing the alterna
   );
   expect(copy?.markdown).toContain("> 2911.545, 2918.482, 2917.441");
   expect(html).not.toContain("couldn’t time every job fairly");
+  // A translated page says the timing was separate in the reader’s language.
+  const french = renderToStaticMarkup(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={await loadDocsMessages("fr-FR")}
+    >
+      <MemoryRouter initialEntries={[review.path]}>
+        <StoreReview {...reviewReport(review)} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(french).not.toContain("timed in separate tests");
   for (const slug of ["typora", "notion"]) {
     const page = await loader({
       params: { slug, locale: undefined },

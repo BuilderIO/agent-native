@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "Das C von MaterialCraft liegt knapp an der Grenze: 51,5, und C beginnt bei 50. Es stammt aus einem neuen Test auf einem Mac mit vier Aufgaben, der einen Test unter Linux mit drei Aufgaben ersetzt. Es zeigt nicht, dass MaterialCraft schneller geworden ist."
     }
   }
 }

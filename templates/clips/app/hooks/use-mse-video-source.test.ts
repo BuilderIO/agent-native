@@ -17,6 +17,9 @@ describe("mseVideoSourceIdentity", () => {
       mseVideoSourceIdentity("/api/video/rec_1?media=7&password=hunter2&t=x"),
     ).toBe(base);
     expect(
+      mseVideoSourceIdentity("/api/video/rec_1?media=7&cb=1700000000000"),
+    ).toBe(base);
+    expect(
       mseVideoSourceIdentity(
         "/api/video/rec_1?media=7&X-Amz-Signature=abc&X-Amz-Expires=60",
       ),

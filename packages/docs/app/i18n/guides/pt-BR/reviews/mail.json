@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
     }
   }
 }

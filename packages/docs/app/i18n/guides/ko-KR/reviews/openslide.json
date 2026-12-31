@@ -441,8 +441,8 @@
       "t": "Open Slide가 내보낸 덱을 PowerPoint에서 열고 SCIENCE 텍스트 상자를 선택해 편집하는 모습"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 세 앱이 비슷했습니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide의 내보내기 기능"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "작업별 5회 · Mac · 2026년 12월 30일"
     }
   }
 }

@@ -511,6 +511,10 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "自架 Immich 4.0.1 顯示虛構的 Coastal Lights 相簿，開啟分享與選項並捲動建立連結表單可查看密碼、到期、元資料、下載與上傳選項，取消後返回相簿且不建立連結"
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "b8109cb57dbc",
+      "t": "每項作業三輪配對測試 · Mac · 2026 年 12 月 27 日"
     }
   }
 }

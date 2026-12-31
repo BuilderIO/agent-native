@@ -561,12 +561,12 @@
       "t": "Univer Sheets 顯示一張虛構的倉庫供應表，並開啟 Quick pivot 面板。切換到 Quick pivot 標籤頁後，會顯示各倉庫與項目的箱數總計，之後畫面回到 Sheet1。"
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "Univer Sheets 鳥類計數表中，在 Pine Ridge 空白的 Annual 儲存格輸入 =SUM(B2:E2)，按下 Enter 計算出 190，點選該儲存格會顯示公式而 190 仍保持顯示，然後刪除即可恢復空白儲存格"
+      "h": "649ee0bfad6d",
+      "t": "在 Univer Sheets 中輸入 =SUM(B2:E2) 會加總 Pine Ridge 四個季節的鳥類計數。全年總計為 190。"
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "Univer Sheets 虛構的 Regional sales 表格中，Region 篩選下拉選單清除選取並僅勾選 West，按下 Confirm 後只剩下三筆 West 訂單，然後 Select All 和 Confirm 恢復全部九筆訂單"
+      "h": "f3572e443ef9",
+      "t": "在 Univer Sheets 中依地區篩選九筆訂單後，剩下三筆 West 訂單。清除篩選即可恢復全部九筆。"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",

@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "مخطط العينة Atomic ومعاينة 3D لمكعب Rounded cube في MaterialCraft. ضبط Base Color على النحاسي ورفع Metalness إلى 1 يحول المكعب الأبيض إلى نحاس معدني لامع بنقش منقط، ويميل العرض ثلاثي الأبعاد لالتقاط الانعكاسات على طول الزوايا، ثم تعود الإعدادات إلى المظهر الأبيض."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "تقدير C الذي حصل عليه MaterialCraft قريب من الحد: 51.5، بينما يبدأ C من 50. وهو ناتج عن اختبار جديد على Mac بأربع مهام، حلّ محل اختبار على Linux بثلاث مهام. ولا يدل على أن MaterialCraft صار أسرع."
     }
   }
 }

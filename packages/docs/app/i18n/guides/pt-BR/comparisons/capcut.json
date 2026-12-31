@@ -477,8 +477,8 @@
       "t": "O FilmCraft serve para **vídeos curtos que você vai concluir sozinho**. Seus fabricantes ainda o chamam de alfa, e linhas do tempo de outros editores não foram transferidas de forma limpa."
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
-      "h": "6481435d618e",
-      "t": "**Arraste pela linha do tempo e a imagem acompanha.** No nosso teste, a edição web do FilmCraft importou material antes de todos os editores, menos o CapCut. Exportar é lento: cerca de dois minutos para um vídeo de um minuto."
+      "h": "97babae67884",
+      "t": "**Arraste pela linha do tempo e a imagem acompanha.** No nosso teste, a edição web do FilmCraft saltou pela edição antes do Shotcut e do Kdenlive. Exportar é lento: cerca de dois minutos para um vídeo de um minuto."
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
       "h": "0fc07982f6e3",
@@ -905,16 +905,28 @@
       "t": "ProVideo Coalition"
     },
     "cmp:capcut:trial.scope": {
-      "h": "6579396a856b",
-      "t": "Tempos medianos de quatro tarefas · 28 de dezembro de 2026"
+      "h": "ee1b6a085834",
+      "t": "Tempos medianos de quatro tarefas · 30 de dezembro de 2026"
     },
     "cmp:capcut:trial.summary": {
-      "h": "27408bcaf6fe",
-      "t": "**CapCut e Concat ficaram próximos.** O CapCut foi o mais rápido ao importar material, saltar entre cenas e exportar. O Concat abriu um projeto primeiro, mas foi o que mais demorou para importar.\n\nA edição web do FilmCraft levou cerca de dois minutos para exportar um vídeo de um minuto, enquanto os outros levaram de 5 a 9 segundos. No Kdenlive e no Shotcut, um salto é lento o bastante para você notar quando procura uma cena.\n\nO CapCut começa na tela inicial e precisa montar o editor. FilmCraft, Shotcut e Kdenlive começam com um editor vazio já aberto. O Concat começa na tela inicial e monta o editor quando um projeto é aberto."
+      "h": "77571a58a48b",
+      "t": "**O CapCut foi o mais rápido ao saltar entre cenas e exportar.** O Concat foi o mais rápido ao importar material, reabriu um projeto recente quase na hora e ficou com a melhor nota de velocidade. Medidos sem miniaturas nem formas de onda salvas, Concat e CapCut ficam ambos com B.\n\nA edição web do FilmCraft levou cerca de dois minutos para exportar um vídeo de um minuto, muito mais que os outros. No Kdenlive e no Shotcut, um salto é lento o bastante para você notar quando procura uma cena.\n\nO CapCut começa na tela inicial e precisa montar o editor. FilmCraft, Shotcut e Kdenlive começam com um editor vazio já aberto. O Concat começa na tela inicial e monta o editor quando um projeto é aberto."
     },
     "cmp:capcut:trial.method": {
-      "h": "9af6f04da8a9",
-      "t": "28 de dezembro de 2026 · Testamos CapCut 10.0.0, Concat 0.2.14, a edição web 0.21.1 do FilmCraft, Shotcut 26.11.15 e Kdenlive 26.12 em um Mac mini com M4 e 16 GB, macOS 26.6.2, com tela de 1920 × 1200 pontos. Cada app fez as mesmas quatro tarefas. Os saltos e a exportação foram feitos três vezes. A abertura e a importação, cinco, porque a abertura do CapCut e a importação do Kdenlive variaram mais de 15%. Depois de cinco rodadas, ainda variavam cerca de 20%. Vale o tempo do meio. Um décimo de segundo por tarefa não conta, e nos saltos um décimo por salto. A ordem dos apps mudava a cada rodada. Refizemos a primeira rodada nos cinco apps: o Concat travou quando o fechamos com a janela de arquivos aberta, o aviso de falha do macOS ficou na tela durante tarefas seguintes e a exportação do Concat tinha usado a taxa de bits errada. Cada app ocupava a largura da tela, cerca de 1918 × 959 pontos. A prévia tinha cerca de 628 × 353 pontos nos quatro apps para Mac e 574 × 323 no FilmCraft, que roda em uma janela do Chrome. A importação termina na última mudança na tela antes de ela ficar parada. CapCut: 25 quadros por segundo, codificação e decodificação por hardware ligadas (padrão), sem arquivos substitutos menores, renderização automática desligada, prévia completa, H.264 1080p a 20 Mbit/s, sem conta conectada. Shotcut: H.264 com o codificador por hardware do Mac a 20 Mbit/s, decodificador por hardware para exportação ligado (vem desligado), sem arquivos substitutos nem redução da prévia, e uma linha do tempo mais alta para a prévia ter o tamanho da do CapCut. Kdenlive: 1080p a 25 quadros por segundo, decodificação por hardware, sem arquivos substitutos, prévia em tamanho total, exportação H.264 por hardware a 20 Mbit/s com som AAC a 192 kbit/s. Concat: definimos a taxa de exportação em 35 Mbit/s, porque os arquivos saem abaixo do número digitado. FilmCraft: o ajuste de codificador por hardware estava ligado, mas a edição web codifica por software em um único núcleo do processador, e por isso a exportação levou cerca de dois minutos. Os arquivos exportados tiveram em média 17,4 Mbit/s no CapCut, 15,8 no Concat, 19 no Shotcut e no Kdenlive e 20 no FilmCraft. A janela de arquivos do FilmCraft abriu na pasta do projeto. Os cliques no menu Arquivo, em Abrir projeto e nas pastas não são cronometrados. Com eles, abrir leva cerca de 2,01 segundos e importar cerca de 2,81, e o FilmCraft ainda ficaria com D."
+      "h": "7b6b49f86559",
+      "t": "30 de dezembro de 2026 · Testamos CapCut 10.0.0, Concat 0.2.14, a edição web 0.21.1 do FilmCraft, Shotcut 26.11.15 e Kdenlive 26.12 em um Mac mini com M4 e 16 GB, macOS 27.2.1, com tela de 1920 × 1080 pontos. Cada app fez as mesmas quatro tarefas. Fizemos cinco rodadas. Uma rodada inteira foi descartada e repetida porque outro agente entrou no Mac. Também descartamos tarefas em que caíram nossas próprias verificações de status, por isso abrir, importar e exportar contam quatro rodadas. Os saltos ganharam três rodadas extras mais tarde naquela noite pelo mesmo motivo e contam cinco. Vale o tempo do meio. Um décimo de segundo por tarefa não conta, e nos saltos um décimo por salto. A ordem dos apps mudava a cada rodada. Cada app ocupava a largura da tela, cerca de 1918 × 959 pontos. A prévia tinha cerca de 628 × 353 pontos no CapCut, no Concat e no Shotcut, 630 × 353 no Kdenlive e 573 × 323 no FilmCraft, que roda em uma janela do Chrome. O ponteiro era levado à barra de menus depois de cada clique ou tecla. Uma tarefa termina quando o resultado está inteiro na tela. O que ainda está carregando ou mudando mantém o relógio correndo. Avisos, dicas, mudanças de cor e redesenhos da janela não. Uma exportação termina quando o arquivo fica pronto. Leitores de IA escolheram cada fim a partir de imagens da tela, sem ver nenhum tempo. CapCut: 25 quadros por segundo, codificação e decodificação por hardware ligadas (padrão), sem arquivos substitutos menores, renderização automática desligada, prévia completa, H.264 1080p a 20 Mbit/s, sem conta conectada. Shotcut: H.264 com o codificador por hardware do Mac a 20 Mbit/s, decodificador por hardware para exportação ligado (vem desligado), sem arquivos substitutos nem redução da prévia, e uma linha do tempo mais alta para a prévia ter o tamanho da do CapCut. Kdenlive: 1080p a 25 quadros por segundo, decodificação por hardware, sem arquivos substitutos, prévia em tamanho total, exportação H.264 por hardware a 20 Mbit/s com som AAC a 192 kbit/s. Concat: definimos a taxa de exportação em 35 Mbit/s, porque os arquivos saem abaixo do número digitado. FilmCraft: o ajuste de codificador por hardware estava ligado, mas a edição web codifica por software em um único núcleo do processador, e por isso a exportação levou cerca de dois minutos. Os arquivos exportados tiveram em média 17,4 Mbit/s no CapCut, 15,8 no Concat, 19 no Shotcut e no Kdenlive e 20 no FilmCraft. O FilmCraft foi aberto pela janela Abrir, porque a lista de recentes se esvazia quando a página é recarregada. Essa janela abriu na pasta do projeto, e os passos para exibi-la não são cronometrados."
+    },
+    "cmp:capcut:trial.gn[CapCut]": {
+      "h": "ea6ede5b3133",
+      "t": "Medimos a reabertura de um projeto depois que o app salvou as miniaturas e formas de onda. Sem elas, CapCut e Concat ficariam ambos com B em velocidade."
+    },
+    "cmp:capcut:trial.gn[Concat]": {
+      "h": "71afde078502",
+      "t": "Por pouco: o Concat fez 89,3 pontos, e um A exige 90. A letra subiu em parte porque mudaram as regras de quando uma tarefa termina e a montagem do teste, então isso não mostra que o Concat ficou mais rápido."
+    },
+    "cmp:capcut:trial.gn[Shotcut]": {
+      "h": "ee4741da34eb",
+      "t": "Por pouco na nota geral: nas análises de FilmCraft, Kdenlive e Shotcut, o Shotcut faz 49,8 pontos, e um C exige 50."
     },
     "cmp:capcut:qa[0][0]": {
       "h": "4fcf0d417f3d",
@@ -997,12 +1009,12 @@
       "t": "**Uma forma confiável de reconectar arquivos de vídeo ausentes.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "Esta letra vem da nossa comparação do CapCut."
+      "h": "a1c52ff8e14d",
+      "t": "Esta letra vem da nossa comparação do CapCut. Medimos a reabertura de um projeto depois que o app salvou as miniaturas e formas de onda. Sem elas, CapCut e Concat ficariam ambos com B em velocidade."
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "Esta letra vem da nossa comparação do CapCut."
+      "h": "17bd1586d8ea",
+      "t": "Esta letra vem da nossa comparação do CapCut. Por pouco: o Concat fez 89,3 pontos, e um A exige 90. A letra subiu em parte porque mudaram as regras de quando uma tarefa termina e a montagem do teste, então isso não mostra que o Concat ficou mais rápido."
     }
   }
 }

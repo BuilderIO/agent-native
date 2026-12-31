@@ -677,8 +677,8 @@
       "t": "Manus はデスクトップのメッセージ ボックスでより速くテキストを入力しました。OpenClaw はより速く画面を切り替えました。どちらのアシスタントがより速く答えるかは測定していません。"
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識し、clear でクリーンなプロンプトに戻ります"
+      "h": "dc225d90d49a",
+      "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識します。"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
       "h": "e04bb99c27b0",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "モデル設定"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "1 台の Mac における作業ごとの中央値時間 · 入力と削除を 5 ラウンド、切り替えを 3 ラウンド · 2026 年 12 月 27 日"
     }
   }
 }
