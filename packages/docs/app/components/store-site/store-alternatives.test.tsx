@@ -1150,6 +1150,11 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
+      assert.include(html, "Only launch took a median of at least one second");
+      assert.include(html, "while the notice was visible");
+      for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
+        assert.include(html, time + " seconds");
+      }
       for (const source of [
         "/issues/448",
         "/issues/444",
@@ -1474,6 +1479,20 @@ it.each([
   },
 );
 
+it.each(DOCS_LOCALES)(
+  "keeps the three meeting apps without speed grades in %s",
+  async (locale) => {
+    const path = sitePathForLocale("/apps/alternatives/granola/", locale);
+    const page = await loader({
+      params: { slug: "granola", locale: locale.toLowerCase() },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + path);
+    const speeds = page.scores?.map((row) => row.performance);
+    expect(speeds).toEqual([null, null, null]);
+  },
+);
+
 it.each([
   [
     "arc",
@@ -1514,6 +1533,13 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+    if (slug === "granola") {
+      assert.include(html, "Nur beim Start erreichte der Median");
+      assert.include(html, "während des Hinweises keinen Klick");
+      for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
+        assert.include(html, time + " Sekunden");
+      }
+    }
   },
 );
 
