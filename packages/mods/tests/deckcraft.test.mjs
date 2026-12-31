@@ -88,7 +88,7 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
   t.after(() => rm(work, { recursive: true, force: true }));
   const env = {
     ...process.env,
-    CARGO_TARGET_DIR: join(work, "target"),
+    CARGO_TARGET_DIR: process.env.CARGO_TARGET_DIR ?? join(work, "target"),
     CARGO_BUILD_JOBS: "4",
     CARGO_TERM_COLOR: "never",
   };
