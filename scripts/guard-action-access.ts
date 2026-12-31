@@ -265,6 +265,29 @@ export function isCheckedSourcePath(relPath: string): boolean {
   );
 }
 
+function lookupPropertySafe(
+  obj: ts.ObjectLiteralExpression,
+  targetName: string,
+): { prop: ts.ObjectLiteralElementLike | null; overriddenBy: ts.Node | null } {
+  let prop: ts.ObjectLiteralElementLike | null = null;
+  let overriddenBy: ts.Node | null = null;
+  for (const element of obj.properties) {
+    if (propertyName(element) === targetName) {
+      prop = element;
+      overriddenBy = null;
+    } else if (
+      prop &&
+      (ts.isSpreadAssignment(element) ||
+        ("name" in element &&
+          element.name &&
+          ts.isComputedPropertyName(element.name)))
+    ) {
+      overriddenBy = element;
+    }
+  }
+  return { prop, overriddenBy };
+}
+
 export function findActionAccessProblems(
   file: string,
   source: string,
@@ -300,47 +323,76 @@ export function findActionAccessProblems(
         if (!opted) {
           const options = node.arguments.at(0);
           const literal = options ? unwrapObjectLiteral(options) : null;
-          const accessProp = literal?.properties.find(
-            (prop) => propertyName(prop) === "access",
-          );
-          const accessExpr = accessProp ? optionValue(accessProp) : null;
-          if (!accessExpr || !hasValue(accessExpr, sourceFile)) {
-            findings.push({ file, line, problem: "missing-action-access" });
+          const accessLookup = literal
+            ? lookupPropertySafe(literal, "access")
+            : { prop: null, overriddenBy: null };
+          if (accessLookup.overriddenBy) {
+            findings.push({
+              file,
+              line: lineOf(accessLookup.overriddenBy),
+              problem: "invalid-access-scope",
+            });
           } else {
-            const accessObj = resolveObjectLiteral(accessExpr, sourceFile);
-            if (!accessObj) {
-              findings.push({
-                file,
-                line: lineOf(accessExpr),
-                problem: "invalid-access-scope",
-              });
+            const accessProp = accessLookup.prop;
+            const accessExpr = accessProp ? optionValue(accessProp) : null;
+            if (!accessExpr || !hasValue(accessExpr, sourceFile)) {
+              findings.push({ file, line, problem: "missing-action-access" });
             } else {
-              const scopeProp = accessObj.properties.find(
-                (prop) => propertyName(prop) === "scope",
-              );
-              const scopeExpr = scopeProp ? optionValue(scopeProp) : null;
-              const scopeVal = scopeExpr
-                ? staticString(scopeExpr, sourceFile)
-                : null;
-              if (scopeVal === null || !VALID_SCOPES.has(scopeVal)) {
+              const accessObj = resolveObjectLiteral(accessExpr, sourceFile);
+              if (!accessObj) {
                 findings.push({
                   file,
-                  line: scopeProp ? lineOf(scopeProp) : lineOf(accessExpr),
+                  line: lineOf(accessExpr),
                   problem: "invalid-access-scope",
                 });
-              } else if (scopeVal === "resource") {
-                const resourceProp = accessObj.properties.find(
-                  (prop) => propertyName(prop) === "resource",
-                );
-                const resourceExpr = resourceProp
-                  ? optionValue(resourceProp)
-                  : null;
-                if (!resourceExpr || !hasValue(resourceExpr, sourceFile)) {
+              } else {
+                const scopeLookup = lookupPropertySafe(accessObj, "scope");
+                if (scopeLookup.overriddenBy) {
                   findings.push({
                     file,
-                    line: scopeProp ? lineOf(scopeProp) : line,
-                    problem: "missing-resource-config",
+                    line: lineOf(scopeLookup.overriddenBy),
+                    problem: "invalid-access-scope",
                   });
+                } else {
+                  const scopeProp = scopeLookup.prop;
+                  const scopeExpr = scopeProp ? optionValue(scopeProp) : null;
+                  const scopeVal = scopeExpr
+                    ? staticString(scopeExpr, sourceFile)
+                    : null;
+                  if (scopeVal === null || !VALID_SCOPES.has(scopeVal)) {
+                    findings.push({
+                      file,
+                      line: scopeProp ? lineOf(scopeProp) : lineOf(accessExpr),
+                      problem: "invalid-access-scope",
+                    });
+                  } else if (scopeVal === "resource") {
+                    const resourceLookup = lookupPropertySafe(
+                      accessObj,
+                      "resource",
+                    );
+                    if (resourceLookup.overriddenBy) {
+                      findings.push({
+                        file,
+                        line: lineOf(resourceLookup.overriddenBy),
+                        problem: "missing-resource-config",
+                      });
+                    } else {
+                      const resourceProp = resourceLookup.prop;
+                      const resourceExpr = resourceProp
+                        ? optionValue(resourceProp)
+                        : null;
+                      if (
+                        !resourceExpr ||
+                        !hasValue(resourceExpr, sourceFile)
+                      ) {
+                        findings.push({
+                          file,
+                          line: scopeProp ? lineOf(scopeProp) : line,
+                          problem: "missing-resource-config",
+                        });
+                      }
+                    }
+                  }
                 }
               }
             }

@@ -121,6 +121,22 @@ void describe("action access guard", () => {
     ]);
   });
 
+  void it("fails closed when later spreads or computed keys can override access, scope, or resource", () => {
+    const source = [
+      'export const a = defineAction({ access: { scope: "org" }, ...sharedOptions, run });',
+      'export const b = defineAction({ ...sharedOptions, access: { scope: "org" }, run });',
+      'export const c = defineAction({ access: { scope: "org" }, [dynamicKey]: undefined, run });',
+      'export const d = defineAction({ access: { scope: "org", ...overrides }, run });',
+      'export const e = defineAction({ access: { scope: "resource", resource: { type: "form", idFrom: "id", level: "editor" }, ...overrides }, run });',
+    ].join("\n");
+    assert.deepEqual(flagged(source), [
+      "1: invalid-access-scope",
+      "3: invalid-access-scope",
+      "4: invalid-access-scope",
+      "5: invalid-access-scope",
+    ]);
+  });
+
   void it("scopes paths like other action guards", () => {
     assert.equal(isCheckedSourcePath("templates/forms/actions/x.ts"), true);
     assert.equal(
