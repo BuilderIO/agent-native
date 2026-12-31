@@ -6,7 +6,10 @@ import {
   resetAppConfigForTests,
 } from "../app-config/index.js";
 import type { DbExec } from "./client.js";
-import { ensureAppSchema } from "./ensure-app-schema.js";
+import {
+  assertNoUnmigratedPublicTables,
+  ensureAppSchema,
+} from "./ensure-app-schema.js";
 
 function toDollarParams(sql: string): string {
   let n = 0;
@@ -55,9 +58,9 @@ describe("ensureAppSchema", () => {
     }
   });
 
-  it("skips CREATE SCHEMA when the schema already exists and current_user has USAGE", async () => {
+  it("skips CREATE SCHEMA when the schema already exists and current_user has USAGE and CREATE", async () => {
     const execute = vi.fn(async () => ({
-      rows: [{ nspname: "app_crm", can_use: true }],
+      rows: [{ nspname: "app_crm", can_use: true, can_create: true }],
       rowsAffected: 0,
     }));
     await expect(ensureAppSchema({ execute }, "app_crm")).resolves.toBe(
@@ -66,14 +69,22 @@ describe("ensureAppSchema", () => {
     expect(execute).toHaveBeenCalledTimes(1);
   });
 
-  it("throws actionable guidance when schema exists without USAGE privilege", async () => {
-    const execute = vi.fn(async () => ({
-      rows: [{ nspname: "app_crm", can_use: false }],
+  it("throws actionable guidance when schema exists without USAGE or CREATE privilege", async () => {
+    const noUsage = vi.fn(async () => ({
+      rows: [{ nspname: "app_crm", can_use: false, can_create: true }],
       rowsAffected: 0,
     }));
-    await expect(ensureAppSchema({ execute }, "app_crm")).rejects.toThrow(
-      /GRANT USAGE, CREATE ON SCHEMA "app_crm"/,
-    );
+    await expect(
+      ensureAppSchema({ execute: noUsage }, "app_crm"),
+    ).rejects.toThrow(/USAGE.*GRANT USAGE, CREATE ON SCHEMA "app_crm"/);
+
+    const noCreate = vi.fn(async () => ({
+      rows: [{ nspname: "app_crm", can_use: true, can_create: false }],
+      rowsAffected: 0,
+    }));
+    await expect(
+      ensureAppSchema({ execute: noCreate }, "app_crm"),
+    ).rejects.toThrow(/CREATE.*GRANT USAGE, CREATE ON SCHEMA "app_crm"/);
   });
 
   it("refuses to create a schema from betaSchemaOwner=production preview runtime", async () => {
@@ -98,5 +109,42 @@ describe("ensureAppSchema", () => {
     await expect(ensureAppSchema({ execute }, "app_billing")).rejects.toThrow(
       /CREATE SCHEMA IF NOT EXISTS "app_billing"; GRANT USAGE, CREATE ON SCHEMA "app_billing"/,
     );
+  });
+});
+
+describe("assertNoUnmigratedPublicTables", () => {
+  it("throws when public base table has rows and dedicated app table is missing or empty", async () => {
+    const { pg, exec } = await createPgliteExec();
+    try {
+      await pg.exec(
+        "CREATE SCHEMA app_crm; CREATE TABLE public.deals (id TEXT PRIMARY KEY); INSERT INTO public.deals VALUES ('d1');",
+      );
+      await expect(
+        assertNoUnmigratedPublicTables(exec, "app_crm", ["deals"]),
+      ).rejects.toThrow(
+        /agent-native db-move-schema --to app_crm --tables deals/,
+      );
+
+      await pg.exec("CREATE TABLE app_crm.deals (id TEXT PRIMARY KEY);");
+      await expect(
+        assertNoUnmigratedPublicTables(exec, "app_crm", ["deals"]),
+      ).rejects.toThrow(/deals/);
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it("allows migrated tables and public compatibility views", async () => {
+    const { pg, exec } = await createPgliteExec();
+    try {
+      await pg.exec(
+        "CREATE SCHEMA app_crm; CREATE TABLE app_crm.deals (id TEXT PRIMARY KEY); INSERT INTO app_crm.deals VALUES ('d1'); CREATE VIEW public.deals AS SELECT * FROM app_crm.deals;",
+      );
+      await expect(
+        assertNoUnmigratedPublicTables(exec, "app_crm", ["deals"]),
+      ).resolves.toBeUndefined();
+    } finally {
+      await pg.close();
+    }
   });
 });

@@ -1,3 +1,5 @@
+export { scopeCollabDocId } from "./doc-scope.js";
+
 export {
   loadYDocState,
   loadYDocVersion,

@@ -10,6 +10,9 @@ import {
   isValidDbSchemaName,
   quoteQualifiedTable,
 } from "../db/schema-name.js";
+import { SCHEMA_SNAPSHOT } from "../db/schema-snapshot.generated.js";
+
+const CORE_PUBLIC_TABLES: ReadonlySet<string> = new Set(SCHEMA_SNAPSHOT.tables);
 
 /**
  * Release-time indexes for the sharing access filters.
@@ -146,6 +149,13 @@ export async function ensureSharingAccessIndexes(
       : DEFAULT_DB_SCHEMA;
     if (!isValidDbSchemaName(schema)) continue;
     const table = String(row.table_name);
+    if (
+      isDedicatedAppDbSchema(activeSchema) &&
+      schema === DEFAULT_DB_SCHEMA &&
+      !CORE_PUBLIC_TABLES.has(table)
+    ) {
+      continue;
+    }
     const key = `${schema}.${table}`;
     const entry = columnsByTable.get(key) ?? {
       schema,
