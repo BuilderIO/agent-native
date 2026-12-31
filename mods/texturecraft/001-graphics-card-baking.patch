@@ -970,7 +970,7 @@ index d307253..1b91e9f 100644
          let bvh = Bvh::new(&mesh);
          let meshes = [TraceMesh { mesh: &mesh, bvh: &bvh, keys: &[], backface_culling: &[] }];
 diff --git a/crates/render/src/gpu_bake/gpu_scene.rs b/crates/render/src/gpu_bake/gpu_scene.rs
-index fde1b1e..ff85f4d 100644
+index fde1b1e..f489e76 100644
 --- a/crates/render/src/gpu_bake/gpu_scene.rs
 +++ b/crates/render/src/gpu_bake/gpu_scene.rs
 @@ -1,10 +1,14 @@
@@ -1126,7 +1126,7 @@ index fde1b1e..ff85f4d 100644
              gpu.queue.write_buffer(&buffers.items, 0, items);
              gpu.queue.write_buffer(&buffers.params, 0, &blocks);
              let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("tc_bake") });
-@@ -133,16 +203,30 @@ impl GpuScene<'_> {
+@@ -133,16 +203,31 @@ impl GpuScene<'_> {
              }
              encoder.copy_buffer_to_buffer(&buffers.results, 0, &buffers.staging, 0, out_bytes);
              gpu.queue.submit([encoder.finish()]);
@@ -1155,7 +1155,8 @@ index fde1b1e..ff85f4d 100644
 +        {
 +            let ((), failure) = crate::gpu_trace::watched(device, "GPU baking: dispatch", submit);
 +            let mapped = super::web_baker::mapped(device, slice, cancel).await;
-+            if matches!(mapped, Err(BakeError::Cancelled)) {
++            // A stuck card doesn't answer the error scopes either
++            if matches!(mapped, Err(BakeError::Cancelled)) || mapped.is_err() && !super::raytracing_available() {
 +                return mapped;
 +            }
 +            super::web_baker::succeeded(unallocated, cancel).await?;
@@ -1166,7 +1167,7 @@ index fde1b1e..ff85f4d 100644
          let data = slice.get_mapped_range().map_err(err)?;
          let out = bytemuck::try_cast_slice::<u8, [u32; 4]>(&data).map(read).map_err(err);
          drop(data);
-@@ -156,14 +240,14 @@ fn row(v: Vec3, w: u32) -> [u32; 4] {
+@@ -156,14 +241,14 @@ fn row(v: Vec3, w: u32) -> [u32; 4] {
      [v.x.to_bits(), v.y.to_bits(), v.z.to_bits(), w]
  }
  
@@ -1184,7 +1185,7 @@ index fde1b1e..ff85f4d 100644
          let batch = self.batch_items(size_of::<Ray>(), 1)?;
          let mut hits = Vec::new();
          hits.try_reserve_exact(rays.len()).map_err(err)?;
-@@ -174,13 +258,14 @@ impl RayScene for GpuScene<'_> {
+@@ -174,13 +259,14 @@ impl RayScene for GpuScene<'_> {
                  destination.par_iter_mut().zip(out).for_each(|(hit, &[t, u, v, tri])| {
                      *hit = (tri != NONE).then(|| Hit { t: f32::from_bits(t), tri, u: f32::from_bits(u), v: f32::from_bits(v) });
                  });
@@ -1201,7 +1202,7 @@ index fde1b1e..ff85f4d 100644
          let mut results = vec![Vec::new(); passes.len()];
          if passes.is_empty() || queries.is_empty() {
              return Ok(results);
-@@ -221,7 +306,7 @@ impl RayScene for GpuScene<'_> {
+@@ -221,7 +307,7 @@ impl RayScene for GpuScene<'_> {
                  DispatchPass { params, items_per_dispatch: RAYS_PER_DISPATCH / h.rays.max(1) as usize, items_per_group: (WORKGROUP / lanes) as usize }
              })
              .collect();
@@ -1210,7 +1211,7 @@ index fde1b1e..ff85f4d 100644
          let batch = self.batch_items(size_of::<[[u32; 4]; 4]>(), passes.len())?;
          for output in &mut results {
              output.try_reserve_exact(queries.len()).map_err(err)?;
-@@ -240,9 +325,48 @@ impl RayScene for GpuScene<'_> {
+@@ -240,9 +326,48 @@ impl RayScene for GpuScene<'_> {
                  for (output, rows) in results.iter_mut().zip(out.chunks_exact(chunk.len())) {
                      output.extend_from_slice(bytemuck::cast_slice(rows));
                  }
@@ -1262,10 +1263,10 @@ index fde1b1e..ff85f4d 100644
 +}
 diff --git a/crates/render/src/gpu_bake/web_baker.rs b/crates/render/src/gpu_bake/web_baker.rs
 new file mode 100644
-index 0000000..7987490
+index 0000000..bec5841
 --- /dev/null
 +++ b/crates/render/src/gpu_bake/web_baker.rs
-@@ -0,0 +1,210 @@
+@@ -0,0 +1,216 @@
 +use super::{BakeDevice, GpuScene, err, unsupported_adapter};
 +use std::future::Future;
 +use std::pin::pin;
@@ -1316,7 +1317,7 @@ index 0000000..7987490
 +        device.as_ref().filter(|device| !device.lost.load(Relaxed)).map(|device| device.gpu.clone())
 +    }
 +
-+    async fn gpu(&self) -> Result<Arc<BakeDevice>, BakeError> {
++    async fn gpu(&self, cancel: &AtomicBool) -> Result<Arc<BakeDevice>, BakeError> {
 +        if !raytracing_available() {
 +            return Err(err("this page's graphics card can't bake"));
 +        }
@@ -1324,8 +1325,13 @@ index 0000000..7987490
 +            return Ok(gpu);
 +        }
 +
-+        let device = create().await?;
-+        // Another bake may have made one in the meantime
++        let device = create(cancel).await?;
++        // Another bake may have found the card stuck in the meantime
++        if !raytracing_available() {
++            device.gpu.device.destroy();
++            return Err(err("the graphics card stopped answering"));
++        }
++        // Or made a device of its own
 +        if let Some(gpu) = self.ready() {
 +            device.gpu.device.destroy();
 +            return Ok(gpu);
@@ -1337,12 +1343,13 @@ index 0000000..7987490
 +    }
 +}
 +
-+async fn create() -> Result<Device, BakeError> {
++async fn create(cancel: &AtomicBool) -> Result<Device, BakeError> {
 +    let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
 +    descriptor.backends = wgpu::Backends::BROWSER_WEBGPU;
 +    let instance = wgpu::Instance::new(descriptor);
 +    let options = wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, ..Default::default() };
-+    let adapter = answered(instance.request_adapter(&options), DEVICE_TICKS, None).await?.map_err(|error| err(format!("no WebGPU adapter: {error}")))?;
++    let adapter =
++        answered(instance.request_adapter(&options), DEVICE_TICKS, Some(cancel)).await?.map_err(|error| err(format!("no WebGPU adapter: {error}")))?;
 +    let (info, limits) = (adapter.get_info(), adapter.limits());
 +    if let Some(reason) = unsupported_adapter(info.device_type, adapter.get_downlevel_capabilities().flags, &limits) {
 +        AVAILABLE.store(false, Relaxed);
@@ -1351,7 +1358,7 @@ index 0000000..7987490
 +
 +    let descriptor = wgpu::DeviceDescriptor { label: Some("tc_bake"), required_limits: limits, ..Default::default() };
 +    let (device, queue) =
-+        answered(adapter.request_device(&descriptor), DEVICE_TICKS, None).await?.map_err(|error| err(format!("no WebGPU device: {error}")))?;
++        answered(adapter.request_device(&descriptor), DEVICE_TICKS, Some(cancel)).await?.map_err(|error| err(format!("no WebGPU device: {error}")))?;
 +    let lost = Arc::<AtomicBool>::default();
 +    let flag = lost.clone();
 +    device.set_device_lost_callback(move |_, _| flag.store(true, Relaxed));
@@ -1359,7 +1366,7 @@ index 0000000..7987490
 +
 +    let name = if info.name.is_empty() { "WebGPU".to_owned() } else { info.name };
 +    let (gpu, failure) = crate::gpu_trace::watched(&device, "GPU baking: pipelines", || BakeDevice::from_device(device.clone(), queue, name));
-+    let compiled = succeeded(failure, None).await.and_then(|()| gpu.map_err(BakeError::Tracer));
++    let compiled = succeeded(failure, Some(cancel)).await.and_then(|()| gpu.map_err(BakeError::Tracer));
 +    match compiled {
 +        // A lost device answers no error scope
 +        Ok(_) if lost.load(Relaxed) => Err(err("the graphics card was lost")),
@@ -1463,7 +1470,7 @@ index 0000000..7987490
 +        progress: &'a Progress,
 +    ) -> BakeFuture<'s, Result<Box<dyn RayScene + 'a>, BakeError>> {
 +        Box::pin(async move {
-+            let gpu = self.gpu().await?;
++            let gpu = self.gpu(&progress.cancel).await?;
 +            if progress.cancel.load(Relaxed) {
 +                return Err(BakeError::Cancelled);
 +            }
