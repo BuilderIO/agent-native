@@ -594,7 +594,10 @@ export interface AuthOptions {
   renderResetPasswordPage?: (
     props: ResetPasswordPageProps,
   ) => string | undefined;
-  /** Sign-in heading for the page a signed-out visitor asked for. */
+  /**
+   * Replaces the sign-in page's title and subtitle, by locale, for the page a
+   * signed-out visitor asked for.
+   */
   signInDestinationCopy?: OnboardingHtmlOptions["signInDestinationCopy"];
   rootAuth?: boolean;
   googleOnly?: boolean;

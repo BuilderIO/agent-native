@@ -74,6 +74,7 @@ import {
   getChatGptSignInClientId,
   hasChatGptSignInCredentials,
 } from "./social-sign-in-providers.js";
+import { signInDestinationPath } from "./ui-return.js";
 function hasGoogleOAuth(): boolean {
   return hasGoogleSignInCredentials();
 }
@@ -1141,9 +1142,10 @@ export interface OnboardingHtmlOptions {
   authHeadHtml?: string;
   /**
    * Heading and subtitle by locale for the page the visitor returns to after
-   * sign-in, in place of the welcome heading. `path` is a validated same-origin
-   * path without the app's base path. Fixed copy only: the sign-in document is
-   * cached for everyone, so nothing in it may come from the path itself.
+   * sign-in, in place of the welcome heading. `path` is a validated path in
+   * this app, or in its UI on a trusted origin, without the app's base path.
+   * Fixed copy only: the sign-in document is cached for everyone, so nothing in
+   * it may come from the path itself.
    */
   signInDestinationCopy?: (
     path: string,
@@ -1241,7 +1243,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     homePath: appHomePath,
   }).resumeHref;
   const destinationCopy = opts.signInDestinationCopy?.(
-    initialResumeHref.slice(appBasePath.length) || "/",
+    signInDestinationPath(initialResumeHref, appBasePath),
   );
   const workspaceRuntime = isWorkspaceRuntime();
   const trackingApp =

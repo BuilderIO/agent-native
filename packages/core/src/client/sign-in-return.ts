@@ -40,15 +40,20 @@ function uiReturnRoute(base: string, uiReturnUrl: string): string {
 /**
  * Sign-in on a server that does not serve this UI. The server's journey only
  * resumes at its own paths, so the continuation is its UI-return route, which
- * forwards to `uiReturnUrl`. A continuation too long to carry falls back to
- * the UI origin's root rather than the server's home.
+ * forwards to `uiReturnUrl`. A URL too long to carry falls back to the same page
+ * without its query and hash, then to the UI origin's root rather than the
+ * server's home.
  */
 export function serverSignInHref(base: string, uiReturnUrl: string): string {
   const serverBasePath = new URL(base).pathname.replace(/\/+$/, "");
   const continuationFor = (target: string) =>
     encodeContinuation(uiReturnRoute(base, target), serverBasePath);
+  const pageOnly = new URL(uiReturnUrl);
+  pageOnly.search = "";
+  pageOnly.hash = "";
   const token =
     continuationFor(uiReturnUrl) ||
+    continuationFor(pageOnly.href) ||
     continuationFor(new URL(appPath("/") || "/", uiReturnUrl).href);
   return `${base}${SIGN_IN_ENTRY_PATH}${
     token ? `?${SIGN_IN_CONTINUATION_PARAM}=${token}` : ""
