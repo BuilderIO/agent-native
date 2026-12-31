@@ -640,7 +640,9 @@ function FeedbackPanel({
             {english ? copy.share : t("gradePreview.share")}
           </p>
         ) : (
-          <p className={line}>{explanation ?? fewReportsText}</p>
+          <p className={line}>
+            {(explanation && translate(explanation)) ?? fewReportsText}
+          </p>
         )}
       </div>
     </>
