@@ -4928,7 +4928,7 @@ const ptBR = {
     retimingMonth:
       "Estamos cronometrando novamente a troca de mês nesses dois calendários. As notas de velocidade não mudaram.",
     retimingSlides:
-      "Estamos cronometrando novamente como esses três apps de slides abrem apresentações, substituem imagens e exportam PDFs, então as notas de velocidade podem mudar.",
+      "Cronometramos novamente esses três apps de slides em 30 de dezembro, mas poucas tarefas levaram um segundo ou mais, e não deu para dar notas a essa rodada. Estas notas de velocidade são de 26 de dezembro, dependem em parte de como a abertura de uma apresentação é cronometrada e podem mudar após um novo teste.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

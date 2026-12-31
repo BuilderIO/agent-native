@@ -4862,7 +4862,7 @@ const enUS = {
     retimingMonth:
       "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
     retimingSlides:
-      "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
+      "We retimed these three slide apps on December 30, but too few jobs took a second or more to grade that run. These speed grades are from December 26, depend partly on how opening a deck is timed, and may change after a further test.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

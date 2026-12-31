@@ -780,7 +780,7 @@ export const retimings = {
   slides: {
     apps: ["Pitch", "Open Slide", "DeckCraft"],
     textKey: "speed.retimingSlides",
-    note: "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
+    note: "We retimed these three slide apps on December 30, but too few jobs took a second or more to grade that run. These speed grades are from December 26, depend partly on how opening a deck is timed, and may change after a further test.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;
