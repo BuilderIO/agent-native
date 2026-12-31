@@ -441,6 +441,108 @@ describe("get-recording-player-data view count", () => {
     expect(result.transcript).toBeNull();
   });
 
+  it("redacts other viewers' reaction emails and email-derived names for public viewers", async () => {
+    const reactionRows = [
+      {
+        id: "rx-other-email-name",
+        emoji: "👍",
+        videoTimestampMs: 1000,
+        viewerEmail: "alice@example.com",
+        viewerName: "alice@example.com",
+        createdAt: "2026-12-30T00:00:00.000Z",
+      },
+      {
+        id: "rx-other-safe-name",
+        emoji: "❤️",
+        videoTimestampMs: 2000,
+        viewerEmail: "bob@example.com",
+        viewerName: "Bobby Tables",
+        createdAt: "2026-12-30T00:01:00.000Z",
+      },
+      {
+        id: "rx-self",
+        emoji: "🎉",
+        videoTimestampMs: 3000,
+        viewerEmail: "viewer@example.com",
+        viewerName: "viewer@example.com",
+        createdAt: "2026-12-30T00:02:00.000Z",
+      },
+    ];
+    mockPlayerQuery.build = () => {
+      let table: unknown = null;
+      const query: Record<string, unknown> = {};
+      query.from = (t: unknown) => {
+        table = t;
+        return query;
+      };
+      query.where = () => query;
+      query.orderBy = async () =>
+        table &&
+        typeof table === "object" &&
+        "recordingId" in table &&
+        table.recordingId === "recordingReactions.recordingId"
+          ? reactionRows
+          : [];
+      query.limit = async () => [];
+      return query;
+    };
+    mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        id: "rec-1",
+        visibility: "public",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        videoUrl: "/api/video/rec-1",
+        durationMs: 3000,
+        enableReactions: true,
+      },
+    });
+    const publicResult = await action.run(
+      { recordingId: "rec-1" },
+      { userEmail: "viewer@example.com" } as never,
+    );
+    expect(publicResult.reactions).toEqual([
+      expect.objectContaining({
+        id: "rx-other-email-name",
+        viewerEmail: null,
+        viewerName: null,
+      }),
+      expect.objectContaining({
+        id: "rx-other-safe-name",
+        viewerEmail: null,
+        viewerName: "Bobby Tables",
+      }),
+      expect.objectContaining({
+        id: "rx-self",
+        viewerEmail: "viewer@example.com",
+        viewerName: "viewer@example.com",
+      }),
+    ]);
+
+    mockResolveAccess.mockResolvedValue({
+      role: "owner",
+      resource: {
+        id: "rec-1",
+        visibility: "public",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        videoUrl: "/api/video/rec-1",
+        durationMs: 3000,
+        enableReactions: true,
+      },
+    });
+    const ownerResult = await action.run(
+      { recordingId: "rec-1" },
+      { userEmail: "owner@example.com" } as never,
+    );
+    expect(ownerResult.reactions[0]).toMatchObject({
+      viewerEmail: "alice@example.com",
+      viewerName: "alice@example.com",
+    });
+  });
+
   it.each(["viewer", "editor", "owner"])(
     "uses the correct playback timeline for a signed-in %s",
     async (role) => {

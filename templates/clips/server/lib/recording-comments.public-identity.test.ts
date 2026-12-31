@@ -1,10 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockReactors = vi.hoisted(() => vi.fn());
+const mockGetUserProfiles = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/review", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/review")>()),
   listReviewCommentReactors: (...args: unknown[]) => mockReactors(...args),
+}));
+
+vi.mock("@agent-native/core/user-profile/server", () => ({
+  getUserProfiles: (...args: unknown[]) => mockGetUserProfiles(...args),
 }));
 
 import { toRecordingCommentRows } from "./recording-comments";
@@ -45,6 +50,28 @@ describe("toRecordingCommentRows public identity redaction", () => {
     vi.clearAllMocks();
     mockReactors.mockResolvedValue({
       "comment-1": { "👍": ["reactor@example.com"] },
+    });
+    mockGetUserProfiles.mockResolvedValue(new Map());
+  });
+
+  it("preserves a safe profile display name while still redacting authorEmail", async () => {
+    mockGetUserProfiles.mockResolvedValue(
+      new Map([
+        [
+          "pat.lee@example.com",
+          { email: "pat.lee@example.com", name: "Patricia Lee" },
+        ],
+      ]),
+    );
+    const rows = await toRecordingCommentRows(comments as never, {
+      role: "viewer",
+      visibility: "public",
+      userEmail: null,
+    });
+    expect(mockGetUserProfiles).toHaveBeenCalledWith(["pat.lee@example.com"]);
+    expect(rows[0]).toMatchObject({
+      authorEmail: null,
+      authorName: "Patricia Lee",
     });
   });
 
