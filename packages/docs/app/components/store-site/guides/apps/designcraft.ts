@@ -36,7 +36,7 @@ export const designcraft: AppGuide = {
       "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
-      "**Save before reloading the web app.** You can lose unsaved edits.",
+      "**Save your layout yourself.** The version Agent-Native installs brings unsaved edits back after a reload or a crash, but doesn’t save the file for you.",
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
       "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
       "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
@@ -328,7 +328,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "**Unsaved edits are lost in the app available here**, and one user reported a long document that opened but wouldn’t save.",
+      "**The version Agent-Native installs brings unsaved edits back after a reload or a crash**, but doesn’t save the file for you. One user reported a long document that opened but wouldn’t save.",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],

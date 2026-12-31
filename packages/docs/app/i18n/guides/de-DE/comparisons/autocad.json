@@ -157,8 +157,8 @@
       "t": "**Es befindet sich noch in der Pre-Alpha-Phase und erschien erstmals im Oktober 2026.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen und hat kein autosave, sodass das Schließen des Tabs ungespeicherte Arbeit verlieren kann."
+      "h": "66cd263de147",
+      "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen. Sie stellt ungespeicherte Arbeit nach einem geschlossenen Tab oder einem Absturz wieder her, speichert dein DXF aber nicht für dich."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -609,8 +609,8 @@
       "t": "**CADCraft in Agent-Native kann DWG nicht öffnen oder verlinkte Zeichnungen laden.** CADCrafts eigene Desktop-App unterstützt beides, aber das Speichern einer DWG kann Objekte verwerfen.\n\nQCAD erfordert Professional für DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Blattansichtsfenster und verlinkte Zeichnungen. Diese fünf Werkzeuge fehlen in QCAD Community.\n\nFür einfache 2D-Pläne beginnen Sie mit Layern, Blöcken, Fangfunktionen und DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**Behalte AutoCAD, wenn Kunden bearbeitbare DWGs erwarten**, du in 3D modellierst oder Blätter über Zeichnungen verwaltest. Selbst ein DXF, das richtig aussieht, kann mit geänderten Einheiten, zusätzlichen Ebenen oder fehlenden Seiten-Tabs zurückkommen.\n\nProbiere CADCraft für persönliche 2D-Pläne, die nicht nach AutoCAD zurückmüssen. DXF-Dateien sind der Weg hinein aus einem Browser, und das Schließen eines Tabs kann ungespeicherte Bearbeitungen verlieren, weil es kein autosave gibt.\n\nProbiere LibreCAD für DXF-Arbeit auf einem einzigen Blatt, besonders wenn du Symbole wiederverwendest oder ein skaliertes PDF brauchst. Ein leeres Layout ersetzte in unserem Plan beide benannten Blätter.\n\nProbiere QCAD Community für Tastatur-Entwerfen, wenn dein Team DXF 2000 akzeptiert. Beide Blätter in unserem gespeicherten DXF verloren ihre Planbilder."
+      "h": "ae69209373fc",
+      "t": "**Behalte AutoCAD, wenn Kunden bearbeitbare DWGs erwarten**, du in 3D modellierst oder Blätter über Zeichnungen verwaltest. Selbst ein DXF, das richtig aussieht, kann mit geänderten Einheiten, zusätzlichen Ebenen oder fehlenden Seiten-Tabs zurückkommen.\n\nProbiere CADCraft für persönliche 2D-Pläne, die nicht nach AutoCAD zurückmüssen. DXF-Dateien sind der Weg hinein aus einem Browser. Ungespeicherte Bearbeitungen kommen nach einem geschlossenen Tab oder einem Absturz zurück, aber du speicherst das DXF selbst.\n\nProbiere LibreCAD für DXF-Arbeit auf einem einzigen Blatt, besonders wenn du Symbole wiederverwendest oder ein skaliertes PDF brauchst. Ein leeres Layout ersetzte in unserem Plan beide benannten Blätter.\n\nProbiere QCAD Community für Tastatur-Entwerfen, wenn dein Team DXF 2000 akzeptiert. Beide Blätter in unserem gespeicherten DXF verloren ihre Planbilder."
     },
     "cmp:autocad:method": {
       "h": "48907c18778f",

@@ -73,8 +73,8 @@
       "t": "**Exportación rápida a PDF.** Tras una corrección, pudimos volver a revisar un libro entero en unos segundos."
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**Guarda antes de recargar la app web.** Puedes perder las ediciones no guardadas."
+      "h": "aadc90cc21d9",
+      "t": "**Guarda tu diseño tú mismo.** La versión que instala Agent-Native recupera las ediciones no guardadas tras una recarga o un cierre inesperado, pero no guarda el archivo por ti."
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
@@ -309,8 +309,8 @@
       "t": "¿DesignCraft guarda mi trabajo de forma fiable?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**Las ediciones no guardadas se pierden en la app disponible aquí**, y un usuario informó de un documento largo que se abría pero no se guardaba."
+      "h": "6c4cf7fcd78b",
+      "t": "**La versión que instala Agent-Native recupera las ediciones no guardadas tras una recarga o un cierre inesperado**, pero no guarda el archivo por ti. Un usuario informó de un documento largo que se abría pero no se guardaba."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",

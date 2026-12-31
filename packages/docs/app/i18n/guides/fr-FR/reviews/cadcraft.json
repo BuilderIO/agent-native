@@ -41,8 +41,8 @@
       "t": "**Gardez AutoCAD si vous gérez des feuilles réparties sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose pas du Gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour regrouper les fichiers liés.\n\nLa version que vous installez ici ne peut pas ouvrir de fichiers DWG ni joindre de dessins liés. La propre application de bureau de CADCraft prend en charge les deux, mais l’enregistrement d’un DWG peut omettre des objets."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**Envisagez CADCraft pour des plans 2D personnels qui n'ont pas besoin de revenir dans AutoCAD.** Vous pouvez modifier un DXF et envoyer un PDF à imprimer.\n\nLa version précoce qu'Agent-Native installe ne peut pas ouvrir les DWG ni joindre des dessins liés. Il n'y a aucune sauvegarde automatique, donc fermer un onglet peut perdre des modifications non enregistrées.\n\n**Gardez AutoCAD pour des DWG clients, la modélisation 3D ou des jeux de feuilles multi-dessins.** CADCraft présente des lacunes dans la prise en charge de Visual LISP et ne peut pas importer les styles de tracé binaires d'AutoCAD."
+      "h": "7b40f5eb02ee",
+      "t": "**Envisagez CADCraft pour des plans 2D personnels qui n'ont pas besoin de revenir dans AutoCAD.** Vous pouvez modifier un DXF et envoyer un PDF à imprimer.\n\nLa version précoce qu'Agent-Native installe ne peut pas ouvrir les DWG ni joindre des dessins liés. Elle récupère les modifications non enregistrées après la fermeture d'un onglet ou un plantage, mais n'enregistre pas votre DXF à votre place.\n\n**Gardez AutoCAD pour des DWG clients, la modélisation 3D ou des jeux de feuilles multi-dessins.** CADCraft présente des lacunes dans la prise en charge de Visual LISP et ne peut pas importer les styles de tracé binaires d'AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "CADCraft enregistre-t-il automatiquement mon travail ?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Enregistrez un DXF avant de fermer l’onglet.** Seule l’application de bureau distincte propose l’enregistrement automatique des DXF."
+      "h": "9dac4bf41878",
+      "t": "**Enregistrez votre DXF vous-même.** Les modifications non enregistrées reviennent lorsque vous rouvrez CADCraft, mais seule l’application de bureau distincte enregistre automatiquement les fichiers DXF."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

@@ -41,8 +41,8 @@
       "t": "**如果您要管理多个图纸中的图纸集，请继续使用 AutoCAD。** CADCraft 支持在单张图纸上显示按比例缩放的视图，但没有 AutoCAD 的 Sheet Set Manager 和 eTransmit，无法收集关联文件。\n\n您在此处安装的版本无法打开 DWG 文件或附加关联图纸。CADCraft 自带的桌面应用支持这两项功能，但保存 DWG 时可能会丢失对象。"
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**个人 2D 图纸如果不需要传回 AutoCAD，可以考虑 CADCraft。** 你可以编辑 DXF，并发送 PDF 打印。\n\nAgent-Native 安装的早期版本打不开 DWG，也不能附带链接图纸。它没有自动保存，关闭标签页可能丢失未保存的编辑。\n\n**客户 DWG、3D 建模或多图图纸集请继续使用 AutoCAD。** CADCraft 的 Visual LISP 支持不完整，也无法导入 AutoCAD 的二进制打印样式。"
+      "h": "7b40f5eb02ee",
+      "t": "**个人 2D 图纸如果不需要传回 AutoCAD，可以考虑 CADCraft。** 你可以编辑 DXF，并发送 PDF 打印。\n\nAgent-Native 安装的早期版本打不开 DWG，也不能附带链接图纸。关闭标签页或崩溃后，它会恢复未保存的编辑，但不会替你保存 DXF。\n\n**客户 DWG、3D 建模或多图图纸集请继续使用 AutoCAD。** CADCraft 的 Visual LISP 支持不完整，也无法导入 AutoCAD 的二进制打印样式。"
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "CADCraft 会自动保存我的工作吗？"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**关闭标签页前请先保存 DXF 文件。** 只有单独的桌面应用支持自动保存 DXF 文件。"
+      "h": "9dac4bf41878",
+      "t": "**请自行保存你的 DXF。** 再次打开 CADCraft 时未保存的编辑会恢复，但只有单独的桌面应用会自动保存 DXF 文件。"
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

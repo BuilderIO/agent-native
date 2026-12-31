@@ -73,8 +73,8 @@
       "t": "**Exportation rapide en PDF.** Après une correction, nous avons pu relire tout un livre en quelques secondes."
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**Enregistrez avant de recharger l’application web.** Vous risquez de perdre les modifications non enregistrées."
+      "h": "aadc90cc21d9",
+      "t": "**Enregistrez votre mise en page vous-même.** La version qu’Agent-Native installe récupère les modifications non enregistrées après un rechargement ou un plantage, mais n’enregistre pas le fichier à votre place."
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
@@ -309,8 +309,8 @@
       "t": "DesignCraft enregistre-t-il mon travail de façon fiable ?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**Les modifications non enregistrées sont perdues dans l’application disponible ici**, et un utilisateur a signalé un long document qui s’ouvrait mais ne voulait pas s’enregistrer."
+      "h": "6c4cf7fcd78b",
+      "t": "**La version qu’Agent-Native installe récupère les modifications non enregistrées après un rechargement ou un plantage**, mais n’enregistre pas le fichier à votre place. Un utilisateur a signalé un long document qui s’ouvrait mais ne voulait pas s’enregistrer."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",

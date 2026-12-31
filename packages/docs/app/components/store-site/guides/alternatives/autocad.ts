@@ -122,7 +122,7 @@ export const autocadAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It’s still pre-alpha, first released in October 2026.** Its makers advise against using it for client work.",
-          "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
+          "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs. It brings unsaved work back after a closed tab or a crash, but doesn’t save your DXF for you.",
           "**Linked drawings need the desktop app.** The web app rejected a DWG attachment and opened a linked DXF in a separate tab instead of showing it in the plan.",
           "**AutoCAD plot styles don’t carry over.** CADCraft can’t read binary CTB or STB files, which control how lines look on paper.",
         ],

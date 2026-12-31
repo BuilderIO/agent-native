@@ -73,8 +73,8 @@
       "t": "**Exportação rápida de PDF.** Conseguimos revisar um livro inteiro de novo em poucos segundos após uma correção."
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**Salve antes de recarregar o app web.** Você pode perder edições não salvas."
+      "h": "aadc90cc21d9",
+      "t": "**Salve seu layout você mesmo.** A versão que o Agent-Native instala traz de volta edições não salvas após recarregar ou após um travamento, mas não salva o arquivo por você."
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
@@ -309,8 +309,8 @@
       "t": "O DesignCraft salva meu trabalho de forma confiável?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**Edições não salvas são perdidas no app disponível aqui**, e um usuário relatou um documento longo que abriu, mas não salvava."
+      "h": "6c4cf7fcd78b",
+      "t": "**A versão que o Agent-Native instala traz de volta edições não salvas após recarregar ou após um travamento**, mas não salva o arquivo por você. Um usuário relatou um documento longo que abriu, mas não salvava."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
