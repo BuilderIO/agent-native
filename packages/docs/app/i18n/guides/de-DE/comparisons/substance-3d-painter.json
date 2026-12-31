@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 erstellt ein Holzmaterial, mit Warp- und Blend-Blöcken, die in der Mitte verbunden sind, der Blockbibliothek auf der linken Seite und der Holzmaserung auf einem abgerundeten Würfel in der 3D-Vorschau unten rechts"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**ArmorPaint war unter Linux bei allen drei Aufgaben am schnellsten.** Die Desktop-App von TextureCraft, die Get nicht installiert, exportierte schneller.\n\nDas TextureCraft, das Get installiert, brauchte unter Linux etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden.\n\nAuf dem Mac öffnete und backte ArmorPaint schneller; die Mac-App von TextureCraft exportierte schneller. Get installiert diese Mac-App nicht."
     },
     "cmp:substance-3d-painter:add[0].method": {

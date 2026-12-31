@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 正在构建一种木材质，中间连接着 Warp 和 Blend 模块块，左侧是模块库，右下角的 3D 预览中圆角立方体上显示着木纹"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**在 Linux 上，ArmorPaint 三项任务都最快。** Get 不安装的 TextureCraft 桌面应用导出更快。\n\n通过 Get 安装的 TextureCraft 在 Linux 上烘焙 4096 环境光遮蔽贴图用了约 47 分钟；ArmorPaint 用了 2 秒。\n\n在 Mac 上，ArmorPaint 打开和烘焙更快；TextureCraft 的 Mac 应用导出更快。Get 不安装这个 Mac 应用。"
     },
     "cmp:substance-3d-painter:add[0].method": {

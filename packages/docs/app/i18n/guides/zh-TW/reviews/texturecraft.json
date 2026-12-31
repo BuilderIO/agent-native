@@ -105,7 +105,7 @@
       "t": "TextureCraft 烘焙模式中的灰色相機，左側列出要烘焙的貼圖"
     },
     "rev:texturecraft:perf": {
-      "h": "d65fcad5808c",
+      "h": "a0068fef7c7d",
       "t": "此評級針對 TextureCraft 的網頁版，也就是 Get 安裝的版本。在同一台 Mac 上，它比開發商的 Mac 應用程式慢得多。若要進行繁重工作，請使用開發商的 Mac 應用程式。我們與 Substance Painter 比較計時的正是該版本。透過 Get 安裝的 TextureCraft 在 Linux 上烘焙 4096 環境光遮蔽貼圖花了約 47 分鐘；ArmorPaint 花了 2 秒。"
     },
     "rev:texturecraft:method[0][0]": {

@@ -105,7 +105,7 @@
       "t": "A câmera em cinza no modo de baking do TextureCraft, com uma lista de mapas para gerar à esquerda"
     },
     "rev:texturecraft:perf": {
-      "h": "d65fcad5808c",
+      "h": "a0068fef7c7d",
       "t": "Esta nota é da versão web do TextureCraft, que é a que o Get instala. Ela foi muito mais lenta do que o aplicativo para Mac da desenvolvedora no mesmo Mac. Para trabalho pesado, use o aplicativo para Mac da desenvolvedora. Foi esse que cronometramos contra o Substance Painter. O TextureCraft que vem pelo Get levou cerca de 47 minutos para gerar o mapa de oclusão de ambiente 4096 no Linux; o ArmorPaint levou 2 segundos."
     },
     "rev:texturecraft:method[0][0]": {

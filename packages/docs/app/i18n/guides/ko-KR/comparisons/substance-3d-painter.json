@@ -673,7 +673,7 @@
       "t": "가운데에 Warp와 Blend 블록이 연결되어 있고 왼쪽에 블록 라이브러리, 오른쪽 아래 3D 미리보기에는 둥근 큐브에 적용된 목재 질감이 있는, 목재 재질을 만드는 Material Maker 1.8"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**Linux에서는 ArmorPaint가 세 작업 모두 가장 빨랐습니다.** Get이 설치하지 않는 TextureCraft 데스크톱 앱은 내보내기가 더 빨랐습니다.\n\nGet으로 설치하는 TextureCraft는 Linux에서 4096 앰비언트 오클루전 맵을 굽는 데 약 47분이 걸렸고, ArmorPaint는 2초가 걸렸습니다.\n\nMac에서는 ArmorPaint가 열기와 베이크에서 더 빨랐고, TextureCraft의 Mac 앱은 내보내기에서 더 빨랐습니다. Get은 이 Mac 앱을 설치하지 않습니다."
     },
     "cmp:substance-3d-painter:add[0].method": {

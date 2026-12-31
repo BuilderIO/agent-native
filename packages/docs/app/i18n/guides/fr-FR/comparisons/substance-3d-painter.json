@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 en train de créer un matériau bois, avec des blocs Warp et Blend connectés au centre, la bibliothèque de blocs à gauche, et le grain du bois sur un cube arrondi dans l'aperçu 3D en bas à droite"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**ArmorPaint a été le plus rapide sur les trois tâches sous Linux.** L’application de bureau TextureCraft, que Get n’installe pas, a exporté plus vite.\n\nLe TextureCraft obtenu avec Get a mis environ 47 minutes à précalculer la map d’occlusion ambiante 4096 sous Linux ; ArmorPaint a mis 2 secondes.\n\nSur Mac, ArmorPaint a ouvert et précalculé plus vite ; l’application Mac TextureCraft a exporté plus vite. Get n’installe pas cette application Mac."
     },
     "cmp:substance-3d-painter:add[0].method": {

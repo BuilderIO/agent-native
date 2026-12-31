@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 で木材マテリアルを作成中。中央には Warp と Blend のブロックが接続され、左側にはブロックライブラリがあり、右下の 3D プレビューでは角の丸いキューブ上に木目が表示されています。"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**Linux では ArmorPaint が3つの作業すべてで最速でした。** Get ではインストールされない TextureCraft のデスクトップアプリは、書き出しがより速く終わりました。\n\nGet で入る TextureCraft は、Linux で 4096 のアンビエントオクルージョンマップのベイクに約47分かかりました。ArmorPaint は2秒でした。\n\nMac では ArmorPaint が開くのとベイクで速く、TextureCraft の Mac アプリは書き出しで速い結果でした。この Mac アプリは Get ではインストールされません。"
     },
     "cmp:substance-3d-painter:add[0].method": {

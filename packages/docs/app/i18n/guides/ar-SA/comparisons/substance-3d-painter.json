@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 يبني مادة خشبية، مع كتلتي Warp وBlend متصلتين في المنتصف، ومكتبة الكتل على اليسار، وحبيبات الخشب على مكعب مستدير في معاينة 3D في الأسفل يمينًا"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**كان ArmorPaint الأسرع في المهام الثلاث جميعها على Linux.** أما تطبيق سطح المكتب TextureCraft، الذي لا يثبّته Get، فصدّر أسرع.\n\nاستغرق TextureCraft الذي تحصل عليه من Get نحو 47 دقيقة لخَبز خريطة الإطباق المحيطي بدقة 4096 على Linux، بينما استغرق ArmorPaint ثانيتين.\n\nعلى Mac، فتح ArmorPaint وخَبز أسرع، وصدّر تطبيق TextureCraft لنظام Mac أسرع. ولا يثبّت Get تطبيق Mac هذا."
     },
     "cmp:substance-3d-painter:add[0].method": {

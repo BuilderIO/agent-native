@@ -105,7 +105,7 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "d65fcad5808c",
+      "h": "a0068fef7c7d",
       "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac deutlich langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen. Das TextureCraft, das Get installiert, brauchte unter Linux etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden."
     },
     "rev:texturecraft:method[0][0]": {

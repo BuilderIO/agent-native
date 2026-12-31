@@ -673,7 +673,7 @@
       "t": "Material Maker 1.8 लकड़ी का मैटेरियल बना रहा है, बीच में Warp और Blend ब्लॉक जुड़े हुए हैं, बाईं ओर ब्लॉक लाइब्रेरी है, और नीचे दाईं ओर 3D पूर्वावलोकन में एक गोल किनारों वाले क्यूब पर लकड़ी का दाना दिख रहा है"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "1d94f77b54ab",
+      "h": "43f1f6fe8739",
       "t": "**Linux पर ArmorPaint तीनों कामों में सबसे तेज़ रहा।** TextureCraft का डेस्कटॉप ऐप, जिसे Get इंस्टॉल नहीं करता, ने जल्दी एक्सपोर्ट किया।\n\nGet से मिलने वाले TextureCraft को Linux पर 4096 ambient occlusion map बेक करने में लगभग 47 मिनट लगे; ArmorPaint को 2 सेकंड लगे।\n\nMac पर ArmorPaint ने जल्दी खोला और बेक किया; TextureCraft के Mac ऐप ने जल्दी एक्सपोर्ट किया। Get वह Mac ऐप इंस्टॉल नहीं करता।"
     },
     "cmp:substance-3d-painter:add[0].method": {
