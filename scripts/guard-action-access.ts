@@ -278,9 +278,7 @@ function lookupPropertySafe(
     } else if (
       prop &&
       (ts.isSpreadAssignment(element) ||
-        ("name" in element &&
-          element.name &&
-          ts.isComputedPropertyName(element.name)))
+        ("name" in element && ts.isComputedPropertyName(element.name)))
     ) {
       overriddenBy = element;
     }
