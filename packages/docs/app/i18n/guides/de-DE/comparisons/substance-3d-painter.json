@@ -528,6 +528,10 @@
       "h": "5fcc3d09d48c",
       "t": "Am 30. Dezember 2026 haben wir die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple M4, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Unsere Testkugel hat ein Low-Poly-Modell mit 12.288 Flächen und ein High-Poly-Modell mit 589.824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt in 4.096 Pixeln mit drei Textursets anlegen, die Normal-, Ambient-Occlusion- und Krümmungsmaps der Kugel als ein Texturset in 4.096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien in 4.096 Pixeln und 8 Bit exportieren. Beim Backen wurden 64 Ambient-Occlusion-Strahlen verwendet. Vor jedem Durchlauf haben wir die App geschlossen und neu geöffnet. Offen war nur sie, außer Adobe Creative Cloud, das mit geschlossenem Fenster im Hintergrund lief. Jede Uhr startet mit dem Druck, der die Aufgabe auslöst, und stoppt, wenn das Ergebnis vollständig und lesbar auf dem Bildschirm ist. Das Backen endet, wenn alle drei Maps fertig und sichtbar sind, der Export, wenn die letzte Datei geschrieben oder sein Ergebnis vollständig auf dem Bildschirm ist, je nachdem, was später kommt. Meldungen, die von selbst verschwinden, Erfolgsmeldungen und schwache Änderungen von höchstens 8 von 255 pro Pixel zählten nicht. Eine solche Änderung ist das Neuzeichnen von Painters Fenster etwa eine Sekunde nach jedem Export. Mit ihr würde Painters Export etwa 2,57 statt 1,55 Sekunden dauern. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden. Ein Painter-Export aus der ersten Runde wurde etwa 22 Minuten nach dem Rest seiner Runde gemessen. Jede App erhält pro Aufgabe eine Zehntelsekunde ohne Abzug. Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
     },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
+      "h": "691e18f0a48d",
+      "t": "Diese Note gilt für die Mac-App von TextureCraft. Die Version aus unserem Store erhielt in einem separaten Test für die Geschwindigkeit ein D."
+    },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
       "t": "Unterstützt TextureCraft Stiftdruck?"
@@ -697,16 +701,16 @@
       "t": "Medianzeiten für drei Aufgaben auf einem Mac mit M4-Chip · 30. Dezember 2026"
     },
     "cmp:substance-3d-painter:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Drei Durchläufe auf einem Mac · 28. Dezember 2026"
+      "h": "211fa9bae973",
+      "t": "Neuer Test: fünf Durchläufe auf einem Mac mini mit M4-Chip · 30. Dezember 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "30c861037af8",
-      "t": "**Die Mac-App hat die Maps deutlich schneller gebacken als TextureCraft im Browser.** Sie hat zudem das Modell schneller importiert und die Bilder schneller exportiert. Painter war in diesem Vergleich nicht enthalten."
+      "h": "ec2041dfaa30",
+      "t": "**Das TextureCraft aus unserem Store war bei allen drei Aufgaben viel langsamer als die Mac-App des Entwicklers**, beim Backen rund 29-mal so langsam. Die Web-Version backt auf einem einzigen Prozessorkern, die Mac-App nutzt den Grafikchip. Painter war nicht Teil dieses Vergleichs."
     },
     "cmp:substance-3d-painter:add[1].method": {
-      "h": "4a25b8de0039",
-      "t": "Über „Get“ wird TextureCraft 0.7.3 für das Web installiert. Wir haben es in drei abwechselnden Durchläufen auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher mit der Mac-App 0.7.4 des Entwicklers verglichen. Chrome nutzte den Grafikchip. Die mittlere Zeit für das Backen lag bei rund 11 Minuten im Web und 23 Sekunden in der App. Das Exportieren von 18 Bildern dauerte etwa 26 Sekunden beziehungsweise 3,5 Sekunden, und das Importieren dauerte 5,3 beziehungsweise 0,5 Sekunden. Die Webseite fror beim Backen ein, daher haben wir mit einer Stoppuhr gemessen, bis „Bake finished“ erschien. Die Mac-Zeit schließt die Rückkehr in den Malmodus ein. Die Web-Exportzeiten sind ungefähre Werte. Wir haben das sichtbare Ende vor einem späten Neuzeichnen verwendet. Die Aufzeichnung markierte einen Durchlauf, weil die Schaltfläche vor dem Klick die Farbe wechselte."
+      "h": "66f844979ba1",
+      "t": "Wir haben TextureCraft 0.7.3 in beiden Versionen verglichen: die Web-Version, die „Get“ installiert, geöffnet in unserer Desktop-App Agent-Native Desktop 0.2.2685, und die Mac-App des Entwicklers. Der Entwickler hat die Mac-App seitdem auf 0.7.4 aktualisiert; diese Version wurde in diesem Vergleich nicht gemessen. Beide liefen auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2, je fünf Durchläufe, abwechselnd. Der mittlere Wert zum Anlegen eines Projekts lag bei 5,2 Sekunden im Web und einer halben Sekunde in der Mac-App. Das Backen dauerte etwa 11 Minuten im Web und 23 Sekunden in der Mac-App, der Export von 18 Bildern 26 Sekunden beziehungsweise 3,3 Sekunden. Die Web-Version backte auf einem Prozessorkern, während der Grafikchip fast ruhte. Jede Messung beginnt mit dem Klick und endet, wenn der Bildschirm zum letzten Mal fertig ist oder die letzte Datei vollständig ist. Die Back-Durchläufe 1 und 2 der Web-Version fanden nach Durchlauf 5 statt: Eine Überprüfung unsererseits hatte die Web-Version auf einem anderen Bereich stehen lassen, sodass diese Starts abgelehnt wurden, bevor etwas gemessen wurde. Die Web-Version öffnet beim Export ein Sichern-Fenster; unsere eigene Wartezeit vor dem Klick auf „Sichern“ haben wir herausgerechnet. Die Fenster öffneten sich in unterschiedlicher Größe (Webseite 1204x854, Mac-App 1600x960). Höhenkarten werden in beiden Versionen mit 16 Bit exportiert, die übrigen Bilder mit 8 Bit. Nach dem Anlegen eines Projekts zeichnet die Web-Version das 3D-Modell noch einmal neu; das haben wir mitgezählt. Wenn Anlegen und Backen schon enden, sobald sich nur noch wenige Pixel ändern, und der Export, wenn der Bildschirm fertig ist, liegen die mittleren Werte bei 4,0, 654 und 28 Sekunden im Web und bei 0,5, 23 und 3,4 Sekunden in der Mac-App, mit denselben Noten. Die Mac-App hat sich beim Üben selbst auf 0.7.4 aktualisiert; wir haben 0.7.3 wiederhergestellt und Updates für jeden gezählten Durchlauf blockiert."
     }
   }
 }

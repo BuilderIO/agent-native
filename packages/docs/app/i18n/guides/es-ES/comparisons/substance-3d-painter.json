@@ -528,6 +528,10 @@
       "h": "5fcc3d09d48c",
       "t": "El 30 de diciembre de 2026 ejecutamos las apps para Mac Substance 3D Painter 12.2.1 y TextureCraft 0.7.4 en un Mac mini con chip Apple M4, 16 GB de memoria y macOS 26.6.2. Nuestra esfera de prueba tiene un modelo de poco detalle con 12.288 caras y otro de mucho detalle con 589.824. Las tareas fueron crear un proyecto a 4.096 píxeles con tres conjuntos de texturas a partir del modelo de poco detalle, hornear los mapas de normales, oclusión ambiental y curvatura de la esfera como un solo conjunto de texturas a 4.096 píxeles sin suavizado, y exportar 18 archivos PNG a 4.096 píxeles y 8 bits. El horneado usó 64 rayos de oclusión ambiental. Cerramos y volvimos a abrir cada app antes de cada pasada, con solo esa app abierta, salvo Adobe Creative Cloud, que funcionaba en segundo plano con la ventana cerrada. Cada reloj empieza en la pulsación que inicia la tarea y se detiene cuando el resultado está completo y legible en pantalla. El horneado termina cuando los tres mapas están listos y visibles, y la exportación cuando se escribe el último archivo o su resultado está completo en pantalla, lo que ocurra más tarde. No contaron los avisos que desaparecen solos, los mensajes de éxito ni los cambios tenues de 8 o menos sobre 255 en cualquier píxel. Uno de esos cambios es que Painter vuelve a dibujar su ventana alrededor de un segundo después de cada exportación. Contándolo, la exportación de Painter tardaría unos 2,57 segundos en lugar de 1,55. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. Una exportación de Painter, de la primera ronda, se cronometró unos 22 minutos después del resto de su ronda. Cada app tiene una décima de segundo por tarea sin penalización. Painter horneó con el procesador, porque en este Mac no ofrece horneado con el chip gráfico. TextureCraft horneó con el chip gráfico. Los 18 archivos de TextureCraft pesaban en total un 26 % más, porque también rellena las partes vacías de algunos mapas. ArmorPaint y Material Maker se midieron en Linux; Painter y TextureCraft, en un Mac."
     },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
+      "h": "691e18f0a48d",
+      "t": "Esta nota corresponde a la app para Mac de TextureCraft. La versión que obtienes en nuestra tienda sacó una D en velocidad en una prueba aparte."
+    },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
       "t": "¿TextureCraft admite presión del lápiz?"
@@ -697,16 +701,16 @@
       "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 30 de diciembre de 2026"
     },
     "cmp:substance-3d-painter:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "Tres rondas en un Mac · 28 de diciembre de 2026"
+      "h": "211fa9bae973",
+      "t": "Prueba nueva: cinco rondas en un Mac mini con chip M4 · 30 de diciembre de 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "30c861037af8",
-      "t": "**La app de Mac horneó los mapas mucho antes que TextureCraft en un navegador.** También importó el modelo y exportó las imágenes más rápido. Painter no participó en esta comparativa."
+      "h": "ec2041dfaa30",
+      "t": "**El TextureCraft que obtienes en nuestra tienda fue mucho más lento que la app para Mac de su creador en las tres tareas**, unas 29 veces más lento al hornear. La versión web hornea con un solo núcleo del procesador, mientras que la app para Mac usa el chip gráfico. Painter no formó parte de esta comparación."
     },
     "cmp:substance-3d-painter:add[1].method": {
-      "h": "4a25b8de0039",
-      "t": "Get instala TextureCraft 0.7.3 para la web. La comparamos con la app de Mac 0.7.4 del desarrollador en tres rondas alternas en un Mac con chip M4 y 16 GB de memoria. Chrome usó el chip gráfico. El tiempo intermedio de horneado fue de unos 11 minutos en la web y 23 segundos en la app. Exportar 18 imágenes tardó unos 26 segundos y 3.5 segundos respectivamente, e importar tardó 5.3 y 0.5 segundos. La página web se congeló durante el horneado, así que usamos un cronómetro hasta que apareció Bake finished. El tiempo en Mac incluye volver al modo de pintura. Los tiempos de exportación en la web son aproximados. Usamos la finalización visible antes de un redibujado tardío. El grabador marcó una ejecución porque el botón cambió de color antes del clic."
+      "h": "66f844979ba1",
+      "t": "Comparamos TextureCraft 0.7.3 en sus dos versiones: la versión web que instala Get, abierta dentro de nuestra app de escritorio, Agent-Native Desktop 0.2.2685, y la app para Mac de su creador. Desde entonces, el creador ha actualizado la app para Mac a la 0.7.4, que esta comparación no midió. Ambas se ejecutaron en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2, cinco rondas cada una, por turnos. El tiempo central para crear un proyecto fue de 5,2 segundos en la web y medio segundo en la app para Mac. El horneado tardó unos 11 minutos en la web y 23 segundos en la app, y exportar 18 imágenes, 26 segundos y 3,3 segundos. La versión web horneó con un núcleo del procesador y el chip gráfico casi inactivo. Cada cronómetro empieza al pulsar y se detiene cuando la pantalla termina por última vez o cuando el último archivo está completo. Las rondas 1 y 2 de horneado en la web se hicieron después de la ronda 5: una comprobación nuestra había dejado la versión web en otro panel, así que esos inicios se rechazaron antes de medir nada. La versión web abre un cuadro para guardar al exportar, y no contamos nuestra propia espera antes de pulsar Guardar. Las ventanas se abrieron con tamaños distintos (página web 1204x854, app para Mac 1600x960). Los mapas de altura se exportan a 16 bits y las demás imágenes a 8 bits en ambas. Tras crear un proyecto, la versión web vuelve a dibujar el modelo 3D una vez más, y lo contamos. Si crear y hornear terminan cuando solo cambian unos pocos píxeles, y exportar cuando termina la pantalla, los tiempos centrales son 4,0, 654 y 28 segundos en la web y 0,5, 23 y 3,4 segundos en la app para Mac, con las mismas notas. La app para Mac se actualizó sola a la 0.7.4 durante la práctica, así que volvimos a la 0.7.3 y bloqueamos las actualizaciones en todas las rondas contadas."
     }
   }
 }
