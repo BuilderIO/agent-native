@@ -970,9 +970,12 @@ describe("VideoPlayer playback", () => {
     expect(controls.className).not.toContain("pointer-events-none");
   });
 
-  it("ignores stalled events when future frames are already buffered", async () => {
+  it("ignores stalled events when future frames are already buffered", () => {
     const video = getVideo();
-    Object.defineProperty(video, "paused", { value: false, configurable: true });
+    Object.defineProperty(video, "paused", {
+      value: false,
+      configurable: true,
+    });
     Object.defineProperty(video, "readyState", {
       value: 4,
       configurable: true,

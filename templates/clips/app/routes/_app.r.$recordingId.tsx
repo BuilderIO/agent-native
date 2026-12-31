@@ -2949,7 +2949,7 @@ export default function RecordingPage() {
     );
   }
 
-  if (errorScreen === "not_found" || (isUnreadableScreenshotEdits && !recording) || !recording) {
+  if (errorScreen === "not_found" || !recording) {
     return (
       <Empty className="min-h-[calc(100dvh-3.5rem)] rounded-none border-0">
         <EmptyHeader>
