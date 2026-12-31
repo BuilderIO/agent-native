@@ -627,7 +627,8 @@ async function loadRowsForAccess(
   const useProjection =
     options.skipResourceBody === true &&
     !hasDynamicPublicAccessRoleResolver(reg) &&
-    !reg.canManageAccess;
+    !reg.canManageAccess &&
+    !hasHostAccessResolver(reg.type);
   const projectedColumns = useProjection ? projectedAccessColumns(reg) : null;
   const omittedColumnNames = new Set<string>();
 
