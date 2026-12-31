@@ -10,7 +10,6 @@ const limits =
 
 export const solidworksTrial: Trial = {
   fullGroup: true,
-  retiming: "retest",
   summary,
   method: method + " " + limits,
   source:

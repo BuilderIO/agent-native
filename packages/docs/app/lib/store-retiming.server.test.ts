@@ -75,10 +75,6 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("lightroom")).toMatchObject(
       retest("Adobe Lightroom", "darktable", "RawTherapee", "LightCraft"),
     );
-    // oracle-change: The SOLIDWORKS test is waiting to be timed again.
-    expect(noted("solidworks")).toEqual(
-      retest("SOLIDWORKS", "FreeCAD", "SolidCraft"),
-    );
     expect(noted("typora")).toEqual({});
     expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.

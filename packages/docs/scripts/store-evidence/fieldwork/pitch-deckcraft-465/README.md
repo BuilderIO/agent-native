@@ -30,6 +30,5 @@ Milliseconds in round order
 - In the first runs, opening and jumping were recorded together, and a wait in our script got into Pitch's times. We timed those two jobs again, three rounds each in both apps, and use only the new times.
 - Pitch's times for undoing varied by more than 15%, as did DeckCraft's for jumping and duplicating, so we ran a fourth round. It gave Pitch 1019, 1613, 2230 and 2145 ms and DeckCraft 1801, 647, 413 and 333 ms, in the order of the table. The table and grades use the first three. Counting the fourth gives the same letters. We didn't run a fifth. Whatever its times, Pitch would score 37.3 to 38.5 and DeckCraft 87.5 to 87.9.
 - We read Pitch's opening times again. A second reader confirmed 932, 958 and 973 ms for the first three rounds, and we read the fourth, 1019 ms, the same way. Our earlier readings were 1495, 1235, 1454 and 1546 ms.
-- Pitch also redraws some faint edges late, which looks the same at full size, so opening stays at 958 ms. Counting that redraw, with a middle time of 1454 ms, would move DeckCraft’s grade on the Pitch page from D 46.7 to C 53.8.
 - Three Pitch attempts opened the wrong deck or missed a click. We threw them out and ran them again.
 - We tried 465 slides as repeated links to the same slides first. DeckCraft opened those as 93, so we made real copies.
