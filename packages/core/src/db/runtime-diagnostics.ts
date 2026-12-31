@@ -302,12 +302,20 @@ const SCHEMA_HEALTH_MEMO_MS = 5_000;
 // a hard-coded list is deliberate: the list differs per template, and a
 // hard-coded one silently stops covering the next app that adds its own ledger —
 // which is exactly the blind spot that let a publish ship ahead of its ledger.
-const LEDGER_DISCOVERY_SQL = `select table_schema, table_name from information_schema.columns
-  where table_schema not in ('information_schema', 'drizzle')
-    and table_schema not like 'pg\\_%' escape '\\'
-    and column_name = 'version'
-    and (table_name like '%_migrations' or table_name like '%_migration' or table_name = 'schema_migrations')
-  order by table_schema, table_name`;
+function buildLedgerDiscoverySql(targetSchemas: string[]): {
+  sql: string;
+  args: string[];
+} {
+  const placeholders = targetSchemas.map(() => "?").join(", ");
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
+  const sql = `select table_schema, table_name from information_schema.columns
+    where table_schema in (${placeholders})
+      and column_name = 'version'
+      and (table_name like '%_migrations' or table_name like '%_migration' or table_name = 'schema_migrations')
+    order by table_schema, table_name`;
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
+  return { sql, args: targetSchemas };
+}
 const INVALID_INDEXES_SQL = `select count(*)::int as n from pg_index where not indisvalid`;
 // A migration takes an exclusive/advisory lock; a waiting lock means one is
 // live. This is a whole-database read, so it is reported as a number, never
@@ -336,7 +344,11 @@ export async function readMigrationSchemaClause(
     readAt,
   };
   try {
-    const found = await exec.execute(LEDGER_DISCOVERY_SQL);
+    const activeSchema = getAppConfig().database.schema;
+    const targetSchemas = Array.from(
+      new Set([DEFAULT_DB_SCHEMA, activeSchema]),
+    );
+    const found = await exec.execute(buildLedgerDiscoverySql(targetSchemas));
     const ledgers = found.rows
       .map((row) => {
         const record = row as {

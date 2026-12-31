@@ -558,14 +558,26 @@ export function runMigrations(
           let currentStatement = "";
           try {
             if (hasConcurrently || !runInSchemaTx) {
-              for (const statement of statements) {
-                currentStatement = statement;
-                // raw-sql-ok: migration statements are static developer-authored SQL
-                await retryOnDdlRace(() => exec.execute(statement));
+              if (runInSchemaTx) {
+                // raw-sql-ok: validSchema passed assertValidDbSchemaName; CONCURRENTLY cannot run inside a transaction
+                await exec.execute(
+                  `SET search_path TO "${validSchema}", public, pg_catalog`,
+                );
               }
-              for (const statement of recordSql) {
-                // raw-sql-ok: recordSql uses validated ledger identifier and bound params
-                await exec.execute(statement);
+              try {
+                for (const statement of statements) {
+                  currentStatement = statement;
+                  // raw-sql-ok: migration statements are static developer-authored SQL
+                  await retryOnDdlRace(() => exec.execute(statement));
+                }
+                for (const statement of recordSql) {
+                  // raw-sql-ok: recordSql uses validated ledger identifier and bound params
+                  await exec.execute(statement);
+                }
+              } finally {
+                if (runInSchemaTx) {
+                  await exec.execute("RESET search_path");
+                }
               }
             } else {
               await retryOnDdlRace(() =>
