@@ -323,6 +323,10 @@
         {
           "file": "004-hue-ranges.patch",
           "digest": "ad57e884a6bb4cb1fd64e1b982d4cdfa2a433356e82341a1e6cb98fb5a755d9f"
+        },
+        {
+          "file": "005-save-as-name.patch",
+          "digest": "a31893f0f15087f84089203589a91ba5a105a89d9327105ed3b73922c5e30efd"
         }
       ]
     },

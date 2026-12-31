@@ -1,0 +1,126 @@
+diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
+index 889e87d..985db77 100644
+--- a/apps/photocraft-web/agent-native.js
++++ b/apps/photocraft-web/agent-native.js
+@@ -95,10 +95,13 @@
+   // A click only starts the native save sheet. Electron confirms the exact blob
+   // after the write. Exports and stale results must never acknowledge a document.
+   let saving;
++  let savedName = "";
+   window.addEventListener("agentNative.download", ({ detail }) => {
+     if (!saving || saving.state || detail?.url !== saving.url) return;
+     if (["completed", "cancelled", "interrupted"].includes(detail.state)) {
+       saving.state = detail.state;
++      // The save sheet can change the suggested name. Older hosts don't report it.
++      saving.name = typeof detail.name === "string" && !/[\\/]/.test(detail.name) ? detail.name : "";
+     }
+   });
+   let pendingCutout;
+@@ -285,10 +288,12 @@
+       // Fail closed if the host is missing or never sends a terminal event.
+       if (!saving.state && performance.now() - saving.started < 300_000) return "";
+       const result = saving.state || "interrupted";
++      savedName = saving.name || "";
+       URL.revokeObjectURL(saving.url);
+       saving = undefined;
+       return result;
+     },
++    savedName: () => savedName,
+     revision: () => revision,
+     takeEdit() {
+       const edit = pendingEdit;
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index 5494fa9..c4124d8 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -596,7 +596,7 @@ impl eframe::App for WebShell {
+             self.app.open_failed(&name, &reason);
+         }
+         self.serve_fonts(ctx);
+-        self.app.finish_download(ctx, save_result);
++        self.app.finish_download(ctx, save_result, saved_name);
+         self.app.logic_frame(ctx, frame);
+         self.save_presets(ctx);
+         service_fill(&mut self.app);
+@@ -668,6 +668,8 @@ extern "C" {
+     fn save_document(name: &str, bytes: &[u8]) -> Result<bool, wasm_bindgen::JsValue>;
+     #[wasm_bindgen(js_namespace = agentNative, js_name = saveResult)]
+     fn save_result() -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = savedName)]
++    fn saved_name() -> String;
+     #[wasm_bindgen(js_namespace = agentNative, js_name = setWake)]
+     fn set_wake(callback: wasm_bindgen::JsValue);
+     #[wasm_bindgen(js_namespace = agentNative, js_name = revision)]
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index a01efc9..7f45a3f 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -867,8 +867,9 @@ impl PhotocraftApp {
+         self.services.pending_download.is_some() || !self.jobs.saves.is_empty()
+     }
+ 
+-    /// The close prompt must wait for the actual write, including Save As.
+-    pub fn finish_download(&mut self, ctx: &egui::Context, poll: impl FnOnce() -> String) {
++    /// The close prompt must wait for the actual write, including Save As. `saved_name` is the file
++    /// name chosen in the host's save dialog, empty when the host doesn't report one.
++    pub fn finish_download(&mut self, ctx: &egui::Context, poll: impl FnOnce() -> String, saved_name: impl FnOnce() -> String) {
+         if self.services.pending_download.is_none() { return; }
+         let result = poll();
+         if result.is_empty() {
+@@ -878,6 +879,8 @@ impl PhotocraftApp {
+         let Some((doc, revision, path, warnings, copy)) = self.services.pending_download.take() else { return };
+         match result.as_str() {
+             "completed" => {
++                let name = saved_name();
++                let path = if name.is_empty() { path } else { std::path::Path::new(&path).with_file_name(name).to_string_lossy().into_owned() };
+                 self.saved(doc, revision, &path, &warnings, copy);
+                 // `write_unconfirmed` is about `write`: edits made while this download was pending still need asking.
+                 if !copy && self.session.documents().iter().any(|d| d.doc.id == doc && !d.is_dirty()) {
+diff --git a/crates/ui-egui/src/save_identity_tests.rs b/crates/ui-egui/src/save_identity_tests.rs
+index 3ae0b08..1566178 100644
+--- a/crates/ui-egui/src/save_identity_tests.rs
++++ b/crates/ui-egui/src/save_identity_tests.rs
+@@ -322,3 +322,43 @@ fn unconfirmed_download_names_the_document_but_keeps_it_unsaved() {
+     app.save_as(Some("download.psd".into())).unwrap();
+     assert!(!app.has_unsaved_work());
+ }
++
++/// The host's save dialog can change the name a web save suggests: the document takes the name that
++/// was written, and later saves start from it.
++#[test]
++fn a_hosted_save_takes_the_name_chosen_in_the_save_dialog() {
++    let mut app = app();
++    let ctx = app.ctx().clone();
++    app.services.download_document = Some(|_, _| Ok(true));
++    let finish = |app: &mut PhotocraftApp, state: &str, name: &str| app.finish_download(&ctx, || state.into(), || name.into());
++    let suggested = |app: &PhotocraftApp| app.services.pending_download.as_ref().unwrap().2.clone();
++
++    app.save_as(Some("small.psd".into())).unwrap();
++    finish(&mut app, "completed", "first.psd");
++    let (_, _, revision, _) = identity(&app);
++    assert_eq!(identity(&app), ("first.psd".into(), Some("first.psd".into()), revision, revision));
++    assert_eq!(app.ui.status, "Saved first.psd");
++
++    app.save_as(Some("first.psd".into())).unwrap();
++    finish(&mut app, "completed", "second.psd");
++    assert_eq!(identity(&app).0, "second.psd");
++
++    // A plain Save offers the current name, and a host that reports none keeps it.
++    app.run("layer.new.layer", json!({})).unwrap();
++    let ctx = app.ctx().clone();
++    menus::invoke(&mut app, &ctx, "file.save", json!({})).unwrap();
++    assert_eq!(suggested(&app), "second.psd");
++    finish(&mut app, "completed", "");
++    assert_eq!(identity(&app).0, "second.psd");
++    assert!(!app.session.active().unwrap().is_dirty());
++
++    // Cancelling, or saving a copy, leaves the document as it was.
++    let before = identity(&app);
++    app.save_as(Some("second.psd".into())).unwrap();
++    finish(&mut app, "cancelled", "third.psd");
++    assert_eq!(identity(&app), before);
++    app.write_document("second copy.psd".into(), &ExportSettings::default(), true).unwrap();
++    finish(&mut app, "completed", "elsewhere.psd");
++    assert_eq!(identity(&app), before);
++    assert_eq!(app.ui.status, "Saved elsewhere.psd");
++}
