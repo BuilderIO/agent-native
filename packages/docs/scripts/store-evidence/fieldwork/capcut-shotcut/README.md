@@ -375,8 +375,8 @@ We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on Decemb
 - **Double-clicks:** timed from the first click instead, the letters and order are the same (Shotcut C 62.01).
 - **One job run again:** in round 4, Premiere Pro was still behind a startup dialog of its own when the click to open the project was sent, and the click missed. The next try stopped before any input because Premiere was still open. We kept both failed tries, added an untimed check that Premiere's window is up, and ran the job again.
 - **Leaving a round out:** no letter changes.
-- **Versions:** read from the installed apps after the runs: Premiere Pro 27.0.1, FilmCraft 0.21.1, Shotcut 26.11.15 and Kdenlive 26.12.0. The run records themselves hold no version numbers.
-- **What the exports differ in:** every export is 60 seconds of 1920 × 1080 H.264 at 25 frames a second. From the size of the video track alone, FilmCraft wrote 19.8 Mbit/s, Shotcut and Kdenlive 19.0 and Premiere Pro 18.0, the same in all five rounds.
+- **Versions:** read after the runs, on December 31 at 14:19 PT, from each installed app (short version / build): Premiere Pro 2027 27.0.1 / 27.0.1.7, FilmCraft 0.21.1 / 0.21.1, Shotcut 26.11.15 / 26.11.15 and Kdenlive 26.12 / 26.12.0. Those version files were last changed before the test, but the run records do not hold the version that actually ran.
+- **What the exports differ in:** all 20 exports are H.264, 1920 × 1080, 25 frames a second, with a 60-second video track, and each app’s track was the same size in all five rounds. Average video rate, from track bytes × 8 / 60, without sound or container: FilmCraft 148,750,932 bytes (19.83 Mbit/s), Shotcut 142,507,701 (19.00), Kdenlive 142,489,980 (19.00) and Premiere Pro 135,256,029 (18.03). These are results, not the settings asked for.
 - **Checking the pictures:** a second AI checker that saw no times was given each step’s frames up to the proposed end, and agreed on all 305. Because it could see which end was proposed, this mainly tests for ends that are too late.
 
 | App          | Open   | Import | Jumps  | Export | Speed      |
