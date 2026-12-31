@@ -180,7 +180,7 @@ it.each(DOCS_LOCALES)(
       "Open source apps: We look at the code merged",
       "For open source apps, a change to 100 or more lines",
       "in the app’s menus.",
-      "More tasks",
+      // oracle-change: One four-app table replaces the two extra spreadsheet tables, so no More tasks heading is left.
       "Performance comparison",
       "Methodology",
       "Recalculate after changing one rate",

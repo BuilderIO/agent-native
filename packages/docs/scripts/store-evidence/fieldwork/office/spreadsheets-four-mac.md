@@ -6,7 +6,32 @@ Google Sheets online, GridCraft web 0.20.0, Univer Sheets 1.7.0 (the free editio
 
 GridCraft was its official web download: `gridcraft-web-0.20.0.zip`, SHA-256 `0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e`.
 
-TODO_BUILD_CHECK
+## GridCraft build check
+
+GridCraft in the grade is its own web download. The build our Store installs was compared with it in a separate check on the same Mac, December 31, 2026. It compares GridCraft only with itself and changes no time in the grade.
+
+The Store build was `gridcraft.zip` from Agent-Native Desktop 0.2.2697, SHA-256 `98094507b488a38d0a6d97b157b5370b04c281ea31e36f4f02fa4720e33263f1`, also version 0.20.0. Its engine file differs from the web download's (SHA-256 `010f8015cae08441beecdcebde35c5b8abee10f5f160f3df261a33c866d4e02e` against `251cd50d84806735db1844ce1ae24ace470121871a2b848578a8a2846d2d78e3`, about 54 MB against 39 MB). Desktop 0.2.2703 served the same `gridcraft.zip`.
+
+Five rounds, same workbook, jobs and way of timing as above. The web download went first in rounds 1, 3 and 5, the Store build in rounds 2 and 4. Milliseconds in round order.
+
+| Build        | Task                                | Times                        | Middle |
+| ------------ | ----------------------------------- | ---------------------------- | ------ |
+| Web download | Recalculate after changing one rate | 2782, 2773, 2790, 2824, 3078 | 2790   |
+| Store build  | Recalculate after changing one rate | 2779, 2828, 2809, 2797, 2942 | 2809   |
+| Web download | Paste 60,000 rows                   | 3732, 3671, 3983, 3927, 3830 | 3830   |
+| Store build  | Paste 60,000 rows                   | 3932, 3885, 3862, 3881, 3809 | 3881   |
+| Web download | Sort by three columns               | 6834, 6601, 6734, 6648, 6947 | 6734   |
+| Store build  | Sort by three columns               | 6638, 6981, 6629, 6640, 6492 | 6638   |
+
+- By middle time the Store build was 0.7% slower at recalculating, 1.3% slower at pasting and 1.4% sooner at sorting. Single rounds differed by up to 6.5% either way. The rule, set beforehand, was 5% by middle time.
+- All 30 recordings counted. No typed keys were missed. Two AI readers agreed on every one.
+- Using the Store times for GridCraft in the grade changes no score, grade or order.
+- All five pastes in the web download showed ##### in the date column. All five in the Store build showed the dates.
+- Both builds waited 12 seconds after loading before the workbook was opened, because the Store build was not ready after 3 seconds and opening did nothing. Loading isn't timed.
+- Before every job, for both builds, the site's saved data was cleared, because the Store build brought back the last job's unsaved workbook on reload.
+- Handoff was off on the Mac.
+- We deleted the practice sort recordings and some test recordings made while setting up. They had gone wrong and showed a file list or a browser find bar with text from other work. No counted recording was deleted.
+- Another Mac on our network downloaded files at 01:24:06 to 01:24:45 (510 MB), 01:25:09 to 01:26:34 (1.01 GB), 01:30:13 to 01:31:05 (up to 20 MB) and 01:51:17 to 01:51:34 (510 MB). The counted rounds ran from 01:33 to 02:10, so only the last fell inside them.
 
 ## Times in the grade
 
@@ -65,5 +90,5 @@ Seconds. A star marks a counted time.
 - Free disk space was 11 to 14 GB in rounds 1 to 3 and 14 to 16 GB in the later runs that count.
 - The Agent-Native desktop app was open during every round. The Mac's search indexing was paused while we timed.
 - When pasting and sorting, Google Sheets showed the rows first and finished the formulas and totals later.
-- The pasted formula columns showed #VALUE! in all four apps. GridCraft's pasted date column showed ##### because it was narrow.
+- The pasted formula columns showed #VALUE! in all four apps. In the version we timed, GridCraft's pasted date column showed ##### because the column was too narrow. The version our Store installs now shows the dates.
 - LibreOffice Calc's sort time depends on the clipboard. After copying from a web page it took about 6 seconds in four tries that aren't in the grade. Two extra LibreOffice Calc sorts were skipped.
