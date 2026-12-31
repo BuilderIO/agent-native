@@ -10,6 +10,13 @@ import {
 describe("docs auth session scoping", () => {
   it("marks docs pages as public in runtime auth config", () => {
     expect(docsAuthOptions.workspaceAppAudience).toBe("public");
+    expect(docsAuthOptions.publicPaths).toEqual(
+      expect.arrayContaining([
+        "/.well-known",
+        "/mcp/server-card",
+        "/mcp/catalog",
+      ]),
+    );
   });
 
   it("resolves browser identity only from an existing docs cookie", async () => {

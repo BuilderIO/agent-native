@@ -24,6 +24,7 @@ import {
   resolveDocsSsrCacheHeaders,
 } from "../../lib/ssr-cache";
 import {
+  DISCOVERY_LINK_HEADER,
   acceptsMarkdown,
   agentWebAssetContentType,
   appendVary,
@@ -65,6 +66,9 @@ export default async function docsHeadHandler(event: H3Event) {
   const requestUrl = getRequestURL(event);
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   appendVary(headers, ["Accept", "Accept-Encoding"]);
+  if (!headers.has("link")) {
+    headers.set("link", DISCOVERY_LINK_HEADER);
+  }
   applyDocsSsrCacheKeyHeaders(headers, {
     pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),

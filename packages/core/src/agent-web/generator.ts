@@ -160,7 +160,22 @@ export function buildRobotsTxt(options: {
     lines.push("");
   }
 
-  lines.push("User-agent: *", "Allow: /", "");
+  const aiTrain = decisions.training === "allow" ? "yes" : "no";
+  const searchSignal = decisions.search === "allow" ? "yes" : "no";
+  const aiInput =
+    decisions.userTriggered === "allow" ||
+    decisions.codingAgents === "allow" ||
+    decisions.autonomousAgents === "allow"
+      ? "yes"
+      : "no";
+
+  lines.push(
+    "User-agent: *",
+    "Allow: /",
+    "Allow: /.well-known/",
+    `Content-Signal: ai-train=${aiTrain}, search=${searchSignal}, ai-input=${aiInput}`,
+    "",
+  );
   lines.push(
     `Sitemap: ${absoluteUrl(options.siteUrl, options.sitemapPath ?? "/sitemap.xml")}`,
   );

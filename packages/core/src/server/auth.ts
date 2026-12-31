@@ -6260,12 +6260,11 @@ async function mountBetterAuthRoutes(
   options: AuthOptions,
 ): Promise<void> {
   const publicPaths = resolveAuthPublicPaths(options.publicPaths);
-  const workspaceAppAudience = resolveWorkspaceAppAudience(options);
-  const workspaceAppRouteAccess = resolveWorkspaceAppRouteAccess(options);
-
   for (const pp of ["/.well-known", "/favicon.ico", "/favicon.png"]) {
     if (!publicPaths.includes(pp)) publicPaths.push(pp);
   }
+  const workspaceAppAudience = resolveWorkspaceAppAudience(options);
+  const workspaceAppRouteAccess = resolveWorkspaceAppRouteAccess(options);
 
   const googleSignInCredentials = resolveGoogleSignInCredentials();
   if (googleSignInCredentials && options.mountGoogleOAuthRoutes !== false) {
@@ -8747,6 +8746,9 @@ export async function autoMountAuth(
   trustCustomEmailVerification = false;
   sessionMaxAge = options.maxAge ?? DEFAULT_MAX_AGE;
   const publicPaths = resolveAuthPublicPaths(options.publicPaths);
+  for (const pp of ["/.well-known", "/favicon.ico", "/favicon.png"]) {
+    if (!publicPaths.includes(pp)) publicPaths.push(pp);
+  }
   const workspaceAppAudience = resolveWorkspaceAppAudience(options);
   const workspaceAppRouteAccess = resolveWorkspaceAppRouteAccess(options);
 

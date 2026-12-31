@@ -4,6 +4,12 @@ publish = "packages/docs/dist"
 edge_functions = "packages/docs/netlify/edge-functions"
 
 [[redirects]]
+from = "/.well-known/mcp/server-card.json"
+to = "/mcp/server-card"
+status = 308
+force = true
+
+[[redirects]]
 from = "/apps/alternatives/report"
 to = "/oss-benchmarks/"
 status = 301

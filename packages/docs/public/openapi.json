@@ -135,6 +135,39 @@
           }
         }
       }
+    },
+    "/mcp/catalog": {
+      "post": {
+        "tags": ["MCP"],
+        "summary": "Query the public read-only Agent-Native catalog MCP server",
+        "description": "Unauthenticated, stateless Streamable HTTP Model Context Protocol endpoint exposing search_catalog, get_catalog_item, and read-only catalog resources across apps, mods, and benchmarks.",
+        "operationId": "handleCatalogMcpRequest",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpJsonRpcRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpJsonRpcResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidApiRequest"
+          }
+        }
+      }
     }
   },
   "components": {

@@ -29,6 +29,10 @@ describe("agent web generators", () => {
     expect(robots).toContain("Disallow: /");
     expect(robots).toContain("# userTriggered: allow");
     expect(robots).toContain("User-agent: ChatGPT-User");
+    expect(robots).toContain("Allow: /.well-known/");
+    expect(robots).toContain(
+      "Content-Signal: ai-train=no, search=yes, ai-input=yes",
+    );
     expect(robots).toContain(
       "Sitemap: https://www.agent-native.com/sitemap.xml",
     );

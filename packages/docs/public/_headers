@@ -27,6 +27,31 @@
   Access-Control-Allow-Origin: *
   Link: </llms.txt>; rel="llms-txt"
 
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/agent-skills/*
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/mcp/server-card
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
 
@@ -35,7 +60,7 @@
 
 /*
   Vary: Accept, Accept-Encoding
-  Link: </llms.txt>; rel="llms-txt"
+  Link: </llms.txt>; rel="llms-txt", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </docs/external-agents/>; rel="service-doc"
 
 /*.html
   X-Frame-Options: SAMEORIGIN
