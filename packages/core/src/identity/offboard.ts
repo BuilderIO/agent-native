@@ -295,13 +295,19 @@ export async function offboardMember(
                     AND LOWER(principal_id) = ? AND org_id = ?`,
             args: [oldEmail, orgId],
           })
-        : await tx.execute({
-            sql: `SELECT org_id, object_type, object_id
-                  FROM authz_tuples
-                  WHERE relation = 'creator' AND principal_type = 'user'
-                    AND LOWER(principal_id) = ?`,
-            args: [oldEmail],
-          });
+        : tableColumns.has("org_members")
+          ? await tx.execute({
+              sql: `SELECT t.org_id, t.object_type, t.object_id
+                    FROM authz_tuples t
+                    INNER JOIN org_members m
+                      ON m.org_id = t.org_id
+                     AND LOWER(m.email) = ?
+                     AND m.federation_removal_pending_at IS NULL
+                    WHERE t.relation = 'creator' AND t.principal_type = 'user'
+                      AND LOWER(t.principal_id) = ?`,
+              args: [transferTo, oldEmail],
+            })
+          : { rows: [] };
       const now = Date.now();
       for (const row of creatorRows.rows) {
         const rec = row as {
