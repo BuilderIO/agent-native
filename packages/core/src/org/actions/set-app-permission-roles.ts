@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { requireOrgMember } from "../actions.js";
 import {
@@ -34,7 +34,12 @@ export default defineAction({
   run: async ({ appId, permission, roles, reset }, ctx) => {
     const caller = await requireOrgMember(ctx, true);
     const descriptor = getRegisteredAppRoles(appId);
-    if (!descriptor) throw new Error(`No app roles registered for ${appId}.`);
+    if (!descriptor) {
+      fail(`No app roles registered for ${appId}.`, {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
+    }
     if (!descriptor.permissions?.[permission])
       throw new Error(`Unknown ${appId} permission ${permission}.`);
     if (!reset && !roles) throw new Error("Provide roles or set reset=true.");
