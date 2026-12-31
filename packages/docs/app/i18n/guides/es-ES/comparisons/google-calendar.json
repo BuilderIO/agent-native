@@ -494,7 +494,7 @@
     },
     "orig:google-calendar:perf.summary": {
       "h": "69f9726a3b67",
-      "t": "**Google Calendar se abrió antes.** Thunderbird cambió de mes en aproximadamente un tercio del tiempo y encontró eventos antes. Su reloj de búsqueda empezó más tarde, porque busca mientras escribes."
+      "t": "**Google Calendar se abrió antes.** Thunderbird cambió de mes en aproximadamente un tercio del tiempo y encontró eventos antes. Su cronómetro de búsqueda empezó más tarde, porque busca mientras escribes."
     },
     "orig:google-calendar:perf.scope": {
       "h": "24a00710f67c",
@@ -502,7 +502,7 @@
     },
     "orig:google-calendar:perf.method": {
       "h": "4fc080ad1496",
-      "t": "Usamos Google Calendar en línea en Chrome 159 y Thunderbird 162 con un calendario local, en el mismo Mac (M2 Pro, 16 GB, macOS 26.5.2). Los tiempos de Google incluyen la espera de red. Ambos calendarios contenían los mismos 5.420 eventos inventados, 420 de ellos en diciembre de 2026.\n\nHicimos cinco rondas de cada tarea. Cronometramos cada inicio hasta que se mostró todo el mes de diciembre y sus eventos. Comprobamos que pasar a enero funcionaba tras los diez inicios. Un inicio de Google tardó 7,33 segundos y lo mantuvimos. No contamos las grabaciones que se cortaron durante un inicio y grabamos otras en su lugar.\n\nEn cada ronda sumamos las esperas de cinco cambios de mes y, por separado, de cinco búsquedas de eventos conocidos. Dejamos fuera las pausas entre acciones. Cada espera terminó cuando se mostró el resultado completo. Cada cambio de mes se cronometró desde que se soltó el clic. El reloj de búsqueda de Google empezó al pulsar Intro. Thunderbird filtra mientras escribes, así que su reloj empezó en la tecla que hizo aparecer el resultado completo. En cuatro de las cinco búsquedas, eso ocurrió antes de la última letra."
+      "t": "Usamos Google Calendar en línea en Chrome 159 y Thunderbird 162 con un calendario local, en el mismo Mac (M2 Pro, 16 GB, macOS 26.5.2). Los tiempos de Google incluyen la espera de red. Ambos calendarios contenían los mismos 5.420 eventos inventados, 420 de ellos en diciembre de 2026.\n\nHicimos cinco rondas de cada tarea. Cronometramos cada inicio hasta que se mostró todo el mes de diciembre y sus eventos. Comprobamos que pasar a enero funcionaba tras los diez inicios. Un inicio de Google tardó 7,33 segundos y lo mantuvimos. No contamos las grabaciones que se cortaron durante un inicio y grabamos otras en su lugar.\n\nEn cada ronda sumamos las esperas de cinco cambios de mes y, por separado, de cinco búsquedas de eventos conocidos. Dejamos fuera las pausas entre acciones. Cada espera terminó cuando se mostró el resultado completo. Cada cambio de mes se cronometró desde que se soltó el botón del ratón. El cronómetro de búsqueda de Google empezó al pulsar Intro. Thunderbird filtra mientras escribes, así que su cronómetro empezó en la tecla que hizo aparecer el resultado completo. En cuatro de las cinco búsquedas, eso ocurrió antes de la última letra."
     },
     "orig:google-calendar:perf.limits": {
       "h": "154421208756",
@@ -518,11 +518,11 @@
     },
     "cmp:google-calendar:trial.summary": {
       "h": "69f9726a3b67",
-      "t": "**Google Calendar se abrió antes.** Thunderbird cambió de mes en aproximadamente un tercio del tiempo y encontró eventos antes. Su reloj de búsqueda empezó más tarde, porque busca mientras escribes."
+      "t": "**Google Calendar se abrió antes.** Thunderbird cambió de mes en aproximadamente un tercio del tiempo y encontró eventos antes. Su cronómetro de búsqueda empezó más tarde, porque busca mientras escribes."
     },
     "cmp:google-calendar:trial.method": {
       "h": "4fc080ad1496",
-      "t": "Usamos Google Calendar en línea en Chrome 159 y Thunderbird 162 con un calendario local, en el mismo Mac (M2 Pro, 16 GB, macOS 26.5.2). Los tiempos de Google incluyen la espera de red. Ambos calendarios contenían los mismos 5.420 eventos inventados, 420 de ellos en diciembre de 2026.\n\nHicimos cinco rondas de cada tarea. Cronometramos cada inicio hasta que se mostró todo el mes de diciembre y sus eventos. Comprobamos que pasar a enero funcionaba tras los diez inicios. Un inicio de Google tardó 7,33 segundos y lo mantuvimos. No contamos las grabaciones que se cortaron durante un inicio y grabamos otras en su lugar.\n\nEn cada ronda sumamos las esperas de cinco cambios de mes y, por separado, de cinco búsquedas de eventos conocidos. Dejamos fuera las pausas entre acciones. Cada espera terminó cuando se mostró el resultado completo. Cada cambio de mes se cronometró desde que se soltó el clic. El reloj de búsqueda de Google empezó al pulsar Intro. Thunderbird filtra mientras escribes, así que su reloj empezó en la tecla que hizo aparecer el resultado completo. En cuatro de las cinco búsquedas, eso ocurrió antes de la última letra."
+      "t": "Usamos Google Calendar en línea en Chrome 159 y Thunderbird 162 con un calendario local, en el mismo Mac (M2 Pro, 16 GB, macOS 26.5.2). Los tiempos de Google incluyen la espera de red. Ambos calendarios contenían los mismos 5.420 eventos inventados, 420 de ellos en diciembre de 2026.\n\nHicimos cinco rondas de cada tarea. Cronometramos cada inicio hasta que se mostró todo el mes de diciembre y sus eventos. Comprobamos que pasar a enero funcionaba tras los diez inicios. Un inicio de Google tardó 7,33 segundos y lo mantuvimos. No contamos las grabaciones que se cortaron durante un inicio y grabamos otras en su lugar.\n\nEn cada ronda sumamos las esperas de cinco cambios de mes y, por separado, de cinco búsquedas de eventos conocidos. Dejamos fuera las pausas entre acciones. Cada espera terminó cuando se mostró el resultado completo. Cada cambio de mes se cronometró desde que se soltó el botón del ratón. El cronómetro de búsqueda de Google empezó al pulsar Intro. Thunderbird filtra mientras escribes, así que su cronómetro empezó en la tecla que hizo aparecer el resultado completo. En cuatro de las cinco búsquedas, eso ocurrió antes de la última letra."
     },
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "154421208756",
