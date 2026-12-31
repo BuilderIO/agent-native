@@ -21,7 +21,7 @@ describe("denial audit and override hardening", () => {
       http: { method: "GET" },
       run: async () => {
         throw new ForbiddenError("Requires forms.edit", {
-          errorCode: "app_permission",
+          denialCode: "app_permission",
           approver: "org_admin",
         });
       },
@@ -65,28 +65,41 @@ describe("denial audit and override hardening", () => {
     expect(insertAuditEvent).not.toHaveBeenCalled();
   });
 
-  it("fails closed to [] on malformed app_permission_overrides.roles_json", async () => {
+  it("throws AuthorizationUnavailableError on malformed app_permission_overrides.roles_json", async () => {
     const dbClient = await import("../db/client.js");
     const spy = vi.spyOn(dbClient, "getDbExec").mockReturnValue({
       execute: vi.fn(async () => ({
-        rows: [
-          { permission: "broken", roles_json: "{not-json" },
-          { permission: "mixed", roles_json: '["editor", 123, null]' },
-          { permission: "nonarray", roles_json: '{"editor":true}' },
-        ],
+        rows: [{ permission: "broken", roles_json: "{not-json" }],
         rowsAffected: 0,
       })),
     } as never);
     try {
-      await expect(getAppPermissionOverrides("forms", "acme")).resolves.toEqual(
-        {
-          broken: [],
-          mixed: ["editor"],
-          nonarray: [],
-        },
-      );
+      await expect(
+        getAppPermissionOverrides("forms", "acme"),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        errorCode: "authorization_unavailable",
+        reason: "corrupt_override",
+      });
     } finally {
       spy.mockRestore();
+    }
+
+    const nonArraySpy = vi.spyOn(dbClient, "getDbExec").mockReturnValue({
+      execute: vi.fn(async () => ({
+        rows: [{ permission: "nonarray", roles_json: '{"editor":true}' }],
+        rowsAffected: 0,
+      })),
+    } as never);
+    try {
+      await expect(
+        getAppPermissionOverrides("forms", "acme"),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        reason: "corrupt_override",
+      });
+    } finally {
+      nonArraySpy.mockRestore();
     }
   });
 });

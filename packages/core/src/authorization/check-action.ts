@@ -70,15 +70,15 @@ export type ActionAccessConfig =
 export interface ActionAccessDecision {
   allowed: boolean;
   reason: string;
-  appId?: string;
-  permission?: string;
-  roles?: string[];
-  resourceRole?: ActionResourceAccessLevel;
-  denialCode?: AuthorizationDenialCode;
-  approver?: AuthorizationApprover;
-  provider?: "postgres-openfga" | "legacy";
-  modelId?: string;
-  trace?: string[];
+  appId?: string | undefined;
+  permission?: string | undefined;
+  roles?: string[] | undefined;
+  resourceRole?: ActionResourceAccessLevel | undefined;
+  denialCode?: AuthorizationDenialCode | undefined;
+  approver?: AuthorizationApprover | undefined;
+  provider?: "postgres-openfga" | "legacy" | undefined;
+  modelId?: string | undefined;
+  trace?: string[] | undefined;
 }
 
 export interface ActionAccessTarget {
@@ -119,7 +119,7 @@ async function verifyOrgMembership(
   const serviceRole = implicitServiceOrgRole({
     email: target.userEmail,
     orgId: target.orgId,
-    requestOrgId: getRequestContext()?.orgId ?? target.orgId,
+    requestOrgId: getRequestContext()?.orgId,
   });
   if (serviceRole) {
     return { isMember: true, effectiveRole: serviceRole };
@@ -213,7 +213,9 @@ export async function checkAction(
         appId,
       });
     }
-    return { allowed: true, reason: "Authenticated caller.", appId };
+    if (!permission && !config.resource) {
+      return { allowed: true, reason: "Authenticated caller.", appId };
+    }
   }
 
   if (
@@ -334,11 +336,23 @@ export async function checkAction(
       manifestFragment && permission in manifestFragment.manifest.permissions,
     );
     const orgMembership = await getMembership();
+    if (!orgMembership.isMember) {
+      return deny(
+        "The caller is not an active member of this organization.",
+        "org_membership",
+        { appId, permission, approver: "org_admin" },
+      );
+    }
 
     if (hasManifestPerm && manifestFragment) {
       const tuples = await readOrgAuthzTuples(identity.orgId);
       const legacyDescriptor = getRegisteredAppRoles(appRefId);
-      const useManifestEngine = tuples.length > 0 || !legacyDescriptor;
+      const targetAppObject = formatOpenFgaObject(
+        appTypeName(appRefId),
+        appObjectId(identity.orgId, appRefId),
+      );
+      const hasAppTuples = tuples.some((t) => t.object === targetAppObject);
+      const useManifestEngine = hasAppTuples || !legacyDescriptor;
 
       if (useManifestEngine) {
         provider = "postgres-openfga";
@@ -492,7 +506,7 @@ export async function assertActionAccess(
   const decision = await checkAction(config, args, ctx);
   if (!decision.allowed) {
     throw new ForbiddenError(decision.reason, {
-      errorCode: decision.denialCode,
+      denialCode: decision.denialCode,
       approver: decision.approver,
     });
   }

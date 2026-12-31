@@ -212,7 +212,7 @@ describe("checkAction", () => {
     ).rejects.toSatisfy(
       (err: unknown) =>
         err instanceof ForbiddenError &&
-        err.errorCode === "app_entitlement" &&
+        err.denialCode === "app_entitlement" &&
         err.approver === "org_admin",
     );
   });
@@ -259,7 +259,11 @@ describe("checkAction", () => {
       },
     });
     mocks.readOrgAuthzTuples.mockResolvedValue([
-      { object: "org:acme", relation: "admin", user: "user:admin@acme.com" },
+      {
+        object: `app_${appId}:acme/${appId}`,
+        relation: "org",
+        user: "org:acme",
+      },
     ]);
     mocks.dbExecute.mockResolvedValue({ rows: [{ role: "admin" }] });
     mocks.validateFederated.mockResolvedValue({ active: true, role: "admin" });
@@ -402,6 +406,71 @@ describe("checkAction", () => {
       denialCode: "resource_access",
       approver: "resource_owner",
       resourceRole: "viewer",
+    });
+  });
+
+  it("enforces org membership before permission evaluation and honors resource checks on authenticated scope", async () => {
+    const appId = nextApp("strict-forms");
+    defineAppPermissions({
+      appId,
+      label: "Strict Forms",
+      allowOrgAdmins: true,
+      roles: { editor: { label: "Editor" } },
+      permissions: {
+        "forms.edit": { roles: ["editor"], label: "Edit forms" },
+      },
+    });
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [] });
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "ex@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "org_membership",
+      approver: "org_admin",
+    });
+
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "viewer",
+      resource: { id: "d2", orgId: "acme" },
+    });
+    await expect(
+      checkAction(
+        {
+          scope: "authenticated",
+          resource: { type: "deck", idFrom: "id", level: "editor" },
+        },
+        { id: "d2" },
+        { caller: "frontend", userEmail: "v@acme.com", orgId: "acme" },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "resource_access",
+    });
+
+    // Service identity without verified ambient request org must not get implicit membership.
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [] });
+    await expect(
+      checkAction(
+        { scope: "org" },
+        {},
+        {
+          caller: "mcp",
+          userEmail: "svc-nightly@service.acme",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "org_membership",
     });
   });
 });

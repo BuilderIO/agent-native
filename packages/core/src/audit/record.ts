@@ -45,8 +45,14 @@ export interface RecordActionAuditInput {
 function errorCode(error: unknown): string | null {
   if (!error) return null;
   if (typeof error === "object") {
-    const e = error as { errorCode?: unknown; code?: unknown; name?: unknown };
+    const e = error as {
+      errorCode?: unknown;
+      denialCode?: unknown;
+      code?: unknown;
+      name?: unknown;
+    };
     if (typeof e.errorCode === "string") return e.errorCode;
+    if (typeof e.denialCode === "string") return e.denialCode;
     if (typeof e.code === "string") return e.code;
     if (typeof e.name === "string") return e.name;
   }

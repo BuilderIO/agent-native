@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 
 import type { H3Event } from "h3";
 
-import { signA2AToken, canonicalA2AAudience } from "../a2a/index.js";
+import { canonicalA2AAudience } from "../a2a/audience.js";
+import { signA2AToken } from "../a2a/client.js";
 import { getDbExec, getEnclosingTransactionDbExec } from "../db/client.js";
 import { withDatabaseErrorProvenance } from "../db/errors.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";

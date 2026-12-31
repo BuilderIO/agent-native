@@ -1,22 +1,22 @@
 export type ForbiddenErrorApprover = "org_admin" | "resource_owner";
 
 export interface ForbiddenErrorOptions {
-  errorCode?: string;
-  approver?: ForbiddenErrorApprover;
+  denialCode?: string | undefined;
+  approver?: ForbiddenErrorApprover | undefined;
 }
 
 export class ForbiddenError extends Error {
   statusCode = 403;
-  readonly errorCode?: string;
-  readonly approver?: ForbiddenErrorApprover;
+  readonly denialCode?: string | undefined;
+  readonly approver?: ForbiddenErrorApprover | undefined;
 
   constructor(message = "Forbidden", options?: ForbiddenErrorOptions | string) {
     super(message);
     this.name = "ForbiddenError";
     if (typeof options === "string") {
-      this.errorCode = options;
+      this.denialCode = options;
     } else if (options) {
-      this.errorCode = options.errorCode;
+      this.denialCode = options.denialCode;
       this.approver = options.approver;
     }
   }

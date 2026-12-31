@@ -20,16 +20,16 @@ export class AuthorizationUnavailableError extends Error {
   readonly errorCode = "authorization_unavailable";
   readonly reason: string;
   readonly provider: AuthorizationUnavailableProvider;
-  readonly upstreamStatus?: number;
-  readonly detail?: string;
+  readonly upstreamStatus?: number | undefined;
+  readonly detail?: string | undefined;
 
   constructor(
     message: string,
     details: {
       reason: string;
       provider: AuthorizationUnavailableProvider;
-      upstreamStatus?: number;
-      detail?: string;
+      upstreamStatus?: number | undefined;
+      detail?: string | undefined;
       cause?: unknown;
     },
   ) {
