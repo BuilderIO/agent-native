@@ -142,10 +142,12 @@ describe("EmailThread draft builders", () => {
 
   it("does not double-prefix reply or forward subjects with different casing or leading spaces", () => {
     expect(
-      buildReplyDraft(message({ subject: "re: Existing" }), ownerEmails).subject,
+      buildReplyDraft(message({ subject: "re: Existing" }), ownerEmails)
+        .subject,
     ).toBe("re: Existing");
     expect(
-      buildReplyDraft(message({ subject: "RE: Existing" }), ownerEmails).subject,
+      buildReplyDraft(message({ subject: "RE: Existing" }), ownerEmails)
+        .subject,
     ).toBe("RE: Existing");
     expect(
       buildReplyDraft(message({ subject: "  Re: Existing" }), ownerEmails)
