@@ -4,6 +4,11 @@ const mockExecute = vi.fn();
 const mockGetRequestUserEmail = vi.fn();
 const mockGetRequestOrgId = vi.fn();
 const mockValidateMembership = vi.hoisted(() => vi.fn());
+const mockEnsureAuthorizationTables = vi.hoisted(() => vi.fn());
+
+vi.mock("../authorization/store.js", () => ({
+  ensureAuthorizationTables: mockEnsureAuthorizationTables,
+}));
 
 vi.mock("./federation.js", () => ({
   validateFederatedOrganizationMembershipForCurrentRequest:
@@ -780,7 +785,13 @@ describe("app roles", () => {
     };
 
     it("replaces the assignment set transactionally, including clearing it", async () => {
+      mockEnsureAuthorizationTables.mockResolvedValueOnce(undefined);
       await setAppMemberRoles({ ...base, roles: [] });
+
+      expect(mockEnsureAuthorizationTables).toHaveBeenCalledTimes(1);
+      expect(
+        mockEnsureAuthorizationTables.mock.invocationCallOrder[0],
+      ).toBeLessThan(mockExecute.mock.invocationCallOrder[0]);
 
       const sqls = mockExecute.mock.calls.map(([c]) => String(c.sql));
       expect(sqls[0]).toContain("DELETE FROM app_member_roles");

@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import type { ActionRunContext } from "../action.js";
 import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
+import { ensureAuthorizationTables } from "../authorization/store.js";
 import { syncAppMemberRolesTuples } from "../authorization/sync.js";
 import { getDbExec } from "../db/client.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
@@ -474,6 +475,7 @@ export async function setAppMemberRoles(opts: {
     throw new Error(
       "Atomic app role replacement requires database transactions",
     );
+  await ensureAuthorizationTables();
   const roles = [...new Set(opts.roles)];
   const now = Date.now();
   await exec.transaction(async (tx) => {
