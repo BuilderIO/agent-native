@@ -26,12 +26,12 @@ Cap was much faster than Clips, our own app, at all three jobs. In all five roun
 
 ## Results
 
-Times in milliseconds, in round order. Cap’s imports in rounds 1, 2 and 4, marked *, are adjusted: we measured 11216.1, 11249.4 and 11255.2 ms and took out the wait after its missed first press (see below).
+Times in milliseconds, in round order. Cap’s imports in rounds 1, 2 and 4, marked \*, are adjusted: we measured 11216.1, 11249.4 and 11255.2 ms and took out the wait after its missed first press (see below).
 
 | App                | Task                         | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
 | ------------------ | ---------------------------- | ------: | ------: | ------: | ------: | ------: |
 | Cap                | Export a 20-second video     |  1543.6 |  1538.1 |  1535.5 |  1572.5 |  1537.7 |
-| Cap                | Import a two-minute video    |   9211* |   9212* |    9249 |   9221* |    8256 |
+| Cap                | Import a two-minute video    |  9211\* |  9212\* |    9249 |  9221\* |    8256 |
 | Cap                | Trim five seconds and export |  1262.4 |    1258 |  1257.9 |  1250.5 |  1262.3 |
 | Agent-Native Clips | Export a 20-second video     | 12933.9 | 12927.9 |   12978 | 13098.8 | 12996.6 |
 | Agent-Native Clips | Import a two-minute video    |   27433 |   29449 |   35017 |   27201 | > 99299 |
