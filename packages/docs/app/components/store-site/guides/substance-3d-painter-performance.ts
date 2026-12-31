@@ -1,11 +1,11 @@
 import type { Trial } from "../store-fieldwork";
 
 const linuxSummary =
-  "**ArmorPaint was quickest at all three jobs on Linux.** TextureCraft’s desktop app, which Get doesn’t install, exported sooner.\n\nThe TextureCraft you get from Get took about 47 minutes to bake the 4096 ambient occlusion map on Linux; ArmorPaint needed 2 seconds.\n\nOn a Mac, ArmorPaint opened and baked sooner; TextureCraft’s Mac app exported sooner. Get doesn’t install that Mac app.";
+  "**ArmorPaint was quickest at all three jobs on Linux.** TextureCraft’s desktop app, which Get doesn’t install, exported sooner.\n\nOn Linux, an earlier web build took about 47 minutes to bake the 4096 ambient occlusion map; ArmorPaint needed 2 seconds.\n\nOn a Mac, ArmorPaint opened and baked sooner; TextureCraft’s Mac app exported sooner. Get doesn’t install that Mac app.";
 const linuxMethod =
-  "We timed ArmorPaint 1.1, TextureCraft’s 0.7.3 web edition and Material Maker 1.8 in three rounds each on one Linux machine on December 30, 2026: Ubuntu 24.04 with an NVIDIA L4 graphics card (16 virtual CPUs, 62 GB of memory, driver 595.112.13, 1920x1080 display), one app at a time in a fresh process, on the same self-made 65,536-triangle sculpted sphere. The web edition is what Get installs, and it ran inside Agent-Native Desktop 0.2.2671. ArmorPaint was our own build from its public source at tag 26.11 with no code changes, and Material Maker was its maker’s Linux download. Neither came from Get. Files were opened in each app’s own picker, and times were read from screen recordings by a reader who didn’t see our times. Each job counts the middle of three times, with a tenth of a second without a deduction. Opening adds the app’s start (for TextureCraft, starting Desktop and opening TextureCraft in it), the wait after choosing the file and the wait until the model is drawn and ready to paint. Baking uses 64 ambient occlusion rays at 4096x4096 with no denoising or antialiasing and ends when the 8-bit PNG is saved (ray distance 3.555 world units, 3.6 in ArmorPaint). Exporting writes three 4096x4096 8-bit Unreal Engine maps, in a zip file in the web edition.";
+  "We timed ArmorPaint 1.1, TextureCraft’s 0.7.3 web edition and Material Maker 1.8 in three rounds each on one Linux machine on December 30, 2026: Ubuntu 24.04 with an NVIDIA L4 graphics card (16 virtual CPUs, 62 GB of memory, driver 595.112.13, 1920x1080 display), one app at a time in a fresh process, on the same self-made 65,536-triangle sculpted sphere. The web edition was what Get installed at the time, and it ran inside Agent-Native Desktop 0.2.2671. ArmorPaint was our own build from its public source at tag 26.11 with no code changes, and Material Maker was its maker’s Linux download. Neither came from Get. Files were opened in each app’s own picker, and times were read from screen recordings by a reader who didn’t see our times. Each job counts the middle of three times, with a tenth of a second without a deduction. Opening adds the app’s start (for TextureCraft, starting Desktop and opening TextureCraft in it), the wait after choosing the file and the wait until the model is drawn and ready to paint. Baking uses 64 ambient occlusion rays at 4096x4096 with no denoising or antialiasing and ends when the 8-bit PNG is saved (ray distance 3.555 world units, 3.6 in ArmorPaint). Exporting writes three 4096x4096 8-bit Unreal Engine maps, in a zip file in the web edition.";
 const linuxLimits =
-  "The grades come from Linux with an NVIDIA L4 graphics card, not from macOS or Windows. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. TextureCraft’s web edition drew with the graphics card but baked on one processor core. TextureCraft’s 0.7.4 desktop app was timed on the same machine and isn’t graded. Material Maker 1.8’s paint viewport caps at 2048 pixels by default, so every app opened the mesh for 2048-pixel painting. Its paint export always writes 128x128 images, so it exported the same three maps from its material editor. It exported a second time right after the export we timed, and we counted only the first. The apps calculate and save ambient occlusion differently, so their maps differ slightly in brightness. This test covers one single-tile mesh and one bake, and other projects may give different results. On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake at default settings, so it wrote no ambient occlusion map.";
+  "The grades come from Linux with an NVIDIA L4 graphics card, not from macOS or Windows. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. TextureCraft’s web edition in this test, an earlier build, drew with the graphics card but baked on one processor core. TextureCraft’s 0.7.4 desktop app was timed on the same machine and isn’t graded. Material Maker 1.8’s paint viewport caps at 2048 pixels by default, so every app opened the mesh for 2048-pixel painting. Its paint export always writes 128x128 images, so it exported the same three maps from its material editor. It exported a second time right after the export we timed, and we counted only the first. The apps calculate and save ambient occlusion differently, so their maps differ slightly in brightness. This test covers one single-tile mesh and one bake, and other projects may give different results. On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake at default settings, so it wrote no ambient occlusion map.";
 
 export const substance3dPainterLinuxTrial: Trial = {
   apart: true,
@@ -155,18 +155,17 @@ export const substance3dPainterTrial: Trial = {
 };
 
 const webSummary =
-  "**The TextureCraft web version in this comparison was far slower than the maker’s Mac app at all three jobs**, about 29 times slower at baking. The web version in our test baked on one processor core. We haven’t timed the new version yet. Painter wasn’t in this comparison.";
+  "**The TextureCraft web version Get installs was slower than the maker’s Mac app at all three jobs.** Baking took about 1.5 times as long, creating a project 11 times as long and exporting 8 times as long. An earlier web build took about 29 times as long to bake. Painter wasn’t in this comparison.";
 
 export const textureWebTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
-  scope:
-    "New test: five rounds on one Mac mini with an M4 chip · December 30, 2026",
+  scope: "Five rounds on one Mac mini with an M4 chip · December 31, 2026",
   summary: webSummary,
   method:
-    "We compared TextureCraft 0.7.3 in both versions: the web version Get installs, opened inside our desktop app, Agent-Native Desktop 0.2.2685, and the maker’s Mac app. The maker has since updated the Mac app to 0.7.4, which this comparison didn’t time. Both ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2, five rounds each, taking turns. The middle time to create a project was 5.2 seconds on the web and half a second in the Mac app. Baking took about 11 minutes on the web and 23 seconds in the Mac app, and exporting 18 images took 26 seconds and 3.3 seconds. The web version baked on one processor core with the graphics chip almost idle. Each clock starts at the press and stops when the screen is finished for the last time, or when the last file is complete. Web bake rounds 1 and 2 ran after round 5: a settings check of ours had left the web version on another panel, so those starts were refused before anything was timed. The web version opens a Save box when it exports, and we left out our own wait before pressing Save. The windows opened at different sizes (web page 1204x854, Mac app 1600x960). Height maps export at 16 bits and the other images at 8 bits in both. After creating a project, the web version redraws the 3D model once more, and we counted it. If creating and baking end when only a few pixels still change, and exporting when the screen finishes, the middle times are 4.0, 654 and 28 seconds on the web and 0.5, 23 and 3.4 seconds in the Mac app, with the same grades. The Mac app updated itself to 0.7.4 during practice, so we put 0.7.3 back and blocked updates for every counted run.",
+    "We compared TextureCraft 0.7.3 in both versions: the web version Get installs, in the build published on December 31, 2026, opened inside our desktop app, Agent-Native Desktop 0.2.2715, and the maker’s Mac app. The maker has since updated the Mac app to 0.7.4, which this comparison didn’t time. Both ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2, five rounds each, taking turns. The middle time to create a project was 5.3 seconds on the web and 0.49 seconds in the Mac app. Baking took 34.6 and 22.8 seconds, and exporting 18 images 26.9 and 3.3 seconds. The web version baked on the graphics chip. Each clock starts at the press and stops when the screen is finished for the last time, or when the last file is complete. The web version opens a Save box when it exports, and we left out our own wait before pressing Save. The windows opened at different sizes (web page 1204x854, Mac app 1600x960). Height maps export at 16 bits and the other images at 8 bits in both. After creating a project, the web version redraws the 3D model once more, and we counted it. If creating and baking end when only a few pixels still change, and exporting when the screen finishes, the middle times are 4.0, 34 and 28 seconds on the web and 0.5, 23 and 3.4 seconds in the Mac app, with the same grades. We blocked the Mac app’s updates for every counted run.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/painter-texturecraft/README.md#web-and-mac-editions",
   images: [],
@@ -176,17 +175,17 @@ export const textureWebTrial: Trial = {
       tasks: [
         {
           task: macCreate,
-          ms: [5147, 5120, 5199, 5204, 5217],
+          ms: [5268, 5250, 5300, 5281, 5306],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: macBake,
-          ms: [654278, 658962, 651701, 654520, 655837],
+          ms: [34528, 34649, 34660, 34614, 34562],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: macExport,
-          ms: [26100, 26086, 26321, 26372, 26413],
+          ms: [26734, 26852, 26860, 26792, 26906],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -196,17 +195,17 @@ export const textureWebTrial: Trial = {
       tasks: [
         {
           task: macCreate,
-          ms: [495, 651, 501, 487, 487],
+          ms: [495, 491, 497, 494, 486],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: macBake,
-          ms: [22844, 22793, 22814, 22816, 22831],
+          ms: [22793, 22779, 22776, 22712, 22779],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: macExport,
-          ms: [3326, 3290, 3255, 3335, 3310],
+          ms: [3334, 3265, 3313, 3346, 3379],
           rounds: [1, 2, 3, 4, 5],
         },
       ],

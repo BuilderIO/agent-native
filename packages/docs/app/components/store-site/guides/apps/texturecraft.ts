@@ -72,7 +72,7 @@ export const texturecraft: AppGuide = {
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
   performance:
-    "This grade is for TextureCraft’s web version, which is what Get installs. It was much slower than the maker’s Mac app on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter. The TextureCraft you get from Get took about 47 minutes to bake the 4096 ambient occlusion map on Linux; ArmorPaint needed 2 seconds.",
+    "This grade is for TextureCraft’s web version, which is what Get installs. It was slower than the maker’s Mac app at all three jobs on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter. On Linux, an earlier web build took about 47 minutes to bake the 4096 ambient occlusion map; ArmorPaint needed 2 seconds.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
@@ -165,7 +165,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**TextureCraft fits new props** when you want familiar layers and masks for free. It’s still in alpha and its project format may change, so finished textures are safer than relying on saved projects alone.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
-  gradeNote: "TextureCraft is just under a C overall.",
+  gradeNote: "TextureCraft is just over a C overall.",
   method: [
     [
       "We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac.",

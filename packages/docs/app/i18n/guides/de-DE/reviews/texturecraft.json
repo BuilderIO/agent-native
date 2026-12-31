@@ -49,8 +49,8 @@
       "t": "Wir haben dieselben 16 Funktionen für Painter und TextureCraft geprüft."
     },
     "rev:texturecraft:gradeNote": {
-      "h": "e3708250879f",
-      "t": "TextureCraft liegt in der Gesamtnote knapp unter einem C."
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft liegt in der Gesamtnote knapp über der Grenze zum C."
     },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
@@ -109,8 +109,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "a0068fef7c7d",
-      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac deutlich langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen. Das TextureCraft, das Get installiert, brauchte unter Linux etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden."
+      "h": "3440cde57759",
+      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac bei allen drei Aufgaben langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen. Unter Linux brauchte eine frühere Web-Version etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
