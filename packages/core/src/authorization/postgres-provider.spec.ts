@@ -378,4 +378,74 @@ tests:
       await listOrgGroupIdsForPrincipal("acme", "user", "alice@acme.com"),
     ).toEqual(["g1"]);
   });
+
+  it("preserves omitted entitlement fields, publishes models across scopes, tolerates stale tuples, and skips inactive members in backfill", async () => {
+    defineAppPermissions(formsManifest);
+    const compiled = compileWorkspaceAuthorizationModel([formsManifest]);
+    await publishWorkspaceAuthorizationModel(compiled, { scope: "workspace" });
+    await publishWorkspaceAuthorizationModel(compiled, { scope: "staging" });
+    expect((await getActiveAuthorizationModel({ scope: "workspace" })).id).toBe(
+      compiled.modelId,
+    );
+    expect((await getActiveAuthorizationModel({ scope: "staging" })).id).toBe(
+      compiled.modelId,
+    );
+
+    await syncOrgAppEntitlement("acme", "forms", {
+      ownerEmail: "owner@acme.com",
+      status: "disabled",
+      accessMode: "all",
+    });
+    await syncOrgAppEntitlement("acme", "forms", {
+      ownerEmail: "newowner@acme.com",
+    });
+    const entRow = await pglite
+      .prepare(
+        "SELECT owner_email, status, access_mode FROM org_app_entitlements WHERE org_id = 'acme' AND app_id = 'forms'",
+      )
+      .get();
+    expect(entRow).toEqual({
+      owner_email: "newowner@acme.com",
+      status: "disabled",
+      access_mode: "all",
+    });
+
+    const formsObj = `app_forms:${appObjectId("acme", "forms")}`;
+    await writeAuthzTuple("acme", {
+      object: "app_removed:acme/removed",
+      relation: "role_old",
+      user: "user:alice@acme.com",
+    });
+    await writeAuthzTuple("acme", {
+      object: formsObj,
+      relation: "role_editor",
+      user: "user:alice@acme.com",
+    });
+    expect(
+      (
+        await checkAuthz("acme", {
+          user: "user:alice@acme.com",
+          relation: "perm_forms_edit",
+          object: formsObj,
+        })
+      ).allowed,
+    ).toBe(true);
+
+    await pglite.exec(`
+      INSERT INTO org_members (id, org_id, email, role, joined_at, federation_removal_pending_at) VALUES
+        ('m-active', 'acme-bf', 'active@acme.com', 'member', 1, NULL),
+        ('m-gone', 'acme-bf', 'gone@acme.com', 'member', 1, 999);
+      INSERT INTO workspace_user_groups (id, org_id, name, member_emails_json, created_by_email, created_at, updated_at) VALUES
+        ('g-bf', 'acme-bf', 'Team', '["active@acme.com", "gone@acme.com"]', 'active@acme.com', 1, 1);
+      INSERT INTO app_member_roles (id, org_id, app_id, email, role, updated_by, updated_at) VALUES
+        ('r-active', 'acme-bf', 'forms', 'active@acme.com', 'editor', 'active@acme.com', 1),
+        ('r-gone', 'acme-bf', 'forms', 'gone@acme.com', 'editor', 'active@acme.com', 1);
+    `);
+    const summary = await backfillOrgAuthorizationState("acme-bf");
+    expect(summary.orgMembers).toBe(1);
+    expect(summary.appMemberRoles).toBe(1);
+    expect(
+      await listOrgGroupIdsForPrincipal("acme-bf", "user", "gone@acme.com"),
+    ).toEqual([]);
+  });
 });

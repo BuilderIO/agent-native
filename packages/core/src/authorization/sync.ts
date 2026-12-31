@@ -1,5 +1,10 @@
 import { getDbExec, type DbExec } from "../db/client.js";
-import { appObjectId, appRoleRelation, appTypeName } from "./manifest.js";
+import {
+  appObjectId,
+  appRoleRelation,
+  appTypeName,
+  getRegisteredAppPermissions,
+} from "./manifest.js";
 import { formatOpenFgaObject, formatOpenFgaSubject } from "./openfga-model.js";
 import {
   invalidateAuthzCache,
@@ -253,8 +258,8 @@ export async function syncOrgAppEntitlement(
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (org_id, app_id) DO UPDATE SET
               owner_email = EXCLUDED.owner_email,
-              status = EXCLUDED.status,
-              access_mode = EXCLUDED.access_mode,
+              status = CASE WHEN ?::text IS NULL THEN org_app_entitlements.status ELSE ?::text END,
+              access_mode = CASE WHEN ?::text IS NULL THEN org_app_entitlements.access_mode ELSE ?::text END,
               updated_at = EXCLUDED.updated_at,
               updated_by = EXCLUDED.updated_by`,
       args: [
@@ -266,9 +271,16 @@ export async function syncOrgAppEntitlement(
         now,
         now,
         updatedBy,
+        input.status ?? null,
+        input.status ?? null,
+        input.accessMode ?? null,
+        input.accessMode ?? null,
       ],
     });
-    for (const type of ["app_installation", objectType]) {
+    const types = getRegisteredAppPermissions(normalizedAppId)
+      ? ["app_installation", objectType]
+      : ["app_installation"];
+    for (const type of types) {
       const obj = formatOpenFgaObject(type, objectId);
       await writeAuthzTuple(
         normalizedOrgId,
@@ -324,7 +336,9 @@ export async function backfillOrgAuthorizationState(
   if (!normalizedOrgId) return result;
 
   const run = async (exec: DbExec): Promise<void> => {
-    if (await tableExists(exec, "org_members")) {
+    const hasOrgMembersTable = await tableExists(exec, "org_members");
+    const activeMembers = new Set<string>();
+    if (hasOrgMembersTable) {
       const { rows } = await exec.execute({
         sql: `SELECT email, role FROM org_members
               WHERE org_id = ? AND federation_removal_pending_at IS NULL`,
@@ -336,6 +350,7 @@ export async function backfillOrgAuthorizationState(
         const role: "owner" | "admin" | "member" =
           rawRole === "owner" || rawRole === "admin" ? rawRole : "member";
         if (!email) continue;
+        activeMembers.add(email);
         await syncOrgMemberTuple(normalizedOrgId, email, role, { tx: exec });
         result.orgMembers += 1;
       }
@@ -355,7 +370,12 @@ export async function backfillOrgAuthorizationState(
           parsed = JSON.parse(raw);
         }
         const members = Array.isArray(parsed)
-          ? parsed.filter((m): m is string => typeof m === "string")
+          ? parsed
+              .filter((m): m is string => typeof m === "string")
+              .filter(
+                (m) =>
+                  !hasOrgMembersTable || activeMembers.has(normalizeEmail(m)),
+              )
           : [];
         await syncGroupMembers(normalizedOrgId, groupId, members, { tx: exec });
         result.groups += 1;
@@ -398,6 +418,7 @@ export async function backfillOrgAuthorizationState(
         const email = normalizeEmail(String(row.email ?? ""));
         const role = String(row.role ?? "").trim();
         if (!appId || !email || !role) continue;
+        if (hasOrgMembersTable && !activeMembers.has(email)) continue;
         const key = `${appId}\0${email}`;
         const list = grouped.get(key) ?? [];
         list.push(role);

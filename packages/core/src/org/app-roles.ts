@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 
 import type { ActionRunContext } from "../action.js";
+import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
 import { syncAppMemberRolesTuples } from "../authorization/sync.js";
 import { getDbExec } from "../db/client.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
@@ -498,6 +499,7 @@ export async function setAppMemberRoles(opts: {
       tx,
     });
   });
+  invalidateAuthzCache(opts.orgId);
 }
 
 /** @deprecated Use setAppMemberRoles instead. */

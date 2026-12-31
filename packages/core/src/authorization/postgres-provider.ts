@@ -158,29 +158,46 @@ export async function deleteAuthzTuple(
   const cols = tupleToColumns(tuple);
   if (!opts?.tx) await ensureAuthorizationTables();
   const exec = opts?.tx ?? getDbExec();
-  const principalPredicate =
+  const result =
     cols.principalType === "user"
-      ? "LOWER(principal_id) = LOWER(?)"
-      : "principal_id = ?";
-  const result = await exec.execute({
-    sql: `DELETE FROM authz_tuples
-          WHERE org_id = ?
-            AND object_type = ?
-            AND object_id = ?
-            AND relation = ?
-            AND principal_type = ?
-            AND ${principalPredicate}
-            AND principal_relation = ?`,
-    args: [
-      normalizedOrgId,
-      cols.objectType,
-      cols.objectId,
-      cols.relation,
-      cols.principalType,
-      cols.principalId,
-      cols.principalRelation,
-    ],
-  });
+      ? await exec.execute({
+          sql: `DELETE FROM authz_tuples
+                WHERE org_id = ?
+                  AND object_type = ?
+                  AND object_id = ?
+                  AND relation = ?
+                  AND principal_type = ?
+                  AND LOWER(principal_id) = LOWER(?)
+                  AND principal_relation = ?`,
+          args: [
+            normalizedOrgId,
+            cols.objectType,
+            cols.objectId,
+            cols.relation,
+            cols.principalType,
+            cols.principalId,
+            cols.principalRelation,
+          ],
+        })
+      : await exec.execute({
+          sql: `DELETE FROM authz_tuples
+                WHERE org_id = ?
+                  AND object_type = ?
+                  AND object_id = ?
+                  AND relation = ?
+                  AND principal_type = ?
+                  AND principal_id = ?
+                  AND principal_relation = ?`,
+          args: [
+            normalizedOrgId,
+            cols.objectType,
+            cols.objectId,
+            cols.relation,
+            cols.principalType,
+            cols.principalId,
+            cols.principalRelation,
+          ],
+        });
   if (!opts?.tx) {
     invalidateAuthzCache(normalizedOrgId);
   }
@@ -315,13 +332,15 @@ export async function publishWorkspaceAuthorizationModel(
       }
     }
 
+    const rowId =
+      scope === "workspace" ? compiled.modelId : `${scope}:${compiled.modelId}`;
     await exec.execute({
       sql: `INSERT INTO authz_models (
               id, scope, schema_version, model_json, catalog_json, dsl, created_at, is_active
             ) VALUES (?, ?, ?, ?, ?, ?, ?, FALSE)
             ON CONFLICT (id) DO NOTHING`,
       args: [
-        compiled.modelId,
+        rowId,
         scope,
         compiled.model.schema_version,
         JSON.stringify(compiled.model),
@@ -332,11 +351,11 @@ export async function publishWorkspaceAuthorizationModel(
     });
     await exec.execute({
       sql: `UPDATE authz_models SET is_active = FALSE WHERE scope = ? AND id <> ? AND is_active = TRUE`,
-      args: [scope, compiled.modelId],
+      args: [scope, rowId],
     });
     await exec.execute({
       sql: `UPDATE authz_models SET is_active = TRUE WHERE id = ? AND scope = ?`,
-      args: [compiled.modelId, scope],
+      args: [rowId, scope],
     });
     return { modelId: compiled.modelId, activated: true };
   };
@@ -373,16 +392,47 @@ export interface AuthzEvalOptions {
   bypassCache?: boolean | undefined;
 }
 
+function filterTuplesForModel(
+  model: OpenFgaAuthorizationModel,
+  tuples: readonly OpenFgaTupleKey[],
+): OpenFgaTupleKey[] {
+  const typeMap = new Map(model.type_definitions.map((t) => [t.type, t]));
+  return tuples.filter((tuple) => {
+    let objRef: ReturnType<typeof parseOpenFgaRef>;
+    let userRef: ReturnType<typeof parseOpenFgaRef>;
+    try {
+      objRef = parseOpenFgaRef(tuple.object);
+      userRef = parseOpenFgaRef(tuple.user);
+    } catch {
+      return false;
+    }
+    if (objRef.relation || objRef.wildcard) return false;
+    const relations = typeMap.get(objRef.type)?.metadata?.relations;
+    if (!relations) return false;
+    const allowed = new Map(Object.entries(relations)).get(
+      tuple.relation,
+    )?.directly_related_user_types;
+    if (!allowed || allowed.length === 0) return false;
+    return allowed.some((ref) => {
+      if (ref.type !== userRef.type) return false;
+      if (userRef.wildcard) return ref.wildcard !== undefined;
+      if (ref.wildcard !== undefined) return false;
+      return (ref.relation ?? undefined) === (userRef.relation ?? undefined);
+    });
+  });
+}
+
 export async function checkAuthz(
   orgId: string,
   query: BoundedCheckQuery,
   opts?: AuthzEvalOptions,
 ): Promise<BoundedCheckResult> {
   const model = opts?.model ?? getCompiledWorkspaceAuthorizationModel().model;
-  const tuples = await readOrgAuthzTuples(orgId, {
+  const rawTuples = await readOrgAuthzTuples(orgId, {
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const tuples = filterTuplesForModel(model, rawTuples);
   return evaluateBoundedOpenFgaCheck(
     model,
     tuples,
@@ -400,10 +450,11 @@ export async function batchCheckAuthz(
 ): Promise<BoundedCheckResult[]> {
   if (queries.length === 0) return [];
   const model = opts?.model ?? getCompiledWorkspaceAuthorizationModel().model;
-  const tuples = await readOrgAuthzTuples(orgId, {
+  const rawTuples = await readOrgAuthzTuples(orgId, {
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const tuples = filterTuplesForModel(model, rawTuples);
   const evalOpts =
     opts?.contextualTuples !== undefined
       ? { contextualTuples: opts.contextualTuples }
@@ -419,10 +470,11 @@ export async function expandAuthz(
   opts?: Omit<AuthzEvalOptions, "contextualTuples">,
 ): Promise<OpenFgaExpandNode> {
   const model = opts?.model ?? getCompiledWorkspaceAuthorizationModel().model;
-  const tuples = await readOrgAuthzTuples(orgId, {
+  const rawTuples = await readOrgAuthzTuples(orgId, {
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const tuples = filterTuplesForModel(model, rawTuples);
   return evaluateBoundedOpenFgaExpand(model, tuples, query);
 }
 
@@ -432,10 +484,11 @@ export async function listAuthzObjects(
   opts?: AuthzEvalOptions,
 ): Promise<string[]> {
   const model = opts?.model ?? getCompiledWorkspaceAuthorizationModel().model;
-  const tuples = await readOrgAuthzTuples(orgId, {
+  const rawTuples = await readOrgAuthzTuples(orgId, {
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const tuples = filterTuplesForModel(model, rawTuples);
   const allTuples = opts?.contextualTuples?.length
     ? [...tuples, ...opts.contextualTuples]
     : tuples;
@@ -473,10 +526,11 @@ export async function listAuthzPrincipals(
   opts?: AuthzEvalOptions,
 ): Promise<string[]> {
   const model = opts?.model ?? getCompiledWorkspaceAuthorizationModel().model;
-  const tuples = await readOrgAuthzTuples(orgId, {
+  const rawTuples = await readOrgAuthzTuples(orgId, {
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const tuples = filterTuplesForModel(model, rawTuples);
   const allTuples = opts?.contextualTuples?.length
     ? [...tuples, ...opts.contextualTuples]
     : tuples;
@@ -513,17 +567,22 @@ async function loadOrgGroupIdsForPrincipal(
   principalId: string,
   exec: DbExec,
 ): Promise<string[]> {
-  const principalPredicate =
+  const { rows } =
     principalType === "user"
-      ? "LOWER(principal_id) = LOWER(?)"
-      : "principal_id = ?";
-  const { rows } = await exec.execute({
-    sql: `SELECT group_id
-          FROM org_group_members
-          WHERE org_id = ? AND principal_type = ? AND ${principalPredicate}
-          ORDER BY group_id ASC`,
-    args: [orgId, principalType, principalId],
-  });
+      ? await exec.execute({
+          sql: `SELECT group_id
+                FROM org_group_members
+                WHERE org_id = ? AND principal_type = ? AND LOWER(principal_id) = LOWER(?)
+                ORDER BY group_id ASC`,
+          args: [orgId, principalType, principalId],
+        })
+      : await exec.execute({
+          sql: `SELECT group_id
+                FROM org_group_members
+                WHERE org_id = ? AND principal_type = ? AND principal_id = ?
+                ORDER BY group_id ASC`,
+          args: [orgId, principalType, principalId],
+        });
   return rows
     .filter(isRecord)
     .map((r) => String(r.group_id ?? ""))

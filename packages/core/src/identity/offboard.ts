@@ -286,6 +286,55 @@ export async function offboardMember(
       }
     }
 
+    if (transferTo && tableColumns.has("authz_tuples")) {
+      const creatorRows = orgId
+        ? await tx.execute({
+            sql: `SELECT org_id, object_type, object_id
+                  FROM authz_tuples
+                  WHERE relation = 'creator' AND principal_type = 'user'
+                    AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : await tx.execute({
+            sql: `SELECT org_id, object_type, object_id
+                  FROM authz_tuples
+                  WHERE relation = 'creator' AND principal_type = 'user'
+                    AND LOWER(principal_id) = ?`,
+            args: [oldEmail],
+          });
+      const now = Date.now();
+      for (const row of creatorRows.rows) {
+        const rec = row as {
+          org_id?: unknown;
+          object_type?: unknown;
+          object_id?: unknown;
+        };
+        if (
+          typeof rec.org_id === "string" &&
+          typeof rec.object_type === "string" &&
+          typeof rec.object_id === "string"
+        ) {
+          await tx.execute({
+            sql: `INSERT INTO authz_tuples (
+                    org_id, object_type, object_id, relation,
+                    principal_type, principal_id, principal_relation,
+                    created_by, created_at
+                  ) VALUES (?, ?, ?, 'creator', 'user', ?, '', ?, ?)
+                  ON CONFLICT (org_id, object_type, object_id, relation, principal_type, principal_id, principal_relation)
+                  DO NOTHING`,
+            args: [
+              rec.org_id,
+              rec.object_type,
+              rec.object_id,
+              transferTo,
+              transferTo,
+              now,
+            ],
+          });
+        }
+      }
+    }
+
     for (const entry of identityColumns) {
       const columns = tableColumns.get(entry.table);
       if (!columns?.has(entry.column)) continue;
@@ -388,23 +437,29 @@ export async function offboardMember(
         })
       : { rowsAffected: 0 };
     if (tableColumns.has("org_group_members")) {
-      const removedGroupMembers = await tx.execute({
-        sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ?${
-          orgId ? " AND org_id = ?" : ""
-        }`,
-        args: orgId ? [oldEmail, orgId] : [oldEmail],
-      });
+      const removedGroupMembers = orgId
+        ? await tx.execute({
+            sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : await tx.execute({
+            sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ?`,
+            args: [oldEmail],
+          });
       if (removedGroupMembers.rowsAffected > 0) {
         cleanupCounts["org_group_members"] = removedGroupMembers.rowsAffected;
       }
     }
     if (tableColumns.has("authz_tuples")) {
-      const removedTuples = await tx.execute({
-        sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ?${
-          orgId ? " AND org_id = ?" : ""
-        }`,
-        args: orgId ? [oldEmail, orgId] : [oldEmail],
-      });
+      const removedTuples = orgId
+        ? await tx.execute({
+            sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : await tx.execute({
+            sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ?`,
+            args: [oldEmail],
+          });
       if (removedTuples.rowsAffected > 0) {
         cleanupCounts["authz_tuples"] = removedTuples.rowsAffected;
       }
