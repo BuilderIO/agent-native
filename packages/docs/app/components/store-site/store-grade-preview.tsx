@@ -1002,17 +1002,12 @@ export function gradePanels({
       />
     ),
     Performance: (
-      <>
-        <PerformancePanel
-          product={product}
-          products={products}
-          trials={trials}
-          taskLabels={taskLabels}
-        />
-        {product.cells[2]?.retiming && (
-          <RetimingNote retiming={product.cells[2].retiming} />
-        )}
-      </>
+      <PerformancePanel
+        product={product}
+        products={products}
+        trials={trials}
+        taskLabels={taskLabels}
+      />
     ),
     Development: <DevelopmentPanel product={product} />,
   };
@@ -1083,6 +1078,10 @@ export function gradePanels({
                       ),
                     ))) &&
                 panels[label]
+              )}
+              {/* Also beside a letter from another test, which shows no times. */}
+              {label === "Performance" && product.cells[2]?.retiming && (
+                <RetimingNote retiming={product.cells[2].retiming} />
               )}
               {note && <GradeNote note={note} />}
               {range && <BorderlineLine range={range} />}
