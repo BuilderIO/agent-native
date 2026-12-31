@@ -32,7 +32,9 @@ import {
   WorkflowTrial,
   unlinkedSpeeds,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable } from "./store-grade-table";
+import { appValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -2039,6 +2041,7 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
 // oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
 // oracle-change: The review grades Get’s web edition against Material Maker on Linux.
 // oracle-change: The December 30 rerun stops the clock at the finished result, not at self-dismissing notices.
+// oracle-change: The web edition’s test moved from Linux with three jobs to a Mac with four.
 it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
@@ -2051,7 +2054,11 @@ it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
     31.98,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(18.6, 1);
+  const web = reviewReport(review).score;
+  expect(web.performance).toBeCloseTo(26.56, 2);
+  // The note under the grade quotes this Overall.
+  expect(appValues(guideScore(web)).overall).toBeCloseTo(51.53, 2);
+  expect(review.gradeNote).toContain("51.5, where C starts at 50");
   expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
     39.64,
     2,

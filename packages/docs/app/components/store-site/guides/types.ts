@@ -275,6 +275,8 @@ export type AppGuide = {
   performance?: string;
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
+  /** Shown under the review’s grade table. */
+  gradeNote?: string;
   compatibility: Compatibility;
   /** This review’s own examples, shown after the shared image comparisons. */
   stories?: (ImageStudy | StoryStudy)[];

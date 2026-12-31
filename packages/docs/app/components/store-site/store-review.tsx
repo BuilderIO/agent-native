@@ -308,7 +308,10 @@ function ReviewContent({
             performanceLive={Boolean(timings)}
             products={products}
             notice={separateSpeedNotice}
-            notes={translatedSpeedNotes}
+            notes={[
+              ...(review.gradeNote ? [review.gradeNote] : []),
+              ...translatedSpeedNotes,
+            ]}
             panels={
               verdict &&
               ((product) =>

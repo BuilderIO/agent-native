@@ -1,29 +1,46 @@
 # MaterialCraft and Material Maker speed test
 
-December 26, 2026. We timed Material Maker 1.8 (native Linux build using Vulkan on an NVIDIA L4 GPU) and MaterialCraft web 0.5.0 (served locally in Chrome for Testing 159.0.8154.112 with hardware OpenGL via `--use-angle=gl` on the same NVIDIA L4) on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). Substance 3D Designer needs an Adobe sign-in, so it wasn’t in this Linux test.
+December 30, 2026. We timed Material Maker 1.8 (Mac app, Vulkan on the M1 graphics chip) and MaterialCraft web 0.5.0, the edition Get installs (served locally with the Store’s sandbox headers, in Google Chrome 159.0.8154.113 with a new profile for every run), on one Mac mini with an M1 chip, 16 GB of memory, macOS 26.7.1 and a 1920 × 1080 screen.
 
-Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG bitmaps (`a-color.png`, `a-grain.png`) through Levels/Tones and a Multiply blend to produce three 4096x4096 maps: `BaseColour = Levels(a-color, 0.1..0.9) * Levels(a-grain, 0.3..1.0)`, `Height = Levels(a-grain, 0.2..0.8)`, and `Roughness = Levels(a-grain, 0.9..0.4)`.
+This replaces the Linux test of December 26, 2026, which stays in this folder’s history.
 
-- **Open a 4096-pixel material graph (512 px preview):** from confirming the project file in the Open dialog until the 512x512 preview finishes drawing and stops changing for 2 seconds in a 50 fps screen recording (quiet span excluded).
-- **Change one Levels output bound at 2048 px preview:** starting from the graph already open and settled at 2048x2048 preview, changing the color input’s Red channel `out_max` from `0.90` to `0.00` until the preview settles on the recolored cyan/teal material and stops changing for 2 seconds (quiet span excluded).
-- **Export three 4096-pixel maps as 8-bit PNG:** in a fresh session with no prior export, from clicking final Export/Open until the exported file(s) stop changing in size and mtime for 2 seconds (quiet span excluded). MaterialCraft writes one uncompressed ZIP (`heavy-a_outputs.zip`, 34.7 MB) containing three 8-bit Raw PNGs; Material Maker writes three separate 8-bit PNGs (35.1 MB total).
+## Why it was repeated, and when that was decided
 
-Each app ran all three jobs five times in alternating order (`R1: MC, MM`, `R2: MM, MC`, `R3: MC, MM`, `R4: MM, MC`, `R5: MC, MM`), one app open at a time in a fresh process, and the middle time counts. [All 30 counted times in milliseconds](runs.csv)
+The test had to be repeated because the old one had no recordings and its open and edit end points counted any pixel change. It was repeated on a Mac mini M1. We didn’t record why we moved from the Linux machine. The move and the fourth job were both decided before any time from this test existed, but after the old Linux grades and earlier Mac times for the web edition were known. The rules below were written after practice and before the first counted round.
 
-| Job                                               | Material Maker | MaterialCraft |
-| ------------------------------------------------- | -------------- | ------------- |
-| Open a 4096-pixel material graph (512 px preview) | 3.86 seconds   | 6.52 seconds  |
-| Change one Levels output bound at 2048 px preview | 0.04 seconds   | 8.70 seconds  |
-| Export three 4096-pixel maps as 8-bit PNG         | 25.39 seconds  | 37.77 seconds |
+The earlier Mac times for MaterialCraft’s web edition came from another Mac and another test. Compared with the Linux test, they were better for MaterialCraft at editing (6.2 seconds against 8.7) and exporting (17.6 against 37.8), and worse at opening (7.7 against 6.5). Material Maker’s earlier times on a Mac were also quicker than on Linux at opening and exporting, and slower at editing.
 
-For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
+## Jobs
 
-Scores: Material Maker A (100) and MaterialCraft D (18.6). Material Maker was faster on all three jobs. The letters compare these two apps only.
+Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG pictures through Levels and a Multiply blend to color, height and roughness maps.
 
-## Details
+- **Open a 4096-pixel material graph (512 px preview):** from clicking Open in the file window until the preview is finished. Material Maker draws only its 3D preview at this point; MaterialCraft draws the flat picture too.
+- **Change one Levels output bound at 2048 px preview:** the color picture’s red output maximum goes from 0.90 to 0.00. The clock starts at the key press in MaterialCraft and at the first movement of a drag in Material Maker.
+- **Change the Blend mode from Multiply to Screen at 2048 px preview:** from the click on Screen, with the list already open.
+- **Export three 4096-pixel maps as 8-bit PNG:** from the final click until the last file is first complete under its final name, in a fresh process with no earlier export. The document stays as each app opens it: 4096 pixels in Material Maker, a 512-pixel preview in MaterialCraft.
 
-- **Hardware and compute engines:** Both apps drew on the NVIDIA L4 GPU (verified in `nvidia-smi`; Material Maker via Vulkan 1.4.329 Forward+, MaterialCraft via ANGLE OpenGL 4.5.0 with zero software fallback). MaterialCraft web 0.5.0 computes its node graphs on one CPU thread in WebAssembly (`Engine: CPU (1 threads)`) at 16 bits per channel integer internally, then encodes 8-bit PNG Raw outputs into a ZIP. Material Maker 1.8 computes its node graphs on the GPU via Vulkan compute shaders in 16-bit floating point per channel (`rgba16f`) by default (`render_output_to_texture` with `is_32_bits = false`), then saves three separate 8-bit PNG files.
-- **Why five rounds ran:** Our pre-test rule extended from three to five rounds whenever any job spread more than 15% across rounds 1-3. Material Maker’s GPU Levels edit ranged from 35.2 to 55.7 ms (20.5 ms spread, equal to one 50 fps video frame, 58.2%, well under 100 ms). All other five app-job series stayed within 1.9% spread across all five rounds (MC Open 1.88%, MM Open 1.01%, MC Levels 0.47%, MC Export 0.46%, MM Export 1.30%).
-- **Stopped attempt:** We stopped one start of round 3 during its second job for a reason unrelated to either app, then ran the whole round again.
-- **End checks:** We judged all 30 counted end pictures ourselves before opening any times (all 30 matched the target visual states with zero foreign windows). Every 4096x4096 exported map in all five rounds passed pixel-by-pixel verification against our independent calculation within 1 level of 255 of our script’s rounded 8-bit calculation across all 150,994,944 RGB channels (`check.mjs`; against the unrounded floating-point calculation, the largest difference was 0.503 levels in MaterialCraft and 1.24 levels in Material Maker).
-- **Sensitivity:** Leaving out any single round gives Material Maker A (100 to 100) and MaterialCraft D (18.6 to 19.0). Shifting either app’s two picture-timed jobs by +/-17 ms or +/-57 ms gives MaterialCraft 16.7 to 21.0 (still D) and Material Maker 100 (A). Every job took at least one app more than 1.0 second, both overall and with any single round omitted.
+The three picture jobs end at the last screen change inside the app’s work area. A later repaint is left out only if it differs from the final picture in no pixel by more than 12 of 255. Tooltips, finished notices, selection and focus marks and cursor blink don’t count. The 30 ms our script holds each click is kept in for both apps.
+
+Each app ran all four jobs five times, taking turns to go first, one app open at a time in a fresh process, and the middle time counts. A job counts only if at least one app needed a second or more. [All 40 counted times in milliseconds](runs.csv)
+
+| Job                            | Material Maker | MaterialCraft |
+| ------------------------------ | -------------- | ------------- |
+| Open the graph                 | 2.25 seconds   | 3.36 seconds  |
+| Change one Levels output bound | 0.12 seconds   | 3.89 seconds  |
+| Change the Blend mode          | 0.51 seconds   | 3.86 seconds  |
+| Export three maps              | 14.96 seconds  | 19.13 seconds |
+
+For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the results.
+
+Scores: Material Maker A (100) and MaterialCraft D (26.6). Material Maker was faster at all four jobs. MaterialCraft’s Overall on its review is 51.5, where C starts at 50. Under the Linux test it was 49.9, a D. That change comes from the new test; it doesn’t show that MaterialCraft got faster.
+
+- **Without the Screen job** MaterialCraft’s Speed would be 31.5 and its Overall 52.5.
+- **Leaving out any one round** gives MaterialCraft a Speed of 26.5 to 26.7 and an Overall of 51.5 to 51.6.
+
+## Checks
+
+- **One fault in our checker.** The reference picture for MaterialCraft’s export run was saved before we trimmed 2 pixels from the watched area, so the checker flagged all of MaterialCraft’s export runs. We trimmed the reference the same way after the runs and checked again: 0.26% of pixels differed, against the 2% limit set before the first round. No time changed, so it changed no result. The first run of each round counts for both apps, with the same limit.
+- **Exports.** 15 export sets (45 maps), including the 10 counted ones, match our own calculation within 1 level of 255.
+- **Two AI readers** on different models read the 30 recordings of the picture jobs without times. They chose the same frame for all 30. They got the end rules word for word, plus two lines added to their instructions: a small recorder mark blinks in the bottom-right corner, and compression shimmer isn’t a change.
+- **Where the readers and the log differ.** On MaterialCraft’s opening, the screen log ends 16 to 33 ms after the readers, when an old row highlight clears. Our rule for this test leaves selection marks out, though our general end rule counts selection outlines. We use the later log time, which is the worse one for MaterialCraft. The grades are the same either way.
+- **Graphics.** Both apps drew on the M1 graphics chip. MaterialCraft calculates its graph on one processor thread (`Engine: CPU (1 threads)`); Material Maker calculates on the graphics chip.

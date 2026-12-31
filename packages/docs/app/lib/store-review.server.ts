@@ -311,6 +311,7 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       gradeNotesMarkdown(coverage).replaceAll("](/", `](${siteUrl}/`),
+      ...(review.gradeNote ? [review.gradeNote] : []),
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
