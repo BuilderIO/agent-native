@@ -235,6 +235,14 @@ describe("isBlockedExtensionUrl", () => {
     "http://[ff00::1]/",
     "http://[::ffff:7f00:1]/",
     "http://[0:0:0:0:0:ffff:7f00:1]/",
+    "http://[::7f00:1]:11434/",
+    "http://[::7f00]/",
+    "http://[::a00:1]/",
+    "http://[::ac10:1]/",
+    "http://[::c0a8:1]/",
+    "http://[::a9fe:a9fe]/",
+    "http://[::6440:1]/",
+    "http://[0:0:0:0:0:0:10.0.0.1]/",
     "https://127.0.0.1.nip.io/",
     "https://169.254.169.254.nip.io/",
     "http://metadata.google.internal/",
@@ -247,6 +255,7 @@ describe("isBlockedExtensionUrl", () => {
     expect(isBlockedExtensionUrl("https://example.com/api")).toBe(false);
     expect(isBlockedExtensionUrl("http://192.0.1.1/")).toBe(false);
     expect(isBlockedExtensionUrl("https://fc.example.com/")).toBe(false);
+    expect(isBlockedExtensionUrl("http://[::808:808]/")).toBe(false);
   });
 });
 
@@ -262,6 +271,38 @@ describe("isBlockedExtensionUrlWithDns (DNS rebinding guard)", () => {
     ).toBe(true);
     vi.doUnmock("node:dns/promises");
     vi.resetModules();
+  });
+
+  it("blocks a hostname that resolves to a dotted IPv4-compatible loopback", async () => {
+    vi.doMock("node:dns/promises", () => ({
+      lookup: async () => [{ address: "::127.0.0.1", family: 6 }],
+    }));
+    vi.resetModules();
+    try {
+      const mod = await import("./url-safety.js");
+      expect(
+        await mod.isBlockedExtensionUrlWithDns("https://example.com/"),
+      ).toBe(true);
+    } finally {
+      vi.doUnmock("node:dns/promises");
+      vi.resetModules();
+    }
+  });
+
+  it("blocks a hostname that resolves to an expanded IPv4-compatible loopback", async () => {
+    vi.doMock("node:dns/promises", () => ({
+      lookup: async () => [{ address: "0:0:0:0:0:0:7f00:1", family: 6 }],
+    }));
+    vi.resetModules();
+    try {
+      const mod = await import("./url-safety.js");
+      expect(
+        await mod.isBlockedExtensionUrlWithDns("https://example.com/"),
+      ).toBe(true);
+    } finally {
+      vi.doUnmock("node:dns/promises");
+      vi.resetModules();
+    }
   });
 
   it("blocks even when one of multiple resolved IPs is private", async () => {
@@ -318,6 +359,15 @@ describe("ssrfSafeFetch per-hop policies", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("rejects an IPv4-compatible loopback literal before any request is sent", async () => {
+    const fetchMock = vi.fn(async () => new Response("unexpected request"));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(ssrfSafeFetch("http://[::7f00:1]:11434/")).rejects.toThrow(
+      /SSRF blocked: refusing to fetch private\/internal address/,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("rejects a non-HTTPS initial URL before any request is sent", async () => {
