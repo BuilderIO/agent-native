@@ -1,9 +1,9 @@
 diff --git a/apps/gridcraft-web/src/leave_warning.rs b/apps/gridcraft-web/src/leave_warning.rs
 new file mode 100644
-index 0000000..1e806e1
+index 0000000..08f7502
 --- /dev/null
 +++ b/apps/gridcraft-web/src/leave_warning.rs
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,43 @@
 +//! Closing or reloading the tab with unsaved changes asks first, with the browser's own prompt.
 +//! The same file serves every editor that has no copy of its work to bring back.
 +
@@ -22,9 +22,18 @@ index 0000000..1e806e1
 +    UNSAVED.with(|u| u.set(unsaved));
 +}
 +
-+/// Listen once for the page's life. A page that hosts the app (`?host=parent`) hears about unsaved
-+/// changes itself and guards its own leaving, so a hosted app doesn't call this.
++/// Whether Agent-Native Desktop serves the page.
++pub fn on_desktop() -> bool {
++    web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid"))
++}
++
++/// Listen once for the page's life. Desktop asks about unsaved changes itself before it reloads or
++/// quits, and a second question there could stop it silently. A page that hosts the app
++/// (`?host=parent`) guards its own leaving too, so a hosted app doesn't call this.
 +pub fn install() {
++    if on_desktop() {
++        return;
++    }
 +    let Some(window) = web_sys::window() else { return };
 +    let ask = Closure::<dyn FnMut(web_sys::Event)>::new(|event: web_sys::Event| {
 +        if UNSAVED.with(Cell::get) {
@@ -52,7 +61,7 @@ index 2de2f32..a8eb03c 100644
  mod prefs;
  #[cfg(target_arch = "wasm32")]
 diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
-index c417653..ebaf751 100644
+index c417653..87b09a1 100644
 --- a/apps/gridcraft-web/src/web.rs
 +++ b/apps/gridcraft-web/src/web.rs
 @@ -107,6 +107,9 @@ pub fn start() {
@@ -102,7 +111,7 @@ index c417653..ebaf751 100644
                          && let Some((entry, bridge)) = save
                      {
 -                        bridge.abort(entry.request_id);
-+                        if desktop_page(&w) {
++                        if crate::leave_warning::on_desktop() {
 +                            bridge.abort(entry.request_id);
 +                        } else {
 +                            bridge.complete_picker(entry, None);
@@ -110,13 +119,13 @@ index c417653..ebaf751 100644
                      }
                  }
                  Err(e) => {
-@@ -550,9 +568,21 @@ fn download(name: &str, bytes: &[u8], save: Option<(PendingWebSave, DownloadBrid
+@@ -550,6 +568,13 @@ fn download(name: &str, bytes: &[u8], save: Option<(PendingWebSave, DownloadBrid
          .as_ref()
          .is_some_and(|(_, bridge)| window.location().hostname().ok().is_some_and(|h| bridge.can_await_download_event(&h)));
      trigger_anchor_download(&window, name, bytes, if awaiting { save.as_ref() } else { None })?;
 +    // An ordinary browser never says how a download ended: started counts as saved.
 +    if let Some((entry, bridge)) = save
-+        && !desktop_page(&window)
++        && !crate::leave_warning::on_desktop()
 +    {
 +        bridge.complete_picker(entry, None);
 +        return Ok(true);
@@ -124,11 +133,3 @@ index c417653..ebaf751 100644
      Ok(awaiting)
  }
  
-+/// Whether Agent-Native Desktop serves the page. It says how each download ended.
-+fn desktop_page(window: &web_sys::Window) -> bool {
-+    window.location().hostname().is_ok_and(|host| crate::web_save::is_packaged_desktop_host(&host))
-+}
-+
- async fn write_file_handle(handle: &JsValue, bytes: &[u8]) -> Result<(), String> {
-     let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
-     let create_fn: js_sys::Function = js_sys::Reflect::get(handle, &JsValue::from_str("createWritable"))

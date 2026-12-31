@@ -298,7 +298,7 @@
         },
         {
           "file": "013-leave-warning.patch",
-          "digest": "3b531b238f77496677b602f91dcec6b9bee3669f915648bf97fa300627bf8969"
+          "digest": "503440611305974c817849d8c6976a6c627f3ba25b365b352759623557335a4a"
         }
       ]
     },
@@ -433,7 +433,7 @@
         },
         {
           "file": "002-leave-warning.patch",
-          "digest": "40cd3493c90d0b29c8769ce90ed148d88dd0189aeef87ec4c1f0c2c5b45493b4"
+          "digest": "7cd5bc31177596cc02957f14469c121d5b60679bf62725299fab9a87a74c5201"
         }
       ]
     },
@@ -500,7 +500,7 @@
         },
         {
           "file": "006-leave-warning.patch",
-          "digest": "f61ba2a44e61ca2093d45a78f7322b307bbf71504e3ac5d5d500eaa906e35a1f"
+          "digest": "7cd3e759cabc16bfb4e36c8b7cb0f9715bf536497e50c641d767a67b6c02fb20"
         }
       ]
     },
@@ -516,7 +516,7 @@
         },
         {
           "file": "002-leave-warning.patch",
-          "digest": "e3509d0ff831acf16694ab75114505163946eb5b465143c22f59a2b4c412aa39"
+          "digest": "799792340031e8bc817970ac143a6b8429489f281c4b89f60be3640787d29bca"
         }
       ]
     },
@@ -564,7 +564,7 @@
         },
         {
           "file": "010-leave-warning.patch",
-          "digest": "df510153970bbfe387be4616a4926a602cab3d95da17159ef7feb6d7f218aab8"
+          "digest": "7d90642386684d51ef0251bb963b281553fd5465063eb2a4f99c66deff9d33cb"
         }
       ]
     },

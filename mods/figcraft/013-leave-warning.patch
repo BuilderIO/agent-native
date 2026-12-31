@@ -1,9 +1,9 @@
 diff --git a/apps/figcraft-web/src/leave_warning.rs b/apps/figcraft-web/src/leave_warning.rs
 new file mode 100644
-index 0000000..1e806e1
+index 0000000..08f7502
 --- /dev/null
 +++ b/apps/figcraft-web/src/leave_warning.rs
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,43 @@
 +//! Closing or reloading the tab with unsaved changes asks first, with the browser's own prompt.
 +//! The same file serves every editor that has no copy of its work to bring back.
 +
@@ -22,9 +22,18 @@ index 0000000..1e806e1
 +    UNSAVED.with(|u| u.set(unsaved));
 +}
 +
-+/// Listen once for the page's life. A page that hosts the app (`?host=parent`) hears about unsaved
-+/// changes itself and guards its own leaving, so a hosted app doesn't call this.
++/// Whether Agent-Native Desktop serves the page.
++pub fn on_desktop() -> bool {
++    web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid"))
++}
++
++/// Listen once for the page's life. Desktop asks about unsaved changes itself before it reloads or
++/// quits, and a second question there could stop it silently. A page that hosts the app
++/// (`?host=parent`) guards its own leaving too, so a hosted app doesn't call this.
 +pub fn install() {
++    if on_desktop() {
++        return;
++    }
 +    let Some(window) = web_sys::window() else { return };
 +    let ask = Closure::<dyn FnMut(web_sys::Event)>::new(|event: web_sys::Event| {
 +        if UNSAVED.with(Cell::get) {

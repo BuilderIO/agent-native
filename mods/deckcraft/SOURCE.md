@@ -83,4 +83,4 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   browser's own prompt. Before, the changes were gone without a word.
 - In an ordinary browser, a started Save or Save As download now counts as
   saved, so the question stops after saving. Desktop still waits for the file.
-- A page that hosts the editor keeps its own guard, as before.
+- Desktop, and a page that hosts the editor, keep their own question, as before.

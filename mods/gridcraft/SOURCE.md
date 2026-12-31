@@ -180,4 +180,4 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
 - In a browser without a save window (Safari and Firefox), a started Save
   download now counts as saved, so the question stops after saving. Desktop
   still waits for the file.
-- A page that hosts the editor keeps its own guard, as before.
+- Desktop, and a page that hosts the editor, keep their own question, as before.
