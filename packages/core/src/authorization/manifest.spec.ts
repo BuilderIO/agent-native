@@ -1,20 +1,18 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
-  evaluateBoundedOpenFgaExpand,
-  runFgaYamlSuite,
-} from "./fga-yaml-runner.js";
-import {
   appObjectId,
   clearRegisteredAppPermissionsForTests,
   compileAppPermissionManifest,
   compileWorkspaceAuthorizationModel,
   defineAppPermissions,
+  evaluateBoundedOpenFgaExpand,
   getCompiledWorkspaceAuthorizationModel,
   getRegisteredAppPermissions,
+  InvalidAuthorizationModelError,
   listRegisteredAppPermissions,
-} from "./manifest.js";
-import { InvalidAuthorizationModelError } from "./openfga-model.js";
+  runFgaYamlSuite,
+} from "./index.js";
 
 const formsManifest = {
   appId: "forms",
@@ -361,5 +359,63 @@ tests:
       { relation: "perm_forms_edit", object: formsObj },
     );
     expect(expand.kind).toBe("union");
+  });
+
+  it("compiles defaultOrgAccess all-members and rejects invalid tuples or empty suites", async () => {
+    const allMembers = compileWorkspaceAuthorizationModel([
+      {
+        appId: "wiki",
+        label: "Wiki",
+        defaultOrgAccess: "all-members",
+        roles: { editor: { label: "Editor" } },
+      },
+    ]);
+    expect(allMembers.dsl).toContain("member from org");
+
+    await expect(
+      runFgaYamlSuite(allMembers.model, "name: empty\ntests: []\n"),
+    ).rejects.toThrowError(
+      expect.objectContaining({ code: "invalid_manifest" }),
+    );
+
+    await expect(
+      runFgaYamlSuite(
+        allMembers.model,
+        `
+tuples:
+  - user: user:a@acme.com
+    relaton: org
+    object: org:acme
+tests:
+  - name: bad key
+    check:
+      - user: user:a@acme.com
+        object: org:acme
+        assertions:
+          member: true
+`,
+      ),
+    ).rejects.toThrowError(
+      expect.objectContaining({ code: "invalid_manifest" }),
+    );
+
+    await expect(
+      runFgaYamlSuite(
+        allMembers.model,
+        `
+tuples:
+  - user: service_principal:acme/bot
+    relation: owner
+    object: org:acme
+tests:
+  - name: disallowed subject type
+    check:
+      - user: service_principal:acme/bot
+        object: org:acme
+        assertions:
+          owner: true
+`,
+      ),
+    ).rejects.toThrowError(expect.objectContaining({ code: "invalid_ref" }));
   });
 });

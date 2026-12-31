@@ -263,6 +263,7 @@ export const CORE_OPENFGA_TYPE_DEFINITIONS: readonly OpenFgaTypeDefinition[] = [
           child: [
             { computedUserset: { relation: "owner" } },
             { computedUserset: { relation: "allowed_user" } },
+            { computedUserset: { relation: "allowed_app" } },
             {
               tupleToUserset: {
                 tupleset: { relation: "org" },
@@ -345,10 +346,18 @@ function collectRelationEdges(
     assertOpenFgaIdentifier(tuplesetRel, "tupleset relation");
     assertOpenFgaIdentifier(computedRel, "computed relation");
     const ownerDef = typeMap.get(ownerType);
-    if (!ownerDef?.relations?.[tuplesetRel]) {
+    const ownerRels = new Map(Object.entries(ownerDef?.relations ?? {}));
+    const tuplesetDef = ownerRels.get(tuplesetRel);
+    if (!ownerDef || !tuplesetDef) {
       throw new InvalidAuthorizationModelError(
         "unknown_relation",
         `Type "${ownerType}" tupleToUserset references unknown tupleset relation "${tuplesetRel}".`,
+      );
+    }
+    if (!("this" in tuplesetDef)) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_userset",
+        `Type "${ownerType}.${tuplesetRel}" must be a direct relation for tupleToUserset.`,
       );
     }
     const tuplesetMeta =
@@ -605,6 +614,29 @@ export interface AdditiveEvolutionResult {
   breakingChanges: string[];
 }
 
+function canonicalUsersetKey(node: OpenFgaUserset): string {
+  if ("this" in node) return "this";
+  if ("computedUserset" in node) {
+    return `computed:${node.computedUserset.relation}`;
+  }
+  if ("tupleToUserset" in node) {
+    return `ttu:${node.tupleToUserset.computedUserset.relation}@${node.tupleToUserset.tupleset.relation}`;
+  }
+  if ("union" in node) {
+    const parts = node.union.child.map(canonicalUsersetKey).sort();
+    return `union(${parts.join("|")})`;
+  }
+  const parts = node.intersection.child.map(canonicalUsersetKey).sort();
+  return `intersection(${parts.join("&")})`;
+}
+
+function usersetBranchKeys(node: OpenFgaUserset): string[] {
+  if ("union" in node) {
+    return node.union.child.flatMap(usersetBranchKeys);
+  }
+  return [canonicalUsersetKey(node)];
+}
+
 export function checkAdditiveModelEvolution(
   previous: OpenFgaAuthorizationModel,
   next: OpenFgaAuthorizationModel,
@@ -618,12 +650,21 @@ export function checkAdditiveModelEvolution(
       breakingChanges.push(`Removed type "${prevType.type}".`);
       continue;
     }
-    const prevRels = prevType.relations ?? {};
-    const nextRels = nextType.relations ?? {};
-    for (const relName of Object.keys(prevRels)) {
-      if (!(relName in nextRels)) {
+    const prevRels = new Map(Object.entries(prevType.relations ?? {}));
+    const nextRels = new Map(Object.entries(nextType.relations ?? {}));
+    for (const [relName, prevUserset] of prevRels) {
+      const nextUserset = nextRels.get(relName);
+      if (!nextUserset) {
         breakingChanges.push(`Removed relation "${prevType.type}.${relName}".`);
         continue;
+      }
+      const nextBranches = new Set(usersetBranchKeys(nextUserset));
+      for (const branch of usersetBranchKeys(prevUserset)) {
+        if (!nextBranches.has(branch)) {
+          breakingChanges.push(
+            `Removed userset branch "${branch}" from "${prevType.type}.${relName}".`,
+          );
+        }
       }
       const prevDirect =
         prevType.metadata?.relations?.[relName]?.directly_related_user_types ??

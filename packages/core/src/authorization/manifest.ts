@@ -279,8 +279,11 @@ export function compileAppPermissionManifest(
   }
 
   // Validate permission role references.
+  const permEntries = new Map(Object.entries(manifest.permissions));
+  const roleEntries = new Map(Object.entries(manifest.roles));
   for (const permKey of permKeys) {
-    const permDef = manifest.permissions[permKey];
+    const permDef = permEntries.get(permKey);
+    if (!permDef) continue;
     for (const roleKey of permDef.roles) {
       if (!roleRelationMap.has(roleKey)) {
         throw new InvalidAuthorizationModelError(
@@ -330,9 +333,9 @@ export function compileAppPermissionManifest(
   ];
 
   for (const roleKey of roleKeys) {
-    const roleDef = manifest.roles[roleKey];
+    const roleDef = roleEntries.get(roleKey);
     const rel = roleRelationMap.get(roleKey);
-    if (!rel) continue;
+    if (!roleDef || !rel) continue;
     const superiors = (impliedBy.get(roleKey) ?? [])
       .slice()
       .sort()
@@ -373,9 +376,9 @@ export function compileAppPermissionManifest(
   }
 
   for (const permKey of permKeys) {
-    const permDef = manifest.permissions[permKey];
+    const permDef = permEntries.get(permKey);
     const rel = permRelationMap.get(permKey);
-    if (!rel) continue;
+    if (!permDef || !rel) continue;
     const uniqueRoleRels = [
       ...new Set(
         permDef.roles.flatMap((r) => {
@@ -396,9 +399,11 @@ export function compileAppPermissionManifest(
         },
       });
     }
-    const [singleChild] = children;
+    const singleChild = children.at(0);
     relations[rel] =
-      children.length === 1 ? singleChild : { union: { child: children } };
+      children.length === 1 && singleChild
+        ? singleChild
+        : { union: { child: children } };
 
     catalogRelations.push({
       relation: rel,
@@ -414,7 +419,7 @@ export function compileAppPermissionManifest(
     });
   }
 
-  // `can_access` collapses entitlement and roles: creator, org admin, or any app role.
+  // `can_access` collapses entitlement and roles: creator, org admin, optional org member, or any app role.
   const canAccessChildren: OpenFgaUserset[] = [
     { computedUserset: { relation: "creator" } },
     {
@@ -423,6 +428,16 @@ export function compileAppPermissionManifest(
         computedUserset: { relation: "admin" },
       },
     },
+    ...(manifest.defaultOrgAccess === "all-members"
+      ? [
+          {
+            tupleToUserset: {
+              tupleset: { relation: "org" },
+              computedUserset: { relation: "member" },
+            },
+          },
+        ]
+      : []),
     ...roleKeys.flatMap((r) => {
       const roleRel = roleRelationMap.get(r);
       return roleRel ? [{ computedUserset: { relation: roleRel } }] : [];
@@ -525,7 +540,12 @@ export function compileWorkspaceAuthorizationModel(
     type_definitions: typeDefinitions,
   };
 
-  validateBoundedOpenFgaModel(model, { maxDepth: options?.maxDepth });
+  validateBoundedOpenFgaModel(
+    model,
+    options?.maxDepth !== undefined
+      ? { maxDepth: options.maxDepth }
+      : undefined,
+  );
 
   if (options?.previousModel) {
     const evolution = checkAdditiveModelEvolution(options.previousModel, model);
@@ -553,8 +573,8 @@ const REGISTRY_KEY = Symbol.for("@agent-native/core/app-permission-manifests");
 
 interface AppPermissionRegistryState {
   fragments: Map<string, CompiledAppPermissionFragment>;
-  cachedKey?: string;
-  cachedModel?: CompiledWorkspaceAuthorizationModel;
+  cachedKey?: string | undefined;
+  cachedModel?: CompiledWorkspaceAuthorizationModel | undefined;
 }
 
 function getRegistryState(): AppPermissionRegistryState {

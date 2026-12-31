@@ -178,5 +178,86 @@ describe("openfga-model", () => {
     expect(subjectDiff.breakingChanges).toContain(
       'Removed direct subject type "service_principal" from "group.member".',
     );
+
+    const droppedBranch: OpenFgaAuthorizationModel = {
+      schema_version: "1.1",
+      type_definitions: CORE_OPENFGA_TYPE_DEFINITIONS.map((t) =>
+        t.type === "connection"
+          ? {
+              ...t,
+              relations: {
+                ...t.relations,
+                can_use: {
+                  union: {
+                    child: [
+                      { computedUserset: { relation: "owner" } },
+                      { computedUserset: { relation: "allowed_user" } },
+                    ],
+                  },
+                },
+              },
+            }
+          : t,
+      ),
+    };
+    const branchDiff = checkAdditiveModelEvolution(base, droppedBranch);
+    expect(branchDiff.compatible).toBe(false);
+    expect(
+      branchDiff.breakingChanges.some((c) => c.includes("allowed_app")),
+    ).toBe(true);
+  });
+
+  it("includes allowed_app in connection.can_use and rejects non-direct TTU tuplesets", () => {
+    const conn = CORE_OPENFGA_TYPE_DEFINITIONS.find(
+      (t) => t.type === "connection",
+    );
+    const dsl = renderOpenFgaDsl({
+      schema_version: "1.1",
+      type_definitions: [...CORE_OPENFGA_TYPE_DEFINITIONS],
+    });
+    expect(conn).toBeDefined();
+    expect(dsl).toContain(
+      "define can_use: owner or allowed_user or allowed_app or admin from org",
+    );
+
+    const badTtu: OpenFgaAuthorizationModel = {
+      schema_version: "1.1",
+      type_definitions: [
+        { type: "user" },
+        {
+          type: "org",
+          relations: { admin: { this: {} } },
+          metadata: {
+            relations: {
+              admin: { directly_related_user_types: [{ type: "user" }] },
+            },
+          },
+        },
+        {
+          type: "bad",
+          relations: {
+            parent: { computedUserset: { relation: "indirect_parent" } },
+            indirect_parent: { this: {} },
+            can_admin: {
+              tupleToUserset: {
+                tupleset: { relation: "parent" },
+                computedUserset: { relation: "admin" },
+              },
+            },
+          },
+          metadata: {
+            relations: {
+              parent: { directly_related_user_types: [{ type: "org" }] },
+              indirect_parent: {
+                directly_related_user_types: [{ type: "org" }],
+              },
+            },
+          },
+        },
+      ],
+    };
+    expect(() => validateBoundedOpenFgaModel(badTtu)).toThrowError(
+      expect.objectContaining({ code: "invalid_userset" }),
+    );
   });
 });

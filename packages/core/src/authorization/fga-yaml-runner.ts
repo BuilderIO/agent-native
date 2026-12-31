@@ -70,6 +70,38 @@ function indexTuplesByObjectRelation(
   return index;
 }
 
+function validateTuplesAgainstModel(
+  typeMap: Map<string, OpenFgaTypeDefinition>,
+  tuples: readonly OpenFgaTupleKey[],
+): void {
+  for (const tuple of tuples) {
+    const objRef = parseOpenFgaRef(tuple.object);
+    const userRef = parseOpenFgaRef(tuple.user);
+    const typeDef = typeMap.get(objRef.type);
+    const allowed =
+      typeDef?.metadata?.relations?.[tuple.relation]
+        ?.directly_related_user_types;
+    if (!allowed || allowed.length === 0) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_ref",
+        `Relation "${objRef.type}.${tuple.relation}" does not accept direct tuple grants.`,
+      );
+    }
+    const matches = allowed.some((ref) => {
+      if (ref.type !== userRef.type) return false;
+      if (userRef.wildcard) return ref.wildcard !== undefined;
+      if (ref.wildcard !== undefined) return false;
+      return (ref.relation ?? undefined) === (userRef.relation ?? undefined);
+    });
+    if (!matches) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_ref",
+        `Subject "${tuple.user}" is not allowed for relation "${objRef.type}.${tuple.relation}".`,
+      );
+    }
+  }
+}
+
 export function evaluateBoundedOpenFgaCheck(
   model: OpenFgaAuthorizationModel,
   tuples: readonly OpenFgaTupleKey[],
@@ -97,6 +129,7 @@ export function evaluateBoundedOpenFgaCheck(
   const allTuples = options?.contextualTuples?.length
     ? [...tuples, ...options.contextualTuples]
     : tuples;
+  validateTuplesAgainstModel(typeMap, allTuples);
   const tupleIndex = indexTuplesByObjectRelation(allTuples);
   const maxDepth = options?.maxDepth ?? DEFAULT_OPENFGA_MAX_DEPTH;
   const visiting = new Set<string>();
@@ -387,18 +420,102 @@ export type FgaCheckFn = (
   contextualTuples?: readonly OpenFgaTupleKey[],
 ) => boolean | Promise<boolean>;
 
-export function parseFgaYamlSuite(yamlText: string): FgaYamlSuite {
-  const parsed = parseYaml(yamlText) as Partial<FgaYamlSuite> | null;
-  if (!parsed || !Array.isArray(parsed.tests)) {
+const ALLOWED_TUPLE_KEYS = new Set(["user", "relation", "object"]);
+
+function validateTupleList(tuples: unknown, label: string): OpenFgaTupleKey[] {
+  if (tuples === undefined) return [];
+  if (!Array.isArray(tuples)) {
     throw new InvalidAuthorizationModelError(
       "invalid_manifest",
-      "Invalid .fga.yaml suite: expected a top-level tests array.",
+      `Invalid .fga.yaml suite: ${label} must be an array.`,
     );
   }
+  return tuples.map((item, idx) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_manifest",
+        `Invalid .fga.yaml suite: ${label}[${idx}] must be an object.`,
+      );
+    }
+    const record = item as Record<string, unknown>;
+    for (const key of Object.keys(record)) {
+      if (!ALLOWED_TUPLE_KEYS.has(key)) {
+        throw new InvalidAuthorizationModelError(
+          "invalid_manifest",
+          `Invalid .fga.yaml suite: unknown key "${key}" in ${label}[${idx}].`,
+        );
+      }
+    }
+    if (
+      typeof record.user !== "string" ||
+      !record.user.trim() ||
+      typeof record.relation !== "string" ||
+      !record.relation.trim() ||
+      typeof record.object !== "string" ||
+      !record.object.trim()
+    ) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_manifest",
+        `Invalid .fga.yaml suite: ${label}[${idx}] must define non-empty string user, relation, and object.`,
+      );
+    }
+    return {
+      user: record.user,
+      relation: record.relation,
+      object: record.object,
+    };
+  });
+}
+
+export function parseFgaYamlSuite(yamlText: string): FgaYamlSuite {
+  const parsed = parseYaml(yamlText) as Partial<FgaYamlSuite> | null;
+  if (!parsed || !Array.isArray(parsed.tests) || parsed.tests.length === 0) {
+    throw new InvalidAuthorizationModelError(
+      "invalid_manifest",
+      "Invalid .fga.yaml suite: expected a non-empty top-level tests array.",
+    );
+  }
+  const suiteTuples = validateTupleList(parsed.tuples, "tuples");
+  const tests: FgaYamlTestCase[] = parsed.tests.map((testCase, idx) => {
+    const label = `tests[${idx}]`;
+    const testTuples = validateTupleList(testCase.tuples, `${label}.tuples`);
+    if (!Array.isArray(testCase.check) || testCase.check.length === 0) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_manifest",
+        `Invalid .fga.yaml suite: ${label} must include at least one check.`,
+      );
+    }
+    let assertionCount = 0;
+    const checks = testCase.check.map((check, checkIdx) => {
+      const checkLabel = `${label}.check[${checkIdx}]`;
+      const contextualTuples = validateTupleList(
+        check.contextual_tuples,
+        `${checkLabel}.contextual_tuples`,
+      );
+      assertionCount += Object.keys(check.assertions).length;
+      return {
+        ...check,
+        ...(contextualTuples.length > 0
+          ? { contextual_tuples: contextualTuples }
+          : {}),
+      };
+    });
+    if (assertionCount === 0) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_manifest",
+        `Invalid .fga.yaml suite: ${label} must include at least one assertion.`,
+      );
+    }
+    return {
+      ...testCase,
+      ...(testTuples.length > 0 ? { tuples: testTuples } : {}),
+      check: checks,
+    };
+  });
   return {
-    name: parsed.name,
-    tuples: parsed.tuples ?? [],
-    tests: parsed.tests,
+    ...(parsed.name !== undefined ? { name: parsed.name } : {}),
+    tuples: suiteTuples,
+    tests,
   };
 }
 
@@ -411,8 +528,12 @@ export async function runFgaYamlSuite(
   const runner: FgaCheckFn =
     checkFn ??
     ((tuples, query, contextualTuples) =>
-      evaluateBoundedOpenFgaCheck(model, tuples, query, { contextualTuples })
-        .allowed);
+      evaluateBoundedOpenFgaCheck(
+        model,
+        tuples,
+        query,
+        contextualTuples !== undefined ? { contextualTuples } : undefined,
+      ).allowed);
 
   let total = 0;
   let passed = 0;
