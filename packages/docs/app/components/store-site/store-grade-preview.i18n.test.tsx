@@ -126,7 +126,7 @@ describe("store-grade-preview i18n", () => {
         "GenOffice Sheets",
       );
       // oracle-change: GenOffice Sheets and Excel were retimed on December 30.
-      for (const time of ["1.35 s", "3.80 s", "2.65 s", "2.69 s"]) {
+      for (const time of ["1.28 s", "3.49 s", "2.14 s", "2.62 s"]) {
         // oracle-change: Times follow the reader’s number format.
         expect(html).toContain(
           locale === "de-DE" ? time.replace(".", ",") : time,
