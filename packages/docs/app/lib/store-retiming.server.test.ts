@@ -94,18 +94,15 @@ describe("notes on speed tests we’re timing again", () => {
     // oracle-change: The Dec 30 viewing retiming is published.
     expect(noted("figma")).not.toHaveProperty("Figma");
     expect(noted("figma")).not.toHaveProperty("FigCraft");
-    expect(noted("pitch")).toMatchObject({
-      Pitch: "slides",
-      "Open Slide": "slides",
-      DeckCraft: "slides",
-    });
+    // oracle-change: The December 31 rerun of the three slide apps is published.
+    expect(noted("pitch")).toEqual({});
     // oracle-change: The December 30 retiming of the four spreadsheet apps is published.
     // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     expect(noted("excel")).toEqual({});
   });
 
   it("says each note once under the table’s text edition", () => {
-    for (const [slug, key] of [["pitch", "slides"]] as const) {
+    for (const [slug, key] of [["google-calendar", "month"]] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
