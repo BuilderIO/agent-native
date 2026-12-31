@@ -105,6 +105,22 @@ describe("db-move-schema", () => {
       ),
     ).toBe(1);
     expect(errors.at(-1)).toMatch(/Missing or empty value for --ledger/);
+
+    expect(
+      await runDbMoveSchema(
+        ["--to", "app_crm", "--tables", "deals", "--lock-timeout", "0s"],
+        io,
+      ),
+    ).toBe(1);
+    expect(errors.at(-1)).toMatch(/Invalid --lock-timeout value "0s"/);
+
+    expect(
+      await runDbMoveSchema(
+        ["--to", "app_crm", "--tables", "deals", "--lock-timeout=5s; DROP"],
+        io,
+      ),
+    ).toBe(1);
+    expect(errors.at(-1)).toMatch(/Invalid --lock-timeout value/);
   });
 
   it("moves tables with auto-updatable compatibility views supporting INSERT ... ON CONFLICT", async () => {

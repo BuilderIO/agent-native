@@ -241,6 +241,23 @@ function splitStatements(sql) {
       while (i < sql.length && sql[i] !== "\n") i++;
       continue;
     }
+    if (!inSingle && ch === "/" && next === "*") {
+      let depth = 1;
+      i += 2;
+      while (i < sql.length && depth > 0) {
+        if (sql.startsWith("/*", i)) {
+          depth++;
+          i += 2;
+        } else if (sql.startsWith("*/", i)) {
+          depth--;
+          i += 2;
+        } else {
+          i++;
+        }
+      }
+      buf += " ";
+      continue;
+    }
     if (ch === "'") {
       buf += ch;
       if (inSingle && next === "'") {

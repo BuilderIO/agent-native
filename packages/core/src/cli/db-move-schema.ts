@@ -8,6 +8,8 @@ import {
 import { createPostgresScriptClient } from "../scripts/db/postgres-client.js";
 
 const SQL_IDENTIFIER_RE = /^[a-z_][a-z0-9_]*$/i;
+const LOCK_TIMEOUT_RE = /^[1-9]\d*(?:ms|s|min)$/;
+const DEFAULT_LOCK_TIMEOUT = "5s";
 
 export interface SchemaMovePlanOptions {
   from?: string | undefined;
@@ -168,6 +170,7 @@ function parseDbMoveSchemaArgs(args: string[]): {
   ledger?: string | undefined;
   role?: string | undefined;
   url?: string | undefined;
+  lockTimeout: string;
 } {
   let help = false;
   let apply = false;
@@ -176,6 +179,7 @@ function parseDbMoveSchemaArgs(args: string[]): {
   let ledger: string | undefined;
   let role: string | undefined;
   let url: string | undefined;
+  let lockTimeout = DEFAULT_LOCK_TIMEOUT;
   const tables: string[] = [];
 
   for (let i = 0; i < args.length; i++) {
@@ -220,11 +224,24 @@ function parseDbMoveSchemaArgs(args: string[]): {
       i++;
     } else if (arg.startsWith("--url=")) {
       url = requireFlagValue("--url", arg.slice("--url=".length));
+    } else if (arg === "--lock-timeout") {
+      lockTimeout = requireFlagValue("--lock-timeout", next);
+      i++;
+    } else if (arg.startsWith("--lock-timeout=")) {
+      lockTimeout = requireFlagValue(
+        "--lock-timeout",
+        arg.slice("--lock-timeout=".length),
+      );
     } else {
       throw new Error(`Unknown option: ${arg}`);
     }
   }
-  return { help, apply, from, to, tables, ledger, role, url };
+  if (!LOCK_TIMEOUT_RE.test(lockTimeout)) {
+    throw new Error(
+      `Invalid --lock-timeout value "${lockTimeout}". Expected a positive duration like 500ms, 5s, or 1min.`,
+    );
+  }
+  return { help, apply, from, to, tables, ledger, role, url, lockTimeout };
 }
 
 export async function runDbMoveSchema(
@@ -252,6 +269,7 @@ Options:
   --ledger <name>      Also move <name> and <name>_named migration ledger tables
   --role <name>        Runtime role to grant USAGE on the target schema
   --url <url>          Database URL (default: DATABASE_URL_UNPOOLED or DATABASE_URL)
+  --lock-timeout <dur> PostgreSQL lock_timeout for --apply (default: ${DEFAULT_LOCK_TIMEOUT})
   --apply              Execute Deploy 1 statements inside a single transaction
   --help, -h           Show this help message`);
     return 0;
@@ -298,6 +316,8 @@ Options:
   const client = await createPostgresScriptClient(dbUrl);
   try {
     await client.begin(async (tx) => {
+      // raw-sql-ok: validated PostgreSQL duration literal
+      await tx.unsafe(`SET LOCAL lock_timeout = '${parsed.lockTimeout}'`);
       for (const stmt of plan.deploy1MoveWithViewsSql) {
         // raw-sql-ok: validated schema and table identifiers
         await tx.unsafe(stmt);

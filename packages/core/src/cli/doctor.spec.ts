@@ -1529,4 +1529,41 @@ describe("workspace database schema uniqueness", () => {
     const parsed = JSON.parse(out.join(""));
     expect(parsed.findings).toEqual([]);
   });
+
+  it("discovers sibling apps from deployment.workspace.appsDirectory", async () => {
+    const root = makeTempAppRoot({
+      "package.json": JSON.stringify({
+        name: "workspace",
+        "agent-native": { workspaceCore: "packages/shared" },
+      }),
+      "agent-native.json": JSON.stringify({
+        deployment: {
+          workspace: { appsDirectory: "services", appInclude: ["svc-*"] },
+        },
+      }),
+      "services/svc-alpha/package.json": JSON.stringify({ name: "svc-alpha" }),
+      "services/svc-alpha/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "services/svc-beta/package.json": JSON.stringify({ name: "svc-beta" }),
+      "services/svc-beta/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "services/ignored/package.json": JSON.stringify({ name: "ignored" }),
+      "services/ignored/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+    });
+    const { io, out } = captureIo();
+    const code = await runDoctor(["--cwd", root, "--json"], io);
+    expect(code).toBe(1);
+    const parsed = JSON.parse(out.join(""));
+    const duplicateMessages = parsed.findings
+      .filter((f: { message: string }) =>
+        f.message.includes('Duplicate PostgreSQL schema "app_shared"'),
+      )
+      .map((f: { file: string }) => f.file)
+      .sort();
+    expect(duplicateMessages).toEqual([
+      "services/svc-alpha/server/db/schema.ts",
+      "services/svc-beta/server/db/schema.ts",
+    ]);
+  });
 });

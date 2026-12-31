@@ -85,7 +85,7 @@ describe("scanDatabaseSchema", () => {
     expect(res.warnings[0].message).toContain('defineAppSchema("app_<slug>")');
   });
 
-  it('warns instead of erroring for valid legacy pgSchema("public")', () => {
+  it('warns instead of erroring for valid legacy pgSchema("public") or explicit public config', () => {
     const root = makeRoot({
       "server/db/schema.ts": [
         'export const legacy = pgSchema("public");',
@@ -95,6 +95,15 @@ describe("scanDatabaseSchema", () => {
     const res = scanDatabaseSchema({ root });
     expect(res.findings).toEqual([]);
     expect(res.warnings).toHaveLength(1);
+
+    const configRoot = makeRoot({
+      "server/db/schema.ts": 'export const deals = pgTable("deals", {});\n',
+      "server/plugins/config.ts":
+        'export default defineAppConfig({ database: { schema: "public" } });\n',
+    });
+    const configRes = scanDatabaseSchema({ root: configRoot });
+    expect(configRes.findings).toEqual([]);
+    expect(configRes.warnings).toHaveLength(1);
   });
 
   it("errors on reserved defineAppSchema names, missing config wiring, and mismatches", () => {

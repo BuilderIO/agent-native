@@ -144,7 +144,7 @@ export function detectAppDatabaseSchema(
         rel,
         lineNumberOf(contents, blockIndex),
         "defineAppConfig({ database: { schema } })",
-        false,
+        true,
       );
       if (finding) findings.push(finding);
     } else if (CONFIG_SCHEMA_REF_RE.test(blockBody)) {

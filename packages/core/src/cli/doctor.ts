@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { minimatch } from "minimatch";
+
 import { nativeManifestSchema } from "../app-config/schema.js";
 import {
   scanDatabaseSchema,
@@ -28,6 +30,7 @@ import {
   scanDeprecatedImports,
   type MigrationManifest,
 } from "../package-lifecycle/index.js";
+import { readAgentNativeJsonConfig } from "../vite/agent-native-config-loader.js";
 import { formatBytes, scanCleanTargets } from "./clean.js";
 import {
   loadActiveMigrationDependencies,
@@ -397,8 +400,7 @@ interface WorkspaceDoctorRoots {
 
 function workspaceDoctorRoots(root: string): WorkspaceDoctorRoots | null {
   const packagePath = path.join(root, "package.json");
-  const appsDir = path.join(root, "apps");
-  if (!fs.existsSync(packagePath) || !fs.existsSync(appsDir)) return null;
+  if (!fs.existsSync(packagePath)) return null;
 
   try {
     const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf-8"));
@@ -411,9 +413,25 @@ function workspaceDoctorRoots(root: string): WorkspaceDoctorRoots | null {
     );
   }
 
+  const workspaceConfig = readAgentNativeJsonConfig(root).deployment?.workspace;
+  const resolvedRoot = path.resolve(root);
+  const appsDir = path.resolve(root, workspaceConfig?.appsDirectory ?? "apps");
+  if (!fs.existsSync(appsDir)) return null;
+  const include = workspaceConfig?.appInclude;
+  const isWorkspaceRoot = appsDir === resolvedRoot;
+
   const appRoots = fs
     .readdirSync(appsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => {
+      if (!entry.isDirectory()) return false;
+      if (entry.name.startsWith(".") || entry.name === "node_modules") {
+        return false;
+      }
+      if (isWorkspaceRoot && entry.name === "packages") return false;
+      return (
+        !include || include.some((pattern) => minimatch(entry.name, pattern))
+      );
+    })
     .map((entry) => path.join(appsDir, entry.name))
     .filter((appRoot) => fs.existsSync(path.join(appRoot, "package.json")))
     .sort();
