@@ -189,7 +189,10 @@ test("local and release editor assets require notices and matching translations"
   mkdirSync(join(root, "licenses/jpeg-encoder-0.6.1"), { recursive: true });
   writeFileSync(join(root, source), '{"name":"jpeg-encoder"}');
   await finish();
-  assert.equal(readFileSync(join(out, source), "utf8"), '{"name":"jpeg-encoder"}');
+  assert.equal(
+    readFileSync(join(out, source), "utf8"),
+    '{"name":"jpeg-encoder"}',
+  );
   const script = join(root, "licenses/NOTICE.js");
   writeFileSync(script, "alert(1)");
   await assert.rejects(finish(), /Unexpected file in license notices/);
