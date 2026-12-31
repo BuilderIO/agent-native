@@ -1,11 +1,15 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
-import { listReviewCommentReactors } from "@agent-native/core/review";
+import {
+  listReviewCommentReactors,
+  shouldRedactReviewIdentity,
+} from "@agent-native/core/review";
 import reactToReviewComment from "@agent-native/core/review/actions/react-to-review-comment";
 import { z } from "zod";
 
 import { notifyRecordingReaction } from "../server/lib/activity-notifications.js";
 import { assertCommentAccess } from "../server/lib/comment-access.js";
+import { redactCommentReactionEmails } from "../server/lib/public-comment-identity.js";
 import {
   commentVideoTimestampMs,
   findRecordingComment,
@@ -36,7 +40,7 @@ export default defineAction({
       });
     }
 
-    await assertCommentAccess(
+    const access = await assertCommentAccess(
       existing.resourceId,
       "write",
       ctx?.requestHeaders,
@@ -53,7 +57,22 @@ export default defineAction({
     );
     const reactors = await listReviewCommentReactors([existing.id]);
     // coercion-ok: the kit answers every comment it is asked about, so this default never applies.
-    const reactions = reactors[existing.id] ?? {};
+    const rawReactions = reactors[existing.id] ?? {};
+    const visibility = (
+      access.resource as { visibility?: "private" | "org" | "public" }
+    )?.visibility;
+    const redactIdentity = shouldRedactReviewIdentity(
+      { userEmail: viewerEmail },
+      { role: access.role, visibility },
+    );
+    const reactions = redactIdentity
+      ? JSON.parse(
+          redactCommentReactionEmails(
+            JSON.stringify(rawReactions),
+            viewerEmail,
+          ),
+        )
+      : rawReactions;
 
     const notified = active
       ? await notifyRecordingReaction({
