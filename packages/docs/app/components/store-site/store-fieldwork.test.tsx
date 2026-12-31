@@ -15,8 +15,6 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
-import { guideScore } from "./store-file-results";
-import { appValues } from "./store-scoring";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { startScreens } from "./guides/capcut-performance";
@@ -34,7 +32,9 @@ import {
   WorkflowTrial,
   unlinkedSpeeds,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable } from "./store-grade-table";
+import { appValues } from "./store-scoring";
 
 afterEach(cleanup);
 
