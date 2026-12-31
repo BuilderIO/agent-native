@@ -34,9 +34,9 @@ The plan was three jobs: open, H.264 render and still. Before any timing we adde
 
 - One Mac mini (M4, 16 GB, macOS 26.6.2), screen 1920 × 1080 at 1×. Recordings are full size, cropped to 1920 × 890 for EffectCraft and HyperFrames.
 - Before every try the app was quit, restarted and given 30 seconds. For renders and stills the project was then opened outside the clock and given 30 seconds more.
-- **Open:** from the key or picker confirmation the app acts on to the last change in any preview picture or thumbnail. HyperFrames' preview server was already running; timing started when we loaded the project's address. We did not time reopening a project inside a running app.
+- **Open:** from the key or picker confirmation the app acts on to the last change in any preview picture or thumbnail. HyperFrames' preview server was already running; timing started when we loaded the project's address. We did not time reopening a project inside a running app. Counting the main viewer alone, HyperFrames was first on the 2,400-rectangle project (median 473 ms, EffectCraft 686, After Effects 1123); its thumbnails finished later, at 1669 ms. On the larger project EffectCraft was first either way.
 - **H.264 and ProRes:** from the Render button (After Effects, EffectCraft) or the Return on the command (HyperFrames) to the last write of the finished file. HyperFrames renders through its command because its editor offers 24, 30 and 60 fps, not 25. The command starts a browser for each export.
-- **Still:** from the export control to the finished PNG, using the capture button in HyperFrames' editor. Each counted still was a second export of the same frame: After Effects took 82 ms then and 353 ms the first time.
+- **Still:** from the export control to the finished PNG, using the capture button in HyperFrames' editor. For all three apps the counted still was a second export of the same frame. Medians, first export then second: After Effects 365 and 82 ms, EffectCraft 314 and 250 ms, HyperFrames 443 and 424 ms.
 - **H.264 data rates:** After Effects 14.8 Mbps, EffectCraft 15.0 Mbps, HyperFrames 9.7 Mbps at its default quality. The scene has no video footage, text or effects.
 - **Larger project:** the same composition with 24,000 rectangles instead of 2,400.
 
