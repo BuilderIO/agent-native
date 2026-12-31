@@ -85,6 +85,7 @@ import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
 import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
+import photocraftTurbo from "../../../mods/photocraft/photocraft-turbo/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -444,6 +445,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
     ],
+  },
+  "photocraft-turbo": {
+    manifest: photocraftTurbo,
+    patchId: "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
   },
   "photocraft-history": {
     manifest: photocraftHistory,

@@ -2128,6 +2128,22 @@
       }
     },
     {
+      "id": "photocraft-turbo",
+      "app": "photocraft",
+      "title": "PhotoCraft Turbo",
+      "summary": "Open layered PSDs, export PNGs and resize large images faster.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-turbo/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-turbo",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "35a4c37992db5d7290bc56701947dbabd47dda7791e158e73f53578d2f4f2273",
+        "patch": "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
+        "identity": "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb"
+      }
+    },
+    {
       "id": "photocraft-layer-names",
       "app": "photocraft",
       "title": "Find and replace layer names",

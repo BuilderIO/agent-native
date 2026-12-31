@@ -298,6 +298,12 @@ const zhCN = {
         beforeAlt:
           "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
       },
+      "photocraft-turbo": {
+        task: "调整大图尺寸",
+        workflow:
+          "打开分层 PSD，导出 PNG，然后选择双三次插值调整图像尺寸。使用 Turbo 时操作不变。测试中的重复图案有利于 Turbo，实际效果因图而异。",
+        alt: "在 Chrome 中使用 4400 万像素的测试图案运行 8 次，总耗时中位数为原版 PhotoCraft 6.00 秒，启用 Turbo 后为 1.76 秒。",
+      },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
         workflow:
@@ -859,6 +865,7 @@ const zhCN = {
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
       "photocraft-keep-the-warp": "保持弯曲",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "检查杂边",
       "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
@@ -1144,6 +1151,7 @@ const zhCN = {
         "比较纹理在全分辨率和半分辨率下的预计显存用量。",
       "photocraft-keep-the-warp":
         "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
+      "photocraft-turbo": "更快地打开分层 PSD、导出 PNG 和调整大图尺寸。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
       "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",

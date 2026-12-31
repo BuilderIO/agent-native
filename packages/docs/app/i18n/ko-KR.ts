@@ -336,6 +336,12 @@ const koKR = {
         beforeAlt:
           "Smooth brush가 없는 PhotoCraft에서는 같은 검은 장식 곡선이 마우스 위치가 이어지는 지점에 모서리를 보입니다.",
       },
+      "photocraft-turbo": {
+        task: "큰 이미지 크기 조절하기",
+        workflow:
+          "레이어가 있는 PSD를 열고 PNG를 내보낸 다음 쌍입방 보간법으로 이미지 크기를 조절하세요. Turbo에서도 조작 방법은 같습니다. 이 테스트의 반복 무늬는 Turbo에 유리하며 결과는 이미지에 따라 달라집니다.",
+        alt: "Chrome에서 4,400만 화소 테스트 패턴으로 8회 측정한 총 소요 시간의 중앙값은 기본 PhotoCraft에서 6.00초, Turbo에서 1.76초였습니다.",
+      },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:
@@ -908,6 +914,7 @@ const koKR = {
       "texturecraft-check-seams": "이음새 확인",
       "texturecraft-budget-maps": "맵 메모리 예산",
       "photocraft-keep-the-warp": "휨 유지",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "프린지 확인",
       "photocraft-smooth-brush": "부드러운 브러시",
       "posthog-rotate-dashboards": "대시보드 순환 표시",
@@ -1214,6 +1221,8 @@ const koKR = {
         "전체 해상도와 절반 해상도에서 텍스처의 예상 그래픽 메모리 사용량을 비교하세요.",
       "photocraft-keep-the-warp":
         "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
+      "photocraft-turbo":
+        "레이어가 있는 PSD 열기, PNG 내보내기, 대용량 이미지 크기 조절을 더 빠르게 처리합니다.",
       "photocraft-check-fringes":
         "오려낸 이미지 주변의 밝거나 어두운 테두리를 찾고 Select and Mask에서 하나씩 이동하세요.",
       "photocraft-smooth-brush":

@@ -497,7 +497,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
     // oracle-change: Thread Compaction Mode now has its own T3 mod page.
     // oracle-change: Four existing source packages now have their own Store listings.
     // oracle-change: Four T3 packages now open their own mod pages.
-    mod: 202,
+    // oracle-change: PhotoCraft Turbo opens its own mod page.
+    mod: 203,
     app: 4,
     search: 0,
     terminal: terminal.length,

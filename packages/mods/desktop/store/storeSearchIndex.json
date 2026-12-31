@@ -71,6 +71,7 @@
   "figcraft:PDF page order": "export selected frames as one pdf | reorder pdf pages | multipage pdf",
   "figcraft:Merge shades": "merge similar colors | consolidate duplicate fills and strokes | selection colors | combine similar colours grays",
   "figcraft:Classic UI": "classic figma | horizontal toolbar | top bar legacy layout",
+  "photocraft:PhotoCraft Turbo": "faster psd open | speed up png export | bicubic resize | large image performance",
   "photocraft:History wipe": "before and after | compare edits | slider original image differences | compare old new picture",
   "photocraft:Darkroom Layout": "dark theme | compact workspace | floating layers panels fullscreen canvas",
   "pdfcraft:Compare scanned text": "ocr | compare ocr | text recognition | compare scans | fix scanned words extract text",

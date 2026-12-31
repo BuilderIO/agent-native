@@ -338,6 +338,12 @@ const jaJP = {
         beforeAlt:
           "Smooth brush のない PhotoCraft では、同じ黒いカーブがマウス位置のつながる部分に角を示します。",
       },
+      "photocraft-turbo": {
+        task: "大きな画像のサイズを変更する",
+        workflow:
+          "レイヤー付きPSDを開き、PNGを書き出してから、バイキュービック法で画像サイズを変更します。Turboでも操作は同じです。このテストの繰り返し模様はTurboに有利で、結果は画像によって異なります。",
+        alt: "4,400万画素のテストパターンを使ってChromeで8回測定した合計時間の中央値は、通常のPhotoCraftで6.00秒、Turboで1.76秒でした。",
+      },
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
@@ -911,6 +917,7 @@ const jaJP = {
       "texturecraft-check-seams": "シーム確認",
       "texturecraft-budget-maps": "マップメモリ見積り",
       "photocraft-keep-the-warp": "ゆがみを保持",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "フリンジを確認",
       "photocraft-smooth-brush": "スムーズブラシ",
       "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
@@ -1218,6 +1225,8 @@ const jaJP = {
         "テクスチャが使うグラフィックスメモリの推定量を、フル解像度と半分の解像度で比べられます。",
       "photocraft-keep-the-warp":
         "スマートオブジェクトで Replace Contents を使っても、4 × 2、2 × 4、4 × 4 のワープを保持します。",
+      "photocraft-turbo":
+        "レイヤー付きPSDの読み込み、PNGの書き出し、大きな画像のサイズ変更を高速化します。",
       "photocraft-check-fringes":
         "切り抜きの周りの明るいフチや暗いフチを見つけ、Select and Maskで1つずつ移動できます。",
       "photocraft-smooth-brush":

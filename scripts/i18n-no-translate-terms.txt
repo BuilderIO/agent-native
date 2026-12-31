@@ -101,6 +101,7 @@ OAuth / access token
 SQL dashboard
 OAuth 2.1 + PKCE
 onNavigate / onRefresh
+PhotoCraft Turbo
 PKCE
 Plain Postgres
 Plan MCP connector
