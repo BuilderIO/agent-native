@@ -16,6 +16,37 @@ vi.mock("../actions.js", () => ({
     orgId: "org-1",
   }),
 }));
+vi.mock("h3", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("h3")>()),
+  createError: (options: any) =>
+    Object.assign(new Error(options?.statusMessage), options),
+  defineEventHandler: (handler: any) => handler,
+  getMethod: (event: any) => event._method ?? "GET",
+  getHeader: (event: any, name: string) => event._headers?.[name.toLowerCase()],
+  getRequestHeader: (event: any, name: string) =>
+    event._headers?.[name.toLowerCase()],
+  getRequestHeaders: (event: any) => event._headers ?? {},
+  getCookie: () => undefined,
+  getRequestURL: (event: any) =>
+    new URL(
+      event.req?.url ??
+        "http://localhost/_agent-native/actions/offboard-member",
+    ),
+  getRequestIP: () => "127.0.0.1",
+  readBody: (event: any) => event.req.json(),
+  setResponseStatus: (event: any, status: number) => {
+    event._status = status;
+  },
+  setResponseHeader: (event: any, name: string, value: string) => {
+    event._responseHeaders = {
+      ...(event._responseHeaders ?? {}),
+      [name.toLowerCase()]: value,
+    };
+  },
+}));
+vi.mock("../../server/framework-request-handler.js", () => ({
+  getH3App: (app: any) => app,
+}));
 
 import {
   __resetProcessMemberOrgCacheForTests,
@@ -43,6 +74,53 @@ describe("offboard-member invalidates cached memberships", () => {
         : { rows: [{ one: 1 }] },
     );
     mockOffboardMember.mockResolvedValue({ removedMemberships: 1 });
+  });
+
+  it("returns a typed 404 from the HTTP route when the target is missing", async () => {
+    const { mountActionRoutes } = await import("../../server/action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    mockExecute.mockImplementation(async ({ sql }: { sql: string }) =>
+      sql.includes(
+        "SELECT role, federation_removal_pending_at FROM org_members",
+      )
+        ? { rows: [] }
+        : { rows: [{ role: "owner" }] },
+    );
+    mountActionRoutes(
+      {
+        use: vi.fn((path: string, handler: any) =>
+          mounted.push({ path, handler }),
+        ),
+      },
+      {
+        "offboard-member": { ...offboardMemberAction, uiOnly: false } as any,
+      },
+      {
+        getOwnerFromEvent: async () => "owner@example.test",
+        resolveOrgId: async () => "org-1",
+      },
+    );
+    const event: any = {
+      context: {},
+      _method: "POST",
+      _headers: {
+        "sec-fetch-site": "same-origin",
+        "x-agent-native-frontend": "1",
+      },
+      req: {
+        url: "http://localhost/_agent-native/actions/offboard-member",
+        json: async () => args,
+      },
+    };
+
+    const result = await mounted[0]!.handler(event);
+
+    expect(event._status).toBe(404);
+    expect(result).toEqual({
+      error: "Member not found in the active organization.",
+      errorCode: "not_found",
+    });
+    expect(mockOffboardMember).not.toHaveBeenCalled();
   });
 
   it("re-reads the removed member's memberships after the removal", async () => {
