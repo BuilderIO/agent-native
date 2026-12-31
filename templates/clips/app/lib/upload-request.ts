@@ -248,7 +248,10 @@ export async function createRecordingRequest(
       if (signal?.aborted || attempt >= retryDelays.length) {
         throw error;
       }
-      await waitForUploadRetry(retryDelayForAttempt(retryDelays, attempt), signal);
+      await waitForUploadRetry(
+        retryDelayForAttempt(retryDelays, attempt),
+        signal,
+      );
       continue;
     }
 
@@ -274,7 +277,10 @@ export async function createRecordingRequest(
       return response;
     }
 
-    await waitForUploadRetry(retryDelayForAttempt(retryDelays, attempt), signal);
+    await waitForUploadRetry(
+      retryDelayForAttempt(retryDelays, attempt),
+      signal,
+    );
   }
 }
 
