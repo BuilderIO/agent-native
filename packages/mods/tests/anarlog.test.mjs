@@ -74,7 +74,9 @@ test("Anarlog uses only its isolated library and offline launch environment", as
   assert.ok(sandboxProfile.includes("(deny user-preference*)"));
   assert.equal(app.systemAppNames.length, 0);
   assert.equal(app.verifyGatekeeper, true);
-  assert.equal(app.normalizeVersion("2.0.23"), null);
+  assert.equal(app.normalizeVersion(app.version), app.version);
+  assert.equal(app.normalizeVersion("2.0.22"), null);
+  assert.equal(app.normalizeVersion("99.0.0"), null);
 });
 
 test("Anarlog refuses redirects and linked library sidecars on relaunch", async (t) => {
