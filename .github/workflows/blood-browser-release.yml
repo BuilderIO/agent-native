@@ -82,7 +82,7 @@ jobs:
           INPUT_REVISION: ${{ needs.package.outputs.digest }}
         run: |
           set -euo pipefail
-          [[ "$INPUT_REVISION" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$INPUT_REVISION" =~ ^[a-f0-9]{64}$ ]] || exit 1
           echo "$INPUT_REVISION  $RUNNER_TEMP/unsigned.zip" | shasum -a 256 -c -
           mkdir "$RUNNER_TEMP/stage" "$RUNNER_TEMP/assets"
           ditto -x -k "$RUNNER_TEMP/unsigned.zip" "$RUNNER_TEMP/stage"
@@ -118,9 +118,15 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
           unset APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD password
           umask 022
-          identity=$(security find-identity -v -p codesigning "$keychain" | awk -v team="($APPLE_TEAM_ID)" '/Developer ID Application:/ && index($0,team) {print $2}')
-          [[ "$identity" =~ ^[0-9A-Fa-f]{40}$ ]]
-          sign=(codesign --force --timestamp --keychain "$keychain" --sign "$identity")
+          # Resolve the identity and its chain through the same search list as codesign.
+          # This disposable signing runner needs only the imported keychain.
+          security list-keychains -d user -s "$keychain"
+          identity=$(security find-identity -v -p codesigning | awk -v team="($APPLE_TEAM_ID)" '/Developer ID Application:/ && index($0,team) {print $2}')
+          if ! [[ "$identity" =~ ^[0-9A-Fa-f]{40}$ ]]; then
+            echo "Expected one Developer ID Application identity for the signing team." >&2
+            exit 1
+          fi
+          sign=(codesign --force --timestamp --sign "$identity")
           runtime=("${sign[@]}" --options runtime)
           team="anchor apple generic and certificate leaf[subject.OU] = \"$APPLE_TEAM_ID\""
           app="$RUNNER_TEMP/stage/Blood Browser Local.app"
