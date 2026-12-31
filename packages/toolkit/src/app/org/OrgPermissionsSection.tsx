@@ -343,7 +343,7 @@ export function OrgPermissionsSection() {
               aria-label={t("agentChat.orgPermissions.principal", {
                 defaultValue: "Principal",
               })}
-              className="h-8 w-44 text-sm"
+              className="w-44"
               disabled={grant.isPending}
             />
           )}
@@ -436,7 +436,7 @@ export function OrgPermissionsSection() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="size-8 text-muted-foreground hover:text-destructive"
+                    className="text-muted-foreground hover:text-destructive"
                     disabled={revoke.isPending}
                     aria-label={t("agentChat.orgPermissions.revokeFor", {
                       role: binding.roleLabel,

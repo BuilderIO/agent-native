@@ -14,13 +14,18 @@ import { setAgentNativeApiDisabled } from "../api-surface.js";
 import { notifySessionInvalidated } from "../use-session.js";
 import {
   useAcceptInvitation,
+  useAppCapabilities,
   useCreateOrg,
   useDeleteOrg,
+  useGrantOrgPermission,
   useJoinByDomain,
   useOrg,
   useOrgInvitations,
   useOrgMembers,
+  useOrgPermissions,
   useOrgRole,
+  useRevokeOrgPermission,
+  useSetWorkspaceAppAccess,
   useSwitchOrg,
 } from "./hooks.js";
 
@@ -556,5 +561,198 @@ describe("useOrgRole invite permission", () => {
     expect(await readCanInvite({ ...org, role: "member" })).toBe(false);
     queryClient.clear();
     expect(await readCanInvite({ ...org, role: "admin" })).toBe(true);
+  });
+});
+
+describe("org permissions hooks", () => {
+  let container: HTMLDivElement;
+  let queryClient: QueryClient;
+  let root: Root;
+
+  beforeEach(() => {
+    setAgentNativeApiDisabled(null);
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    queryClient = new QueryClient({
+      defaultOptions: {
+        queries: { retry: false },
+        mutations: { retry: false },
+      },
+    });
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    queryClient.clear();
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  it("loads capabilities for an app, handles undefined appId, and reports errors", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("list-org-permissions")) {
+        return Response.json({
+          orgId: "org-1",
+          isAdmin: true,
+          caller: {
+            email: "alice@example.test",
+            orgRole: "member",
+            capabilitiesByApp: {
+              forms: {
+                canAccess: true,
+                roles: ["editor"],
+                permissions: ["forms.edit"],
+              },
+            },
+          },
+          catalog: [
+            {
+              appId: "forms",
+              label: "Forms",
+              typeName: "app_forms",
+              defaultOrgAccess: "admins-only",
+              allowOrgAdmins: true,
+              relations: [],
+              legacyRoleAliases: {},
+            },
+          ],
+          entitlements: [],
+          bindings: [],
+          members: [],
+          groups: [],
+        });
+      }
+      return Response.json({ ok: true });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    let captured!: ReturnType<typeof useAppCapabilities>;
+    let empty!: ReturnType<typeof useAppCapabilities>;
+    let orgPerms!: ReturnType<typeof useOrgPermissions>;
+
+    function Probe() {
+      captured = useAppCapabilities("forms");
+      empty = useAppCapabilities(undefined);
+      orgPerms = useOrgPermissions({ appId: "forms" });
+      return null;
+    }
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <Probe />
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(captured.isLoading).toBe(false));
+
+    expect(captured.appId).toBe("forms");
+    expect(captured.canAccess).toBe(true);
+    expect(captured.roles).toEqual(["editor"]);
+    expect(captured.permissions).toEqual(["forms.edit"]);
+    expect(captured.hasCatalogEntry).toBe(true);
+    expect(captured.can("forms.edit")).toBe(true);
+    expect(captured.can("forms.delete")).toBe(false);
+    expect(captured.error).toBeNull();
+    expect(orgPerms.data?.orgId).toBe("org-1");
+
+    expect(empty.appId).toBe("");
+    expect(empty.canAccess).toBe(false);
+    expect(empty.roles).toEqual([]);
+    expect(empty.permissions).toEqual([]);
+    expect(empty.hasCatalogEntry).toBe(false);
+    expect(empty.can("forms.edit")).toBe(false);
+
+    queryClient.clear();
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "boom" }), { status: 500 }),
+    );
+    function ErrorProbe() {
+      captured = useAppCapabilities("broken");
+      return null;
+    }
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ErrorProbe />
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(captured.error).not.toBeNull());
+    expect(captured.canAccess).toBe(false);
+    expect(captured.hasCatalogEntry).toBe(false);
+  });
+
+  it("invalidates permission and workspace-app caches after grant, revoke, and access mutations", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({ ok: true })),
+    );
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    let grant!: ReturnType<typeof useGrantOrgPermission>;
+    let revoke!: ReturnType<typeof useRevokeOrgPermission>;
+    let setAccess!: ReturnType<typeof useSetWorkspaceAppAccess>;
+
+    function Probe() {
+      grant = useGrantOrgPermission();
+      revoke = useRevokeOrgPermission();
+      setAccess = useSetWorkspaceAppAccess();
+      return null;
+    }
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <Probe />
+        </QueryClientProvider>,
+      );
+    });
+
+    await act(async () => {
+      await grant.mutateAsync({
+        appId: "forms",
+        role: "editor",
+        principalType: "user",
+        principalId: "a@example.test",
+      });
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-org-permissions"],
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-workspace-app-access"],
+    });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["org-app-roles"] });
+
+    invalidate.mockClear();
+    await act(async () => {
+      await revoke.mutateAsync({
+        appId: "forms",
+        role: "editor",
+        principalType: "user",
+        principalId: "a@example.test",
+      });
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-org-permissions"],
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-workspace-app-access"],
+    });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["org-app-roles"] });
+
+    invalidate.mockClear();
+    await act(async () => {
+      await setAccess.mutateAsync({ appId: "forms", mode: "all" });
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-workspace-app-access"],
+    });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: ["action", "list-org-permissions"],
+    });
   });
 });

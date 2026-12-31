@@ -21,7 +21,7 @@ export function RequirePermission({
   const access = useAppPermissions(appId);
 
   if (capabilities.isLoading) {
-    return loadingFallback ?? fallback;
+    return loadingFallback ?? null;
   }
   if (capabilities.error) {
     return fallback;
@@ -30,7 +30,7 @@ export function RequirePermission({
     return capabilities.can(permission) ? children : fallback;
   }
   if (access.isLoading) {
-    return loadingFallback ?? fallback;
+    return loadingFallback ?? null;
   }
   return access.can(permission) ? children : fallback;
 }
