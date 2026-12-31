@@ -1,0 +1,88 @@
+{
+  "cadcraft": {
+    "source": "https://github.com/storytold/cadcraft",
+    "version": "0.21.0",
+    "revision": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "deckcraft": {
+    "source": "https://github.com/storytold/deckcraft",
+    "version": "0.20.0",
+    "revision": "99f845c691382f9d6e38d224cd19b617ac49096d",
+    "fontsRevision": "37827adc41fd165f9a9234ac40f94dbad353aa69"
+  },
+  "designcraft": {
+    "source": "https://github.com/storytold/designcraft",
+    "version": "0.22.0",
+    "revision": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "effectcraft": {
+    "source": "https://github.com/storytold/effectcraft",
+    "version": "0.26.0",
+    "revision": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "figcraft": {
+    "source": "https://github.com/storytold/figcraft",
+    "version": "0.20.0",
+    "revision": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+    "fontsRevision": "37827adc41fd165f9a9234ac40f94dbad353aa69"
+  },
+  "filmcraft": {
+    "source": "https://github.com/storytold/filmcraft",
+    "version": "0.21.1",
+    "revision": "b2853f13f27f3bafdaf96666f9c5f121bf98f7df",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "gridcraft": {
+    "source": "https://github.com/storytold/gridcraft",
+    "version": "0.20.0",
+    "revision": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "lightcraft": {
+    "source": "https://github.com/storytold/lightcraft",
+    "version": "0.23.0",
+    "revision": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "mailcraft": {
+    "source": "https://github.com/UCSLabs/mailcraft",
+    "version": "0.19.0",
+    "revision": "04be4d35179ec6f015729dfd952b5d5ad43f08c3",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83"
+  },
+  "notecraft": {
+    "source": "https://github.com/AlienTechSoftware/notecraft",
+    "version": "0.0.42",
+    "revision": "54e9c1ff76c9c4844569d90e18003cf6104edfe5"
+  },
+  "pdfcraft": {
+    "source": "https://github.com/storytold/pdfcraft",
+    "version": "0.23.2",
+    "revision": "1955e5635f37405e001a086eb00f06762d3296a7",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83",
+    "i18nRevision": "866aff71dd63d8369eb100b9c432b5af1400c22a"
+  },
+  "photocraft": {
+    "source": "https://github.com/storytold/photocraft",
+    "version": "0.24.6",
+    "revision": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+    "fontsRevision": "cc9269cd8d8258785dac603fba3122e5d2556795"
+  },
+  "texturecraft": {
+    "source": "https://github.com/storytold/texturecraft",
+    "version": "0.7.3",
+    "revision": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+    "fontsRevision": "aced4137c022f1f587624d48e81ec77e1914a9cc",
+    "i18nRevision": "3cb11a36a58c5eabfd3a768448b55fdf086885bf"
+  },
+  "wordcraft": {
+    "source": "https://github.com/storytold/wordcraft",
+    "version": "0.21.0",
+    "revision": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
+    "fontsRevision": "b076417b5880bd4154bd22f00695b1d28c6bea83",
+    "i18nRevision": "02f5956811881daad9ea25c87501671b1e140a97"
+  }
+}

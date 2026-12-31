@@ -6,72 +6,30 @@ bindgen_version=0.2.129
 bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
 binaryen=version_131
 binaryen_sha=b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db
-trunk_version=
-case "$1" in
-  designcraft|cadcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    if [[ "$1" == designcraft ]]; then
-      rev=d1cedf0989c950dabd1204e6e343b40510f42feb
-      version=0.22.0
-    else
-      rev=8c0f7658a3cadea9c9b303bd1cc80b5108328bc6
-      version=0.21.0
-    fi
+app=$1
+mods=$(cd "$(dirname "$0")" && pwd)
+# Desktop reads the same pins when it builds a local edition for a mod.
+pins=$(jq -er --arg app "$app" '
+  .[$app] | select(. != null) |
+  [.source, .revision, .version, (.fontsRevision // ""), (.i18nRevision // "")] | @tsv
+' "$mods/editor-builds.json")
+IFS=$'\t' read -r source rev version fonts i18n <<< "$pins"
+[[ "$source" =~ ^https://github.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+repo=${source#https://github.com/}
+[[ "$rev" =~ ^[a-f0-9]{40}$ && "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+[[ "$app" == notecraft || "$fonts" =~ ^[a-f0-9]{40}$ ]]
+trunk_version=0.22.2
+trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+case "$app" in
+  filmcraft|effectcraft|lightcraft)
+    trunk_version=
     ;;
-  gridcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=fc9fd456b70041e7beced6d295085b83349c3ea3
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    ;;
-  deckcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=99f845c691382f9d6e38d224cd19b617ac49096d
-    fonts=37827adc41fd165f9a9234ac40f94dbad353aa69
-    ;;
-  wordcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=261c6192c03d90fe6de6ca2ccd4beae37f865159
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    i18n=02f5956811881daad9ea25c87501671b1e140a97
-    ;;
-  pdfcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=1955e5635f37405e001a086eb00f06762d3296a7
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    i18n=866aff71dd63d8369eb100b9c432b5af1400c22a
-    ;;
-  texturecraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=ba453860ff28cca2a571b95cebbe19753a8713e5
-    fonts=aced4137c022f1f587624d48e81ec77e1914a9cc
-    i18n=3cb11a36a58c5eabfd3a768448b55fdf086885bf
+  wordcraft|pdfcraft|texturecraft)
+    [[ "$i18n" =~ ^[a-f0-9]{40}$ ]]
     ;;
   figcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    rev=7caa0f2a188a0ce83e7d50562dfff50d81705d20
-    fonts=37827adc41fd165f9a9234ac40f94dbad353aa69
     export RUSTC_BOOTSTRAP=1
     export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128 -Zlocation-detail=none"
-    ;;
-  filmcraft)
-    rev=b2853f13f27f3bafdaf96666f9c5f121bf98f7df
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    ;;
-  effectcraft)
-    rev=c9339144c4ed1c5fc58292273b1c2c81c6116b58
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
-    ;;
-  lightcraft)
-    rev=4ddea79fae78d10b3d2b86ac108a26fa9ed01581
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   photocraft)
     bindgen_version=0.2.130
@@ -80,29 +38,13 @@ case "$1" in
     binaryen_sha=e959f2170af4c20c552e9de3a0253704d6a9d2766e8fdb88e4d6ac4bae9388fe
     trunk_version=0.21.14
     trunk_sha=f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b
-    rev=3d66f4ef4448acd3ff969884df052d4b8cacf2f7
-    fonts=cc9269cd8d8258785dac603fba3122e5d2556795
-    ;;
-  mailcraft)
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    repo=UCSLabs/mailcraft
-    rev=04be4d35179ec6f015729dfd952b5d5ad43f08c3
-    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   notecraft)
     binaryen="" # data-wasm-opt="0"
-    trunk_version=0.22.2
-    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
-    repo=AlienTechSoftware/notecraft
-    rev=54e9c1ff76c9c4844569d90e18003cf6104edfe5
     export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128"
     export TRUNK_TOOLS_WASM_BINDGEN=0.2.129
     ;;
-  *) exit 2 ;;
 esac
-app=$1
-mods=$(cd "$(dirname "$0")" && pwd)
 out=$PWD/apps/desktop/prod-resources/editor-defaults/$app
 # Some editors embed this path. A fixed one per editor, always ten characters, keeps rebuilds byte-identical.
 work=/tmp/tmp.$(printf %.10s "$app-build")
@@ -136,7 +78,7 @@ checkout() {
     -c filter.lfs.process= -c filter.lfs.smudge=cat -c filter.lfs.clean=cat -c filter.lfs.required=false \
     checkout -q --detach "$3"
 }
-checkout "$app" "${repo:-storytold/$app}" "$rev"
+checkout "$app" "$repo" "$rev"
 if [[ -n "${fonts:-}" ]]; then
   checkout craft-fonts "storytold/craft-fonts" "$fonts"
   export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
@@ -219,8 +161,7 @@ if [[ -z "$trunk_version" ]]; then
       test -s "$dist/$asset"
     done
     grep -Fq 'lightcraft_web.js' "$dist/index.html"
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.23.0 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   else
     dist="$work/target/web/dist"
   fi
@@ -241,7 +182,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
@@ -249,32 +189,28 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.20.0 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == deckcraft ]]; then
     grep -Fq 'id="deckcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.20.0 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == wordcraft ]]; then
     grep -Fq 'id="wordcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.21.0 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == texturecraft ]]; then
     grep -Fq 'id="texturecraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.7.3 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == pdfcraft ]]; then
     grep -Fq 'id="pdfcraft"' "$dist/index.html"
     # The page names its own files and the text recognition worker's loader, which leads to the rest.
@@ -289,15 +225,14 @@ else
       test -s "$dist/models/$model.LICENCE.txt"
     done
     test -s "$dist/models/ATTRIBUTION.txt"
-    cp docs/brand/LICENSE-brand.txt "$dist/"
-    printf '%s\n' 0.23.2 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == mailcraft ]]; then
     grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    printf '%s\n' 0.19.0 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == notecraft ]]; then
     grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
     # The same Trunk recipe serves Desktop's local editions. Keep OCR offline.
@@ -309,53 +244,20 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    printf '%s\n' 0.0.42 > "$dist/VERSION"
+    printf '%s\n' "$version" > "$dist/VERSION"
   else
     test -s "$dist/agent-native.js"
   fi
 fi
 test -s "$dist/index.html"
 for asset in "$dist"/*.wasm; do test -s "$asset"; done
-mkdir -p "$out/font-notices"
+mkdir -p "$out"
 cp -R "$dist/." "$out/"
-# PhotoCraft's WASM skips embedded craft fonts. Serve one Japanese fallback on demand
-# without copying the entire font checkout into every Desktop download.
-if [[ "$app" == photocraft ]]; then
-  font=fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf
-  mkdir -p "$out/${font%/*}"
-  license=${font%/*}/OFL.txt
-  cp "$CRAFT_FONTS_DIR/$font" "$out/$font"
-  cp "$CRAFT_FONTS_DIR/$license" "$out/$license"
-  (cd "$out" && sha256sum -c - <<EOF
-258d7156c165f2ff774b6efee637c22c3b950de0d8a10e501137061bc8085d01  $font
-e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc  $license
-EOF
-  )
-  # Web PhotoCraft defaults to Hans for shared Han characters such as 東京.
-  grep -F " | $font | " "$CRAFT_FONTS_DIR/fonts/manifest.txt" |
-    sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
-  grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
-fi
-if [[ "$app" == designcraft ]]; then
-  cp NOTICE LICENSE-* ASSETS.md "$out/"
-  cp ASSETS.md "$out/ATTRIBUTION.md"
-elif test -f ATTRIBUTION.md; then
-  cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
-else
-  cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
-fi
-if test -d licenses; then cp -R licenses "$out/"; fi
-if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
-  cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
-  (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
-elif [[ "$app" == notecraft ]]; then
-  cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
-  cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
-fi
-if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
-  mkdir -p "$out/i18n-notices"
-  cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
-fi
+node --input-type=module - "$mods/editorAssets.ts" "$app" "$out" "${CRAFT_FONTS_DIR:-}" "${CRAFT_I18N_DIR:-}" <<'JS'
+const [, , modulePath, app, out, fonts, i18n] = process.argv;
+const { finishEditorAssets } = await import(modulePath);
+await finishEditorAssets(app, process.cwd(), out, fonts, i18n);
+JS
 if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == texturecraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"

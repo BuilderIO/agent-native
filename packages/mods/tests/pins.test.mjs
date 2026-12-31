@@ -163,3 +163,36 @@ test("FigCraft Actions includes the current package menu contributions", () => {
   );
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("local and release editor assets require notices and matching translations", async (t) => {
+  const { finishEditorAssets } = await import("../../../mods/editorAssets.ts");
+  const root = mkdtempSync(join(tmpdir(), "editor-assets-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const out = join(root, "dist");
+  const locale = join(root, "catalogs");
+  const pin = "a".repeat(40);
+  for (const dir of [".git", "locales/de"]) {
+    mkdirSync(join(locale, dir), { recursive: true });
+  }
+  for (const dir of [root, locale]) {
+    for (const name of ["ATTRIBUTION.md", "LICENSE-APACHE", "LICENSE-MIT"]) {
+      writeFileSync(join(dir, name), name);
+    }
+  }
+  writeFileSync(join(root, "NOTICE"), "credits");
+  writeFileSync(join(root, "craft-i18n.rev"), pin);
+  writeFileSync(join(locale, ".git/HEAD"), pin);
+  const finish = () => finishEditorAssets("example", root, out, "", locale);
+  await assert.rejects(finish(), /Missing editor translations/);
+  writeFileSync(join(locale, "locales/de/example.tsv"), "open\tÖffnen\n");
+  await finish();
+  assert.equal(readFileSync(join(out, "NOTICE"), "utf8"), "credits");
+  assert.equal(
+    readFileSync(join(out, "i18n-notices/LICENSE-MIT"), "utf8"),
+    "LICENSE-MIT",
+  );
+  writeFileSync(join(locale, ".git/HEAD"), "b".repeat(40));
+  await assert.rejects(finish(), /Mismatched editor translations/);
+  rmSync(join(root, "NOTICE"));
+  await assert.rejects(finish(), /NOTICE/);
+});
