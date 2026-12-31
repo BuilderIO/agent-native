@@ -39,6 +39,15 @@ export interface FileUploadProvider {
     signal?: AbortSignal,
   ) => boolean | Promise<boolean>;
   /**
+   * Exact origins this provider allows the attachment hydration fetch to reach
+   * on a private network. Only deployment-owned storage may return an origin;
+   * workspace-configured or user-supplied origins must stay blocked.
+   */
+  trustedPrivateOriginsForOwnedUrl?: (
+    url: string,
+    signal?: AbortSignal,
+  ) => readonly string[] | Promise<readonly string[]>;
+  /**
    * True when the provider can serve files without a public base URL (for
    * example by reading objects through signed requests). The shared storage
    * settings form makes the Public URL field optional only then.

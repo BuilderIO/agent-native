@@ -279,6 +279,15 @@ export const s3FileUploadProvider: FileUploadProvider = {
       return false;
     }
   },
+  trustedPrivateOriginsForOwnedUrl: async (value, signal) => {
+    const config = await readRequestConfig(signal);
+    if (!config || signal?.aborted || !usesDeploymentS3Keys(config)) {
+      return [];
+    }
+    if (!URL.canParse(value)) return [];
+    const publicUrl = new URL(config.publicBaseUrl);
+    return new URL(value).origin === publicUrl.origin ? [publicUrl.origin] : [];
+  },
   upload: async ({ data, filename, mimeType }) => {
     const config = await readRequestConfig();
     if (!config) {

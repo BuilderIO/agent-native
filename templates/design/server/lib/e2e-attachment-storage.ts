@@ -43,6 +43,11 @@ export function createE2EAttachmentStorageProvider(): FileUploadProvider {
         throw error;
       }
     },
+    trustedPrivateOriginsForOwnedUrl: (value) => {
+      const base = storageUrl();
+      if (!base || !URL.canParse(value)) return [];
+      return new URL(value).origin === base.origin ? [base.origin] : [];
+    },
     upload: async ({ data, mimeType, ownerEmail }) => {
       const base = storageUrl();
       if (!base) throw new Error("Design E2E HTTPS storage is disabled.");

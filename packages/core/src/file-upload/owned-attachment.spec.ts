@@ -13,10 +13,19 @@ import {
 import { JPEG_BASE64 } from "./test-image-fixtures.js";
 
 const findProviderMock = vi.hoisted(() => vi.fn());
+const ssrfSafeFetchMock = vi.hoisted(() => vi.fn());
 
 vi.mock("./registry.js", () => ({
   findFileUploadProviderOwningUrl: findProviderMock,
 }));
+
+vi.mock("../extensions/url-safety.js", () => ({
+  ssrfSafeFetch: ssrfSafeFetchMock,
+}));
+
+ssrfSafeFetchMock.mockImplementation((url: string, init?: RequestInit) =>
+  fetch(url, init),
+);
 
 describe("hydrateOwnedFileUrl", () => {
   afterEach(() => {
@@ -56,6 +65,43 @@ describe("hydrateOwnedFileUrl", () => {
     expect(budget.remainingTextBytes).toBe(6 * 1024 * 1024);
   });
 
+  it("uses the guarded fetch and keeps provider-trusted private origins", async () => {
+    findProviderMock.mockResolvedValue({
+      id: "owned-storage",
+      trustedPrivateOriginsForOwnedUrl: async () => ["https://10.0.0.5"],
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("private bucket doc", {
+            status: 200,
+            headers: { "content-type": "text/markdown" },
+          }),
+      ),
+    );
+
+    await expect(
+      hydrateOwnedFileUrl(
+        "https://10.0.0.5/uploads/private.md",
+        "text/markdown",
+        "private.md",
+      ),
+    ).resolves.toMatchObject({ kind: "hydrated" });
+    expect(ssrfSafeFetchMock).toHaveBeenCalledWith(
+      "https://10.0.0.5/uploads/private.md",
+      expect.objectContaining({
+        method: "GET",
+        credentials: "omit",
+        redirect: "manual",
+      }),
+      expect.objectContaining({
+        followRedirects: false,
+        allowedPrivateOrigins: ["https://10.0.0.5"],
+      }),
+    );
+  });
+
   it("keeps a declared text type when storage reports a non-text one", async () => {
     findProviderMock.mockResolvedValue({ id: "owned-storage" });
     vi.stubGlobal(
@@ -84,6 +130,21 @@ describe("hydrateOwnedImageUrl", () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
+  });
+
+  it("fails closed when the guarded fetch blocks the connection", async () => {
+    findProviderMock.mockResolvedValue({ id: "owned-storage" });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    ssrfSafeFetchMock.mockRejectedValueOnce(
+      new Error("SSRF blocked: refusing to fetch private/internal address"),
+    );
+
+    await expect(
+      hydrateOwnedImageUrl("https://rebind.example/image.png", "image/png"),
+    ).resolves.toEqual({ kind: "failed", code: "fetch-failed" });
+    expect(ssrfSafeFetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("does not fetch a URL without a configured storage owner", async () => {
