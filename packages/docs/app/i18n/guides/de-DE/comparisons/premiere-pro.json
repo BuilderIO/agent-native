@@ -925,8 +925,8 @@
       "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,11 Sekunden, importierte das Material in 1,73, machte die acht Sprünge in 1,12 und brauchte für den Export 121,6 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
+      "h": "0a3dc9747fbb",
+      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,08 Sekunden, importierte das Material in 2,52, machte die acht Sprünge in 1,38 und brauchte für den Export 119,3 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -953,8 +953,8 @@
       "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,11 Sekunden, importierte das Material in 1,73, machte die acht Sprünge in 1,12 und brauchte für den Export 121,6 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
+      "h": "0a3dc9747fbb",
+      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,08 Sekunden, importierte das Material in 2,52, machte die acht Sprünge in 1,38 und brauchte für den Export 119,3 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -969,8 +969,8 @@
       "t": "Kdenlive erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
+      "h": "1298afe235d8",
+      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Knapp beim Gesamtergebnis: In den Reviews zu FilmCraft, Kdenlive und Shotcut kommt Shotcut auf 49,8 Punkte, für ein C braucht es 50."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",

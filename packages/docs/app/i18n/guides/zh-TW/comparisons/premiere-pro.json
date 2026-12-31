@@ -925,8 +925,8 @@
       "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出耗時 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+      "h": "0a3dc9747fbb",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.08 秒，匯入素材 2.52 秒，八次跳轉 1.38 秒，匯出耗時 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -953,8 +953,8 @@
       "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出耗時 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+      "h": "0a3dc9747fbb",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.08 秒，匯入素材 2.52 秒，八次跳轉 1.38 秒，匯出耗時 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -969,8 +969,8 @@
       "t": "Kdenlive 的速度評級來自我們與 CapCut 的測試。Premiere Pro 沒有參與那次測試。"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。"
+      "h": "1298afe235d8",
+      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。總評差距很小：在 FilmCraft、Kdenlive 和 Shotcut 的評測中，Shotcut 得 49.8 分，C 需要 50 分。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",

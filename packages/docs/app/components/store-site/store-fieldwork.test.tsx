@@ -801,9 +801,11 @@ it("grades the five timed apps on CapCut and names the different starting screen
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  // oracle-change: All five were timed again on December 28, with FilmCraft’s web edition and no notes beside the grades.
-  expect(originalScores.performance).toBeCloseTo(63.84, 2);
-  expect(originalScores.performanceNote).toBeUndefined();
+  // oracle-change: All five were timed again on December 30, and CapCut’s grade now says how opening was timed.
+  expect(originalScores.performance).toBeCloseTo(57.62, 2);
+  expect(originalScores.performanceNote).toContain(
+    "With those deleted, CapCut and Concat would both get a B for speed.",
+  );
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app).sort()).toEqual([
     "Concat",
@@ -812,11 +814,11 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  // oracle-change: The December 28 rounds replace the earlier times.
-  expect(speed("Concat")?.performance).toBeCloseTo(64.64, 2);
-  expect(speed("FilmCraft")?.performance).toBeCloseTo(28.53, 2);
-  expect(speed("Shotcut")?.performance).toBeCloseTo(27.6, 2);
-  expect(speed("Kdenlive")?.performance).toBeCloseTo(20.97, 2);
+  // oracle-change: The December 30 rounds replace the earlier times.
+  expect(speed("Concat")?.performance).toBeCloseTo(89.3, 2);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(21.95, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(27.52, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(21.09, 2);
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
