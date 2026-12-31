@@ -917,8 +917,8 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
   }
 });
 
-// oracle-change: All three apps completed the December 26 deck test, which replaces the December 24 one.
-it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
+// oracle-change: The December 31 test of all three apps on a 465-slide deck replaces the December 26 one.
+it("grades Pitch, Open Slide and DeckCraft on one 465-slide deck", () => {
   const guide = alternatives.find((page) => page.slug === "pitch");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -929,13 +929,13 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   expect(scores[0]?.score).toBeCloseTo(37.6, 1);
   // oracle-change: Pitch’s opening times were read again, so DeckCraft’s slower open counts for more.
   expect(scores[1]?.score).toBeCloseTo(87.6, 1);
-  expect(originalScores.performance).toBeCloseTo(19.46, 2);
+  expect(originalScores.performance).toBeCloseTo(44.7, 1);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
-  // oracle-change: DeckCraft is back on the times from the run all three apps shared, so Open Slide ranks first.
-  expect(timed.map((row) => row.app)).toEqual(["Open Slide", "DeckCraft"]);
-  expect(timed[0]?.performance).toBe(100);
-  expect(timed[1]?.performance).toBeCloseTo(46.72, 2);
+  // oracle-change: The new test uses a different deck and jobs, and its grades put DeckCraft first.
+  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
+  expect(timed[0]?.performance).toBeCloseTo(47.3, 1);
+  expect(timed[1]?.performance).toBeCloseTo(28.0, 1);
 });
 
 // oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.
@@ -1905,8 +1905,8 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);
-  // oracle-change: A new five-round test of the web edition and Mac app, December 30, 2026.
-  expect(reviewReport(review).score.performance).toBeCloseTo(8.04, 1);
+  // oracle-change: The faster-bake web build was timed against the Mac app on December 31, 2026.
+  expect(reviewReport(review).score.performance).toBeCloseTo(21.18, 1);
   expect(reviewReport(review).trials[0]?.runs[0]?.app).toBe("TextureCraft");
 });
 

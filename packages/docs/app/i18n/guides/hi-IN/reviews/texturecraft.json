@@ -49,8 +49,8 @@
       "t": "हमने Painter और TextureCraft में उन्हीं 16 सुविधाओं की जाँच की।"
     },
     "rev:texturecraft:gradeNote": {
-      "h": "e3708250879f",
-      "t": "TextureCraft का कुल ग्रेड C से थोड़ा ही नीचे है।"
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft का कुल ग्रेड C की सीमा से थोड़ा ही ऊपर है।"
     },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
@@ -109,8 +109,8 @@
       "t": "TextureCraft के बेकिंग मोड में धूसर रंग का कैमरा, बाईं ओर बेक किए जाने वाले मैप की सूची"
     },
     "rev:texturecraft:perf": {
-      "h": "a0068fef7c7d",
-      "t": "यह ग्रेड TextureCraft के वेब संस्करण के लिए है, जिसे Get इंस्टॉल करता है। उसी Mac पर यह निर्माता के Mac ऐप से काफ़ी धीमा था। भारी काम के लिए निर्माता के Mac ऐप का इस्तेमाल करें। हमने उसी का समय Substance Painter के मुकाबले नापा था। Get से मिलने वाले TextureCraft को Linux पर 4096 ambient occlusion map बेक करने में लगभग 47 मिनट लगे; ArmorPaint को 2 सेकंड लगे।"
+      "h": "3440cde57759",
+      "t": "यह ग्रेड TextureCraft के वेब संस्करण के लिए है, जिसे Get इंस्टॉल करता है। उसी Mac पर यह तीनों कामों में निर्माता के Mac ऐप से धीमा था। भारी काम के लिए निर्माता के Mac ऐप का इस्तेमाल करें। हमने उसी का समय Substance Painter के मुकाबले नापा था। Linux पर एक पुराने वेब बिल्ड को 4096 ambient occlusion map बेक करने में लगभग 47 मिनट लगे; ArmorPaint को 2 सेकंड लगे।"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

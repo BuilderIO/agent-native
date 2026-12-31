@@ -4959,8 +4959,6 @@ const deDE = {
       "Wir messen diesen Test neu, deshalb können sich diese Tempo-Noten ändern.",
     retimingMonth:
       "Wir messen neu, wie schnell diese beiden Kalender den Monat wechseln. Die Tempo-Noten haben sich nicht geändert.",
-    retimingSlides:
-      "Wir haben diese drei Präsentations-Apps am 30. Dezember neu gemessen, aber zu wenige Aufgaben dauerten eine Sekunde oder länger, um diesen Durchlauf zu benoten. Diese Geschwindigkeitsnoten stammen vom 26. Dezember, hängen teilweise davon ab, wie das Öffnen eines Decks gemessen wird, und können sich nach einem weiteren Test ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },

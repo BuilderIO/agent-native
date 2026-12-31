@@ -49,8 +49,8 @@
       "t": "我们用相同的 16 项功能对比了 Painter 和 TextureCraft。"
     },
     "rev:texturecraft:gradeNote": {
-      "h": "e3708250879f",
-      "t": "TextureCraft 的总评仅略低于 C。"
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft 的总评仅略高于 C 的门槛。"
     },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
@@ -109,8 +109,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
     },
     "rev:texturecraft:perf": {
-      "h": "a0068fef7c7d",
-      "t": "此等级针对的是 TextureCraft 网页版，也就是 Get 安装的版本。在同一台 Mac 上，它比开发者的 Mac 应用慢得多。处理重度工作时，请使用开发者的 Mac 应用。这也是我们与 Substance Painter 进行计时对比的版本。通过 Get 安装的 TextureCraft 在 Linux 上烘焙 4096 环境光遮蔽贴图用了约 47 分钟；ArmorPaint 用了 2 秒。"
+      "h": "3440cde57759",
+      "t": "此等级针对的是 TextureCraft 网页版，也就是 Get 安装的版本。在同一台 Mac 上，它在三项任务上都比开发者的 Mac 应用慢。处理重度工作时，请使用开发者的 Mac 应用。这也是我们与 Substance Painter 进行计时对比的版本。在 Linux 上，较早的网页版构建烘焙 4096 环境光遮蔽贴图用了约 47 分钟；ArmorPaint 用了 2 秒。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

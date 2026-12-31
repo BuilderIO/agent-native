@@ -38,62 +38,77 @@ export class ContentDatabaseResolutionError extends Error {}
 
 export default defineAction({
   description:
-    "Discover one bounded page of ordinary Content collections the user can access from their live title and user-authored description. Returns stable collection, document, and space IDs with explicit pagination; follow nextOffset until hasMore is false. Use exact filters before reading a selected collection's schema. Set includeSystemCollections to classify Files, Favorites, Workspaces, and other system chrome separately from ordinary collections.",
+    "Discover one bounded page of ordinary Content collections the user can access from their live title and user-authored description. Returns stable collection, document, and space IDs with explicit pagination; follow nextOffset until hasMore is false. Use exact filters before reading a selected collection's schema. Set includeSystemCollections to classify system collections separately; this requires an exact spaceId the caller can access.",
   mcpTool: true,
-  schema: z.object({
-    spaceId: z
-      .string()
-      .min(1)
-      .optional()
-      .describe("Exact Content space ID to search within."),
-    databaseId: z
-      .string()
-      .min(1)
-      .optional()
-      .describe("Exact Content collection ID to resolve."),
-    includeSystemCollections: z
-      .boolean()
-      .optional()
-      .describe(
-        "Return system-role collections in systemCollections instead of treating them as ordinary collections.",
-      ),
-    documentId: z
-      .string()
-      .min(1)
-      .optional()
-      .describe("Exact Content collection document/page ID to resolve."),
-    title: z
-      .string()
-      .trim()
-      .min(1)
-      .optional()
-      .describe("Exact live collection title to resolve, case-insensitively."),
-    excludeDatabaseId: z
-      .string()
-      .optional()
-      .describe("Collection id to omit from the results."),
-    excludeDatabaseIds: z
-      .array(z.string())
-      .optional()
-      .describe("Collection ids to omit from the results."),
-    query: z
-      .string()
-      .optional()
-      .describe("Optional title or user-authored description search text."),
-    limit: z.coerce
-      .number()
-      .int()
-      .min(1)
-      .max(50)
-      .default(DEFAULT_CONTENT_DATABASE_DISCOVERY_LIMIT)
-      .describe("Maximum number of collections to return. Defaults to 50."),
-    offset: z.coerce
-      .number()
-      .int()
-      .min(0)
-      .default(0)
-      .describe("Zero-based continuation offset."),
-  }),
+  schema: z
+    .object({
+      spaceId: z
+        .string()
+        .min(1)
+        .optional()
+        .describe(
+          "Exact Content space ID to search within; required for system collection inventory.",
+        ),
+      databaseId: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("Exact Content collection ID to resolve."),
+      includeSystemCollections: z
+        .boolean()
+        .optional()
+        .describe(
+          "Return system-role collections in systemCollections instead of treating them as ordinary collections; requires an exact spaceId.",
+        ),
+      documentId: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("Exact Content collection document/page ID to resolve."),
+      title: z
+        .string()
+        .trim()
+        .min(1)
+        .optional()
+        .describe(
+          "Exact live collection title to resolve, case-insensitively.",
+        ),
+      excludeDatabaseId: z
+        .string()
+        .optional()
+        .describe("Collection id to omit from the results."),
+      excludeDatabaseIds: z
+        .array(z.string())
+        .optional()
+        .describe("Collection ids to omit from the results."),
+      query: z
+        .string()
+        .optional()
+        .describe("Optional title or user-authored description search text."),
+      limit: z.coerce
+        .number()
+        .int()
+        .min(1)
+        .max(50)
+        .default(DEFAULT_CONTENT_DATABASE_DISCOVERY_LIMIT)
+        .describe("Maximum number of collections to return. Defaults to 50."),
+      offset: z.coerce
+        .number()
+        .int()
+        .min(0)
+        .default(0)
+        .describe("Zero-based continuation offset."),
+    })
+    .superRefine((args, context) => {
+      if (args.includeSystemCollections && !args.spaceId) {
+        context.addIssue({
+          code: "custom",
+          path: ["spaceId"],
+          message:
+            "An exact spaceId is required when includeSystemCollections is true.",
+        });
+      }
+    }),
   outputSchema: contentOutputContract<ListContentDatabasesResponse>(
     listContentDatabasesOutputSchema,
   ),
@@ -108,11 +123,6 @@ export default defineAction({
   },
   mcpScript: "read",
   run: async (args): Promise<ListContentDatabasesResponse> => {
-    if (args.includeSystemCollections && !args.spaceId) {
-      throw new ContentDatabaseResolutionError(
-        "An exact spaceId is required to inventory system collections.",
-      );
-    }
     const db = getDb();
     const requestUserEmail = getRequestUserEmail();
     if (!requestUserEmail) throw new Error("no authenticated user");

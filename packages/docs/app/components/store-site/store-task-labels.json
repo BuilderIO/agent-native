@@ -408,7 +408,13 @@
     "Filter to one region (not graded)": "التصفية على منطقة واحدة (دون درجة)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "تغيير وضع المزج من Multiply إلى Screen في معاينة 2048 px",
     "Render 12 seconds of ProRes video": "اعرض 12 ثانية من فيديو ProRes",
-    "Open a larger project": "افتح مشروعًا أكبر"
+    "Open a larger project": "افتح مشروعًا أكبر",
+    "Open a 465-slide presentation": "فتح عرض تقديمي من 465 شريحة",
+    "Go to slide 387 of 465": "الانتقال إلى الشريحة 387 من 465",
+    "Change a slide title": "تغيير عنوان شريحة",
+    "Replace 8 pictures in a 465-slide deck": "استبدال 8 صور في عرض من 465 شريحة",
+    "Start the slideshow from slide one": "بدء عرض الشرائح من الشريحة الأولى",
+    "Export 465 slides as a PDF": "تصدير 465 شريحة بصيغة PDF"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -819,7 +825,13 @@
     "Filter to one region (not graded)": "Auf eine Region filtern (nicht benotet)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "Den Mischmodus in der 2048-px-Vorschau von Multiply auf Screen ändern",
     "Render 12 seconds of ProRes video": "12 Sekunden ProRes-Video rendern",
-    "Open a larger project": "Größeres Projekt öffnen"
+    "Open a larger project": "Größeres Projekt öffnen",
+    "Open a 465-slide presentation": "Eine Präsentation mit 465 Folien öffnen",
+    "Go to slide 387 of 465": "Zu Folie 387 von 465 gehen",
+    "Change a slide title": "Einen Folientitel ändern",
+    "Replace 8 pictures in a 465-slide deck": "8 Bilder in einer Präsentation mit 465 Folien ersetzen",
+    "Start the slideshow from slide one": "Die Diashow ab Folie eins starten",
+    "Export 465 slides as a PDF": "465 Folien als PDF exportieren"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -1230,7 +1242,13 @@
     "Filter to one region (not graded)": "Filtrar por una sola región (sin nota)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "Cambiar el modo de fusión de Multiply a Screen en la vista previa de 2048 px",
     "Render 12 seconds of ProRes video": "Renderizar 12 segundos de vídeo ProRes",
-    "Open a larger project": "Abrir un proyecto más grande"
+    "Open a larger project": "Abrir un proyecto más grande",
+    "Open a 465-slide presentation": "Abrir una presentación de 465 diapositivas",
+    "Go to slide 387 of 465": "Ir a la diapositiva 387 de 465",
+    "Change a slide title": "Cambiar el título de una diapositiva",
+    "Replace 8 pictures in a 465-slide deck": "Reemplazar 8 imágenes en una presentación de 465 diapositivas",
+    "Start the slideshow from slide one": "Iniciar el pase de diapositivas desde la primera diapositiva",
+    "Export 465 slides as a PDF": "Exportar 465 diapositivas como PDF"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -1641,7 +1659,13 @@
     "Filter to one region (not graded)": "Filtrer sur une seule région (non noté)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "Passer le mode de fusion de Multiply à Screen avec un aperçu en 2048 px",
     "Render 12 seconds of ProRes video": "Rendre 12 secondes de vidéo ProRes",
-    "Open a larger project": "Ouvrir un projet plus grand"
+    "Open a larger project": "Ouvrir un projet plus grand",
+    "Open a 465-slide presentation": "Ouvrir une présentation de 465 diapositives",
+    "Go to slide 387 of 465": "Aller à la diapositive 387 sur 465",
+    "Change a slide title": "Modifier le titre d’une diapositive",
+    "Replace 8 pictures in a 465-slide deck": "Remplacer 8 images dans un diaporama de 465 diapositives",
+    "Start the slideshow from slide one": "Lancer le diaporama depuis la première diapositive",
+    "Export 465 slides as a PDF": "Exporter 465 diapositives en PDF"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -2052,7 +2076,13 @@
     "Filter to one region (not graded)": "एक क्षेत्र तक फ़िल्टर करें (बिना ग्रेड)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px प्रीव्यू पर ब्लेंड मोड को Multiply से Screen में बदलें",
     "Render 12 seconds of ProRes video": "12 सेकंड का ProRes वीडियो रेंडर करें",
-    "Open a larger project": "बड़ा प्रोजेक्ट खोलें"
+    "Open a larger project": "बड़ा प्रोजेक्ट खोलें",
+    "Open a 465-slide presentation": "465-स्लाइड प्रस्तुति खोलें",
+    "Go to slide 387 of 465": "465 में से स्लाइड 387 पर जाएँ",
+    "Change a slide title": "स्लाइड का शीर्षक बदलें",
+    "Replace 8 pictures in a 465-slide deck": "465-स्लाइड वाली डेक में 8 तस्वीरें बदलें",
+    "Start the slideshow from slide one": "पहली स्लाइड से स्लाइडशो शुरू करें",
+    "Export 465 slides as a PDF": "465 स्लाइडों को PDF के रूप में निर्यात करें"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -2463,7 +2493,13 @@
     "Filter to one region (not graded)": "1つの地域でフィルターする（評価対象外）",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px プレビューでブレンドモードを Multiply から Screen に変更する",
     "Render 12 seconds of ProRes video": "ProRes動画を12秒分レンダリング",
-    "Open a larger project": "より大きいプロジェクトを開く"
+    "Open a larger project": "より大きいプロジェクトを開く",
+    "Open a 465-slide presentation": "465枚のスライドのプレゼンテーションを開く",
+    "Go to slide 387 of 465": "465枚中387枚目のスライドへ移動する",
+    "Change a slide title": "スライドのタイトルを変更する",
+    "Replace 8 pictures in a 465-slide deck": "465枚のスライドのデッキで画像8枚を置き換える",
+    "Start the slideshow from slide one": "1枚目のスライドからスライドショーを開始する",
+    "Export 465 slides as a PDF": "465枚のスライドをPDFとしてエクスポートする"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -2874,7 +2910,13 @@
     "Filter to one region (not graded)": "한 지역만 필터링 (등급 제외)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px 미리보기에서 블렌드 모드를 Multiply에서 Screen으로 변경",
     "Render 12 seconds of ProRes video": "ProRes 동영상 12초 렌더링",
-    "Open a larger project": "더 큰 프로젝트 열기"
+    "Open a larger project": "더 큰 프로젝트 열기",
+    "Open a 465-slide presentation": "슬라이드 465개짜리 프레젠테이션 열기",
+    "Go to slide 387 of 465": "465개 중 387번 슬라이드로 이동",
+    "Change a slide title": "슬라이드 제목 변경",
+    "Replace 8 pictures in a 465-slide deck": "465개 슬라이드 덱에서 사진 8개 바꾸기",
+    "Start the slideshow from slide one": "1번 슬라이드부터 슬라이드쇼 시작",
+    "Export 465 slides as a PDF": "슬라이드 465개를 PDF로 내보내기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -3285,7 +3327,13 @@
     "Filter to one region (not graded)": "Filtrar para uma região (sem nota)",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "Mudar o modo de mesclagem de Multiply para Screen na prévia de 2048 px",
     "Render 12 seconds of ProRes video": "Renderizar 12 segundos de vídeo ProRes",
-    "Open a larger project": "Abrir um projeto maior"
+    "Open a larger project": "Abrir um projeto maior",
+    "Open a 465-slide presentation": "Abrir uma apresentação de 465 slides",
+    "Go to slide 387 of 465": "Ir para o slide 387 de 465",
+    "Change a slide title": "Alterar o título de um slide",
+    "Replace 8 pictures in a 465-slide deck": "Substituir 8 imagens em uma apresentação de 465 slides",
+    "Start the slideshow from slide one": "Iniciar a apresentação de slides a partir do primeiro slide",
+    "Export 465 slides as a PDF": "Exportar 465 slides como um PDF"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -3696,7 +3744,13 @@
     "Filter to one region (not graded)": "筛选为一个地区（不评级）",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 预览下把混合模式从 Multiply 改为 Screen",
     "Render 12 seconds of ProRes video": "渲染 12 秒 ProRes 视频",
-    "Open a larger project": "打开更大的项目"
+    "Open a larger project": "打开更大的项目",
+    "Open a 465-slide presentation": "打开一份 465 张幻灯片的演示文稿",
+    "Go to slide 387 of 465": "转到 465 张中的第 387 张幻灯片",
+    "Change a slide title": "更改幻灯片标题",
+    "Replace 8 pictures in a 465-slide deck": "在一份 465 张幻灯片的演示文稿中替换 8 张图片",
+    "Start the slideshow from slide one": "从第一张幻灯片开始幻灯片放映",
+    "Export 465 slides as a PDF": "将 465 张幻灯片导出为 PDF"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -4107,6 +4161,12 @@
     "Filter to one region (not graded)": "篩選至單一區域（不評級）",
     "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 預覽下把混合模式從 Multiply 改為 Screen",
     "Render 12 seconds of ProRes video": "算繪 12 秒 ProRes 影片",
-    "Open a larger project": "開啟較大的專案"
+    "Open a larger project": "開啟較大的專案",
+    "Open a 465-slide presentation": "開啟一份 465 張投影片的簡報",
+    "Go to slide 387 of 465": "前往 465 張中的第 387 張投影片",
+    "Change a slide title": "更改投影片標題",
+    "Replace 8 pictures in a 465-slide deck": "在 465 張投影片的簡報中替換 8 張圖片",
+    "Start the slideshow from slide one": "從第一張投影片開始投影片放映",
+    "Export 465 slides as a PDF": "將 465 張投影片匯出為 PDF"
   }
 }
