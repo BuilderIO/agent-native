@@ -397,8 +397,8 @@
       "t": "GitHub, 2026, no Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects e HyperFrames empataram na renderização.** A versão web do EffectCraft levou cerca de onze vezes o tempo para renderizar o mesmo vídeo, mas abriu o projeto mais rápido. After Effects e EffectCraft salvaram um quadro mais rápido que o HyperFrames."
+      "h": "9369a524925b",
+      "t": "**A edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** Ela abriu o projeto mais rápido após uma inicialização do zero. O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -409,8 +409,8 @@
       "t": "O HyperFrames transforma uma página web em um vídeo que você pode atualizar com novas palavras ou números. **Talvez você precise da linha de comando para exportá-lo.**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Três rodadas para abrir e salvar um quadro estático, cinco para renderizar · Mac · 28 de dezembro de 2026"
+      "h": "43e3938b8024",
+      "t": "Cinco rodadas para abrir o projeto e salvar um quadro, quatro para vídeo H.264 e três para ProRes e o projeto maior · Mac · 30 de dezembro de 2026"
     }
   }
 }

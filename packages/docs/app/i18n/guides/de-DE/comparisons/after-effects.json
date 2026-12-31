@@ -593,20 +593,20 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
+      "h": "9369a524925b",
+      "t": "**Die Webversion von EffectCraft brauchte zum Rendern desselben Clips etwa zehnmal so lange wie After Effects oder HyperFrames.** Nach einem Neustart öffnete sie das Projekt am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
+      "h": "43e3938b8024",
+      "t": "Fünf Durchläufe fürs Öffnen des Projekts und Speichern eines Einzelbilds, vier für H.264-Video, drei für ProRes und das größere Projekt · Mac · 30. Dezember 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Beim Öffnen stoppten wir bis zur ersten vollständigen Vorschau. Beim H.264-Video und dem PNG-Einzelbild maßen wir den Export bis zum vollständigen Schreiben der Datei. Die Balken zeigen die mittlere Zeit für jede Aufgabe."
+      "h": "ece1de4283cd",
+      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Vor jedem Versuch beendeten wir jede App und starteten sie neu. Beim Öffnen stoppten wir, sobald sich kein Vorschaubild mehr änderte, beim Export, sobald die Datei fertig geschrieben war. Außerdem exportierten wir ProRes-Video und öffneten ein Projekt mit 24.000 Rechtecken. In die Note zählen beide Öffnen-Aufgaben und beide Video-Renderings, nicht aber das Einzelbild, das jede App in unter einer Sekunde speicherte; dadurch kamen nach einer vor den Messungen festgelegten Regel ProRes und das größere Projekt hinzu, und wir haben die Regel bestätigt, nachdem wir die Zeiten gesehen hatten. Die Balken zeigen die mittlere Zeit für jede Aufgabe."
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "After Effects 27.0.1 und EffectCraft 0.26.0 in Chrome waren bei allen drei Aufgaben bereits geöffnet. Bei HyperFrames 0.10.42 startete die Zeitmessung mit dem Befehl. Jeder Export öffnete einen Browser. Sein Standardvideo nutzte 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Die fünf Rendervorgänge in EffectCraft dauerten 106 bis 143 Sekunden. Die Szene enthielt weder Videomaterial noch Text oder Effekte. Nicht bewertet: ein Test vom 26. Dezember von After Effects und der Web-Version von EffectCraft. Alle 300 Bilder für flüssige Wiedergabe vorzubereiten dauerte 9,36 und 12,83 Sekunden. 8 Bilder in voller Auflösung zu zeigen dauerte 1,15 und 3,15 Sekunden. Der Test mit drei Apps einschließlich HyperFrames hat ihn ersetzt. Den Grund haben wir nicht festgehalten."
+      "h": "4ea7b32bbc03",
+      "t": "Wir nutzten After Effects 27.0.1, HyperFrames 0.10.42 und EffectCraft 0.26.0, die Version, die unser Store installiert, in Chrome. Unser EffectCraft-Build kam mit Agent-Native Desktop 0.2.2425. Beim Öffnen lief der Vorschauserver von HyperFrames bereits. Das erneute Öffnen eines Projekts in einer laufenden App haben wir nicht gemessen. Einzelbilder speicherten wir mit der Schaltfläche im Editor von HyperFrames; das Video renderten wir mit seinem Befehl, der für jeden Export einen Browser startete. Die Einzelbildzeit von After Effects gilt für den zweiten Export desselben Bilds. Das H.264-Video von HyperFrames nutzte bei Standardqualität 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Das H.264-Rendering von EffectCraft belegte auf unserem Mac mit 16 GB mehr als 15 GB zusätzlichen Speicherplatz, und wir haben es zweimal abgebrochen, als der Speicherplatz knapp wurde. Geplant waren fünf Durchläufe fürs H.264-Rendern. Den fünften von EffectCraft brachen wir ab und starteten die beiden anderen nicht, daher zählt bei keiner App ein fünftes Rendering. Die Szene enthielt weder Videomaterial noch Text oder Effekte. Dieser Test ersetzt unseren Lauf vom 28. Dezember, bei dem After Effects und EffectCraft geöffnet blieben und HyperFrames ab dem Befehl gemessen wurde. Nicht bewertet: ein Test vom 26. Dezember von After Effects und der Web-Version von EffectCraft. Alle 300 Bilder für flüssige Wiedergabe vorzubereiten dauerte 9,36 und 12,83 Sekunden. 8 Bilder in voller Auflösung zu zeigen dauerte 1,15 und 3,15 Sekunden. Der Test mit drei Apps einschließlich HyperFrames hat ihn ersetzt. Den Grund haben wir nicht festgehalten."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -621,12 +621,12 @@
       "t": "After Effects, EffectCraft und HyperFrames auf einem Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
+      "h": "9369a524925b",
+      "t": "**Die Webversion von EffectCraft brauchte zum Rendern desselben Clips etwa zehnmal so lange wie After Effects oder HyperFrames.** Nach einem Neustart öffnete sie das Projekt am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "cmp:after-effects:trial.method": {
-      "h": "077396e94365",
-      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Beim Öffnen stoppten wir bis zur ersten vollständigen Vorschau. Beim H.264-Video und dem PNG-Einzelbild maßen wir den Export bis zum vollständigen Schreiben der Datei. Die Balken zeigen die mittlere Zeit für jede Aufgabe. After Effects 27.0.1 und EffectCraft 0.26.0 in Chrome waren bei allen drei Aufgaben bereits geöffnet. Bei HyperFrames 0.10.42 startete die Zeitmessung mit dem Befehl. Jeder Export öffnete einen Browser. Sein Standardvideo nutzte 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Die fünf Rendervorgänge in EffectCraft dauerten 106 bis 143 Sekunden. Die Szene enthielt weder Videomaterial noch Text oder Effekte. Nicht bewertet: ein Test vom 26. Dezember von After Effects und der Web-Version von EffectCraft. Alle 300 Bilder für flüssige Wiedergabe vorzubereiten dauerte 9,36 und 12,83 Sekunden. 8 Bilder in voller Auflösung zu zeigen dauerte 1,15 und 3,15 Sekunden. Der Test mit drei Apps einschließlich HyperFrames hat ihn ersetzt. Den Grund haben wir nicht festgehalten."
+      "h": "3b9ef73bff64",
+      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Vor jedem Versuch beendeten wir jede App und starteten sie neu. Beim Öffnen stoppten wir, sobald sich kein Vorschaubild mehr änderte, beim Export, sobald die Datei fertig geschrieben war. Außerdem exportierten wir ProRes-Video und öffneten ein Projekt mit 24.000 Rechtecken. In die Note zählen beide Öffnen-Aufgaben und beide Video-Renderings, nicht aber das Einzelbild, das jede App in unter einer Sekunde speicherte; dadurch kamen nach einer vor den Messungen festgelegten Regel ProRes und das größere Projekt hinzu, und wir haben die Regel bestätigt, nachdem wir die Zeiten gesehen hatten. Die Balken zeigen die mittlere Zeit für jede Aufgabe. Wir nutzten After Effects 27.0.1, HyperFrames 0.10.42 und EffectCraft 0.26.0, die Version, die unser Store installiert, in Chrome. Unser EffectCraft-Build kam mit Agent-Native Desktop 0.2.2425. Beim Öffnen lief der Vorschauserver von HyperFrames bereits. Das erneute Öffnen eines Projekts in einer laufenden App haben wir nicht gemessen. Einzelbilder speicherten wir mit der Schaltfläche im Editor von HyperFrames; das Video renderten wir mit seinem Befehl, der für jeden Export einen Browser startete. Die Einzelbildzeit von After Effects gilt für den zweiten Export desselben Bilds. Das H.264-Video von HyperFrames nutzte bei Standardqualität 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Das H.264-Rendering von EffectCraft belegte auf unserem Mac mit 16 GB mehr als 15 GB zusätzlichen Speicherplatz, und wir haben es zweimal abgebrochen, als der Speicherplatz knapp wurde. Geplant waren fünf Durchläufe fürs H.264-Rendern. Den fünften von EffectCraft brachen wir ab und starteten die beiden anderen nicht, daher zählt bei keiner App ein fünftes Rendering. Die Szene enthielt weder Videomaterial noch Text oder Effekte. Dieser Test ersetzt unseren Lauf vom 28. Dezember, bei dem After Effects und EffectCraft geöffnet blieben und HyperFrames ab dem Befehl gemessen wurde. Nicht bewertet: ein Test vom 26. Dezember von After Effects und der Web-Version von EffectCraft. Alle 300 Bilder für flüssige Wiedergabe vorzubereiten dauerte 9,36 und 12,83 Sekunden. 8 Bilder in voller Auflösung zu zeigen dauerte 1,15 und 3,15 Sekunden. Der Test mit drei Apps einschließlich HyperFrames hat ihn ersetzt. Den Grund haben wir nicht festgehalten."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -673,8 +673,8 @@
       "t": "für Motion Graphics und Compositing, kostenlos, aber nicht Open Source"
     },
     "cmp:after-effects:trial.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
+      "h": "43e3938b8024",
+      "t": "Fünf Durchläufe fürs Öffnen des Projekts und Speichern eines Einzelbilds, vier für H.264-Video, drei für ProRes und das größere Projekt · Mac · 30. Dezember 2026"
     }
   }
 }

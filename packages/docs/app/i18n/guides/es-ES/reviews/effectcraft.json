@@ -465,28 +465,28 @@
       "t": "Aumento del tamaño de una capa de título inventada Harbor Nights en EffectCraft, de 72px a 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
+      "h": "9369a524925b",
+      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** Fue la que abrió el proyecto más rápido tras un arranque en frío. After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "Lista de EffectCraft con lo que una copia para After Effects del proyecto omitirá o cambiará"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
+      "h": "9369a524925b",
+      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** Fue la que abrió el proyecto más rápido tras un arranque en frío. After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
+      "h": "43e3938b8024",
+      "t": "Cinco rondas para abrir el proyecto y guardar un fotograma, cuatro para vídeo H.264 y tres para ProRes y el proyecto grande · Mac · 30 de diciembre de 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea."
+      "h": "ece1de4283cd",
+      "t": "En el mismo Mac, animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Antes de cada intento, cerramos y volvimos a abrir cada app. Medimos la apertura hasta que todas las imágenes de vista previa dejaron de cambiar, y cada exportación hasta que el archivo terminó de escribirse. También exportamos vídeo ProRes y abrimos un proyecto con 24 000 rectángulos. La nota cuenta las dos tareas de apertura y los dos renderizados de vídeo, pero no el fotograma fijo, que todas las apps guardaron en menos de un segundo; eso añadió ProRes y el proyecto grande según una regla fijada antes de medir, y confirmamos la regla después de ver los tiempos. Las barras muestran el tiempo central de cada tarea."
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos. Sin puntuar: una prueba del 26 de diciembre de After Effects y la versión web de EffectCraft. Preparar los 300 fotogramas para una reproducción fluida llevó 9,36 y 12,83 segundos. Mostrar 8 fotogramas a resolución completa llevó 1,15 y 3,15 segundos. La sustituyó la prueba de tres apps con HyperFrames. No anotamos el motivo."
+      "h": "4ea7b32bbc03",
+      "t": "Usamos After Effects 27.0.1, HyperFrames 0.10.42 y EffectCraft 0.26.0, la versión que instala nuestra tienda, en Chrome. Nuestra compilación de EffectCraft venía con Agent-Native Desktop 0.2.2425. El servidor de vista previa de HyperFrames ya estaba en marcha cuando abrimos su proyecto. No medimos la reapertura de un proyecto dentro de una app ya abierta. Guardamos los fotogramas con el botón del editor de HyperFrames y renderizamos su vídeo con su comando, que abría un navegador en cada exportación. El tiempo del fotograma de After Effects corresponde a una segunda exportación del mismo fotograma. El vídeo H.264 de HyperFrames, con su calidad predeterminada, usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. El renderizado H.264 de EffectCraft ocupó más de 15 GB de espacio adicional en disco en nuestro Mac de 16 GB, y lo detuvimos dos veces cuando quedaba poco espacio. Teníamos previstas cinco rondas de renderizado H.264. Detuvimos la quinta de EffectCraft y no ejecutamos las otras dos, así que no cuenta el quinto renderizado de ninguna app. La escena no tenía metraje de vídeo, texto ni efectos. Esta prueba sustituye a la del 28 de diciembre, que mantuvo abiertos After Effects y EffectCraft y midió HyperFrames desde su comando. Sin nota: una prueba del 26 de diciembre de After Effects y la edición web de EffectCraft. Preparar los 300 fotogramas para una reproducción fluida llevó 9,36 y 12,83 segundos. Mostrar 8 fotogramas a resolución completa llevó 1,15 y 3,15 segundos. La prueba de tres apps con HyperFrames la sustituyó. No anotamos por qué."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

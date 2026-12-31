@@ -210,8 +210,8 @@ it("explains the separate Univer grade and links to the original test in each la
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    // oracle-change: The shared Mac trial includes opening, H.264 rendering and still export.
-    expect(rendered.score.performance).toBeCloseTo(41.22, 2);
+    // oracle-change: The December 30 run grades two opens and two renders.
+    expect(rendered.score.performance).toBeCloseTo(53.81, 2);
     expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });

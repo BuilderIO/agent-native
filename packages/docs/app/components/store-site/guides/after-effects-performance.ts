@@ -1,15 +1,15 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**After Effects and HyperFrames tied on rendering.** EffectCraft’s web edition took about eleven times as long to render the same clip, but opened the project fastest. For saving a still, After Effects and EffectCraft were both faster than HyperFrames.";
+  "**EffectCraft’s web edition took about ten times as long as After Effects or HyperFrames to render the same clip.** It opened the project fastest after a fresh start. After Effects and EffectCraft exported stills faster than HyperFrames.";
 const scope =
-  "Three rounds for opening and saving a still, five for rendering · Mac · December 28, 2026";
+  "Five rounds for opening the project and saving a still, four for H.264 video, three for ProRes and the larger project · Mac · December 30, 2026";
 const method =
-  "On the same Mac, we animated 2,400 rectangles for 12 seconds at 1080p and 25 frames per second. We timed opening until the first full preview appeared. For the H.264 video and PNG still, we timed the export until the file finished writing. The bars show the middle time for each job.";
+  "On the same Mac, we animated 2,400 rectangles for 12 seconds at 1080p and 25 frames per second. Before every try, we quit and restarted each app. We timed opening until every preview picture stopped changing, and each export until the file finished writing. We also exported ProRes video and opened a project with 24,000 rectangles. The grade counts both opening jobs and both video renders, but not the still, which every app saved in under a second; that added the ProRes and larger-project jobs under a rule we set before timing, and we confirmed the rule after seeing the times. The bars show the middle time for each job.";
 const limits =
-  "After Effects 27.0.1 and EffectCraft 0.26.0 in Chrome were already open for all three jobs. We timed HyperFrames 0.10.42 from its command. It launched a browser for each export. Its default video used 9.7 Mbps, compared with 14.8 for After Effects and 15.0 for EffectCraft. EffectCraft’s five renders took 106 to 143 seconds. The scene had no video footage, text or effects. Not graded: a December 26 test of After Effects and EffectCraft’s web edition. Preparing all 300 frames for smooth playback took 9.36 and 12.83 seconds. Showing 8 frames at full resolution took 1.15 and 3.15 seconds. The three-app test with HyperFrames replaced it. We didn’t record why.";
+  "We used After Effects 27.0.1, HyperFrames 0.10.42 and EffectCraft 0.26.0, the version our Store installs, in Chrome. Our EffectCraft build came with Agent-Native Desktop 0.2.2425. HyperFrames’ preview server was already running when we opened its project. We didn’t time reopening a project inside a running app. We saved stills with the button in HyperFrames’ editor and rendered its video from its command, which launched a browser for each export. After Effects’ still time is for a second export of the same frame. HyperFrames’ H.264 video, at its default quality, used 9.7 Mbps, compared with 14.8 for After Effects and 15.0 for EffectCraft. EffectCraft’s H.264 render used more than 15 GB of extra disk space on our 16 GB Mac, and we stopped it twice when the disk ran low. We planned five rounds of H.264 renders. We stopped EffectCraft’s fifth and didn’t run the other two, so no app’s fifth render counts. The scene had no video footage, text or effects. This test replaces our December 28 run, which kept After Effects and EffectCraft open and timed HyperFrames from its command. Not graded: a December 26 test of After Effects and EffectCraft’s web edition. Preparing all 300 frames for smooth playback took 9.36 and 12.83 seconds. Showing 8 frames at full resolution took 1.15 and 3.15 seconds. The three-app test with HyperFrames replaced it. We didn’t record why.";
 const source =
-  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-trio/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-trio-1230/README.md";
 
 export const afterEffectsTrial: Trial = {
   fullGroup: true,
@@ -26,17 +26,27 @@ export const afterEffectsTrial: Trial = {
       tasks: [
         {
           task: "Open the project",
-          ms: [1052, 1133, 1168],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Render 12 seconds of 1080p video",
-          ms: [10763, 10279, 10694, 10746, 11071],
+          ms: [1140, 1152, 1129, 1135, 1176],
           rounds: [1, 2, 3, 4, 5],
         },
         {
+          task: "Render 12 seconds of 1080p video",
+          ms: [10261, 10294, 10131, 10474],
+          rounds: [1, 2, 3, 4],
+        },
+        {
           task: "Export a still frame as PNG",
-          ms: [212, 215, 211],
+          ms: [66, 99, 82, 100, 73],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Render 12 seconds of ProRes video",
+          ms: [9343, 9260, 8909],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open a larger project",
+          ms: [1782, 1796, 1802],
           rounds: [1, 2, 3],
         },
       ],
@@ -46,17 +56,27 @@ export const afterEffectsTrial: Trial = {
       tasks: [
         {
           task: "Open the project",
-          ms: [334, 349, 306],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Render 12 seconds of 1080p video",
-          ms: [143403, 119031, 141711, 119808, 105892],
+          ms: [685, 608, 713, 686, 717],
           rounds: [1, 2, 3, 4, 5],
         },
         {
+          task: "Render 12 seconds of 1080p video",
+          ms: [122036, 105768, 107573, 106785],
+          rounds: [1, 2, 3, 4],
+        },
+        {
           task: "Export a still frame as PNG",
-          ms: [321, 316, 316],
+          ms: [252, 253, 245, 247, 250],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Render 12 seconds of ProRes video",
+          ms: [90432, 92930, 93002],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open a larger project",
+          ms: [1443, 1405, 1470],
           rounds: [1, 2, 3],
         },
       ],
@@ -66,17 +86,27 @@ export const afterEffectsTrial: Trial = {
       tasks: [
         {
           task: "Open the project",
-          ms: [1339, 1392, 1358],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Render 12 seconds of 1080p video",
-          ms: [10773, 10700, 10520, 10864, 10906],
+          ms: [1628, 1689, 1651, 1967, 1669],
           rounds: [1, 2, 3, 4, 5],
         },
         {
+          task: "Render 12 seconds of 1080p video",
+          ms: [10644, 10600, 10495, 11470],
+          rounds: [1, 2, 3, 4],
+        },
+        {
           task: "Export a still frame as PNG",
-          ms: [1424, 1421, 1438],
+          ms: [439, 424, 443, 422, 424],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Render 12 seconds of ProRes video",
+          ms: [13697, 13567, 13503],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open a larger project",
+          ms: [5684, 5841, 5937],
           rounds: [1, 2, 3],
         },
       ],
