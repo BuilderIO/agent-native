@@ -16,6 +16,7 @@ function canReadPrivateFormData(role: string): boolean {
 }
 
 export default defineAction({
+  access: { scope: "public" },
   description: "Get a single form by ID with all fields and settings.",
   schema: z.object({
     id: z.string().describe("Form ID"),

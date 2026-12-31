@@ -53,7 +53,7 @@ function snapshot(
         appId: "forms",
         label: "Forms",
         typeName: "app_forms",
-        defaultOrgAccess: "restricted",
+        defaultOrgAccess: "admins-only",
         allowOrgAdmins: true,
         relations: [
           {
@@ -226,7 +226,7 @@ describe("OrgPermissionsSection", () => {
             label: "Legacy App",
             typeName: "app_legacy_app",
             source: "legacy",
-            defaultOrgAccess: "restricted",
+            defaultOrgAccess: "admins-only",
             allowOrgAdmins: true,
             relations: [
               {

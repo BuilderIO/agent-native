@@ -53,6 +53,11 @@ vi.mock("../server/db/index.js", async () => ({
   schema: await vi.importActual("../server/db/schema.js"),
 }));
 
+vi.mock("@agent-native/core/action", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/action")>()),
+  defineAction: (options: unknown) => options,
+}));
+
 vi.mock("@agent-native/core/sharing", () => sharingMock);
 
 const { default: getForm } = await import("./get-form.js");

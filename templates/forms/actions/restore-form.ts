@@ -9,6 +9,7 @@ import { invalidatePublicFormCache } from "../server/lib/public-form-ssr.js";
 
 export default defineAction({
   authorize: requireFormsPermission("forms.edit", "id"),
+  access: { scope: "scoped-in-handler" },
   description:
     "Restore a soft-deleted form. The form returns to the main list with its responses intact.",
   schema: z.object({

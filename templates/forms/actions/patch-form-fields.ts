@@ -80,6 +80,12 @@ const fieldOpSchema = z.discriminatedUnion("op", [
 
 export default defineAction({
   authorize: requireFormsPermission("forms.edit", "id"),
+  access: {
+    scope: "resource",
+    resource: { type: "form", idFrom: "id", level: "editor" },
+    permission: "forms.edit",
+    allowOwnerBypass: true,
+  },
   description:
     "Apply granular field operations (upsert/remove/reorder) to a form using a server-side read-modify-write merge. Concurrent edits to different fields both survive. Before adding or restyling a field, read the form with `get-form` and follow its theme and the other fields' label, required, and help-text conventions so the new field matches its siblings.",
   schema: z.object({

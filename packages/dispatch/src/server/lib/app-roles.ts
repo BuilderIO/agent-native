@@ -1,4 +1,5 @@
 import type { ActionRunContext } from "@agent-native/core/action";
+import { defineAppPermissions } from "@agent-native/core/authorization";
 import {
   defineAppRoles,
   isMissingOrganizationTableError,
@@ -14,6 +15,22 @@ import {
 import { ForbiddenError } from "@agent-native/core/sharing";
 
 import { dispatchAccessDescriptor } from "../../shared/app-roles.js";
+
+export const dispatchPermissions = defineAppPermissions({
+  appId: "dispatch",
+  label: "Dispatch",
+  defaultOrgAccess: "all-members",
+  allowOrgAdmins: true,
+  roles: {
+    admin: { label: "Dispatch admin" },
+  },
+  permissions: {
+    administer: {
+      label: "Administer Dispatch",
+      roles: ["admin"],
+    },
+  },
+});
 
 let dispatchAccess: AppRoles<"admin", "administer"> | undefined;
 
