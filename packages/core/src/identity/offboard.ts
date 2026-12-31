@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { ensureAuditTables } from "../audit/store.js";
+import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
 import type { DbExec } from "../db/client.js";
 import {
   resolveIdentityColumns,
@@ -386,6 +387,28 @@ export async function offboardMember(
           args: orgId ? [oldEmail, orgId] : [oldEmail],
         })
       : { rowsAffected: 0 };
+    if (tableColumns.has("org_group_members")) {
+      const removedGroupMembers = await tx.execute({
+        sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ?${
+          orgId ? " AND org_id = ?" : ""
+        }`,
+        args: orgId ? [oldEmail, orgId] : [oldEmail],
+      });
+      if (removedGroupMembers.rowsAffected > 0) {
+        cleanupCounts["org_group_members"] = removedGroupMembers.rowsAffected;
+      }
+    }
+    if (tableColumns.has("authz_tuples")) {
+      const removedTuples = await tx.execute({
+        sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ?${
+          orgId ? " AND org_id = ?" : ""
+        }`,
+        args: orgId ? [oldEmail, orgId] : [oldEmail],
+      });
+      if (removedTuples.rowsAffected > 0) {
+        cleanupCounts["authz_tuples"] = removedTuples.rowsAffected;
+      }
+    }
     let revokeSessions = true;
     if (orgId) {
       const remainingMemberships = await tx.execute({
@@ -473,5 +496,11 @@ export async function offboardMember(
   };
   if (!db.transaction)
     throw new Error("Interactive transactions are unavailable");
-  return db.transaction(run);
+  const result = await db.transaction(run);
+  if (options.orgId) {
+    invalidateAuthzCache(options.orgId);
+  } else {
+    invalidateAuthzCache();
+  }
+  return result;
 }

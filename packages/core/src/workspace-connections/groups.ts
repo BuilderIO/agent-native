@@ -473,9 +473,8 @@ export async function deleteWorkspaceUserGroup(
     sql: `DELETE FROM ${workspaceUserGroupsTable()} WHERE id = ? AND org_id = ?`,
     args: [normalizedId, normalizedOrgId],
   });
-  if (result.rowsAffected > 0) {
-    await removeGroupTuples(normalizedOrgId, normalizedId);
-  }
+  // Run idempotently even if the source row was already deleted so retries clear orphaned tuples.
+  await removeGroupTuples(normalizedOrgId, normalizedId);
   return result.rowsAffected > 0;
 }
 

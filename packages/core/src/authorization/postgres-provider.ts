@@ -119,7 +119,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export async function writeAuthzTuple(
   orgId: string,
   tuple: OpenFgaTupleKey,
-  opts?: { createdBy?: string; tx?: DbExec },
+  opts?: { createdBy?: string | undefined; tx?: DbExec | undefined },
 ): Promise<void> {
   const normalizedOrgId = orgId.trim();
   const cols = tupleToColumns(tuple);
@@ -144,13 +144,15 @@ export async function writeAuthzTuple(
       Date.now(),
     ],
   });
-  invalidateAuthzCache(normalizedOrgId);
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
+  }
 }
 
 export async function deleteAuthzTuple(
   orgId: string,
   tuple: OpenFgaTupleKey,
-  opts?: { tx?: DbExec },
+  opts?: { tx?: DbExec | undefined },
 ): Promise<number> {
   const normalizedOrgId = orgId.trim();
   const cols = tupleToColumns(tuple);
@@ -179,7 +181,9 @@ export async function deleteAuthzTuple(
       cols.principalRelation,
     ],
   });
-  invalidateAuthzCache(normalizedOrgId);
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
+  }
   return result.rowsAffected;
 }
 
@@ -192,7 +196,7 @@ export async function replaceAuthzTuplesForObjectRelation(
   object: string,
   relation: string,
   users: readonly string[],
-  opts?: { createdBy?: string; tx?: DbExec },
+  opts?: { createdBy?: string | undefined; tx?: DbExec | undefined },
 ): Promise<void> {
   const normalizedOrgId = orgId.trim();
   const obj = parseOpenFgaRef(object);
@@ -233,8 +237,8 @@ export async function replaceAuthzTuplesForObjectRelation(
   } else {
     await ensureAuthorizationTables();
     await runInTx(getDbExec(), run);
+    invalidateAuthzCache(normalizedOrgId);
   }
-  invalidateAuthzCache(normalizedOrgId);
 }
 
 async function loadOrgAuthzTuples(
@@ -252,7 +256,7 @@ async function loadOrgAuthzTuples(
 
 export async function readOrgAuthzTuples(
   orgId: string,
-  opts?: { tx?: DbExec; bypassCache?: boolean },
+  opts?: { tx?: DbExec | undefined; bypassCache?: boolean | undefined },
 ): Promise<OpenFgaTupleKey[]> {
   const normalizedOrgId = orgId.trim();
   if (!normalizedOrgId) return [];
@@ -363,10 +367,10 @@ export async function getActiveAuthorizationModel(opts?: {
 }
 
 export interface AuthzEvalOptions {
-  model?: OpenFgaAuthorizationModel;
-  contextualTuples?: readonly OpenFgaTupleKey[];
-  tx?: DbExec;
-  bypassCache?: boolean;
+  model?: OpenFgaAuthorizationModel | undefined;
+  contextualTuples?: readonly OpenFgaTupleKey[] | undefined;
+  tx?: DbExec | undefined;
+  bypassCache?: boolean | undefined;
 }
 
 export async function checkAuthz(
@@ -379,9 +383,14 @@ export async function checkAuthz(
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
-  return evaluateBoundedOpenFgaCheck(model, tuples, query, {
-    contextualTuples: opts?.contextualTuples,
-  });
+  return evaluateBoundedOpenFgaCheck(
+    model,
+    tuples,
+    query,
+    opts?.contextualTuples !== undefined
+      ? { contextualTuples: opts.contextualTuples }
+      : undefined,
+  );
 }
 
 export async function batchCheckAuthz(
@@ -395,10 +404,12 @@ export async function batchCheckAuthz(
     tx: opts?.tx,
     bypassCache: opts?.bypassCache,
   });
+  const evalOpts =
+    opts?.contextualTuples !== undefined
+      ? { contextualTuples: opts.contextualTuples }
+      : undefined;
   return queries.map((query) =>
-    evaluateBoundedOpenFgaCheck(model, tuples, query, {
-      contextualTuples: opts?.contextualTuples,
-    }),
+    evaluateBoundedOpenFgaCheck(model, tuples, query, evalOpts),
   );
 }
 
@@ -435,13 +446,17 @@ export async function listAuthzObjects(
       candidateObjects.add(tuple.object);
     }
   }
+  const evalOpts =
+    opts?.contextualTuples !== undefined
+      ? { contextualTuples: opts.contextualTuples }
+      : undefined;
   const results: string[] = [];
   for (const object of [...candidateObjects].sort()) {
     const decision = evaluateBoundedOpenFgaCheck(
       model,
       tuples,
       { user: query.user, relation: query.relation, object },
-      { contextualTuples: opts?.contextualTuples },
+      evalOpts,
     );
     if (decision.allowed) results.push(object);
   }
@@ -475,13 +490,17 @@ export async function listAuthzPrincipals(
       candidates.add(formatOpenFgaSubject(ref.type, ref.id));
     }
   }
+  const evalOpts =
+    opts?.contextualTuples !== undefined
+      ? { contextualTuples: opts.contextualTuples }
+      : undefined;
   const results: string[] = [];
   for (const user of [...candidates].sort()) {
     const decision = evaluateBoundedOpenFgaCheck(
       model,
       tuples,
       { user, relation: query.relation, object: query.object },
-      { contextualTuples: opts?.contextualTuples },
+      evalOpts,
     );
     if (decision.allowed) results.push(user);
   }
@@ -515,7 +534,7 @@ export async function listOrgGroupIdsForPrincipal(
   orgId: string,
   principalType: "user" | "service_principal",
   principalId: string,
-  opts?: { tx?: DbExec; bypassCache?: boolean },
+  opts?: { tx?: DbExec | undefined; bypassCache?: boolean | undefined },
 ): Promise<string[]> {
   const normalizedOrgId = orgId.trim();
   const normalizedPrincipal = normalizePrincipalId(principalType, principalId);
@@ -564,7 +583,7 @@ export interface Tier1CallerPrincipals {
 export async function resolveCallerTier1Principals(
   orgId: string,
   userEmail: string,
-  opts?: { tx?: DbExec; bypassCache?: boolean },
+  opts?: { tx?: DbExec | undefined; bypassCache?: boolean | undefined },
 ): Promise<Tier1CallerPrincipals> {
   const normalizedOrgId = orgId.trim();
   const normalizedEmail = userEmail.trim().toLowerCase();

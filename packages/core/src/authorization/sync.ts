@@ -24,7 +24,7 @@ export async function syncOrgMemberTuple(
   orgId: string,
   email: string,
   role: "owner" | "admin" | "member",
-  opts?: { tx?: DbExec; createdBy?: string },
+  opts?: { tx?: DbExec | undefined; createdBy?: string | undefined },
 ): Promise<void> {
   const normalizedOrgId = orgId.trim();
   const normalizedEmail = normalizeEmail(email);
@@ -50,6 +50,9 @@ export async function syncOrgMemberTuple(
     },
     { createdBy: opts?.createdBy, tx: exec },
   );
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
+  }
 }
 
 export async function removeOrgMemberTuples(
@@ -76,14 +79,16 @@ export async function removeOrgMemberTuples(
             AND LOWER(principal_id) = LOWER(?)`,
     args: [normalizedOrgId, normalizedEmail],
   });
-  invalidateAuthzCache(normalizedOrgId);
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
+  }
 }
 
 export async function syncGroupMembers(
   orgId: string,
   groupId: string,
   memberEmails: readonly string[],
-  opts?: { tx?: DbExec; createdBy?: string },
+  opts?: { tx?: DbExec | undefined; createdBy?: string | undefined },
 ): Promise<void> {
   const normalizedOrgId = orgId.trim();
   const normalizedGroupId = groupId.trim();
@@ -129,8 +134,8 @@ export async function syncGroupMembers(
   } else {
     await ensureAuthorizationTables();
     await runInTx(getDbExec(), run);
+    invalidateAuthzCache(normalizedOrgId);
   }
-  invalidateAuthzCache(normalizedOrgId);
 }
 
 export async function removeGroupTuples(
@@ -157,7 +162,9 @@ export async function removeGroupTuples(
             )`,
     args: [normalizedOrgId, groupObjId, groupObjId],
   });
-  invalidateAuthzCache(normalizedOrgId);
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
+  }
 }
 
 export async function syncAppMemberRolesTuples(
@@ -165,7 +172,7 @@ export async function syncAppMemberRolesTuples(
   appId: string,
   email: string,
   roles: readonly string[],
-  opts?: { tx?: DbExec; createdBy?: string },
+  opts?: { tx?: DbExec | undefined; createdBy?: string | undefined },
 ): Promise<void> {
   const normalizedOrgId = orgId.trim();
   const normalizedAppId = appId.trim();
@@ -208,6 +215,9 @@ export async function syncAppMemberRolesTuples(
       },
       { createdBy: opts?.createdBy, tx: exec },
     );
+  }
+  if (!opts?.tx) {
+    invalidateAuthzCache(normalizedOrgId);
   }
 }
 
@@ -265,9 +275,11 @@ export async function syncOrgAppEntitlement(
         { object: obj, relation: "org", user: orgObj },
         { createdBy: updatedBy, tx: exec },
       );
-      await writeAuthzTuple(
+      await replaceAuthzTuplesForObjectRelation(
         normalizedOrgId,
-        { object: obj, relation: "creator", user: creatorUser },
+        obj,
+        "creator",
+        [creatorUser],
         { createdBy: updatedBy, tx: exec },
       );
     }
@@ -278,8 +290,8 @@ export async function syncOrgAppEntitlement(
   } else {
     await ensureAuthorizationTables();
     await runInTx(getDbExec(), run);
+    invalidateAuthzCache(normalizedOrgId);
   }
-  invalidateAuthzCache(normalizedOrgId);
 }
 
 export interface BackfillOrgAuthzResult {
@@ -406,7 +418,7 @@ export async function backfillOrgAuthorizationState(
   } else {
     await ensureAuthorizationTables();
     await runInTx(getDbExec(), run);
+    invalidateAuthzCache(normalizedOrgId);
   }
-  invalidateAuthzCache(normalizedOrgId);
   return result;
 }

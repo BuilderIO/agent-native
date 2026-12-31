@@ -308,6 +308,28 @@ tests:
       relation: "perm_forms_edit",
     });
     expect(expanded.kind).toBe("union");
+
+    await syncOrgAppEntitlement("acme", "forms", {
+      ownerEmail: "newowner@acme.com",
+    });
+    expect(
+      (
+        await checkAuthz("acme", {
+          user: "user:owner@acme.com",
+          relation: "creator",
+          object: formsObj,
+        })
+      ).allowed,
+    ).toBe(false);
+    expect(
+      (
+        await checkAuthz("acme", {
+          user: "user:newowner@acme.com",
+          relation: "creator",
+          object: formsObj,
+        })
+      ).allowed,
+    ).toBe(true);
   });
 
   it("backfills org_members, workspace_user_groups, workspace_apps, and app_member_roles idempotently", async () => {
