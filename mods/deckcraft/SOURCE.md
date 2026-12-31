@@ -24,6 +24,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `006-leave-warning.patch`
   - `007-keep-unsaved.patch`
   - `008-scroll-while-dragging-slides.patch`
+  - `009-paste-all-keeps-style.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -114,3 +115,12 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   the list, so the slide can be dropped anywhere in the deck. Before, it could
   only go between slides that were already in view.
 - Includes a test that drags the first slide past the last one.
+
+## What `009-paste-all-keeps-style.patch` changes
+
+- Deleting a selection that spans multiple paragraphs and empties the text box
+  (such as `Cmd+A` then `Cmd+V` with plain text, or typing after `Cmd+A`) now
+  preserves the first run's explicit properties in `end_props`, matching the
+  single-paragraph delete path so pasted or typed replacement text keeps the
+  original font, size and weight instead of resetting to defaults.
+- Includes a unit test in `crates/model/src/edit.rs`.
