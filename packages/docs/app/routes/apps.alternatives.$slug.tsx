@@ -17,6 +17,8 @@ import {
   reviewFor,
 } from "../components/store-site/guides";
 import { guideClientLoader } from "../components/store-site/guides/load";
+import { creditTexts } from "../components/store-site/guides/picture-credits";
+import { switchingCopy } from "../components/store-site/guides/switching";
 import { searchTitles } from "../components/store-site/search-titles";
 import {
   StoreAlternatives,
@@ -252,6 +254,8 @@ export async function loader({
           ...(scores ?? []).map((row) => row.app),
           ...(stage2?.words?.outside ?? []).map((app) => app.name),
           ...pageStrings([stage2, report?.fieldwork]),
+          ...switchingCopy(guide.slug),
+          ...creditTexts(),
         ])
       : undefined,
     taskLabels: localizedTaskLabels(locale, [

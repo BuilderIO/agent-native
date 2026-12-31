@@ -3,6 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { pictureCredit } from "./guides/picture-credits";
 import type { Credit } from "./guides/types";
 import { creditParts, fullCredits } from "./guides/works";
+import { useEvidenceLabel } from "./store-evidence-labels";
 
 /** The one look for the credit of a picture or clip: small and quiet, but still readable. */
 export const creditText =
@@ -27,10 +28,15 @@ export function ClipCredit({
 
 /** Names keep their own direction on right-to-left pages. */
 export function CreditLine({ credits }: { credits: readonly Credit[] }) {
+  const translate = useEvidenceLabel();
   if (!credits.length) return null;
+  const words = credits.map((credit) => ({
+    ...credit,
+    text: translate(credit.text),
+  }));
   return (
     <bdi>
-      {creditParts(credits).map((part, i) =>
+      {creditParts(words).map((part, i) =>
         typeof part === "string" ? (
           part
         ) : (

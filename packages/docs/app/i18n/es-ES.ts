@@ -5081,6 +5081,7 @@ const esES = {
       "Describe en Agent-Native qué **función quieres añadir a {{name}}**. Los siguientes mods aún no se pueden instalar.",
   },
   guideSections: {
+    switchHeading: "¿Qué puedo llevarme de {{from}} a {{apps}}?",
     chartScale:
       "Cada gráfico tiene su propia escala, así que compara los números y no la altura de las barras. «Normalmente» es el valor central de las semanas o los meses en los que hubo alguno.",
     downloadMeasurements: "Descargar {{count}} mediciones (CSV)",

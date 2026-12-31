@@ -8,6 +8,8 @@ import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativesGuide, reviewOriginal, reviews } from "./guides";
+import { creditTexts } from "./guides/picture-credits";
+import { switchingCopy } from "./guides/switching";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import evidence from "./store-evidence-labels.json";
@@ -251,6 +253,22 @@ it("translates every row label, picture label and caption", () => {
     [...labels]
       .filter((label) => !names.has(label) && !(label in catalog))
       .map((label) => locale + ": " + label),
+  );
+  expect(missing).toEqual([]);
+});
+
+it("translates every switching table and worded picture credit", () => {
+  const english = [
+    ...[
+      ...reviews.map(({ original }) => original),
+      ...alternatives.map(({ slug }) => slug),
+    ].flatMap(switchingCopy),
+    ...creditTexts().filter((text) => / (by|of|on|and) /.test(text)),
+  ];
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    english
+      .filter((text) => !(text in catalog))
+      .map((text) => locale + ": " + text),
   );
   expect(missing).toEqual([]);
 });

@@ -4,6 +4,8 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
+import { creditTexts } from "../components/store-site/guides/picture-credits";
+import { switchingCopy } from "../components/store-site/guides/switching";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
@@ -183,6 +185,8 @@ export async function loadLocalizedReview(
     evidenceLabels: localizedEvidenceLabels(locale, [
       ...base.grid.apps,
       ...pageStrings([base, applied.rev, original]),
+      ...switchingCopy(review.original),
+      ...creditTexts(),
     ]),
     grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [

@@ -5120,6 +5120,7 @@ const frFR = {
       "Décrivez dans Agent-Native la fonctionnalité à **ajouter à {{name}}**. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    switchHeading: "Que puis-je emporter de {{from}} vers {{apps}} ?",
     chartScale:
       "Chaque graphique a sa propre échelle : comparez les chiffres, pas la hauteur des barres. « En général » désigne la valeur médiane des semaines ou des mois où il y en a eu.",
     downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
