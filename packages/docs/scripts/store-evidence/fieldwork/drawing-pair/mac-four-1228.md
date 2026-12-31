@@ -1,6 +1,6 @@
 # Drawing apps on one Mac, December 28, 2026
 
-Adobe Illustrator 31.0.1, Inkscape 1.4.3 (33103), VectorCraft web 0.25.3 and SVG-Edit 7.5.0 on one Mac mini: Apple M4, 16 GB, macOS 26.6.2, Chrome 159.0.8154.113. These results set the grades on the site.
+Adobe Illustrator 31.0.1, Inkscape 1.4.3 (33103), VectorCraft web 0.25.3 and SVG-Edit 7.5.0 on one Mac mini: Apple M4, 16 GB, macOS 26.6.2, Chrome 159.0.8154.113. The grades on the site now come from the [December 30 test](mac-four-1230.md).
 
 Test file: sound.svg, 34,974,677 bytes, SHA-256 `f59d71dd06ae20fd95e754388d3f471ed5893dafbd018ff757197aef1584b248`, an 8100 × 5400 map with 19,533 shapes. inlet.svg was the warm-up open. Every counted save held 19,533 shapes in their original colors.
 
@@ -51,7 +51,6 @@ Only the timed clicks and drags of each job count, added up. Waits between steps
 - Round 4's opening was rerun for all four after the same Illustrator crash. Illustrator quit in 2 of 7 counted-session openings.
 - Round 4's recoloring was rerun twice after our own driver crashed on VectorCraft and missed a drag in Inkscape.
 - Inkscape's window wasn't full width in the last recolor rerun and in round 5 (our script), so it has four rounds for opening and saving and three for recoloring.
-- Illustrator's open time is being rechecked.
 - VectorCraft showed "Saving recovery data failed: browser storage is full or turned off" on the large map.
 
 ## Can you keep working? Busy and idle check

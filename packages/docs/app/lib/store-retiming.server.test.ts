@@ -68,9 +68,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("audition")).toEqual(
       retest("Adobe Audition", "Audacity", "SoundCraft"),
     );
-    expect(noted("illustrator")).toEqual(
-      retest("Adobe Illustrator", "Inkscape", "VectorCraft", "SVG-Edit"),
-    );
+    // oracle-change: The December 30 drawing test is published, so its note is gone.
+    expect(noted("illustrator")).toEqual({});
     // oracle-change: The RAW photo test and the three-app PowerPoint test are being timed again.
     expect(noted("lightroom")).toMatchObject(
       retest("Adobe Lightroom", "darktable", "RawTherapee", "LightCraft"),
