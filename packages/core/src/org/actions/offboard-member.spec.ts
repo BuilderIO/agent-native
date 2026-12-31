@@ -45,6 +45,18 @@ describe("offboard-member invalidates cached memberships", () => {
     mockOffboardMember.mockResolvedValue({ removedMemberships: 1 });
   });
 
+  it("returns a typed not-found error when the target is absent from the active organization", async () => {
+    mockExecute.mockResolvedValueOnce({ rows: [] });
+
+    await expect(offboardMemberAction.run(args, ctx)).rejects.toMatchObject({
+      name: "ActionContractError",
+      errorCode: "not_found",
+      statusCode: 404,
+      message: "Member not found in the active organization.",
+    });
+    expect(mockOffboardMember).not.toHaveBeenCalled();
+  });
+
   it("re-reads the removed member's memberships after the removal", async () => {
     await cachedMemberships("member@example.test", async () => [
       { orgId: "org-1" },

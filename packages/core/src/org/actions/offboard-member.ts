@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { getDbExec } from "../../db/client.js";
 import { offboardMember } from "../../identity/offboard.js";
 import { requireOrgMember } from "../actions.js";
@@ -32,7 +32,11 @@ export default defineAction({
     const row = target.rows[0] as
       | { role?: unknown; federation_removal_pending_at?: unknown }
       | undefined;
-    if (!row) throw new Error("Member not found in the active organization.");
+    if (!row)
+      fail("Member not found in the active organization.", {
+        errorCode: "not_found",
+        statusCode: 404,
+      });
     if (row.role === "owner")
       throw new Error("Cannot remove the organization owner.");
     if (row.federation_removal_pending_at != null)
