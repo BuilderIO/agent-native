@@ -45,7 +45,13 @@ const chosenName = rustTest(`
         app.save();
         assert_eq!(asked.borrow()[2], "keep-b.deckcraft");`);
 
-// Without name_download there is no way to deliver the chosen name.
+const completionWithName = rustTest(`
+        app.finish_download("blob:1", "completed", Some("keep-a.deckcraft".into()));
+        assert_eq!(app.session.active().unwrap().title(), "keep-a");
+        app.save_as_dialog("deckcraft");
+        assert_eq!(asked.borrow()[1], "keep-a.deckcraft");`);
+
+// Without a filename-bearing completion, the original report remains reproducible.
 const completionOnly = rustTest(`
         app.finish_download("blob:1", "completed");
         assert_eq!(app.session.active().unwrap().title(), "keep-a");`);
@@ -78,7 +84,8 @@ function failure(output) {
 
 // A filter that matches no test also exits 0.
 const passed = (result) =>
-  result.status === 0 && /test result: ok\. [1-9]\d* passed/.test(result.output);
+  result.status === 0 &&
+  /test result: ok\. [1-9]\d* passed/.test(result.output);
 
 test("DeckCraft Save As keeps the chosen file name for later saves", async (t) => {
   const work = await mkdtemp(join(tmpdir(), "deckcraft-test-"));
@@ -91,7 +98,9 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
   };
   const cargoVersion = run("cargo", ["--version"], { env });
   if (cargoVersion.status !== 0)
-    throw new Error(`Cargo is required for the DeckCraft regression\n${cargoVersion.output}`);
+    throw new Error(
+      `Cargo is required for the DeckCraft regression\n${cargoVersion.output}`,
+    );
 
   const archive = join(work, "source.tar.gz");
   const download = run("curl", [
@@ -112,7 +121,8 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
 
   const options = { cwd: source, env };
   const fetch = run("cargo", ["fetch", "--locked"], options);
-  if (fetch.status !== 0) throw new Error(`DeckCraft crate download failed\n${fetch.output}`);
+  if (fetch.status !== 0)
+    throw new Error(`DeckCraft crate download failed\n${fetch.output}`);
 
   const optionsFor = (filter) => [
     "test",
@@ -123,7 +133,10 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
     "--",
     "--nocapture",
   ];
-  const existing = run("cargo", optionsFor("desktop_save_tests"), { cwd: source, env });
+  const existing = run("cargo", optionsFor("desktop_save_tests"), {
+    cwd: source,
+    env,
+  });
   if (!passed(existing)) throw failure(existing.output);
 
   const file = join(source, "crates/ui-egui/src/app/files.rs");
@@ -135,19 +148,18 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
 
   const result = await cargoTest(chosenName);
   if (passed(result)) return;
-  const errors = result.output.match(/^error\b.*$/gm) ?? [];
-  const missing = /^error\[E0599\]: no method named `name_download`/;
-  const onlyMissing =
-    errors.some((line) => missing.test(line)) &&
-    errors.every(
-      (line) => missing.test(line) || line.startsWith("error: could not"),
-    );
-  if (!onlyMissing) throw failure(result.output);
+  if (!result.output.includes("no method named `name_download`"))
+    throw failure(result.output);
+
+  const namedCompletion = await cargoTest(completionWithName);
+  if (passed(namedCompletion)) return;
+  if (!namedCompletion.output.includes("E0061"))
+    throw failure(namedCompletion.output);
 
   const baseline = await cargoTest(completionOnly);
   if (passed(baseline))
     throw new Error(
-      `name_download is missing, yet the completion-only test passed\n${baseline.output}`,
+      "the completion-only test passed without a filename-bearing event",
     );
   throw failure(baseline.output);
 });
