@@ -2158,10 +2158,12 @@ describe("createGetDb app schema consistency guard", () => {
     const { createGetDb: publicCreateGetDb } = await import("./index.js");
     defineAppConfig({ database: { schema: "app_forms" } });
     const stray = pgTable("stray", { id: text("id").primaryKey() });
-    const getDb = (publicCreateGetDb as any)(
-      { stray },
-      { frameworkStore: true },
-    );
+    const getDb = (
+      publicCreateGetDb as unknown as (
+        schema: Record<string, unknown>,
+        options?: { frameworkStore?: boolean },
+      ) => ReturnType<typeof publicCreateGetDb>
+    )({ stray }, { frameworkStore: true });
 
     await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
       /mismatch.*app_forms.*stray.*public/i,
