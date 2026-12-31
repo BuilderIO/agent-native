@@ -81,7 +81,10 @@ export {
   type SqlFragment,
   type SqlTag,
 } from "./sql.js";
-export { ensureAppSchema } from "./ensure-app-schema.js";
+export {
+  assertNoUnmigratedPublicTables,
+  ensureAppSchema,
+} from "./ensure-app-schema.js";
 export {
   ensureAdditiveColumns,
   type EnsureAdditiveColumnsOptions,

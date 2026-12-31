@@ -7,7 +7,10 @@ import {
   retryOnDdlRace,
   type DbExec,
 } from "./client.js";
-import { ensureAppSchema } from "./ensure-app-schema.js";
+import {
+  assertNoUnmigratedPublicTables,
+  ensureAppSchema,
+} from "./ensure-app-schema.js";
 import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   isMigrationAuthorizedRuntime,
@@ -201,6 +204,31 @@ export function splitSqlStatements(sql: string): string[] {
   const tail = buf.trim();
   if (tail) out.push(tail);
   return out;
+}
+
+const CREATE_TABLE_RE =
+  /\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:"?([A-Za-z_][A-Za-z0-9_]*)"?\.)?"?([A-Za-z_][A-Za-z0-9_]*)"?/i;
+
+function extractCreatedTableNames(
+  migrations: readonly MigrationEntry[],
+  targetSchema: string,
+): string[] {
+  const tables = new Set<string>();
+  for (const migration of migrations) {
+    const raw = resolveMigrationSql(migration.sql);
+    if (!raw) continue;
+    for (const stmt of splitSqlStatements(raw)) {
+      const match = CREATE_TABLE_RE.exec(stmt);
+      if (!match) continue;
+      const schemaPrefix = match[1];
+      const tableName = match[2];
+      if (!tableName) continue;
+      if (!schemaPrefix || schemaPrefix === targetSchema) {
+        tables.add(tableName);
+      }
+    }
+  }
+  return Array.from(tables);
 }
 
 export interface RunMigrationsOptions {
@@ -429,6 +457,17 @@ export function runMigrations(
         if (!runOnlyPending) {
           if (validSchema !== DEFAULT_DB_SCHEMA) {
             await ensureAppSchema(exec, validSchema);
+            const createdTables = extractCreatedTableNames(
+              pendingFast,
+              validSchema,
+            );
+            if (createdTables.length > 0) {
+              await assertNoUnmigratedPublicTables(
+                exec,
+                validSchema,
+                createdTables,
+              );
+            }
           }
           await retryOnDdlRace(() =>
             exec.execute(
