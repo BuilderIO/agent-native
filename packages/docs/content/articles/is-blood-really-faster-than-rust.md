@@ -1,8 +1,8 @@
 ---
 slug: is-blood-really-faster-than-rust
 type: how-to-guide
-title: "Is Blood really faster than Rust?"
-seo_title: "Is Blood really faster than Rust?"
+title: "Is Blood really 10× faster than Rust?"
+seo_title: "Is Blood really 10× faster than Rust?"
 og_line: What beat Blood?
 meta_description: I tested Blood against Rust in a browser, a photo editor and a search tool to see which speedups came from the language and which came from the code.
 og_image: https://www.agent-native.com/videos/blood/share.png
@@ -15,7 +15,7 @@ images: []
 faqs: []
 ---
 
-![On one photo operation, Blood beat Rust. What produced the shortest time?](/videos/blood/hero-wide.png)
+![On one photo operation, Blood beat Rust. What produced the shortest time?](/videos/blood/hero-wide.png "Chart")
 
 I keep seeing wild claims about [Blood](https://blood-lang.org/), the new programming language from the people behind OpenCode.
 
@@ -41,13 +41,13 @@ So, what if the page itself has real work to do?
 
 We built a sales dashboard that uses JavaScript to add up orders and show sales by hour. Here’s what happened as we gave it more orders to process.
 
-![Total sales by hour Shorter is faster 100k orders Blood Browser 25 ms Chromium 123 ms 1M orders Blood Browser 169 ms Chromium 133 ms 4M orders Blood Browser 647 ms Chromium 144 ms](/videos/blood/js-wide.png)
+![Total sales by hour Shorter is faster 100k orders Blood Browser 25 ms Chromium 123 ms 1M orders Blood Browser 169 ms Chromium 133 ms 4M orders Blood Browser 647 ms Chromium 144 ms](/videos/blood/js-wide.png "Chart")
 
 By a million orders, Chromium was ahead. By four million, the gap was hard to miss. We could see Chromium compiling the JavaScript into optimized machine code while Blood Browser was interpreting it.
 
 In a separate test, we had both browsers visit everything from Wikipedia and GitHub to diagrams.net and VS Code. Blood Browser usually had a slight edge on the first visit. When we went back, Chromium generally won by a wider margin.
 
-![Time to finish on live sites Shorter is faster First visit Return visit Wikipedia Blood Browser 1.54 s 1.77 s Chromium 1.57 s 1.22 s GitHub Blood Browser 1.14 s 1.10 s Chromium 1.19 s 0.92 s diagrams.net Blood Browser 2.88 s 2.83 s Chromium 2.88 s 2.18 s VS Code Blood Browser 2.60 s 3.02 s Chromium 2.92 s 2.28 s](/videos/blood/visits-wide.png)
+![Time to finish on live sites Shorter is faster First visit Return visit Wikipedia Blood Browser 1.54 s 1.77 s Chromium 1.57 s 1.22 s GitHub Blood Browser 1.14 s 1.10 s Chromium 1.19 s 0.92 s diagrams.net Blood Browser 2.88 s 2.83 s Chromium 2.88 s 2.18 s VS Code Blood Browser 2.60 s 3.02 s Chromium 2.92 s 2.28 s](/videos/blood/visits-wide.png "Chart")
 
 We also ran into bugs with Blood Browser. In VS Code for the web, we tried to find a function in [10k lines of TypeScript](https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/parser.ts#L8145). Chromium found it every time. Blood Browser hit its page memory limit twice and timed out once.
 
@@ -63,7 +63,7 @@ Let’s bring in Anthropic’s new [Rattle programming language](https://github.
 
 [PhotoCraft](https://www.agent-native.com/apps/store/photocraft/) is a Photoshop clone written in Rust. When I exported the same image in both apps on an M4 Mac mini, PhotoCraft took more than three times as long.
 
-![Export a PNG Shorter is faster Photoshop 0.59 s PhotoCraft 2.01 s](/videos/blood/ps-wide.png)
+![Export a PNG Shorter is faster Photoshop 0.59 s PhotoCraft 2.01 s](/videos/blood/ps-wide.png "Chart")
 
 I asked agents to build and optimize two prototypes, one in Blood and one in Rattle. Each had just three jobs: open a Photoshop file, export a PNG and resize the image. I also asked an agent to speed up those same operations in the existing Rust app.
 
@@ -79,13 +79,13 @@ Here’s the original PhotoCraft next to the optimized Rust version in Chrome.
 
 ## Using Blood inside Rust
 
-One cool thing about Blood is you can use it right alongside Rust. So what happens if we keep the program in Rust and let Blood handle just the resize?
+One cool thing about Blood is you can use it right alongside Rust. PhotoCraft already resizes images in Rust. Could calling Blood speed it up?
 
-![A Rust program hands the image to Blood, which returns the resized pixels to Rust.](/videos/blood/bridge-wide.png)
+![A Rust program hands the image to Blood, which returns the resized pixels to Rust.](/videos/blood/bridge-wide.png "Chart")
 
-We wrote the same resize in both languages. Then we gave both versions the same optimizations and ran them on the same photo.
+To measure just the resize, we used a small Rust program that could call either version. Both used the same bicubic formula to shrink the photo by half. Then we optimized both the same way. We processed eight strips of the photo in parallel and reused rows of pixels we’d already calculated.
 
-![Resize a 44 MP photo Shorter is faster · Scale per pair Plain Rust 1,234.2 ms Blood 1,173.0 ms Optimized Rust 45.8 ms Blood 43.5 ms](/videos/blood/toggle-wide.png)
+![Resize a 44 MP photo Shorter is faster · Scale per pair Plain Rust 1,234.2 ms Blood 1,173.0 ms Optimized Rust 45.8 ms Blood 43.5 ms](/videos/blood/toggle-wide.png "Chart")
 
 **Blood edged out Rust by a few percent on this Mac.** The bigger win? The optimizations made both versions about **27× as fast**.
 
@@ -108,7 +108,7 @@ We asked Agent A, Agent B and Agent C to optimize three more features in all thr
 
 ## Which language costs less to write?
 
-Rust was the fastest overall on those three tasks. Did it also cost more to have an agent write and optimize the Rust code?
+Rust was the fastest overall on those three tasks. So I wondered, did it also cost more to have an agent write and optimize the Rust code?
 
 ![Estimated cost · Lower is better Agent A Rust $0.76 Blood $0.67 Rattle $0.66 Agent B Rust $1.33 Blood $1.28 Rattle $1.26 Agent C Rust $1.07 Blood $1.08 Rattle $1.15](/videos/blood/cost-reference-usd-wide.png "Est. cost")
 ![Agent time · Lower is better Agent A Rust 151 s Blood 145 s Rattle 127 s Agent B Rust 266 s Blood 252 s Rattle 251 s Agent C Rust 308 s Blood 308 s Rattle 328 s](/videos/blood/cost-elapsed-s-wide.png "Agent time")
@@ -120,13 +120,13 @@ Rust was the fastest overall on those three tasks. Did it also cost more to have
 
 Remember that mystery bar? We timed one step in blending images, the kind of work an editor like [PhotoCraft](https://www.agent-native.com/apps/store/photocraft/) does when it combines layers.
 
-![Prepare 12.6 million pixels for blending Shorter is faster Rust 18.61 ms Blood 4.07 ms Revised Rust 3.52 ms](/videos/blood/reveal-wide.png)
+![Prepare 12.6 million pixels for blending Shorter is faster Rust 18.61 ms Blood 4.07 ms Revised Rust 3.52 ms](/videos/blood/reveal-wide.png "Chart")
 
 **It was Rust again.** The code an agent wrote in Blood let the processor work on several pixels at once. Once we applied the same optimization to Rust, Rust was even faster.
 
 [Blood’s website](https://blood-lang.org/) says its search tool, bgrep, beat ripgrep, a popular Rust tool, by 2.37×. We searched a 50 MB log on an M4 Max. Here’s how they compared.
 
-![Search a 50 MB log Shorter is faster ripgrep · Rust 38.5 ms bgrep · Blood 12.7 ms](/videos/blood/search-wide.png)
+![Search a 50 MB log Shorter is faster ripgrep · Rust 38.5 ms bgrep · Blood 12.7 ms](/videos/blood/search-wide.png "Chart")
 
 So what made bgrep faster? One clever optimization in the way it searches.
 
@@ -134,7 +134,7 @@ Imagine searching a book for “San Francisco.” If a page doesn’t contain �
 
 So we added a similar shortcut to ripgrep itself and ran the same search again.
 
-![Same search with the patch Shorter is faster ripgrep · Rust 38.5 ms bgrep · Blood 12.7 ms Patched ripgrep · Rust 18.7 ms](/videos/blood/rustsearch-wide.png)
+![Same search with the patch Shorter is faster ripgrep · Rust 38.5 ms bgrep · Blood 12.7 ms Patched ripgrep · Rust 18.7 ms](/videos/blood/rustsearch-wide.png "Chart")
 
 **That one change made ripgrep twice as fast.** That closed most of the gap. I’d bet bgrep has a few other tricks up its sleeve, too.
 
@@ -150,17 +150,17 @@ Blood can match Rust, and sometimes it beats it. I love that it can figure out w
 
 If you want to try the faster version of PhotoCraft, I packaged the Rust changes as a mod called [Turbo](https://www.agent-native.com/apps/mods/photocraft-turbo/).
 
-Install it from the [Agent Native app](https://www.agent-native.com/apps/) or use the [Agent Native CLI](https://www.agent-native.com/docs/mod-cli/).
+Install it from the [Agent-Native app](https://www.agent-native.com/apps/) or use the [Agent-Native CLI](https://www.agent-native.com/docs/mod-cli/).
 
 ```sh
 npx an-mod@latest photocraft photocraft-turbo
 ```
 
-Wait, what is Agent Native?
+Wait, what is Agent-Native?
 
-Think of Agent Native as a package manager for forks. You can pick the changes you want from other people, ask an agent to make your own, and keep them as the original app gets updates.
+Think of Agent-Native as a package manager for forks. You can pick the changes you want from other people, ask an agent to make your own, and keep them as the original app gets updates.
 
-My favorite is [Darkroom Layout](https://www.agent-native.com/apps/mods/photocraft-darkroom/). It gives PhotoCraft a modern look that reminds me of Pixelmator. You can pair it with [History wipe](https://www.agent-native.com/apps/mods/photocraft-history-wipe/).
+Try [Smooth brush](https://www.agent-native.com/apps/mods/photocraft-smooth-brush/) for rounder strokes, [Clean cutout](https://www.agent-native.com/apps/mods/photocraft-clean-cutout/) for removing backgrounds on a Mac, or my favorite, [Darkroom Layout](https://www.agent-native.com/apps/mods/photocraft-darkroom/). It gives PhotoCraft a modern look that reminds me of Pixelmator.
 
 [![History wipe and Darkroom Layout play side by side on the PhotoCraft Store page, with illustrated Get clicks.](/videos/blood/clip-5.jpg)](/videos/blood/clip-5.mp4 "autoplay")
 

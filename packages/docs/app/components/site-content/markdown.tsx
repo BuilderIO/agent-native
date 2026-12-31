@@ -248,7 +248,7 @@ function ArticleChart({ images }: { images: Tokens.Image[] }) {
   const id = useId();
   const panels = images.map((image) => ({
     image,
-    labels: image.title?.split(" / ") ?? [],
+    labels: images.length > 1 ? (image.title?.split(" / ") ?? []) : [],
   }));
   const [selected, setSelected] = useState(0);
   const active = panels.at(selected);
@@ -302,6 +302,7 @@ function ArticleChart({ images }: { images: Tokens.Image[] }) {
             src={image.href}
             alt={image.text}
             className="block w-full"
+            decoding="async"
             loading="lazy"
           />
         </picture>
