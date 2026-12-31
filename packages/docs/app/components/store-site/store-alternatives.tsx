@@ -2007,7 +2007,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             (
               page.stage2?.method ??
               guideData(guide.slug)?.method ??
-              originalValues(page.originalScores).cells[1]?.native
+              (originalValues(page.originalScores).cells[1]?.native &&
+                (page.locale === "en-US"
+                  ? originalValues(page.originalScores).cells[1]?.native
+                  : t("grades.nativeNote", { app: guide.name })))
             )
               ?.split("\n\n")
               .map((paragraph) => (
