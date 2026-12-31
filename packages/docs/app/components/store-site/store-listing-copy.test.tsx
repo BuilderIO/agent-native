@@ -55,10 +55,9 @@ describe("useListingCopy localized app-about packs", () => {
       expect(html).toContain("Apple Speech");
       expect(html).toContain("Ollama");
       expect(html).toContain("LM Studio");
-      if (locale === "en-US") {
-        expect(html).toMatch(/blocks connections to [^.]*Ollama and LM Studio/);
-      }
     }
+    const english = await renderListing("anarlog", "en-US");
+    expect(english).toMatch(/blocks connections to [^.]*Ollama and LM Studio/);
   });
 
   it("renders translated overview and features for de-DE, ja-JP, and ar-SA", async () => {

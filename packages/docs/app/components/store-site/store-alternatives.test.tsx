@@ -1164,8 +1164,8 @@ it("gives every English comparison a table and sourced questions that start clos
       const version = storeApps.find((app) => app.id === "anarlog")?.version;
       if (!version) throw new Error("Missing Anarlog Store version");
       for (const output of [html, markdown ?? ""]) {
-        expect(output).toContain(version);
-        expect(output).toContain("Apple Speech");
+        assert.include(output, version);
+        assert.include(output, "Apple Speech");
       }
       // oracle-change: Anarlog now has a managed Apple silicon installer.
       assert.include(html, "/apps/store/anarlog/");

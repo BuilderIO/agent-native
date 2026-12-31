@@ -226,7 +226,7 @@
       "t": "**在 Linux 上用 Ollama 執行 Qwen 3.5 4B 時，需要更長的上下文。** 將上限提高到 16,384 後，它在三次通話中都正確辨識了每項工作的負責人，卻也加入了沒人說過的細節。"
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "dfc3f1e95d58",
+      "h": "9b565027a413",
       "t": "**在 Mac 上按一下「取得」安裝的是另一個版本。** Anarlog 2.0.23 會阻擋與本機模型伺服器的連線。我們測試的 Mac 必須先下載才能使用 Apple Speech。我們未能確認語音轉文字功能，也未能在本機產生摘要。"
     },
     "alt:granola:app:anarlog.rev.bad[4]": {

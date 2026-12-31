@@ -189,7 +189,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Two of its three transcripts got a deadline wrong.** The first caught both changes of plan but misheard Priya’s name. The other two turned January 15 into January 5, and their summaries repeated the mistake. You can correct the transcript before you ask for a new summary.",
           "**The summary depends on the model you set up.** With Llama 3.2, the one its guide suggests, none of our three summaries was ready to send.",
           "**On Linux, Qwen 3.5 4B in Ollama needed a longer context.** With the limit raised to 16,384, it assigned every task correctly in all three calls but added details nobody said.",
-          "**Get installs a different build on Mac.** Anarlog 2.0.23 blocks connections to local model servers. On our Mac, Apple Speech required a download. We couldn’t verify transcription or generate a local summary.",
+          "**Get installs a different build on Mac.** Anarlog 2.0.23 blocks connections to local model servers. We couldn’t verify transcription because Apple Speech asked for a download, and we couldn’t generate a local summary.",
           "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],

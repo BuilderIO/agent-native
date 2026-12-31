@@ -226,7 +226,7 @@
       "t": "**No Linux, o Qwen 3.5 4B no Ollama precisou de mais contexto.** Com o limite de 16.384, acertou os responsáveis por todas as tarefas nas três chamadas, mas inventou detalhes."
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "dfc3f1e95d58",
+      "h": "9b565027a413",
       "t": "**A loja instala uma versão diferente no Mac.** O Anarlog 2.0.23 bloqueia conexões com servidores de modelos locais. No nosso Mac, o Apple Speech exigiu um download. Não conseguimos verificar a transcrição nem gerar um resumo local."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
