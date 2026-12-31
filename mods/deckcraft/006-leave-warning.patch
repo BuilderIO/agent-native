@@ -1,0 +1,142 @@
+diff --git a/apps/deckcraft-web/src/leave_warning.rs b/apps/deckcraft-web/src/leave_warning.rs
+new file mode 100644
+index 0000000..08f7502
+--- /dev/null
++++ b/apps/deckcraft-web/src/leave_warning.rs
+@@ -0,0 +1,43 @@
++//! Closing or reloading the tab with unsaved changes asks first, with the browser's own prompt.
++//! The same file serves every editor that has no copy of its work to bring back.
++
++use std::cell::Cell;
++
++use wasm_bindgen::JsCast as _;
++use wasm_bindgen::closure::Closure;
++
++thread_local! {
++    /// Read when the page is about to go: the app may be mid-frame then, so it is never asked.
++    static UNSAVED: Cell<bool> = const { Cell::new(false) };
++}
++
++/// Whether leaving now would lose changes. The app says so after every frame.
++pub fn set(unsaved: bool) {
++    UNSAVED.with(|u| u.set(unsaved));
++}
++
++/// Whether Agent-Native Desktop serves the page.
++pub fn on_desktop() -> bool {
++    web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid"))
++}
++
++/// Listen once for the page's life. Desktop asks about unsaved changes itself before it reloads or
++/// quits, and a second question there could stop it silently. A page that hosts the app
++/// (`?host=parent`) guards its own leaving too, so a hosted app doesn't call this.
++pub fn install() {
++    if on_desktop() {
++        return;
++    }
++    let Some(window) = web_sys::window() else { return };
++    let ask = Closure::<dyn FnMut(web_sys::Event)>::new(|event: web_sys::Event| {
++        if UNSAVED.with(Cell::get) {
++            event.prevent_default();
++            // Older browsers ask only when a return value is set.
++            let _ = js_sys::Reflect::set(&event, &"returnValue".into(), &"unsaved changes".into());
++        }
++    });
++    if let Err(e) = window.add_event_listener_with_callback("beforeunload", ask.as_ref().unchecked_ref()) {
++        log::error!("leaving with unsaved changes won't ask first: {e:?}");
++    }
++    ask.forget();
++}
+diff --git a/apps/deckcraft-web/src/main.rs b/apps/deckcraft-web/src/main.rs
+index 6964162..3ea85d0 100644
+--- a/apps/deckcraft-web/src/main.rs
++++ b/apps/deckcraft-web/src/main.rs
+@@ -26,6 +26,8 @@ mod api;
+ #[cfg(target_arch = "wasm32")]
+ mod host;
+ #[cfg(target_arch = "wasm32")]
++mod leave_warning;
++#[cfg(target_arch = "wasm32")]
+ mod presenter;
+ #[cfg(target_arch = "wasm32")]
+ mod web;
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index eef14f0..cbe1473 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -60,8 +60,15 @@ pub fn start() {
+                     let mut services = services(inbox.clone(), cc.egui_ctx.clone());
+                     if let Some(bridge) = &app_bridge {
+                         bridge.connect(&mut services, cc.egui_ctx.clone());
+-                    } else if listen_for_saves(inbox.clone(), cc.egui_ctx.clone()) {
+-                        services.save_download = Some(Box::new(download));
++                    } else {
++                        crate::leave_warning::install();
++                        if crate::leave_warning::on_desktop() {
++                            if listen_for_saves(inbox.clone(), cc.egui_ctx.clone()) {
++                                services.save_download = Some(Box::new(download));
++                            }
++                        } else {
++                            services.save_download = Some(browser_save(inbox.clone(), cc.egui_ctx.clone()));
++                        }
+                     }
+                     let mut app = SlideApp::new(Session::new(), services);
+                     // In host mode the parent sends the presentation to edit; no sample meanwhile.
+@@ -128,6 +135,13 @@ struct WebShell {
+     bridge: Option<crate::host::Bridge>,
+ }
+ 
++impl WebShell {
++    /// Keep the leave-page question current ([`crate::leave_warning`]).
++    fn note_unsaved(&self) {
++        crate::leave_warning::set(self.app.session.documents().iter().any(|d| d.is_dirty()));
++    }
++}
++
+ impl eframe::App for WebShell {
+     /// Delegate one eframe logic pass to the wrapped application, opening the files the parent
+     /// page sent first and telling it about unsaved changes after.
+@@ -140,6 +154,7 @@ impl eframe::App for WebShell {
+         if let Some(bridge) = &self.bridge {
+             bridge.report_dirty(&self.app);
+         }
++        self.note_unsaved();
+         if self.app.show.is_none()
+             && let Some(host) = self.app.services.presenter.as_mut()
+         {
+@@ -177,6 +192,7 @@ impl eframe::App for WebShell {
+ 
+     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+         self.app.ui(ui);
++        self.note_unsaved();
+     }
+ }
+ 
+@@ -233,9 +249,6 @@ fn push_inbox(inbox: &Inbox, event: InboxEvent) {
+ /// downloads alone if this page has no bridge or cannot install its listener.
+ fn listen_for_saves(inbox: Inbox, ctx: egui::Context) -> bool {
+     let Some(window) = web_sys::window() else { return false };
+-    if !window.location().hostname().is_ok_and(|host| host.ends_with(".artcraft.invalid")) {
+-        return false;
+-    }
+     let listener = wasm_bindgen::closure::Closure::<dyn Fn(web_sys::CustomEvent)>::new(move |event: web_sys::CustomEvent| {
+         let detail = event.detail();
+         let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
+@@ -247,6 +260,17 @@ fn listen_for_saves(inbox: Inbox, ctx: egui::Context) -> bool {
+     window.add_event_listener_with_callback("agentNative.download", listener.into_js_value().unchecked_ref()).is_ok()
+ }
+ 
++/// Save in an ordinary browser: a started download counts as saved, as the browser owns the file
++/// from there and never says how it ended.
++fn browser_save(inbox: Inbox, ctx: egui::Context) -> Box<dyn FnMut(&str, &[u8]) -> Result<String, String>> {
++    Box::new(move |name: &str, bytes: &[u8]| {
++        let url = download(name, bytes)?;
++        push_inbox(&inbox, InboxEvent::Download { url: url.clone(), state: "completed".into() });
++        ctx.request_repaint();
++        Ok(url)
++    })
++}
++
+ /// Trigger a browser download and return the blob URL used for its receipt.
+ fn download(path: &str, bytes: &[u8]) -> Result<String, String> {
+     let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
