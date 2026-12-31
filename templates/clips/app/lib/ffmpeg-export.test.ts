@@ -475,7 +475,7 @@ describe("exportMp4 progress", () => {
       },
       {
         version: 1,
-        trims: [{ startMs: 0, endMs: 1_000 }],
+        trims: [{ startMs: 0, endMs: 1_000, excluded: true }],
         blurs: [],
       },
     );
