@@ -37,4 +37,4 @@ We also timed ArmorPaint (built from tag 26.11) and TextureCraft 0.7.4 on an M4 
 | Bake, default settings | 1.93       | 9.70         |
 | Export                 | 1.07       | 0.64         |
 
-Scored with the matched bake: ArmorPaint B 88.7, TextureCraft D 48.7. The reader was unsure of three things, all in the open job: when TextureCraft’s new-project layer thumbnail stops changing, when ArmorPaint’s launch icon has faded, and ArmorPaint’s window title changing after a bake page returns.
+Scored with the matched bake: ArmorPaint B 88.7, TextureCraft D 48.7. With the default bake instead: ArmorPaint B 88.7, TextureCraft D 48.3. Our script read TextureCraft’s matched bake as 9.98 s (the reader, 9.71 s) and scored it D 47.9. The reader was unsure of three things. Two are in the open job: when TextureCraft’s new-project layer thumbnail stops changing and when ArmorPaint’s launch icon has faded. The third is in ArmorPaint’s bake: whether its window title changing after the bake page returns counts, a difference of one frame.
