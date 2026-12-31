@@ -2,7 +2,10 @@ import { gzipSync } from "node:zlib";
 
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MAX_FIG_FRAME_REQUEST_BYTES } from "../shared/import-limits.js";
+import {
+  MAX_FIG_FRAME_BATCH_HTML_BYTES,
+  MAX_FIG_FRAME_REQUEST_BYTES,
+} from "../shared/import-limits.js";
 
 const localDb = vi.hoisted(() => ({
   pglite: null as null | {
@@ -338,6 +341,32 @@ describe("import-design-source fig-frame batches", () => {
       errorCode: "invalid_fig_frame_content",
       statusCode: 400,
     });
+    expect(await fileIds()).toEqual(["existing"]);
+  });
+
+  it("rejects frame batches that exceed the aggregate decompression limit", async () => {
+    const body = "x".repeat(6.5 * 1024 * 1024);
+
+    await expect(
+      importDesignSource.run(
+        {
+          designId: "design-1",
+          sourceType: "fig-frame",
+          clientImportBatchId: "run-too-large-total",
+          frames: [0, 1].map((index) => ({
+            contentGzipBase64: gzipSync(
+              Buffer.from(`<main>${body}</main>`),
+            ).toString("base64"),
+            clientImportId: `run-too-large-total:frame:${index}`,
+          })),
+        },
+        context,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
+    expect(MAX_FIG_FRAME_BATCH_HTML_BYTES).toBe(12 * 1024 * 1024);
     expect(await fileIds()).toEqual(["existing"]);
   });
 

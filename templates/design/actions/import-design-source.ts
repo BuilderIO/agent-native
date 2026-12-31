@@ -29,7 +29,10 @@ import {
   MAX_FIG_FRAME_HTML_BYTES,
 } from "../shared/fig-to-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
-import { MAX_FIG_FRAME_REQUEST_BYTES } from "../shared/import-limits.js";
+import {
+  MAX_FIG_FRAME_BATCH_HTML_BYTES,
+  MAX_FIG_FRAME_REQUEST_BYTES,
+} from "../shared/import-limits.js";
 import { deleteDesignFilesByOperationSourcePrefix } from "./delete-file.js";
 
 const MAX_HTML_IMPORT_BYTES = MAX_FIG_FRAME_HTML_BYTES;
@@ -56,17 +59,32 @@ function ensureHtmlSize(content: string) {
   }
 }
 
-function frameContent(input: {
-  content?: string;
-  contentGzipBase64?: string;
-}): string {
+function frameContent(
+  input: { content?: string; contentGzipBase64?: string },
+  maxOutputBytes: number,
+): string {
+  if (maxOutputBytes <= 0) {
+    fail("The .fig frame batch exceeds the import limit.", {
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
+  }
   if (input.content !== undefined && input.contentGzipBase64 === undefined) {
+    if (Buffer.byteLength(input.content, "utf8") > maxOutputBytes) {
+      fail("The .fig frame batch exceeds the import limit.", {
+        errorCode: "invalid_fig_frame_content",
+        statusCode: 400,
+      });
+    }
     return input.content;
   }
   if (input.content === undefined && input.contentGzipBase64 !== undefined) {
     try {
       const bytes = gunzipSync(Buffer.from(input.contentGzipBase64, "base64"), {
-        maxOutputLength: MAX_FIG_FILE_FRAME_HTML_BYTES,
+        maxOutputLength: Math.min(
+          MAX_FIG_FILE_FRAME_HTML_BYTES,
+          maxOutputBytes,
+        ),
       });
       return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch {
@@ -291,10 +309,12 @@ export default defineAction({
     }
 
     if (sourceType === "fig-frame") {
-      const frames: FigFrameInput[] = input.frames?.map((frame) => ({
-        ...frame,
-        content: frameContent(frame),
-      })) ?? [
+      let remainingFrameBytes = MAX_FIG_FRAME_BATCH_HTML_BYTES;
+      const frames: FigFrameInput[] = input.frames?.map((frame) => {
+        const content = frameContent(frame, remainingFrameBytes);
+        remainingFrameBytes -= Buffer.byteLength(content, "utf8");
+        return { ...frame, content };
+      }) ?? [
         {
           content: requireContent(content),
           originalName,
