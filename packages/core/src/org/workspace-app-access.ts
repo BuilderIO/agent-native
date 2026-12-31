@@ -1156,22 +1156,30 @@ async function evaluateOrgAppEntitlementAccess(
   });
   if (decision.allowed) return true;
   if (!manifest) {
-    try {
-      const roleRes = await db.execute({
-        sql: `SELECT 1 FROM app_member_roles
-              WHERE org_id = ? AND app_id = ? AND LOWER(email) = ?
-              LIMIT 1`,
-        args: [requestOrgId, normalizedAppId, email],
-      });
-      if (roleRes.rows.length > 0) return true;
-    } catch (error) {
-      const code =
-        error && typeof error === "object"
-          ? ((error as { code?: unknown; cause?: { code?: unknown } }).code ??
-            (error as { cause?: { code?: unknown } }).cause?.code)
-          : undefined;
-      if (code !== "42P01") throw error;
-    }
+    const hasLegacyRole = await workspaceAccessCache<boolean>().getOrLoad(
+      `legacy-role:${requestOrgId}\0${normalizedAppId}\0${email}`,
+      async () => {
+        try {
+          const roleRes = await db.execute({
+            sql: `SELECT 1 FROM app_member_roles
+                  WHERE org_id = ? AND app_id = ? AND LOWER(email) = ?
+                  LIMIT 1`,
+            args: [requestOrgId, normalizedAppId, email],
+          });
+          return roleRes.rows.length > 0;
+        } catch (error) {
+          const code =
+            error && typeof error === "object"
+              ? ((error as { code?: unknown; cause?: { code?: unknown } })
+                  .code ??
+                (error as { cause?: { code?: unknown } }).cause?.code)
+              : undefined;
+          if (code !== "42P01") throw error;
+          return false;
+        }
+      },
+    );
+    if (hasLegacyRole) return true;
   }
   return deny("entitlement-restricted", { row: true, org: true });
 }

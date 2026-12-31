@@ -133,6 +133,7 @@ export default defineAction({
   access: { scope: "org" },
   schema: z.object({
     appId: z.string().trim().min(1).max(200).optional(),
+    capabilitiesOnly: z.boolean().optional(),
   }),
   outputSchema,
   run: async (args, ctx) => {
@@ -156,7 +157,6 @@ export default defineAction({
     fullCatalog.sort((a, b) => a.appId.localeCompare(b.appId));
 
     const compiledModel = getCompiledWorkspaceAuthorizationModel().model;
-    const tuples = await readOrgAuthzTuples(caller.orgId);
 
     const entMap = new Map<
       string,
@@ -167,98 +167,99 @@ export default defineAction({
         accessMode: "restricted" | "all";
       }
     >();
-    try {
-      const entRes = await db.execute({
-        sql: `SELECT app_id, owner_email, status, access_mode
-              FROM org_app_entitlements
-              WHERE org_id = ?`,
-        args: [caller.orgId],
-      });
-      for (const row of entRes.rows.filter(isRecord)) {
-        const appId = String(row.app_id ?? "").trim();
-        if (!appId) continue;
-        entMap.set(appId, {
-          appId,
-          ownerEmail: String(row.owner_email ?? "")
-            .trim()
-            .toLowerCase(),
-          status: row.status === "disabled" ? "disabled" : "active",
-          accessMode: row.access_mode === "all" ? "all" : "restricted",
-        });
-      }
-    } catch (error) {
-      if (!isMissingTableError(error)) throw error;
-    }
+    const [tuples] = await Promise.all([
+      readOrgAuthzTuples(caller.orgId),
+      (async () => {
+        try {
+          const entRes = await db.execute({
+            sql: `SELECT app_id, owner_email, status, access_mode
+                  FROM org_app_entitlements
+                  WHERE org_id = ?`,
+            args: [caller.orgId],
+          });
+          for (const row of entRes.rows.filter(isRecord)) {
+            const appId = String(row.app_id ?? "").trim();
+            if (!appId) continue;
+            entMap.set(appId, {
+              appId,
+              ownerEmail: String(row.owner_email ?? "")
+                .trim()
+                .toLowerCase(),
+              status: row.status === "disabled" ? "disabled" : "active",
+              accessMode: row.access_mode === "all" ? "all" : "restricted",
+            });
+          }
+        } catch (error) {
+          if (!isMissingTableError(error)) throw error;
+        }
+      })(),
+    ]);
 
-    // Compute caller's effective capabilities per app.
-    const capabilitiesByApp: Record<
-      string,
-      { canAccess: boolean; roles: string[]; permissions: string[] }
-    > = {};
+    // Compute caller's effective capabilities per app in parallel.
     const callerRef = formatOpenFgaSubject("user", caller.email.toLowerCase());
+    const capabilityEntries = await Promise.all(
+      fullCatalog.map(async (entry) => {
+        const ent = entMap.get(entry.appId);
+        const isDisabled = ent?.status === "disabled";
+        const isAllMembers =
+          ent?.accessMode === "all" ||
+          (!ent && entry.defaultOrgAccess === "all-members");
 
-    for (const entry of fullCatalog) {
-      const ent = entMap.get(entry.appId);
-      const isDisabled = ent?.status === "disabled";
-      const isAllMembers =
-        ent?.accessMode === "all" ||
-        (!ent && entry.defaultOrgAccess === "all-members");
+        if (isDisabled) {
+          return [
+            entry.appId,
+            { canAccess: false, roles: [], permissions: [] },
+          ] as const;
+        }
 
-      if (isDisabled) {
-        capabilitiesByApp[entry.appId] = {
-          canAccess: false,
-          roles: [],
-          permissions: [],
-        };
-        continue;
-      }
-
-      const typeName = appTypeName(entry.appId);
-      const hasTypeInModel = compiledModel.type_definitions.some(
-        (t) => t.type === typeName,
-      );
-      const roleRels = entry.relations.filter(
-        (r) => r.classification === "assignable_role",
-      );
-      const permRels = entry.relations.filter(
-        (r) =>
-          r.classification === "computed_permission" && r.key !== "can_access",
-      );
-
-      if (hasTypeInModel) {
-        const appObj = formatOpenFgaObject(
-          typeName,
-          appObjectId(caller.orgId, entry.appId),
+        const typeName = appTypeName(entry.appId);
+        const hasTypeInModel = compiledModel.type_definitions.some(
+          (t) => t.type === typeName,
         );
-        const queries = [
-          { user: callerRef, relation: "can_access", object: appObj },
-          ...roleRels.map((r) => ({
-            user: callerRef,
-            relation: appRoleRelation(r.key),
-            object: appObj,
-          })),
-          ...permRels.map((p) => ({
-            user: callerRef,
-            relation: appPermissionRelation(p.key),
-            object: appObj,
-          })),
-        ];
-        const results = await batchCheckAuthz(caller.orgId, queries, {
-          model: compiledModel,
-        });
-        const roles = roleRels
-          .filter((_, idx) => results[1 + idx]?.allowed)
-          .map((r) => r.key);
-        const permissions = permRels
-          .filter((_, idx) => results[1 + roleRels.length + idx]?.allowed)
-          .map((p) => p.key);
-        const canAccess =
-          isAllMembers ||
-          isAdmin ||
-          ent?.ownerEmail === caller.email.toLowerCase() ||
-          results[0]?.allowed === true;
-        capabilitiesByApp[entry.appId] = { canAccess, roles, permissions };
-      } else {
+        const roleRels = entry.relations.filter(
+          (r) => r.classification === "assignable_role",
+        );
+        const permRels = entry.relations.filter(
+          (r) =>
+            r.classification === "computed_permission" &&
+            r.key !== "can_access",
+        );
+
+        if (hasTypeInModel) {
+          const appObj = formatOpenFgaObject(
+            typeName,
+            appObjectId(caller.orgId, entry.appId),
+          );
+          const queries = [
+            { user: callerRef, relation: "can_access", object: appObj },
+            ...roleRels.map((r) => ({
+              user: callerRef,
+              relation: appRoleRelation(r.key),
+              object: appObj,
+            })),
+            ...permRels.map((p) => ({
+              user: callerRef,
+              relation: appPermissionRelation(p.key),
+              object: appObj,
+            })),
+          ];
+          const results = await batchCheckAuthz(caller.orgId, queries, {
+            model: compiledModel,
+          });
+          const roles = roleRels
+            .filter((_, idx) => results[1 + idx]?.allowed)
+            .map((r) => r.key);
+          const permissions = permRels
+            .filter((_, idx) => results[1 + roleRels.length + idx]?.allowed)
+            .map((p) => p.key);
+          const canAccess =
+            isAllMembers ||
+            isAdmin ||
+            ent?.ownerEmail === caller.email.toLowerCase() ||
+            results[0]?.allowed === true;
+          return [entry.appId, { canAccess, roles, permissions }] as const;
+        }
+
         const descriptor = getRegisteredAppRoles(entry.appId);
         let roles: string[] = [];
         let permissions: string[] = [];
@@ -268,10 +269,13 @@ export default defineAction({
           if (policy?.allowOrgAdmins && isAdmin) {
             permissions = allPermKeys;
           } else {
-            const roleResult = await resolveAppRole(descriptor, {
-              userEmail: caller.email,
-              orgId: caller.orgId,
-            });
+            const [roleResult, overrides] = await Promise.all([
+              resolveAppRole(descriptor, {
+                userEmail: caller.email,
+                orgId: caller.orgId,
+              }),
+              getAppPermissionOverrides(entry.appId, caller.orgId),
+            ]);
             if (roleResult.status === "assigned") {
               roles = roleResult.roles;
             } else if (
@@ -281,10 +285,6 @@ export default defineAction({
             ) {
               roles = [policy.unassignedRole];
             }
-            const overrides = await getAppPermissionOverrides(
-              entry.appId,
-              caller.orgId,
-            );
             const overrideMap = new Map(Object.entries(overrides));
             const descPermMap = new Map(
               Object.entries(descriptor.permissions ?? {}),
@@ -302,14 +302,18 @@ export default defineAction({
           ent?.ownerEmail === caller.email.toLowerCase() ||
           roles.length > 0 ||
           permissions.length > 0;
-        capabilitiesByApp[entry.appId] = { canAccess, roles, permissions };
-      }
-    }
+        return [entry.appId, { canAccess, roles, permissions }] as const;
+      }),
+    );
+    const capabilitiesByApp: Record<
+      string,
+      { canAccess: boolean; roles: string[]; permissions: string[] }
+    > = Object.fromEntries(capabilityEntries);
 
-    if (!isAdmin) {
+    if (!isAdmin || args.capabilitiesOnly) {
       return {
         orgId: caller.orgId,
-        isAdmin: false,
+        isAdmin,
         caller: {
           email: caller.email,
           orgRole: caller.role,
@@ -323,13 +327,46 @@ export default defineAction({
       };
     }
 
-    const membersRes = await db.execute({
-      sql: `SELECT LOWER(email) AS email, role
-            FROM org_members
-            WHERE org_id = ? AND federation_removal_pending_at IS NULL
-            ORDER BY LOWER(email) ASC`,
-      args: [caller.orgId],
-    });
+    const groups: { id: string; name: string; memberCount: number }[] = [];
+    const groupById = new Map<string, { name: string; memberCount: number }>();
+    const [membersRes] = await Promise.all([
+      db.execute({
+        sql: `SELECT LOWER(email) AS email, role
+              FROM org_members
+              WHERE org_id = ? AND federation_removal_pending_at IS NULL
+              ORDER BY LOWER(email) ASC`,
+        args: [caller.orgId],
+      }),
+      (async () => {
+        try {
+          const groupsRes = await db.execute({
+            sql: `SELECT id, name, member_emails_json
+                  FROM workspace_user_groups
+                  WHERE org_id = ?
+                  ORDER BY LOWER(name) ASC`,
+            args: [caller.orgId],
+          });
+          for (const row of groupsRes.rows.filter(isRecord)) {
+            const id = String(row.id ?? "").trim();
+            const name = String(row.name ?? id);
+            if (!id) continue;
+            let memberCount = 0;
+            if (typeof row.member_emails_json === "string") {
+              try {
+                const parsed: unknown = JSON.parse(row.member_emails_json);
+                if (Array.isArray(parsed)) memberCount = parsed.length;
+              } catch {
+                memberCount = 0;
+              }
+            }
+            groups.push({ id, name, memberCount });
+            groupById.set(id, { name, memberCount });
+          }
+        } catch (error) {
+          if (!isMissingTableError(error)) throw error;
+        }
+      })(),
+    ]);
     const members = membersRes.rows
       .filter(isRecord)
       .map((row) => {
@@ -339,36 +376,6 @@ export default defineAction({
         return { email: String(row.email ?? ""), role };
       })
       .filter((m) => m.email.length > 0);
-
-    const groups: { id: string; name: string; memberCount: number }[] = [];
-    const groupById = new Map<string, { name: string; memberCount: number }>();
-    try {
-      const groupsRes = await db.execute({
-        sql: `SELECT id, name, member_emails_json
-              FROM workspace_user_groups
-              WHERE org_id = ?
-              ORDER BY LOWER(name) ASC`,
-        args: [caller.orgId],
-      });
-      for (const row of groupsRes.rows.filter(isRecord)) {
-        const id = String(row.id ?? "").trim();
-        const name = String(row.name ?? id);
-        if (!id) continue;
-        let memberCount = 0;
-        if (typeof row.member_emails_json === "string") {
-          try {
-            const parsed: unknown = JSON.parse(row.member_emails_json);
-            if (Array.isArray(parsed)) memberCount = parsed.length;
-          } catch {
-            memberCount = 0;
-          }
-        }
-        groups.push({ id, name, memberCount });
-        groupById.set(id, { name, memberCount });
-      }
-    } catch (error) {
-      if (!isMissingTableError(error)) throw error;
-    }
 
     const catalogByType = new Map(fullCatalog.map((c) => [c.typeName, c]));
     const bindings: z.infer<typeof bindingSchema>[] = [];

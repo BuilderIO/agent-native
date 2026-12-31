@@ -2594,6 +2594,20 @@ describe("org app entitlements and manifest defaults", () => {
         orgId: "org-1",
       }),
     ).toBe(true);
+    const appRoleQueries = () =>
+      mocks.execute.mock.calls.filter(([input]) =>
+        (typeof input === "string" ? input : input.sql).includes(
+          "FROM app_member_roles",
+        ),
+      ).length;
+    expect(appRoleQueries()).toBe(1);
+    expect(
+      await checkWorkspaceAppAccessFromRows("legacy_no_manifest", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+    expect(appRoleQueries()).toBe(1);
 
     __resetProcessMemberOrgCacheForTests();
     mockDbForEntitlements({

@@ -468,5 +468,17 @@ describe("org permissions actions & safe defaults", () => {
         orgId: "org-a",
       }),
     ).toBe(false);
+
+    // capabilitiesOnly skips loading members, groups, bindings, and entitlements for admins.
+    const capOnly = await listOrgPermissions.run(
+      { appId: "forms", capabilitiesOnly: true },
+      adminCtx,
+    );
+    expect(capOnly.isAdmin).toBe(true);
+    expect(capOnly.caller.capabilitiesByApp.forms.canAccess).toBe(false);
+    expect(capOnly.members).toEqual([]);
+    expect(capOnly.groups).toEqual([]);
+    expect(capOnly.bindings).toEqual([]);
+    expect(capOnly.entitlements).toEqual([]);
   });
 });
