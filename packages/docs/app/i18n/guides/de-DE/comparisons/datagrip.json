@@ -697,8 +697,8 @@
       "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft."
+      "h": "75297c3afee4",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft. Wir führen DBeaver in Apps & Mods und entwickeln eigene Mods dafür."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
