@@ -24,7 +24,9 @@ function quoteReply(message: EmailMessage): string {
 }
 
 function subjectWithPrefix(subject: string, prefix: "Re:" | "Fwd:") {
-  return subject.startsWith(prefix) ? subject : `${prefix} ${subject}`;
+  return subject.trimStart().toLowerCase().startsWith(prefix.toLowerCase())
+    ? subject
+    : `${prefix} ${subject}`;
 }
 
 // No `url`: Mail serves Gmail parts by ID, and app state refuses its paths.
