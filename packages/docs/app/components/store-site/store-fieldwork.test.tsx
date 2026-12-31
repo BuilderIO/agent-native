@@ -1294,8 +1294,7 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   );
   // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
   // oracle-change: DeckCraft is back on the December 27 run it shared with Google Slides.
-  // oracle-change: Google Slides’ second and third opening times were corrected.
-  expect(scores[1]?.score).toBeCloseTo(46.219, 3);
+  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );
