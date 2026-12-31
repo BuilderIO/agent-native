@@ -909,8 +909,8 @@
       "t": "충돌하면 어떤 앱이 제 작업을 지키나요?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc는 작업 중 복구 사본을 저장해요.** GenOffice Sheets에서는 파일을 한 번 저장하고 AutoSave를 켜세요. GridCraft 웹 버전에서는 Save가 사본을 다운로드해요. 어느 앱이 충돌 후 무엇을 복구하는지는 테스트하지 않았어요. Univer Sheets는 내장된 앱에 저장을 맡겨요."
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc는 작업하는 동안 복구용 사본을 저장합니다.** GenOffice Sheets에서는 파일을 한 번 저장한 뒤 자동 저장을 켜세요. 충돌 후 무엇을 복구하는지는 시험하지 않았습니다. Agent-Native가 설치하는 GridCraft는 충돌 후 저장하지 않은 변경 사항을 되살리지만, 암호가 걸린 통합 문서는 예외입니다. Univer Sheets는 저장을 자신이 내장된 앱에 맡깁니다."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",

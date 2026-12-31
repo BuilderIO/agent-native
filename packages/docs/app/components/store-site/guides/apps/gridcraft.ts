@@ -474,7 +474,7 @@ export const gridcraft: AppGuide = {
     ],
     [
       "Will I lose work if GridCraft crashes?",
-      "**One person lost work when GridCraft closed without asking to save.** We haven’t checked what it recovers after a crash.",
+      "**The version Agent-Native installs brings unsaved changes back after a crash.** We force quit the app with an unsaved workbook in December 2026, and it came back marked “(Recovered)”. Workbooks with a password aren’t kept this way, so save those often. One person lost work when GridCraft closed without asking to save.",
       "The lost work report",
       "https://github.com/storytold/gridcraft/issues/2074",
     ],

@@ -909,8 +909,8 @@
       "t": "哪些應用程式在當機時保護我的工作？"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc 在你工作時保存復原副本。**在 GenOffice Sheets 中，先保存檔案一次並開啟 AutoSave。在 GridCraft 網頁版中，Save 會下載一份副本。任一款當機後能復原什麼我們尚未測試。Univer Sheets 把保存留給它內建到的應用程式。"
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc 會在你工作時儲存復原副本。** 在 GenOffice Sheets 中，先儲存一次檔案，再開啟自動儲存。我們沒有測試它在當機後能復原什麼。Agent-Native 安裝的 GridCraft 會在當機後復原未儲存的變更，有密碼的活頁簿除外。Univer Sheets 將儲存交給內嵌它的應用程式。"
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",
