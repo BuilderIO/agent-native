@@ -144,16 +144,14 @@ it.each(DOCS_LOCALES)(
     expect(openingErrors).toEqual([]);
     // Filtering isn’t graded, so its times must still be listed on the page.
     expect(filterPages).toHaveLength(2);
-    if (locale === "en-US")
-      for (const html of filterPages)
-        for (const shown of [
-          "(not graded)",
-          "0.80 s",
-          "0.50 s",
-          "2.58 s",
-          "0.23 s",
-        ])
-          expect(html).toContain(shown);
+    const filterShown = locale === "en-US" ? filterPages : [];
+    expect(
+      filterShown.flatMap((html) =>
+        ["(not graded)", "0.80 s", "0.50 s", "2.58 s", "0.23 s"].filter(
+          (shown) => !html.includes(shown),
+        ),
+      ),
+    ).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");
