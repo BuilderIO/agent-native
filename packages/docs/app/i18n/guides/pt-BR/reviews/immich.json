@@ -501,8 +501,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "bfd3af063444",
-      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
+      "h": "7befb27cf447",
+      "t": "**O Immich enviou mais cedo e baixou o álbum bem mais cedo.** Ele também criou o álbum mais cedo, mas apenas deixando de fora da cronometragem um cursor de texto piscando."
     },
     "rev:immich:win.alt": {
       "h": "1a77d108cf62",
@@ -513,8 +513,8 @@
       "t": "Immich 4.0.1 auto-hospedado mostrando um álbum fictício Coastal Lights onde abrir Compartilhar e Opções e rolar pelo formulário de criação de link mostra as opções de senha, expiração, metadados, download e upload, e cancelar volta ao álbum sem criar um link"
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "f2783d436d44",
+      "t": "Cinco rodadas por tarefa · Mac · 31 de dezembro de 2026"
     }
   }
 }
