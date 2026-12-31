@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#147c95"/><stop offset="1" stop-color="#13152c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M7 7h7v8a4 4 0 0 1-8 0M19 7h4a3 3 0 0 1 0 6h-2 2a3 3 0 0 1 0 6h-4" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#047f96"/>
+      <stop offset=".48" stop-color="#064467"/>
+      <stop offset="1" stop-color="#101338"/>
+    </linearGradient>
+    <linearGradient id="mint" x1=".25" y1="0" x2=".75" y2="1">
+      <stop stop-color="#a2ffef"/>
+      <stop offset="1" stop-color="#23d7ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/>
+  <g transform="translate(4 0) skewX(-7)">
+    <path fill="#fff" d="M12 16h18v20c0 8-4 13-12 13-7 0-11-4-11-11h7c0 3 1.5 4.5 4 4.5 3 0 4.5-2 4.5-6.5V23H12Z"/>
+    <path fill="url(#mint)" d="M34 16h21v6l-9 8c6 .5 10 3.5 10 9 0 6-5 10-12 10-5 0-10-2-13-6l5-4.5c2 2.5 4.5 4 8 4 3 0 5-1.5 5-4 0-3-3-4-7-4h-4v-5l8-7H34Z"/>
+  </g>
+</svg>
