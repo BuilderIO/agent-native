@@ -95,16 +95,16 @@ To measure just the resize, we used a small Rust program that could call either 
 
 One thing I began to wonder was how much the choice of coding model affects performance in each language.
 
-We asked Agent A, Agent B and Agent C to optimize three more features in all three languages. We timed the code behind [PhotoCraft](https://www.agent-native.com/apps/store/photocraft/)’s soft brush, [FilmCraft](https://www.agent-native.com/apps/store/filmcraft/)’s feathered video mask and [SolidCraft](https://www.agent-native.com/apps/store/solidcraft/)’s 3D surface search.
+We asked Astra 6.3, Opus 5.6 and Neon to optimize three more features in all three languages. We timed the code behind [PhotoCraft](https://www.agent-native.com/apps/store/photocraft/)’s soft brush, [FilmCraft](https://www.agent-native.com/apps/store/filmcraft/)’s feathered video mask and [SolidCraft](https://www.agent-native.com/apps/store/solidcraft/)’s 3D surface search.
 
-![Combined time · Lower is better Agent A Rust 0.691 ms Blood 1.801 ms Rattle 1.755 ms Agent B Rust 0.562 ms Blood 1.069 ms Rattle 0.586 ms Agent C Rust 0.699 ms Blood 1.530 ms Rattle 1.164 ms](/videos/blood/jobs-all-final-wide.png "All / Optimized")
-![Soft brush · Lower is better Agent A Rust 0.381 ms Blood 1.055 ms Rattle 0.952 ms Agent B Rust 0.329 ms Blood 0.682 ms Rattle 0.408 ms Agent C Rust 0.414 ms Blood 1.083 ms Rattle 0.775 ms](/videos/blood/jobs-photo-final-wide.png "Soft brush / Optimized")
-![Video mask · Lower is better Agent A Rust 0.111 ms Blood 0.408 ms Rattle 0.466 ms Agent B Rust 0.090 ms Blood 0.282 ms Rattle 0.066 ms Agent C Rust 0.086 ms Blood 0.365 ms Rattle 0.302 ms](/videos/blood/jobs-film-final-wide.png "Video mask / Optimized")
-![Surface search · Lower is better Agent A Rust 0.198 ms Blood 0.337 ms Rattle 0.336 ms Agent B Rust 0.143 ms Blood 0.105 ms Rattle 0.113 ms Agent C Rust 0.198 ms Blood 0.082 ms Rattle 0.086 ms](/videos/blood/jobs-cad-final-wide.png "Surface search / Optimized")
-![Combined time · Lower is better Agent A Rust 4.696 ms Blood 3.748 ms Rattle 3.854 ms Agent B Rust 1.102 ms Blood 4.855 ms Rattle 3.406 ms Agent C Rust 3.412 ms Blood 5.774 ms Rattle 4.103 ms](/videos/blood/jobs-all-first-wide.png "All / First try")
-![Soft brush · Lower is better Agent A Rust 2.162 ms Blood 1.183 ms Rattle 1.396 ms Agent B Rust 0.403 ms Blood 2.217 ms Rattle 1.381 ms Agent C Rust 0.537 ms Blood 2.229 ms Rattle 1.380 ms](/videos/blood/jobs-photo-first-wide.png "Soft brush / First try")
-![Video mask · Lower is better Agent A Rust 2.183 ms Blood 2.159 ms Rattle 2.127 ms Agent B Rust 0.355 ms Blood 2.201 ms Rattle 1.678 ms Agent C Rust 1.799 ms Blood 3.221 ms Rattle 2.361 ms](/videos/blood/jobs-film-first-wide.png "Video mask / First try")
-![Surface search · Lower is better Agent A Rust 0.351 ms Blood 0.405 ms Rattle 0.331 ms Agent B Rust 0.343 ms Blood 0.437 ms Rattle 0.347 ms Agent C Rust 1.076 ms Blood 0.323 ms Rattle 0.362 ms](/videos/blood/jobs-cad-first-wide.png "Surface search / First try")
+![Combined time · Lower is better Astra 6.3 Rust 0.691 ms Blood 1.801 ms Rattle 1.755 ms Opus 5.6 Rust 0.562 ms Blood 1.069 ms Rattle 0.586 ms Neon Rust 0.699 ms Blood 1.530 ms Rattle 1.164 ms](/videos/blood/jobs-all-final-wide.png "All / Optimized")
+![Soft brush · Lower is better Astra 6.3 Rust 0.381 ms Blood 1.055 ms Rattle 0.952 ms Opus 5.6 Rust 0.329 ms Blood 0.682 ms Rattle 0.408 ms Neon Rust 0.414 ms Blood 1.083 ms Rattle 0.775 ms](/videos/blood/jobs-photo-final-wide.png "Soft brush / Optimized")
+![Video mask · Lower is better Astra 6.3 Rust 0.111 ms Blood 0.408 ms Rattle 0.466 ms Opus 5.6 Rust 0.090 ms Blood 0.282 ms Rattle 0.066 ms Neon Rust 0.086 ms Blood 0.365 ms Rattle 0.302 ms](/videos/blood/jobs-film-final-wide.png "Video mask / Optimized")
+![Surface search · Lower is better Astra 6.3 Rust 0.198 ms Blood 0.337 ms Rattle 0.336 ms Opus 5.6 Rust 0.143 ms Blood 0.105 ms Rattle 0.113 ms Neon Rust 0.198 ms Blood 0.082 ms Rattle 0.086 ms](/videos/blood/jobs-cad-final-wide.png "Surface search / Optimized")
+![Combined time · Lower is better Astra 6.3 Rust 4.696 ms Blood 3.748 ms Rattle 3.854 ms Opus 5.6 Rust 1.102 ms Blood 4.855 ms Rattle 3.406 ms Neon Rust 3.412 ms Blood 5.774 ms Rattle 4.103 ms](/videos/blood/jobs-all-first-wide.png "All / First try")
+![Soft brush · Lower is better Astra 6.3 Rust 2.162 ms Blood 1.183 ms Rattle 1.396 ms Opus 5.6 Rust 0.403 ms Blood 2.217 ms Rattle 1.381 ms Neon Rust 0.537 ms Blood 2.229 ms Rattle 1.380 ms](/videos/blood/jobs-photo-first-wide.png "Soft brush / First try")
+![Video mask · Lower is better Astra 6.3 Rust 2.183 ms Blood 2.159 ms Rattle 2.127 ms Opus 5.6 Rust 0.355 ms Blood 2.201 ms Rattle 1.678 ms Neon Rust 1.799 ms Blood 3.221 ms Rattle 2.361 ms](/videos/blood/jobs-film-first-wide.png "Video mask / First try")
+![Surface search · Lower is better Astra 6.3 Rust 0.351 ms Blood 0.405 ms Rattle 0.331 ms Opus 5.6 Rust 0.343 ms Blood 0.437 ms Rattle 0.347 ms Neon Rust 1.076 ms Blood 0.323 ms Rattle 0.362 ms](/videos/blood/jobs-cad-first-wide.png "Surface search / First try")
 
 **Every model got its fastest combined time with Rust.** The three Rust versions were close, finishing in 0.56 to 0.70 milliseconds.
 
@@ -112,11 +112,11 @@ We asked Agent A, Agent B and Agent C to optimize three more features in all thr
 
 Rust was the fastest overall on those three tasks. So I wondered, did it also cost more to have an agent write and optimize the Rust code?
 
-![Estimated cost · Lower is better Agent A Rust $0.76 Blood $0.67 Rattle $0.66 Agent B Rust $1.33 Blood $1.28 Rattle $1.26 Agent C Rust $1.07 Blood $1.08 Rattle $1.15](/videos/blood/cost-reference-usd-wide.png "Est. cost")
-![Agent time · Lower is better Agent A Rust 151 s Blood 145 s Rattle 127 s Agent B Rust 266 s Blood 252 s Rattle 251 s Agent C Rust 308 s Blood 308 s Rattle 328 s](/videos/blood/cost-elapsed-s-wide.png "Agent time")
-![CPU time · Lower is better Agent A Rust 0.691 ms Blood 1.802 ms Rattle 1.750 ms Agent B Rust 0.563 ms Blood 1.070 ms Rattle 0.587 ms Agent C Rust 0.700 ms Blood 1.530 ms Rattle 1.164 ms](/videos/blood/cost-cpu-wide.png "CPU time")
+![Estimated cost · Lower is better Astra 6.3 Rust $0.76 Blood $0.67 Rattle $0.66 Opus 5.6 Rust $1.33 Blood $1.28 Rattle $1.26 Neon Rust $1.07 Blood $1.08 Rattle $1.15](/videos/blood/cost-reference-usd-wide.png "Est. cost")
+![Agent time · Lower is better Astra 6.3 Rust 151 s Blood 145 s Rattle 127 s Opus 5.6 Rust 266 s Blood 252 s Rattle 251 s Neon Rust 308 s Blood 308 s Rattle 328 s](/videos/blood/cost-elapsed-s-wide.png "Agent time")
+![CPU time · Lower is better Astra 6.3 Rust 0.691 ms Blood 1.802 ms Rattle 1.750 ms Opus 5.6 Rust 0.563 ms Blood 1.070 ms Rattle 0.587 ms Neon Rust 0.700 ms Blood 1.530 ms Rattle 1.164 ms](/videos/blood/cost-cpu-wide.png "CPU time")
 
-**Agent A cost the least in every language.** For each model, the cheapest language cost 6% to 14% less than the most expensive one.
+**Astra 6.3 cost the least in every language.** For each model, the cheapest language cost 6% to 14% less than the most expensive one.
 
 ## So, is Blood faster?
 
@@ -192,7 +192,7 @@ If you try [any of this stuff](https://www.agent-native.com/apps/) out yourself,
 >
 > > #### Agent tasks and pricing
 > >
-> > Three agents wrote and optimized each of three operations in each language. We compared the output byte for byte, then timed each operation on one core in 13 rounds. All adds one median per operation. Rattle ran with proofs off. The estimates use API rates for both prompts across the three jobs, with one-hour cache writes for Agent B. Agent time measures elapsed time to produce the code. CPU time measures the work of running it.
+> > The data files use A for Astra 6.3, B for Opus 5.6 and C for Neon. Each model wrote and optimized three operations in each language. We compared the output byte for byte, then timed each operation on one core in 13 rounds. All adds one median per operation. Rattle ran with proofs off. The estimates use API rates for both prompts across the three jobs, with one-hour cache writes for Opus 5.6. Agent time measures elapsed time to produce the code. CPU time measures the work of running it.
 >
 > > #### Blending and search
 > >
