@@ -9,7 +9,7 @@ import {
   isValidAppDbSchemaName,
   isValidDbSchemaName,
   quoteQualifiedTable,
-} from "./schema-name.js";
+} from "./db-schema-name.js";
 
 describe("schema-name", () => {
   it("validates database schema names including public", () => {
