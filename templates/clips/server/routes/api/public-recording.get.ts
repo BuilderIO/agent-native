@@ -1,3 +1,4 @@
+import { shouldRedactReviewIdentity } from "@agent-native/core/review";
 import {
   getSession,
   getForwardedRequestOrigin,
@@ -43,6 +44,11 @@ import {
 import { playbackTranscript } from "../../lib/playback-transcript.js";
 import { resolvePlayerThumbnailUrl } from "../../lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../../lib/player-video-url.js";
+import {
+  publicCommentDisplayName,
+  redactCommentReactionEmails,
+  sameCommentEmail,
+} from "../../lib/public-comment-identity.js";
 import { listRecordingComments } from "../../lib/recording-comments.js";
 import {
   canOpenDirectRecordingPage,
@@ -301,6 +307,14 @@ export default defineEventHandler(async (event) => {
   const viewerCanComment = Boolean(
     session?.email &&
     (rec.visibility === "public" || viewerAccess || viewerIsOrgMember),
+  );
+  const viewerEmail = session?.email.trim().toLowerCase() ?? null;
+  const redactViewerIdentity = shouldRedactReviewIdentity(
+    { userEmail: session?.email ?? null },
+    {
+      role: viewerAccess?.role ?? "viewer",
+      visibility: rec.visibility === "public" ? "public" : null,
+    },
   );
 
   const recordingExpired = isRecordingExpiredForViewer({
@@ -604,30 +618,51 @@ export default defineEventHandler(async (event) => {
             : {}),
         }
       : null,
-    comments: hydratedComments.map((c) => ({
-      id: c.id,
-      recordingId: c.recordingId,
-      threadId: c.threadId,
-      parentId: c.parentId,
-      authorEmail: c.authorEmail,
-      authorName: c.authorName,
-      content: c.content,
-      attachments: c.attachments,
-      mentions: displayCommentMentions(c.mentions),
-      videoTimestampMs: copy.time(c.videoTimestampMs),
-      emojiReactionsJson: c.emojiReactionsJson,
-      resolved: c.resolved,
-      createdAt: c.createdAt,
-      updatedAt: c.updatedAt,
-    })),
-    reactions: reactions.map((r) => ({
-      id: r.id,
-      emoji: r.emoji,
-      videoTimestampMs: copy.time(r.videoTimestampMs),
-      viewerEmail: r.viewerEmail,
-      viewerName: r.viewerName,
-      createdAt: r.createdAt,
-    })),
+    comments: hydratedComments.map((c) => {
+      const hideAuthor =
+        redactViewerIdentity && !sameCommentEmail(c.authorEmail, viewerEmail);
+      return {
+        id: c.id,
+        recordingId: c.recordingId,
+        threadId: c.threadId,
+        parentId: c.parentId,
+        authorEmail: hideAuthor ? null : (c.authorEmail ?? ""),
+        authorName: hideAuthor
+          ? publicCommentDisplayName(c.authorName, c.authorEmail)
+          : c.authorName,
+        content: c.content,
+        attachments: c.attachments,
+        mentions: redactViewerIdentity
+          ? c.mentions.map((mention) => ({
+              name: sameCommentEmail(mention.email, viewerEmail)
+                ? mention.name
+                : (publicCommentDisplayName(mention.name, mention.email) ??
+                  "Mentioned user"),
+            }))
+          : displayCommentMentions(c.mentions),
+        videoTimestampMs: copy.time(c.videoTimestampMs),
+        emojiReactionsJson: redactViewerIdentity
+          ? redactCommentReactionEmails(c.emojiReactionsJson, viewerEmail)
+          : c.emojiReactionsJson,
+        resolved: c.resolved,
+        createdAt: c.createdAt,
+        updatedAt: c.updatedAt,
+      };
+    }),
+    reactions: reactions.map((r) => {
+      const hideViewer =
+        redactViewerIdentity && !sameCommentEmail(r.viewerEmail, viewerEmail);
+      return {
+        id: r.id,
+        emoji: r.emoji,
+        videoTimestampMs: copy.time(r.videoTimestampMs),
+        ...(hideViewer ? {} : { viewerEmail: r.viewerEmail }),
+        viewerName: hideViewer
+          ? publicCommentDisplayName(r.viewerName, r.viewerEmail)
+          : r.viewerName,
+        createdAt: r.createdAt,
+      };
+    }),
     chapters,
     ctas: ctas.map((c) => ({
       id: c.id,

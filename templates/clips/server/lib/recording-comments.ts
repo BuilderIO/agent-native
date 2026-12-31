@@ -28,6 +28,11 @@ import {
   type CommentMention,
 } from "../../shared/comment-mentions.js";
 import type { getDb } from "../db/index.js";
+import {
+  publicCommentDisplayName,
+  redactCommentReactionEmails,
+  sameCommentEmail,
+} from "./public-comment-identity.js";
 import { listedCommentAttachments } from "./recording-comment-attachments.js";
 
 export const RECORDING_REVIEW_RESOURCE = "recording";
@@ -195,7 +200,7 @@ export interface RecordingCommentRow {
   recordingId: string;
   threadId: string;
   parentId: string | null;
-  authorEmail: string;
+  authorEmail: string | null;
   authorName: string | null;
   content: string;
   attachments: ReturnType<typeof listedCommentAttachments>;
@@ -247,8 +252,15 @@ export async function toRecordingCommentRows(
   const reactors = await listReviewCommentReactors(
     comments.map((comment) => comment.id),
   );
+  const redactIdentity =
+    viewer !== undefined &&
+    shouldRedactReviewIdentity({ userEmail: viewer.userEmail ?? null }, viewer);
+  const viewerEmail = viewer?.userEmail ?? null;
   const rows = await Promise.all(
     comments.map(async (comment) => {
+      const hideAuthor =
+        redactIdentity && !sameCommentEmail(comment.authorEmail, viewerEmail);
+      const rawReactions = JSON.stringify(reactors[comment.id] ?? {});
       return {
         id: comment.id,
         recordingId: comment.resourceId,
@@ -256,13 +268,26 @@ export async function toRecordingCommentRows(
         parentId:
           comment.parentCommentId ??
           (comment.threadId === comment.id ? null : comment.threadId),
-        authorEmail: comment.authorEmail ?? "",
-        authorName: comment.authorName,
+        authorEmail: hideAuthor ? null : (comment.authorEmail ?? ""),
+        authorName: hideAuthor
+          ? publicCommentDisplayName(comment.authorName, comment.authorEmail)
+          : comment.authorName,
         content: comment.body,
         attachments: await recordingCommentImages(comment, viewer),
-        mentions: clipsMentions(comment.mentions),
+        mentions: clipsMentions(comment.mentions).map((mention) =>
+          redactIdentity && !sameCommentEmail(mention.email, viewerEmail)
+            ? {
+                ...mention,
+                name:
+                  publicCommentDisplayName(mention.name, mention.email) ??
+                  "Mentioned user",
+              }
+            : mention,
+        ),
         videoTimestampMs: commentVideoTimestampMs(comment.anchor),
-        emojiReactionsJson: JSON.stringify(reactors[comment.id] ?? {}),
+        emojiReactionsJson: redactIdentity
+          ? redactCommentReactionEmails(rawReactions, viewerEmail)
+          : rawReactions,
         resolved: comment.status === "resolved",
         createdAt: comment.createdAt,
         updatedAt: comment.updatedAt,

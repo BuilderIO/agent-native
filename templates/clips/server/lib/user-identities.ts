@@ -19,10 +19,13 @@ export function profileNameFor(
 }
 
 export async function hydrateCommentAuthorNames<
-  T extends { authorEmail: string; authorName: string | null },
+  T extends { authorEmail: string | null; authorName: string | null },
 >(rows: readonly T[]): Promise<T[]> {
-  const profiles = await getUserProfiles(rows.map((row) => row.authorEmail));
+  const profiles = await getUserProfiles(
+    rows.flatMap((row) => (row.authorEmail ? [row.authorEmail] : [])),
+  );
   return rows.map((row) => {
+    if (!row.authorEmail) return row;
     const authorName = profileNameFor(
       row.authorEmail,
       row.authorName,

@@ -128,7 +128,7 @@ vi.mock("../../hooks/use-mention-members", () => ({
   }),
 }));
 
-const rootComment: Comment = {
+const rootComment: Comment & { authorEmail: string } = {
   id: "comment-1",
   threadId: "thread-1",
   parentId: null,
