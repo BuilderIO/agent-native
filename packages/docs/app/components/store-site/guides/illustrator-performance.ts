@@ -2,25 +2,18 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**VectorCraft saved a detailed map soonest.** Inkscape took the longest to recolor. On a simple logo you may notice less difference.\n\nVectorCraft couldn’t keep a recovery copy of a drawing this large. Its status bar says so a few seconds after an edit. Smaller drawings don’t come back right after a reload either, so save often. You can still select and zoom right after opening or recoloring.";
+  "**VectorCraft saved a detailed map soonest.** Inkscape took the longest to recolor. Illustrator opened the map and recolored faster than Inkscape, while Inkscape saved faster. Illustrator and VectorCraft were close at opening, and SVG-Edit and VectorCraft were close at recoloring. On a simple logo you may notice less difference.\n\nVectorCraft couldn’t keep a recovery copy of a drawing this large. Its status bar says so a few seconds after an edit. Smaller drawings don’t come back right after a reload either, so save often.";
 const method =
-  "December 28, 2026 · We used the middle time of five rounds for each job. Inkscape has four rounds for opening and saving and three for recoloring, because our own script failed in the others. All four apps used the same 35 MB map of islands, 8,100 × 5,400 with 19,533 shapes, and did three jobs: opening it, turning one island black and saving it as an SVG. We clicked visible commands and added up the waits after each click or drag. Waits between steps and typing names aren’t timed, and neither is starting the apps. Saving ends when the complete file is on disk. We opened a second map first as a warm-up. Illustrator 31.0.1 crashed in 2 of 7 timed tries at opening the file on our Mac mini. We reran that job for every app, so the crashed tries aren’t in these times. We didn’t test whether it happens on other Macs. All ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3, and the web editions of VectorCraft 0.25.3 and SVG-Edit 7.5.0 in Chrome 159. We give full credit to any app within a tenth of a second of the fastest.";
+  "December 30, 2026 · We used the middle time of five rounds for each job. All four apps used the same 35 MB map of islands, 8,100 × 5,400 with 19,533 shapes, and did three jobs: opening it, turning one island black and saving it as an SVG. We clicked visible commands and added up the waits after each click or drag. Waits between steps and typing names aren’t timed, and neither is starting the apps. Saving ends when the complete file is on disk. We opened a second map first as a warm-up. All ran in one session on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2, a different Mac from our December 28 test: Adobe Illustrator 31.0.1, Inkscape 1.4.3, and the web editions of VectorCraft 0.25.3 and SVG-Edit 7.5.0 in Chrome 159. We give full credit to any app within a tenth of a second of the fastest.";
 const limits =
-  "We stopped each job at the last change to the map, menu or dialog. The status bar and side panels sometimes changed later. In VectorCraft, the status bar changed several seconds after a recolor to say it couldn’t save recovery data. It keeps that data in the browser’s storage for the site, which is too small for this map. To check whether late changes hold you up, we selected a shape and zoomed right after opening and after recoloring. Every app responded within a second of its usual time. We didn’t try while VectorCraft was saving its recovery data. Illustrator’s open time is being rechecked.";
+  "SVG-Edit’s speed grade is a B by a narrow margin, and so is Illustrator’s overall grade. We time every click from the moment the mouse button goes down, as before. If we took off the fraction of a second our script holds the button, SVG-Edit’s speed grade would be a C.\n\nSeparate AI readers, who hadn’t seen the times or scores, set where each step ends from the recordings, apart from the final save. For loading, selecting and clearing on the map, they watched only one fixed part of the screen, the same for all four apps, and didn’t count side panels. The status bar and side panels sometimes changed later.";
 
 export const illustratorTrial: Trial = {
-  retiming: "retest",
   platform: "mac",
-  // Inkscape has fewer rounds, because our own script failed in the others.
-  extendedTasks: [
-    "Open a 35 MB map with 19,533 shapes",
-    "Turn one island black on a 35 MB map",
-    "Save 19,533 shapes as an editable SVG",
-  ],
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawing-pair/mac-four-1228.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawing-pair/mac-four-1230.md",
   images: [],
   runs: [
     {
@@ -28,17 +21,17 @@ export const illustratorTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [7700, 4070, 4120, 7850, 7790],
+          ms: [3590, 3570, 3609, 3632, 3581],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [1870, 1870, 1900, 2000, 1940],
+          ms: [1686, 1668, 1580, 1731, 1652],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [2520, 2580, 2520, 3400, 2520],
+          ms: [3215, 3211, 3215, 3239, 3221],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -48,18 +41,18 @@ export const illustratorTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [4460, 4530, 4590, 4490],
-          rounds: [1, 2, 3, 4],
+          ms: [4090, 4023, 4143, 4195, 4187],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [3140, 2780, 3150],
-          rounds: [1, 2, 3],
+          ms: [2792, 2190, 2788, 2780, 2760],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [2790, 2800, 2840, 2790],
-          rounds: [1, 2, 3, 4],
+          ms: [2445, 2342, 2474, 2456, 2434],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -68,17 +61,17 @@ export const illustratorTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [4010, 4000, 4120, 4050, 4170],
+          ms: [3632, 3707, 3901, 3882, 3772],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [1130, 1160, 1110, 1160, 1100],
+          ms: [1047, 1056, 1076, 1061, 1033],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [1290, 1380, 1390, 1320, 1320],
+          ms: [1328, 1301, 1334, 1270, 1273],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -88,17 +81,17 @@ export const illustratorTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [6570, 6690, 6690, 6690, 6750],
+          ms: [4524, 4566, 4596, 4687, 4644],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [1350, 1360, 1380, 1350, 1360],
+          ms: [963, 967, 940, 908, 965],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [2550, 2630, 2620, 2710, 2640],
+          ms: [2531, 2564, 2552, 2539, 2564],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -111,6 +104,6 @@ export const illustratorPerformance = {
   method,
   limits,
   scope:
-    "Median times for three jobs on one map, up to five rounds each · December 28, 2026",
+    "Median times for three jobs on one map, five rounds each · December 30, 2026",
   evidence: "How we timed it, and every run",
 };
