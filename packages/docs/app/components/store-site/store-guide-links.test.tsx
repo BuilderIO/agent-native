@@ -316,3 +316,17 @@ it("translates every switching table and worded picture credit", () => {
   );
   expect(missing).toEqual([]);
 });
+
+// A review shows the other app’s pictures with their English captions.
+it("translates every caption on a reviewed app’s pictures", () => {
+  const captions = reviews
+    .flatMap((review) => reviewOriginal(review).slides)
+    .flatMap((slide) => ("caption" in slide ? [slide.caption] : []))
+    .filter((caption): caption is string => Boolean(caption));
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    captions
+      .filter((caption) => !(caption in catalog))
+      .map((caption) => locale + ": " + caption),
+  );
+  expect(missing).toEqual([]);
+});
