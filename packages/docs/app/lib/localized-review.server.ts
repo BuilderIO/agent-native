@@ -11,7 +11,7 @@ import {
   gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
-import { localizedEvidenceLabels } from "./evidence-labels.server";
+import { localizedEvidenceLabels, pageStrings } from "./evidence-labels.server";
 import {
   localizeFeatureGrid,
   localizedFeatureRows,
@@ -180,10 +180,9 @@ export async function loadLocalizedReview(
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
     ...labels,
-    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps, [
-      base,
-      applied.rev,
-      original,
+    evidenceLabels: localizedEvidenceLabels(locale, [
+      ...base.grid.apps,
+      ...pageStrings([base, applied.rev, original]),
     ]),
     grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [
