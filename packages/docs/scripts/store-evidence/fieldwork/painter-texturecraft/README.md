@@ -45,7 +45,7 @@ Frame check: two readers from different model families, who saw no times, judged
 - Five web project screens: both waited past a frame 0.08 s before the end, but the exact end frame was not in their set. Two more readers, given it, saw no change after that earlier frame. The measured end, the later one, is kept.
 - Four web export screens: both waited about 1 s longer (7.7 s on one) for a faint trace under the 8/255 limit. The export time ends on the file, not on this.
 
-No reading changes a letter. Start frames were checked by the tester, not by these readers. The recordings are at the Mac's native size: its display ran at 1920x1080, 1x.
+The grades are the same with any of these ends: the web edition stays D and the Mac app A. Start frames were checked by the tester, not by these readers. The recordings are at the Mac's native size: its display ran at 1920x1080, 1x.
 
 Notes:
 
