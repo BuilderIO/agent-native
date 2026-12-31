@@ -1713,20 +1713,20 @@
       "t": "Untertitel hinzufügen"
     },
     "app:anarlog:overview": {
-      "h": "eb4ff4145f9e",
-      "t": "Auf einem Mac mit Apple-Chip und macOS 26 oder neuer können Sie Meetings ohne Konto aufnehmen. Wählen Sie unter Einstellungen → Sprache Apple Speech, um das Gespräch mitzuschreiben, während Sie Notizen machen.\n\nFür die Einrichtung braucht Anarlog Zugriff auf das Mikrofon für Ihre Stimme, das Systemaudio für die anderen Teilnehmer und die Bedienungshilfen für die Meeting-Steuerung und sichtbare Chatnachrichten. Falls die Einrichtung hängen bleibt, beenden Sie Anarlog und öffnen Sie es erneut.\n\nFür das Diktieren in anderen Apps benötigen Sie Anarlog Pro. Für Zusammenfassungen bietet Anarlog Pro oder einen eigenen API-Schlüssel an. Unter Einstellungen → Intelligenz können Sie auch ein lokales Modell einrichten. Lokale Zusammenfassungen haben wir nicht getestet."
+      "h": "5ff160fc82c5",
+      "t": "Auf einem Mac mit Apple-Chip und macOS 26 oder neuer können Sie ohne Konto aufnehmen. Über „Laden“ erhalten Sie Anarlog 2.0.23.\n\nFür die Einrichtung braucht Anarlog Zugriff auf das Mikrofon für Ihre Stimme, das Systemaudio für die anderen Teilnehmer und die Bedienungshilfen für die Meeting-Steuerung und sichtbare Chatnachrichten. Falls die Einrichtung hängen bleibt, beenden Sie Anarlog und öffnen Sie es erneut.\n\nAuf unserem Mac erforderte Apple Speech einen Download. Wir konnten die Transkription nicht bestätigen.\n\nDie über den Store installierte Version 2.0.23 blockiert Verbindungen zu lokalen Modellservern wie Ollama und LM Studio. Wir konnten keine lokale Zusammenfassung erstellen. In der App vom Anbieter gibt es für Zusammenfassungen Pro oder einen eigenen API-Schlüssel. Diktieren in anderen Apps erfordert Pro."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
       "t": "Während der Aufnahme Notizen schreiben"
     },
     "app:anarlog:features.1": {
-      "h": "bc649e1cf2b3",
-      "t": "Transkript lesen"
+      "h": "10da5852e506",
+      "t": "Gespeicherte Aufnahmen wieder öffnen"
     },
     "app:anarlog:features.2": {
-      "h": "81455ea81bcd",
-      "t": "Das Transkript in eine andere App kopieren"
+      "h": "d11c0d31900a",
+      "t": "Ein Transkript importieren"
     }
   }
 }

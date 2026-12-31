@@ -1713,20 +1713,20 @@
       "t": "Ajouter des sous-titres"
     },
     "app:anarlog:overview": {
-      "h": "eb4ff4145f9e",
-      "t": "Enregistrez vos réunions sans compte sur un Mac à puce Apple sous macOS 26 ou ultérieur. Dans Réglages → Voix, sélectionnez Apple Speech pour transcrire la réunion pendant que vous prenez des notes.\n\nPour terminer la configuration, autorisez le micro pour votre voix, l’audio du système pour les autres participants et l’accessibilité pour les commandes de réunion et les messages visibles. Si la configuration reste bloquée, quittez Anarlog et rouvrez-le.\n\nLa dictée dans d’autres apps nécessite Anarlog Pro. Pour les résumés, Anarlog propose Pro ou votre propre clé API. Vous pouvez aussi configurer un modèle local dans Réglages → Intelligence. Nous n’avons pas testé les résumés en local."
+      "h": "5ff160fc82c5",
+      "t": "Enregistrez sans compte sur un Mac avec puce Apple et macOS 26 ou ultérieur. Le bouton Obtenir installe Anarlog 2.0.23.\n\nPour terminer la configuration, autorisez le micro pour votre voix, l’audio du système pour les autres participants et l’accessibilité pour les commandes de réunion et les messages visibles. Si la configuration reste bloquée, quittez Anarlog et rouvrez-le.\n\nSur notre Mac, Apple Speech nécessitait un téléchargement. Nous n’avons pas pu vérifier la transcription.\n\nLa version 2.0.23 du Store bloque les connexions aux serveurs de modèles locaux comme Ollama et LM Studio. Nous n’avons pas pu générer de résumé local. Pour les résumés, l’application de l’éditeur propose Pro ou votre propre clé API. La dictée dans d’autres apps nécessite Pro."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
       "t": "Prendre des notes pendant l’enregistrement"
     },
     "app:anarlog:features.1": {
-      "h": "bc649e1cf2b3",
-      "t": "Lire la transcription"
+      "h": "10da5852e506",
+      "t": "Rouvrir un enregistrement"
     },
     "app:anarlog:features.2": {
-      "h": "81455ea81bcd",
-      "t": "Copier la transcription dans une autre app"
+      "h": "d11c0d31900a",
+      "t": "Importer une transcription"
     }
   }
 }

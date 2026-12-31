@@ -1719,8 +1719,7 @@ const ptBR = {
       presenton:
         "Crie rascunhos de slides à mão ou com o modelo de IA que preferir.",
 
-      anarlog:
-        "Faça anotações de reuniões e transcreva falas em um Mac com chip da Apple e macOS 26 ou posterior.",
+      anarlog: "Grave reuniões e faça anotações.",
       kdenlive:
         "Edite vídeos em uma linha do tempo multipista em um Mac com chip da Apple.",
       audacity: "Limpe e corte podcasts, entrevistas e locuções.",

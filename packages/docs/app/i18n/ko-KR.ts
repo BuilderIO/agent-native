@@ -1694,8 +1694,7 @@ const koKR = {
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
-      anarlog:
-        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      anarlog: "회의를 녹음하고 메모하세요.",
       kdenlive:
         "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",

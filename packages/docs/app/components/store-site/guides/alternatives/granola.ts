@@ -136,7 +136,7 @@ export const granolaAlternatives: AlternativesGuide = {
     },
     anarlog: {
       intro:
-        "Anarlog keeps your own notes, the summary and the transcript side by side. **It suits people who want to choose which AI reads their meetings.** It used to be called Hyprnote.",
+        "Anarlog keeps your notes beside the transcript. **You can correct a name throughout the meeting.** It used to be called Hyprnote.",
       slides: [
         {
           src: "/store-preview/guides/granola/anarlog-typed-note.webp",
@@ -170,7 +170,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. None of our three summaries was ready to send with the model its own guide suggests. A different one gave the right person every job once we changed a setting.",
+          "**We tried two summary models on Linux.** Neither produced a summary we could send without checking it.",
         quotes: [
           {
             kind: "good",
@@ -188,15 +188,15 @@ export const granolaAlternatives: AlternativesGuide = {
         bad: [
           "**Two of its three transcripts got a deadline wrong.** The first caught both changes of plan but misheard Priya’s name. The other two turned January 15 into January 5, and their summaries repeated the mistake. You can correct the transcript before you ask for a new summary.",
           "**The summary depends on the model you set up.** With Llama 3.2, the one its guide suggests, none of our three summaries was ready to send.",
-          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times. Each had the right person on every job and a few made-up details.",
-          "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",
+          "**On Linux, Qwen 3.5 4B in Ollama needed a longer context.** With the limit raised to 16,384, it assigned every task correctly in all three calls but added details nobody said.",
+          "**Get installs a different build on Mac.** Anarlog 2.0.23 blocks connections to local model servers. On our Mac, Apple Speech required a download. We couldn’t verify transcription or generate a local summary.",
           "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],
         questions: [
           {
             q: "What’s free in Anarlog?",
-            a: "**Recording, notes and AI you set up yourself.** Pro costs $14 a month or $140 a year and adds hosted AI, sync, sharing, and Google and Outlook calendars.",
+            a: "**You can record and take notes without an account.** Anarlog’s own app offers hosted AI with Pro for $14 a month or $140 a year.",
             sources: [
               ["Anarlog’s help page", "https://docs.anarlog.so/help"],
               ["Anarlog’s calendar guide", "https://docs.anarlog.so/calendar"],

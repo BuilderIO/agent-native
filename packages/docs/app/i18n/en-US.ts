@@ -1693,7 +1693,7 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
-      anarlog: "Take meeting notes and transcribe speech.",
+      anarlog: "Record meetings and take notes.",
       yogurt: "Record calls and turn them into meeting notes on your computer.",
       meetily: "Turn a meeting recording into a transcript and summary.",
       handy: "Dictate into any app with speech recognition on your computer.",

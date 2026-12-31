@@ -1577,8 +1577,7 @@ const messages = {
       pireel: "修剪片段、加上字幕並匯出 MP4。",
       presenton: "手動草擬投影片，或使用你選擇的 AI 模型。",
 
-      anarlog:
-        "在執行 macOS 26 或更新版本的 Apple 晶片 Mac 上撰寫會議筆記並轉錄語音。",
+      anarlog: "錄製會議並做筆記。",
       kdenlive: "在配備 Apple 晶片的 Mac 上以多軌時間軸剪輯影片。",
       audacity: "清理並剪輯 Podcast、訪談和旁白。",
       "chrome-devtools": "在 Chromium 中檢查本機網頁。",

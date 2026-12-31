@@ -1726,8 +1726,7 @@ const esES = {
       presenton:
         "Prepara diapositivas a mano o con el modelo de IA que elijas.",
 
-      anarlog:
-        "Toma notas de reuniones y transcribe voz en un Mac con chip de Apple y macOS 26 o posterior.",
+      anarlog: "Graba reuniones y toma notas.",
       kdenlive:
         "Edita vídeo en una línea de tiempo multipista en un Mac con chip de Apple.",
       audacity: "Limpia y corta pódcast, entrevistas y locuciones.",
