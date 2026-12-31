@@ -201,7 +201,6 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   saving (the `agentNative.discard` event). That drops the copies.
 - Work that was brought back three times without the page staying open for ten
   seconds is left alone, so one bad file can't stop the editor from starting.
-- Copies use GridCraft's own format, or Excel's when the opened file holds parts
-  that only an Excel file can carry.
+- Copies also hold the parts of an Excel file that GridCraft only carries through.
 - A cell still being typed in isn't kept; the leave-page question covers it.
 - Includes tests of when copies are written and of what a copy holds.
