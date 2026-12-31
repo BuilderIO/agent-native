@@ -21,7 +21,7 @@ Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG pictur
 
 The three picture jobs end at the last screen change inside the app’s work area. A later repaint is left out only if it differs from the final picture in no pixel by more than 12 of 255. Tooltips, finished notices, selection and focus marks and cursor blink don’t count. The 30 ms our script holds each click is kept in for both apps.
 
-Each app ran all four jobs five times, taking turns to go first, one app open at a time in a fresh process, and the middle time counts. [All 40 counted times in milliseconds](runs.csv)
+Each app ran all four jobs five times, taking turns to go first, one app open at a time in a fresh process, and the middle time counts. A job counts only if at least one app needed a second or more. [All 40 counted times in milliseconds](runs.csv)
 
 | Job                            | Material Maker | MaterialCraft |
 | ------------------------------ | -------------- | ------------- |
@@ -34,7 +34,7 @@ For each job, we divide an app’s median by the fastest median plus a tenth of 
 
 Scores: Material Maker A (100) and MaterialCraft D (26.6). Material Maker was faster at all four jobs. MaterialCraft’s Overall on its review is 51.5, where C starts at 50. Under the Linux test it was 49.9, a D. That change comes from the new test; it doesn’t show that MaterialCraft got faster.
 
-- **Without the Screen job** MaterialCraft’s Speed would be 31.6 and its Overall 52.5.
+- **Without the Screen job** MaterialCraft’s Speed would be 31.5 and its Overall 52.5.
 - **Leaving out any one round** gives MaterialCraft a Speed of 26.5 to 26.7 and an Overall of 51.5 to 51.6.
 
 ## Checks
