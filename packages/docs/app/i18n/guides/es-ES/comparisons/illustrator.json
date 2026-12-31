@@ -101,8 +101,8 @@
       "t": "VectorCraft 0.25.3 con un logotipo geométrico de montaña y sol seleccionado y el panel Pathfinder abierto junto a la mesa de trabajo"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "ae2e6596be73",
-      "t": "**Tus hábitos vienen contigo**, hasta muchos de los atajos. VectorCraft tiene solo unos meses, así que guarda sobre la marcha."
+      "h": "10d43b528c0f",
+      "t": "**Tus hábitos vienen contigo**, hasta muchos de los atajos. Guarda sobre la marcha: cuando recargamos la versión web en diciembre de 2026, el dibujo no se volvió a abrir y nada nos avisó. VectorCraft ofreció recuperarlo varios minutos después."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -437,8 +437,8 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "cmp:illustrator:trial.method": {
       "h": "b5e4d21f6f9a",

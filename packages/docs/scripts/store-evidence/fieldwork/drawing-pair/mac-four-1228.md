@@ -80,3 +80,5 @@ The largest median difference was 649 ms (VectorCraft's zoom after opening), so 
 ## VectorCraft's recovery save
 
 VectorCraft keeps recovery data in Chrome's localStorage for its site, which held about 5,234,375 characters before `QuotaExceededError` in both the timed profile and a fresh normal one (not private, no site data blocked, 32 GB free). The test map doesn't fit, so the status bar reports "Saving recovery data for sound.svg failed: browser storage is full or turned off". There was no rerun of the timed rounds.
+
+December 30, web 0.25.3: after a reload or a closed tab the drawing didn’t reopen and nothing warned. Coming straight back, or 4 minutes after the last save, it offered nothing. About 7 minutes later it offered Recover Unsaved Work, which brought the drawing back. A drawing open for 12 seconds left no copy.
