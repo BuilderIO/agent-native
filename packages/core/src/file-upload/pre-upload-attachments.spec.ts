@@ -28,6 +28,12 @@ vi.mock("../ingestion/spreadsheet.js", () => ({
   parseSpreadsheetDocument: parseSpreadsheetDocumentMock,
 }));
 
+vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../extensions/url-safety.js")>()),
+  ssrfSafeFetch: (input: RequestInfo | URL, init?: RequestInit) =>
+    globalThis.fetch(input, init),
+}));
+
 function makeImageAtt(
   overrides: Partial<AgentChatAttachment> = {},
 ): AgentChatAttachment {
@@ -124,7 +130,7 @@ describe("preUploadAttachments", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      new URL("https://storage.example.test/uploads/photo.jpg"),
+      "https://storage.example.test/uploads/photo.jpg",
       expect.objectContaining({ method: "GET", redirect: "manual" }),
     );
     expect(result.readFailures).toEqual([]);
@@ -516,7 +522,7 @@ describe("preUploadAttachments", () => {
       expect.any(AbortSignal),
     );
     expect(fetchMock).toHaveBeenCalledWith(
-      new URL(url),
+      url,
       expect.objectContaining({
         method: "GET",
         redirect: "manual",

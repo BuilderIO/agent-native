@@ -365,6 +365,12 @@ vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
   fireInternalDispatch: (...args: any[]) => mockFireInternalDispatch(...args),
 }));
 
+vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../extensions/url-safety.js")>()),
+  ssrfSafeFetch: (input: RequestInfo | URL, init?: RequestInit) =>
+    globalThis.fetch(input, init),
+}));
+
 describe("runCompletionCallbackWithDatabaseRetry", () => {
   it("retries transient database failures before giving up the completion boundary", async () => {
     const callback = vi

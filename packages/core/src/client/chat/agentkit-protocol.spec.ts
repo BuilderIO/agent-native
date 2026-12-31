@@ -19,6 +19,12 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("../../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../extensions/url-safety.js")>()),
+  ssrfSafeFetch: (input: RequestInfo | URL, init?: RequestInit) =>
+    globalThis.fetch(input, init),
+}));
+
 import { approvalKeyForHistory } from "../../agent/approval-key.js";
 import {
   AUTO_CONTINUE_PROMPT,

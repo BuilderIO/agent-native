@@ -101,6 +101,12 @@ vi.mock("./agent-chat-ai-setup.js", async (importOriginal) => ({
   requireAgentChatAiSetup: harness.requireAgentChatAiSetup,
 }));
 
+vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../extensions/url-safety.js")>()),
+  ssrfSafeFetch: (input: RequestInfo | URL, init?: RequestInit) =>
+    globalThis.fetch(input, init),
+}));
+
 import {
   AGENT_CHAT_BACKGROUND_RUN_FIELD,
   AGENT_CHAT_PROCESS_RUN_PATH,
