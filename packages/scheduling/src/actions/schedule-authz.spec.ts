@@ -25,6 +25,7 @@ type SqlStatement = string | { sql: string; args?: unknown[] };
 
 function postgresSql(sql: string): string {
   let index = 0;
+  // raw-sql-ok: test helper rewrites ? placeholders to positional $N params for PGlite
   return sql.replace(/\?/g, () => "$" + ++index);
 }
 
