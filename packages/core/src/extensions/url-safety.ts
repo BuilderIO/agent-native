@@ -41,6 +41,97 @@ function isPrivateIpv4MappedHex(host: string): boolean {
   return isPrivateIpv4(a, b, c, d);
 }
 
+type Ipv6Groups = [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+];
+
+function toIpv6Groups(groups: number[]): Ipv6Groups | undefined {
+  if (groups.length !== 8) return undefined;
+  const first = groups.at(0);
+  const second = groups.at(1);
+  const third = groups.at(2);
+  const fourth = groups.at(3);
+  const fifth = groups.at(4);
+  const sixth = groups.at(5);
+  const seventh = groups.at(6);
+  const eighth = groups.at(7);
+  if (
+    first === undefined ||
+    second === undefined ||
+    third === undefined ||
+    fourth === undefined ||
+    fifth === undefined ||
+    sixth === undefined ||
+    seventh === undefined ||
+    eighth === undefined
+  ) {
+    return undefined;
+  }
+  return [first, second, third, fourth, fifth, sixth, seventh, eighth];
+}
+
+function parseIpv6Groups(host: string): Ipv6Groups | undefined {
+  const compressed = host.includes("::");
+  const halves = host.split("::");
+  if (halves.length > 2) return undefined;
+  const left = halves[0] ? halves[0].split(":") : [];
+  const right = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const parts = [...left, ...right];
+  if (
+    parts.some((part) => !/^[0-9a-f]{1,4}$/i.test(part)) ||
+    (compressed ? parts.length >= 8 : parts.length !== 8)
+  ) {
+    return undefined;
+  }
+  const groups = parts.map((part) => Number.parseInt(part, 16));
+  if (!compressed) return toIpv6Groups(groups);
+  return toIpv6Groups([
+    ...groups.slice(0, left.length),
+    ...Array(8 - groups.length).fill(0),
+    ...groups.slice(left.length),
+  ]);
+}
+
+function isPrivateEmbeddedIpv4(groups: Ipv6Groups, index: 1 | 6): boolean {
+  const [high, low] =
+    index === 1 ? [groups[1], groups[2]] : [groups[6], groups[7]];
+  return isPrivateIpv4(high >> 8, high & 0xff, low >> 8, low & 0xff);
+}
+
+function isPrivateIpv4Transition(host: string): boolean {
+  const groups = parseIpv6Groups(host);
+  if (!groups) return false;
+
+  if (groups.slice(0, 6).every((group) => group === 0)) {
+    return isPrivateEmbeddedIpv4(groups, 6);
+  }
+  if (groups[0] === 0x0064 && groups[1] === 0xff9b) {
+    if (groups.slice(2, 6).every((group) => group === 0)) {
+      return isPrivateEmbeddedIpv4(groups, 6);
+    }
+    if (
+      groups[2] === 1 &&
+      groups[4] >> 8 === 0 &&
+      (groups[5] & 0xff) === 0 &&
+      groups[6] === 0 &&
+      groups[7] === 0
+    ) {
+      const first = groups[3];
+      const second = groups[4];
+      const third = groups[5];
+      return isPrivateIpv4(first >> 8, first & 0xff, second & 0xff, third >> 8);
+    }
+  }
+  return groups[0] === 0x2002 && isPrivateEmbeddedIpv4(groups, 1);
+}
+
 function isPrivateHost(hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (
@@ -62,7 +153,8 @@ function isPrivateHost(hostname: string): boolean {
     const [a, b, c, d] = v4mappedDotted[1].split(".").map(Number);
     if (isPrivateIpv4(a, b, c, d)) return true;
   }
-  if (isPrivateIpv4MappedHex(host)) return true;
+  if (isPrivateIpv4MappedHex(host) || isPrivateIpv4Transition(host))
+    return true;
 
   const parts = host.split(".");
   if (parts.length === 4 && parts.every((p) => /^\d+$/.test(p))) {
