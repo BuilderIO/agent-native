@@ -110,7 +110,7 @@ export const substance3dPainterTrial: Trial = {
   timedAs: { TextureCraft: "TextureCraft Mac app" },
   gradeNotes: {
     "TextureCraft Mac app":
-      "This grade is for TextureCraft’s Mac app. The version you get from our Store scored a D for speed in a separate test.",
+      "This grade is for TextureCraft’s Mac app. Get installs the slower web edition, which earned a D for speed against the Mac app.",
   },
   metric: "Substance 3D Painter and TextureCraft on a Mac",
   scope: substance3dPainterPerformance.scope,

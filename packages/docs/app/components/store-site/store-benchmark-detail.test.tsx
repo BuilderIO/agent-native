@@ -389,7 +389,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     "The D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.",
   );
   expect(rows.find((row) => row.id === "texturecraft")?.performance).toBe(
-    8.17523358689,
+    // oracle-change: A new five-round test of the web edition and Mac app, December 30, 2026.
+    8.03689592972,
   );
   expect(decodeHtml(pages.get("substance-3d-painter") ?? "")).toContain(
     "The B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.",

@@ -529,8 +529,8 @@
       "t": "2026 年 12 月 30 日，我們在一台配備 Apple M4、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac 應用程式。測試球體包括一個 12,288 面的低精度模型和一個 589,824 面的高精度模型。工作包括：用低精度模型建立含三個紋理集的 4,096 像素專案；將球體當作一個紋理集，在 4,096 像素、不反鋸齒下烘焙法線、環境光遮蔽和曲率貼圖；以及匯出 18 個 4,096 像素、8 位元的 PNG 檔案。烘焙使用 64 條環境光遮蔽射線。每次執行前都結束並重新開啟應用程式，除了視窗已關閉、在背景執行的 Adobe Creative Cloud 之外，只開啟該應用程式。計時從啟動工作的操作開始，到結果在螢幕上完整可讀時停止。烘焙以三張貼圖全部完成並可見為止，匯出以最後一個檔案寫入或結果在螢幕上完整顯示中較晚者為止。自行消失的通知、成功訊息，以及任一像素在 255 階中變化不超過 8 的細微變化均不計入。每次匯出約一秒後 Painter 重繪視窗就是這樣一種變化。若計入，Painter 的匯出約為 2.57 秒而不是 1.55 秒。各應用程式輪流先開始，取三輪的中間時間。第一輪中有一次 Painter 匯出是在該輪其他工作完成約 22 分鐘後計時的。每項工作每個應用程式有十分之一秒的寬限，不扣分。Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。ArmorPaint 和 Material Maker 在 Linux 上計時，Painter 和 TextureCraft 在 Mac 上計時。"
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
-      "h": "691e18f0a48d",
-      "t": "此評級針對 TextureCraft 的 Mac App。從我們的商店取得的版本在另一項測試中速度評級為 D。"
+      "h": "f985a0e10be7",
+      "t": "此評級針對 TextureCraft 的 Mac App。Get 安裝的是較慢的網頁版，速度與 Mac 應用程式相比獲得 D 評級。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
