@@ -3,7 +3,7 @@ import type { Trial } from "../store-fieldwork";
 const fiveRounds = [1, 2, 3, 4, 5];
 
 const premiereNote =
-  "Premiere Pro opened the project in about 1.5 seconds in two rounds and in 5.6 to 8.7 seconds in the other three, while its timeline was still filling in. With only the two quick opens, it would get C (59.1). Its status icon later returns to idle, which we don’t count. With it, Premiere Pro would get D (35.7).";
+  "Premiere Pro was sometimes much slower to open the project, while its timeline was still filling in. Had every open been one of its quick ones, it would get C (59.1). Its status icon later returns to idle, which we don’t count. With it, Premiere Pro would get D (35.7).";
 
 const kdenliveNote =
   "Kdenlive shows small messages of its own that disappear once everything is loaded. We don’t count them. With the ones at opening and importing, Kdenlive would get D (18.4).";
@@ -57,7 +57,7 @@ export const premiereProTrial: Trial = {
     "All four editors ran five rounds each. The grade uses the middle time.",
   summary: premiereSummary,
   method: [
-    "We timed all four editors on the same Mac with the same clips on December 31, 2026. A message that closes by itself doesn’t count, and a double-click counts from the second click. A second AI checker that saw no times agreed on where every step ended.",
+    "We timed all four editors on the same Mac with the same clips on December 31, 2026. A message that closes by itself doesn’t count, and a double-click counts from the second click. A second AI checker that saw no times agreed on where every step ended. Premiere Pro opened the project in about 1.5 seconds in two rounds and in 5.6 to 8.7 seconds in the other three.",
     "FilmCraft’s web edition ran on another Mac. It opened the project in 1.08 seconds, brought in the footage in 2.52, made the eight jumps in 1.38 and took 119.3 seconds to export. The Premiere Pro, Kdenlive and Shotcut grades come from the test that included Premiere Pro.",
     ...variedNotes,
   ].join(" "),

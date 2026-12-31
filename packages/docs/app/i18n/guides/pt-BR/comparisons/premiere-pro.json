@@ -929,12 +929,12 @@
       "t": "O C do Shotcut depende de um cache preenchido. Com o cache vazio ao abrir em todos os apps, o Shotcut receberia D (35,8), abaixo do Premiere Pro."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "dc7c5c3ccded",
-      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 31 de dezembro de 2026. Uma mensagem que fecha sozinha não conta, e um clique duplo conta a partir do segundo clique. Um segundo verificador de IA que não viu os tempos concordou sobre onde cada etapa terminou. A edição web do FilmCraft rodou em outro Mac. Ela abriu o projeto em 1,08 segundo, importou o material em 2,52, fez os oito saltos em 1,38 e levou 119,3 segundos para exportar. As notas de Premiere Pro, Kdenlive e Shotcut vêm do teste que incluiu o Premiere Pro. Deixar de fora qualquer rodada não muda a nota de nenhum app."
+      "h": "7999a88794f2",
+      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 31 de dezembro de 2026. Uma mensagem que fecha sozinha não conta, e um clique duplo conta a partir do segundo clique. Um segundo verificador de IA que não viu os tempos concordou sobre onde cada etapa terminou. O Premiere Pro abriu o projeto em cerca de 1,5 segundo em duas rodadas e em 5,6 a 8,7 segundos nas outras três. A edição web do FilmCraft rodou em outro Mac. Ela abriu o projeto em 1,08 segundo, importou o material em 2,52, fez os oito saltos em 1,38 e levou 119,3 segundos para exportar. As notas de Premiere Pro, Kdenlive e Shotcut vêm do teste que incluiu o Premiere Pro. Deixar de fora qualquer rodada não muda a nota de nenhum app."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
-      "h": "6c0740eaeec9",
-      "t": "O Premiere Pro abriu o projeto em cerca de 1,5 segundo em duas rodadas e em 5,6 a 8,7 segundos nas outras três, enquanto a linha do tempo ainda se preenchia. Só com as duas aberturas rápidas, ele receberia C (59,1). Depois, o ícone de status volta ao repouso, o que não contamos. Contando isso, o Premiere Pro receberia D (35,7)."
+      "h": "70f03276c0b6",
+      "t": "Às vezes o Premiere Pro demorou muito mais para abrir o projeto, enquanto a linha do tempo ainda se preenchia. Se todas as aberturas fossem como as rápidas, ele receberia C (59,1). Depois, o ícone de status volta ao repouso, o que não contamos. Contando isso, o Premiere Pro receberia D (35,7)."
     },
     "cmp:premiere-pro:trial.gn[Kdenlive]": {
       "h": "d8cef18d1d61",
@@ -969,8 +969,8 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "30ac37c8b697",
-      "t": "A nota de velocidade do Premiere Pro vem de um teste separado com FilmCraft, Kdenlive e Shotcut. O Premiere Pro abriu o projeto em cerca de 1,5 segundo em duas rodadas e em 5,6 a 8,7 segundos nas outras três, enquanto a linha do tempo ainda se preenchia. Só com as duas aberturas rápidas, ele receberia C (59,1). Depois, o ícone de status volta ao repouso, o que não contamos. Contando isso, o Premiere Pro receberia D (35,7)."
+      "h": "b3507298c1d5",
+      "t": "A nota de velocidade do Premiere Pro vem de um teste separado com FilmCraft, Kdenlive e Shotcut. Às vezes o Premiere Pro demorou muito mais para abrir o projeto, enquanto a linha do tempo ainda se preenchia. Se todas as aberturas fossem como as rápidas, ele receberia C (59,1). Depois, o ícone de status volta ao repouso, o que não contamos. Contando isso, o Premiere Pro receberia D (35,7)."
     },
     "cmp:premiere-pro:speed[Kdenlive]": {
       "h": "1749257d0029",

@@ -46,9 +46,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("final-cut-pro")).toEqual(
       retest("Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
     );
-    expect(noted("premiere-pro")).toEqual(
-      retest("Premiere Pro", "Kdenlive", "Shotcut"),
-    );
+    // oracle-change: The December 31 rerun of the Premiere Pro test is published, so its note is gone.
+    expect(noted("premiere-pro")).toEqual({});
     // oracle-change: The December 30 video editor retiming is published, so its note is gone, on FilmCraft’s web grade too.
     expect(noted("capcut")).toEqual({});
     // oracle-change: The December 30 retiming of the three image compressors is published.

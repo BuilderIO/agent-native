@@ -929,12 +929,12 @@
       "t": "Shotcut 的 C 級取決於快取已填滿。如果所有應用程式在開啟時都清空快取，Shotcut 會得 D（35.8），低於 Premiere Pro。"
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "dc7c5c3ccded",
-      "t": "2026 年 12 月 31 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。自行關閉的訊息不計入時間，按兩下從第二次點按開始計時。另一個沒有看到任何時間的 AI 複核者認可了每一步的結束位置。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.08 秒，匯入素材 2.52 秒，八次跳轉 1.38 秒，匯出耗時 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。去掉任意一輪，任何應用程式的評級都不變。"
+      "h": "7999a88794f2",
+      "t": "2026 年 12 月 31 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。自行關閉的訊息不計入時間，按兩下從第二次點按開始計時。另一個沒有看到任何時間的 AI 複核者認可了每一步的結束位置。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了 5.6 到 8.7 秒。FilmCraft 網頁版運行在另一台 Mac 上，開啟專案耗時 1.08 秒，匯入素材 2.52 秒，八次跳轉 1.38 秒，匯出耗時 119.3 秒。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。去掉任意一輪，任何應用程式的評級都不變。"
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
-      "h": "6c0740eaeec9",
-      "t": "Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了 5.6 到 8.7 秒，期間時間軸仍在載入。如果只算兩次較快的開啟，它的評級是 C（59.1）。之後它的狀態圖示會恢復為閒置樣式，我們不計入這項變化。計入的話，Premiere Pro 會得 D（35.7）。"
+      "h": "70f03276c0b6",
+      "t": "Premiere Pro 開啟專案有時慢得多，期間時間軸仍在載入。如果每次都像較快時那樣開啟，它的評級是 C（59.1）。之後它的狀態圖示會恢復為閒置樣式，我們不計入這項變化。計入的話，Premiere Pro 會得 D（35.7）。"
     },
     "cmp:premiere-pro:trial.gn[Kdenlive]": {
       "h": "d8cef18d1d61",
@@ -969,8 +969,8 @@
       "t": "計時方式與每次測試結果"
     },
     "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "30ac37c8b697",
-      "t": "Premiere Pro 的速度評級來自一項與 FilmCraft、Kdenlive 和 Shotcut 的獨立測試。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了 5.6 到 8.7 秒，期間時間軸仍在載入。如果只算兩次較快的開啟，它的評級是 C（59.1）。之後它的狀態圖示會恢復為閒置樣式，我們不計入這項變化。計入的話，Premiere Pro 會得 D（35.7）。"
+      "h": "b3507298c1d5",
+      "t": "Premiere Pro 的速度評級來自一項與 FilmCraft、Kdenlive 和 Shotcut 的獨立測試。Premiere Pro 開啟專案有時慢得多，期間時間軸仍在載入。如果每次都像較快時那樣開啟，它的評級是 C（59.1）。之後它的狀態圖示會恢復為閒置樣式，我們不計入這項變化。計入的話，Premiere Pro 會得 D（35.7）。"
     },
     "cmp:premiere-pro:speed[Kdenlive]": {
       "h": "1749257d0029",
