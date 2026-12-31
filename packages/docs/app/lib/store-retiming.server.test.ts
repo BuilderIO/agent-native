@@ -166,9 +166,10 @@ describe("notes on speed tests we’re timing again", () => {
     const panel = gradePanels({ product, products: [product] }).find(
       ({ label }) => label === "Performance",
     );
+    // Without a language provider the note reads as its key’s name.
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
-    ).toContain(retimings.spreadsheet.note);
+    ).toContain("Retiming spreadsheets");
   });
 
   it("goes beside the Linux painting test’s own grades", () => {
