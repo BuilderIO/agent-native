@@ -124,7 +124,7 @@ export const powerpointTrial: Trial = {
 };
 
 const threeSummary =
-  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. All three were close at opening the deck and reaching the last slide. DeckCraft finished slightly ahead, but that depends on whether we wait for PowerPoint’s Copilot button to appear, so we don’t name a winner. DeckCraft’s PDF export has since become faster.";
+  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. DeckCraft and PowerPoint were close at opening the deck and reaching the last slide. DeckCraft was slightly ahead, but its lead gets too small to name a winner if we don’t wait for PowerPoint’s Copilot button. DeckCraft’s PDF export has since become faster.";
 
 const threeScope = "Five rounds for each job · Mac · December 30, 2026";
 

@@ -777,8 +777,8 @@
       "t": "**PowerPoint guarda una presentación larga como PDF mucho antes que la edición web de DeckCraft.** DeckCraft duplica todas las diapositivas mucho más rápido. Los dos tardaron más o menos lo mismo en abrir la presentación y llegar a la última diapositiva. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. Los tres quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft terminó ligeramente por delante, pero eso depende de si esperamos a que aparezca el botón Copilot de PowerPoint, así que no nombramos un ganador. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. DeckCraft y PowerPoint quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft fue ligeramente por delante, pero su ventaja se queda demasiado pequeña para nombrar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "Abrir, duplicar y guardar una presentación de 31 diapositivas en la app de DeckCraft para Mac"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. Los tres quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft terminó ligeramente por delante, pero eso depende de si esperamos a que aparezca el botón Copilot de PowerPoint, así que no nombramos un ganador. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. DeckCraft y PowerPoint quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft fue ligeramente por delante, pero su ventaja se queda demasiado pequeña para nombrar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",

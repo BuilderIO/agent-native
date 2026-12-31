@@ -777,8 +777,8 @@
       "t": "**PowerPoint enregistre une longue présentation en PDF bien plus tôt que l’édition web de DeckCraft.** DeckCraft duplique toutes les diapos beaucoup plus vite. Les deux ont mis à peu près le même temps à ouvrir la présentation et à atteindre la dernière diapo. L’export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint a créé le PDF d’une très longue présentation le premier**, devant Open Slide, l’édition web de DeckCraft restant loin derrière. Les trois ont été proches pour ouvrir la présentation et atteindre la dernière diapositive. DeckCraft a terminé légèrement devant, mais cela dépend de l’attente ou non de l’apparition du bouton Copilot de PowerPoint : nous ne désignons donc pas de gagnant. L’export PDF de DeckCraft est depuis devenu plus rapide."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint a créé le PDF d’une très longue présentation le premier**, devant Open Slide, l’édition web de DeckCraft restant loin derrière. DeckCraft et PowerPoint ont été proches pour ouvrir la présentation et atteindre la dernière diapositive. DeckCraft avait une légère avance, mais elle devient trop faible pour désigner un gagnant si l’on n’attend pas le bouton Copilot de PowerPoint. L’export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "Ouverture, duplication et enregistrement d’une présentation de 31 diapositives dans l’application Mac de DeckCraft"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint a créé le PDF d’une très longue présentation le premier**, devant Open Slide, l’édition web de DeckCraft restant loin derrière. Les trois ont été proches pour ouvrir la présentation et atteindre la dernière diapositive. DeckCraft a terminé légèrement devant, mais cela dépend de l’attente ou non de l’apparition du bouton Copilot de PowerPoint : nous ne désignons donc pas de gagnant. L’export PDF de DeckCraft est depuis devenu plus rapide."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint a créé le PDF d’une très longue présentation le premier**, devant Open Slide, l’édition web de DeckCraft restant loin derrière. DeckCraft et PowerPoint ont été proches pour ouvrir la présentation et atteindre la dernière diapositive. DeckCraft avait une légère avance, mais elle devient trop faible pour désigner un gagnant si l’on n’attend pas le bouton Copilot de PowerPoint. L’export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",
