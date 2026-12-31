@@ -337,6 +337,23 @@ describe("runImportDesignFile", () => {
     expect(toastMock.success).not.toHaveBeenCalled();
   });
 
+  it("names every screen a .fig import skipped", async () => {
+    const translate = vi.fn((key: string) => key);
+    const { args } = setup({
+      importFigInBrowser: vi.fn(async () => ({
+        ...imported,
+        skippedFrames: ["Human", "Location", "Place", "Measure"],
+      })),
+    });
+
+    await runImportDesignFile({ ...args(kiwiFile(1024)), t: translate });
+
+    expect(translate).toHaveBeenCalledWith(
+      "designEditor.import.figImportFramesSkippedWarning",
+      { count: "4", names: "Human, Location, Place, Measure" },
+    );
+  });
+
   it("imports a standalone HTML file", async () => {
     const { deps, onImported, args } = setup();
     const file = new File(["<main>Hello</main>"], "page.html");
