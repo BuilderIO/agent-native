@@ -777,8 +777,8 @@
       "t": "**PowerPoint は、長いプレゼンテーションを DeckCraft の Web 版よりずっと早く PDF に保存します。** 全スライドの複製は DeckCraft がはるかに高速です。プレゼンテーションを開いて最後のスライドに到達する時間は、両者ほぼ同じでした。DeckCraft の PDF 書き出しはその後速くなっています。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**非常に長いプレゼンテーションのPDF作成が最も速かったのはPowerPoint**で、次がOpen Slide、DeckCraftのウェブ版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達するまでの時間は、3つとも僅差でした。DeckCraftがわずかに先でしたが、PowerPointのCopilotボタンの表示を待つかどうかで変わるため、勝者は決めません。DeckCraftのPDF書き出しはその後速くなりました。"
+      "h": "6090d84328b4",
+      "t": "**非常に長いプレゼンテーションのPDF作成が最も速かったのはPowerPoint**で、次がOpen Slide、DeckCraftのウェブ版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達するまでの時間は、DeckCraftとPowerPointが僅差でした。DeckCraftがわずかに先でしたが、PowerPointのCopilotボタンの表示を待たない場合、その差は勝者を決めるには小さすぎます。DeckCraftのPDF書き出しはその後速くなりました。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "DeckCraft の Mac アプリで、スライド 31 枚のプレゼンテーションを開く、複製する、保存する"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**非常に長いプレゼンテーションのPDF作成が最も速かったのはPowerPoint**で、次がOpen Slide、DeckCraftのウェブ版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達するまでの時間は、3つとも僅差でした。DeckCraftがわずかに先でしたが、PowerPointのCopilotボタンの表示を待つかどうかで変わるため、勝者は決めません。DeckCraftのPDF書き出しはその後速くなりました。"
+      "h": "6090d84328b4",
+      "t": "**非常に長いプレゼンテーションのPDF作成が最も速かったのはPowerPoint**で、次がOpen Slide、DeckCraftのウェブ版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達するまでの時間は、DeckCraftとPowerPointが僅差でした。DeckCraftがわずかに先でしたが、PowerPointのCopilotボタンの表示を待たない場合、その差は勝者を決めるには小さすぎます。DeckCraftのPDF書き出しはその後速くなりました。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",

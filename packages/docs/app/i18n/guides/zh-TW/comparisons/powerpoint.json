@@ -777,8 +777,8 @@
       "t": "**PowerPoint 將長簡報儲存為 PDF 遠比 DeckCraft 網頁版早完成。** DeckCraft 複製全部投影片快得多。兩者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。三款應用程式開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但這取決於是否要等 PowerPoint 的 Copilot 按鈕出現，所以我們不選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。DeckCraft 和 PowerPoint 開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但如果不等 PowerPoint 的 Copilot 按鈕出現，領先幅度就小到無法選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "在 DeckCraft 的 Mac 應用程式中開啟、複製和儲存一份 31 張投影片的簡報"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。三款應用程式開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但這取決於是否要等 PowerPoint 的 Copilot 按鈕出現，所以我們不選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。DeckCraft 和 PowerPoint 開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但如果不等 PowerPoint 的 Copilot 按鈕出現，領先幅度就小到無法選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",

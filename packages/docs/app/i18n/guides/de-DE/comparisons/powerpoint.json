@@ -777,8 +777,8 @@
       "t": "**PowerPoint speichert eine lange Präsentation weit früher als PDF als die Web-Edition von DeckCraft.** DeckCraft dupliziert alle Folien deutlich schneller. Beim Öffnen der Präsentation und bis zur letzten Folie brauchten beide etwa gleich lang. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen alle drei nah beieinander. DeckCraft war knapp vorn, doch das hängt davon ab, ob wir warten, bis die Copilot-Taste von PowerPoint erscheint. Deshalb nennen wir keinen Sieger. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint nah beieinander. DeckCraft war knapp vorn, doch ohne das Warten auf die Copilot-Taste von PowerPoint wird der Vorsprung zu klein, um einen Sieger zu nennen. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "Öffnen, Duplizieren und Speichern einer Präsentation mit 31 Folien in der Mac-App von DeckCraft"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen alle drei nah beieinander. DeckCraft war knapp vorn, doch das hängt davon ab, ob wir warten, bis die Copilot-Taste von PowerPoint erscheint. Deshalb nennen wir keinen Sieger. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint nah beieinander. DeckCraft war knapp vorn, doch ohne das Warten auf die Copilot-Taste von PowerPoint wird der Vorsprung zu klein, um einen Sieger zu nennen. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",

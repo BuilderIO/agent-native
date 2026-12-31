@@ -777,8 +777,8 @@
       "t": "**PowerPoint 将长演示文稿保存为 PDF 远远早于 DeckCraft 网页版完成。** DeckCraft 复制全部幻灯片快得多。两者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。DeckCraft 和 PowerPoint 打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但如果不等 PowerPoint 的 Copilot 按钮出现，领先幅度就小到无法评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,8 +813,8 @@
       "t": "在 DeckCraft 的 Mac 应用中打开、复制和保存一份 31 张幻灯片的演示文稿"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。DeckCraft 和 PowerPoint 打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但如果不等 PowerPoint 的 Copilot 按钮出现，领先幅度就小到无法评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",
