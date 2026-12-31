@@ -375,6 +375,7 @@ We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on Decemb
 - **Double-clicks:** timed from the first click instead, the letters and order are the same (Shotcut C 62.01).
 - **One job run again:** in round 4, Premiere Pro was still behind a startup dialog of its own when the click to open the project was sent, and the click missed. The next try stopped before any input because Premiere was still open. We kept both failed tries, added an untimed check that Premiere's window is up, and ran the job again.
 - **Leaving a round out:** no letter changes.
+- **Not recorded:** this run’s records hold no app version numbers and no export bitrates, so none are given here.
 - **Checking the pictures:** a second AI checker that saw no times was given each step’s frames up to the proposed end, and agreed on all 305. Because it could see which end was proposed, this mainly tests for ends that are too late.
 
 | App          | Open   | Import | Jumps  | Export | Speed      |
