@@ -2072,7 +2072,54 @@ describe("finalize-recording media serve verification", () => {
       expect.objectContaining({ status: "pending", failureReason: null }),
     );
     expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
-      expect.objectContaining({ recordingId: "rec_1", kind: "transcript" }),
+      expect.objectContaining({
+        recordingId: "rec_1",
+        kind: "transcript",
+        requireAccepted: true,
+      }),
+    );
+  });
+
+  it("records NO_AUDIO_SAVED without dispatching transcription when finalized recording has no audio", async () => {
+    mockState.existingRecording.status = "ready";
+    mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
+    mockState.existingRecording.hasAudio = false;
+    mockState.transcriptRows = [];
+    mockDeleteAppState.mockResolvedValue(undefined);
+    mockWriteAppState.mockResolvedValue(undefined);
+
+    await finalizeRecording.run({ id: "rec_1" });
+
+    expect(mockInsertValues).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec_1",
+        status: "failed",
+      }),
+    );
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "transcript" }),
+    );
+  });
+
+  it("marks the pending transcript failed when durable transcript dispatch rejects", async () => {
+    mockState.existingRecording.status = "ready";
+    mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
+    mockState.existingRecording.hasAudio = true;
+    mockState.transcriptRows = [];
+    mockDeleteAppState.mockResolvedValue(undefined);
+    mockWriteAppState.mockResolvedValue(undefined);
+    mockDispatchPostFinalizeJob.mockImplementation(async (arg: any) => {
+      if (arg?.kind === "transcript") {
+        throw new Error("Post-finalize transcript worker returned HTTP 502");
+      }
+    });
+
+    await finalizeRecording.run({ id: "rec_1" });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "failed",
+      }),
     );
   });
 

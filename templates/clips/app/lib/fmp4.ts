@@ -322,6 +322,31 @@ function detectionKey(url: string): string {
 }
 
 const SNIFF_BYTES = 4096;
+const SNIFF_TIMEOUT_MS = 3000;
+
+async function readHeadBytes(
+  res: Response,
+  maxBytes: number,
+): Promise<Uint8Array> {
+  if (!res.body || typeof res.body.getReader !== "function") {
+    return new Uint8Array(await res.arrayBuffer()).subarray(0, maxBytes);
+  }
+  const reader = res.body.getReader();
+  const out = new Uint8Array(maxBytes);
+  let filled = 0;
+  try {
+    while (filled < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done || !value) break;
+      const take = Math.min(value.byteLength, maxBytes - filled);
+      out.set(value.subarray(0, take), filled);
+      filled += take;
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return out.subarray(0, filled);
+}
 
 export async function sniffFragmentedMp4(url: string): Promise<boolean> {
   const key = detectionKey(url);
@@ -329,15 +354,21 @@ export async function sniffFragmentedMp4(url: string): Promise<boolean> {
   if (cached) return cached;
 
   const promise = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), SNIFF_TIMEOUT_MS);
     try {
       const res = await fetch(url, {
         headers: { Range: `bytes=0-${SNIFF_BYTES - 1}` },
+        signal: controller.signal,
       });
       if (!res.ok) return false;
-      const head = new Uint8Array(await res.arrayBuffer());
+      const head = await readHeadBytes(res, SNIFF_BYTES);
       return isFragmentedMp4Head(head);
     } catch {
       return false;
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
     }
   })();
 

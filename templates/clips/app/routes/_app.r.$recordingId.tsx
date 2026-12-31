@@ -131,7 +131,10 @@ import { ScreenshotStage } from "@/components/player/screenshot-stage";
 import { SettingsPanel } from "@/components/player/settings-panel";
 import { ShareRecordingPopover } from "@/components/player/share-dialog";
 import { TimestampedCommentBar } from "@/components/player/timestamped-comment-button";
-import { TranscriptPanel } from "@/components/player/transcript-panel";
+import {
+  isNoSpeechTranscriptFailure,
+  TranscriptPanel,
+} from "@/components/player/transcript-panel";
 import {
   VideoPlayer,
   type VideoPlayerHandle,
@@ -520,17 +523,38 @@ export function recordingAccessView({
   isPending,
   accessStatus,
   signedIn,
+  hasRecording = false,
 }: {
   isPending: boolean;
   accessStatus: number | undefined;
   signedIn: boolean;
+  hasRecording?: boolean;
 }): "pending" | "share" | "retry" | "page" {
   if (isPending) return "pending";
   if (accessStatus === 403 || (accessStatus === 401 && !signedIn)) {
     return "share";
   }
-  if (accessStatus === 401) return "retry";
+  if (accessStatus === 401) return hasRecording ? "page" : "retry";
   return "page";
+}
+
+export function shouldShowRecordingErrorScreen({
+  isError,
+  accessStatus,
+  hasRecording,
+}: {
+  isError: boolean;
+  accessStatus: number | undefined;
+  hasRecording: boolean;
+}): "none" | "retry" | "not_found" {
+  const permanentMissing = accessStatus === 404 || accessStatus === 410;
+  if (hasRecording) {
+    return isError && permanentMissing ? "not_found" : "none";
+  }
+  if (isError && !permanentMissing && accessStatus !== 400) {
+    return "retry";
+  }
+  return "not_found";
 }
 
 export function meta() {
@@ -1136,6 +1160,7 @@ export default function RecordingPage() {
     },
   );
 
+  const recording = playerDataQ.data?.recording;
   const playerDataAccessStatus = playerDataQ.isError
     ? (playerDataQ.error as { status?: number } | undefined)?.status
     : undefined;
@@ -1145,9 +1170,8 @@ export default function RecordingPage() {
       (playerDataAccessStatus === 401 && sessionLoading),
     accessStatus: playerDataAccessStatus,
     signedIn: Boolean(session),
+    hasRecording: Boolean(recording),
   });
-
-  const recording = playerDataQ.data?.recording;
   const hostedFailureCode = (recording as any)?.failureCode;
   const localizedHostedFailure =
     hostedFailureCode === "global_storage_cap"
@@ -1384,11 +1408,15 @@ export default function RecordingPage() {
       completeTranscriptToast(t("recordingPage.transcriptionCompleted"));
       playCompletionCue();
     } else if (transcriptStatus === "failed") {
-      failTranscriptToast(t("transcriptPanel.transcriptUnavailableTitle"), {
-        ...(transcriptFailureReason
-          ? { description: transcriptFailureReason }
-          : {}),
-      });
+      if (isNoSpeechTranscriptFailure(transcriptFailureReason)) {
+        dismissTranscriptToast();
+      } else {
+        failTranscriptToast(t("transcriptPanel.transcriptUnavailableTitle"), {
+          ...(transcriptFailureReason
+            ? { description: transcriptFailureReason }
+            : {}),
+        });
+      }
       cancelCompletionCue();
     } else {
       return;
@@ -2871,7 +2899,19 @@ export default function RecordingPage() {
     );
   }
 
-  if (accessView === "retry") {
+  const errorScreen = shouldShowRecordingErrorScreen({
+    isError: playerDataQ.isError,
+    accessStatus: playerDataAccessStatus,
+    hasRecording: Boolean(recording),
+  });
+  const isUnreadableScreenshotEdits =
+    (playerDataQ.error as Error | undefined)?.message ===
+    "CLIPS_SCREENSHOT_EDITS_UNREADABLE";
+
+  if (
+    accessView === "retry" ||
+    (errorScreen === "retry" && !isUnreadableScreenshotEdits)
+  ) {
     return (
       <Empty className="min-h-[calc(100dvh-3.5rem)] rounded-none border-0">
         <EmptyHeader>
@@ -2909,14 +2949,13 @@ export default function RecordingPage() {
     );
   }
 
-  if (playerDataQ.isError || !recording) {
+  if (errorScreen === "not_found" || (isUnreadableScreenshotEdits && !recording) || !recording) {
     return (
       <Empty className="min-h-[calc(100dvh-3.5rem)] rounded-none border-0">
         <EmptyHeader>
           <EmptyTitle>{t("recordingPage.recordingNotFound")}</EmptyTitle>
           <EmptyDescription>
-            {(playerDataQ.error as Error | undefined)?.message ===
-            "CLIPS_SCREENSHOT_EDITS_UNREADABLE"
+            {isUnreadableScreenshotEdits
               ? t("screenshot.editsUnreadable")
               : ((playerDataQ.error as Error | undefined)?.message ??
                 t("recordingPage.noAccess"))}

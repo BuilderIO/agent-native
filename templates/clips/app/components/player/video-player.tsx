@@ -1901,7 +1901,13 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
               }
             }}
             onStalled={(e) => {
-              if (!e.currentTarget.paused || playAttemptPendingRef.current) {
+              // Browsers fire `stalled` when background range prefetch pauses
+              // even while plenty of frames are already buffered; only surface
+              // buffering when the media element actually lacks future data.
+              if (
+                e.currentTarget.readyState < 3 &&
+                (!e.currentTarget.paused || playAttemptPendingRef.current)
+              ) {
                 setIsBuffering(true);
               }
             }}
