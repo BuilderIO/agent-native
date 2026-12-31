@@ -9,13 +9,14 @@ export const videoPerformance = {
   summary,
   scope: "Median of three runs per job · Mac · December 30, 2026",
   method:
-    "We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 26.3.1. Clips ran in Chrome 159 as a production build, with a local database and storage on the same Mac. The video editor in Clips is a Labs setting that is off by default, so we turned it on in Settings. For the plain export we used Cap 0.7.1’s built-in command line with its default quality and Export MP4 in Clips. We timed both until the new file was complete. For import we chose a two-minute video in the Mac’s file window and pressed Play when the button appeared. We timed until the first moving frame after Play. The first import after starting each app counts: 9.12 s in Cap and 1.25 s in Clips. The next import took 9.06 s in Cap and 1.19 s in Clips. For the third job we cut off the first five seconds and exported the remaining 15. We used a silent audio track in both apps because Clips failed to trim a video without an audio track. We reported that bug.",
+    "We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 26.3.1. For this editing test we built Clips ourselves and ran it in Chrome 159, with its database and storage on the same Mac. Getting Clips from the Store now opens our hosted version instead, where importing a video also uploads it. These times don’t cover that version, and we’re testing it now. The video editor in Clips is a Labs setting that is off by default, so we turned it on in Settings. For the plain export we used Cap 0.7.1’s built-in command line with its default quality and Export MP4 in Clips. We timed both until the new file was complete. For import we chose a two-minute video in the Mac’s file window and pressed Play when the button appeared. We timed until the first moving frame after Play. The first import after starting each app counts: 9.12 s in Cap and 1.25 s in Clips. The next import took 9.06 s in Cap and 1.19 s in Clips. For the third job we cut off the first five seconds and exported the remaining 15. We used a silent audio track in both apps because Clips failed to trim a video without an audio track. We reported that bug.",
   limits:
     "Export counts in two of the three jobs. We alternated the order after practice and used the middle time of three runs.",
   evidence: "How we timed it, and every run",
 };
 
 export const videoTrial = {
+  retiming: "retest",
   fullGroup: true,
   platform: "mac",
   scope: videoPerformance.scope,
@@ -80,6 +81,7 @@ const recordingSummary =
   "Both started recording at about the same speed. In our December 30, 2026 test of these versions, Clips had the saved recording playing sooner after Stop and reopened it sooner.";
 
 export const recordingTrial: Trial = {
+  retiming: "retest",
   apart: true,
   graded: true,
   fullGroup: true,
