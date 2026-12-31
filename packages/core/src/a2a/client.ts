@@ -835,9 +835,11 @@ export class A2AClient {
       message = { ...message, contextId, messageId };
     }
     submitted ??= await this.send(message, {
-      contextId,
-      metadata: opts?.metadata,
-      idempotencyKey: opts?.idempotencyKey,
+      ...(contextId !== undefined ? { contextId } : {}),
+      ...(opts?.metadata ? { metadata: opts.metadata } : {}),
+      ...(opts?.idempotencyKey !== undefined
+        ? { idempotencyKey: opts.idempotencyKey }
+        : {}),
       async: true,
       requestTimeoutMs: Math.min(
         requestTimeoutMs,

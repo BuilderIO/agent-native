@@ -655,6 +655,28 @@ describe("call-agent action", () => {
     expect(changedOptions.idempotencyKey).not.toBe(firstOptions.idempotencyKey);
   });
 
+  it("keeps a reply's key across turns but not across questions", async () => {
+    callAgentMock.mockResolvedValue("done");
+    const { run } = await import("./call-agent.js");
+    const answer = (questionId: string, turnId: string) =>
+      run(
+        { agent: "slides", taskId: "paused", questionId, message: "yes" },
+        { send: vi.fn(), threadId: "thread-qa", turnId },
+        "mail",
+      );
+
+    await answer("save", "turn-1");
+    await answer("save", "turn-2");
+    await answer("publish", "turn-2");
+
+    const [first, retry, next] = callAgentMock.mock.calls.map(
+      (call) => call[2]?.idempotencyKey,
+    );
+    expect(first).toMatch(/^v1:[a-f0-9]{64}$/);
+    expect(retry).toBe(first);
+    expect(next).not.toBe(first);
+  });
+
   it("gives a same-turn retry that adds files its own message key", async () => {
     callAgentMock.mockResolvedValue("done");
     const { run } = await import("./call-agent.js");
@@ -1309,8 +1331,13 @@ describe("call-agent action", () => {
         agent: "analytics",
         message: "Choose a color",
       });
-      expect(prompt).toContain('taskId="task-child" and message');
-      await run({ agent: "analytics", taskId: "task-child", message: "blue" });
+      expect(prompt).toContain('taskId="task-child", questionId="');
+      await run({
+        agent: "analytics",
+        taskId: "task-child",
+        questionId: /questionId="(\w+)"/.exec(prompt)?.[1],
+        message: "blue",
+      });
       expect(callAgentMock).toHaveBeenLastCalledWith(
         expect.any(String),
         "blue",

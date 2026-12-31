@@ -140,8 +140,17 @@ function normalizeAppHandle(value: unknown): string {
     : "";
 }
 
+function questionIdOf(task: unknown): string {
+  const { status } = task as { status: unknown };
+  return createHash("sha256")
+    .update(JSON.stringify(status))
+    .digest("hex")
+    .slice(0, 12);
+}
+
 function terminalTaskError(value: unknown): {
   canReply: boolean;
+  questionId?: string;
   state: string;
   taskId?: string;
   responseText?: string;
@@ -154,8 +163,10 @@ function terminalTaskError(value: unknown): {
   if (candidate.name !== "A2ATaskTerminalError") return null;
   const connectionProvider = connectionRequestProvider(candidate.task);
   const approval = peerApprovalRequest(candidate.task);
+  const canReply = canAnswerTask(candidate.task);
   return {
-    canReply: canAnswerTask(candidate.task),
+    canReply,
+    ...(canReply ? { questionId: questionIdOf(candidate.task) } : {}),
     ...(approval ? { approval } : {}),
     state: stringifyValue(candidate.state ?? "failed"),
     ...(typeof candidate.taskId === "string"
@@ -290,6 +301,7 @@ function inputRequiredOutcome(
   agentIdOrName: string,
   terminal: {
     canReply: boolean;
+    questionId?: string;
     taskId?: string;
     responseText?: string;
     errorCode?: string;
@@ -454,6 +466,18 @@ function buildMessageIdempotencyKey(
         ...(files.length > 0 ? { files } : {}),
       }),
     )
+    .digest("hex");
+  return `v1:${digest}`;
+}
+
+function buildReplyIdempotencyKey(
+  taskId: string,
+  questionId: string,
+  answer: string,
+  files: FilePart["file"][],
+): string {
+  const digest = createHash("sha256")
+    .update(JSON.stringify([taskId, questionId, answer, files]))
     .digest("hex");
   return `v1:${digest}`;
 }
@@ -960,7 +984,7 @@ export const tool: ActionTool = {
       message: {
         type: "string",
         description:
-          "New task request, or the user's answer with taskId when a peer explicitly requests text input. Omit for status checks and approvals.",
+          "Task request, or the answer to a peer's text question. Omit to poll or approve.",
       },
       attachments: {
         type: "array",
@@ -979,8 +1003,9 @@ export const tool: ActionTool = {
       taskId: {
         type: "string",
         description:
-          "Existing A2A task ID. Use alone to poll, or with message only to answer requested text input. For Anthropic Managed Agents approvals pass the opaque signed continuation token back exactly.",
+          "Existing task ID, or Anthropic Managed Agents approval token; pass it back exactly.",
       },
+      questionId: { type: "string", description: "From the peer's question." },
       action: {
         type: "string",
         description:
@@ -1150,14 +1175,20 @@ export async function run(
     undefined,
     polling ? undefined : targetApp,
   );
-  const idempotencyKey = message
-    ? buildMessageIdempotencyKey(
-        context?.turnId,
-        agent.url,
-        taskId ? JSON.stringify([taskId, message]) : message,
-        files,
-      )
-    : undefined;
+  const questionId = stringifyValue(args.questionId ?? "").trim();
+  if (
+    taskId &&
+    message &&
+    !questionId &&
+    agent.kind?.provider !== "anthropic-managed-agents"
+  ) {
+    return "Error: --questionId is required to answer. Call again with only --agent and --taskId to get it.";
+  }
+  const idempotencyKey = !message
+    ? undefined
+    : taskId
+      ? buildReplyIdempotencyKey(taskId, questionId, message, files)
+      : buildMessageIdempotencyKey(context?.turnId, agent.url, message, files);
 
   if (agent.kind?.provider === "anthropic-managed-agents" && action) {
     return (
@@ -1820,6 +1851,7 @@ function formatInputRequiredWaitInstruction(
   agentName: string,
   terminal: {
     canReply: boolean;
+    questionId?: string;
     taskId?: string;
     responseText?: string;
   },
@@ -1835,7 +1867,7 @@ function formatInputRequiredWaitInstruction(
   if (terminal.canReply) {
     return (
       (detail ? `${detail}\n\n` : "") +
-      `Ask the user for the requested input. After they answer, call call-agent with agent="${agentIdOrName}", taskId="${terminal.taskId}" and message containing only their answer. Do not start a new task.`
+      `Ask the user for the requested input. After they answer, call call-agent with agent="${agentIdOrName}", taskId="${terminal.taskId}", questionId="${terminal.questionId}" and message containing only their answer. Do not start a new task.`
     );
   }
   return (
