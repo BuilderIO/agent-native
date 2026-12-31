@@ -181,7 +181,8 @@ it.each(DOCS_LOCALES)(
       "For open source apps, a change to 100 or more lines",
       "in the app’s menus.",
       // oracle-change: One four-app table replaces the two extra spreadsheet tables, so no More tasks heading is left.
-      "Performance comparison",
+      // oracle-change: The one speed table is headed by the test's own title, not the generic heading of the two removed tables.
+      "Recalculating, pasting and sorting a 120,000-row workbook",
       "Methodology",
       "Recalculate after changing one rate",
       "Paste 60,000 rows",
