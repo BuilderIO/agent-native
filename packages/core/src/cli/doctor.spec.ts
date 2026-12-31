@@ -1516,12 +1516,12 @@ describe("workspace database schema uniqueness", () => {
       "apps/alpha/server/db/schema.ts":
         'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
       "apps/alpha/server/plugins/config.ts":
-        'export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n',
+        "export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n",
       "apps/beta/package.json": JSON.stringify({ name: "beta" }),
       "apps/beta/server/db/schema.ts":
         'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
       "apps/beta/server/plugins/config.ts":
-        'export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n',
+        "export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n",
     });
     const { io, out } = captureIo();
     const code = await runDoctor(["--cwd", root, "--json"], io);
