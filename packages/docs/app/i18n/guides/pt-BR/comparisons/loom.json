@@ -533,8 +533,8 @@
       "t": "Visibilidade padrão das gravações no Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "70887480b401",
-      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou. Com os ajustes de exportação que usamos, os arquivos do Clips ficaram com cerca de um terço do tamanho dos do Cap; o Cap exportou pela linha de comando."
+      "h": "522ce1b393d8",
+      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou."
     },
     "orig:loom:perf.scope": {
       "h": "1a1cd8233130",
@@ -553,8 +553,8 @@
       "t": "Mediana de cinco execuções por tarefa · Mac · 30 de dezembro de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "70887480b401",
-      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou. Com os ajustes de exportação que usamos, os arquivos do Clips ficaram com cerca de um terço do tamanho dos do Cap; o Cap exportou pela linha de comando."
+      "h": "522ce1b393d8",
+      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou."
     },
     "cmp:loom:trial.method": {
       "h": "ac2d053ec206",
@@ -573,8 +573,8 @@
       "t": "O Cap usou a própria linha de comando nas duas exportações."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "6dc470cacf26",
-      "t": "Com os ajustes de exportação que usamos, os arquivos do Clips ficaram com cerca de um terço do tamanho dos do Cap; o Cap exportou pela linha de comando. Esta comparação abrange edição e exportação com Clips e Cap. A tabela principal compara a gravação com Clips e Loom."
+      "h": "1595aa5ca102",
+      "t": "No nosso teste de 30 de dezembro, com aquele build do Clips e aqueles vídeos de teste, os arquivos exportados pelo Clips ficaram com cerca de um terço do tamanho dos do Cap. Isso não vale para o build mais novo: em um novo teste em 31 de dezembro, depois de cortar os primeiros cinco segundos, o arquivo do Clips tinha 13,2 MB e o do Cap, 11,9 MB. A imagem do Clips também ficou mais próxima da original, na única rodada que medimos. Um vídeo sem edição agora é baixado do Clips como o arquivo original, sem ser recodificado, enquanto o Cap cria um novo. Nos dois testes, o Cap exportou pela linha de comando. Esta comparação abrange edição e exportação com Clips e Cap. A tabela principal compara a gravação com Clips e Loom."
     },
     "cmp:loom:add[0].summary": {
       "h": "791c9a7cce9a",

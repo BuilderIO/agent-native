@@ -409,8 +409,8 @@
       "t": "**Wiedergabe aus dem eigenen Speicher.** Ein geschlossenes GitHub-Issue beschreibt einen Wiedergabefehler. Es wird nicht als Bewertung gezählt."
     },
     "rev:clips:perf": {
-      "h": "70887480b401",
-      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl. Mit den von uns verwendeten Exporteinstellungen waren die Dateien von Clips etwa ein Drittel so groß wie die von Cap; Cap exportierte über seine Befehlszeile."
+      "h": "522ce1b393d8",
+      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
