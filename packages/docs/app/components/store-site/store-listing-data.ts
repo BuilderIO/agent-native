@@ -15,11 +15,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   anarlog: {
     alternative: "Granola",
     overview:
-      "Take notes alongside a meeting transcript on an Apple silicon Mac running macOS 26 or later.",
+      "Record meetings without an account on an Apple silicon Mac running macOS 26 or later. Choose Apple Speech in Settings → Voice to transcribe as you take notes.\n\nTo finish setup, allow microphone access for your voice, system audio for other speakers and Accessibility for meeting controls and visible chat. If setup stalls, quit Anarlog and reopen it.\n\nDictation in other apps requires Anarlog Pro. For summaries, Anarlog offers Pro or your own API key. You can also set up a local model in Settings → Intelligence. We didn’t test local summaries.",
     features: [
       "Type notes as you record",
       "Read the transcript",
-      "Summarize a meeting",
+      "Copy the transcript into another app",
     ],
   },
   yogurt: {
