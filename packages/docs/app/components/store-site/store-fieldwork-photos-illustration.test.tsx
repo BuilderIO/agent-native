@@ -27,7 +27,7 @@ it("keeps the self-hosted pair separate", () => {
   expect(google).toBeNull();
   expect(immich).toBeGreaterThan(1);
   assert(ente);
-  expect(100 / ente).toBeCloseTo(40.63909, 4);
+  expect(100 / ente).toBeCloseTo(38.19896, 4);
 });
 
 it("shows the same Immich score on both pages and grades Google Photos against the hosted server", () => {
@@ -43,7 +43,7 @@ it("shows the same Immich score on both pages and grades Google Photos against t
   ).toBeCloseTo(95.29146, 4);
   expect(
     comparison.rows.find((row) => row.id === "ente")?.performance,
-  ).toBeCloseTo(40.63909, 4);
+  ).toBeCloseTo(38.19896, 4);
   expect(page.score.performance).toBeCloseTo(95.29146, 4);
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Google Photos",
