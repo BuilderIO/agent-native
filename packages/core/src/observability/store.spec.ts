@@ -2116,7 +2116,11 @@ async function withSharedTraceDb(
   run: (pg: Awaited<ReturnType<typeof createTestPglite>>) => Promise<void>,
 ): Promise<void> {
   const pg = await createTestPglite({ reuseEmptyBootstrap: true });
-  const capturingExecute = vi.mocked(mockDb.execute).getMockImplementation()!;
+  const mockExecute = vi.mocked(mockDb.execute);
+  const capturingExecute = mockExecute.getMockImplementation();
+  if (!capturingExecute) {
+    throw new Error("mockDb.execute has no implementation to restore");
+  }
   try {
     await pg.exec(`
       CREATE TABLE org_members (

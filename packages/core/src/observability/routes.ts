@@ -191,8 +191,13 @@ export function createObservabilityHandler() {
       parts[0] === "traces" &&
       parts[2] === "evals"
     ) {
+      const runId = parts.at(1);
+      if (runId === undefined) {
+        setResponseStatus(event, 400);
+        return { error: "Invalid trace id" };
+      }
       return getEvalsForRun(
-        decodeURIComponent(parts[1]),
+        decodeURIComponent(runId),
         await traceReadScope(event, owner),
       );
     }

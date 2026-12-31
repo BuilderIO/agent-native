@@ -36,15 +36,14 @@ function sharedRunScope(input: {
   if (input.requestedScope !== "me") return null;
   const viewer = input.viewerEmail.trim().toLowerCase();
   if (!viewer) return null;
-  if (
-    input.resolved.ownerEmails.length !== 1 ||
-    input.resolved.ownerEmails[0]!.trim().toLowerCase() !== viewer
-  ) {
+  if (input.resolved.ownerEmails.length !== 1) return null;
+  const ownerEmail = input.resolved.ownerEmails[0];
+  if (!ownerEmail || ownerEmail.trim().toLowerCase() !== viewer) {
     return null;
   }
   const shared = sharedChatThreadsSql({
     userEmail: viewer,
-    orgId: input.orgId,
+    ...(input.orgId !== undefined ? { orgId: input.orgId } : {}),
   });
   if (!shared) return null;
   return {
@@ -752,7 +751,7 @@ export async function getUsageInsights(
   );
   const readableScope = sharedRunScope({
     viewerEmail: accessInput.ownerEmail,
-    orgId: accessInput.orgId,
+    ...(accessInput.orgId !== undefined ? { orgId: accessInput.orgId } : {}),
     requestedScope,
     resolved,
     appScope,
@@ -856,7 +855,7 @@ export async function getUsageRun(
   );
   const readableScope = sharedRunScope({
     viewerEmail: accessInput.ownerEmail,
-    orgId: accessInput.orgId,
+    ...(accessInput.orgId !== undefined ? { orgId: accessInput.orgId } : {}),
     requestedScope,
     resolved,
     appScope,

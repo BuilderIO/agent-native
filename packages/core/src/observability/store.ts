@@ -219,14 +219,14 @@ export function sharedChatThreadsSql(
 
 function withTraceReadFilter(
   baseWhere: string,
-  baseArgs: any[],
+  baseArgs: unknown[],
   opts: {
     userId?: string;
     orgId?: string;
     sharedChatThreads?: SharedChatThreadReadAccess;
   },
   shared: SharedChatThreadsSql | null,
-): { where: string; args: any[] } {
+): { where: string; args: unknown[] } {
   const conditions = [baseWhere];
   const args = [...baseArgs];
   if (opts.userId != null) {

@@ -115,6 +115,12 @@ function createEvent(path: string, method = "GET") {
   };
 }
 
+function createTestHandler() {
+  return createObservabilityHandler() as unknown as (
+    event: ReturnType<typeof createEvent>,
+  ) => Promise<unknown>;
+}
+
 describe("observability routes", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -182,7 +188,7 @@ describe("observability routes", () => {
 
   it("reads shared chat traces with the active org, and without org context when absent", async () => {
     mockGetOrgContext.mockResolvedValueOnce({ orgId: "org-a", role: "member" });
-    const handler = createObservabilityHandler() as any;
+    const handler = createTestHandler();
     const shared = {
       userId: "alice@example.com",
       sharedChatThreads: {
@@ -229,7 +235,7 @@ describe("observability routes", () => {
       dataset: { id: "ds-1", name: "from-trace:run-shared" },
       eval: { name: "from-trace:run-shared", scorers: [] },
     });
-    const handler = createObservabilityHandler() as any;
+    const handler = createTestHandler();
 
     await handler(createEvent("/traces/run-shared/promote", "POST"));
 
