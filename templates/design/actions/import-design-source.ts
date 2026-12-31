@@ -40,13 +40,13 @@ const htmlContent = z
 
 interface FigFrameInput {
   content: string;
-  originalName?: string;
-  frameTitle?: string;
-  frameWidth?: number;
-  frameHeight?: number;
-  frameX?: number;
-  frameY?: number;
-  clientImportId?: string;
+  originalName?: string | undefined;
+  frameTitle?: string | undefined;
+  frameWidth?: number | undefined;
+  frameHeight?: number | undefined;
+  frameX?: number | undefined;
+  frameY?: number | undefined;
+  clientImportId?: string | undefined;
 }
 
 function ensureHtmlSize(content: string, maxBytes = MAX_HTML_IMPORT_BYTES) {
@@ -62,8 +62,8 @@ function frameContent({
   content,
   contentGzipBase64,
 }: {
-  content?: string;
-  contentGzipBase64?: string;
+  content?: string | undefined;
+  contentGzipBase64?: string | undefined;
 }): string {
   if (content !== undefined && contentGzipBase64 === undefined) return content;
   if (content === undefined && contentGzipBase64 !== undefined) {

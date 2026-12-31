@@ -370,7 +370,10 @@ describe("import-design-source fig-frame batches", () => {
       "SELECT content FROM design_files WHERE id = $1",
       [saved.files[0]?.id],
     );
-    expect(stored?.rows[0]?.content).toContain(large);
+    // Saving annotates the tags, so compare the body; a boolean keeps a
+    // failure from printing megabytes.
+    const content = String(stored?.rows[0]?.content);
+    expect(content.includes("x".repeat(3 * 1024 * 1024))).toBe(true);
   });
 
   it("refuses a compressed screen that unpacks past the .fig limit", async () => {
