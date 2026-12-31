@@ -4622,7 +4622,8 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
-    timedApart: "{{app}} 和 {{original}} 是在不同的測試中計時的，因此兩者的速度評等無法直接比較。",
+    timedApart:
+      "{{app}} 和 {{original}} 是在不同的測試中計時的，因此兩者的速度評等無法直接比較。",
     stepsOnly: "這些時間僅涵蓋所列步驟。細微差異可能來自背景活動。",
     linkedTests:
       "{{shared}} 參加了兩項測試，我們藉此把 {{extra}} 換算到與 {{other}} 測試相同的尺度上。這裡假設在那些工作上 {{extra}} 與 {{shared}} 的差距相同。",

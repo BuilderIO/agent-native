@@ -4834,8 +4834,10 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
-    timedApart: "{{app}} and {{original}} were timed in separate tests, so their speed grades can’t be compared directly.",
-    stepsOnly: "These times cover only the steps shown. Small differences may reflect background activity.",
+    timedApart:
+      "{{app}} and {{original}} were timed in separate tests, so their speed grades can’t be compared directly.",
+    stepsOnly:
+      "These times cover only the steps shown. Small differences may reflect background activity.",
     linkedTests:
       "{{shared}} ran in two tests, and we used it to put {{extra}} on the same scale as the {{other}} test. This assumes {{extra}} and {{shared}} would differ by as much on those jobs.",
     separateTests:
@@ -4871,7 +4873,8 @@ const enUS = {
   grades: {
     noScores: "These apps have no score in this comparison.",
     seeResults: "See the editing results",
-    notGradedWeighted: "Not graded: {{columns}}. This score is a weighted average of its other grades.",
+    notGradedWeighted:
+      "Not graded: {{columns}}. This score is a weighted average of its other grades.",
     app: "App",
     tableLabel: "Grades for each app",
     about: "About these grades",

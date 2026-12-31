@@ -4955,8 +4955,10 @@ const frFR = {
     sourceLink: "gratuit et open source",
   },
   speed: {
-    timedApart: "{{app}} et {{original}} ont été chronométrés dans des tests distincts : leurs notes de vitesse ne sont donc pas directement comparables.",
-    stepsOnly: "Ces temps ne couvrent que les étapes indiquées. De petits écarts peuvent venir de l’activité en arrière-plan.",
+    timedApart:
+      "{{app}} et {{original}} ont été chronométrés dans des tests distincts : leurs notes de vitesse ne sont donc pas directement comparables.",
+    stepsOnly:
+      "Ces temps ne couvrent que les étapes indiquées. De petits écarts peuvent venir de l’activité en arrière-plan.",
     linkedTests:
       "{{shared}} a participé à deux tests et nous l’avons utilisé pour placer {{extra}} sur la même échelle que le test avec {{other}}. Cela suppose que l’écart entre {{extra}} et {{shared}} serait le même sur ces tâches.",
     separateTests:
@@ -4993,7 +4995,8 @@ const frFR = {
   grades: {
     noScores: "Ces applications n’ont pas de score dans ce comparatif.",
     seeResults: "Voir les résultats d’édition",
-    notGradedWeighted: "Non noté : {{columns}}. Ce score est une moyenne pondérée des autres notes.",
+    notGradedWeighted:
+      "Non noté : {{columns}}. Ce score est une moyenne pondérée des autres notes.",
     app: "Application",
     tableLabel: "Notes pour chaque application",
     about: "À propos de ces notes",

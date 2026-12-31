@@ -4930,8 +4930,10 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
-    timedApart: "{{app}} und {{original}} wurden in getrennten Tests gemessen, daher lassen sich ihre Tempo-Noten nicht direkt vergleichen.",
-    stepsOnly: "Diese Zeiten umfassen nur die gezeigten Schritte. Kleine Unterschiede können auf Hintergrundaktivität zurückgehen.",
+    timedApart:
+      "{{app}} und {{original}} wurden in getrennten Tests gemessen, daher lassen sich ihre Tempo-Noten nicht direkt vergleichen.",
+    stepsOnly:
+      "Diese Zeiten umfassen nur die gezeigten Schritte. Kleine Unterschiede können auf Hintergrundaktivität zurückgehen.",
     linkedTests:
       "{{shared}} war in zwei Tests dabei, und darüber haben wir {{extra}} auf dieselbe Skala wie den Test mit {{other}} gebracht. Das setzt voraus, dass der Abstand zwischen {{extra}} und {{shared}} bei diesen Aufgaben gleich groß wäre.",
     separateTests:
@@ -4968,7 +4970,8 @@ const deDE = {
   grades: {
     noScores: "Diese Apps haben in diesem Vergleich keine Wertung.",
     seeResults: "Bearbeitungsergebnisse ansehen",
-    notGradedWeighted: "Nicht bewertet: {{columns}}. Diese Wertung ist ein gewichteter Durchschnitt der übrigen Noten.",
+    notGradedWeighted:
+      "Nicht bewertet: {{columns}}. Diese Wertung ist ein gewichteter Durchschnitt der übrigen Noten.",
     app: "App",
     tableLabel: "Bewertungen je App",
     about: "Zu diesen Bewertungen",

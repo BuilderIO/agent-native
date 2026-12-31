@@ -4817,8 +4817,10 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
-    timedApart: "{{app}}와(과) {{original}}은(는) 서로 다른 테스트에서 측정했으므로 속도 등급을 직접 비교할 수 없습니다.",
-    stepsOnly: "이 시간에는 표시된 단계만 포함됩니다. 작은 차이는 백그라운드 활동 때문일 수 있습니다.",
+    timedApart:
+      "{{app}}와(과) {{original}}은(는) 서로 다른 테스트에서 측정했으므로 속도 등급을 직접 비교할 수 없습니다.",
+    stepsOnly:
+      "이 시간에는 표시된 단계만 포함됩니다. 작은 차이는 백그라운드 활동 때문일 수 있습니다.",
     linkedTests:
       "{{shared}}은(는) 두 테스트에 모두 참여했고, 이를 기준으로 {{extra}}을(를) {{other}} 테스트와 같은 척도에 놓았습니다. 그 작업에서도 {{extra}}와(과) {{shared}}의 차이가 같다고 가정한 것입니다.",
     separateTests:
@@ -4855,7 +4857,8 @@ const koKR = {
   grades: {
     noScores: "이 앱들은 이 비교에서 점수가 없습니다.",
     seeResults: "편집 결과 보기",
-    notGradedWeighted: "미평가: {{columns}}. 이 점수는 나머지 등급의 가중 평균입니다.",
+    notGradedWeighted:
+      "미평가: {{columns}}. 이 점수는 나머지 등급의 가중 평균입니다.",
     app: "앱",
     tableLabel: "앱별 등급",
     about: "이 등급에 대해",

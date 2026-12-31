@@ -4920,8 +4920,10 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
-    timedApart: "{{app}} y {{original}} se cronometraron en pruebas distintas, así que sus notas de velocidad no se pueden comparar directamente.",
-    stepsOnly: "Estos tiempos solo incluyen los pasos que se muestran. Las diferencias pequeñas pueden deberse a la actividad en segundo plano.",
+    timedApart:
+      "{{app}} y {{original}} se cronometraron en pruebas distintas, así que sus notas de velocidad no se pueden comparar directamente.",
+    stepsOnly:
+      "Estos tiempos solo incluyen los pasos que se muestran. Las diferencias pequeñas pueden deberse a la actividad en segundo plano.",
     linkedTests:
       "{{shared}} participó en dos pruebas y lo usamos para poner a {{extra}} en la misma escala que la prueba con {{other}}. Esto supone que la diferencia entre {{extra}} y {{shared}} sería la misma en esas tareas.",
     separateTests:
@@ -4958,7 +4960,8 @@ const esES = {
   grades: {
     noScores: "Estas aplicaciones no tienen puntuación en esta comparación.",
     seeResults: "Ver los resultados de edición",
-    notGradedWeighted: "Sin calificar: {{columns}}. Esta puntuación es una media ponderada de sus demás calificaciones.",
+    notGradedWeighted:
+      "Sin calificar: {{columns}}. Esta puntuación es una media ponderada de sus demás calificaciones.",
     app: "App",
     tableLabel: "Notas de cada app",
     about: "Sobre estas notas",

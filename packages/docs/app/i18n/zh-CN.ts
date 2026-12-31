@@ -4606,7 +4606,8 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
-    timedApart: "{{app}} 和 {{original}} 是在不同的测试中计时的，因此两者的速度评级不能直接比较。",
+    timedApart:
+      "{{app}} 和 {{original}} 是在不同的测试中计时的，因此两者的速度评级不能直接比较。",
     stepsOnly: "这些时间只涵盖所示步骤。细微差异可能来自后台活动。",
     linkedTests:
       "{{shared}} 参加了两项测试，我们借此把 {{extra}} 换算到与 {{other}} 测试相同的标尺上。这里假设在那些任务上 {{extra}} 与 {{shared}} 的差距相同。",
