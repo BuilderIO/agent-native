@@ -705,8 +705,8 @@
       "t": "Cinco rodadas em um Mac mini com chip M4 · 31 de dezembro de 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "6bb61aeef8d3",
-      "t": "**A versão web do TextureCraft que o Get instala foi mais lenta do que o aplicativo para Mac da desenvolvedora nas três tarefas.** Gerar os mapas levou cerca de 1,5 vez mais tempo (34,6 segundos contra 22,8), criar um projeto 11 vezes mais (5,3 contra 0,49) e exportar 8 vezes mais (26,9 contra 3,3). Uma versão web anterior levava cerca de 29 vezes mais para gerar os mapas. O Painter não fez parte desta comparação."
+      "h": "006aa8d23e43",
+      "t": "**A versão web do TextureCraft que o Get instala foi mais lenta do que o aplicativo para Mac da desenvolvedora nas três tarefas.** Gerar os mapas levou cerca de 1,5 vez mais tempo, criar um projeto 11 vezes mais e exportar 8 vezes mais. Uma versão web anterior levava cerca de 29 vezes mais para gerar os mapas. O Painter não fez parte desta comparação."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "9310a026684d",

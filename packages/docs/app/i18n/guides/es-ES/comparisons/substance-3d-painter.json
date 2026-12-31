@@ -705,8 +705,8 @@
       "t": "Cinco rondas en un Mac mini con chip M4 · 31 de diciembre de 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "6bb61aeef8d3",
-      "t": "**La versión web de TextureCraft que instala Get fue más lenta que la app de Mac del desarrollador en las tres tareas.** Hornear tardó unas 1,5 veces más (34,6 segundos frente a 22,8), crear un proyecto 11 veces más (5,3 frente a 0,49) y exportar 8 veces más (26,9 frente a 3,3). Una versión web anterior tardaba unas 29 veces más en hornear. Painter no formó parte de esta comparación."
+      "h": "006aa8d23e43",
+      "t": "**La versión web de TextureCraft que instala Get fue más lenta que la app de Mac del desarrollador en las tres tareas.** Hornear tardó unas 1,5 veces más, crear un proyecto 11 veces más y exportar 8 veces más. Una versión web anterior tardaba unas 29 veces más en hornear. Painter no formó parte de esta comparación."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "9310a026684d",

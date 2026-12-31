@@ -155,7 +155,7 @@ export const substance3dPainterTrial: Trial = {
 };
 
 const webSummary =
-  "**The TextureCraft web version Get installs was slower than the maker’s Mac app at all three jobs.** Baking took about 1.5 times as long (34.6 seconds against 22.8), creating a project 11 times as long (5.3 against 0.49) and exporting 8 times as long (26.9 against 3.3). An earlier web build took about 29 times as long to bake. Painter wasn’t in this comparison.";
+  "**The TextureCraft web version Get installs was slower than the maker’s Mac app at all three jobs.** Baking took about 1.5 times as long, creating a project 11 times as long and exporting 8 times as long. An earlier web build took about 29 times as long to bake. Painter wasn’t in this comparison.";
 
 export const textureWebTrial: Trial = {
   graded: true,

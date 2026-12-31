@@ -705,8 +705,8 @@
       "t": "Fünf Durchläufe auf einem Mac mini mit M4-Chip · 31. Dezember 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "6bb61aeef8d3",
-      "t": "**Die Web-Version von TextureCraft, die Get installiert, war bei allen drei Aufgaben langsamer als die Mac-App des Entwicklers.** Das Backen dauerte rund 1,5-mal so lange (34,6 gegenüber 22,8 Sekunden), das Anlegen eines Projekts 11-mal so lange (5,3 gegenüber 0,49) und das Exportieren 8-mal so lange (26,9 gegenüber 3,3). Eine frühere Web-Version brauchte beim Backen rund 29-mal so lange. Painter war nicht Teil dieses Vergleichs."
+      "h": "006aa8d23e43",
+      "t": "**Die Web-Version von TextureCraft, die Get installiert, war bei allen drei Aufgaben langsamer als die Mac-App des Entwicklers.** Das Backen dauerte rund 1,5-mal so lange, das Anlegen eines Projekts 11-mal so lange und das Exportieren 8-mal so lange. Eine frühere Web-Version brauchte beim Backen rund 29-mal so lange. Painter war nicht Teil dieses Vergleichs."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "9310a026684d",
