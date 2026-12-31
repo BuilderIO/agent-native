@@ -409,8 +409,8 @@
       "t": "**Wiedergabe aus dem eigenen Speicher.** Ein geschlossenes GitHub-Issue beschreibt einen Wiedergabefehler. Es wird nicht als Bewertung gezählt."
     },
     "rev:clips:perf": {
-      "h": "62b0e3965c88",
-      "t": "Clips hat ein zweiminütiges Video viel schneller importiert: in 1,25 s gegenüber 9,12 s bei Cap. Wir hatten Clips den Zugriff auf die Zwischenablage bereits erlaubt. Bei neuen Nutzern fragt der Browser etwa 1,1 s nach Beginn des Imports danach, und der Import wartet auf die Antwort. Cap hat ein Video viel schneller exportiert, in 1,52 s gegenüber 12,33 s bei Clips, und eines viel schneller geschnitten und exportiert, in 1,24 s gegenüber 9,63 s. Cap wandelt das ganze Video in eine eigene Kopie um, bevor sich sein Editor öffnet, während Clips deine Datei unverändert lässt und erst beim Export eine neue MP4 erstellt. Clips erzeugte eine kleinere Datei."
+      "h": "70887480b401",
+      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl. Mit den von uns verwendeten Exporteinstellungen waren die Dateien von Clips etwa ein Drittel so groß wie die von Cap; Cap exportierte über seine Befehlszeile."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
