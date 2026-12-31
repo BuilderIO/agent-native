@@ -30,13 +30,13 @@ Milliseconds in round order. Reopening lists the second try of each round. The f
 | Emdash    | Reopen the app                     | 7308.5, 7798.3, 7867.0    |
 | Emdash    | Clone a 21,501-file project        | 10183.4, 4516.3, 4808.5   |
 
-All reopening tries, three per round. Tries marked x opened a different project and aren’t used. The try marked * is a lower bound.
+All reopening tries, three per round. Tries marked x opened a different project and aren’t used. The try marked \* is a lower bound.
 
-| App       | Round 1                  | Round 2                  | Round 3                |
-| --------- | ------------------------ | ------------------------ | ---------------------- |
-| Conductor | x6063.5, 1278.5, 4096.9  | x6246.5, 1142.3, 4142.6  | 5714.6, 2055.9, 5603.9 |
-| T3 Code   | 2470.8, 1821.6, 1789.4   | 2215.3, 1706.2, 1695.9   | 2719.8, 2687.4, 2843.9 |
-| Emdash    | 7788.0, 7308.5*, 7679.0  | 5178.4, 7798.3, 7741.8   | 5230.1, 7867.0, 7904.3 |
+| App       | Round 1                  | Round 2                 | Round 3                |
+| --------- | ------------------------ | ----------------------- | ---------------------- |
+| Conductor | x6063.5, 1278.5, 4096.9  | x6246.5, 1142.3, 4142.6 | 5714.6, 2055.9, 5603.9 |
+| T3 Code   | 2470.8, 1821.6, 1789.4   | 2215.3, 1706.2, 1695.9  | 2719.8, 2687.4, 2843.9 |
+| Emdash    | 7788.0, 7308.5\*, 7679.0 | 5178.4, 7798.3, 7741.8  | 5230.1, 7867.0, 7904.3 |
 
 ## Separate OpenCode Desktop and Conductor check
 
