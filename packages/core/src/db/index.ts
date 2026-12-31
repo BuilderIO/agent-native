@@ -1,8 +1,10 @@
-import { createGetDb } from "./create-get-db.js";
+import { createGetDb as createDbHandle } from "./create-get-db.js";
 
-export type DrizzleDb = ReturnType<typeof createGetDb>;
+export type DrizzleDb = ReturnType<typeof createDbHandle>;
 
-export { createGetDb } from "./create-get-db.js";
+export function createGetDb<T extends Record<string, unknown>>(schema: T) {
+  return createDbHandle(schema);
+}
 export {
   deferMigration,
   MIGRATION_DEFERRED,
