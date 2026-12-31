@@ -22,8 +22,12 @@ function Note({ parts: source }: { parts: Inline[] }) {
     local === english
       ? source
       : local.split(/(\[[^\]]+\]\([^)]+\))/).map((piece) => {
-          const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(piece);
-          return link ? { text: link[1], href: link[2] } : piece;
+          if (!/^\[[^\]]+\]\([^)]+\)$/.test(piece)) return piece;
+          const middle = piece.indexOf("](");
+          return {
+            text: piece.slice(1, middle),
+            href: piece.slice(middle + 2, -1),
+          };
         });
   return (
     <p className="mt-3 mb-0">
