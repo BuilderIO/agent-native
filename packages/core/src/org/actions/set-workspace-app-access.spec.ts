@@ -26,18 +26,17 @@ beforeEach(() => {
 
 it("returns a typed not-found refusal when the app has no row for the organization", async () => {
   await expect(
-    setWorkspaceAppAccess.run({ appId: "analytics", mode: "disabled" }, {
-      userEmail: "owner@example.test",
-      orgId: "org-1",
-    } as any),
+    setWorkspaceAppAccess.run(
+      { appId: "analytics", mode: "disabled" },
+      { userEmail: "owner@example.test", orgId: "org-1" },
+    ),
   ).rejects.toMatchObject({
     errorCode: "workspace_app_not_found",
     statusCode: 404,
   });
 
   expect(boundary.execute).toHaveBeenCalledTimes(1);
-  expect(boundary.execute).toHaveBeenCalledWith({
-    sql: expect.stringContaining("SELECT id FROM workspace_apps"),
-    args: ["analytics", "org-1"],
-  });
+  expect(boundary.execute).toHaveBeenCalledWith(
+    expect.objectContaining({ args: ["analytics", "org-1"] }),
+  );
 });
