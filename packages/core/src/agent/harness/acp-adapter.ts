@@ -22,6 +22,7 @@
  */
 
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { lstatSync, realpathSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { Readable, Writable } from "node:stream";
@@ -671,6 +672,75 @@ function buildAcpPermissionResponse(
   return { outcome: { outcome: "cancelled" } };
 }
 
+function acpWorkspaceEscapeError(requestedPath: string): Error {
+  return new Error(
+    `[acp-harness] Refusing file access outside the session workspace: ${requestedPath}`,
+  );
+}
+
+function fsErrorCode(error: unknown): string | undefined {
+  if (!error || typeof error !== "object" || !("code" in error))
+    return undefined;
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" ? code : undefined;
+}
+
+function isPathWithin(root: string, candidate: string): boolean {
+  const rel = path.relative(root, candidate);
+  return (
+    rel === "" ||
+    (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel))
+  );
+}
+
+/**
+ * Checks the real path of the deepest existing component of `abs` so a
+ * symlink inside the workspace cannot point reads or writes outside it.
+ * Missing workspace roots are left to the caller's file operation to fail.
+ */
+function assertAcpWorkspaceRealPath(
+  normalizedCwd: string,
+  abs: string,
+  requestedPath: string,
+): void {
+  let rootReal: string;
+  try {
+    rootReal = realpathSync(normalizedCwd);
+  } catch (error) {
+    if (fsErrorCode(error) === "ENOENT") return;
+    throw acpWorkspaceEscapeError(requestedPath);
+  }
+
+  let probe = abs;
+  for (;;) {
+    try {
+      // lstat succeeds for a dangling symlink, so the realpath below rejects it.
+      lstatSync(probe);
+      break;
+    } catch (error) {
+      const code = fsErrorCode(error);
+      if (code !== "ENOENT" && code !== "ENOTDIR") {
+        throw acpWorkspaceEscapeError(requestedPath);
+      }
+      const parent = path.dirname(probe);
+      if (parent === probe) {
+        throw acpWorkspaceEscapeError(requestedPath);
+      }
+      probe = parent;
+    }
+  }
+
+  let resolved: string;
+  try {
+    resolved = realpathSync(probe);
+  } catch {
+    throw acpWorkspaceEscapeError(requestedPath);
+  }
+  if (!isPathWithin(rootReal, resolved)) {
+    throw acpWorkspaceEscapeError(requestedPath);
+  }
+}
+
 export function resolveAcpWorkspacePath(
   cwd: string,
   requestedPath: string,
@@ -683,12 +753,13 @@ export function resolveAcpWorkspacePath(
     ? path.resolve(requestedPath)
     : path.resolve(normalizedCwd, requestedPath);
   const rel = path.relative(normalizedCwd, abs);
-  if (rel === "") return abs;
-  if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
-    throw new Error(
-      `[acp-harness] Refusing file access outside the session workspace: ${requestedPath}`,
-    );
+  if (
+    rel !== "" &&
+    (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel))
+  ) {
+    throw acpWorkspaceEscapeError(requestedPath);
   }
+  assertAcpWorkspaceRealPath(normalizedCwd, abs, requestedPath);
   return abs;
 }
 
