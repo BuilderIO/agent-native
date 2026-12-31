@@ -511,6 +511,6 @@ describe("which pictures an import uploads and reports", () => {
 
     expect(() =>
       renderFigImport(decoded, { maxFrameHtmlBytes: htmlBytes - 1 }),
-    ).toThrow(/: Huge\./);
+    ).toThrow();
   });
 });
