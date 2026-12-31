@@ -4,7 +4,7 @@ import { getDatabaseUrl } from "../../db/client.js";
 import { isDedicatedAppDbSchema } from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
-import { resolveDbScriptSchemaArg } from "./scoping.js";
+import { assertSchemaExists, resolveDbScriptSchemaArg } from "./scoping.js";
 
 interface ColumnInfo {
   name: string;
@@ -188,6 +188,7 @@ Options:
     : getDatabaseUrl("pglite:./data/pglite");
   const client = await createPostgresScriptClient(url);
   try {
+    await assertSchemaExists(client, schema);
     await inspectDatabase(client, url, schema, parsed.format);
   } finally {
     await client.end();

@@ -933,10 +933,15 @@ export function assertIdentityColumnRows(
 }
 
 export const IDENTITY_SCHEMA_COLUMNS_QUERY = sql`
-  SELECT table_schema, table_name, column_name FROM information_schema.columns
-  WHERE table_schema NOT IN ('information_schema', 'drizzle')
-    AND LEFT(table_schema, 3) <> 'pg_'
-  ORDER BY table_schema, table_name, column_name
+  SELECT c.table_schema, c.table_name, c.column_name
+  FROM information_schema.columns c
+  INNER JOIN information_schema.tables t
+    ON t.table_schema = c.table_schema
+   AND t.table_name = c.table_name
+   AND t.table_type = 'BASE TABLE'
+  WHERE c.table_schema NOT IN ('information_schema', 'drizzle')
+    AND LEFT(c.table_schema, 3) <> 'pg_'
+  ORDER BY c.table_schema, c.table_name, c.column_name
 `;
 
 /**
@@ -2197,7 +2202,16 @@ export async function rekeyIdentity(
     extractOwnedSchemasFromSettingsKeys(sweepSettingsKeys);
   const dynamicOwnerColumns = filterOwnedIdentitySchemaRows(
     await db.unsafe(
-      `SELECT table_schema, table_name, data_type, udt_name FROM information_schema.columns WHERE table_schema NOT IN ('information_schema', 'drizzle') AND LEFT(table_schema, 3) <> 'pg_' AND column_name = 'owner_email' ORDER BY table_schema, table_name`,
+      `SELECT c.table_schema, c.table_name, c.data_type, c.udt_name
+       FROM information_schema.columns c
+       INNER JOIN information_schema.tables t
+         ON t.table_schema = c.table_schema
+        AND t.table_name = c.table_name
+        AND t.table_type = 'BASE TABLE'
+       WHERE c.table_schema NOT IN ('information_schema', 'drizzle')
+         AND LEFT(c.table_schema, 3) <> 'pg_'
+         AND c.column_name = 'owner_email'
+       ORDER BY c.table_schema, c.table_name`,
     ),
     ownedSchemasForSweep,
   );

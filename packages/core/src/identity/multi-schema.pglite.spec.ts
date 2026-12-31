@@ -302,4 +302,35 @@ describe("multi-schema identity offboarding and rekeying", () => {
       ]),
     ).toThrow(/declared twice with different policies/i);
   });
+
+  it("ignores views (including public compatibility views) during identity discovery and rekey", async () => {
+    registerIdentityColumns([
+      {
+        schema: "app_crm",
+        table: "deals",
+        column: "assignee_email",
+        emailChange: "rekey",
+        offboard: "transfer",
+        reason: "Deals follow the renamed member email.",
+      },
+    ]);
+    await syncRegisteredIdentityColumns();
+    await pglite.exec(`
+      CREATE VIEW public.deals AS SELECT id, org_id, owner_email, assignee_email FROM app_crm.deals;
+      CREATE VIEW app_crm.deal_summary AS SELECT id, owner_email FROM app_crm.deals;
+    `);
+    __resetAppIdentityColumnsForTests();
+    vi.stubEnv("AGENT_NATIVE_DB_SCHEMA", "app_mail");
+
+    await rekeyIdentity(rekeyDb, "leaver@example.test", "renamed@example.test");
+
+    const deals = await pglite.query<{
+      owner_email: string;
+      assignee_email: string;
+    }>(`SELECT owner_email, assignee_email FROM app_crm.deals WHERE id = 'd1'`);
+    expect(deals.rows[0]).toEqual({
+      owner_email: "renamed@example.test",
+      assignee_email: "renamed@example.test",
+    });
+  });
 });

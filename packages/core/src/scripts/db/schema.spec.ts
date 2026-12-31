@@ -230,5 +230,14 @@ describe("db-schema", () => {
     await expect(
       dbResetDevOwner(["--to", "alice@example.com", "--schema="]),
     ).rejects.toThrow(/Missing value for --schema/);
+
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "app_nonexistent"]),
+    ).rejects.toThrow(/schema "app_nonexistent" does not exist/i);
+
+    const { default: dbCheckScoping } = await import("./check-scoping.js");
+    await expect(
+      dbCheckScoping(["--db", dbFile, "--schema", "app_nonexistent"]),
+    ).rejects.toThrow(/schema "app_nonexistent" does not exist/i);
   });
 });
