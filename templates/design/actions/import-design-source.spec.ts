@@ -2,6 +2,8 @@ import { gzipSync } from "node:zlib";
 
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { MAX_FIG_FRAME_REQUEST_BYTES } from "../shared/import-limits.js";
+
 const localDb = vi.hoisted(() => ({
   pglite: null as null | {
     query(
@@ -308,6 +310,35 @@ describe("import-design-source fig-frame batches", () => {
       context,
     );
     expect(again.deletedFileIds).toEqual([]);
+  });
+
+  it("advertises the body cap required for bounded .fig frames", () => {
+    expect(importDesignSource.maxBodyBytes).toBe(MAX_FIG_FRAME_REQUEST_BYTES);
+  });
+
+  it("rejects invalid UTF-8 in compressed .fig frame content", async () => {
+    const content = gzipSync(Buffer.from([0x3c, 0x6d, 0x61, 0x69, 0x6e, 0xff]));
+
+    await expect(
+      importDesignSource.run(
+        {
+          designId: "design-1",
+          sourceType: "fig-frame",
+          clientImportBatchId: "run-invalid-utf8",
+          frames: [
+            {
+              contentGzipBase64: content.toString("base64"),
+              clientImportId: "run-invalid-utf8:frame:0",
+            },
+          ],
+        },
+        context,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
+    expect(await fileIds()).toEqual(["existing"]);
   });
 
   it("decompresses and saves a bounded 10 MB .fig frame", async () => {

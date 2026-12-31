@@ -29,6 +29,7 @@ import {
   MAX_FIG_FRAME_HTML_BYTES,
 } from "../shared/fig-to-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
+import { MAX_FIG_FRAME_REQUEST_BYTES } from "../shared/import-limits.js";
 import { deleteDesignFilesByOperationSourcePrefix } from "./delete-file.js";
 
 const MAX_HTML_IMPORT_BYTES = MAX_FIG_FRAME_HTML_BYTES;
@@ -64,9 +65,10 @@ function frameContent(input: {
   }
   if (input.content === undefined && input.contentGzipBase64 !== undefined) {
     try {
-      return gunzipSync(Buffer.from(input.contentGzipBase64, "base64"), {
+      const bytes = gunzipSync(Buffer.from(input.contentGzipBase64, "base64"), {
         maxOutputLength: MAX_FIG_FILE_FRAME_HTML_BYTES,
-      }).toString("utf8");
+      });
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch {
       fail("Compressed .fig frame content is invalid or too large.", {
         errorCode: "invalid_fig_frame_content",
@@ -115,7 +117,10 @@ async function importFigFrames(args: {
     if (
       Buffer.byteLength(frame.content, "utf8") > MAX_FIG_FILE_FRAME_HTML_BYTES
     ) {
-      throw new Error(".fig frame HTML exceeds the import limit.");
+      fail(".fig frame HTML exceeds the import limit.", {
+        errorCode: "invalid_fig_frame_content",
+        statusCode: 400,
+      });
     }
   }
   const batchPrefix = batchId ? `fig-import:${batchId}:` : undefined;
@@ -244,7 +249,7 @@ export default defineAction({
           content: z.string().max(MAX_FIG_FILE_FRAME_HTML_BYTES).optional(),
           contentGzipBase64: z
             .string()
-            .max(MAX_UPLOAD_BYTES - 64 * 1024)
+            .max(MAX_FIG_FRAME_REQUEST_BYTES - 64 * 1024)
             .optional(),
           originalName: z.string().optional(),
           frameTitle: z.string().optional(),
@@ -261,7 +266,7 @@ export default defineAction({
     clientImportFinalBatch: z.boolean().optional(),
     abort: z.boolean().optional(),
   }),
-  maxBodyBytes: MAX_UPLOAD_BYTES,
+  maxBodyBytes: Math.max(MAX_UPLOAD_BYTES, MAX_FIG_FRAME_REQUEST_BYTES),
   needsApproval: ({ abort }, ctx) => abort === true && isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async (input, context) => {
