@@ -1021,6 +1021,12 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
   }
 });
 
+function gradeDisclosure(html: string, heading: string) {
+  const body = html.split(heading).at(1)?.split("</details>").at(0);
+  assert(body, heading);
+  return body;
+}
+
 it("gives every English comparison a table and sourced questions that start closed", async () => {
   for (const { slug, path } of alternatives) {
     const page = await loader({
@@ -1151,8 +1157,8 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
-      const about = html.split("About these grades")[1]?.split("</details>")[0];
-      assert.lengthOf(about?.match(/Only launch met the one-second/g) ?? [], 1);
+      const about = gradeDisclosure(html, "About these grades");
+      assert.lengthOf(about.match(/Only launch met the one-second/g) ?? [], 1);
       assert.include(html, "Only launch took a median of at least one second");
       assert.include(html, "while the notice was visible");
       for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
@@ -1547,12 +1553,13 @@ it.each([
       ),
     );
     expect(html).toContain(note);
-    const about = html.split(messages.grades.about)[1]?.split("</details>")[0];
     if (slug === "arc") {
-      assert.notInclude(about ?? "", "Arc stopped working on Mac and Windows");
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.notInclude(about, "Arc stopped working on Mac and Windows");
     }
     if (slug === "granola") {
-      assert.lengthOf(about?.match(/Nur der App-Start erreichte/g) ?? [], 1);
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.lengthOf(about.match(/Nur der App-Start erreichte/g) ?? [], 1);
       assert.include(html, "Nur beim Start erreichte der Median");
       assert.include(html, "während des Hinweises keinen Klick");
       for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
