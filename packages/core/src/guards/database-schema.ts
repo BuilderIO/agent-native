@@ -6,18 +6,28 @@ import {
   assertValidDbSchemaName,
   isDedicatedAppDbSchema,
 } from "../db/schema-name.js";
-import { readFileSafe, relPosix } from "./scan-utils.js";
+import { relPosix } from "./scan-utils.js";
 import type { GuardFinding, GuardResult, GuardScanOptions } from "./types.js";
 
 const SCHEMA_FILES = ["server/db/schema.ts", "drizzle/schema.ts"] as const;
 const DEFINE_APP_SCHEMA_RE =
   /\b(defineAppSchema|pgSchema)\s*\(\s*["']([^"']+)["']/;
+const DEFINE_APP_CONFIG_RE = /\bdefineAppConfig\s*\(/;
 const DATABASE_BLOCK_RE = /\bdatabase\s*:\s*\{([^}]*)\}/;
 const CONFIG_SCHEMA_LITERAL_RE = /\bschema\s*:\s*["']([^"']+)["']/;
-const CONFIG_SCHEMA_REF_RE = /\bschema\s*:\s*[A-Za-z_$][\w$]*\.schemaName\b/;
+const CONFIG_SCHEMA_REF_RE = /\bschema\s*(?::\s*[^,}\n]+|(?=[,}\s]))/;
 const TABLE_DEF_RE =
   /^\s*export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(?:(?:[A-Za-z_$][\w$]*\.)?table|[A-Za-z_$][\w$]*Table)\s*\(\s*["']([^"']+)["']\s*,\s*\{/m;
 const RUN_MIGRATIONS_RE = /\brunMigrations\s*\(/;
+
+function readOptionalFile(fullPath: string): string | null {
+  try {
+    return fs.readFileSync(fullPath, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
 
 export interface DetectedAppDatabaseSchema {
   schema: string | null;
@@ -87,7 +97,7 @@ export function detectAppDatabaseSchema(
 
   for (const rel of SCHEMA_FILES) {
     const full = path.join(root, rel);
-    const contents = readFileSafe(full);
+    const contents = readOptionalFile(full);
     if (contents === null) continue;
     schemaFile ??= rel;
     if (TABLE_DEF_RE.test(contents)) {
@@ -111,16 +121,19 @@ export function detectAppDatabaseSchema(
   }
 
   for (const full of listServerPluginFiles(root)) {
-    const contents = readFileSafe(full);
+    const contents = readOptionalFile(full);
     if (contents === null) continue;
     const rel = relPosix(root, full);
     if (path.basename(full) === "db.ts" && RUN_MIGRATIONS_RE.test(contents)) {
       hasAppTables = true;
     }
-    if (!contents.includes("defineAppConfig")) continue;
-    const blockMatch = DATABASE_BLOCK_RE.exec(contents);
+    const configCallMatch = DEFINE_APP_CONFIG_RE.exec(contents);
+    if (!configCallMatch) continue;
+    const configSlice = contents.slice(configCallMatch.index);
+    const blockMatch = DATABASE_BLOCK_RE.exec(configSlice);
     const blockBody = blockMatch?.[1];
     if (!blockMatch || blockBody === undefined) continue;
+    const blockIndex = configCallMatch.index + blockMatch.index;
     const literalMatch = CONFIG_SCHEMA_LITERAL_RE.exec(blockBody);
     const configuredSchema = literalMatch?.[1];
     if (literalMatch && configuredSchema && configSchema === null) {
@@ -129,7 +142,7 @@ export function detectAppDatabaseSchema(
       const finding = validateDeclaredSchema(
         configuredSchema,
         rel,
-        lineNumberOf(contents, blockMatch.index),
+        lineNumberOf(contents, blockIndex),
         "defineAppConfig({ database: { schema } })",
         false,
       );

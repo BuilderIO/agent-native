@@ -454,8 +454,18 @@ function runWorkspaceDoctorScan(
   const findings = reports.flatMap(({ scanRoot, report }) =>
     prefixWorkspaceFindings(report.findings, root, scanRoot),
   );
-  if (!only || only.length === 0 || only.includes("database-schema")) {
-    for (const conflict of scanWorkspaceDatabaseSchemas(root, appRoots)) {
+  if (
+    (!only || only.length === 0 || only.includes("database-schema")) &&
+    !readDoctorConfig(root).disabledGuards.includes("database-schema")
+  ) {
+    const enabledAppRoots = appRoots.filter(
+      (appRoot) =>
+        !readDoctorConfig(appRoot).disabledGuards.includes("database-schema"),
+    );
+    for (const conflict of scanWorkspaceDatabaseSchemas(
+      root,
+      enabledAppRoots,
+    )) {
       findings.push({
         guard: "database-schema",
         file: conflict.file,

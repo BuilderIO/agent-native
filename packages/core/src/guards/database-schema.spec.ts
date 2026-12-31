@@ -58,6 +58,19 @@ describe("scanDatabaseSchema", () => {
     });
     expect(scanDatabaseSchema({ root: refRoot }).findings).toEqual([]);
     expect(scanDatabaseSchema({ root: refRoot }).warnings).toEqual([]);
+
+    const shorthandRoot = makeRoot({
+      "server/db/schema.ts": [
+        'export const appSchema = defineAppSchema("app_crm");',
+        'export const deals = appSchema.table("deals", {});',
+      ].join("\n"),
+      "server/plugins/config.ts": [
+        "const unrelated = { database: { host: 'x' } };",
+        "const schema = appSchema.schemaName;",
+        "export default defineAppConfig({ database: { schema } });",
+      ].join("\n"),
+    });
+    expect(scanDatabaseSchema({ root: shorthandRoot }).findings).toEqual([]);
   });
 
   it("warns when an app defines tables without a dedicated schema even if config is set", () => {

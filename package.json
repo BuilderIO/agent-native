@@ -119,6 +119,7 @@
     "guard:no-localhost-fallback": "node scripts/guard-no-localhost-fallback.mjs",
     "guard:google-auth-redirects": "node scripts/guard-google-auth-redirects.mjs",
     "guard:db-tool-scoping": "node scripts/guard-db-tool-scoping.mjs",
+    "guard:template-table-collisions": "node scripts/guard-template-table-collisions.mjs",
     "guard:template-list": "node scripts/guard-template-list.mjs",
     "guard:netlify-private-env": "tsx scripts/guard-netlify-private-env.ts",
     "guard:netlify-release-migrations": "tsx scripts/guard-netlify-release-migrations.ts",

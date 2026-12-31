@@ -333,7 +333,13 @@ export async function checkDbToolScoping(repoRoot = REPO_ROOT) {
   const manifestDenylists = new Map();
 
   for await (const file of walk(path.join(repoRoot, "templates"))) {
-    if (!file.replaceAll("\\", "/").endsWith("/server/db/schema.ts")) continue;
+    const normalized = file.replaceAll("\\", "/");
+    if (
+      !normalized.endsWith("/server/db/schema.ts") &&
+      !normalized.endsWith("/drizzle/schema.ts")
+    ) {
+      continue;
+    }
     const template = templateNameFromSchemaPath(repoRoot, file);
     if (!template) continue;
     if (!manifestDenylists.has(template)) {

@@ -68,6 +68,7 @@ const guards = [
   "guard:no-localhost-fallback",
   "guard:google-auth-redirects",
   "guard:db-tool-scoping",
+  "guard:template-table-collisions",
   "guard:template-list",
   "guard:netlify-private-env",
   "guard:netlify-release-migrations",

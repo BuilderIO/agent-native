@@ -258,6 +258,18 @@ describe("composed table scope", () => {
       ].join("\n"),
     });
     expect(scanDbToolScoping({ root: unscopedRoot }).findings).toHaveLength(1);
+
+    const drizzleRoot = makeTempAppRoot({
+      "drizzle/schema.ts": [
+        'import { text } from "drizzle-orm/pg-core";',
+        'import { defineAppSchema } from "@agent-native/core/db/schema";',
+        'export const appSchema = defineAppSchema("app_notes");',
+        'export const notes = appSchema.table("notes", {',
+        '  id: text("id").primaryKey(),',
+        "});",
+      ].join("\n"),
+    });
+    expect(scanDbToolScoping({ root: drizzleRoot }).findings).toHaveLength(1);
     expect(
       scanDbToolScoping({ root: unscopedRoot }).findings[0].message,
     ).toMatch(/deals/);

@@ -130,8 +130,9 @@ Define tables with `appSchema.table(...)` and shares with
 required). Wire `appSchema.schemaName` into `defineAppConfig({ database: { schema: appSchema.schemaName } })`,
 `createDrizzleConfig({ schemaName: appSchema.schemaName })`, and
 `runMigrations([...], { schema: appSchema.schemaName, table })`. Legacy apps
-still in `public` migrate with `agent-native db-move-schema` and the two-deploy
-`search_path` bridge.
+still in `public` migrate with `agent-native db-move-schema`, which moves tables
+into `app_<slug>` and leaves auto-updatable compatibility views in `public`
+until qualified code finishes rolling out.
 
 #### Identity-shaped columns need a policy
 

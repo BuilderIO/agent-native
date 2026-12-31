@@ -15,17 +15,15 @@ export interface SchemaMovePlanOptions {
   tables: string[];
   ledger?: string | undefined;
   role?: string | undefined;
-  database?: string | undefined;
 }
 
 export interface SchemaMovePlan {
   from: string;
   to: string;
   tables: string[];
-  deploy1BridgeSql: string;
-  deploy2ForwardSql: string[];
+  deploy1MoveWithViewsSql: string[];
+  deploy2CleanupViewsSql: string[];
   rollbackSql: string[];
-  deploy3CleanupSql: string;
 }
 
 function quoteIdent(name: string): string {
@@ -45,7 +43,7 @@ export async function buildSchemaMovePlan(
   }
 
   const requestedTables = [...options.tables];
-  if (options.ledger?.trim()) {
+  if (options.ledger !== undefined) {
     const ledger = options.ledger.trim();
     if (!SQL_IDENTIFIER_RE.test(ledger)) {
       throw new Error(`Invalid ledger identifier: ${JSON.stringify(ledger)}`);
@@ -78,38 +76,50 @@ export async function buildSchemaMovePlan(
     }
   }
 
-  const searchPath = `"$user", public, ${quoteIdent(to)}`;
-  const deploy1BridgeSql = options.role
-    ? `ALTER ROLE ${quoteIdent(options.role)} SET search_path = ${searchPath};`
-    : options.database
-      ? `ALTER DATABASE ${quoteIdent(options.database)} SET search_path = ${searchPath};`
-      : `-- ALTER ROLE "<app_role>" SET search_path = ${searchPath};`;
-  const deploy3CleanupSql = options.role
-    ? `ALTER ROLE ${quoteIdent(options.role)} RESET search_path;`
-    : options.database
-      ? `ALTER DATABASE ${quoteIdent(options.database)} RESET search_path;`
-      : `-- ALTER ROLE "<app_role>" RESET search_path;`;
-
-  const deploy2ForwardSql = [
+  const deploy1MoveWithViewsSql = [
     `CREATE SCHEMA IF NOT EXISTS ${quoteIdent(to)};`,
+  ];
+  if (options.role) {
+    deploy1MoveWithViewsSql.push(
+      `GRANT USAGE ON SCHEMA ${quoteIdent(to)} TO ${quoteIdent(options.role)};`,
+    );
+  }
+  for (const table of tables) {
+    deploy1MoveWithViewsSql.push(
+      `ALTER TABLE ${quoteQualifiedTable(from, table)} SET SCHEMA ${quoteIdent(to)};`,
+    );
+  }
+  if (from === DEFAULT_DB_SCHEMA) {
+    for (const table of tables) {
+      deploy1MoveWithViewsSql.push(
+        `CREATE VIEW ${quoteQualifiedTable(DEFAULT_DB_SCHEMA, table)} AS SELECT * FROM ${quoteQualifiedTable(to, table)};`,
+      );
+    }
+  }
+
+  const deploy2CleanupViewsSql =
+    from === DEFAULT_DB_SCHEMA
+      ? tables.map(
+          (table) =>
+            `DROP VIEW IF EXISTS ${quoteQualifiedTable(DEFAULT_DB_SCHEMA, table)};`,
+        )
+      : [];
+
+  const rollbackSql = [
+    ...deploy2CleanupViewsSql,
     ...tables.map(
       (table) =>
-        `ALTER TABLE ${quoteQualifiedTable(from, table)} SET SCHEMA ${quoteIdent(to)};`,
+        `ALTER TABLE ${quoteQualifiedTable(to, table)} SET SCHEMA ${quoteIdent(from)};`,
     ),
   ];
-  const rollbackSql = tables.map(
-    (table) =>
-      `ALTER TABLE ${quoteQualifiedTable(to, table)} SET SCHEMA ${quoteIdent(from)};`,
-  );
 
   return {
     from,
     to,
     tables,
-    deploy1BridgeSql,
-    deploy2ForwardSql,
+    deploy1MoveWithViewsSql,
+    deploy2CleanupViewsSql,
     rollbackSql,
-    deploy3CleanupSql,
   };
 }
 
@@ -117,21 +127,31 @@ function formatPlan(plan: SchemaMovePlan, applied: boolean): string {
   const lines = [
     applied
       ? `Moved ${plan.tables.length} table(s) from "${plan.from}" to "${plan.to}".`
-      : `Dry-run plan to move ${plan.tables.length} table(s) from "${plan.from}" to "${plan.to}" (pass --apply to execute Deploy 2).`,
+      : `Dry-run plan to move ${plan.tables.length} table(s) from "${plan.from}" to "${plan.to}" (pass --apply to execute Deploy 1).`,
     "",
-    "-- Deploy 1 (run before moving tables so existing code resolves both schemas):",
-    plan.deploy1BridgeSql,
+    applied
+      ? "-- Deploy 1 (applied — moved tables with auto-updatable compatibility views):"
+      : "-- Deploy 1 (move tables and leave auto-updatable compatibility views in public):",
+    ...plan.deploy1MoveWithViewsSql,
     "",
-    applied ? "-- Deploy 2 (applied):" : "-- Deploy 2 (move tables):",
-    ...plan.deploy2ForwardSql,
-    "",
-    "-- Rollback SQL (run if you need to revert Deploy 2):",
+    "-- Rollback SQL (run if you need to revert Deploy 1):",
     ...plan.rollbackSql,
-    "",
-    "-- Deploy 3 (run after all deploys use schema-qualified code):",
-    plan.deploy3CleanupSql,
   ];
+  if (plan.deploy2CleanupViewsSql.length > 0) {
+    lines.push(
+      "",
+      "-- Deploy 2 (run after all deploys use schema-qualified code):",
+      ...plan.deploy2CleanupViewsSql,
+    );
+  }
   return lines.join("\n");
+}
+
+function requireFlagValue(flag: string, value: string | undefined): string {
+  if (value === undefined || value.trim() === "" || value.startsWith("-")) {
+    throw new Error(`Missing or empty value for ${flag}.`);
+  }
+  return value.trim();
 }
 
 function parseDbMoveSchemaArgs(args: string[]): {
@@ -142,7 +162,6 @@ function parseDbMoveSchemaArgs(args: string[]): {
   tables: string[];
   ledger?: string | undefined;
   role?: string | undefined;
-  database?: string | undefined;
   url?: string | undefined;
 } {
   let help = false;
@@ -151,7 +170,6 @@ function parseDbMoveSchemaArgs(args: string[]): {
   let to: string | undefined;
   let ledger: string | undefined;
   let role: string | undefined;
-  let database: string | undefined;
   let url: string | undefined;
   const tables: string[] = [];
 
@@ -163,44 +181,45 @@ function parseDbMoveSchemaArgs(args: string[]): {
       help = true;
     } else if (arg === "--apply") {
       apply = true;
-    } else if (arg === "--from" && next !== undefined) {
-      from = next;
+    } else if (arg === "--from") {
+      from = requireFlagValue("--from", next);
       i++;
     } else if (arg.startsWith("--from=")) {
-      from = arg.slice("--from=".length);
-    } else if (arg === "--to" && next !== undefined) {
-      to = next;
+      from = requireFlagValue("--from", arg.slice("--from=".length));
+    } else if (arg === "--to") {
+      to = requireFlagValue("--to", next);
       i++;
     } else if (arg.startsWith("--to=")) {
-      to = arg.slice("--to=".length);
-    } else if (arg === "--tables" && next !== undefined) {
-      tables.push(...next.split(","));
+      to = requireFlagValue("--to", arg.slice("--to=".length));
+    } else if (arg === "--tables") {
+      tables.push(...requireFlagValue("--tables", next).split(","));
       i++;
     } else if (arg.startsWith("--tables=")) {
-      tables.push(...arg.slice("--tables=".length).split(","));
-    } else if (arg === "--ledger" && next !== undefined) {
-      ledger = next;
+      tables.push(
+        ...requireFlagValue("--tables", arg.slice("--tables=".length)).split(
+          ",",
+        ),
+      );
+    } else if (arg === "--ledger") {
+      ledger = requireFlagValue("--ledger", next);
       i++;
     } else if (arg.startsWith("--ledger=")) {
-      ledger = arg.slice("--ledger=".length);
-    } else if (arg === "--role" && next !== undefined) {
-      role = next;
+      ledger = requireFlagValue("--ledger", arg.slice("--ledger=".length));
+    } else if (arg === "--role") {
+      role = requireFlagValue("--role", next);
       i++;
     } else if (arg.startsWith("--role=")) {
-      role = arg.slice("--role=".length);
-    } else if (arg === "--database" && next !== undefined) {
-      database = next;
-      i++;
-    } else if (arg.startsWith("--database=")) {
-      database = arg.slice("--database=".length);
-    } else if (arg === "--url" && next !== undefined) {
-      url = next;
+      role = requireFlagValue("--role", arg.slice("--role=".length));
+    } else if (arg === "--url") {
+      url = requireFlagValue("--url", next);
       i++;
     } else if (arg.startsWith("--url=")) {
-      url = arg.slice("--url=".length);
+      url = requireFlagValue("--url", arg.slice("--url=".length));
+    } else {
+      throw new Error(`Unknown option: ${arg}`);
     }
   }
-  return { help, apply, from, to, tables, ledger, role, database, url };
+  return { help, apply, from, to, tables, ledger, role, url };
 }
 
 export async function runDbMoveSchema(
@@ -210,7 +229,14 @@ export async function runDbMoveSchema(
     err: (msg) => console.error(msg),
   },
 ): Promise<number> {
-  const parsed = parseDbMoveSchemaArgs(args);
+  let parsed: ReturnType<typeof parseDbMoveSchemaArgs>;
+  try {
+    parsed = parseDbMoveSchemaArgs(args);
+  } catch (error) {
+    io.err(error instanceof Error ? error.message : String(error));
+    return 1;
+  }
+
   if (parsed.help) {
     io.log(`Usage: agent-native db-move-schema --to <app_schema> --tables <t1,t2,...> [options]
 
@@ -219,10 +245,9 @@ Options:
   --to <schema>        Target app schema (e.g. app_crm)
   --tables <list>      Comma-separated table names to move
   --ledger <name>      Also move <name> and <name>_named migration ledger tables
-  --role <name>        Role name for ALTER ROLE search_path bridge SQL
-  --database <name>    Database name for ALTER DATABASE search_path bridge SQL
+  --role <name>        Runtime role to grant USAGE on the target schema
   --url <url>          Database URL (default: DATABASE_URL_UNPOOLED or DATABASE_URL)
-  --apply              Execute Deploy 2 statements inside a single transaction
+  --apply              Execute Deploy 1 statements inside a single transaction
   --help, -h           Show this help message`);
     return 0;
   }
@@ -240,7 +265,6 @@ Options:
       tables: parsed.tables,
       ledger: parsed.ledger,
       role: parsed.role,
-      database: parsed.database,
     });
   } catch (error) {
     io.err(error instanceof Error ? error.message : String(error));
@@ -269,7 +293,7 @@ Options:
   const client = await createPostgresScriptClient(dbUrl);
   try {
     await client.begin(async (tx) => {
-      for (const stmt of plan.deploy2ForwardSql) {
+      for (const stmt of plan.deploy1MoveWithViewsSql) {
         // raw-sql-ok: validated schema and table identifiers
         await tx.unsafe(stmt);
       }

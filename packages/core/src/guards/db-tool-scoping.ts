@@ -305,7 +305,13 @@ export function scanDbToolScoping(options: DbToolScopingOptions): GuardResult {
   const seenAllowed = new Set<string>();
 
   for (const file of walk(root)) {
-    if (!file.replaceAll("\\", "/").endsWith("/server/db/schema.ts")) continue;
+    const normalized = file.replaceAll("\\", "/");
+    if (
+      !normalized.endsWith("/server/db/schema.ts") &&
+      !normalized.endsWith("/drizzle/schema.ts")
+    ) {
+      continue;
+    }
     const contents = readFileSafe(file);
     if (contents === null) continue;
     const rel = relPosix(root, file);
