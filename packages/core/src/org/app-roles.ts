@@ -78,6 +78,7 @@ export interface AppRoles<
 }
 
 const registry = new Map<string, AppRolesDescriptor<string, string>>();
+const policyRegistry = new Map<string, AppPermissionPolicy<string>>();
 
 function equalRoleDescriptors(left: unknown, right: unknown): boolean {
   const seen = new WeakMap<object, WeakSet<object>>();
@@ -128,6 +129,12 @@ export function getRegisteredAppRoles(
   appId: string,
 ): AppRolesDescriptor<string, string> | undefined {
   return registry.get(appId);
+}
+
+export function getRegisteredAppRolePolicy(
+  appId: string,
+): AppPermissionPolicy<string> | undefined {
+  return policyRegistry.get(appId);
 }
 
 export function listRegisteredAppRoles(): AppRolesDescriptor<string, string>[] {
@@ -198,6 +205,7 @@ export function defineAppRoles<
     appId,
     descriptor as unknown as AppRolesDescriptor<string, string>,
   );
+  policyRegistry.set(appId, permissionPolicy);
 
   const resolve = (caller?: AppRoleCaller) =>
     resolveAppRole(descriptor, caller);
@@ -522,6 +530,17 @@ export async function setAppMemberRole(opts: {
   });
 }
 
+function parseOverrideRolesJson(raw: unknown): string[] {
+  if (typeof raw !== "string") return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is string => typeof item === "string");
+  } catch {
+    return [];
+  }
+}
+
 export async function getAppPermissionOverrides(
   appId: string,
   orgId: string,
@@ -536,7 +555,7 @@ export async function getAppPermissionOverrides(
       return Object.fromEntries(
         rows.map((row: Record<string, unknown>) => [
           String(row.permission),
-          JSON.parse(String(row.roles_json)),
+          parseOverrideRolesJson(row.roles_json),
         ]),
       );
     },

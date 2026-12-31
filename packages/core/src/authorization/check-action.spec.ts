@@ -1,9 +1,28 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defineAction } from "../action.js";
+import { defineAppRoles } from "../org/app-roles.js";
+import { runWithRequestContext } from "../server/request-context.js";
+import { ForbiddenError } from "../sharing/errors.js";
 
 const mocks = vi.hoisted(() => ({
   checkWorkspaceAppAccess: vi.fn(),
+  validateFederated: vi.fn(),
+  resolveAccess: vi.fn(),
+  readOrgAuthzTuples: vi.fn(),
+  checkAuthz: vi.fn(),
+  dbExecute: vi.fn(),
+}));
+
+vi.mock("../db/client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../db/client.js")>()),
+  getDbExec: () => ({
+    execute: mocks.dbExecute,
+    transaction: <T>(
+      fn: (tx: { execute: typeof mocks.dbExecute }) => Promise<T>,
+    ) => fn({ execute: mocks.dbExecute }),
+  }),
+  isLocalDatabase: () => true,
 }));
 
 vi.mock("../org/workspace-app-access.js", () => ({
@@ -13,20 +32,93 @@ vi.mock("../org/workspace-app-access.js", () => ({
     "Workspace app access is temporarily unavailable.",
 }));
 
-import { checkAction, type ActionAccessConfig } from "./check-action.js";
+vi.mock("../org/federation.js", () => ({
+  validateFederatedOrganizationMembershipForCurrentRequest:
+    mocks.validateFederated,
+}));
+
+vi.mock("../sharing/access.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../sharing/access.js")>()),
+  resolveAccess: mocks.resolveAccess,
+}));
+
+vi.mock("./postgres-provider.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./postgres-provider.js")>()),
+  readOrgAuthzTuples: mocks.readOrgAuthzTuples,
+  checkAuthz: mocks.checkAuthz,
+}));
+
+import {
+  assertActionAccess,
+  checkAction,
+  type ActionAccessConfig,
+} from "./check-action.js";
+import { AuthorizationUnavailableError } from "./errors.js";
+import {
+  clearRegisteredAppPermissionsForTests,
+  defineAppPermissions,
+} from "./manifest.js";
+
+let appSeq = 0;
+const nextApp = (prefix: string) => `${prefix}-${++appSeq}`;
 
 describe("checkAction", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    clearRegisteredAppPermissionsForTests();
+    mocks.checkWorkspaceAppAccess.mockResolvedValue(true);
+    mocks.validateFederated.mockResolvedValue({ active: true, role: "member" });
+    mocks.readOrgAuthzTuples.mockResolvedValue([]);
+    mocks.checkAuthz.mockResolvedValue({ allowed: false, trace: [] });
+    mocks.dbExecute.mockResolvedValue({ rows: [] });
   });
 
-  it("allows an action with no access contract", async () => {
+  it("allows an action with no access contract or explicit public scope", async () => {
     await expect(
       checkAction(undefined, {}, { caller: "frontend" }),
     ).resolves.toEqual({
       allowed: true,
       reason: "No action access policy.",
     });
+
+    await expect(
+      checkAction({ scope: "public" }, {}, { caller: "http" }),
+    ).resolves.toEqual({
+      allowed: true,
+      reason: "Public action.",
+    });
+  });
+
+  it("enforces authenticated and scoped-in-handler scopes", async () => {
+    await expect(
+      checkAction({ scope: "authenticated" }, {}, { caller: "frontend" }),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "unauthenticated",
+    });
+
+    await expect(
+      checkAction(
+        { scope: "authenticated" },
+        {},
+        { caller: "frontend", userEmail: "a@acme.com" },
+      ),
+    ).resolves.toMatchObject({ allowed: true });
+
+    await expect(
+      checkAction({ scope: "scoped-in-handler" }, {}, { caller: "frontend" }),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "unauthenticated",
+    });
+
+    await expect(
+      checkAction(
+        { scope: "scoped-in-handler", allowUnauthenticated: true },
+        {},
+        { caller: "http" },
+      ),
+    ).resolves.toMatchObject({ allowed: true });
   });
 
   it("denies an app contract without a resolved app identity", async () => {
@@ -34,17 +126,56 @@ describe("checkAction", () => {
       checkAction({ scope: "app" }, {}, { caller: "frontend" }),
     ).resolves.toMatchObject({
       allowed: false,
+      denialCode: "missing_app_identity",
       reason: "This action has no resolved application identity.",
     });
   });
 
-  it("denies an organization contract without an authenticated member", async () => {
+  it("denies an organization contract without an active member and honors federated removal", async () => {
     await expect(
       checkAction({ scope: "org" }, {}, { caller: "frontend" }),
     ).resolves.toMatchObject({
       allowed: false,
-      reason: "The caller is not an active member of this organization.",
+      denialCode: "org_membership",
+      approver: "org_admin",
     });
+
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [{ role: "admin" }] });
+    mocks.validateFederated.mockResolvedValueOnce({
+      active: false,
+      role: null,
+    });
+    await expect(
+      checkAction(
+        { scope: "org" },
+        {},
+        { caller: "frontend", userEmail: "revoked@acme.com", orgId: "acme" },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "org_membership",
+    });
+  });
+
+  it("admits synthetic service principals for org scope", async () => {
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "svc-nightly@service.acme",
+          orgId: "acme",
+        },
+        () =>
+          checkAction(
+            { scope: "org" },
+            {},
+            {
+              caller: "a2a",
+              userEmail: "svc-nightly@service.acme",
+              orgId: "acme",
+            },
+          ),
+      ),
+    ).resolves.toMatchObject({ allowed: true });
   });
 
   it("denies a resource contract without a resource definition", async () => {
@@ -54,13 +185,14 @@ describe("checkAction", () => {
         {},
         { caller: "frontend" },
       ),
-    ).resolves.toEqual({
+    ).resolves.toMatchObject({
       allowed: false,
+      denialCode: "invalid_policy",
       reason: "This action has an invalid resource access policy.",
     });
   });
 
-  it("enforces a declarative contract before the action body", async () => {
+  it("enforces declarative contract and attaches structured errorCode/approver on ForbiddenError", async () => {
     const action = defineAction({
       description: "Needs an app identity.",
       access: { scope: "app" },
@@ -69,12 +201,28 @@ describe("checkAction", () => {
     await expect(action.run({}, { caller: "frontend" })).rejects.toThrow(
       "resolved application identity",
     );
+
+    mocks.checkWorkspaceAppAccess.mockResolvedValueOnce(false);
+    await expect(
+      assertActionAccess(
+        { scope: "app" },
+        {},
+        { caller: "http", appId: "calendar", userEmail: "u@acme.com" },
+      ),
+    ).rejects.toSatisfy(
+      (err: unknown) =>
+        err instanceof ForbiddenError &&
+        err.errorCode === "app_entitlement" &&
+        err.approver === "org_admin",
+    );
   });
 
-  it("preserves workspace access outages as retryable 503 errors", async () => {
+  it("preserves workspace access outages as typed AuthorizationUnavailableError (503)", async () => {
     mocks.checkWorkspaceAppAccess.mockResolvedValue({
       status: "unavailable",
       reason: "a2a-secret-missing",
+      upstreamStatus: 502,
+      detail: "bad gateway",
     });
 
     await expect(
@@ -87,9 +235,173 @@ describe("checkAction", () => {
           userEmail: "member@example.com",
         },
       ),
-    ).rejects.toMatchObject({
-      statusCode: 503,
-      message: "Workspace app access is temporarily unavailable.",
+    ).rejects.toSatisfy(
+      (err: unknown) =>
+        err instanceof AuthorizationUnavailableError &&
+        err.reason === "a2a-secret-missing" &&
+        err.provider === "workspace-directory" &&
+        err.upstreamStatus === 502 &&
+        err.message === "Workspace app access is temporarily unavailable.",
+    );
+  });
+
+  it("evaluates manifest permissions via checkAuthz and blocks delegated A2A admin bypass", async () => {
+    const appId = nextApp("forms");
+    defineAppPermissions({
+      appId,
+      label: "Forms",
+      allowOrgAdmins: true,
+      roles: {
+        editor: { label: "Editor" },
+      },
+      permissions: {
+        "forms.edit": { roles: ["editor"], label: "Edit forms" },
+      },
+    });
+    mocks.readOrgAuthzTuples.mockResolvedValue([
+      { object: "org:acme", relation: "admin", user: "user:admin@acme.com" },
+    ]);
+    mocks.dbExecute.mockResolvedValue({ rows: [{ role: "admin" }] });
+    mocks.validateFederated.mockResolvedValue({ active: true, role: "admin" });
+
+    // Direct org admin succeeds via allowOrgAdmins.
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "admin@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
+
+    // Delegated A2A org-member request caps role at member and cannot bypass via org admin.
+    mocks.checkAuthz.mockResolvedValueOnce({
+      allowed: true,
+      trace: [
+        `org:acme#admin via app_${appId}:acme/${appId}#org -> perm_forms_edit (ttu)`,
+      ],
+    });
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "admin@acme.com",
+          orgId: "acme",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          checkAction(
+            { scope: "app", permission: "forms.edit" },
+            {},
+            {
+              caller: "a2a",
+              appId,
+              userEmail: "admin@acme.com",
+              orgId: "acme",
+            },
+          ),
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "app_permission",
+      approver: "org_admin",
+    });
+  });
+
+  it("honors legacy defineAppRoles allowOrgAdmins, unassignedRole, and owner bypass", async () => {
+    const appId = nextApp("legacy-forms");
+    defineAppRoles(
+      {
+        appId,
+        roles: ["editor", "reviewer"] as const,
+        permissions: {
+          "forms.edit": ["editor"] as const,
+        },
+      },
+      { allowOrgAdmins: true, unassignedRole: "editor" },
+    );
+
+    // Owner bypasses missing app role when both permission + resource are set.
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "owner",
+      resource: { id: "f1", orgId: "acme" },
+    });
+    await expect(
+      checkAction(
+        {
+          scope: "app",
+          permission: "forms.edit",
+          resource: { type: "form", idFrom: "id", level: "editor" },
+        },
+        { id: "f1" },
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "owner@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, resourceRole: "owner" });
+
+    // Org admin bypasses via policyRegistry.
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [{ role: "admin" }] });
+    mocks.validateFederated.mockResolvedValueOnce({
+      active: true,
+      role: "admin",
+    });
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "admin@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, provider: "legacy" });
+
+    // Unassigned member with no assignments gets unassignedRole: "editor".
+    mocks.dbExecute
+      .mockResolvedValueOnce({ rows: [{ role: "member" }] }) // verifyOrgMembership
+      .mockResolvedValueOnce({ rows: [{ roles: [], has_assignments: false }] }) // resolveAppRole
+      .mockResolvedValueOnce({ rows: [] }); // getAppPermissionOverrides
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        { caller: "frontend", appId, userEmail: "new@acme.com", orgId: "acme" },
+      ),
+    ).resolves.toMatchObject({
+      allowed: true,
+      provider: "legacy",
+      roles: ["editor"],
+    });
+  });
+
+  it("reports resource_access denial with resource_owner approver when caller lacks resource role", async () => {
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "viewer",
+      resource: { id: "d1", orgId: "acme" },
+    });
+    await expect(
+      checkAction(
+        {
+          scope: "resource",
+          resource: { type: "deck", idFrom: "id", level: "editor" },
+        },
+        { id: "d1" },
+        { caller: "frontend", userEmail: "v@acme.com", orgId: "acme" },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "resource_access",
+      approver: "resource_owner",
+      resourceRole: "viewer",
     });
   });
 });

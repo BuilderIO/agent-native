@@ -245,7 +245,9 @@ export function buildActionAuditEvent(
     input: inputJson,
     errorCode: input.error ? errorCode(input.error) : null,
     ownerEmail: target?.ownerEmail ?? actorEmail,
-    visibility: target?.visibility ?? "private",
+    visibility:
+      target?.visibility ??
+      (status === "denied" && ctx.orgId ? "admins" : "private"),
     runId: attribution.runId ?? lineage?.runId ?? null,
     networkProtocol: attribution.networkProtocol ?? null,
     networkId: attribution.networkId ?? null,

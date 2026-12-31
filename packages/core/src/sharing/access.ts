@@ -48,6 +48,8 @@ export interface AccessContext {
   orgId?: string;
   authCapability?: string;
   federationMembershipValidated?: boolean;
+  /** Pre-resolved group IDs for the caller in `orgId`; skips JSONB array scans. */
+  resolvedGroupIds?: readonly string[];
 }
 
 export function currentAccess(): AccessContext {
@@ -327,7 +329,6 @@ export function accessFilter(
   }
 
   if (reg?.supportsGroupShares && normalizedUserEmail && orgId) {
-    const groupTable = sql.raw(workspaceUserGroupsTable());
     const federationGuard =
       ctx.federationMembershipValidated === true
         ? sql`1=1`
@@ -339,34 +340,49 @@ export function accessFilter(
                 or coalesce(trim(federation_org.identity_id), '') <> ''
               )
           )`;
-    const groupMemberPredicate = sql`exists (
-          select 1
-          from jsonb_array_elements_text(
-            workspace_group.member_emails_json::jsonb
-          ) as group_member(email)
-          where lower(group_member.email) = ${normalizedUserEmail}
-        )`;
-    clauses.push(
-      sql`exists (select 1 from ${sharesTable}
-                  where ${sharesTable.resourceId} = ${resourceTable.id}
-                    and ${sharesTable.principalType} = 'group'
-                    and ${shareRoleFilter}
-                    and exists (
-                      select 1 from ${groupTable} as workspace_group
-                      where workspace_group.id = ${sharesTable.principalId}
-                        and workspace_group.org_id = ${resourceTable.orgId}
-                        and workspace_group.org_id = ${orgId}
+    if (ctx.resolvedGroupIds !== undefined) {
+      if (ctx.resolvedGroupIds.length > 0) {
+        clauses.push(
+          sql`exists (select 1 from ${sharesTable}
+                      where ${sharesTable.resourceId} = ${resourceTable.id}
+                        and ${sharesTable.principalType} = 'group'
+                        and ${inArray(sharesTable.principalId, [...ctx.resolvedGroupIds])}
                         and ${orgMembership}
                         and ${federationGuard}
-                        and exists (
-                          select 1 from ${orgMembers} as workspace_member
-                          where workspace_member.org_id = workspace_group.org_id
-                            and lower(workspace_member.email) = ${normalizedUserEmail}
-                            and workspace_member.federation_removal_pending_at is null
-                        )
-                        and ${groupMemberPredicate}
-                    ))`,
-    );
+                        and ${shareRoleFilter})`,
+        );
+      }
+    } else {
+      const groupTable = sql.raw(workspaceUserGroupsTable());
+      const groupMemberPredicate = sql`exists (
+            select 1
+            from jsonb_array_elements_text(
+              workspace_group.member_emails_json::jsonb
+            ) as group_member(email)
+            where lower(group_member.email) = ${normalizedUserEmail}
+          )`;
+      clauses.push(
+        sql`exists (select 1 from ${sharesTable}
+                    where ${sharesTable.resourceId} = ${resourceTable.id}
+                      and ${sharesTable.principalType} = 'group'
+                      and ${shareRoleFilter}
+                      and exists (
+                        select 1 from ${groupTable} as workspace_group
+                        where workspace_group.id = ${sharesTable.principalId}
+                          and workspace_group.org_id = ${resourceTable.orgId}
+                          and workspace_group.org_id = ${orgId}
+                          and ${orgMembership}
+                          and ${federationGuard}
+                          and exists (
+                            select 1 from ${orgMembers} as workspace_member
+                            where workspace_member.org_id = workspace_group.org_id
+                              and lower(workspace_member.email) = ${normalizedUserEmail}
+                              and workspace_member.federation_removal_pending_at is null
+                          )
+                          and ${groupMemberPredicate}
+                      ))`,
+      );
+    }
   }
 
   return or(...clauses) ?? sql`1=0`;

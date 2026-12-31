@@ -2,20 +2,48 @@ import type { ActionRunContext } from "../action.js";
 import { getDbExec } from "../db/client.js";
 import {
   getAppPermissionOverrides,
+  getRegisteredAppRolePolicy,
   getRegisteredAppRoles,
   resolveAppRole,
 } from "../org/app-roles.js";
+import { validateFederatedOrganizationMembershipForCurrentRequest } from "../org/federation.js";
+import {
+  implicitServiceOrgRole,
+  parseServiceIdentityEmail,
+} from "../org/service-identity.js";
 import {
   isWorkspaceAppAccessUnavailable,
   WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccess } from "../org/workspace-app-access.js";
 import { resolveWorkspaceAccessAppId } from "../org/workspace-app-identity.js";
+import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
+import { getRequestContext } from "../server/request-context.js";
 import { ForbiddenError, resolveAccess } from "../sharing/access.js";
 import { ROLE_RANK, type ShareRole } from "../sharing/schema.js";
 import { registerActionAccessChecker } from "./action-access-runtime.js";
+import {
+  AuthorizationUnavailableError,
+  type AuthorizationApprover,
+  type AuthorizationDenialCode,
+} from "./errors.js";
+import {
+  appObjectId,
+  appPermissionRelation,
+  appTypeName,
+  getCompiledWorkspaceAuthorizationModel,
+  getRegisteredAppPermissions,
+} from "./manifest.js";
+import { formatOpenFgaObject, formatOpenFgaSubject } from "./openfga-model.js";
+import { checkAuthz, readOrgAuthzTuples } from "./postgres-provider.js";
 
-export type ActionAccessScope = "app" | "org" | "resource";
+export type ActionAccessScope =
+  | "public"
+  | "authenticated"
+  | "app"
+  | "org"
+  | "resource"
+  | "scoped-in-handler";
 export type ActionResourceAccessLevel = ShareRole | "owner";
 
 export interface ActionResourceAccess {
@@ -28,6 +56,8 @@ interface ActionAccessConfigBase {
   scope?: Exclude<ActionAccessScope, "resource">;
   permission?: string;
   resource?: ActionResourceAccess;
+  allowUnauthenticated?: boolean;
+  allowOwnerBypass?: boolean;
 }
 
 export type ActionAccessConfig =
@@ -44,6 +74,11 @@ export interface ActionAccessDecision {
   permission?: string;
   roles?: string[];
   resourceRole?: ActionResourceAccessLevel;
+  denialCode?: AuthorizationDenialCode;
+  approver?: AuthorizationApprover;
+  provider?: "postgres-openfga" | "legacy";
+  modelId?: string;
+  trace?: string[];
 }
 
 export interface ActionAccessTarget {
@@ -69,16 +104,81 @@ function valueAtPath(input: unknown, path: string): unknown {
   return current;
 }
 
-async function isOrgMember(target: ActionAccessTarget): Promise<boolean> {
-  if (!target.userEmail || !target.orgId) return false;
+interface OrgMembershipCheck {
+  isMember: boolean;
+  effectiveRole: "owner" | "admin" | "member" | null;
+}
+
+async function verifyOrgMembership(
+  target: ActionAccessTarget,
+): Promise<OrgMembershipCheck> {
+  if (!target.userEmail || !target.orgId) {
+    return { isMember: false, effectiveRole: null };
+  }
+
+  const serviceRole = implicitServiceOrgRole({
+    email: target.userEmail,
+    orgId: target.orgId,
+    requestOrgId: getRequestContext()?.orgId ?? target.orgId,
+  });
+  if (serviceRole) {
+    return { isMember: true, effectiveRole: serviceRole };
+  }
+
   const { rows } = await getDbExec().execute({
-    sql: `SELECT 1 FROM org_members
+    sql: `SELECT role FROM org_members
           WHERE org_id = ? AND LOWER(email) = LOWER(?)
             AND federation_removal_pending_at IS NULL
           LIMIT 1`,
     args: [target.orgId, target.userEmail],
   });
-  return rows.length > 0;
+  const row = rows[0] as { role?: unknown } | undefined;
+  if (!row) {
+    return { isMember: false, effectiveRole: null };
+  }
+
+  const federated =
+    await validateFederatedOrganizationMembershipForCurrentRequest({
+      orgId: target.orgId,
+      email: target.userEmail,
+    });
+  if (!federated.active) {
+    return { isMember: false, effectiveRole: null };
+  }
+
+  const effectiveRole = effectiveOrgMemberRole(
+    federated.role,
+    target.orgId,
+    target.userEmail,
+  );
+  return {
+    isMember: effectiveRole !== null,
+    effectiveRole,
+  };
+}
+
+function subjectRefForIdentity(userEmail: string, orgId: string): string {
+  const service = parseServiceIdentityEmail(userEmail);
+  if (service && service.orgId === orgId) {
+    return formatOpenFgaSubject(
+      "service_principal",
+      `${service.orgId}/${service.serviceName}`,
+    );
+  }
+  return formatOpenFgaSubject("user", userEmail.trim().toLowerCase());
+}
+
+function deny(
+  reason: string,
+  denialCode: AuthorizationDenialCode,
+  extra?: Partial<ActionAccessDecision>,
+): ActionAccessDecision {
+  return {
+    allowed: false,
+    reason,
+    denialCode,
+    ...extra,
+  };
 }
 
 export async function checkAction(
@@ -89,11 +189,15 @@ export async function checkAction(
 ): Promise<ActionAccessDecision> {
   if (!config) return { allowed: true, reason: "No action access policy." };
 
+  if (config.scope === "public") {
+    return { allowed: true, reason: "Public action." };
+  }
+
   if (config.scope === "resource" && !config.resource) {
-    return {
-      allowed: false,
-      reason: "This action has an invalid resource access policy.",
-    };
+    return deny(
+      "This action has an invalid resource access policy.",
+      "invalid_policy",
+    );
   }
 
   const identity = {
@@ -103,21 +207,38 @@ export async function checkAction(
   const appId = identity.appId;
   const permission = config.permission?.trim() || undefined;
 
+  if (config.scope === "authenticated") {
+    if (!identity.userEmail) {
+      return deny("An authenticated user is required.", "unauthenticated", {
+        appId,
+      });
+    }
+    return { allowed: true, reason: "Authenticated caller.", appId };
+  }
+
+  if (
+    config.scope === "scoped-in-handler" &&
+    !config.allowUnauthenticated &&
+    !identity.userEmail
+  ) {
+    return deny("An authenticated user is required.", "unauthenticated", {
+      appId,
+    });
+  }
+
   if (config.scope === "app" || permission) {
     if (!appId) {
-      return {
-        allowed: false,
-        reason: "This action has no resolved application identity.",
-        permission,
-      };
+      return deny(
+        "This action has no resolved application identity.",
+        "missing_app_identity",
+        { permission },
+      );
     }
     if (!identity.userEmail) {
-      return {
-        allowed: false,
-        reason: "An authenticated user is required.",
+      return deny("An authenticated user is required.", "unauthenticated", {
         appId,
         permission,
-      };
+      });
     }
     const workspaceAppId = resolveWorkspaceAccessAppId(appId);
     const appAllowed = workspaceAppId
@@ -127,82 +248,57 @@ export async function checkAction(
         })
       : true;
     if (isWorkspaceAppAccessUnavailable(appAllowed)) {
-      throw Object.assign(new Error(WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE), {
-        statusCode: 503,
-      });
+      throw new AuthorizationUnavailableError(
+        WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
+        {
+          reason: appAllowed.reason,
+          provider: "workspace-directory",
+          upstreamStatus: appAllowed.upstreamStatus,
+          detail: appAllowed.detail,
+        },
+      );
     }
     if (!appAllowed) {
-      return {
-        allowed: false,
-        reason: `The ${appId} app is not available to this organization member.`,
-        appId,
-        permission,
-      };
+      return deny(
+        `The ${appId} app is not available to this organization member.`,
+        "app_entitlement",
+        { appId, permission, approver: "org_admin" },
+      );
     }
   }
+
+  let membership: OrgMembershipCheck | undefined;
+  const getMembership = async (): Promise<OrgMembershipCheck> => {
+    membership ??= await verifyOrgMembership(identity);
+    return membership;
+  };
 
   if (config.scope === "org") {
-    if (!(await isOrgMember(identity))) {
-      return {
-        allowed: false,
-        reason: "The caller is not an active member of this organization.",
-        appId,
-        permission,
-      };
+    const check = await getMembership();
+    if (!check.isMember) {
+      return deny(
+        "The caller is not an active member of this organization.",
+        "org_membership",
+        { appId, permission, approver: "org_admin" },
+      );
     }
   }
 
-  let roles: string[] | undefined;
-  if (permission) {
-    if (!identity.orgId || !identity.userEmail) {
-      return {
-        allowed: false,
-        reason: `The ${permission} permission requires an organization member.`,
-        appId,
-        permission,
-      };
-    }
-    const descriptor = getRegisteredAppRoles(appId!);
-    if (!descriptor || !descriptor.permissions?.[permission]) {
-      return {
-        allowed: false,
-        reason: `The ${permission} permission is not declared by ${appId}.`,
-        appId,
-        permission,
-      };
-    }
-    const roleResult = await resolveAppRole(descriptor, {
-      userEmail: identity.userEmail,
-      orgId: identity.orgId,
-    });
-    roles = roleResult.status === "assigned" ? roleResult.roles : [];
-    const overrides = await getAppPermissionOverrides(appId!, identity.orgId);
-    const grants =
-      overrides[permission] ?? descriptor.permissions[permission] ?? [];
-    if (!roles.some((role) => grants.includes(role))) {
-      return {
-        allowed: false,
-        reason: `Requires the ${permission} permission in ${appId}.`,
-        appId,
-        permission,
-        roles,
-      };
-    }
-  }
-
-  let resourceRole: ActionResourceAccessLevel | undefined;
+  // Resolve resource access early when both permission and resource are declared
+  // so resource owners can act on their own items without needing an app role.
+  let preResolvedAccess: Awaited<ReturnType<typeof resolveAccess>> | undefined;
+  let resourceId: string | undefined;
   if (config.resource) {
-    const resourceId = valueAtPath(args, config.resource.idFrom);
-    if (typeof resourceId !== "string" || !resourceId.trim()) {
-      return {
-        allowed: false,
-        reason: `The action did not provide ${config.resource.idFrom} for ${config.resource.type}.`,
-        appId,
-        permission,
-        roles,
-      };
+    const rawId = valueAtPath(args, config.resource.idFrom);
+    if (typeof rawId !== "string" || !rawId.trim()) {
+      return deny(
+        `The action did not provide ${config.resource.idFrom} for ${config.resource.type}.`,
+        "invalid_policy",
+        { appId, permission },
+      );
     }
-    const access = await resolveAccess(
+    resourceId = rawId;
+    preResolvedAccess = await resolveAccess(
       config.resource.type,
       resourceId,
       {
@@ -211,18 +307,168 @@ export async function checkAction(
       },
       { skipResourceBody: true },
     );
-    const level = config.resource.level ?? "viewer";
-    if (!access || ROLE_RANK[access.role] < ROLE_RANK[level]) {
-      return {
-        allowed: false,
-        reason: `Requires ${level} access to ${config.resource.type} ${resourceId}.`,
-        appId,
-        permission,
-        roles,
-        ...(access ? { resourceRole: access.role } : {}),
-      };
+  }
+
+  const isOwnerBypass =
+    Boolean(config.resource) &&
+    config.allowOwnerBypass !== false &&
+    preResolvedAccess?.role === "owner";
+
+  let roles: string[] | undefined;
+  let provider: "postgres-openfga" | "legacy" | undefined;
+  let modelId: string | undefined;
+  let trace: string[] | undefined;
+
+  if (permission && !isOwnerBypass) {
+    if (!identity.orgId || !identity.userEmail) {
+      return deny(
+        `The ${permission} permission requires an organization member.`,
+        "org_membership",
+        { appId, permission, approver: "org_admin" },
+      );
     }
-    resourceRole = access.role;
+
+    const appRefId = appId ?? "";
+    const manifestFragment = getRegisteredAppPermissions(appRefId);
+    const hasManifestPerm = Boolean(
+      manifestFragment && permission in manifestFragment.manifest.permissions,
+    );
+    const orgMembership = await getMembership();
+
+    if (hasManifestPerm && manifestFragment) {
+      const tuples = await readOrgAuthzTuples(identity.orgId);
+      const legacyDescriptor = getRegisteredAppRoles(appRefId);
+      const useManifestEngine = tuples.length > 0 || !legacyDescriptor;
+
+      if (useManifestEngine) {
+        provider = "postgres-openfga";
+        const compiled = getCompiledWorkspaceAuthorizationModel();
+        modelId = compiled.modelId;
+        const isDelegatedA2A =
+          getRequestContext()?.a2aIdentityAssurance === "org-member";
+
+        if (
+          manifestFragment.manifest.allowOrgAdmins &&
+          !isDelegatedA2A &&
+          (orgMembership.effectiveRole === "owner" ||
+            orgMembership.effectiveRole === "admin")
+        ) {
+          trace = ["org_admin_role"];
+        } else {
+          const check = await checkAuthz(
+            identity.orgId,
+            {
+              user: subjectRefForIdentity(identity.userEmail, identity.orgId),
+              relation: appPermissionRelation(permission),
+              object: formatOpenFgaObject(
+                appTypeName(appRefId),
+                appObjectId(identity.orgId, appRefId),
+              ),
+            },
+            { model: compiled.model },
+          );
+          trace = check.trace;
+          const deniedByDelegationCap =
+            isDelegatedA2A &&
+            check.trace.some((step) => step.includes("#admin via "));
+          if (!check.allowed || deniedByDelegationCap) {
+            return deny(
+              `Requires the ${permission} permission in ${appRefId}.`,
+              "app_permission",
+              {
+                appId,
+                permission,
+                approver: "org_admin",
+                provider,
+                modelId,
+                trace: check.trace,
+              },
+            );
+          }
+        }
+      }
+    }
+
+    if (!provider) {
+      provider = "legacy";
+      const descriptor = getRegisteredAppRoles(appRefId);
+      if (!descriptor || !descriptor.permissions?.[permission]) {
+        return deny(
+          `The ${permission} permission is not declared by ${appRefId}.`,
+          "invalid_policy",
+          { appId, permission, provider },
+        );
+      }
+      const policy = getRegisteredAppRolePolicy(appRefId);
+      if (
+        policy?.allowOrgAdmins &&
+        (orgMembership.effectiveRole === "owner" ||
+          orgMembership.effectiveRole === "admin")
+      ) {
+        roles = [];
+      } else {
+        const roleResult = await resolveAppRole(descriptor, {
+          userEmail: identity.userEmail,
+          orgId: identity.orgId,
+        });
+        if (roleResult.status === "assigned") {
+          roles = roleResult.roles;
+        } else if (
+          roleResult.status === "unassigned" &&
+          policy?.unassignedRole &&
+          !roleResult.hasAssignments
+        ) {
+          roles = [policy.unassignedRole];
+        } else {
+          roles = [];
+        }
+        const overrides = await getAppPermissionOverrides(
+          appRefId,
+          identity.orgId,
+        );
+        const grants =
+          overrides[permission] ?? descriptor.permissions[permission];
+        if (!roles.some((role) => grants.includes(role))) {
+          return deny(
+            `Requires the ${permission} permission in ${appRefId}.`,
+            "app_permission",
+            {
+              appId,
+              permission,
+              roles,
+              approver: "org_admin",
+              provider,
+            },
+          );
+        }
+      }
+    }
+  }
+
+  let resourceRole: ActionResourceAccessLevel | undefined;
+  if (config.resource && resourceId) {
+    const level = config.resource.level ?? "viewer";
+    if (
+      !preResolvedAccess ||
+      ROLE_RANK[preResolvedAccess.role] < ROLE_RANK[level]
+    ) {
+      return deny(
+        `Requires ${level} access to ${config.resource.type} ${resourceId}.`,
+        "resource_access",
+        {
+          appId,
+          permission,
+          roles,
+          approver: "resource_owner",
+          provider,
+          modelId,
+          ...(preResolvedAccess
+            ? { resourceRole: preResolvedAccess.role }
+            : {}),
+        },
+      );
+    }
+    resourceRole = preResolvedAccess.role;
   }
 
   return {
@@ -232,6 +478,9 @@ export async function checkAction(
     permission,
     roles,
     resourceRole,
+    provider,
+    modelId,
+    trace,
   };
 }
 
@@ -241,7 +490,12 @@ export async function assertActionAccess(
   ctx?: ActionRunContext,
 ): Promise<ActionAccessDecision> {
   const decision = await checkAction(config, args, ctx);
-  if (!decision.allowed) throw new ForbiddenError(decision.reason);
+  if (!decision.allowed) {
+    throw new ForbiddenError(decision.reason, {
+      errorCode: decision.denialCode,
+      approver: decision.approver,
+    });
+  }
   return decision;
 }
 
