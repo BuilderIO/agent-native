@@ -586,8 +586,8 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "Wir haben Wispr Flow in einer eigenen Sitzung gemessen. Die Tabelle zeigt daher nur Handy, Hex und OpenWhispr. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“."
+      "h": "a10b93455c02",
+      "t": "Hier sind nur Handy, Hex und OpenWhispr vergleichbar. Die Zeiten für Wispr Flow stammen aus einer anderen Sitzung. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

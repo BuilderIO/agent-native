@@ -1,11 +1,12 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "We timed Wispr Flow in a separate session, so the table shows only Handy, Hex and OpenWhispr. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
+  "Only Handy, Hex and OpenWhispr are comparable here. Wispr Flow’s times come from a separate session. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,
   apart: true,
+  retiming: "retest",
   platform: "mac",
   metric: "Time from stopping dictation to seeing the text",
   scope: "Three recordings, three rounds each · Mac · December 27, 2026",

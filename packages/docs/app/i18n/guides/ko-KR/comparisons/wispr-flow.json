@@ -586,8 +586,8 @@
       "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "Wispr Flow는 별도로 시간을 측정했으므로 표에는 Handy, Hex, OpenWhispr만 표시합니다. 정원을 묘사하는 테스트 세 번 모두 OpenWhispr는 “overlooking the water”를 “overlooking theoking the water”로 적었습니다."
+      "h": "a10b93455c02",
+      "t": "여기서는 Handy, Hex, OpenWhispr만 비교할 수 있습니다. Wispr Flow의 시간은 별도 세션에서 측정한 값입니다. 정원을 묘사하는 테스트 세 번 모두 OpenWhispr는 “overlooking the water”를 “overlooking theoking the water”로 적었습니다."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

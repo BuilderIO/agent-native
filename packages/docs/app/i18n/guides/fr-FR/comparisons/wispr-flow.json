@@ -586,8 +586,8 @@
       "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "Nous avons chronométré Wispr Flow lors d’une séance distincte. Seuls Handy, Hex et OpenWhispr figurent donc dans le tableau. Lors des trois essais sur le jardin, OpenWhispr a écrit « overlooking theoking the water » au lieu de « overlooking the water »."
+      "h": "a10b93455c02",
+      "t": "Seuls Handy, Hex et OpenWhispr sont comparables ici. Les temps de Wispr Flow proviennent d’une autre séance. Lors des trois essais sur le jardin, OpenWhispr a écrit « overlooking theoking the water » au lieu de « overlooking the water »."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

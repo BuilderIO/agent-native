@@ -586,8 +586,8 @@
       "t": "الوقت من إيقاف الإملاء إلى ظهور النص"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "قسنا وقت Wispr Flow في جلسة منفصلة، لذا يقتصر الجدول على Handy وHex وOpenWhispr. في اختبارات وصف الحديقة الثلاثة كتب OpenWhispr عبارة «overlooking theoking the water» بدلًا من «overlooking the water»."
+      "h": "a10b93455c02",
+      "t": "تقتصر المقارنة هنا على Handy وHex وOpenWhispr. أما أوقات Wispr Flow فمن جلسة أخرى. في اختبارات وصف الحديقة الثلاثة كتب OpenWhispr عبارة «overlooking theoking the water» بدلًا من «overlooking the water»."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

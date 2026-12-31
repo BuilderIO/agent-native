@@ -586,8 +586,8 @@
       "t": "从停止听写到看到文字的时间"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "我们在另一次测试中单独测量了 Wispr Flow 的速度，因此表中只列出 Handy、Hex 和 OpenWhispr。在三次花园描述测试中，OpenWhispr 都把“overlooking the water”写成了“overlooking theoking the water”。"
+      "h": "a10b93455c02",
+      "t": "这里只能比较 Handy、Hex 和 OpenWhispr。Wispr Flow 的用时来自另一次测试。在三次花园描述测试中，OpenWhispr 都把“overlooking the water”写成了“overlooking theoking the water”。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

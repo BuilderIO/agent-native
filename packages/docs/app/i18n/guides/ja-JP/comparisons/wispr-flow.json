@@ -586,8 +586,8 @@
       "t": "音声入力を止めてからテキストが表示されるまでの時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "06ee24a2a49a",
-      "t": "Wispr Flow は別の回に測定したため、表には Handy、Hex、OpenWhispr のみを掲載しています。庭の描写を使った 3 回のテストすべてで、OpenWhispr は「overlooking the water」を「overlooking theoking the water」と書き起こしました。"
+      "h": "a10b93455c02",
+      "t": "ここで比較できるのは Handy、Hex、OpenWhispr のみです。Wispr Flow の測定時間は別の回のものです。庭の描写を使った 3 回のテストすべてで、OpenWhispr は「overlooking the water」を「overlooking theoking the water」と書き起こしました。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
