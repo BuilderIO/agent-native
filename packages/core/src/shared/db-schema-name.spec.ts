@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { DEFAULT_DB_SCHEMA as DB_BARREL_DEFAULT_SCHEMA } from "../db/schema-name.js";
 import {
   assertValidAppDbSchemaName,
   assertValidDbSchemaName,
@@ -9,11 +10,12 @@ import {
   isValidAppDbSchemaName,
   isValidDbSchemaName,
   quoteQualifiedTable,
-} from "./schema-name.js";
+} from "./db-schema-name.js";
 
 describe("schema-name", () => {
   it("validates database schema names including public", () => {
     expect(DEFAULT_DB_SCHEMA).toBe("public");
+    expect(DB_BARREL_DEFAULT_SCHEMA).toBe(DEFAULT_DB_SCHEMA);
     expect(isValidDbSchemaName("public")).toBe(true);
     expect(isValidDbSchemaName("app_forms")).toBe(true);
     expect(isValidDbSchemaName("a")).toBe(true);

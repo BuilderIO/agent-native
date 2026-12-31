@@ -90,6 +90,9 @@ Options:
   --help            Show this help message`);
     return;
   }
+  if (parsed.schema === "true") {
+    throw new Error("Missing value for --schema <name>.");
+  }
   const schema = assertValidDbSchemaName(
     (parsed.schema || "").trim() || getAppConfig().database.schema,
   );

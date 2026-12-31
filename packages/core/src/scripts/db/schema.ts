@@ -88,7 +88,7 @@ async function inspectDatabase(
           AND tc.table_schema = kcu.table_schema
          JOIN information_schema.constraint_column_usage ccu
            ON tc.constraint_name = ccu.constraint_name
-          AND tc.table_schema = ccu.table_schema
+          AND tc.constraint_schema = ccu.constraint_schema
         WHERE tc.table_schema = $1
           AND tc.table_name = $2
           AND tc.constraint_type = 'FOREIGN KEY'`,
@@ -184,6 +184,9 @@ Options:
   --format json   Output as JSON instead of human-readable text
   --help          Show this help message`);
     return;
+  }
+  if (parsed.schema === "true") {
+    throw new Error("Missing value for --schema <name>.");
   }
   const schema = assertValidDbSchemaName(
     (parsed.schema || "").trim() || getAppConfig().database.schema,

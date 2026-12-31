@@ -69,8 +69,19 @@ const SYSTEM_CATALOG_TOKENS = new Set([
   "pg_shadow",
 ]);
 
+const APP_SENSITIVE_TABLES = new Set([
+  // App-defined (templates/analytics): its actions enforce migrator and claim-token ownership raw SQL would bypass.
+  "bi_migration_external_dashboards",
+]);
+
+const DEDICATED_SCHEMA_SENSITIVE_TABLES = new Set([
+  ...SYSTEM_CATALOG_TOKENS,
+  ...APP_SENSITIVE_TABLES,
+]);
+
 const SENSITIVE_FRAMEWORK_TABLES = new Set([
   ...SYSTEM_CATALOG_TOKENS,
+  ...APP_SENSITIVE_TABLES,
   "app_secrets",
   "custom_api_providers",
   "vault_secrets",
@@ -102,8 +113,6 @@ const SENSITIVE_FRAMEWORK_TABLES = new Set([
   "agent_trace_summaries",
   "agent_feedback",
   "agent_instruction_updates",
-  // App-defined (templates/analytics): its actions enforce migrator and claim-token ownership raw SQL would bypass.
-  "bi_migration_external_dashboards",
 ]);
 
 function sensitiveVerb(operation: "read" | "write" | "patch"): string {
@@ -123,7 +132,7 @@ function assertNoSensitiveFrameworkTableTokens(
   // verifyAgentPostgresResolution blocks schema-qualified references to public.
   // Keep catalog tokens blocked while allowing app tables like `accounts`.
   const blocked = isDedicatedAppDbSchema(schema)
-    ? SYSTEM_CATALOG_TOKENS
+    ? DEDICATED_SCHEMA_SENSITIVE_TABLES
     : SENSITIVE_FRAMEWORK_TABLES;
   for (const token of tokens) {
     if (!isName(token)) continue;

@@ -419,6 +419,38 @@ describe("dedicated app schema sensitivity rules", () => {
       ),
     ).toThrow(/Sensitive framework table "pg_class"/);
     expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM bi_migration_external_dashboards",
+        "read",
+        "app_crm",
+      ),
+    ).toThrow(/Sensitive framework table "bi_migration_external_dashboards"/);
+    for (const token of [
+      "pg_catalog",
+      "information_schema",
+      "pg_proc",
+      "pg_namespace",
+      "pg_user",
+      "pg_roles",
+      "pg_authid",
+      "pg_shadow",
+    ]) {
+      expect(() =>
+        assertNoSensitiveFrameworkTables(
+          `SELECT * FROM ${token}`,
+          "read",
+          "app_crm",
+        ),
+      ).toThrow(new RegExp(`Sensitive framework table "${token}"`));
+    }
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM users",
+        "read",
+        "app_crm",
+      ),
+    ).not.toThrow();
+    expect(() =>
       readRawDbReadStatement("SELECT * FROM public.accounts"),
     ).toThrow(/schema/i);
   });

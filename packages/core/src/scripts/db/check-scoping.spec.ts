@@ -212,5 +212,9 @@ describe("db-check-scoping", () => {
     expect(Object.keys(byTable).sort()).toEqual(["deals", "resources"]);
     expect(byTable.resources.issues).toEqual(["missing owner_email column"]);
     expect(byTable.deals.issues).toEqual([]);
+
+    await expect(runCheck(["--schema", "--format", "json"])).rejects.toThrow(
+      /Missing value for --schema/,
+    );
   });
 });

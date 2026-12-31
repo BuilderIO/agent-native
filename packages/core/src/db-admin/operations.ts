@@ -283,7 +283,7 @@ async function getTableSchemaPostgres(
             AND tc.table_schema = kcu.table_schema
           JOIN information_schema.constraint_column_usage ccu
             ON tc.constraint_name = ccu.constraint_name
-            AND tc.table_schema = ccu.table_schema
+            AND tc.constraint_schema = ccu.constraint_schema
           WHERE tc.table_name = ?
             AND tc.table_schema = ?
             AND tc.constraint_type = 'FOREIGN KEY'`,

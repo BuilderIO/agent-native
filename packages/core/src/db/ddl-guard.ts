@@ -558,10 +558,7 @@ async function dropInvalidIndex(
     args: [schema, indexName],
   });
   if (rows.length === 0) return;
-  const qualifiedIndex =
-    schema !== DEFAULT_DB_SCHEMA
-      ? `"${schema}"."${indexName}"`
-      : `"${indexName}"`;
+  const qualifiedIndex = `"${schema}"."${indexName}"`;
   console.warn(
     `[db] dropping INVALID index ${qualifiedIndex} so it can be rebuilt; ` +
       `a previous CREATE INDEX left it unusable.`,
