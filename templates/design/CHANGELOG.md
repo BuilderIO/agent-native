@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-30
+
+### Fixed
+
+- Importing a .fig file now brings in the pictures stored inside it, keeps far more very detailed screens, and names every screen it has to skip.
+
 ## 2026-12-28
 
 ### Improved
@@ -2172,26 +2178,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Changed
 
 - Creative Context is now in Labs and off by default
-
-## 2026-09-13
-
-### Improved
-
-- Screen layout, style edits, keyboard shortcuts, and edits to AI-generated designs work more reliably through undo and reload
-
-### Fixed
-
-- Connect Code imports explain when a design-system name is already in use
-- Design captures are visible only to editors
-- Design generation no longer stays active when a completion event is lost
-- Design MCP servers now render screen exports as PNGs
-- Design screen exports work without system-installed Chrome
-- Fixed screen exports for designs shared with viewers
-- Source-file actions return not-found when a design is missing or inaccessible
-- Undo works immediately after editing a size field in the inspector
-
-### Security
-
-- Public Design links no longer expose captured state data
 
 For the full list of updates, see the [changelog folder](./changelog/).

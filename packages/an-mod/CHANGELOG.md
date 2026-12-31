@@ -1,5 +1,21 @@
 # an-mod
 
+## 0.2.11
+
+### Patch Changes
+
+- 15dadb0: Update Anarlog for Apple silicon to 2.0.23. Opening a meeting link no longer starts recording. Click Record after joining and Stop when you finish.
+- 9228888: Show Thread Notifications, PDF page order, Darkroom theme and Clean cutout in the Store. Check that source mods for public apps have listings, icons and preview images when generating the catalog.
+- 3686a69: Link Thread Compaction Mode to its T3 Code Store page and include it in the shared mod order.
+- Release all public npm packages with a patch version bump.
+- e116656: Add PhotoCraft Turbo to the offline catalog for faster PSD import, PNG export and bicubic resizing.
+- Updated dependencies [15dadb0]
+- Updated dependencies [9228888]
+- Updated dependencies [3686a69]
+- Updated dependencies
+- Updated dependencies [e116656]
+  - @agent-native/mod@0.2.11
+
 ## 0.2.10
 
 ### Patch Changes
