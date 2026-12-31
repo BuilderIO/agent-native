@@ -33,13 +33,16 @@ import { runWithRequestContext } from "../server/request-context.js";
 import { ForbiddenError } from "../sharing/access.js";
 import {
   defineAppRoles,
+  getAppPermissionOverrides,
   resolveAppRole,
   listAppMemberRoles,
   setAppMemberRole,
   setAppMemberRoles,
+  setAppPermissionRoles,
   getRegisteredAppRoles,
   listRegisteredAppRoles,
 } from "./app-roles.js";
+import { invalidateMemberOrgCaches } from "./request-org-cache.js";
 
 const CALLER = { userEmail: "ae@acme.com", orgId: "org1" };
 
@@ -59,6 +62,7 @@ const joinRow = (...roles: string[]) => ({ rows: [{ roles }] });
 describe("app roles", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invalidateMemberOrgCaches();
     mockExecute.mockResolvedValue({ rows: [] });
     mockGetRequestUserEmail.mockReturnValue(undefined);
     mockGetRequestOrgId.mockReturnValue(undefined);
@@ -253,6 +257,7 @@ describe("app roles", () => {
       await expect(
         access.assertPermission(["approve"], CALLER),
       ).resolves.toBeUndefined();
+      invalidateMemberOrgCaches();
       mockExecute.mockResolvedValueOnce(joinRow("member"));
       mockExecute.mockResolvedValueOnce({ rows: [] });
       await expect(
@@ -291,6 +296,7 @@ describe("app roles", () => {
     it("does not apply the fallback to an explicit reviewer or a retired role", async () => {
       const access = compatibleAccess();
       for (const role of ["reviewer", "retired"]) {
+        invalidateMemberOrgCaches();
         mockExecute
           .mockResolvedValueOnce(joinRow(role))
           .mockResolvedValueOnce({ rows: [] });
@@ -893,6 +899,40 @@ describe("app roles", () => {
         roles: ["coach-admin"],
         orgId: "org1",
       });
+    });
+  });
+
+  describe("permission override cache", () => {
+    it("caches getAppPermissionOverrides and invalidates on setAppPermissionRoles", async () => {
+      mockExecute
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              permission: "forms.edit",
+              roles_json: JSON.stringify(["editor"]),
+            },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rows: [] });
+
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({
+        "forms.edit": ["editor"],
+      });
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({
+        "forms.edit": ["editor"],
+      });
+      expect(mockExecute).toHaveBeenCalledTimes(1);
+
+      await setAppPermissionRoles({
+        appId: "forms",
+        orgId: "org1",
+        permission: "forms.edit",
+        roles: null,
+        updatedBy: "admin@acme.com",
+      });
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({});
+      expect(mockExecute).toHaveBeenCalledTimes(3);
     });
   });
 
