@@ -1,152 +1,25 @@
 import type { Trial } from "../store-fieldwork";
 
-const univerSummary =
-  "**GridCraft was faster than Univer Sheets at all three jobs on a Mac**: recalculating, pasting and sorting.";
-const univerMethod =
-  "On December 30, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. Each clock started just before the command and stopped when every result cell on screen showed its new value. We checked every result. Univer Sheets was still working out formulas when its paste clock stopped, so a finished paste takes at least this long. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
-
-export const univerGridcraftMacTrial: Trial = {
-  retiming: "spreadsheet",
-  graded: true,
-  apart: true,
-  fullGroup: true,
-  platform: "mac",
-  linkThrough: "GridCraft",
-  summary: univerSummary,
-  method: univerMethod,
-  scope: "Median of three rounds per job · Mac · December 30, 2026",
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/univer-gridcraft-mac.md",
-  images: [],
-  runs: [
-    {
-      app: "Univer Sheets",
-      tasks: [
-        {
-          task: "Recalculate after changing one rate",
-          ms: [11360, 11395, 11344],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Paste 60,000 rows",
-          ms: [31775, 31999, 31792],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Sort by three columns",
-          ms: [27946, 27419, 28063],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "GridCraft",
-      tasks: [
-        {
-          task: "Recalculate after changing one rate",
-          ms: [2085, 2081, 2102],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Paste 60,000 rows",
-          ms: [3057, 3280, 3214],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Sort by three columns",
-          ms: [4976, 5052, 5075],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-  ],
-};
-
-const calcSummary =
-  "**LibreOffice Calc recalculated and pasted far sooner than GridCraft’s web edition on a Mac.**";
-
-export const calcGridcraftMacTrial: Trial = {
-  retiming: "spreadsheet",
-  graded: true,
-  apart: true,
-  fullGroup: true,
-  platform: "mac",
-  linkThrough: "GridCraft",
-  summary: calcSummary,
-  method:
-    "On December 28, 2026, we timed LibreOffice Calc 26.8.4.1 and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook, and each job started from a fresh copy. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. GridCraft ran the same jobs in our Google Sheets test, so we used it to put LibreOffice Calc on Google Sheets’ scale. Two newer tests found that Calc also sorts sooner. We’re replacing this test.",
-  scope: "Median of three rounds per job · Mac · December 28, 2026",
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/calc-gridcraft-mac.md",
-  images: [],
-  runs: [
-    {
-      app: "LibreOffice Calc",
-      tasks: [
-        {
-          task: "Recalculate after changing one rate",
-          ms: [315, 271, 262],
-          rounds: [1, 2, 3],
-        },
-        { task: "Paste 60,000 rows", ms: [520, 526, 544], rounds: [1, 2, 3] },
-        {
-          task: "Sort by three columns",
-          ms: [14770, 15240, 15121],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "GridCraft",
-      tasks: [
-        {
-          task: "Recalculate after changing one rate",
-          ms: [2120, 2135, 2130],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Paste 60,000 rows",
-          ms: [3014, 3283, 3097],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Sort by three columns",
-          ms: [5540, 5845, 5807],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-  ],
-};
-
-const sheetsSummary =
-  "**GridCraft recalculated a large sheet much sooner than Google Sheets.**";
-
 export const googleSheetsTrial: Trial = {
-  retiming: "spreadsheet",
   fullGroup: true,
   platform: "mac",
-  separateGradeSources: {
-    shared: "GridCraft",
-    other: "Excel",
-    extra: "Univer Sheets",
-    sentence:
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
-  },
+  tableNote:
+    "Google Sheets, LibreOffice Calc and Univer Sheets get their speed grades from one test on one Mac. GridCraft ran the same jobs in it, but its grade in this table still comes from our Excel comparison and covers opening, pasting and saving.\n\nLibreOffice Calc’s overall grade sits right at the line between B and C. It’s a C at 74.9, and a tiny change in any of its scores could make it a B.",
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
-    "Five rounds for recalculating and three for pasting and sorting · Mac · December 27, 2026",
+    "Five rounds for pasting and sorting, four for recalculating · MacBook Pro with M2 Pro · December 30 and 31, 2026",
   gradeNotes: {
     "Google Sheets":
-      "This grade covers recalculating, pasting and sorting a 120,000-row Excel workbook in Chrome. Google Sheets ran online and GridCraft’s web edition ran locally on the Mac.",
+      "This grade covers recalculating, pasting and sorting a 120,000-row Excel workbook. Google Sheets ran online in Chrome, GridCraft’s web edition and Univer Sheets ran in Chrome from copies on the Mac, and LibreOffice Calc ran as a Mac app.",
     GridCraft:
       "GridCraft’s web edition ran in this test too. The table shows its grade from our Excel test.",
   },
-  summary: sheetsSummary,
+  summary:
+    "**LibreOffice Calc was the first to finish all three jobs on a Mac.** Google Sheets showed its sorted rows early. GridCraft’s web edition recalculated sooner than Google Sheets.",
   method:
-    "December 27, 2026 · We used the same Excel workbook in both apps, with 120,000 rows, 12 columns and formulas in five of them. Google Sheets opened it as an Excel file, without converting it to its own format. We didn’t test a sheet in Google’s format. Both apps ran in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Google Sheets worked online. GridCraft web 0.20.0 ran from a copy on that Mac.\n\nFor recalculating, we changed one exchange rate. We pasted 60,000 rows into a new sheet and sorted all 120,000 by three columns. We used clicks and keys in Google Sheets, but a script gave GridCraft its commands directly, so GridCraft’s times leave out menus. We stopped at the last large change in the cells and checked every result.\n\nWe used the middle time for each job. Google Sheets went first in rounds 1, 3 and 4, and GridCraft in rounds 2 and 5. We added two rounds for recalculating because Google’s first three times ranged from 5.6 to 12.4 seconds. We don’t know why one took 12.4. Google’s times include its servers and our connection, which measured about 800 Mbps after round 3.\n\nGoogle Sheets once sorted by the wrong columns because our setup had failed, so we left that time out and repeated the sort. We planned to time a filter too, but it failed twice in practice and we timed pasting instead. With a 30,000-row workbook, GridCraft finished in under a second, so we chose the larger one.",
+    "On December 30 and 31, 2026, we timed Google Sheets, GridCraft’s web edition 0.20.0, Univer Sheets 1.7.0 (the free edition) and LibreOffice Calc 26.8.4.1 on one MacBook Pro (Mac14,10) with an M2 Pro, 16 GB of memory and macOS 26.5.2. The web apps ran in Chrome 159.0.8154.113. TODO_BUILD_CHECK\n\nAll four held the same Excel workbook, with 120,000 rows, 12 columns and formulas in five of them. Google Sheets opened it as an Excel file, without converting it. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each job started from a fresh copy. We recalculated after changing one exchange rate, pasted 60,000 rows into a new sheet and sorted all 120,000 rows by three columns, using real clicks and keys in all four apps. Columns A to L stayed on screen, with zoom at 75% in Google Sheets, 100% in GridCraft and Univer Sheets, and 60% in Calc. The pasted formula columns showed #VALUE! in all four apps.\n\nWhen pasting and sorting, Google Sheets showed the rows first, then took longer to finish the formulas and totals.\n\nThese times are much longer than the ones we showed before for most jobs. This Mac is slower than the one in our earlier tests, and each clock now runs until the screen is finished. For Google Sheets, most of the extra time in pasting and sorting comes after the first rows appear: it still has formula columns to fill when pasting and a summary total to update when sorting. When pasting, its progress bar and cell count then take a couple of seconds more. GridCraft’s pasted date column showed ##### because the column was too narrow.\n\nWe ran five rounds, changed the order from round to round and used the middle time. In two of the original recordings, GridCraft missed typed keys, so the rate never changed to 1.1: once it became 11, once it stayed at 1. Round 1’s was left out, for all four apps, before anyone read the recordings, so recalculation uses four rounds. Round 4’s had already been repeated because large files were being copied during it; the repeat counts, and the missed keys were found only when the original was read. We also repeated one Google Sheets paste because the Mac got too busy.\n\nLarge files were copied over our network while rounds 2, 4 and 5 ran, so we ran those rounds again, and round 4 a third time. We decided on these repeats after we had seen the results of rounds 1 to 3, and chose what to repeat from clock times alone. The repeats count. Using the first runs instead changes no grade.\n\nFree disk space was 11 to 14 GB in rounds 1 to 3 and 14 to 16 GB in the later runs that count. Our Agent Native desktop app was open during every round, and the Mac’s search indexing was paused while we timed. We skipped two extra LibreOffice Calc sorts that weren’t part of the grade.\n\nTwo AI readers chose where each clock stopped from the screen pictures, without seeing any times or scores. A “Saving…” or “Saved” message never held the clock.\n\nBefore each job the clipboard held one short line of plain text. Calc’s sort time depends on what is on the clipboard: after copying from a web page it took about 6 seconds in four tries that aren’t in the grade.",
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-sheets-gridcraft/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/spreadsheets-four-mac.md",
   images: [],
   runs: [
     {
@@ -154,18 +27,18 @@ export const googleSheetsTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [5569, 6154, 12406, 7274, 5838],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [5396, 5877, 6859, 5991],
+          rounds: [2, 3, 4, 5],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [2051, 2026, 2078],
-          rounds: [1, 2, 3],
+          ms: [9926, 9257, 9117, 10533, 9331],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sort by three columns",
-          ms: [2339, 2246, 2261],
-          rounds: [1, 2, 3],
+          ms: [8719, 7449, 9122, 6935, 8116],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -174,18 +47,58 @@ export const googleSheetsTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [2084, 2126, 2118, 2089, 2114],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [2817, 2772, 2806, 3149],
+          rounds: [2, 3, 4, 5],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [2995, 3260, 2980],
-          rounds: [1, 2, 3],
+          ms: [3894, 3728, 4223, 4254, 4033],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sort by three columns",
-          ms: [5381, 5729, 5493],
-          rounds: [1, 2, 3],
+          ms: [6819, 6734, 6785, 6770, 7402],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Univer Sheets",
+      tasks: [
+        {
+          task: "Recalculate after changing one rate",
+          ms: [20212, 21748, 20335, 20361],
+          rounds: [2, 3, 4, 5],
+        },
+        {
+          task: "Paste 60,000 rows",
+          ms: [67364, 68280, 67549, 66349, 67443],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sort by three columns",
+          ms: [31159, 31091, 32666, 31338, 30997],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "LibreOffice Calc",
+      tasks: [
+        {
+          task: "Recalculate after changing one rate",
+          ms: [1087, 1024, 1013, 1041],
+          rounds: [2, 3, 4, 5],
+        },
+        {
+          task: "Paste 60,000 rows",
+          ms: [1107, 1101, 1107, 1102, 1122],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sort by three columns",
+          ms: [3709, 3772, 3778, 3815, 3916],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

@@ -53,7 +53,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
   // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(3.712, 2);
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.986, 2);
   // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
   // oracle-change: A second December 30 run replaces the morning one.
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(41.666, 3);
@@ -91,12 +91,12 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
   // oracle-change: Univer was retimed against GridCraft on a Mac.
   // oracle-change: Univer’s December 30 rerun times its sort until the last summary cell updates.
-  expect(guideScore(univer).values[2]).toBeCloseTo(3.712, 2);
+  expect(guideScore(univer).values[2]).toBeCloseTo(4.986, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();
   // oracle-change: Calc’s speed on the Sheets page now comes from its December 28 run beside GridCraft.
-  expect(result.values[2]).toBeCloseTo(54.86, 2);
+  expect(result.values[2]).toBeCloseTo(100, 2);
   expect(result.values.filter((_, index) => index !== 2)).toEqual([
     81.25,
     reference.values[1],

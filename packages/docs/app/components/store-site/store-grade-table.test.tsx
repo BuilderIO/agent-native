@@ -1853,7 +1853,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times GridCraft’s web edition.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
+    "GridCraft’s speed grade comes from our test against Excel. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1868,7 +1868,7 @@ it.each([
     assert(score && original && score.performance !== null);
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
-    expect(page.originalScores.performance?.toFixed(2)).toBe("26.11");
+    expect(page.originalScores.performance?.toFixed(2)).toBe("22.76");
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -2077,8 +2077,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: One scale now, through Google Docs.
     // oracle-change: One five-app test grades the Google Docs page, so it needs no separate-tests note.
     // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
-    "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
     // oracle-change: The shared layout trial replaces both paired tests.

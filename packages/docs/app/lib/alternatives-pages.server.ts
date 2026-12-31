@@ -602,6 +602,9 @@ export function buildAlternativesPages(
                     : null;
                   return found ? [found.sentence, ""] : [];
                 })(),
+                ...(fieldwork?.trial?.tableNote
+                  ? [fieldwork.trial.tableNote, ""]
+                  : []),
                 ...(fieldwork?.trial?.timedVersions ?? []).flatMap(
                   ({ app, timed, checked, others }) =>
                     others

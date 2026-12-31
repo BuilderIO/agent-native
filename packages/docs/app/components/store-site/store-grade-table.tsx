@@ -289,7 +289,7 @@ export function GradeTable({
             ? [t("grades.nativeNote", { app: name })]
             : [],
         )),
-    ...(notice ? [notice] : []),
+    ...(notice ? notice.split("\n\n") : []),
     ...products.flatMap(({ name, cells }) =>
       cells.flatMap((item, i) => {
         if (shown[i + 1] && item.value != null && item.fileResult?.importChecks)
