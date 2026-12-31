@@ -354,7 +354,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       if (slug === "premiere-pro" && ["kdenlive", "shotcut"].includes(row.id)) {
         ok(guideEntry);
         // oracle-change: Premiere Pro’s page now shows FilmCraft’s web edition grade, the same one the ranking uses.
-        const speed = row.id === "shotcut" ? 32 : 21.7;
+        // oracle-change: The December 31 rerun of the Premiere Pro test no longer counts self-closing messages.
+        const speed = row.id === "shotcut" ? 62.3 : 31.4;
         ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
         Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [

@@ -1,15 +1,18 @@
 import type { Trial } from "../store-fieldwork";
 
-const premiereRounds = [1, 2, 3, 4, 5];
+const fiveRounds = [1, 2, 3, 4, 5];
 
 const premiereNote =
-  "Premiere Pro’s Progress Dashboard icon changes a second time about five seconds after the project has opened. We left that second change out. With it, Premiere Pro would get D (38.1).";
+  "Premiere Pro opened the project in about 1.5 seconds in two rounds and in 5.6 to 8.7 seconds in the other three, while its timeline was still filling in. With only the two quick opens, it would get C (59.1). Its status icon later returns to idle, which we don’t count. With it, Premiere Pro would get D (35.7).";
 
 const kdenliveNote =
-  "Kdenlive’s times for opening and importing include small messages of its own that disappear once everything is loaded. Without them, Kdenlive would get D (30.1).";
+  "Kdenlive shows small messages of its own that disappear once everything is loaded. We don’t count them. With the ones at opening and importing, Kdenlive would get D (18.4).";
+
+const shotcutNote =
+  "Shotcut’s grade depends on what counts. Its “Opening” message closes by itself, so we don’t count it. With it, Shotcut would get D (30.9). It also depends on a filled cache, as the note above the table says.";
 
 const variedNotes: string[] = [
-  "Premiere Pro opened the project in about 1.5 seconds in two rounds and about 6 seconds in the other three. With its first three rounds alone, it would get C (62.0).",
+  "Leaving out any one round doesn’t change any app’s letter.",
 ];
 
 const jobs = (
@@ -38,21 +41,23 @@ const premiereSummary =
   "**FilmCraft for Mac exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. Its export took much longer on a different Mac because it couldn’t use the Mac’s video hardware.";
 
 export const premiereProTrial: Trial = {
-  retiming: "retest",
   fullGroup: true,
   ownSession: ["Premiere Pro"],
   gradeNotes: {
     "Premiere Pro": premiereNote,
     Kdenlive: kdenliveNote,
+    Shotcut: shotcutNote,
   },
+  tableNote:
+    "Shotcut’s C depends on a filled cache. With an empty cache for every app when opening, Shotcut would get D (35.8), below Premiere Pro.",
   timedAs: { FilmCraft: "FilmCraft for Mac" },
   originalReviewNote:
     "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
   scope:
-    "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
+    "All four editors ran five rounds each. The grade uses the middle time.",
   summary: premiereSummary,
   method: [
-    "We timed all four editors on the same Mac with the same clips on December 27, 2026. AI models that saw no times checked where each step ended. Premiere Pro’s fourth round stopped after its last timed step, and we kept its times.",
+    "We timed all four editors on the same Mac with the same clips on December 31, 2026. A message that closes by itself doesn’t count, and a double-click counts from the second click. A second AI checker that saw no times agreed on where every step ended.",
     "FilmCraft’s web edition ran on another Mac. It opened the project in 1.08 seconds, brought in the footage in 2.52, made the eight jumps in 1.38 and took 119.3 seconds to export. The Premiere Pro, Kdenlive and Shotcut grades come from the test that included Premiere Pro.",
     ...variedNotes,
   ].join(" "),
@@ -62,53 +67,41 @@ export const premiereProTrial: Trial = {
     {
       app: "Premiere Pro",
       tasks: jobs(
-        premiereRounds,
-        [
-          1552.5601249933243, 5977.496874988079, 1485.3394166231155,
-          6267.839625000954, 5913.21304166317,
-        ],
-        [
-          1590.163166642189, 1636.886541724205, 1601.4602916240692,
-          1624.5566666722298, 1594.0813750624657,
-        ],
-        [
-          589.6241666674614, 517.8955417275429, 546.1588333845139,
-          561.5452916622162, 594.5816251635551,
-        ],
-        [
-          7220.380374908447, 7263.381375014782, 7250.545333325863,
-          7264.903000116348, 7241.78483325243,
-        ],
+        fiveRounds,
+        [8684.0, 5649.0, 1441.0, 5626.0, 1467.0],
+        [1682.0, 1696.0, 1669.0, 1688.0, 1652.0],
+        [540.0, 520.0, 555.0, 549.0, 526.0],
+        [7628.0, 7609.0, 7529.0, 7659.0, 7599.0],
       ),
     },
     {
       app: "Kdenlive",
       tasks: jobs(
-        [1, 2, 3],
-        [4245.491708397865, 4329.503875017166, 4306.199583292007],
-        [8598.127708375454, 8994.5237916708, 8631.263083338737],
-        [4807.792583227158, 4786.065833389759, 4784.416458368301],
-        [9123.211749970913, 9109.418208301067, 9114.058250010014],
+        fiveRounds,
+        [2110.0, 2128.0, 2111.0, 2160.0, 2095.0],
+        [4252.0, 4064.0, 4049.0, 4114.0, 4176.0],
+        [3975.0, 3928.0, 3959.0, 3931.0, 3919.0],
+        [9219.0, 9184.0, 9181.0, 9197.0, 9215.0],
       ),
     },
     {
       app: "FilmCraft for Mac",
       tasks: jobs(
-        [1, 2, 3],
-        [269.9547083377838, 278.0751665830612, 259.93495839834213],
-        [969.4022499918938, 963.6224166750908, 967.8394584059715],
-        [717.9275832772255, 688.8500000238419, 666.3117082715034],
-        [6638.090208292007, 6641.764541625977, 6640.544791698456],
+        fiveRounds,
+        [182.0, 220.0, 186.0, 183.0, 187.0],
+        [1057.0, 1056.0, 1081.0, 1081.0, 1085.0],
+        [597.0, 590.0, 622.0, 585.0, 599.0],
+        [6619.0, 6619.0, 6618.0, 6624.0, 6643.0],
       ),
     },
     {
       app: "Shotcut",
       tasks: jobs(
-        [1, 2, 3],
-        [4907.117791652679, 5011.780375003815, 5386.672541618347],
-        [2409.5849167108536, 2495.98054176569, 2435.7344583272934],
-        [3220.578500032425, 3194.7288333177567, 3236.13270843029],
-        [8813.230624973774, 8850.50287503004, 8848.41416656971],
+        fiveRounds,
+        [320.0, 305.0, 331.0, 294.0, 332.0],
+        [2566.0, 2507.0, 2557.0, 2495.0, 2548.0],
+        [2762.0, 2744.0, 2711.0, 2712.0, 2722.0],
+        [9048.0, 9037.0, 9067.0, 9072.0, 9078.0],
       ),
     },
   ],
