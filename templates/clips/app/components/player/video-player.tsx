@@ -589,9 +589,17 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       [resolvedVideoSrc],
     );
 
+    // Follow `activeVideoSrc` across deferred media-version refreshes so a
+    // background post-finalize rewrite cannot bounce MSE back to "pending"
+    // (which clears `domVideoSrc` and restarts an actively playing <video>
+    // from 0:00). Still pass `resolvedVideoSrc` when only an access token
+    // rotates so an active MSE loader can refresh its signed URL in place.
+    const mseSourceUrl = isMediaVersionRefresh(activeVideoSrc, resolvedVideoSrc)
+      ? activeVideoSrc
+      : resolvedVideoSrc;
     const mse = useMseVideoSource({
       videoRef,
-      sourceUrl: resolvedVideoSrc,
+      sourceUrl: mseSourceUrl,
       durationMs,
       videoFormat,
       disabled: isLoomEmbed || unsupportedFormat,
