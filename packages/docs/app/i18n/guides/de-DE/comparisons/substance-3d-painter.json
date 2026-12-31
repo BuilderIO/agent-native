@@ -705,8 +705,8 @@
       "t": "Neuer Test: fünf Durchläufe auf einem Mac mini mit M4-Chip · 30. Dezember 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "ec2041dfaa30",
-      "t": "**Das TextureCraft aus unserem Store war bei allen drei Aufgaben viel langsamer als die Mac-App des Entwicklers**, beim Backen rund 29-mal so langsam. Die Web-Version backt auf einem einzigen Prozessorkern, die Mac-App nutzt den Grafikchip. Painter war nicht Teil dieses Vergleichs."
+      "h": "17008e8132d4",
+      "t": "**Die Web-Version von TextureCraft in diesem Vergleich war bei allen drei Aufgaben viel langsamer als die Mac-App des Entwicklers**, beim Backen rund 29-mal so langsam. Die Web-Version in unserem Test backte auf einem einzigen Prozessorkern. Die neue Version haben wir noch nicht gemessen. Painter war nicht Teil dieses Vergleichs."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "66f844979ba1",
