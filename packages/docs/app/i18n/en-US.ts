@@ -346,6 +346,12 @@ const enUS = {
         beforeAlt:
           "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
       },
+      "photocraft-turbo": {
+        task: "Resize a large image",
+        workflow:
+          "Open a layered PSD, export a PNG, then resize the image with Bicubic selected. Turbo uses the same controls. The repeating pattern in this test favors Turbo. Results vary by image.",
+        alt: "Median total time over eight Chrome runs with a 44 MP test pattern was 6.00 seconds in PhotoCraft and 1.76 seconds with Turbo.",
+      },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:
@@ -920,6 +926,7 @@ const enUS = {
       "texturecraft-check-seams": "Check seams",
       "texturecraft-budget-maps": "Budget maps",
       "photocraft-keep-the-warp": "Keep the warp",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Check fringes",
       "photocraft-smooth-brush": "Smooth brush",
       "posthog-rotate-dashboards": "Rotate dashboards",
@@ -1225,6 +1232,8 @@ const enUS = {
         "Compare estimated graphics memory use for your textures at full and half resolution.",
       "photocraft-keep-the-warp":
         "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
+      "photocraft-turbo":
+        "Open layered PSDs, export PNGs and resize large images faster.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "photocraft-smooth-brush":

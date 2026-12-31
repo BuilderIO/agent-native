@@ -346,6 +346,12 @@ const deDE = {
         beforeAlt:
           "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
       },
+      "photocraft-turbo": {
+        task: "Die Größe eines großen Bildes ändern",
+        workflow:
+          "Öffne eine PSD mit Ebenen, exportiere eine PNG und ändere dann die Bildgröße mit bikubischer Interpolation. Mit Turbo bleiben die Bedienelemente gleich. Das Testmuster mit vielen Wiederholungen begünstigt Turbo. Die Ergebnisse hängen vom Bild ab.",
+        alt: "Bei acht Durchläufen in Chrome mit einem 44-MP-Testmuster lag der Median der Gesamtzeit bei 6,00 Sekunden in PhotoCraft und 1,76 Sekunden mit Turbo.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
@@ -921,6 +927,7 @@ const deDE = {
       "texturecraft-check-seams": "Nähte prüfen",
       "texturecraft-budget-maps": "Map-Budget",
       "photocraft-keep-the-warp": "Die Krümmung behalten",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Randsäume prüfen",
       "photocraft-smooth-brush": "Glatter Pinsel",
       "posthog-rotate-dashboards": "Dashboards rotieren",
@@ -1231,6 +1238,8 @@ const deDE = {
         "Vergleiche den geschätzten Grafikspeicherbedarf deiner Texturen in voller und halber Auflösung.",
       "photocraft-keep-the-warp":
         "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
+      "photocraft-turbo":
+        "Öffne PSDs mit Ebenen, exportiere PNGs und ändere die Größe großer Bilder schneller.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":

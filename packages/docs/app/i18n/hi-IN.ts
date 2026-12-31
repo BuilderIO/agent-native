@@ -317,6 +317,12 @@ const hiIN = {
         beforeAlt:
           "PhotoCraft में Smooth brush के बिना, वही काला घुमाव माउस स्थितियों के जुड़ने पर कोने दिखाता है।",
       },
+      "photocraft-turbo": {
+        task: "बड़ी इमेज का आकार बदलें",
+        workflow:
+          "लेयर वाली PSD खोलें, PNG एक्सपोर्ट करें और फिर Bicubic चुनकर इमेज का आकार बदलें। Turbo में भी वही कंट्रोल हैं। इस टेस्ट में पैटर्न दोहराने से Turbo को फ़ायदा मिलता है। नतीजे इमेज के हिसाब से बदलते हैं।",
+        alt: "Chrome में 44 मेगापिक्सल के टेस्ट पैटर्न के साथ आठ बार मापे गए कुल समय की माध्यिका मूल PhotoCraft में 6.00 सेकंड और Turbo के साथ 1.76 सेकंड थी।",
+      },
       "photocraft-check-fringes": {
         task: "कटआउट के चारों ओर किनारों का घेरा खोजें",
         workflow:
@@ -888,6 +894,7 @@ const hiIN = {
       "texturecraft-check-seams": "जोड़ जाँचें",
       "texturecraft-budget-maps": "मैप की मेमोरी आँकें",
       "photocraft-keep-the-warp": "मुड़ाव बनाए रखें",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "किनारों का घेरा जाँचें",
       "photocraft-smooth-brush": "चिकना ब्रश",
       "posthog-rotate-dashboards": "डैशबोर्ड बदलें",
@@ -1189,6 +1196,8 @@ const hiIN = {
         "पूरे और आधे रेज़ॉल्यूशन पर अपने टेक्सचर की अनुमानित ग्राफ़िक्स मेमोरी की तुलना करें।",
       "photocraft-keep-the-warp":
         "स्मार्ट ऑब्जेक्ट पर Replace Contents इस्तेमाल करते समय 4 × 2, 2 × 4 या 4 × 4 का मुड़ाव बनाए रखें।",
+      "photocraft-turbo":
+        "लेयर वाली PSD फ़ाइलें खोलें, PNG एक्सपोर्ट करें और बड़ी इमेज का आकार तेज़ी से बदलें।",
       "photocraft-check-fringes":
         "कटआउट के आसपास हल्के या गहरे घेरे खोजें और Select and Mask में हर एक पर जाएँ।",
       "photocraft-smooth-brush": "तेज़ ब्रश स्ट्रोक को अधिक गोल और कम दाँतेदार बनाएँ।",

@@ -326,6 +326,12 @@ const arSA = {
         beforeAlt:
           "في PhotoCraft دون Smooth brush، تظهر الزوايا عند اتصال مواضع الماوس في الزخرفة السوداء نفسها.",
       },
+      "photocraft-turbo": {
+        task: "تغيير حجم صورة كبيرة",
+        workflow:
+          "افتح ملف PSD متعدد الطبقات وصدّر صورة PNG ثم غيّر حجم الصورة باستخدام الاستيفاء ثنائي التكعيب. يستخدم Turbo عناصر التحكم نفسها. يمنح النمط المتكرر في الاختبار ميزة لـ Turbo، وتختلف النتائج حسب الصورة.",
+        alt: "في ثماني جولات على Chrome بنمط اختبار بدقة 44 ميغابكسل، بلغ وسيط الوقت الإجمالي 6.00 ثوانٍ في PhotoCraft و1.76 ثانية مع Turbo.",
+      },
       "photocraft-check-fringes": {
         task: "اعثر على هالات الحواف حول عنصر مقصوص",
         workflow:
@@ -898,6 +904,7 @@ const arSA = {
       "texturecraft-check-seams": "فحص الفواصل",
       "texturecraft-budget-maps": "تقدير ذاكرة الخرائط",
       "photocraft-keep-the-warp": "الحفاظ على الانحناء",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "فحص الهالات",
       "photocraft-smooth-brush": "فرشاة ناعمة",
       "posthog-rotate-dashboards": "تدوير لوحات المعلومات",
@@ -1204,6 +1211,8 @@ const arSA = {
         "قارن الاستخدام التقديري لذاكرة الرسومات لخاماتك بالدقة الكاملة وبنصفها.",
       "photocraft-keep-the-warp":
         "احتفظ بانحناء شبكته 4 × 2 أو 2 × 4 أو 4 × 4 عند استخدام Replace Contents على كائن ذكي.",
+      "photocraft-turbo":
+        "افتح ملفات PSD متعددة الطبقات وصدّر صور PNG وغيّر حجم الصور الكبيرة بسرعة أكبر.",
       "photocraft-check-fringes":
         "اعثر على الهالات الفاتحة أو الداكنة حول القصاصة وانتقل إلى كل منها في Select and Mask.",
       "photocraft-smooth-brush":

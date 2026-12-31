@@ -348,6 +348,12 @@ const esES = {
         beforeAlt:
           "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",
       },
+      "photocraft-turbo": {
+        task: "Cambiar el tamaño de una imagen grande",
+        workflow:
+          "Abre un PSD con capas, exporta un PNG y cambia el tamaño de la imagen con interpolación bicúbica. Turbo usa los mismos controles. El patrón repetitivo de la prueba favorece a Turbo. Los resultados dependen de la imagen.",
+        alt: "En ocho pruebas en Chrome con un patrón de 44 MP, la mediana del tiempo total fue de 6,00 segundos en PhotoCraft y de 1,76 segundos con Turbo.",
+      },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:
@@ -922,6 +928,7 @@ const esES = {
       "texturecraft-check-seams": "Revisar costuras",
       "texturecraft-budget-maps": "Presupuesto de mapas",
       "photocraft-keep-the-warp": "Mantener la curvatura",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Revisar halos",
       "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar paneles",
@@ -1233,6 +1240,8 @@ const esES = {
         "Compara la memoria gráfica estimada que usan tus texturas a resolución completa y a la mitad.",
       "photocraft-keep-the-warp":
         "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
+      "photocraft-turbo":
+        "Abre PSD con capas, exporta PNG y cambia el tamaño de imágenes grandes más rápido.",
       "photocraft-check-fringes":
         "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
       "photocraft-smooth-brush":

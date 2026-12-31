@@ -1455,6 +1455,7 @@ export const mods = [
   { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
   { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 2560, height: 1600 },
   { id: "pdfcraft-find-duplicates", app: "pdfcraft", width: 1280, height: 800 },
+  { id: "photocraft-turbo", app: "photocraft", width: 1600, height: 1000 },
   { id: "photocraft-layer-names", app: "photocraft", width: 1280, height: 800 },
   {
     id: "openpencil-copy-all-text",
@@ -2271,6 +2272,7 @@ export const illustratedMods = [
   "super-productivity-quick-capture",
   "super-productivity-freshstart",
   "pdfcraft-find-duplicates",
+  "photocraft-turbo",
   "photocraft-layer-names",
   "openpencil-copy-all-text",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);

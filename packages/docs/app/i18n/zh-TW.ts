@@ -296,6 +296,12 @@ const messages = {
         beforeAlt:
           "未安裝平滑畫筆的 PhotoCraft 中，同一條黑色花體曲線在滑鼠位置相接處會顯示轉角。",
       },
+      "photocraft-turbo": {
+        task: "調整大型影像尺寸",
+        workflow:
+          "開啟含圖層的 PSD，匯出 PNG，再選擇雙三次插值調整影像尺寸。使用 Turbo 時操作方式相同。測試中的重複圖案對 Turbo 有利，實際效果因影像而異。",
+        alt: "在 Chrome 中以 4,400 萬畫素的測試圖案執行 8 次，總耗時中位數為原版 PhotoCraft 6.00 秒，啟用 Turbo 後為 1.76 秒。",
+      },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
@@ -861,6 +867,7 @@ const messages = {
       "texturecraft-check-seams": "檢查接縫",
       "texturecraft-budget-maps": "貼圖記憶體預算",
       "photocraft-keep-the-warp": "保持彎曲",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "檢查雜邊",
       "photocraft-smooth-brush": "平滑畫筆",
       "posthog-rotate-dashboards": "輪播儀錶盤",
@@ -1147,6 +1154,7 @@ const messages = {
         "比較材質在全解析度和半解析度下的預計顯示記憶體用量。",
       "photocraft-keep-the-warp":
         "對智慧型物件使用 Replace Contents 時，保留 4 × 2、2 × 4 或 4 × 4 的變形。",
+      "photocraft-turbo": "更快開啟含圖層的 PSD、匯出 PNG 和調整大型影像尺寸。",
       "photocraft-check-fringes":
         "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳到這些位置。",
       "photocraft-smooth-brush": "讓快速畫筆筆觸更圓潤，轉角更少。",

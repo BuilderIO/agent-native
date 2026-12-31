@@ -350,6 +350,12 @@ const frFR = {
         beforeAlt:
           "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
       },
+      "photocraft-turbo": {
+        task: "Redimensionner une grande image",
+        workflow:
+          "Ouvrez un PSD avec calques, exportez un PNG, puis redimensionnez l’image avec l’interpolation bicubique. Turbo conserve les mêmes commandes. Le motif répétitif du test favorise Turbo. Les résultats varient selon l’image.",
+        alt: "Sur huit essais dans Chrome avec un motif de 44 Mpx, le temps total médian était de 6,00 secondes dans PhotoCraft et de 1,76 seconde avec Turbo.",
+      },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
@@ -924,6 +930,7 @@ const frFR = {
       "texturecraft-check-seams": "Vérifier les coutures",
       "texturecraft-budget-maps": "Budget des textures",
       "photocraft-keep-the-warp": "Garder la courbure",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Vérifier les franges",
       "photocraft-smooth-brush": "Pinceau lisse",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
@@ -1235,6 +1242,8 @@ const frFR = {
         "Comparez la mémoire graphique estimée de vos textures en pleine résolution et en demi-résolution.",
       "photocraft-keep-the-warp":
         "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
+      "photocraft-turbo":
+        "Ouvrez des PSD avec calques, exportez des PNG et redimensionnez de grandes images plus vite.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":
