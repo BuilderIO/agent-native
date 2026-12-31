@@ -21,6 +21,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `003-vector-pdf-export.patch`
   - `004-web-paste-guidance.patch`
   - `005-one-screen-slide-show.patch`
+  - `006-leave-warning.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -75,3 +76,11 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Browsers that can't say (Safari and Firefox) show an **Open presenter window**
   button over the slide show instead of opening the window at once.
 - Includes a test of the slide show with one display and with two.
+
+## What `006-leave-warning.patch` changes
+
+- Closing or reloading the tab with unsaved changes asks first, with the
+  browser's own prompt. Before, the changes were gone without a word.
+- In an ordinary browser, a started Save or Save As download now counts as
+  saved, so the question stops after saving. Desktop still waits for the file.
+- A page that hosts the editor keeps its own guard, as before.

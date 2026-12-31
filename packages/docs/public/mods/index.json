@@ -295,6 +295,10 @@
         {
           "file": "012-export-dialog-height.patch",
           "digest": "a8613cb5b6fbf199d4c9faacdd4c1ecb52bb6fe9aa364109af5cb4fdd52dd9c9"
+        },
+        {
+          "file": "013-leave-warning.patch",
+          "digest": "3b531b238f77496677b602f91dcec6b9bee3669f915648bf97fa300627bf8969"
         }
       ]
     },
@@ -426,6 +430,10 @@
         {
           "file": "001-file-window.patch",
           "digest": "ae5dbbaa155fcc6dcdf99793357148436aac3aff5c017cf7037ac6a77836090f"
+        },
+        {
+          "file": "002-leave-warning.patch",
+          "digest": "40cd3493c90d0b29c8769ce90ed148d88dd0189aeef87ec4c1f0c2c5b45493b4"
         }
       ]
     },
@@ -489,6 +497,10 @@
         {
           "file": "005-one-screen-slide-show.patch",
           "digest": "54f0502e774a31676975c6097994df9129302a0e2beef0d8d873028129597ead"
+        },
+        {
+          "file": "006-leave-warning.patch",
+          "digest": "f61ba2a44e61ca2093d45a78f7322b307bbf71504e3ac5d5d500eaa906e35a1f"
         }
       ]
     },
@@ -501,6 +513,10 @@
         {
           "file": "001-file-window.patch",
           "digest": "083e0077e0ae659b4bea89bbc09ae67e42dc537f22d8444eb71e60670c84c9e2"
+        },
+        {
+          "file": "002-leave-warning.patch",
+          "digest": "e3509d0ff831acf16694ab75114505163946eb5b465143c22f59a2b4c412aa39"
         }
       ]
     },
@@ -545,6 +561,10 @@
         {
           "file": "009-status-bar-large-dates.patch",
           "digest": "6c82af9b318af8b94901524f02802e7841ae08ed9e958e413fde489ff929c944"
+        },
+        {
+          "file": "010-leave-warning.patch",
+          "digest": "df510153970bbfe387be4616a4926a602cab3d95da17159ef7feb6d7f218aab8"
         }
       ]
     },
