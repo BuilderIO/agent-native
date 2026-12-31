@@ -485,6 +485,10 @@
         {
           "file": "004-web-paste-guidance.patch",
           "digest": "7687132341a243a6580da1966073c8d60fab6c3b35bf761d60813a8864512cc1"
+        },
+        {
+          "file": "005-one-screen-slide-show.patch",
+          "digest": "54f0502e774a31676975c6097994df9129302a0e2beef0d8d873028129597ead"
         }
       ]
     },

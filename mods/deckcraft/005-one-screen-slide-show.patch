@@ -1,0 +1,104 @@
+diff --git a/apps/deckcraft-web/src/presenter.rs b/apps/deckcraft-web/src/presenter.rs
+index 40cafe8..555d53f 100644
+--- a/apps/deckcraft-web/src/presenter.rs
++++ b/apps/deckcraft-web/src/presenter.rs
+@@ -21,6 +21,13 @@ pub fn token() -> Option<String> {
+     let token = hash.strip_prefix(PREFIX)?;
+     (!token.is_empty() && token.len() < 128).then(|| token.to_owned())
+ }
++/// How many displays the browser reports: `screen.isExtended` says only whether there is a second.
++/// `None` in browsers without it (Safari, Firefox) and on pages that aren't secure.
++pub fn displays() -> Option<usize> {
++    let screen = js_sys::Reflect::get(web_sys::window()?.as_ref(), &"screen".into()).ok()?;
++    let extended = js_sys::Reflect::get(&screen, &"isExtended".into()).ok()?.as_bool()?;
++    Some(if extended { 2 } else { 1 })
++}
+ fn same_source(event: &web_sys::MessageEvent, window: &web_sys::Window, expected_origin: &str) -> bool {
+     event.origin() == expected_origin && event.source().is_some_and(|source| js_sys::Object::is(source.as_ref(), window.as_ref()))
+ }
+@@ -147,6 +154,12 @@ fn open_popup(state: &Rc<RefCell<State>>) -> Result<(), String> {
+ impl Host for BrowserHost {
+     fn open(&mut self) -> Result<(), String> {
+         self.close();
++        // On one display the window would cover the slides, and the browser stops drawing a covered
++        // page. A browser that can't say how many there are offers the window instead.
++        if displays().is_none() {
++            self.recovery_button();
++            return Ok(());
++        }
+         let result = open_popup(&self.state);
+         if result.is_err() {
+             self.recovery_button();
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index 179fc44..eef14f0 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -193,6 +193,7 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
+     };
+     Services {
+         presenter,
++        displays: Some(Box::new(crate::presenter::displays)),
+         open_async: Some(Box::new(move |purpose: &str, request: u64| {
+             let inbox = open_inbox.clone();
+             let ctx = ctx.clone();
+diff --git a/crates/ui-egui/src/show/tests.rs b/crates/ui-egui/src/show/tests.rs
+index 58305cb..e864943 100644
+--- a/crates/ui-egui/src/show/tests.rs
++++ b/crates/ui-egui/src/show/tests.rs
+@@ -1276,6 +1276,56 @@ fn remote_presenter_uses_the_audience_state_and_closes_with_the_show() {
+     assert_eq!(h.state().show.as_ref().unwrap().state.slide, 1);
+ }
+ 
++/// A host with its own presenter window (the web app) opens it only beside a second display. On one,
++/// it covered the slides and the browser stopped drawing them.
++#[test]
++fn remote_presenter_opens_only_with_a_second_display() {
++    use crate::presenter::{Command, Host, Snapshot};
++    use std::{cell::Cell, rc::Rc};
++    struct Mock(Rc<Cell<usize>>);
++    impl Host for Mock {
++        fn open(&mut self) -> Result<(), String> {
++            self.0.set(self.0.get() + 1);
++            Ok(())
++        }
++        fn is_open(&self) -> bool {
++            true
++        }
++        fn commands(&mut self) -> Vec<Command> {
++            vec![]
++        }
++        fn update(&mut self, _: Snapshot) {}
++        fn close(&mut self) {}
++    }
++    for (displays, opened) in [(1, 0), (2, 1)] {
++        let opens = Rc::new(Cell::new(0));
++        let services = crate::Services {
++            presenter: Some(Box::new(Mock(opens.clone()))),
++            displays: Some(Box::new(move || Some(displays))),
++            ..Default::default()
++        };
++        let mut session = deckcraft_engine::Session::with_new();
++        session.execute("slide.new", &json!({})).unwrap();
++        let mut app = SlideApp::new(session, services);
++        app.ui.presenter_view = true;
++        let mut h =
++            egui_kittest::Harness::builder().with_context_setup(crate::framework::install_headless).with_size(vec2(1000.0, 700.0)).build_ui_state(
++                |ui, app: &mut SlideApp| {
++                    app.logic(ui.ctx());
++                    app.ui(ui);
++                },
++                app,
++            );
++        h.run_steps(3);
++        h.state_mut().start_show(0, false);
++        h.run_steps(2);
++        assert_eq!(opens.get(), opened, "{displays} displays");
++        h.key_press(egui::Key::ArrowRight);
++        h.run_steps(2);
++        assert_eq!(h.state().show.as_ref().unwrap().state.slide, 1, "the show runs with {displays} displays");
++    }
++}
++
+ /// #964: the next-slide preview renders on another thread; the presenter frame that asks for
+ /// it doesn't wait, and the preview arrives on a later frame.
+ #[test]
