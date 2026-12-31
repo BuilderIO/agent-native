@@ -308,7 +308,7 @@ export const gradeColumns: (keyof GradeReasons)[] = [
 ];
 
 /** Which edition the Features grade is for, when an app is sold in more than one. */
-const editionNotes: Partial<Record<string, string>> = {
+export const editionNotes: Partial<Record<string, string>> = {
   "Pixelmator Pro":
     "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
 };
