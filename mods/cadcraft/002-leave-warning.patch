@@ -48,7 +48,7 @@ index 0000000..08f7502
 +    ask.forget();
 +}
 diff --git a/apps/cadcraft-web/src/main.rs b/apps/cadcraft-web/src/main.rs
-index 5693d76..72aad78 100644
+index 5693d76..c0b9067 100644
 --- a/apps/cadcraft-web/src/main.rs
 +++ b/apps/cadcraft-web/src/main.rs
 @@ -22,6 +22,8 @@ mod api;
@@ -102,3 +102,14 @@ index 5693d76..72aad78 100644
          }
          let app_bridge = bridge.clone();
          wasm_bindgen_futures::spawn_local(async move {
+@@ -195,6 +209,10 @@ mod web {
+                             web_sys::window().map(|w| w.navigator().languages().iter().filter_map(|v| v.as_string()).collect()).unwrap_or_default();
+                         if let Some(profile) = cc.storage.and_then(|s| s.get_string(cadcraft_ui_egui::options::PROFILE_KEY)) {
+                             app.load_profile(&profile);
++                            // It sets the grid and snap of the new drawing too, which is no unsaved change.
++                            for drawing in &mut app.session.docs {
++                                drawing.saved = drawing.doc.clone();
++                            }
+                         }
+                         if let Some(prefs) = cc.storage.and_then(|s| s.get_string(cadcraft_ui_egui::PREFS_KEY)) {
+                             app.load_prefs(&prefs);
