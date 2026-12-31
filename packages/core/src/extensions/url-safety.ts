@@ -35,8 +35,8 @@ function isPrivateIpv4EmbeddedHex(host: string): boolean {
     /^::(?:ffff:)?(?:([0-9a-f]{1,4}):)?([0-9a-f]{1,4})$/i,
   );
   if (!embedded) return false;
-  const high = Number.parseInt(embedded[1] ?? "0", 16);
-  const low = Number.parseInt(embedded[2], 16);
+  const high = Number.parseInt(embedded[1] || "0", 16);
+  const low = Number.parseInt(embedded[2] || "0", 16);
   if (high < 0 || high > 0xffff || low < 0 || low > 0xffff) return false;
   const a = (high >> 8) & 0xff;
   const b = high & 0xff;
@@ -68,9 +68,12 @@ function isPrivateHost(hostname: string): boolean {
   if (host.includes(":") && /^ff/i.test(host)) return true;
 
   // Dotted forms that `URL` rejects, such as leading zeros, stay blocked.
-  const embeddedDotted = host.match(/^::(?:ffff:)?(\d+\.\d+\.\d+\.\d+)$/);
-  if (embeddedDotted) {
-    const [a, b, c, d] = embeddedDotted[1].split(".").map(Number);
+  const embeddedDottedAddress = host.match(
+    /^::(?:ffff:)?(\d+\.\d+\.\d+\.\d+)$/,
+  )?.[1];
+  if (embeddedDottedAddress) {
+    const [a = Number.NaN, b = Number.NaN, c = Number.NaN, d = Number.NaN] =
+      embeddedDottedAddress.split(".").map(Number);
     if (isPrivateIpv4(a, b, c, d)) return true;
   }
   if (isPrivateIpv4EmbeddedHex(host)) return true;
