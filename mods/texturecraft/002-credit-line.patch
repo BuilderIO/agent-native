@@ -1,0 +1,130 @@
+diff --git a/crates/ui-egui/src/i18n/ar.rs b/crates/ui-egui/src/i18n/ar.rs
+index 04b7f2d..7fcf215 100644
+--- a/crates/ui-egui/src/i18n/ar.rs
++++ b/crates/ui-egui/src/i18n/ar.rs
+@@ -467,7 +467,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "منخفض"),
+     ("Luminosity", "اللمعان (Luminosity)"),
+     ("MMB drag / Alt + MMB", "سحب بزر الفأرة الأوسط / Alt + زر الفأرة الأوسط"),
+-    ("Made by the ArtCraft team and community.", "صُنع بواسطة فريق ArtCraft والمجتمع."),
++    ("Based on TextureCraft by the ArtCraft team.", "مبني على TextureCraft من فريق ArtCraft."),
+     ("Magenta / green", "أرجواني / أخضر"),
+     ("Main shader", "المظلل الرئيسي"),
+     ("Marble veins", "عروق الرخام"),
+diff --git a/crates/ui-egui/src/i18n/de.rs b/crates/ui-egui/src/i18n/de.rs
+index e4ecb4e..a3286d4 100644
+--- a/crates/ui-egui/src/i18n/de.rs
++++ b/crates/ui-egui/src/i18n/de.rs
+@@ -494,7 +494,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "Niedrig"),
+     ("Luminosity", "Luminanz"),
+     ("MMB drag / Alt + MMB", "MMT ziehen / Alt + MMT"),
+-    ("Made by the ArtCraft team and community.", "Entwickelt vom ArtCraft-Team und der Community."),
++    ("Based on TextureCraft by the ArtCraft team.", "Basiert auf TextureCraft vom ArtCraft-Team."),
+     ("Magenta / green", "Magenta / Grün"),
+     ("Main shader", "Haupt-Shader"),
+     ("Marble veins", "Marmoradern"),
+diff --git a/crates/ui-egui/src/i18n/es.rs b/crates/ui-egui/src/i18n/es.rs
+index 60e3eeb..a32ebde 100644
+--- a/crates/ui-egui/src/i18n/es.rs
++++ b/crates/ui-egui/src/i18n/es.rs
+@@ -485,7 +485,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "Bajo"),
+     ("Luminosity", "Luminosidad"),
+     ("MMB drag / Alt + MMB", "Arrastrar con botón central / Alt + botón central"),
+-    ("Made by the ArtCraft team and community.", "Creado por el equipo y la comunidad de ArtCraft."),
++    ("Based on TextureCraft by the ArtCraft team.", "Basado en TextureCraft, del equipo de ArtCraft."),
+     ("Magenta / green", "Magenta / verde"),
+     ("Main shader", "Sombreador principal"),
+     ("Marble veins", "Vetas de mármol"),
+diff --git a/crates/ui-egui/src/i18n/fr.rs b/crates/ui-egui/src/i18n/fr.rs
+index 69b3f6d..9c3decb 100644
+--- a/crates/ui-egui/src/i18n/fr.rs
++++ b/crates/ui-egui/src/i18n/fr.rs
+@@ -500,7 +500,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "Bas"),
+     ("Luminosity", "Luminosité"),
+     ("MMB drag / Alt + MMB", "Glisser (clic milieu) / Alt + clic milieu"),
+-    ("Made by the ArtCraft team and community.", "Créé par l'équipe et la communauté ArtCraft."),
++    ("Based on TextureCraft by the ArtCraft team.", "Basé sur TextureCraft, de l'équipe ArtCraft."),
+     ("Magenta / green", "Magenta / vert"),
+     ("Main shader", "Shader principal"),
+     ("Marble veins", "Veines de marbre"),
+diff --git a/crates/ui-egui/src/i18n/it.rs b/crates/ui-egui/src/i18n/it.rs
+index 66d8b6b..e14cc0c 100644
+--- a/crates/ui-egui/src/i18n/it.rs
++++ b/crates/ui-egui/src/i18n/it.rs
+@@ -491,7 +491,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "Basso"),
+     ("Luminosity", "Luminosità"),
+     ("MMB drag / Alt + MMB", "Trascina (tasto centrale) / Alt + tasto centrale"),
+-    ("Made by the ArtCraft team and community.", "Realizzato dal team e dalla community di ArtCraft."),
++    ("Based on TextureCraft by the ArtCraft team.", "Basato su TextureCraft del team ArtCraft."),
+     ("Magenta / green", "Magenta / verde"),
+     ("Main shader", "Shader principale"),
+     ("Marble veins", "Venature marmo"),
+diff --git a/crates/ui-egui/src/i18n/ja.rs b/crates/ui-egui/src/i18n/ja.rs
+index 08e9740..165fcd7 100644
+--- a/crates/ui-egui/src/i18n/ja.rs
++++ b/crates/ui-egui/src/i18n/ja.rs
+@@ -479,7 +479,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "低"),
+     ("Luminosity", "輝度"),
+     ("MMB drag / Alt + MMB", "中ドラッグ / Alt + 中ドラッグ"),
+-    ("Made by the ArtCraft team and community.", "ArtCraftチームとコミュニティによって制作。"),
++    ("Based on TextureCraft by the ArtCraft team.", "ArtCraftチームのTextureCraftをベースにしています。"),
+     ("Magenta / green", "マゼンタ / グリーン"),
+     ("Main shader", "メインシェーダー"),
+     ("Marble veins", "大理石の筋"),
+diff --git a/crates/ui-egui/src/i18n/ko.rs b/crates/ui-egui/src/i18n/ko.rs
+index e475406..9a816b0 100644
+--- a/crates/ui-egui/src/i18n/ko.rs
++++ b/crates/ui-egui/src/i18n/ko.rs
+@@ -473,7 +473,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "낮음"),
+     ("Luminosity", "광도"),
+     ("MMB drag / Alt + MMB", "가운데 드래그 / Alt + 가운데 버튼"),
+-    ("Made by the ArtCraft team and community.", "ArtCraft 팀과 커뮤니티가 만들었습니다."),
++    ("Based on TextureCraft by the ArtCraft team.", "ArtCraft 팀의 TextureCraft를 기반으로 합니다."),
+     ("Magenta / green", "마젠타 / 녹색"),
+     ("Main shader", "메인 셰이더"),
+     ("Marble veins", "대리석 무늬"),
+diff --git a/crates/ui-egui/src/i18n/pt_br.rs b/crates/ui-egui/src/i18n/pt_br.rs
+index 3f12989..ed270c5 100644
+--- a/crates/ui-egui/src/i18n/pt_br.rs
++++ b/crates/ui-egui/src/i18n/pt_br.rs
+@@ -482,7 +482,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "Baixo"),
+     ("Luminosity", "Luminosidade"),
+     ("MMB drag / Alt + MMB", "Arrastar com botão do meio / Alt + botão do meio"),
+-    ("Made by the ArtCraft team and community.", "Feito pela equipe e pela comunidade ArtCraft."),
++    ("Based on TextureCraft by the ArtCraft team.", "Baseado no TextureCraft, da equipe ArtCraft."),
+     ("Magenta / green", "Magenta / verde"),
+     ("Main shader", "Shader principal"),
+     ("Marble veins", "Veios de mármore"),
+diff --git a/crates/ui-egui/src/i18n/zh_hans.rs b/crates/ui-egui/src/i18n/zh_hans.rs
+index baa33bf..03e8ba2 100644
+--- a/crates/ui-egui/src/i18n/zh_hans.rs
++++ b/crates/ui-egui/src/i18n/zh_hans.rs
+@@ -437,7 +437,7 @@ pub const TABLE: &[(&str, &str)] = &[
+     ("Low", "低"),
+     ("Luminosity", "亮度"),
+     ("MMB drag / Alt + MMB", "中键拖动 / Alt + 中键"),
+-    ("Made by the ArtCraft team and community.", "由 ArtCraft 团队和社区打造。"),
++    ("Based on TextureCraft by the ArtCraft team.", "基于 ArtCraft 团队的 TextureCraft。"),
+     ("Magenta / green", "洋红 / 绿色"),
+     ("Main shader", "主着色器"),
+     ("Marble veins", "大理石纹"),
+diff --git a/crates/ui-egui/src/windows.rs b/crates/ui-egui/src/windows.rs
+index 2d2c77c..39dcfba 100644
+--- a/crates/ui-egui/src/windows.rs
++++ b/crates/ui-egui/src/windows.rs
+@@ -402,7 +402,7 @@ fn about(app: &mut TextureCraftApp, ctx: &egui::Context) {
+             ui.hyperlink_to(tr("Join the ArtCraft community on Discord"), "https://discord.gg/artcraft");
+             ui.hyperlink_to("getartcraft.com/apps/texturecraft", "https://getartcraft.com/apps/texturecraft");
+             ui.add_space(6.0);
+-            ui.label(RichText::new(tr("Made by the ArtCraft team and community.")).color(tk.text_dim));
++            ui.label(RichText::new(tr("Based on TextureCraft by the ArtCraft team.")).color(tk.text_dim));
+         });
+     });
+     app.ui.windows.about = open;

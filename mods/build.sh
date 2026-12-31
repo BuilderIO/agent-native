@@ -46,6 +46,13 @@ case "$1" in
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     i18n=866aff71dd63d8369eb100b9c432b5af1400c22a
     ;;
+  texturecraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=ba453860ff28cca2a571b95cebbe19753a8713e5
+    fonts=aced4137c022f1f587624d48e81ec77e1914a9cc
+    i18n=3cb11a36a58c5eabfd3a768448b55fdf086885bf
+    ;;
   figcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
@@ -159,6 +166,12 @@ elif [[ "$app" == pdfcraft ]]; then
   [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "pdfcraft-web") | .version == "0.23.2" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == texturecraft ]]; then
+  # Verify the pinned v0.7.3 license and i18n pin before applying local patches under MIT.
+  echo 'ee3cfa402cc45316f4c5710a40212db89b9e1d7a85d267d9c55300dd3725c9bb  LICENSE-MIT' | sha256sum -c -
+  [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "texturecraft-web") | .version == "0.7.3" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == lightcraft ]]; then
   # Verify the pinned v0.23.0 license before applying local patches under MIT.
   echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
@@ -250,6 +263,14 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.21.0 > "$dist/VERSION"
+  elif [[ "$app" == texturecraft ]]; then
+    grep -Fq 'id="texturecraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.7.3 > "$dist/VERSION"
   elif [[ "$app" == pdfcraft ]]; then
     grep -Fq 'id="pdfcraft"' "$dist/index.html"
     # The page names its own files and the text recognition worker's loader, which leads to the rest.
@@ -331,11 +352,11 @@ if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
   mkdir -p "$out/i18n-notices"
   cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
 fi
-if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == texturecraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
-  if [[ "$app" == wordcraft || "$app" == pdfcraft ]]; then
+  if [[ "$app" == wordcraft || "$app" == pdfcraft || "$app" == texturecraft ]]; then
     for notice in i18n-notices/ATTRIBUTION.md i18n-notices/LICENSE-MIT i18n-notices/LICENSE-APACHE; do
       test -s "$out/$notice"
     done
