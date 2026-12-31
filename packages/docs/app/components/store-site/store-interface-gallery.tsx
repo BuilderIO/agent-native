@@ -6,6 +6,7 @@ import { lightBackground, slideCredits } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
 import { InlineText } from "./guides/studies";
 import type { Credit, Inline, StudyClip } from "./guides/types";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
@@ -79,6 +80,7 @@ export function InterfaceGallery({
   }[];
 }) {
   const t = useT();
+  const translate = useEvidenceLabel();
   const [selected, setSelected] = useState(() => {
     if (slides.length < 2 || (!shownAbove && !largeThumbs)) return 0;
     const path = (src: string) => src.split(/[?#]/)[0];
@@ -185,7 +187,7 @@ export function InterfaceGallery({
           }
           caption={
             <>
-              <Highlights text={slide.caption || slide.alt} />
+              <Highlights text={translate(slide.caption || slide.alt)} />
               {attribution}
             </>
           }
@@ -309,10 +311,10 @@ export function InterfaceGallery({
           {slide.modLabel}
           {slide.caption &&
             (visibleCaptions.has(captionBasename(slide.src)) ? (
-              <Highlights text={slide.caption} />
+              <Highlights text={translate(slide.caption)} />
             ) : (
               <span className="sr-only">
-                <Highlights text={slide.caption} />
+                <Highlights text={translate(slide.caption)} />
               </span>
             ))}
           {attribution}

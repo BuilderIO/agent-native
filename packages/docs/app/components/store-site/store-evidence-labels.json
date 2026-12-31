@@ -759,7 +759,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 من أصل 10 ملفات، للفتح فقط. فتح ComfyUI 0.50.0 على Ubuntu 24.04 Linux كل صورة على لوحته (Load Image) وحفظها مجددًا؛ تطابقت كل نسخة محفوظة مع حجم الصورة الأصلية وألوانها (بمتوسط فرق أقل من 0.2 لكل قناة). لا تحمل الصورة النهائية العادية أي سير عمل ComfyUI لإعادة فتحه.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 من أصل 10 ملفات، للفتح فقط. استقبل InvokeAI 7.0.1 على Ubuntu 24.04 Linux كل صورة في معرضه وأعاد الصورة الكاملة بكسلًا ببكسل بالحجم الأصلي. لا تحمل الصورة النهائية العادية أي إعدادات InvokeAI لإعادة فتحها.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "استخدمنا في هذه الدرجة مصنفات Excel منشورة. لم نختبر الملفات المنزّلة من Google Sheets في GridCraft.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "استخدمنا في هذه الدرجة مصنفات Excel منشورة. لم نختبر الملفات المنزّلة من Google Sheets في Calc."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "استخدمنا في هذه الدرجة مصنفات Excel منشورة. لم نختبر الملفات المنزّلة من Google Sheets في Calc.",
+    "Needs the Premium plan.": "يتطلب خطة Premium.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton وLive علامتان تجاريتان لشركة Ableton AG، التي لا تربطها صلة بهذا الدليل.",
+    "Made with an older version.": "أُنشئت باستخدام إصدار أقدم.",
+    "Only some paid plans have the video calls.": "تتوفر مكالمات الفيديو في بعض الخطط المدفوعة فقط.",
+    "The bars don’t start at zero.": "لا تبدأ الأعمدة من الصفر.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
   },
   "de-DE": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Fügen Sie Live Intro VST2- oder VST3-Instrumente und -Effekte hinzu oder nutzen Sie Audio Units auf dem Mac.",
@@ -1521,7 +1527,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 von 10 Dateien, nur Öffnen. ComfyUI 0.50.0 unter Ubuntu 24.04 Linux öffnete jedes Bild auf seiner Arbeitsfläche (Load Image) und speicherte es erneut; jede gespeicherte Kopie stimmte in Größe und Farben mit dem Original überein (mittlere Abweichung unter 0,2 pro Kanal). Ein einfaches fertiges Bild enthält keinen ComfyUI-Workflow zum erneuten Öffnen.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 von 10 Dateien, nur Öffnen. InvokeAI 7.0.1 unter Ubuntu 24.04 Linux übernahm jedes Bild in seine Galerie und gab das vollständige Bild Pixel für Pixel in Originalgröße zurück. Ein einfaches fertiges Bild enthält keine InvokeAI-Einstellungen zum erneuten Öffnen.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "Für diese Note haben wir veröffentlichte Excel-Arbeitsmappen verwendet. Downloads aus Google Sheets haben wir in GridCraft nicht getestet.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Für diese Note haben wir veröffentlichte Excel-Arbeitsmappen verwendet. Downloads aus Google Sheets haben wir in Calc nicht getestet."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Für diese Note haben wir veröffentlichte Excel-Arbeitsmappen verwendet. Downloads aus Google Sheets haben wir in Calc nicht getestet.",
+    "Needs the Premium plan.": "Erfordert den Premium-Tarif.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist.",
+    "Made with an older version.": "Erstellt mit einer älteren Version.",
+    "Only some paid plans have the video calls.": "Nur manche kostenpflichtigen Pläne haben die Videoanrufe.",
+    "The bars don’t start at zero.": "Die Balken beginnen nicht bei null.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
   },
   "es-ES": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Añade instrumentos y efectos VST2 o VST3 a Live Intro, o usa Audio Units en Mac.",
@@ -2283,7 +2295,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 de 10 archivos, solo apertura. ComfyUI 0.50.0 en Ubuntu 24.04 Linux abrió cada imagen en su lienzo (Load Image) y la volvió a guardar; cada copia guardada coincidió en tamaño y colores con la original (diferencia media inferior a 0,2 por canal). Una imagen terminada normal no lleva ningún flujo de trabajo de ComfyUI que se pueda volver a abrir.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 de 10 archivos, solo apertura. InvokeAI 7.0.1 en Ubuntu 24.04 Linux incorporó cada imagen a su galería y devolvió la imagen completa píxel por píxel, al tamaño original. Una imagen terminada normal no lleva ajustes de InvokeAI que se puedan volver a abrir.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "Para esta nota usamos libros de Excel publicados. No hemos probado archivos descargados de Google Sheets en GridCraft.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Para esta nota usamos libros de Excel publicados. No hemos probado archivos descargados de Google Sheets en Calc."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Para esta nota usamos libros de Excel publicados. No hemos probado archivos descargados de Google Sheets en Calc.",
+    "Needs the Premium plan.": "Requiere el plan Premium.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton y Live son marcas comerciales de Ableton AG, que no tiene ninguna relación con esta guía.",
+    "Made with an older version.": "Creada con una versión anterior.",
+    "Only some paid plans have the video calls.": "Solo algunos planes de pago incluyen las videollamadas.",
+    "The bars don’t start at zero.": "Las barras no empiezan en cero.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
   },
   "fr-FR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Ajoutez des instruments et des effets VST2 ou VST3 à Live Intro, ou utilisez des Audio Units sur Mac.",
@@ -3045,7 +3063,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 fichiers sur 10, ouverture seule. ComfyUI 0.50.0 sur Ubuntu 24.04 Linux a ouvert chaque image sur son canevas (Load Image) et l’a enregistrée à nouveau ; chaque copie enregistrée correspondait à la taille et aux couleurs de l’originale (différence moyenne inférieure à 0,2 par canal). Une simple image finale ne contient aucun workflow ComfyUI à rouvrir.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 fichiers sur 10, ouverture seule. InvokeAI 7.0.1 sur Ubuntu 24.04 Linux a chargé chaque image dans sa galerie et a restitué l’image complète pixel par pixel, à la taille d’origine. Une simple image finale ne contient aucun paramètre InvokeAI à rouvrir.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "Pour cette note, nous avons utilisé des classeurs Excel publiés. Nous n’avons pas testé dans GridCraft les fichiers téléchargés depuis Google Sheets.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Pour cette note, nous avons utilisé des classeurs Excel publiés. Nous n’avons pas testé dans Calc les fichiers téléchargés depuis Google Sheets."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Pour cette note, nous avons utilisé des classeurs Excel publiés. Nous n’avons pas testé dans Calc les fichiers téléchargés depuis Google Sheets.",
+    "Needs the Premium plan.": "Nécessite l’offre Premium.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide.",
+    "Made with an older version.": "Créée avec une ancienne version.",
+    "Only some paid plans have the video calls.": "Les appels vidéo sont disponibles uniquement avec certains forfaits payants.",
+    "The bars don’t start at zero.": "Les barres ne commencent pas à zéro.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
   },
   "hi-IN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro में VST2 या VST3 इंस्ट्रूमेंट्स और इफेक्ट्स जोड़ें, या Mac पर Audio Units का उपयोग करें।",
@@ -3807,7 +3831,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 में से 10 फ़ाइलें, केवल खोलना। Ubuntu 24.04 Linux पर ComfyUI 0.50.0 ने हर तस्वीर को अपने कैनवास (Load Image) पर खोला और दोबारा सहेजा; हर सहेजी गई कॉपी मूल के आकार और रंगों से मेल खाई (प्रति चैनल औसत अंतर 0.2 से कम)। एक सामान्य तैयार तस्वीर में दोबारा खोलने के लिए कोई ComfyUI वर्कफ़्लो नहीं होता।",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 में से 10 फ़ाइलें, केवल खोलना। Ubuntu 24.04 Linux पर InvokeAI 7.0.1 ने हर तस्वीर को अपनी गैलरी में लिया और मूल आकार में पिक्सेल-दर-पिक्सेल पूरी तस्वीर वापस दी। एक सामान्य तैयार तस्वीर में दोबारा खोलने के लिए कोई InvokeAI सेटिंग्स नहीं होतीं।",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "इस ग्रेड के लिए हमने प्रकाशित Excel वर्कबुक इस्तेमाल कीं। हमने GridCraft में Google Sheets से डाउनलोड की गई फ़ाइलों की जाँच नहीं की है।",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "इस ग्रेड के लिए हमने प्रकाशित Excel वर्कबुक इस्तेमाल कीं। हमने Calc में Google Sheets से डाउनलोड की गई फ़ाइलों की जाँच नहीं की है।"
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "इस ग्रेड के लिए हमने प्रकाशित Excel वर्कबुक इस्तेमाल कीं। हमने Calc में Google Sheets से डाउनलोड की गई फ़ाइलों की जाँच नहीं की है।",
+    "Needs the Premium plan.": "इसके लिए Premium प्लान चाहिए।",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton और Live Ableton AG के ट्रेडमार्क हैं, जिनका इस गाइड से कोई संबंध नहीं है।",
+    "Made with an older version.": "पुराने वर्शन से बनाया गया।",
+    "Only some paid plans have the video calls.": "वीडियो कॉल केवल कुछ सशुल्क योजनाओं में उपलब्ध हैं।",
+    "The bars don’t start at zero.": "बार शून्य से शुरू नहीं होते।",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "पेड Ultimate एडिशन। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
   },
   "ja-JP": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live IntroにVST2またはVST3のインストゥルメントやエフェクトを追加するか、MacでAudio Unitsを使用します。",
@@ -4569,7 +4599,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 件中 10 ファイル（開くのみ）。Ubuntu 24.04 Linux 上の ComfyUI 0.50.0 で各画像をキャンバス（Load Image）に開いて再保存したところ、保存されたコピーはすべて元のサイズと色に一致しました（チャネルあたりの平均差 0.2 未満）。通常の完成画像には、再度開ける ComfyUI ワークフローは含まれていません。",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 件中 10 ファイル（開くのみ）。Ubuntu 24.04 Linux 上の InvokeAI 7.0.1 で各画像をギャラリーに取り込み、元のサイズでピクセル単位まで同一の完全な画像を出力できました。通常の完成画像には、再度開ける InvokeAI の設定は含まれていません。",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "この評価には公開されているExcelブックを使いました。Google スプレッドシートからダウンロードしたファイルは、GridCraftでは検証していません。",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "この評価には公開されているExcelブックを使いました。Google スプレッドシートからダウンロードしたファイルは、Calcでは検証していません。"
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "この評価には公開されているExcelブックを使いました。Google スプレッドシートからダウンロードしたファイルは、Calcでは検証していません。",
+    "Needs the Premium plan.": "Premium プランが必要です。",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton および Live は Ableton AG の商標です。同社はこのガイドとは関係ありません。",
+    "Made with an older version.": "以前のバージョンで作成。",
+    "Only some paid plans have the video calls.": "ビデオ通話は一部の有料プランでのみ利用できます。",
+    "The bars don’t start at zero.": "棒グラフの棒はゼロから始まっていません。",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
   },
   "ko-KR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro에 VST2 또는 VST3 악기 및 이펙트를 추가하거나 Mac에서 Audio Units를 사용하세요.",
@@ -5331,7 +5367,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10개 중 10개 파일, 열기만 테스트했습니다. Ubuntu 24.04 Linux의 ComfyUI 0.50.0이 각 이미지를 캔버스(Load Image)에 열어 다시 저장했으며, 저장된 복사본 모두 원본의 크기 및 색상과 일치했습니다(채널당 평균 차이 0.2 미만). 일반 완성 이미지에는 다시 열 수 있는 ComfyUI 워크플로가 들어 있지 않습니다.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10개 중 10개 파일, 열기만 테스트했습니다. Ubuntu 24.04 Linux의 InvokeAI 7.0.1이 각 이미지를 갤러리로 불러온 뒤 원본 크기 그대로 픽셀 단위까지 동일한 전체 이미지를 돌려주었습니다. 일반 완성 이미지에는 다시 열 수 있는 InvokeAI 설정이 들어 있지 않습니다.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "이 등급에는 공개된 Excel 통합 문서를 사용했습니다. Google Sheets에서 내려받은 파일은 GridCraft에서 테스트하지 않았습니다.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "이 등급에는 공개된 Excel 통합 문서를 사용했습니다. Google Sheets에서 내려받은 파일은 Calc에서 테스트하지 않았습니다."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "이 등급에는 공개된 Excel 통합 문서를 사용했습니다. Google Sheets에서 내려받은 파일은 Calc에서 테스트하지 않았습니다.",
+    "Needs the Premium plan.": "Premium 요금제가 필요합니다.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton과 Live는 Ableton AG의 상표로, 이 가이드와 연결이 없어요.",
+    "Made with an older version.": "더 오래된 버전으로 만들었어요.",
+    "Only some paid plans have the video calls.": "영상 통화는 일부 유료 요금제에만 있어요.",
+    "The bars don’t start at zero.": "막대가 0에서 시작하지 않습니다.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
   },
   "pt-BR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Adicione instrumentos e efeitos VST2 ou VST3 ao Live Intro, ou use Audio Units no Mac.",
@@ -6093,7 +6135,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 de 10 arquivos, somente abertura. O ComfyUI 0.50.0 no Ubuntu 24.04 Linux abriu cada imagem em sua tela (Load Image) e a salvou novamente; cada cópia salva correspondeu ao tamanho e às cores do original (diferença média abaixo de 0,2 por canal). Uma imagem pronta comum não carrega nenhum fluxo de trabalho do ComfyUI para reabrir.",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 de 10 arquivos, somente abertura. O InvokeAI 7.0.1 no Ubuntu 24.04 Linux levou cada imagem para sua galeria e devolveu a imagem completa pixel por pixel, no tamanho original. Uma imagem pronta comum não carrega nenhuma configuração do InvokeAI para reabrir.",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "Para esta nota, usamos pastas de trabalho do Excel publicadas. Não testamos no GridCraft arquivos baixados do Google Sheets.",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Para esta nota, usamos pastas de trabalho do Excel publicadas. Não testamos no Calc arquivos baixados do Google Sheets."
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "Para esta nota, usamos pastas de trabalho do Excel publicadas. Não testamos no Calc arquivos baixados do Google Sheets.",
+    "Needs the Premium plan.": "Exige o plano Premium.",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton e Live são marcas registradas da Ableton AG, que não tem conexão com este guia.",
+    "Made with an older version.": "Criada com uma versão anterior.",
+    "Only some paid plans have the video calls.": "As videochamadas estão disponíveis apenas em alguns planos pagos.",
+    "The bars don’t start at zero.": "As barras não começam do zero.",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
   },
   "zh-CN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "为 Live Intro 添加 VST2 或 VST3 乐器及效果器，或在 Mac 上使用 Audio Units。",
@@ -6855,7 +6903,13 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 个文件中通过 10 个（仅打开）。Ubuntu 24.04 Linux 上的 ComfyUI 0.50.0 在画布上打开每张图片（Load Image）并再次保存；每份保存的副本在尺寸和颜色上都与原图一致（每个通道平均差异小于 0.2）。一张普通的成品图片不包含可供重新打开的 ComfyUI 工作流。",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 个文件中通过 10 个（仅打开）。Ubuntu 24.04 Linux 上的 InvokeAI 7.0.1 将每张图片载入图库，并以原始尺寸逐像素无损输出完整图片。一张普通的成品图片不包含可供重新打开的 InvokeAI 设置。",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "这项评分使用的是公开发布的 Excel 工作簿。我们尚未在 GridCraft 中测试从 Google Sheets 下载的文件。",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "这项评分使用的是公开发布的 Excel 工作簿。我们尚未在 Calc 中测试从 Google Sheets 下载的文件。"
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "这项评分使用的是公开发布的 Excel 工作簿。我们尚未在 Calc 中测试从 Google Sheets 下载的文件。",
+    "Needs the Premium plan.": "需要 Premium 套餐。",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton 和 Live 是 Ableton AG 的商标，与本指南无关。",
+    "Made with an older version.": "使用旧版本制作。",
+    "Only some paid plans have the video calls.": "只有部分付费套餐支持视频通话。",
+    "The bars don’t start at zero.": "柱形图没有从零开始。",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
   },
   "zh-TW": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "在 Live Intro 中新增 VST2 或 VST3 樂器與效果器，或在 Mac 上使用 Audio Units。",
@@ -7617,6 +7671,12 @@
     "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.": "10 個檔案中的 10 個（僅開啟）。Ubuntu 24.04 Linux 上的 ComfyUI 0.50.0 在畫布上開啟每張圖片（Load Image）並重新儲存；每份已儲存副本的尺寸與色彩皆與原圖相符（每個色版的平均差異低於 0.2）。一張普通的成品圖片不含可重新開啟的 ComfyUI 工作流程。",
     "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen.": "10 個檔案中的 10 個（僅開啟）。Ubuntu 24.04 Linux 上的 InvokeAI 7.0.1 將每張圖片載入圖庫，並以原始尺寸逐像素傳回完整圖片。一張普通的成品圖片不含可重新開啟的 InvokeAI 設定。",
     "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in GridCraft.": "這項評分使用的是公開發布的 Excel 活頁簿。我們尚未在 GridCraft 中測試從 Google Sheets 下載的檔案。",
-    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "這項評分使用的是公開發布的 Excel 活頁簿。我們尚未在 Calc 中測試從 Google Sheets 下載的檔案。"
+    "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc.": "這項評分使用的是公開發布的 Excel 活頁簿。我們尚未在 Calc 中測試從 Google Sheets 下載的檔案。",
+    "Needs the Premium plan.": "需要 Premium 方案。",
+    "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.": "Ableton 和 Live 是 Ableton AG 的商標，本指南與該公司無關。",
+    "Made with an older version.": "以舊版製作。",
+    "Only some paid plans have the video calls.": "只有部分付費方案提供視訊通話。",
+    "The bars don’t start at zero.": "長條圖沒有從零開始。",
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
   }
 }
