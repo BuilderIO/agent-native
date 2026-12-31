@@ -150,7 +150,7 @@ it.each(DOCS_LOCALES)(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
     // oracle-change: GridCraft was retimed with the other spreadsheet apps on December 30.
-    expect(row("gridcraft")).toContain(" · D · 41.6/100");
+    expect(row("gridcraft")).toContain(" · D · 41/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );

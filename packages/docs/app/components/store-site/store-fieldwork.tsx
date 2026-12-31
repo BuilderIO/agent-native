@@ -73,6 +73,8 @@ export type Trial = {
   originalReviewExtra?: Record<string, string>;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
+  /** Jobs whose times we show without a grade, because an app didn’t finish them. */
+  ungradedTasks?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
   plannedRounds?: 5 | 7;
@@ -222,7 +224,7 @@ function matchedSeries(names: readonly string[], trial: Trial) {
     return runs.length === 1 ? runs[0]?.tasks : undefined;
   });
   return (tasks[0] ?? []).flatMap(({ task, actions = 1 }) => {
-    if (!task.trim()) return [];
+    if (!task.trim() || trial.ungradedTasks?.includes(task.trim())) return [];
     const series = tasks.flatMap((list) => {
       const matches = list?.filter(
         (entry) => entry.task.trim() === task.trim(),
@@ -1078,7 +1080,11 @@ export function WorkflowTrial({
       {rows.length > 0 && (
         <TimingChart names={[...names]} rows={rows} taskLabels={taskLabels} />
       )}
-      {rows.length > 0 && separate.length > 0 && (
+      {rows.length > 0 &&
+        separate.some(
+          ({ measurement }) =>
+            !trial.ungradedTasks?.includes(measurement.task),
+        ) && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}

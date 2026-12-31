@@ -59,6 +59,7 @@ export const excel: OriginalGuide = {
       "Save an Excel copy": "Save",
       "Recalculate after changing one rate": "Recalculate",
       "Filter to one region": "Filter",
+      "Filter to one region (not graded)": "Filter (not graded)",
       "Sort by three columns": "Sort",
       "Refresh a PivotTable": "PivotTable",
       "Save the workbook": "Save",

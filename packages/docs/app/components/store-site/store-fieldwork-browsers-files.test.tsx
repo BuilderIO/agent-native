@@ -16,6 +16,7 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { defaults, fitScore, originalValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -317,13 +318,40 @@ it("grades the four spreadsheet apps together and the GenOffice and Calc pair ap
     "GridCraft",
     "GenOffice Sheets",
   ]);
-  // oracle-change: All four apps were retimed on December 30.
-  expect(score(trial)).toEqual([81.5, 53, 41.6, 40.1]);
+  // oracle-change: A second December 30 run replaces the morning one.
+  expect(score(trial)).toEqual([80.7, 56.6, 41, 41.7]);
+  // Filter times are shown, and no grade counts them.
+  expect(
+    matchedTasks(
+      trial.runs.map((run) => run.app),
+      trial,
+    ).map((row) => row.task),
+  ).toEqual([
+    "Open a workbook with 120,000 rows",
+    "Paste 10,000 rows",
+    "Save an Excel copy",
+  ]);
   const rows = render(<ApartGrades trial={pair} />).getAllByRole("listitem");
   expect(score(pair)).toEqual([67, 100]);
   score(pair).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),
   );
+});
+
+it("keeps the Excel page's overall letters and order", () => {
+  const guide = alternatives.find((page) => page.slug === "excel");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const overall = (name: string) => {
+    const row = rows.find((item) => item.app === name);
+    assert(row);
+    return fitScore(row, defaults).score;
+  };
+  expect(originalValues(originalScores).overall).toBeCloseTo(83.0, 0);
+  expect(overall("LibreOffice Calc")).toBeCloseTo(68.5, 0);
+  expect(overall("GridCraft")).toBeCloseTo(60.5, 0);
+  expect(overall("GenOffice Sheets")).toBeCloseTo(60.3, 0);
+  expect(overall("GridCraft")).toBeGreaterThan(overall("GenOffice Sheets"));
 });
 
 // oracle-change: One Chrome 159 session timed all four chat apps, so it replaces the separate draft tests. Saved chats are listed without a grade.
