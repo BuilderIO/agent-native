@@ -705,8 +705,8 @@
       "t": "新測試：在一台 M4 晶片的 Mac mini 上測試五輪 · 2026 年 12 月 30 日"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "ec2041dfaa30",
-      "t": "**從我們的商店取得的 TextureCraft 在三項工作上都遠慢於開發者的 Mac App**，烘焙約慢 29 倍。網頁版只用處理器的一個核心烘焙，而 Mac App 使用繪圖晶片。本次比較不包括 Painter。"
+      "h": "3ce181208997",
+      "t": "**從我們的商店取得的 TextureCraft 在三項工作上都遠慢於開發者的 Mac App**，烘焙約慢 29 倍。我們測試的網頁版只用處理器的一個核心烘焙。新版本我們還沒有計時。本次比較不包括 Painter。"
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "66f844979ba1",
