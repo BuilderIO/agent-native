@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Only Handy, Hex and OpenWhispr are comparable here. Wispr Flow’s times come from a separate session. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
+  "We checked features and timed dictation in Hex, Handy and OpenWhispr, but we haven’t scored their release histories or counted user reports for an overall grade. Wispr Flow’s times come from a separate session. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,
