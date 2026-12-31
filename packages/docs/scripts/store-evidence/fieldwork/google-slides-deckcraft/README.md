@@ -8,7 +8,7 @@ Milliseconds in round order
 
 | App           | Task                       | Times                                                      |
 | ------------- | -------------------------- | ---------------------------------------------------------- |
-| Google Slides | Open and jump to slide 465 | 3475, 3246, 3570                                     |
+| Google Slides | Open and jump to slide 465 | 3475, 3246, 3570                                           |
 | Google Slides | Download a PDF             | 22395.119, 19014.267, 17897.731, 19320.28, 21398.197       |
 | Google Slides | Download a PowerPoint file | 5143.06, 5707.388, 6420.918, 9140.878, 6111.533            |
 | DeckCraft     | Open and jump to slide 465 | 2429.437, 2441.247, 2426.728                               |
@@ -19,11 +19,11 @@ Milliseconds in round order
 
 On December 30 a second reader, who didn’t know the earlier results while reading, read the saved recordings of this run again. Times are from the opening input: a mouse press on a link to the deck in Google Slides, and the file handed to the file chooser in DeckCraft. Our script also pressed End during every open, 1.77 to 2.01 seconds after that input, so each time is opening and then jumping to slide 465.
 
-| App           | Round | Last frame | Time (ms) | What ends it                        |
-| ------------- | ----- | ---------- | --------- | ----------------------------------- |
-| DeckCraft     | 1     | f0012      | 2429      | Thumbnails 464 and 465 are drawn    |
-| DeckCraft     | 2     | f0012      | 2441      | Thumbnails 464 and 465 are drawn    |
-| DeckCraft     | 3     | f0012      | 2427      | Thumbnails 464 and 465 are drawn    |
+| App           | Round | Last frame | Time (ms) | What ends it                                       |
+| ------------- | ----- | ---------- | --------- | -------------------------------------------------- |
+| DeckCraft     | 1     | f0012      | 2429      | Thumbnails 464 and 465 are drawn                   |
+| DeckCraft     | 2     | f0012      | 2441      | Thumbnails 464 and 465 are drawn                   |
+| DeckCraft     | 3     | f0012      | 2427      | Thumbnails 464 and 465 are drawn                   |
 | Google Slides | 1     | f0064      | 3475      | The Move-to-folder button appears beside the title |
 | Google Slides | 2     | f0068      | 3246      | The Move-to-folder button appears beside the title |
 | Google Slides | 3     | f0052      | 3570      | The Move-to-folder button appears beside the title |
@@ -32,10 +32,10 @@ We count a control that appears as part of opening. We didn’t count later chan
 
 ## Replaced Google Slides opening times
 
-| Times (ms)       | Published by                  | Why replaced                                              |
-| ---------------- | ----------------------------- | --------------------------------------------------------- |
-| 2057, 2359, 2218 | #12445, and again from #12887 | They stop before the Move-to-folder button appears.                 |
-| 2057, 2725, 2352 | #12808, until #12887          | They stop before the Move-to-folder button appears.                 |
+| Times (ms)       | Published by                  | Why replaced                                        |
+| ---------------- | ----------------------------- | --------------------------------------------------- |
+| 2057, 2359, 2218 | #12445, and again from #12887 | They stop before the Move-to-folder button appears. |
+| 2057, 2725, 2352 | #12808, until #12887          | They stop before the Move-to-folder button appears. |
 
 Leaving the button out, the second reader got 2157, 2725 and about 2380 ms, with the last thumbnail drawing in rounds 2 and 3. That matches 2725 in the second set, but not its first round, and its third only roughly. Nobody recorded why the first set ended where it did.
 

@@ -81,8 +81,8 @@
       "t": "**Des plantages, des vidéos qui ne se lisent pas et des notes du présentateur sur l’écran du public ont été signalés.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "252e6cb76583",
-      "t": "**Vous devez penser à enregistrer.** DeckCraft peut récupérer le travail après un plantage, mais n’enregistre pas automatiquement au fur et à mesure."
+      "h": "51cd37037128",
+      "t": "**Vous devez penser à enregistrer.** DeckCraft n’enregistre pas automatiquement au fur et à mesure, et lorsque nous avons rechargé la version web en décembre 2026, nos modifications non enregistrées ont disparu sans avertissement."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
