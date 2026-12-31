@@ -1861,6 +1861,7 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 // oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
 // oracle-change: The December 28 Mac session, with a matched bake, replaces the December 27 times.
 // oracle-change: The December 30 Mac rerun, with an 8-of-255 end rule, replaces the December 28 times.
+// oracle-change: The December 30 Linux rerun times TextureCraft’s web edition, which Get installs, with ArmorPaint and Material Maker on one machine; ArmorPaint scores A (100) and Material Maker D (15.4).
 it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
@@ -1883,12 +1884,12 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
       linux,
     ).map(({ values }) => values),
   ).toEqual([
-    [1668.5, 2600.1, 8511],
-    [2552.6, 5688.1, 24943.8],
-    [2628.3, 2096.7, 6404.8],
+    [1234, 13866, 12667],
+    [2033, 2793459, 25200],
+    [2900, 24034, 7267],
   ]);
   expect(rows.find((row) => row.app === "ArmorPaint")?.performance).toBeCloseTo(
-    94.196,
+    100,
     2,
   );
   expect(
@@ -1896,7 +1897,7 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   ).toBeCloseTo(78.5, 1);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
-  ).toBeCloseTo(19.643, 2);
+  ).toBeCloseTo(15.4, 1);
   expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);

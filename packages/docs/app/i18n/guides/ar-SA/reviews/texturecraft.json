@@ -105,8 +105,8 @@
       "t": "الكاميرا باللون الرمادي في وضع الخَبز في TextureCraft، مع قائمة بالخرائط المراد خبزها على اليسار"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "تخص هذه الدرجة نسخة الويب من TextureCraft، وهي ما يثبّته Get. وكانت أبطأ بكثير من تطبيق Mac من المطوّر على جهاز Mac نفسه. للأعمال الثقيلة، استخدم تطبيق Mac من المطوّر. فهو التطبيق الذي قسنا سرعته أمام Substance Painter."
+      "h": "a0068fef7c7d",
+      "t": "تخص هذه الدرجة نسخة الويب من TextureCraft، وهي ما يثبّته Get. وكانت أبطأ بكثير من تطبيق Mac من المطوّر على جهاز Mac نفسه. للأعمال الثقيلة، استخدم تطبيق Mac من المطوّر. فهو التطبيق الذي قسنا سرعته أمام Substance Painter. استغرق TextureCraft الذي تحصل عليه من Get نحو 47 دقيقة لخَبز خريطة الإطباق المحيطي بدقة 4096 على Linux، بينما استغرق ArmorPaint ثانيتين."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "رفض فتح الملفات الـ12 كلها. ولم نكرر الاختبار في إصدار الويب."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "قِسنا TextureCraft 0.7.4 مقابل Substance 3D Painter 12.2.1 على جهاز Mac. وقارنه اختبار منفصل على Linux ببطاقة رسوميات NVIDIA L4 مع ArmorPaint 1.1 وMaterial Maker 1.8."
+      "h": "8f70bb63d3f6",
+      "t": "قِسنا TextureCraft 0.7.4 مقابل Substance 3D Painter 12.2.1 على جهاز Mac. وقارن اختبار منفصل على Linux ببطاقة رسوميات NVIDIA L4 إصدار الويب منه مع ArmorPaint 1.1 وMaterial Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

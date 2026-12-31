@@ -4958,8 +4958,6 @@ const deDE = {
       "Wir messen diesen Test neu, deshalb können sich diese Tempo-Noten ändern.",
     retimingMonth:
       "Wir messen neu, wie schnell diese beiden Kalender den Monat wechseln. Die Tempo-Noten haben sich nicht geändert.",
-    retimingPainting:
-      "Wir messen ArmorPaint gegen TextureCraft neu, deshalb können sich die Tempo-Noten aus diesem Test ändern.",
     retimingSlides:
       "Wir messen neu, wie schnell diese drei Präsentations-Apps Decks öffnen, Bilder ersetzen und PDFs exportieren. Die Geschwindigkeitsnoten können sich daher ändern.",
     mailAppsTimed:

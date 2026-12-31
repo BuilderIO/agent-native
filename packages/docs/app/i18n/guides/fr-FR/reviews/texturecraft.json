@@ -105,8 +105,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "Cette note concerne la version web de TextureCraft, qui est celle installée par Get. Elle était bien plus lente que l’application Mac de l’éditeur sur le même Mac. Pour les tâches lourdes, utilisez l’application Mac de l’éditeur. C’est celle que nous avons chronométrée face à Substance Painter."
+      "h": "a0068fef7c7d",
+      "t": "Cette note concerne la version web de TextureCraft, qui est celle installée par Get. Elle était bien plus lente que l’application Mac de l’éditeur sur le même Mac. Pour les tâches lourdes, utilisez l’application Mac de l’éditeur. C’est celle que nous avons chronométrée face à Substance Painter. Le TextureCraft obtenu avec Get a mis environ 47 minutes à précalculer la map d’occlusion ambiante 4096 sous Linux ; ArmorPaint a mis 2 secondes."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "Il a rejeté les 12. Nous n’avons pas répété ce test dans l’édition web."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "Nous avons chronométré TextureCraft 0.7.4 face à Substance 3D Painter 12.2.1 sur un Mac. Un test Linux distinct avec une carte graphique NVIDIA L4 l’a comparé à ArmorPaint 1.1 et Material Maker 1.8."
+      "h": "8f70bb63d3f6",
+      "t": "Nous avons chronométré TextureCraft 0.7.4 face à Substance 3D Painter 12.2.1 sur un Mac. Un test Linux distinct avec une carte graphique NVIDIA L4 a comparé sa version web à ArmorPaint 1.1 et Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

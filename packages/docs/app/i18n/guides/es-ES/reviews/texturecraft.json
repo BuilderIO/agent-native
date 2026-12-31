@@ -105,8 +105,8 @@
       "t": "La cámara en gris en el modo de horneado de TextureCraft, con una lista de mapas para hornear a la izquierda"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "Esta nota corresponde a la versión web de TextureCraft, que es la que instala Get. Fue mucho más lenta que la app de Mac del desarrollador en el mismo Mac. Para trabajos pesados, usa la app de Mac del desarrollador. Esa es la que cronometramos frente a Substance Painter."
+      "h": "a0068fef7c7d",
+      "t": "Esta nota corresponde a la versión web de TextureCraft, que es la que instala Get. Fue mucho más lenta que la app de Mac del desarrollador en el mismo Mac. Para trabajos pesados, usa la app de Mac del desarrollador. Esa es la que cronometramos frente a Substance Painter. El TextureCraft que obtienes con Get tardó unos 47 minutos en hornear el mapa de oclusión ambiental de 4096 en Linux; ArmorPaint tardó 2 segundos."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "Rechazó los 12. No repetimos esta prueba en la versión web."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "Medimos TextureCraft 0.7.4 frente a Substance 3D Painter 12.2.1 en un Mac. Otra prueba en Linux con una tarjeta gráfica NVIDIA L4 lo comparó con ArmorPaint 1.1 y Material Maker 1.8."
+      "h": "8f70bb63d3f6",
+      "t": "Medimos TextureCraft 0.7.4 frente a Substance 3D Painter 12.2.1 en un Mac. Otra prueba en Linux con una tarjeta gráfica NVIDIA L4 comparó su edición web con ArmorPaint 1.1 y Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

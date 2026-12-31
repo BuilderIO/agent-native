@@ -4649,8 +4649,6 @@ const messages = {
     retimingTest: "我們正在重新測試這組比較，因此這些速度評等可能會變更。",
     retimingMonth:
       "我們正在重新測量這兩款行事曆切換月份的時間。速度評分沒有變動。",
-    retimingPainting:
-      "我們正在重新測試 ArmorPaint 與 TextureCraft 的速度，因此該測試得出的速度評級可能會改變。",
     retimingSlides:
       "我們正在重新測量這三款簡報應用程式開啟簡報、替換圖片和匯出 PDF 的時間，因此速度評分可能會變動。",
     mailAppsTimed:
