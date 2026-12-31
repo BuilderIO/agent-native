@@ -2,6 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import {
+  ActionInputValidationError,
+  actionCallIntent,
+} from "@agent-native/core/action";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -561,7 +565,7 @@ describe("list-content-databases", () => {
     });
   });
 
-  it("finds an exact Personal database and classifies system collections without title or count assumptions", async () => {
+  it("rejects unscoped system inventory through input validation and keeps accessible scoped inventory", async () => {
     const spaceId = "content_space_personal_dd0c011c68137c2ae7baa4d672932070";
     const feedbackDatabaseId = "7uLr3ect3IIm";
     const feedbackDocumentId = "FJk2OZ1SWcZ9";
@@ -592,6 +596,21 @@ describe("list-content-databases", () => {
         hideFromSearch: true,
       });
     }
+
+    const invalidInventory = await actionCallIntent(
+      listContentDatabasesAction,
+      { includeSystemCollections: true },
+    );
+    expect(invalidInventory.valid).toBe(false);
+    if (invalidInventory.valid) throw new Error("expected invalid input");
+    expect(invalidInventory.error).toBeInstanceOf(ActionInputValidationError);
+    expect(invalidInventory.error).toHaveProperty(
+      "message",
+      expect.stringContaining("spaceId"),
+    );
+    expect(listContentDatabasesAction.tool.description).toContain(
+      "requires an exact spaceId",
+    );
 
     await runWithRequestContext({ userEmail: OWNER }, async () => {
       const inventory = await listContentDatabasesAction.run({
