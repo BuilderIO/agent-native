@@ -1,7 +1,10 @@
 import { stablePrefixCacheControl } from "../agent/engine/prompt-cache.js";
 import { commercialSurfacesHidden } from "../client/app-config.js";
 import { getDbExec } from "../db/client.js";
-import { ensureObservabilityTables } from "../observability/store.js";
+import {
+  ensureObservabilityTables,
+  sharedChatThreadsSql,
+} from "../observability/store.js";
 import {
   loadRunExchanges,
   numberField,
@@ -19,6 +22,40 @@ import {
 
 /** Run insights are always read for one app, never across all apps. */
 type RunAccessInput = UsageMetricsAccessInput & { app: string };
+
+function sharedRunScope(input: {
+  viewerEmail: string;
+  orgId?: string | null;
+  requestedScope: UsageMetricsScope;
+  resolved: {
+    ownerEmails: readonly string[];
+    ownerScope: { where: string; args: unknown[] };
+  };
+  appScope: { where: string; args: unknown[] };
+}): { where: string; args: unknown[] } | null {
+  if (input.requestedScope !== "me") return null;
+  const viewer = input.viewerEmail.trim().toLowerCase();
+  if (!viewer) return null;
+  if (
+    input.resolved.ownerEmails.length !== 1 ||
+    input.resolved.ownerEmails[0]!.trim().toLowerCase() !== viewer
+  ) {
+    return null;
+  }
+  const shared = sharedChatThreadsSql({
+    userEmail: viewer,
+    orgId: input.orgId,
+  });
+  if (!shared) return null;
+  return {
+    where: `${input.appScope.where} AND (${input.resolved.ownerScope.where} OR ${shared.sql})`,
+    args: [
+      ...input.appScope.args,
+      ...input.resolved.ownerScope.args,
+      ...shared.args,
+    ],
+  };
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RUN_LIMIT = 25;
@@ -707,13 +744,27 @@ export async function getUsageInsights(
   const sinceMs = Date.now() - sinceDays * DAY_MS;
   const previousSinceMs = sinceMs - sinceDays * DAY_MS;
   const appScope = usageAppScope(accessInput.app.trim());
+  const requestedScope = input.scope === "workspace" ? "workspace" : "me";
   const resolved = await resolveScope(
     accessInput,
-    input.scope === "workspace" ? "workspace" : "me",
+    requestedScope,
     input.userEmail,
   );
-  const scopeWhere = `${appScope.where} AND ${resolved.ownerScope.where}`;
-  const scopeArgs = [...appScope.args, ...resolved.ownerScope.args];
+  const readableScope = sharedRunScope({
+    viewerEmail: accessInput.ownerEmail,
+    orgId: accessInput.orgId,
+    requestedScope,
+    resolved,
+    appScope,
+  });
+  // raw-sql-ok: joins fixed filters; every value is a bound ? arg
+  const scopeWhere =
+    readableScope?.where ??
+    `${appScope.where} AND ${resolved.ownerScope.where}`;
+  const scopeArgs = readableScope?.args ?? [
+    ...appScope.args,
+    ...resolved.ownerScope.args,
+  ];
 
   // Only prompt-linked usage, so "spent on N prompts" divides like with like.
   const period = "CASE WHEN created_at >= ? THEN 'current' ELSE 'previous' END";
@@ -797,27 +848,41 @@ export async function getUsageRun(
 ): Promise<UsageRunDetail | null> {
   await ensureUsageTable();
   const appScope = usageAppScope(accessInput.app.trim());
+  const requestedScope = input.scope === "workspace" ? "workspace" : "me";
   const resolved = await resolveScope(
     accessInput,
-    input.scope === "workspace" ? "workspace" : "me",
+    requestedScope,
     input.userEmail,
   );
+  const readableScope = sharedRunScope({
+    viewerEmail: accessInput.ownerEmail,
+    orgId: accessInput.orgId,
+    requestedScope,
+    resolved,
+    appScope,
+  });
+  // raw-sql-ok: joins fixed filters; every value is a bound ? arg
+  const scopeWhere =
+    readableScope?.where ??
+    `${appScope.where} AND ${resolved.ownerScope.where}`;
+  const scopeArgs = readableScope?.args ?? [
+    ...appScope.args,
+    ...resolved.ownerScope.args,
+  ];
+  // raw-sql-ok: fixed columns and filter clauses; every value is a bound ? arg
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, ${RUN_COLUMNS}, COUNT(*) AS row_count
       FROM token_usage
-      WHERE run_id = ? AND ${appScope.where} AND ${resolved.ownerScope.where}
+      WHERE run_id = ? AND ${scopeWhere}
       GROUP BY run_id`,
-    args: [input.runId, ...appScope.args, ...resolved.ownerScope.args],
+    args: [input.runId, ...scopeArgs],
   });
   const row = rows[0] as Record<string, unknown> | undefined;
   // The usage row is the access check: spans are only read for a run the
   // caller's scope can already see.
   if (!row || numberField(row, "row_count") === 0) return null;
 
-  const runScope = {
-    where: `${appScope.where} AND ${resolved.ownerScope.where}`,
-    args: [...appScope.args, ...resolved.ownerScope.args],
-  };
+  const runScope = { where: scopeWhere, args: scopeArgs };
   const [exchanges, traces, scores, feedback, costs, billing] =
     await Promise.all([
       loadRunExchanges([row]),
