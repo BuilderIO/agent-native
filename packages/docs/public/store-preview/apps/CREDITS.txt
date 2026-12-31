@@ -3328,7 +3328,7 @@ guides/mailcraft/new-meeting-local.webp
 
 guides/calendar/studio-week.webp
 guides/calendar/studio-booking.webp
-  Our screenshots of Agent-Native Calendar running locally in Chrome on macOS, source 7a64c42d6757. Cropped to the seven-day grid and guest details form.
+  Our screenshots of Agent-Native Calendar running locally in Chrome on macOS. Cropped to the seven-day grid and guest details form.
   We imported a studio schedule we wrote for the week of January 7–13, 2029. The guest form shows a separate selection before submission.
 
 guides/indesign/magazine-spread.webp
