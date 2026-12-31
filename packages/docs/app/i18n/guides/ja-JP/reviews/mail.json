@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "架空アカウントの Agent-Native Mail 受信トレイで、j を押すとキーボードで受信トレイを下へ移動し、h を押すと来週がハイライトされた Remind me メニューが開き、Escape を押すとメニューが閉じて受信トレイに戻ります"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "各ジョブ5回の中央値 · Mac · 2026年12月27日"
     }
   }
 }

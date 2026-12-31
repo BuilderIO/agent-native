@@ -4622,6 +4622,9 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
+    timedApart:
+      "{{app}} 和 {{original}} 是在不同的測試中計時的，因此兩者的速度評等無法直接比較。",
+    stepsOnly: "這些時間僅涵蓋所列步驟。細微差異可能來自背景活動。",
     linkedTests:
       "{{shared}} 參加了兩項測試，我們藉此把 {{extra}} 換算到與 {{other}} 測試相同的尺度上。這裡假設在那些工作上 {{extra}} 與 {{shared}} 的差距相同。",
     separateTests:
@@ -4650,11 +4653,14 @@ const messages = {
     retimingMonth:
       "我們正在重新測量這兩款行事曆切換月份的時間。速度評分沒有變動。",
     retimingSlides:
-      "我們正在重新測量這三款簡報應用程式開啟簡報、替換圖片和匯出 PDF 的時間，因此速度評分可能會變動。",
+      "我們在 12 月 30 日重新測量了這三款簡報應用程式，但耗時達一秒以上的工作太少，無法為該次測試評分。這裡的速度評分來自 12 月 26 日，部分取決於開啟簡報的計時方式，再次測試後可能會變動。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
   },
   grades: {
+    noScores: "這些應用程式在本次比較中沒有評分。",
+    seeResults: "查看編輯結果",
+    notGradedWeighted: "未評等：{{columns}}。此分數是其餘評等的加權平均值。",
     app: "應用程式",
     tableLabel: "各應用程式的評分",
     about: "關於這些評分",

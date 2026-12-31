@@ -1877,7 +1877,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       />
       {english && original && original.choices.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
-          <p className={body}>{reviewCopy.outside}</p>
+          <p className={body}>
+            {page.locale === "en-US"
+              ? reviewCopy.outside
+              : t("grades.noScores")}
+          </p>
           <ul className="m-0 list-none space-y-2 p-0">
             {original.choices.map((choice) => {
               const details = choiceDetails(choice);
@@ -2003,7 +2007,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             (
               page.stage2?.method ??
               guideData(guide.slug)?.method ??
-              originalValues(page.originalScores).cells[1]?.native
+              (originalValues(page.originalScores).cells[1]?.native &&
+                (page.locale === "en-US"
+                  ? originalValues(page.originalScores).cells[1]?.native
+                  : t("grades.nativeNote", { app: guide.name })))
             )
               ?.split("\n\n")
               .map((paragraph) => (

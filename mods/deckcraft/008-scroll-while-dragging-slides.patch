@@ -1,0 +1,83 @@
+diff --git a/crates/ui-egui/src/panels/thumbs.rs b/crates/ui-egui/src/panels/thumbs.rs
+index 6d7e0d2..c3307c2 100644
+--- a/crates/ui-egui/src/panels/thumbs.rs
++++ b/crates/ui-egui/src/panels/thumbs.rs
+@@ -79,6 +79,16 @@ pub(crate) fn drop_slide_drag(app: &mut SlideApp) {
+     }
+ }
+ 
++/// How far a list's content moves per second while something is dragged at height `y`: up when it is
++/// held near the bottom of `view`, down near the top, faster the closer it is to the edge or past it.
++fn edge_scroll(view: Rect, y: f32) -> f32 {
++    const ZONE: f32 = 48.0;
++    const FASTEST: f32 = 900.0;
++    let zone = ZONE.min(view.height() / 4.0).max(1.0);
++    let speed = |into: f32| (into / zone).clamp(0.0, 1.0) * FASTEST;
++    speed(view.top() + zone - y) - speed(y - (view.bottom() - zone))
++}
++
+ /// Render the slide thumbnail pane, including section headers, selection, and scroll state.
+ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+     let t = Tokens::get(ui.ctx());
+@@ -287,6 +297,13 @@ fn list(app: &mut SlideApp, ui: &mut Ui) {
+             }
+             let y = rects.iter().find(|(i, _)| *i == to).map(|(_, r)| r.min.y + 2.0).or_else(|| rects.last().map(|(_, r)| r.max.y)).unwrap_or(0.0);
+             ui.painter().line_segment([pos2(26.0, y), pos2(width, y)], Stroke::new(2.0, t.accent));
++            // Held at the top or bottom edge, the list moves on, so a slide can go anywhere in the deck.
++            let speed = edge_scroll(ui.clip_rect(), pp.y);
++            if speed != 0.0 {
++                let step = speed * ui.input(|i| i.stable_dt).min(0.1);
++                ui.scroll_with_delta_animation(vec2(0.0, step), egui::style::ScrollAnimation::none());
++                ui.ctx().request_repaint();
++            }
+         }
+         if ui.input(|i| i.pointer.any_released()) {
+             drop_slide_drag(app);
+@@ -500,6 +517,47 @@ mod tests {
+         assert!((held - jumped).abs() < 1.0, "no re-scroll for a visible slide: {jumped} -> {held}");
+     }
+ 
++    /// Holding a dragged slide at the edge of the list scrolls it, so it can be dropped on a place that
++    /// was out of view.
++    #[test]
++    fn dragging_to_the_edge_scrolls_the_list() {
++        let mut h = harness();
++        for _ in 0..30 {
++            h.state_mut().session.execute("slide.new", &json!({})).unwrap();
++        }
++        h.state_mut().session.execute("slide.go", &json!({"index": 0})).unwrap();
++        h.run_steps(3);
++        let ids = order(&h);
++        let from = h.get_by_label("Slide 1").rect().center();
++        h.hover_at(from);
++        h.run_steps(1);
++        h.drag_at(from);
++        h.run_steps(1);
++        h.hover_at(from + vec2(0.0, 40.0));
++        h.run_steps(5);
++        assert_eq!(thumbs_scroll(&h), 0.0, "away from the edge the list stays");
++        // The status bar is below the list, so this is past its bottom edge.
++        let bottom = egui::pos2(from.x, 795.0);
++        h.hover_at(bottom);
++        h.run_steps(60);
++        assert!(thumbs_scroll(&h) > 200.0, "the list moved on, offset {}", thumbs_scroll(&h));
++        h.run_steps(600);
++        h.drop_at(bottom);
++        h.run_steps(3);
++        let mut moved = ids.clone();
++        moved.rotate_left(1);
++        assert_eq!(order(&h), moved, "the slide went from first to last");
++    }
++
++    #[test]
++    fn edge_scroll_moves_towards_the_nearer_edge() {
++        let view = Rect::from_min_max(pos2(0.0, 100.0), pos2(200.0, 700.0));
++        assert_eq!(edge_scroll(view, 400.0), 0.0);
++        assert!(edge_scroll(view, 110.0) > 0.0);
++        assert!(edge_scroll(view, 690.0) < edge_scroll(view, 660.0));
++        assert_eq!(edge_scroll(view, 2000.0), edge_scroll(view, 700.0), "past the edge is no faster");
++    }
++
+     /// A tall window, so every thumbnail of a small deck is on screen.
+     fn tall_harness(slides: usize) -> (Harness<'static, SlideApp>, Vec<u32>) {
+         let mut s = Session::with_new();

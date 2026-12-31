@@ -677,8 +677,8 @@
       "t": "Manus saisissait le texte plus vite dans la zone de message du bureau. OpenClaw changeait d'écran plus vite. Nous n'avons mesuré la vitesse de réponse d'aucun des deux assistants."
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "Un terminal Linux dans un espace de démo fictif où cat affiche le fichier demo-notes SKILL.md et openclaw skills info demo-notes reconnaît la compétence localement sans rien exécuter, puis clear revient à l’invite propre"
+      "h": "dc225d90d49a",
+      "t": "Terminal Linux dans un espace de démo fictif où cat affiche le fichier demo-notes SKILL.md et openclaw skills info demo-notes reconnaît la compétence localement sans rien exécuter."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
       "h": "e04bb99c27b0",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Paramètres des modèles"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "Temps médian par tâche sur un Mac · Cinq séries de saisie et de suppression, trois de changement d'écran · 27 décembre 2026"
     }
   }
 }

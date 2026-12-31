@@ -17,7 +17,7 @@ import { MAX_UPLOAD_BYTES } from "@/lib/compress";
 import { defaultRecordingTitle } from "@/lib/recording-title";
 import { isMobileRecorderRuntime } from "@/lib/recording-visibility";
 import { uploadVideoBlobThumbnail } from "@/lib/thumbnail-capture";
-import { uploadChunkRequest } from "@/lib/upload-request";
+import { uploadChunkRequestWithRetry } from "@/lib/upload-request";
 import { probeVideoMetadata, resolveVideoMimeType } from "@/lib/video-metadata";
 
 const CHUNK_PARALLELISM = 4;
@@ -186,7 +186,7 @@ export function useDropVideoUpload(
             if (!item) break;
             let chunkRes: Response;
             try {
-              chunkRes = await uploadChunkRequest({
+              chunkRes = await uploadChunkRequestWithRetry({
                 url: item.url,
                 contentType: mimeType,
                 body: await item.slice.arrayBuffer(),
@@ -254,10 +254,11 @@ export function useDropVideoUpload(
         let finalRes: Response | null = null;
         let finalResponseText = "";
         try {
-          finalRes = await uploadChunkRequest({
+          finalRes = await uploadChunkRequestWithRetry({
             url: finalChunkDesc.url,
             contentType: mimeType,
             body: await finalChunkDesc.slice.arrayBuffer(),
+            isFinal: true,
             signal: abort.signal,
           });
         } catch (error) {
@@ -331,6 +332,7 @@ export function useDropVideoUpload(
           fetch(appApiPath(`/api/uploads/${createdId}/abort`), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            keepalive: true,
             body: JSON.stringify({
               reason: message,
               failureCode:

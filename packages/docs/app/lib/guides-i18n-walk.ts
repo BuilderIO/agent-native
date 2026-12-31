@@ -224,6 +224,7 @@ const review = fields(
       "takeaway",
       "feedback",
       "activity",
+      "gradeNote",
     ),
     description: [":desc", text],
     verdict: [":v", fields(verdict)],

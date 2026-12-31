@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "El grafo de muestra Atomic y la vista previa 3D de Rounded cube en MaterialCraft. Al ajustar Base Color a cobre y subir Metalness a 1, el cubo blanco se convierte en cobre metálico brillante con relieve punteado, la vista 3D se inclina para captar los reflejos en las esquinas y luego los ajustes vuelven al acabado blanco."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "La C de MaterialCraft está cerca del límite: 51,5, y la C empieza en 50. Sale de una prueba nueva en un Mac con cuatro tareas, que sustituye a una en Linux con tres. No demuestra que MaterialCraft se haya vuelto más rápido."
     }
   }
 }

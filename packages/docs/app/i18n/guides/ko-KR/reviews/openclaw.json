@@ -677,8 +677,8 @@
       "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+      "h": "dc225d90d49a",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하는 Linux 터미널."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
       "h": "e04bb99c27b0",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "모델 설정"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "한 대의 Mac에서 작업당 중간 시간 · 타이핑과 삭제 5라운드, 전환 3라운드 · 2026년 12월 27일"
     }
   }
 }

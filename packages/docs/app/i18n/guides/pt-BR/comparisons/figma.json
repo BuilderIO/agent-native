@@ -785,16 +785,16 @@
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "8df5ecb2de7d",
-      "t": "Somente visualização · Cinco rodadas em um Mac · 27 de dezembro de 2026"
+      "h": "8da1e9781950",
+      "t": "Somente visualização · Três rodadas em um Mac · 30 de dezembro de 2026"
     },
     "cmp:figma:add[0].summary": {
       "h": "88c9633e2cca",
       "t": "**O FigCraft abriu um design local em menos da metade do tempo que o Figma levou online.** A pré-visualização da Community sem login do Figma precisou esperar pela rede. Apenas a visualização conta para essas notas.\n\nCom uma conta do Figma, mover um quadro com o teclado foi mais rápido no Figma. O FigCraft abriu o design salvo mais rápido, ajudado por um arquivo local e um editor que já estava aberto."
     },
     "cmp:figma:add[0].method": {
-      "h": "1cd251c1f1aa",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desativado. No FigCraft 0.20.0 soltamos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e ampliamos e reduzimos cinco vezes nas mesmas amostras de cor. Cronometramos 20 trocas de página e 10 ações de zoom até o canvas atualizar. Os apps ajustaram as páginas de forma diferente. A troca de página no FigCraft variou 36% entre as rodadas. Mantivemos todas as cinco.\n\nEdição com login, sem nota: em um Mac mini com M2 Pro, o Figma foi mais rápido para mover um frame sete vezes com o teclado (2.71 segundos contra 4.96 do FigCraft). O FigCraft abriu um design salvo em 0.66 segundos contra 2.41 do Figma, em parte porque o arquivo estava no Mac e o editor já estava carregado, enquanto o Figma carregou da nuvem."
+      "h": "26021a3ee406",
+      "t": "30 de dezembro de 2026 · Usamos o Chrome 159 em um Mac mini (M4, 16 GB de memória, macOS 26.6.2) em uma janela de 1.320 × 803, com um perfil novo e o cache do navegador desativado para cada app em cada rodada. A edição web 0.20.0 do FigCraft rodou a partir do Mac de teste. O Figma foi primeiro nas rodadas um e três, e o FigCraft na rodada dois.\n\nAmbos exibiram o USWDS Design Kit Beta de 59 páginas. O cronômetro do Figma correu desde o Return que carrega a prévia da Community até o design ser desenhado, sem contar nossa espera para clicar em Preview. O do FigCraft somou duas partes: carregar o editor e depois escolher o arquivo local no painel Open do Mac até o design ser desenhado. O tempo gasto navegando pelo painel não é contado, nem nossa espera para fechar o relatório de importação.\n\nAlternamos 20 vezes entre Typography, Spacing, Color e Start here. O cronômetro do Figma começou no clique que abre sua lista de páginas, e o do FigCraft no clique sobre a página. Ampliamos cinco vezes e reduzimos cinco vezes. Os apps ajustam as páginas de forma diferente.\n\nDesta vez, aplicamos zoom nos dois apps com o mesmo gesto de pinça, de 4% até cerca de 31% e de volta. Antes, usávamos os botões de zoom do Figma e as teclas do FigCraft, cujos passos não coincidem, e o Figma sem login ignora teclas de zoom.\n\nUsamos o resultado do meio de três rodadas para cada tarefa e demos um décimo de segundo de tolerância por ação. Quando um texto minúsculo passa a contar como nítido é uma questão de julgamento. Dois avaliadores e uma comparação de pixels deram ao Figma uma pontuação de velocidade entre 57 e 68, sempre um C.\n\nO zoom pelos botões não entra na nota. O Figma levou de cerca de 4 a 17 segundos ali dependendo desse julgamento, contra cerca de 2 no FigCraft, e avaliar isso em seu lugar daria ao Figma qualquer nota entre D e C.\n\nEdição com login, sem nota: em um Mac mini com M2 Pro, o Figma foi mais rápido para mover um frame sete vezes com o teclado (2,71 segundos contra 4,96 do FigCraft). O FigCraft abriu um design salvo em 0,66 segundos contra 2,41 do Figma, em parte porque o arquivo estava no Mac e o editor já estava carregado, enquanto o Figma carregou da nuvem."
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "385103affb87",

@@ -785,16 +785,16 @@
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "8df5ecb2de7d",
-      "t": "僅供檢視 · 在一台 Mac 上進行五輪測試 · 2026 年 12 月 27 日"
+      "h": "8da1e9781950",
+      "t": "僅供檢視 · 在一台 Mac 上進行三輪測試 · 2026 年 12 月 30 日"
     },
     "cmp:figma:add[0].summary": {
       "h": "88c9633e2cca",
       "t": "**FigCraft 在不到 Figma 線上所需時間的一半內開啟了本機設計。** Figma 未登入的 Community 預覽必須等待網路。只有檢視會計入這些評級。\n\n使用 Figma 帳號時，在 Figma 中用鍵盤移動畫格較快。FigCraft 開啟已儲存設計較快，這受惠於本機檔案和已開啟的編輯器。"
     },
     "cmp:figma:add[0].method": {
-      "h": "1cd251c1f1aa",
-      "t": "我們在一台配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們在關閉瀏覽器快取的情況下開啟 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我們放入本機檔案並關閉匯入報告。我們在四個對應頁面之間切換 20 次，並在相同的色票上縮放五次。我們對 20 次頁面切換和 10 次縮放動作計時，直到畫布更新為止。兩款應用程式對頁面的符合方式不同。FigCraft 的頁面切換在各輪之間有 36% 的差異。我們保留全部五輪的結果。\n\n不計等級的已登入編輯測試：在一台配備 M2 Pro 的 Mac mini 上，Figma 用鍵盤移動畫框七次的速度較快（2.71 秒，FigCraft 為 4.96 秒）。FigCraft 開啟已儲存設計只需要 0.66 秒，Figma 為 2.41 秒，部分原因是 FigCraft 的檔案在本機且編輯器已經載入，而 Figma 則是從雲端載入。"
+      "h": "26021a3ee406",
+      "t": "2026 年 12 月 30 日 · 我們在一台配備 M4、16 GB 記憶體、macOS 26.6.2 的 Mac mini 上使用 Chrome 159（1,320 × 803 視窗），每輪每款應用程式皆使用全新設定檔並關閉瀏覽器快取。FigCraft 網頁版 0.20.0 在這台測試 Mac 上執行。第一輪和第三輪先測 Figma，第二輪先測 FigCraft。\n\n兩者都顯示 59 頁的 USWDS Design Kit Beta。Figma 從按下 Return 載入 Community 預覽開始計時，直到設計繪製完成，不計等待點擊 Preview 的時間。FigCraft 合計兩段時間：載入編輯器，以及在 Mac 的 Open 面板選取本機檔案直到設計繪製完成。操作面板所花的時間與等待關閉匯入報告的時間均不計入。\n\n我們在 Typography、Spacing、Color 與 Start here 四個頁面之間切換了 20 次。Figma 從按下開啟頁面清單開始計時，FigCraft 從點擊頁面開始計時。我們放大五次並縮小五次。兩款應用程式對頁面的符合方式不同。\n\n這次我們在兩款應用程式都使用相同的雙指捏合手勢，從 4% 縮放到約 31% 再縮回。先前我們使用 Figma 的縮放按鈕與 FigCraft 的快捷鍵，兩者的級距不匹配，且未登入的 Figma 會忽略縮放快捷鍵。\n\n每項工作我們取三輪的中間值，每次操作允許 0.1 秒的寬限。小字何時算清晰屬於主觀判斷。兩位評估者與一次像素比較給 Figma 的速度評分落在 57 到 68 之間，每次都是 C。\n\n使用按鈕縮放不計入評級。依據上述判斷，Figma 在此耗時約 4 到 17 秒，FigCraft 則約 2 秒；若改為將此納入評級，Figma 的等級會落在 D 到 C 之間。\n\n不計等級的已登入編輯測試：在一台配備 M2 Pro 的 Mac mini 上，Figma 用鍵盤移動畫框七次的速度較快（2.71 秒，FigCraft 為 4.96 秒）。FigCraft 開啟已儲存設計只需要 0.66 秒，Figma 為 2.41 秒，部分原因是 FigCraft 的檔案在本機且編輯器已經載入，而 Figma 則是從雲端載入。"
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "385103affb87",

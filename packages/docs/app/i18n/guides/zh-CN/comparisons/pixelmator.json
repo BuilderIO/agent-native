@@ -657,8 +657,8 @@
       "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
     },
     "cmp:pixelmator:trial.method": {
-      "h": "f663d16ca270",
-      "t": "我们在 2026 年 12 月 25 日计时测试了打开和缩放，两款应用各自运行在一台同型号 Mac mini 上（M4，10 核，16 GB 内存，macOS 26.6.2）。我们在 12 月 28 日重新测试了 PNG 导出，两款应用都在同一台配备 48 GB 内存和 macOS 27.2 的 M5 Mac 上运行。我们首次的 PNG 计时漏掉了 Pixelmator Pro 在保存窗口打开期间完成的工作，也没有等待 Compositor 的“Working...”提示消失。我们使用的是来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有对本页大多数检查所用的 Compositor 2.1.1 进行计时。每款应用每项任务运行三轮，取中间值。每项任务为每款应用提供 0.1 秒无扣分余量，且仅当至少一款应用耗时达到一秒或更长时该任务才计入评分。测试图片由我们自制，是一张 10,240 × 7,680 像素的双图层 PSD。打开和缩放都包含点击另一图层的操作，以确认应用已恢复响应。导出从首次点击开始，直到 PNG 完全写入、画面静止且不再显示进度提示为止。输入文件名和文件夹的时间不计入，除非应用在此期间正在处理。启动应用的时间不计入。在正式计时打开之前，应用已经打开过这张图片和另一张图片。我们检查了每一次结果：PNG 必须在每个像素上与原图一致，缩小后的图片必须尺寸正确并保留两个图层。PhotoCraft 未参加此项测试。 在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在单独的三应用测试中，保存窗口打开的时间更长，这部分工作为 Pixelmator Pro 的 PNG 导出增加了 6.7 秒。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
+      "h": "9539b622d3fb",
+      "t": "我们在 2026 年 12 月 25 日计时测试了打开和缩放，两款应用各自运行在一台同型号 Mac mini 上（M4，10 核，16 GB 内存，macOS 26.6.2）。我们在 12 月 28 日重新测试了 PNG 导出，两款应用都在同一台配备 48 GB 内存和 macOS 27.2 的 M5 Mac 上运行。我们首次的 PNG 计时漏掉了 Pixelmator Pro 在保存窗口打开期间完成的工作，也没有等待 Compositor 的“Working...”提示消失。我们使用的是来自 App Store 的 Pixelmator Pro 5.0，以及单独测试副本中的 Compositor 1.9.5。我们没有对本页大多数检查所用的 Compositor 2.1.1 进行计时。每款应用每项任务运行三轮，取中间值。每项任务为每款应用提供 0.1 秒无扣分余量，且仅当至少一款应用耗时达到一秒或更长时该任务才计入评分。测试图片由我们自制，是一张 10,240 × 7,680 像素的双图层 PSD。打开和缩放都包含点击另一图层的操作，以确认应用已恢复响应。导出从首次点击开始，直到 PNG 完全写入、画面静止且不再显示进度提示为止。输入文件名和文件夹的时间不计入，除非应用在此期间正在处理。启动应用的时间不计入。在正式计时打开之前，应用已经打开过这张图片和另一张图片。我们检查了每一次结果：PNG 必须在每个像素上与原图一致，缩小后的图片必须尺寸正确并保留两个图层。PhotoCraft 未参加此项测试。在保存窗口等待我们输入文件名的整个过程中（约半秒），Pixelmator Pro 一直在处理工作，我们将这段时间计入其中。将其排除后，Pixelmator Pro 仍为 A，Compositor 约为 80 分，仍为 B。在打开和缩放测试中，两款应用运行在两台 Mac 上，Compositor 所在 Mac 的磁盘写入慢了约 5%。在该测试中将任一应用的时间加快或放慢 5% 都不会改变字母等级。我们为每项任务留出 0.1 秒余量。如果改为按每次点击计算，Compositor 会得到 A。如果 Pixelmator Pro 在打开和缩放时画面实际完成时间比我们测得的晚 0.06 秒，Compositor 也会得到 A。缩放时我们在两款应用中都选择了 Nearest Neighbor。Pixelmator Pro 默认使用 Bilinear，每轮前我们都会改回该选项。选择算法的时间在两款应用中均不计入。打开和缩放时，我们在点击另一图层前等待了两秒，这段停顿不计入。在打开和缩放测试中，Compositor 的“Working...”提示位于我们监控区域之外，因此这些计时不会等待它消失。Compositor 导出的 PNG 包含用于透明度的第四通道，Pixelmator Pro 则没有。两者的所有像素都完全不透明。"
     },
     "cmp:pixelmator:qa[0][0]": {
       "h": "64538a8a4cb6",
@@ -741,16 +741,20 @@
       "t": "GitHub，2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "b00316911e26",
-      "t": "我们在 M5 Pro Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。PhotoCraft 在 Pixelmator Pro 的主要测试中无法打开更大的文件。"
+      "h": "1439b851615e",
+      "t": "我们在 M5 Pro Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。在 Pixelmator Pro 的主要测试中，PhotoCraft 的 0.24.6 网页版本无法打开较大的文件。2026 年 12 月 30 日，0.25.0 版本打开了它，我们商店安装的版本（带有我们针对大文件所做改动的 0.24.6）也打开了它。我们还没有用这个文件将两者中任何一个与 Pixelmator Pro 做过计时比较。"
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
       "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月30日"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "8a7754653864",
-      "t": "Pixelmator Pro 最早打开文件，早于 Compositor 和 PhotoCraft。PhotoCraft 最早导出完整 PNG。Compositor 最早保存分层 PSD。这些结果与主要等级分开。"
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro 最早打开文件，早于 Compositor 和 PhotoCraft。Compositor 最早保存分层 PSD。这些结果与主要等级分开。"
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "在 Mac mini 上进行的一项较新测试发现，Compositor 导出 PNG 更快。再做一次测试后，我们会更新此图表。"
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",

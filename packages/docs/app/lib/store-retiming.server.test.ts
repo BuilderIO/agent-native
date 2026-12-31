@@ -47,11 +47,10 @@ describe("notes on speed tests we’re timing again", () => {
       retest("Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
     );
     expect(noted("premiere-pro")).toEqual(
-      retest("Premiere Pro", "Kdenlive", "FilmCraft", "Shotcut"),
+      retest("Premiere Pro", "Kdenlive", "Shotcut"),
     );
-    expect(noted("capcut")).toEqual(
-      retest("CapCut", "Concat", "Shotcut", "Kdenlive", "FilmCraft"),
-    );
+    // oracle-change: The December 30 video editor retiming is published, so its note is gone, on FilmCraft’s web grade too.
+    expect(noted("capcut")).toEqual({});
     // oracle-change: The December 30 retiming of the three image compressors is published.
     expect(noted("tinypng")).toEqual({});
     expect(noted("google-calendar")).toEqual({

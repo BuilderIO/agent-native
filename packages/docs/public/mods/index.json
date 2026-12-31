@@ -366,6 +366,10 @@
         {
           "file": "006-mask-tracking.patch",
           "digest": "bca11a6c35ec954b3cfb5490b8a2809e6fee0ad27d13f4c077e1532f41168c68"
+        },
+        {
+          "file": "007-header-overflow.patch",
+          "digest": "afc5aaf40dfc8191e1ce8841eff82260a0bbe74b319452e7a8697f17d3b5c674"
         }
       ]
     },
@@ -422,6 +426,10 @@
         {
           "file": "002-await-save-before-open.patch",
           "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
+        },
+        {
+          "file": "003-destroy-gpu-buffers-and-textures.patch",
+          "digest": "bd518a8b78d6440a48d2124c75e7e85974782efb2d98d22f54ff8583786b44b8"
         }
       ]
     },
@@ -438,6 +446,10 @@
         {
           "file": "002-leave-warning.patch",
           "digest": "7cd5bc31177596cc02957f14469c121d5b60679bf62725299fab9a87a74c5201"
+        },
+        {
+          "file": "003-keep-unsaved.patch",
+          "digest": "3b1d1f093365a05d74f874d827be3386829522ab411873d13a7dacbf55f176f5"
         }
       ]
     },
@@ -505,6 +517,18 @@
         {
           "file": "006-leave-warning.patch",
           "digest": "7cd3e759cabc16bfb4e36c8b7cb0f9715bf536497e50c641d767a67b6c02fb20"
+        },
+        {
+          "file": "007-keep-unsaved.patch",
+          "digest": "8bee51ae2f64d26e39fdc9a0b2ee3d04b41572b1cf4a248fdcf89b794e605140"
+        },
+        {
+          "file": "008-scroll-while-dragging-slides.patch",
+          "digest": "eb92cfa242b58e40b2b11db454fe2fa4bf0ccee796a310d77a5f3f1fa1134225"
+        },
+        {
+          "file": "009-paste-all-keeps-style.patch",
+          "digest": "321d318a3983187860a49bc17035b01fe0d6d608a7d0ad80585575b87960e4bf"
         }
       ]
     },
@@ -521,6 +545,10 @@
         {
           "file": "002-leave-warning.patch",
           "digest": "45846d8c3272372899f797db715388ae0ea58c82792e9fa106457b58fe155cc9"
+        },
+        {
+          "file": "003-keep-unsaved.patch",
+          "digest": "02c3873620e741ec2f05e0d987cdea0bddc93259170e72ebb4f62e1c90157976"
         }
       ]
     },
@@ -569,6 +597,14 @@
         {
           "file": "010-leave-warning.patch",
           "digest": "7d90642386684d51ef0251bb963b281553fd5465063eb2a4f99c66deff9d33cb"
+        },
+        {
+          "file": "011-keep-unsaved.patch",
+          "digest": "5cc90282678b996abbae2c280cc626746abdd11f38292dd017316f37e22129ea"
+        },
+        {
+          "file": "012-keep-every-key.patch",
+          "digest": "64f3e699ae710facf75d42c7c24dc934678ca388c5cbc07831c0bce751a0bb58"
         }
       ]
     },
@@ -630,6 +666,10 @@
         {
           "file": "001-save-mailbox-web.patch",
           "digest": "18357efbd34b020e90733bab6a632228cad5f7b2e1c959a491ccc9fbaa2a7b08"
+        },
+        {
+          "file": "002-account-identity.patch",
+          "digest": "89864bf19617c3ae3c09de9f1452cca19b1075bc84affb06dec3129a4e5f5dfb"
         }
       ]
     },

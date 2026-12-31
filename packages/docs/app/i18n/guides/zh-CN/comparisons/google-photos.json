@@ -761,8 +761,8 @@
       "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。"
     },
     "cmp:google-photos:trial.method": {
-      "h": "bea4385ebfcf",
-      "t": "我们使用配有 16 GB 内存的 M4 Mac 上的 Chrome 159。我们以原始画质将同样的 24 张新裁切的 JPEG 图片上传到每项服务，从所选照片创建相册，并将相册下载为 ZIP。我们确认每个 ZIP 都逐字节包含全部 24 张原图。每项任务我们采用三组有效配对中的中间一组。我们排除了一组上传配对，因为我们错过了完成计数，还排除了一组相册配对，因为选择失败了。Immich 4.0.1 运行在通过中继访问的租用八核云服务器上。托管环境和网络都会影响耗时。Google Photos 的 ZIP 用时波动了 81%，Immich 的相册用时波动了 15%。我们裁切了 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）。"
+      "h": "810bd34265bc",
+      "t": "我们使用配有 16 GB 内存的 M4 Mac 上的 Chrome 159。我们以原始画质将同样的 24 张新裁切的 JPEG 图片上传到每项服务，从所选照片创建相册，并将相册下载为 ZIP。我们确认每个 ZIP 都逐字节包含全部 24 张原图。每项任务我们采用三组有效配对中的中间一组。我们排除了一组上传配对，因为我们错过了完成计数，还排除了一组相册配对，因为选择失败了。Immich 4.0.1 运行在通过中继访问的租用八核云服务器上。托管环境和网络都会影响耗时。另一项与 Ente Photos 的对比使用了不同的任务，且两台服务器都运行在 Mac 上的 Linux 虚拟机中。Google Photos 的 ZIP 用时波动了 81%，Immich 的相册用时波动了 15%。我们裁切了 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）。Google Photos 的上传耗时包含我们自行检查结束的时间，每次最多约半秒。"
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",

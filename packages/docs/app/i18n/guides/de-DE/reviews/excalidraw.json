@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
     }
   }
 }

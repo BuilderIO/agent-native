@@ -649,12 +649,12 @@
       "t": "在另一項 Mac 測試中，我們將移動矩形、淡出標題以及圖片與影片混合的畫面匯出為 ProRes 422 HQ。每個場景皆為 12 秒、1080p、每秒 25 影格。每次匯出都計時到檔案寫入完成。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 時間軸上播放標題動畫。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 時間軸上播放標題動畫。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

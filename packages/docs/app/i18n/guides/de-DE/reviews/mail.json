@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Posteingang von Agent-Native Mail mit einem fiktiven Konto, in dem die Taste j per Tastatur nach unten durch den Posteingang bewegt, die Taste h das Menü Remind me mit hervorgehobener nächster Woche öffnet und Escape das Menü zurück zum Posteingang schließt"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "Median aus fünf Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     }
   }
 }

@@ -145,8 +145,8 @@
       "t": "**マスクやトーンカーブの編集を続けられます。** ここでインストールするバージョンでは、PSD を開き直した後でもマスクへの描画やカーブ上のポイントの移動ができました。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraft 0.24.6は604 MBのファイルを開けましたが、ピクセルに必要なメモリがアプリの許容上限を超えたため708 MBのファイルは拒否しました。"
+      "h": "049a888c4169",
+      "t": "**非常に大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftのWeb版リリース0.24.6は604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。2026年12月30日、リリース0.25.0はその大きいファイルを開き、当ストアがインストールする版（大きなファイル向けの変更を加えた0.24.6）も開きました。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** PNG の書き出しは PhotoCraft が先でした。ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
+      "h": "799595b62aba",
+      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -652,21 +652,25 @@
       "h": "684529e354f6",
       "t": "Mac での Compositor と PhotoCraft"
     },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "Mac mini で行った新しいテストでは、PNG の書き出しは Compositor のほうが高速でした。もう一度テストした後、このグラフを更新します。"
+    },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "2e99896ed340",
+      "t": "このグラフはブラウザでの Compositor と PhotoCraft を比較しています。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "cca6ab677729",
+      "t": "このグラフはブラウザでの Compositor と PhotoCraft を比較しています。Photoshop は PhotoCraft よりはるかに早く PNG を書き出しました。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux での GIMP と PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**Linuxでは3つの作業すべてでGIMPが速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
+      "h": "f00a279812d7",
+      "t": "**Linuxでは3つの作業すべてでGIMPがPhotoCraftより速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

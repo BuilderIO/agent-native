@@ -389,8 +389,8 @@ export const gradeReasons: Partial<
     Granola: {
       Performance: {
         sentence:
-          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
-        status: "Can't test yet",
+          "Granola’s terms don’t allow benchmarking, so we didn’t time it.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence: "We haven’t counted firsthand opinions about Granola yet.",
@@ -400,8 +400,8 @@ export const gradeReasons: Partial<
     Meetily: {
       Compatibility: {
         sentence:
-          "Meetily has no way to bring in old Granola notes that we could find.",
-        status: "Can't test yet",
+          "We couldn’t find a way to import Granola notes into Meetily.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -416,9 +416,8 @@ export const gradeReasons: Partial<
     },
     Anarlog: {
       Compatibility: {
-        sentence:
-          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
-        status: "Can't test yet",
+        sentence: "We haven’t tested Anarlog with a real Granola export.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -433,9 +432,8 @@ export const gradeReasons: Partial<
     },
     Yogurt: {
       Compatibility: {
-        sentence:
-          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
-        status: "Can't test yet",
+        sentence: "We haven’t tested Yogurt with a real Granola export.",
+        status: "Not tested",
       },
       Performance: {
         sentence:

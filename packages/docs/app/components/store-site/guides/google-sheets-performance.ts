@@ -63,7 +63,7 @@ export const univerGridcraftMacTrial: Trial = {
 };
 
 const calcSummary =
-  "**LibreOffice Calc recalculated and pasted far sooner than GridCraft’s web edition on a Mac.** GridCraft sorted 120,000 rows much sooner.";
+  "**LibreOffice Calc recalculated and pasted far sooner than GridCraft’s web edition on a Mac.**";
 
 export const calcGridcraftMacTrial: Trial = {
   retiming: "spreadsheet",
@@ -74,7 +74,7 @@ export const calcGridcraftMacTrial: Trial = {
   linkThrough: "GridCraft",
   summary: calcSummary,
   method:
-    "On December 28, 2026, we timed LibreOffice Calc 26.8.4.1 and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook, and each job started from a fresh copy. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. GridCraft ran the same jobs in our Google Sheets test, so we used it to put LibreOffice Calc on Google Sheets’ scale.",
+    "On December 28, 2026, we timed LibreOffice Calc 26.8.4.1 and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook, and each job started from a fresh copy. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. GridCraft ran the same jobs in our Google Sheets test, so we used it to put LibreOffice Calc on Google Sheets’ scale. Two newer tests found that Calc also sorts sooner. We’re replacing this test.",
   scope: "Median of three rounds per job · Mac · December 28, 2026",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/calc-gridcraft-mac.md",

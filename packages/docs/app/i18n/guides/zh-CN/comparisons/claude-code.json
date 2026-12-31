@@ -645,8 +645,8 @@
       "t": "我可以在 OpenCode 中使用 Claude 套餐吗？"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "defd24281f83",
-      "t": "**可以。** OpenCode 表示，请先安装 Claude Code 并登录。它的 Claude Agent 模式会在你的电脑上运行 Claude Code，但会跳过 Claude Code 的设置、CLAUDE.md、钩子、技能、MCP 服务器和记忆。"
+      "h": "3a985b5f4681",
+      "t": "**可以。** OpenCode 表示，请先安装 Claude Code 并登录。它的 Claude Agent 文档说明，Claude Agent 会传递 OpenCode 的 AGENTS.md、技能、工具和权限，而不会加载 Claude Code 自身的设置、CLAUDE.md、钩子、技能、MCP 服务器和记忆。"
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -657,8 +657,8 @@
       "t": "我必须重写 CLAUDE.md 吗？"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "35c71303cb0a",
-      "t": "**通常可以保留。** OpenCode 表示，如果两个文件在同一文件夹中，AGENTS.md 的优先级更高。如果你使用 Claude Agent，它会跳过 Claude Code 的说明。"
+      "h": "6e8bfedd8cd9",
+      "t": "**在标准 OpenCode 会话中可以。** OpenCode 的说明文档表示，在没有 AGENTS.md 时会回退读取 CLAUDE.md。它的 Claude Agent 文档表示，Claude Agent 只传递 AGENTS.md，不会加载 Claude Code 的 CLAUDE.md 文件，因此如果你使用 Claude Agent，请保留 AGENTS.md。"
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -717,8 +717,8 @@
       "t": "可以保留现有的项目设置吗？"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "ad9f8f28bf4b",
-      "t": "**OpenCode 通常会在你的 .claude 文件夹中查找技能。** **权限是单独的。** OpenCode 表示最后匹配到的规则生效。如果你通过 Claude Agent 连接，你还需要考虑该模式跳过的设置和技能。"
+      "h": "135cce5ac23e",
+      "t": "**OpenCode 的技能文档列出了用于发现的全局和项目级 .claude/skills 文件夹。** **权限是单独的**（OpenCode 表示最后匹配到的规则生效）。在 Claude Agent 模式下，OpenCode 文档称不会加载 Claude Code 自身的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",
@@ -729,12 +729,12 @@
       "t": "T3 Code 与终端中的 Claude Code"
     },
     "cmp:claude-code:link[1]": {
-      "h": "c0aca1aa4cae",
-      "t": "T3 Code 评测"
+      "h": "6f07826b134d",
+      "t": "OpenCode 对比 Claude Code"
     },
     "cmp:claude-code:link[2]": {
-      "h": "09ffc8a855e8",
-      "t": "Codex CLI 登录与计费"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code 评测"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -765,16 +765,16 @@
       "t": "适合使用自选模型并将每次修改自动提交到 Git 的免费开源终端助手"
     },
     "cmp:claude-code:link[5]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Claude Code 设置"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "ffe0ceda3bac",
       "t": "T3 Code 的 MCP 设置"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登录与计费"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -793,6 +793,10 @@
       "t": "Codex CLI 会读取 AGENTS.md。你可以在设置中将 CLAUDE.md 添加为备用文件名；如果缺少 AGENTS.md，Codex CLI 就会读取 CLAUDE.md。连按两次 Esc 只会在聊天中退回上一步，因此要还原文件修改，需要使用 Git。"
     },
     "cmp:claude-code:link[6]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[7]": {
       "h": "9ac1a92890bd",
       "t": "适用于 Windows 的 ChatGPT 桌面应用"
     }

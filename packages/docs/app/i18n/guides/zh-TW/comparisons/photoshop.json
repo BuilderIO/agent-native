@@ -145,8 +145,8 @@
       "t": "**你可以繼續編輯遮罩與曲線。** 在此處安裝的版本中，重新開啟 PSD 後，我們仍然可以在遮罩上繪圖並移動曲線上的點。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 0.24.6 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案，因為其像素所需記憶體超出了應用程式允許的範圍。"
+      "h": "049a888c4169",
+      "t": "**超大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 的 0.24.6 網頁版本開啟了我們的 604 MB 檔案，但拒絕了我們的 708 MB 檔案。2026 年 12 月 30 日，0.25.0 版本開啟了這個較大的檔案，我們商店安裝的版本（含我們針對大型檔案所做變更的 0.24.6）也開啟了它。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** PhotoCraft 更早匯出 PNG。Pixelmator Pro 開啟該檔案比兩者都早。"
+      "h": "799595b62aba",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** Pixelmator Pro 開啟該檔案比兩者都早。"
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -652,21 +652,25 @@
       "h": "684529e354f6",
       "t": "Mac 上的 Compositor 與 PhotoCraft"
     },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "在 Mac mini 上進行的一項較新測試發現，Compositor 匯出 PNG 較快。再做一次測試後，我們會更新此圖表。"
+    },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "2e99896ed340",
+      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "cca6ab677729",
+      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux 上的 GIMP 與 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**GIMP 在 Linux 上的三項工作都較快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
+      "h": "f00a279812d7",
+      "t": "**GIMP 在 Linux 上的三項工作都比 PhotoCraft 更快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

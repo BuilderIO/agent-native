@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "HyperFrames transforme une page web en vidéo que vous pouvez mettre à jour avec de nouveaux mots ou chiffres. **Vous aurez peut-être besoin de la ligne de commande pour l’exporter.**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "f841c80b9a0e",
+      "t": "Trois passages pour ouvrir et enregistrer une image fixe, cinq pour le rendu · Mac · 28 décembre 2026"
     }
   }
 }

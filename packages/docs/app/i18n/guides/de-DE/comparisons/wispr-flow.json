@@ -586,8 +586,8 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "Handy hat den endgültigen Text nach dem Stoppen der Aufnahme am schnellsten angezeigt, und Wispr Flow lag knapp dahinter. Die Geschwindigkeitsnote umfasst nur die Wartezeit auf den fertigen Text, nachdem wir das Tastenkürzel losgelassen haben. In allen drei Garten-Tests schrieb OpenWhispr “overlooking theoking the water” statt “overlooking the water”. Handy, Hex und Wispr Flow trafen die Wörter jedes Mal richtig. OpenWhispr nicht."
+      "h": "d88594be4deb",
+      "t": "Wir haben die Funktionen von Hex, Handy und OpenWhispr geprüft und die Diktierzeit gemessen. Für eine Gesamtnote fehlen noch die Bewertung der Versionshistorie und die Auswertung der Nutzerberichte. Die Zeiten für Wispr Flow stammen aus einer anderen Sitzung. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

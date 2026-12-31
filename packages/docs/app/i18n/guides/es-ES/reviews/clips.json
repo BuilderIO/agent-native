@@ -409,12 +409,16 @@
       "t": "**Reproducción desde tu propio almacenamiento.** Una incidencia cerrada en GitHub describe un fallo de reproducción. No se contabiliza como reseña."
     },
     "rev:clips:perf": {
-      "h": "62b0e3965c88",
-      "t": "Clips importó un vídeo de dos minutos mucho antes: en 1,25 s, frente a 9,12 s de Cap. Ya habíamos permitido que Clips leyera el portapapeles. A un usuario nuevo, el navegador se lo pregunta cuando lleva aproximadamente 1,1 s de importación, y la importación espera la respuesta. Cap exportó un vídeo mucho antes, en 1,52 s frente a 12,33 s de Clips, y recortó y exportó uno mucho antes, en 1,24 s frente a 9,63 s. Cap convierte todo el vídeo en una copia propia antes de que se abra su editor, mientras que Clips conserva tu archivo tal cual y solo crea un MP4 nuevo cuando exportas. Clips creó un archivo más pequeño."
+      "h": "70887480b401",
+      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, en las tres tareas de edición.** Fue unas ocho veces más rápido en las dos exportaciones y unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube. En las cinco rondas, Clips empezó a reproducir el vídeo importado y luego saltó de vuelta al principio. En cuatro volvió a cargarlo y lo reprodujo; en la quinta no había reanudado cuando dejamos de grabar. Una de sus 11 subidas cronometradas falló. Con los ajustes de exportación que usamos, los archivos de Clips ocupaban cerca de un tercio de lo que los de Cap; Cap exportó desde su línea de comandos."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando un recorrido inventado de Juniper Supply pausado al inicio. Al hacer clic en la marca de tiempo 0:08 del comentario, el reproductor salta directamente a Delivery and settings con el comentario resaltado en la línea de tiempo, y luego al retroceder vuelve al inicio."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Mediana de cinco ejecuciones por tarea · Mac · 30 de diciembre de 2026"
     }
   }
 }

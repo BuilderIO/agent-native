@@ -358,8 +358,8 @@
       "t": "**Yogurt는 직접 만든 회의의 제목과 날짜를 유지했고 Anarlog는 유지하지 못했습니다.** 계정을 삭제하기 전에 Granola에 내보내기를 요청하세요."
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "CSV에 있는 회의는 직접 만든 것입니다. 실제 Granola 라이브러리를 옮기는 건 아직 시도하지 않았습니다. 실제 회의가 담긴 Granola 계정이 필요하기 때문입니다."
+      "h": "a0fa51474cf9",
+      "t": "CSV 파일은 직접 만들었습니다. Yogurt는 제목, 날짜, 화자를 유지했습니다. Anarlog는 본문을 유지했지만 파일 이름과 가져온 날짜를 표시했고 화자는 한 명으로 나왔습니다. Granola에서 실제로 내보낸 파일은 테스트하지 않았습니다."
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "Granola의 CSV 파일 또는 직접 연결"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "CSV에서는 제목, 날짜, 메모, 요약, 화자를 가져올 것으로 기대하세요. 직접 가져오기 전에 Yogurt를 업데이트하세요. 2026년 12월에 수정된 버그 때문에 오래된 회의를 놓쳤기 때문입니다."
+      "h": "0a98a708b53c",
+      "t": "Yogurt는 직접 만든 CSV의 제목, 날짜, 노트, 요약, 화자를 유지했습니다. 직접 가져오기 전에 Yogurt를 업데이트하세요. 이전 회의가 누락되는 오류는 2026년 12월에 수정됐습니다."
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "Granola의 CSV 파일입니다. 이 옵션은 Granola 앱을 설치한 뒤에야 나타났습니다."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "메모, 요약, 전사본은 그대로 넘어왔지만, **모든 회의 이름은 파일명을 따랐고 날짜가 없었습니다.** CSV에는 둘 다 여전히 남아 있습니다."
+      "h": "ee19d4ac1ca9",
+      "t": "Anarlog는 노트, 요약, 녹취록을 유지했습니다. 제목에는 파일 이름을, 회의 날짜 대신에는 가져온 날짜를 표시했습니다."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -442,8 +442,8 @@
       "t": "**누가 언제까지 무엇을 하는지 아는 것이 가장 중요하다면 Meetily부터 시작하세요.** 첫 요약은 매번 모든 작업과 마감 기한을 정확히 맞혔고, 계정이나 두 번째 프로그램도 필요하지 않습니다. 다만 아무도 말하지 않은 내용도 덧붙였습니다.\n\n**누가 무엇을 말했는지 보고 싶다면 Yogurt를 선택하세요**, 오래된 녹음 파일을 업로드하거나 Granola 기록을 가져오고 싶을 때도 마찬가지입니다. 등급에는 각 앱이 저희 통화를 얼마나 잘 따랐는지는 반영되지 않으며, 실시간 요약 세 개 중 두 개에서 사람이나 날짜를 잘못 표기했습니다.\n\n**이미 나만의 AI를 운영 중이고 녹취록을 직접 수정하고 싶다면 Anarlog를 선택하세요.**\n\n**휴대폰으로 필기하거나 팀과 공유한다면 Granola를 그대로 사용하세요.** 이 세 앱 중 어느 것도 휴대폰 앱을 이렇게 쉽게 설치할 수는 없습니다."
     },
     "cmp:granola:method": {
-      "h": "e3edab0e27c3",
-      "t": "Maya와 Jon 두 사람이 참여한 짧은 프로젝트 통화를 직접 만들고 컴퓨터 음성으로 재생했습니다. Jon은 마감일을 옮기고 Maya는 Sam에게 일을 넘기기 때문에 앱은 두 가지 변경 사항을 따라가야 합니다. 세 앱 모두 처음에 Jon을 “John”으로 알아들었습니다. 저희는 두 철자 모두 인정했습니다.\n\nLinux에서는 Meetily 0.5.1, Anarlog 2.0.22, Yogurt 0.3.126이 각각 인터넷을 끈 상태에서 통화를 실시간으로 세 번 녹음했습니다. Yogurt는 제조업체 공식 Linux AppImage를 실행했습니다. Meetily는 Qwen 3.5 4B로 요약을 작성했고 Yogurt는 GPT-OSS 20B를 사용했습니다. Anarlog는 전사본에 Whisper Small을 쓰고 요약에는 Ollama의 Llama 3.2와 Qwen 3.5 4B 두 모델을 시도했습니다. Qwen은 더 긴 텍스트 제한이 필요했고, 그 시도 전에 전사본 세 개 중 하나를 교정했었습니다.\n\nMac에서는 Meetily와 Yogurt가 각각 같은 통화를 업로드한 녹음본을 서로 다른 음성으로 노트로 변환했습니다. Yogurt는 Gemma 4 E4B로 파일을 세 번 요약했고 Meetily는 Qwen 3.5 4B로 파일을 한 번 요약했습니다. 이는 업로드한 것이고 실시간 통화가 아니었으므로 결과를 순위로 읽거나 Linux와 비교하지 마세요. 별도의 Mac 테스트에서 Anarlog는 Upload audio 메뉴를 통해 WAV 파일을 전사했습니다. 해당 파일의 요약은 테스트하지 않았습니다.\n\nGranola에서 옮기는 과정에서는 Yogurt가 읽는 레이아웃으로 CSV 파일을 만들어 Apple silicon Mac의 Yogurt 0.3.126과 Anarlog 2.0.22로 가져왔습니다. 각 앱은 세 라운드마다 직접 만든 회의 10개씩 받았고 앱을 다시 연 뒤 모두 확인했습니다.\n\nYogurt는 30개 모두의 제목, 날짜, 메모, 요약, 화자가 포함된 전사본을 유지했습니다. Anarlog는 회의 30건의 메모, 요약, 녹취록을 모두 보존했습니다. 데이터베이스에 화자 이름이 남았지만 Mac 앱에는 ‘Speaker 1’만 표시됐습니다. 모든 회의의 제목은 파일 이름으로 바뀌고 시작 시간은 비어 있었습니다.\n\nAnarlog의 명령줄 Markdown 내보내기는 30개 모두의 본문은 유지했지만 원래 제목, 날짜, 화자 이름은 유지하지 못했습니다. 이 횟수는 어떤 등급에도 영향을 주지 않습니다.\n\nMeetily의 Linux 패키지가 저희 컴퓨터의 다른 프로그램과 충돌해 직접 압축을 풀었습니다.\n\n2026년 12월 26일 제조업체 문서, 공개 코드, 가격을 읽었습니다. 저희의 Granola 결과는 Granola 문서에서 가져온 것입니다.\n\n인용문은 사람들이 주로 문제를 적는 GitHub 지원 요청에서 가져왔습니다. 이를 리뷰로 세지 않습니다."
+      "h": "54d2a55fc787",
+      "t": "Maya와 Jon 두 사람이 참여한 짧은 프로젝트 통화를 직접 만들고 컴퓨터 음성으로 재생했습니다. Jon은 마감일을 옮기고 Maya는 Sam에게 일을 넘기기 때문에 앱은 두 가지 변경 사항을 따라가야 합니다. 세 앱 모두 처음에 Jon을 “John”으로 알아들었습니다. 저희는 두 철자 모두 인정했습니다.\n\nLinux에서는 Meetily 0.5.1, Anarlog 2.0.22, Yogurt 0.3.126이 각각 인터넷을 끈 상태에서 통화를 실시간으로 세 번 녹음했습니다. Yogurt는 제조업체 공식 Linux AppImage를 실행했습니다. Meetily는 Qwen 3.5 4B로 요약을 작성했고 Yogurt는 GPT-OSS 20B를 사용했습니다. Anarlog는 전사본에 Whisper Small을 쓰고 요약에는 Ollama의 Llama 3.2와 Qwen 3.5 4B 두 모델을 시도했습니다. Qwen은 더 긴 텍스트 제한이 필요했고, 그 시도 전에 전사본 세 개 중 하나를 교정했었습니다.\n\nMac에서는 Meetily와 Yogurt가 각각 같은 통화를 업로드한 녹음본을 서로 다른 음성으로 노트로 변환했습니다. Yogurt는 Gemma 4 E4B로 파일을 세 번 요약했고 Meetily는 Qwen 3.5 4B로 파일을 한 번 요약했습니다. 이는 업로드한 것이고 실시간 통화가 아니었으므로 결과를 순위로 읽거나 Linux와 비교하지 마세요. 별도의 Mac 테스트에서 Anarlog는 Upload audio 메뉴를 통해 WAV 파일을 전사했습니다. 해당 파일의 요약은 테스트하지 않았습니다.\n\nGranola에서 옮기는 과정에서는 Yogurt가 읽는 레이아웃으로 CSV 파일을 만들어 Apple silicon Mac의 Yogurt 0.3.126과 Anarlog 2.0.22로 가져왔습니다. 각 앱은 세 라운드마다 직접 만든 회의 10개씩 받았고 앱을 다시 연 뒤 모두 확인했습니다.\n\nYogurt는 30개 모두의 제목, 날짜, 메모, 요약, 화자가 포함된 전사본을 유지했습니다. Anarlog는 회의 30건의 메모, 요약, 녹취록을 모두 보존했습니다. 데이터베이스에 화자 이름이 남았지만 Mac 앱에는 ‘Speaker 1’만 표시됐습니다. 모든 회의의 제목은 파일 이름으로 바뀌고 시작 시간은 비어 있었습니다.\n\nAnarlog의 명령줄 Markdown 내보내기는 30개 모두의 본문은 유지했지만 원래 제목, 날짜, 화자 이름은 유지하지 못했습니다. 이 횟수는 어떤 등급에도 영향을 주지 않습니다.\n\nMeetily의 Linux 패키지가 저희 컴퓨터의 다른 프로그램과 충돌해 직접 압축을 풀었습니다.\n\n2026년 12월 26일 제조업체 문서, 공개 코드, 가격을 읽었습니다. 저희의 Granola 결과는 Granola 문서에서 가져온 것입니다. Granola 약관은 벤치마크를 금지하므로 Granola의 처리 시간은 측정하지 않았습니다.\n\n인용문은 사람들이 주로 문제를 적는 GitHub 지원 요청에서 가져왔습니다. 이를 리뷰로 세지 않습니다."
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -462,8 +462,8 @@
       "t": "Meetily와 Yogurt는 여러분을 위해 써 주는 모델을 다운로드합니다. Anarlog에서는 Ollama나 LM Studio 같은 별도 프로그램을 설정하거나 지원되는 Mac에서 Apple Intelligence를 사용하세요. Granola 요약은 온라인으로 써집니다."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "Anarlog에서는 녹음을 중지하고 녹취록 위의 연필을 선택하세요. 저희 교정과 Jon의 이름이 재시작 후에도 남아 있었습니다. Yogurt나 Meetily에서는 이를 할 방법을 찾지 못했는데, Meetily 사용자는 March 2026부터 이를 요청해 왔습니다. Mac용 Granola 7.971.5에서는 선택한 단어 위에 입력해도 바뀌지 않았고, 녹취록을 편집하는 기능도 찾지 못했습니다."
+      "h": "36a88b221c42",
+      "t": "Granola에서 녹취록을 수정할 수 있는지는 확인하지 못했습니다. Anarlog에서는 녹음 후 녹취록 위의 연필을 선택하세요. 다시 시작해도 수정 내용과 Jon의 이름이 남았습니다. Yogurt와 Meetily에서는 이 기능을 찾지 못했습니다."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "Yogurt는 MP3, M4A, WAV 파일을 가져옵니다. Anarlog는 그 외 몇 가지 형식과 완성된 전사본도 가져옵니다. Meetily의 가져오기는 베타 단계입니다. Mac에서는 Meetily와 Yogurt가 각각 마이크 접근 없이 짧은 WAV를 전사본으로 변환했습니다. Mac의 Anarlog에서는 More → Upload audio를 선택했고 앱이 기기에서 WAV 파일을 전사했습니다."
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "Yogurt는 제목, 날짜, 화자를 포함해 직접 만든 Granola CSV의 모든 내용을 유지했습니다. Anarlog는 메모, 요약, 전사본을 유지했지만 모든 회의에 파일 이름을 붙였고 날짜는 제외했습니다. Meetily에서는 Granola 가져오기를 찾지 못했습니다. 실제 Granola 내보내기는 아직 시도하지 않았습니다."
+      "h": "df726482db53",
+      "t": "Yogurt는 Granola CSV 파일을 읽습니다. Anarlog는 Granola 앱을 감지하면 가져오기 옵션을 표시합니다. Meetily에서 Granola 노트를 가져오는 방법은 찾지 못했습니다. Granola에서 실제로 내보낸 파일로 Yogurt나 Anarlog를 테스트하지는 않았습니다."
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "녹음에 대한 Yogurt 조언"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "저희 테스트 통화를 Granola에 재생하지 않았으므로 요약에 얼마나 걸릴지는 말할 수 없습니다."
+      "h": "be23bdc02460",
+      "t": "Granola 약관은 벤치마크를 금지하므로 Granola의 처리 시간은 측정하지 않았습니다."
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "보고가 너무 적음"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "Meetily에는 찾은 바로는 오래된 Granola 메모를 가져올 방법이 없습니다."
+      "h": "4931e06acd98",
+      "t": "Meetily에서 Granola 노트를 가져오는 방법을 찾지 못했습니다."
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "보고가 너무 적음"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "저희는 Granola 라이브러리를 옮겨 보지 않았는데, 이는 실제 미팅이 담긴 Granola 계정이 필요하기 때문입니다."
+      "h": "478777823aa6",
+      "t": "Granola에서 실제로 내보낸 파일로 Anarlog를 테스트하지 않았습니다."
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "보고가 너무 적음"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "저희는 Granola 라이브러리를 옮겨 보지 않았는데, 이는 실제 미팅이 담긴 Granola 계정이 필요하기 때문입니다."
+      "h": "d51a5599d1f7",
+      "t": "Granola에서 실제로 내보낸 파일로 Yogurt를 테스트하지 않았습니다."
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",

@@ -645,8 +645,8 @@
       "t": "可以在 OpenCode 中使用 Claude 方案嗎？"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "defd24281f83",
-      "t": "**可以。**OpenCode 表示，請先安裝 Claude Code 並登入。它的 Claude Agent 模式會在您的電腦上執行 Claude Code，但會略過 Claude Code 設定、CLAUDE.md、hooks、skills、MCP 伺服器和記憶。"
+      "h": "3a985b5f4681",
+      "t": "**可以。** OpenCode 表示，請先安裝 Claude Code 並登入。其 Claude Agent 文件說明，Claude Agent 會傳遞 OpenCode 的 AGENTS.md、技能、工具和權限，而不會載入 Claude Code 本身的設定、CLAUDE.md、hooks、skills、MCP 伺服器和記憶。"
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -657,8 +657,8 @@
       "t": "我需要重寫 CLAUDE.md 嗎？"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "35c71303cb0a",
-      "t": "**通常可以保留。**OpenCode 表示，若同一個資料夾中有兩個檔案，AGENTS.md 的優先順序較高。如果使用 Claude Agent，它會略過 Claude Code 的指示。"
+      "h": "6e8bfedd8cd9",
+      "t": "**在標準 OpenCode 工作階段中可以。** OpenCode 的指示文件表示，若缺少 AGENTS.md，會改用 CLAUDE.md。其 Claude Agent 文件指出，Claude Agent 只會傳遞 AGENTS.md，不會載入 Claude Code 的 CLAUDE.md 檔案，因此若使用 Claude Agent，請保留 AGENTS.md。"
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -717,8 +717,8 @@
       "t": "可以保留專案設定嗎？"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "ad9f8f28bf4b",
-      "t": "**OpenCode 通常會在你的 .claude 資料夾中找到技能。** **權限是分開計算的。** OpenCode 表示，最後符合的規則優先。如果你透過 Claude Agent 連線，你也需要考慮那個模式跳過的設定和技能。"
+      "h": "135cce5ac23e",
+      "t": "**OpenCode 的技能文件列出了供探索用的全域與專案 .claude/skills 資料夾。** **權限是分開計算的**（OpenCode 表示，最後符合的規則優先）。在 Claude Agent 模式下，OpenCode 文件指出不會載入 Claude Code 本身的設定、CLAUDE.md、hooks、skills、記憶和 MCP 伺服器。"
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",
@@ -729,12 +729,12 @@
       "t": "T3 Code 與終端機中的 Claude Code"
     },
     "cmp:claude-code:link[1]": {
-      "h": "c0aca1aa4cae",
-      "t": "T3 Code 評測"
+      "h": "6f07826b134d",
+      "t": "OpenCode 與 Claude Code 比較"
     },
     "cmp:claude-code:link[2]": {
-      "h": "09ffc8a855e8",
-      "t": "Codex CLI 登入與計費"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code 評測"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -765,16 +765,16 @@
       "t": "適合可自選模型並將每項變更提交至 Git 的免費開源終端機助手"
     },
     "cmp:claude-code:link[5]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Claude Code 設定"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "ffe0ceda3bac",
       "t": "T3 Code 的 MCP 設定"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登入與計費"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -793,6 +793,10 @@
       "t": "Codex CLI 會讀取 AGENTS.md。你可以在設定中將 CLAUDE.md 加入備援檔名，這樣在找不到 AGENTS.md 時就會讀取 CLAUDE.md。按兩次 Esc 只會在對話中往回退，因此若要復原檔案編輯，請使用 Git。"
     },
     "cmp:claude-code:link[6]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[7]": {
       "h": "9ac1a92890bd",
       "t": "Windows 版 ChatGPT 桌面應用程式"
     }

@@ -735,6 +735,18 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "صفحة Web Search في Admin Settings في Open WebUI 0.14.3 في نسخة معزولة حيث يؤدي تشغيل Enable Web Search إلى عرض مفتاح Web Search Confirmation ومحدد Web Search Engine المغلق وSearch Limits وDomain Filter List ثم يؤدي إيقافه إلى إخفائها مجددًا دون إدخال مفاتيح API أو اختيار محرك أو تشغيل بحث"
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "ديسمبر 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "ديسمبر 2026"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "9cf780bb4b92",
+      "t": "سبع جولات لكل مهمة · Mac · 28 ديسمبر 2026"
     }
   }
 }

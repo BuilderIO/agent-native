@@ -561,12 +561,12 @@
       "t": "Univer Sheets com uma tabela inventada de suprimentos de armazém e o painel Quick pivot aberto. Alternar para a aba Quick pivot mostra os totais por caixa, separados por armazém e item, e depois o Sheet1 volta."
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "A tabela de contagem de aves do Univer Sheets onde digitar =SUM(B2:E2) na célula Annual vazia de Pine Ridge calcula 190 ao pressionar Enter, clicar na célula mostra a fórmula enquanto 190 permanece exibido, e excluí-la restaura a célula vazia"
+      "h": "649ee0bfad6d",
+      "t": "Digitar =SUM(B2:E2) no Univer Sheets soma as quatro contagens sazonais de aves de Pine Ridge. O total anual é 190."
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "A tabela fictícia Regional sales do Univer Sheets onde o menu suspenso do filtro Region limpa a seleção e marca apenas West para que Confirm deixe apenas os três pedidos do West, e então Select All e Confirm restauram os nove pedidos"
+      "h": "f3572e443ef9",
+      "t": "Filtrar nove pedidos por região no Univer Sheets deixa três pedidos de West. Limpar o filtro traz todos os nove de volta."
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",

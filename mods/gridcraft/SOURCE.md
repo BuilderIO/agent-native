@@ -26,6 +26,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `008-paste-widen-columns.patch`
   - `009-status-bar-large-dates.patch`
   - `010-leave-warning.patch`
+  - `011-keep-unsaved.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -181,3 +182,39 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   download now counts as saved, so the question stops after saving. Desktop
   still waits for the file.
 - Desktop, and a page that hosts the editor, keep their own question, as before.
+
+## What `011-keep-unsaved.patch` changes
+
+- Unsaved changes are kept in the browser's own storage while you work, a second
+  after you pause and at least every five seconds (a big file less often), and
+  come back after a reload, crash, force-quit or power cut. Undo history
+  doesn't.
+- Saving or closing a workbook drops its copy. Two open windows keep separate
+  copies and never bring back each other's work.
+- It comes back as an unsaved workbook of its own, with "(Recovered)" in its name,
+  so saving it doesn't replace the file it came from.
+- A big workbook is copied a few milliseconds at a time, so typing and scrolling
+  stay smooth.
+- The leave-page question now appears only while a change isn't stored yet. When a
+  copy can't be stored (storage is blocked or full, or the copy is over 256 MB), a
+  message says so and the question stays.
+- The page that hosts the editor can say that the person chose to leave without
+  saving (the `agentNative.discard` event). That drops the copies.
+- Work that was brought back three times without the page staying open for ten
+  seconds is left out of the next start, so one bad file can't stop the
+  editor from starting. The start after that offers it again.
+- Copies also hold the parts of an Excel file that GridCraft only carries through.
+- A cell still being typed in isn't kept; the leave-page question covers it.
+- A workbook opened with a password is never copied, since the copy would be
+  readable without it. The editor says so once.
+- Includes tests of when copies are written and of what a copy holds.
+
+## What `012-keep-every-key.patch` changes
+
+- Every character typed into a cell arrives, also when the page is busy for a
+  moment. Two keys handled in one screen update used to lose the second one, so
+  typing 1.1 could leave 11 in the cell.
+- Enter, Tab, Esc and the arrow keys keep their place among fast typing, so the
+  next value goes into the next cell.
+- Text typed just before a keyboard shortcut is no longer taken for part of it.
+- Includes tests that send several keys in one update.

@@ -307,8 +307,18 @@ function ReviewContent({
             matrixLive={Boolean(featureNames)}
             performanceLive={Boolean(timings)}
             products={products}
-            notice={separateSpeedNotice}
-            notes={translatedSpeedNotes}
+            notice={
+              separateSpeedNotice && locale !== "en-US"
+                ? t("speed.timedApart", {
+                    app: review.name,
+                    original: original.name,
+                  })
+                : separateSpeedNotice
+            }
+            notes={[
+              ...(review.gradeNote ? [review.gradeNote] : []),
+              ...translatedSpeedNotes,
+            ]}
             panels={
               verdict &&
               ((product) =>
@@ -522,7 +532,7 @@ function ReviewContent({
                   "fieldwork/visual/README.md#" + review.proof,
                 )}
               >
-                {copy.proof}
+                {locale === "en-US" ? copy.proof : t("grades.seeResults")}
               </a>
             )}
           </HowWeGrade>

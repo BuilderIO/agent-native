@@ -4930,6 +4930,10 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
+    timedApart:
+      "{{app}} und {{original}} wurden in getrennten Tests gemessen, daher lassen sich ihre Tempo-Noten nicht direkt vergleichen.",
+    stepsOnly:
+      "Diese Zeiten umfassen nur die gezeigten Schritte. Kleine Unterschiede können auf Hintergrundaktivität zurückgehen.",
     linkedTests:
       "{{shared}} war in zwei Tests dabei, und darüber haben wir {{extra}} auf dieselbe Skala wie den Test mit {{other}} gebracht. Das setzt voraus, dass der Abstand zwischen {{extra}} und {{shared}} bei diesen Aufgaben gleich groß wäre.",
     separateTests:
@@ -4959,11 +4963,15 @@ const deDE = {
     retimingMonth:
       "Wir messen neu, wie schnell diese beiden Kalender den Monat wechseln. Die Tempo-Noten haben sich nicht geändert.",
     retimingSlides:
-      "Wir messen neu, wie schnell diese drei Präsentations-Apps Decks öffnen, Bilder ersetzen und PDFs exportieren. Die Geschwindigkeitsnoten können sich daher ändern.",
+      "Wir haben diese drei Präsentations-Apps am 30. Dezember neu gemessen, aber zu wenige Aufgaben dauerten eine Sekunde oder länger, um diesen Durchlauf zu benoten. Diese Geschwindigkeitsnoten stammen vom 26. Dezember, hängen teilweise davon ab, wie das Öffnen eines Decks gemessen wird, und können sich nach einem weiteren Test ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },
   grades: {
+    noScores: "Diese Apps haben in diesem Vergleich keine Wertung.",
+    seeResults: "Bearbeitungsergebnisse ansehen",
+    notGradedWeighted:
+      "Nicht bewertet: {{columns}}. Diese Wertung ist ein gewichteter Durchschnitt der übrigen Noten.",
     app: "App",
     tableLabel: "Bewertungen je App",
     about: "Zu diesen Bewertungen",

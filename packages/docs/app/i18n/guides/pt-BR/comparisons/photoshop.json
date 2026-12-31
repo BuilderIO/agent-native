@@ -145,8 +145,8 @@
       "t": "**Você pode continuar editando máscaras e Curves.** Na versão que você instala aqui, ainda conseguimos pintar na máscara e mover o ponto na curva depois de reabrir o PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**PSDs grandes podem exceder o limite de memória do aplicativo web.** O PhotoCraft 0.24.6 abriu nosso arquivo de 604 MB, mas recusou um de 708 MB porque seus pixels precisavam de mais memória do que o aplicativo permitia."
+      "h": "049a888c4169",
+      "t": "**PSDs muito grandes podem exceder o limite de memória do aplicativo web.** A versão web 0.24.6 do PhotoCraft abriu nosso arquivo de 604 MB, mas recusou o nosso de 708 MB. Em 30 de dezembro de 2026, a versão 0.25.0 abriu o arquivo maior, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "No mesmo Mac, **o Compositor abriu e salvou um arquivo grande do Photoshop antes do PhotoCraft.** O PhotoCraft exportou o PNG antes. O Pixelmator Pro abriu o arquivo antes dos dois."
+      "h": "799595b62aba",
+      "t": "No mesmo Mac, **o Compositor abriu e salvou um arquivo grande do Photoshop antes do PhotoCraft.** O Pixelmator Pro abriu o arquivo antes dos dois."
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -652,21 +652,25 @@
       "h": "684529e354f6",
       "t": "Compositor e PhotoCraft em um Mac"
     },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
+    },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "Estes resultados no Mac comparam o Compositor com o PhotoCraft em um navegador. O Photoshop não estava neste teste."
+      "h": "2e99896ed340",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "Estes resultados no Mac comparam o Compositor com o PhotoCraft em um navegador. O Photoshop não estava neste teste."
+      "h": "cca6ab677729",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador. O Photoshop exportou um PNG muito antes do PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "GIMP e PhotoCraft no Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**O GIMP foi mais rápido nas três tarefas no Linux.** A maior economia veio ao gravar um PSD em camadas, o que levou cerca de metade do tempo do PhotoCraft.\n\nOs dois preservaram a imagem em PNG e PSD. As camadas eram imagens simples, então não dá para saber se texto ou efeitos permaneceriam editáveis."
+      "h": "f00a279812d7",
+      "t": "**O GIMP foi mais rápido que o PhotoCraft nas três tarefas no Linux.** A maior economia veio ao gravar um PSD em camadas, o que levou cerca de metade do tempo do PhotoCraft.\n\nOs dois preservaram a imagem em PNG e PSD. As camadas eram imagens simples, então não dá para saber se texto ou efeitos permaneceriam editáveis."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

@@ -358,8 +358,8 @@
       "t": "**Yogurt 保留了我们虚构会议的标题和日期，Anarlog 则没有。**删除账户前，请先向 Granola 索要导出文件。"
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "我们 CSV 中的会议都是虚构的。我们还没有试过迁移真实的 Granola 资料库，因为那需要一个存有真实会议的 Granola 账户。"
+      "h": "a0fa51474cf9",
+      "t": "我们手动制作了 CSV 文件。Yogurt 保留了标题、日期和发言人。Anarlog 保留了正文，但显示的是文件名、导入日期和一位发言人。我们没有测试过 Granola 实际导出的文件。"
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "Granola 的 CSV 文件或直接连接"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "从 CSV 中可以得到标题、日期、笔记、摘要和说话人。在直接导入之前，请先更新 Yogurt，因为 2026 年 12 月修复的一个 bug 导致它遗漏了较早的会议。"
+      "h": "0a98a708b53c",
+      "t": "Yogurt 保留了手动制作的 CSV 中的标题、日期、笔记、摘要和发言人。直接导入前请更新 Yogurt。旧版本会遗漏较早的会议，这个问题已于 2026 年 12 月修复。"
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "Granola 的 CSV 文件。只有安装了 Granola 应用后，这个选项才会出现。"
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "笔记、摘要和转录都迁移过来了，但 **每场会议都以文件命名，并且没有日期**。CSV 中两者都还有。"
+      "h": "ee19d4ac1ca9",
+      "t": "Anarlog 保留了笔记、摘要和转录文本。它用文件名作标题，显示的是导入日期而非会议日期。"
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -442,8 +442,8 @@
       "t": "**如果你主要需要知道谁在何时完成什么，就从 Meetily 开始。**它的第一次摘要每次都把每项工作和截止日期写对，而且不需要账号或第二个程序。它也加了一些没人说过的细节。\n\n**如果你想看到谁说了什么，就选 Yogurt**，可以上传旧录音，或带入你的 Granola 历史记录。分级不考虑每个应用跟进通话的程度，而且它的三次实况摘要里有两次把人物或日期写错了。\n\n**如果你已经在运行自己的 AI，就选 Anarlog**，并想自己修正转写。\n\n**如果你用手机记笔记就继续用 Granola**，或与团队共享笔记。这三个应用里没有一个的手机应用安装起来同样容易。"
     },
     "cmp:granola:method": {
-      "h": "e3edab0e27c3",
-      "t": "我们虚构了一次简短的项目通话，参与者是两人：Maya 和 Jon，用电脑生成的语音播放。Jon 挪动了一个截止日期，Maya 把一项工作交给 Sam，所以应用必须跟上两个变化。 三款应用起初都把 Jon 听成了“John”。我们接受这两种拼写。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 和 Yogurt 0.3.126 都在断网的情况下现场录制了这通电话三次。我们运行的是开发者提供的官方 Linux AppImage 版 Yogurt。Meetily 用 Qwen 3.5 4B 生成摘要，Yogurt 用 GPT-OSS 20B。Anarlog 用 Whisper Small 生成转录稿，并尝试了 Ollama 中的两个模型来生成摘要：Llama 3.2 和 Qwen 3.5 4B。Qwen 需要更长的文本上限，而且在那次尝试之前，我们已经修正了它三份转录稿中的一份。\n\n在 Mac 上，Meetily 和 Yogurt 各自把同一通电话的录音上传并转成笔记，用的语音不同。Yogurt 用 Gemma 4 E4B 对它的文件摘要了三次，Meetily 用 Qwen 3.5 4B 对它的文件摘要了一次。这些是上传的录音，不是现场通话，所以不要把结果当作排名，也不要跟 Linux 结果比较。在另一项单独的 Mac 测试中，Anarlog 通过其“上传音频”菜单转录了一个 WAV 文件。我们没有测试该文件的摘要。\n\n关于从 Granola 迁移，我们按照 Yogurt 读取的格式制作了 CSV 文件，并在 Apple silicon Mac 上将其导入 Yogurt 0.3.126 和 Anarlog 2.0.22。每个应用都经历了三轮，每轮导入 10 场虚构的会议，重新打开应用后我们逐一核查。\n\nYogurt 为全部 30 场会议保留了标题、日期、笔记、摘要以及带发言人的转录稿。Anarlog 保留了全部 30 场会议的笔记、摘要和文字记录。数据库里仍有发言人姓名，但 Mac 应用只显示“Speaker 1”。所有会议标题都变成了文件名，开始时间为空。\n\nAnarlog 的命令行 Markdown 导出保留了全部 30 场的文本，但没有保留原始标题、日期或发言人姓名。这些数字不影响任何评分。\n\nMeetily 的 Linux 软件包与我们机器上的另一个程序冲突，所以我们手动解压了它。\n\n我们查阅了开发者的文档、公开代码和价格，查阅日期为 2026 年 12 月 26 日。我们的 Granola 结果来自其文档。\n\n这些引文来自 GitHub 上的支持请求，人们大多在那里反映问题。我们不把它们算作评价。"
+      "h": "54d2a55fc787",
+      "t": "我们虚构了一次简短的项目通话，参与者是两人：Maya 和 Jon，用电脑生成的语音播放。Jon 挪动了一个截止日期，Maya 把一项工作交给 Sam，所以应用必须跟上两个变化。 三款应用起初都把 Jon 听成了“John”。我们接受这两种拼写。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 和 Yogurt 0.3.126 都在断网的情况下现场录制了这通电话三次。我们运行的是开发者提供的官方 Linux AppImage 版 Yogurt。Meetily 用 Qwen 3.5 4B 生成摘要，Yogurt 用 GPT-OSS 20B。Anarlog 用 Whisper Small 生成转录稿，并尝试了 Ollama 中的两个模型来生成摘要：Llama 3.2 和 Qwen 3.5 4B。Qwen 需要更长的文本上限，而且在那次尝试之前，我们已经修正了它三份转录稿中的一份。\n\n在 Mac 上，Meetily 和 Yogurt 各自把同一通电话的录音上传并转成笔记，用的语音不同。Yogurt 用 Gemma 4 E4B 对它的文件摘要了三次，Meetily 用 Qwen 3.5 4B 对它的文件摘要了一次。这些是上传的录音，不是现场通话，所以不要把结果当作排名，也不要跟 Linux 结果比较。在另一项单独的 Mac 测试中，Anarlog 通过其“上传音频”菜单转录了一个 WAV 文件。我们没有测试该文件的摘要。\n\n关于从 Granola 迁移，我们按照 Yogurt 读取的格式制作了 CSV 文件，并在 Apple silicon Mac 上将其导入 Yogurt 0.3.126 和 Anarlog 2.0.22。每个应用都经历了三轮，每轮导入 10 场虚构的会议，重新打开应用后我们逐一核查。\n\nYogurt 为全部 30 场会议保留了标题、日期、笔记、摘要以及带发言人的转录稿。Anarlog 保留了全部 30 场会议的笔记、摘要和文字记录。数据库里仍有发言人姓名，但 Mac 应用只显示“Speaker 1”。所有会议标题都变成了文件名，开始时间为空。\n\nAnarlog 的命令行 Markdown 导出保留了全部 30 场的文本，但没有保留原始标题、日期或发言人姓名。这些数字不影响任何评分。\n\nMeetily 的 Linux 软件包与我们机器上的另一个程序冲突，所以我们手动解压了它。\n\n我们查阅了开发者的文档、公开代码和价格，查阅日期为 2026 年 12 月 26 日。我们的 Granola 结果来自其文档。Granola 的条款禁止基准测试，因此我们没有测量它的速度。\n\n这些引文来自 GitHub 上的支持请求，人们大多在那里反映问题。我们不把它们算作评价。"
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -462,8 +462,8 @@
       "t": "Meetily 和 Yogurt 会下载模型为你写摘要。Anarlog 需要你设置独立程序，例如 Ollama 或 LM Studio，或在受支持的 Mac 上使用 Apple Intelligence。Granola 的摘要在线写出。"
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "在 Anarlog 中，停止录音并选择转录上方铅笔。我们的更正和 Jon 的名字在重启后都还在。我们没有在 Yogurt 或 Meetily 中找到这样做的方法，其用户自 2026 年 3 月以来一直在要求此功能。在 Mac 版 Granola 7.971.5 中，在选中的词上输入内容后它没有变化，我们也没有找到编辑转录文本的控件。"
+      "h": "36a88b221c42",
+      "t": "我们未能确认 Granola 是否允许编辑转录文本。在 Anarlog 中，录音后选择转录文本上方的铅笔图标即可编辑。重启后，修改内容和 Jon 的名字都还在。我们在 Yogurt 和 Meetily 中没有找到这样的功能。"
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "Yogurt 支持 MP3、M4A 和 WAV 文件。Anarlog 还支持另外几种格式和现成的转录稿。Meetily 的导入功能还处于 beta 阶段。在 Mac 上，Meetily 和 Yogurt 都在没有麦克风权限的情况下，把一个简短的 WAV 文件转成了转录稿。在 Mac 上的 Anarlog 中，我们选择了“更多 → 上传音频”，应用在设备上转录了一个 WAV 文件。"
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "Yogurt 完整保留了我们虚构的 Granola CSV 中的全部内容，包括标题、日期和发言人。Anarlog 保留了笔记、摘要和转录稿，但每场会议都以文件名命名，而且漏掉了日期。我们在 Meetily 中没有找到 Granola 导入功能。我们还没有试过真实的 Granola 导出文件。"
+      "h": "df726482db53",
+      "t": "Yogurt 支持导入 Granola 的 CSV 文件。Anarlog 检测到 Granola 应用后会显示导入选项。我们没有找到将 Granola 笔记导入 Meetily 的方法，也没有用 Granola 实际导出的文件测试 Yogurt 或 Anarlog。"
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "Yogurt 关于录音的建议"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "我们没有把测试通话播放给 Granola，所以无法说明它摘要我们通话需要多久。我们没有测试 Granola 本身。"
+      "h": "be23bdc02460",
+      "t": "Granola 的条款禁止基准测试，因此我们没有测量它的速度。"
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还不能测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "报告太少"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "我们没有找到 Meetily 带入旧 Granola 笔记的方法。"
+      "h": "4931e06acd98",
+      "t": "我们没有找到将 Granola 笔记导入 Meetily 的方法。"
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还不能测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "报告太少"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "我们还没有尝试迁移 Granola 资料库，因为那需要一个有真实会议的 Granola 账户。"
+      "h": "478777823aa6",
+      "t": "我们没有用 Granola 实际导出的文件测试 Anarlog。"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还不能测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "报告太少"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "我们还没有尝试迁移 Granola 资料库，因为那需要一个有真实会议的 Granola 账户。"
+      "h": "d51a5599d1f7",
+      "t": "我们没有用 Granola 实际导出的文件测试 Yogurt。"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还不能测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",

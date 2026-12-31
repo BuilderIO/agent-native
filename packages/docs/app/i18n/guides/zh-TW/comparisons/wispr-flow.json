@@ -586,8 +586,8 @@
       "t": "從停止口述到看見文字的時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "停止錄音後，Handy 最快顯示最終文字，Wispr Flow 緊追在後。速度評級只涵蓋放開快捷鍵後等待完成文字的時間。在三次 garden 測試中，OpenWhispr 都把 “overlooking the water” 寫成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正確辨識了文字，OpenWhispr 則沒有。"
+      "h": "d88594be4deb",
+      "t": "我們檢查了 Hex、Handy 和 OpenWhispr 的功能並測量聽寫速度，但尚未評估版本發布紀錄和統計使用者意見，因此沒有給出整體評分。Wispr Flow 的耗時來自另一次測試。三次描述花園的測試中，OpenWhispr 都將「overlooking the water」寫成「overlooking theoking the water」。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

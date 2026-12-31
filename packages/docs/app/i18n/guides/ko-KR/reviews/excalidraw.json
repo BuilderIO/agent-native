@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "Request access를 이동해도 No 화살표가 연결된 상태로 유지됩니다."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "스티키 노트 1,600개짜리 보드에서 세 가지 작업을 수행한 시간의 중간값, 앱당 세 라운드 · 2026년 12월 27일"
     }
   }
 }

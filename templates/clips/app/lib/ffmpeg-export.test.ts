@@ -421,4 +421,67 @@ describe("exportMp4 progress", () => {
     expect(readFileCount).toBe(1);
     expect(terminated).toBe(true);
   });
+
+  it("downloads unedited MP4 recordings directly without loading ffmpeg", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => new Uint8Array([9, 8, 7]).buffer,
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      const updates: ExportProgress[] = [];
+      const result = await exportMp4(
+        {
+          id: "rec-mp4",
+          videoUrl: "/api/video/rec-mp4",
+          durationMs: 20_000,
+          videoFormat: "mp4",
+          title: "My Clip",
+        },
+        null,
+        (progress) => updates.push(progress),
+      );
+
+      expect(execStarted).toBe(false);
+      expect(fetchMock).toHaveBeenCalledWith("/api/video/rec-mp4", {
+        credentials: "include",
+      });
+      expect(result.filename).toBe("My-Clip.mp4");
+      expect(result.durationMs).toBe(20_000);
+      expect(result.blob.type).toBe("video/mp4");
+      expect(updates).toEqual([
+        { progress: 0, stage: "preparing" },
+        { progress: 1, stage: "finalizing" },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("uses the ultrafast preset when transcoding WebM or trimmed MP4s", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+
+    await exportMp4(
+      {
+        id: "rec-trim",
+        videoUrl: "/api/video/rec-trim",
+        durationMs: 20_000,
+        videoFormat: "mp4",
+      },
+      {
+        version: 1,
+        trims: [{ startMs: 0, endMs: 1_000, excluded: true }],
+        blurs: [],
+      },
+    );
+
+    const presetIndex = lastExecArgs.indexOf("-preset");
+    expect(presetIndex).toBeGreaterThan(-1);
+    expect(lastExecArgs[presetIndex + 1]).toBe("ultrafast");
+  });
 });

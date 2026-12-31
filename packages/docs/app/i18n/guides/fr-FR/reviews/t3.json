@@ -759,6 +759,10 @@
     "rev:t3:method[1][7]": {
       "h": "e22dac9e208a",
       "t": "Tests d’annulation et d’autorisations"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "f60543f8a999",
+      "t": "Trois séries par tâche · Mac · 30 décembre 2026"
     }
   }
 }

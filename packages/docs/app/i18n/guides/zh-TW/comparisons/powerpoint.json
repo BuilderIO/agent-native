@@ -863,6 +863,14 @@
     "cmp:powerpoint:add[3].method": {
       "h": "1389aa164502",
       "t": "2026 年 12 月 30 日 · 我們在一台配備 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac mini 上，使用 LibreOffice Impress 26.8.4.1、Get 安裝的 DeckCraft 0.20.0 版本以及 Open Slide 2.6.0。DeckCraft 與 Open Slide 在同一台 Mac 上的 Chrome 159.0.8154.113 中執行。各應用程式輪流進行三輪，每項工作我們採用中間值時間。任何工作的最大變動幅度為 3%。\n\nImpress 與 DeckCraft 每次都開啟同一份 465 張投影片的 PowerPoint 檔案全新副本。Open Slide 無法開啟這些檔案，因此使用了以其自家格式重建的簡報副本。我們將開啟簡報的時間與跳至最後一張投影片的時間相加。Open Slide 在跳頁時需要多按一次。兩步合計，DeckCraft 花了 2.7 秒，Impress 3.9 秒，Open Slide 4.6 秒。計時從按下按鍵或滑鼠按鈕時開始，因此點按時間包含按鈕按住的約 35 毫秒。當投影片、所有可見縮圖以及應用程式視窗的其餘部分都不再變化時，開啟與跳頁計時結束。兩項匯出都在完成檔案停止增長時結束。每份 PDF 都有 465 頁，每份 PowerPoint 副本都有 465 張投影片。\n\n我們排除 PowerPoint 是因為這台 Mac 沒有其授權。此頁面上 PowerPoint 自己的時間來自一台更快的 Mac，因此時間無法直接比較。PDF 大小為 Impress 38 MB、Open Slide 55 MB、DeckCraft 285 MB。去掉任何一輪評級結果都相同。"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的投影片排序器中重新排列關於月相的投影片。"
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的投影片排序器中重新排列關於月相的投影片。"
     }
   }
 }

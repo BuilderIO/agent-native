@@ -477,8 +477,8 @@
       "t": "FilmCraft 適合 **你自己會完成剪輯的短影片**。其開發團隊仍將它稱為 alpha 版本，其他編輯器的時間軸尚未能完整乾淨地移轉過來。"
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
-      "h": "6481435d618e",
-      "t": "**拖曳時間軸，畫面隨之跟上。** 在我們的測試中，FilmCraft 網頁版匯入素材快於除 CapCut 外的所有編輯器。匯出很慢：一分鐘影片約需兩分鐘。"
+      "h": "97babae67884",
+      "t": "**拖曳時間軸，畫面隨之跟上。** 在我們的測試中，FilmCraft 網頁版在剪輯中跳轉快於 Shotcut 和 Kdenlive。匯出很慢：一分鐘影片約需兩分鐘。"
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
       "h": "0fc07982f6e3",
@@ -905,16 +905,28 @@
       "t": "ProVideo Coalition"
     },
     "cmp:capcut:trial.scope": {
-      "h": "6579396a856b",
-      "t": "四項工作的中位時間 · 2026年12月28日"
+      "h": "ee1b6a085834",
+      "t": "四項工作的中位時間 · 2026年12月30日"
     },
     "cmp:capcut:trial.summary": {
-      "h": "27408bcaf6fe",
-      "t": "**CapCut 和 Concat 成績接近。** 匯入素材、在鏡頭間跳轉和匯出都是 CapCut 最快。Concat 開啟專案最快，但匯入花的時間最長。\n\nFilmCraft 網頁版匯出一分鐘影片花了約兩分鐘，其他應用程式花 5 到 9 秒。在 Kdenlive 和 Shotcut 中，跳轉慢到找鏡頭時能明顯感覺到。\n\nCapCut 從主畫面啟動，需要先建立編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟一個空白編輯器。Concat 從主畫面啟動，開啟專案時才建立編輯器。"
+      "h": "77571a58a48b",
+      "t": "**在鏡頭間跳轉和匯出都是 CapCut 最快。** Concat 匯入素材最快，幾乎瞬間就能重新開啟最近的專案，速度等級也更高。在沒有已儲存縮圖和波形的情況下計時，Concat 和 CapCut 都是 B。\n\nFilmCraft 網頁版匯出一分鐘影片花了約兩分鐘，遠遠長於其他應用程式。在 Kdenlive 和 Shotcut 中，跳轉慢到找鏡頭時能明顯感覺到。\n\nCapCut 從主畫面啟動，需要先建立編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟一個空白編輯器。Concat 從主畫面啟動，開啟專案時才建立編輯器。"
     },
     "cmp:capcut:trial.method": {
-      "h": "9af6f04da8a9",
-      "t": "2026年12月28日 · 我們在配備 M4 和 16 GB 記憶體、執行 macOS 26.6.2、螢幕為 1920 × 1200 點的 Mac mini 上測試了 CapCut 10.0.0、Concat 0.2.14、FilmCraft 網頁版 0.21.1、Shotcut 26.11.15 和 Kdenlive 26.12。每個應用程式完成相同的四項工作。跳轉和匯出各做三次。由於 CapCut 的開啟時間和 Kdenlive 的匯入時間波動超過 15%，開啟和匯入各做五次；五輪後波動仍約 20%。取中間值。每項工作有 0.1 秒不計分差，跳轉則每次跳轉 0.1 秒。每輪應用程式順序都不同。第一輪我們在五個應用程式中全部重做：在檔案視窗開啟時結束 Concat 導致它當機，macOS 的當機提示在之後的工作中一直留在畫面上，而且 Concat 的匯出用錯了位元率。每個應用程式都佔滿螢幕寬度，約 1918 × 959 點。四個 Mac 應用程式的影片預覽約 628 × 353 點，在 Chrome 視窗中執行的 FilmCraft 為 574 × 323。匯入以畫面靜止前的最後一次變化為終點。CapCut：每秒 25 影格，硬體編碼和解碼開啟（預設），不使用較小的代理檔案，自動算圖關閉，完整預覽，H.264 1080p、20 Mbit/s，未登入。Shotcut：使用 Mac 硬體編碼器的 H.264、20 Mbit/s，開啟匯出硬體解碼器（預設關閉），不使用代理檔案或預覽縮放，並加高時間軸使預覽與 CapCut 一樣大。Kdenlive：1080p、每秒 25 影格，硬體解碼，不使用代理檔案，原尺寸預覽，H.264 硬體匯出 20 Mbit/s，AAC 音訊 192 kbit/s。Concat：由於匯出檔案低於所填數值，我們將匯出位元率設為 35 Mbit/s。FilmCraft：硬體編碼器設定已開啟，但網頁版只用一個處理器核心做軟體編碼，所以匯出花了約兩分鐘。匯出檔案的平均位元率：CapCut 17.4、Concat 15.8、Shotcut 和 Kdenlive 19、FilmCraft 20 Mbit/s。FilmCraft 的檔案視窗直接在專案資料夾中開啟。點擊 File 選單、Open Project 和資料夾不計時。計入後開啟約 2.01 秒、匯入約 2.81 秒，FilmCraft 仍為 D。"
+      "h": "9cae5fc2b23d",
+      "t": "2026年12月30日 · 我們在配備 M4 和 16 GB 記憶體、執行 macOS 27.2.1、螢幕為 1920 × 1080 點的 Mac mini 上測試了 CapCut 10.0.0、Concat 0.2.14、FilmCraft 網頁版 0.21.1、Shotcut 26.11.15 和 Kdenlive 26.12。每個應用程式完成相同的四項工作。我們做了五輪。由於另一個代理登入了這台 Mac，有一整輪作廢重做。與我們自己的狀態檢查重疊的工作也剔除了，因此開啟、匯入和匯出計四輪。跳轉基於同樣原因在當晚加做三輪，計五輪。取中間值。每項工作有 0.1 秒不計分差，跳轉則每次跳轉 0.1 秒。每輪應用程式順序都不同。每個應用程式都佔滿螢幕寬度，約 1918 × 959 點。影片預覽在 CapCut、Concat 和 Shotcut 中約 628 × 353 點，在 Kdenlive 中為 630 × 353，在 Chrome 視窗中執行的 FilmCraft 為 573 × 323。每次點擊或按鍵後，指標都移到選單列。結果全部顯示在畫面上時，工作結束。仍在載入或變化的內容會讓計時繼續；通知、工具提示、顏色變化和視窗重繪不算。匯出在檔案完成時結束。終點由看不到任何時間的 AI 讀者依螢幕畫面判定。CapCut：每秒 25 影格，硬體編碼和解碼開啟（預設），不使用較小的代理檔案，自動算圖關閉，完整預覽，H.264 1080p、20 Mbit/s，未登入。Shotcut：使用 Mac 硬體編碼器的 H.264、20 Mbit/s，開啟匯出硬體解碼器（預設關閉），不使用代理檔案或預覽縮放，並加高時間軸使預覽與 CapCut 一樣大。Kdenlive：1080p、每秒 25 影格，硬體解碼，不使用代理檔案，原尺寸預覽，H.264 硬體匯出 20 Mbit/s，AAC 音訊 192 kbit/s。Concat：由於匯出檔案低於所填數值，我們將匯出位元率設為 35 Mbit/s。FilmCraft：硬體編碼器設定已開啟，但網頁版很可能只用一個處理器核心做軟體編碼，這可以解釋匯出為何花了約兩分鐘。匯出檔案的平均位元率：CapCut 17.4、Concat 15.8、Shotcut 和 Kdenlive 19、FilmCraft 20 Mbit/s。FilmCraft 透過「開啟」視窗開啟，因為頁面重新載入後它的最近專案清單會清空。該視窗直接在專案資料夾中開啟，叫出它的步驟不計時。"
+    },
+    "cmp:capcut:trial.gn[CapCut]": {
+      "h": "ea6ede5b3133",
+      "t": "我們計時的是應用程式儲存縮圖和波形後重新開啟專案。刪除它們後，CapCut 和 Concat 的速度等級都是 B。"
+    },
+    "cmp:capcut:trial.gn[Concat]": {
+      "h": "71afde078502",
+      "t": "差距很小：Concat 得 89.3 分，A 需要 90 分。它的等級提高，部分原因是工作結束規則和測試環境有變動，這並不表示 Concat 變快了。"
+    },
+    "cmp:capcut:trial.gn[Shotcut]": {
+      "h": "ee4741da34eb",
+      "t": "總評差距很小：在 FilmCraft、Kdenlive 和 Shotcut 的評測中，Shotcut 得 49.8 分，C 需要 50 分。"
     },
     "cmp:capcut:qa[0][0]": {
       "h": "4fcf0d417f3d",
@@ -997,12 +1009,12 @@
       "t": "**可靠地重新連結遺失素材的方法。**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "此評級來自我們的 CapCut 比較測試。"
+      "h": "a1c52ff8e14d",
+      "t": "此評級來自我們的 CapCut 比較測試。我們計時的是應用程式儲存縮圖和波形後重新開啟專案。刪除它們後，CapCut 和 Concat 的速度等級都是 B。"
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "此評級來自我們的 CapCut 比較測試。"
+      "h": "17bd1586d8ea",
+      "t": "此評級來自我們的 CapCut 比較測試。差距很小：Concat 得 89.3 分，A 需要 90 分。它的等級提高，部分原因是工作結束規則和測試環境有變動，這並不表示 Concat 變快了。"
     }
   }
 }

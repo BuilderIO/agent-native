@@ -22,6 +22,9 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `004-web-paste-guidance.patch`
   - `005-one-screen-slide-show.patch`
   - `006-leave-warning.patch`
+  - `007-keep-unsaved.patch`
+  - `008-scroll-while-dragging-slides.patch`
+  - `009-paste-all-keeps-style.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -84,3 +87,40 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - In an ordinary browser, a started Save or Save As download now counts as
   saved, so the question stops after saving. Desktop still waits for the file.
 - Desktop, and a page that hosts the editor, keep their own question, as before.
+
+## What `007-keep-unsaved.patch` changes
+
+- Unsaved changes are kept in the browser's own storage while you work, a second
+  after you pause and at least every five seconds (a big file less often), and
+  come back after a reload, crash, force-quit or power cut. Pictures, sound and
+  video in the presentation come back too. Undo history doesn't.
+- Saving or closing a presentation drops its copy. Two open windows keep separate
+  copies and never bring back each other's work.
+- It comes back as an unsaved presentation of its own, with "(Recovered)" in its name,
+  so saving it doesn't replace the file it came from.
+- A copy that is slow to make waits until the keyboard and pointer rest.
+- The leave-page question now appears only while a change isn't stored yet. When a
+  copy can't be stored (storage is blocked or full, or the copy is over 256 MB), a
+  message says so and the question stays.
+- The page that hosts the editor can say that the person chose to leave without
+  saving (the `agentNative.discard` event). That drops the copies.
+- Work that was brought back three times without the page staying open for ten
+  seconds is left out of the next start, so one bad file can't stop the
+  editor from starting. The start after that offers it again.
+- Includes tests of when copies are written, and that pictures come back.
+
+## What `008-scroll-while-dragging-slides.patch` changes
+
+- Holding a dragged slide at the top or bottom edge of the slide list scrolls
+  the list, so the slide can be dropped anywhere in the deck. Before, it could
+  only go between slides that were already in view.
+- Includes a test that drags the first slide past the last one.
+
+## What `009-paste-all-keeps-style.patch` changes
+
+- Deleting a selection that spans multiple paragraphs and empties the text box
+  (such as `Cmd+A` then `Cmd+V` with plain text, or typing after `Cmd+A`) now
+  preserves the first run's explicit properties in `end_props`, matching the
+  single-paragraph delete path so pasted or typed replacement text keeps the
+  original font, size and weight instead of resetting to defaults.
+- Includes a unit test in `crates/model/src/edit.rs`.
