@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "HyperFrames verwandelt eine Webseite in ein Video, das du mit neuen Wörtern oder Zahlen aktualisieren kannst. **Für den Export brauchst du möglicherweise die Befehlszeile.**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "f841c80b9a0e",
+      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
     }
   }
 }

@@ -657,20 +657,20 @@
       "t": "ووجد اختبار أحدث على Mac mini أن Compositor أسرع في تصدير PNG. وسنحدّث هذا الرسم البياني بعد اختبار آخر."
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "تقارن نتائج Mac هذه Compositor بـ PhotoCraft في متصفح. لم يكن Photoshop في هذا الاختبار."
+      "h": "2e99896ed340",
+      "t": "يقارن هذا المخطط بين Compositor وPhotoCraft في متصفح."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "تقارن نتائج Mac هذه Compositor بـ PhotoCraft في متصفح. لم يكن Photoshop في هذا الاختبار."
+      "h": "cca6ab677729",
+      "t": "يقارن هذا المخطط بين Compositor وPhotoCraft في متصفح. صدّر Photoshop ملف PNG أسرع بكثير مما فعل PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "GIMP و PhotoCraft على Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**كان GIMP أسرع في المهام الثلاث كلها على Linux.** جاء أكبر توفير عند كتابة PSD ذي طبقات، الذي استغرق نحو نصف الوقت الذي استغرقه في PhotoCraft.\n\nحفظ كلاهما الصورة بصيغة PNG و PSD. كانت الطبقات صورا بسيطة، لذلك لا يمكننا معرفة ما إذا كان النص أو التأثيرات ستبقى قابلة للتحرير."
+      "h": "f00a279812d7",
+      "t": "**كان GIMP أسرع من PhotoCraft في المهام الثلاث كلها على Linux.** جاء أكبر توفير عند كتابة PSD ذي طبقات، الذي استغرق نحو نصف الوقت الذي استغرقه في PhotoCraft.\n\nحفظ كلاهما الصورة بصيغة PNG و PSD. كانت الطبقات صورا بسيطة، لذلك لا يمكننا معرفة ما إذا كان النص أو التأثيرات ستبقى قابلة للتحرير."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

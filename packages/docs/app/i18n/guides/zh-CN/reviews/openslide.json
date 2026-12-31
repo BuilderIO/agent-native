@@ -441,8 +441,8 @@
       "t": "Open Slide 导出的演示文稿，在 PowerPoint 中打开，SCIENCE 文本框被选中进行编辑"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。三者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide 的导出说明"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "每项任务五轮 · Mac · 2026 年 12 月 30 日"
     }
   }
 }

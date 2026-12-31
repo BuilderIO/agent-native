@@ -93,8 +93,8 @@
       "t": "شريحة غلاف NASA في DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "منظم DeckCraft يرتّب شرائح عبّارات مختلقة في ترتيب جديد."
+      "h": "e3e25828b5e5",
+      "t": "إعادة ترتيب شرائح عن أطوار القمر في منظّم الشرائح في DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "يتيح كلاهما إدراج جدول وتعديل خلاياه مباشرة على الشريحة."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "منظم DeckCraft يرتّب شرائح عبّارات مختلقة في ترتيب جديد."
+      "h": "e3e25828b5e5",
+      "t": "إعادة ترتيب شرائح عن أطوار القمر في منظّم الشرائح في DeckCraft."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "عرض Northern Lights المدمج في DeckCraft في Slide Sorter. يعرض Flag overflow مربع نص واحد طويل جدًا في الشريحة 1. يؤدي النقر عليه إلى فتح الشريحة مع تحديد ذلك العنوان الفرعي، وسطرُه الثاني أسفل المربع. ثم تعود الشرائح."
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**أنشأ PowerPoint ملف PDF لعرض طويل جدًا أولًا**، قبل Open Slide، وتأخرت نسخة الويب من DeckCraft كثيرًا. واستغرقت التطبيقات الثلاثة الوقت نفسه تقريبًا لفتح العرض والوصول إلى آخر شريحة. وأصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+      "h": "6090d84328b4",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض طويل جدًا أولًا**، قبل Open Slide، وتأخرت نسخة الويب من DeckCraft كثيرًا. وتقارب DeckCraft وPowerPoint في فتح العرض والوصول إلى آخر شريحة. وتقدّم DeckCraft قليلًا، لكن فارق تقدّمه يصبح أصغر من أن يحدد فائزًا إذا لم ننتظر زر Copilot في PowerPoint. وأصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "محرر DeckCraft على الويب مع عنوان Northern Lights محددًا على الشريحة 1 حيث يلصق Command-V النص العادي Aurora Season Guide بتنسيق مطابق، ثم يعيد التراجع Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض طويل جدًا أولًا**، قبل Open Slide، وتأخرت نسخة الويب من DeckCraft كثيرًا. وتقارب DeckCraft وPowerPoint في فتح العرض والوصول إلى آخر شريحة. وتقدّم DeckCraft قليلًا، لكن فارق تقدّمه يصبح أصغر من أن يحدد فائزًا إذا لم ننتظر زر Copilot في PowerPoint. وأصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "خمس جولات لكل مهمة · Mac · 30 ديسمبر 2026"
     }
   }
 }

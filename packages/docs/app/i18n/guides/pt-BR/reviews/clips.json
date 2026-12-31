@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 30 de dezembro de 2026"
     }
   }
 }

@@ -657,20 +657,20 @@
       "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "Estes resultados no Mac comparam o Compositor com o PhotoCraft em um navegador. O Photoshop não estava neste teste."
+      "h": "2e99896ed340",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "Estes resultados no Mac comparam o Compositor com o PhotoCraft em um navegador. O Photoshop não estava neste teste."
+      "h": "cca6ab677729",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador. O Photoshop exportou um PNG muito antes do PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "GIMP e PhotoCraft no Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**O GIMP foi mais rápido nas três tarefas no Linux.** A maior economia veio ao gravar um PSD em camadas, o que levou cerca de metade do tempo do PhotoCraft.\n\nOs dois preservaram a imagem em PNG e PSD. As camadas eram imagens simples, então não dá para saber se texto ou efeitos permaneceriam editáveis."
+      "h": "f00a279812d7",
+      "t": "**O GIMP foi mais rápido que o PhotoCraft nas três tarefas no Linux.** A maior economia veio ao gravar um PSD em camadas, o que levou cerca de metade do tempo do PhotoCraft.\n\nOs dois preservaram a imagem em PNG e PSD. As camadas eram imagens simples, então não dá para saber se texto ou efeitos permaneceriam editáveis."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

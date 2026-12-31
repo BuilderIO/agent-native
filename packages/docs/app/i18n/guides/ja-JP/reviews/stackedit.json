@@ -485,8 +485,8 @@
       "t": "Google が StackEdit の Drive へのアクセスをブロックした、と報告するユーザーもいました。"
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "cdc0c70fc7c2",
-      "t": "StackEdit で開いた架空の Trail ワークショップ要項。左側の Markdown で Checklist の見出しと太字のチェック済みタスクを入力すると、右側に書式付きの見出しとチェック済みボックスがリアルタイムで描画され、その後最初の状態に戻ります。"
+      "h": "e3e9561f5418",
+      "t": "StackEdit で開いた架空の Trail ワークショップ要項。左側の Markdown で Checklist の見出しと太字のチェック済みタスクを入力すると、右側に書式付きの見出しとチェック済みボックスがリアルタイムで描画されます。"
     },
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",

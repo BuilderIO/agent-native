@@ -93,8 +93,8 @@
       "t": "DeckCraft의 NASA 표지 슬라이드."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "두 앱 모두 슬라이드에 표를 삽입하고 셀을 직접 편집할 수 있습니다."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "DeckCraft에 내장된 Northern Lights 덱을 슬라이드 정렬 보기에서 본 모습입니다. Flag overflow는 1번 슬라이드에서 높이가 너무 큰 텍스트 상자 하나를 표시합니다. 이를 클릭하면 해당 부제목이 선택된 상태로 슬라이드가 열리고, 두 번째 줄은 상자 아래에 표시됩니다. 그러면 슬라이드 목록으로 돌아갑니다."
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 세 앱이 비슷했습니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "작업별 5회 · Mac · 2026년 12월 30일"
     }
   }
 }

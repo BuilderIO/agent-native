@@ -657,20 +657,20 @@
       "t": "Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+      "h": "2e99896ed340",
+      "t": "이 차트는 브라우저에서 Compositor와 PhotoCraft를 비교합니다."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+      "h": "cca6ab677729",
+      "t": "이 차트는 브라우저에서 Compositor와 PhotoCraft를 비교합니다. Photoshop은 PhotoCraft보다 PNG를 훨씬 먼저 내보냈습니다."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux에서 GIMP와 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**Linux에서는 세 작업 모두 GIMP가 더 빨랐습니다.** 가장 큰 절감은 레이어가 있는 PSD를 쓸 때였으며 PhotoCraft보다 대략 절반이 걸렸습니다.\n\n양쪽 모두 PNG와 PSD에서 이미지를 보존했습니다. 레이어가 단순 이미지였으므로 텍스트나 효과가 편집 가능하게 유지되는지는 알 수 없습니다."
+      "h": "f00a279812d7",
+      "t": "**Linux에서는 세 작업 모두 GIMP가 PhotoCraft보다 더 빨랐습니다.** 가장 큰 절감은 레이어가 있는 PSD를 쓸 때였으며 PhotoCraft보다 대략 절반이 걸렸습니다.\n\n양쪽 모두 PNG와 PSD에서 이미지를 보존했습니다. 레이어가 단순 이미지였으므로 텍스트나 효과가 편집 가능하게 유지되는지는 알 수 없습니다."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

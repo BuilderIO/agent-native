@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Bandeja de entrada de Agent-Native Mail en una cuenta ficticia donde pulsar j baja por la bandeja con el teclado, pulsar h abre el menú Remind me con la próxima semana resaltada y pulsar Escape cierra el menú de vuelta a la bandeja de entrada"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     }
   }
 }

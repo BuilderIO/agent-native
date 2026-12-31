@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "HyperFrames convierte una página web en un vídeo que puedes actualizar con nuevas palabras o cifras. **Puede que necesites la línea de comandos para exportarlo.**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "f841c80b9a0e",
+      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
     }
   }
 }

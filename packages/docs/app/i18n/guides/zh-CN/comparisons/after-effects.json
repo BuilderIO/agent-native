@@ -649,12 +649,12 @@
       "t": "在另一项 Mac 测试中，我们将移动矩形、渐隐标题以及图片与视频混合画面导出为 ProRes 422 HQ。每个场景均为 12 秒、1080p、25 帧/秒。每次导出都计时到文件写入完成。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的图表视图中编辑曲线。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 时间线上播放标题动画。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的图表视图中编辑曲线。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 时间线上播放标题动画。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

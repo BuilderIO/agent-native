@@ -649,12 +649,12 @@
       "t": "별도의 Mac 테스트에서는 움직이는 사각형, 페이드되는 타이틀, 사진과 동영상을 섞은 장면을 ProRes 422 HQ로 내보냈습니다. 각 장면은 1080p, 초당 25프레임의 12초 분량입니다. 내보내기 시간은 파일 쓰기가 끝날 때까지 측정했습니다. 이 결과는 렌더링만 다룹니다."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "EffectCraft의 그래프 보기에서 곡선을 편집하는 모습."
+      "h": "744289aad285",
+      "t": "EffectCraft 타임라인에서 타이틀 애니메이션을 재생하는 모습."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "EffectCraft의 그래프 보기에서 곡선을 편집하는 모습."
+      "h": "744289aad285",
+      "t": "EffectCraft 타임라인에서 타이틀 애니메이션을 재생하는 모습."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

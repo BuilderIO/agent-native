@@ -4856,6 +4856,10 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
+    timedApart:
+      "{{app}} と {{original}} は別々のテストで計測したため、速度の評価は直接比較できません。",
+    stepsOnly:
+      "これらの時間は、示した手順だけを含みます。小さな差はバックグラウンドの動作による場合があります。",
     linkedTests:
       "{{shared}}は2つのテストに参加しており、これを基準に{{extra}}を{{other}}とのテストと同じ尺度に置きました。これは、それらの作業でも{{extra}}と{{shared}}の差が同じになると仮定しています。",
     separateTests:
@@ -4890,6 +4894,10 @@ const jaJP = {
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
   },
   grades: {
+    noScores: "これらのアプリは、この比較ではスコアがありません。",
+    seeResults: "編集結果を見る",
+    notGradedWeighted:
+      "未評価：{{columns}}。このスコアは、ほかの評価の加重平均です。",
     app: "アプリ",
     tableLabel: "アプリごとのグレード",
     about: "これらのグレードについて",

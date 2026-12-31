@@ -863,6 +863,14 @@
     "cmp:powerpoint:add[3].method": {
       "h": "1389aa164502",
       "t": "30 de diciembre de 2026 · Usamos LibreOffice Impress 26.8.4.1, la edición de DeckCraft 0.20.0 que instala Get y Open Slide 2.6.0 en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2. DeckCraft y Open Slide se ejecutaron en Chrome 159.0.8154.113, desde el mismo Mac. Las aplicaciones se turnaron durante tres rondas y usamos el tiempo intermedio para cada trabajo. Lo máximo que varió cualquier trabajo fue un 3%.\n\nImpress y DeckCraft abrieron una copia nueva del mismo archivo de PowerPoint de 465 diapositivas cada vez. Open Slide no puede abrir esos archivos, así que usó una copia de la presentación reconstruida en su propio formato. Sumamos el tiempo para abrir la presentación y el tiempo para saltar a la última diapositiva. Open Slide necesitó un clic más para el salto. Entre las dos cosas, DeckCraft tardó 2,7 segundos, Impress 3,9 y Open Slide 4,6. El cronómetro empezaba al pulsar una tecla o el botón del ratón, así que los tiempos de clic incluyen los aproximadamente 35 ms que el botón estuvo pulsado. La apertura y el salto terminaban cuando la diapositiva, todas las miniaturas visibles y el resto de la ventana de la aplicación dejaban de cambiar. Ambas exportaciones terminaron cuando el archivo terminado dejó de crecer. Cada PDF tenía 465 páginas y cada copia de PowerPoint 465 diapositivas.\n\nDejamos fuera PowerPoint porque este Mac no tenía licencia para él. Los propios tiempos de PowerPoint en esta página proceden de un Mac más rápido, por lo que los tiempos no se pueden comparar directamente. Los PDF fueron de 38 MB de Impress, 55 MB de Open Slide y 285 MB de DeckCraft. Dejar fuera cualquiera de las rondas da las mismas letras."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "e3e25828b5e5",
+      "t": "Reordenando diapositivas sobre las fases de la Luna en el clasificador de diapositivas de DeckCraft."
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "e3e25828b5e5",
+      "t": "Reordenando diapositivas sobre las fases de la Luna en el clasificador de diapositivas de DeckCraft."
     }
   }
 }

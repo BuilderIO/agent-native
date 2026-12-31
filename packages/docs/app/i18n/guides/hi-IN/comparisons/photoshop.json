@@ -657,20 +657,20 @@
       "t": "Mac mini पर हुए एक नए टेस्ट में PNG एक्सपोर्ट में Compositor तेज़ निकला। हम एक और टेस्ट के बाद यह चार्ट अपडेट करेंगे।"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "ये Mac नतीजे browser में Compositor की तुलना PhotoCraft से करते हैं। Photoshop इस जाँच में नहीं था।"
+      "h": "2e99896ed340",
+      "t": "यह चार्ट browser में Compositor की तुलना PhotoCraft से करता है।"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "ये Mac नतीजे browser में Compositor की तुलना PhotoCraft से करते हैं। Photoshop इस जाँच में नहीं था।"
+      "h": "cca6ab677729",
+      "t": "यह चार्ट browser में Compositor की तुलना PhotoCraft से करता है। Photoshop ने PhotoCraft की तुलना में कहीं ज़्यादा जल्दी PNG एक्सपोर्ट किया।"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux पर GIMP और PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**GIMP Linux पर तीनों कामों में तेज़ था।** सबसे बड़ी बचत layer वाली PSD लिखने में हुई, जिसमें PhotoCraft के मुकाबले लगभग आधा समय लगा।\n\nदोनों ने PNG और PSD में तस्वीर बरकरार रखी। Layer सरल तस्वीरें थीं, इसलिए हम नहीं बता सकते कि text या effect एडिट करने योग्य रहेंगे या नहीं।"
+      "h": "f00a279812d7",
+      "t": "**GIMP Linux पर तीनों कामों में PhotoCraft से तेज़ था।** सबसे बड़ी बचत layer वाली PSD लिखने में हुई, जिसमें PhotoCraft के मुकाबले लगभग आधा समय लगा।\n\nदोनों ने PNG और PSD में तस्वीर बरकरार रखी। Layer सरल तस्वीरें थीं, इसलिए हम नहीं बता सकते कि text या effect एडिट करने योग्य रहेंगे या नहीं।"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

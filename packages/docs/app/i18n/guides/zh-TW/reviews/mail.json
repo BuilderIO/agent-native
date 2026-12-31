@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "虛構帳號的 Agent-Native Mail 收件匣中，按 j 透過鍵盤在收件匣向下移動，按 h 開啟 Remind me 選單並反白顯示下週，按 Escape 關閉選單回到收件匣"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "每項任務五輪的中位數 · Mac · 2026 年 12 月 27 日"
     }
   }
 }

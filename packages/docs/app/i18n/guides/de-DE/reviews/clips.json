@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips zeigt einen erfundenen Juniper Supply-Durchgang, pausiert am Anfang. Ein Klick auf den Kommentar-Zeitstempel 0:08 springt im Player direkt zu Delivery and settings, wobei der Kommentar auf der Timeline hervorgehoben ist, und Zurückspulen bringt Sie zum Anfang zurück."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Median aus fünf Durchläufen pro Aufgabe · Mac · 30. Dezember 2026"
     }
   }
 }

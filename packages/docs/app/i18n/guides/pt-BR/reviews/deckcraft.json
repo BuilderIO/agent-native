@@ -93,8 +93,8 @@
       "t": "O slide de capa da NASA no DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando slides sobre as fases da Lua no classificador de slides do DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "Nos dois, você pode inserir uma tabela e editar as células diretamente no slide."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando slides sobre as fases da Lua no classificador de slides do DeckCraft."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. Os três levaram mais ou menos o mesmo tempo para abrir a apresentação e chegar ao último slide. A exportação em PDF do DeckCraft ficou mais rápida desde então."
+      "h": "6090d84328b4",
+      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft e o PowerPoint ficaram próximos ao abrir a apresentação e chegar ao último slide. O DeckCraft ficou um pouco à frente, mas a vantagem fica pequena demais para apontar um vencedor se não esperarmos pelo botão Copilot do PowerPoint. A exportação em PDF do DeckCraft ficou mais rápida desde então."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "O editor web do DeckCraft com o título Northern Lights selecionado no slide 1 onde Command-V cola o texto simples Aurora Season Guide em estilo correspondente, e desfazer restaura Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft e o PowerPoint ficaram próximos ao abrir a apresentação e chegar ao último slide. O DeckCraft ficou um pouco à frente, mas a vantagem fica pequena demais para apontar um vencedor se não esperarmos pelo botão Copilot do PowerPoint. A exportação em PDF do DeckCraft ficou mais rápida desde então."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Cinco rodadas por tarefa · Mac · 30 de dezembro de 2026"
     }
   }
 }

@@ -441,8 +441,8 @@
       "t": "Open Slide がエクスポートしたデッキを PowerPoint で開き、SCIENCE テキストボックスが編集用に選択されている"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**非常に長いプレゼンテーションの PDF を最も早く作成したのは PowerPoint** で、次が Open Slide、DeckCraft の Web 版は大きく遅れました。開いて最後のスライドに到達する時間は、3 つともほぼ同じでした。DeckCraft の PDF 書き出しはその後速くなっています。"
+      "h": "6090d84328b4",
+      "t": "**非常に長いプレゼンテーションの PDF を最も早く作成したのは PowerPoint** で、次が Open Slide、DeckCraft の Web 版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達する時間は、DeckCraft と PowerPoint で僅差でした。DeckCraft がわずかに先行しましたが、PowerPoint の Copilot ボタンの表示を待たない場合、その差は勝者を決められないほど小さくなります。DeckCraft の PDF 書き出しはその後速くなっています。"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide の書き出しについて"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**非常に長いプレゼンテーションの PDF を最も早く作成したのは PowerPoint** で、次が Open Slide、DeckCraft の Web 版は大きく遅れました。プレゼンテーションを開いて最後のスライドに到達する時間は、DeckCraft と PowerPoint で僅差でした。DeckCraft がわずかに先行しましたが、PowerPoint の Copilot ボタンの表示を待たない場合、その差は勝者を決められないほど小さくなります。DeckCraft の PDF 書き出しはその後速くなっています。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "各タスク5回 · Mac · 2026年12月30日"
     }
   }
 }

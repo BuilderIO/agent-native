@@ -93,8 +93,8 @@
       "t": "DeckCraft 中的 NASA 封面幻灯片。"
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的幻灯片排序器中重新排列关于月相的幻灯片。"
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "两者都可以插入表格，并直接在幻灯片上编辑单元格。"
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的幻灯片排序器中重新排列关于月相的幻灯片。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。三者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "每项任务五轮 · Mac · 2026 年 12 月 30 日"
     }
   }
 }
