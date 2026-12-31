@@ -573,7 +573,7 @@
       "t": "Cap a utilisé sa propre ligne de commande pour les deux exports."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "1595aa5ca102",
+      "h": "2ce980d0194c",
       "t": "Lors de notre test du 30 décembre, avec cette version de Clips et ces vidéos de test, les fichiers exportés par Clips pesaient environ un tiers de ceux de Cap. Ce n’est pas le cas de la version plus récente : lors d’un nouveau test le 31 décembre, après avoir coupé les cinq premières secondes, le fichier de Clips pesait 13,2 MB et celui de Cap 11,9 MB. L’image de Clips était aussi plus proche de l’original, sur la seule série que nous avons mesurée. Une vidéo non modifiée est désormais téléchargée depuis Clips sous la forme du fichier d’origine, sans réencodage, tandis que Cap en crée un nouveau. Dans les deux tests, Cap exportait en ligne de commande. Cette comparaison porte sur le montage et l’export avec Clips et Cap. Le tableau principal compare l’enregistrement avec Clips et Loom."
     },
     "cmp:loom:add[0].summary": {

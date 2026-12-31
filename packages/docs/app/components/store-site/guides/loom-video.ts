@@ -33,7 +33,7 @@ export const videoTrial = {
     Loom: loomRecordingNote,
     Cap: "Cap used its own command line for both exports.",
     "Agent-Native Clips":
-      "In our December 30 test, on that Clips build and those test videos, Clips’ exported files were about a third of the size of Cap’s. That is not true of the newer build: in a December 31 retest, after cutting the first five seconds, Clips’ file was 13.2 MB and Cap’s was 11.9 MB. Clips’ picture was also closer to the original, in the one round we measured. An unedited video now downloads from Clips as the original file, without being re-encoded, while Cap makes a new one. Cap exported from its command line in both tests. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
+      "In our December 30 test, on that Clips build and those test videos, Clips’ exported files were about a third of the size of Cap’s. That is not true of the newer build: in a December 31 retest, after cutting the first five seconds, Clips’ file was 13.2 MB and Cap’s was 11.9 MB. Clips’ picture was also closer to the original in a one-round check. An unedited video now downloads from Clips as the original file, without being re-encoded, while Cap makes a new one. Cap exported from its command line in both tests. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
   },
   images: [],
   runs: [
