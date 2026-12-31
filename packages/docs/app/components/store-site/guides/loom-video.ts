@@ -7,33 +7,33 @@ const loomRecordingNote =
   "Clips is ours. We compared the two online services. Both start times include each app’s countdown. Cap’s grade covers recording, compared with Loom. Leaving out round one, Loom would get a C (74.6) instead of a B.";
 
 const summary =
-  "**Cap was much faster than Clips, our own app, at all three editing jobs.** It was about eight times as fast at both exports, and about three times as fast at importing a two-minute video, which Clips also uploads. In all five rounds Clips started playing the import, then jumped back to the start. In four it loaded again and played; in the fifth it hadn’t resumed when we stopped recording. One of its 11 timed uploads failed.";
+  "**Cap was much faster than Clips, our own app, at importing a video and at exporting a trimmed one.** In our December 31, 2026 test, Cap was about three times as fast at importing a two-minute video, which Clips also uploads, and nearly four times as fast at cutting and exporting a short one. Clips saved an unedited video sooner, but it only hands back the original file, byte for byte, while Cap re-encodes it from its command line, so that says nothing about export speed. In two of five imports, Clips was still transcribing 100 seconds after we opened the file.";
 export const videoPerformance = {
   summary,
-  scope: "Median of five runs per job · Mac · December 30, 2026",
+  scope: "Median of five runs per job · Mac · December 31, 2026",
   method:
-    "We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 27.3.1. Getting Clips from the Store opens our hosted version, so we tested that, in Chrome 159 with about 800 Mbps upload. Importing there also uploads the video. The video editor is a Labs setting that is off by default, so we turned it on. We restarted both apps before each round, alternated which went first, and used the middle time of five rounds. Exports were timed until the new file was complete. Cap exported from its command line, set to 720p 30, while Clips exported from its own window with Export MP4. Import was timed from opening the file until the video played and everything on screen had finished loading. If your browser asks to read the clipboard during an import, answer it: the import may wait. When Cap ignored a Play press made before its editor was ready, we did not count the wait. For the third job we cut the first five seconds off a video with a silent audio track and exported the other 15.",
+    "We used synthetic 720p videos at 30 frames per second on an M4 Mac with 16 GB of memory and macOS 27.3, with 774 to 829 Mbps upload. We tested Cap 0.7.1 and our hosted Clips, which is what Get opens, in Chrome 159. Importing in Clips also uploads the video. The video editor is a Labs setting that is off by default, so we turned it on. We ran five rounds and alternated which app went first. Before each round we reopened Cap and opened a new Clips tab, without restarting Chrome. Cap already held data from earlier tests, and we hid it during the Clips jobs. Import was timed from opening the file until the video played and everything on screen had finished, including Clips’ transcription. Two AI readers who saw no times agreed on each import end to within one picture change, though the apps are recognizable on screen. Saves and exports were timed until the new file was complete. Cap exported from its command line, set to 720p 30, and Clips from its own window with Export MP4. For the first job, saving the unedited video, Clips downloads the stored original while Cap re-encodes it, so it says nothing about export speed or about converting formats. For the third job we cut the first five seconds off a video with a silent audio track and exported the other 15.",
   limits:
-    "Export counts in two of the three jobs. We alternated the order each round.",
+    "Clips is ours. We ran this test again after fixing problems it found in our app. In two of five imports the video was playing but Clips was still transcribing when our recording stopped, so we show those times as more than 100 seconds. Both were rounds where Clips went first, so its middle time rests on the three finished imports. Five rounds can’t show why.",
   evidence: "How we timed it, and every run",
 };
 
 export const videoTrial = {
-  retiming: "retest",
   fullGroup: true,
   platform: "mac",
   scope: videoPerformance.scope,
   summary: videoPerformance.summary,
   method: videoPerformance.method + " " + videoPerformance.limits,
   timesNote:
-    "Graded on its own, this editing test gives Cap an A and Clips a D. The speed grade above comes from the recording test of December 31, 2026, which doesn’t include these jobs. That test used a newer Clips build than this editing test.",
+    "Graded on its own, this editing test gives Cap a B and Clips a D. Cap’s B comes only from saving the unedited video, where Clips hands back the original file byte for byte and Cap re-encodes it. Without that job only two are left, too few for a grade. Cap was faster at the import and the trimmed export. The speed grade above comes from the recording test of December 31, 2026, which doesn’t include these jobs. Both tests used the same Clips build.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/README.md",
   gradeNotes: {
     Loom: loomRecordingNote,
-    Cap: "Cap used its own command line for both exports.",
+    Cap:
+      "Cap’s B comes only from saving the unedited video, where Clips hands back the original file and Cap re-encodes it. Cap was faster at the other two jobs. Cap used its own command line to save and export.",
     "Agent-Native Clips":
-      "In our December 30 test, on that Clips build and those test videos, Clips’ exported files were about a third of the size of Cap’s. That is not true of the newer build: in a December 31 retest, after cutting the first five seconds, Clips’ file was 13.2 MB and Cap’s was 11.9 MB. Clips’ picture was also closer to the original in a one-round check. An unedited video now downloads from Clips as the original file, without being re-encoded, while Cap makes a new one. Cap exported from its command line in both tests. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
+      "After cutting the first five seconds, Clips’ exported file was 13.2 MB and Cap’s was 11.9 MB, and Clips’ picture was closer to the original. For the unedited video, Clips hands back the original 6.7 MB file without re-encoding it; Cap’s new file was 15.7 MB. On December 30, an earlier Clips build made exports about a third of the size of Cap’s; that is no longer true. Clips’ middle import time, about 28 seconds, is the slowest of the three imports that finished. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
   },
   images: [],
   runs: [
@@ -41,18 +41,18 @@ export const videoTrial = {
       app: "Cap",
       tasks: [
         {
-          task: "Export a 20-second video",
-          ms: [1543.6, 1538.1, 1535.5, 1572.5, 1537.7],
+          task: "Save the unedited video as MP4",
+          ms: [1703, 1493, 1523, 1498.7, 1527.3],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Import a two-minute video",
-          ms: [9211, 9212, 9249, 9221, 8256],
+          ms: [9316.1, 9424.4, 9342.9, 9391.7, 9357.8],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Trim five seconds and export",
-          ms: [1262.4, 1258, 1257.9, 1250.5, 1262.3],
+          ms: [1184.2, 1200.9, 1186, 1194, 1195.7],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -61,19 +61,19 @@ export const videoTrial = {
       app: "Agent-Native Clips",
       tasks: [
         {
-          task: "Export a 20-second video",
-          ms: [12933.9, 12927.9, 12978, 13098.8, 12996.6],
+          task: "Save the unedited video as MP4",
+          ms: [678.5, 1058.5, 838.3, 930.2, 880.1],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Import a two-minute video",
-          ms: [27433, 29449, 35017, 27201, 99299],
+          ms: [28009.8, 100066, 27842.4, 100074.8, 27594.1],
           rounds: [1, 2, 3, 4, 5],
-          moreThan: [5],
+          moreThan: [2, 4],
         },
         {
           task: "Trim five seconds and export",
-          ms: [10159.2, 10923.3, 10273.3, 10263.8, 10581.3],
+          ms: [4524.5, 4404.3, 4670.3, 4712.2, 4477.2],
           rounds: [1, 2, 3, 4, 5],
         },
       ],

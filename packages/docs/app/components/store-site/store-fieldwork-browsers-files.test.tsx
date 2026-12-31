@@ -273,10 +273,11 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     speedScores(["Cap", "Agent-Native Clips"], editing).map((result) =>
       result?.score.toFixed(2),
     ),
-  ).toEqual(["100.00", "17.41"]);
-  expect(editing.timesNote).toContain("gives Cap an A and Clips a D");
-  // oracle-change: The December 30 editing retest timed hosted Clips. One import had not finished when recording stopped.
-  expect(editing.runs[1]?.tasks[1]).toMatchObject({ moreThan: [5] });
+  // oracle-change: The December 31 editing rerun on a newer Clips build replaces the December 30 times.
+  ).toEqual(["86.34", "45.88"]);
+  expect(editing.timesNote).toContain("gives Cap a B and Clips a D");
+  // oracle-change: In the December 31 rerun two Clips imports had not finished when recording stopped.
+  expect(editing.runs[1]?.tasks[1]).toMatchObject({ moreThan: [2, 4] });
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();

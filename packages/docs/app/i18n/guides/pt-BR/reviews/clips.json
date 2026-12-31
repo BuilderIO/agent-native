@@ -409,16 +409,16 @@
       "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "522ce1b393d8",
-      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou."
+      "h": "be5919fa8334",
+      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, ao importar um vídeo e ao exportar um vídeo cortado.** No nosso teste de 31 de dezembro de 2026, o Cap foi cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia, e quase quatro vezes mais rápido ao cortar e exportar um vídeo curto. O Clips salvou um vídeo sem edição antes, mas ele apenas devolve o arquivo original, byte por byte, enquanto o Cap o recodifica pela linha de comando, então isso não diz nada sobre a velocidade de exportação. Em duas de cinco importações, o Clips ainda estava transcrevendo 100 segundos depois de abrirmos o arquivo."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
     },
     "orig:loom:perf.scope": {
-      "h": "1a1cd8233130",
-      "t": "Mediana de cinco execuções por tarefa · Mac · 30 de dezembro de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 31 de dezembro de 2026"
     }
   }
 }
