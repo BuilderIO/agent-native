@@ -8,11 +8,10 @@ export const googleSlidesTrial: Trial = {
   metric: "Opening and exporting a 465-slide presentation",
   fullGroup: true,
   platform: "mac",
-  retiming: "retest",
   scope:
-    "Three rounds for opening and five for each export · Mac · December 27, 2026",
+    "Three rounds for opening and jumping and five for each export · Mac · December 27, 2026",
   method:
-    "We opened fresh copies of the same 465-slide PowerPoint presentation in Chrome 159 on one Mac. Google Slides ran online and DeckCraft web 0.20.0 ran locally. Google converted the file before timing and lost 310 slide numbers. DeckCraft substituted fonts. We stopped when the last slide and its logo appeared with its thumbnail selected. For exports we timed through the completed download. We retried a placeholder PDF from Google in round one. All 20 completed exports had 465 pages or slides and matched the text each app had imported. We alternated which app went first, starting with Google. We ran three rounds and added two for both exports because times varied by more than 15%. Google’s PowerPoint download included the network wait and ranged from 5.1 to 9.1 seconds. The range divided by the median was 65.4% for that download, 23.3% for Google’s PDF and 15.2% for DeckCraft’s PowerPoint file.\n\nDeckCraft was timed in the web edition its makers publish. Get installs Agent-Native’s own build of the same version. It made PDFs faster when we later timed it by itself, so those times don’t count here.",
+    "We opened fresh copies of the same 465-slide PowerPoint presentation in Chrome 159 on one Mac. Google Slides ran online and DeckCraft web 0.20.0 ran locally. Google converted the file before timing and lost 310 slide numbers. DeckCraft substituted fonts. Each open was one timed step. We opened the presentation, pressed End about two seconds later, while Google Slides was still loading, and stopped when slide 465 and its logo appeared with its thumbnail selected and, in Google Slides, the button beside the title had appeared. This times opening and jumping to the last slide together, not opening alone. For exports we timed through the completed download. We retried a placeholder PDF from Google in round one. All 20 completed exports had 465 pages or slides and matched the text each app had imported. We alternated which app went first, starting with Google. We ran three rounds and added two for both exports because times varied by more than 15%. Google’s PowerPoint download included the network wait and ranged from 5.1 to 9.1 seconds. The range divided by the median was 65.4% for that download, 23.3% for Google’s PDF and 15.2% for DeckCraft’s PowerPoint file.\n\nDeckCraft was timed in the web edition its makers publish. Get installs Agent-Native’s own build of the same version. It made PDFs faster when we later timed it by itself, so those times don’t count here.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-slides-deckcraft/README.md",
   images: [],
@@ -22,7 +21,7 @@ export const googleSlidesTrial: Trial = {
       tasks: [
         {
           task: "Open and jump to slide 465",
-          ms: [2056.697, 2358.988, 2218.162],
+          ms: [3475, 3246, 3570],
           rounds: [1, 2, 3],
         },
         {
@@ -124,7 +123,7 @@ export const powerpointTrial: Trial = {
 };
 
 const threeSummary =
-  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. All three were close at opening the deck and reaching the last slide. DeckCraft finished slightly ahead, but that depends on whether we wait for PowerPoint’s Copilot button to appear, so we don’t name a winner. DeckCraft’s PDF export has since become faster.";
+  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. DeckCraft and PowerPoint were close at opening the deck and reaching the last slide. DeckCraft was slightly ahead, but its lead gets too small to name a winner if we don’t wait for PowerPoint’s Copilot button. DeckCraft’s PDF export has since become faster.";
 
 const threeScope = "Five rounds for each job · Mac · December 30, 2026";
 

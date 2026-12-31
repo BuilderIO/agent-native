@@ -709,8 +709,8 @@
       "t": "我的 Figma 组件还能正常使用吗？"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**在 Figma 中重新打开时，OpenPencil 保持设计外观正常的比例高于 FigCraft。** 组件的部分内容仍可能发生变化。FigCraft 还会丢弃评论和图案填充。Agent-Native Design 打开了我们试用的全部 21 份 Figma 设计，标题文本完整无损，不过我们没有检查其外观效果。"
+      "h": "9df6639f11f1",
+      "t": "**在 Figma 中重新打开时，OpenPencil 保持设计外观正常的比例高于 FigCraft。** 组件的部分内容仍可能发生变化。FigCraft 还会丢弃评论和图案填充。Agent-Native Design 打开了我们试用的全部 21 份 Figma 设计，标题文本完整无损，不过我们没有检查其外观效果。并非所有内容都导入成功：Design 跳过了 1 个非常复杂的画面，并且不会导入画框之外的图层，同时会向你提示。"
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",

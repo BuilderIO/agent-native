@@ -709,8 +709,8 @@
       "t": "Werden meine Figma-Komponenten immer noch funktionieren?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**Bei OpenPencil sah das Design beim erneuten Öffnen in Figma öfter richtig aus als bei FigCraft.** Teile von Komponenten konnten sich dennoch ändern. FigCraft ließ außerdem Kommentare und Musterfüllungen aus. Agent-Native Design öffnete alle 21 Figma-Designs, die wir ausprobiert haben, mit intaktem Überschriften-Text, auch wenn wir nicht geprüft haben, wie sie aussahen."
+      "h": "9df6639f11f1",
+      "t": "**Bei OpenPencil sah das Design beim erneuten Öffnen in Figma öfter richtig aus als bei FigCraft.** Teile von Komponenten konnten sich dennoch ändern. FigCraft ließ außerdem Kommentare und Musterfüllungen aus. Agent-Native Design öffnete alle 21 Figma-Designs, die wir ausprobiert haben, mit intaktem Überschriften-Text, auch wenn wir nicht geprüft haben, wie sie aussahen. Nicht alles kam an: Design hat einen sehr komplexen Bildschirm ausgelassen. Außerdem lässt es Ebenen weg, die außerhalb eines Frames liegen, und weist darauf hin."
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",

@@ -213,8 +213,8 @@
       "t": "O que acontece se o WordCraft travar enquanto escrevo?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**Salve antes de recarregar o WordCraft no navegador.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que seu aplicativo para desktop salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos recuperação após travamento nem recarregar com o AutoSave ativado."
+      "h": "4b011c141ae9",
+      "t": "**O WordCraft da Store não recupera o trabalho não salvo após um travamento, então salve com frequência.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que o app de desktop dos próprios criadores salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos esse app."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

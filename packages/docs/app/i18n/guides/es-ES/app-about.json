@@ -1713,8 +1713,8 @@
       "t": "Añade subtítulos"
     },
     "app:anarlog:overview": {
-      "h": "2a38be3d3018",
-      "t": "Toma notas junto a la transcripción de una reunión en un Mac con chip de Apple y macOS 26 o posterior."
+      "h": "eb4ff4145f9e",
+      "t": "Graba reuniones sin crear una cuenta en un Mac con chip de Apple y macOS 26 o posterior. En Ajustes → Voz, elige Apple Speech para transcribir la reunión mientras tomas notas.\n\nPara terminar la configuración, permite el acceso al micrófono para captar tu voz, al audio del sistema para oír a los demás y a Accesibilidad para leer los controles de la reunión y el chat visible. Si la configuración no avanza, cierra Anarlog y vuelve a abrirlo.\n\nDictar en otras apps requiere Anarlog Pro. Para los resúmenes, Anarlog ofrece Pro o tu propia clave de API. También puedes configurar un modelo local en Ajustes → Inteligencia. No probamos los resúmenes con un modelo local."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
@@ -1725,8 +1725,8 @@
       "t": "Lee la transcripción"
     },
     "app:anarlog:features.2": {
-      "h": "2b49de5edeff",
-      "t": "Resume una reunión"
+      "h": "81455ea81bcd",
+      "t": "Copiar la transcripción en otra app"
     }
   }
 }

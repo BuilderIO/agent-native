@@ -777,24 +777,24 @@
       "t": "**PowerPoint guarda una presentación larga como PDF mucho antes que la edición web de DeckCraft.** DeckCraft duplica todas las diapositivas mucho más rápido. Los dos tardaron más o menos lo mismo en abrir la presentación y llegar a la última diapositiva. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. Los tres quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft terminó ligeramente por delante, pero eso depende de si esperamos a que aparezca el botón Copilot de PowerPoint, así que no nombramos un ganador. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. DeckCraft y PowerPoint quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft fue ligeramente por delante, pero su ventaja se queda demasiado pequeña para nombrar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "Abrir y exportar una presentación de 465 diapositivas"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "Tres rondas para la apertura y cinco para cada exportación · Mac · 27 de diciembre de 2026"
+      "h": "1cfc926049c9",
+      "t": "Tres rondas para abrir y saltar y cinco para cada exportación · Mac · 27 de diciembre de 2026"
     },
     "cmp:powerpoint:add[0].summary": {
       "h": "c5dc81822f63",
       "t": "**Google Slides guardó una presentación larga como PDF mucho antes que DeckCraft.** En un archivo de PowerPoint, la ventaja se invirtió y DeckCraft guardó mucho antes."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "238bcc50ac08",
-      "t": "Abrimos copias nuevas de la misma presentación de PowerPoint de 465 diapositivas en Chrome 159 en un solo Mac. Google Slides se ejecutó en línea y DeckCraft web 0.20.0 se ejecutó en local. Google convirtió el archivo antes de cronometrar y perdió 310 números de diapositiva. DeckCraft sustituyó las fuentes. Nos detuvimos cuando aparecieron la última diapositiva y su logotipo, con su miniatura seleccionada. Para las exportaciones cronometramos hasta que la descarga se completaba. Reintentamos un PDF provisional de Google en la primera ronda. Las 20 exportaciones completadas tenían 465 páginas o diapositivas y coincidían con el texto que cada app había importado. Alternamos qué app iba primero, empezando por Google. Hicimos tres rondas y añadimos dos para ambas exportaciones porque los tiempos variaron más de un 15%. La descarga de PowerPoint de Google incluyó la espera de red y osciló entre 5.1 y 9.1 segundos. El rango dividido por la mediana fue del 65.4% para esa descarga, del 23.3% para el PDF de Google y del 15.2% para el archivo de PowerPoint de DeckCraft.\n\nDeckCraft se cronometró en la versión web que publican sus creadores. Get instala la compilación propia de Agent-Native de la misma versión. Generó los PDF más rápido cuando la cronometramos después por separado, así que esos tiempos no cuentan aquí."
+      "h": "79afc49d48df",
+      "t": "Abrimos copias nuevas de la misma presentación de PowerPoint de 465 diapositivas en Chrome 159 en un solo Mac. Google Slides se ejecutó en línea y DeckCraft web 0.20.0 se ejecutó en local. Google convirtió el archivo antes de cronometrar y perdió 310 números de diapositiva. DeckCraft sustituyó las fuentes. Cada apertura fue un solo paso cronometrado. Abrimos la presentación, pulsamos End unos dos segundos después, mientras Google Slides aún se estaba cargando, y nos detuvimos cuando aparecieron la diapositiva 465 y su logotipo, con su miniatura seleccionada, y, en Google Slides, también el botón situado junto al título. Así se cronometra la apertura y el salto a la última diapositiva juntos, no solo la apertura. Para las exportaciones cronometramos hasta que la descarga se completaba. Reintentamos un PDF provisional de Google en la primera ronda. Las 20 exportaciones completadas tenían 465 páginas o diapositivas y coincidían con el texto que cada app había importado. Alternamos qué app iba primero, empezando por Google. Hicimos tres rondas y añadimos dos para ambas exportaciones porque los tiempos variaron más de un 15%. La descarga de PowerPoint de Google incluyó la espera de red y osciló entre 5.1 y 9.1 segundos. El rango dividido por la mediana fue del 65.4% para esa descarga, del 23.3% para el PDF de Google y del 15.2% para el archivo de PowerPoint de DeckCraft.\n\nDeckCraft se cronometró en la versión web que publican sus creadores. Get instala la compilación propia de Agent-Native de la misma versión. Generó los PDF más rápido cuando la cronometramos después por separado, así que esos tiempos no cuentan aquí."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",
@@ -813,8 +813,8 @@
       "t": "Abrir, duplicar y guardar una presentación de 31 diapositivas en la app de DeckCraft para Mac"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. Los tres quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft terminó ligeramente por delante, pero eso depende de si esperamos a que aparezca el botón Copilot de PowerPoint, así que no nombramos un ganador. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint fue el primero en crear el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy por detrás. DeckCraft y PowerPoint quedaron muy igualados al abrir la presentación y llegar a la última diapositiva. DeckCraft fue ligeramente por delante, pero su ventaja se queda demasiado pequeña para nombrar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",

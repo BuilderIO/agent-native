@@ -1,0 +1,135 @@
+diff --git a/apps/gridcraft-web/src/leave_warning.rs b/apps/gridcraft-web/src/leave_warning.rs
+new file mode 100644
+index 0000000..08f7502
+--- /dev/null
++++ b/apps/gridcraft-web/src/leave_warning.rs
+@@ -0,0 +1,43 @@
++//! Closing or reloading the tab with unsaved changes asks first, with the browser's own prompt.
++//! The same file serves every editor that has no copy of its work to bring back.
++
++use std::cell::Cell;
++
++use wasm_bindgen::JsCast as _;
++use wasm_bindgen::closure::Closure;
++
++thread_local! {
++    /// Read when the page is about to go: the app may be mid-frame then, so it is never asked.
++    static UNSAVED: Cell<bool> = const { Cell::new(false) };
++}
++
++/// Whether leaving now would lose changes. The app says so after every frame.
++pub fn set(unsaved: bool) {
++    UNSAVED.with(|u| u.set(unsaved));
++}
++
++/// Whether Agent-Native Desktop serves the page.
++pub fn on_desktop() -> bool {
++    web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid"))
++}
++
++/// Listen once for the page's life. Desktop asks about unsaved changes itself before it reloads or
++/// quits, and a second question there could stop it silently. A page that hosts the app
++/// (`?host=parent`) guards its own leaving too, so a hosted app doesn't call this.
++pub fn install() {
++    if on_desktop() {
++        return;
++    }
++    let Some(window) = web_sys::window() else { return };
++    let ask = Closure::<dyn FnMut(web_sys::Event)>::new(|event: web_sys::Event| {
++        if UNSAVED.with(Cell::get) {
++            event.prevent_default();
++            // Older browsers ask only when a return value is set.
++            let _ = js_sys::Reflect::set(&event, &"returnValue".into(), &"unsaved changes".into());
++        }
++    });
++    if let Err(e) = window.add_event_listener_with_callback("beforeunload", ask.as_ref().unchecked_ref()) {
++        log::error!("leaving with unsaved changes won't ask first: {e:?}");
++    }
++    ask.forget();
++}
+diff --git a/apps/gridcraft-web/src/main.rs b/apps/gridcraft-web/src/main.rs
+index 2de2f32..a8eb03c 100644
+--- a/apps/gridcraft-web/src/main.rs
++++ b/apps/gridcraft-web/src/main.rs
+@@ -29,6 +29,8 @@ mod host;
+ mod host_save;
+ #[cfg(any(target_arch = "wasm32", test))]
+ mod hostmode;
++#[cfg(target_arch = "wasm32")]
++mod leave_warning;
+ #[cfg(any(target_arch = "wasm32", test))]
+ mod prefs;
+ #[cfg(target_arch = "wasm32")]
+diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
+index c417653..87b09a1 100644
+--- a/apps/gridcraft-web/src/web.rs
++++ b/apps/gridcraft-web/src/web.rs
+@@ -107,6 +107,9 @@ pub fn start() {
+                         }
+                         bridge.post_ready();
+                     }
++                    if app_bridge.is_none() {
++                        crate::leave_warning::install();
++                    }
+                     crate::api::install(&mut app, cc.egui_ctx.clone());
+                     Ok(Box::new(WebShell { app, inbox, bridge: app_bridge, prefs, _download_listener: download_listener }))
+                 }),
+@@ -185,6 +188,15 @@ fn stored(key: &str) -> Option<String> {
+     local_storage()?.get_item(key).ok()?
+ }
+ 
++impl WebShell {
++    /// Keep the leave-page question current ([`crate::leave_warning`]). A cell being typed in and a
++    /// macro's draft have not reached the workbook yet.
++    fn note_unsaved(&self) {
++        let draft = self.app.editor.is_some() || self.app.macros.editor.as_ref().is_some_and(|e| e.has_unsaved_changes());
++        crate::leave_warning::set(draft || self.app.session.documents().iter().any(|d| d.is_dirty()));
++    }
++}
++
+ impl eframe::App for WebShell {
+     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+         let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
+@@ -218,6 +230,7 @@ impl eframe::App for WebShell {
+                 None => log::warn!("preferences: browser storage is unavailable"),
+             }
+         }
++        self.note_unsaved();
+     }
+ 
+     /// Forwards a browser frame's raw input to the shared app before eframe handles it.
+@@ -231,6 +244,7 @@ impl eframe::App for WebShell {
+         if let Some(bridge) = &self.bridge {
+             bridge.sync(&mut self.app);
+         }
++        self.note_unsaved();
+     }
+ }
+ 
+@@ -502,7 +516,11 @@ fn download(name: &str, bytes: &[u8], save: Option<(PendingWebSave, DownloadBrid
+                     if !await_event
+                         && let Some((entry, bridge)) = save
+                     {
+-                        bridge.abort(entry.request_id);
++                        if crate::leave_warning::on_desktop() {
++                            bridge.abort(entry.request_id);
++                        } else {
++                            bridge.complete_picker(entry, None);
++                        }
+                     }
+                 }
+                 Err(e) => {
+@@ -550,6 +568,13 @@ fn download(name: &str, bytes: &[u8], save: Option<(PendingWebSave, DownloadBrid
+         .as_ref()
+         .is_some_and(|(_, bridge)| window.location().hostname().ok().is_some_and(|h| bridge.can_await_download_event(&h)));
+     trigger_anchor_download(&window, name, bytes, if awaiting { save.as_ref() } else { None })?;
++    // An ordinary browser never says how a download ended: started counts as saved.
++    if let Some((entry, bridge)) = save
++        && !crate::leave_warning::on_desktop()
++    {
++        bridge.complete_picker(entry, None);
++        return Ok(true);
++    }
+     Ok(awaiting)
+ }
+ 

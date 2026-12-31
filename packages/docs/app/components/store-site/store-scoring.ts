@@ -767,6 +767,7 @@ export const retimings = {
       "LightCraft",
       "Microsoft PowerPoint",
       "Open Slide",
+      "Agent-Native Clips",
     ],
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
@@ -775,11 +776,6 @@ export const retimings = {
     apps: ["Google Calendar", "Thunderbird"],
     textKey: "speed.retimingMonth",
     note: "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
-  },
-  painting: {
-    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
-    textKey: "speed.retimingPainting",
-    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
   },
   slides: {
     apps: ["Pitch", "Open Slide", "DeckCraft"],

@@ -273,16 +273,16 @@
       "t": "**如果你想为 Gmail 账号使用一款免费的桌面应用，可以先试试 Thunderbird。**它支持离线使用，还能汇总多个账号。\n\n**如果你想用不同的网页界面查看同一个收件箱，可以试试 Agent-Native Mail。**如果你常用 Gmail 手机应用，可以继续使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "我们在 2026 年 12 月 23 日核查了 Agent-Native Mail 支持的账户。我们确认了 Gmail 网页版在五个月内的更新情况。Google 的公告没有说明每次推送何时全部完成。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的上架说明和已发布的模组图片。任何我们无法确认的内容都标记为 unknown。我们是 Agent-Native Mail 的制作者。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了其长期支持版本 Thunderbird 153.9，并放入虚构的邮件和事件。我们没有连接账户，也没有测试其功能。\n\n这里的兼容性是指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都可以与你的 Gmail 邮箱配合工作，因此这项只有在你以文件形式保存邮件时才重要。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Gmail 的制作者。\n\nGmail 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
+      "h": "d6b83a0fdc10",
+      "t": "我们在 2026 年 12 月 23 日核查了 Agent-Native Mail 支持的账户。我们确认了 Gmail 网页版在五个月内的更新情况。Google 的公告没有说明每次推送何时全部完成。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的上架说明和已发布的模组图片。任何我们无法确认的内容都标记为 unknown。我们是 Agent-Native Mail 的制作者。\n\n我们自家应用的来源链接会打开需要登录的托管版应用，或 2026 年 12 月 30 日截取的该应用画面。Thunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了其长期支持版本 Thunderbird 153.9，并放入虚构的邮件和事件。我们没有连接账户，也没有测试其功能。\n\n这里的兼容性是指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都可以与你的 Gmail 邮箱配合工作，因此这项只有在你以文件形式保存邮件时才重要。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Gmail 的制作者。\n\nGmail 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "Gmail 手机应用提供“所有收件箱”视图。在电脑上，你需要在账号之间切换。Agent-Native Mail 会将多个 Gmail 账号合并到一个收件箱中。Thunderbird 的统一文件夹模式也能将多个账号汇总到一个列表中。"
+      "h": "b8ef752d205f",
+      "t": "Gmail 手机应用提供“所有收件箱”视图。在电脑上，你需要在账号之间切换。Agent-Native Mail 可以连接多个 Gmail 账号，但一次只显示一个。Thunderbird 的统一文件夹模式也能将多个账号汇总到一个列表中。"
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "Gmail 可按发件人、主题行和邮件正文中的词语搜索。Agent-Native Mail 可通过一次查询搜索所有已连接的收件箱。Thunderbird 可按发件人、收件人、主题或正文筛选当前打开的文件夹，也可以将同一搜索扩展到所有文件夹。"
+      "h": "7a62095e6f19",
+      "t": "Gmail 可按发件人、主题行和邮件正文中的词语搜索。Agent-Native Mail 搜索您当前查看的账号。Thunderbird 可按发件人、收件人、主题或正文筛选当前打开的文件夹，也可以将同一搜索扩展到所有文件夹。"
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail 可以在你选择的时间稍后发送邮件。Thunderbird 的“稍后发送”会保存邮件，供之后发送，而不是立即发送。我们没有在内置应用中找到可选择具体发送时间的选项。"
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "在 Chrome 中启用离线功能后，Gmail 可以离线使用。Agent-Native Mail 需要网络连接。我们没有在其中找到离线模式。Thunderbird 可以离线启动，并会在电脑上保存邮件副本。"
+      "h": "a2a3f96cf2b4",
+      "t": "在 Chrome 中启用离线功能后，Gmail 可以离线使用。在已经打开 Agent-Native Mail 的情况下，我们离线阅读了已下载的邮件并将一封标记为完成，重新联网后该更改已同步。离线时无法从头打开它。Thunderbird 可以离线启动，并会在电脑上保存邮件副本。"
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "未测试"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**你需要联网。** Agent-Native Mail 没有离线模式，也没有自己的手机应用。"
+      "h": "a40432b6b415",
+      "t": "**离线时打不开。**已经打开的标签页仍可阅读已下载的邮件，但 Agent-Native Mail 没有自己的手机应用。"
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",

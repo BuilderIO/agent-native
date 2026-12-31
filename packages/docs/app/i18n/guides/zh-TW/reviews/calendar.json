@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:calendar:tradeoff": {
-      "h": "565fafacd293",
-      "t": "**Agent-Native Calendar 的程式碼把多行事曆衝突檢查、附自訂問題的預約連結、賓客提醒郵件和工作地點包在同一個免費工作區裡**，不過我們尚未正式測試這些功能。我們沒有找到付款選項、任務清單或手機應用程式。\n\nGoogle Calendar 讓每個個人帳號都有一個免費預約頁面，而多行事曆檢查、提醒和 Stripe 付款屬於符合資格的付費方案，工作地點和專注時間則需要符合資格的工作或學校 Google Workspace 方案。"
+      "h": "15e4b8177359",
+      "t": "**Agent-Native Calendar 將多行事曆衝突檢查、預約連結和工作地點放在一個免費工作區**，它的代理程式還能新增您自己的預約問題。我們沒有找到付款選項、訪客提醒郵件、工作清單或手機應用程式。\n\nGoogle Calendar 讓每個個人帳號都有一個免費預約頁面，而多行事曆檢查、提醒和 Stripe 付款屬於符合資格的付費方案，工作地點和專注時間則需要符合資格的工作或學校 Google Workspace 方案。"
     },
     "rev:calendar:takeaway": {
       "h": "cf0102588677",
@@ -53,16 +53,16 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多帳號規劃、找時段和預約連結。看看它增加了什麼，以及 Google Calendar 在哪裡勝出。"
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** 能協助你在辦公桌前協調多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** 能協助你協調同一帳號下多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
       "t": "**不用搬動行事曆，就能跨帳號和隊友規劃。** 活動留在 Google Calendar 裡，有日、週和月檢視、隊友疊加檢視、工作地點，以及跨行事曆找時段。"
     },
     "rev:calendar:v.good[1]": {
-      "h": "448b9f494e17",
-      "t": "**預約連結旨在涵蓋 Google 留給付費方案的附加功能。**其背後的開源範本程式碼支援多種時長、自定義問題、必需的共同主持人、一次性連結、訪客提醒郵件，以及 Zoom 或 Google Meet 連結，不過我們沒有進行即時測試。"
+      "h": "e5b2b754c11a",
+      "t": "**預約連結包含一些 Google 僅在付費方案中提供的附加功能。**Agent-Native Calendar 提供單次使用連結、Zoom 或 Google Meet 連結和衝突檢查，它的代理程式還能新增您自己的預約問題。我們沒有透過單次使用連結或視訊連結實際預約過。"
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中一個合成的工作週，有彩色活動區塊，底部還有選用的 Focus Blocks mod 建議的三個專注區塊"
     },
     "rev:calendar:method[0][0]": {
-      "h": "415ea5076106",
-      "t": "除了下列測試外，我們對 Agent-Native Calendar 的說明來自其商店說明、合成行程表的已發布圖片，以及開源範本程式碼：測試了六個行事曆檔案（四個含重複事件的被拒絕，兩個不含重複事件的被接受），以及透過匯入讀取器測試了 12 個不同的 ICS 檔案（四個來自 Mozilla，八個來自 icalendar 程式庫；三個完全相同的重複檔案僅計一次；21 個事件保留了標題；未測試儲存到帳戶）。我們在本地開發副本上使用了循環預約連結，該副本使用合成行事曆，且不會對外寄送電子郵件。未登入的訪客看到某天 16 個時段中有 14 個可用，那天有兩個衝突。那天有兩次嘗試因時段已被占用而被拒絕。另一天的預約成功。在託管網站上，另一位未登入的訪客看到了正確的可預約時段。9:30 的提交沒有顯示確認訊息或錯誤，該時段仍維持可用，且主辦方的行事曆上沒有出現活動。我們尚未現場檢查回寫同步、外部訂閱或模組。"
+      "h": "99d7ae618f08",
+      "t": "除了下列測試外，我們對 Agent-Native Calendar 的說明來自其商店說明、合成行程表的已發布圖片，以及我們在 2026 年 12 月 30 日查看的託管版應用程式：測試了六個行事曆檔案（四個含重複事件的被拒絕，兩個不含重複事件的被接受），以及透過匯入讀取器測試了 12 個不同的 ICS 檔案（四個來自 Mozilla，八個來自 icalendar 程式庫；三個完全相同的重複檔案僅計一次；21 個事件保留了標題；未測試儲存到帳戶）。我們在本地開發副本上使用了循環預約連結，該副本使用合成行事曆，且不會對外寄送電子郵件。未登入的訪客看到某天 16 個時段中有 14 個可用，那天有兩個衝突。那天有兩次嘗試因時段已被占用而被拒絕。另一天的預約成功。在託管網站上，另一位未登入的訪客看到了正確的可預約時段。9:30 的提交沒有顯示確認訊息或錯誤，該時段仍維持可用，且主辦方的行事曆上沒有出現活動。我們尚未現場檢查回寫同步、外部訂閱或模組。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -285,8 +285,8 @@
       "t": "唯讀分享連結"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar 的程式碼可透過可分享的 ICS 連結新增外部行事曆，方式與網頁版 Google Calendar 類似。若要直接編輯 Outlook 或 iCloud 活動，**請在手機上保留 Google Calendar**。"
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar 可透過可分享的 ICS 連結新增外部行事曆，方式與網頁版 Google Calendar 類似。若要直接編輯 Outlook 或 iCloud 活動，**請在手機上保留 Google Calendar**。"
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -361,8 +361,8 @@
       "t": "我們的介紹頁指出，Agent-Native Calendar 可以將變更同步到 Google Calendar。活動仍會保留在 Google Calendar。"
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar 可以比對訪客與您分享的行程。Agent-Native Calendar 會從您連結的行事曆中找出可用時段。"
+      "h": "72df93d05568",
+      "t": "Google Calendar 可以比對訪客與您分享的行程。Agent-Native Calendar 會從同一帳號下的多個 Google 日曆中找出可用時段。"
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",
@@ -393,12 +393,12 @@
       "t": "Google 在部分工作和學校方案中提供專注時間功能，例如 Workspace Business Standard，可代您婉拒會議。我們發布的圖片顯示，Focus Blocks 模組會在 Agent-Native Calendar 中建議空檔。我們尚未試用此模組。"
     },
     "rev:calendar:note:guest-reminders": {
-      "h": "aeb97a66c57b",
-      "t": "Google 在部分方案中提供這些提醒功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒郵件給預約者。"
+      "h": "47041a20de82",
+      "t": "Google 在部分方案中提供這些提醒功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 不會寄送這類郵件。"
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendar 的程式碼支援自訂預約問題，但我們尚未實際測試。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
+      "h": "922b93c1a710",
+      "t": "您向 Agent-Native Calendar 的代理程式提出要求時，它會新增問題，預約頁面會顯示該問題。連結表單中沒有對應的欄位。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -421,12 +421,12 @@
       "t": "**兩款行事曆都提供免費的預約連結。**個人 Google Calendar 帳戶包含一個預約頁面。符合資格的付費方案還能一次檢查多個行事曆、傳送給訪客的提醒通知，並收取 Stripe 付款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "f1db87b95ed8",
-      "t": "Agent-Native Calendar 的程式碼包含 "
+      "h": "fad7fdc3ca5a",
+      "t": "Agent-Native Calendar 提供用於一次預約的"
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
-      "h": "e312089a6f07",
-      "t": " 在一次預約後就會到期，還有 "
+      "h": "12c17035b818",
+      "t": "，它的代理程式還能新增"
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
       "h": "8326a85995c0",
@@ -441,20 +441,20 @@
       "t": "**任務清單、手機提醒和含重複活動的 .ics 檔案都留在 Google Calendar 裡。** 我們試過的兩個不含重複活動的檔案都被接受了。\n\n在符合資格的工作和學校方案上，Google 的「Focus time」也能代你拒絕邀請。Agent-Native Calendar 選用的 Focus Blocks mod 只會建議 60 至 120 分鐘的空檔，我們尚未測試它。"
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
-      "h": "62cc7cecabca",
-      "t": "多種時長選項、自訂問題、必須加入的共同主持人，以及訪客提醒郵件"
-    },
-    "rev:calendar:story:bookings.b[1].t[2]": {
-      "h": "865ed4ed838c",
-      "t": "，此外也支援"
-    },
-    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "ed802b3afe7e",
       "t": "單次使用連結"
     },
-    "rev:calendar:story:bookings.b[1].t[5]": {
+    "rev:calendar:story:bookings.b[1].t[2]": {
+      "h": "3e0a2b2de611",
+      "t": "，並可設定 "
+    },
+    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "b6d54dadbecd",
       "t": "Zoom 和 Google Meet 連結"
+    },
+    "rev:calendar:story:bookings.b[1].t[5]": {
+      "h": "2c9ce6c4c8a2",
+      "t": "您自己的預約問題"
     },
     "rev:calendar:story:bookings.b[1].t[6]": {
       "h": "cdb4ee2aea69",

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import * as zlib from "node:zlib";
 
 import {
@@ -206,5 +207,40 @@ describe("decodeFigImages", () => {
     expect(images).toEqual(decodeFig(fig).images);
     expect(images).toHaveLength(1);
     expect(images[0]!.ext).toBe("png");
+  });
+});
+
+describe("pictures kept in the message's own blob list", () => {
+  const png = (marker: number) =>
+    new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, marker]);
+  const schema = parseSchema(`
+    message Image { uint dataBlob = 1; }
+    message Paint { Image image = 1; Image imageThumbnail = 2; }
+    message Blob { byte[] bytes = 1; }
+    message Message { Paint[] fillPaints = 1; Blob[] blobs = 2; }
+  `);
+  const fig = figFor(
+    schema,
+    (
+      compileSchema(schema) as { encodeMessage(value: unknown): Uint8Array }
+    ).encodeMessage({
+      fillPaints: [
+        { image: { dataBlob: 0 }, imageThumbnail: { dataBlob: 1 } },
+        { image: { dataBlob: 7 } },
+      ],
+      blobs: [{ bytes: png(1) }, { bytes: png(2) }],
+    }),
+  );
+
+  it.each([
+    ["decodeFig", () => decodeFig(fig).images],
+    ["decodeFigImages", () => decodeFigImages(fig)],
+  ])("%s reads a painted picture but not its thumbnail", (_name, read) => {
+    const images = read();
+
+    expect(images.map((image) => image.bytes)).toEqual([png(1)]);
+    expect(images[0]?.hash).toBe(
+      createHash("sha1").update(png(1)).digest("hex"),
+    );
   });
 });

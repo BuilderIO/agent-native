@@ -10,11 +10,11 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["missing", "verified", "verified"],
-        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail joins several Gmail accounts in one inbox. Superhuman takes several accounts, but in November 2025 its head of community wrote that it had no plans for a unified inbox.",
+        values: ["missing", "partial", "verified"],
+        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Agent-Native Mail connects several Gmail accounts but shows one at a time. Superhuman takes several accounts, but in November 2025 its head of community wrote that it had no plans for a unified inbox.",
         sources: [
           "https://connect.superhuman.com/t/introducing-superhuman/57946/57",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
       },
@@ -34,10 +34,10 @@ export const superhuman: GuideData = {
         name: "Clear mail from the keyboard",
         tested: [0],
         values: ["verified", "verified", "partial"],
-        note: "Agent-Native Mail’s code binds J and K or arrow keys to move through conversations, E to archive, R to reply and Enter to open. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
+        note: "In Agent-Native Mail, J and K or the arrow keys move through conversations, E archives and R replies. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/about3Pane.ftl",
         ],
       },
@@ -49,7 +49,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail snoozes a message until a time you pick. No snooze for a message was found in Thunderbird. You can archive it or leave it unread.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
       },
@@ -60,7 +60,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail sends later at a time you pick. Thunderbird’s Send Later saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/SendLaterButton.test.tsx",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
         ],
       },
@@ -83,18 +83,18 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail files mail automatically with rules you describe in plain words, including archiving. Thunderbird’s filters can file new mail into folders as it arrives.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/filterEditor.ftl",
         ],
       },
       {
         id: "offline",
         name: "Work offline",
-        values: ["verified", "missing", "verified"],
-        note: "Agent-Native Mail needs a connection. We found no offline mode in it. Thunderbird can start offline and keeps copies of your mail on the computer.",
+        values: ["verified", "partial", "verified"],
+        note: "With Agent-Native Mail already open, we read downloaded mail and marked a message done offline, and the change synced when we reconnected. It wouldn’t open from scratch offline. Thunderbird can start offline and keeps copies of your mail on the computer.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "",
+          "https://www.agent-native.com/store-preview/evidence/mail-offline-settings-2026-12-30.jpg",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/preferences/offline.ftl",
         ],
       },
@@ -105,7 +105,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail has snippets you can drop into any reply. Thunderbird can save a message as a template and reply with that template. That reuses a whole message, not a snippet dropped into any reply.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/settings/SnippetsSection.tsx",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/searchWidgets.ftl",
         ],
       },
@@ -113,11 +113,11 @@ export const superhuman: GuideData = {
         id: "block",
         name: "Unsubscribe and block senders",
         values: ["verified", "verified", "partial"],
-        tested: [1, 2],
-        note: "Agent-Native Mail offers Unsubscribe for mailing lists. We blocked a sender with “Report spam & block sender” using a simulated Gmail account on Linux. Thunderbird showed no Unsubscribe button on either newsletter we tried. You can block a sender with a filter.",
+        tested: [1],
+        note: "Agent-Native Mail offers Unsubscribe for mailing lists. Its settings keep a list of blocked senders. Thunderbird showed no Unsubscribe button on either newsletter we tried. You can block a sender with a filter.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageheader/headerFields.ftl",
         ],
       },
@@ -128,7 +128,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail summarizes a conversation when you ask. No built-in written summaries were found in Thunderbird. Its Message Summary pane only lists the messages you selected.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/multimessageview.ftl",
         ],
       },
@@ -139,7 +139,7 @@ export const superhuman: GuideData = {
         note: "Superhuman needs its Business plan. Agent-Native Mail lets you ask its agent questions about your mail. No built-in way to ask questions about your mail was found in Thunderbird.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
       },
@@ -147,7 +147,7 @@ export const superhuman: GuideData = {
         id: "auto-drafts",
         name: "Replies drafted before you open the message",
         values: ["partial", "missing", "missing"],
-        note: "Superhuman needs its Business plan. Agent-Native Mail drafts replies when you ask its agent. We found no drafts waiting before you open a message. No built-in replies drafted before you ask were found in Thunderbird.",
+        note: "Superhuman needs its Business plan. Agent-Native Mail drafts replies when you ask its agent, and has a setting for drafting them ahead. We haven’t seen it make one on its own. No built-in replies drafted before you ask were found in Thunderbird.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -161,18 +161,18 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail can track opens and clicks on mail you send when you turn tracking on, off by default. Thunderbird can ask for a return receipt on every message, but that depends on the other person’s mail app sending one back.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
+          "https://mail.agent-native.com/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/preferences/receipts.ftl",
         ],
       },
       {
         id: "share",
         name: "Share a conversation and comment on it",
-        values: ["verified", "partial", "partial"],
-        note: "Agent-Native Mail can copy a link to a conversation. We found no commenting on it. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page, and nobody can comment on it.",
+        values: ["verified", "verified", "partial"],
+        note: "Agent-Native Mail shares a conversation by link, and people with the link can comment. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page, and nobody can comment on it.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/layout/AppLayout.tsx",
+          "https://www.agent-native.com/store-preview/evidence/mail-shared-comment-2026-12-30.jpg",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/base/content/msgHdrView.js",
         ],
       },
@@ -224,7 +224,7 @@ export const superhuman: GuideData = {
     ],
   },
   gridIntro:
-    "Superhuman still owns the **fastest keyboard routine, follow-up reminders and built-in offline support** across Gmail, Microsoft 365 and mobile.\n\nAgent-Native Mail covers keyboard triage, split tabs, snooze, send later and AI summaries for Gmail in a browser, while Thunderbird adds free desktop offline mail and Microsoft 365 setup without a monthly fee.",
+    "Superhuman is still strong on its **keyboard routine, follow-up reminders and built-in offline support** across Gmail, Microsoft 365 and mobile.\n\nAgent-Native Mail covers keyboard triage, split tabs, snooze, send later and AI summaries for Gmail in a browser, while Thunderbird adds free desktop offline mail and Microsoft 365 setup without a monthly fee.",
   feedback: [
     {
       name: "Superhuman",
@@ -279,7 +279,7 @@ export const superhuman: GuideData = {
     ],
     [
       "Which one brings several accounts into one inbox?",
-      "**Thunderbird and Agent-Native Mail both do.** Thunderbird’s Unified Folders groups accounts in one list, and Agent-Native Mail combines multiple Gmail accounts. Superhuman connects to several accounts, but its head of community wrote it has no plans for a unified inbox.",
+      "**Thunderbird does.** Its Unified Folders groups accounts in one list. Agent-Native Mail and Superhuman connect to several accounts but show one at a time, and Superhuman’s head of community wrote it has no plans for a unified inbox.",
       "Superhuman community thread",
       "https://connect.superhuman.com/t/introducing-superhuman/57946/57",
     ],
@@ -287,5 +287,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop app that works offline, brings several accounts into one inbox, or needs to connect to Microsoft 365.\n\n**Try Agent-Native Mail beside your current app** if you use Gmail and want keyboard triage, split tabs, snooze and AI summaries in a browser without paying monthly.\n\n**Keep Superhuman** if you depend on its speed, follow-up reminders, read receipts, or iPhone and offline support all in one place.",
   method:
-    "We checked which accounts Agent-Native Mail supports on December 23, 2026. On December 30, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. On December 28 we used eight sample messages in Superhuman to check search, keyboard shortcuts, labels and a reminder if nobody replied. We attached a text file to a draft and discarded it without sending. We used Superhuman’s help and plan pages for the remaining features. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. On Linux we also tested sender blocking with a local stand-in for Gmail and checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. For that earlier photo session, we used no live account. In the later Linux test, Agent-Native Mail combined two simulated Gmail accounts in one inbox. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We didn’t check attachment delivery.",
+    "We checked which accounts Agent-Native Mail supports on December 23, 2026. On December 30, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. On December 28 we used eight sample messages in Superhuman to check search, keyboard shortcuts, labels and a reminder if nobody replied. We attached a text file to a draft and discarded it without sending. We used Superhuman’s help and plan pages for the remaining features. This page covers the newer Agent-Native Mail web app. We checked the hosted app on December 30, 2026, its listing in Apps & Mods and published mod pictures. On Linux we also checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Our own app’s source links open the hosted app, which asks you to sign in, or a screenshot of it from December 30, 2026. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. For that earlier photo session, we used no live account. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We didn’t check attachment delivery.",
 };

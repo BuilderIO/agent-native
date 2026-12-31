@@ -4861,8 +4861,6 @@ const enUS = {
     retimingTest: "We’re retiming this test, so these speed grades may change.",
     retimingMonth:
       "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
-    retimingPainting:
-      "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
     retimingSlides:
       "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
     mailAppsTimed:

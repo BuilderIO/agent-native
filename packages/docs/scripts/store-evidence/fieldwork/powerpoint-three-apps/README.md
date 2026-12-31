@@ -26,7 +26,7 @@ December 30, 2026 · PowerPoint for Mac 16.118, DeckCraft web 0.20.0 and `@open-
 
 PowerPoint scores 87.19 (B), DeckCraft 26.57 (D) and Open Slide 41.19 (D). Leaving out any one round, PowerPoint stays B (85.64 to 89.04).
 
-A second model read the recordings without seeing any times and picked the finished frame for each step. Its DeckCraft and Open Slide times match ours. For PowerPoint it counted the Copilot button in the ribbon, which appears after the slide and thumbnails are drawn, so the graded opening times include it. Without the button, PowerPoint opened in 2790, 3250, 3126, 2928 and 3201 ms (median 3126) and scores 88.50 (B). With it, the median is 3268.
+A second model read the recordings without seeing any times and picked the finished frame for each step. Its DeckCraft and Open Slide times match ours. For PowerPoint it counted the Copilot button in the ribbon, which appears after the slide and thumbnails are drawn, so the graded opening times include it. Without the button, PowerPoint opened in 2790, 3250, 3126, 2928 and 3201 ms (median 3126) and scores 88.50 (B). With it, the median is 3268. Without it, DeckCraft’s opening lead over PowerPoint is 5.1% of DeckCraft’s time over all five rounds. Leaving out rounds 1 to 5 in turn gives 6.1, 1.3, 3.3, 5.8 and 2.0%. The lead doesn’t stay at 5% or more, so we name no opening winner.
 
 ## Other readings
 

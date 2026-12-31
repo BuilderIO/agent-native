@@ -709,8 +709,8 @@
       "t": "¿Seguirán funcionando mis componentes de Figma?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**OpenPencil mantuvo el diseño con buen aspecto con más frecuencia que FigCraft al volver a abrirlo en Figma.** Algunas partes de los componentes aún podían cambiar. FigCraft también omitió comentarios y rellenos de patrones. Agent-Native Design abrió los 21 diseños de Figma que probamos con el texto de los títulos intacto, aunque no comprobamos cómo se veían."
+      "h": "9df6639f11f1",
+      "t": "**OpenPencil mantuvo el diseño con buen aspecto con más frecuencia que FigCraft al volver a abrirlo en Figma.** Algunas partes de los componentes aún podían cambiar. FigCraft también omitió comentarios y rellenos de patrones. Agent-Native Design abrió los 21 diseños de Figma que probamos con el texto de los títulos intacto, aunque no comprobamos cómo se veían. No llegó todo: Design omitió una pantalla muy compleja y deja fuera las capas que están fuera de un marco, y te avisa de ello."
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",

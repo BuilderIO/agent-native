@@ -4927,8 +4927,6 @@ const ptBR = {
       "Estamos cronometrando este teste novamente, então essas notas de velocidade podem mudar.",
     retimingMonth:
       "Estamos cronometrando novamente a troca de mês nesses dois calendários. As notas de velocidade não mudaram.",
-    retimingPainting:
-      "Estamos cronometrando de novo o ArmorPaint contra o TextureCraft, então as notas de velocidade desse teste podem mudar.",
     retimingSlides:
       "Estamos cronometrando novamente como esses três apps de slides abrem apresentações, substituem imagens e exportam PDFs, então as notas de velocidade podem mudar.",
     mailAppsTimed:

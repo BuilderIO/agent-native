@@ -777,24 +777,24 @@
       "t": "**PowerPoint 将长演示文稿保存为 PDF 远远早于 DeckCraft 网页版完成。** DeckCraft 复制全部幻灯片快得多。两者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。DeckCraft 和 PowerPoint 打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但如果不等 PowerPoint 的 Copilot 按钮出现，领先幅度就小到无法评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "打开和导出一份 465 张幻灯片的演示文稿"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
+      "h": "1cfc926049c9",
+      "t": "打开并跳转三轮，每次导出五轮 · Mac · 2026年12月27日"
     },
     "cmp:powerpoint:add[0].summary": {
       "h": "c5dc81822f63",
       "t": "**Google Slides 将长演示文稿保存为 PDF 的速度远快于 DeckCraft。** 对于 PowerPoint 文件，优势则反转，DeckCraft 的保存速度远快于对方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "238bcc50ac08",
-      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。\n\nDeckCraft 是在其开发者发布的网页版中计时的。Get 安装的是 Agent-Native 自行构建的同一版本。后来单独计时时它生成 PDF 更快，因此那些时间不计入这里。"
+      "h": "79afc49d48df",
+      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。每次打开都作为一个步骤整体计时。我们打开演示文稿，约两秒后、Google Slides 仍在加载时按下 End 键，当第 465 张幻灯片及其徽标出现且其缩略图被选中、并且在 Google Slides 中标题旁的按钮也已出现时停止计时。因此，这是打开加跳到最后一张幻灯片的总时间，而不只是打开时间。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。\n\nDeckCraft 是在其开发者发布的网页版中计时的。Get 安装的是 Agent-Native 自行构建的同一版本。后来单独计时时它生成 PDF 更快，因此那些时间不计入这里。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",
@@ -813,8 +813,8 @@
       "t": "在 DeckCraft 的 Mac 应用中打开、复制和保存一份 31 张幻灯片的演示文稿"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "710e449a40f0",
-      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。DeckCraft 和 PowerPoint 打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但如果不等 PowerPoint 的 Copilot 按钮出现，领先幅度就小到无法评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "f3c1bc7b6746",
