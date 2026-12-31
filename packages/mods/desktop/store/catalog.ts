@@ -366,12 +366,6 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Browse, compare and copy files across local folders, archives and servers in two panes.",
     ],
     [
-      "blood-browser",
-      "Blood Browser Local",
-      "Browser",
-      "Offline testing only. Render sample pages or turn a short article into Markdown and a PNG on an Apple silicon Mac.",
-    ],
-    [
       "firefox",
       "Firefox",
       "Browser",
