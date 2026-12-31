@@ -164,9 +164,16 @@ async function fetchTranscript(
   };
 }
 
-async function fetchComments(recordingId: string) {
-  await assertCommentAccess(recordingId, "read");
-  const rows = await listRecordingComments(recordingId);
+async function fetchComments(
+  recordingId: string,
+  visibility: string | null | undefined,
+) {
+  const access = await assertCommentAccess(recordingId, "read");
+  const rows = await listRecordingComments(recordingId, {
+    role: access.role,
+    visibility,
+    userEmail: getRequestUserEmail() ?? null,
+  });
   return hydrateCommentAuthorNames(
     rows.map((c) => ({
       id: c.id,
@@ -590,7 +597,7 @@ async function addRecordingContext(
         ? null
         : recording.enableComments ||
             sameOwnerEmail(recording.ownerEmail, getRequestUserEmail())
-          ? fetchComments(recordingId)
+          ? fetchComments(recordingId, recording.visibility)
           : [],
       fetchBrowserDiagnosticsSummary(recordingId),
       fetchBugReportSummary(recordingId),
