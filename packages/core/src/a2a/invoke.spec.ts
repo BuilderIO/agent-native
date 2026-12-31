@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   getRequestOrgId,
@@ -6,6 +6,7 @@ import {
   runWithRequestContext,
 } from "../server/request-context.js";
 import { ANTHROPIC_MANAGED_AGENTS_METADATA_KEY } from "./anthropic-managed-agents.js";
+import { appendA2AArtifactLinks } from "./artifact-response.js";
 import { registerA2AActionCallHook } from "./call-hooks.js";
 import {
   AgentInvocationError,
@@ -32,6 +33,10 @@ vi.mock("./anthropic-managed-agents.js", () => ({
 beforeEach(() => {
   resolveRemoteAgentTokenMock.mockReset();
   managedHandlerFactoryMock.mockReset();
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
 });
 
 function runtime(
@@ -624,5 +629,145 @@ describe("invokeAgent", () => {
         runtime: runtime(),
       }),
     ).rejects.toBeInstanceOf(AgentInvocationError);
+  });
+
+  it("returns verified artifacts as data alongside the existing response text", async () => {
+    vi.stubEnv("A2A_SECRET", "invoke-artifact-secret");
+    const downstream = appendA2AArtifactLinks(
+      "Created the brief.",
+      [
+        {
+          tool: "create-document",
+          result: JSON.stringify({
+            id: "doc_123",
+            title: "Launch Brief",
+            url: "https://content.agent-native.com/page/doc_123",
+          }),
+        },
+      ],
+      {
+        baseUrl: "https://content.agent-native.com",
+        includePersistedArtifactMarker: true,
+      },
+    );
+    const rt = runtime({ callAgent: vi.fn(async () => downstream) });
+
+    const result = await invokeAgent({
+      target: "https://content.agent-native.com",
+      prompt: "Create the brief",
+      runtime: rt,
+    });
+
+    expect(result.artifacts).toEqual([
+      {
+        kind: "document",
+        id: "doc_123",
+        url: "https://content.agent-native.com/page/doc_123",
+        title: "Launch Brief",
+      },
+    ]);
+    expect(result.responseText).toBe(downstream);
+  });
+
+  it("resolves relative artifact URLs from a signed marker against the target URL", async () => {
+    vi.stubEnv("A2A_SECRET", "invoke-relative-artifact-secret");
+    const downstream = appendA2AArtifactLinks(
+      "Filed the design ask.",
+      [
+        {
+          tool: "submit-content-database-form",
+          result: JSON.stringify({
+            createdDocumentId: "request_relative",
+            createdDocumentTitle: "Launch ask",
+            urlPath: "/page/request_relative",
+            verification: { found: true },
+          }),
+        },
+      ],
+      { includePersistedArtifactMarker: true },
+    );
+    const rt = runtime({ callAgent: vi.fn(async () => downstream) });
+
+    const result = await invokeAgent({
+      target: "https://content.agent-native.com",
+      prompt: "File the ask",
+      runtime: rt,
+    });
+
+    expect(result.artifacts).toEqual([
+      {
+        kind: "document",
+        id: "request_relative",
+        url: "https://content.agent-native.com/page/request_relative",
+        title: "Launch ask",
+      },
+    ]);
+  });
+
+  it("returns artifacts from a plain downstream block when no signed marker exists", async () => {
+    vi.stubEnv("A2A_SECRET", "");
+    const plain = [
+      "Created the brief.",
+      "",
+      "Artifacts:",
+      '- Document "Launch Brief": https://content.agent.test/page/doc_plain (ID: doc_plain)',
+    ].join("\n");
+    const rt = runtime({ callAgent: vi.fn(async () => plain) });
+
+    const result = await invokeAgent({
+      target: "https://content.agent.test",
+      prompt: "Create the brief",
+      runtime: rt,
+    });
+
+    expect(result.artifacts).toEqual([
+      {
+        kind: "document",
+        id: "doc_plain",
+        url: "https://content.agent.test/page/doc_plain",
+        title: "Launch Brief",
+      },
+    ]);
+  });
+
+  it("leaves the artifact block and marker out of responseText when asked for a plain answer", async () => {
+    vi.stubEnv("A2A_SECRET", "invoke-plain-answer-secret");
+    const downstream = appendA2AArtifactLinks(
+      "Created the brief.",
+      [
+        {
+          tool: "create-document",
+          result: JSON.stringify({
+            id: "doc_plain_answer",
+            title: "Launch Brief",
+            url: "https://content.agent-native.com/page/doc_plain_answer",
+          }),
+        },
+      ],
+      {
+        baseUrl: "https://content.agent-native.com",
+        includePersistedArtifactMarker: true,
+      },
+    );
+    expect(downstream).toContain("Artifacts:");
+    expect(downstream).toContain("agent-native:persisted-artifacts=");
+    const rt = runtime({ callAgent: vi.fn(async () => downstream) });
+
+    const result = await invokeAgent({
+      target: "https://content.agent-native.com",
+      prompt: "Create the brief",
+      includeArtifactTextBlock: false,
+      runtime: rt,
+    });
+
+    expect(result.responseText).toBe("Created the brief.");
+    expect(result.artifacts).toEqual([
+      {
+        kind: "document",
+        id: "doc_plain_answer",
+        url: "https://content.agent-native.com/page/doc_plain_answer",
+        title: "Launch Brief",
+      },
+    ]);
   });
 });

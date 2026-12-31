@@ -21,6 +21,11 @@ import {
   type AnthropicManagedAgentContinuation,
 } from "./anthropic-managed-agents.js";
 import {
+  extractA2AResponseArtifacts,
+  stripA2AArtifactTextBlock,
+  type A2AResponseArtifact,
+} from "./artifact-response.js";
+import {
   hasA2AActionCallHooks,
   type A2AActionCallTarget,
 } from "./call-hooks.js";
@@ -95,10 +100,13 @@ const invocationSourceByTarget = new WeakMap<
   string
 >();
 
+export type AgentInvocationArtifact = A2AResponseArtifact;
+
 export interface AgentInvocationResult {
   target: ResolvedAgentInvocationTarget;
   prompt: string;
   responseText: string;
+  artifacts?: AgentInvocationArtifact[];
   taskId?: string;
   taskState?: "input-required";
   continuation?: AnthropicManagedAgentContinuation;
@@ -139,6 +147,7 @@ export interface InvokeAgentOptions extends ResolveAgentInvocationTargetOptions 
   pollIntervalMs?: number;
   returnRecoverableArtifactsOnTimeout?: boolean;
   includeInvocationHint?: boolean;
+  includeArtifactTextBlock?: boolean;
   correlation?: A2ACorrelationMetadata;
   idempotencyKey?: string;
   cardUrl?: string;
@@ -350,10 +359,15 @@ export async function invokeAgent(
         { target: options.target },
       );
     }
+    const finalized = finalizeInvocationResponse(
+      responseText,
+      target.url,
+      options,
+    );
     return {
       target,
       prompt,
-      responseText,
+      ...finalized,
       taskId: managedTaskId,
       ...(taskState ? { taskState } : {}),
       ...(continuation ? { continuation } : {}),
@@ -366,7 +380,7 @@ export async function invokeAgent(
   );
   const callAgent = options.runtime?.callAgent ?? defaultCallAgent;
   let taskId: string | undefined;
-  const responseText = await callAgent(target.url, promptToSend, {
+  const rawResponseText = await callAgent(target.url, promptToSend, {
     ...(auth
       ? { apiKey: authOptions.token }
       : {
@@ -394,12 +408,37 @@ export async function invokeAgent(
       ? { cardUrl: options.cardUrl ?? target.cardUrl }
       : {}),
   });
+  const finalized = finalizeInvocationResponse(
+    rawResponseText,
+    target.url,
+    options,
+  );
 
   return {
     target,
     prompt: promptToSend,
-    responseText,
+    ...finalized,
     ...(taskId ? { taskId } : {}),
+  };
+}
+
+function finalizeInvocationResponse(
+  rawResponseText: string,
+  targetUrl: string,
+  options: Pick<InvokeAgentOptions, "includeArtifactTextBlock" | "orgSecret">,
+): { responseText: string; artifacts: AgentInvocationArtifact[] } {
+  const artifacts = extractA2AResponseArtifacts(rawResponseText, {
+    baseUrl: targetUrl,
+    ...(options.orgSecret
+      ? { persistedArtifactSecrets: [options.orgSecret] }
+      : {}),
+  });
+  return {
+    responseText:
+      options.includeArtifactTextBlock === false
+        ? stripA2AArtifactTextBlock(rawResponseText)
+        : rawResponseText,
+    artifacts,
   };
 }
 

@@ -98,6 +98,21 @@ describe("agentNative client", () => {
     );
   });
 
+  it("forwards plain-answer artifact options through the client", async () => {
+    const rt = runtime();
+    const client = createAgentNativeClient({ runtime: rt });
+
+    await client.invoke("briefs", "Create the account brief", {
+      includeArtifactTextBlock: false,
+    });
+
+    expect(rt.invokeAgent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        includeArtifactTextBlock: false,
+      }),
+    );
+  });
+
   it("supports object form with agent alias", async () => {
     const rt = runtime();
     const client = createAgentNativeClient({ runtime: rt });

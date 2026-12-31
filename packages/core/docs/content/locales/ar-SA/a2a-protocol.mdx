@@ -532,6 +532,29 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 تم التوقيع عليها كرموز حاملة JWT. استخدم `apiKeyEnv` فقط للأقران الخارجيين القدامى الذين
 توقع رمزًا مميزًا لحامل ثابت. استخدم actions المحلي بدلاً من استدعاء نفسك.
 
+## روابط العناصر وعلامات العناصر المحفوظة {#artifact-links}
+
+عندما يأتي رد A2A من نتائج إجراءات ناجحة، يجعل الإطار العناصر المتحقق منها قابلة للقراءة آليًا ويبقيها ظاهرة في الرد النصي. يُضاف كل عنصر متحقق منه لم يرد رابطه في الرد بالفعل إلى نهاية `responseText` تحت عنوان `Artifacts:`، بنقطة واحدة لكل عنصر:
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+تستخدم نقاط التفتيش المنتهية أو المستعادة العنوان نفسه. تُضاف إيصالات التغيير بشكل منفصل تحت `Mutation receipts:`.
+
+يضيف المستقبلون الذين لديهم `A2A_SECRET` أيضًا علامة تعليق HTML موقعة بعد النص:
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+الحمولة سجل JSON ذو إصدار يحتوي على هويات العناصر المتحقق منها وإيصالات التغيير ومعرّف المهمة المفوّضة، موقّع بسر A2A الخاص بالمستقبل. يجب على المستدعين التعامل معه كبيانات غير شفافة؛ أزله قبل العرض باستخدام `stripA2APersistedArtifactMarkers()`. عند وجود علامة صالحة، تقبل فحوصات الإثبات اللاحقة فقط أسطر العناصر التي يظهر نوعها ومعرّفها في السجل الموقّع.
+
+يعيد `invokeAgent()` (و`agentNative.invoke()`) العناصر المتحقق منها كبيانات في `result.artifacts`، وهي مصفوفة كائنات `{ kind, id, url, title? }`، إضافة إلى `result.responseText`. مرّر `includeArtifactTextBlock: false` لتلقي الرد البسيط بدون كتلة `Artifacts:` أو العلامة المضافة مع الاحتفاظ بـ `result.artifacts`. تقبل خيارات `guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` العلامة نفسها `includeArtifactTextBlock: false` على جانب المستقبل.
+
 ## واجهة سطر الأوامر: agent-native invoke {#cli-invoke}
 
 `agent-native invoke` عبارة عن غلاف رفيع لواجهة سطر الأوامر فوق نفس بدائية الحل والاستدعاء التي تستخدمها `agentNative.invoke()`. استخدمه لتشغيل وكيل أحد التطبيقات من نص برمجي في shell، أو مهمة CI، أو إدخال cron، أو أي نظام خارجي يمكنه تنفيذ أوامر shell — وهو المكافئ عبر سطر الأوامر لإرسال طلب POST يدويًا إلى `/_agent-native/a2a`.

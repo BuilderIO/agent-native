@@ -496,6 +496,29 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 簽名為 JWT 不記名代幣。僅將 `apiKeyEnv` 用於舊版外部對等點
 需要靜態不記名權杖。使用本機actions而不是自己呼叫。
 
+## 產物連結與持久化產物標記 {#artifact-links}
+
+當 A2A 回覆來自成功的操作結果時，框架會讓已驗證的產物可被機器讀取，同時在純文字回答中保持可見。每個尚未在回覆中透過 URL 提及的已驗證產物，都會附加到 `responseText` 末尾的 `Artifacts:` 標題下，每個產物一行：
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+逾時或復原檢查點使用相同標題。變更回執另外附加在 `Mutation receipts:` 下。
+
+設定 `A2A_SECRET` 的接收方也會在文字後附加簽章 HTML 註解標記：
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+載荷是帶版本的 JSON 帳本，包含已驗證產物識別、變更回執與委派任務 ID，並以接收方的 A2A 密鑰簽章。呼叫方應將其視為不透明資料，在渲染前使用 `stripA2APersistedArtifactMarkers()` 移除。存在有效標記時，下游證明檢查只接受類型與 ID 出現在簽章帳本中的產物行。
+
+`invokeAgent()`（以及 `agentNative.invoke()`）除了 `result.responseText` 外，還會把已驗證產物作為資料回傳在 `result.artifacts` 中，即 `{ kind, id, url, title? }` 物件陣列。傳入 `includeArtifactTextBlock: false` 可取得不含附加 `Artifacts:` 區塊或標記的純文字回答，同時保留 `result.artifacts`。`guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` 的選項在接收方側也接受相同的 `includeArtifactTextBlock: false` 旗標。
+
 ## CLI：agent-native invoke {#cli-invoke}
 
 `agent-native invoke` 是一個薄的 CLI 包裝器，架構在與 `agentNative.invoke()` 相同的解析並呼叫的基本操作之上。使用它可以從 shell 腳本、CI 工作、cron 項目，或任何可以執行外部指令的系統觸發應用程式的代理——相當於手動向 `/_agent-native/a2a` 發送 POST 請求的 CLI 版本。
