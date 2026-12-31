@@ -1,14 +1,13 @@
 import path from "node:path";
 
-import { getAppConfig } from "../../app-config/index.js";
 import { getDatabaseUrl } from "../../db/client.js";
 import {
-  assertValidDbSchemaName,
   isDedicatedAppDbSchema,
   quoteQualifiedTable,
 } from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
+import { resolveDbScriptSchemaArg } from "./scoping.js";
 
 const DEV_FALLBACK_EMAIL = "local@localhost"; // guard:allow-localhost-fallback - intentional dev-owner migration sentinel
 
@@ -78,12 +77,7 @@ export default async function dbResetDevOwner(args: string[]): Promise<void> {
   }
 
   const rawArgs = parseArgs(args);
-  if (rawArgs.schema === "true") {
-    throw new Error("Missing value for --schema <name>.");
-  }
-  const schema = assertValidDbSchemaName(
-    (rawArgs.schema || "").trim() || getAppConfig().database.schema,
-  );
+  const schema = resolveDbScriptSchemaArg(rawArgs.schema);
   const dedicatedSchema = isDedicatedAppDbSchema(schema);
   const dbPath = (rawArgs.db || "").trim();
   const url = dbPath

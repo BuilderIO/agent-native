@@ -550,7 +550,7 @@ export function registerIdentityColumns(
       entry.schema ?? getAppConfig().database.schema,
     );
     const dedicated = isDedicatedAppDbSchema(effectiveSchema);
-    const key = `${entry.schema ?? "*"}::${entry.table}.${entry.column}`;
+    const key = `${effectiveSchema}::${entry.table}.${entry.column}`;
     const publicKey = `${entry.table}.${entry.column}`;
     const builtIn = dedicated ? undefined : firstParty.get(publicKey);
     if (builtIn && samePolicy(builtIn, entry)) continue;
@@ -2177,12 +2177,24 @@ export async function rekeyIdentity(
       .filter(({ column }) => column === "owner_email")
       .map(({ schema, table }) => `${schema ?? DEFAULT_DB_SCHEMA}.${table}`),
   );
-  const ownedSchemasForSweep = extractOwnedSchemasFromSettingsKeys(
-    identityColumns
-      .map((entry) => entry.schema)
-      .filter((s): s is string => typeof s === "string" && s.length > 0)
-      .map((s) => `${DATABASE_IDENTITY_SETTING_KEY}:${s}`),
-  );
+  const sweepSettingsKeys = identityColumns
+    .map((entry) => entry.schema)
+    .filter((s): s is string => typeof s === "string" && s.length > 0)
+    .map((s) => `${DATABASE_IDENTITY_SETTING_KEY}:${s}`);
+  if (settingsColumns.has("key")) {
+    const ownedRows = await db.unsafe(
+      `SELECT key FROM public.settings WHERE key LIKE $1 OR key LIKE $2`,
+      [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
+    );
+    for (const row of ownedRows) {
+      if (typeof row.key === "string") sweepSettingsKeys.push(row.key);
+    }
+  }
+  const ownedSchemasForSweep =
+    extractOwnedSchemasFromSettingsKeys(sweepSettingsKeys);
   const dynamicOwnerColumns = filterOwnedIdentitySchemaRows(
     await db.unsafe(
       `SELECT table_schema, table_name, data_type, udt_name FROM information_schema.columns WHERE table_schema NOT IN ('information_schema', 'drizzle') AND LEFT(table_schema, 3) <> 'pg_' AND column_name = 'owner_email' ORDER BY table_schema, table_name`,
