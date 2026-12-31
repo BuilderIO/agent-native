@@ -397,8 +397,8 @@
       "t": "GitHub, 2026, on Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "e1b00ba4453b",
+      "t": "**算繪同一段片段，EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -409,8 +409,8 @@
       "t": "HyperFrames 能將網頁轉換成可隨時更新文字或數字的影片。**你可能需要使用指令列才能匯出。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "開啟與儲存靜態影格各三輪，算圖五輪 · Mac · 2026 年 12 月 28 日"
+      "h": "43e3938b8024",
+      "t": "開啟專案與儲存靜態影格各測五輪，H.264 影片四輪，ProRes 與大型專案各三輪 · Mac · 2026年12月30日"
     }
   }
 }

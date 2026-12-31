@@ -406,7 +406,9 @@
     "Copy earlier output": "نسخ مخرجات سابقة",
     "Launch and run a local script": "التشغيل ثم تنفيذ برنامج نصي محلي",
     "Filter to one region (not graded)": "التصفية على منطقة واحدة (دون درجة)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "تغيير وضع المزج من Multiply إلى Screen في معاينة 2048 px"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "تغيير وضع المزج من Multiply إلى Screen في معاينة 2048 px",
+    "Render 12 seconds of ProRes video": "اعرض 12 ثانية من فيديو ProRes",
+    "Open a larger project": "افتح مشروعًا أكبر"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -815,7 +817,9 @@
     "Copy earlier output": "Frühere Ausgabe kopieren",
     "Launch and run a local script": "Starten und ein lokales Skript ausführen",
     "Filter to one region (not graded)": "Auf eine Region filtern (nicht benotet)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Den Mischmodus in der 2048-px-Vorschau von Multiply auf Screen ändern"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Den Mischmodus in der 2048-px-Vorschau von Multiply auf Screen ändern",
+    "Render 12 seconds of ProRes video": "12 Sekunden ProRes-Video rendern",
+    "Open a larger project": "Größeres Projekt öffnen"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -1224,7 +1228,9 @@
     "Copy earlier output": "Copiar una salida anterior",
     "Launch and run a local script": "Iniciar y ejecutar un script local",
     "Filter to one region (not graded)": "Filtrar por una sola región (sin nota)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Cambiar el modo de fusión de Multiply a Screen en la vista previa de 2048 px"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Cambiar el modo de fusión de Multiply a Screen en la vista previa de 2048 px",
+    "Render 12 seconds of ProRes video": "Renderizar 12 segundos de vídeo ProRes",
+    "Open a larger project": "Abrir un proyecto más grande"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -1633,7 +1639,9 @@
     "Copy earlier output": "Copier une sortie précédente",
     "Launch and run a local script": "Lancer et exécuter un script local",
     "Filter to one region (not graded)": "Filtrer sur une seule région (non noté)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Passer le mode de fusion de Multiply à Screen avec un aperçu en 2048 px"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Passer le mode de fusion de Multiply à Screen avec un aperçu en 2048 px",
+    "Render 12 seconds of ProRes video": "Rendre 12 secondes de vidéo ProRes",
+    "Open a larger project": "Ouvrir un projet plus grand"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -2042,7 +2050,9 @@
     "Copy earlier output": "पहले का आउटपुट कॉपी करें",
     "Launch and run a local script": "लॉन्च करें और लोकल स्क्रिप्ट चलाएं",
     "Filter to one region (not graded)": "एक क्षेत्र तक फ़िल्टर करें (बिना ग्रेड)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px प्रीव्यू पर ब्लेंड मोड को Multiply से Screen में बदलें"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px प्रीव्यू पर ब्लेंड मोड को Multiply से Screen में बदलें",
+    "Render 12 seconds of ProRes video": "12 सेकंड का ProRes वीडियो रेंडर करें",
+    "Open a larger project": "बड़ा प्रोजेक्ट खोलें"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -2451,7 +2461,9 @@
     "Copy earlier output": "以前の出力をコピーする",
     "Launch and run a local script": "起動してローカルスクリプトを実行する",
     "Filter to one region (not graded)": "1つの地域でフィルターする（評価対象外）",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px プレビューでブレンドモードを Multiply から Screen に変更する"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px プレビューでブレンドモードを Multiply から Screen に変更する",
+    "Render 12 seconds of ProRes video": "ProRes動画を12秒分レンダリング",
+    "Open a larger project": "より大きいプロジェクトを開く"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -2860,7 +2872,9 @@
     "Copy earlier output": "이전 출력 복사하기",
     "Launch and run a local script": "실행 후 로컬 스크립트 돌리기",
     "Filter to one region (not graded)": "한 지역만 필터링 (등급 제외)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px 미리보기에서 블렌드 모드를 Multiply에서 Screen으로 변경"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "2048 px 미리보기에서 블렌드 모드를 Multiply에서 Screen으로 변경",
+    "Render 12 seconds of ProRes video": "ProRes 동영상 12초 렌더링",
+    "Open a larger project": "더 큰 프로젝트 열기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -3269,7 +3283,9 @@
     "Copy earlier output": "Copiar uma saída anterior",
     "Launch and run a local script": "Iniciar e executar um script local",
     "Filter to one region (not graded)": "Filtrar para uma região (sem nota)",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Mudar o modo de mesclagem de Multiply para Screen na prévia de 2048 px"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "Mudar o modo de mesclagem de Multiply para Screen na prévia de 2048 px",
+    "Render 12 seconds of ProRes video": "Renderizar 12 segundos de vídeo ProRes",
+    "Open a larger project": "Abrir um projeto maior"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -3678,7 +3694,9 @@
     "Copy earlier output": "复制之前的输出",
     "Launch and run a local script": "启动并运行本地脚本",
     "Filter to one region (not graded)": "筛选为一个地区（不评级）",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 预览下把混合模式从 Multiply 改为 Screen"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 预览下把混合模式从 Multiply 改为 Screen",
+    "Render 12 seconds of ProRes video": "渲染 12 秒 ProRes 视频",
+    "Open a larger project": "打开更大的项目"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -4087,6 +4105,8 @@
     "Copy earlier output": "複製先前的輸出",
     "Launch and run a local script": "啟動並執行本機指令碼",
     "Filter to one region (not graded)": "篩選至單一區域（不評級）",
-    "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 預覽下把混合模式從 Multiply 改為 Screen"
+    "Change the Blend mode from Multiply to Screen at 2048 px preview": "在 2048 px 預覽下把混合模式從 Multiply 改為 Screen",
+    "Render 12 seconds of ProRes video": "算繪 12 秒 ProRes 影片",
+    "Open a larger project": "開啟較大的專案"
   }
 }

@@ -465,28 +465,28 @@
       "t": "Augmentation de la taille d'un calque de titre fictif Harbor Nights dans EffectCraft, de 72px à 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects et HyperFrames ont rendu la vidéo aussi vite l’un que l’autre.** La version web d’EffectCraft a mis environ onze fois plus de temps pour le même rendu, mais a ouvert le projet le plus vite. After Effects et EffectCraft ont enregistré une image fixe plus vite que HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** **Après un démarrage à froid, elle a été la première à finir d’ouvrir le projet, mais HyperFrames a affiché son aperçu principal plus tôt.** After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "Liste d'EffectCraft indiquant ce qu'une copie After Effects du projet va omettre ou modifier"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects et HyperFrames ont rendu la vidéo aussi vite l’un que l’autre.** La version web d’EffectCraft a mis environ onze fois plus de temps pour le même rendu, mais a ouvert le projet le plus vite. After Effects et EffectCraft ont enregistré une image fixe plus vite que HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** **Après un démarrage à froid, elle a été la première à finir d’ouvrir le projet, mais HyperFrames a affiché son aperçu principal plus tôt.** After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Trois passages pour ouvrir et enregistrer une image fixe, cinq pour le rendu · Mac · 28 décembre 2026"
+      "h": "43e3938b8024",
+      "t": "Cinq séries pour ouvrir le projet et enregistrer une image, quatre pour la vidéo H.264, trois pour ProRes et le grand projet · Mac · 30 décembre 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "Sur le même Mac, nous avons animé 2 400 rectangles pendant 12 secondes en 1080p à 25 images par seconde. Pour l'ouverture, nous avons chronométré jusqu'à l'apparition du premier aperçu complet. Pour la vidéo H.264 et l'image fixe PNG, nous avons chronométré l'exportation jusqu'à la fin de l'écriture du fichier. Les barres indiquent le temps intermédiaire pour chaque tâche."
+      "h": "ece1de4283cd",
+      "t": "Sur le même Mac, nous avons animé 2 400 rectangles pendant 12 secondes en 1080p à 25 images par seconde. Avant chaque essai, nous avons quitté puis relancé chaque app. Nous avons chronométré l’ouverture jusqu’à ce que plus aucune image d’aperçu ne change, et chaque export jusqu’à la fin de l’écriture du fichier. Nous avons aussi exporté une vidéo ProRes et ouvert un projet de 24 000 rectangles. La note compte les deux ouvertures et les deux rendus vidéo, mais pas l’image fixe, que toutes les apps ont enregistrée en moins d’une seconde ; une règle fixée avant les mesures a donc ajouté ProRes et le grand projet, et nous avons confirmé cette règle après avoir vu les temps. Les barres indiquent le temps médian de chaque tâche."
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "After Effects 27.0.1 et EffectCraft 0.26.0 dans Chrome étaient déjà ouverts pour les trois tâches. Pour HyperFrames 0.10.42, le chronométrage commençait à la commande. Chaque export lançait un navigateur. Sa vidéo par défaut utilisait 9,7 Mbit/s, contre 14,8 pour After Effects et 15,0 pour EffectCraft. Les cinq rendus d’EffectCraft ont pris entre 106 et 143 secondes. La scène ne contenait ni séquences vidéo, ni texte, ni effets. Non noté : un test du 26 décembre d’After Effects et de la version web d’EffectCraft. Préparer les 300 images pour une lecture fluide a pris 9,36 et 12,83 secondes. Afficher 8 images en pleine résolution a pris 1,15 et 3,15 secondes. Le test à trois apps avec HyperFrames l’a remplacé. Nous n’avons pas noté pourquoi."
+      "h": "641f4e40ab69",
+      "t": "Nous avons utilisé After Effects 27.0.1, HyperFrames 0.10.42 et EffectCraft 0.26.0, la version qu’installe notre Store, dans Chrome. Notre version d’EffectCraft était fournie avec Agent-Native Desktop 0.2.2425. Le serveur d’aperçu d’HyperFrames tournait déjà quand nous avons ouvert son projet. Son aperçu principal de ce projet est apparu en premier, au bout de 473 millisecondes, mais ses vignettes ont pris plus de temps. Nous n’avons pas chronométré la réouverture d’un projet dans une app déjà lancée. Nous avons enregistré les images fixes avec le bouton de l’éditeur d’HyperFrames et lancé le rendu de sa vidéo avec sa commande, qui ouvrait un navigateur à chaque export. Pour les trois apps, nous avons chronométré un second export de la même image. La vidéo H.264 d’HyperFrames, avec sa qualité par défaut, était à 9,7 Mbit/s, contre 14,8 pour After Effects et 15,0 pour EffectCraft. Le rendu H.264 d’EffectCraft a occupé plus de 15 Go d’espace disque supplémentaire sur notre Mac de 16 Go, et nous l’avons arrêté deux fois quand le disque se remplissait. Nous avions prévu cinq séries de rendus H.264. Nous avons arrêté la cinquième d’EffectCraft et n’avons pas lancé les deux autres : aucun cinquième rendu ne compte. La scène ne contenait ni vidéo, ni texte, ni effets. Ce test remplace celui du 28 décembre, qui gardait After Effects et EffectCraft ouverts et chronométrait HyperFrames depuis sa commande. Non noté : un test du 26 décembre d’After Effects et de la version web d’EffectCraft. Préparer les 300 images pour une lecture fluide a pris 9,36 et 12,83 secondes. Afficher 8 images en pleine résolution a pris 1,15 et 3,15 secondes. Le test à trois apps avec HyperFrames l’a remplacé. Nous n’avons pas noté pourquoi."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",

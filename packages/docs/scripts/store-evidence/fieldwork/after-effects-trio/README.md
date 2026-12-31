@@ -1,5 +1,7 @@
 # After Effects, EffectCraft and HyperFrames speed test · December 28, 2026
 
+Archived. The [December 30 run](../after-effects-trio-1230/README.md) replaces these times and grades.
+
 ## Result
 
 | App                            | Score | Letter |

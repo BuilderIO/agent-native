@@ -1,0 +1,158 @@
+app,job,round,try,timer_ms,from_press_ms,timer_viewer_ms,reader_end_ms,reader_viewer_ms,in_grade,note
+EffectCraft,"Open the project (file handed to the app, not graded)",X1,counted,348,,,,,no,"extra try, reported only"
+HyperFrames,"Export a still frame as PNG (command, not graded)",X1,counted,1497,,,,,no,"extra try, reported only"
+HyperFrames,"Open the project (preview command, not graded)",X1,counted,2534,,1151,,,no,"extra try, reported only"
+HyperFrames,"Open a larger project (preview command, not graded)",X1,counted,6326,,2359,,,no,"extra try, reported only"
+EffectCraft,"Open the project (file handed to the app, not graded)",X2,counted,349,,,,,no,"extra try, reported only"
+HyperFrames,"Export a still frame as PNG (command, not graded)",X2,counted,1491,,,,,no,"extra try, reported only"
+HyperFrames,"Open the project (preview command, not graded)",X2,counted,2577,,1177,,,no,"extra try, reported only"
+HyperFrames,"Open a larger project (preview command, not graded)",X2,counted,6385,,2368,,,no,"extra try, reported only"
+EffectCraft,"Open the project (file handed to the app, not graded)",X3,counted,347,,,,,no,"extra try, reported only"
+HyperFrames,"Export a still frame as PNG (command, not graded)",X3,counted,1480,,,,,no,"extra try, reported only"
+HyperFrames,"Open the project (preview command, not graded)",X3,counted,2591,,1208,,,no,"extra try, reported only"
+HyperFrames,"Open a larger project (preview command, not graded)",X3,counted,6398,,2381,,,no,"extra try, reported only"
+Adobe After Effects,Open the project,R1,uncounted,1136,,1119,,,no,recording tail too short; redone as R1b
+Adobe After Effects,Open the project,R1,counted,1123,,1123,,,no,recording tail too short; redone as R1b
+EffectCraft,Open the project,R1,uncounted,703,,703,,,no,recording tail too short; redone as R1b
+EffectCraft,Open the project,R1,counted,683,,683,,,no,recording tail too short; redone as R1b
+EffectCraft,"Open the project (file handed to the app, not graded)",R1,uncounted,350,,350,,,no,recording tail too short; redone as R1b
+EffectCraft,"Open the project (file handed to the app, not graded)",R1,counted,367,,367,,,no,recording tail too short; redone as R1b
+HyperFrames,Open the project,R1,uncounted,1988,,305,1988,471,no,
+HyperFrames,Open the project,R1,counted,1628,,245,1628,478,yes,
+HyperFrames,"Open the project (preview command, not graded)",R1,uncounted,2555,,1172,,,no,recording tail too short; redone as R1b
+HyperFrames,"Open the project (preview command, not graded)",R1,counted,2623,,1240,,,no,recording tail too short; redone as R1b
+Adobe After Effects,Open a larger project,R1,uncounted,1797,,1797,1797,1797,no,
+Adobe After Effects,Open a larger project,R1,counted,1782,,1782,1782,1782,yes,
+EffectCraft,Open a larger project,R1,uncounted,1429,,1429,1428,1428,no,
+EffectCraft,Open a larger project,R1,counted,1443,,1443,1443,1443,yes,
+HyperFrames,Open a larger project,R1,uncounted,5444,,1310,5444,2060,no,
+HyperFrames,Open a larger project,R1,counted,5068,,1268,5684,1734,yes,
+HyperFrames,"Open a larger project (preview command, not graded)",R1,uncounted,6496,,2479,7629,2996,no,
+HyperFrames,"Open a larger project (preview command, not graded)",R1,counted,6479,,2412,7495,2929,no,
+Adobe After Effects,Export a still frame as PNG,R1,uncounted,396,517,,,,no,
+Adobe After Effects,Export a still frame as PNG,R1,counted,66,187,,,,no,"listed on the page, not graded (under 1 s)"
+EffectCraft,Export a still frame as PNG,R1,uncounted,313,357,,,,no,
+EffectCraft,Export a still frame as PNG,R1,counted,252,298,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,Export a still frame as PNG,R1,uncounted,452,495,,,,no,
+HyperFrames,Export a still frame as PNG,R1,counted,439,485,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,"Export a still frame as PNG (command, not graded)",R1,uncounted,1409,1409,,,,no,
+HyperFrames,"Export a still frame as PNG (command, not graded)",R1,counted,1387,1387,,,,no,
+Adobe After Effects,Render 12 seconds of 1080p video,R1,counted,10261,10382,,,,yes,
+EffectCraft,Render 12 seconds of 1080p video,R1,counted,122036,122082,,,,yes,
+HyperFrames,Render 12 seconds of 1080p video,R1,counted,10644,10644,,,,yes,
+Adobe After Effects,Render 12 seconds of ProRes video,R1,counted,9343,9464,,,,yes,
+EffectCraft,Render 12 seconds of ProRes video,R1,counted,90432,90477,,,,yes,
+HyperFrames,Render 12 seconds of ProRes video,R1,counted,13697,13697,,,,yes,
+Adobe After Effects,Open the project,R1b,uncounted,1152,,1135,1152,1135,no,
+Adobe After Effects,Open the project,R1b,counted,1140,,1123,1140,1123,yes,
+EffectCraft,Open the project,R1b,uncounted,695,,695,695,695,no,
+EffectCraft,Open the project,R1b,counted,685,,685,685,685,yes,
+EffectCraft,"Open the project (file handed to the app, not graded)",R1b,uncounted,345,,345,345,345,no,
+EffectCraft,"Open the project (file handed to the app, not graded)",R1b,counted,367,,367,367,367,no,
+HyperFrames,"Open the project (preview command, not graded)",R1b,uncounted,2892,,1276,2892,1459,no,
+HyperFrames,"Open the project (preview command, not graded)",R1b,counted,2572,,1206,2572,1406,no,
+EffectCraft,Open the project,R2,uncounted,706,,706,706,706,no,
+EffectCraft,Open the project,R2,counted,608,,608,608,608,yes,
+EffectCraft,"Open the project (file handed to the app, not graded)",R2,uncounted,349,,349,349,349,no,
+EffectCraft,"Open the project (file handed to the app, not graded)",R2,counted,350,,350,350,350,no,
+HyperFrames,Open the project,R2,uncounted,1869,,253,1869,469,no,
+HyperFrames,Open the project,R2,counted,1689,,356,1689,473,yes,
+HyperFrames,"Open the project (preview command, not graded)",R2,uncounted,2643,,1243,2643,1443,no,
+HyperFrames,"Open the project (preview command, not graded)",R2,counted,2633,,1217,2633,1450,no,
+Adobe After Effects,Open the project,R2,uncounted,1147,,1113,1146,1113,no,
+Adobe After Effects,Open the project,R2,counted,1152,,1136,1152,1136,yes,
+EffectCraft,Open a larger project,R2,uncounted,1453,,1453,1453,1453,no,
+EffectCraft,Open a larger project,R2,counted,1405,,1405,1405,1405,yes,
+HyperFrames,Open a larger project,R2,uncounted,5331,,1265,5331,2081,no,
+HyperFrames,Open a larger project,R2,counted,5024,,1274,5841,1774,yes,
+HyperFrames,"Open a larger project (preview command, not graded)",R2,uncounted,6395,,2378,7578,2862,no,
+HyperFrames,"Open a larger project (preview command, not graded)",R2,counted,6517,,2483,7633,3000,no,
+Adobe After Effects,Open a larger project,R2,uncounted,1864,,1864,1864,1864,no,
+Adobe After Effects,Open a larger project,R2,counted,1796,,1796,1796,1796,yes,
+EffectCraft,Export a still frame as PNG,R2,uncounted,318,364,,,,no,
+EffectCraft,Export a still frame as PNG,R2,counted,253,297,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,Export a still frame as PNG,R2,uncounted,423,465,,,,no,
+HyperFrames,Export a still frame as PNG,R2,counted,424,465,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,"Export a still frame as PNG (command, not graded)",R2,uncounted,1374,1374,,,,no,
+HyperFrames,"Export a still frame as PNG (command, not graded)",R2,counted,1380,1380,,,,no,
+Adobe After Effects,Export a still frame as PNG,R2,uncounted,337,458,,,,no,
+Adobe After Effects,Export a still frame as PNG,R2,counted,99,220,,,,no,"listed on the page, not graded (under 1 s)"
+EffectCraft,Render 12 seconds of 1080p video,R2,counted,105768,105813,,,,yes,
+HyperFrames,Render 12 seconds of 1080p video,R2,counted,10600,10600,,,,yes,
+Adobe After Effects,Render 12 seconds of 1080p video,R2,counted,10294,10415,,,,yes,
+EffectCraft,Render 12 seconds of ProRes video,R2,counted,92930,92973,,,,yes,
+HyperFrames,Render 12 seconds of ProRes video,R2,counted,13567,13567,,,,yes,
+Adobe After Effects,Render 12 seconds of ProRes video,R2,counted,9260,9381,,,,yes,
+HyperFrames,Open the project,R3,uncounted,1866,,616,1866,649,no,
+HyperFrames,Open the project,R3,counted,1651,,268,1651,434,yes,
+HyperFrames,"Open the project (preview command, not graded)",R3,uncounted,2627,,1244,2627,1444,no,
+HyperFrames,"Open the project (preview command, not graded)",R3,counted,2671,,1271,2671,1471,no,
+Adobe After Effects,Open the project,R3,uncounted,1136,,1120,1136,1120,no,
+Adobe After Effects,Open the project,R3,counted,1129,,1095,1129,1095,yes,
+EffectCraft,Open the project,R3,uncounted,708,,708,708,708,no,
+EffectCraft,Open the project,R3,counted,713,,713,713,713,yes,
+EffectCraft,"Open the project (file handed to the app, not graded)",R3,uncounted,346,,346,346,346,no,
+EffectCraft,"Open the project (file handed to the app, not graded)",R3,counted,350,,350,350,350,no,
+HyperFrames,Open a larger project,R3,uncounted,5319,,1269,5319,2086,no,
+HyperFrames,Open a larger project,R3,counted,5037,,1254,5937,1770,yes,
+HyperFrames,"Open a larger project (preview command, not graded)",R3,uncounted,6459,,2492,7642,3009,no,
+HyperFrames,"Open a larger project (preview command, not graded)",R3,counted,6483,,2483,7750,2983,no,
+Adobe After Effects,Open a larger project,R3,uncounted,1848,,1848,1848,1848,no,
+Adobe After Effects,Open a larger project,R3,counted,1802,,1802,1802,1802,yes,
+EffectCraft,Open a larger project,R3,uncounted,1441,,1441,1441,1441,no,
+EffectCraft,Open a larger project,R3,counted,1470,,1470,1470,1470,yes,
+HyperFrames,Export a still frame as PNG,R3,uncounted,443,489,,,,no,
+HyperFrames,Export a still frame as PNG,R3,counted,443,485,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,"Export a still frame as PNG (command, not graded)",R3,uncounted,1384,1384,,,,no,
+HyperFrames,"Export a still frame as PNG (command, not graded)",R3,counted,1374,1374,,,,no,
+Adobe After Effects,Export a still frame as PNG,R3,uncounted,353,474,,,,no,
+Adobe After Effects,Export a still frame as PNG,R3,counted,82,203,,,,no,"listed on the page, not graded (under 1 s)"
+EffectCraft,Export a still frame as PNG,R3,uncounted,317,359,,,,no,
+EffectCraft,Export a still frame as PNG,R3,counted,245,291,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,Render 12 seconds of 1080p video,R3,counted,10495,10495,,,,yes,
+Adobe After Effects,Render 12 seconds of 1080p video,R3,counted,10131,10252,,,,yes,
+EffectCraft,Render 12 seconds of 1080p video,R3,counted,107573,107618,,,,yes,
+HyperFrames,Render 12 seconds of ProRes video,R3,counted,13503,13503,,,,yes,
+Adobe After Effects,Render 12 seconds of ProRes video,R3,counted,8909,9030,,,,yes,
+EffectCraft,Render 12 seconds of ProRes video,R3,counted,93002,93043,,,,yes,
+Adobe After Effects,Open the project,R4,uncounted,1136,,1120,1136,1120,no,
+Adobe After Effects,Open the project,R4,counted,1135,,1118,1135,1118,yes,
+EffectCraft,Open the project,R4,uncounted,698,,698,698,698,no,
+EffectCraft,Open the project,R4,counted,686,,686,686,686,yes,
+EffectCraft,"Open the project (file handed to the app, not graded)",R4,uncounted,347,,347,347,347,no,
+EffectCraft,"Open the project (file handed to the app, not graded)",R4,counted,368,,368,368,368,no,
+HyperFrames,Open the project,R4,uncounted,4413,,613,4413,846,no,
+HyperFrames,Open the project,R4,counted,1967,,534,1967,784,yes,
+HyperFrames,"Open the project (preview command, not graded)",R4,uncounted,2958,,1558,2958,1775,no,
+HyperFrames,"Open the project (preview command, not graded)",R4,counted,2619,,1219,2619,1453,no,
+Adobe After Effects,Export a still frame as PNG,R4,uncounted,381,502,,,,no,
+Adobe After Effects,Export a still frame as PNG,R4,counted,100,221,,,,no,"listed on the page, not graded (under 1 s)"
+EffectCraft,Export a still frame as PNG,R4,uncounted,313,354,,,,no,
+EffectCraft,Export a still frame as PNG,R4,counted,247,291,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,Export a still frame as PNG,R4,uncounted,419,464,,,,no,
+HyperFrames,Export a still frame as PNG,R4,counted,422,467,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,"Export a still frame as PNG (command, not graded)",R4,uncounted,1404,1404,,,,no,
+HyperFrames,"Export a still frame as PNG (command, not graded)",R4,counted,1388,1388,,,,no,
+Adobe After Effects,Render 12 seconds of 1080p video,R4,counted,10474,10595,,,,yes,
+EffectCraft,Render 12 seconds of 1080p video,R4,counted,106785,106828,,,,yes,
+HyperFrames,Render 12 seconds of 1080p video,R4,counted,11470,11470,,,,yes,
+EffectCraft,Open the project,R5,uncounted,733,,733,733,733,no,
+EffectCraft,Open the project,R5,counted,717,,717,717,717,yes,
+EffectCraft,"Open the project (file handed to the app, not graded)",R5,uncounted,348,,348,348,348,no,
+EffectCraft,"Open the project (file handed to the app, not graded)",R5,counted,368,,368,368,368,no,
+HyperFrames,Open the project,R5,uncounted,2177,,577,2177,777,no,
+HyperFrames,Open the project,R5,counted,1669,,269,1669,435,yes,
+HyperFrames,"Open the project (preview command, not graded)",R5,uncounted,2639,,1273,2639,1473,no,
+HyperFrames,"Open the project (preview command, not graded)",R5,counted,2721,,1287,2721,1504,no,
+Adobe After Effects,Open the project,R5,uncounted,1144,,1127,1144,1127,no,
+Adobe After Effects,Open the project,R5,counted,1176,,1160,1176,1160,yes,
+EffectCraft,Export a still frame as PNG,R5,uncounted,314,356,,,,no,
+EffectCraft,Export a still frame as PNG,R5,counted,250,294,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,Export a still frame as PNG,R5,uncounted,454,496,,,,no,
+HyperFrames,Export a still frame as PNG,R5,counted,424,467,,,,no,"listed on the page, not graded (under 1 s)"
+HyperFrames,"Export a still frame as PNG (command, not graded)",R5,uncounted,1389,1389,,,,no,
+HyperFrames,"Export a still frame as PNG (command, not graded)",R5,counted,1401,1401,,,,no,
+Adobe After Effects,Export a still frame as PNG,R5,uncounted,365,486,,,,no,
+Adobe After Effects,Export a still frame as PNG,R5,counted,73,194,,,,no,"listed on the page, not graded (under 1 s)"
+EffectCraft,Render 12 seconds of 1080p video,R5,stopped,,,,,,no,stopped by the free-space watchdog
+EffectCraft,Render 12 seconds of 1080p video,R5,stopped,,,,,,no,"second try, also stopped by the watchdog; After Effects was left open"
