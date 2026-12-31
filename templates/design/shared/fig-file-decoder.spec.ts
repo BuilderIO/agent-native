@@ -239,7 +239,7 @@ describe("pictures kept in the message's own blob list", () => {
     const images = read();
 
     expect(images.map((image) => image.bytes)).toEqual([png(1)]);
-    expect(images[0]!.hash).toBe(
+    expect(images[0]?.hash).toBe(
       createHash("sha1").update(png(1)).digest("hex"),
     );
   });

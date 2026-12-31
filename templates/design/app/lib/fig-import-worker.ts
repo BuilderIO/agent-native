@@ -5,8 +5,8 @@ export type FigImportWorkerRequest =
   | {
       id: number;
       type: "render";
-      selection?: ReadonlySet<string>;
-      maxFrameHtmlBytes?: number;
+      selection?: ReadonlySet<string> | undefined;
+      maxFrameHtmlBytes?: number | undefined;
     };
 
 export type FigImportWorkerResponse =

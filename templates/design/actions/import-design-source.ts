@@ -1,7 +1,11 @@
 import { gunzipSync } from "node:zlib";
 
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { listAppState } from "@agent-native/core/application-state";
 import uploadImage, {
   commitUploadReceiptsForImport,
@@ -47,26 +51,30 @@ interface FigFrameInput {
 
 function ensureHtmlSize(content: string, maxBytes = MAX_HTML_IMPORT_BYTES) {
   if (Buffer.byteLength(content, "utf8") > maxBytes) {
-    throw new Error(
+    fail(
       `HTML import content is too large (max ${maxBytes / 1024 / 1024} MB).`,
+      { errorCode: "html_import_too_large", statusCode: 413 },
     );
   }
 }
 
-function frameContent(frame: {
+function frameContent({
+  content,
+  contentGzipBase64,
+}: {
   content?: string;
   contentGzipBase64?: string;
 }): string {
-  const { content, contentGzipBase64 } = frame;
-  if ((content === undefined) === (contentGzipBase64 === undefined)) {
-    throw new Error("Each frame needs `content` or `contentGzipBase64`.");
-  }
-  return (
-    content ??
-    gunzipSync(Buffer.from(contentGzipBase64!, "base64"), {
+  if (content !== undefined && contentGzipBase64 === undefined) return content;
+  if (content === undefined && contentGzipBase64 !== undefined) {
+    return gunzipSync(Buffer.from(contentGzipBase64, "base64"), {
       maxOutputLength: MAX_FIG_FILE_FRAME_HTML_BYTES,
-    }).toString("utf8")
-  );
+    }).toString("utf8");
+  }
+  fail("Each frame needs `content` or `contentGzipBase64`.", {
+    errorCode: "invalid_frame_content",
+    statusCode: 400,
+  });
 }
 
 function requireContent(content: string | undefined): string {

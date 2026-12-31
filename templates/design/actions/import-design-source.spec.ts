@@ -366,11 +366,11 @@ describe("import-design-source fig-frame batches", () => {
       context,
     );
 
-    const stored = await localDb.pglite!.query(
+    const stored = await localDb.pglite?.query(
       "SELECT content FROM design_files WHERE id = $1",
-      [saved.files[0]!.id],
+      [saved.files[0]?.id],
     );
-    expect(stored.rows[0]!.content).toContain(large);
+    expect(stored?.rows[0]?.content).toContain(large);
   });
 
   it("refuses a compressed screen that unpacks past the .fig limit", async () => {

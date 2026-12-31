@@ -868,8 +868,8 @@ function paintImageBlobs(document: unknown): Uint8Array[] {
   if (!blobs?.length) return [];
   const indices = new Set<number>();
   const stack: object[] = [document as object];
-  while (stack.length > 0) {
-    for (const [key, child] of Object.entries(stack.pop()!)) {
+  for (let next = stack.pop(); next; next = stack.pop()) {
+    for (const [key, child] of Object.entries(next)) {
       if (!child || typeof child !== "object" || child instanceof Uint8Array) {
         continue;
       }

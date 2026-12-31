@@ -475,7 +475,7 @@ describe("which pictures an import uploads and reports", () => {
 
   it("names the screens when none fits", () => {
     const decoded = decodedFig([frame(3, "Huge", 0)], []);
-    const { htmlBytes } = renderFigImport(decoded).frames[0]!;
+    const htmlBytes = renderFigImport(decoded).frames[0]?.htmlBytes ?? 0;
 
     expect(() =>
       renderFigImport(decoded, { maxFrameHtmlBytes: htmlBytes - 1 }),
