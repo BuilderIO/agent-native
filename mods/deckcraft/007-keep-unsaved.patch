@@ -1,9 +1,9 @@
 diff --git a/apps/deckcraft-web/js/kept_work.js b/apps/deckcraft-web/js/kept_work.js
 new file mode 100644
-index 0000000..94f0969
+index 0000000..1c23abe
 --- /dev/null
 +++ b/apps/deckcraft-web/js/kept_work.js
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,184 @@
 +// Where unsaved work is kept: one database per editor, with a record per open document.
 +//
 +// Every page holds a lock named after itself for as long as it lives. The browser lets go of it when
@@ -17,7 +17,11 @@ index 0000000..94f0969
 +let app;
 +let me;
 +let db;
++let ready;
 +let queue;
++// The person chose to leave without saving. Desktop says so before it quits, closes or reloads.
++let dropped = false;
++let drops = 0;
 +
 +const answer = (request) =>
 +  new Promise((resolve, reject) => {
@@ -64,9 +68,13 @@ index 0000000..94f0969
 +  await finished(transaction);
 +}
 +
-+// Changes happen in the order they were asked for, whether or not the one before worked.
++// Changes happen in the order they were asked for, whether or not the one before worked. A page that
++// couldn't take its lock stores nothing.
 +function inTurn(edit) {
-+  const turn = queue.then(() => change(edit));
++  const turn = queue.then(async () => {
++    await ready;
++    await change(edit);
++  });
 +  queue = turn.catch(() => {});
 +  return turn;
 +}
@@ -116,10 +124,11 @@ index 0000000..94f0969
 +  // is gone.
 +  const before = sessionStorage.getItem(lockName("before"));
 +  sessionStorage.setItem(lockName("before"), me);
-+  const ready = hold(me).then(async () => {
++  ready = hold(me).then(async () => {
 +    db = await connect();
 +  });
 +  queue = ready.catch(() => {});
++  window.addEventListener("agentNative.discard", onDiscard);
 +  await ready;
 +  const found = [];
 +  for (const page of await pages()) {
@@ -133,7 +142,33 @@ index 0000000..94f0969
 +  return found.sort((a, b) => a.at - b.at);
 +}
 +
++// `agentNative.discard` with `detail` true: drop this page's copies and store no more. False: the page
++// stays after all, so its work has to be stored again.
++function onDiscard({ detail }) {
++  dropped = detail === true;
++  drops += 1;
++  if (!dropped) return;
++  inTurn((work) => {
++    const request = work.index("page").openKeyCursor(me);
++    request.onsuccess = () => {
++      const cursor = request.result;
++      if (!cursor) return;
++      work.delete(cursor.primaryKey);
++      cursor.continue();
++    };
++  }).then(
++    () => window.dispatchEvent(new Event("agentNative.discarded")),
++    (error) => console.warn("kept work:", error),
++  );
++}
++
++// Changes when copies were dropped, or may be made again.
++export function dropCount() {
++  return drops;
++}
++
 +export async function put(id, about, bytes) {
++  if (dropped) return;
 +  await inTurn((work) => work.put({ id, page: me, about, bytes, at: Date.now(), tries: 0 }));
 +}
 +
@@ -155,22 +190,26 @@ index 0000000..94f0969
 +}
 diff --git a/apps/deckcraft-web/src/kept_work.rs b/apps/deckcraft-web/src/kept_work.rs
 new file mode 100644
-index 0000000..12c7c33
+index 0000000..3bfe5ba
 --- /dev/null
 +++ b/apps/deckcraft-web/src/kept_work.rs
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,434 @@
 +//! Unsaved work outlives the page: a copy of every document with unsaved changes is kept in the
 +//! browser's own storage (`js/kept_work.js`) as it is edited, and the next page brings back what a
 +//! reload, crash, force-quit or power cut left there. Saving or closing a document drops its copy.
 +//! The same file serves every editor that keeps its work this way.
 +
-+/// A change is written once the document has been left alone this long (seconds)...
++/// A change is written once editing has paused this long (seconds)...
 +const PAUSE: f64 = 1.0;
 +/// ...or, under steady editing, this long after the first change not yet written.
 +const LONGEST: f64 = 5.0;
 +/// After making a copy that took a while, wait this many times as long before the next one, so a
 +/// big document stays quick to work in.
 +const REST: f64 = 20.0;
++/// A copy made faster than this (seconds) goes unnoticed. A slower one also waits for the keyboard
++/// and pointer to rest, and under steady work for up to [`PATIENT`] times as long as it takes.
++const UNNOTICED: f64 = 0.02;
++const PATIENT: f64 = 100.0;
 +/// How long until a failed write is tried again.
 +const RETRY: f64 = 10.0;
 +
@@ -186,6 +225,8 @@ index 0000000..12c7c33
 +    changed_at: f64,
 +    waiting_since: f64,
 +    not_before: f64,
++    /// How long the last copy took to make.
++    took: Option<f64>,
 +}
 +
 +impl Timing {
@@ -202,12 +243,16 @@ index 0000000..12c7c33
 +        self.changed_at = now;
 +    }
 +
-+    /// Seconds until the next write is due; `None` when there is nothing to write.
-+    fn due(&self, now: f64) -> Option<f64> {
++    /// Seconds until the next write is due; `None` when there is nothing to write. `touched` is when
++    /// the keyboard or pointer was last used.
++    fn due(&self, now: f64, touched: f64) -> Option<f64> {
 +        if self.writing || self.seen == self.started {
 +            return None;
 +        }
-+        let at = (self.changed_at + PAUSE).min(self.waiting_since + LONGEST).max(self.not_before);
++        let quick = self.took.is_some_and(|took| took < UNNOTICED);
++        let rested = if quick { self.changed_at } else { self.changed_at.max(touched) };
++        let longest = LONGEST.max(self.took.unwrap_or(0.0) * PATIENT);
++        let at = (rested + PAUSE).min(self.waiting_since + longest).max(self.not_before);
 +        Some((at - now).max(0.0))
 +    }
 +
@@ -217,6 +262,7 @@ index 0000000..12c7c33
 +        self.started = self.seen;
 +        self.writing = fits;
 +        self.not_before = now + took * REST;
++        self.took = Some(took);
 +    }
 +
 +    fn ended(&mut self, now: f64, stored: bool) {
@@ -232,6 +278,21 @@ index 0000000..12c7c33
 +    fn is_kept(&self) -> bool {
 +        self.kept == self.seen
 +    }
++}
++
++/// What work that is brought back is called: "Plan.pptx" becomes "Plan (Recovered).pptx", so that
++/// saving it never replaces the file it came from, which may have changed since.
++pub fn recovered_name(name: &str) -> String {
++    const MARK: &str = " (Recovered)";
++    let is_type = |ext: &str| {
++        (2..=9).contains(&ext.len()) && ext.starts_with(|c: char| c.is_ascii_alphabetic()) && ext.chars().all(|c| c.is_ascii_alphanumeric())
++    };
++    let (stem, ext) = match name.rsplit_once('.') {
++        Some((stem, ext)) if !stem.is_empty() && is_type(ext) => (stem, Some(ext)),
++        _ => (name, None),
++    };
++    let mark = if stem.ends_with(MARK) { "" } else { MARK };
++    ext.map_or_else(|| format!("{stem}{mark}"), |ext| format!("{stem}{mark}.{ext}"))
 +}
 +
 +#[cfg(target_arch = "wasm32")]
@@ -258,6 +319,8 @@ index 0000000..12c7c33
 +        async fn put(id: &str, about: &str, bytes: Uint8Array) -> Result<(), JsValue>;
 +        fn remove(id: &str);
 +        fn settled();
++        #[wasm_bindgen(js_name = dropCount)]
++        fn drop_count() -> u32;
 +    }
 +
 +    /// The largest copy stored. A bigger document isn't kept, and leaving the page asks first.
@@ -280,16 +343,29 @@ index 0000000..12c7c33
 +        /// it could have changed in place.
 +        work: Weak<T>,
 +        timing: Timing,
++        /// The person knows that this document isn't kept.
++        told: bool,
++    }
++
++    /// Why a document isn't kept.
++    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
++    pub enum Problem {
++        /// Its copy would be over [`MOST_BYTES`].
++        TooBig,
++        /// The browser didn't store it: no space left, or storage is blocked.
++        NoRoom,
 +    }
 +
 +    pub struct Keeper<T> {
-+        /// False where the browser can't keep anything.
-+        works: bool,
 +        docs: BTreeMap<u64, Doc<T>>,
 +        /// Finished writes: the copy's id and whether it was stored.
 +        ended: Rc<RefCell<Vec<(String, bool)>>>,
 +        /// When to report that the page stayed up, if it brought anything back.
 +        settles_at: Option<f64>,
++        /// When the keyboard or pointer was last used, and the storage's count of dropped copies.
++        touched: f64,
++        drops: u32,
++        problem: Option<Problem>,
 +    }
 +
 +    /// Connect to the storage and take what earlier pages of `app` left there.
@@ -303,7 +379,6 @@ index 0000000..12c7c33
 +        let started = wasm_bindgen_futures::future_to_promise(async move { start(&name).await });
 +        let first = js_sys::Promise::race(&js_sys::Array::of2(&started, &late));
 +        let answer = wasm_bindgen_futures::JsFuture::from(first).await;
-+        let works = answer.is_ok();
 +        let found = match answer {
 +            Ok(list) => list.dyn_into::<js_sys::Array>().map(|list| list.iter().filter_map(|r| found(&r)).collect()).unwrap_or_default(),
 +            Err(e) => {
@@ -311,7 +386,7 @@ index 0000000..12c7c33
 +                Vec::new()
 +            }
 +        };
-+        (Keeper { works, docs: BTreeMap::new(), ended: Rc::default(), settles_at: None }, found)
++        (Keeper { docs: BTreeMap::new(), ended: Rc::default(), settles_at: None, touched: 0.0, drops: 0, problem: None }, found)
 +    }
 +
 +    fn found(record: &JsValue) -> Option<Found> {
@@ -330,7 +405,7 @@ index 0000000..12c7c33
 +    impl<T> Keeper<T> {
 +        /// `found` is open again as document `uid`, and its copy is still good.
 +        pub fn adopt(&mut self, uid: u64, found: Found, work: &Arc<T>) {
-+            self.docs.insert(uid, Doc { id: found.id, work: Arc::downgrade(work), timing: Timing::stored() });
++            self.docs.insert(uid, Doc { id: found.id, work: Arc::downgrade(work), timing: Timing::stored(), told: false });
 +            self.settles_at = Some(now() + SETTLES);
 +        }
 +
@@ -338,7 +413,7 @@ index 0000000..12c7c33
 +        /// all others. Called after every frame, and with `hurry` when the page loses its frames
 +        /// or may be about to go: whatever isn't written yet is written then. `copy` turns a
 +        /// document into what the editor needs to know about it and its bytes, or `None` when that
-+        /// can't be stored. Returns whether every change is stored.
++        /// is over [`MOST_BYTES`]. Returns whether every change is stored.
 +        pub fn keep(
 +            &mut self,
 +            ctx: &egui::Context,
@@ -346,13 +421,19 @@ index 0000000..12c7c33
 +            hurry: bool,
 +            copy: impl Fn(u64) -> Option<(String, Vec<u8>)>,
 +        ) -> bool {
-+            if !self.works {
-+                return unsaved.is_empty();
-+            }
 +            let time = now();
++            if ctx.input(|i| !i.events.is_empty() || i.pointer.any_down()) {
++                self.touched = time;
++            }
++            let dropped = std::mem::replace(&mut self.drops, drop_count()) != self.drops;
 +            for (id, stored) in std::mem::take(&mut *self.ended.borrow_mut()) {
 +                if let Some(doc) = self.docs.values_mut().find(|d| d.id == id) {
 +                    doc.timing.ended(time, stored);
++                    if stored {
++                        doc.told = false;
++                    } else if !std::mem::replace(&mut doc.told, true) {
++                        self.problem = Some(Problem::NoRoom);
++                    }
 +                }
 +            }
 +            self.docs.retain(|uid, doc| {
@@ -372,18 +453,20 @@ index 0000000..12c7c33
 +            }
 +            let mut kept = true;
 +            for &(uid, work) in unsaved {
-+                let doc = self.docs.entry(uid).or_insert_with(|| Doc { id: new_id(uid), work: Weak::new(), timing: Timing::default() });
-+                if !std::ptr::eq(doc.work.as_ptr(), Arc::as_ptr(work)) {
++                let doc = self.docs.entry(uid).or_insert_with(|| Doc { id: new_id(uid), work: Weak::new(), timing: Timing::default(), told: false });
++                if dropped || !std::ptr::eq(doc.work.as_ptr(), Arc::as_ptr(work)) {
 +                    doc.work = Arc::downgrade(work);
 +                    doc.timing.changed(time);
 +                }
-+                match doc.timing.due(time) {
++                match doc.timing.due(time, self.touched) {
 +                    Some(wait) if wait <= 0.0 || hurry => {
 +                        let copied = copy(uid).filter(|(_, bytes)| bytes.len() <= MOST_BYTES);
 +                        let ended = now();
 +                        doc.timing.began(ended, ended - time, copied.is_some());
 +                        if let Some((about, bytes)) = copied {
 +                            write(ctx, doc.id.clone(), about, &bytes, &self.ended);
++                        } else if !std::mem::replace(&mut doc.told, true) {
++                            self.problem = Some(Problem::TooBig);
 +                        }
 +                    }
 +                    Some(wait) => wake(ctx, wait),
@@ -392,6 +475,11 @@ index 0000000..12c7c33
 +                kept &= doc.timing.is_kept();
 +            }
 +            kept
++        }
++
++        /// Something to tell the person, once per document until it is kept again.
++        pub fn problem(&mut self) -> Option<Problem> {
++            self.problem.take()
 +        }
 +    }
 +
@@ -434,16 +522,16 @@ index 0000000..12c7c33
 +    #[test]
 +    fn writes_after_a_pause_and_only_once() {
 +        let mut t = Timing::default();
-+        assert_eq!(t.due(0.0), None);
++        assert_eq!(t.due(0.0, 0.0), None);
 +        t.changed(10.0);
-+        assert_eq!(t.due(10.0), Some(PAUSE));
-+        assert_eq!(t.due(11.0), Some(0.0));
++        assert_eq!(t.due(10.0, 0.0), Some(PAUSE));
++        assert_eq!(t.due(11.0, 0.0), Some(0.0));
 +        t.began(11.0, 0.0, true);
-+        assert_eq!(t.due(11.0), None);
++        assert_eq!(t.due(11.0, 0.0), None);
 +        assert!(!t.is_kept(), "not before the disk has it");
 +        t.ended(11.1, true);
 +        assert!(t.is_kept());
-+        assert_eq!(t.due(99.0), None);
++        assert_eq!(t.due(99.0, 0.0), None);
 +    }
 +
 +    #[test]
@@ -454,7 +542,7 @@ index 0000000..12c7c33
 +            t.changed(now);
 +            now += 0.25;
 +        }
-+        assert_eq!(t.due(now), Some(0.0));
++        assert_eq!(t.due(now, 0.0), Some(0.0));
 +    }
 +
 +    #[test]
@@ -463,10 +551,10 @@ index 0000000..12c7c33
 +        t.changed(0.0);
 +        t.began(1.0, 0.0, true);
 +        t.changed(1.5);
-+        assert_eq!(t.due(9.0), None, "one write at a time");
++        assert_eq!(t.due(9.0, 0.0), None, "one write at a time");
 +        t.ended(2.0, true);
 +        assert!(!t.is_kept());
-+        assert_eq!(t.due(2.0), Some(0.5));
++        assert_eq!(t.due(2.0, 0.0), Some(0.5));
 +        t.began(2.5, 0.0, true);
 +        t.ended(2.6, true);
 +        assert!(t.is_kept());
@@ -479,8 +567,8 @@ index 0000000..12c7c33
 +        t.began(1.0, 0.0, true);
 +        t.ended(1.5, false);
 +        assert!(!t.is_kept());
-+        assert_eq!(t.due(1.5), Some(RETRY));
-+        assert_eq!(t.due(1.5 + RETRY), Some(0.0));
++        assert_eq!(t.due(1.5, 0.0), Some(RETRY));
++        assert_eq!(t.due(1.5 + RETRY, 0.0), Some(0.0));
 +    }
 +
 +    #[test]
@@ -490,7 +578,7 @@ index 0000000..12c7c33
 +        t.began(1.0, 0.5, true);
 +        t.ended(1.1, true);
 +        t.changed(2.0);
-+        assert_eq!(t.due(3.0), Some(1.0 + 0.5 * REST - 3.0));
++        assert_eq!(t.due(3.0, 0.0), Some(1.0 + 0.5 * REST - 3.0));
 +    }
 +
 +    #[test]
@@ -498,17 +586,44 @@ index 0000000..12c7c33
 +        let mut t = Timing::default();
 +        t.changed(0.0);
 +        t.began(1.0, 0.0, false);
-+        assert_eq!(t.due(50.0), None);
++        assert_eq!(t.due(50.0, 0.0), None);
 +        assert!(!t.is_kept());
 +        t.changed(60.0);
-+        assert_eq!(t.due(60.0), Some(PAUSE));
++        assert_eq!(t.due(60.0, 0.0), Some(PAUSE));
++    }
++
++    #[test]
++    fn a_slow_copy_waits_until_nothing_is_touched() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        assert_eq!(t.due(1.0, 1.0), Some(PAUSE), "the first copy may be slow");
++        assert_eq!(t.due(LONGEST, LONGEST), Some(0.0));
++        t.began(5.0, 0.1, true);
++        t.ended(5.1, true);
++        t.changed(10.0);
++        assert_eq!(t.due(15.0, 15.0), Some(PAUSE), "steady work puts a slow copy off...");
++        assert_eq!(t.due(20.0, 20.0), Some(0.0), "...but not for ever");
++        t.began(20.0, 0.001, true);
++        t.ended(20.1, true);
++        t.changed(30.0);
++        assert_eq!(t.due(31.0, 31.0), Some(0.0), "nobody notices a quick one");
++    }
++
++    #[test]
++    fn recovered_work_has_a_name_of_its_own() {
++        assert_eq!(recovered_name("Plan.pptx"), "Plan (Recovered).pptx");
++        assert_eq!(recovered_name("Plan (Recovered).pptx"), "Plan (Recovered).pptx");
++        assert_eq!(recovered_name("Book1"), "Book1 (Recovered)");
++        assert_eq!(recovered_name("Budget 2.5 final"), "Budget 2.5 final (Recovered)");
++        assert_eq!(recovered_name("v1.2"), "v1.2 (Recovered)");
++        assert_eq!(recovered_name("Deck.deckcraft"), "Deck (Recovered).deckcraft");
 +    }
 +
 +    #[test]
 +    fn work_brought_back_is_already_kept() {
 +        let mut t = Timing::stored();
 +        assert!(t.is_kept());
-+        assert_eq!(t.due(5.0), None);
++        assert_eq!(t.due(5.0, 0.0), None);
 +        t.changed(6.0);
 +        assert!(!t.is_kept());
 +    }
@@ -536,24 +651,25 @@ index 3ea85d0..13597e8 100644
  mod leave_warning;
  #[cfg(target_arch = "wasm32")]
 diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
-index cbe1473..11d9c03 100644
+index cbe1473..84cd003 100644
 --- a/apps/deckcraft-web/src/web.rs
 +++ b/apps/deckcraft-web/src/web.rs
-@@ -1,9 +1,12 @@
+@@ -1,9 +1,13 @@
  //! The browser shell: web `Services`, drag-and-drop, and the eframe web runner.
  
 -use deckcraft_engine::Session;
 +use deckcraft_engine::model::Presentation;
 +use deckcraft_engine::{Session, recovery};
++use deckcraft_ui_egui::toast::Toast;
  use deckcraft_ui_egui::{Inbox, InboxEvent, InboxFile, Services, SlideApp};
  use wasm_bindgen::JsCast as _;
  
-+use crate::kept_work::{self, Keeper};
++use crate::kept_work::{self, Keeper, Problem, recovered_name};
 +
  const PRESENTATION_EXTS: &[&str] = &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "txt", "md"];
  const PICTURE_EXTS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp", "tif", "tiff"];
  const AUDIO_EXTS: &[&str] = &["wav", "mp3", "m4a", "aac", "flac", "ogg", "opus", "aif", "aiff"];
-@@ -34,13 +37,17 @@ pub fn start() {
+@@ -34,13 +38,17 @@ pub fn start() {
              log::warn!("?host=parent needs a framing page on the same origin; saves download instead");
          }
          let app_bridge = bridge.clone();
@@ -572,7 +688,7 @@ index cbe1473..11d9c03 100644
              .start(
                  canvas,
                  options,
-@@ -76,6 +83,10 @@ pub fn start() {
+@@ -76,6 +84,10 @@ pub fn start() {
                          if let Err(e) = app.start_for_host() {
                              log::error!("new presentation: {e}");
                          }
@@ -583,7 +699,7 @@ index cbe1473..11d9c03 100644
                      } else if !query_has("blank") {
                          if let Err(e) = deckcraft_engine::sample::open_sample(&mut app.session) {
                              log::error!("sample deck: {e}");
-@@ -92,10 +103,20 @@ pub fn start() {
+@@ -92,10 +104,20 @@ pub fn start() {
                          crate::host::Bridge::set_author(&mut app, &author);
                      }
                      crate::api::install(&mut app, cc.egui_ctx.clone());
@@ -605,7 +721,7 @@ index cbe1473..11d9c03 100644
          // Ready only once the runner is up: starting can still fail after the app is made.
          if let Some(bridge) = &bridge {
              match &result {
-@@ -133,15 +154,46 @@ struct WebShell {
+@@ -133,15 +155,57 @@ struct WebShell {
      inbox: Inbox,
      /// The parent page that keeps the files (`?host=parent`).
      bridge: Option<crate::host::Bridge>,
@@ -632,6 +748,17 @@ index cbe1473..11d9c03 100644
 +            None => unsaved.is_empty(),
 +        };
 +        crate::leave_warning::set(!kept);
++        if let Some(problem) = self.keeper.as_mut().and_then(Keeper::problem) {
++            let text = match problem {
++                Problem::TooBig => {
++                    "This presentation is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved."
++                }
++                Problem::NoRoom => {
++                    "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."
++                }
++            };
++            self.app.toast = Some(Toast { text: text.into(), at: deckcraft_ui_egui::now_ms() });
++        }
      }
  }
  
@@ -641,9 +768,9 @@ index cbe1473..11d9c03 100644
 +        let about: serde_json::Value = serde_json::from_str(&kept.about).unwrap_or_default();
 +        let text = |key: &str| about.get(key).and_then(serde_json::Value::as_str).map(str::to_owned);
 +        // One that can't be read stays where it is.
-+        let Some(mut doc) = recovery::reopen(&kept.bytes, text("path"), text("title").unwrap_or_else(|| "Presentation".into())) else {
-+            continue;
-+        };
++        let title = text("title").map_or_else(|| "Presentation".into(), |t| recovered_name(&t));
++        let path = text("path").map(|p| recovered_name(&p));
++        let Some(mut doc) = recovery::reopen(&kept.bytes, path, title) else { continue };
 +        let slide = about.get("slide").and_then(serde_json::Value::as_u64).and_then(|n| usize::try_from(n).ok()).unwrap_or(0);
 +        doc.selection.slide = slide.min(doc.doc.slides.len().saturating_sub(1));
 +        keeper.adopt(doc.uid, kept, &doc.doc);
@@ -655,7 +782,7 @@ index cbe1473..11d9c03 100644
  impl eframe::App for WebShell {
      /// Delegate one eframe logic pass to the wrapped application, opening the files the parent
      /// page sent first and telling it about unsaved changes after.
-@@ -154,7 +206,7 @@ impl eframe::App for WebShell {
+@@ -154,7 +218,7 @@ impl eframe::App for WebShell {
          if let Some(bridge) = &self.bridge {
              bridge.report_dirty(&self.app);
          }
@@ -664,7 +791,7 @@ index cbe1473..11d9c03 100644
          if self.app.show.is_none()
              && let Some(host) = self.app.services.presenter.as_mut()
          {
-@@ -192,7 +244,12 @@ impl eframe::App for WebShell {
+@@ -192,7 +256,12 @@ impl eframe::App for WebShell {
  
      fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
          self.app.ui(ui);
