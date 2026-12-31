@@ -285,8 +285,8 @@
       "t": "رابط مشاركة للقراءة فقط"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "يتيح كود Agent-Native Calendar إضافة تقاويم خارجية من روابط ICS قابلة للمشاركة، على غرار Google Calendar على الويب. **احتفظ بـ Google Calendar على هاتفك** لتعديل أحداث Outlook أو iCloud مباشرةً."
+      "h": "74a11109f6fa",
+      "t": "يتيح Agent-Native Calendar إضافة تقاويم خارجية من روابط ICS قابلة للمشاركة، على غرار Google Calendar على الويب. **احتفظ بـ Google Calendar على هاتفك** لتعديل أحداث Outlook أو iCloud مباشرةً."
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "ترسل Google هذه التذكيرات في بعض الخطط، مثل Google One Premium وWorkspace Business Standard. لا يرسلها Agent-Native Calendar."
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "يدعم كود Agent-Native Calendar أسئلة الحجز المخصصة، لكننا لم نجرّبها مباشرة. وفي Google Calendar، يمكنك إضافة أسئلة إلى صفحة الحجز. ولا تتضمن خطتا Workspace Frontline وEssentials صفحة حجز."
+      "h": "922b93c1a710",
+      "t": "يضيف Agent-Native Calendar سؤالًا عندما تطلب من وكيله، وتعرضه صفحة الحجز. ولا يحتوي نموذج الرابط على حقل لذلك. وفي Google Calendar، يمكنك إضافة أسئلة إلى صفحة الحجز. ولا تتضمن خطتا Workspace Frontline وEssentials صفحة حجز."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

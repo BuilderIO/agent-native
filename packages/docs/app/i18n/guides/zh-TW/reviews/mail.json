@@ -29,8 +29,8 @@
       "t": "**日常分流操作都可以留在鍵盤上。** 用 j 和 k 移動，按 E 表示完成，或按 H 設定提醒，並用 ⌘K 開啟 Mail Commands，不必開啟 Gmail 隱藏的快捷鍵設定。"
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**Agent-Native Mail 目前仍是 alpha，運作需要即時連線。** 手機提醒和離線郵件仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
+      "h": "3d39890214e8",
+      "t": "**Agent-Native Mail 目前仍是 alpha，沒有連線時無法開啟。** 手機提醒仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**僅限 Gmail 帳號。** 它無法連接 Outlook、iCloud 或 Yahoo 郵件。"
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**沒有離線模式，也沒有手機應用程式。** 你需要網際網路連線，而且還是會在手機上保留 Gmail，用於行動郵件和提醒。"
+      "h": "0ddb92839e95",
+      "t": "**沒有手機應用程式，離線時也無法開啟。**已開啟的分頁仍可閱讀已下載的郵件，手機上仍要保留 Gmail 處理行動郵件和提醒。"
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail 可在您指定的時間延後寄出信件。"
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "開啟功能後，Gmail 可在 Chrome 中離線運作。Agent-Native Mail 則需要網路連線，我們在其中未發現離線模式。"
+      "h": "8c09f0e8b95f",
+      "t": "開啟功能後，Gmail 可在 Chrome 中離線運作。在已開啟 Agent-Native Mail 的情況下，我們離線閱讀了已下載的郵件並將一封標示為完成，重新連線後該變更已同步。離線時無法從頭開啟它。"
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",

@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail 只能连接 Gmail。** Microsoft 365 邮件需要使用 Thunderbird 或 Superhuman。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**目前没有手机应用或离线模式。** 它可在浏览器或 Agent-Native 桌面应用中运行，因此请继续在手机上使用 Gmail，并确保有网络连接。"
+      "h": "fde788870349",
+      "t": "**目前没有手机应用，离线时也打不开。** 它可在浏览器或 Agent-Native 桌面应用中运行，因此请继续在手机上使用 Gmail。"
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail 有 Add Split 按钮自制标签页。Thunderbird 没有自动分组。它的已保存搜索文件夹和标签把邮件分到你设的几组。"
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Agent-Native Mail 的代码将 J 和 K 或方向键设为浏览对话，将 E 设为归档，将 R 设为回复，将 Enter 设为打开邮件。Thunderbird 也有快捷键，包括用于打开筛选栏的按钮，但它并不是一款以仅用键盘清理邮件为核心的应用。"
+      "h": "9baf99584741",
+      "t": "在 Agent-Native Mail 中，用 J 和 K 或方向键切换会话，E 归档，R 回复。Thunderbird 也有快捷键，包括用于打开筛选栏的按钮，但它并不是一款以仅用键盘清理邮件为核心的应用。"
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

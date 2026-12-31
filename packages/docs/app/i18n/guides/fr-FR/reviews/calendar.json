@@ -285,8 +285,8 @@
       "t": "Lien de partage en lecture seule"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Le code d’Agent-Native Calendar permet d’ajouter des calendriers externes à partir de liens ICS partageables, comme dans Google Calendar sur le Web. **Gardez Google Calendar sur votre téléphone** pour modifier directement les événements Outlook ou iCloud."
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar permet d’ajouter des calendriers externes à partir de liens ICS partageables, comme dans Google Calendar sur le Web. **Gardez Google Calendar sur votre téléphone** pour modifier directement les événements Outlook ou iCloud."
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google Calendar envoie ces rappels dans certains forfaits, comme Google One Premium et Workspace Business Standard. Agent-Native Calendar n’en envoie pas."
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Le code d’Agent-Native Calendar prend en charge les questions de réservation personnalisées. Nous ne les avons pas essayées en conditions réelles. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendar ajoute une question quand vous le demandez à son agent, et la page de réservation l’affiche. Le formulaire du lien n’a pas de champ pour cela. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

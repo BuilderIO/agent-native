@@ -285,8 +285,8 @@
       "t": "只读分享链接"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar 的代码支持通过可分享的 ICS 链接添加外部日历，方式与网页版 Google Calendar 类似。要直接编辑 Outlook 或 iCloud 活动，请**在手机上保留 Google Calendar**。"
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar 支持通过可分享的 ICS 链接添加外部日历，方式与网页版 Google Calendar 类似。要直接编辑 Outlook 或 iCloud 活动，请**在手机上保留 Google Calendar**。"
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 不发送这类邮件。"
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendar 的代码支持自定义预约问题。我们尚未实际试用。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
+      "h": "922b93c1a710",
+      "t": "您向 Agent-Native Calendar 的代理提出要求时，它会添加问题，预约页面会显示该问题。链接表单中没有对应的字段。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

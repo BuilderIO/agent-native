@@ -29,8 +29,8 @@
       "t": "**Le tri quotidien reste au clavier.** Déplacez-vous avec j et k, appuyez sur E pour marquer comme terminé ou sur H pour définir un rappel, et ouvrez Mail Commands avec ⌘K sans activer les raccourcis cachés de Gmail."
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**Agent-Native Mail est encore en alpha et nécessite une connexion active.** Les alertes sur téléphone et le courrier hors ligne continuent de venir de Gmail, et un employeur ou une école peut bloquer les applications externes."
+      "h": "3d39890214e8",
+      "t": "**Agent-Native Mail est encore en alpha et ne s’ouvre pas sans connexion.** Les alertes sur téléphone continuent de venir de Gmail, et un employeur ou une école peut bloquer les applications externes."
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Comptes Gmail uniquement.** Il ne se connecte pas à Outlook, iCloud ou au courrier Yahoo."
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**Pas de mode hors ligne ni d'application mobile.** Vous avez besoin d'une connexion Internet, et vous garderez Gmail sur votre téléphone pour le courrier mobile et les alertes."
+      "h": "0ddb92839e95",
+      "t": "**Pas d’application mobile, et il ne s’ouvre pas hors connexion.** Un onglet déjà ouvert peut encore lire le courrier téléchargé, et vous garderez Gmail sur votre téléphone pour le courrier mobile et les alertes."
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail envoie plus tard à l'heure que vous choisissez."
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "Gmail fonctionne hors ligne dans Chrome une fois activé. Agent-Native Mail nécessite une connexion. Nous n'y avons trouvé aucun mode hors ligne."
+      "h": "8c09f0e8b95f",
+      "t": "Gmail fonctionne hors ligne dans Chrome une fois activé. Avec Agent-Native Mail déjà ouvert, nous avons lu hors connexion le courrier téléchargé et marqué un message comme traité, et la modification s’est synchronisée à la reconnexion. Il ne s’ouvrait pas depuis zéro hors connexion."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",

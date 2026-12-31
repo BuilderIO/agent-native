@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail solo se conecta a Gmail.** El correo de Microsoft 365 necesita Thunderbird o Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**Aún no tiene aplicación para móvil ni modo sin conexión.** Funciona en un navegador o dentro de la aplicación de escritorio Agent-Native, así que mantenga Gmail en el móvil y tenga en cuenta que necesitará conexión."
+      "h": "fde788870349",
+      "t": "**Aún no tiene aplicación para móvil y no se abre sin conexión.** Funciona en un navegador o dentro de la aplicación de escritorio Agent-Native, así que mantenga Gmail en el móvil."
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail tiene un botón Add Split para crear tus propias pestañas. Thunderbird no tiene grupos automáticos. Sus carpetas de búsqueda guardada y etiquetas dividen el correo en los grupos que tú configuras."
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "El código de Agent-Native Mail asigna J y K o las teclas de flecha para moverse entre conversaciones, E para archivar, R para responder y Enter para abrir. Thunderbird tiene atajos, incluido uno para su barra de filtros, pero no está diseñado para gestionar todo el correo solo con el teclado."
+      "h": "9baf99584741",
+      "t": "En Agent-Native Mail, J y K o las flechas cambian de conversación, E archiva y R responde. Thunderbird tiene atajos, incluido uno para su barra de filtros, pero no está diseñado para gestionar todo el correo solo con el teclado."
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

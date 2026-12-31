@@ -285,8 +285,8 @@
       "t": "Freigabelink mit Lesezugriff"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Der Code von Agent-Native Calendar fügt externe Kalender über freigebbare ICS-Links hinzu, ähnlich wie Google Calendar im Web. **Behalten Sie Google Calendar auf Ihrem Smartphone**, um Outlook- oder iCloud-Ereignisse direkt zu bearbeiten."
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar fügt externe Kalender über freigebbare ICS-Links hinzu, ähnlich wie Google Calendar im Web. **Behalten Sie Google Calendar auf Ihrem Smartphone**, um Outlook- oder iCloud-Ereignisse direkt zu bearbeiten."
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google Calendar sendet diese Erinnerungen in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar verschickt keine."
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Der Code von Agent-Native Calendar unterstützt eigene Buchungsfragen. Wir haben sie noch nicht live ausprobiert. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendar fügt eine Frage hinzu, wenn Sie seinen Agenten darum bitten, und die Buchungsseite zeigt sie an. Das Link-Formular hat dafür kein Feld. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

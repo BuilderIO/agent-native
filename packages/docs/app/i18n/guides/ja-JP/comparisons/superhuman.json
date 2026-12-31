@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail が接続できるのは Gmail のみです。** Microsoft 365 のメールには Thunderbird または Superhuman が必要です。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**スマートフォンアプリとオフラインモードはまだありません。** ブラウザーまたは Agent-Native デスクトップアプリ内で動作するため、スマートフォンでは Gmail を使い、インターネット接続が必要だと考えてください。"
+      "h": "fde788870349",
+      "t": "**スマートフォンアプリはまだなく、オフラインでは開けません。** ブラウザーまたは Agent-Native デスクトップアプリ内で動作するため、スマートフォンでは Gmail を使ってください。"
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail には、独自のタブを作る Add Split ボタンがあります。Thunderbird には自動グループはありません。保存された検索フォルダーとタグで、設定したグループにメールを分割します。"
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Agent-Native Mail のコードでは、J と K または矢印キーでスレッド間を移動し、E でアーカイブ、R で返信、Enter で開くように割り当てられています。Thunderbird にもショートカットがあり、フィルターバー用のボタンもありますが、キーボード操作だけでメールを整理する設計ではありません。"
+      "h": "9baf99584741",
+      "t": "Agent-Native Mail では、J と K または矢印キーで会話を移動し、E でアーカイブ、R で返信します。Thunderbird にもショートカットがあり、フィルターバー用のボタンもありますが、キーボード操作だけでメールを整理する設計ではありません。"
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

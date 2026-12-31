@@ -169,7 +169,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Agent-Native Mail connects only to Gmail.** Microsoft 365 mail needs Thunderbird or Superhuman.",
-          "**No phone app or offline mode yet.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone and expect to need a connection.",
+          "**No phone app yet, and it won’t open offline.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [

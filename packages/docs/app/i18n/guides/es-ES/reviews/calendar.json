@@ -285,8 +285,8 @@
       "t": "Enlace compartido de solo lectura"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "El código de Agent-Native Calendar añade calendarios externos mediante enlaces ICS compartibles, de forma similar a Google Calendar en la web. **Mantén Google Calendar en el móvil** para editar directamente los eventos de Outlook o iCloud."
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar añade calendarios externos mediante enlaces ICS compartibles, de forma similar a Google Calendar en la web. **Mantén Google Calendar en el móvil** para editar directamente los eventos de Outlook o iCloud."
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google Calendar envía estos recordatorios en algunos planes, como Google One Premium y Workspace Business Standard. Agent-Native Calendar no los envía."
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "El código de Agent-Native Calendar admite preguntas personalizadas de reserva. No las hemos probado en directo. En Google Calendar, puedes añadir preguntas a tu página de reservas. Los planes Workspace Frontline y Essentials no incluyen una."
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendar añade una pregunta cuando se lo pides a su agente, y la página de reservas la muestra. El formulario del enlace no tiene ningún campo para ello. En Google Calendar, puedes añadir preguntas a tu página de reservas. Los planes Workspace Frontline y Essentials no incluyen una."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

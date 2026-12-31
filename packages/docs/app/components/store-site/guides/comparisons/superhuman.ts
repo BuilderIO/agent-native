@@ -34,7 +34,7 @@ export const superhuman: GuideData = {
         name: "Clear mail from the keyboard",
         tested: [0],
         values: ["verified", "verified", "partial"],
-        note: "Agent-Native Mail’s code binds J and K or arrow keys to move through conversations, E to archive, R to reply and Enter to open. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
+        note: "In Agent-Native Mail, J and K or the arrow keys move through conversations, E archives and R replies. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
           "https://mail.agent-native.com/",

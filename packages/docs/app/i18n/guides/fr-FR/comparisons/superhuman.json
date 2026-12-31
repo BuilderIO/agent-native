@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail se connecte uniquement à Gmail.** La messagerie Microsoft 365 requiert Thunderbird ou Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**Pas encore d’application mobile ni de mode hors ligne.** L’application fonctionne dans un navigateur ou dans l’application pour ordinateur Agent-Native. Gardez donc Gmail sur votre téléphone et prévoyez d’avoir besoin d’une connexion."
+      "h": "fde788870349",
+      "t": "**Pas encore d’application mobile, et il ne s’ouvre pas hors connexion.** L’application fonctionne dans un navigateur ou dans l’application pour ordinateur Agent-Native. Gardez donc Gmail sur votre téléphone."
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail dispose d'un bouton Ajouter un fractionnement pour créer vos propres onglets. Thunderbird n'a pas de groupes automatiques. Ses dossiers de recherche enregistrés et ses balises divisent le courrier en groupes que vous configurez."
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Le code d’Agent-Native Mail associe J et K ou les touches fléchées au passage d’une conversation à l’autre, E à l’archivage, R à la réponse et Entrée à l’ouverture. Thunderbird propose des raccourcis, dont un bouton pour sa barre de filtres, mais l’application n’est pas conçue pour trier les e-mails uniquement au clavier."
+      "h": "9baf99584741",
+      "t": "Dans Agent-Native Mail, J et K ou les flèches font défiler les conversations, E archive et R répond. Thunderbird propose des raccourcis, dont un bouton pour sa barre de filtres, mais l’application n’est pas conçue pour trier les e-mails uniquement au clavier."
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

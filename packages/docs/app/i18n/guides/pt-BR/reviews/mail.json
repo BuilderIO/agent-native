@@ -29,8 +29,8 @@
       "t": "**A triagem do dia a dia continua no teclado.** Mova-se com j e k, pressione E para marcar como concluído ou H para definir um lembrete, e abra o Mail Commands com ⌘K sem ativar as configurações ocultas de atalhos do Gmail."
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**O Agent-Native Mail ainda está em alpha e precisa de uma conexão ativa.** Alertas no celular e correio offline ainda vêm do Gmail, e um empregador ou escola pode bloquear apps externos."
+      "h": "3d39890214e8",
+      "t": "**O Agent-Native Mail ainda está em alpha e não abre sem conexão.** Os alertas no celular ainda vêm do Gmail, e um empregador ou escola pode bloquear apps externos."
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Somente contas Gmail.** Ele não se conecta ao correio Outlook, iCloud ou Yahoo."
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**Sem modo offline nem app para celular.** Você precisa de uma conexão com a internet, e vai manter o Gmail no celular para correio móvel e alertas."
+      "h": "0ddb92839e95",
+      "t": "**Sem app para celular, e ele não abre offline.** Uma aba já aberta ainda consegue ler o e-mail baixado, e você vai manter o Gmail no celular para o e-mail móvel e os alertas."
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -349,8 +349,8 @@
       "t": "O Agent-Native Mail envia mais tarde no horário que você escolher."
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "O Gmail funciona offline no Chrome depois que você ativa o recurso. O Agent-Native Mail precisa de conexão. Não encontramos nenhum modo offline nele."
+      "h": "8c09f0e8b95f",
+      "t": "O Gmail funciona offline no Chrome depois que você ativa o recurso. Com o Agent-Native Mail já aberto, lemos offline o e-mail baixado e marcamos uma mensagem como concluída, e a alteração foi sincronizada ao reconectar. Sem conexão, ele não abria do zero."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",

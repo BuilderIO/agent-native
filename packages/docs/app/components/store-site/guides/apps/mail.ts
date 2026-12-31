@@ -24,7 +24,7 @@ export const mail: AppGuide = {
     ],
     bad: [
       "**Gmail accounts only.** It doesn’t connect to Outlook, iCloud or Yahoo mail.",
-      "**No offline mode or phone app.** You need an internet connection, and you’ll keep Gmail on your phone for mobile mail and alerts.",
+      "**No phone app, and it won’t open offline.** A tab you already opened can still read downloaded mail, and you’ll keep Gmail on your phone for mobile mail and alerts.",
       "**Disconnecting stops new access, not stored data.** Revoking access in your Google Account stops it reading mail, while removing anything already stored requires contacting us.",
     ],
   },
@@ -54,7 +54,7 @@ export const mail: AppGuide = {
   body: "**It feels like a quieter Gmail: one line per conversation, your existing Gmail labels, and custom tabs you create with Add Split.**\n\nWe wrote the workshop agenda in the web app and left it unsent. The High, Medium and Low groups in the opening picture come from the Priority Inbox mod. The reply box in the second gallery picture comes from Docked Compose.",
   result:
     "**Everyday triage stays on the keyboard.** Move with j and k, press E to mark done or H to set a reminder, and open Mail Commands with ⌘K without turning on Gmail’s hidden shortcut settings.",
-  snag: "**Agent-Native Mail is still in alpha and needs a live connection.** Phone alerts and offline mail still come from Gmail, and an employer or school can block outside apps.",
+  snag: "**Agent-Native Mail is still in alpha and won’t open without a connection.** Phone alerts still come from Gmail, and an employer or school can block outside apps.",
   comparison: "Features",
   tradeoff:
     "**Agent-Native Mail connects several Gmail accounts but shows one at a time.** Gmail on a computer also switches between accounts, while Gmail’s phone app already has an All inboxes view.\n\n**You give up Gmail’s phone apps, and Mail works offline only in a tab you already opened.** Both apps open the same Gmail mailbox, so you can try Agent-Native Mail without moving your address.",
@@ -122,7 +122,7 @@ export const mail: AppGuide = {
     snooze: "Agent-Native Mail snoozes a message until a time you pick.",
     "send-later": "Agent-Native Mail sends later at a time you pick.",
     offline:
-      "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it.",
+      "Gmail works offline in Chrome once you turn it on. With Agent-Native Mail already open, we read downloaded mail and marked a message done offline, and the change synced when we reconnected. It wouldn’t open from scratch offline.",
     summaries:
       "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask.",
     shortcuts:

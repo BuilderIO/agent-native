@@ -285,8 +285,8 @@
       "t": "閲覧専用の共有リンク"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendarのコードでは、Google CalendarのWeb版と同様に、共有可能なICSリンクから外部カレンダーを追加できます。OutlookやiCloudの予定を直接編集するには、**スマートフォンでGoogle Calendarを引き続きお使いください**。"
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendarでは、Google CalendarのWeb版と同様に、共有可能なICSリンクから外部カレンダーを追加できます。OutlookやiCloudの予定を直接編集するには、**スマートフォンでGoogle Calendarを引き続きお使いください**。"
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google CalendarではGoogle One PremiumやWorkspace Business Standardなど、一部のプランでこれらのリマインドを送信できます。Agent-Native Calendarは送りません。"
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendarのコードは独自の予約質問項目に対応しています。実際の動作は試していません。Google Calendarでは予約ページに質問を追加できます。Workspace FrontlineとEssentialsには予約ページがありません。"
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendarはエージェントに頼むと質問を追加し、予約ページに表示されます。リンクの入力フォームに質問の欄はありません。Google Calendarでは予約ページに質問を追加できます。Workspace FrontlineとEssentialsには予約ページがありません。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

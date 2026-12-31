@@ -185,8 +185,8 @@
       "t": "**O Agent-Native Mail conecta somente ao Gmail.** E-mails do Microsoft 365 precisam do Thunderbird ou do Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**Ainda não tem app para celular nem modo offline.** Ele funciona no navegador ou dentro do app para desktop Agent-Native. Por isso, mantenha o Gmail no celular e espere precisar de conexão."
+      "h": "fde788870349",
+      "t": "**Ainda não tem app para celular, e não abre offline.** Ele funciona no navegador ou dentro do app para desktop Agent-Native. Por isso, mantenha o Gmail no celular."
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "O Agent-Native Mail tem um botão Adicionar divisão para criar suas próprias abas. O Thunderbird não tem grupos automáticos. Suas pastas de busca salva e etiquetas dividem o e-mail em grupos que você configura."
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "O código do Agent-Native Mail associa J e K ou as setas à navegação entre conversas, E ao arquivamento, R à resposta e Enter à abertura. O Thunderbird tem atalhos, incluindo um botão para a barra de filtros, mas não foi criado para limpar e-mails usando apenas o teclado."
+      "h": "9baf99584741",
+      "t": "No Agent-Native Mail, J e K ou as setas alternam entre conversas, E arquiva e R responde. O Thunderbird tem atalhos, incluindo um botão para a barra de filtros, mas não foi criado para limpar e-mails usando apenas o teclado."
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

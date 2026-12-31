@@ -29,8 +29,8 @@
       "t": "**日常分拣全程留在键盘上。**用 j 和 k 移动，按 E 标记完成或按 H 设置提醒，并用 ⌘K 打开 Mail Commands，无需开启 Gmail 中隐藏的快捷键设置。"
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**Agent-Native Mail 目前仍是 alpha，需要保持联网。**手机提醒和离线邮件仍来自 Gmail，而且雇主或学校可能会阻止外部应用。"
+      "h": "3d39890214e8",
+      "t": "**Agent-Native Mail 目前仍是 alpha，没有网络时打不开。**手机提醒仍来自 Gmail，而且雇主或学校可能会阻止外部应用。"
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**仅支持 Gmail 账户。**它不能连接 Outlook、iCloud 或 Yahoo 邮件。"
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**没有离线模式，也没有手机应用。**你需要联网，而且在手机上仍要保留 Gmail 来处理移动邮件和提醒。"
+      "h": "0ddb92839e95",
+      "t": "**没有手机应用，离线时也打不开。**已经打开的标签页仍可阅读已下载的邮件，手机上仍要保留 Gmail 来处理移动邮件和提醒。"
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail 支持在你指定的时间定时发送。"
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "开启离线功能后，Gmail 可以在 Chrome 中离线使用。Agent-Native Mail 需要联网，我们在其中没有找到离线模式。"
+      "h": "8c09f0e8b95f",
+      "t": "开启离线功能后，Gmail 可以在 Chrome 中离线使用。在已经打开 Agent-Native Mail 的情况下，我们离线阅读了已下载的邮件并将一封标记为完成，重新联网后该更改已同步。离线时无法从头打开它。"
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",

@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail verbindet sich nur mit Gmail.** Microsoft-365-Mail braucht Thunderbird oder Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**Noch keine Handy-App und kein Offline-Modus.** Die App läuft im Browser oder in der Agent-Native-Desktop-App. Verwenden Sie Gmail daher auf dem Handy und rechnen Sie damit, eine Internetverbindung zu benötigen."
+      "h": "fde788870349",
+      "t": "**Noch keine Handy-App, und offline lässt es sich nicht öffnen.** Die App läuft im Browser oder in der Agent-Native-Desktop-App. Behalten Sie daher Gmail auf dem Handy."
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail hat eine Schaltfläche Aufteilung hinzufügen, um Ihre eigenen Tabs zu erstellen. Thunderbird hat keine automatischen Gruppen. Seine gespeicherten Suchordner und Markierungen teilen E-Mails in Gruppen, die Sie einrichten."
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Im Code von Agent-Native Mail sind J und K oder die Pfeiltasten zum Wechseln zwischen Unterhaltungen, E zum Archivieren, R zum Antworten und Enter zum Öffnen belegt. Thunderbird bietet Tastenkürzel, darunter eine Schaltfläche für die Filterleiste. Es ist jedoch nicht darauf ausgelegt, E-Mails ausschließlich mit der Tastatur abzuarbeiten."
+      "h": "9baf99584741",
+      "t": "In Agent-Native Mail wechseln J und K oder die Pfeiltasten zwischen Unterhaltungen, E archiviert und R antwortet. Thunderbird bietet Tastenkürzel, darunter eine Schaltfläche für die Filterleiste. Es ist jedoch nicht darauf ausgelegt, E-Mails ausschließlich mit der Tastatur abzuarbeiten."
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

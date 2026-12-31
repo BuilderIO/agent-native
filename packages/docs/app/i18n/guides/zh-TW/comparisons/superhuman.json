@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail 僅連接到 Gmail。** Microsoft 365 郵件需要 Thunderbird 或 Superhuman。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**目前還沒有手機應用程式或離線模式。** 它可在瀏覽器或 Agent-Native 桌面應用程式中執行，因此手機上仍請使用 Gmail，並預期需要連線。"
+      "h": "fde788870349",
+      "t": "**目前沒有手機應用程式，離線時也無法開啟。** 它可在瀏覽器或 Agent-Native 桌面應用程式中執行，因此手機上仍請使用 Gmail。"
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail 有「新增分頁」按鈕，可建立自訂分頁。Thunderbird 沒有自動群組；它的已儲存搜尋資料夾和標籤可把郵件分成你設定的群組。"
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Agent-Native Mail 的程式碼設定 J 和 K 或方向鍵來瀏覽對話、E 封存、R 回覆，以及 Enter 開啟。Thunderbird 有快捷鍵，包括開啟篩選列的按鈕，但它並非以只用鍵盤清理郵件為主要操作方式。"
+      "h": "9baf99584741",
+      "t": "在 Agent-Native Mail 中，用 J 和 K 或方向鍵切換對話，E 封存，R 回覆。Thunderbird 有快捷鍵，包括開啟篩選列的按鈕，但它並非以只用鍵盤清理郵件為主要操作方式。"
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

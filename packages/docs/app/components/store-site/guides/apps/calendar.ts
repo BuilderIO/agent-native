@@ -75,7 +75,7 @@ export const calendar: AppGuide = {
           app: "Outlook or iCloud calendar",
           cells: [
             { status: "partial", text: "Read-only share link" },
-            "Agent-Native Calendar’s code adds external calendars from shareable ICS links, much like Google Calendar on the web. **Keep Google Calendar on your phone** to edit Outlook or iCloud events directly.",
+            "Agent-Native Calendar adds external calendars from shareable ICS links, much like Google Calendar on the web. **Keep Google Calendar on your phone** to edit Outlook or iCloud events directly.",
           ],
         },
         {
@@ -134,7 +134,7 @@ export const calendar: AppGuide = {
     "guest-reminders":
       "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar doesn’t send them.",
     questions:
-      "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
+      "Agent-Native Calendar adds a question when you ask its agent, and the booking page shows it. The link form has no field for one. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
     payments:
       "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We found no payment option in Agent-Native Calendar.",
     phone:

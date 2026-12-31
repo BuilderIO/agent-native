@@ -285,8 +285,8 @@
       "t": "읽기 전용 공유 링크"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar 코드에서는 Google Calendar 웹 버전과 비슷하게 공유 가능한 ICS 링크로 외부 캘린더를 추가합니다. Outlook 또는 iCloud 일정을 직접 수정하려면 **휴대폰에서 Google Calendar를 계속 사용하세요**."
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar에서는 Google Calendar 웹 버전과 비슷하게 공유 가능한 ICS 링크로 외부 캘린더를 추가합니다. Outlook 또는 iCloud 일정을 직접 수정하려면 **휴대폰에서 Google Calendar를 계속 사용하세요**."
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google Calendar는 Google One Premium 및 Workspace Business Standard 같은 일부 요금제에서 알림을 보냅니다. Agent-Native Calendar는 보내지 않습니다."
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendar의 코드는 맞춤 예약 질문을 지원합니다. 실제로 사용해 보지는 않았습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline 및 Essentials에는 예약 페이지가 포함되지 않습니다."
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendar는 에이전트에게 요청하면 질문을 추가하며, 예약 페이지에 표시됩니다. 링크 양식에는 이를 위한 칸이 없습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline 및 Essentials에는 예약 페이지가 포함되지 않습니다."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",

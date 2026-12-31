@@ -185,8 +185,8 @@
       "t": "**Agent-Native Mail은 Gmail에만 연결된다.** Microsoft 365 메일은 Thunderbird나 Superhuman이 필요하다."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "d885432ae24e",
-      "t": "**아직 휴대폰 앱이나 오프라인 모드는 없습니다.** 브라우저나 Agent-Native 데스크톱 앱에서 실행되므로 휴대폰에서는 Gmail을 사용하고, 인터넷 연결이 필요하다고 생각하시면 됩니다."
+      "h": "fde788870349",
+      "t": "**아직 휴대폰 앱이 없고, 오프라인에서는 열리지 않습니다.** 브라우저나 Agent-Native 데스크톱 앱에서 실행되므로 휴대폰에서는 Gmail을 사용하세요."
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
       "h": "ad7f635373a6",
@@ -261,8 +261,8 @@
       "t": "Agent-Native Mail에는 직접 탭을 만드는 분할 추가 버튼이 있습니다. Thunderbird에는 자동 그룹이 없습니다. 저장된 검색 폴더와 태그로 메일을 직접 설정한 그룹으로 나눕니다."
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "3bb5bf5e9eba",
-      "t": "Agent-Native Mail의 코드에서는 J와 K 또는 화살표 키로 대화 사이를 이동하고, E로 보관하고, R로 답장하며, Enter로 대화를 열도록 설정되어 있습니다. Thunderbird에는 필터 바 버튼을 포함한 단축키가 있지만, 키보드만으로 메일을 정리하는 방식에 중점을 둔 앱은 아닙니다."
+      "h": "9baf99584741",
+      "t": "Agent-Native Mail에서는 J와 K 또는 화살표 키로 대화를 이동하고, E로 보관하고 R로 답장합니다. Thunderbird에는 필터 바 버튼을 포함한 단축키가 있지만, 키보드만으로 메일을 정리하는 방식에 중점을 둔 앱은 아닙니다."
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",

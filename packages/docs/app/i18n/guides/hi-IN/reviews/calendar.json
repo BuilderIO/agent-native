@@ -285,8 +285,8 @@
       "t": "सिर्फ़ देखने के लिए साझा लिंक"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar का कोड साझा किए जा सकने वाले ICS लिंक से बाहरी कैलेंडर जोड़ता है, कुछ-कुछ वेब पर Google Calendar की तरह। Outlook या iCloud इवेंट में सीधे बदलाव करने के लिए **अपने फ़ोन पर Google Calendar रखें**।"
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar साझा किए जा सकने वाले ICS लिंक से बाहरी कैलेंडर जोड़ता है, कुछ-कुछ वेब पर Google Calendar की तरह। Outlook या iCloud इवेंट में सीधे बदलाव करने के लिए **अपने फ़ोन पर Google Calendar रखें**।"
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -397,8 +397,8 @@
       "t": "Google कुछ प्लान में ये रिमाइंडर भेजता है, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar इन्हें नहीं भेजता।"
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendar का कोड कस्टम बुकिंग सवालों का समर्थन करता है। हमने उन्हें लाइव आज़माया नहीं है। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है।"
+      "h": "922b93c1a710",
+      "t": "Agent-Native Calendar आपके एजेंट से कहने पर सवाल जोड़ता है, और बुकिंग पेज उसे दिखाता है। लिंक के फ़ॉर्म में इसके लिए कोई फ़ील्ड नहीं है। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है।"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
