@@ -19,7 +19,7 @@ The rule written at 12:33, before any timing, said:
 
 All four apps showed the same 14,911 rows in every round. The total above the table, `=ROUND(SUBTOTAL(109,I5:I120004),2)`, is meant to add only the rows showing. It read 1,277,873,635.14 before filtering. After filtering it read 158,864,594.7 in Excel, 158,864,594.72 in Calc and 158,864,595 in GridCraft. GenOffice Sheets still read 1,277,873,635 in all three rounds.
 
-We then decided that, because our pages count only jobs that every app completed, and an app that leaves a wrong total on screen hasn’t completed a filter. That replaces the sentence above about GenOffice. **It was decided after the scores had been seen, and it helps our own app:** counting filtering would put GridCraft 3.9 points behind GenOffice Sheets overall, and leaving it out keeps GridCraft 0.2 ahead.
+We then decided not to grade filtering, because our pages count only jobs that every app completed, and an app that leaves a wrong total on screen hasn’t completed a filter. That replaces the sentence above about GenOffice. **It was decided after the scores had been seen, and it helps our own app:** counting filtering would put GridCraft 3.9 points behind GenOffice Sheets overall, and leaving it out keeps GridCraft 0.2 ahead.
 
 ## A fault in the filter scoring, found after the scores were seen
 
