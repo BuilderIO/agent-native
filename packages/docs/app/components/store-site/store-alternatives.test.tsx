@@ -1474,6 +1474,11 @@ it.each([
     "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
   ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
+  ["granola", "Granolas Nutzungsbedingungen verbieten Benchmarks."],
+  [
+    "wispr-flow",
+    "Für eine Gesamtnote fehlen noch die Bewertung der Versionshistorie und die Auswertung der Nutzerberichte.",
+  ],
   [
     "lightroom",
     "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",

@@ -112,7 +112,7 @@ export const wisprFlow: GuideData = {
     ],
   },
   gridIntro:
-    "**All three free apps dictate on your own computer; Wispr Flow dictates in its cloud.** On an iPhone, try OpenWhispr for offline dictation without a weekly allowance. We checked features and timed dictation in Hex, Handy and OpenWhispr, but we haven’t scored their release histories or counted user reports for an overall grade.",
+    "**All three free apps dictate on your own computer; Wispr Flow dictates in its cloud.** On an iPhone, try OpenWhispr for offline dictation without a weekly allowance.",
   feedback: [
     {
       name: "Wispr Flow",
