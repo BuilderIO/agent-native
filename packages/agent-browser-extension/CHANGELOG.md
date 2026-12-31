@@ -1,5 +1,13 @@
 # @agent-native/agent-browser-extension
 
+## 0.1.396
+
+### Patch Changes
+
+- Updated dependencies [3eb33b3]
+- Updated dependencies
+  - @agent-native/core@0.249.1
+
 ## 0.1.395
 
 ### Patch Changes
@@ -2808,16 +2816,5 @@
 - Updated dependencies [c8d264d]
 - Updated dependencies [790e245]
   - @agent-native/core@0.190.0
-
-## 0.1.296
-
-### Patch Changes
-
-- Updated dependencies [debfb07]
-- Updated dependencies [d261070]
-- Updated dependencies
-- Updated dependencies [34822ca]
-- Updated dependencies [08b601f]
-  - @agent-native/core@0.189.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

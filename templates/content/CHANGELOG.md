@@ -3,6 +3,13 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-31
+
+### Fixed
+
+- Content now reports when an approved source purge is no longer available instead of returning a server error.
+- System collections now require selecting a Content space before they can be listed.
+
 ## 2026-12-25
 
 ### Fixed
@@ -1315,11 +1322,5 @@ time from the command menu (Cmd+K → "What's new").
 
 - Database Blocks fields now keep logical block identity through editing, reordering, deletion recovery, and reloads
 - Database row actions now validate exact schemas and safe retries before changing data.
-
-## 2026-08-07
-
-### Fixed
-
-- Collapsed sidebar utility buttons stay anchored at the bottom.
 
 For the full list of updates, see the [changelog folder](./changelog/).
