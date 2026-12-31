@@ -60,10 +60,13 @@ export default defineAction({
     const rawReactions = reactors[existing.id] ?? {};
     const visibility = (
       access.resource as { visibility?: "private" | "org" | "public" }
-    )?.visibility;
+    ).visibility;
     const redactIdentity = shouldRedactReviewIdentity(
       { userEmail: viewerEmail },
-      { role: access.role, visibility },
+      {
+        role: access.role,
+        ...(visibility !== undefined ? { visibility } : {}),
+      },
     );
     const reactions = redactIdentity
       ? JSON.parse(
