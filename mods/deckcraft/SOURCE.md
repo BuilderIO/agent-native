@@ -22,6 +22,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `004-web-paste-guidance.patch`
   - `005-one-screen-slide-show.patch`
   - `006-leave-warning.patch`
+  - `007-keep-unsaved.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -84,3 +85,17 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - In an ordinary browser, a started Save or Save As download now counts as
   saved, so the question stops after saving. Desktop still waits for the file.
 - Desktop, and a page that hosts the editor, keep their own question, as before.
+
+## What `007-keep-unsaved.patch` changes
+
+- Unsaved changes are kept in the browser's own storage while you work, a second
+  after you pause and at least every five seconds, and come back after a reload,
+  crash, force-quit or power cut. Pictures, sound and
+  video in the presentation come back too. Undo history doesn't.
+- Saving or closing a presentation drops its copy. Two open windows keep separate
+  copies and never bring back each other's work.
+- The leave-page question now appears only while a change isn't stored yet, or
+  can't be: storage is blocked or full, or the copy is over 256 MB.
+- Work that was brought back three times without the page staying open for ten
+  seconds is left alone, so one bad file can't stop the editor from starting.
+- Includes tests of when copies are written, and that pictures come back.

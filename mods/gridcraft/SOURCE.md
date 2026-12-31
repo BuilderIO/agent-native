@@ -26,6 +26,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `008-paste-widen-columns.patch`
   - `009-status-bar-large-dates.patch`
   - `010-leave-warning.patch`
+  - `011-keep-unsaved.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -181,3 +182,19 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   download now counts as saved, so the question stops after saving. Desktop
   still waits for the file.
 - Desktop, and a page that hosts the editor, keep their own question, as before.
+
+## What `011-keep-unsaved.patch` changes
+
+- Unsaved changes are kept in the browser's own storage while you work, a second
+  after you pause and at least every five seconds, and come back after a reload,
+  crash, force-quit or power cut. Undo history doesn't.
+- Saving or closing a workbook drops its copy. Two open windows keep separate
+  copies and never bring back each other's work.
+- The leave-page question now appears only while a change isn't stored yet, or
+  can't be: storage is blocked or full, or the copy is over 256 MB.
+- Work that was brought back three times without the page staying open for ten
+  seconds is left alone, so one bad file can't stop the editor from starting.
+- Copies use GridCraft's own format, or Excel's when the opened file holds parts
+  that only an Excel file can carry.
+- A cell still being typed in isn't kept; the leave-page question covers it.
+- Includes tests of when copies are written and of both kinds of copy.
