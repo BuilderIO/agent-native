@@ -14,6 +14,8 @@ Vikunja went first in rounds 1, 3 and 5. Todoist went first in rounds 2 and 4.
 
 We used the first frame that stayed stable for half a second, excluding that half-second check. After each job we reloaded and checked every title, date and completion state. These five pairs replace an earlier set whose import and completion endpoints differed between apps. The December 26 local test with 3,000 tasks is separate.
 
+Todoist’s import time includes reading the chosen CSV file. A separate check on December 30, not counted, put that read at 1.4 ms at most over 10 tries, on a blank page in headless Chrome on a Mac with an M4 Max chip, not the M5 Pro used here.
+
 ## Time in milliseconds
 
 | App and job             |        1 |        2 |        3 |        4 |        5 |   Median |
