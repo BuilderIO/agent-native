@@ -157,14 +157,32 @@ describe("crawl-design-reference", () => {
 
     await expect(
       crawlDesignReference.run({ url: "https://private.example.com" }),
-    ).rejects.toThrow("Private or internal");
+    ).rejects.toMatchObject({
+      message: expect.stringContaining("Private or internal"),
+      statusCode: 400,
+    });
+    expect(ssrfSafeFetch).not.toHaveBeenCalled();
+  });
+
+  it("rejects non-HTTP URLs as client errors", async () => {
+    await expect(
+      crawlDesignReference.run({ url: "ftp://example.com" }),
+    ).rejects.toMatchObject({
+      message: expect.stringContaining("public HTTP or HTTPS"),
+      statusCode: 400,
+    });
+    expect(isBlockedExtensionUrlWithDns).not.toHaveBeenCalled();
     expect(ssrfSafeFetch).not.toHaveBeenCalled();
   });
 
   it("rejects credential-bearing URLs before calling the extraction service", async () => {
     await expect(
       crawlDesignReference.run({ url: "https://user:secret@example.com" }),
-    ).rejects.toThrow("embedded credentials");
+    ).rejects.toMatchObject({
+      message: expect.stringContaining("embedded credentials"),
+      statusCode: 400,
+    });
+    expect(isBlockedExtensionUrlWithDns).not.toHaveBeenCalled();
     expect(ssrfSafeFetch).not.toHaveBeenCalled();
   });
 });

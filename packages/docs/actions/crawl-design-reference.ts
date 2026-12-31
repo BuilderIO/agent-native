@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   isBlockedExtensionUrlWithDns,
   ssrfSafeFetch,
@@ -127,7 +127,9 @@ function normalizedColor(value: string | null | undefined) {
 
 async function extractDesignReference(url: URL) {
   if (await isBlockedExtensionUrlWithDns(url.href)) {
-    throw new Error("Private or internal website URLs are not supported.");
+    fail("Private or internal website URLs are not supported.", {
+      statusCode: 400,
+    });
   }
   const endpoint = new URL("https://freedesign.md/api/extract");
   endpoint.searchParams.set("url", url.href);
@@ -201,10 +203,12 @@ export default defineAction({
   run: async ({ url }) => {
     const parsedUrl = new URL(url);
     if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      throw new Error("Enter a public HTTP or HTTPS URL.");
+      fail("Enter a public HTTP or HTTPS URL.", { statusCode: 400 });
     }
     if (parsedUrl.username || parsedUrl.password) {
-      throw new Error("URLs with embedded credentials are not supported.");
+      fail("URLs with embedded credentials are not supported.", {
+        statusCode: 400,
+      });
     }
 
     const extracted = await extractDesignReference(parsedUrl);
