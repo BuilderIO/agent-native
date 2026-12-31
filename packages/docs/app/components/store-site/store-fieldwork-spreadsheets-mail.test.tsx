@@ -55,8 +55,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
   expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(3.712, 2);
   // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
-  // oracle-change: All four apps were retimed on December 30.
-  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.09, 3);
+  // oracle-change: A second December 30 run replaces the morning one.
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(41.666, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");

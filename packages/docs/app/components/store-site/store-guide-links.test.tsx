@@ -30,6 +30,7 @@ it.each(DOCS_LOCALES)(
     let phoneCredits = 0;
     let notionHtml = "";
     let cadHtml = "";
+    const filterPages: { html: string; times: string[] }[] = [];
     let docsHtml = "";
     let sheetsHtml = "";
     let photocraftHtml = "";
@@ -76,6 +77,14 @@ it.each(DOCS_LOCALES)(
             ?.match(/Super Productivity \(MIT\)/g)?.length ?? 0;
       }
       if (path.endsWith("/alternatives/autocad/")) cadHtml = html;
+      // The GridCraft review compares only Excel and GridCraft.
+      if (path.endsWith("/alternatives/excel/"))
+        filterPages.push({
+          html,
+          times: ["0.80 s", "0.50 s", "2.58 s", "0.23 s"],
+        });
+      if (path.endsWith("/reviews/gridcraft/"))
+        filterPages.push({ html, times: ["0.80 s", "2.58 s"] });
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
@@ -136,6 +145,14 @@ it.each(DOCS_LOCALES)(
       figcraft: 4,
     });
     expect(openingErrors).toEqual([]);
+    // Filtering isn’t graded, so its times must still be listed on the page.
+    expect(filterPages).toHaveLength(2);
+    const filterShown = locale === "en-US" ? filterPages : [];
+    expect(
+      filterShown.flatMap(({ html, times }) =>
+        ["(not graded)", ...times].filter((shown) => !html.includes(shown)),
+      ),
+    ).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");
@@ -150,7 +167,7 @@ it.each(DOCS_LOCALES)(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
     // oracle-change: GridCraft was retimed with the other spreadsheet apps on December 30.
-    expect(row("gridcraft")).toContain(" · D · 41.6/100");
+    expect(row("gridcraft")).toContain(" · D · 41/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );

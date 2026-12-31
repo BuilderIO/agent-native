@@ -85,7 +85,6 @@ describe("notes on speed tests we’re timing again", () => {
       "Google Sheets": "spreadsheet",
       "LibreOffice Calc": "spreadsheet",
       "Univer Sheets": "spreadsheet",
-      GridCraft: "retest",
     });
     expect(noted("google-photos")).toMatchObject({
       "Google Photos": "photos",
@@ -108,16 +107,8 @@ describe("notes on speed tests we’re timing again", () => {
       "Open Slide": "slides",
       DeckCraft: "slides",
     });
-    // oracle-change: The opening, pasting and saving test is being timed again.
-    expect(noted("excel")).toEqual({
-      ...retest(
-        "Microsoft Excel",
-        "LibreOffice Calc",
-        "GridCraft",
-        "GenOffice Sheets",
-      ),
-      "Univer Sheets": "spreadsheet",
-    });
+    // oracle-change: The December 30 retiming of the four spreadsheet apps is published.
+    expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
   });
 
   it("says each note once under the table’s text edition", () => {

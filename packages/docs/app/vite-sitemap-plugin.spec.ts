@@ -242,8 +242,9 @@ describe("docs agent web generation", () => {
     // oracle-change: Calc was retimed with Excel, GridCraft and GenOffice Sheets on December 28.
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
     // oracle-change: The December 30 retest (#12816) moved LibreOffice Calc from D 16.5 to C 53.
+    // oracle-change: The second December 30 run moved it to C 56.6.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
-      /; Performance · C · 53\/100/,
+      /; Performance · C · 56\.6\/100/,
     );
     // oracle-change: Zen keeps its score with the revised Arc timing caveat.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
