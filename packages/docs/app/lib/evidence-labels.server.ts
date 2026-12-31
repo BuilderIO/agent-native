@@ -1,6 +1,4 @@
-import {
-  notEnoughReviews,
-} from "../components/store-site/store-community-data";
+import { notEnoughReviews } from "../components/store-site/store-community-data";
 import { options } from "../components/store-site/store-comparison-sources";
 import translations from "../components/store-site/store-evidence-labels.json";
 import { fileNotesFor } from "../components/store-site/store-file-results";

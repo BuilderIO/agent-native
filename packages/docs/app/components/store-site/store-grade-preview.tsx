@@ -935,13 +935,7 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
   );
 }
 
-function GradeNote({
-  note,
-  slug,
-}: {
-  note: string;
-  slug: string | undefined;
-}) {
+function GradeNote({ note, slug }: { note: string; slug: string | undefined }) {
   const { t, english } = usePreviewLocale();
   let text = useEvidenceLabel()(note);
   if (!english) {
