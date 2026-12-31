@@ -106,7 +106,7 @@ export function trustedDeploymentS3Origin(
  * same endpoint with its own keys doesn't count, so it can't reach that
  * endpoint on a private network or send its keys over plain HTTP.
  */
-function usesDeploymentS3Keys(config: S3ClientConfig): boolean {
+export function usesDeploymentS3Keys(config: S3ClientConfig): boolean {
   const envAccessKeyId =
     cleanValue(readDeployCredentialEnv("S3_ACCESS_KEY_ID")) ??
     cleanValue(readDeployCredentialEnv("R2_ACCESS_KEY_ID"));

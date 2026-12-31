@@ -388,6 +388,20 @@ describe("file storage settings", () => {
     ).rejects.toMatchObject({ details: { field: "endpoint" } });
   });
 
+  it("rejects a private public URL before verifying or saving the bucket", async () => {
+    for (const publicBaseUrl of [
+      "https://127.0.0.1:8443",
+      "https://localhost:9000",
+      "http://169.254.169.254",
+    ]) {
+      await expect(
+        saveFileStorage(ctx, { ...complete, publicBaseUrl }),
+      ).rejects.toMatchObject({ details: { field: "publicBaseUrl" } });
+    }
+    expect(signedS3Request).not.toHaveBeenCalled();
+    expect(store.size).toBe(0);
+  });
+
   it("refuses members with a clear error and shows them no saved values", async () => {
     await saveFileStorage(ctx, complete);
     roleRef.role = "member";

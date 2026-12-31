@@ -9,6 +9,7 @@
  */
 
 import { fail, type ActionRunContext } from "../action.js";
+import { isBlockedExtensionUrl } from "../extensions/url-safety.js";
 import { AppSecretDecryptionError } from "../secrets/errors.js";
 import {
   deleteAppSecret,
@@ -472,8 +473,15 @@ export async function saveFileStorage(
   }
   if (writes.has("endpoint"))
     assertHttpUrl(writes.get("endpoint")!, "endpoint");
-  if (writes.has("publicBaseUrl")) {
-    assertHttpUrl(writes.get("publicBaseUrl")!, "publicBaseUrl");
+  const publicBaseUrl = next.publicBaseUrl;
+  if (publicBaseUrl) {
+    assertHttpUrl(publicBaseUrl, "publicBaseUrl");
+    if (isBlockedExtensionUrl(publicBaseUrl)) {
+      invalid(
+        "Public URL must be a publicly reachable http(s) address.",
+        "publicBaseUrl",
+      );
+    }
   }
   const bucket = writes.get("bucket");
   if (bucket && !BUCKET_NAME.test(bucket)) {
