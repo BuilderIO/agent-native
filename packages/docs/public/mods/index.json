@@ -646,6 +646,10 @@
         {
           "file": "001-save-mailbox-web.patch",
           "digest": "18357efbd34b020e90733bab6a632228cad5f7b2e1c959a491ccc9fbaa2a7b08"
+        },
+        {
+          "file": "002-account-identity.patch",
+          "digest": "89864bf19617c3ae3c09de9f1452cca19b1075bc84affb06dec3129a4e5f5dfb"
         }
       ]
     },

@@ -12,7 +12,7 @@ MailCraft is dual-licensed under the MIT License or the Apache License, Version
 - Upstream app: https://github.com/UCSLabs/mailcraft
 - Pinned release: `v0.19.0`
 - Pinned revision: `04be4d35179ec6f015729dfd952b5d5ad43f08c3`
-- Base patch: `001-save-mailbox-web.patch`
+- Base patches: `001-save-mailbox-web.patch`, `002-account-identity.patch`
 
 ## What `001-save-mailbox-web.patch` changes
 
@@ -43,3 +43,9 @@ MailCraft is dual-licensed under the MIT License or the Apache License, Version
   download, draft-save failure and download failure status handling without
   content/path leakage, and unchanged native/script `file.saveAs` refusal
   without `path`.
+
+## What `002-account-identity.patch` changes
+
+Add Account leaves the sender name empty unless the new account supplies one.
+The account card then shows the email address and takes avatar initials from
+its local part. A typed or provider-supplied name still takes precedence.
