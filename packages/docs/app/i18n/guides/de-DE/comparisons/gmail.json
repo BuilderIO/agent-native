@@ -273,16 +273,16 @@
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
+      "h": "d6b83a0fdc10",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Die Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "Die Gmail-App fürs Smartphone bietet eine Ansicht für alle Posteingänge. Am Computer wechseln Sie zwischen Konten. Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang zusammen. Im Modus „Unified Folders“ fasst Thunderbird Konten in einer Liste zusammen."
+      "h": "b8ef752d205f",
+      "t": "Die Gmail-App fürs Smartphone bietet eine Ansicht für alle Posteingänge. Am Computer wechseln Sie zwischen Konten. Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an. Im Modus „Unified Folders“ fasst Thunderbird Konten in einer Liste zusammen."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "Gmail sucht nach Absender, Betreffzeile und Wörtern in Nachrichten. Agent-Native Mail durchsucht alle verbundenen Posteingänge mit einer einzigen Suchanfrage. Thunderbird filtert den geöffneten Ordner nach Absender, Empfängern, Betreff oder Nachrichtentext. Dieselbe Suche kann auf alle Ordner ausgeweitet werden."
+      "h": "7a62095e6f19",
+      "t": "Gmail sucht nach Absender, Betreffzeile und Wörtern in Nachrichten. Agent-Native Mail durchsucht das Konto, das Sie gerade ansehen. Thunderbird filtert den geöffneten Ordner nach Absender, Empfängern, Betreff oder Nachrichtentext. Dieselbe Suche kann auf alle Ordner ausgeweitet werden."
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail sendet eine Nachricht später zu einem von Ihnen gewählten Zeitpunkt. Thunderbirds „Send Later“ speichert eine Nachricht zum späteren Senden, statt sie sofort zu verschicken. In der integrierten App haben wir keine Option gefunden, einen Zeitpunkt auszuwählen."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "Gmail funktioniert in Chrome offline, sobald Sie diese Funktion aktivieren. Agent-Native Mail benötigt eine Verbindung. Einen Offline-Modus haben wir dort nicht gefunden. Thunderbird kann offline gestartet werden und speichert Kopien Ihrer E-Mails auf dem Computer."
+      "h": "a2a3f96cf2b4",
+      "t": "Gmail funktioniert in Chrome offline, sobald Sie diese Funktion aktivieren. Mit bereits geöffnetem Agent-Native Mail haben wir ohne Verbindung heruntergeladene E-Mails gelesen und eine Nachricht als erledigt markiert, und die Änderung wurde nach dem Wiederverbinden synchronisiert. Ohne Verbindung ließ es sich nicht neu öffnen. Thunderbird kann offline gestartet werden und speichert Kopien Ihrer E-Mails auf dem Computer."
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "Nicht getestet"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**Sie brauchen eine Verbindung.** Agent-Native Mail hat keinen eigenen Offline-Modus und keine eigene Handy-App."
+      "h": "a40432b6b415",
+      "t": "**Offline lässt es sich nicht öffnen.** Ein bereits geöffneter Tab kann heruntergeladene E-Mails weiterhin lesen, aber Agent-Native Mail hat keine eigene Handy-App."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",

@@ -709,8 +709,8 @@
       "t": "Mes composants Figma fonctionneront-ils encore ?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**OpenPencil a conservé le bon rendu du design plus souvent que FigCraft lorsque nous l’avons rouvert dans Figma.** Des parties de composants pouvaient tout de même changer. FigCraft a également supprimé les commentaires et les remplissages à motifs. Agent-Native Design a ouvert les 21 designs Figma que nous avons essayés avec le texte des titres intact, même si nous n’avons pas vérifié leur rendu."
+      "h": "c427bdccf921",
+      "t": "**OpenPencil a conservé le bon rendu du design plus souvent que FigCraft lorsque nous l’avons rouvert dans Figma.** Des parties de composants pouvaient tout de même changer. FigCraft a également supprimé les commentaires et les remplissages à motifs. Agent-Native Design a ouvert les 21 designs Figma que nous avons essayés avec le texte des titres intact, même si nous n’avons pas vérifié leur rendu. Tout n’est pas passé : Design a ignoré 10 écrans très complexes et certaines images, et l’un des 21 designs est apparu en grande partie vide."
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",

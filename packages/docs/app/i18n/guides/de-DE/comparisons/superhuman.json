@@ -173,12 +173,12 @@
       "t": "Hier geht es um die neuere Web-App, getrennt von der älteren Open-Source-Version: **eine frühe Alpha-Version zum Ausprobieren neben Superhuman, noch kein Ersatz**."
     },
     "alt:superhuman:app:mail.rev.good[0]": {
-      "h": "83b5e77c3bf5",
-      "t": "**Sie können es parallel zu Superhuman ausprobieren.** Beide verbinden sich mit Gmail. Agent-Native Mail bündelt mehrere Gmail-Konten in einem Posteingang, sodass Sie sich nicht gleich entscheiden müssen."
+      "h": "dbbc3ff1f293",
+      "t": "**Sie können es parallel zu Superhuman ausprobieren.** Beide verbinden sich mit Gmail, sodass Sie sich nicht am ersten Tag entscheiden müssen."
     },
     "alt:superhuman:app:mail.rev.good[1]": {
-      "h": "7dbd81848516",
-      "t": "**Sie können E-Mails mit der Tastatur sortieren.** Im Code sind J und K oder die Pfeiltasten zum Wechseln zwischen Unterhaltungen, E zum Archivieren und R zum Antworten belegt."
+      "h": "d5dc1e3e37a2",
+      "t": "**Sie können E-Mails mit der Tastatur sortieren.** Mit J und K oder den Pfeiltasten wechseln Sie zwischen Unterhaltungen, E archiviert und R antwortet."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
       "h": "430aa631c26a",
@@ -249,12 +249,12 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose Desktop-App mit Offline-Zugriff möchten, mehrere Konten in einem Posteingang bündeln oder Microsoft 365 verbinden müssen.\n\n**Probieren Sie Agent-Native Mail parallel zu Ihrer aktuellen App aus**, wenn Sie Gmail verwenden und im Browser E-Mails per Tastatur sortieren, geteilte Tabs, eine Schlummerfunktion und KI-Zusammenfassungen nutzen möchten, ohne monatlich zu zahlen.\n\n**Bleiben Sie bei Superhuman**, wenn Sie auf die Geschwindigkeit, Erinnerungen für Nachfassaktionen, Lesebestätigungen oder die Unterstützung für iPhone und Offline-Zugriff an einem Ort angewiesen sind."
     },
     "cmp:superhuman:method": {
-      "h": "d228e77476de",
-      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Am 30. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Am 28. Dezember haben wir acht Beispielnachrichten in Superhuman verwendet, um die Suche, Tastenkombinationen, Labels und eine Erinnerung bei ausbleibender Antwort zu prüfen. Wir haben eine Textdatei an einen Entwurf angehängt und diesen ohne Senden verworfen. Für die übrigen Funktionen haben wir Superhumans Hilfe- und Tarifseiten verwendet. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben seinen öffentlichen Code in templates/mail, seinen Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Unter Linux haben wir außerdem das Blockieren von Absendern mit einem lokalen Gmail-Ersatz getestet und zwei Newsletter in Thunderbird 162.0 geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Für diese frühere Fotositzung haben wir kein Live-Konto verwendet. Im späteren Linux-Test kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Die Zustellung von Anhängen haben wir nicht geprüft."
+      "h": "71985194bba4",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Am 30. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Am 28. Dezember haben wir acht Beispielnachrichten in Superhuman verwendet, um die Suche, Tastenkombinationen, Labels und eine Erinnerung bei ausbleibender Antwort zu prüfen. Wir haben eine Textdatei an einen Entwurf angehängt und diesen ohne Senden verworfen. Für die übrigen Funktionen haben wir Superhumans Hilfe- und Tarifseiten verwendet. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben am 30. Dezember 2026 die gehostete App, ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Unter Linux haben wir außerdem zwei Newsletter in Thunderbird 162.0 geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Für diese frühere Fotositzung haben wir kein Live-Konto verwendet. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Die Zustellung von Anhängen haben wir nicht geprüft."
     },
     "cmp:superhuman:row:accounts.note": {
-      "h": "0e247720e8b3",
-      "t": "Der Modus „Unified Folders“ von Thunderbird führt Konten in einer gemeinsamen Liste zusammen. Agent-Native Mail bündelt mehrere Gmail-Konten in einem Posteingang. Superhuman unterstützt mehrere Konten, aber im November 2025 schrieb der Community-Leiter, dass kein gemeinsamer Posteingang geplant sei."
+      "h": "1f2a033d6b47",
+      "t": "Der Modus „Unified Folders“ von Thunderbird führt Konten in einer gemeinsamen Liste zusammen. Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an. Superhuman unterstützt mehrere Konten, aber im November 2025 schrieb der Community-Leiter, dass kein gemeinsamer Posteingang geplant sei."
     },
     "cmp:superhuman:row:split.note": {
       "h": "b1189f6c0d58",
@@ -281,16 +281,16 @@
       "t": "Agent-Native Mail sortiert E-Mails automatisch anhand von Regeln, die Sie in einfachen Worten beschreiben, auch durch Archivieren. Thunderbirds Filter können neue E-Mails beim Eintreffen in Ordner einsortieren."
     },
     "cmp:superhuman:row:offline.note": {
-      "h": "a7a45087d3d6",
-      "t": "Agent-Native Mail benötigt eine Verbindung. Einen Offline-Modus haben wir dort nicht gefunden. Thunderbird lässt sich offline starten und speichert Kopien Ihrer E-Mails auf dem Computer."
+      "h": "b8bc07c02e11",
+      "t": "Mit bereits geöffnetem Agent-Native Mail haben wir ohne Verbindung heruntergeladene E-Mails gelesen und eine Nachricht als erledigt markiert, und die Änderung wurde nach dem Wiederverbinden synchronisiert. Ohne Verbindung ließ es sich nicht neu öffnen. Thunderbird lässt sich offline starten und speichert Kopien Ihrer E-Mails auf dem Computer."
     },
     "cmp:superhuman:row:snippets.note": {
       "h": "2c81428c9b84",
       "t": "Agent-Native Mail bietet Textbausteine, die Sie in jede Antwort einfügen können. In Thunderbird können Sie eine Nachricht als Vorlage speichern und mit dieser Vorlage antworten. Dabei wird eine ganze Nachricht wiederverwendet, kein Textbaustein, den Sie in eine beliebige Antwort einfügen."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "e1473f65adb5",
-      "t": "Agent-Native Mail bietet bei Mailinglisten eine Abmelden-Funktion. Mit einem simulierten Gmail-Konto unter Linux haben wir einen Absender über „Spam melden & Absender blockieren“ blockiert. Thunderbird zeigte bei keinem der beiden von uns getesteten Newsletter eine Abmeldeschaltfläche an. Sie können einen Absender mit einem Filter blockieren."
+      "h": "b8c2dec9350f",
+      "t": "Agent-Native Mail bietet bei Mailinglisten eine Abmelden-Funktion. In den Einstellungen wird eine Liste blockierter Absender geführt. Thunderbird zeigte bei keinem der beiden von uns getesteten Newsletter eine Abmeldeschaltfläche an. Sie können einen Absender mit einem Filter blockieren."
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -301,16 +301,16 @@
       "t": "Superhuman erfordert den Business-Tarif. In Agent-Native Mail können Sie dem Agenten Fragen zu Ihren E-Mails stellen. In Thunderbird haben wir keine integrierte Möglichkeit gefunden, Fragen zu Ihren E-Mails zu stellen."
     },
     "cmp:superhuman:row:auto-drafts.note": {
-      "h": "7e43d55deaff",
-      "t": "Superhuman erfordert den Business-Tarif. In Agent-Native Mail kann der Agent auf Ihre Anfrage Antwortentwürfe erstellen. Entwürfe, die schon vor dem Öffnen einer Nachricht bereitstehen, haben wir nicht gefunden. In Thunderbird haben wir keine integrierte Funktion gefunden, die Antworten erstellt, bevor Sie darum bitten."
+      "h": "aec9bf5f3f65",
+      "t": "Superhuman erfordert den Business-Tarif. Agent-Native Mail entwirft Antworten, wenn Sie seinen Agenten darum bitten, und hat eine Einstellung, um sie im Voraus zu entwerfen. Wir haben noch nicht gesehen, dass es von selbst einen Entwurf erstellt. In Thunderbird haben wir keine integrierte Funktion gefunden, die Antworten erstellt, bevor Sie darum bitten."
     },
     "cmp:superhuman:row:opens.note": {
       "h": "0ed05ab655b4",
       "t": "Agent-Native Mail kann Öffnungen und Klicks bei von Ihnen gesendeten E-Mails erfassen, wenn Sie das Tracking einschalten. Standardmäßig ist es ausgeschaltet. Thunderbird kann für jede Nachricht eine Lesebestätigung anfordern. Ob eine zurückkommt, hängt jedoch davon ab, ob die Mail-App der anderen Person eine sendet."
     },
     "cmp:superhuman:row:share.note": {
-      "h": "9c36a83e6bd3",
-      "t": "Agent-Native Mail kann einen Link zu einer Unterhaltung kopieren. Eine Kommentarfunktion haben wir dort nicht gefunden. Thunderbird kann einen Link zu einer Nachricht kopieren. Dieser öffnet sich jedoch in einer Mail-App und nicht auf einer Webseite, und niemand kann die Nachricht kommentieren."
+      "h": "753fdb4e57bb",
+      "t": "Agent-Native Mail teilt eine Unterhaltung per Link, und wer den Link hat, kann kommentieren. Thunderbird kann einen Link zu einer Nachricht kopieren. Dieser öffnet sich jedoch in einer Mail-App und nicht auf einer Webseite, und niemand kann die Nachricht kommentieren."
     },
     "cmp:superhuman:row:gmail.note": {
       "h": "d25fa1e5796a",
@@ -501,8 +501,8 @@
       "t": "Thunderbirds Desktop-Texte"
     },
     "alt:superhuman:app:mail.rev.good[2]": {
-      "h": "f3cab14ac746",
-      "t": "**Benutzerdefinierte geteilte Tabs, Schlummerfunktion, späteres Senden und Textbausteine sind integriert.** Außerdem können Sie E-Mails mit Regeln in einfachem Englisch ablegen und den Agenten bitten, lange Unterhaltungen zusammenzufassen oder kontenübergreifend zu suchen."
+      "h": "f544e073bbd5",
+      "t": "**Benutzerdefinierte geteilte Tabs, Schlummerfunktion, späteres Senden und Textbausteine sind integriert.** Sie können E-Mails auch mit Regeln in normaler Sprache ablegen und den Agenten bitten, lange Threads zusammenzufassen oder Ihre E-Mails zu durchsuchen."
     },
     "alt:superhuman:app:mail.rev.bad[2]": {
       "h": "bd494a12f4db",
@@ -537,8 +537,8 @@
       "t": "Welche App bündelt mehrere Konten in einem Posteingang?"
     },
     "cmp:superhuman:qa[5][1]": {
-      "h": "6a513ce5f443",
-      "t": "**Das können sowohl Thunderbird als auch Agent-Native Mail.** Thunderbirds Unified Folders führt Konten in einer Liste zusammen, und Agent-Native Mail bündelt mehrere Gmail-Konten. Superhuman verbindet mehrere Konten, aber der Community-Leiter schrieb, dass es keine Pläne für einen einheitlichen Posteingang gebe."
+      "h": "276d0c63b474",
+      "t": "**Thunderbird kann das.** Seine gemeinsamen Ordner fassen Konten in einer Liste zusammen. Agent-Native Mail und Superhuman verbinden sich mit mehreren Konten, zeigen aber immer nur eines an, und Superhumans Community-Leiter schrieb, dass kein gemeinsamer Posteingang geplant ist."
     },
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",

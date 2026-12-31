@@ -13,8 +13,8 @@
       "t": "Ein kostenloser E-Mail-Client für Gmail"
     },
     "rev:mail:reason": {
-      "h": "d41da20391a9",
-      "t": "Wir entwickeln Agent-Native Mail, einen kostenlosen Posteingang, der mehrere Gmail-Konten in einer tastaturorientierten Liste zusammenführt, die du auf einmal durchsuchen kannst. **Behalte Gmail daneben für Handy-Benachrichtigungen und Offline-Mail.**"
+      "h": "96aaf998f2a3",
+      "t": "Wir stellen Agent-Native Mail her, ein kostenloses, auf die Tastatur ausgerichtetes Postfach, das Ihre Gmail-Konten einzeln anzeigt. **Behalten Sie Gmail daneben für Benachrichtigungen auf dem Handy und zum Öffnen von E-Mails ohne Verbindung.**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -37,24 +37,24 @@
       "t": "Funktionen"
     },
     "rev:mail:tradeoff": {
-      "h": "95dbe8a89cf4",
-      "t": "**Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang auf deinem Computer zusammen.** In Gmail auf einem Computer wechselst du zwischen Konten, während die Handy-App von Gmail bereits eine Ansicht namens All inboxes hat.\n\n**Du verzichtest auf Gmails Offline-Modus in Chrome und in seinen Handy-Apps.** Beide Apps öffnen dasselbe Gmail-Postfach, sodass du Agent-Native Mail ausprobieren kannst, ohne deine Adresse zu wechseln."
+      "h": "8b3403b34360",
+      "t": "**Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an.** Auch in Gmail am Computer wechseln Sie zwischen Konten, während die Gmail-App auf dem Handy bereits eine Ansicht „Alle Posteingänge“ hat. **Sie verzichten auf die Handy-Apps von Gmail, und Mail funktioniert offline nur in einem bereits geöffneten Tab.** Beide Apps öffnen dasselbe Gmail-Postfach, sodass du Agent-Native Mail ausprobieren kannst, ohne deine Adresse zu wechseln."
     },
     "rev:mail:takeaway": {
       "h": "b0ec1a8a5cc5",
       "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer mehrere Gmail-Konten jonglierst** und eine Sichtung über die Tastatur sowie eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
     },
     "rev:mail:feedback": {
-      "h": "1720b37a0859",
-      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Website. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nUnter Linux kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Eine Suche lieferte Treffer aus beiden Testkonten. Wir haben nicht geprüft, wie Mail Ergebnisse über Live-Gmail-Konten hinweg sortiert. Die Kompatibilitätsbewertung deckt das Öffnen gespeicherter .eml- und .mbox-Dateien ab. Wir haben nicht getestet, ob Gmail-Regeln, Signaturen oder Einstellungen übernommen werden. Wir haben die abgebildeten Mods (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane) nicht getestet. Die Funktionsbeschreibungen für Gmail stammen von Googles Hilfeseiten."
+      "h": "e1239ccc0e44",
+      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Website. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nDie Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Die Kompatibilitätsbewertung deckt das Öffnen gespeicherter .eml- und .mbox-Dateien ab. Wir haben nicht getestet, ob Gmail-Regeln, Signaturen oder Einstellungen übernommen werden. Wir haben die abgebildeten Mods (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane) nicht getestet. Die Funktionsbeschreibungen für Gmail stammen von Googles Hilfeseiten."
     },
     "rev:mail:desc": {
-      "h": "a3f43285b355",
-      "t": "Agent-Native Mail führt mehrere Gmail-Konten in einem tastaturorientierten Posteingang zusammen. Sieh dir an, was die App neben Gmail leistet."
+      "h": "1df55f1dea89",
+      "t": "Agent-Native Mail ist ein auf die Tastatur ausgerichtetes Postfach für Ihre Gmail-Konten. Sieh dir an, was die App neben Gmail leistet."
     },
     "rev:mail:v.intro": {
-      "h": "923274ca1ed6",
-      "t": "**Agent-Native Mail** bringt deine Gmail-Konten auf deinem Computer zusammen. Für Handy-Benachrichtigungen brauchst du weiterhin Gmail."
+      "h": "379c84f6c318",
+      "t": "Mit **Agent-Native Mail** arbeiten Sie Ihre Gmail-Konten nacheinander per Tastatur ab. Für Handy-Benachrichtigungen brauchst du weiterhin Gmail."
     },
     "rev:mail:v.good[0]": {
       "h": "eaa71d40f8fc",
@@ -89,8 +89,8 @@
       "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Ausrollung abgeschlossen war."
     },
     "rev:mail:method[1][0]": {
-      "h": "bc450fcd2257",
-      "t": "Wir haben den Produkteintrag, den Vorlagencode und Screenshots geprüft. Unter Linux kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Eine Suche lieferte Treffer aus beiden Testkonten. Wir haben nicht geprüft, wie Mail Ergebnisse über Live-Gmail-Konten hinweg sortiert. Wir haben die abgebildeten Mods nicht getestet."
+      "h": "7df7e4428b8a",
+      "t": "Wir haben den Produkteintrag, Screenshots und am 30. Dezember 2026 die gehostete App geprüft. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Wir haben die abgebildeten Mods nicht getestet."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -149,12 +149,12 @@
       "t": "Verbindet sich nur mit Gmail, nicht mit Outlook, iCloud oder Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "53fb71a5127c",
-      "t": "Zwei simulierte Konten"
+      "h": "56e4b18baf5d",
+      "t": "Jeweils eines"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e560484ef1fd",
-      "t": "**Mehrere Konten in einer Liste lesen.** Unter Linux kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Eine Suche lieferte Treffer aus beiden Testkonten. Wir haben nicht geprüft, wie Mail Ergebnisse über Live-Gmail-Konten hinweg sortiert."
+      "h": "7ec192e16632",
+      "t": "**Zwischen Konten wechseln.** Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -313,12 +313,12 @@
       "t": "Nicht getestet"
     },
     "rev:mail:note:accounts": {
-      "h": "ad54038895af",
-      "t": "Die Smartphone-App von Gmail hat eine Ansicht \"Alle Posteingänge\". Auf einem Computer wechselst du zwischen Konten. Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang zusammen."
+      "h": "cbdc5c6bd18d",
+      "t": "Die Smartphone-App von Gmail hat eine Ansicht \"Alle Posteingänge\". Auf einem Computer wechselst du zwischen Konten. Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an."
     },
     "rev:mail:note:search-mail": {
-      "h": "26badea885a8",
-      "t": "Gmail durchsucht nach Absender, nach Betreffzeile und nach Wörtern in Nachrichten. Agent-Native Mail durchsucht jeden verbundenen Posteingang mit einer einzigen Abfrage unter Verwendung der Gmail-Suchsyntax und kann auf ein Konto filtern oder eine Suche speichern."
+      "h": "06474ef7b879",
+      "t": "Gmail durchsucht nach Absender, nach Betreffzeile und nach Wörtern in Nachrichten. Agent-Native Mail durchsucht das Konto, das Sie gerade ansehen, mit der Suchsyntax von Gmail und kann eine Suche speichern."
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -381,8 +381,8 @@
       "t": "Kann ich mehrere Gmail-Konten gleichzeitig durchsuchen?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "bcaf13a1d7ce",
-      "t": "**In der Dokumentation von Mail heißt es, eine Suche decke jedes verbundene Gmail-Konto ab.** Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen.\n\nEine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben. Außerdem fanden wir bei einer Suche auf einem lokalen Server Treffer aus zwei simulierten Konten."
+      "h": "92833a60da46",
+      "t": "**Nicht in einer einzigen Suche.** Mail durchsucht das Konto, das Sie gerade ansehen; für ein anderes wechseln Sie das Konto. Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen.\n\nEine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",

@@ -163,9 +163,9 @@ export const superhumanAlternatives: AlternativesGuide = {
         intro:
           "This covers the newer web app, separate from the older open-source version: **an early alpha to try beside Superhuman, not yet a replacement**.",
         good: [
-          "**You can try it beside Superhuman.** Both connect to Gmail, and Agent-Native Mail brings multiple Gmail accounts into one inbox, so you don’t have to choose on day one.",
-          "**You can triage mail from the keyboard.** Its code binds J and K or the arrow keys to move through conversations, E to archive and R to reply.",
-          "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search across accounts.",
+          "**You can try it beside Superhuman.** Both connect to Gmail, so you don’t have to choose on day one.",
+          "**You can triage mail from the keyboard.** J and K or the arrow keys move through conversations, E archives and R replies.",
+          "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search your mail.",
         ],
         bad: [
           "**Agent-Native Mail connects only to Gmail.** Microsoft 365 mail needs Thunderbird or Superhuman.",
@@ -179,11 +179,11 @@ export const superhumanAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Agent-Native Mail’s inbox keyboard shortcuts",
-                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
+                "https://mail.agent-native.com/",
               ],
               [
                 "Agent-Native Mail’s thread keyboard shortcuts",
-                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
+                "https://mail.agent-native.com/",
               ],
             ],
           },

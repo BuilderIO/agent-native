@@ -173,12 +173,12 @@
       "t": "이 글은 구형 오픈 소스 버전과 별개인 최신 웹 앱을 다룹니다. **Superhuman과 함께 써 볼 수 있는 초기 알파 버전이며, 아직 대체 앱으로 쓰기에는 이릅니다**."
     },
     "alt:superhuman:app:mail.rev.good[0]": {
-      "h": "83b5e77c3bf5",
-      "t": "**Superhuman과 함께 사용해 볼 수 있습니다.** 둘 다 Gmail에 연결되고, Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함에 모아 주므로 처음부터 하나만 선택하지 않아도 됩니다."
+      "h": "dbbc3ff1f293",
+      "t": "**Superhuman과 함께 사용해 볼 수 있습니다.** 둘 다 Gmail에 연결되므로 첫날에 하나를 고를 필요가 없습니다."
     },
     "alt:superhuman:app:mail.rev.good[1]": {
-      "h": "7dbd81848516",
-      "t": "**키보드로 메일을 분류할 수 있습니다.** 코드에서 J와 K 또는 화살표 키로 대화 사이를 이동하고, E로 보관하며, R로 답장하도록 설정되어 있습니다."
+      "h": "d5dc1e3e37a2",
+      "t": "**키보드로 메일을 분류할 수 있습니다.** J와 K 또는 화살표 키로 대화를 이동하고, E로 보관하고 R로 답장합니다."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
       "h": "430aa631c26a",
@@ -249,12 +249,12 @@
       "t": "무료 데스크톱 앱으로 오프라인에서도 사용하고 싶거나, 여러 계정을 하나의 받은편지함에 모으고 싶거나, Microsoft 365에 연결해야 한다면 **먼저 Thunderbird를 사용해 보세요**.\n\nGmail을 사용하며 월 이용료 없이 브라우저에서 키보드 메일 분류, 분할 탭, 나중에 알림, AI 요약 기능을 원한다면 **현재 앱과 함께 Agent-Native Mail을 사용해 보세요**.\n\n속도, 후속 알림, 읽음 확인, iPhone 지원이나 오프라인 지원을 한곳에서 이용하고 있다면 **Superhuman을 계속 사용하세요**."
     },
     "cmp:superhuman:method": {
-      "h": "d228e77476de",
-      "t": "2026년 12월 23일에 Agent-Native Mail이 지원하는 계정을 확인했습니다. 2026년 12월 30일 Superhuman에 로그인해 받은편지함 열기, 메일 한 통 열기, 제목 검색에 걸린 시간을 측정했습니다. 12월 28일에는 Superhuman에서 샘플 메일 8통으로 검색, 키보드 단축키, 라벨, 답장이 없을 때의 알림 기능을 확인했습니다. 임시보관함에 텍스트 파일을 첨부한 뒤 보내지 않고 삭제했습니다. 나머지 기능은 Superhuman의 도움말과 요금제 페이지를 참고했습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. templates/mail 공개 코드와 Apps & Mods 등록 정보, 게시된 모드 사진을 확인했습니다. Linux에서 로컬 Gmail 대체 환경으로 발신자 차단을 테스트하고 Thunderbird 162.0에서 뉴스레터 두 개를 확인하기도 했습니다. 확인하지 못한 내용은 unknown으로 표시합니다. unknown 항목이 등급을 바꿀 수 있는 동안에는 앱 기능 등급을 매기지 않습니다. 저희가 Agent-Native Mail을 만듭니다. Thunderbird 답변은 공개 코드와 릴리스 날짜를 근거로 합니다. 사진을 위해 Linux에서 가상 메일과 일정으로 Thunderbird 장기 릴리스 153.9를 열었습니다. 이전 사진 촬영 세션에서는 실제 계정을 사용하지 않았습니다. 이후 Linux 테스트에서는 Agent-Native Mail이 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 각 앱 사용자 피드백 출처는 리포트와 함께 나열됩니다. 사용자 피드백 등급에는 리포트 3건이 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml 및 .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함으로 작업할 수 있으므로 메일을 파일로 보관할 때만 중요합니다. 첨부 파일 전송은 확인하지 않았습니다."
+      "h": "71985194bba4",
+      "t": "2026년 12월 23일에 Agent-Native Mail이 지원하는 계정을 확인했습니다. 2026년 12월 30일 Superhuman에 로그인해 받은편지함 열기, 메일 한 통 열기, 제목 검색에 걸린 시간을 측정했습니다. 12월 28일에는 Superhuman에서 샘플 메일 8통으로 검색, 키보드 단축키, 라벨, 답장이 없을 때의 알림 기능을 확인했습니다. 임시보관함에 텍스트 파일을 첨부한 뒤 보내지 않고 삭제했습니다. 나머지 기능은 Superhuman의 도움말과 요금제 페이지를 참고했습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. 2026년 12월 30일에 호스팅 앱, Apps & Mods의 등록 정보, 공개된 모드 이미지를 확인했습니다. Linux에서는 Thunderbird 162.0에서 뉴스레터 두 개도 확인했습니다. 확인하지 못한 내용은 unknown으로 표시합니다. unknown 항목이 등급을 바꿀 수 있는 동안에는 앱 기능 등급을 매기지 않습니다. 저희가 Agent-Native Mail을 만듭니다. 저희 앱의 출처 링크는 로그인이 필요한 호스팅 앱이나 2026년 12월 30일에 찍은 그 화면 캡처를 엽니다. Thunderbird 답변은 공개 코드와 릴리스 날짜를 근거로 합니다. 사진을 위해 Linux에서 가상 메일과 일정으로 Thunderbird 장기 릴리스 153.9를 열었습니다. 이전 사진 촬영 세션에서는 실제 계정을 사용하지 않았습니다. 각 앱 사용자 피드백 출처는 리포트와 함께 나열됩니다. 사용자 피드백 등급에는 리포트 3건이 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml 및 .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함으로 작업할 수 있으므로 메일을 파일로 보관할 때만 중요합니다. 첨부 파일 전송은 확인하지 않았습니다."
     },
     "cmp:superhuman:row:accounts.note": {
-      "h": "0e247720e8b3",
-      "t": "Thunderbird의 통합 폴더 모드는 계정을 하나의 목록으로 모읍니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함으로 합칩니다. Superhuman에서도 여러 계정을 사용할 수 있지만, 2025년 11월 커뮤니티 담당자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
+      "h": "1f2a033d6b47",
+      "t": "Thunderbird의 통합 폴더 모드는 계정을 하나의 목록으로 모읍니다. Agent-Native Mail은 여러 Gmail 계정을 연결하지만 한 번에 하나만 보여 줍니다. Superhuman에서도 여러 계정을 사용할 수 있지만, 2025년 11월 커뮤니티 담당자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
     },
     "cmp:superhuman:row:split.note": {
       "h": "b1189f6c0d58",
@@ -281,16 +281,16 @@
       "t": "Agent-Native Mail은 쉬운 말로 설명한 규칙에 따라 메일을 자동으로 정리하며, 보관도 할 수 있습니다. Thunderbird의 필터는 새 메일이 도착하면 폴더에 정리할 수 있습니다."
     },
     "cmp:superhuman:row:offline.note": {
-      "h": "a7a45087d3d6",
-      "t": "Agent-Native Mail은 인터넷 연결이 필요합니다. 오프라인 모드는 찾지 못했습니다. Thunderbird는 오프라인으로 실행할 수 있으며 메일 사본을 컴퓨터에 보관합니다."
+      "h": "b8bc07c02e11",
+      "t": "Agent-Native Mail을 이미 열어 둔 상태에서 오프라인으로 내려받은 메일을 읽고 메시지 하나를 완료 처리했으며, 다시 연결하자 변경 사항이 동기화되었습니다. 오프라인에서 처음부터 열리지는 않았습니다. Thunderbird는 오프라인으로 실행할 수 있으며 메일 사본을 컴퓨터에 보관합니다."
     },
     "cmp:superhuman:row:snippets.note": {
       "h": "2c81428c9b84",
       "t": "Agent-Native Mail에는 어떤 답장에든 넣을 수 있는 문구 조각이 있습니다. Thunderbird에서는 메시지를 서식 파일로 저장하고 해당 서식 파일로 답장할 수 있습니다. 이 방식은 전체 메시지를 재사용하는 것으로, 답장에 넣는 문구 조각과는 다릅니다."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "e1473f65adb5",
-      "t": "Agent-Native Mail은 메일링 리스트에 수신 거부 기능을 제공합니다. Linux에서 시뮬레이션 Gmail 계정을 사용해 “스팸 신고 및 발신자 차단(Report spam & block sender)”으로 발신자를 차단했습니다. Thunderbird는 테스트한 두 뉴스레터 모두에서 Unsubscribe 버튼을 표시하지 않았습니다. 발신자는 필터로 차단할 수 있습니다."
+      "h": "b8c2dec9350f",
+      "t": "Agent-Native Mail은 메일링 리스트에 수신 거부 기능을 제공합니다. 설정에 차단한 발신자 목록이 있습니다. Thunderbird는 테스트한 두 뉴스레터 모두에서 Unsubscribe 버튼을 표시하지 않았습니다. 발신자는 필터로 차단할 수 있습니다."
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -301,16 +301,16 @@
       "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 메일에 관해 질문할 수 있습니다. Thunderbird에서는 메일에 관해 질문하는 기본 기능을 찾지 못했습니다."
     },
     "cmp:superhuman:row:auto-drafts.note": {
-      "h": "7e43d55deaff",
-      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 요청해 답장 초안을 작성할 수 있습니다. 메시지를 열기 전에 대기하는 초안은 찾지 못했습니다. Thunderbird에서는 요청하기 전에 답장을 작성해 두는 기본 기능을 찾지 못했습니다."
+      "h": "aec9bf5f3f65",
+      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail은 에이전트에게 요청하면 답장 초안을 쓰며, 미리 초안을 쓰는 설정도 있습니다. 스스로 초안을 만드는 것은 보지 못했습니다. Thunderbird에서는 요청하기 전에 답장을 작성해 두는 기본 기능을 찾지 못했습니다."
     },
     "cmp:superhuman:row:opens.note": {
       "h": "0ed05ab655b4",
       "t": "Agent-Native Mail은 추적을 켜면 보낸 메일의 열람과 링크 클릭을 추적할 수 있으며, 기본 설정은 꺼짐입니다. Thunderbird는 모든 메시지에 수신 확인을 요청할 수 있지만, 상대방의 메일 앱이 확인을 보내야 받을 수 있습니다."
     },
     "cmp:superhuman:row:share.note": {
-      "h": "9c36a83e6bd3",
-      "t": "Agent-Native Mail에서는 대화 링크를 복사할 수 있습니다. 대화에 댓글을 다는 기능은 찾지 못했습니다. Thunderbird에서는 메시지 링크를 복사할 수 있지만, 웹페이지가 아니라 메일 앱에서 열리며 댓글을 달 수도 없습니다."
+      "h": "753fdb4e57bb",
+      "t": "Agent-Native Mail은 대화를 링크로 공유하며, 링크를 가진 사람은 댓글을 달 수 있습니다. Thunderbird에서는 메시지 링크를 복사할 수 있지만, 웹페이지가 아니라 메일 앱에서 열리며 댓글을 달 수도 없습니다."
     },
     "cmp:superhuman:row:gmail.note": {
       "h": "d25fa1e5796a",
@@ -501,8 +501,8 @@
       "t": "Thunderbird 데스크톱 앱의 문자열"
     },
     "alt:superhuman:app:mail.rev.good[2]": {
-      "h": "f3cab14ac746",
-      "t": "**맞춤형 분할 탭, 나중에 알림, 예약 발송, 스니펫 기능이 기본 제공됩니다.** 쉬운 영어 규칙으로 메일을 분류할 수도 있고, 에이전트에게 긴 대화 요약이나 계정 간 검색을 요청할 수도 있습니다."
+      "h": "f544e073bbd5",
+      "t": "**맞춤형 분할 탭, 나중에 알림, 예약 발송, 스니펫 기능이 기본 제공됩니다.** 일상적인 말로 쓴 규칙으로 메일을 정리하고, 에이전트에게 긴 스레드 요약이나 메일 검색을 요청할 수도 있습니다."
     },
     "alt:superhuman:app:mail.rev.bad[2]": {
       "h": "bd494a12f4db",
@@ -537,8 +537,8 @@
       "t": "여러 계정을 하나의 받은편지함에 모아 주는 앱은 무엇인가요?"
     },
     "cmp:superhuman:qa[5][1]": {
-      "h": "6a513ce5f443",
-      "t": "**Thunderbird와 Agent-Native Mail 모두 가능합니다.** Thunderbird의 통합 폴더는 여러 계정을 하나의 목록으로 모아 주며, Agent-Native Mail은 여러 Gmail 계정을 합쳐 줍니다. Superhuman도 여러 계정을 연결할 수 있지만, 커뮤니티 책임자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
+      "h": "276d0c63b474",
+      "t": "**Thunderbird가 그렇습니다.** 통합 폴더가 계정들을 하나의 목록으로 묶어 줍니다. Agent-Native Mail과 Superhuman은 여러 계정에 연결되지만 한 번에 하나만 보여 주며, Superhuman의 커뮤니티 책임자는 통합 받은편지함 계획이 없다고 썼습니다."
     },
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",

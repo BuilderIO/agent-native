@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:calendar:tradeoff": {
-      "h": "565fafacd293",
-      "t": "**Le code d'Agent-Native Calendar regroupe les vérifications de conflits multi-calendriers, les liens de réservation avec questions personnalisées, les courriels de rappel aux invités et les lieux de travail dans un seul espace gratuit**, même si nous ne les avons pas testés en réel. Nous n'avons trouvé ni option de paiement, ni liste de tâches, ni application mobile.\n\nGoogle Calendar donne à chaque compte personnel une page de réservation gratuite, tandis que les vérifications multi-calendriers, les rappels et les paiements Stripe se situent sur des offres payantes éligibles, et le lieu de travail et le bloc de concentration nécessitent des offres Google Workspace éligibles pour le travail ou l'école."
+      "h": "15e4b8177359",
+      "t": "**Agent-Native Calendar réunit la vérification des conflits entre plusieurs agendas, les liens de réservation et les lieux de travail dans un espace gratuit**, et son agent peut ajouter vos propres questions de réservation. Nous n’avons trouvé ni option de paiement, ni e-mails de rappel aux invités, ni liste de tâches, ni application mobile.\n\nGoogle Calendar donne à chaque compte personnel une page de réservation gratuite, tandis que les vérifications multi-calendriers, les rappels et les paiements Stripe se situent sur des offres payantes éligibles, et le lieu de travail et le bloc de concentration nécessitent des offres Google Workspace éligibles pour le travail ou l'école."
     },
     "rev:calendar:takeaway": {
       "h": "cf0102588677",
@@ -61,8 +61,8 @@
       "t": "**Planifiez entre comptes et collègues sans déplacer votre calendrier.** Les événements restent dans Google Calendar, avec des vues jour, semaine et mois, des superpositions de collègues, des lieux de travail et une recherche de créneaux multi-calendriers."
     },
     "rev:calendar:v.good[1]": {
-      "h": "448b9f494e17",
-      "t": "**Les liens de réservation sont conçus pour couvrir des extras que Google réserve aux offres payantes.** Le code du modèle open source qui les sous-tend prend en charge plusieurs durées, des questions personnalisées, des co-organisateurs obligatoires, des liens à usage unique, des courriels de rappel aux invités et des liens Zoom ou Google Meet, même si nous ne les avons pas testés en conditions réelles."
+      "h": "e5b2b754c11a",
+      "t": "**Les liens de réservation incluent quelques options que Google réserve aux offres payantes.** Agent-Native Calendar propose des liens à usage unique, des liens Zoom ou Google Meet et la vérification des conflits, et son agent peut ajouter vos propres questions de réservation. Nous n’avons pas réservé via un lien à usage unique ou un lien vidéo."
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -81,8 +81,8 @@
       "t": "Une semaine de travail synthétique dans Agent-Native Calendar avec des blocs d'événements colorés et trois blocs de concentration suggérés en bas, provenant du mod optionnel Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "415ea5076106",
-      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et du code source ouvert du modèle, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
+      "h": "99d7ae618f08",
+      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et de l’application hébergée, vérifiée le 30 décembre 2026, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -393,8 +393,8 @@
       "t": "Google propose le temps de concentration dans certains forfaits pour le travail et l’école, comme Workspace Business Standard, où cette fonctionnalité peut refuser des réunions à votre place. Une image publiée montre le mod Focus Blocks suggérant des créneaux libres dans Agent-Native Calendar. Nous n’avons pas essayé ce mod."
     },
     "rev:calendar:note:guest-reminders": {
-      "h": "aeb97a66c57b",
-      "t": "Google Calendar envoie ces rappels dans certains forfaits, comme Google One Premium et Workspace Business Standard. Agent-Native Calendar envoie des e-mails de rappel aux personnes qui réservent."
+      "h": "47041a20de82",
+      "t": "Google Calendar envoie ces rappels dans certains forfaits, comme Google One Premium et Workspace Business Standard. Agent-Native Calendar n’en envoie pas."
     },
     "rev:calendar:note:questions": {
       "h": "d8f445658d77",
@@ -421,12 +421,12 @@
       "t": "**Les deux calendriers proposent des liens de réservation gratuits.** Un compte Google Calendar personnel inclut une page de réservation. Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "f1db87b95ed8",
-      "t": "Le code d’Agent-Native Calendar inclut "
+      "h": "fad7fdc3ca5a",
+      "t": "Agent-Native Calendar propose des "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
-      "h": "e312089a6f07",
-      "t": " qui expirent après une réservation et "
+      "h": "12c17035b818",
+      "t": ", et son agent peut ajouter "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
       "h": "8326a85995c0",
@@ -441,20 +441,20 @@
       "t": "**Les listes de tâches, les alertes sur téléphone et les fichiers .ics avec des événements récurrents restent tous dans Google Calendar.** Les deux fichiers sans événements récurrents que nous avons essayés ont été acceptés.\n\nLe Focus time de Google peut aussi refuser les invitations pour vous sur les offres éligibles pour le travail et l'école. Le mod optionnel Focus Blocks d'Agent-Native Calendar suggère uniquement des plages de 60 à 120 minutes, et nous ne l'avons pas testé."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
-      "h": "62cc7cecabca",
-      "t": "plusieurs durées, de poser des questions personnalisées, d’exiger la présence de coorganisateurs et d’envoyer des e-mails de rappel aux invités"
-    },
-    "rev:calendar:story:bookings.b[1].t[2]": {
-      "h": "865ed4ed838c",
-      "t": ", ainsi que de créer des "
-    },
-    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "ed802b3afe7e",
       "t": "liens à usage unique"
     },
-    "rev:calendar:story:bookings.b[1].t[5]": {
+    "rev:calendar:story:bookings.b[1].t[2]": {
+      "h": "3e0a2b2de611",
+      "t": " prévus pour une seule réservation, des réglages pour les "
+    },
+    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "b6d54dadbecd",
       "t": "liens Zoom et Google Meet"
+    },
+    "rev:calendar:story:bookings.b[1].t[5]": {
+      "h": "2c9ce6c4c8a2",
+      "t": "vos propres questions de réservation"
     },
     "rev:calendar:story:bookings.b[1].t[6]": {
       "h": "cdb4ee2aea69",

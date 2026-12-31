@@ -265,8 +265,8 @@
       "t": "如果您想为 Google 日程找一款免费的桌面日历，**建议先试试 Thunderbird**。如果您对 Agent-Native Calendar 的模组感兴趣，而且有一个没有重要内容的 Google 账号，可以试试它。如果客户会预约您、您会收取预约费用，或者您习惯用手机安排日程，建议继续使用 Google Calendar。"
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "关于 Google Calendar 的信息来自 Google 帮助页面。本文介绍的是较新的 Agent-Native Calendar 网页应用。Focus Blocks 模组的信息来自我们发布的图片。我们将无法确认的功能标记为未知。Agent-Native Calendar 导入了 12 个已发布的日历文件，以及我们自制的两个不含重复事件的文件。我们为测试制作的四个含重复事件的文件无法导入，它提示我们改用 Google Calendar 导入。Agent-Native Calendar 由我们开发。关于 Thunderbird 的信息依据其开发者提供的代码，评估的是当前稳定版中的免费桌面日历。Appointment 仅作为开发者提供的独立预约登录服务提及。为制作图片，我们在 Linux 上打开了 Thunderbird 153.9（长期支持版），使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n本页的用户评价由 Gemini 模型协助整理。它的开发者 Google 也开发了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未获其认可。"
+      "h": "37a439671b96",
+      "t": "关于 Google Calendar 的信息来自 Google 帮助页面。本文介绍的是较新的 Agent-Native Calendar 网页应用。Focus Blocks 模组的信息来自我们发布的图片。我们将无法确认的功能标记为未知。Agent-Native Calendar 导入了 12 个已发布的日历文件，以及我们自制的两个不含重复事件的文件。我们为测试制作的四个含重复事件的文件无法导入，它提示我们改用 Google Calendar 导入。Agent-Native Calendar 由我们开发。我们自家应用的来源链接会打开需要登录的托管版应用，或 2026 年 12 月 30 日截取的该应用画面。关于 Thunderbird 的信息依据其开发者提供的代码，评估的是当前稳定版中的免费桌面日历。Appointment 仅作为开发者提供的独立预约登录服务提及。为制作图片，我们在 Linux 上打开了 Thunderbird 153.9（长期支持版），使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n本页的用户评价由 Gemini 模型协助整理。它的开发者 Google 也开发了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未获其认可。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -317,12 +317,12 @@
       "t": "Google 在部分工作和学校套餐中提供专注时间功能，例如 Workspace Business Standard；启用后，它可以帮您减少会议。我们发布的图片显示，Focus Blocks 模组会在 Agent-Native Calendar 中推荐空闲时段。我们尚未试用该模组。我们没有在 Thunderbird 中找到可帮您减少会议的专注时间功能。"
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google Calendar 在部分套餐中提供这些邮件，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。Thunderbird 桌面日历没有预约页面。预约者在预约或预约发生更改时，会收到 Appointment 的邮件。我们没有在 Appointment 中找到会议开始前发送提醒邮件的功能。"
+      "h": "bf40b053cc9f",
+      "t": "Google Calendar 在部分套餐中提供这些邮件，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 不发送这类邮件。Thunderbird 桌面日历没有预约页面。预约者在预约或预约发生更改时，会收到 Appointment 的邮件。我们没有在 Appointment 中找到会议开始前发送提醒邮件的功能。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Agent-Native Calendar 的代码支持自定义预约问题，但我们尚未实际测试。在 Google Calendar 中，您可以向预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。Thunderbird 桌面日历没有预约页面。Appointment 只会向预约者询问姓名、电子邮件地址、时区和语言，且没有自定义问题的设置。"
+      "h": "25ec668de353",
+      "t": "您向 Agent-Native Calendar 的代理提出要求时，它会添加问题，预约页面会显示该问题。链接表单中没有对应的字段。在 Google Calendar 中，您可以向预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。Thunderbird 桌面日历没有预约页面。Appointment 只会向预约者询问姓名、电子邮件地址、时区和语言，且没有自定义问题的设置。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",

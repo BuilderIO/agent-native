@@ -273,16 +273,16 @@
       "t": "**如果您想找一款可搭配 Gmail 帳戶使用的免費桌面應用程式，請先試試 Thunderbird。**它可離線使用，也能整合多個帳戶。\n\n**如果您想用不同的網頁介面查看同一個收件匣，請試試 Agent-Native Mail。**如果您常用 Gmail 手機應用程式，則繼續使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "我們在 2026 年 12 月 23 日查核了 Agent-Native Mail 支援哪些帳戶。我們確認 Gmail 網頁版在五個月內推出更新。Google 的公告沒有說明每次推播何時完成。\n\nGmail 的答案來自 Google 的說明頁面。本頁面涵蓋較新的 Agent-Native Mail 網頁應用程式。我們使用了它在 Apps & Mods 中的上架資訊和已發布的模組圖片。任何無法確認的內容都標示為未知。Agent-Native Mail 由我們製作。\n\nThunderbird 的答案來自其公開程式碼和發行日期。拍攝圖片時，我們在 Linux 上以虛構郵件和行程開啟了長期發行版本 Thunderbird 153.9。我們沒有連接帳戶，也沒有測試其功能。\n\n這裡的相容性指的是開啟已儲存的郵件檔案 (.eml 和 .mbox)。三款應用程式都能處理你的 Gmail 信箱，因此僅當你以檔案形式保留郵件時才重要。\n\nGemini 模型協助在此頁面分類使用者評論。其廠商 Google 也是 Gmail 的廠商。\n\nGmail 是 Google LLC 的商標。本指南未獲得 Google 以任何方式背書或與其有附屬關係。"
+      "h": "d6b83a0fdc10",
+      "t": "我們在 2026 年 12 月 23 日查核了 Agent-Native Mail 支援哪些帳戶。我們確認 Gmail 網頁版在五個月內推出更新。Google 的公告沒有說明每次推播何時完成。\n\nGmail 的答案來自 Google 的說明頁面。本頁面涵蓋較新的 Agent-Native Mail 網頁應用程式。我們使用了它在 Apps & Mods 中的上架資訊和已發布的模組圖片。任何無法確認的內容都標示為未知。Agent-Native Mail 由我們製作。\n\n我們自家應用程式的來源連結會開啟需要登入的託管版應用程式，或 2026 年 12 月 30 日擷取的該應用程式畫面。Thunderbird 的答案來自其公開程式碼和發行日期。拍攝圖片時，我們在 Linux 上以虛構郵件和行程開啟了長期發行版本 Thunderbird 153.9。我們沒有連接帳戶，也沒有測試其功能。\n\n這裡的相容性指的是開啟已儲存的郵件檔案 (.eml 和 .mbox)。三款應用程式都能處理你的 Gmail 信箱，因此僅當你以檔案形式保留郵件時才重要。\n\nGemini 模型協助在此頁面分類使用者評論。其廠商 Google 也是 Gmail 的廠商。\n\nGmail 是 Google LLC 的商標。本指南未獲得 Google 以任何方式背書或與其有附屬關係。"
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，您需要在帳戶間切換。Agent-Native Mail 會將多個 Gmail 帳戶合併到同一個收件匣。Thunderbird 的「統一資料夾」模式則會將帳戶整合到同一份清單中。"
+      "h": "b8ef752d205f",
+      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，您需要在帳戶間切換。Agent-Native Mail 可以連接多個 Gmail 帳號，但一次只顯示一個。Thunderbird 的「統一資料夾」模式則會將帳戶整合到同一份清單中。"
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "Gmail 可依寄件者、主旨和郵件內文中的字詞搜尋。Agent-Native Mail 會用一次搜尋查詢搜尋所有已連結的收件匣。Thunderbird 可依寄件者、收件者、主旨或內文篩選目前開啟的資料夾，也可以將同一項搜尋擴展到所有資料夾。"
+      "h": "7a62095e6f19",
+      "t": "Gmail 可依寄件者、主旨和郵件內文中的字詞搜尋。Agent-Native Mail 搜尋您目前檢視的帳號。Thunderbird 可依寄件者、收件者、主旨或內文篩選目前開啟的資料夾，也可以將同一項搜尋擴展到所有資料夾。"
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail 可在您指定的時間稍後寄出郵件。Thunderbird 的「稍後寄出」會先儲存郵件，之後再寄出，而不是立即寄送。我們沒有在內建應用程式中找到指定寄送時間的選項。"
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "在 Chrome 中啟用離線功能後，Gmail 就能離線使用。Agent-Native Mail 需要網路連線，我們沒有找到它的離線模式。Thunderbird 可以在離線狀態下啟動，並將郵件副本保存在電腦上。"
+      "h": "a2a3f96cf2b4",
+      "t": "在 Chrome 中啟用離線功能後，Gmail 就能離線使用。在已開啟 Agent-Native Mail 的情況下，我們離線閱讀了已下載的郵件並將一封標示為完成，重新連線後該變更已同步。離線時無法從頭開啟它。Thunderbird 可以在離線狀態下啟動，並將郵件副本保存在電腦上。"
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "未測試"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**你需要連線。** Agent-Native Mail 沒有自己的離線模式或手機應用程式。"
+      "h": "a40432b6b415",
+      "t": "**離線時無法開啟。**已開啟的分頁仍可閱讀已下載的郵件，但 Agent-Native Mail 沒有自己的手機應用程式。"
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",

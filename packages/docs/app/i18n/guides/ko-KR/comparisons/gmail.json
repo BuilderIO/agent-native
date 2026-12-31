@@ -273,16 +273,16 @@
       "t": "**Gmail 계정을 위한 무료 데스크톱 앱을 원한다면 먼저 Thunderbird를 사용해 보세요.** 오프라인으로 사용할 수 있고 여러 계정을 한곳에서 관리할 수 있습니다.\n\n**같은 받은편지함을 웹에서 다른 방식으로 보고 싶다면 Agent-Native Mail을 사용해 보세요.** 휴대전화에서 Gmail 앱을 자주 사용한다면 Gmail을 계속 사용하세요."
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "2026년 12월 23일에 Agent-Native Mail이 지원하는 계정을 확인했습니다. 웹에서 Gmail 업데이트가 다섯 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 목록과 공개된 모드 사진을 사용했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시했습니다. Agent-Native Mail은 저희가 만듭니다.\n\nThunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 사진에서는 Linux에서 만든 메일과 일정으로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 계정은 연결하지 않았고 기능은 시험하지 않았습니다.\n\n여기서 호환성이란 저장한 메일 파일(.eml 및 .mbox)을 여는 것입니다. 세 앱 모두 Gmail 받은편지함과 함께 작동하므로, 메일을 파일로 보관할 때만 중요합니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. 그 제조사인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 승인이나 제휴를 받지 않았습니다."
+      "h": "d6b83a0fdc10",
+      "t": "2026년 12월 23일에 Agent-Native Mail이 지원하는 계정을 확인했습니다. 웹에서 Gmail 업데이트가 다섯 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 목록과 공개된 모드 사진을 사용했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시했습니다. Agent-Native Mail은 저희가 만듭니다.\n\n저희 앱의 출처 링크는 로그인이 필요한 호스팅 앱이나 2026년 12월 30일에 찍은 그 화면 캡처를 엽니다. Thunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 사진에서는 Linux에서 만든 메일과 일정으로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 계정은 연결하지 않았고 기능은 시험하지 않았습니다.\n\n여기서 호환성이란 저장한 메일 파일(.eml 및 .mbox)을 여는 것입니다. 세 앱 모두 Gmail 받은편지함과 함께 작동하므로, 메일을 파일로 보관할 때만 중요합니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. 그 제조사인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 승인이나 제휴를 받지 않았습니다."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "Gmail 휴대전화 앱에는 전체 받은편지함 보기가 있습니다. 컴퓨터에서는 계정 간에 전환해야 합니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함으로 통합합니다. Thunderbird의 통합 폴더 모드도 계정을 하나의 목록으로 모아 보여줍니다."
+      "h": "b8ef752d205f",
+      "t": "Gmail 휴대전화 앱에는 전체 받은편지함 보기가 있습니다. 컴퓨터에서는 계정 간에 전환해야 합니다. Agent-Native Mail은 여러 Gmail 계정을 연결하지만 한 번에 하나만 보여 줍니다. Thunderbird의 통합 폴더 모드도 계정을 하나의 목록으로 모아 보여줍니다."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "Gmail에서는 발신자, 제목, 메일 본문에 포함된 단어로 검색할 수 있습니다. Agent-Native Mail은 검색어 하나로 연결된 모든 받은편지함을 검색합니다. Thunderbird는 현재 폴더에서 발신자, 수신자, 제목 또는 본문으로 필터링하며, 같은 검색을 모든 폴더로 확장할 수도 있습니다."
+      "h": "7a62095e6f19",
+      "t": "Gmail에서는 발신자, 제목, 메일 본문에 포함된 단어로 검색할 수 있습니다. Agent-Native Mail은 보고 있는 계정을 검색합니다. Thunderbird는 현재 폴더에서 발신자, 수신자, 제목 또는 본문으로 필터링하며, 같은 검색을 모든 폴더로 확장할 수도 있습니다."
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail에서는 원하는 시간에 나중에 보내도록 설정할 수 있습니다. Thunderbird의 Send Later는 메시지를 지금 보내는 대신 나중에 보내도록 저장합니다. 기본 앱에서는 특정 시간을 선택하는 옵션을 찾지 못했습니다."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "Gmail은 Chrome에서 오프라인 기능을 켜면 오프라인으로 사용할 수 있습니다. Agent-Native Mail은 연결이 필요하며 오프라인 모드는 찾지 못했습니다. Thunderbird는 오프라인으로 시작할 수 있고 메일 사본을 컴퓨터에 보관합니다."
+      "h": "a2a3f96cf2b4",
+      "t": "Gmail은 Chrome에서 오프라인 기능을 켜면 오프라인으로 사용할 수 있습니다. Agent-Native Mail을 이미 열어 둔 상태에서 오프라인으로 내려받은 메일을 읽고 메시지 하나를 완료 처리했으며, 다시 연결하자 변경 사항이 동기화되었습니다. 오프라인에서 처음부터 열리지는 않았습니다. Thunderbird는 오프라인으로 시작할 수 있고 메일 사본을 컴퓨터에 보관합니다."
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "테스트하지 않음"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**연결이 필요합니다.** Agent-Native Mail에는 오프라인 모드도 자체 휴대폰 앱도 없습니다."
+      "h": "a40432b6b415",
+      "t": "**오프라인에서는 열리지 않습니다.** 이미 열어 둔 탭에서는 내려받은 메일을 읽을 수 있지만, Agent-Native Mail에는 전용 휴대폰 앱이 없습니다."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",

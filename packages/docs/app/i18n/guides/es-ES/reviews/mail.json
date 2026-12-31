@@ -13,8 +13,8 @@
       "t": "Un cliente de correo gratuito para Gmail"
     },
     "rev:mail:reason": {
-      "h": "d41da20391a9",
-      "t": "Creamos Agent-Native Mail, una bandeja de entrada gratuita que combina varias cuentas de Gmail en una lista donde prima el teclado y que puedes buscar al instante. **Mantén Gmail a su lado para las alertas en el teléfono y el correo sin conexión.**"
+      "h": "96aaf998f2a3",
+      "t": "Creamos Agent-Native Mail, una bandeja de entrada gratuita, pensada para el teclado, que muestra tus cuentas de Gmail de una en una. **Mantén Gmail al lado para las notificaciones del móvil y para abrir el correo sin conexión.**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -37,24 +37,24 @@
       "t": "Funciones"
     },
     "rev:mail:tradeoff": {
-      "h": "95dbe8a89cf4",
-      "t": "**Agent-Native Mail reúne varias cuentas de Gmail en una bandeja de entrada en tu ordenador.** En Gmail en un ordenador cambias de cuenta, mientras que la app para teléfono de Gmail ya tiene una vista All inboxes.\n\n**Renuncias al modo sin conexión de Gmail en Chrome y en sus apps para teléfono.** Ambas apps abren el mismo buzón de Gmail, así que puedes probar Agent-Native Mail sin cambiar tu dirección."
+      "h": "8b3403b34360",
+      "t": "**Agent-Native Mail conecta varias cuentas de Gmail, pero muestra una cada vez.** Gmail en el ordenador también cambia de una cuenta a otra, mientras que la app móvil de Gmail ya tiene una vista Todas las bandejas de entrada. **Renuncias a las apps móviles de Gmail, y Mail solo funciona sin conexión en una pestaña que ya tengas abierta.** Ambas apps abren el mismo buzón de Gmail, así que puedes probar Agent-Native Mail sin cambiar tu dirección."
     },
     "rev:mail:takeaway": {
       "h": "b0ec1a8a5cc5",
       "t": "**Prueba Agent-Native Mail si manejas varias cuentas de Gmail en un ordenador** y quieres clasificación con el teclado y divisiones personalizadas de la bandeja sin dejar tu dirección de Gmail.\n\n**Quédate con Gmail si dependes del acceso sin conexión en Chrome o de una sola app en teléfono y escritorio.** Si solo quieres menos desorden en una sola bandeja, desactiva primero las pestañas Promotions y Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "1720b37a0859",
-      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Evaluamos nuestras propias apps con las mismas reglas que las demás.\n\nEn Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Una sola búsqueda devolvió coincidencias de ambas cuentas de prueba. No hemos comprobado cómo ordena Mail los resultados entre cuentas reales de Gmail. La nota de Compatibilidad cubre la apertura de archivos .eml y .mbox guardados. No probamos si las reglas, las firmas o la configuración de Gmail se transfieren. No probamos los mods que aparecen en las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google."
+      "h": "e1239ccc0e44",
+      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Evaluamos nuestras propias apps con las mismas reglas que las demás.\n\nLos enlaces de fuentes sobre nuestra propia app abren la app alojada, que pide iniciar sesión, o una captura de ella del 30 de diciembre de 2026. La nota de Compatibilidad cubre la apertura de archivos .eml y .mbox guardados. No probamos si las reglas, las firmas o la configuración de Gmail se transfieren. No probamos los mods que aparecen en las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google."
     },
     "rev:mail:desc": {
-      "h": "a3f43285b355",
-      "t": "Agent-Native Mail reúne varias cuentas de Gmail en una bandeja de entrada donde prima el teclado. Mira qué gestiona junto a Gmail."
+      "h": "1df55f1dea89",
+      "t": "Agent-Native Mail es una bandeja de entrada pensada para el teclado para tus cuentas de Gmail. Mira qué gestiona junto a Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "923274ca1ed6",
-      "t": "**Agent-Native Mail** reúne tus cuentas de Gmail en tu ordenador. Seguirás necesitando Gmail para los avisos en el móvil."
+      "h": "379c84f6c318",
+      "t": "Con **Agent-Native Mail** recorres tus cuentas de Gmail con el teclado, de una en una. Seguirás necesitando Gmail para los avisos en el móvil."
     },
     "rev:mail:v.good[0]": {
       "h": "eaa71d40f8fc",
@@ -89,8 +89,8 @@
       "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "rev:mail:method[1][0]": {
-      "h": "bc450fcd2257",
-      "t": "Comprobamos la ficha del producto, el código de la plantilla y las capturas de pantalla. En Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Una sola búsqueda devolvió coincidencias de ambas cuentas de prueba. No hemos comprobado cómo ordena Mail los resultados entre cuentas reales de Gmail. No probamos los mods que aparecen en las imágenes."
+      "h": "7df7e4428b8a",
+      "t": "El 30 de diciembre de 2026 revisamos la ficha del producto, las capturas y la app alojada. Los enlaces de fuentes sobre nuestra propia app abren la app alojada, que pide iniciar sesión, o una captura de ella del 30 de diciembre de 2026. No probamos los mods que aparecen en las imágenes."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -149,12 +149,12 @@
       "t": "Solo se conecta a Gmail, no a Outlook, iCloud ni Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "53fb71a5127c",
-      "t": "Dos cuentas simuladas"
+      "h": "56e4b18baf5d",
+      "t": "De una en una"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e560484ef1fd",
-      "t": "**Lee varias cuentas en una sola lista.** En Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Una sola búsqueda devolvió coincidencias de ambas cuentas de prueba. No hemos comprobado cómo ordena Mail los resultados entre cuentas reales de Gmail."
+      "h": "7ec192e16632",
+      "t": "**Cambia de cuenta.** Mail conecta varias cuentas de Gmail, pero muestra una cada vez."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -313,12 +313,12 @@
       "t": "No probado"
     },
     "rev:mail:note:accounts": {
-      "h": "ad54038895af",
-      "t": "La aplicación móvil de Gmail tiene una vista de Todas las bandejas. En un ordenador, cambias de cuenta. Agent-Native Mail reúne varias cuentas de Gmail en una sola bandeja de entrada."
+      "h": "cbdc5c6bd18d",
+      "t": "La aplicación móvil de Gmail tiene una vista de Todas las bandejas. En un ordenador, cambias de cuenta. Agent-Native Mail conecta varias cuentas de Gmail, pero muestra una cada vez."
     },
     "rev:mail:note:search-mail": {
-      "h": "26badea885a8",
-      "t": "Gmail busca por remitente, por asunto y por palabras dentro de los mensajes. Agent-Native Mail busca en todas las bandejas conectadas con una sola consulta usando la sintaxis de búsqueda de Gmail, y puede filtrar a una sola cuenta o guardar una búsqueda."
+      "h": "06474ef7b879",
+      "t": "Gmail busca por remitente, por asunto y por palabras dentro de los mensajes. Agent-Native Mail busca en la cuenta que estás viendo con la sintaxis de búsqueda de Gmail y puede guardar una búsqueda."
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -381,8 +381,8 @@
       "t": "¿Puedo buscar varias cuentas de Gmail a la vez?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "bcaf13a1d7ce",
-      "t": "**La documentación de Mail dice que una sola búsqueda cubre todas las cuentas de Gmail conectadas.** Puedes acotar los resultados con filtros de Gmail como from: e is:unread.\n\nUna búsqueda por asunto encontró la conversación correcta en el único buzón que conectamos. También encontramos coincidencias de dos cuentas simuladas en una sola búsqueda en un servidor local."
+      "h": "92833a60da46",
+      "t": "**No en una sola búsqueda.** Mail busca en la cuenta que estás viendo, y cambias de cuenta para buscar en otra. Puedes acotar los resultados con filtros de Gmail como from: e is:unread.\n\nUna búsqueda por asunto encontró la conversación correcta en el único buzón que conectamos."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
