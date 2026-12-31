@@ -194,10 +194,11 @@ export async function exportMp4(
 
   const kept = getKeptRanges(recording.durationMs, edits);
   const effective = effectiveDuration(recording.durationMs, edits);
+  const singleKept = kept.length === 1 ? kept[0] : undefined;
   const isUnedited =
-    kept.length === 1 &&
-    kept[0].startMs === 0 &&
-    kept[0].endMs === recording.durationMs;
+    singleKept !== undefined &&
+    singleKept.startMs === 0 &&
+    singleKept.endMs === recording.durationMs;
   const safeTitle = (recording.title ?? `clip-${recording.id}`).replace(
     /[^a-z0-9-_]+/gi,
     "-",
