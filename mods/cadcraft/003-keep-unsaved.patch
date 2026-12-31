@@ -219,6 +219,48 @@ index 0000000..8628de5
 +    };
 +  }).catch((error) => console.warn("kept work:", error));
 +}
+diff --git a/apps/cadcraft-web/src/kept_notice.rs b/apps/cadcraft-web/src/kept_notice.rs
+new file mode 100644
+index 0000000..b2c3b7b
+--- /dev/null
++++ b/apps/cadcraft-web/src/kept_notice.rs
+@@ -0,0 +1,36 @@
++//! Says that unsaved changes aren't being kept, until the person closes the message. It stays above
++//! the canvas and leaves the keyboard alone, so nobody loses a key or a drag to it. The same file
++//! serves every editor whose own messages go away by themselves.
++
++use wasm_bindgen::prelude::wasm_bindgen;
++
++#[wasm_bindgen(inline_js = r#"
++export function show_kept_notice(text) {
++  document.getElementById("kept-notice")?.remove();
++  const box = document.createElement("div");
++  box.id = "kept-notice";
++  box.setAttribute("role", "alert");
++  box.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483000;box-sizing:border-box;width:max-content;max-width:min(480px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:12px;padding:10px 10px 10px 14px;border-radius:8px;background:#1e1e1e;color:#fff;font:12px/1.4 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.35)";
++  const words = document.createElement("span");
++  words.textContent = text;
++  const close = document.createElement("button");
++  close.type = "button";
++  close.setAttribute("aria-label", "Close");
++  close.textContent = "\u00d7";
++  close.style.cssText = "flex:none;width:24px;height:24px;margin:-3px 0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:18px/24px system-ui,sans-serif;cursor:pointer";
++  // The editor keeps the keyboard, and doesn't take the click for one on the canvas.
++  close.addEventListener("pointerdown", (event) => event.preventDefault());
++  close.addEventListener("mousedown", (event) => event.preventDefault());
++  close.addEventListener("click", () => box.remove());
++  box.append(words, close);
++  document.body.append(box);
++}
++"#)]
++extern "C" {
++    fn show_kept_notice(text: &str);
++}
++
++/// Show `text` until it is closed. A newer message takes its place.
++pub fn show(text: &str) {
++    show_kept_notice(text);
++}
 diff --git a/apps/cadcraft-web/src/kept_work.rs b/apps/cadcraft-web/src/kept_work.rs
 new file mode 100644
 index 0000000..28e91ec
@@ -791,19 +833,21 @@ index 0000000..28e91ec
 +    }
 +}
 diff --git a/apps/cadcraft-web/src/main.rs b/apps/cadcraft-web/src/main.rs
-index c0b9067..2dbb3b8 100644
+index c0b9067..f4a48a9 100644
 --- a/apps/cadcraft-web/src/main.rs
 +++ b/apps/cadcraft-web/src/main.rs
-@@ -22,6 +22,8 @@ mod api;
- pub mod download;
+@@ -23,6 +23,10 @@ pub mod download;
  #[cfg(target_arch = "wasm32")]
  mod host;
+ #[cfg(target_arch = "wasm32")]
++mod kept_notice;
 +#[cfg(any(target_arch = "wasm32", test))]
 +mod kept_work;
- #[cfg(target_arch = "wasm32")]
++#[cfg(target_arch = "wasm32")]
  mod leave_warning;
  
-@@ -30,10 +32,15 @@ mod panel_layout;
+ #[cfg(any(target_arch = "wasm32", test))]
+@@ -30,10 +34,15 @@ mod panel_layout;
  
  #[cfg(target_arch = "wasm32")]
  mod web {
@@ -819,7 +863,7 @@ index c0b9067..2dbb3b8 100644
      const CANVAS_ID: &str = "cadcraft_canvas";
      const LOADING_ID: &str = "cadcraft_loading";
  
-@@ -41,13 +48,61 @@ mod web {
+@@ -41,13 +50,61 @@ mod web {
      /// host page (`?host=parent`, or `data-host="page"` on the canvas), the browser's
      /// `prefers-reduced-motion` (it stays
      /// live, so View ▸ Accessibility ▸ Animation Effects ▸ Use System Setting follows a change),
@@ -853,7 +897,7 @@ index c0b9067..2dbb3b8 100644
 +            };
 +            crate::leave_warning::set(!kept);
 +            if let Some(problem) = self.5.as_mut().and_then(Keeper::problem) {
-+                self.0.set_status(match problem {
++                crate::kept_notice::show(match problem {
 +                    Problem::TooBig => "This drawing is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved.",
 +                    Problem::NoRoom => {
 +                        "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."
@@ -886,7 +930,7 @@ index c0b9067..2dbb3b8 100644
          }
      }
  
-@@ -74,7 +129,7 @@ mod web {
+@@ -74,7 +131,7 @@ mod web {
              if let Some(bridge) = &self.2 {
                  bridge.report_dirty(&self.0);
              }
@@ -895,7 +939,7 @@ index c0b9067..2dbb3b8 100644
              self.0.close_path(ctx);
          }
          /// Forward raw input to the web `CadApp` and hand the frame's root values to the UI runtime.
-@@ -103,9 +158,13 @@ mod web {
+@@ -103,9 +160,13 @@ mod web {
                  self.1.take_dropped(ui.ctx());
              }
              self.0.ui(ui);
@@ -910,7 +954,7 @@ index c0b9067..2dbb3b8 100644
      }
  
      /// Writes the browser's document title, which names the tab and is what an embedding page
-@@ -195,7 +254,10 @@ mod web {
+@@ -195,7 +256,10 @@ mod web {
              {
                  create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
              }
@@ -922,7 +966,7 @@ index c0b9067..2dbb3b8 100644
                  .start(
                      canvas,
                      options,
-@@ -214,6 +276,11 @@ mod web {
+@@ -214,6 +278,11 @@ mod web {
                                  drawing.saved = drawing.doc.clone();
                              }
                          }
@@ -934,7 +978,7 @@ index c0b9067..2dbb3b8 100644
                          if let Some(prefs) = cc.storage.and_then(|s| s.get_string(cadcraft_ui_egui::PREFS_KEY)) {
                              app.load_prefs(&prefs);
                          }
-@@ -246,10 +313,19 @@ mod web {
+@@ -246,10 +315,19 @@ mod web {
                              bridge.post_ready();
                          });
                          let reduced_motion = web_sys::window().and_then(|w| w.match_media("(prefers-reduced-motion: reduce)").ok().flatten());

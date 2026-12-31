@@ -219,6 +219,48 @@ index 0000000..8628de5
 +    };
 +  }).catch((error) => console.warn("kept work:", error));
 +}
+diff --git a/apps/figcraft-web/src/kept_notice.rs b/apps/figcraft-web/src/kept_notice.rs
+new file mode 100644
+index 0000000..b2c3b7b
+--- /dev/null
++++ b/apps/figcraft-web/src/kept_notice.rs
+@@ -0,0 +1,36 @@
++//! Says that unsaved changes aren't being kept, until the person closes the message. It stays above
++//! the canvas and leaves the keyboard alone, so nobody loses a key or a drag to it. The same file
++//! serves every editor whose own messages go away by themselves.
++
++use wasm_bindgen::prelude::wasm_bindgen;
++
++#[wasm_bindgen(inline_js = r#"
++export function show_kept_notice(text) {
++  document.getElementById("kept-notice")?.remove();
++  const box = document.createElement("div");
++  box.id = "kept-notice";
++  box.setAttribute("role", "alert");
++  box.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483000;box-sizing:border-box;width:max-content;max-width:min(480px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:12px;padding:10px 10px 10px 14px;border-radius:8px;background:#1e1e1e;color:#fff;font:12px/1.4 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.35)";
++  const words = document.createElement("span");
++  words.textContent = text;
++  const close = document.createElement("button");
++  close.type = "button";
++  close.setAttribute("aria-label", "Close");
++  close.textContent = "\u00d7";
++  close.style.cssText = "flex:none;width:24px;height:24px;margin:-3px 0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:18px/24px system-ui,sans-serif;cursor:pointer";
++  // The editor keeps the keyboard, and doesn't take the click for one on the canvas.
++  close.addEventListener("pointerdown", (event) => event.preventDefault());
++  close.addEventListener("mousedown", (event) => event.preventDefault());
++  close.addEventListener("click", () => box.remove());
++  box.append(words, close);
++  document.body.append(box);
++}
++"#)]
++extern "C" {
++    fn show_kept_notice(text: &str);
++}
++
++/// Show `text` until it is closed. A newer message takes its place.
++pub fn show(text: &str) {
++    show_kept_notice(text);
++}
 diff --git a/apps/figcraft-web/src/kept_work.rs b/apps/figcraft-web/src/kept_work.rs
 new file mode 100644
 index 0000000..28e91ec
@@ -791,18 +833,20 @@ index 0000000..28e91ec
 +    }
 +}
 diff --git a/apps/figcraft-web/src/main.rs b/apps/figcraft-web/src/main.rs
-index 34e8e81..a023a99 100644
+index 34e8e81..ed86e61 100644
 --- a/apps/figcraft-web/src/main.rs
 +++ b/apps/figcraft-web/src/main.rs
-@@ -60,6 +60,8 @@ mod host_saves;
- mod hostmode;
+@@ -61,6 +61,10 @@ mod hostmode;
  #[cfg(any(target_arch = "wasm32", test))]
  mod kept;
+ #[cfg(target_arch = "wasm32")]
++mod kept_notice;
 +#[cfg(any(target_arch = "wasm32", test))]
 +mod kept_work;
- #[cfg(target_arch = "wasm32")]
++#[cfg(target_arch = "wasm32")]
  mod leave_warning;
  #[cfg(target_arch = "wasm32")]
+ mod local_fonts;
 diff --git a/apps/figcraft-web/src/recovery.rs b/apps/figcraft-web/src/recovery.rs
 index 13d320b..81c441a 100644
 --- a/apps/figcraft-web/src/recovery.rs
@@ -922,7 +966,7 @@ index 28cd71d..9f003ef 100644
  fn what_the_storage_has_no_room_for_is_left_out() {
      let files = vec!["a".repeat(10), "b".repeat(100), "c".repeat(10)];
 diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
-index ca3affd..0177ec2 100644
+index ca3affd..81b92b9 100644
 --- a/apps/figcraft-web/src/web.rs
 +++ b/apps/figcraft-web/src/web.rs
 @@ -5,6 +5,9 @@ use figcraft_engine::cmd::file::FileSnapshot;
@@ -1062,7 +1106,7 @@ index ca3affd..0177ec2 100644
 +            crate::leave_warning::set(!kept);
 +        });
 +        if let Some(problem) = self.keeper.as_mut().and_then(Keeper::problem) {
-+            self.fig.toast(match problem {
++            crate::kept_notice::show(match problem {
 +                Problem::TooBig => "This file is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved.",
 +                Problem::NoRoom => {
 +                    "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."

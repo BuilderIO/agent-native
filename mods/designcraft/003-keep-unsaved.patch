@@ -219,6 +219,48 @@ index 0000000..8628de5
 +    };
 +  }).catch((error) => console.warn("kept work:", error));
 +}
+diff --git a/apps/designcraft-web/src/kept_notice.rs b/apps/designcraft-web/src/kept_notice.rs
+new file mode 100644
+index 0000000..b2c3b7b
+--- /dev/null
++++ b/apps/designcraft-web/src/kept_notice.rs
+@@ -0,0 +1,36 @@
++//! Says that unsaved changes aren't being kept, until the person closes the message. It stays above
++//! the canvas and leaves the keyboard alone, so nobody loses a key or a drag to it. The same file
++//! serves every editor whose own messages go away by themselves.
++
++use wasm_bindgen::prelude::wasm_bindgen;
++
++#[wasm_bindgen(inline_js = r#"
++export function show_kept_notice(text) {
++  document.getElementById("kept-notice")?.remove();
++  const box = document.createElement("div");
++  box.id = "kept-notice";
++  box.setAttribute("role", "alert");
++  box.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483000;box-sizing:border-box;width:max-content;max-width:min(480px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:12px;padding:10px 10px 10px 14px;border-radius:8px;background:#1e1e1e;color:#fff;font:12px/1.4 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.35)";
++  const words = document.createElement("span");
++  words.textContent = text;
++  const close = document.createElement("button");
++  close.type = "button";
++  close.setAttribute("aria-label", "Close");
++  close.textContent = "\u00d7";
++  close.style.cssText = "flex:none;width:24px;height:24px;margin:-3px 0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:18px/24px system-ui,sans-serif;cursor:pointer";
++  // The editor keeps the keyboard, and doesn't take the click for one on the canvas.
++  close.addEventListener("pointerdown", (event) => event.preventDefault());
++  close.addEventListener("mousedown", (event) => event.preventDefault());
++  close.addEventListener("click", () => box.remove());
++  box.append(words, close);
++  document.body.append(box);
++}
++"#)]
++extern "C" {
++    fn show_kept_notice(text: &str);
++}
++
++/// Show `text` until it is closed. A newer message takes its place.
++pub fn show(text: &str) {
++    show_kept_notice(text);
++}
 diff --git a/apps/designcraft-web/src/kept_work.rs b/apps/designcraft-web/src/kept_work.rs
 new file mode 100644
 index 0000000..28e91ec
@@ -791,7 +833,7 @@ index 0000000..28e91ec
 +    }
 +}
 diff --git a/apps/designcraft-web/src/main.rs b/apps/designcraft-web/src/main.rs
-index 4157f4b..bfda648 100644
+index 4157f4b..db2de65 100644
 --- a/apps/designcraft-web/src/main.rs
 +++ b/apps/designcraft-web/src/main.rs
 @@ -12,6 +12,8 @@
@@ -803,17 +845,19 @@ index 4157f4b..bfda648 100644
  //! - dropped files are read asynchronously by `web::WebShell` and delivered through the inbox;
  //! - linked graphics can't be read from their paths (an IDML's Links folder): they show as
  //!   missing, and relink from files handed over instead (Links › Relink… and Relink to Folder…
-@@ -31,6 +33,8 @@ use designcraft_ui_egui as picker_ui;
+@@ -31,6 +33,10 @@ use designcraft_ui_egui as picker_ui;
  #[path = "../../../crates/ui-egui/src/browser_picker.rs"]
  mod browser_picker;
  
++#[cfg(target_arch = "wasm32")]
++mod kept_notice;
 +#[cfg(any(target_arch = "wasm32", test))]
 +mod kept_work;
  #[cfg(target_arch = "wasm32")]
  mod leave_warning;
  #[cfg(target_arch = "wasm32")]
 diff --git a/apps/designcraft-web/src/web.rs b/apps/designcraft-web/src/web.rs
-index 83919da..af1fcc1 100644
+index 83919da..21186be 100644
 --- a/apps/designcraft-web/src/web.rs
 +++ b/apps/designcraft-web/src/web.rs
 @@ -3,7 +3,9 @@
@@ -914,7 +958,7 @@ index 83919da..af1fcc1 100644
 +        });
 +        crate::leave_warning::set(!kept);
 +        if let Some(problem) = self.keeper.problem() {
-+            self.app.status(match problem {
++            crate::kept_notice::show(match problem {
 +                Problem::TooBig => "This document is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved.",
 +                Problem::NoRoom => {
 +                    "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."
