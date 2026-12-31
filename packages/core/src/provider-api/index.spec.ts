@@ -5284,6 +5284,28 @@ describe("provider API runtime", () => {
     expect(result.content.matches[0].match).toBe("GET /crm/v3/objects/deals");
   });
 
+  it("blocks an IPv4-compatible loopback docs URL before fetching it", async () => {
+    const actual = await vi.importActual<
+      typeof import("../extensions/url-safety.js")
+    >("../extensions/url-safety.js");
+    isBlockedExtensionUrlWithDns.mockImplementation(
+      actual.isBlockedExtensionUrlWithDns,
+    );
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["hubspot"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    await expect(
+      runtime.fetchDocs({
+        provider: "hubspot",
+        url: "http://[::7f00:1]:11434/",
+      }),
+    ).rejects.toThrow(/Blocked private\/internal docs URL/);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
   describe("docs redirects", () => {
     const docsRuntime = () =>
       createProviderApiRuntime({

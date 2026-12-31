@@ -46,7 +46,13 @@ function isPrivateIpv4EmbeddedHex(host: string): boolean {
 }
 
 function isPrivateHost(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  const literal = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  // DNS answers can spell an IPv6 address any way; the checks below match only
+  // the form `URL` writes.
+  const host =
+    literal.includes(":") && URL.canParse(`http://[${literal}]`)
+      ? new URL(`http://[${literal}]`).hostname.slice(1, -1)
+      : literal;
   if (
     host === "localhost" ||
     host === "::1" ||
@@ -61,7 +67,7 @@ function isPrivateHost(hostname: string): boolean {
     return true;
   if (host.includes(":") && /^ff/i.test(host)) return true;
 
-  // DNS answers keep the dotted form that `URL` would have rewritten.
+  // Dotted forms that `URL` rejects, such as leading zeros, stay blocked.
   const embeddedDotted = host.match(/^::(?:ffff:)?(\d+\.\d+\.\d+\.\d+)$/);
   if (embeddedDotted) {
     const [a, b, c, d] = embeddedDotted[1].split(".").map(Number);

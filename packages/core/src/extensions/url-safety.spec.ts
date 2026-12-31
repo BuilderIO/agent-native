@@ -283,6 +283,22 @@ describe("isBlockedExtensionUrlWithDns (DNS rebinding guard)", () => {
     }
   });
 
+  it("blocks a hostname that resolves to an expanded IPv4-compatible loopback", async () => {
+    vi.doMock("node:dns/promises", () => ({
+      lookup: async () => [{ address: "0:0:0:0:0:0:7f00:1", family: 6 }],
+    }));
+    vi.resetModules();
+    try {
+      const mod = await import("./url-safety.js");
+      expect(
+        await mod.isBlockedExtensionUrlWithDns("https://example.com/"),
+      ).toBe(true);
+    } finally {
+      vi.doUnmock("node:dns/promises");
+      vi.resetModules();
+    }
+  });
+
   it("blocks even when one of multiple resolved IPs is private", async () => {
     vi.doMock("node:dns/promises", () => ({
       lookup: async () => [
