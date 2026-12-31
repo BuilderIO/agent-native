@@ -147,8 +147,8 @@ async function readCredentialSetting(
   if (!isEncryptedSecretValue(stored)) return stored;
   try {
     return decryptSecretValue(stored);
-  } catch {
-    throw new AppSecretDecryptionError({ key, ...ref });
+  } catch (cause) {
+    throw new AppSecretDecryptionError({ key, ...ref }, { cause });
   }
 }
 
@@ -175,11 +175,7 @@ async function readScopedAppSecret(
  */
 export async function resolveCredentialForScope(
   key: string,
-  ctx: CredentialContext & {
-    scope: CredentialStorageScope;
-    /** @deprecated Ignored: an unreadable row always throws. */
-    throwOnUnreadable?: boolean;
-  },
+  ctx: CredentialContext & { scope: CredentialStorageScope },
 ): Promise<string | undefined> {
   if (!ctx?.userEmail) return undefined;
   if (ctx.scope === "org") {

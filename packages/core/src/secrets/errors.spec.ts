@@ -63,6 +63,34 @@ describe("CredentialUnavailableError", () => {
     });
   });
 
+  it("keeps the underlying error for logs and puts only the safe code in details", () => {
+    const underlying = new Error(
+      "Unsupported state or unable to authenticate data",
+    );
+    const unreadable = new AppSecretDecryptionError(
+      { key: "SLACK_BOT_TOKEN" },
+      { cause: underlying },
+    );
+    expect(unreadable.cause).toBe(underlying);
+    expect(unreadable.details).toEqual({
+      reason: "unreadable",
+      credential: "SLACK_BOT_TOKEN",
+    });
+
+    const revoked = new CredentialUnavailableError(
+      "revoked",
+      { provider: "slack" },
+      undefined,
+      { causeCode: "slack: invalid_grant" },
+    );
+    expect(revoked.cause).toBeUndefined();
+    expect(revoked.details).toEqual({
+      reason: "revoked",
+      provider: "slack",
+      cause: "slack: invalid_grant",
+    });
+  });
+
   it("keeps the unreadable and policy errors in the family with their own codes", () => {
     const unreadable = new AppSecretDecryptionError({
       key: "SLACK_BOT_TOKEN",

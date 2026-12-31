@@ -33,6 +33,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
+import { CREDENTIAL_UNAVAILABLE_REASONS } from "../secrets/errors.js";
 import { ACTION_BATCH_ACTION_NAME } from "../shared/action-batch.js";
 import {
   ACTION_BROWSER_PERSIST_ALLOW,
@@ -1158,6 +1159,18 @@ async function performActionFetch<T>(
       !Array.isArray(data.details)
     ) {
       (error as any).details = data.details;
+      // The server log for this request id carries the underlying cause.
+      if (
+        (CREDENTIAL_UNAVAILABLE_REASONS as readonly unknown[]).includes(
+          data.details.reason,
+        )
+      ) {
+        console.warn(`[agent-native] Action ${name}: ${message}`, {
+          errorCode: data?.errorCode,
+          details: data.details,
+          requestId,
+        });
+      }
     }
     throw error;
   }

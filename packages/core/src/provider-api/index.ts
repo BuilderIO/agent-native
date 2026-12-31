@@ -5789,6 +5789,7 @@ async function resolveOAuthBearerToken(options: {
         connectionId: options.connectionId ?? null,
         message: error.message,
         reason: "reauthorize",
+        cause: error,
       });
     }
     if (
@@ -5841,6 +5842,7 @@ async function throwWorkspaceConnectionRequired(options: {
   connectionId?: string | null;
   message: string;
   reason?: "connect" | "grant" | "reauthorize";
+  cause?: CredentialUnavailableError;
 }): Promise<never> {
   let reason: "connect" | "grant" | "reauthorize" = options.reason ?? "connect";
   const resolved = await resolveWorkspaceConnectionForApp({
@@ -5864,7 +5866,7 @@ async function throwWorkspaceConnectionRequired(options: {
     reason = "reauthorize";
   }
   const connectionProvider = getWorkspaceConnectionProvider(options.provider);
-  throw new AgentConnectionRequiredError(options.message, {
+  const error = new AgentConnectionRequiredError(options.message, {
     provider: options.provider,
     reason,
     appId: options.runtime.appId,
@@ -5878,6 +5880,13 @@ async function throwWorkspaceConnectionRequired(options: {
         }
       : {}),
   });
+  if (options.cause) {
+    Object.assign(error, {
+      cause: options.cause,
+      details: options.cause.details,
+    });
+  }
+  throw error;
 }
 
 async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
@@ -6126,14 +6135,20 @@ class PersonalOAuthReauthorizationError extends CredentialUnavailableError {
     reason: CredentialUnavailableReason,
     provider: string,
     label: string,
+    upstreamCode?: string,
   ) {
-    super(reason, {
-      provider,
-      providerLabel: label,
-      method: "oauth",
-      grantType: "user",
-      secretScope: "user",
-    });
+    super(
+      reason,
+      {
+        provider,
+        providerLabel: label,
+        method: "oauth",
+        grantType: "user",
+        secretScope: "user",
+      },
+      undefined,
+      { causeCode: upstreamCode && `${provider}: ${upstreamCode}` },
+    );
   }
 }
 
@@ -6216,15 +6231,17 @@ async function resolvePersonalProviderOAuthAccess(options: {
               },
               label,
             );
-            if (
-              ["invalid_grant", "invalid_refresh_token", "token_revoked"].some(
-                (code) => data.error === code || data.reason === code,
-              )
-            ) {
+            const refusal = [
+              "invalid_grant",
+              "invalid_refresh_token",
+              "token_revoked",
+            ].find((code) => data.error === code || data.reason === code);
+            if (refusal) {
               throw new PersonalOAuthReauthorizationError(
                 "revoked",
                 options.provider,
                 label,
+                refusal,
               );
             }
             const { expires_in: expiresIn } = data;
@@ -6313,6 +6330,7 @@ async function resolvePersonalProviderOAuthAccess(options: {
           : "rejected",
       options.provider,
       label,
+      slack && data.error ? data.error : `HTTP ${response.status}`,
     );
   }
   if (

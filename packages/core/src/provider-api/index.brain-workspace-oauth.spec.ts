@@ -288,7 +288,10 @@ describe("workspace OAuth runtime", () => {
     fetchMock.mockResolvedValueOnce(
       Response.json({ ok: false, error: code }, { status: 200 }),
     );
-    await expect(resolve()).rejects.toThrow(message);
+    await expect(resolve()).rejects.toMatchObject({
+      message,
+      details: { cause: `slack: ${code}` },
+    });
   });
 
   it("asks for more access, not a fresh sign-in, when a required scope is missing", async () => {

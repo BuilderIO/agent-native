@@ -562,9 +562,9 @@ export async function readAppSecretUncached(
       encrypted,
       rows[0].shared_encrypted_value as string | null,
     );
-  } catch {
+  } catch (cause) {
     warnUndecryptableSecret(ref);
-    throw new AppSecretDecryptionError(ref);
+    throw new AppSecretDecryptionError(ref, { cause });
   }
   if (decrypted.needsSharedCiphertext) {
     await populateSharedAppSecret(
@@ -619,17 +619,16 @@ export async function readAppSecrets(args: {
         encrypted,
         row.shared_encrypted_value as string | null,
       );
-    } catch {
+    } catch (cause) {
       warnUndecryptableSecret({
         key,
         scope: args.scope,
         scopeId: args.scopeId,
       });
-      throw new AppSecretDecryptionError({
-        key,
-        scope: args.scope,
-        scopeId: args.scopeId,
-      });
+      throw new AppSecretDecryptionError(
+        { key, scope: args.scope, scopeId: args.scopeId },
+        { cause },
+      );
     }
     if (decrypted.needsSharedCiphertext) {
       await populateSharedAppSecret(

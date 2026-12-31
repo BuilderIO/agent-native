@@ -800,6 +800,7 @@ describe("credentials encryption at rest", () => {
     ).rejects.toMatchObject({
       errorCode: "app_secret_unreadable",
       credential: "ROTATED",
+      cause: expect.any(Error),
     });
   });
 

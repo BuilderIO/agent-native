@@ -26,14 +26,17 @@ export type CredentialGrantType =
 /** Whose credential it is: the person's own, or the organization's. */
 export type CredentialSecretScope = "user" | "org";
 
+export const CREDENTIAL_UNAVAILABLE_REASONS = [
+  "missing",
+  "expired",
+  "revoked",
+  "rejected",
+  "insufficient-scope",
+  "unreadable",
+  "policy",
+] as const;
 export type CredentialUnavailableReason =
-  | "missing"
-  | "expired"
-  | "revoked"
-  | "rejected"
-  | "insufficient-scope"
-  | "unreadable"
-  | "policy";
+  (typeof CREDENTIAL_UNAVAILABLE_REASONS)[number];
 
 export interface CredentialDescriptor {
   provider?: string | undefined;
@@ -137,14 +140,21 @@ export class CredentialUnavailableError extends Error {
     grantType?: CredentialGrantType;
     secretScope?: CredentialSecretScope;
     credential?: string;
+    cause?: string;
   };
 
+  /**
+   * `options.cause` is the underlying error, kept for server logs only.
+   * `options.causeCode` is a short upstream code (such as `slack: invalid_grant`)
+   * that is safe to show users and the agent as `details.cause`.
+   */
   constructor(
     reason: CredentialUnavailableReason,
     credential: CredentialDescriptor = {},
     message: string = credentialUnavailableMessage(reason, credential),
+    options: { cause?: unknown; causeCode?: string | undefined } = {},
   ) {
-    super(message);
+    super(message, options.cause === undefined ? {} : { cause: options.cause });
     this.name = "CredentialUnavailableError";
     this.reason = reason;
     const { provider, method, grantType, secretScope, key } = credential;
@@ -160,6 +170,7 @@ export class CredentialUnavailableError extends Error {
       ...(grantType ? { grantType } : {}),
       ...(secretScope ? { secretScope } : {}),
       ...(key ? { credential: key } : {}),
+      ...(options.causeCode ? { cause: options.causeCode } : {}),
     };
   }
 }
@@ -174,11 +185,15 @@ export class AppSecretDecryptionError extends CredentialUnavailableError {
   override readonly errorCode = APP_SECRET_UNREADABLE_ERROR_CODE;
   readonly #ref?: { scope: SecretScope; scopeId: string };
 
-  constructor(ref?: { key?: string; scope?: SecretScope; scopeId?: string }) {
+  constructor(
+    ref?: { key?: string; scope?: SecretScope; scopeId?: string },
+    options: { cause?: unknown } = {},
+  ) {
     super(
       "unreadable",
       ref?.key ? { key: ref.key } : {},
       ref?.key ? undefined : "A saved connection could not be decrypted.",
+      options,
     );
     this.name = "AppSecretDecryptionError";
     if (ref?.scope && ref.scopeId !== undefined) {

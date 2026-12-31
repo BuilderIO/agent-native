@@ -1,38 +1,13 @@
 /**
- * DECLARED — strengthened independent regression draft for the future product
- * file `packages/core/src/workspace-connections/credential-unreadable.spec.ts`.
+ * An unreadable saved credential behind a workspace connection ref must record
+ * a safe `status: "error"` check, never fall through to a later scope or alias
+ * key. Covers a corrupt user legacy row, the org-first waterfall, and HubSpot
+ * ref-key aliases.
  *
- * Relative imports below are final for that product location. This copy lives
- * in a private review folder because parent source is still locked; it is not
- * a product edit and is not copied into the workspace by this draft.
- *
- * What is real here:
- * - the public wrapper `resolveWorkspaceConnectionCredentialForApp`
- * - the real `credentials/index.ts` `resolveCredentialForScope` helper and its
- *   strict opt-in path
- * - the real `credential-key-aliases.ts` `lookupKeysForRef` alias order
- * - real isolated PGlite for workspace connections and `app_secrets`
- * - real request-context propagation and real workspace store authorization
- *
- * Only the underlying legacy-row seam (`settings/store.getSetting`), the
- * cipher seam (`secrets/crypto`), and the DB transport adapter are
- * deterministic fixtures. No secret values, encryption keys, env vars,
- * network, provider SDK, browser, or server are used, and nothing is logged.
- *
- * RED boundary against current product source: `readCandidate()` calls the
- * direct scoped legacy helper without `throwOnUnreadable: true`. Three cases
- * are expected to fail for that reason:
- *   1. authorized corrupt user legacy row -> current `missing_secret`, wants
- *      the existing safe `status: "error"` classification;
- *   2. reachable unmarked org-first waterfall -> current code falls through to
- *      a later healthy workspace app secret, strict code must error and not
- *      read that later workspace value;
- *   3. HubSpot ref-key corruption -> current code falls through to a later
- *      alias app secret, strict code must error and not read any alias key.
- *
- * After only the contracted direct-scoped opt-in is added, the real helper
- * throws `AppSecretDecryptionError`, the wrapper's existing catch records the
- * safe `status: "error"` check, and all three cases should pass.
+ * Real: `resolveWorkspaceConnectionCredentialForApp`, `resolveCredentialForScope`,
+ * `lookupKeysForRef` alias order, isolated PGlite, request context and workspace
+ * store authorization. Faked: the legacy settings read, the cipher, and the DB
+ * transport adapter.
  */
 import {
   afterAll,

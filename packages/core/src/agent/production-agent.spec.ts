@@ -19289,7 +19289,8 @@ describe("runAgentLoop", () => {
         type: "tool_done",
         tool: "get-meeting",
         result:
-          "Error running get-meeting: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. (errorCode: app_secret_unreadable)",
+          "Error running get-meeting: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. (errorCode: app_secret_unreadable)\n" +
+          'Error details: {"reason":"unreadable","credential":"[REDACTED]"}',
         errorCode: "app_secret_unreadable",
       }),
     );
