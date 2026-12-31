@@ -157,8 +157,8 @@
       "t": "**Il est encore en pré-alpha, sorti pour la première fois en octobre 2026.** Ses créateurs déconseillent de l’utiliser pour des travaux clients."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**La version obtenue ici a besoin de DXF pour les dessins AutoCAD.** Elle ne peut pas ouvrir les DWG et n’a pas d’enregistrement automatique, donc fermer l’onglet peut perdre du travail non enregistré."
+      "h": "66cd263de147",
+      "t": "**La version obtenue ici a besoin de DXF pour les dessins AutoCAD.** Elle ne peut pas ouvrir les DWG. Elle récupère le travail non enregistré après la fermeture d’un onglet ou un plantage, mais n’enregistre pas votre DXF à votre place."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -609,8 +609,8 @@
       "t": "**CADCraft dans Agent-Native ne peut pas ouvrir les DWG ni charger les dessins liés.** La propre application de bureau de CADCraft prend en charge les deux, mais l’enregistrement d’un DWG peut omettre des objets.\n\nQCAD nécessite Professional pour les fichiers DWG, les copies le long d'un chemin, les styles de cotation, les fenêtres de feuilles et les dessins liés. Ces cinq outils sont absents de QCAD Community.\n\nPour de simples plans 2D, commencez par les calques, les blocs, les accrochages et DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**Gardez AutoCAD si vos clients attendent des DWG modifiables**, si vous modélisez en 3D ou si vous gérez des feuilles sur plusieurs dessins. Même un DXF qui semble correct peut revenir avec des unités changées, des calques supplémentaires ou des onglets de page manquants.\n\nEssayez CADCraft pour des plans 2D personnels qui n’ont pas besoin de revenir dans AutoCAD. Les fichiers DXF sont la voie d’entrée depuis un navigateur, et fermer un onglet peut perdre des modifications non enregistrées, car il n’y a pas d’enregistrement automatique.\n\nEssayez LibreCAD pour le travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou si vous avez besoin d’un PDF à l’échelle. Une mise en page vide a remplacé les deux feuilles nommées dans notre plan.\n\nEssayez QCAD Community pour le dessin au clavier si votre équipe accepte DXF 2000. Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan."
+      "h": "ae69209373fc",
+      "t": "**Gardez AutoCAD si vos clients attendent des DWG modifiables**, si vous modélisez en 3D ou si vous gérez des feuilles sur plusieurs dessins. Même un DXF qui semble correct peut revenir avec des unités changées, des calques supplémentaires ou des onglets de page manquants.\n\nEssayez CADCraft pour des plans 2D personnels qui n’ont pas besoin de revenir dans AutoCAD. Les fichiers DXF sont la voie d’entrée depuis un navigateur. Les modifications non enregistrées reviennent après la fermeture d’un onglet ou un plantage, mais vous enregistrez le DXF vous-même.\n\nEssayez LibreCAD pour le travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou si vous avez besoin d’un PDF à l’échelle. Une mise en page vide a remplacé les deux feuilles nommées dans notre plan.\n\nEssayez QCAD Community pour le dessin au clavier si votre équipe accepte DXF 2000. Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan."
     },
     "cmp:autocad:method": {
       "h": "48907c18778f",

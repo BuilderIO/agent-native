@@ -41,8 +41,8 @@
       "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLa versión que instalas aquí no puede abrir archivos DWG ni adjuntar dibujos vinculados. La aplicación de escritorio propia de CADCraft admite ambas cosas, pero guardar un DWG puede perder objetos."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**Considera CADCraft para planos 2D personales que no necesitan volver a AutoCAD.** Puedes editar un DXF y enviar un PDF para imprimir.\n\nLa versión temprana que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. No hay autoguardado, así que cerrar una pestaña puede perder ediciones sin guardar.\n\n**Conserva AutoCAD para DWG de clientes, modelado 3D o conjuntos de láminas con varios dibujos.** CADCraft tiene carencias en la compatibilidad con Visual LISP y no puede importar los estilos de ploteo binarios de AutoCAD."
+      "h": "7b40f5eb02ee",
+      "t": "**Considera CADCraft para planos 2D personales que no necesitan volver a AutoCAD.** Puedes editar un DXF y enviar un PDF para imprimir.\n\nLa versión temprana que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. Recupera las ediciones sin guardar tras cerrar una pestaña o un cierre inesperado, pero no guarda tu DXF por ti.\n\n**Conserva AutoCAD para DWG de clientes, modelado 3D o conjuntos de láminas con varios dibujos.** CADCraft tiene carencias en la compatibilidad con Visual LISP y no puede importar los estilos de ploteo binarios de AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "¿CADCraft guarda mi trabajo automáticamente?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Guarde un DXF antes de cerrar la pestaña.** Solo la aplicación de escritorio independiente ofrece guardado automático de archivos DXF."
+      "h": "9dac4bf41878",
+      "t": "**Guarde su DXF usted mismo.** Las ediciones sin guardar vuelven cuando abre CADCraft de nuevo, pero solo la aplicación de escritorio independiente guarda archivos DXF automáticamente."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

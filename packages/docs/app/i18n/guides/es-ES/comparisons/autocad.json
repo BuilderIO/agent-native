@@ -157,8 +157,8 @@
       "t": "**Todavía está en fase pre-alfa, lanzado por primera vez en octubre de 2026.** Sus creadores desaconsejan usarlo para trabajos de clientes."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**La versión que recibes aquí necesita DXF para dibujos de AutoCAD.** No puede abrir DWG y no tiene autoguardado, por eso cerrar la pestaña puede perder el trabajo sin guardar."
+      "h": "66cd263de147",
+      "t": "**La versión que recibes aquí necesita DXF para dibujos de AutoCAD.** No puede abrir DWG. Recupera el trabajo sin guardar tras cerrar una pestaña o un cierre inesperado, pero no guarda tu DXF por ti."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -609,8 +609,8 @@
       "t": "**CADCraft en Agent-Native no puede abrir DWG ni cargar dibujos enlazados.** La aplicación de escritorio propia de CADCraft admite ambas cosas, pero guardar un DWG puede perder objetos.\n\nQCAD requiere Professional para archivos DWG, copias a lo largo de una trayectoria, estilos de cota, accesos directos de hojas y dibujos enlazados. Estas cinco herramientas no están en QCAD Community.\n\nPara planos 2D sencillos, empieza con capas, bloques, ajustes y DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**Quédate con AutoCAD si los clientes esperan DWG editables**, modelas en 3D o gestionas hojas entre dibujos. Incluso un DXF que se ve bien puede volver con unidades cambiadas, capas de más o pestañas de página perdidas.\n\nPrueba CADCraft para planos 2D personales que no necesitan volver a AutoCAD. Los archivos DXF son la entrada desde un navegador y cerrar una pestaña puede perder las ediciones sin guardar porque no hay autoguardado.\n\nPrueba LibreCAD para trabajo DXF de una sola hoja, sobre todo si reutilizas símbolos o necesitas un PDF a escala. Un diseño vacío sustituyó ambas hojas con nombre en nuestro plano.\n\nPrueba QCAD Community para dibujar con teclado si tu equipo acepta DXF 2000. Ambas hojas de nuestro DXF guardado perdieron sus imágenes de plano."
+      "h": "ae69209373fc",
+      "t": "**Quédate con AutoCAD si los clientes esperan DWG editables**, modelas en 3D o gestionas hojas entre dibujos. Incluso un DXF que se ve bien puede volver con unidades cambiadas, capas de más o pestañas de página perdidas.\n\nPrueba CADCraft para planos 2D personales que no necesitan volver a AutoCAD. Los archivos DXF son la entrada desde un navegador. Las ediciones sin guardar vuelven tras cerrar una pestaña o un cierre inesperado, pero guardas el DXF tú mismo.\n\nPrueba LibreCAD para trabajo DXF de una sola hoja, sobre todo si reutilizas símbolos o necesitas un PDF a escala. Un diseño vacío sustituyó ambas hojas con nombre en nuestro plano.\n\nPrueba QCAD Community para dibujar con teclado si tu equipo acepta DXF 2000. Ambas hojas de nuestro DXF guardado perdieron sus imágenes de plano."
     },
     "cmp:autocad:method": {
       "h": "48907c18778f",

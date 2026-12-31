@@ -157,8 +157,8 @@
       "t": "**目前仍处于 pre-alpha 阶段，2026 年 10 月才首次发布。** 开发者不建议将其用于客户项目。"
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**在这里你拿到的版本处理 AutoCAD 图纸需要 DXF。** 它打不开 DWG，也没有自动保存，因此关闭标签页可能丢失未保存的工作。"
+      "h": "66cd263de147",
+      "t": "**在这里你拿到的版本处理 AutoCAD 图纸需要 DXF。** 它打不开 DWG。关闭标签页或崩溃后，它会恢复未保存的工作，但不会替你保存 DXF。"
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -609,8 +609,8 @@
       "t": "**Agent-Native 中的 CADCraft 打不开 DWG，也加载不了链接图纸。** CADCraft 自带的桌面应用支持这两项，但保存 DWG 可能会丢失对象。\n\nQCAD 对 DWG 文件、沿路径复制、标注样式、图纸视口和链接图纸需要 Professional。QCAD Community 缺少这五项工具。\n\n对于简单2D平面图，请从图层、图块、捕捉和 DXF 开始。"
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**如果客户需要可编辑的 DWG**，你做 3D 建模，或者你跨图管理图纸，请保留 AutoCAD。即使 DXF 看起来正确，返回时也可能单位变化、多出图层或缺少页面标签。\n\n个人 2D 计划不需要传回 AutoCAD 时，可以试试 CADCraft。从浏览器载入用 DXF，且没有自动保存，关闭标签页可能丢失未保存的编辑。\n\n单图 DXF 工作，尤其是要复用符号或需要按比例 PDF 时，可以试试 LibreCAD。在我们的计划中，一个空布局替换了两个命名图纸。\n\n团队接受 DXF 2000 时，可以试试 QCAD Community 做键盘出图。我们保存的 DXF 中两张图纸都丢失了平面图图像。"
+      "h": "ae69209373fc",
+      "t": "**如果客户需要可编辑的 DWG**，你做 3D 建模，或者你跨图管理图纸，请保留 AutoCAD。即使 DXF 看起来正确，返回时也可能单位变化、多出图层或缺少页面标签。\n\n个人 2D 计划不需要传回 AutoCAD 时，可以试试 CADCraft。从浏览器载入用 DXF。关闭标签页或崩溃后，未保存的编辑会恢复，但 DXF 需要你自己保存。\n\n单图 DXF 工作，尤其是要复用符号或需要按比例 PDF 时，可以试试 LibreCAD。在我们的计划中，一个空布局替换了两个命名图纸。\n\n团队接受 DXF 2000 时，可以试试 QCAD Community 做键盘出图。我们保存的 DXF 中两张图纸都丢失了平面图图像。"
     },
     "cmp:autocad:method": {
       "h": "48907c18778f",

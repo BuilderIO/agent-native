@@ -100,7 +100,7 @@ export const cadcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** You can edit a DXF and send a PDF for printing.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. There’s no autosave, so closing a tab can lose unsaved edits.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
+    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** You can edit a DXF and send a PDF for printing.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. It brings unsaved edits back after a closed tab or a crash, but doesn’t save your DXF for you.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
   feedback:
     "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a one-page monochrome A4 PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references.",
   method: [
@@ -266,7 +266,7 @@ export const cadcraft: AppGuide = {
   questions: [
     [
       "Does CADCraft save my work automatically?",
-      "**Save a DXF before closing the tab.** Only the separate desktop app offers automatic DXF saves.",
+      "**Save your DXF yourself.** Unsaved edits come back when you open CADCraft again, but only the separate desktop app saves DXF files automatically.",
       "CADCraft's known gaps",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
     ],

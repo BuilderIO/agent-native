@@ -157,8 +157,8 @@
       "t": "**Ainda está em pré-alfa, lançado pela primeira vez em outubro de 2026.** Os criadores desaconselham usá-lo em trabalhos para clientes."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs e não tem salvamento automático, então fechar a guia pode perder trabalho não salvo."
+      "h": "66cd263de147",
+      "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs. Ela traz de volta o trabalho não salvo após fechar uma guia ou após um travamento, mas não salva seu DXF por você."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -609,8 +609,8 @@
       "t": "**O CADCraft no Agent-Native não consegue abrir DWG nem carregar desenhos vinculados.** O aplicativo de desktop próprio do CADCraft oferece suporte a ambos, mas salvar um DWG pode descartar objetos.\n\nO QCAD exige Professional para arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folha e desenhos vinculados. Essas cinco ferramentas estão ausentes no QCAD Community.\n\nPara plantas 2D simples, comece com camadas, blocos, snaps e DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**Mantenha o AutoCAD se clientes esperam DWGs editáveis**, você modela em 3D ou gerencia folhas entre desenhos. Mesmo um DXF que parece certo pode voltar com unidades mudadas, camadas extras ou guias de página faltando.\n\nExperimente o CADCraft para plantas 2D pessoais que não precisam voltar ao AutoCAD. Arquivos DXF são a entrada a partir de um navegador, e fechar uma guia pode perder edições não salvas porque não há salvamento automático.\n\nExperimente o LibreCAD para trabalho em DXF de folha única, especialmente se você reutiliza símbolos ou precisa de um PDF em escala. Um layout vazio substituiu as duas folhas nomeadas em nossa planta.\n\nExperimente o QCAD Community para desenho por teclado se sua equipe aceita DXF 2000. As duas folhas do nosso DXF salvo perderam suas imagens de planta."
+      "h": "ae69209373fc",
+      "t": "**Mantenha o AutoCAD se clientes esperam DWGs editáveis**, você modela em 3D ou gerencia folhas entre desenhos. Mesmo um DXF que parece certo pode voltar com unidades mudadas, camadas extras ou guias de página faltando.\n\nExperimente o CADCraft para plantas 2D pessoais que não precisam voltar ao AutoCAD. Arquivos DXF são a entrada a partir de um navegador. Edições não salvas voltam após fechar uma guia ou após um travamento, mas você mesmo salva o DXF.\n\nExperimente o LibreCAD para trabalho em DXF de folha única, especialmente se você reutiliza símbolos ou precisa de um PDF em escala. Um layout vazio substituiu as duas folhas nomeadas em nossa planta.\n\nExperimente o QCAD Community para desenho por teclado se sua equipe aceita DXF 2000. As duas folhas do nosso DXF salvo perderam suas imagens de planta."
     },
     "cmp:autocad:method": {
       "h": "48907c18778f",

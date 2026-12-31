@@ -41,8 +41,8 @@
       "t": "**Continue usando o AutoCAD se você gerencia folhas em vários desenhos.** O CADCraft oferece vistas em escala em folhas individuais, mas não tem o Sheet Set Manager nem o eTransmit do AutoCAD para reunir arquivos vinculados.\n\nA versão que você instala aqui não pode abrir arquivos DWG nem anexar desenhos vinculados. O próprio aplicativo para desktop do CADCraft oferece suporte a ambos, mas salvar um DWG pode descartar objetos."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**Considere o CADCraft para planos 2D pessoais que não precisam voltar ao AutoCAD.** Você pode editar um DXF e enviar um PDF para impressão.\n\nA versão inicial que o Agent-Native instala não consegue abrir DWGs nem anexar desenhos vinculados. Não há salvamento automático, então fechar uma aba pode perder edições não salvas.\n\n**Mantenha o AutoCAD para DWGs de clientes, modelagem 3D ou conjuntos de folhas com vários desenhos.** O CADCraft tem lacunas no suporte a Visual LISP e não consegue importar os estilos de plotagem binários do AutoCAD."
+      "h": "7b40f5eb02ee",
+      "t": "**Considere o CADCraft para planos 2D pessoais que não precisam voltar ao AutoCAD.** Você pode editar um DXF e enviar um PDF para impressão.\n\nA versão inicial que o Agent-Native instala não consegue abrir DWGs nem anexar desenhos vinculados. Ela traz de volta edições não salvas após fechar uma aba ou após um travamento, mas não salva seu DXF por você.\n\n**Mantenha o AutoCAD para DWGs de clientes, modelagem 3D ou conjuntos de folhas com vários desenhos.** O CADCraft tem lacunas no suporte a Visual LISP e não consegue importar os estilos de plotagem binários do AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "O CADCraft salva meu trabalho automaticamente?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Salve um DXF antes de fechar a aba.** Só o aplicativo para desktop, disponível em um download separado, salva arquivos DXF automaticamente."
+      "h": "9dac4bf41878",
+      "t": "**Salve seu DXF você mesmo.** Edições não salvas voltam quando você abre o CADCraft novamente, mas só o aplicativo para desktop separado salva arquivos DXF automaticamente."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

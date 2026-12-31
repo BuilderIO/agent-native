@@ -41,8 +41,8 @@
       "t": "**如果您要管理多張圖面中的圖紙，請保留 AutoCAD。**CADCraft 支援在個別圖紙上使用依比例縮放的視圖，但沒有 AutoCAD 的 Sheet Set Manager 和 eTransmit，無法用來彙整連結檔案。\n\n您在此安裝的版本無法開啟 DWG 檔案或附加連結圖面。CADCraft 自己的桌面應用程式兩者皆支援，但儲存 DWG 時可能會遺失物件。"
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**如果你的個人 2D 圖面不需要傳回 AutoCAD，可以考慮 CADCraft。** 你可以編輯 DXF，並傳送 PDF 供列印。\n\nAgent-Native 安裝的早期版本無法開啟 DWG 或附加連結圖面。它沒有自動儲存，所以關閉分頁可能會遺失尚未儲存的編輯。\n\n**客戶 DWG、3D 建模或多圖面圖紙組，請保留 AutoCAD。** CADCraft 對 Visual LISP 的支援有缺口，也無法匯入 AutoCAD 的二進位印表機樣式。"
+      "h": "7b40f5eb02ee",
+      "t": "**如果你的個人 2D 圖面不需要傳回 AutoCAD，可以考慮 CADCraft。** 你可以編輯 DXF，並傳送 PDF 供列印。\n\nAgent-Native 安裝的早期版本無法開啟 DWG 或附加連結圖面。在分頁關閉或當機後，它會恢復尚未儲存的編輯，但不會替你儲存 DXF。\n\n**客戶 DWG、3D 建模或多圖面圖紙組，請保留 AutoCAD。** CADCraft 對 Visual LISP 的支援有缺口，也無法匯入 AutoCAD 的二進位印表機樣式。"
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "CADCraft 會自動儲存我的工作嗎？"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**關閉分頁前請先儲存 DXF。**只有另外下載的桌面應用程式支援自動儲存 DXF。"
+      "h": "9dac4bf41878",
+      "t": "**請自行儲存你的 DXF。**再次開啟 CADCraft 時未儲存的編輯會恢復，但只有獨立的桌面應用程式會自動儲存 DXF 檔案。"
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

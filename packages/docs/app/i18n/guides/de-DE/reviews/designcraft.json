@@ -73,8 +73,8 @@
       "t": "**Schnelle PDF-Exporte.** Nach einer Korrektur konnten wir ein ganzes Buch in wenigen Sekunden erneut Korrektur lesen."
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**Speichern Sie vor dem Neuladen der Web-App.** Sie können nicht gespeicherte Bearbeitungen verlieren."
+      "h": "aadc90cc21d9",
+      "t": "**Speichern Sie Ihr Layout selbst.** Die Version, die Agent-Native installiert, stellt nicht gespeicherte Bearbeitungen nach einem Neuladen oder einem Absturz wieder her, speichert die Datei aber nicht für Sie."
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
@@ -309,8 +309,8 @@
       "t": "Speichert DesignCraft meine Arbeit zuverlässig?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**Nicht gespeicherte Änderungen gehen in der hier verfügbaren App verloren**, und ein Nutzer berichtete von einem langen Dokument, das sich öffnete, aber nicht speichern ließ."
+      "h": "6c4cf7fcd78b",
+      "t": "**Die Version, die Agent-Native installiert, stellt nicht gespeicherte Änderungen nach einem Neuladen oder einem Absturz wieder her**, speichert die Datei aber nicht für Sie. Ein Nutzer berichtete von einem langen Dokument, das sich öffnete, aber nicht speichern ließ."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",

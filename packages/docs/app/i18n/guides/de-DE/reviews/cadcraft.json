@@ -41,8 +41,8 @@
       "t": "**Behalten Sie AutoCAD, wenn Sie Pläne über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt maßstabsgetreue Ansichten auf einzelnen Plänen, bietet aber weder den Sheet Set Manager von AutoCAD noch eTransmit zum Sammeln verknüpfter Dateien.\n\nDie Version, die Sie hier installieren, kann keine DWG-Dateien öffnen oder verknüpfte Zeichnungen anhängen. CADCrafts eigene Desktop-App unterstützt beides, aber das Speichern einer DWG kann Objekte verwerfen."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**Erwäge CADCraft für persönliche 2D-Pläne, die nicht zu AutoCAD zurück müssen.** Du kannst eine DXF bearbeiten und eine PDF zum Drucken senden.\n\nDie frühe Version, die Agent-Native installiert, kann keine DWGs öffnen oder verknüpfte Zeichnungen anhängen. Es gibt keine Autospeicherung, daher können beim Schließen eines Tabs ungespeicherte Bearbeitungen verloren gehen.\n\n**Behalte AutoCAD für Kunden-DWGs, 3D-Modellierung oder Blattsets mit mehreren Zeichnungen.** CADCraft hat Lücken bei der Unterstützung von Visual LISP und kann AutoCADs binäre Plotstile nicht importieren."
+      "h": "7b40f5eb02ee",
+      "t": "**Erwäge CADCraft für persönliche 2D-Pläne, die nicht zu AutoCAD zurück müssen.** Du kannst eine DXF bearbeiten und eine PDF zum Drucken senden.\n\nDie frühe Version, die Agent-Native installiert, kann keine DWGs öffnen oder verknüpfte Zeichnungen anhängen. Sie stellt ungespeicherte Bearbeitungen nach einem geschlossenen Tab oder einem Absturz wieder her, speichert deine DXF aber nicht für dich.\n\n**Behalte AutoCAD für Kunden-DWGs, 3D-Modellierung oder Blattsets mit mehreren Zeichnungen.** CADCraft hat Lücken bei der Unterstützung von Visual LISP und kann AutoCADs binäre Plotstile nicht importieren."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "Speichert CADCraft meine Arbeit automatisch?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Speichern Sie eine DXF, bevor Sie den Tab schließen.** Automatisches Speichern von DXFs gibt es nur in der separaten Desktop-App."
+      "h": "9dac4bf41878",
+      "t": "**Speichern Sie Ihre DXF selbst.** Ungespeicherte Bearbeitungen kommen zurück, wenn Sie CADCraft wieder öffnen, aber nur die separate Desktop-App speichert DXF-Dateien automatisch."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",

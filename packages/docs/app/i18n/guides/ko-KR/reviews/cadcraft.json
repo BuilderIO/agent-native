@@ -41,8 +41,8 @@
       "t": "**여러 도면의 시트를 관리한다면 AutoCAD를 계속 사용하세요.** CADCraft는 개별 시트에서 축척이 적용된 뷰를 지원하지만, 연결된 파일을 모으는 AutoCAD의 Sheet Set Manager와 eTransmit 기능은 없습니다.\n\n여기서 설치하는 버전은 DWG 파일을 열거나 연결된 도면을 첨부할 수 없습니다. CADCraft 자체 데스크톱 앱은 둘 다 지원하지만, DWG를 저장할 때 개체가 누락될 수 있습니다."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**AutoCAD로 다시 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 고려하세요.** DXF를 편집하고 인쇄용 PDF를 보낼 수 있습니다.\n\nAgent-Native가 설치하는 초기 버전은 DWG를 열거나 연결된 도면을 첨부할 수 없습니다. 자동 저장이 없으므로 탭을 닫으면 저장되지 않은 편집을 잃을 수 있습니다.\n\n**클라이언트 DWG, 3D 모델링, 여러 도면으로 된 시트 세트에는 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원에 빈틈이 있고 AutoCAD의 binary plot styles를 가져올 수 없습니다."
+      "h": "7b40f5eb02ee",
+      "t": "**AutoCAD로 다시 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 고려하세요.** DXF를 편집하고 인쇄용 PDF를 보낼 수 있습니다.\n\nAgent-Native가 설치하는 초기 버전은 DWG를 열거나 연결된 도면을 첨부할 수 없습니다. 탭을 닫거나 충돌이 발생한 후에도 저장되지 않은 편집을 복구해 주지만, DXF를 대신 저장해 주지는 않습니다.\n\n**클라이언트 DWG, 3D 모델링, 여러 도면으로 된 시트 세트에는 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원에 빈틈이 있고 AutoCAD의 binary plot styles를 가져올 수 없습니다."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -261,8 +261,8 @@
       "t": "CADCraft는 작업 내용을 자동으로 저장하나요?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**탭을 닫기 전에 DXF 파일을 저장하세요.** DXF 자동 저장은 별도의 데스크톱 앱에서만 제공됩니다."
+      "h": "9dac4bf41878",
+      "t": "**DXF는 직접 저장하세요.** CADCraft를 다시 열면 저장하지 않은 편집 내용이 돌아오지만, 별도의 데스크톱 앱에서만 DXF 파일을 자동으로 저장합니다."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
