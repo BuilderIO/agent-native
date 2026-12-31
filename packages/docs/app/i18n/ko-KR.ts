@@ -4849,8 +4849,6 @@ const koKR = {
       "ArmorPaint와 TextureCraft를 비교하는 속도 테스트를 다시 측정하고 있어, 이 테스트의 속도 등급은 바뀔 수 있습니다.",
     retimingSlides:
       "세 슬라이드 앱이 덱을 열고, 사진을 바꾸고, PDF를 내보내는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingViewing:
-      "두 앱이 디자인을 표시하는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },

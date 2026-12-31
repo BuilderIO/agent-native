@@ -4637,8 +4637,6 @@ const zhCN = {
       "我们正在重新测试 ArmorPaint 与 TextureCraft 的速度，因此该测试得出的速度评级可能会改变。",
     retimingSlides:
       "我们正在重新测量这三款幻灯片应用打开文稿、替换图片和导出 PDF 的时间，因此速度评级可能会变化。",
-    retimingViewing:
-      "我们正在重新测量这两款应用显示设计稿的时间，因此速度评级可能会变化。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

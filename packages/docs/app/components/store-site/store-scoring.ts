@@ -781,11 +781,6 @@ export const retimings = {
     textKey: "speed.retimingPainting",
     note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
   },
-  viewing: {
-    apps: ["Figma", "FigCraft"],
-    textKey: "speed.retimingViewing",
-    note: "We’re retiming how these two apps show a design, so these speed grades may change.",
-  },
   slides: {
     apps: ["Pitch", "Open Slide", "DeckCraft"],
     textKey: "speed.retimingSlides",

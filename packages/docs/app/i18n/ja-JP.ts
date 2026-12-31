@@ -4888,8 +4888,6 @@ const jaJP = {
       "ArmorPaintとTextureCraftの比較を計測し直しているため、このテストの速度の評価は変わる可能性があります。",
     retimingSlides:
       "この3つのスライドアプリで、ファイルを開く、画像を差し替える、PDFを書き出す時間を計り直しているため、速度の評価が変わる可能性があります。",
-    retimingViewing:
-      "この2つのアプリでデザインを表示する時間を計り直しているため、速度の評価が変わる可能性があります。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
   },

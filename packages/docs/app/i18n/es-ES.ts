@@ -4952,8 +4952,6 @@ const esES = {
       "Estamos volviendo a cronometrar ArmorPaint frente a TextureCraft, así que las notas de velocidad de esa prueba pueden cambiar.",
     retimingSlides:
       "Estamos volviendo a cronometrar cómo estas tres apps de diapositivas abren presentaciones, sustituyen imágenes y exportan a PDF, así que sus notas de velocidad pueden cambiar.",
-    retimingViewing:
-      "Estamos volviendo a cronometrar cómo muestran un diseño estas dos apps, así que sus notas de velocidad pueden cambiar.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
   },
