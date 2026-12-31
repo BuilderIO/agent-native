@@ -364,7 +364,8 @@ describe("runtime diagnostics", () => {
 describe("migration schema clause (D210)", () => {
   const fakeExec = (answers: Record<string, unknown>) => ({
     execute: async (sql: unknown) => {
-      const text = String(sql);
+      const text =
+        typeof sql === "string" ? sql : String((sql as { sql?: unknown }).sql);
       const key = Object.keys(answers).find((needle) => text.includes(needle));
       if (!key) return { rows: [], rowsAffected: 0 };
       const value = answers[key];
@@ -413,7 +414,10 @@ describe("migration schema clause (D210)", () => {
     const seen: string[] = [];
     const exec = {
       execute: async (sql: unknown) => {
-        const text = String(sql);
+        const text =
+          typeof sql === "string"
+            ? sql
+            : String((sql as { sql?: unknown }).sql);
         seen.push(text);
         if (text.includes("information_schema.columns"))
           return {

@@ -64,6 +64,7 @@ export function quoteQualifiedTable(schema: string, table: string): string {
       `Invalid PostgreSQL table name "${table}". Expected a plain identifier matching /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/ (max 63 bytes).`,
     );
   }
+  // raw-sql-ok: both validSchema and table are validated identifier tokens above
   return `"${validSchema}"."${table}"`;
 }
 
