@@ -770,11 +770,6 @@ export const retimings = {
     textKey: "speed.retimingTest",
     note: "We’re retiming this test, so these speed grades may change.",
   },
-  month: {
-    apps: ["Google Calendar", "Thunderbird"],
-    textKey: "speed.retimingMonth",
-    note: "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
-  },
 } as const;
 export type Retiming = keyof typeof retimings;
 

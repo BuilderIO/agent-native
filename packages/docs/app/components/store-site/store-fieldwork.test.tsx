@@ -2006,14 +2006,15 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   const review = reviews.find((item) => item.id === "calendar");
   assert(guide && review);
   const { originalScores, rows } = guideScores(guide);
-  // oracle-change: The direct calendar comparison uses one launch and two five-action jobs.
-  expect(originalScores.performance).toBeCloseTo(80.67, 2);
+  // oracle-change: A December 31 rerun on an M2 Pro replaces the December 27 times.
+  expect(originalScores.performance).toBeCloseTo(65.24, 2);
   expect(
     rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
   ).toBeCloseTo(100, 2);
   expect(
     rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(100, 2);
+    // oracle-change: Google Calendar now opens December sooner than Thunderbird.
+  ).toBeCloseTo(94.19, 2);
   expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
 });
 

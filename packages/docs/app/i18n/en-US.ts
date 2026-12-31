@@ -4861,8 +4861,6 @@ const enUS = {
     retimingPhotos:
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
     retimingTest: "We’re retiming this test, so these speed grades may change.",
-    retimingMonth:
-      "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

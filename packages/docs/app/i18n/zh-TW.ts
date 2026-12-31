@@ -4647,8 +4647,6 @@ const messages = {
     retimingPhotos:
       "我們正在重新測量這兩款相片應用程式上傳和建立相簿的時間，因此這些速度評分可能會改變。",
     retimingTest: "我們正在重新測試這組比較，因此這些速度評等可能會變更。",
-    retimingMonth:
-      "我們正在重新測量這兩款行事曆切換月份的時間。速度評分沒有變動。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
   },
