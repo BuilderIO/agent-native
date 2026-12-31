@@ -301,12 +301,12 @@
       "t": "O WordCraft é seguro para documentos importantes?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "b209b556622e",
-      "t": "O WordCraft afirma que seu app de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Nossa verificação cobriu um recarregamento comum no app web. Não testamos a recuperação de falhas nem ativamos o AutoSave."
+      "h": "510a9916db72",
+      "t": "**O WordCraft da Store não recupera o trabalho não salvo após um travamento, então salve com frequência.** O WordCraft diz que o app de desktop dos próprios criadores salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos esse app."
     },
     "rev:wordcraft:qa[1][2]": {
-      "h": "c4666edef3b8",
-      "t": "Como o WordCraft recupera seu trabalho"
+      "h": "372bd192f9f1",
+      "t": "O que o WordCraft diz sobre cópias de recuperação"
     },
     "rev:wordcraft:qa[2][0]": {
       "h": "ef13f01014d9",

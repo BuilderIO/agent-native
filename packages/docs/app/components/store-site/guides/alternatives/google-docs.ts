@@ -179,7 +179,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "**Save before reloading WordCraft in your browser.** In the web edition, AutoSave appeared to be off. We confirmed the browser’s reload warning and lost our unsaved edit.\n\nWordCraft says its desktop app saves recovery copies except for password-protected files. We didn’t test crash recovery or reloading with AutoSave on.",
+            a: "**WordCraft from the Store doesn’t bring back unsaved work after a crash, so save often.** In the web edition, AutoSave appeared to be off. We confirmed the browser’s reload warning and lost our unsaved edit.\n\nWordCraft says its own desktop app saves recovery copies, except for password-protected files. We didn’t test that app.",
             sources: [
               [
                 "WordCraft’s documentation",

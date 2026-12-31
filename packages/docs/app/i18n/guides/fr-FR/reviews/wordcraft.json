@@ -301,12 +301,12 @@
       "t": "WordCraft est-il sûr pour les documents importants ?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "b209b556622e",
-      "t": "WordCraft affirme que son application de bureau **enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe**. Notre vérification a porté sur un simple rechargement dans l’application web. Nous n’avons pas testé la récupération après plantage ni activé AutoSave."
+      "h": "510a9916db72",
+      "t": "**La version de WordCraft proposée dans le Store ne récupère pas le travail non enregistré après un plantage : enregistrez souvent.** WordCraft indique que l’application de bureau de ses créateurs enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé cette application."
     },
     "rev:wordcraft:qa[1][2]": {
-      "h": "c4666edef3b8",
-      "t": "Comment WordCraft récupère votre travail"
+      "h": "372bd192f9f1",
+      "t": "Ce que dit WordCraft sur les copies de récupération"
     },
     "rev:wordcraft:qa[2][0]": {
       "h": "ef13f01014d9",

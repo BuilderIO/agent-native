@@ -251,8 +251,8 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. Our check covered an ordinary reload in the web app. We didn’t test crash recovery or turn AutoSave on.",
-      "How WordCraft recovers your work",
+      "**WordCraft from the Store doesn’t bring back unsaved work after a crash, so save often.** WordCraft says its own desktop app saves recovery copies, except for password-protected files. We didn’t test that app.",
+      "What WordCraft says about recovery copies",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
     [
