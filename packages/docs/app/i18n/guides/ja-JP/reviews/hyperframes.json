@@ -397,8 +397,8 @@
       "t": "GitHub、2026、Linux 上"
     },
     "rev:hyperframes:perf": {
-      "h": "e1b00ba4453b",
-      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
+      "h": "ca83ad77d984",
+      "t": "**12月30日のテストでは、同じクリップのレンダリングに、古いビルドのEffectCraft Web版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。**EffectCraftの結果と評価は、そのビルドだけに当てはまります。**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -409,8 +409,8 @@
       "t": "HyperFramesはウェブページを、文章や数値を差し替えて更新できる動画に変換します。**書き出しにはコマンドラインが必要になる場合があります。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "43e3938b8024",
-      "t": "プロジェクトを開く操作と静止画の保存は5回、H.264動画は4回、ProResと大きいプロジェクトは3回 · Mac · 2026年12月30日"
+      "h": "c8574618afe6",
+      "t": "プロジェクトを開く操作と静止画の保存は5回、H.264動画は4回、ProResと大きいプロジェクトは3回 · Mac · 2026年12月30日 · Desktop 0.2.2425のEffectCraft"
     }
   }
 }

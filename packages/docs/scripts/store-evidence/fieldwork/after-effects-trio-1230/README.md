@@ -59,6 +59,10 @@ Speed letters (B, D, C) and Overall letters (B, C, C) stay the same in every row
 
 We checked the last 30 captured frames of each EffectCraft H.264 render on this Mac. In three of the four counted renders (rounds 2 to 4), a warning that the graphics device had been lost appeared before the video file was written. All 300 frames of the video decoded. We don’t know whether the loss changed the render time. One of the two stopped tries also showed the warning. Neither stopped try counts. The times, grades and reason for stopping are unchanged.
 
+## Which EffectCraft build these results cover
+
+EffectCraft’s times and grade in this note are for the build packaged with Agent-Native Desktop 0.2.2425. They are historical. A later check compared that build with the one from Desktop 0.2.2705 on a different Mac, and the video render times differed by more than the 5% limit set before that check. The newer build needs a new comparison of all three apps before it can have a grade. Times from that check are not mixed into this comparison.
+
 ## Other readings
 
 These are not graded.

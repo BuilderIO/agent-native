@@ -593,20 +593,20 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "e1b00ba4453b",
-      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "43e3938b8024",
-      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
       "h": "ece1de4283cd",
       "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "cc82b4ff846f",
-      "t": "我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及我们的 Store 所安装的版本 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
+      "h": "43247d152797",
+      "t": "我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的时间和评级只适用于它。之后的 Desktop 版本包含不同的 EffectCraft 构建。我们在另一台 Mac 上将其中一个（来自 Desktop 0.2.2705）与旧构建做了对比。它的视频渲染时间变化较大，需要重新测试全部三款应用。我们尚未进行该测试，因此不给它或之后的任何构建评级。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -621,12 +621,12 @@
       "t": "Mac 上的 After Effects、EffectCraft 与 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "e1b00ba4453b",
-      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "cmp:after-effects:trial.method": {
-      "h": "dff85bf36a45",
-      "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及我们的 Store 所安装的版本 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
+      "h": "356c243acfbe",
+      "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的时间和评级只适用于它。之后的 Desktop 版本包含不同的 EffectCraft 构建。我们在另一台 Mac 上将其中一个（来自 Desktop 0.2.2705）与旧构建做了对比。它的视频渲染时间变化较大，需要重新测试全部三款应用。我们尚未进行该测试，因此不给它或之后的任何构建评级。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -673,8 +673,12 @@
       "t": "适合动态图形与合成，免费但非开源"
     },
     "cmp:after-effects:trial.scope": {
-      "h": "43e3938b8024",
-      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
+    },
+    "cmp:after-effects:trial.timesNote": {
+      "h": "6d41a28d057a",
+      "t": "EffectCraft 的时间和评级针对 Desktop 0.2.2425 中的构建。更新的构建尚未评级。"
     }
   }
 }
