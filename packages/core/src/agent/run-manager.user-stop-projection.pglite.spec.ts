@@ -1095,6 +1095,70 @@ describe("a same-id replacement run", () => {
   );
 
   it.each([
+    { name: "an unleased", id: "unleased", executionLease: false },
+    { name: "a leased", id: "leased", executionLease: true },
+  ])(
+    "keeps a stream that was already following $name run",
+    async ({ id, executionLease }) => {
+      const runId = `run-same-id-follow-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      let sendReplaced!: Parameters<Parameters<typeof startRun>[2]>[0];
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send, signal) => {
+          sendReplaced = send;
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+        },
+        undefined,
+        options,
+      );
+      let replacement: ReturnType<typeof startRun> | undefined;
+      try {
+        await persisted.promise;
+        const published = publishedEvents(subscribeToRun(runId, 0));
+        // Still queued at replacement, so only the journal can deliver it.
+        void sendReplaced({ type: "text", text: "queued" });
+
+        replacement = startRun(
+          runId,
+          runId,
+          async (send) => {
+            await send({ type: "text", text: "new" });
+          },
+          undefined,
+          options,
+        );
+
+        expect(await published).toMatchObject([
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "queued" },
+          { seq: 2, type: "text", text: "new" },
+          { seq: 3, type: "done" },
+        ]);
+        await Promise.all([replaced.finalized, replacement.finalized]);
+        expect(replaced).toMatchObject({
+          status: "aborted",
+          abortReason: "superseded",
+        });
+      } finally {
+        replaced.abort.abort("test-cleanup");
+        replacement?.abort.abort("test-cleanup");
+        await Promise.allSettled([replaced.finalized, replacement?.finalized]);
+      }
+    },
+  );
+
+  it.each([
     {
       name: "callback is slow to exit",
       id: "callback",

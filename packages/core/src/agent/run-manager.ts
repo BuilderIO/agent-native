@@ -146,6 +146,11 @@ export interface StartedRun extends ActiveRun {
 
 const activeRuns = new Map<string, StartedRun>();
 const threadToRun = new Map<string, string>();
+// Repoints a live stream at the same-id run that takes its subscriber over.
+const subscriberHandoffs = new WeakMap<
+  (event: RunEvent) => void,
+  (next: ActiveRun) => void
+>();
 
 function peekRunEventSeq(run: ActiveRun): number {
   return run.nextEventSeq ?? run.events.length;
@@ -957,10 +962,15 @@ export function startRun(
   }
   const existingRunId = threadToRun.get(threadId);
   let supersededRun: StartedRun | undefined;
+  let inheritedSubscribers: Array<(event: RunEvent) => void> = [];
   if (existingRunId) {
     if (existingRunId === runId) {
       const existingRun = activeRuns.get(existingRunId);
       if (existingRun?.status === "running") {
+        // Detached before the abort: its terminal would take the sequence the
+        // replacement's first event uses, and close the stream ahead of it.
+        inheritedSubscribers = [...existingRun.subscribers];
+        existingRun.subscribers.clear();
         abortInMemoryRun(existingRun, "superseded");
         supersededRun = existingRun;
       }
@@ -1064,6 +1074,10 @@ export function startRun(
 
   activeRuns.set(runId, run);
   threadToRun.set(threadId, runId);
+  for (const subscriber of inheritedSubscribers) {
+    subscriberHandoffs.get(subscriber)?.(run);
+    run.subscribers.add(subscriber);
+  }
 
   let privateTurn = false;
   const privateReplyEventsForCompletion = new WeakMap<RunEvent, RunEvent>();
@@ -3415,6 +3429,8 @@ function subscribeInMemory(
   let subscriberRef: ((event: RunEvent) => void) | null = null;
   let pingTimer: ReturnType<typeof setInterval> | null = null;
   let terminalSettleTimer: ReturnType<typeof setTimeout> | null = null;
+  // A replacement republishes the journal to subscribers it inherited.
+  let nextSeq = fromSeq;
 
   return new ReadableStream({
     start(controller) {
@@ -3440,6 +3456,7 @@ function subscribeInMemory(
         } catch {
           return;
         }
+        nextSeq = Math.max(nextSeq, runEvent.seq + 1);
       }
 
       if (
@@ -3514,13 +3531,20 @@ function subscribeInMemory(
 
       subscriberRef = (event: RunEvent) => {
         // A same-id replacement publishes its history after subscribers attach.
-        if (event.seq < fromSeq && !isTerminalRunEvent(event.event)) return;
+        // An unreadable journal streams no sequence, so none can be a repeat.
+        if (
+          !run.journalUnreadable &&
+          event.seq < nextSeq &&
+          !isTerminalRunEvent(event.event)
+        )
+          return;
         try {
           controller.enqueue(
             encoder.encode(
               `data: ${JSON.stringify(streamRunEvent(run, event))}\n\n`,
             ),
           );
+          nextSeq = Math.max(nextSeq, event.seq + 1);
           if (isTerminalRunEvent(event.event)) {
             run.subscribers.delete(subscriberRef!);
             if (pingTimer) clearInterval(pingTimer);
@@ -3532,6 +3556,9 @@ function subscribeInMemory(
         }
       };
 
+      subscriberHandoffs.set(subscriberRef, (next) => {
+        run = next;
+      });
       run.subscribers.add(subscriberRef);
     },
     cancel() {
