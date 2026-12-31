@@ -48,6 +48,10 @@
       "h": "be52d520875c",
       "t": "Painter와 TextureCraft에서 같은 16가지 기능을 확인했습니다."
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "e3708250879f",
+      "t": "TextureCraft의 종합 평가는 C에 살짝 못 미칩니다."
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft는 3D 모델을 그릴 수 있는 무료 오픈 소스 앱으로, Painter와 비슷한 레이아웃을 사용합니다. 왼쪽에는 재질, 가운데에는 모델, 오른쪽에는 레이어가 있습니다. SPP 파일을 읽을 수 없으므로 공유된 Painter 프로젝트는 Painter에서 계속 작업해야 합니다."

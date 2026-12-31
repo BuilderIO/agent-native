@@ -48,6 +48,10 @@
       "h": "be52d520875c",
       "t": "Comparamos las mismas 16 funciones de Painter y TextureCraft."
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "e3708250879f",
+      "t": "La nota general de TextureCraft queda justo por debajo de una C."
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft es una app gratuita y de código abierto para pintar modelos 3D, con una distribución similar a la de Painter: materiales a la izquierda, el modelo en el centro y capas a la derecha. No puede leer archivos SPP, así que los proyectos compartidos de Painter se quedan en Painter."

@@ -48,6 +48,10 @@
       "h": "be52d520875c",
       "t": "我们用相同的 16 项功能对比了 Painter 和 TextureCraft。"
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "e3708250879f",
+      "t": "TextureCraft 的总评仅略低于 C。"
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft 是一款免费开源的 3D 模型绘画应用，布局和 Painter 相似：左侧是材质，中间是模型，右侧是图层。它无法读取 SPP 文件，因此共享的 Painter 项目仍需在 Painter 中打开。"

@@ -48,6 +48,10 @@
       "h": "be52d520875c",
       "t": "Painter と TextureCraft の同じ16機能を確認しました。"
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "e3708250879f",
+      "t": "TextureCraft の総合評価は、C にわずかに届きません。"
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraftは、3Dモデルをペイントできる無料のオープンソースアプリです。Painterと同じように、左にマテリアル、中央にモデル、右にレイヤーが表示されます。SPPファイルを読み込めないため、共有されたPainterプロジェクトはPainterで開く必要があります。"
