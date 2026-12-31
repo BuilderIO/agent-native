@@ -1028,6 +1028,13 @@ async function publishedEvents(stream: ReadableStream<Uint8Array> | null) {
 async function publishedSeqs(stream: ReadableStream<Uint8Array> | null) {
   return (await publishedEvents(stream)).map(({ seq }) => seq);
 }
+async function terminalState(runId: string) {
+  const { rows } = await pglite.query(
+    "SELECT status, terminal_reason, thread_projection_pending FROM agent_runs WHERE id = ?",
+    [runId],
+  );
+  return rows[0];
+}
 
 describe("a same-id replacement run", () => {
   it.each([
@@ -1336,9 +1343,18 @@ describe("a same-id replacement run", () => {
         abortRun(runId);
       },
     },
+    {
+      name: "another server",
+      id: "remote",
+      stop: async (runId: string) => {
+        await markRunAborted(runId, "user");
+      },
+      // This server learns of the Stop only when its claim is refused.
+      endsWaitFirst: true,
+    },
   ])(
     "sequences a Stop by $name during the wait after the replaced run's events",
-    async ({ id, stop }) => {
+    async ({ id, stop, endsWaitFirst }) => {
       const runId = `run-same-id-stop-${id}`;
       const options = {
         executionLease: true,
@@ -1360,6 +1376,7 @@ describe("a same-id replacement run", () => {
       );
       let replacement: ReturnType<typeof startRun> | undefined;
       let replacementRan = false;
+      const completion = vi.fn();
       try {
         await persisted.promise;
         replacement = startRun(
@@ -1368,7 +1385,7 @@ describe("a same-id replacement run", () => {
           async () => {
             replacementRan = true;
           },
-          undefined,
+          completion,
           options,
         );
         const published = publishedEvents(subscribeToRun(runId, 0));
@@ -1377,6 +1394,7 @@ describe("a same-id replacement run", () => {
         await new Promise((resolve) => setImmediate(resolve));
 
         await stop(runId);
+        if (endsWaitFirst) settle.resolve();
 
         expect(await published).toMatchObject([
           { seq: 0, type: "text" },
@@ -1392,6 +1410,24 @@ describe("a same-id replacement run", () => {
         await Promise.allSettled([replaced.finalized, replacement?.finalized]);
       }
       expect(replacementRan).toBe(false);
+      // No lease was claimed, so the save goes to the projection retry.
+      expect(completion).not.toHaveBeenCalled();
+      expect({
+        abortReason: replacement?.abortReason,
+        state: await terminalState(runId),
+        rows: await events(runId),
+      }).toEqual({
+        abortReason: "user",
+        state: {
+          status: "aborted",
+          terminal_reason: "aborted:user",
+          thread_projection_pending: true,
+        },
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "done", reason: "user" },
+        ],
+      });
     },
   );
 
@@ -1421,6 +1457,7 @@ describe("a same-id replacement run", () => {
         undefined,
         options,
       );
+      const completion = vi.fn();
       try {
         await persisted.promise;
         batchHarness.unreadableJournal = runId;
@@ -1428,7 +1465,7 @@ describe("a same-id replacement run", () => {
           runId,
           runId,
           async () => {},
-          undefined,
+          completion,
           options,
         );
         const published = publishedEvents(subscribeToRun(runId, 0));
@@ -1451,8 +1488,61 @@ describe("a same-id replacement run", () => {
       expect(await events(runId)).toEqual([
         { seq: 0, type: "text", text: "old" },
       ]);
+      expect(completion).not.toHaveBeenCalled();
+      expect(await terminalState(runId)).toEqual({
+        status: "errored",
+        terminal_reason: "error:run_event_persistence_failed",
+        thread_projection_pending: true,
+      });
     },
   );
+
+  it("leaves a stopped replacement's unread journal to the projection retry", async () => {
+    const runId = "run-same-id-unreadable-stopped";
+    const options = { softTimeoutMs: 0, noProgressTimeoutMs: 0 };
+    const persisted = gate();
+    const replaced = startRun(
+      runId,
+      runId,
+      async (send, signal) => {
+        await send({ type: "text", text: "old" });
+        persisted.resolve();
+        await new Promise<void>((resolve) =>
+          signal.addEventListener("abort", () => resolve(), { once: true }),
+        );
+      },
+      undefined,
+      options,
+    );
+    const completion = vi.fn();
+    try {
+      await persisted.promise;
+      batchHarness.unreadableJournal = runId;
+      const replacement = startRun(
+        runId,
+        runId,
+        async () => {},
+        completion,
+        options,
+      );
+      const finalized = expect(replacement.finalized).rejects.toThrow(
+        "journal unavailable",
+      );
+      await abortRunDurably(runId);
+      await finalized;
+      expect(replacement.abortReason).toBe("user");
+    } finally {
+      batchHarness.unreadableJournal = null;
+      replaced.abort.abort("test-cleanup");
+      await replaced.finalized.catch(() => {});
+    }
+    expect(completion).not.toHaveBeenCalled();
+    expect(await terminalState(runId)).toEqual({
+      status: "aborted",
+      terminal_reason: "aborted:user",
+      thread_projection_pending: true,
+    });
+  });
 });
 
 describe("durable abort with queued batch events", () => {

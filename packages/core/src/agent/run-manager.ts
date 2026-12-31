@@ -1211,14 +1211,20 @@ export function startRun(
   };
 
   let executionLeaseClaimFailed = false;
+  const stoppedByRequest = () =>
+    run.status === "aborted" &&
+    isRequestedStopAbortReason(run.abortReason ?? "");
   const handleExecutionLeaseClaimFailure = (error: unknown): undefined => {
     executionLeaseClaimFailed = true;
-    abortInMemoryRun(
-      run,
-      error instanceof TurnExecutionLeaseBusyError
-        ? "execution-lease-busy"
-        : "execution-lease-claim-failed",
-    );
+    // A Stop makes the row unclaimable, so the refusal must not rename it.
+    if (!stoppedByRequest()) {
+      abortInMemoryRun(
+        run,
+        error instanceof TurnExecutionLeaseBusyError
+          ? "execution-lease-busy"
+          : "execution-lease-claim-failed",
+      );
+    }
     captureError(error, {
       route: "/_agent-native/agent-chat",
       aiTraceId: runId,
@@ -1249,12 +1255,35 @@ export function startRun(
     ]);
     clearTimeout(timer);
   };
+  // Another server's Stop is known here only from the row.
+  const adoptStopBehindClaimFailure = async (): Promise<void> => {
+    if (abort.signal.aborted) return;
+    try {
+      const state = await getRunAbortState(runId);
+      if (state.aborted && isRequestedStopAbortReason(state.reason ?? "user")) {
+        adoptPersistedAbort(state);
+      }
+    } catch (error) {
+      captureError(error, {
+        route: "/_agent-native/agent-chat",
+        aiTraceId: runId,
+        tags: {
+          source: "agent-run-manager",
+          phase: "execution-lease-claim-abort-state-read",
+        },
+        extra: { runId, threadId, turnId: run.turnId },
+      });
+    }
+  };
   const executionFencePromise: Promise<ExecutionFence | undefined> =
     options?.executionLease
       ? insertRunPromise
           .then(waitForSupersededRun)
           .then(() => claimTurnExecutionLease(threadId, run.turnId, runId))
-          .catch(handleExecutionLeaseClaimFailure)
+          .catch(async (error: unknown) => {
+            await adoptStopBehindClaimFailure();
+            return handleExecutionLeaseClaimFailure(error);
+          })
       : Promise.resolve(undefined);
   const withWorkerFence = async <T>(
     work: () => Promise<T>,
@@ -2713,13 +2742,13 @@ export function startRun(
             }
           : null;
       };
-      const stoppedByRequest = () =>
-        run.status === "aborted" &&
-        isRequestedStopAbortReason(run.abortReason ?? "");
       let terminalEventForCompletion = resolveTerminalEventForCompletion();
       let terminalEvent = terminalEventForCompletion?.event ?? null;
+      // With the journal unread, run.events is not the reply; the projection
+      // retry reads the journal again.
       if (
         onComplete &&
+        !run.journalUnreadable &&
         !checkpointStatusReadFailed &&
         checkpointUnknownStatus === null
       ) {
@@ -2844,7 +2873,9 @@ export function startRun(
       const threadProjectionPending = Boolean(
         completionError ||
         (onComplete &&
-          (checkpointStatusReadFailed || checkpointUnknownStatus !== null)),
+          (run.journalUnreadable ||
+            checkpointStatusReadFailed ||
+            checkpointUnknownStatus !== null)),
       );
       const terminalStatusOptions = {
         ...(threadProjectionPending ? { threadProjectionPending: true } : {}),
@@ -3098,11 +3129,12 @@ export function startRun(
             throw error;
           }
         }
-        if (
-          completionError &&
-          !executionLeaseClaimFailed &&
-          stoppedByRequest()
-        ) {
+        // A replacement refused its claim has no fence to save the replaced
+        // run's reply under, and the Stop revoked that run's own lease.
+        const saveOwed = executionLeaseClaimFailed
+          ? supersededRun !== undefined
+          : Boolean(completionError) || run.journalUnreadable === true;
+        if (onComplete && saveOwed && stoppedByRequest()) {
           // The abort already made the run terminal, so no later status write
           // carries the projection retry, and the reply it wrote would never
           // reach the thread.
