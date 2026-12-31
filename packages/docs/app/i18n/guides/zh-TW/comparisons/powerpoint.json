@@ -793,8 +793,8 @@
       "t": "**Google Slides 將長簡報儲存為 PDF 的速度遠快於 DeckCraft。** 換成 PowerPoint 檔案時優勢反轉，DeckCraft 的儲存速度遠快於對方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "238bcc50ac08",
-      "t": "我們在一台 Mac 的 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。全部 20 次已完成的匯出都有 465 頁或 465 張投影片，且文字與每款應用程式匯入的內容一致。我們交替安排先使用哪款應用程式，從 Google 開始。我們進行了三輪測試，並因時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，DeckCraft 的 PowerPoint 檔案則為 15.2%。\n\nDeckCraft 是在其開發者發布的網頁版中計時。Get 安裝的是 Agent-Native 自行建置的同一版本。後來單獨計時時它產生 PDF 較快，因此那些時間不計入這裡。"
+      "h": "a63b2fc29ddf",
+      "t": "我們在一台 Mac 的 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。全部 20 次已完成的匯出都有 465 頁或 465 張投影片，且文字與每款應用程式匯入的內容一致。我們交替安排先使用哪款應用程式，從 Google 開始。我們進行了三輪測試，並因時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，開啟簡報為 28.4%，DeckCraft 的 PowerPoint 檔案則為 15.2%。\n\nDeckCraft 是在其開發者發布的網頁版中計時。Get 安裝的是 Agent-Native 自行建置的同一版本。後來單獨計時時它產生 PDF 較快，因此那些時間不計入這裡。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",
