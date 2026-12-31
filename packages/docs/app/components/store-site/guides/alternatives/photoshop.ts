@@ -112,7 +112,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**You can keep editing masks and Curves.** In the version you install here, we could still paint on the mask and move the point on the curve after reopening the PSD.",
         ],
         bad: [
-          "**Large PSDs can exceed the web app’s memory limit.** PhotoCraft 0.24.6 opened our 604 MB file but refused a 708 MB file because its pixels needed more memory than the app allowed.",
+          "**Very large PSDs can exceed the web app’s memory limit.** PhotoCraft’s 0.24.6 web release opened our 604 MB file but refused our 708 MB file. On December 30, 2026, release 0.25.0 opened the larger file, and so did the version our Store installs, 0.24.6 with our changes for large files.",
           "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
           "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",

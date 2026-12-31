@@ -741,8 +741,8 @@
       "t": "GitHub，2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "b00316911e26",
-      "t": "我們在 M5 Pro Mac 上使用一份 604 MB 的圖層 PSD，與 Compositor 比較開啟、匯出 PNG 及儲存 PSD 的時間。PhotoCraft 在 Pixelmator Pro 主要測試中無法開啟較大的檔案。"
+      "h": "1439b851615e",
+      "t": "我們在 M5 Pro Mac 上使用一份 604 MB 的圖層 PSD，與 Compositor 比較開啟、匯出 PNG 及儲存 PSD 的時間。在 Pixelmator Pro 主要測試中，PhotoCraft 的 0.24.6 網頁版本無法開啟較大的檔案。2026 年 12 月 30 日，0.25.0 版本開啟了它，我們商店安裝的版本（含我們針對大型檔案所做變更的 0.24.6）也開啟了它。我們尚未用這個檔案對兩者中任何一個與 Pixelmator Pro 進行計時比較。"
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",

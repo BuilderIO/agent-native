@@ -145,8 +145,8 @@
       "t": "**Você pode continuar editando máscaras e Curves.** Na versão que você instala aqui, ainda conseguimos pintar na máscara e mover o ponto na curva depois de reabrir o PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**PSDs grandes podem exceder o limite de memória do aplicativo web.** O PhotoCraft 0.24.6 abriu nosso arquivo de 604 MB, mas recusou um de 708 MB porque seus pixels precisavam de mais memória do que o aplicativo permitia."
+      "h": "049a888c4169",
+      "t": "**PSDs muito grandes podem exceder o limite de memória do aplicativo web.** A versão web 0.24.6 do PhotoCraft abriu nosso arquivo de 604 MB, mas recusou o nosso de 708 MB. Em 30 de dezembro de 2026, a versão 0.25.0 abriu o arquivo maior, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",

@@ -741,8 +741,8 @@
       "t": "GitHub、2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "b00316911e26",
-      "t": "604 MB のレイヤー付き PSD を使った M5 Pro Mac で、開く作業、PNG の書き出し、PSD の保存を Compositor と比較して計測しました。メインの Pixelmator Pro テストでは、PhotoCraft はその大きなファイルを開けませんでした。"
+      "h": "1439b851615e",
+      "t": "604 MB のレイヤー付き PSD を使った M5 Pro Mac で、開く作業、PNG の書き出し、PSD の保存を Compositor と比較して計測しました。メインの Pixelmator Pro テストでは、PhotoCraft の Web 版リリース 0.24.6 はその大きなファイルを開けませんでした。2026 年 12 月 30 日、リリース 0.25.0 はこのファイルを開き、当ストアがインストールする版（大きなファイル向けの変更を加えた 0.24.6）も開きました。このファイルでは、どちらも Pixelmator Pro との比較計測はしていません。"
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
