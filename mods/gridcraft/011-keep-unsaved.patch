@@ -1,0 +1,1349 @@
+diff --git a/apps/gridcraft-web/js/kept_work.js b/apps/gridcraft-web/js/kept_work.js
+new file mode 100644
+index 0000000..8628de5
+--- /dev/null
++++ b/apps/gridcraft-web/js/kept_work.js
+@@ -0,0 +1,215 @@
++// Where unsaved work is kept: one database per editor, with a record per open document.
++//
++// Every page holds a lock named after itself for as long as it lives. The browser lets go of it when
++// the page is gone (closed, reloaded, crashed or killed) and not before, so a record whose page has no
++// lock is work somebody lost, and two open windows never touch each other's.
++
++// A record that was brought back this often without the page staying up is left out of one start, so the
++// editor opens even if the record is what stops it. The start after that tries it again.
++const MOST_TRIES = 3;
++
++let app;
++let me;
++let db;
++let ready;
++let queue;
++// The person chose to leave without saving. Desktop says so before it quits, closes or reloads.
++let dropped = false;
++let drops = 0;
++
++const answer = (request) =>
++  new Promise((resolve, reject) => {
++    request.onsuccess = () => resolve(request.result);
++    request.onerror = () => reject(request.error);
++  });
++
++const finished = (transaction) =>
++  new Promise((resolve, reject) => {
++    transaction.oncomplete = () => resolve();
++    transaction.onabort = () => reject(transaction.error);
++  });
++
++const lockName = (page) => `${app}-kept-work-${page}`;
++
++const hold = (page) =>
++  new Promise((resolve, reject) => {
++    const forever = () => {
++      resolve();
++      return new Promise(() => {});
++    };
++    navigator.locks.request(lockName(page), forever).catch(reject);
++  });
++
++async function connect() {
++  const request = indexedDB.open(`${app}-kept-work`, 1);
++  request.onupgradeneeded = () => request.result.createObjectStore("work", { keyPath: "id" }).createIndex("page", "page");
++  const opened = await answer(request);
++  opened.onclose = () => {
++    db = undefined;
++  };
++  opened.onversionchange = () => {
++    opened.close();
++    db = undefined;
++  };
++  return opened;
++}
++
++// `strict` waits for the disk, so a power cut can't undo a finished change.
++async function change(edit) {
++  db ??= await connect();
++  const transaction = db.transaction("work", "readwrite", { durability: "strict" });
++  edit(transaction.objectStore("work"));
++  await finished(transaction);
++}
++
++// Changes happen in the order they were asked for, whether or not the one before worked. A page that
++// couldn't take its lock stores nothing.
++function inTurn(edit) {
++  const turn = queue.then(async () => {
++    await ready;
++    await change(edit);
++  });
++  queue = turn.catch(() => {});
++  return turn;
++}
++
++function pages() {
++  return new Promise((resolve, reject) => {
++    const found = [];
++    const request = db.transaction("work").objectStore("work").index("page").openKeyCursor(null, "nextunique");
++    request.onerror = () => reject(request.error);
++    request.onsuccess = () => {
++      const cursor = request.result;
++      if (!cursor) return resolve(found);
++      found.push(cursor.key);
++      cursor.continue();
++    };
++  });
++}
++
++// Take over what `page` left. Undefined while it is still open.
++function claim(page) {
++  return navigator.locks.request(lockName(page), { ifAvailable: true }, async (lock) => {
++    if (!lock) return undefined;
++    const found = [];
++    await change((work) => {
++      const request = work.index("page").openCursor(page);
++      request.onsuccess = () => {
++        const cursor = request.result;
++        if (!cursor) return;
++        const record = cursor.value;
++        if (record.tries < MOST_TRIES) {
++          found.push(record);
++          cursor.update({ ...record, page: me, tries: record.tries + 1 });
++        } else {
++          cursor.update({ ...record, tries: MOST_TRIES - 1 });
++        }
++        cursor.continue();
++      };
++    });
++    return found;
++  });
++}
++
++// Connects this page and returns the work earlier pages left, oldest first. Rejects where the browser
++// has no locks or no database.
++export async function start(name) {
++  app = name;
++  me = crypto.randomUUID();
++  // The page this tab showed before. A reload can start the new page a moment before the old one
++  // is gone.
++  const before = sessionStorage.getItem(lockName("before"));
++  sessionStorage.setItem(lockName("before"), me);
++  ready = hold(me).then(async () => {
++    db = await connect();
++  });
++  queue = ready.catch(() => {});
++  window.addEventListener("agentNative.discard", onDiscard);
++  await ready;
++  const found = [];
++  for (const page of await pages()) {
++    let work = await claim(page);
++    for (let i = 0; !work && page === before && i < 10; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 100));
++      work = await claim(page);
++    }
++    found.push(...(work ?? []));
++  }
++  found.sort((a, b) => a.at - b.at);
++  // One that can't be read doesn't hold up the others.
++  const read = found.map(async ({ id, about, bytes }) => {
++    try {
++      return { id, about, bytes: new Uint8Array(await bytes.arrayBuffer()) };
++    } catch (error) {
++      console.warn("kept work:", error);
++      return undefined;
++    }
++  });
++  return (await Promise.all(read)).filter(Boolean);
++}
++
++// `agentNative.discard` with `detail` true: drop this page's copies and store no more. False: the page
++// stays after all, so its work has to be stored again.
++function onDiscard({ detail }) {
++  dropped = detail === true;
++  drops += 1;
++  if (!dropped) return;
++  inTurn((work) => {
++    const request = work.index("page").openKeyCursor(me);
++    request.onsuccess = () => {
++      const cursor = request.result;
++      if (!cursor) return;
++      work.delete(cursor.primaryKey);
++      cursor.continue();
++    };
++  }).then(
++    () => window.dispatchEvent(new Event("agentNative.discarded")),
++    (error) => console.warn("kept work:", error),
++  );
++}
++
++// Changes when copies were dropped, or may be made again.
++export function dropCount() {
++  return drops;
++}
++
++// `parts` make up the copy. As a blob, the browser writes it without copying it in this page again.
++export async function put(id, about, parts) {
++  if (dropped) return;
++  const bytes = new Blob(parts);
++  await inTurn((work) => work.put({ id, page: me, about, bytes, at: Date.now(), tries: 0 }));
++}
++
++// Seconds, for measuring.
++export function clock() {
++  return performance.now() / 1000;
++}
++
++// Lets the page draw and take input. Unlike a timer, it doesn't slow down in a hidden page.
++export function pause() {
++  return new Promise((resolve) => {
++    const { port1, port2 } = new MessageChannel();
++    port1.onmessage = () => {
++      port1.close();
++      resolve();
++    };
++    port2.postMessage(0);
++  });
++}
++
++export function remove(id) {
++  inTurn((work) => work.delete(id)).catch((error) => console.warn("kept work:", error));
++}
++
++// The page stayed up with what it brought back, so that wasn't what stopped the one before.
++export function settled() {
++  inTurn((work) => {
++    const request = work.index("page").openCursor(me);
++    request.onsuccess = () => {
++      const cursor = request.result;
++      if (!cursor) return;
++      cursor.update({ ...cursor.value, tries: 0 });
++      cursor.continue();
++    };
++  }).catch((error) => console.warn("kept work:", error));
++}
+diff --git a/apps/gridcraft-web/src/kept_work.rs b/apps/gridcraft-web/src/kept_work.rs
+new file mode 100644
+index 0000000..28e91ec
+--- /dev/null
++++ b/apps/gridcraft-web/src/kept_work.rs
+@@ -0,0 +1,565 @@
++//! Unsaved work outlives the page: a copy of every document with unsaved changes is kept in the
++//! browser's own storage (`js/kept_work.js`) as it is edited, and the next page brings back what a
++//! reload, crash, force-quit or power cut left there. Saving or closing a document drops its copy.
++//! The same file serves every editor that keeps its work this way.
++
++/// A change is written once editing has paused this long (seconds)...
++const PAUSE: f64 = 1.0;
++/// ...or, under steady editing, this long after the first change not yet written.
++const LONGEST: f64 = 5.0;
++/// After making a copy that took a while, wait this many times as long before the next one, so a
++/// big document stays quick to work in.
++const REST: f64 = 20.0;
++/// Under steady editing, a big copy is stored less often: this many bytes a second at most.
++const STEADY: f64 = 10_000_000.0;
++/// A big copy is made in slices of about this long (seconds), and the page draws in between.
++const SLICE: f64 = 0.004;
++/// Slices up to this long go unnoticed. A copy with a longer one also waits for the keyboard and
++/// pointer to rest, and under steady work for up to [`PATIENT`] times as long as the slice.
++const UNNOTICED: f64 = 0.012;
++const PATIENT: f64 = 100.0;
++/// How long until a failed write is tried again.
++const RETRY: f64 = 10.0;
++
++/// When one document's copy is written. Changes are counted, so an edit made during a write is
++/// written after it.
++#[derive(Debug, Default)]
++struct Timing {
++    /// Changes seen, and how many of them the last write started and the last finished one cover.
++    seen: u64,
++    started: u64,
++    kept: u64,
++    writing: bool,
++    changed_at: f64,
++    waiting_since: f64,
++    not_before: f64,
++    /// The longest slice of the last copy.
++    held: Option<f64>,
++}
++
++/// How long making a copy took, its longest slice (seconds), and its size (bytes).
++#[derive(Clone, Copy, Debug, Default, PartialEq)]
++struct Cost {
++    took: f64,
++    held: f64,
++    size: f64,
++}
++
++/// What became of a copy.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Outcome {
++    Stored,
++    Failed,
++    /// Too big to store: only another change makes it worth trying again.
++    TooBig,
++}
++
++impl Timing {
++    /// A document whose copy is already stored.
++    fn stored() -> Self {
++        Self { seen: 1, started: 1, kept: 1, ..Self::default() }
++    }
++
++    fn changed(&mut self, now: f64) {
++        if self.seen == self.started {
++            self.waiting_since = now;
++        }
++        self.seen += 1;
++        self.changed_at = now;
++    }
++
++    /// Seconds until the next write is due; `None` when there is nothing to write. `touched` is when
++    /// the keyboard or pointer was last used.
++    fn due(&self, now: f64, touched: f64) -> Option<f64> {
++        if self.writing || self.seen == self.started {
++            return None;
++        }
++        let quick = self.held.is_some_and(|held| held < UNNOTICED);
++        let rested = if quick { self.changed_at } else { self.changed_at.max(touched) };
++        let longest = LONGEST.max(self.held.unwrap_or(0.0) * PATIENT);
++        let at = (rested + PAUSE).min(self.waiting_since + longest).max(self.not_before);
++        Some((at - now).max(0.0))
++    }
++
++    fn began(&mut self) {
++        self.started = self.seen;
++        self.writing = true;
++    }
++
++    fn ended(&mut self, now: f64, cost: Cost, outcome: Outcome) {
++        self.writing = false;
++        self.held = Some(cost.held);
++        self.not_before = now + (cost.took * REST).max(cost.size / STEADY);
++        match outcome {
++            Outcome::Stored => self.kept = self.started,
++            Outcome::Failed => {
++                self.started = self.kept;
++                self.not_before = now + RETRY;
++            }
++            Outcome::TooBig => {}
++        }
++    }
++
++    fn is_kept(&self) -> bool {
++        self.kept == self.seen
++    }
++}
++
++/// What work that is brought back is called: "Plan.pptx" becomes "Plan (Recovered).pptx", so that
++/// saving it never replaces the file it came from, which may have changed since.
++pub fn recovered_name(name: &str) -> String {
++    const MARK: &str = " (Recovered)";
++    let is_type = |ext: &str| {
++        (2..=9).contains(&ext.len()) && ext.starts_with(|c: char| c.is_ascii_alphabetic()) && ext.chars().all(|c| c.is_ascii_alphanumeric())
++    };
++    let (stem, ext) = match name.rsplit_once('.') {
++        Some((stem, ext)) if !stem.is_empty() && is_type(ext) => (stem, Some(ext)),
++        _ => (name, None),
++    };
++    let mark = if stem.ends_with(MARK) { "" } else { MARK };
++    ext.map_or_else(|| format!("{stem}{mark}"), |ext| format!("{stem}{mark}.{ext}"))
++}
++
++#[cfg(target_arch = "wasm32")]
++pub use page::*;
++
++#[cfg(target_arch = "wasm32")]
++mod page {
++    use std::cell::RefCell;
++    use std::collections::BTreeMap;
++    use std::rc::Rc;
++    use std::sync::{Arc, Weak};
++
++    use js_sys::{Reflect, Uint8Array};
++    use wasm_bindgen::JsCast as _;
++    use wasm_bindgen::prelude::*;
++
++    use super::{Cost, Outcome, SLICE, Timing};
++
++    #[wasm_bindgen(module = "/js/kept_work.js")]
++    extern "C" {
++        #[wasm_bindgen(catch)]
++        async fn start(app: &str) -> Result<JsValue, JsValue>;
++        #[wasm_bindgen(catch)]
++        async fn put(id: &str, about: &str, parts: js_sys::Array) -> Result<(), JsValue>;
++        async fn pause();
++        fn clock() -> f64;
++        fn remove(id: &str);
++        fn settled();
++        #[wasm_bindgen(js_name = dropCount)]
++        fn drop_count() -> u32;
++    }
++
++    /// The largest copy stored. A bigger document isn't kept, and leaving the page asks first.
++    pub const MOST_BYTES: usize = 256 << 20;
++    /// Starting never waits longer than this for the storage (milliseconds).
++    const PATIENCE: i32 = 3_000;
++    /// How long a page has to stay up before what it brought back counts as harmless (seconds).
++    const SETTLES: f64 = 10.0;
++
++    /// A document an earlier page left: whatever the editor noted `about` it, and its bytes.
++    pub struct Found {
++        id: String,
++        pub about: String,
++        pub bytes: Vec<u8>,
++    }
++
++    /// A copy of a document, made slice by slice. Each is worked out when it is asked for, from
++    /// content that doesn't change meanwhile. `None` when the document can't be copied.
++    pub type Slices = Box<dyn Iterator<Item = Option<Vec<u8>>>>;
++
++    /// A copy being made: its parts so far.
++    struct Copying {
++        slices: Slices,
++        parts: js_sys::Array,
++        size: usize,
++        cost: Cost,
++        /// Set once it is finished: whether it can be stored.
++        fits: Option<bool>,
++    }
++
++    impl Copying {
++        /// Go on for `limit` seconds. Whether that finished it: `Some(false)` when it is too big or
++        /// can't be made.
++        fn work(&mut self, limit: f64) -> Option<bool> {
++            let start = clock();
++            let done = loop {
++                match self.slices.next() {
++                    None => break Some(true),
++                    Some(Some(part)) if part.len() <= MOST_BYTES.saturating_sub(self.size) => {
++                        self.size += part.len();
++                        self.parts.push(&Uint8Array::from(part.as_slice()));
++                    }
++                    Some(_) => break Some(false),
++                }
++                if clock() - start >= limit {
++                    break None;
++                }
++            };
++            let took = clock() - start;
++            self.cost = Cost { took: self.cost.took + took, held: self.cost.held.max(took), size: self.size as f64 };
++            done
++        }
++    }
++
++    struct Doc<T> {
++        id: String,
++        /// The work as last seen. Weak, so noticing a change never makes the editor copy a document
++        /// it could have changed in place.
++        work: Weak<T>,
++        timing: Timing,
++        /// The person knows that this document isn't kept.
++        told: bool,
++        /// The copy being made, until its last slice.
++        copying: Rc<RefCell<Option<Copying>>>,
++    }
++
++    /// Finished writes, by the copy's id.
++    type Ended = Rc<RefCell<Vec<(String, Cost, Outcome)>>>;
++
++    /// Why a document isn't kept.
++    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
++    pub enum Problem {
++        /// Its copy would be over [`MOST_BYTES`].
++        TooBig,
++        /// The browser didn't store it: no space left, or storage is blocked.
++        NoRoom,
++    }
++
++    pub struct Keeper<T> {
++        docs: BTreeMap<u64, Doc<T>>,
++        ended: Ended,
++        /// When to report that the page stayed up, if it brought anything back.
++        settles_at: Option<f64>,
++        /// When the keyboard or pointer was last used, and the storage's count of dropped copies.
++        touched: f64,
++        drops: u32,
++        problem: Option<Problem>,
++    }
++
++    /// Connect to the storage and take what earlier pages of `app` left there.
++    pub async fn open<T>(app: &str) -> (Keeper<T>, Vec<Found>) {
++        let late = js_sys::Promise::new(&mut |resolve, _| {
++            if let Some(window) = web_sys::window() {
++                let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(&resolve, PATIENCE);
++            }
++        });
++        let name = app.to_owned();
++        let started = wasm_bindgen_futures::future_to_promise(async move { start(&name).await });
++        let first = js_sys::Promise::race(&js_sys::Array::of2(&started, &late));
++        let answer = wasm_bindgen_futures::JsFuture::from(first).await;
++        let found = match answer {
++            Ok(list) => list.dyn_into::<js_sys::Array>().map(|list| list.iter().filter_map(|r| found(&r)).collect()).unwrap_or_default(),
++            Err(e) => {
++                log::warn!("unsaved work can't be kept here: {e:?}");
++                Vec::new()
++            }
++        };
++        (Keeper { docs: BTreeMap::new(), ended: Rc::default(), settles_at: None, touched: 0.0, drops: 0, problem: None }, found)
++    }
++
++    fn found(record: &JsValue) -> Option<Found> {
++        let field = |key: &str| Reflect::get(record, &key.into()).ok();
++        Some(Found {
++            id: field("id")?.as_string()?,
++            about: field("about")?.as_string()?,
++            bytes: field("bytes")?.dyn_into::<Uint8Array>().ok()?.to_vec(),
++        })
++    }
++
++    fn now() -> f64 {
++        js_sys::Date::now() / 1000.0
++    }
++
++    impl<T> Keeper<T> {
++        /// `found` is open again as document `uid`, and its copy is still good.
++        pub fn adopt(&mut self, uid: u64, found: Found, work: &Arc<T>) {
++            self.docs.insert(uid, Doc { id: found.id, work: Arc::downgrade(work), timing: Timing::stored(), told: false, copying: Rc::default() });
++            self.settles_at = Some(now() + SETTLES);
++        }
++
++        /// Keep the documents with unsaved changes, given as (uid, content), and drop the copies of
++        /// all others. Called after every frame, and by [`on_leave`]. `copy` turns a document into
++        /// what the editor needs to know about it and its bytes. Returns whether every change is
++        /// stored.
++        pub fn keep(
++            &mut self,
++            ctx: &egui::Context,
++            unsaved: &[(u64, &Arc<T>)],
++            hurry: Hurry,
++            copy: impl Fn(u64) -> Option<(String, Slices)>,
++        ) -> bool {
++            let time = now();
++            if ctx.input(|i| !i.events.is_empty() || i.pointer.any_down()) {
++                self.touched = time;
++            }
++            let dropped = std::mem::replace(&mut self.drops, drop_count()) != self.drops;
++            for (id, cost, outcome) in std::mem::take(&mut *self.ended.borrow_mut()) {
++                if let Some(doc) = self.docs.values_mut().find(|d| d.id == id) {
++                    doc.timing.ended(time, cost, outcome);
++                    let problem = match outcome {
++                        Outcome::Stored => {
++                            doc.told = false;
++                            continue;
++                        }
++                        Outcome::Failed => Problem::NoRoom,
++                        Outcome::TooBig => Problem::TooBig,
++                    };
++                    if !std::mem::replace(&mut doc.told, true) {
++                        self.problem = Some(problem);
++                    }
++                }
++            }
++            self.docs.retain(|uid, doc| {
++                let open = unsaved.iter().any(|(u, _)| u == uid);
++                if !open {
++                    doc.copying.take();
++                    remove(&doc.id);
++                }
++                open
++            });
++            if let Some(at) = self.settles_at {
++                if time >= at {
++                    self.settles_at = None;
++                    settled();
++                } else {
++                    wake(ctx, at - time);
++                }
++            }
++            let mut kept = true;
++            for &(uid, work) in unsaved {
++                let doc = self.docs.entry(uid).or_insert_with(|| Doc {
++                    id: new_id(uid),
++                    work: Weak::new(),
++                    timing: Timing::default(),
++                    told: false,
++                    copying: Rc::default(),
++                });
++                if dropped || !std::ptr::eq(doc.work.as_ptr(), Arc::as_ptr(work)) {
++                    doc.work = Arc::downgrade(work);
++                    doc.timing.changed(time);
++                }
++                match doc.timing.due(time, self.touched) {
++                    Some(wait) if wait <= 0.0 || hurry != Hurry::No => {
++                        // Some copies are made here, in one go.
++                        let start = clock();
++                        let (about, slices) = copy(uid).unwrap_or_else(|| (String::new(), Box::new(std::iter::once(None))));
++                        let took = clock() - start;
++                        doc.timing.began();
++                        let cost = Cost { took, held: took, size: 0.0 };
++                        *doc.copying.borrow_mut() = Some(Copying { slices, parts: js_sys::Array::new(), size: 0, cost, fits: None });
++                        write(ctx, doc.id.clone(), about, &doc.copying, &self.ended);
++                    }
++                    Some(wait) => wake(ctx, wait),
++                    None => {}
++                }
++                // A page that is about to go doesn't get to the other slices.
++                if hurry == Hurry::Now {
++                    advance(&doc.copying, f64::INFINITY);
++                }
++                kept &= doc.timing.is_kept();
++            }
++            kept
++        }
++
++        /// Something to tell the person, once per document until it is kept again.
++        pub fn problem(&mut self) -> Option<Problem> {
++            self.problem.take()
++        }
++    }
++
++    fn wake(ctx: &egui::Context, seconds: f64) {
++        ctx.request_repaint_after(std::time::Duration::from_secs_f64(seconds));
++    }
++
++    /// Work on the copy for up to `limit` seconds.
++    fn advance(copying: &RefCell<Option<Copying>>, limit: f64) {
++        if let Some(copy) = copying.borrow_mut().as_mut()
++            && copy.fits.is_none()
++        {
++            copy.fits = copy.work(limit);
++        }
++    }
++
++    /// Finish the copy a slice at a time, then store it.
++    fn write(ctx: &egui::Context, id: String, about: String, copying: &Rc<RefCell<Option<Copying>>>, ended: &Ended) {
++        let (ctx, copying, ended) = (ctx.clone(), copying.clone(), ended.clone());
++        wasm_bindgen_futures::spawn_local(async move {
++            let done = loop {
++                advance(&copying, SLICE);
++                // The document may have been closed meanwhile.
++                let Some(fits) = copying.borrow().as_ref().map(|c| c.fits) else { return };
++                if fits.is_some() {
++                    break copying.take();
++                }
++                pause().await;
++            };
++            let Some(Copying { parts, cost, fits, .. }) = done else { return };
++            let outcome = if fits != Some(true) {
++                Outcome::TooBig
++            } else if let Err(e) = put(&id, &about, parts).await {
++                log::warn!("unsaved work wasn't stored: {e:?}");
++                Outcome::Failed
++            } else {
++                Outcome::Stored
++            };
++            ended.borrow_mut().push((id, cost, outcome));
++            ctx.request_repaint();
++        });
++    }
++
++    /// A name for a new copy that no other page uses.
++    fn new_id(uid: u64) -> String {
++        format!("{uid}-{}-{}", js_sys::Date::now(), js_sys::Math::random())
++    }
++
++    /// How soon changes are written.
++    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
++    pub enum Hurry {
++        No,
++        /// Without waiting for a pause: the page may stop getting frames.
++        Soon,
++        /// Before returning: the page is about to go.
++        Now,
++    }
++
++    /// Run `f` when the page may stop getting frames: it is hidden or left, or another part of the
++    /// window takes over.
++    pub fn on_leave(f: impl Fn(Hurry) + 'static) {
++        let Some(window) = web_sys::window() else { return };
++        let f = Closure::<dyn Fn(web_sys::Event)>::new(move |event: web_sys::Event| {
++            f(if event.type_() == "pagehide" { Hurry::Now } else { Hurry::Soon })
++        });
++        let f = f.into_js_value();
++        for event in ["visibilitychange", "pagehide", "blur"] {
++            let _ = window.add_event_listener_with_callback(event, f.unchecked_ref());
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const QUICK: Cost = Cost { took: 0.0, held: 0.0, size: 0.0 };
++
++    #[test]
++    fn writes_after_a_pause_and_only_once() {
++        let mut t = Timing::default();
++        assert_eq!(t.due(0.0, 0.0), None);
++        t.changed(10.0);
++        assert_eq!(t.due(10.0, 0.0), Some(PAUSE));
++        assert_eq!(t.due(11.0, 0.0), Some(0.0));
++        t.began();
++        assert_eq!(t.due(11.0, 0.0), None);
++        assert!(!t.is_kept(), "not before the disk has it");
++        t.ended(11.1, QUICK, Outcome::Stored);
++        assert!(t.is_kept());
++        assert_eq!(t.due(99.0, 0.0), None);
++    }
++
++    #[test]
++    fn steady_editing_cannot_put_it_off() {
++        let mut t = Timing::default();
++        let mut now = 0.0;
++        while now <= LONGEST {
++            t.changed(now);
++            now += 0.25;
++        }
++        assert_eq!(t.due(now, 0.0), Some(0.0));
++    }
++
++    #[test]
++    fn a_change_during_a_write_is_written_after_it() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.changed(1.5);
++        assert_eq!(t.due(9.0, 0.0), None, "one write at a time");
++        t.ended(2.0, QUICK, Outcome::Stored);
++        assert!(!t.is_kept());
++        assert_eq!(t.due(2.0, 0.0), Some(0.5));
++        t.began();
++        t.ended(2.6, QUICK, Outcome::Stored);
++        assert!(t.is_kept());
++    }
++
++    #[test]
++    fn a_failed_write_is_tried_again() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.ended(1.5, QUICK, Outcome::Failed);
++        assert!(!t.is_kept());
++        assert_eq!(t.due(1.5, 0.0), Some(RETRY));
++        assert_eq!(t.due(1.5 + RETRY, 0.0), Some(0.0));
++    }
++
++    #[test]
++    fn a_slow_copy_earns_a_rest() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.ended(1.1, Cost { took: 0.5, held: 0.004, size: 0.0 }, Outcome::Stored);
++        t.changed(2.0);
++        assert_eq!(t.due(3.0, 0.0), Some(1.1 + 0.5 * REST - 3.0));
++    }
++
++    #[test]
++    fn a_big_copy_is_stored_less_often() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.ended(1.0, Cost { size: STEADY * 6.0, ..QUICK }, Outcome::Stored);
++        t.changed(1.5);
++        assert_eq!(t.due(3.0, 0.0), Some(4.0));
++    }
++
++    #[test]
++    fn a_copy_that_is_too_big_waits_for_a_change() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.ended(1.0, QUICK, Outcome::TooBig);
++        assert_eq!(t.due(50.0, 0.0), None);
++        assert!(!t.is_kept());
++        t.changed(60.0);
++        assert_eq!(t.due(60.0, 0.0), Some(PAUSE));
++    }
++
++    #[test]
++    fn a_slow_copy_waits_until_nothing_is_touched() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        assert_eq!(t.due(1.0, 1.0), Some(PAUSE), "the first copy may be slow");
++        assert_eq!(t.due(LONGEST, LONGEST), Some(0.0));
++        t.began();
++        t.ended(5.1, Cost { took: 0.1, held: 0.1, size: 0.0 }, Outcome::Stored);
++        t.changed(10.0);
++        assert_eq!(t.due(15.0, 15.0), Some(PAUSE), "steady work puts a slow copy off...");
++        assert_eq!(t.due(20.0, 20.0), Some(0.0), "...but not for ever");
++        t.began();
++        t.ended(20.1, Cost { took: 0.1, held: 0.001, size: 0.0 }, Outcome::Stored);
++        t.changed(30.0);
++        assert_eq!(t.due(31.0, 31.0), Some(0.0), "nobody notices a quick one");
++    }
++
++    #[test]
++    fn recovered_work_has_a_name_of_its_own() {
++        assert_eq!(recovered_name("Plan.pptx"), "Plan (Recovered).pptx");
++        assert_eq!(recovered_name("Plan (Recovered).pptx"), "Plan (Recovered).pptx");
++        assert_eq!(recovered_name("Book1"), "Book1 (Recovered)");
++        assert_eq!(recovered_name("Budget 2.5 final"), "Budget 2.5 final (Recovered)");
++        assert_eq!(recovered_name("v1.2"), "v1.2 (Recovered)");
++        assert_eq!(recovered_name("Deck.deckcraft"), "Deck (Recovered).deckcraft");
++    }
++
++    #[test]
++    fn work_brought_back_is_already_kept() {
++        let mut t = Timing::stored();
++        assert!(t.is_kept());
++        assert_eq!(t.due(5.0, 0.0), None);
++        t.changed(6.0);
++        assert!(!t.is_kept());
++    }
++}
+diff --git a/apps/gridcraft-web/src/main.rs b/apps/gridcraft-web/src/main.rs
+index a8eb03c..6859440 100644
+--- a/apps/gridcraft-web/src/main.rs
++++ b/apps/gridcraft-web/src/main.rs
+@@ -6,7 +6,8 @@
+ //!
+ //! Differences from the desktop app: no TCP control channel; Open uses the browser file picker
+ //! (bytes arrive asynchronously through `Services::inbox`); Save downloads the file; dropped
+-//! files are read asynchronously.
++//! files are read asynchronously; unsaved changes are kept in the browser's storage and come back
++//! with the next page (`kept_work`).
+ //!
+ //! URL query flags: `?webgl` forces WebGL2; `?sample=sales|budget|grades` opens a sample;
+ //! `?host=parent` (inside an `<iframe>`) talks to a same-origin parent page instead: it sends the
+@@ -29,6 +30,8 @@ mod host;
+ mod host_save;
+ #[cfg(any(target_arch = "wasm32", test))]
+ mod hostmode;
++#[cfg(any(target_arch = "wasm32", test))]
++mod kept_work;
+ #[cfg(target_arch = "wasm32")]
+ mod leave_warning;
+ #[cfg(any(target_arch = "wasm32", test))]
+diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
+index 87b09a1..81e4793 100644
+--- a/apps/gridcraft-web/src/web.rs
++++ b/apps/gridcraft-web/src/web.rs
+@@ -1,10 +1,12 @@
+ //! The browser shell: web `Services`, drag-and-drop, and the eframe web runner.
+ 
+-use gridcraft_engine::Session;
+-use gridcraft_ui_egui::{Inbox, SaveReceiptInbox, Services, SheetApp};
++use gridcraft_engine::model::Workbook;
++use gridcraft_engine::{Session, recovery};
++use gridcraft_ui_egui::{Inbox, Notice, NoticeKind, SaveReceiptInbox, Services, SheetApp};
+ use wasm_bindgen::JsCast as _;
+ use wasm_bindgen::JsValue;
+ 
++use crate::kept_work::{self, Hurry, Keeper, Problem, recovered_name};
+ use crate::web_save::{DownloadBridge, PendingWebSave};
+ 
+ const CANVAS_ID: &str = "gridcraft_canvas";
+@@ -46,7 +48,10 @@ pub fn start() {
+         // document and talks over DOM `CustomEvent`s on the canvas.
+         let bridge = crate::host::Bridge::detect(&canvas);
+         let app_bridge = bridge.clone();
+-        let result = eframe::WebRunner::new()
++        // A page that hosts GridCraft keeps the files itself.
++        let mut kept = if bridge.is_none() { Some(kept_work::open("gridcraft").await) } else { None };
++        let runner = eframe::WebRunner::new();
++        let result = runner
+             .start(
+                 canvas,
+                 options,
+@@ -61,7 +66,11 @@ pub fn start() {
+                     let mut session = Session::new();
+                     // In host mode the host sends the workbook to edit; no sample meanwhile.
+                     let q = if app_bridge.is_some() { String::new() } else { query() };
+-                    if let Some(name) = q.split(['?', '&']).find_map(|kv| kv.strip_prefix("sample=")) {
++                    if let Some((keeper, found)) = &mut kept
++                        && bring_back(&mut session, keeper, std::mem::take(found))
++                    {
++                        log::info!("brought back unsaved changes");
++                    } else if let Some(name) = q.split(['?', '&']).find_map(|kv| kv.strip_prefix("sample=")) {
+                         let _ = session.execute("file.new", serde_json::json!({"sample": name}));
+                     } else if q.contains("sample") {
+                         let _ = session.execute("file.new", serde_json::json!({"sample": "sales"}));
+@@ -111,10 +120,30 @@ pub fn start() {
+                         crate::leave_warning::install();
+                     }
+                     crate::api::install(&mut app, cc.egui_ctx.clone());
+-                    Ok(Box::new(WebShell { app, inbox, bridge: app_bridge, prefs, _download_listener: download_listener }))
++                    let keeper = kept.map(|(keeper, _)| keeper);
++                    let ctx = cc.egui_ctx.clone();
++                    Ok(Box::new(WebShell {
++                        app,
++                        inbox,
++                        bridge: app_bridge,
++                        prefs,
++                        keeper,
++                        told_locked: Default::default(),
++                        ctx,
++                        _download_listener: download_listener,
++                    }))
+                 }),
+             )
+             .await;
++        if result.is_ok() {
++            // No frame may come after the page is hidden, so write what is waiting straight away.
++            kept_work::on_leave(move |hurry| {
++                if let Some(mut shell) = runner.app_mut::<WebShell>() {
++                    let ctx = shell.ctx.clone();
++                    shell.keep_work(&ctx, hurry);
++                }
++            });
++        }
+         if let (Err(e), Some(bridge)) = (&result, &bridge) {
+             bridge.post_failed(&format!("{e:?}"));
+         }
+@@ -140,6 +169,11 @@ struct WebShell {
+     inbox: Inbox,
+     bridge: Option<crate::host::Bridge>,
+     prefs: crate::prefs::PrefsSync,
++    /// The copies of unsaved workbooks ([`kept_work`]).
++    keeper: Option<Keeper<Workbook>>,
++    /// Workbooks opened with a password whose person knows that no copy is kept.
++    told_locked: std::collections::BTreeSet<u64>,
++    ctx: egui::Context,
+     _download_listener: Option<DownloadListener>,
+ }
+ 
+@@ -189,12 +223,57 @@ fn stored(key: &str) -> Option<String> {
+ }
+ 
+ impl WebShell {
+-    /// Keep the leave-page question current ([`crate::leave_warning`]). A cell being typed in and a
+-    /// macro's draft have not reached the workbook yet.
+-    fn note_unsaved(&self) {
++    /// Keep unsaved changes, and let leaving the page ask first ([`crate::leave_warning`]) only
++    /// while some aren't stored. A cell being typed in and a macro's draft have not reached the
++    /// workbook yet.
++    fn keep_work(&mut self, ctx: &egui::Context, hurry: Hurry) {
++        let docs = self.app.session.documents();
++        // A readable copy of a workbook that needed a password would undo its protection.
++        let (locked, unsaved): (Vec<_>, Vec<_>) = docs.iter().filter(|d| d.is_dirty()).partition(|d| d.was_encrypted);
++        let unsaved: Vec<_> = unsaved.into_iter().map(|d| (d.uid, &d.wb)).collect();
++        let kept = match &mut self.keeper {
++            Some(keeper) => keeper.keep(ctx, &unsaved, hurry, |uid| {
++                let d = docs.iter().find(|d| d.uid == uid)?;
++                let source = d.wb.source_path.as_ref().map(|p| p.to_string_lossy());
++                let about = serde_json::json!({"path": d.path, "title": d.title, "source": source});
++                Some((about.to_string(), Box::new(recovery::copy(d.wb.clone()))))
++            }),
++            None => unsaved.is_empty(),
++        };
+         let draft = self.app.editor.is_some() || self.app.macros.editor.as_ref().is_some_and(|e| e.has_unsaved_changes());
+-        crate::leave_warning::set(draft || self.app.session.documents().iter().any(|d| d.is_dirty()));
++        crate::leave_warning::set(draft || !kept || !locked.is_empty());
++        for d in locked {
++            if self.told_locked.insert(d.uid) {
++                let text = "This workbook was password-protected, so no copy of it is kept while you work. Save it often: a crash would lose what isn't saved.";
++                self.app.notice = Some(Notice { text: text.into(), kind: NoticeKind::Info, action: None });
++            }
++        }
++        if let Some(problem) = self.keeper.as_mut().and_then(Keeper::problem) {
++            let text = match problem {
++                Problem::TooBig => "This workbook is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved.",
++                Problem::NoRoom => {
++                    "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."
++                }
++            };
++            self.app.notice = Some(Notice { text: text.into(), kind: NoticeKind::Info, action: None });
++        }
++    }
++}
++
++/// Open the workbooks an earlier page left unsaved. False when there were none.
++fn bring_back(session: &mut Session, keeper: &mut Keeper<Workbook>, found: Vec<kept_work::Found>) -> bool {
++    for kept in found {
++        let about: serde_json::Value = serde_json::from_str(&kept.about).unwrap_or_default();
++        let text = |key: &str| about.get(key).and_then(serde_json::Value::as_str).map(str::to_owned);
++        // One that can't be read stays where it is.
++        let title = text("title").unwrap_or_else(|| "Book1".into());
++        let Some(doc) = recovery::reopen(&kept.bytes, text("path").map(|p| recovered_name(&p)), recovered_name(&title), text("source")) else {
++            continue;
++        };
++        keeper.adopt(doc.uid, kept, &doc.wb);
++        session.add_document(doc);
+     }
++    !session.documents().is_empty()
+ }
+ 
+ impl eframe::App for WebShell {
+@@ -230,7 +309,7 @@ impl eframe::App for WebShell {
+                 None => log::warn!("preferences: browser storage is unavailable"),
+             }
+         }
+-        self.note_unsaved();
++        self.keep_work(ctx, Hurry::No);
+     }
+ 
+     /// Forwards a browser frame's raw input to the shared app before eframe handles it.
+@@ -244,7 +323,12 @@ impl eframe::App for WebShell {
+         if let Some(bridge) = &self.bridge {
+             bridge.sync(&mut self.app);
+         }
+-        self.note_unsaved();
++        let ctx = ui.ctx().clone();
++        self.keep_work(&ctx, Hurry::No);
++    }
++
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
++        Some(self)
+     }
+ }
+ 
+diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
+index 1887b06..5d60b22 100644
+--- a/crates/engine/src/cmd/file.rs
++++ b/crates/engine/src/cmd/file.rs
+@@ -100,6 +100,7 @@ fn open(s: &mut Session, p: &Json) -> Result<Json> {
+     }
+     // Someone else may have made the file: its active content asks before it runs.
+     let mut doc = DocState::new(wb, path, title, crate::Trust::FromFile);
++    doc.was_encrypted = encrypted;
+     if read_only {
+         doc.read_only_source = str_param(p, "path").map(str::to_string);
+     }
+diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
+index c3a9576..1c702e6 100644
+--- a/crates/engine/src/lib.rs
++++ b/crates/engine/src/lib.rs
+@@ -23,6 +23,7 @@ pub mod pivot;
+ pub mod pivot_calc;
+ pub mod recent;
+ pub mod record;
++pub mod recovery;
+ pub mod sample;
+ pub mod selection;
+ pub mod tables;
+@@ -209,6 +210,8 @@ pub struct DocState {
+     /// The file a read-only open came from (`readOnly` on a workbook with a password to modify).
+     /// Save never writes over it, so the reservation holds; Save As to another file still works.
+     pub read_only_source: Option<String>,
++    /// Opened with a password. Nothing but the person's own save may put its content on disk unprotected.
++    pub was_encrypted: bool,
+     /// Whether the scripts stored in this workbook may run (`automate.runScript`). A workbook
+     /// that arrives already carrying scripts (opened from a file) starts untrusted until the
+     /// user trusts it in this session (`automate.trustScripts`); one with no scripts starts
+@@ -368,6 +371,7 @@ impl DocState {
+             unlocked_ranges: vec![],
+             content_kind: None,
+             read_only_source: None,
++            was_encrypted: false,
+             scripts_trusted,
+             trust,
+             touched: None,
+diff --git a/crates/engine/src/recovery.rs b/crates/engine/src/recovery.rs
+new file mode 100644
+index 0000000..b621b3c
+--- /dev/null
++++ b/crates/engine/src/recovery.rs
+@@ -0,0 +1,199 @@
++//! Copies of unsaved workbooks, for an app to keep while they are edited and to reopen after a
++//! crash. Where they are kept, and when they are written, is the app's business.
++//!
++//! A copy is made in small pieces, so that an app can go on drawing while it copies a big workbook:
++//! [`MARK`], then blocks of JSON, each after its length. The first is the workbook without its
++//! cells, the second what is carried through from an Excel file, and the others are cells.
++
++use std::sync::Arc;
++
++use gridcraft_core::{CellRef, RangeRef, Value};
++use gridcraft_model::python::PyCode;
++use gridcraft_model::style::StyleId;
++use gridcraft_model::{Cell, CellStore, Formula, Preserved, Workbook};
++use serde::{Deserialize, Serialize};
++
++use crate::{DocState, Trust, io};
++
++const MARK: &[u8] = b"GridCraft copy 1\n";
++/// A block of cells ends with the row that brings it to this many.
++const CELLS: usize = 2_000;
++
++/// What JSON leaves out: the parts of an Excel file GridCraft doesn't edit (OLE objects, original
++/// chart XML...) for the workbook and by sheet, and where the workbook came from.
++#[derive(Default, Serialize, Deserialize)]
++struct Carried {
++    workbook: Option<Arc<Preserved>>,
++    sheets: Vec<Option<Arc<Preserved>>>,
++}
++
++/// Row, column, value, style, and for cells that have them the formula and the Python code.
++#[derive(Deserialize)]
++struct Kept(u32, u32, Value, StyleId, #[serde(default)] Option<Arc<Formula>>, #[serde(default)] Option<Arc<PyCode>>);
++
++#[derive(Serialize)]
++#[serde(untagged)]
++enum Keep<'a> {
++    Plain(u32, u32, &'a Value, StyleId),
++    Full(u32, u32, &'a Value, StyleId, &'a Option<Arc<Formula>>, &'a Option<Arc<PyCode>>),
++}
++
++fn block(json: serde_json::Result<Vec<u8>>) -> Option<Vec<u8>> {
++    let json = json.map_err(|e| log::warn!("recovery: {e}")).ok()?;
++    let mut out = u32::try_from(json.len()).ok()?.to_le_bytes().to_vec();
++    out.extend(json);
++    Some(out)
++}
++
++/// The pieces of a copy of `wb`, each made when it is asked for. `None` for one that can't be made.
++pub fn copy(wb: Arc<Workbook>) -> impl Iterator<Item = Option<Vec<u8>>> {
++    let (book, carried) = (wb.clone(), wb.clone());
++    let start = std::iter::once_with(move || {
++        let mut bare = (*book).clone();
++        for sheet in &mut bare.sheets {
++            Arc::make_mut(sheet).cells = CellStore::new();
++        }
++        let json = crate::macros::json_bytes(&bare).map_err(|e| log::warn!("recovery: {e}")).ok()?;
++        Some([MARK, &block(Ok(json))?].concat())
++    });
++    let parts = std::iter::once_with(move || {
++        block(serde_json::to_vec(&Carried { workbook: carried.preserved.clone(), sheets: carried.sheets.iter().map(|s| s.preserved.clone()).collect() }))
++    });
++    let (mut index, mut row) = (0, 0);
++    let cells = std::iter::from_fn(move || {
++        loop {
++            let sheet = wb.sheets.get(index)?;
++            let rest = RangeRef::new(CellRef::new(row, 0), CellRef::new(gridcraft_core::MAX_ROWS - 1, gridcraft_core::MAX_COLS - 1));
++            let mut found = Vec::new();
++            let mut next = None;
++            for (at, cell) in sheet.cells.iter_range(rest) {
++                if found.len() >= CELLS && at.row != row {
++                    next = Some(at.row);
++                    break;
++                }
++                row = at.row;
++                found.push(if cell.formula.is_none() && cell.py.is_none() {
++                    Keep::Plain(at.row, at.col, &cell.value, cell.style)
++                } else {
++                    Keep::Full(at.row, at.col, &cell.value, cell.style, &cell.formula, &cell.py)
++                });
++            }
++            let out = (!found.is_empty()).then(|| block(serde_json::to_vec(&(index, &found))));
++            match next {
++                Some(next) => row = next,
++                None => (index, row) = (index + 1, 0),
++            }
++            if out.is_some() {
++                return out;
++            }
++        }
++    });
++    start.chain(parts).chain(cells)
++}
++
++fn read(bytes: &[u8]) -> Option<Workbook> {
++    let mut rest = bytes.strip_prefix(MARK)?;
++    let mut next = || {
++        let (length, after) = rest.split_first_chunk::<4>()?;
++        let (json, after) = after.split_at_checked(usize::try_from(u32::from_le_bytes(*length)).ok()?)?;
++        rest = after;
++        Some(json)
++    };
++    let (mut wb, _) = io::open_bytes("copy.json", next()?).map_err(|e| log::warn!("recovery: {e}")).ok()?;
++    let carried: Carried = serde_json::from_slice(next()?).map_err(|e| log::warn!("recovery: {e}")).ok()?;
++    wb.preserved = carried.workbook;
++    for (sheet, parts) in wb.sheets.iter_mut().zip(carried.sheets) {
++        Arc::make_mut(sheet).preserved = parts;
++    }
++    while let Some(json) = next() {
++        let (index, cells): (usize, Vec<Kept>) = serde_json::from_slice(json).map_err(|e| log::warn!("recovery: {e}")).ok()?;
++        let sheet = Arc::make_mut(wb.sheets.get_mut(index)?);
++        for Kept(row, col, value, style, formula, py) in cells {
++            sheet.cells.set(CellRef::new(row, col), Cell { value, formula, style, py });
++        }
++    }
++    Some(wb)
++}
++
++/// A copy as a workbook with unsaved changes, or `None` when it can't be read. Its active content
++/// asks before it runs, as a file's does. `source` is the file name the workbook knew itself by.
++pub fn reopen(bytes: &[u8], path: Option<String>, title: String, source: Option<String>) -> Option<DocState> {
++    let mut wb = read(bytes)?;
++    // As when it was opened: where links start from, and what `CELL("filename")` reports.
++    wb.source_dir = path.as_deref().and_then(io::source_dir);
++    wb.source_path = source.map(std::path::PathBuf::from);
++    let mut doc = DocState::new(wb, path, title, Trust::FromFile);
++    // Unsaved: the file (if any) is older than the copy.
++    doc.saved = Arc::new((*doc.wb).clone());
++    Some(doc)
++}
++
++#[cfg(test)]
++mod tests {
++    use gridcraft_model::preserved::PreservedPart;
++    use serde_json::json;
++
++    use super::*;
++    use crate::Session;
++
++    fn edited() -> Session {
++        let mut s = Session::new();
++        s.execute("file.new", json!({"sample": "budget"})).unwrap();
++        s.execute("cell.set", json!({"cell": "H20", "input": "=2+3"})).unwrap();
++        s
++    }
++
++    fn bytes(wb: &Arc<Workbook>) -> Vec<u8> {
++        copy(wb.clone()).map(Option::unwrap).collect::<Vec<_>>().concat()
++    }
++
++    fn cells(wb: &Workbook) -> Vec<Vec<(CellRef, Cell)>> {
++        wb.sheets.iter().map(|s| s.cells.iter().map(|(at, c)| (at, c.clone())).collect()).collect()
++    }
++
++    #[test]
++    fn a_copy_comes_back_with_its_changes_unsaved() {
++        let s = edited();
++        let d = s.active().unwrap();
++        let back = reopen(&bytes(&d.wb), None, "Budget".into(), Some("Budget.xlsx".into())).unwrap();
++        assert!(back.is_dirty());
++        assert_eq!(back.title, "Budget");
++        assert_eq!(back.wb.source_path.as_deref(), Some(std::path::Path::new("Budget.xlsx")));
++        assert_eq!(cells(&back.wb), cells(&d.wb));
++        assert_eq!(back.wb.styles, d.wb.styles);
++        assert!(reopen(b"not a workbook", None, "x".into(), None).is_none());
++    }
++
++    #[test]
++    fn a_big_sheet_is_copied_in_small_pieces() {
++        let mut s = edited();
++        {
++            let sheet = Arc::make_mut(Arc::make_mut(&mut s.doc_mut().unwrap().wb).sheets.first_mut().unwrap());
++            for row in 100..5_100 {
++                for col in 0..3 {
++                    sheet.cells.set(CellRef::new(row, col), Cell::value(Value::Number(f64::from(row * 3 + col))));
++                }
++            }
++        }
++        let wb = s.active().unwrap().wb.clone();
++        let pieces: Vec<_> = copy(wb.clone()).map(Option::unwrap).collect();
++        assert!(pieces.len() > 9, "{}", pieces.len());
++        let back = reopen(&pieces.concat(), None, "Big".into(), None).unwrap();
++        assert_eq!(cells(&back.wb), cells(&wb));
++    }
++
++    #[test]
++    fn what_only_an_excel_file_holds_comes_back_too() {
++        let s = edited();
++        let mut wb = (*s.active().unwrap().wb).clone();
++        let part = PreservedPart { name: "xl/ole.bin".into(), data: vec![0, 255, 7].into(), ..Default::default() };
++        let kept = Some(Arc::new(Preserved { parts: vec![part], ..Default::default() }));
++        wb.preserved = kept.clone();
++        Arc::make_mut(wb.sheets.first_mut().unwrap()).preserved = kept.clone();
++        let back = reopen(&bytes(&Arc::new(wb)), Some("/tmp/Budget.xlsx".into()), "Budget.xlsx".into(), None).unwrap();
++        assert!(back.is_dirty());
++        assert_eq!(back.path.as_deref(), Some("/tmp/Budget.xlsx"));
++        assert_eq!(back.wb.preserved, kept);
++        assert_eq!(back.wb.sheets.first().unwrap().preserved, kept);
++    }
++}
+diff --git a/crates/engine/src/tests.rs b/crates/engine/src/tests.rs
+index 098f714..c0da268 100644
+--- a/crates/engine/src/tests.rs
++++ b/crates/engine/src/tests.rs
+@@ -5694,6 +5694,7 @@ fn encrypted_workbooks_open_with_their_password() {
+     assert_eq!(r["title"], "Secret.xlsx");
+     assert_eq!(v(&s, "A1"), Value::Number(42.0));
+     assert_eq!(s.doc().unwrap().path, None);
++    assert!(s.doc().unwrap().was_encrypted, "so that no readable copy of it is kept");
+     // The notice belongs in the info bar, not a message box.
+     assert!(!s.take_ui_requests().iter().any(|r| matches!(r, crate::UiRequest::Message(_))));
+     let journal = serde_json::to_string(&s.journal).unwrap();
+diff --git a/crates/model/src/b64.rs b/crates/model/src/b64.rs
+index 41fb3c2..7d5d28b 100644
+--- a/crates/model/src/b64.rs
++++ b/crates/model/src/b64.rs
+@@ -84,6 +84,21 @@ pub mod shared {
+     }
+ }
+ 
++/// [`shared`], for parts carried through from a file.
++pub mod slice {
++    use std::sync::Arc;
++
++    use serde::{Deserializer, Serializer};
++
++    pub fn serialize<S: Serializer>(v: &Arc<[u8]>, s: S) -> Result<S::Ok, S::Error> {
++        super::serialize(v, s)
++    }
++
++    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Arc<[u8]>, D::Error> {
++        super::deserialize(d).map(Arc::from)
++    }
++}
++
+ /// Base64 for optional shared byte blobs (VBA projects): `null`/missing stays `None`.
+ pub mod opt {
+     use std::sync::Arc;
+diff --git a/crates/model/src/preserved.rs b/crates/model/src/preserved.rs
+index fa44069..fb836cf 100644
+--- a/crates/model/src/preserved.rs
++++ b/crates/model/src/preserved.rs
+@@ -3,17 +3,20 @@
+ //! tables, form controls, OLE objects, chart sheets, and the original XML of embedded charts).
+ //!
+ //! The data is opaque to everything except the file-format crate: the model only holds it, so a
+-//! sheet's kept content disappears with the sheet. It is not part of the JSON format.
++//! sheet's kept content disappears with the sheet. It is not part of the JSON format; it has a JSON
++//! form of its own for the copies of unsaved workbooks.
+ 
+ use std::sync::Arc;
+ 
++use serde::{Deserialize, Serialize};
++
+ use crate::features::Chart;
+ use crate::sheet::Visibility;
+ use crate::style::Style;
+ 
+ /// A relationship from an owning part (the package root, the workbook or a sheet, or a kept part)
+ /// to a kept part or to an external target.
+-#[derive(Clone, Debug, Default, PartialEq, Eq)]
++#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct PreservedRel {
+     /// The id in the source file (`rId7`). Ids of an owner GridCraft writes are reassigned on save.
+     pub id: String,
+@@ -26,11 +29,12 @@ pub struct PreservedRel {
+ }
+ 
+ /// A kept package part.
+-#[derive(Clone, Debug, Default, PartialEq, Eq)]
++#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct PreservedPart {
+     /// Part name in the source file (no leading `/`).
+     pub name: String,
+     pub content_type: String,
++    #[serde(with = "crate::b64::slice")]
+     pub data: Arc<[u8]>,
+     /// The part's own relationships, ids unchanged (the part's bytes refer to them).
+     pub rels: Vec<PreservedRel>,
+@@ -45,7 +49,7 @@ pub struct PreservedPart {
+ 
+ /// A raw XML element of an owning part that refers to kept parts, re-emitted on save with its
+ /// relationship ids rewritten, or that Excel needs back unchanged (the workbook's `fileVersion`).
+-#[derive(Clone, Debug, Default, PartialEq, Eq)]
++#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct PreservedXml {
+     /// Which slot of the owner it belongs in (`externalReferences`, `fileVersion`, `ext`,
+     /// `oleObjects`, `controls`).
+@@ -57,7 +61,7 @@ pub struct PreservedXml {
+ /// A chart sheet (a sheet that holds one chart and no cells) kept as it was in the source file. Its
+ /// part, drawing, chart, style and colour parts are in [`Preserved::parts`]; the workbook
+ /// relationship to it is in [`Preserved::rels`].
+-#[derive(Clone, Debug, Default, PartialEq, Eq)]
++#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct PreservedSheet {
+     pub name: String,
+     pub visibility: Visibility,
+@@ -73,7 +77,7 @@ pub struct PreservedSheet {
+ /// what the model doesn't hold (fonts, point colours, axis bounds, line dashes…) survives a save.
+ /// It is written in place of GridCraft's own chart part only while the model's chart still equals
+ /// [`Self::chart`], apart from its id and position.
+-#[derive(Clone, Debug, PartialEq)]
++#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+ pub struct PreservedChart {
+     /// The id of the model chart read from it.
+     pub id: u32,
+@@ -87,7 +91,7 @@ pub struct PreservedChart {
+ 
+ /// Unmodelled content kept for one owner (the workbook, which also holds package-root content,
+ /// or one sheet).
+-#[derive(Clone, Debug, Default, PartialEq)]
++#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+ pub struct Preserved {
+     /// Relationships of the package root (`_rels/.rels`) to kept parts (workbook owner only).
+     pub package_rels: Vec<PreservedRel>,
