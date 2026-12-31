@@ -104,7 +104,9 @@ esac
 app=$1
 mods=$(cd "$(dirname "$0")" && pwd)
 out=$PWD/apps/desktop/prod-resources/editor-defaults/$app
-work=$(mktemp -d)
+# Some editors embed this path. A fixed one per editor, always ten characters, keeps rebuilds byte-identical.
+work=/tmp/tmp.$(printf %.10s "$app-build")
+mkdir "$work" || { echo "$work already exists. Another $app build may be using it." >&2; exit 1; }
 trap 'rm -rf "$work"' EXIT
 install_tool() {
   local url=$1 sha=$2 member=$3
