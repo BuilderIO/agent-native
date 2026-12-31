@@ -321,6 +321,9 @@ it("grades the four spreadsheet apps together and the GenOffice and Calc pair ap
   ]);
   // oracle-change: A second December 30 run replaces the morning one.
   expect(score(trial)).toEqual([80.7, 56.6, 41, 41.7]);
+  expect(trial.summary).toContain(
+    "**Filtering isn’t graded**, because GenOffice Sheets left the old total on screen. GridCraft was by far the slowest at it.",
+  );
   // Filter times are shown, and no grade counts them.
   expect(
     matchedTasks(

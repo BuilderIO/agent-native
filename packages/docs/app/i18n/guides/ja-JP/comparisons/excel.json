@@ -573,8 +573,8 @@
       "t": "Microsoft Excelで開いた、Microsoftの Project Planner テンプレート"
     },
     "orig:excel:perf.summary": {
-      "h": "f0809d49cea6",
-      "t": "**GenOffice Sheets は大きなブックを Excel の約半分の時間で開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 約 3.5 秒かかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**フィルターは評価の対象外です。** 1つの地域に絞り込む作業は GridCraft が際立って遅く、最も速かったのは GenOffice Sheets で、Calc、Excel が続きました。GenOffice はフィルター後も表示中の合計を変更しなかったため、この作業は評価しません。これは時間の結果を見た後に決めたことです。この作業を数えると、Excel の速度評価は B から C に下がり、GenOffice は D から C に上がり、総合で GridCraft が GenOffice を下回ります。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets は大きなブックを Excel の約半分の時間で開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 約 3.5 秒かかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**フィルターは評価の対象外です**。GenOffice Sheets が画面に古い合計を残したためです。この作業は GridCraft が際立って遅い結果でした。これは時間の結果を見た後に決めたことです。この作業を数えると、Excel の速度評価は B から C に下がり、GenOffice は D から C に上がり、総合で GridCraft が GenOffice を下回ります。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "大きなワークブックを開く、貼り付ける、保存する"
     },
     "cmp:excel:trial.summary": {
-      "h": "f0809d49cea6",
-      "t": "**GenOffice Sheets は大きなブックを Excel の約半分の時間で開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 約 3.5 秒かかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**フィルターは評価の対象外です。** 1つの地域に絞り込む作業は GridCraft が際立って遅く、最も速かったのは GenOffice Sheets で、Calc、Excel が続きました。GenOffice はフィルター後も表示中の合計を変更しなかったため、この作業は評価しません。これは時間の結果を見た後に決めたことです。この作業を数えると、Excel の速度評価は B から C に下がり、GenOffice は D から C に上がり、総合で GridCraft が GenOffice を下回ります。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets は大きなブックを Excel の約半分の時間で開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel、GridCraft、LibreOffice Calc は大きな表を 0.5 秒未満で貼り付けましたが、GenOffice Sheets は 約 3.5 秒かかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**フィルターは評価の対象外です**。GenOffice Sheets が画面に古い合計を残したためです。この作業は GridCraft が際立って遅い結果でした。これは時間の結果を見た後に決めたことです。この作業を数えると、Excel の速度評価は B から C に下がり、GenOffice は D から C に上がり、総合で GridCraft が GenOffice を下回ります。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。この5作業のテストは Mac アプリをスクリプトで操作したもので、Excel は C、GridCraft は D、LibreOffice Calc は B でした。これらの結果は評価には含まれません。"
     },
     "cmp:excel:trial.method": {
       "h": "efe63233e444",

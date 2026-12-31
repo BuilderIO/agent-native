@@ -573,8 +573,8 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "f0809d49cea6",
-      "t": "**GenOffice Sheets 打开大型工作簿的用时约为 Excel 的一半**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了约三秒半。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**筛选不计入评级。** 筛选为一个地区时，GridCraft 明显最慢，GenOffice Sheets 最快，其次是 Calc 和 Excel。GenOffice 在筛选后没有更新可见的合计，因此我们不对这项任务评级。这是我们看到用时之后决定的。如果计入这项任务，Excel 的速度等级会从 B 降到 C，GenOffice 会从 D 升到 C，并且 GridCraft 的总评会落后于 GenOffice。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets 打开大型工作簿的用时约为 Excel 的一半**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了约三秒半。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**筛选不计入评级**，因为 GenOffice Sheets 在屏幕上保留了旧的合计。GridCraft 完成这项任务明显最慢。这是我们看到用时之后决定的。如果计入这项任务，Excel 的速度等级会从 B 降到 C，GenOffice 会从 D 升到 C，并且 GridCraft 的总评会落后于 GenOffice。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "打开、粘贴和保存大型工作簿"
     },
     "cmp:excel:trial.summary": {
-      "h": "f0809d49cea6",
-      "t": "**GenOffice Sheets 打开大型工作簿的用时约为 Excel 的一半**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了约三秒半。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**筛选不计入评级。** 筛选为一个地区时，GridCraft 明显最慢，GenOffice Sheets 最快，其次是 Calc 和 Excel。GenOffice 在筛选后没有更新可见的合计，因此我们不对这项任务评级。这是我们看到用时之后决定的。如果计入这项任务，Excel 的速度等级会从 B 降到 C，GenOffice 会从 D 升到 C，并且 GridCraft 的总评会落后于 GenOffice。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets 打开大型工作簿的用时约为 Excel 的一半**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了约三秒半。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**筛选不计入评级**，因为 GenOffice Sheets 在屏幕上保留了旧的合计。GridCraft 完成这项任务明显最慢。这是我们看到用时之后决定的。如果计入这项任务，Excel 的速度等级会从 B 降到 C，GenOffice 会从 D 升到 C，并且 GridCraft 的总评会落后于 GenOffice。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
     },
     "cmp:excel:trial.method": {
       "h": "efe63233e444",

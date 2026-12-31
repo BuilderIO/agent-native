@@ -413,8 +413,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "f0809d49cea6",
-      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا في نحو نصف الوقت الذي استغرقه Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft وLibreOffice Calc جدولًا كبيرًا في أقل من نصف ثانية، بينما استغرق GenOffice Sheets نحو ثلاث ثوانٍ ونصف. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**التصفية لا تُمنح درجة.** كان GridCraft الأبطأ بفارق كبير في التصفية على منطقة واحدة، بينما كان GenOffice Sheets الأسرع، يليه Calc ثم Excel. ترك GenOffice الإجمالي الظاهر دون تغيير بعد التصفية، ولذلك لا نمنح هذه المهمة درجة. قررنا ذلك بعد أن رأينا الأوقات. ولو احتُسبت لانخفضت درجة سرعة Excel من B إلى C، وارتفعت درجة GenOffice من D إلى C، وحلّ GridCraft خلف GenOffice في التقييم العام.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. استخدم ذلك الاختبار ذو المهام الخمس تطبيقات Mac مع نصوص برمجية، وأعطى Excel الدرجة C وGridCraft الدرجة D وLibreOffice Calc الدرجة B. هذه النتائج لا تدخل ضمن الدرجات."
+      "h": "d189373d8c59",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا في نحو نصف الوقت الذي استغرقه Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft وLibreOffice Calc جدولًا كبيرًا في أقل من نصف ثانية، بينما استغرق GenOffice Sheets نحو ثلاث ثوانٍ ونصف. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**التصفية لا تُمنح درجة** لأن GenOffice Sheets أبقى الإجمالي القديم على الشاشة. وكان GridCraft الأبطأ فيها بفارق كبير. قررنا ذلك بعد أن رأينا الأوقات. ولو احتُسبت لانخفضت درجة سرعة Excel من B إلى C، وارتفعت درجة GenOffice من D إلى C، وحلّ GridCraft خلف GenOffice في التقييم العام.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. استخدم ذلك الاختبار ذو المهام الخمس تطبيقات Mac مع نصوص برمجية، وأعطى Excel الدرجة C وGridCraft الدرجة D وLibreOffice Calc الدرجة B. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
