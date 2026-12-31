@@ -104,7 +104,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - The page that hosts the editor can say that the person chose to leave without
   saving (the `agentNative.discard` event). That drops the copies.
 - Work that was brought back three times without the page staying open for ten
-  seconds is left alone, so one bad file can't stop the editor from starting.
+  seconds is left out of the next start, so one bad file can't stop the
+  editor from starting. The start after that offers it again.
 - Includes tests of when copies are written, and that pictures come back.
 
 ## What `008-scroll-while-dragging-slides.patch` changes

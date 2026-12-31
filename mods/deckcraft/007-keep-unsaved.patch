@@ -1,17 +1,17 @@
 diff --git a/apps/deckcraft-web/js/kept_work.js b/apps/deckcraft-web/js/kept_work.js
 new file mode 100644
-index 0000000..f862bda
+index 0000000..8628de5
 --- /dev/null
 +++ b/apps/deckcraft-web/js/kept_work.js
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,215 @@
 +// Where unsaved work is kept: one database per editor, with a record per open document.
 +//
 +// Every page holds a lock named after itself for as long as it lives. The browser lets go of it when
 +// the page is gone (closed, reloaded, crashed or killed) and not before, so a record whose page has no
 +// lock is work somebody lost, and two open windows never touch each other's.
 +
-+// A record that was brought back this often without the page staying up is left alone: opening it may
-+// be what stops the page.
++// A record that was brought back this often without the page staying up is left out of one start, so the
++// editor opens even if the record is what stops it. The start after that tries it again.
 +const MOST_TRIES = 3;
 +
 +let app;
@@ -107,6 +107,8 @@ index 0000000..f862bda
 +        if (record.tries < MOST_TRIES) {
 +          found.push(record);
 +          cursor.update({ ...record, page: me, tries: record.tries + 1 });
++        } else {
++          cursor.update({ ...record, tries: MOST_TRIES - 1 });
 +        }
 +        cursor.continue();
 +      };
@@ -811,7 +813,7 @@ index 3ea85d0..13597e8 100644
  mod leave_warning;
  #[cfg(target_arch = "wasm32")]
 diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
-index cbe1473..5590a97 100644
+index cbe1473..ce00026 100644
 --- a/apps/deckcraft-web/src/web.rs
 +++ b/apps/deckcraft-web/src/web.rs
 @@ -1,9 +1,13 @@
@@ -881,7 +883,7 @@ index cbe1473..5590a97 100644
          // Ready only once the runner is up: starting can still fail after the app is made.
          if let Some(bridge) = &bridge {
              match &result {
-@@ -133,15 +155,57 @@ struct WebShell {
+@@ -133,15 +155,58 @@ struct WebShell {
      inbox: Inbox,
      /// The parent page that keeps the files (`?host=parent`).
      bridge: Option<crate::host::Bridge>,
@@ -917,7 +919,8 @@ index cbe1473..5590a97 100644
 +                    "Your unsaved changes can't be kept safe right now. The disk may be full. Save often: a crash would lose what isn't saved."
 +                }
 +            };
-+            self.app.toast = Some(Toast { text: text.into(), at: deckcraft_ui_egui::now_ms() });
++            // Stays until closed, unlike other notices.
++            self.app.toast = Some(Toast { text: text.into(), at: f64::INFINITY });
 +        }
      }
  }
@@ -942,7 +945,7 @@ index cbe1473..5590a97 100644
  impl eframe::App for WebShell {
      /// Delegate one eframe logic pass to the wrapped application, opening the files the parent
      /// page sent first and telling it about unsaved changes after.
-@@ -154,7 +218,7 @@ impl eframe::App for WebShell {
+@@ -154,7 +219,7 @@ impl eframe::App for WebShell {
          if let Some(bridge) = &self.bridge {
              bridge.report_dirty(&self.app);
          }
@@ -951,7 +954,7 @@ index cbe1473..5590a97 100644
          if self.app.show.is_none()
              && let Some(host) = self.app.services.presenter.as_mut()
          {
-@@ -192,7 +256,12 @@ impl eframe::App for WebShell {
+@@ -192,7 +257,12 @@ impl eframe::App for WebShell {
  
      fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
          self.app.ui(ui);
