@@ -1,9 +1,9 @@
 diff --git a/crates/ui-egui/tests/it/keys_in_one_update.rs b/crates/ui-egui/tests/it/keys_in_one_update.rs
 new file mode 100644
-index 0000000..c42491e
+index 0000000..c36b230
 --- /dev/null
 +++ b/crates/ui-egui/tests/it/keys_in_one_update.rs
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,84 @@
 +//! A busy window handles several typed keys in one screen update. None of them may be lost, and each
 +//! goes to whatever has the keyboard by then: the grid or the cell editor.
 +
@@ -38,7 +38,6 @@ index 0000000..c42491e
 +        let ctx = h.ctx.clone();
 +        let mut raw = RawInput { events: std::mem::take(&mut events), ..Default::default() };
 +        h.state_mut().raw_input_hook(&ctx, &mut raw);
-+        h.input_mut().modifiers = raw.modifiers;
 +        h.input_mut().events.append(&mut raw.events);
 +        h.step();
 +    }
