@@ -161,7 +161,7 @@ function ReviewContent({
   const quoteColumn = reports.every(({ item, highlights }) =>
     hasFeedbackQuotes(item, highlights),
   );
-  const pictures = reviewMedia(review);
+  const pictures = reviewMedia(review, original);
   const { windows } = pictures;
   const path = useStorePath();
   const guideMods = modsForApp(app.id).filter(isReleasedMod);

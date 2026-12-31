@@ -34,6 +34,12 @@ const readerNotes = [
       ),
       ...Object.values(editionNotes),
       notEnoughReviews + ".",
+      // A review also shows the other app’s pictures.
+      ...reviews.flatMap((review) =>
+        reviewOriginal(review).slides.map((slide) =>
+          "caption" in slide ? slide.caption : undefined,
+        ),
+      ),
       ...Object.values(options).flatMap((item) => [
         item?.note,
         item?.docs?.label,
@@ -313,20 +319,6 @@ it("translates every switching table and worded picture credit", () => {
     english
       .filter((text) => !(text in catalog))
       .map((text) => locale + ": " + text),
-  );
-  expect(missing).toEqual([]);
-});
-
-// A review shows the other app’s pictures with their English captions.
-it("translates every caption on a reviewed app’s pictures", () => {
-  const captions = reviews
-    .flatMap((review) => reviewOriginal(review).slides)
-    .flatMap((slide) => ("caption" in slide ? [slide.caption] : []))
-    .filter((caption): caption is string => Boolean(caption));
-  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
-    captions
-      .filter((caption) => !(caption in catalog))
-      .map((caption) => locale + ": " + caption),
   );
   expect(missing).toEqual([]);
 });

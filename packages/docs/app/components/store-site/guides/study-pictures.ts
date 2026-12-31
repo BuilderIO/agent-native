@@ -131,8 +131,10 @@ function localizedClip(review: AppGuide, clip: StudyClip): StudyClip {
   return clip;
 }
 
-export function reviewMedia(review: AppGuide) {
-  const original = reviewOriginal(review);
+export function reviewMedia(
+  review: AppGuide,
+  original = reviewOriginal(review),
+) {
   const used = new Set<string>();
   const remember = (src: string) => used.add(file(src));
   const available = ({ src }: GuideSlide) => {
@@ -140,7 +142,7 @@ export function reviewMedia(review: AppGuide) {
     remember(src);
     return true;
   };
-  for (const study of reviewSections(review)) {
+  for (const study of reviewSections(review, original)) {
     const images =
       study.kind === "story"
         ? study.blocks.flatMap((block) =>
