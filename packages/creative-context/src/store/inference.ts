@@ -1,3 +1,5 @@
+import { fail } from "@agent-native/core/action";
+
 import type { BrandDnaPayload } from "../types.js";
 import {
   findBrandProfileIdForInferenceSource,
@@ -215,7 +217,11 @@ export async function inferBrandDnaProposalFromCorpus(input: {
     getContextSource(input.sourceId),
     listAccessibleSearchDocuments({ sourceIds: [input.sourceId], limit: 100 }),
   ]);
-  if (!source) throw new Error("Context source not found or not accessible");
+  if (!source)
+    fail("Context source not found or not accessible", {
+      errorCode: "not_found",
+      statusCode: 404,
+    });
   const unique = selectRepresentativeBrandDocuments(documents, 50);
   if (!unique.length)
     return { proposal: null, reason: "no-hydrated-evidence" as const };
