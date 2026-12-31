@@ -208,3 +208,13 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
 - A workbook opened with a password is never copied, since the copy would be
   readable without it. The editor says so once.
 - Includes tests of when copies are written and of what a copy holds.
+
+## What `012-keep-every-key.patch` changes
+
+- Every character typed into a cell arrives, also when the page is busy for a
+  moment. Two keys handled in one screen update used to lose the second one, so
+  typing 1.1 could leave 11 in the cell.
+- Enter, Tab, Esc and the arrow keys keep their place among fast typing, so the
+  next value goes into the next cell.
+- Text typed just before a keyboard shortcut is no longer taken for part of it.
+- Includes tests that send several keys in one update.
