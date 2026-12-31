@@ -941,7 +941,7 @@ function GradeNote({ note }: { note: string }) {
     const own = / is (.+?)’s? own format, so there’s nothing to grade\.$/.exec(
       note,
     );
-    if (own) text = t("grades.nativeNote", { app: own[1] ?? "" });
+    if (own) text = t("grades.nativeNote", { app: own[1] });
     if (note === fileGrade("excel", "LibreOffice Calc")?.note)
       text = t("guideSections.excelSample");
     if (note === fileGrade("google-sheets", "GridCraft")?.note)
