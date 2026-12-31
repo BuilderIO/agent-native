@@ -1278,7 +1278,7 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     fieldwork?.trial,
   );
   // oracle-change: The December 30 rerun of the three apps in one session is published.
-  expect(main[0]?.score).toBeCloseTo(88.5, 2);
+  expect(main[0]?.score).toBeCloseTo(87.19, 2);
   expect(main[2]?.score).toBeCloseTo(41.19, 2);
   expect(main[1]?.score).toBeCloseTo(26.57, 2);
   const macApp = speedScores(

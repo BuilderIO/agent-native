@@ -4,7 +4,7 @@ December 30, 2026 · PowerPoint for Mac 16.118, DeckCraft web 0.20.0 and `@open-
 
 ## Jobs and clocks
 
-- Open and jump to slide 465: open the deck, then press End, timed as two steps and added. Open Slide takes one more click. Each step ends when the result is complete and readable and every visible thumbnail is sharp.
+- Open and jump to slide 465: open the deck, then press End, timed as two steps and added. Open Slide takes one more click. Each step ends when the result is complete and readable and every visible thumbnail is sharp. In Open Slide, End only scrolls the thumbnail list, so that step ends when the last thumbnails are drawn, and a click on thumbnail 465 puts the slide on the canvas.
 - Save as a PDF and save a .pptx copy: from the final click to the file's last write.
 - Keys count from the key going down and clicks from the button's release.
 - All three apps started fresh for every round. In the previous test PowerPoint was already running. No app duplicated or undid anything before its PDF.
@@ -14,7 +14,7 @@ December 30, 2026 · PowerPoint for Mac 16.118, DeckCraft web 0.20.0 and `@open-
 
 | App        | Job                        | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
 | ---------- | -------------------------- | ------: | ------: | ------: | ------: | ------: |
-| PowerPoint | Open and jump to slide 465 |    2790 |    3250 |    3126 |    2928 |    3201 |
+| PowerPoint | Open and jump to slide 465 |    2948 |    3392 |    3268 |    3086 |    3334 |
 | DeckCraft  | Open and jump to slide 465 |    2975 |    2950 |    3094 |    2962 |    3004 |
 | Open Slide | Open and jump to slide 465 |    3340 |    3510 |    3366 |    3348 |    3383 |
 | PowerPoint | Save as a PDF              |    3723 |    4032 |    3796 |    3625 |    3915 |
@@ -24,25 +24,26 @@ December 30, 2026 · PowerPoint for Mac 16.118, DeckCraft web 0.20.0 and `@open-
 | DeckCraft  | Save a .pptx copy          |     231 |     321 |     272 |     241 |     289 |
 | Open Slide | Save a .pptx copy          |    2119 |    2182 |    2124 |    2217 |    2308 |
 
-PowerPoint scores 88.50 (B), DeckCraft 26.57 (D) and Open Slide 41.19 (D). Without round 4, PowerPoint scores 90.31 (A).
+PowerPoint scores 87.19 (B), DeckCraft 26.57 (D) and Open Slide 41.19 (D). Leaving out any one round, PowerPoint stays B (85.64 to 89.04).
+
+A second model read the recordings without seeing any times and picked the finished frame for each step. Its DeckCraft and Open Slide times match ours. For PowerPoint it counted the Copilot button in the ribbon, which appears after the slide and thumbnails are drawn, so the graded opening times include it. Without the button, PowerPoint opened in 2790, 3250, 3126, 2928 and 3201 ms (median 3126) and scores 88.50 (B). With it, the median is 3268.
 
 ## Other readings
 
-| Reading                                                   | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
-| --------------------------------------------------------- | ------: | ------: | ------: | ------: | ------: |
-| PowerPoint open, nothing masked                           |    3156 |    3392 |    3309 |    3295 |    3359 |
-| DeckCraft open, nothing masked                            |   11225 |   11188 |   11302 |   11162 |   11204 |
-| Open Slide open, nothing masked                           |    6190 |    3719 |    6216 |    6132 |    6208 |
-| PowerPoint open, ribbon Copilot button counted            |    2948 |    3375 |    3268 |    3070 |    3493 |
-| PowerPoint open, app already running                      |    1765 |    1838 |    1797 |    1945 |    1984 |
-| PowerPoint .pptx, finished file first seen under its name |     447 |     436 |     440 |     396 |     431 |
-| DeckCraft .pptx, finished file first seen under its name  |     769 |     790 |     812 |     910 |     826 |
-| Open Slide .pptx, finished file first seen under its name |    2627 |    2696 |    2599 |    2701 |    2783 |
+| Reading                                                                 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
+| ----------------------------------------------------------------------- | ------: | ------: | ------: | ------: | ------: |
+| PowerPoint open, nothing masked                                         |    3156 |    3392 |    3309 |    3295 |    3359 |
+| DeckCraft open, nothing masked                                          |   11225 |   11188 |   11302 |   11162 |   11204 |
+| Open Slide open, nothing masked                                         |    6190 |    3719 |    6216 |    6132 |    6208 |
+| PowerPoint open, app already running (its "Welcome" notice not counted) |    1765 |    1838 |    1797 |    1945 |    1984 |
+| PowerPoint .pptx, finished file first seen under its name               |     447 |     436 |     440 |     396 |     431 |
+| DeckCraft .pptx, finished file first seen under its name                |     769 |     790 |     812 |     910 |     826 |
+| Open Slide .pptx, finished file first seen under its name               |    2627 |    2696 |    2599 |    2701 |    2783 |
 
 ## What the graded times leave out
 
-Named in the rule before the first round: scrollbar fades, the pointer, hover highlights, notices that go away by themselves (DeckCraft's missing-font notice stays up about 10 seconds) and PowerPoint's button that fades in over the slide.
+Named in the rule before the first round: scrollbar fades, the pointer, hover highlights, colour and highlight changes (including the glow that later circles the Copilot button) and notices that go away by themselves (DeckCraft’s missing-font notice stays up about 10 seconds).
 
 Added after the times had been seen: Chrome's "Sign in" button shrinking, which belongs to the browser, and a patch of desktop behind PowerPoint's window.
 
-With nothing masked, PowerPoint scores 88.98, DeckCraft 17.87 and Open Slide 34.79. With saves ending when the finished file first appears, PowerPoint scores 99.45 (A), DeckCraft 24.39 and Open Slide 45.70.
+With nothing masked and before the blind read, PowerPoint scored 88.98, DeckCraft 17.87 and Open Slide 34.79. With saves ending when the finished file first appears, PowerPoint scores 97.99 (A), DeckCraft 24.39 and Open Slide 45.70.
