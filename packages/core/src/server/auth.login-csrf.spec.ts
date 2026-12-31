@@ -47,7 +47,9 @@ function loginEvent(headers: Record<string, string>, body: URLSearchParams) {
   };
 }
 
-async function mountLoginHandler() {
+async function mountLoginHandler({
+  fallback = false,
+}: { fallback?: boolean } = {}) {
   vi.resetModules();
   vi.doMock("./better-auth-instance.js", () => ({
     getBetterAuth: vi.fn(async () => ({
@@ -61,14 +63,15 @@ async function mountLoginHandler() {
     })),
     getBetterAuthSync: vi.fn(() => undefined),
   }));
+  const dbExec = {
+    execute: vi.fn(async () => ({ rows: [] })),
+    transaction: async (
+      run: (tx: { execute: () => Promise<{ rows: never[] }> }) => unknown,
+    ) => run({ execute: async () => ({ rows: [] }) }),
+  };
   vi.doMock("../db/client.js", () => ({
     getEnclosingTransactionDbExec: () => undefined,
-    getDbExec: () => ({
-      execute: vi.fn(async () => ({ rows: [] })),
-      transaction: async (
-        run: (tx: { execute: () => Promise<{ rows: never[] }> }) => unknown,
-      ) => run({ execute: async () => ({ rows: [] }) }),
-    }),
+    getDbExec: () => dbExec,
     getRefusedLocalDatabaseSource: () => null,
     isLocalDatabase: () => true,
     retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -77,6 +80,12 @@ async function mountLoginHandler() {
   vi.doMock("../org/context.js", () => ({
     resolveOrgIdForEmailViaEvent: vi.fn(async () => null),
   }));
+  if (fallback) {
+    const ddlGuard = await import("../db/ddl-guard.js");
+    vi.mocked(ddlGuard.ensureTableExists).mockRejectedValueOnce(
+      new Error("DB unavailable during startup"),
+    );
+  }
 
   const { autoMountAuth } = await import("./auth.js");
   const handlers = new Map<string, (event: unknown) => unknown>();
@@ -122,9 +131,53 @@ describe("password login request origin", () => {
     const result = await login(event);
 
     expect(event.res.status).toBe(403);
-    expect(result).toEqual({ error: expect.any(String) });
+    expect(result).toEqual({ error: "Cross-origin sign-in is not allowed." });
     expect(signInEmail).not.toHaveBeenCalled();
     expect(event.res.headers.get("set-cookie")).toBeNull();
+  });
+
+  it("rejects cross-origin form login on the fallback login route", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const login = await mountLoginHandler({ fallback: true });
+      const crossOrigin = loginEvent(
+        {
+          origin: "https://attacker.example",
+          "sec-fetch-site": "cross-site",
+        },
+        new URLSearchParams({
+          email: "attacker@example.test",
+          password: "attacker-password",
+        }),
+      );
+      const blocked = await login(crossOrigin);
+
+      expect(crossOrigin.res.status).toBe(403);
+      expect(blocked).toEqual({
+        error: "Cross-origin sign-in is not allowed.",
+      });
+      expect(signInEmail).not.toHaveBeenCalled();
+      expect(crossOrigin.res.headers.get("set-cookie")).toBeNull();
+
+      const sameOrigin = loginEvent(
+        {
+          origin: "https://app.example.test",
+          "sec-fetch-site": "same-origin",
+        },
+        new URLSearchParams({
+          email: "owner@example.test",
+          password: "owner-password",
+        }),
+      );
+      const allowed = await login(sameOrigin);
+
+      expect(sameOrigin.res.status).not.toBe(403);
+      expect(allowed).not.toEqual({
+        error: "Cross-origin sign-in is not allowed.",
+      });
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 
   it("keeps accepting same-origin form login", async () => {
