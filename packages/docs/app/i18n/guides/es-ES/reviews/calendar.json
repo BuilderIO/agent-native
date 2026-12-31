@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar añade planificación con varias cuentas, búsqueda de huecos y enlaces de reserva sobre Google Calendar. Mira qué añade y dónde gana Google Calendar."
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** te ayuda a encontrar un hueco entre varios calendarios de Google en tu escritorio. Mantén Google Calendar en tu teléfono para las alertas."
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** te ayuda a encontrar un hueco entre varios calendarios de Google de una misma cuenta. Mantén Google Calendar en tu teléfono para las alertas."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -361,8 +361,8 @@
       "t": "Nuestra ficha indica que Agent-Native Calendar puede sincronizar los cambios con Google Calendar. Los eventos permanecen en Google Calendar."
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar puede comparar los horarios que otras personas comparten contigo. Agent-Native Calendar busca horarios disponibles en los calendarios que conectas."
+      "h": "72df93d05568",
+      "t": "Google Calendar puede comparar los horarios que otras personas comparten contigo. Agent-Native Calendar busca horarios disponibles en varios calendarios de Google de una misma cuenta."
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",

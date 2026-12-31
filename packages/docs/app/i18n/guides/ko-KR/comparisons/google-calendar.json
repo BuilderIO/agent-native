@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar는 Google Calendar와 변경 사항을 동기화할 수 있습니다. Thunderbird에서는 추가 기능 없이 Google 일정을 보고 변경할 수 있습니다. 일정은 Google Calendar에 그대로 저장됩니다."
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar에서는 게스트가 공유한 일정을 비교할 수 있습니다. Agent-Native Calendar는 연결한 캘린더에서 가능한 시간을 찾습니다. Thunderbird에서는 초대할 때 여러 사람의 한가한 시간과 바쁜 시간을 한 표에 표시할 수 있습니다. 상대방의 캘린더가 해당 정보를 제공하면 모두에게 맞는 시간을 찾을 수 있습니다."
+      "h": "90fefed4345e",
+      "t": "Google Calendar에서는 게스트가 공유한 일정을 비교할 수 있습니다. Agent-Native Calendar는 한 계정의 여러 Google 캘린더에서 가능한 시간을 찾습니다. Thunderbird에서는 초대할 때 여러 사람의 한가한 시간과 바쁜 시간을 한 표에 표시할 수 있습니다. 상대방의 캘린더가 해당 정보를 제공하면 모두에게 맞는 시간을 찾을 수 있습니다."
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",

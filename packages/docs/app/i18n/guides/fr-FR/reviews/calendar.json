@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar ajoute la planification multi-comptes, la recherche de créneaux et les liens de réservation au-dessus de Google Calendar. Voyez ce qu'il ajoute et où Google Calendar l'emporte."
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** vous aide à trouver un créneau parmi plusieurs agendas Google depuis votre bureau. Gardez Google Calendar sur votre téléphone pour les alertes."
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** vous aide à trouver un créneau parmi plusieurs agendas Google d’un même compte. Gardez Google Calendar sur votre téléphone pour les alertes."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -361,8 +361,8 @@
       "t": "Notre fiche indique qu’Agent-Native Calendar peut synchroniser les modifications avec Google Calendar. Les événements restent dans Google Calendar."
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar peut comparer les emplois du temps que les invités partagent avec vous. Agent-Native Calendar recherche des créneaux dans les calendriers que vous connectez."
+      "h": "72df93d05568",
+      "t": "Google Calendar peut comparer les emplois du temps que les invités partagent avec vous. Agent-Native Calendar recherche des créneaux dans plusieurs agendas Google d’un même compte."
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",
