@@ -1,0 +1,273 @@
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 789f776..95cb5e2 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -361,7 +361,7 @@ fn about(ctx: &egui::Context, open: &mut bool) {
+                     ui.label(crate::tf!("Version {version}", version = env!("CARGO_PKG_VERSION")));
+                     ui.label(crate::tl!("Computer-aided design and drafting: an open-source, clean-room CAD application written in pure Rust."));
+                     ui.add_space(6.0);
+-                    ui.label(RichText::new(crate::tl!("One of the Crafting Apps by the ArtCraft team and community.")).color(t.text_dim));
++                    ui.label(RichText::new(crate::tl!("Based on CADCraft by the ArtCraft team.")).color(t.text_dim));
+                     ui.hyperlink_to("getartcraft.com/apps/cadcraft", "https://getartcraft.com/apps/cadcraft");
+                     ui.hyperlink_to(crate::tl!("Join us on Discord"), "https://discord.gg/artcraft");
+                     ui.add_space(6.0);
+diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
+index 10caa90..fefd73b 100644
+--- a/crates/ui-egui/src/i18n/ar.tsv
++++ b/crates/ui-egui/src/i18n/ar.tsv
+@@ -640,7 +640,7 @@
+ 	Offset	الإزاحة
+ 	On	تشغيل
+ 	On/Off	تشغيل/إيقاف
+-	One of the Crafting Apps by the ArtCraft team and community.	أحد تطبيقات Crafting من فريق ArtCraft والمجتمع.
++	Based on CADCraft by the ArtCraft team.	مبني على CADCraft من فريق ArtCraft.
+ 	Only in this drawing: {n}	في هذا الرسم فقط: {n}
+ 	Only in {name}: {n}	في {name} فقط: {n}
+ 	Oops	استعادة الكائنات الممحوة
+diff --git a/crates/ui-egui/src/i18n/bs.tsv b/crates/ui-egui/src/i18n/bs.tsv
+index 5c82b97..b9c104f 100644
+--- a/crates/ui-egui/src/i18n/bs.tsv
++++ b/crates/ui-egui/src/i18n/bs.tsv
+@@ -582,7 +582,7 @@
+ 	Offset	Pomak
+ 	On	Uključeno
+ 	On/Off	Uključi/isključi
+-	One of the Crafting Apps by the ArtCraft team and community.	Jedna od Crafting aplikacija ArtCraft tima i zajednice.
++	Based on CADCraft by the ArtCraft team.	Zasnovano na CADCraft tima ArtCraft.
+ 	Only in this drawing: {n}	Samo u ovom crtežu: {n}
+ 	Only in {name}: {n}	Samo u {name}: {n}
+ 	Oops	Vrati obrisane objekte
+diff --git a/crates/ui-egui/src/i18n/cs.tsv b/crates/ui-egui/src/i18n/cs.tsv
+index e3726ea..bdd8b23 100644
+--- a/crates/ui-egui/src/i18n/cs.tsv
++++ b/crates/ui-egui/src/i18n/cs.tsv
+@@ -604,7 +604,7 @@
+ 	Offset	Ekvidistanta
+ 	On	Zapnuto
+ 	On/Off	Zapnout/Vypnout
+-	One of the Crafting Apps by the ArtCraft team and community.	Jedna z aplikací Crafting Apps od týmu ArtCraft a komunity.
++	Based on CADCraft by the ArtCraft team.	Založeno na CADCraft od týmu ArtCraft.
+ 	Only in this drawing: {n}	Pouze v tomto výkresu: {n}
+ 	Only in {name}: {n}	Pouze v {name}: {n}
+ 	Oops	Obnovit vymazané objekty
+diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
+index 0bb66d7..159042a 100644
+--- a/crates/ui-egui/src/i18n/de.tsv
++++ b/crates/ui-egui/src/i18n/de.tsv
+@@ -494,7 +494,7 @@
+ 	Offset	Versatz
+ 	On	Ein
+ 	On/Off	Ein/Aus
+-	One of the Crafting Apps by the ArtCraft team and community.	Eine der Crafting Apps vom ArtCraft-Team und seiner Community.
++	Based on CADCraft by the ArtCraft team.	Basiert auf CADCraft vom ArtCraft-Team.
+ 	Oops	Gelöschte Objekte wiederherstellen
+ 	Open (⌘O)	Öffnen (⌘O)
+ 	Open Sample Drawing	Beispielzeichnung öffnen
+diff --git a/crates/ui-egui/src/i18n/el.tsv b/crates/ui-egui/src/i18n/el.tsv
+index 333f398..df123b2 100644
+--- a/crates/ui-egui/src/i18n/el.tsv
++++ b/crates/ui-egui/src/i18n/el.tsv
+@@ -742,7 +742,7 @@
+ 	OK	Εντάξει
+ 	On	Ενεργό
+ 	On/Off	Ενεργό/ανενεργό
+-	One of the Crafting Apps by the ArtCraft team and community.	Μία από τις εφαρμογές Crafting Apps της ομάδας και της κοινότητας ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Βασισμένο στο CADCraft της ομάδας ArtCraft.
+ 	Only in this drawing: {n}	Μόνο σε αυτό το σχέδιο: {n}
+ 	Only in {name}: {n}	Μόνο στο {name}: {n}
+ 	Oops	Επαναφορά διαγραμμένων αντικειμένων
+diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
+index 207b0ac..0d1642e 100644
+--- a/crates/ui-egui/src/i18n/es.tsv
++++ b/crates/ui-egui/src/i18n/es.tsv
+@@ -621,7 +621,7 @@
+ 	Offset	Desfase
+ 	On	Activado
+ 	On/Off	Activar/desactivar
+-	One of the Crafting Apps by the ArtCraft team and community.	Una de las Crafting Apps del equipo y la comunidad de ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Basado en CADCraft, del equipo de ArtCraft.
+ 	Only in this drawing: {n}	Solo en este dibujo: {n}
+ 	Only in {name}: {n}	Solo en {name}: {n}
+ 	Oops	Restaurar objetos borrados
+diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
+index f548481..eda0647 100644
+--- a/crates/ui-egui/src/i18n/fr.tsv
++++ b/crates/ui-egui/src/i18n/fr.tsv
+@@ -489,7 +489,7 @@
+ 	Offset	Décalage
+ 	On	Activé
+ 	On/Off	Activer/Désactiver
+-	One of the Crafting Apps by the ArtCraft team and community.	L'une des applications Crafting Apps de l'équipe et de la communauté ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Basé sur CADCraft, de l'équipe ArtCraft.
+ 	Oops	Restaurer les objets effacés
+ 	Open (⌘O)	Ouvrir (⌘O)
+ 	Open Sample Drawing	Ouvrir un dessin d'exemple
+diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
+index 39e1382..8dedd50 100644
+--- a/crates/ui-egui/src/i18n/hu.tsv
++++ b/crates/ui-egui/src/i18n/hu.tsv
+@@ -708,7 +708,7 @@
+ 	Offset	Eltolás
+ 	On	Be
+ 	On/Off	Be/ki
+-	One of the Crafting Apps by the ArtCraft team and community.	Az ArtCraft csapata és közössége által készített Craft-alkalmazások egyike.
++	Based on CADCraft by the ArtCraft team.	Az ArtCraft csapat CADCraft alkalmazásán alapul.
+ 	Only in this drawing: {n}	Csak ebben a rajzban: {n}
+ 	Only in {name}: {n}	Csak ebben: {name} – {n}
+ 	Oops	Törölt objektumok visszaállítása
+diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
+index 8e356f1..91a775d 100644
+--- a/crates/ui-egui/src/i18n/it.tsv
++++ b/crates/ui-egui/src/i18n/it.tsv
+@@ -594,7 +594,7 @@ menu	Modify	Edita
+ 	Offset	Offset
+ 	On	Attivato
+ 	On/Off	Attiva/Disattiva
+-	One of the Crafting Apps by the ArtCraft team and community.	Una delle Crafting App del team e della comunità ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Basato su CADCraft del team ArtCraft.
+ 	Only in this drawing: {n}	Solo in questo disegno: {n}
+ 	Only in {name}: {n}	Solo in {name}: {n}
+ 	Oops	Ripristina oggetti cancellati
+diff --git a/crates/ui-egui/src/i18n/ka.tsv b/crates/ui-egui/src/i18n/ka.tsv
+index 2f51d32..8e179a3 100644
+--- a/crates/ui-egui/src/i18n/ka.tsv
++++ b/crates/ui-egui/src/i18n/ka.tsv
+@@ -605,7 +605,7 @@
+ 	Offset	წანაცვლება
+ 	On	ჩართული
+ 	On/Off	ჩართვა/გამორთვა
+-	One of the Crafting Apps by the ArtCraft team and community.	ArtCraft-ის გუნდისა და საზოგადოების ერთ-ერთი Crafting App.
++	Based on CADCraft by the ArtCraft team.	დაფუძნებულია ArtCraft-ის გუნდის CADCraft-ზე.
+ 	Only in this drawing: {n}	მხოლოდ ამ ნახაზში: {n}
+ 	Only in {name}: {n}	მხოლოდ ფაილში {name}: {n}
+ 	Open (⌘O)	გახსნა (⌘O)
+diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
+index cbb305b..7cba69f 100644
+--- a/crates/ui-egui/src/i18n/ko.tsv
++++ b/crates/ui-egui/src/i18n/ko.tsv
+@@ -582,7 +582,7 @@
+ 	Offset	간격띄우기
+ 	On	켜기
+ 	On/Off	켜기/끄기
+-	One of the Crafting Apps by the ArtCraft team and community.	ArtCraft 팀과 커뮤니티가 만드는 Crafting Apps 제품군의 하나입니다.
++	Based on CADCraft by the ArtCraft team.	ArtCraft 팀의 CADCraft를 기반으로 합니다.
+ 	Only in this drawing: {n}	이 도면에만 있음: {n}개
+ 	Only in {name}: {n}	{name}에만 있음: {n}개
+ 	Oops	지운 객체 복원
+diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
+index a39eb55..af5cb4d 100644
+--- a/crates/ui-egui/src/i18n/pl.tsv
++++ b/crates/ui-egui/src/i18n/pl.tsv
+@@ -601,7 +601,7 @@
+ 	Offset	Odsuń
+ 	On	Włącz
+ 	On/Off	Włącz/wyłącz
+-	One of the Crafting Apps by the ArtCraft team and community.	Jedna z aplikacji Crafting Apps tworzonych przez zespół ArtCraft i społeczność.
++	Based on CADCraft by the ArtCraft team.	Na podstawie CADCraft zespołu ArtCraft.
+ 	Only the first {n} are shown.	Pokazano tylko pierwsze ({n}).
+ 	Open (⌘O)	Otwórz (⌘O)
+ 	Open 30	Otwarty 30
+diff --git a/crates/ui-egui/src/i18n/pt_br.tsv b/crates/ui-egui/src/i18n/pt_br.tsv
+index 045b7f8..9ca92ca 100644
+--- a/crates/ui-egui/src/i18n/pt_br.tsv
++++ b/crates/ui-egui/src/i18n/pt_br.tsv
+@@ -613,7 +613,7 @@
+ 	Offset	Offset
+ 	On	Ativado
+ 	On/Off	Ativar/desativar
+-	One of the Crafting Apps by the ArtCraft team and community.	Um dos Crafting Apps da equipe e da comunidade ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Baseado no CADCraft, da equipe ArtCraft.
+ 	Only in this drawing: {n}	Somente neste desenho: {n}
+ 	Only in {name}: {n}	Somente em {name}: {n}
+ 	Oops	Restaurar objetos apagados
+diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
+index af085e9..a5eb32f 100644
+--- a/crates/ui-egui/src/i18n/ru.tsv
++++ b/crates/ui-egui/src/i18n/ru.tsv
+@@ -490,7 +490,7 @@
+ 	Offset	Смещение
+ 	On	Включено
+ 	On/Off	Включить/выключить
+-	One of the Crafting Apps by the ArtCraft team and community.	Одна из программ Crafting Apps от команды и сообщества ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Основано на CADCraft от команды ArtCraft.
+ 	Oops	Восстановить стертые объекты
+ 	Open (⌘O)	Открыть (⌘O)
+ 	Open Sample Drawing	Открыть образец чертежа
+diff --git a/crates/ui-egui/src/i18n/sv.tsv b/crates/ui-egui/src/i18n/sv.tsv
+index 557cd6d..6f20462 100644
+--- a/crates/ui-egui/src/i18n/sv.tsv
++++ b/crates/ui-egui/src/i18n/sv.tsv
+@@ -616,7 +616,7 @@
+ 	Offset	Förskjut
+ 	On	På
+ 	On/Off	På/av
+-	One of the Crafting Apps by the ArtCraft team and community.	En av Crafting Apps, gjord av ArtCraft-teamet och dess community.
++	Based on CADCraft by the ArtCraft team.	Baserat på CADCraft av ArtCraft-teamet.
+ 	Only in this drawing: {n}	Bara i den här ritningen: {n}
+ 	Only in {name}: {n}	Bara i {name}: {n}
+ 	Oops	Återställ raderade objekt
+diff --git a/crates/ui-egui/src/i18n/ta.tsv b/crates/ui-egui/src/i18n/ta.tsv
+index 1354fb5..aa5eb33 100644
+--- a/crates/ui-egui/src/i18n/ta.tsv
++++ b/crates/ui-egui/src/i18n/ta.tsv
+@@ -619,7 +619,7 @@
+ 	Offset	இணைநகல்
+ 	On	இயக்கம்
+ 	On/Off	இயக்கு/நிறுத்து
+-	One of the Crafting Apps by the ArtCraft team and community.	ArtCraft குழுவும் சமூகமும் உருவாக்கிய Crafting Apps பயன்பாடுகளில் ஒன்று.
++	Based on CADCraft by the ArtCraft team.	ArtCraft குழுவின் CADCraft-ஐ அடிப்படையாகக் கொண்டது.
+ 	Only in this drawing: {n}	இந்த வரைபடத்தில் மட்டும்: {n}
+ 	Only in {name}: {n}	{name} இல் மட்டும்: {n}
+ 	Oops	நீக்கிய பொருட்களை மீட்டெடு
+diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
+index fd51400..be63338 100644
+--- a/crates/ui-egui/src/i18n/tr.tsv
++++ b/crates/ui-egui/src/i18n/tr.tsv
+@@ -709,7 +709,7 @@
+ 	Offset	Öteleme
+ 	On	Açık
+ 	On/Off	Açık/Kapalı
+-	One of the Crafting Apps by the ArtCraft team and community.	ArtCraft ekibi ve topluluğunun Crafting Apps uygulamalarından biri.
++	Based on CADCraft by the ArtCraft team.	ArtCraft ekibinin CADCraft uygulamasını temel alır.
+ 	Only in this drawing: {n}	Yalnızca bu çizimde: {n}
+ 	Only in {name}: {n}	Yalnızca {name} içinde: {n}
+ 	Oops	Silinen Nesneleri Geri Yükle
+diff --git a/crates/ui-egui/src/i18n/uk.tsv b/crates/ui-egui/src/i18n/uk.tsv
+index 6e85ae7..fd8d872 100644
+--- a/crates/ui-egui/src/i18n/uk.tsv
++++ b/crates/ui-egui/src/i18n/uk.tsv
+@@ -603,7 +603,7 @@
+ 	Offset	Зміщення
+ 	On	Увімкнено
+ 	On/Off	Увімкнути/вимкнути
+-	One of the Crafting Apps by the ArtCraft team and community.	Одна з програм Crafting Apps від команди та спільноти ArtCraft.
++	Based on CADCraft by the ArtCraft team.	На основі CADCraft від команди ArtCraft.
+ 	Only in this drawing: {n}	Лише в цьому кресленні: {n}
+ 	Only in {name}: {n}	Лише в {name}: {n}
+ 	Oops	Відновити стерті об'єкти
+diff --git a/crates/ui-egui/src/i18n/vi.tsv b/crates/ui-egui/src/i18n/vi.tsv
+index 7177fa0..ccf72dc 100644
+--- a/crates/ui-egui/src/i18n/vi.tsv
++++ b/crates/ui-egui/src/i18n/vi.tsv
+@@ -582,7 +582,7 @@
+ 	Offset	Offset
+ 	On	Bật
+ 	On/Off	Bật/Tắt
+-	One of the Crafting Apps by the ArtCraft team and community.	Một trong các ứng dụng Crafting của nhóm và cộng đồng ArtCraft.
++	Based on CADCraft by the ArtCraft team.	Dựa trên CADCraft của nhóm ArtCraft.
+ 	Only in this drawing: {n}	Chỉ có trong bản vẽ này: {n}
+ 	Only in {name}: {n}	Chỉ có trong {name}: {n}
+ 	Oops	Khôi phục đối tượng đã xóa
+diff --git a/crates/ui-egui/src/i18n/zh.tsv b/crates/ui-egui/src/i18n/zh.tsv
+index bd89cb6..b07c042 100644
+--- a/crates/ui-egui/src/i18n/zh.tsv
++++ b/crates/ui-egui/src/i18n/zh.tsv
+@@ -496,7 +496,7 @@
+ 	Offset	偏移
+ 	On	开启
+ 	On/Off	开/关
+-	One of the Crafting Apps by the ArtCraft team and community.	由 ArtCraft 团队和社区打造的 Crafting 系列应用之一。
++	Based on CADCraft by the ArtCraft team.	基于 ArtCraft 团队的 CADCraft。
+ 	Oops	恢复已擦除对象
+ 	Open (⌘O)	打开 (⌘O)
+ 	Open Sample Drawing	打开示例图形

@@ -1,0 +1,97 @@
+diff --git a/crates/ui-egui/src/brand.rs b/crates/ui-egui/src/brand.rs
+deleted file mode 100644
+index ff05745..0000000
+--- a/crates/ui-egui/src/brand.rs
++++ /dev/null
+@@ -1,13 +0,0 @@
+-//! The ArtCraft mark and wordmarks, drawn from the SVGs in `docs/brand/` exactly as shipped (AGENTS.md §1.2: the
+-//! logos are used unmodified). The pictures come from the framework's SVG source, which bounds the decode and draws
+-//! nothing for bytes it cannot read.
+-
+-use craft::ui::contract::Show as _;
+-use craft::ui::display::{Picture, PictureSize};
+-
+-const MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.svg");
+-
+-/// The square ArtCraft mark at `size`.
+-pub(crate) fn mark(ui: &mut egui::Ui, size: PictureSize) {
+-    let _ = Picture::svg("ArtCraft".to_string(), MARK).extent(size).show(ui);
+-}
+diff --git a/crates/ui-egui/src/dialogs/about.rs b/crates/ui-egui/src/dialogs/about.rs
+index 5299221..0927b76 100644
+--- a/crates/ui-egui/src/dialogs/about.rs
++++ b/crates/ui-egui/src/dialogs/about.rs
+@@ -1,26 +1,17 @@
+ //! Help ▸ About: the framework's hosted About dialog over the app's info and the baked credits.
+ 
+ use craft::behavior::IconId;
+-use craft::ui::patterns::form_dialogs::{AboutImage, AboutInfo, AboutLink, AboutTab, HostedAbout};
++use craft::ui::patterns::form_dialogs::{AboutInfo, AboutLink, AboutTab, HostedAbout};
+ 
+ use crate::PdfCraftApp;
+ 
+-/// The ArtCraft mark, unmodified (AGENTS.md §1.2); the framework draws it through its SVG picture.
+-const MARK: &[u8] = include_bytes!("../../../../docs/brand/artcraft-mark.svg");
+-/// The ArtCraft wordmark for a light theme.
+-const LOGO: &[u8] = include_bytes!("../../../../docs/brand/artcraft-logo.svg");
+-/// The ArtCraft wordmark for a dark theme, which the light one would not read on.
+-const LOGO_WHITE: &[u8] = include_bytes!("../../../../docs/brand/artcraft-logo-white.svg");
+-
+-/// What the About tab shows: PdfCraft's name, blurb and version, the ArtCraft brand, and the community links.
++/// What the About tab shows: PdfCraft's name, blurb and version, and the community links.
+ fn info() -> AboutInfo {
+     let info = AboutInfo::new(
+         "PdfCraft",
+-        tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0."),
++        tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0. Based on PdfCraft by the ArtCraft team."),
+         pdfcraft_engine::build_info::version(),
+     )
+-    .mark(AboutImage::svg("ArtCraft", MARK))
+-    .part_of(AboutImage::svg("ArtCraft", LOGO).dark(LOGO_WHITE))
+     .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)");
+     info.links(pdfcraft_engine::links::LINKS.iter().enumerate().map(|(i, l)| {
+         let label = if i == 0 { tl!("Join our Discord") } else { tl!(l.label) };
+diff --git a/crates/ui-egui/src/home.rs b/crates/ui-egui/src/home.rs
+index 7a97abd..30554ba 100644
+--- a/crates/ui-egui/src/home.rs
++++ b/crates/ui-egui/src/home.rs
+@@ -11,9 +11,8 @@ use craft::theme::variant::{Tone, Variant};
+ use craft::ui::buttons::{Button, IconButton};
+ use craft::ui::contract::Gap;
+ use craft::ui::contract::{ActivateOn, CollectionEvent, Pad, Props as _, Show as _, ShowCollection as _, ShowContainer as _, clicked};
+-use craft::ui::display::{PictureSize, Text};
++use craft::ui::display::Text;
+ use craft::ui::layout_components::{Row, Stack};
+-use craft::ui::list::ThumbSize;
+ use craft::ui::notices::Notice;
+ use craft::ui::runtime::env::Env;
+ use craft::ui::sections::{HeaderStrength, Section};
+@@ -22,7 +21,7 @@ use craft::ui::style::{DataColor, SurfaceKind};
+ use craft::ui::tile_grid::{CaptionPlace, GridZoom, Tile, TileGrid, TilePartEvent};
+ use pdfcraft_engine::catalog::{self, ToolGroup};
+ 
+-use crate::{PdfCraftApp, brand, panels::human_size};
++use crate::{PdfCraftApp, panels::human_size};
+ 
+ pub mod folders_ui;
+ 
+@@ -165,7 +164,6 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+                     ui,
+                     |ui, _| {
+                         Row::new().show(ui, |ui, _| {
+-                            brand::mark(ui, PictureSize::Thumb(ThumbSize::Medium));
+                             let _ = Text::new(tl!("Join the ArtCraft community").to_string()).role(TypeRole::Heading).show(ui);
+                             if clicked(&IconButton::new(IconId::new("close")).id_salt("community-close").label(tl!("Close")).show(ui)) {
+                                 asked.borrow_mut().push(Asked::CloseCommunityCard);
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 8a35f51..f37bb1f 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -88,7 +88,6 @@ pub use workflows::js_dialogs::JsDialog;
+ pub use workflows::ocr_verify::{OcrVerify, Phase};
+ 
+ mod app;
+-pub(crate) mod brand;
+ pub(crate) mod colour_picker;
+ pub(crate) mod credits_data;
+ pub mod fonts;

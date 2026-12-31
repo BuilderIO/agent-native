@@ -1,0 +1,277 @@
+diff --git a/crates/ui-egui/src/about.rs b/crates/ui-egui/src/about.rs
+index eae44ea..5c0ddb9 100644
+--- a/crates/ui-egui/src/about.rs
++++ b/crates/ui-egui/src/about.rs
+@@ -1,5 +1,5 @@
+ //! Help › About DesignCraft: tabs About · Contributors · Models. About is the splash with the
+-//! ArtCraft mark, version, and community links (Discord first and largest), plus the other ArtCraft
++//! version and community links (Discord first and largest), plus the other ArtCraft
+ //! apps; Contributors and Models are the compiled-in credits (`crate::credits`).
+ 
+ use designcraft_engine::links;
+@@ -9,14 +9,9 @@ use serde_json::json;
+ use crate::DesignApp;
+ use crate::theme::{Tokens, semibold};
+ 
+-/// ArtCraft brand blue (from `docs/brand/artcraft-mark.svg`).
+-pub const BRAND: Color32 = Color32::from_rgb(0x4e, 0x7b, 0xfb);
+ /// Discord's brand colour, used for the "Join our Discord" buttons (colour only; no Discord artwork).
+ pub const DISCORD: Color32 = Color32::from_rgb(0x58, 0x65, 0xf2);
+ 
+-/// The ArtCraft mark outline (viewBox -10 -19.42 136.34 136.34), from `docs/brand/artcraft-mark.svg`.
+-const MARK_PATH: &str = "M104.28,49.49L81.55,0h-31.23l-3.17,4.76L14.75,53.63,0,75.85l21.55,21.55,63.79-36.94,16.99,37.04,14.01-21.74-12.06-26.27ZM32.89,65.66l32.42-48.87,10.91,23.77-43.32,25.09Z";
+-
+ /// The other ArtCraft apps (app-page slug, name, what it is) — same list as the README.
+ pub const SIBLINGS: &[(&str, &str, &str)] = &[
+     ("photocraft", "PhotoCraft", "image editing"),
+@@ -30,37 +25,6 @@ pub const SIBLINGS: &[(&str, &str, &str)] = &[
+ /// The About window's tabs, in `UiState::about_tab` order (`help.about {tab}` names them in lowercase).
+ pub const ABOUT_TABS: [&str; 3] = ["About", "Contributors", "Models"];
+ 
+-/// Paint the ArtCraft mark into `rect` (square), rasterised once per size and cached.
+-pub fn paint_mark(ui: &egui::Ui, rect: Rect, color: Color32) {
+-    use designcraft_render::vello_cpu::{self, kurbo, peniko};
+-    let ctx = ui.ctx();
+-    let ppp = ctx.pixels_per_point();
+-    let px = ((rect.width().min(rect.height()) * ppp).round() as u32).clamp(8, 1024);
+-    let key = egui::Id::unique(("artcraft_mark", px, color.to_array()));
+-    let tex: Option<egui::TextureHandle> = ctx.data(|d| d.get_temp(key));
+-    let tex = tex.unwrap_or_else(|| {
+-        let mut rc = vello_cpu::RenderContext::new_with(px as u16, px as u16, vello_cpu::RenderSettings { num_threads: 0, ..Default::default() });
+-        let k = px as f64 / 136.34;
+-        rc.set_transform(kurbo::Affine::scale(k) * kurbo::Affine::translate((10.0, 19.42)));
+-        let [r, g, b, a] = color.to_srgba_unmultiplied();
+-        rc.set_paint(peniko::Color::from_rgba8(r, g, b, a));
+-        if let Ok(p) = kurbo::BezPath::from_svg(MARK_PATH) {
+-            rc.fill_path(&p);
+-        }
+-        rc.flush();
+-        let mut pm = vello_cpu::Pixmap::new(px as u16, px as u16);
+-        let mut res = vello_cpu::Resources::new();
+-        rc.render(&mut pm, &mut res);
+-        let ci = egui::ColorImage::from_rgba_premultiplied([px as usize, px as usize], pm.data_as_u8_slice());
+-        let t = crate::widgets::load_texture(ctx, "artcraft_mark", ci, egui::TextureOptions::LINEAR);
+-        ctx.data_mut(|d| d.insert_temp(key, t.clone()));
+-        t
+-    });
+-    let side = rect.width().min(rect.height());
+-    let r = Rect::from_center_size(rect.center(), vec2(side, side));
+-    ui.painter().image(tex.id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+-}
+-
+ /// A speech-bubble glyph (drawn in code) for Discord buttons.
+ pub fn paint_chat_icon(p: &egui::Painter, c: egui::Pos2, s: f32, color: Color32) {
+     let body = Rect::from_center_size(c - vec2(0.0, s * 0.06), vec2(s, s * 0.72));
+@@ -155,9 +119,6 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+         }
+         ui.vertical_centered(|ui| {
+             ui.add_space(8.0);
+-            let (r, _) = ui.allocate_exact_size(vec2(72.0, 72.0), Sense::hover());
+-            paint_mark(ui, r, BRAND);
+-            ui.add_space(6.0);
+             // The channel's own name and version: DesignCraft (stable) or DesignCraft Nightly.
+             let channel = crate::channel::current();
+             let app_name = match channel {
+@@ -185,7 +146,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
+             ));
+             ui.label(crate::rtl::widget(
+                 ui,
+-                egui::RichText::new(crate::i18n::tr(&app.ui.language, "Part of the ArtCraft suite of open creative tools."))
++                egui::RichText::new(crate::i18n::tr(&app.ui.language, "Based on DesignCraft by the ArtCraft team."))
+                     .size(12.0)
+                     .color(t.text_dim),
+             ));
+diff --git a/crates/ui-egui/src/chrome/start_screen.rs b/crates/ui-egui/src/chrome/start_screen.rs
+index 6e52487..852c940 100644
+--- a/crates/ui-egui/src/chrome/start_screen.rs
++++ b/crates/ui-egui/src/chrome/start_screen.rs
+@@ -228,9 +228,6 @@ fn community_card(app: &mut DesignApp, ui: &mut egui::Ui) {
+         const BUTTON: egui::Vec2 = vec2(190.0, 38.0);
+         ui.set_max_width(760.0);
+         ui.horizontal(|ui| {
+-            let (r, _) = ui.allocate_exact_size(vec2(44.0, 44.0), Sense::hover());
+-            crate::about::paint_mark(ui, r, crate::about::BRAND);
+-            ui.add_space(8.0);
+             let label = crate::i18n::tr(&app.ui.language, "Join our Discord");
+             let button = crate::about::discord_button_size(ui.ctx(), label, BUTTON);
+             let text_width = (ui.available_width() - button.x - 16.0).max(120.0);
+diff --git a/crates/ui-egui/src/i18n/ar.rs b/crates/ui-egui/src/i18n/ar.rs
+index 85f7cc9..6c32563 100644
+--- a/crates/ui-egui/src/i18n/ar.rs
++++ b/crates/ui-egui/src/i18n/ar.rs
+@@ -1274,7 +1274,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "ترقيم الصفحات"),
+     ("Page · PPI", "صفحة · PPI"),
+     ("Pages:", "الصفحات:"),
+-    ("Part of the ArtCraft suite of open creative tools.", "جزء من مجموعة ArtCraft للأدوات الإبداعية المفتوحة."),
++    ("Based on DesignCraft by the ArtCraft team.", "مبني على DesignCraft من فريق ArtCraft."),
+     ("Pasteboard Options", "خيارات مساحة اللصق"),
+     ("Path", "مسار"),
+     ("Place the insertion point in a table, or create one.", "ضع نقطة الإدراج داخل جدول أو أنشئ جدولًا."),
+diff --git a/crates/ui-egui/src/i18n/cs.rs b/crates/ui-egui/src/i18n/cs.rs
+index 9420434..ea885ba 100644
+--- a/crates/ui-egui/src/i18n/cs.rs
++++ b/crates/ui-egui/src/i18n/cs.rs
+@@ -1087,7 +1087,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Číslování stránek"),
+     ("Page layout for print and screen — fast, open and scriptable.", "Sazba stránek pro tisk i obrazovku — rychlá, otevřená a skriptovatelná."),
+     ("Page · PPI", "Stránka · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Součást ArtCraft, sady otevřených kreativních nástrojů."),
++    ("Based on DesignCraft by the ArtCraft team.", "Založeno na DesignCraft od týmu ArtCraft."),
+     ("Pasteboard Options", "Možnosti montážní plochy"),
+     ("Paths", "Cesty"),
+     ("Place the insertion point in a table, or create one.", "Umístěte textový kurzor do tabulky nebo nějakou vytvořte."),
+diff --git a/crates/ui-egui/src/i18n/de.rs b/crates/ui-egui/src/i18n/de.rs
+index ab1340c..95f2adb 100644
+--- a/crates/ui-egui/src/i18n/de.rs
++++ b/crates/ui-egui/src/i18n/de.rs
+@@ -1040,7 +1040,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Seitennummerierung"),
+     ("Page layout for print and screen — fast, open and scriptable.", "Seitenlayout für Druck und Bildschirm – schnell, offen und skriptfähig."),
+     ("Page · PPI", "Seite · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Teil der ArtCraft-Suite offener Kreativwerkzeuge."),
++    ("Based on DesignCraft by the ArtCraft team.", "Basiert auf DesignCraft vom ArtCraft-Team."),
+     ("Pasteboard Options", "Montageflächenoptionen"),
+     ("Paths", "Pfade"),
+     ("Place the insertion point in a table, or create one.", "Die Einfügemarke in eine Tabelle setzen oder eine Tabelle erstellen."),
+diff --git a/crates/ui-egui/src/i18n/hu.rs b/crates/ui-egui/src/i18n/hu.rs
+index 20a58e0..adeb86e 100644
+--- a/crates/ui-egui/src/i18n/hu.rs
++++ b/crates/ui-egui/src/i18n/hu.rs
+@@ -1216,7 +1216,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Paragraph Symbol", "Bekezdés szimbóluma"),
+     ("Paragraph alignment", "Bekezdés igazítása"),
+     ("Parent Pages", "Mesteroldalak"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Az ArtCraft nyílt kreatív eszközcsalád része."),
++    ("Based on DesignCraft by the ArtCraft team.", "Az ArtCraft csapat DesignCraft alkalmazásán alapul."),
+     ("Pass csv, rows, or bytes from the control channel.", "Adjon át csv, rows vagy bytes adatot a vezérlőcsatornán."),
+     ("Paste", "Beillesztés"),
+     ("Paste Into", "Beillesztés belülre"),
+diff --git a/crates/ui-egui/src/i18n/it.rs b/crates/ui-egui/src/i18n/it.rs
+index a01a162..3204a78 100644
+--- a/crates/ui-egui/src/i18n/it.rs
++++ b/crates/ui-egui/src/i18n/it.rs
+@@ -1227,7 +1227,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+         "Impaginazione per la stampa e lo schermo — veloce, aperta e automatizzabile con script.",
+     ),
+     ("Page · PPI", "Pagina · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Parte della suite ArtCraft di strumenti creativi aperti."),
++    ("Based on DesignCraft by the ArtCraft team.", "Basato su DesignCraft del team ArtCraft."),
+     ("Pasteboard Options", "Opzioni tavolo di montaggio"),
+     ("Paths", "Tracciati"),
+     ("Place the insertion point in a table, or create one.", "Posiziona il punto di inserimento in una tabella o creane una."),
+diff --git a/crates/ui-egui/src/i18n/ja.rs b/crates/ui-egui/src/i18n/ja.rs
+index ca5248e..5e84429 100644
+--- a/crates/ui-egui/src/i18n/ja.rs
++++ b/crates/ui-egui/src/i18n/ja.rs
+@@ -1232,7 +1232,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+         "印刷・画面向けの高速なページレイアウトツールです。オープンで、スクリプトにも対応します。",
+     ),
+     ("Page · PPI", "ページ・PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "オープンな制作ツール群 ArtCraft の一部です。"),
++    ("Based on DesignCraft by the ArtCraft team.", "ArtCraft チームの DesignCraft をベースにしています。"),
+     ("Pasteboard Options", "ペーストボードのオプション"),
+     ("Paths", "パス"),
+     ("Place the insertion point in a table, or create one.", "表内に挿入位置を置くか、表を作成してください。"),
+diff --git a/crates/ui-egui/src/i18n/ka.rs b/crates/ui-egui/src/i18n/ka.rs
+index 33bccbc..1dce627 100644
+--- a/crates/ui-egui/src/i18n/ka.rs
++++ b/crates/ui-egui/src/i18n/ka.rs
+@@ -1147,7 +1147,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+         "გვერდების განლაგება ბეჭდვისა და ეკრანისთვის — სწრაფი, ღია და სკრიპტებით მართვადი.",
+     ),
+     ("Page · PPI", "გვერდი · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "ArtCraft-ის ღია შემოქმედებითი ხელსაწყოების ნაკრების ნაწილი."),
++    ("Based on DesignCraft by the ArtCraft team.", "დაფუძნებულია ArtCraft-ის გუნდის DesignCraft-ზე."),
+     ("Pasteboard Options", "სამუშაო არის პარამეტრები"),
+     ("Paths", "ტრაექტორიები"),
+     ("Place the insertion point in a table, or create one.", "მოათავსეთ კურსორი ცხრილში ან შექმენით ცხრილი."),
+diff --git a/crates/ui-egui/src/i18n/pl.rs b/crates/ui-egui/src/i18n/pl.rs
+index 6c4ed4c..341c5ed 100644
+--- a/crates/ui-egui/src/i18n/pl.rs
++++ b/crates/ui-egui/src/i18n/pl.rs
+@@ -1100,7 +1100,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Numeracja stron"),
+     ("Page layout for print and screen — fast, open and scriptable.", "Skład stron do druku i na ekran — szybki, otwarty i skryptowalny."),
+     ("Page · PPI", "Strona · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Część pakietu ArtCraft otwartych narzędzi twórczych."),
++    ("Based on DesignCraft by the ArtCraft team.", "Na podstawie DesignCraft zespołu ArtCraft."),
+     ("Pasteboard Options", "Opcje stołu montażowego"),
+     ("Paths", "Ścieżki"),
+     ("Place the insertion point in a table, or create one.", "Umieść punkt wstawiania w tabeli albo utwórz tabelę."),
+diff --git a/crates/ui-egui/src/i18n/pt_br.rs b/crates/ui-egui/src/i18n/pt_br.rs
+index c18a67c..42af45e 100644
+--- a/crates/ui-egui/src/i18n/pt_br.rs
++++ b/crates/ui-egui/src/i18n/pt_br.rs
+@@ -1312,7 +1312,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Numeração de página"),
+     ("Page · PPI", "Página · PPI"),
+     ("Pages:", "Páginas:"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Parte do conjunto ArtCraft de ferramentas criativas abertas."),
++    ("Based on DesignCraft by the ArtCraft team.", "Baseado no DesignCraft, da equipe ArtCraft."),
+     ("Pasteboard Options", "Opções da área de transferência"),
+     ("Path", "Demarcador"),
+     ("Place the insertion point in a table, or create one.", "Coloque o ponto de inserção em uma tabela ou crie uma."),
+diff --git a/crates/ui-egui/src/i18n/ru.rs b/crates/ui-egui/src/i18n/ru.rs
+index fb20f8a..4b00097 100644
+--- a/crates/ui-egui/src/i18n/ru.rs
++++ b/crates/ui-egui/src/i18n/ru.rs
+@@ -1077,7 +1077,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Нумерация страниц"),
+     ("Page layout for print and screen — fast, open and scriptable.", "Верстка для печати и экрана — быстрая, открытая, с поддержкой сценариев."),
+     ("Page · PPI", "Страница · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Часть набора открытых творческих инструментов ArtCraft."),
++    ("Based on DesignCraft by the ArtCraft team.", "Основано на DesignCraft от команды ArtCraft."),
+     ("Pasteboard Options", "Параметры монтажного стола"),
+     ("Paths", "Контуры"),
+     ("Place the insertion point in a table, or create one.", "Поставьте курсор в таблицу или создайте ее."),
+diff --git a/crates/ui-egui/src/i18n/sv.rs b/crates/ui-egui/src/i18n/sv.rs
+index 2defdb3..7d0fc69 100644
+--- a/crates/ui-egui/src/i18n/sv.rs
++++ b/crates/ui-egui/src/i18n/sv.rs
+@@ -1064,7 +1064,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Sidnumrering"),
+     ("Page · PPI", "Sida · PPI"),
+     ("Pages:", "Sidor:"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Del av ArtCraft-sviten av öppna kreativa verktyg."),
++    ("Based on DesignCraft by the ArtCraft team.", "Baserat på DesignCraft av ArtCraft-teamet."),
+     ("Pasteboard Options", "Alternativ för montageyta"),
+     ("Path", "Bana"),
+     ("Place the insertion point in a table, or create one.", "Placera insättningspunkten i en tabell eller skapa en."),
+diff --git a/crates/ui-egui/src/i18n/table.rs b/crates/ui-egui/src/i18n/table.rs
+index 4ae2e05..f0364a1 100644
+--- a/crates/ui-egui/src/i18n/table.rs
++++ b/crates/ui-egui/src/i18n/table.rs
+@@ -3239,13 +3239,13 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
+     ),
+     ("Page · PPI", ["Page · PPI", "Page · PPP", "Page · PPI", "Page · PPI", "页面 · PPI"]),
+     (
+-        "Part of the ArtCraft suite of open creative tools.",
++        "Based on DesignCraft by the ArtCraft team.",
+         [
+-            "Part of the ArtCraft suite of open creative tools.",
+-            "Fait partie de la suite ArtCraft d'outils créatifs ouverts.",
+-            "Part of the ArtCraft suite of open creative tools.",
+-            "Part of the ArtCraft suite of open creative tools.",
+-            "ArtCraft 开源创意工具套件的一部分。",
++            "Based on DesignCraft by the ArtCraft team.",
++            "Basé sur DesignCraft, de l'équipe ArtCraft.",
++            "Based on DesignCraft by the ArtCraft team.",
++            "Based on DesignCraft by the ArtCraft team.",
++            "基于 ArtCraft 团队的 DesignCraft。",
+         ],
+     ),
+     ("Pasteboard Options", ["Pasteboard Options", "Options de la table de montage", "Pasteboard Options", "Pasteboard Options", "粘贴板选项"]),
+diff --git a/crates/ui-egui/src/i18n/uk.rs b/crates/ui-egui/src/i18n/uk.rs
+index cc3c948..c911e5f 100644
+--- a/crates/ui-egui/src/i18n/uk.rs
++++ b/crates/ui-egui/src/i18n/uk.rs
+@@ -1224,7 +1224,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
+     ("Page Numbering", "Нумерація сторінок"),
+     ("Page layout for print and screen — fast, open and scriptable.", "Верстка для друку й екрана — швидка, відкрита, зі сценаріями."),
+     ("Page · PPI", "Сторінка · PPI"),
+-    ("Part of the ArtCraft suite of open creative tools.", "Частина набору відкритих творчих інструментів ArtCraft."),
++    ("Based on DesignCraft by the ArtCraft team.", "На основі DesignCraft від команди ArtCraft."),
+     ("Pasteboard Options", "Параметри монтажного столу"),
+     ("Paths", "Контури"),
+     ("Place the insertion point in a table, or create one.", "Установіть курсор у таблиці або створіть її."),
