@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "blood-browser",
+  "name": "Blood Browser Local",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/context-dot-dev/blood-browser/blob/f0302b6f00984a7d9acc06bffe0abf56ca9d5ffa/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/context-dot-dev/blood-browser",
+    "tag": "v0.1.14",
+    "commit": "f0302b6f00984a7d9acc06bffe0abf56ca9d5ffa",
+    "macosArm64": {
+      "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.14/blood-browser-macos-arm64.gz",
+      "sha256": "3b7034b0e16f6c9f7e8e8435f79a1896b282276b3d7fa11f0331a3e1addcfe70",
+      "binarySha256": "9bc5de89aa49ea70b0384038dcc4b0a37ec0f2f9f2b6380aa913bf1f5ee49e9a"
+    }
+  }
+}
