@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से पहले खोली और सहेजी।** PhotoCraft ने PNG पहले एक्सपोर्ट किया। Pixelmator Pro ने फ़ाइल दोनों से पहले खोली।"
+      "h": "799595b62aba",
+      "t": "एक ही Mac पर **Compositor ने बड़ी Photoshop फ़ाइल PhotoCraft से पहले खोली और सहेजी।** Pixelmator Pro ने फ़ाइल दोनों से पहले खोली।"
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -651,6 +651,10 @@
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac पर Compositor और PhotoCraft"
+    },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "Mac mini पर हुए एक नए टेस्ट में PNG एक्सपोर्ट में Compositor तेज़ निकला। हम एक और टेस्ट के बाद यह चार्ट अपडेट करेंगे।"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
       "h": "45144e553b05",

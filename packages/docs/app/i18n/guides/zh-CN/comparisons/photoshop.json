@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早打开并保存了大型 Photoshop 文件。** PhotoCraft 更早导出 PNG。Pixelmator Pro 打开该文件比两者都早。"
+      "h": "799595b62aba",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早打开并保存了大型 Photoshop 文件。** Pixelmator Pro 打开该文件比两者都早。"
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -651,6 +651,10 @@
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac 上 Compositor 与 PhotoCraft"
+    },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "在 Mac mini 上进行的一项较新测试发现，Compositor 导出 PNG 更快。再做一次测试后，我们会更新此图表。"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
       "h": "45144e553b05",

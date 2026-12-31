@@ -641,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "En el mismo Mac, **Compositor abrió y guardó un archivo grande de Photoshop antes que PhotoCraft.** PhotoCraft exportó el PNG antes. Pixelmator Pro abrió el archivo antes que ambos."
+      "h": "799595b62aba",
+      "t": "En el mismo Mac, **Compositor abrió y guardó un archivo grande de Photoshop antes que PhotoCraft.** Pixelmator Pro abrió el archivo antes que ambos."
     },
     "cmp:photoshop:trial.method": {
       "h": "4a5f4fb7248c",
@@ -651,6 +651,10 @@
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Compositor y PhotoCraft en un Mac"
+    },
+    "cmp:photoshop:trial.timesNote": {
+      "h": "8173f348dac8",
+      "t": "Una prueba más reciente en un Mac mini mostró que Compositor exporta el PNG más rápido. Actualizaremos este gráfico después de una prueba más."
     },
     "cmp:photoshop:trial.gn[Compositor]": {
       "h": "45144e553b05",

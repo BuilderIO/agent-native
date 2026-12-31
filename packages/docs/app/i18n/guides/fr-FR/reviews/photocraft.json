@@ -105,8 +105,8 @@
       "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
-      "h": "8239a45acc2a",
-      "t": "Sur le même Mac, **Compositor a ouvert et enregistré un gros fichier Photoshop plus tôt que PhotoCraft.** PhotoCraft a exporté le PNG plus tôt. Pixelmator Pro a ouvert le fichier avant les deux."
+      "h": "799595b62aba",
+      "t": "Sur le même Mac, **Compositor a ouvert et enregistré un gros fichier Photoshop plus tôt que PhotoCraft.** Pixelmator Pro a ouvert le fichier avant les deux."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
