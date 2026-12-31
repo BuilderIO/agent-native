@@ -328,7 +328,7 @@ async function readHeadBytes(
   res: Response,
   maxBytes: number,
 ): Promise<Uint8Array> {
-  if (!res.body || typeof res.body.getReader !== "function") {
+  if (!res.body) {
     return new Uint8Array(await res.arrayBuffer()).subarray(0, maxBytes);
   }
   const reader = res.body.getReader();
@@ -337,12 +337,13 @@ async function readHeadBytes(
   try {
     while (filled < maxBytes) {
       const { done, value } = await reader.read();
-      if (done || !value) break;
+      if (done) break;
       const take = Math.min(value.byteLength, maxBytes - filled);
       out.set(value.subarray(0, take), filled);
       filled += take;
     }
   } finally {
+    // coercion-ok: cancelling the unused tail of a sniff response is best-effort
     await reader.cancel().catch(() => {});
   }
   return out.subarray(0, filled);
@@ -365,6 +366,7 @@ export async function sniffFragmentedMp4(url: string): Promise<boolean> {
       const head = await readHeadBytes(res, SNIFF_BYTES);
       return isFragmentedMp4Head(head);
     } catch {
+      // coercion-ok: sniff failure falls back to native <video> playback
       return false;
     } finally {
       clearTimeout(timer);

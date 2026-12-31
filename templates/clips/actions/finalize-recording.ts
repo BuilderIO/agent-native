@@ -1085,20 +1085,26 @@ async function completeReadyRecordingBookkeeping(params: {
         id: params.id,
         error: err instanceof Error ? err.message : String(err),
       });
-      await db
-        .update(schema.recordingTranscripts)
-        .set({
-          status: "failed",
-          failureReason: STALE_PENDING_TRANSCRIPT_REASON,
-        })
-        .where(
-          and(
-            eq(schema.recordingTranscripts.recordingId, params.id),
-            eq(schema.recordingTranscripts.status, "pending"),
-            eq(schema.recordingTranscripts.updatedAt, now),
-          ),
-        )
-        .catch(() => {});
+      try {
+        await db
+          .update(schema.recordingTranscripts)
+          .set({
+            status: "failed",
+            failureReason: STALE_PENDING_TRANSCRIPT_REASON,
+          })
+          .where(
+            and(
+              eq(schema.recordingTranscripts.recordingId, params.id),
+              eq(schema.recordingTranscripts.status, "pending"),
+              eq(schema.recordingTranscripts.updatedAt, now),
+            ),
+          );
+      } catch (markErr) {
+        console.warn("[finalize] failed to mark pending transcript failed", {
+          id: params.id,
+          error: markErr instanceof Error ? markErr.message : String(markErr),
+        });
+      }
     });
   }
 
@@ -1869,7 +1875,7 @@ export default defineAction({
           videoUrl: existing.videoUrl,
           videoSizeBytes: existing.videoSizeBytes ?? 0,
           durationMs: existing.durationMs ?? 0,
-          hasAudio: existing.hasAudio ?? undefined,
+          hasAudio: existing.hasAudio,
         });
         await reconcileMeetingOnRecordingReady({
           recordingId: id,

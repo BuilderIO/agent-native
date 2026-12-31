@@ -2108,13 +2108,19 @@ describe("finalize-recording media serve verification", () => {
     mockState.transcriptRows = [];
     mockDeleteAppState.mockResolvedValue(undefined);
     mockWriteAppState.mockResolvedValue(undefined);
-    mockDispatchPostFinalizeJob.mockImplementation(async (arg: any) => {
-      if (arg?.kind === "transcript") {
-        throw new Error("Post-finalize transcript worker returned HTTP 502");
-      }
-    });
+    mockDispatchPostFinalizeJob.mockImplementation(
+      async (arg: { kind?: string }) => {
+        if (arg.kind === "transcript") {
+          throw new Error("Post-finalize transcript worker returned HTTP 502");
+        }
+      },
+    );
 
-    await finalizeRecording.run({ id: "rec_1" });
+    try {
+      await finalizeRecording.run({ id: "rec_1" });
+    } finally {
+      mockDispatchPostFinalizeJob.mockResolvedValue(undefined);
+    }
 
     expect(mockUpdateSet).toHaveBeenCalledWith(
       expect.objectContaining({
