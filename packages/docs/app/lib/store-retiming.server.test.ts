@@ -68,9 +68,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("audition")).toEqual(
       retest("Adobe Audition", "Audacity", "SoundCraft"),
     );
-    expect(noted("illustrator")).toEqual(
-      retest("Adobe Illustrator", "Inkscape", "VectorCraft", "SVG-Edit"),
-    );
+    // oracle-change: The December 30 drawing test is published, so its note is gone.
+    expect(noted("illustrator")).toEqual({});
     // oracle-change: The RAW photo test and the three-app PowerPoint test are being timed again.
     expect(noted("lightroom")).toMatchObject(
       retest("Adobe Lightroom", "darktable", "RawTherapee", "LightCraft"),
@@ -93,6 +92,8 @@ describe("notes on speed tests we’re timing again", () => {
     // oracle-change: The December 30 rerun of PowerPoint, DeckCraft and Open Slide is published.
     expect(noted("powerpoint")).not.toHaveProperty("Microsoft PowerPoint");
     expect(noted("powerpoint")).not.toHaveProperty("DeckCraft");
+    // oracle-change: The Google Slides run was read again, so it no longer carries a note.
+    expect(noted("powerpoint")).not.toHaveProperty("Google Slides");
     expect(noted("powerpoint")).not.toHaveProperty("Open Slide");
     // The December 30 retiming of these four is published.
     expect(noted("photoshop")).toEqual({});

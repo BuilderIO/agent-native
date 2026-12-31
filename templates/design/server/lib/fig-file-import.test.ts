@@ -140,7 +140,7 @@ function encodedHelloFig(extraChunks: Buffer[] = []): Buffer {
   ]);
 }
 
-function editableDocument(imageHash?: string) {
+function editableDocument(...imageHashes: string[]) {
   return {
     nodeChanges: [
       { guid: { sessionID: 1, localID: 1 }, type: "DOCUMENT", name: "Doc" },
@@ -163,8 +163,8 @@ function editableDocument(imageHash?: string) {
         name: "Card",
         size: { x: 320, y: 200 },
         transform: { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 },
-        fillPaints: imageHash
-          ? [{ type: "IMAGE", image: { hash: imageHash } }]
+        fillPaints: imageHashes.length
+          ? imageHashes.map((hash) => ({ type: "IMAGE", image: { hash } }))
           : [{ type: "SOLID", color: { r: 1, g: 0, b: 0, a: 1 } }],
       },
       {
@@ -1148,7 +1148,7 @@ describe("editable .fig conversion", () => {
       convertDecodedFigToEditableHtml(
         {
           format: "kiwi",
-          document: editableDocument("abc123"),
+          document: editableDocument(...images.map((image) => image.hash)),
           images,
           thumbnail: null,
         },
@@ -1177,7 +1177,7 @@ describe("editable .fig conversion", () => {
       convertDecodedFigToEditableHtml(
         {
           format: "kiwi",
-          document: editableDocument("abc123"),
+          document: editableDocument("cleanup0", "cleanup1"),
           images: Array.from({ length: 2 }, (_, index) => ({
             hash: `cleanup${index}`,
             ext: "png",
@@ -1211,7 +1211,7 @@ describe("editable .fig conversion", () => {
       convertDecodedFigToEditableHtml(
         {
           format: "kiwi",
-          document: editableDocument("abc123"),
+          document: editableDocument("abc123", "extra"),
           images: ["abc123", "extra"].map((hash, index) => ({
             hash,
             ext: "png",
@@ -1403,7 +1403,7 @@ describe("editable .fig conversion", () => {
     const result = await convertDecodedFigToEditableHtml(
       {
         format: "kiwi",
-        document: editableDocument(),
+        document: editableDocument(...images.map((image) => image.hash)),
         images,
         thumbnail: null,
       },

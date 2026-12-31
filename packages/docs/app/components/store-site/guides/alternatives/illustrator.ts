@@ -92,7 +92,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
+          "**Your habits come with you**, down to many of the shortcuts. Save as you go: when we reloaded version 0.25.3 in Chrome in December 2026, the drawing didn’t reopen and nothing warned us. VectorCraft offered to recover it several minutes later.",
         good: [
           "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
           "The photo tracing tool turns pictures into **shapes you can edit**. You can keep two designs in one file and export each separately as PNG or SVG.",

@@ -126,7 +126,10 @@ describe("importFigInBrowser", () => {
     mocks.decodeFig.mockReturnValue(
       decoded([
         { bytes: new Uint8Array(MAX_CLIENT_IMAGE_BYTES) },
-        { bytes: new Uint8Array(MAX_CLIENT_IMAGE_BYTES + 1) },
+        {
+          hash: "too-large",
+          bytes: new Uint8Array(MAX_CLIENT_IMAGE_BYTES + 1),
+        },
       ]),
     );
 
@@ -135,10 +138,29 @@ describe("importFigInBrowser", () => {
     expect(mocks.renderFigImport.mock.calls[0]![0].images).toHaveLength(1);
     expect(mocks.renderFigImport).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ maxFrameHtmlBytes: 2 * 1024 * 1024 }),
+      expect.objectContaining({
+        maxFrameHtmlBytes: 5 * 1024 * 1024,
+        omittedImageHashes: new Set(["too-large"]),
+      }),
     );
     expect(result.skippedEmbeddedImageCount).toBe(1);
     expect(mocks.callAction).not.toHaveBeenCalled();
+  });
+
+  it("sends a screen over 2 MB compressed", async () => {
+    mocks.renderFigImport.mockReturnValue(
+      rendered([{ html: "x".repeat(3 * 1024 * 1024) }, { html: "<main />" }]),
+    );
+    mocks.callAction.mockImplementation(async (_name, input) =>
+      acceptFrames(input),
+    );
+
+    await importFigInBrowser({ designId: "design-1", file });
+
+    const sent = importCalls().flatMap(([, input]) => input.frames);
+    expect(sent[0]).not.toHaveProperty("content");
+    expect(sent[0].contentGzipBase64.length).toBeLessThan(100_000);
+    expect(sent[1].content).toBe("<main />");
   });
 
   it("rejects a file above the browser allocation ceiling before reading it", async () => {

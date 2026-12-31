@@ -954,17 +954,18 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
 // oracle-change: Illustrator joined the map test on December 25, so all three scores were worked out again.
 // oracle-change: One Mac session on Dec 28 timed all four drawing apps, so it replaces the three-app and Inkscape tests.
 it("grades Illustrator, Inkscape, VectorCraft and SVG-Edit on one map", () => {
+  // oracle-change: The December 30 rerun of the four drawing apps, read from the recordings, is published.
   const guide = alternatives.find((page) => page.slug === "illustrator");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(58.1477, 4);
+  expect(originalScores.performance).toBeCloseTo(65.2426, 4);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("VectorCraft")).toBe(100);
-  expect(speed("Inkscape")).toBeCloseTo(56.7873, 4);
-  expect(speed("SVG-Edit")).toBeCloseTo(67.1594, 4);
+  expect(speed("VectorCraft")).toBeCloseTo(99.27, 4);
+  expect(speed("Inkscape")).toBeCloseTo(58.0033, 4);
+  expect(speed("SVG-Edit")).toBeCloseTo(76.1029, 4);
   expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
-  expect(fieldwork?.trial?.method).toContain("crashed in 2 of 7 timed tries");
+  expect(fieldwork?.trial?.method).toContain("Separate AI readers");
 });
 
 it("grades compression and conversion across all three apps without pooling the old local test", () => {
@@ -1293,8 +1294,11 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     fieldwork?.additionalTrials?.[0],
   );
   // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  // oracle-change: Google Slides’ opening times now end when the button beside the title appears.
+  expect(scores[0]?.score).toBeCloseTo(32.243, 3);
   // oracle-change: DeckCraft is back on the December 27 run it shared with Google Slides.
-  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
+  // oracle-change: DeckCraft now opens sooner than Google Slides in that run.
+  expect(scores[1]?.score).toBeCloseTo(46.219, 3);
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );

@@ -15,11 +15,15 @@ export const MAX_CLIENT_FIG_BYTES = BROWSER_FIG_LIMITS.fileBytes;
 
 export interface RenderedBrowserFigImport extends RenderedFigImport {
   skippedEmbeddedImageCount: number;
+  maxFrameHtmlBytes: number;
 }
 
 export interface FigImportSession {
   prepare(file: File): Promise<FigImportSummary>;
-  render(selection?: ReadonlySet<string>): RenderedBrowserFigImport;
+  render(
+    selection?: ReadonlySet<string>,
+    maxFrameHtmlBytes?: number,
+  ): RenderedBrowserFigImport;
 }
 
 export function assertBrowserFigSize(file: Pick<File, "size">): void {
@@ -41,7 +45,7 @@ export function createFigImportSession(): FigImportSession {
       assertEmbeddedImageBudget(decoded.images, BROWSER_FIG_LIMITS);
       return inspectDecodedFig(decoded, BROWSER_FIG_LIMITS);
     },
-    render(selection) {
+    render(selection, maxFrameHtmlBytes = MAX_FIG_FRAME_HTML_BYTES) {
       if (!decoded) throw new Error("The .fig file has not been decoded yet.");
       const images = decoded.images.filter(
         (image) => image.bytes.byteLength <= MAX_CLIENT_IMAGE_BYTES,
@@ -52,12 +56,20 @@ export function createFigImportSession(): FigImportSession {
             ? decoded
             : { ...decoded, images },
           {
-            maxFrameHtmlBytes: MAX_FIG_FRAME_HTML_BYTES,
+            maxFrameHtmlBytes,
             selection,
             limits: BROWSER_FIG_LIMITS,
+            omittedImageHashes: new Set(
+              decoded.images
+                .filter(
+                  (image) => image.bytes.byteLength > MAX_CLIENT_IMAGE_BYTES,
+                )
+                .map((image) => image.hash),
+            ),
           },
         ),
         skippedEmbeddedImageCount: decoded.images.length - images.length,
+        maxFrameHtmlBytes,
       };
     },
   };

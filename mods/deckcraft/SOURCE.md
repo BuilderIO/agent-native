@@ -90,8 +90,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 ## What `007-keep-unsaved.patch` changes
 
 - Unsaved changes are kept in the browser's own storage while you work, a second
-  after you pause and at least every five seconds, and come back after a reload,
-  crash, force-quit or power cut. Pictures, sound and
+  after you pause and at least every five seconds (a big file less often), and
+  come back after a reload, crash, force-quit or power cut. Pictures, sound and
   video in the presentation come back too. Undo history doesn't.
 - Saving or closing a presentation drops its copy. Two open windows keep separate
   copies and never bring back each other's work.
