@@ -352,7 +352,7 @@ describe("createRecordingRequest", () => {
       { title: "Demo", recordingSource: "file_upload" },
       undefined,
       {
-        newId: () => ids.shift()!,
+        newId: () => ids.shift() ?? "rec-unexpected",
         dropRow,
         retryDelaysMs: [0, 0],
       },

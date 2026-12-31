@@ -95,7 +95,7 @@ export async function uploadChunkRequestWithRetry({
         url,
         body,
         contentType,
-        signal,
+        ...(signal ? { signal } : {}),
       });
     } catch (error) {
       const isAbort =
@@ -105,9 +105,7 @@ export async function uploadChunkRequestWithRetry({
         throw error;
       }
       const delayMs =
-        retryDelaysMs[attempt - 1] ??
-        retryDelaysMs[retryDelaysMs.length - 1] ??
-        1_500;
+        retryDelaysMs.at(attempt - 1) ?? retryDelaysMs.at(-1) ?? 1_500;
       await waitForUploadRetry(delayMs, signal);
       continue;
     }
@@ -120,11 +118,14 @@ export async function uploadChunkRequestWithRetry({
       if (isFinal && response.status === 504) {
         return response;
       }
-      await response.text().catch(() => "");
+      try {
+        await response.text();
+        // coercion-ok: best-effort drain of failed response body before retry
+      } catch {
+        // Ignore body drain errors on a response we are already retrying.
+      }
       const delayMs =
-        retryDelaysMs[attempt - 1] ??
-        retryDelaysMs[retryDelaysMs.length - 1] ??
-        1_500;
+        retryDelaysMs.at(attempt - 1) ?? retryDelaysMs.at(-1) ?? 1_500;
       await waitForUploadRetry(delayMs, signal);
       continue;
     }
@@ -206,10 +207,10 @@ export async function createRecordingRequest(
 ): Promise<Response> {
   const isIntakeRequest =
     typeof body.intakeId === "string" && typeof body.intakeToken === "string";
+  const newId = !isIntakeRequest ? options?.newId : undefined;
+  const dropRow = !isIntakeRequest ? options?.dropRow : undefined;
   const canRetryNonIntake =
-    !isIntakeRequest &&
-    typeof options?.newId === "function" &&
-    typeof options?.dropRow === "function";
+    typeof newId === "function" && typeof dropRow === "function";
   const retryDelays =
     options?.retryDelaysMs ??
     (isIntakeRequest
@@ -219,7 +220,7 @@ export async function createRecordingRequest(
         : []);
 
   for (let attempt = 0; ; attempt += 1) {
-    const attemptId = canRetryNonIntake ? options.newId!() : undefined;
+    const attemptId = canRetryNonIntake ? newId() : undefined;
     const requestBody = attemptId ? { ...body, id: attemptId } : body;
     let response: Response;
     try {
@@ -227,16 +228,16 @@ export async function createRecordingRequest(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(requestBody),
-        signal,
+        ...(signal ? { signal } : {}),
       });
     } catch (error) {
-      if (attemptId && options?.dropRow) {
-        void retryDropUploadTargetRow(attemptId, options.dropRow);
+      if (attemptId && dropRow) {
+        void retryDropUploadTargetRow(attemptId, dropRow);
       }
       if (signal?.aborted || attempt >= retryDelays.length) {
         throw error;
       }
-      await waitForUploadRetry(retryDelays[attempt] ?? 1_500, signal);
+      await waitForUploadRetry(retryDelays.at(attempt) ?? 1_500, signal);
       continue;
     }
 
@@ -247,22 +248,22 @@ export async function createRecordingRequest(
       if (
         !response.ok &&
         attemptId &&
-        options?.dropRow &&
+        dropRow &&
         (response.status >= 500 || response.status === 408)
       ) {
-        void retryDropUploadTargetRow(attemptId, options.dropRow);
+        void retryDropUploadTargetRow(attemptId, dropRow);
       }
       return response;
     }
 
-    if (attemptId && options?.dropRow) {
-      void retryDropUploadTargetRow(attemptId, options.dropRow);
+    if (attemptId && dropRow) {
+      void retryDropUploadTargetRow(attemptId, dropRow);
     }
     if (attempt >= retryDelays.length) {
       return response;
     }
 
-    await waitForUploadRetry(retryDelays[attempt] ?? 1_500, signal);
+    await waitForUploadRetry(retryDelays.at(attempt) ?? 1_500, signal);
   }
 }
 
