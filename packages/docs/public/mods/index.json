@@ -299,6 +299,10 @@
         {
           "file": "013-leave-warning.patch",
           "digest": "503440611305974c817849d8c6976a6c627f3ba25b365b352759623557335a4a"
+        },
+        {
+          "file": "014-keep-unsaved.patch",
+          "digest": "19365b80647b50b515e5875d1bbea384cabd6db7138ef78bcc623070d83b86df"
         }
       ]
     },
