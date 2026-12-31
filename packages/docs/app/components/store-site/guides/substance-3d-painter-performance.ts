@@ -108,6 +108,10 @@ export const substance3dPainterTrial: Trial = {
   platform: "mac",
   noSeparateNote: true,
   timedAs: { TextureCraft: "TextureCraft Mac app" },
+  gradeNotes: {
+    "TextureCraft Mac app":
+      "This grade is for TextureCraft’s Mac app. Get installs the slower web edition, which earned a D for speed against the Mac app.",
+  },
   metric: "Substance 3D Painter and TextureCraft on a Mac",
   scope: substance3dPainterPerformance.scope,
   summary: substance3dPainterPerformance.summary,
@@ -151,17 +155,18 @@ export const substance3dPainterTrial: Trial = {
 };
 
 const webSummary =
-  "**The Mac app baked the maps far sooner than TextureCraft in a browser.** It also imported the model and exported the images faster. Painter wasn’t in this comparison.";
+  "**The TextureCraft you get from our Store was far slower than the maker’s Mac app at all three jobs**, about 29 times slower at baking. Its web version bakes on one processor core, while the Mac app uses the graphics chip. Painter wasn’t in this comparison.";
 
 export const textureWebTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
-  scope: "Three rounds on one Mac · December 28, 2026",
+  scope:
+    "New test: five rounds on one Mac mini with an M4 chip · December 30, 2026",
   summary: webSummary,
   method:
-    "Get installs TextureCraft 0.7.3 for the web. We compared it with the maker’s Mac app 0.7.4 in three alternating rounds on one Mac with an M4 chip and 16 GB of memory. Chrome used the graphics chip. The middle time for baking was about 11 minutes on the web and 23 seconds in the app. Exporting 18 images took about 26 seconds and 3.5 seconds respectively, and importing took 5.3 and 0.5 seconds. The web page froze while baking, so we used a stopwatch until Bake finished appeared. The Mac time includes returning to painting mode. Web export times are approximate. We used the visible finish before a late redraw. The recorder flagged one run because the button changed color before the click.",
+    "We compared TextureCraft 0.7.3 in both versions: the web version Get installs, opened inside our desktop app, Agent-Native Desktop 0.2.2685, and the maker’s Mac app. The maker has since updated the Mac app to 0.7.4, which this comparison didn’t time. Both ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2, five rounds each, taking turns. The middle time to create a project was 5.2 seconds on the web and half a second in the Mac app. Baking took about 11 minutes on the web and 23 seconds in the Mac app, and exporting 18 images took 26 seconds and 3.3 seconds. The web version baked on one processor core with the graphics chip almost idle. Each clock starts at the press and stops when the screen is finished for the last time, or when the last file is complete. Web bake rounds 1 and 2 ran after round 5: a settings check of ours had left the web version on another panel, so those starts were refused before anything was timed. The web version opens a Save box when it exports, and we left out our own wait before pressing Save. The windows opened at different sizes (web page 1204x854, Mac app 1600x960). Height maps export at 16 bits and the other images at 8 bits in both. After creating a project, the web version redraws the 3D model once more, and we counted it. If creating and baking end when only a few pixels still change, and exporting when the screen finishes, the middle times are 4.0, 654 and 28 seconds on the web and 0.5, 23 and 3.4 seconds in the Mac app, with the same grades. The Mac app updated itself to 0.7.4 during practice, so we put 0.7.3 back and blocked updates for every counted run.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/painter-texturecraft/README.md#web-and-mac-editions",
   images: [],
@@ -169,17 +174,41 @@ export const textureWebTrial: Trial = {
     {
       app: "TextureCraft",
       tasks: [
-        { task: macCreate, ms: [5303, 5302, 5244], rounds: [4, 5, 6] },
-        { task: macBake, ms: [679925, 684247, 682267], rounds: [1, 2, 3] },
-        { task: macExport, ms: [25512, 25551, 25606], rounds: [4, 5, 6] },
+        {
+          task: macCreate,
+          ms: [5147, 5120, 5199, 5204, 5217],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: macBake,
+          ms: [654278, 658962, 651701, 654520, 655837],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: macExport,
+          ms: [26100, 26086, 26321, 26372, 26413],
+          rounds: [1, 2, 3, 4, 5],
+        },
       ],
     },
     {
       app: "TextureCraft Mac app",
       tasks: [
-        { task: macCreate, ms: [498.5, 500.5, 495.6], rounds: [4, 5, 6] },
-        { task: macBake, ms: [23018.7, 23150.6, 23094], rounds: [1, 2, 3] },
-        { task: macExport, ms: [3604.8, 3537.2, 3538], rounds: [4, 5, 6] },
+        {
+          task: macCreate,
+          ms: [495, 651, 501, 487, 487],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: macBake,
+          ms: [22844, 22793, 22814, 22816, 22831],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: macExport,
+          ms: [3326, 3290, 3255, 3335, 3310],
+          rounds: [1, 2, 3, 4, 5],
+        },
       ],
     },
   ],
