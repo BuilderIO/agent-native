@@ -4858,8 +4858,6 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    retimingSpreadsheets:
-      "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
     retimingPhotos:
       "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
     retimingTest: "We’re retiming this test, so these speed grades may change.",

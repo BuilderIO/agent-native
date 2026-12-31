@@ -26,6 +26,8 @@ export type Trial = {
   retiming?: Retiming;
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
+  /** Shown above the grade table. */
+  tableNote?: string;
   pairedGradeNotice?: string;
   /** The test details say which computer each app was timed on, so no line goes under the table. */
   noSeparateNote?: boolean;

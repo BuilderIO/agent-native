@@ -727,11 +727,6 @@ export function fileNotes(products: ProductGrades[]) {
  * one it is, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  spreadsheet: {
-    apps: ["Google Sheets", "LibreOffice Calc", "Univer Sheets"],
-    textKey: "speed.retimingSpreadsheets",
-    note: "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
-  },
   photos: {
     apps: ["Google Photos", "Immich"],
     textKey: "speed.retimingPhotos",

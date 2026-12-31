@@ -374,8 +374,9 @@ describe("docs agent web generation", () => {
     )?.markdown;
     // oracle-change: LibreOffice Calc is now linked through GridCraft, and Univer Sheets no longer is.
     // oracle-change: GridCraft’s Excel grade now comes from the three jobs all four apps finished.
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     expect(sheets).toContain(
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
+      "Google Sheets, LibreOffice Calc and Univer Sheets get their speed grades from one test on one Mac. GridCraft ran the same jobs in it, but its grade in this table still comes from our Excel comparison and covers opening, pasting and saving.\n\nLibreOffice Calc’s overall grade sits right at the line between B and C. It’s a C at 74.9, and a tiny change in any of its scores could make it a B.",
     );
     expect(sheets).toContain(
       "GridCraft’s speed grade comes from our test against Excel.",

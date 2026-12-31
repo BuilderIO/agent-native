@@ -198,7 +198,8 @@ it("explains the separate Univer grade and links to the original test in each la
     // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
     // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
     // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
-    expect(page.score.performance).toBeCloseTo(3.711803, 5);
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
+    expect(page.score.performance).toBeCloseTo(4.986, 2);
     expect(page.translatedSpeedNotes).toEqual([]);
     assert("performanceNote" in page.score);
     expect(page.score.performanceNote).toBeTruthy();

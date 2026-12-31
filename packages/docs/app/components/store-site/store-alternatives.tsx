@@ -1601,7 +1601,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       extra: page.separateTests.extra,
                     },
                   )
-              : undefined
+              : page.fieldwork?.trial?.tableNote
           }
           notes={[
             page.locale === "en-US"

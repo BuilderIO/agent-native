@@ -74,11 +74,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("manus")).toEqual({});
     // oracle-change: The December 30 retiming of Lucidchart and draw.io is published.
     expect(noted("lucidchart")).toEqual({});
-    expect(noted("google-sheets")).toEqual({
-      "Google Sheets": "spreadsheet",
-      "LibreOffice Calc": "spreadsheet",
-      "Univer Sheets": "spreadsheet",
-    });
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
+    expect(noted("google-sheets")).toEqual({});
     expect(noted("google-photos")).toMatchObject({
       "Google Photos": "photos",
       Immich: "photos",
@@ -103,15 +100,12 @@ describe("notes on speed tests we’re timing again", () => {
       DeckCraft: "slides",
     });
     // oracle-change: The December 30 retiming of the four spreadsheet apps is published.
-    expect(noted("excel")).toEqual({ "Univer Sheets": "spreadsheet" });
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
+    expect(noted("excel")).toEqual({});
   });
 
   it("says each note once under the table’s text edition", () => {
-    for (const [slug, key] of [
-      ["google-sheets", "spreadsheet"],
-      ["excel", "spreadsheet"],
-      ["pitch", "slides"],
-    ] as const) {
+    for (const [slug, key] of [["pitch", "slides"]] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
@@ -138,7 +132,8 @@ describe("notes on speed tests we’re timing again", () => {
               ...cell,
               value: row.performance,
               performanceHref: row.performanceHref,
-              retiming: row.retiming,
+              // Borrowed letters have none today, so give this one a note.
+              retiming: "photos" as const,
             }
           : cell,
       ),
@@ -149,7 +144,7 @@ describe("notes on speed tests we’re timing again", () => {
     // Without a language provider the note reads as its key’s name.
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
-    ).toContain("Retiming spreadsheets");
+    ).toContain("Retiming photos");
   });
 
   it("leaves draw.io’s separate seating chart grade without one", () => {
