@@ -1,0 +1,48 @@
+diff --git a/crates/ui-egui/src/tabs.rs b/crates/ui-egui/src/tabs.rs
+index 2c2572b..c8221c8 100644
+--- a/crates/ui-egui/src/tabs.rs
++++ b/crates/ui-egui/src/tabs.rs
+@@ -544,9 +544,15 @@ pub(crate) fn selection_statistics(app: &SheetApp) -> Vec<String> {
+     let on = app.session.prefs.status_bar;
+     let st = gridcraft_engine::display::stats(sh, &d.selection.ranges);
+     let fmt = |v: f64| {
+-        let code = d.wb.styles.get(sh.style_id(d.selection.active)).num_fmt.as_str().to_string();
+-        let code = if code == "General" { "#,##0.##########".to_string() } else { code };
+-        gridcraft_engine::display::format(&gridcraft_engine::core::Value::Number(v), &code, &d.wb).text.trim_end_matches('.').to_string()
++        const PLAIN: &str = "#,##0.##########";
++        let code = d.wb.styles.get(sh.style_id(d.selection.active)).num_fmt.as_str();
++        let show = |code: &str| gridcraft_engine::display::format(&gridcraft_engine::core::Value::Number(v), code, &d.wb).text;
++        let mut text = show(if code == "General" { PLAIN } else { code });
++        // The sum of many dates runs past the last date there is, which a date format paints as ####.
++        if text == "########" && gridcraft_engine::display::number_format(code).is_date() {
++            text = show(PLAIN);
++        }
++        text.trim_end_matches('.').to_string()
+     };
+     // The label the right-click menu shows, then the value: clicking a statistic copies the part
+     // after `": "`.
+@@ -676,6 +682,24 @@ mod tests {
+         assert!(super::selection_statistics(&app).is_empty(), "one cell shows no statistics");
+     }
+ 
++    #[test]
++    fn statistics_past_the_last_date_show_as_numbers() {
++        let mut session = gridcraft_engine::Session::default();
++        session.new_workbook();
++        let mut app = SheetApp::new(session, Default::default());
++        for (cell, input) in [("A1", "2958465"), ("A2", "2958465"), ("A3", "-5.5"), ("A4", "1"), ("A5", "2")] {
++            app.run("cell.set", json!({"cell": cell, "input": input})).unwrap();
++        }
++        app.run("home.numberFormat", json!({"range": "A1:A5", "code": "yyyy-mm-dd"})).unwrap();
++        app.run("selection.set", json!({"range": "A1:A2"})).unwrap();
++        assert_eq!(super::selection_statistics(&app), ["Average: 9999-12-31", "Count: 2", "Sum: 5,916,930"]);
++        app.run("view.statusBar", json!({"average": false, "count": false, "minimum": true})).unwrap();
++        app.run("selection.set", json!({"range": "A1:A3"})).unwrap();
++        assert_eq!(super::selection_statistics(&app), ["Minimum: -5.5", "Sum: 5,916,924.5"]);
++        app.run("selection.set", json!({"range": "A4:A5"})).unwrap();
++        assert_eq!(super::selection_statistics(&app), ["Minimum: 1900-01-01", "Sum: 1900-01-03"], "a sum that is a date keeps the format");
++    }
++
+     #[test]
+     fn copy_drop_modifier_is_ctrl_or_cmd_or_option_on_mac() {
+         // egui reports Ctrl as `command` too off macOS, and Cmd as `mac_cmd` and `command` on macOS.

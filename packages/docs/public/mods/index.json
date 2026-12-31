@@ -541,6 +541,10 @@
         {
           "file": "008-paste-widen-columns.patch",
           "digest": "fb499ff9b76c9e999f33baf35636e42e801ce608c883e757f9a736f81678c66d"
+        },
+        {
+          "file": "009-status-bar-large-dates.patch",
+          "digest": "6c82af9b318af8b94901524f02802e7841ae08ed9e958e413fde489ff929c944"
         }
       ]
     },
