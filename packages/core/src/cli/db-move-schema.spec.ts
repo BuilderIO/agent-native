@@ -121,6 +121,14 @@ describe("db-move-schema", () => {
       ),
     ).toBe(1);
     expect(errors.at(-1)).toMatch(/Invalid --lock-timeout value/);
+
+    await expect(
+      buildSchemaMovePlan({
+        to: "app_crm",
+        tables: ["deals"],
+        role: "r".repeat(64),
+      }),
+    ).rejects.toThrow(/Invalid SQL identifier/);
   });
 
   it("moves tables with auto-updatable compatibility views supporting INSERT ... ON CONFLICT", async () => {

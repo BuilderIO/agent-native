@@ -29,7 +29,7 @@ export interface SchemaMovePlan {
 }
 
 function quoteIdent(name: string): string {
-  if (!SQL_IDENTIFIER_RE.test(name)) {
+  if (!SQL_IDENTIFIER_RE.test(name) || Buffer.byteLength(name, "utf8") > 63) {
     throw new Error(`Invalid SQL identifier: ${JSON.stringify(name)}`);
   }
   return `"${name}"`;

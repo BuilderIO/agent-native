@@ -234,6 +234,7 @@ function splitStatements(sql) {
   let stmtStart = 0;
   let i = 0;
   let inSingle = false;
+  let inEscapeSingle = false;
   while (i < sql.length) {
     const ch = sql[i];
     const next = sql[i + 1];
@@ -258,14 +259,31 @@ function splitStatements(sql) {
       buf += " ";
       continue;
     }
+    if (inSingle && inEscapeSingle && ch === "\\") {
+      buf += ch + (next ?? "");
+      i += 2;
+      continue;
+    }
     if (ch === "'") {
+      if (!inSingle) {
+        const prev = sql[i - 1] ?? "";
+        const beforePrev = sql[i - 2] ?? "";
+        inEscapeSingle =
+          (prev === "e" || prev === "E") &&
+          !/[\w$\u0080-\uFFFF]/.test(beforePrev);
+        inSingle = true;
+        buf += ch;
+        i++;
+        continue;
+      }
       buf += ch;
-      if (inSingle && next === "'") {
+      if (next === "'") {
         buf += next;
         i += 2;
         continue;
       }
-      inSingle = !inSingle;
+      inSingle = false;
+      inEscapeSingle = false;
       i++;
       continue;
     }
@@ -298,6 +316,7 @@ const DESTRUCTIVE_CHECKS = [
   },
   { name: "RENAME TO", re: /\bRENAME\s+TO\b/i },
   { name: "RENAME COLUMN", re: /\bRENAME\s+COLUMN\b/i },
+  { name: "SET SCHEMA", re: /\bSET\s+SCHEMA\b/i },
 ];
 
 function destructiveMatches(statementText) {

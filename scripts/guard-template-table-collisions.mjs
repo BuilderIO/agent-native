@@ -23,7 +23,6 @@ const TABLE_DECL_RE =
   /^\s*export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(?:table|pgTable)\s*\(\s*["']([^"']+)["']/gm;
 const SHARES_DECL_RE =
   /^\s*export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*createSharesTable\s*\(\s*["']([^"']+)["']/gm;
-const DEFINE_APP_SCHEMA_RE = /\bdefineAppSchema\s*\(\s*["']([^"']+)["']/;
 
 function scanTemplateTables() {
   const ownersByTable = new Map();
@@ -38,7 +37,6 @@ function scanTemplateTables() {
       const schemaPath = path.join(TEMPLATES_DIR, entry.name, rel);
       if (!fs.existsSync(schemaPath)) continue;
       const contents = fs.readFileSync(schemaPath, "utf8");
-      if (DEFINE_APP_SCHEMA_RE.test(contents)) continue;
       for (const re of [TABLE_DECL_RE, SHARES_DECL_RE]) {
         re.lastIndex = 0;
         let match;
