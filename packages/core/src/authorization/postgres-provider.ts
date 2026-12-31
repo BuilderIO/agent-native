@@ -403,8 +403,12 @@ function filterTuplesForModel(
     try {
       objRef = parseOpenFgaRef(tuple.object);
       userRef = parseOpenFgaRef(tuple.user);
-    } catch {
-      return false;
+    } catch (error) {
+      if (error instanceof InvalidAuthorizationModelError) {
+        // coercion-ok: skip stale malformed stored tuples from older models
+        return false;
+      }
+      throw error;
     }
     if (objRef.relation || objRef.wildcard) return false;
     const relations = typeMap.get(objRef.type)?.metadata?.relations;
