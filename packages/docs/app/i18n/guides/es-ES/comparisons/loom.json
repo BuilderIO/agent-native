@@ -561,12 +561,12 @@
       "t": "Usamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 27.3.1. Al obtener Clips desde la Store se abre nuestra versión alojada, así que probamos esa, en Chrome 159 con unos 800 Mbps de subida. Allí, importar también sube el vídeo. El editor de vídeo es un ajuste de Labs desactivado de forma predeterminada, así que lo activamos. Reiniciamos las dos apps antes de cada ronda, alternamos cuál iba primero y usamos el tiempo intermedio de cinco rondas. Cronometramos las exportaciones hasta que el archivo nuevo estaba completo. Cap exportó desde su línea de comandos, ajustado a 720p 30, mientras que Clips exportó desde su propia ventana con Export MP4. La importación se cronometró desde que se abría el archivo hasta que el vídeo se reproducía y todo en pantalla había terminado de cargarse. Si tu navegador pide leer el portapapeles durante una importación, responde: la importación puede quedarse esperando. Cuando Cap ignoró una pulsación de reproducir hecha antes de que su editor estuviera listo, no contamos la espera. Para la tercera tarea, cortamos los primeros cinco segundos de un vídeo con una pista de audio en silencio y exportamos los otros 15. La exportación cuenta en dos de las tres tareas. Alternamos el orden en cada ronda."
     },
     "cmp:loom:trial.timesNote": {
-      "h": "dbbfab998650",
-      "t": "Calificada por sí sola, esta prueba de edición da a Cap una A y a Clips una D. La nota de velocidad de arriba viene de la prueba de grabación, que no incluye estas tareas. Usó una compilación anterior de Clips del mismo día; la prueba de edición usó la compilación que «Obtener» abría esa noche. Estamos repitiendo la prueba de grabación con la compilación actual, así que esa nota puede cambiar."
+      "h": "0a8fa9cc772d",
+      "t": "Calificada por sí sola, esta prueba de edición da a Cap una A y a Clips una D. La nota de velocidad de arriba viene de la prueba de grabación del 31 de diciembre de 2026, que no incluye estas tareas. Esa prueba usó una compilación de Clips más reciente que esta prueba de edición."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "72288dc5e55a",
-      "t": "Clips es nuestro. Comparamos los dos servicios en línea. Los dos tiempos de inicio incluyen la cuenta atrás de cada app. La nota de Cap cubre la grabación en comparación con Loom."
+      "h": "dc7121b8012f",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. Los dos tiempos de inicio incluyen la cuenta atrás de cada app. La nota de Cap cubre la grabación en comparación con Loom. Si dejamos fuera la ronda uno, Loom sacaría una C (74,6) en lugar de una B."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "ab91adb878e2",
@@ -601,20 +601,20 @@
       "t": "Loom se pausó a los siete segundos de una grabación del gráfico de elevación de Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "35924cf6baa6",
-      "t": "Grabación online · Tres rondas en un Mac · 30 de diciembre de 2026"
+      "h": "c3710e44c395",
+      "t": "Grabación online · Cinco rondas en un Mac · 31 de diciembre de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "c04b29ce0b75",
-      "t": "Los dos empezaron a grabar más o menos igual de rápido. En nuestra prueba de estas versiones del 30 de diciembre de 2026, Clips reprodujo antes la grabación guardada después de Stop y volvió a abrirla antes."
+      "h": "79d5cf0aa1b6",
+      "t": "Los dos empezaron a grabar más o menos igual de rápido. En nuestra prueba del 31 de diciembre de 2026, Clips, nuestra propia app, reprodujo antes la grabación guardada después de Stop y volvió a abrirla antes, según los tiempos centrales. En una de las cinco rondas, Clips seguía transcribiendo 34 segundos después de Stop."
     },
     "cmp:loom:add[1].method": {
-      "h": "3a3d65adb7f0",
-      "t": "Usamos ambos servicios online en Chrome 159 en un Mac M4 de 16 GB con macOS 27.3 y 797 Mbps de subida. Grabamos la misma pestaña sin audio ni cámara. La cuenta de Loom estaba en una prueba gratuita y solo usamos funciones del plan gratuito. Medimos desde Share, con la cuenta atrás, hasta que empezaba la grabación; desde Stop, con la subida y el procesamiento, hasta el primer fotograma en movimiento; y desde que volvíamos a abrirla en una pestaña nueva hasta la reproducción. Stop fue un clic en las dos apps. Antes de cada grabación medida y de cada reapertura, cerramos las pestañas de la app y abrimos una nueva, sin reiniciar Chrome. Alternamos qué app iba primero y usamos el tiempo central de tres rondas en cada tarea. Las dos apps hacen públicas las grabaciones nuevas de forma predeterminada. Pusimos las de Loom como restringidas antes de cada grabación. El propietario, con la sesión iniciada, reprodujo todas las grabaciones. Al pulsar Stop, el enlace de Loom estaba restringido y el de Clips seguía siendo público; al volver a abrir, ambos estaban restringidos. Las dos apps hacen una cuenta atrás antes de grabar, y ambos tiempos de inicio la incluyen. Clips funcionó en clips.agent-native.com. La redirección automática al sitio beta, que solo se aplica a las cuentas @builder.io, estaba desactivada. Una grabación más de Clips, restringida desde el principio, se reprodujo tras 4.76 s."
+      "h": "7ed48650104d",
+      "t": "Usamos ambos servicios online en Chrome 159 en un Mac M4 con 16 GB de memoria y macOS 27.3, con entre 749 y 826 Mbps de subida. Grabamos la misma pestaña animada durante unos 11 segundos sin audio ni cámara. La cuenta de Loom estaba en una prueba gratuita y solo usamos funciones del plan gratuito. Hicimos cinco rondas y alternamos qué app iba primero. Antes de cada grabación medida y de cada reapertura, cerramos las pestañas de esa app y abrimos una nueva, sin reiniciar Chrome. El propietario, con la sesión iniciada, reprodujo todas las grabaciones. Pusimos la de Loom como restringida antes de cada grabación. Para Stop, el enlace de Loom estaba restringido y el de Clips seguía siendo público; para la reapertura, ambos estaban restringidos.\n\nEl inicio va desde que se suelta el botón Share hasta que empieza la grabación, cuenta atrás incluida. Stop y la reapertura terminan cuando la grabación guardada ya se está reproduciendo y todo en pantalla ha acabado, incluidas las ediciones automáticas con IA de Loom y la transcripción de Clips. Ese final es más estricto que en nuestra prueba del 30 de diciembre y en la prueba de Cap, que paran en la primera imagen en movimiento, así que no compares esos tiempos. Con la primera imagen en movimiento, los tiempos centrales de Stop fueron de 5,41 segundos para Loom y 4,64 para Clips, y la reapertura llevó 1,86 y 1,13 segundos. Con ese criterio, Loom saca una B dejando fuera cualquier ronda. Con el más estricto, dejar fuera la ronda uno le da a Loom una C.\n\nClips es nuestro. Volvimos a probarlo tras corregir problemas que detectaron nuestras pruebas. En una ronda seguía transcribiendo cuando terminó nuestra grabación, unos 34 segundos después de Stop, así que mostramos ese tiempo como más de 34 segundos. Dos revisores de IA que no vieron tiempos ni nombres de archivo coincidieron en los 30 puntos finales, aunque las apps se reconocen en pantalla."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "72288dc5e55a",
-      "t": "Clips es nuestro. Comparamos los dos servicios en línea. Los dos tiempos de inicio incluyen la cuenta atrás de cada app. La nota de Cap cubre la grabación en comparación con Loom."
+      "h": "dc7121b8012f",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. Los dos tiempos de inicio incluyen la cuenta atrás de cada app. La nota de Cap cubre la grabación en comparación con Loom. Si dejamos fuera la ronda uno, Loom sacaría una C (74,6) en lugar de una B."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
       "h": "72288dc5e55a",
