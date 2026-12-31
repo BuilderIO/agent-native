@@ -508,7 +508,7 @@
         },
         {
           "file": "007-keep-unsaved.patch",
-          "digest": "5a08db85bf68fa9a2395919662f52921d01038faeeda7ce5f36ac2872eb31ef7"
+          "digest": "dc63185332b2dfbe73e708c80d52e08b22214a095efffe7e012b7cf7e81e1100"
         }
       ]
     },
@@ -576,7 +576,7 @@
         },
         {
           "file": "011-keep-unsaved.patch",
-          "digest": "dff5da6ff12581c50d49798bbb89dac56ca3dd31bf91b6e6eb1fad2e642e8601"
+          "digest": "5cc90282678b996abbae2c280cc626746abdd11f38292dd017316f37e22129ea"
         }
       ]
     },
