@@ -30,8 +30,7 @@ export const videoTrial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/README.md",
   gradeNotes: {
     Loom: loomRecordingNote,
-    Cap:
-      "Cap’s B comes only from saving the unedited video, where Clips hands back the original file and Cap re-encodes it. Cap was faster at the other two jobs. Cap used its own command line to save and export.",
+    Cap: "Cap’s B comes only from saving the unedited video, where Clips hands back the original file and Cap re-encodes it. Cap was faster at the other two jobs. Cap used its own command line to save and export.",
     "Agent-Native Clips":
       "After cutting the first five seconds, Clips’ exported file was 13.2 MB and Cap’s was 11.9 MB, and Clips’ picture was closer to the original. For the unedited video, Clips hands back the original 6.7 MB file without re-encoding it; Cap’s new file was 15.7 MB. On December 30, an earlier Clips build made exports about a third of the size of Cap’s; that is no longer true. Clips’ middle import time, about 28 seconds, is the slowest of the three imports that finished. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
   },
