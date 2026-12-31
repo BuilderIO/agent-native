@@ -8145,9 +8145,19 @@ describe("action boundary error classification", () => {
               http: { method: "POST" as const },
             } as any),
       });
-      const event = { _method: "POST", req: { json: async () => ({}) } };
+      const event: {
+        _method: string;
+        req: { json: () => Promise<object> };
+        _status?: number;
+        _responseHeaders?: Record<string, string>;
+      } = { _method: "POST", req: { json: async () => ({}) } };
       const result = await mounted[0].handler(event);
-      return { status: (event as any)._status, result, captured: provider };
+      return {
+        status: event._status,
+        headers: event._responseHeaders,
+        result,
+        captured: provider,
+      };
     } finally {
       unregister();
     }
@@ -8221,6 +8231,27 @@ describe("action boundary error classification", () => {
     } finally {
       logged.mockRestore();
     }
+  });
+
+  it("answers an unreadable credential with a 409 that names it for the person", async () => {
+    const { AppSecretDecryptionError } = await import("../secrets/errors.js");
+    const { status, headers, result, captured } = await invoke(
+      new AppSecretDecryptionError({
+        key: "HUBSPOT_ACCESS_TOKEN",
+        scope: "org",
+        scopeId: "org-private-id",
+      }),
+    );
+    expect(status).toBe(409);
+    expect(headers).toHaveProperty("x-agent-native-action-message", "1");
+    expect(result).toEqual({
+      error:
+        "HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again.",
+      errorCode: "app_secret_unreadable",
+      details: { credential: "HUBSPOT_ACCESS_TOKEN" },
+    });
+    expect(JSON.stringify(result)).not.toContain("org-private-id");
+    expect(captured).not.toHaveBeenCalled();
   });
 
   it("keeps expected private errors available to the live caller", async () => {

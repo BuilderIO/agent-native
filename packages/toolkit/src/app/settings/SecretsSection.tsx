@@ -592,6 +592,16 @@ function SecretCard({
         </span>
       );
     }
+    if (secret.status === "unreadable") {
+      return (
+        <span
+          className="rounded-full bg-destructive/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-destructive"
+          title={secret.error}
+        >
+          {t("secrets.unreadable")}
+        </span>
+      );
+    }
     if (secret.status === "unknown") {
       return (
         <span
@@ -686,6 +696,9 @@ function SecretCard({
             <p className="mt-2 text-[10px] text-destructive">{secret.error}</p>
           ) : (
             <div className="mt-2 space-y-2">
+              {secret.status === "unreadable" && (
+                <p className="text-[10px] text-destructive">{secret.error}</p>
+              )}
               {isManagedSet && (
                 <>
                   <div className="flex items-center gap-2 text-[10px] text-muted-foreground">

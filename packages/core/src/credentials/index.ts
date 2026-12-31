@@ -137,8 +137,9 @@ function orgCredentialSettingKey(orgId: string, key: string): string {
 }
 
 async function readCredentialSetting(
+  key: string,
   settingKey: string,
-  strictRef?: { scope: CredentialStorageScope; scopeId: string },
+  ref: { scope: CredentialStorageScope; scopeId: string },
 ): Promise<string | undefined> {
   const setting = await getSetting(settingKey);
   if (!setting || typeof setting.value !== "string") return undefined;
@@ -147,10 +148,7 @@ async function readCredentialSetting(
   try {
     return decryptSecretValue(stored);
   } catch {
-    // Strict callers opted in to a typed unreadable distinction; the default
-    // path keeps treating a rotated/corrupt/tampered row as not set.
-    if (strictRef) throw new AppSecretDecryptionError(strictRef);
-    return undefined;
+    throw new AppSecretDecryptionError({ key, ...ref });
   }
 }
 
@@ -173,35 +171,31 @@ async function readScopedAppSecret(
  * Prefer `resolveCredential()` for normal app-local credential lookup. This
  * helper exists for workspace connection refs, where a ref can explicitly say
  * "use the org-scoped key" and must not accidentally read a user override.
+ * An encrypted row that can't be decrypted throws `AppSecretDecryptionError`.
  */
 export async function resolveCredentialForScope(
   key: string,
   ctx: CredentialContext & {
     scope: CredentialStorageScope;
-    /**
-     * Strict opt-in for this exact scoped read. When `true`, an encrypted row
-     * whose decryption fails throws `AppSecretDecryptionError` instead of
-     * collapsing to `undefined`. Missing/non-string/plaintext rows are
-     * unchanged. Defaults to `false`.
-     */
+    /** @deprecated Ignored: an unreadable row always throws. */
     throwOnUnreadable?: boolean;
   },
 ): Promise<string | undefined> {
   if (!ctx?.userEmail) return undefined;
   if (ctx.scope === "org") {
     if (!ctx.orgId) return undefined;
-    return readCredentialSetting(
-      orgCredentialSettingKey(ctx.orgId, key),
-      ctx.throwOnUnreadable === true
-        ? { scope: "org", scopeId: ctx.orgId }
-        : undefined,
-    );
+    return readCredentialSetting(key, orgCredentialSettingKey(ctx.orgId, key), {
+      scope: "org",
+      scopeId: ctx.orgId,
+    });
   }
   return readCredentialSetting(
+    key,
     userCredentialSettingKey(ctx.userEmail, key),
-    ctx.throwOnUnreadable === true
-      ? { scope: "user", scopeId: ctx.userEmail.toLowerCase() }
-      : undefined,
+    {
+      scope: "user",
+      scopeId: ctx.userEmail.toLowerCase(),
+    },
   );
 }
 

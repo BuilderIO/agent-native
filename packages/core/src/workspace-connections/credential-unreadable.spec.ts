@@ -59,7 +59,6 @@ import {
 const CIPHER_PREFIX = "fixture-cipher:";
 const CORRUPT_CIPHERTEXT = `${CIPHER_PREFIX}unreadable-legacy-row`;
 const DECRYPT_FAILURE = "synthetic unreadable legacy row";
-const SAFE_UNREADABLE_MESSAGE = "A saved connection could not be decrypted.";
 
 const mocks = vi.hoisted(() => ({
   getSetting: vi.fn(),
@@ -196,8 +195,8 @@ function decryptFixture(ciphertext: string): string {
   return ciphertext.slice(CIPHER_PREFIX.length);
 }
 
-function safeLookupFailureReason(connectionId: string): string {
-  return `Fixture ${connectionId} credential lookup failed: ${SAFE_UNREADABLE_MESSAGE}`;
+function safeLookupFailureReason(connectionId: string, key: string): string {
+  return `Fixture ${connectionId} credential lookup failed: ${key} is saved, but this deployment can't decrypt it. An app maintainer needs to save it again.`;
 }
 
 beforeAll(async () => {
@@ -412,11 +411,13 @@ describe("legacy workspace credential unreadability", () => {
     expect(resolution.available).toBe(false);
     expect(resolution.status).toBe("error");
     expect(resolution.value).toBeUndefined();
-    expect(resolution.reason).toBe(safeLookupFailureReason(CORRUPT_CONNECTION));
+    expect(resolution.reason).toBe(
+      safeLookupFailureReason(CORRUPT_CONNECTION, "SLACK_BOT_TOKEN"),
+    );
     expect(resolution.checked).toHaveLength(1);
     expect(resolution.checked[0]).toMatchObject({
       status: "error",
-      reason: safeLookupFailureReason(CORRUPT_CONNECTION),
+      reason: safeLookupFailureReason(CORRUPT_CONNECTION, "SLACK_BOT_TOKEN"),
       connectionId: CORRUPT_CONNECTION,
       key: KEY,
       resolvedKey: KEY,
@@ -680,12 +681,12 @@ describe("legacy workspace credential unreadability", () => {
     expect(resolution.status).toBe("error");
     expect(resolution.value).toBeUndefined();
     expect(resolution.reason).toBe(
-      safeLookupFailureReason(WATERFALL_CONNECTION),
+      safeLookupFailureReason(WATERFALL_CONNECTION, "SLACK_BOT_TOKEN"),
     );
     expect(resolution.checked).toHaveLength(1);
     expect(resolution.checked[0]).toMatchObject({
       status: "error",
-      reason: safeLookupFailureReason(WATERFALL_CONNECTION),
+      reason: safeLookupFailureReason(WATERFALL_CONNECTION, "SLACK_BOT_TOKEN"),
       connectionId: WATERFALL_CONNECTION,
       key: KEY,
       resolvedKey: KEY,
@@ -742,11 +743,16 @@ describe("legacy workspace credential unreadability", () => {
     expect(resolution.available).toBe(false);
     expect(resolution.status).toBe("error");
     expect(resolution.value).toBeUndefined();
-    expect(resolution.reason).toBe(safeLookupFailureReason(ALIAS_CONNECTION));
+    expect(resolution.reason).toBe(
+      safeLookupFailureReason(ALIAS_CONNECTION, "HUBSPOT_PRIVATE_APP_TOKEN"),
+    );
     expect(resolution.checked).toHaveLength(1);
     expect(resolution.checked[0]).toMatchObject({
       status: "error",
-      reason: safeLookupFailureReason(ALIAS_CONNECTION),
+      reason: safeLookupFailureReason(
+        ALIAS_CONNECTION,
+        "HUBSPOT_PRIVATE_APP_TOKEN",
+      ),
       connectionId: ALIAS_CONNECTION,
       key: HUBSPOT_REQUESTED_KEY,
       resolvedKey: HUBSPOT_CORRUPT_REF_KEY,

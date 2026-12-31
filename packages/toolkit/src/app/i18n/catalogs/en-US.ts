@@ -1413,6 +1413,7 @@ const messages = {
   "secrets.sourceVault": "Vault",
   "secrets.sourceWorkspace": "Workspace",
   "secrets.statusUnavailable": "Unavailable",
+  "secrets.unreadable": "Unreadable",
   "secrets.required": "Required",
   "secrets.searchKeys": "Search keys...",
   "secrets.usePersonalKey": "Use a personal key instead",

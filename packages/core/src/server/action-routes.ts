@@ -64,6 +64,10 @@ import {
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
 import {
+  APP_SECRET_KEY_MISMATCH_ERROR_CODE,
+  APP_SECRET_UNREADABLE_ERROR_CODE,
+} from "../secrets/errors.js";
+import {
   ACTION_BROWSER_PERSIST_ALLOW,
   ACTION_BROWSER_PERSIST_HEADER,
 } from "../shared/action-browser-persist.js";
@@ -609,6 +613,15 @@ function isLlmProviderMissingError(error: unknown): boolean {
     [...LLM_CREDENTIAL_KEYS].some((key) => message.includes(key)) ||
     LLM_CREDENTIAL_TERM_RE.test(message);
   return namesCredential && ABSENT_CREDENTIAL_RE.test(message);
+}
+
+/** Credential errors whose message tells the person which key to re-save. */
+function isCredentialKeyError(error: unknown): boolean {
+  const code = (error as { errorCode?: unknown } | null | undefined)?.errorCode;
+  return (
+    code === APP_SECRET_UNREADABLE_ERROR_CODE ||
+    code === APP_SECRET_KEY_MISMATCH_ERROR_CODE
+  );
 }
 
 /** Opt-in marker for domain errors that are an expected user state. */
@@ -1975,7 +1988,11 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
-                if (authoredRefusal && status >= 400 && status < 500) {
+                if (
+                  (authoredRefusal || isCredentialKeyError(err)) &&
+                  status >= 400 &&
+                  status < 500
+                ) {
                   setResponseHeader(
                     event,
                     "X-Agent-Native-Action-Message",

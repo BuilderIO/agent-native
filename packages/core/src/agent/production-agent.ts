@@ -182,6 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
@@ -669,6 +670,12 @@ export type BackgroundDispatchOutcome =
       action: "inline";
       reason: "dispatch-failed" | "worker-never-claimed" | "no-row";
     };
+
+function typedToolErrorCode(err: unknown): string | undefined {
+  if (isActionContractError(err)) return err.errorCode;
+  if (err instanceof AppSecretDecryptionError) return err.errorCode;
+  return undefined;
+}
 
 function parseRunDiagnostic(raw: string | null | undefined): {
   stage: string | null;
@@ -10887,10 +10894,9 @@ async function runAgentLoopInternal(opts: {
           return `Error running ${toolCall.name}: ${message}`;
         }
         const message = sanitizeToolErrorValue(err);
+        const code = typedToolErrorCode(err);
         const errorCode =
-          isActionContractError(err) && err.errorCode !== "action_failed"
-            ? ` (errorCode: ${err.errorCode})`
-            : "";
+          code && code !== "action_failed" ? ` (errorCode: ${code})` : "";
         return `Error running ${toolCall.name}: ${message}${errorCode}${rateLimitRecoveryHint(message, err)}`;
       };
       const declineToolCall = (
@@ -12617,9 +12623,7 @@ async function runAgentLoopInternal(opts: {
           toolResultLost =
             (signal.aborted && actionInvoked) ||
             isToolCallTimeoutResult(String((err as Error)?.message ?? err));
-          toolErrorCode = isActionContractError(err)
-            ? err.errorCode
-            : undefined;
+          toolErrorCode = typedToolErrorCode(err);
           toolErrorDetailsLine = agentErrorDetails(err)?.line ?? "";
           result = signal.aborted
             ? INTERRUPTED_TOOL_RESULT_MARKER

@@ -24,6 +24,7 @@ import {
   sessionResolutionFailure,
 } from "../server/session-resolution-errors.js";
 import { ForbiddenError } from "../sharing/errors.js";
+import { AppSecretDecryptionError } from "./errors.js";
 
 async function getSecretOrgContext(event: H3Event) {
   const org = await import("../org/context.js");
@@ -158,9 +159,10 @@ export interface SecretStatusPayload {
   /**
    * "set" = value present; "unset" = not configured; "invalid" = the
    * provider rejected the value in effect (see `rejectedAt`); "unknown" = the
-   * credential store could not be read.
+   * credential store could not be read; "unreadable" = a value is saved
+   * but this deployment can't decrypt it.
    */
-  status: "set" | "unset" | "invalid" | "unknown";
+  status: "set" | "unset" | "invalid" | "unknown" | "unreadable";
   /**
    * When the provider last rejected the value in effect (ms). Stays until a
    * call with it succeeds or the value is replaced. Metadata such as `last4`
@@ -336,7 +338,10 @@ export function createListSecretsHandler() {
       const { scopeId } = await resolveScopeId(event, secret.scope);
       const effective = resolved.get(secret.key) ?? NOT_RESOLVED;
       if (!effective.value) {
-        if (effective.lookupFailed) {
+        if (effective.cause instanceof AppSecretDecryptionError) {
+          base.status = "unreadable";
+          base.error = effective.cause.message;
+        } else if (effective.lookupFailed) {
           base.status = "unknown";
           base.error = "Could not read the credential store";
         }

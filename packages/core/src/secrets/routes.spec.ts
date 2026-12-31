@@ -1610,6 +1610,40 @@ describe("secrets routes", () => {
     ]);
   });
 
+  it("reports status unreadable, naming the key, when the saved value can't be decrypted", async () => {
+    const { AppSecretDecryptionError } = await import("./errors.js");
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "HUBSPOT_ACCESS_TOKEN",
+        label: "HubSpot",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: null,
+      lookupFailed: true,
+      cause: new AppSecretDecryptionError({
+        key: "HUBSPOT_ACCESS_TOKEN",
+        scope: "org",
+        scopeId: "org-1",
+      }),
+    });
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "HUBSPOT_ACCESS_TOKEN",
+        status: "unreadable",
+        error:
+          "HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again.",
+      }),
+    ]);
+  });
+
   it("includes org-scope ad-hoc rows, tagging Vault-synced ones and excluding registered keys", async () => {
     mockListRequiredSecrets.mockReturnValue([
       {

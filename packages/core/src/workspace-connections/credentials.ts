@@ -265,7 +265,6 @@ async function readCandidate(
     const credential = await resolveCredentialForScope(candidate.key, {
       ...ctx,
       scope: candidate.scope,
-      throwOnUnreadable: true,
     });
     if (credential) {
       return {

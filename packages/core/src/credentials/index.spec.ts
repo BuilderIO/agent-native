@@ -790,14 +790,17 @@ describe("credentials encryption at rest", () => {
     ]);
   });
 
-  it("returns undefined when the encryption key rotated (cannot decrypt)", async () => {
+  it("throws the unreadable-credential error when the encryption key rotated", async () => {
     process.env.SECRETS_ENCRYPTION_KEY = "key-A";
     const { saveCredential, resolveCredential } = await import("./index.js");
     await saveCredential("ROTATED", "v", { userEmail: "a@x.com" });
     process.env.SECRETS_ENCRYPTION_KEY = "key-B";
-    expect(
-      await resolveCredential("ROTATED", { userEmail: "a@x.com" }),
-    ).toBeUndefined();
+    await expect(
+      resolveCredential("ROTATED", { userEmail: "a@x.com" }),
+    ).rejects.toMatchObject({
+      errorCode: "app_secret_unreadable",
+      credential: "ROTATED",
+    });
   });
 
   it("round-trips through delete", async () => {

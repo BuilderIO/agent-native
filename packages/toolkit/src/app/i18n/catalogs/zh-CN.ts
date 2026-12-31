@@ -1322,6 +1322,7 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceVault": "Vault",
   "secrets.sourceWorkspace": "工作区",
   "secrets.statusUnavailable": "不可用",
+  "secrets.unreadable": "无法读取",
   "secrets.required": "必填",
   "secrets.searchKeys": "搜索密钥...",
   "secrets.usePersonalKey": "改用个人密钥",

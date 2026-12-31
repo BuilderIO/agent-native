@@ -1077,6 +1077,7 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceVault": "Vault",
   "secrets.sourceWorkspace": "Arbeitsbereich",
   "secrets.statusUnavailable": "Nicht verfügbar",
+  "secrets.unreadable": "Nicht lesbar",
   "secrets.required": "Erforderlich",
   "secrets.searchKeys": "Schlüssel suchen...",
   "secrets.usePersonalKey":

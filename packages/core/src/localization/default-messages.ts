@@ -312,6 +312,7 @@ const messages = {
     sourceWorkspace: "Workspace",
     sourceEnvironment: "Environment",
     statusUnavailable: "Unavailable",
+    unreadable: "Unreadable",
     managedInVault:
       "Managed in the workspace Vault. Every app in this workspace uses this value.",
     openVault: "Open Vault",

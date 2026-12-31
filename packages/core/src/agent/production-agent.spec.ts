@@ -19223,6 +19223,83 @@ describe("runAgentLoop", () => {
     });
   });
 
+  it("tells the model which credential is unreadable, with its code", async () => {
+    let streamCalls = 0;
+    const { AppSecretDecryptionError } = await import("../secrets/errors.js");
+    const run = vi.fn(async () => {
+      throw new AppSecretDecryptionError({
+        key: "HUBSPOT_ACCESS_TOKEN",
+        scope: "org",
+        scopeId: "org-1",
+      });
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        if (streamCalls > 1) {
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text" as const, text: "done" }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+          return;
+        }
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "call-1",
+              name: "get-meeting",
+              input: { id: "m_1" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: Array<{ type: string }> = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "get-meeting": { ...actionEntry({ readOnly: true }), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "tool_done",
+        tool: "get-meeting",
+        result:
+          "Error running get-meeting: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. (errorCode: app_secret_unreadable)",
+        errorCode: "app_secret_unreadable",
+      }),
+    );
+    expect(streamCalls).toBe(2);
+    expect(events.filter((event) => event.type === "text")).toContainEqual({
+      type: "text",
+      text: "done",
+    });
+  });
+
   it("omits fail()'s stand-in code, which tells the model nothing", async () => {
     let streamCalls = 0;
     const run = vi.fn(async () => {
