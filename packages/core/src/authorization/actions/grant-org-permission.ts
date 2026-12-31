@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { getDbExec } from "../../db/client.js";
 import { requireOrgMember } from "../../org/actions.js";
@@ -16,6 +16,7 @@ import {
 } from "../manifest.js";
 import { formatOpenFgaObject, formatOpenFgaSubject } from "../openfga-model.js";
 import { writeAuthzTuple } from "../postgres-provider.js";
+import { ensureAuthorizationTables } from "../store.js";
 import { syncOrgAppEntitlement } from "../sync.js";
 
 const grantSchema = z.object({
@@ -46,7 +47,10 @@ function resolveAppRoleMeta(
       resolved,
     );
     if (!roleDef) {
-      throw new Error(`Role "${roleInput}" is not declared by app "${appId}".`);
+      fail(`Role "${roleInput}" is not declared by app "${appId}".`, {
+        errorCode: "invalid_role",
+        statusCode: 400,
+      });
     }
     return {
       role: resolved,
@@ -62,7 +66,10 @@ function resolveAppRoleMeta(
       hasManifest: false,
     };
   }
-  throw new Error(`App "${appId}" does not declare role "${roleInput}".`);
+  fail(`App "${appId}" does not declare role "${roleInput}".`, {
+    errorCode: "invalid_role",
+    statusCode: 400,
+  });
 }
 
 export default defineAction({
@@ -88,8 +95,9 @@ export default defineAction({
       args.role,
     );
     if (!hasManifest && args.principalType !== "user") {
-      throw new Error(
+      fail(
         `App "${args.appId}" uses legacy roles and only supports user grants. Declare a defineAppPermissions manifest to grant roles to groups, organizations, or service principals.`,
+        { errorCode: "unsupported_principal_type", statusCode: 400 },
       );
     }
     const db = getDbExec();
@@ -108,8 +116,9 @@ export default defineAction({
         args: [caller.orgId, normalizedPrincipalId],
       });
       if (memberRes.rows.length === 0) {
-        throw new Error(
+        fail(
           `"${normalizedPrincipalId}" is not an active member of this organization.`,
+          { errorCode: "member_not_found", statusCode: 404 },
         );
       }
       subjectRef = formatOpenFgaSubject("user", normalizedPrincipalId);
@@ -123,8 +132,9 @@ export default defineAction({
         | { member_emails_json?: unknown }
         | undefined;
       if (!row) {
-        throw new Error(
+        fail(
           `Group "${normalizedPrincipalId}" was not found in this organization.`,
+          { errorCode: "group_not_found", statusCode: 404 },
         );
       }
       affectedMemberCount = 0;
@@ -143,9 +153,10 @@ export default defineAction({
       );
     } else if (args.principalType === "org") {
       if (normalizedPrincipalId !== caller.orgId) {
-        throw new Error(
-          "Organization-wide grants must target the active organization.",
-        );
+        fail("Organization-wide grants must target the active organization.", {
+          errorCode: "invalid_principal",
+          statusCode: 400,
+        });
       }
       const countRes = await db.execute({
         sql: `SELECT COUNT(*) AS cnt FROM org_members
@@ -161,43 +172,72 @@ export default defineAction({
         ? normalizedPrincipalId
         : `${caller.orgId}/${normalizedPrincipalId}`;
       if (!qualified.startsWith(`${caller.orgId}/`)) {
-        throw new Error(
+        fail(
           "Service principal grants must belong to the active organization.",
+          { errorCode: "invalid_principal", statusCode: 400 },
         );
       }
       normalizedPrincipalId = qualified;
       subjectRef = formatOpenFgaSubject("service_principal", qualified);
     }
 
+    await ensureAuthorizationTables();
     const existingEnt = await db.execute({
       sql: `SELECT 1 FROM org_app_entitlements WHERE org_id = ? AND app_id = ? LIMIT 1`,
       args: [caller.orgId, args.appId],
     });
     if (existingEnt.rows.length === 0) {
       const manifest = getRegisteredAppPermissions(args.appId);
+      const workspaceRowRes = await db.execute({
+        sql: `SELECT owner_email, org_enabled, visibility FROM workspace_apps WHERE id = ? AND org_id = ? LIMIT 1`,
+        args: [args.appId, caller.orgId],
+      });
+      const workspaceRow = workspaceRowRes.rows[0] as
+        | {
+            owner_email?: unknown;
+            org_enabled?: unknown;
+            visibility?: unknown;
+          }
+        | undefined;
+      const ownerEmail =
+        typeof workspaceRow?.owner_email === "string" &&
+        workspaceRow.owner_email.trim()
+          ? workspaceRow.owner_email.trim()
+          : caller.email;
+      const status: "active" | "disabled" =
+        workspaceRow &&
+        (workspaceRow.org_enabled === false || workspaceRow.org_enabled === 0)
+          ? "disabled"
+          : "active";
+      const accessMode: "restricted" | "all" = workspaceRow
+        ? workspaceRow.visibility === "org"
+          ? "all"
+          : "restricted"
+        : manifest?.catalog.defaultOrgAccess === "all-members"
+          ? "all"
+          : "restricted";
       await syncOrgAppEntitlement(caller.orgId, args.appId, {
-        ownerEmail: caller.email,
-        status: "active",
-        accessMode:
-          manifest?.catalog.defaultOrgAccess === "all-members"
-            ? "all"
-            : "restricted",
+        ownerEmail,
+        status,
+        accessMode,
         updatedBy: caller.email,
       });
     }
 
-    await writeAuthzTuple(
-      caller.orgId,
-      {
-        object: formatOpenFgaObject(
-          appTypeName(args.appId),
-          appObjectId(caller.orgId, args.appId),
-        ),
-        relation: appRoleRelation(role),
-        user: subjectRef,
-      },
-      { createdBy: caller.email },
-    );
+    if (hasManifest) {
+      await writeAuthzTuple(
+        caller.orgId,
+        {
+          object: formatOpenFgaObject(
+            appTypeName(args.appId),
+            appObjectId(caller.orgId, args.appId),
+          ),
+          relation: appRoleRelation(role),
+          user: subjectRef,
+        },
+        { createdBy: caller.email },
+      );
+    }
 
     if (args.principalType === "user") {
       await db.execute({

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { getRegisteredAppPermissions } from "../../authorization/manifest.js";
 import { syncOrgAppEntitlement } from "../../authorization/sync.js";
@@ -67,7 +67,10 @@ export default defineAction({
     const hasManifest = Boolean(getRegisteredAppPermissions(appId));
 
     if (!workspaceRow && !entitlementOwner && !isConfigured && !hasManifest) {
-      throw new Error("Workspace app not found.");
+      fail("Workspace app not found.", {
+        errorCode: "workspace_app_not_found",
+        statusCode: 404,
+      });
     }
 
     const ownerEmail =

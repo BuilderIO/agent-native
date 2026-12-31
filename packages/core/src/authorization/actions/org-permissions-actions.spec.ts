@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createTestPglite } from "../a2a/test-pglite.js";
-import { __resetStoreLedgerSnapshotForTests } from "../db/store-registry.js";
-import { invalidateMemberOrgCaches } from "../org/request-org-cache.js";
+import { createTestPglite } from "../../a2a/test-pglite.js";
+import { __resetStoreLedgerSnapshotForTests } from "../../db/store-registry.js";
+import { invalidateMemberOrgCaches } from "../../org/request-org-cache.js";
 import {
   clearRegisteredAppPermissionsForTests,
   defineAppPermissions,
-} from "./manifest.js";
+} from "../manifest.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
@@ -35,32 +35,32 @@ function makeExec() {
 
 let rawClient = makeExec();
 
-vi.mock("../db/client.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../db/client.js")>()),
+vi.mock("../../db/client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../db/client.js")>()),
   getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: <T>(fn: () => Promise<T>) => fn(),
 }));
 
-const { ensureAuthorizationTables } = await import("./store.js");
-const { invalidateAuthzCache } = await import("./postgres-provider.js");
-const { syncOrgMemberTuple, syncGroupMembers } = await import("./sync.js");
-const { applyInvitationAppRoles } = await import("../org/app-roles.js");
+const { ensureAuthorizationTables } = await import("../store.js");
+const { invalidateAuthzCache } = await import("../postgres-provider.js");
+const { syncOrgMemberTuple, syncGroupMembers } = await import("../sync.js");
+const { applyInvitationAppRoles } = await import("../../org/app-roles.js");
 const { checkWorkspaceAppAccessFromRows } =
-  await import("../org/workspace-app-access.js");
+  await import("../../org/workspace-app-access.js");
 const { default: listOrgPermissions } =
-  await import("./actions/list-org-permissions.js");
+  await import("./list-org-permissions.js");
 const { default: grantOrgPermission } =
-  await import("./actions/grant-org-permission.js");
+  await import("./grant-org-permission.js");
 const { default: revokeOrgPermission } =
-  await import("./actions/revoke-org-permission.js");
+  await import("./revoke-org-permission.js");
 const { default: setWorkspaceAppAccess } =
-  await import("../org/actions/set-workspace-app-access.js");
+  await import("../../org/actions/set-workspace-app-access.js");
 const { default: listWorkspaceAppAccess } =
-  await import("../org/actions/list-workspace-app-access.js");
+  await import("../../org/actions/list-workspace-app-access.js");
 const { default: explainAccess } =
-  await import("../org/actions/explain-access.js");
+  await import("../../org/actions/explain-access.js");
 
 const formsManifest = {
   appId: "forms",
@@ -309,7 +309,7 @@ describe("org permissions actions & safe defaults", () => {
   });
 
   it("preserves existing entitlement state on grant, enforces missing admins-only default, and restricts legacy apps to user grants", async () => {
-    const { defineAppRoles } = await import("../org/app-roles.js");
+    const { defineAppRoles } = await import("../../org/app-roles.js");
     const adminCtx = {
       caller: "frontend" as const,
       userEmail: "admin@a.com",
@@ -385,5 +385,88 @@ describe("org permissions actions & safe defaults", () => {
       roles: ["editor"],
       permissions: ["legacy.edit"],
     });
+
+    // Legacy user grant satisfies checkWorkspaceAppAccessFromRows without writing app_<id> tuples.
+    const legacyTuples = await rawClient.execute({
+      sql: `SELECT object_type FROM authz_tuples WHERE org_id = 'org-a' AND object_type = ?`,
+      args: [`app_${legacyAppId}`],
+    });
+    expect(legacyTuples.rows).toEqual([]);
+    expect(
+      await checkWorkspaceAppAccessFromRows(legacyAppId, {
+        email: "bob@a.com",
+        orgId: "org-a",
+      }),
+    ).toBe(true);
+    const revokedLegacy = await revokeOrgPermission.run(
+      {
+        appId: legacyAppId,
+        role: "editor",
+        principalType: "user",
+        principalId: "bob@a.com",
+      },
+      adminCtx,
+    );
+    expect(revokedLegacy.removed).toBe(true);
+
+    // Restricted entitlement overrides defaultOrgAccess: "all-members".
+    defineAppPermissions({
+      appId: "wiki_app",
+      label: "Wiki",
+      defaultOrgAccess: "all-members",
+      roles: { editor: { label: "Editor" } },
+    });
+    await setWorkspaceAppAccess.run(
+      { appId: "wiki_app", mode: "restricted" },
+      adminCtx,
+    );
+    expect(
+      await checkWorkspaceAppAccessFromRows("wiki_app", {
+        email: "bob@a.com",
+        orgId: "org-a",
+      }),
+    ).toBe(false);
+
+    // First grant derives initial entitlement from existing workspace_apps row.
+    await pglite.exec(`
+      INSERT INTO workspace_apps (id, org_id, owner_email, org_enabled, visibility, name, path, created_at, updated_at)
+      VALUES ('vault_admin', 'org-a', 'owner@a.com', FALSE, 'org', 'Vault', '/vault', 1, 1);
+    `);
+    await grantOrgPermission.run(
+      {
+        appId: "vault_admin",
+        role: "operator",
+        principalType: "user",
+        principalId: "bob@a.com",
+      },
+      adminCtx,
+    );
+    const seededEnt = await rawClient.execute({
+      sql: `SELECT owner_email, status, access_mode FROM org_app_entitlements WHERE org_id = 'org-a' AND app_id = 'vault_admin'`,
+      args: [],
+    });
+    expect(seededEnt.rows[0]).toEqual({
+      owner_email: "owner@a.com",
+      status: "disabled",
+      access_mode: "all",
+    });
+
+    // Missing-entitlement admins-only fallback denies disabled workspace_apps rows.
+    defineAppPermissions({
+      appId: "disabled_app",
+      label: "Disabled",
+      roles: { viewer: { label: "Viewer" } },
+    });
+    await pglite.exec(`
+      INSERT INTO workspace_apps (id, org_id, owner_email, org_enabled, visibility, name, path, created_at, updated_at)
+      VALUES ('disabled_app', 'org-a', 'admin@a.com', FALSE, 'private', 'Disabled', '/disabled', 1, 1);
+    `);
+    invalidateMemberOrgCaches();
+    expect(
+      await checkWorkspaceAppAccessFromRows("disabled_app", {
+        email: "admin@a.com",
+        orgId: "org-a",
+      }),
+    ).toBe(false);
   });
 });

@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   validateFederatedOrganizationMembershipForCurrentRequest: vi.fn(),
 }));
 
+// raw-sql-ok: test mock delegates query object to vitest spy
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({

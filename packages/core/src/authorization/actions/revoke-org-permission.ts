@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { getDbExec } from "../../db/client.js";
 import { requireOrgMember } from "../../org/actions.js";
@@ -35,7 +35,12 @@ const outputSchema = z.object({
 function resolveAppRoleMeta(
   appId: string,
   roleInput: string,
-): { role: string; roleLabel: string; allowOrgAdmins: boolean } {
+): {
+  role: string;
+  roleLabel: string;
+  allowOrgAdmins: boolean;
+  hasManifest: boolean;
+} {
   const manifest = getRegisteredAppPermissions(appId);
   if (manifest) {
     const resolved = manifest.catalog.legacyRoleAliases[roleInput] ?? roleInput;
@@ -43,12 +48,16 @@ function resolveAppRoleMeta(
       resolved,
     );
     if (!roleDef) {
-      throw new Error(`Role "${roleInput}" is not declared by app "${appId}".`);
+      fail(`Role "${roleInput}" is not declared by app "${appId}".`, {
+        errorCode: "invalid_role",
+        statusCode: 400,
+      });
     }
     return {
       role: resolved,
       roleLabel: roleDef.label,
       allowOrgAdmins: manifest.manifest.allowOrgAdmins,
+      hasManifest: true,
     };
   }
   const legacy = getRegisteredAppRoles(appId);
@@ -57,9 +66,13 @@ function resolveAppRoleMeta(
       role: roleInput,
       roleLabel: legacy.roleLabels?.[roleInput] ?? roleInput,
       allowOrgAdmins: false,
+      hasManifest: false,
     };
   }
-  throw new Error(`App "${appId}" does not declare role "${roleInput}".`);
+  fail(`App "${appId}" does not declare role "${roleInput}".`, {
+    errorCode: "invalid_role",
+    statusCode: 400,
+  });
 }
 
 export default defineAction({
@@ -80,7 +93,7 @@ export default defineAction({
   allowPersistentApproval: false,
   run: async (args, ctx) => {
     const caller = await requireOrgMember(ctx, true);
-    const { role, roleLabel, allowOrgAdmins } = resolveAppRoleMeta(
+    const { role, roleLabel, allowOrgAdmins, hasManifest } = resolveAppRoleMeta(
       args.appId,
       args.role,
     );
@@ -101,15 +114,33 @@ export default defineAction({
         !allowOrgAdmins &&
         normalizedPrincipalId === caller.email.toLowerCase()
       ) {
-        const holders = await listAuthzPrincipals(caller.orgId, {
-          object: objectRef,
-          relation,
-          subjectTypes: ["user"],
-        });
-        if (holders.length <= 1) {
-          throw new Error(
-            `Cannot revoke your own "${roleLabel}" role on "${args.appId}" because no other member holds it.`,
+        if (hasManifest) {
+          const holders = await listAuthzPrincipals(caller.orgId, {
+            object: objectRef,
+            relation,
+            subjectTypes: ["user"],
+          });
+          if (holders.length <= 1) {
+            fail(
+              `Cannot revoke your own "${roleLabel}" role on "${args.appId}" because no other member holds it.`,
+              { errorCode: "last_role_holder", statusCode: 409 },
+            );
+          }
+        } else {
+          const holderRows = await db.execute({
+            sql: `SELECT COUNT(*) AS cnt FROM app_member_roles
+                  WHERE org_id = ? AND app_id = ? AND role = ?`,
+            args: [caller.orgId, args.appId, role],
+          });
+          const count = Number(
+            (holderRows.rows[0] as { cnt?: unknown } | undefined)?.cnt ?? 0,
           );
+          if (count <= 1) {
+            fail(
+              `Cannot revoke your own "${roleLabel}" role on "${args.appId}" because no other member holds it.`,
+              { errorCode: "last_role_holder", statusCode: 409 },
+            );
+          }
         }
       }
       subjectRef = formatOpenFgaSubject("user", normalizedPrincipalId);
@@ -138,8 +169,9 @@ export default defineAction({
       );
     } else if (args.principalType === "org") {
       if (normalizedPrincipalId !== caller.orgId) {
-        throw new Error(
+        fail(
           "Organization-wide revocations must target the active organization.",
+          { errorCode: "invalid_principal", statusCode: 400 },
         );
       }
       const countRes = await db.execute({
@@ -159,18 +191,25 @@ export default defineAction({
       subjectRef = formatOpenFgaSubject("service_principal", qualified);
     }
 
-    const deleted = await deleteAuthzTuple(caller.orgId, {
-      object: objectRef,
-      relation,
-      user: subjectRef,
-    });
+    let removed = false;
+    if (hasManifest) {
+      const deleted = await deleteAuthzTuple(caller.orgId, {
+        object: objectRef,
+        relation,
+        user: subjectRef,
+      });
+      removed = deleted > 0;
+    }
 
     if (args.principalType === "user") {
-      await db.execute({
+      const legacyDeleted = await db.execute({
         sql: `DELETE FROM app_member_roles
               WHERE org_id = ? AND app_id = ? AND LOWER(email) = ? AND role = ?`,
         args: [caller.orgId, args.appId, normalizedPrincipalId, role],
       });
+      if (!hasManifest) {
+        removed = legacyDeleted.rowsAffected > 0;
+      }
     }
 
     invalidateMemberOrgCaches();
@@ -182,7 +221,7 @@ export default defineAction({
       principalType: args.principalType,
       principalId: normalizedPrincipalId,
       affectedMemberCount,
-      removed: deleted > 0,
+      removed,
     };
   },
 });
