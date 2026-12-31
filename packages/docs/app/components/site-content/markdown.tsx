@@ -1,6 +1,13 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { marked, type Token, type Tokens } from "marked";
-import { Fragment, useEffect, useRef, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router";
 
 import { TemplateLandingFaq } from "../template-landing";
@@ -13,6 +20,7 @@ import {
 } from "../ui/dialog";
 import { usePrefersReducedMotion } from "../use-prefers-reduced-motion";
 import { CodeBlock } from "../website-redesign/ds/code-block";
+import { TabItem } from "../website-redesign/ds/tab-item";
 import { siteContentHref, safeHref, type Article } from "./public-content";
 import { SiteContentCallout, CopyControl } from "./shared";
 
@@ -109,6 +117,10 @@ function inline(tokens: Token[] | undefined, locale: unknown): ReactNode {
         const label = inline(token.tokens, locale);
         node = !href ? (
           label
+        ) : href.startsWith("/videos/") && href.endsWith(".zip") ? (
+          <a href={href} download>
+            {label}
+          </a>
         ) : href.startsWith("/") && !href.startsWith("//") ? (
           <Link to={siteContentHref(href, locale)}>{label}</Link>
         ) : (
@@ -230,15 +242,86 @@ function stepsAfter(tokens: Token[], index: number) {
   return steps;
 }
 
+// Consecutive chart images use their Markdown titles as tab labels.
+// A second label ("Soft brush / Optimized") adds a second selector.
+function ArticleChart({ images }: { images: Tokens.Image[] }) {
+  const id = useId();
+  const panels = images.map((image) => ({
+    image,
+    labels: images.length > 1 ? (image.title?.split(" / ") ?? []) : [],
+  }));
+  const [selected, setSelected] = useState(0);
+  const active = panels.at(selected);
+  if (!active) throw new Error("Missing article chart panel");
+  const { image, labels } = active;
+  return (
+    <figure className="not-prose my-8 overflow-hidden rounded-xl">
+      {labels.map((label, axis) => (
+        <div
+          key={axis}
+          role="tablist"
+          aria-label={label}
+          className="flex flex-wrap border-b border-[var(--b-border-default)] max-sm:grid-cols-2 max-sm:has-[button:nth-child(4)]:grid max-sm:[&>button]:grow max-sm:[&>button]:px-2"
+        >
+          {panels.map((panel, index) => {
+            if (
+              labels.some((value, i) => i !== axis && panel.labels[i] !== value)
+            )
+              return null;
+            return (
+              <TabItem
+                key={panel.labels[axis]}
+                id={id + "-" + axis + "-" + index}
+                controls={id}
+                active={index === selected}
+                onClick={() => setSelected(index)}
+              >
+                {panel.labels[axis]}
+              </TabItem>
+            );
+          })}
+        </div>
+      ))}
+      <div
+        id={id}
+        role={labels.length ? "tabpanel" : undefined}
+        aria-labelledby={
+          labels.length
+            ? labels
+                .map((_, axis) => id + "-" + axis + "-" + selected)
+                .join(" ")
+            : undefined
+        }
+      >
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcSet={image.href.replace(/-wide\.png$/, "-mobile.png")}
+          />
+          <img
+            src={image.href}
+            alt={image.text}
+            className="block w-full"
+            decoding="async"
+            loading="lazy"
+          />
+        </picture>
+      </div>
+    </figure>
+  );
+}
+
 // A linked poster remains usable in the article’s plain Markdown feed.
 function ArticleVideo({
   src,
   poster,
   alt,
+  autoplay,
 }: {
   src: string;
   poster: string;
   alt: string;
+  autoplay: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { current, autoplayStopped } = usePrefersReducedMotion(ref);
@@ -253,7 +336,7 @@ function ArticleVideo({
       return;
     const observer = new IntersectionObserver((entries) => {
       if (entries.at(0)?.isIntersecting) {
-        // Browsers may decline autoplay. The native play control stays available.
+        // Browsers may decline autoplay and leave the poster in place.
         void video.play().catch(() => {});
       } else {
         video.pause();
@@ -272,7 +355,8 @@ function ArticleVideo({
       muted
       playsInline
       loop
-      controls
+      controls={!autoplay}
+      autoPlay={autoplay && current === false && !autoplayStopped}
       preload="none"
     />
   );
@@ -350,6 +434,17 @@ export function MarkdownBlocks({
             const only = token.tokens?.filter(
               (child) => !(child.type === "text" && !child.raw.trim()),
             );
+            if (
+              only?.length &&
+              only.every(
+                (child): child is Tokens.Image =>
+                  child.type === "image" &&
+                  /^\/videos\/[a-z0-9/-]+-wide\.png$/.test(child.href),
+              )
+            ) {
+              node = <ArticleChart key={token.raw} images={only} />;
+              break;
+            }
             const first = only?.length === 1 ? only[0] : undefined;
             if (first?.type === "link" && first.tokens?.length === 1) {
               const poster = first.tokens.at(0);
@@ -365,6 +460,7 @@ export function MarkdownBlocks({
                     src={src}
                     poster={poster.href}
                     alt={poster.text}
+                    autoplay={first.title === "autoplay"}
                   />
                 );
                 break;
@@ -394,17 +490,36 @@ export function MarkdownBlocks({
               />
             );
             break;
-          case "blockquote":
+          // A quoted level-four heading introduces a collapsible note.
+          case "blockquote": {
+            const children = requiredTokens(token.tokens);
+            const title = children.at(0);
+            if (title?.type === "heading" && title.depth === 4) {
+              node = (
+                <details className="my-8 border-y border-[var(--b-border-default)]">
+                  <summary className="cursor-pointer py-5 text-xl font-medium">
+                    {inline(title.tokens, locale)}
+                  </summary>
+                  <MarkdownBlocks
+                    tokens={children.slice(1)}
+                    article={article}
+                    headingIds={headingIds}
+                  />
+                </details>
+              );
+              break;
+            }
             node = (
               <blockquote>
                 <MarkdownBlocks
-                  tokens={requiredTokens(token.tokens)}
+                  tokens={children}
                   article={article}
                   headingIds={headingIds}
                 />
               </blockquote>
             );
             break;
+          }
           case "list": {
             const List = token.ordered ? "ol" : "ul";
             node = (
