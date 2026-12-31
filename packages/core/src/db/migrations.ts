@@ -119,7 +119,10 @@ export function isPermissionError(err: unknown): boolean {
 function isMissingRelationError(err: unknown): boolean {
   const e = err as { code?: string; message?: string } | undefined;
   return (
-    e?.code === "42P01" || /relation .* does not exist/i.test(e?.message ?? "")
+    e?.code === "42P01" ||
+    e?.code === "3F000" ||
+    /relation .* does not exist/i.test(e?.message ?? "") ||
+    /schema .* does not exist/i.test(e?.message ?? "")
   );
 }
 
