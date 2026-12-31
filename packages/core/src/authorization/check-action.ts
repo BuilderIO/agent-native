@@ -30,12 +30,17 @@ import {
 import {
   appObjectId,
   appPermissionRelation,
+  appRoleRelation,
   appTypeName,
   getCompiledWorkspaceAuthorizationModel,
   getRegisteredAppPermissions,
 } from "./manifest.js";
 import { formatOpenFgaObject, formatOpenFgaSubject } from "./openfga-model.js";
-import { checkAuthz, readOrgAuthzTuples } from "./postgres-provider.js";
+import {
+  batchCheckAuthz,
+  checkAuthz,
+  readOrgAuthzTuples,
+} from "./postgres-provider.js";
 
 export type ActionAccessScope =
   | "public"
@@ -190,6 +195,12 @@ export async function checkAction(
   if (!config) return { allowed: true, reason: "No action access policy." };
 
   if (config.scope === "public") {
+    if (config.permission || config.resource) {
+      return deny(
+        "Public actions cannot declare permission or resource requirements.",
+        "invalid_policy",
+      );
+    }
     return { allowed: true, reason: "Public action." };
   }
 
@@ -321,6 +332,17 @@ export async function checkAction(
   let modelId: string | undefined;
   let trace: string[] | undefined;
 
+  if (isOwnerBypass && permission && identity.orgId) {
+    const orgMembership = await getMembership();
+    if (!orgMembership.isMember) {
+      return deny(
+        "The caller is not an active member of this organization.",
+        "org_membership",
+        { appId, permission, approver: "org_admin" },
+      );
+    }
+  }
+
   if (permission && !isOwnerBypass) {
     if (!identity.orgId || !identity.userEmail) {
       return deny(
@@ -369,35 +391,92 @@ export async function checkAction(
         ) {
           trace = ["org_admin_role"];
         } else {
-          const check = await checkAuthz(
+          const overrides = await getAppPermissionOverrides(
+            appRefId,
             identity.orgId,
-            {
-              user: subjectRefForIdentity(identity.userEmail, identity.orgId),
-              relation: appPermissionRelation(permission),
-              object: formatOpenFgaObject(
-                appTypeName(appRefId),
-                appObjectId(identity.orgId, appRefId),
-              ),
-            },
-            { model: compiled.model },
           );
-          trace = check.trace;
-          const deniedByDelegationCap =
-            isDelegatedA2A &&
-            check.trace.some((step) => step.includes("#admin via "));
-          if (!check.allowed || deniedByDelegationCap) {
-            return deny(
-              `Requires the ${permission} permission in ${appRefId}.`,
-              "app_permission",
-              {
-                appId,
-                permission,
-                approver: "org_admin",
-                provider,
-                modelId,
-                trace: check.trace,
-              },
+          const overrideRoles = new Map(Object.entries(overrides)).get(
+            permission,
+          );
+          const subjectRef = subjectRefForIdentity(
+            identity.userEmail,
+            identity.orgId,
+          );
+          if (overrideRoles !== undefined) {
+            if (overrideRoles.length === 0) {
+              return deny(
+                `Requires the ${permission} permission in ${appRefId}.`,
+                "app_permission",
+                {
+                  appId,
+                  permission,
+                  approver: "org_admin",
+                  provider,
+                  modelId,
+                  trace: ["permission_override_empty"],
+                },
+              );
+            }
+            const results = await batchCheckAuthz(
+              identity.orgId,
+              overrideRoles.map((role) => ({
+                user: subjectRef,
+                relation: appRoleRelation(role),
+                object: targetAppObject,
+              })),
+              { model: compiled.model },
             );
+            const matched = results.find(
+              (r) =>
+                r.allowed &&
+                !(
+                  isDelegatedA2A &&
+                  r.trace.some((step) => step.includes("#admin via "))
+                ),
+            );
+            trace = matched?.trace ?? results.flatMap((r) => r.trace);
+            if (!matched) {
+              return deny(
+                `Requires the ${permission} permission in ${appRefId}.`,
+                "app_permission",
+                {
+                  appId,
+                  permission,
+                  approver: "org_admin",
+                  provider,
+                  modelId,
+                  trace,
+                },
+              );
+            }
+          } else {
+            const check = await checkAuthz(
+              identity.orgId,
+              {
+                user: subjectRef,
+                relation: appPermissionRelation(permission),
+                object: targetAppObject,
+              },
+              { model: compiled.model },
+            );
+            trace = check.trace;
+            const deniedByDelegationCap =
+              isDelegatedA2A &&
+              check.trace.some((step) => step.includes("#admin via "));
+            if (!check.allowed || deniedByDelegationCap) {
+              return deny(
+                `Requires the ${permission} permission in ${appRefId}.`,
+                "app_permission",
+                {
+                  appId,
+                  permission,
+                  approver: "org_admin",
+                  provider,
+                  modelId,
+                  trace: check.trace,
+                },
+              );
+            }
           }
         }
       }

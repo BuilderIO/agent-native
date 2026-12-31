@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   resolveAccess: vi.fn(),
   readOrgAuthzTuples: vi.fn(),
   checkAuthz: vi.fn(),
+  batchCheckAuthz: vi.fn(),
   dbExecute: vi.fn(),
 }));
 
@@ -46,6 +47,7 @@ vi.mock("./postgres-provider.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./postgres-provider.js")>()),
   readOrgAuthzTuples: mocks.readOrgAuthzTuples,
   checkAuthz: mocks.checkAuthz,
+  batchCheckAuthz: mocks.batchCheckAuthz,
 }));
 
 import {
@@ -70,6 +72,7 @@ describe("checkAction", () => {
     mocks.validateFederated.mockResolvedValue({ active: true, role: "member" });
     mocks.readOrgAuthzTuples.mockResolvedValue([]);
     mocks.checkAuthz.mockResolvedValue({ allowed: false, trace: [] });
+    mocks.batchCheckAuthz.mockResolvedValue([]);
     mocks.dbExecute.mockResolvedValue({ rows: [] });
   });
 
@@ -265,7 +268,12 @@ describe("checkAction", () => {
         user: "org:acme",
       },
     ]);
-    mocks.dbExecute.mockResolvedValue({ rows: [{ role: "admin" }] });
+    mocks.dbExecute.mockImplementation(async (input: unknown) => {
+      const sql =
+        typeof input === "string" ? input : (input as { sql?: string }).sql;
+      if (sql?.includes("app_permission_overrides")) return { rows: [] };
+      return { rows: [{ role: "admin" }] };
+    });
     mocks.validateFederated.mockResolvedValue({ active: true, role: "admin" });
 
     // Direct org admin succeeds via allowOrgAdmins.
@@ -328,10 +336,16 @@ describe("checkAction", () => {
       { allowOrgAdmins: true, unassignedRole: "editor" },
     );
 
-    // Owner bypasses missing app role when both permission + resource are set.
+    // Owner bypasses missing app role when both permission + resource are set
+    // and caller is an active org member.
     mocks.resolveAccess.mockResolvedValueOnce({
       role: "owner",
       resource: { id: "f1", orgId: "acme" },
+    });
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [{ role: "member" }] });
+    mocks.validateFederated.mockResolvedValueOnce({
+      active: true,
+      role: "member",
     });
     await expect(
       checkAction(
@@ -472,5 +486,126 @@ describe("checkAction", () => {
       allowed: false,
       denialCode: "org_membership",
     });
+  });
+
+  it("rejects public scope with permission/resource, checks membership on owner bypass, and applies manifest permission overrides", async () => {
+    await expect(
+      checkAction(
+        { scope: "public", permission: "forms.edit" },
+        {},
+        { caller: "http" },
+      ),
+    ).resolves.toMatchObject({ allowed: false, denialCode: "invalid_policy" });
+
+    await expect(
+      checkAction(
+        {
+          scope: "public",
+          resource: { type: "form", idFrom: "id", level: "viewer" },
+        },
+        { id: "f1" },
+        { caller: "http" },
+      ),
+    ).resolves.toMatchObject({ allowed: false, denialCode: "invalid_policy" });
+
+    const appId = nextApp("override-forms");
+    defineAppPermissions({
+      appId,
+      label: "Override Forms",
+      allowOrgAdmins: false,
+      roles: {
+        editor: { label: "Editor" },
+        reviewer: { label: "Reviewer" },
+      },
+      permissions: {
+        "forms.edit": { roles: ["editor"], label: "Edit forms" },
+      },
+    });
+    mocks.readOrgAuthzTuples.mockResolvedValue([
+      {
+        object: `app_${appId}:acme/${appId}`,
+        relation: "org",
+        user: "org:acme",
+      },
+    ]);
+
+    // Revoked owner cannot bypass permission check.
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "owner",
+      resource: { id: "f1", orgId: "acme" },
+    });
+    mocks.dbExecute.mockResolvedValueOnce({ rows: [] });
+    await expect(
+      checkAction(
+        {
+          scope: "app",
+          permission: "forms.edit",
+          resource: { type: "form", idFrom: "id", level: "editor" },
+        },
+        { id: "f1" },
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "ex-owner@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "org_membership",
+    });
+
+    // Empty admin override denies manifest grant.
+    mocks.dbExecute
+      .mockResolvedValueOnce({ rows: [{ role: "member" }] })
+      .mockResolvedValueOnce({
+        rows: [{ permission: "forms.edit", roles_json: "[]" }],
+      });
+    mocks.validateFederated.mockResolvedValueOnce({
+      active: true,
+      role: "member",
+    });
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "editor@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({
+      allowed: false,
+      denialCode: "app_permission",
+      provider: "postgres-openfga",
+    });
+
+    // Non-empty admin override allows via batchCheckAuthz.
+    mocks.dbExecute
+      .mockResolvedValueOnce({ rows: [{ role: "member" }] })
+      .mockResolvedValueOnce({
+        rows: [{ permission: "forms.edit", roles_json: '["reviewer"]' }],
+      });
+    mocks.validateFederated.mockResolvedValueOnce({
+      active: true,
+      role: "member",
+    });
+    mocks.batchCheckAuthz.mockResolvedValueOnce([
+      { allowed: true, trace: ["role_reviewer"] },
+    ]);
+    await expect(
+      checkAction(
+        { scope: "app", permission: "forms.edit" },
+        {},
+        {
+          caller: "frontend",
+          appId,
+          userEmail: "rev@acme.com",
+          orgId: "acme",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
   });
 });
