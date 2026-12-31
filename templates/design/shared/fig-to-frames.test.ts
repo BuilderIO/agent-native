@@ -447,3 +447,38 @@ describe("layers outside a frame", () => {
     expect(rendered.skippedLayers).toEqual(["Photo"]);
   });
 });
+
+describe("which pictures an import uploads and reports", () => {
+  it("uploads only the pictures a screen paints", () => {
+    const decoded = decodedFig(
+      [frame(3, "Card", 0, "image-a")],
+      ["image-a", "unused"],
+    );
+
+    expect(renderFigImport(decoded).images.map((image) => image.hash)).toEqual([
+      "image-a",
+    ]);
+  });
+
+  it("reports only pictures the file does not hold as missing", () => {
+    const decoded = decodedFig(
+      [frame(3, "Card", 0, "too-large"), frame(4, "Other", 400, "absent")],
+      [],
+    );
+
+    expect(
+      renderFigImport(decoded, {
+        omittedImageHashes: new Set(["too-large"]),
+      }).unresolvedImageRefCount,
+    ).toBe(1);
+  });
+
+  it("names the screens when none fits", () => {
+    const decoded = decodedFig([frame(3, "Huge", 0)], []);
+    const { htmlBytes } = renderFigImport(decoded).frames[0]!;
+
+    expect(() =>
+      renderFigImport(decoded, { maxFrameHtmlBytes: htmlBytes - 1 }),
+    ).toThrow(/: Huge\./);
+  });
+});

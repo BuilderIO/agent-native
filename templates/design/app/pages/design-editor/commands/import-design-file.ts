@@ -163,11 +163,10 @@ function fidelityWarnings(
   }
   const skippedFrames = result.skippedFrames ?? [];
   if (skippedFrames.length) {
-    const names = formatList(skippedFrames.slice(0, 3));
     warnings.push(
       t("designEditor.import.figImportFramesSkippedWarning", {
         count: formatNumber(skippedFrames.length),
-        names: skippedFrames.length > 3 ? `${names}, …` : names,
+        names: formatList(skippedFrames),
       }),
     );
   }
