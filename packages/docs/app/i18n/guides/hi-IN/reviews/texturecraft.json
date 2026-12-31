@@ -105,8 +105,8 @@
       "t": "TextureCraft के बेकिंग मोड में धूसर रंग का कैमरा, बाईं ओर बेक किए जाने वाले मैप की सूची"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "यह ग्रेड TextureCraft के वेब संस्करण के लिए है, जिसे Get इंस्टॉल करता है। उसी Mac पर यह निर्माता के Mac ऐप से काफ़ी धीमा था। भारी काम के लिए निर्माता के Mac ऐप का इस्तेमाल करें। हमने उसी का समय Substance Painter के मुकाबले नापा था।"
+      "h": "d65fcad5808c",
+      "t": "यह ग्रेड TextureCraft के वेब संस्करण के लिए है, जिसे Get इंस्टॉल करता है। उसी Mac पर यह निर्माता के Mac ऐप से काफ़ी धीमा था। भारी काम के लिए निर्माता के Mac ऐप का इस्तेमाल करें। हमने उसी का समय Substance Painter के मुकाबले नापा था। Get से मिलने वाले TextureCraft को Linux पर 4096 ambient occlusion map बेक करने में लगभग 47 मिनट लगे; ArmorPaint को 2 सेकंड लगे।"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "इसने सभी 12 को खोलने से मना कर दिया। हमने वेब संस्करण में यह जाँच दोबारा नहीं की।"
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "हमने Mac पर TextureCraft 0.7.4 को Substance 3D Painter 12.2.1 के मुकाबले मापा। NVIDIA L4 ग्राफ़िक्स कार्ड वाले एक अलग Linux टेस्ट में इसकी तुलना ArmorPaint 1.1 और Material Maker 1.8 से की गई।"
+      "h": "8f70bb63d3f6",
+      "t": "हमने Mac पर TextureCraft 0.7.4 को Substance 3D Painter 12.2.1 के मुकाबले मापा। NVIDIA L4 ग्राफ़िक्स कार्ड वाले एक अलग Linux टेस्ट में इसके वेब संस्करण की तुलना ArmorPaint 1.1 और Material Maker 1.8 से की गई।"
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

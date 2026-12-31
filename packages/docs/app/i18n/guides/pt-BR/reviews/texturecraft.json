@@ -105,8 +105,8 @@
       "t": "A câmera em cinza no modo de baking do TextureCraft, com uma lista de mapas para gerar à esquerda"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "Esta nota é da versão web do TextureCraft, que é a que o Get instala. Ela foi muito mais lenta do que o aplicativo para Mac da desenvolvedora no mesmo Mac. Para trabalho pesado, use o aplicativo para Mac da desenvolvedora. Foi esse que cronometramos contra o Substance Painter."
+      "h": "d65fcad5808c",
+      "t": "Esta nota é da versão web do TextureCraft, que é a que o Get instala. Ela foi muito mais lenta do que o aplicativo para Mac da desenvolvedora no mesmo Mac. Para trabalho pesado, use o aplicativo para Mac da desenvolvedora. Foi esse que cronometramos contra o Substance Painter. O TextureCraft que vem pelo Get levou cerca de 47 minutos para gerar o mapa de oclusão de ambiente 4096 no Linux; o ArmorPaint levou 2 segundos."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "Ele rejeitou os 12. Não repetimos esse teste na edição web."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "Medimos o TextureCraft 0.7.4 contra o Substance 3D Painter 12.2.1 em um Mac. Um teste separado no Linux com uma placa de vídeo NVIDIA L4 o comparou com ArmorPaint 1.1 e Material Maker 1.8."
+      "h": "8f70bb63d3f6",
+      "t": "Medimos o TextureCraft 0.7.4 contra o Substance 3D Painter 12.2.1 em um Mac. Um teste separado no Linux com uma placa de vídeo NVIDIA L4 comparou sua edição web com ArmorPaint 1.1 e Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",

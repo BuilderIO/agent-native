@@ -4948,8 +4948,6 @@ const esES = {
       "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar.",
     retimingMonth:
       "Estamos volviendo a cronometrar cómo cambian de mes estos dos calendarios. Las notas de velocidad no han cambiado.",
-    retimingPainting:
-      "Estamos volviendo a cronometrar ArmorPaint frente a TextureCraft, así que las notas de velocidad de esa prueba pueden cambiar.",
     retimingSlides:
       "Estamos volviendo a cronometrar cómo estas tres apps de diapositivas abren presentaciones, sustituyen imágenes y exportan a PDF, así que sus notas de velocidad pueden cambiar.",
     mailAppsTimed:

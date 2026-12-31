@@ -105,8 +105,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac deutlich langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen."
+      "h": "d65fcad5808c",
+      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac deutlich langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen. Das TextureCraft, das Get installiert, brauchte unter Linux etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -141,8 +141,8 @@
       "t": "Alle 12 wurden abgelehnt. In der Web-Edition haben wir diesen Test nicht wiederholt."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "Wir haben TextureCraft 0.7.4 auf einem Mac gegen Substance 3D Painter 12.2.1 gemessen. In einem separaten Linux-Test mit einer NVIDIA-L4-Grafikkarte wurde es mit ArmorPaint 1.1 und Material Maker 1.8 verglichen."
+      "h": "8f70bb63d3f6",
+      "t": "Wir haben TextureCraft 0.7.4 auf einem Mac gegen Substance 3D Painter 12.2.1 gemessen. Ein separater Linux-Test mit einer NVIDIA-L4-Grafikkarte verglich seine Web-Version mit ArmorPaint 1.1 und Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",
