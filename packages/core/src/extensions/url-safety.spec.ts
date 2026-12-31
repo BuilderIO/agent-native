@@ -10,7 +10,72 @@ import {
   ssrfSafeFetch,
 } from "./url-safety.js";
 
+type DispatcherOptions = {
+  connect: {
+    lookup: (
+      hostname: string,
+      options: { all?: boolean },
+      callback: (
+        error: NodeJS.ErrnoException | null,
+        addresses: { address: string; family: number }[],
+      ) => void,
+    ) => void;
+  };
+};
+
 describe("createSsrfSafeDispatcher", () => {
+  it.each([
+    "::7f00:1",
+    "64:ff9b::a9fe:a9fe",
+    "64:ff9b:1:a9fe:a9:fe00::",
+    "2002:a9fe:a9fe::",
+  ])(
+    "blocks transition IPv6 addresses at connect time: %s",
+    async (address) => {
+      let dispatcherOptions: DispatcherOptions | undefined;
+      const connectLookup = vi.fn<DispatcherOptions["connect"]["lookup"]>(
+        (_hostname, _options, callback) =>
+          callback(null, [{ address, family: 6 }]),
+      );
+      class MockAgent {
+        dispatch = vi.fn();
+
+        constructor(options: DispatcherOptions) {
+          dispatcherOptions = options;
+        }
+      }
+      const Agent = vi.fn(MockAgent);
+      vi.doMock("@agent-native/core-undici", () => ({ Agent }));
+      vi.doMock("undici", () => ({ Agent }));
+      vi.doMock("node:dns", () => ({ lookup: connectLookup }));
+      vi.resetModules();
+
+      try {
+        const mod = await import("./url-safety.js");
+        await mod.createSsrfSafeDispatcher();
+        if (!dispatcherOptions) {
+          throw new Error("Dispatcher options were not captured.");
+        }
+        const callback = vi.fn();
+        dispatcherOptions.connect.lookup(
+          "attacker.example.com",
+          { all: true },
+          callback,
+        );
+
+        expect(callback).toHaveBeenCalledWith(
+          expect.objectContaining({ code: "EAI_BLOCKED" }),
+        );
+        expect(connectLookup).toHaveBeenCalledTimes(1);
+      } finally {
+        vi.doUnmock("@agent-native/core-undici");
+        vi.doUnmock("undici");
+        vi.doUnmock("node:dns");
+        vi.resetModules();
+      }
+    },
+  );
+
   it("loads the packaged server dispatcher instead of falling back to bare fetch", async () => {
     await expect(createSsrfSafeDispatcher()).resolves.toMatchObject({
       dispatch: expect.any(Function),
@@ -235,6 +300,10 @@ describe("isBlockedExtensionUrl", () => {
     "http://[ff00::1]/",
     "http://[::ffff:7f00:1]/",
     "http://[0:0:0:0:0:ffff:7f00:1]/",
+    "http://[::7f00:1]/",
+    "http://[64:ff9b::a9fe:a9fe]/",
+    "http://[64:ff9b:1:a9fe:a9:fe00::]/",
+    "http://[2002:a9fe:a9fe::]/",
     "https://127.0.0.1.nip.io/",
     "https://169.254.169.254.nip.io/",
     "http://metadata.google.internal/",
@@ -245,12 +314,39 @@ describe("isBlockedExtensionUrl", () => {
   it("allows ordinary public HTTP origins", () => {
     expect(isBlockedExtensionUrl("https://93.184.216.34/api")).toBe(false);
     expect(isBlockedExtensionUrl("https://example.com/api")).toBe(false);
+    expect(isBlockedExtensionUrl("https://[2606:4700:4700::1111]/")).toBe(
+      false,
+    );
     expect(isBlockedExtensionUrl("http://192.0.1.1/")).toBe(false);
     expect(isBlockedExtensionUrl("https://fc.example.com/")).toBe(false);
   });
 });
 
 describe("isBlockedExtensionUrlWithDns (DNS rebinding guard)", () => {
+  it.each([
+    "::7f00:1",
+    "64:ff9b::a9fe:a9fe",
+    "64:ff9b:1:a9fe:a9:fe00::",
+    "2002:a9fe:a9fe::",
+  ])(
+    "blocks a public hostname resolving to transition IPv6 %s",
+    async (address) => {
+      vi.doMock("node:dns/promises", () => ({
+        lookup: async () => [{ address, family: 6 }],
+      }));
+      vi.resetModules();
+      try {
+        const mod = await import("./url-safety.js");
+        await expect(
+          mod.isBlockedExtensionUrlWithDns("https://attacker.example.com/"),
+        ).resolves.toBe(true);
+      } finally {
+        vi.doUnmock("node:dns/promises");
+        vi.resetModules();
+      }
+    },
+  );
+
   it("blocks a public hostname that resolves to a private IP", async () => {
     vi.doMock("node:dns/promises", () => ({
       lookup: async () => [{ address: "169.254.169.254", family: 4 }],
@@ -318,6 +414,34 @@ describe("ssrfSafeFetch per-hop policies", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it.each([
+    "http://[::7f00:1]/",
+    "http://[64:ff9b::a9fe:a9fe]/",
+    "http://[64:ff9b:1:a9fe:a9:fe00::]/",
+    "http://[2002:a9fe:a9fe::]/",
+  ])(
+    "rejects private transition IPv6 targets before fetch: %s",
+    async (url) => {
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(ssrfSafeFetch(url)).rejects.toThrow(
+        /SSRF blocked: refusing to fetch private\/internal address/,
+      );
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("allows a normal public IPv6 URL through the SSRF guard", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("ok"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      ssrfSafeFetch("https://[2606:4700:4700::1111]/"),
+    ).resolves.toMatchObject({ status: 200 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("rejects a non-HTTPS initial URL before any request is sent", async () => {
