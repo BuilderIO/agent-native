@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   getTranscriptSeekMs,
+  isNoSpeechTranscriptFailure,
   mergeTranscriptSegmentsForDisplay,
   TranscriptPanel,
 } from "./transcript-panel";
@@ -154,6 +155,32 @@ describe("TranscriptPanel no-audio failures", () => {
     });
 
     expect(container.querySelector(".text-destructive")).not.toBeNull();
+  });
+
+  it("treats silent and no-audio-stream messages as neutral no-speech states for creators", () => {
+    for (const reason of [
+      "The saved media has no audio stream, so there was nothing to transcribe.",
+      "No speech was detected because this recording has no audio track.",
+      "No speech was detected because the recording audio is silent.",
+    ]) {
+      expect(isNoSpeechTranscriptFailure(reason)).toBe(true);
+      act(() => {
+        root.render(
+          <TranscriptPanel
+            segments={[]}
+            currentMs={0}
+            onSeek={vi.fn()}
+            status="failed"
+            failureReason={reason}
+            audience="creator"
+          />,
+        );
+      });
+      expect(container.textContent).toContain(
+        "transcriptPanel.noSpeechDetected",
+      );
+      expect(container.querySelector(".text-destructive")).toBeNull();
+    }
   });
 
   it("says a transcript whose saved lines can't be read couldn't be read, not that there is none", () => {

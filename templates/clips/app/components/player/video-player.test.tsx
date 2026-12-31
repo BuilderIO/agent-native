@@ -970,6 +970,36 @@ describe("VideoPlayer playback", () => {
     expect(controls.className).not.toContain("pointer-events-none");
   });
 
+  it("ignores stalled events when future frames are already buffered", () => {
+    const video = getVideo();
+    Object.defineProperty(video, "paused", {
+      value: false,
+      configurable: true,
+    });
+    Object.defineProperty(video, "readyState", {
+      value: 4,
+      configurable: true,
+    });
+
+    act(() => {
+      video.dispatchEvent(new Event("playing"));
+      video.dispatchEvent(new Event("stalled"));
+    });
+
+    expect(container.textContent).not.toContain("Buffering");
+
+    Object.defineProperty(video, "readyState", {
+      value: 2,
+      configurable: true,
+    });
+
+    act(() => {
+      video.dispatchEvent(new Event("stalled"));
+    });
+
+    expect(container.textContent).toContain("Buffering");
+  });
+
   it.each(["AbortError", "NotAllowedError"])(
     "keeps %s play rejections as retryable non-errors",
     async (name) => {
