@@ -473,7 +473,11 @@ describe("exportMp4 progress", () => {
         durationMs: 20_000,
         videoFormat: "mp4",
       },
-      { trimStartMs: 1_000, trimEndMs: 15_000 },
+      {
+        version: 1,
+        trims: [{ startMs: 0, endMs: 1_000 }],
+        blurs: [],
+      },
     );
 
     const presetIndex = lastExecArgs.indexOf("-preset");
