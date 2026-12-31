@@ -770,4 +770,65 @@ describe("invokeAgent", () => {
       },
     ]);
   });
+
+  it("forwards optional auth and call settings through invokeAgent", async () => {
+    const callAgent = vi.fn(async (_url, _prompt, opts) => {
+      opts?.onUpdate?.({ id: "task-99" });
+      return "done";
+    });
+    const rt = runtime({ callAgent });
+
+    const withOptions = await invokeAgent({
+      target: "https://content.agent-native.com",
+      prompt: "Run task",
+      apiKey: "caller-key",
+      userEmail: "alice@example.test",
+      orgDomain: "example.test",
+      orgSecret: "org-secret",
+      contextId: "ctx-1",
+      async: true,
+      timeoutMs: 1234,
+      pollIntervalMs: 56,
+      correlation: { runId: "run-1" } as never,
+      idempotencyKey: "idem-1",
+      cardUrl: "https://content.agent-native.com/.well-known/agent.json",
+      runtime: rt,
+    });
+
+    expect(withOptions.taskId).toBe("task-99");
+    expect(callAgent).toHaveBeenLastCalledWith(
+      "https://content.agent-native.com",
+      expect.stringContaining("Run task"),
+      expect.objectContaining({
+        apiKey: "caller-key",
+        userEmail: "alice@example.test",
+        orgDomain: "example.test",
+        orgSecret: "org-secret",
+        contextId: "ctx-1",
+        async: true,
+        timeoutMs: 1234,
+        pollIntervalMs: 56,
+        correlation: { runId: "run-1" },
+        idempotencyKey: "idem-1",
+        cardUrl: "https://content.agent-native.com/.well-known/agent.json",
+      }),
+    );
+
+    await invokeAgent({
+      target: "https://content.agent-native.com",
+      prompt: "Minimal task",
+      runtime: rt,
+    });
+    const minimalOpts = callAgent.mock.calls[1]?.[2] as Record<string, unknown>;
+    expect(minimalOpts).not.toHaveProperty("apiKey");
+    expect(minimalOpts).not.toHaveProperty("userEmail");
+    expect(minimalOpts).not.toHaveProperty("orgDomain");
+    expect(minimalOpts).not.toHaveProperty("orgSecret");
+    expect(minimalOpts).not.toHaveProperty("contextId");
+    expect(minimalOpts).not.toHaveProperty("async");
+    expect(minimalOpts).not.toHaveProperty("timeoutMs");
+    expect(minimalOpts).not.toHaveProperty("pollIntervalMs");
+    expect(minimalOpts).not.toHaveProperty("correlation");
+    expect(minimalOpts).not.toHaveProperty("idempotencyKey");
+  });
 });
