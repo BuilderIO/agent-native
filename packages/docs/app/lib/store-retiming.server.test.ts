@@ -53,10 +53,9 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("capcut")).toEqual({});
     // oracle-change: The December 30 retiming of the three image compressors is published.
     expect(noted("tinypng")).toEqual({});
+    // oracle-change: The December 31 rerun of Google Calendar and Thunderbird is published, so only the separate Agent-Native Calendar test keeps a note.
     expect(noted("google-calendar")).toEqual({
-      "Google Calendar": "month",
       "Agent-Native Calendar": "retest",
-      Thunderbird: "month",
     });
     // oracle-change: The audio test and the vector drawing test are being timed again.
     expect(noted("audition")).toEqual(
@@ -102,7 +101,8 @@ describe("notes on speed tests we’re timing again", () => {
   });
 
   it("says each note once under the table’s text edition", () => {
-    for (const [slug, key] of [["google-calendar", "month"]] as const) {
+    // oracle-change: The month-switching note is gone, so the photo apps’ note stands in.
+    for (const [slug, key] of [["google-photos", "photos"]] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
