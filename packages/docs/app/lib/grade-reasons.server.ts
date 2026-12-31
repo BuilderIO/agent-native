@@ -1,6 +1,12 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
 import enUS from "../i18n/en-US";
 
+const meetingNotesSpeed = {
+  sentence:
+    "Only launch met the one-second threshold. We need three qualifying tasks to grade speed.",
+  status: "Not graded",
+} as const;
+
 // Only the entries for the current page travel to the browser.
 export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
@@ -403,11 +409,7 @@ export const gradeReasons: Partial<
           "We couldn’t find a way to import Granola notes into Meetily.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
-        status: "Not tested",
-      },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Meetily, too few for a grade.",
@@ -419,11 +421,7 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested Anarlog with a real Granola export.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
-        status: "Not tested",
-      },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Anarlog, too few for a grade.",
@@ -435,11 +433,7 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested Yogurt with a real Granola export.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
-        status: "Not tested",
-      },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Yogurt, too few for a grade.",

@@ -1150,6 +1150,13 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
+      expect(grades).toHaveLength(3);
+      for (const grade of grades) expect(grade.cells[2]?.value).toBeNull();
+      assert.include(html, "Only launch took a median of at least one second");
+      assert.include(html, "while the notice was visible");
+      for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
+        assert.include(html, time + " seconds");
+      }
       for (const source of [
         "/issues/448",
         "/issues/444",
@@ -1514,6 +1521,12 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+    if (slug === "granola") {
+      expect(html).toContain("Nur beim Start erreichte der Median");
+      for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
+        expect(html).toContain(time + " Sekunden");
+      }
+    }
   },
 );
 

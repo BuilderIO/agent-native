@@ -442,8 +442,8 @@
       "t": "**Commencez par Meetily si vous avez surtout besoin de savoir qui fait quoi et pour quand.** Son premier résumé avait chaque tâche et chaque échéance justes à chaque fois, et il ne nécessite ni compte ni second programme. Il a aussi ajouté des détails que personne n'avait dits.\n\n**Choisissez Yogurt si vous voulez voir qui a dit quoi**, charger d'anciens enregistrements ou importer votre historique Granola. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel, et deux de ses trois résumés en direct ont commis une erreur sur une personne ou une date.\n\n**Choisissez Anarlog pour modifier une transcription existante.** Pour les résumés locaux sur Mac, essayez Meetily ou Yogurt.\n\n**Restez avec Granola si vous prenez des notes sur votre téléphone** ou les partagez avec une équipe. Aucune de ces trois applications n'a d'application téléphonique aussi facile à installer."
     },
     "cmp:granola:method": {
-      "h": "54d2a55fc787",
-      "t": "Nous avons inventé un bref appel de projet entre deux personnes, Maya et Jon, et nous l'avons joué avec des voix de synthèse. Jon déplace une échéance et Maya confie une tâche à Sam, donc une app doit suivre deux changements. Les trois applications ont d'abord entendu Jon comme « John ». Nous avons accepté les deux orthographes.\n\nSous Linux, Meetily 0.5.1, Anarlog 2.0.22 et Yogurt 0.3.126 ont chacun enregistré l'appel en direct trois fois, internet coupé. Nous avons exécuté l'AppImage Linux officielle de Yogurt fournie par l'éditeur. Meetily a rédigé ses résumés avec Qwen 3.5 4B, et Yogurt avec GPT-OSS 20B. Pour Anarlog, nous avons utilisé Whisper Small pour la transcription et essayé deux modèles Ollama pour le résumé, Llama 3.2 et Qwen 3.5 4B. Qwen avait besoin d'une limite de texte plus longue, et nous avions corrigé l'une de ses trois transcriptions avant cet essai.\n\nSur un Mac, Meetily et Yogurt ont chacun transformé un enregistrement téléversé du même appel en notes, avec des voix différentes. Yogurt a résumé son fichier trois fois avec Gemma 4 E4B, et Meetily a résumé le sien une fois avec Qwen 3.5 4B. Il s'agissait de téléversements et non d'appels en direct, donc ne lisez pas les résultats comme un classement et ne les comparez pas à ceux sous Linux. Lors d'un test séparé sur Mac, Anarlog a transcrit un fichier WAV depuis son menu Téléverser un fichier audio. Nous n'avons pas testé de résumé pour ce fichier.\n\nPour le transfert depuis Granola, nous avons créé des fichiers CSV au format lu par Yogurt et nous les avons importés dans Yogurt 0.3.126 et Anarlog 2.0.22 sur un Mac Apple silicon. Chaque app a reçu dix réunions inventées à chacun des trois tours, et nous les avons toutes vérifiées après avoir rouvert l'app.\n\nYogurt a conservé le titre, la date, la note, le résumé et la transcription avec les intervenants pour les 30 réunions. Anarlog a conservé les notes, résumés et transcriptions des 30 réunions. La base de données a gardé les noms des intervenants, mais l’application Mac affichait uniquement « Speaker 1 ». Chaque réunion portait le nom du fichier et n’avait pas d’heure de début.\n\nL'export Markdown en ligne de commande d'Anarlog a conservé le texte des 30, mais pas les titres d'origine, les dates ni les noms des intervenants. Ces comptes ne modifient aucune note.\n\nLe paquet Linux de Meetily entrait en conflit avec un autre programme sur notre machine, nous l'avons donc décompressé manuellement.\n\nNous avons lu la documentation, le code public et les tarifs des éditeurs le 26 décembre 2026. Nos résultats concernant Granola proviennent de sa documentation. Les conditions de Granola interdisent les tests de performance. Nous n’avons donc pas chronométré Granola.\n\nLes citations proviennent de demandes d'assistance sur GitHub, où les gens écrivent surtout au sujet de problèmes. Nous ne les comptons pas comme des avis."
+      "h": "e96dbbb7d207",
+      "t": "Nous avons inventé un bref appel de projet entre deux personnes, Maya et Jon, et nous l'avons joué avec des voix de synthèse. Jon déplace une échéance et Maya confie une tâche à Sam, donc une app doit suivre deux changements. Les trois applications ont d'abord entendu Jon comme « John ». Nous avons accepté les deux orthographes.\n\nSous Linux, Meetily 0.5.1, Anarlog 2.0.22 et Yogurt 0.3.126 ont chacun enregistré l'appel en direct trois fois, internet coupé. Nous avons exécuté l'AppImage Linux officielle de Yogurt fournie par l'éditeur. Meetily a rédigé ses résumés avec Qwen 3.5 4B, et Yogurt avec GPT-OSS 20B. Pour Anarlog, nous avons utilisé Whisper Small pour la transcription et essayé deux modèles Ollama pour le résumé, Llama 3.2 et Qwen 3.5 4B. Qwen avait besoin d'une limite de texte plus longue, et nous avions corrigé l'une de ses trois transcriptions avant cet essai.\n\nSur un Mac, Meetily et Yogurt ont chacun transformé un enregistrement téléversé du même appel en notes, avec des voix différentes. Yogurt a résumé son fichier trois fois avec Gemma 4 E4B, et Meetily a résumé le sien une fois avec Qwen 3.5 4B. Il s'agissait de téléversements et non d'appels en direct, donc ne lisez pas les résultats comme un classement et ne les comparez pas à ceux sous Linux. Lors d'un test séparé sur Mac, Anarlog a transcrit un fichier WAV depuis son menu Téléverser un fichier audio. Nous n'avons pas testé de résumé pour ce fichier.\n\nSur un même Mac M2, nous avons installé Yogurt 0.3.127, Anarlog 2.0.23 et Meetily 0.5.1 depuis Agent-Native. Nous avons enregistré huit réunions fictives par application et inversé l’ordre des applications pour les deux dernières des cinq séries. Nous avons chronométré le retour à l’accueil à la réouverture de l’application après l’avoir quittée, l’accès à un passage depuis l’accueil et le délai entre le collage d’un titre et l’apparition d’un résultat unique. Le passage figurait dans une note pour Yogurt et Anarlog et dans une transcription pour Meetily. Le temps d’accès au passage inclut le déploiement du volet latéral de Meetily.\n\nDeux personnes ont examiné les captures vidéo séparément. Les temps indiqués sont des médianes. La liste d’Anarlog s’est stabilisée 0,86 seconde après le lancement. Un message invitant à ajouter un service de transcription a masqué une partie du champ de question et a disparu 5,16 secondes après le lancement. Nous avons retenu le délai de stabilisation de la liste, sans essayer de cliquer dessus pendant le message. Attendre sa disparition change l’ordre de démarrage. Dans Meetily, le passage était lisible après 0,42 seconde. Nous avons retenu 0,62 seconde, quand le texte a cessé de bouger et de foncer.\n\nSeul le démarrage a atteint une médiane d’au moins une seconde dans au moins une application, même en retirant chaque série à tour de rôle ou en changeant les points d’arrêt. Pour noter ou classer les applications par vitesse, il faut trois tâches de ce type. Nous avons écarté sans pénalité le début de l’enregistrement, la transcription et le résumé. Nous n’avons pas pu vérifier un indicateur d’enregistrement commun ni obtenir de transcriptions et de résumés comparables pour un appel de dix minutes. Anarlog a enregistré sans transcrire pendant ce test.\n\nPour le transfert depuis Granola, nous avons créé des fichiers CSV au format lu par Yogurt et nous les avons importés dans Yogurt 0.3.126 et Anarlog 2.0.22 sur un Mac Apple silicon. Chaque app a reçu dix réunions inventées à chacun des trois tours, et nous les avons toutes vérifiées après avoir rouvert l'app.\n\nYogurt a conservé le titre, la date, la note, le résumé et la transcription avec les intervenants pour les 30 réunions. Anarlog a conservé les notes, résumés et transcriptions des 30 réunions. La base de données a gardé les noms des intervenants, mais l’application Mac affichait uniquement « Speaker 1 ». Chaque réunion portait le nom du fichier et n’avait pas d’heure de début.\n\nL'export Markdown en ligne de commande d'Anarlog a conservé le texte des 30, mais pas les titres d'origine, les dates ni les noms des intervenants. Ces comptes ne modifient aucune note.\n\nLe paquet Linux de Meetily entrait en conflit avec un autre programme sur notre machine, nous l'avons donc décompressé manuellement.\n\nNous avons lu la documentation, le code public et les tarifs des éditeurs le 26 décembre 2026. Nos résultats concernant Granola proviennent de sa documentation. Les conditions de Granola interdisent les tests de performance. Nous n’avons donc pas chronométré Granola.\n\nLes citations proviennent de demandes d'assistance sur GitHub, où les gens écrivent surtout au sujet de problèmes. Nous ne les comptons pas comme des avis."
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -610,12 +610,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "Les trois applications ont utilisé le même modèle vocal, mais nous n’avons pas trouvé trois tâches que toutes savent faire et qui durent assez longtemps pour les comparer équitablement ; nous ne notons donc pas la vitesse."
+      "h": "144669eedbbb",
+      "t": "Seul le démarrage a atteint le seuil d’une seconde. Pour noter la vitesse, il faut que trois tâches atteignent ce seuil."
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/granola:Meetily:User feedback.s": {
       "h": "b682ca49e057",
@@ -634,12 +634,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "Les trois applications ont utilisé le même modèle vocal, mais nous n’avons pas trouvé trois tâches que toutes savent faire et qui durent assez longtemps pour les comparer équitablement ; nous ne notons donc pas la vitesse."
+      "h": "144669eedbbb",
+      "t": "Seul le démarrage a atteint le seuil d’une seconde. Pour noter la vitesse, il faut que trois tâches atteignent ce seuil."
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/granola:Anarlog:User feedback.s": {
       "h": "0c67c8a1c739",
@@ -658,12 +658,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "Les trois applications ont utilisé le même modèle vocal, mais nous n’avons pas trouvé trois tâches que toutes savent faire et qui durent assez longtemps pour les comparer équitablement ; nous ne notons donc pas la vitesse."
+      "h": "144669eedbbb",
+      "t": "Seul le démarrage a atteint le seuil d’une seconde. Pour noter la vitesse, il faut que trois tâches atteignent ce seuil."
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/granola:Yogurt:User feedback.s": {
       "h": "236ba2af042f",
