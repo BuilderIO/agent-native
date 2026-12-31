@@ -1,0 +1,155 @@
+diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
+index f9d732f..dbc1cc0 100644
+--- a/crates/ui-egui/src/header.rs
++++ b/crates/ui-egui/src/header.rs
+@@ -30,4 +30,25 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+         ui.ctx().send_viewport_cmd(egui::ViewportCommand::Maximized(!max));
+     }
++    // Keep every command reachable even when the tabs and quick actions alone exceed the viewport.
++    let mut strip = ui.new_child(egui::UiBuilder::new().max_rect(rect));
++    strip.set_clip_rect(ui.clip_rect().intersect(rect));
++    egui::ScrollArea::horizontal().id_salt("header").auto_shrink([false, false]).show(&mut strip, |ui| {
++        ui.set_min_height(rect.height());
++        let bounds = Rect::from_min_size(ui.max_rect().min, rect.size());
++        show_controls(app, ui, bounds);
++    });
++}
++
++const PITCH: f32 = 38.0;
++const ACTIONS: f32 = 7.0;
++const GAP: f32 = 12.0;
++
++fn cluster_width(workspace: f32, discord: f32) -> f32 {
++    ACTIONS * PITCH + workspace + 14.0 + discord
++}
++
++fn show_controls(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
++    let t = app.tokens;
++    let p = ui.painter().clone();
+     let mut x = rect.min.x + if app.integrated_titlebar { 104.0 } else { 14.0 };
+     // Home
+@@ -61,13 +82,25 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+         x += gw + 24.0;
+     }
++    let ws = crate::i18n::to_uppercase(crate::i18n::t(&app.ui.workspace));
++    let wg = p.layout_no_wrap(ws.clone(), Tokens::ui(11.0), t.text_dim);
++    let g = p.layout_no_wrap("Discord".to_string(), Tokens::ui(12.0), Color32::WHITE);
++    let w = g.size().x + 34.0;
++    let cluster = cluster_width(wg.size().x, w);
++    let right = rect.max.x - 14.0;
+     let mut left_end = x;
+     // In-window menus when there is no native menu bar.
+     if app.ui.show_menu_bar {
+-        let menu_rect = Rect::from_min_max(pos2(x + 6.0, rect.min.y + 7.0), pos2(x + 520.0, rect.max.y - 7.0));
++        let compact = x + 520.0 + GAP > right - cluster;
++        let menu_width = if compact { 36.0 } else { 520.0 };
++        let menu_rect = Rect::from_min_max(pos2(x + 6.0, rect.min.y + 7.0), pos2(x + menu_width, rect.max.y - 7.0));
+         let mut mu = ui.new_child(egui::UiBuilder::new().max_rect(menu_rect).layout(egui::Layout::left_to_right(egui::Align::Center)));
+         mu.style_mut().visuals.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
+         mu.style_mut().visuals.widgets.inactive.bg_stroke = Stroke::NONE;
+         mu.style_mut().visuals.override_text_color = Some(t.text_dim);
+-        crate::menus::menu_bar(app, &mut mu);
++        if !compact {
++            crate::menus::menu_bar(app, &mut mu);
++        } else {
++            crate::menus::compact_menu(app, &mut mu);
++        }
+         left_end = mu.min_rect().max.x;
+     }
+@@ -75,8 +108,10 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     let title = if app.session.is_dirty() { tlf!("{name} - Edited", name = app.session.project.name) } else { app.session.project.name.clone() };
+     // Right cluster: icons at ~38 pt pitch, then workspace name in caps.
+-    let mut rx = rect.max.x - 14.0;
++    let edge = right.max(left_end + GAP + cluster);
++    ui.set_min_width(edge + 14.0 - rect.min.x);
++    let mut rx = edge;
+     let mut btn = |ui: &mut egui::Ui, icon: Icon, id: &str, tip: &str, app: &mut FilmcraftApp| -> egui::Response {
+         let r = Rect::from_center_size(pos2(rx - 14.0, rect.center().y), vec2(28.0, 28.0));
+-        rx -= 38.0;
++        rx -= PITCH;
+         let resp = ui.interact(r, egui::Id::unique(("hdr", id)), Sense::click()).on_hover_text(tip);
+         app.auto.add(&format!("header.{id}"), r, tip);
+@@ -101,5 +136,5 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     }
+     // Quick Export: a popup with File Name & Location, a preset list and Export (Premiere 26)
+-    let qx = rect.max.x - 14.0 - 4.0 * 38.0; // the fifth button from the right
++    let qx = edge - 4.0 * PITCH; // the fifth button from the right
+     if btn(ui, Icon::Export, "quickExport", tl!("Quick Export"), app).clicked() {
+         app.ui.export.quick_open = !app.ui.export.quick_open;
+@@ -121,7 +156,5 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     let ws_resp = btn(ui, Icon::Workspaces, "workspaces", tl!("Workspaces"), app);
+     // workspace name (caps)
+-    let ws = crate::i18n::to_uppercase(crate::i18n::t(&app.ui.workspace));
+-    let wg = p.layout_no_wrap(ws.clone(), Tokens::ui(11.0), t.text_dim);
+-    let wr = Rect::from_min_size(pos2(rx - wg.size().x + 10.0, rect.center().y - 10.0), vec2(wg.size().x + 8.0, 20.0));
++    let wr = Rect::from_min_size(pos2(rx - wg.size().x, rect.center().y - 10.0), vec2(wg.size().x + 8.0, 20.0));
+     let wresp = ui.interact(wr, egui::Id::unique("hdr-ws-name"), Sense::click());
+     app.auto.add("header.workspaceName", wr, &ws);
+@@ -129,7 +162,4 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     // Community: a labelled Discord button, always one click away.
+     {
+-        let label = "Discord";
+-        let g = p.layout_no_wrap(label.to_string(), Tokens::ui(12.0), Color32::WHITE);
+-        let w = g.size().x + 34.0;
+         let r = Rect::from_min_size(pos2(wr.min.x - w - 14.0, rect.center().y - 12.0), vec2(w, 24.0));
+         let resp = ui.interact(r, egui::Id::unique("hdr-discord"), Sense::click()).on_hover_text(tl!("Join the ArtCraft Discord (discord.gg/artcraft)"));
+@@ -207,4 +237,31 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn header_menus_clear_quick_actions() {
++        for width in [540.0, 900.0, 1440.0] {
++            let mut app = crate::FilmcraftApp::new(filmcraft_engine::Session::default());
++            app.ui.show_menu_bar = true;
++            let mut harness = egui_kittest::Harness::builder().with_size(egui::vec2(width, 200.0)).build_ui_state(|ui, app: &mut crate::FilmcraftApp| {
++                app.auto.elements.clear();
++                let rect = egui::Rect::from_min_size(ui.max_rect().min, egui::vec2(width, super::HEIGHT));
++                super::show(app, ui, rect);
++            }, app);
++            crate::theme::install(&harness.ctx, &harness.state().tokens);
++            harness.run_steps(3);
++            let elements = &harness.state().auto.elements;
++            let bounds = |id: &str| elements.iter().find(|e| e.id == id).unwrap().rect;
++            let discord = bounds("header.discord")[0];
++            for element in elements.iter().filter(|e| e.id.starts_with("menu.") || e.id.starts_with("header.mode.")) {
++                assert!(element.rect[0] + element.rect[2] <= discord, "{} overlaps at {width}", element.id);
++            }
++            let menu = bounds(if width < 1000.0 { "menu.overflow" } else { "menu.Help" });
++            assert!(menu[2] > 0.0);
++            let fullscreen = bounds("header.fullscreen");
++            if width >= 900.0 {
++                assert!(fullscreen[0] + fullscreen[2] <= width + bounds("header.home")[0]);
++            }
++        }
++    }
++
+     #[test]
+     fn workspace_name_uppercasing_is_turkish_aware() {
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index a365fb6..32284e7 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -1383,4 +1383,12 @@ pub fn external_commands() -> Vec<filmcraft_engine::shortcuts::CommandInfo> {
+ /// Draw the in-window menu bar.
+ pub fn menu_bar(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
++    draw_menu(app, ui, false);
++}
++
++pub fn compact_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
++    draw_menu(app, ui, true);
++}
++
++fn draw_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui, compact: bool) {
+     ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("interface-language"), app.ui.language));
+     let items = menu_items_with_focus(app, ui.ctx());
+@@ -1391,4 +1399,10 @@ pub fn menu_bar(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+     // The bar's titles and their menus share one size and colour, as in a native menu bar.
+     egui::MenuBar::new().style(crate::theme::menu_style).config(egui::containers::menu::MenuConfig::new().style(crate::theme::menu_style)).ui(ui, |ui| {
++        if compact {
++            let all: Vec<_> = items.iter().collect();
++            let r = ui.menu_button("…", |ui| menu_level(ui, &all, 0, &mut clicked, &mut app.auto, &labels));
++            app.auto.add("menu.overflow", r.response.rect, "…");
++            return;
++        }
+         let mut titles = Vec::with_capacity(MENUS.len());
+         for top in MENUS {
