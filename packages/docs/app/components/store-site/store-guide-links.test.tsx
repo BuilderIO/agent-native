@@ -48,6 +48,19 @@ const readerNotes = [
   ),
 ];
 
+// Screen readers hear a picture’s description, so it is checked as an attribute.
+const originalDescriptions = reviews.flatMap((review) =>
+  reviewOriginal(review).slides.map(
+    ({ alt }) =>
+      'alt="' +
+      alt
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#x27;") +
+      '"',
+  ),
+);
+
 it("translates every file, edition and editor note", () => {
   const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
     readerNotes
@@ -95,6 +108,16 @@ it.each(DOCS_LOCALES)(
         for (const note of readerNotes)
           if (note.includes(" ") && html.includes(note))
             englishNotes.push(path + ": " + note);
+      if (locale !== "en-US" && path.includes("/reviews/"))
+        for (const alt of originalDescriptions)
+          if (html.includes(alt)) englishNotes.push(path + ": " + alt);
+      // English pages keep both.
+      if (locale === "en-US" && path.endsWith("/reviews/freecad/")) {
+        expect(html).toContain("Needs the Premium plan.");
+        expect(originalDescriptions.some((alt) => html.includes(alt))).toBe(
+          true,
+        );
+      }
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
