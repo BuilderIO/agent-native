@@ -30,6 +30,7 @@ it.each(DOCS_LOCALES)(
     let phoneCredits = 0;
     let notionHtml = "";
     let cadHtml = "";
+    const filterPages: string[] = [];
     let docsHtml = "";
     let sheetsHtml = "";
     let photocraftHtml = "";
@@ -76,6 +77,11 @@ it.each(DOCS_LOCALES)(
             ?.match(/Super Productivity \(MIT\)/g)?.length ?? 0;
       }
       if (path.endsWith("/alternatives/autocad/")) cadHtml = html;
+      if (
+        path.endsWith("/alternatives/excel/") ||
+        path.endsWith("/reviews/gridcraft/")
+      )
+        filterPages.push(html);
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
@@ -136,6 +142,18 @@ it.each(DOCS_LOCALES)(
       figcraft: 4,
     });
     expect(openingErrors).toEqual([]);
+    // Filtering isn’t graded, so its times must still be listed on the page.
+    expect(filterPages).toHaveLength(2);
+    if (locale === "en-US")
+      for (const html of filterPages)
+        for (const shown of [
+          "(not graded)",
+          "0.80 s",
+          "0.50 s",
+          "2.58 s",
+          "0.23 s",
+        ])
+          expect(html).toContain(shown);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");

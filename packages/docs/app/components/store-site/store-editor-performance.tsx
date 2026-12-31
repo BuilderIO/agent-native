@@ -69,7 +69,9 @@ export function EditorPerformance({
   // The short view leaves out tasks that measure something small, like a shortcut.
   const rowsFor = (t: Trial) => {
     const participants = t.runs.map((r) => r.app);
-    return matchedTasks(participants, t).map((row) => ({
+    // The full list also shows the jobs we don’t grade.
+    const all = { ...t, ungradedTasks: [] };
+    return matchedTasks(participants, all).map((row) => ({
       ...row,
       names: participants,
     }));

@@ -19,7 +19,7 @@ The rule written at 12:33, before any timing, said:
 
 All four apps showed the same 14,911 rows in every round. The total above the table, `=ROUND(SUBTOTAL(109,I5:I120004),2)`, is meant to add only the rows showing. It read 1,277,873,635.14 before filtering. After filtering it read 158,864,594.7 in Excel, 158,864,594.72 in Calc and 158,864,595 in GridCraft. GenOffice Sheets still read 1,277,873,635 in all three rounds.
 
-Meta ruled that the site's pages count only jobs that every app completed, and that an app that leaves a wrong total on screen hasn’t completed a filter. That replaces the sentence above about GenOffice. **It was decided after the scores had been seen, and it helps our own app:** counting filtering would put GridCraft 3.9 points behind GenOffice Sheets overall, and leaving it out keeps GridCraft 0.2 ahead.
+We then decided that, because our pages count only jobs that every app completed, and an app that leaves a wrong total on screen hasn’t completed a filter. That replaces the sentence above about GenOffice. **It was decided after the scores had been seen, and it helps our own app:** counting filtering would put GridCraft 3.9 points behind GenOffice Sheets overall, and leaving it out keeps GridCraft 0.2 ahead.
 
 ## A fault in the filter scoring, found after the scores were seen
 
@@ -77,7 +77,7 @@ No letter in either table changes when any one round is left out.
 
 ## The blue save button
 
-Each app’s save window appears, and a few frames later its default button turns blue. The first scoring counted that colour change, as the written tile rule does. Meta then ruled that a button’s tint doesn’t count, for all four apps and every round, and the times and scores above ignore it. This was also decided after the scores had been seen. The other set, with the colour change counted:
+Each app’s save window appears, and a few frames later its default button turns blue. The first scoring counted that colour change, as the written tile rule does. We then decided that a button’s tint doesn’t count, for all four apps and every round, because a change of tint shows nothing new to read and our standing rule leaves it out. The second reader, who had not seen our times, also left it out. The times and scores above ignore it. This was also decided after the scores had been seen. The other set, with the colour change counted:
 
 | App              | Save window, blue counted | ignored          | Save total, blue counted | Median | Speed |
 | ---------------- | ------------------------- | ---------------- | ------------------------ | ------ | ----- |
@@ -238,7 +238,7 @@ The December 28 times above come from the M4 Max with 48 GB of memory. On a Mac 
 
 ## The GridCraft build that Get installs
 
-Get installs Agent-Native’s own build of GridCraft’s web edition 0.20.0, not the makers’ file we timed above. It changes how GridCraft saves and pastes, so we timed both builds on the same day, with the same workbook, jobs and steps. We used another Mac with an M4 chip, 16 GB of memory and macOS 27.2, and Chrome 159.0.8154.113.
+Get installs Agent-Native’s own build of GridCraft’s web edition 0.20.0, not the makers’ file timed in the earlier runs. It changes how GridCraft saves and pastes, so we timed both builds on the same day, with the same workbook, jobs and steps. We used another Mac with an M4 chip, 16 GB of memory and macOS 27.2, and Chrome 159.0.8154.113.
 
 Before the first round we decided that two builds match if their medians are within 10% or 100 ms of each other. All three jobs match.
 
