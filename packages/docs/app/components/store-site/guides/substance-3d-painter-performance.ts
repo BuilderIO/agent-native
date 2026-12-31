@@ -155,7 +155,7 @@ export const substance3dPainterTrial: Trial = {
 };
 
 const webSummary =
-  "**The TextureCraft you get from our Store was far slower than the maker’s Mac app at all three jobs**, about 29 times slower at baking. The web version in our test baked on one processor core. We haven’t timed the new version yet. Painter wasn’t in this comparison.";
+  "**The TextureCraft web version in this comparison was far slower than the maker’s Mac app at all three jobs**, about 29 times slower at baking. The web version in our test baked on one processor core. We haven’t timed the new version yet. Painter wasn’t in this comparison.";
 
 export const textureWebTrial: Trial = {
   graded: true,

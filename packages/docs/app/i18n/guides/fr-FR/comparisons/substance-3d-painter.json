@@ -705,8 +705,8 @@
       "t": "Nouveau test : cinq passages sur un Mac mini avec puce M4 · 30 décembre 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "3ce181208997",
-      "t": "**Le TextureCraft que vous obtenez dans notre boutique a été bien plus lent que l’app Mac de son éditeur pour les trois tâches**, environ 29 fois plus lent au baking. La version web de notre test faisait le baking sur un seul cœur du processeur. Nous n’avons pas encore chronométré la nouvelle version. Painter ne faisait pas partie de cette comparaison."
+      "h": "17008e8132d4",
+      "t": "**La version web de TextureCraft de cette comparaison a été bien plus lente que l’app Mac de son éditeur pour les trois tâches**, environ 29 fois plus lente au baking. La version web de notre test faisait le baking sur un seul cœur du processeur. Nous n’avons pas encore chronométré la nouvelle version. Painter ne faisait pas partie de cette comparaison."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "66f844979ba1",
