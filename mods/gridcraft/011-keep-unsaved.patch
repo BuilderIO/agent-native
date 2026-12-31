@@ -821,7 +821,7 @@ index c3a9576..ab444aa 100644
  pub mod tables;
 diff --git a/crates/engine/src/recovery.rs b/crates/engine/src/recovery.rs
 new file mode 100644
-index 0000000..8400e99
+index 0000000..b906b1c
 --- /dev/null
 +++ b/crates/engine/src/recovery.rs
 @@ -0,0 +1,84 @@
@@ -869,8 +869,8 @@ index 0000000..8400e99
 +
 +    fn edited() -> Session {
 +        let mut s = Session::new();
-+        s.execute("file.new", &json!({"sample": "budget"})).unwrap();
-+        s.execute("cell.set", &json!({"cell": "H20", "input": "=2+3"})).unwrap();
++        s.execute("file.new", json!({"sample": "budget"})).unwrap();
++        s.execute("cell.set", json!({"cell": "H20", "input": "=2+3"})).unwrap();
 +        s
 +    }
 +
