@@ -37,6 +37,7 @@ describe("provider API docs URL validation", () => {
         url: "ftp://docs.example.test/openapi.json",
       }),
     ).rejects.toMatchObject({
+      name: "ActionContractError",
       statusCode: 400,
       errorCode: "provider_docs_url_unsupported_scheme",
       message: "Docs URL must use https: or http: (got ftp:)",
