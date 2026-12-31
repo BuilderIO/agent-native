@@ -1,8 +1,10 @@
-import { createGetDb } from "./create-get-db.js";
+import { createGetDb as createDbHandle } from "./create-get-db.js";
 
-export type DrizzleDb = ReturnType<typeof createGetDb>;
+export type DrizzleDb = ReturnType<typeof createDbHandle>;
 
-export { createGetDb } from "./create-get-db.js";
+export function createGetDb<T extends Record<string, unknown>>(schema: T) {
+  return createDbHandle(schema);
+}
 export {
   deferMigration,
   MIGRATION_DEFERRED,
@@ -79,7 +81,10 @@ export {
   type SqlFragment,
   type SqlTag,
 } from "./sql.js";
-export { ensureAppSchema } from "./ensure-app-schema.js";
+export {
+  assertNoUnmigratedPublicTables,
+  ensureAppSchema,
+} from "./ensure-app-schema.js";
 export {
   ensureAdditiveColumns,
   type EnsureAdditiveColumnsOptions,
