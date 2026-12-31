@@ -81,8 +81,8 @@
       "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "355078293404",
-      "t": "**Vocês precisam se lembrar de salvar.** O DeckCraft não salva automaticamente enquanto vocês trabalham. Quando recarregamos a versão 0.20.0 no Chrome em dezembro de 2026, as alterações não salvas sumiram sem aviso."
+      "h": "6b202edcf29b",
+      "t": "**Salve o arquivo você mesmo.** A versão instalada pelo Agent-Native mantém uma cópia das alterações não salvas e a restaura depois de recarregar ou de uma falha, marcada como “(Recovered)”. Ela não atualiza seu arquivo. A versão 0.20.0 dos próprios criadores perdeu nossas alterações não salvas quando a recarregamos. Verificamos as duas em dezembro de 2026."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",

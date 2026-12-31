@@ -909,8 +909,8 @@
       "t": "Quais apps protegem meu trabalho se travarem?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**O LibreOffice Calc salva cópias de recuperação enquanto você trabalha.** No GenOffice Sheets, salve o arquivo uma vez e ative o AutoSave. Na versão web do GridCraft, Salvar baixa uma cópia. Não testamos o que qualquer dos apps recupera depois de um travamento. O Univer Sheets deixa o salvamento para o app em que é construído."
+      "h": "52bdf37a3539",
+      "t": "**O LibreOffice Calc salva cópias de recuperação enquanto você trabalha.** No GenOffice Sheets, salve o arquivo uma vez e ative o salvamento automático. Não testamos o que ele recupera depois de uma falha. O GridCraft instalado pelo Agent-Native restaura alterações não salvas depois de uma falha, exceto em pastas de trabalho com senha. O Univer Sheets deixa o salvamento a cargo do app em que está integrado."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",

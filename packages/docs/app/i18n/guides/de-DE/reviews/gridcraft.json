@@ -449,8 +449,8 @@
       "t": "Verliere ich Arbeit, wenn GridCraft abstürzt?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "ce06f8c0a58f",
-      "t": "**Eine Person verlor Arbeit, als sich GridCraft ohne Speicherabfrage schloss.** Wir haben nicht geprüft, was nach einem Absturz wiederhergestellt wird."
+      "h": "75a943ee6cee",
+      "t": "**Die von Agent-Native installierte Version stellt nicht gespeicherte Änderungen nach einem Absturz wieder her.** Im Dezember 2026 haben wir die App mit einer nicht gespeicherten Arbeitsmappe zwangsweise beendet, und sie kam mit der Kennzeichnung „(Recovered)“ zurück. Kennwortgeschützte Arbeitsmappen werden so nicht aufbewahrt, speichern Sie diese also oft. Eine Person verlor Arbeit, als GridCraft sich schloss, ohne nach dem Speichern zu fragen."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",

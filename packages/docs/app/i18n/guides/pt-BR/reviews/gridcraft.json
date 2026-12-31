@@ -449,8 +449,8 @@
       "t": "Vou perder meu trabalho se o GridCraft travar?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "ce06f8c0a58f",
-      "t": "**Uma pessoa perdeu trabalho quando o GridCraft fechou sem perguntar se queria salvar.** Não verificamos o que ele recupera após uma falha."
+      "h": "75a943ee6cee",
+      "t": "**A versão instalada pelo Agent-Native restaura alterações não salvas depois de uma falha.** Em dezembro de 2026, forçamos o encerramento do app com uma pasta de trabalho não salva, e ela voltou marcada como “(Recovered)”. Pastas com senha não são guardadas assim, então salve-as com frequência. Uma pessoa perdeu trabalho quando o GridCraft fechou sem pedir para salvar."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",

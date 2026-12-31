@@ -49,7 +49,7 @@ export const deckcraft: AppGuide = {
       "**Company fonts can change.** The version you install here can’t use fonts on your computer. DeckCraft for Mac can.",
       "**Editing a chart with embedded data can remove its Excel workbook.** DeckCraft’s own tests found the embedded data gone after editing a chart.",
       "**Crashes, videos that won’t play and speaker notes on the audience screen have been reported.**",
-      "**You have to remember to save.** DeckCraft doesn’t save as you go. When we reloaded DeckCraft 0.20.0 in Chrome in December 2026, our unsaved changes were gone without a warning.",
+      "**Save your file yourself.** The version Agent-Native installs keeps a copy of unsaved changes and brings it back after a reload or crash, marked “(Recovered)”. It doesn’t update your file. The makers’ own 0.20.0 lost our unsaved changes when we reloaded it. We checked both in December 2026.",
     ],
   },
   headline: "Will PowerPoint users feel at home?",

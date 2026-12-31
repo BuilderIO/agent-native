@@ -81,8 +81,8 @@
       "t": "**Se han informado cierres inesperados, vídeos que no se reproducen y notas del orador en la pantalla del público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "355078293404",
-      "t": "**Tienes que acordarte de guardar.** DeckCraft no guarda los cambios automáticamente. Cuando recargamos la versión 0.20.0 en Chrome en diciembre de 2026, los cambios sin guardar desaparecieron sin ningún aviso."
+      "h": "6b202edcf29b",
+      "t": "**Guarda el archivo tú mismo.** La versión que instala Agent-Native conserva una copia de los cambios sin guardar y la recupera tras una recarga o un cierre inesperado, marcada como “(Recovered)”. No actualiza tu archivo. La versión 0.20.0 de sus creadores perdió nuestros cambios sin guardar al recargarla. Comprobamos ambas en diciembre de 2026."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",

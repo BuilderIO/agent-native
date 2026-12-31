@@ -909,8 +909,8 @@
       "t": "Quelles applications protègent mon travail en cas de plantage ?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc enregistre des copies de récupération pendant que vous travaillez.** Dans GenOffice Sheets, enregistrez le fichier une fois et activez AutoSave. Dans la version web de GridCraft, Save télécharge une copie. Nous n’avons pas testé ce que l’une ou l’autre application récupère après un plantage. Univer Sheets laisse l’enregistrement à l’application dans laquelle il est intégré."
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc enregistre des copies de récupération pendant que vous travaillez.** Dans GenOffice Sheets, enregistrez le fichier une fois et activez l’enregistrement automatique. Nous n’avons pas testé ce qu’il récupère après un plantage. Le GridCraft installé par Agent-Native rétablit les modifications non enregistrées après un plantage, sauf dans les classeurs protégés par mot de passe. Univer Sheets laisse l’enregistrement à l’application qui l’intègre."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",

@@ -909,8 +909,8 @@
       "t": "Welche Apps schützen meine Arbeit, wenn sie abstürzen?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc speichert Wiederherstellungskopien, während Sie arbeiten.** Speichern Sie in GenOffice Sheets die Datei einmal und schalten Sie AutoSave ein. In der Web-Version von GridCraft lädt Speichern eine Kopie herunter. Wir haben nicht getestet, was jede App nach einem Absturz wiederherstellt. Univer Sheets überlässt das Speichern der App, in die es eingebaut ist."
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc speichert beim Arbeiten Wiederherstellungskopien.** Speichern Sie in GenOffice Sheets die Datei einmal und schalten Sie AutoSave ein. Was es nach einem Absturz wiederherstellt, haben wir nicht getestet. Das von Agent-Native installierte GridCraft stellt nicht gespeicherte Änderungen nach einem Absturz wieder her, außer bei Arbeitsmappen mit Kennwort. Univer Sheets überlässt das Speichern der App, in die es eingebaut ist."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",
