@@ -97,8 +97,8 @@
       "t": "Un dibujo inventado de un campamento en SVG-Edit 7.5.0. La tienda de campaña verde grande está seleccionada y se mueve a la derecha, hacia el lago, y luego vuelve a su sitio."
     },
     "rev:svgedit:perf": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

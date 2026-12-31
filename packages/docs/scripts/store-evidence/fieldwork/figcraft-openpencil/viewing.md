@@ -29,6 +29,8 @@ The readers' ends were chosen for the grade **after the scores had been seen**. 
 
 The two readers of the button-zoom frames disagreed in strictness: the second relied on very small text sharpening, some of which may be picture compression in the sheets.
 
+Figma’s small text can also flip to a rougher rendering and back, barely visibly, up to 0.6 seconds after the end. Counting it would give Figma a pinch-test speed score of 68.0 instead of 68.1.
+
 ## Measured rule
 
 Written before any score came from it, then amended. SHA-256 of the first version: `0fed52843ec1817744501722974f29c0c66f438192b7d211c8992492475a3d67`. Of the version with the settled-window change: `93ec7a7dd081bf6d7278f34937b184a69eaf3da01486cbdf88f68b086b5f12d8`.

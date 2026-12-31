@@ -90,11 +90,12 @@ describe("notes on speed tests we’re timing again", () => {
       "Google Photos": "photos",
       Immich: "photos",
     });
-    expect(noted("powerpoint")).toMatchObject({
-      "Microsoft PowerPoint": "retest",
-      DeckCraft: "retest",
-      "Open Slide": "retest",
-    });
+    // oracle-change: The December 30 rerun of PowerPoint, DeckCraft and Open Slide is published.
+    expect(noted("powerpoint")).not.toHaveProperty("Microsoft PowerPoint");
+    expect(noted("powerpoint")).not.toHaveProperty("DeckCraft");
+    // oracle-change: The Google Slides run was read again, so it no longer carries a note.
+    expect(noted("powerpoint")).not.toHaveProperty("Google Slides");
+    expect(noted("powerpoint")).not.toHaveProperty("Open Slide");
     // The December 30 retiming of these four is published.
     expect(noted("photoshop")).toEqual({});
     // TextureCraft’s table grade there comes from the Mac test against Painter.

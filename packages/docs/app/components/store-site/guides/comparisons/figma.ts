@@ -338,7 +338,7 @@ export const figma: GuideData = {
     ],
     [
       "Will my Figma components still work?",
-      "**OpenPencil kept the design looking right more often than FigCraft when we reopened it in Figma.** Parts of components could still change. FigCraft also dropped comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked.",
+      "**OpenPencil kept the design looking right more often than FigCraft when we reopened it in Figma.** Parts of components could still change. FigCraft also dropped comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked. Not everything came through: Design skipped 10 very complex screens and some pictures, and one of the 21 designs came out largely blank.",
       "OpenPencil’s note on Figma files",
       "https://openpencil.dev/reference/file-format",
     ],

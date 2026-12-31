@@ -1277,10 +1277,10 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     fieldwork?.trial,
   );
-  // oracle-change: The main test now has Open Slide and saves a .pptx instead of duplicating.
-  expect(main[0]?.score).toBeCloseTo(92.95, 2);
-  expect(main[2]?.score).toBeCloseTo(40.74, 2);
-  expect(main[1]?.score).toBeCloseTo(25.36, 2);
+  // oracle-change: The December 30 rerun of the three apps in one session is published.
+  expect(main[0]?.score).toBeCloseTo(87.19, 2);
+  expect(main[2]?.score).toBeCloseTo(41.19, 2);
+  expect(main[1]?.score).toBeCloseTo(26.57, 2);
   const macApp = speedScores(
     ["Microsoft PowerPoint", "DeckCraft"],
     fieldwork?.additionalTrials?.[1],
@@ -1293,8 +1293,11 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     fieldwork?.additionalTrials?.[0],
   );
   // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  // oracle-change: Google Slides’ opening times now end when the button beside the title appears.
+  expect(scores[0]?.score).toBeCloseTo(32.243, 3);
   // oracle-change: DeckCraft is back on the December 27 run it shared with Google Slides.
-  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
+  // oracle-change: DeckCraft now opens sooner than Google Slides in that run.
+  expect(scores[1]?.score).toBeCloseTo(46.219, 3);
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );

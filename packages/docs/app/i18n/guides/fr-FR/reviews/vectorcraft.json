@@ -101,8 +101,8 @@
       "t": "Contributeurs de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de copie de récupération d’un dessin aussi grand. La barre d’état le signale quelques secondes après une modification. Les dessins plus petits ne reviennent pas non plus juste après un rechargement : enregistrez souvent. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Comparer toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de copie de récupération d’un dessin aussi grand. La barre d’état le signale quelques secondes après une modification. Les dessins plus petits ne reviennent pas non plus juste après un rechargement : enregistrez souvent. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",

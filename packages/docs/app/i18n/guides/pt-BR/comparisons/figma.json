@@ -709,8 +709,8 @@
       "t": "Meus componentes do Figma ainda vão funcionar?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**O OpenPencil manteve o design com a aparência certa mais vezes do que o FigCraft quando o reabrimos no Figma.** Partes de componentes ainda podiam mudar. O FigCraft também descartou comentários e preenchimentos com padrões. O Agent-Native Design abriu todos os 21 designs do Figma que tentamos com o texto dos títulos intacto, embora não tenhamos verificado como ficaram."
+      "h": "c427bdccf921",
+      "t": "**O OpenPencil manteve o design com a aparência certa mais vezes do que o FigCraft quando o reabrimos no Figma.** Partes de componentes ainda podiam mudar. O FigCraft também descartou comentários e preenchimentos com padrões. O Agent-Native Design abriu todos os 21 designs do Figma que tentamos com o texto dos títulos intacto, embora não tenhamos verificado como ficaram. Nem tudo veio: o Design deixou de fora 10 telas muito complexas e algumas imagens, e um dos 21 designs saiu em grande parte em branco."
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",

@@ -101,8 +101,8 @@
       "t": "VectorCraft 0.25.3 avec un logo géométrique montagne et soleil sélectionné et le panneau Pathfinder ouvert à côté du plan de travail"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "ae2e6596be73",
-      "t": "**Vos habitudes vous accompagnent**, jusqu'à de nombreux raccourcis. VectorCraft n’a que quelques mois, alors enregistrez au fur et à mesure."
+      "h": "6346b75c29f6",
+      "t": "**Vos habitudes vous accompagnent**, jusqu'à de nombreux raccourcis. Enregistrez au fur et à mesure : quand nous avons rechargé la version 0.25.3 dans Chrome en décembre 2026, le dessin ne s’est pas rouvert et rien ne nous a avertis. VectorCraft a proposé de le récupérer plusieurs minutes plus tard."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -437,8 +437,8 @@
       "t": "Comparez toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de copie de récupération d’un dessin aussi grand. La barre d’état le signale quelques secondes après une modification. Les dessins plus petits ne reviennent pas non plus juste après un rechargement : enregistrez souvent. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft a été le plus rapide à enregistrer une carte détaillée.** Inkscape a mis le plus de temps à recolorer. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de copie de récupération d’un dessin aussi grand. La barre d’état le signale quelques secondes après une modification. Les dessins plus petits ne reviennent pas non plus juste après un rechargement : enregistrez souvent. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "cmp:illustrator:trial.method": {
       "h": "b5e4d21f6f9a",

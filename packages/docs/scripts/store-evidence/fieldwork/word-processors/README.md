@@ -22,6 +22,10 @@ Median times:
 
 Speed grades, with the site’s usual rule: LibreOffice Writer A (100), WordCraft D (48.78), Microsoft Word D (32.99), GenOffice Docs D (15.38) and ONLYOFFICE D (6.66).
 
+That Writer was soonest to open the document also holds under our 5% rule: with any one round left out, Word, the next app, still took at least 36.1% longer.
+
+Word’s opening times fall into two groups: 1380 and 1409 ms in two rounds, and 2740 to 3256 ms in the other three. The difference is a wait before its window appears. We saw this in the frames of one slow run, and the frame times of the others match. We don’t know the cause.
+
 ## December 25, 2026 (earlier test, not used for grades)
 
 December 25, 2026. We timed three jobs in long illustrated Word documents in Microsoft Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1 and ONLYOFFICE 10.0.0. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2.

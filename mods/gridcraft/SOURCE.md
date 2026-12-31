@@ -24,6 +24,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `006-paste-every-row.patch`
   - `007-web-paste-guidance.patch`
   - `008-paste-widen-columns.patch`
+  - `009-status-bar-large-dates.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -164,3 +165,9 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   already use. A width set by hand and a protected sheet that does not allow
   formatting columns keep their widths. One Undo takes back the paste and the
   widths.
+
+## What `009-status-bar-large-dates.patch` changes
+
+- The status bar shows a sum, minimum or other statistic as a plain number when
+  it is outside the dates a spreadsheet can show, instead of `########`. How the
+  statistics are calculated, and results that are still dates, stay the same.

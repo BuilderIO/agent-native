@@ -1,3 +1,7 @@
+/**
+ * Frame HTML is verbose and compresses about tenfold; sent raw, a large one
+ * outgrows the request size hosted functions accept.
+ */
 export async function gzipBase64(text: string): Promise<string> {
   const compression = new CompressionStream("gzip");
   const writer = compression.writable.getWriter();

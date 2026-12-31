@@ -311,7 +311,7 @@ describe("import-design-source fig-frame batches", () => {
   });
 
   it("advertises the body cap required for bounded .fig frames", () => {
-    expect(importDesignSource.maxBodyBytes).toBe(17 * 1024 * 1024);
+    expect(importDesignSource.maxBodyBytes).toBe(4 * 1024 * 1024);
   });
 
   it("rejects invalid UTF-8 in compressed .fig frame content", async () => {
@@ -427,6 +427,60 @@ describe("import-design-source fig-frame batches", () => {
     expect(retry.files).toEqual(first.files);
     expect(mocks.snapshot).toHaveBeenCalledTimes(1);
     expect(await fileIds()).toHaveLength(2);
+  });
+
+  it("saves a screen over 2 MB that arrives compressed", async () => {
+    const large = `<main>${"x".repeat(3 * 1024 * 1024)}</main>`;
+    const { content: _content, ...rest } = frame("run-1", 0, 0, 0);
+
+    const saved = await importDesignSource.run(
+      {
+        designId: "design-1",
+        sourceType: "fig-frame",
+        clientImportBatchId: "run-1",
+        clientImportFinalBatch: true,
+        frames: [
+          {
+            ...rest,
+            contentGzipBase64: gzipSync(large).toString("base64"),
+          },
+        ],
+      },
+      context,
+    );
+
+    const stored = await localDb.pglite?.query(
+      "SELECT content FROM design_files WHERE id = $1",
+      [saved.files[0]?.id],
+    );
+    // Saving annotates the tags, so compare the body; a boolean keeps a
+    // failure from printing megabytes.
+    const content = String(stored?.rows[0]?.content);
+    expect(content.includes("x".repeat(3 * 1024 * 1024))).toBe(true);
+  });
+
+  it("refuses a compressed screen that unpacks past the .fig limit", async () => {
+    const { content: _content, ...rest } = frame("run-1", 0, 0, 0);
+
+    await expect(
+      importDesignSource.run(
+        {
+          designId: "design-1",
+          sourceType: "fig-frame",
+          clientImportBatchId: "run-1",
+          frames: [
+            {
+              ...rest,
+              contentGzipBase64: gzipSync(
+                "x".repeat(13 * 1024 * 1024),
+              ).toString("base64"),
+            },
+          ],
+        },
+        context,
+      ),
+    ).rejects.toThrow();
+    expect(await fileIds()).toEqual(["existing"]);
   });
 
   it("rejects frames that do not belong to the batch", async () => {

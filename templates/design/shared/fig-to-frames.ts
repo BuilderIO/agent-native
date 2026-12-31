@@ -23,7 +23,6 @@ import {
 } from "./import-limits.js";
 import type { ImportedDesignFile } from "./imported-design-file.js";
 
-const MAX_FRAME_HTML_BYTES = 4 * 1024 * 1024;
 const YIELD_AFTER_MS = 16;
 
 export function yieldToEventLoop(): Promise<void> {
@@ -334,9 +333,12 @@ export function renderFigImport(
     maxFrameHtmlBytes?: number;
     selection?: ReadonlySet<string>;
     limits?: FigImportLimits;
+    /** Pictures the file holds but this import leaves out; never "missing". */
+    omittedImageHashes?: ReadonlySet<string>;
   } = {},
 ): RenderedFigImport {
-  const maxFrameHtmlBytes = options.maxFrameHtmlBytes ?? MAX_FRAME_HTML_BYTES;
+  const maxFrameHtmlBytes =
+    options.maxFrameHtmlBytes ?? MAX_FIG_FILE_FRAME_HTML_BYTES;
   const limits = options.limits ?? SERVER_FIG_LIMITS;
   assertSafeDecodedFigDocument(decoded.document, limits);
   const nodeChanges = nodeChangesFromDocument(
@@ -417,7 +419,7 @@ export function renderFigImport(
     });
   }
   if (frames.length === 0 && skippedFrames.length > 0) {
-    throw everyFrameTooComplexError(maxFrameHtmlBytes);
+    throw everyFrameTooComplexError(maxFrameHtmlBytes, skippedFrames);
   }
   assertFrameCount(frames.length, limits);
 
@@ -428,7 +430,9 @@ export function renderFigImport(
     nodeCount: nodeChanges.length,
     imageCount: decoded.images.length,
     approximatedNodeCount: rendered.approximatedNodes.length,
-    unresolvedImageRefCount: rendered.unresolvedImageRefs?.size ?? 0,
+    unresolvedImageRefCount: [...(rendered.unresolvedImageRefs ?? [])].filter(
+      (hash) => !options.omittedImageHashes?.has(hash),
+    ).length,
     skippedLayers: rendered.skippedLayers,
     skipCounts: rendered.skipCounts,
     frames,
@@ -436,11 +440,7 @@ export function renderFigImport(
     imagePlaceholderPrefix,
     images: decoded.images
       .map((image, index) => ({ ...image, placeholder: placeholders[index]! }))
-      .filter(
-        (image) =>
-          (!selection && skippedFrames.length === 0) ||
-          referenced.has(image.placeholder),
-      ),
+      .filter((image) => referenced.has(image.placeholder)),
   };
 }
 
@@ -455,7 +455,8 @@ export async function completeFigImport(
     limits?: FigImportLimits;
   },
 ): Promise<FigFileImportResult> {
-  const maxFrameHtmlBytes = options.maxFrameHtmlBytes ?? MAX_FRAME_HTML_BYTES;
+  const maxFrameHtmlBytes =
+    options.maxFrameHtmlBytes ?? MAX_FIG_FILE_FRAME_HTML_BYTES;
   const limits = options.limits ?? SERVER_FIG_LIMITS;
   let images: Awaited<ReturnType<typeof uploadEmbeddedImages>> | undefined;
   try {
@@ -554,7 +555,7 @@ export async function completeFigImport(
       });
     }
     if (files.length === 0 && skippedFrames.length > 0) {
-      throw everyFrameTooComplexError(maxFrameHtmlBytes);
+      throw everyFrameTooComplexError(maxFrameHtmlBytes, skippedFrames);
     }
 
     const warnings = [...uploadedImages.warnings];
@@ -628,9 +629,12 @@ function assertFrameCount(frameCount: number, limits: FigImportLimits): void {
   }
 }
 
-function everyFrameTooComplexError(maxFrameHtmlBytes: number): Error {
+function everyFrameTooComplexError(
+  maxFrameHtmlBytes: number,
+  skippedFrames: SkippedRenderFrame[],
+): Error {
   return new Error(
-    `Every selected .fig frame is too complex to import (generated HTML exceeds ${Math.round(maxFrameHtmlBytes / 1024 / 1024)} MB per frame).`,
+    `Every selected .fig frame is too complex to import (generated HTML exceeds ${Math.round(maxFrameHtmlBytes / 1024 / 1024)} MB per frame): ${skippedFrames.map((frame) => frame.frameName).join(", ")}.`,
   );
 }
 

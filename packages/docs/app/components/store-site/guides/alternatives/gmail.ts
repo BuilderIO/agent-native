@@ -160,7 +160,7 @@ export const gmailAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
-          "**You need a connection.** Agent-Native Mail has no offline mode or phone app of its own.",
+          "**It won’t open offline.** A tab you already opened can still read downloaded mail, but Agent-Native Mail has no phone app of its own.",
         ],
         questions: [
           {

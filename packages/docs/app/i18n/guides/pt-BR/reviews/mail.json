@@ -13,8 +13,8 @@
       "t": "Um cliente de e-mail gratuito para Gmail"
     },
     "rev:mail:reason": {
-      "h": "d41da20391a9",
-      "t": "Fazemos o Agent-Native Mail, uma caixa de entrada gratuita que combina várias contas Gmail em uma única lista focada no teclado que você pode pesquisar de uma só vez. **Mantenha o Gmail ao lado dele para alertas no celular e correio offline.**"
+      "h": "96aaf998f2a3",
+      "t": "Fazemos o Agent-Native Mail, uma caixa de entrada gratuita, feita para o teclado, que mostra suas contas do Gmail uma de cada vez. **Mantenha o Gmail ao lado para os alertas no celular e para abrir o e-mail sem conexão.**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -29,32 +29,32 @@
       "t": "**A triagem do dia a dia continua no teclado.** Mova-se com j e k, pressione E para marcar como concluído ou H para definir um lembrete, e abra o Mail Commands com ⌘K sem ativar as configurações ocultas de atalhos do Gmail."
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**O Agent-Native Mail ainda está em alpha e precisa de uma conexão ativa.** Alertas no celular e correio offline ainda vêm do Gmail, e um empregador ou escola pode bloquear apps externos."
+      "h": "3d39890214e8",
+      "t": "**O Agent-Native Mail ainda está em alpha e não abre sem conexão.** Os alertas no celular ainda vêm do Gmail, e um empregador ou escola pode bloquear apps externos."
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:mail:tradeoff": {
-      "h": "95dbe8a89cf4",
-      "t": "**O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada no seu computador.** No Gmail em um computador você troca de conta, enquanto o app de celular do Gmail já tem uma visualização All inboxes.\n\n**Você abre mão do modo offline do Gmail no Chrome e nos apps dele para celular.** Os dois apps abrem a mesma caixa de correio Gmail, então você pode experimentar o Agent-Native Mail sem trocar seu endereço."
+      "h": "8b3403b34360",
+      "t": "**O Agent-Native Mail conecta várias contas do Gmail, mas mostra uma de cada vez.** No computador, o Gmail também alterna entre contas, enquanto o app do Gmail para celular já tem a visualização Todas as caixas de entrada. **Você abre mão dos apps do Gmail para celular, e o Mail só funciona offline em uma aba que você já abriu.** Os dois apps abrem a mesma caixa de correio Gmail, então você pode experimentar o Agent-Native Mail sem trocar seu endereço."
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
+      "h": "f64794edd1ae",
+      "t": "**Experimente o Agent-Native Mail se você alterna entre várias contas do Gmail em um computador** e quer triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
     },
     "rev:mail:feedback": {
-      "h": "1720b37a0859",
-      "t": "A Builder.io cria o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras aplicadas aos outros.\n\nNo Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail. A nota de Compatibilidade cobre a abertura de arquivos .eml e .mbox salvos. Não testamos se regras, assinaturas ou configurações do Gmail são transferidas. Não testamos os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
+      "h": "e1239ccc0e44",
+      "t": "A Builder.io cria o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras aplicadas aos outros.\n\nOs links de fontes sobre o nosso próprio app abrem o app hospedado, que pede login, ou uma captura de tela dele de 30 de dezembro de 2026. A nota de Compatibilidade cobre a abertura de arquivos .eml e .mbox salvos. Não testamos se regras, assinaturas ou configurações do Gmail são transferidas. Não testamos os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
     },
     "rev:mail:desc": {
-      "h": "a3f43285b355",
-      "t": "O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada focada no teclado. Veja o que ele faz ao lado do Gmail."
+      "h": "1df55f1dea89",
+      "t": "O Agent-Native Mail é uma caixa de entrada feita para o teclado para suas contas do Gmail. Veja o que ele faz ao lado do Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "923274ca1ed6",
-      "t": "O **Agent-Native Mail** reúne suas contas do Gmail no seu computador. Você ainda precisará do Gmail para alertas no celular."
+      "h": "379c84f6c318",
+      "t": "Com o **Agent-Native Mail**, você percorre suas contas do Gmail pelo teclado, uma de cada vez. Você ainda precisará do Gmail para alertas no celular."
     },
     "rev:mail:v.good[0]": {
       "h": "eaa71d40f8fc",
@@ -69,8 +69,8 @@
       "t": "**Somente contas Gmail.** Ele não se conecta ao correio Outlook, iCloud ou Yahoo."
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**Sem modo offline nem app para celular.** Você precisa de uma conexão com a internet, e vai manter o Gmail no celular para correio móvel e alertas."
+      "h": "0ddb92839e95",
+      "t": "**Sem app para celular, e ele não abre offline.** Uma aba já aberta ainda consegue ler o e-mail baixado, e você vai manter o Gmail no celular para o e-mail móvel e os alertas."
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -89,8 +89,8 @@
       "t": "Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não informam quando cada implantação foi concluída."
     },
     "rev:mail:method[1][0]": {
-      "h": "bc450fcd2257",
-      "t": "Verificamos a listagem do produto, o código do modelo e as capturas de tela. No Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail. Não testamos os mods mostrados nas imagens."
+      "h": "7df7e4428b8a",
+      "t": "Em 30 de dezembro de 2026, conferimos a página do produto, capturas de tela e o app hospedado. Os links de fontes sobre o nosso próprio app abrem o app hospedado, que pede login, ou uma captura de tela dele de 30 de dezembro de 2026. Não testamos os mods mostrados nas imagens."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -149,12 +149,12 @@
       "t": "Conecta apenas ao Gmail, não ao Outlook, iCloud ou Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "53fb71a5127c",
-      "t": "Duas contas simuladas"
+      "h": "56e4b18baf5d",
+      "t": "Uma de cada vez"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e560484ef1fd",
-      "t": "**Leia várias contas em uma única lista.** No Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail."
+      "h": "7ec192e16632",
+      "t": "**Alterne entre contas.** O Mail conecta várias contas do Gmail, mas mostra uma de cada vez."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -313,12 +313,12 @@
       "t": "Não testado"
     },
     "rev:mail:note:accounts": {
-      "h": "ad54038895af",
-      "t": "O app do Gmail para celular tem uma visualização Todas as caixas de entrada. No computador, você alterna entre contas. O Agent-Native Mail reúne várias contas do Gmail em uma única caixa de entrada."
+      "h": "cbdc5c6bd18d",
+      "t": "O app do Gmail para celular tem uma visualização Todas as caixas de entrada. No computador, você alterna entre contas. O Agent-Native Mail conecta várias contas do Gmail, mas mostra uma de cada vez."
     },
     "rev:mail:note:search-mail": {
-      "h": "26badea885a8",
-      "t": "O Gmail pesquisa por remetente, por linha de assunto e por palavras dentro das mensagens. O Agent-Native Mail pesquisa em todas as caixas de entrada conectadas com uma única consulta usando a sintaxe de pesquisa do Gmail, e pode filtrar para uma conta ou salvar uma pesquisa."
+      "h": "06474ef7b879",
+      "t": "O Gmail pesquisa por remetente, por linha de assunto e por palavras dentro das mensagens. O Agent-Native Mail busca na conta que você está vendo usando a sintaxe de busca do Gmail e pode salvar uma busca."
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -349,8 +349,8 @@
       "t": "O Agent-Native Mail envia mais tarde no horário que você escolher."
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "O Gmail funciona offline no Chrome depois que você ativa o recurso. O Agent-Native Mail precisa de conexão. Não encontramos nenhum modo offline nele."
+      "h": "8c09f0e8b95f",
+      "t": "O Gmail funciona offline no Chrome depois que você ativa o recurso. Com o Agent-Native Mail já aberto, lemos offline o e-mail baixado e marcamos uma mensagem como concluída, e a alteração foi sincronizada ao reconectar. Sem conexão, ele não abria do zero."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",
@@ -381,8 +381,8 @@
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "bcaf13a1d7ce",
-      "t": "**A documentação do Mail diz que uma única busca abrange todas as contas Gmail conectadas.** Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos. Também encontramos correspondências de duas contas simuladas em uma única busca em um servidor local."
+      "h": "92833a60da46",
+      "t": "**Não em uma única busca.** O Mail busca na conta que você está vendo, e você troca de conta para buscar em outra. Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",

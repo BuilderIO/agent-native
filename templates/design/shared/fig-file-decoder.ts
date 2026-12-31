@@ -857,6 +857,34 @@ function collectImagesFromBlobs(blobs: Uint8Array[]): DecodedFigImage[] {
   return Array.from(seen.values());
 }
 
+/**
+ * A canvas without an `images/` folder keeps pictures in the message's own
+ * blob list, and each image paint points at one through `dataBlob`.
+ * `imageThumbnail` points at a downscaled copy and is left alone.
+ */
+function paintImageBlobs(document: unknown): Uint8Array[] {
+  const blobs = (document as { blobs?: Array<{ bytes?: unknown }> } | null)
+    ?.blobs;
+  if (!blobs?.length) return [];
+  const indices = new Set<number>();
+  const stack: object[] = [document as object];
+  for (let next = stack.pop(); next; next = stack.pop()) {
+    for (const [key, child] of Object.entries(next)) {
+      if (!child || typeof child !== "object" || child instanceof Uint8Array) {
+        continue;
+      }
+      if (key === "image") {
+        const { dataBlob } = child as { dataBlob?: unknown };
+        if (typeof dataBlob === "number") indices.add(dataBlob);
+      }
+      stack.push(child);
+    }
+  }
+  return Array.from(indices, (index) => blobs[index]?.bytes).filter(
+    (bytes): bytes is Uint8Array => bytes instanceof Uint8Array,
+  );
+}
+
 function findThumbnail(
   documentBuf: Uint8Array,
   blobs: Uint8Array[],
@@ -924,27 +952,18 @@ function readZipCanvas(
   };
 }
 
-function collectZipImages(
-  entries: ZipEntry[],
-  blobs: Uint8Array[],
-): DecodedFigImage[] {
-  return collectImagesFromBlobs([
-    ...entries.filter((e) => e.name.startsWith("images/")).map((e) => e.data),
-    ...blobs,
-  ]);
+function zipImageBytes(entries: ZipEntry[]): Uint8Array[] {
+  return entries.filter((e) => e.name.startsWith("images/")).map((e) => e.data);
 }
 
 export function decodeFigImages(
   file: Uint8Array,
   options?: DecodeFigOptions,
 ): DecodedFigImage[] {
-  const limits = options?.limits ?? SERVER_FIG_LIMITS;
-  assertFileWithinLimit(file, limits);
-  if (isZip(file)) {
-    const { entries, inner } = readZipCanvas(file, limits);
-    return collectZipImages(entries, inner.blobs);
-  }
-  return collectImagesFromBlobs(decodeKiwiContainer(file, { limits }).blobs);
+  const { images, decodeError } = decodeFig(file, options);
+  // With no picture found, an unreadable document is not an empty one.
+  if (decodeError && images.length === 0) throw new Error(decodeError);
+  return images;
 }
 
 export function decodeFig(
@@ -953,37 +972,22 @@ export function decodeFig(
 ): DecodedFig {
   const limits = options?.limits ?? SERVER_FIG_LIMITS;
   assertFileWithinLimit(file, limits);
-  if (isZip(file)) {
-    const { entries, inner } = readZipCanvas(file, limits);
-    const kiwiResult = decodeKiwiDocument(inner.schema, inner.document, limits);
-    const thumbnailEntry = entries.find((e) => e.name === "thumbnail.png");
-    return {
-      format: "zip",
-      version: inner.version,
-      document: kiwiResult.document,
-      ...(kiwiResult.decodeError
-        ? { decodeError: kiwiResult.decodeError }
-        : {}),
-      images: collectZipImages(entries, inner.blobs),
-      thumbnail: thumbnailEntry?.data ?? null,
-    };
-  }
-
-  const decoded = decodeKiwiContainer(file, { limits });
-  const kiwiResult = decodeKiwiDocument(
-    decoded.schema,
-    decoded.document,
-    limits,
-  );
-  const images = collectImagesFromBlobs(decoded.blobs);
-  const thumbnail = findThumbnail(decoded.document, decoded.blobs);
+  const zip = isZip(file) ? readZipCanvas(file, limits) : null;
+  const inner = zip?.inner ?? decodeKiwiContainer(file, { limits });
+  const kiwiResult = decodeKiwiDocument(inner.schema, inner.document, limits);
   return {
-    format: "kiwi",
-    version: decoded.version,
+    format: zip ? "zip" : "kiwi",
+    version: inner.version,
     document: kiwiResult.document,
     ...(kiwiResult.decodeError ? { decodeError: kiwiResult.decodeError } : {}),
-    images,
-    thumbnail,
+    images: collectImagesFromBlobs([
+      ...(zip ? zipImageBytes(zip.entries) : []),
+      ...inner.blobs,
+      ...paintImageBlobs(kiwiResult.document),
+    ]),
+    thumbnail: zip
+      ? (zip.entries.find((e) => e.name === "thumbnail.png")?.data ?? null)
+      : findThumbnail(inner.document, inner.blobs),
   };
 }
 

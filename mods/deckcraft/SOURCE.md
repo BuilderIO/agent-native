@@ -19,6 +19,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `001-hidden-unsaved-presentation-notice.patch`
   - `002-confirm-desktop-presentation-saves.patch`
   - `003-vector-pdf-export.patch`
+  - `004-web-paste-guidance.patch`
+  - `005-one-screen-slide-show.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -63,3 +65,13 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Renders visible text runs without source text (bullets, automatic numbering, and bulleted table cells) via vector glyph outlines, applies the correct upward-positive Krilla vertical glyph offset (`y0 - g.2`) for combining marks across Arabic, Devanagari, Hebrew, Thai, and Latin scripts, keeps synthetic italic runs with combining marks in a single `draw_glyphs` call with pre-skew X offset compensation so extracted text contains each cluster once while matching bitmap placement, and gates text-character collection on vector targets so pixel rendering does no extra allocation.
 - Skips redundant HarfRust text layout when collecting slide hyperlinks for shapes without text links (`place_links_with`), preserves `textLayer: false` (vector glyph outlines with zero `/Font` entries), preserves `vector: false` for explicit whole-slide raster export, and keeps Notes pages, Handouts (1/2/3/4/6/9), bookmarks, and unembeddable-font error reporting intact.
 - Adds unit, rendered-PDF pixel-comparison, PDF XObject byte/pixel inspection, and PDF text-extraction tests in `crates/pdf/src/tests.rs` (using native-only `hayro` dev-dependency) covering native vector pages, clean image encoding and deduplication, tight local effect rasters, list markers, combining marks, cropped/masked/rounded/ellipse/donut/custom-hole/overlapping-custom-path/group-fill/off-slide picture redaction and parity, JPEG EXIF/GPS/thumbnail stripping, ICC color parity, hidden RGB zeroing under alpha 0 with near-transparent parity, premultiplied downsampling of large cropped transparent PNGs, `alpha_inv` downscaling and post-resize brightness/contrast order in `decode_for`/`decode_anim`, unadjusted and ordinary adjusted picture parity, lossless byte-exact opaque PNG/BMP/GIF embedding, placement-DPI EMF/WMF rendering, skewed/scaled shadows, overflowing, inherited-fill (`Fill::Group`/`Fill::Background`), and scaled/rotated/flipped/nested group text shadows, 3-D extrusions, synthetic italic combining marks and text extraction, and damaged/missing image placeholders.
+
+## What `005-one-screen-slide-show.patch` changes
+
+- On a computer with one screen, the web editor starts the slide show without
+  opening Presenter View. The window covered the slides, and the browser stopped
+  drawing them. The browser's `screen.isExtended` says whether there is a second
+  screen. With two or more, Presenter View opens as before.
+- Browsers that can't say (Safari and Firefox) show an **Open presenter window**
+  button over the slide show instead of opening the window at once.
+- Includes a test of the slide show with one display and with two.

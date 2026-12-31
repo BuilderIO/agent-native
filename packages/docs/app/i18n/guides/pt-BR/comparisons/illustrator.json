@@ -101,8 +101,8 @@
       "t": "VectorCraft 0.25.3 com um logotipo geométrico de montanha e sol selecionado e o painel Pathfinder aberto ao lado da prancheta"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "ae2e6596be73",
-      "t": "**Seus hábitos vêm com você**, inclusive muitos dos atalhos. O VectorCraft tem apenas alguns meses, então salve conforme avança."
+      "h": "6346b75c29f6",
+      "t": "**Seus hábitos vêm com você**, inclusive muitos dos atalhos. Salve conforme avança: quando recarregamos a versão 0.25.3 no Chrome em dezembro de 2026, o desenho não reabriu e nada nos avisou. O VectorCraft só ofereceu recuperá-lo vários minutos depois."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -437,8 +437,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "9a256a39839f",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter uma cópia de recuperação de um desenho desse tamanho. A barra de status avisa alguns segundos depois de uma edição. Desenhos menores também não voltam logo depois de recarregar, então salve com frequência. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "ac0421b46302",
-      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter dados de recuperação contra falhas para um desenho desse tamanho, então salve com frequência. A barra de status avisa alguns segundos depois de uma edição. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
+      "h": "9a256a39839f",
+      "t": "**O VectorCraft foi o mais rápido ao salvar um mapa detalhado.** O Inkscape levou mais tempo para recolorir. Em um logotipo simples, a diferença pode ser menos perceptível.\n\nO VectorCraft não conseguiu manter uma cópia de recuperação de um desenho desse tamanho. A barra de status avisa alguns segundos depois de uma edição. Desenhos menores também não voltam logo depois de recarregar, então salve com frequência. Mesmo assim, dá para selecionar e dar zoom logo após abrir ou recolorir."
     },
     "cmp:illustrator:trial.method": {
       "h": "b5e4d21f6f9a",

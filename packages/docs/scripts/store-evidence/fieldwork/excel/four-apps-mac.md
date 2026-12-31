@@ -122,6 +122,7 @@ A job counts when other programs’ average share during it is under 40% for all
 - Every saved copy had all 600,005 formulas and all 120,000 pasted cells.
 - The filtered rows were checked from a saved copy every round: 14,911, all West.
 - After each counted end we compared that frame with the last one. The only difference was a 7 × 20 pixel strip of Excel’s fading scrollbar after filtering.
+- About 2 seconds after Save, GenOffice Sheets’ grid blanks and draws the same picture again. We end the save at the finished file. If the screen held that end too, GenOffice Sheets’ speed score would be 37.1 instead of 41.7, below GridCraft’s 41.0.
 - The end rule, job steps and load rule were written before the first counted round. The two rulings above came after it.
 
 ## Earlier run, the morning of December 30

@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:calendar:tradeoff": {
-      "h": "565fafacd293",
-      "t": "**Agent-Native Calendar 的代码把多日历冲突检查、带自定义问题的预订链接、访客提醒邮件和工作地点打包在一个免费工作区中**，不过我们还没有实际测试过。我们没有发现付费选项、任务列表或手机应用。\n\nGoogle Calendar 为每个个人账户提供一个免费预订页面，而多日历检查、提醒和 Stripe 付款在符合条件的付费方案上，工作地点和专注时间则需要符合条件的工作或学校 Google Workspace 方案。"
+      "h": "15e4b8177359",
+      "t": "**Agent-Native Calendar 把多日历冲突检查、预约链接和工作地点放在一个免费工作区中**，它的代理还能添加您自己的预约问题。我们没有找到付款选项、访客提醒邮件、任务列表或手机应用。\n\nGoogle Calendar 为每个个人账户提供一个免费预订页面，而多日历检查、提醒和 Stripe 付款在符合条件的付费方案上，工作地点和专注时间则需要符合条件的工作或学校 Google Workspace 方案。"
     },
     "rev:calendar:takeaway": {
       "h": "cf0102588677",
@@ -53,16 +53,16 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多账户规划、找空位和预订链接。看看它增加了什么，以及 Google Calendar 在哪些地方更胜一筹。"
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** 能帮你在办公桌前跨多个 Google 日历找到合适的时间。在手机上保留 Google Calendar 以接收提醒。"
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** 能帮你跨同一账号下的多个 Google 日历找到合适的时间。在手机上保留 Google Calendar 以接收提醒。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
       "t": "**跨账户和同事规划，无需迁移日历。**事件仍保留在 Google Calendar 中，并提供日、周、月视图、同事叠加、工作地点和多日历找空位。"
     },
     "rev:calendar:v.good[1]": {
-      "h": "448b9f494e17",
-      "t": "**预约链接旨在涵盖 Google 留给付费方案的附加功能。**其背后的开源模板代码支持多种时长、自定义问题、必需的共同主持人、一次性链接、访客提醒邮件，以及 Zoom 或 Google Meet 链接，不过我们没有进行实时测试。"
+      "h": "e5b2b754c11a",
+      "t": "**预约链接包含一些 Google 只在付费套餐中提供的附加功能。**Agent-Native Calendar 提供一次性链接、Zoom 或 Google Meet 链接和冲突检查，它的代理还能添加您自己的预约问题。我们没有通过一次性链接或视频链接实际预约过。"
     },
     "rev:calendar:v.good[2]": {
       "h": "ca8b16106d3d",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中一个合成工作周，带有彩色事件块，下方有三个建议的专注时块，来自可选的 Focus Blocks mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "415ea5076106",
-      "t": "关于 Agent-Native Calendar 的说明来自其上架信息、合成日程的已发布图片以及开源模板代码，另有我们通过导入读取器测试的六个日历文件（四个含有重复事件的文件被拒绝，两个不含重复事件的文件被接受）和 12 个不同的 ICS 文件（四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的文件只计一次；21 个事件保留了标题；未测试保存到账户）。我们使用了一个本地开发副本上的重复预订链接，该副本采用合成日历，并且不发送外发邮件。一位未登录的访客在有两处冲突的一天看到了 16 个时段中的 14 个。那天有两次尝试因时段已被占用而被拒绝。另一天的预订成功了。在托管网站上，另一位未登录的访客看到了正确的空闲时段。9:30 的提交没有显示确认或错误提示，该时段仍保持可预约状态，且主日历上没有出现任何日程。我们尚未实测同步回写、外部信息源或在线运行的 mods。"
+      "h": "99d7ae618f08",
+      "t": "关于 Agent-Native Calendar 的说明来自其上架信息、合成日程的已发布图片以及我们在 2026 年 12 月 30 日查看的托管版应用，另有我们通过导入读取器测试的六个日历文件（四个含有重复事件的文件被拒绝，两个不含重复事件的文件被接受）和 12 个不同的 ICS 文件（四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的文件只计一次；21 个事件保留了标题；未测试保存到账户）。我们使用了一个本地开发副本上的重复预订链接，该副本采用合成日历，并且不发送外发邮件。一位未登录的访客在有两处冲突的一天看到了 16 个时段中的 14 个。那天有两次尝试因时段已被占用而被拒绝。另一天的预订成功了。在托管网站上，另一位未登录的访客看到了正确的空闲时段。9:30 的提交没有显示确认或错误提示，该时段仍保持可预约状态，且主日历上没有出现任何日程。我们尚未实测同步回写、外部信息源或在线运行的 mods。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -285,8 +285,8 @@
       "t": "只读分享链接"
     },
     "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar 的代码支持通过可分享的 ICS 链接添加外部日历，方式与网页版 Google Calendar 类似。要直接编辑 Outlook 或 iCloud 活动，请**在手机上保留 Google Calendar**。"
+      "h": "74a11109f6fa",
+      "t": "Agent-Native Calendar 支持通过可分享的 ICS 链接添加外部日历，方式与网页版 Google Calendar 类似。要直接编辑 Outlook 或 iCloud 活动，请**在手机上保留 Google Calendar**。"
     },
     "rev:calendar:compat.table.row[2].c[0]": {
       "h": "02af1d620cc2",
@@ -361,8 +361,8 @@
       "t": "我们的产品页面称，Agent-Native Calendar 可以将更改同步到 Google Calendar。活动仍保留在 Google Calendar 中。"
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar 可以比较访客与您分享的日程。Agent-Native Calendar 会在您连接的日历中查找可用时间。"
+      "h": "72df93d05568",
+      "t": "Google Calendar 可以比较访客与您分享的日程。Agent-Native Calendar 会在同一账号下的多个 Google 日历中查找可用时间。"
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",
@@ -393,12 +393,12 @@
       "t": "Google 在部分工作和学校方案中提供专注时间功能，例如 Workspace Business Standard；该功能可以代您减少会议安排。我们发布的图片显示，Agent-Native Calendar 中的 Focus Blocks 模组会推荐空闲时段。我们没有试用该模组。"
     },
     "rev:calendar:note:guest-reminders": {
-      "h": "aeb97a66c57b",
-      "t": "Google 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。"
+      "h": "47041a20de82",
+      "t": "Google 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 不发送这类邮件。"
     },
     "rev:calendar:note:questions": {
-      "h": "d8f445658d77",
-      "t": "Agent-Native Calendar 的代码支持自定义预约问题。我们尚未实际试用。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
+      "h": "922b93c1a710",
+      "t": "您向 Agent-Native Calendar 的代理提出要求时，它会添加问题，预约页面会显示该问题。链接表单中没有对应的字段。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -421,12 +421,12 @@
       "t": "**两个日历都提供免费的预订链接。** 个人 Google Calendar 账户包含一个预订页面。符合条件的付费计划还可同时核查多个日历、向访客发送提醒并通过 Stripe 收款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "f1db87b95ed8",
-      "t": "Agent-Native Calendar 的代码包括 "
+      "h": "fad7fdc3ca5a",
+      "t": "Agent-Native Calendar 提供用于一次预约的"
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
-      "h": "e312089a6f07",
-      "t": " 预订一次后过期的链接，以及 "
+      "h": "12c17035b818",
+      "t": "，它的代理还能添加"
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
       "h": "8326a85995c0",
@@ -441,20 +441,20 @@
       "t": "**任务列表、手机提醒和带重复事件的 .ics 文件全都留在 Google Calendar。**我们试的两个不带重复事件的文件被接受了。\n\n在符合条件的工作和学校方案上，Google 的 Focus time 还可以替你拒绝邀请。Agent-Native Calendar 的可选 Focus Blocks mod 只会建议 60 到 120 分钟的空档，我们还没有测试过。"
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
-      "h": "62cc7cecabca",
-      "t": "多种时长选项、自定义问题、必需的共同主持人和访客提醒邮件"
-    },
-    "rev:calendar:story:bookings.b[1].t[2]": {
-      "h": "865ed4ed838c",
-      "t": "，还支持"
-    },
-    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "ed802b3afe7e",
       "t": "一次性链接"
     },
-    "rev:calendar:story:bookings.b[1].t[5]": {
+    "rev:calendar:story:bookings.b[1].t[2]": {
+      "h": "3e0a2b2de611",
+      "t": "，并可设置 "
+    },
+    "rev:calendar:story:bookings.b[1].t[3]": {
       "h": "b6d54dadbecd",
       "t": "Zoom 和 Google Meet 链接"
+    },
+    "rev:calendar:story:bookings.b[1].t[5]": {
+      "h": "2c9ce6c4c8a2",
+      "t": "您自己的预约问题"
     },
     "rev:calendar:story:bookings.b[1].t[6]": {
       "h": "cdb4ee2aea69",

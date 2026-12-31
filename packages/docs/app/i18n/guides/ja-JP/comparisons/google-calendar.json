@@ -5,8 +5,8 @@
       "t": "デスクトップアプリからGoogleの予定を編集するのは簡単です。では、**予約ページや支払い**はどうなるのでしょうか？"
     },
     "alt:google-calendar:quickTake": {
-      "h": "89308bbf331c",
-      "t": "対象プランで有料の予約機能を使うなら**Google Calendar**を継続してください。\n**Thunderbird**ならデスクトップ上でGoogleの予定を編集できます。\n**Agent-Native Calendar**は複数カレンダーをまたいで空き時間を表示します。"
+      "h": "b4d20a455253",
+      "t": "対象プランで有料の予約機能を使うなら**Google Calendar**を継続してください。\n**Thunderbird**ならデスクトップ上でGoogleの予定を編集できます。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -265,8 +265,8 @@
       "t": "Google の予定を使える無料のデスクトップカレンダーをお探しなら、まずは **Thunderbird を試してみてください**。Agent-Native Calendar の Mod に興味があり、大切な情報が入っていない Google アカウントをお持ちなら、Agent-Native Calendar もお試しいただけます。お客様との予定を予約してもらう場合や、予約料金を請求する場合、スマートフォンで予定を管理する場合は、Google Calendar をお使いください。"
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "Google Calendar の情報は、Google のヘルプページに基づいています。このページでは、新しい Agent-Native Calendar のウェブアプリを紹介します。Focus Blocks Mod の情報は、公開されている画像に基づいています。確認できなかった機能には「不明」と記載しています。Agent-Native Calendar は、公開されているカレンダーファイル12件と、当社が作った繰り返し予定のないファイル2件を読み込みました。テスト用に作った繰り返し予定を含むファイル4件は読み込めず、代わりに Google Calendar で読み込むよう案内されました。Agent-Native Calendar は当社が開発しています。Thunderbird については、開発元のコードをもとに、現在の安定版に含まれる無料のデスクトップカレンダーを評価しています。Appointment は、開発元が提供する別のサインイン式予約サービスとしてのみ紹介しています。画像を確認するため、Linux で Thunderbird 153.9 の長期サポート版を開き、架空のメールと予定を使いました。アカウントには接続しておらず、機能のテストもしていません。\n\nこのページのユーザーレビューの分類には、Gemini モデルを使用しました。開発元の Google は Google Calendar も開発しています。\n\nGoogle Calendar は Google LLC の商標です。このガイドは Google の後援を受けておらず、Google との提携関係もありません。"
+      "h": "37a439671b96",
+      "t": "Google Calendar の情報は、Google のヘルプページに基づいています。このページでは、新しい Agent-Native Calendar のウェブアプリを紹介します。Focus Blocks Mod の情報は、公開されている画像に基づいています。確認できなかった機能には「不明」と記載しています。Agent-Native Calendar は、公開されているカレンダーファイル12件と、当社が作った繰り返し予定のないファイル2件を読み込みました。テスト用に作った繰り返し予定を含むファイル4件は読み込めず、代わりに Google Calendar で読み込むよう案内されました。Agent-Native Calendar は当社が開発しています。当社アプリの出典リンクは、サインインが必要なホスト版アプリか、2026年12月30日に撮ったその画面の画像を開きます。Thunderbird については、開発元のコードをもとに、現在の安定版に含まれる無料のデスクトップカレンダーを評価しています。Appointment は、開発元が提供する別のサインイン式予約サービスとしてのみ紹介しています。画像を確認するため、Linux で Thunderbird 153.9 の長期サポート版を開き、架空のメールと予定を使いました。アカウントには接続しておらず、機能のテストもしていません。\n\nこのページのユーザーレビューの分類には、Gemini モデルを使用しました。開発元の Google は Google Calendar も開発しています。\n\nGoogle Calendar は Google LLC の商標です。このガイドは Google の後援を受けておらず、Google との提携関係もありません。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar は Google Calendar と変更内容を同期できます。Thunderbird ではアドオンなしで Google の予定を表示、変更できます。予定は Google Calendar に保存されます。"
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar では、ゲストが共有したスケジュールを比較できます。Agent-Native Calendar では、接続したカレンダーから空いている時間を探します。Thunderbird では、ゲストを招待すると、相手のカレンダーで情報が共有されている場合に、複数人の空き時間と予定ありの時間を1つの表で確認できます。全員の都合が合う時間を探せます。"
+      "h": "90fefed4345e",
+      "t": "Google Calendar では、ゲストが共有したスケジュールを比較できます。Agent-Native Calendar では、1つのアカウント内の複数の Google カレンダーから空いている時間を探します。Thunderbird では、ゲストを招待すると、相手のカレンダーで情報が共有されている場合に、複数人の空き時間と予定ありの時間を1つの表で確認できます。全員の都合が合う時間を探せます。"
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",
@@ -317,12 +317,12 @@
       "t": "Google では、Workspace Business Standard など、一部の職場・学校向けプランで集中時間を設定できます。会議を自動的に断ることもできます。公開画像には、Agent-Native Calendar の Focus Blocks Mod が空き時間を提案する様子が掲載されています。この Mod は試していません。Thunderbird には、会議を自動的に断る集中時間の機能が見当たりませんでした。"
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google Calendar では、Google One Premium や Workspace Business Standard など、一部のプランでこれらの通知を送信できます。Agent-Native Calendar は、予約した人にリマインダーをメールで送信します。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment では、予約時と予約変更時にゲストへメールを送信します。Appointment には、会議前のリマインダーメールが見当たりませんでした。"
+      "h": "bf40b053cc9f",
+      "t": "Google Calendar では、Google One Premium や Workspace Business Standard など、一部のプランでこれらの通知を送信できます。Agent-Native Calendarは送りません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment では、予約時と予約変更時にゲストへメールを送信します。Appointment には、会議前のリマインダーメールが見当たりませんでした。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Agent-Native Calendar のコードは独自の予約質問に対応しています。実際の動作は未確認です。Google Calendar では、予約ページに質問を追加できます。Workspace Frontline と Essentials には予約ページが含まれていません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment で予約する人に尋ねられるのは、名前、メールアドレス、タイムゾーン、言語だけです。独自の質問を設定する項目はありません。"
+      "h": "25ec668de353",
+      "t": "Agent-Native Calendarはエージェントに頼むと質問を追加し、予約ページに表示されます。リンクの入力フォームに質問の欄はありません。Google Calendar では、予約ページに質問を追加できます。Workspace Frontline と Essentials には予約ページが含まれていません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment で予約する人に尋ねられるのは、名前、メールアドレス、タイムゾーン、言語だけです。独自の質問を設定する項目はありません。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",

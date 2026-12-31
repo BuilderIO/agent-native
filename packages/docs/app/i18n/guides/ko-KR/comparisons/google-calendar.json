@@ -5,8 +5,8 @@
       "t": "데스크톱 앱에서 Google 일정을 수정하는 일은 쉽습니다. 그렇다면 **예약 페이지와 결제**는 어떻게 될까요?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "89308bbf331c",
-      "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요.\n**Agent-Native Calendar**는 여러 캘린더에 걸쳐 빈 시간을 한눈에 보여줘요."
+      "h": "b4d20a455253",
+      "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -265,8 +265,8 @@
       "t": "Google 일정용 무료 데스크톱 캘린더를 원하신다면 **먼저 Thunderbird를 사용해 보세요**. 모드가 마음에 들고 중요한 정보가 없는 Google 계정이 있다면 Agent-Native Calendar를 사용해 보세요. 고객이 예약을 하거나, 예약에 요금을 청구하거나, 휴대전화로 일정을 관리한다면 Google Calendar를 계속 사용하세요."
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "Google Calendar에 대한 답변은 Google 도움말 페이지를 바탕으로 했습니다. 이 페이지에서는 더 새로운 Agent-Native Calendar 웹 앱을 다룹니다. Focus Blocks 모드에 대한 내용은 공개된 이미지에서 확인했습니다. 확인할 수 없는 내용은 미확인으로 표시했으며, 기능 등급을 매기기에는 미확인 항목이 너무 많습니다. Agent-Native Calendar는 공개된 캘린더 파일 12개와 저희가 만든 반복 일정 없는 파일 2개를 가져왔어요. 테스트용으로 만든 반복 일정 파일 4개는 가져오지 못했고, 대신 Google Calendar로 가져오라고 안내했어요. 저희가 Agent-Native Calendar를 만듭니다. Thunderbird에 대한 평가는 제작사의 코드로 확인한 현재 안정 버전의 무료 데스크톱 캘린더를 기준으로 했습니다. Appointment는 별도의 로그인형 예약 서비스로만 언급했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Calendar도 만듭니다.\n\nGoogle Calendar는 Google LLC의 상표입니다. 이 안내서는 Google의 후원이나 제휴를 받지 않습니다."
+      "h": "37a439671b96",
+      "t": "Google Calendar에 대한 답변은 Google 도움말 페이지를 바탕으로 했습니다. 이 페이지에서는 더 새로운 Agent-Native Calendar 웹 앱을 다룹니다. Focus Blocks 모드에 대한 내용은 공개된 이미지에서 확인했습니다. 확인할 수 없는 내용은 미확인으로 표시했으며, 기능 등급을 매기기에는 미확인 항목이 너무 많습니다. Agent-Native Calendar는 공개된 캘린더 파일 12개와 저희가 만든 반복 일정 없는 파일 2개를 가져왔어요. 테스트용으로 만든 반복 일정 파일 4개는 가져오지 못했고, 대신 Google Calendar로 가져오라고 안내했어요. 저희가 Agent-Native Calendar를 만듭니다. 저희 앱의 출처 링크는 로그인이 필요한 호스팅 앱이나 2026년 12월 30일에 찍은 그 화면 캡처를 엽니다. Thunderbird에 대한 평가는 제작사의 코드로 확인한 현재 안정 버전의 무료 데스크톱 캘린더를 기준으로 했습니다. Appointment는 별도의 로그인형 예약 서비스로만 언급했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Calendar도 만듭니다.\n\nGoogle Calendar는 Google LLC의 상표입니다. 이 안내서는 Google의 후원이나 제휴를 받지 않습니다."
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar는 Google Calendar와 변경 사항을 동기화할 수 있습니다. Thunderbird에서는 추가 기능 없이 Google 일정을 보고 변경할 수 있습니다. 일정은 Google Calendar에 그대로 저장됩니다."
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar에서는 게스트가 공유한 일정을 비교할 수 있습니다. Agent-Native Calendar는 연결한 캘린더에서 가능한 시간을 찾습니다. Thunderbird에서는 초대할 때 여러 사람의 한가한 시간과 바쁜 시간을 한 표에 표시할 수 있습니다. 상대방의 캘린더가 해당 정보를 제공하면 모두에게 맞는 시간을 찾을 수 있습니다."
+      "h": "90fefed4345e",
+      "t": "Google Calendar에서는 게스트가 공유한 일정을 비교할 수 있습니다. Agent-Native Calendar는 한 계정의 여러 Google 캘린더에서 가능한 시간을 찾습니다. Thunderbird에서는 초대할 때 여러 사람의 한가한 시간과 바쁜 시간을 한 표에 표시할 수 있습니다. 상대방의 캘린더가 해당 정보를 제공하면 모두에게 맞는 시간을 찾을 수 있습니다."
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",
@@ -317,12 +317,12 @@
       "t": "Google은 Workspace Business Standard 같은 일부 직장 및 학교 요금제에서 집중 시간 기능을 제공합니다. 이 기능은 회의를 자동으로 거절할 수 있습니다. 공개된 이미지에는 Agent-Native Calendar의 Focus Blocks 모드가 가능한 시간을 제안하는 모습이 나와 있습니다. 이 모드는 사용해 보지 않았습니다. Thunderbird에는 회의를 자동으로 거절하는 집중 시간 기능이 없는 것으로 확인했습니다."
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google Calendar는 Google One Premium, Workspace Business Standard 같은 일부 요금제에서 이 알림을 보냅니다. Agent-Native Calendar는 예약한 사람에게 이메일로 알림을 보냅니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment는 예약 시와 예약 변경 시 게스트에게 이메일을 보냅니다. Appointment에서는 회의 전에 보내는 알림 이메일을 찾지 못했습니다."
+      "h": "bf40b053cc9f",
+      "t": "Google Calendar는 Google One Premium, Workspace Business Standard 같은 일부 요금제에서 이 알림을 보냅니다. Agent-Native Calendar는 보내지 않습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment는 예약 시와 예약 변경 시 게스트에게 이메일을 보냅니다. Appointment에서는 회의 전에 보내는 알림 이메일을 찾지 못했습니다."
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Agent-Native Calendar 코드에는 맞춤 예약 질문 지원이 들어 있습니다. 실제로 사용해 보지는 않았습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment에서는 예약자의 이름, 이메일, 시간대, 언어만 물어볼 수 있으며 직접 질문을 설정하는 기능은 없습니다."
+      "h": "25ec668de353",
+      "t": "Agent-Native Calendar는 에이전트에게 요청하면 질문을 추가하며, 예약 페이지에 표시됩니다. 링크 양식에는 이를 위한 칸이 없습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment에서는 예약자의 이름, 이메일, 시간대, 언어만 물어볼 수 있으며 직접 질문을 설정하는 기능은 없습니다."
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",

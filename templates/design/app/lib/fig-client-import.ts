@@ -23,7 +23,7 @@ import {
   MAX_CLIENT_IMAGE_BYTES,
   type RenderedBrowserFigImport,
 } from "./fig-import-worker-session";
-import { gzipBase64 } from "./gzip-base64.js";
+import { gzipBase64 } from "./gzip-base64";
 
 export { MAX_CLIENT_FIG_BYTES, MAX_CLIENT_IMAGE_BYTES };
 
@@ -67,7 +67,10 @@ export class FigImportWorkerError extends Error {
 export interface PreparedFigImport {
   file: File;
   summary: FigImportSummary;
-  render(selection?: ReadonlySet<string>): Promise<RenderedBrowserFigImport>;
+  render(
+    selection?: ReadonlySet<string>,
+    maxFrameHtmlBytes?: number,
+  ): Promise<RenderedBrowserFigImport>;
   dispose(): void;
 }
 
@@ -80,7 +83,8 @@ function startFigImportWorker(): FigImportWorker {
     const session = createFigImportSession();
     return {
       prepare: (file) => session.prepare(file),
-      render: async (selection) => session.render(selection),
+      render: async (selection, maxFrameHtmlBytes) =>
+        session.render(selection, maxFrameHtmlBytes),
       dispose: () => {},
     };
   }
@@ -147,8 +151,12 @@ function startFigImportWorker(): FigImportWorker {
     });
   return {
     prepare: (file) => call<FigImportSummary>({ type: "prepare", file }),
-    render: (selection) =>
-      call<RenderedBrowserFigImport>({ type: "render", selection }),
+    render: (selection, maxFrameHtmlBytes) =>
+      call<RenderedBrowserFigImport>({
+        type: "render",
+        selection,
+        maxFrameHtmlBytes,
+      }),
     dispose: () => stop(new Error("The .fig import was cancelled.")),
   };
 }
@@ -176,12 +184,6 @@ async function callWithOneRetry<T>(
   }
 }
 
-async function encodeOversizedFrame<T extends { content: string }>(frame: T) {
-  if (utf8ByteLength(frame.content) <= MAX_FIG_FRAME_HTML_BYTES) return frame;
-  const { content, ...rest } = frame;
-  return { ...rest, contentGzipBase64: await gzipBase64(content) };
-}
-
 async function packSaveBatches<T>(frames: T[]): Promise<T[][]> {
   const batches: T[][] = [];
   let batch: T[] = [];
@@ -207,6 +209,13 @@ async function packSaveBatches<T>(frames: T[]): Promise<T[][]> {
   }
   if (batch.length > 0) batches.push(batch);
   return batches;
+}
+
+/** A screen too big to send as text travels compressed. */
+async function encodeOversizedFrame<T extends { content: string }>(frame: T) {
+  if (utf8ByteLength(frame.content) <= MAX_FIG_FRAME_HTML_BYTES) return frame;
+  const { content, ...rest } = frame;
+  return { ...rest, contentGzipBase64: await gzipBase64(content) };
 }
 
 function relativeFramePositions({
@@ -286,7 +295,7 @@ export function completeFigInBrowser(
     originalName,
     ownerEmail: "",
     normalizeHtml: (content: string) => content,
-    maxFrameHtmlBytes: MAX_FIG_FILE_FRAME_HTML_BYTES,
+    maxFrameHtmlBytes: rendered.maxFrameHtmlBytes,
     limits: BROWSER_FIG_LIMITS,
     uploader,
   });
@@ -302,7 +311,7 @@ export async function importFigInBrowser(
   let rendered: RenderedBrowserFigImport;
   try {
     onProgress?.({ phase: "rendering" });
-    rendered = await prepared.render();
+    rendered = await prepared.render(undefined, MAX_FIG_FILE_FRAME_HTML_BYTES);
   } catch (error) {
     if (error instanceof FigImportWorkerError) throw error;
     const message = error instanceof Error ? error.message : String(error);
