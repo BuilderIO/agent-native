@@ -735,6 +735,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "격리된 Open WebUI 0.14.3 Admin Settings Web Search 페이지에서 Enable Web Search를 켜면 Web Search Confirmation 토글, 닫힌 Web Search Engine 선택기, Search Limits, Domain Filter List가 나타나고 끄면 다시 숨겨지며 API 키 입력, 엔진 선택, 검색 실행은 없습니다"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "9cf780bb4b92",
+      "t": "작업당 7회 · Mac · 2026년 12월 28일"
     }
   }
 }

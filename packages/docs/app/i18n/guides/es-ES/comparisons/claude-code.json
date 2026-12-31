@@ -645,8 +645,8 @@
       "t": "¿Puedo usar mi plan de Claude en OpenCode?"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "defd24281f83",
-      "t": "**Sí.** OpenCode indica que primero instales Claude Code e inicies sesión. Su modo Claude Agent ejecuta Claude Code en tu ordenador, pero omite tus ajustes de Claude Code, CLAUDE.md, hooks, skills, servidores MCP y memoria."
+      "h": "3a985b5f4681",
+      "t": "**Sí.** OpenCode indica que primero instales Claude Code e inicies sesión. Su documentación de Claude Agent señala que Claude Agent pasa el archivo AGENTS.md, las skills, las herramientas y los permisos de OpenCode, mientras que los ajustes propios de Claude Code, CLAUDE.md, hooks, skills, servidores MCP y memoria no se cargan."
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -657,8 +657,8 @@
       "t": "¿Tengo que reescribir mi CLAUDE.md?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "35c71303cb0a",
-      "t": "**Normalmente puedes conservarlo.** OpenCode indica que AGENTS.md tiene prioridad cuando ambos archivos están en la misma carpeta. Si usas Claude Agent, omite las instrucciones de Claude Code."
+      "h": "6e8bfedd8cd9",
+      "t": "**En sesiones estándar de OpenCode, sí.** La documentación de instrucciones de OpenCode dice que recurre a CLAUDE.md cuando falta AGENTS.md. Su documentación de Claude Agent dice que Claude Agent pasa AGENTS.md y no carga los archivos CLAUDE.md de Claude Code, así que conserva AGENTS.md si usas Claude Agent."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -717,8 +717,8 @@
       "t": "¿Puedes conservar la configuración de tu proyecto?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "ad9f8f28bf4b",
-      "t": "**OpenCode suele encontrar las skills en tu carpeta .claude.** **Los permisos van por separado.** OpenCode dice que gana la última regla coincidente. Si te conectas mediante Claude Agent, también tendrás que tener en cuenta la configuración y las skills que ese modo omite."
+      "h": "135cce5ac23e",
+      "t": "**La documentación de skills de OpenCode incluye las carpetas globales y de proyecto .claude/skills para el descubrimiento.** **Los permisos van por separado** (OpenCode dice que gana la última regla coincidente). En el modo Claude Agent, la documentación de OpenCode indica que los ajustes propios de Claude Code, CLAUDE.md, hooks, skills, memoria y servidores MCP no se cargan."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",
@@ -729,12 +729,12 @@
       "t": "Claude Code en T3 Code y en una terminal"
     },
     "cmp:claude-code:link[1]": {
-      "h": "c0aca1aa4cae",
-      "t": "Análisis de T3 Code"
+      "h": "6f07826b134d",
+      "t": "OpenCode vs Claude Code"
     },
     "cmp:claude-code:link[2]": {
-      "h": "09ffc8a855e8",
-      "t": "Inicio de sesión y facturación de Codex CLI"
+      "h": "c0aca1aa4cae",
+      "t": "Análisis de T3 Code"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -765,16 +765,16 @@
       "t": "para un asistente de terminal gratuito y de código abierto que guarda cada cambio en Git, usando el modelo que elijas"
     },
     "cmp:claude-code:link[5]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Configuración de Claude Code"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "ffe0ceda3bac",
       "t": "Ajustes de MCP en T3 Code"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "09ffc8a855e8",
+      "t": "Inicio de sesión y facturación de Codex CLI"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -793,6 +793,10 @@
       "t": "Codex CLI lee AGENTS.md. Puede añadir CLAUDE.md a la lista de nombres de archivo alternativos en los ajustes para que se lea cuando falte AGENTS.md. Al pulsar Esc dos veces, solo retrocede en el chat; para recuperar cambios en archivos, use Git."
     },
     "cmp:claude-code:link[6]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[7]": {
       "h": "9ac1a92890bd",
       "t": "Aplicación de escritorio de ChatGPT para Windows"
     }

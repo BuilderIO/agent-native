@@ -735,6 +735,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "9cf780bb4b92",
+      "t": "每项任务七轮 · Mac · 2026年12月28日"
     }
   }
 }

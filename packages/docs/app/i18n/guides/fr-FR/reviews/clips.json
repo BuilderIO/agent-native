@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "Médiane de cinq essais par tâche · Mac · 30 décembre 2026"
     }
   }
 }

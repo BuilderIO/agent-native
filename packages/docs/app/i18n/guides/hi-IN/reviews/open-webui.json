@@ -735,6 +735,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "एक अलग-थलग Open WebUI 0.14.3 के Admin Settings के Web Search पृष्ठ पर Enable Web Search चालू करने से Web Search Confirmation टॉगल, बंद Web Search Engine चयनकर्ता, Search Limits और Domain Filter List दिखाई देते हैं, और इसे फिर बंद करने से वे दोबारा छिप जाते हैं, बिना कोई API कुंजी डाले, कोई इंजन चुने या कोई खोज चलाए"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "9cf780bb4b92",
+      "t": "हर काम के सात राउंड · Mac · 28 दिसंबर 2026"
     }
   }
 }

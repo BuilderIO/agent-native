@@ -761,8 +761,8 @@
       "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum."
     },
     "cmp:google-photos:trial.method": {
-      "h": "bea4385ebfcf",
-      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección. Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "810bd34265bc",
+      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección. Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. La comparativa independiente de Ente Photos usó tareas distintas y ejecutó ambos servidores en una máquina virtual Linux en un Mac. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0). Los tiempos de subida de Google Photos incluyen nuestra propia comprobación del final, hasta alrededor de medio segundo cada uno."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",

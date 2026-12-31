@@ -657,20 +657,20 @@
       "t": "Mac mini で行った新しいテストでは、PNG の書き出しは Compositor のほうが高速でした。もう一度テストした後、このグラフを更新します。"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "2e99896ed340",
+      "t": "このグラフはブラウザでの Compositor と PhotoCraft を比較しています。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "cca6ab677729",
+      "t": "このグラフはブラウザでの Compositor と PhotoCraft を比較しています。Photoshop は PhotoCraft よりはるかに早く PNG を書き出しました。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux での GIMP と PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**Linuxでは3つの作業すべてでGIMPが速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
+      "h": "f00a279812d7",
+      "t": "**Linuxでは3つの作業すべてでGIMPがPhotoCraftより速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

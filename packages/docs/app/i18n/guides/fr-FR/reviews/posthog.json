@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     }
   }
 }

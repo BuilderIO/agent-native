@@ -485,8 +485,8 @@
       "t": "일부 사용자는 Google이 StackEdit의 Drive 접근을 막았다고 보고했습니다."
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "cdc0c70fc7c2",
-      "t": "StackEdit에 열린 가상의 Trail 워크숍 브리프입니다. 왼쪽에서 Markdown으로 Checklist 제목과 굵은 글씨의 체크된 할 일을 입력하면 오른쪽에 서식이 적용된 제목과 체크된 상자가 실시간으로 렌더링된 뒤 처음 상태로 돌아갑니다."
+      "h": "e3e9561f5418",
+      "t": "StackEdit에 열린 가상의 Trail 워크숍 브리프입니다. 왼쪽에서 Markdown으로 Checklist 제목과 굵은 글씨의 체크된 할 일을 입력하면 오른쪽에 서식이 적용된 제목과 체크된 상자가 실시간으로 렌더링됩니다."
     },
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",

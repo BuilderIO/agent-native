@@ -561,12 +561,12 @@
       "t": "Univer Sheets 中打开了一张虚构的仓库供货表，Quick pivot 面板也处于打开状态。切换到 Quick pivot 标签页后，会显示按仓库和商品划分的箱数总计，随后又回到 Sheet1。"
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "Univer Sheets 鸟类计数表中，在 Pine Ridge 空白的 Annual 单元格输入 =SUM(B2:E2)，按 Enter 计算出 190，点击该单元格会显示公式而 190 仍保持显示，然后删除恢复空白单元格"
+      "h": "649ee0bfad6d",
+      "t": "在 Univer Sheets 中输入 =SUM(B2:E2) 会将 Pine Ridge 四个季节的鸟类计数相加。全年总计为 190。"
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
+      "h": "f3572e443ef9",
+      "t": "在 Univer Sheets 中按地区筛选九笔订单后，剩下三笔 West 订单。清除筛选后九笔订单全部恢复。"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",

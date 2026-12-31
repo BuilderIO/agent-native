@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips 顯示一個虛構的 Juniper Supply 導覽畫面，暫停在開頭。點擊 0:08 留言時間戳，播放器會直接跳到 Delivery and settings，並在時間軸上標出該留言，接著往回拖曳即可回到開頭。"
+    },
+    "orig:loom:perf.scope": {
+      "h": "1a1cd8233130",
+      "t": "每項工作 5 次執行的中位數 · Mac · 2026 年 12 月 30 日"
     }
   }
 }

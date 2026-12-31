@@ -4899,6 +4899,8 @@ const ptBR = {
     sourceLink: "gratuito e de código aberto",
   },
   speed: {
+    timedApart: "{{app}} e {{original}} foram cronometrados em testes separados, por isso suas notas de velocidade não podem ser comparadas diretamente.",
+    stepsOnly: "Esses tempos cobrem apenas as etapas mostradas. Pequenas diferenças podem vir da atividade em segundo plano.",
     linkedTests:
       "O {{shared}} participou de dois testes, e o usamos para colocar {{extra}} na mesma escala do teste com {{other}}. Isso supõe que a diferença entre {{extra}} e {{shared}} seria a mesma nessas tarefas.",
     separateTests:
@@ -4933,6 +4935,9 @@ const ptBR = {
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },
   grades: {
+    noScores: "Esses apps não têm pontuação nesta comparação.",
+    seeResults: "Ver os resultados de edição",
+    notGradedWeighted: "Sem nota: {{columns}}. Esta pontuação é uma média ponderada das outras notas.",
     app: "App",
     tableLabel: "Notas de cada app",
     about: "Sobre estas notas",

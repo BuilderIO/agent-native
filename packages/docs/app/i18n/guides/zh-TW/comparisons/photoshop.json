@@ -657,20 +657,20 @@
       "t": "在 Mac mini 上進行的一項較新測試發現，Compositor 匯出 PNG 較快。再做一次測試後，我們會更新此圖表。"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "2e99896ed340",
+      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "cca6ab677729",
+      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux 上的 GIMP 與 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**GIMP 在 Linux 上的三項工作都較快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
+      "h": "f00a279812d7",
+      "t": "**GIMP 在 Linux 上的三項工作都比 PhotoCraft 更快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

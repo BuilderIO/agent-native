@@ -759,6 +759,10 @@
     "rev:t3:method[1][7]": {
       "h": "e22dac9e208a",
       "t": "撤销与权限检查"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "f60543f8a999",
+      "t": "每项任务三轮 · Mac · 2026年12月30日"
     }
   }
 }

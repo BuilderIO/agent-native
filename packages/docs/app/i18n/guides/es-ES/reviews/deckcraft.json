@@ -93,8 +93,8 @@
       "t": "La diapositiva de portada de la NASA en DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando diapositivas sobre las fases de la Luna en el clasificador de diapositivas de DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "c6e1226f791d",
@@ -489,8 +489,8 @@
       "t": "Ambas permiten insertar una tabla y editar sus celdas directamente en la diapositiva."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando diapositivas sobre las fases de la Luna en el clasificador de diapositivas de DeckCraft."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "La presentación Northern Lights integrada en DeckCraft en Slide Sorter. Flag overflow muestra un cuadro de texto demasiado alto en la diapositiva 1. Al hacer clic en él, se abre la diapositiva con ese subtítulo seleccionado y su segunda línea por debajo del cuadro. Después vuelven las diapositivas."
     },
     "rev:deckcraft:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. Los tres tardaron más o menos lo mismo en abrir la presentación y llegar a la última diapositiva. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. DeckCraft y PowerPoint estuvieron cerca al abrir la presentación y llegar a la última diapositiva. DeckCraft iba ligeramente por delante, pero su ventaja resulta demasiado pequeña para declarar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "El editor web de DeckCraft con el título Northern Lights seleccionado en la diapositiva 1 donde Command-V pega el texto plano Aurora Season Guide con el estilo coincidente, y luego deshacer restaura Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. DeckCraft y PowerPoint estuvieron cerca al abrir la presentación y llegar a la última diapositiva. DeckCraft iba ligeramente por delante, pero su ventaja resulta demasiado pequeña para declarar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Cinco rondas por tarea · Mac · 30 de diciembre de 2026"
     }
   }
 }

@@ -671,7 +671,17 @@ function OverallPanel({
     <p className={line}>
       {onlyReviews && !english
         ? t("grades.weightedOther", { app: product.name })
-        : translate(pendingText(pending, product.name))}
+        : !english &&
+            pending.counted &&
+            pending.counted.length > 1 &&
+            pending.waiting.every((name) => !pending.why?.[name])
+          ? t("grades.notGradedWeighted", {
+              columns: formatPerformanceList(
+                pending.waiting.map((name) => t(columnTextKeys[name] ?? name)),
+                locale,
+              ),
+            })
+          : translate(pendingText(pending, product.name))}
     </p>
   );
   if (overall === null) {
@@ -927,6 +937,10 @@ function GradeNote({ note }: { note: string }) {
   const { t, english } = usePreviewLocale();
   let text = useEvidenceLabel()(note);
   if (!english) {
+    const own = / is (.+?)’s? own format, so there’s nothing to grade\.$/.exec(
+      note,
+    );
+    if (own) text = t("grades.nativeNote", { app: own[1] ?? "" });
     if (note === fileGrade("excel", "LibreOffice Calc")?.note)
       text = t("guideSections.excelSample");
     if (note === fileGrade("google-sheets", "GridCraft")?.note)

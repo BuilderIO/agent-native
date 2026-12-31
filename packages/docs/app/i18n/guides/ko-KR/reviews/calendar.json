@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "ae5aef23fced",
+      "t": "Mac 1대 · 2026년 12월 27일 · 실행 5회, 월 변경 3라운드, 검색 5라운드"
     }
   }
 }

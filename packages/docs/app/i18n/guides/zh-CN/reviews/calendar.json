@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "ae5aef23fced",
+      "t": "一台 Mac · 2026年12月27日 · 五次启动、三轮切换月份和五轮搜索"
     }
   }
 }

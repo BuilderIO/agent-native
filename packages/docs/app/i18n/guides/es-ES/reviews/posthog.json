@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog en Linux muestra un embudo de registro ficticio. De 403 visitantes de la página principal, 42 llegaron a la página de registro y 21 se registraron. El gráfico muestra que 361 visitantes abandonaron en el primer paso. Seleccionar ese paso abre una lista de visitantes."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     }
   }
 }

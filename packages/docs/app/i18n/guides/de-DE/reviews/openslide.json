@@ -441,8 +441,8 @@
       "t": "Das Deck, das Open Slide exportierte, geöffnet in PowerPoint mit ausgewählter SCIENCE-Textbox zum Bearbeiten"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie brauchten alle drei etwa gleich lang. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide zum Export"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Fünf Durchgänge pro Aufgabe · Mac · 30. Dezember 2026"
     }
   }
 }

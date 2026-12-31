@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "Linux 版 PostHog 顯示一個虛構的註冊漏斗。在 403 位首頁訪客中，有 42 位到達註冊頁，21 位完成註冊。圖表顯示有 361 位訪客在第一步流失。選取該步驟會開啟訪客清單。"
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · 2026 年 12 月 27 日"
     }
   }
 }

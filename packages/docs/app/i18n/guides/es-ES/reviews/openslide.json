@@ -441,8 +441,8 @@
       "t": "La presentación que exportó Open Slide, abierta en PowerPoint con su cuadro de texto SCIENCE seleccionado para editar"
     },
     "rev:openslide:perf": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. Los tres tardaron más o menos lo mismo en abrir la presentación y llegar a la última diapositiva. La exportación a PDF de DeckCraft es ahora más rápida."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. DeckCraft y PowerPoint estuvieron cerca al abrir la presentación y llegar a la última diapositiva. DeckCraft iba ligeramente por delante, pero su ventaja resulta demasiado pequeña para declarar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide sobre la exportación"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint hizo antes el PDF de una presentación muy larga**, por delante de Open Slide, con la edición web de DeckCraft muy atrás. DeckCraft y PowerPoint estuvieron cerca al abrir la presentación y llegar a la última diapositiva. DeckCraft iba ligeramente por delante, pero su ventaja resulta demasiado pequeña para declarar un ganador si no esperamos al botón Copilot de PowerPoint. La exportación a PDF de DeckCraft es ahora más rápida."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Cinco rondas por tarea · Mac · 30 de diciembre de 2026"
     }
   }
 }

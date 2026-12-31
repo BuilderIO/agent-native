@@ -511,6 +511,10 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Immich 4.0.1 autohospedado que muestra un álbum ficticio Coastal Lights donde abrir Compartir y Opciones y desplazarse por el formulario de creación de enlace muestra las opciones de contraseña, caducidad, metadatos, descarga y subida, y cancelar vuelve al álbum sin crear un enlace"
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "b8109cb57dbc",
+      "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     }
   }
 }

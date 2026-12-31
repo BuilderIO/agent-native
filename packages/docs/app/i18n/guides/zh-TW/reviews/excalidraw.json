@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "在有 1,600 張便利貼的看板上執行三項作業的中位數耗時，每款應用程式測三回合 · 2026年12月27日"
     }
   }
 }
