@@ -1064,23 +1064,25 @@ function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
   }
   const configured = getAppConfig().database.schema;
   if (!firstDeclared) {
-    if (configured !== DEFAULT_DB_SCHEMA) {
-      for (const [key, value] of Object.entries(schemaObj)) {
-        if (is(value, PgTable)) {
-          const config = getTableConfig(value);
-          const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
-          if (tableSchema !== configured) {
-            throw new Error(
-              `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
-            );
-          }
-        } else if (isPgEnum(value)) {
-          const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
-          if (enumSchema !== configured) {
-            throw new Error(
-              `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Define app enums with defineAppSchema("${configured}").enum(...).`,
-            );
-          }
+    for (const [key, value] of Object.entries(schemaObj)) {
+      if (is(value, PgTable)) {
+        const config = getTableConfig(value);
+        const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+        if (tableSchema !== configured) {
+          throw new Error(
+            configured === DEFAULT_DB_SCHEMA
+              ? `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema } }) defaults to "${DEFAULT_DB_SCHEMA}", but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Configure defineAppConfig({ database: { schema: "${tableSchema}" } }) or define the table in "${DEFAULT_DB_SCHEMA}".`
+              : `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
+          );
+        }
+      } else if (isPgEnum(value)) {
+        const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
+        if (enumSchema !== configured) {
+          throw new Error(
+            configured === DEFAULT_DB_SCHEMA
+              ? `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema } }) defaults to "${DEFAULT_DB_SCHEMA}", but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Configure defineAppConfig({ database: { schema: "${enumSchema}" } }) or define the enum in "${DEFAULT_DB_SCHEMA}".`
+              : `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Define app enums with defineAppSchema("${configured}").enum(...).`,
+          );
         }
       }
     }

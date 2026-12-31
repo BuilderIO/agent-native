@@ -98,4 +98,108 @@ describe("runMigrations with dedicated app schema (PGlite)", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+
+  it("fails loudly before creating ledger or app tables when public base tables have rows", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "an-mig-guard-"));
+    vi.stubEnv("DATABASE_URL", `pglite:${path.join(dir, "db")}`);
+    try {
+      await getDbExec().execute(
+        "CREATE TABLE public.deals (id TEXT PRIMARY KEY)",
+      );
+      await getDbExec().execute("INSERT INTO public.deals (id) VALUES ('d1')");
+
+      const plugin = runMigrations(
+        [
+          {
+            version: 1,
+            name: "create-deals",
+            sql: "CREATE TABLE IF NOT EXISTS deals (id TEXT PRIMARY KEY)",
+          },
+        ],
+        {
+          schema: "app_crm",
+          table: "_app_migrations",
+        },
+      );
+
+      const exitError = new Error("exit");
+      const exitSpy = vi.spyOn(process, "exit").mockImplementation((() => {
+        throw exitError;
+      }) as never);
+      const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(plugin(null)).rejects.toBe(exitError);
+        expect(exitSpy).toHaveBeenCalledWith(1);
+        expect(errSpy.mock.calls.flat().join("\n")).toMatch(
+          /agent-native db-move-schema --to app_crm --tables deals/,
+        );
+      } finally {
+        exitSpy.mockRestore();
+        errSpy.mockRestore();
+      }
+
+      const appTables = await getDbExec().execute(
+        `SELECT table_name
+         FROM information_schema.tables
+         WHERE table_schema = 'app_crm'`,
+      );
+      expect(appTables.rows).toEqual([]);
+    } finally {
+      await closeDbExec();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("allows dedicated-schema migrations when public table is empty or a compatibility view", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "an-mig-view-"));
+    vi.stubEnv("DATABASE_URL", `pglite:${path.join(dir, "db")}`);
+    try {
+      await getDbExec().execute("CREATE SCHEMA app_crm");
+      await getDbExec().execute(
+        "CREATE TABLE app_crm.deals (id TEXT PRIMARY KEY)",
+      );
+      await getDbExec().execute("INSERT INTO app_crm.deals (id) VALUES ('d1')");
+      await getDbExec().execute(
+        "CREATE VIEW public.deals AS SELECT * FROM app_crm.deals",
+      );
+      await getDbExec().execute(
+        "CREATE TABLE public.notes (id TEXT PRIMARY KEY)",
+      );
+
+      const plugin = runMigrations(
+        [
+          {
+            version: 1,
+            name: "create-deals",
+            sql: "CREATE TABLE IF NOT EXISTS deals (id TEXT PRIMARY KEY)",
+          },
+          {
+            version: 2,
+            name: "create-notes",
+            sql: "CREATE TABLE IF NOT EXISTS notes (id TEXT PRIMARY KEY)",
+          },
+        ],
+        {
+          schema: "app_crm",
+          table: "_app_migrations",
+        },
+      );
+
+      await plugin(null);
+
+      const appTables = await getDbExec().execute(
+        `SELECT table_name
+         FROM information_schema.tables
+         WHERE table_schema = 'app_crm' AND table_name IN ('deals', 'notes')
+         ORDER BY table_name`,
+      );
+      expect(appTables.rows).toEqual([
+        { table_name: "deals" },
+        { table_name: "notes" },
+      ]);
+    } finally {
+      await closeDbExec();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });
