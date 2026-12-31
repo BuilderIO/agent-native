@@ -9,7 +9,7 @@ index e8b6b39..cc6fe41 100644
 -web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "Event", "EventTarget", "UrlSearchParams"] }
 +web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "CustomEvent", "Event", "EventTarget", "UrlSearchParams"] }
 diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
-index 86e5e65..179fc44 100644
+index 86e5e65..8b8d6bc 100644
 --- a/apps/deckcraft-web/src/web.rs
 +++ b/apps/deckcraft-web/src/web.rs
 @@ -60,6 +60,8 @@ pub fn start() {
@@ -47,7 +47,7 @@ index 86e5e65..179fc44 100644
 +        let detail = event.detail();
 +        let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
 +        let (Some(url), Some(state)) = (field("url"), field("state")) else { return };
-+        push_inbox(&inbox, InboxEvent::Download { url, state });
++        push_inbox(&inbox, InboxEvent::Download { url, state, name: field("name") });
 +        ctx.request_repaint();
 +    });
 +    // The window owns this listener for the lifetime of the page.
@@ -75,18 +75,22 @@ index 86e5e65..179fc44 100644
  
  fn mime_for(name: &str) -> &'static str {
 diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
-index cdf1acf..6d4ab3b 100644
+index cdf1acf..91c98c1 100644
 --- a/crates/engine/src/cmd/file.rs
 +++ b/crates/engine/src/cmd/file.rs
-@@ -513,6 +513,19 @@ pub fn mark_saved(s: &mut Session, path: Option<String>) -> Result<()> {
+@@ -513,6 +513,23 @@ pub fn mark_saved(s: &mut Session, path: Option<String>) -> Result<()> {
      Ok(())
  }
  
 +/// Desktop finished writing a download. The deck can now be hidden, closed or
 +/// edited further. Keep its current contents and history, including newer recovery data.
-+pub fn confirm_download(s: &mut Session, uid: u64, written: Arc<Presentation>) {
++/// `path` (when given) is the name it was written under, and becomes its file.
++pub fn confirm_download(s: &mut Session, uid: u64, written: Arc<Presentation>, path: Option<String>) {
 +    let Some(st) = s.docs.iter_mut().find(|d| d.uid == uid) else { return };
 +    st.saved_doc = written;
++    if path.is_some() {
++        st.path = path;
++    }
 +    st.revision += 1;
 +    if !st.is_dirty()
 +        && let Some(dir) = &s.recovery_dir
@@ -124,7 +128,7 @@ index 41c5e27..ad5d62d 100644
              // A page that keeps the files (`?host=parent`): Save by id (the command palette) goes
              // to the page like Ctrl+S. The engine would write to the presentation's path, which a
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 808e1e7..1f7f553 100644
+index 808e1e7..7998674 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
 @@ -3,6 +3,12 @@ use super::{
@@ -192,11 +196,11 @@ index 808e1e7..1f7f553 100644
              match self.session.execute("file.save", &json!({})) {
                  Ok(_) => self.set_status("Saved"),
                  Err(e) => self.set_status(e.to_string()),
-@@ -621,14 +647,34 @@ impl SlideApp {
+@@ -621,14 +647,38 @@ impl SlideApp {
          }
      }
  
-+    fn finish_download(&mut self, url: &str, state: &str) {
++    fn finish_download(&mut self, url: &str, state: &str, name: Option<String>) {
 +        if !matches!(state, "completed" | "cancelled" | "interrupted") {
 +            return;
 +        }
@@ -209,7 +213,11 @@ index 808e1e7..1f7f553 100644
 +                    self.pending_saves.remove(i);
 +                }
 +            }
-+            deckcraft_engine::cmd::file::confirm_download(&mut self.session, save.uid, save.snapshot);
++            // Only a bare file name becomes the deck's file. Anything else counts as none.
++            let name = name.filter(|n| {
++                !matches!(n.as_str(), "" | "." | "..") && !n.contains(|c: char| matches!(c, '/' | '\\') || c.is_control())
++            });
++            deckcraft_engine::cmd::file::confirm_download(&mut self.session, save.uid, save.snapshot, name);
 +            self.sync_hidden_unsaved_notice();
 +        }
 +    }
@@ -223,11 +231,11 @@ index 808e1e7..1f7f553 100644
          };
          for event in events {
              match event {
-+                InboxEvent::Download { url, state } => self.finish_download(&url, &state),
++                InboxEvent::Download { url, state, name } => self.finish_download(&url, &state, name),
                  InboxEvent::Cancelled { id } => self.pending_files.retain(|r| r.id != id),
                  InboxEvent::File(file) => self.apply_external_file(file.id, &file.name, &file.bytes),
              }
-@@ -1179,3 +1225,164 @@ mod hidden_unsaved_tests {
+@@ -1179,3 +1229,227 @@ mod hidden_unsaved_tests {
          assert_eq!(n2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
      }
  }
@@ -256,13 +264,73 @@ index 808e1e7..1f7f553 100644
 +    }
 +
 +    fn answer(app: &mut SlideApp, n: usize, state: &str) {
-+        let event = InboxEvent::Download { url: format!("blob:{n}"), state: state.into() };
++        answer_named(app, n, state, None);
++    }
++
++    fn answer_named(app: &mut SlideApp, n: usize, state: &str, name: Option<&str>) {
++        let event = InboxEvent::Download { url: format!("blob:{n}"), state: state.into(), name: name.map(Into::into) };
 +        app.services.inbox.as_ref().unwrap().lock().unwrap().push(event);
 +        app.drain_inbox();
 +    }
 +
 +    fn dirty(app: &SlideApp) -> bool {
 +        app.session.active().unwrap().is_dirty()
++    }
++
++    fn title(app: &SlideApp) -> String {
++        app.session.active().unwrap().title()
++    }
++
++    /// An edited deck, and the file name each save asks Desktop for.
++    fn recording() -> (SlideApp, std::rc::Rc<std::cell::RefCell<Vec<String>>>) {
++        let mut app = edited();
++        let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
++        let seen = asked.clone();
++        app.services.save_download = Some(Box::new(move |name, _| {
++            seen.borrow_mut().push(name.to_owned());
++            Ok(format!("blob:{}", seen.borrow().len()))
++        }));
++        (app, asked)
++    }
++
++    #[test]
++    fn later_saves_use_the_name_chosen_in_the_save_window() {
++        let (mut app, asked) = recording();
++        app.save_as_dialog("pptx");
++        answer_named(&mut app, 1, "completed", Some("renamed.pptx"));
++        assert_eq!(title(&app), "renamed");
++        app.save_as_dialog("pptx");
++        assert_eq!(asked.borrow()[1], "renamed.pptx");
++        answer_named(&mut app, 2, "completed", Some("second.pptx"));
++        app.save();
++        assert_eq!(asked.borrow()[2], "second.pptx");
++    }
++
++    #[test]
++    fn only_a_matching_completion_with_a_bare_file_name_renames() {
++        let (mut app, asked) = recording();
++        app.save_as_dialog("pptx");
++        answer_named(&mut app, 1, "completed", Some("kept.pptx"));
++        for (state, name) in [
++            ("cancelled", Some("other.pptx")),
++            ("interrupted", Some("other.pptx")),
++            ("completed", None),
++            ("completed", Some("")),
++            ("completed", Some("..")),
++            ("completed", Some("/tmp/other.pptx")),
++            ("completed", Some("..\\other.pptx")),
++            ("completed", Some("other\n.pptx")),
++        ] {
++            app.run("slide.new", json!({})).unwrap();
++            app.save();
++            let n = asked.borrow().len();
++            answer_named(&mut app, n + 1, "completed", Some("unmatched.pptx"));
++            answer_named(&mut app, n, state, name);
++            answer_named(&mut app, n, "completed", Some("stale.pptx"));
++            assert_eq!(title(&app), "kept", "{state} {name:?}");
++            assert_eq!(dirty(&app), state != "completed", "{state} {name:?}");
++            assert_eq!(asked.borrow()[n - 1], "kept.pptx");
++        }
 +    }
 +
 +    #[test]
@@ -325,10 +393,13 @@ index 808e1e7..1f7f553 100644
 +            if close {
 +                app.session.close_document(0);
 +            }
-+            answer(&mut app, 1, "completed");
++            let front_title = title(&app);
++            answer_named(&mut app, 1, "completed", Some("behind.pptx"));
 +            assert_eq!(app.session.active().unwrap().uid, front);
++            assert_eq!(title(&app), front_title);
 +            assert!(dirty(&app));
 +            if !close {
++                assert_eq!(app.session.documents()[0].title(), "behind");
 +                assert!(!app.session.documents()[0].is_dirty());
 +                assert!(app.hidden_unsaved_notice.is_none());
 +            }
@@ -405,7 +476,7 @@ index 87c3af7..0c64c4f 100644
      pub textures: textures::Textures,
      pub control_rx: Option<Receiver<ControlRequest>>,
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index fd45ea1..b2463a7 100644
+index fd45ea1..31e19b1 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -11,6 +11,8 @@ pub type OpenAsyncFn = Box<dyn FnMut(&str, u64)>;
@@ -417,7 +488,7 @@ index fd45ea1..b2463a7 100644
  /// [`Services::host_save`]: `(file name, bytes, save_as)`. An error means the page didn't get
  /// the file, and the save failed.
  pub type HostSaveFn = Box<dyn FnMut(&str, &[u8], bool) -> Result<(), String>>;
-@@ -28,6 +30,11 @@ pub struct InboxFile {
+@@ -28,6 +30,13 @@ pub struct InboxFile {
  #[derive(Clone, Debug)]
  pub enum InboxEvent {
      File(InboxFile),
@@ -425,11 +496,13 @@ index fd45ea1..b2463a7 100644
 +    Download {
 +        url: String,
 +        state: String,
++        /// The file name chosen in the save window. Older Desktop builds send none.
++        name: Option<String>,
 +    },
      /// The picker was dismissed or the file could not be read. `id` will not be applied.
      Cancelled {
          id: u64,
-@@ -53,6 +60,8 @@ pub struct Services {
+@@ -53,6 +62,8 @@ pub struct Services {
      pub open_async: Option<OpenAsyncFn>,
      /// Hand bytes to the user as a named file (browser download).
      pub download: Option<DownloadFn>,
