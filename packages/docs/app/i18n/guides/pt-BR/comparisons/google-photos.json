@@ -721,20 +721,20 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "orig:google-photos:perf.summary": {
-      "h": "bfd3af063444",
-      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
+      "h": "7befb27cf447",
+      "t": "**O Immich enviou mais cedo e baixou o álbum bem mais cedo.** Ele também criou o álbum mais cedo, mas apenas deixando de fora da cronometragem um cursor de texto piscando."
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "f2783d436d44",
+      "t": "Cinco rodadas por tarefa · Mac · 31 de dezembro de 2026"
     },
     "orig:google-photos:perf.method": {
-      "h": "0e2d716c1345",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou."
+      "h": "da364e264597",
+      "t": "Usamos o Chrome 159 em um Mac M2 Pro com 16 GB de memória e macOS 26.5.2, com uma conta de teste do Google Photos na qualidade original e o Immich 4.0.1. Em cada rodada, os dois apps receberam os mesmos 24 recortes JPEG novos de 640×480, de 1,48 a 1,73 MB no total. Nós os enviamos, criamos e nomeamos um álbum e o baixamos como ZIP. Fizemos cinco rodadas, com o Google Photos primeiro nas rodadas um, três e cinco.\n\nCronometramos cada clique ou tecla pressionada até o resultado aparecer e permanecer, e depois somamos as esperas de cada tarefa. Deixamos de fora os intervalos entre as ações e ignoramos um cursor de texto piscando. O envio começou quando soltamos \"Abrir\" na janela de arquivos do Mac. O download terminou quando o ZIP pronto estava na pasta Downloads. Todos os dez ZIPs continham os 24 originais, byte a byte."
     },
     "orig:google-photos:perf.limits": {
-      "h": "d72b67984d82",
-      "t": "O Immich 4.0.1 rodou em um servidor em nuvem alugado de oito núcleos acessado por meio de um relay. A hospedagem e a rede afetaram os tempos. A comparação separada do Ente Photos usou tarefas diferentes e executou ambos os servidores em uma máquina virtual Linux em um Mac. Os tempos de ZIP do Google Photos variaram 81% e os tempos de álbum do Immich variaram 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). Os tempos de envio do Google Fotos incluem nossa própria verificação do fim, de até cerca de meio segundo cada."
+      "h": "af135a82f7d1",
+      "t": "O Immich rodou com o aprendizado de máquina desligado em um servidor em nuvem alugado de oito núcleos na região central dos Estados Unidos, acessado por um túnel SSH a partir de uma conexão residencial. O servidor e a rede afetam esses tempos. Os tempos de ZIP variaram de 6,9 a 16,5 segundos no Google Photos e de 0,7 a 3,6 segundos no Immich. A biblioteca do Google Photos também tinha fotos de testes anteriores. Contando o cursor piscando, o álbum do Immich levou 2,85 segundos contra 2,37 no Google Photos, e as notas em letras continuam iguais. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -753,16 +753,16 @@
       "t": "Download"
     },
     "cmp:google-photos:trial.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "f2783d436d44",
+      "t": "Cinco rodadas por tarefa · Mac · 31 de dezembro de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "bfd3af063444",
-      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
+      "h": "7befb27cf447",
+      "t": "**O Immich enviou mais cedo e baixou o álbum bem mais cedo.** Ele também criou o álbum mais cedo, mas apenas deixando de fora da cronometragem um cursor de texto piscando."
     },
     "cmp:google-photos:trial.method": {
-      "h": "810bd34265bc",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou. O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). Os tempos de envio do Google Photos incluem nossa própria verificação do término, até cerca de meio segundo cada."
+      "h": "69637389860f",
+      "t": "Usamos o Chrome 159 em um Mac M2 Pro com 16 GB de memória e macOS 26.5.2, com uma conta de teste do Google Photos na qualidade original e o Immich 4.0.1. Em cada rodada, os dois apps receberam os mesmos 24 recortes JPEG novos de 640×480, de 1,48 a 1,73 MB no total. Nós os enviamos, criamos e nomeamos um álbum e o baixamos como ZIP. Fizemos cinco rodadas, com o Google Photos primeiro nas rodadas um, três e cinco.\n\nCronometramos cada clique ou tecla pressionada até o resultado aparecer e permanecer, e depois somamos as esperas de cada tarefa. Deixamos de fora os intervalos entre as ações e ignoramos um cursor de texto piscando. O envio começou quando soltamos \"Abrir\" na janela de arquivos do Mac. O download terminou quando o ZIP pronto estava na pasta Downloads. Todos os dez ZIPs continham os 24 originais, byte a byte. O Immich rodou com o aprendizado de máquina desligado em um servidor em nuvem alugado de oito núcleos na região central dos Estados Unidos, acessado por um túnel SSH a partir de uma conexão residencial. O servidor e a rede afetam esses tempos. Os tempos de ZIP variaram de 6,9 a 16,5 segundos no Google Photos e de 0,7 a 3,6 segundos no Immich. A biblioteca do Google Photos também tinha fotos de testes anteriores. Contando o cursor piscando, o álbum do Immich levou 2,85 segundos contra 2,37 no Google Photos, e as notas em letras continuam iguais. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",

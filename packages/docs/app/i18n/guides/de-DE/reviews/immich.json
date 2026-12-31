@@ -501,8 +501,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "bfd3af063444",
-      "t": "Google Fotos hat die Fotos früher hochgeladen. Immich war beim Herunterladen des Albums deutlich schneller."
+      "h": "7befb27cf447",
+      "t": "**Immich hat früher hochgeladen und das Album deutlich früher heruntergeladen.** Es hat das Album auch früher erstellt, aber nur, wenn ein blinkender Textcursor bei der Zeitmessung außen vor bleibt."
     },
     "rev:immich:win.alt": {
       "h": "1a77d108cf62",
@@ -513,8 +513,8 @@
       "t": "Self-gehostetes Immich 4.0.1 zeigt ein fiktives Coastal-Lights-Album, bei dem Öffnen von Teilen und Optionen und Scrollen durch das Formular zum Erstellen eines Links Passwort, Ablauf, Metadaten, Download- und Upload-Optionen zeigt und Abbrechen ohne Erstellen eines Links zum Album zurückkehrt"
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Drei gepaarte Runden pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "f2783d436d44",
+      "t": "Fünf Runden pro Aufgabe · Mac · 31. Dezember 2026"
     }
   }
 }

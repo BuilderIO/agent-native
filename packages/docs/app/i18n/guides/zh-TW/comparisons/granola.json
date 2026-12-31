@@ -442,8 +442,8 @@
       "t": "**如果你最需要知道誰要在何時之前做什麼，請從 Meetily 開始。**它每次第一次產生的摘要都完整正確地列出了每項工作和期限，而且不需要帳號或第二個程式。它也加上了沒有人說過的細節。\n\n**如果你想看到誰說了什麼，請選 Yogurt**，或是上傳舊錄音或匯入你的 Granola 歷史記錄。評級不計算各應用程式跟隨通話內容的好壞程度，而且它的三次即時摘要中有兩次搞錯了人物或日期。\n\n**要編輯現有逐字稿，請選 Anarlog。** 想在 Mac 上用本機模型產生摘要，可以試試 Meetily 或 Yogurt。\n\n**如果你用手機做筆記或與團隊分享，請繼續用 Granola。**這三個應用程式都沒有同樣容易安裝的手機應用程式。"
     },
     "cmp:granola:method": {
-      "h": "54d2a55fc787",
-      "t": "我們虛構了一通兩人之間的簡短專案通話，由 Maya 與 Jon 參與，並以電腦語音播放。Jon 調整了期限，Maya 將一項工作交給 Sam，因此 App 必須追蹤兩項變更。 三款應用程式最初都將 Jon 聽成「John」。這兩種拼法我們都接受。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 與 Yogurt 0.3.126 都在關閉網際網路的情況下，各自即時錄製了這通通話三次。我們執行了廠商官方的 Yogurt Linux AppImage。Meetily 以 Qwen 3.5 4B 撰寫摘要，Yogurt 則以 GPT-OSS 20B 撰寫。對於 Anarlog，我們以 Whisper Small 產出逐字稿，並在 Ollama 中嘗試兩個模型來產生摘要：Llama 3.2 與 Qwen 3.5 4B。Qwen 需要較長的文字上限，且在那次嘗試前，我們已修正其三份逐字稿中的一份。\n\n在 Mac 上，Meetily 與 Yogurt 都將同一通通話的上傳錄音（使用不同語音）轉為筆記。Yogurt 以 Gemma 4 E4B 將其檔案摘要了三次，Meetily 以 Qwen 3.5 4B 將其檔案摘要了一次。那些是上傳檔案而非即時通話，因此請勿將結果視為排名，也不要與 Linux 結果比較。在另一項 Mac 測試中，Anarlog 透過其「Upload audio」選單轉錄了一個 WAV 檔案。我們未測試該檔案的摘要功能。\n\n關於從 Granola 搬移資料，我們依 Yogurt 讀取的格式製作 CSV 檔案，並在 Apple silicon Mac 上匯入 Yogurt 0.3.126 與 Anarlog 2.0.22。每個 App 在三輪中各取得十場虛構會議，重新開啟 App 後我們逐一檢查。\n\nYogurt 在全部 30 場中都保留了標題、日期、筆記、摘要，以及含發言者的逐字稿。Anarlog 保留了全部 30 場會議的筆記、摘要和逐字稿。資料庫仍保有發言者姓名，但 Mac 版只顯示「Speaker 1」。所有會議的標題都變成了檔名，開始時間則是空白。\n\nAnarlog 的命令列 Markdown 匯出保留了全部 30 場的文字，但未保留原始標題、日期或發言者姓名。這些數量不會改變任何評分。\n\nMeetily 的 Linux 套件與我們機器上的另一個程式衝突，因此我們手動解壓。\n\n我們在 2026 年 12 月 26 日閱讀了廠商的文件、公開程式碼與價格。我們的 Granola 結果來自其文件。Granola 的條款禁止效能基準測試，因此我們沒有測量它的速度。\n\n引言取自 GitHub 上的支援請求，使用者多半在那裡反映問題。我們不將它們視為評論。"
+      "h": "e96dbbb7d207",
+      "t": "我們虛構了一通兩人之間的簡短專案通話，由 Maya 與 Jon 參與，並以電腦語音播放。Jon 調整了期限，Maya 將一項工作交給 Sam，因此 App 必須追蹤兩項變更。 三款應用程式最初都將 Jon 聽成「John」。這兩種拼法我們都接受。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 與 Yogurt 0.3.126 都在關閉網際網路的情況下，各自即時錄製了這通通話三次。我們執行了廠商官方的 Yogurt Linux AppImage。Meetily 以 Qwen 3.5 4B 撰寫摘要，Yogurt 則以 GPT-OSS 20B 撰寫。對於 Anarlog，我們以 Whisper Small 產出逐字稿，並在 Ollama 中嘗試兩個模型來產生摘要：Llama 3.2 與 Qwen 3.5 4B。Qwen 需要較長的文字上限，且在那次嘗試前，我們已修正其三份逐字稿中的一份。\n\n在 Mac 上，Meetily 與 Yogurt 都將同一通通話的上傳錄音（使用不同語音）轉為筆記。Yogurt 以 Gemma 4 E4B 將其檔案摘要了三次，Meetily 以 Qwen 3.5 4B 將其檔案摘要了一次。那些是上傳檔案而非即時通話，因此請勿將結果視為排名，也不要與 Linux 結果比較。在另一項 Mac 測試中，Anarlog 透過其「Upload audio」選單轉錄了一個 WAV 檔案。我們未測試該檔案的摘要功能。\n\n我們在同一台 M2 Mac 上透過 Agent-Native 安裝了 Yogurt 0.3.127、Anarlog 2.0.23 和 Meetily 0.5.1。每個應用程式都存了八場虛構會議。測試共五輪，最後兩輪將應用程式的順序反過來。我們測量結束後重新開啟應用程式直到首頁顯示、從首頁找到指定段落，以及貼上標題後等到搜尋結果只剩一筆相符項目所需的時間。這段文字在 Yogurt 和 Anarlog 裡是筆記，在 Meetily 裡是逐字稿。展開 Meetily 側邊欄的時間也算在尋找段落的時間內。\n\n兩人各自檢查了螢幕錄影。以下時間均為中位數。Anarlog 的清單在啟動後 0.86 秒穩定下來。新增轉錄服務的提示遮住部分提問欄，在啟動後 5.16 秒消失。我們以清單穩定為準，沒有在提示顯示期間點選會議。如果等到提示消失，應用程式的啟動快慢順序就會改變。Meetily 的文字在 0.42 秒時已經看得清楚，我們採用的是文字停止移動、顏色不再加深時的 0.62 秒。\n\n只有啟動這一項在至少一個應用程式中的耗時中位數達到 1 秒。輪流排除其中一輪再計算，或改用另一個計時終點，結論都一樣。至少要有三項這樣的工作，我們才會為速度評分或排名。我們無法確認三個應用程式有一致的錄音指示，也未能驗證十分鐘通話的逐字稿和摘要是否可比，因此沒有列入開始錄音、轉錄和產生摘要這三項，也沒有扣分。這次測試中，Anarlog 只錄音，沒有轉錄。\n\n關於從 Granola 搬移資料，我們依 Yogurt 讀取的格式製作 CSV 檔案，並在 Apple silicon Mac 上匯入 Yogurt 0.3.126 與 Anarlog 2.0.22。每個 App 在三輪中各取得十場虛構會議，重新開啟 App 後我們逐一檢查。\n\nYogurt 在全部 30 場中都保留了標題、日期、筆記、摘要，以及含發言者的逐字稿。Anarlog 保留了全部 30 場會議的筆記、摘要和逐字稿。資料庫仍保有發言者姓名，但 Mac 版只顯示「Speaker 1」。所有會議的標題都變成了檔名，開始時間則是空白。\n\nAnarlog 的命令列 Markdown 匯出保留了全部 30 場的文字，但未保留原始標題、日期或發言者姓名。這些數量不會改變任何評分。\n\nMeetily 的 Linux 套件與我們機器上的另一個程式衝突，因此我們手動解壓。\n\n我們在 2026 年 12 月 26 日閱讀了廠商的文件、公開程式碼與價格。我們的 Granola 結果來自其文件。Granola 的條款禁止效能基準測試，因此我們沒有測量它的速度。\n\n引言取自 GitHub 上的支援請求，使用者多半在那裡反映問題。我們不將它們視為評論。"
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -610,12 +610,12 @@
       "t": "未測試"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "三款應用程式使用的是同一個語音模型，但我們找不到三項它們都能完成、且耗時足以公平比較的工作，因此不評定速度分數。"
+      "h": "144669eedbbb",
+      "t": "只有啟動應用程式達到 1 秒的門檻。至少要有三項工作達標，才能為速度評分。"
     },
     "gr:alternatives/granola:Meetily:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/granola:Meetily:User feedback.s": {
       "h": "b682ca49e057",
@@ -634,12 +634,12 @@
       "t": "未測試"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "三款應用程式使用的是同一個語音模型，但我們找不到三項它們都能完成、且耗時足以公平比較的工作，因此不評定速度分數。"
+      "h": "144669eedbbb",
+      "t": "只有啟動應用程式達到 1 秒的門檻。至少要有三項工作達標，才能為速度評分。"
     },
     "gr:alternatives/granola:Anarlog:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/granola:Anarlog:User feedback.s": {
       "h": "0c67c8a1c739",
@@ -658,12 +658,12 @@
       "t": "未測試"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
-      "h": "2d8f21ccf775",
-      "t": "三款應用程式使用的是同一個語音模型，但我們找不到三項它們都能完成、且耗時足以公平比較的工作，因此不評定速度分數。"
+      "h": "144669eedbbb",
+      "t": "只有啟動應用程式達到 1 秒的門檻。至少要有三項工作達標，才能為速度評分。"
     },
     "gr:alternatives/granola:Yogurt:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/granola:Yogurt:User feedback.s": {
       "h": "236ba2af042f",
