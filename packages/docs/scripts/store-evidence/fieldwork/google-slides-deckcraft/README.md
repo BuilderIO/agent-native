@@ -48,3 +48,7 @@ Get installs Agent-Native’s own build of 0.20.0 (deckcraft.zip from release v0
 | Open and jump to slide 465 | 2506, 2550, 2467                       |
 | Download a PDF             | 100263, 100441, 100577, 100031, 100596 |
 | Download a PowerPoint file | 178, 194, 180, 199, 177                |
+
+## December 30: reloading DeckCraft
+
+We reloaded our own build of DeckCraft 0.20.0, with our changes, in Chrome. Our unsaved changes were gone without a warning. The makers don’t host DeckCraft anywhere; their web edition is a download you run yourself, and we didn’t test it here.

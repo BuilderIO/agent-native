@@ -101,8 +101,8 @@
       "t": "VectorCraft 0.25.3 mit einem ausgewählten geometrischen Logo aus Berg und Sonne und dem geöffneten Pathfinder-Bedienfeld neben der Zeichenfläche"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "ae2e6596be73",
-      "t": "**Ihre Gewohnheiten kommen mit**, bis hin zu vielen der Tastaturbefehle. VectorCraft ist erst wenige Monate alt, speichern Sie also beim Arbeiten."
+      "h": "6346b75c29f6",
+      "t": "**Ihre Gewohnheiten kommen mit**, bis hin zu vielen der Tastaturbefehle. Speichern Sie beim Arbeiten: Als wir Version 0.25.3 im Dezember 2026 in Chrome neu geladen haben, öffnete sich die Zeichnung nicht wieder und es gab keine Warnung. VectorCraft bot erst einige Minuten später an, sie wiederherzustellen."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -437,8 +437,8 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Wiederherstellungskopie sichern. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Auch kleinere Zeichnungen sind direkt nach dem Neuladen nicht wieder da, speichere also oft. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -621,8 +621,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
+      "h": "9a256a39839f",
+      "t": "**VectorCraft speicherte eine detailreiche Karte am schnellsten.** Inkscape brauchte beim Umfärben am längsten. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Wiederherstellungskopie sichern. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Auch kleinere Zeichnungen sind direkt nach dem Neuladen nicht wieder da, speichere also oft. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "cmp:illustrator:trial.method": {
       "h": "b5e4d21f6f9a",
