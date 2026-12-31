@@ -10,10 +10,6 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "**Dictate a message or a draft** on an Apple silicon Mac running macOS 15 or later.",
     ...enUS.store.listing.hex.overview.split("\n\n").slice(1),
   ],
-  anarlog: [
-    "Keep **your own notes beside the transcript** while Anarlog records a meeting. Check the summary against what people said before sharing it.",
-    "On an Apple silicon Mac with macOS 26 or later, Anarlog uses Apple Speech for transcription and Apple Intelligence for summaries.",
-  ],
   meetily: [
     "**Turn a recording into searchable meeting notes** on an Apple silicon Mac.",
     ...enUS.store.listing.meetily.overview.split("\n\n"),
@@ -450,11 +446,6 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Keep buttons, menus and cards consistent with reusable components.",
     "Draw custom icons and illustrations with vector tools.",
     "Share measurements and code with developers.",
-  ],
-  anarlog: [
-    "Type your own notes while recording.",
-    "Check names and dates in the transcript.",
-    "Read the summary alongside your notes.",
   ],
   kdenlive: [
     "Cut between shots on separate video tracks.",

@@ -30,11 +30,11 @@ For opening the map, the drag, selecting, clearing and closing Illustrator's Fil
 | App         | Speed  | Overall |
 | ----------- | ------ | ------- |
 | VectorCraft | A 99.3 | B 78.7  |
-| Illustrator | C 65.2 | B 75.4  |
+| Illustrator | C 65.2 | B 78.3  |
 | Inkscape    | C 58.0 | C 63.6  |
 | SVG-Edit    | B 76.1 | C 54.1  |
 
-SVG-Edit's Speed B and Illustrator's Overall B are both close to the line. Both hold when any one round is left out.
+SVG-Edit's Speed B is close to the line. It holds when any one round is left out.
 
 A winner is named for a job only when its lead is at least 5%, holds with any one round left out and holds with the button hold taken off. Only VectorCraft at saving passes. Illustrator opened 5.1% sooner than VectorCraft, but 4.3% with one round left out. SVG-Edit recolored 9.7% sooner than VectorCraft, but 0.3% with the hold taken off.
 
@@ -60,13 +60,13 @@ Our script holds the mouse button down for a short moment on each click. Here th
 | App         | Speed  | Overall |
 | ----------- | ------ | ------- |
 | VectorCraft | A 98.4 | B 78.5  |
-| Illustrator | C 64.3 | B 75.1  |
+| Illustrator | C 64.3 | B 78.1  |
 | Inkscape    | C 55.4 | C 63.0  |
 | SVG-Edit    | C 73.6 | C 53.6  |
 
 ## Changed after seeing the times
 
-- The first reading gave no area, so side panels could end a step. It gave Speed VectorCraft A 100.0, SVG-Edit B 77.4, Inkscape C 59.3, Illustrator C 56.6, and Overall VectorCraft B 78.9, Illustrator C 73.0, Inkscape C 63.9, SVG-Edit C 54.3. We restated the December 28 area and had those 145 steps read again after we had seen that side panels moved Illustrator's letter.
+- The first reading gave no area, so side panels could end a step. It gave Speed VectorCraft A 100.0, SVG-Edit B 77.4, Inkscape C 59.3, Illustrator C 56.6, and Overall VectorCraft B 78.9, Illustrator B 76.2, Inkscape C 63.9, SVG-Edit C 54.3. We then restated the December 28 area and had those 145 steps read again. That choice rests on the page's published rule for map steps, not on any grade. At the time we believed side panels had moved Illustrator's Overall letter. That was a mistake in our scoring script, which counted Compatibility for Illustrator although the site leaves it out: with side panels counted or not, its Overall is B.
 - We also redrew per-app areas on December 30 after seeing times. They were not used.
 - SVG-Edit's map reaches beyond the December 28 area. The only later changes we found outside it were its two scrollbars fading after fit to window, which the end rule ignores. Counting them would make SVG-Edit's Speed C 72.8.
 

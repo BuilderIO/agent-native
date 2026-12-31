@@ -4983,8 +4983,6 @@ const frFR = {
       "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer.",
     retimingMonth:
       "Nous rechronométrons le changement de mois dans ces deux calendriers. Les notes de vitesse n’ont pas changé.",
-    retimingPainting:
-      "Nous rechronométrons ArmorPaint face à TextureCraft ; les notes de vitesse issues de ce test peuvent donc changer.",
     retimingSlides:
       "Nous rechronométrons l’ouverture de présentations, le remplacement d’images et l’export PDF dans ces trois applications de diapositives. Leurs notes de vitesse peuvent donc changer.",
     mailAppsTimed:

@@ -821,12 +821,12 @@
       "t": "L’édition web de GridCraft a aussi participé à ce test. Le tableau indique sa note tirée de notre test Excel."
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "96d09bd4763d",
-      "t": "**LibreOffice Calc a recalculé et collé bien plus vite que l’édition web de GridCraft sur un Mac.** GridCraft a trié 120 000 lignes bien plus vite."
+      "h": "8430414f7303",
+      "t": "**LibreOffice Calc a recalculé et collé bien plus vite que l’édition web de GridCraft sur un Mac.**"
     },
     "cmp:google-sheets:add[1].method": {
-      "h": "163dc3d37970",
-      "t": "Le 28 décembre 2026, nous avons chronométré LibreOffice Calc 26.8.4.1 et l’édition web 0.20.0 de GridCraft dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Les deux contenaient le même classeur de 120 000 lignes, et chaque tâche partait d’une copie neuve. Chaque application a recalculé après un taux modifié, collé 60 000 lignes et trié sur trois colonnes, trois fois, en alternant laquelle commençait. Un script a donné leurs commandes directement aux deux applications, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer LibreOffice Calc sur l’échelle de Google Sheets."
+      "h": "18da382b78c2",
+      "t": "Le 28 décembre 2026, nous avons chronométré LibreOffice Calc 26.8.4.1 et l’édition web 0.20.0 de GridCraft dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Les deux contenaient le même classeur de 120 000 lignes, et chaque tâche partait d’une copie neuve. Chaque application a recalculé après un taux modifié, collé 60 000 lignes et trié sur trois colonnes, trois fois, en alternant laquelle commençait. Un script a donné leurs commandes directement aux deux applications, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer LibreOffice Calc sur l’échelle de Google Sheets. Deux tests plus récents ont montré que Calc trie aussi plus vite. Nous remplaçons ce test."
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",

@@ -821,12 +821,12 @@
       "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其在我們的 Excel 測試中得到的評級。"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "96d09bd4763d",
-      "t": "**在 Mac 上，LibreOffice Calc 重新計算和貼上都比 GridCraft 網頁版快得多。**排序 120,000 列則是 GridCraft 快得多。"
+      "h": "8430414f7303",
+      "t": "**在 Mac 上，LibreOffice Calc 重新計算和貼上都比 GridCraft 網頁版快得多。**"
     },
     "cmp:google-sheets:add[1].method": {
-      "h": "163dc3d37970",
-      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測試了 LibreOffice Calc 26.8.4.1 和 GridCraft 網頁版 0.20.0。兩者使用同一個 120,000 列的活頁簿，每項工作都從新副本開始。每個應用程式在改動一個匯率後重新計算、貼上 60,000 列、依三欄排序，各做三次，先後順序輪流。指令碼直接向兩個應用程式下指令，所以時間不含選單操作。以儲存格最後一次明顯變化為終點，並核對了每個結果。GridCraft 在我們與 Google Sheets 的測試中做過相同工作，因此我們以它為基準，把 LibreOffice Calc 換算到 Google Sheets 的量尺上。"
+      "h": "18da382b78c2",
+      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測試了 LibreOffice Calc 26.8.4.1 和 GridCraft 網頁版 0.20.0。兩者使用同一個 120,000 列的活頁簿，每項工作都從新副本開始。每個應用程式在改動一個匯率後重新計算、貼上 60,000 列、依三欄排序，各做三次，先後順序輪流。指令碼直接向兩個應用程式下指令，所以時間不含選單操作。以儲存格最後一次明顯變化為終點，並核對了每個結果。GridCraft 在我們與 Google Sheets 的測試中做過相同工作，因此我們以它為基準，把 LibreOffice Calc 換算到 Google Sheets 的量尺上。兩項較新的測試發現，Calc 排序也更快。我們正在更換這項測試。"
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",

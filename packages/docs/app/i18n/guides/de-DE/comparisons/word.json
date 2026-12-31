@@ -193,8 +193,8 @@
       "t": "Was passiert, wenn WordCraft während des Schreibens abstürzt?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**Speichere vor dem Neuladen von WordCraft im Browser.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass seine Desktop-App Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Absturz-Wiederherstellung oder Neuladen mit eingeschaltetem AutoSave haben wir nicht getestet."
+      "h": "4b011c141ae9",
+      "t": "**WordCraft aus dem Store stellt nach einem Absturz keine ungespeicherte Arbeit wieder her, also speichere oft.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass die eigene Desktop-App der Entwickler Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Diese App haben wir nicht getestet."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

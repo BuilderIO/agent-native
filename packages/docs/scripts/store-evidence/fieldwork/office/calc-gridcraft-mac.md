@@ -20,4 +20,5 @@ Milliseconds in round order
 - One untimed practice per app. Calc went first in rounds 1 and 3, GridCraft in round 2.
 - All 18 counted runs passed their cell checks. GridCraft also passed save and reopen.
 - The first GridCraft practice ran all three jobs on one copy. It was replaced by a practice with one job per launch before counting.
+- Two newer tests on two other setups found that Calc also sorts sooner than GridCraft. This test is being replaced.
 - Our [older Excel test](../excel/speed.md) had LibreOffice Calc sort in 2.6 seconds, against about 15 here. It used another workbook, LibreOffice 26.8.3 and a faster Mac (M4 Max). We haven't tested which of these makes the difference, so don't compare the two times. The Excel guide's grades no longer use the older test.
