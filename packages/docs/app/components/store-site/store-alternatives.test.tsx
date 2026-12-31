@@ -1150,6 +1150,11 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
+      assert.include(html, "Only launch took a median of at least one second");
+      assert.include(html, "while the notice was visible");
+      for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
+        assert.include(html, time + " seconds");
+      }
       for (const source of [
         "/issues/448",
         "/issues/444",
@@ -1474,56 +1479,17 @@ it.each([
   },
 );
 
-async function renderSpeedGuide(slug: string, locale: DocsLocale) {
-  const path = sitePathForLocale("/apps/alternatives/" + slug + "/", locale);
-  const page = await loader({
-    params: { slug, locale: locale.toLowerCase() },
-    request: new Request(siteUrl + path),
-  });
-  if (!("title" in page)) throw new Error("Missing guide: " + slug);
-  const messages = await loadDocsMessages(locale);
-  if (!messages) throw new Error("Missing catalog: " + locale);
-  const html = decodeHtml(
-    renderToStaticMarkup(
-      <AgentNativeI18nProvider
-        catalog={docsI18nCatalog}
-        initialLocale={locale}
-        initialMessages={messages}
-      >
-        <MemoryRouter initialEntries={[path]}>
-          <StoreAlternatives page={page} />
-        </MemoryRouter>
-      </AgentNativeI18nProvider>,
-    ),
-  );
-  return { page, html };
-}
-
-it.each([
-  {
-    locale: "en-US",
-    finding: "Only launch took a median of at least one second",
-    caveat: "while the notice was visible",
-    times: ["0.86", "5.16", "0.42", "0.62"],
-    unit: "seconds",
-  },
-  {
-    locale: "de-DE",
-    finding: "Nur beim Start erreichte der Median",
-    caveat: "während des Hinweises keinen Klick",
-    times: ["0,86", "5,16", "0,42", "0,62"],
-    unit: "Sekunden",
-  },
-] as const)(
-  "shows both timing endpoints without grading meeting app speed in $locale",
-  async ({ locale, finding, caveat, times, unit }) => {
-    const { page, html } = await renderSpeedGuide("granola", locale);
-    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
-    expect(grades).toHaveLength(3);
-    for (const grade of grades) expect(grade.cells[2]?.value).toBeNull();
-    expect(html).toContain(finding);
-    expect(html).toContain(caveat);
-    for (const time of times) expect(html).toContain(time + " " + unit);
+it.each(DOCS_LOCALES)(
+  "keeps the three meeting apps without speed grades in %s",
+  async (locale) => {
+    const path = sitePathForLocale("/apps/alternatives/granola/", locale);
+    const page = await loader({
+      params: { slug: "granola", locale: locale.toLowerCase() },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + path);
+    const speeds = page.scores?.map((row) => row.performance);
+    expect(speeds).toEqual([null, null, null]);
   },
 );
 
@@ -1545,8 +1511,35 @@ it.each([
 ])(
   "says what readers need to know about the speed grades on the German %s page",
   async (slug, note) => {
-    const { html } = await renderSpeedGuide(slug, "de-DE");
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + slug);
+    const messages = await loadDocsMessages("de-DE");
+    if (!messages) throw new Error("Missing German catalog");
+    const html = decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
     expect(html).toContain(note);
+    if (slug === "granola") {
+      assert.include(html, "Nur beim Start erreichte der Median");
+      assert.include(html, "während des Hinweises keinen Klick");
+      for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
+        assert.include(html, time + " Sekunden");
+      }
+    }
   },
 );
 
