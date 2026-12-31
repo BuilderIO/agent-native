@@ -268,8 +268,17 @@ test("mods/build.sh supports NoteCraft 0.0.42 web builds with notices", () => {
   execFileSync("bash", ["-n", "../../mods/build.sh"]);
   const buildSh = readFileSync("../../mods/build.sh", "utf8");
   assert.match(buildSh, /^\s*notecraft\)$/m);
-  assert.match(buildSh, /repo=AlienTechSoftware\/notecraft/);
-  assert.match(buildSh, new RegExp(`rev=${NOTECRAFT_0_0_42}`));
+  // oracle-change: release and local builds now read their source pins from one recipe.
+  const { notecraft } = JSON.parse(
+    readFileSync("../../mods/editor-builds.json", "utf8"),
+  );
+  assert.equal(
+    notecraft.source,
+    "https://github.com/AlienTechSoftware/notecraft",
+  );
+  assert.equal(notecraft.revision, NOTECRAFT_0_0_42);
+  assert.equal(notecraft.version, "0.0.42");
+  assert.equal(notecraft.fontsRevision, undefined);
   assert.match(buildSh, /TRUNK_TOOLS_WASM_BINDGEN=0\.2\.129/);
   assert.match(buildSh, /id="notecraft_canvas"/);
   assert.match(buildSh, /OFL-NotoSansCJKsc\.txt/);

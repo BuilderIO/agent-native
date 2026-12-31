@@ -35,6 +35,10 @@ ffmpeg -i recording.mov -map 0:v:0 -t 6 -an -map_metadata -1 -vf "fps=24,scale=1
 
 Run the pin and catalog commands above to refresh the package digest and public Store assets.
 
+## Editor builds
+
+[editor-builds.json](editor-builds.json) pins the upstream repository, version, commit and any shared fonts and translations for the patched web editors. The release script reads these same inputs for each editor. Keep the numbered patches beside the app's mods. When updating a pin, check the patches against that commit and test both a clean install and an existing project with mods. Keep the previous working edition until the replacement passes.
+
 ## Shared Desktop code
 
 - [Embedded web app mods](../packages/mods/desktop/localWeb) contain guest scripts, styles and extension installers. Desktop supplies the app launcher and Electron lifecycle.
