@@ -934,11 +934,13 @@ export function startRun(
     throw new Error("Run soft-timeout deadline must be a finite timestamp.");
   }
   const existingRunId = threadToRun.get(threadId);
+  let supersededRun: ActiveRun | undefined;
   if (existingRunId) {
     if (existingRunId === runId) {
       const existingRun = activeRuns.get(existingRunId);
       if (existingRun?.status === "running") {
         abortInMemoryRun(existingRun, "superseded");
+        supersededRun = existingRun;
       }
     } else {
       abortRun(existingRunId);
@@ -1101,7 +1103,7 @@ export function startRun(
     parseServiceIdentityEmail(options.turnInitiator.email),
   );
   let servicePrincipalStartRefused = false;
-  const insertRunPromise = (
+  const insertedRun = (
     options?.runRowAlreadyInserted && !servicePrincipalRunStart
       ? Promise.resolve()
       : insertOptions
@@ -1118,6 +1120,18 @@ export function startRun(
     )
       throw error;
   });
+  // A same-id replacement appends to the superseded run's journal. That run's
+  // queued events must land before this one claims the lease that fences it out.
+  const insertRunPromise = supersededRun
+    ? insertedRun.then(async () => {
+        try {
+          await supersededRun.waitForPersistence?.();
+          await supersededRun.flushEvents?.();
+        } catch {
+          // coercion-ok: the superseded run reports its own write failure; this run continues from what the journal holds.
+        }
+      })
+    : insertedRun;
   const waitForRunInsert = async (): Promise<void> => {
     try {
       await insertRunPromise;
@@ -2411,6 +2425,33 @@ export function startRun(
     return emitRunEvent(runEvent);
   };
 
+  const resumeSupersededJournal = async (): Promise<void> => {
+    // Assigned to persistenceChain so an unreadable journal fails the run as a
+    // persistence failure instead of writing again from sequence 0.
+    persistenceChain = (async () => {
+      await insertRunPromise;
+      const history = (await getRunEventsSince(runId, 0)).map(
+        ({ seq, eventData }): RunEvent => ({
+          seq,
+          event: JSON.parse(eventData) as AgentChatEvent,
+        }),
+      );
+      // In-memory replay indexes run.events by seq, so history goes in front.
+      run.events.unshift(...history);
+      run.nextEventSeq = (history.at(-1)?.seq ?? -1) + 1;
+      for (const runEvent of history) {
+        for (const subscriber of run.subscribers) {
+          try {
+            subscriber(runEvent);
+          } catch {
+            run.subscribers.delete(subscriber);
+          }
+        }
+      }
+    })();
+    await persistenceChain;
+  };
+
   const startDriver = async (): Promise<void> => {
     if (options?.executionLease) {
       if (!(await executionFencePromise)) {
@@ -2423,6 +2464,7 @@ export function startRun(
       }
       await withWorkerFence(async () => {
         if (abort.signal.aborted) return;
+        if (supersededRun) await resumeSupersededJournal();
         await inspectSqlAbortState(false);
         consecutiveAbortCheckFailures = 0;
         if (isRunAborted()) return;
@@ -2435,6 +2477,7 @@ export function startRun(
     }
     if (servicePrincipalRunStart) await insertRunPromise;
     if (abort.signal.aborted) return;
+    if (supersededRun) await resumeSupersededJournal();
     await inspectSqlAbortState(false);
     consecutiveAbortCheckFailures = 0;
     if (isRunAborted()) return;
@@ -3405,6 +3448,8 @@ function subscribeInMemory(
       }
 
       subscriberRef = (event: RunEvent) => {
+        // A same-id replacement publishes its history after subscribers attach.
+        if (event.seq < fromSeq && !isTerminalRunEvent(event.event)) return;
         try {
           controller.enqueue(
             encoder.encode(

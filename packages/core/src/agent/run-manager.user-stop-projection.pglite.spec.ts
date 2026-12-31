@@ -109,6 +109,7 @@ const {
   abortTurnByRefDurably,
   abortRunDurably,
   startRun,
+  subscribeToRun,
 } = await import("./run-manager.js");
 const {
   AgentRunEventNotPersistedError,
@@ -1009,6 +1010,79 @@ async function events(runId: string) {
     ...JSON.parse(String(row.event_data)),
   }));
 }
+async function publishedSeqs(stream: ReadableStream<Uint8Array> | null) {
+  const body = await new Response(stream).text();
+  return [...body.matchAll(/^data: (.*)$/gm)].map(
+    (match) => (JSON.parse(String(match[1])) as { seq: number }).seq,
+  );
+}
+
+describe("a same-id replacement run", () => {
+  it.each([
+    { name: "an unleased", id: "unleased", executionLease: false },
+    { name: "a leased", id: "leased", executionLease: true },
+  ])(
+    "appends to the events $name run already persisted",
+    async ({ id, executionLease }) => {
+      const runId = `run-same-id-journal-${id}`;
+      const threadId = `thread-same-id-journal-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const replaced = startRun(
+        runId,
+        threadId,
+        async (send, signal) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+        },
+        undefined,
+        options,
+      );
+      await persisted.promise;
+
+      let sendError: string | undefined;
+      const replacement = startRun(
+        runId,
+        threadId,
+        async (send) => {
+          await send({ type: "text", text: "new" }).catch((error: Error) => {
+            sendError = error.message;
+          });
+        },
+        undefined,
+        options,
+      );
+      const fromStart = publishedSeqs(subscribeToRun(runId, 0));
+      const resumed = publishedSeqs(subscribeToRun(runId, 1));
+      await Promise.allSettled([replaced.finalized, replacement.finalized]);
+
+      const rows = await events(runId);
+      expect({ sendError, rows }).toEqual({
+        sendError: undefined,
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "new" },
+          { seq: 2, type: "done", durationMs: expect.any(Number) },
+        ],
+      });
+      expect(await fromStart).toEqual([0, 1, 2]);
+      expect(await resumed).toEqual([1, 2]);
+      const state = await pglite.query(
+        "SELECT status FROM agent_runs WHERE id = ?",
+        [runId],
+      );
+      expect(state.rows[0]).toEqual({ status: "completed" });
+    },
+  );
+});
+
 describe("durable abort with queued batch events", () => {
   it("waits for the batch before aborting and releasing its lease", async () => {
     const runId = "batch-abort-current";
