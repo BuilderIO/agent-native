@@ -121,6 +121,12 @@ export interface ActiveRun {
   abort: AbortController;
   nextEventSeq?: number;
   pendingAbortEvent?: RunEvent;
+  // Set while a same-id replacement has not loaded the journal it appends to.
+  // No event may take a sequence until it has.
+  hydrateJournal?: () => Promise<void>;
+  abortTerminalPublication?: Promise<void>;
+  // Which sequences are taken is unknown, so events stream without one.
+  journalUnreadable?: boolean;
   flushEvents?: () => Promise<void>;
   waitForPersistence?: () => Promise<void>;
   abortReason?: string;
@@ -871,6 +877,21 @@ function abortInMemoryRun(
     threadToRun.delete(run.threadId);
   }
   run.abort.abort(reason);
+  if (run.hydrateJournal) {
+    const publish = () => publishAbortTerminal(run, reason, stop);
+    run.abortTerminalPublication ??= run
+      .hydrateJournal()
+      .then(publish, publish);
+    return;
+  }
+  void publishAbortTerminal(run, reason, stop);
+}
+
+function publishAbortTerminal(
+  run: ActiveRun,
+  reason: string,
+  stop?: UserStopOptions,
+): Promise<void> | void {
   const existingTerminalEvent = [...run.events]
     .reverse()
     .find((event) => isTerminalRunEvent(event.event));
@@ -895,13 +916,12 @@ function abortInMemoryRun(
       run.subscribers.clear();
     };
     if (run.flushEvents) {
-      void run
+      return run
         .flushEvents()
         .catch((error) => reportAbortFlushFailure(run, error))
         .then(publishTerminal);
-    } else {
-      publishTerminal();
     }
+    publishTerminal();
     return;
   }
   if (!existingTerminalEvent && run.pendingAbortEvent) return;
@@ -1052,7 +1072,7 @@ export function startRun(
 
   const captureRunPersistenceError = (
     error: unknown,
-    phase: "insert-run" | "insert-event",
+    phase: "insert-run" | "insert-event" | "read-journal",
     extra: Record<string, unknown> = {},
   ) => {
     captureError(safeRunError(error), {
@@ -1134,6 +1154,40 @@ export function startRun(
         }
       })
     : insertedRun;
+  let journalHydration: Promise<void> | undefined;
+  const hydrateSupersededJournal = (): Promise<void> => {
+    journalHydration ??= insertRunPromise
+      .then(async () => {
+        const history = (await getRunEventsSince(runId, 0)).map(
+          ({ seq, eventData }): RunEvent => ({
+            seq,
+            event: JSON.parse(eventData) as AgentChatEvent,
+          }),
+        );
+        // In-memory replay indexes run.events by seq, so history goes in front.
+        run.events.unshift(...history);
+        run.nextEventSeq = (history.at(-1)?.seq ?? -1) + 1;
+        for (const runEvent of history) {
+          for (const subscriber of run.subscribers) {
+            try {
+              subscriber(runEvent);
+            } catch {
+              run.subscribers.delete(subscriber);
+            }
+          }
+        }
+      })
+      .catch((error) => {
+        run.journalUnreadable = true;
+        captureRunPersistenceError(error, "read-journal");
+        throw error;
+      })
+      .finally(() => {
+        run.hydrateJournal = undefined;
+      });
+    return journalHydration;
+  };
+  if (supersededRun) run.hydrateJournal = hydrateSupersededJournal;
   const waitForRunInsert = async (): Promise<void> => {
     try {
       await insertRunPromise;
@@ -1321,7 +1375,14 @@ export function startRun(
     persistenceChain = activeDrain;
     return activeDrain;
   };
-  run.waitForPersistence = () => insertRunPromise;
+  run.waitForPersistence = supersededRun
+    ? async () => {
+        await insertRunPromise;
+        // A durable abort appends to the journal, so the history is read first.
+        // coercion-ok: journalUnreadable records a failed read; Stop must still be written.
+        await hydrateSupersededJournal().catch(() => {});
+      }
+    : () => insertRunPromise;
   run.flushEvents = () => flushEventWrites(true);
   // Streamed deltas arrive hundreds per tool call, and a write tool waits for
   // every queued event to persist first; one round trip per event put tens of
@@ -2443,33 +2504,6 @@ export function startRun(
     return emitRunEvent(runEvent);
   };
 
-  const resumeSupersededJournal = async (): Promise<void> => {
-    // Assigned to persistenceChain so an unreadable journal fails the run as a
-    // persistence failure instead of writing again from sequence 0.
-    persistenceChain = (async () => {
-      await insertRunPromise;
-      const history = (await getRunEventsSince(runId, 0)).map(
-        ({ seq, eventData }): RunEvent => ({
-          seq,
-          event: JSON.parse(eventData) as AgentChatEvent,
-        }),
-      );
-      // In-memory replay indexes run.events by seq, so history goes in front.
-      run.events.unshift(...history);
-      run.nextEventSeq = (history.at(-1)?.seq ?? -1) + 1;
-      for (const runEvent of history) {
-        for (const subscriber of run.subscribers) {
-          try {
-            subscriber(runEvent);
-          } catch {
-            run.subscribers.delete(subscriber);
-          }
-        }
-      }
-    })();
-    await persistenceChain;
-  };
-
   const startDriver = async (): Promise<void> => {
     if (options?.executionLease) {
       if (!(await executionFencePromise)) {
@@ -2482,7 +2516,7 @@ export function startRun(
       }
       await withWorkerFence(async () => {
         if (abort.signal.aborted) return;
-        if (supersededRun) await resumeSupersededJournal();
+        if (supersededRun) await hydrateSupersededJournal();
         await inspectSqlAbortState(false);
         consecutiveAbortCheckFailures = 0;
         if (isRunAborted()) return;
@@ -2495,7 +2529,7 @@ export function startRun(
     }
     if (servicePrincipalRunStart) await insertRunPromise;
     if (abort.signal.aborted) return;
-    if (supersededRun) await resumeSupersededJournal();
+    if (supersededRun) await hydrateSupersededJournal();
     await inspectSqlAbortState(false);
     consecutiveAbortCheckFailures = 0;
     if (isRunAborted()) return;
@@ -2575,10 +2609,19 @@ export function startRun(
       let terminalPersistenceEstablished = false;
       let continuationStatusPersistedBeforeEvent = false;
       let suppressContinuationEvent = false;
+      if (supersededRun) {
+        // A run that never reached its driver has not loaded its history yet.
+        try {
+          await hydrateSupersededJournal();
+        } catch (error) {
+          eventPersistenceFailure = { error };
+        }
+        await run.abortTerminalPublication;
+      }
       try {
         await persistenceChain;
       } catch (error) {
-        eventPersistenceFailure = { error };
+        eventPersistenceFailure ??= { error };
       }
       try {
         await run.abortPersistencePromise;
@@ -3305,14 +3348,14 @@ function runEventIdentity(runId: string, seq: number): string {
 }
 
 function streamRunEvent(
-  runId: string,
+  run: ActiveRun,
   runEvent: RunEvent,
 ): Record<string, unknown> {
-  return {
-    ...runEvent.event,
-    seq: runEvent.seq,
-    eventId: runEventIdentity(runId, runEvent.seq),
-  };
+  return streamEventWithIdentity(
+    run.runId,
+    runEvent.event,
+    run.journalUnreadable ? undefined : runEvent.seq,
+  );
 }
 
 function streamEventWithIdentity(
@@ -3387,11 +3430,11 @@ function subscribeInMemory(
       ping();
       pingTimer = setInterval(ping, 10_000);
 
-      for (let i = fromSeq; i < run.events.length; i++) {
+      for (const runEvent of run.events.slice(Math.max(0, fromSeq))) {
         try {
           controller.enqueue(
             encoder.encode(
-              `data: ${JSON.stringify(streamRunEvent(run.runId, run.events[i]!))}\n\n`,
+              `data: ${JSON.stringify(streamRunEvent(run, runEvent))}\n\n`,
             ),
           );
         } catch {
@@ -3399,7 +3442,11 @@ function subscribeInMemory(
         }
       }
 
-      if (run.status !== "running" && !run.pendingAbortEvent) {
+      if (
+        run.status !== "running" &&
+        !run.pendingAbortEvent &&
+        !run.hydrateJournal
+      ) {
         let bufferedTerminalIndex = -1;
         for (let index = run.events.length - 1; index >= 0; index -= 1) {
           const buffered = run.events[index];
@@ -3414,7 +3461,7 @@ function subscribeInMemory(
             try {
               controller.enqueue(
                 encoder.encode(
-                  `data: ${JSON.stringify(streamRunEvent(run.runId, buffered))}\n\n`,
+                  `data: ${JSON.stringify(streamRunEvent(run, buffered))}\n\n`,
                 ),
               );
             } catch {
@@ -3449,7 +3496,7 @@ function subscribeInMemory(
                   streamEventWithIdentity(
                     run.runId,
                     UNKNOWN_RUN_STATUS_ERROR_EVENT,
-                    run.events.length,
+                    run.journalUnreadable ? undefined : run.events.length,
                   ),
                 )}\n\n`,
               ),
@@ -3471,7 +3518,7 @@ function subscribeInMemory(
         try {
           controller.enqueue(
             encoder.encode(
-              `data: ${JSON.stringify(streamRunEvent(run.runId, event))}\n\n`,
+              `data: ${JSON.stringify(streamRunEvent(run, event))}\n\n`,
             ),
           );
           if (isTerminalRunEvent(event.event)) {
