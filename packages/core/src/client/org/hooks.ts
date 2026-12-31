@@ -870,12 +870,16 @@ export interface OrgPermissionsSnapshot {
 export function useOrgPermissions(
   options: {
     appId?: string | undefined;
+    capabilitiesOnly?: boolean | undefined;
     enabled?: boolean | undefined;
   } = {},
 ) {
-  const args = options.appId ? { appId: options.appId } : {};
+  const args: { appId?: string; capabilitiesOnly?: boolean } = {};
+  if (options.appId) args.appId = options.appId;
+  if (options.capabilitiesOnly) args.capabilitiesOnly = true;
   return useActionQuery<OrgPermissionsSnapshot>("list-org-permissions", args, {
     enabled: options.enabled ?? true,
+    staleTime: 30_000,
   });
 }
 
@@ -914,6 +918,7 @@ export function useRevokeOrgPermission() {
 export function useAppCapabilities(appId: string | undefined) {
   const query = useOrgPermissions({
     appId,
+    capabilitiesOnly: true,
     enabled: Boolean(appId),
   });
   const targetAppId = appId ?? "";

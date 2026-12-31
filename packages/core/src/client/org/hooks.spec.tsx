@@ -659,6 +659,23 @@ describe("org permissions hooks", () => {
     expect(captured.error).toBeNull();
     expect(orgPerms.data?.orgId).toBe("org-1");
 
+    const requestedUrls = fetchMock.mock.calls.map(([input]) => String(input));
+    expect(
+      requestedUrls.some(
+        (url) =>
+          url.includes("list-org-permissions") &&
+          url.includes("capabilitiesOnly=true"),
+      ),
+    ).toBe(true);
+    expect(
+      requestedUrls.some(
+        (url) =>
+          url.includes("list-org-permissions") &&
+          url.includes("appId=forms") &&
+          !url.includes("capabilitiesOnly"),
+      ),
+    ).toBe(true);
+
     expect(empty.appId).toBe("");
     expect(empty.canAccess).toBe(false);
     expect(empty.roles).toEqual([]);
