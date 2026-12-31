@@ -1,4 +1,7 @@
 {
+  "blood-browser": "blood browser local | offline article renderer | extract markdown | render article to png",
+  "blood-browser:Chrome-style tabs": "chrome style tabs | sample bookmark import | reorder tabs offline",
+  "blood-browser:Arc-style sidebar": "arc style sidebar | tab spaces | compare sample pages side by side",
   "dbgate": "database client | sql editor | postgres mysql sqlite | dbeaver alternative",
   "dbgate:Confirm before writes": "delete without where | drop table | truncate | safety prompt",
   "dbgate:Explain plan": "query plan | full table scan | index | sql performance",

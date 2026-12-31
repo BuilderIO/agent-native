@@ -121,6 +121,22 @@ export const openWhisprToolListings = [
 ] as const;
 
 export const nativeToolListings = [
+  {
+    appId: "blood-browser",
+    id: "chrome",
+    name: msg("Chrome-style tabs"),
+    summary: msg(
+      "Testing only. Reorder tabs and import sample Chrome bookmarks offline.",
+    ),
+  },
+  {
+    appId: "blood-browser",
+    id: "arc-sidebar",
+    name: msg("Arc-style sidebar"),
+    summary: msg(
+      "Testing only. Group tabs into spaces and compare pages offline.",
+    ),
+  },
   ...anarlogToolListings,
   ...hexToolListings,
   ...handyToolListings,
