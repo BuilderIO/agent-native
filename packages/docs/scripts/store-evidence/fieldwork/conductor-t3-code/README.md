@@ -8,7 +8,7 @@ We recorded the screen at 60 frames a second. Each job ended at the last large c
 
 For cloning, we copied a 21,501-file project and added up how long each app took to respond to every click and Return until the new project’s chat was ready for typing. Typing and our own pauses don’t count. Conductor needed four inputs and the others five. We used the middle time of three rounds.
 
-For reopening, we quit the app, waited a minute and timed from a click in the Dock until the cloned project’s chat was ready for typing. We tried this three times in each of three rounds. For the reopening job only, the times below and the grades use the second try of each round. We don’t know why Conductor’s times vary. We chose those tries after seeing the times, because they are less favorable to our own app. Using every valid reopening try instead, the speed scores are 94.6 rather than 86.2 for T3 Code, 41.2 rather than 34.6 for Emdash and 36.1 rather than 43.6 for Conductor. That would also put Emdash ahead of Conductor on speed, so we don’t call either one faster. We left out two Conductor tries that opened a different project.
+For reopening, we quit the app, waited a minute and timed from a click in the Dock until the cloned project’s chat was ready for typing. We tried this three times in each of three rounds. For the reopening job only, the times below and the grades use the second try of each round. We don’t know why Conductor’s times vary. We chose those tries after seeing the times, because they are less favorable to our own app. Using every valid reopening try instead, the speed scores are 94.6 rather than 86.2 for T3 Code, 41.5 rather than 34.8 for Emdash and 36.1 rather than 43.6 for Conductor. That would also put Emdash ahead of Conductor on speed, so we don’t call either one faster. We left out two Conductor tries that opened a different project.
 
 T3 Code’s overall score is 89.9, just under the 90 where an A starts. A small highlight in its project search, which appears just after cloning’s first click, was counted against it because it’s our app. Leaving it out would give 90.2. We didn’t count highlights or color changes against the other apps.
 
@@ -28,7 +28,7 @@ Milliseconds in round order. Reopening lists the second try of each round. The f
 | T3 Code   | Clone a 21,501-file project        | 2581.9, 2448.6, 2422.9    |
 | Emdash    | Show a 110 MB file in the terminal | 3028.5, 3013.0, 3030.9    |
 | Emdash    | Reopen the app                     | 7308.5, 7798.3, 7867.0    |
-| Emdash    | Clone a 21,501-file project        | 10183.4, 4516.3, 4808.5   |
+| Emdash    | Clone a 21,501-file project        | 10116.7, 4399.6, 4708.5   |
 
 All reopening tries, three per round. Tries marked x opened a different project and aren’t used. The try marked \* is a lower bound.
 
@@ -37,6 +37,31 @@ All reopening tries, three per round. Tries marked x opened a different project 
 | Conductor | x6063.5, 1278.5, 4096.9  | x6246.5, 1142.3, 4142.6 | 5714.6, 2055.9, 5603.9 |
 | T3 Code   | 2470.8, 1821.6, 1789.4   | 2215.3, 1706.2, 1695.9  | 2719.8, 2687.4, 2843.9 |
 | Emdash    | 7788.0, 7308.5\*, 7679.0 | 5178.4, 7798.3, 7741.8  | 5230.1, 7867.0, 7904.3 |
+
+## Second reader
+
+A second reader went through all 78 recorded steps without seeing any times. Sixteen steps are listed here: the 13 where the reader stopped more than one frame before we did, and three more with the same kind of change. Times are milliseconds from the click or key for one cloning step.
+
+We kept our end where a menu or dialog was still moving, fading in or dimming the window behind it. We moved our end where only a button’s shade was still changing.
+
+| App       | Round | Step | What was still changing   | Our first end |   Used |
+| --------- | ----: | ---: | ------------------------- | ------------: | -----: |
+| Conductor |     1 |    3 | dimming behind the dialog |         190.7 |  190.7 |
+| Conductor |     2 |    3 | dimming behind the dialog |         191.0 |  191.0 |
+| Conductor |     3 |    3 | dimming behind the dialog |         198.3 |  198.3 |
+| Conductor |     1 |    2 | menu fading in            |         193.0 |  193.0 |
+| Conductor |     2 |    2 | menu fading in            |         209.6 |  209.6 |
+| T3 Code   |     1 |    2 | command menu fading in    |         314.5 |  314.5 |
+| T3 Code   |     2 |    2 | command menu fading in    |         294.6 |  294.6 |
+| T3 Code   |     3 |    2 | command menu fading in    |         296.9 |  296.9 |
+| Emdash    |     1 |    2 | dialog growing into place |         342.4 |  342.4 |
+| Emdash    |     2 |    2 | dialog growing into place |         363.4 |  363.4 |
+| Emdash    |     1 |    3 | only a button’s shade     |        1760.2 | 1726.9 |
+| Emdash    |     2 |    3 | only a button’s shade     |        1744.2 | 1710.9 |
+| Emdash    |     3 |    3 | only a button’s shade     |        1670.5 | 1637.1 |
+| Emdash    |     1 |    4 | only a button’s shade     |         251.7 |  218.3 |
+| Emdash    |     2 |    4 | only a button’s shade     |         297.3 |  213.9 |
+| Emdash    |     3 |    4 | only a button’s shade     |         276.1 |  209.5 |
 
 ## Separate OpenCode Desktop and Conductor check
 

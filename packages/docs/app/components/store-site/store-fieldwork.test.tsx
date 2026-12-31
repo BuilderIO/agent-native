@@ -1324,7 +1324,7 @@ it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code 
     2,
   );
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    34.56,
+    34.8,
     2,
   );
   expect(reviewReport(review).score.performance).toBeCloseTo(86.22, 2);
