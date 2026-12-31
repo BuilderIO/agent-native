@@ -32,6 +32,16 @@ describe("upload-image action SSRF guard", () => {
       expect.objectContaining({ redirect: "manual" }),
     );
   });
+
+  it("rethrows non-Error fetch failures unchanged", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue("fetch failed");
+    await expect(
+      action.run({ url: "http://93.184.216.34/logo.png" }),
+    ).rejects.toBe("fetch failed");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
 });
 
 it("serves upload-image to outside agents unlisted, through tool search", () => {
