@@ -972,13 +972,14 @@ it("grades compression and conversion across all three apps without pooling the 
   const review = reviews.find((r) => r.id === "squoosh");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(12.83, 2);
+  // oracle-change: The December 30 retiming of the compressors moved Squoosh from D 47.8 to C 50.2.
+  expect(originalScores.performance).toBeCloseTo(12.64, 2);
   expect(rows.find((r) => r.id === "squoosh")?.performance).toBeCloseTo(
-    47.76,
+    50.22,
     2,
   );
   expect(rows.find((r) => r.id === "mazanoke")?.performance).toBe(100);
-  expect(reviewReport(review).score.performance).toBeCloseTo(47.76, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(50.22, 2);
   expect(fieldwork?.additionalTrials?.[0]?.graded).toBeFalsy();
   expect(fieldwork?.trial?.method).toContain("synthetic 6000 × 3200 PNG");
 });

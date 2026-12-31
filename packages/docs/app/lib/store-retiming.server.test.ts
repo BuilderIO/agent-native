@@ -59,7 +59,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("capcut")).toEqual(
       retest("CapCut", "Concat", "Shotcut", "Kdenlive", "FilmCraft"),
     );
-    expect(noted("tinypng")).toEqual(retest("TinyPNG", "MAZANOKE", "Squoosh"));
+    // oracle-change: The December 30 retiming of the three image compressors is published.
+    expect(noted("tinypng")).toEqual({});
     expect(noted("google-calendar")).toEqual({
       "Google Calendar": "month",
       "Agent-Native Calendar": "retest",
