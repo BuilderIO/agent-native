@@ -192,7 +192,8 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   copies and never bring back each other's work.
 - It comes back as an unsaved workbook of its own, with "(Recovered)" in its name,
   so saving it doesn't replace the file it came from.
-- A copy that is slow to make waits until the keyboard and pointer rest.
+- A big workbook is copied a few milliseconds at a time, so typing and scrolling
+  stay smooth.
 - The leave-page question now appears only while a change isn't stored yet. When a
   copy can't be stored (storage is blocked or full, or the copy is over 256 MB), a
   message says so and the question stays.
@@ -203,4 +204,4 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
 - Copies use GridCraft's own format, or Excel's when the opened file holds parts
   that only an Excel file can carry.
 - A cell still being typed in isn't kept; the leave-page question covers it.
-- Includes tests of when copies are written and of both kinds of copy.
+- Includes tests of when copies are written and of what a copy holds.
