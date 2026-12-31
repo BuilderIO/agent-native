@@ -1197,7 +1197,7 @@ export function startRun(
         throw error;
       })
       .finally(() => {
-        run.hydrateJournal = undefined;
+        delete run.hydrateJournal;
       });
     return journalHydration;
   };

@@ -1413,7 +1413,7 @@ describe("a same-id replacement run", () => {
       // No lease was claimed, so the save goes to the projection retry.
       expect(completion).not.toHaveBeenCalled();
       expect({
-        abortReason: replacement?.abortReason,
+        abortReason: replacement.abortReason,
         state: await terminalState(runId),
         rows: await events(runId),
       }).toEqual({
@@ -1525,11 +1525,9 @@ describe("a same-id replacement run", () => {
         completion,
         options,
       );
-      const finalized = expect(replacement.finalized).rejects.toThrow(
-        "journal unavailable",
-      );
+      const finalized = replacement.finalized;
       await abortRunDurably(runId);
-      await finalized;
+      await expect(finalized).rejects.toThrow("journal unavailable");
       expect(replacement.abortReason).toBe("user");
     } finally {
       batchHarness.unreadableJournal = null;
