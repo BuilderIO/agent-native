@@ -233,6 +233,8 @@ else
   )
   dist=dist/web
   if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
+  # Trunk lists the snippets' preload links in random order. Sort them so rebuilds are byte-identical.
+  perl -0pi -e 's{(?:<link rel="modulepreload"[^>]*>)+}{my ($main, @snippets) = $& =~ /<link[^>]*>/g; join "", $main, sort @snippets}e' "$dist/index.html"
   if [[ "$app" == designcraft || "$app" == cadcraft ]]; then
     grep -Fq "id=\"${app}_canvas\"" "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
