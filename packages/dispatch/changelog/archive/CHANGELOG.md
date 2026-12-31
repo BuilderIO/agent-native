@@ -1,3 +1,11 @@
+## 0.38.9
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.21.1
+
 ## 0.38.8
 
 ### Patch Changes

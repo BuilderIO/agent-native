@@ -6,6 +6,7 @@ import { assert, beforeAll, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import en from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { loadGuideI18n } from "../../lib/guides-i18n.server";
 import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import {
@@ -1020,6 +1021,12 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
   }
 });
 
+function gradeDisclosure(html: string, heading: string) {
+  const body = html.split(heading).at(1)?.split("</details>").at(0);
+  assert(body, heading);
+  return body;
+}
+
 it("gives every English comparison a table and sourced questions that start closed", async () => {
   for (const { slug, path } of alternatives) {
     const page = await loader({
@@ -1150,6 +1157,8 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
+      const about = gradeDisclosure(html, "About these grades");
+      assert.lengthOf(about.match(/Only launch met the one-second/g) ?? [], 1);
       assert.include(html, "Only launch took a median of at least one second");
       assert.include(html, "while the notice was visible");
       for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
@@ -1490,6 +1499,17 @@ it.each(DOCS_LOCALES)(
     if (!("title" in page)) throw new Error("Missing guide: " + path);
     const speeds = page.scores?.map((row) => row.performance);
     expect(speeds).toEqual([null, null, null]);
+    const notes = page.translatedSpeedNotes;
+    expect(notes).toHaveLength(locale === "en-US" ? 0 : 1);
+    const bundle = loadGuideI18n(locale, "comparison", "granola");
+    for (const note of notes) {
+      for (const name of ["Yogurt", "Anarlog", "Meetily"]) {
+        const key = "gr:alternatives/granola:" + name + ":Performance.s";
+        expect(note).toContain(name);
+        expect(note).toContain(bundle?.[key]?.t);
+      }
+      expect(note).not.toContain("Only launch met the one-second threshold");
+    }
   },
 );
 
@@ -1533,7 +1553,13 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+    if (slug === "arc") {
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.notInclude(about, "Arc stopped working on Mac and Windows");
+    }
     if (slug === "granola") {
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.lengthOf(about.match(/Nur der App-Start erreichte/g) ?? [], 1);
       assert.include(html, "Nur beim Start erreichte der Median");
       assert.include(html, "während des Hinweises keinen Klick");
       for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
