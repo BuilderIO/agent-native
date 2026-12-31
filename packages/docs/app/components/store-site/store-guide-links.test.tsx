@@ -112,12 +112,15 @@ it.each(DOCS_LOCALES)(
         for (const alt of originalDescriptions)
           if (html.includes(alt)) englishNotes.push(path + ": " + alt);
       // English pages keep both.
-      if (locale === "en-US" && path.endsWith("/reviews/freecad/")) {
-        expect(html).toContain("Needs the Premium plan.");
-        expect(originalDescriptions.some((alt) => html.includes(alt))).toBe(
-          true,
-        );
-      }
+      if (
+        locale === "en-US" &&
+        path.endsWith("/reviews/freecad/") &&
+        !(
+          html.includes("Needs the Premium plan.") &&
+          originalDescriptions.some((alt) => html.includes(alt))
+        )
+      )
+        englishNotes.push(path + ": lost its English caption or description");
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
