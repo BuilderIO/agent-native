@@ -165,6 +165,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**TextureCraft fits new props** when you want familiar layers and masks for free. It’s still in alpha and its project format may change, so finished textures are safer than relying on saved projects alone.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
+  gradeNote: "TextureCraft is just under a C overall.",
   method: [
     [
       "We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac.",

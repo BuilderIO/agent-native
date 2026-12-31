@@ -48,6 +48,10 @@
       "h": "be52d520875c",
       "t": "تحقّقنا من الميزات الـ16 نفسها في Painter وTextureCraft."
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "e3708250879f",
+      "t": "تقييم TextureCraft العام أقل بقليل من C."
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft تطبيق مجاني مفتوح المصدر لطلاء النماذج 3D، ويستخدم تخطيطًا مشابهًا لـ Painter: المواد على اليسار، والنموذج في الوسط، والطبقات على اليمين. لا يدعم قراءة ملفات SPP، لذلك تبقى مشاريع Painter المشتركة في Painter."
