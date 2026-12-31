@@ -4631,8 +4631,6 @@ const zhCN = {
     retimingPhotos:
       "我们正在重新测量这两款照片应用上传和创建相册的时间，因此这些速度评分可能会变化。",
     retimingTest: "我们正在重新测试这组对比，因此这些速度评级可能会变化。",
-    retimingMonth:
-      "我们正在重新测量这两款日历切换月份的时间。速度评级没有变化。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

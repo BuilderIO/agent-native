@@ -501,8 +501,8 @@
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     },
     "orig:google-calendar:perf.scope": {
-      "h": "ae5aef23fced",
-      "t": "Un Mac · 27 décembre 2026 · Cinq lancements, trois séries de changements de mois et cinq séries de recherches"
+      "h": "24a00710f67c",
+      "t": "Un Mac · 31 décembre 2026 · Cinq séries par tâche"
     }
   }
 }

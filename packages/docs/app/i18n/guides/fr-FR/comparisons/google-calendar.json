@@ -493,16 +493,16 @@
       "t": "Google Calendar affichant cinq événements au cours d'une semaine, de la séance de planification en studio au bilan du vendredi"
     },
     "orig:google-calendar:perf.summary": {
-      "h": "f99a29f02346",
-      "t": "**Les deux calendriers se sont ouverts aussi vite l'un que l'autre.** Thunderbird a changé de mois et trouvé les événements en moins de la moitié du temps nécessaire à Google Calendar."
+      "h": "69f9726a3b67",
+      "t": "**Google Calendar s'est ouvert plus vite.** Thunderbird a changé de mois en environ un tiers du temps et a trouvé les événements plus vite. Son chronomètre de recherche a démarré plus tard, car il cherche pendant que vous tapez."
     },
     "orig:google-calendar:perf.scope": {
-      "h": "ae5aef23fced",
-      "t": "Un Mac · 27 décembre 2026 · Cinq lancements, trois séries de changements de mois et cinq séries de recherches"
+      "h": "24a00710f67c",
+      "t": "Un Mac · 31 décembre 2026 · Cinq séries par tâche"
     },
     "orig:google-calendar:perf.method": {
-      "h": "027626b80620",
-      "t": "Nous avons utilisé Google Calendar en ligne dans Chrome et Thunderbird 162 avec un calendrier local sur le même Mac M5. Les temps de Google incluent l'attente réseau. Nous avons entièrement fermé les deux applications avant chaque lancement. Nous avons ajouté les mêmes 420 événements fictifs à décembre 2026 dans les deux calendriers et chronométré chaque lancement jusqu'à ce que la grille de décembre et les événements soient prêts à l'emploi. Nous avons vérifié que nous pouvions passer à janvier après chaque lancement. Google a mis 1.17 à 1.71 secondes à s'ouvrir. La différence entre les deux temps médians était inférieure à l'intervalle entre les images enregistrées.\n\nAvant d'ajouter les événements de décembre, nous avons testé cinq changements de mois et cinq recherches avec les mêmes 5,000 événements en 2027. Nous avons additionné les attentes pour chaque groupe de cinq. Trois recherches Google n'ont pas affiché de résultats au premier essai. Nous avons chronométré les nouvelles tentatives réussies. Thunderbird a terminé les 25 recherches au premier essai."
+      "h": "4fc080ad1496",
+      "t": "Nous avons utilisé Google Calendar en ligne dans Chrome 159 et Thunderbird 162 avec un calendrier local, sur le même Mac (M2 Pro, 16 Go, macOS 26.5.2). Les temps de Google incluent l'attente réseau. Les deux calendriers contenaient les mêmes 5 420 événements fictifs, dont 420 en décembre 2026.\n\nNous avons effectué cinq séries de chaque tâche. Nous avons chronométré chaque lancement jusqu'à ce que tout le mois de décembre et ses événements s'affichent. Nous avons vérifié que le passage à janvier fonctionnait après les dix lancements. Un lancement de Google a pris 7,33 secondes, et nous l'avons conservé. Nous n'avons pas compté les enregistrements qui se sont coupés pendant un lancement, et nous en avons enregistré de nouveaux pour les remplacer.\n\nDans chaque série, nous avons additionné les attentes pour cinq changements de mois et, séparément, pour cinq recherches d'événements connus. Nous avons exclu les pauses entre les actions. Chaque attente s'est terminée lorsque le résultat complet s'est affiché. Un changement de mois a été chronométré à partir du relâchement du clic. Le chronomètre de recherche de Google a démarré sur la touche Entrée. Thunderbird filtre pendant que vous tapez, donc son chronomètre a démarré à la touche qui a fait apparaître le résultat complet. Dans quatre des cinq recherches, c'était avant la dernière lettre."
     },
     "orig:google-calendar:perf.limits": {
       "h": "154421208756",
@@ -513,16 +513,16 @@
       "t": "Comment nous avons chronométré les deux calendriers et chaque série"
     },
     "cmp:google-calendar:trial.scope": {
-      "h": "ae5aef23fced",
-      "t": "Un Mac · 27 décembre 2026 · Cinq lancements, trois séries de changements de mois et cinq séries de recherches"
+      "h": "24a00710f67c",
+      "t": "Un Mac · 31 décembre 2026 · Cinq séries par tâche"
     },
     "cmp:google-calendar:trial.summary": {
-      "h": "f99a29f02346",
-      "t": "**Les deux calendriers se sont ouverts aussi vite l'un que l'autre.** Thunderbird a changé de mois et trouvé les événements en moins de la moitié du temps nécessaire à Google Calendar."
+      "h": "69f9726a3b67",
+      "t": "**Google Calendar s'est ouvert plus vite.** Thunderbird a changé de mois en environ un tiers du temps et a trouvé les événements plus vite. Son chronomètre de recherche a démarré plus tard, car il cherche pendant que vous tapez."
     },
     "cmp:google-calendar:trial.method": {
-      "h": "027626b80620",
-      "t": "Nous avons utilisé Google Calendar en ligne dans Chrome et Thunderbird 162 avec un calendrier local sur le même Mac M5. Les temps de Google incluent l'attente réseau. Nous avons entièrement fermé les deux applications avant chaque lancement. Nous avons ajouté les mêmes 420 événements fictifs à décembre 2026 dans les deux calendriers et chronométré chaque lancement jusqu'à ce que la grille de décembre et les événements soient prêts à l'emploi. Nous avons vérifié que nous pouvions passer à janvier après chaque lancement. Google a mis 1.17 à 1.71 secondes à s'ouvrir. La différence entre les deux temps médians était inférieure à l'intervalle entre les images enregistrées.\n\nAvant d'ajouter les événements de décembre, nous avons testé cinq changements de mois et cinq recherches avec les mêmes 5,000 événements en 2027. Nous avons additionné les attentes pour chaque groupe de cinq. Trois recherches Google n'ont pas affiché de résultats au premier essai. Nous avons chronométré les nouvelles tentatives réussies. Thunderbird a terminé les 25 recherches au premier essai."
+      "h": "4fc080ad1496",
+      "t": "Nous avons utilisé Google Calendar en ligne dans Chrome 159 et Thunderbird 162 avec un calendrier local, sur le même Mac (M2 Pro, 16 Go, macOS 26.5.2). Les temps de Google incluent l'attente réseau. Les deux calendriers contenaient les mêmes 5 420 événements fictifs, dont 420 en décembre 2026.\n\nNous avons effectué cinq séries de chaque tâche. Nous avons chronométré chaque lancement jusqu'à ce que tout le mois de décembre et ses événements s'affichent. Nous avons vérifié que le passage à janvier fonctionnait après les dix lancements. Un lancement de Google a pris 7,33 secondes, et nous l'avons conservé. Nous n'avons pas compté les enregistrements qui se sont coupés pendant un lancement, et nous en avons enregistré de nouveaux pour les remplacer.\n\nDans chaque série, nous avons additionné les attentes pour cinq changements de mois et, séparément, pour cinq recherches d'événements connus. Nous avons exclu les pauses entre les actions. Chaque attente s'est terminée lorsque le résultat complet s'est affiché. Un changement de mois a été chronométré à partir du relâchement du clic. Le chronomètre de recherche de Google a démarré sur la touche Entrée. Thunderbird filtre pendant que vous tapez, donc son chronomètre a démarré à la touche qui a fait apparaître le résultat complet. Dans quatre des cinq recherches, c'était avant la dernière lettre."
     },
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "154421208756",

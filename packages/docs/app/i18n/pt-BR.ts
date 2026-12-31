@@ -4926,8 +4926,6 @@ const ptBR = {
       "Estamos medindo novamente como estes dois apps de fotos enviam fotos e criam álbuns, por isso estas notas de velocidade podem mudar.",
     retimingTest:
       "Estamos cronometrando este teste novamente, então essas notas de velocidade podem mudar.",
-    retimingMonth:
-      "Estamos cronometrando novamente a troca de mês nesses dois calendários. As notas de velocidade não mudaram.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

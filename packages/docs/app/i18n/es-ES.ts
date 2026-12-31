@@ -4947,8 +4947,6 @@ const esES = {
       "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
     retimingTest:
       "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar.",
-    retimingMonth:
-      "Estamos volviendo a cronometrar cómo cambian de mes estos dos calendarios. Las notas de velocidad no han cambiado.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
   },

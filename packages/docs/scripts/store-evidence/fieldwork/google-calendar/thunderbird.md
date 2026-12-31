@@ -1,24 +1,24 @@
-# Google Calendar and Thunderbird on December 27, 2026
+# Google Calendar and Thunderbird on December 31, 2026
 
-We compared Google Calendar in Chrome 159 online with Thunderbird 162 using a local calendar on one M5 Mac. The times include network waits for Google. These are calendar tasks only.
+We compared Google Calendar in Chrome 159 online with Thunderbird 162 using a local calendar, on one M2 Pro Mac with 16 GB and macOS 26.5.2. Google’s times include network waits. These are calendar tasks only. This test replaces the one of December 27.
 
 ## Counted rounds in milliseconds
 
-| App             | Job                |     R1 |     R2 |     R3 |     R4 |     R5 | Median |
-| --------------- | ------------------ | -----: | -----: | -----: | -----: | -----: | -----: |
-| Google Calendar | Launch to December | 1184.3 | 1519.6 | 1705.7 | 1169.7 | 1354.4 | 1354.4 |
-| Thunderbird     | Launch to December | 1369.6 | 1358.8 |   1352 | 1338.1 | 1293.5 |   1352 |
-| Google Calendar | Five month changes |   1566 |   1569 |   1662 |        |        |   1569 |
-| Thunderbird     | Five month changes |  621.2 |  653.8 |  632.5 |        |        |  632.5 |
-| Google Calendar | Five searches      |   1638 |   1505 |   1281 |   1711 |   1522 |   1522 |
-| Thunderbird     | Five searches      |  552.3 |  596.2 |  606.8 |  607.6 |  670.9 |  606.8 |
+| App             | Job                |      R1 |      R2 |      R3 |      R4 |      R5 |  Median |
+| --------------- | ------------------ | ------: | ------: | ------: | ------: | ------: | ------: |
+| Google Calendar | Launch to December | 1705.77 | 7326.62 | 1888.08 | 2629.59 | 1879.28 | 1888.08 |
+| Thunderbird     | Launch to December | 2333.93 | 2379.15 | 2956.81 | 2368.93 | 2713.01 | 2379.15 |
+| Google Calendar | Five month moves   | 1863.84 | 2229.08 | 2583.01 | 2165.01 | 2493.47 | 2229.08 |
+| Thunderbird     | Five month moves   |  718.91 |  770.04 |  759.37 |  774.22 |  807.63 |  770.04 |
+| Google Calendar | Five searches      | 1351.85 | 1389.17 | 1374.47 | 1270.43 | 1314.68 | 1351.85 |
+| Thunderbird     | Five searches      |  159.49 |  144.91 |  141.82 |  166.45 |  158.93 |  158.93 |
 
-The site scorer counts one action for launch, five for changing months and five for searching. Google Calendar scored 80.67 (B) and Thunderbird scored 100 (A).
+The site scorer counts one action for launch, five for moving through months and five for searching. Google Calendar scored 65.24 (C) and Thunderbird scored 94.19 (A). The letters stayed C and A with any one round left out.
 
 ## What we timed
 
-We started with 5,000 made-up events in 2027. We added the waits for five moves from June through October and, separately, five searches for distinct events. Each wait ended at the first frame showing the complete result. We excluded pauses between actions. Google Calendar showed results on the first try for 22 of 25 searches. We repeated one search in round two and two in round three after Return left the month grid on screen. The table includes the successful retries only. Thunderbird completed all 25 on the first try. Search times varied by more than 15%, so we added two rounds of searches.
+Both calendars held the same 5,420 made-up events, 420 of them in December 2026. We ran five rounds of each job. In each round we added the waits for five month moves and, separately, five searches for known events. We left out the gaps between actions. Each wait ended at the first frame showing the complete result. A second reader, who hadn’t seen the figures, matched all 110 waits.
 
-We discarded an earlier opening test because loading a web page and switching views in a running app are different jobs. For the replacement we added the same 420 events across December 2026 to both calendars. We verified the imports before timing. We left out practice, including Thunderbird’s first launch after the import (4.45 seconds).
+Each launch was timed until the complete December month and its events showed. Moving to January worked after all ten launches, checked outside the clock. One Google launch took 7.33 seconds, and it is included. Recordings that cut off during a launch were not counted, and replacements were recorded.
 
-We alternated which app started first, beginning with Google. We quit both apps fully before each round. Each clock ran from launch until the first frame showing the complete December grid and its events. We checked that moving to January worked after each of the ten launches, outside the clock. The 2.4 ms difference between the medians is smaller than the 32.8 to 37.6 ms between the last incomplete and first complete frames. The launches were effectively tied. Google’s launch times varied by 39.6% of the median, compared with 5.6% for Thunderbird.
+A month move was timed from the recorded release of the click. Google’s search clock started at Enter. Thunderbird filters as you type, so its clock started at the key that brought up the complete result. Four of its five searches showed it before the last character, with one, two, one, zero and one characters left.
