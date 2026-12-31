@@ -49,6 +49,19 @@ Times in milliseconds, in the order of the round numbers beside them. The last c
 
 **Not watched.** Kdenlive’s Open recording covered the top 750 of its 960 points, leaving out audio tracks A1 and A2. Anything arriving there could only make Kdenlive later.
 
+### FilmCraft build checks, December 31, 2026
+
+The December 30 FilmCraft times are from the build Agent-Native Desktop 0.2.2425 installs. On a second Mac mini (M4, 16 GB, macOS 26.6.2) we ran two checks, each five alternating rounds of all four jobs. Medians in milliseconds, older then newer build:
+
+| Job    | 0.2.2425 vs 0.2.2697   | 0.2.2697 vs 0.2.2705   |
+| ------ | ---------------------- | ---------------------- |
+| Open   | 1098, 1085 (-1.2%)     | 1104, 1054 (-4.5%)     |
+| Import | 1797, 1821 (+1.3%)     | 1804, 1794 (-0.6%)     |
+| Jumps  | 1353, 1364 (+0.8%)     | 1363, 1326 (-2.7%)     |
+| Export | 121071, 120889 (-0.2%) | 123126, 123343 (+0.2%) |
+
+The rule, set before each check, was that the grades stay if every job is within 5% and no letter or place moves. 0.2.2425 and 0.2.2705 were not run side by side. All 20 exports were byte-identical and 60 seconds long.
+
 ## December 28, 2026
 
 **Superseded by December 30.** FilmCraft’s opening time here was probably a reopen in the same session. FilmCraft’s Recent list doesn’t survive a restart or reload on the current build, and we couldn’t prove which it was.
