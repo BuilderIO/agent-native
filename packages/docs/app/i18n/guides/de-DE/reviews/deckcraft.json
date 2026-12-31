@@ -81,8 +81,8 @@
       "t": "**Abstürze, Videos, die nicht abgespielt werden, und Referentennotizen auf dem Publikum-Bildschirm wurden gemeldet.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "51cd37037128",
-      "t": "**Sie müssen daran denken, zu speichern.** DeckCraft speichert nicht automatisch während der Bearbeitung, und als wir die Web-Version im Dezember 2026 neu geladen haben, waren unsere nicht gespeicherten Änderungen ohne Warnung weg."
+      "h": "ca23e1f4d3df",
+      "t": "**Sie müssen daran denken, zu speichern.** DeckCraft speichert nicht automatisch während der Bearbeitung."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
