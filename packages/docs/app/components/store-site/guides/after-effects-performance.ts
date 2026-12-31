@@ -18,7 +18,8 @@ export const afterEffectsTrial: Trial = {
   scope,
   summary,
   method: method + " " + limits,
-  timesNote: "EffectCraft’s times and grade are for its build from Desktop 0.2.2425. Newer builds have no grade yet.",
+  timesNote:
+    "EffectCraft’s times and grade are for its build from Desktop 0.2.2425. Newer builds have no grade yet.",
   source,
   images: [],
   runs: [
