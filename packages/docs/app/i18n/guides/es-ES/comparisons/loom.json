@@ -533,48 +533,48 @@
       "t": "Visibilidad predeterminada de las grabaciones en Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "522ce1b393d8",
-      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, en las tres tareas de edición.** Fue unas ocho veces más rápido en las dos exportaciones y unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube. En las cinco rondas, Clips empezó a reproducir el vídeo importado y luego saltó de vuelta al principio. En cuatro volvió a cargarlo y lo reprodujo; en la quinta no había reanudado cuando dejamos de grabar. Una de sus 11 subidas cronometradas falló."
+      "h": "be5919fa8334",
+      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, al importar un vídeo y al exportar uno recortado.** En nuestra prueba del 31 de diciembre de 2026, Cap fue unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube, y casi cuatro veces más rápido al cortar y exportar uno corto. Clips guardó antes un vídeo sin editar, pero solo devuelve el archivo original, byte a byte, mientras que Cap lo vuelve a codificar desde su línea de comandos, así que eso no dice nada sobre la velocidad de exportación. En dos de cinco importaciones, Clips seguía transcribiendo 100 segundos después de que abriéramos el archivo."
     },
     "orig:loom:perf.scope": {
-      "h": "1a1cd8233130",
-      "t": "Mediana de cinco ejecuciones por tarea · Mac · 30 de diciembre de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco ejecuciones por tarea · Mac · 31 de diciembre de 2026"
     },
     "orig:loom:perf.method": {
-      "h": "230327c9bab9",
-      "t": "Usamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 27.3.1. Al obtener Clips desde la Store se abre nuestra versión alojada, así que probamos esa, en Chrome 159 con unos 800 Mbps de subida. Allí, importar también sube el vídeo. El editor de vídeo es un ajuste de Labs desactivado de forma predeterminada, así que lo activamos. Reiniciamos las dos apps antes de cada ronda, alternamos cuál iba primero y usamos el tiempo intermedio de cinco rondas. Cronometramos las exportaciones hasta que el archivo nuevo estaba completo. Cap exportó desde su línea de comandos, ajustado a 720p 30, mientras que Clips exportó desde su propia ventana con Export MP4. La importación se cronometró desde que se abría el archivo hasta que el vídeo se reproducía y todo en pantalla había terminado de cargarse. Si tu navegador pide leer el portapapeles durante una importación, responde: la importación puede quedarse esperando. Cuando Cap ignoró una pulsación de reproducir hecha antes de que su editor estuviera listo, no contamos la espera. Para la tercera tarea, cortamos los primeros cinco segundos de un vídeo con una pista de audio en silencio y exportamos los otros 15."
+      "h": "185f9bdb8fbe",
+      "t": "Usamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 27.3, con entre 774 y 829 Mbps de subida. Probamos Cap 0.7.1 y nuestra versión alojada de Clips, que es lo que abre Get, en Chrome 159. Importar en Clips también sube el vídeo. El editor de vídeo es un ajuste de Labs desactivado de forma predeterminada, así que lo activamos. Hicimos cinco rondas y alternamos qué app iba primero. Antes de cada ronda volvimos a abrir Cap y abrimos una pestaña nueva de Clips, sin reiniciar Chrome. Cap ya guardaba datos de pruebas anteriores, y lo ocultamos durante las tareas de Clips. La importación se cronometró desde que se abría el archivo hasta que el vídeo se reproducía y todo en pantalla había terminado, incluida la transcripción de Clips. Dos lectores de IA que no vieron ningún tiempo coincidieron en el final de cada importación con un margen de un cambio de imagen, aunque las apps son reconocibles en pantalla. Los guardados y las exportaciones se cronometraron hasta que el archivo nuevo estaba completo. Cap exportó desde su línea de comandos, ajustado a 720p 30, y Clips desde su propia ventana con Export MP4. En la primera tarea, guardar el vídeo sin editar, Clips descarga el original guardado mientras que Cap lo vuelve a codificar, así que no dice nada sobre la velocidad de exportación ni sobre convertir formatos. Para la tercera tarea, cortamos los primeros cinco segundos de un vídeo con una pista de audio en silencio y exportamos los otros 15."
     },
     "orig:loom:perf.limits": {
-      "h": "6e3ae7db9a50",
-      "t": "La exportación cuenta en dos de las tres tareas. Alternamos el orden en cada ronda."
+      "h": "5f13e3ce3d31",
+      "t": "Clips es nuestro. Volvimos a probar después de corregir problemas que esta prueba encontró en nuestra app. En dos de cinco importaciones el vídeo se reproducía, pero Clips seguía transcribiendo cuando se detuvo nuestra grabación, así que mostramos esos tiempos como más de 100 segundos. Ambas fueron rondas en las que Clips fue primero, así que su tiempo intermedio se basa en las tres importaciones terminadas. Cinco rondas no pueden mostrar por qué."
     },
     "cmp:loom:trial.scope": {
-      "h": "1a1cd8233130",
-      "t": "Mediana de cinco ejecuciones por tarea · Mac · 30 de diciembre de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco ejecuciones por tarea · Mac · 31 de diciembre de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "522ce1b393d8",
-      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, en las tres tareas de edición.** Fue unas ocho veces más rápido en las dos exportaciones y unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube. En las cinco rondas, Clips empezó a reproducir el vídeo importado y luego saltó de vuelta al principio. En cuatro volvió a cargarlo y lo reprodujo; en la quinta no había reanudado cuando dejamos de grabar. Una de sus 11 subidas cronometradas falló."
+      "h": "be5919fa8334",
+      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, al importar un vídeo y al exportar uno recortado.** En nuestra prueba del 31 de diciembre de 2026, Cap fue unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube, y casi cuatro veces más rápido al cortar y exportar uno corto. Clips guardó antes un vídeo sin editar, pero solo devuelve el archivo original, byte a byte, mientras que Cap lo vuelve a codificar desde su línea de comandos, así que eso no dice nada sobre la velocidad de exportación. En dos de cinco importaciones, Clips seguía transcribiendo 100 segundos después de que abriéramos el archivo."
     },
     "cmp:loom:trial.method": {
-      "h": "ac2d053ec206",
-      "t": "Usamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 27.3.1. Al obtener Clips desde la Store se abre nuestra versión alojada, así que probamos esa, en Chrome 159 con unos 800 Mbps de subida. Allí, importar también sube el vídeo. El editor de vídeo es un ajuste de Labs desactivado de forma predeterminada, así que lo activamos. Reiniciamos las dos apps antes de cada ronda, alternamos cuál iba primero y usamos el tiempo intermedio de cinco rondas. Cronometramos las exportaciones hasta que el archivo nuevo estaba completo. Cap exportó desde su línea de comandos, ajustado a 720p 30, mientras que Clips exportó desde su propia ventana con Export MP4. La importación se cronometró desde que se abría el archivo hasta que el vídeo se reproducía y todo en pantalla había terminado de cargarse. Si tu navegador pide leer el portapapeles durante una importación, responde: la importación puede quedarse esperando. Cuando Cap ignoró una pulsación de reproducir hecha antes de que su editor estuviera listo, no contamos la espera. Para la tercera tarea, cortamos los primeros cinco segundos de un vídeo con una pista de audio en silencio y exportamos los otros 15. La exportación cuenta en dos de las tres tareas. Alternamos el orden en cada ronda."
+      "h": "af4aae5edaef",
+      "t": "Usamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 27.3, con entre 774 y 829 Mbps de subida. Probamos Cap 0.7.1 y nuestra versión alojada de Clips, que es lo que abre Get, en Chrome 159. Importar en Clips también sube el vídeo. El editor de vídeo es un ajuste de Labs desactivado de forma predeterminada, así que lo activamos. Hicimos cinco rondas y alternamos qué app iba primero. Antes de cada ronda volvimos a abrir Cap y abrimos una pestaña nueva de Clips, sin reiniciar Chrome. Cap ya guardaba datos de pruebas anteriores, y lo ocultamos durante las tareas de Clips. La importación se cronometró desde que se abría el archivo hasta que el vídeo se reproducía y todo en pantalla había terminado, incluida la transcripción de Clips. Dos lectores de IA que no vieron ningún tiempo coincidieron en el final de cada importación con un margen de un cambio de imagen, aunque las apps son reconocibles en pantalla. Los guardados y las exportaciones se cronometraron hasta que el archivo nuevo estaba completo. Cap exportó desde su línea de comandos, ajustado a 720p 30, y Clips desde su propia ventana con Export MP4. En la primera tarea, guardar el vídeo sin editar, Clips descarga el original guardado mientras que Cap lo vuelve a codificar, así que no dice nada sobre la velocidad de exportación ni sobre convertir formatos. Para la tercera tarea, cortamos los primeros cinco segundos de un vídeo con una pista de audio en silencio y exportamos los otros 15. Clips es nuestro. Volvimos a probar después de corregir problemas que esta prueba encontró en nuestra app. En dos de cinco importaciones el vídeo se reproducía, pero Clips seguía transcribiendo cuando se detuvo nuestra grabación, así que mostramos esos tiempos como más de 100 segundos. Ambas fueron rondas en las que Clips fue primero, así que su tiempo intermedio se basa en las tres importaciones terminadas. Cinco rondas no pueden mostrar por qué."
     },
     "cmp:loom:trial.timesNote": {
-      "h": "0a8fa9cc772d",
-      "t": "Calificada por sí sola, esta prueba de edición da a Cap una A y a Clips una D. La nota de velocidad de arriba viene de la prueba de grabación del 31 de diciembre de 2026, que no incluye estas tareas. Esa prueba usó una compilación de Clips más reciente que esta prueba de edición."
+      "h": "bf713e4a6f27",
+      "t": "Calificada por sí sola, esta prueba de edición da a Cap una B y a Clips una D. La B de Cap viene solo de guardar el vídeo sin editar, donde Clips devuelve el archivo original byte a byte y Cap lo vuelve a codificar. Sin esa tarea solo quedan dos, muy pocas para poner una nota. Cap fue más rápido en la importación y en la exportación recortada. La nota de velocidad de arriba viene de la prueba de grabación del 31 de diciembre de 2026, que no incluye estas tareas. Ambas pruebas usaron la misma compilación de Clips."
     },
     "cmp:loom:trial.gn[Loom]": {
       "h": "dc7121b8012f",
       "t": "Clips es nuestro. Comparamos los dos servicios en línea. Los dos tiempos de inicio incluyen la cuenta atrás de cada app. La nota de Cap cubre la grabación en comparación con Loom. Si dejamos fuera la ronda uno, Loom sacaría una C (74,6) en lugar de una B."
     },
     "cmp:loom:trial.gn[Cap]": {
-      "h": "ab91adb878e2",
-      "t": "Cap usó su propia línea de comandos en las dos exportaciones."
+      "h": "f33102ee8b97",
+      "t": "La B de Cap viene solo de guardar el vídeo sin editar, donde Clips devuelve el archivo original y Cap lo vuelve a codificar. Cap fue más rápido en las otras dos tareas. Cap usó su propia línea de comandos para guardar y exportar."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "2ce980d0194c",
-      "t": "En nuestra prueba del 30 de diciembre, con esa compilación de Clips y esos vídeos de prueba, los archivos exportados por Clips ocupaban cerca de un tercio de lo que ocupaban los de Cap. Eso no se cumple en la compilación más nueva: en una prueba repetida el 31 de diciembre, tras cortar los primeros cinco segundos, el archivo de Clips pesaba 13,2 MB y el de Cap 11,9 MB. La imagen de Clips también estaba más cerca del original, en la única ronda que medimos. Un vídeo sin editar ahora se descarga de Clips como el archivo original, sin volver a codificarlo, mientras que Cap crea uno nuevo. En las dos pruebas, Cap exportó desde su línea de comandos. Esta comparación abarca la edición y la exportación con Clips y Cap. La tabla principal compara la grabación con Clips y Loom."
+      "h": "40c96160127e",
+      "t": "Tras cortar los primeros cinco segundos, el archivo exportado de Clips pesaba 13,2 MB y el de Cap 11,9 MB, y la imagen de Clips estaba más cerca del original. Con el vídeo sin editar, Clips devuelve el archivo original de 6,7 MB sin volver a codificarlo; el archivo nuevo de Cap pesaba 15,7 MB. El 30 de diciembre, una compilación anterior de Clips hacía exportaciones de cerca de un tercio del tamaño de las de Cap; eso ya no es así. El tiempo intermedio de importación de Clips, unos 28 segundos, es el más lento de las tres importaciones que terminaron. Esta comparación abarca la edición y la exportación con Clips y Cap. La tabla principal compara la grabación con Clips y Loom."
     },
     "cmp:loom:add[0].summary": {
       "h": "791c9a7cce9a",

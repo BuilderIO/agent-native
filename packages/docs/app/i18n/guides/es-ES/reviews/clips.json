@@ -409,16 +409,16 @@
       "t": "**Reproducción desde tu propio almacenamiento.** Una incidencia cerrada en GitHub describe un fallo de reproducción. No se contabiliza como reseña."
     },
     "rev:clips:perf": {
-      "h": "522ce1b393d8",
-      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, en las tres tareas de edición.** Fue unas ocho veces más rápido en las dos exportaciones y unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube. En las cinco rondas, Clips empezó a reproducir el vídeo importado y luego saltó de vuelta al principio. En cuatro volvió a cargarlo y lo reprodujo; en la quinta no había reanudado cuando dejamos de grabar. Una de sus 11 subidas cronometradas falló."
+      "h": "be5919fa8334",
+      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, al importar un vídeo y al exportar uno recortado.** En nuestra prueba del 31 de diciembre de 2026, Cap fue unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube, y casi cuatro veces más rápido al cortar y exportar uno corto. Clips guardó antes un vídeo sin editar, pero solo devuelve el archivo original, byte a byte, mientras que Cap lo vuelve a codificar desde su línea de comandos, así que eso no dice nada sobre la velocidad de exportación. En dos de cinco importaciones, Clips seguía transcribiendo 100 segundos después de que abriéramos el archivo."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando un recorrido inventado de Juniper Supply pausado al inicio. Al hacer clic en la marca de tiempo 0:08 del comentario, el reproductor salta directamente a Delivery and settings con el comentario resaltado en la línea de tiempo, y luego al retroceder vuelve al inicio."
     },
     "orig:loom:perf.scope": {
-      "h": "1a1cd8233130",
-      "t": "Mediana de cinco ejecuciones por tarea · Mac · 30 de diciembre de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco ejecuciones por tarea · Mac · 31 de diciembre de 2026"
     }
   }
 }

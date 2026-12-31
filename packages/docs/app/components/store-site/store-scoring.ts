@@ -757,7 +757,6 @@ export const retimings = {
       "LightCraft",
       "Microsoft PowerPoint",
       "Open Slide",
-      "Agent-Native Clips",
       "Handy",
       "Hex",
       "OpenWhispr",
