@@ -29,7 +29,7 @@ This replaces the run of December 28, 2026 on the site.
 
 December 30, 2026. A new test: no round from the December 28 run is reused. TextureCraft 0.7.3 in both editions, on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. The web edition was installed by Get and opened inside Agent-Native Desktop 0.2.2685. Five rounds per edition and job, editions taking turns, a fresh process for every run. Painter did not run. The web grade compares the two editions only. The Mac grade beside Painter still comes from the Painter session.
 
-Every visible picture and value had to be finished for the last time (more than 8 of 255 against the final frame), with self-closing notices masked. A file job ends when the file is complete. Start and end frames were checked before publishing by readers who did not see the times.
+Every visible picture and value had to be finished for the last time (more than 8 of 255 against the final frame), with self-closing notices masked. A file job ends when the file is complete.
 
 | Job                                | Web 0.7.3 (ms, rounds 1–5)             | Mac 0.7.3 (ms, rounds 1–5)        |
 | ---------------------------------- | -------------------------------------- | --------------------------------- |
@@ -38,6 +38,14 @@ Every visible picture and value had to be finished for the last time (more than 
 | Export 18 PNGs                     | 26100, 26086, 26321, 26372, 26413      | 3326, 3290, 3255, 3335, 3310      |
 
 Web 8.0 (D), Mac app 100 (A). Leaving out any one round keeps both letters.
+
+Frame check: two readers from different model families, who saw no times, judged from a subset of frames when each run finished on screen. They agreed on 20 of the 30 runs.
+
+- Ten bakes: one reader chose the end used here, the other a frame 0.17 to 0.18 s earlier. The later end is kept.
+- Five web project screens: both waited past a frame 0.08 s before the end, but the exact end frame was not in their set. Two more readers, given it, saw no change after that earlier frame. The measured end, the later one, is kept.
+- Four web export screens: both waited about 1 s longer (7.7 s on one) for a faint trace under the 8/255 limit. The export time ends on the file, not on this.
+
+No reading changes a letter. Start frames were checked by the tester, not by these readers. The recordings are at the Mac's native size: its display ran at 1920x1080, 1x.
 
 Notes:
 
