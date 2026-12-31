@@ -4,18 +4,18 @@ const summary =
   "**WordCraft and LibreOffice Writer replaced a word throughout a long document, undid it and saved a Word file sooner than Google Docs on a Mac.** LibreOffice Writer was quickest at replacing and saving, and WordCraft at undoing. We left out pasting because the text didn’t appear in the WordCraft web edition its makers publish. In the version Get installs, plain and formatted text pasted with Command-V as they should.";
 
 const reportSummary =
-  "**LibreOffice Writer was soonest at all four jobs on a Mac.** Google Docs took longest to replace a word throughout a long document and to save a Word file, and ONLYOFFICE was nearly as slow at replacing.";
+  "**LibreOffice Writer was quickest at replacing a word and at saving PDF and Word files on a Mac.** Google Docs took longest to replace a word throughout a long document and to save a Word file.";
 const reportMethod =
-  "December 28, 2026 · All five ran in one sitting on one Mac with an M4 chip, 16 GB of memory and macOS 27.2: Google Docs in Chrome 159.0.8154.113, signed out, on a fresh link-shared copy each time; the WordCraft 0.21.0 web edition in Chrome, served from the Mac; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; and GenOffice 0.15.893. The order changed between rounds and we used the middle time for each job.\n\nOpening, typing a letter and both exports used a 10-page report with 3,029 words, 3 tables and 4 pictures. The first job adds the wait for the report to be drawn to the wait for a typed letter to show. Saving a PDF or a Word file runs from the command to the finished file, leaving out the time we took in any save window. For GenOffice’s Word file we also left out the pause before a second box asking whether to replace a file, which our script caused. For replacing, we used a 116,000-word file and changed “glacier” to “icefield” 3,599 times, from the click on Replace All until the screen stopped changing. Google Docs worked online, so its times include Google’s servers and our connection.";
+  "December 31, 2026 · All five ran in one sitting on one Mac with an M4 chip, 16 GB of memory and macOS 27.2.1: Google Docs in Chrome 159.0.8154.113, signed out, on a fresh link-shared copy each time; the WordCraft 0.21.0 web edition as our Store installs it, in Chrome, served from the Mac; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; and GenOffice 0.15.1296. The order changed between rounds and we used the middle time for each job.\n\nOpening, typing a letter and both exports used a 10-page report with 3,029 words, 3 tables and 4 pictures. The first job adds the wait for the report to be drawn to the wait for a typed letter to show. Saving a PDF or a Word file runs from the command to the finished file, leaving out the time we took in any save window. For GenOffice’s Word file we also left out the pause before a second box asking whether to replace a file, which our script caused. For replacing, we used a 116,000-word file and changed “glacier” to “icefield” 3,599 times. We timed Replace All from the click until the replacement text and any visible spelling underlines finished appearing. Google Docs worked online, so its times include Google’s servers and our connection.";
 const reportLimits =
-  "Google Docs’ exports were uneven: across five rounds its PDF took from about 1.3 to 1.7 seconds and its Word file from about 1.8 to 2.4. Replacing has three rounds, the other jobs five. We tested Google Docs signed out, so a signed-in account may behave differently.";
+  "Google Docs’ exports were uneven: across five rounds its PDF took from about 1.4 to 1.7 seconds and its Word file from about 1.7 to 2.3. Replacing has three rounds, the other jobs five. We tested Google Docs signed out, so a signed-in account may behave differently. We settled how to treat spelling underlines after seeing the times. Without them, WordCraft’s speed grade would be C instead of B, because LibreOffice Writer’s replace time would drop from 347 to 147 milliseconds.";
 
 export const googleDocsReportTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   metric: "Opening, replacing a word and saving as PDF and Word",
   scope:
-    "Median times · five rounds per job, three for replacing · Mac · December 28, 2026",
+    "Median times · five rounds per job, three for replacing · Mac · December 31, 2026",
   summary: reportSummary,
   method: reportMethod + " " + reportLimits,
   source:
@@ -27,23 +27,23 @@ export const googleDocsReportTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-page report and type a letter",
-          ms: [1076, 1115, 1103, 1038, 1080],
+          ms: [1182, 788, 814, 868, 873],
           rounds: [1, 2, 3, 4, 5],
           actions: 2,
         },
         {
           task: "Replace 3,599 matches",
-          ms: [13972, 14012, 13966],
+          ms: [13920, 14006, 14000],
           rounds: [1, 2, 3],
         },
         {
           task: "Save the report as a PDF",
-          ms: [1358, 1469, 1711, 1330, 1402],
+          ms: [1370, 1563, 1614, 1665, 1585],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save the report as a Word file",
-          ms: [2444, 2372, 1767, 2410, 2091],
+          ms: [2107, 2327, 1958, 2007, 1713],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -53,23 +53,23 @@ export const googleDocsReportTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-page report and type a letter",
-          ms: [894, 955, 934, 905, 900],
+          ms: [864, 883, 854, 888, 866],
           rounds: [1, 2, 3, 4, 5],
           actions: 2,
         },
         {
           task: "Replace 3,599 matches",
-          ms: [497, 500, 494],
+          ms: [509, 499, 500],
           rounds: [1, 2, 3],
         },
         {
           task: "Save the report as a PDF",
-          ms: [959, 966, 956, 938, 970],
+          ms: [945, 952, 934, 941, 945],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save the report as a Word file",
-          ms: [1043, 1033, 1044, 1072, 1029],
+          ms: [1057, 1078, 1094, 1081, 1090],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -79,23 +79,23 @@ export const googleDocsReportTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-page report and type a letter",
-          ms: [665, 649, 555, 530, 511],
+          ms: [472, 413, 411, 433, 430],
           rounds: [1, 2, 3, 4, 5],
           actions: 2,
         },
         {
           task: "Replace 3,599 matches",
-          ms: [332, 348, 315],
+          ms: [326, 347, 354],
           rounds: [1, 2, 3],
         },
         {
           task: "Save the report as a PDF",
-          ms: [710, 715, 708, 706, 708],
+          ms: [696, 720, 703, 696, 704],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save the report as a Word file",
-          ms: [719, 661, 645, 660, 643],
+          ms: [646, 647, 634, 645, 645],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -105,23 +105,23 @@ export const googleDocsReportTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-page report and type a letter",
-          ms: [1414, 1411, 1378, 1397, 1376],
+          ms: [1406, 1382, 1401, 1383, 1379],
           rounds: [1, 2, 3, 4, 5],
           actions: 2,
         },
         {
           task: "Replace 3,599 matches",
-          ms: [12483, 12592, 12308],
+          ms: [12575, 12646, 12676],
           rounds: [1, 2, 3],
         },
         {
           task: "Save the report as a PDF",
-          ms: [1050, 1054, 1048, 1040, 1047],
+          ms: [1044, 1050, 1051, 1061, 1060],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save the report as a Word file",
-          ms: [977, 965, 970, 962, 959],
+          ms: [977, 974, 975, 973, 960],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -131,23 +131,23 @@ export const googleDocsReportTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-page report and type a letter",
-          ms: [1029, 1058, 1032, 1023, 1024],
+          ms: [1025, 1033, 1039, 1009, 1012],
           rounds: [1, 2, 3, 4, 5],
           actions: 2,
         },
         {
           task: "Replace 3,599 matches",
-          ms: [2529, 2516, 2438],
+          ms: [978, 979, 971],
           rounds: [1, 2, 3],
         },
         {
           task: "Save the report as a PDF",
-          ms: [2647, 2652, 2655, 2656, 2644],
+          ms: [2624, 2613, 2606, 2614, 2650],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Save the report as a Word file",
-          ms: [1515, 1514, 1506, 1523, 1525],
+          ms: [1774, 1749, 1752, 1770, 1760],
           rounds: [1, 2, 3, 4, 5],
         },
       ],

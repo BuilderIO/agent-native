@@ -1049,8 +1049,8 @@
       "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
     },
     "orig:google-docs:perf.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**LibreOffice Writer war auf dem Mac bei allen vier Aufgaben am schnellsten.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern, und ONLYOFFICE war beim Ersetzen fast so langsam."
+      "h": "bf355c694522",
+      "t": "**LibreOffice Writer war auf dem Mac am schnellsten beim Ersetzen eines Wortes und beim Speichern als PDF und Word-Datei.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",
@@ -1085,20 +1085,20 @@
       "t": "Am 27. Dezember 2026 haben wir Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 und GenOffice Docs 0.14.1121 auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher gemessen. Alle vier öffneten dieselbe Word-Datei mit 3.600 kurzen Absätzen und etwa 116.000 Wörtern. Google Docs lief online. Wir haben „glacier“ durch „icefield“ ersetzt, das rückgängig gemacht und eine Word-Datei mit dem ersetzten Text gespeichert. Das Ersetzen begann mit dem Klick auf Replace All, das Rückgängigmachen mit dem Tastenkürzel. Beides endete mit der letzten größeren Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht mitzählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Wir haben die Wörter in allen 24 gespeicherten Dateien geprüft. Die Apps liefen in Durchgang 1 und 3 in dieser Reihenfolge, in Durchgang 2 umgekehrt. Für jede Aufgabe zählt die mittlere Zeit."
     },
     "cmp:google-docs:trial.scope": {
-      "h": "7619b173fc81",
-      "t": "Mittlere Zeiten · fünf Durchgänge je Aufgabe, drei beim Ersetzen · Mac · 28. Dezember 2026"
+      "h": "1bf66ca2dd15",
+      "t": "Mittlere Zeiten · fünf Durchgänge je Aufgabe, drei beim Ersetzen · Mac · 31. Dezember 2026"
     },
     "cmp:google-docs:trial.metric": {
       "h": "378455f98a1f",
       "t": "Öffnen, ein Wort ersetzen und als PDF und Word speichern"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**LibreOffice Writer war auf dem Mac bei allen vier Aufgaben am schnellsten.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern, und ONLYOFFICE war beim Ersetzen fast so langsam."
+      "h": "bf355c694522",
+      "t": "**LibreOffice Writer war auf dem Mac am schnellsten beim Ersetzen eines Wortes und beim Speichern als PDF und Word-Datei.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern."
     },
     "cmp:google-docs:trial.method": {
-      "h": "b9ef77616576",
-      "t": "28. Dezember 2026 · Alle fünf liefen in einer Sitzung auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2: Google Docs in Chrome 159.0.8154.113, abgemeldet, jedes Mal mit einer neuen per Link geteilten Kopie; die Web-Version von WordCraft 0.21.0 in Chrome, vom Mac selbst ausgeliefert; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; und GenOffice 0.15.893. Die Reihenfolge wechselte zwischen den Durchgängen, und je Aufgabe zählt die mittlere Zeit.\n\nFür das Öffnen, das Tippen eines Buchstabens und beide Exporte diente ein 10-seitiger Bericht mit 3.029 Wörtern, 3 Tabellen und 4 Bildern. Die erste Aufgabe addiert die Wartezeit, bis der Bericht gezeichnet ist, und die, bis ein getippter Buchstabe erscheint. Das Speichern als PDF oder Word-Datei läuft vom Befehl bis zur fertigen Datei, ohne die Zeit, die wir in einem Speicherfenster verbrachten. Bei der Word-Datei von GenOffice haben wir auch die Pause vor einem zweiten Fenster ausgelassen, das nach dem Ersetzen einer Datei fragte; unser Skript hatte es ausgelöst. Zum Ersetzen nutzten wir eine Datei mit 116.000 Wörtern und änderten 3.599-mal „glacier“ in „icefield“, vom Klick auf „Alle ersetzen“ bis sich der Bildschirm nicht mehr änderte. Google Docs arbeitete online, seine Zeiten enthalten also Googles Server und unsere Verbindung. Die Exporte von Google Docs schwankten: In fünf Durchgängen dauerte die PDF etwa 1,3 bis 1,7 Sekunden und die Word-Datei etwa 1,8 bis 2,4. Das Ersetzen hat drei Durchgänge, die anderen Aufgaben fünf. Wir haben Google Docs abgemeldet getestet, mit einem angemeldeten Konto kann es sich anders verhalten."
+      "h": "5fdc5c812ced",
+      "t": "31. Dezember 2026 · Alle fünf liefen in einer Sitzung auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2.1: Google Docs in Chrome 159.0.8154.113, abgemeldet, jedes Mal mit einer neuen per Link geteilten Kopie; die Web-Version von WordCraft 0.21.0 (so wie unser Store sie installiert) in Chrome, vom Mac selbst ausgeliefert; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; und GenOffice 0.15.1296. Die Reihenfolge wechselte zwischen den Durchgängen, und je Aufgabe zählt die mittlere Zeit.\n\nFür das Öffnen, das Tippen eines Buchstabens und beide Exporte diente ein 10-seitiger Bericht mit 3.029 Wörtern, 3 Tabellen und 4 Bildern. Die erste Aufgabe addiert die Wartezeit, bis der Bericht gezeichnet ist, und die, bis ein getippter Buchstabe erscheint. Das Speichern als PDF oder Word-Datei läuft vom Befehl bis zur fertigen Datei, ohne die Zeit, die wir in einem Speicherfenster verbrachten. Bei der Word-Datei von GenOffice haben wir auch die Pause vor einem zweiten Fenster ausgelassen, das nach dem Ersetzen einer Datei fragte; unser Skript hatte es ausgelöst. Zum Ersetzen nutzten wir eine Datei mit 116.000 Wörtern und änderten 3.599-mal „glacier“ in „icefield“. Wir haben „Alle ersetzen“ vom Klick gemessen, bis der neue Text und alle sichtbaren Rechtschreib-Unterstreichungen fertig erschienen waren. Google Docs arbeitete online, seine Zeiten enthalten also Googles Server und unsere Verbindung. Die Exporte von Google Docs schwankten: In fünf Durchgängen dauerte die PDF etwa 1,4 bis 1,7 Sekunden und die Word-Datei etwa 1,7 bis 2,3. Das Ersetzen hat drei Durchgänge, die anderen Aufgaben fünf. Wir haben Google Docs abgemeldet getestet, mit einem angemeldeten Konto kann es sich anders verhalten. Wie wir Rechtschreib-Unterstreichungen werten, haben wir erst entschieden, nachdem wir die Zeiten gesehen hatten. Ohne sie wäre die Tempo-Note von WordCraft C statt B, weil die Zeit von LibreOffice Writer beim Ersetzen von 347 auf 147 Millisekunden sinken würde."
     }
   }
 }

@@ -437,9 +437,9 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  // oracle-change: One five-app test on Dec 28 grades the Google Docs page.
+  // oracle-change: The Dec 31 five-app sitting grades the Google Docs page.
   expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    81.68,
+    78.56,
     1,
   );
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
