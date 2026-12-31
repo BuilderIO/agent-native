@@ -81,8 +81,8 @@
       "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "51cd37037128",
-      "t": "**Vocês precisam se lembrar de salvar.** O DeckCraft não salva automaticamente enquanto vocês trabalham e, quando recarregamos a versão web em dezembro de 2026, as alterações não salvas sumiram sem aviso."
+      "h": "c763bbac29b1",
+      "t": "**Vocês precisam se lembrar de salvar.** O DeckCraft não salva automaticamente enquanto vocês trabalham. Quando recarregamos a versão 0.20.0 no Chrome em dezembro de 2026, as alterações não salvas sumiram sem aviso."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
