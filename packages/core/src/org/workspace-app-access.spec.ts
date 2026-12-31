@@ -21,7 +21,15 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
-  getDbExec: () => ({ execute: mocks.execute }),
+  getDbExec: () => ({
+    execute: (input: string | { sql: string; args?: unknown[] }) => {
+      const sql = typeof input === "string" ? input : input.sql;
+      if (sql.includes("FROM org_app_entitlements")) {
+        return Promise.resolve({ rows: [], rowsAffected: 0 });
+      }
+      return mocks.execute(input);
+    },
+  }),
 }));
 
 vi.mock("../workspace-connections/groups.js", () => ({

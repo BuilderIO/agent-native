@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import type { ActionRunContext } from "../action.js";
 import { AuthorizationUnavailableError } from "../authorization/errors.js";
+import { getRegisteredAppPermissions } from "../authorization/manifest.js";
 import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
 import { ensureAuthorizationTables } from "../authorization/store.js";
 import { syncAppMemberRolesTuples } from "../authorization/sync.js";
@@ -597,6 +598,10 @@ export async function resolveAppAuthorizationContext(
   return { appId, roles, permissions };
 }
 
+/**
+ * @deprecated Predefined app roles are immutable under `defineAppPermissions`.
+ * Kept only for legacy `defineAppRoles` apps until they migrate.
+ */
 export async function setAppPermissionRoles(opts: {
   appId: string;
   orgId: string;
@@ -646,21 +651,27 @@ export async function applyInvitationAppRoles(opts: {
   )
     throw new Error("Invitation app roles are invalid");
   for (const [appId, roles] of Object.entries(assignments)) {
+    const manifestFragment = getRegisteredAppPermissions(appId);
     const descriptor = getRegisteredAppRoles(appId);
-    if (
-      !descriptor ||
-      !Array.isArray(roles) ||
-      roles.some(
-        (role) => typeof role !== "string" || !descriptor.roles.includes(role),
-      )
-    ) {
+    if ((!manifestFragment && !descriptor) || !Array.isArray(roles)) {
       throw new Error(`Invitation contains invalid roles for app ${appId}`);
     }
+    const resolvedRoles = roles.map((role) => {
+      if (typeof role !== "string") {
+        throw new Error(`Invitation contains invalid roles for app ${appId}`);
+      }
+      if (manifestFragment) {
+        const mapped = manifestFragment.catalog.legacyRoleAliases[role] ?? role;
+        if (mapped in manifestFragment.manifest.roles) return mapped;
+      }
+      if (descriptor?.roles.includes(role)) return role;
+      throw new Error(`Invitation contains invalid roles for app ${appId}`);
+    });
     await setAppMemberRoles({
       appId,
       orgId: opts.orgId,
       email: opts.email,
-      roles,
+      roles: resolvedRoles,
       updatedBy: opts.updatedBy,
     });
   }

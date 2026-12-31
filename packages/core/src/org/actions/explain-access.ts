@@ -4,7 +4,13 @@ import { defineAction } from "../../action.js";
 import { checkAction } from "../../authorization/check-action.js";
 import { requireOrgMember } from "../actions.js";
 
-const resourceLevel = z.enum(["viewer", "editor", "admin", "owner"]);
+const resourceLevel = z.enum([
+  "viewer",
+  "commenter",
+  "editor",
+  "admin",
+  "owner",
+]);
 
 export default defineAction({
   description:
@@ -52,6 +58,11 @@ export default defineAction({
       reason: decision.reason,
       roles: decision.roles ?? [],
       resourceRole: decision.resourceRole ?? null,
+      denialCode: decision.denialCode ?? null,
+      approver: decision.approver ?? null,
+      provider: decision.provider ?? null,
+      modelId: decision.modelId ?? null,
+      trace: decision.trace ?? [],
     };
   },
 });

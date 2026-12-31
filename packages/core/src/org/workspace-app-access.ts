@@ -6,6 +6,16 @@ import {
   signA2AToken,
 } from "../a2a/client.js";
 import { getAppConfig } from "../app-config/index.js";
+import {
+  appObjectId,
+  appTypeName,
+  getRegisteredAppPermissions,
+} from "../authorization/manifest.js";
+import {
+  formatOpenFgaObject,
+  formatOpenFgaSubject,
+} from "../authorization/openfga-model.js";
+import { checkAuthz } from "../authorization/postgres-provider.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import {
@@ -1003,6 +1013,59 @@ export async function checkWorkspaceAppAccessFromRows(
   return checkWorkspaceAppRowAccess(normalizedAppId, context, email, false);
 }
 
+type OrgAppEntitlementRow = {
+  owner_email: string;
+  status: string;
+  access_mode: string;
+};
+
+function isMissingOrgEntitlementTableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const e = error as {
+    code?: unknown;
+    cause?: { code?: unknown };
+    message?: unknown;
+  };
+  const code = e.code ?? e.cause?.code;
+  if (code === "42P01") return true;
+  const message = String(e.message ?? "").toLowerCase();
+  return (
+    message.includes("org_app_entitlements") &&
+    (message.includes("does not exist") || message.includes("no such table"))
+  );
+}
+
+async function cachedOrgAppEntitlement(
+  db: DbExec,
+  orgId: string,
+  appId: string,
+): Promise<OrgAppEntitlementRow | null> {
+  return workspaceAccessCache<OrgAppEntitlementRow | null>().getOrLoad(
+    `entitlement:${orgId}\0${appId}`,
+    async () => {
+      try {
+        const result = await db.execute({
+          sql: `SELECT owner_email, status, access_mode
+                FROM org_app_entitlements
+                WHERE org_id = ? AND app_id = ?
+                LIMIT 1`,
+          args: [orgId, appId],
+        });
+        const row = result.rows[0] as Record<string, unknown> | undefined;
+        if (!row) return null;
+        return {
+          owner_email: String(row.owner_email ?? ""),
+          status: String(row.status ?? "active"),
+          access_mode: String(row.access_mode ?? "restricted"),
+        };
+      } catch (error) {
+        if (isMissingOrgEntitlementTableError(error)) return null;
+        throw error;
+      }
+    },
+  );
+}
+
 async function checkWorkspaceAppRowAccess(
   normalizedAppId: string,
   context: WorkspaceAppAccessContext,
@@ -1027,6 +1090,57 @@ async function checkWorkspaceAppRowAccess(
 
   try {
     const db = getDbExec();
+    const requestOrgId = context.orgId?.trim() || null;
+    if (requestOrgId) {
+      const entitlement = await cachedOrgAppEntitlement(
+        db,
+        requestOrgId,
+        normalizedAppId,
+      );
+      if (entitlement) {
+        if (entitlement.status === "disabled") {
+          return deny("entitlement-disabled", {
+            row: true,
+            org: true,
+          });
+        }
+        const member = await cachedWorkspaceOrgMember(db, requestOrgId, email);
+        if (
+          !member ||
+          !(await isActiveWorkspaceOrgMember(member, requestOrgId, email))
+        ) {
+          return deny("entitlement-not-a-member", {
+            row: true,
+            org: true,
+          });
+        }
+        const memberRole = effectiveOrgMemberRole(
+          member.role,
+          requestOrgId,
+          email,
+        );
+        if (!memberRole) return false;
+        if (entitlement.access_mode === "all") return true;
+        if (normalizedEmail(entitlement.owner_email) === email) return true;
+        if (memberRole === "owner" || memberRole === "admin") return true;
+        const manifest = getRegisteredAppPermissions(normalizedAppId);
+        const objectType = manifest
+          ? appTypeName(normalizedAppId)
+          : "app_installation";
+        const decision = await checkAuthz(requestOrgId, {
+          user: formatOpenFgaSubject("user", email),
+          relation: "can_access",
+          object: formatOpenFgaObject(
+            objectType,
+            appObjectId(requestOrgId, normalizedAppId),
+          ),
+        });
+        return decision.allowed
+          ? true
+          : deny("entitlement-restricted", { row: true, org: true });
+      }
+    }
+
     let app = await cachedWorkspaceAppRow(db, normalizedAppId);
     if (!app) {
       if (!mayWrite) return deny("no-row-read-only", { row: false });

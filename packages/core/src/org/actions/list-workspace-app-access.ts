@@ -1,12 +1,26 @@
 import { z } from "zod";
 
 import { defineAction } from "../../action.js";
+import { listRegisteredAppPermissions } from "../../authorization/manifest.js";
 import { getDbExec } from "../../db/client.js";
 import { requireOrgMember } from "../actions.js";
 import {
   listConfiguredWorkspaceApps,
   unbuiltWorkspaceAppIds,
 } from "../workspace-app-access.js";
+
+function isMissingTableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const e = error as {
+    code?: unknown;
+    cause?: { code?: unknown };
+    message?: unknown;
+  };
+  const code = e.code ?? e.cause?.code;
+  if (code === "42P01") return true;
+  const msg = String(e.message ?? "").toLowerCase();
+  return msg.includes("org_app_entitlements") && msg.includes("does not exist");
+}
 
 export default defineAction({
   description:
@@ -15,7 +29,8 @@ export default defineAction({
   schema: z.object({}),
   run: async (_args, ctx) => {
     const caller = await requireOrgMember(ctx, true);
-    const result = await getDbExec().execute({
+    const db = getDbExec();
+    const result = await db.execute({
       sql: `SELECT id, name, description, path, visibility, org_enabled
             FROM workspace_apps
             WHERE org_id = ?
@@ -46,27 +61,83 @@ export default defineAction({
         ];
       }),
     );
+
     const configuredApps = listConfiguredWorkspaceApps();
-    // In a workspace deployment the deploy decides which apps exist. An org row for
-    // any other app is a leftover from a build that no longer runs, and it shows up
-    // as a dead link in the switcher — a hosted workspace still offered a removed app (404) after that
-    // app was removed. Outside a workspace deployment the configured catalog is
-    // empty and this changes nothing.
-    for (const id of unbuiltWorkspaceAppIds(apps.keys(), configuredApps))
+    for (const id of unbuiltWorkspaceAppIds(apps.keys(), configuredApps)) {
       apps.delete(id);
-    // Deployment-configured workspace apps are shared by every organization, so
-    // a new personal org still sees the workspace's own apps (see
-    // checkWorkspaceAppAccess). Do not overwrite a per-org row.
+    }
+
+    const manifests = listRegisteredAppPermissions();
+    const manifestById = new Map(manifests.map((m) => [m.appId, m]));
+
+    // Deployment-configured workspace apps are shared by every organization.
+    // Manifest-registered apps default to "restricted" (admins/creator only)
+    // unless their manifest explicitly opts into "all-members".
     for (const configured of configuredApps) {
       if (apps.has(configured.id)) continue;
+      const manifest = manifestById.get(configured.id);
+      const mode =
+        manifest?.catalog.defaultOrgAccess === "admins-only"
+          ? "restricted"
+          : "all";
       apps.set(configured.id, {
         id: configured.id,
         name: configured.name,
         description: configured.description,
         path: configured.path,
-        mode: "all",
+        mode,
       });
     }
+
+    for (const manifest of manifests) {
+      if (apps.has(manifest.appId)) continue;
+      apps.set(manifest.appId, {
+        id: manifest.appId,
+        name: manifest.catalog.label,
+        description: null,
+        path: `/${manifest.appId}`,
+        mode:
+          manifest.catalog.defaultOrgAccess === "all-members"
+            ? "all"
+            : "restricted",
+      });
+    }
+
+    // Apply authoritative per-org entitlement rows when present.
+    try {
+      const entResult = await db.execute({
+        sql: `SELECT app_id, status, access_mode
+              FROM org_app_entitlements
+              WHERE org_id = ?`,
+        args: [caller.orgId],
+      });
+      for (const row of entResult.rows) {
+        const appId = typeof row.app_id === "string" ? row.app_id.trim() : "";
+        if (!appId) continue;
+        const mode =
+          row.status === "disabled"
+            ? "disabled"
+            : row.access_mode === "all"
+              ? "all"
+              : "restricted";
+        const existing = apps.get(appId);
+        if (existing) {
+          existing.mode = mode;
+        } else {
+          const manifest = manifestById.get(appId);
+          apps.set(appId, {
+            id: appId,
+            name: manifest?.catalog.label ?? appId,
+            description: null,
+            path: `/${appId}`,
+            mode,
+          });
+        }
+      }
+    } catch (error) {
+      if (!isMissingTableError(error)) throw error;
+    }
+
     return {
       apps: [...apps.values()].sort((a, b) =>
         a.name.toLowerCase() < b.name.toLowerCase()
