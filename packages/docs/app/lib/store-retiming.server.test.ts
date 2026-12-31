@@ -16,7 +16,6 @@ import {
   gradeCoverage,
   gradeNotesMarkdown,
   originalValues,
-  retimingFor,
   retimings,
 } from "../components/store-site/store-scoring";
 import { guideScores } from "./store-report.server";
