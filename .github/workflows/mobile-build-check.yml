@@ -195,15 +195,19 @@ jobs:
               readIfExists("android/build.gradle").match(/\bndkVersion\s*=\s*["\x27]([^"\x27]+)["\x27]/)?.[1] ||
               readIfExists("android/gradle/libs.versions.toml").match(/\bndkVersion\s*=\s*["\x27]([^"\x27]+)["\x27]/)?.[1];
             if (!ndk) {
-              const expoDir = fs.realpathSync("node_modules/expo");
-              const autolinkingDir = path.dirname(
-                require.resolve("expo-modules-autolinking/package.json", { paths: [expoDir] }),
-              );
-              const pluginPath = path.join(
-                autolinkingDir,
-                "android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/ExpoRootProjectPlugin.kt",
-              );
-              ndk = readIfExists(pluginPath).match(/getVersionOrDefault\(\s*"ndkVersion"\s*,\s*"([^"]+)"\s*\)/)?.[1];
+              try {
+                const expoDir = fs.realpathSync("node_modules/expo");
+                const autolinkingDir = path.dirname(
+                  require.resolve("expo-modules-autolinking/package.json", { paths: [expoDir] }),
+                );
+                const pluginPath = path.join(
+                  autolinkingDir,
+                  "android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/ExpoRootProjectPlugin.kt",
+                );
+                ndk = readIfExists(pluginPath).match(/getVersionOrDefault\(\s*"ndkVersion"\s*,\s*"([^"]+)"\s*\)/)?.[1];
+              } catch (err) {
+                console.error(err instanceof Error ? err.message : String(err));
+              }
             }
             if (ndk) process.stdout.write(ndk);
           ')"
