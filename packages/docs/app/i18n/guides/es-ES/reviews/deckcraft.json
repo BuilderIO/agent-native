@@ -81,8 +81,8 @@
       "t": "**Se han informado cierres inesperados, vídeos que no se reproducen y notas del orador en la pantalla del público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "252e6cb76583",
-      "t": "**Tienes que acordarte de guardar.** DeckCraft puede recuperar el trabajo después de un cierre inesperado, pero no guarda los cambios automáticamente."
+      "h": "51cd37037128",
+      "t": "**Tienes que acordarte de guardar.** DeckCraft no guarda los cambios automáticamente, y cuando recargamos la versión web en diciembre de 2026, los cambios sin guardar desaparecieron sin ningún aviso."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
