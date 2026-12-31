@@ -978,6 +978,10 @@ export function WorkflowTrial({
       !names.includes(app) ||
       !rows.some((row) => row.task === measurement.task),
   );
+  // The summary already explains the jobs we show without a grade.
+  const extraTimes = separate.some(
+    ({ measurement }) => !trial.ungradedTasks?.includes(measurement.task),
+  );
   const missing = missingTimings(names, trial);
   const singleApp = trial.runs.length === 1;
   const scope = missing.length
@@ -1080,11 +1084,7 @@ export function WorkflowTrial({
       {rows.length > 0 && (
         <TimingChart names={[...names]} rows={rows} taskLabels={taskLabels} />
       )}
-      {rows.length > 0 &&
-        separate.some(
-          ({ measurement }) =>
-            !trial.ungradedTasks?.includes(measurement.task),
-        ) && (
+      {rows.length > 0 && extraTimes && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}

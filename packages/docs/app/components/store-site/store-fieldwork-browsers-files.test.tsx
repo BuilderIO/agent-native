@@ -345,7 +345,7 @@ it("keeps the Excel page's overall letters and order", () => {
   const overall = (name: string) => {
     const row = rows.find((item) => item.app === name);
     assert(row);
-    return fitScore(row, defaults).score;
+    return fitScore(row, defaults).score ?? 0;
   };
   expect(originalValues(originalScores).overall).toBeCloseTo(83.0, 0);
   expect(overall("LibreOffice Calc")).toBeCloseTo(68.5, 0);

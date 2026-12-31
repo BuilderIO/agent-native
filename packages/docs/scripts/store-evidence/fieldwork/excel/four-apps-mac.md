@@ -47,24 +47,24 @@ The time we spent choosing a name or answering a window doesn’t count. A job e
 
 Milliseconds in rounds 1, 2 and 3
 
-| App              | Job                  | Times            | Median | Range / fastest |
-| ---------------- | -------------------- | ---------------- | ------ | --------------- |
-| Microsoft Excel  | Open                 | 2624, 2549, 2635 | 2624   | 3.4%            |
-| Microsoft Excel  | Paste 10,000 rows    | 177, 178, 168    | 177    | 6.0%            |
-| Microsoft Excel  | Save a copy          | 1856, 1780, 1848 | 1848   | 4.3%            |
-| Microsoft Excel  | Filter (not graded)  | 847, 787, 801    | 801    | 7.6%            |
-| LibreOffice Calc | Open                 | 3473, 3230, 3439 | 3439   | 7.5%            |
-| LibreOffice Calc | Paste 10,000 rows    | 405, 393, 393    | 393    | 3.1%            |
-| LibreOffice Calc | Save a copy          | 2980, 3039, 3196 | 3039   | 7.2%            |
-| LibreOffice Calc | Filter (not graded)  | 490, 497, 496    | 496    | 1.4%            |
-| GridCraft        | Open                 | 7382, 7340, 7645 | 7382   | 4.2%            |
-| GridCraft        | Paste 10,000 rows    | 237, 234, 254    | 237    | 8.5%            |
-| GridCraft        | Save a copy          | 5279, 5239, 5352 | 5279   | 2.2%            |
-| GridCraft        | Filter (not graded)  | 2576, 2582, 2660 | 2582   | 3.3%            |
-| GenOffice Sheets | Open                 | 1433, 1264, 1279 | 1279   | 13.4%           |
-| GenOffice Sheets | Paste 10,000 rows    | 3469, 3494, 3689 | 3494   | 6.3%            |
-| GenOffice Sheets | Save a copy          | 2135, 2125, 2164 | 2135   | 1.8%            |
-| GenOffice Sheets | Filter (not graded)  | 230, 233, 240    | 233    | 4.3%            |
+| App              | Job                 | Times            | Median | Range / fastest |
+| ---------------- | ------------------- | ---------------- | ------ | --------------- |
+| Microsoft Excel  | Open                | 2624, 2549, 2635 | 2624   | 3.4%            |
+| Microsoft Excel  | Paste 10,000 rows   | 177, 178, 168    | 177    | 6.0%            |
+| Microsoft Excel  | Save a copy         | 1856, 1780, 1848 | 1848   | 4.3%            |
+| Microsoft Excel  | Filter (not graded) | 847, 787, 801    | 801    | 7.6%            |
+| LibreOffice Calc | Open                | 3473, 3230, 3439 | 3439   | 7.5%            |
+| LibreOffice Calc | Paste 10,000 rows   | 405, 393, 393    | 393    | 3.1%            |
+| LibreOffice Calc | Save a copy         | 2980, 3039, 3196 | 3039   | 7.2%            |
+| LibreOffice Calc | Filter (not graded) | 490, 497, 496    | 496    | 1.4%            |
+| GridCraft        | Open                | 7382, 7340, 7645 | 7382   | 4.2%            |
+| GridCraft        | Paste 10,000 rows   | 237, 234, 254    | 237    | 8.5%            |
+| GridCraft        | Save a copy         | 5279, 5239, 5352 | 5279   | 2.2%            |
+| GridCraft        | Filter (not graded) | 2576, 2582, 2660 | 2582   | 3.3%            |
+| GenOffice Sheets | Open                | 1433, 1264, 1279 | 1279   | 13.4%           |
+| GenOffice Sheets | Paste 10,000 rows   | 3469, 3494, 3689 | 3494   | 6.3%            |
+| GenOffice Sheets | Save a copy         | 2135, 2125, 2164 | 2135   | 1.8%            |
+| GenOffice Sheets | Filter (not graded) | 230, 233, 240    | 233    | 4.3%            |
 
 | App              | Speed, three graded jobs | Speed if filtering counted | Overall, three jobs | Overall if filtering counted |
 | ---------------- | ------------------------ | -------------------------- | ------------------- | ---------------------------- |
@@ -79,12 +79,12 @@ No letter in either table changes when any one round is left out.
 
 Each app’s save window appears, and a few frames later its default button turns blue. The first scoring counted that colour change, as the written tile rule does. Meta then ruled that a button’s tint doesn’t count, for all four apps and every round, and the times and scores above ignore it. This was also decided after the scores had been seen. The other set, with the colour change counted:
 
-| App              | Save window, blue counted | ignored       | Save total, blue counted | Median | Speed |
-| ---------------- | ------------------------- | ------------- | ------------------------ | ------ | ----- |
-| Microsoft Excel  | 517, 503, 514             | 451, 445, 455 | 1922, 1838, 1907         | 1907   | 80.7  |
-| LibreOffice Calc | 515, 503, 538             | 365, 378, 397 | 3130, 3164, 3337         | 3164   | 56.4  |
-| GridCraft        | 4465, 4434, 4647          | 4415, 4400, 4597 | 5329, 5273, 5402      | 5329   | 41.3  |
-| GenOffice Sheets | 1043, 1038, 1048          | 976, 954, 965 | 2202, 2209, 2247         | 2209   | 41.6  |
+| App              | Save window, blue counted | ignored          | Save total, blue counted | Median | Speed |
+| ---------------- | ------------------------- | ---------------- | ------------------------ | ------ | ----- |
+| Microsoft Excel  | 517, 503, 514             | 451, 445, 455    | 1922, 1838, 1907         | 1907   | 80.7  |
+| LibreOffice Calc | 515, 503, 538             | 365, 378, 397    | 3130, 3164, 3337         | 3164   | 56.4  |
+| GridCraft        | 4465, 4434, 4647          | 4415, 4400, 4597 | 5329, 5273, 5402         | 5329   | 41.3  |
+| GenOffice Sheets | 1043, 1038, 1048          | 976, 954, 965    | 2202, 2209, 2247         | 2209   | 41.6  |
 
 No letter and no order differs between the two.
 
