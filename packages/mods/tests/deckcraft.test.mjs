@@ -7,9 +7,6 @@ import { test } from "node:test";
 // SOURCE.md's pinned revision.
 const revision = "99f845c691382f9d6e38d224cd19b617ac49096d";
 const patches = resolve(import.meta.dirname, "../../../mods/deckcraft");
-const offline =
-  /could not resolve|couldn't resolve|failed to download|failed to fetch|network failure|spurious network|unable to update registry|connection (refused|reset|timed out)|operation timed out/i;
-
 // Both Rust fixtures live here, outside the patches, so reverting the product
 // code does not revert the check.
 const rustTest = (body) => `
@@ -81,7 +78,8 @@ function failure(output) {
 
 // A filter that matches no test also exits 0.
 const passed = (result) =>
-  result.status === 0 && /test result: ok\. 1 passed/.test(result.output);
+  result.status === 0 &&
+  /test result: ok\. [1-9]\d* passed/.test(result.output);
 
 test("DeckCraft Save As keeps the chosen file name for later saves", async (t) => {
   const work = await mkdtemp(join(tmpdir(), "deckcraft-test-"));
@@ -92,8 +90,11 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
     CARGO_BUILD_JOBS: "4",
     CARGO_TERM_COLOR: "never",
   };
-  if (run("cargo", ["--version"], { env }).error?.code === "ENOENT")
-    return t.skip("could not run: Cargo is not installed");
+  const cargoVersion = run("cargo", ["--version"], { env });
+  if (cargoVersion.status !== 0)
+    throw new Error(
+      `Cargo is required for the DeckCraft regression\n${cargoVersion.output}`,
+    );
 
   const archive = join(work, "source.tar.gz");
   const download = run("curl", [
@@ -105,7 +106,7 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
     archive,
   ]);
   if (download.status !== 0)
-    return t.skip(`could not run: source download failed: ${download.output}`);
+    throw new Error(`DeckCraft source download failed\n${download.output}`);
   must("tar", ["-xzf", archive, "-C", work]);
   const source = join(work, `deckcraft-${revision}`);
   for (const patch of (await readdir(patches)).sort())
@@ -114,29 +115,29 @@ test("DeckCraft Save As keeps the chosen file name for later saves", async (t) =
 
   const options = { cwd: source, env };
   const fetch = run("cargo", ["fetch", "--locked"], options);
-  if (fetch.status !== 0) {
-    if (offline.test(fetch.output))
-      return t.skip(`could not run: crate download failed: ${fetch.output}`);
-    throw new Error(fetch.output);
-  }
+  if (fetch.status !== 0)
+    throw new Error(`DeckCraft crate download failed\n${fetch.output}`);
+
+  const optionsFor = (filter) => [
+    "test",
+    "--locked",
+    "-p",
+    "deckcraft-ui-egui",
+    filter,
+    "--",
+    "--nocapture",
+  ];
+  const existing = run("cargo", optionsFor("desktop_save_tests"), {
+    cwd: source,
+    env,
+  });
+  if (!passed(existing)) throw failure(existing.output);
 
   const file = join(source, "crates/ui-egui/src/app/files.rs");
   const original = await readFile(file, "utf8");
   const cargoTest = async (fixture) => {
     await writeFile(file, original + fixture);
-    return run(
-      "cargo",
-      [
-        "test",
-        "--locked",
-        "-p",
-        "deckcraft-ui-egui",
-        "factory_save_as_title_sync",
-        "--",
-        "--nocapture",
-      ],
-      options,
-    );
+    return run("cargo", optionsFor("factory_save_as_title_sync"), options);
   };
 
   const result = await cargoTest(chosenName);
