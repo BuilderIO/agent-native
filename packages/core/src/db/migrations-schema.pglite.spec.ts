@@ -202,4 +202,51 @@ describe("runMigrations with dedicated app schema (PGlite)", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+
+  it("treats PostgreSQL 3F000 (missing schema) during initial ledger probe as a fresh database", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "an-mig-3f000-"));
+    vi.stubEnv("DATABASE_URL", `pglite:${path.join(dir, "db")}`);
+    try {
+      const exec = getDbExec();
+      const origExecute = exec.execute.bind(exec);
+      let firstProbe = true;
+      const spy = vi.spyOn(exec, "execute").mockImplementation(async (stmt) => {
+        const sql =
+          typeof stmt === "string" ? stmt : (stmt as { sql: string }).sql;
+        if (firstProbe && sql.includes("SELECT MAX(version)")) {
+          firstProbe = false;
+          throw Object.assign(new Error('schema "app_fresh" does not exist'), {
+            code: "3F000",
+          });
+        }
+        return origExecute(stmt);
+      });
+      try {
+        const plugin = runMigrations(
+          [
+            {
+              version: 1,
+              name: "create-items",
+              sql: "CREATE TABLE items (id TEXT PRIMARY KEY)",
+            },
+          ],
+          { schema: "app_fresh", table: "fresh_migrations" },
+        );
+        await plugin(null);
+      } finally {
+        spy.mockRestore();
+      }
+      const tables = await getDbExec().execute(
+        `SELECT table_name FROM information_schema.tables WHERE table_schema = 'app_fresh' ORDER BY table_name`,
+      );
+      expect(tables.rows).toEqual([
+        { table_name: "fresh_migrations" },
+        { table_name: "fresh_migrations_named" },
+        { table_name: "items" },
+      ]);
+    } finally {
+      await closeDbExec();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });

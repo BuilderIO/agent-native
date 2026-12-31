@@ -4,7 +4,7 @@ import { getDatabaseUrl } from "../../db/client.js";
 import { isDedicatedAppDbSchema } from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
-import { resolveDbScriptSchemaArg } from "./scoping.js";
+import { assertSchemaExists, resolveDbScriptSchemaArg } from "./scoping.js";
 
 interface TableColumn {
   table: string;
@@ -93,6 +93,7 @@ Options:
     : getDatabaseUrl("pglite:./data/pglite");
   const client = await createPostgresScriptClient(url);
   try {
+    await assertSchemaExists(client, schema);
     const results = validate(
       await discoverColumns(client, schema),
       parsed["require-org"] === "true",

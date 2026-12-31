@@ -12,6 +12,7 @@ const CORE_TABLE_SCOPING: Record<
 import { getAppConfig } from "../../app-config/index.js";
 import {
   assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
   isDedicatedAppDbSchema,
 } from "../../db/schema-name.js";
 import {
@@ -248,6 +249,22 @@ export function resolveDbScriptSchemaArg(
     throw new Error("Missing value for --schema <name>.");
   }
   return assertValidDbSchemaName(trimmed);
+}
+
+export async function assertSchemaExists(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  schema: string,
+): Promise<void> {
+  if (schema === DEFAULT_DB_SCHEMA) return;
+  const rows = await client.unsafe(
+    `SELECT 1 FROM pg_namespace WHERE nspname = $1 LIMIT 1`,
+    [schema],
+  );
+  if (rows.length === 0) {
+    throw new Error(`PostgreSQL schema "${schema}" does not exist.`);
+  }
 }
 
 export async function buildScopingPostgres(
