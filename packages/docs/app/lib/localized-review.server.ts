@@ -132,6 +132,7 @@ export async function loadLocalizedReview(
       ...item,
       method: translated.method,
       summary: translated.summary,
+      ...(translated.timesNote && { timesNote: translated.timesNote }),
     };
     if (translated.gradeNotes) localized.gradeNotes = translated.gradeNotes;
     else delete localized.gradeNotes;
