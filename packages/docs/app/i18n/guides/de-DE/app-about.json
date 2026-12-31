@@ -1713,8 +1713,8 @@
       "t": "Untertitel hinzufügen"
     },
     "app:anarlog:overview": {
-      "h": "2a38be3d3018",
-      "t": "Mache Notizen neben einem Besprechungstranskript auf einem Mac mit Apple Silicon ab macOS 26."
+      "h": "eb4ff4145f9e",
+      "t": "Auf einem Mac mit Apple-Chip und macOS 26 oder neuer können Sie Meetings ohne Konto aufnehmen. Wählen Sie unter Einstellungen → Sprache Apple Speech, um das Gespräch mitzuschreiben, während Sie Notizen machen.\n\nFür die Einrichtung braucht Anarlog Zugriff auf das Mikrofon für Ihre Stimme, das Systemaudio für die anderen Teilnehmer und die Bedienungshilfen für die Meeting-Steuerung und sichtbare Chatnachrichten. Falls die Einrichtung hängen bleibt, beenden Sie Anarlog und öffnen Sie es erneut.\n\nFür das Diktieren in anderen Apps benötigen Sie Anarlog Pro. Für Zusammenfassungen bietet Anarlog Pro oder einen eigenen API-Schlüssel an. Unter Einstellungen → Intelligenz können Sie auch ein lokales Modell einrichten. Lokale Zusammenfassungen haben wir nicht getestet."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
@@ -1725,8 +1725,8 @@
       "t": "Transkript lesen"
     },
     "app:anarlog:features.2": {
-      "h": "2b49de5edeff",
-      "t": "Besprechung zusammenfassen"
+      "h": "81455ea81bcd",
+      "t": "Das Transkript in eine andere App kopieren"
     }
   }
 }
