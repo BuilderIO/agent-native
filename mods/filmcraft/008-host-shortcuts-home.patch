@@ -1,0 +1,180 @@
+diff --git a/crates/engine/src/shortcuts.rs b/crates/engine/src/shortcuts.rs
+index 65c3b35..9d1766e 100644
+--- a/crates/engine/src/shortcuts.rs
++++ b/crates/engine/src/shortcuts.rs
+@@ -154,5 +154,20 @@ pub enum Platform {
+ }
+ 
++// WASM has no target OS. The web runner knows the host before the session loads its bindings.
++#[cfg(target_arch = "wasm32")]
++static WEB_PLATFORM: std::sync::OnceLock<Platform> = std::sync::OnceLock::new();
++
+ impl Platform {
++    #[cfg(target_arch = "wasm32")]
++    pub fn set_web_platform(self) {
++        let _ = WEB_PLATFORM.set(self);
++    }
++
++    #[cfg(target_arch = "wasm32")]
++    pub fn current() -> Self {
++        WEB_PLATFORM.get().copied().unwrap_or(Platform::Linux)
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
+     pub fn current() -> Self {
+         if cfg!(target_os = "macos") {
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index a50ce74..3f0182f 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -453,4 +453,14 @@ impl eframe::App for FilmcraftApp {
+     /// hidden logic callbacks is not appended twice; a real UI pass clears it.
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
++        // eframe web sets command for either Ctrl or Meta. On a Mac these are distinct keys.
++        #[cfg(target_arch = "wasm32")]
++        if ctx.os().is_mac() {
++            for event in &mut raw_input.events {
++                match event {
++                    egui::Event::Key { modifiers, .. } | egui::Event::ModifiersChanged(modifiers) => modifiers.command = modifiers.mac_cmd,
++                    _ => {}
++                }
++            }
++        }
+         crate::framework::before_input(ctx, self);
+         self.native_window_focused = Some(raw_input.focused);
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index fddf464..3a76c83 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -205,5 +205,5 @@ impl FilmcraftApp {
+     /// Contextual hint for the status bar (Premiere shows tool/gesture hints here).
+     fn hint_text(&self) -> String {
+-        let mac = cfg!(target_os = "macos");
++        let mac = filmcraft_engine::shortcuts::Platform::current().is_mac();
+         match self.ui.tool {
+             state::Tool::Selection if mac => {
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index 65c2f48..2e9de28 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -101,5 +101,5 @@ fn modifiers(p: &Value) -> egui::Modifiers {
+     let m = p.get("modifiers").unwrap_or(p);
+     let b = |k: &str| m.get(k).and_then(Value::as_bool).unwrap_or(false);
+-    as_pressed(egui::Modifiers { alt: b("alt"), ctrl: b("ctrl"), shift: b("shift"), mac_cmd: cfg!(target_os = "macos") && b("command"), command: b("command") })
++    as_pressed(egui::Modifiers { alt: b("alt"), ctrl: b("ctrl"), shift: b("shift"), mac_cmd: filmcraft_engine::shortcuts::Platform::current().is_mac() && b("command"), command: b("command") })
+ }
+ 
+@@ -108,5 +108,5 @@ fn modifiers(p: &Value) -> egui::Modifiers {
+ /// matches a `Cmd+Z` binding exactly as the real key does (#245).
+ fn as_pressed(mut m: egui::Modifiers) -> egui::Modifiers {
+-    if !cfg!(target_os = "macos") && (m.ctrl || m.command) {
++    if !filmcraft_engine::shortcuts::Platform::current().is_mac() && (m.ctrl || m.command) {
+         m.ctrl = true;
+         m.command = true;
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index f129a44..02bfcd5 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -62,4 +62,14 @@ pub fn install(ctx: &Context, app_id: &str) -> Result<(), craft_ui::InstallError
+ /// A context that has the runtime already keeps it.
+ pub fn install_headless(ctx: &Context) {
++    #[cfg(target_arch = "wasm32")]
++    {
++        use filmcraft_engine::shortcuts::Platform;
++        match ctx.os() {
++            egui::os::OperatingSystem::Mac => Platform::Mac,
++            egui::os::OperatingSystem::Windows => Platform::Windows,
++            _ => Platform::Linux,
++        }
++        .set_web_platform();
++    }
+     install_headless_with(ctx, Arc::new(NoWindows));
+ }
+diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
+index dbc1cc0..ef9dc3d 100644
+--- a/crates/ui-egui/src/header.rs
++++ b/crates/ui-egui/src/header.rs
+@@ -54,12 +54,14 @@ fn show_controls(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     // Home
+     let home = Rect::from_center_size(pos2(x + 10.0, rect.center().y), vec2(26.0, 26.0));
+-    let hresp = ui.interact(home, egui::Id::unique("hdr-home"), Sense::click()).on_hover_text(tl!("Home"));
++    let at_home = app.ui.mode == Mode::Import;
++    let sense = if at_home { Sense::hover() } else { Sense::click() };
++    let hresp = ui.interact(home, egui::Id::unique("hdr-home"), sense).on_hover_text(tl!("Home"));
+     app.auto.add("header.home", home, "Home");
+-    if hresp.hovered() {
++    if at_home || hresp.hovered() {
+         p.rect_filled(home, 4.0, t.hover);
+     }
+-    icons::paint(&p, home.shrink(5.0), Icon::Home, if hresp.hovered() { t.text } else { t.text_dim });
++    icons::paint(&p, home.shrink(5.0), Icon::Home, if at_home { t.tab_text_active } else if hresp.hovered() { t.text } else { t.text_dim });
+     if hresp.clicked() {
+-        app.ui.mode = Mode::Import;
++        app.set_mode(Mode::Import);
+     }
+     x = home.max.x + 16.0;
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 32284e7..adb1706 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -1230,5 +1230,5 @@ pub fn parse_shortcut(s: &str) -> Option<(egui::Modifiers, egui::Key)> {
+     let mut key = None;
+     let parts: Vec<&str> = if s == "+" { vec!["+"] } else { s.split('+').collect() };
+-    let mac = cfg!(target_os = "macos");
++    let mac = filmcraft_engine::shortcuts::Platform::current().is_mac();
+     for p in parts {
+         match p {
+@@ -1305,5 +1305,5 @@ pub fn specificity(m: egui::Modifiers) -> u8 {
+ ///   specific chords first, so a chord that names that Shift or Alt still wins.
+ pub fn chord_held(held: egui::Modifiers, key: egui::Key, pattern: egui::Modifiers) -> bool {
+-    chord_held_on(cfg!(target_os = "macos"), held, key, pattern)
++    chord_held_on(filmcraft_engine::shortcuts::Platform::current().is_mac(), held, key, pattern)
+ }
+ 
+diff --git a/crates/ui-egui/src/panels/masks.rs b/crates/ui-egui/src/panels/masks.rs
+index f883800..f005b52 100644
+--- a/crates/ui-egui/src/panels/masks.rs
++++ b/crates/ui-egui/src/panels/masks.rs
+@@ -583,5 +583,5 @@ fn vertex_handles(
+         painter.rect_filled(vr, 0.0, if selected { col } else { Color32::WHITE });
+         painter.rect_stroke(vr, 0.0, Stroke::new(1.0, col), egui::StrokeKind::Middle);
+-        let r = ui.interact(vr.expand(3.0), egui::Id::unique(("mask-vertex", i)), Sense::click_and_drag()).on_hover_text(if cfg!(target_os = "macos") {
++        let r = ui.interact(vr.expand(3.0), egui::Id::unique(("mask-vertex", i)), Sense::click_and_drag()).on_hover_text(if filmcraft_engine::shortcuts::Platform::current().is_mac() {
+             tl!("Drag: move · Alt-click: smooth/corner · Cmd-click: delete")
+         } else {
+diff --git a/crates/ui-egui/src/panels/project.rs b/crates/ui-egui/src/panels/project.rs
+index e003e21..7ae3b50 100644
+--- a/crates/ui-egui/src/panels/project.rs
++++ b/crates/ui-egui/src/panels/project.rs
+@@ -931,5 +931,5 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, op: &str, params: &Val
+             let flag = |k: &str| params.get(k).and_then(Value::as_bool).unwrap_or(false);
+             let mods =
+-                egui::Modifiers { command: flag("command"), mac_cmd: flag("command") && cfg!(target_os = "macos"), alt: flag("alt"), ..Default::default() };
++                egui::Modifiers { command: flag("command"), mac_cmd: flag("command") && filmcraft_engine::shortcuts::Platform::current().is_mac(), alt: flag("alt"), ..Default::default() };
+             open_bin(app, inst, bin, how, mods)
+         }
+diff --git a/crates/ui-egui/src/panels/shortcuts_dialog.rs b/crates/ui-egui/src/panels/shortcuts_dialog.rs
+index d03ea11..e7a1179 100644
+--- a/crates/ui-egui/src/panels/shortcuts_dialog.rs
++++ b/crates/ui-egui/src/panels/shortcuts_dialog.rs
+@@ -69,5 +69,5 @@ fn egui_key(name: &str) -> Option<egui::Key> {
+ pub fn chord_of(key: egui::Key, m: egui::Modifiers) -> Option<String> {
+     let name = KEYS.iter().find(|k| egui_key(k) == Some(key))?;
+-    let mods = Mods { cmd: m.command || m.mac_cmd, ctrl: m.ctrl && cfg!(target_os = "macos"), alt: m.alt, shift: m.shift };
++    let mods = Mods { cmd: m.command || m.mac_cmd, ctrl: m.ctrl && filmcraft_engine::shortcuts::Platform::current().is_mac(), alt: m.alt, shift: m.shift };
+     Some(format!("{}{}", mods.prefix(), name))
+ }
+@@ -268,5 +268,5 @@ fn header(app: &mut FilmcraftApp, ui: &mut egui::Ui, t: &Tokens) {
+         }
+         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+-            ui.label(RichText::new(if cfg!(target_os = "macos") { tl!("Keyboard: US (macOS)") } else { tl!("Keyboard: US") }).size(12.0).color(t.text_dim));
++            ui.label(RichText::new(if filmcraft_engine::shortcuts::Platform::current().is_mac() { tl!("Keyboard: US (macOS)") } else { tl!("Keyboard: US") }).size(12.0).color(t.text_dim));
+         });
+     });
+@@ -458,5 +458,5 @@ fn key_legend(name: &str, mac: bool) -> String {
+ 
+ fn keyboard(app: &mut FilmcraftApp, ui: &mut egui::Ui, area: Rect, t: &Tokens) {
+-    let mac = cfg!(target_os = "macos");
++    let mac = filmcraft_engine::shortcuts::Platform::current().is_mac();
+     // held modifiers count as the filter too (outside recording)
+     let held = ui.input(|i| i.modifiers);
