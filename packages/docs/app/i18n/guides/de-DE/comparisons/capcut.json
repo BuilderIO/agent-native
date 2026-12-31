@@ -909,7 +909,7 @@
       "t": "Mittlere Zeiten für vier Aufgaben · 30. Dezember 2026"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0e6190a81575",
+      "h": "77571a58a48b",
       "t": "**CapCut war beim Springen zwischen Einstellungen und beim Exportieren am schnellsten.** Concat importierte Material am schnellsten, öffnete ein zuletzt benutztes Projekt fast sofort wieder und bekam die höhere Tempo-Note. Ohne gespeicherte Miniaturbilder und Wellenformen gemessen, erhalten Concat und CapCut beide ein B.\n\nDie Web-Edition von FilmCraft brauchte etwa zwei Minuten, um ein einminütiges Video zu exportieren, weit länger als die anderen. In Kdenlive und Shotcut ist ein Sprung so langsam, dass man es merkt, wenn man eine Einstellung sucht.\n\nCapCut startet auf seinem Startbildschirm und muss seinen Editor aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor. Concat startet auf seinem Startbildschirm und baut seinen Editor auf, wenn sich ein Projekt öffnet."
     },
     "cmp:capcut:trial.method": {
@@ -1009,12 +1009,12 @@
       "t": "**Eine zuverlässige Möglichkeit, fehlendes Filmmaterial erneut zu verknüpfen.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "Diese Note stammt aus unserem CapCut-Vergleich."
+      "h": "a1c52ff8e14d",
+      "t": "Diese Note stammt aus unserem CapCut-Vergleich. Wir messen das erneute Öffnen eines Projekts, nachdem die App dessen Miniaturbilder und Wellenformen gespeichert hat. Wären diese gelöscht, bekämen CapCut und Concat beim Tempo beide ein B."
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "Diese Note stammt aus unserem CapCut-Vergleich."
+      "h": "17bd1586d8ea",
+      "t": "Diese Note stammt aus unserem CapCut-Vergleich. Knappe Entscheidung: Concat erreichte 89,3 Punkte, für ein A braucht es 90. Die Note stieg auch, weil sich die Regeln für das Ende einer Aufgabe und unser Testaufbau geändert haben. Das zeigt also nicht, dass Concat schneller geworden ist."
     }
   }
 }

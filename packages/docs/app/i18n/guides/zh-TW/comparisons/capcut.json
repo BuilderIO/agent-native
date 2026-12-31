@@ -909,7 +909,7 @@
       "t": "四項工作的中位時間 · 2026年12月30日"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0e6190a81575",
+      "h": "77571a58a48b",
       "t": "**在鏡頭間跳轉和匯出都是 CapCut 最快。** Concat 匯入素材最快，幾乎瞬間就能重新開啟最近的專案，速度等級也更高。在沒有已儲存縮圖和波形的情況下計時，Concat 和 CapCut 都是 B。\n\nFilmCraft 網頁版匯出一分鐘影片花了約兩分鐘，遠遠長於其他應用程式。在 Kdenlive 和 Shotcut 中，跳轉慢到找鏡頭時能明顯感覺到。\n\nCapCut 從主畫面啟動，需要先建立編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟一個空白編輯器。Concat 從主畫面啟動，開啟專案時才建立編輯器。"
     },
     "cmp:capcut:trial.method": {
@@ -1009,12 +1009,12 @@
       "t": "**可靠地重新連結遺失素材的方法。**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "此評級來自我們的 CapCut 比較測試。"
+      "h": "a1c52ff8e14d",
+      "t": "此評級來自我們的 CapCut 比較測試。我們計時的是應用程式儲存縮圖和波形後重新開啟專案。刪除它們後，CapCut 和 Concat 的速度等級都是 B。"
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "此評級來自我們的 CapCut 比較測試。"
+      "h": "17bd1586d8ea",
+      "t": "此評級來自我們的 CapCut 比較測試。差距很小：Concat 得 89.3 分，A 需要 90 分。它的等級提高，部分原因是工作結束規則和測試環境有變動，這並不表示 Concat 變快了。"
     }
   }
 }

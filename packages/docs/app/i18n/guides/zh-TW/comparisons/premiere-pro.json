@@ -969,8 +969,8 @@
       "t": "Kdenlive 的速度評級來自我們與 CapCut 的測試。Premiere Pro 沒有參與那次測試。"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。"
+      "h": "1298afe235d8",
+      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 不在該測試中。總評差距很小：在 FilmCraft、Kdenlive 和 Shotcut 的評測中，Shotcut 得 49.8 分，C 需要 50 分。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",

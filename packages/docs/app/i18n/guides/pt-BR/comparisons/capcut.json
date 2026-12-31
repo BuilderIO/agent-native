@@ -909,7 +909,7 @@
       "t": "Tempos medianos de quatro tarefas · 30 de dezembro de 2026"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0e6190a81575",
+      "h": "77571a58a48b",
       "t": "**O CapCut foi o mais rápido ao saltar entre cenas e exportar.** O Concat foi o mais rápido ao importar material, reabriu um projeto recente quase na hora e ficou com a melhor nota de velocidade. Medidos sem miniaturas nem formas de onda salvas, Concat e CapCut ficam ambos com B.\n\nA edição web do FilmCraft levou cerca de dois minutos para exportar um vídeo de um minuto, muito mais que os outros. No Kdenlive e no Shotcut, um salto é lento o bastante para você notar quando procura uma cena.\n\nO CapCut começa na tela inicial e precisa montar o editor. FilmCraft, Shotcut e Kdenlive começam com um editor vazio já aberto. O Concat começa na tela inicial e monta o editor quando um projeto é aberto."
     },
     "cmp:capcut:trial.method": {
@@ -1009,12 +1009,12 @@
       "t": "**Uma forma confiável de reconectar arquivos de vídeo ausentes.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "Esta letra vem da nossa comparação do CapCut."
+      "h": "a1c52ff8e14d",
+      "t": "Esta letra vem da nossa comparação do CapCut. Medimos a reabertura de um projeto depois que o app salvou as miniaturas e formas de onda. Sem elas, CapCut e Concat ficariam ambos com B em velocidade."
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "Esta letra vem da nossa comparação do CapCut."
+      "h": "17bd1586d8ea",
+      "t": "Esta letra vem da nossa comparação do CapCut. Por pouco: o Concat fez 89,3 pontos, e um A exige 90. A letra subiu em parte porque mudaram as regras de quando uma tarefa termina e a montagem do teste, então isso não mostra que o Concat ficou mais rápido."
     }
   }
 }

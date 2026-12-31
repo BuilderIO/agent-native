@@ -909,7 +909,7 @@
       "t": "四项任务的中位时间 · 2026年12月30日"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0e6190a81575",
+      "h": "77571a58a48b",
       "t": "**在镜头间跳转和导出都是 CapCut 最快。** Concat 导入素材最快，几乎瞬间就能重新打开最近的项目，速度等级也更高。在没有已保存缩略图和波形的情况下计时，Concat 和 CapCut 都是 B。\n\nFilmCraft 网页版导出一分钟视频用了约两分钟，远远长于其他应用。在 Kdenlive 和 Shotcut 中，跳转慢到找镜头时能明显感觉到。\n\nCapCut 从主屏幕启动，需要先构建编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已打开一个空编辑器。Concat 从主屏幕启动，打开项目时才构建编辑器。"
     },
     "cmp:capcut:trial.method": {
@@ -1009,12 +1009,12 @@
       "t": "**可靠地重新链接缺失素材的方式。**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
-      "h": "b71f07ca903f",
-      "t": "该评级来自我们的 CapCut 对比测试。"
+      "h": "a1c52ff8e14d",
+      "t": "该评级来自我们的 CapCut 对比测试。我们计时的是应用保存缩略图和波形后重新打开项目。删除它们后，CapCut 和 Concat 的速度等级都是 B。"
     },
     "cmp:capcut:speed[concat:Concat]": {
-      "h": "b71f07ca903f",
-      "t": "该评级来自我们的 CapCut 对比测试。"
+      "h": "17bd1586d8ea",
+      "t": "该评级来自我们的 CapCut 对比测试。差距很小：Concat 得 89.3 分，A 需要 90 分。它的等级提高，部分原因是任务结束规则和测试环境有变化，这并不说明 Concat 变快了。"
     }
   }
 }

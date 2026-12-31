@@ -18,7 +18,7 @@ export const capcutTrial: Trial = {
       "A close call on Overall: on the FilmCraft, Kdenlive and Shotcut reviews, Shotcut scores 49.8, and a C needs 50.",
   },
   summary:
-    "**CapCut was the quickest at jumping between shots and exporting.** Concat was quickest at bringing in footage, reopened a recent project almost at once, and got the higher speed grade. Timed with no saved thumbnails or waveforms, Concat and CapCut both get a B.\n\nFilmCraft’s web edition took about two minutes to export a one-minute video, far longer than the others. In Kdenlive and Shotcut a jump is slow enough to notice when you’re hunting for a shot." +
+    "**CapCut was the quickest at jumping between shots and exporting.** Concat was quickest at bringing in footage, reopened a recent project almost at once, and got the higher speed grade. Without saved thumbnails and waveforms, Concat and CapCut both get a B.\n\nFilmCraft’s web edition took about two minutes to export a one-minute video, far longer than the others. In Kdenlive and Shotcut a jump is slow enough to notice when you’re hunting for a shot." +
     "\n\n" +
     startScreens +
     " Concat starts on its home screen and builds its editor when a project opens.",

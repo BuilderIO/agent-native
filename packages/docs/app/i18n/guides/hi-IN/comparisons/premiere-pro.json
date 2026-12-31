@@ -969,8 +969,8 @@
       "t": "Kdenlive को अपना स्पीड अक्षर CapCut के साथ किए गए हमारे परीक्षण में मिला। Premiere Pro उस परीक्षण में नहीं था।"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut को गति का ग्रेड CapCut के साथ हमारे परीक्षण में मिला। Premiere Pro उस परीक्षण में नहीं था।"
+      "h": "1298afe235d8",
+      "t": "Shotcut को गति का ग्रेड CapCut के साथ हमारे परीक्षण में मिला। Premiere Pro उस परीक्षण में नहीं था। कुल ग्रेड में बहुत कम अंतर: FilmCraft, Kdenlive और Shotcut की समीक्षाओं में Shotcut को 49.8 अंक मिलते हैं, और C के लिए 50 चाहिए।"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",

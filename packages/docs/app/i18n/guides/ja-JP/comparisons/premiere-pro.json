@@ -969,8 +969,8 @@
       "t": "Kdenliveの速度評価文字は、CapCutとのテストで得たものです。そのテストにPremiere Proは含まれていませんでした。"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcutの速度評価はCapCutとのテストによるものです。Premiere Proはそのテストに含まれていません。"
+      "h": "1298afe235d8",
+      "t": "Shotcutの速度評価はCapCutとのテストによるものです。Premiere Proはそのテストに含まれていません。総合評価は僅差です。FilmCraft、Kdenlive、ShotcutのレビューでShotcutは49.8点で、Cには50点が必要です。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",
