@@ -1312,21 +1312,22 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
 });
 
 // oracle-change: All three coding apps were timed together on December 28, so the page has one test.
+// oracle-change: The same three apps were timed again on December 30 with a pixel-change end rule.
 it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code review", () => {
   const guide = alternatives.find((page) => page.slug === "conductor");
   const review = reviews.find((r) => r.name === "T3 Code");
   assert(guide && review);
   const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(45.18, 2);
+  expect(originalScores.performance).toBeCloseTo(43.61, 2);
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBeCloseTo(
-    82.39,
+    86.22,
     2,
   );
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    46.99,
+    34.56,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(82.39, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(86.22, 2);
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
