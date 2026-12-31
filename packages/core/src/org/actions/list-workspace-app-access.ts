@@ -111,25 +111,37 @@ export default defineAction({
               WHERE org_id = ?`,
         args: [caller.orgId],
       });
-      for (const row of entResult.rows) {
-        const appId = typeof row.app_id === "string" ? row.app_id.trim() : "";
-        if (!appId) continue;
+      const entRows = entResult.rows
+        .map((row) => ({
+          appId: typeof row.app_id === "string" ? row.app_id.trim() : "",
+          status: row.status,
+          access_mode: row.access_mode,
+        }))
+        .filter((row) => row.appId.length > 0);
+      const unbuiltEntIds = new Set(
+        unbuiltWorkspaceAppIds(
+          entRows.map((row) => row.appId),
+          configuredApps,
+        ),
+      );
+      for (const row of entRows) {
         const mode =
           row.status === "disabled"
             ? "disabled"
             : row.access_mode === "all"
               ? "all"
               : "restricted";
-        const existing = apps.get(appId);
+        const existing = apps.get(row.appId);
         if (existing) {
           existing.mode = mode;
         } else {
-          const manifest = manifestById.get(appId);
-          apps.set(appId, {
-            id: appId,
-            name: manifest?.catalog.label ?? appId,
+          const manifest = manifestById.get(row.appId);
+          if (!manifest && unbuiltEntIds.has(row.appId)) continue;
+          apps.set(row.appId, {
+            id: row.appId,
+            name: manifest?.catalog.label ?? row.appId,
             description: null,
-            path: `/${appId}`,
+            path: `/${row.appId}`,
             mode,
           });
         }

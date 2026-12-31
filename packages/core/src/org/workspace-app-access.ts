@@ -1139,6 +1139,37 @@ async function checkWorkspaceAppRowAccess(
           ? true
           : deny("entitlement-restricted", { row: true, org: true });
       }
+      const manifest = getRegisteredAppPermissions(normalizedAppId);
+      if (manifest?.catalog.defaultOrgAccess === "admins-only") {
+        const member = await cachedWorkspaceOrgMember(db, requestOrgId, email);
+        if (
+          !member ||
+          !(await isActiveWorkspaceOrgMember(member, requestOrgId, email))
+        ) {
+          return deny("manifest-default-not-a-member", {
+            row: false,
+            org: true,
+          });
+        }
+        const memberRole = effectiveOrgMemberRole(
+          member.role,
+          requestOrgId,
+          email,
+        );
+        if (!memberRole) return false;
+        if (memberRole === "owner" || memberRole === "admin") return true;
+        const decision = await checkAuthz(requestOrgId, {
+          user: formatOpenFgaSubject("user", email),
+          relation: "can_access",
+          object: formatOpenFgaObject(
+            appTypeName(normalizedAppId),
+            appObjectId(requestOrgId, normalizedAppId),
+          ),
+        });
+        return decision.allowed
+          ? true
+          : deny("manifest-default-restricted", { row: false, org: true });
+      }
     }
 
     let app = await cachedWorkspaceAppRow(db, normalizedAppId);

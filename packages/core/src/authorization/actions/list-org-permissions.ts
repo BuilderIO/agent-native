@@ -3,7 +3,13 @@ import { z } from "zod";
 import { defineAction } from "../../action.js";
 import { getDbExec } from "../../db/client.js";
 import { requireOrgMember } from "../../org/actions.js";
-import { listRegisteredAppRoles } from "../../org/app-roles.js";
+import {
+  getAppPermissionOverrides,
+  getRegisteredAppRolePolicy,
+  getRegisteredAppRoles,
+  listRegisteredAppRoles,
+  resolveAppRole,
+} from "../../org/app-roles.js";
 import {
   appObjectId,
   appPermissionRelation,
@@ -135,12 +141,18 @@ export default defineAction({
     const db = getDbExec();
 
     const manifests = listRegisteredAppPermissions();
-    const manifestCatalog = manifests.map((m) => m.catalog);
+    const manifestCatalog = manifests.map((m) => ({
+      ...m.catalog,
+      source: "manifest" as const,
+    }));
     const catalogIds = new Set(manifestCatalog.map((c) => c.appId));
-    const fullCatalog = [
-      ...manifestCatalog,
-      ...legacyCatalogEntries(catalogIds),
-    ].filter((entry) => !args.appId || entry.appId === args.appId);
+    const legacyCatalog = legacyCatalogEntries(catalogIds).map((c) => ({
+      ...c,
+      source: "legacy" as const,
+    }));
+    const fullCatalog = [...manifestCatalog, ...legacyCatalog].filter(
+      (entry) => !args.appId || entry.appId === args.appId,
+    );
     fullCatalog.sort((a, b) => a.appId.localeCompare(b.appId));
 
     const compiledModel = getCompiledWorkspaceAuthorizationModel().model;
@@ -247,11 +259,50 @@ export default defineAction({
           results[0]?.allowed === true;
         capabilitiesByApp[entry.appId] = { canAccess, roles, permissions };
       } else {
-        capabilitiesByApp[entry.appId] = {
-          canAccess: isAllMembers || isAdmin,
-          roles: [],
-          permissions: [],
-        };
+        const descriptor = getRegisteredAppRoles(entry.appId);
+        let roles: string[] = [];
+        let permissions: string[] = [];
+        if (descriptor) {
+          const policy = getRegisteredAppRolePolicy(entry.appId);
+          const allPermKeys = Object.keys(descriptor.permissions ?? {});
+          if (policy?.allowOrgAdmins && isAdmin) {
+            permissions = allPermKeys;
+          } else {
+            const roleResult = await resolveAppRole(descriptor, {
+              userEmail: caller.email,
+              orgId: caller.orgId,
+            });
+            if (roleResult.status === "assigned") {
+              roles = roleResult.roles;
+            } else if (
+              roleResult.status === "unassigned" &&
+              policy?.unassignedRole &&
+              !roleResult.hasAssignments
+            ) {
+              roles = [policy.unassignedRole];
+            }
+            const overrides = await getAppPermissionOverrides(
+              entry.appId,
+              caller.orgId,
+            );
+            const overrideMap = new Map(Object.entries(overrides));
+            const descPermMap = new Map(
+              Object.entries(descriptor.permissions ?? {}),
+            );
+            permissions = allPermKeys.filter((perm) => {
+              const grants =
+                overrideMap.get(perm) ?? descPermMap.get(perm) ?? [];
+              return roles.some((role) => grants.includes(role));
+            });
+          }
+        }
+        const canAccess =
+          isAllMembers ||
+          isAdmin ||
+          ent?.ownerEmail === caller.email.toLowerCase() ||
+          roles.length > 0 ||
+          permissions.length > 0;
+        capabilitiesByApp[entry.appId] = { canAccess, roles, permissions };
       }
     }
 

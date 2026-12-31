@@ -307,4 +307,83 @@ describe("org permissions actions & safe defaults", () => {
       "reviewer",
     ]);
   });
+
+  it("preserves existing entitlement state on grant, enforces missing admins-only default, and restricts legacy apps to user grants", async () => {
+    const { defineAppRoles } = await import("../org/app-roles.js");
+    const adminCtx = {
+      caller: "frontend" as const,
+      userEmail: "admin@a.com",
+      orgId: "org-a",
+    };
+
+    // Missing entitlement row for admins-only manifest app denies plain member.
+    expect(
+      await checkWorkspaceAppAccessFromRows("vault_admin", {
+        email: "bob@a.com",
+        orgId: "org-a",
+      }),
+    ).toBe(false);
+
+    // Granting a role does not overwrite an existing entitlement's owner/status/access_mode.
+    await pglite.exec(`
+      INSERT INTO org_app_entitlements (org_id, app_id, owner_email, status, access_mode, created_at, updated_at, updated_by)
+      VALUES ('org-a', 'forms', 'owner@a.com', 'disabled', 'all', 1, 1, 'owner@a.com');
+    `);
+    await grantOrgPermission.run(
+      {
+        appId: "forms",
+        role: "reviewer",
+        principalType: "user",
+        principalId: "bob@a.com",
+      },
+      adminCtx,
+    );
+    const entCheck = await rawClient.execute({
+      sql: `SELECT owner_email, status, access_mode FROM org_app_entitlements WHERE org_id = 'org-a' AND app_id = 'forms'`,
+      args: [],
+    });
+    expect(entCheck.rows[0]).toEqual({
+      owner_email: "owner@a.com",
+      status: "disabled",
+      access_mode: "all",
+    });
+
+    // Legacy-only app rejects non-user principal grants and resolves real caller capabilities.
+    const legacyAppId = `legacy_${Date.now()}`;
+    defineAppRoles({
+      appId: legacyAppId,
+      roles: ["editor"] as const,
+      permissions: { "legacy.edit": ["editor"] as const },
+    });
+    await expect(
+      grantOrgPermission.run(
+        {
+          appId: legacyAppId,
+          role: "editor",
+          principalType: "group",
+          principalId: "g-ops",
+        },
+        adminCtx,
+      ),
+    ).rejects.toThrow("only supports user grants");
+
+    await grantOrgPermission.run(
+      {
+        appId: legacyAppId,
+        role: "editor",
+        principalType: "user",
+        principalId: "bob@a.com",
+      },
+      adminCtx,
+    );
+    const bobLegacyList = await listOrgPermissions.run(
+      { appId: legacyAppId },
+      { caller: "frontend", userEmail: "bob@a.com", orgId: "org-a" },
+    );
+    expect(bobLegacyList.caller.capabilitiesByApp[legacyAppId]).toEqual({
+      canAccess: true,
+      roles: ["editor"],
+      permissions: ["legacy.edit"],
+    });
+  });
 });

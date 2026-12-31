@@ -7163,36 +7163,59 @@ describe("mountActionRoutes", () => {
     };
     const membershipLookups: unknown[][] = [];
     const updates: unknown[][] = [];
-    const execute = vi.fn(async (query: { sql: string; args?: unknown[] }) => {
-      const sql = query.sql.replace(/\s+/g, " ").trim().toLowerCase();
-      if (sql.startsWith("select role from org_members")) {
-        membershipLookups.push(query.args ?? []);
-        return { rows: [{ role: "owner" }], rowsAffected: 0 };
-      }
-      if (
-        sql.startsWith(
-          "select id, name, description, path, visibility, org_enabled",
-        )
-      ) {
-        return { rows: [{ ...app }], rowsAffected: 0 };
-      }
-      if (sql.startsWith("select id from workspace_apps")) {
-        return {
-          rows: query.args?.[1] === "org-1" ? [{ id: app.id }] : [],
-          rowsAffected: 0,
-        };
-      }
-      if (sql.startsWith("update workspace_apps")) {
-        updates.push(query.args ?? []);
-        app = {
-          ...app,
-          visibility: String(query.args?.[0]),
-          org_enabled: Boolean(query.args?.[1]),
-        };
-        return { rows: [], rowsAffected: 1 };
-      }
-      throw new Error(`Unexpected workspace app access query: ${query.sql}`);
-    });
+    const execute = vi.fn(
+      async (query: string | { sql: string; args?: unknown[] }) => {
+        const rawSql = typeof query === "string" ? query : query.sql;
+        const sql = rawSql.replace(/\s+/g, " ").trim().toLowerCase();
+        const args = typeof query === "string" ? [] : (query.args ?? []);
+        if (sql.startsWith("select role from org_members")) {
+          membershipLookups.push(args);
+          return { rows: [{ role: "owner" }], rowsAffected: 0 };
+        }
+        if (
+          sql.startsWith(
+            "select id, name, description, path, visibility, org_enabled",
+          )
+        ) {
+          return { rows: [{ ...app }], rowsAffected: 0 };
+        }
+        if (
+          sql.startsWith("select id from workspace_apps") ||
+          sql.startsWith("select id, owner_email from workspace_apps")
+        ) {
+          return {
+            rows:
+              args[1] === "org-1"
+                ? [{ id: app.id, owner_email: "owner@example.com" }]
+                : [],
+            rowsAffected: 0,
+          };
+        }
+        if (
+          sql.includes("org_app_entitlements") ||
+          sql.includes("authz_tuples") ||
+          sql.includes("authz_models") ||
+          sql.includes("org_group_members") ||
+          sql.includes("_store_migrations") ||
+          sql.includes("schema_migrations") ||
+          sql.startsWith("create table") ||
+          sql.startsWith("create index") ||
+          sql.startsWith("alter table")
+        ) {
+          return { rows: [], rowsAffected: 0 };
+        }
+        if (sql.startsWith("update workspace_apps")) {
+          updates.push(args);
+          app = {
+            ...app,
+            visibility: String(args[0]),
+            org_enabled: Boolean(args[1]),
+          };
+          return { rows: [], rowsAffected: 1 };
+        }
+        throw new Error(`Unexpected workspace app access query: ${rawSql}`);
+      },
+    );
     const recordActionAudit = vi.fn();
     const track = vi.fn();
     vi.doMock("../db/client.js", () => ({

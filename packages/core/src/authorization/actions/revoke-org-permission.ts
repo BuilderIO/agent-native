@@ -39,12 +39,15 @@ function resolveAppRoleMeta(
   const manifest = getRegisteredAppPermissions(appId);
   if (manifest) {
     const resolved = manifest.catalog.legacyRoleAliases[roleInput] ?? roleInput;
-    if (!Object.hasOwn(manifest.manifest.roles, resolved)) {
+    const roleDef = new Map(Object.entries(manifest.manifest.roles)).get(
+      resolved,
+    );
+    if (!roleDef) {
       throw new Error(`Role "${roleInput}" is not declared by app "${appId}".`);
     }
     return {
       role: resolved,
-      roleLabel: manifest.manifest.roles[resolved].label,
+      roleLabel: roleDef.label,
       allowOrgAdmins: manifest.manifest.allowOrgAdmins,
     };
   }

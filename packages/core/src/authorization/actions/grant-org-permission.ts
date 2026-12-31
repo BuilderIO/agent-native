@@ -38,16 +38,20 @@ const outputSchema = z.object({
 function resolveAppRoleMeta(
   appId: string,
   roleInput: string,
-): { role: string; roleLabel: string } {
+): { role: string; roleLabel: string; hasManifest: boolean } {
   const manifest = getRegisteredAppPermissions(appId);
   if (manifest) {
     const resolved = manifest.catalog.legacyRoleAliases[roleInput] ?? roleInput;
-    if (!Object.hasOwn(manifest.manifest.roles, resolved)) {
+    const roleDef = new Map(Object.entries(manifest.manifest.roles)).get(
+      resolved,
+    );
+    if (!roleDef) {
       throw new Error(`Role "${roleInput}" is not declared by app "${appId}".`);
     }
     return {
       role: resolved,
-      roleLabel: manifest.manifest.roles[resolved].label,
+      roleLabel: roleDef.label,
+      hasManifest: true,
     };
   }
   const legacy = getRegisteredAppRoles(appId);
@@ -55,6 +59,7 @@ function resolveAppRoleMeta(
     return {
       role: roleInput,
       roleLabel: legacy.roleLabels?.[roleInput] ?? roleInput,
+      hasManifest: false,
     };
   }
   throw new Error(`App "${appId}" does not declare role "${roleInput}".`);
@@ -78,7 +83,15 @@ export default defineAction({
   allowPersistentApproval: false,
   run: async (args, ctx) => {
     const caller = await requireOrgMember(ctx, true);
-    const { role, roleLabel } = resolveAppRoleMeta(args.appId, args.role);
+    const { role, roleLabel, hasManifest } = resolveAppRoleMeta(
+      args.appId,
+      args.role,
+    );
+    if (!hasManifest && args.principalType !== "user") {
+      throw new Error(
+        `App "${args.appId}" uses legacy roles and only supports user grants. Declare a defineAppPermissions manifest to grant roles to groups, organizations, or service principals.`,
+      );
+    }
     const db = getDbExec();
 
     let subjectRef: string;
@@ -156,10 +169,22 @@ export default defineAction({
       subjectRef = formatOpenFgaSubject("service_principal", qualified);
     }
 
-    await syncOrgAppEntitlement(caller.orgId, args.appId, {
-      ownerEmail: caller.email,
-      updatedBy: caller.email,
+    const existingEnt = await db.execute({
+      sql: `SELECT 1 FROM org_app_entitlements WHERE org_id = ? AND app_id = ? LIMIT 1`,
+      args: [caller.orgId, args.appId],
     });
+    if (existingEnt.rows.length === 0) {
+      const manifest = getRegisteredAppPermissions(args.appId);
+      await syncOrgAppEntitlement(caller.orgId, args.appId, {
+        ownerEmail: caller.email,
+        status: "active",
+        accessMode:
+          manifest?.catalog.defaultOrgAccess === "all-members"
+            ? "all"
+            : "restricted",
+        updatedBy: caller.email,
+      });
+    }
 
     await writeAuthzTuple(
       caller.orgId,
