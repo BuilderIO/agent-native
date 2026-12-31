@@ -26,7 +26,7 @@ Each app’s turn began in a new browser with its caches cleared, on a copy of t
 
 Two AI readers on different models looked at full-size pictures of the screen without seeing any times. A third settled differences of more than one picture. A difference of one picture went against DeckCraft.
 
-We name no fastest app for pictures because the order changes with the finish line. The table counts to the last change: Open Slide 3.31 seconds, DeckCraft 3.71 and Pitch 29.56. Counting only until each new picture was first fully shown gives Pitch 2.95, Open Slide 3.11 and DeckCraft 3.71. Open Slide’s lead over DeckCraft also rests on one picture of its save. One reader counted faint undo and redo buttons that appear afterward, which would make Open Slide’s time 3.96 seconds.
+We name no fastest app for pictures because the order changes with the finish line. The table counts to the last change: Open Slide 3.31 seconds, DeckCraft 3.71 and Pitch 29.56. Counting only until each new picture was first fully shown gives Pitch 2.95, Open Slide 3.11 and DeckCraft 3.71. Open Slide’s lead over DeckCraft also depends on which picture of the screen we count as the end of its save. One reader counted faint undo and redo buttons that appear afterward, which would make Open Slide’s time 3.96 seconds.
 
 Open Slide’s slideshow wait includes Chrome’s notice about leaving full screen, which covers part of the slide, and DeckCraft’s includes its own row of controls. After seeing the results, we also noted when slide 1 first appeared: Pitch 0.50 seconds, DeckCraft 0.36 and Open Slide 0.88. We hadn’t planned that, so the grades don’t use it. It would give DeckCraft a C (54.5) instead of a D.
 
