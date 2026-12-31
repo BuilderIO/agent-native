@@ -560,17 +560,17 @@ it("separates the CSV save from database query speed", () => {
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: One Mac test on Dec 28 timed all five editors in one sitting, so it grades them all.
+// oracle-change: The Dec 31 sitting replaced the Dec 28 one, with ends read from recorded frames.
 it("grades Google Docs and four editors from one test", () => {
   const guide = alternatives.find((page) => page.slug === "google-docs");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(25.13, 2);
+  expect(originalScores.performance).toBeCloseTo(25.69, 2);
   for (const [app, score] of [
     ["LibreOffice Writer", 100],
-    ["WordCraft", 81.68],
-    ["GenOffice Docs", 37.25],
-    ["ONLYOFFICE Document Editor", 32.64],
+    ["WordCraft", 78.56],
+    ["GenOffice Docs", 43.72],
+    ["ONLYOFFICE Document Editor", 31.15],
   ] as const) {
     expect(rows.find((row) => row.app === app)?.performance).toBeCloseTo(
       score,

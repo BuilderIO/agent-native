@@ -268,7 +268,7 @@ it.each(DOCS_LOCALES)(
     }
     // The desktop timings stay visible without a second, unscaled grade list.
     expect(docsHtml).toContain("google-docs-desktop/README.md");
-    // oracle-change: LibreOffice Writer is now soonest at every job in the five-app Google Docs test.
+    // oracle-change: LibreOffice Writer has the top speed score in the five-app Google Docs test.
     expect(docsHtml).toContain(">100<");
     expect(docsHtml).not.toContain(">99.7<");
     const download = designerHtml.match(
