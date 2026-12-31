@@ -23,7 +23,7 @@ function Note({ parts: source }: { parts: Inline[] }) {
       ? source
       : local.split(/(\[[^\]]+\]\([^)]+\))/).map((piece) => {
           const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(piece);
-          return link ? { text: link[1] ?? "", href: link[2] ?? "" } : piece;
+          return link ? { text: link[1], href: link[2] } : piece;
         });
   return (
     <p className="mt-3 mb-0">
@@ -82,7 +82,7 @@ export function SwitchingAnswer({
       <BesideTable
         lead={
           <p className="m-0 max-w-[68ch] text-base leading-relaxed">
-            <Highlights text={translate(table.takeaway ?? "")} />
+            <Highlights text={translate(table.takeaway)} />
           </p>
         }
         rest={
