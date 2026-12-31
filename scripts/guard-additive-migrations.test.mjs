@@ -91,7 +91,7 @@ test("retains duplicate-version detection within each independent migration arra
   );
 });
 
-test("catches destructive DDL separated by SQL block comments", () => {
+void test("catches destructive DDL separated by SQL block comments", () => {
   const file = "templates/example/server/db/drop-schema-migrations.ts";
   const findings = scanMigrationSource(
     file,
