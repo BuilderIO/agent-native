@@ -23,6 +23,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `005-one-screen-slide-show.patch`
   - `006-leave-warning.patch`
   - `007-keep-unsaved.patch`
+  - `008-scroll-while-dragging-slides.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -105,3 +106,10 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Work that was brought back three times without the page staying open for ten
   seconds is left alone, so one bad file can't stop the editor from starting.
 - Includes tests of when copies are written, and that pictures come back.
+
+## What `008-scroll-while-dragging-slides.patch` changes
+
+- Holding a dragged slide at the top or bottom edge of the slide list scrolls
+  the list, so the slide can be dropped anywhere in the deck. Before, it could
+  only go between slides that were already in view.
+- Includes a test that drags the first slide past the last one.

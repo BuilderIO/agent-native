@@ -505,6 +505,10 @@
         {
           "file": "007-keep-unsaved.patch",
           "digest": "4838915350fa4d347f890f38d33f8bcf594b619baffe62918b01c27e058b7a9e"
+        },
+        {
+          "file": "008-scroll-while-dragging-slides.patch",
+          "digest": "eb92cfa242b58e40b2b11db454fe2fa4bf0ccee796a310d77a5f3f1fa1134225"
         }
       ]
     },
