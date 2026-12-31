@@ -290,7 +290,7 @@ function resolveScope() {
 function resolveDashboardId(args: { dashboardId?: string; id?: string }) {
   const dashboardId = args.dashboardId || args.id;
   if (!dashboardId) {
-    throw new Error("provide `dashboardId` (or legacy `id`).");
+    fail("provide `dashboardId` (or legacy `id`).");
   }
   return dashboardId;
 }

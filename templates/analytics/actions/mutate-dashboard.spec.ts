@@ -297,6 +297,20 @@ describe("mutate-dashboard", () => {
     );
   });
 
+  it("rejects a mutation without a dashboard id as client input", async () => {
+    await expect(
+      mutateDashboard.run({
+        code: 'dashboard.set({"name":"Traffic"});',
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "action_failed",
+      statusCode: 400,
+      message: "provide `dashboardId` (or legacy `id`).",
+    });
+    expect(mocks.getDashboard).not.toHaveBeenCalled();
+    expect(mocks.upsertDashboard).not.toHaveBeenCalled();
+  });
+
   it("rejects an empty mutation as a client input error", async () => {
     await expect(
       mutateDashboard.run({ dashboardId: "traffic" }),
