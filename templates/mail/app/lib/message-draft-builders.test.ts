@@ -140,6 +140,33 @@ describe("EmailThread draft builders", () => {
     ).toBe("Fwd: Project update");
   });
 
+  it("does not double-prefix reply or forward subjects with different casing or leading spaces", () => {
+    expect(
+      buildReplyDraft(message({ subject: "re: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("re: Existing");
+    expect(
+      buildReplyDraft(message({ subject: "RE: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("RE: Existing");
+    expect(
+      buildReplyDraft(message({ subject: "  Re: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("  Re: Existing");
+    expect(
+      buildForwardDraft(message({ subject: "fwd: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("fwd: Existing");
+    expect(
+      buildForwardDraft(message({ subject: "FWD: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("FWD: Existing");
+    expect(
+      buildForwardDraft(message({ subject: "  fwd: Existing" }), ownerEmails)
+        .subject,
+    ).toBe("  fwd: Existing");
+  });
+
   it("leaves list-composer drafts non-inline", () => {
     expect(buildReplyDraft(message(), ownerEmails).inline).toBeUndefined();
     expect(buildForwardDraft(message(), ownerEmails).inline).toBeUndefined();
