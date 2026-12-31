@@ -1,0 +1,276 @@
+html,
+body,
+#layout {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color-scheme: light dark;
+  font: 13px system-ui;
+}
+#notice {
+  position: fixed;
+  inset: auto 50% 18px auto;
+  transform: translateX(50%);
+  z-index: 2147483647;
+  max-width: 90vw;
+  width: max-content;
+  border-radius: 12px;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 1px 18px #0003;
+  padding: 12px 18px;
+  pointer-events: none;
+}
+#reader {
+  background: Canvas;
+  color: CanvasText;
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: min(70vw, 550px);
+}
+#reader article {
+  white-space: pre-wrap;
+  font: 18px/1.6 Georgia;
+}
+#reader::backdrop {
+  background: #0005;
+}
+#reader form {
+  float: right;
+}
+.blood-page {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  background: #fbf8f0;
+  color: #23473d;
+  display: block;
+  position: relative;
+}
+.blood-paper {
+  position: relative;
+  margin: auto;
+  max-width: 100%;
+}
+.blood-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blood-paper button.blood-hit {
+  appearance: none;
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 0;
+  margin: 0;
+}
+.blood-paper button.blood-hit:hover {
+  background: #284e4320;
+}
+.blood-paper button.blood-hit:focus-visible {
+  outline: 3px solid #3389ff;
+}
+.blood-page .blood-note {
+  padding: 24px;
+  text-align: center;
+  font: 14px system-ui;
+}
+#article {
+  font: 14px system-ui;
+  width: min(990px, 90vw);
+  padding: 0;
+  border: 0;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 12px 48px #0003;
+  border-radius: 16px;
+}
+#article::backdrop {
+  background: #14181577;
+}
+#article header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid #8883;
+  font-size: 16px;
+}
+#article > section {
+  display: grid;
+  grid-template-columns: minmax(246px, 35%) 1fr;
+  max-height: 74vh;
+  overflow: auto;
+}
+#article form,
+#article > section > div {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: auto;
+  min-width: 0;
+}
+#article label {
+  font-weight: 500;
+  font-size: 13px;
+}
+#article input,
+#article textarea {
+  display: block;
+  margin-top: 6px;
+  font: 14px/1.5 system-ui;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #8886;
+  border-radius: 8px;
+}
+#article textarea {
+  resize: vertical;
+  min-height: 175px;
+}
+#article button {
+  padding: 8px 14px;
+  background: Canvas;
+  color: CanvasText;
+  border-radius: 8px;
+  border: 1px solid #8885;
+  cursor: pointer;
+  font: 500 13px system-ui;
+}
+#article button:hover {
+  filter: brightness(0.94);
+}
+#article button:disabled {
+  opacity: 0.5;
+}
+#article button.dismiss {
+  font-size: 22px;
+  line-height: 1;
+  border: 0;
+  padding: 2px 6px;
+}
+#article button[type="submit"] {
+  color: white;
+  background: #1c5848;
+  padding: 11px;
+}
+#article small,
+#article output {
+  font: 12px/1.45 system-ui;
+  opacity: 0.76;
+}
+#article > section > div {
+  background: light-dark(#efeeeb, #212223);
+}
+#article img {
+  width: 100%;
+  box-shadow: 0 1px 5px #0002;
+  flex-shrink: 0;
+}
+#article div section {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#article pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 ui-monospace;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+#layout {
+  flex: 1;
+  min-height: 0;
+}
+#safety {
+  font: 12px/1.45 system-ui;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: light-dark(#fff2d3, #40331a);
+  color: light-dark(#684100, #ffdda8);
+  padding: 6px 14px;
+}
+#safety button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#safety #forget {
+  margin-left: auto;
+}
+#trust {
+  border: 0;
+  box-shadow: 0 12px 48px #0003;
+  background: Canvas;
+  color: CanvasText;
+  padding: 22px;
+  border-radius: 16px;
+  width: min(380px, 80vw);
+  font: 14px/1.45 system-ui;
+}
+#trust::backdrop {
+  background: #14181566;
+}
+#trust strong {
+  overflow-wrap: anywhere;
+}
+#trust form {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+#trust button {
+  padding: 8px 16px;
+  background: Canvas;
+  color: CanvasText;
+  border: 1px solid #8885;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+#trust button[value="open"] {
+  background: #215a49;
+  color: white;
+}
+.blood-page img.live-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  outline-offset: -3px;
+}
+
+#trust label:not([hidden]) {
+  display: block;
+  margin: 12px 0 20px;
+  background: #8881;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+body:has(#layout > .cc-shell) #safety {
+  order: 1;
+}
+body:has(#layout > .cc-shell) #notice {
+  bottom: 84px;
+}

@@ -1,0 +1,74 @@
+.guide-shell {
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#f3f3f1, #2d2e2e);
+  height: 100%;
+  color: CanvasText;
+}
+.guide-shell button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.guide-shell button:hover:not(:disabled) {
+  background: #8882;
+}
+.guide-shell button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.guide-strip {
+  padding: 6px 10px 0;
+  display: flex;
+  overflow: auto;
+  background: light-dark(#e5e6e5, #222);
+  gap: 4px;
+  scrollbar-width: none;
+}
+.guide-strip > div {
+  flex: 0 1 210px;
+  display: flex;
+  min-width: 122px;
+  border-radius: 9px 9px 0 0;
+  padding: 4px;
+}
+.guide-strip .selected {
+  background: light-dark(#f3f3f1, #2d2e2e);
+}
+.guide-strip > div button:first-child {
+  text-align: left;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guide-strip > div button + button,
+.guide-strip > button,
+.guide-shell form button {
+  font-size: 18px;
+}
+.guide-shell form {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid #8884;
+}
+.guide-shell form button:last-child {
+  font: 500 13px system-ui;
+}
+.guide-shell input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 1px 2px #0001;
+  border: 1px solid #8884;
+  font: 13px system-ui;
+  padding: 7px 14px;
+}

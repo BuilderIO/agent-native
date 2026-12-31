@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'"
+  />
+  <link rel="stylesheet" href="common.css" />
+  <body>
+    <aside id="safety">
+      <b>Testing only. Blood has not been security audited.</b
+      ><span>Offline edition. Use trusted sample data only.</span
+      ><button>Security guidance ↗</button
+      ><button hidden id="forget">Clear site access</button>
+    </aside>
+    <dialog id="trust">
+      <strong></strong>
+      <p>Trust this site until you quit?</p>
+      <p>
+        Blood will receive public pages, scripts and images from this site. Only
+        open sites you trust. Never sign in or enter private information.
+      </p>
+      <label hidden><input type="checkbox" /> <span></span></label>
+      <form method="dialog">
+        <button autofocus value="cancel">Cancel</button
+        ><button value="open">Open site</button>
+      </form>
+    </dialog>
+
+    <div id="layout"></div>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="reader">
+      <form method="dialog"><button>Close</button></form>
+      <article></article>
+    </dialog>
+    <dialog id="article" aria-label="Write article">
+      <header>
+        <b>Write article</b
+        ><button class="dismiss" aria-label="Close article">×</button>
+      </header>
+      <section>
+        <form>
+          <label
+            >Series<input
+              name="series"
+              maxlength="50"
+              required
+              value="FIELD NOTES"
+          /></label>
+          <label
+            >Headline<input
+              name="title"
+              maxlength="100"
+              required
+              value="A morning at the inlet"
+          /></label>
+          <label
+            >Article<textarea name="body" maxlength="1400" required>
+At low tide, the water fell away from the rocks. A pair of herons stepped into the shallows.
+By noon the path back to the headland was dry.</textarea
+            >
+          </label>
+          <small
+            >Trusted plain text only. Your edits stay in this window until you
+            quit.</small
+          >
+          <button type="submit">Render with Blood</button
+          ><output aria-live="polite"></output>
+        </form>
+        <div>
+          <img hidden alt="Article rendered by Blood" />
+          <section>
+            <button data-op="save" disabled>Save PNG…</button
+            ><button data-op="copy" disabled>Copy Markdown</button>
+          </section>
+          <pre></pre>
+        </div>
+      </section>
+    </dialog>
+    <script src="ui.js" type="module"></script>
+  </body>
+</html>
