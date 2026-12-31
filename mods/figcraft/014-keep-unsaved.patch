@@ -920,7 +920,7 @@ index 28cd71d..9f003ef 100644
  fn what_the_storage_has_no_room_for_is_left_out() {
      let files = vec!["a".repeat(10), "b".repeat(100), "c".repeat(10)];
 diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
-index ca3affd..2388a3e 100644
+index ca3affd..0177ec2 100644
 --- a/apps/figcraft-web/src/web.rs
 +++ b/apps/figcraft-web/src/web.rs
 @@ -5,6 +5,9 @@ use figcraft_engine::cmd::file::FileSnapshot;
@@ -955,20 +955,17 @@ index ca3affd..2388a3e 100644
                      // `#present=<file>&start=<frame>`: the page only presents that file (not in host
                      // mode, where the host sends the files).
                      let present =
-@@ -346,7 +353,11 @@ pub fn start() {
-                     crate::kept::restore_name(&mut session, local_storage().and_then(|s| s.get_item(NAME_KEY).ok().flatten()));
+@@ -347,6 +354,9 @@ pub fn start() {
                      // A page that only presents leaves the files the last page kept for the editor, and so
                      // does a host's page: the host keeps its files, and the copies are the origin's.
--                    let recovered = crate::recovery::reopen(&mut session, app_bridge.is_none() && present.is_none(), take_unsaved);
-+                    let mut recovered = crate::recovery::reopen(&mut session, app_bridge.is_none() && present.is_none(), take_unsaved);
-+                    let keeper = kept.map(|(mut keeper, found)| {
-+                        recovered += bring_back(&mut session, &mut keeper, found);
-+                        keeper
-+                    });
+                     let recovered = crate::recovery::reopen(&mut session, app_bridge.is_none() && present.is_none(), take_unsaved);
++                    let mut kept = kept;
++                    let recovered = recovered + kept.as_mut().map_or(0, |(keeper, found)| bring_back(&mut session, keeper, std::mem::take(found)));
++                    let keeper = kept.map(|(keeper, _)| keeper);
                      // Live sessions: the browser joins sessions and publishes files to servers;
                      // whatever arrives on the socket wakes the page for a frame.
                      let ctx = cc.egui_ctx.clone();
-@@ -390,10 +401,20 @@ pub fn start() {
+@@ -390,10 +400,20 @@ pub fn start() {
                      if let Some(bridge) = &app_bridge {
                          bridge.listen(cc.egui_ctx.clone());
                      }
@@ -990,7 +987,7 @@ index ca3affd..2388a3e 100644
          // Ready only once the runner is up: starting can still fail after the app is made.
          if let Some(bridge) = &bridge {
              match &result {
-@@ -426,12 +447,42 @@ fn keep_unsaved_on_panic() {
+@@ -426,12 +446,42 @@ fn keep_unsaved_on_panic() {
              // Every file comes back on reload, which the page now asks for: leaving loses nothing.
              if kept == Some(unsaved) {
                  crate::leave_warning::set(false);
@@ -1033,7 +1030,7 @@ index ca3affd..2388a3e 100644
  /// The files the last page kept when it stopped, removed from the storage.
  fn take_unsaved() -> Option<String> {
      let storage = local_storage()?;
-@@ -524,12 +575,36 @@ struct WebShell {
+@@ -524,12 +574,36 @@ struct WebShell {
      host: Option<crate::host::Bridge>,
      /// Workspace mode: new files go to the page's server (`crate::workspace`).
      workspace: Option<crate::workspace::Workspace>,
@@ -1073,7 +1070,7 @@ index ca3affd..2388a3e 100644
      }
  }
  
-@@ -567,7 +642,7 @@ impl eframe::App for WebShell {
+@@ -567,7 +641,7 @@ impl eframe::App for WebShell {
          if let Some(bridge) = &self.host {
              bridge.set_dirty(self.fig.session.docs.iter().any(|d| d.is_dirty()));
          }
@@ -1082,7 +1079,7 @@ index ca3affd..2388a3e 100644
          self.fig.close_path(ctx);
      }
  
-@@ -594,7 +669,12 @@ impl eframe::App for WebShell {
+@@ -594,7 +668,12 @@ impl eframe::App for WebShell {
          if crate::local_fonts::take_loaded() {
              self.fig.run("text.refit", serde_json::json!({}));
          }
