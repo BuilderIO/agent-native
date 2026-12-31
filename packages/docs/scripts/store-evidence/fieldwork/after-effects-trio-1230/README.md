@@ -4,9 +4,9 @@ This test replaces the [December 28 run](../after-effects-trio/README.md). That 
 
 ## Result
 
-| App                        | Speed | Overall |
-| -------------------------- | ----- | ------- |
-| Adobe After Effects 27.0.1 | B 87.73 | B 85.6 |
+| App                        | Speed   | Overall |
+| -------------------------- | ------- | ------- |
+| Adobe After Effects 27.0.1 | B 87.73 | B 85.6  |
 | EffectCraft 0.26.0         | D 31.43 | C 59.0  |
 | HyperFrames 0.10.42        | C 53.81 | C 54.7  |
 
@@ -70,10 +70,10 @@ Two readers on different AI models, shown frames with no times, read every openi
 
 We timed Agent-Native's build of EffectCraft 0.26.0, which our Store installs, from Desktop release 0.2.2425. It is not the maker's official download.
 
-| Build                      | effectcraft.zip SHA-256 | effectcraft_web_bg.wasm SHA-256 |
-| -------------------------- | ----------------------- | ------------------------------- |
-| Timed (release 0.2.2425)   | `a6f77d5d62a85afbe8e2a0ef807c71d6f03b8ae2a3aaa4ce8f3f91dc40d575df` | `95ccb5aa0caa43ba061bc79beed46071af29b92bdd6cde995a392df4cf49e26e` |
-| Release 0.2.2695           | `b22ca9923f295de6a86d914c4a92d212c56cac0ea50dcdbc0fac9bbd9f5cbbec` | `8f232a32a7ac8096d5827a6ff86aff8db3b9f82b865d851035ac24ea97822d48` |
-| Maker's official 0.26.0    | `90a61a506926a33ea283c4949bbb3eb0856373e91dae989dd5ce2b213e663c9a` | `afe87a6605b3657599c099f28064e20f285b7782a7173754c2548e84653e42b1` |
+| Build                    | effectcraft.zip SHA-256                                            | effectcraft_web_bg.wasm SHA-256                                    |
+| ------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Timed (release 0.2.2425) | `a6f77d5d62a85afbe8e2a0ef807c71d6f03b8ae2a3aaa4ce8f3f91dc40d575df` | `95ccb5aa0caa43ba061bc79beed46071af29b92bdd6cde995a392df4cf49e26e` |
+| Release 0.2.2695         | `b22ca9923f295de6a86d914c4a92d212c56cac0ea50dcdbc0fac9bbd9f5cbbec` | `8f232a32a7ac8096d5827a6ff86aff8db3b9f82b865d851035ac24ea97822d48` |
+| Maker's official 0.26.0  | `90a61a506926a33ea283c4949bbb3eb0856373e91dae989dd5ce2b213e663c9a` | `afe87a6605b3657599c099f28064e20f285b7782a7173754c2548e84653e42b1` |
 
 On December 31 the wasm in releases 0.2.2425 and 0.2.2695 differed by 10 bytes, all in a temporary build folder name. `sw.js` also differed.
