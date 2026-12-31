@@ -1,17 +1,17 @@
 diff --git a/apps/figcraft-web/js/kept_work.js b/apps/figcraft-web/js/kept_work.js
 new file mode 100644
-index 0000000..f862bda
+index 0000000..8628de5
 --- /dev/null
 +++ b/apps/figcraft-web/js/kept_work.js
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,215 @@
 +// Where unsaved work is kept: one database per editor, with a record per open document.
 +//
 +// Every page holds a lock named after itself for as long as it lives. The browser lets go of it when
 +// the page is gone (closed, reloaded, crashed or killed) and not before, so a record whose page has no
 +// lock is work somebody lost, and two open windows never touch each other's.
 +
-+// A record that was brought back this often without the page staying up is left alone: opening it may
-+// be what stops the page.
++// A record that was brought back this often without the page staying up is left out of one start, so the
++// editor opens even if the record is what stops it. The start after that tries it again.
 +const MOST_TRIES = 3;
 +
 +let app;
@@ -107,6 +107,8 @@ index 0000000..f862bda
 +        if (record.tries < MOST_TRIES) {
 +          found.push(record);
 +          cursor.update({ ...record, page: me, tries: record.tries + 1 });
++        } else {
++          cursor.update({ ...record, tries: MOST_TRIES - 1 });
 +        }
 +        cursor.continue();
 +      };
