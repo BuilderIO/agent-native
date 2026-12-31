@@ -4,6 +4,7 @@ import {
   signInternalToken,
   verifyInternalToken as verifySignedInternalToken,
 } from "../../../core/src/integrations/internal-token.js";
+import { platformWaitUntil } from "../../../core/src/server/background-work.js";
 
 const mocks = vi.hoisted(() => ({
   fireInternalDispatch: vi.fn(async () => {}),
@@ -51,6 +52,7 @@ vi.mock("@agent-native/core/server", () => ({
   FRAMEWORK_ROUTE_PREFIX: "/_agent-native",
   getH3App: mocks.getH3App,
   isInBackgroundFunctionRuntime: mocks.isInBackgroundFunctionRuntime,
+  platformWaitUntil,
   readBody: mocks.readBody,
   registerRecurringSweepHandler: mocks.registerRecurringSweepHandler,
   scheduledTriggerAvailability: mocks.scheduledTriggerAvailability,
@@ -75,6 +77,37 @@ const {
   CREATIVE_CONTEXT_IMPORT_PROCESSOR_ROUTE,
   createCreativeContextWorkerPlugin,
 } = await import("./server-worker.js");
+
+const processors = [
+  ["import", CREATIVE_CONTEXT_IMPORT_PROCESSOR_ROUTE, mocks.processImport],
+  [
+    "background",
+    CREATIVE_CONTEXT_BACKGROUND_PROCESSOR_ROUTE,
+    mocks.processBackground,
+  ],
+] as const;
+
+// h3's H3Event.waitUntil reads `this.req`, so it throws on any other receiver.
+function h3Event(waitUntil?: (promise: Promise<unknown>) => void) {
+  return {
+    req: { method: "POST", headers: new Headers(), waitUntil },
+    context: {},
+    waitUntil(promise: Promise<unknown>) {
+      this.req.waitUntil?.(promise);
+    },
+  };
+}
+
+async function mountProcessor(route: string) {
+  mocks.readBody.mockResolvedValue({
+    jobId: "job-wait-until",
+    ownerEmail: "owner@example.com",
+  });
+  await createCreativeContextWorkerPlugin({ appId: "content" })({});
+  return mocks.h3Use.mock.calls.find(
+    ([mountedRoute]) => mountedRoute === route,
+  )?.[1] as (event: unknown) => Promise<Response>;
+}
 
 describe("creative context hosted worker", () => {
   beforeEach(() => {
@@ -126,7 +159,59 @@ describe("creative context hosted worker", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
+
+  it.each(processors)(
+    "hands %s work to the request's waitUntil",
+    async (_name, route, processor) => {
+      const work = new Promise<never>(() => {});
+      processor.mockReturnValue(work);
+      const waitUntil = vi.fn();
+      const handler = await mountProcessor(route);
+
+      const response = await handler(h3Event(waitUntil));
+
+      expect(response.status).toBe(202);
+      expect(waitUntil).toHaveBeenCalledWith(work);
+    },
+  );
+
+  it.each(processors)(
+    "hands %s work to Netlify's function context when Nitro drops req.waitUntil",
+    async (_name, route, processor) => {
+      const work = new Promise<never>(() => {});
+      processor.mockReturnValue(work);
+      const waitUntil = vi.fn();
+      vi.stubGlobal(Symbol.for("@netlify/functions/request-context-store"), {
+        getStore: () => ({ context: { waitUntil } }),
+      });
+      const handler = await mountProcessor(route);
+
+      const response = await handler(h3Event());
+
+      expect(response.status).toBe(202);
+      expect(waitUntil).toHaveBeenCalledWith(work);
+    },
+  );
+
+  it.each(processors)(
+    "finishes %s work before replying on a host without waitUntil",
+    async (_name, route, processor) => {
+      let finish!: (result: unknown) => void;
+      processor.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+      const handler = await mountProcessor(route);
+      const replied = vi.fn();
+
+      const response = handler(h3Event());
+      void response.then(replied, () => {});
+      await vi.advanceTimersByTimeAsync(0);
+      expect(replied).not.toHaveBeenCalled();
+      finish({ status: "completed", job: { status: "completed" } });
+
+      expect((await response).status).toBe(200);
+    },
+  );
 
   it("mounts the processor, sweeps durable jobs, and schedules a future quota resume", async () => {
     const nitroApp = {};

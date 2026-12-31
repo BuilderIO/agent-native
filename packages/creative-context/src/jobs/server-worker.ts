@@ -9,6 +9,7 @@ import {
   FRAMEWORK_ROUTE_PREFIX,
   getH3App,
   isInBackgroundFunctionRuntime,
+  platformWaitUntil,
   readBody,
   registerRecurringSweepHandler,
   scheduledTriggerAvailability,
@@ -101,7 +102,7 @@ export function createCreativeContextWorkerPlugin(input: {
         return json({ accepted: true, deferredUntil: body.resumeAt }, 202);
       }
       const work = processCreativeContextImportJob(body);
-      const waitUntil = resolveWaitUntil(event);
+      const waitUntil = platformWaitUntil(event.req);
       if (waitUntil) {
         waitUntil(work);
         return json({ accepted: true }, 202);
@@ -154,7 +155,7 @@ export function createCreativeContextWorkerPlugin(input: {
           return json({ accepted: true, deferredUntil: body.resumeAt }, 202);
         }
         const work = processCreativeContextBackgroundJob(body);
-        const waitUntil = resolveWaitUntil(event);
+        const waitUntil = platformWaitUntil(event.req);
         if (waitUntil) {
           waitUntil(work);
           return json({ accepted: true }, 202);
@@ -399,18 +400,6 @@ function asDispatch(
     appId,
     resumeAt: text(record.resumeAt) ?? null,
   };
-}
-
-function resolveWaitUntil(
-  event: any,
-): ((promise: Promise<unknown>) => void) | null {
-  const candidate =
-    event?.context?.cloudflare?.context?.waitUntil ??
-    event?.context?.waitUntil ??
-    event?.waitUntil;
-  return typeof candidate === "function"
-    ? (promise) => candidate.call(event.context ?? event, promise)
-    : null;
 }
 
 function resumeTime(input: CreativeContextImportDispatch): number {
