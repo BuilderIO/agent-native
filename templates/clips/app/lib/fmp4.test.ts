@@ -324,15 +324,18 @@ describe("sniffFragmentedMp4", () => {
     ]);
     head.set(ftyp, 0);
 
-    const stream = new ReadableStream<Uint8Array>({
-      pull(controller) {
-        chunksPulled += 1;
-        controller.enqueue(chunksPulled === 1 ? head : new Uint8Array(65536));
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          chunksPulled += 1;
+          controller.enqueue(chunksPulled === 1 ? head : new Uint8Array(65536));
+        },
+        cancel() {
+          cancelled = true;
+        },
       },
-      cancel() {
-        cancelled = true;
-      },
-    });
+      { highWaterMark: 0 },
+    );
 
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(stream, { status: 200 }),
