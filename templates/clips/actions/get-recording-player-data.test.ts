@@ -499,10 +499,9 @@ describe("get-recording-player-data view count", () => {
         enableReactions: true,
       },
     });
-    const publicResult = await action.run(
-      { recordingId: "rec-1" },
-      { userEmail: "viewer@example.com" } as never,
-    );
+    const publicResult = await action.run({ recordingId: "rec-1" }, {
+      userEmail: "viewer@example.com",
+    } as never);
     expect(publicResult.reactions).toEqual([
       expect.objectContaining({
         id: "rx-other-email-name",
@@ -533,10 +532,9 @@ describe("get-recording-player-data view count", () => {
         enableReactions: true,
       },
     });
-    const ownerResult = await action.run(
-      { recordingId: "rec-1" },
-      { userEmail: "owner@example.com" } as never,
-    );
+    const ownerResult = await action.run({ recordingId: "rec-1" }, {
+      userEmail: "owner@example.com",
+    } as never);
     expect(ownerResult.reactions[0]).toMatchObject({
       viewerEmail: "alice@example.com",
       viewerName: "alice@example.com",
