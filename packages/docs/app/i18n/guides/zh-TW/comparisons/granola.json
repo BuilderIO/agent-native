@@ -358,8 +358,8 @@
       "t": "**Yogurt 保留了我們自製會議的標題與日期，Anarlog 則沒有。**刪除帳戶前，請先向 Granola 索取匯出檔案。"
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "我們在 CSV 中虛構了這些會議。我們尚未嘗試搬移真實的 Granola 資料庫，因為這需要一個裝有真實會議的 Granola 帳戶。"
+      "h": "a0fa51474cf9",
+      "t": "我們手動建立了 CSV 檔案。Yogurt 保留了標題、日期和發言人。Anarlog 保留了內文，但顯示的是檔名、匯入日期和一位發言人。我們沒有測試過 Granola 實際匯出的檔案。"
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "Granola 的 CSV 檔案或直接連接"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "從 CSV 可以預期會匯入標題、日期、筆記、摘要和發言者。在直接匯入之前，請先更新 Yogurt，因為一個在 2026 年 12 月修復的錯誤會導致它漏掉較早的會議。"
+      "h": "0a98a708b53c",
+      "t": "Yogurt 保留了手動建立的 CSV 中的標題、日期、筆記、摘要和發言人。直接匯入前請更新 Yogurt。舊版會漏掉較早的會議，這個問題已於 2026 年 12 月修正。"
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "Granola 的 CSV 檔案。只有安裝 Granola App 後才會出現這個選項。"
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "筆記、摘要和逐字稿都轉移過去了，但**每場會議都以檔案名稱命名，而且沒有日期**。CSV 檔案裡兩者都還在。"
+      "h": "ee19d4ac1ca9",
+      "t": "Anarlog 保留了筆記、摘要和逐字稿。它以檔名作為標題，並以匯入日期取代會議日期。"
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -462,8 +462,8 @@
       "t": "Meetily 和 Yogurt 下載一個模型替你寫摘要。Anarlog 你要架設另一個程式，例如 Ollama 或 LM Studio，或在受支援的 Mac 上用 Apple Intelligence。Granola 的摘要在線上撰寫。"
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "在 Anarlog 中，停止錄音並選逐字稿上方的鉛筆。我們的修正和 Jon 的名字在重新啟動後還在。我們找不到在 Yogurt 或 Meetily 中這樣做的方法，它們的使用者從 March 2026 起就要求了。在 Mac 版 Granola 7.971.5 中，於選取的字詞上輸入後它沒有改變，我們也沒有找到編輯逐字稿的控制項。"
+      "h": "36a88b221c42",
+      "t": "我們無法確認 Granola 是否允許編輯逐字稿。在 Anarlog 中，錄音後選取逐字稿上方的鉛筆圖示即可編輯。重新啟動後，修改內容和 Jon 的名字都還在。我們在 Yogurt 和 Meetily 中找不到這項功能。"
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "Yogurt 接受 MP3、M4A 與 WAV 檔案。Anarlog 也接受其他幾種格式與現成的逐字稿。Meetily 的匯入功能處於 beta 階段。在 Mac 上，Meetily 與 Yogurt 都在無麥克風存取權下，將一段簡短 WAV 轉為逐字稿。在 Mac 上的 Anarlog 中，我們選擇了「More → Upload audio」，應用程式便在裝置上轉錄了一個 WAV 檔案。"
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "Yogurt 保留了我們自製 Granola CSV 中的所有內容，包括標題、日期與發言者。Anarlog 保留了筆記、摘要與逐字稿，但將每場會議都以檔案命名，且遺漏了日期。我們在 Meetily 中找不到 Granola 匯入功能。我們尚未嘗試真實的 Granola 匯出。"
+      "h": "df726482db53",
+      "t": "Yogurt 支援匯入 Granola 的 CSV 檔案。Anarlog 偵測到 Granola 應用程式時會顯示匯入選項。我們找不到將 Granola 筆記匯入 Meetily 的方法，也沒有用 Granola 實際匯出的檔案測試 Yogurt 或 Anarlog。"
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "Yogurt 關於錄音的建議"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "我們沒有把測試通話播給 Granola，所以無法說它摘要需要多久。"
+      "h": "be23bdc02460",
+      "t": "Granola 的條款禁止效能基準測試，因此我們沒有測量它的速度。"
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "還不能測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "報告太少"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "我們找不到 Meetily 帶入舊 Granola 筆記的方法。"
+      "h": "4931e06acd98",
+      "t": "我們找不到將 Granola 筆記匯入 Meetily 的方法。"
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "還不能測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "報告太少"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "我們還沒有試過搬移 Granola 資料庫，因為那需要有真實會議的 Granola 帳號。"
+      "h": "478777823aa6",
+      "t": "我們沒有用 Granola 實際匯出的檔案測試 Anarlog。"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "還不能測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "報告太少"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "我們還沒有試過搬移 Granola 資料庫，因為那需要有真實會議的 Granola 帳號。"
+      "h": "d51a5599d1f7",
+      "t": "我們沒有用 Granola 實際匯出的檔案測試 Yogurt。"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "還不能測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",

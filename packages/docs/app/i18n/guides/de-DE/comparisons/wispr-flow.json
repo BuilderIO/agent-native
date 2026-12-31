@@ -422,8 +422,8 @@
       "t": "OpenWhispr auf GitHub"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "58a60c6ba334",
-      "t": "**Alle drei kostenlosen Apps diktieren auf Ihrem eigenen Computer; Wispr Flow diktiert in seiner Cloud.** Probieren Sie auf einem iPhone OpenWhispr für Offline-Diktat ohne wöchentliches Kontingent aus."
+      "h": "e5a760125176",
+      "t": "**Alle drei kostenlosen Apps diktieren auf Ihrem eigenen Computer; Wispr Flow diktiert in seiner Cloud.** Probieren Sie auf einem iPhone OpenWhispr für Offline-Diktat ohne wöchentliches Kontingent aus. Wir haben die Funktionen von Hex, Handy und OpenWhispr geprüft und die Diktierzeit gemessen. Für eine Gesamtnote fehlen noch die Bewertung der Versionshistorie und die Auswertung der Nutzerberichte."
     },
     "cmp:wispr-flow:takeaway": {
       "h": "2e41fdf459dc",
@@ -586,8 +586,8 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "Handy hat den endgültigen Text nach dem Stoppen der Aufnahme am schnellsten angezeigt, und Wispr Flow lag knapp dahinter. Die Geschwindigkeitsnote umfasst nur die Wartezeit auf den fertigen Text, nachdem wir das Tastenkürzel losgelassen haben. In allen drei Garten-Tests schrieb OpenWhispr “overlooking theoking the water” statt “overlooking the water”. Handy, Hex und Wispr Flow trafen die Wörter jedes Mal richtig. OpenWhispr nicht."
+      "h": "a10b93455c02",
+      "t": "Hier sind nur Handy, Hex und OpenWhispr vergleichbar. Die Zeiten für Wispr Flow stammen aus einer anderen Sitzung. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

@@ -283,7 +283,7 @@ export const granolaAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Kept everything in our CSV" },
             "Granola’s CSV file or a direct connection",
-            "Expect titles, dates, notes, summaries and speakers from the CSV. Update Yogurt before a direct import, because a bug fixed in December 2026 made it miss older meetings.",
+            "Yogurt kept the titles, dates, notes, summaries and speakers in our hand-built CSV. Update Yogurt before a direct import. A bug fixed in December 2026 caused it to miss older meetings.",
           ],
         },
         {
@@ -291,7 +291,7 @@ export const granolaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Titles and dates lost" },
             "Granola’s CSV file. The option only appeared once the Granola app was installed.",
-            "Notes, summaries and transcripts came across, but **every meeting was named after the file and had no date**. The CSV still has both.",
+            "Anarlog kept the notes, summaries and transcripts. It used the file name as the title and showed the import date instead of the meeting date.",
           ],
         },
         {
@@ -304,7 +304,7 @@ export const granolaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made up the meetings in our CSV. We haven’t tried moving a real Granola library, because that needs a Granola account with real meetings in it.",
+        "We built the CSV by hand. Yogurt kept the titles, dates and speakers. Anarlog kept the text but showed the file name, import date and one speaker. We haven’t tested a real Granola export.",
     },
     body: "**Granola’s export includes notes older than 30 days**, even on the free plan. It leaves out deleted notes and any meeting without a summary.",
     evidence: {

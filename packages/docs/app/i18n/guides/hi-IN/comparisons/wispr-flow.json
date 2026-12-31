@@ -422,8 +422,8 @@
       "t": "GitHub पर OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "58a60c6ba334",
-      "t": "**तीनों मुफ़्त ऐप आपके अपने कंप्यूटर पर डिक्टेट करते हैं; Wispr Flow अपने क्लाउड में डिक्टेट करता है।** iPhone पर, बिना किसी साप्ताहिक भत्ते के ऑफ़लाइन डिक्टेशन के लिए OpenWhispr आज़माएँ।"
+      "h": "e5a760125176",
+      "t": "**तीनों मुफ़्त ऐप आपके अपने कंप्यूटर पर डिक्टेट करते हैं; Wispr Flow अपने क्लाउड में डिक्टेट करता है।** iPhone पर, बिना किसी साप्ताहिक भत्ते के ऑफ़लाइन डिक्टेशन के लिए OpenWhispr आज़माएँ। हमने Hex, Handy और OpenWhispr के फ़ीचर जाँचे और बोलकर लिखने में लगा समय मापा, लेकिन कुल ग्रेड के लिए अभी इनके रिलीज़ इतिहास का मूल्यांकन और उपयोगकर्ताओं की राय की गिनती बाकी है।"
     },
     "cmp:wispr-flow:takeaway": {
       "h": "2e41fdf459dc",
@@ -586,8 +586,8 @@
       "t": "डिक्टेशन रोकने से टेक्स्ट दिखने तक का समय"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "रिकॉर्डिंग बंद करने के बाद Handy ने अंतिम टेक्स्ट सबसे जल्दी दिखाया, और Wispr Flow उसके करीब रहा। स्पीड ग्रेड में केवल शॉर्टकट छोड़ने के बाद तैयार टेक्स्ट का इंतज़ार शामिल है। तीनों garden परीक्षणों में OpenWhispr ने “overlooking the water” की जगह “overlooking theoking the water” लिखा। Handy, Hex और Wispr Flow हर बार शब्द सही पकड़ते थे। OpenWhispr नहीं।"
+      "h": "a10b93455c02",
+      "t": "यहाँ सिर्फ़ Handy, Hex और OpenWhispr की तुलना की जा सकती है। Wispr Flow के समय अलग सत्र के हैं। बगीचे के वर्णन वाले तीनों परीक्षणों में OpenWhispr ने “overlooking the water” की जगह “overlooking theoking the water” लिखा।"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
