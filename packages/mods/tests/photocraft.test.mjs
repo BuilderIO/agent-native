@@ -11,7 +11,11 @@ function editor(t, { connected = true, startError } = {}) {
   const cwd = mkdtempSync(join(tmpdir(), "photo-fill-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const file = "apps/photocraft-web/agent-native.js";
-  for (const patch of ["001-native.patch", "002-ai-fill.patch"]) {
+  for (const patch of [
+    "001-native.patch",
+    "002-ai-fill.patch",
+    "005-save-as-name.patch",
+  ]) {
     execFileSync(
       "git",
       [
@@ -94,9 +98,9 @@ function editor(t, { connected = true, startError } = {}) {
     messages,
     downloads,
     revoked,
-    downloaded: (url) =>
+    downloaded: (url, name) =>
       listeners["agentNative.download"]({
-        detail: { url, state: "completed" },
+        detail: { url, state: "completed", ...(name && { name }) },
       }),
   };
 }
@@ -113,6 +117,20 @@ test("a document save waits for a download only when a host can report it", (t) 
   assert.equal(hosted.api.saveResult(), "");
   hosted.downloaded(hosted.downloads[0]);
   assert.equal(hosted.api.saveResult(), "completed");
+});
+
+test("a save reports the name chosen in the save dialog, and only for that save", (t) => {
+  const e = editor(t);
+  for (const [chosen, reported] of [
+    ["renamed.psd", "renamed.psd"],
+    [undefined, ""],
+    ["../renamed.psd", ""],
+  ]) {
+    e.api.saveDocument("a.psd", Uint8Array.of(1));
+    e.downloaded(e.downloads.at(-1), chosen);
+    assert.equal(e.api.saveResult(), "completed");
+    assert.equal(e.api.savedName(), reported);
+  }
 });
 
 test("a second save fails while one is pending, without replacing it", (t) => {

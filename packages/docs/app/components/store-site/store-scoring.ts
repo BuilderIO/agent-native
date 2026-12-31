@@ -777,11 +777,6 @@ export const retimings = {
     textKey: "speed.retimingMonth",
     note: "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
   },
-  painting: {
-    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
-    textKey: "speed.retimingPainting",
-    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
-  },
   slides: {
     apps: ["Pitch", "Open Slide", "DeckCraft"],
     textKey: "speed.retimingSlides",

@@ -4633,8 +4633,6 @@ const zhCN = {
     retimingTest: "我们正在重新测试这组对比，因此这些速度评级可能会变化。",
     retimingMonth:
       "我们正在重新测量这两款日历切换月份的时间。速度评级没有变化。",
-    retimingPainting:
-      "我们正在重新测试 ArmorPaint 与 TextureCraft 的速度，因此该测试得出的速度评级可能会改变。",
     retimingSlides:
       "我们正在重新测量这三款幻灯片应用打开文稿、替换图片和导出 PDF 的时间，因此速度评级可能会变化。",
     mailAppsTimed:
