@@ -397,8 +397,8 @@
       "t": "GitHub, 2026, en Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "e1b00ba4453b",
-      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
+      "h": "ca83ad77d984",
+      "t": "**En nuestra prueba del 30 de diciembre, una compilación anterior de la edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames. **Los resultados y la nota de EffectCraft solo valen para esa compilación.**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -409,8 +409,8 @@
       "t": "HyperFrames convierte una página web en un vídeo que puedes actualizar con nuevas palabras o cifras. **Puede que necesites la línea de comandos para exportarlo.**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "43e3938b8024",
-      "t": "Cinco rondas para abrir el proyecto y guardar un fotograma, cuatro para vídeo H.264 y tres para ProRes y el proyecto grande · Mac · 30 de diciembre de 2026"
+      "h": "c8574618afe6",
+      "t": "Cinco rondas para abrir el proyecto y guardar un fotograma, cuatro para vídeo H.264 y tres para ProRes y el proyecto grande · Mac · 30 de diciembre de 2026 · EffectCraft de Desktop 0.2.2425"
     }
   }
 }

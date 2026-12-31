@@ -397,8 +397,8 @@
       "t": "GitHub，2026，关于 Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "e1b00ba4453b",
-      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -409,8 +409,8 @@
       "t": "HyperFrames 可以将网页变成随时用新文字或数据更新的视频。**导出时你可能需要使用命令行。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "43e3938b8024",
-      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
     }
   }
 }
