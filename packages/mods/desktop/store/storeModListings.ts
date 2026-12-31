@@ -120,7 +120,8 @@ export const openWhisprToolListings = [
   },
 ] as const;
 
-export const nativeToolListings = [
+// Kept for the settings and launch order of existing offline installations only.
+export const bloodBrowserLayouts = [
   {
     appId: "blood-browser",
     id: "chrome",
@@ -137,6 +138,9 @@ export const nativeToolListings = [
       "Testing only. Group tabs into spaces and compare pages offline.",
     ),
   },
+] as const;
+
+export const nativeToolListings = [
   ...anarlogToolListings,
   ...hexToolListings,
   ...handyToolListings,
