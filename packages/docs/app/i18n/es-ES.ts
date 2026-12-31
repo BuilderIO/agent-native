@@ -4946,8 +4946,6 @@ const esES = {
       "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
     retimingTest:
       "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar.",
-    retimingCopies:
-      "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar. Los tiempos de copia se están repitiendo porque no podemos confirmar que todas fueran copias.",
     retimingMonth:
       "Estamos volviendo a cronometrar cómo cambian de mes estos dos calendarios. Las notas de velocidad no han cambiado.",
     retimingPainting:

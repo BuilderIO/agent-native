@@ -130,18 +130,18 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   assert(guide && review);
   const comparison = guideScores(guide);
   const page = reviewReport(review);
+  // oracle-change: The December 30 test, all three apps in one session, replaces the December 24 to 27 one.
   for (const scores of [comparison.originalScores, page.originalScores]) {
-    expect(scores.performance).toBeCloseTo(50.01, 2);
-    expect(scores.performanceRange?.[0]).toBeCloseTo(49.11, 2);
-    expect(scores.performanceRange?.[1]).toBeCloseTo(54.48, 2);
+    expect(scores.performance).toBeCloseTo(54.43, 2);
+    expect(scores.performanceRange).toBeUndefined();
   }
   const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
   for (const scores of [rusty, page.score]) {
-    expect(scores?.performance).toBeCloseTo(70.33, 2);
+    expect(scores?.performance).toBeCloseTo(71.88, 2);
     expect(scores?.performanceRange).toBeUndefined();
   }
   const mu = comparison.rows.find((row) => row.id === "mucommander");
-  expect(mu?.performance).toBeCloseTo(31.66, 2);
+  expect(mu?.performance).toBeCloseTo(37.12, 2);
   expect(mu?.performanceRange).toBeUndefined();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
   expect(
@@ -149,7 +149,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
-    [7, 7, 7],
+    [5, 5, 5],
   ]);
 });
 
