@@ -7,7 +7,7 @@ const loomRecordingNote =
   "Clips is ours. We compared the two online services. Both start times include each app’s countdown. Cap’s grade covers recording, compared with Loom. Leaving out round one, Loom would get a C (74.6) instead of a B.";
 
 const summary =
-  "**Cap was much faster than Clips, our own app, at all three editing jobs.** It was about eight times as fast at both exports, and about three times as fast at importing a two-minute video, which Clips also uploads. In all five rounds Clips started playing the import, then jumped back to the start. In four it loaded again and played; in the fifth it hadn’t resumed when we stopped recording. One of its 11 timed uploads failed. At the export settings we used, Clips’ files were about a third of the size; Cap exported from its command line.";
+  "**Cap was much faster than Clips, our own app, at all three editing jobs.** It was about eight times as fast at both exports, and about three times as fast at importing a two-minute video, which Clips also uploads. In all five rounds Clips started playing the import, then jumped back to the start. In four it loaded again and played; in the fifth it hadn’t resumed when we stopped recording. One of its 11 timed uploads failed.";
 export const videoPerformance = {
   summary,
   scope: "Median of five runs per job · Mac · December 30, 2026",
@@ -33,7 +33,7 @@ export const videoTrial = {
     Loom: loomRecordingNote,
     Cap: "Cap used its own command line for both exports.",
     "Agent-Native Clips":
-      "At the export settings we used, Clips’ files were about a third of the size; Cap exported from its command line. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
+      "In our December 30 test, on that Clips build and those test videos, Clips’ exported files were about a third of the size of Cap’s. That is not true of the newer build: in a December 31 retest, after cutting the first five seconds, Clips’ file was 13.2 MB and Cap’s was 11.9 MB. Clips’ picture was also closer to the original in a one-round check. An unedited video now downloads from Clips as the original file, without being re-encoded, while Cap makes a new one. Cap exported from its command line in both tests. This comparison covers editing and exporting with Clips and Cap. The main table compares recording with Clips and Loom.",
   },
   images: [],
   runs: [

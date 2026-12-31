@@ -4,12 +4,25 @@ Median of five runs per job · Mac · December 30, 2026
 
 Cap was much faster than Clips, our own app, at all three jobs. In all five rounds Clips started playing the import, then jumped back to 0:00. In four it loaded again and played; in the fifth it had not resumed when we stopped recording.
 
+## December 31: the file-size result no longer holds
+
+Clips is our own app. The file sizes below from December 30 apply to that build and those test videos only. On December 31 we repeated the two export jobs with the same test videos and the same Cap command-line flags, on another M4 Mac with 16 GB of memory and macOS 27.3, with Cap 0.7.1 and Clips build `7acab0a08f2`, which includes changes made after this test. Sizes were the same in all five rounds.
+
+| Output                         | Clips, bytes | Cap, bytes |
+| ------------------------------ | -----------: | ---------: |
+| Cut first 5 s, export 15 s     |   13,246,050 | 11,854,242 |
+| Unedited 20 s, saved as an MP4 |    6,680,898 | 15,699,607 |
+
+For the trimmed video, SSIM against the source, measured on round 1, was 0.998 for Clips and 0.970 for Cap. For the unedited video Clips did not export anything: it downloaded the original file, byte for byte, while Cap re-encoded it. That size is not an export result.
+
+Times and grades from the December 31 editing test are not published yet. The results below are the December 30 test.
+
 ## What was tested
 
 - Mac: M4, 16 GB, macOS 27.3.1. Both apps in one session.
 - Cap 0.7.1, first-launch defaults. Cap exported from its command line with `--fps 30 --resolution 1280x720`. Without those flags it wrote 1920x1080 at 60 fps.
 - Hosted Clips at clips.agent-native.com in Chrome 159, build `701c20a00b7717933e99a0dde9fbde70f0cd38ab` (client manifest `9ad75562`), the same from start to end. Clips exported from its own window with Export MP4. Getting Clips from the Store opens this hosted app. We signed in with a test account in Chrome, and turned on the Video editing Labs setting. The redirect to the beta site, which applies only to @builder.io accounts, was off.
-- The recording test that gives the page its speed grade ran earlier the same day on build `9b0fb49d3bc` (client manifest `dfb34cf3`). The recording test noted only the manifest; deploy history shows `9b0fb49d3bc` was the only build Clips production served from December 29 to 13:16 PT on December 30. It is being repeated on the current build.
+- The recording test that gives the page its speed grade ran earlier the same day on build `9b0fb49d3bc` (client manifest `dfb34cf3`). The recording test noted only the manifest; deploy history shows `9b0fb49d3bc` was the only build Clips production served from December 29 to 13:16 PT on December 30. It was repeated on December 31; see [recording.md](recording.md).
 - Network: about 740 to 850 Mbps up and 640 to 800 Mbps down.
 - Footage: our own synthetic 720p 30 fps files, a 120 s import file and 20 s export files.
 - Five rounds. Both apps restarted before each round. Cap went first in rounds 1, 3 and 5.

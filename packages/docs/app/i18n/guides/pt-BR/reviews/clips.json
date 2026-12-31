@@ -409,8 +409,8 @@
       "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "70887480b401",
-      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou. Com os ajustes de exportação que usamos, os arquivos do Clips ficaram com cerca de um terço do tamanho dos do Cap; o Cap exportou pela linha de comando."
+      "h": "522ce1b393d8",
+      "t": "**O Cap foi muito mais rápido que o Clips, o nosso próprio app, nas três tarefas de edição.** Foi cerca de oito vezes mais rápido nas duas exportações e cerca de três vezes mais rápido ao importar um vídeo de dois minutos, que o Clips também envia. Nas cinco rodadas, o Clips começou a reproduzir o vídeo importado e depois voltou para o início. Em quatro ele recarregou e reproduziu; na quinta, não tinha retomado quando paramos de gravar. Um dos 11 envios cronometrados falhou."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

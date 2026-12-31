@@ -533,8 +533,8 @@
       "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
     },
     "orig:loom:perf.summary": {
-      "h": "70887480b401",
-      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl. Mit den von uns verwendeten Exporteinstellungen waren die Dateien von Clips etwa ein Drittel so groß wie die von Cap; Cap exportierte über seine Befehlszeile."
+      "h": "522ce1b393d8",
+      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl."
     },
     "orig:loom:perf.scope": {
       "h": "1a1cd8233130",
@@ -553,8 +553,8 @@
       "t": "Median aus fünf Durchläufen pro Aufgabe · Mac · 30. Dezember 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "70887480b401",
-      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl. Mit den von uns verwendeten Exporteinstellungen waren die Dateien von Clips etwa ein Drittel so groß wie die von Cap; Cap exportierte über seine Befehlszeile."
+      "h": "522ce1b393d8",
+      "t": "**Cap war bei allen drei Bearbeitungsaufgaben deutlich schneller als Clips, unsere eigene App.** Bei beiden Exporten war Cap etwa achtmal so schnell und beim Import eines zweiminütigen Videos, das Clips dabei auch hochlädt, etwa dreimal so schnell. In allen fünf Runden begann Clips mit der Wiedergabe des Imports und sprang dann an den Anfang zurück. In vier Runden lud es neu und spielte ab; in der fünften hatte es noch nicht weitergespielt, als wir die Aufnahme beendeten. Einer der 11 gemessenen Uploads schlug fehl."
     },
     "cmp:loom:trial.method": {
       "h": "ac2d053ec206",
@@ -573,8 +573,8 @@
       "t": "Cap verwendete für beide Exporte die eigene Befehlszeile."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "6dc470cacf26",
-      "t": "Mit den von uns verwendeten Exporteinstellungen waren die Dateien von Clips etwa ein Drittel so groß wie die von Cap; Cap exportierte über seine Befehlszeile. Dieser Vergleich umfasst das Bearbeiten und Exportieren mit Clips und Cap. Die Haupttabelle vergleicht das Aufnehmen mit Clips und Loom."
+      "h": "2ce980d0194c",
+      "t": "In unserem Test vom 30. Dezember, mit jenem Clips-Build und jenen Testvideos, waren die exportierten Dateien von Clips etwa ein Drittel so groß wie die von Cap. Für den neueren Build gilt das nicht: In einem erneuten Test am 31. Dezember war die Datei von Clips nach dem Wegschneiden der ersten fünf Sekunden 13,2 MB groß und die von Cap 11,9 MB. Das Bild von Clips lag außerdem näher am Original, in der einen Runde, die wir gemessen haben. Ein unbearbeitetes Video wird aus Clips jetzt als Originaldatei heruntergeladen, ohne neu kodiert zu werden, während Cap eine neue Datei erstellt. Cap exportierte in beiden Tests über seine Befehlszeile. Dieser Vergleich umfasst das Bearbeiten und Exportieren mit Clips und Cap. Die Haupttabelle vergleicht das Aufnehmen mit Clips und Loom."
     },
     "cmp:loom:add[0].summary": {
       "h": "791c9a7cce9a",
