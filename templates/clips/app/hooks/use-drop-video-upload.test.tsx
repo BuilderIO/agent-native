@@ -55,6 +55,8 @@ vi.mock("@/lib/thumbnail-capture", () => ({
 }));
 vi.mock("@/lib/upload-request", () => ({
   uploadChunkRequest: (...args: unknown[]) => mocks.uploadChunkRequest(...args),
+  uploadChunkRequestWithRetry: (...args: unknown[]) =>
+    mocks.uploadChunkRequest(...args),
 }));
 vi.mock("@/lib/video-metadata", () => ({
   probeVideoMetadata: (...args: unknown[]) => mocks.probeVideoMetadata(...args),

@@ -82,10 +82,6 @@ import {
   macPermissionGuidanceFor,
 } from "@/lib/capture-permissions";
 import {
-  INTAKE_CREATE_RETRY_DELAYS_MS,
-  shouldRetryIntakeCreateResponse,
-} from "@/lib/clip-intake-create-retry";
-import {
   COMPRESS_THRESHOLD_BYTES,
   COMPRESSION_ENABLED,
   MAX_UPLOAD_BYTES,
@@ -135,7 +131,11 @@ import {
 } from "@/lib/recording-visibility";
 import { reportFailedFetchWrite } from "@/lib/report-failed-fetch-write";
 import { uploadVideoBlobThumbnail } from "@/lib/thumbnail-capture";
-import { postUploadAbort, uploadChunkRequest } from "@/lib/upload-request";
+import {
+  createRecordingRequest,
+  postUploadAbort,
+  uploadChunkRequestWithRetry,
+} from "@/lib/upload-request";
 import {
   abandonUploadTarget,
   hostedUploadLimits,
@@ -848,59 +848,6 @@ const RECORDING_INTERRUPTED_REASON =
 
 const abandonRecordingStart = (id: string) =>
   callAction("abandon-recording-start", { id });
-
-async function createRecordingRequest(
-  url: string,
-  body: Record<string, unknown>,
-  signal?: AbortSignal,
-): Promise<Response> {
-  const isIntakeRequest =
-    typeof body.intakeId === "string" && typeof body.intakeToken === "string";
-  const request = () =>
-    fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal,
-    });
-
-  for (let attempt = 0; ; attempt += 1) {
-    let response: Response;
-    try {
-      response = await request();
-    } catch (error) {
-      if (
-        !isIntakeRequest ||
-        signal?.aborted ||
-        attempt >= INTAKE_CREATE_RETRY_DELAYS_MS.length
-      ) {
-        throw error;
-      }
-      await new Promise((resolve) =>
-        window.setTimeout(
-          resolve,
-          INTAKE_CREATE_RETRY_DELAYS_MS[attempt] ?? 2_000,
-        ),
-      );
-      continue;
-    }
-
-    if (
-      !isIntakeRequest ||
-      !(await shouldRetryIntakeCreateResponse(response)) ||
-      attempt >= INTAKE_CREATE_RETRY_DELAYS_MS.length
-    ) {
-      return response;
-    }
-
-    await new Promise((resolve) =>
-      window.setTimeout(
-        resolve,
-        INTAKE_CREATE_RETRY_DELAYS_MS[attempt] ?? 2_000,
-      ),
-    );
-  }
-}
 
 /** Where the recording lives now: the persisted copy, or only this tab. */
 function localCopyNote(t: ReturnType<typeof useT>, memoryOnly: boolean) {
@@ -2285,6 +2232,12 @@ export default function RecordRoute() {
               }
             : recordingPayload,
           abort.signal,
+          intake
+            ? undefined
+            : {
+                newId: newRecordingId,
+                dropRow: abandonRecordingStart,
+              },
         );
         if (!res.ok) {
           if (res.status === 401 || res.status === 403) {
@@ -2394,7 +2347,7 @@ export default function RecordRoute() {
 
             let chunkRes: Response;
             try {
-              chunkRes = await uploadChunkRequest({
+              chunkRes = await uploadChunkRequestWithRetry({
                 url,
                 contentType: uploadMimeType,
                 body: await slice.arrayBuffer(),
@@ -2477,10 +2430,11 @@ export default function RecordRoute() {
         const { index, slice, url } = finalChunkDesc;
         let chunkRes: Response | null = null;
         try {
-          chunkRes = await uploadChunkRequest({
+          chunkRes = await uploadChunkRequestWithRetry({
             url,
             contentType: uploadMimeType,
             body: await slice.arrayBuffer(),
+            isFinal: true,
             signal: abort.signal,
           });
         } catch (err) {
@@ -2641,6 +2595,7 @@ export default function RecordRoute() {
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
+              keepalive: true,
               body: JSON.stringify({
                 reason: message,
                 ...uploadAbortMetadata(err),

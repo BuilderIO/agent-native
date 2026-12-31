@@ -104,6 +104,8 @@ vi.mock("@/lib/upload-request", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/upload-request")>()),
   uploadChunkRequest: async () =>
     new Response("{}", { headers: { "content-type": "application/json" } }),
+  uploadChunkRequestWithRetry: async () =>
+    new Response("{}", { headers: { "content-type": "application/json" } }),
 }));
 
 vi.mock("@/lib/countdown-audio-cue", () => ({
