@@ -6,6 +6,7 @@ import {
   completeFigImport,
   convertDecodedFigToEditableHtml,
   inspectDecodedFig,
+  MAX_FIG_FILE_FRAME_HTML_BYTES,
   renderFigImport,
 } from "./fig-to-frames.js";
 
@@ -106,6 +107,37 @@ describe("single-pass .fig render", () => {
       }),
     ).rejects.toThrow(/too complex/);
     expect(cleanup).toHaveBeenCalledOnce();
+  });
+
+  it("imports a 10 MB frame instead of skipping it", () => {
+    const text = Array.from({ length: 3 }, () => "x".repeat(3_500_000));
+    const decoded = decodedFig([frame(3, "Detailed screen", 0)], []);
+    decoded.document.nodeChanges.push(
+      ...text.map((characters, index) => ({
+        guid: { sessionID: 1, localID: 4 + index },
+        parentIndex: {
+          guid: { sessionID: 1, localID: 3 },
+          position: `${index}`,
+        },
+        type: "TEXT",
+        name: `Detailed content ${index}`,
+        size: { x: 320, y: 200 },
+        transform: { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 },
+        textData: { characters },
+      })),
+    );
+
+    const result = renderFigImport(decoded, {
+      maxFrameHtmlBytes: MAX_FIG_FILE_FRAME_HTML_BYTES,
+    });
+
+    expect(result.frames.map((entry) => entry.frameName)).toEqual([
+      "Detailed screen",
+    ]);
+    expect(
+      text.every((content) => result.frames[0]?.html.includes(content)),
+    ).toBe(true);
+    expect(result.skippedFrames).toEqual([]);
   });
 
   it("skips only the frame its real URLs push over the limit and keeps the rest", async () => {

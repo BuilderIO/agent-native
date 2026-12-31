@@ -4,7 +4,7 @@ import { BROWSER_FIG_LIMITS } from "../../shared/fig-file-limits.js";
 import {
   assertEmbeddedImageBudget,
   inspectDecodedFig,
-  MAX_FIG_FRAME_HTML_BYTES,
+  MAX_FIG_FILE_FRAME_HTML_BYTES,
   renderFigImport,
   type FigImportSummary,
   type RenderedFigImport,
@@ -52,7 +52,7 @@ export function createFigImportSession(): FigImportSession {
             ? decoded
             : { ...decoded, images },
           {
-            maxFrameHtmlBytes: MAX_FIG_FRAME_HTML_BYTES,
+            maxFrameHtmlBytes: MAX_FIG_FILE_FRAME_HTML_BYTES,
             selection,
             limits: BROWSER_FIG_LIMITS,
           },

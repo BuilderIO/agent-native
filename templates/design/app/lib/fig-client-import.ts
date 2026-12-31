@@ -4,6 +4,7 @@ import { bytesToBase64, utf8ByteLength } from "../../shared/fig-bytes.js";
 import { BROWSER_FIG_LIMITS } from "../../shared/fig-file-limits.js";
 import {
   completeFigImport,
+  MAX_FIG_FILE_FRAME_HTML_BYTES,
   MAX_FIG_FRAME_HTML_BYTES,
   yieldToEventLoop,
   type FigFileImportResult,
@@ -22,6 +23,7 @@ import {
   MAX_CLIENT_IMAGE_BYTES,
   type RenderedBrowserFigImport,
 } from "./fig-import-worker-session";
+import { gzipBase64 } from "./gzip-base64.js";
 
 export { MAX_CLIENT_FIG_BYTES, MAX_CLIENT_IMAGE_BYTES };
 
@@ -174,6 +176,12 @@ async function callWithOneRetry<T>(
   }
 }
 
+async function encodeOversizedFrame<T extends { content: string }>(frame: T) {
+  if (utf8ByteLength(frame.content) <= MAX_FIG_FRAME_HTML_BYTES) return frame;
+  const { content, ...rest } = frame;
+  return { ...rest, contentGzipBase64: await gzipBase64(content) };
+}
+
 async function packSaveBatches<T>(frames: T[]): Promise<T[][]> {
   const batches: T[][] = [];
   let batch: T[] = [];
@@ -278,7 +286,7 @@ export function completeFigInBrowser(
     originalName,
     ownerEmail: "",
     normalizeHtml: (content: string) => content,
-    maxFrameHtmlBytes: MAX_FIG_FRAME_HTML_BYTES,
+    maxFrameHtmlBytes: MAX_FIG_FILE_FRAME_HTML_BYTES,
     limits: BROWSER_FIG_LIMITS,
     uploader,
   });
@@ -363,7 +371,7 @@ export async function importFigInBrowser(
         {
           designId,
           sourceType: "fig-frame",
-          frames: batch,
+          frames: await Promise.all(batch.map(encodeOversizedFrame)),
           clientImportBatchId: importId,
           clientImportFinalBatch: batchIndex === batches.length - 1,
         },

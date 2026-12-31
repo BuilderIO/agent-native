@@ -1,3 +1,5 @@
+import { gzipSync } from "node:zlib";
+
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const localDb = vi.hoisted(() => ({
@@ -306,6 +308,35 @@ describe("import-design-source fig-frame batches", () => {
       context,
     );
     expect(again.deletedFileIds).toEqual([]);
+  });
+
+  it("decompresses and saves a bounded 10 MB .fig frame", async () => {
+    const body = "x".repeat(10 * 1024 * 1024);
+    const content = `<main>${body}</main>`;
+    const result = await importDesignSource.run(
+      {
+        designId: "design-1",
+        sourceType: "fig-frame",
+        clientImportBatchId: "run-large",
+        frames: [
+          {
+            contentGzipBase64: gzipSync(Buffer.from(content)).toString(
+              "base64",
+            ),
+            clientImportId: "run-large:frame:0",
+          },
+        ],
+      },
+      context,
+    );
+    const saved = await localDb.pglite!.query(
+      "SELECT content FROM design_files WHERE id = $1",
+      [result.files[0]!.id],
+    );
+
+    expect(result.files).toHaveLength(1);
+    expect(saved.rows[0]?.content).toContain(body);
+    expect(saved.rows[0]?.content).toContain("</main>");
   });
 
   it("keeps the single-frame agent input working", async () => {

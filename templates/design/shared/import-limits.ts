@@ -1,2 +1,3 @@
 /** The largest frame of HTML `import-design-source` accepts, in bytes. */
 export const MAX_FIG_FRAME_HTML_BYTES = 2 * 1024 * 1024;
+export const MAX_FIG_FILE_FRAME_HTML_BYTES = 12 * 1024 * 1024;
