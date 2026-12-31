@@ -174,8 +174,8 @@
       "t": "Yogurt 的要求"
     },
     "alt:granola:app:anarlog.intro": {
-      "h": "cbfddc13187e",
-      "t": "Anarlog 把你自己的笔记、摘要和转录并排放在一起。**它适合想选择哪个 AI 读自己会议的人。** 它以前叫 Hyprnote。"
+      "h": "20afc1008f31",
+      "t": "Anarlog 将笔记显示在转写稿旁边。**你可以一次更正整场会议中的某个姓名。** 它原名 Hyprnote。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
       "h": "b99daa44f48f",
@@ -198,8 +198,8 @@
       "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
-      "h": "b7d7d15449a2",
-      "t": "Anarlog 让你最多控制 AI 读取什么，但**摘要好坏取决于你设置的模型**。用其指南建议的模型时，我们的三份摘要没有一份可以直接发送。改了一个设置后，不同的模型让每一项工作的负责人都正确了一次。"
+      "h": "f1da0f944aa0",
+      "t": "**我们在 Linux 上试用了两种摘要模型。** 两者生成的摘要都需要先核对才能发送。"
     },
     "alt:granola:app:anarlog.rev.good[0]": {
       "h": "832328653d14",
@@ -222,12 +222,12 @@
       "t": "**摘要取决于你设置的模型。** 使用其指南建议的 Llama 3.2 时，我们的三份摘要没有一份可以直接发送。"
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
-      "h": "f7ddda37873c",
-      "t": "**免费设置可能返回空结果。** Ollama 中的 Qwen 3.5 4B 三次都没有给我们摘要，因为文本在 Ollama 的标准长度限制处被截断。把 OLLAMA_CONTEXT_LENGTH 设置提高到 16384 后，三次都给出了摘要。每一份每项工作的负责人都对，并有几个编造的细节。"
+      "h": "122526a4263a",
+      "t": "**在 Linux 上用 Ollama 运行 Qwen 3.5 4B 时，需要更长的上下文。** 将上限提高到 16,384 后，它在三次通话中都正确识别了每项任务的负责人，但也添加了没人说过的细节。"
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "3b918293a1ea",
-      "t": "**免费的私密摘要需要一些设置。** 你要安装第二个程序，例如 Ollama，或使用你自己的 AI 账户。托管 AI 需要每月 $14 的 Pro。"
+      "h": "9b565027a413",
+      "t": "**在 Mac 上点击“获取”安装的是另一个版本。** Anarlog 2.0.23 会阻止连接到本地模型服务器。我们测试的 Mac 需要先下载才能使用 Apple Speech。我们未能验证转写功能，也未能在本地生成摘要。"
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "2c1c696e3e96",
@@ -250,8 +250,8 @@
       "t": "Anarlog 中哪些是免费的？"
     },
     "alt:granola:app:anarlog.rev.qa[0].a": {
-      "h": "3ebd69b7d2e0",
-      "t": "**录音、笔记和你自己设置的 AI。** Pro 每月 $14 或每年 $140，增加托管 AI、同步、共享，以及 Google 和 Outlook 日历。"
+      "h": "05233c25d682",
+      "t": "**无需账号即可录音和记笔记。** Anarlog 官方应用的 Pro 订阅提供云端 AI，每月 14 美元或每年 140 美元。"
     },
     "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
       "h": "01a3462948db",
@@ -434,12 +434,12 @@
       "t": "在官方网站查看 Granola"
     },
     "cmp:granola:gridIntro": {
-      "h": "94b2b08cbe9b",
-      "t": "**三款免费应用都可以在你自己的电脑上写摘要**，这是 Granola 做不到的。如果你用手机记笔记，或希望摘要围绕你打的字构建，Granola 仍然领先。"
+      "h": "f82fd03f56a8",
+      "t": "**Meetily 和 Yogurt 可以在 Mac 上生成摘要。** 我们也用 Linux 版 Anarlog 在本地生成了摘要，但未能用通过“获取”安装的 Mac 版生成本地摘要。Granola 在线生成摘要。"
     },
     "cmp:granola:takeaway": {
-      "h": "9cde500060d6",
-      "t": "**如果你主要需要知道谁在何时完成什么，就从 Meetily 开始。**它的第一次摘要每次都把每项工作和截止日期写对，而且不需要账号或第二个程序。它也加了一些没人说过的细节。\n\n**如果你想看到谁说了什么，就选 Yogurt**，可以上传旧录音，或带入你的 Granola 历史记录。分级不考虑每个应用跟进通话的程度，而且它的三次实况摘要里有两次把人物或日期写错了。\n\n**如果你已经在运行自己的 AI，就选 Anarlog**，并想自己修正转写。\n\n**如果你用手机记笔记就继续用 Granola**，或与团队共享笔记。这三个应用里没有一个的手机应用安装起来同样容易。"
+      "h": "1fe64b389763",
+      "t": "**如果你主要需要知道谁在何时完成什么，就从 Meetily 开始。**它的第一次摘要每次都把每项工作和截止日期写对，而且不需要账号或第二个程序。它也加了一些没人说过的细节。\n\n**如果你想看到谁说了什么，就选 Yogurt**，可以上传旧录音，或带入你的 Granola 历史记录。分级不考虑每个应用跟进通话的程度，而且它的三次实况摘要里有两次把人物或日期写错了。\n\n**要编辑现有转写稿，请选 Anarlog。** 要在 Mac 上本地生成摘要，可以试试 Meetily 或 Yogurt。\n\n**如果你用手机记笔记就继续用 Granola**，或与团队共享笔记。这三个应用里没有一个的手机应用安装起来同样容易。"
     },
     "cmp:granola:method": {
       "h": "54d2a55fc787",
@@ -458,8 +458,8 @@
       "t": "Granola 和 Yogurt 能从 Zoom、Teams 和 Google Meet 获取名字。否则 Granola 显示 Me 和 Them，Yogurt 把另一方标为 Them。在 Linux 上，Anarlog 把我们的两位发言人标为 You 和 Speaker 1，你可以为他们安上名字。在 Meetily 中这属于付费 Pro。"
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "f577ae2990f3",
-      "t": "Meetily 和 Yogurt 会下载模型为你写摘要。Anarlog 需要你设置独立程序，例如 Ollama 或 LM Studio，或在受支持的 Mac 上使用 Apple Intelligence。Granola 的摘要在线写出。"
+      "h": "ac365e3284b7",
+      "t": "Meetily 和 Yogurt 会下载模型。我们在 Linux 上搭配 Ollama 使用了 Anarlog。通过“获取”安装的 Mac 版 (2.0.23) 会阻止连接到 Ollama 和 LM Studio。Granola 在线生成摘要。"
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "36a88b221c42",
@@ -490,8 +490,8 @@
       "t": "Yogurt 支持导入 Granola 的 CSV 文件。Anarlog 检测到 Granola 应用后会显示导入选项。我们没有找到将 Granola 笔记导入 Meetily 的方法，也没有用 Granola 实际导出的文件测试 Yogurt 或 Anarlog。"
     },
     "cmp:granola:row:offline.note": {
-      "h": "56b6971630ee",
-      "t": "先下载模型。在 Anarlog 中，转录和摘要都要选本机模型，因为只设置其中一个仍会让另一个上网。"
+      "h": "44f2c01c3a18",
+      "t": "下载模型后，我们在 Linux 上离线转写了通话并生成摘要。在 Mac 上通过“获取”安装的 Anarlog 2.0.23 中，我们只验证了录音功能。"
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "这些免费应用会把我的会议保留在电脑上吗？"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "c20790405876",
-      "t": "**会的，如果摘要也由你电脑上的 AI 写出。** Meetily 和 Yogurt 会为你设置好。在 Anarlog 中，转录和摘要都要选你电脑上的模型。\n\n如果你在 Meetily 中选择在线 AI，它会发送转录的文本而不是声音。"
+      "h": "13e0531e0d7f",
+      "t": "**Meetily 和 Yogurt 可以在本地转写并生成摘要。** 我们也在 Linux 版 Anarlog 中验证了这两项功能。通过“获取”安装的 Mac 版会阻止连接到本地模型服务器。\n\n如果你在 Meetily 中选择在线 AI，它会发送转录的文本而不是声音。"
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",

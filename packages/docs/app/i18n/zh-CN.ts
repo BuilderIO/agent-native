@@ -1565,8 +1565,7 @@ const zhCN = {
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
 
-      anarlog:
-        "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上记录会议笔记并转录语音。",
+      anarlog: "录制会议并记笔记。",
       kdenlive: "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。",
       audacity: "清理并剪辑播客、访谈和旁白。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",

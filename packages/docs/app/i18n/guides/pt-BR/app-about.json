@@ -1713,20 +1713,20 @@
       "t": "Adicione legendas"
     },
     "app:anarlog:overview": {
-      "h": "eb4ff4145f9e",
-      "t": "Grave reuniões sem precisar de uma conta em um Mac com chip da Apple e macOS 26 ou posterior. Em Ajustes → Voz, escolha Apple Speech para transcrever a reunião enquanto faz anotações.\n\nPara concluir a configuração, permita o acesso ao microfone para captar sua voz, ao áudio do sistema para ouvir os outros participantes e à Acessibilidade para ler os controles da reunião e as mensagens visíveis do chat. Se a configuração travar, encerre o Anarlog e abra-o novamente.\n\nPara ditar em outros apps, é preciso ter o Anarlog Pro. Para os resumos, o Anarlog oferece o Pro ou o uso da sua própria chave de API. Você também pode configurar um modelo local em Ajustes → Inteligência. Não testamos os resumos com um modelo local."
+      "h": "5ff160fc82c5",
+      "t": "Grave sem conta em um Mac com chip da Apple e macOS 26 ou posterior. O botão Obter instala o Anarlog 2.0.23.\n\nPara concluir a configuração, permita o acesso ao microfone para captar sua voz, ao áudio do sistema para ouvir os outros participantes e à Acessibilidade para ler os controles da reunião e as mensagens visíveis do chat. Se a configuração travar, encerre o Anarlog e abra-o novamente.\n\nNo nosso Mac, o Apple Speech exigiu um download. Não conseguimos verificar a transcrição.\n\nA versão 2.0.23 da loja bloqueia conexões com servidores de modelos locais como Ollama e LM Studio. Não conseguimos gerar um resumo local. O aplicativo do desenvolvedor oferece o Pro ou sua própria chave de API para resumos. O ditado em outros apps exige o Pro."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
       "t": "Digite notas enquanto grava"
     },
     "app:anarlog:features.1": {
-      "h": "bc649e1cf2b3",
-      "t": "Leia a transcrição"
+      "h": "10da5852e506",
+      "t": "Reabrir uma gravação salva"
     },
     "app:anarlog:features.2": {
-      "h": "81455ea81bcd",
-      "t": "Copiar a transcrição para outro app"
+      "h": "d11c0d31900a",
+      "t": "Importar uma transcrição"
     }
   }
 }

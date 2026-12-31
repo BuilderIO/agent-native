@@ -15,11 +15,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   anarlog: {
     alternative: "Granola",
     overview:
-      "Record meetings without an account on an Apple silicon Mac running macOS 26 or later. Choose Apple Speech in Settings → Voice to transcribe as you take notes.\n\nTo finish setup, allow microphone access for your voice, system audio for other speakers and Accessibility for meeting controls and visible chat. If setup stalls, quit Anarlog and reopen it.\n\nDictation in other apps requires Anarlog Pro. For summaries, Anarlog offers Pro or your own API key. You can also set up a local model in Settings → Intelligence. We didn’t test local summaries.",
+      "Record without an account on an Apple silicon Mac with macOS 26 or later. Get installs Anarlog 2.0.23.\n\nTo finish setup, allow microphone access for your voice, system audio for other speakers and Accessibility for meeting controls and visible chat. If setup stalls, quit Anarlog and reopen it.\n\nOn our Mac, Apple Speech required a download. We couldn’t verify transcription.\n\nAnarlog 2.0.23 installed through Get blocks connections to local model servers such as Ollama and LM Studio. We couldn’t generate a local summary. The developer’s version offers summaries with Pro or your own API key. Dictation in other apps requires Pro.",
     features: [
       "Type notes as you record",
-      "Read the transcript",
-      "Copy the transcript into another app",
+      "Reopen a saved recording",
+      "Import a transcript",
     ],
   },
   yogurt: {

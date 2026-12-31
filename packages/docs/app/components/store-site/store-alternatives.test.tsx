@@ -1161,6 +1161,12 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
+      const version = storeApps.find((app) => app.id === "anarlog")?.version;
+      if (!version) throw new Error("Missing Anarlog Store version");
+      for (const output of [html, markdown ?? ""]) {
+        assert.include(output, version);
+        assert.include(output, "Apple Speech");
+      }
       // oracle-change: Anarlog now has a managed Apple silicon installer.
       assert.include(html, "/apps/store/anarlog/");
       assert.include(html, "/download/#store=app/anarlog");

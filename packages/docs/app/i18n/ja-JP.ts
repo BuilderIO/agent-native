@@ -1698,8 +1698,7 @@ const jaJP = {
       pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",
       presenton: "スライドの下書きを、手作業または好きな AI モデルで作れます。",
 
-      anarlog:
-        "macOS 26 以降を搭載した Apple シリコン Mac で会議メモを取り、音声を文字起こしします。",
+      anarlog: "会議を録音しながらメモを取れます。",
       kdenlive:
         "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。",
       audacity:

@@ -174,8 +174,8 @@
       "t": "Les exigences de Yogurt"
     },
     "alt:granola:app:anarlog.intro": {
-      "h": "cbfddc13187e",
-      "t": "Anarlog garde vos propres notes, le résumé et la transcription côte à côte. **Il convient aux personnes qui veulent choisir quelle IA lit leurs réunions.** Il s'appelait autrefois Hyprnote."
+      "h": "20afc1008f31",
+      "t": "Anarlog affiche vos notes à côté de la transcription. **Vous pouvez corriger un nom dans toute la réunion.** L’application s’appelait Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
       "h": "b99daa44f48f",
@@ -198,8 +198,8 @@
       "t": "La transcription d'Anarlog de l'appel inventé, avec chaque ligne marquée You ou Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
-      "h": "b7d7d15449a2",
-      "t": "Anarlog vous donne le plus de contrôle sur ce que l'IA lit, mais **le résumé ne vaut que par le modèle que vous configurez**. Aucun de nos trois résumés n'était prêt à être envoyé avec le modèle que son propre guide suggère. Un autre a donné la bonne personne pour chaque tâche une fois que nous avons changé un réglage."
+      "h": "f1da0f944aa0",
+      "t": "**Nous avons essayé deux modèles de résumé sous Linux.** Dans les deux cas, les résultats devaient être relus avant envoi."
     },
     "alt:granola:app:anarlog.rev.good[0]": {
       "h": "832328653d14",
@@ -222,12 +222,12 @@
       "t": "**Le résumé dépend du modèle que vous configurez.** Avec Llama 3.2, celui que son guide suggère, aucun de nos trois résumés n'était prêt à être envoyé."
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
-      "h": "f7ddda37873c",
-      "t": "**La configuration gratuite peut revenir vide.** Qwen 3.5 4B dans Ollama ne nous a donné aucun résumé en trois essais, parce que le texte était coupé à la limite de longueur standard d'Ollama. Élever le réglage OLLAMA_CONTEXT_LENGTH à 16384 nous en a donné un les trois fois. Chacun avait la bonne personne pour chaque tâche et quelques détails inventés."
+      "h": "122526a4263a",
+      "t": "**Sous Linux, Qwen 3.5 4B dans Ollama manquait de contexte.** Avec une limite portée à 16 384, il a attribué chaque tâche à la bonne personne lors des trois appels, mais a inventé des détails."
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "3b918293a1ea",
-      "t": "**Les résumés privés gratuits exigent une certaine configuration.** Vous installez un second programme, comme Ollama, ou utilisez votre propre compte IA. L'IA hébergée exige Pro à $14 par mois."
+      "h": "9b565027a413",
+      "t": "**Le Store installe une autre version sur Mac.** Anarlog 2.0.23 bloque les connexions aux serveurs de modèles locaux. Sur notre Mac, Apple Speech nécessitait un téléchargement. Nous n’avons pu ni vérifier la transcription ni générer de résumé local."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "2c1c696e3e96",
@@ -250,8 +250,8 @@
       "t": "Qu'est-ce qui est gratuit dans Anarlog ?"
     },
     "alt:granola:app:anarlog.rev.qa[0].a": {
-      "h": "3ebd69b7d2e0",
-      "t": "**L'enregistrement, les notes et l'IA que vous configurez vous-même.** Pro coûte $14 par mois ou $140 par an et ajoute l'IA hébergée, la synchronisation, le partage, et les calendriers Google et Outlook."
+      "h": "05233c25d682",
+      "t": "**Vous pouvez enregistrer et prendre des notes sans compte.** L’application de l’éditeur propose une IA en ligne avec Pro à 14 $ par mois ou 140 $ par an."
     },
     "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
       "h": "01a3462948db",
@@ -434,12 +434,12 @@
       "t": "Voir Granola sur son site"
     },
     "cmp:granola:gridIntro": {
-      "h": "94b2b08cbe9b",
-      "t": "**Les trois applications gratuites peuvent toutes écrire le résumé sur votre propre ordinateur**, ce que Granola ne peut pas faire. Granola reste devant si vous prenez des notes sur un téléphone ou voulez le résumé construit autour de ce que vous avez tapé."
+      "h": "f82fd03f56a8",
+      "t": "**Meetily et Yogurt peuvent rédiger les résumés sur votre Mac.** Nous avons aussi pu le faire en local avec Anarlog sous Linux, mais pas avec la version Mac du Store. Granola rédige les résumés en ligne."
     },
     "cmp:granola:takeaway": {
-      "h": "9cde500060d6",
-      "t": "**Commencez par Meetily si vous avez surtout besoin de savoir qui fait quoi et pour quand.** Son premier résumé avait chaque tâche et chaque échéance justes à chaque fois, et il ne nécessite ni compte ni second programme. Il a aussi ajouté des détails que personne n'avait dits.\n\n**Choisissez Yogurt si vous voulez voir qui a dit quoi**, charger d'anciens enregistrements ou importer votre historique Granola. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel, et deux de ses trois résumés en direct ont commis une erreur sur une personne ou une date.\n\n**Choisissez Anarlog si vous exécutez déjà votre propre IA** et voulez corriger la transcription vous-même.\n\n**Restez avec Granola si vous prenez des notes sur votre téléphone** ou les partagez avec une équipe. Aucune de ces trois applications n'a d'application téléphonique aussi facile à installer."
+      "h": "1fe64b389763",
+      "t": "**Commencez par Meetily si vous avez surtout besoin de savoir qui fait quoi et pour quand.** Son premier résumé avait chaque tâche et chaque échéance justes à chaque fois, et il ne nécessite ni compte ni second programme. Il a aussi ajouté des détails que personne n'avait dits.\n\n**Choisissez Yogurt si vous voulez voir qui a dit quoi**, charger d'anciens enregistrements ou importer votre historique Granola. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel, et deux de ses trois résumés en direct ont commis une erreur sur une personne ou une date.\n\n**Choisissez Anarlog pour modifier une transcription existante.** Pour les résumés locaux sur Mac, essayez Meetily ou Yogurt.\n\n**Restez avec Granola si vous prenez des notes sur votre téléphone** ou les partagez avec une équipe. Aucune de ces trois applications n'a d'application téléphonique aussi facile à installer."
     },
     "cmp:granola:method": {
       "h": "54d2a55fc787",
@@ -458,8 +458,8 @@
       "t": "Granola et Yogurt peuvent prendre des noms depuis Zoom, Teams et Google Meet. Sinon, Granola affiche Me et Them, et Yogurt marque l'autre côté comme Them. Sous Linux, Anarlog a marqué nos deux intervenants You et Speaker 1, et vous pouvez leur mettre des noms. Dans Meetily, ceci fait partie de Pro payant."
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "f577ae2990f3",
-      "t": "Meetily et Yogurt téléchargent un modèle qui l'écrit pour vous. Pour Anarlog, vous configurez un programme séparé comme Ollama ou LM Studio, ou utilisez Apple Intelligence sur un Mac pris en charge. Les résumés de Granola sont écrits en ligne."
+      "h": "ac365e3284b7",
+      "t": "Meetily et Yogurt téléchargent un modèle. Nous avons utilisé Ollama avec Anarlog sous Linux. La version Mac du Store (2.0.23) bloque les connexions à Ollama et LM Studio. Granola génère ses résumés en ligne."
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "36a88b221c42",
@@ -490,8 +490,8 @@
       "t": "Yogurt accepte les fichiers CSV de Granola. Anarlog propose l’importation lorsqu’il détecte l’application Granola. Nous n’avons trouvé aucun moyen d’importer les notes de Granola dans Meetily. Nous n’avons testé ni Yogurt ni Anarlog avec un véritable export de Granola."
     },
     "cmp:granola:row:offline.note": {
-      "h": "56b6971630ee",
-      "t": "Téléchargez d'abord les modèles. Dans Anarlog, vous choisissez un modèle sur votre propre ordinateur pour la transcription comme pour le résumé, car configurer un seul des deux envoie encore l'autre en ligne."
+      "h": "44f2c01c3a18",
+      "t": "Après avoir téléchargé les modèles, nous avons transcrit et résumé des appels hors ligne sous Linux. Avec Anarlog 2.0.23 du Store sur Mac, seul l’enregistrement a été vérifié."
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "Les applications gratuites gardent-elles mes réunions sur mon ordinateur ?"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "c20790405876",
-      "t": "**Oui, si une IA sur votre ordinateur écrit aussi le résumé.** Meetily et Yogurt configurent cela pour vous. Dans Anarlog, choisissez un modèle sur votre ordinateur pour la transcription comme pour le résumé.\n\nSi vous choisissez une IA en ligne dans Meetily, elle envoie le texte de la transcription mais pas le son."
+      "h": "13e0531e0d7f",
+      "t": "**Meetily et Yogurt peuvent transcrire et résumer en local.** Nous l’avons aussi vérifié avec Anarlog sous Linux. La version Mac du Store bloque les connexions aux serveurs de modèles locaux.\n\nSi vous choisissez une IA en ligne dans Meetily, elle envoie le texte de la transcription mais pas le son."
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",
