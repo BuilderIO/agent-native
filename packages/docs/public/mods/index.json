@@ -505,6 +505,10 @@
         {
           "file": "006-leave-warning.patch",
           "digest": "7cd3e759cabc16bfb4e36c8b7cb0f9715bf536497e50c641d767a67b6c02fb20"
+        },
+        {
+          "file": "007-keep-unsaved.patch",
+          "digest": "8bee51ae2f64d26e39fdc9a0b2ee3d04b41572b1cf4a248fdcf89b794e605140"
         }
       ]
     },
@@ -569,6 +573,10 @@
         {
           "file": "010-leave-warning.patch",
           "digest": "7d90642386684d51ef0251bb963b281553fd5465063eb2a4f99c66deff9d33cb"
+        },
+        {
+          "file": "011-keep-unsaved.patch",
+          "digest": "5cc90282678b996abbae2c280cc626746abdd11f38292dd017316f37e22129ea"
         }
       ]
     },
