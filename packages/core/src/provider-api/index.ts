@@ -2207,7 +2207,11 @@ export async function fetchProviderApiDocs(
     throw new Error(`Invalid docs URL: ${options.url}`);
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error(`Docs URL must use https: or http: (got ${url.protocol})`);
+    fail(`Docs URL must use https: or http: (got ${url.protocol})`, {
+      errorCode: "provider_docs_url_unsupported_scheme",
+      statusCode: 400,
+      details: { protocol: url.protocol },
+    });
   }
   if (await isBlockedExtensionUrlWithDns(url.href)) {
     throw new Error(`Blocked private/internal docs URL: ${url.href}`);
