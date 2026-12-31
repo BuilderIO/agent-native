@@ -161,7 +161,6 @@ if [[ -z "$trunk_version" ]]; then
       test -s "$dist/$asset"
     done
     grep -Fq 'lightcraft_web.js' "$dist/index.html"
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   else
     dist="$work/target/web/dist"
@@ -183,7 +182,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
@@ -191,7 +189,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == deckcraft ]]; then
     grep -Fq 'id="deckcraft_canvas"' "$dist/index.html"
@@ -199,7 +196,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == wordcraft ]]; then
     grep -Fq 'id="wordcraft_canvas"' "$dist/index.html"
@@ -207,7 +203,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == texturecraft ]]; then
     grep -Fq 'id="texturecraft_canvas"' "$dist/index.html"
@@ -215,7 +210,6 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == pdfcraft ]]; then
     grep -Fq 'id="pdfcraft"' "$dist/index.html"
@@ -231,7 +225,6 @@ else
       test -s "$dist/models/$model.LICENCE.txt"
     done
     test -s "$dist/models/ATTRIBUTION.txt"
-    cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' "$version" > "$dist/VERSION"
   elif [[ "$app" == mailcraft ]]; then
     grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
@@ -258,46 +251,13 @@ else
 fi
 test -s "$dist/index.html"
 for asset in "$dist"/*.wasm; do test -s "$asset"; done
-mkdir -p "$out/font-notices"
+mkdir -p "$out"
 cp -R "$dist/." "$out/"
-# PhotoCraft's WASM skips embedded craft fonts. Serve one Japanese fallback on demand
-# without copying the entire font checkout into every Desktop download.
-if [[ "$app" == photocraft ]]; then
-  font=fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf
-  mkdir -p "$out/${font%/*}"
-  license=${font%/*}/OFL.txt
-  cp "$CRAFT_FONTS_DIR/$font" "$out/$font"
-  cp "$CRAFT_FONTS_DIR/$license" "$out/$license"
-  (cd "$out" && sha256sum -c - <<EOF
-258d7156c165f2ff774b6efee637c22c3b950de0d8a10e501137061bc8085d01  $font
-e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc  $license
-EOF
-  )
-  # Web PhotoCraft defaults to Hans for shared Han characters such as 東京.
-  grep -F " | $font | " "$CRAFT_FONTS_DIR/fonts/manifest.txt" |
-    sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
-  grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
-fi
-if [[ "$app" == designcraft ]]; then
-  cp NOTICE LICENSE-* ASSETS.md "$out/"
-  cp ASSETS.md "$out/ATTRIBUTION.md"
-elif test -f ATTRIBUTION.md; then
-  cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
-else
-  cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
-fi
-if test -d licenses; then cp -R licenses "$out/"; fi
-if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
-  cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
-  (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
-elif [[ "$app" == notecraft ]]; then
-  cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
-  cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
-fi
-if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
-  mkdir -p "$out/i18n-notices"
-  cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
-fi
+node --input-type=module - "$mods/editorAssets.ts" "$app" "$out" "${CRAFT_FONTS_DIR:-}" "${CRAFT_I18N_DIR:-}" <<'JS'
+const [, , modulePath, app, out, fonts, i18n] = process.argv;
+const { finishEditorAssets } = await import(modulePath);
+await finishEditorAssets(app, process.cwd(), out, fonts, i18n);
+JS
 if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == texturecraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
