@@ -193,7 +193,7 @@ export const pitchLongDeckTrial: Trial = {
   platform: "mac",
   metric: "Editing a 465-slide deck",
   scope:
-    "A separate test · Three rounds of four jobs · Mac · December 27, 2026",
+    "An earlier test · Three rounds of four jobs · Mac · December 27, 2026",
   gradeNotes: {
     Pitch:
       "Pitch opened the deck fastest, and it was already imported. It took longer at the other three jobs.",
