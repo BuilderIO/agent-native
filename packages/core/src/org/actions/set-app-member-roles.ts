@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, defineActionErrors } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { requireOrgMember } from "../actions.js";
 import {
@@ -10,7 +10,10 @@ import {
 } from "../app-roles.js";
 import { isOrgMember } from "../membership.js";
 
+const errors = defineActionErrors("app_roles_not_found");
+
 export default defineAction({
+  errors,
   requiresSignedInBrowser: true,
   description:
     "Replace a member's assigned roles for one app. Only organization owners and admins may manage app roles.",
@@ -34,7 +37,12 @@ export default defineAction({
   run: async ({ appId, email, roles }, ctx) => {
     const caller = await requireOrgMember(ctx, true);
     const descriptor = getRegisteredAppRoles(appId);
-    if (!descriptor) throw new Error(`No app roles registered for ${appId}.`);
+    if (!descriptor)
+      errors.fail(
+        `No app roles registered for ${appId}.`,
+        "app_roles_not_found",
+        { statusCode: 404 },
+      );
     if (roles.some((role) => !descriptor.roles.includes(role)))
       throw new Error("The role list contains an undeclared role.");
     if (!(await isOrgMember(caller.orgId, email)))

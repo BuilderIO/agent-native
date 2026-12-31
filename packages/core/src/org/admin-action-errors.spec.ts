@@ -123,6 +123,37 @@ describe("admin-only action errors", () => {
     },
   );
 
+  it("returns an explicit app-role validation response when the app is not registered", async () => {
+    mocks.execute.mockResolvedValue({ rows: [{ role: "admin" }] });
+    const capture = vi.fn(() => "test-event");
+    const unregister = registerErrorCaptureProvider(
+      "unregistered-app-roles-test",
+      capture,
+    );
+    try {
+      expect(
+        await invoke("set-app-member-roles", setAppMemberRoles, {
+          appId: "mail",
+          email: member.userEmail,
+          roles: ["member"],
+        }),
+      ).toEqual({
+        status: 404,
+        body: {
+          error: "No app roles registered for mail.",
+          errorCode: "app_roles_not_found",
+        },
+      });
+      expect(lastEvent()).toMatchObject({
+        status: "error",
+        errorCode: "app_roles_not_found",
+      });
+      expect(capture).not.toHaveBeenCalled();
+    } finally {
+      unregister();
+    }
+  });
+
   it("returns the admin refusal over HTTP and does not capture it as an internal fault", async () => {
     const capture = vi.fn(() => "test-event");
     const unregister = registerErrorCaptureProvider(
