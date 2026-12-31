@@ -41,8 +41,8 @@
       "t": "**Agent-Native Mail 可以連接多個 Gmail 帳號，但一次只顯示一個。**電腦版 Gmail 同樣需要切換帳號，而 Gmail 手機應用程式已有「所有收件匣」檢視。**您會失去 Gmail 的手機應用程式，而且 Mail 只能在已開啟的分頁中離線使用。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
+      "h": "f64794edd1ae",
+      "t": "**如果你在電腦上需要在多個 Gmail 帳號之間切換，可以試試 Agent-Native Mail**，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",

@@ -224,7 +224,7 @@ export const superhuman: GuideData = {
     ],
   },
   gridIntro:
-    "Superhuman still owns the **fastest keyboard routine, follow-up reminders and built-in offline support** across Gmail, Microsoft 365 and mobile.\n\nAgent-Native Mail covers keyboard triage, split tabs, snooze, send later and AI summaries for Gmail in a browser, while Thunderbird adds free desktop offline mail and Microsoft 365 setup without a monthly fee.",
+    "Superhuman is still strong on its **keyboard routine, follow-up reminders and built-in offline support** across Gmail, Microsoft 365 and mobile.\n\nAgent-Native Mail covers keyboard triage, split tabs, snooze, send later and AI summaries for Gmail in a browser, while Thunderbird adds free desktop offline mail and Microsoft 365 setup without a monthly fee.",
   feedback: [
     {
       name: "Superhuman",

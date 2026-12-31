@@ -72,8 +72,7 @@ export const mail: AppGuide = {
             {
               status: "verified",
               text: "Signs in with Google",
-              source:
-                "https://mail.agent-native.com/",
+              source: "https://mail.agent-native.com/",
             },
             "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**.",
           ],
@@ -101,7 +100,7 @@ export const mail: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
+    "**Try Agent-Native Mail if you switch between several Gmail accounts on a computer** and want keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
     "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nOur own app’s source links open the hosted app, which asks you to sign in, or a screenshot of it from December 30, 2026. The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over. We didn’t test the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",

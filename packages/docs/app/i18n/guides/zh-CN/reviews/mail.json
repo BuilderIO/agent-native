@@ -41,8 +41,8 @@
       "t": "**Agent-Native Mail 可以连接多个 Gmail 账号，但一次只显示一个。**电脑版 Gmail 同样需要切换账号，而 Gmail 手机应用已经有“所有收件箱”视图。**您会失去 Gmail 的手机应用，而且 Mail 只能在已经打开的标签页中离线使用。**两个应用打开的是同一个 Gmail 邮箱，所以不换地址也能试用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**如果你在电脑上同时用多个 Gmail 账户，可以试试 Agent-Native Mail**，它支持键盘分拣和自定义收件箱分栏，且无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
+      "h": "f64794edd1ae",
+      "t": "**如果你在电脑上需要在多个 Gmail 账户之间切换，可以试试 Agent-Native Mail**，它支持键盘分拣和自定义收件箱分栏，且无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",

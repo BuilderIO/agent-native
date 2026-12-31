@@ -41,8 +41,8 @@
       "t": "**Agent-Native Mail connecte plusieurs comptes Gmail, mais n’en affiche qu’un à la fois.** Sur ordinateur, Gmail vous fait aussi passer d’un compte à l’autre, tandis que l’application mobile de Gmail propose déjà une vue Toutes les boîtes de réception. **Vous renoncez aux applications mobiles de Gmail, et Mail ne fonctionne hors connexion que dans un onglet déjà ouvert.** Les deux applications ouvrent la même boîte aux lettres Gmail, vous pouvez donc essayer Agent-Native Mail sans changer d'adresse."
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
+      "h": "f64794edd1ae",
+      "t": "**Essayez Agent-Native Mail si vous passez d’un compte Gmail à l’autre sur un ordinateur** et que vous voulez un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",

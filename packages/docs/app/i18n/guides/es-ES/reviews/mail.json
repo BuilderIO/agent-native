@@ -41,8 +41,8 @@
       "t": "**Agent-Native Mail conecta varias cuentas de Gmail, pero muestra una cada vez.** Gmail en el ordenador también cambia de una cuenta a otra, mientras que la app móvil de Gmail ya tiene una vista Todas las bandejas de entrada. **Renuncias a las apps móviles de Gmail, y Mail solo funciona sin conexión en una pestaña que ya tengas abierta.** Ambas apps abren el mismo buzón de Gmail, así que puedes probar Agent-Native Mail sin cambiar tu dirección."
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**Prueba Agent-Native Mail si manejas varias cuentas de Gmail en un ordenador** y quieres clasificación con el teclado y divisiones personalizadas de la bandeja sin dejar tu dirección de Gmail.\n\n**Quédate con Gmail si dependes del acceso sin conexión en Chrome o de una sola app en teléfono y escritorio.** Si solo quieres menos desorden en una sola bandeja, desactiva primero las pestañas Promotions y Social de Gmail."
+      "h": "f64794edd1ae",
+      "t": "**Prueba Agent-Native Mail si alternas entre varias cuentas de Gmail en un ordenador** y quieres clasificación con el teclado y divisiones personalizadas de la bandeja sin dejar tu dirección de Gmail.\n\n**Quédate con Gmail si dependes del acceso sin conexión en Chrome o de una sola app en teléfono y escritorio.** Si solo quieres menos desorden en una sola bandeja, desactiva primero las pestañas Promotions y Social de Gmail."
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",

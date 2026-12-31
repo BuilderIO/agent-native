@@ -41,8 +41,8 @@
       "t": "**Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an.** Auch in Gmail am Computer wechseln Sie zwischen Konten, während die Gmail-App auf dem Handy bereits eine Ansicht „Alle Posteingänge“ hat. **Sie verzichten auf die Handy-Apps von Gmail, und Mail funktioniert offline nur in einem bereits geöffneten Tab.** Beide Apps öffnen dasselbe Gmail-Postfach, sodass du Agent-Native Mail ausprobieren kannst, ohne deine Adresse zu wechseln."
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer mehrere Gmail-Konten jonglierst** und eine Sichtung über die Tastatur sowie eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
+      "h": "f64794edd1ae",
+      "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer zwischen mehreren Gmail-Konten wechselst** und eine Sichtung über die Tastatur sowie eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",

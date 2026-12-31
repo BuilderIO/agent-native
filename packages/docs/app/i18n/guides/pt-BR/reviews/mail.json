@@ -41,8 +41,8 @@
       "t": "**O Agent-Native Mail conecta várias contas do Gmail, mas mostra uma de cada vez.** No computador, o Gmail também alterna entre contas, enquanto o app do Gmail para celular já tem a visualização Todas as caixas de entrada. **Você abre mão dos apps do Gmail para celular, e o Mail só funciona offline em uma aba que você já abriu.** Os dois apps abrem a mesma caixa de correio Gmail, então você pode experimentar o Agent-Native Mail sem trocar seu endereço."
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
+      "h": "f64794edd1ae",
+      "t": "**Experimente o Agent-Native Mail se você alterna entre várias contas do Gmail em um computador** e quer triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
     },
     "rev:mail:feedback": {
       "h": "e1239ccc0e44",
