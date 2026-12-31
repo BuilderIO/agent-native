@@ -28,11 +28,15 @@ function isPrivateIpv4(a: number, b: number, c = 0, d = 0): boolean {
   return false;
 }
 
-function isPrivateIpv4MappedHex(host: string): boolean {
-  const mapped = host.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i);
-  if (!mapped) return false;
-  const high = Number.parseInt(mapped[1], 16);
-  const low = Number.parseInt(mapped[2], 16);
+// IPv4-mapped (::ffff:x) and IPv4-compatible (::x). `URL` rewrites both to hex,
+// and drops a zero high group.
+function isPrivateIpv4EmbeddedHex(host: string): boolean {
+  const embedded = host.match(
+    /^::(?:ffff:)?(?:([0-9a-f]{1,4}):)?([0-9a-f]{1,4})$/i,
+  );
+  if (!embedded) return false;
+  const high = Number.parseInt(embedded[1] ?? "0", 16);
+  const low = Number.parseInt(embedded[2], 16);
   if (high < 0 || high > 0xffff || low < 0 || low > 0xffff) return false;
   const a = (high >> 8) & 0xff;
   const b = high & 0xff;
@@ -57,12 +61,13 @@ function isPrivateHost(hostname: string): boolean {
     return true;
   if (host.includes(":") && /^ff/i.test(host)) return true;
 
-  const v4mappedDotted = host.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  if (v4mappedDotted) {
-    const [a, b, c, d] = v4mappedDotted[1].split(".").map(Number);
+  // DNS answers keep the dotted form that `URL` would have rewritten.
+  const embeddedDotted = host.match(/^::(?:ffff:)?(\d+\.\d+\.\d+\.\d+)$/);
+  if (embeddedDotted) {
+    const [a, b, c, d] = embeddedDotted[1].split(".").map(Number);
     if (isPrivateIpv4(a, b, c, d)) return true;
   }
-  if (isPrivateIpv4MappedHex(host)) return true;
+  if (isPrivateIpv4EmbeddedHex(host)) return true;
 
   const parts = host.split(".");
   if (parts.length === 4 && parts.every((p) => /^\d+$/.test(p))) {
