@@ -204,4 +204,6 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   seconds is left alone, so one bad file can't stop the editor from starting.
 - Copies also hold the parts of an Excel file that GridCraft only carries through.
 - A cell still being typed in isn't kept; the leave-page question covers it.
+- A workbook opened with a password is never copied, since the copy would be
+  readable without it. The editor says so once.
 - Includes tests of when copies are written and of what a copy holds.

@@ -808,7 +808,7 @@ index a8eb03c..6859440 100644
  mod leave_warning;
  #[cfg(any(target_arch = "wasm32", test))]
 diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
-index 87b09a1..7903227 100644
+index 87b09a1..81e4793 100644
 --- a/apps/gridcraft-web/src/web.rs
 +++ b/apps/gridcraft-web/src/web.rs
 @@ -1,10 +1,12 @@
@@ -851,14 +851,23 @@ index 87b09a1..7903227 100644
                          let _ = session.execute("file.new", serde_json::json!({"sample": name}));
                      } else if q.contains("sample") {
                          let _ = session.execute("file.new", serde_json::json!({"sample": "sales"}));
-@@ -111,10 +120,21 @@ pub fn start() {
+@@ -111,10 +120,30 @@ pub fn start() {
                          crate::leave_warning::install();
                      }
                      crate::api::install(&mut app, cc.egui_ctx.clone());
 -                    Ok(Box::new(WebShell { app, inbox, bridge: app_bridge, prefs, _download_listener: download_listener }))
 +                    let keeper = kept.map(|(keeper, _)| keeper);
 +                    let ctx = cc.egui_ctx.clone();
-+                    Ok(Box::new(WebShell { app, inbox, bridge: app_bridge, prefs, keeper, ctx, _download_listener: download_listener }))
++                    Ok(Box::new(WebShell {
++                        app,
++                        inbox,
++                        bridge: app_bridge,
++                        prefs,
++                        keeper,
++                        told_locked: Default::default(),
++                        ctx,
++                        _download_listener: download_listener,
++                    }))
                  }),
              )
              .await;
@@ -874,17 +883,19 @@ index 87b09a1..7903227 100644
          if let (Err(e), Some(bridge)) = (&result, &bridge) {
              bridge.post_failed(&format!("{e:?}"));
          }
-@@ -140,6 +160,9 @@ struct WebShell {
+@@ -140,6 +169,11 @@ struct WebShell {
      inbox: Inbox,
      bridge: Option<crate::host::Bridge>,
      prefs: crate::prefs::PrefsSync,
 +    /// The copies of unsaved workbooks ([`kept_work`]).
 +    keeper: Option<Keeper<Workbook>>,
++    /// Workbooks opened with a password whose person knows that no copy is kept.
++    told_locked: std::collections::BTreeSet<u64>,
 +    ctx: egui::Context,
      _download_listener: Option<DownloadListener>,
  }
  
-@@ -189,14 +212,51 @@ fn stored(key: &str) -> Option<String> {
+@@ -189,12 +223,57 @@ fn stored(key: &str) -> Option<String> {
  }
  
  impl WebShell {
@@ -896,7 +907,9 @@ index 87b09a1..7903227 100644
 +    /// workbook yet.
 +    fn keep_work(&mut self, ctx: &egui::Context, hurry: Hurry) {
 +        let docs = self.app.session.documents();
-+        let unsaved: Vec<_> = docs.iter().filter(|d| d.is_dirty()).map(|d| (d.uid, &d.wb)).collect();
++        // A readable copy of a workbook that needed a password would undo its protection.
++        let (locked, unsaved): (Vec<_>, Vec<_>) = docs.iter().filter(|d| d.is_dirty()).partition(|d| d.was_encrypted);
++        let unsaved: Vec<_> = unsaved.into_iter().map(|d| (d.uid, &d.wb)).collect();
 +        let kept = match &mut self.keeper {
 +            Some(keeper) => keeper.keep(ctx, &unsaved, hurry, |uid| {
 +                let d = docs.iter().find(|d| d.uid == uid)?;
@@ -908,7 +921,13 @@ index 87b09a1..7903227 100644
 +        };
          let draft = self.app.editor.is_some() || self.app.macros.editor.as_ref().is_some_and(|e| e.has_unsaved_changes());
 -        crate::leave_warning::set(draft || self.app.session.documents().iter().any(|d| d.is_dirty()));
-+        crate::leave_warning::set(draft || !kept);
++        crate::leave_warning::set(draft || !kept || !locked.is_empty());
++        for d in locked {
++            if self.told_locked.insert(d.uid) {
++                let text = "This workbook was password-protected, so no copy of it is kept while you work. Save it often: a crash would lose what isn't saved.";
++                self.app.notice = Some(Notice { text: text.into(), kind: NoticeKind::Info, action: None });
++            }
++        }
 +        if let Some(problem) = self.keeper.as_mut().and_then(Keeper::problem) {
 +            let text = match problem {
 +                Problem::TooBig => "This workbook is too big to keep a copy of while you work. Save it often: a crash would lose what isn't saved.",
@@ -918,9 +937,9 @@ index 87b09a1..7903227 100644
 +            };
 +            self.app.notice = Some(Notice { text: text.into(), kind: NoticeKind::Info, action: None });
 +        }
-     }
- }
- 
++    }
++}
++
 +/// Open the workbooks an earlier page left unsaved. False when there were none.
 +fn bring_back(session: &mut Session, keeper: &mut Keeper<Workbook>, found: Vec<kept_work::Found>) -> bool {
 +    for kept in found {
@@ -933,14 +952,12 @@ index 87b09a1..7903227 100644
 +        };
 +        keeper.adopt(doc.uid, kept, &doc.wb);
 +        session.add_document(doc);
-+    }
+     }
 +    !session.documents().is_empty()
-+}
-+
+ }
+ 
  impl eframe::App for WebShell {
-     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-         let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
-@@ -230,7 +290,7 @@ impl eframe::App for WebShell {
+@@ -230,7 +309,7 @@ impl eframe::App for WebShell {
                  None => log::warn!("preferences: browser storage is unavailable"),
              }
          }
@@ -949,7 +966,7 @@ index 87b09a1..7903227 100644
      }
  
      /// Forwards a browser frame's raw input to the shared app before eframe handles it.
-@@ -244,7 +304,12 @@ impl eframe::App for WebShell {
+@@ -244,7 +323,12 @@ impl eframe::App for WebShell {
          if let Some(bridge) = &self.bridge {
              bridge.sync(&mut self.app);
          }
@@ -963,8 +980,20 @@ index 87b09a1..7903227 100644
      }
  }
  
+diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
+index 1887b06..5d60b22 100644
+--- a/crates/engine/src/cmd/file.rs
++++ b/crates/engine/src/cmd/file.rs
+@@ -100,6 +100,7 @@ fn open(s: &mut Session, p: &Json) -> Result<Json> {
+     }
+     // Someone else may have made the file: its active content asks before it runs.
+     let mut doc = DocState::new(wb, path, title, crate::Trust::FromFile);
++    doc.was_encrypted = encrypted;
+     if read_only {
+         doc.read_only_source = str_param(p, "path").map(str::to_string);
+     }
 diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
-index c3a9576..ab444aa 100644
+index c3a9576..1c702e6 100644
 --- a/crates/engine/src/lib.rs
 +++ b/crates/engine/src/lib.rs
 @@ -23,6 +23,7 @@ pub mod pivot;
@@ -975,6 +1004,23 @@ index c3a9576..ab444aa 100644
  pub mod sample;
  pub mod selection;
  pub mod tables;
+@@ -209,6 +210,8 @@ pub struct DocState {
+     /// The file a read-only open came from (`readOnly` on a workbook with a password to modify).
+     /// Save never writes over it, so the reservation holds; Save As to another file still works.
+     pub read_only_source: Option<String>,
++    /// Opened with a password. Nothing but the person's own save may put its content on disk unprotected.
++    pub was_encrypted: bool,
+     /// Whether the scripts stored in this workbook may run (`automate.runScript`). A workbook
+     /// that arrives already carrying scripts (opened from a file) starts untrusted until the
+     /// user trusts it in this session (`automate.trustScripts`); one with no scripts starts
+@@ -368,6 +371,7 @@ impl DocState {
+             unlocked_ranges: vec![],
+             content_kind: None,
+             read_only_source: None,
++            was_encrypted: false,
+             scripts_trusted,
+             trust,
+             touched: None,
 diff --git a/crates/engine/src/recovery.rs b/crates/engine/src/recovery.rs
 new file mode 100644
 index 0000000..b621b3c
@@ -1180,6 +1226,18 @@ index 0000000..b621b3c
 +        assert_eq!(back.wb.sheets.first().unwrap().preserved, kept);
 +    }
 +}
+diff --git a/crates/engine/src/tests.rs b/crates/engine/src/tests.rs
+index 098f714..c0da268 100644
+--- a/crates/engine/src/tests.rs
++++ b/crates/engine/src/tests.rs
+@@ -5694,6 +5694,7 @@ fn encrypted_workbooks_open_with_their_password() {
+     assert_eq!(r["title"], "Secret.xlsx");
+     assert_eq!(v(&s, "A1"), Value::Number(42.0));
+     assert_eq!(s.doc().unwrap().path, None);
++    assert!(s.doc().unwrap().was_encrypted, "so that no readable copy of it is kept");
+     // The notice belongs in the info bar, not a message box.
+     assert!(!s.take_ui_requests().iter().any(|r| matches!(r, crate::UiRequest::Message(_))));
+     let journal = serde_json::to_string(&s.journal).unwrap();
 diff --git a/crates/model/src/b64.rs b/crates/model/src/b64.rs
 index 41fb3c2..7d5d28b 100644
 --- a/crates/model/src/b64.rs
