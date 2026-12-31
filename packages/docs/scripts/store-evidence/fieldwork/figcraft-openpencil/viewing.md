@@ -40,6 +40,30 @@ Written before any score came from it, then amended. SHA-256 of the first versio
 
 The rectangle leaves out 43.1% of Figma's changing canvas pixels and 14.1% of FigCraft's. Ten Figma windows had less than the 500 ms after the measured end that the rule asks for to show they had settled: round 1 pinch 2 in, zoom steps 2 and 4 in; round 2 zoom steps 2 and 4 in, pinch 2 and 4 in; round 3 pinch 2 in, zoom steps 2 and 4 in.
 
+## Measured results
+
+A second person’s independent calculation of the measured rule from the same frames matched these ends, medians and scores. Times are the middle of three rounds, in ms. Every action is in [viewing-2026-12-30-actions.csv](viewing-2026-12-30-actions.csv).
+
+| Job                 | App      | Measured | First pixel comparison | Readers (graded) |
+| ------------------- | -------- | -------: | ---------------------: | ---------------: |
+| Open                | Figma    |     7325 |                   7325 |             7325 |
+| Open                | FigCraft |     2213 |                   2213 |             2213 |
+| 20 page switches    | Figma    |     4302 |                   3126 |             1990 |
+| 20 page switches    | FigCraft |      717 |                   1016 |             1016 |
+| Pinch zoom          | Figma    |     3654 |                   2638 |             2454 |
+| Pinch zoom          | FigCraft |     2412 |                   2412 |             2405 |
+| Button and key zoom | Figma    |    16548 |                  10480 |             4186 |
+| Button and key zoom | FigCraft |     2049 |                   1982 |             1982 |
+
+| Figma speed score        | Measured | First pixel comparison | Readers (graded) |
+| ------------------------ | -------: | ---------------------: | ---------------: |
+| With pinch zoom          |   C 57.1 |                 C 67.3 |           C 68.1 |
+| With button and key zoom |   D 33.2 |                 D 44.3 |           C 60.8 |
+
+FigCraft scored A (100) in every case. Figma pressed its zoom buttons 50 times against FigCraft’s 40 key presses. Scaling Figma’s measured total down to 40 presses gives about 35, still a D.
+
+The second calculation differed only in side figures: it put the share of changing canvas outside the rectangle at 44.2% for Figma and 11.6% for FigCraft (ours: 43.1% and 14.1%), and found that some pictures changed after a window closed on the last action of a set. The cause is unknown.
+
 ---
 
 # Viewing the USWDS Design Kit Beta on December 27, 2026
