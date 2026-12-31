@@ -727,11 +727,6 @@ export function fileNotes(products: ProductGrades[]) {
  * one it is, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  photos: {
-    apps: ["Google Photos", "Immich"],
-    textKey: "speed.retimingPhotos",
-    note: "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
-  },
   retest: {
     apps: [
       "FilmCraft",

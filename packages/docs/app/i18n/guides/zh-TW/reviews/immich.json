@@ -501,8 +501,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "bfd3af063444",
-      "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。"
+      "h": "7befb27cf447",
+      "t": "**Immich 更早完成上傳，下載相簿更是早得多。**它建立相簿也更早，但前提是不將閃爍的文字游標計入時間。"
     },
     "rev:immich:win.alt": {
       "h": "1a77d108cf62",
@@ -513,8 +513,8 @@
       "t": "自架 Immich 4.0.1 顯示虛構的 Coastal Lights 相簿，開啟分享與選項並捲動建立連結表單可查看密碼、到期、元資料、下載與上傳選項，取消後返回相簿且不建立連結"
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "每項作業三輪配對測試 · Mac · 2026 年 12 月 27 日"
+      "h": "f2783d436d44",
+      "t": "每項作業五輪 · Mac · 2026 年 12 月 31 日"
     }
   }
 }

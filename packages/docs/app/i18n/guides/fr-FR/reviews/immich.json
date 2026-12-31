@@ -501,8 +501,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "bfd3af063444",
-      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album."
+      "h": "7befb27cf447",
+      "t": "**Immich a importé plus tôt et téléchargé l’album bien plus tôt.** Il a aussi créé l’album plus tôt, mais uniquement en excluant un curseur de texte clignotant du chronométrage."
     },
     "rev:immich:win.alt": {
       "h": "1a77d108cf62",
@@ -513,8 +513,8 @@
       "t": "Immich 4.0.1 auto-hébergé affichant un album fictif Coastal Lights où ouvrir Partager et Options et faire défiler le formulaire de création de lien montre les options de mot de passe, d’expiration, de métadonnées, de téléchargement et de téléversement, puis Annuler revient à l’album sans créer de lien"
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Trois manches appariées par tâche · Mac · 27 décembre 2026"
+      "h": "f2783d436d44",
+      "t": "Cinq manches par tâche · Mac · 31 décembre 2026"
     }
   }
 }

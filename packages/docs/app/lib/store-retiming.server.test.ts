@@ -75,10 +75,8 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("lucidchart")).toEqual({});
     // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     expect(noted("google-sheets")).toEqual({});
-    expect(noted("google-photos")).toMatchObject({
-      "Google Photos": "photos",
-      Immich: "photos",
-    });
+    // oracle-change: The December 31 rerun of Google Photos and Immich is published, so neither carries a note.
+    expect(noted("google-photos")).toEqual({});
     // oracle-change: The December 30 rerun of PowerPoint, DeckCraft and Open Slide is published.
     expect(noted("powerpoint")).not.toHaveProperty("Microsoft PowerPoint");
     expect(noted("powerpoint")).not.toHaveProperty("DeckCraft");
@@ -101,8 +99,8 @@ describe("notes on speed tests we’re timing again", () => {
   });
 
   it("says each note once under the table’s text edition", () => {
-    // oracle-change: The month-switching note is gone, so the photo apps’ note stands in.
-    for (const [slug, key] of [["google-photos", "photos"]] as const) {
+    // oracle-change: The photo apps’ note is gone too, so a retest note stands in.
+    for (const [slug, key] of [["google-calendar", "retest"]] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
@@ -130,7 +128,7 @@ describe("notes on speed tests we’re timing again", () => {
               value: row.performance,
               performanceHref: row.performanceHref,
               // Borrowed letters have none today, so give this one a note.
-              retiming: "photos" as const,
+              retiming: "retest" as const,
             }
           : cell,
       ),
@@ -141,7 +139,8 @@ describe("notes on speed tests we’re timing again", () => {
     // Without a language provider the note reads as its key’s name.
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
-    ).toContain("Retiming photos");
+      // oracle-change: The photo apps’ note is gone, so this uses the retest note.
+    ).toContain("Retiming test");
   });
 
   it("leaves draw.io’s separate seating chart grade without one", () => {
