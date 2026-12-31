@@ -21,6 +21,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `003-vector-pdf-export.patch`
   - `004-web-paste-guidance.patch`
   - `005-one-screen-slide-show.patch`
+  - `006-slide-thumbnail-edge-autoscroll.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -75,3 +76,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Browsers that can't say (Safari and Firefox) show an **Open presenter window**
   button over the slide show instead of opening the window at once.
 - Includes a test of the slide show with one display and with two.
+
+## What `006-slide-thumbnail-edge-autoscroll.patch` changes
+
+- While a slide is dragged near the top or bottom of the thumbnail list, scrolls the list at a speed based on pointer distance from that edge so drops can reach every slide.
+- Includes a test that drags the first of nine slides to the end and the last slide back to the beginning.
