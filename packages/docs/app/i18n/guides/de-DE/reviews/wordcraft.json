@@ -301,12 +301,12 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "b209b556622e",
-      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Unsere Überprüfung umfasste ein gewöhnliches Neuladen in der Web-App. Wir haben die Wiederherstellung nach Abstürzen nicht getestet und AutoSave nicht eingeschaltet."
+      "h": "510a9916db72",
+      "t": "**WordCraft aus dem Store stellt nach einem Absturz keine ungespeicherte Arbeit wieder her, also speichere oft.** WordCraft gibt an, dass die eigene Desktop-App der Entwickler Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Diese App haben wir nicht getestet."
     },
     "rev:wordcraft:qa[1][2]": {
-      "h": "c4666edef3b8",
-      "t": "So stellt WordCraft Ihre Arbeit wieder her"
+      "h": "372bd192f9f1",
+      "t": "Was WordCraft über Wiederherstellungskopien sagt"
     },
     "rev:wordcraft:qa[2][0]": {
       "h": "ef13f01014d9",
