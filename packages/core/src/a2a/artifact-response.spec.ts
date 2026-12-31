@@ -8,7 +8,9 @@ import {
   buildA2AVerifiedMutationReceipt,
   extractA2AArtifactIdentities,
   extractA2APersistedMutationReceipts,
+  extractA2AResponseArtifacts,
   guardA2AArtifactResponse,
+  stripA2AArtifactTextBlock,
   stripA2APersistedArtifactMarkers,
 } from "./artifact-response.js";
 
@@ -2558,5 +2560,147 @@ describe("appendA2AArtifactLinks", () => {
 
     expect(guarded.rejectedUnverifiedArtifactReferences).toBe(true);
     expect(guarded.text).not.toContain("request_spoof");
+  });
+
+  it("extracts every supported downstream artifact line kind and ignores invalid entries", () => {
+    const text = [
+      "Done.",
+      "",
+      "Artifacts:",
+      '- Document "Spec Doc": https://app.test/page/doc_1 (ID: doc_1)',
+      "- Document: https://app.test/page/doc_wrong (ID: doc_other)",
+      '- Dashboard "Ops": https://app.test/adhoc/dash_1 (ID: dash_1)',
+      "- Dashboard: https://app.test/adhoc/dash_bad (ID: dash_other)",
+      '- Analysis "Q4": https://app.test/analyses/an_1 (ID: an_1)',
+      "- Report: https://app.test/analyses/rep_1 (ID: rep_1)",
+      "- Report: https://app.test/analyses/rep_bad (ID: rep_other)",
+      '- Image "Hero": https://app.test/image/img_1 (ID: img_1, Run: run_1)',
+      "- Image: https://app.test/image/img_bad (ID: img_other)",
+      "- Design: https://app.test/design/des_1 (ID: des_1, 3 files)",
+      "- Design: https://app.test/design/des_bad (ID: des_other, 2 files)",
+      '- Monitor "API": https://app.test/monitors/mon_1 (ID: mon_1)',
+      "- Monitor: ftp://app.test/monitors/mon_bad (ID: mon_bad)",
+      '- Public form "Intake": https://app.test/forms/form_1 (ID: form_1)',
+      "- Anonymous form: ftp://app.test/forms/form_bad (ID: form_bad)",
+      "- Unknown: https://app.test/unknown/x (ID: x)",
+    ].join("\n");
+
+    const extracted = extractA2AResponseArtifacts(text, {
+      baseUrl: "https://app.test",
+    });
+
+    expect(extracted).toEqual([
+      {
+        kind: "document",
+        id: "doc_1",
+        url: "https://app.test/page/doc_1",
+        title: "Spec Doc",
+      },
+      {
+        kind: "dashboard",
+        id: "dash_1",
+        url: "https://app.test/adhoc/dash_1",
+        title: "Ops",
+      },
+      {
+        kind: "analysis",
+        id: "an_1",
+        url: "https://app.test/analyses/an_1",
+        title: "Q4",
+      },
+      {
+        kind: "analysis",
+        id: "rep_1",
+        url: "https://app.test/analyses/rep_1",
+      },
+      {
+        kind: "image",
+        id: "img_1",
+        url: "https://app.test/image/img_1",
+        title: "Hero",
+      },
+      {
+        kind: "design",
+        id: "des_1",
+        url: "https://app.test/design/des_1",
+      },
+      {
+        kind: "monitor",
+        id: "mon_1",
+        url: "https://app.test/monitors/mon_1",
+        title: "API",
+      },
+      {
+        kind: "form",
+        id: "form_1",
+        url: "https://app.test/forms/form_1",
+        title: "Intake",
+      },
+    ]);
+
+    const many = [
+      "Artifacts:",
+      ...Array.from(
+        { length: 14 },
+        (_, i) => `- Document: https://app.test/page/d_${i} (ID: d_${i})`,
+      ),
+    ].join("\n");
+    expect(extractA2AResponseArtifacts(many)).toHaveLength(12);
+  });
+
+  it("strips only valid trailing Artifacts blocks while preserving Mutation receipts and prose", () => {
+    expect(stripA2AArtifactTextBlock("  Plain reply  ")).toBe("Plain reply");
+
+    const invalidFirst = [
+      "Summary",
+      "",
+      "Artifacts:",
+      "- Not a valid artifact line",
+    ].join("\n");
+    expect(stripA2AArtifactTextBlock(invalidFirst)).toBe(invalidFirst);
+
+    const trailingProse = [
+      "Summary",
+      "",
+      "Artifacts:",
+      "- Document: https://app.test/page/d_1 (ID: d_1)",
+      "",
+      "Trailing note",
+    ].join("\n");
+    expect(stripA2AArtifactTextBlock(trailingProse)).toBe(trailingProse);
+
+    const withReceipts = [
+      "Summary",
+      "",
+      "",
+      "Artifacts:",
+      "",
+      "- Document: https://app.test/page/d_1 (ID: d_1)",
+      "",
+      "Mutation receipts:",
+      "- Updated doc d_1",
+    ].join("\n");
+    expect(stripA2AArtifactTextBlock(withReceipts)).toBe(
+      "Summary\n\nMutation receipts:\n- Updated doc d_1",
+    );
+
+    const receiptsOnly = [
+      "Artifacts:",
+      "- Document: https://app.test/page/d_1 (ID: d_1)",
+      "",
+      "Mutation receipts:",
+      "- Updated doc d_1",
+    ].join("\n");
+    expect(stripA2AArtifactTextBlock(receiptsOnly)).toBe(
+      "Mutation receipts:\n- Updated doc d_1",
+    );
+
+    const trailingBlockOnly = [
+      "Summary",
+      "",
+      "Artifacts:",
+      "- Document: https://app.test/page/d_1 (ID: d_1)",
+    ].join("\n");
+    expect(stripA2AArtifactTextBlock(trailingBlockOnly)).toBe("Summary");
   });
 });
