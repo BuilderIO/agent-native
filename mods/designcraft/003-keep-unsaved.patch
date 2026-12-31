@@ -907,7 +907,7 @@ index 83919da..21186be 100644
                  if let Err(e) = install_recovery_controls(&runner, &canvas, &graphics) {
                      graphics_failed(&graphics, GRAPHICS_TITLE, GRAPHICS_MESSAGE, &format!("Couldn't install graphics recovery controls: {e:?}"));
                      if let Some(shell) = runner.app_mut::<WebShell>()
-@@ -364,12 +377,57 @@ struct WebShell {
+@@ -364,12 +377,70 @@ struct WebShell {
      graphics: GraphicsState,
      /// Writes the preferences to local storage when they change.
      prefs_sync: PrefsSync,
@@ -953,8 +953,21 @@ index 83919da..21186be 100644
 +        let kept = self.keeper.keep(ctx, &unsaved, hurry, |uid| {
 +            let d = docs.iter().find(|d| d.uid == uid)?;
 +            let about = serde_json::json!({"path": d.path});
-+            let bytes = designcraft_format::save(content(d)).map_err(|e| log::warn!("recovery: {e}")).ok()?;
-+            Some((about.to_string(), Box::new(std::iter::once(Some(bytes)))))
++            // Written, then read back in a slice of its own, so the page can draw in between.
++            let mut bytes = Some(designcraft_format::save_unchecked(content(d)).map_err(|e| log::warn!("recovery: {e}")).ok()?);
++            let check = bytes.clone().unwrap_or_default();
++            let mut left = 2;
++            Some((
++                about.to_string(),
++                Box::new(std::iter::from_fn(move || {
++                    left -= 1;
++                    match left {
++                        1 => Some(bytes.take()),
++                        0 => Some(designcraft_format::reopens(&check).map_err(|e| log::warn!("recovery: {e}")).ok().map(|()| Vec::new())),
++                        _ => None,
++                    }
++                })),
++            ))
 +        });
 +        crate::leave_warning::set(!kept);
 +        if let Some(problem) = self.keeper.problem() {
@@ -968,7 +981,7 @@ index 83919da..21186be 100644
      }
  }
  
-@@ -386,7 +444,7 @@ impl eframe::App for WebShell {
+@@ -386,7 +457,7 @@ impl eframe::App for WebShell {
              self.app.status(error);
          }
          let _ = graphics.run_if_healthy(|| self.app.logic(ctx));
@@ -977,7 +990,7 @@ index 83919da..21186be 100644
          // Changed preferences go to local storage, so they survive a reload.
          let now = ctx.input(|i| i.time);
          if let Some(wait) = self.prefs_sync.wait(now) {
-@@ -470,7 +528,8 @@ impl eframe::App for WebShell {
+@@ -470,7 +541,8 @@ impl eframe::App for WebShell {
              }
          }
          crate::browser_picker::show(&mut self.app.services.file_window, ui.ctx());
@@ -987,3 +1000,60 @@ index 83919da..21186be 100644
      }
  
      fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
+diff --git a/crates/format/src/lib.rs b/crates/format/src/lib.rs
+index 8be169a..a47167e 100644
+--- a/crates/format/src/lib.rs
++++ b/crates/format/src/lib.rs
+@@ -31,15 +31,40 @@ pub fn save_with_preview(doc: &Document, preview: Option<&[u8]>) -> Result<Vec<u
+     Ok(out.into_inner())
+ }
+ 
++/// [`save`] without reading the result back, which is most of its time. Check it with [`reopens`].
++pub fn save_unchecked(doc: &Document) -> Result<Vec<u8>, FormatError> {
++    let mut out = std::io::Cursor::new(Vec::new());
++    write_parts(&mut out, doc, None, false)?;
++    Ok(out.into_inner())
++}
++
++/// Whether `bytes` from [`save_unchecked`] open again.
++pub fn reopens(bytes: &[u8]) -> Result<(), FormatError> {
++    craft_designcraft_format::load::<Document>(bytes)
++        .map(drop)
++        .map_err(|error| FormatError::Unsaveable(format!("the document would not reopen: {error}")))
++}
++
+ /// [`save_with_preview`] into `out`, so a writer that stops on cancellation stops the write at
+ /// its next chunk. Linked assets are stored as their record and proxy only.
+ pub fn write<W: std::io::Write + std::io::Seek>(out: &mut W, doc: &Document, preview: Option<&[u8]>) -> Result<(), FormatError> {
++    write_parts(out, doc, preview, true)
++}
++
++fn write_parts<W: std::io::Write + std::io::Seek>(
++    out: &mut W,
++    doc: &Document,
++    preview: Option<&[u8]>,
++    check: bool,
++) -> Result<(), FormatError> {
+     if let Some(id) = doc.non_finite_item() {
+         return Err(FormatError::Unsaveable(format!("object {} has a position or size that is not a finite number", id.0)));
+     }
+     let mut compact = doc.clone();
+     compact.compact_assets();
+-    check_document_readable(&compact)?;
++    if check {
++        check_document_readable(&compact)?;
++    }
+     let mut owned_assets = Vec::new();
+     let mut owned_proxies = Vec::new();
+     for asset in compact.assets.values() {
+@@ -69,9 +94,7 @@ pub fn write<W: std::io::Write + std::io::Seek>(out: &mut W, doc: &Document, pre
+ /// metadata only; those temporary buffers are dropped before the real archive is written.
+ fn check_document_readable(doc: &Document) -> Result<(), FormatError> {
+     let probe = craft_designcraft_format::save(doc, concat!("DesignCraft ", env!("CARGO_PKG_VERSION")), None, &[], &[])?;
+-    craft_designcraft_format::load::<Document>(&probe)
+-        .map(drop)
+-        .map_err(|error| FormatError::Unsaveable(format!("the document would not reopen: {error}")))
++    reopens(&probe)
+ }
+ 
+ /// Required native format version for a document. Kept for app-side compatibility; inference is
