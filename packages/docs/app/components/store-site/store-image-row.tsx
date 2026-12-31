@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { pictureCredit } from "./guides/picture-credits";
 import type { StudyClip } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import { PictureCredit } from "./store-picture-credit";
 import { PictureDialog } from "./store-picture-dialog";
 import { StoreScreenshot } from "./store-tiles";
@@ -38,11 +39,12 @@ export function ImageRow({
   beside?: boolean | undefined;
 }) {
   const t = useT();
+  const translate = useEvidenceLabel();
   function imageLabel(label: string) {
     const [, app, mod] = /^(.+) with the (.+) mod$/.exec(label) ?? [];
     return app && mod
       ? t("guideSections.appWithMod", { app, mod, defaultValue: label })
-      : label;
+      : translate(label);
   }
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement | null>(null);
@@ -66,7 +68,7 @@ export function ImageRow({
         {images.map(({ label, detail, src, alt, width, height, clip }, i) => (
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <div className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
-              <EditorLabel name={imageLabel(label)} /> {detail}
+              <EditorLabel name={label} label={imageLabel(label)} /> {detail}
             </div>
             {clip ? (
               <div className="rounded-lg">
@@ -121,7 +123,10 @@ export function ImageRow({
           caption={
             <>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
-                <EditorLabel name={imageLabel(shown.label)} /> {shown.detail}
+                <EditorLabel
+                  name={shown.label}
+                  label={imageLabel(shown.label)}
+                /> {shown.detail}
               </div>
               {pictureCredit(shown.src) && <PictureCredit src={shown.src} />}
             </>

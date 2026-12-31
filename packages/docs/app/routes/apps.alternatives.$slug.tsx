@@ -241,14 +241,18 @@ export async function loader({
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     evidenceLabels: guide
-      ? localizedEvidenceLabels(locale, [
-          ...((localizedFieldwork?.grid ?? featureReport(guide.slug))?.apps ??
-            []),
-          guide.name,
-          ...guide.apps.map((app) => app.name),
-          ...(scores ?? []).map((row) => row.app),
-          ...(stage2?.words?.outside ?? []).map((app) => app.name),
-        ])
+      ? localizedEvidenceLabels(
+          locale,
+          [
+            ...((localizedFieldwork?.grid ?? featureReport(guide.slug))?.apps ??
+              []),
+            guide.name,
+            ...guide.apps.map((app) => app.name),
+            ...(scores ?? []).map((row) => row.app),
+            ...(stage2?.words?.outside ?? []).map((app) => app.name),
+          ],
+          [stage2, report?.fieldwork],
+        )
       : undefined,
     taskLabels: localizedTaskLabels(locale, [
       localizedFieldwork?.trial,

@@ -180,7 +180,11 @@ export async function loadLocalizedReview(
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
     ...labels,
-    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps),
+    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps, [
+      base,
+      applied.rev,
+      original,
+    ]),
     grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [
       ...base.trials,

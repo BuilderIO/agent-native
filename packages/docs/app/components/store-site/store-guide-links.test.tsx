@@ -7,7 +7,7 @@ import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { alternativesGuide, reviews } from "./guides";
+import { alternativesGuide, reviewOriginal, reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import evidence from "./store-evidence-labels.json";
@@ -217,3 +217,40 @@ it.each(DOCS_LOCALES)(
   },
   60000,
 );
+
+// Labels are keyed by their English words, so a new one needs a line in every
+// language of store-evidence-labels.json.
+it("translates every row label, picture label and caption", () => {
+  const sources = [
+    ...reviews,
+    ...reviews.map(reviewOriginal),
+    ...alternatives,
+    ...alternatives.map(({ slug }) => alternativesGuide(slug)),
+  ];
+  const names = new Set<string>();
+  const labels = new Set<string>();
+  function walk(value: unknown, parent: string) {
+    if (!value || typeof value !== "object") return;
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item, parent);
+      return;
+    }
+    for (const [key, item] of Object.entries(value)) {
+      if (typeof item === "string") {
+        if (key === "name") names.add(item);
+        if (
+          (key === "app" && parent === "rows") ||
+          (parent === "images" && (key === "label" || key === "caption"))
+        )
+          labels.add(item);
+      } else walk(item, Array.isArray(item) ? key : parent);
+    }
+  }
+  walk(sources, "");
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    [...labels]
+      .filter((label) => !names.has(label) && !(label in catalog))
+      .map((label) => locale + ": " + label),
+  );
+  expect(missing).toEqual([]);
+});

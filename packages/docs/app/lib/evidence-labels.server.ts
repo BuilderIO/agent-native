@@ -7,6 +7,8 @@ const catalogs: Partial<Record<string, Record<string, string>>> = translations;
 export function localizedEvidenceLabels(
   locale: string,
   names: readonly string[],
+  /** The page’s data, for the row labels, picture labels and captions in it. */
+  page?: unknown,
 ) {
   const catalog = catalogs[locale];
   if (!catalog) return undefined;
@@ -19,5 +21,11 @@ export function localizedEvidenceLabels(
   for (const name of new Set(names)) {
     add(options[name]?.note);
   }
+  function addAll(value: unknown) {
+    if (typeof value === "string") add(value);
+    else if (value && typeof value === "object")
+      Object.values(value).forEach(addAll);
+  }
+  addAll(page);
   return labels;
 }
