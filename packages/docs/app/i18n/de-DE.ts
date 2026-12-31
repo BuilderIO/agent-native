@@ -5087,6 +5087,7 @@ const deDE = {
       "Beschreibe in Agent-Native, welche **Funktion du zu {{name}} hinzufügen** möchtest. Die folgenden Mods lassen sich noch nicht installieren.",
   },
   guideSections: {
+    switchHeading: "Was kann ich von {{from}} zu {{apps}} mitnehmen?",
     chartScale:
       "Jedes Diagramm hat seinen eigenen Maßstab. Vergleichen Sie also die Zahlen und nicht die Höhe der Balken. „Meist“ steht für den mittleren Wert der Wochen oder Monate, in denen es etwas gab.",
     downloadMeasurements: "{{count}} Messwerte herunterladen (CSV)",

@@ -46,7 +46,9 @@ export function FileTable({
   return (
     <figure className="m-0 grid gap-3">
       {caption && (
-        <figcaption className={"text-sm " + muted}>{caption}</figcaption>
+        <figcaption className={"text-sm " + muted}>
+          {translate(caption)}
+        </figcaption>
       )}
       <div className="border-[var(--b-border-subtle)] max-sm:border-b sm:overflow-hidden sm:rounded-xl sm:border">
         <table className="my-0 w-full border-separate border-spacing-0 text-start text-sm tabular-nums max-sm:block">
@@ -57,7 +59,7 @@ export function FileTable({
                   scope="col"
                   className={"text-start font-medium " + place + muted}
                 >
-                  {rowLabel}
+                  {translate(rowLabel)}
                 </th>
               ) : (
                 <td className={place} />
@@ -105,7 +107,7 @@ export function FileTable({
                       muted
                     }
                   >
-                    <Highlights text={note} />
+                    <Highlights text={translate(note)} />
                   </td>
                 ) : (
                   columns.map((column, i) => {
@@ -135,7 +137,7 @@ export function FileTable({
                           <span className="inline-flex items-start gap-2 font-medium">
                             <Mark status={cell.status} />
                             <span>
-                              <Highlights text={cell.text} />
+                              <Highlights text={translate(cell.text)} />
                               {cell.source && cell.source !== evidenceHref && (
                                 <a
                                   className={
@@ -150,7 +152,7 @@ export function FileTable({
                             </span>
                           </span>
                         ) : typeof cell === "string" ? (
-                          <Highlights text={cell} />
+                          <Highlights text={translate(cell)} />
                         ) : (
                           cell
                         )}

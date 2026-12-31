@@ -4968,6 +4968,7 @@ const koKR = {
       "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    switchHeading: "{{from}}에서 {{apps}}(으)로 무엇을 가져갈 수 있나요?",
     chartScale:
       "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",

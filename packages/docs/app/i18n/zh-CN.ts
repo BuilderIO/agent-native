@@ -4742,6 +4742,7 @@ const zhCN = {
       "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
+    switchHeading: "从 {{from}} 换到 {{apps}}，可以带走什么？",
     chartScale:
       "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",

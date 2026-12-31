@@ -283,6 +283,8 @@ export function switchingFor(
     ...(written?.body.split("\n\n") ?? []),
   ].flatMap((text): Inline[][] => (text ? [[text]] : []));
   return {
+    from: setup.from,
+    names,
     heading: `What can I bring with me from ${setup.from} to ${listed(names)}?`, // i18n-ignore: English comparison guides and reviews.
     table: {
       rowLabel: "What you bring", // i18n-ignore: English comparison guides and reviews.
@@ -310,3 +312,30 @@ export function switchingFor(
   };
 }
 export type Switching = NonNullable<ReturnType<typeof switchingFor>>;
+
+/** A note with its links written out, so one label covers the whole note. */
+export const noteSource = (parts: readonly Inline[]) =>
+  parts
+    .map((part) =>
+      typeof part === "string" ? part : `[${part.text}](${part.href})`,
+    )
+    .join("");
+
+/** The English a page’s switching table can show, for looking up its labels. */
+export function switchingCopy(slug: string | undefined) {
+  const setup = slug === undefined ? undefined : setups[slug];
+  if (!setup) return [];
+  return [
+    "What you bring", // i18n-ignore: English label key.
+    found,
+    setup.lead,
+    cellText(untested),
+    ...setup.rows.flatMap(({ bring, results }) => [
+      bring,
+      ...Object.values(results).flatMap((cell) =>
+        cell ? [cellText(cell)] : [],
+      ),
+    ]),
+    ...setup.checked.map(({ note }) => noteSource(note)),
+  ];
+}

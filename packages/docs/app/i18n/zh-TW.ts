@@ -4759,6 +4759,7 @@ const messages = {
       "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
+    switchHeading: "從 {{from}} 換到 {{apps}}，可以帶走什麼？",
     chartScale:
       "每張圖都有自己的刻度，請比較數字，而不是長條的高度。「通常」指有紀錄的那些週或月的中位數。",
     downloadMeasurements: "下載 {{count}} 筆測量資料（CSV）",
