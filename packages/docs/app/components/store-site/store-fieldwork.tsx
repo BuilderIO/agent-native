@@ -1,6 +1,7 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 
 import { TimingChart, TimingSection } from "./store-editor-timing";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import {
   Grade,
   letterCutoffs,
@@ -907,6 +908,7 @@ export function ApartGrades({ trial }: { trial: Trial }) {
 
 // App-specific pictures already appear in the app galleries.
 export function TrialPictures({ trial }: { trial: Trial }) {
+  const translate = useEvidenceLabel();
   return trial.images
     .filter((image) => !image.app && image.caption)
     .map((image) => (
@@ -921,7 +923,7 @@ export function TrialPictures({ trial }: { trial: Trial }) {
           />
         </a>
         <figcaption className="text-sm text-[var(--b-text-secondary)]">
-          {image.caption} <PictureCredit src={image.src} />
+          {translate(image.caption ?? "")} <PictureCredit src={image.src} />
         </figcaption>
       </figure>
     ));

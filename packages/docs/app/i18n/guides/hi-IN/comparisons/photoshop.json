@@ -658,11 +658,11 @@
     },
     "cmp:photoshop:trial.gn[Compositor]": {
       "h": "2e99896ed340",
-      "t": "यह चार्ट browser में Compositor की तुलना PhotoCraft से करता है।"
+      "t": "यह चार्ट ब्राउज़र में Compositor की तुलना PhotoCraft से करता है।"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
       "h": "cca6ab677729",
-      "t": "यह चार्ट browser में Compositor की तुलना PhotoCraft से करता है। Photoshop ने PhotoCraft की तुलना में कहीं ज़्यादा जल्दी PNG एक्सपोर्ट किया।"
+      "t": "यह चार्ट ब्राउज़र में Compositor की तुलना PhotoCraft से करता है। Photoshop ने PhotoCraft की तुलना में कहीं ज़्यादा जल्दी PNG एक्सपोर्ट किया।"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
@@ -670,7 +670,7 @@
     },
     "cmp:photoshop:add[0].summary": {
       "h": "f00a279812d7",
-      "t": "**GIMP Linux पर तीनों कामों में PhotoCraft से तेज़ था।** सबसे बड़ी बचत layer वाली PSD लिखने में हुई, जिसमें PhotoCraft के मुकाबले लगभग आधा समय लगा।\n\nदोनों ने PNG और PSD में तस्वीर बरकरार रखी। Layer सरल तस्वीरें थीं, इसलिए हम नहीं बता सकते कि text या effect एडिट करने योग्य रहेंगे या नहीं।"
+      "t": "**GIMP Linux पर तीनों कामों में PhotoCraft से तेज़ था।** सबसे बड़ी बचत लेयर वाली PSD लिखने में हुई, जिसमें PhotoCraft के मुकाबले लगभग आधा समय लगा।\n\nदोनों ने PNG और PSD में तस्वीर बरकरार रखी। लेयर सरल तस्वीरें थीं, इसलिए हम नहीं बता सकते कि टेक्स्ट या इफ़ेक्ट एडिट करने योग्य रहेंगे या नहीं।"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

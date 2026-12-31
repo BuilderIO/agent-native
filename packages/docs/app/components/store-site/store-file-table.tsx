@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import type { FileCell, FileResults } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import { Highlights } from "./store-highlights";
 import { Mark } from "./store-photo-report";
 
@@ -25,6 +26,7 @@ export function FileTable({
   evidenceHref,
 }: Omit<FileResults, "takeaway"> & { evidenceHref?: string }) {
   const t = useT();
+  const translate = useEvidenceLabel();
   const results = columns.map((_, i) =>
     rows.some(({ cells = [] }) => hasStatus(cells[i])),
   );
@@ -87,7 +89,11 @@ export function FileTable({
                     above
                   }
                 >
-                  {rowLabel ? app : <EditorLabel name={app} />}
+                  {rowLabel ? (
+                    translate(app)
+                  ) : (
+                    <EditorLabel name={app} label={translate(app)} />
+                  )}
                 </th>
                 {note ? (
                   <td

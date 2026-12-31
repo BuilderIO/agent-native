@@ -3,6 +3,16 @@ import translations from "../components/store-site/store-evidence-labels.json";
 
 const catalogs: Partial<Record<string, Record<string, string>>> = translations;
 
+/**
+ * Every string in a page’s data, so the row labels, picture labels and captions
+ * in it can be looked up with the names.
+ */
+export function pageStrings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value).flatMap(pageStrings);
+}
+
 // Send only the evidence used by this page, never the full translation catalog.
 export function localizedEvidenceLabels(
   locale: string,
@@ -17,6 +27,7 @@ export function localizedEvidenceLabels(
   add("Customization");
   add("Customize with mods");
   for (const name of new Set(names)) {
+    add(name);
     add(options[name]?.note);
   }
   return labels;

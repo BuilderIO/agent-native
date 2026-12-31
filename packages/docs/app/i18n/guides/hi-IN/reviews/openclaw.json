@@ -678,7 +678,7 @@
     },
     "rev:openclaw:story:skills.clip.alt": {
       "h": "dc225d90d49a",
-      "t": "काल्पनिक डेमो कार्यक्षेत्र में Linux टर्मिनल जहाँ cat demo-notes SKILL.md फ़ाइल दिखाता है और openclaw skills info demo-notes बिना कुछ निष्पादित किए कौशल को स्थानीय रूप से पहचानता है।"
+      "t": "काल्पनिक डेमो कार्यक्षेत्र में Linux टर्मिनल जहाँ cat demo-notes SKILL.md फ़ाइल दिखाता है और openclaw skills info demo-notes बिना कुछ निष्पादित किए स्किल को स्थानीय रूप से पहचानता है।"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
       "h": "e04bb99c27b0",

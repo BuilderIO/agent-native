@@ -3,6 +3,7 @@ import { Fragment } from "react";
 
 import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
+import { useEvidenceLabel } from "../store-evidence-labels";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -128,13 +129,14 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
 }
 
 export function ClipFigure({ clip }: { clip: StudyClip }) {
+  const translate = useEvidenceLabel();
   return (
     <figure className="m-0 grid w-full min-w-0 gap-2">
       <div className="rounded-lg">
         <StoreVideo clip={clip} poster={clip.poster} alt={clip.alt} />
       </div>
       <figcaption className="leading-relaxed text-[var(--b-text-secondary)] empty:hidden">
-        {clip.caption}
+        {clip.caption && translate(clip.caption)}
         <ClipCredit src={clip.src} className="mt-1" />
       </figcaption>
     </figure>

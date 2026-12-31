@@ -258,7 +258,7 @@
     },
     "orig:gmail:ch[0].chk": {
       "h": "7c05274264fb",
-      "t": "diciembre de 2026"
+      "t": "Diciembre de 2026"
     },
     "orig:gmail:ch[0].src": {
       "h": "37961931c4a7",
@@ -498,7 +498,7 @@
     },
     "cmp:gmail:trial.method": {
       "h": "8a9776562580",
-      "t": "El 27 de diciembre de 2026 usamos el mismo buzón de prueba con sesión iniciada en ambas aplicaciones alojadas, en un Mac M4 en Chrome 159. Hicimos clic en un enlace en una pestaña nueva y esperamos diez filas legibles de la bandeja de entrada, un resultado de búsqueda por asunto sin obstrucciones o el mensaje más reciente en una conversación de 44 mensajes. Cada resultado tenía que permanecer visible durante dos fotogramas. Contamos la selección de una sugerencia coincidente en Mail y la expansión del contenido recortado en Gmail cuando era necesario. Alternamos qué aplicación iba primero. Al menos una aplicación varió más de un 15% en cada tarea, así que añadimos dos rondas y usamos el valor intermedio de las cinco rondas. Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos. Nuestra página de Superhuman usa una prueba independiente, así que no compares tiempos ni calificaciones entre las dos páginas. Aquí, cada búsqueda comenzó desde un enlace en una pestaña nueva, así que el tiempo incluye cargar la aplicación. Allí, ambas aplicaciones ya estaban abiertas."
+      "t": "El 27 de diciembre de 2026 usamos el mismo buzón de prueba con sesión iniciada en ambas aplicaciones alojadas, en un Mac M4 en Chrome 159. Hicimos clic en un enlace en una pestaña nueva y esperamos diez filas legibles de la bandeja de entrada, un resultado de búsqueda por asunto sin obstrucciones o el mensaje más reciente en una conversación de 44 mensajes. Cada resultado tenía que permanecer visible durante dos fotogramas. Contamos la selección de una sugerencia coincidente en Mail y la expansión del contenido recortado en Gmail cuando era necesario. Alternamos qué aplicación iba primero. Al menos una aplicación varió más de un 15% en cada tarea, así que añadimos dos rondas y usamos el valor intermedio de las cinco rondas. Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2,33 y 5,97 segundos y la bandeja de entrada de Mail entre 1,46 y 2,30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90,84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86,99 a 90,77, con una B en cuatro de los cinco casos. Nuestra página de Superhuman usa una prueba independiente, así que no compares tiempos ni calificaciones entre las dos páginas. Aquí, cada búsqueda comenzó desde un enlace en una pestaña nueva, así que el tiempo incluye cargar la aplicación. Allí, ambas aplicaciones ya estaban abiertas."
     },
     "cmp:gmail:trial.gn[Gmail]": {
       "h": "32e01f230420",

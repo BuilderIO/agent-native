@@ -37,7 +37,10 @@ import {
   gradingTrialIndex,
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
-import { localizedEvidenceLabels } from "../lib/evidence-labels.server";
+import {
+  localizedEvidenceLabels,
+  pageStrings,
+} from "../lib/evidence-labels.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import { walkAppGuide } from "../lib/guides-i18n-walk";
@@ -248,6 +251,7 @@ export async function loader({
           ...guide.apps.map((app) => app.name),
           ...(scores ?? []).map((row) => row.app),
           ...(stage2?.words?.outside ?? []).map((app) => app.name),
+          ...pageStrings([stage2, report?.fieldwork]),
         ])
       : undefined,
     taskLabels: localizedTaskLabels(locale, [
