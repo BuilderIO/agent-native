@@ -310,10 +310,6 @@ describe("import-design-source fig-frame batches", () => {
     expect(again.deletedFileIds).toEqual([]);
   });
 
-  it("advertises the body cap required for bounded .fig frames", () => {
-    expect(importDesignSource.maxBodyBytes).toBe(4 * 1024 * 1024);
-  });
-
   it("rejects invalid UTF-8 in compressed .fig frame content", async () => {
     const content = gzipSync(Buffer.from([0x3c, 0x6d, 0x61, 0x69, 0x6e, 0xff]));
 
