@@ -1,9 +1,23 @@
 ---
 name: store-editorial
-description: Write or review Store app guides, reviews, alternatives and head-to-head comparisons. Use before choosing the outline, writing the lead, requesting footage or changing a shared template.
+description: Write or review Store mod descriptions, listings, demos, galleries, guides, reviews, alternatives and comparisons. Use when adding a mod, updating copy, planning footage or changing a Store template.
 ---
 
-# Start with the reader's decision
+# Store editorial
+
+## Mod listings
+
+Read the card and the opened page separately. Can someone who has never used the mod tell what improves, where it works and how to try it?
+
+- **Card.** Give the mod a recognizable name and one short sentence about the outcome. Save the steps for the detail page.
+- **Detail page.** Lead with the benefit in the host app. For a mod that changes several things, give each meaningful improvement a concrete example. “Resize a large image” misses the point if the same mod also opens layered files and exports PNGs faster. Say which controls people already know, what happens automatically and which setting matters. Mention a tradeoff where it affects the choice.
+- **Demo and gallery.** Show the result in the running app. For speed, show the same input and settings side by side in real time, with clear labels and clocks that stop independently. Use a matching still for the poster. Let the next gallery items show different jobs or measured results. Keep setup and methodology with the evidence. Check that every number describes the operation on screen.
+
+In `packages/docs/app`, check `i18n` for `store.modNames`, `modSummaries` and `modGuides`. The [detail page](../../../app/components/store-site/store-mod-detail.tsx) can show different copy from the card and package README. For several benefits, use the existing [benefits entries](../../../app/components/store-site/store-mod-benefits.ts) with `intro`, `points` and `howTo`. Check translations in `i18n/guides/<locale>/mod-benefits.json` and the guide fallback (`task`, `workflow` and image descriptions). Keep the fallback useful on its own.
+
+Open the actual listing from the card at phone and desktop widths. Read the heading and first screen without playing the clip, then play it and step through the gallery. Check a translated page too. If the page still sells only one example, trace which fields the template rendered.
+
+## Start with the reader's decision
 
 Choose a real question a product designer, developer or product manager asks. Name the job, the app they already use and the payoff worth showing. Check search demand and existing coverage. Drop topics whose answer depends on switching away from the app in the query.
 

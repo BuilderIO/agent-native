@@ -48,4 +48,6 @@ Run the pin and catalog commands above to refresh the package digest and public 
 
 ## Publish a Store listing
 
+Start with [Mod listings](../packages/docs/.agents/skills/store-editorial/SKILL.md#mod-listings) for card copy, the full description and gallery. The website uses separate fields for the summary and the opened page.
+
 For a public app, add the mod to `packages/docs/app/components/store-site/store-mods-data.ts` and include its localized name, summary and guide in the docs catalogs. Use the same recognizable icon and preview as Desktop. Show the feature in the app, check that the controls read at card size and remove private details. Check the app’s Mods tab, site search, Desktop search and the share card. Catalog generation checks for a listing, icon and preview before a new source mod ships.
