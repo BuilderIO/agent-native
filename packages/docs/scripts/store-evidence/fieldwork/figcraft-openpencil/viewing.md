@@ -42,7 +42,7 @@ The rectangle leaves out 43.1% of Figma's changing canvas pixels and 14.1% of Fi
 
 ## Measured results
 
-A second person’s independent calculation of the measured rule from the same frames matched these ends, medians and scores. Times are the middle of three rounds, in ms. Every action is in [viewing-2026-12-30-actions.csv](viewing-2026-12-30-actions.csv).
+A second, independent calculation of the measured rule from the same frames matched these ends, medians and scores. Times are the middle of three rounds, in ms. Every action is in [viewing-2026-12-30-actions.csv](viewing-2026-12-30-actions.csv).
 
 | Job                 | App      | Measured | First pixel comparison | Readers (graded) |
 | ------------------- | -------- | -------: | ---------------------: | ---------------: |
