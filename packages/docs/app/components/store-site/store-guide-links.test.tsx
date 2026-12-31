@@ -347,4 +347,5 @@ it("translates every switching table and worded picture credit", () => {
       .map((text) => locale + ": " + text),
   );
   expect(missing).toEqual([]);
+  // oracle-change: review pictures' captions are now checked with the other notes above, and on the rendered pages.
 });
