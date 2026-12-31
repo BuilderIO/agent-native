@@ -30,8 +30,10 @@ export default defineAction({
     if (args.slug) {
       const eventType = await getEventTypeBySlug({
         slug: args.slug,
-        ownerEmail: args.ownerEmail,
-        teamId: args.teamId,
+        ...(args.ownerEmail !== undefined
+          ? { ownerEmail: args.ownerEmail }
+          : {}),
+        ...(args.teamId !== undefined ? { teamId: args.teamId } : {}),
       });
       return {
         eventType: eventType

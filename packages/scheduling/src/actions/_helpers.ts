@@ -1,3 +1,4 @@
+import { fail } from "@agent-native/core/action";
 import { and, eq } from "drizzle-orm";
 
 import { getSchedulingContext } from "../server/context.js";
@@ -38,7 +39,12 @@ export async function requireOwnedCredential(credentialId: string): Promise<{
     .from(schema.schedulingCredentials)
     .where(eq(schema.schedulingCredentials.id, credentialId));
   const credential = rows[0];
-  if (!credential) throw new Error("Credential not found");
+  if (!credential) {
+    fail("Credential not found", {
+      errorCode: "not_found",
+      statusCode: 404,
+    });
+  }
   const email = currentUserEmail().trim().toLowerCase();
   if (credential.userEmail?.trim().toLowerCase() !== email) {
     throw Object.assign(

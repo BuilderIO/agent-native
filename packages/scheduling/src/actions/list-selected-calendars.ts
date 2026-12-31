@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -14,7 +14,12 @@ export default defineAction({
     const { getDb, schema } = getSchedulingContext();
     const credential = await requireOwnedCredential(args.credentialId);
     const provider = getCalendarProvider(credential.type);
-    if (!provider) throw new Error(`No provider for ${credential.type}`);
+    if (!provider) {
+      fail(`No provider for ${credential.type}`, {
+        errorCode: "provider_not_configured",
+        statusCode: 412,
+      });
+    }
     const all = await provider.listCalendars({
       credentialId: args.credentialId,
     });

@@ -32,6 +32,7 @@ type SqlStatement = string | { sql: string; args?: unknown[] };
 
 function postgresSql(sql: string): string {
   let index = 0;
+  // raw-sql-ok: renumbers ? placeholders; no values enter the text
   return sql.replace(/\?/g, () => "$" + ++index);
 }
 
@@ -249,7 +250,7 @@ describe("calendar credential ownership", () => {
     expect(listCalendars).not.toHaveBeenCalled();
 
     currentUser = OWNER_EMAIL;
-    const result: any = await listSelectedCalendars.run({
+    const result = await listSelectedCalendars.run({
       credentialId: CREDENTIAL_ID,
     });
     expect(listCalendars).toHaveBeenCalledWith({
@@ -462,11 +463,11 @@ describe("calendar credential ownership", () => {
     });
 
     currentUser = undefined;
-    const result: any = await getEventType.run({
+    const result = await getEventType.run({
       slug: "public-meeting",
       ownerEmail: OWNER_EMAIL,
     });
-    expect(result.eventType.locations).toEqual([
+    expect(result.eventType?.locations).toEqual([
       { kind: "zoom", label: "Zoom" },
     ]);
   });
