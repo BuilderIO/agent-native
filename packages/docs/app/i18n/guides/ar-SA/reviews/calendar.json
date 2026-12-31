@@ -53,8 +53,8 @@
       "t": "يضيف Agent-Native Calendar التخطيط متعدد الحسابات والعثور على الأوقات وروابط الحجز فوق Google Calendar. انظر ما يضيفه وأين يتفوق Google Calendar."
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "يساعدك **Agent-Native Calendar** في العثور على وقت مناسب عبر عدة تقاويم Google وأنت على مكتبك. احتفظ بـ Google Calendar على هاتفك لتلقي التنبيهات."
+      "h": "dc74c7414cb1",
+      "t": "يساعدك **Agent-Native Calendar** في العثور على وقت مناسب عبر عدة تقاويم Google ضمن حساب واحد. احتفظ بـ Google Calendar على هاتفك لتلقي التنبيهات."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -361,8 +361,8 @@
       "t": "تذكر صفحة التطبيق أن Agent-Native Calendar يستطيع مزامنة التغييرات مع Google Calendar. وتبقى الأحداث في Google Calendar."
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "يستطيع Google Calendar مقارنة الجداول التي يشاركها الضيوف معك. ويبحث Agent-Native Calendar عن أوقات مناسبة عبر التقاويم التي تربطها."
+      "h": "72df93d05568",
+      "t": "يستطيع Google Calendar مقارنة الجداول التي يشاركها الضيوف معك. ويبحث Agent-Native Calendar عن أوقات مناسبة عبر عدة تقاويم Google ضمن حساب واحد."
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",

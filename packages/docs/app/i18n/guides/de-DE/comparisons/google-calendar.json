@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar kann Änderungen mit Google Calendar synchronisieren. Thunderbird kann Ihre Google-Termine ohne Add-on anzeigen und ändern. Die Termine bleiben in Google Calendar."
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar kann Zeitpläne vergleichen, die Gäste mit Ihnen teilen. Agent-Native Calendar findet passende Zeiten in den Kalendern, die Sie verbinden. Wenn Sie Personen einladen, zeigt Thunderbird die verfügbaren und belegten Zeiten mehrerer Personen in einem Raster an, sofern deren Kalender diese Informationen bereitstellt. So finden Sie einen Termin, der für alle passt."
+      "h": "90fefed4345e",
+      "t": "Google Calendar kann Zeitpläne vergleichen, die Gäste mit Ihnen teilen. Agent-Native Calendar findet passende Zeiten in mehreren Google-Kalendern eines Kontos. Wenn Sie Personen einladen, zeigt Thunderbird die verfügbaren und belegten Zeiten mehrerer Personen in einem Raster an, sofern deren Kalender diese Informationen bereitstellt. So finden Sie einen Termin, der für alle passt."
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",

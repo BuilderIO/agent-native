@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar Google Calendar के ऊपर मल्टी-अकाउंट प्लानिंग, स्लॉट खोज और बुकिंग लिंक्स जोड़ता है। देखें कि यह क्या जोड़ता है और Google Calendar कहाँ जीतता है।"
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** आपके डेस्क पर कई Google कैलेंडरों में से समय ढूँढने में मदद करता है। अलर्ट के लिए अपने फ़ोन पर Google Calendar रखें।"
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** एक ही खाते के कई Google कैलेंडरों में से समय ढूँढने में मदद करता है। अलर्ट के लिए अपने फ़ोन पर Google Calendar रखें।"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -361,8 +361,8 @@
       "t": "हमारी लिस्टिंग के मुताबिक, Agent-Native Calendar Google Calendar के साथ बदलाव सिंक कर सकता है। इवेंट Google Calendar में ही रहते हैं।"
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar उन शेड्यूल की तुलना कर सकता है जिन्हें मेहमान आपके साथ साझा करते हैं। Agent-Native Calendar आपके जोड़े हुए कैलेंडरों में समय ढूँढ़ता है।"
+      "h": "72df93d05568",
+      "t": "Google Calendar उन शेड्यूल की तुलना कर सकता है जिन्हें मेहमान आपके साथ साझा करते हैं। Agent-Native Calendar एक ही खाते के कई Google कैलेंडरों में समय ढूँढ़ता है।"
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",

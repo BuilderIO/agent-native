@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多帳號規劃、找時段和預約連結。看看它增加了什麼，以及 Google Calendar 在哪裡勝出。"
     },
     "rev:calendar:v.intro": {
-      "h": "c8b7ff402761",
-      "t": "**Agent-Native Calendar** 能協助你在辦公桌前協調多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
+      "h": "dc74c7414cb1",
+      "t": "**Agent-Native Calendar** 能協助你協調同一帳號下多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -361,8 +361,8 @@
       "t": "我們的介紹頁指出，Agent-Native Calendar 可以將變更同步到 Google Calendar。活動仍會保留在 Google Calendar。"
     },
     "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar 可以比對訪客與您分享的行程。Agent-Native Calendar 會從您連結的行事曆中找出可用時段。"
+      "h": "72df93d05568",
+      "t": "Google Calendar 可以比對訪客與您分享的行程。Agent-Native Calendar 會從同一帳號下的多個 Google 日曆中找出可用時段。"
     },
     "rev:calendar:note:search-events": {
       "h": "09ca9df8ebd0",

@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不需安裝附加元件，就能顯示和修改你的 Google 行程。行程仍會保留在 Google Calendar 中。"
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar 可以比較訪客與您分享的行程。Agent-Native Calendar 會搜尋您連結的日曆，找出合適時段。邀請他人時，如果對方的日曆提供空閒和忙碌資訊，Thunderbird 會在同一個表格中顯示多人的空閒與忙碌時段，方便您找出大家都合適的時間。"
+      "h": "90fefed4345e",
+      "t": "Google Calendar 可以比較訪客與您分享的行程。Agent-Native Calendar 會搜尋同一帳號下的多個 Google 日曆，找出合適時段。邀請他人時，如果對方的日曆提供空閒和忙碌資訊，Thunderbird 會在同一個表格中顯示多人的空閒與忙碌時段，方便您找出大家都合適的時間。"
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",

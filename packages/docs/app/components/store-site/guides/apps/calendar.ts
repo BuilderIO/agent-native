@@ -16,7 +16,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar works on top of your existing Google Calendar for multi-account planning, slot finding and booking links. **Nothing has to move, and Google Calendar stays beside it for phone alerts and recurring .ics imports.**",
   verdict: {
     intro:
-      "**Agent-Native Calendar** helps you find a time across several Google calendars at your desk. Keep Google Calendar on your phone for alerts.",
+      "**Agent-Native Calendar** helps you find a time across several Google calendars under one account. Keep Google Calendar on your phone for alerts.",
     good: [
       "**Plan across accounts and teammates without moving your calendar.** Events stay in Google Calendar, with day, week and month views, teammate overlays, working locations and multi-calendar slot finding.",
       "**Booking links include some extras Google keeps on paid plans.** Agent-Native Calendar offers single-use links, Zoom or Google Meet links and conflict checks, and its agent can add your own booking questions. We haven’t booked through a single-use or video link.",
@@ -116,7 +116,7 @@ export const calendar: AppGuide = {
     "google-events":
       "Our listing says Agent-Native Calendar can sync changes with Google Calendar. The events stay in Google Calendar.",
     "find-time":
-      "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across the calendars you connect.",
+      "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across several Google calendars under one account.",
     "search-events":
       "Google Calendar search finds past and future events by your search terms. Agent-Native Calendar searches your events from its command bar.",
     "time-zones":

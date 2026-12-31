@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar 可以将更改与 Google Calendar 同步。无需安装附加组件，Thunderbird 就能显示和更改你的 Google 日程。日程仍保存在 Google Calendar 中。"
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar 可以比较访客与您共享的日程。Agent-Native Calendar 会在您连接的日历中查找合适的时间。Thunderbird 邀请多人时，会在一个网格中显示他们的忙闲时间（前提是对方的日历提供此信息），方便您找到大家都合适的时间。"
+      "h": "90fefed4345e",
+      "t": "Google Calendar 可以比较访客与您共享的日程。Agent-Native Calendar 会在同一账号下的多个 Google 日历中查找合适的时间。Thunderbird 邀请多人时，会在一个网格中显示他们的忙闲时间（前提是对方的日历提供此信息），方便您找到大家都合适的时间。"
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",

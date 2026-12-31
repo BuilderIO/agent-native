@@ -61,10 +61,10 @@ export const googleCalendar: GuideData = {
         id: "find-time",
         name: "Find a time for several people",
         values: ["verified", "verified", "verified"],
-        note: "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across the calendars you connect. Thunderbird shows several people’s free and busy times in one grid when you invite them, where their calendar offers that information, so you can find a time that suits everyone.",
+        note: "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across several Google calendars under one account. Thunderbird shows several people’s free and busy times in one grid when you invite them, where their calendar offers that information, so you can find a time that suits everyone.",
         sources: [
           "https://support.google.com/calendar/answer/37161?hl=en",
-          "https://calendar.agent-native.com/",
+          "https://www.agent-native.com/store-preview/evidence/calendar-find-time-2026-12-30.jpg",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavCalendar.sys.mjs",
         ],
       },

@@ -285,8 +285,8 @@
       "t": "Agent-Native Calendar は Google Calendar と変更内容を同期できます。Thunderbird ではアドオンなしで Google の予定を表示、変更できます。予定は Google Calendar に保存されます。"
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar では、ゲストが共有したスケジュールを比較できます。Agent-Native Calendar では、接続したカレンダーから空いている時間を探します。Thunderbird では、ゲストを招待すると、相手のカレンダーで情報が共有されている場合に、複数人の空き時間と予定ありの時間を1つの表で確認できます。全員の都合が合う時間を探せます。"
+      "h": "90fefed4345e",
+      "t": "Google Calendar では、ゲストが共有したスケジュールを比較できます。Agent-Native Calendar では、1つのアカウント内の複数の Google カレンダーから空いている時間を探します。Thunderbird では、ゲストを招待すると、相手のカレンダーで情報が共有されている場合に、複数人の空き時間と予定ありの時間を1つの表で確認できます。全員の都合が合う時間を探せます。"
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",
