@@ -508,7 +508,7 @@
         },
         {
           "file": "007-keep-unsaved.patch",
-          "digest": "0e99c0fe050e60f6f88b46babdfe452209078b0dbdf6fdd0fc956f7493111161"
+          "digest": "5a08db85bf68fa9a2395919662f52921d01038faeeda7ce5f36ac2872eb31ef7"
         },
         {
           "file": "008-scroll-while-dragging-slides.patch",
@@ -580,7 +580,7 @@
         },
         {
           "file": "011-keep-unsaved.patch",
-          "digest": "72b42ec498cb5e12b94b90ff3d8405566d009f37fae75f4176700d85df720e7c"
+          "digest": "dff5da6ff12581c50d49798bbb89dac56ca3dd31bf91b6e6eb1fad2e642e8601"
         }
       ]
     },
