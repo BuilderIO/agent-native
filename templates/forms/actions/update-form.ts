@@ -52,8 +52,6 @@ export default defineAction({
   access: {
     scope: "resource",
     resource: { type: "form", idFrom: "id", level: "editor" },
-    permission: "forms.edit",
-    allowOwnerBypass: true,
   },
   schema: z.object({
     id: z.string().describe("Form ID (required)"),

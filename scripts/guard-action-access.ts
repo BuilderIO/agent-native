@@ -66,18 +66,31 @@ function defineActionNames(sourceFile: ts.SourceFile): Set<string> {
   while (changed) {
     changed = false;
     const visit = (node: ts.Node) => {
-      if (
-        ts.isVariableDeclaration(node) &&
-        ts.isIdentifier(node.name) &&
-        node.initializer &&
-        ((ts.isIdentifier(node.initializer) &&
-          names.has(node.initializer.text)) ||
-          (ts.isPropertyAccessExpression(node.initializer) &&
-            node.initializer.name.text === "defineAction")) &&
-        !names.has(node.name.text)
-      ) {
-        names.add(node.name.text);
-        changed = true;
+      if (ts.isVariableDeclaration(node) && node.initializer) {
+        if (
+          ts.isIdentifier(node.name) &&
+          ((ts.isIdentifier(node.initializer) &&
+            names.has(node.initializer.text)) ||
+            (ts.isPropertyAccessExpression(node.initializer) &&
+              node.initializer.name.text === "defineAction")) &&
+          !names.has(node.name.text)
+        ) {
+          names.add(node.name.text);
+          changed = true;
+        } else if (ts.isObjectBindingPattern(node.name)) {
+          for (const element of node.name.elements) {
+            if (!ts.isIdentifier(element.name)) continue;
+            const prop = element.propertyName ?? element.name;
+            const propName =
+              ts.isIdentifier(prop) || ts.isStringLiteral(prop)
+                ? prop.text
+                : null;
+            if (propName === "defineAction" && !names.has(element.name.text)) {
+              names.add(element.name.text);
+              changed = true;
+            }
+          }
+        }
       }
       ts.forEachChild(node, visit);
     };
@@ -212,6 +225,38 @@ function unwrapObjectLiteral(
   return ts.isObjectLiteralExpression(expr) ? expr : null;
 }
 
+function resolveObjectLiteral(
+  expr: ts.Expression,
+  sourceFile: ts.SourceFile,
+  depth = 0,
+): ts.ObjectLiteralExpression | null {
+  const direct = unwrapObjectLiteral(expr);
+  if (direct) return direct;
+  if (depth >= 5) return null;
+  let current = expr;
+  while (
+    ts.isParenthesizedExpression(current) ||
+    ts.isAsExpression(current) ||
+    ts.isSatisfiesExpression(current) ||
+    ts.isNonNullExpression(current)
+  ) {
+    current = current.expression;
+  }
+  if (!ts.isIdentifier(current)) return null;
+  const declarations = declarationsNamed(sourceFile, current.text);
+  const declaration = declarations.at(0);
+  if (
+    !declaration ||
+    declarations.length !== 1 ||
+    !ts.isVariableDeclaration(declaration) ||
+    !declaration.initializer ||
+    !(ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.Const)
+  ) {
+    return null;
+  }
+  return resolveObjectLiteral(declaration.initializer, sourceFile, depth + 1);
+}
+
 export function isCheckedSourcePath(relPath: string): boolean {
   return (
     IN_SCOPE.test(relPath) &&
@@ -262,8 +307,14 @@ export function findActionAccessProblems(
           if (!accessExpr || !hasValue(accessExpr, sourceFile)) {
             findings.push({ file, line, problem: "missing-action-access" });
           } else {
-            const accessObj = unwrapObjectLiteral(accessExpr);
-            if (accessObj) {
+            const accessObj = resolveObjectLiteral(accessExpr, sourceFile);
+            if (!accessObj) {
+              findings.push({
+                file,
+                line: lineOf(accessExpr),
+                problem: "invalid-access-scope",
+              });
+            } else {
               const scopeProp = accessObj.properties.find(
                 (prop) => propertyName(prop) === "scope",
               );

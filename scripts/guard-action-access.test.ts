@@ -103,6 +103,24 @@ void describe("action access guard", () => {
     ]);
   });
 
+  void it("tracks destructured defineAction aliases and resolves aliased access objects", () => {
+    const source = [
+      "const { defineAction: makeAction } = coreAction;",
+      "const { defineAction } = coreAction;",
+      "const noPolicy = {};",
+      'const validPolicy = { scope: "org" };',
+      "export const a = makeAction({ run });",
+      "export const b = defineAction({ access: noPolicy, run });",
+      "export const c = defineAction({ access: validPolicy, run });",
+      "export const d = defineAction({ access: dynamicPolicy(), run });",
+    ].join("\n");
+    assert.deepEqual(flagged(source), [
+      "5: missing-action-access",
+      "6: invalid-access-scope",
+      "8: missing-action-access",
+    ]);
+  });
+
   void it("scopes paths like other action guards", () => {
     assert.equal(isCheckedSourcePath("templates/forms/actions/x.ts"), true);
     assert.equal(
