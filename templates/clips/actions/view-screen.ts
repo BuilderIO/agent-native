@@ -166,7 +166,7 @@ async function fetchTranscript(
 
 async function fetchComments(
   recordingId: string,
-  visibility: string | null | undefined,
+  visibility: "private" | "org" | "public" | null | undefined,
 ) {
   const access = await assertCommentAccess(recordingId, "read");
   const rows = await listRecordingComments(recordingId, {
