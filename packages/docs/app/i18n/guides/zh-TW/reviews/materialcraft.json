@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft 中的 Atomic 範例節點圖與 Rounded cube 的 3D 預覽。將 Base Color 設為銅色並把 Metalness 調至 1 後，白色立方體會變成帶有圓點浮雕的光澤金屬銅，3D 檢視傾斜以呈現邊角高光，接著設定恢復為白色表面。"
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "MaterialCraft 的 C 級很接近分界：51.5 分，而 C 級從 50 分起。它來自一項包含四項工作的 Mac 新測試，取代原本三項工作的 Linux 測試。這並不表示 MaterialCraft 變快了。"
     }
   }
 }

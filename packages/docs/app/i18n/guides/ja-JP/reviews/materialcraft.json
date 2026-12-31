@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft の Atomic サンプルグラフと Rounded cube の 3D プレビュー。Base Color を銅色に設定し Metalness を 1 に上げると、白い立方体がドット状の凹凸を持つ光沢のある金属銅に変わり、角に沿ったハイライトを捉えるように 3D ビューが傾いた後、設定が元の白い仕上げに戻ります。"
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "MaterialCraft の C は境界に近い評価です。スコアは 51.5 で、C は 50 からです。これは、3 つの作業で行った Linux のテストに代わる、4 つの作業の Mac での新しいテストによるものです。MaterialCraft が速くなったことを示すものではありません。"
     }
   }
 }

@@ -382,7 +382,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     pages.set(slug, html);
   }
   expect(rows.find((row) => row.id === "materialcraft")?.performance).toBe(
-    18.60989511802,
+    // oracle-change: A four-job Mac test replaces the three-job Linux test of the web edition.
+    26.55518873282,
   );
   expect(decodeHtml(pages.get("substance-3d-designer") ?? "")).toContain(
     "The D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.",

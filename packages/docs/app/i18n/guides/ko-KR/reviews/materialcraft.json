@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft의 Atomic 샘플 그래프와 Rounded cube 3D 미리보기. Base Color를 구리색으로 설정하고 Metalness를 1로 높이면 흰색 정육면체가 점무늬 양각이 있는 광택 금속 구리로 바뀌고, 모서리의 하이라이트가 드러나도록 3D 보기가 기울어진 뒤 설정이 다시 흰색 마감으로 돌아갑니다."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "3f280c3bf7e8",
+      "t": "MaterialCraft의 C는 경계에 가깝습니다. 점수는 51.5이며 C는 50부터입니다. 이 등급은 세 가지 작업의 Linux 테스트를 대체한, 네 가지 작업의 새 Mac 테스트에서 나왔습니다. MaterialCraft가 더 빨라졌다는 뜻은 아닙니다."
     }
   }
 }
