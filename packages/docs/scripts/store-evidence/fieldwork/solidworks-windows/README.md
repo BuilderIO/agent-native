@@ -19,11 +19,31 @@ letter changes. Score: SolidCraft A (100), FreeCAD D (15.9), SOLIDWORKS D (12.6)
 
 ## How the rows were recorded
 
-The rows in runs.csv were typed from the PC's screen, because the PC shut down before its own files
-could be copied. Kit runs: rounds 2 and 3 in place, round 1 edits in fresh apps afterwards with the
+The rows in runs.csv were typed from the PC's screen. Its change logs and time files were copied
+on December 27, before it shut down; its finish pictures were not. Kit runs: rounds 2 and 3 in place, round 1 edits in fresh apps afterwards with the
 model opened by hand. The corner rule was checked against the change logs of rounds 1 to 3; one
 step was affected (SOLIDWORKS round 3 Open, 35.947 s corrected to 26.358 s). The logs for the
 round 1 edits and SolidCraft round 4 have not been rechecked.
+
+## How early each job could have ended
+
+On December 30 we checked the opening and moving times in those change logs again. The logs show
+when the screen changed, not what it showed. So the recorded time is the latest a job could have
+ended, and the first large redraw that could show the result is the earliest. In seconds, rounds 1,
+2 and 3:
+
+| App        | Job  | Earliest               | Recorded               |
+| ---------- | ---- | ---------------------- | ---------------------- |
+| SOLIDWORKS | Open | 26.633, 25.524, 25.802 | 27.200, 26.075, 26.358 |
+| SOLIDWORKS | Move | 3.173, 3.439, 3.498    | 5.127, 5.335, 5.519    |
+| FreeCAD    | Open | 34.429, 32.958, 30.660 | 37.662, 36.558, 34.328 |
+| FreeCAD    | Move | 10.896, 11.870, 10.721 | 11.070, 12.061, 10.883 |
+
+SOLIDWORKS still opens the model and moves the part sooner than FreeCAD. Its export times stop when
+the file is written and the app responds, and the logs don't show when its file was complete. Second
+and third place (FreeCAD, then SOLIDWORKS) would swap only if SOLIDWORKS' export really took under
+36.7 seconds instead of 46.1, with opening and moving at their earliest. With opening and moving as
+recorded, it would have to be under 23.2 seconds.
 
 ## Against the Mac test
 
