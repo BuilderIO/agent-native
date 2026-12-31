@@ -7083,6 +7083,15 @@ async function mountBetterAuthRoutes(
           captureAuthError(error, { route: "magic-link" });
         }
         try {
+          // Better Auth decodes callbacks again after parsing the query. Keep
+          // &verifier inside the new-user redirect's nested return parameter.
+          const signup = verificationURL.searchParams.get("newUserCallbackURL");
+          if (signup) {
+            verificationURL.searchParams.set(
+              "newUserCallbackURL",
+              encodeURIComponent(signup),
+            );
+          }
           const verificationRequest = new Request(verificationURL, {
             method: "GET",
             headers: event.headers,

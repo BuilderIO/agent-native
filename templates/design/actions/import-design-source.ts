@@ -1,5 +1,11 @@
+import { gunzipSync } from "node:zlib";
+
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { listAppState } from "@agent-native/core/application-state";
 import uploadImage, {
   commitUploadReceiptsForImport,
@@ -18,7 +24,10 @@ import {
   type SavedImportedDesignFile,
 } from "../server/lib/import-design-files.js";
 import { MAX_UPLOAD_BYTES } from "../server/lib/request-body-limits.js";
-import { MAX_FIG_FRAME_HTML_BYTES } from "../shared/fig-to-frames.js";
+import {
+  MAX_FIG_FILE_FRAME_HTML_BYTES,
+  MAX_FIG_FRAME_HTML_BYTES,
+} from "../shared/fig-to-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { deleteDesignFilesByOperationSourcePrefix } from "./delete-file.js";
 
@@ -31,19 +40,41 @@ const htmlContent = z
 
 interface FigFrameInput {
   content: string;
-  originalName?: string;
-  frameTitle?: string;
-  frameWidth?: number;
-  frameHeight?: number;
-  frameX?: number;
-  frameY?: number;
-  clientImportId?: string;
+  originalName?: string | undefined;
+  frameTitle?: string | undefined;
+  frameWidth?: number | undefined;
+  frameHeight?: number | undefined;
+  frameX?: number | undefined;
+  frameY?: number | undefined;
+  clientImportId?: string | undefined;
 }
 
-function ensureHtmlSize(content: string) {
-  if (Buffer.byteLength(content, "utf8") > MAX_HTML_IMPORT_BYTES) {
-    throw new Error("HTML import content is too large (max 2 MB).");
+function ensureHtmlSize(content: string, maxBytes = MAX_HTML_IMPORT_BYTES) {
+  if (Buffer.byteLength(content, "utf8") > maxBytes) {
+    fail(
+      `HTML import content is too large (max ${maxBytes / 1024 / 1024} MB).`,
+      { errorCode: "html_import_too_large", statusCode: 413 },
+    );
   }
+}
+
+function frameContent({
+  content,
+  contentGzipBase64,
+}: {
+  content?: string | undefined;
+  contentGzipBase64?: string | undefined;
+}): string {
+  if (content !== undefined && contentGzipBase64 === undefined) return content;
+  if (content === undefined && contentGzipBase64 !== undefined) {
+    return gunzipSync(Buffer.from(contentGzipBase64, "base64"), {
+      maxOutputLength: MAX_FIG_FILE_FRAME_HTML_BYTES,
+    }).toString("utf8");
+  }
+  fail("Each frame needs `content` or `contentGzipBase64`.", {
+    errorCode: "invalid_frame_content",
+    statusCode: 400,
+  });
 }
 
 function requireContent(content: string | undefined): string {
@@ -77,7 +108,9 @@ async function importFigFrames(args: {
   context: ActionRunContext | undefined;
 }) {
   const { designId, frames, batchId } = args;
-  for (const frame of frames) ensureHtmlSize(frame.content);
+  for (const frame of frames) {
+    ensureHtmlSize(frame.content, MAX_FIG_FILE_FRAME_HTML_BYTES);
+  }
   const batchPrefix = batchId ? `fig-import:${batchId}:` : undefined;
   const operationSources = frames.map((frame) =>
     frame.clientImportId ? `fig-import:${frame.clientImportId}` : undefined,
@@ -201,7 +234,8 @@ export default defineAction({
     frames: z
       .array(
         z.object({
-          content: htmlContent,
+          content: z.string().max(MAX_FIG_FILE_FRAME_HTML_BYTES).optional(),
+          contentGzipBase64: z.string().optional(),
           originalName: z.string().optional(),
           frameTitle: z.string().optional(),
           frameWidth: z.number().optional(),
@@ -242,7 +276,10 @@ export default defineAction({
     }
 
     if (sourceType === "fig-frame") {
-      const frames: FigFrameInput[] = input.frames ?? [
+      const frames: FigFrameInput[] = input.frames?.map((frame) => ({
+        ...frame,
+        content: frameContent(frame),
+      })) ?? [
         {
           content: requireContent(content),
           originalName,
