@@ -1905,8 +1905,8 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(originalScores.performance).toBeCloseTo(68.9, 1);
   const review = reviews.find((item) => item.id === "texturecraft");
   assert(review);
-  // oracle-change: A new five-round test of the web edition and Mac app, December 30, 2026.
-  expect(reviewReport(review).score.performance).toBeCloseTo(8.04, 1);
+  // oracle-change: The faster-bake web build was timed against the Mac app on December 31, 2026.
+  expect(reviewReport(review).score.performance).toBeCloseTo(21.18, 1);
   expect(reviewReport(review).trials[0]?.runs[0]?.app).toBe("TextureCraft");
 });
 

@@ -49,8 +49,8 @@
       "t": "Painter と TextureCraft の同じ16機能を確認しました。"
     },
     "rev:texturecraft:gradeNote": {
-      "h": "e3708250879f",
-      "t": "TextureCraft の総合評価は、C にわずかに届きません。"
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft の総合評価は、C の基準をわずかに上回ります。"
     },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
@@ -109,8 +109,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "a0068fef7c7d",
-      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。Get で入る TextureCraft は、Linux で 4096 のアンビエントオクルージョンマップのベイクに約47分かかりました。ArmorPaint は2秒でした。"
+      "h": "3440cde57759",
+      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、3つの作業すべてで開発元の Mac アプリより低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。Linux では、以前の Web 版ビルドは 4096 のアンビエントオクルージョンマップのベイクに約47分かかりました。ArmorPaint は2秒でした。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
