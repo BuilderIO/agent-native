@@ -1,0 +1,103 @@
+diff --git a/crates/ui-egui/tests/it/keys_in_one_update.rs b/crates/ui-egui/tests/it/keys_in_one_update.rs
+new file mode 100644
+index 0000000..c42491e
+--- /dev/null
++++ b/crates/ui-egui/tests/it/keys_in_one_update.rs
+@@ -0,0 +1,85 @@
++//! A busy window handles several typed keys in one screen update. None of them may be lost, and each
++//! goes to whatever has the keyboard by then: the grid or the cell editor.
++
++use egui::{Event, Key, Modifiers, RawInput};
++use gridcraft_ui_egui::SheetApp;
++use serde_json::json;
++
++type Harness = egui_kittest::Harness<'static, SheetApp>;
++
++fn press(key: Key) -> [Event; 2] {
++    [true, false].map(|pressed| Event::Key { key, physical_key: Some(key), pressed, repeat: false, modifiers: Modifiers::NONE })
++}
++
++/// `typed` as a keyboard sends it: a press, its text, a release. A new line is Enter, a tab is Tab.
++fn typing(typed: &str) -> Vec<Event> {
++    typed
++        .chars()
++        .flat_map(|c| match c {
++            '\n' => press(Key::Enter).to_vec(),
++            '\t' => press(Key::Tab).to_vec(),
++            _ => {
++                let [down, up] = press(Key::from_name(&c.to_string()).unwrap());
++                vec![down, Event::Text(c.to_string()), up]
++            }
++        })
++        .collect()
++}
++
++/// One screen update given `events`, then idle ones, each through the app's raw input hook.
++fn update(h: &mut Harness, mut events: Vec<Event>) {
++    for _ in 0..24 {
++        let ctx = h.ctx.clone();
++        let mut raw = RawInput { events: std::mem::take(&mut events), ..Default::default() };
++        h.state_mut().raw_input_hook(&ctx, &mut raw);
++        h.input_mut().modifiers = raw.modifiers;
++        h.input_mut().events.append(&mut raw.events);
++        h.step();
++    }
++}
++
++fn fixture() -> Harness {
++    let mut h = crate::support::harness(crate::support::blank_session(), 4);
++    h.state_mut().run("selection.set", json!({"cell": "B2"})).unwrap();
++    h.run_steps(2);
++    h
++}
++
++fn cell(h: &mut Harness, cell: &str) -> String {
++    let got = h.state_mut().run("cell.get", json!({"cell": cell})).unwrap();
++    got["text"].as_str().unwrap_or_default().to_string()
++}
++
++#[test]
++fn every_character_typed_in_one_update_reaches_the_editor() {
++    let mut h = fixture();
++    update(&mut h, typing("1.1"));
++    assert_eq!(h.state().editor.as_ref().map(|e| e.text.as_str()), Some("1.1"));
++}
++
++/// The first key opened the editor in time; the busy moment came after it.
++#[test]
++fn keys_after_the_first_one_arrive_together() {
++    let mut h = fixture();
++    update(&mut h, typing("1"));
++    update(&mut h, typing(".15\n"));
++    assert_eq!(cell(&mut h, "B2"), "1.15");
++    assert!(h.state().editor.is_none());
++}
++
++#[test]
++fn enter_and_tab_between_the_characters_keep_their_place() {
++    let mut h = fixture();
++    update(&mut h, typing("1.1\n23\t45\n"));
++    assert_eq!([cell(&mut h, "B2"), cell(&mut h, "B3"), cell(&mut h, "C3")], ["1.1", "23", "45"]);
++}
++
++/// A shortcut after the text doesn't take the text for its own.
++#[test]
++fn text_before_a_shortcut_still_starts_an_edit() {
++    let mut h = fixture();
++    let mut events = typing("7");
++    events.push(Event::Key { key: Key::F, physical_key: Some(Key::F), pressed: true, repeat: false, modifiers: Modifiers::COMMAND });
++    update(&mut h, events);
++    assert_eq!(h.state().editor.as_ref().map(|e| e.text.as_str()), Some("7"));
++}
+diff --git a/crates/ui-egui/tests/it/main.rs b/crates/ui-egui/tests/it/main.rs
+index b3d966b..db21e60 100644
+--- a/crates/ui-egui/tests/it/main.rs
++++ b/crates/ui-egui/tests/it/main.rs
+@@ -70,6 +70,7 @@ mod insert_copied_cells;
+ mod interaction;
+ mod interface_scale;
+ mod keyboard_shortcuts;
++mod keys_in_one_update;
+ mod keytips_generated;
+ mod legacy_keytips;
+ mod macro_editor;

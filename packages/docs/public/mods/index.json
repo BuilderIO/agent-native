@@ -577,6 +577,10 @@
         {
           "file": "011-keep-unsaved.patch",
           "digest": "5cc90282678b996abbae2c280cc626746abdd11f38292dd017316f37e22129ea"
+        },
+        {
+          "file": "012-keep-every-key.patch",
+          "digest": "4dc37804bf0e57312c8f16d99a0aae24cd6b31a86076b7d1e392e247a6975748"
         }
       ]
     },
