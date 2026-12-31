@@ -1,11 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Handy showed the final text soonest after we stopped recording, and Wispr Flow was close behind. The speed grade covers only the wait for the finished text after we released the shortcut. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”. Handy, Hex and Wispr Flow got the words right every time. OpenWhispr did not.";
+  "We timed Wispr Flow in a separate session, so the table shows only Handy, Hex and OpenWhispr. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,
-  ownSession: ["Wispr Flow"],
   apart: true,
   platform: "mac",
   metric: "Time from stopping dictation to seeing the text",
@@ -72,26 +71,6 @@ export const dictationTrial: Trial = {
         {
           task: "Weekly update (66 seconds)",
           ms: [2046.8394583463669, 2039.2304166555405, 2053.051291704178],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "Wispr Flow",
-      tasks: [
-        {
-          task: "Meeting sentence (2.8 seconds)",
-          ms: [488.3208333849907, 487.00066661834717, 546.9831249713898],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Garden description (64 seconds)",
-          ms: [871.6925833821297, 1002.438416659832, 924.1284166574478],
-          rounds: [1, 2, 3],
-        },
-        {
-          task: "Weekly update (66 seconds)",
-          ms: [920.2604583501816, 886.8642500042915, 912.1290000081062],
           rounds: [1, 2, 3],
         },
       ],

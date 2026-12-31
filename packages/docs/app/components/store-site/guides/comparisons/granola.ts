@@ -70,9 +70,9 @@ export const granola: GuideData = {
       {
         id: "fix-transcript",
         name: "Fix a wrong word in the transcript",
-        values: ["missing", "missing", "verified", "missing"],
-        tested: [0, 1, 2, 3],
-        note: "In Anarlog, stop recording and choose the pencil above the transcript. Our correction and Jon’s name were still there after a restart. We found no way to do this in Yogurt or Meetily, whose users have asked for it since March 2026. In Granola for Mac 7.971.5, typing over a selected word left it unchanged, and we found no control for editing the transcript.",
+        values: ["unknown", "missing", "verified", "missing"],
+        tested: [1, 2, 3],
+        note: "We couldn’t verify whether Granola lets you edit the transcript. In Anarlog, choose the pencil above the transcript after recording. Our correction and Jon’s name survived a restart. We found no such control in Yogurt or Meetily.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           "https://github.com/Zackriya-Solutions/meetily/issues/377",
@@ -149,8 +149,7 @@ export const granola: GuideData = {
         id: "import-granola",
         name: "Bring your Granola notes",
         values: ["verified", "missing", "partial", "verified"],
-        tested: [2, 3],
-        note: "Yogurt kept everything in our made-up Granola CSV, including titles, dates and speakers. Anarlog kept the notes, summaries and transcripts, but named every meeting after the file and left out the date. We found no Granola import in Meetily. We haven’t tried a real Granola export.",
+        note: "Yogurt accepts a Granola CSV. Anarlog offers import when it detects the Granola app. We couldn’t find a way to import Granola notes into Meetily. We haven’t tested Yogurt or Anarlog with a real Granola export.",
         sources: [
           `${granolaDocs}/sharing/exporting-notes`,
           meetily,

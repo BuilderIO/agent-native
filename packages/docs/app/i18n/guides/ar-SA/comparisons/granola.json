@@ -358,8 +358,8 @@
       "t": "**حفظ Yogurt عناوين وتواريخ اجتماعاتنا المختلقة، بينما لم يفعل Anarlog ذلك.** اطلب التصدير من Granola قبل حذف حسابك."
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "اختلقنا الاجتماعات في ملف CSV الخاص بنا. لم نجرب نقل مكتبة Granola حقيقية، لأن ذلك يتطلب حساب Granola فيه اجتماعات حقيقية."
+      "h": "a0fa51474cf9",
+      "t": "أنشأنا ملف CSV يدويًا. احتفظ Yogurt بالعناوين والتواريخ وأسماء المتحدثين. واحتفظ Anarlog بالنص لكنه عرض اسم الملف وتاريخ الاستيراد ومتحدثًا واحدًا. لم نختبر ملفًا صدّره Granola فعلًا."
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "ملف CSV الخاص بـ Granola أو اتصال مباشر"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "توقع العناوين والتواريخ والملاحظات والملخصات والمتحدثين من ملف CSV. حدّث Yogurt قبل الاستيراد المباشر، لأن خطأً أُصلح في ديسمبر 2026 كان يتسبب في تفويته للاجتماعات الأقدم."
+      "h": "0a98a708b53c",
+      "t": "احتفظ Yogurt بالعناوين والتواريخ والملاحظات والملخصات وأسماء المتحدثين في ملف CSV الذي أنشأناه يدويًا. حدّث Yogurt قبل الاستيراد المباشر. أُصلح في ديسمبر 2026 خطأ كان يتسبب في تخطي اجتماعات قديمة."
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "ملف CSV الخاص بـGranola. لم يظهر الخيار إلا بعد تثبيت تطبيق Granola."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "انتقلت الملاحظات والملخصات والنصوص المفرغة، لكن **سُمي كل اجتماع باسم الملف ولم يكن له تاريخ**. وما زال ملف CSV يحتوي على كليهما."
+      "h": "ee19d4ac1ca9",
+      "t": "احتفظ Anarlog بالملاحظات والملخصات والنصوص المفرّغة. واستخدم اسم الملف عنوانًا وعرض تاريخ الاستيراد بدلًا من تاريخ الاجتماع."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -462,8 +462,8 @@
       "t": "ينزل Meetily وYogurt نموذجا يكتبه لك. بالنسبة لـ Anarlog تعد برنامجا منفصلا مثل Ollama أو LM Studio، أو تستخدم Apple Intelligence على Mac مدعوم. ملخصات Granola تُكتب عبر الشبكة."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "في Anarlog، أوقف التسجيل واختر القلم فوق النص المفرغ. تصحيحنا واسم Jon بقيا بعد إعادة التشغيل. لم نجد طريقة لفعل هذا في Yogurt أو Meetily، اللذين طلب مستخدموهما ذلك منذ مارس 2026. في Granola for Mac 7.971.5، لم تتغير الكلمة المحددة عند الكتابة فوقها، ولم نجد أداة لتحرير النص المنسوخ."
+      "h": "36a88b221c42",
+      "t": "لم نتمكن من التأكد مما إذا كان Granola يتيح تعديل النص المفرّغ. في Anarlog، اختر القلم فوق النص بعد التسجيل. بقي التصحيح واسم Jon بعد إعادة التشغيل. لم نجد خيارًا مماثلًا في Yogurt أو Meetily."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "يقبل Yogurt ملفات MP3 وM4A وWAV. ويقبل Anarlog أيضا بعض الملفات الأخرى والنصوص المفرغة الجاهزة. استيراد Meetily في النسخة التجريبية beta. على جهاز Mac، حول كل من Meetily وYogurt ملف WAV قصيرا إلى نص مفرغ دون الوصول إلى الميكروفون. في Anarlog على جهاز Mac، اخترنا More → Upload audio وفرّغ التطبيق ملف WAV على الجهاز."
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "حفظ Yogurt كل شيء في ملف Granola CSV المختلق الخاص بنا، بما في ذلك العناوين والتواريخ والمتحدثين. حفظ Anarlog الملاحظات والملخصات والنصوص المفرغة، لكنه سمى كل اجتماع باسم الملف وترك التاريخ خارجا. لم نجد أي استيراد لـGranola في Meetily. لم نجرب تصدير Granola حقيقيا."
+      "h": "df726482db53",
+      "t": "يقبل Yogurt ملفات CSV من Granola. ويعرض Anarlog خيار الاستيراد عندما يكتشف تطبيق Granola. لم نجد طريقة لاستيراد ملاحظات Granola إلى Meetily. ولم نختبر Yogurt أو Anarlog بملف صدّره Granola فعلًا."
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "نصيحة Yogurt حول التسجيل"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "لم نشغل مكالمة اختبارنا لـ Granola، لذا لا نستطيع قول كم سيستغرق تلخيصها."
+      "h": "be23bdc02460",
+      "t": "تحظر شروط Granola اختبارات قياس الأداء، لذلك لم نقِس سرعته."
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "تقارير قليلة جدا"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "ليس لـ Meetily طريقة لإحضار ملاحظات Granola القديمة استطعنا إيجادها."
+      "h": "4931e06acd98",
+      "t": "لم نجد طريقة لاستيراد ملاحظات Granola إلى Meetily."
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "تقارير قليلة جدا"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "لم نجرب نقل مكتبة Granola، لأن ذلك يحتاج حساب Granola فيه اجتماعات حقيقية."
+      "h": "478777823aa6",
+      "t": "لم نختبر Anarlog بملف صدّره Granola فعلًا."
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "تقارير قليلة جدا"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "لم نجرب نقل مكتبة Granola، لأن ذلك يحتاج حساب Granola فيه اجتماعات حقيقية."
+      "h": "d51a5599d1f7",
+      "t": "لم نختبر Yogurt بملف صدّره Granola فعلًا."
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",

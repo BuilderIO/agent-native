@@ -422,8 +422,8 @@
       "t": "GitHub 上的 OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "58a60c6ba334",
-      "t": "**三個免費應用程式都在你自己的電腦上口述；Wispr Flow 在它的雲端口述。** 在 iPhone 上，可以嘗試 OpenWhispr 進行沒有每週額度限制的離線口述。"
+      "h": "e5a760125176",
+      "t": "**三個免費應用程式都在你自己的電腦上口述；Wispr Flow 在它的雲端口述。** 在 iPhone 上，可以嘗試 OpenWhispr 進行沒有每週額度限制的離線口述。 我們檢查了 Hex、Handy 和 OpenWhispr 的功能並測量聽寫速度，但尚未評估版本發布紀錄和統計使用者意見，因此沒有給出整體評分。"
     },
     "cmp:wispr-flow:takeaway": {
       "h": "2e41fdf459dc",
@@ -586,8 +586,8 @@
       "t": "從停止口述到看見文字的時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "停止錄音後，Handy 最快顯示最終文字，Wispr Flow 緊追在後。速度評級只涵蓋放開快捷鍵後等待完成文字的時間。在三次 garden 測試中，OpenWhispr 都把 “overlooking the water” 寫成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正確辨識了文字，OpenWhispr 則沒有。"
+      "h": "06ee24a2a49a",
+      "t": "我們另一次才測量 Wispr Flow 的速度，因此表中只列出 Handy、Hex 和 OpenWhispr。三次描述花園的測試中，OpenWhispr 都將「overlooking the water」寫成「overlooking theoking the water」。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

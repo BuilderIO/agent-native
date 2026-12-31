@@ -358,8 +358,8 @@
       "t": "**Yogurt behielt die Titel und Daten unserer erfundenen Besprechungen, und Anarlog nicht.** Fordern Sie den Export bei Granola an, bevor Sie Ihr Konto löschen."
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "Wir haben die Besprechungen in unserer CSV erfunden. Wir haben noch nicht versucht, eine echte Granola-Bibliothek zu übertragen, weil dafür ein Granola-Konto mit echten Besprechungen nötig ist."
+      "h": "a0fa51474cf9",
+      "t": "Wir haben die CSV-Datei von Hand erstellt. Yogurt behielt Titel, Daten und Sprecher bei. Anarlog übernahm den Text, zeigte aber den Dateinamen, das Importdatum und nur einen Sprecher an. Einen echten Granola-Export haben wir nicht getestet."
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "Granolas CSV-Datei oder eine direkte Verbindung"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "Erwarte aus der CSV Titel, Daten, Notizen, Zusammenfassungen und Sprecher. Aktualisiere Yogurt vor einem direkten Import, denn ein Fehler, der im Dezember 2026 behoben wurde, führte dazu, dass ältere Besprechungen fehlten."
+      "h": "0a98a708b53c",
+      "t": "Yogurt behielt Titel, Daten, Notizen, Zusammenfassungen und Sprecher aus unserer von Hand erstellten CSV-Datei bei. Aktualisieren Sie Yogurt vor dem Direktimport. Ein im Dezember 2026 behobener Fehler führte dazu, dass ältere Besprechungen fehlten."
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "Die CSV-Datei von Granola. Die Option erschien erst, nachdem die Granola-App installiert war."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "Notizen, Zusammenfassungen und Transkripte kamen mit, aber **jede Besprechung war nach der Datei benannt und hatte kein Datum**. Die CSV hat beides noch."
+      "h": "ee19d4ac1ca9",
+      "t": "Anarlog übernahm Notizen, Zusammenfassungen und Transkripte. Als Titel erschien der Dateiname, als Datum der Importtag statt des Besprechungstags."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -462,8 +462,8 @@
       "t": "Meetily und Yogurt laden ein Modell herunter, das sie für Sie schreibt. Für Anarlog richten Sie ein separates Programm wie Ollama oder LM Studio ein oder nutzen Apple Intelligence auf einem unterstützten Mac. Granolas Zusammenfassungen werden online geschrieben."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. In Granola für Mac 7.971.5 blieb ein markiertes Wort beim Überschreiben unverändert, und wir fanden keine Funktion zum Bearbeiten des Transkripts."
+      "h": "36a88b221c42",
+      "t": "Wir konnten nicht klären, ob sich das Transkript in Granola bearbeiten lässt. Wählen Sie in Anarlog nach der Aufnahme den Stift über dem Transkript. Unsere Korrektur und Jons Name blieben nach einem Neustart erhalten. In Yogurt und Meetily fanden wir keine solche Funktion."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "Yogurt akzeptiert MP3-, M4A- und WAV-Dateien. Anarlog akzeptiert außerdem einige andere Formate und fertige Transkripte. Der Import von Meetily befindet sich in der Beta-Phase. Auf einem Mac haben Meetily und Yogurt jeweils eine kurze WAV-Datei ohne Mikrofonzugriff in ein Transkript umgewandelt. In Anarlog auf einem Mac wählten wir More → Upload audio und die App transkribierte eine WAV-Datei auf dem Gerät."
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "Yogurt behielt alles in unserer erfundenen Granola-CSV, einschließlich Titel, Daten und Sprecher. Anarlog behielt die Notizen, Zusammenfassungen und Transkripte, benannte aber jede Besprechung nach der Datei und ließ das Datum aus. Wir haben in Meetily keinen Granola-Import gefunden. Wir haben keinen echten Granola-Export versucht."
+      "h": "df726482db53",
+      "t": "Yogurt liest CSV-Dateien von Granola. Anarlog bietet den Import an, wenn es die Granola-App erkennt. In Meetily fanden wir keinen Import für Granola-Notizen. Einen echten Granola-Export haben wir weder in Yogurt noch in Anarlog getestet."
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "Yogurts Rat zum Aufzeichnen"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "Wir spielten unseren Test-Anruf nicht für Granola ab, sodass wir nicht sagen können, wie lange es dauern würde, ihn zusammenzufassen."
+      "h": "be23bdc02460",
+      "t": "Granolas Nutzungsbedingungen verbieten Benchmarks. Deshalb haben wir die Geschwindigkeit der App nicht gemessen."
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "Zu wenige Berichte"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "Meetily hat keinen Weg, alte Granola-Notizen hereinzubringen, den wir finden konnten."
+      "h": "4931e06acd98",
+      "t": "In Meetily fanden wir keine Möglichkeit, Granola-Notizen zu importieren."
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "Zu wenige Berichte"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "Wir haben nicht versucht, eine Granola-Bibliothek zu verschieben, weil das ein Granola-Konto mit echten Besprechungen darin braucht."
+      "h": "478777823aa6",
+      "t": "Wir haben Anarlog noch nicht mit einem echten Granola-Export getestet."
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "Zu wenige Berichte"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "Wir haben nicht versucht, eine Granola-Bibliothek zu verschieben, weil das ein Granola-Konto mit echten Besprechungen darin braucht."
+      "h": "d51a5599d1f7",
+      "t": "Wir haben Yogurt noch nicht mit einem echten Granola-Export getestet."
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",

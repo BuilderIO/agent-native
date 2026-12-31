@@ -422,8 +422,8 @@
       "t": "GitHub의 OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "58a60c6ba334",
-      "t": "**무료 앱 셋은 모두 본인 컴퓨터에서 받아쓰기를 하고 Wispr Flow는 클라우드에서 받아쓰기를 합니다.** iPhone에서는 주간 허용량 없는 오프라인 받아쓰기를 위해 OpenWhispr을 사용해 보세요."
+      "h": "e5a760125176",
+      "t": "**무료 앱 셋은 모두 본인 컴퓨터에서 받아쓰기를 하고 Wispr Flow는 클라우드에서 받아쓰기를 합니다.** iPhone에서는 주간 허용량 없는 오프라인 받아쓰기를 위해 OpenWhispr을 사용해 보세요. Hex, Handy, OpenWhispr의 기능과 받아쓰기 시간은 확인했지만 종합 점수에 필요한 출시 이력 평가와 사용자 의견 집계는 아직 마치지 않았습니다."
     },
     "cmp:wispr-flow:takeaway": {
       "h": "2e41fdf459dc",
@@ -586,8 +586,8 @@
       "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "a16b4c725c98",
-      "t": "녹음을 멈춘 뒤 최종 텍스트가 가장 빨리 나타난 것은 Handy였고, Wispr Flow가 바로 뒤를 이었습니다. 이 속도 등급은 단축키에서 손을 뗀 뒤 완성된 텍스트가 나올 때까지의 대기 시간만 다룹니다. 세 번의 garden 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”라고 적었습니다. Handy, Hex, Wispr Flow는 매번 단어를 정확히 인식했습니다. OpenWhispr는 그렇지 못했습니다."
+      "h": "06ee24a2a49a",
+      "t": "Wispr Flow는 별도로 시간을 측정했으므로 표에는 Handy, Hex, OpenWhispr만 표시합니다. 정원을 묘사하는 테스트 세 번 모두 OpenWhispr는 “overlooking the water”를 “overlooking theoking the water”로 적었습니다."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

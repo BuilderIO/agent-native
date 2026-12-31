@@ -358,8 +358,8 @@
       "t": "**Yogurt は私たちが作った会議のタイトルと日付を保持しましたが、Anarlog は保持しませんでした。** アカウントを削除する前に、Granola にエクスポートを依頼してください。"
     },
     "alt:granola:compat.table.caption": {
-      "h": "5c104c3afada",
-      "t": "CSV の会議は私たちが作ったものです。実際の Granola ライブラリの移動はまだ試していません。実際の会議を含む Granola アカウントが必要です。"
+      "h": "a0fa51474cf9",
+      "t": "CSV は手作業で作成しました。Yogurt ではタイトル、日付、話者が残りました。Anarlog では本文は残りましたが、ファイル名と取り込み日が表示され、話者は 1 人になりました。Granola から実際に書き出したファイルは試していません。"
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -382,8 +382,8 @@
       "t": "Granola の CSV ファイルまたは直接接続"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "2d48218ded36",
-      "t": "CSV からは、タイトル、日付、メモ、要約、話者が期待できます。直接インポートする前に Yogurt を更新してください。2026 年 12 月に修正されたバグにより、古い会議が取り込まれない問題があったためです。"
+      "h": "0a98a708b53c",
+      "t": "Yogurt には手作りの CSV のタイトル、日付、ノート、要約、話者が残りました。直接取り込む前に Yogurt を更新してください。古い会議が抜け落ちる不具合は 2026 年 12 月に修正されました。"
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -394,8 +394,8 @@
       "t": "Granola の CSV ファイルです。このオプションは Granola アプリをインストールした後に初めて表示されました。"
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "fd268e7f3651",
-      "t": "メモ、要約、文字起こしは引き継がれましたが、**すべての会議はファイル名で名付けられ、日付がありませんでした**。CSV には両方とも残っています。"
+      "h": "ee19d4ac1ca9",
+      "t": "Anarlog にはノート、要約、文字起こしが残りました。タイトルにはファイル名が、会議の日付には取り込み日が表示されました。"
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -462,8 +462,8 @@
       "t": "Meetily と Yogurt は、代わりに書くモデルをダウンロードします。Anarlog では Ollama や LM Studio などの別プログラムを設定するか、対応する Mac で Apple Intelligence を使います。Granola の要約はオンラインで作成されます。"
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "6946361e504a",
-      "t": "Anarlog では、録音を停止してトランスクリプトの上の鉛筆アイコンを選んでください。私たちの修正と Jon の名前は再起動後も残っていました。Yogurt や Meetily でこれを行う方法は見つかりませんでした。ユーザーたちは March 2026 からそれを求めています。Mac 版 Granola 7.971.5 では、選択した単語に上書き入力しても変わらず、文字起こしを編集する操作も見つかりませんでした。"
+      "h": "36a88b221c42",
+      "t": "Granola で文字起こしを編集できるかは確認できませんでした。Anarlog では録音後に文字起こしの上の鉛筆を選びます。再起動後も修正内容と Jon の名前が残りました。Yogurt と Meetily では同じ機能が見つかりませんでした。"
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -486,8 +486,8 @@
       "t": "Yogurt は MP3、M4A、WAV ファイルを取り込めます。Anarlog はそのほかいくつかと、完成した文字起こしも取り込めます。Meetily のインポートはベータ版です。Mac では、Meetily と Yogurt がそれぞれマイクへのアクセスなしで短い WAV を文字起こししました。Mac の Anarlog では、「More → Upload audio」を選ぶと、アプリがデバイス上で WAV ファイルを文字起こししました。"
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "0470763dd160",
-      "t": "Yogurt は私たちが作った Granola CSV のすべてを、タイトル、日付、話者を含めて保持しました。Anarlog はノート、要約、文字起こしを保持しましたが、すべての会議をファイル名で命名し、日付を省略しました。Meetily に Granola インポートは見つかりませんでした。実際の Granola エクスポートはまだ試していません。"
+      "h": "df726482db53",
+      "t": "Yogurt は Granola の CSV を読み込めます。Anarlog は Granola アプリを検出するとインポート項目を表示します。Meetily には Granola のノートを取り込む方法が見つかりませんでした。Yogurt と Anarlog では、Granola から実際に書き出したファイルは試していません。"
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -586,12 +586,12 @@
       "t": "録音に関する Yogurt のアドバイス"
     },
     "gr:alternatives/granola:Granola:Performance.s": {
-      "h": "6764d8c51f2c",
-      "t": "テストコールを Granola に再生しなかったため、それを要約するのにどれくらい時間がかかるかは言えません。"
+      "h": "be23bdc02460",
+      "t": "Granola の利用規約ではベンチマークが禁止されているため、処理時間は測定していません。"
     },
     "gr:alternatives/granola:Granola:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "gr:alternatives/granola:Granola:User feedback.s": {
       "h": "e5a7f3cc8c1d",
@@ -602,12 +602,12 @@
       "t": "報告が少なすぎます"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
-      "h": "8fec73b50ce1",
-      "t": "Meetily には、見つけられた範囲では古い Granola メモを持ち込む方法がありません。"
+      "h": "4931e06acd98",
+      "t": "Meetily に Granola のノートを取り込む方法は見つかりませんでした。"
     },
     "gr:alternatives/granola:Meetily:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "gr:alternatives/granola:Meetily:Performance.s": {
       "h": "2d8f21ccf775",
@@ -626,12 +626,12 @@
       "t": "報告が少なすぎます"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "Granola ライブラリの移行は試していません。実際の会議を含む Granola アカウントが必要なためです。"
+      "h": "478777823aa6",
+      "t": "Anarlog では、Granola から実際に書き出したファイルを試していません。"
     },
     "gr:alternatives/granola:Anarlog:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "gr:alternatives/granola:Anarlog:Performance.s": {
       "h": "2d8f21ccf775",
@@ -650,12 +650,12 @@
       "t": "報告が少なすぎます"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.s": {
-      "h": "c361c65bc07f",
-      "t": "Granola ライブラリの移行は試していません。実際の会議を含む Granola アカウントが必要なためです。"
+      "h": "d51a5599d1f7",
+      "t": "Yogurt では、Granola から実際に書き出したファイルを試していません。"
     },
     "gr:alternatives/granola:Yogurt:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "gr:alternatives/granola:Yogurt:Performance.s": {
       "h": "2d8f21ccf775",
