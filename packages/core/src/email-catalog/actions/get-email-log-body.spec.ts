@@ -56,7 +56,7 @@ async function invoke(id: string) {
       use: (path: string, handler: (event: unknown) => Promise<unknown>) =>
         handlers.set(path, handler),
     },
-    { "get-email-log-body": getEmailLogBody as any },
+    { "get-email-log-body": getEmailLogBody },
     {
       getOwnerFromEvent: async () => "admin@example.com",
       resolveOrgId: async () => "org-1",
@@ -68,7 +68,7 @@ async function invoke(id: string) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ id }),
   });
-  const body = await handlers.get(path)!(event);
+  const body = await handlers.get(path)?.(event);
   return { status: event.res.status ?? 200, body };
 }
 
