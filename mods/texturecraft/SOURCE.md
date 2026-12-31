@@ -31,13 +31,14 @@ the editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Gives baking a WebGPU device of its own. If the browser takes that device
   away during a bake, the processor finishes the work and the next bake asks
   for a new device.
-- Falls back to the processor when the browser has no WebGPU, or when a model
-  is too large for the device.
+- Falls back to the processor when the browser has no WebGPU, when a model is
+  too large for the device, or when any step on the graphics card fails. If the
+  card stops answering, baking stays on the processor until the page reloads.
+- Frees the graphics memory of a bake as soon as the bake ends.
 - Shares one baking routine between the browser and the native app. The native
   app's results and its existing tests stay the same.
 
 ## What `002-credit-line.patch` changes
 
 - About says "Based on TextureCraft by the ArtCraft team." in place of "Made by
-  the ArtCraft team and community.", because this is a modified build. The nine
-  translations say the same.
+  the ArtCraft team and community.", because this is a modified build.

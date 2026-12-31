@@ -22,7 +22,7 @@ index 0000000..54563eb
 +    }
 +}
 diff --git a/crates/bake/src/bake_passes.rs b/crates/bake/src/bake_passes.rs
-index fc06a1b..37d0526 100644
+index fc06a1b..cdcc5c8 100644
 --- a/crates/bake/src/bake_passes.rs
 +++ b/crates/bake/src/bake_passes.rs
 @@ -1,8 +1,8 @@
@@ -59,7 +59,7 @@ index fc06a1b..37d0526 100644
 +        settings.maps.select([map]);
 +        let request = BakeRequest { settings: &settings, ..self.request };
 +        let result = match validate_pass(&request, self.progress) {
-+            Ok(()) => self.geometry.bake(&request, self.progress, self.window, self.tracer, &mut self.scene).await,
++            Ok(()) => self.geometry.bake(&request, self.progress, self.window, &mut self.tracer, &mut self.scene).await,
 +            Err(error) => Err(error),
 +        };
 +        Some((map, result))
@@ -69,7 +69,7 @@ index fc06a1b..37d0526 100644
  impl<'a> BakePasses<'a> {
      pub fn new(request: BakeRequest<'a>) -> Self {
          Self { request, geometry: None }
-@@ -68,25 +94,30 @@ impl<'a> BakePasses<'a> {
+@@ -68,25 +94,33 @@ impl<'a> BakePasses<'a> {
          region: Option<RegionBake<'work>>,
          tracer: Option<&'work dyn Tracer>,
      ) -> Result<impl Iterator<Item = (BakedMap, Result<BakeOutput, BakeError>)> + 'work, BakeError> {
@@ -78,7 +78,10 @@ index fc06a1b..37d0526 100644
 -        let mut initial = original.settings.clone();
 -        if let Some(&first) = maps.peek() {
 +        let mut passes = self.passes_in(progress, excluded_tiles, region, tracer)?;
-+        Ok(std::iter::from_fn(move || finish_now(passes.next()).flatten()))
++        Ok(std::iter::from_fn(move || {
++            let map = *passes.maps.as_slice().first()?;
++            finish_now(passes.next()).unwrap_or_else(|| Some((map, Err(BakeError::Tracer("its answers arrive later".into())))))
++        }))
 +    }
 +
 +    /// [`BakePasses::maps_in`] for a caller that can wait
@@ -114,7 +117,7 @@ index fc06a1b..37d0526 100644
      }
  
      pub(super) fn run(
-@@ -97,12 +128,25 @@ impl<'a> BakePasses<'a> {
+@@ -97,12 +131,25 @@ impl<'a> BakePasses<'a> {
          region: Option<RegionBake>,
          tracer: Option<&dyn Tracer>,
          strip_texels: usize,
@@ -129,7 +132,7 @@ index fc06a1b..37d0526 100644
 +        progress: &Progress,
 +        excluded_tiles: &[(u32, u32)],
 +        region: Option<RegionBake<'_>>,
-+        tracer: Option<&dyn Tracer>,
++        mut tracer: Option<&dyn Tracer>,
 +        strip_texels: usize,
      ) -> Result<BakeOutput, BakeError> {
          let request = BakeRequest { settings, ..self.request };
@@ -137,15 +140,15 @@ index fc06a1b..37d0526 100644
          let geometry = self.prepare(excluded_tiles)?;
  
 -        geometry.bake(&request, progress, BakeWindow { excluded_tiles, region, strip_texels }, tracer, &mut None)
-+        geometry.bake(&request, progress, BakeWindow { excluded_tiles, region, strip_texels }, tracer, &mut None).await
++        geometry.bake(&request, progress, BakeWindow { excluded_tiles, region, strip_texels }, &mut tracer, &mut None).await
      }
  }
  
 diff --git a/crates/bake/src/bake_passes/geometry.rs b/crates/bake/src/bake_passes/geometry.rs
-index 1c62862..b26c4e5 100644
+index 1c62862..f632b4a 100644
 --- a/crates/bake/src/bake_passes/geometry.rs
 +++ b/crates/bake/src/bake_passes/geometry.rs
-@@ -20,33 +20,36 @@ impl<'a> Geometry<'a> {
+@@ -20,33 +20,40 @@ impl<'a> Geometry<'a> {
  }
  
  impl Geometry<'_> {
@@ -156,8 +159,9 @@ index 1c62862..b26c4e5 100644
 +        request: &BakeRequest<'_>,
          progress: &'work Progress,
 -        window: BakeWindow,
+-        tracer: Option<&'work dyn Tracer>,
 +        window: BakeWindow<'_>,
-         tracer: Option<&'work dyn Tracer>,
++        tracer: &mut Option<&'work dyn Tracer>,
          scene: &mut Option<Box<dyn RayScene + 'work>>,
      ) -> Result<BakeOutput, BakeError> {
          let context = BakeContext::with_frame(request, self.extent, &self.frame, &self.sources);
@@ -180,19 +184,23 @@ index 1c62862..b26c4e5 100644
 -        } else {
 -            result
 +        let mut name = CpuTracer.name();
-+        if let Some(tracer) = tracer.filter(|_| context.casts_rays()) {
++        if let Some(active) = tracer.filter(|_| context.casts_rays()) {
 +            let result = async {
 +                let scene = match scene {
 +                    Some(scene) => scene,
-+                    None => scene.insert(tracer.scene_for_bake_async(&meshes(), progress).await?),
++                    None => scene.insert(active.scene_for_bake_async(&meshes(), progress).await?),
 +                };
-+                crate::bake_prepared(request, &context, progress, window, scene.as_mut(), tracer.name()).await
++                crate::bake_prepared(request, &context, progress, window, scene.as_mut(), active.name()).await
 +            }
 +            .await;
 +            match result {
 +                Err(BakeError::Tracer(error)) => {
 +                    *scene = None;
-+                    name = format!("CPU ({} unavailable: {error})", tracer.name());
++                    name = format!("CPU ({} unavailable: {error})", active.name());
++                    // A page doesn't try a failed graphics card again for each of the bake's maps
++                    if progress.pauses() {
++                        *tracer = None;
++                    }
 +                }
 +                result => return result,
 +            }
@@ -203,7 +211,7 @@ index 1c62862..b26c4e5 100644
      }
  }
 diff --git a/crates/bake/src/lib.rs b/crates/bake/src/lib.rs
-index d3c6cf1..2385218 100644
+index d3c6cf1..e3d2426 100644
 --- a/crates/bake/src/lib.rs
 +++ b/crates/bake/src/lib.rs
 @@ -4,6 +4,7 @@
@@ -334,7 +342,7 @@ index d3c6cf1..2385218 100644
          } else {
              let padding = || {
                  DilationMap::try_in_rectangular_blocks(&covered, width as u32, height as u32, Some(settings.common.dilation), (tile_width, tile_height))
-@@ -362,12 +392,21 @@ fn bake_prepared(
+@@ -362,12 +392,25 @@ fn bake_prepared(
                          DilationError::OutOfMemory(_) => BakeError::OutOfMemory(format!("Not enough memory to pad a {width} x {height} map")),
                      })
              };
@@ -356,10 +364,14 @@ index d3c6cf1..2385218 100644
      }
  
 +    progress.pause().await;
++    if progress.cancel.load(Relaxed) {
++        return Err(BakeError::Cancelled);
++    }
++
      if let Some(region) = region {
          for (map, pixels) in maps.iter().zip(buffers.iter_mut()) {
              let previous = region.previous.get(map).filter(|previous| previous.len() == pixels.len());
-@@ -405,6 +444,7 @@ fn bake_prepared(
+@@ -405,6 +448,7 @@ fn bake_prepared(
  
      if let Some(padding_map) = padding_map {
          for (map, data) in output.iter_mut() {
@@ -367,7 +379,7 @@ index d3c6cf1..2385218 100644
              padding_map.apply(data, map.components());
              if settings.common.apply_diffusion {
                  map::diffuse(data, map.components(), &padding_map, tile_size);
-@@ -422,13 +462,13 @@ fn bake_prepared(
+@@ -422,13 +466,13 @@ fn bake_prepared(
  }
  
  #[allow(clippy::too_many_arguments)]
@@ -384,7 +396,7 @@ index d3c6cf1..2385218 100644
      first_row: usize,
      (width, samples_per_axis, first_sample_seed): (usize, usize, usize),
  ) -> Result<(), BakeError> {
-@@ -466,7 +506,7 @@ fn bake_rows(
+@@ -466,7 +510,7 @@ fn bake_rows(
      let transfers = match context.has_high() {
          true => {
              let (rays, frontal_distances): (Vec<tracing::Ray>, Vec<f32>) = samples().map(|sample| context.transfer_ray(&sample.surface, sample.bary)).unzip();
@@ -393,7 +405,7 @@ index d3c6cf1..2385218 100644
              hits.into_par_iter().zip(&rays).zip(frontal_distances).map(|((hit, ray), front)| context.transfer(hit, front, ray.max_distance)).collect()
          }
          false => Vec::new(),
-@@ -481,7 +521,7 @@ fn bake_rows(
+@@ -481,7 +525,7 @@ fn bake_rows(
                  .flat_map(|(row, &first)| row.iter().zip(first..))
                  .map(|(sample, sample_index)| (&sample.surface, transfer(sample_index)))
                  .collect();
@@ -402,7 +414,7 @@ index d3c6cf1..2385218 100644
          }
          false => Vec::new(),
      };
-@@ -499,7 +539,7 @@ fn bake_rows(
+@@ -499,7 +543,7 @@ fn bake_rows(
      // Share occlusion results when the bent-normal ray settings match
      let separate_bent_pass = context.bent.filter(|_| context.bent != context.ao);
      let passes: Vec<tracing::Hemisphere> = [context.ao, separate_bent_pass, context.thickness].into_iter().flatten().collect();
@@ -481,6 +493,84 @@ index 4f0a740..371dabd 100644
      pub fn fraction(&self) -> f32 {
          self.done.load(Relaxed).min(Self::DONE) as f32 / Self::DONE as f32
      }
+diff --git a/crates/bake/src/tests.rs b/crates/bake/src/tests.rs
+index 53bc1a6..66ed719 100644
+--- a/crates/bake/src/tests.rs
++++ b/crates/bake/src/tests.rs
+@@ -1268,6 +1268,73 @@ fn a_failing_tracer_falls_back_to_the_cpu() {
+     assert_eq!(bake_on(&BakeRequest { low_base_color: &[], settings: &flat, ..req }, &Progress::new(), &Broken).unwrap().tracer, "CPU");
+ }
+ 
++/// A tracer that fails for every scene and counts them
++#[derive(Default)]
++struct FailingTracer(std::sync::atomic::AtomicUsize);
++
++impl Tracer for FailingTracer {
++    fn name(&self) -> String {
++        "Failing".into()
++    }
++
++    fn scene<'a>(&'a self, _: &[tracing::TraceMesh<'a>]) -> Result<Box<dyn RayScene + 'a>, BakeError> {
++        self.0.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++        Err(BakeError::Tracer("lost".into()))
++    }
++}
++
++#[test]
++fn a_page_asks_a_failed_graphics_card_once_per_bake() {
++    let mesh = floor_and_wall(false);
++    let bvh = Bvh::new(&mesh);
++    let settings = with_rays(settings(16, &[BakedMap::AmbientOcclusion, BakedMap::Thickness]), 8, 1.0);
++    let request = BakeRequest {
++        mesh: &mesh,
++        bvh: &bvh,
++        settings: &settings,
++        material: 0,
++        tiles: (1, 1),
++        low_base_color: &[],
++        high: None,
++        cage: None,
++        skew: None,
++        cage_paint: None,
++    };
++    let reference = bake(&request, &Progress::new()).unwrap();
++    for (progress, asked) in [(Progress::with_pause(|| Box::pin(std::future::ready(()))), 1), (Progress::new(), 2)] {
++        let tracer = FailingTracer::default();
++        let mut passes = BakePasses::new(request);
++        for (map, output) in passes.maps_in(&progress, &[], None, Some(&tracer)).unwrap() {
++            assert_eq!(output.unwrap().maps[&map], reference.maps[&map]);
++        }
++        assert_eq!(tracer.0.load(std::sync::atomic::Ordering::Relaxed), asked);
++    }
++}
++
++#[test]
++fn a_caller_that_cannot_wait_hears_about_every_map() {
++    let mesh = quad();
++    let bvh = Bvh::new(&mesh);
++    let settings = settings(16, &[BakedMap::Position, BakedMap::Normal]);
++    let request = BakeRequest {
++        mesh: &mesh,
++        bvh: &bvh,
++        settings: &settings,
++        material: 0,
++        tiles: (1, 1),
++        low_base_color: &[],
++        high: None,
++        cage: None,
++        skew: None,
++        cage_paint: None,
++    };
++    let progress = Progress::with_pause(|| Box::pin(std::future::pending()));
++    let mut passes = BakePasses::new(request);
++    let maps: Vec<_> = passes.maps_in(&progress, &[], None, None).unwrap().collect();
++    assert_eq!(maps.len(), 2);
++    assert!(maps.iter().all(|(_, output)| matches!(output, Err(BakeError::Tracer(_)))));
++}
++
+ fn plane(y: f32, half: f32, n: Vec3) -> Mesh {
+     Mesh::from_parts(
+         vec![Vec3::new(-half, y, -half), Vec3::new(half, y, -half), Vec3::new(half, y, half), Vec3::new(-half, y, half)],
 diff --git a/crates/bake/src/tracing/ray_scene.rs b/crates/bake/src/tracing/ray_scene.rs
 index 505b1e4..918e7da 100644
 --- a/crates/bake/src/tracing/ray_scene.rs
@@ -703,21 +793,24 @@ index 34f7e16..701ab8b 100644
      let adapter = crate::headless::adapter()?;
      let info = adapter.get_info();
 diff --git a/crates/render/src/gpu_bake/bake_device.rs b/crates/render/src/gpu_bake/bake_device.rs
-index 76ae27a..d0240ef 100644
+index 76ae27a..0947cac 100644
 --- a/crates/render/src/gpu_bake/bake_device.rs
 +++ b/crates/render/src/gpu_bake/bake_device.rs
-@@ -1,6 +1,9 @@
+@@ -1,6 +1,11 @@
 -use super::{Params, bake_adapter};
 +use super::Params;
 +#[cfg(not(target_arch = "wasm32"))]
 +use super::bake_adapter;
  use crate::cached_pipelines::CachedPipelines as _;
- use crate::gpu_trace::{entry, scoped, storage};
+-use crate::gpu_trace::{entry, scoped, storage};
++#[cfg(not(target_arch = "wasm32"))]
++use crate::gpu_trace::scoped;
++use crate::gpu_trace::{entry, storage};
 +#[cfg(not(target_arch = "wasm32"))]
  use std::sync::Arc;
  
  pub(super) struct BakeDevice {
-@@ -15,6 +18,7 @@ pub(super) struct BakeDevice {
+@@ -15,6 +20,7 @@ pub(super) struct BakeDevice {
  }
  
  impl BakeDevice {
@@ -725,22 +818,51 @@ index 76ae27a..d0240ef 100644
      pub(super) fn new() -> Result<BakeDevice, String> {
          let (adapter, name, limits) = bake_adapter()?;
          let required_features = adapter.features() & wgpu::Features::PIPELINE_CACHE;
-@@ -28,6 +32,7 @@ impl BakeDevice {
+@@ -28,8 +34,9 @@ impl BakeDevice {
      }
  
      pub(super) fn from_device(device: wgpu::Device, queue: wgpu::Queue, name: String) -> Result<BakeDevice, String> {
 +        #[cfg(not(target_arch = "wasm32"))]
          let cache = crate::pipeline_cache::for_device(&device, "bake");
-         let (layout, transfer, hemisphere) = scoped(&device, "GPU baking: pipelines", || {
+-        let (layout, transfer, hemisphere) = scoped(&device, "GPU baking: pipelines", || {
++        let compile = || {
              let params = wgpu::BindingType::Buffer {
-@@ -57,6 +62,7 @@ impl BakeDevice {
+                 ty: wgpu::BufferBindingType::Uniform,
+                 has_dynamic_offset: true,
+@@ -55,8 +62,14 @@ impl BakeDevice {
+                 })
+             };
              (layout, pipe("transfer_main"), pipe("hemisphere_main"))
-         })?;
+-        })?;
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        let (layout, transfer, hemisphere) = scoped(&device, "GPU baking: pipelines", compile)?;
++        // The page awaits the errors of the whole call: a scope in here would catch them unseen
++        #[cfg(target_arch = "wasm32")]
++        let (layout, transfer, hemisphere) = compile();
          let stride = size_of::<Params>().next_multiple_of(device.limits().min_uniform_buffer_offset_alignment.max(1) as usize);
 +        #[cfg(not(target_arch = "wasm32"))]
          cache.save();
          Ok(BakeDevice { device, queue, name, layout, transfer, hemisphere, stride })
      }
+diff --git a/crates/render/src/gpu_bake/batch_buffers.rs b/crates/render/src/gpu_bake/batch_buffers.rs
+index b256b6d..6f94108 100644
+--- a/crates/render/src/gpu_bake/batch_buffers.rs
++++ b/crates/render/src/gpu_bake/batch_buffers.rs
+@@ -5,3 +5,13 @@ pub(super) struct BatchBuffers {
+     pub(super) params: wgpu::Buffer,
+     pub(super) bind: wgpu::BindGroup,
+ }
++
++/// Browsers free a buffer's memory only when the page asks or its wrapper is collected.
++#[cfg(target_arch = "wasm32")]
++impl Drop for BatchBuffers {
++    fn drop(&mut self) {
++        for buffer in [&self.items, &self.results, &self.staging, &self.params] {
++            buffer.destroy();
++        }
++    }
++}
 diff --git a/crates/render/src/gpu_bake/gpu_baker.rs b/crates/render/src/gpu_bake/gpu_baker.rs
 index d307253..1b91e9f 100644
 --- a/crates/render/src/gpu_bake/gpu_baker.rs
@@ -848,14 +970,15 @@ index d307253..1b91e9f 100644
          let bvh = Bvh::new(&mesh);
          let meshes = [TraceMesh { mesh: &mesh, bvh: &bvh, keys: &[], backface_culling: &[] }];
 diff --git a/crates/render/src/gpu_bake/gpu_scene.rs b/crates/render/src/gpu_bake/gpu_scene.rs
-index fde1b1e..92d8c66 100644
+index fde1b1e..ff85f4d 100644
 --- a/crates/render/src/gpu_bake/gpu_scene.rs
 +++ b/crates/render/src/gpu_bake/gpu_scene.rs
-@@ -1,10 +1,12 @@
+@@ -1,10 +1,14 @@
  use super::{BakeDevice, BatchBuffers, DispatchPass, Params, WORKGROUP, err};
--use crate::gpu_trace::scoped;
 +use crate::gpu_memory::StagingBudget;
-+use crate::gpu_trace::{STACK, append_bvh_rows, bvh_row_counts, scoped};
++#[cfg(not(target_arch = "wasm32"))]
+ use crate::gpu_trace::scoped;
++use crate::gpu_trace::{STACK, append_bvh_rows, bvh_row_counts};
  use rayon::prelude::*;
 +use std::sync::Arc;
  use std::sync::atomic::{AtomicBool, Ordering};
@@ -867,7 +990,7 @@ index fde1b1e..92d8c66 100644
  };
  use texturecraft_core::{AmbientOcclusionAttenuation, BackfaceMode};
  use texturecraft_geom::{Hit, glam::Vec3};
-@@ -21,7 +23,7 @@ const GROUND_PLANE: u32 = 8;
+@@ -21,7 +25,7 @@ const GROUND_PLANE: u32 = 8;
  
  /// The meshes of one bake on the GPU: every BVH in one node and one triangle buffer.
  pub(super) struct GpuScene<'g> {
@@ -876,10 +999,19 @@ index fde1b1e..92d8c66 100644
      pub(super) cancel: Option<&'g AtomicBool>,
      pub(super) nodes: wgpu::Buffer,
      pub(super) tris: wgpu::Buffer,
-@@ -31,6 +33,52 @@ pub(super) struct GpuScene<'g> {
+@@ -31,6 +35,61 @@ pub(super) struct GpuScene<'g> {
      pub(super) buffers: Option<BatchBuffers>,
  }
  
++/// Browsers free a buffer's memory only when the page asks or its wrapper is collected.
++#[cfg(target_arch = "wasm32")]
++impl Drop for GpuScene<'_> {
++    fn drop(&mut self) {
++        self.nodes.destroy();
++        self.tris.destroy();
++    }
++}
++
 +impl<'g> GpuScene<'g> {
 +    /// Put `meshes` on the GPU
 +    pub(super) fn upload(gpu: Arc<BakeDevice>, meshes: &[TraceMesh<'_>], cancel: Option<&'g AtomicBool>) -> Result<Self, BakeError> {
@@ -929,7 +1061,7 @@ index fde1b1e..92d8c66 100644
  impl GpuScene<'_> {
      fn check_cancelled(&self) -> Result<(), BakeError> {
          if self.cancel.is_some_and(|cancel| cancel.load(Ordering::Relaxed)) {
-@@ -59,7 +107,7 @@ impl GpuScene<'_> {
+@@ -59,10 +118,10 @@ impl GpuScene<'_> {
          let fits =
              |buffers: &BatchBuffers| buffers.items.size() >= item_bytes && buffers.results.size() >= result_bytes && buffers.params.size() >= parameter_bytes;
          if !self.buffers.as_ref().is_some_and(fits) {
@@ -937,8 +1069,27 @@ index fde1b1e..92d8c66 100644
 +            let (gpu, device) = (&self.gpu, &self.gpu.device);
              const MIN_BATCH_BUFFER_BYTES: u64 = 256;
              let size = |bytes: u64| bytes.max(MIN_BATCH_BUFFER_BYTES).next_power_of_two().min(gpu.max_buffer()).max(bytes);
-             let buffers = scoped(device, "GPU baking: batch buffers", || {
-@@ -90,7 +138,7 @@ impl GpuScene<'_> {
+-            let buffers = scoped(device, "GPU baking: batch buffers", || {
++            let create = || {
+                 let buf = |label, size, usage| device.create_buffer(&wgpu::BufferDescriptor { label: Some(label), size, usage, mapped_at_creation: false });
+                 let items = buf("tc_bake_items", size(item_bytes), wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST);
+                 let results = buf("tc_bake_results", size(result_bytes), wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC);
+@@ -81,8 +140,12 @@ impl GpuScene<'_> {
+                     ],
+                 });
+                 BatchBuffers { items, results, staging, params, bind }
+-            })
+-            .map_err(BakeError::Tracer)?;
++            };
++            #[cfg(not(target_arch = "wasm32"))]
++            let buffers = scoped(device, "GPU baking: batch buffers", create).map_err(BakeError::Tracer)?;
++            // `run` awaits the errors of the whole call: a scope in here would catch them unseen
++            #[cfg(target_arch = "wasm32")]
++            let buffers = create();
+             self.buffers = Some(buffers);
+         }
+ 
+@@ -90,7 +153,7 @@ impl GpuScene<'_> {
      }
  
      /// Submit a batch and read its result rows in pass order.
@@ -947,7 +1098,7 @@ index fde1b1e..92d8c66 100644
          &mut self,
          pipeline: &wgpu::ComputePipeline,
          items: &[u8],
-@@ -98,7 +146,7 @@ impl GpuScene<'_> {
+@@ -98,7 +161,7 @@ impl GpuScene<'_> {
          passes: &[DispatchPass],
          read: impl FnOnce(&[[u32; 4]]),
      ) -> Result<(), BakeError> {
@@ -956,16 +1107,26 @@ index fde1b1e..92d8c66 100644
          let max_groups = gpu.device.limits().max_compute_workgroups_per_dimension as usize;
          let (mut blocks, mut dispatches) = (Vec::new(), Vec::new());
          for (pass_index, pass) in passes.iter().enumerate() {
-@@ -119,7 +167,7 @@ impl GpuScene<'_> {
+@@ -117,9 +180,16 @@ impl GpuScene<'_> {
+             return Err(err("a batch exceeds this GPU's buffer limit"));
+         }
  
-         let buffers = self.buffers(in_bytes, out_bytes, blocks.len() as u64)?;
+-        let buffers = self.buffers(in_bytes, out_bytes, blocks.len() as u64)?;
          let device = &gpu.device;
 -        scoped(device, "GPU baking: dispatch", || {
++        #[cfg(target_arch = "wasm32")]
++        let cancel = self.cancel;
++        #[cfg(not(target_arch = "wasm32"))]
++        let buffers = self.buffers(in_bytes, out_bytes, blocks.len() as u64)?;
++        #[cfg(target_arch = "wasm32")]
++        let (buffers, unallocated) = crate::gpu_trace::watched(device, "GPU baking: batch buffers", || self.buffers(in_bytes, out_bytes, blocks.len() as u64));
++        #[cfg(target_arch = "wasm32")]
++        let buffers = buffers?;
 +        let submit = || {
              gpu.queue.write_buffer(&buffers.items, 0, items);
              gpu.queue.write_buffer(&buffers.params, 0, &blocks);
              let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("tc_bake") });
-@@ -133,16 +181,28 @@ impl GpuScene<'_> {
+@@ -133,16 +203,30 @@ impl GpuScene<'_> {
              }
              encoder.copy_buffer_to_buffer(&buffers.results, 0, &buffers.staging, 0, out_bytes);
              gpu.queue.submit([encoder.finish()]);
@@ -993,17 +1154,19 @@ index fde1b1e..92d8c66 100644
 +        #[cfg(target_arch = "wasm32")]
 +        {
 +            let ((), failure) = crate::gpu_trace::watched(device, "GPU baking: dispatch", submit);
-+            let mapped = super::web_baker::mapped(slice).await;
-+            if let Some(error) = failure.await {
-+                return Err(BakeError::Tracer(error));
++            let mapped = super::web_baker::mapped(device, slice, cancel).await;
++            if matches!(mapped, Err(BakeError::Cancelled)) {
++                return mapped;
 +            }
++            super::web_baker::succeeded(unallocated, cancel).await?;
++            super::web_baker::succeeded(failure, cancel).await?;
 +            mapped?;
 +        }
 +
          let data = slice.get_mapped_range().map_err(err)?;
          let out = bytemuck::try_cast_slice::<u8, [u32; 4]>(&data).map(read).map_err(err);
          drop(data);
-@@ -156,14 +216,14 @@ fn row(v: Vec3, w: u32) -> [u32; 4] {
+@@ -156,14 +240,14 @@ fn row(v: Vec3, w: u32) -> [u32; 4] {
      [v.x.to_bits(), v.y.to_bits(), v.z.to_bits(), w]
  }
  
@@ -1021,7 +1184,7 @@ index fde1b1e..92d8c66 100644
          let batch = self.batch_items(size_of::<Ray>(), 1)?;
          let mut hits = Vec::new();
          hits.try_reserve_exact(rays.len()).map_err(err)?;
-@@ -174,13 +234,14 @@ impl RayScene for GpuScene<'_> {
+@@ -174,13 +258,14 @@ impl RayScene for GpuScene<'_> {
                  destination.par_iter_mut().zip(out).for_each(|(hit, &[t, u, v, tri])| {
                      *hit = (tri != NONE).then(|| Hit { t: f32::from_bits(t), tri, u: f32::from_bits(u), v: f32::from_bits(v) });
                  });
@@ -1038,7 +1201,7 @@ index fde1b1e..92d8c66 100644
          let mut results = vec![Vec::new(); passes.len()];
          if passes.is_empty() || queries.is_empty() {
              return Ok(results);
-@@ -221,7 +282,7 @@ impl RayScene for GpuScene<'_> {
+@@ -221,7 +306,7 @@ impl RayScene for GpuScene<'_> {
                  DispatchPass { params, items_per_dispatch: RAYS_PER_DISPATCH / h.rays.max(1) as usize, items_per_group: (WORKGROUP / lanes) as usize }
              })
              .collect();
@@ -1047,7 +1210,7 @@ index fde1b1e..92d8c66 100644
          let batch = self.batch_items(size_of::<[[u32; 4]; 4]>(), passes.len())?;
          for output in &mut results {
              output.try_reserve_exact(queries.len()).map_err(err)?;
-@@ -240,9 +301,48 @@ impl RayScene for GpuScene<'_> {
+@@ -240,9 +325,48 @@ impl RayScene for GpuScene<'_> {
                  for (output, rows) in results.iter_mut().zip(out.chunks_exact(chunk.len())) {
                      output.extend_from_slice(bytemuck::cast_slice(rows));
                  }
@@ -1099,11 +1262,13 @@ index fde1b1e..92d8c66 100644
 +}
 diff --git a/crates/render/src/gpu_bake/web_baker.rs b/crates/render/src/gpu_bake/web_baker.rs
 new file mode 100644
-index 0000000..eaeee5f
+index 0000000..7987490
 --- /dev/null
 +++ b/crates/render/src/gpu_bake/web_baker.rs
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,210 @@
 +use super::{BakeDevice, GpuScene, err, unsupported_adapter};
++use std::future::Future;
++use std::pin::pin;
 +use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 +use std::sync::{Arc, Mutex, PoisonError};
 +use std::task::{Poll, Waker};
@@ -1111,6 +1276,14 @@ index 0000000..eaeee5f
 +    BakeError, BakeFuture, Progress,
 +    tracing::{RayScene, TraceMesh, Tracer},
 +};
++use wasm_bindgen_futures::{JsFuture, js_sys, wasm_bindgen::JsCast as _};
++
++/// How often a wait looks whether the bake was cancelled
++const TICK_MILLISECONDS: i32 = 250;
++/// Ticks until a graphics card that hasn't answered counts as stuck. Counted, not timed: a page
++/// that slept didn't wait.
++const DEVICE_TICKS: u32 = 60;
++const WORK_TICKS: u32 = 240;
 +
 +static AVAILABLE: AtomicBool = AtomicBool::new(false);
 +
@@ -1125,7 +1298,8 @@ index 0000000..eaeee5f
 +}
 +
 +/// The GPU [`Tracer`] of a page with WebGPU, on a device of its own. Browsers answer later, so
-+/// only the `_async` calls trace. A lost device is replaced at the next bake.
++/// only the `_async` calls trace. A lost device is replaced at the next bake; after a card that
++/// can't bake or stops answering, the page bakes on the CPU.
 +#[derive(Default)]
 +pub struct WebBaker {
 +    device: Mutex<Option<Device>>,
@@ -1137,32 +1311,47 @@ index 0000000..eaeee5f
 +        WebBaker::default()
 +    }
 +
-+    async fn gpu(&self) -> Result<Arc<BakeDevice>, String> {
-+        let ready =
-+            self.device.lock().unwrap_or_else(PoisonError::into_inner).as_ref().filter(|device| !device.lost.load(Relaxed)).map(|device| device.gpu.clone());
-+        if let Some(gpu) = ready {
++    fn ready(&self) -> Option<Arc<BakeDevice>> {
++        let device = self.device.lock().unwrap_or_else(PoisonError::into_inner);
++        device.as_ref().filter(|device| !device.lost.load(Relaxed)).map(|device| device.gpu.clone())
++    }
++
++    async fn gpu(&self) -> Result<Arc<BakeDevice>, BakeError> {
++        if !raytracing_available() {
++            return Err(err("this page's graphics card can't bake"));
++        }
++        if let Some(gpu) = self.ready() {
 +            return Ok(gpu);
 +        }
 +
 +        let device = create().await?;
++        // Another bake may have made one in the meantime
++        if let Some(gpu) = self.ready() {
++            device.gpu.device.destroy();
++            return Ok(gpu);
++        }
++
 +        let gpu = device.gpu.clone();
 +        *self.device.lock().unwrap_or_else(PoisonError::into_inner) = Some(device);
 +        Ok(gpu)
 +    }
 +}
 +
-+async fn create() -> Result<Device, String> {
++async fn create() -> Result<Device, BakeError> {
 +    let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
 +    descriptor.backends = wgpu::Backends::BROWSER_WEBGPU;
++    let instance = wgpu::Instance::new(descriptor);
 +    let options = wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, ..Default::default() };
-+    let adapter = wgpu::Instance::new(descriptor).request_adapter(&options).await.map_err(|error| format!("no WebGPU adapter: {error}"))?;
++    let adapter = answered(instance.request_adapter(&options), DEVICE_TICKS, None).await?.map_err(|error| err(format!("no WebGPU adapter: {error}")))?;
 +    let (info, limits) = (adapter.get_info(), adapter.limits());
 +    if let Some(reason) = unsupported_adapter(info.device_type, adapter.get_downlevel_capabilities().flags, &limits) {
-+        return Err(format!("WebGPU {reason}"));
++        AVAILABLE.store(false, Relaxed);
++        return Err(err(format!("WebGPU {reason}")));
 +    }
 +
 +    let descriptor = wgpu::DeviceDescriptor { label: Some("tc_bake"), required_limits: limits, ..Default::default() };
-+    let (device, queue) = adapter.request_device(&descriptor).await.map_err(|error| format!("no WebGPU device: {error}"))?;
++    let (device, queue) =
++        answered(adapter.request_device(&descriptor), DEVICE_TICKS, None).await?.map_err(|error| err(format!("no WebGPU device: {error}")))?;
 +    let lost = Arc::<AtomicBool>::default();
 +    let flag = lost.clone();
 +    device.set_device_lost_callback(move |_, _| flag.store(true, Relaxed));
@@ -1170,14 +1359,62 @@ index 0000000..eaeee5f
 +
 +    let name = if info.name.is_empty() { "WebGPU".to_owned() } else { info.name };
 +    let (gpu, failure) = crate::gpu_trace::watched(&device, "GPU baking: pipelines", || BakeDevice::from_device(device.clone(), queue, name));
-+    match failure.await {
-+        Some(error) => Err(error),
-+        None => Ok(Device { gpu: Arc::new(gpu?), lost }),
++    let compiled = succeeded(failure, None).await.and_then(|()| gpu.map_err(BakeError::Tracer));
++    match compiled {
++        // A lost device answers no error scope
++        Ok(_) if lost.load(Relaxed) => Err(err("the graphics card was lost")),
++        Ok(gpu) => Ok(Device { gpu: Arc::new(gpu), lost }),
++        Err(error) => {
++            device.destroy();
++            Err(error)
++        }
++    }
++}
++
++/// Resolve after one tick
++async fn tick() {
++    let timer = js_sys::Promise::new(&mut |resolve, _| {
++        let global = js_sys::global();
++        let set_timeout = js_sys::Reflect::get(&global, &"setTimeout".into()).and_then(|function| function.dyn_into::<js_sys::Function>());
++        let started = set_timeout.and_then(|function| function.call2(&global, &resolve, &TICK_MILLISECONDS.into()));
++        if started.is_err() {
++            log::warn!("GPU baking: the page has no timers");
++        }
++    });
++    let _ = JsFuture::from(timer).await;
++}
++
++/// What the browser answers, unless the bake is cancelled or the graphics card is stuck
++async fn answered<T>(answer: impl Future<Output = T>, ticks: u32, cancel: Option<&AtomicBool>) -> Result<T, BakeError> {
++    let mut answer = pin!(answer);
++    for _ in 0..ticks {
++        let mut tick = pin!(tick());
++        let first = std::future::poll_fn(|context| match answer.as_mut().poll(context) {
++            Poll::Ready(answer) => Poll::Ready(Some(answer)),
++            Poll::Pending => tick.as_mut().poll(context).map(|()| None),
++        });
++        if let Some(answer) = first.await {
++            return Ok(answer);
++        }
++        if cancel.is_some_and(|cancel| cancel.load(Relaxed)) {
++            return Err(BakeError::Cancelled);
++        }
++    }
++
++    AVAILABLE.store(false, Relaxed);
++    Err(err("the graphics card stopped answering"))
++}
++
++/// Wait for what an error scope caught
++pub(super) async fn succeeded(failure: impl Future<Output = Option<String>>, cancel: Option<&AtomicBool>) -> Result<(), BakeError> {
++    match answered(failure, WORK_TICKS, cancel).await? {
++        Some(error) => Err(BakeError::Tracer(error)),
++        None => Ok(()),
 +    }
 +}
 +
 +/// Wait until `slice` can be read
-+pub(super) async fn mapped(slice: wgpu::BufferSlice<'_>) -> Result<(), BakeError> {
++pub(super) async fn mapped(device: &wgpu::Device, slice: wgpu::BufferSlice<'_>, cancel: Option<&AtomicBool>) -> Result<(), BakeError> {
 +    type Answer = (Option<Result<(), wgpu::BufferAsyncError>>, Option<Waker>);
 +    let answer = Arc::<Mutex<Answer>>::default();
 +    let sender = answer.clone();
@@ -1190,7 +1427,7 @@ index 0000000..eaeee5f
 +            waker.wake();
 +        }
 +    });
-+    std::future::poll_fn(|context| {
++    let result = std::future::poll_fn(|context| {
 +        let mut answer = answer.lock().unwrap_or_else(PoisonError::into_inner);
 +        match answer.0.take() {
 +            Some(result) => Poll::Ready(result),
@@ -1199,9 +1436,13 @@ index 0000000..eaeee5f
 +                Poll::Pending
 +            }
 +        }
-+    })
-+    .await
-+    .map_err(err)
++    });
++    let result = answered(result, WORK_TICKS, cancel).await;
++    if !raytracing_available() {
++        // End the work that is stuck
++        device.destroy();
++    }
++    result?.map_err(err)
 +}
 +
 +impl Tracer for WebBaker {
@@ -1222,8 +1463,15 @@ index 0000000..eaeee5f
 +        progress: &'a Progress,
 +    ) -> BakeFuture<'s, Result<Box<dyn RayScene + 'a>, BakeError>> {
 +        Box::pin(async move {
-+            let gpu = self.gpu().await.map_err(BakeError::Tracer)?;
-+            let scene: Box<dyn RayScene + 'a> = Box::new(GpuScene::upload(gpu, meshes, Some(&progress.cancel))?);
++            let gpu = self.gpu().await?;
++            if progress.cancel.load(Relaxed) {
++                return Err(BakeError::Cancelled);
++            }
++
++            let device = gpu.device.clone();
++            let (scene, failure) = crate::gpu_trace::watched(&device, "GPU baking: mesh upload", || GpuScene::upload(gpu, meshes, Some(&progress.cancel)));
++            let scene: Box<dyn RayScene + 'a> = Box::new(scene?);
++            succeeded(failure, Some(&progress.cancel)).await?;
 +            Ok(scene)
 +        })
 +    }
@@ -1416,10 +1664,10 @@ index e69e599..6224644 100644
          ui.add_space(12.0);
 diff --git a/crates/ui-egui/src/web_bake.rs b/crates/ui-egui/src/web_bake.rs
 new file mode 100644
-index 0000000..f79541f
+index 0000000..682ead3
 --- /dev/null
 +++ b/crates/ui-egui/src/web_bake.rs
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +//! Bakes in a browser: they share the page's one thread with the app and wait for the GPU without
 +//! blocking it.
 +
@@ -1447,7 +1695,8 @@ index 0000000..f79541f
 +    thread_local! {
 +        static LAST: Cell<f64> = const { Cell::new(0.0) };
 +    }
-+    if js_sys::Date::now() - LAST.get() < TURN_MILLISECONDS {
++    // A clock set back also gives the page its turn
++    if (0.0..TURN_MILLISECONDS).contains(&(js_sys::Date::now() - LAST.get())) {
 +        return Box::pin(std::future::ready(()));
 +    }
 +
