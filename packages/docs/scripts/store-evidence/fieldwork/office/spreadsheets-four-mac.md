@@ -63,7 +63,7 @@ Seconds. A star marks a counted time.
 ## What to know
 
 - Free disk space was 11 to 14 GB in rounds 1 to 3 and 14 to 16 GB in the later runs that count.
-- The Agent Native desktop app was open during every round. The Mac's search indexing was paused while we timed.
+- The Agent-Native desktop app was open during every round. The Mac's search indexing was paused while we timed.
 - When pasting and sorting, Google Sheets showed the rows first and finished the formulas and totals later.
 - The pasted formula columns showed #VALUE! in all four apps. GridCraft's pasted date column showed ##### because it was narrow.
 - LibreOffice Calc's sort time depends on the clipboard. After copying from a web page it took about 6 seconds in four tries that aren't in the grade. Two extra LibreOffice Calc sorts were skipped.

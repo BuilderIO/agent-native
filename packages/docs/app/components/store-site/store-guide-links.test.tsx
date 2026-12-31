@@ -171,8 +171,9 @@ it.each(DOCS_LOCALES)(
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );
-    expect(row("univer")).toContain('href="#performance-2"');
-    expect(row("libreoffice")).toContain('href="#performance-3"');
+    // oracle-change: One Mac test on December 30 and 31 times all four apps, so the page has one speed section.
+    expect(row("univer")).toContain('href="#performance"');
+    expect(row("libreoffice")).toContain('href="#performance"');
     for (const phrase of [
       "its own tests.",
       // oracle-change: The Development rule was replaced.

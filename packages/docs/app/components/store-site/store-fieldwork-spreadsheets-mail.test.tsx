@@ -189,6 +189,8 @@ it("identifies GridCraft’s timed edition in the grade and performance details"
     expect(page).toContain(note);
     expect(page?.split(note)).toHaveLength(3);
   }
-  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
-  expect(await guideHtml("google-sheets")).toContain(note);
+  // oracle-change: Google Sheets has its own wording, since the GridCraft times below its grade are from another test.
+  expect(await guideHtml("google-sheets")).toContain(
+    "GridCraft’s speed grade comes from our test against Excel. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
+  );
 });
