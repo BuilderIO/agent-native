@@ -121,38 +121,18 @@
       "t": "RustyFiles: anzeigen, was den meisten Speicherplatz belegt"
     },
     "rev:rustyfiles:perf": {
-      "h": "b11049167cf2",
-      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
+      "h": "53e7a0262e88",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander war beim Kopieren am langsamsten. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
       "t": "Außerdem haben wir mit jeder App vier kleine Dateien kopiert und gezippt sowie eine ZIP-Datei entpackt, die mit dem macOS-eigenen Befehl zip erstellt wurde. RustyFiles ließ eine Verknüpfung und die Kennzeichnung, durch die eine Datei ausführbar wird, sowohl beim Erstellen als auch beim Entpacken einer ZIP-Datei weg. Beim Entpacken benannte es außerdem aux.c in aux_.c um. Der Finder behielt alles bei. Beim Kopieren behielten beide Apps alles bei. Deshalb haben wir für beide Apps Verknüpfungen, Kennzeichnungen für ausführbare Dateien und drei Dateien aus dem Testordner entfernt. Mit dem ursprünglichen Ordner hätte RustyFiles unsere Prüfung nicht bestanden. Diese separate Prüfung floss nicht in die Geschwindigkeitsbewertungen ein."
     },
     "rev:rustyfiles:method[1][0]": {
-      "h": "e8f2facc00f1",
-      "t": "Die Testfenster des Finders waren in der Listenansicht, die von RustyFiles in der eigenen Standardansicht. Beim Öffnen einer Datei zeigt Finder kurz ein kleines eigenes Fenster. Wir vermuten, dass es sich um den Öffnungseffekt handelt. Die Zeitmessung wird dadurch nicht verändert. Die beiden ZIP-Archive sind etwas unterschiedlich groß: 300.1 MB beim Finder und 296.7 MB bei RustyFiles. In den Systemeinstellungen des Mac haben wir automatische Updates ausgeschaltet. Ein Verwaltungsprogramm auf dem Mac hält Update-Prüfungen und Downloads jedoch aktiviert. Im macOS-Protokoll ist während der gemessenen Durchläufe keine Update-Prüfung und kein Download zu sehen."
+      "h": "20a4cb727ef4",
+      "t": "Die Testfenster von Finder standen in der Listendarstellung, die von RustyFiles in seiner eigenen Standardansicht. Die drei ZIPs sind etwas unterschiedlich groß: 300,1 MB von Finder, 296,7 MB von RustyFiles und 293,6 MB von muCommander."
     },
     "rev:rustyfiles:method[2][0]": {
-      "h": "82293fa94b57",
-      "t": "Dies ist ein vollständig neuer zweiter Test. Der erste wurde am December 24 nach zwei vollständigen Durchläufen beendet und hat keine Bewertung. Unser Skript verwarf den dritten Durchlauf dreimal und stoppte dann wie in seinen Regeln vorgesehen: zweimal, weil das Finder-Fortschrittsfenster eine Breite hatte, die im Übungsdurchlauf nicht aufgetreten war, und einmal, weil die Menge der sonstigen Aktivitäten auf dem Mac zwischen den beiden Apps zu unterschiedlich war. Niemand hat die Zeiten des ersten Tests gesehen, und wir haben nichts daraus verwendet."
-    },
-    "rev:rustyfiles:method[3][0]": {
-      "h": "22c9cb315ac1",
-      "t": "Vor dem zweiten Test haben wir zwei Grenzwerte geändert, für beide Apps gleichermaßen. Ein Fortschrittsfenster darf jetzt beliebig breit sein, bis maximal 600 mal 220 points. Außerdem zählt DesktopServicesHelper, das von macOS zum Kopieren von Dateien im Finder verwendete Programm, nicht mehr als sonstige Aktivität. Nach unseren Regeln zählte es schon immer zur Aktivität des Finders selbst, aber unser Skript suchte unter einem falschen Pfad danach. Das war unser Fehler."
-    },
-    "rev:rustyfiles:method[4][0]": {
-      "h": "885a0e8eb167",
-      "t": "Wir haben es in einem nicht zeitlich gemessenen Übungsdurchlauf entdeckt. Dort beanspruchte der Helfer während des Kopiervorgangs im Finder 12.2% der gesamten Mac-Leistung und davor sowie danach fast nichts. Selbst wenn der Helfer mitgezählt wird, betrug der Abstand zwischen den beiden Apps bei diesem Kopiervorgang 6.7 points und lag damit unter unserem Grenzwert von 10. In den gemessenen Durchläufen beanspruchte der Helfer während der Kopiervorgänge im Finder 12.6 bis 16.0%."
-    },
-    "rev:rustyfiles:method[5][0]": {
-      "h": "53335253f6d0",
-      "t": "Zwei Prüfungen sind strenger als beim ersten Test. Wenn macOS während eines Vorgangs die Uhr korrigiert, müssen alle Zeitmessungen rund um das Ende innerhalb von 10 Millisekunden übereinstimmen. Außerdem müssen vor der Stabilitätsprüfung zehn Minuten am Stück ohne Apple-Updateaktivität liegen. Beide Prüfungen können einen Test nur stoppen, niemals retten."
-    },
-    "rev:rustyfiles:method[6][0]": {
-      "h": "9b7a6ac396ee",
-      "t": "Vor dem ersten Test wurden mehrere Übungsstarts beendet, bevor ein Durchlauf zeitlich gemessen wurde. Einmal war macOS gerade mit Apple-Updateaktivitäten beschäftigt, die unsere Stabilitätsprüfung als Abbruchgrund behandelt. Diese Starts ergaben keine Zeiten."
-    },
-    "rev:rustyfiles:method[7][0]": {
       "h": "a4c6b7062419",
       "t": "Zuletzt aktualisiert im Dezember 2026, für RustyFiles 1.3.3 unter macOS 26. Agent-Native installiert 1.3.0.\n\nIn 1.3.3 haben wir Dateien kopiert, verschoben, umbenannt und komprimiert, ein ZIP geöffnet, „Undo“ verwendet und einen Ordner vermessen. Die übrigen Angaben stammen aus der Dokumentation, öffentlichen Quellen und offenen Fehlerberichten. Unsere Finder-Notizen beruhen auf Apples Mac-Benutzerhandbuch und Berichten von Mac-Nutzern.\n\nAußerdem haben wir 4 Dinge selbst im Finder 26.3 unter macOS 26.3.1 ausprobiert: Ordner nach Größe sortiert, verschachtelte Ordner in Spalten geöffnet, einer Datei ein Farb-Tag zugewiesen sowie eine Datei auf dem Schreibtisch in der Vorschau angezeigt und in einen neuen Ordner verschoben. Am 24. Dezember 2026 haben wir im Finder 27.3 eine Datei in den Papierkorb verschoben und eine andere anhand ihres Namens und eines darin enthaltenen Worts gefunden. Wir haben auch die Adresse eines Servers in „Connect to Server“ eingegeben, uns aber nicht verbunden. RustyFiles 1.3.3 lässt verknüpfte Dateien beim Erstellen eines ZIP aus, wie"
     },
@@ -445,20 +425,20 @@
       "t": "für einen kostenpflichtigen Mac-Dateimanager mit zwei Bereichen"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Wenn Sie häufig große Ordner mit gewöhnlichen Dateien zippen, ist RustyFiles klar die beste Wahl: etwa 3 Sekunden, während Finder und muCommander mehr als 20 brauchten. **Verwenden Sie ein anderes Tool, wenn im ZIP verknüpfte Dateien erhalten bleiben oder Programme weiterhin funktionieren müssen.** Finder entpackt am schnellsten und liegt beim Kopieren nur wenige Sekunden hinter RustyFiles. muCommander brauchte etwa 24 Sekunden, um den Ordner zu kopieren, Finder dagegen 13. Beim Entpacken dauerte es etwa doppelt so lange. Wir haben mit einem Ordner aus 86,602 Dateien getestet. Bei einer solchen Menge fällt der Unterschied auf."
+      "h": "53e7a0262e88",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander war beim Kopieren am langsamsten. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "orig:finder:perf.scope": {
-      "h": "df8127dd4e88",
-      "t": "Fünf Durchgänge für Finder und RustyFiles, sieben für muCommander · 24. bis 27. Dezember 2026"
+      "h": "70941c86e0e4",
+      "t": "Fünf Durchgänge je App, alle in einer Sitzung · 30. Dezember 2026"
     },
     "orig:finder:perf.method": {
-      "h": "651a05a484aa",
-      "t": "24. und 25. Dezember 2026 · Wir haben Finder unter macOS 26.6.2 und RustyFiles 1.3.0 am 24. Dezember jeweils in fünf Durchläufen und muCommander 1.6.2 am 25. Dezember in drei Durchläufen getestet. Die Tests liefen auf M4 Mac minis mit 10 Kernen und 16 GB Arbeitsspeicher. Ein Skript klickte auf die Steuerelemente. Wir haben die Zeit vom Loslassen der Maustaste bis zum Schreiben der letzten Datei gemessen. Finder und RustyFiles testeten wir auf einem Mac mini, muCommander an aufeinanderfolgenden Tagen auf einem anderen Gerät desselben Modells, alle mit macOS 26.6.2. Als wir den Finder-Test auf einem zweiten Mac desselben Modells wiederholten, war er bei jedem Auftrag 5 bis 9 % schneller. Finders Note liegt nahe an der Grenze: Ohne Durchlauf 2 oder Durchlauf 4 wäre es eine D statt einer C. Die Werte ohne einzelne Durchläufe liegen zwischen 49.1 und 54.5. Die Noten der beiden anderen Apps blieben selbst bei einer Abweichung von 20 % bei Finders Zeiten gleich. Wir haben die ZIP-Datei mit dem integrierten zip-Befehl des Macs erstellt. Für muCommander haben wir sie mit demselben Inhalt und anderen Zeitstempeln erneut gepackt. Der Ordner enthält den Quellcode von Linux 6.12: 86,602 Dateien in 5,758 Ordnern, insgesamt 1.48 GB. Dieser Ordner enthält deutlich mehr kleine Dateien, als die meisten Menschen auf einmal übertragen. Zum Kopieren zogen wir ihn auf ein leeres zweites Disk-Image und starteten die Zeitmessung, sobald wir den Ordner losließen. Beim Komprimieren begann die Messung mit Finders Befehl „Compress“, RustyFiles’ „Compress to ZIP“ oder muCommanders Schaltfläche „Pack“. Beim Entpacken startete sie mit Finders Befehl „Open“, RustyFiles’ „Extract smartly“ oder muCommanders Schaltfläche „Unpack“. Die Messung endete, sobald die letzte Datei geschrieben war. Die Zeiten enthalten weder die Einrichtung noch das Navigieren durch Menüs oder das Prüfen der fertigen Dateien. Unsere Fensterprüfungen liefen in allen drei Tests, aber wir haben nicht erfasst, wie viel Zeit sie beanspruchten. Den ersten Entpackvorgang wiederholten wir für Finder und RustyFiles, weil andere Programme unterschiedlich viel Prozessorzeit beanspruchten. Finder war in den Durchläufen 1, 3 und 5 zuerst an der Reihe. In Durchlauf 1 beanspruchten andere Programme während Finders Test 17.2 % der Mac-Leistung und während des RustyFiles-Tests 4.0 %. RustyFiles brauchte für die Komprimierung in den fünf Durchläufen zwischen 2.6 und 5.9 Sekunden. Wir wissen nicht, warum. In den Durchläufen 1 und 2 brauchten beide Apps auch länger zum Entpacken als in den späteren Durchläufen. Für den ersten Entpackvorgang verwendeten wir bei beiden Apps den Wiederholungstest. Jeder angezeigte Wert ist der mittlere Wert der berücksichtigten Durchläufe. muCommander absolvierte am 27. Dezember vier weitere Durchgänge auf einem dritten Mac mini desselben Modells, mit demselben Ordner und denselben Schritten. Seine Zeiten sind die mittleren aus allen sieben."
+      "h": "aad1fe50b00a",
+      "t": "30. Dezember 2026 · Dies ist ein neuer Test. Wir haben Finder unter macOS 26.6.2, RustyFiles 1.3.0 und muCommander 1.6.2 in einer Sitzung auf einem M2 Mac mini mit 8 Kernen und 16 GB Arbeitsspeicher gemessen, je fünf Durchgänge, die Apps abwechselnd. Ein Skript klickte die Bedienelemente. Gemessen haben wir vom Loslassen der Maustaste bis zur letzten geschriebenen Datei. Alle drei Apps kopierten per Ziehen mit gedrückter Wahltaste von einem beschreibbaren Laufwerk, und bei den ZIP-Aufgaben nutzten Finder und RustyFiles Kontextmenüs, während das Fenster von muCommander vor der Zeitmessung mit einem Tastaturkurzbefehl geöffnet wurde. Der Ordner ist der Quellcode von Linux 6.12: 86.602 Dateien in 5.758 Ordnern, 1,48 GB. Dieser Ordner hat weit mehr kleine Dateien, als die meisten Menschen auf einmal übertragen. Zum Kopieren haben wir ihn auf ein leeres zweites Disk-Image gezogen und ab dem Loslassen des Ordners gemessen. Beim Komprimieren haben wir ab dem Finder-Befehl „Komprimieren“, ab „Compress to ZIP“ in RustyFiles oder ab der Schaltfläche „Pack“ in muCommander gemessen. Beim Entpacken ab „Öffnen“ im Finder, ab „Extract smartly“ in RustyFiles oder ab der Schaltfläche „Unpack“ in muCommander. Das ZIP zum Entpacken haben wir mit dem zip-Befehl des Mac erstellt. Vorbereitung, das Navigieren durch Menüs und das Prüfen der fertigen Dateien sind in den Zeiten nicht enthalten. Alle drei Kopierzeiten sind länger als in unserem Test vom 24. bis 27. Dezember. Die fünf Entpackzeiten von RustyFiles lagen zwischen etwa 38 und 55 Sekunden. Alle drei Noten bleiben gleich, egal welchen Durchgang man weglässt. Nutzte ein Hintergrundprogramm während einer Aufgabe mehr als 10 % eines Prozessorkerns, haben wir die Aufgabe wiederholt. Bei zwei Entpackaufgaben von RustyFiles lagen alle drei Versuche darüber, und wir haben den am wenigsten belasteten gezählt. Drei Versuche mit muCommander brachen ab, bevor etwas gemessen wurde, einer davon wegen eines Fehlers in unserem Skript, und wir haben sie wiederholt. Jede angegebene Zeit ist die mittlere der fünf Durchgänge."
     },
     "orig:finder:perf.limits": {
-      "h": "9a25af558830",
-      "t": "Wir haben Namen, Größen, Inhalte und Kennzeichnungen für ausführbare Dateien geprüft. Datumsangaben, andere Berechtigungen und erweiterte Attribute haben wir nicht verglichen. Finder lief bereits. RustyFiles wurde für jeden Durchlauf frisch gestartet, war abgemeldet und nutzte die Standardeinstellungen; die Update-Prüfung war ausgeschaltet. Die Zeit für das Entpacken im Finder schließt den Start von Archive Utility ein. In RustyFiles ist zum Entpacken ein zusätzlicher Schritt im Menü nötig. Menüs wurden bei keiner der beiden Apps mitgezählt. Bei einer separaten Prüfung brachen alle zehn von uns getesteten Dateikopien in muCommander mittendrin ab. Wir wissen nicht warum und haben die App daher nicht bewertet."
+      "h": "c159a6035e36",
+      "t": "Wir haben Namen und Inhalte der kopierten und entpackten Dateien mit den Originalen verglichen. Jedes ZIP haben wir getestet und geprüft, dass kein Name fehlt. Daten, Berechtigungen, Ausführbarkeitsmarkierungen und erweiterte Attribute haben wir nicht verglichen. Finder lief bereits. RustyFiles wurde jede Runde neu gestartet, abgemeldet, mit Standardeinstellungen und deaktivierter Updateprüfung. In Runde 3 wurde es zudem vor seinen ZIP-Aufgaben neu gestartet. muCommander wurde für jede Aufgabe neu gestartet. RustyFiles benötigt einen zusätzlichen Menüschritt zum Entpacken. Menüs werden bei keiner App mitgezählt."
     },
     "orig:finder:perf.evidence": {
       "h": "de8f07005af5",
@@ -528,27 +508,27 @@
       "h": "cb2234eda360",
       "t": "Beide können Dateien kopieren, verschieben, umbenennen und löschen. Gelöschte Dateien landen im Papierkorb. In RustyFiles erledigen Sie das zwischen den beiden Bereichen."
     },
-    "rev:rustyfiles:method[7][1]": {
+    "rev:rustyfiles:method[2][1]": {
       "h": "eb220947eaa0",
       "t": "der öffentlich zugängliche Quellcode"
     },
-    "rev:rustyfiles:method[7][2]": {
+    "rev:rustyfiles:method[2][2]": {
       "h": "68b4bf723038",
       "t": " zeigt, überspringt RustyFiles 1.3.3 beim Erstellen einer ZIP-Datei verknüpfte Dateien. Die Agent-Native-Version 1.3.0 hat "
     },
-    "rev:rustyfiles:method[7][3]": {
+    "rev:rustyfiles:method[2][3]": {
       "h": "7493d3cac4dd",
       "t": "denselben Quellcode"
     },
-    "rev:rustyfiles:method[7][4]": {
+    "rev:rustyfiles:method[2][4]": {
       "h": "ecfa7eae9256",
       "t": ". Der offene Bericht zu ZIP-Dateien und ausgelassenen Dateien ist "
     },
-    "rev:rustyfiles:method[7][5]": {
+    "rev:rustyfiles:method[2][5]": {
       "h": "6a5b990ee0b8",
       "t": "issue 4021"
     },
-    "rev:rustyfiles:method[7][6]": {
+    "rev:rustyfiles:method[2][6]": {
       "h": "97bc95966510",
       "t": ". Die Berichte umfassen auch ältere Versionen."
     },

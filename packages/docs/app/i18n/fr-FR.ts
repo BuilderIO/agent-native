@@ -4981,8 +4981,6 @@ const frFR = {
       "Nous chronométrons de nouveau l’envoi de photos et la création d’albums dans ces deux applications photo : ces notes de vitesse peuvent donc changer.",
     retimingTest:
       "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer.",
-    retimingCopies:
-      "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer. Les temps de copie sont en cours de nouvelle mesure, car nous ne pouvons pas confirmer qu’il s’agissait toujours de copies.",
     retimingMonth:
       "Nous rechronométrons le changement de mois dans ces deux calendriers. Les notes de vitesse n’ont pas changé.",
     retimingPainting:
