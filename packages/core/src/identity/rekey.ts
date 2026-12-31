@@ -483,10 +483,24 @@ const VALID_OFFBOARDS = new Set<IdentityOffboard>([
   "retain",
 ]);
 
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalJson(item)).join(",")}]`;
+  }
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record)
+      .filter((key) => record[key] !== undefined)
+      .sort();
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
 const samePolicy = (a: AppIdentityColumn, b: AppIdentityColumn) => {
   const { reason: _ar, schema: _as, ...restA } = a;
   const { reason: _br, schema: _bs, ...restB } = b;
-  return JSON.stringify(restA) === JSON.stringify(restB);
+  return canonicalJson(restA) === canonicalJson(restB);
 };
 
 export function formatIdentityTableRef(schema: string, table: string): string {

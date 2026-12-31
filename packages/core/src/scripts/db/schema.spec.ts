@@ -209,5 +209,15 @@ describe("db-schema", () => {
     };
     expect(out.schema).toBe("app_crm");
     expect(out.tables.map((t) => t.name)).toEqual(["deals"]);
+
+    const textLogs = await runSchema(["--db", dbFile, "--schema", "app_crm"]);
+    expect(textLogs.join("\n")).toContain("Schema: app_crm");
+
+    const publicOut = (await runSchemaJson([])) as { schema?: string };
+    expect(publicOut.schema).toBeUndefined();
+
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "--format", "json"]),
+    ).rejects.toThrow(/Missing value for --schema/);
   });
 });

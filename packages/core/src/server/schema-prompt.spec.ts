@@ -62,8 +62,11 @@ describe("loadSchemaPromptBlock", () => {
       owner: "alice@example.com",
       databaseTools: "read",
     });
-    expect(publicPrompt).toContain("## Template tables");
-    expect(publicPrompt).toContain("## Framework tables");
+    const [publicTemplatePart = "", publicFrameworkPart = ""] =
+      publicPrompt.split("## Framework tables");
+    expect(publicTemplatePart).toContain("notes");
+    expect(publicTemplatePart).not.toContain("settings");
+    expect(publicFrameworkPart).toContain("settings");
 
     executed.length = 0;
     activeSchema = "app_crm";
@@ -72,6 +75,7 @@ describe("loadSchemaPromptBlock", () => {
       databaseTools: "read",
     });
     expect(crmPrompt).toContain("## Template tables");
+    expect(crmPrompt).toContain("settings");
     expect(crmPrompt).not.toContain("## Framework tables");
     expect(
       executed.some(

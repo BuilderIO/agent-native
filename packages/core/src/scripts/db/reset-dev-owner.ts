@@ -78,6 +78,9 @@ export default async function dbResetDevOwner(args: string[]): Promise<void> {
   }
 
   const rawArgs = parseArgs(args);
+  if (rawArgs.schema === "true") {
+    throw new Error("Missing value for --schema <name>.");
+  }
   const schema = assertValidDbSchemaName(
     (rawArgs.schema || "").trim() || getAppConfig().database.schema,
   );
