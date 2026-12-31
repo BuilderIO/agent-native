@@ -65,17 +65,19 @@ Let’s bring in Anthropic’s new [Rattle programming language](https://github.
 
 ![Export a PNG Shorter is faster Photoshop 0.59 s PhotoCraft 2.01 s](/videos/blood/ps-wide.png "Chart")
 
-I asked agents to build and optimize two prototypes, one in Blood and one in Rattle. Each had just three jobs: open a Photoshop file, export a PNG and resize the image. I also asked an agent to speed up those same operations in the existing Rust app.
+How much faster could we make PhotoCraft without changing languages? I asked an agent to optimize the Rust code. Watch what happened in Chrome when I resized the same 44-megapixel photo. **The resize went from 2.29 seconds to 1.06 seconds.**
+
+[![Original PhotoCraft and the optimized Rust version resizing a photograph.](/videos/blood/clip-4.jpg)](/videos/blood/clip-4.mp4 "autoplay")
+
+Could a rewrite beat that optimized Rust code? I asked agents to build two prototypes, one in Blood and one in Rattle.
+
+For this comparison, we ran all three versions on Linux and added up the time for **three steps: open the Photoshop file, export a PNG and resize the photo.**
 
 ![Open, export and resize · Shorter is faster Rust · original 2.026 s Rust · optimized 1.739 s Blood · first 4.348 s Blood · optimized 1.718 s Rattle · first 3.949 s Rattle · optimized 1.738 s](/videos/blood/native-normal-wide.png "Run time")
 ![Estimated cost · Lower is better Blood First pass $3.52 Optimized $5.87 Rattle First pass $4.44 Optimized $5.80](/videos/blood/native-price-wide.png "Port cost")
 ![Agent time · Shorter is faster Blood First pass 11m 48s Optimized 16m 53s Rattle First pass 11m 17s Optimized 13m 55s](/videos/blood/native-elapsed-wide.png "Agent time")
 
-The first prototypes took about four seconds to finish all three jobs. Writing and optimizing each port cost about $6 at API rates. Once optimized, **all three finished within 21 milliseconds of each other.**
-
-Here’s the original PhotoCraft next to the optimized Rust version in Chrome.
-
-[![Original PhotoCraft and the optimized Rust version resizing a photograph.](/videos/blood/clip-4.jpg)](/videos/blood/clip-4.mp4 "autoplay")
+Each prototype took about four seconds on the first try and cost about $6 to write and optimize at API rates. After optimization, **all three finished within 21 milliseconds of each other.**
 
 ## Using Blood inside Rust
 
