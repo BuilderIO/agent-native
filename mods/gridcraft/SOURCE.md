@@ -186,8 +186,9 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
 ## What `011-keep-unsaved.patch` changes
 
 - Unsaved changes are kept in the browser's own storage while you work, a second
-  after you pause and at least every five seconds, and come back after a reload,
-  crash, force-quit or power cut. Undo history doesn't.
+  after you pause and at least every five seconds (a big file less often), and
+  come back after a reload, crash, force-quit or power cut. Undo history
+  doesn't.
 - Saving or closing a workbook drops its copy. Two open windows keep separate
   copies and never bring back each other's work.
 - It comes back as an unsaved workbook of its own, with "(Recovered)" in its name,

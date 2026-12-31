@@ -1,9 +1,9 @@
 diff --git a/apps/gridcraft-web/js/kept_work.js b/apps/gridcraft-web/js/kept_work.js
 new file mode 100644
-index 0000000..44e48e6
+index 0000000..f862bda
 --- /dev/null
 +++ b/apps/gridcraft-web/js/kept_work.js
-@@ -0,0 +1,204 @@
+@@ -0,0 +1,213 @@
 +// Where unsaved work is kept: one database per editor, with a record per open document.
 +//
 +// Every page holds a lock named after itself for as long as it lives. The browser lets go of it when
@@ -140,7 +140,16 @@ index 0000000..44e48e6
 +    found.push(...(work ?? []));
 +  }
 +  found.sort((a, b) => a.at - b.at);
-+  return Promise.all(found.map(async ({ id, about, bytes }) => ({ id, about, bytes: new Uint8Array(await bytes.arrayBuffer()) })));
++  // One that can't be read doesn't hold up the others.
++  const read = found.map(async ({ id, about, bytes }) => {
++    try {
++      return { id, about, bytes: new Uint8Array(await bytes.arrayBuffer()) };
++    } catch (error) {
++      console.warn("kept work:", error);
++      return undefined;
++    }
++  });
++  return (await Promise.all(read)).filter(Boolean);
 +}
 +
 +// `agentNative.discard` with `detail` true: drop this page's copies and store no more. False: the page
@@ -210,10 +219,10 @@ index 0000000..44e48e6
 +}
 diff --git a/apps/gridcraft-web/src/kept_work.rs b/apps/gridcraft-web/src/kept_work.rs
 new file mode 100644
-index 0000000..34a6f09
+index 0000000..7208238
 --- /dev/null
 +++ b/apps/gridcraft-web/src/kept_work.rs
-@@ -0,0 +1,540 @@
+@@ -0,0 +1,561 @@
 +//! Unsaved work outlives the page: a copy of every document with unsaved changes is kept in the
 +//! browser's own storage (`js/kept_work.js`) as it is edited, and the next page brings back what a
 +//! reload, crash, force-quit or power cut left there. Saving or closing a document drops its copy.
@@ -226,6 +235,8 @@ index 0000000..34a6f09
 +/// After making a copy that took a while, wait this many times as long before the next one, so a
 +/// big document stays quick to work in.
 +const REST: f64 = 20.0;
++/// Under steady editing, a big copy is stored less often: this many bytes a second at most.
++const STEADY: f64 = 10_000_000.0;
 +/// A big copy is made in slices of about this long (seconds), and the page draws in between.
 +const SLICE: f64 = 0.004;
 +/// Slices up to this long go unnoticed. A copy with a longer one also waits for the keyboard and
@@ -251,11 +262,12 @@ index 0000000..34a6f09
 +    held: Option<f64>,
 +}
 +
-+/// How long making a copy took, and its longest slice (seconds).
++/// How long making a copy took, its longest slice (seconds), and its size (bytes).
 +#[derive(Clone, Copy, Debug, Default, PartialEq)]
 +struct Cost {
 +    took: f64,
 +    held: f64,
++    size: f64,
 +}
 +
 +/// What became of a copy.
@@ -302,7 +314,7 @@ index 0000000..34a6f09
 +    fn ended(&mut self, now: f64, cost: Cost, outcome: Outcome) {
 +        self.writing = false;
 +        self.held = Some(cost.held);
-+        self.not_before = now + cost.took * REST;
++        self.not_before = now + (cost.took * REST).max(cost.size / STEADY);
 +        match outcome {
 +            Outcome::Stored => self.kept = self.started,
 +            Outcome::Failed => {
@@ -410,7 +422,7 @@ index 0000000..34a6f09
 +                }
 +            };
 +            let took = clock() - start;
-+            self.cost = Cost { took: self.cost.took + took, held: self.cost.held.max(took) };
++            self.cost = Cost { took: self.cost.took + took, held: self.cost.held.max(took), size: self.size as f64 };
 +            done
 +        }
 +    }
@@ -541,7 +553,13 @@ index 0000000..34a6f09
 +            }
 +            let mut kept = true;
 +            for &(uid, work) in unsaved {
-+                let doc = self.docs.entry(uid).or_insert_with(|| Doc { id: new_id(uid), work: Weak::new(), timing: Timing::default(), told: false, copying: Rc::default() });
++                let doc = self.docs.entry(uid).or_insert_with(|| Doc {
++                    id: new_id(uid),
++                    work: Weak::new(),
++                    timing: Timing::default(),
++                    told: false,
++                    copying: Rc::default(),
++                });
 +                if dropped || !std::ptr::eq(doc.work.as_ptr(), Arc::as_ptr(work)) {
 +                    doc.work = Arc::downgrade(work);
 +                    doc.timing.changed(time);
@@ -630,7 +648,9 @@ index 0000000..34a6f09
 +    /// window takes over.
 +    pub fn on_leave(f: impl Fn(Hurry) + 'static) {
 +        let Some(window) = web_sys::window() else { return };
-+        let f = Closure::<dyn Fn(web_sys::Event)>::new(move |event: web_sys::Event| f(if event.type_() == "pagehide" { Hurry::Now } else { Hurry::Soon }));
++        let f = Closure::<dyn Fn(web_sys::Event)>::new(move |event: web_sys::Event| {
++            f(if event.type_() == "pagehide" { Hurry::Now } else { Hurry::Soon })
++        });
 +        let f = f.into_js_value();
 +        for event in ["visibilitychange", "pagehide", "blur"] {
 +            let _ = window.add_event_listener_with_callback(event, f.unchecked_ref());
@@ -642,7 +662,7 @@ index 0000000..34a6f09
 +mod tests {
 +    use super::*;
 +
-+    const QUICK: Cost = Cost { took: 0.0, held: 0.0 };
++    const QUICK: Cost = Cost { took: 0.0, held: 0.0, size: 0.0 };
 +
 +    #[test]
 +    fn writes_after_a_pause_and_only_once() {
@@ -701,9 +721,19 @@ index 0000000..34a6f09
 +        let mut t = Timing::default();
 +        t.changed(0.0);
 +        t.began();
-+        t.ended(1.1, Cost { took: 0.5, held: 0.004 }, Outcome::Stored);
++        t.ended(1.1, Cost { took: 0.5, held: 0.004, size: 0.0 }, Outcome::Stored);
 +        t.changed(2.0);
 +        assert_eq!(t.due(3.0, 0.0), Some(1.1 + 0.5 * REST - 3.0));
++    }
++
++    #[test]
++    fn a_big_copy_is_stored_less_often() {
++        let mut t = Timing::default();
++        t.changed(0.0);
++        t.began();
++        t.ended(1.0, Cost { size: STEADY * 6.0, ..QUICK }, Outcome::Stored);
++        t.changed(1.5);
++        assert_eq!(t.due(3.0, 0.0), Some(4.0));
 +    }
 +
 +    #[test]
@@ -725,12 +755,12 @@ index 0000000..34a6f09
 +        assert_eq!(t.due(1.0, 1.0), Some(PAUSE), "the first copy may be slow");
 +        assert_eq!(t.due(LONGEST, LONGEST), Some(0.0));
 +        t.began();
-+        t.ended(5.1, Cost { took: 0.1, held: 0.1 }, Outcome::Stored);
++        t.ended(5.1, Cost { took: 0.1, held: 0.1, size: 0.0 }, Outcome::Stored);
 +        t.changed(10.0);
 +        assert_eq!(t.due(15.0, 15.0), Some(PAUSE), "steady work puts a slow copy off...");
 +        assert_eq!(t.due(20.0, 20.0), Some(0.0), "...but not for ever");
 +        t.began();
-+        t.ended(20.1, Cost { took: 0.1, held: 0.001 }, Outcome::Stored);
++        t.ended(20.1, Cost { took: 0.1, held: 0.001, size: 0.0 }, Outcome::Stored);
 +        t.changed(30.0);
 +        assert_eq!(t.due(31.0, 31.0), Some(0.0), "nobody notices a quick one");
 +    }
