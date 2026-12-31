@@ -769,16 +769,16 @@
       "t": "每项任务三轮 · Mac · 2026 年 12 月 30 日"
     },
     "cmp:powerpoint:trial.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "每项任务三轮或五轮 · Mac · 2026年12月27日和28日"
+      "h": "f3c1bc7b6746",
+      "t": "每项任务五轮 · Mac · 2026 年 12 月 30 日"
     },
     "cmp:powerpoint:add[2].summary": {
       "h": "39a35161410e",
       "t": "**PowerPoint 将长演示文稿保存为 PDF 远远早于 DeckCraft 网页版完成。** DeckCraft 复制全部幻灯片快得多。两者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。三者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
+      "h": "710e449a40f0",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,20 +813,20 @@
       "t": "在 DeckCraft 的 Mac 应用中打开、复制和保存一份 31 张幻灯片的演示文稿"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。三者打开演示文稿并到达最后一张幻灯片所用时间大致相同。DeckCraft 的 PDF 导出此后已变快。"
+      "h": "710e449a40f0",
+      "t": "**PowerPoint 最快把超长演示文稿导出为 PDF**，Open Slide 次之，DeckCraft 网页版远远落后。三款应用打开演示文稿并跳到最后一张幻灯片的用时很接近。DeckCraft 略微领先，但这取决于是否要等 PowerPoint 的 Copilot 按钮出现，所以我们不评出胜者。DeckCraft 的 PDF 导出此后已经变快。"
     },
     "orig:powerpoint:perf.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "每项任务三轮或五轮 · Mac · 2026年12月27日和28日"
+      "h": "f3c1bc7b6746",
+      "t": "每项任务五轮 · Mac · 2026 年 12 月 30 日"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次运行记录"
     },
     "orig:powerpoint:perf.method": {
-      "h": "e6d4d12ad81c",
-      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。这次测试之后，DeckCraft 更新了 PDF 导出功能。12月28日，我们在另一台较慢的 Mac 上试用，同样的 465 张幻灯片用时约 104 秒。该时间不计入评分。"
+      "h": "e73e3ccd0b17",
+      "t": "2026 年 12 月 30 日 · 我们在一台配备 M4 Max 的 Mac 上，用一份 465 张幻灯片的演示文稿测试了 Mac 版 PowerPoint 16.118、DeckCraft 0.20.0 网页版和 Open Slide 2.6.0。三款应用在同一场测试中完成。每项任务跑五轮，轮换先测的应用，取中间值。\n\n这是一项新测试。上一次测试时 PowerPoint 已经在运行，而网页应用是在新启动的浏览器里打开的。这次三款应用每一轮都从头启动。每款应用在保存 PDF 前都没有做复制或撤销操作。\n\n打开用时由两个步骤相加：先打开文件，再按 End 键，直到第 465 张幻灯片和缩略图绘制完毕且清晰。PowerPoint 的 Copilot 按钮在这之后才出现，我们等到它出现才停止计时。Open Slide 需要多点击一次。按键按下或鼠标松开时开始计时。DeckCraft 的缺少字体提示会停留约 10 秒，它的消失不计时。两种保存都以文件最后一次写入为结束。每个 PDF 都有 465 页，每个 PowerPoint 副本都有 465 张幻灯片。\n\n在上一次测试中，保存 .pptx 副本取代了复制全部幻灯片，因为 Open Slide 无法做到后者。当时已经知道 PowerPoint 和 DeckCraft 的复制用时分别为 2,334 毫秒和 495 毫秒，PowerPoint 在这项任务上落败。\n\nOpen Slide 无法打开 .pptx 文件，因此在本地开发服务器上使用了一份由相同幻灯片重建的副本。PowerPoint 使用的副本关闭了字体嵌入，所以保存时没有弹出询问。\n\nPowerPoint 的成绩略低于 A。在我们上一次测试中它得了 A。如果保存用时算到完成的文件出现为止，它会得 A。Google Slides 是在另一项测试中与 DeckCraft 比较的，没有直接与 PowerPoint 比较。在我们测试的版本之后，DeckCraft 推出了新的 PDF 导出。12 月 28 日我们在另一台较慢的 Mac 上试过，同样的 465 张幻灯片大约用了 104 秒。这个时间不计入评分。"
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
@@ -837,8 +837,12 @@
       "t": "2026 年 12 月 30 日 · 我们在一台配备 M4 Max 的 Mac 上，用同一份 465 张幻灯片的演示文稿，测试了 Mac 版 PowerPoint 16.118 和在 Chrome 中本地运行的 DeckCraft 网页版 0.20.0。每项任务运行三轮，取中间时间。\n\n打开由两个计时步骤相加：打开文件，然后按 End 直到第 465 张幻灯片和缩略图绘制完成。每次打开前两个应用都重新启动。复制在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，缩略图和幻灯片数量变化时结束。三轮中 PowerPoint 的缩略图和幻灯片数量都正确，但主视图一直显示另一张幻灯片。完整文件保存后 PDF 计时结束。每个 PDF 都是 465 页。\n\n每项任务从应用实际响应的事件开始计时：按键从按下时算起，点击从松开按钮时算起。我们计入的是 PowerPoint 在 Mac 上生成的“Best for printing”PDF。\n\n本次测试之后，DeckCraft 更换了新的 PDF 导出。12 月 28 日我们在另一台较慢的 Mac 上试用，同样的 465 张幻灯片约需 104 秒。该时间不计入评级。"
     },
     "cmp:powerpoint:trial.method": {
-      "h": "e6d4d12ad81c",
-      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。这次测试之后，DeckCraft 更新了 PDF 导出功能。12月28日，我们在另一台较慢的 Mac 上试用，同样的 465 张幻灯片用时约 104 秒。该时间不计入评分。"
+      "h": "e73e3ccd0b17",
+      "t": "2026 年 12 月 30 日 · 我们在一台配备 M4 Max 的 Mac 上，用一份 465 张幻灯片的演示文稿测试了 Mac 版 PowerPoint 16.118、DeckCraft 0.20.0 网页版和 Open Slide 2.6.0。三款应用在同一场测试中完成。每项任务跑五轮，轮换先测的应用，取中间值。\n\n这是一项新测试。上一次测试时 PowerPoint 已经在运行，而网页应用是在新启动的浏览器里打开的。这次三款应用每一轮都从头启动。每款应用在保存 PDF 前都没有做复制或撤销操作。\n\n打开用时由两个步骤相加：先打开文件，再按 End 键，直到第 465 张幻灯片和缩略图绘制完毕且清晰。PowerPoint 的 Copilot 按钮在这之后才出现，我们等到它出现才停止计时。Open Slide 需要多点击一次。按键按下或鼠标松开时开始计时。DeckCraft 的缺少字体提示会停留约 10 秒，它的消失不计时。两种保存都以文件最后一次写入为结束。每个 PDF 都有 465 页，每个 PowerPoint 副本都有 465 张幻灯片。\n\n在上一次测试中，保存 .pptx 副本取代了复制全部幻灯片，因为 Open Slide 无法做到后者。当时已经知道 PowerPoint 和 DeckCraft 的复制用时分别为 2,334 毫秒和 495 毫秒，PowerPoint 在这项任务上落败。\n\nOpen Slide 无法打开 .pptx 文件，因此在本地开发服务器上使用了一份由相同幻灯片重建的副本。PowerPoint 使用的副本关闭了字体嵌入，所以保存时没有弹出询问。\n\nPowerPoint 的成绩略低于 A。在我们上一次测试中它得了 A。如果保存用时算到完成的文件出现为止，它会得 A。Google Slides 是在另一项测试中与 DeckCraft 比较的，没有直接与 PowerPoint 比较。在我们测试的版本之后，DeckCraft 推出了新的 PDF 导出。12 月 28 日我们在另一台较慢的 Mac 上试过，同样的 465 张幻灯片大约用了 104 秒。这个时间不计入评分。"
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "7e3a4e4def2f",
+      "t": "PowerPoint 的成绩略低于 A。在我们上一次测试中它得了 A。如果保存用时算到完成的文件出现为止，它会得 A。"
     },
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",

@@ -1277,10 +1277,10 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     fieldwork?.trial,
   );
-  // oracle-change: The main test now has Open Slide and saves a .pptx instead of duplicating.
-  expect(main[0]?.score).toBeCloseTo(92.95, 2);
-  expect(main[2]?.score).toBeCloseTo(40.74, 2);
-  expect(main[1]?.score).toBeCloseTo(25.36, 2);
+  // oracle-change: The December 30 rerun of the three apps in one session is published.
+  expect(main[0]?.score).toBeCloseTo(87.19, 2);
+  expect(main[2]?.score).toBeCloseTo(41.19, 2);
+  expect(main[1]?.score).toBeCloseTo(26.57, 2);
   const macApp = speedScores(
     ["Microsoft PowerPoint", "DeckCraft"],
     fieldwork?.additionalTrials?.[1],

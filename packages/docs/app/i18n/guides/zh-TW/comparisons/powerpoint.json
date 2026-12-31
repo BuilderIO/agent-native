@@ -769,16 +769,16 @@
       "t": "每項工作三輪 · Mac · 2026 年 12 月 30 日"
     },
     "cmp:powerpoint:trial.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "每項工作三輪或五輪 · Mac · 2026年12月27日和28日"
+      "h": "f3c1bc7b6746",
+      "t": "每項任務五輪 · Mac · 2026 年 12 月 30 日"
     },
     "cmp:powerpoint:add[2].summary": {
       "h": "39a35161410e",
       "t": "**PowerPoint 將長簡報儲存為 PDF 遠比 DeckCraft 網頁版早完成。** DeckCraft 複製全部投影片快得多。兩者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。三者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
+      "h": "710e449a40f0",
+      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。三款應用程式開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但這取決於是否要等 PowerPoint 的 Copilot 按鈕出現，所以我們不選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,20 +813,20 @@
       "t": "在 DeckCraft 的 Mac 應用程式中開啟、複製和儲存一份 31 張投影片的簡報"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "2e4ec6871322",
-      "t": "**PowerPoint 最先為超長簡報產生 PDF**，領先於 Open Slide，DeckCraft 網頁版則遠遠落後。三者開啟簡報並到達最後一張投影片所用時間大致相同。DeckCraft 的 PDF 匯出此後已變快。"
+      "h": "710e449a40f0",
+      "t": "**PowerPoint 最快把超長簡報匯出成 PDF**，Open Slide 次之，DeckCraft 網頁版遠遠落後。三款應用程式開啟簡報並跳到最後一張投影片的時間很接近。DeckCraft 略微領先，但這取決於是否要等 PowerPoint 的 Copilot 按鈕出現，所以我們不選出勝者。DeckCraft 的 PDF 匯出後來已經變快。"
     },
     "orig:powerpoint:perf.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "每項工作三輪或五輪 · Mac · 2026年12月27日和28日"
+      "h": "f3c1bc7b6746",
+      "t": "每項任務五輪 · Mac · 2026 年 12 月 30 日"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式與每次測試結果"
     },
     "orig:powerpoint:perf.method": {
-      "h": "e6d4d12ad81c",
-      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。這次測試之後，DeckCraft 更新了 PDF 匯出功能。12月28日，我們在另一台較慢的 Mac 上試用，同樣的 465 張投影片耗時約 104 秒。該時間不計入評分。"
+      "h": "e73e3ccd0b17",
+      "t": "2026 年 12 月 30 日 · 我們在一台搭載 M4 Max 的 Mac 上，用一份 465 張投影片的簡報測試 Mac 版 PowerPoint 16.118、DeckCraft 0.20.0 網頁版和 Open Slide 2.6.0。三款應用程式在同一場測試中完成。每項任務跑五輪，輪流調整先測的應用程式，取中間值。\n\n這是一項新測試。上一次測試時 PowerPoint 已在執行，而網頁應用程式是在新啟動的瀏覽器中開啟。這次三款應用程式每一輪都重新啟動。每款應用程式在儲存 PDF 前都沒有做複製或復原動作。\n\n開啟時間由兩個步驟相加：先開啟檔案，再按 End 鍵，直到第 465 張投影片和縮圖繪製完成且清晰。PowerPoint 的 Copilot 按鈕在這之後才出現，我們等到它出現才停止計時。Open Slide 需要多按一下。按鍵按下或滑鼠放開時開始計時。DeckCraft 的缺少字型通知會停留約 10 秒，它的消失不計時。兩種儲存都以檔案最後一次寫入為結束。每個 PDF 都有 465 頁，每個 PowerPoint 複本都有 465 張投影片。\n\n在上一次測試中，儲存 .pptx 複本取代了複製全部投影片，因為 Open Slide 做不到後者。當時已知道 PowerPoint 和 DeckCraft 的複製時間分別為 2,334 毫秒和 495 毫秒，PowerPoint 在這項任務落敗。\n\nOpen Slide 無法開啟 .pptx 檔案，因此在本機開發伺服器上使用由相同投影片重建的複本。PowerPoint 使用的複本關閉了字型嵌入，所以儲存時沒有跳出詢問。\n\nPowerPoint 的成績略低於 A。在我們上一次測試中它得到 A。如果儲存時間算到完成的檔案出現為止，它會得到 A。Google Slides 是在另一項測試中與 DeckCraft 比較，沒有直接與 PowerPoint 比較。在我們測試的版本之後，DeckCraft 推出了新的 PDF 匯出。12 月 28 日我們在另一台較慢的 Mac 上試過，同樣的 465 張投影片大約花了 104 秒。這個時間不列入評分。"
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
@@ -837,8 +837,12 @@
       "t": "2026 年 12 月 30 日 · 我們在一台配備 M4 Max 的 Mac 上，用同一份 465 張投影片的簡報，測試了 Mac 版 PowerPoint 16.118 和在 Chrome 中本機執行的 DeckCraft 網頁版 0.20.0。每項工作執行三輪，取中間時間。\n\n開啟由兩個計時步驟相加：開啟檔案，然後按 End 直到第 465 張投影片和縮圖繪製完成。每次開啟前兩個應用程式都重新啟動。複製在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中以點按 Duplicate Selected Slides 開始，縮圖和投影片數量變化時結束。三輪中 PowerPoint 的縮圖和投影片數量都正確，但主畫面一直顯示另一張投影片。完整檔案儲存後 PDF 計時結束。每個 PDF 都是 465 頁。\n\n每項工作從應用程式實際回應的事件開始計時：按鍵從按下時算起，點按從放開按鈕時算起。我們計入的是 PowerPoint 在 Mac 上產生的「Best for printing」PDF。\n\n本次測試之後，DeckCraft 換了新的 PDF 匯出。12 月 28 日我們在另一台較慢的 Mac 上試用，同樣的 465 張投影片約需 104 秒。該時間不計入評等。"
     },
     "cmp:powerpoint:trial.method": {
-      "h": "e6d4d12ad81c",
-      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。這次測試之後，DeckCraft 更新了 PDF 匯出功能。12月28日，我們在另一台較慢的 Mac 上試用，同樣的 465 張投影片耗時約 104 秒。該時間不計入評分。"
+      "h": "e73e3ccd0b17",
+      "t": "2026 年 12 月 30 日 · 我們在一台搭載 M4 Max 的 Mac 上，用一份 465 張投影片的簡報測試 Mac 版 PowerPoint 16.118、DeckCraft 0.20.0 網頁版和 Open Slide 2.6.0。三款應用程式在同一場測試中完成。每項任務跑五輪，輪流調整先測的應用程式，取中間值。\n\n這是一項新測試。上一次測試時 PowerPoint 已在執行，而網頁應用程式是在新啟動的瀏覽器中開啟。這次三款應用程式每一輪都重新啟動。每款應用程式在儲存 PDF 前都沒有做複製或復原動作。\n\n開啟時間由兩個步驟相加：先開啟檔案，再按 End 鍵，直到第 465 張投影片和縮圖繪製完成且清晰。PowerPoint 的 Copilot 按鈕在這之後才出現，我們等到它出現才停止計時。Open Slide 需要多按一下。按鍵按下或滑鼠放開時開始計時。DeckCraft 的缺少字型通知會停留約 10 秒，它的消失不計時。兩種儲存都以檔案最後一次寫入為結束。每個 PDF 都有 465 頁，每個 PowerPoint 複本都有 465 張投影片。\n\n在上一次測試中，儲存 .pptx 複本取代了複製全部投影片，因為 Open Slide 做不到後者。當時已知道 PowerPoint 和 DeckCraft 的複製時間分別為 2,334 毫秒和 495 毫秒，PowerPoint 在這項任務落敗。\n\nOpen Slide 無法開啟 .pptx 檔案，因此在本機開發伺服器上使用由相同投影片重建的複本。PowerPoint 使用的複本關閉了字型嵌入，所以儲存時沒有跳出詢問。\n\nPowerPoint 的成績略低於 A。在我們上一次測試中它得到 A。如果儲存時間算到完成的檔案出現為止，它會得到 A。Google Slides 是在另一項測試中與 DeckCraft 比較，沒有直接與 PowerPoint 比較。在我們測試的版本之後，DeckCraft 推出了新的 PDF 匯出。12 月 28 日我們在另一台較慢的 Mac 上試過，同樣的 465 張投影片大約花了 104 秒。這個時間不列入評分。"
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "7e3a4e4def2f",
+      "t": "PowerPoint 的成績略低於 A。在我們上一次測試中它得到 A。如果儲存時間算到完成的檔案出現為止，它會得到 A。"
     },
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
