@@ -241,13 +241,17 @@ export function AskAgentBar({
     restoredPrompt?.frameIds ?? [],
   );
   const hasFramesRef = useRef(false);
+  const textRef = useRef("");
   const restore = useCallback((prompt: RestoredPrompt) => {
+    // Never replace newer input. Newer text also keeps the old frames out,
+    // since attaching them would turn it into a Build.
+    if (textRef.current.trim()) return;
     if (prompt.text) setRestoredDraft(prompt);
-    if (prompt.frameIds) setAttachedIds(prompt.frameIds);
+    if (prompt.frameIds && !hasFramesRef.current)
+      setAttachedIds(prompt.frameIds);
   }, []);
   useEffect(() => {
-    // Frames attached since are a newer request, so leave the bar as it is.
-    if (restoredPrompt && !hasFramesRef.current) restore(restoredPrompt);
+    if (restoredPrompt) restore(restoredPrompt);
   }, [restore, restoredPrompt]);
   const [staleAcceptedIds, setStaleAcceptedIds] = useState<string[]>([]);
   const attached = buildFrames.filter((frame) =>
@@ -284,6 +288,8 @@ export function AskAgentBar({
         : onSubmit(text, layers);
     if (!submission) return;
     const frameIds = building ? attached.map((frame) => frame.id) : [];
+    textRef.current = "";
+    hasFramesRef.current = false;
     if (building) setAttachedIds([]);
     onSent?.(submission, text, frameIds);
     const { submitMessageId, tabId } = submission;
@@ -533,7 +539,10 @@ export function AskAgentBar({
         ariaLabel={placeholder}
         onEscape={onClose}
         onSubmit={handleSubmit}
-        {...(onTextChange ? { onTextChange } : {})}
+        onTextChange={(text) => {
+          textRef.current = text;
+          onTextChange?.(text);
+        }}
         headerSlot={
           buildRow && selectionHeader ? (
             <div className="flex min-w-0 flex-col gap-1">

@@ -15,6 +15,8 @@ const QUICK_CHECK_INTERVAL_MS = 1_000;
 const SLOW_CHECK_INTERVAL_MS = 5_000;
 // The server briefly reports no run while it closes a stalled one.
 const NO_RUN_CONFIRMATIONS = 5;
+// About five minutes of reads that all fail.
+const MAX_FAILED_READS = 70;
 
 export interface SentAgentPrompt {
   submitMessageId: string;
@@ -92,12 +94,18 @@ export function useAgentPromptFailures<Prompt extends SentAgentPrompt>(
     // The browser can see the run end before the server has recorded it, and a
     // failed read says nothing, so keep asking until the server gives an end.
     let noRunReads = 0;
+    let failedReads = 0;
     for (let attempt = 1; ; attempt += 1) {
-      let outcome = await readRunOutcome(threadId).catch((error: unknown) => {
+      let outcome: RunOutcome | "unreadable" = await readRunOutcome(
+        threadId,
+      ).catch((error: unknown) => {
         console.warn("[design] could not read an agent run's outcome", error);
-        return "running" as const;
+        return "unreadable" as const;
       });
       if (!mountedRef.current) return;
+      failedReads = outcome === "unreadable" ? failedReads + 1 : 0;
+      // Keep the prompt: the next run change or window focus checks it again.
+      if (failedReads >= MAX_FAILED_READS) break;
       noRunReads = outcome === "no-run" ? noRunReads + 1 : 0;
       if (noRunReads >= NO_RUN_CONFIRMATIONS) {
         // No run and no failed start: the message may be queued, so keep the
@@ -123,13 +131,21 @@ export function useAgentPromptFailures<Prompt extends SentAgentPrompt>(
   }, []);
 
   useEffect(() => {
-    for (const prompt of promptsRef.current.values()) {
-      const threadId =
-        getAgentChatSubmitTarget(prompt.submitMessageId)?.threadId ??
-        prompt.tabId;
-      if (observedThreadStarts.has(threadId) && !runningThreadIds.has(threadId))
-        void check(prompt, threadId);
-    }
+    const checkStopped = () => {
+      for (const prompt of promptsRef.current.values()) {
+        const threadId =
+          getAgentChatSubmitTarget(prompt.submitMessageId)?.threadId ??
+          prompt.tabId;
+        if (
+          observedThreadStarts.has(threadId) &&
+          !runningThreadIds.has(threadId)
+        )
+          void check(prompt, threadId);
+      }
+    };
+    checkStopped();
+    window.addEventListener("focus", checkStopped);
+    return () => window.removeEventListener("focus", checkStopped);
   }, [check, observedThreadStarts, runningThreadIds]);
 
   return useCallback((prompt: Prompt) => {

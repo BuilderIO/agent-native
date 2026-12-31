@@ -615,12 +615,12 @@ describe("AskAgentDock when a sent prompt's run fails", () => {
       expect(chips("attached")).toHaveLength(1);
     });
 
-    it("leaves a newer choice of frames alone", async () => {
+    it("puts the text back but leaves a newer choice of frames alone", async () => {
       const onBuild = await sendBuild("Match the header");
       await act(async () => chips("suggested")[1]?.click());
       await failRun(onBuild);
 
-      expect(promptBarProps.current?.initialText).toBeUndefined();
+      expect(promptBarProps.current?.initialText).toBe("Match the header");
       await act(async () => promptBarProps.current?.onSubmit(""));
       expect(onBuild).toHaveBeenLastCalledWith(expect.any(String), [
         buildFrames[1],
@@ -632,6 +632,52 @@ describe("AskAgentDock when a sent prompt's run fails", () => {
       await settleRuns();
 
       expect(chips("attached")).toHaveLength(1);
+    });
+
+    // Sends a Build whose delivery fails only once `meanwhile` has happened.
+    async function failDeliveryAfter(meanwhile: () => void) {
+      let fail = () => {};
+      const onBuild = vi.fn(() => ({
+        ...submission(false),
+        delivery: new Promise<{ tabId: string; delivered: boolean }>(
+          (resolve) => {
+            fail = () => resolve({ tabId: "tab-1", delivered: false });
+          },
+        ),
+      }));
+      await mount({ buildFrames, onBuild });
+      await clickButton();
+      await attachFirst();
+      await act(async () =>
+        promptBarProps.current?.onSubmit("Match the header"),
+      );
+      await act(async () => meanwhile());
+      await act(async () => fail());
+      return onBuild;
+    }
+
+    it("keeps text typed while a delivery that fails was pending", async () => {
+      await failDeliveryAfter(() =>
+        promptBarProps.current?.onTextChange?.("A newer thought"),
+      );
+
+      expect(toastError).toHaveBeenCalledWith(
+        "designEditor.askAgentBar.sendFailed",
+      );
+      expect(promptBarProps.current?.initialText).toBeUndefined();
+      expect(chips("attached")).toHaveLength(0);
+    });
+
+    it("keeps frames chosen while a delivery that fails was pending", async () => {
+      const onBuild = await failDeliveryAfter(() =>
+        chips("suggested")[1]?.click(),
+      );
+
+      expect(promptBarProps.current?.initialText).toBe("Match the header");
+      await act(async () => promptBarProps.current?.onSubmit(""));
+      expect(onBuild).toHaveBeenLastCalledWith(expect.any(String), [
+        buildFrames[1],
+      ]);
     });
   });
 

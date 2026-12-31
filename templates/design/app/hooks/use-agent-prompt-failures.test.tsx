@@ -268,6 +268,27 @@ describe("useAgentPromptFailures", () => {
     expect(onFailed).toHaveBeenCalledTimes(1);
   });
 
+  it("stops asking when run state stays unreadable, and checks again on focus", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    fetchMock.mockResolvedValue({ ok: false });
+    const onFailed = vi.fn<FailedHandler>();
+    await renderProbe(onFailed);
+    await send(prompt());
+    await runStartsAndStops(onFailed);
+    await wait(600_000);
+    const reads = fetchMock.mock.calls.length;
+    await wait(600_000);
+    expect(fetchMock).toHaveBeenCalledTimes(reads);
+    expect(onFailed).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue({ ok: true, json: async () => errored });
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+    });
+    await flush();
+    expect(onFailed).toHaveBeenCalledTimes(1);
+  });
+
   it("reports a stalled run the server shows as idle before it shows the error", async () => {
     runs = [{ active: false, status: "idle" }, errored];
     const onFailed = vi.fn<FailedHandler>();
