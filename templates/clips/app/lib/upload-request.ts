@@ -66,6 +66,19 @@ function waitForUploadRetry(
   });
 }
 
+function retryDelayForAttempt(
+  delays: readonly number[],
+  index: number,
+  fallbackMs = 1_500,
+): number {
+  let last = fallbackMs;
+  for (const [i, delay] of delays.entries()) {
+    if (i === index) return delay;
+    last = delay;
+  }
+  return last;
+}
+
 export interface UploadChunkWithRetryOptions extends UploadChunkRequestOptions {
   isFinal?: boolean;
   maxAttempts?: number;
@@ -104,8 +117,7 @@ export async function uploadChunkRequestWithRetry({
       if (isAbort || attempt >= attempts) {
         throw error;
       }
-      const delayMs =
-        retryDelaysMs.at(attempt - 1) ?? retryDelaysMs.at(-1) ?? 1_500;
+      const delayMs = retryDelayForAttempt(retryDelaysMs, attempt - 1);
       await waitForUploadRetry(delayMs, signal);
       continue;
     }
@@ -124,8 +136,7 @@ export async function uploadChunkRequestWithRetry({
       } catch {
         // Ignore body drain errors on a response we are already retrying.
       }
-      const delayMs =
-        retryDelaysMs.at(attempt - 1) ?? retryDelaysMs.at(-1) ?? 1_500;
+      const delayMs = retryDelayForAttempt(retryDelaysMs, attempt - 1);
       await waitForUploadRetry(delayMs, signal);
       continue;
     }
@@ -237,7 +248,7 @@ export async function createRecordingRequest(
       if (signal?.aborted || attempt >= retryDelays.length) {
         throw error;
       }
-      await waitForUploadRetry(retryDelays.at(attempt) ?? 1_500, signal);
+      await waitForUploadRetry(retryDelayForAttempt(retryDelays, attempt), signal);
       continue;
     }
 
@@ -263,7 +274,7 @@ export async function createRecordingRequest(
       return response;
     }
 
-    await waitForUploadRetry(retryDelays.at(attempt) ?? 1_500, signal);
+    await waitForUploadRetry(retryDelayForAttempt(retryDelays, attempt), signal);
   }
 }
 
