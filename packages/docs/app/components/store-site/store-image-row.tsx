@@ -126,7 +126,8 @@ export function ImageRow({
                 <EditorLabel
                   name={shown.label}
                   label={imageLabel(shown.label)}
-                /> {shown.detail}
+                />{" "}
+                {shown.detail}
               </div>
               {pictureCredit(shown.src) && <PictureCredit src={shown.src} />}
             </>

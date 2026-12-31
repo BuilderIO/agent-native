@@ -3,8 +3,8 @@ import { Fragment } from "react";
 
 import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
-import { Highlights } from "../store-highlights";
 import { useEvidenceLabel } from "../store-evidence-labels";
+import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
 import { StoreVideo } from "../store-video";
