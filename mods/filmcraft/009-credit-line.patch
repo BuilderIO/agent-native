@@ -1,0 +1,281 @@
+diff --git a/crates/ui-egui/src/brand.rs b/crates/ui-egui/src/brand.rs
+deleted file mode 100644
+index af86c22..0000000
+--- a/crates/ui-egui/src/brand.rs
++++ /dev/null
+@@ -1,33 +0,0 @@
+-//! The ArtCraft wordmark (first-party trademark, used with permission; see `docs/brand/` and
+-//! AGENTS.md `## This repository`, attribution), decoded once and kept as a texture.
+-
+-const LOGO_LIGHT_INK: &[u8] = include_bytes!("../../../docs/brand/artcraft-logo-white.png");
+-const LOGO_DARK_INK: &[u8] = include_bytes!("../../../docs/brand/artcraft-logo.png");
+-
+-/// The wordmark for a dark (`dark = true`) or light UI: light ink on dark themes. Its aspect
+-/// ratio is width / height of the returned texture.
+-pub fn wordmark(ctx: &egui::Context, dark: bool) -> Option<egui::TextureHandle> {
+-    let id = egui::Id::unique(("artcraft-wordmark", dark));
+-    if let Some(t) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
+-        return Some(t);
+-    }
+-    let bytes = if dark { LOGO_LIGHT_INK } else { LOGO_DARK_INK };
+-    let img = image::load_from_memory_with_format(bytes, image::ImageFormat::Png).ok()?;
+-    // Large enough to stay sharp at 2x for the sizes we draw (≤ 320 pt wide).
+-    let img = img.resize(1024, 1024, image::imageops::FilterType::Lanczos3).to_rgba8();
+-    let color = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
+-    let tex = ctx.load_texture("artcraft-wordmark", color, egui::TextureOptions::LINEAR);
+-    ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
+-    Some(tex)
+-}
+-
+-/// Draw the wordmark `height` points tall with its left edge at `left_center` (vertically centred).
+-/// Returns the drawn rect.
+-pub fn paint_wordmark(ui: &egui::Ui, left_center: egui::Pos2, height: f32, dark: bool) -> Option<egui::Rect> {
+-    let tex = wordmark(ui.ctx(), dark)?;
+-    let [w, h] = tex.size();
+-    let width = height * w as f32 / h.max(1) as f32;
+-    let r = egui::Rect::from_min_size(egui::pos2(left_center.x, left_center.y - height / 2.0), egui::vec2(width, height));
+-    ui.painter().image(tex.id(), r, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), egui::Color32::WHITE);
+-    Some(r)
+-}
+diff --git a/crates/ui-egui/src/i18n/bs.tsv b/crates/ui-egui/src/i18n/bs.tsv
+index ce5b8c3..d656f4d 100644
+--- a/crates/ui-egui/src/i18n/bs.tsv
++++ b/crates/ui-egui/src/i18n/bs.tsv
+@@ -436,7 +436,7 @@
+ 	Delete Caption Track	Izbriši traku titlova
+ 	Delete Empty Caption Tracks	Izbriši prazne trake titlova
+ 	Version {version}	Verzija {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Nelinearni video uređivač u čistom Rustu, napisan od nule. Dio porodice ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Nelinearni video uređivač u čistom Rustu, napisan od nule. Zasnovano na FilmCraft tima ArtCraft.
+ 	Join the ArtCraft Discord	Pridružite se ArtCraft Discordu
+ 	Source code on GitHub	Izvorni kod na GitHubu
+ 	Report an issue	Prijavi problem
+diff --git a/crates/ui-egui/src/i18n/cs.tsv b/crates/ui-egui/src/i18n/cs.tsv
+index d36581b..b8bcb39 100644
+--- a/crates/ui-egui/src/i18n/cs.tsv
++++ b/crates/ui-egui/src/i18n/cs.tsv
+@@ -416,7 +416,7 @@
+ 	Delete Caption Track	Odstranit stopu titulků
+ 	Delete Empty Caption Tracks	Odstranit prázdné stopy titulků
+ 	Version {version}	Verze {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Nelineární videoeditor napsaný čistě v Rustu, vytvořený nezávislou implementací. Součást rodiny ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Nelineární videoeditor napsaný čistě v Rustu, vytvořený nezávislou implementací. Založeno na FilmCraft od týmu ArtCraft.
+ 	Join the ArtCraft Discord	Připojit se k Discordu ArtCraft
+ 	Source code on GitHub	Zdrojový kód na GitHubu
+ 	Report an issue	Nahlásit problém
+diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
+index 692e21b..9614fee 100644
+--- a/crates/ui-egui/src/i18n/de.tsv
++++ b/crates/ui-egui/src/i18n/de.tsv
+@@ -454,7 +454,7 @@
+ 	Delete Caption Track	Untertitelspur löschen
+ 	Delete Empty Caption Tracks	Leere Untertitelspuren löschen
+ 	Version {version}	Version {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Ein nichtlinearer Videoeditor in reinem Rust, im Clean-Room-Verfahren entwickelt. Teil der ArtCraft-Familie.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Ein nichtlinearer Videoeditor in reinem Rust, im Clean-Room-Verfahren entwickelt. Basiert auf FilmCraft vom ArtCraft-Team.
+ 	Join the ArtCraft Discord	Dem ArtCraft-Discord beitreten
+ 	Source code on GitHub	Quellcode auf GitHub
+ 	Report an issue	Problem melden
+diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
+index c82986e..075a519 100644
+--- a/crates/ui-egui/src/i18n/es.tsv
++++ b/crates/ui-egui/src/i18n/es.tsv
+@@ -425,7 +425,7 @@
+ 	Delete Caption Track	Eliminar pista de subtítulos
+ 	Delete Empty Caption Tracks	Eliminar pistas de subtítulos vacías
+ 	Version {version}	Versión {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Un editor de video no lineal en Rust puro, desarrollado en sala limpia. Parte de la familia ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Un editor de video no lineal en Rust puro, desarrollado en sala limpia. Basado en FilmCraft, del equipo de ArtCraft.
+ 	Join the ArtCraft Discord	Únete al Discord de ArtCraft
+ 	Source code on GitHub	Código fuente en GitHub
+ 	Report an issue	Informar de un problema
+diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
+index c0eac6f..f0a28eb 100644
+--- a/crates/ui-egui/src/i18n/fr.tsv
++++ b/crates/ui-egui/src/i18n/fr.tsv
+@@ -423,7 +423,7 @@
+ 	Delete Caption Track	Supprimer la piste de sous-titres
+ 	Delete Empty Caption Tracks	Supprimer les pistes de sous-titres vides
+ 	Version {version}	Version {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Un éditeur vidéo non linéaire en pur Rust, conçu en salle blanche. Membre de la famille ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Un éditeur vidéo non linéaire en pur Rust, conçu en salle blanche. Basé sur FilmCraft, de l'équipe ArtCraft.
+ 	Join the ArtCraft Discord	Rejoindre le Discord d'ArtCraft
+ 	Source code on GitHub	Code source sur GitHub
+ 	Report an issue	Signaler un problème
+diff --git a/crates/ui-egui/src/i18n/id.tsv b/crates/ui-egui/src/i18n/id.tsv
+index 611bf39..35ec335 100644
+--- a/crates/ui-egui/src/i18n/id.tsv
++++ b/crates/ui-egui/src/i18n/id.tsv
+@@ -428,7 +428,7 @@
+ 	Delete Caption Track	Hapus Trek Takarir
+ 	Delete Empty Caption Tracks	Hapus Trek Takarir Kosong
+ 	Version {version}	Versi {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Editor video non-linear clean-room berbahasa Rust murni. Bagian dari keluarga ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Editor video non-linear clean-room berbahasa Rust murni. Berdasarkan FilmCraft dari tim ArtCraft.
+ 	Join the ArtCraft Discord	Gabung ke Discord ArtCraft
+ 	Source code on GitHub	Kode sumber di GitHub
+ 	Report an issue	Laporkan masalah
+diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
+index 019d92c..5a024f0 100644
+--- a/crates/ui-egui/src/i18n/it.tsv
++++ b/crates/ui-egui/src/i18n/it.tsv
+@@ -418,7 +418,7 @@
+ 	Delete Caption Track	Elimina traccia sottotitoli
+ 	Delete Empty Caption Tracks	Elimina tracce sottotitoli vuote
+ 	Version {version}	Versione {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Un editor video non lineare clean-room, interamente in Rust. Parte della famiglia ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Un editor video non lineare clean-room, interamente in Rust. Basato su FilmCraft del team ArtCraft.
+ 	Join the ArtCraft Discord	Unisciti al Discord di ArtCraft
+ 	Source code on GitHub	Codice sorgente su GitHub
+ 	Report an issue	Segnala un problema
+diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
+index 249d6d7..e998e65 100644
+--- a/crates/ui-egui/src/i18n/ja.tsv
++++ b/crates/ui-egui/src/i18n/ja.tsv
+@@ -427,7 +427,7 @@
+ 	Delete Audio Tracks	オーディオトラックを削除する
+ 	All Empty Tracks	すべての空のトラック
+ 	Version {version}	バージョン {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Rust だけで書かれた、クリーンルーム設計のノンリニアビデオ編集ソフトです。ArtCraft ファミリーの一員です。
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Rust だけで書かれた、クリーンルーム設計のノンリニアビデオ編集ソフトです。ArtCraft チームの FilmCraft をベースにしています。
+ 	Join the ArtCraft Discord	ArtCraft の Discord に参加
+ 	Source code on GitHub	GitHub のソースコード
+ 	Report an issue	問題を報告
+diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
+index ae32a92..153d41f 100644
+--- a/crates/ui-egui/src/i18n/ko.tsv
++++ b/crates/ui-egui/src/i18n/ko.tsv
+@@ -62,7 +62,7 @@
+ 	59.94 fps Drop-Frame	59.94 fps 드롭 프레임
+ 	59.94 fps Non Drop-Frame	59.94 fps 논드롭 프레임
+ 	A boxed label with a round pointer; move the label and the pointer follows.	둥근 포인터가 있는 상자 레이블. 레이블을 옮기면 포인터가 따라갑니다.
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	클린룸 방식의 순수 Rust 비선형 비디오 편집기. ArtCraft 제품군의 일부입니다.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	클린룸 방식의 순수 Rust 비선형 비디오 편집기. ArtCraft 팀의 FilmCraft를 기반으로 합니다.
+ 	A cut sequence with transitions, effects and music	전환, 효과, 음악이 포함된 편집 시퀀스
+ 	A file dialog is already open	파일 대화상자가 이미 열려 있습니다
+ 	A news-style line that crawls in from the right and leaves at the left.	오른쪽에서 흘러 들어와 왼쪽으로 사라지는 뉴스형 자막.
+diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
+index bfda067..5bc63d2 100644
+--- a/crates/ui-egui/src/i18n/pl.tsv
++++ b/crates/ui-egui/src/i18n/pl.tsv
+@@ -414,7 +414,7 @@
+ 	Delete Caption Track	Usuń ścieżkę napisów
+ 	Delete Empty Caption Tracks	Usuń puste ścieżki napisów
+ 	Version {version}	Wersja {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Niezależnie stworzony nieliniowy edytor wideo w czystym Ruście. Część rodziny ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Niezależnie stworzony nieliniowy edytor wideo w czystym Ruście. Na podstawie FilmCraft zespołu ArtCraft.
+ 	Join the ArtCraft Discord	Dołącz do Discorda ArtCraft
+ 	Source code on GitHub	Kod źródłowy w serwisie GitHub
+ 	Report an issue	Zgłoś problem
+diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
+index 9eaf7b5..815cf0c 100644
+--- a/crates/ui-egui/src/i18n/pt-br.tsv
++++ b/crates/ui-egui/src/i18n/pt-br.tsv
+@@ -425,7 +425,7 @@
+ 	Delete Caption Track	Excluir faixa de legendas
+ 	Delete Empty Caption Tracks	Excluir faixas de legendas vazias
+ 	Version {version}	Versão {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Um editor de vídeo não linear em Rust puro, desenvolvido em sala limpa. Parte da família ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Um editor de vídeo não linear em Rust puro, desenvolvido em sala limpa. Baseado no FilmCraft, da equipe ArtCraft.
+ 	Join the ArtCraft Discord	Entre no Discord do ArtCraft
+ 	Source code on GitHub	Código-fonte no GitHub
+ 	Report an issue	Relatar um problema
+diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
+index e53e363..9dead9e 100644
+--- a/crates/ui-egui/src/i18n/ru.tsv
++++ b/crates/ui-egui/src/i18n/ru.tsv
+@@ -407,7 +407,7 @@
+ 	Delete Caption Track	Удалить дорожку субтитров
+ 	Delete Empty Caption Tracks	Удалить пустые дорожки субтитров
+ 	Version {version}	Версия {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Нелинейный видеоредактор на чистом Rust, созданный по принципу чистой комнаты. Часть семейства ArtCraft.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Нелинейный видеоредактор на чистом Rust, созданный по принципу чистой комнаты. Основано на FilmCraft от команды ArtCraft.
+ 	Join the ArtCraft Discord	Присоединиться к Discord ArtCraft
+ 	Source code on GitHub	Исходный код на GitHub
+ 	Report an issue	Сообщить о проблеме
+diff --git a/crates/ui-egui/src/i18n/sv.tsv b/crates/ui-egui/src/i18n/sv.tsv
+index c1aee98..1dae1be 100644
+--- a/crates/ui-egui/src/i18n/sv.tsv
++++ b/crates/ui-egui/src/i18n/sv.tsv
+@@ -417,7 +417,7 @@
+ 	Delete Caption Track	Radera undertextspåret
+ 	Delete Empty Caption Tracks	Radera tomma undertextspår
+ 	Version {version}	Version {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. En del av ArtCraft-familjen.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. Baserat på FilmCraft av ArtCraft-teamet.
+ 	Join the ArtCraft Discord	Gå med i ArtCraft på Discord
+ 	Source code on GitHub	Källkod på GitHub
+ 	Report an issue	Rapportera ett problem
+diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
+index b364e21..0f32771 100644
+--- a/crates/ui-egui/src/i18n/tr.tsv
++++ b/crates/ui-egui/src/i18n/tr.tsv
+@@ -414,7 +414,7 @@
+ 	Delete Caption Track	Altyazı İzini Sil
+ 	Delete Empty Caption Tracks	Boş Altyazı İzlerini Sil
+ 	Version {version}	Sürüm {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Temiz oda prensibiyle geliştirilmiş, saf Rust doğrusal olmayan video düzenleyici. ArtCraft ailesinin bir parçası.
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	Temiz oda prensibiyle geliştirilmiş, saf Rust doğrusal olmayan video düzenleyici. ArtCraft ekibinin FilmCraft uygulamasını temel alır.
+ 	Join the ArtCraft Discord	ArtCraft Discord'una Katılın
+ 	Source code on GitHub	GitHub'daki kaynak kodu
+ 	Report an issue	Sorun bildir
+diff --git a/crates/ui-egui/src/i18n/zh-cn.tsv b/crates/ui-egui/src/i18n/zh-cn.tsv
+index 669f569..b10b849 100644
+--- a/crates/ui-egui/src/i18n/zh-cn.tsv
++++ b/crates/ui-egui/src/i18n/zh-cn.tsv
+@@ -416,7 +416,7 @@
+ 	Delete Audio Tracks	删除音频轨道
+ 	All Empty Tracks	所有空轨道
+ 	Version {version}	版本 {version}
+-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	一款净室实现的纯 Rust 非线性视频编辑器，属于 ArtCraft 家族。
++	A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team.	一款净室实现的纯 Rust 非线性视频编辑器。基于 ArtCraft 团队的 FilmCraft。
+ 	Join the ArtCraft Discord	加入 ArtCraft Discord
+ 	Source code on GitHub	GitHub 上的源代码
+ 	Report an issue	报告问题
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index e6424ba..43b08bd 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -39,7 +39,6 @@ macro_rules! tlf {
+ }
+ 
+ pub mod automation;
+-pub mod brand;
+ pub mod calc;
+ pub mod capture;
+ mod cjk;
+diff --git a/crates/ui-egui/src/panels/dialogs.rs b/crates/ui-egui/src/panels/dialogs.rs
+index 57aeec7..9823b11 100644
+--- a/crates/ui-egui/src/panels/dialogs.rs
++++ b/crates/ui-egui/src/panels/dialogs.rs
+@@ -471,13 +471,9 @@ fn about_tab(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+     use crate::links;
+     let t = app.tokens;
+     ui.set_width(380.0);
+-    // ArtCraft wordmark (first-party trademark, docs/brand/).
+-    let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 30.0), egui::Sense::hover());
+-    crate::brand::paint_wordmark(ui, egui::pos2(r.min.x, r.center().y), 20.0, app.ui.dark);
+-    ui.add_space(6.0);
+     ui.heading(crate::os_window::name());
+     ui.label(tlf!("Version {version}", version = crate::os_window::display_version()));
+-    ui.label(tl!("A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family."));
++    ui.label(tl!("A clean-room, pure-Rust non-linear video editor. Based on FilmCraft by the ArtCraft team."));
+     ui.add_space(10.0);
+     let mut link = |ui: &mut egui::Ui, id: &str, icon: Icon, label: &str, url: &str, primary: bool| {
+         let size = egui::vec2(ui.available_width(), if primary { 36.0 } else { 28.0 });
+diff --git a/crates/ui-egui/src/panels/import_mode.rs b/crates/ui-egui/src/panels/import_mode.rs
+index 4ec9555..6fb9d2e 100644
+--- a/crates/ui-egui/src/panels/import_mode.rs
++++ b/crates/ui-egui/src/panels/import_mode.rs
+@@ -46,10 +46,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
+     }
+     let y = recent(app, ui, rect, 90.0 + 150.0 + 36.0);
+     // Community and project links.
+-    // ArtCraft wordmark (first-party trademark, docs/brand/), then the section title.
+-    let logo = crate::brand::paint_wordmark(ui, rect.min + vec2(24.0, y), 15.0, app.ui.dark);
+-    let tx = logo.map_or(rect.min.x + 24.0, |r| r.max.x + 12.0);
+-    ui.painter().text(pos2(tx, rect.min.y + y), Align2::LEFT_CENTER, tl!("Community"), Tokens::semibold(15.0), t.text);
++    ui.painter().text(pos2(rect.min.x + 24.0, rect.min.y + y), Align2::LEFT_CENTER, tl!("Community"), Tokens::semibold(15.0), t.text);
+     let mut x = rect.min.x + 24.0;
+     for (i, (id, label, url)) in crate::links::ALL.iter().take(4).enumerate() {
+         let primary = i == 0;

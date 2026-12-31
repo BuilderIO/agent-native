@@ -1,0 +1,169 @@
+diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
+index 205c6b1..99954ac 100644
+--- a/crates/ui-egui/src/header.rs
++++ b/crates/ui-egui/src/header.rs
+@@ -901,20 +901,19 @@ fn run_workspace_command(app: &mut EffectcraftApp, ui: &egui::Ui, id: &str) {
+     }
+ }
+ 
+-/// The ArtCraft mark as supplied in `docs/brand` (the README's and getartcraft.com's logo; used
+-/// unmodified, see `docs/brand/LICENSE-brand.txt`).
+-static ARTCRAFT_MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.png");
++/// EffectCraft's app icon.
++static APP_ICON: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png");
+ 
+-/// The ArtCraft mark in `r` (decoded once into a mipmapped texture, so it stays crisp from the
++/// The app icon in `r` (decoded once into a mipmapped texture, so it stays crisp from the
+ /// 24 px Tools bar to the About dialog). Nothing is drawn if it can't be decoded.
+ pub fn paint_logo(p: &egui::Painter, r: Rect) {
+     let ctx = p.ctx();
+-    let id = egui::Id::unique("artcraft-mark");
++    let id = egui::Id::unique("app-icon");
+     let tex = ctx.data(|d| d.get_temp::<Option<egui::TextureHandle>>(id)).unwrap_or_else(|| {
+-        let tex = image::load_from_memory_with_format(ARTCRAFT_MARK, image::ImageFormat::Png).ok().map(|img| {
++        let tex = image::load_from_memory_with_format(APP_ICON, image::ImageFormat::Png).ok().map(|img| {
+             let img = img.to_rgba8();
+             let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
+-            ctx.load_texture("artcraft-mark", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
++            ctx.load_texture("app-icon", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
+         });
+         ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
+         tex
+diff --git a/crates/ui-egui/src/i18n/ui.rs b/crates/ui-egui/src/i18n/ui.rs
+index 5d3b5f9..85405c9 100644
+--- a/crates/ui-egui/src/i18n/ui.rs
++++ b/crates/ui-egui/src/i18n/ui.rs
+@@ -193,8 +193,8 @@ const JAPANESE: &[(&str, &str)] = &[
+     ("360 View Orientation", "360度ビューの方向"),
+     ("3:2 Pulldown: {}", "3:2プルダウン：{}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "モーショングラフィックスとビジュアルエフェクト向けの、クリーンルーム方式で開発されたオープンソースのコンポジットソフトウェアです。macOS、Windows、Linuxでネイティブに動作し、ブラウザーでも使えます。ArtCraftクリエイティブアプリファミリーの一員です。",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "モーショングラフィックスとビジュアルエフェクト向けの、クリーンルーム方式で開発されたオープンソースのコンポジットソフトウェアです。macOS、Windows、Linuxでネイティブに動作し、ブラウザーでも使えます。ArtCraft チームの EffectCraft をベースにしています。",
+     ),
+     ("About EffectCraft", "EffectCraftについて"),
+     ("About...", "情報..."),
+@@ -1352,8 +1352,8 @@ const SIMPLIFIED_CHINESE: &[(&str, &str)] = &[
+     ("360 View Orientation", "360 视图方向"),
+     ("3:2 Pulldown: {}", "3:2 折叠：{}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "一款从零编写、开源的动态图形与视觉效果合成软件：原生支持 macOS、Windows 和 Linux，也可在浏览器中运行。属于 ArtCraft 创意应用家族。",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "一款从零编写、开源的动态图形与视觉效果合成软件：原生支持 macOS、Windows 和 Linux，也可在浏览器中运行。基于 ArtCraft 团队的 EffectCraft。",
+     ),
+     ("About EffectCraft", "关于 EffectCraft"),
+     ("About...", "关于..."),
+@@ -2481,8 +2481,8 @@ const SWEDISH: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientering för 360-vy"),
+     ("3:2 Pulldown: {}", "3:2-pulldown: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "En clean room-utvecklad kompositör med öppen källkod för rörlig grafik och visuella effekter: inbyggd på macOS, Windows och Linux samt i webbläsaren. Del av ArtCraft-familjen av kreativa program.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "En clean room-utvecklad kompositör med öppen källkod för rörlig grafik och visuella effekter: inbyggd på macOS, Windows och Linux samt i webbläsaren. Baserat på EffectCraft av ArtCraft-teamet.",
+     ),
+     ("About EffectCraft", "Om EffectCraft"),
+     ("About...", "Om..."),
+@@ -3773,8 +3773,8 @@ const TRADITIONAL_CHINESE: &[(&str, &str)] = &[
+     ("360 View Orientation", "360 檢視方向"),
+     ("3:2 Pulldown: {}", "3:2 摺疊：{}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "一款從零編寫、開源的動態圖形與視覺效果合成軟件：原生支援 macOS、Windows 和 Linux，也可在瀏覽器中執行。屬於 ArtCraft 創意應用家族。",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "一款從零編寫、開源的動態圖形與視覺效果合成軟件：原生支援 macOS、Windows 和 Linux，也可在瀏覽器中執行。基於 ArtCraft 團隊的 EffectCraft。",
+     ),
+     ("About EffectCraft", "關於 EffectCraft"),
+     ("About...", "關於..."),
+@@ -4852,8 +4852,8 @@ const UKRAINIAN: &[(&str, &str)] = &[
+     ("360 View Orientation", "Орієнтація огляду 360°"),
+     ("3:2 Pulldown: {}", "Перетворення кадрів 3:2: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Незалежно розроблена програма з відкритим кодом для компонування анімованої графіки та візуальних ефектів: працює на macOS, Windows і Linux, а також у браузері. Належить до родини творчих програм ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Незалежно розроблена програма з відкритим кодом для компонування анімованої графіки та візуальних ефектів: працює на macOS, Windows і Linux, а також у браузері. На основі EffectCraft від команди ArtCraft.",
+     ),
+     ("About EffectCraft", "Про EffectCraft"),
+     ("About...", "Про програму..."),
+@@ -5441,8 +5441,8 @@ const PORTUGUESE: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientação da vista 360°"),
+     ("3:2 Pulldown: {}", "Pulldown 3:2: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Um compositor de código aberto, desenvolvido em clean-room, para motion graphics e efeitos visuais: nativo no macOS, Windows e Linux, e no navegador. Parte da família de aplicativos criativos ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Um compositor de código aberto, desenvolvido em clean-room, para motion graphics e efeitos visuais: nativo no macOS, Windows e Linux, e no navegador. Baseado no EffectCraft, da equipe ArtCraft.",
+     ),
+     ("About EffectCraft", "Sobre o EffectCraft"),
+     ("About...", "Sobre..."),
+@@ -6221,8 +6221,8 @@ const POLISH: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientacja widoku 360"),
+     ("3:2 Pulldown: {}", "Pulldown 3:2: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Kompozytor grafiki ruchomej i efektów wizualnych, open source i tworzony metodą clean-room: natywny w macOS, Windows i Linuksie oraz w przeglądarce. Część rodziny aplikacji twórczych ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Kompozytor grafiki ruchomej i efektów wizualnych, open source i tworzony metodą clean-room: natywny w macOS, Windows i Linuksie oraz w przeglądarce. Na podstawie EffectCraft zespołu ArtCraft.",
+     ),
+     ("About EffectCraft", "O programie EffectCraft"),
+     ("About...", "O programie..."),
+@@ -6989,8 +6989,8 @@ const CZECH: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientace zobrazení 360°"),
+     ("3:2 Pulldown: {}", "Převod 3:2 pulldown: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Kompoziční nástroj s otevřeným zdrojovým kódem pro pohyblivou grafiku a vizuální efekty, vyvinutý nezávisle metodou clean-room. Běží nativně na macOS, Windows a Linuxu i v prohlížeči. Patří do rodiny kreativních aplikací ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Kompoziční nástroj s otevřeným zdrojovým kódem pro pohyblivou grafiku a vizuální efekty, vyvinutý nezávisle metodou clean-room. Běží nativně na macOS, Windows a Linuxu i v prohlížeči. Založeno na EffectCraft od týmu ArtCraft.",
+     ),
+     ("About EffectCraft", "O aplikaci EffectCraft"),
+     ("About...", "O aplikaci…"),
+@@ -7564,8 +7564,8 @@ const SPANISH: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientación de la vista 360°"),
+     ("3:2 Pulldown: {}", "Pulldown 3:2: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Un compositor de código abierto y desarrollado en sala limpia para gráficos en movimiento y efectos visuales: nativo en macOS, Windows y Linux, y en el navegador. Forma parte de la familia de aplicaciones creativas ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Un compositor de código abierto y desarrollado en sala limpia para gráficos en movimiento y efectos visuales: nativo en macOS, Windows y Linux, y en el navegador. Basado en EffectCraft, del equipo de ArtCraft.",
+     ),
+     ("About EffectCraft", "Acerca de EffectCraft"),
+     ("About...", "Acerca de..."),
+@@ -8136,8 +8136,8 @@ const GEORGIAN: &[(&str, &str)] = &[
+     ("360 View Orientation", "360° ხედის ორიენტაცია"),
+     ("3:2 Pulldown: {}", "3:2 Pulldown: {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "სუფთა ოთახის მეთოდით შექმნილი, ღია კოდის კომპოზიტორი მოძრავი გრაფიკისა და ვიზუალური ეფექტებისთვის: ნატიურად მუშაობს macOS-ზე, Windows-სა და Linux-ზე, ასევე ბრაუზერში. ArtCraft-ის შემოქმედებითი აპების ოჯახის ნაწილი.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "სუფთა ოთახის მეთოდით შექმნილი, ღია კოდის კომპოზიტორი მოძრავი გრაფიკისა და ვიზუალური ეფექტებისთვის: ნატიურად მუშაობს macOS-ზე, Windows-სა და Linux-ზე, ასევე ბრაუზერში. დაფუძნებულია ArtCraft-ის გუნდის EffectCraft-ზე.",
+     ),
+     ("About EffectCraft", "EffectCraft-ის შესახებ"),
+     ("About...", "პროგრამის შესახებ..."),
+@@ -9117,8 +9117,8 @@ const FRENCH: &[(&str, &str)] = &[
+     ("360 View Orientation", "Orientation de la vue 360°"),
+     ("3:2 Pulldown: {}", "Pulldown 3:2 : {}"),
+     (
+-        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps.",
+-        "Un compositeur open source, développé en salle blanche, pour le motion design et les effets visuels : natif sur macOS, Windows et Linux, ainsi que dans le navigateur. Fait partie de la famille d’applications créatives ArtCraft.",
++        "A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team.",
++        "Un compositeur open source, développé en salle blanche, pour le motion design et les effets visuels : natif sur macOS, Windows et Linux, ainsi que dans le navigateur. Basé sur EffectCraft, de l’équipe ArtCraft.",
+     ),
+     ("About EffectCraft", "À propos d’EffectCraft"),
+     ("About...", "À propos..."),
+diff --git a/crates/ui-egui/src/panels/dialogs.rs b/crates/ui-egui/src/panels/dialogs.rs
+index e3bb98c..aa27f7e 100644
+--- a/crates/ui-egui/src/panels/dialogs.rs
++++ b/crates/ui-egui/src/panels/dialogs.rs
+@@ -410,7 +410,7 @@ fn about_main(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut
+         p.text(r.min + vec2(90.0, 80.0), Align2::LEFT_CENTER, line, Tokens::ui(11.0), t.text_faint);
+     }
+     ui.add_space(12.0);
+-    ui.label(tr("A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps."));
++    ui.label(tr("A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Based on EffectCraft by the ArtCraft team."));
+     ui.add_space(14.0);
+     let links: [(Icon, &str, &str, &'static str); 4] = [
+         (Icon::Chat, "Join the ArtCraft Discord", effectcraft_engine::links::DISCORD, "help.discord"),
