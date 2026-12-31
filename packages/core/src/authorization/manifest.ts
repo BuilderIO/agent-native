@@ -18,55 +18,63 @@ import {
 
 const APP_ID_RE = /^[a-z][a-z0-9_-]*$/;
 
-export const appPermissionRoleSchema = z.object({
-  label: z.string().trim().min(1),
-  labelKey: z.string().trim().min(1).optional(),
-  description: z.string().trim().min(1).optional(),
-  descriptionKey: z.string().trim().min(1).optional(),
-  implies: z.array(z.string().trim().min(1)).optional(),
-});
+export const appPermissionRoleSchema = z
+  .object({
+    label: z.string().trim().min(1),
+    labelKey: z.string().trim().min(1).optional(),
+    description: z.string().trim().min(1).optional(),
+    descriptionKey: z.string().trim().min(1).optional(),
+    implies: z.array(z.string().trim().min(1)).optional(),
+  })
+  .strict();
 
-export const appPermissionDefinitionSchema = z.object({
-  roles: z.array(z.string().trim().min(1)).min(1),
-  label: z.string().trim().min(1),
-  labelKey: z.string().trim().min(1).optional(),
-  description: z.string().trim().min(1).optional(),
-  descriptionKey: z.string().trim().min(1).optional(),
-});
+export const appPermissionDefinitionSchema = z
+  .object({
+    roles: z.array(z.string().trim().min(1)).min(1),
+    label: z.string().trim().min(1),
+    labelKey: z.string().trim().min(1).optional(),
+    description: z.string().trim().min(1).optional(),
+    descriptionKey: z.string().trim().min(1).optional(),
+  })
+  .strict();
 
-export const appPermissionResourceSchema = z.object({
-  label: z.string().trim().min(1),
-  labelKey: z.string().trim().min(1).optional(),
-  levels: z
-    .array(z.enum(["viewer", "commenter", "editor", "admin"]))
-    .optional(),
-  allowPublic: z.boolean().optional(),
-});
+export const appPermissionResourceSchema = z
+  .object({
+    label: z.string().trim().min(1),
+    labelKey: z.string().trim().min(1).optional(),
+    levels: z
+      .array(z.enum(["viewer", "commenter", "editor", "admin"]))
+      .optional(),
+    allowPublic: z.boolean().optional(),
+  })
+  .strict();
 
-export const appPermissionManifestSchema = z.object({
-  appId: z.string().trim().regex(APP_ID_RE),
-  version: z.literal(1).default(1),
-  label: z.string().trim().min(1),
-  labelKey: z.string().trim().min(1).optional(),
-  defaultOrgAccess: z
-    .enum(["admins-only", "all-members"])
-    .default("admins-only"),
-  allowOrgAdmins: z.boolean().default(true),
-  roles: z
-    .record(z.string().trim().min(1), appPermissionRoleSchema)
-    .refine((r) => Object.keys(r).length > 0, {
-      message: "At least one role must be declared.",
-    }),
-  permissions: z
-    .record(z.string().trim().min(1), appPermissionDefinitionSchema)
-    .default({}),
-  resources: z
-    .record(z.string().trim().min(1), appPermissionResourceSchema)
-    .optional(),
-  legacyRoleAliases: z
-    .record(z.string().trim().min(1), z.string().trim().min(1))
-    .optional(),
-});
+export const appPermissionManifestSchema = z
+  .object({
+    appId: z.string().trim().regex(APP_ID_RE),
+    version: z.literal(1).default(1),
+    label: z.string().trim().min(1),
+    labelKey: z.string().trim().min(1).optional(),
+    defaultOrgAccess: z
+      .enum(["admins-only", "all-members"])
+      .default("admins-only"),
+    allowOrgAdmins: z.boolean().default(true),
+    roles: z
+      .record(z.string().trim().min(1), appPermissionRoleSchema)
+      .refine((r) => Object.keys(r).length > 0, {
+        message: "At least one role must be declared.",
+      }),
+    permissions: z
+      .record(z.string().trim().min(1), appPermissionDefinitionSchema)
+      .default({}),
+    resources: z
+      .record(z.string().trim().min(1), appPermissionResourceSchema)
+      .optional(),
+    legacyRoleAliases: z
+      .record(z.string().trim().min(1), z.string().trim().min(1))
+      .optional(),
+  })
+  .strict();
 
 export type AppPermissionManifestInput = z.input<
   typeof appPermissionManifestSchema

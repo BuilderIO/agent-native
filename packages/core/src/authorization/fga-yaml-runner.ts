@@ -4,6 +4,7 @@ import {
   DEFAULT_OPENFGA_MAX_DEPTH,
   InvalidAuthorizationModelError,
   parseOpenFgaRef,
+  validateBoundedOpenFgaModel,
   type OpenFgaAuthorizationModel,
   type OpenFgaTupleKey,
   type OpenFgaTypeDefinition,
@@ -70,12 +71,26 @@ function indexTuplesByObjectRelation(
   return index;
 }
 
+function assertPlainObjectRef(
+  value: string,
+  label: string,
+): ReturnType<typeof parseOpenFgaRef> {
+  const ref = parseOpenFgaRef(value);
+  if (ref.relation || ref.wildcard) {
+    throw new InvalidAuthorizationModelError(
+      "invalid_ref",
+      `Expected a plain object reference for ${label}, got "${value}".`,
+    );
+  }
+  return ref;
+}
+
 function validateTuplesAgainstModel(
   typeMap: Map<string, OpenFgaTypeDefinition>,
   tuples: readonly OpenFgaTupleKey[],
 ): void {
   for (const tuple of tuples) {
-    const objRef = parseOpenFgaRef(tuple.object);
+    const objRef = assertPlainObjectRef(tuple.object, "tuple.object");
     const userRef = parseOpenFgaRef(tuple.user);
     const typeDef = typeMap.get(objRef.type);
     const allowed =
@@ -112,7 +127,7 @@ export function evaluateBoundedOpenFgaCheck(
   },
 ): BoundedCheckResult {
   const typeMap = buildTypeMap(model);
-  const parsedObj = parseOpenFgaRef(query.object);
+  const parsedObj = assertPlainObjectRef(query.object, "query.object");
   const parsedUser = parseOpenFgaRef(query.user);
   const normalizedUser = parsedUser.relation
     ? `${parsedUser.type}:${parsedUser.id}#${parsedUser.relation}`
@@ -279,6 +294,7 @@ export function evaluateBoundedOpenFgaExpand(
   query: { relation: string; object: string },
   options?: { maxDepth?: number },
 ): OpenFgaExpandNode {
+  assertPlainObjectRef(query.object, "query.object");
   const typeMap = buildTypeMap(model);
   const tupleIndex = indexTuplesByObjectRelation(tuples);
   const maxDepth = options?.maxDepth ?? DEFAULT_OPENFGA_MAX_DEPTH;
@@ -421,6 +437,35 @@ export type FgaCheckFn = (
 ) => boolean | Promise<boolean>;
 
 const ALLOWED_TUPLE_KEYS = new Set(["user", "relation", "object"]);
+const ALLOWED_SUITE_KEYS = new Set([
+  "name",
+  "model",
+  "model_file",
+  "tuples",
+  "tests",
+]);
+const ALLOWED_TEST_KEYS = new Set(["name", "tuples", "check"]);
+const ALLOWED_CHECK_KEYS = new Set([
+  "user",
+  "object",
+  "contextual_tuples",
+  "assertions",
+]);
+
+function assertAllowedKeys(
+  record: Record<string, unknown>,
+  allowed: ReadonlySet<string>,
+  label: string,
+): void {
+  for (const key of Object.keys(record)) {
+    if (!allowed.has(key)) {
+      throw new InvalidAuthorizationModelError(
+        "invalid_manifest",
+        `Invalid .fga.yaml suite: unknown key "${key}" in ${label}.`,
+      );
+    }
+  }
+}
 
 function validateTupleList(tuples: unknown, label: string): OpenFgaTupleKey[] {
   if (tuples === undefined) return [];
@@ -438,14 +483,7 @@ function validateTupleList(tuples: unknown, label: string): OpenFgaTupleKey[] {
       );
     }
     const record = item as Record<string, unknown>;
-    for (const key of Object.keys(record)) {
-      if (!ALLOWED_TUPLE_KEYS.has(key)) {
-        throw new InvalidAuthorizationModelError(
-          "invalid_manifest",
-          `Invalid .fga.yaml suite: unknown key "${key}" in ${label}[${idx}].`,
-        );
-      }
-    }
+    assertAllowedKeys(record, ALLOWED_TUPLE_KEYS, `${label}[${idx}]`);
     if (
       typeof record.user !== "string" ||
       !record.user.trim() ||
@@ -468,50 +506,98 @@ function validateTupleList(tuples: unknown, label: string): OpenFgaTupleKey[] {
 }
 
 export function parseFgaYamlSuite(yamlText: string): FgaYamlSuite {
-  const parsed = parseYaml(yamlText) as Partial<FgaYamlSuite> | null;
-  if (!parsed || !Array.isArray(parsed.tests) || parsed.tests.length === 0) {
+  const raw = parseYaml(yamlText);
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new InvalidAuthorizationModelError(
+      "invalid_manifest",
+      "Invalid .fga.yaml suite: expected a top-level mapping object.",
+    );
+  }
+  assertAllowedKeys(
+    raw as Record<string, unknown>,
+    ALLOWED_SUITE_KEYS,
+    "suite",
+  );
+  const parsed = raw as Partial<FgaYamlSuite>;
+  if (!Array.isArray(parsed.tests) || parsed.tests.length === 0) {
     throw new InvalidAuthorizationModelError(
       "invalid_manifest",
       "Invalid .fga.yaml suite: expected a non-empty top-level tests array.",
     );
   }
   const suiteTuples = validateTupleList(parsed.tuples, "tuples");
-  const tests: FgaYamlTestCase[] = parsed.tests.map((testCase, idx) => {
-    const label = `tests[${idx}]`;
-    const testTuples = validateTupleList(testCase.tuples, `${label}.tuples`);
-    if (!Array.isArray(testCase.check) || testCase.check.length === 0) {
-      throw new InvalidAuthorizationModelError(
-        "invalid_manifest",
-        `Invalid .fga.yaml suite: ${label} must include at least one check.`,
+  const tests: FgaYamlTestCase[] = (parsed.tests as unknown[]).map(
+    (rawTestCase, idx) => {
+      const label = `tests[${idx}]`;
+      if (
+        !rawTestCase ||
+        typeof rawTestCase !== "object" ||
+        Array.isArray(rawTestCase)
+      ) {
+        throw new InvalidAuthorizationModelError(
+          "invalid_manifest",
+          `Invalid .fga.yaml suite: ${label} must be an object.`,
+        );
+      }
+      const testCaseRecord = rawTestCase as Record<string, unknown>;
+      assertAllowedKeys(testCaseRecord, ALLOWED_TEST_KEYS, label);
+      const testCase = rawTestCase as FgaYamlTestCase;
+      const testTuples = validateTupleList(
+        testCaseRecord.tuples,
+        `${label}.tuples`,
       );
-    }
-    let assertionCount = 0;
-    const checks = testCase.check.map((check, checkIdx) => {
-      const checkLabel = `${label}.check[${checkIdx}]`;
-      const contextualTuples = validateTupleList(
-        check.contextual_tuples,
-        `${checkLabel}.contextual_tuples`,
+      if (
+        !Array.isArray(testCaseRecord.check) ||
+        testCaseRecord.check.length === 0
+      ) {
+        throw new InvalidAuthorizationModelError(
+          "invalid_manifest",
+          `Invalid .fga.yaml suite: ${label} must include at least one check.`,
+        );
+      }
+      let assertionCount = 0;
+      const checks = (testCaseRecord.check as unknown[]).map(
+        (rawCheck, checkIdx) => {
+          const checkLabel = `${label}.check[${checkIdx}]`;
+          if (
+            !rawCheck ||
+            typeof rawCheck !== "object" ||
+            Array.isArray(rawCheck)
+          ) {
+            throw new InvalidAuthorizationModelError(
+              "invalid_manifest",
+              `Invalid .fga.yaml suite: ${checkLabel} must be an object.`,
+            );
+          }
+          const checkRecord = rawCheck as Record<string, unknown>;
+          assertAllowedKeys(checkRecord, ALLOWED_CHECK_KEYS, checkLabel);
+          const check = rawCheck as FgaYamlCheckAssertion;
+          const contextualTuples = validateTupleList(
+            checkRecord.contextual_tuples,
+            `${checkLabel}.contextual_tuples`,
+          );
+          assertionCount += Object.keys(check.assertions).length;
+          return {
+            ...check,
+            ...(contextualTuples.length > 0
+              ? { contextual_tuples: contextualTuples }
+              : {}),
+          };
+        },
       );
-      assertionCount += Object.keys(check.assertions).length;
+      if (assertionCount === 0) {
+        throw new InvalidAuthorizationModelError(
+          "invalid_manifest",
+          `Invalid .fga.yaml suite: ${label} must include at least one assertion.`,
+        );
+      }
       return {
-        ...check,
-        ...(contextualTuples.length > 0
-          ? { contextual_tuples: contextualTuples }
-          : {}),
+        ...testCase,
+        ...(testTuples.length > 0 ? { tuples: testTuples } : {}),
+        check: checks,
       };
-    });
-    if (assertionCount === 0) {
-      throw new InvalidAuthorizationModelError(
-        "invalid_manifest",
-        `Invalid .fga.yaml suite: ${label} must include at least one assertion.`,
-      );
-    }
-    return {
-      ...testCase,
-      ...(testTuples.length > 0 ? { tuples: testTuples } : {}),
-      check: checks,
-    };
-  });
+    },
+  );
   return {
     ...(parsed.name !== undefined ? { name: parsed.name } : {}),
     tuples: suiteTuples,
@@ -524,6 +610,7 @@ export async function runFgaYamlSuite(
   yamlText: string,
   checkFn?: FgaCheckFn,
 ): Promise<FgaYamlRunResult> {
+  validateBoundedOpenFgaModel(model);
   const suite = parseFgaYamlSuite(yamlText);
   const runner: FgaCheckFn =
     checkFn ??

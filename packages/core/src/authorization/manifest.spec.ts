@@ -1,17 +1,21 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
+  evaluateBoundedOpenFgaCheck,
+  evaluateBoundedOpenFgaExpand,
+  parseFgaYamlSuite,
+  runFgaYamlSuite,
+} from "./fga-yaml-runner.js";
+import {
   appObjectId,
   clearRegisteredAppPermissionsForTests,
   compileAppPermissionManifest,
   compileWorkspaceAuthorizationModel,
   defineAppPermissions,
-  evaluateBoundedOpenFgaExpand,
   getCompiledWorkspaceAuthorizationModel,
   getRegisteredAppPermissions,
   InvalidAuthorizationModelError,
   listRegisteredAppPermissions,
-  runFgaYamlSuite,
 } from "./index.js";
 
 const formsManifest = {
@@ -417,5 +421,76 @@ tests:
 `,
       ),
     ).rejects.toThrowError(expect.objectContaining({ code: "invalid_ref" }));
+  });
+
+  it("rejects unknown manifest keys, unknown YAML keys, userset objects, and invalid models", async () => {
+    expect(() =>
+      compileAppPermissionManifest({
+        ...formsManifest,
+        allowOrgAdmin: false,
+      } as unknown as typeof formsManifest),
+    ).toThrow();
+
+    expect(() =>
+      parseFgaYamlSuite(`
+tests:
+  - name: typo in check
+    check:
+      - user: user:a@acme.com
+        object: org:acme
+        contextual_tuple: []
+        assertions:
+          member: true
+`),
+    ).toThrowError(expect.objectContaining({ code: "invalid_manifest" }));
+
+    const compiled = compileWorkspaceAuthorizationModel([formsManifest]);
+    expect(() =>
+      evaluateBoundedOpenFgaCheck(
+        compiled.model,
+        [
+          {
+            user: "user:a@acme.com",
+            relation: "member",
+            object: "org:acme#member",
+          },
+        ],
+        {
+          user: "user:a@acme.com",
+          relation: "member",
+          object: "org:acme",
+        },
+      ),
+    ).toThrowError(expect.objectContaining({ code: "invalid_ref" }));
+
+    expect(() =>
+      evaluateBoundedOpenFgaCheck(compiled.model, [], {
+        user: "user:a@acme.com",
+        relation: "member",
+        object: "org:*",
+      }),
+    ).toThrowError(expect.objectContaining({ code: "invalid_ref" }));
+
+    expect(() =>
+      evaluateBoundedOpenFgaExpand(compiled.model, [], {
+        relation: "member",
+        object: "org:acme#member",
+      }),
+    ).toThrowError(expect.objectContaining({ code: "invalid_ref" }));
+
+    await expect(
+      runFgaYamlSuite(
+        { schema_version: "1.0" as "1.1", type_definitions: [] },
+        `
+tests:
+  - name: bad model
+    check:
+      - user: user:a@acme.com
+        object: org:acme
+        assertions:
+          member: true
+`,
+      ),
+    ).rejects.toThrow();
   });
 });
