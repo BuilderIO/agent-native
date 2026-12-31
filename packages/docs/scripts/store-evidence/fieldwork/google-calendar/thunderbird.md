@@ -27,9 +27,12 @@ A month move was timed from the recorded release of the click. Google’s search
 
 Launch times come from recordings 51–55. Month and search times come from recordings 5, 23, 24, 32 and 35, listed in that order in the table.
 
-- Month and search recordings 1–4, 11–14, 21, 22 and 25 were set aside because of other traffic on the Mac’s shared internet connection. Some of their totals had already been seen when they were set aside.
+- Month and search recordings 1–4, 11–14, 21, 22 and 25 were set aside because of other traffic on the Mac’s shared internet connection. The totals of recording 21 had been seen before the traffic report arrived.
+- Recordings 32 and 35 counted despite other traffic because they were already the replacements for 22 and 25. That was a decision made during testing, not a rule set beforehand.
 - Counted recordings 32, 35 and 51–53, and Thunderbird’s launch in 54, also had other traffic. Recordings 23 and 24 have no traffic reading. We didn’t find that the traffic changed the results.
 - Launch recordings 1–5 and 41–45 were cut off. The January check was made only in recordings 51–55.
 - Attempts made while the Mac was too busy were repeated.
 
 Leaving out any one round, Google Calendar scored from 63.91 to 65.59 and Thunderbird from 92.02 to 99.79. The letters stayed C and A.
+
+With the first five month and search recordings, 1–5, in place of the counted ones, and the same launches, Google Calendar scored 66.00 and Thunderbird 94.19. The letters are the same.
