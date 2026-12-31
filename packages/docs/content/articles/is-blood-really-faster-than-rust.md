@@ -73,7 +73,8 @@ Could a rewrite beat that optimized Rust code? I asked agents to build two proto
 
 For this comparison, we ran all three versions on Linux and added up the time for **three steps: open the Photoshop file, export a PNG and resize the photo.**
 
-![Open, export and resize · Shorter is faster Rust · original 2.026 s Rust · optimized 1.739 s Blood · first 4.348 s Blood · optimized 1.718 s Rattle · first 3.949 s Rattle · optimized 1.738 s](/videos/blood/native-normal-wide.png "Run time")
+![Open, export and resize · Shorter is faster Rust · original 2.026 s Rust · optimized 1.739 s Blood · first 4.348 s Blood · optimized 1.718 s Rattle · first 3.949 s Rattle · optimized 1.738 s](/videos/blood/native-normal-wide.png "Total time")
+![Resize only · Optimized versions on Linux Rust 441 ms Blood 648 ms Rattle 602 ms](/videos/blood/native-resize-wide.png "Resize only")
 ![Estimated cost · Lower is better Blood First pass $3.52 Optimized $5.87 Rattle First pass $4.44 Optimized $5.80](/videos/blood/native-price-wide.png "Port cost")
 ![Agent time · Shorter is faster Blood First pass 11m 48s Optimized 16m 53s Rattle First pass 11m 17s Optimized 13m 55s](/videos/blood/native-elapsed-wide.png "Agent time")
 
