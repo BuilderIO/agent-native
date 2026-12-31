@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** C’est elle qui a ouvert le projet le plus vite après un démarrage à froid. After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** **Après un démarrage à froid, elle a été la première à finir d’ouvrir le projet, mais HyperFrames a affiché son aperçu principal plus tôt.** After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "After Effects, EffectCraft et HyperFrames sur un Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** C’est elle qui a ouvert le projet le plus vite après un démarrage à froid. After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La version web d’EffectCraft a mis environ dix fois plus de temps qu’After Effects ou HyperFrames pour le rendu du même clip.** **Après un démarrage à froid, elle a été la première à finir d’ouvrir le projet, mais HyperFrames a affiché son aperçu principal plus tôt.** After Effects et EffectCraft ont exporté des images fixes plus vite qu’HyperFrames."
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

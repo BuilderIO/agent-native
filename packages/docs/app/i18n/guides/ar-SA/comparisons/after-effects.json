@@ -593,8 +593,8 @@
       "t": "Hashnode، 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** وكانت الأسرع في فتح المشروع بعد تشغيل جديد. وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** **وبعد تشغيل جديد كانت أول من أنهى فتح المشروع، لكن HyperFrames عرض معاينته الرئيسية في وقت أبكر.** وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "After Effects وEffectCraft وHyperFrames على جهاز Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** وكانت الأسرع في فتح المشروع بعد تشغيل جديد. وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** **وبعد تشغيل جديد كانت أول من أنهى فتح المشروع، لكن HyperFrames عرض معاينته الرئيسية في وقت أبكر.** وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

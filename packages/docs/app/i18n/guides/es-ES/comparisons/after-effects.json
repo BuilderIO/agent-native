@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** Fue la que abrió el proyecto más rápido tras un arranque en frío. After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "After Effects, EffectCraft y HyperFrames en un Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** Fue la que abrió el proyecto más rápido tras un arranque en frío. After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**La edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames."
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

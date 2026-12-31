@@ -593,8 +593,8 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** 重新启动后，它打开项目最快。After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
+      "h": "e1b00ba4453b",
+      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "Mac 上的 After Effects、EffectCraft 与 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** 重新启动后，它打开项目最快。After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
+      "h": "e1b00ba4453b",
+      "t": "**渲染同一段片段，EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。"
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** 起動し直した直後にプロジェクトを最も速く開いたのはEffectCraftでした。静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
+      "h": "e1b00ba4453b",
+      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "Mac上のAfter Effects、EffectCraft、HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** 起動し直した直後にプロジェクトを最も速く開いたのはEffectCraftでした。静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
+      "h": "e1b00ba4453b",
+      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

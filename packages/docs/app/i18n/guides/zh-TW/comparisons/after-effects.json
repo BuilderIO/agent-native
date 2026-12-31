@@ -593,8 +593,8 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**算繪同一段片段，EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** 重新啟動後，它開啟專案最快。After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。"
+      "h": "e1b00ba4453b",
+      "t": "**算繪同一段片段，EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。"
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "Mac 上的 After Effects、EffectCraft 與 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**算繪同一段片段，EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** 重新啟動後，它開啟專案最快。After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。"
+      "h": "e1b00ba4453b",
+      "t": "**算繪同一段片段，EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。"
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

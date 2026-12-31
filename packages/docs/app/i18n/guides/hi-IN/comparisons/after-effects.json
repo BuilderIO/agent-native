@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**एक ही क्लिप रेंडर करने में EffectCraft के वेब संस्करण को After Effects या HyperFrames से लगभग दस गुना समय लगा।** नए सिरे से शुरू करने के बाद इसने प्रोजेक्ट सबसे तेज़ खोला। After Effects और EffectCraft ने HyperFrames से तेज़ स्टिल फ़्रेम एक्सपोर्ट किए।"
+      "h": "e1b00ba4453b",
+      "t": "**एक ही क्लिप रेंडर करने में EffectCraft के वेब संस्करण को After Effects या HyperFrames से लगभग दस गुना समय लगा।** **नए सिरे से शुरू करने के बाद इसने प्रोजेक्ट खोलना सबसे पहले पूरा किया, पर HyperFrames ने अपना मुख्य प्रीव्यू पहले दिखाया।** After Effects और EffectCraft ने HyperFrames से तेज़ स्टिल फ़्रेम एक्सपोर्ट किए।"
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "Mac पर After Effects, EffectCraft और HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**एक ही क्लिप रेंडर करने में EffectCraft के वेब संस्करण को After Effects या HyperFrames से लगभग दस गुना समय लगा।** नए सिरे से शुरू करने के बाद इसने प्रोजेक्ट सबसे तेज़ खोला। After Effects और EffectCraft ने HyperFrames से तेज़ स्टिल फ़्रेम एक्सपोर्ट किए।"
+      "h": "e1b00ba4453b",
+      "t": "**एक ही क्लिप रेंडर करने में EffectCraft के वेब संस्करण को After Effects या HyperFrames से लगभग दस गुना समय लगा।** **नए सिरे से शुरू करने के बाद इसने प्रोजेक्ट खोलना सबसे पहले पूरा किया, पर HyperFrames ने अपना मुख्य प्रीव्यू पहले दिखाया।** After Effects और EffectCraft ने HyperFrames से तेज़ स्टिल फ़्रेम एक्सपोर्ट किए।"
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

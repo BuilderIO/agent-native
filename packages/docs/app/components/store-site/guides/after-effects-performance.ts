@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**EffectCraft’s web edition took about ten times as long as After Effects or HyperFrames to render the same clip.** It opened the project fastest after a fresh start. After Effects and EffectCraft exported stills faster than HyperFrames.";
+  "**EffectCraft’s web edition took about ten times as long as After Effects or HyperFrames to render the same clip.** **After a fresh start it finished opening the project first, but HyperFrames showed its main preview sooner.** After Effects and EffectCraft exported stills faster than HyperFrames.";
 const scope =
   "Five rounds for opening the project and saving a still, four for H.264 video, three for ProRes and the larger project · Mac · December 30, 2026";
 const method =

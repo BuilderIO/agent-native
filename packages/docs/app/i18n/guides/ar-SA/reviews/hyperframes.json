@@ -397,8 +397,8 @@
       "t": "GitHub، 2026، على Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "9369a524925b",
-      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** وكانت الأسرع في فتح المشروع بعد تشغيل جديد. وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**استغرقت نسخة الويب من EffectCraft نحو عشرة أضعاف الوقت الذي استغرقه After Effects أو HyperFrames في عرض المقطع نفسه.** **وبعد تشغيل جديد كانت أول من أنهى فتح المشروع، لكن HyperFrames عرض معاينته الرئيسية في وقت أبكر.** وصدّر After Effects وEffectCraft اللقطات الثابتة أسرع من HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

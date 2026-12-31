@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**A edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** Ela abriu o projeto mais rápido após uma inicialização do zero. O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**A edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** **Após uma inicialização do zero, ela terminou de abrir o projeto primeiro, mas o HyperFrames mostrou a pré-visualização principal antes.** O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames."
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
@@ -621,8 +621,8 @@
       "t": "After Effects, EffectCraft e HyperFrames em um Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9369a524925b",
-      "t": "**A edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** Ela abriu o projeto mais rápido após uma inicialização do zero. O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames."
+      "h": "e1b00ba4453b",
+      "t": "**A edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** **Após uma inicialização do zero, ela terminou de abrir o projeto primeiro, mas o HyperFrames mostrou a pré-visualização principal antes.** O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames."
     },
     "cmp:after-effects:trial.method": {
       "h": "cb635b04987f",

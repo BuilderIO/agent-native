@@ -465,16 +465,16 @@
       "t": "EffectCraftで架空の「Harbor Nights」タイトルレイヤーのサイズを72pxから92pxへ大きくしている様子。"
     },
     "rev:effectcraft:perf": {
-      "h": "9369a524925b",
-      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** 起動し直した直後にプロジェクトを最も速く開いたのはEffectCraftでした。静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
+      "h": "e1b00ba4453b",
+      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "After Effects用コピーで省略または変更される項目のEffectCraft一覧"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** 起動し直した直後にプロジェクトを最も速く開いたのはEffectCraftでした。静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
+      "h": "e1b00ba4453b",
+      "t": "**同じクリップのレンダリングに、EffectCraftのWeb版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。"
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",

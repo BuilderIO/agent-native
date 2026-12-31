@@ -465,16 +465,16 @@
       "t": "EffectCraft에서 가상으로 만든 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습"
     },
     "rev:effectcraft:perf": {
-      "h": "9369a524925b",
-      "t": "**같은 클립을 렌더링하는 데 EffectCraft 웹 버전은 After Effects나 HyperFrames보다 약 10배의 시간이 걸렸습니다.** 새로 실행한 직후 프로젝트는 가장 빨리 열었습니다. 정지 화면 내보내기는 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
+      "h": "e1b00ba4453b",
+      "t": "**같은 클립을 렌더링하는 데 EffectCraft 웹 버전은 After Effects나 HyperFrames보다 약 10배의 시간이 걸렸습니다.** **새로 실행한 직후 프로젝트 열기를 가장 먼저 끝냈지만, 기본 미리 보기는 HyperFrames가 더 빨리 표시했습니다.** 정지 화면 내보내기는 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "프로젝트의 After Effects 사본에서 제외되거나 변경될 항목을 보여주는 EffectCraft 목록"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9369a524925b",
-      "t": "**같은 클립을 렌더링하는 데 EffectCraft 웹 버전은 After Effects나 HyperFrames보다 약 10배의 시간이 걸렸습니다.** 새로 실행한 직후 프로젝트는 가장 빨리 열었습니다. 정지 화면 내보내기는 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
+      "h": "e1b00ba4453b",
+      "t": "**같은 클립을 렌더링하는 데 EffectCraft 웹 버전은 After Effects나 HyperFrames보다 약 10배의 시간이 걸렸습니다.** **새로 실행한 직후 프로젝트 열기를 가장 먼저 끝냈지만, 기본 미리 보기는 HyperFrames가 더 빨리 표시했습니다.** 정지 화면 내보내기는 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
     },
     "orig:after-effects:perf.scope": {
       "h": "43e3938b8024",
