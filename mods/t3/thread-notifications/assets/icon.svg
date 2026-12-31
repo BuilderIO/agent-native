@@ -1,5 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <rect width="96" height="96" rx="23" fill="#202135"/>
-  <path d="M27 43a20 20 0 0 1 40 0c0 12 5 14 7 20H20c2-6 7-8 7-20ZM40 72q7 9 14 0" fill="none" stroke="#e2deff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="65" cy="29" r="12" fill="#a893ff" stroke="#202135" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="tile" x1=".2" x2=".8" y2="1">
+      <stop stop-color="#bd8bff"/>
+      <stop offset=".52" stop-color="#8250f6"/>
+      <stop offset="1" stop-color="#4930c8"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x1=".3" x2=".6" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".66" stop-color="#fbfaff"/>
+      <stop offset="1" stop-color="#ded9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+  <g transform="rotate(12 32 32)">
+    <path d="M15 17q-5 5-5 12m39-12q5 5 5 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="46" r="6" fill="#ffbd42"/>
+    <path d="M29 16a3 3 0 0 1 6 0v1c7 1 11 7 11 15 0 5 1 7 4 10 2 2 1 5-2 5H16c-3 0-4-3-2-5 3-3 4-5 4-10 0-8 4-14 11-15Z" fill="#4023a7" fill-opacity=".68"/>
+    <path d="M29 13a3 3 0 0 1 6 0v1c7 1 11 7 11 15 0 5 1 7 4 10 2 2 1 5-2 5H16c-3 0-4-3-2-5 3-3 4-5 4-10 0-8 4-14 11-15Z" fill="url(#porcelain)"/>
+  </g>
 </svg>

@@ -2335,5 +2335,5 @@ export function modIcon(mod: Mod) {
         ? "original-tabs"
         : mod.id;
   // Bump the Desktop artwork revision when replacing icons at the same paths.
-  return `/store-preview/mods/icons/${id}.svg?v=7e0c4a20a2`;
+  return `/store-preview/mods/icons/${id}.svg?v=b09cd7b171`;
 }
