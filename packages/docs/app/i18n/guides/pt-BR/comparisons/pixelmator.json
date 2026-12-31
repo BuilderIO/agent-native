@@ -749,8 +749,12 @@
       "t": "Três rodadas em um M5 Mac · 30 de dezembro de 2026"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "d9f7f8cfe502",
-      "t": "O Pixelmator Pro abriu o arquivo primeiro, antes do Compositor e do PhotoCraft. O Compositor salvou o PSD com camadas primeiro. Esses resultados são separados das notas principais. Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
+      "h": "cfc969db0a81",
+      "t": "O Pixelmator Pro abriu o arquivo primeiro, antes do Compositor e do PhotoCraft. O Compositor salvou o PSD com camadas primeiro. Esses resultados são separados das notas principais."
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",

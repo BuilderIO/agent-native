@@ -749,8 +749,12 @@
       "t": "M5 Mac 한 대에서 세 차례 테스트 · 2026년 12월 30일"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "d9f7f8cfe502",
-      "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다. Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다."
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",

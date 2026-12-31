@@ -749,8 +749,12 @@
       "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月30日"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "d9f7f8cfe502",
-      "t": "Pixelmator Pro 最早打开文件，早于 Compositor 和 PhotoCraft。Compositor 最早保存分层 PSD。这些结果与主要等级分开。在 Mac mini 上进行的一项较新测试发现，Compositor 导出 PNG 更快。再做一次测试后，我们会更新此图表。"
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro 最早打开文件，早于 Compositor 和 PhotoCraft。Compositor 最早保存分层 PSD。这些结果与主要等级分开。"
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "8173f348dac8",
+      "t": "在 Mac mini 上进行的一项较新测试发现，Compositor 导出 PNG 更快。再做一次测试后，我们会更新此图表。"
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
