@@ -40,9 +40,10 @@ export function mount(root: HTMLElement, host: Host) {
   root.replaceChildren(shell);
   const lib = library(shell, host);
   const state = () => host.getState();
-  const current = () => {
-    const { tabs, activeId } = state();
-    return tabs.find((tab) => tab.id === activeId)!;
+  const current = ({ tabs, activeId }: State = state()) => {
+    const tab = tabs.find((tab) => tab.id === activeId);
+    if (!tab) throw new Error("Missing active tab");
+    return tab;
   };
   const mac = navigator.platform.includes("Mac");
   const mod = mac ? "⌘" : "Ctrl+";
@@ -221,9 +222,8 @@ export function mount(root: HTMLElement, host: Host) {
   let dragging: string | undefined;
   function drawTabs(s: State) {
     tabs.style.flexBasis = s.tabs.length * 233 + 16 + "px";
-    const focus = (document.activeElement as HTMLElement)?.closest<HTMLElement>(
-      ".cc-tab",
-    )?.dataset.id;
+    const focus =
+      document.activeElement?.closest<HTMLElement>(".cc-tab")?.dataset.id;
     const children = s.tabs.map((tab, index) => {
       const active = tab.id === s.activeId;
       const row = el("div", "cc-tab");
@@ -359,7 +359,7 @@ export function mount(root: HTMLElement, host: Host) {
     lastTabs = "",
     lastMarks = "";
   function draw(s: State) {
-    const active = s.tabs.find((t) => t.id === s.activeId)!;
+    const active = current(s);
     if (active.id !== lastId || active.url !== lastUrl) {
       dismiss();
       if (document.activeElement === address) address.blur();
@@ -570,7 +570,7 @@ export function mount(root: HTMLElement, host: Host) {
       if (!e.shiftKey && key === "[") run = () => host.back();
       if (!e.shiftKey && key === "]") run = () => host.forward();
       if (/^[1-9]$/.test(key)) {
-        const tab = s.tabs[key === "9" ? s.tabs.length - 1 : Number(key) - 1];
+        const tab = s.tabs.at(key === "9" ? -1 : Number(key) - 1);
         if (tab) run = () => selectTab(tab.id);
       }
     }

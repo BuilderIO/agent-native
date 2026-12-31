@@ -1,3 +1,4 @@
+import { requiredElement } from "./dom";
 import type { Gesture } from "./online";
 import { dependencies } from "./permissions";
 type Frame =
@@ -23,12 +24,12 @@ export function liveView(
 ) {
   let deciding = false;
   const origins = new Set<string>();
-  const modal = document.querySelector<HTMLDialogElement>("#trust")!;
-  const forget = document.querySelector<HTMLButtonElement>("#forget")!;
-  const notice = document.querySelector<HTMLElement>("#safety")!;
-  notice.querySelector("button")!.onclick = () => void guide.security();
+  const modal = requiredElement<HTMLDialogElement>(document, "#trust");
+  const forget = requiredElement<HTMLButtonElement>(document, "#forget");
+  const notice = requiredElement<HTMLElement>(document, "#safety");
+  requiredElement(notice, "button").onclick = () => void guide.security();
   if (online)
-    notice.querySelector("span")!.textContent =
+    requiredElement(notice, "span").textContent =
       "Only open trusted public sites. Never sign in or enter sensitive information.";
   const clear = () => {
     origins.clear();
@@ -57,15 +58,15 @@ export function liveView(
       status("Enter a public HTTPS address without credentials.");
       return null;
     }
-    document.getElementById("notice")!.hidden = true;
+    requiredElement(document, "#notice").hidden = true;
     const extras = dependencies(url);
     const scope = [url.origin, ...extras].join(" ");
     if (!origins.has(scope)) {
-      const label = modal.querySelector("label")!;
-      const allow = label.querySelector("input")!;
+      const label = requiredElement(modal, "label");
+      const allow = requiredElement(label, "input");
       allow.checked = false;
       label.hidden = !extras.length;
-      label.querySelector("span")!.textContent =
+      requiredElement(label, "span").textContent =
         (url.hostname === "en.wikipedia.org"
           ? "Wikipedia runs without external scripts. Also load images from "
           : "Also load public resources from ") +
@@ -73,7 +74,7 @@ export function liveView(
         (extras.includes("https://cdn.builder.io")
           ? " (up to 64 MiB of additional scripts and styles)"
           : "");
-      modal.querySelector("strong")!.textContent = url.origin;
+      requiredElement(modal, "strong").textContent = url.origin;
       modal.returnValue = "";
       const proceed = new Promise<boolean>((resolve) =>
         modal.addEventListener(
@@ -116,11 +117,15 @@ export function liveView(
     note.textContent = "Opening " + new URL(url).hostname + " in Blood…";
     el.replaceChildren(note);
     el.inert = false;
-    const frame = await guide.load(id, url, width, height).catch(() => null);
+    const frame = await guide
+      .load(id, url, width, height)
+      .catch(() => ({ error: "Could not reach the browser." }));
     if (!valid()) return;
     if (!frame || !("png" in frame)) {
       note.textContent =
-        "Blood could not load this page. Check the address or try another public site. Private hosts and redirects to other sites are blocked.";
+        frame && "error" in frame
+          ? frame.error
+          : "Blood could not load this page. Check the address or try another public site. Private hosts and redirects to other sites are blocked.";
       ready("", url);
       return;
     }
@@ -148,12 +153,15 @@ export function liveView(
         return;
       }
       busy = true;
-      const result = await guide.input(id, action).catch(() => null);
+      const result = await guide.input(id, action).catch(() => ({
+        error: "Could not reach the page. Reload to reconnect.",
+      }));
       busy = false;
       if (!valid()) return;
-      if (!result) {
+      if (!result || "error" in result) {
         status(
-          "Blood stopped responding or the session expired. Reload to reconnect.",
+          result?.error ??
+            "Blood stopped responding or the session expired. Reload to reconnect.",
         );
         return;
       }

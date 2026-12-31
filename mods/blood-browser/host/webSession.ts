@@ -81,7 +81,8 @@ export function webSession(
     check(e);
     const s = sessions.get(id);
     try {
-      return (await s?.site?.paint(action)) ?? null;
+      if (!s?.site) return null;
+      return await s.site.paint(action);
     } catch {
       if (sessions.get(id) === s) stop(id);
       return null;

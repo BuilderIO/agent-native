@@ -149,7 +149,8 @@ else
       try {
         return await render(url, width, expanded, click, task.signal);
       } catch {
-        return null;
+        if (task.signal.aborted) return null;
+        return { error: "Blood could not render this page." };
       }
     });
     let latest: Awaited<ReturnType<typeof compose>> | null = null;
@@ -165,7 +166,10 @@ else
         latest = result;
         return result;
       } catch {
-        return null;
+        if (task.signal.aborted) return null;
+        return {
+          error: "Could not render. Use plain text and up to 20 lines.",
+        };
       }
     });
     ipcMain.handle("export", async (e, op) => {
@@ -250,10 +254,11 @@ else
     function revoke() {
       enabled = false;
       if (server.listening) server.close();
+      const grant = menu.getMenuItemById("grant");
+      if (grant) grant.checked = false;
     }
     server.on("error", () => {
       revoke();
-      menu.getMenuItemById("grant")!.checked = false;
       send(
         "status",
         "Control unavailable. Check that this profile is open only once.",
@@ -336,7 +341,6 @@ else
     web.on("did-start-navigation", () => {
       revokeWeb();
       revoke();
-      menu.getMenuItemById("grant")!.checked = false;
     });
     win.on("closed", () => {
       revoke();
@@ -344,7 +348,9 @@ else
       if (socketDir !== folder) {
         try {
           rmdirSync(socketDir);
-        } catch {}
+        } catch {
+          console.warn("Could not remove the temporary control directory.");
+        }
       }
       for (const task of tasks.values()) task.abort();
       app.quit();

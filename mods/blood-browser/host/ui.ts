@@ -1,4 +1,5 @@
 import { editor } from "./article";
+import { requiredElement } from "./dom";
 import { liveView, type Bridge } from "./liveView";
 import { links as pages } from "./pages";
 type Entry = {
@@ -32,7 +33,7 @@ type Guide = Bridge &
       width: number,
       expanded: boolean,
       click: string | null,
-    ): Promise<Frame | null>;
+    ): Promise<Frame | { error: string } | null>;
     listen(
       action: (type: string, value: string) => void,
       request: (op: string, target: string) => unknown,
@@ -40,9 +41,9 @@ type Guide = Bridge &
   };
 const guide = (window as Window & typeof globalThis & { guide: Guide }).guide;
 const { layouts, variant, online, managed } = await guide.init();
-const root = document.querySelector<HTMLElement>("#layout")!;
-const notice = document.querySelector<HTMLElement>("#notice")!;
-const reader = document.querySelector<HTMLDialogElement>("#reader")!;
+const root = requiredElement<HTMLElement>(document, "#layout");
+const notice = requiredElement<HTMLElement>(document, "#notice");
+const reader = requiredElement<HTMLDialogElement>(document, "#reader");
 let noticeId = 0;
 function status(message: string) {
   notice.hidden = false;
@@ -105,7 +106,11 @@ const state = read("session.v1", {
   closed: [] as Tab[],
 });
 const { tabs, closed } = state;
-const active = () => tabs.find((t) => t.id === state.activeId)!;
+function active() {
+  const tab = tabs.find((t) => t.id === state.activeId);
+  if (!tab) throw new Error("Missing active tab");
+  return tab;
+}
 const library = read("library.v1", {
   bookmarks: [] as Entry[],
   history: [] as Entry[],
@@ -161,9 +166,10 @@ function setEntries(key: keyof typeof library, entries: Entry[]) {
   emit();
 }
 function remember(url: string) {
-  if (!page(url)) return;
+  const visited = page(url);
+  if (!visited) return;
   const history = [
-    { ...page(url)!, visitedAt: Date.now() },
+    { ...visited, visitedAt: Date.now() },
     ...library.history,
   ].slice(0, 10000);
   try {
@@ -377,14 +383,14 @@ async function draw(index: number, click: string | null = null) {
   if (online) void guide.stop(index);
   const frame = await guide
     .render(index, v.url, width, v.expanded, click)
-    .catch(() => null);
+    .catch(() => ({ error: "Could not reach the page renderer." }));
   if (pane.seq !== seq) return;
   pane.busy = false;
   el.inert = false;
-  if (!frame) {
+  if (!frame || "error" in frame) {
     const note = document.createElement("div");
     note.className = "blood-note";
-    note.textContent = "Blood could not render this page. ";
+    note.textContent = (frame?.error ?? "Rendering canceled.") + " ";
     const retry = document.createElement("button");
     retry.textContent = "Try again";
     retry.onclick = () => {
@@ -511,7 +517,7 @@ guide.listen(
     if (type === "layout") void layout(value);
 
     if (type === "text" && panes[0].text) {
-      reader.querySelector("article")!.textContent = panes[0].text;
+      requiredElement(reader, "article").textContent = panes[0].text;
       reader.showModal();
     }
   },

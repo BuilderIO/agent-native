@@ -37,9 +37,13 @@ export function mount(root: HTMLElement, host: Host) {
     host.navigate(value);
   };
   address.onfocus = () => address.select();
+  function current(s: ReturnType<Host["getState"]>) {
+    const tab = s.tabs.find((t) => s.activeId === t.id);
+    if (!tab) throw new Error("Missing active tab");
+    return tab;
+  }
   address.onblur = () => {
-    const s = host.getState();
-    address.value = s.tabs.find((t) => s.activeId === t.id)!.url;
+    address.value = current(host.getState()).url;
   };
   const write = button("Edit an article", "Write", () =>
     window.dispatchEvent(new Event("blood-article")),
@@ -48,7 +52,7 @@ export function mount(root: HTMLElement, host: Host) {
   shell.append(strip, nav, host.viewport);
   root.append(shell);
   function draw(state: ReturnType<Host["getState"]>) {
-    const t = state.tabs.find((t) => state.activeId === t.id)!;
+    const t = current(state);
     if (document.activeElement !== address) address.value = t.url;
     back.disabled = !t.canGoBack;
     forward.disabled = !t.canGoForward;

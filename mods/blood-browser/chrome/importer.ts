@@ -18,7 +18,7 @@ type Bookmark = {
   name?: unknown;
   url?: unknown;
 };
-type Roots = Record<string, Bookmark>;
+type Roots = Partial<Record<string, Bookmark>>;
 type Visit = { url?: unknown; title?: unknown; time_usec?: unknown };
 const maxBytes = 8 * 1024 * 1024;
 const maxRows = 10_000;
@@ -56,7 +56,8 @@ function address(value: unknown) {
   let path;
   try {
     path = decodeURIComponent(url.pathname);
-  } catch {
+  } catch (error) {
+    if (!(error instanceof URIError)) throw error;
     return null;
   }
   // Discard sign-in, reset, shared-secret and opaque links even when encoded.
@@ -180,7 +181,7 @@ export function parseImport(
   }
   const source = text.trim();
   const html = /^<!DOCTYPE NETSCAPE-Bookmark-file-1>/i.test(source);
-  let data: { roots?: Roots; "Browser History"?: Visit[] } | undefined;
+  let data: { roots?: Roots; "Browser History"?: (Visit | null)[] } | undefined;
   if (!html) {
     if (!source.startsWith("{")) throw new Error(unsupported);
     try {

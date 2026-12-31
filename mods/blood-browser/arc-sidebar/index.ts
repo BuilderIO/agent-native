@@ -70,8 +70,16 @@ export function mount(root: HTMLElement, host: Host) {
   let lastSaved = "";
   const events = new AbortController();
   const { signal } = events;
-  const active = () => state.tabs.find((t) => t.id === state.activeId)!;
-  const selected = () => book.items.find((e) => e.id === state.activeId)!;
+  function active() {
+    const tab = state.tabs.find((t) => t.id === state.activeId);
+    if (!tab) throw new Error("Missing active tab");
+    return tab;
+  }
+  function selected() {
+    const item = book.items.find((e) => e.id === state.activeId);
+    if (!item) throw new Error("Missing active sidebar item");
+    return item;
+  }
   const tab = (item: Entry) => state.tabs.find((t) => t.id === item.id);
   const url = (item: Entry) => tab(item)?.url ?? item.url;
   const local = (address: string) =>
@@ -166,7 +174,7 @@ export function mount(root: HTMLElement, host: Host) {
       const local = book.items.filter(
         (e) => e.space === index && e.id && e.kind !== "favorite",
       );
-      const target = local.find((e) => e.id === here().last) ?? local[0];
+      const target = local.find((e) => e.id === here().last) ?? local.at(0);
       if (target?.id) host.activate(target.id);
       else host.newTab();
     });
@@ -217,7 +225,8 @@ export function mount(root: HTMLElement, host: Host) {
     move(item, item.kind === "pin" ? "today" : "pin");
   }
   function close(item: Entry) {
-    if (!item.id) {
+    const id = item.id;
+    if (!id) {
       move(item, "today");
       return;
     }
@@ -229,7 +238,7 @@ export function mount(root: HTMLElement, host: Host) {
         if (next?.id) host.activate(next.id);
         else if (state.tabs.length > 1) host.newTab();
       }
-      host.close(item.id!);
+      host.close(id);
     });
   }
   function clear() {
@@ -732,8 +741,9 @@ export function mount(root: HTMLElement, host: Host) {
   }
   function cycle(step: number) {
     const all = ordered().filter((e) => e.id);
-    const next =
-      all[(all.indexOf(selected()) + step + all.length) % all.length];
+    const next = all.at(
+      (all.indexOf(selected()) + step + all.length) % all.length,
+    );
     if (next) activate(next);
   }
   function keydown(event: KeyboardEvent) {

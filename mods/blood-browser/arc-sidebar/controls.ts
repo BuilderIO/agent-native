@@ -196,7 +196,10 @@ export function dialogs(frame: HTMLElement, online: boolean) {
             dialog.close();
             submit(input.value.trim());
           }
-        } else (list.children[index] as HTMLElement)?.click();
+        } else {
+          const item = list.children.item(index);
+          if (item instanceof HTMLButtonElement) item.click();
+        }
       }
       if (!submit && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
         e.preventDefault();

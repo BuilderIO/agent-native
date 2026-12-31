@@ -75,13 +75,11 @@ export async function openSite(
   let sequence = 0,
     sessionId: string | undefined,
     buffer = "",
-    loaded = false,
-    first = true,
-    done = false,
     paused = 0;
+  const progress = { loaded: false, first: true, done: false };
   function close() {
-    if (done) return;
-    done = true;
+    if (progress.done) return;
+    progress.done = true;
     input.end();
     for (const task of pending.values()) task.reject(failure());
     pending.clear();
@@ -95,7 +93,7 @@ export async function openSite(
   child.on("exit", close);
   function send(method: string, params: object = {}) {
     return new Promise<Reply>((resolve, reject) => {
-      if (done || pending.size >= 160) return reject(failure());
+      if (progress.done || pending.size >= 160) return reject(failure());
       const id = ++sequence;
       const timeout = setTimeout(() => {
         pending.delete(id);
@@ -131,7 +129,7 @@ export async function openSite(
       const doc = p.resourceType === "Document" && p.frameId === primary;
       if (
         doc &&
-        (!first ||
+        (!progress.first ||
           resource.href.split("#")[0] !== initial.url.href.split("#")[0])
       )
         throw failure();
@@ -148,7 +146,7 @@ export async function openSite(
         ].includes(p.resourceType)
       )
         throw failure();
-      if (doc) first = false;
+      if (doc) progress.first = false;
       if (resource.origin !== target.origin) {
         if (!extras.includes(resource.origin)) throw failure();
         if (
@@ -189,9 +187,9 @@ export async function openSite(
             ),
           );
       }
-      const result = doc
-        ? initial
-        : await (await sites.get(resource.origin)!).load(p.request.url);
+      const site = sites.get(resource.origin);
+      if (!site) throw failure();
+      const result = doc ? initial : await (await site).load(p.request.url);
       if (
         resource.origin !== target.origin &&
         target.hostname === "en.wikipedia.org" &&
@@ -247,7 +245,7 @@ export async function openSite(
       ) {
         if (++paused > 96) return close();
         void fulfill(msg.params).finally(() => paused--);
-      } else if (msg?.method === "Page.loadEventFired") loaded = true;
+      } else if (msg?.method === "Page.loadEventFired") progress.loaded = true;
     }
   });
   const evaluate = async (expression: string) =>
@@ -264,9 +262,9 @@ export async function openSite(
     await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
     await send("Page.enable");
     await send("Page.navigate", { url: initial.url.href });
-    for (let n = 0; n < 120 && !loaded && !done; n++)
+    for (let n = 0; n < 120 && !progress.loaded && !progress.done; n++)
       await delay(50, undefined, { signal });
-    if (first || done) throw failure();
+    if (progress.first || progress.done) throw failure();
   } catch (e) {
     close();
     throw e;

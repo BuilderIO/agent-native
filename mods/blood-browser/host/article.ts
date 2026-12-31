@@ -1,17 +1,18 @@
+import { requiredElement } from "./dom";
 type Bridge = {
   compose: (
     series: string,
     title: string,
     body: string,
-  ) => Promise<{ markdown: string; png: string } | null>;
+  ) => Promise<{ markdown: string; png: string } | { error: string } | null>;
   exportArticle: (op: string) => Promise<string>;
 };
 export function editor(guide: Bridge) {
-  const box = document.querySelector<HTMLDialogElement>("#article")!;
-  const fields = box.querySelector("form")!;
-  const text = box.querySelector("pre")!;
-  const img = box.querySelector("img")!;
-  const info = box.querySelector("output")!;
+  const box = requiredElement<HTMLDialogElement>(document, "#article");
+  const fields = requiredElement(box, "form");
+  const text = requiredElement(box, "pre");
+  const img = requiredElement(box, "img");
+  const info = requiredElement(box, "output");
   const buttons = box.querySelectorAll<HTMLButtonElement>("button[data-op]");
   let revision = 0;
   function clear() {
@@ -27,14 +28,16 @@ export function editor(guide: Bridge) {
     const id = revision;
     info.textContent = "Rendering with Blood…";
     const data = new FormData(fields);
-    const result = await guide.compose(
-      String(data.get("series")),
-      String(data.get("title")),
-      String(data.get("body")),
-    );
+    const result = await guide
+      .compose(
+        String(data.get("series")),
+        String(data.get("title")),
+        String(data.get("body")),
+      )
+      .catch(() => ({ error: "Could not reach the article renderer." }));
     if (revision !== id) return;
-    if (!result) {
-      info.textContent = "Could not render. Use plain text and up to 20 lines.";
+    if (!result || "error" in result) {
+      info.textContent = result?.error ?? "Rendering canceled.";
       return;
     }
     img.src = "data:image/png;base64," + result.png;
@@ -48,11 +51,14 @@ export function editor(guide: Bridge) {
     e.preventDefault();
     void compose();
   };
-  box.querySelector<HTMLButtonElement>(".dismiss")!.onclick = () => box.close();
+  requiredElement<HTMLButtonElement>(box, ".dismiss").onclick = () =>
+    box.close();
   for (const button of buttons)
     button.onclick = async () => {
       const id = revision;
-      const result = await guide.exportArticle(button.dataset.op!);
+      const op = button.dataset.op;
+      if (!op) throw new Error("Missing export action");
+      const result = await guide.exportArticle(op);
       if (id === revision) info.textContent = result;
     };
   const open = () => {

@@ -359,7 +359,8 @@ export function library(shell: HTMLElement, host: Host) {
       for (const entry of items.slice(offset, offset + 50)) {
         const key = JSON.stringify(entry.folder);
         if (entry.folder && previous !== key) {
-          const group = grouped.get(key)!;
+          const group = grouped.get(key);
+          if (!group) throw new Error("Missing bookmark folder");
           const folder = el("label", "cc-row cc-group");
           const box = el("input");
           box.type = "checkbox";
