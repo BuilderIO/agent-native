@@ -27,7 +27,7 @@ This replaces the run of December 28, 2026 on the site.
 
 ## Web and Mac editions
 
-December 30, 2026. A new test: no round from the December 28 run is reused. TextureCraft 0.7.3 in both editions, on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. The web edition was installed by Get and opened inside Agent-Native Desktop 0.2.2685. Five rounds per edition and job, editions taking turns, a fresh process for every run. Painter did not run. The web grade compares the two editions only. The Mac grade beside Painter still comes from the Painter session.
+December 30, 2026. A new test: no round from the December 28 run is reused. TextureCraft 0.7.3 in both editions, on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. The web edition was installed by Get and opened inside Agent-Native Desktop 0.2.2685. The web zip is pinned by SHA-256 ea71c7c287b6677c04d00c2b74957206679dc54454273330f79855cc144280d0, and Desktop 0.2.2697 (December 31) pins the same one. Five rounds per edition and job, editions taking turns, a fresh process for every run. Painter did not run. The web grade compares the two editions only. The Mac grade beside Painter still comes from the Painter session.
 
 Every visible picture and value had to be finished for the last time (more than 8 of 255 against the final frame), with self-closing notices masked. A file job ends when the file is complete.
 
