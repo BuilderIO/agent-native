@@ -27,6 +27,28 @@ export function currentOrgId(): string | undefined {
   return getSchedulingContext().getCurrentOrgId?.();
 }
 
+export async function requireOwnedCredential(credentialId: string): Promise<{
+  id: string;
+  type: string;
+  userEmail: string | null;
+}> {
+  const { getDb, schema } = getSchedulingContext();
+  const rows = await getDb()
+    .select()
+    .from(schema.schedulingCredentials)
+    .where(eq(schema.schedulingCredentials.id, credentialId));
+  const credential = rows[0];
+  if (!credential) throw new Error("Credential not found");
+  const email = currentUserEmail().trim().toLowerCase();
+  if (credential.userEmail?.trim().toLowerCase() !== email) {
+    throw Object.assign(
+      new Error("Not authorized to access this calendar credential."),
+      { statusCode: 403 },
+    );
+  }
+  return credential;
+}
+
 export async function assertTeamAdmin(teamId: string): Promise<void> {
   const { getDb, schema } = getSchedulingContext();
   const email = currentUserEmail();

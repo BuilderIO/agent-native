@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { getSchedulingContext } from "../server/context.js";
 import { getCalendarProvider } from "../server/providers/registry.js";
+import { requireOwnedCredential } from "./_helpers.js";
 
 export default defineAction({
   description:
@@ -11,13 +12,9 @@ export default defineAction({
   schema: z.object({ credentialId: z.string() }),
   run: async (args) => {
     const { getDb, schema } = getSchedulingContext();
-    const cred = await getDb()
-      .select()
-      .from(schema.schedulingCredentials)
-      .where(eq(schema.schedulingCredentials.id, args.credentialId));
-    if (!cred[0]) throw new Error("Credential not found");
-    const provider = getCalendarProvider(cred[0].type);
-    if (!provider) throw new Error(`No provider for ${cred[0].type}`);
+    const credential = await requireOwnedCredential(args.credentialId);
+    const provider = getCalendarProvider(credential.type);
+    if (!provider) throw new Error(`No provider for ${credential.type}`);
     const all = await provider.listCalendars({
       credentialId: args.credentialId,
     });
