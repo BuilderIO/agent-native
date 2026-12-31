@@ -822,6 +822,7 @@ function CompatibilityPanel({
 }) {
   const { t, english } = usePreviewLocale();
   const translate = useEvidenceLabel();
+  const detail = compatibility?.detail && translate(compatibility.detail);
   if (files?.native) {
     return (
       <p className={line}>
@@ -866,7 +867,7 @@ function CompatibilityPanel({
       return (
         <p className={line}>
           {localizedFileSample(compatibility, t)}
-          {english && compatibility.detail ? ". " + compatibility.detail : null}
+          {detail ? (english ? ". " : " · ") + detail : null}
         </p>
       );
     const fileTestKey = fileTestKeys[slug ?? ""];
@@ -900,14 +901,7 @@ function CompatibilityPanel({
         : t("gradePreview.fileSampleNote"));
     return (
       <p className={line}>
-        {[
-          countLine,
-          formatLine,
-          english ? compatibility.detail : undefined,
-          sampleLine,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+        {[countLine, formatLine, detail, sampleLine].filter(Boolean).join(" ")}
       </p>
     );
   }

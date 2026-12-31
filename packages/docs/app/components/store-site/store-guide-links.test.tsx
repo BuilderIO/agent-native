@@ -87,7 +87,7 @@ it.each(DOCS_LOCALES)(
       const slug = path.split("/").at(-2);
       if (locale !== "en-US")
         for (const note of readerNotes)
-          if (note.includes(" ") && html.includes(">" + note + "<"))
+          if (note.includes(" ") && html.includes(note))
             englishNotes.push(path + ": " + note);
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
