@@ -100,6 +100,30 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "app_member_roles", column: "email" },
   { table: "app_member_roles", column: "updated_by" },
   { table: "app_permission_overrides", column: "updated_by" },
+  {
+    table: "authz_tuples",
+    column: "principal_id",
+    mode: "user-share",
+    uniqueWith: [
+      "org_id",
+      "object_type",
+      "object_id",
+      "relation",
+      "principal_type",
+      "principal_relation",
+    ],
+    offboard: "delete",
+  },
+  { table: "authz_tuples", column: "created_by" },
+  { table: "org_app_entitlements", column: "owner_email" },
+  { table: "org_app_entitlements", column: "updated_by" },
+  {
+    table: "org_group_members",
+    column: "principal_id",
+    mode: "user-share",
+    uniqueWith: ["org_id", "group_id", "principal_type"],
+    offboard: "delete",
+  },
   { table: "context_directives", column: "owner_email" },
   { table: "observational_memory", column: "owner_email" },
   { table: "agent_tool_approvals", column: "owner_email" },
@@ -1539,8 +1563,14 @@ export async function rekeyIdentity(
           [...args, newEmail],
         );
     } else if (entry.mode === "user-share") {
+      const joinCols = entry.uniqueWith?.length
+        ? entry.uniqueWith
+        : ["resource_id", "principal_type"];
+      const joinPredicate = joinCols
+        .map((col) => `target.${quote(col)} = source.${quote(col)}`)
+        .join(" AND ");
       const collisionRows = await db.unsafe(
-        `SELECT 1 FROM ${quote(entry.table)} source JOIN ${quote(entry.table)} target ON target.resource_id = source.resource_id AND target.principal_type = source.principal_type AND LOWER(target.principal_id) = LOWER($2) WHERE source.principal_type = 'user' AND LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
+        `SELECT 1 FROM ${quote(entry.table)} source JOIN ${quote(entry.table)} target ON ${joinPredicate} AND LOWER(target.${quote(entry.column)}) = LOWER($2) WHERE source.principal_type = 'user' AND LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
         [...args, newEmail],
       );
       if (collisionRows.length)

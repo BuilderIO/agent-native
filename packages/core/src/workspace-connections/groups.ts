@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { removeGroupTuples, syncGroupMembers } from "../authorization/sync.js";
 import {
   getDbExec,
   isUniqueViolation,
@@ -406,6 +407,9 @@ export async function upsertWorkspaceUserGroup(
   const groups = await listWorkspaceUserGroupsForOrg(orgId, [id]);
   const group = groups[0];
   if (!group) throw new Error(`User group "${id}" was not found after upsert.`);
+  await syncGroupMembers(orgId, id, memberEmails, {
+    createdBy: createdByEmail,
+  });
   return group;
 }
 
@@ -469,6 +473,9 @@ export async function deleteWorkspaceUserGroup(
     sql: `DELETE FROM ${workspaceUserGroupsTable()} WHERE id = ? AND org_id = ?`,
     args: [normalizedId, normalizedOrgId],
   });
+  if (result.rowsAffected > 0) {
+    await removeGroupTuples(normalizedOrgId, normalizedId);
+  }
   return result.rowsAffected > 0;
 }
 

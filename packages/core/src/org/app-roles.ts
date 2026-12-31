@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 
 import type { ActionRunContext } from "../action.js";
+import { syncAppMemberRolesTuples } from "../authorization/sync.js";
 import { getDbExec } from "../db/client.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import {
@@ -492,6 +493,10 @@ export async function setAppMemberRoles(opts: {
           now,
         ],
       });
+    await syncAppMemberRolesTuples(opts.orgId, opts.appId, email, roles, {
+      createdBy: opts.updatedBy,
+      tx,
+    });
   });
 }
 

@@ -782,32 +782,48 @@ describe("app roles", () => {
     it("replaces the assignment set transactionally, including clearing it", async () => {
       await setAppMemberRoles({ ...base, roles: [] });
 
-      expect(mockExecute).toHaveBeenCalledTimes(1);
-      const { sql, args } = mockExecute.mock.calls[0][0];
-      expect(sql).toContain("DELETE FROM app_member_roles");
-      expect(sql).not.toContain("INSERT");
-      expect(args).toEqual(["org1", "coach", "ae@acme.com"]);
+      const sqls = mockExecute.mock.calls.map(([c]) => String(c.sql));
+      expect(sqls[0]).toContain("DELETE FROM app_member_roles");
+      expect(mockExecute.mock.calls[0][0].args).toEqual([
+        "org1",
+        "coach",
+        "ae@acme.com",
+      ]);
+      expect(
+        sqls.filter((s) => s.includes("INSERT INTO app_member_roles")),
+      ).toHaveLength(0);
+      expect(sqls.some((s) => s.includes("DELETE FROM authz_tuples"))).toBe(
+        true,
+      );
     });
 
     it("atomically inserts multiple assignments", async () => {
       await setAppMemberRoles({ ...base, roles: ["member", "coach-admin"] });
 
-      expect(mockExecute).toHaveBeenCalledTimes(3);
-      const { sql, args } = mockExecute.mock.calls[1][0];
-      expect(sql).toContain("INSERT INTO app_member_roles");
-      expect(mockExecute.mock.calls[2][0].sql).toContain(
-        "INSERT INTO app_member_roles",
+      const inserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO app_member_roles"),
       );
-      expect(args).toEqual(
+      expect(inserts).toHaveLength(2);
+      expect(inserts[0][0].args).toEqual(
         expect.arrayContaining(["org1", "coach", "ae@acme.com", "member"]),
       );
+      expect(inserts[1][0].args).toEqual(
+        expect.arrayContaining(["org1", "coach", "ae@acme.com", "coach-admin"]),
+      );
+      const tupleInserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO authz_tuples"),
+      );
+      expect(tupleInserts.length).toBeGreaterThanOrEqual(2);
     });
 
     it("keeps the singular setter as a compatibility alias", async () => {
       await setAppMemberRole({ ...base, role: "member" });
 
-      expect(mockExecute).toHaveBeenCalledTimes(2);
-      expect(mockExecute.mock.calls[1][0].args).toEqual(
+      const inserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO app_member_roles"),
+      );
+      expect(inserts).toHaveLength(1);
+      expect(inserts[0][0].args).toEqual(
         expect.arrayContaining(["org1", "coach", "ae@acme.com", "member"]),
       );
     });

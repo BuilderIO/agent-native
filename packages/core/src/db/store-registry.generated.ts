@@ -79,6 +79,10 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../server/auth.js").then((m) => m.authSessionsStore),
   ],
   [
+    "authorization",
+    () => import("../authorization/store.js").then((m) => m.authorizationStore),
+  ],
+  [
     "automation_run_history",
     () =>
       import("../jobs/run-history.js").then((m) => m.automationRunHistoryStore),
