@@ -1081,6 +1081,160 @@ describe("a same-id replacement run", () => {
       expect(state.rows[0]).toEqual({ status: "completed" });
     },
   );
+
+  it.each([
+    {
+      name: "callback is slow to exit",
+      id: "callback",
+      slow: "callback",
+      executionLease: true,
+      runRowAlreadyInserted: false,
+    },
+    {
+      name: "completion is slow",
+      id: "completion",
+      slow: "completion",
+      executionLease: true,
+      runRowAlreadyInserted: false,
+    },
+    {
+      name: "callback is slow and the row is declared inserted",
+      id: "inserted",
+      slow: "callback",
+      executionLease: true,
+      runRowAlreadyInserted: true,
+    },
+    {
+      name: "unleased callback is slow",
+      id: "unleased",
+      slow: "callback",
+      executionLease: false,
+      runRowAlreadyInserted: false,
+    },
+  ])(
+    "keeps one journal when the replaced run's $name",
+    async ({ id, slow, executionLease, runRowAlreadyInserted }) => {
+      const runId = `run-same-id-slow-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const settle = gate();
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send, signal) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+          if (slow === "callback") await settle.promise;
+          await send({ type: "text", text: "late" });
+        },
+        async () => {
+          if (slow === "completion") await settle.promise;
+        },
+        options,
+      );
+      await persisted.promise;
+
+      const replacement = startRun(
+        runId,
+        runId,
+        async (send) => {
+          await send({ type: "text", text: "new" });
+        },
+        undefined,
+        { ...options, runRowAlreadyInserted },
+      );
+      const drained = vi.spyOn(replaced, "waitForPersistence");
+      try {
+        await vi.waitFor(() => expect(drained).toHaveBeenCalled());
+        // A claim that does not wait for the replaced run is queued by now.
+        await new Promise((resolve) => setImmediate(resolve));
+      } finally {
+        settle.resolve();
+      }
+      await Promise.allSettled([replaced.finalized, replacement.finalized]);
+
+      expect({
+        abortReason: replacement.abortReason,
+        rows: await events(runId),
+      }).toEqual({
+        abortReason: undefined,
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "new" },
+          { seq: 2, type: "done", durationMs: expect.any(Number) },
+        ],
+      });
+    },
+  );
+
+  it("leaves the lease with a replaced run that does not finish in time", async () => {
+    const runId = "run-same-id-stuck";
+    const options = {
+      executionLease: true,
+      softTimeoutMs: 0,
+      noProgressTimeoutMs: 0,
+    };
+    const persisted = gate();
+    const settle = gate();
+    const replaced = startRun(
+      runId,
+      runId,
+      async (send) => {
+        await send({ type: "text", text: "old" });
+        persisted.resolve();
+        await settle.promise;
+      },
+      undefined,
+      options,
+    );
+    await persisted.promise;
+
+    let replacementRan = false;
+    let replacement!: ReturnType<typeof startRun>;
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      replacement = startRun(
+        runId,
+        runId,
+        async () => {
+          replacementRan = true;
+        },
+        undefined,
+        options,
+      );
+      const drained = vi.spyOn(replaced, "waitForPersistence");
+      await vi.waitFor(() => expect(drained).toHaveBeenCalled());
+      await new Promise((resolve) => setImmediate(resolve));
+      await vi.advanceTimersByTimeAsync(5_000);
+      await replacement.finalized;
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect({
+      replacementRan,
+      abortReason: replacement.abortReason,
+      rows: await events(runId),
+    }).toEqual({
+      replacementRan: false,
+      abortReason: "execution-lease-busy",
+      rows: [{ seq: 0, type: "text", text: "old" }],
+    });
+    const state = await pglite.query(
+      "SELECT status FROM agent_runs WHERE id = ?",
+      [runId],
+    );
+    expect(state.rows[0]).toEqual({ status: "running" });
+    settle.resolve();
+    await replaced.finalized;
+  });
 });
 
 describe("durable abort with queued batch events", () => {

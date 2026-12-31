@@ -138,7 +138,7 @@ export interface StartedRun extends ActiveRun {
   livenessReady: Promise<boolean>;
 }
 
-const activeRuns = new Map<string, ActiveRun>();
+const activeRuns = new Map<string, StartedRun>();
 const threadToRun = new Map<string, string>();
 
 function peekRunEventSeq(run: ActiveRun): number {
@@ -186,6 +186,8 @@ async function flushRunEventsBeforeAbort(
 const CLEANUP_DELAY_MS = 5 * 60 * 1000;
 
 const HEARTBEAT_ATTEMPT_DEADLINE_MS = 5_000;
+
+const SUPERSEDED_RUN_SETTLE_MS = 5_000;
 
 const REVOKED_LEASE_ABORT_STATE_DEADLINE_MS = 2_000;
 
@@ -934,7 +936,7 @@ export function startRun(
     throw new Error("Run soft-timeout deadline must be a finite timestamp.");
   }
   const existingRunId = threadToRun.get(threadId);
-  let supersededRun: ActiveRun | undefined;
+  let supersededRun: StartedRun | undefined;
   if (existingRunId) {
     if (existingRunId === runId) {
       const existingRun = activeRuns.get(existingRunId);
@@ -1164,9 +1166,25 @@ export function startRun(
     });
     return undefined;
   };
+  // A superseded run renews its lease until it finalizes, so an earlier claim
+  // is refused as busy. After the bound it still holds the lease, and the claim
+  // is refused rather than running beside it.
+  const waitForSupersededRun = async (): Promise<void> => {
+    if (!supersededRun) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      // coercion-ok: a failed finalization is the superseded run's to report; the claim decides whether this run may start.
+      supersededRun.finalized.catch(() => {}),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, SUPERSEDED_RUN_SETTLE_MS);
+      }),
+    ]);
+    clearTimeout(timer);
+  };
   const executionFencePromise: Promise<ExecutionFence | undefined> =
     options?.executionLease
       ? insertRunPromise
+          .then(waitForSupersededRun)
           .then(() => claimTurnExecutionLease(threadId, run.turnId, runId))
           .catch(handleExecutionLeaseClaimFailure)
       : Promise.resolve(undefined);

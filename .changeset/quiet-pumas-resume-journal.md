@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-A run restarted under the same run id now continues its event sequence instead of failing with `AgentRunEventNotPersistedError` at sequence 0.
+A run that replaces a still-running run with the same id in the same process now continues its event sequence.
