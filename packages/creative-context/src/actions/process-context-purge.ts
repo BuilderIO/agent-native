@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  defineActionErrors,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { z } from "zod";
 
 import { serializePublicJob } from "../server/public-serialization.js";
@@ -8,7 +12,10 @@ import {
   updateJob,
 } from "../store/index.js";
 
+const errors = defineActionErrors("purge_job_unavailable");
+
 export default defineAction({
+  errors,
   description:
     "Process an already-approved source purge job: remove private blobs, derived search indexes, corpus children, and deprecate promoted derivatives.",
   schema: z.object({ jobId: z.string().min(1) }),
@@ -17,7 +24,11 @@ export default defineAction({
   run: async ({ jobId }) => {
     const job = await getJob(jobId);
     if (!job || job.kind !== "purge" || !job.sourceId) {
-      throw new Error("Pending creative-context purge job not found");
+      return errors.fail(
+        "Approved purge job not found or is no longer available.",
+        "purge_job_unavailable",
+        { statusCode: 404 },
+      );
     }
     const result = await purgeContextSourceArtifacts(job.sourceId);
     return {

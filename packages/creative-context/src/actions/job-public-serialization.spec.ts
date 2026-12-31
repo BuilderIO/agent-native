@@ -140,4 +140,23 @@ describe("creative context job action serialization", () => {
   it("redacts completed purge job capabilities and provider URLs", async () => {
     expectPublicJob(await processPurge.run({ jobId: "job-1" }));
   });
+
+  it.each([
+    ["missing job", null],
+    ["wrong-kind job", { ...privateJob, kind: "import" }],
+    [
+      "purge job without a source",
+      { ...privateJob, kind: "purge", sourceId: null },
+    ],
+  ])("returns a typed unavailable error for a %s", async (_label, job) => {
+    mocks.getJob.mockResolvedValueOnce(job);
+
+    await expect(processPurge.run({ jobId: "job-1" })).rejects.toMatchObject({
+      name: "ActionContractError",
+      errorCode: "purge_job_unavailable",
+      statusCode: 404,
+      message: "Approved purge job not found or is no longer available.",
+    });
+    expect(mocks.purgeContextSourceArtifacts).not.toHaveBeenCalled();
+  });
 });
