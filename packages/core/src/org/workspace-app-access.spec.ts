@@ -6,6 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { verifyA2AToken } from "../a2a/server.js";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
+import {
+  clearRegisteredAppPermissionsForTests,
+  defineAppPermissions,
+} from "../authorization/manifest.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   __resetProcessMemberOrgCacheForTests,
@@ -17,11 +21,31 @@ const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
   includeUser: vi.fn(),
   validateFederatedOrganizationMembershipForCurrentRequest: vi.fn(),
+  checkAuthz: vi.fn(),
+  batchCheckAuthz: vi.fn(),
+  passthroughEntitlements: false,
 }));
 
+vi.mock("../authorization/postgres-provider.js", () => ({
+  checkAuthz: (...args: unknown[]) => mocks.checkAuthz(...args),
+  batchCheckAuthz: (...args: unknown[]) => mocks.batchCheckAuthz(...args),
+}));
+
+// raw-sql-ok: test mock delegates query object to vitest spy
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
-  getDbExec: () => ({ execute: mocks.execute }),
+  getDbExec: () => ({
+    execute: (input: string | { sql: string; args?: unknown[] }) => {
+      const sql = typeof input === "string" ? input : input.sql;
+      if (
+        !mocks.passthroughEntitlements &&
+        sql.includes("FROM org_app_entitlements")
+      ) {
+        return Promise.resolve({ rows: [], rowsAffected: 0 });
+      }
+      return mocks.execute(input);
+    },
+  }),
 }));
 
 vi.mock("../workspace-connections/groups.js", () => ({
@@ -2355,5 +2379,434 @@ describe("unbuiltWorkspaceAppIds", () => {
 
   it("filters nothing without a configured catalog, so single-app deployments are untouched", () => {
     expect(unbuiltWorkspaceAppIds(["anything"], [])).toEqual([]);
+  });
+});
+
+describe("org app entitlements and manifest defaults", () => {
+  beforeEach(() => {
+    __resetProcessMemberOrgCacheForTests();
+    clearRegisteredAppPermissionsForTests();
+    mocks.passthroughEntitlements = true;
+    mocks.checkAuthz.mockReset();
+    mocks.batchCheckAuthz.mockReset();
+    mocks.checkAuthz.mockResolvedValue({ allowed: false });
+    mocks.batchCheckAuthz.mockResolvedValue([]);
+    mocks.validateFederatedOrganizationMembershipForCurrentRequest.mockResolvedValue(
+      { ok: true },
+    );
+  });
+
+  afterEach(() => {
+    mocks.passthroughEntitlements = false;
+    clearRegisteredAppPermissionsForTests();
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
+    __resetProcessMemberOrgCacheForTests();
+    vi.unstubAllGlobals();
+    mocks.execute.mockReset();
+    mocks.checkAuthz.mockReset();
+    mocks.batchCheckAuthz.mockReset();
+  });
+
+  function mockDbForEntitlements(handlers: {
+    entitlement?: Record<string, unknown> | null;
+    member?: Record<string, unknown> | null;
+    app?: Record<string, unknown> | null;
+    hasAppRole?: boolean;
+    entitlementError?: Error;
+    appRoleError?: Error;
+  }) {
+    mocks.execute.mockImplementation(
+      (input: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof input === "string" ? input : input.sql;
+        if (sql.includes("FROM org_app_entitlements")) {
+          if (handlers.entitlementError) {
+            return Promise.reject(handlers.entitlementError);
+          }
+          return Promise.resolve({
+            rows: handlers.entitlement ? [handlers.entitlement] : [],
+          });
+        }
+        if (sql.includes("FROM org_members")) {
+          return Promise.resolve({
+            rows: handlers.member ? [handlers.member] : [],
+          });
+        }
+        if (sql.includes("FROM workspace_apps")) {
+          return Promise.resolve({
+            rows: handlers.app ? [handlers.app] : [],
+          });
+        }
+        if (sql.includes("FROM app_member_roles")) {
+          if (handlers.appRoleError) {
+            return Promise.reject(handlers.appRoleError);
+          }
+          return Promise.resolve({
+            rows: handlers.hasAppRole ? [{ "1": 1 }] : [],
+          });
+        }
+        return Promise.resolve({ rows: [] });
+      },
+    );
+  }
+
+  it("denies members and admins when entitlement status is disabled", async () => {
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "disabled",
+        access_mode: "all",
+      },
+      member: { role: "admin", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "admin@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+  });
+
+  it("allows active members and denies non-members when entitlement access_mode is all", async () => {
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "all",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "all",
+      },
+      member: null,
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "outsider@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+  });
+
+  it("allows owner and org admin on restricted entitlements and denies unassigned members", async () => {
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "owner@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "admin", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "admin@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+  });
+
+  it("checks explicit relations via batchCheckAuthz for restricted all-members manifests", async () => {
+    defineAppPermissions({
+      appId: "wiki_ent",
+      label: "Wiki",
+      defaultOrgAccess: "all-members",
+      roles: { editor: { label: "Editor" } },
+    });
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    mocks.batchCheckAuthz.mockResolvedValueOnce([
+      { allowed: false },
+      { allowed: false },
+    ]);
+    expect(
+      await checkWorkspaceAppAccessFromRows("wiki_ent", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+    expect(mocks.batchCheckAuthz).toHaveBeenCalledTimes(1);
+
+    mocks.batchCheckAuthz.mockResolvedValueOnce([
+      { allowed: false },
+      { allowed: true },
+    ]);
+    expect(
+      await checkWorkspaceAppAccessFromRows("wiki_ent", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+  });
+
+  it("falls back to app_member_roles for restricted legacy apps without manifests", async () => {
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+      hasAppRole: true,
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("legacy_no_manifest", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+    const appRoleQueries = () =>
+      mocks.execute.mock.calls.filter(([input]) =>
+        (typeof input === "string" ? input : input.sql).includes(
+          "FROM app_member_roles",
+        ),
+      ).length;
+    expect(appRoleQueries()).toBe(1);
+    expect(
+      await checkWorkspaceAppAccessFromRows("legacy_no_manifest", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+    expect(appRoleQueries()).toBe(1);
+
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+      hasAppRole: false,
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("legacy_no_manifest", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+  });
+
+  it("enforces admins-only manifest defaults when entitlement row is missing", async () => {
+    defineAppPermissions({
+      appId: "secure_app",
+      label: "Secure",
+      roles: { operator: { label: "Operator" } },
+    });
+
+    // Disabled workspace_apps row denies even admin.
+    mockDbForEntitlements({
+      entitlement: null,
+      member: { role: "admin", federation_removal_pending_at: null },
+      app: { org_id: "org-1", org_enabled: false, visibility: "private" },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("secure_app", {
+        email: "admin@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+
+    // Non-member denied.
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: null,
+      member: null,
+      app: null,
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("secure_app", {
+        email: "outsider@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+
+    // Active admin allowed.
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: null,
+      member: { role: "admin", federation_removal_pending_at: null },
+      app: null,
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("secure_app", {
+        email: "admin@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+
+    // Unassigned member denied, granted member allowed via checkAuthz.
+    __resetProcessMemberOrgCacheForTests();
+    mockDbForEntitlements({
+      entitlement: null,
+      member: { role: "member", federation_removal_pending_at: null },
+      app: null,
+    });
+    mocks.checkAuthz.mockResolvedValueOnce({ allowed: false });
+    expect(
+      await checkWorkspaceAppAccessFromRows("secure_app", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+
+    mocks.checkAuthz.mockResolvedValueOnce({ allowed: true });
+    expect(
+      await checkWorkspaceAppAccessFromRows("secure_app", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+  });
+
+  it("overrides a hosted directory allow when an explicit org entitlement denies access", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    resetAppConfigForTests();
+    const fetchMock = vi.fn().mockImplementation(
+      async () =>
+        new Response(JSON.stringify([{ id: "analytics", orgEnabled: true }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const mockWithDomain = (handlers: {
+      entitlement?: Record<string, unknown> | null;
+      member?: Record<string, unknown> | null;
+    }) => {
+      mocks.execute.mockImplementation(
+        (input: string | { sql: string; args?: unknown[] }) => {
+          const sql = typeof input === "string" ? input : input.sql;
+          if (sql.includes("SELECT allowed_domain")) {
+            return Promise.resolve({
+              rows: [{ allowed_domain: "example.test" }],
+            });
+          }
+          if (sql.includes("FROM org_app_entitlements")) {
+            return Promise.resolve({
+              rows: handlers.entitlement ? [handlers.entitlement] : [],
+            });
+          }
+          if (sql.includes("FROM org_members")) {
+            return Promise.resolve({
+              rows: handlers.member ? [handlers.member] : [],
+            });
+          }
+          return Promise.resolve({ rows: [] });
+        },
+      );
+    };
+
+    mockWithDomain({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "disabled",
+        access_mode: "all",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccess("analytics", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    __resetProcessMemberOrgCacheForTests();
+    mockWithDomain({
+      entitlement: {
+        owner_email: "owner@example.com",
+        status: "active",
+        access_mode: "restricted",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccess("analytics", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(false);
+
+    __resetProcessMemberOrgCacheForTests();
+    mockWithDomain({
+      entitlement: null,
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccess("analytics", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
+  });
+
+  it("treats missing org_app_entitlements table (42P01) as no entitlement row", async () => {
+    const missingTable = Object.assign(
+      new Error('relation "org_app_entitlements" does not exist'),
+      { code: "42P01" },
+    );
+    mockDbForEntitlements({
+      entitlementError: missingTable,
+      app: {
+        org_id: "org-1",
+        owner_email: "owner@example.com",
+        org_enabled: true,
+        visibility: "org",
+      },
+      member: { role: "member", federation_removal_pending_at: null },
+    });
+    expect(
+      await checkWorkspaceAppAccessFromRows("forms", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).toBe(true);
   });
 });

@@ -381,7 +381,7 @@ export async function checkAction(
 
   const isOwnerBypass =
     Boolean(config.resource) &&
-    config.allowOwnerBypass !== false &&
+    config.allowOwnerBypass === true &&
     preResolvedAccess?.role === "owner";
 
   let roles: string[] | undefined;

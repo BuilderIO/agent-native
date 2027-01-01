@@ -105,7 +105,7 @@ beforeAll(async () => {
     CREATE TABLE explain_forms (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT, visibility TEXT NOT NULL);
     CREATE TABLE explain_form_shares (id TEXT PRIMARY KEY, resource_id TEXT NOT NULL, principal_type TEXT NOT NULL,
       principal_id TEXT NOT NULL, role TEXT NOT NULL, created_by TEXT NOT NULL, created_at TEXT NOT NULL, notified_at TEXT);
-    CREATE TABLE organizations (id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT);
+    CREATE TABLE organizations (id TEXT PRIMARY KEY, name TEXT, identity_authority TEXT, identity_id TEXT);
     CREATE TABLE org_members (org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT);
     CREATE TABLE app_member_roles (org_id TEXT, app_id TEXT, email TEXT, role TEXT);
     CREATE TABLE app_permission_overrides (org_id TEXT, app_id TEXT, permission TEXT, roles_json TEXT);

@@ -587,6 +587,18 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../org/actions/list-sign-in-methods.js"),
     ],
     ["explain-access", () => import("../org/actions/explain-access.js")],
+    [
+      "list-org-permissions",
+      () => import("../authorization/actions/list-org-permissions.js"),
+    ],
+    [
+      "grant-org-permission",
+      () => import("../authorization/actions/grant-org-permission.js"),
+    ],
+    [
+      "revoke-org-permission",
+      () => import("../authorization/actions/revoke-org-permission.js"),
+    ],
     ["offboard-member", () => import("../org/actions/offboard-member.js")],
     [
       "list-organization-members",

@@ -362,6 +362,7 @@ describe("checkAction", () => {
         {
           scope: "app",
           permission: "forms.edit",
+          allowOwnerBypass: true,
           resource: { type: "form", idFrom: "id", level: "editor" },
         },
         { id: "f1" },
