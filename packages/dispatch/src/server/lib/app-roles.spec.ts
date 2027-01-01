@@ -35,12 +35,12 @@ vi.mock("@agent-native/core/server", () => ({
 
 import { ForbiddenError } from "@agent-native/core/sharing";
 
-import { invalidateMemberOrgCaches } from "../../../../core/src/org/request-org-cache.js";
 import {
   appObjectId,
   compileWorkspaceAuthorizationModel,
   runFgaYamlSuite,
 } from "../../../../core/src/authorization/index.js";
+import { invalidateMemberOrgCaches } from "../../../../core/src/org/request-org-cache.js";
 import {
   authorizeDispatchAdmin,
   authorizeOrgOwnerOrAdmin,
