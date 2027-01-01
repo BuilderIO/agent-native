@@ -461,8 +461,8 @@
       "t": "インストールせずにブラウザーで編集したい方に"
     },
     "orig:photoshop:perf.summary": {
-      "h": "3bdb71032895",
-      "t": "**Macでの大きなファイル処理はPhotoshopが最も速いです。**Compositorはそれに近く、書き出しは同じくらい速いです。PhotoCraftとGIMPでは待ち時間が長くなります。"
+      "h": "60c8c66a3f67",
+      "t": "**Macで大きなPSDを扱ったテストでは、Photoshopが最速でした。**Compositorはそれに近く、書き出しは同じ速さです。PhotoCraftとGIMPでは待ち時間が長くなります。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

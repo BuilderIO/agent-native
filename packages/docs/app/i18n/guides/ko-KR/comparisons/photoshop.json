@@ -461,8 +461,8 @@
       "t": "아무것도 설치하지 않고 브라우저에서 편집하려는 경우"
     },
     "orig:photoshop:perf.summary": {
-      "h": "3bdb71032895",
-      "t": "**Mac에서 큰 파일을 다루는 속도는 Photoshop이 가장 빠릅니다.** Compositor가 가깝고 내보내기는 거의 같은 속도입니다. PhotoCraft와 GIMP에서는 더 오래 기다려야 합니다."
+      "h": "60c8c66a3f67",
+      "t": "**Mac에서 큰 PSD로 테스트했을 때 Photoshop이 가장 빨랐습니다.** Compositor는 그에 가깝고 내보내기 속도는 같습니다. PhotoCraft와 GIMP에서는 더 오래 기다려야 합니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

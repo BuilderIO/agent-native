@@ -461,8 +461,8 @@
       "t": "适合无需安装、直接在浏览器中编辑"
     },
     "orig:photoshop:perf.summary": {
-      "h": "3bdb71032895",
-      "t": "**在 Mac 上处理大文件，Photoshop 最快。**Compositor 很接近，导出速度一样快。PhotoCraft 和 GIMP 会让你等更久。"
+      "h": "60c8c66a3f67",
+      "t": "**在 Mac 上处理我们的大型 PSD 时，Photoshop 最快。**Compositor 很接近，导出速度一样快。PhotoCraft 和 GIMP 会让你等更久。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",
