@@ -469,8 +469,8 @@
       "t": "Dois testes no Mac e um no Linux, com três tarefas cada · 26 a 30 de dezembro de 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "4a5f4fb7248c",
-      "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 1.9.5 (build 91) como app para Mac e no PhotoCraft 0.24.6 para a web, rodando localmente no Chrome for Testing 159.0.8154.6, em um Mac M5 Pro com 48 GB de memória e macOS 27.2. Cada tarefa teve três rodadas válidas, e vale o tempo do meio. Na abertura, os apps se revezaram para ir primeiro. Cada tempo vai do toque que iniciou a tarefa até a tela mostrar o resultado pronto e o arquivo salvo, se houver, parar de mudar, o que acontecesse por último. A exportação do Compositor abre em PSD, então escolher PNG exige um clique a mais, que contamos. O PhotoCraft ainda mostrava “Saving…” 90 segundos depois de gravar o PSD, por isso o salvamento conta como mais de 90 segundos. O arquivo em si estava completo. Não medimos o Compositor 2.1.1, a versão usada em algumas verificações de recursos desta página. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Medimos o Photoshop em um teste separado com GIMP e PhotoCraft, mostrado abaixo."
+      "h": "1492501ba747",
+      "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 2.2.1 (build 96) como app para Mac e no PhotoCraft 0.24.6 como app dentro do Agent-Native Desktop 0.2.2685, ambos instalados com Get, em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2. Cada tarefa teve cinco rodadas válidas, e vale o tempo do meio. Os apps se revezaram para ir primeiro. Cada tempo soma as esperas desde cada clique ou tecla pressionada até a tela terminar de mudar ou, no último passo de um salvamento, até o arquivo ficar completo. A digitação do nome do arquivo e da pasta não entra na conta.\n\nOs tempos de abertura do PhotoCraft variaram bastante, de cerca de 3 a 10 segundos, em parte por causa de um pequeno deslocamento tardio na janela de arquivos do Mac. Nós contamos esse deslocamento. Sem ele, o tempo do meio para abrir no PhotoCraft é de cerca de 3,4 segundos em vez de 6,6, e ele ainda fica com C neste teste. O menu de exportação do PhotoCraft abriu enquanto o ponteiro estava parado sobre ele, antes de o relógio começar, o que ajuda o PhotoCraft.\n\nDois avaliadores de IA, que não tinham visto os tempos nem as notas, marcaram onde cada etapa terminou a partir das gravações, e um terceiro resolveu a única diferença maior. Uma execução anterior da edição web do PhotoCraft em outro Mac ainda mostrava “Saving…” 90 segundos depois de gravar o PSD. Nesta execução, isso não aconteceu. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Medimos o Photoshop em um teste separado com GIMP e PhotoCraft, mostrado abaixo."
     },
     "orig:photoshop:perf.limits": {
       "h": "a0ce20177179",
@@ -641,28 +641,24 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "799595b62aba",
-      "t": "No mesmo Mac, **o Compositor abriu e salvou um arquivo grande do Photoshop antes do PhotoCraft.** O Pixelmator Pro abriu o arquivo antes dos dois."
+      "h": "e26f07de66b7",
+      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG antes do PhotoCraft.** O salvamento do PSD em camadas ficou bem próximo entre os dois."
     },
     "cmp:photoshop:trial.method": {
-      "h": "4a5f4fb7248c",
-      "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 1.9.5 (build 91) como app para Mac e no PhotoCraft 0.24.6 para a web, rodando localmente no Chrome for Testing 159.0.8154.6, em um Mac M5 Pro com 48 GB de memória e macOS 27.2. Cada tarefa teve três rodadas válidas, e vale o tempo do meio. Na abertura, os apps se revezaram para ir primeiro. Cada tempo vai do toque que iniciou a tarefa até a tela mostrar o resultado pronto e o arquivo salvo, se houver, parar de mudar, o que acontecesse por último. A exportação do Compositor abre em PSD, então escolher PNG exige um clique a mais, que contamos. O PhotoCraft ainda mostrava “Saving…” 90 segundos depois de gravar o PSD, por isso o salvamento conta como mais de 90 segundos. O arquivo em si estava completo. Não medimos o Compositor 2.1.1, a versão usada em algumas verificações de recursos desta página. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Medimos o Photoshop em um teste separado com GIMP e PhotoCraft, mostrado abaixo."
+      "h": "1492501ba747",
+      "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 2.2.1 (build 96) como app para Mac e no PhotoCraft 0.24.6 como app dentro do Agent-Native Desktop 0.2.2685, ambos instalados com Get, em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2. Cada tarefa teve cinco rodadas válidas, e vale o tempo do meio. Os apps se revezaram para ir primeiro. Cada tempo soma as esperas desde cada clique ou tecla pressionada até a tela terminar de mudar ou, no último passo de um salvamento, até o arquivo ficar completo. A digitação do nome do arquivo e da pasta não entra na conta.\n\nOs tempos de abertura do PhotoCraft variaram bastante, de cerca de 3 a 10 segundos, em parte por causa de um pequeno deslocamento tardio na janela de arquivos do Mac. Nós contamos esse deslocamento. Sem ele, o tempo do meio para abrir no PhotoCraft é de cerca de 3,4 segundos em vez de 6,6, e ele ainda fica com C neste teste. O menu de exportação do PhotoCraft abriu enquanto o ponteiro estava parado sobre ele, antes de o relógio começar, o que ajuda o PhotoCraft.\n\nDois avaliadores de IA, que não tinham visto os tempos nem as notas, marcaram onde cada etapa terminou a partir das gravações, e um terceiro resolveu a única diferença maior. Uma execução anterior da edição web do PhotoCraft em outro Mac ainda mostrava “Saving…” 90 segundos depois de gravar o PSD. Nesta execução, isso não aconteceu. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Medimos o Photoshop em um teste separado com GIMP e PhotoCraft, mostrado abaixo."
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Compositor e PhotoCraft em um Mac"
     },
-    "cmp:photoshop:trial.timesNote": {
-      "h": "8173f348dac8",
-      "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
-    },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "2e99896ed340",
-      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador."
+      "h": "7707a819979d",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "cca6ab677729",
-      "t": "Este gráfico compara o Compositor com o PhotoCraft em um navegador. O Photoshop exportou um PNG muito antes do PhotoCraft."
+      "h": "27f1280fb274",
+      "t": "Este gráfico compara o Compositor com o PhotoCraft. Em um teste separado, o Photoshop exportou um PNG muito antes do PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

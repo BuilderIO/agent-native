@@ -497,8 +497,8 @@
       "t": "GitHub، 2026"
     },
     "rev:photocraft:perf": {
-      "h": "799595b62aba",
-      "t": "على جهاز Mac نفسه، **فتح Compositor ملف Photoshop كبيرًا وحفظه قبل PhotoCraft.** وفتح Pixelmator Pro الملف قبلهما معًا."
+      "h": "e26f07de66b7",
+      "t": "على جهاز Mac نفسه، **فتح Compositor ملف Photoshop كبيرًا وصدّر ملف PNG قبل PhotoCraft.** وكانت أوقات حفظ ملف PSD الطبقي متقاربة بينهما."
     },
     "rev:photocraft:method[3][1]": {
       "h": "71ed0d84539a",

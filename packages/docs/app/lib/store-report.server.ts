@@ -291,7 +291,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "photoshop",
       replacesSourceNote: true,
-      note: "We timed opening, PNG export and PSD saving against Compositor on an M5 Pro Mac with a 604 MB layered PSD. PhotoCraft’s 0.24.6 web release couldn’t open the larger file in the main Pixelmator Pro test. On December 30, 2026, release 0.25.0 opened it, and so did the version our Store installs, 0.24.6 with our changes for large files. We haven’t timed either one against Pixelmator Pro on that file.",
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac mini with a 604 MB layered PSD. PhotoCraft’s 0.24.6 web release couldn’t open the larger file in the main Pixelmator Pro test. On December 30, 2026, release 0.25.0 opened it, and so did the version our Store installs, 0.24.6 with our changes for large files. We haven’t timed either one against Pixelmator Pro on that file.",
     };
   if (slug === "excel" && name === "Univer Sheets")
     return {

@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "1439b851615e",
-      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M5 Pro Mac com um PSD em camadas de 604 MB. A versão web 0.24.6 do PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro. Em 30 de dezembro de 2026, a versão 0.25.0 o abriu, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes. Não cronometramos nenhuma das duas contra o Pixelmator Pro nesse arquivo."
+      "h": "495e181f26f8",
+      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M4 Mac mini com um PSD em camadas de 604 MB. A versão web 0.24.6 do PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro. Em 30 de dezembro de 2026, a versão 0.25.0 o abriu, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes. Não cronometramos nenhuma das duas contra o Pixelmator Pro nesse arquivo."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -753,8 +753,8 @@
       "t": "O Pixelmator Pro abriu o arquivo primeiro, antes do Compositor e do PhotoCraft. O Compositor salvou o PSD com camadas primeiro. Esses resultados são separados das notas principais."
     },
     "cmp:pixelmator:add[0].timesNote": {
-      "h": "8173f348dac8",
-      "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
+      "h": "22b25f57abb0",
+      "t": "Um teste mais recente do Compositor e do PhotoCraft em um Mac mini mostrou que o Compositor exporta o PNG mais rápido."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",

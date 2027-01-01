@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "1439b851615e",
-      "t": "604 MB 레이어 PSD를 사용하는 M5 Pro Mac에서 Compositor와 비교해 여는 시간, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft의 0.24.6 웹 릴리스는 본 Pixelmator Pro 테스트에서 더 큰 파일을 열지 못했습니다. 2026년 12월 30일에 0.25.0 릴리스는 이 파일을 열었고, 저희 Store가 설치하는 버전(대용량 파일용 변경을 적용한 0.24.6)도 열었습니다. 이 파일로는 두 버전 모두 Pixelmator Pro와 비교해 시간을 측정하지 않았습니다."
+      "h": "495e181f26f8",
+      "t": "604 MB 레이어 PSD를 사용하는 M4 Mac mini에서 Compositor와 비교해 여는 시간, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft의 0.24.6 웹 릴리스는 본 Pixelmator Pro 테스트에서 더 큰 파일을 열지 못했습니다. 2026년 12월 30일에 0.25.0 릴리스는 이 파일을 열었고, 저희 Store가 설치하는 버전(대용량 파일용 변경을 적용한 0.24.6)도 열었습니다. 이 파일로는 두 버전 모두 Pixelmator Pro와 비교해 시간을 측정하지 않았습니다."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -753,8 +753,8 @@
       "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다."
     },
     "cmp:pixelmator:add[0].timesNote": {
-      "h": "8173f348dac8",
-      "t": "Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
+      "h": "22b25f57abb0",
+      "t": "Mac mini에서 진행한 Compositor와 PhotoCraft의 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
