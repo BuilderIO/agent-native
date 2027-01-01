@@ -6,52 +6,52 @@
       "t": "Un assistant gratuit affirmait avoir mis à jour notre feuille de calcul. **Le fichier enregistré disait tout autre chose**. À quelles modifications peut-on se fier ?"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "db2689d7e70a",
-      "t": "**Freefall** sur Mac, où il s’est le plus rapproché de Skydive.\nGardez **Skydive** s’il doit mener chaque tâche à terme et que ses heures hebdomadaires suffisent.\nPour modifier des feuilles de calcul hors ligne sous Linux, nous ne ferions encore confiance à aucune des quatre alternatives."
+      "h": "f959d43be5db",
+      "t": "**Freefall** si vous avez un Mac Apple silicon. C’est ce qui s’est approché le plus de Skydive, et l’application est gratuite.\n**Skydive** si vous payez déjà ChatGPT Pro et que vous l’utilisez pour remplir des formulaires.\n**Aucune des applications gratuites pour l’instant** si vous voulez modifier des feuilles de calcul hors ligne sous Linux."
     },
     "alt:openai-skydive:overview": {
-      "h": "58a89d29370e",
-      "t": "Skydive est la couche voix et écran d’OpenAI dans l’application de bureau ChatGPT. Vous parlez ou tapez, et il clique, tape et se déplace entre les applications sous vos yeux, avec des dessins et des notes superposés à votre écran. **Sur un Mac, Skydive a réussi les neuf tentatives sur un formulaire de commande de boulangerie le 27 décembre 2026. Freefall en a terminé 8 sur 9, Opensky 6, LocalDive 3 et DeskDive 0.** Nous avons demandé à chacun de sélectionner une commande, de cocher une case et d’enregistrer une note de livraison trois fois chacun. Nous n’avons compté une tâche que si l’application faisait exactement ce que nous avions demandé et que la note enregistrée survivait à un rechargement.\n\nSous Linux, aucun des quatre n’a enregistré la bonne modification dans le tableur avec un modèle local.\n\nOpenAI le limite selon le forfait et par semaine : environ 5 heures par semaine sur Pro 100, 10 sur Pro 200 et 25 sur Pro 500 à la vitesse par défaut, prélevées sur le même quota que ChatGPT et Codex. **Si c’est ce quota qui pose problème, la réponse tient à la façon dont chaque option gratuite dépense votre propre temps de modèle, pas à une allocation plus longue.**"
+      "h": "cb387f31a0da",
+      "t": "Skydive travaille sur votre ordinateur depuis l’application ChatGPT. **Sur Mac, Freefall est l’application gratuite la plus proche de Skydive.** Opensky dépend de l’IA que vous utilisez, et LocalDive et DeskDive ne sont pas prêts à être utilisés en toute confiance.\n\nQuel que soit votre choix, ouvrez le fichier qu’elle dit avoir modifié et vérifiez-le vous-même."
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "c4d73b391bce",
-      "t": "Skydive est le mode d'utilisation de l'ordinateur de ChatGPT pour Mac et Windows. Vous décrivez une tâche à la voix ou par texte et vous la regardez s'accomplir à votre écran. Les agents qui cesseront de fonctionner le 4 janvier 2027 sont ceux de skydive.com, un produit distinct de Skydive d’OpenAI."
+      "h": "57b093e3d3da",
+      "t": "Skydive est intégré à ChatGPT sur Mac et Windows. Dites-lui ce que vous voulez, à la voix ou par écrit, et regardez-le travailler. Il n’a aucun rapport avec skydive.com, qui ferme."
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",
       "t": "OpenAI affirme que Skydive **commence la première étape pendant que vous parlez encore**, et que vous pouvez changer de direction en pleine tâche à la voix, par texte ou à la souris."
     },
     "alt:openai-skydive:orig.rev.good[0]": {
-      "h": "495eac99df10",
-      "t": "**OpenAI affirme qu'il n'enregistre jamais votre écran ni l'audio de votre microphone.** Les images, la vidéo et l'audio du micro ne sont pas conservés ; OpenAI peut garder une transcription, un résumé textuel de l'écran et un relevé de ses actions si un contrôle de sécurité signale un problème."
+      "h": "f73cfddcdb66",
+      "t": "**C’est celle à qui nous confierions un formulaire.** Sur Mac, elle réussit les formulaires simples quand vous tapez ce que vous voulez. Nous ne l’avons pas essayée à la voix."
     },
     "alt:openai-skydive:orig.rev.good[1]": {
-      "h": "22cf1a7cacf7",
-      "t": "**OpenAI affirme que votre souris a toujours le dernier mot.** OpenAI affirme que déplacer la souris reprend le contrôle à tout moment, et qu'il fait une pause pour votre validation avant des actions comme l'envoi d'un message ou la suppression définitive de fichiers."
+      "h": "7dce16cbfcf1",
+      "t": "**Déplacez votre souris pour reprendre la main.** OpenAI dit que cela fonctionne à tout moment. Gardez un œil dessus, car Skydive ne fait une pause que quelques secondes avant d’envoyer un message ou de supprimer définitivement un fichier."
     },
     "alt:openai-skydive:orig.rev.good[2]": {
-      "h": "025cd3c01bf4",
-      "t": "**Le propre test de vitesse d'OpenAI est rapide.** OpenAI a mesuré des réponses 17 fois plus rapides à Default et 26 fois à Fastest que son utilisation d'ordinateur existante, et environ 2 minutes par tâche de bureau contre 11 minutes auparavant."
+      "h": "8f02daa08fc9",
+      "t": "**OpenAI voit tout votre écran, mais dit qu’il ne l’enregistre pas.** C’est aussi le cas pour votre voix. Si un contrôle de sécurité signale quelque chose, OpenAI peut conserver une transcription, un résumé de votre écran et un enregistrement de ce qu’il a fait."
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "674ea18c0c79",
-      "t": "**Il faut une formule ChatGPT haut de gamme.** Au lancement, il est réservé aux utilisateurs Pro hors EEE, Royaume-Uni et Suisse et aux utilisateurs Business Premium dans le monde entier, et les heures ci-dessus sont prélevées sur votre quota ChatGPT et Codex. La page de tarifs d'OpenAI indique Pro à partir de US$100 par mois, en trois niveaux à US$100, US$200 et US$500 (vérifié le Dec 26, 2026)."
+      "h": "3209bfb8f60c",
+      "t": "**Il vous faut ChatGPT Pro ou Business Premium.** Pro commence à $100 par mois et n’inclut pas Skydive dans l’EEE, le Royaume-Uni ou la Suisse."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
-      "h": "33016cc6d7c5",
-      "t": "**Fastest brûle la semaine vite.** Pro 500 obtient environ 2.7 heures par semaine à la vitesse Fastest, contre 25 à Default."
+      "h": "41365b053c79",
+      "t": "**Vos heures sont limitées.** Sur le plan Pro le moins cher, vous avez environ 5 heures par semaine, et seulement si vous n’utilisez ChatGPT et Codex pour rien d’autre."
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
-      "h": "3be3c937eb99",
-      "t": "**Systèmes récents uniquement.** L'article de CreatorManch de December 2026 indique que la version Mac exige macOS 26 ou une version ultérieure. L'annonce d'OpenAI mentionne Mac et Windows, avec Windows ajouté le Dec 18, 2026, et aucune version Linux."
+      "h": "1932a558c09f",
+      "t": "**Il n’y a pas de version Linux.** Sur Mac, macOS 26 peut être nécessaire."
     },
     "alt:openai-skydive:orig.rev.qa[0].q": {
       "h": "9f39ac392f09",
       "t": "Qui peut utiliser Skydive, et combien ça coûte ?"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "3538e616ed50",
-      "t": "OpenAI l'a déployé auprès des utilisateurs Pro hors EEE, Royaume-Uni et Suisse et des utilisateurs Business Premium dans le monde entier. Skydive n'a pas de prix séparé : il puise dans vos limites d'utilisation ChatGPT et Codex, environ 5 heures par semaine sur Pro 100, 10 sur Pro 200 et 25 sur Pro 500 à la vitesse Default. La page de tarifs d'OpenAI indique les trois niveaux Pro à US$100, US$200 et US$500 par mois (vérifié le Dec 26, 2026). Toolfolio a signalé un essai Plus d'une heure par semaine jusqu'au Jan 2, 2027. CreatorManch indique que la version Mac exige macOS 26 ou une version ultérieure."
+      "h": "93bab107a3d5",
+      "t": "Les abonnés ChatGPT Pro et Business Premium. Pro commence à $100 par mois et n’inclut pas Skydive dans l’EEE, le Royaume-Uni ou la Suisse. Il n’y a pas de prix séparé, mais il consomme le même quota que ChatGPT et Codex. Un guide dit qu’il faut macOS 26 ou plus récent sur Mac."
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -62,10 +62,6 @@
       "t": "Tarifs d'OpenAI"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[2]": {
-      "h": "5f6e9fa89faf",
-      "t": "Toolfolio sur les tarifs de Skydive"
-    },
-    "alt:openai-skydive:orig.rev.qa[0].sources[3]": {
       "h": "38dbba666c88",
       "t": "CreatorManch sur Skydive pour Mac"
     },
@@ -74,8 +70,8 @@
       "t": "Que deviennent mon écran et ma voix ?"
     },
     "alt:openai-skydive:orig.rev.qa[1].a": {
-      "h": "906a12afab12",
-      "t": "OpenAI affirme qu'il n'enregistre pour aucune raison les images ou la vidéo de votre écran ni l'audio de votre microphone pendant l'utilisation. Il peut conserver une transcription de ce qui a été demandé ou dit, un résumé textuel de ce qui était à l'écran et un relevé des actions de Skydive si ses contrôles de sécurité signalent un problème. La configuration sur un Mac demande Screen Recording et Accessibility, plus le microphone si vous utilisez la voix."
+      "h": "6768f8138730",
+      "t": "OpenAI dit qu’il n’enregistre ni les images ni la vidéo de votre écran, ni le son de votre microphone. Si un contrôle de sécurité signale quelque chose, il peut conserver une transcription, un résumé de votre écran et un enregistrement de ce que Skydive a fait. Sur Mac, vous devrez autoriser l’enregistrement d’écran et l’accessibilité, plus le microphone si vous utilisez la voix."
     },
     "alt:openai-skydive:orig.rev.qa[1].sources[0]": {
       "h": "5c05ff120307",
@@ -98,52 +94,44 @@
       "t": "OpenAI, Meet Skydive"
     },
     "alt:openai-skydive:app:freefall.intro": {
-      "h": "e42681ef04fe",
-      "t": "Freefall est un agent d'écran gratuit et open source pour Mac, Windows et Linux, avec une commande vocale que le créateur décrit pour Mac. Notre build Linux n'avait pas de saisie vocale. Vous apportez le modèle : OpenAI, Anthropic, Gemini, OpenRouter, un modèle local, ou votre formule ChatGPT via l'application Codex avec laquelle vous êtes déjà connecté."
+      "h": "b2e7c9b52b79",
+      "t": "Freefall est une application gratuite qui travaille sur votre écran à votre place. Apportez l’IA de votre choix, y compris le plan ChatGPT que vous avez déjà, via Codex."
     },
     "alt:openai-skydive:app:freefall.slides[0].alt": {
       "h": "6e012c3502d9",
       "t": "LibreOffice Calc affichant la feuille de commandes de Harbor Bakery avec Friday Croissants à 24, après la première tentative de modification de Freefall sous Linux"
     },
     "alt:openai-skydive:app:freefall.slides[0].caption": {
-      "h": "80216689a39b",
-      "t": "Freefall a fonctionné en mode headless pour ce test, sa fenêtre n'est donc pas affichée. La valeur est restée à 24."
+      "h": "c1b54920edc8",
+      "t": "Sous Linux, Freefall a refusé de faire la modification."
     },
     "alt:openai-skydive:app:freefall.rev.intro": {
       "h": "fdd8bb49d5e9",
       "t": "Le créateur de Freefall affirme qu'il **commence à agir pendant que vous parlez encore**, chaque étape étant jugée par un modèle de décision local rapide, de sorte que le gros modèle ne fait que planifier."
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
-      "h": "13356206a7d1",
-      "t": "**Il a presque égalé Skydive sur Mac.** Avec Claude Sonnet 5, il n’a raté qu’un seul des neuf essais sur notre formulaire de commande."
+      "h": "b1cdde3ef855",
+      "t": "**Sur Mac, c’est ce qui se rapproche le plus de Skydive.** Avec la bonne IA derrière, elle réussit la plupart des formulaires simples."
     },
     "alt:openai-skydive:app:freefall.rev.good[1]": {
-      "h": "e5e441e87dce",
-      "t": "**Freefall fonctionne avec de nombreux modèles.** Le créateur cite OpenAI, Anthropic, Gemini, OpenRouter et des serveurs locaux, dont Ollama, LM Studio et vLLM, plus une voie via la formule ChatGPT sans clé API."
+      "h": "d7f53e61cb65",
+      "t": "**Vous choisissez l’IA.** Utilisez OpenAI, Claude, Gemini ou un modèle sur votre propre ordinateur."
     },
     "alt:openai-skydive:app:freefall.rev.good[2]": {
-      "h": "0051e597c9ce",
-      "t": "**Vous pouvez l'essayer sans clé et sans réseau.** Le mode Demo du créateur est scripté, fonctionne hors ligne et ne clique jamais ; il ne fonctionne qu'en mode dry-run et Guide."
-    },
-    "alt:openai-skydive:app:freefall.rev.good[3]": {
-      "h": "8c9ae553af7c",
-      "t": "**Le mode privé restreint la capture.** Le créateur affirme que seule l'application que vous choisissez est capturée et lue, que tout ce qui se trouve en dehors de ses fenêtres est masqué, et que les valeurs des champs de mot de passe ne sont jamais lues dans aucun des deux modes. Il n'y a pas de télémétrie."
+      "h": "0af4f5fee142",
+      "t": "**Vous choisissez ce qu’elle voit.** En mode Privé, son fabricant affirme qu’elle ne voit que l’application que vous choisissez et masque les champs de mot de passe."
     },
     "alt:openai-skydive:app:freefall.rev.bad[0]": {
-      "h": "0e0904141cc1",
-      "t": "**Mac signifie Apple silicon.** Le créateur indique macOS 14 ou une version ultérieure sur Apple silicon, et les Mac Intel ne sont pas pris en charge. Les builds Windows et Linux sont des aperçus, et l'installateur Windows n'est pas encore signé."
+      "h": "1963595caf31",
+      "t": "**Elle peut enregistrer la même chose deux fois.** Vérifiez qu’il n’y a pas de texte répété avant d’envoyer un formulaire."
     },
     "alt:openai-skydive:app:freefall.rev.bad[1]": {
-      "h": "e9eeece7a762",
-      "t": "**Le travail réel exige un modèle que vous payez ou que vous exécutez vous-même.** En dehors de Demo et d'un modèle local, vous collez une clé API pour le fournisseur que vous choisissez, et vos images d'écran et votre voix au raccourci maintenu partent chez ce fournisseur."
+      "h": "c48f66834688",
+      "t": "**Sur Mac, il vous faut Apple silicon.** macOS la bloquera la première fois, vous devrez donc l’autoriser dans les Réglages Système. Les versions Windows et Linux sont des aperçus. Sous Linux, elle ne peut pas recevoir de commandes vocales, et ne comptez pas sur elle pour modifier une feuille de calcul."
     },
     "alt:openai-skydive:app:freefall.rev.bad[2]": {
-      "h": "e0437e533641",
-      "t": "**Les autorisations sont liées à Freefall lui-même.** Le créateur avertit que les autorisations accordées à Terminal ou à votre éditeur ne servent à rien pour l'application, et que les rebuilds peuvent les casser silencieusement."
-    },
-    "alt:openai-skydive:app:freefall.rev.bad[3]": {
-      "h": "1746d885582d",
-      "t": "**Sous Linux, notre modification avec un modèle local n'a jamais abouti.** Saisie dans LibreOffice Calc avec un modèle de vision local le Dec 26, 2026, Freefall a refusé sa première commande parce que le mode arrière-plan Linux n'agit que sur les éléments et n'offre pas de mode drive, si bien que Friday croissants est resté à 24. Il a aussi relu 18 (muffins) quand on lui demandait Friday croissants, et des déplacements de souris synthétiques et des touches Escape n'ont pas arrêté son exécution, alors qu'un signal d'arrêt l'a fait. C'est le build d'aperçu Linux avec un modèle local, saisi en ligne de commande, pas l'application Mac avec un modèle hébergé. Sur une carte graphique, la première commande du modèle a été refusée de la même façon à chaque fois, ce qui dit peu de choses sur Freefall sur un Mac."
+      "h": "15b824647f3c",
+      "t": "**L’application est gratuite, mais peut-être pas l’IA.** Avec une clé API, vous payez ce que vous utilisez, et cette entreprise reçoit des images de votre écran et votre voix."
     },
     "alt:openai-skydive:app:freefall.rev.q[0].text": {
       "h": "a37ae1958d46",
@@ -190,48 +178,44 @@
       "t": "Freefall README"
     },
     "alt:openai-skydive:app:opensky.intro": {
-      "h": "0157a66995c3",
-      "t": "Opensky est un agent de bureau gratuit et open source pour Mac, Windows et Linux. Vous pouvez vous connecter avec ChatGPT, utiliser votre propre clé API, ou tout garder sur votre ordinateur, avec son modèle intégré sur Mac et Windows ou un serveur local que vous configurez."
+      "h": "abc95640cf43",
+      "t": "Opensky est un assistant de bureau gratuit à qui vous pouvez parler. Utilisez votre compte ChatGPT, votre propre clé API ou un modèle sur votre ordinateur."
     },
     "alt:openai-skydive:app:opensky.slides[0].alt": {
       "h": "5c1c8c1ff0ea",
       "t": "LibreOffice Calc avec la barre Thinking d'Opensky en haut et la feuille de commandes inchangée, Friday Croissants toujours à 24"
     },
     "alt:openai-skydive:app:opensky.slides[0].caption": {
-      "h": "6c4141138877",
-      "t": "Opensky a affiché Thinking pendant notre premier test sous Linux. Aucune cellule n’a changé lors de cet essai."
+      "h": "67bd4597fe4b",
+      "t": "Sous Linux, Opensky peut rester sur « Thinking » sans rien changer."
     },
     "alt:openai-skydive:app:opensky.rev.intro": {
       "h": "a0b66ac29c35",
       "t": "Le créateur d'Opensky affirme que **la voix fonctionne dès l'installation sur Mac et Windows**, la parole étant transformée en texte sur votre ordinateur par défaut."
     },
     "alt:openai-skydive:app:opensky.rev.good[0]": {
-      "h": "d9447c6656e1",
-      "t": "**Un mode privé sans compte et sans clé, sur Mac et Windows.** Le créateur affirme que la configuration télécharge un modèle de vision une seule fois (1.9 GB), puis fonctionne avec Internet déconnecté. Rien d'autre à installer. Sous Linux, l'application n'offre pas ce téléchargement et vous renvoie vers un serveur local."
+      "h": "a6e726e3df75",
+      "t": "**Elle peut travailler sans compte ni internet.** Sur Mac et Windows, son fabricant dit que vous téléchargez un modèle de 1.9 GB une fois et vous êtes prêt."
     },
     "alt:openai-skydive:app:opensky.rev.good[1]": {
-      "h": "bdf26c81885c",
-      "t": "**Vous choisissez qui vous entend.** Les réglages montrent qui reçoit votre voix avant que vous parliez : transcription sur l'appareil par défaut sur Mac et Windows, ou une conversation en direct avec l'IA que vous avez choisie."
+      "h": "df598e5a4c80",
+      "t": "**Vous savez qui écoute.** Les Réglages affichent si votre voix reste sur votre ordinateur avant que vous disiez quoi que ce soit."
     },
     "alt:openai-skydive:app:opensky.rev.good[2]": {
-      "h": "677ca39b53b7",
-      "t": "**Certaines commandes n'ont besoin d'aucune IA.** Le créateur cite des commandes intégrées comme label et open qui s'exécutent sur votre ordinateur, et elles fonctionnent avant toute configuration de modèle. Nous avons vu la commande label fonctionner hors ligne sous Linux le Dec 26, 2026."
+      "h": "4cfeb965b255",
+      "t": "**Certaines commandes n’ont pas besoin d’IA.** Son fabricant dit que vous pouvez ouvrir une application avant d’avoir configuré un modèle."
     },
     "alt:openai-skydive:app:opensky.rev.bad[0]": {
-      "h": "3527574688a1",
-      "t": "**Le local signifie un gros téléchargement et des réponses plus lentes.** Le modèle de 1.9 GB est un téléchargement unique depuis Hugging Face, et le créateur affirme que l'IA privée sur Windows tourne sur le processeur, donc elle prend plus de temps que sur un Mac."
+      "h": "bd23a0e5b8f2",
+      "t": "**Vérifiez le fichier enregistré avant de faire confiance à une annulation.** Sous Linux, Opensky a modifié la mauvaise cellule de notre feuille de calcul, puis a dit qu’il l’avait corrigée. L’erreur y était toujours."
     },
     "alt:openai-skydive:app:opensky.rev.bad[1]": {
-      "h": "743994cc1d04",
-      "t": "**La voix sous Linux est un travail de configuration.** Sous Linux, vous ajoutez Whisper vous-même ou laissez une IA capable de parole vous entendre, et les outils de bureau varient selon la configuration Linux (X11, GNOME Wayland, Hyprland et autres)."
+      "h": "1cb2507b882e",
+      "t": "**Cela dépend beaucoup de l’IA que vous choisissez.** Certaines peuvent cliquer au bon endroit, d’autres non. Vérifiez que votre travail est enregistré, car Opensky peut dire que c’est terminé alors que ce n’est pas le cas."
     },
     "alt:openai-skydive:app:opensky.rev.bad[2]": {
-      "h": "1a5f62e839f0",
-      "t": "**Les mises à jour sont lourdes.** Le créateur affirme qu'Opensky télécharge en arrière-plan de nouvelles versions d'environ 130 à 190 MB une fois par jour et les installe lorsque vous quittez."
-    },
-    "alt:openai-skydive:app:opensky.rev.bad[3]": {
-      "h": "d2c1a336a49d",
-      "t": "**Sur Linux, chaque étape pilotée par un modèle a échoué lors de notre premier test.** Avec le modèle local Qwen3-VL 2B suggéré par Opensky et la voix Whisper le 26 décembre 2026, Opensky a entendu les phrases prononcées et affiché Réflexion en cours, mais ses réponses du modèle interrompaient soit l’appel au serveur local, soit revenaient inutilisables, et aucune cellule du tableur ne changeait jamais. La commande d’étiquette intégrée ci-dessus fonctionnait, en revanche. Au deuxième essai, sur une carte graphique avec son modèle suggéré, Opensky a relu correctement la quantité du vendredi à voix haute et Échap a arrêté une exécution (le déplacement de la souris non), mais il a cliqué sur de mauvaises cellules, a tapé dans les muffins du lundi à la place (1830 s’y est retrouvé enregistré), et lorsqu’on lui a ensuite demandé d’annuler, il a affirmé à tort que deux modifications étaient terminées alors qu’elles ne figuraient pas dans le tableur enregistré. Nous avons testé Opensky séparément sur un Mac avec des modèles hébergés. Il a terminé 6 tentatives sur 9 avec GPT-6.1 Terra et 0 sur 9 avec Claude Sonnet 5."
+      "h": "ef979d477770",
+      "t": "**Linux demande plus de travail.** Vous configurez vous-même le modèle et la voix."
     },
     "alt:openai-skydive:app:opensky.rev.q[0].text": {
       "h": "575e2cf56872",
@@ -278,44 +262,40 @@
       "t": "Opensky README"
     },
     "alt:openai-skydive:app:deskdive.intro": {
-      "h": "01f10d6a35db",
-      "t": "DeskDive est un outil gratuit et open source de contrôle du bureau pour Linux, Mac et Windows. Il donne à un agent de codage que vous utilisez déjà, ou à un modèle Ollama local, des yeux et des mains sur votre bureau via MCP. Pour la saisie vocale, vous devez connecter un service de transcription vocale."
+      "h": "309c79799afe",
+      "t": "DeskDive permet à un agent de codage que vous utilisez déjà, comme Claude Code ou Codex, de voir et contrôler votre bureau."
     },
     "alt:openai-skydive:app:deskdive.slides[0].alt": {
       "h": "ff9a1c3ea0a1",
       "t": "LibreOffice Calc avec la barre Ready et Stop de DeskDive et une étiquette indiquant Friday croissants 24 par-dessus la feuille"
     },
     "alt:openai-skydive:app:deskdive.slides[0].caption": {
-      "h": "f5f89cdc8c04",
-      "t": "Mise en évidence uniquement : DeskDive a étiqueté la cellule sans cliquer ni la modifier."
+      "h": "6aab46a81470",
+      "t": "Le mode Guide pointe sur la cellule et la laisse tranquille."
     },
     "alt:openai-skydive:app:deskdive.rev.intro": {
       "h": "10e226d40188",
       "t": "Le créateur de DeskDive vend **le contrôle qui reste avec vous** : déplacer votre souris ou appuyer sur une touche met l'automatisation en pause, et les actions risquées attendent une boîte de dialogue Confirm locale."
     },
     "alt:openai-skydive:app:deskdive.rev.good[0]": {
-      "h": "227acd61192b",
-      "t": "**Il se branche sur des agents que vous avez peut-être déjà.** Le créateur cite Claude Code, Codex, OpenCode, Cursor, Antigravity et GitHub Copilot CLI via MCP, ou un cerveau Ollama local sur votre propre ordinateur."
+      "h": "63f745aa0eb9",
+      "t": "**Elle fonctionne avec l’agent que vous avez.** Son fabricant cite aussi OpenCode, Cursor, Antigravity et GitHub Copilot."
     },
     "alt:openai-skydive:app:deskdive.rev.good[1]": {
-      "h": "5b03e047dfb8",
-      "t": "**Les dépenses cloud peuvent être plafonnées à zéro.** La documentation du créateur décrit le blocage complet des appels cloud payants et le maintien des étapes de décision en local, si bien qu'une exécution locale n'envoie rien hors de la machine sur loopback."
+      "h": "9feec384e4be",
+      "t": "**Vous pouvez plafonner la facture à zéro.** Son fabricant dit que vous pouvez bloquer les appels IA payants et utiliser un modèle sur votre propre ordinateur."
     },
     "alt:openai-skydive:app:deskdive.rev.good[2]": {
-      "h": "cf069eb7b5b2",
-      "t": "**Le mode Guide ne fait que pointer.** Le créateur affirme que le mode Guide met les cibles en évidence à l'écran sans cliquer sauf si vous changez de mode, et que le HUD flottant est masqué dans les captures d'écran. Nous avons vu la moitié mise en évidence fonctionner sous Linux le Dec 26, 2026 : DeskDive a étiqueté la cellule Friday croissants à l'écran sans clic et sans modification de la cellule."
+      "h": "60fb16c3c102",
+      "t": "**Elle peut montrer sans toucher.** Le mode Guide vous montre où cliquer et vous laisse cliquer."
     },
     "alt:openai-skydive:app:deskdive.rev.bad[0]": {
-      "h": "fc863493501e",
-      "t": "**La voix demande une configuration supplémentaire.** Vous pouvez exécuter un service de transcription vocale tel que whisper.cpp sur votre ordinateur sans clé cloud, ou connecter un fournisseur cloud."
+      "h": "bac5490db519",
+      "t": "**Elle n’est pas prête à travailler seule.** Elle peut refuser d’agir sur Mac ou se bloquer sous Linux, où Échap peut ne pas l’arrêter. Via un agent de codage, elle peut mieux fonctionner, mais nous n’avons pas essayé."
     },
     "alt:openai-skydive:app:deskdive.rev.bad[1]": {
-      "h": "1118038d4e75",
-      "t": "**C'est un outil de développeur.** La configuration signifie enregistrer DeskDive auprès d'un CLI d'agent ou brancher MCP par configuration, pas ouvrir une application et parler."
-    },
-    "alt:openai-skydive:app:deskdive.rev.bad[2]": {
-      "h": "f0d2b4c7697b",
-      "t": "**Lors de notre test local sous Linux, aucune modification n'a jamais eu lieu.** Avec le cerveau Ollama local de DeskDive le 26 décembre 2026, aucun tour de modèle ne s'est terminé sur cette machine lors de ce premier essai, donc chaque étape de saisie s'est arrêtée avant d'agir et la feuille n'a jamais changé. Sur une carte graphique, les appels au modèle se sont terminés, mais sans produire ni réponse ni modification, l'écran est resté sur Running, et Escape n'a pas arrêté l'exécution. Nous n'avons pas testé la voix, les fournisseurs cloud ni les agents de codage connectés."
+      "h": "de5bd134cc3e",
+      "t": "**Elle est faite pour les développeurs.** Vous devrez modifier des réglages avant de pouvoir l’utiliser, et la voix a besoin d’un service séparé."
     },
     "alt:openai-skydive:app:deskdive.rev.q[0].text": {
       "h": "2ae2a07d3852",
@@ -362,44 +342,44 @@
       "t": "DeskDive README"
     },
     "alt:openai-skydive:app:localdive.intro": {
-      "h": "5b16295fe4b6",
-      "t": "LocalDive est un assistant vocal gratuit et open source pour Mac, Windows et Linux qui écoute, répond, pointe et clique avec des modèles tournant sur votre propre machine via Ollama."
+      "h": "663d0b633b6e",
+      "t": "LocalDive est un assistant vocal gratuit qui tourne sur votre propre ordinateur avec Ollama."
     },
     "alt:openai-skydive:app:localdive.slides[0].alt": {
       "h": "dc5d91b57894",
       "t": "LibreOffice Calc avec la cellule du prix unitaire pour Friday Croissants sélectionnée, tandis que la quantité reste à 24"
     },
     "alt:openai-skydive:app:localdive.slides[0].caption": {
-      "h": "aa134c3a33b4",
-      "t": "LocalDive a tourné depuis un terminal ici, sa fenêtre n'est donc pas affichée. Il a sélectionné la cellule du prix, pas celle de la quantité."
+      "h": "562a5c64a0b0",
+      "t": "LocalDive a choisi le prix au lieu de la quantité."
     },
     "alt:openai-skydive:app:localdive.rev.intro": {
       "h": "233e410461a1",
       "t": "Vous le lancez une fois et vous parlez. Le créateur de LocalDive affirme qu'il **continue d'écouter pendant qu'il réfléchit, répond et travaille**, et que lui parler par-dessus l'interrompt."
     },
     "alt:openai-skydive:app:localdive.rev.good[0]": {
-      "h": "4a4db6ec8a24",
-      "t": "**Local par conception.** Avec des points de terminaison locaux, les captures d'écran, l'audio et les prompts restent sur votre ordinateur. Le créateur affirme qu'il n'y a ni télémétrie ni compte."
+      "h": "6a23e324e53f",
+      "t": "**Rien n’a besoin de quitter votre ordinateur.** Si vous restez sur des modèles locaux, votre voix, votre écran et vos demandes y restent. Il n’y a pas de compte."
     },
     "alt:openai-skydive:app:localdive.rev.good[1]": {
-      "h": "5d784b4049c4",
-      "t": "**Conçu pour être interrompu et corrigé.** Dites « stop » pour annuler une tâche, ou donnez une nouvelle instruction pendant une tâche et il abandonne l'ancienne. Vous pouvez aussi taper au lieu de parler."
+      "h": "92cc66cea1e1",
+      "t": "**Elle choisit un modèle adapté à votre ordinateur.** Vous approuvez d’abord le téléchargement."
     },
     "alt:openai-skydive:app:localdive.rev.good[2]": {
-      "h": "d2374bdc99ab",
-      "t": "**Les profils correspondent à votre machine.** La configuration vérifie votre matériel et télécharge un profil de modèle après votre approbation : tiny pour un CPU avec 8 GB de RAM, balanced à 16 GB, max pour les machines plus grandes, avec des variantes LM Studio et MLX sur Apple silicon."
+      "h": "24aa32ec7ac0",
+      "t": "**Vous pouvez l’interrompre.** Son fabricant dit que vous pouvez dire « stop », ou changer d’avis en cours de route."
     },
     "alt:openai-skydive:app:localdive.rev.bad[0]": {
-      "h": "ab5ff1ba911b",
-      "t": "**Vous installez et alimentez Ollama d'abord.** La configuration exige Ollama 0.12.11 ou une version ultérieure, puis télécharge les modèles du profil. Les premiers téléchargements de modèles exigent le réseau."
+      "h": "09b897fc6961",
+      "t": "**Elle n’est pas prête à ce qu’on s’y fie.** Elle clique souvent au mauvais endroit, même quand vous tapez ce que vous voulez. Un utilisateur dit qu’elle affiche « done » quand rien n’a changé."
     },
     "alt:openai-skydive:app:localdive.rev.bad[1]": {
-      "h": "1b9fabb6a4f3",
-      "t": "**Linux est X11 uniquement dans cette version.** Le créateur affirme que Wayland a des limites de saisie et de capture, donc les exécutions Linux exigent une session X11."
+      "h": "166a058cce58",
+      "t": "**Elle peut aussi mal vous entendre.**"
     },
     "alt:openai-skydive:app:localdive.rev.bad[2]": {
-      "h": "1ec656fd2447",
-      "t": "**Les modèles locaux sont le plafond.** Les choix d'action viennent du modèle de décision local de votre profil, donc les résultats dépendent du profil matériel que vous choisissez. Le Dec 26, 2026, des demandes tapées sur un tableur inventé sous Linux (X11) ont terminé 0 étape sur 6 avec le plus petit profil (tiny) comme avec le profil balanced recommandé par le créateur, sur une carte NVIDIA L4. Il a cliqué sur une cellule de prix unitaire au lieu de la quantité, et la feuille enregistrée n'a pas changé, même après un nouvel essai. Nous n'avons pas pu démontrer l'interruption, la restitution du contrôle ni l'annulation dans ces exécutions, ce qui ne signifie pas que ces fonctions sont absentes. La voix a ensuite été testée sur la machine à carte graphique : son pipeline vocal a fonctionné hors ligne, mais il a mal entendu les deux demandes prononcées et posé une question de clarification au lieu d'agir, donc aucune des deux étapes vocales n'a réussi non plus."
+      "h": "ac4d2950bedb",
+      "t": "**Il y a un peu de configuration.** Installez d’abord Ollama. Sous Linux, elle ne prend pas encore en charge Wayland."
     },
     "alt:openai-skydive:app:localdive.rev.q[0].text": {
       "h": "f7d57eb662b0",
@@ -478,180 +458,132 @@
       "t": "Image LocalDive : notre test Linux avec des données inventées, Dec 2026."
     },
     "orig:openai-skydive:plans": {
-      "h": "b4a926900e0b",
-      "t": "Skydive est inclus avec ChatGPT Pro, à partir de US$100 par mois en trois niveaux, et Business Premium. Il puise dans vos limites d'utilisation ChatGPT et Codex : environ 5 heures par semaine sur Pro 100, 10 heures sur Pro 200 et 25 heures sur Pro 500 à la vitesse Default, ou 2.7 heures à Fastest. Vérifié le Dec 26, 2026."
+      "h": "5f59e6ba1ed8",
+      "t": "Skydive est inclus avec ChatGPT Pro, à partir de $100 par mois, et avec Business Premium. À vitesse normale, OpenAI estime jusqu’à 5 heures par semaine sur le plan à $100, 10 sur celui à $200 et 25 sur celui à $500. ChatGPT et Codex consomment le même quota."
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
       "t": "Voir les alternatives à Skydive"
     },
-    "orig:openai-skydive:ch[0].fit": {
-      "h": "991da8feee13",
-      "t": "vous convient si vous voulez un agent d'écran gratuit qui fonctionne avec un modèle de votre choix, y compris un modèle local"
-    },
-    "orig:openai-skydive:ch[0].free": {
-      "h": "f9421b9a9c8b",
-      "t": "Gratuit, hormis votre utilisation du modèle. Le mode Demo du créateur est scripté et n'agit jamais."
-    },
-    "orig:openai-skydive:ch[0].src": {
-      "h": "e63ff6e8c014",
-      "t": "Freefall README"
-    },
-    "orig:openai-skydive:ch[1].fit": {
-      "h": "a20c82794187",
-      "t": "vous convient si vous voulez des commandes vocales sur Mac ou Windows qui peuvent fonctionner entièrement sur votre propre ordinateur"
-    },
-    "orig:openai-skydive:ch[1].free": {
-      "h": "fadbd3f885b8",
-      "t": "Gratuit. Le modèle local intégré est réservé à Mac et Windows ; sous Linux, il utilise un serveur local que vous configurez."
-    },
-    "orig:openai-skydive:ch[1].src": {
-      "h": "04e1e968e9fd",
-      "t": "Opensky README"
-    },
-    "orig:openai-skydive:ch[2].fit": {
-      "h": "1fbd7a7ee2e3",
-      "t": "vous convient si vous utilisez déjà un agent de code et voulez lui donner des yeux et des mains sur le bureau avec des portes de confirmation locales"
-    },
-    "orig:openai-skydive:ch[2].free": {
-      "h": "ffb0d769ccc7",
-      "t": "Gratuit et open source. Les appels à des modèles cloud sont à votre charge de configurer et peuvent être entièrement bloqués."
-    },
-    "orig:openai-skydive:ch[2].src": {
-      "h": "f04647c15c9e",
-      "t": "DeskDive README"
-    },
-    "orig:openai-skydive:ch[3].fit": {
-      "h": "1d5c232adc52",
-      "t": "vous convient si vous voulez un assistant vocal qui continue d'écouter et exécute ses modèles sur votre propre machine via Ollama"
-    },
-    "orig:openai-skydive:ch[3].free": {
-      "h": "75ff3ec64979",
-      "t": "Gratuit et open source. La configuration télécharge un profil de modèle adapté à votre ordinateur."
-    },
-    "orig:openai-skydive:ch[3].src": {
-      "h": "754ef0246320",
-      "t": "LocalDive README"
-    },
     "cmp:openai-skydive:gridIntro": {
-      "h": "0b2887b99c8b",
-      "t": "Freefall, Opensky, DeskDive et LocalDive sont présentés sur cette page sans notes attribuées. Leurs colonnes montrent ce que nos tests Linux et la documentation de leurs créateurs étayent, pas un classement. Sur un formulaire de commande sur Mac, Freefall a presque égalé Skydive. La mise en évidence de DeskDive est un guidage, pas une modification."
+      "h": "f7ec5e8b8eac",
+      "t": "Les applications gratuites n’ont pas encore de notes. Ouvrez une fonctionnalité pour voir ce que nous avons essayé et ce que nous avons pris du fabricant."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "0f5ce0cdac23",
-      "t": "**Gardez Skydive si vous comptez sur lui pour remplir des formulaires.** Sur un Mac, il a réussi les 9 tentatives sur notre formulaire de commande de boulangerie. Freefall en a terminé 8 sur 9, Opensky 6, LocalDive 3 et DeskDive 0. Si vous changez, essayez d’abord Freefall et vérifiez chaque enregistrement, car lors d’un essai il a saisi deux fois la note de livraison. Dans un test distinct de tableur sous Linux avec des modèles locaux, aucune des quatre alternatives n’a effectué la modification demandée correctement."
+      "h": "2725300ce249",
+      "t": "**Gardez Skydive** si vous l’utilisez pour remplir des formulaires et que vous payez déjà Pro. C’est celle en qui nous aurions le plus confiance.\n\n**Essayez Freefall** si vous avez un Mac Apple silicon et que vous ne voulez pas dépenser $100 par mois. Relisez ce qu’elle a tapé avant d’envoyer quoi que ce soit.\n\nQuel que soit votre choix, ne la croyez pas sur parole. Ouvrez le fichier qu’elle dit avoir modifié, et vérifiez aussi les cellules autour de la modification."
     },
     "cmp:openai-skydive:method": {
-      "h": "3f88c278df16",
-      "t": "Le 27 décembre 2026, nous avons réinitialisé le même formulaire de boulangerie avant chaque tentative et essayé chacune des trois tâches trois fois. Nous avons vérifié les actions reçues par la page et l’avons rechargée pour contrôler les enregistrements. Skydive tournait sur un Mac M5 et les autres applications sur des Mac M4. Lorsque nous avons essayé deux configurations, nous indiquons le nombre le plus élevé. Nous avons gardé séparées les répétitions effectuées sur d’autres Mac.\n\nFreefall a utilisé Claude Sonnet 5 dans Safari. Opensky a obtenu 6 sur 9 avec GPT-6.1 Terra et 0 avec Sonnet 5, qui a sélectionné les muffins du mardi au lieu de ceux du mercredi les trois fois. LocalDive a obtenu 3 sur 9 avec Sonnet 5 pour choisir les actions et Deixis-4B pour localiser les cibles, et 0 avec Sonnet 5 seul. DeskDive 0.5.2 a obtenu 0 sur 9 avec Sonnet 5 via OpenRouter et 0 sur 9 avec GPT-5. Il a déclaré refuser trois lots consécutifs d’actions à chaque fois. Un contrôle supplémentaire avec Sonnet 5, utilisant son réglage compatible OpenRouter documenté, a produit le même refus. Nous n’avons pas pu établir pourquoi et n’avons pas essayé un autre fournisseur.\n\nLe 26 décembre 2026, nous avons testé chaque option gratuite sur une machine Linux louée (certaines étapes ont été réessayées après un échec, et les enregistrements notent chaque essai) avec le même tableur fictif Harbor Bakery dans LibreOffice Calc, dans sa voie locale sans clé : Freefall a tapé avec un modèle de vision local, Opensky avec son modèle local suggéré et un fichier vocal synthétique, DeskDive avec un cerveau Ollama local et des invites tapées, et LocalDive a tapé d’abord avec son profil le plus petit (tiny), puis avec son profil équilibré recommandé sur une carte NVIDIA L4 (0 étape sur 6 les deux fois ; mauvaise cellule de prix unitaire cliquée, tableur enregistré inchangé même après un nouvel essai). Toutes les exécutions ont utilisé des builds Linux x86_64 : Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, l’AppImage Linux officielle du créateur), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), et LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, profils tiny puis balanced). Les étapes d’action ont tourné sans connexion internet, les étapes en échec se sont arrêtées et ont été enregistrées, et aucun compte, aucune clé payante ni aucun vrai microphone n’a été utilisé. Nous n’avons pas exécuté Skydive dans le test de tableur sous Linux. Ses descriptions de fonctionnalités proviennent de l’annonce et de la page de tarification d’OpenAI, lues le 26 décembre 2026. Le premier essai a utilisé de petits modèles locaux sans carte graphique, ce qui limite ce qu’il peut prouver sur les modèles hébergés ou sur Mac et Windows. Les étapes d’interruption, de reprise en main et d’annulation de LocalDive n’ont pu être démontrées dans aucun des deux essais. Un deuxième essai a tourné sur une machine Linux louée avec une carte graphique NVIDIA L4 et le modèle local suggéré ou recommandé de chaque application, avec l’accessibilité activée : la relecture vocale synthétique d’Opensky était correcte et Échap l’a arrêté (la souris non), mais il a cliqué sur de mauvaises cellules, a tapé dans les muffins du lundi à la place (1830 s’y est retrouvé enregistré), et lorsqu’on lui a ensuite demandé d’annuler, il a affirmé à tort que deux modifications étaient terminées alors qu’elles ne figuraient pas dans le tableur enregistré ; les appels au modèle terminés de DeskDive n’ont produit ni réponse ni modification, et Échap ne l’a pas arrêté ; le modèle de Freefall a été refusé en mode arrière-plan sous Linux dès sa première commande à chaque fois, ce qui en dit peu sur Freefall sur Mac ; le profil équilibré de LocalDive a encore choisi des cellules de prix unitaire, et ses demandes vocales ont été mal entendues et ont reçu une question de clarification au lieu d’une action. Les résultats sous Linux couvrent un seul tableur et des modèles locaux. Le test sur Mac utilisait une tâche différente. Nous n’avons pas testé Windows."
+      "h": "bfbedb1baeff",
+      "t": "Le 27 décembre 2026, nous avons réinitialisé le même formulaire de boulangerie avant chaque essai et essayé chacune des trois tâches trois fois. Nous avons vérifié les actions reçues par la page et l’avons rechargée pour contrôler les enregistrements. Skydive tournait sur un Mac M5 et les autres applications sur des Mac M4. Quand nous avons essayé deux configurations, nous affichons le nombre le plus élevé. Nous avons gardé séparées les répétitions sur d’autres Mac. Skydive a terminé 9 sur 9, Freefall 8, Opensky 6, LocalDive 3 et DeskDive 0.\n\nNous avons tapé nos demandes à Skydive à vitesse Default dans la famille de modèles GPT-6. De l’envoi à l’action terminée, la médiane était de 0.85 seconde pour sélectionner la commande, 0.77 pour cocher la case et 1.69 pour taper et enregistrer la note. Les Mac étant différents, nous ne notons pas la vitesse.\n\nFreefall a utilisé Claude Sonnet 5 dans Safari. À un essai, il a enregistré la note deux fois, et lors d’un contrôle séparé, il a laissé le texte répété. Opensky a obtenu 6 sur 9 avec GPT-6.1 Terra et 0 avec Sonnet 5, qui a sélectionné Tuesday Muffins au lieu de Wednesday Muffins les trois fois. LocalDive a obtenu 3 sur 9 avec Sonnet 5 pour choisir les actions et Deixis-4B pour localiser les cibles, et 0 avec Sonnet 5 seul. DeskDive 0.5.2 a obtenu 0 sur 9 avec Sonnet 5 via OpenRouter et 0 sur 9 avec GPT-5. Il a signalé refuser à chaque fois trois lots consécutifs d’actions. Un contrôle supplémentaire avec Sonnet 5 et son réglage compatible OpenRouter documenté a produit le même refus. Nous n’avons pas pu établir pourquoi et n’avons pas essayé un autre fournisseur.\n\nLe 26 décembre 2026, nous avons testé chaque option gratuite sur une machine Linux louée (certaines étapes ont été réessayées après un échec, et les enregistrements notent chaque essai) avec la même feuille Harbor Bakery inventée dans LibreOffice Calc, dans sa voie locale sans clé : Freefall a tapé avec un modèle de vision local, Opensky avec son modèle local suggéré et un fichier vocal synthétique, DeskDive avec un cerveau Ollama local et des invites tapées, et LocalDive a tapé d’abord avec son profil le plus petit (tiny), puis avec son profil équilibré recommandé sur une carte NVIDIA L4 (0 étape sur 6 les deux fois ; mauvaise cellule de prix unitaire cliquée, feuille enregistrée inchangée même après un réessai). Tous les lancements utilisaient des builds Linux x86_64 : Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, l’AppImage Linux officielle du fabricant), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz) et LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, profils tiny puis balanced). Les étapes d’action ont tourné sans internet, les étapes échouées se sont arrêtées et ont été enregistrées, et aucun compte, clé payante ni vrai microphone n’a été utilisé. Nous n’avons pas lancé Skydive dans le test de feuille Linux. Ses descriptions de fonctionnalités viennent de l’annonce et de la page de prix d’OpenAI, lues le 26 décembre 2026. Dans cette manche, Freefall a relu les muffins alors qu’on lui demandait des croissants, et seul un signal d’arrêt a mis fin à son lancement. La première manche a utilisé de petits modèles locaux sans carte graphique, ce qui limite ce qu’elle prouve sur les modèles hébergés ou sur Mac et Windows. Pour LocalDive, l’interruption, la restitution du contrôle et l’annulation n’ont pu être démontrées dans aucune des deux manches. Une deuxième manche a tourné sur une machine Linux louée avec une carte graphique NVIDIA L4 et le modèle local suggéré ou recommandé de chaque application, avec l’accessibilité activée : la relecture vocale synthétique d’Opensky était correcte et Échap l’a arrêté (la souris non), mais il a cliqué sur de mauvaises cellules, a tapé dans Monday muffins à la place (1830 s’y est retrouvé enregistré), et lorsqu’on lui a ensuite demandé d’annuler, il a faussement affirmé que deux changements étaient terminés alors qu’ils n’étaient pas dans la feuille enregistrée ; les appels de modèle terminés de DeskDive n’ont produit ni réponse ni modification, et Échap ne l’a pas arrêté ; le modèle de Freefall a été refusé en mode arrière-plan Linux à sa première commande à chaque fois, ce qui dit peu de chose sur Freefall sur Mac ; le profil équilibré de LocalDive a toujours choisi des cellules de prix unitaire, et ses demandes parlées ont été mal entendues et répondues par une question de clarification au lieu d’une action. Les résultats Linux couvrent une feuille de calcul et des modèles locaux. Le test Mac utilisait une tâche différente. Nous n’avons pas testé Windows."
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "886326d42d05",
-      "t": "OpenAI décrit la saisie vocale sur Mac et Windows. Nous avons utilisé des demandes tapées dans Skydive et n’avons pas testé la saisie vocale. DeskDive nécessite un service vocal séparé, qui peut tourner en local. Nous avons tapé dans DeskDive et dans Freefall, dont le build Linux n’avait pas de saisie vocale. Opensky a relu correctement la quantité du vendredi sur une carte graphique. LocalDive a tourné hors ligne mais a mal entendu les deux demandes et a posé une question au lieu d’agir."
+      "h": "64f82112dcad",
+      "t": "Opensky a compris ce que nous disions. LocalDive nous a mal entendus. DeskDive a besoin d’un service vocal séparé, et la version Linux de Freefall ne peut pas recevoir de commandes vocales. Nous n’avons pas essayé de parler à Skydive."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "5009ac815149",
-      "t": "OpenAI indique que Skydive démarre souvent avant la fin de votre phrase. Nous n’avons pas testé ce chronométrage. L’outil en ligne de commande de Freefall peut démarrer à partir d’une transcription partielle. DeskDive et LocalDive attendent la transcription finale pour démarrer une tâche. D’après son code, Opensky affiche vos mots pendant que vous parlez, mais n’envoie la demande qu’après une pause. Nos tests sous Linux utilisaient des demandes tapées ou des phrases préenregistrées, ils ne pouvaient donc pas le montrer."
+      "h": "a5daabf4260d",
+      "t": "OpenAI dit que Skydive démarre souvent avant que vous ayez fini de parler, et l’outil en ligne de commande de Freefall le peut aussi. Les autres attendent que vous ayez terminé. Nous ne l’avons pas essayé nous-mêmes."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
-      "h": "f503841ab558",
-      "t": "Nous avons demandé à chaque application gratuite sous Linux, avec un modèle local, de changer un nombre dans un tableur inventé, et aucune n’a changé la cellule demandée correctement. Opensky a changé la mauvaise cellule et a ensuite affirmé le succès pour des modifications qui n’étaient pas dans la feuille enregistrée. LocalDive a terminé 0 des 6 étapes tapées avec ses modèles tiny et balanced. Freefall ne voulait pas modifier en mode arrière-plan Linux, et DeskDive n’a jamais modifié une cellule ; son seul succès visible a été de surligner la cellule."
+      "h": "ab58373edf45",
+      "t": "Aucune des quatre n’a réussi la modification. Opensky a modifié la mauvaise cellule, puis a dit qu’il l’avait corrigée. LocalDive a choisi la mauvaise cellule et n’a rien changé. Freefall a refusé de taper. DeskDive a seulement pointé sur la cellule."
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "d454ae5ac49a",
-      "t": "OpenAI répertorie un bouton d’arrêt, deux appuis sur Échap, le raccourci de démarrage ou le déplacement de la souris. Nous n’avons pas testé ces commandes d’arrêt dans Skydive. DeskDive documente une commande vocale d’arrêt et LocalDive répertorie un bouton Arrêter, mais nous n’avons pu démontrer aucun arrêt avec l’un ou l’autre sous Linux. Échap a arrêté Opensky. Un signal d’arrêt a arrêté Freefall une fois. Le déplacement de la souris n’a arrêté ni Opensky, ni Freefall, ni LocalDive, et Échap n’a arrêté ni Freefall ni LocalDive."
+      "h": "29d3345a4203",
+      "t": "OpenAI dit que vous pouvez arrêter Skydive avec le bouton d’arrêt, Échap deux fois, le raccourci qui le démarre ou votre souris. Nous ne les avons pas essayés. Échap arrête Opensky, mais déplacer la souris peut ne pas suffire. Sous Linux, ni l’un ni l’autre n’a arrêté Freefall ou LocalDive pour nous, et Échap n’a pas arrêté DeskDive."
     },
     "cmp:openai-skydive:row:offline-local.note": {
-      "h": "dab31facc5e2",
-      "t": "Skydive fonctionne dans ChatGPT, donc ses modèles sont ceux d'OpenAI. La voie locale de Freefall est restée sur loopback lors de notre test. Les commandes intégrées d'Opensky ont tourné hors ligne, mais ses étapes de modèle ont échoué. Le cerveau local de DeskDive est resté sur loopback sans terminer de tour. Les profils tiny et balanced de LocalDive ont décidé en local et choisi de mauvaises cellules."
+      "h": "3d1a579facda",
+      "t": "Skydive utilise les modèles d’OpenAI. Freefall, DeskDive et LocalDive peuvent utiliser un modèle sur votre ordinateur, et Opensky aussi. Sous Linux, aucun n’a réussi une modification de feuille de calcul ainsi."
     },
     "cmp:openai-skydive:row:linux.note": {
-      "h": "e56955bf2a52",
-      "t": "OpenAI a lancé Skydive pour Mac, puis pour Windows le Dec 18, 2026, sans version Linux annoncée. Les quatre options gratuites ont tourné sous Linux lors de nos tests (le build Linux de Freefall est un aperçu, et LocalDive exige X11)."
+      "h": "215f68c19f55",
+      "t": "OpenAI ne liste Skydive que pour Mac et Windows. La version Linux de Freefall est un aperçu, et LocalDive ne prend pas encore en charge Wayland."
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "7fd0f770ad39",
-      "t": "Skydive exige ChatGPT Pro (à partir de US$100 par mois, vérifié le Dec 26, 2026) ou Business Premium. Les quatre présentés ici sont gratuits, hormis les coûts de modèle ou API que vous choisissez ; nos tests ont utilisé des voies locales sans clé."
+      "h": "1b39c8a7b721",
+      "t": "Skydive a besoin de ChatGPT Pro, à partir de $100 par mois, ou de Business Premium. Les autres sont gratuites, outre toute IA que vous choisissez de payer."
     },
     "cmp:openai-skydive:fb[0].love": {
-      "h": "76c3d58bbbb5",
-      "t": "**Parlez, regardez, corrigez en cours de route.** OpenAI décrit un contrôle vocal et textuel avec des dessins à l'écran, et la reprise du contrôle à la souris à tout moment."
+      "h": "cbc16fbfa42f",
+      "t": "**Vous pouvez lui parler, la regarder et la corriger en cours de route.** OpenAI dit que déplacer votre souris reprend le contrôle."
     },
     "cmp:openai-skydive:fb[0].miss": {
-      "h": "8d244de61e9b",
-      "t": "**Bloqué par la formule avec des heures hebdomadaires.** Il exige ChatGPT Pro ou Business Premium, et les heures sont prélevées sur votre quota ChatGPT et Codex."
+      "h": "5a807c519441",
+      "t": "**Elle coûte cher, et les heures sont limitées.** ChatGPT et Codex consomment le même quota."
     },
     "cmp:openai-skydive:fb[0].take": {
-      "h": "c9f22371a019",
-      "t": "Restez avec Skydive si vous payez déjà Pro et voulez un contrôle vocal sur Mac ou Windows, et acceptez les limites hebdomadaires."
+      "h": "71c68265f7e0",
+      "t": "Restez avec Skydive si vous payez déjà Pro et que vous l’utilisez pour remplir des formulaires."
     },
     "cmp:openai-skydive:fb[1].love": {
-      "h": "71308af777d4",
-      "t": "**Le consentement nomme le service avant tout envoi.** Lors de notre test Linux, Freefall a nommé le service hébergé auquel il enverrait des données, n'a rien envoyé lorsque nous avons refusé, et sa voie locale est restée sur loopback."
+      "h": "46d38371ae62",
+      "t": "**Elle demande avant que votre écran parte où que ce soit.** Freefall nomme l’entreprise qui le recevra et n’envoie rien si vous dites non."
     },
     "cmp:openai-skydive:fb[1].miss": {
-      "h": "dc8a7c08a853",
-      "t": "**Sa modification Linux a été refusée, et sa relecture était fausse.** Le mode arrière-plan n'agit là que sur les éléments, Friday croissants est resté à 24, et au premier tour il a relu 18 (muffins) quand on lui demandait les croissants."
+      "h": "7c492c491a2c",
+      "t": "**La version Linux n’est pas prête.** Elle ne peut pas recevoir de commandes vocales, et elle a refusé de modifier notre feuille de calcul."
     },
     "cmp:openai-skydive:fb[1].take": {
-      "h": "2e5a0b7ee7b8",
-      "t": "Choisissez Freefall si vous voulez de nombreux choix de modèles avec un écran de consentement simple, même si notre modification avec un modèle local sous Linux a été refusée en mode arrière-plan."
+      "h": "9a81c745b22a",
+      "t": "Essayez d’abord Freefall si vous avez un Mac Apple silicon."
     },
     "cmp:openai-skydive:fb[2].love": {
-      "h": "a9e91cef3ffb",
-      "t": "**Les commandes intégrées fonctionnent sans aucun modèle.** La commande label a tourné hors ligne lors de notre test Linux, et Whisper a transcrit notre fichier vocal synthétique."
+      "h": "01090edf97cf",
+      "t": "**Certaines commandes fonctionnent sans IA.** Vous pouvez les utiliser avant de configurer un modèle."
     },
     "cmp:openai-skydive:fb[2].miss": {
-      "h": "3c0cd9522a42",
-      "t": "**Au premier tour, son modèle local suggéré a échoué à chaque étape de modèle.** Les réponses de Qwen3-VL 2B ont cassé l'appel local ou sont revenues inutilisables, et aucune cellule du tableur n'a changé. Sur une carte graphique, il est allé plus loin à la voix, mais sans jamais aboutir à une modification correcte."
+      "h": "d9faf7dfd07d",
+      "t": "**Elle peut dire que c’est terminé alors que ce n’est pas le cas.** Vérifiez le fichier enregistré."
     },
     "cmp:openai-skydive:fb[2].take": {
-      "h": "777b3d02085f",
-      "t": "Choisissez Opensky si vous voulez des commandes vocales intégrées sur Mac ou Windows, ou une voie locale que vous configurez vous-même, et acceptez des téléchargements de mise à jour d'environ 130 à 190 MB."
+      "h": "efbd9d04daba",
+      "t": "Essayez Opensky si vous voulez parler à votre ordinateur sans compte, et vérifiez son travail."
     },
     "cmp:openai-skydive:fb[3].love": {
-      "h": "13f8bb3e306c",
-      "t": "**Le mode Guide pointe sans cliquer.** DeskDive a étiqueté notre cellule Friday croissants à l'écran via MCP local, sans clic ni modification."
+      "h": "953183e2dead",
+      "t": "**Le mode Guide pointe sans cliquer.**"
     },
     "cmp:openai-skydive:fb[3].miss": {
-      "h": "2d0ac6b2720f",
-      "t": "**Au premier tour, le cerveau local n'a jamais terminé de tour.** Chaque étape tapée s'est arrêtée avant d'agir sur cette machine. Sur une carte graphique, ses appels se sont terminés, mais sans produire ni réponse ni modification."
+      "h": "434f246a84d2",
+      "t": "**Elle n’est pas prête à travailler seule.** Elle peut refuser d’agir ou se bloquer."
     },
     "cmp:openai-skydive:fb[3].take": {
-      "h": "149da79cb576",
-      "t": "Choisissez DeskDive si vous pilotez déjà un agent de codage et voulez une prise en main du bureau encadrée, même si notre exécution locale avec Ollama n’a produit que des surlignages et aucune modification."
+      "h": "095dc7212820",
+      "t": "Essayez DeskDive si vous utilisez déjà un agent de codage et que modifier des réglages ne vous dérange pas."
     },
     "cmp:openai-skydive:fb[4].love": {
-      "h": "9d809f9f04a2",
-      "t": "**Tout a été décidé en local dans les deux profils que nous avons exécutés.** Les demandes tapées ont été ancrées et décidées sur la machine louée, sans compte ni télémétrie."
+      "h": "31fc67b2490f",
+      "t": "**Votre voix et votre écran peuvent rester sur votre ordinateur.** Il n’y a pas de compte."
     },
     "cmp:openai-skydive:fb[4].miss": {
-      "h": "54a387d11084",
-      "t": "**Mauvaises cellules, travail annoncé terminé.** Il a sélectionné des cellules de prix unitaire au lieu de la quantité et affirmé un travail terminé sans qu'aucune valeur ne change."
+      "h": "b3565757b0d1",
+      "t": "**Elle clique souvent au mauvais endroit.**"
     },
     "cmp:openai-skydive:fb[4].take": {
-      "h": "2527d357c4c7",
-      "t": "LocalDive garde la voix et les décisions entièrement en local, même si les deux profils que nous avons exécutés ont cliqué sur de mauvaises cellules et n’ont rien modifié."
+      "h": "683998d66fea",
+      "t": "Attendez pour LocalDive si vous avez besoin qu’il réussisse."
     },
     "cmp:openai-skydive:qa[0][0]": {
       "h": "9f39ac392f09",
       "t": "Qui peut utiliser Skydive, et combien ça coûte ?"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "12f0bb919b7e",
-      "t": "**Utilisateurs Pro et Business Premium.** OpenAI l'a lancé pour les utilisateurs Pro hors EEE, Royaume-Uni et Suisse et les utilisateurs Business Premium dans le monde entier, en puisant dans les limites ChatGPT et Codex : environ 5 heures par semaine sur Pro 100, 10 sur Pro 200 et 25 sur Pro 500 à la vitesse Default. La page de tarifs d'OpenAI indique les niveaux à US$100, US$200 et US$500 par mois, vérifié le Dec 26, 2026."
+      "h": "3d6200f4d6c0",
+      "t": "**Les abonnés ChatGPT Pro et Business Premium.** Pro commence à $100 par mois et n’inclut pas Skydive dans l’EEE, le Royaume-Uni ou la Suisse. ChatGPT et Codex consomment le même quota, donc plus vous les utilisez, moins vous avez d’heures."
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",
       "t": "Tarifs d'OpenAI"
     },
     "cmp:openai-skydive:qa[1][0]": {
-      "h": "3c1f5e3ab16c",
-      "t": "Avons-nous testé Skydive lui-même ?"
+      "h": "c641ab3d229f",
+      "t": "À quel point les applications gratuites s’en approchent-elles ?"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "93b1ab00b2a3",
-      "t": "**Oui. Skydive a terminé les neuf tentatives sur un Mac.** Nous avons utilisé la vitesse par défaut dans la famille de modèles GPT-6. Du clic sur Envoyer à l’action demandée, le temps médian était de 0.85 secondes pour sélectionner les muffins du mercredi, de 0.77 pour cocher Cadeau et de 1.69 pour taper « Sonnez la cloche » et l’enregistrer. Chaque note enregistrée a survécu à un rechargement. Freefall a utilisé Claude Sonnet 5 dans Safari. Lorsque nous avons essayé deux configurations d’une application, nous comptons la meilleure. Nous avons utilisé des Mac différents pour les autres applications, nous comparons donc les tentatives terminées sans attribuer de notes de vitesse."
+      "h": "44ac5a1a2ab1",
+      "t": "**Sur Mac, Freefall s’en approche.** Elle peut gérer un formulaire simple, mais relisez-la avant d’envoyer, car elle peut enregistrer la même chose deux fois. Opensky dépend de l’IA que vous choisissez. LocalDive et DeskDive ne sont pas prêts à ce qu’on s’y fie."
     },
     "cmp:openai-skydive:qa[1][2]": {
       "h": "f25a85790271",
@@ -662,8 +594,8 @@
       "t": "Que deviennent mon écran et ma voix avec Skydive ?"
     },
     "cmp:openai-skydive:qa[2][1]": {
-      "h": "c856aecde2fc",
-      "t": "**OpenAI affirme que les images d'écran, la vidéo et l'audio du micro ne sont pas enregistrés.** Il peut conserver une transcription, un résumé textuel de l'écran et un relevé de ses actions si un contrôle de sécurité signale un problème."
+      "h": "ec7277d437de",
+      "t": "**OpenAI dit qu’il n’enregistre ni images, ni vidéo, ni son.** Si un contrôle de sécurité signale quelque chose, il peut conserver une transcription, un résumé de votre écran et un enregistrement de ce que Skydive a fait."
     },
     "cmp:openai-skydive:qa[2][2]": {
       "h": "5c05ff120307",
@@ -674,8 +606,8 @@
       "t": "Puis-je utiliser les options gratuites sans compte ni clé payante ?"
     },
     "cmp:openai-skydive:qa[3][1]": {
-      "h": "7b7465c691ff",
-      "t": "**Oui, sur la voie locale que nous avons testée.** Aucun des quatre n'a exigé de compte, de clé payante ni de vrai microphone lors de nos tests Linux du Dec 26, 2026 ; vous apportez votre propre modèle local, et son temps et sa qualité décident de la suite."
+      "h": "b6231f6e3320",
+      "t": "**Oui, avec un modèle sur votre propre ordinateur.** Ne comptez pas encore dessus pour les feuilles de calcul."
     },
     "cmp:openai-skydive:qa[3][2]": {
       "h": "841f17631711",
@@ -686,8 +618,8 @@
       "t": "Sur quels ordinateurs fonctionnent-ils ?"
     },
     "cmp:openai-skydive:qa[4][1]": {
-      "h": "d7fed6eebd32",
-      "t": "**Les quatre options gratuites répertorient toutes des builds pour Mac, Windows et Linux**, et nous les avons testées sur Mac et Linux (les builds Windows et Linux de Freefall sont des aperçus, tandis que LocalDive nécessite X11 sous Linux). OpenAI répertorie Skydive pour Mac et Windows, sans version Linux."
+      "h": "fba10e7db7d9",
+      "t": "**Les gratuites tournent sur Mac, Windows et Linux.** Sur Mac, Freefall a besoin d’Apple silicon. Ses versions Windows et Linux sont des aperçus, et LocalDive ne prend pas en charge Wayland sous Linux. Skydive est réservé à Mac et Windows. Nous n’en avons essayé aucune sous Windows."
     },
     "cmp:openai-skydive:qa[4][2]": {
       "h": "cb25f812ba2f",
@@ -734,12 +666,8 @@
       "t": "Dans une démo Mac séparée sur un formulaire Maple Bakery fictif, les commandes intégrées d’Opensky affichent Done pendant que la note de livraison indique Ring the bell et que les événements de page enregistrent save #1, sans aucun modèle d’IA connecté"
     },
     "alt:openai-skydive:app:opensky.slides[1].caption": {
-      "h": "2e0d4b932bc4",
-      "t": "Dans une démo Mac séparée, les commandes intégrées d’Opensky ont tapé ‘Ring the bell’ et appuyé sur Entrée. La note a survécu à un rechargement. Aucun modèle d’IA n’a fonctionné."
-    },
-    "alt:openai-skydive:app:freefall.rev.good[4]": {
-      "h": "a0b38f8754c2",
-      "t": "**Sous Linux, l'écran de consentement fonctionne comme le créateur le décrit.** Lors de notre test du Dec 26, 2026 sur une machine Linux louée, Freefall a nommé le service hébergé auquel il enverrait des données et n'a rien envoyé lorsque nous avons refusé. Avec un modèle local, il a signalé que rien ne quitte l'ordinateur, et notre contrôle réseau a confirmé. La voix n'a pas été testée là : le client Linux n'a pas de saisie vocale."
+      "h": "6d9929070caf",
+      "t": "Opensky peut taper et enregistrer une note sur Mac sans aucune IA."
     }
   }
 }

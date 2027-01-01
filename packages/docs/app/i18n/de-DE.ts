@@ -35,7 +35,7 @@ const deDE = {
       "wispr-flow":
         "Hex fügte in unserem Linux-Test Text an der Cursorposition ein, entfernte Füllwörter und lief offline weiter. Handy ist schlichte Offline-Diktierfunktion, OpenWhispr ergänzt Bereinigung und Übersetzung. Welche App du auch wählst: Sprich denselben Namen und denselben Satz in jeder App und prüfe die geschriebenen Namen, auch die, die du zum Wortschatz hinzugefügt hast.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive und LocalDive laufen lokal mit den Modellen deiner Wahl. In unseren Linux-Tests hat keines unsere Testzelle verändert, führe daher selbst eine kleine Aufgabe aus, bevor du dich darauf verlässt.",
+        "Auf einem Mac kommt Freefall Skydive kostenlos am nächsten. Opensky, DeskDive und LocalDive brauchen mehr Prüfung. Welche App du auch ausprobierst: Fang mit etwas Kleinem an und öffne die Datei, um sicherzugehen, dass sie stimmt.",
       tldraw:
         "Mit Excalidraw könnt ihr schnell gemeinsam eine Idee skizzieren. Die Sitzung ist Ende-zu-Ende-verschlüsselt. Wenn du mehrere Diagramme auf einzelne Seiten in einer Datei verteilen möchtest, eignet sich tldraw besser.",
       "google-docs":

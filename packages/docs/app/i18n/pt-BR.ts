@@ -35,7 +35,7 @@ const ptBR = {
       "wispr-flow":
         "O Hex colou no cursor e removeu os vícios de linguagem no nosso teste no Linux, e continuou funcionando offline. O Handy é ditado offline simples e o OpenWhispr adiciona limpeza e tradução. Qualquer que você escolha, diga o mesmo nome e a mesma frase em cada app e confira os nomes escritos, mesmo os que você adicionou ao vocabulário.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
+        "No Mac, o Freefall chega mais perto do Skydive de graça. Opensky, DeskDive e LocalDive precisam de mais conferência. Qualquer que você tente, comece com algo pequeno e abra o arquivo para ter certeza de que está certo.",
       tldraw:
         "Para esboçar uma ideia em equipe, o Excalidraw oferece colaboração em tempo real com criptografia de ponta a ponta. Se quiser organizar vários diagramas em páginas separadas no mesmo arquivo, escolha o tldraw.",
       "google-docs":
