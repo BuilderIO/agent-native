@@ -29,8 +29,8 @@
       "t": "終端機版會在瀏覽器中執行，並將簡報存放在電腦上的資料夾。"
     },
     "rev:openslide:snag": {
-      "h": "872d7d0e72e8",
-      "t": "Get 安裝的 Open Slide 不包含代理程式面板。若要使用該面板，請安裝 Node.js，並在工作期間保持終端機視窗開啟。"
+      "h": "6683760e1bee",
+      "t": "您在此安裝的版本不包含代理程式面板。若要使用該面板，請安裝 Node.js，並在工作期間保持終端機視窗開啟。"
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中試用了巨集、變更字型和列印講義。12 月 24 日，我們在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自嘗試。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "64b9af6f5fce",
-      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方式，因此相容性給了 0 分。反向測試中，我們從 Chrome 的 Agent-Native 版 Open Slide 2.6.0 匯出三頁文字投影片，並在 Mac 版 PowerPoint 16.118 中檢查文字順序與換行。我們沒有測試純圖片匯出。另外，一份來自 Open Slide core 2.6.0 與 CLI 2.0.1 的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復提示。我們沒有檢查 Windows 或影片。在另一份本機建置的 Open Slide 2.6.0 中，我們在程式碼裡為一個矩形加入 600 ms 淡入，另一個保持靜態。我們在 Present 模式中前後切換步驟看到了淡入效果。匯出的投影片 XML 中包含兩個形狀，但沒有動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
+      "h": "b87222ccbc12",
+      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方式，因此相容性給了 0 分。反向測試中，我們從 Chrome 的 Agent-Native 版 Open Slide 2.6.0 匯出三頁文字投影片，並在 Mac 版 PowerPoint 16.118 中檢查文字順序與換行。我們沒有測試純圖片匯出。另外，一份使用 Claude Code 依據 Open Slide core 2.6.0 與 CLI 2.0.1 起草的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復提示，並保留了講者備忘稿（由於缺少 Fraunces，標題改用了替代字型，表格拆成了分散的方框與線條，圖表變成了圖片）。我們沒有檢查 Windows 或影片。在另一份本機建置的 Open Slide 2.6.0 中，我們在程式碼裡為一個矩形加入 600 ms 淡入，另一個保持靜態。我們在 Present 模式中前後切換步驟看到了淡入效果。匯出的投影片 XML 中包含兩個形狀，但沒有動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,16 +145,16 @@
       "t": "表格會拆成多個方塊"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "5ffdd7c92c66",
-      "t": "**文字與形狀維持可編輯，但表格與圖表沒有。** 我們的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復警告，講者備忘稿也完整保留。表格成了分散的方框與線條，圖表成了圖片，Mac 上沒有的標題字型則以一般字型顯示。在另一項單頁測試中，Open Slide 簡報播放時一個矩形淡入出現；PPTX 保留了該矩形，但沒有任何動畫時間資訊。"
+      "h": "622500a9d130",
+      "t": "**文字與形狀維持可編輯，但表格與圖表沒有。** 我們匯出的簡報在 PowerPoint for Mac 中開啟時講者備忘稿完整保留，但表格成了分散的方框與線條，圖表成了圖片，缺失的標題字型則退回為一般字型。匯出的淡入效果保留了形狀，但沒有動畫時間資訊。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "有多少設計工作可以交給 AI？"
     },
     "rev:openslide:story:agent.body": {
-      "h": "239c182c28a8",
-      "t": "**Claude Code 寫出的六張投影片都能在 Open Slide 中開啟。** 第一稿隱藏了項目符號和清單編號，所以我們調整了一次樣式，把它們帶回來。\n\n六張投影片在 PowerPoint for Mac 中都保留了講者備註。標題看起來不同，是因為 PowerPoint 用其他字型取代了缺失的 Fraunces。\n\n我們在終端機中使用了 Open Slide 的寫作指南。圖片顯示的是較早版本內建的 agent 面板，我們並未測試該版本。"
+      "h": "762585f9e225",
+      "t": "**代理程式可以根據提示詞起草投影片，不過請預期需要檢查樣式。** 我們的第一稿隱藏了項目符號和清單編號，直到我們調整了一次樣式。講者備忘稿保留到了 PowerPoint for Mac 中，不過當 PowerPoint 未安裝原字型時，標題會改用另一種字型。\n\n我們在終端機中使用 Open Slide 的寫作指南進行起草。圖片顯示的是我們尚未測試的較早內建代理程式面板。"
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,16 +217,16 @@
       "t": "**若要讓對方檢視，請傳送網頁或 PDF。**Open Slide 的指南建議使用 Chrome 製作 PDF，因為 Safari 無法製作。"
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "ec29c23c4833",
-      "t": "**你的客戶可以在 PowerPoint for Mac 中編輯文字和形狀。** 我們儲存並重新開啟那份六張投影片的簡報後，兩者的變更都還在。"
+      "h": "fc9586ae7486",
+      "t": "**你的客戶可以在 PowerPoint for Mac 中編輯文字和形狀。** 我們儲存並重新開啟匯出的簡報後，對兩者的變更都還在。"
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "可以匯出可編輯的 PowerPoint 投影片嗎？"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "0f21646a46b5",
-      "t": "**可以，文字與形狀可編輯。** 在 Mac 版 PowerPoint 中，表格會拆成可編輯方框，圖表會變成圖片。不要指望淡入效果會被帶過去。在 Open Slide 的另一頁投影片上一個矩形淡入出現，但它的 PPTX 檔案不含任何動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
+      "h": "0aadc9305f5f",
+      "t": "**可以，文字與形狀可編輯。** 在 Mac 版 PowerPoint 中，表格會拆成可編輯方框，圖表會變成圖片。不要指望轉場或淡入效果會被帶過去，因為我們匯出的淡入效果在 PPTX 中不含任何動畫時間資訊。"
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",

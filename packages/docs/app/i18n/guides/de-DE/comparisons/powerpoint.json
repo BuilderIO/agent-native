@@ -137,8 +137,8 @@
       "t": "Eine Vorschau des Fade-Übergangs in der Northern-Lights-Präsentation von DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
-      "h": "a217481367ab",
-      "t": "DeckCraft ist die nächstliegende kostenlose Entsprechung für das Fenster von PowerPoint, obwohl die Web-Edition, die Get installiert, die Schriftarten Ihres Computers nicht verwenden kann, und die Bilder hier die Mac-App zeigen."
+      "h": "5b5a89d24a82",
+      "t": "DeckCraft ist die nächstliegende kostenlose Entsprechung für das Fenster von PowerPoint, obwohl die Version, die Sie hier installieren, die Schriftarten Ihres Computers nicht verwenden kann, und die Bilder hier die Mac-App zeigen."
     },
     "alt:powerpoint:app:deckcraft.rev.good[0]": {
       "h": "1cbe9dd3611c",
@@ -153,8 +153,8 @@
       "t": "**Die Show selbst ist der Schwachpunkt.** Personen haben von einem Video berichtet, das nicht startet, einer Leertaste, die aufhört, die Folien weiterzuschalten, und privaten Notizen, die auf einem geteilten Bildschirm sichtbar sind. Probieren Sie auf dem Computer, von dem aus Sie präsentieren werden."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "213488e6540e",
-      "t": "**Text und Symbole können sich im Web-Editor verschieben.** In unserem Test umbrach sich mancher Text in eine zusätzliche Zeile und manche Symbole erschienen als leere Kästen."
+      "h": "e25f5c60e9ad",
+      "t": "**Text und Symbole können sich im Web-Editor verschieben.** In den Folien, die wir öffneten, umbrach sich mancher Text in eine zusätzliche Zeile und manche Symbole erschienen als leere Kästen."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -261,8 +261,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:powerpoint:app:openslide.rev.intro": {
-      "h": "40a2e8bb4e55",
-      "t": "Open Slide ergibt am meisten Sinn, wenn Sie bereits mit Claude Code oder Codex arbeiten, und seine KI-Seite braucht die Terminal-Version, nicht die, die Get installiert."
+      "h": "8d525c500837",
+      "t": "Open Slide ergibt am meisten Sinn, wenn Sie bereits mit Claude Code oder Codex arbeiten, und seine KI-Seite braucht die Terminal-Version, nicht die Version, die Sie hier installieren."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
       "h": "310e9975be2b",
@@ -421,8 +421,8 @@
       "t": "Werden Ihre PowerPoint-Decks sich öffnen?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "6c11ab0398ab",
-      "t": "**Google Slides und DeckCraft bestanden jeweils 12 derselben 19 Präsentationen.** Acht bestanden in beiden Apps, vier nur in Google Slides und vier nur in DeckCraft. Drei fielen in beiden durch.\n\nIn Google Slides verschwand ein handgezeichnetes Diagramm, und in einem anderen Deck verdeckten übergroße Pfeilspitzen Text. In DeckCraft wurden einige Symbole zu leeren Kästchen. Open Slide kann keine PowerPoint-Präsentation importieren."
+      "h": "4b1628a3b2bd",
+      "t": "**Google Slides und DeckCraft schnitten bei den von uns getesteten Präsentationen insgesamt gleich ab, brachen jedoch auf unterschiedlichen Folien.**\n\nIn Google Slides verschwand ein handgezeichnetes Diagramm, und in einem anderen Deck verdeckten übergroße Pfeilspitzen Text. In DeckCraft wurden einige Symbole zu leeren Kästchen. Open Slide kann keine PowerPoint-Präsentation importieren."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -433,8 +433,8 @@
       "t": "**Behalten Sie Ihre PowerPoint-Originale**, bis die Kopie von DeckCraft geöffnet und geprüft wurde."
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "dc3254b44903",
-      "t": "Der Web-Editor von DeckCraft konnte die installierten Schriften, die wir versuchten, nicht verwenden. In einem separaten Satz von 26 Präsentationen, die mit dem Befehlszeilentool gespeichert wurden, behielten alle ihre Sprecher-Notizen und 25 behielten denselben Text."
+      "h": "11b8d8fae1a4",
+      "t": "Der Web-Editor von DeckCraft konnte die installierten Schriften, die wir versuchten, nicht verwenden. Sein Befehlszeilentool behielt die Sprecher-Notizen in jeder geprüften Präsentation und den Text in fast allen."
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -449,16 +449,16 @@
       "t": "Was Sie erwartet"
     },
     "alt:powerpoint:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "12 von 19 bestanden"
+      "h": "7a6dbcbc7cd8",
+      "t": "Mehr als die Hälfte bestanden"
     },
     "alt:powerpoint:compat.table.row[0].c[1]": {
       "h": "47a13a5b9272",
       "t": "Öffnet sich, mit Verlusten"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "2ad2f1bf7879",
-      "t": "Sieben Präsentationen sahen im Web-Editor von DeckCraft anders aus. Zurück in PowerPoint behielten alle 19 unsere Änderung und 18 sahen richtig aus. Alte .ppt-Dateien **verlieren Animationen, Ton und Video** in DeckCraft."
+      "h": "6428af3dec91",
+      "t": "Mehrere Präsentationen sahen im Web-Editor von DeckCraft anders aus, obwohl fast jede bearbeitete Kopie zurück in PowerPoint noch richtig aussah. Alte .ppt-Dateien **verlieren Animationen, Ton und Video** in DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -473,8 +473,8 @@
       "t": "Beginnen Sie diese Vorträge neu oder behalten Sie sie in PowerPoint oder DeckCraft."
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "39256c69e213",
-      "t": "12 von 19 bestanden"
+      "h": "7a6dbcbc7cd8",
+      "t": "Mehr als die Hälfte bestanden"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
       "h": "cdc09e2489fe",
@@ -537,8 +537,8 @@
       "t": "**Bleiben Sie bei PowerPoint, wenn Sie auf Video oder komplexe Animationen angewiesen sind.** Für gelegentliche Vorträge probieren Sie zuerst die kostenlose Web-Version.\n\n**Wählen Sie DeckCraft für bestehende Präsentationen**, die Sie auf Ihrem eigenen Computer bearbeiten, und proben Sie zuerst, weil einige Folien Symbole verloren oder ihr Layout änderten.\n\n**Wählen Sie Google Slides für einen gemeinsamen Entwurf**, oder **wählen Sie Open Slide** für einen neuen Vortrag, wenn Sie bereits einen Coding-Agenten nutzen und alte Folien nicht importieren müssen."
     },
     "cmp:powerpoint:method": {
-      "h": "da65a5e331c8",
-      "t": "Das Open-Slide-Bild zeigt unsere Agent-Native-Version. Die Funktionsbewertungen von Google Slides stammen von den Hilfeseiten von Google. Wir haben Google Slides und DeckCraft mit denselben 19 Präsentationen getestet. Pro Präsentation haben wir fünf Folien geprüft. Sie mussten in der App richtig aussehen und erneut in PowerPoint for Mac 16.118, nachdem wir ein Wort geändert und eine Kopie gespeichert hatten. PowerPoint musste die Kopie ohne Warnung, mit derselben Folienanzahl und mit der Änderung an der richtigen Stelle öffnen.\n\nEine reine Änderung eines Aufzählungszeichens zählte in keiner der beiden Apps als Fehler. In fünf Präsentationen färbte Google Slides blaue oder weiße Aufzählungszeichen in der gespeicherten Kopie schwarz. Auf einem dunklen Hintergrund waren sie schwer zu erkennen. Auch DeckCraft veränderte in seiner eigenen Ansicht einige Aufzählungszeichen, darunter blaue Pfeile, die zu kleinen schwarzen Punkten wurden.\n\nDie Release Notes von Google sagen nicht immer, wann ein Update alle erreicht hat, daher konnten wir kein volles Jahr an Veröffentlichungsdaten für Google Slides bestätigen.\n\nPowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nAm 23. Dezember 2026 haben wir Makros, das Ändern einer Schrift und das Drucken von Handzetteln in PowerPoint für Mac 16.118 ausprobiert. Am 24. Dezember haben wir dort ein Bild und ein Diagramm hinzugefügt. Der Vergleich von Google mit PowerPoint bestätigt, dass Menschen ein Deck gemeinsam auf SharePoint oder OneDrive bearbeiten können. Wir haben das selbst nicht ausprobiert.\n\nWir haben keinen Weg gefunden, PowerPoint-Dateien in Open Slide zu importieren, daher gaben wir ihm null für Kompatibilität.\n\nHomebrew führt in jedem der 12 geprüften Monate eine neue Version von PowerPoint für Mac auf.\n\nAgent-Native installiert die Web-Edition von DeckCraft, Version 0.20.0. Wir haben sie in Chrome mit 19 veröffentlichten PowerPoint-Dateien getestet: 12 bestanden. Eine Datei bestand nur, wenn sie in DeckCraft richtig aussah, PowerPoint die gespeicherte Kopie von DeckCraft mit unserer Bearbeitung erneut öffnen konnte und diese Kopie in PowerPoint richtig aussah. Nach Schritt sahen 12 von 19 in DeckCraft richtig aus, alle 19 öffneten sich in PowerPoint mit der Bearbeitung, und 18 der 19 Kopien sahen in PowerPoint richtig aus. Jedes scheiternde Deck scheiterte am ersten Schritt. Die häufigsten Fehler waren Text, der in zusätzliche Zeilen umbrach und etwas anderes überdeckte, und Symbole, die als leere Kästen erschienen. Eine andere Schrift allein zählte nicht als Fehler. Die Web-Edition ersetzte einige Schriften, selbst wenn sie installiert waren, wie Arial, und ihre Schaltfläche „Installierte Schriften erneut scannen“ lud in unserem Test nichts. Wir haben nicht bewiesen, dass Schriften einen Fehler verursachten. Zwei KI-Modelle beurteilten jeweils Bilder von fünf Folien in jedem Deck, nicht jede Folie. Wo sie sich uneinig waren, entschied ein drittes Modell. Zwei der sieben scheiternden Decks scheiterten nur wegen eines Bildes, das mit 2 zu 1 entschieden wurde. Wir hatten 20 Decks geplant, aber zu wenige bestanden unsere Prüfungen zu Bildrechten und privaten Details. Als wir die beiden Sätze zusammenführten, waren die Ergebnisse von 8 früheren Decks bereits bekannt, und vier davon hatten eine ältere Bearbeitungsliste verwendet. Ein Deck lief auf einem zweiten Mac.\n\nIn einer früheren, gesonderten Prüfung haben wir 26 PowerPoint-Decks mit dem Befehlszeilentool von DeckCraft 0.20.0 gespeichert und ihre Inhalte vor und nachher verglichen. Sie testete nicht die Web-Edition, daher zählt sie nicht zur Note. Die Decks stammten von der NASA und aus öffentlichen GitHub-Projekten, darunter Vorlesungen, Konferenzvorträge und Folien auf Chinesisch. Die Wörter stimmten in 25 überein, die Notizen in allen 26, und alle 1,108 Animationen waren immer noch da, obwohl sich in fünf Decks einige im Inneren geändert hatten. Drei Decks, erneut aus dem Fenster von DeckCraft gespeichert, stimmten genau mit den Dateien des Tools überein. Dann haben wir alle 26 in PowerPoint für Mac geöffnet und uns einige Folien in einem Deck genauer angesehen. In 24 haben wir auch ein Wort geändert, gespeichert und das Deck erneut geöffnet. Das funktionierte in 23. In einem Deck auf Chinesisch entfernte PowerPoint Inhalte, die es nicht lesen konnte. Diese Summen lassen vier andere Decks aus, die wir ebenfalls ausgeführt haben, weil wir diese Dateien nicht teilen können. Wir fanden keinen PowerPoint-Importeur im Quellcode von Open Slide 2.6.0. Wir haben eine Datei in der Agent-Native-Version mit Chrome ausprobiert. Wir haben Folien nicht beurteilt, die ein KI-Agent schreibt.\n\nDie Quellen für das Benutzerfeedback jeder App sind mit ihren Berichten aufgeführt. Wir zitieren auch GitHub-Issues zur Veranschaulichung von Problemen, aber sie zählen nicht zur Note. Die Preise wurden auf der Website jedes Herstellers geprüft."
+      "h": "87c4bd61ffb5",
+      "t": "Das Open-Slide-Bild zeigt unsere Agent-Native-Version. Die Funktionsbewertungen von Google Slides stammen von den Hilfeseiten von Google. Wir haben Google Slides und DeckCraft mit denselben 19 Präsentationen getestet: In jeder bestanden 12 von 19 (8 bestanden in beiden Apps, 4 nur in Google Slides, 4 nur in DeckCraft und 3 fielen in beiden durch). Pro Präsentation haben wir fünf Folien geprüft. Sie mussten in der App richtig aussehen und erneut in PowerPoint for Mac 16.118, nachdem wir ein Wort geändert und eine Kopie gespeichert hatten. PowerPoint musste die Kopie ohne Warnung, mit derselben Folienanzahl und mit der Änderung an der richtigen Stelle öffnen.\n\nEine reine Änderung eines Aufzählungszeichens zählte in keiner der beiden Apps als Fehler. In fünf Präsentationen färbte Google Slides blaue oder weiße Aufzählungszeichen in der gespeicherten Kopie schwarz. Auf einem dunklen Hintergrund waren sie schwer zu erkennen. Auch DeckCraft veränderte in seiner eigenen Ansicht einige Aufzählungszeichen, darunter blaue Pfeile, die zu kleinen schwarzen Punkten wurden.\n\nDie Release Notes von Google sagen nicht immer, wann ein Update alle erreicht hat, daher konnten wir kein volles Jahr an Veröffentlichungsdaten für Google Slides bestätigen.\n\nPowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nAm 23. Dezember 2026 haben wir Makros, Replace Fonts (an einem Deck mit sechs Folien ohne Notizen, Diagramme oder gruppierte Formen) und das Speichern eines Handzettels mit drei Folien pro Seite als PDF (ohne Drucken auf Papier oder Testen anderer Layouts) in PowerPoint für Mac 16.118 ausprobiert. Am 24. Dezember haben wir dort ein Bild und ein Diagramm hinzugefügt. Der Vergleich von Google mit PowerPoint bestätigt, dass Menschen ein Deck gemeinsam auf SharePoint oder OneDrive bearbeiten können. Wir haben das selbst nicht ausprobiert.\n\nWir haben keinen Weg gefunden, PowerPoint-Dateien in Open Slide zu importieren, daher gaben wir ihm null für Kompatibilität. In einer separaten Prüfung von Open Slide 2.6.0 wurde ein Rechteck beim Weiterschalten eingeblendet, und die exportierte PPTX behielt das Rechteck ohne Animations-Timing (diese Datei haben wir in PowerPoint nicht abgespielt). Unser Export mit sechs Folien aus Open Slide behielt alle Sprecher-Notizen in PowerPoint für Mac bei, wobei die Tabelle in bearbeitbare Kästen zerfiel und das Diagramm ein Bild wurde.\n\nHomebrew führt in jedem der 12 geprüften Monate eine neue Version von PowerPoint für Mac auf.\n\nAgent-Native installiert die Web-Edition von DeckCraft, Version 0.20.0. Wir haben sie in Chrome mit 19 veröffentlichten PowerPoint-Dateien getestet: 12 bestanden. Eine Datei bestand nur, wenn sie in DeckCraft richtig aussah, PowerPoint die gespeicherte Kopie von DeckCraft mit unserer Bearbeitung erneut öffnen konnte und diese Kopie in PowerPoint richtig aussah. Nach Schritt sahen 12 von 19 in DeckCraft richtig aus, alle 19 öffneten sich in PowerPoint mit der Bearbeitung, und 18 der 19 Kopien sahen in PowerPoint richtig aus. Jedes scheiternde Deck scheiterte am ersten Schritt. Die häufigsten Fehler waren Text, der in zusätzliche Zeilen umbrach und etwas anderes überdeckte, und Symbole, die als leere Kästen erschienen. Eine andere Schrift allein zählte nicht als Fehler. Die Web-Edition ersetzte einige Schriften, selbst wenn sie installiert waren, wie Arial, und ihre Schaltfläche „Installierte Schriften erneut scannen“ lud in unserem Test nichts. Wir haben nicht bewiesen, dass Schriften einen Fehler verursachten. Zwei KI-Modelle beurteilten jeweils Bilder von fünf Folien in jedem Deck, nicht jede Folie. Wo sie sich uneinig waren, entschied ein drittes Modell. Zwei der sieben scheiternden Decks scheiterten nur wegen eines Bildes, das mit 2 zu 1 entschieden wurde. Wir hatten 20 Decks geplant, aber zu wenige bestanden unsere Prüfungen zu Bildrechten und privaten Details. Als wir die beiden Sätze zusammenführten, waren die Ergebnisse von 8 früheren Decks bereits bekannt, und vier davon hatten eine ältere Bearbeitungsliste verwendet. Ein Deck lief auf einem zweiten Mac.\n\nIn einer früheren, gesonderten Prüfung haben wir 26 PowerPoint-Decks mit dem Befehlszeilentool von DeckCraft 0.20.0 gespeichert und ihre Inhalte vor und nachher verglichen. Sie testete nicht die Web-Edition, daher zählt sie nicht zur Note. Die Decks stammten von der NASA und aus öffentlichen GitHub-Projekten, darunter Vorlesungen, Konferenzvorträge und Folien auf Chinesisch. Die Wörter stimmten in 25 überein, die Notizen in allen 26, und alle 1,108 Animationen waren immer noch da, obwohl sich in fünf Decks einige im Inneren geändert hatten. Drei Decks, erneut aus dem Fenster von DeckCraft gespeichert, stimmten genau mit den Dateien des Tools überein. Dann haben wir alle 26 in PowerPoint für Mac geöffnet und uns einige Folien in einem Deck genauer angesehen. In 24 haben wir auch ein Wort geändert, gespeichert und das Deck erneut geöffnet. Das funktionierte in 23. In einem Deck auf Chinesisch entfernte PowerPoint Inhalte, die es nicht lesen konnte. Diese Summen lassen vier andere Decks aus, die wir ebenfalls ausgeführt haben, weil wir diese Dateien nicht teilen können. Wir fanden keinen PowerPoint-Importeur im Quellcode von Open Slide 2.6.0. Wir haben eine Datei in der Agent-Native-Version mit Chrome ausprobiert. Wir haben Folien nicht beurteilt, die ein KI-Agent schreibt.\n\nDie Quellen für das Benutzerfeedback jeder App sind mit ihren Berichten aufgeführt. Wir zitieren auch GitHub-Issues zur Veranschaulichung von Problemen, aber sie zählen nicht zur Note. Die Preise wurden auf der Website jedes Herstellers geprüft."
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -585,20 +585,20 @@
       "t": "Manche Effekte sehen in DeckCraft anders aus. Probieren Sie die, die zählen."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "0d0bd9749dd3",
-      "t": "DeckCraft druckt über eine PDF-Datei. Wähle Handzettel, ordne dann die Folien auf jedem Blatt an und wähle deinen Drucker im sich öffnenden PDF-Viewer aus. Open Slide kann das selbst nicht. Die Mod Print handouts fügt eine Seite mit Platz für Notizen hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei Folien pro Seite samt Notizlinien neben jeder Folie als PDF gespeichert. Auf Papier gedruckt oder die anderen Layouts getestet haben wir nicht."
+      "h": "8e9fd10c40f5",
+      "t": "DeckCraft druckt über eine PDF-Datei. Wähle Handzettel, ordne dann die Folien auf jedem Blatt an und wähle deinen Drucker im sich öffnenden PDF-Viewer aus. Open Slide kann das selbst nicht. Die Mod Print handouts fügt eine Seite mit Platz für Notizen hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite, einschließlich PDF-Handzetteln mit drei Folien pro Seite und Notizlinien."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
       "t": "Speichern Sie die Präsentation in PowerPoint auf SharePoint oder OneDrive, um gemeinsam daran zu arbeiten. In Google Slides sehen Sie die Änderungen Ihrer Teammitglieder während der Bearbeitung. Bei DeckCraft und Open Slide müssen Sie sich mit der Datei abwechseln."
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "600834089359",
-      "t": "DeckCraft ändert nur die Schriftart, die Sie angeben. Wiederholen Sie den Vorgang daher für jede Schriftart. In Open Slide geht das im Bereich „Design“. In PowerPoint für Mac hat „Replace Fonts“ in einem Schritt eine Schriftart im gesamten sechs Folien langen Testdeck durch eine andere ersetzt. Das Deck enthielt keine Notizen, Diagramme oder gruppierten Formen. In Google Slides ändert sich die Schriftart, wenn Sie das Design ändern. Wir konnten nicht bestätigen, ob sich eine einzelne Schriftart überall ersetzen lässt."
+      "h": "118ec447572d",
+      "t": "DeckCraft ändert nur die Schriftart, die Sie angeben. Wiederholen Sie den Vorgang daher für jede Schriftart. In Open Slide geht das im Bereich „Design“. In PowerPoint für Mac tauschte „Replace Fonts“ in unserem kurzen Deck eine Schriftart in einem Schritt aus, allerdings enthielt es keine Notizen, Diagramme oder gruppierten Formen. In Google Slides ändert sich die Schriftart, wenn Sie das Design ändern. Wir konnten nicht bestätigen, ob sich eine einzelne Schriftart überall ersetzen lässt."
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "ea7f4eb814b6",
-      "t": "DeckCraft und Google Slides unterstützen keine PPTM-Dateien. Verwenden Sie stattdessen eine PPTX-Kopie ohne Makros. In PowerPoint für Mac wurde ein Makro, das wir selbst geschrieben hatten, nach der üblichen Warnung ausgeführt und war nach dem Speichern noch vorhanden. Makros aus Windows haben wir nicht ausprobiert."
+      "h": "cc6cc374ab1a",
+      "t": "DeckCraft und Google Slides unterstützen keine PPTM-Dateien. Wenn Sie eine PPTX-Kopie ohne Makros haben, verwenden Sie stattdessen diese. In PowerPoint für Mac wurde ein einfaches Makro, das wir selbst geschrieben hatten, nach der üblichen Warnung ausgeführt und überstand das Speichern. Makros für Windows haben wir noch nicht getestet."
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "330ca97871f9",
@@ -729,8 +729,8 @@
       "t": "Kann Open Slide eine PowerPoint-Datei für mein Team erstellen?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "da5a78c9e7b1",
-      "t": "**Ihr Team kann Text und Formen bearbeiten.** In PowerPoint für Mac behielt der Export mit sechs Folien alle Sprecher-Notizen, aber die Tabelle zerfiel in bearbeitbare Kästen und das Diagramm wurde ein Bild.\n\n**Prüfen Sie Ihre Animationen vor dem Teilen.** Auf einer anderen Folie wurde ein Rechteck eingeblendet, als wir in Open Slide 2.6.0 einen Schritt weiter schalteten. Die exportierte PPTX-Datei behielt das Rechteck bei, enthielt aber kein Animations-Timing. Diese Datei haben wir in PowerPoint nicht abgespielt."
+      "h": "a94129485e91",
+      "t": "**Ihr Team kann Text und Formen bearbeiten.** In PowerPoint für Mac behielt unser exportiertes Deck seine Sprecher-Notizen, aber die Tabelle zerfiel in bearbeitbare Kästen und das Diagramm wurde ein Bild.\n\n**Prüfen Sie Ihre Animationen vor dem Teilen.** In unserer Prüfung funktionierte eine Einblendung in Open Slide, aber die exportierte PPTX enthielt kein Animations-Timing dafür."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -759,10 +759,6 @@
     "cmp:powerpoint:qa[5][2]": {
       "h": "4a5a757134ee",
       "t": "DeckCrafts Funktionen"
-    },
-    "cmp:powerpoint:speed[Open Slide]": {
-      "h": "ee0be74a2a30",
-      "t": "Dieser Geschwindigkeitsbuchstabe stammt aus der Zeitmessung von Open Slide im Vergleich zu Pitch und DeckCraft, nicht zu PowerPoint. Nahe an einem C bei strengerer Zählung."
     },
     "cmp:powerpoint:add[2].scope": {
       "h": "bf9639f96283",

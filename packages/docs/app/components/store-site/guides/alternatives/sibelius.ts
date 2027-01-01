@@ -228,7 +228,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     heading: "Can another app open my Sibelius score?",
     table: {
       takeaway:
-        "**Neither free app opens .sib files.** Export MusicXML while you still have a paid Sibelius edition, since Sibelius First can’t export it.",
+        "**Neither free app opens .sib files.** Export MusicXML while you still have a paid Sibelius edition, since Sibelius First can’t export it. The match counts below come from unusually difficult medieval scores exported from Sibelius.",
       columns: ["MusicXML score in", "Parts from the score", "What to expect"],
       rows: [
         {
@@ -236,23 +236,23 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "First reads MusicXML" },
             { status: "partial", text: "Full part control in Ultimate" },
-            "**First can’t export MusicXML**; Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all.",
+            "**First can’t export MusicXML.** Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all.",
           ],
         },
         {
           app: "MuseScore Studio",
           cells: [
-            { status: "partial", text: "41 of 63 scores matched" },
+            { status: "partial", text: "About two-thirds matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "**Check the rhythm before rehearsing.** Four scores lost only lyrics. The other 18 that didn’t match required ignoring warnings and changed note lengths.",
+            "**Check the rhythm before rehearsing.** A few scores lost only lyrics, while the rest that missed required ignoring warnings and changed note lengths.",
           ],
         },
         {
           app: "LilyPond and Frescobaldi",
           cells: [
-            { status: "partial", text: "2 of 63 scores matched" },
+            { status: "partial", text: "Almost none matched" },
             { status: "verified", text: "One file feeds all parts" },
-            "**A PDF can still have the wrong rhythms.** LilyPond produced 55 PDFs, but only two matched the source. Eight scores failed during page breaking.",
+            "**A PDF can still have the wrong rhythms.** LilyPond produced PDFs for most scores, but almost none matched the source, and several failed during page breaking.",
           ],
         },
       ],

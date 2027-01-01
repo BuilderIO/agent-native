@@ -257,8 +257,8 @@
       "t": "MuseScore Studio 的 MusicXML 指南"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "ed1c7c194da8",
-      "t": "**两款免费应用都打不开 .sib 文件。** 趁你还有付费 Sibelius 版本时导出 MusicXML，因为 Sibelius First 无法导出它。"
+      "h": "17902ba92809",
+      "t": "**两款免费应用都打不开 .sib 文件。** 趁你还有付费 Sibelius 版本时导出 MusicXML，因为 Sibelius First 无法导出它。下方的匹配数量来自从 Sibelius 导出的难度极高的中世纪乐谱。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -281,32 +281,32 @@
       "t": "Ultimate 里分谱全控制"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "da601b1f4784",
-      "t": "**First 无法导出 MusicXML**；Artist 和 Ultimate 可以。Avid 自己的页面对于免费版是否能编辑分谱，说法不一。"
+      "h": "86bc3c388028",
+      "t": "**First 无法导出 MusicXML。** Artist 和 Ultimate 可以。Avid 自己的页面对于免费版是否能编辑分谱，说法不一。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
-      "h": "70466fbc61e2",
-      "t": "63 份乐谱中有 41 份匹配"
+      "h": "070d091e6c15",
+      "t": "约三分之二匹配"
     },
     "alt:sibelius:compat.table.row[1].c[1]": {
       "h": "2356dc3f35d3",
       "t": "标签页里关联的分谱"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "5f40232ed50a",
-      "t": "**排练前先检查节奏。** 有 4 份乐谱只是丢失了歌词。其余 18 份不匹配的乐谱需要忽略警告，并且音符时值发生了变化。"
+      "h": "530fbf6801f5",
+      "t": "**排练前先检查节奏。** 有几份乐谱只是丢失了歌词，而其余不匹配的乐谱需要忽略警告，并且音符时值发生了变化。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
-      "h": "6513a78bf19b",
-      "t": "63 份乐谱中有 2 份匹配"
+      "h": "cdd2a728c6e4",
+      "t": "几乎没有匹配"
     },
     "alt:sibelius:compat.table.row[2].c[1]": {
       "h": "e1fc7b9b8fc0",
       "t": "一份文件供所有分谱"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "9fbbf681fb43",
-      "t": "**即使生成了 PDF，节奏也可能出错。** LilyPond 生成了 55 个 PDF，但只有 2 个与源乐谱匹配。有 8 份乐谱在分页时失败。"
+      "h": "82c382a98e63",
+      "t": "**即使生成了 PDF，节奏也可能出错。** LilyPond 为大多数乐谱生成了 PDF，但几乎没有与源乐谱匹配的，而且有几份乐谱在分页时失败。"
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -377,8 +377,8 @@
       "t": "**如果您是教师、为学校或社区团体编曲，或者需要编写超过八行谱表的作品并且不想付费，可以选择 MuseScore Studio。**从头开始创作新作品是最简单的入门方式。\n\n**如果您愿意将音乐作为文本输入，而且最看重印刷乐谱效果，可以搭配 Frescobaldi 使用 LilyPond。**它更适合创作新乐谱，而不是处理旧乐谱，因为我们导入的大多数乐谱都需要修复。\n\n**如果出版商、抄谱员或乐团需要 Sibelius 文件，或者您的分谱已经进入排练，请继续使用 Sibelius。**两款免费应用都无法打开 Sibelius 文件。\n\n在仍有付费版本时，请继续保留 Sibelius，并及时将旧乐谱导出为 MusicXML。如果您的版本支持，也请保存 PDF。"
     },
     "cmp:sibelius:method": {
-      "h": "8c84cc220e0e",
-      "t": "12 月 28 日，我们打开了 13 个 MusicXML 文件。MuseScore Studio 在全部 13 个文件中保留了音符、节奏、歌词、力度、调号和拍号，并将全部 13 个导出为 PDF、MusicXML 和 MIDI。文件 01 丢失了 Moderato 标记。免费版 Sibelius First 2026.11 打开了全部 13 个文件；由于 PDF 和 MusicXML 导出需要付费版，我们使用了打印预览且未对这些导出评分。在尝试保存 MIDI 时，该版本两次意外退出。\n\nLilyPond 2.24.4 生成了 10 份 PDF。LilyPond 在文件 05 上失败，其 MusicXML 转换器在 06 和 10 上失败。我们仅确认 03 和 13 完全匹配。LilyPond 不支持导出 MusicXML，我们也未检查 MIDI。这些结果仅适用于导入的 MusicXML。\n\n一名 AI 评审在不知晓应用名称的情况下对版式评分。排除在 MuseScore 中制作的文件 09、10 和 11 后，良好、一般、较差的计数分别为 MuseScore 4、5、1，Sibelius 2、6、2，LilyPond 2、2、4。MuseScore 7 次排第一，Sibelius 3 次，LilyPond 0 次。此项检查未改变评分等级。\n\nSibelius 是其自身格式的参照标准，因此其兼容性标注为原生。总评中不计入 Sibelius。\n\n我们从功能、用户评价、价格以及两款免费软件的开发活跃度等方面，对 Sibelius、MuseScore Studio 和 LilyPond 进行了比较。LilyPond 和 Frescobaldi 共用一行，因此只要其中任意一款在某个月发布了新版本，该月就算有发布。\n\n功能标记来源于 MuseScore Studio 的实际使用、其源代码，以及两个厂商的帮助页面。除下文所述 MusicXML 测试外，LilyPond 和 Frescobaldi 的标记来源于其手册、指南和源代码。\n\n在配图中，我们在 Linux 上的 Frescobaldi 中打开了一首巴赫众赞歌和一首肖邦前奏曲。我们没有亲自测试其他行，因此这些行均未标记为已测试。我们在 Frescobaldi 的功能列表，以及所检索的 LilyPond 和 Frescobaldi 手册与代码中，没有找到并行谱表检查的相关信息。\n\n我们未计入 Sibelius iPhone 和 iPad 应用的 App Store 评论。仅针对独立网站 musescore.com 的投诉，不计入 MuseScore Studio 的评价。\n\n在一次命令行检查中，MuseScore Studio 在重新打开其自身的简短 MusicXML 乐谱时，保留了移调后的音符。\n\n这 63 份难度极高的乐谱采用中世纪有量记谱法，表现 13 世纪和 14 世纪的复调音乐。它们由 Sibelius 7.5.1 以 MusicXML 格式导出。这些乐谱来自 Karen Desmond 编辑和编码的 Measuring Polyphony (CC BY 3.0 US)。\n\n在 Linux 上，我们读回了 MuseScore Studio 4.7.8 的 MusicXML，并使用默认设置下的 LilyPond 2.26.0。Frescobaldi 使用相同的转换器 musicxml2ly 导入 MusicXML。没有生成 PDF 的乐谱判定为未通过 LilyPond 检查。\n\n我们逐部件、逐小节检查了丢失、新增或改变的音符、休止符、音符时值、连音组、歌词、指示记号、力度、调号和拍号。针对这 63 份乐谱，我们没有评判版式、颜色、连音线、滑音标记、演奏法标记、小节线、谱号、音频或将编辑结果导回 Sibelius 的情况。\n\nLilyPond 的转换器将 4,857 个没有标注音符类型的长音符处理为全音符。当一个音符上的两条歌词条目具有相同的段落编号时，MuseScore 有时会丢弃第二条歌词。"
+      "h": "080c061e8654",
+      "t": "12 月 28 日，我们打开了 13 个 MusicXML 文件。MuseScore Studio 在全部 13 个文件中保留了音符、节奏、歌词、力度、调号和拍号，并将全部 13 个导出为 PDF、MusicXML 和 MIDI。文件 01 丢失了 Moderato 标记。免费版 Sibelius First 2026.11 打开了全部 13 个文件。由于 PDF 和 MusicXML 导出需要付费版，我们使用了打印预览且未对这些导出评分。在尝试保存 MIDI 时，该版本两次意外退出。\n\nLilyPond 2.24.4 生成了 10 份 PDF。LilyPond 在文件 05 上失败，其 MusicXML 转换器在 06 和 10 上失败。我们仅确认 03 和 13 完全匹配。LilyPond 不支持导出 MusicXML，我们也未检查 MIDI。这些结果仅适用于导入的 MusicXML。\n\n一名 AI 评审在不知晓应用名称的情况下对版式评分。排除在 MuseScore 中制作的文件 09、10 和 11 后，良好、一般、较差的计数分别为 MuseScore 4、5、1，Sibelius 2、6、2，LilyPond 2、2、4。MuseScore 7 次排第一，Sibelius 3 次，LilyPond 0 次。此项检查未改变评分等级。\n\nSibelius 是其自身格式的参照标准，因此其兼容性标注为原生。总评中不计入 Sibelius。\n\n我们从功能、用户评价、价格以及两款免费软件的开发活跃度等方面，对 Sibelius、MuseScore Studio 和 LilyPond 进行了比较。LilyPond 和 Frescobaldi 共用一行，因此只要其中任意一款在某个月发布了新版本，该月就算有发布。\n\n功能标记来源于 MuseScore Studio 的实际使用、其源代码，以及两个厂商的帮助页面。除下文所述 MusicXML 测试外，LilyPond 和 Frescobaldi 的标记来源于其手册、指南和源代码。\n\n在配图中，我们在 Linux 上的 Frescobaldi 中打开了一首巴赫众赞歌和一首肖邦前奏曲。我们没有亲自测试其他行，因此这些行均未标记为已测试。我们在 Frescobaldi 的功能列表，以及所检索的 LilyPond 和 Frescobaldi 手册与代码中，没有找到并行谱表检查的相关信息。\n\n我们未计入 Sibelius iPhone 和 iPad 应用的 App Store 评论。仅针对独立网站 musescore.com 的投诉，不计入 MuseScore Studio 的评价。\n\n在一次命令行检查中，MuseScore Studio 在重新打开其自身的简短 MusicXML 乐谱时，保留了移调后的音符。\n\n这 63 份难度极高的乐谱采用中世纪有量记谱法，表现 13 世纪和 14 世纪的复调音乐。它们由 Sibelius 7.5.1 以 MusicXML 格式导出。这些乐谱来自 Karen Desmond 编辑和编码的 Measuring Polyphony (CC BY 3.0 US)。\n\n在 Linux 上，我们读回了 MuseScore Studio 4.7.8 的 MusicXML（63 份中有 41 份匹配，4 份只丢失了歌词，18 份需要忽略警告且音符时值发生变化），并使用默认设置下的 LilyPond 2.26.0（生成了 55 个 PDF，63 份中有 2 份匹配，8 份在分页时失败）。Frescobaldi 使用相同的转换器 musicxml2ly 导入 MusicXML。没有生成 PDF 的乐谱判定为未通过 LilyPond 检查。\n\n我们逐部件、逐小节检查了丢失、新增或改变的音符、休止符、音符时值、连音组、歌词、指示记号、力度、调号和拍号。针对这 63 份乐谱，我们没有评判版式、颜色、连音线、滑音标记、演奏法标记、小节线、谱号、音频或将编辑结果导回 Sibelius 的情况。\n\nLilyPond 的转换器将 4,857 个没有标注音符类型的长音符处理为全音符。当一个音符上的两条歌词条目具有相同的段落编号时，MuseScore 有时会丢弃第二条歌词。"
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -421,8 +421,8 @@
       "t": "在 Sibelius 里这需要付费版本。在谱子里包含 MIDI 输出后，LilyPond 能生成 MIDI 文件。"
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "2afd8a084a33",
-      "t": "只有付费 Sibelius 版本能导出 MusicXML；Sibelius First 只能打开它。导入的音符、间距和翻页位置可能会移位，大多数移入 LilyPond 的乐谱需要修复，Frescobaldi 的 MusicXML 导出是实验性的。"
+      "h": "01eee81ab9c8",
+      "t": "只有付费 Sibelius 版本能导出 MusicXML。Sibelius First 只能打开它。导入的音符、间距和翻页位置可能会移位，大多数移入 LilyPond 的乐谱需要修复，Frescobaldi 的 MusicXML 导出是实验性的。"
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -569,8 +569,8 @@
       "t": "搬家后我的 Sibelius 谱子还能用吗？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "8cf4a381acd2",
-      "t": "**把声部发给演奏者之前，先检查歌词和节奏。** 在 63 份来自 Sibelius 的难度极高的中世纪乐谱中，41 份在 MuseScore Studio 中匹配，2 份在 LilyPond 中匹配。\n\n不同的字体也会让翻页点偏离休止符的位置，一位尝试在 Sibelius 和 MuseScore 之间来回转换的音乐家几乎没有成功。"
+      "h": "84a5f7201a7b",
+      "t": "**把声部发给演奏者之前，先检查歌词和节奏。** 在我们来自 Sibelius 的中世纪 MusicXML 乐谱集中，MuseScore Studio 匹配了约三分之二，LilyPond 几乎没有匹配。\n\n不同的字体也会让翻页点偏离休止符的位置，一位尝试在 Sibelius 和 MuseScore 之间来回转换的音乐家几乎没有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "打开 MusicXML 时哪款应用最能保持版式？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "c47648a9ca90",
-      "t": "**MuseScore Studio 最常给出更受欢迎的版式。** 一名 AI 评审在不知晓应用名称的情况下查看了页面。在 13 份乐谱中，它 8 次选择了 MuseScore，5 次选择了 Sibelius First。它将 6 份 MuseScore 版式评为良好、5 份一般、2 份较差；Sibelius 为 4 份良好、7 份一般、2 份较差；LilyPond 生成了 10 份 PDF，其中 2 份良好、3 份一般、5 份较差，没有拿到第一。\n\n其中 3 个文件最初由 MuseScore 创建。即使排除它们，在其余 10 份乐谱中 MuseScore 仍在 7 份中排名第一，Sibelius 在 3 份中排名第一。除了版式之外还要检查速度标记，MuseScore 在一份乐谱中丢失了“Moderato”字样。"
+      "h": "5ef2b8e4746b",
+      "t": "**MuseScore Studio 最常给出更受欢迎的版式，排在 Sibelius First 之前，LilyPond 排在最后。** 即使排除最初在 MuseScore 中制作的文件，MuseScore 在大多数乐谱上依然排第一。\n\n除了版式之外还要检查速度标记。MuseScore 在一份乐谱中丢失了“Moderato”字样。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

@@ -137,8 +137,8 @@
       "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
-      "h": "a217481367ab",
-      "t": "DeckCraft는 PowerPoint 창과 가장 가까운 무료 매치지만, Get이 설치하는 웹 에디션은 컴퓨터 글꼴을 쓸 수 없고, 여기 사진은 Mac 앱을 보여 줘요."
+      "h": "5b5a89d24a82",
+      "t": "DeckCraft는 PowerPoint 창과 가장 가까운 무료 매치지만, 여기서 설치하는 버전은 컴퓨터 글꼴을 쓸 수 없고, 여기 사진은 Mac 앱을 보여 줘요."
     },
     "alt:powerpoint:app:deckcraft.rev.good[0]": {
       "h": "1cbe9dd3611c",
@@ -153,8 +153,8 @@
       "t": "**발표 자체가 약점이에요.** 시작되지 않는 영상, 슬라이드 넘기기를 멈추는 스페이스바, 공유 화면에 보이는 개인정보가 보고됐어요. 발표할 컴퓨터에서 리허설하세요."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "213488e6540e",
-      "t": "**텍스트와 기호는 웹 편집기에서 밀릴 수 있습니다.** 저희 테스트에서는 일부 텍스트가 여분 줄로 줄 바꿈됐고 일부 기호가 빈 상자로 나타났습니다."
+      "h": "e25f5c60e9ad",
+      "t": "**텍스트와 기호는 웹 편집기에서 밀릴 수 있습니다.** 저희가 열어 본 슬라이드에서는 일부 텍스트가 여분 줄로 줄 바꿈됐고 일부 기호가 빈 상자로 나타났습니다."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -261,8 +261,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:powerpoint:app:openslide.rev.intro": {
-      "h": "40a2e8bb4e55",
-      "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
+      "h": "8d525c500837",
+      "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 여기서 설치하는 버전이 아니라 터미널 버전이 필요해요."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
       "h": "310e9975be2b",
@@ -421,8 +421,8 @@
       "t": "PowerPoint 덱이 열릴까요?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "6c11ab0398ab",
-      "t": "**Google Slides와 DeckCraft는 같은 19개 프레젠테이션에서 각각 12개를 통과했습니다.** 8개는 두 앱 모두에서 통과했고, 4개는 Google Slides에서만, 4개는 DeckCraft에서만 통과했습니다. 3개는 둘 다 실패했습니다.\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
+      "h": "4b1628a3b2bd",
+      "t": "**Google Slides와 DeckCraft는 저희가 시험한 덱에서 전반적으로 비슷한 수준을 보였지만, 문제가 생긴 슬라이드는 서로 달랐습니다.**\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -433,8 +433,8 @@
       "t": "**PowerPoint 원본을 보관하세요** DeckCraft 사본이 열려 확인될 때까지."
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "dc3254b44903",
-      "t": "DeckCraft의 웹 에디터는 시도한 설치 글꼴을 사용할 수 없었습니다. 명령줄 도구로 저장한 덱 26개의 별도 세트에서는 모두 발표자 메모를 유지했고 25개는 같은 텍스트를 유지했습니다."
+      "h": "11b8d8fae1a4",
+      "t": "DeckCraft의 웹 에디터는 시도한 설치 글꼴을 사용할 수 없었습니다. 명령줄 도구는 확인한 모든 덱에서 발표자 메모를 유지했고 거의 모든 덱에서 텍스트도 유지했습니다."
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -449,16 +449,16 @@
       "t": "예상할 것"
     },
     "alt:powerpoint:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19개 중 12개 통과"
+      "h": "7a6dbcbc7cd8",
+      "t": "절반 넘게 통과"
     },
     "alt:powerpoint:compat.table.row[0].c[1]": {
       "h": "47a13a5b9272",
       "t": "열리지만 잃는 것이 있음"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "2ad2f1bf7879",
-      "t": "덱 7개는 DeckCraft 웹 에디터에서 다르게 보였습니다. PowerPoint로 돌아오면 19개 모두 우리 편집을 유지했고 18개가 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
+      "h": "6428af3dec91",
+      "t": "여러 덱이 DeckCraft 웹 에디터에서 다르게 보였지만, 편집한 사본은 거의 모두 PowerPoint로 돌아왔을 때도 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -473,8 +473,8 @@
       "t": "그 발표를 다시 시작하거나 PowerPoint나 DeckCraft에 보관하세요."
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "39256c69e213",
-      "t": "19개 중 12개 통과"
+      "h": "7a6dbcbc7cd8",
+      "t": "절반 넘게 통과"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
       "h": "cdc09e2489fe",
@@ -537,8 +537,8 @@
       "t": "**비디오나 복잡한 애니메이션에 의존한다면 PowerPoint에 머무르세요.** 가끔 하는 발표라면 무료 웹 버전을 먼저 시도하세요.\n\n**기존 프레젠테이션을 자체 컴퓨터에서 편집한다면 DeckCraft를 선택하세요.** 일부 슬라이드가 기호를 잃거나 레이아웃이 바뀌었으므로 먼저 리허설하세요.\n\n**공유 초안에는 Google Slides를 선택하세요.** 코드 에이전트를 이미 쓰고 이전 슬라이드를 가져올 필요가 없는 새 발표라면 **Open Slide을 선택하세요**."
     },
     "cmp:powerpoint:method": {
-      "h": "da65a5e331c8",
-      "t": "Open Slide 그림은 당사 Agent-Native 버전을 보여줍니다. Google Slides 기능 등급은 Google 도움말 페이지에서 가져왔습니다. 저희는 같은 19개 프레젠테이션으로 Google Slides와 DeckCraft를 테스트했습니다. 프레젠테이션마다 슬라이드 5장을 확인했습니다. 앱 안에서 제대로 보여야 했고, 단어 하나를 바꾼 뒤 사본을 저장했을 때 PowerPoint for Mac 16.118에서도 다시 제대로 보여야 했습니다. PowerPoint는 경고 없이 같은 슬라이드 수와 적용된 편집 내용 그대로 사본을 열어야 했습니다.\n\n글머리 기호만 바뀐 것은 두 앱 모두에서 결함으로 치지 않았습니다. 프레젠테이션 5개에서 Google Slides는 저장된 사본의 파란색이나 흰색 글머리 기호를 검은색으로 바꿨습니다. 어두운 배경 하나에서는 알아보기 어려웠습니다. DeckCraft도 자체 보기에서 파란색 화살표가 작은 검은 점으로 바뀌는 등 일부 글머리 기호를 바꿨습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 때를 항상 말하지 않으므로 Google Slides에 대한 온전한 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nPowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n2026년 12월 23일에 Mac용 PowerPoint for Mac 16.118에서 매크로, 글꼴 변경, 핸드아웃 인쇄를 시도했습니다. 12월 24일에는 거기서 그림과 차트를 추가했습니다. PowerPoint와의 Google 비교는 사람들이 SharePoint나 OneDrive에서 덱을 함께 편집할 수 있음을 확인합니다. 직접 시도하지 않았습니다.\n\nOpen Slide로 PowerPoint 파일을 가져오는 방법을 찾지 못해 Compatibility는 0점을 줬습니다.\n\nHomebrew는 확인한 12개월마다 Mac용 PowerPoint 새 버전을 나열합니다.\n\nAgent-Native는 DeckCraft 웹판 버전 0.20.0을 설치합니다. 공개 PowerPoint 파일 19개로 Chrome에서 테스트했고 12개가 통과했습니다. 파일은 DeckCraft에서 제대로 보이고, PowerPoint가 편집 내용이 그대로인 DeckCraft 저장 사본을 열며, 그 사본이 PowerPoint에서 제대로 보여야 통과했습니다. 단계별로 DeckCraft에서 제대로 보인 것은 19개 중 12개, PowerPoint에서 편집 내용이 그대로 열린 것은 19개 모두, PowerPoint에서 제대로 보인 사본은 19개 중 18개였습니다. 실패한 덱은 모두 첫 단계에서 실패했습니다. 가장 흔한 결함은 텍스트가 추가 줄에로 감겨 다른 것을 겹치는 것과 기호가 빈 상자로 표시되는 것이었습니다. 다른 글꼴만으로는 결함으로 계산하지 않았습니다. 웹판은 Arial 같은 설치된 글꼴도 일부 교체했고, Rescan Installed Fonts 버튼은 테스트에서 아무것도 로드하지 않았습니다. 글꼴이 실패를 일으켰는지는 증명하지 않았습니다. AI 모델 두 개가 각 덱의 슬라이드 다섯 장씩 그림을 판단했고 모든 슬라이드는 아닙니다. 의견이 갈린 곳은 세 번째 모델이 결정했습니다. 실패한 덱 일곱 개 중 두 개는 2 대 1로 결정된 그림 하나로만 실패했습니다. 덱 20개를 계획했지만 그림 권리와 개인 정보 검사를 통과한 것이 너무 적었습니다. 두 세트를 합칠 때 이전 덱 여덟 개의 결과는 이미 알려져 있었고, 그중 네 개는 더 오래된 편집 목록을 사용했습니다. 덱 하나는 두 번째 Mac에서 실행됐습니다.\n\n이보다 앞선 별도 검사에서는 DeckCraft 0.20.0 명령줄 도구로 PowerPoint 덱 26개를 저장하고 전후 내용을 비교했습니다. 웹판을 테스트하지 않았으므로 등급에 반영되지 않습니다. 덱은 NASA와 공개 GitHub 프로젝트에서 왔으며, 강의, 컨퍼런스 발표, 중국어 슬라이드가 포함됩니다. 단어는 25개, 노트는 26개 모두 일치했고, 애니메이션 1,108개 모두 남아 있었지만 다섯 덱에서는 일부가 내부적으로 바뀌었습니다. DeckCraft 창에서 다시 저장한 덱 세 개는 도구 파일과 정확히 일치했습니다. 그런 다음 26개 모두를 Mac용 PowerPoint에서 열고 덱 하나에서 슬라이드 몇 장을 가까이 살펴봤습니다. 24개에서는 단어도 바꿔 저장하고 덱을 다시 열었습니다. 23개에서 작동했습니다. 중국어 덱에서는 PowerPoint가 읽을 수 없는 내용을 제거했습니다. 이 합계는 공유할 수 없어 함께 실행한 다른 덱 네 개를 제외합니다. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했습니다. Chrome을 써서 Agent-Native 버전에서 파일 하나를 시도했습니다. AI 에이전트가 쓰는 슬라이드는 판단하지 않았습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. GitHub 이슈도 문제를 보여주기 위해 인용하지만 등급에는 반영되지 않습니다. 가격은 각 제작자 사이트에서 확인했습니다."
+      "h": "87c4bd61ffb5",
+      "t": "Open Slide 그림은 당사 Agent-Native 버전을 보여줍니다. Google Slides 기능 등급은 Google 도움말 페이지에서 가져왔습니다. 저희는 같은 19개 프레젠테이션으로 Google Slides와 DeckCraft를 테스트했고, 각각 19개 중 12개가 통과했습니다(두 앱 모두에서 8개, Google Slides에서만 4개, DeckCraft에서만 4개 통과, 둘 다 실패 3개). 프레젠테이션마다 슬라이드 5장을 확인했습니다. 앱 안에서 제대로 보여야 했고, 단어 하나를 바꾼 뒤 사본을 저장했을 때 PowerPoint for Mac 16.118에서도 다시 제대로 보여야 했습니다. PowerPoint는 경고 없이 같은 슬라이드 수와 적용된 편집 내용 그대로 사본을 열어야 했습니다.\n\n글머리 기호만 바뀐 것은 두 앱 모두에서 결함으로 치지 않았습니다. 프레젠테이션 5개에서 Google Slides는 저장된 사본의 파란색이나 흰색 글머리 기호를 검은색으로 바꿨습니다. 어두운 배경 하나에서는 알아보기 어려웠습니다. DeckCraft도 자체 보기에서 파란색 화살표가 작은 검은 점으로 바뀌는 등 일부 글머리 기호를 바꿨습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 때를 항상 말하지 않으므로 Google Slides에 대한 온전한 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nPowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n2026년 12월 23일에 Mac용 PowerPoint for Mac 16.118에서 매크로, Replace Fonts(발표자 노트, 차트, 그룹화된 도형이 없는 6장짜리 덱에서), 페이지당 3장 유인물 PDF 저장(종이에 인쇄하거나 다른 레이아웃은 시도하지 않음)을 시험했습니다. 12월 24일에는 거기서 그림과 차트를 추가했습니다. PowerPoint와의 Google 비교는 사람들이 SharePoint나 OneDrive에서 덱을 함께 편집할 수 있음을 확인합니다. 직접 시도하지 않았습니다.\n\nOpen Slide로 PowerPoint 파일을 가져오는 방법을 찾지 못해 Compatibility는 0점을 줬습니다. 별도의 Open Slide 2.6.0 확인에서는 단계를 넘길 때 사각형이 페이드인되었고, 내보낸 PPTX에는 애니메이션 타이밍 없이 사각형만 유지되었습니다(그 파일은 PowerPoint에서 재생하지 않았습니다). 6장짜리 Open Slide 내보내기는 PowerPoint for Mac에서 모든 발표자 노트를 유지했고, 표는 편집 가능한 상자로 나뉘었으며 차트는 그림이 되었습니다.\n\nHomebrew는 확인한 12개월마다 Mac용 PowerPoint 새 버전을 나열합니다.\n\nAgent-Native는 DeckCraft 웹판 버전 0.20.0을 설치합니다. 공개 PowerPoint 파일 19개로 Chrome에서 테스트했고 12개가 통과했습니다. 파일은 DeckCraft에서 제대로 보이고, PowerPoint가 편집 내용이 그대로인 DeckCraft 저장 사본을 열며, 그 사본이 PowerPoint에서 제대로 보여야 통과했습니다. 단계별로 DeckCraft에서 제대로 보인 것은 19개 중 12개, PowerPoint에서 편집 내용이 그대로 열린 것은 19개 모두, PowerPoint에서 제대로 보인 사본은 19개 중 18개였습니다. 실패한 덱은 모두 첫 단계에서 실패했습니다. 가장 흔한 결함은 텍스트가 추가 줄에로 감겨 다른 것을 겹치는 것과 기호가 빈 상자로 표시되는 것이었습니다. 다른 글꼴만으로는 결함으로 계산하지 않았습니다. 웹판은 Arial 같은 설치된 글꼴도 일부 교체했고, Rescan Installed Fonts 버튼은 테스트에서 아무것도 로드하지 않았습니다. 글꼴이 실패를 일으켰는지는 증명하지 않았습니다. AI 모델 두 개가 각 덱의 슬라이드 다섯 장씩 그림을 판단했고 모든 슬라이드는 아닙니다. 의견이 갈린 곳은 세 번째 모델이 결정했습니다. 실패한 덱 일곱 개 중 두 개는 2 대 1로 결정된 그림 하나로만 실패했습니다. 덱 20개를 계획했지만 그림 권리와 개인 정보 검사를 통과한 것이 너무 적었습니다. 두 세트를 합칠 때 이전 덱 여덟 개의 결과는 이미 알려져 있었고, 그중 네 개는 더 오래된 편집 목록을 사용했습니다. 덱 하나는 두 번째 Mac에서 실행됐습니다.\n\n이보다 앞선 별도 검사에서는 DeckCraft 0.20.0 명령줄 도구로 PowerPoint 덱 26개를 저장하고 전후 내용을 비교했습니다. 웹판을 테스트하지 않았으므로 등급에 반영되지 않습니다. 덱은 NASA와 공개 GitHub 프로젝트에서 왔으며, 강의, 컨퍼런스 발표, 중국어 슬라이드가 포함됩니다. 단어는 25개, 노트는 26개 모두 일치했고, 애니메이션 1,108개 모두 남아 있었지만 다섯 덱에서는 일부가 내부적으로 바뀌었습니다. DeckCraft 창에서 다시 저장한 덱 세 개는 도구 파일과 정확히 일치했습니다. 그런 다음 26개 모두를 Mac용 PowerPoint에서 열고 덱 하나에서 슬라이드 몇 장을 가까이 살펴봤습니다. 24개에서는 단어도 바꿔 저장하고 덱을 다시 열었습니다. 23개에서 작동했습니다. 중국어 덱에서는 PowerPoint가 읽을 수 없는 내용을 제거했습니다. 이 합계는 공유할 수 없어 함께 실행한 다른 덱 네 개를 제외합니다. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했습니다. Chrome을 써서 Agent-Native 버전에서 파일 하나를 시도했습니다. AI 에이전트가 쓰는 슬라이드는 판단하지 않았습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. GitHub 이슈도 문제를 보여주기 위해 인용하지만 등급에는 반영되지 않습니다. 가격은 각 제작자 사이트에서 확인했습니다."
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -585,20 +585,20 @@
       "t": "일부 효과는 DeckCraft에서 다르게 보여요. 중요한 것을 리허설하세요."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "0d0bd9749dd3",
-      "t": "DeckCraft는 PDF를 통해 인쇄합니다. 유인물을 선택한 뒤 열리는 PDF 뷰어에서 한 장당 슬라이드 배치를 정하고 프린터를 고르세요. Open Slide는 이 기능을 자체적으로 지원하지 않습니다. Print handouts 모드를 쓰면 메모 공간이 있는 페이지를 추가할 수 있지만 Agent-Native 버전에서만 작동합니다. PowerPoint for Mac에서는 파일 > 인쇄에서 페이지당 2, 3, 4, 6, 9개의 슬라이드가 들어가는 유인물을 선택할 수 있습니다. 저희는 각 슬라이드 옆에 메모 줄이 있는 페이지당 3개 유인물을 PDF로 저장했습니다. 종이에 직접 인쇄하거나 다른 레이아웃은 시험하지 않았습니다."
+      "h": "8e9fd10c40f5",
+      "t": "DeckCraft는 PDF를 통해 인쇄합니다. 유인물을 선택한 뒤 열리는 PDF 뷰어에서 한 장당 슬라이드 배치를 정하고 프린터를 고르세요. Open Slide는 이 기능을 자체적으로 지원하지 않습니다. Print handouts 모드를 쓰면 메모 공간이 있는 페이지를 추가할 수 있지만 Agent-Native 버전에서만 작동합니다. PowerPoint for Mac에서는 파일 > 인쇄에서 각 슬라이드 옆 메모 줄이 있는 페이지당 3장 PDF 유인물을 포함해 페이지당 2, 3, 4, 6, 9개 슬라이드가 들어가는 유인물을 선택할 수 있습니다."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
       "t": "PowerPoint에서는 자료를 SharePoint 또는 OneDrive에 저장하면 함께 편집할 수 있습니다. Google Slides에서는 팀원들이 작업하는 동안 변경 내용을 확인할 수 있습니다. DeckCraft와 Open Slide에서는 파일을 번갈아 편집해야 합니다."
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "600834089359",
-      "t": "DeckCraft에서는 지정한 글꼴만 바뀌므로 글꼴마다 반복해야 합니다. Open Slide에서는 Design 패널에서 바꿀 수 있습니다. PowerPoint for Mac의 Replace Fonts에서는 6장짜리 테스트 자료 전체의 한 글꼴을 한 번에 다른 글꼴로 바꿀 수 있었습니다. 이 자료에는 발표자 노트, 차트, 그룹화된 도형이 없었습니다. Google Slides에서는 테마를 바꾸면 글꼴도 바뀝니다. 한 글꼴을 전체에서 한 번에 바꾸는 방법은 확인하지 못했습니다."
+      "h": "118ec447572d",
+      "t": "DeckCraft에서는 지정한 글꼴만 바뀌므로 글꼴마다 반복해야 합니다. Open Slide에서는 Design 패널에서 바꿀 수 있습니다. PowerPoint for Mac의 Replace Fonts에서는 발표자 노트, 차트, 그룹화된 도형이 없긴 했지만 짧은 자료 전체의 한 글꼴을 한 번에 바꿀 수 있었습니다. Google Slides에서는 테마를 바꾸면 글꼴도 바뀝니다. 한 글꼴을 전체에서 한 번에 바꾸는 방법은 확인하지 못했습니다."
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "ea7f4eb814b6",
-      "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows에서 만든 매크로는 시도하지 않았습니다."
+      "h": "cc6cc374ab1a",
+      "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 간단한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows 매크로는 시도하지 않았습니다."
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "330ca97871f9",
@@ -729,8 +729,8 @@
       "t": "Open Slide가 제 팀용 PowerPoint 파일을 만들 수 있나요?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "da5a78c9e7b1",
-      "t": "**팀이 텍스트와 도형을 편집할 수 있습니다.** Mac용 PowerPoint에서는 슬라이드 6개짜리 내보내기가 발표자 메모를 모두 유지했지만 표는 편집 가능한 상자로 나뉘었고 차트는 그림이 됐습니다.\n\n**공유하기 전에 애니메이션을 확인하세요.** 다른 슬라이드에서 Open Slide 2.6.0의 단계를 넘기자 사각형이 페이드인되었습니다. 내보낸 PPTX에는 사각형이 유지되었지만 애니메이션 타이밍은 없었습니다. 그 파일은 PowerPoint에서 재생하지 않았습니다."
+      "h": "a94129485e91",
+      "t": "**팀이 텍스트와 도형을 편집할 수 있습니다.** Mac용 PowerPoint에서는 내보낸 덱이 발표자 메모를 유지했지만 표는 편집 가능한 상자로 나뉘었고 차트는 그림이 됐습니다.\n\n**공유하기 전에 애니메이션을 확인하세요.** 저희 확인에서는 Open Slide 안에서 페이드인이 작동했지만 내보낸 PPTX에는 해당 애니메이션 타이밍이 들어 있지 않았습니다."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -759,10 +759,6 @@
     "cmp:powerpoint:qa[5][2]": {
       "h": "4a5a757134ee",
       "t": "DeckCraft 기능"
-    },
-    "cmp:powerpoint:speed[Open Slide]": {
-      "h": "ee0be74a2a30",
-      "t": "이 속도 등급은 Open Slide를 Pitch와 DeckCraft와 시간을 재어 나옵니다(PowerPoint가 아닙니다). 더 엄격하게 세면 C에 가깝습니다."
     },
     "cmp:powerpoint:add[2].scope": {
       "h": "bf9639f96283",
