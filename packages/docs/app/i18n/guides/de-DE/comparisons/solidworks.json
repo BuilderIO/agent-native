@@ -381,8 +381,8 @@
       "t": "STEP-Form, keine Skizzen"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "a3a0a614b6f3",
-      "t": "Wenn Sie einen Volumenkörper brauchen, **prüfen Sie den IGES-Import**. Unsere Teile kamen als Oberflächen herein und blieben nach dem Speichern so. Die meisten Dateien behielten ihre Form in FreeCAD, wir haben aber noch nicht geprüft, was zu SOLIDWORKS zurückgetragen wird."
+      "h": "487b4049bea2",
+      "t": "Wenn Sie einen Volumenkörper brauchen, **prüfen Sie den IGES-Import**. Unsere IGES-Teile kamen als Oberflächen herein und blieben nach dem Speichern so. Die meisten unserer CAD- und Mesh-Dateien behielten ihre Form in FreeCAD, wir haben aber noch nicht geprüft, was zu SOLIDWORKS zurückgetragen wird."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

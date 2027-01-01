@@ -29,8 +29,8 @@
       "t": "Pour un mur simple ou une surface peinte, MaterialCraft couvre tout le processus. Vous pouvez créer le motif, le voir sur un modèle, le régler avec des curseurs et enregistrer les images nécessaires à un jeu ou à une application 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "d218eb464a50",
-      "t": "**Vérifiez le rendu avant de vous engager** sur un motif de la bibliothèque. Dirt 4 peut sembler correct dans un petit aperçu et échouer à une résolution plus élevée."
+      "h": "8355ed6abf90",
+      "t": "**Vérifiez le rendu avant de vous décider** pour un motif de la bibliothèque. Certains ont échoué lors du rendu, dont Dirt 4. Un utilisateur a réussi à le faire fonctionner à une taille inférieure."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",

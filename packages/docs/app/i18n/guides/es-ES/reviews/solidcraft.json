@@ -599,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "Las fuentes de opiniones de los usuarios de cada aplicación aparecen junto con sus informes. El registro de errores de SolidCraft no cuenta."
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "Las piezas nativas no se abrieron"
     }
   }
 }

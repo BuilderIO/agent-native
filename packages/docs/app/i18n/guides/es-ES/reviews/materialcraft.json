@@ -29,8 +29,8 @@
       "t": "Para una pared sencilla o una superficie pintada, MaterialCraft cubre todo el proceso. Puedes crear el patrón, verlo en un modelo, ajustarlo con controles deslizantes y guardar las imágenes que necesita un juego o una app 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "d218eb464a50",
-      "t": "**Comprueba el renderizado antes de comprometerte** con un patrón de la biblioteca. Dirt 4 puede verse bien en una vista previa pequeña y fallar en una resolución mayor."
+      "h": "8355ed6abf90",
+      "t": "**Comprueba el renderizado antes de decidirte** por un patrón de la biblioteca. Algunos fallaron al renderizarlos, entre ellos Dirt 4. Un usuario logró que funcionara con un tamaño menor."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",

@@ -141,7 +141,7 @@
   "combine": "Combinar PDFs e reordenar páginas",
   "deletePage": {
     "title": "Como excluir uma página de um PDF",
-    "description": "Remova uma página no PdfCraft e salve uma cópia menor sem alterar o original.",
+    "description": "Exclua uma página na Pré-Visualização num Mac, ou de graça no PdfCraft, e mantenha o PDF original.",
     "download": "PDF de exemplo com cinco páginas",
     "step1": {
       "heading": "1. Selecione apenas a página que deseja excluir",
@@ -166,11 +166,13 @@
       "heading": "4. Reabra os dois arquivos",
       "caption": "A cópia tem quatro páginas e o original mantém as cinco.",
       "text1": "Confira na cópia as páginas antes e depois da exclusão. No exemplo, **Notes** vem após **Route Map**. Abra o original e confirme que a página excluída continua lá."
-    }
+    },
+    "preview": "Num Mac, você pode excluir uma página na Pré-Visualização. Escolha **Arquivo → Duplicar** para manter o original, depois **Visualizar → Miniaturas**. Selecione a página, pressione **Delete** e salve a cópia. Todas as notas dessa página somem com ela.",
+    "previewLink": "Adicionar, excluir ou mover páginas de PDF na Pré-Visualização no Mac"
   },
   "fillForm": {
     "title": "Como preencher um formulário PDF e salvar as respostas",
-    "description": "Preencha um PDF interativo no PdfCraft e confira a cópia salva no app Pré-Visualização do Mac.",
+    "description": "Preencha um formulário em PDF na Pré-Visualização num Mac, ou de graça no PdfCraft, e depois confira se suas respostas foram salvas.",
     "download": "Pedido de autorização para trilha em branco",
     "step1": {
       "heading": "1. Abra o formulário",
@@ -198,11 +200,13 @@
       "caption": "Confira as quatro respostas e as três caixas na Pré-Visualização.",
       "text1": "Abra o app Pré-Visualização no Mac, pressione **Command+O**, escolha a cópia e clique em **Open**.",
       "text2": "Leia cada resposta até o fim e confira a data e todas as marcas. Corrija o que faltar no PdfCraft antes de enviar."
-    }
+    },
+    "preview": "Num Mac, você pode preencher um formulário na Pré-Visualização. Escolha **Arquivo → Duplicar** para manter uma cópia em branco, depois clique num campo e digite. Se não conseguir digitar, clique em **Mostrar Barra de Ferramentas de Preenchimento de Formulário** e adicione uma caixa de texto. Salve a cópia quando terminar.",
+    "previewLink": "Preencher e assinar formulários em PDF na Pré-Visualização no Mac"
   },
   "combinePdfs": {
     "title": "Como combinar PDFs e alterar a ordem das páginas",
-    "description": "O PdfCraft é um editor de PDF gratuito e de código aberto. Com ele, você combina arquivos e reorganiza páginas digitalizadas no computador sem enviá-las para a internet.",
+    "description": "Combine PDFs na Pré-Visualização num Mac, ou de graça no PdfCraft em qualquer computador. Depois corrija a ordem das páginas, mesmo num escaneamento frente e verso.",
     "step1": {
       "heading": "1. Combine os arquivos",
       "caption": "Capa, mapa e dicas de cafés viram um guia de passeio a pé.",
@@ -233,10 +237,11 @@
     },
     "method": "Como testamos",
     "testing": "No PdfCraft 0.23.2 para Mac, combinamos três PDFs de duas páginas, movemos a página 6 para a segunda posição e reabrimos o arquivo para conferir a ordem. Na digitalização frente e verso, tanto **Save pages** quanto **Save as** mantiveram os três pares em ordem.",
-    "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
+    "preview": "Num Mac, você pode combinar PDFs na Pré-Visualização. Abra o primeiro e escolha **Arquivo → Duplicar** para manter o original, porque a Pré-Visualização salva alterações automaticamente. Depois escolha **Visualizar → Miniaturas**, arraste os outros PDFs do Finder para a barra lateral e coloque as páginas em ordem. Salve a cópia e reabra para conferir.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
     "optional": "4. Personalize o PdfCraft",
-    "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real."
+    "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real.",
+    "pdfcraft": "No Windows ou Linux, ou com um escaneamento frente e verso, siga os passos abaixo no PdfCraft. É um editor de PDF gratuito e de código aberto, e seus arquivos ficam no seu computador."
   },
   "mermaidDrawing": {
     "title": "Como editar um fluxograma do Mermaid no Excalidraw",
@@ -690,5 +695,6 @@
     "mac": "Também testamos o draw.io 32.8.8 instalado pelo Agent-Native 0.2.2490 em um Mac.",
     "result": "Movemos uma caixa com cinco linhas em um .vsdx, salvamos uma cópia .drawio e a reabrimos. As cinco linhas continuavam ligadas nas duas pontas, mas a caixa passou para a raia ao lado e um pequeno ícone embaixo ficou para trás.",
     "import": "Importar um diagrama no draw.io"
-  }
+  },
+  "pdfcraft": "No Windows ou Linux, ou se preferir usar um app de código aberto, siga os passos abaixo no PdfCraft. É de graça."
 }

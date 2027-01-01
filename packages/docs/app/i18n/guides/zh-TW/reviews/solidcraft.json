@@ -599,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "各應用程式的使用者回饋來源都列在其回報中。SolidCraft 的錯誤追蹤系統不列入計算。"
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "原生零件打不開"
     }
   }
 }

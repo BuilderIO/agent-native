@@ -109,8 +109,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "b9ec4776da1a",
-      "t": "Für anspruchsvolle Aufgaben auf einem Mac **laden Sie TextureCrafts eigene Mac-App herunter**. Sie war beim Anlegen von Projekten, Backen von Maps und Exportieren von Texturen schneller als die hier installierte Web-Edition. Diese Note gilt für die Web-Edition. Die Mac-App haben wir für den Vergleich mit Painter verwendet."
+      "h": "d820d589e037",
+      "t": "Für anspruchsvolle Aufgaben auf einem Mac **laden Sie TextureCrafts eigene Mac-App herunter**. Projekt anlegen und exportieren dauerte in der hier installierten Web-Edition etwa zehnmal so lange, und das Backen war auch langsamer. Diese Note gilt für die Web-Edition. Die Mac-App haben wir für den Vergleich mit Painter verwendet."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

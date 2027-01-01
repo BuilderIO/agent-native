@@ -381,8 +381,8 @@
       "t": "Forme STEP, sans esquisses"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "a3a0a614b6f3",
-      "t": "Si vous avez besoin d’un solide, **vérifiez l’import IGES**. Nos pièces sont arrivées comme des surfaces et le sont restées après l’enregistrement. La plupart des fichiers ont conservé leur forme dans FreeCAD, mais nous n’avons pas vérifié ce qui repart vers SOLIDWORKS."
+      "h": "487b4049bea2",
+      "t": "Si vous avez besoin d’un solide, **vérifiez l’import IGES**. Nos pièces IGES sont arrivées comme des surfaces et le sont restées après l’enregistrement. La plupart de nos fichiers CAO et de maillage ont conservé leur forme dans FreeCAD, mais nous n’avons pas vérifié ce qui repart vers SOLIDWORKS."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

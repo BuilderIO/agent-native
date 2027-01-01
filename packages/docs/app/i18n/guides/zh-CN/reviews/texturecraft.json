@@ -109,8 +109,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
     },
     "rev:texturecraft:perf": {
-      "h": "b9ec4776da1a",
-      "t": "在 Mac 上做重活，请**下载 TextureCraft 自己的 Mac 应用**。它创建项目、烘焙贴图和导出纹理都比你在这里安装的网页版快。这个等级针对网页版。我们和 Painter 的对比用了 Mac 应用。"
+      "h": "d820d589e037",
+      "t": "在 Mac 上做重活，请**下载 TextureCraft 自己的 Mac 应用**。在这里安装的网页版创建项目和导出大约慢了十倍，烘焙也更慢。这个等级针对网页版。我们和 Painter 的对比用了 Mac 应用。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

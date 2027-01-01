@@ -309,8 +309,8 @@
       "t": "Behält GridCraft die Makros in meiner Datei?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "db8fec9bd3fb",
-      "t": "Der Web-Editor speicherte unseren Rechner als .xlsx-Datei **ohne seine Makros**.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, lehnte eine geschützte Tabelle aber ab. Wir haben die gespeicherten Makros nicht in Excel ausgeführt, prüfen Sie Ihre also dort, bevor Sie sich darauf verlassen."
+      "h": "d17f5bb5d567",
+      "t": "Der Web-Editor speicherte unseren Rechner als .xlsx-Datei **ohne seine Makros**.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, lehnte eine geschützte Tabelle aber ab. Wir haben das Desktop-Fenster nicht geprüft und die gespeicherten Makros nicht in Excel ausgeführt. Prüfen Sie Ihre also dort, bevor Sie sich darauf verlassen."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",

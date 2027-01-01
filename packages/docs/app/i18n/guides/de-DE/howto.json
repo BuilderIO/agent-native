@@ -141,7 +141,7 @@
   "combine": "PDFs zusammenführen und Seiten neu anordnen",
   "deletePage": {
     "title": "Eine Seite aus einer PDF-Datei löschen",
-    "description": "Entferne in PdfCraft eine Seite und speichere eine kürzere Kopie. Das Original bleibt unverändert.",
+    "description": "Lösche auf einem Mac eine Seite in der Vorschau oder kostenlos in PdfCraft und behalte das Original-PDF.",
     "download": "Übungs-PDF mit fünf Seiten",
     "step1": {
       "heading": "1. Nur die gewünschte Seite auswählen",
@@ -166,11 +166,13 @@
       "heading": "4. Beide Dateien erneut öffnen",
       "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
       "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
-    }
+    },
+    "preview": "Auf einem Mac kannst du eine Seite in der Vorschau löschen. Wähle **Ablage → Duplizieren**, damit du das Original behältst, dann **Darstellung → Miniaturen**. Wähle die Seite, drücke **Entf** und speichere die Kopie. Alle Notizen auf dieser Seite gehen mit ihr verloren.",
+    "previewLink": "PDF-Seiten in der Vorschau auf dem Mac hinzufügen, löschen oder verschieben"
   },
   "fillForm": {
     "title": "Ein PDF-Formular ausfüllen und die Antworten speichern",
-    "description": "Fülle ein interaktives PDF in PdfCraft aus und prüfe die gespeicherte Kopie in der Vorschau auf deinem Mac.",
+    "description": "Fülle auf einem Mac ein PDF-Formular in der Vorschau aus oder kostenlos in PdfCraft und prüfe dann, ob deine Antworten gespeichert wurden.",
     "download": "Leerer Antrag für eine Wandergenehmigung",
     "step1": {
       "heading": "1. Formular öffnen",
@@ -198,11 +200,13 @@
       "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
       "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
       "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
-    }
+    },
+    "preview": "Auf einem Mac kannst du ein Formular in der Vorschau ausfüllen. Wähle **Ablage → Duplizieren**, damit du eine leere Kopie behältst, dann klicke in ein Feld und tippe. Wenn du nicht tippen kannst, klicke auf **Werkzeugleiste zum Ausfüllen von Formularen einblenden** und füge ein Textfeld hinzu. Speichere die Kopie, wenn du fertig bist.",
+    "previewLink": "PDF-Formulare in der Vorschau auf dem Mac ausfüllen und unterschreiben"
   },
   "combinePdfs": {
     "title": "PDFs zusammenführen und die Seitenfolge ändern",
-    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien auf deinem Computer zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
+    "description": "Führe auf einem Mac PDFs in der Vorschau zusammen oder kostenlos in PdfCraft auf jedem Computer. Korrigiere dann die Seitenreihenfolge, auch bei einem beidseitigen Scan.",
     "step1": {
       "heading": "1. Dateien zusammenführen",
       "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
@@ -233,10 +237,11 @@
     },
     "method": "So haben wir getestet",
     "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
-    "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
+    "preview": "Auf einem Mac kannst du PDFs in der Vorschau zusammenführen. Öffne die erste und wähle **Ablage → Duplizieren**, damit du das Original behältst, weil die Vorschau Änderungen automatisch speichert. Dann wähle **Darstellung → Miniaturen**, ziehe die übrigen PDFs aus dem Finder in die Seitenleiste und bringe die Seiten in die richtige Reihenfolge. Speichere die Kopie und öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
+    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können.",
+    "pdfcraft": "Unter Windows oder Linux oder mit einem beidseitigen Scan folge unten den Schritten in PdfCraft. Es ist ein kostenloser, quelloffener PDF-Editor, und deine Dateien bleiben auf deinem Computer."
   },
   "mermaidDrawing": {
     "title": "So bearbeitest du ein Mermaid-Flussdiagramm in Excalidraw",
@@ -690,5 +695,6 @@
     "mac": "Separat testeten wir auf einem Mac draw.io 32.8.8, installiert über Agent-Native 0.2.2490.",
     "result": "Wir verschoben in einer .vsdx-Datei ein Kästchen mit fünf Linien, speicherten eine .drawio-Kopie und öffneten sie erneut. Alle fünf Linien blieben beidseitig verbunden, doch das Kästchen lag in der nächsten Bahn und ein kleines Symbol darunter blieb zurück.",
     "import": "Diagramm in draw.io importieren"
-  }
+  },
+  "pdfcraft": "Unter Windows oder Linux oder wenn du lieber eine quelloffene App verwenden möchtest, folge unten den Schritten in PdfCraft. Es ist kostenlos."
 }

@@ -61,8 +61,8 @@
       "t": "**Crea varios tamaños a partir de un mismo diseño.** Una hoja de cálculo puede controlar el grosor de una pieza y mantener en su sitio el rebaje y los orificios roscados."
     },
     "rev:freecad:v.good[1]": {
-      "h": "9cdb434f15b5",
-      "t": "**Muestra cómo encajan las piezas.** Puedes guardar una vista explosionada y volver a usarla después de reabrir el ensamblaje. Teníamos abiertos ambos documentos fuente."
+      "h": "fe53b67a2d8b",
+      "t": "**Muestra cómo encajan las piezas.** Puedes guardar una vista explosionada y volver a usarla después de reabrir el ensamblaje."
     },
     "rev:freecad:v.good[2]": {
       "h": "b0b446dc1bf4",

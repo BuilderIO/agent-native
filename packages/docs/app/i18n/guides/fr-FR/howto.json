@@ -141,7 +141,7 @@
   "combine": "Fusionner des PDF et réorganiser les pages",
   "deletePage": {
     "title": "Comment supprimer une page d’un PDF",
-    "description": "Retirez une page dans PdfCraft et enregistrez une copie plus courte sans modifier l’original.",
+    "description": "Supprimez une page dans Aperçu sur Mac, ou gratuitement dans PdfCraft, et conservez le PDF original.",
     "download": "PDF d’exercice de cinq pages",
     "step1": {
       "heading": "1. Sélectionnez uniquement la page à retirer",
@@ -166,11 +166,13 @@
       "heading": "4. Rouvrez les deux fichiers",
       "caption": "La copie compte quatre pages et l’original en garde cinq.",
       "text1": "Rouvrez la copie et vérifiez les deux pages qui entouraient la page supprimée. Dans l’exemple, **Notes** suit **Route Map**. Vérifiez que la page supprimée figure toujours dans l’original."
-    }
+    },
+    "preview": "Sur Mac, vous pouvez supprimer une page dans Aperçu. Choisissez **Fichier → Dupliquer** pour conserver l’original, puis **Présentation → Vignettes**. Sélectionnez la page, appuyez sur **Suppr** et enregistrez la copie. Toutes les notes sur cette page disparaissent avec elle.",
+    "previewLink": "Ajouter, supprimer ou déplacer des pages PDF dans Aperçu sur Mac"
   },
   "fillForm": {
     "title": "Comment remplir un formulaire PDF et enregistrer vos réponses",
-    "description": "Remplissez un PDF interactif dans PdfCraft et vérifiez la copie enregistrée dans Aperçu sur votre Mac.",
+    "description": "Remplissez un formulaire PDF dans Aperçu sur Mac, ou gratuitement dans PdfCraft, puis vérifiez que vos réponses ont été enregistrées.",
     "download": "Demande de permis de randonnée vierge",
     "step1": {
       "heading": "1. Ouvrez votre formulaire",
@@ -198,11 +200,13 @@
       "caption": "Vérifiez les quatre réponses et les trois cases dans Aperçu.",
       "text1": "Ouvrez Aperçu sur votre Mac, appuyez sur **Command+O**, sélectionnez la copie et cliquez sur **Open**.",
       "text2": "Lisez chaque réponse en entier et vérifiez la date et les coches. Complétez les éléments manquants dans PdfCraft avant l’envoi."
-    }
+    },
+    "preview": "Sur Mac, vous pouvez remplir un formulaire dans Aperçu. Choisissez **Fichier → Dupliquer** pour conserver une copie vierge, puis cliquez sur un champ et saisissez votre texte. Si vous ne pouvez pas saisir de texte, cliquez sur **Afficher la barre d’outils de remplissage de formulaire** et ajoutez une zone de texte. Enregistrez la copie lorsque vous avez terminé.",
+    "previewLink": "Remplir et signer des formulaires PDF dans Aperçu sur Mac"
   },
   "combinePdfs": {
     "title": "Comment fusionner des PDF et changer l’ordre des pages",
-    "description": "PdfCraft est un éditeur de PDF libre et gratuit. Il permet de fusionner des fichiers et de réorganiser les pages numérisées sur votre ordinateur sans les envoyer en ligne.",
+    "description": "Combinez des PDF dans Aperçu sur Mac, ou gratuitement dans PdfCraft sur n’importe quel ordinateur. Corrigez ensuite l’ordre des pages, même pour une numérisation recto verso.",
     "step1": {
       "heading": "1. Fusionnez les fichiers",
       "caption": "Une couverture, un plan et des adresses de cafés forment un guide de promenade.",
@@ -233,10 +237,11 @@
     },
     "method": "Notre méthode",
     "testing": "Sur Mac avec PdfCraft 0.23.2, nous avons fusionné trois PDF de deux pages, déplacé la page 6 en deuxième position et rouvert le fichier pour vérifier l’ordre. Pour le recto verso, **Save pages** et **Save as** ont conservé les trois paires dans l’ordre.",
-    "preview": "Sur Mac, ouvrez le premier PDF dans Aperçu. Choisissez **File → Duplicate** pour conserver l’original, puis **View → Thumbnails**. Faites glisser les autres PDF du Finder vers la barre latérale, réorganisez les pages et enregistrez la copie. Rouvrez-la pour vérifier l’ordre.",
+    "preview": "Sur Mac, vous pouvez combiner des PDF dans Aperçu. Ouvrez le premier et choisissez **Fichier → Dupliquer** pour conserver l’original, car Aperçu enregistre les modifications automatiquement. Choisissez ensuite **Présentation → Vignettes**, faites glisser les autres PDF du Finder vers la barre latérale et mettez les pages dans l’ordre. Enregistrez la copie et rouvrez-la pour vérifier.",
     "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
     "optional": "4. Personnaliser PdfCraft",
-    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle."
+    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle.",
+    "pdfcraft": "Sous Windows ou Linux, ou avec une numérisation recto verso, suivez les étapes ci-dessous dans PdfCraft. C’est un éditeur de PDF libre et gratuit, et vos fichiers restent sur votre ordinateur."
   },
   "mermaidDrawing": {
     "title": "Comment modifier un logigramme Mermaid dans Excalidraw",
@@ -690,5 +695,6 @@
     "mac": "Sur Mac, nous avons aussi testé draw.io 32.8.8 installé via Agent-Native 0.2.2490.",
     "result": "Nous avons déplacé un bloc relié à cinq traits dans un .vsdx, enregistré une copie .drawio et rouvert celle-ci. Les cinq traits restaient attachés aux deux bouts, mais le bloc était dans le couloir voisin et une petite icône dessous n’avait pas bougé.",
     "import": "Importer un diagramme dans draw.io"
-  }
+  },
+  "pdfcraft": "Sous Windows ou Linux, ou si vous préférez utiliser une application libre, suivez les étapes ci-dessous dans PdfCraft. Elle est gratuite."
 }

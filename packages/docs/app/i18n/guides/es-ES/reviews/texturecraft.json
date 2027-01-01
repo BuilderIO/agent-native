@@ -109,8 +109,8 @@
       "t": "La cámara en gris en el modo de horneado de TextureCraft, con una lista de mapas para hornear a la izquierda"
     },
     "rev:texturecraft:perf": {
-      "h": "b9ec4776da1a",
-      "t": "Para trabajos pesados en un Mac, **descarga la propia app para Mac de TextureCraft**. Era más rápida al crear proyectos, hornear mapas y exportar texturas que la edición web que instalas aquí. Esta nota cubre la edición web. Usamos la app de Mac para la comparación con Painter."
+      "h": "d820d589e037",
+      "t": "Para trabajos pesados en un Mac, **descarga la propia app para Mac de TextureCraft**. Crear un proyecto y exportar tardó más o menos diez veces más en la edición web que instalas aquí, y hornear también fue más lento. Esta nota cubre la edición web. Usamos la app para Mac en la comparación con Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

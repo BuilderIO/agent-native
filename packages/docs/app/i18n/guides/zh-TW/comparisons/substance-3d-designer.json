@@ -189,8 +189,8 @@
       "t": "即使能在 MaterialCraft 中開啟的 Designer 專案，在存回時也可能遺失你的編輯並封鎖連接。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "e758a21bab7c",
-      "t": "**快速找到區塊。** 按空白鍵搜尋區塊，連接它，然後在右側面板裡調整。"
+      "h": "6ab6543640dd",
+      "t": "**快速找到區塊。** MaterialCraft 的指南說，你可以按空白鍵搜尋區塊，連接它，然後在右側面板裡調整。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
       "h": "583646539698",

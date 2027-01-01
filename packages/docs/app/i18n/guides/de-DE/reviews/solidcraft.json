@@ -599,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "Die Quellen für Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. SolidCrafts Bugtracker zählt nicht dazu."
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "Native Teile öffneten sich nicht"
     }
   }
 }

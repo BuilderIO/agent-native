@@ -29,8 +29,8 @@
       "t": "Para uma parede simples ou uma superfície pintada, o MaterialCraft dá conta do trabalho todo. Você pode criar o padrão, vê-lo em um modelo, ajustá-lo com controles deslizantes e salvar as imagens necessárias para um jogo ou app 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "d218eb464a50",
-      "t": "**Confira o render antes de se comprometer** com um padrão da biblioteca. O Dirt 4 pode parecer bom numa prévia pequena e falhar numa resolução maior."
+      "h": "8355ed6abf90",
+      "t": "**Confira o render antes de se decidir** por um padrão da biblioteca. Alguns falharam ao serem renderizados, incluindo o Dirt 4. Um usuário conseguiu fazê-lo funcionar num tamanho menor."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",

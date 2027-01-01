@@ -189,8 +189,8 @@
       "t": "MaterialCraft で開く Designer プロジェクトでも、戻す途中で編集やブロック接続が失われることがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "e758a21bab7c",
-      "t": "**ブロックを素早く見つけます。** スペースバーを押してブロックを検索し、つないで、右側のパネルで調整します。"
+      "h": "6ab6543640dd",
+      "t": "**ブロックを素早く見つけます。** MaterialCraft のガイドによると、スペースバーを押してブロックを検索し、つないで、右側のパネルで調整できます。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
       "h": "583646539698",

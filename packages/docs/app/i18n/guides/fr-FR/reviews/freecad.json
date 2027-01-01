@@ -61,8 +61,8 @@
       "t": "**Créez plusieurs tailles à partir d’une seule conception.** Un tableur peut contrôler l’épaisseur d’une pièce tout en préservant son évidement et ses trous filetés."
     },
     "rev:freecad:v.good[1]": {
-      "h": "9cdb434f15b5",
-      "t": "**Montrez comment les pièces s’emboîtent.** Vous pouvez enregistrer une vue éclatée et la réutiliser après avoir rouvert l’assemblage. Nous avions les deux documents source ouverts."
+      "h": "fe53b67a2d8b",
+      "t": "**Montrez comment les pièces s’emboîtent.** Vous pouvez enregistrer une vue éclatée et la réutiliser après avoir rouvert l’assemblage."
     },
     "rev:freecad:v.good[2]": {
       "h": "b0b446dc1bf4",

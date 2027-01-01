@@ -599,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 기재되어 있습니다. SolidCraft의 버그 추적기는 포함하지 않았습니다."
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "네이티브 부품이 열리지 않았습니다"
     }
   }
 }

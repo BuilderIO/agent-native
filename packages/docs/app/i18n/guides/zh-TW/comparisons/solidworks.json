@@ -381,8 +381,8 @@
       "t": "STEP 形狀，沒有草圖"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "a3a0a614b6f3",
-      "t": "如果需要實體，請**檢查 IGES 匯入**。我們的零件進來時是曲面，儲存後依然如此。大多數檔案在 FreeCAD 中保留了形狀，但我們還沒檢查哪些內容能傳回 SOLIDWORKS。"
+      "h": "487b4049bea2",
+      "t": "如果需要實體，請**檢查 IGES 匯入**。我們的 IGES 零件進來時是曲面，儲存後依然如此。大多數 CAD 和網格檔案在 FreeCAD 中保留了形狀，但我們還沒檢查哪些內容能傳回 SOLIDWORKS。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

@@ -599,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "As fontes de feedback dos usuários de cada app estão listadas nos respectivos relatórios. O rastreador de bugs do SolidCraft não conta."
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "As peças nativas não abriram"
     }
   }
 }

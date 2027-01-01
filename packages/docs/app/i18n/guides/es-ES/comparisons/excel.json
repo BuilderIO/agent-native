@@ -309,8 +309,8 @@
       "t": "¿GridCraft conservará las macros de mi archivo?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "db8fec9bd3fb",
-      "t": "El editor web guardó nuestra calculadora como un archivo .xlsx **sin sus macros**.\n\nLa herramienta de línea de comandos conservó las macros en los archivos que pudimos editar pero rechazó una hoja protegida. No hemos ejecutado las macros guardadas en Excel, así que prueba las tuyas allí antes de fiarte de ellas."
+      "h": "d17f5bb5d567",
+      "t": "El editor web guardó nuestra calculadora como un archivo .xlsx **sin sus macros**.\n\nLa herramienta de línea de comandos conservó las macros en los archivos que pudimos editar, pero rechazó una hoja protegida. No hemos comprobado la ventana de escritorio ni ejecutado las macros guardadas en Excel, así que prueba las tuyas allí antes de depender de ellas."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",

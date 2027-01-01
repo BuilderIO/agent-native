@@ -141,7 +141,7 @@
   "combine": "合併 PDF 並調整頁面順序",
   "deletePage": {
     "title": "如何刪除 PDF 中的一頁",
-    "description": "在 PdfCraft 中刪除一頁並另存副本，保留原始檔案。",
+    "description": "在 Mac 的「預覽程式」中刪除一頁，或免費使用 PdfCraft，並保留原始 PDF。",
     "download": "五頁練習用 PDF",
     "step1": {
       "heading": "1. 只選取要刪除的頁面",
@@ -166,11 +166,13 @@
       "heading": "4. 重新開啟兩個檔案",
       "caption": "副本有四頁，原始檔仍有五頁。",
       "text1": "重新開啟副本，檢查刪除位置前後的頁面。範例中 **Route Map** 後面是 **Notes**。開啟原始檔，確認刪掉的頁面仍在其中。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中刪頁。先選擇 **檔案 → 複製**，這樣能保留原始檔，再選擇 **顯示方式 → 縮覽圖**。選取該頁，按 **Delete** 鍵並儲存副本。該頁上的任何註解也會一併消失。",
+    "previewLink": "在 Mac 的「預覽程式」中新增、刪除或移動 PDF 頁面"
   },
   "fillForm": {
     "title": "如何填寫 PDF 表單並儲存答案",
-    "description": "使用 PdfCraft 填寫互動式 PDF，再使用 Mac 上的「預覽程式」檢查儲存的副本。",
+    "description": "在 Mac 的「預覽程式」中填寫 PDF 表單，或免費使用 PdfCraft，然後確認你的答案已儲存。",
     "download": "空白健行許可申請表",
     "step1": {
       "heading": "1. 開啟表單",
@@ -198,11 +200,13 @@
       "caption": "在「預覽程式」檢查四個答案和三個註記框。",
       "text1": "在 Mac 上開啟「預覽程式」，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
       "text2": "逐項讀完答案，核對日期和每個勾號。若有遺漏，請在送出前回到 PdfCraft 補齊。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中填寫表單。先選擇 **檔案 → 複製**，這樣能留一份空白副本，再點選某個欄位並輸入。如果無法輸入，請點選 **顯示表單填寫工具列** 並新增文字方塊。完成後儲存副本。",
+    "previewLink": "在 Mac 的「預覽程式」中填寫並簽署 PDF 表單"
   },
   "combinePdfs": {
     "title": "如何合併 PDF 並調整頁面順序",
-    "description": "PdfCraft 是免費的開放原始碼 PDF 編輯器。你可以直接在電腦上合併檔案、調整掃描頁面的順序，不必上傳檔案。",
+    "description": "在 Mac 的「預覽程式」中合併 PDF，或在任何電腦上免費使用 PdfCraft。然後修正頁序，雙面掃描也不例外。",
     "step1": {
       "heading": "1. 合併檔案",
       "caption": "將封面、地圖和咖啡館推薦合成一本散步指南。",
@@ -233,10 +237,11 @@
     },
     "method": "測試方式",
     "testing": "我們在 Mac 上用 PdfCraft 0.23.2 合併三份各有兩頁的 PDF，將第 6 頁移到第二個位置，再重新開啟檔案確認順序。雙面掃描時，**Save pages** 和 **Save as** 都保留了三組正反面的正確順序。",
-    "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
+    "preview": "在 Mac 上，你可以在「預覽程式」中合併 PDF。開啟第一份檔案，因為「預覽程式」會自動儲存變更，請選擇 **檔案 → 複製** 以保留原始檔。然後選擇 **顯示方式 → 縮覽圖**，從 Finder 將其他 PDF 拖到側邊欄並排好頁序。儲存副本並重新開啟確認。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
+    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。",
+    "pdfcraft": "在 Windows 或 Linux 上，或處理雙面掃描時，請按下面步驟使用 PdfCraft。它是免費的開放原始碼 PDF 編輯器，檔案會留在你的電腦上。"
   },
   "mermaidDrawing": {
     "title": "如何在 Excalidraw 中編輯 Mermaid 流程圖",
@@ -690,5 +695,6 @@
     "mac": "我們也在 Mac 上另外測試了透過 Agent-Native 0.2.2490 安裝的 draw.io 32.8.8。",
     "result": "我們在 .vsdx 移動一個接了五條線的方框，儲存為 .drawio 副本後重新開啟。五條線的兩端仍然相連，但方框移到隔壁泳道，下方的小圖示留在原位。",
     "import": "將圖表匯入 draw.io"
-  }
+  },
+  "pdfcraft": "在 Windows 或 Linux 上，或者如果你想使用開放原始碼應用程式，請按下面步驟使用 PdfCraft。它是免費的。"
 }

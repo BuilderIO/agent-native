@@ -109,8 +109,8 @@
       "t": "A câmera em cinza no modo de baking do TextureCraft, com uma lista de mapas para gerar à esquerda"
     },
     "rev:texturecraft:perf": {
-      "h": "b9ec4776da1a",
-      "t": "Para trabalhos pesados num Mac, **baixe o próprio app para Mac do TextureCraft**. Ele foi mais rápido a criar projetos, gerar mapas e exportar texturas do que a edição web instalada aqui. Esta nota abrange a edição web. Usamos o app para Mac na comparação com o Painter."
+      "h": "d820d589e037",
+      "t": "Para trabalhos pesados num Mac, **baixe o próprio app para Mac do TextureCraft**. Criar um projeto e exportar levou cerca de dez vezes mais tempo na edição web instalada aqui, e o bake também foi mais lento. Esta nota abrange a edição web. Usamos o app para Mac na comparação com o Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

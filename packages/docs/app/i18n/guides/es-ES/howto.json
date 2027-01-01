@@ -141,7 +141,7 @@
   "combine": "Combinar PDF y reordenar páginas",
   "deletePage": {
     "title": "Cómo eliminar una página de un PDF",
-    "description": "Quita una página en PdfCraft y guarda una copia más corta sin cambiar el original.",
+    "description": "Elimina una página en Vista Previa en un Mac, o gratis en PdfCraft, y conserva el PDF original.",
     "download": "PDF de práctica de cinco páginas",
     "step1": {
       "heading": "1. Selecciona solo la página que quieras quitar",
@@ -166,11 +166,13 @@
       "heading": "4. Vuelve a abrir ambos archivos",
       "caption": "La copia tiene cuatro páginas y el original conserva las cinco.",
       "text1": "Abre la copia y revisa las páginas anterior y posterior a la eliminada. En el ejemplo, **Notes** sigue a **Route Map**. Abre el original y comprueba que conserve la página eliminada."
-    }
+    },
+    "preview": "En un Mac puedes eliminar una página en Vista Previa. Elige **Archivo → Duplicar** para conservar el original y luego **Visualización → Miniaturas**. Selecciona la página, pulsa **Supr** y guarda la copia. Todas las notas de esa página desaparecen con ella.",
+    "previewLink": "Añadir, eliminar o mover páginas PDF en Vista Previa en Mac"
   },
   "fillForm": {
     "title": "Cómo rellenar un formulario PDF y guardar tus respuestas",
-    "description": "Rellena un PDF interactivo en PdfCraft y revisa la copia guardada en Vista Previa en tu Mac.",
+    "description": "Rellena un formulario PDF en Vista Previa en un Mac, o gratis en PdfCraft, y luego comprueba que tus respuestas se guardaron.",
     "download": "Solicitud de permiso de senderismo en blanco",
     "step1": {
       "heading": "1. Abre el formulario",
@@ -198,11 +200,13 @@
       "caption": "Revisa las cuatro respuestas y las tres casillas en Vista Previa.",
       "text1": "Abre Vista Previa en tu Mac, pulsa **Command+O**, selecciona la copia y pulsa **Open**.",
       "text2": "Lee cada respuesta hasta el final y comprueba la fecha y todas las marcas. Si falta algo, corrígelo en PdfCraft antes de enviar el formulario."
-    }
+    },
+    "preview": "En un Mac puedes rellenar un formulario en Vista Previa. Elige **Archivo → Duplicar** para conservar una copia en blanco, luego haz clic en un campo y escribe. Si no puedes escribir, haz clic en **Mostrar barra de herramientas de rellenar formularios** y añade un cuadro de texto. Guarda la copia cuando termines.",
+    "previewLink": "Rellenar y firmar formularios PDF en Vista Previa en Mac"
   },
   "combinePdfs": {
     "title": "Cómo combinar PDF y cambiar el orden de las páginas",
-    "description": "PdfCraft es un editor de PDF gratuito y de código abierto. Permite combinar archivos y reordenar páginas escaneadas en tu equipo sin subirlas a internet.",
+    "description": "Combina PDF en Vista Previa en un Mac, o gratis en PdfCraft en cualquier ordenador. Después corrige el orden de las páginas, incluso en un escaneo a dos caras.",
     "step1": {
       "heading": "1. Combina los archivos",
       "caption": "Una portada, un mapa y varias recomendaciones de cafeterías forman una guía para recorrer la ciudad a pie.",
@@ -233,10 +237,11 @@
     },
     "method": "Cómo lo probamos",
     "testing": "En un Mac con PdfCraft 0.23.2 combinamos tres PDF de dos páginas, movimos la página 6 al segundo lugar y volvimos a abrir el archivo para comprobar el orden. Con el escaneo a doble cara, tanto **Save pages** como **Save as** conservaron los tres pares en orden.",
-    "preview": "En el Mac, abre el primer PDF en Vista Previa. Elige **File → Duplicate** para conservar el original y luego **View → Thumbnails**. Arrastra los demás PDF desde Finder a la barra lateral, ordena las páginas y guarda la copia. Vuelve a abrirla y comprueba el orden.",
+    "preview": "En un Mac puedes combinar PDF en Vista Previa. Abre el primero y elige **Archivo → Duplicar** para conservar el original, porque Vista Previa guarda los cambios automáticamente. Luego elige **Visualización → Miniaturas**, arrastra los demás PDF desde Finder a la barra lateral y pon las páginas en orden. Guarda la copia y vuelve a abrirla para comprobarla.",
     "previewLink": "Combinar PDF en Vista Previa en el Mac",
     "optional": "4. Personaliza PdfCraft",
-    "prompt": "Si los archivos de anversos y reversos tienen distinto número de páginas, permite hacer clic en el aviso para ver cada página sin pareja a tamaño completo."
+    "prompt": "Si los archivos de anversos y reversos tienen distinto número de páginas, permite hacer clic en el aviso para ver cada página sin pareja a tamaño completo.",
+    "pdfcraft": "En Windows o Linux, o con un escaneo a dos caras, sigue los pasos siguientes en PdfCraft. Es un editor de PDF gratuito y de código abierto, y tus archivos se quedan en tu ordenador."
   },
   "mermaidDrawing": {
     "title": "Cómo editar un diagrama de flujo de Mermaid en Excalidraw",
@@ -690,5 +695,6 @@
     "mac": "También probamos draw.io 32.8.8 instalado con Agent-Native 0.2.2490 en un Mac.",
     "result": "Movimos un recuadro con cinco líneas en un .vsdx, guardamos una copia .drawio y la volvimos a abrir. Las cinco seguían unidas por ambos extremos, pero el recuadro pasó al carril contiguo y un pequeño icono debajo se quedó atrás.",
     "import": "Importar un diagrama en draw.io"
-  }
+  },
+  "pdfcraft": "En Windows o Linux, o si prefieres usar una app de código abierto, sigue los pasos siguientes en PdfCraft. Es gratis."
 }

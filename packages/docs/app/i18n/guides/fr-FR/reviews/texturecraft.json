@@ -109,8 +109,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "b9ec4776da1a",
-      "t": "Pour les tâches lourdes sur Mac, **téléchargez l’application Mac propre de TextureCraft**. Elle était plus rapide pour créer des projets, précalculer des maps et exporter des textures que l’édition web installée ici. Cette note concerne l’édition web. Nous avons utilisé l’application Mac pour la comparaison avec Painter."
+      "h": "d820d589e037",
+      "t": "Pour les tâches lourdes sur Mac, **téléchargez l’application Mac propre de TextureCraft**. La création d’un projet et l’exportation ont pris environ dix fois plus de temps dans l’édition web installée ici, et le précalcul a aussi été plus lent. Cette note concerne l’édition web. Nous avons utilisé l’application Mac pour la comparaison avec Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

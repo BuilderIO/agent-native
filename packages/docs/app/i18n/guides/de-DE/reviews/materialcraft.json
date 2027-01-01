@@ -29,8 +29,8 @@
       "t": "Für eine einfache Wand oder eine lackierte Oberfläche deckt MaterialCraft den gesamten Arbeitsablauf ab. Sie können das Muster erstellen, es auf einem Modell ansehen, mit Schiebereglern anpassen und die Bilder speichern, die ein Spiel oder eine 3D-App benötigt."
     },
     "rev:materialcraft:snag": {
-      "h": "d218eb464a50",
-      "t": "**Prüfen Sie das Rendering, bevor Sie sich auf ein Bibliotheksmuster festlegen.** Dirt 4 kann in kleiner Vorschau gut aussehen und bei höherer Auflösung fehlschlagen."
+      "h": "8355ed6abf90",
+      "t": "**Prüfen Sie das Rendering, bevor Sie sich festlegen** auf ein Bibliotheksmuster. Einige schlugen fehl, als wir sie gerendert haben, darunter Dirt 4. Ein Benutzer brachte es bei kleinerer Größe zum Laufen."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
