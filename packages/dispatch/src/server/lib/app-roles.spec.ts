@@ -35,6 +35,7 @@ vi.mock("@agent-native/core/server", () => ({
 
 import { ForbiddenError } from "@agent-native/core/sharing";
 
+import { invalidateMemberOrgCaches } from "../../../../core/src/org/request-org-cache.js";
 import {
   authorizeDispatchAdmin,
   authorizeOrgOwnerOrAdmin,
@@ -49,6 +50,7 @@ const context = {
 describe("authorizeDispatchAdmin", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invalidateMemberOrgCaches();
     mocks.roles = [];
     mocks.orgRole = "member";
     mocks.member = true;
@@ -171,6 +173,7 @@ describe("authorizeDispatchAdmin", () => {
 describe("authorizeOrgOwnerOrAdmin", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invalidateMemberOrgCaches();
     mocks.isStandaloneDispatchRuntime.mockReturnValue(false);
   });
 
