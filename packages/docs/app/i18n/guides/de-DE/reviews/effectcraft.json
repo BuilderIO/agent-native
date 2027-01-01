@@ -5,8 +5,8 @@
       "t": "EffectCraft im Test: Eine kostenlose After-Effects-Alternative 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Version getestet, die Sie hier installieren (0.26.0 für das Web), sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
+      "h": "aad728ff814c",
+      "t": "Dezember 2026 · Webeditor und Mac-Kommandozeile"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Version, die Sie hier installieren, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
+      "h": "46ff3eea6364",
+      "t": "**Testen Sie zuerst einen kurzen Export.** Im Webeditor kann der MP4-Export auf dem Mac fehlschlagen."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**Ihre After-Effects-Arbeit wechselt nicht sauber.** Das erneute Verknüpfen von Material und das Speichern ließ in unseren Projekten entweder Videoebenen fallen oder hinterließ Farbbalken zurück in After Effects, und After-Effects-Plugins und .ffx-Presets funktionieren nicht."
+      "h": "363e6299f6c6",
+      "t": "**Ihre After-Effects-Arbeit wechselt nicht sauber.** Nach dem erneuten Verknüpfen kann das Video beim Speichern verloren gehen. Auch After Effects-Plug-ins und .ffx-Vorgaben funktionieren nicht."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "Kann EffectCraft Projekte mit After Effects austauschen?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**Wenn After Effects Farbbalken zeigt, kann es helfen, die Clips in denselben Ordner wie das Projekt zu legen.** Das brachte in dem einen von uns ausprobierten Projekt das Video zurück.\n\nArial-Titel können in EffectCraft etwas breiter aussehen als in After Effects, aber die gespeicherten Dateien behielten Arial."
+      "h": "6e17f508dbf6",
+      "t": "**Wenn After Effects Farbbalken zeigt, kann es helfen, die Clips in denselben Ordner wie das Projekt zu legen.**\n\nArial-Titel können in EffectCraft etwas breiter aussehen als in After Effects, aber die gespeicherten Dateien behielten Arial."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "Das erneute Verknüpfen fehlender Clips und Speichern brach das Video in allen 20 unserer Projekte; fehlende Clips bei einer reinen Titelbearbeitung in Ruhe zu lassen, erhielt das Video unversehrt."
+      "h": "dfe09ac6837b",
+      "t": "Wenn Sie einen Titel ändern, lassen Sie fehlende Clips in Ruhe und speichern Sie eine Kopie. Nach erneuter Verknüpfung vor dem Speichern war das Video in allen Projekten defekt."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "0 von 20 intakt"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "Fehlende Clips müssen vor dem Speichern erneut ausgewählt werden. **Acht unserer 20 Projekte verloren beim Speichern Videoebenen.**"
+      "h": "6bc2aee001da",
+      "t": "**Acht unserer 20 Projekte verloren beim Speichern Videoebenen.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "In keinem der 12 Projekte war das Video zu sehen"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "In den 12 Projekten, deren Videoebenen erhalten blieben, zeigte After Effects **Farbbalken statt des Videos**."
+      "h": "a1db8f05d85f",
+      "t": "After Effects zeigte **Farbbalken statt des Videos**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "Können Sie ein Projekt zurück an After Effects senden?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**Nicht sicher, wenn sie Video enthält.** Das erneute Verbinden fehlender Clips und das Speichern ließ in unseren Projekten entweder Videoebenen fallen oder ließ After Effects Farbbalken anzeigen."
+      "h": "f082a281d5b3",
+      "t": "**Nicht sicher, wenn sie Video enthält.** Wenn Sie fehlende Clips neu verknüpfen und speichern, können Videoebenen verschwinden oder in After Effects Farbbalken erscheinen."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**Eine kleine Titeländerung ist sicherer.** Als wir nur einen Titel und einen Keyframe bearbeiteten und die fehlenden Clips in Ruhe ließen, zeigte After Effects weiterhin jedes Video."
+      "h": "ca8bca9a68a0",
+      "t": "**Nur den Titel ändern?** Lassen Sie fehlende Clips in Ruhe. Speichern Sie eine Kopie und öffnen Sie sie dort, wo After Effects das Material findet."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**EffectCraft führt vor dem Export auf, was die Kopie auslassen oder ändern wird.** Für diesen Film nannte es zwei Effekte und 12 Textebenen."
+      "h": "fecfc9f59575",
+      "t": "**EffectCraft führt vor dem Export auf, was die Kopie auslassen oder ändern wird.**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "Funktioniert EffectCraft im Browser?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**Ja, aber exportieren Sie zuerst einen kurzen Clip zur Probe.** In Chrome auf dem Mac gelang uns der Export als MP4 und ProRes, nachdem frühere MP4-Exporte fehlgeschlagen waren."
+      "h": "ac0b91ff1f58",
+      "t": "**Ja, aber exportieren Sie zuerst einen kurzen Clip zur Probe.** Scheitert der MP4-Export in Chrome auf dem Mac, kann ProRes helfen."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
+      "h": "a27aef6f878e",
+      "t": "Im Webeditor kann der MP4-Export auf dem Mac fehlschlagen. Wählen Sie auf dem Mac H.264 in der Renderliste und deaktivieren Sie das Zwischenspeichern von Frames im Leerlauf."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**Verwenden Sie für einen transparenten Titel das Mac-Befehlszeilentool.** Sein ProRes 4444-Export behielt den Hintergrund in dem von uns geprüften Frame transparent. Die Transparenz im Web-Editor haben wir nicht überprüft."
+      "h": "41040d96b735",
+      "t": "**Für einen transparenten Titel exportieren Sie mit dem Mac-Kommandozeilenprogramm in ProRes 4444.**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Version, die Sie hier installieren, haben wir dies nicht ausprobiert."
+      "h": "46686d563132",
+      "t": "Prüfen Sie den Titel vor der Abgabe über Ihrem Video. Ob die Transparenz im hier installierten Webeditor erhalten bleibt, ist ungeklärt."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

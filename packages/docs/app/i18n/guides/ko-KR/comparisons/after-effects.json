@@ -109,8 +109,8 @@
       "t": "EffectCraft는 타이틀, 모션 그래픽, 효과 장면을 위한 무료 오픈 소스 앱입니다. After Effects를 알고 있다면 **레이어, 키프레임, 그래프 편집기가 익숙하게 느껴질 거예요.**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**EffectCraft는 무료 앱 두 개 중 After Effects 프로젝트를 여는 유일한 앱입니다.** 누락된 클립을 다시 연결하고 저장하면 비디오 레이어가 빠지거나 색상 막대가 남아서, 완성된 샷은 여전히 After Effects에서 렌더링해야 합니다."
+      "h": "ac5ae1679ea3",
+      "t": "**EffectCraft는 무료 앱 두 개 중 After Effects 프로젝트를 여는 유일한 앱입니다.** 완성된 샷은 먼저 After Effects에서 렌더링하세요. EffectCraft에서 누락된 클립을 다시 연결하고 저장하면 영상이 손상될 수 있습니다."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft는 After Effects의 작업 방식과 가장 가까운 무료 대안이며, **고객 프로젝트를 마무리할 때보다 새 프로젝트를 시작할 때 적합합니다**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**타이틀을 다른 영상 위에 올릴 수 있습니다.** EffectCraft의 명령줄 도구로 투명 타이틀을 내보내 완성된 클립 위에 올릴 수 있었습니다."
+      "h": "21c4dcf3b1be",
+      "t": "**타이틀을 다른 영상 위에 올릴 수 있습니다.** Mac에서 명령줄로 투명한 제목을 ProRes 4444로 내보내세요."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**After Effects를 실행할 수 없는 환경에서도 사용할 수 있습니다.** 한 사용자는 macOS가 너무 오래되어 최신 버전의 After Effects를 실행할 수 없어 EffectCraft를 사용합니다."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**MP4의 경우 컴포지션을 렌더 대기열에 추가하세요.** 유휴 프레임 캐싱을 끈 상태에서 15 Mbps의 H.264를 선택했습니다. 300프레임 모두 디코딩되었습니다."
+      "h": "3bc2d597cbdf",
+      "t": "**먼저 짧은 MP4를 내보내 보세요.** Mac에서는 렌더링 대기열에서 H.264를 선택하고 유휴 시 프레임 캐싱을 꺼 보세요."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -261,8 +261,8 @@
       "t": "**After Effects 표현식은 다시 작성해야 합니다.** HyperFrames에서는 JavaScript로 모션을 제어합니다."
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**MP4를 만들려면 명령줄을 사용해야 할 수도 있습니다.** Get에서 설치되는 편집기 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다. 명령줄에서는 내보내기가 됐습니다."
+      "h": "0bf256b2002b",
+      "t": "**MP4를 만들려면 명령줄을 사용해야 할 수도 있습니다.** Mac 편집기에서 Chrome을 찾거나 다운로드하지 못할 수 있습니다."
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,20 +317,20 @@
       "t": "예전 After Effects 프로젝트를 열 수 있나요?"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**제목만 바꾸려는 경우 누락된 클립은 그대로 두고**, 사본을 저장한 다음 After Effects가 원본 클립을 찾을 수 있는 컴퓨터에서 여세요. Arial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에서도 Arial 서체는 유지됐습니다."
+      "h": "fabb4bdfa150",
+      "t": "**사본을 저장한 뒤** After Effects에서 원본 클립을 찾을 수 있는 컴퓨터에서 여세요. Arial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에서도 Arial 서체는 유지됐습니다."
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "EffectCraft가 After Effects 프로젝트에서 읽는 항목"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "두 무료 앱 모두 완성된 비디오 프로젝트를 깔끔하게 옮기지 못합니다. 완성된 샷은 먼저 After Effects에서 렌더링하세요."
+      "h": "5ced9b4f01d8",
+      "t": "완성된 샷은 먼저 After Effects에서 렌더링하세요. 두 무료 앱 모두 편집 가능한 영상 프로젝트를 온전히 유지한다고 보장하기 어렵습니다."
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "작은 제목이나 키프레임 편집을 위해 누락된 클립을 그대로 두면, 저희 프로젝트 20개 모두에서 After Effects로 돌아왔을 때 원본 영상이 온전하게 유지됐습니다."
+      "h": "2d11073c100d",
+      "t": "제목을 바꿀 때는 누락된 클립을 그대로 두세요. 이렇게 하니 프로젝트 20개 모두 영상이 유지됐습니다."
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "열어 본 16개 중 13개가 일치"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "프로젝트는 열리지만 일부가 다르고 비디오 클립은 다시 연결해야 합니다. 다시 연결한 뒤 저장하면 **비디오 레이어가 빠지거나 After Effects가 우리 프로젝트에서 색상 막대를 표시했습니다**. After Effects가 색상 막대를 표시했을 때, 클립을 프로젝트와 같은 폴더에 넣으면 시험한 프로젝트 하나에서 비디오가 돌아왔습니다."
+      "h": "37171d9e4f0f",
+      "t": "**누락된 클립을 다시 연결하고 저장하면 영상 레이어가 사라지거나 컬러 바가 나타날 수 있습니다.** After Effects에서 컬러 바가 보이면 클립을 프로젝트와 같은 폴더에 넣어 보세요."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames에는 코드를 사용해 글자 모양 안으로 그라데이션을 드러내는 방법이 나와 있습니다. 다른 영상 트랙을 마스크로 사용할 수 있는지는 확인하지 못했습니다."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "먼저 짧은 분량으로 내보내기를 테스트하세요. EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 앞서 세 번의 시도는 실패했습니다. HyperFrames는 명령줄에서 MP4를 생성했습니다. 이전 테스트에서 Mac용 에디터는 Chrome을 찾거나 다운로드하지 못했습니다."
+      "h": "b54b0525c1e5",
+      "t": "결정하기 전에 짧은 영상을 내보내 보세요. Mac에서 EffectCraft의 MP4 내보내기가 실패할 수 있습니다. HyperFrames에서 Chrome을 찾지 못하면 명령줄을 써 보세요."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "HyperFrames에서는 직접 켜기 전까지 비활성화되어 있습니다."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft는 파일을 열고 지원하지 않는 것을 나열하지만, 일부는 열 때 달랐고 비디오를 다시 연결하면 저장한 프로젝트 20개 모두 망가졌습니다. HyperFrames는 .aep 파일을 열 수 없으므로 완성된 샷을 렌더링하거나 애니메이션을 다시 만드세요."
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft에서 After Effects 프로젝트를 열 수 있지만 누락된 클립을 다시 연결하고 저장하면 영상이 손상될 수 있습니다. HyperFrames는 .aep 파일을 열 수 없으므로 완성된 샷을 렌더링하거나 애니메이션을 다시 만드세요."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "EffectCraft 프로젝트를 After Effects를 사용하는 사람에게 보낼 수 있나요?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**비디오가 들어 있으면 안전하지 않습니다.** 누락된 클립을 다시 연결하고 저장하면 After Effects로 돌아온 프로젝트 20개 모두에서 비디오 레이어가 빠지거나 색상 막대가 남았습니다.\n\n제목만 바꾸는 경우에는 누락된 클립을 그대로 두면 프로젝트 20개 모두에서 비디오가 유지됐습니다."
+      "h": "eb58ac100024",
+      "t": "**비디오가 들어 있으면 안전하지 않습니다.** 누락된 클립을 다시 연결하고 저장하면 영상 레이어가 사라지거나 After Effects에서 컬러 바가 나타날 수 있습니다.\n\n제목을 바꿀 때는 누락된 클립을 그대로 두고 사본을 저장하세요."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\nKdenlive와 Shotcut에서는 HyperFrames 타이틀의 투명한 부분을 통해, FilmCraft 웹 에디션에서는 EffectCraft 타이틀을 통해 영상이 비쳐 보였습니다. 투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
+      "h": "dc65f185d756",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 Mac 명령줄에서 ProRes 4444로 내보내세요. 웹 편집기 투명도는 확인되지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\n투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

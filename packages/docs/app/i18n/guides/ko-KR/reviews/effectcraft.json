@@ -5,8 +5,8 @@
       "t": "EffectCraft 리뷰: 2027년 무료 After Effects 대안"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026년 12월 · 여기서 설치하는 버전(웹용 0.26.0)에서 프로젝트 파일과 내보내기를 테스트하고, 0.27.0 Mac 명령줄 도구로 추가 내보내기를 테스트했습니다"
+      "h": "aad728ff814c",
+      "t": "2026년 12월 · 웹 편집기 및 Mac 명령줄 도구"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**제목은 투명한 배경을 유지할 수 있습니다.** 커맨드라인에서 내보낸 ProRes 4444는 다른 클립 위에서도 투명하게 유지될 수 있지만, 여기서 설치하는 버전에서는 시험하지 않았습니다."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**먼저 짧은 내보내기를 테스트해 보세요.** EffectCraft은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 그전 세 번의 시도는 실패했습니다."
+      "h": "46ff3eea6364",
+      "t": "**먼저 짧은 내보내기를 테스트해 보세요.** Mac의 웹 편집기에서 MP4 내보내기가 실패할 수 있습니다."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**After Effects 작업은 깔끔하게 넘어오지 않습니다.** 저희 프로젝트에서는 영상을 다시 연결하고 저장하면 영상 레이어가 빠지거나 After Effects에 색상 막대가 남았고, After Effects 플러그인과 .ffx 프리셋은 작동하지 않습니다."
+      "h": "363e6299f6c6",
+      "t": "**After Effects 작업은 깔끔하게 넘어오지 않습니다.** 클립을 다시 연결하고 저장하면 영상이 손상될 수 있습니다. After Effects 플러그인과 .ffx 사전 설정도 작동하지 않습니다."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "EffectCraft와 After Effects 간에 프로젝트를 주고받을 수 있나요?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**After Effects에 컬러 바가 표시되면 클립을 프로젝트와 같은 폴더에 넣는 방법이 도움이 될 수 있습니다.** 저희가 시도한 프로젝트 1개에서는 그 방법으로 비디오가 돌아왔습니다.\n\nArial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에는 Arial이 유지되었습니다."
+      "h": "6e17f508dbf6",
+      "t": "**After Effects에 컬러 바가 표시되면 클립을 프로젝트와 같은 폴더에 넣는 방법이 도움이 될 수 있습니다.**\n\nArial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에는 Arial이 유지되었습니다."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "가져온 항목"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "누락된 클립을 다시 연결하고 저장하니 저희 프로젝트 20개 모두에서 비디오가 깨졌고, 제목만 편집할 때 누락된 클립을 그대로 두니 비디오는 그대로 유지되었습니다."
+      "h": "dfe09ac6837b",
+      "t": "제목을 바꿀 때는 누락된 클립을 그대로 두고 사본을 저장하세요. 저장 전에 다시 연결하자 모든 프로젝트에서 영상이 손상됐습니다."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "원래 상태로 유지된 프로젝트 0개/20개"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "저장하기 전에 누락된 클립을 다시 선택해야 합니다. **저희 프로젝트 20개 중 8개는 저장할 때 영상 레이어를 잃었습니다.**"
+      "h": "6bc2aee001da",
+      "t": "**저희 프로젝트 20개 중 8개는 저장할 때 영상 레이어를 잃었습니다.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "12개 모두 영상이 표시되지 않음"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "영상 레이어가 유지된 12개 프로젝트에서는 After Effects에 **영상 대신 컬러 바가 표시됐습니다**."
+      "h": "a1db8f05d85f",
+      "t": "After Effects에서 **영상 대신 컬러 바**가 나타났습니다."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "프로젝트를 After Effects로 다시 가져갈 수 있나요?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**영상이 들어 있다면 안전하지 않습니다.** 누락된 클립을 다시 연결하고 저장하면 저희 프로젝트에서는 영상 레이어가 빠지거나 After Effects에 색상 막대가 남았습니다."
+      "h": "f082a281d5b3",
+      "t": "**영상이 들어 있다면 안전하지 않습니다.** 누락된 클립을 다시 연결하고 저장하면 영상 레이어가 사라지거나 After Effects에서 컬러 바가 나타날 수 있습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**작은 타이틀 수정은 비교적 안전합니다.** 누락된 클립은 건드리지 않고 타이틀과 키프레임 하나만 편집했을 때는 After Effects에서도 모든 영상이 그대로 표시되었습니다."
+      "h": "ca8bca9a68a0",
+      "t": "**제목만 바꾸시나요?** 누락된 클립은 그대로 두세요. 사본을 저장하고 After Effects에서 원본 영상을 찾을 수 있는 환경에서 여세요."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**EffectCraft는 내보내기 전에 사본에서 빠지거나 변경될 항목을 나열합니다.** 이 영화에서는 효과 2개와 텍스트 레이어 12개를 지목했습니다."
+      "h": "fecfc9f59575",
+      "t": "**EffectCraft는 내보내기 전에 사본에서 빠지거나 변경될 항목을 나열합니다.**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "EffectCraft는 브라우저에서 작동하나요?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**네. 다만 먼저 짧은 영상을 내보내 보세요.** Mac의 Chrome에서 MP4와 ProRes 모두 내보낼 수 있었지만 앞서 MP4 내보내기는 여러 번 실패했습니다."
+      "h": "ac0b91ff1f58",
+      "t": "**네. 다만 먼저 짧은 영상을 내보내 보세요.** Mac의 Chrome에서 MP4 내보내기가 실패하면 ProRes를 써 보세요."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft에는 그린 스크린 키어가 포함되어 있습니다."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 그전 세 번의 시도는 실패했습니다."
+      "h": "a27aef6f878e",
+      "t": "Mac의 웹 편집기에서 MP4 내보내기가 실패할 수 있습니다. Mac에서는 렌더링 대기열에서 H.264를 선택하고 유휴 시 프레임 캐싱을 꺼 보세요."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**4K 세로 클립이 내보내기 전까지 타임라인에서 끊겼습니다.**\n\n저희의 10초 분량 클립(3840 × 2160, 29.97 fps, ProRes 4444)은 EditCraft 0.20.0 타임라인에서 버벅거리며 재생되었습니다. 내보낸 영상은 부드러웠습니다. 고비트레이트 세로 영상으로 작업할 때 타임라인 재생만으로 최종 부드러움을 판단하지 마세요."
+      "h": "41040d96b735",
+      "t": "**배경이 투명한 제목은 Mac 명령줄 도구로 ProRes 4444 형식으로 내보내세요.**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "타이틀에서 반투명한 막대 뒤로 아래 비디오가 비쳤습니다. 명령줄에서 내보낸 뒤 FFmpeg에서 클립을 합쳤습니다. 여기서 설치하는 버전에서는 이 방식을 시도하지 않았습니다."
+      "h": "46686d563132",
+      "t": "납품 전에 영상 위에 얹어 확인하세요. 여기서 설치하는 웹 편집기의 투명도는 확인되지 않았습니다."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

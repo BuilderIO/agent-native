@@ -109,8 +109,8 @@
       "t": "EffectCraftは、タイトル、モーショングラフィックス、エフェクトショットを作れる無料のオープンソースアプリです。After Effectsを使ったことがあれば、**レイヤー、キーフレーム、グラフエディターに親しみを感じるでしょう**。"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**After Effects プロジェクトを開けるのは、無料アプリ 2 つのうち EffectCraft だけです。** 欠けたクリップの再リンクや保存で、私たちのプロジェクトでは動画レイヤーが落ちたりカラーバーが残ったりしたため、完成したショットは依然として After Effects でレンダリングする必要があります。"
+      "h": "ac5ae1679ea3",
+      "t": "**After Effects プロジェクトを開けるのは、無料アプリ 2 つのうち EffectCraft だけです。**完成したショットは先に After Effects でレンダリングしてください。EffectCraft で見つからないクリップを再リンクして保存すると映像が失われることがあります。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft は After Effects に近い使い方ができる無料アプリで、**クライアント案件を仕上げる場所ではなく、新しいプロジェクトを始める場所です**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**タイトルを別の映像に重ねられます。** EffectCraftのコマンドラインツールで背景が透明なタイトルを書き出し、完成したクリップに重ねられました。"
+      "h": "21c4dcf3b1be",
+      "t": "**タイトルを別の映像に重ねられます。**Mac のコマンドラインから背景が透明なタイトルを ProRes 4444 で書き出せます。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**After Effectsが使えない環境でも動きます。** macOSが古く、新しいバージョンのAfter Effectsを使えないため、EffectCraftを使っている人もいます。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**MP4 の場合は、コンポジションをレンダーキューに追加してください。** アイドルフレームキャッシュをオフにして 15 Mbps の H.264 を選択しました。300 フレームすべてがデコードされました。"
+      "h": "3bc2d597cbdf",
+      "t": "**まず短い MP4 を書き出してみましょう。**Mac ではレンダーキューで H.264 を選び、待機中のフレームキャッシュを無効にしてみてください。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -261,8 +261,8 @@
       "t": "**After Effectsのエクスプレッションは書き直しが必要です。** HyperFramesではJavaScriptで動きを制御します。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。** Getからインストールしたエディターでは、Chromeを見つけられず、ダウンロードもできなかったため、Macで書き出しに失敗しました。コマンドラインでは書き出せました。"
+      "h": "0bf256b2002b",
+      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。**Mac 版では Chrome が見つからずダウンロードもできない場合があります。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,20 +317,20 @@
       "t": "古いAfter Effectsのプロジェクトを開けますか？"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**タイトルだけ変えるなら、見つからないクリップには触れずに**コピーを保存し、After Effectsで元のクリップが見つかるパソコンで開いてください。ArialのタイトルはEffectCraftではAfter Effectsより少し幅広く見えることがありますが、保存したファイルではArialのままでした。"
+      "h": "fabb4bdfa150",
+      "t": "**コピーを保存**し、After Effects が元のクリップを参照できるパソコンで開いてください。ArialのタイトルはEffectCraftではAfter Effectsより少し幅広く見えることがありますが、保存したファイルではArialのままでした。"
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "EffectCraftがAfter Effectsのプロジェクトから読み込む内容"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "どちらの無料アプリも完成済み動画プロジェクトをきれいに引き継げません。先に After Effects で完成ショットをレンダリングしてください。"
+      "h": "5ced9b4f01d8",
+      "t": "完成したショットは先に After Effects でレンダリングしましょう。どちらの無料アプリも編集可能な動画プロジェクトを確実に引き継ぐことはできません。"
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "小さなタイトル編集やキーフレーム編集では不足クリップをそのままにしておくと、当社の 20 プロジェクトすべてで映像が完全なまま After Effects に戻りました。"
+      "h": "2d11073c100d",
+      "t": "タイトルを直すときは見つからないクリップをそのままにしましょう。この方法で 20 件すべての映像が残りました。"
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "16件中13件は開けました"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "プロジェクトは開きますが、一部が異なり、動画クリップは再リンクが必要です。再リンク後に保存すると**私たちのプロジェクトでは動画レイヤーが落ちたり、After Effects にカラーバーが表示されたりしました**。After Effects にカラーバーが表示された場合、試したプロジェクト 1 件では、クリップをプロジェクトと同じフォルダーに入れると動画が戻りました。"
+      "h": "37171d9e4f0f",
+      "t": "**クリップを再リンクして保存すると映像レイヤーが消えたりカラーバーが出たりすることがあります。**After Effects でカラーバーが出たらクリップをプロジェクトと同じフォルダに置いてみてください。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFramesのガイドでは、コードを使って文字の形に沿ってグラデーションを表示する方法が紹介されています。別の動画トラックをマスクとして使えるかは確認できませんでした。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "まずは短い書き出しでテストしましょう。EffectCraft 0.26.0はMacのChrome上で12秒の1080p MP4を書き出せましたが、その前の3回は失敗しました。HyperFramesはコマンドラインからMP4を作成できました。以前のテストでは、Mac版エディターがChromeを検出またはダウンロードできませんでした。"
+      "h": "b54b0525c1e5",
+      "t": "選ぶ前に短い動画を書き出しましょう。Mac の EffectCraft では MP4 の書き出しに失敗することがあります。HyperFrames が Chrome を見つけられないときはコマンドラインを試してください。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "HyperFramesでは、オンにするまで無効になっています。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft はプロジェクトを開き、サポートしていないものを一覧表示しますが、開くときに一部が異なり、動画の再リンクで保存したプロジェクト 20 件すべてが壊れました。HyperFrames は .aep ファイルを開けないため、完成ショットをレンダリングするか、アニメーションを作り直す必要があります。"
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft は After Effects プロジェクトを開けますが、見つからないクリップを再リンクして保存すると映像が失われることがあります。HyperFrames は .aep ファイルを開けないため、完成ショットをレンダリングするか、アニメーションを作り直す必要があります。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "EffectCraftのプロジェクトをAfter Effectsを使っている人に渡せますか？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**動画が含まれている場合は安全ではありません。** 欠けたクリップを再接続して保存すると、プロジェクト 20 件すべてで After Effects に戻したときに動画レイヤーが落ちたりカラーバーが残ったりしました。\n\nタイトルだけの変更については、欠けたクリップをそのままにしておくと、20 件すべてのプロジェクトで動画が保持されました。"
+      "h": "eb58ac100024",
+      "t": "**動画が含まれている場合は安全ではありません。**見つからないクリップを再リンクして保存すると、映像レイヤーが消えたり After Effects でカラーバーが表示されたりすることがあります。\n\nタイトルを直すだけなら、見つからないクリップはそのままにしてコピーを保存しましょう。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "透明な背景付きのタイトルを書き出せるのはどれですか？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**3 つすべてできます。** EffectCraft では背景レイヤーを非表示にして ProRes 4444 をエクスポートしてください。Mac のコマンドラインからは動作しましたが、Get がインストールする版では試していません。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\nKdenlive と Shotcut では HyperFrames のタイトルの透明部分から、FilmCraft の Web 版では EffectCraft のタイトルから下の映像が透けて見えました。透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
+      "h": "dc65f185d756",
+      "t": "**3 つすべてできます。**EffectCraft では背景レイヤーを非表示にし、Mac のコマンドラインから ProRes 4444 に書き出します。ウェブ版の透明度は未確認です。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\n透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

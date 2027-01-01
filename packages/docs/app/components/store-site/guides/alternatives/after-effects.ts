@@ -94,7 +94,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       intro:
         "EffectCraft is a free, open-source app for titles, motion graphics and effects shots. **The layers, keyframes and Graph Editor will feel familiar** if you know After Effects.",
       unique:
-        "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Relinking missing clips and saving dropped video layers or left color bars in our projects, so finished shots still have to be rendered in After Effects.",
+        "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Render finished shots in After Effects first. Reconnecting missing clips in EffectCraft can break the video when you save.",
       good: "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Long renders also need a lot of memory.",
       slides: [
@@ -113,12 +113,12 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "EffectCraft is the closest free match for After Effects’ way of working, and **the place to start a new project rather than finish a client’s**.",
         good: [
-          "**Titles can sit over other footage.** EffectCraft’s command-line tool exported a transparent title that we could lay over a finished clip.",
+          "**Titles can sit over other footage.** On Mac, export a transparent title from the command line in ProRes 4444.",
           "**Tracked movement can drive a layer.** You can pin a title to something that moves, or key out a green screen behind it. We haven’t tried either.",
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**For MP4, add the composition to the render queue.** We chose H.264 at 15 Mbps with idle frame caching off. All 300 frames decoded.",
+          "**Test a short MP4 export first.** On a Mac, try H.264 in the render queue with idle frame caching off.",
           "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, leaving little room for other apps on an 8 GB computer.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
@@ -193,7 +193,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**After Effects expressions need rewriting.** HyperFrames uses JavaScript to control motion.",
-          "**You may need the command line to get an MP4.** Export failed on a Mac in the editor Get installs, because it couldn’t find or download Chrome. The command line worked.",
+          "**You may need the command line to get an MP4.** The Mac editor can fail to find or download Chrome.",
           "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [
@@ -242,14 +242,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     heading: "Can I open my old After Effects projects?",
     table: {
       takeaway:
-        "Neither free app carries finished video projects across cleanly; render finished shots in After Effects first.",
+        "Render finished shots in After Effects first. Neither free app reliably preserves an editable video project.",
       columns: ["After Effects project (.aep)", "What to expect"],
       rows: [
         {
           app: "EffectCraft",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "Projects open, though some differ and video clips need to be relinked; saving after relinking **dropped video layers or left After Effects showing color bars in our projects**. When After Effects showed color bars, putting the clips in the same folder as the project brought video back in the one project we tried.",
+            "**Saving after you reconnect missing clips can strip out video layers or leave color bars.** If you see bars in After Effects, try putting the clips in the same folder as the project.",
           ],
         },
         {
@@ -261,9 +261,9 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Leaving missing clips alone for a small title or keyframe edit kept footage intact in all 20 of our projects back in After Effects.",
+        "For a title change, leave missing clips alone. All 20 projects kept their video that way.",
     },
-    body: "**If you only want to change a title, leave the missing clips alone**, save a copy and open it on the computer where After Effects already finds the original’s clips. Arial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
+    body: "**Save a copy** and open it on the computer where After Effects can find the original clips. Arial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "What EffectCraft reads from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
