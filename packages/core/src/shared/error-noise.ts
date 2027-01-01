@@ -102,6 +102,9 @@ const VECTOR_NETWORK_HOST_RE =
 const VECTOR_PIXEL_FRAME_RE =
   /^https?:\/\/(?:[^/]+\.)?vector\.co\/pixel\.js(?:$|[?#])/i;
 const VECTOR_VISITOR_ID_FUNCTION_RE = /\bgetOrCreateVisitorId\b/i;
+// Match only the anonymous frame in the captured Vector pixel stack.
+const VECTOR_MINIFIED_VISITOR_ID_FRAME_RE =
+  /^\s*@https:\/\/cdn\.vector\.co\/pixel\.js:2:19645\s*$/m;
 
 // Our own fetch/XHR patches (Sentry wrap, db-sync, session replay). They sit
 // between the failing native call and the code that issued it, so they are the
@@ -556,16 +559,17 @@ const RULES: readonly NoiseRule[] = [
   {
     reason: "third-party-origin",
     surfaces: BROWSER,
-    test: ({ origin, isNetworkFailure, value, frames }) =>
+    test: ({ origin, isNetworkFailure, value, frames, signal }) =>
       origin.thirdParty > 0 &&
       (origin.firstParty === 0 ||
         (isNetworkFailure &&
           VECTOR_NETWORK_HOST_RE.test(value) &&
-          frames.some(
+          (frames.some(
             (frame) =>
               VECTOR_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
               VECTOR_VISITOR_ID_FUNCTION_RE.test(frame.function ?? ""),
-          ))),
+          ) ||
+            VECTOR_MINIFIED_VISITOR_ID_FRAME_RE.test(signal.stack ?? "")))),
   },
   {
     reason: "amplitude-network",
