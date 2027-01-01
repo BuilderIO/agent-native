@@ -14,7 +14,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "Both grades count the same 10 published designs, opening only. Keep your original DBML beside any copy you move.",
+        "Both grades cover opening existing designs, not saving them back. Keep your original DBML beside any copy you move.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",
@@ -32,17 +32,20 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           app: "drawDB",
           cells: [
-            { status: "partial", text: "2 of 16 complete" },
-            { status: "partial", text: "3 of 6 exports reopened" },
-            "Ten of the 16 published designs didn’t open in drawDB. After a column rename, **3 exports wouldn’t reopen in either editor** and 1 lost named composite key definitions.",
+            { status: "partial", text: "Very few came back complete" },
+            { status: "partial", text: "Half of exports reopened" },
+            "Most published designs we tried didn’t open in drawDB. After renaming a column, **half of the exports wouldn’t reopen in either editor**, and another lost named composite key definitions.",
           ],
         },
         {
           app: "ChartDB",
           cells: [
-            { status: "partial", text: "4 of 10 opened with every table" },
-            { status: "partial", text: "1 of 20 complete" },
-            "Many designs may not open, and empty text defaults can be lost. Links between tables went unchecked because none of the opened copies had any, and we reopened copies only in ChartDB, not dbdiagram.io.",
+            {
+              status: "partial",
+              text: "Fewer than half opened with every table",
+            },
+            { status: "partial", text: "Almost none came back complete" },
+            "More than half of the designs we tried didn’t open with every table, and empty text defaults were usually lost. We couldn’t check table links because none of the opened copies had any, and we only reopened copies in ChartDB, not dbdiagram.io.",
           ],
         },
       ],
@@ -203,7 +206,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does drawDB handle large diagrams?",
-            a: "**Large diagrams can take a while to respond.** In our test with 2,000 tables, the page stopped reacting for about 24 seconds after a reload.\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once.",
+            a: "**Very large diagrams can freeze the page for seconds after a reload.**\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [
@@ -244,7 +247,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What does ChartDB cost if your database grows?",
-            a: "**Nothing if you self-host it, or $25 to $59 a month hosted.** The hosted free plan covers one database with up to 10 tables; Pro is $25 a month for one person and up to 100 tables, and Team is $59 a month for up to 200 tables. Running your own copy with Docker avoids the hosted limits.",
+            a: "**Nothing if you self-host it, or $25 to $59 a month hosted.** The hosted free plan covers one database with up to 10 tables. Pro is $25 a month for one person and up to 100 tables, and Team is $59 a month for up to 200 tables. Running your own copy with Docker avoids the hosted limits.",
             sources: [
               ["ChartDB’s prices", "https://chartdb.io/pricing"],
               ["ChartDB", "https://github.com/chartdb/chartdb"],

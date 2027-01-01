@@ -85,8 +85,8 @@
       "t": "동료에게 Visio 파일을 다시 보낼 수 있나요?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "495427f5780b",
-      "t": "가져온 Visio 파일은 무료로 볼 수 있습니다. Lucid는 편집과 Visio 내보내기를 유료 기능으로 나열합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다."
+      "h": "2dab231ac317",
+      "t": "가져온 Visio 파일은 무료로 볼 수 있습니다. Lucid는 편집과 Visio 내보내기를 유료 기능으로 안내하지만, 새로 만든 무료 계정으로도 Visio 파일을 내려받을 수 있었습니다."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -453,8 +453,8 @@
       "t": "Lucidchart 데이터베이스 다이어그램을 drawDB로 가져올 수 있나요?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "2c955e03cc79",
-      "t": "저희 시험에서는 안 됐습니다. 무료 Lucidchart 계정에서는 drawDB가 쓸 수 있는 SQL 파일을 얻지 못했고, drawDB는 JSON 내보내기를 거부했습니다. Lucid는 SQL 내보내기에 관계가 빠진다고 하므로, 테이블을 다시 연결할 수 있도록 다이어그램 사본을 보관하세요.\n\ndrawDB는 시도한 공개 SQL 샘플 10개 중 절반을 열었습니다. 나머지는 구문 오류가 났고 어느 것도 Lucidchart에서 온 것이 아닙니다."
+      "h": "7c6b35996b48",
+      "t": "직접적으로는 어렵습니다. 무료 Lucidchart 계정에서는 drawDB가 쓸 수 있는 SQL 파일을 얻지 못했고, drawDB는 JSON 내보내기를 거부했습니다. Lucid는 SQL 내보내기에 관계가 빠진다고 하므로, 테이블을 다시 연결할 수 있도록 다이어그램 사본을 보관하세요.\n\n시도한 공개 SQL 파일 중 절반만 drawDB에서 열렸고, 나머지는 구문 오류가 났습니다."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -557,8 +557,8 @@
       "t": "draw.io 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "42545f057e48",
-      "t": "Lucidchart 기능에 대해 우리가 말하는 내용은 Lucid 문서에서 왔습니다. 열기 등급은 Excalidraw와 Mermaid Live Editor용으로 게시된 Mermaid 파일, drawDB용 샘플 SQL 파일을 사용합니다. 어느 것도 Lucidchart에서 온 것이 아닙니다. 직접 만든 작은 다이어그램 2개의 내보내기도 시험했습니다. draw.io 등급에는 게시된 Lucidchart VSDX 내보내기 10개만 반영됩니다. 이전 VDX 파일은 별개입니다. Lucid의 MCP 변환은 사용하지 않았습니다."
+      "h": "4c9613e37885",
+      "t": "열기 등급은 Excalidraw와 Mermaid Live Editor용 공개 Mermaid 파일, drawDB용 샘플 SQL 파일, draw.io용 공개 Lucidchart VSDX 내보내기 파일을 사용합니다. 이전 VDX 파일은 별개입니다."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -581,8 +581,8 @@
       "t": "SQL 작성 불가"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "d4bc113fdf3d",
-      "t": "직접 만든 작은 Lucidchart 다이어그램의 내보내기 파일을 시험했습니다. **SVG와 PNG는 그림으로만 열려** 아무것도 편집할 수 없었고, Excalidraw는 VSDX와 JSON 파일을 거부했습니다. 이와 별도로, Lucidchart에서 나온 것이 아닌 공개 .mmd 순서도 10개는 편집 가능한 도형으로 열렸습니다. Lucid의 MCP를 통한 Mermaid 변환은 시험하지 않았습니다."
+      "h": "4a7508b941ea",
+      "t": "**Lucidchart SVG와 PNG 내보내기는 평면 그림으로만 열려** 아무것도 편집할 수 없었고, Excalidraw는 VSDX와 JSON 파일을 거부했습니다. 표준 Mermaid(.mmd) 순서도는 편집 가능한 도형으로 열렸습니다. Lucid의 MCP를 통한 Mermaid 변환은 시험하지 않았습니다."
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "599ad38183ea",
@@ -593,8 +593,8 @@
       "t": "테이블 그리기 가능, SQL 작성 불가"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "b1356deed1bc",
-      "t": "무료 Lucidchart 계정에는 **Mermaid 등 다이어그램 텍스트 내보내기가 없어** 여기서 열 것이 없었습니다. 이와 별도로, 시험한 공개 .mmd 순서도 10개는 모두 표시되었으며 Lucidchart에서 나온 것은 없습니다. 텍스트를 편집해 다이어그램을 바꾸며 도형을 끌어 옮길 수는 없습니다. Lucid의 MCP 방식은 시험하지 않았습니다."
+      "h": "22432d2d2fd6",
+      "t": "무료 Lucidchart 계정에는 **Mermaid나 다이어그램 텍스트 내보내기가 없었습니다**. 텍스트가 준비된 표준 Mermaid(.mmd) 순서도는 렌더링되었지만, 도형을 끌어 옮기는 대신 텍스트를 편집해야 합니다. Lucid의 MCP 방식은 시험하지 않았습니다."
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
       "h": "5ae1112cc14c",
@@ -605,20 +605,20 @@
       "t": "SQL 파일 읽기 가능"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "b052628e1c64",
-      "t": "무료 Lucidchart 계정에서는 **drawDB가 쓸 수 있는 SQL 파일을 얻지 못했습니다**. 테이블은 단순한 사각형으로 그렸습니다. drawDB는 Lucidchart의 JSON 내보내기도 거부했습니다. 공개 SQL 샘플 10개 중 절반만 drawDB에서 열렸습니다. 나머지는 CREATE TABLE을 넘어서 자주 구문 오류가 났습니다. PostgreSQL 뷰 1개가 사라졌습니다. 이 파일들은 어느 것도 Lucidchart에서 온 것이 아니며 열기만 확인했습니다."
+      "h": "8a57db4218a5",
+      "t": "무료 Lucidchart 계정에서는 **drawDB가 쓸 수 있는 SQL 파일을 얻지 못했고**, drawDB는 Lucidchart의 JSON 내보내기도 거부했습니다. 시도한 공개 SQL 샘플 중 절반만 drawDB에서 열렸고, 나머지는 구문 오류가 났으며 PostgreSQL 뷰 1개가 사라졌습니다."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
-      "h": "b92c45a7f145",
-      "t": "VSDX 파일 10개 중 8개 통과"
+      "h": "836b682b7773",
+      "t": "대부분의 VSDX 파일 통과"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
       "h": "1214e6708013",
       "t": "웹 편집기는 SQL을 가져오지만 내보낼 수는 없습니다"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "7e8b761b5b43",
-      "t": "VSDX 파일 10개는 모두 열렸지만 draw.io는 2개에서 작은따옴표를 프라임 표시로 바꿨습니다. **이전 VDX 파일 10개는 모두 거부됐습니다.** 직접 만든 작은 다이어그램 2개도 VSDX로 내보내니 **편집 가능한 도형으로 열렸고**, 도형을 옮겨도 연결선이 붙어 있었습니다. 복사해서 붙여넣기, JSON 가져오기, Lucidchart에서 draw.io로 SQL 이동은 시도하지 않았습니다."
+      "h": "2bd544159970",
+      "t": "시도한 모든 VSDX 파일이 열렸지만 draw.io는 그중 몇 개에서 작은따옴표를 프라임 표시로 바꿨습니다. **이전 VDX 파일은 하나도 열리지 않았습니다.** VSDX로 내보낸 작은 Lucidchart 다이어그램 두 개는 연결선이 붙은 채 편집 가능한 상태로 유지되었습니다. 복사해서 붙여넣기, JSON 가져오기, SQL 이동은 시도하지 않았습니다."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -656,18 +656,6 @@
       "h": "807d499e54d6",
       "t": "측정 방법과 모든 실행 결과"
     },
-    "orig:lucidchart:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "차트 열기"
-    },
-    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "좌석 이동"
-    },
-    "orig:lucidchart:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "이동 실행 취소"
-    },
     "cmp:lucidchart:gridIntro": {
       "h": "95ef9c5dbf92",
       "t": "**두 앱 모두 Visio 내보내기에 요금이 부과됩니다.** 유료 Lucidchart 플랜이나 Atlassian 에디션의 draw.io가 필요합니다."
@@ -677,8 +665,8 @@
       "t": "다이어그램이 대화에서 시작되고 완성도보다 속도가 중요하다면 Excalidraw로 전환하라.\n\n다이어그램이 문서나 코드에 속하고 자주 바뀐다면 Mermaid Live Editor로 전환하라.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하라.\n\n템플릿으로 만드는 정식 다이어그램에는 draw.io를 선택하라.\n\n**팀이 정식 다이어그램 라이브러리를 공유한다면 Lucidchart를 계속 사용하라**. 클라우드 및 비즈니스 아이콘이 필요하거나 Visio 파일을 교환하는 경우도 마찬가지이다. Visio 내보내기에는 유료 플랜이 필요하다.\n\n다시 만들 여유가 없다면 원본을 그대로 보관하라."
     },
     "cmp:lucidchart:method": {
-      "h": "f28797867549",
-      "t": "drawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개와 더 오래된 VDX 파일 10개를 열어보려고 했습니다. 등급에는 VSDX 테스트만 반영됩니다."
+      "h": "77e54a0d56bc",
+      "t": "drawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했으며, 2026년 12월에 새로 만든 무료 Lucidchart 계정으로도 Visio 파일을 내려받을 수 있었습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개(10개 중 8개 통과. 10개 모두 열렸지만 2개에서는 작은따옴표가 프라임 표시로 바뀜)와 더 오래된 VDX 파일 10개(10개 모두 거부됨)를 열어 보았습니다. 등급에는 VSDX 테스트만 반영됩니다. Excalidraw와 Mermaid Live Editor의 경우 공개 .mmd 순서도 10개(Lucidchart에서 나온 것은 없음)를 시험했습니다. drawDB의 경우 공개 SQL 샘플 10개(10개 중 5개 열림. 나머지는 대부분 CREATE TABLE을 넘어 구문 오류가 났고 PostgreSQL 뷰 1개가 사라짐)와 단순한 사각형으로 그린 직접 만든 작은 Lucidchart 다이어그램을 시험했습니다. drawDB를 터치 입력으로 시뮬레이션해 테스트했을 때 태블릿 크기에서는 드래그가 작동했지만 휴대전화 크기에서는 작동하지 않았고, 스크립트로 바꾼 테이블 이름은 두 크기 모두에서 새로고침 후에도 유지되었습니다."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -749,8 +737,8 @@
       "t": "Lucidchart의 SQL은 테이블 간 링크를 생략합니다. drawDB의 PostgreSQL 내보내기 코드는 테이블 간 링크에 대한 외부 키를 씁니다. 표준 draw.io 웹 편집기는 SQL을 가져오지만 다이어그램을 SQL로 내보내는 옵션은 없습니다."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "58f13c23933d",
-      "t": "무료 Lucidchart에서는 Visio 파일을 열 수 있습니다. 편집하거나 파일을 저장하려면 유료 요금제가 필요합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다. draw.io에서는 VSDX를 선택하세요. 테스트에서 VSDX 파일 10개는 모두 열렸고, 더 오래된 VDX 파일 10개는 모두 거부되었습니다."
+      "h": "66b7c9cbbcaf",
+      "t": "무료 Lucidchart에서는 Visio 파일을 열 수 있습니다. 편집하거나 파일을 저장하려면 유료 요금제가 필요하지만, 새로 만든 무료 계정으로도 Visio 파일을 내려받을 수 있었습니다. draw.io에서는 VSDX를 선택하세요. draw.io는 시도한 모든 VSDX 파일을 열었고 더 오래된 VDX 파일은 모두 거부했습니다."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
@@ -761,8 +749,8 @@
       "t": "Lucidchart에서는 Team 요금제가 필요합니다. Mermaid 제작자는 계정을 요구하는 별도의 Confluence 앱을 제공하며, 다른 회사들도 Excalidraw용 앱을 만듭니다. drawDB용 앱은 찾지 못했습니다. draw.io에는 별도의 Confluence 앱이 있습니다."
     },
     "cmp:lucidchart:row:phone.note": {
-      "h": "e4cd9c81d814",
-      "t": "Lucidchart의 iPhone 및 iPad 앱을 사용하려면 Team 요금제가 필요합니다. Excalidraw 코드를 사용하면 휴대전화와 태블릿에서 도형을 선택하고 끌어 옮길 수 있습니다. Mermaid Live Editor에서는 휴대전화로 다이어그램 텍스트를 편집할 수 있습니다. drawDB를 터치 입력으로 시뮬레이션해 테스트했을 때 태블릿 크기에서는 테이블을 끌어 옮길 수 있었지만 휴대전화 크기에서는 불가능했습니다. 스크립트로 이름을 바꾼 테이블은 두 기기 크기 모두에서 새로고침한 뒤에도 새 이름을 유지했습니다."
+      "h": "6fd2431ff75e",
+      "t": "Lucidchart의 iPhone 및 iPad 앱을 사용하려면 Team 요금제가 필요합니다. Excalidraw 코드를 사용하면 휴대전화와 태블릿에서 도형을 선택하고 끌어 옮길 수 있습니다. Mermaid Live Editor에서는 휴대전화로 다이어그램 텍스트를 편집할 수 있습니다. drawDB 터치 확인에서는 태블릿 크기에서 테이블을 끌어 옮길 수 있었지만 휴대전화 크기에서는 불가능했고, 테이블 이름 변경은 두 크기 모두에서 새로고침 후에도 저장된 상태로 유지되었습니다."
     },
     "cmp:lucidchart:row:offline.note": {
       "h": "f16394d52a4f",

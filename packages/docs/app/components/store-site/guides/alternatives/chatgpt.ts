@@ -5,7 +5,7 @@ export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
   credits: [
     {
-      text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
+      text: "Open WebUI picture: NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
     },
   ],
   lead: "Leaving ChatGPT doesn’t mean starting with an **empty chat history**. Would you rather run the next conversation on your laptop or let someone else host it?",
@@ -132,8 +132,8 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You need a model before you can chat.** Open WebUI explains how to connect a local or hosted model, and a hosted model receives what you send it.",
-          "**It’s a lot of software for a chat window.** One person gave up installing it after 12 GB of downloads; another saw it use 960 MB of memory with no model on that computer.",
-          "**Some features need extra setup.** An administrator has to enable web search; document search works only in the full app, not in the version Get installs.",
+          "**It’s a lot of software for a chat window.** One person gave up installing it after 12 GB of downloads. Another saw it use 960 MB of memory with no model on that computer.",
+          "**Some features need extra setup.** An administrator has to enable web search. Document search works only in the full app, not in the version you install here.",
         ],
         quotes: [
           {
@@ -178,7 +178,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does Open WebUI work on a phone?",
-            a: "**For phone access, run your own Open WebUI server.** The version Get installs only opens on your computer. Your phone’s browser needs to reach the server, and voice chat needs HTTPS for microphone access.",
+            a: "**For phone access, run your own Open WebUI server.** The version you install here only opens on your computer. Your phone’s browser needs to reach the server, and voice chat needs HTTPS for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",
@@ -233,7 +233,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Jan search the web for you?",
-            a: "**Not reliably with the starter model.** Jan’s guide says built-in web search is on by default and uses a free service that needs no key, with a model that can use tools. On a 16 GB Mac, the starter model ran out of room instead of answering; turning search off from the chat toolbar stops that.",
+            a: "**Not reliably with the starter model.** Jan’s guide says built-in web search is on by default and uses a free service that needs no key, with a model that can use tools. On a 16 GB Mac, the starter model ran out of room instead of answering. Turning search off from the chat toolbar stops that.",
             sources: [
               [
                 "Jan’s web search guide",
@@ -270,7 +270,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           "**Many extras are included without a paid plan.** Without a Google AI plan, Google lists Deep Research, image generation, music generation, Canvas and Connected Apps such as Gmail and Calendar as available. Video generation and scheduled actions are not.",
         ],
         bad: [
-          "**Free limits can change without notice.** Your allowance refreshes every 5 hours until you reach your weekly limit, and long chats and bigger requests use it up faster. Checked December 26, 2026.",
+          "**Free limits can change without notice.** Your allowance refreshes every 5 hours until you reach your weekly limit, and long chats and bigger requests use it up faster.",
           "**Google may train on your chats depending on your settings.** People may review some of them to help protect users and improve Gemini. Reviewed chats are kept for up to three years, even if you delete your history.",
         ],
         questions: [

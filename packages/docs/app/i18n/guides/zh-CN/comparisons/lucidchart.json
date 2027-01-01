@@ -85,8 +85,8 @@
       "t": "我可以把 Visio 文件发回给同事吗？"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "495427f5780b",
-      "t": "你可以免费查看导入的 Visio 文件。Lucid 将编辑和 Visio 导出列为付费功能。2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。"
+      "h": "2dab231ac317",
+      "t": "你可以免费查看导入的 Visio 文件。Lucid 将编辑和 Visio 导出列为付费功能，不过新注册的免费账户仍允许我们下载 Visio 文件。"
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -453,8 +453,8 @@
       "t": "我可以把 Lucidchart 的数据库图表导入 drawDB 吗？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "2c955e03cc79",
-      "t": "在我们的测试中不能。我们的 Lucidchart 免费账户没有给出任何 drawDB 能用的 SQL 文件，drawDB 也拒绝了 JSON 导出。Lucid 表示其 SQL 导出不含关系，所以请保留一份图表以便重新连接各表。\n\ndrawDB 打开了我们尝试的十个公开 SQL 样本中的一半。其余的遇到了语法错误，而且没有一个来自 Lucidchart。"
+      "h": "7c6b35996b48",
+      "t": "无法直接导入。我们的 Lucidchart 免费账户没有给出任何 drawDB 能用的 SQL 文件，drawDB 也拒绝了它的 JSON 导出。Lucid 表示其 SQL 导出不含关系，所以请保留一份图表以便重新连接各表。\n\n我们尝试的公开 SQL 文件只有一半在 drawDB 中打开，其余的遇到了语法错误。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -557,8 +557,8 @@
       "t": "draw.io 的开发商建议用键盘快捷键复制并粘贴图表。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "42545f057e48",
-      "t": "关于 Lucidchart 功能的说法来自 Lucid 的文档。初始评级对 Excalidraw 和 Mermaid Live Editor 使用已发布的 Mermaid 文件，对 drawDB 使用样本 SQL 文件。没有一个来自 Lucidchart。我们还试了自己两张小图的导出文件。只有十个已发布的 Lucidchart VSDX 导出计入 draw.io 的评级。旧版 VDX 文件单独计算。我们没有使用 Lucid 的 MCP 转换。"
+      "h": "4c9613e37885",
+      "t": "打开评级对 Excalidraw 和 Mermaid Live Editor 使用已发布的 Mermaid 文件，对 drawDB 使用样本 SQL 文件，对 draw.io 使用已发布的 Lucidchart VSDX 导出。旧版 VDX 文件单独计算。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -581,8 +581,8 @@
       "t": "不能编写 SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "d4bc113fdf3d",
-      "t": "我们试了自己用 Lucidchart 画的小图的导出文件。**SVG 和 PNG 只能作为图片打开**，没有任何内容可编辑，Excalidraw 拒绝了 VSDX 和 JSON 文件。另外，10 个公开的 .mmd 流程图（均非来自 Lucidchart）能作为可编辑图形打开。我们没有尝试 Lucid 的 MCP 转 Mermaid 途径。"
+      "h": "4a7508b941ea",
+      "t": "**Lucidchart 的 SVG 和 PNG 导出只能作为平面图片打开**，没有任何内容可编辑，Excalidraw 也拒绝了 VSDX 和 JSON 文件。标准 Mermaid (.mmd) 流程图能作为可编辑图形打开。我们没有尝试 Lucid 的 MCP 转 Mermaid 途径。"
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "599ad38183ea",
@@ -593,8 +593,8 @@
       "t": "可以绘制表格，不能编写 SQL"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "b1356deed1bc",
-      "t": "我们的 Lucidchart 免费账户**没有提供 Mermaid 或其他图表文本导出**，所以这里没有可打开的内容。另外，我们试过的 10 个公开 .mmd 流程图全部能显示，均非来自 Lucidchart。你通过编辑文本修改图表，无法拖动图形。我们没有尝试 Lucid 的 MCP 途径。"
+      "h": "22432d2d2fd6",
+      "t": "我们的 Lucidchart 免费账户**没有提供 Mermaid 或图表文本导出**。拿到文本后，标准 Mermaid (.mmd) 流程图都能渲染显示，不过你通过编辑文本来修改图表，而不是拖动图形。我们没有尝试 Lucid 的 MCP 途径。"
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
       "h": "5ae1112cc14c",
@@ -605,20 +605,20 @@
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "b052628e1c64",
-      "t": "我们的 Lucidchart 免费账户**没有给出任何 drawDB 能用的 SQL 文件**。我们的表是用普通矩形画的。drawDB 也拒绝了 Lucidchart 的 JSON 导出。十个公开 SQL 样本中只有一半能在 drawDB 中打开。其余的遇到了语法错误，通常不止 CREATE TABLE。一个 PostgreSQL 视图不见了。这些文件没有一个来自 Lucidchart，我们只检查了打开情况。"
+      "h": "8a57db4218a5",
+      "t": "我们的 Lucidchart 免费账户**没有给出任何 drawDB 能用的 SQL 文件**，drawDB 也拒绝了 Lucidchart 的 JSON 导出。我们试过的公开 SQL 样本中只有一半能在 drawDB 中打开，其余遇到了语法错误，还有一个 PostgreSQL 视图不见了。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
-      "h": "b92c45a7f145",
-      "t": "10 个 VSDX 文件中有 8 个通过"
+      "h": "836b682b7773",
+      "t": "大多数 VSDX 文件通过"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
       "h": "1214e6708013",
       "t": "网页编辑器可以导入 SQL，但不能导出 SQL"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "7e8b761b5b43",
-      "t": "10 个 VSDX 文件全部打开，但 draw.io 在其中两个文件中把直撇号改成了撇号标记。**全部十个旧版 VDX 文件都被拒绝了。**我们自己的两个小图表导出为 VSDX 后，也**作为可编辑形状打开**，移动形状时连接线保持连接。 我们没有尝试复制粘贴、导入 JSON 或把 SQL 从 Lucidchart 移入 draw.io。"
+      "h": "2bd544159970",
+      "t": "我们试过的每个 VSDX 文件都能打开，不过 draw.io 在其中几个文件中把直撇号改成了撇号标记。**旧版 VDX 文件没有一个能打开。**两个导出为 VSDX 的小型 Lucidchart 图表保持了可编辑状态，连接线也依然相连。我们没有尝试复制粘贴、导入 JSON 或迁移 SQL。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -656,18 +656,6 @@
       "h": "807d499e54d6",
       "t": "计时方法和每次测试记录"
     },
-    "orig:lucidchart:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "打开图表"
-    },
-    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "移动座位"
-    },
-    "orig:lucidchart:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "撤销移动"
-    },
     "cmp:lucidchart:gridIntro": {
       "h": "95ef9c5dbf92",
       "t": "**两款应用导出 Visio 都收费。** 你需要付费的 Lucidchart 计划或 draw.io 的 Atlassian 版本。"
@@ -677,8 +665,8 @@
       "t": "如果你的图表源于对话，且速度比精美更重要，就切换到 Excalidraw。\n\n如果你的图表属于文档或代码且经常变化，就切换到 Mermaid Live Editor。\n\n如果你主要设计数据库，就切换到 drawDB。\n\n需要用模板构建正式图表时，请选择 draw.io。\n\n**如果你的团队共享着一个正式图表库**，需要其云图标和业务图标，或者需要交换 Visio 文件，请继续使用 Lucidchart。导出为 Visio 需要付费套餐。\n\n如果负担不起重建的成本，就保留原文件。"
     },
     "cmp:lucidchart:method": {
-      "h": "f28797867549",
-      "t": "在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较旧的 VDX 文件。只有 VSDX 测试计入评分。"
+      "h": "77e54a0d56bc",
+      "t": "在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时，2026 年 12 月时一个新注册的免费 Lucidchart 账户仍能下载 Visio 文件。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件（10 个中有 8 个通过，10 个全部打开，其中两个的直撇号变成了撇号标记）和 10 个较旧的 VDX 文件（10 个全部被拒）。只有 VSDX 测试计入评分。对于 Excalidraw 和 Mermaid Live Editor，我们尝试了 10 个公开的 .mmd 流程图（均非来自 Lucidchart）。对于 drawDB，我们尝试了 10 个公开 SQL 样本（10 个中有 5 个打开，其余遇到语法错误，通常不止 CREATE TABLE，且有一个 PostgreSQL 视图丢失），以及我们自己用普通矩形绘制的小型 Lucidchart 图表。在 drawDB 的模拟触控测试中，平板尺寸下可以拖动表格，但手机尺寸下不行，脚本重命名表格在两种尺寸下重新加载后都保留了下来。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -749,8 +737,8 @@
       "t": "Lucidchart 的 SQL 省略了表间链接。drawDB 的 PostgreSQL 导出代码会为表间链接写出外键。标准 draw.io 网页编辑器可以导入 SQL，但没有把图导出为 SQL 的选项。"
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "58f13c23933d",
-      "t": "免费版 Lucidchart 可以打开 Visio 文件。编辑文件或保存文件需要付费方案。不过，2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。在 draw.io 中，请选择 VSDX。我们的测试中，10 个 VSDX 文件全部成功打开，10 个较早的 VDX 文件则全部无法打开。"
+      "h": "66b7c9cbbcaf",
+      "t": "免费版 Lucidchart 可以打开 Visio 文件。编辑或保存文件需要付费方案，不过新注册的免费账户仍允许我们下载 Visio 文件。在 draw.io 中，请选择 VSDX，因为 draw.io 打开了我们试过的每一个 VSDX 文件，并拒绝了每一个较早的 VDX 文件。"
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
@@ -761,8 +749,8 @@
       "t": "Lucidchart 需要 Team 方案。Mermaid 的开发者提供了单独的 Confluence 应用，需要注册账号；也有其他公司为 Excalidraw 制作了 Confluence 应用。我们没有找到 drawDB 的相关应用。draw.io 提供了单独的 Confluence 应用。"
     },
     "cmp:lucidchart:row:phone.note": {
-      "h": "e4cd9c81d814",
-      "t": "Lucidchart 的 iPhone 和 iPad 应用需要 Team 方案。Excalidraw 的代码支持在手机和平板上选择并拖动形状。Mermaid Live Editor 支持在手机上编辑图表文本。在 drawDB 的模拟触控测试中，我们可以在平板尺寸下拖动表格，但在手机尺寸下不行。通过脚本重命名的表格，在两种尺寸下重新加载后都保留了新名称。"
+      "h": "6fd2431ff75e",
+      "t": "Lucidchart 的 iPhone 和 iPad 应用需要 Team 方案。Excalidraw 的代码支持在手机和平板上选择并拖动形状。Mermaid Live Editor 支持在手机上编辑图表文本。在 drawDB 的触控测试中，平板尺寸下可以拖动表格，手机尺寸下不行，不过在两种尺寸下重新加载后表格重命名都保存了下来。"
     },
     "cmp:lucidchart:row:offline.note": {
       "h": "f16394d52a4f",
