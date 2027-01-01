@@ -113,8 +113,8 @@
       "t": "Puis-je importer mes Apple Notes dans AFFiNE ?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "481d78c2acd4",
-      "t": "**Attendez-vous à devoir réparer la mise en forme si vous transférez des notes en Markdown.** Vous pouvez exporter les notes une par une depuis Apple Notes sur Mac, mais les notes importées peuvent perdre leur mise en forme et AFFiNE peut parfois ignorer un fichier sans créer de document."
+      "h": "e3869f14be42",
+      "t": "**Ne comptez pas sur un transfert propre.** Aucune des notes testées n’est arrivée intacte, et AFFiNE en a complètement ignoré une. Vous pouvez exporter les notes une par une depuis Apple Notes sur Mac, conservez donc les originaux."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,12 +297,12 @@
       "t": "Une note à la fois"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "916b0b95d864",
-      "t": "Mise en forme cassée à l’importation"
+      "h": "b7362c9fb2aa",
+      "t": "Aucune n’est arrivée intacte"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "d3817db0b28e",
-      "t": "Les notes importées peuvent perdre leur mise en forme ou coller des mots, et **AFFiNE peut parfois ne créer aucun document du tout**."
+      "h": "f72f2d3f8f8c",
+      "t": "**Ne comptez pas sur un transfert propre.** Aucune des notes testées n’est arrivée intacte, et AFFiNE en a complètement ignoré une."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

@@ -113,8 +113,8 @@
       "t": "제 Apple Notes를 AFFiNE으로 가져갈 수 있나요?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "481d78c2acd4",
-      "t": "**Markdown으로 노트를 옮기려면 서식 수정을 각오해야 한다.** Mac의 Apple Notes에서는 노트를 하나씩 내보낼 수 있지만, 가져온 노트는 서식이 깨질 수 있고 AFFiNE이 간혹 문서를 만들지 않고 파일을 건너뛸 수 있다."
+      "h": "e3869f14be42",
+      "t": "**깔끔한 이전을 기대하기는 어렵습니다.** 시험한 노트 중 온전하게 넘어온 것은 하나도 없었고, AFFiNE은 노트 하나를 아예 누락했습니다. Mac의 Apple Notes에서는 노트를 하나씩 내보낼 수 있으므로 원본을 그대로 보관하세요."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,12 +297,12 @@
       "t": "노트 하나씩"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "916b0b95d864",
-      "t": "가져오기 시 서식 깨짐"
+      "h": "b7362c9fb2aa",
+      "t": "온전히 넘어온 노트 없음"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "d3817db0b28e",
-      "t": "가져온 메모는 서식이 깨지거나 단어가 붙어 버릴 수 있으며, **AFFiNE이 간혹 문서를 아예 만들지 못할 수도 있습니다**."
+      "h": "f72f2d3f8f8c",
+      "t": "**깔끔한 이전을 기대하기는 어렵습니다.** 시험한 노트 중 온전하게 넘어온 것은 하나도 없었고, AFFiNE은 노트 하나를 아예 누락했습니다."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

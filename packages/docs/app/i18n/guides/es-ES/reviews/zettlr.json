@@ -113,8 +113,8 @@
       "t": "**En un Mac, Zettlr cortó casi todo un libro y lo guardó mucho más rápido que MarkText o Typora.** Guardó el libro entero como PDF más rápido que Typora pero más lento que MarkText, y lo abrió casi tan rápido como Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "8261944f985a",
-      "t": "Usamos Zettlr 4.11.1 en diciembre de 2026, en un Mac y en Linux (Debian 13). Zettlr 4.11.1 en Mac exportó cuatro capítulos en orden a un archivo HTML sin necesidad de cuenta. Dos claves de cita se convirtieron en (Nair 2025) y (Park 2024), con ambas fuentes en la bibliografía. Escribimos el archivo de biblioteca a mano en el formato CSL JSON de Zotero. No lo exportamos desde Zotero. Cuatro de los 20 archivos Markdown superaron la prueba en Zettlr 4.11.1."
+      "h": "2bf433c3c0fc",
+      "t": "Usamos Zettlr 4.11.1 en diciembre de 2026, en un Mac y en Linux (Debian 13). Zettlr 4.11.1 en Mac exportó cuatro capítulos en orden a un archivo HTML sin necesidad de cuenta. Dos claves de cita se convirtieron en (Nair 2025) y (Park 2024), con ambas fuentes en la bibliografía. Escribimos el archivo de biblioteca a mano en el formato CSL JSON de Zotero. No lo exportamos desde Zotero. 4 de 20 archivos Markdown superaron la prueba en Zettlr 4.11.1."
     },
     "rev:zettlr:method[1][0]": {
       "h": "52ca16183a09",
@@ -153,12 +153,12 @@
       "t": "Qué puede esperar"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "cfb33cb5c303",
-      "t": "Abre los archivos, revisa el diseño"
+      "h": "78b38ce4a296",
+      "t": "La mayoría se veía mal en pantalla"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "aa7024c67cc9",
-      "t": "Ambos usan archivos Markdown normales, así que no hay nada que convertir y Typora aún puede abrirlos. El tema de Typora no se conserva."
+      "h": "e91fb5195939",
+      "t": "Ambos usan archivos Markdown normales, así que no hay nada que convertir y tu texto sigue ahí cuando guardas. Tu tema de Typora no se transfiere."
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -261,8 +261,8 @@
       "t": "¿Qué debería configurar antes de empezar un borrador largo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "025cf0e8c08c",
-      "t": "**Activa primero el guardado automático.** Empieza desactivado, así que un cierre forzado en Linux pierde las ediciones sin guardar.\n\nUn usuario de Mac informó de nueve cierres en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la aplicación.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. Ese informe sigue abierto.\n\nUna página web, un documento de Word o un PDF sencillo no necesitan software adicional.\n\nPara un PDF con el diseño de un artículo impreso, normalmente necesitarás un programa gratuito llamado LaTeX."
+      "h": "d4acc13c5a61",
+      "t": "**Activa primero el guardado automático.** Empieza desactivado. Si se fuerza el cierre de Zettlr, pierdes todo lo que no hayas guardado.\n\nUn usuario de Mac informó de nueve cierres en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la aplicación.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. Ese informe sigue abierto.\n\nUna página web, un documento de Word o un PDF sencillo no necesitan software adicional.\n\nPara un PDF con el diseño de un artículo impreso, normalmente necesitarás un programa gratuito llamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

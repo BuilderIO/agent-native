@@ -113,8 +113,8 @@
       "t": "能把 Apple Notes 带进 AFFiNE 吗？"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "481d78c2acd4",
-      "t": "**如果通过 Markdown 迁移笔记，请做好修复格式的准备。**在 Mac 上你可以从 Apple 备忘录逐条导出笔记，但导入后的笔记可能会丢失格式，AFFiNE 偶尔还可能跳过某个文件而不创建文档。"
+      "h": "e3869f14be42",
+      "t": "**不要指望能干净利落地迁移。**我们试过的笔记没有一条完整保留下来，AFFiNE 还直接漏掉了一条。在 Mac 上你可以从 Apple 备忘录逐条导出笔记，所以请保留原件。"
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,12 +297,12 @@
       "t": "一次一条"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "916b0b95d864",
-      "t": "导入时格式损坏"
+      "h": "b7362c9fb2aa",
+      "t": "没有一条完整通过"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "d3817db0b28e",
-      "t": "导入的笔记可能会丢失格式或把词连在一起，**AFFiNE 偶尔还可能完全无法创建文档**。"
+      "h": "f72f2d3f8f8c",
+      "t": "**不要指望能干净利落地迁移。**我们试过的笔记没有一条完整保留下来，AFFiNE 还直接漏掉了一条。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

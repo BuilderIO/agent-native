@@ -69,7 +69,7 @@ export const marktext: AppGuide = {
         {
           app: "Markdown files (shared with Typora)",
           cells: [
-            { status: "partial", text: "Some files changed on save" },
+            { status: "partial", text: "More than half had a problem" },
             "There’s nothing to convert, but MarkText can change text outside the part you edit. Try it on copies first.",
           ],
         },
@@ -150,7 +150,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** Choose Typora if you need page numbers.\n\nBoth editors need a free helper called Pandoc for Word files. In MarkText, turn on Enable Pandoc conversion under Preferences → Images & export, then choose File → Convert with Pandoc → Word (.docx). Our Word export kept headings, paragraphs and bullet points. We haven’t tested Word export in Typora.",
+      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** Choose Typora if you need page numbers.\n\nBoth editors need a free helper called Pandoc for Word files. In MarkText, turn on Enable Pandoc conversion under Preferences → Images & export, then choose File → Convert with Pandoc → Word (.docx). We haven’t tested Word export in Typora.",
       images: [],
       credit: [
         {
@@ -217,7 +217,7 @@ export const marktext: AppGuide = {
       "On a separate Mac, we used MarkText 0.24.0 with Pandoc 3.15 to export a short Markdown file. We checked the document structure inside the .docx file for heading styles, paragraph text and list numbering. We didn’t check the layout in Word. In a separate MarkText 0.24.0 Linux run, we moved one table row up and dragged it back, and we did not test dragging columns. We checked the text of the Linux PDF. For the layout check, we built MarkText 0.24.0 from source because the official Mac download opened no window. We inspected 12 of 592 pages. The book contained no pictures, tables or code. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice (one file lost about 8,000 words across 212 rows and another lost two rows). MarkText handled 8 of the 18 public files cleanly on Linux, while Typora handled 7 of 18 on a Mac. On Linux, pasting two rows of tab-separated text collapsed them into one cell, and an exported web page linked to a local image path. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
+      "We saw the missing table text ourselves, twice (one file lost about 8,000 words across 212 rows and another lost two rows). MarkText handled 8 of 18 public files cleanly on Linux, while Typora handled 7 of 18 on a Mac. On Linux, pasting two rows of tab-separated text collapsed them into one cell, and an exported web page linked to a local image path. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
     ],
   ],
   questions: [

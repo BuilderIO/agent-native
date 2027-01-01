@@ -121,7 +121,7 @@
       "t": "別の Mac で、MarkText 0.24.0 と Pandoc 3.15 を使って短い Markdown ファイルを書き出しました。.docx ファイル内部の文書構造を確認し、見出しスタイル、段落テキスト、リスト番号を確かめました。Word 上でのレイアウトは確認していません。MarkText 0.24.0 の Linux での別の実行では、表の1行を上に移動してドラッグで戻しましたが、列のドラッグはテストしていません。Linux 版 PDF のテキストを確認しました。レイアウトの確認については、公式の Mac ダウンロードではウィンドウが開かなかったため、MarkText 0.24.0 をソースからビルドしました。592ページのうち12ページを確認しました。その書籍には画像、表、コードは含まれていませんでした。スペルチェックでは当社の2つの綴りミスはどちらも指摘されず、その理由も分かりませんでした。そのため、頼る前に自分のコンピュータで試してみてください。"
     },
     "rev:marktext:method[6][0]": {
-      "h": "c27cf0feec49",
+      "h": "833937b28212",
       "t": "表のテキストが消える問題は、2 回とも自分たちで確認しました（1 件のファイルでは 212 行にわたって約 8,000 語が失われ、別の 1 件では 2 行が失われました）。MarkText は Linux で公開ファイル 18 件のうち 8 件をきれいに処理し、Typora は Mac で 18 件のうち 7 件を処理しました。Linux では、タブ区切りテキストを 2 行貼り付けると 1 つのセルに潰れ、書き出した Web ページはローカルの画像パスにリンクしました。以前のバージョンで保存していない編集内容が失われたという話は、ユーザーや開発者の報告に基づいています。そのほかの情報は、MarkText のガイド、コード、公開バグ報告、Hacker News への投稿に基づいています。2026 年 12 月に Mac で Typora 1.14.18 を使い、保存したコピーを開き直しました。Typora の無料トライアルでは、表に余分なセルがある小さなファイルを 4 つ試しました。表に入力して保存すると、それらのセルが消えました。下の段落を編集した場合は残りました。"
     },
     "rev:marktext:compat.heading": {
@@ -153,8 +153,8 @@
       "t": "知っておきたいこと"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "304a04263372",
-      "t": "保存時に一部ファイルが変化"
+      "h": "ce03194d808e",
+      "t": "半数以上で問題が発生"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
       "h": "27a385206d20",
@@ -213,8 +213,8 @@
       "t": "MarkTextでPDFやWord文書を保存できますか？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "3dd74da16675",
-      "t": "**MarkText は長い本を PDF としてエクスポートできますが、ページ番号が省略されます。** ページ番号が必要な場合は Typora を選んでください。\n\nどちらのエディターも Word ファイルには Pandoc という無料ツールが必要です。MarkText では Preferences → Images & export で Enable Pandoc conversion をオンにしてから、File → Convert with Pandoc → Word (.docx) を選びます。出力した Word ファイルでは見出し、段落、箇条書きが保持されました。Typora での Word 書き出しはテストしていません。"
+      "h": "551640a4aa8a",
+      "t": "**MarkText は長い本を PDF としてエクスポートできますが、ページ番号が省略されます。** ページ番号が必要な場合は Typora を選んでください。\n\nどちらのエディターも Word ファイルには Pandoc という無料ツールが必要です。MarkText では Preferences → Images & export で Enable Pandoc conversion をオンにしてから、File → Convert with Pandoc → Word (.docx) を選びます。Typora での Word 書き出しはテストしていません。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

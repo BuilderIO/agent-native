@@ -121,7 +121,7 @@
       "t": "在另一台 Mac 上，我们使用 MarkText 0.24.0 配合 Pandoc 3.15 导出了一个简短的 Markdown 文件，并检查了 .docx 文件内部的文档结构（标题样式、段落文本和列表编号），未检查在 Word 中的排版。在一次单独的 MarkText 0.24.0 Linux 运行中, 我们把一行表格行上移后又拖回来, 但我们没有测试拖动列。我们检查了 Linux PDF 的文本。对于版式检查, 我们从源码构建了 MarkText 0.24.0, 因为官方 Mac 下载打开后没有窗口。我们检查了 592 页中的 12 页。这本书没有图片、表格或代码。拼写检查没有标出我们故意写错的两个词, 我们也无法找出原因, 所以在依赖它之前请在你自己的电脑上试用。"
     },
     "rev:marktext:method[6][0]": {
-      "h": "c27cf0feec49",
+      "h": "833937b28212",
       "t": "我们亲眼看到了两次表格文字丢失（一个文件在 212 行中丢失了约 8,000 词，另一个丢失了两行）。MarkText 在 Linux 上正确处理了 18 个公开文件中的 8 个，Typora 在 Mac 上处理了 18 个中的 7 个。在 Linux 上，粘贴两行制表符分隔的文本会将其塌缩进一个单元格，导出的网页也链接到了本地图片路径。关于早期版本中未保存的修改丢失的说法，来自用户和开发者。其他信息来自 MarkText 指南、代码、公开错误报告以及 Hacker News 上的用户发言。我们于 2026 年 12 月在 Mac 上用 Typora 1.14.18 重新打开了保存后的副本。在 Typora 免费试用版中，我们试了四个表格中带有额外单元格的小文件。在表格中输入并保存后，这些单元格就消失了。编辑表格下方的段落则不会影响它们。"
     },
     "rev:marktext:compat.heading": {
@@ -153,8 +153,8 @@
       "t": "使用预期"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "304a04263372",
-      "t": "部分文件保存时发生变化"
+      "h": "ce03194d808e",
+      "t": "超过一半出现问题"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
       "h": "27a385206d20",
@@ -213,8 +213,8 @@
       "t": "MarkText 能保存为 PDF 或 Word 文档吗？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "3dd74da16675",
-      "t": "**MarkText 可以将一本长书导出为 PDF，但会省略页码。**如果需要页码，请选择 Typora。\n\n两款编辑器导出 Word 文件都需要名为 Pandoc 的免费辅助工具。在 MarkText 中，请在 Preferences → Images & export 下开启 Enable Pandoc conversion，然后选择 File → Convert with Pandoc → Word (.docx)。我们导出的 Word 文件保留了标题、段落和项目符号。我们尚未测试 Typora 的 Word 导出。"
+      "h": "551640a4aa8a",
+      "t": "**MarkText 可以将一本长书导出为 PDF，但会省略页码。**如果需要页码，请选择 Typora。\n\n两款编辑器导出 Word 文件都需要名为 Pandoc 的免费辅助工具。在 MarkText 中，请在 Preferences → Images & export 下开启 Enable Pandoc conversion，然后选择 File → Convert with Pandoc → Word (.docx)。我们尚未测试 Typora 的 Word 导出。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

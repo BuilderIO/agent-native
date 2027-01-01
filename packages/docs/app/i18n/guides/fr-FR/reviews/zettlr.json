@@ -113,8 +113,8 @@
       "t": "**Sur un Mac, Zettlr a coupé l’essentiel d’un livre et l’a enregistré bien plus vite que MarkText ou Typora.** Il a enregistré le livre entier en PDF plus vite que Typora mais moins vite que MarkText, et l’a ouvert presque aussi vite que Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "8261944f985a",
-      "t": "Nous avons utilisé Zettlr 4.11.1 en décembre 2026, sur Mac et Linux (Debian 13). Sur Mac, Zettlr 4.11.1 a exporté quatre chapitres dans l’ordre vers un fichier HTML unique sans compte. Deux clés de citation sont devenues (Nair 2025) et (Park 2024), avec les deux sources dans la bibliographie. Nous avons rédigé le fichier de bibliothèque à la main au format CSL JSON de Zotero. Nous ne l’avons pas exporté depuis Zotero. Quatre des 20 fichiers Markdown ont réussi dans Zettlr 4.11.1."
+      "h": "2bf433c3c0fc",
+      "t": "Nous avons utilisé Zettlr 4.11.1 en décembre 2026, sur Mac et Linux (Debian 13). Sur Mac, Zettlr 4.11.1 a exporté quatre chapitres dans l’ordre vers un fichier HTML unique sans compte. Deux clés de citation sont devenues (Nair 2025) et (Park 2024), avec les deux sources dans la bibliographie. Nous avons rédigé le fichier de bibliothèque à la main au format CSL JSON de Zotero. Nous ne l’avons pas exporté depuis Zotero. 4 des 20 fichiers Markdown ont réussi dans Zettlr 4.11.1."
     },
     "rev:zettlr:method[1][0]": {
       "h": "52ca16183a09",
@@ -153,12 +153,12 @@
       "t": "À quoi vous attendre"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "cfb33cb5c303",
-      "t": "Ouvre les fichiers, vérifiez la mise en page"
+      "h": "78b38ce4a296",
+      "t": "La plupart s’affichaient mal à l’écran"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "aa7024c67cc9",
-      "t": "Les deux applications utilisent des fichiers Markdown ordinaires : rien à convertir, et Typora peut toujours les ouvrir. Votre thème Typora n’est pas conservé."
+      "h": "e91fb5195939",
+      "t": "Les deux utilisent des fichiers Markdown ordinaires, il n’y a donc rien à convertir et votre texte reste là quand vous enregistrez. Votre thème Typora n’est pas repris."
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -261,8 +261,8 @@
       "t": "Que dois-je configurer avant de commencer un long brouillon ?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "025cf0e8c08c",
-      "t": "**Activez d’abord la sauvegarde automatique.** Elle est désactivée au départ, donc un arrêt forcé sous Linux fait perdre les modifications non enregistrées.\n\nUn utilisateur Mac a signalé neuf plantages dans les versions 4.7 et 4.8, dont certains dans les 15 minutes suivant l’ouverture de l’application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant la rédaction d’un chapitre comportant environ 300 images. Ce rapport est toujours ouvert.\n\nUne page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour un PDF mis en page comme un article imprimé, vous aurez généralement besoin d’un programme gratuit appelé LaTeX."
+      "h": "d4acc13c5a61",
+      "t": "**Activez d’abord la sauvegarde automatique.** Elle est désactivée au départ. Si Zettlr est forcé à quitter, vous perdez tout ce que vous n’avez pas enregistré.\n\nUn utilisateur Mac a signalé neuf plantages dans les versions 4.7 et 4.8, dont certains dans les 15 minutes suivant l’ouverture de l’application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant la rédaction d’un chapitre comportant environ 300 images. Ce rapport est toujours ouvert.\n\nUne page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour un PDF mis en page comme un article imprimé, vous aurez généralement besoin d’un programme gratuit appelé LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

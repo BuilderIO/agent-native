@@ -121,7 +121,7 @@
       "t": "Auf einem separaten Mac nutzten wir MarkText 0.24.0 mit Pandoc 3.15, um eine kurze Markdown-Datei zu exportieren. Wir prüften die Dokumentstruktur in der .docx-Datei auf Überschriftenformate, Absatztext und Listennummerierung. Das Layout in Word prüften wir nicht. In einem separaten Linux-Lauf mit MarkText 0.24.0 haben wir eine Tabellenzeile nach oben verschoben und wieder zurückgezogen, und das Ziehen von Spalten haben wir nicht getestet. Wir haben den Text der Linux-PDF geprüft. Für die Layoutprüfung haben wir MarkText 0.24.0 aus dem Quellcode gebaut, weil beim offiziellen Mac-Download kein Fenster geöffnet wurde. Wir haben 12 von 592 Seiten geprüft. Das Buch enthielt keine Bilder, Tabellen oder Code. Die Rechtschreibprüfung markierte keine unserer beiden falschen Schreibweisen, und wir konnten nicht herausfinden, warum; probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
     },
     "rev:marktext:method[6][0]": {
-      "h": "c27cf0feec49",
+      "h": "833937b28212",
       "t": "Den fehlenden Tabellentext haben wir selbst zweimal gesehen (eine Datei verlor rund 8.000 Wörter über 212 Zeilen und eine andere verlor zwei Zeilen). MarkText verarbeitete unter Linux 8 der 18 öffentlichen Dateien sauber, während Typora auf einem Mac 7 von 18 schaffte. Unter Linux fielen zwei eingefügte Zeilen tabulatorgetrennten Texts in eine Zelle zusammen, und eine exportierte Webseite verlinkte auf einen lokalen Bildpfad. Unsere Angaben zu verlorenen, nicht gespeicherten Änderungen in früheren Versionen stammen von Nutzern und Entwicklern. Alles Weitere stammt aus den Anleitungen und dem Code von MarkText, öffentlichen Fehlerberichten und Beiträgen auf Hacker News. Die gespeicherten Kopien haben wir im Dezember 2026 in Typora 1.14.18 auf einem Mac erneut geöffnet. In der kostenlosen Testversion von Typora haben wir vier kleine Dateien mit zusätzlichen Zellen in einer Tabelle ausprobiert. Beim Tippen in die Tabelle und Speichern wurden diese Zellen entfernt. Beim Bearbeiten eines Absatzes darunter blieben sie erhalten."
     },
     "rev:marktext:compat.heading": {
@@ -153,8 +153,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "304a04263372",
-      "t": "Manche Dateien beim Speichern geändert"
+      "h": "ce03194d808e",
+      "t": "Mehr als die Hälfte hatte ein Problem"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
       "h": "27a385206d20",
@@ -213,8 +213,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "3dd74da16675",
-      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Wählen Sie Typora, wenn Sie Seitenzahlen benötigen.\n\nBeide Editoren brauchen für Word-Dateien ein kostenloses Hilfsprogramm namens Pandoc. Aktivieren Sie in MarkText unter Preferences → Images & export die Option Enable Pandoc conversion und wählen Sie dann File → Convert with Pandoc → Word (.docx). Unser Word-Export behielt Überschriften, Absätze und Aufzählungspunkte bei. Den Word-Export in Typora haben wir nicht getestet."
+      "h": "551640a4aa8a",
+      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Wählen Sie Typora, wenn Sie Seitenzahlen benötigen.\n\nBeide Editoren brauchen für Word-Dateien ein kostenloses Hilfsprogramm namens Pandoc. Aktivieren Sie in MarkText unter Preferences → Images & export die Option Enable Pandoc conversion und wählen Sie dann File → Convert with Pandoc → Word (.docx). Den Word-Export in Typora haben wir nicht getestet."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

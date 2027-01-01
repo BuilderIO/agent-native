@@ -121,7 +121,7 @@
       "t": "Sur un autre Mac, nous avons utilisé MarkText 0.24.0 avec Pandoc 3.15 pour exporter un court fichier Markdown. Nous avons vérifié la structure du document dans le fichier .docx (styles de titre, texte du paragraphe et numérotation des listes). Nous n’avons pas vérifié la mise en page dans Word. Lors d'un test Linux séparé de MarkText 0.24.0, nous avons déplacé une ligne de tableau vers le haut puis l'avons ramenée par glisser-déposer, sans tester le déplacement des colonnes. Nous avons vérifié le texte du PDF Linux. Pour le contrôle de la mise en page, nous avons compilé MarkText 0.24.0 depuis les sources, car le téléchargement Mac officiel n'ouvrait aucune fenêtre. Nous avons inspecté 12 pages sur 592. Le livre ne contenait ni images, ni tableaux, ni code. Le correcteur orthographique n'a signalé aucune de nos deux fautes, et nous n'avons pas pu en déterminer la raison : essayez donc sur votre propre ordinateur avant de vous y fier."
     },
     "rev:marktext:method[6][0]": {
-      "h": "c27cf0feec49",
+      "h": "833937b28212",
       "t": "Nous avons constaté nous-mêmes la disparition du texte dans les tableaux à deux reprises (un fichier a perdu environ 8 000 mots sur 212 lignes et un autre a perdu deux lignes). MarkText a traité proprement 8 des 18 fichiers publics sous Linux, tandis que Typora en a traité 7 sur 18 sur un Mac. Sous Linux, coller deux lignes de texte séparées par des tabulations les a réduites à une seule cellule, et une page web exportée pointait vers un chemin d’image local. Les informations sur la perte de modifications non enregistrées dans les versions précédentes viennent des utilisateurs et des développeurs. Le reste provient des guides de MarkText, de son code, de ses rapports de bogues publics et des messages publiés sur Hacker News. En décembre 2026, nous avons rouvert les copies enregistrées dans Typora 1.14.18 sur un Mac. Avec la version d’essai gratuite de Typora, nous avons essayé quatre petits fichiers contenant des cellules supplémentaires dans un tableau. La saisie dans le tableau suivie d’un enregistrement a supprimé ces cellules. La modification d’un paragraphe en dessous les a préservées."
     },
     "rev:marktext:compat.heading": {
@@ -153,8 +153,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "304a04263372",
-      "t": "Certains fichiers ont changé à l’enregistrement"
+      "h": "ce03194d808e",
+      "t": "Plus de la moitié a posé problème"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
       "h": "27a385206d20",
@@ -213,8 +213,8 @@
       "t": "MarkText peut-il enregistrer un PDF ou un document Word ?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "3dd74da16675",
-      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Choisissez Typora si vous avez besoin de numéros de page.\n\nLes deux éditeurs nécessitent un outil gratuit appelé Pandoc pour les fichiers Word. Dans MarkText, activez Enable Pandoc conversion sous Preferences → Images & export, puis choisissez File → Convert with Pandoc → Word (.docx). Notre export Word a conservé les titres, les paragraphes et les listes à puces. Nous n’avons pas testé l’export Word dans Typora."
+      "h": "551640a4aa8a",
+      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Choisissez Typora si vous avez besoin de numéros de page.\n\nLes deux éditeurs nécessitent un outil gratuit appelé Pandoc pour les fichiers Word. Dans MarkText, activez Enable Pandoc conversion sous Preferences → Images & export, puis choisissez File → Convert with Pandoc → Word (.docx). Nous n’avons pas testé l’export Word dans Typora."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

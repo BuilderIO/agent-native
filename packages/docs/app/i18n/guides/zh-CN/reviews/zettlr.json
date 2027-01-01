@@ -113,7 +113,7 @@
       "t": "**在 Mac 上，Zettlr 剪切书的大部分并保存的速度远快于 MarkText 和 Typora。** 它将整本书保存为 PDF 比 Typora 快、比 MarkText 慢，打开速度几乎与 Typora 一样快。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "8261944f985a",
+      "h": "2bf433c3c0fc",
       "t": "我们于 2026 年 12 月在 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1 进行测试。Mac 上的 Zettlr 4.11.1 无需账户即可按顺序将四章内容导出为一个 HTML 文件。两个引用键变成了 (Nair 2025) 和 (Park 2024)，且两个来源都出现在了参考文献中。我们按照 Zotero 的 CSL JSON 格式手动编写了文献库文件，而不是从 Zotero 导出的。20 个 Markdown 文件在 Zettlr 4.11.1 中通过了 4 个。"
     },
     "rev:zettlr:method[1][0]": {
@@ -153,12 +153,12 @@
       "t": "使用预期"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "cfb33cb5c303",
-      "t": "可打开文件，需检查排版"
+      "h": "78b38ce4a296",
+      "t": "大多数在屏幕上显示有误"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "aa7024c67cc9",
-      "t": "两款应用都使用普通 Markdown 文件，因此无需转换，Typora 仍然可以打开这些文件。您的 Typora 主题不会随文件一起保留。"
+      "h": "e91fb5195939",
+      "t": "两款应用都使用普通 Markdown 文件，因此无需转换，保存时你的文字也都会保留下来。你的 Typora 主题不会随文件一起保留。"
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -261,8 +261,8 @@
       "t": "开始写长篇草稿前，我需要做哪些设置？"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "025cf0e8c08c",
-      "t": "**先打开自动保存。**默认是关闭的，因此在 Linux 上强制退出会丢失未保存的编辑。\n\n一位 Mac 用户报告，在 4.7 和 4.8 版本中崩溃了九次，有些在打开应用 15 分钟内就发生了。\n\n最后两次在 2026 年 10 月，发生在撰写一个包含约 300 张图片的章节时。该报告仍处于开放状态。\n\n网页、Word 文档或简单的 PDF 不需要额外软件。\n\n对于排版像印刷论文那样的 PDF，你通常需要一个名为 LaTeX 的免费程序。"
+      "h": "d4acc13c5a61",
+      "t": "**先打开自动保存。**默认是关闭的。如果 Zettlr 被强制退出，未保存的内容都会丢失。\n\n一位 Mac 用户报告，在 4.7 和 4.8 版本中崩溃了九次，有些在打开应用 15 分钟内就发生了。\n\n最后两次在 2026 年 10 月，发生在撰写一个包含约 300 张图片的章节时。该报告仍处于开放状态。\n\n网页、Word 文档或简单的 PDF 不需要额外软件。\n\n对于排版像印刷论文那样的 PDF，你通常需要一个名为 LaTeX 的免费程序。"
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

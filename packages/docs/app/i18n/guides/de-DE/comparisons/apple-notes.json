@@ -113,8 +113,8 @@
       "t": "Kann ich meine Apple Notes nach AFFiNE bringen?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "481d78c2acd4",
-      "t": "**Rechne mit Formatierungskorrekturen, wenn du Notizen über Markdown überträgst.** Du kannst Notizen auf einem Mac einzeln aus Apple Notes exportieren, allerdings können importierte Notizen ihre Formatierung verlieren, und AFFiNE überspringt gelegentlich eine Datei, ohne ein Dokument anzulegen."
+      "h": "e3869f14be42",
+      "t": "**Verlass dich nicht auf einen sauberen Umzug.** Keine der von uns getesteten Notizen kam am Stück an, und AFFiNE hat eine komplett ausgelassen. Du kannst Notizen auf einem Mac einzeln aus Apple Notes exportieren, behalte also die Originale."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,12 +297,12 @@
       "t": "Eine Notiz nach der anderen"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "916b0b95d864",
-      "t": "Formatierung beim Import beschädigt"
+      "h": "b7362c9fb2aa",
+      "t": "Keine kam intakt an"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "d3817db0b28e",
-      "t": "Importierte Notizen können ihre Formatierung verlieren oder Wörter zusammenschreiben, und **AFFiNE erstellt gelegentlich überhaupt kein Dokument**."
+      "h": "f72f2d3f8f8c",
+      "t": "**Verlass dich nicht auf einen sauberen Umzug.** Keine der von uns getesteten Notizen kam am Stück an, und AFFiNE hat eine komplett ausgelassen."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

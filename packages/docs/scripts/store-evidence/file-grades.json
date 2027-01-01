@@ -178,7 +178,7 @@
     "notes": {
       "MarkText": "Checked on Linux. Even Typora didn’t render every file in the set cleanly.",
       "Zettlr": "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.",
-      "Typora": "Checked on a Mac in Typora’s free trial after a small heading edit."
+      "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit."
     }
   },
   "premiere-pro": {
