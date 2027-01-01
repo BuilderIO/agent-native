@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** ouvre vos projets existants dans Agent-Native. Vérifiez Open VSX avant de changer, car certaines extensions Microsoft sont absentes."
     },
     "rev:code-server:v.good[0]": {
-      "h": "da67e840fbf0",
-      "t": "**Notre raccourci personnalisé a survécu à un redémarrage.** Dans code-server auto-hébergé, nos paramètres copiés depuis VS Code ont aussi conservé le thème clair, les numéros de ligne relatifs et le retour à la ligne automatique."
+      "h": "8a104a8d95b7",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "rev:code-server:method[0][0]": {
-      "h": "40c589c021fe",
-      "t": "Nous avons vérifié les fonctionnalités de la version que vous installez ici. Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur, nous avons vérifié le thème, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U et vérifié le texte enregistré. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
+      "h": "2f626dbb01ad",
+      "t": "Nous avons vérifié les fonctionnalités de la version que vous installez ici, et recherché sur Open VSX les 50 extensions VS Code les plus installées (36 étaient répertoriées). Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur (et dans un profil Chrome vierge), nous avons vérifié le thème clair, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U pour passer le texte sélectionné en majuscules et vérifié le fichier enregistré. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,16 +157,16 @@
       "t": "Les réglages copiés ont fonctionné"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "586319cd0349",
-      "t": "**Nos paramètres et un raccourci ont fonctionné dans code-server auto-hébergé.** Les onglets du navigateur en auto-hébergement peuvent intercepter certains raccourcis."
+      "h": "f3aad4bc9026",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici. Les onglets du navigateur peuvent encore intercepter certains raccourcis."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
-      "h": "afa18d17d255",
-      "t": "36 sur 50 répertoriées"
+      "h": "cd9254f5aa7e",
+      "t": "La plupart des populaires sont répertoriées"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "8863072ee258",
-      "t": "Sur les 50 extensions VS Code les plus installées, Open VSX en listait 36, dont GitLens, Prettier et ESLint. **Pylance, Live Share, Remote SSH, Dev Containers et les outils C# et C++ de Microsoft manquaient.**"
+      "h": "a56665447d83",
+      "t": "Open VSX répertorie la plupart des extensions populaires, dont GitLens, Prettier et ESLint, mais **Pylance, Live Share, Remote SSH, Dev Containers et les outils C# et C++ de Microsoft manquent.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -213,8 +213,8 @@
       "t": "Pouvez-vous garder vos raccourcis VS Code ?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "2502e8705e12",
-      "t": "**Alt+Shift+U a passé le texte sélectionné en majuscules.** Nous avons copié un raccourci personnalisé dans code-server 4.150.0 auto-hébergé sur Mac. Il a de nouveau fonctionné après le redémarrage du serveur et l’ouverture de l’éditeur dans un profil Chrome vierge. Le navigateur peut encore intercepter un raccourci et fermer un onglet quand vous vouliez fermer un fichier."
+      "h": "e83a536a9f73",
+      "t": "**Les paramètres VS Code et les raccourcis personnalisés copiés sont repris dans code-server auto-hébergé et survivent aux redémarrages.** Dans un onglet du navigateur, toutefois, Chrome ou Safari peuvent encore intercepter des raccourcis et fermer un onglet quand vous vouliez fermer un fichier."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -703,18 +703,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "Comment nous évaluons la vitesse"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "Remplacer 390 000"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "Trier 1 560 000 lignes"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "Modifier 10 000 éléments d’un coup"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
