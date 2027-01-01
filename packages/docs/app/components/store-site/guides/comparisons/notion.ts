@@ -139,7 +139,7 @@ export const notion: GuideData = {
       {
         id: "relations",
         name: "Link one table to another",
-        note: "AppFlowy’s Two-way relation keeps linked tables updated when you rename an item, and our links survived a restart.",
+        note: "AppFlowy’s Two-way relation keeps linked tables updated when you rename an item. Both links survived a restart.",
         values: ["verified", "verified", "missing"],
         sources: [
           "https://www.notion.com/help/relations-and-rollups",

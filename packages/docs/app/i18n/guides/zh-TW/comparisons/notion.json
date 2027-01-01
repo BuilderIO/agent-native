@@ -617,8 +617,8 @@
       "t": "Mac 上的 AppFlowy、Notion 和 AFFiNE"
     },
     "cmp:notion:row:relations.note": {
-      "h": "439812a0af25",
-      "t": "AppFlowy 的 Two-way relation 會在您重新命名項目時維持關聯資料表同步更新，而且我們的關聯在重新啟動後依然保留。"
+      "h": "4f6a941cacaa",
+      "t": "AppFlowy 的 Two-way relation 會在您重新命名項目時維持關聯資料表同步更新。兩個關聯在重新啟動後依然保留。"
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",

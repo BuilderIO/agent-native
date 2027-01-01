@@ -1,7 +1,6 @@
 [
   "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
-  "/apps/alternatives/apple-notes/ None of the 20 notes we tested came through intact, and for one note AFFiNE created no document at all.",
   "/apps/alternatives/arc/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/alternatives/autocad/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/alternatives/autocad/ QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
@@ -33,7 +32,6 @@
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
   "/apps/alternatives/substance-3d-designer/ Only 4 of 12 Designer projects returned from MaterialCraft looking right.",
   "/apps/alternatives/substance-3d-painter/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
-  "/apps/alternatives/typora/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/audacity/ Version 4.0.2 restored automatic saving while you record.",
   "/apps/reviews/cadcraft/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/reviews/calendar/ 0 of 4 sample files",
@@ -42,9 +40,6 @@
   "/apps/reviews/comfyui/ After ComfyUI · Pablo Garcia Saldaña.jpg), CC0 1.0 · Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
   "/apps/reviews/comfyui/ ComfyUI · ComfyUI inpainting workflow run locally on an M4 Mac",
   "/apps/reviews/compositor/ Compositor opened 23 of our 26 sample PSDs and refused the three 32-bit files.",
-  "/apps/reviews/designcraft/ Only 5 of 16 IDML handoffs came back intact, RGB colors can fail PDF/X-4 checks, and PDF/X-1a has a reported gradient-banding bug.",
-  "/apps/reviews/designcraft/ Only 5 of 16 layouts came back to InDesign intact.",
-  "/apps/reviews/designcraft/ Only 5 of 16 returned IDML layouts matched in InDesign, and none of the nine with linked pictures passed.",
   "/apps/reviews/figcraft/ Exporting to .fig drops notes, measurements and pattern fills, and most returned layouts shifted visually (only 5 of 19 matched in Figma).",
   "/apps/reviews/filmcraft/ Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
   "/apps/reviews/freecad/ Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.",
@@ -53,16 +48,13 @@
   "/apps/reviews/librecad/ We measured the PDF only, not a paper print.",
   "/apps/reviews/librecad/ We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
-  "/apps/reviews/marktext/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/open-webui/ 10 of 10 sample chats",
   "/apps/reviews/shotcut/ A five-minute film took about four times as long to export in Shotcut on our Mac.",
   "/apps/reviews/shotcut/ If your Mac is stuck on macOS 11, get version 24.11.17 instead.",
   "/apps/reviews/shotcut/ Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
   "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
-  "/apps/reviews/stackedit/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
   "/apps/reviews/texturecraft/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
-  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
-  "/apps/reviews/zettlr/ Typora itself got 7 right out of the 18 we counted for it."
+  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc."
 ]

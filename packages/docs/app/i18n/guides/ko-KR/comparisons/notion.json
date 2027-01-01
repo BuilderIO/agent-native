@@ -617,8 +617,8 @@
       "t": "Mac의 AppFlowy, Notion, AFFiNE"
     },
     "cmp:notion:row:relations.note": {
-      "h": "439812a0af25",
-      "t": "AppFlowy의 Two-way relation은 항목 이름을 바꾸면 연결된 표를 계속 최신 상태로 유지하며, 테스트한 연결도 재시작 후 그대로 유지되었습니다."
+      "h": "4f6a941cacaa",
+      "t": "AppFlowy의 Two-way relation은 항목 이름을 바꾸면 연결된 표를 계속 최신 상태로 유지합니다. 두 연결 모두 재시작 후에도 그대로 유지되었습니다."
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",
