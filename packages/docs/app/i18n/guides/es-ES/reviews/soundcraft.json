@@ -5,8 +5,8 @@
       "t": "Reseña de SoundCraft: ¿Puede sustituir a Audition en 2027?"
     },
     "rev:soundcraft:edition": {
-      "h": "4a8868dc1fba",
-      "t": "Diciembre de 2026 · SoundCraft 0.21.0 · Get instala la versión web"
+      "h": "2a42735b237c",
+      "t": "Diciembre de 2026 · SoundCraft 0.21.0 · Versión web"
     },
     "rev:soundcraft:choice": {
       "h": "79179c569276",
@@ -29,8 +29,8 @@
       "t": "**Planifica un paso más si publicas un MP3.** SoundCraft guarda WAV, AIFF o FLAC, así que necesitarás otra aplicación para el archivo final."
     },
     "rev:soundcraft:snag": {
-      "h": "128004bef9bd",
-      "t": "**Las grabaciones largas pueden perder el final en silencio.** Ajustar la sesión a la frecuencia de muestreo de tu grabación mantuvo intacta nuestra grabación completa."
+      "h": "d1bf2bf00639",
+      "t": "**Las grabaciones largas pueden perder el final en silencio.** Antes de importar, iguala la frecuencia de muestreo de la sesión a la de la grabación."
     },
     "rev:soundcraft:comparison": {
       "h": "5697d03daef4",
@@ -65,16 +65,16 @@
       "t": "**Puedes dejarle las partes tediosas a un agente de IA.** SoundCraft se puede controlar con el agente que ya usas. Un ingeniero de sonido dice que funciona sorprendentemente bien en el trabajo real."
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "f938533697b1",
-      "t": "**Las grabaciones largas pueden perder el final en silencio.** La nuestra perdió los últimos 22 minutos cuando la frecuencia de muestreo de la sesión no coincidía, mientras que ajustar la sesión a la frecuencia de la grabación antes de importar mantuvo el archivo completo."
+      "h": "d1bf2bf00639",
+      "t": "**Las grabaciones largas pueden perder el final en silencio.** Antes de importar, iguala la frecuencia de muestreo de la sesión a la de la grabación."
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
       "t": "**Empieza una sesión nueva antes de una exportación larga.** Una de nuestras exportaciones largas se quedó sin memoria en una sesión que ya habíamos usado para otros trabajos. En una sesión nueva se completó."
     },
     "rev:soundcraft:v.bad[2]": {
-      "h": "b25f815de5d2",
-      "t": "**Bounce Mix convierte las voces mono en estéreo y más bajas.** Cada lado salió 3 dB más bajo en nuestros clips mono; Export Clips as Files evita eso cuando no necesitas efectos de mezcladora."
+      "h": "787cd40dfea7",
+      "t": "**Bounce Mix convierte las voces mono en estéreo y más bajas.** Si no necesitas efectos del mezclador, usa Export Clips as Files para conservar el audio mono."
     },
     "rev:soundcraft:v.bad[3]": {
       "h": "08ed4c6b2cc2",
@@ -237,8 +237,8 @@
       "t": "¿Puede SoundCraft ajustar el volumen de un pódcast al nivel adecuado?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "e38ea0d8a544",
-      "t": "**Subimos nuestra mezcla del podcast de −21.5 a −16 LUFS.** Bajar el umbral del maximizador de la pista máster eleva el nivel.\n\nSoundCraft solo muestra la lectura de sonoridad después de exportar, así que cada ajuste necesita otra exportación para comprobarlo."
+      "h": "1743c59f2a8a",
+      "t": "**Baja el umbral del maximizador de la pista maestra para subir el volumen.**\n\nSoundCraft solo muestra la lectura de sonoridad después de exportar, así que cada ajuste necesita otra exportación para comprobarlo."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -261,8 +261,8 @@
       "t": "¿Por qué desapareció el final de una grabación larga?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "7600af8c2346",
-      "t": "**Una discrepancia en la frecuencia de muestreo nos costó los últimos 22 minutos.** SoundCraft no avisó cuando importamos una grabación de casi dos horas a 44.1 kHz en una sesión a 48 kHz.\n\nAjustar la sesión a la frecuencia de 44.1 kHz de la grabación antes de importar trajo la grabación completa."
+      "h": "d5dad1033cce",
+      "t": "**Comprueba el final antes de editar.** En una sesión de 48 kHz, una grabación de 44,1 kHz perdió los últimos 22 minutos sin aviso. Al fijar 44,1 kHz antes de importar, se conservó entera."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -449,8 +449,8 @@
       "t": "Audition iguala el volumen de varios clips a la vez. En SoundCraft, una aplicación de Normalize dejó dos clips con el mismo pico visible."
     },
     "rev:soundcraft:note:recording": {
-      "h": "7d6b6cfc5304",
-      "t": "La edición de SoundCraft que se instala con Get no puede usar un micrófono. La versión de escritorio de su propio sitio web sí permite grabar."
+      "h": "3075d5b3ece3",
+      "t": "La edición de SoundCraft que se instala aquí no puede usar un micrófono. La versión de escritorio de su propio sitio web sí permite grabar."
     },
     "rev:soundcraft:slides[0].credit.text": {
       "h": "ccb21f20e016",

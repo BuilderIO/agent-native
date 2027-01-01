@@ -77,8 +77,8 @@
       "t": "**Músicas grandes podem ficar lentas.** Alterar ou exportar uma música muito densa no site demorou o bastante para interromper o trabalho."
     },
     "rev:opendaw:perf": {
-      "h": "9f95231f871f",
-      "t": "**Espere pausas quando a música cresce.** Em uma música muito densa no site do openDAW, mover todas as notas para um novo tom levou vários segundos, e salvar o áudio, cerca de 16.\n\nO gráfico o mostra ao lado do Ableton Live e do Helio, um editor de notas gratuito. Os dois fizeram cada uma dessas tarefas bem antes. Em uma música menor, mover a linha de baixo levou cerca de meio segundo, mas o áudio clipou na exportação no volume padrão."
+      "h": "79e2cd26e1e4",
+      "t": "**Arranjos densos podem ficar lentos no site do openDAW.** O Ableton Live e o Helio transpõem uma música inteira e exportam áudio mais rápido. Confira os níveis antes de exportar mesmo em projetos menores. O volume padrão pode causar distorção por saturação.\n\nConfira a duração das notas no MIDI exportado. Algumas notas do baixo podem terminar antes da hora."
     },
     "rev:opendaw:method[0][0]": {
       "h": "ecaa361f20a8",
@@ -121,8 +121,8 @@
       "t": "Não compatível"
     },
     "rev:opendaw:compat.table.row[0].c[1]": {
-      "h": "c93d5b5fccee",
-      "t": "O openDAW não abre Live Sets; **os dispositivos originais e a grade de cenas continuam no Live**."
+      "h": "672835f46934",
+      "t": "O openDAW não abre Live Sets. **Os dispositivos originais e a grade de cenas continuam no Live**."
     },
     "rev:opendaw:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -137,8 +137,8 @@
       "t": "Reaberto em um segundo Mac"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "820a528f47c0",
-      "t": "No site, as 16 faixas de áudio foram reproduzidas no segundo Mac. Não testamos uma transferência entre edições."
+      "h": "db5dce243454",
+      "t": "Todas as faixas de áudio tocaram no site. Não testamos uma transferência entre edições."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -193,8 +193,8 @@
       "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na versão que você instala aqui."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "23cf48daf4e8",
-      "t": "Em um segundo Mac, abrimos o pacote em um perfil de navegador novo no site openDAW. **Todas as 16 faixas de áudio foram reproduzidas, e a exportação estéreo em WAV correspondeu ao arquivo do primeiro Mac byte por byte.**"
+      "h": "b5b7b84b3517",
+      "t": "**No site, a mixagem sobreviveu à troca de Mac.** Todas as faixas tocaram no outro Mac e os WAVs estéreo eram idênticos."
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
       "h": "94f8609bc990",
@@ -465,8 +465,8 @@
       "t": "O aplicativo web openDAW Studio com um projeto de bateria e baixo preparado onde o menu do aplicativo destaca Save Bundle File to Disk para o pacote .odb portátil, e Escape fecha o menu de volta ao projeto"
     },
     "rev:opendaw:method[1][0]": {
-      "h": "ffc54f2df904",
-      "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
+      "h": "4a16fdbeb88e",
+      "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nEm um segundo Mac, abrimos o pacote em um perfil de navegador novo no site openDAW. Todas as 16 faixas de áudio foram reproduzidas, e a exportação estéreo em WAV correspondeu ao arquivo do primeiro Mac byte por byte."
     }
   }
 }

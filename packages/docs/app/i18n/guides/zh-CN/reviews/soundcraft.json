@@ -5,8 +5,8 @@
       "t": "SoundCraft 评测：到 2027 年它能取代 Audition 吗？"
     },
     "rev:soundcraft:edition": {
-      "h": "4a8868dc1fba",
-      "t": "2026 年 12 月 · SoundCraft 0.21.0 · 点击 Get 会安装网页版"
+      "h": "2a42735b237c",
+      "t": "2026 年 12 月 · SoundCraft 0.21.0 · 网页版"
     },
     "rev:soundcraft:choice": {
       "h": "79179c569276",
@@ -29,8 +29,8 @@
       "t": "**如果你要发布 MP3，请多规划一步。** SoundCraft 保存的是 WAV、AIFF 或 FLAC，因此最终文件还需要另一个应用。"
     },
     "rev:soundcraft:snag": {
-      "h": "128004bef9bd",
-      "t": "**长录音可能悄无声息地丢失结尾。** 把会话采样率设为录音的采样率后，我们的完整录音得以保留。"
+      "h": "d1bf2bf00639",
+      "t": "**长录音可能悄无声息地丢失结尾。**导入前先把会话的采样率设为与录音一致。"
     },
     "rev:soundcraft:comparison": {
       "h": "5697d03daef4",
@@ -65,16 +65,16 @@
       "t": "**繁琐的部分可以交给 AI 智能体处理。** SoundCraft 可以由您已经在使用的智能体控制。一位音频工程师表示，这在实际工作中运行得非常顺畅。"
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "f938533697b1",
-      "t": "**长录音可能悄无声息地丢失结尾。** 我们的录音在会话采样率不匹配时丢了最后 22 分钟，而在导入前把会话设为录音的采样率，就能保住完整文件。"
+      "h": "d1bf2bf00639",
+      "t": "**长录音可能悄无声息地丢失结尾。**导入前先把会话的采样率设为与录音一致。"
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
       "t": "**导出较长内容前，请新建一个工程。** 我们有一次在已用于其他工作的工程中导出较长内容时，遇到了内存不足。新建工程后就成功导出了。"
     },
     "rev:soundcraft:v.bad[2]": {
-      "h": "b25f815de5d2",
-      "t": "**Bounce Mix 会把单声道人声变成双声道并降低音量。** 在我们的单声道片段里，每边都低了 3 dB；不需要混音器效果时，用 Export Clips as Files 可以避免这一点。"
+      "h": "787cd40dfea7",
+      "t": "**Bounce Mix 会把单声道人声变成双声道并降低音量。**如果不需要混音器效果，请用 Export Clips as Files 保留单声道。"
     },
     "rev:soundcraft:v.bad[3]": {
       "h": "08ed4c6b2cc2",
@@ -237,8 +237,8 @@
       "t": "SoundCraft 能把播客调整到合适的响度吗？"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "e38ea0d8a544",
-      "t": "**我们把播客混音从 −21.5 调高到了 −16 LUFS。**降低主音轨上 maximizer 的阈值可以提升电平。\n\nSoundCraft 只在导出后显示响度读数，因此每次调整都需要再导出一次才能检查。"
+      "h": "1743c59f2a8a",
+      "t": "**调低主轨上最大化器的阈值即可提高音量。**\n\nSoundCraft 只在导出后显示响度读数，因此每次调整都需要再导出一次才能检查。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -261,8 +261,8 @@
       "t": "长录音的结尾为什么消失了？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "7600af8c2346",
-      "t": "**采样率不匹配让我们丢了最后 22 分钟。**我们把一段近两小时、44.1 kHz 的录音导入 48 kHz 的会话时，SoundCraft 没有给出任何警告。\n\n在导入前把会话设为录音的 44.1 kHz 速率，就能把完整录音导入进来。"
+      "h": "d5dad1033cce",
+      "t": "**编辑前先检查录音结尾。** 在 48 kHz 会话中，一段 44.1 kHz 录音的最后 22 分钟丢失了，没有警告。导入前把会话设为 44.1 kHz，录音就完整保留了。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -449,8 +449,8 @@
       "t": "Audition 可以同时统一多个片段的响度。在 SoundCraft 中，使用一次 Normalize 就让两个片段的可见峰值相同。"
     },
     "rev:soundcraft:note:recording": {
-      "h": "7d6b6cfc5304",
-      "t": "通过 Get 安装的 SoundCraft 版本无法使用麦克风。从其官网获取的桌面版可以录音。"
+      "h": "3075d5b3ece3",
+      "t": "在这里安装的 SoundCraft 版本无法使用麦克风。从其官网获取的桌面版可以录音。"
     },
     "rev:soundcraft:slides[0].credit.text": {
       "h": "ccb21f20e016",

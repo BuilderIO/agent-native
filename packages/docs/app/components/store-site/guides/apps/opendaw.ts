@@ -42,7 +42,7 @@ export const opendaw: AppGuide = {
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
   performance:
-    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. In a smaller song, moving the bass line took about half a second, but the audio clipped on export at the default volume.",
+    "**Expect delays with dense arrangements on the openDAW website.** Ableton Live and Helio are quicker at transposing a whole song and exporting audio. Even on a smaller project, check your levels before exporting. The default volume can cause clipping.\n\nCheck the length of the notes in your exported MIDI file. Some bass notes can end early.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {
@@ -55,7 +55,7 @@ export const opendaw: AppGuide = {
           app: "Ableton Live Sets (.als)",
           cells: [
             { status: "missing", text: "Not supported" },
-            "openDAW can’t open Live Sets; **original devices and the scene grid stay in Live**.",
+            "openDAW can’t open Live Sets. **Original devices and the scene grid stay in Live**.",
           ],
         },
         {
@@ -69,7 +69,7 @@ export const opendaw: AppGuide = {
           app: "Project bundle (.odb)",
           cells: [
             { status: "verified", text: "Reopened on a second Mac" },
-            "On the website, all 16 audio tracks played on the second Mac. We didn’t test a transfer between editions.",
+            "All the audio tracks played on the website. We didn’t test a transfer between editions.",
           ],
         },
       ],
@@ -85,7 +85,7 @@ export const opendaw: AppGuide = {
   method: [
     [smallSongMethod],
     [
-      "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
+      "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nOn a second Mac, we opened the bundle in a fresh browser profile on the openDAW website. All 16 audio tracks played, and the stereo WAV export matched the first Mac’s file byte for byte.",
     ],
   ],
   credits: [
@@ -171,7 +171,7 @@ export const opendaw: AppGuide = {
         },
         {
           text: [
-            "On a second Mac, we opened the bundle in a fresh browser profile on the openDAW website. **All 16 audio tracks played, and the stereo WAV export matched the first Mac’s file byte for byte.**",
+            "**On the website, the mix survived the move.** Every track played on the other Mac, and the stereo WAV exports were identical.",
           ],
         },
         {

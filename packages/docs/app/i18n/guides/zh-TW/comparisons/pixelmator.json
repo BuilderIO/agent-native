@@ -117,8 +117,8 @@
       "t": "Pixelmator Pro 可以開啟有圖層的 Photoshop 檔案嗎？"
     },
     "alt:pixelmator:orig.rev.qa[1].a": {
-      "h": "f095e88bc852",
-      "t": "**可以，文字、遮罩和 Curves 調整都各自保持獨立。** 我們在訂閱版應用程式中開啟了一張七圖層海報，沒有編輯它，也沒有將它寄回 Photoshop。"
+      "h": "b867aa6e9841",
+      "t": "**可以，文字、遮罩和 Curves 調整都各自保持獨立。**這是用訂閱版開啟一張海報時的結果。未測試儲存後再用 Photoshop 開啟。"
     },
     "alt:pixelmator:orig.rev.qa[1].sources[0]": {
       "h": "978e6f6f5c72",
@@ -241,8 +241,8 @@
       "t": "**PhotoCraft 的 Photoshop 風格面板適合圖層編輯。**開發者可以透過它獨立的命令列應用程式，使用 MCP 檢視文件。"
     },
     "alt:pixelmator:app:photocraft.unique": {
-      "h": "b5f91726c76b",
-      "t": "在**PhotoCraft 的 Mac 應用程式**中，我們修改了海報上的城市名稱並儲存為 PSD。文字在 Photoshop 中仍可編輯。"
+      "h": "edfc1956fb23",
+      "t": "用 **Mac 版 PhotoCraft** 改過錯字後，文字仍有可能在 Photoshop 中編輯。列印前請檢查對齊方式。"
     },
     "alt:pixelmator:app:photocraft.good": {
       "h": "51d6ad701494",
@@ -253,12 +253,12 @@
       "t": "**使用者回報 PhotoCraft 發生當機，且該軟體仍處於早期 alpha 階段。** 在 Mac 上進行去背時需要清理，且沒有 AI 放大工具。"
     },
     "alt:pixelmator:app:photocraft.rev.intro": {
-      "h": "f50ad89adb4b",
-      "t": "**如果您用過 Photoshop，PhotoCraft 的面板會讓您覺得很熟悉。**我們在 Mac 應用程式中測試了海報編輯和去背功能，而「Get」會安裝網頁版。"
+      "h": "b17ea999f0ad",
+      "t": "**如果您用過 Photoshop，PhotoCraft 的面板會讓您覺得很熟悉。**我們在 Mac 應用程式中測試了海報編輯和去背功能，而這裡安裝的是網頁版。"
     },
     "alt:pixelmator:app:photocraft.rev.good[0]": {
-      "h": "7ceb7c1f95ad",
-      "t": "**您可以把可編輯的文字傳回 Photoshop。**我們在 PhotoCraft 中修改了一個城市名稱，之後在 Photoshop 開啟 PSD 時，仍然可以編輯文字。"
+      "h": "2c0edaedd2b7",
+      "t": "**您可以把可編輯的文字傳回 Photoshop。**先檢查對齊方式。置中的文字可能稍微偏移。"
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
       "h": "577895e58689",
@@ -273,8 +273,8 @@
       "t": "**使用者回報編輯時發生當機**，包括合併圖層時。開發團隊將 PhotoCraft 描述為早期 alpha 版本。"
     },
     "alt:pixelmator:app:photocraft.rev.bad[1]": {
-      "h": "3040952732d4",
-      "t": "**去背時可能會留下背景斑塊。** PhotoCraft 在我們的貓頭鷹周圍留下大量背景，即使選取範圍更緊密，頭後和耳簇之間仍留下斑塊。"
+      "h": "b9cc1f26e413",
+      "t": "**去背時可能會留下背景斑塊。**即使選取範圍很貼合，細羽周圍也可能需要手動清理。"
     },
     "alt:pixelmator:app:photocraft.rev.bad[2]": {
       "h": "1f7d77950238",
@@ -349,8 +349,8 @@
       "t": "**兩款編輯器都無法開啟我們的 Pixelmator 專案。** PSD 複本可以保留設計的外觀，卻會遺失可編輯圖層。"
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "cae51daaf30f",
-      "t": "PSD 計數涵蓋 Photoshop 範本。我們開啟一張海報時，Pixelmator Pro 保留了文字、遮罩與 Curves 調整的獨立性。我們沒有編輯它，也沒有將它送回 Photoshop。"
+      "h": "f6831ab569d5",
+      "t": "PSD 結果針對 Photoshop 範本，無法判斷 Pixelmator 專案轉換後的效果。"
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -373,8 +373,8 @@
       "t": "1.9.5 版通過 10 個，共 19 個"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "7fff229e4ecf",
-      "t": "**我們的十個 PXD 檔案沒有一個能開啟。** 在 Compositor 1.9.5 中通過的十個 PSD，存回後可編輯程度都較低，我們尚未在 2.1.1 版重複完整比對。"
+      "h": "0b34cebac8c6",
+      "t": "**請保留 Compositor 專案。** 在 1.9.5 中，即使看來正常的 PSD 也有部分內容無法再編輯。我們沒有在 2.1.1 中重做完整比較。"
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
@@ -493,8 +493,8 @@
       "t": "**如果你還需要重新開啟舊的 .pxd 專案，或依賴它內建的範本，就保留 Pixelmator Pro。** 兩款免費編輯器都不能直接開啟 Pixelmator Pro 檔案。\n\n如果你已經付過一次錢，而且應用程式符合你的需要，就保留它。如果你只想要 Warp，兩款替代方案都免費包含。\n\n**在搭載 Apple silicon 且執行 macOS 26 以上版本的 Mac 上，快速修圖、海報和封面就選 Compositor。** 它要學的面板比較少，但匯出 PSD 時，文字會變成像素。\n\n**如果你要交換 Photoshop 檔案，或也會使用 Windows 或 Linux，就選 PhotoCraft。** 在 PhotoCraft 的 Mac 應用程式中，可編輯的文字有保留下來，不過去背需要修整，而且官方仍稱它為早期 alpha 版。"
     },
     "cmp:pixelmator:method": {
-      "h": "16832a83a142",
-      "t": "Agent-Native 0.2.2490 · 在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。重新開啟 JPEG 後，尺寸為 9504 × 6336 像素。混合批次中的七張相片都能從 ZIP 檔以原始尺寸開啟。\n\n早期網頁版測試 · 在 LightCraft 的網頁應用程式中，含 4200 萬像素 RAW 照片的 8 批檔案裡，有 6 批當機。4 張個別匯出、從 4500 萬到 6000 萬像素的照片也全數當機。\n\n功能來自各應用程式的文件以及實際使用。分數是應用程式涵蓋清單項目的比例，部分支援算一半。90 以上為 A，75 以上為 B，50 以上為 C，低於此為 D。\n\n我們評級的是 Pixelmator Pro 5.0，也就是 Apple Creator Studio 的訂閱版。我們還沒有執行 49.99 美元的買斷版，所以它可能缺少其中一些功能。在 5.0 中，我們開啟了一個七圖層的 PSD，可以分別選取標題、遮罩和曲線調整。我們沒有編輯它，也沒有傳回 Photoshop。\n\n我們在貓頭鷹照片上使用了一次移除背景，又在公車照片上使用了一次修復選取。公車周圍的輪廓和我們在免費應用程式中使用的是同一個。較早一次使用寬筆刷的嘗試涵蓋了照片中多得多的範圍，效果更差，我們不計入這次。兩位 AI 審查者不知道每個圖片由哪個應用程式製作，對三張公車圖片進行判斷。兩人都認為 Compositor 是「部分符合」。他們對 Pixelmator Pro 有分歧：一人說符合，一人說部分符合。我們事先決定，出現這種情況就記為部分符合。他們對 PhotoCraft 也有分歧：一人說部分符合，一人說不符合。我們在那裡也記為部分符合。我們還在 5.0 中用範例檔案試了另外八項功能：鋼筆工具繪圖、編輯 SVG、裁剪影片、為網頁匯出、以 CMYK 存檔、Warp、複製工具和超級解析度。我們在 Pixelmator Pro 5.0 中開啟了蝴蝶照片來展示色彩控制。\n\n我們開啟了圖片描述框，但沒有生成圖片。我們在 Apple 於 2026 年 12 月 26 日的文件中確認了圖片生成、裁剪與拉直，以及 iPad 編輯。其餘功能來自 Apple 的使用手冊、產品頁面和 App Store 上架資訊。\n\nPhotoCraft 在 RAW 照片方面得到一半分數。它的網頁版，也就是 Get 安裝的那一版，成功沖洗並儲存了我們試用的那張 RAW 照片，但預覽畫面仍是空白。\n\nPhotoCraft 是 0.24.6 版。我們在它的 Mac 應用程式中編輯了圖層 PSD，並執行了去背和移除物件的檢查。\n\n我們用它的命令列工具沖洗了十個 RAW 檔案。在網頁版中，我們把一張 Canon CR2 調亮並存為 PSD。\n\nGet 安裝的是網頁版，同樣是 0.24.6 版。PhotoCraft 的其他功能來自其文件。\n\nCompositor 是 2.1.1 版。在它的 Mac 應用程式中，我們用同樣的照片執行了去背和移除物件的檢查。我們的 PSD 檢查在 1.9.5 版執行。有兩項結果錯誤，所以我們在 2.1.1 版重做。兩項仍然錯誤。在我們的 2.1.1 測試副本中，我們關閉了網際網路存取、更新檢查，以及對 AI 編程工具使用資料夾的存取，其他設定沒有更動。Compositor 的其他功能來自其文件和程式碼。\n\nPixelmator Pro 是它自身格式的基準，所以其相容性標示為原生。總評不計入它。\n\n我們在 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 網頁版 0.24.6，試用了同樣的 10 個公開的 .pxd 檔案。Compositor 無法讀取它們，PhotoCraft 則拒絕了該檔案類型。\n\nPhotoCraft 的 19 項 PSD 範本測試中，有 16 項通過，來自網頁版。免費應用程式評測中的 PSD 檔案數量指的是 Photoshop，不是 Pixelmator Pro。\n\n每個應用程式的使用者回饋來源都列在其報告中。評級是正面評價的比例，混合評價算一半，而且應用程式至少要有 3 份報告才能獲得評級。GitHub 的留言永遠不計入，因為人們去那裡是為了回報問題。"
+      "h": "bc648c71f13a",
+      "t": "Agent-Native 0.2.2490 · 在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。重新開啟 JPEG 後，尺寸為 9504 × 6336 像素。混合批次中的七張相片都能從 ZIP 檔以原始尺寸開啟。\n\n早期網頁版測試 · 在 LightCraft 的網頁應用程式中，含 4200 萬像素 RAW 照片的 8 批檔案裡，有 6 批當機。4 張個別匯出、從 4500 萬到 6000 萬像素的照片也全數當機。\n\n功能來自各應用程式的文件以及實際使用。分數是應用程式涵蓋清單項目的比例，部分支援算一半。90 以上為 A，75 以上為 B，50 以上為 C，低於此為 D。\n\n我們評級的是 Pixelmator Pro 5.0，也就是 Apple Creator Studio 的訂閱版。我們還沒有執行 49.99 美元的買斷版，所以它可能缺少其中一些功能。在 5.0 中，我們開啟了一個七圖層的 PSD，可以分別選取標題、遮罩和曲線調整。我們沒有編輯它，也沒有傳回 Photoshop。\n\n我們在貓頭鷹照片上使用了一次移除背景，又在公車照片上使用了一次修復選取。公車周圍的輪廓和我們在免費應用程式中使用的是同一個。較早一次使用寬筆刷的嘗試涵蓋了照片中多得多的範圍，效果更差，我們不計入這次。兩位 AI 審查者不知道每個圖片由哪個應用程式製作，對三張公車圖片進行判斷。兩人都認為 Compositor 是「部分符合」。他們對 Pixelmator Pro 有分歧：一人說符合，一人說部分符合。我們事先決定，出現這種情況就記為部分符合。他們對 PhotoCraft 也有分歧：一人說部分符合，一人說不符合。我們在那裡也記為部分符合。我們還在 5.0 中用範例檔案試了另外八項功能：鋼筆工具繪圖、編輯 SVG、裁剪影片、為網頁匯出、以 CMYK 存檔、Warp、複製工具和超級解析度。我們在 Pixelmator Pro 5.0 中開啟了蝴蝶照片來展示色彩控制。\n\n我們開啟了圖片描述框，但沒有生成圖片。我們在 Apple 於 2026 年 12 月 26 日的文件中確認了圖片生成、裁剪與拉直，以及 iPad 編輯。其餘功能來自 Apple 的使用手冊、產品頁面和 App Store 上架資訊。\n\nPhotoCraft 在 RAW 照片方面得到一半分數。它的網頁版，也就是 Get 安裝的那一版，成功沖洗並儲存了我們試用的那張 RAW 照片，但預覽畫面仍是空白。\n\nPhotoCraft 是 0.24.6 版。我們在它的 Mac 應用程式中編輯了圖層 PSD，並執行了去背和移除物件的檢查。\n\n我們用它的命令列工具沖洗了十個 RAW 檔案。在網頁版中，我們把一張 Canon CR2 調亮並存為 PSD。\n\nGet 安裝的是網頁版，同樣是 0.24.6 版。PhotoCraft 的其他功能來自其文件。\n\nCompositor 是 2.1.1 版。在它的 Mac 應用程式中，我們用同樣的照片執行了去背和移除物件的檢查。我們的 PSD 檢查在 1.9.5 版執行。有兩項結果錯誤，所以我們在 2.1.1 版重做。兩項仍然錯誤。在我們的 2.1.1 測試副本中，我們關閉了網際網路存取、更新檢查，以及對 AI 編程工具使用資料夾的存取，其他設定沒有更動。Compositor 的其他功能來自其文件和程式碼。\n\nPixelmator Pro 是它自身格式的基準，所以其相容性標示為原生。總評不計入它。\n\n我們在 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 網頁版 0.24.6，試用了同樣的 10 個公開的 .pxd 檔案。Compositor 無法讀取它們，PhotoCraft 則拒絕了該檔案類型。\n\nPhotoCraft 的 19 項 PSD 範本測試中，有 16 項通過，來自網頁版。免費應用程式評測中的 PSD 檔案數量指的是 Photoshop，不是 Pixelmator Pro。\n\n每個應用程式的使用者回饋來源都列在其報告中。評級是正面評價的比例，混合評價算一半，而且應用程式至少要有 3 份報告才能獲得評級。GitHub 的留言永遠不計入，因為人們去那裡是為了回報問題。\n\nPixelmator Pro 5.0 的 Super Resolution 將照片從 600 × 338 放大到 1800 × 1014。在 Mac 版 PhotoCraft 中改了海報上的城市名後，文字仍可在 Photoshop 中編輯。在 PNG 中，單字中心比 Photoshop 的結果偏左 3.5 像素。"
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
@@ -509,8 +509,8 @@
       "t": "三款應用程式都有調整圖層，因此原始照片會完整保留在下方。"
     },
     "cmp:pixelmator:row:remove-an-object.note": {
-      "h": "45c1bedba113",
-      "t": "使用這三款應用程式移除大型物件後，都要預期還需要整理。同一張巴士照片中，我們分別在每款應用程式畫好選取線，並各執行一次自動填補。Pixelmator Pro 訂閱版的結果最接近理想，但留下了一塊重複的山坡和一堆重影的石頭。Compositor 在地平線留下缺口；PhotoCraft Mac 應用程式則留下重複的石塊隆起，選取線也清晰可見。兩款免費應用程式都成功移除了小星星；我們沒有在 Pixelmator Pro 中測試這項操作。"
+      "h": "262a3e0ee2e1",
+      "t": "**移除大型物件後請檢查邊緣。** 在公車照片中，訂閱版 Pixelmator Pro 效果最好，但重複了部分山坡。Compositor 讓地平線出現缺口，Mac 版 PhotoCraft 留下了輪廓。兩款免費 App 都能移除小星星，Pixelmator Pro 未試。"
     },
     "cmp:pixelmator:row:remove-a-background.note": {
       "h": "0a1f8c0eaded",
@@ -553,8 +553,8 @@
       "t": "PhotoCraft 可以錄製操作步驟並套用到整個資料夾，不過部分 Photoshop 動作無法完整載入。在 Pixelmator Pro 中，您可以用 Apple 的「Shortcuts」應用程式建立這類流程。"
     },
     "cmp:pixelmator:row:enlarge-a-photo-with-ai.note": {
-      "h": "e62c04a9b0a7",
-      "t": "Pixelmator Pro 訂閱版的「Super Resolution」將一張 600 × 338 的照片放大到 1800 × 1014 像素。雪地邊緣和樹枝看起來更清晰，但細緻的岩石紋理變得較平滑。免費應用程式可以調整照片尺寸，但都不會用 AI 補上細節。"
+      "h": "721a2d4fe751",
+      "t": "訂閱版 Pixelmator Pro 可將照片寬高各放大到三倍。Super Resolution 讓樹枝更清晰，卻抹平了岩石紋理。兩款免費編輯器都不支援 AI 放大。"
     },
     "cmp:pixelmator:row:make-images-from-text.note": {
       "h": "d3f565aaa96d",
@@ -713,8 +713,8 @@
       "t": "如果我主要編輯 RAW 照片呢？"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "177ea54c81f5",
-      "t": "**LightCraft 的免費 Mac 應用程式可以整理和編輯整個照片庫。** 這裡的編輯器一次只專注於一張圖片。\n\n在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。"
+      "h": "16dcf62c4a26",
+      "t": "**LightCraft 的免費 Mac 應用程式可以整理和編輯整個照片庫。** 這裡的編輯器一次只專注於一張圖片。"
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

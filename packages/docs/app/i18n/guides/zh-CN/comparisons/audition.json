@@ -209,8 +209,8 @@
       "t": "SoundCraft 的每条音轨都可以添加一串效果器，其中包括压缩器、限制器、齿音消除器和混响。每次导出后，它都会显示节目的最终响度；**软件乐器也可以配合旁白演奏**。"
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "d3eb2849f26b",
-      "t": "**先用其他软件录音。** 通过 Get 安装的版本无法使用麦克风，而 SoundCraft 没有能识别持续嘶嘶声并将其消除的工具。它导出混音时，还把我们的单声道录音变成了音量更小的立体声录音。"
+      "h": "c44ef1ddc6f1",
+      "t": "**先用其他软件录音。** 在这里安装的版本无法使用麦克风，而 SoundCraft 没有能识别持续嘶嘶声并将其消除的工具。它导出混音时，还把我们的单声道录音变成了音量更小的立体声录音。"
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -265,12 +265,12 @@
       "t": "**AI 智能体可以操控各项控制。**一位音频工程师表示，它的 MCP 连接在实际工作流程中运行顺畅。"
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "8ada905bdf19",
-      "t": "**先用其他软件录音。** 通过 Get 安装的版本无法使用麦克风。SoundCraft 官网提供的桌面版可以使用麦克风。"
+      "h": "370a6d447a4e",
+      "t": "**先用其他软件录音。** 在这里安装的版本无法使用麦克风。SoundCraft 官网提供的桌面版可以使用麦克风。"
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "976179bd919e",
-      "t": "**长录音可能悄无声息地丢失结尾。** 当录音和会话采样率不同时，我们的录音丢失了最后 22 分钟；将会话设为与录音相同的采样率后，完整文件得以保留。"
+      "h": "d1bf2bf00639",
+      "t": "**长录音可能悄无声息地丢失结尾。**导入前先把会话的采样率设为与录音一致。"
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -341,8 +341,8 @@
       "t": "从 Audition 导出"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "f63455b79f36",
-      "t": "**多轨道会话无法直接迁移。** 请从同一起点为每条轨道导出一份 WAV；我们尚未尝试将 Audition 会话导入任何一款应用。"
+      "h": "b6c5e4f2c389",
+      "t": "**多轨道会话无法直接迁移。** 请从同一起点为每条轨道导出一份 WAV。我们尚未尝试将 Audition 会话导入任何一款应用。"
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -469,8 +469,8 @@
       "t": "在安装了 Surge XT 的情况下，我们在 Agent-Native 中重新加载了 SoundCraft 0.21.0。它的 VST3 和 CLAP 列表都是空的。这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
     },
     "cmp:audition:row:recording.note": {
-      "h": "3399c4527614",
-      "t": "通过 Get 安装的 SoundCraft 版本无法使用麦克风。它官网提供的桌面版可以录音。"
+      "h": "3075d5b3ece3",
+      "t": "在这里安装的 SoundCraft 版本无法使用麦克风。它官网提供的桌面版可以录音。"
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",
@@ -621,8 +621,8 @@
       "t": "我可以同时使用 Audacity 和 SoundCraft 吗？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "a9f4c9ff4ea2",
-      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。添加音乐前请先检查人声音量。在 SoundCraft 网页版（0.21.0）中，Bounce Mix 默认会将单声道录音转为立体声，每侧低 3 dB，而 FilmCraft 保留了这个音量。要保留原始音量，请选中片段并按 Cmd+Shift+K，这样会在不含混音的情况下导出片段。"
+      "h": "6e395aedeeba",
+      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。添加音乐前请先检查人声音量。在 SoundCraft 网页版中，Bounce Mix 默认会将单声道录音转为立体声，每侧低 3 dB。要保留原始音量，请选中片段并按 Cmd+Shift+K，这样会在不含混音的情况下导出片段。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",
