@@ -242,14 +242,20 @@ jobs:
         with:
           script: |
             async function compareCommitsWithRetry(base, head) {
+              return retryGitHubServerError('commit comparison', () =>
+                github.rest.repos.compareCommits({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  base,
+                  head,
+                }),
+              );
+            }
+
+            async function retryGitHubServerError(label, request) {
               for (let attempt = 1; attempt <= 3; attempt += 1) {
                 try {
-                  return await github.rest.repos.compareCommits({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    base,
-                    head,
-                  });
+                  return await request();
                 } catch (error) {
                   const status = error.status;
                   if (
@@ -265,12 +271,12 @@ jobs:
                     ? Math.min(Math.max(retryAfter, 0), 5)
                     : attempt;
                   core.warning(
-                    `GitHub commit comparison returned HTTP ${status}; retrying ${attempt + 1}/3 in ${delaySeconds}s.`,
+                    `GitHub ${label} returned HTTP ${status}; retrying ${attempt + 1}/3 in ${delaySeconds}s.`,
                   );
                   await new Promise((resolve) => setTimeout(resolve, delaySeconds * 1000));
                 }
               }
-              throw new Error("GitHub commit comparison exhausted its retry limit.");
+              throw new Error(`GitHub ${label} exhausted its retry limit.`);
             }
 
             const requested = process.env.SOURCE_REF.trim();
@@ -310,11 +316,13 @@ jobs:
                 core.setFailed('Direct beta dispatch is unsupported; use deploy-beta-sites-prebuilt.yml.');
                 return;
               }
-              const mainSha = (await github.rest.git.getRef({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                ref: 'heads/main',
-              })).data.object.sha;
+              const mainSha = (await retryGitHubServerError('main lookup', () =>
+                github.rest.git.getRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: 'heads/main',
+                }),
+              )).data.object.sha;
               const sourceSha = requested || mainSha;
               if (!/^[0-9a-f]{40}$/i.test(sourceSha)) {
                 core.setFailed('Beta source_ref must be a full 40-character commit SHA.');
@@ -3252,7 +3260,9 @@ jobs:
         id: beta_failure_cleanup
         if: >-
           always() && inputs.target == 'beta' && inputs.deploy &&
-          inputs.deploy_mode == 'production' && failure()
+          inputs.deploy_mode == 'production' &&
+          steps.source.outcome == 'success' &&
+          steps.target.outputs.site_id != '' && failure()
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
