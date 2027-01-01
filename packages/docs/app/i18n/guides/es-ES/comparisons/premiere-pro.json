@@ -521,8 +521,8 @@
       "t": "0 de 12 intactas"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "d3de77931670",
-      "t": "Comprueba los títulos y fundidos. Al volver a Premiere, los planos pueden encogerse o desplazarse."
+      "h": "cdab30b25867",
+      "t": "Al abrir la línea de tiempo en Kdenlive, revisa los títulos, los fundidos y el encuadre. Aunque todo se vea bien, algunos planos pueden verse más pequeños al volver a Premiere."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

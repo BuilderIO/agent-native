@@ -205,8 +205,8 @@
       "t": "要匯入的內容"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**既有專案請在 Premiere 或 Final Cut Pro 裡完成。**匯出時間軸不一定能保留所有剪輯。"
+      "h": "d1434f093d51",
+      "t": "**現有專案請在 Premiere Pro 或 Final Cut Pro 中完成。**如果客戶只需要成片，下一部影片可以試試 Kdenlive。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "12 個中 0 個完整還原"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "檢查標題和淡入淡出是否遺失。回到 Premiere 後畫面可能縮小或移位。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 開啟時間軸時，請檢查標題、淡入淡出及畫面構圖。即使看起來正常，回到 Premiere 後，部分鏡頭的畫面仍可能縮小。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "在 Mac 上，請先從 Premiere Pro 匯出時間軸。Kdenlive 無法直接開啟專案。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "檢查標題和淡入淡出是否遺失。回到 Premiere 後畫面可能縮小或移位。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 開啟時間軸時，請檢查標題、淡入淡出及畫面構圖。即使看起來正常，回到 Premiere 後，部分鏡頭的畫面仍可能縮小。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

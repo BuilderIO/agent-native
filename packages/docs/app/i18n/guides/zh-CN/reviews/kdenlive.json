@@ -205,8 +205,8 @@
       "t": "你要导入的内容"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**现有项目请在 Premiere 或 Final Cut Pro 中完成。**导出时间线不一定能保留所有剪辑。"
+      "h": "d1434f093d51",
+      "t": "**已有的项目请在 Premiere Pro 或 Final Cut Pro 中完成。**如果客户只需要成片，下一个视频可以试试 Kdenlive。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "12 条中 0 条完好无损"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "检查标题和淡入淡出是否丢失。回到 Premiere 后画面可能缩小或移位。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 中打开时间线时，请检查标题、淡入淡出和画面构图。即使看起来正常，回到 Premiere 后，某些镜头的画面也可能会缩小。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "在 Mac 上，请先从 Premiere Pro 导出时间线。Kdenlive 无法直接打开项目。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "检查标题和淡入淡出是否丢失。回到 Premiere 后画面可能缩小或移位。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 中打开时间线时，请检查标题、淡入淡出和画面构图。即使看起来正常，回到 Premiere 后，某些镜头的画面也可能会缩小。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

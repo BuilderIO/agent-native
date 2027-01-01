@@ -372,7 +372,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Check for missing titles and fades. Shots can shrink or move when you send the edit back to Premiere.",
+            "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
           ],
         },
         {

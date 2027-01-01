@@ -521,8 +521,8 @@
       "t": "0 sur 12 intacts"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "d3de77931670",
-      "t": "Vérifiez les titres et fondus. De retour dans Premiere, les plans peuvent rétrécir ou se décaler."
+      "h": "cdab30b25867",
+      "t": "À l’ouverture de la timeline dans Kdenlive, vérifiez les titres, les fondus et le cadrage. Même si tout semble correct, certains plans peuvent apparaître plus petits de retour dans Premiere."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

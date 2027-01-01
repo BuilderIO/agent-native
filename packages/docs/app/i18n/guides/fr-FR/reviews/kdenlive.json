@@ -205,8 +205,8 @@
       "t": "Ce que vous importez"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**Terminez les projets en cours dans Premiere ou Final Cut Pro.** L’export de la séquence peut altérer le montage."
+      "h": "d1434f093d51",
+      "t": "**Terminez vos projets en cours dans Premiere Pro ou Final Cut Pro.** Essayez Kdenlive pour votre prochaine vidéo si le client a seulement besoin du film terminé."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "0 sur 12 intactes"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "Vérifiez les titres et fondus. De retour dans Premiere, les plans peuvent rétrécir ou se décaler."
+      "h": "cdab30b25867",
+      "t": "À l’ouverture de la timeline dans Kdenlive, vérifiez les titres, les fondus et le cadrage. Même si tout semble correct, certains plans peuvent apparaître plus petits de retour dans Premiere."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "Sur Mac, exportez d’abord une séquence depuis Premiere Pro. Kdenlive ne peut pas ouvrir le projet lui-même."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "Vérifiez les titres et fondus. De retour dans Premiere, les plans peuvent rétrécir ou se décaler."
+      "h": "cdab30b25867",
+      "t": "À l’ouverture de la timeline dans Kdenlive, vérifiez les titres, les fondus et le cadrage. Même si tout semble correct, certains plans peuvent apparaître plus petits de retour dans Premiere."
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

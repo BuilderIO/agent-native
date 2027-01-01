@@ -521,8 +521,8 @@
       "t": "0 von 12 fehlerfrei"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "d3de77931670",
-      "t": "Prüfen Sie Titel und Überblendungen. Zurück in Premiere können Aufnahmen kleiner oder verschoben sein."
+      "h": "cdab30b25867",
+      "t": "Prüfen Sie beim Öffnen der Timeline in Kdenlive Titel, Blenden und Bildausschnitte. Selbst wenn alles stimmt, können manche Aufnahmen in Premiere wieder kleiner erscheinen."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

@@ -521,8 +521,8 @@
       "t": "0 de 12 intactas"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "d3de77931670",
-      "t": "Confira títulos e transições. Ao voltar ao Premiere, as cenas podem encolher ou mudar de posição."
+      "h": "cdab30b25867",
+      "t": "Ao abrir a linha do tempo no Kdenlive, confira os títulos, os fades e o enquadramento. Mesmo que pareça tudo certo, algumas tomadas podem ficar menores ao voltar para o Premiere."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

@@ -67,7 +67,7 @@ export const kdenlive: AppGuide = {
     prproj:
       "On a Mac, export a timeline from Premiere Pro first. Kdenlive won’t open the project itself.",
     exchange:
-      "Check for missing titles and fades. Shots can shrink or move when you send the edit back to Premiere.",
+      "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
     multicam:
       "In Kdenlive for Mac, clicking an angle during playback made a cut on the timeline.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
@@ -87,7 +87,7 @@ export const kdenlive: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Finish existing projects in Premiere or Final Cut Pro.** Exporting a timeline won’t reliably preserve the edit.",
+        "**Finish existing projects in Premiere Pro or Final Cut Pro.** Try Kdenlive on your next video if your client only needs the finished movie.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -120,7 +120,7 @@ export const kdenlive: AppGuide = {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "Check for missing titles and fades. Shots can shrink or move when you send the edit back to Premiere.",
+            "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
           ],
         },
         {

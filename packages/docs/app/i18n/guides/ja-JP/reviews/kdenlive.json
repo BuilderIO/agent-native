@@ -205,8 +205,8 @@
       "t": "持ち込むもの"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**進行中の編集は Premiere か Final Cut Pro で仕上げましょう。**タイムラインを書き出しても編集内容が失われる場合があります。"
+      "h": "d1434f093d51",
+      "t": "**進行中のプロジェクトは Premiere Pro または Final Cut Pro で仕上げましょう。**納品するのが完成した動画だけなら、次の作品で Kdenlive を試してみてください。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "12本中、正しく戻ったものは0本"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "タイトルやフェードが消えていないか確認しましょう。Premiere に戻すと映像が縮小したり位置がずれたりすることがあります。"
+      "h": "cdab30b25867",
+      "t": "Kdenlive でタイムラインを開いたら、タイトル、フェード、構図を確認してください。問題なく見えても、Premiere に戻すと一部のショットが小さくなることがあります。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "Mac ではまず Premiere Pro からタイムラインを書き出してください。Kdenlive ではプロジェクト自体は開けません。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "タイトルやフェードが消えていないか確認しましょう。Premiere に戻すと映像が縮小したり位置がずれたりすることがあります。"
+      "h": "cdab30b25867",
+      "t": "Kdenlive でタイムラインを開いたら、タイトル、フェード、構図を確認してください。問題なく見えても、Premiere に戻すと一部のショットが小さくなることがあります。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

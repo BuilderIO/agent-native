@@ -205,8 +205,8 @@
       "t": "Was du übernimmst"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**Schließen Sie laufende Projekte in Premiere oder Final Cut Pro ab.** Beim Export der Timeline können Änderungen verloren gehen."
+      "h": "d1434f093d51",
+      "t": "**Schließen Sie laufende Projekte in Premiere Pro oder Final Cut Pro ab.** Probieren Sie Kdenlive beim nächsten Video aus, wenn Ihr Kunde nur den fertigen Film braucht."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "0 von 12 intakt"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "Prüfen Sie Titel und Überblendungen. Zurück in Premiere können Aufnahmen kleiner oder verschoben sein."
+      "h": "cdab30b25867",
+      "t": "Prüfen Sie beim Öffnen der Timeline in Kdenlive Titel, Blenden und Bildausschnitte. Selbst wenn alles stimmt, können manche Aufnahmen in Premiere wieder kleiner erscheinen."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "Exportieren Sie auf dem Mac zuerst eine Timeline aus Premiere Pro. Das Projekt selbst lässt sich in Kdenlive nicht öffnen."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "Prüfen Sie Titel und Überblendungen. Zurück in Premiere können Aufnahmen kleiner oder verschoben sein."
+      "h": "cdab30b25867",
+      "t": "Prüfen Sie beim Öffnen der Timeline in Kdenlive Titel, Blenden und Bildausschnitte. Selbst wenn alles stimmt, können manche Aufnahmen in Premiere wieder kleiner erscheinen."
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

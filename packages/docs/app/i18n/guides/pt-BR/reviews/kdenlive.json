@@ -205,8 +205,8 @@
       "t": "O que você traz"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "c66a330a02a5",
-      "t": "**Termine seus projetos no Premiere ou no Final Cut Pro.** Exportar a linha do tempo pode alterar a edição."
+      "h": "d1434f093d51",
+      "t": "**Termine os projetos em andamento no Premiere Pro ou no Final Cut Pro.** Experimente o Kdenlive no próximo vídeo se o cliente só precisar do filme pronto."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -245,8 +245,8 @@
       "t": "0 de 12 intactas"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "d3de77931670",
-      "t": "Confira títulos e transições. Ao voltar ao Premiere, as cenas podem encolher ou mudar de posição."
+      "h": "cdab30b25867",
+      "t": "Ao abrir a linha do tempo no Kdenlive, confira os títulos, os fades e o enquadramento. Mesmo que pareça tudo certo, algumas tomadas podem ficar menores ao voltar para o Premiere."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -473,8 +473,8 @@
       "t": "No Mac, exporte primeiro uma linha do tempo do Premiere Pro. O Kdenlive não abre o projeto em si."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "d3de77931670",
-      "t": "Confira títulos e transições. Ao voltar ao Premiere, as cenas podem encolher ou mudar de posição."
+      "h": "cdab30b25867",
+      "t": "Ao abrir a linha do tempo no Kdenlive, confira os títulos, os fades e o enquadramento. Mesmo que pareça tudo certo, algumas tomadas podem ficar menores ao voltar para o Premiere."
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",

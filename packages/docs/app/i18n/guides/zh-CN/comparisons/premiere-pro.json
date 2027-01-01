@@ -521,8 +521,8 @@
       "t": "12 条中 0 条完整保留"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "d3de77931670",
-      "t": "检查标题和淡入淡出是否丢失。回到 Premiere 后画面可能缩小或移位。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 中打开时间线时，请检查标题、淡入淡出和画面构图。即使看起来正常，回到 Premiere 后，某些镜头的画面也可能会缩小。"
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
