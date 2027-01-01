@@ -276,13 +276,13 @@ it("gives each app its own bar color, and the legend matches the bars", () => {
   expect(legend).toHaveLength(names.length);
   for (const [i, name] of names.entries()) {
     const color = timingColor(names, name);
-    expect(legend[i]?.classList.contains(color)).toBe(true);
+    expect(legend[i]?.className).toContain(color);
     const bars = view.container.querySelectorAll(
       `button[aria-label*=", ${name}: "]`,
     );
     expect(bars.length).toBeGreaterThan(0);
     for (const bar of bars)
-      expect(bar.getElementsByClassName(color)).toHaveLength(1);
+      expect(bar.querySelectorAll("." + color)).toHaveLength(1);
   }
   view.unmount();
 });
