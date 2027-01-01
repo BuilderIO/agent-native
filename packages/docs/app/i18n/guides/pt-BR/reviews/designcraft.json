@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Pré-alfa"
     },
     "rev:designcraft:intro": {
-      "h": "13ca3a14deed",
-      "t": "O DesignCraft permite diagramar newsletters, revistas e livros sem uma assinatura da Adobe. Compartilhar um layout editável exige mais cuidado do que enviar um PDF."
+      "h": "5cfcf5215088",
+      "t": "Você pode produzir um boletim informativo no DesignCraft de graça. O que acontece quando um cliente pede **o arquivo editável do InDesign** junto com o PDF?"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "ef7e2cc3050e",
-      "t": "Use o **DesignCraft** se você for entregar um PDF finalizado. Se outro designer for editar o arquivo, confira o layout no InDesign antes de entregá-lo."
+      "h": "f33d20f638a7",
+      "t": "Usaríamos o **DesignCraft** em um boletim informativo que entregamos como PDF. Continue com o **InDesign** se um cliente precisar de um arquivo .indd editável. Se ele aceitar IDML, confira o layout no InDesign antes de entregá-lo."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -81,8 +81,8 @@
       "t": "**O texto importado pode desaparecer.** Perdemos títulos quando faltavam fontes, e o DesignCraft ignora notas finais sem avisar."
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "84dac5a861e2",
-      "t": "**Transferências pouco confiáveis para o InDesign.** Apenas 5 dos 16 layouts voltaram intactos ao InDesign."
+      "h": "c301ee34e92f",
+      "t": "**Páginas ausentes.** A maioria dos layouts que devolvemos ao InDesign como IDML mudou. Alguns perderam a primeira página."
     },
     "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
@@ -121,8 +121,8 @@
       "t": "É possível enviar trabalhos do DesignCraft de volta para o InDesign?"
     },
     "rev:designcraft:compat.body": {
-      "h": "298c21f2cac9",
-      "t": "**Você pode enviar uma cópia editável, mas não pode salvar um arquivo .indd do InDesign.** O DesignCraft exporta IDML, que o InDesign pode abrir.\n\nSe o layout precisa coincidir exatamente, continue editando no InDesign. As cores podem mudar na volta mesmo quando os valores de cor permanecem os mesmos."
+      "h": "507d5c129d6f",
+      "t": "O DesignCraft pode exportar uma cópia IDML editável, mas **não consegue salvar .indd**. Se o layout precisar corresponder exatamente, continue editando no InDesign. As cores podem mudar ao voltar mesmo quando os valores de cor permanecem os mesmos."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -133,8 +133,8 @@
       "t": "O que você precisa enviar"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "e4614c12c0bf",
-      "t": "**Apenas 5 de 16 layouts IDML retornados coincidiram no InDesign**, e nenhum dos nove com imagens vinculadas passou."
+      "h": "ebc5f02a1d2a",
+      "t": "**Não conte com devolver um layout ao InDesign.** A maioria voltou diferente, e nenhum com imagens vinculadas voltou intacto."
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,16 +145,16 @@
       "t": "O que esperar"
     },
     "rev:designcraft:compat.table.row[0].c[0]": {
-      "h": "531194bf8355",
-      "t": "5 de 16 aprovados"
+      "h": "f13fb51e49b3",
+      "t": "A maioria mudou"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "85d422b015cb",
-      "t": "As cores mudaram, as quebras de linha se moveram, **dois layouts perderam sua primeira página**, e um arquivo exportado travou o InDesign ao abrir."
+      "h": "bea24fd96bf0",
+      "t": "As cores mudaram, as quebras de linha se moveram, alguns layouts **perderam a primeira página** e um arquivo fez o InDesign fechar nas duas vezes que o abrimos."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
-      "h": "0855ed41239f",
-      "t": "0 de 9 aprovados"
+      "h": "3ba1341a5c48",
+      "t": "Nenhum correspondeu"
     },
     "rev:designcraft:compat.table.row[1].c[1]": {
       "h": "38700158ac15",
@@ -169,12 +169,12 @@
       "t": "**As colunas se refluem quando você move a pintura.** As linhas encurtam do lado para o qual ela se move e preenchem o espaço que ela deixou para trás."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
-      "h": "84f6295b13d9",
-      "t": "Os quadros vinculados evitam que você tenha de recortar e colar parágrafos entre páginas. Quando adicionamos uma linha no início, o texto extra continuou direto no quadro seguinte."
+      "h": "9838f8a640e8",
+      "t": "Quadros vinculados poupam você de cortar e colar parágrafos entre páginas."
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "dbd69370202f",
-      "t": "Um artigo ainda pode ficar sem espaço no fim do último quadro quando o número de páginas é fixo, cortando o final."
+      "h": "b8cda8f6f730",
+      "t": "Se o número de páginas for fixo, **confira o último parágrafo** depois de mover uma imagem. As colunas podem se ajustar bem enquanto o fim do artigo é cortado."
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -185,12 +185,12 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "00a1d88574f3",
-      "t": "**No Linux, abrimos um folheto .indd e alteramos um título.** A edição sobreviveu quando reabrimos a cópia do DesignCraft, mas faltavam quatro fontes e o texto transbordou dos quadros. A ferramenta de linha de comando perdeu texto em todos os quatro arquivos .indd que testamos separadamente."
+      "h": "20ae5801bbc2",
+      "t": "**Confira onde o texto termina.** No Linux, nossa edição do título sobreviveu na cópia do DesignCraft de um folheto .indd, mas, com fontes substitutas, o app sinalizou transbordamento em cada bloco de texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "3674253b0053",
-      "t": "Fontes ausentes podem causar transbordamento generalizado de texto, e os quadros ainda podem cortar texto mesmo quando as fontes e imagens originais estão instaladas. Abaixo, abrir um livreto IDML sem suas fontes substitui cada linha do sumário em rosa e sinaliza 78 erros."
+      "h": "47657006c62d",
+      "t": "A ferramenta de linha de comando separada do DesignCraft perdeu texto em todos os arquivos .indd que tentamos. Mesmo com as fontes e imagens originais, nosso livreto tinha quadros que cortavam o texto. No exemplo IDML abaixo, o rosa marca fontes ausentes em toda a página de conteúdo."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "9d65bd36ba64",
@@ -225,8 +225,8 @@
       "t": "Posso usar o DesignCraft para uma correspondência?"
     },
     "rev:designcraft:story:data-merge.b[0].t[0]": {
-      "h": "6fdd31700910",
-      "t": "**Para cartas ou convites personalizados, continue usando o InDesign.** Não conseguimos selecionar nossa lista de endereços na mesclagem de dados do DesignCraft, então não pudemos produzir as cópias individuais."
+      "h": "2911f43baa3c",
+      "t": "Para cartas ou convites personalizados, **continue usando o InDesign**. Na edição web do DesignCraft instalada pelo Agent-Native, não conseguimos selecionar nossa lista de endereços no Data Merge para produzir cópias individuais."
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
       "h": "699983f561d9",
@@ -237,12 +237,12 @@
       "t": "O DesignCraft consegue criar um PDF para uma gráfica?"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "33eab6c21876",
-      "t": "**Sim, embora você precise selecionar PDF/X-1a ou PDF/X-4 por conta própria.** A predefinição Commercial Printing não escolhe um padrão PDF/X automaticamente."
+      "h": "527c5b10dad4",
+      "t": "**Sim, mas escolha você mesmo PDF/X-1a ou PDF/X-4.** Pergunte à sua gráfica qual ela quer. A predefinição Commercial Printing não escolhe nenhum para você."
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "46d16c132f37",
-      "t": "Um PDF colocado ou cores RGB no layout podem reprovar na verificação PDF/X-4. O PDF/X-1a converte RGB automaticamente, embora um usuário tenha relatado faixas cinzas ou marrons em gradientes azuis."
+      "h": "3e1a53297f0f",
+      "t": "Nossas verificações de PDF/X cobriram apenas a ferramenta de linha de comando. Um PDF inserido ou cores RGB no layout podem fazer sua verificação PDF/X-4 falhar. O PDF/X-1a converte o RGB automaticamente, embora um usuário tenha relatado faixas cinzas ou marrons em gradientes azuis."
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "O DesignCraft está pronto para trabalhos de impressão pagos?"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "50d02b6d8402",
-      "t": "**O DesignCraft ainda está em pré-alfa.** Apenas 5 de 16 entregas IDML voltaram intactas, cores RGB podem reprovar em verificações PDF/X-4, e o PDF/X-1a tem um bug relatado de faixas em gradientes."
+      "h": "f4e7432efb23",
+      "t": "**O DesignCraft ainda está em pré-alfa.** A maioria dos layouts IDML mudou ao voltar ao InDesign. Nas nossas verificações de linha de comando, cores RGB podiam fazer a validação PDF/X-4 falhar. Um usuário relatou faixas em gradientes azuis com o PDF/X-1a."
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "Posso abrir meus layouts antigos no DesignCraft depois de cancelar o InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "34d0665c483e",
-      "t": "**Teste uma cópia antes de cancelar.** O DesignCraft manteve nossas edições em um modelo de texto e em um folheto de oito páginas no Mac. Ele substituiu as fontes ausentes em ambos. Todos os quatro arquivos .indd que testamos separadamente com a ferramenta de linha de comando perderam texto, e o DesignCraft descarta notas de fim sem aviso."
+      "h": "1c658f05c49b",
+      "t": "**Tente uma cópia antes de cancelar.** A edição web manteve nossas edições em um modelo de texto e uma brochure em cópias do DesignCraft, mas substituiu as fontes ausentes nos dois. Todos os arquivos .indd que tentamos com a ferramenta de linha de comando separada perderam texto. O DesignCraft descarta notas de fim sem aviso."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -433,8 +433,8 @@
       "t": "Sem nota"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "9aac1fc85d08",
-      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim silenciosamente. Todos os quatro arquivos que abrimos com a ferramenta de linha de comando perderam texto, e três estavam sem fontes. No Linux, conseguimos editar um título em um folheto importado e reabrir a cópia do DesignCraft."
+      "h": "2e9ea7c697a1",
+      "t": "Salve uma cópia do DesignCraft e verifique se falta texto. Nossa edição do título sobreviveu no app para Linux, mas o folheto tinha texto transbordando. Todos os arquivos .indd que tentamos com a ferramenta de linha de comando separada perderam texto, mesmo um com suas fontes originais. O DesignCraft também descarta notas de fim sem aviso."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
@@ -469,12 +469,12 @@
       "t": "Nos dois apps, você pode visualizar uma tinta por vez, incluindo cores especiais."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "72d152ae2519",
-      "t": "No DesignCraft, use File → Export EPUB → Choose para escolher uma capa. Nosso ebook manteve a imagem original. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
+      "h": "6fd0fab89f37",
+      "t": "No DesignCraft, use File → Export EPUB → Choose para escolher uma capa. Nosso ebook manteve a imagem original. Na edição web, conseguimos colocar os títulos dos capítulos no conteúdo definindo o estilo de título para exportar como h1, ativando Split Document nesse estilo e dividindo pelas tags de exportação. Páginas fixas são exportadas como imagens, não como texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "6b2e04ea96a2",
-      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Nossos dois capítulos preencheram as páginas 1–4 e 5–8 de um único PDF. Não testamos um índice remissivo compartilhado."
+      "h": "67c169129f1f",
+      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Os números de página continuaram de um capítulo para o outro no nosso PDF. Não testamos um índice compartilhado."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -505,8 +505,8 @@
       "t": "Importação de IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "d1f92005b7aa",
-      "t": "Peça também uma cópia IDML. O DesignCraft substituiu fontes ausentes em ambos os arquivos .indd que abrimos no Mac. Verifique as quebras de linha antes de imprimir."
+      "h": "4a7836a1b9c5",
+      "t": "Peça também uma cópia em IDML. Confira as fontes e as quebras de linha antes de imprimir. A edição web substituiu fontes nos dois layouts .indd que tentamos."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

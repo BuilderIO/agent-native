@@ -29,7 +29,7 @@ export const indesign: OriginalGuide = {
       fit: "for free page layout that imports InDesign’s IDML files, if closed source is fine. It needs a free Canva account",
     },
   ],
-  guideLink: "Compare the free InDesign alternative",
+  guideLink: "Compare free InDesign alternatives",
   performance: indesignPerformance,
   studies: [],
 };
