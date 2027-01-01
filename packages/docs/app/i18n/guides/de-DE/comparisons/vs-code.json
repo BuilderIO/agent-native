@@ -141,8 +141,8 @@
       "t": "**Sie können die App selbst anpassen.** Mods können mehr als Extensions. Einer verschiebt beispielsweise Ihre geöffneten Dateien in eine durchsuchbare Seitenleiste."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "da67e840fbf0",
-      "t": "**Unser eigenes Tastenkürzel überstand einen Neustart.** In selbst gehostetem code-server behielten unsere kopierten VS-Code-Einstellungen auch das helle Design, relative Zeilennummern und den Zeilenumbruch bei."
+      "h": "8a104a8d95b7",
+      "t": "**Sie können Ihre VS-Code-Einstellungen mitbringen.** Unsere funktionierten auch nach einem Neustart in selbst gehostetem code-server weiter. In der Version, die Sie hier installieren, haben wir den Umzug nicht getestet."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "Aus Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "ade878de0c9a",
-      "t": "**Unsere Einstellungen und ein Tastenkürzel funktionierten in selbst gehostetem code-server.** Python und Jupyter sind in Open VSX."
+      "h": "1a06041b15a2",
+      "t": "**Sie können Ihre VS-Code-Einstellungen mitbringen.** Unsere funktionierten auch nach einem Neustart in selbst gehostetem code-server weiter. In der Version, die Sie hier installieren, haben wir den Umzug nicht getestet. Python und Jupyter sind in Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -525,8 +525,8 @@
       "t": "Wird nicht übernommen"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "df41307b49da",
-      "t": "Zed übernahm Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal. **Richten Sie eigene Tastenkürzel erneut ein.** VS-Code-Erweiterungen werden nicht übernommen."
+      "h": "57806ee23670",
+      "t": "Zed übernimmt Grundlagen wie Schriftart, Tabulatorbreite und automatisches Speichern. **Richten Sie eigene Tastenkürzel erneut ein.** VS-Code-Erweiterungen werden nicht übernommen."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -595,18 +595,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "So bewerten wir die Geschwindigkeit"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "390.000 ersetzen"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "1.560.000 Zeilen sortieren"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "10.000 auf einmal ändern"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
@@ -709,12 +697,12 @@
       "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
     },
     "cmp:vs-code:takeaway": {
-      "h": "641daa1c8eb8",
-      "t": "Wenn VS Code Ihnen zu langsam oder überladen vorkommt, **sehen Sie sich zuerst Zed an**. Nutzer loben Geschwindigkeit und Vim-Modus, und die großen Funktionen sind trotzdem dabei. Wenn Sie VS Code mögen und eine Version möchten, die Sie öffnen und verändern können, **greifen Sie zu VS Code (OSS)**. In unserem Großdatei-Test brauchte es etwa 1,3- bis 2-mal so lange wie VS Code.\n\nLassen Sie VS Code in den ersten Wochen installiert. Manche, die Zed ausprobiert haben, **kehren wegen der Erweiterungen zu VS Code zurück**.\n\nProbiere **Cursor**, wenn Tab dir auch in anderen Dateien die nächste Änderung vorschlagen soll. Prüfe vor dem Wechsel, was deine Modelle kosten.\n\nBleiben Sie bei VS Code, wenn Sie auf Pylance oder Microsofts Remote-Tools angewiesen sind. Wenn Sie Jupyter-Notebooks nutzen, lassen Sie VS Code installiert."
+      "h": "f0fe8f2a3e22",
+      "t": "Wenn VS Code Ihnen zu langsam oder überladen vorkommt, **sehen Sie sich zuerst Zed an**. Nutzer loben Geschwindigkeit und Vim-Modus, und die großen Funktionen sind trotzdem dabei. Wenn Sie VS Code mögen und eine Version möchten, die Sie öffnen und verändern können, **greifen Sie zu VS Code (OSS)**, auch wenn es bei sehr großen Dateien spürbar langsamer ist als VS Code.\n\nLassen Sie VS Code in den ersten Wochen installiert. Manche, die Zed ausprobiert haben, **kehren wegen der Erweiterungen zu VS Code zurück**.\n\nProbiere **Cursor**, wenn Tab dir auch in anderen Dateien die nächste Änderung vorschlagen soll. Prüfe vor dem Wechsel, was deine Modelle kosten.\n\nBleiben Sie bei VS Code, wenn Sie auf Pylance oder Microsofts Remote-Tools angewiesen sind. Wenn Sie Jupyter-Notebooks nutzen, lassen Sie VS Code installiert."
     },
     "cmp:vs-code:method": {
-      "h": "da3cdcca12ce",
-      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Projekte. Alle vier werden gegen dieselben 28 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, und einen halben Punkt für teilweisen Support. Eine durch eine kostenlose Erweiterung hinzugefügte Funktion zählt voll. Wir haben Cursor nicht angemeldet ausprobiert, daher stützt sich seine Spalte auf Dokumentation, seine Bedingungen und Erweiterungsseiten.\n\nDie Bilder von VS Code und Zed haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Für VS Code (OSS) haben wir Erweiterungseinträge in Open VSX geprüft.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit GitHub Copilot konkurrieren, einem der Coding-Agenten in VS Code."
+      "h": "c87b352791cf",
+      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen und 10 npm-Projektordner direkt in Cursor 3.36.4 auf einem Mac ohne Anmeldung geöffnet, um eine Ein-Wort-Änderung in package.json über 74 Dateien hinweg zu prüfen. Im abgemeldeten Zustand forderte in Cursor eine Sitzung zum Suchen zur Anmeldung auf und eine andere lieferte keine Ergebnisse für Python, während die Installation von Python, Jupyter, Vim, Cline und httpYac über die ID gelang und Live Share sowie Microsofts C/C++-Tools nicht verfügbar waren. In VS Code verifizierten wir, dass Codex Dateien bearbeitet und Befehle ohne Anmeldung über ein lokales Ollama-Modell und einen benutzerdefinierten Modellkatalog ausführt. Für den Einstellungsimport von Zed prüften wir Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Projekte. Alle vier werden gegen dieselben 28 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, und einen halben Punkt für teilweisen Support. Eine durch eine kostenlose Erweiterung hinzugefügte Funktion zählt voll. Wir haben Cursor nicht angemeldet ausprobiert, daher stützt sich seine Spalte auf Dokumentation, seine Bedingungen und Erweiterungsseiten.\n\nDie Bilder von VS Code und Zed haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Für VS Code (OSS) haben wir Erweiterungseinträge in Open VSX geprüft.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit GitHub Copilot konkurrieren, einem der Coding-Agenten in VS Code."
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -761,8 +749,8 @@
       "t": "In VS Code, VS Code (OSS) und Zed können Sie zwei Dateien auswählen und ihre Unterschiede anzeigen. In Cursor nutzen Sie den integrierten Befehl Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "f66b9f1988bd",
-      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen den kleineren Katalog Open VSX. Zed hat einen eigenen Katalog. Eine abgemeldete Cursor-Sitzung forderte uns zum Suchen zur Anmeldung auf. Eine andere lieferte keine Ergebnisse für Python. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
+      "h": "28e9b24f54d9",
+      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen beide Open VSX, und Zed hat einen eigenen Katalog. Melden Sie sich bei Cursor an, bevor Sie nach Erweiterungen suchen. Im abgemeldeten Zustand funktioniert die Suche unter Umständen nicht."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -773,12 +761,12 @@
       "t": "In VS Code, VS Code (OSS), Zed und Cursor können Sie die Tastenkürzel ändern. Wenn Sie code-server selbst hosten, fängt Ihr Browser möglicherweise einige Tastenkürzel ab. Wenn Sie es in Chrome als Web-App installieren, stehen sie wieder zur Verfügung."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "4f319bd2cc09",
-      "t": "In VS Code und Zed können Sie das Modell wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Cursor 3.36.4 forderte uns auf, für mehr Modelle auf einen kostenpflichtigen Tarif umzusteigen. Für Modelle anderer Unternehmen im Agent von Cursor ist bei neuen Einzeltarifen ein Abo für mindestens $30 monatlich plus nutzungsabhängige Kosten erforderlich. Anbieter können die Nutzung berechnen."
+      "h": "9743079c14bc",
+      "t": "In VS Code und Zed können Sie das Modell wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Cursors kostenloser Tarif beschränkt Sie auf seine eigenen Modelle. Modelle anderer Unternehmen in seinem Agent erfordern bei neuen Einzeltarifen ein Abo für mindestens $30 monatlich plus Nutzungskosten. Anbieter können die Nutzung berechnen."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "dc1e270c8089",
-      "t": "VS Code, Zed und Cursor unterstützen Claude Code und Codex. In VS Code bearbeitete Codex Dateien und führte Befehle ohne Anmeldung aus, nachdem wir ein lokales Ollama-Modell und einen benutzerdefinierten Modellkatalog konfiguriert hatten. Open VSX führt beide Erweiterungen auf. VS Code (OSS) installiert sie aus Open VSX statt aus Microsofts Marketplace."
+      "h": "06150becbaa7",
+      "t": "VS Code, Zed und Cursor unterstützen Claude Code und Codex. In VS Code kann Codex mithilfe von Ollama und einem benutzerdefinierten Modellkatalog auch lokal ohne Anmeldung laufen. Open VSX führt beide Erweiterungen auf. VS Code (OSS) installiert sie aus Open VSX statt aus Microsofts Marketplace."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

@@ -301,7 +301,7 @@ export const cursorAlternatives: AlternativesGuide = {
       caption:
         "These editors work directly on your source files, so there’s no editor project to convert.",
     },
-    body: "**Moving to Microsoft’s VS Code?** Export your Cursor profile to a local file. In VS Code, open Profiles, choose Import Profile and switch to the new profile. The theme, settings and both custom shortcuts came across, but Cursor’s Remote Containers extension didn’t. Install Microsoft’s Dev Containers separately if you need it.\n\nThe VS Code (OSS) edition in Agent-Native uses Open VSX. Check that catalog for the extensions you need. Cursor Tab and cloud agents stay in Cursor.",
+    body: "**Moving to Microsoft’s VS Code?** Export your Cursor profile to a local file. In VS Code, open Profiles, choose Import Profile and switch to the new profile. Your theme, settings and custom shortcuts carry over, but Cursor’s Remote Containers extension doesn’t. Install Microsoft’s Dev Containers separately if you need it.\n\nThe VS Code (OSS) edition in Agent-Native uses Open VSX. Check that catalog for the extensions you need. Cursor Tab and cloud agents stay in Cursor.",
     evidence: {
       label: "Zed on shortcuts",
       href: "https://zed.dev/docs/key-bindings",
