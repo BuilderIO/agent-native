@@ -45,7 +45,7 @@ export const openclaw: AppGuide = {
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "**The version you install here turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
+    "**The version you install here turns schedules and chat apps off, while OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
     table: {
@@ -58,7 +58,7 @@ export const openclaw: AppGuide = {
           app: "Finished reports, slides & notes",
           cells: [
             { status: "partial", text: "Manual download" },
-            "Download files from Manus into OpenClaw’s working folder; a finished report doesn’t carry over the task that made it.",
+            "Download files from Manus into OpenClaw’s working folder. A finished report doesn’t carry over the task that made it.",
           ],
         },
         {
@@ -72,7 +72,7 @@ export const openclaw: AppGuide = {
           app: "Connected accounts & schedules",
           cells: [
             { status: "missing", text: "Must rebuild" },
-            "**Reconnect accounts and set up schedules again**; the Agent-Native version turns schedules and chat apps off.",
+            "**Reconnect accounts and set up schedules again.** The Agent-Native version turns schedules and chat apps off.",
           ],
         },
       ],
@@ -136,7 +136,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "Manus includes on-screen slide and website editors; we found no equivalent visual editor in OpenClaw.",
+            "Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw.",
           ],
         },
         {
@@ -195,7 +195,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "The Agent-Native edition keeps its gateway on loopback with token auth, stores state in its own folder instead of touching an existing OpenClaw setup, and disables schedules, chat channels, hooks, Tailscale and auto-updates.",
+            "The Agent-Native edition stays local to your computer, keeps its own separate settings folder instead of touching an existing OpenClaw setup, and turns off schedules, chat apps, hooks, Tailscale and automatic updates.",
           ],
         },
         {
@@ -204,7 +204,7 @@ export const openclaw: AppGuide = {
               label: "OpenClaw",
               detail: "Models settings",
               src: "/store-preview/guides/openclaw/openclaw-model-picker.webp?v=52ca00cf29",
-              alt: "OpenClaw Settings Models page in an isolated local profile showing 15 unconnected hosted providers including OpenAI, Anthropic, Google and Copilot above the local Pull a Model section for Ollama and llmman, with no account connected and no prompt sent",
+              alt: "OpenClaw’s Models settings page listing hosted providers such as OpenAI, Anthropic, Google and Copilot above the local Pull a Model section for Ollama and llmman",
               width: 1532,
               height: 2318,
             },

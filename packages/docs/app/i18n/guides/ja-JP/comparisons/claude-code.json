@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "新しい Claude Code スレッドでは、インポートなしで既存の Claude スキルと MCP ツールを使用できました。Codex ともツールを共有するには、Settings → Tools から追加します。"
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex CLI の画面：前の試行は失敗し、そのうち 1 回はコードを壊しました。"
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "recipe-box プロジェクトで指示を待つ Claude Code"

@@ -47,7 +47,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   quickTake:
     "**HyperFrames** for editing a single-file web scene right on the canvas and timeline.\n**Remotion** for reusing React components across video formats.",
   interfaceIntro:
-    "Both open a local browser Studio beside your code. HyperFrames puts the canvas and timeline front and center for one scene; Remotion centers on a sidebar of reusable compositions and typed properties.",
+    "Both open a local browser Studio beside your code. HyperFrames puts the canvas and timeline front and center for one scene, while Remotion centers on a sidebar of reusable compositions and typed properties.",
   apps: [
     {
       id: "hyperframes",
@@ -206,21 +206,21 @@ export const hyperframesVsRemotion: VersusGuide = {
         id: "typed-props",
         name: "Parameterized CLI renders with schema checks",
         values: ["verified", "verified"],
-        note: "HyperFrames validates --variables with --strict-variables; Remotion validates --props with Zod.",
+        note: "HyperFrames validates --variables with --strict-variables, and Remotion validates --props with Zod.",
         sources: [hfRepo, remotionDocs + "schemas"],
       },
       {
         id: "multi-aspect",
         name: "Multiple aspect ratios from one project entry",
         values: ["partial", "verified"],
-        note: "Remotion registers multiple aspect ratios in one Root.tsx. HyperFrames --resolution keeps the same aspect ratio; -c vertical.html renders in the same folder without --strict, while hyperframes lint expects extra compositions in a subfolder or separate directory.",
+        note: "Remotion registers multiple aspect ratios in one Root.tsx. HyperFrames --resolution keeps the same aspect ratio. Using -c vertical.html renders in the same folder without --strict, while hyperframes lint expects extra compositions in a subfolder or separate directory.",
         sources: [hfDocs + "guides/rendering", remotionDocs + "composition"],
       },
       {
         id: "embed-player",
         name: "First-party embeddable web video player",
         values: ["verified", "verified"],
-        note: "HyperFrames ships @hyperframes/player as an embeddable web component; Remotion ships @remotion/player as a React component.",
+        note: "HyperFrames ships @hyperframes/player as an embeddable web component, and Remotion ships @remotion/player as a React component.",
         sources: [
           hfRepo + "/tree/main/packages/player",
           remotionDocs + "player",
@@ -267,7 +267,7 @@ export const hyperframesVsRemotion: VersusGuide = {
         "Cold local CLI exports of the committed 7 to 8 second benchmark card in HyperFrames 0.10.81 and Remotion 4.0.552.",
       method,
       limits:
-        "Wall clock includes CLI startup and per-run compilation rather than prebundled server renders or distributed cloud fanout. Runs executed in fixed order at concurrency 2; 7-second tasks ran on a 16-vCPU VM and the remeasured 8-second task ran on an 8-vCPU VM.",
+        "Wall clock includes CLI startup and per-run compilation rather than prebundled server renders or distributed cloud fanout. Runs executed in fixed order at concurrency 2. The 7-second tasks ran on a 16-vCPU VM and the remeasured 8-second task ran on an 8-vCPU VM.",
       evidence,
     },
     trial: {

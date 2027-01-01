@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "新建的 Claude Code 对话无需导入即可直接使用我们已有的 Claude 技能和 MCP 工具。如果想与 Codex 共享某个工具，请在“设置 → 工具”中添加。"
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex CLI 截图：之前的尝试都失败了，还有一次把代码弄坏了。"
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code 在 recipe-box 项目中等待输入指令"

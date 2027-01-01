@@ -212,7 +212,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     },
     "codex-cli": {
       intro:
-        "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
+        "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by **a local-model mode with no account** and cloud sessions that run while your computer is off.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/codex-session.webp?v=caafcaf736",
@@ -241,7 +241,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. Keep your work in Git and review each change.",
-          "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
+          "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. Any provider you add yourself has to connect that way, because the older chat format no longer works.",
           "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
         ],
         questions: [
@@ -306,7 +306,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We edited package descriptions by hand in T3 Code. OpenCode and Codex CLI added a blank line with scripted replies. All ten projects kept each edit, but only the agents did the same job.",
+        "All ten projects kept edits across the tools. T3 Code was edited by hand, while OpenCode and Codex CLI ran scripted replies.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

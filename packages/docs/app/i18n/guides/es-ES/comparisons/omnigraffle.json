@@ -740,10 +740,6 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "cmp:omnigraffle:speed[Excalidraw]": {
-      "h": "9b19e8f36645",
-      "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. OmniGraffle no participó en esa prueba."
-    },
     "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
@@ -763,10 +759,6 @@
     "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "Esta prueba separada en Linux compara solo Graphviz Online y Mermaid Live Editor. Las notas no incluyen draw.io, Excalidraw ni tldraw."
-    },
-    "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "4c8bde0c9645",
-      "t": "Los resultados de Linux comparan Graphviz Online con Mermaid Live Editor. OmniGraffle no formaba parte de esta prueba."
     },
     "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",

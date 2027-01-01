@@ -90,7 +90,7 @@ export const graphviz: AppGuide = {
           app: "DOT file into OmniGraffle",
           cells: [
             { status: "verified", text: "Our DOT file imported" },
-            "OmniGraffle lists support for only part of the DOT language. OmniGraffle 7.26.1 imported our DOT file with its labels.",
+            "OmniGraffle lists support for only part of the DOT language, though it imported our DOT file with its labels.",
           ],
         },
         {
@@ -121,7 +121,7 @@ export const graphviz: AppGuide = {
       "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. In that same offline browser copy, reloading while a syntax error was showing erased unsaved edits with no warning; we didn’t test other browsers or the Agent-Native Mac edition.",
     ],
     [
-      "We compared eight layouts using the same 18 locations and 51 routes. Patchwork showed all 18 locations but none of the routes. The other seven showed every route.",
+      "We compared eight layouts using the same 18 locations and 51 routes. Patchwork showed all 18 locations but none of the routes. The other seven showed every route. Separately, OmniGraffle 7.26.1 imported our DOT file with its labels.",
     ],
   ],
   original: "omnigraffle",
@@ -186,7 +186,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Patchwork kept all 18 cities but dropped all 51 routes.** The other seven layouts we tried showed every connection.",
+            "**Skip the Patchwork layout if you need to see connections.** It placed the shapes but dropped every arrow, while the other seven layouts kept them.",
           ],
         },
       ],

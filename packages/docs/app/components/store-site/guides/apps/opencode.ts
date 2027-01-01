@@ -232,7 +232,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Commit your work before a big change.** In our OpenCode test, the file had already changed on disk when we opened Review. After /undo, Review still showed the edit, but git diff confirmed the original was back.",
+            "**Commit your work before a big change.** OpenCode writes edits to disk right away, before you open Review. After /undo, the Review panel can still show the old diff even after the file has reverted, so check git diff if something looks wrong.",
           ],
         },
         {
@@ -300,13 +300,13 @@ export const opencode: AppGuide = {
     },
   ],
   performance:
-    "**OpenCode felt slower than Claude Code and Codex CLI at reading and editing many files. Searches were close across all three.** These times leave out a real model’s thinking time.",
+    "**OpenCode took longer than Claude Code and Codex CLI on scripted file reads and edits, while searches were close.** Those timings run without an AI model, so real tasks are still mostly waiting on the model.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**OpenCode’s instructions and skills docs** say standard OpenCode reads CLAUDE.md when AGENTS.md is absent and discovers global and project .claude/skills. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md and skills, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
+        "**Standard OpenCode reads CLAUDE.md when AGENTS.md is absent and finds your .claude/skills.** In Claude Agent mode, OpenCode uses AGENTS.md and its own setup instead of loading Claude Code’s.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -324,7 +324,7 @@ export const opencode: AppGuide = {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "**OpenCode’s Claude Agent docs say it runs Claude Code after sign-in** using OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
+            "**Claude Agent signs in with your Claude plan, then runs with OpenCode’s AGENTS.md, skills, tools and permissions.** Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers aren’t loaded.",
           ],
         },
         {
@@ -348,7 +348,7 @@ export const opencode: AppGuide = {
     "**Both apps shipped a numbered release every month** from December 2025 through November 2026.",
   method: [
     [
-      "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code.",
+      "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code. In our OpenCode undo check, the file was already written to disk when Review opened, and after /undo Review still displayed the old diff while git diff confirmed the original file was restored.",
     ],
     [
       "We timed three scripted jobs in the terminal with no AI model running, including reading and editing 40 files. The speed grade leaves out the waits we added to each reply.",
@@ -389,7 +389,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say it brings over your Claude plan using OpenCode’s AGENTS.md and permissions, while leaving Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers behind.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],

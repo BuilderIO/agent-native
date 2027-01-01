@@ -392,18 +392,6 @@
       "h": "807d499e54d6",
       "t": "計測方法と全測定結果"
     },
-    "orig:tldraw:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "座席表を開く"
-    },
-    "orig:tldraw:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "座席を移動する"
-    },
-    "orig:tldraw:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "移動を元に戻す"
-    },
     "cmp:tldraw:gridIntro": {
       "h": "b4678ce52176",
       "t": "**1つの図に複数のページをまとめるなら、tldrawを使いましょう。** Excalidrawでは入力したフローチャートが動かせるボックスに変わり、AFFiNEでは書式付きのメモをボードと一緒に管理できます。"

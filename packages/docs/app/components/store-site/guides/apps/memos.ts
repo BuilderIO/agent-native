@@ -61,7 +61,7 @@ export const memos: AppGuide = {
           app: "Notes from Apple Notes",
           cells: [
             { status: "missing", text: "Doesn’t open them" },
-            "**Paste the text one note at a time.** The importer expects a Memos ZIP file, so it rejected all ten Apple Notes Markdown files on Linux.",
+            "**Paste the text one note at a time.** The importer expects a Memos ZIP file and rejected every exported Apple Notes Markdown file we tried.",
           ],
         },
         {
@@ -220,7 +220,7 @@ export const memos: AppGuide = {
             {
               label: "Memos",
               src: "/store-preview/guides/memos/memos-share-v2.webp",
-              alt: "Memos showing a Share this memo dialog over a fictional Weekend camping pack list checklist, with expiry choices Never, 1 day, 7 days and 30 days and a Create new link button",
+              alt: "Memos showing a Share this memo dialog over a Weekend camping pack list checklist, with expiry choices Never, 1 day, 7 days and 30 days and a Create new link button",
               width: 1280,
               height: 800,
             },
@@ -263,7 +263,7 @@ export const memos: AppGuide = {
     ],
     [
       "Can Memos scan paper or take handwriting?",
-      "**For scanning and handwriting directly in a note, use Apple Notes.** In the Memos web app, we could reopen both a sketch and a marked-up picture for editing after signing in again.",
+      "**For scanning and handwriting directly in a note, use Apple Notes.** In the web app, Memos opens a separate drawing canvas and keeps sketches and image markups editable when you come back.",
       "Drawings and attachments in Memos",
       "https://usememos.com/docs/usage/attachments",
     ],
@@ -350,7 +350,7 @@ export const memos: AppGuide = {
     "lock-note":
       "The person who runs a Memos server can read private notes on it.",
     handwriting:
-      "Memos opens a separate canvas. Our sketch and the marks we added to a picture were still there after we signed in again.",
+      "Memos opens a separate drawing canvas and keeps sketches and image markups editable when you come back.",
     "import-folder":
       "Apple Notes can import a folder of Markdown files. Memos’ importer expects its own backup format.",
     "save-all":

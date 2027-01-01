@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "استخدمت محادثات Claude Code الجديدة مهارات Claude وأدوات MCP لدينا دون الحاجة إلى استيراد. ولمشاركة أداة مع Codex أيضًا، أضفها ضمن Settings → Tools."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "صور Codex CLI: فشلت المحاولات السابقة، وأفسدت إحداها الشفرة."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code ينتظر إدخال طلب في مشروع recipe-box"

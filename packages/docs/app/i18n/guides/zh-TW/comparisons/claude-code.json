@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "新的 Claude Code 對話不需要匯入，就能直接使用我們原有的 Claude skills 和 MCP 工具。如果想同時與 Codex 共用工具，請到 Settings → Tools 新增。"
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex CLI 圖片：之前幾次嘗試都失敗了，還有一次弄壞了程式碼。"
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code 在 recipe-box 專案中等待輸入指令"

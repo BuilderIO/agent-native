@@ -392,18 +392,6 @@
       "h": "807d499e54d6",
       "t": "计时方式和每次测试记录"
     },
-    "orig:tldraw:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "打开图表"
-    },
-    "orig:tldraw:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "移动座位"
-    },
-    "orig:tldraw:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "撤销移动"
-    },
     "cmp:tldraw:gridIntro": {
       "h": "b4678ce52176",
       "t": "**如果想在一张绘图中保留多个页面，可以使用 tldraw。** Excalidraw 能把输入的流程图转换成可移动方框，而 AFFiNE 能让格式化便笺和白板放在一起。"

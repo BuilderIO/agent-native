@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "새 Claude Code 스레드에서는 별도 가져오기 없이 기존 Claude 스킬과 MCP 도구를 바로 사용할 수 있었습니다. Codex와도 도구를 공유하려면 Settings → Tools에서 추가하세요."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex CLI 이미지: 앞선 시도는 실패했고, 한 번은 코드가 망가졌습니다."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "recipe-box 프로젝트에서 입력을 기다리는 Claude Code"

@@ -392,18 +392,6 @@
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, mit allen Durchläufen"
     },
-    "orig:tldraw:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "Sitzpläne öffnen"
-    },
-    "orig:tldraw:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "Plätze verschieben"
-    },
-    "orig:tldraw:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "Verschiebungen rückgängig machen"
-    },
     "cmp:tldraw:gridIntro": {
       "h": "b4678ce52176",
       "t": "**Verwenden Sie tldraw, wenn Sie mehrere Seiten in einer Zeichnung behalten möchten.** Excalidraw macht aus einem eingetippten Flussdiagramm verschiebbare Kästchen, während AFFiNE formatierte Notizen mit Ihrem Board zusammen aufbewahrt."

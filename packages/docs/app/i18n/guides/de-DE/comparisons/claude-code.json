@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "Neue Threads in Claude Code nutzten unsere Claude-Skills und MCP-Tools ohne Import. Um ein Tool auch mit Codex zu teilen, füge es unter Settings → Tools hinzu."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex-CLI-Bilder: Frühere Versuche schlugen fehl, und einer beschädigte den Code."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code wartet im Projekt recipe-box auf eine Eingabe"

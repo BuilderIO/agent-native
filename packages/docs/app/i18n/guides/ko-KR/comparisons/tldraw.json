@@ -392,18 +392,6 @@
       "h": "807d499e54d6",
       "t": "측정 방법 및 전체 실행 결과"
     },
-    "orig:tldraw:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "차트 열기"
-    },
-    "orig:tldraw:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "좌석 이동"
-    },
-    "orig:tldraw:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "이동 실행 취소"
-    },
     "cmp:tldraw:gridIntro": {
       "h": "b4678ce52176",
       "t": "**여러 페이지를 한 그림에 담으려면 tldraw를 사용하세요.** Excalidraw에서는 입력한 순서도가 이동 가능한 상자로 바뀌고, AFFiNE에서는 서식이 적용된 메모와 보드를 함께 보관할 수 있습니다."

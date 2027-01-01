@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "Los nuevos hilos de Claude Code usaron nuestras skills de Claude y herramientas MCP sin necesidad de importarlas. Para compartir una herramienta también con Codex, añádela en Settings → Tools."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Imágenes de Codex CLI: los intentos anteriores fallaron y uno estropeó el código."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code espera una instrucción en el proyecto recipe-box"

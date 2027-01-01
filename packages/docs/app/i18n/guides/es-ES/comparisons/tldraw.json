@@ -392,18 +392,6 @@
       "h": "807d499e54d6",
       "t": "Cómo lo cronometramos y cada ejecución"
     },
-    "orig:tldraw:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "Abrir planos"
-    },
-    "orig:tldraw:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "Mover asientos"
-    },
-    "orig:tldraw:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "Deshacer movimientos"
-    },
     "cmp:tldraw:gridIntro": {
       "h": "b4678ce52176",
       "t": "**Use tldraw para mantener varias páginas en un mismo dibujo.** Excalidraw convierte un diagrama de flujo escrito en cuadros que puede mover, mientras que AFFiNE guarda notas con formato junto a la pizarra."

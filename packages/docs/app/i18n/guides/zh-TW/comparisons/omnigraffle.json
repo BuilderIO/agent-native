@@ -740,10 +740,6 @@
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
-    "cmp:omnigraffle:speed[Excalidraw]": {
-      "h": "9b19e8f36645",
-      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
-    },
     "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Graphviz Online 和 Mermaid Live Editor 四項作業的中位時間，每項作業各三輪 · Linux · 2026 年 12 月 27 日"
@@ -763,10 +759,6 @@
     "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "這個獨立的 Linux 測試僅比較 Graphviz Online 和 Mermaid Live Editor。評級不包括 draw.io、Excalidraw 或 tldraw。"
-    },
-    "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "4c8bde0c9645",
-      "t": "Linux 結果是將 Graphviz Online 與 Mermaid Live Editor 進行比較。OmniGraffle 並未參加這次測試。"
     },
     "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",
