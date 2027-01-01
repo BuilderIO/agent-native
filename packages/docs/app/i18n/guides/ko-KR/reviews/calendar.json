@@ -469,8 +469,8 @@
       "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar는 알고 있는 일정 다섯 개를 Google Calendar보다 약 3분의 1의 시간 만에 찾았습니다.**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar가 저희 앱인 Agent-Native Calendar보다 알고 있는 이벤트 다섯 개를 더 빨리 찾았습니다.** 한 달을 여는 데는 둘 다 비슷한 시간이 걸렸습니다. 저희 앱의 B는 이미 표시된 이벤트의 강조 효과를 기다리지 않은 데 따른 것으로, 결과를 본 뒤에 내린 결정입니다. 그 효과를 포함하면 둘 다 A를 받습니다."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

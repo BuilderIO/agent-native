@@ -533,24 +533,24 @@
       "t": "開啟月份、瀏覽不同月份並搜尋活動"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar 在本機執行。Google Calendar 的時間包含網路連線時間。"
+      "h": "34f47b67c369",
+      "t": "**Google Calendar 找到五個已知活動的速度比我們自己製作的 Agent-Native Calendar 更快。** 兩款應用程式開啟一個月的速度差不多，Google 切換月份稍微快一點。我們託管版應用程式拿到的 B，取決於我們在看到結果後做出的決定：沒有等待已顯示活動上的醒目提示效果。如果等這些效果跑完，兩款應用程式都會拿到 A。"
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "我們在一台已載入相同 5,000 筆虛構活動的 Mac 上輪流擔任第一個測試的應用程式。我們開啟一個全新頁面，並等候整個月份顯示出來。我們加總了從 2027 年 6 月到 10 月共五次月份移動的等待時間，並另外計算五次搜尋已知活動的時間。我們排除了操作之間的間隔時間。我們測試的是 Agent-Native Calendar 的本機版本，因此這些結果無法說明其託管版本的執行速度。\n\n我們沒有測量匯入時間。Google Calendar 在兩次嘗試中都無法從一個包含 5,000 筆活動的單一檔案匯入任何活動。包含 1,000 筆活動的檔案則可以匯入。我們以 20 個檔案載入完整資料，每個檔案包含 250 筆活動。"
+      "h": "24f2769ed869",
+      "t": "我們在同一台 MacBook（M2 Pro、16 GB、macOS 26.5.2）上，使用同一個視窗和測試帳戶，在 Chrome 159 中測試 Google Calendar 和我們的託管版 Agent-Native Calendar。Agent-Native Calendar 顯示的是已連結的 Google 行事曆，因此兩款應用程式讀取的是相同的虛構活動：計時的月份裡有 5,000 個，2026 年 12 月另有 420 個。我們在測試結束後量了連線速度：上傳 317 Mbps、下載 438 Mbps。我們跑了五輪，並輪流決定哪一款應用程式先測。我們在新分頁貼上網址後按 Return 鍵開啟每個行事曆，計時到 2027 年 5 月顯示出來為止。我們把 6 月到 10 月五次月份切換的等待時間從每次放開點擊時起相加，另外把五次搜尋的等待時間分開相加。每一輪都使用相同的搜尋字詞，因此兩款應用程式都可能重複使用了先前的答案。\n\nGoogle 的搜尋計時是在輸入字詞並停頓 1.5 秒後，從按下 Return 鍵開始。Agent-Native Calendar 會邊輸入邊顯示結果，因此它的計時從最後一個按鍵開始。每次等待都在完整結果顯示出來時結束，不等已顯示活動上的醒目提示效果，例如 Google 會在已經可以閱讀的結果日期周圍播放圓環動畫。我們寫好的規則裡並沒有這項例外。這是我們在看到兩款應用程式的結果後才加上的，好讓它符合我們的 Thunderbird 測試。如果等到畫面完全停止變化，Google 的搜尋總時間中間值是 4.28 秒而不是 1.57 秒，兩款應用程式都會得到 100 分，也就是 A。\n\n全部 30 項任務都在第一次嘗試就成功運作。雖然畫面上認得出這兩款應用程式，但一個沒看到分數或應用程式標籤的 AI 閱讀器，對全部 110 次等待的嚴格結束點都表示同意。Google 有一次開啟只花了 0.14 秒，因為 Chrome 已經先載入該頁面；這不會改變中間時間。我們 12 月 27 日的測試計時的是匯入活動的本機版 Agent-Native Calendar，因此不要拿那些時間來比較。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
+      "h": "9be945fe41cf",
+      "t": "主表是將 Google Calendar 與 Thunderbird 互相比較來評分。在這次測試中，Google 的搜尋計時從按 Return 鍵開始，而 Agent-Native Calendar 則從最後一個按鍵開始。"
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "每項工作三輪 · 2026 年 12 月 27 日"
+      "h": "153c5d0c9487",
+      "t": "每項任務五輪 · 一台 Mac · 2026 年 12 月 31 日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
+      "h": "c5ebcf6b6dfe",
+      "t": "我們製作了 Agent-Native Calendar。這次測試使用的是連結 Google 行事曆的託管版應用程式。它拿到 B 取決於排除已顯示活動上的醒目提示效果，這是我們在看到結果後才做的決定。如果把這些效果算進去，它和 Google Calendar 都會拿到 A。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

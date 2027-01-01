@@ -533,24 +533,24 @@
       "t": "Einen Monat öffnen, zwischen Monaten navigieren und Termine finden"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar lief lokal. Die Zeiten von Google Calendar enthalten die Internetverbindung."
+      "h": "34f47b67c369",
+      "t": "**Google Calendar fand fünf bekannte Termine früher als Agent-Native Calendar, unsere eigene App.** Beide öffneten einen Monat etwa gleich schnell, und Google wechselte etwas früher durch die Monate. Das B unserer gehosteten App beruht auf einer Entscheidung, die wir getroffen haben, nachdem wir die Ergebnisse gesehen hatten: Wir warteten nicht auf Hervorhebungseffekte bei bereits angezeigten Terminen. Wartet man auf sie, erhalten beide Apps ein A."
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "Wir wechselten uns ab, wer zuerst loslegte, auf einem Mac, auf dem bereits dieselben 5,000 erfundenen Termine geladen waren. Wir öffneten eine neue Seite und warteten, bis der gesamte Monat erschien. Wir addierten die Wartezeiten für fünf Wechsel von Juni bis Oktober 2027 und, getrennt davon, fünf Suchen nach bekannten Terminen. Die Pausen zwischen den Aktionen ließen wir unberücksichtigt. Wir testeten die lokale Version von Agent-Native Calendar, sodass diese Ergebnisse nichts darüber aussagen, wie schnell die gehostete Version ist.\n\nWir haben keine Importe gestoppt. Google Calendar importierte bei zwei Versuchen keinerlei Termine aus einer einzelnen Datei mit 5,000 Terminen. Eine Datei mit 1,000 funktionierte. Wir luden den vollständigen Datensatz in 20 Dateien mit je 250 Terminen."
+      "h": "24f2769ed869",
+      "t": "Wir nutzten Google Calendar und unsere gehostete App Agent-Native Calendar in Chrome 159 auf demselben MacBook (M2 Pro, 16 GB, macOS 26.5.2), mit demselben Fenster und demselben Testkonto. Agent-Native Calendar zeigte den verbundenen Google-Kalender an, sodass beide dieselben erfundenen Termine lasen: 5.000 in den gemessenen Monaten und 420 weitere im Dezember 2026. Die Verbindung maßen wir nach dem Durchlauf: 317 Mbps im Upload und 438 im Download. Wir führten fünf Runden durch und wechselten ab, welche App zuerst an der Reihe war. Jeden Kalender öffneten wir, indem wir in einem neuen Tab eine eingefügte Adresse mit der Return-Taste bestätigten, und maßen die Zeit, bis der Mai 2027 erschien. Wir addierten die Wartezeiten für fünf Monatswechsel, von Juni bis Oktober, jeweils ab dem Loslassen des Klicks, und getrennt davon für fünf Suchen. Wir nutzten in jeder Runde dieselben Suchwörter, daher konnte jede der beiden Apps frühere Antworten wiederverwendet haben.\n\nBei Google begann die Zeitmessung der Suche mit der Return-Taste, nachdem wir die Wörter eingetippt und 1,5 Sekunden pausiert hatten. Agent-Native Calendar zeigt Ergebnisse schon beim Tippen, daher begann seine Zeitmessung bei der letzten Taste. Jede Wartezeit endete, sobald das vollständige Ergebnis zu sehen war, ohne auf Hervorhebungseffekte bei bereits angezeigten Terminen zu warten, etwa den Ring, den Google um das Datum eines bereits lesbaren Ergebnisses animiert. Unsere schriftliche Regel enthielt diese Ausnahme nicht. Wir fügten sie hinzu, nachdem wir die Ergebnisse beider Apps gesehen hatten, passend zu unserem Thunderbird-Test. Warteten wir, bis sich auf dem Bildschirm nichts mehr änderte, lag Googles mittlere Suchgesamtzeit bei 4,28 Sekunden statt 1,57, und beide Apps erreichen 100 Punkte, ein A.\n\nAlle 30 Aufgaben funktionierten beim ersten Versuch. Ein KI-Leser, der weder Punkte noch App-Bezeichnungen sah, obwohl die Apps auf dem Bildschirm erkennbar sind, stimmte beim strengen Ende aller 110 Wartezeiten zu. Ein Öffnen von Google dauerte 0,14 Sekunden, weil Chrome die Seite vorab geladen hatte; an der mittleren Zeit ändert das nichts. Unser Test vom 27. Dezember maß eine lokale Kopie von Agent-Native Calendar mit importierten Terminen, vergleichen Sie diese Zeiten also nicht."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "Auf demselben Mac lief Google Calendar online und Agent-Native Calendar lokal. Die gehostete Version von Agent-Native Calendar haben wir nicht getestet."
+      "h": "9be945fe41cf",
+      "t": "Die Haupttabelle bewertet Google Calendar gegen Thunderbird. In diesem Test begann Googles Zeitmessung der Suche mit der Return-Taste, die von Agent-Native Calendar hingegen bei der letzten Taste."
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "Drei Runden pro Durchgang · 27. Dezember 2026"
+      "h": "153c5d0c9487",
+      "t": "Fünf Runden pro Aufgabe · Ein Mac · 31. Dezember 2026"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "Auf demselben Mac lief Google Calendar online und Agent-Native Calendar lokal. Die gehostete Version von Agent-Native Calendar haben wir nicht getestet."
+      "h": "c5ebcf6b6dfe",
+      "t": "Wir entwickeln Agent-Native Calendar. Dieser Test nutzte unsere gehostete App mit einem verbundenen Google-Kalender. Ihr B hängt davon ab, dass wir Hervorhebungseffekte bei bereits angezeigten Terminen ausgelassen haben, was wir entschieden, nachdem wir die Ergebnisse gesehen hatten. Zählt man diese Effekte mit, erhalten Agent-Native Calendar und Google Calendar beide ein A."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

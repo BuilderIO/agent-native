@@ -736,8 +736,6 @@ export const retimings = {
       "Concat",
       "Kdenlive",
       "Shotcut",
-      "Agent-Native Calendar",
-      "Google Calendar",
       "Microsoft Excel",
       "LibreOffice Calc",
       "GridCraft",

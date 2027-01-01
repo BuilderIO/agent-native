@@ -58,25 +58,23 @@ export const calendarTrial: Trial = {
 };
 
 const googleCalendarSummary =
-  "Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
-
-const calendarPairGradeNote =
-  "Google Calendar ran online and Agent-Native Calendar ran locally on the same Mac. We didn’t test the hosted edition of Agent-Native Calendar.";
+  "**Google Calendar found five known events sooner than Agent-Native Calendar, our own app.** Both opened a month about as fast, and Google moved through months a little sooner. Our hosted app’s B rests on a choice we made after seeing the results: we didn’t wait for highlight effects on events already shown. Waiting for them, both apps get an A.";
 
 export const googleCalendarTrial: Trial = {
-  retiming: "retest",
   fullGroup: true,
   graded: true,
   apart: true,
   platform: "mac",
   metric: "Opening a month, moving through months and finding events",
-  scope: "Three rounds per job · December 27, 2026",
+  scope: "Five rounds per job · One Mac · December 31, 2026",
   summary: googleCalendarSummary,
   method:
-    "We took turns going first on one Mac with the same 5,000 made-up events already loaded. We opened a fresh page and waited for the whole month to appear. We added the waits for five moves from June through October 2027 and, separately, five searches for known events. We left out the gaps between actions. We tested the local version of Agent-Native Calendar, so these results don’t tell you how fast its hosted version is.\n\nWe didn’t time imports. Google Calendar imported no events from a single file of 5,000 events in two attempts. A file of 1,000 worked. We loaded the full set in 20 files of 250 events each.",
+    "We used Google Calendar and our hosted Agent-Native Calendar in Chrome 159 on the same MacBook (M2 Pro, 16 GB, macOS 26.5.2), with the same window and test account. Agent-Native Calendar showed the connected Google calendar, so both read the same made-up events: 5,000 in the timed months and 420 more in December 2026. We measured the connection after the run: 317 Mbps up and 438 down. We ran five rounds and alternated which app went first. We opened each calendar by pressing Return on a pasted address in a new tab and timed until May 2027 showed. We added the waits for five month moves, June through October, from the release of each click, and separately for five searches. We used the same search words every round, so either app may have reused earlier answers.\n\nGoogle’s search clock started at Return, after we typed the words and paused for 1.5 seconds. Agent-Native Calendar shows results while you type, so its clock started at the last key. Each wait ended when the whole result showed, without waiting for highlight effects on events already shown, such as the ring Google animates around the date of a result you can already read. Our written rule didn’t include that exception. We added it after seeing both apps’ results, to match our Thunderbird test. Waiting until the screen stopped changing, Google’s middle search total was 4.28 seconds instead of 1.57, and both apps score 100, an A.\n\nAll 30 jobs worked on the first try. An AI reader that saw no scores or app labels, though the apps are recognizable on screen, agreed on the strict end of all 110 waits. One Google opening took 0.14 seconds because Chrome had loaded the page ahead; it doesn’t change the middle time. Our December 27 test timed a local copy of Agent-Native Calendar with imported events, so don’t compare those times.",
   gradeNotes: {
-    "Agent-Native Calendar": calendarPairGradeNote,
-    "Google Calendar": calendarPairGradeNote,
+    "Agent-Native Calendar":
+      "We make Agent-Native Calendar. This test used our hosted app with a connected Google calendar. Its B depends on leaving out highlight effects on events already shown, which we decided after seeing the results. Counting them, it and Google Calendar both get an A.",
+    "Google Calendar":
+      "The main table grades Google Calendar against Thunderbird. In this test, Google’s search clock started at Return, while Agent-Native Calendar’s started at the last key.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-calendar/README.md",
@@ -87,20 +85,20 @@ export const googleCalendarTrial: Trial = {
       tasks: [
         {
           task: "Open a full month",
-          ms: [1021, 987, 1017],
-          rounds: [1, 2, 3],
+          ms: [1626.8, 949.2, 1139.1, 1057, 1093.1],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
           task: "Move through five months",
-          ms: [1093, 1114, 1092],
-          rounds: [1, 2, 3],
+          ms: [3219, 1914.3, 2462.4, 1984.7, 2314.9],
+          rounds: [1, 2, 3, 4, 5],
           actions: 5,
         },
         {
           task: "Find five known events",
-          ms: [2465, 2478, 2420],
-          rounds: [1, 2, 3],
+          ms: [4679.9, 4656.2, 4685.6, 4651.8, 4628.4],
+          rounds: [1, 2, 3, 4, 5],
           actions: 5,
         },
       ],
@@ -110,20 +108,20 @@ export const googleCalendarTrial: Trial = {
       tasks: [
         {
           task: "Open a full month",
-          ms: [1562, 1444, 1488],
-          rounds: [1, 2, 3],
+          ms: [1074.8, 1096.7, 136.9, 1190.6, 1089.4],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
           task: "Move through five months",
-          ms: [2676, 2694, 2742],
-          rounds: [1, 2, 3],
+          ms: [1749.4, 1878, 1752.1, 1843.4, 1843.2],
+          rounds: [1, 2, 3, 4, 5],
           actions: 5,
         },
         {
           task: "Find five known events",
-          ms: [8282, 7744, 7739],
-          rounds: [1, 2, 3],
+          ms: [1691.2, 1395, 1957.9, 1567.5, 1093.3],
+          rounds: [1, 2, 3, 4, 5],
           actions: 5,
         },
       ],
@@ -132,7 +130,7 @@ export const googleCalendarTrial: Trial = {
 };
 
 export const calendarPairNote =
-  "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.";
+  "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its hosted edition with Google Calendar.";
 
 export const calendarPair = {
   summary: // i18n-ignore: Translated under orig:google-calendar:perf.summary.

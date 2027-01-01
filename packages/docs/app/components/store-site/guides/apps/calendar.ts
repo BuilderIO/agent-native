@@ -2,7 +2,7 @@ import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const calendar: AppGuide = {
   performance:
-    "**Agent-Native Calendar found five known events in about a third of the time Google Calendar took.**",
+    "**Google Calendar found five known events sooner than Agent-Native Calendar, our own app.** Opening a month took both about the same time. Our app’s B depends on not waiting for highlight effects on events already shown, which we decided after seeing the results. Counting them, both get an A.",
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",

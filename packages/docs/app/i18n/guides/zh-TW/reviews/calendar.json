@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar 的週檢視，兩個時區旁邊有三個活動：Studio planning、Review new concepts 和 Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar 找到五筆已知活動的時間約為 Google Calendar 的三分之一。**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar 找到五個已知活動的速度比我們自己製作的 Agent-Native Calendar 更快。** 兩款應用程式開啟一個月花的時間差不多。我們應用程式拿到的 B 取決於沒有等待已顯示活動上的醒目提示效果，這是我們在看到結果後才做的決定。如果把這些效果算進去，兩款都會拿到 A。"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
