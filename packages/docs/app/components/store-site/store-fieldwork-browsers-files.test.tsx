@@ -253,7 +253,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   // oracle-change: Same December 31 rerun.
   expect(hosted[0]?.score).toBeCloseTo(82.39, 1);
   expect(hosted[1]?.score).toBe(100);
-  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
+  // oracle-change: The note now says “Clips is our own app”.
+  expect(recording.gradeNotes?.Loom).toContain("Clips is our own app");
   expect(recording.gradeNotes?.Loom).toContain("Loom would get a C (74.6)");
   // Clips had not finished one Stop when the screen recording ended.
   expect(recording.runs[1]?.tasks[1]).toMatchObject({ moreThan: [4] });
