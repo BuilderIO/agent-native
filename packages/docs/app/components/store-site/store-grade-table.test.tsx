@@ -1791,7 +1791,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   expect(text).toContain(
     "Audition added very faint noise inside the part we edited",
   );
-  expect(text.match(/Graded on 20/g)).toHaveLength(1);
+  // oracle-change: The sample note no longer repeats the count.
+  expect(text.match(/We used five-second recordings/g)).toHaveLength(1);
 
   const score = (passed: number, total: number) =>
     originalValues({
