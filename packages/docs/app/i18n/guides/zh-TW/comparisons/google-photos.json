@@ -5,8 +5,8 @@
       "t": "誰來負責**備份你的照片**？自架圖庫能給你完整掌控權，但也代表你得自行負責第二份備份。"
     },
     "alt:google-photos:quickTake": {
-      "h": "ce20c747f54d",
-      "t": "家庭照片自動備份請選 **Google Photos**。\n需要加密雲端儲存就選 **Ente Photos**。\n想在自有硬體上使用人臉搜尋，請架設完整版 **Immich** 伺服器，Get 版本未包含此功能。"
+      "h": "1df4cade5d39",
+      "t": "要自動備份家庭照片，選 **Google Photos**。\n要加密的託管儲存，選 **Ente Photos**。\n要在自己的硬體上使用臉部搜尋，就用完整的 **Immich** 伺服器。這裡安裝的版本不包含這項功能。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -365,8 +365,8 @@
       "t": "Agent-Native 版的 Immich 會備份我的手機嗎？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "2c1552faee9d",
-      "t": "**不行。您的手機無法連線到透過 Get 安裝的版本。**請使用完整的 Immich 伺服器進行手機備份。在模擬的 Android 14 手機上，即使關閉應用程式，新照片也會自動備份。"
+      "h": "8e3556aff0cb",
+      "t": "**不能。這裡安裝的版本無法從手機連線。** 請用完整的 Immich 伺服器來做手機備份。在 Android 模擬器上，即使關閉應用程式，新的照片也會備份。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -489,8 +489,8 @@
       "t": "我們根據開發者提供的指南、公開程式碼和方案詳情，比較了 Immich 和 Ente Photos 與 Google Photos。Agent-Native 沒有提供 Ente Photos，因此只要能完成相關工作，我們就完整計入 Ente Photos 的託管版和自架版。Immich 依您在此安裝的版本評級，該版本只接受同一部電腦的連線。手機備份和共享相簿未得分。我們檢查了本機伺服器設定，沒有邀請任何人。在模擬的 Android 14 手機上，即使關閉應用程式，Immich 應用程式也會將新照片備份到標準 Immich 伺服器。我們沒有測試實體手機、iPhone、關閉螢幕時的備份，或重新啟動手機後的備份。\n\n我們使用 immich-go 將模擬的 Google Takeout 資料夾匯入 Immich 4.0.1。瀏覽器的完整下載逐位元組還原了 21 張不重複原圖中的 20 張。編輯後的副本與原圖堆疊在一起。該次下載僅傳回原圖，但相簿下載同時包含兩者。我們沒有嘗試分開堆疊。來源照片未內嵌日期或位置資訊。本機伺服器上的 Ente Photos 桌面版 2.0.1 在選取 Separate albums 後，從 ZIP 或資料夾還原了全部四個相簿。其匯出結果逐位元組保留了全部 22 個檔案（包含一個重複檔案），並附帶相簿資料夾與 JSON 附屬檔。\n\nGoogle Photos 的圖片來自 Google 自己的 Google Photos 頁面。我們裁切了主要圖片。Ente Photos 的兩張圖片都是在 2026 年 12 月 24 日，於其網頁應用程式中拍攝，並連線至我們自行執行的 Ente 伺服器副本。圖片中的照片採用開放授權。\n\n在功能評分中，完整支援計 1 分，部分支援計半分，不支援不計分。Google Photos 得分為 16 分中的 13.5 分。Immich 得分為 16 分中的 9.5 分。Ente Photos 得分為 16 分中的 12.5 分。\n\n各應用程式的使用者回饋來源都列在其使用者回饋報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開的錯誤清單換算成分數，因為使用者通常會在那裡回報問題。\n\n本頁的使用者評論由 Gemini 模型協助分類。Gemini 的開發者 Google 也開發了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商標。本指南未經 Google 認可，也與 Google 沒有任何關聯。\n\n針對本頁的功能清單，我們確認 Google Photos 有 16 項功能中的 13 項完整支援；Immich 有 5 項完整支援、4 項部分支援；Ente Photos 有 9 項完整支援、7 項部分支援。"
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "f5ec5cbe459f",
-      "t": "在 Google Photos 中開啟備份，或在 Immich 手機應用程式中選擇相簿。在模擬的 Android 14 手機上，即使關閉應用程式，新照片也能傳送到標準 Immich 伺服器。您的手機無法連線到透過 Get 安裝的版本。Ente Photos 會在背景以原始畫質備份您選擇的手機相簿；但 Ente 表示，目前在 iOS 和部分 Android 手機上的背景同步不一定穩定，而且 iPhone 初次備份大量照片時可能需要保持應用程式開啟。"
+      "h": "84eff092aff7",
+      "t": "在 Google Photos 開啟備份，或在 Immich 的手機應用程式中選擇相簿。在 Android 模擬器上，即使關閉應用程式，新的照片也會送達完整的 Immich 伺服器。這裡安裝的版本無法從手機連線。Ente Photos 會在背景以原始畫質備份選定的手機相簿，但 Ente 表示，在 iOS 和部分 Android 手機上背景同步目前並不一致，而 iPhone 第一次備份大量照片時可能需要保持應用程式開啟。"
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
@@ -505,8 +505,8 @@
       "t": "Google 不是每個地區都提供這項。Agent-Native 版的 Immich 這項關閉，需要完整版。Ente 相簿在開啟辨識功能並讓它把照片看完後，手機和桌面應用程式會把相似臉部分組，再讓你幫每個人命名。不在網頁應用程式裡。"
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "220ca3f8aab5",
-      "t": "在 Immich 完整版中，您邀請的編輯者可以新增照片。您也可以讓訪客透過連結上傳。透過 Get 安裝的版本不接受其他裝置的連線。Ente Photos 允許協作者將照片新增到共用相簿，也可以透過公開連結允許他人新增照片。"
+      "h": "8d069a8c6b27",
+      "t": "在完整版 Immich 中，被你邀請為編輯者的人可以新增照片。你也可以讓訪客透過連結上傳。這裡安裝的版本不接受來自其他裝置的連線。Ente Photos 讓共同編輯者可以把照片加到共用相簿，公開連結也可以允許新增照片。"
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -633,8 +633,8 @@
       "t": "我能在我的 iPhone 和伴侶的 Android 上用 Immich 嗎？"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ba30ba1dbb19",
-      "t": "**可以，只要安裝完整版本，並讓兩支手機都能連線到伺服器。** Get 安裝的版本只接受來自同一台電腦的連線。"
+      "h": "6f846ec7b070",
+      "t": "**可以，但要用你的兩支手機都能連線到的伺服器上的完整版本。** 這裡安裝的版本只接受來自同一台電腦的連線。"
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -735,22 +735,6 @@
     "orig:google-photos:perf.limits": {
       "h": "af135a82f7d1",
       "t": "Immich 關閉機器學習，執行於位於美國中部的租用八核心雲端伺服器，透過家用網路經由 SSH 通道連線。伺服器與網路都會影響這些時間。ZIP 時間在 Google Photos 為 6.9 至 16.5 秒，在 Immich 為 0.7 至 3.6 秒。Google Photos 圖庫中也存有先前測試的相片。若將閃爍的游標計入，Immich 的相簿耗時 2.85 秒，Google Photos 為 2.37 秒，字母等級維持不變。我們裁切了 Hannes Röst 的 Fronalpstock 相片（CC BY-SA 3.0）。另一項與 Ente Photos 的比較使用了不同任務，且兩台伺服器都執行於 Mac 上的 Linux 虛擬機器中。"
-    },
-    "orig:google-photos:perf.note": {
-      "h": "a6b2ff65d9d4",
-      "t": "第 1 輪由 Immich 先測，第 2 輪與第 4 輪則由 Ente 先測。在 Ente 出現兩個畫面順序錯誤（包括有一次重測時亦然）之後，我們捨棄了兩款應用程式的第 3 輪。該輪由第 4 輪取代。處理器讀數包含應用程式本身，因此我們無法另外比較其背景使用量。"
-    },
-    "orig:google-photos:perf.short[c14af7083c40]": {
-      "h": "865e89de78d9",
-      "t": "上傳"
-    },
-    "orig:google-photos:perf.short[3c5cbd28599d]": {
-      "h": "636cfa13531d",
-      "t": "首次登入"
-    },
-    "orig:google-photos:perf.short[d29bf05af23b]": {
-      "h": "d6eafe823591",
-      "t": "下載"
     },
     "cmp:google-photos:trial.scope": {
       "h": "f2783d436d44",

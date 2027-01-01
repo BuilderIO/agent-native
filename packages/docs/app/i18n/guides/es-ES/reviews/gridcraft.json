@@ -29,8 +29,8 @@
       "t": "**Los usuarios de Excel reconocerán la cinta de opciones, la barra de fórmulas y las pestañas de las hojas.** Los archivos se quedan en su ordenador, sin Copilot ni OneDrive."
     },
     "rev:gridcraft:result": {
-      "h": "2ec70d73683f",
-      "t": "La primera sorpresa puede ser ver una columna de signos # donde deberían aparecer las cifras de ventas."
+      "h": "c514fc2fa56b",
+      "t": "Una columna llena de signos # puede hacer que parezca que tus cifras de ventas han desaparecido."
     },
     "rev:gridcraft:snag": {
       "h": "ca66aa4a1ac5",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:gridcraft:tradeoff": {
-      "h": "57c76fcd27f5",
-      "t": "**GridCraft incluye fórmulas, filtros, gráficos y tablas dinámicas para que gestione sus propios libros.** Mantenga Excel si usa Power Query para actualizar datos cada semana, edita en tiempo real con sus compañeros o ejecuta macros de Excel."
+      "h": "31c7f82c836c",
+      "t": "**GridCraft cubre el trabajo habitual con hojas de cálculo**, como fórmulas, filtros, gráficos y tablas dinámicas. Mantenga Excel si actualiza datos con Power Query, edita en tiempo real con colegas o ejecuta macros de Excel."
     },
     "rev:gridcraft:takeaway": {
       "h": "f181357f310e",
@@ -57,16 +57,16 @@
       "t": "GridCraft salió por primera vez en octubre de 2026."
     },
     "rev:gridcraft:desc": {
-      "h": "c3a6bae4d909",
-      "t": "GridCraft es una hoja de cálculo gratuita y de código abierto, con el diseño de Excel y archivos XLSX. Las macros, Power Query y los libros compartidos son las diferencias con Excel."
+      "h": "74e9ad6dede4",
+      "t": "GridCraft se parece a Excel y guarda archivos XLSX gratis. Conservaríamos Excel para macros, Power Query y la edición en tiempo real con colegas."
     },
     "rev:gridcraft:v.intro": {
-      "h": "9edff0e80f10",
-      "t": "Tus ediciones en **GridCraft** pueden sobrevivir al volver a Excel aunque el diseño cambie."
+      "h": "98401e4f207c",
+      "t": "Usaríamos **GridCraft** para un libro que gestionamos nosotros mismos. Antes de enviar un informe de vuelta a Excel, comprueba cómo se ve allí."
     },
     "rev:gridcraft:v.good[0]": {
-      "h": "9f4811d473e9",
-      "t": "**Puedes empezar a trabajar enseguida.** Las pestañas, el cuadro de nombres y la barra de fórmulas están donde suelen estar en Excel, así que la mayoría de lo que ya sabes te servirá."
+      "h": "6dd71c0792f5",
+      "t": "**El diseño resulta familiar.** Las pestañas de las hojas, el cuadro de nombres y la barra de fórmulas están donde los encontrarías en Excel."
     },
     "rev:gridcraft:v.good[1]": {
       "h": "aeee28f410ba",
@@ -89,8 +89,8 @@
       "t": "**Eliminar filas filtradas puede destruir datos.** Los creadores de GridCraft dicen que también se eliminan las filas ocultas. No elimines filas mientras haya un filtro activo."
     },
     "rev:gridcraft:v.bad[2]": {
-      "h": "523105374ee9",
-      "t": "**La mayoría de los libros cambiaron de aspecto** aunque la edición se conservó. Un usuario tampoco pudo guardar un archivo CSV, ni siquiera con Guardar como."
+      "h": "a3f29b772f38",
+      "t": "**Comprueba el diseño en ambas aplicaciones.** La mayoría de nuestros libros se vio distinta en al menos una, aunque todos conservaron nuestra edición. Un usuario tampoco pudo guardar un archivo CSV, ni siquiera con Guardar como."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -101,8 +101,8 @@
       "t": "**Excel abrió y guardó un libro grande unas tres veces más rápido.** Pegar fue casi instantáneo en ambos."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "3731d9f9c021",
-      "t": "Editamos y guardamos 20 libros en el editor web de GridCraft. Los 20 conservaron nuestra edición, 11 se veían bien al volver a Excel y seis se veían bien en ambas apps. En una comprobación distinta en un Mac, agrupamos manualmente 180 ventas por mes después de que GridCraft sumara primero las fechas como cantidades. La PivotTable coincidió con el total de Excel de $147,567. Al volver a abrirla en Excel, conservó las cifras, pero perdió los signos de dólar."
+      "h": "a3d9db276057",
+      "t": "En la edición web de GridCraft, cambiar el ID del artículo de EQ-101 a EQ-102 cambió el precio de XLOOKUP de 129 a 179. Editamos y guardamos 20 libros en el editor web de GridCraft. Los 20 conservaron nuestra edición, 11 se veían bien al volver a Excel y seis se veían bien en ambas aplicaciones. En una comprobación separada en un Mac, agrupamos manualmente 180 ventas por mes después de que GridCraft añadiera primero las fechas como cantidades. La tabla dinámica coincidió con el total de Excel de $147,567. Al reabrirla en Excel, conservó las cifras pero perdió los signos de dólar."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -169,8 +169,8 @@
       "t": "6 de 20 sin cambios"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "4e3706b5f00a",
-      "t": "**Una edición puede sobrevivir aunque cambie el diseño.** Los 20 conservaron la edición, pero solo 11 se veían bien en Excel y seis en ambas apps."
+      "h": "8b99eac85ea5",
+      "t": "**Cada libro conservó nuestra edición.** Más de la mitad se veía bien al volver a Excel, pero menos de un tercio se veía bien en ambas aplicaciones."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
@@ -217,8 +217,8 @@
       "t": "La misma fórmula XLOOKUP en Microsoft Excel, con el mismo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "44bbbf93b424",
-      "t": "En la edición web, al cambiar un ID de artículo de EQ-101 a EQ-102, el precio se actualiza de 129 a 179. Abre la celda del precio para ver qué columnas utiliza XLOOKUP."
+      "h": "57356c2f3080",
+      "t": "En la edición web, cambia el ID del artículo para consultar otro precio. Abre la celda del precio para ver qué columnas utiliza XLOOKUP."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "e3ec406e823c",
@@ -253,20 +253,20 @@
       "t": " eliminó sus macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8a2afc08bc19",
-      "t": "La herramienta de línea de comandos de GridCraft conservó el código de macros en seis archivos .xlsm editables. No hemos verificado que las macros sigan funcionando en Excel ni que la app de escritorio las conserve."
+      "h": "94b1d3267cf9",
+      "t": "La herramienta de línea de comandos de GridCraft conservó el código de macros en los archivos .xlsm que podía editar. No hemos verificado que las macros sigan ejecutándose en Excel ni que la aplicación de escritorio las conserve."
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "8d883765936d",
       "t": "¿Puedo agrupar las ventas por mes en una tabla dinámica?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "dad7ca0a8471",
-      "t": "**GridCraft sumó al principio nuestras fechas como si fueran cifras de ventas.** Tuvimos que mover las fechas a grupos mensuales."
+      "h": "985190212733",
+      "t": "**Agrupa las fechas por mes tú mismo** en GridCraft. De lo contrario, puede sumar las fechas como si fueran cifras de ventas."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "8cb8756e42ea",
-      "t": "Excel agrupó las fechas automáticamente. Ambas aplicaciones para Mac nos dieron después los mismos totales."
+      "h": "38b09dd7d22a",
+      "t": "Excel agrupó las fechas automáticamente. Una vez agrupadas en GridCraft, los totales coincidieron en Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",

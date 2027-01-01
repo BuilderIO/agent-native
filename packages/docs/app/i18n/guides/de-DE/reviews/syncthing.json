@@ -105,8 +105,8 @@
       "t": "Ignoriermuster für den Ordner Earth from Above, mit /Archive und *.tmp in separaten Zeilen"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
+      "h": "9b7d31053664",
+      "t": "Syncthing war beim Synchronisieren vieler kleiner Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "Blieb auf der anderen Kopie aus"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "Ein Ordner nur zum Empfangen kann Änderungen übernehmen, ohne lokale Änderungen zurückzusenden. **Ein neuer Entwurf fehlte elf Sekunden später noch in der anderen Kopie.**"
+      "h": "10674feb08cf",
+      "t": "Ein Nur-Empfangen-Ordner nimmt Aktualisierungen von anderen Geräten an, behält aber Ihre Entwürfe lokal."
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "Die Versionierung muss vorher aktiviert sein"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem empfangenden Gerät. Sie speichert ihre eigenen Löschungen nicht.\n\nSyncthing führte eine ältere Kopie des gelöschten JPEG auf, aber **das Wiederherstellen wurde nicht ausprobiert**."
+      "h": "71cc2aa08d5c",
+      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem empfangenden Gerät. Sie speichert eigene Löschungen nicht.\n\nSyncthing führte eine ältere Kopie des gelöschten JPEG auf, aber **wir haben das Wiederherstellen nicht ausprobiert**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "Kann ich verhindern, dass eine Kopie Änderungen zurücksendet?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "Ein Nur-Empfangen-Ordner nimmt Updates von deinen anderen Computern an, behält aber deine Änderungen lokal. Wir haben einen Entwurf zu einer von zwei Kopien hinzugefügt, die auf demselben Mac laufen. Elf Sekunden später hatte die andere Kopie ihn immer noch nicht."
+      "h": "c86f3f1a9849",
+      "t": "**Stelle den Ordner auf „Nur Empfangen“ ein.** Du erhältst weiterhin Aktualisierungen von deinen anderen Computern, aber ein Entwurf, den du hier erstellst, bleibt hier."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen und alle Durchläufe"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "In fünf Durchläufen brauchte Syncthing für die 400 Dateien 12.0 bis 13.9 Sekunden, Nextcloud 32.4 bis 55.8 Sekunden. Die 1 GiB große Datei brauchte bei Syncthing 15.6 bis 18.4 Sekunden und bei Nextcloud 30.1 bis 54.1 Sekunden. Nach der Bearbeitung brauchte Syncthing 15.94 bis 15.96 Sekunden und Nextcloud 28.6 bis 52.6 Sekunden."
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400 Dateien"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "1 GiB große Datei"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "8 MiB Änderung"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

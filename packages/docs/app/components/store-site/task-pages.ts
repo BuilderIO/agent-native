@@ -86,7 +86,7 @@ export const vsCodeThemesGuide = {
   path: "/apps/guides/vs-code-themes/",
   title: "The Best and Most Popular VS Code Themes",
   description:
-    "Preview the VS Code themes people use most on the same code and Git diff, pick a dark and light pair, then install it and switch automatically with your system.",
+    "Compare popular VS Code themes on the same code and Git diff, then install a dark and light pair that switches automatically with your system.",
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",

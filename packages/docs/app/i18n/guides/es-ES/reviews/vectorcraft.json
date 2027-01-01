@@ -425,8 +425,8 @@
       "t": "Ambos permiten previsualizar tintas individuales antes de imprimir. En Separations Preview de VectorCraft, el cian aparece en tonos de gris; no hemos imprimido desde la aplicación."
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "1ef52d7782c2",
-      "t": "Ambos admiten mallas de degradado. Conserva el archivo de VectorCraft si quieres mantener la malla. Conservó los colores y las posiciones de los puntos cuando lo volvimos a abrir. El SVG usó 113 polígonos coloreados en su lugar."
+      "h": "a32043c831e4",
+      "t": "Ambos admiten mallas de degradado. Conserva el archivo de VectorCraft si quieres mantener la malla. Conservó los colores y las posiciones de los puntos cuando lo volvimos a abrir. El SVG la convirtió en muchas formas de colores separadas."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

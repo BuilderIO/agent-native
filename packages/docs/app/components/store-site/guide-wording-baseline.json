@@ -2,7 +2,6 @@
   "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
   "/apps/alternatives/apple-notes/ None of the 20 notes we tested came through intact, and for one note AFFiNE created no document at all.",
-  "/apps/alternatives/arc/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/alternatives/autocad/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/alternatives/autocad/ QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
   "/apps/alternatives/capcut/ We tested import and editing in Concat only.",
@@ -65,7 +64,5 @@
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
   "/apps/reviews/texturecraft/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
   "/apps/reviews/wordcraft/ Only 4 of 12 looked right in both apps.",
-  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
-  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/reviews/zettlr/ Typora itself got 7 right out of the 18 we counted for it."
 ]

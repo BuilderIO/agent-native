@@ -9,7 +9,7 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
-    "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
+    "You can move your family’s photos to a server you own. If the drive fails, can you get back **your albums and the people you’ve named** too?",
   description:
     "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "Reviewed December 2026 · Self-hosted Immich",
@@ -19,11 +19,11 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "**Immich** lets you keep your family’s photos on a server you control. For phone backups and face search, install the full server from Immich’s website.",
+      "Choose **Immich** if you’re ready to run a server and back up the photos and database. For phone backups and face search, install the full server from Immich’s website.",
     good: [
       "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",
-      "**Each family member can have a separate library on the same server.** Partner sharing covers the whole library, while Google Photos lets you limit sharing by date or person.",
+      "You can give each family member **a separate library** on the same server. If you turn on partner sharing, your partner sees your whole library. Google Photos lets you limit sharing by date or person.",
     ],
     bad: [
       "**You look after updates.** One user could see their photos again only after restoring a database backup and going back to an older version of Immich.",
@@ -65,7 +65,7 @@ export const immich: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Keep your Google library until you’ve checked the photos, albums and captions.** Our example used a simulated Takeout folder.",
+        "**Keep your Google library** until you’ve checked the photos, albums and captions in Immich. We tried a simulated Takeout folder, so we can’t say how a real export will transfer.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -94,7 +94,7 @@ export const immich: AppGuide = {
         },
       ],
     },
-    body: "**Check edited photos in stacks.** In our sample, immich-go grouped an edit with its original. Downloading the whole library in the browser gave us only the original from that pair. Downloading the album gave us both.",
+    body: "**Check for missing edits** before relying on a library download. In our simulated import, immich-go grouped an edited photo with its original in a stack. The browser’s full-library download included only the original from that pair. Downloading the album gave us both.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",
@@ -106,7 +106,7 @@ export const immich: AppGuide = {
     "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server.",
   method: [
     [
-      "On an emulated Android 14 phone, the Immich app backed up new photos to a standard Immich server even with the app closed. We didn’t try a physical phone, an iPhone, a screen-off backup or a backup after restarting the phone.\n\nWe imported a simulated Google Takeout folder with immich-go into Immich 4.0.1. The browser’s full download returned 20 of 21 distinct originals byte for byte. The edited copy was stacked with its original. Only the original came back in that download, but the album download included both. We didn’t try separating the stack. The source photos had no embedded dates or locations.",
+      "For the file grade, we imported 13 public CC0 JPEGs from Wikimedia Commons and PIXLS.US through the Immich 4.0.1 web app on our server. Our first attempt stopped while reading the album, and we couldn’t tell why. In a fresh library, we used the local API to find the photos by metadata and download each original. 13 of 13 matched byte for byte, in dimensions and in every pixel at full size. This grade covers opening photos only. It excludes Takeout, album transfers and sending edits back to Google Photos.\n\nOn an emulated Android 14 phone, the Immich app backed up new photos to a standard Immich server even with the app closed. We didn’t try a physical phone, an iPhone, a screen-off backup or a backup after restarting the phone.\n\nWe imported a simulated Google Takeout folder with immich-go into Immich 4.0.1. The browser’s full download returned 20 of 21 distinct originals byte for byte. The edited copy was stacked with its original. Only the original came back in that download, but the album download included both. We didn’t try separating the stack. The source photos had no embedded dates or locations.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
@@ -164,7 +164,7 @@ export const immich: AppGuide = {
         },
         {
           text: [
-            "Choose the albums to back up. On an emulated Android 14 phone, new photos reached a standard Immich server even with the app closed. Real phones can limit background uploads to save power.",
+            "Choose the albums to back up. We saw new photos upload with the app closed on an Android emulator. Real phones can limit background uploads to save power.",
           ],
         },
         {
@@ -192,12 +192,12 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**Guests can use a link if they can reach your server.** People with an account on the server can add their own photos to an album. ",
+            "**Guests don’t need an account** to open a shared link, but they do need a secure way to reach your server. On the full server, you can invite people with accounts to add photos as editors.",
           ],
         },
         {
           text: [
-            "For guests, you can set a password and an expiry date on the link and decide whether to allow uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
+            "You can set a password and an expiry date on the link and decide whether guests can upload photos. Google Photos is simpler if you often send albums to relatives.",
           ],
         },
         {

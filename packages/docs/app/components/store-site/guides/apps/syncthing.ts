@@ -67,14 +67,14 @@ export const syncthing: AppGuide = {
           app: "Draft added to a receive-only folder",
           cells: [
             { status: "verified", text: "Stayed off the other copy" },
-            "A receive-only folder can take changes without sending local edits back. **A new draft was still missing from the other copy eleven seconds later.**",
+            "A receive-only folder accepts updates from other devices but keeps your drafts local.",
           ],
         },
         {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG, but **restoring it wasn’t tried**.",
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG, but **we didn’t try restoring it**.",
           ],
         },
       ],
@@ -266,7 +266,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "A receive-only folder accepts updates from your other computers but keeps your edits local. We added a draft to one of two copies running on the same Mac. Eleven seconds later, the other copy still didn’t have it.",
+            "**Set the folder to Receive Only.** You’ll still get updates from your other computers, but a draft you create here stays here.",
           ],
         },
         {

@@ -425,8 +425,8 @@
       "t": "两款应用都支持在打印前预览单独的油墨颜色。在 VectorCraft 的分色预览中，青色会以灰度显示；我们没有用它实际打印。"
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "1ef52d7782c2",
-      "t": "两者都支持渐变网格。如果要保留网格，请保留 VectorCraft 文件；重新打开时它保留了各点的颜色和位置，而导出的 SVG 改用了 113 个彩色多边形。"
+      "h": "a32043c831e4",
+      "t": "两者都支持渐变网格。如果你想保留网格，请保留 VectorCraft 文件。重新打开时，它保留了点的颜色和位置。而 SVG 把它变成了许多单独的彩色图形。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

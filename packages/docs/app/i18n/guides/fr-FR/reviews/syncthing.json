@@ -105,8 +105,8 @@
       "t": "Ignore Patterns pour le dossier Earth from Above, avec /Archive et *.tmp sur des lignes distinctes"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "Syncthing a été le plus rapide avec 400 petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches."
+      "h": "9b7d31053664",
+      "t": "Syncthing a été le plus rapide pour synchroniser de nombreux petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "Absent de l’autre copie"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "Un dossier en réception seule peut recevoir des changements sans renvoyer les modifications locales. **Un nouveau brouillon manquait toujours à l'autre copie onze secondes plus tard.**"
+      "h": "10674feb08cf",
+      "t": "Un dossier en réception seule accepte les mises à jour des autres appareils, mais garde vos brouillons en local."
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "La gestion des versions doit être activée au préalable"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "Activez le versionnage pour chaque dossier sur l'appareil récepteur. Il n'enregistrera pas ses propres suppressions.\n\nSyncthing a listé une ancienne copie du JPEG supprimé, mais **sa restauration n'a pas été essayée**."
+      "h": "71cc2aa08d5c",
+      "t": "Activez le versionnage pour chaque dossier sur l’appareil récepteur. Il n’enregistrera pas ses propres suppressions.\n\nSyncthing a listé une copie plus ancienne du JPEG supprimé, mais **nous n’avons pas essayé de la restaurer**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "Puis-je empêcher une copie de renvoyer les modifications ?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "Un dossier en réception seule accepte les mises à jour de vos autres ordinateurs, mais garde vos modifications en local. Nous avons ajouté un brouillon à l’une des deux copies exécutées sur le même Mac. Onze secondes plus tard, l’autre copie ne l’avait toujours pas."
+      "h": "c86f3f1a9849",
+      "t": "**Réglez le dossier sur Réception seule.** Vous recevrez toujours les mises à jour de vos autres ordinateurs, mais un brouillon créé ici reste ici."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Notre méthode de mesure et chaque essai"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "Sur cinq essais, les 400 fichiers ont pris de 12.0 à 13.9 secondes avec Syncthing et de 32.4 à 55.8 secondes avec Nextcloud. Le fichier de 1 GiB a pris de 15.6 à 18.4 secondes avec Syncthing et de 30.1 à 54.1 secondes avec Nextcloud. Après la modification, Syncthing a pris de 15.94 à 15.96 secondes et Nextcloud de 28.6 à 52.6 secondes."
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400 fichiers"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "Fichier de 1 GiB"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "Modification de 8 MiB"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

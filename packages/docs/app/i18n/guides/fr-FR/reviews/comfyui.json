@@ -45,8 +45,8 @@
       "t": "**Dans ComfyUI, vous choisissez le modèle** adapté à votre tâche, que vous dessiniez une bande dessinée, agrandissiez une photo ou créiez une vidéo. Avec Midjourney, vous pouvez commencer par quelques mots et orienter le style en classant des images."
     },
     "rev:comfyui:takeaway": {
-      "h": "74e4cccfb421",
-      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** La génération locale nécessite une carte graphique récente, ou un Mac Apple silicon avec 16 GB de mémoire, au lieu du plan Basic mensuel de Midjourney à $10.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
+      "h": "7ab6789bd4f1",
+      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** Le plan Basic de Midjourney coûte $10 par mois. Pour générer des images en local, prévoyez une carte graphique récente ou un Mac Apple silicon. ComfyUI Desktop pour Mac requiert 8 GB de mémoire et en recommande 16 GB.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -105,12 +105,12 @@
       "t": "Nous avons vérifié la comparaison matérielle de ClickUp et le guide de Zapier sur l’application web de Midjourney le 26 décembre 2026. Nous n’avons pas testé de navigateurs ni de systèmes d’exploitation individuels."
     },
     "rev:comfyui:method[1][0]": {
-      "h": "085f5f67f7ee",
-      "t": "Nous avons consulté la documentation des deux applications et lu des témoignages d’utilisateurs. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée.\n\nLors d’une vérification distincte avec ComfyUI 0.50.0 sur Mac, nous avons simulé le dépôt d’un PNG sur un canevas vide dans Chrome. Les 16 nœuds et 30 liens sont tous revenus alors que le modèle manquait. Une copie contenant les mêmes pixels mais sans métadonnées texte s’est chargée uniquement comme image. Nous n’avons pas exécuté le workflow."
+      "h": "1d93c3d2cb1b",
+      "t": "Nous avons consulté la documentation des deux applications et lu des témoignages d’utilisateurs. La version que vous installez ici est une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée.\n\nLors d’une vérification distincte avec ComfyUI 0.50.0 sur Mac, nous avons simulé le dépôt d’un PNG sur un canevas vide dans Chrome. Les 16 nœuds et 30 liens sont tous revenus alors que le modèle manquait. Une copie avec les mêmes pixels mais sans métadonnées texte s’est chargée uniquement comme image. Nous n’avons pas exécuté le workflow."
     },
     "rev:comfyui:method[2][0]": {
-      "h": "95f82dfacd40",
-      "t": "Nous avons utilisé un abonnement Midjourney Basic uniquement pour le test de vitesse. Nous n’avons pas testé la précision avec laquelle chaque application suit une consigne ou une image de référence."
+      "h": "f78d6dbb8f3f",
+      "t": "Nous avons repeint le bus en local sur un Mac M4 avec l’inpainting SD 1.5 dans ComfyUI. Nous avons utilisé un plan Midjourney Basic uniquement pour le test de vitesse. Nous n’avons pas testé la fidélité avec laquelle chaque application suit une consigne ou une image de référence."
     },
     "rev:comfyui:cred[0].text": {
       "h": "227230db2e38",
@@ -369,8 +369,8 @@
       "t": "**La génération de quatre images à la suite peut prendre plus de six minutes sur un Mac de 16 Go.** ComfyUI Desktop exige une puce Apple silicon et au moins 8 Go de mémoire, 16 Go étant recommandé ; les modèles plus gros en demandent davantage."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
-      "h": "e6dc783d4f7c",
-      "t": "Les retours des utilisateurs montrent de grands écarts selon les machines : un workflow lourd a figé un MacBook Pro de 24 GB pendant plus de six minutes, et une vidéo de neuf secondes a pris plus d’une heure sur un MacBook Pro de 64 GB. Les cartes graphiques NVIDIA dédiées sont bien plus rapides. Un utilisateur a réduit le temps de génération d’environ six secondes sur un Mac Studio à moins d’une seconde sur une RTX 3080 Ti."
+      "h": "d5193b435a73",
+      "t": "Les retours des utilisateurs montrent de grands écarts selon les machines : un workflow lourd a figé un MacBook Pro de 24 GB pendant plus de six minutes, et une vidéo de neuf secondes a pris plus d’une heure sur un MacBook Pro de 64 GB. Un utilisateur a indiqué que la génération prenait environ six secondes sur un Mac Studio et moins d’une seconde sur une RTX 3080 Ti."
     },
     "rev:comfyui:story:hardware.b[2].t[0]": {
       "h": "82c28d957ee4",

@@ -93,8 +93,8 @@
       "t": "Ableton Live es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:helio:method[1][0]": {
-      "h": "5b7b32d43030",
-      "t": "En una melodía de 16 notas que exportamos desde Helio en un Mac, cada tono, tiempo de inicio y duración de nota coincidió con lo que habíamos escrito. La velocidad MIDI de cada nota bajó de 96 a 95. En Helio 3.18 para Mac exportamos cuatro notas de piano como WAV y FLAC. Ambos archivos estéreo duraron 16 segundos y se decodificaron en muestras de audio idénticas a 48 kHz. En una prueba aparte, recreamos el proyecto e hicimos clic una vez en Render to OGG. No apareció ningún archivo, así que no pudimos verificar esa exportación. No juzgamos la calidad del sonido."
+      "h": "b87c68d5df43",
+      "t": "Exportamos desde Live 12 una melodía de 8 notas como MIDI. Helio 3.18 mostró las 8 notas en el mismo orden y con las mismas alturas. Solo comprobamos las notas.\n\nEn una melodía de 16 notas exportada desde Helio en un Mac, coincidieron cada altura, tiempo de inicio y duración de nota con lo que habíamos escrito. La velocidad MIDI de cada nota bajó de 96 a 95. En Helio 3.18 para Mac, exportamos cuatro notas de piano como WAV y FLAC. Ambos archivos estéreo duraron 16 segundos y se decodificaron en muestras de audio idénticas a 48 kHz. En una prueba aparte, recreamos el proyecto e hicimos clic una vez en Render to OGG. No apareció ningún archivo, así que no pudimos verificar esa exportación. No juzgamos la calidad del sonido."
     },
     "rev:helio:method[2][0]": {
       "h": "53704dfd55fb",
@@ -129,12 +129,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ae96c7b35c10",
-      "t": "Llegaron las 8 notas"
+      "h": "e0e090f23ae5",
+      "t": "Las alturas y el orden coincidieron"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "1c83fe5b1282",
-      "t": "Exporta el clip de Live como MIDI. Lo hicimos en Live 12 con una melodía corta de 8 notas y Helio 3.18 mostró las 8 con las mismas alturas y en el mismo orden. Solo comprobamos las notas."
+      "h": "b93fa786322c",
+      "t": "Exporta el clip desde Live como MIDI. Helio conservó cada nota en nuestra melodía corta. Solo comprobamos las alturas y su orden."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -353,8 +353,8 @@
       "t": "Helio tiene una versión para Linux. Ableton ofrece Live para Mac y Windows."
     },
     "rev:helio:note:phone": {
-      "h": "5d7a46eca228",
-      "t": "Helio tiene versiones para iPhone, iPad y Android. Get instala la edición para Mac."
+      "h": "0642fc18c146",
+      "t": "Helio tiene versiones para iPhone, iPad y Android. La versión que instalas aquí es para Mac."
     },
     "rev:helio:note:arpeggios": {
       "h": "0cb0483f09eb",

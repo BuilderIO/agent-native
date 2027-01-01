@@ -190,7 +190,8 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   expect(arc.originalScores.performance).toBeNull();
   // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
   const note =
-    "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
+    // oracle-change: The same gap, said as what it leaves unanswered.
+    "We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc.";
   for (const page of [chrome, arc]) {
     const brave = page.rows.find((row) => row.id === "brave");
     expect(brave?.performance).toBeCloseTo(page === arc ? 49.33 : 47.41, 2);

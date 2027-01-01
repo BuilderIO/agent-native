@@ -127,7 +127,9 @@ export default function EditPdfOnMac() {
           >
             ONLYOFFICE Desktop Editors
           </a>{" "}
-          puts each bullet in its own box so neighboring indents stay put.
+          keeps each bullet in its own box, so neighboring indents stay put. The
+          next box won’t move down if a line wraps, so check for overlap before
+          sharing.
         </p>
       </TaskStep>
 
