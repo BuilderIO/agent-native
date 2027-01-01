@@ -312,6 +312,14 @@ describe("classifyErrorNoise — browser", () => {
         }),
       ),
     ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          value: "Load failed (api.vector.co.evil.com)",
+        }),
+      ),
+    ).toBeNull();
   });
 
   it("attributes a vendor fetch failure to the vendor, not to our fetch wrapper", () => {
