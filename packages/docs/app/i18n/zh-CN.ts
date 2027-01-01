@@ -4640,7 +4640,12 @@ const zhCN = {
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
       "draw.io 获得 B 级，距 A 级只差一点。它得了 89.9 分，A 级从 90 分起。每次去掉一轮，得分在 89.79 到 90.15 之间。也就是说，它正好处在 B 级和 A 级的分界线上。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
-    retimingTest: "我们正在重新测试这组对比，因此这些速度评级可能会变化。",
+    noteAudioMacs:
+      "Audition、Audacity 和 SoundCraft 分别在同一型号的不同 Mac 上计时，因此它们的速度评级可能会变化。",
+    noteHalfSizeRecordings:
+      "Final Cut Pro、Kdenlive、FilmCraft 和 Shotcut 的录屏以一半尺寸保存，可能漏掉了打开和跳转结束时的细微变化，因此它们的速度评级可能会变化。",
+    noteDictationRecheck:
+      "我们尚未完成对 Handy、Hex 和 OpenWhispr 计时录屏的复查，因此它们的速度评级可能会变化。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },

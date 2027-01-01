@@ -4853,8 +4853,12 @@ const koKR = {
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     drawioTimed:
       "draw.io는 B를 받았고 A에 조금 못 미쳤습니다. 점수는 89.9점이며 A는 90점부터입니다. 한 회씩 제외한 점수는 89.79점에서 90.15점 사이였습니다. 즉, B와 A의 경계선에 딱 걸쳐 있습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
-    retimingTest:
-      "이 테스트를 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
+    noteAudioMacs:
+      "Audition, Audacity, SoundCraft는 같은 모델의 서로 다른 Mac에서 각각 측정했으므로 이 앱들의 속도 등급은 바뀔 수 있습니다.",
+    noteHalfSizeRecordings:
+      "Final Cut Pro, Kdenlive, FilmCraft, Shotcut은 절반 크기 녹화에서 열기와 이동이 끝날 때의 작은 변화를 놓쳤을 수 있으므로 속도 등급이 바뀔 수 있습니다.",
+    noteDictationRecheck:
+      "Handy, Hex, OpenWhispr의 측정 녹화를 다시 확인하는 작업을 마치지 못했으므로 이 앱들의 속도 등급은 바뀔 수 있습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },
