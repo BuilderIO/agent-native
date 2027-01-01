@@ -45,7 +45,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
               text: "Fewer than half opened with every table",
             },
             { status: "partial", text: "Almost none came back complete" },
-            "More than half of the designs we tried didn’t open with every table, and empty text defaults were usually lost. We couldn’t check table links because none of the opened copies had any, and we only reopened copies in ChartDB, not dbdiagram.io.",
+            "More than half of the designs we tried didn’t open with every table, and more than half lost empty text defaults. We couldn’t check table links because none of the opened copies had any, and we only reopened copies in ChartDB, not dbdiagram.io.",
           ],
         },
       ],
@@ -154,7 +154,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         intro:
           "**drawDB is a good free choice for designing new schemas solo with DBML**, but bringing an existing dbdiagram.io file across can drop parts of the schema.",
         good: [
-          "**You can keep notes beside your columns.** In earlier examples, drawDB read table colors and table and column notes from DBML. Groups and sticky notes didn’t come through.",
+          "**You can keep notes beside your columns.** drawDB read table colors and table and column notes from DBML in our checks. Groups and sticky notes didn’t come through.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
           "**You can export a clean picture without an account.** Hide the link names in the View menu and save a PNG straight from the editor.",
         ],
@@ -206,7 +206,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does drawDB handle large diagrams?",
-            a: "**Very large diagrams can freeze the page for seconds after a reload.**\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once.",
+            a: "**Our 2,000-table diagram froze the page for close to half a minute after a reload.**\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [
@@ -247,7 +247,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What does ChartDB cost if your database grows?",
-            a: "**Nothing if you self-host it, or $25 to $59 a month hosted.** The hosted free plan covers one database with up to 10 tables. Pro is $25 a month for one person and up to 100 tables, and Team is $59 a month for up to 200 tables. Running your own copy with Docker avoids the hosted limits.",
+            a: "**Nothing if you self-host it, or $25 to $59 a month hosted.** The hosted free plan covers one database with up to 10 tables. Pro is $25 a month for one person and up to 100 tables, and Team is $59 a month for up to 200 tables. Running your own copy with Docker avoids the hosted table limits, though it leaves out hosted Team features such as live editing, version history and embeds.",
             sources: [
               ["ChartDB’s prices", "https://chartdb.io/pricing"],
               ["ChartDB", "https://github.com/chartdb/chartdb"],

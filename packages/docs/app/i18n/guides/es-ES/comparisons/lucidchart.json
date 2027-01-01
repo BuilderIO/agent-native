@@ -557,8 +557,8 @@
       "t": "Los creadores de draw.io recomiendan copiar y pegar el diagrama con atajos de teclado."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4c9613e37885",
-      "t": "Las notas de apertura usan archivos Mermaid publicados para Excalidraw y Mermaid Live Editor, archivos SQL de muestra para drawDB y exportaciones VSDX publicadas de Lucidchart para draw.io. Los archivos VDX más antiguos van aparte."
+      "h": "f46a81517e70",
+      "t": "Las notas de apertura usan archivos Mermaid publicados para Excalidraw y Mermaid Live Editor, archivos SQL de muestra para drawDB y exportaciones VSDX publicadas de Lucidchart para draw.io. Ninguna de las muestras de Mermaid o SQL procedía de Lucidchart. Los archivos VDX más antiguos van aparte."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -617,8 +617,8 @@
       "t": "El editor web importa SQL pero no puede exportarlo"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "2bd544159970",
-      "t": "Todos los archivos VSDX que probamos se abrieron, aunque draw.io cambió los apóstrofos rectos por marcas de prima en un par de ellos. **Ninguno de los archivos VDX más antiguos se abrió.** Dos diagramas pequeños de Lucidchart exportados como VSDX siguieron editables con los conectores unidos. No probamos copiar y pegar, importar JSON ni trasladar SQL."
+      "h": "46e258168d1a",
+      "t": "Todos los archivos VSDX que probamos se abrieron, aunque draw.io cambió los apóstrofos rectos por marcas de prima en un par de ellos. **Ninguno de los archivos VDX más antiguos se abrió.** Nuestros dos diagramas pequeños de Lucidchart exportados como VSDX siguieron editables con los conectores unidos. No probamos copiar y pegar, importar JSON ni trasladar SQL."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -657,16 +657,16 @@
       "t": "Cómo lo medimos y todas las pruebas"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**Ambas aplicaciones cobran por la exportación a Visio.** Necesitas un plan de pago de Lucidchart o la edición de Atlassian de draw.io."
+      "h": "86b2ec51c8ec",
+      "t": "**Tanto Lucidchart como draw.io cobran por la exportación a Visio.** Necesitas un plan de pago de Lucidchart o la edición de Atlassian de draw.io."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "Cambia a Excalidraw si tus diagramas empiezan como conversaciones y la velocidad importa más que el acabado.\n\nCambia a Mermaid Live Editor si tus diagramas pertenecen a documentos o código y cambian a menudo.\n\nCambia a drawDB si diseñas sobre todo bases de datos.\n\nElige draw.io para diagramas formales creados a partir de plantillas.\n\n**Quédate con Lucidchart si tu equipo comparte una biblioteca de diagramas formales**, necesita sus iconos de nube y empresariales o intercambia archivos de Visio. La exportación a Visio requiere un plan de pago.\n\nConserva los originales si no puedes permitirte reconstruirlos."
     },
     "cmp:lucidchart:method": {
-      "h": "77e54a0d56bc",
-      "t": "En drawDB, usamos una base de datos inventada. Añadimos una tabla con el ratón, escribimos una tabla de tripulaciones y la vinculamos a la tabla de vuelos. Cronometramos Lucidchart en la web, y una cuenta gratuita nueva de Lucidchart aún pudo descargar archivos de Visio en diciembre de 2026. Nuestras notas sobre funciones también se basan en la documentación de Lucid y en informes de personas que lo usan.\n\nComprobamos las funciones de draw.io en su código público y su documentación. Intentamos abrir 10 archivos VSDX de Lucidchart (8 de 10 pasaron la prueba, todos los 10 se abrieron, con apóstrofos rectos convertidos en marcas de prima en dos) y 10 archivos VDX más antiguos (los 10 rechazados) en el editor web. Solo la prueba VSDX cuenta para la nota. Para Excalidraw y Mermaid Live Editor probamos 10 diagramas de flujo .mmd publicados (ninguno de Lucidchart). Para drawDB probamos 10 muestras SQL publicadas (5 de 10 se abrieron, el resto dio errores de sintaxis, a menudo más allá de CREATE TABLE, y faltó una vista de PostgreSQL) más nuestro propio diagrama pequeño de Lucidchart dibujado con rectángulos simples. En una prueba táctil simulada de drawDB, arrastrar funcionó en tamaño de tableta pero no en tamaño de teléfono, y un cambio de nombre de tabla mediante script sobrevivió a la recarga en ambos."
+      "h": "22460517dd56",
+      "t": "En drawDB, usamos una base de datos inventada. Añadimos una tabla con el ratón, escribimos una tabla de tripulaciones y la vinculamos a la tabla de vuelos. Cronometramos Lucidchart en la web, y una cuenta gratuita nueva de Lucidchart aún pudo descargar archivos de Visio en diciembre de 2026. Nuestras notas sobre funciones también se basan en la documentación de Lucid y en informes de personas que lo usan.\n\nComprobamos las funciones de draw.io en su código público y su documentación. Intentamos abrir 10 archivos VSDX de Lucidchart (8 de 10 pasaron la prueba, todos los 10 se abrieron, con apóstrofos rectos convertidos en marcas de prima en dos) y 10 archivos VDX más antiguos (los 10 rechazados) en el editor web. Solo la prueba VSDX cuenta para la nota. Para Excalidraw y Mermaid Live Editor probamos 10 diagramas de flujo .mmd publicados, y para drawDB probamos 10 muestras SQL publicadas (5 de 10 se abrieron, el resto dio errores de sintaxis, a menudo más allá de CREATE TABLE, y faltó una vista de PostgreSQL) más nuestro propio diagrama pequeño de Lucidchart dibujado con rectángulos simples. Ninguna de las muestras de Mermaid o SQL procedía de Lucidchart. En una prueba táctil simulada de drawDB, arrastrar funcionó en tamaño de tableta pero no en tamaño de teléfono, y un cambio de nombre de tabla mediante script sobrevivió a la recarga en ambos."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

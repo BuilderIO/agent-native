@@ -161,8 +161,8 @@
       "t": "**drawDB est un bon choix gratuit pour concevoir seul de nouveaux schémas en DBML**, mais l’import d’un fichier dbdiagram.io existant peut faire disparaître certaines parties du schéma."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
-      "h": "5aab530750cd",
-      "t": "**Vous pouvez ajouter des notes à côté de vos colonnes.** Dans les exemples précédents, drawDB lisait dans le DBML les couleurs des tables ainsi que les notes sur les tables et les colonnes. Les groupes et les notes autocollantes n’étaient pas conservés."
+      "h": "1699ee9ac151",
+      "t": "**Vous pouvez ajouter des notes à côté de vos colonnes.** drawDB a lu dans le DBML les couleurs des tables ainsi que les notes sur les tables et les colonnes lors de nos vérifications. Les groupes et les notes autocollantes n’ont pas été repris."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
       "h": "81d9ad8d587f",
@@ -233,8 +233,8 @@
       "t": "Dans quelle mesure drawDB gère-t-il les grands diagrammes ?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "94620135a439",
-      "t": "**Les très grands diagrammes peuvent figer la page pendant plusieurs secondes après un rechargement.**\n\nEssayez une disposition en couches et masquez les noms des liens pour alléger l’affichage. Regroupez les tables liées dans un domaine afin de pouvoir les masquer toutes en même temps."
+      "h": "38e34d97c50f",
+      "t": "**Notre diagramme de 2 000 tables a figé la page pendant près d’une demi-minute après un rechargement.**\n\nEssayez une disposition en couches et masquez les noms des liens pour alléger l’affichage. Regroupez les tables liées dans un domaine afin de pouvoir les masquer toutes en même temps."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -289,8 +289,8 @@
       "t": "Que coûte ChartDB si votre base de données se développe ?"
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].a": {
-      "h": "8cbfeb6e6941",
-      "t": "**Rien si vous l’hébergez vous-même, ou de $25 à $59 par mois en version hébergée.** L’offre gratuite hébergée couvre une base de données jusqu’à 10 tables. Pro coûte $25 par mois pour une personne et jusqu’à 100 tables, et Team coûte $59 par mois jusqu’à 200 tables. Exécuter votre propre copie avec Docker évite les limites de la version hébergée."
+      "h": "f62ff886f5fb",
+      "t": "**Rien si vous l’hébergez vous-même, ou de $25 à $59 par mois en version hébergée.** L’offre gratuite hébergée couvre une base de données jusqu’à 10 tables. Pro coûte $25 par mois pour une personne et jusqu’à 100 tables, et Team coûte $59 par mois jusqu’à 200 tables. Exécuter votre propre copie avec Docker évite les limites de tables de la version hébergée, même si cela exclut les fonctionnalités Team hébergées comme l’édition en direct, l’historique des versions et les intégrations."
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[0]": {
       "h": "0f331155a4f2",
@@ -381,8 +381,8 @@
       "t": "Presque aucun n’est revenu complet"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "0eb3f3fa15e1",
-      "t": "Plus de la moitié des modèles essayés ne se sont pas ouverts avec toutes les tables, et les valeurs par défaut de texte vides étaient généralement perdues. Nous n’avons pas pu vérifier les liens entre tables parce qu’aucune des copies ouvertes n’en contenait, et nous n’avons rouvert les copies que dans ChartDB, pas dans dbdiagram.io."
+      "h": "bb25156fcdbe",
+      "t": "Plus de la moitié des modèles essayés ne se sont pas ouverts avec toutes les tables, et plus de la moitié ont perdu les valeurs par défaut de texte vides. Nous n’avons pas pu vérifier les liens entre tables parce qu’aucune des copies ouvertes n’en contenait, et nous n’avons rouvert les copies que dans ChartDB, pas dans dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

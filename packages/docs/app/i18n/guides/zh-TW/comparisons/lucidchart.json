@@ -557,8 +557,8 @@
       "t": "draw.io 的開發商建議使用鍵盤快捷鍵複製並貼上圖表。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4c9613e37885",
-      "t": "開啟評級對 Excalidraw 與 Mermaid Live Editor 使用已發布的 Mermaid 檔案，對 drawDB 使用範例 SQL 檔案，對 draw.io 則使用已發布的 Lucidchart VSDX 匯出檔。較舊的 VDX 檔案另行計算。"
+      "h": "f46a81517e70",
+      "t": "開啟評級對 Excalidraw 與 Mermaid Live Editor 使用已發布的 Mermaid 檔案，對 drawDB 使用範例 SQL 檔案，對 draw.io 則使用已發布的 Lucidchart VSDX 匯出檔。這些 Mermaid 或 SQL 範例皆非來自 Lucidchart。較舊的 VDX 檔案另行計算。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -617,8 +617,8 @@
       "t": "網頁編輯器可以匯入 SQL，但無法匯出"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "2bd544159970",
-      "t": "我們嘗試的每個 VSDX 檔案都能開啟，但 draw.io 在其中幾個檔案中把直式單引號改成了 prime 標記。**較舊的 VDX 檔案完全無法開啟。**兩個匯出為 VSDX 的小型 Lucidchart 圖表仍可編輯，連接線也保持相連。我們沒有嘗試複製貼上、匯入 JSON 或搬移 SQL。"
+      "h": "46e258168d1a",
+      "t": "我們嘗試的每個 VSDX 檔案都能開啟，但 draw.io 在其中幾個檔案中把直式單引號改成了 prime 標記。**較舊的 VDX 檔案完全無法開啟。** 我們自己兩個匯出為 VSDX 的小型 Lucidchart 圖表仍可編輯，連接線也保持相連。我們沒有嘗試複製貼上、匯入 JSON 或搬移 SQL。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -657,16 +657,16 @@
       "t": "計時方式與每次測試結果"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**兩款應用程式的 Visio 匯出都要付費。** 你需要付費的 Lucidchart 方案，或 Atlassian 版的 draw.io。"
+      "h": "86b2ec51c8ec",
+      "t": "**Lucidchart 與 draw.io 的 Visio 匯出都要付費。** 你需要付費的 Lucidchart 方案，或 Atlassian 版的 draw.io。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "如果你的圖表一開始是從對話發展出來的，且速度比精緻度更重要，請改用 Excalidraw。\n\n如果你的圖表屬於文件或程式碼的一部分，而且經常變動，請改用 Mermaid Live Editor。\n\n如果你主要設計的是資料庫，請改用 drawDB。\n\n若要使用範本建立正式圖表，請選擇 draw.io。\n\n**如果你的團隊共用一套正式圖表函式庫**，需要其雲端與商業圖示，或需要交換 Visio 檔案，請繼續使用 Lucidchart。Visio 匯出需要付費方案。\n\n如果你無力重建原檔，請保留原檔。"
     },
     "cmp:lucidchart:method": {
-      "h": "77e54a0d56bc",
-      "t": "在 drawDB 中，我們使用了一個虛構的資料庫。我們用滑鼠新增了一個表格，輸入了機組人員表格，並將它連結到航班表格。我們在網頁上測量了 Lucidchart 的時間，且 2026 年 12 月時新註冊的免費 Lucidchart 帳戶仍能下載 Visio 檔案。我們的功能說明也參考了 Lucid 的文件以及使用者的回報。\n\n我們根據 draw.io 的公開程式碼和文件檢視了它的功能。我們嘗試在網頁編輯器中開啟 10 個 Lucidchart VSDX 檔案（10 個中有 8 個通過，10 個全部開啟，其中兩個的直式單引號變成了 prime 標記）和 10 個較舊的 VDX 檔案（10 個全部遭拒）。只有 VSDX 測試計入評分。對於 Excalidraw 和 Mermaid Live Editor，我們嘗試了 10 個公開的 .mmd 流程圖（均非來自 Lucidchart）。對於 drawDB，我們嘗試了 10 個公開 SQL 範例（10 個中有 5 個開啟，其餘出現語法錯誤，通常超出 CREATE TABLE 之外，且一個 PostgreSQL 檢視遺失），以及我們自己用一般矩形繪製的小型 Lucidchart 圖表。在 drawDB 的模擬觸控測試中，平板尺寸可拖曳資料表，但手機尺寸不行，而透過指令碼重新命名的資料表在兩種尺寸下重新載入後都保留了新名稱。"
+      "h": "22460517dd56",
+      "t": "在 drawDB 中，我們使用了一個虛構的資料庫。我們用滑鼠新增了一個表格，輸入了機組人員表格，並將它連結到航班表格。我們在網頁上測量了 Lucidchart 的時間，且 2026 年 12 月時新註冊的免費 Lucidchart 帳戶仍能下載 Visio 檔案。我們的功能說明也參考了 Lucid 的文件以及使用者的回報。\n\n我們根據 draw.io 的公開程式碼和文件檢視了它的功能。我們嘗試在網頁編輯器中開啟 10 個 Lucidchart VSDX 檔案（10 個中有 8 個通過，10 個全部開啟，其中兩個的直式單引號變成了 prime 標記）和 10 個較舊的 VDX 檔案（10 個全部遭拒）。只有 VSDX 測試計入評分。對於 Excalidraw 和 Mermaid Live Editor，我們嘗試了 10 個公開的 .mmd 流程圖，對於 drawDB，我們嘗試了 10 個公開 SQL 範例（10 個中有 5 個開啟，其餘出現語法錯誤，通常超出 CREATE TABLE 之外，且一個 PostgreSQL 檢視遺失），以及我們自己用一般矩形繪製的小型 Lucidchart 圖表。這些 Mermaid 或 SQL 範例皆非來自 Lucidchart。在 drawDB 的模擬觸控測試中，平板尺寸可拖曳資料表，但手機尺寸不行，而透過指令碼重新命名的資料表在兩種尺寸下重新載入後都保留了新名稱。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

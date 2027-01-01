@@ -41,8 +41,8 @@
       "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen speichern, die auf dem Verhalten von Personen basieren, etwa wenn jemand die Registrierungsseite besucht, die Anmeldung aber nicht abschließt. Bei Amplitude können gespeicherte Gruppen im Plus-Tarif angelegt werden.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern einen kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
+      "h": "68d69eea15a2",
+      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
       "h": "0fa201ba58f2",
@@ -85,8 +85,8 @@
       "t": "Können Sie Ihre Amplitude-Daten zu PostHog übertragen?"
     },
     "rev:posthog:compat.body": {
-      "h": "95e48e736fd7",
-      "t": "**Prüfen Sie nach einem Amplitude-Import die OS-Versionsdaten der Besucher.** In unserem selbst gehosteten Import behielt jedes Ereignis seine Eigenschaften und Daten, zeigte aber die eigene OS-Version des Importers statt der des Besuchers an. Den Amplitude-Import von PostHog Cloud haben wir noch nicht ausprobiert.\n\n**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
+      "h": "c54506ebd72d",
+      "t": "**Prüfen Sie nach einem Amplitude-Import die OS-Versionsdaten der Besucher.** In unserem selbst gehosteten Import eines erfundenen Exports behielt jedes Ereignis seine Eigenschaften und Daten, zeigte aber die eigene OS-Version des Importers statt der des Besuchers an. Den Amplitude-Import von PostHog Cloud haben wir noch nicht ausprobiert.\n\n**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",

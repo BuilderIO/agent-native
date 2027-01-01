@@ -557,8 +557,8 @@
       "t": "Les créateurs de draw.io recommandent de copier et coller le diagramme avec des raccourcis clavier."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4c9613e37885",
-      "t": "Les notes d’ouverture utilisent des fichiers Mermaid publiés pour Excalidraw et Mermaid Live Editor, des exemples de fichiers SQL pour drawDB et des exports VSDX publiés de Lucidchart pour draw.io. Les anciens fichiers VDX sont distincts."
+      "h": "f46a81517e70",
+      "t": "Les notes d’ouverture utilisent des fichiers Mermaid publiés pour Excalidraw et Mermaid Live Editor, des exemples de fichiers SQL pour drawDB et des exports VSDX publiés de Lucidchart pour draw.io. Aucun des exemples Mermaid ou SQL ne venait de Lucidchart. Les anciens fichiers VDX sont distincts."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -617,8 +617,8 @@
       "t": "L’éditeur web importe le SQL mais ne peut pas l’exporter"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "2bd544159970",
-      "t": "Tous les fichiers VSDX essayés se sont ouverts, même si draw.io a transformé les apostrophes droites en primes dans quelques-uns. **Aucun des anciens fichiers VDX ne s’est ouvert.** Deux petits diagrammes Lucidchart exportés en VSDX sont restés modifiables avec leurs connecteurs attachés. Nous n’avons pas essayé le copier-coller, l’import JSON ni le transfert de SQL."
+      "h": "46e258168d1a",
+      "t": "Tous les fichiers VSDX essayés se sont ouverts, même si draw.io a transformé les apostrophes droites en primes dans quelques-uns. **Aucun des anciens fichiers VDX ne s’est ouvert.** Nos propres deux petits diagrammes Lucidchart exportés en VSDX sont restés modifiables avec leurs connecteurs attachés. Nous n’avons pas essayé le copier-coller, l’import JSON ni le transfert de SQL."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -657,16 +657,16 @@
       "t": "Comment nous avons chronométré, et chaque essai"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**Les deux applications facturent l’exportation Visio.** Il vous faut un plan Lucidchart payant ou l’édition Atlassian de draw.io."
+      "h": "86b2ec51c8ec",
+      "t": "**Lucidchart et draw.io facturent tous deux l’exportation Visio.** Il vous faut un plan Lucidchart payant ou l’édition Atlassian de draw.io."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "Passez à Excalidraw si vos diagrammes naissent d’une conversation et si la rapidité compte plus que le fini.\n\nPassez à Mermaid Live Editor si vos diagrammes appartiennent à des documents ou au code et changent souvent.\n\nPassez à drawDB si vous concevez surtout des bases de données.\n\nChoisissez draw.io pour des diagrammes formels construits à partir de modèles.\n\n**Restez avec Lucidchart si votre équipe partage une bibliothèque de diagrammes formels**, a besoin de ses icônes cloud et métier, ou échange des fichiers Visio. L’exportation Visio requiert un plan payant.\n\nConservez les originaux si vous ne pouvez pas vous permettre de les reconstruire."
     },
     "cmp:lucidchart:method": {
-      "h": "77e54a0d56bc",
-      "t": "Dans drawDB, nous avons utilisé une base de données fictive. Nous avons ajouté un tableau à la souris, saisi un tableau d’équipages et l’avons lié au tableau des vols. Nous avons chronométré Lucidchart sur le web, et un nouveau compte Lucidchart gratuit a encore pu télécharger des fichiers Visio en décembre 2026. Nos remarques sur les fonctionnalités s’appuient également sur la documentation de Lucid et sur les retours de personnes qui l’utilisent.\n\nNous avons vérifié les fonctionnalités de draw.io dans son code public et sa documentation. Nous avons essayé d’ouvrir 10 fichiers VSDX de Lucidchart (8 sur 10 ont réussi, les 10 se sont ouverts avec des apostrophes droites transformées en primes dans deux d’entre eux) et 10 anciens fichiers VDX (tous les 10 rejetés) dans l’éditeur web. Seul le test VSDX compte pour la note. Pour Excalidraw et Mermaid Live Editor, nous avons essayé 10 organigrammes .mmd publiés (aucun issu de Lucidchart). Pour drawDB, nous avons essayé 10 exemples SQL publiés (5 sur 10 se sont ouverts, les autres ont entraîné des erreurs de syntaxe, souvent au-delà de CREATE TABLE, et une vue PostgreSQL manquait) plus notre propre petit diagramme Lucidchart dessiné avec de simples rectangles. Lors d’un test tactile simulé sur drawDB, le glisser fonctionnait au format tablette mais pas au format téléphone, et un renommage de table par script a survécu au rechargement sur les deux."
+      "h": "22460517dd56",
+      "t": "Dans drawDB, nous avons utilisé une base de données fictive. Nous avons ajouté un tableau à la souris, saisi un tableau d’équipages et l’avons lié au tableau des vols. Nous avons chronométré Lucidchart sur le web, et un nouveau compte Lucidchart gratuit a encore pu télécharger des fichiers Visio en décembre 2026. Nos remarques sur les fonctionnalités s’appuient également sur la documentation de Lucid et sur les retours de personnes qui l’utilisent.\n\nNous avons vérifié les fonctionnalités de draw.io dans son code public et sa documentation. Nous avons essayé d’ouvrir 10 fichiers VSDX de Lucidchart (8 sur 10 ont réussi, les 10 se sont ouverts avec des apostrophes droites transformées en primes dans deux d’entre eux) et 10 anciens fichiers VDX (tous les 10 rejetés) dans l’éditeur web. Seul le test VSDX compte pour la note. Pour Excalidraw et Mermaid Live Editor, nous avons essayé 10 organigrammes .mmd publiés, et pour drawDB nous avons essayé 10 exemples SQL publiés (5 sur 10 se sont ouverts, les autres ont entraîné des erreurs de syntaxe, souvent au-delà de CREATE TABLE, et une vue PostgreSQL manquait) plus notre propre petit diagramme Lucidchart dessiné avec de simples rectangles. Aucun des exemples Mermaid ou SQL ne venait de Lucidchart. Lors d’un test tactile simulé sur drawDB, le glisser fonctionnait au format tablette mais pas au format téléphone, et un renommage de table par script a survécu au rechargement sur les deux."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

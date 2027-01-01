@@ -557,8 +557,8 @@
       "t": "draw.io 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4c9613e37885",
-      "t": "열기 등급은 Excalidraw와 Mermaid Live Editor용 공개 Mermaid 파일, drawDB용 샘플 SQL 파일, draw.io용 공개 Lucidchart VSDX 내보내기 파일을 사용합니다. 이전 VDX 파일은 별개입니다."
+      "h": "f46a81517e70",
+      "t": "열기 등급은 Excalidraw와 Mermaid Live Editor용 공개 Mermaid 파일, drawDB용 샘플 SQL 파일, draw.io용 공개 Lucidchart VSDX 내보내기 파일을 사용합니다. Mermaid 또는 SQL 샘플 중 Lucidchart에서 나온 것은 없습니다. 이전 VDX 파일은 별개입니다."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -617,8 +617,8 @@
       "t": "웹 편집기는 SQL을 가져오지만 내보낼 수는 없습니다"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "2bd544159970",
-      "t": "시도한 모든 VSDX 파일이 열렸지만 draw.io는 그중 몇 개에서 작은따옴표를 프라임 표시로 바꿨습니다. **이전 VDX 파일은 하나도 열리지 않았습니다.** VSDX로 내보낸 작은 Lucidchart 다이어그램 두 개는 연결선이 붙은 채 편집 가능한 상태로 유지되었습니다. 복사해서 붙여넣기, JSON 가져오기, SQL 이동은 시도하지 않았습니다."
+      "h": "46e258168d1a",
+      "t": "시도한 모든 VSDX 파일이 열렸지만 draw.io는 그중 몇 개에서 작은따옴표를 프라임 표시로 바꿨습니다. **이전 VDX 파일은 하나도 열리지 않았습니다.** VSDX로 내보낸 저희 자체의 작은 Lucidchart 다이어그램 두 개는 연결선이 붙은 채 편집 가능한 상태로 유지되었습니다. 복사해서 붙여넣기, JSON 가져오기, SQL 이동은 시도하지 않았습니다."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -657,16 +657,16 @@
       "t": "측정 방법과 모든 실행 결과"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**두 앱 모두 Visio 내보내기에 요금이 부과됩니다.** 유료 Lucidchart 플랜이나 Atlassian 에디션의 draw.io가 필요합니다."
+      "h": "86b2ec51c8ec",
+      "t": "**Lucidchart와 draw.io 모두 Visio 내보내기에 요금이 부과됩니다.** 유료 Lucidchart 플랜이나 Atlassian 에디션의 draw.io가 필요합니다."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "다이어그램이 대화에서 시작되고 완성도보다 속도가 중요하다면 Excalidraw로 전환하라.\n\n다이어그램이 문서나 코드에 속하고 자주 바뀐다면 Mermaid Live Editor로 전환하라.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하라.\n\n템플릿으로 만드는 정식 다이어그램에는 draw.io를 선택하라.\n\n**팀이 정식 다이어그램 라이브러리를 공유한다면 Lucidchart를 계속 사용하라**. 클라우드 및 비즈니스 아이콘이 필요하거나 Visio 파일을 교환하는 경우도 마찬가지이다. Visio 내보내기에는 유료 플랜이 필요하다.\n\n다시 만들 여유가 없다면 원본을 그대로 보관하라."
     },
     "cmp:lucidchart:method": {
-      "h": "77e54a0d56bc",
-      "t": "drawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했으며, 2026년 12월에 새로 만든 무료 Lucidchart 계정으로도 Visio 파일을 내려받을 수 있었습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개(10개 중 8개 통과. 10개 모두 열렸지만 2개에서는 작은따옴표가 프라임 표시로 바뀜)와 더 오래된 VDX 파일 10개(10개 모두 거부됨)를 열어 보았습니다. 등급에는 VSDX 테스트만 반영됩니다. Excalidraw와 Mermaid Live Editor의 경우 공개 .mmd 순서도 10개(Lucidchart에서 나온 것은 없음)를 시험했습니다. drawDB의 경우 공개 SQL 샘플 10개(10개 중 5개 열림. 나머지는 대부분 CREATE TABLE을 넘어 구문 오류가 났고 PostgreSQL 뷰 1개가 사라짐)와 단순한 사각형으로 그린 직접 만든 작은 Lucidchart 다이어그램을 시험했습니다. drawDB를 터치 입력으로 시뮬레이션해 테스트했을 때 태블릿 크기에서는 드래그가 작동했지만 휴대전화 크기에서는 작동하지 않았고, 스크립트로 바꾼 테이블 이름은 두 크기 모두에서 새로고침 후에도 유지되었습니다."
+      "h": "22460517dd56",
+      "t": "drawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했으며, 2026년 12월에 새로 만든 무료 Lucidchart 계정으로도 Visio 파일을 내려받을 수 있었습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개(10개 중 8개 통과. 10개 모두 열렸지만 2개에서는 작은따옴표가 프라임 표시로 바뀜)와 더 오래된 VDX 파일 10개(10개 모두 거부됨)를 열어 보았습니다. 등급에는 VSDX 테스트만 반영됩니다. Excalidraw와 Mermaid Live Editor의 경우 공개 .mmd 순서도 10개를 시험했고, drawDB의 경우 공개 SQL 샘플 10개(10개 중 5개 열림. 나머지는 대부분 CREATE TABLE을 넘어 구문 오류가 났고 PostgreSQL 뷰 1개가 사라짐)와 단순한 사각형으로 그린 직접 만든 작은 Lucidchart 다이어그램을 시험했습니다. Mermaid 또는 SQL 샘플 중 Lucidchart에서 나온 것은 없습니다. drawDB를 터치 입력으로 시뮬레이션해 테스트했을 때 태블릿 크기에서는 드래그가 작동했지만 휴대전화 크기에서는 작동하지 않았고, 스크립트로 바꾼 테이블 이름은 두 크기 모두에서 새로고침 후에도 유지되었습니다."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

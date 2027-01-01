@@ -337,7 +337,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "**Both apps charge for Visio export.** You need a paid Lucidchart plan or the Atlassian edition of draw.io.",
+    "**Lucidchart and draw.io both charge for Visio export.** You need a paid Lucidchart plan or the Atlassian edition of draw.io.",
   feedback: [
     {
       name: "Lucidchart",
@@ -475,5 +475,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web, and a new free Lucidchart account could still download Visio files in December 2026. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files (8 of 10 passed; all 10 opened, with straight apostrophes turned into prime marks in two) and 10 older VDX files (all 10 rejected) in the web editor. Only the VSDX test counts toward the grade. For Excalidraw and Mermaid Live Editor we tried 10 published .mmd flowcharts (none from Lucidchart). For drawDB we tried 10 published SQL samples (5 of 10 opened; the rest hit syntax errors, often beyond CREATE TABLE, and one PostgreSQL view went missing) plus our own small Lucidchart diagram drawn with plain rectangles. In a simulated-touch test of drawDB, dragging worked at tablet size but not at phone size, and a scripted table rename survived reload on both.",
+    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web, and a new free Lucidchart account could still download Visio files in December 2026. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files (8 of 10 passed; all 10 opened, with straight apostrophes turned into prime marks in two) and 10 older VDX files (all 10 rejected) in the web editor. Only the VSDX test counts toward the grade. For Excalidraw and Mermaid Live Editor we tried 10 published .mmd flowcharts, and for drawDB we tried 10 published SQL samples (5 of 10 opened; the rest hit syntax errors, often beyond CREATE TABLE, and one PostgreSQL view went missing) plus our own small Lucidchart diagram drawn with plain rectangles. None of the Mermaid or SQL samples came from Lucidchart. In a simulated-touch test of drawDB, dragging worked at tablet size but not at phone size, and a scripted table rename survived reload on both.",
 };

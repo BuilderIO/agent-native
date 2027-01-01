@@ -161,8 +161,8 @@
       "t": "**drawDB es una buena opción gratuita para diseñar esquemas nuevos a solas con DBML**, pero al importar un archivo existente de dbdiagram.io pueden perderse partes del esquema."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
-      "h": "5aab530750cd",
-      "t": "**Puedes guardar notas junto a tus columnas.** En ejemplos anteriores, drawDB leyó de DBML los colores de las tablas y las notas de tablas y columnas. Los grupos y las notas adhesivas no se conservaron."
+      "h": "1699ee9ac151",
+      "t": "**Puedes guardar notas junto a tus columnas.** drawDB leyó de DBML los colores de las tablas y las notas de tablas y columnas en nuestras comprobaciones. Los grupos y las notas adhesivas no se conservaron."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
       "h": "81d9ad8d587f",
@@ -233,8 +233,8 @@
       "t": "¿Qué tal maneja drawDB los diagramas grandes?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "94620135a439",
-      "t": "**Los diagramas muy grandes pueden congelar la página durante segundos tras recargar.**\n\nPrueba una disposición por capas y oculta los nombres de los enlaces para reducir el desorden. Agrupa las tablas relacionadas en un área temática para poder ocultarlas todas a la vez."
+      "h": "38e34d97c50f",
+      "t": "**Nuestro diagrama de 2.000 tablas congeló la página durante casi medio minuto tras recargar.**\n\nPrueba una disposición por capas y oculta los nombres de los enlaces para reducir el desorden. Agrupa las tablas relacionadas en un área temática para poder ocultarlas todas a la vez."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -289,8 +289,8 @@
       "t": "¿Cuánto cuesta ChartDB si tu base de datos crece?"
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].a": {
-      "h": "8cbfeb6e6941",
-      "t": "**Nada si lo alojas tú mismo, o de $25 a $59 al mes alojado.** El plan gratuito alojado cubre una base de datos con hasta 10 tablas. Pro cuesta $25 al mes para una persona y hasta 100 tablas, y Team cuesta $59 al mes para hasta 200 tablas. Ejecutar tu propia copia con Docker evita los límites del alojado."
+      "h": "f62ff886f5fb",
+      "t": "**Nada si lo alojas tú mismo, o de $25 a $59 al mes alojado.** El plan gratuito alojado cubre una base de datos con hasta 10 tablas. Pro cuesta $25 al mes para una persona y hasta 100 tablas, y Team cuesta $59 al mes para hasta 200 tablas. Ejecutar tu propia copia con Docker evita los límites de tablas del alojado, aunque deja fuera funciones del plan Team alojado como la edición en directo, el historial de versiones y las incrustaciones."
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[0]": {
       "h": "0f331155a4f2",
@@ -381,8 +381,8 @@
       "t": "Casi ninguno volvió completo"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "0eb3f3fa15e1",
-      "t": "Más de la mitad de los diseños que probamos no se abrió con todas las tablas, y los valores predeterminados de texto vacío solían perderse. No pudimos comprobar las relaciones entre tablas porque ninguna de las copias abiertas tenía alguna, y solo volvimos a abrir copias en ChartDB, no en dbdiagram.io."
+      "h": "bb25156fcdbe",
+      "t": "Más de la mitad de los diseños que probamos no se abrió con todas las tablas, y más de la mitad perdió los valores predeterminados de texto vacío. No pudimos comprobar las relaciones entre tablas porque ninguna de las copias abiertas tenía alguna, y solo volvimos a abrir copias en ChartDB, no en dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

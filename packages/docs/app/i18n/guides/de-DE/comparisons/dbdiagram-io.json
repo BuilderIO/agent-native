@@ -161,8 +161,8 @@
       "t": "**drawDB ist eine gute kostenlose Wahl, wenn Sie allein neue Schemata mit DBML entwerfen**, beim Übertragen einer vorhandenen dbdiagram.io-Datei können jedoch Teile des Schemas verloren gehen."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
-      "h": "5aab530750cd",
-      "t": "**Sie können Notizen neben Ihren Spalten behalten.** In früheren Beispielen las drawDB Tabellenfarben sowie Tabellen- und Spaltennotizen aus DBML aus. Gruppen und Haftnotizen wurden nicht übernommen."
+      "h": "1699ee9ac151",
+      "t": "**Sie können Notizen neben Ihren Spalten behalten.** In unseren Prüfungen las drawDB Tabellenfarben sowie Tabellen- und Spaltennotizen aus DBML aus. Gruppen und Haftnotizen wurden nicht übernommen."
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
       "h": "81d9ad8d587f",
@@ -233,8 +233,8 @@
       "t": "Wie gut kommt drawDB mit großen Diagrammen zurecht?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "94620135a439",
-      "t": "**Sehr große Diagramme können die Seite nach einem Neuladen einige Sekunden lang einfrieren.**\n\nProbieren Sie ein Layout mit Ebenen aus und blenden Sie die Linknamen aus, um weniger Unordnung zu haben. Gruppieren Sie zusammengehörige Tabellen in einem Themenbereich, damit Sie sie alle auf einmal ausblenden können."
+      "h": "38e34d97c50f",
+      "t": "**Unser Diagramm mit 2.000 Tabellen fror die Seite nach einem Neuladen fast eine halbe Minute lang ein.**\n\nProbieren Sie ein Layout mit Ebenen aus und blenden Sie die Linknamen aus, um weniger Unordnung zu haben. Gruppieren Sie zusammengehörige Tabellen in einem Themenbereich, damit Sie sie alle auf einmal ausblenden können."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -289,8 +289,8 @@
       "t": "Was kostet ChartDB, wenn Ihre Datenbank wächst?"
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].a": {
-      "h": "8cbfeb6e6941",
-      "t": "**Nichts, wenn Sie es selbst hosten, oder $25 bis $59 pro Monat gehostet.** Der gehostete kostenlose Tarif umfasst eine Datenbank mit bis zu 10 Tabellen. Pro kostet $25 pro Monat für eine Person und bis zu 100 Tabellen, und Team kostet $59 pro Monat für bis zu 200 Tabellen. Ihre eigene Kopie mit Docker zu betreiben vermeidet die Grenzen des gehosteten Angebots."
+      "h": "f62ff886f5fb",
+      "t": "**Nichts, wenn Sie es selbst hosten, oder $25 bis $59 pro Monat gehostet.** Der gehostete kostenlose Tarif umfasst eine Datenbank mit bis zu 10 Tabellen. Pro kostet $25 pro Monat für eine Person und bis zu 100 Tabellen, und Team kostet $59 pro Monat für bis zu 200 Tabellen. Ihre eigene Kopie mit Docker zu betreiben vermeidet die gehosteten Tabellenlimits, lässt aber gehostete Team-Funktionen wie Live-Bearbeitung, Versionsverlauf und Einbettungen weg."
     },
     "alt:dbdiagram-io:app:chartdb.rev.qa[0].sources[0]": {
       "h": "0f331155a4f2",
@@ -381,8 +381,8 @@
       "t": "Fast keiner kam vollständig zurück"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "0eb3f3fa15e1",
-      "t": "Mehr als die Hälfte der von uns getesteten Entwürfe ließ sich nicht mit jeder Tabelle öffnen, und leere Text-Defaults gingen meistens verloren. Verknüpfungen zwischen Tabellen konnten wir nicht prüfen, weil keine der geöffneten Kopien welche hatte, und wir öffneten Kopien nur in ChartDB erneut, nicht in dbdiagram.io."
+      "h": "bb25156fcdbe",
+      "t": "Mehr als die Hälfte der von uns getesteten Entwürfe ließ sich nicht mit jeder Tabelle öffnen, und mehr als die Hälfte verlor leere Text-Defaults. Verknüpfungen zwischen Tabellen konnten wir nicht prüfen, weil keine der geöffneten Kopien welche hatte, und wir öffneten Kopien nur in ChartDB erneut, nicht in dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

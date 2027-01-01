@@ -465,12 +465,12 @@ export const lucidchartAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Web editor imports SQL but can’t export it",
             },
-            "Every VSDX file we tried opened, though draw.io turned straight apostrophes into prime marks in a couple of them. **None of the older VDX files opened.** Two small Lucidchart diagrams exported as VSDX stayed editable with connectors attached. We didn’t try copying and pasting, importing JSON or moving SQL.",
+            "Every VSDX file we tried opened, though draw.io turned straight apostrophes into prime marks in a couple of them. **None of the older VDX files opened.** Our own two small Lucidchart diagrams exported as VSDX stayed editable with connectors attached. We didn’t try copying and pasting, importing JSON or moving SQL.",
           ],
         },
       ],
       caption:
-        "The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, sample SQL files for drawDB, and published Lucidchart VSDX exports for draw.io. Older VDX files are separate.",
+        "The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, sample SQL files for drawDB, and published Lucidchart VSDX exports for draw.io. None of the Mermaid or SQL samples came from Lucidchart. Older VDX files are separate.",
     },
     body: "**Expect some rework when you move.** You can try pasting a diagram into draw.io, though we haven’t tested that route.\n\nLucidchart can import draw.io files, but you need a paid plan to edit them or to bring Mermaid diagrams back. Swimlanes are missing from the 11 Mermaid types Lucidchart lists.",
     evidence: {

@@ -557,8 +557,8 @@
       "t": "Die Hersteller von draw.io empfehlen, das Diagramm mit Tastaturkürzeln zu kopieren und einzufügen."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4c9613e37885",
-      "t": "Die Öffnungsnoten verwenden veröffentlichte Mermaid-Dateien für Excalidraw und Mermaid Live Editor, Beispiel-SQL-Dateien für drawDB sowie veröffentlichte Lucidchart-VSDX-Exporte für draw.io. Ältere VDX-Dateien sind getrennt."
+      "h": "f46a81517e70",
+      "t": "Die Öffnungsnoten verwenden veröffentlichte Mermaid-Dateien für Excalidraw und Mermaid Live Editor, Beispiel-SQL-Dateien für drawDB sowie veröffentlichte Lucidchart-VSDX-Exporte für draw.io. Keine der Mermaid- oder SQL-Proben stammte von Lucidchart. Ältere VDX-Dateien sind getrennt."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -617,8 +617,8 @@
       "t": "Web-Editor importiert SQL, kann es aber nicht exportieren"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "2bd544159970",
-      "t": "Jede VSDX-Datei, die wir ausprobierten, ließ sich öffnen, obwohl draw.io gerade Apostrophe in ein paar davon in Prime-Zeichen änderte. **Keine der älteren VDX-Dateien ließ sich öffnen.** Zwei kleine Lucidchart-Diagramme, als VSDX exportiert, blieben mit verbundenen Verbindern bearbeitbar. Kopieren und Einfügen, JSON-Import oder das Übertragen von SQL haben wir nicht ausprobiert."
+      "h": "46e258168d1a",
+      "t": "Jede VSDX-Datei, die wir ausprobierten, ließ sich öffnen, obwohl draw.io gerade Apostrophe in ein paar davon in Prime-Zeichen änderte. **Keine der älteren VDX-Dateien ließ sich öffnen.** Unsere eigenen zwei kleinen Lucidchart-Diagramme, als VSDX exportiert, blieben mit verbundenen Verbindern bearbeitbar. Kopieren und Einfügen, JSON-Import oder das Übertragen von SQL haben wir nicht ausprobiert."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -657,16 +657,16 @@
       "t": "So haben wir gemessen, mit allen Durchläufen"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**Beide Apps berechnen für den Visio-Export.** Sie benötigen einen kostenpflichtigen Lucidchart-Plan oder die Atlassian-Edition von draw.io."
+      "h": "86b2ec51c8ec",
+      "t": "**Sowohl Lucidchart als auch draw.io berechnen für den Visio-Export.** Sie benötigen einen kostenpflichtigen Lucidchart-Plan oder die Atlassian-Edition von draw.io."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "Wechsle zu Excalidraw, wenn deine Diagramme als Gespräche beginnen und Tempo wichtiger ist als Feinschliff.\n\nWechsle zum Mermaid Live Editor, wenn deine Diagramme in Dokumente oder Code gehören und sich oft ändern.\n\nWechsle zu drawDB, wenn du hauptsächlich Datenbanken entwirfst.\n\nWähle draw.io für formale Diagramme aus Vorlagen.\n\n**Bleib bei Lucidchart, wenn dein Team eine Bibliothek formaler Diagramme teilt**, die Cloud- und Business-Symbole braucht oder Visio-Dateien austauscht. Der Visio-Export erfordert einen kostenpflichtigen Plan.\n\nBehalte die Originale, wenn du sie nicht neu aufbauen kannst."
     },
     "cmp:lucidchart:method": {
-      "h": "77e54a0d56bc",
-      "t": "In drawDB haben wir eine ausgedachte Datenbank verwendet. Wir fügten mit der Maus eine Tabelle hinzu, tippten eine Crew-Tabelle ein und verknüpften sie mit der Tabelle für Flüge. Wir haben Lucidchart im Web getimt, und ein neues kostenloses Lucidchart-Konto konnte im Dezember 2026 weiterhin Visio-Dateien herunterladen. Unsere Funktionsnotizen stützen sich zudem auf Lucids Dokumentation und Berichte von Menschen, die es nutzen.\n\nWir haben die Funktionen von draw.io in dessen öffentlichem Code und dessen Dokumentation geprüft. Wir versuchten, 10 Lucidchart-VSDX-Dateien (8 von 10 bestanden, alle 10 öffneten sich, wobei gerade Apostrophe in zweien zu Prime-Zeichen wurden) und 10 ältere VDX-Dateien (alle 10 abgelehnt) im Web-Editor zu öffnen. Nur der VSDX-Test zählt für die Bewertung. Für Excalidraw und Mermaid Live Editor testeten wir 10 veröffentlichte .mmd-Flussdiagramme (keines aus Lucidchart). Für drawDB testeten wir 10 veröffentlichte SQL-Beispiele (5 von 10 öffneten sich, die übrigen stießen auf Syntaxfehler, oft jenseits von CREATE TABLE, und eine PostgreSQL-Ansicht ging verloren) sowie unser eigenes kleines Lucidchart-Diagramm aus einfachen Rechtecken. In einem Test mit simulierten Touch-Eingaben in drawDB funktionierte das Ziehen bei Tablet-Größe, aber nicht bei Smartphone-Größe, und eine per Skript umbenannte Tabelle überstand auf beiden das Neuladen."
+      "h": "22460517dd56",
+      "t": "In drawDB haben wir eine ausgedachte Datenbank verwendet. Wir fügten mit der Maus eine Tabelle hinzu, tippten eine Crew-Tabelle ein und verknüpften sie mit der Tabelle für Flüge. Wir haben Lucidchart im Web getimt, und ein neues kostenloses Lucidchart-Konto konnte im Dezember 2026 weiterhin Visio-Dateien herunterladen. Unsere Funktionsnotizen stützen sich zudem auf Lucids Dokumentation und Berichte von Menschen, die es nutzen.\n\nWir haben die Funktionen von draw.io in dessen öffentlichem Code und dessen Dokumentation geprüft. Wir versuchten, 10 Lucidchart-VSDX-Dateien (8 von 10 bestanden, alle 10 öffneten sich, wobei gerade Apostrophe in zweien zu Prime-Zeichen wurden) und 10 ältere VDX-Dateien (alle 10 abgelehnt) im Web-Editor zu öffnen. Nur der VSDX-Test zählt für die Bewertung. Für Excalidraw und Mermaid Live Editor testeten wir 10 veröffentlichte .mmd-Flussdiagramme, und für drawDB testeten wir 10 veröffentlichte SQL-Beispiele (5 von 10 öffneten sich, die übrigen stießen auf Syntaxfehler, oft jenseits von CREATE TABLE, und eine PostgreSQL-Ansicht ging verloren) sowie unser eigenes kleines Lucidchart-Diagramm aus einfachen Rechtecken. Keine der Mermaid- oder SQL-Proben stammte von Lucidchart. In einem Test mit simulierten Touch-Eingaben in drawDB funktionierte das Ziehen bei Tablet-Größe, aber nicht bei Smartphone-Größe, und eine per Skript umbenannte Tabelle überstand auf beiden das Neuladen."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
