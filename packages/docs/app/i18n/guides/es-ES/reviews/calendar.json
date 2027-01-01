@@ -469,8 +469,8 @@
       "t": "Vista semanal de Agent-Native Calendar con dos zonas horarias junto a tres eventos: Studio planning, Review new concepts y Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar encontró cinco eventos conocidos en aproximadamente un tercio del tiempo que tardó Google Calendar.**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar encontró cinco eventos conocidos antes que Agent-Native Calendar, nuestra propia aplicación.** Abrir un mes les llevó a ambas más o menos el mismo tiempo. La B de nuestra aplicación depende de no esperar a los efectos de resaltado en eventos que ya se mostraban, algo que decidimos después de ver los resultados. Si se cuentan, ambas obtienen una A."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

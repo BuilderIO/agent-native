@@ -2046,8 +2046,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: ChatGPT’s page now grades all four apps from one session.
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
+    // oracle-change: The calendar comparison now times the hosted edition.
     "google-calendar":
-      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
+      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its hosted edition with Google Calendar.",
     // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",

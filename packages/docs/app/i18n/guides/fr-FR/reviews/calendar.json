@@ -469,8 +469,8 @@
       "t": "Vue semaine d'Agent-Native Calendar avec deux fuseaux horaires à côté de trois événements : Studio planning, Review new concepts et Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar a trouvé cinq événements connus en environ un tiers du temps pris par Google Calendar.**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar a trouvé cinq événements connus plus vite qu’Agent-Native Calendar, notre propre application.** Ouvrir un mois a pris à peu près le même temps aux deux. Le B de notre application dépend du fait de ne pas attendre les effets de mise en évidence sur des événements déjà affichés, ce que nous avons décidé après avoir vu les résultats. En les comptant, les deux obtiennent un A."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

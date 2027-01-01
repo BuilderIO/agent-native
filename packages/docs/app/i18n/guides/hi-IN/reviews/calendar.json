@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar का सप्ताह दृश्य, जिसमें दो समय क्षेत्र और बगल में तीन इवेंट हैं: Studio planning, Review new concepts और Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar ने पाँच ज्ञात इवेंट लगभग एक-तिहाई समय में ढूँढ़ लिए, जितना समय Google Calendar ने लिया।**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar ने पाँच ज्ञात इवेंट हमारे अपने ऐप Agent-Native Calendar से जल्दी ढूँढ़ लिए।** एक महीना खोलने में दोनों को लगभग बराबर समय लगा। हमारे ऐप का B पहले से दिख रहे इवेंट पर हाइलाइट इफ़ेक्ट का इंतज़ार न करने पर निर्भर करता है, जिसका फ़ैसला हमने नतीजे देखने के बाद लिया। इन्हें गिनने पर दोनों को A मिलता है।"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
