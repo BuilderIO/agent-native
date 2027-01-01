@@ -14,7 +14,7 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates.",
+    "NoteCraft’s desktop app saves notes in ordinary folders. See what survives a move from OneNote and where pen marks and exports still break.",
   intro:
     "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
   edition:
@@ -78,8 +78,8 @@ export const notecraft: AppGuide = {
         {
           app: "OneNote notebooks (separate Mac importer)",
           cells: [
-            { status: "partial", text: "5 of 5 converted" },
-            "The Mac importer flagged **missing pictures or files** in two of five notebooks, and pen marks can sit about two lines too high.",
+            { status: "partial", text: "Converted, check media" },
+            "The Mac importer converted every notebook we tried, though it flagged **missing pictures or files** in some. Pen marks can sit about two lines too high.",
           ],
         },
         {
@@ -112,7 +112,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Try NoteCraft’s own desktop app if you mostly type and want local files.** We couldn’t export a notebook from NoteCraft in Agent-Native, so keep the OneNote originals.\n\nNoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note.",
   feedback:
-    "NoteCraft gets a C for Features. In Agent-Native, Send Page failed to export our notebook, and the app lacks audio recording and section locks.\n\nWe exclude bug reports from the feedback count because people usually file one when something breaks.",
+    "NoteCraft gets a C for Features. In Agent-Native, Send Page failed to export notebooks, and the app lacks audio recording and section locks.\n\nWe exclude bug reports from the feedback count because people usually file one when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
@@ -120,7 +120,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I put notes beside pictures?",
-      body: "**You can move a label without moving the picture.** That leaves room for a caption under one print and a comment beside another.\n\nTyped notes stayed where we put them, even after a restart.",
+      body: "**You can move a label without moving the picture.** That leaves room for a caption under one print and a comment beside another.\n\nTyped notes stayed where we put them after a restart.",
       images: [
         {
           label: "NoteCraft, adding a caption below a print",
@@ -157,7 +157,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can I search across pages without losing my place?",
-      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nNoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.\n\nWith the text reader set up separately, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
+      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nThe version in Agent-Native can’t search text inside pictures because the text-reader files are missing.\n\nIn NoteCraft’s own desktop app with the text reader set up separately, picture search can find words inside an image, though it can miss them when the text is hard to read. A missing result doesn’t rule out a match.",
       images: [
         {
           label: "NoteCraft, five matches for “mountain”",
@@ -209,13 +209,13 @@ export const notecraft: AppGuide = {
   ],
   notes: {
     "open-onenote":
-      "NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened. NoteCraft’s separate Mac import tool converted all five notebooks but flagged missing pictures or files in two. Pen marks can sit about two lines too high.",
+      "NoteCraft in Agent-Native couldn’t import files because the file picker never opened. NoteCraft’s separate Mac import tool converted every notebook we tried, though it flagged missing pictures or files in some. Pen marks can sit about two lines too high.",
     "take-out":
       "OneNote’s web export requires a personal OneDrive notebook. NoteCraft’s own desktop app keeps pages in folders, but Send Page failed to export a notebook in Agent-Native.",
     "ink-to-text":
-      "Choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native on a Mac both times. Our saved pen strokes survived, but they didn’t turn into text.",
+      "Choosing Ink to Text crashed NoteCraft in Agent-Native on a Mac. Saved pen strokes survived, but they didn’t turn into text.",
     "search-pictures":
-      "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.",
+      "NoteCraft in Agent-Native can’t read text in pictures because the text-reader files are missing.",
     password:
       "NoteCraft skips password-protected OneNote sections during import.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",
@@ -224,14 +224,14 @@ export const notecraft: AppGuide = {
     "record-audio": "",
     handwriting: "On a Mac, NoteCraft doesn’t sense how hard you press.",
     history:
-      "In NoteCraft 0.0.42 in Agent-Native, our edits survived a restart, but Page Versions listed only the current page. We couldn’t restore an earlier copy.",
+      "In Agent-Native, edits survived a restart, but Page Versions listed only the current page, so we couldn’t restore an earlier copy.",
   },
   method: [
     [
       "In a separate test, we checked the text that NoteCraft 0.0.44’s command-line importer extracted on Linux from nine .one sections and one .onepkg notebook package in published test collections. All ten passed. We didn’t send copies back to OneNote.",
     ],
     [
-      "In a separate Mac check, two of the five course notebooks contained more than 1,000 pictures each. We checked pen placement on two pages in one notebook.",
+      "In a separate Mac check, the separate importer converted 5 of 5 course notebooks and flagged missing pictures or files in two of five notebooks (two contained more than 1,000 pictures each). We checked pen placement on two pages in one notebook. With the text reader set up separately, NoteCraft 0.0.44 found a word that appeared only in a picture after misreading three earlier versions of the picture. In NoteCraft 0.0.42 in Agent-Native on a Mac, Ink to Text crashed both times.",
     ],
     [
       "NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened. The File menu froze in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, and Send Page gave an export error; it worked in web version 0.0.42.",

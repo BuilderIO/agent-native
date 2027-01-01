@@ -65,8 +65,8 @@
       "t": "**Vous pouvez changer de modèle en cours de discussion.** La commande /model change le modèle qui répondra ensuite, sans démarrer un nouveau fil."
     },
     "rev:open-webui:v.good[1]": {
-      "h": "a004f43bdc6a",
-      "t": "**Vous pouvez discuter hors ligne.** Avec un modèle local, vos conversations restent sur votre ordinateur ; un modèle hébergé reçoit toujours ce que vous lui envoyez."
+      "h": "f8f993aff9b2",
+      "t": "**Vous pouvez discuter hors ligne.** Avec un modèle local, vos conversations restent sur votre ordinateur. Un modèle hébergé reçoit toujours ce que vous lui envoyez."
     },
     "rev:open-webui:v.good[2]": {
       "h": "eb93c04330e0",
@@ -93,8 +93,8 @@
       "t": "demande à la première personne de créer un compte administrateur. Nous n’en avons pas créé, donc les détails sur l’importation des conversations viennent de la documentation."
     },
     "rev:open-webui:method[0][2]": {
-      "h": "d96279b468c7",
-      "t": " demande à la première personne de créer un compte administrateur. Nous en avons créé un sur un serveur Linux hors ligne. Nous avons créé 10 discussions de deux messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé les 10 sur Linux. Nous avons vérifié les titres enregistrés, les deux messages de chaque discussion, qui a dit quoi et l’ordre. Dans un test séparé dans Chromium sur Linux, le sélecteur de fichiers a masqué un ZIP contenant deux discussions fictives. Nous avons extrait conversations.json, l’avons importé et avons ouvert les deux discussions après rechargement. Nous n’avons pas testé les pièces jointes ni le retour des discussions vers ChatGPT."
+      "h": "7b1afbb6838e",
+      "t": " demande à la première personne de créer un compte administrateur. Nous en avons créé un sur un serveur Linux hors ligne. Nous avons créé 10 discussions de deux messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé 10 discussions d’exemple sur 10 sous Linux. Nous avons vérifié les titres enregistrés, les deux messages de chaque discussion, qui a dit quoi et l’ordre. Dans un test séparé dans Chromium sous Linux, le sélecteur de fichiers a masqué un ZIP contenant deux discussions fictives. Nous avons extrait conversations.json, l’avons importé et avons ouvert les deux discussions après rechargement. Nous n’avons pas testé les pièces jointes ni le retour des discussions vers ChatGPT. Dans notre vérification des citations du brief de la galerie, la réponse et la ligne 13 plaçaient toutes deux le banc à deux mètres du mur sud."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -121,8 +121,8 @@
       "t": "Peut-on transférer son historique ChatGPT vers Open WebUI ?"
     },
     "rev:open-webui:compat.body": {
-      "h": "63b3ad24c3fe",
-      "t": "**Enregistrez les images et les fichiers joints séparément** dans les deux sens ; une autre copie d’Open WebUI peut lire un export d’Open WebUI."
+      "h": "e4e531a0314d",
+      "t": "**Enregistrez les images et les fichiers joints séparément** dans les deux sens. Une autre copie d’Open WebUI peut lire un export d’Open WebUI."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -145,12 +145,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "7e136b111e9e",
-      "t": "10 conversations testées sur 10"
+      "h": "9ccdea8e90ed",
+      "t": "Le texte s’importe proprement"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "3ae98a566192",
-      "t": "Nous avons vérifié uniquement le texte de conversations.json."
+      "h": "4fa9961b87df",
+      "t": "Importe les titres et les messages depuis conversations.json. Les pièces jointes ne sont pas incluses."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -265,8 +265,8 @@
       "t": "Open WebUI respecte-t-il la confidentialité ?"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "4ecc6e40d2e3",
-      "t": "**Cela dépend de l’endroit où vous l’exécutez.** Avec l’application et un modèle local sur votre ordinateur, vos conversations peuvent rester hors ligne ; un modèle hébergé reçoit ce que vous lui envoyez, et l’administrateur d’un serveur partagé peut être en mesure de lire vos conversations."
+      "h": "ef09962e30d8",
+      "t": "**Cela dépend de l’endroit où vous l’exécutez.** Avec l’application et un modèle local sur votre ordinateur, vos conversations peuvent rester hors ligne. Un modèle hébergé reçoit ce que vous lui envoyez, et l’administrateur d’un serveur partagé peut être en mesure de les lire."
     },
     "rev:open-webui:qa[1][2]": {
       "h": "0be522089fd6",
@@ -289,7 +289,7 @@
       "t": "Puis-je utiliser mon abonnement ChatGPT dans Open WebUI ?"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "6d54104f60a8",
+      "h": "78594c239d0b",
       "t": "**Pas pour les conversations ordinaires.** Les modèles d’OpenAI fonctionnent avec un compte développeur, facturé séparément de ChatGPT Plus. Votre abonnement fonctionne pour le codage, une fois configurés l’agent Codex d’OpenAI et le module complémentaire Open Terminal d’Open WebUI."
     },
     "rev:open-webui:qa[3][2]": {
@@ -301,8 +301,8 @@
       "t": "Puis-je revenir à ChatGPT plus tard ?"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "17f0a0f51862",
-      "t": "**Vous pouvez exporter vos conversations, mais ChatGPT ne peut pas les importer.** Vous obtenez un fichier contenant tous les messages, sans les images ni les pièces jointes ; enregistrez-les donc séparément. Une autre installation d’Open WebUI peut lire le fichier."
+      "h": "782c67054a78",
+      "t": "**Vos conversations peuvent être exportées, mais ChatGPT ne peut pas les importer.** Vous obtenez un fichier contenant tous les messages, sans les images ni les pièces jointes, enregistrez-les donc séparément. Une autre copie d’Open WebUI peut lire le fichier."
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "788726ec0b8d",
-      "t": "Ouvrir une citation affiche la source à côté de la réponse. Dans notre brief de la galerie, la réponse et la ligne 13 placent toutes les deux le banc à deux mètres du mur sud. Nous n'avons pas encore mesuré la fiabilité avec laquelle il retrouve des passages dans les documents."
+      "h": "5546102365b8",
+      "t": "Ouvrir une citation met en surbrillance le passage source à côté de la réponse, afin que vous puissiez le vérifier directement. Nous n’avons pas mesuré la fiabilité avec laquelle il retrouve des passages dans de grands ensembles de documents."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,20 +645,20 @@
       "t": "Qu’est-ce qui traverse depuis ChatGPT ?"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "609e7a39a5ce",
-      "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
+      "h": "d8ed59171280",
+      "t": "**Nos discussions d’exemple ChatGPT ont conservé leurs titres, les libellés des interlocuteurs et l’ordre des messages.**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "acb204847c7a",
-      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Lors d’un essai distinct, les deux conversations importées étaient toujours là après le rechargement de la page."
+      "h": "701b611f49fc",
+      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Les discussions importées sont restées dans notre barre latérale après un rechargement."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
       "t": "Open WebUI affiche « Successfully imported 3 chats. » au-dessus du bouton Importer"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
-      "h": "9c390b68ea2c",
-      "t": "un import distinct de trois discussions"
+      "h": "c701624ee98e",
+      "t": "importer des discussions exportées"
     },
     "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
       "h": "3f394ed4f161",
@@ -715,22 +715,6 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**La recherche peut manquer des passages dans de longs fichiers.** Envoyer le document entier demande d’activer Preload files, et tout le texte doit toujours tenir dans la mémoire du modèle."
-    },
-    "rev:open-webui:story:models-and-tools.clip.alt": {
-      "h": "0f83bd1a4204",
-      "t": "L’écran d’accueil du chat Open WebUI 0.14.3 affiche le sélecteur de modèle llama3.2:3b où taper /model ouvre la liste des modèles, sélectionner qwen2.5:7b met à jour le sélecteur dans le même chat, puis resélectionner llama3.2:3b restaure le modèle d’origine"
-    },
-    "rev:open-webui:story:bring-chats.clip.alt": {
-      "h": "0dca92dfbfa4",
-      "t": "L’écran d’accueil Open WebUI où le chemin Settings, Data Controls, Import Chats importe trois conversations ChatGPT synthétiques, ouvre Garden watering schedule, puis supprimer les conversations importées ramène à l’accueil propre"
-    },
-    "rev:open-webui:story:documents.clip.alt": {
-      "h": "1b42d9af5ef7",
-      "t": "L’écran d’accueil Open WebUI où joindre le fichier synthétique garden-handbook.md et taper When should I water the tomatoes? ouvre le panneau d’aperçu du document rendu à côté du composeur, puis retirer le fichier et effacer la saisie restaure l’accueil propre"
-    },
-    "rev:open-webui:story:another-try.clip.alt": {
-      "h": "703199df5f40",
-      "t": "L’écran d’accueil Open WebUI 0.14.3 avec le modèle synthétique Garden Guide où demander When should I water the tomatoes? obtient une première réponse, Regenerate ouvre Suggest a change et Try Again produit une deuxième réponse en 2/2 avec des flèches Previous et Next, revenir affiche 1/2, puis supprimer la conversation ramène à l’accueil propre"
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",

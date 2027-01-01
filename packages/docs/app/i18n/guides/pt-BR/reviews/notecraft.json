@@ -49,12 +49,12 @@
       "t": "**Experimente o próprio aplicativo de desktop do NoteCraft se você costuma digitar e quer arquivos locais.** Não conseguimos exportar um caderno do NoteCraft no Agent-Native, então mantenha os originais do OneNote.\n\nO NoteCraft ignora seções protegidas por senha e datas das páginas, e não encontramos uma forma de enviar de volta um caderno editável.\n\n**Continue usando o OneNote se você faz anotações em slides ou edita em conjunto.** Um sublinhado que se desloca duas linhas pode mudar o sentido de uma anotação."
     },
     "rev:notecraft:feedback": {
-      "h": "8f336d9b5598",
-      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native, o Send Page não conseguiu exportar nosso bloco de notas, e o aplicativo não tem gravação de áudio nem bloqueio de seção.\n\nExcluímos relatos de bugs da contagem de feedback porque as pessoas geralmente enviam um quando algo dá errado."
+      "h": "a1dc7426aad0",
+      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native, o Send Page não conseguiu exportar blocos de notas, e o aplicativo não tem gravação de áudio nem bloqueio de seção.\n\nExcluímos relatos de bugs da contagem de feedback porque as pessoas geralmente enviam um quando algo dá errado."
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Testamos a transferência de cinco blocos de anotações do OneNote e verificamos o que aconteceu com as imagens, a escrita à mão e as datas das páginas."
+      "h": "712aa68185f2",
+      "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Veja o que sobrevive a uma migração do OneNote e onde marcações de caneta e exportações ainda falham."
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "Em um teste separado, verificamos o texto que o importador de linha de comando do NoteCraft 0.0.44 extraiu no Linux de nove seções .one e um pacote de caderno .onepkg em coleções de teste publicadas. Todos os dez passaram. Não enviamos cópias de volta ao OneNote."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "Em uma verificação separada no Mac, dois dos cinco cadernos de curso continham mais de 1.000 imagens cada. Verificamos o posicionamento da caneta em duas páginas de um caderno."
+      "h": "c845e52ddd17",
+      "t": "Em uma verificação separada no Mac, o importador separado converteu 5 de 5 cadernos de curso e sinalizou imagens ou arquivos ausentes em dois de cinco cadernos (dois continham mais de 1.000 imagens cada). Verificamos o posicionamento da caneta em duas páginas de um caderno. Com o leitor de texto configurado separadamente, o NoteCraft 0.0.44 encontrou uma palavra que aparecia apenas em uma imagem depois de ler errado três versões anteriores da imagem. No NoteCraft 0.0.42 no Agent-Native em um Mac, Ink to Text fechou inesperadamente nas duas vezes."
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "O que esperar"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 de 5 convertidos"
+      "h": "edda5b02946e",
+      "t": "Convertido, confira a mídia"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "O importador Mac sinalizou **imagens ou arquivos faltando** em dois dos cinco cadernos, e marcas de caneta podem ficar cerca de duas linhas altas demais."
+      "h": "fb4a7230d9f1",
+      "t": "O importador para Mac converteu todos os cadernos que testamos, embora tenha sinalizado **imagens ou arquivos faltando** em alguns. Marcas de caneta podem ficar cerca de duas linhas altas demais."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "Posso colocar anotações ao lado de imagens?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
-      "t": "**Você pode mover um rótulo sem mover a imagem.** Isso deixa espaço para uma legenda sob uma impressão e um comentário ao lado de outra.\n\nNotas digitadas ficaram onde as colocamos, mesmo depois de uma reinicialização."
+      "h": "e8c7ff29ce4e",
+      "t": "**Você pode mover um rótulo sem mover a imagem.** Isso deixa espaço para uma legenda sob uma impressão e um comentário ao lado de outra.\n\nNotas digitadas ficaram onde as colocamos após uma reinicialização."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -217,8 +217,8 @@
       "t": "Posso pesquisar entre páginas sem perder meu lugar?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**Os resultados da pesquisa permanecem ao lado da página aberta.** Você pode alternar entre as correspondências sem começar de novo.\n\nO NoteCraft 0.0.42 no Agent-Native não conseguiu ler o texto na nossa imagem porque os arquivos de que o leitor de texto precisa estavam faltando.\n\nCom o leitor de texto configurado separadamente, o NoteCraft 0.0.44 encontrou a nota certa a partir de uma palavra que aparecia apenas numa imagem. Ele leu mal três versões anteriores da imagem, então um resultado ausente não exclui uma correspondência."
+      "h": "6d7a05126f75",
+      "t": "**Os resultados da pesquisa permanecem ao lado da página aberta.** Você pode alternar entre as correspondências sem começar de novo.\n\nA versão no Agent-Native não consegue pesquisar texto dentro de imagens porque os arquivos do leitor de texto estão faltando.\n\nNo próprio app desktop do NoteCraft com o leitor de texto configurado separadamente, a busca em imagens pode encontrar palavras dentro de uma imagem, embora possa deixá-las passar quando o texto é difícil de ler. Um resultado ausente não exclui uma correspondência."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "NoteCraft em Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "O NoteCraft 0.0.42 no Agent-Native não conseguiu importar arquivos nos nossos Macs. O seletor de arquivos nunca abriu. A ferramenta de importação separada para Mac do NoteCraft converteu todos os cinco cadernos, mas sinalizou imagens ou arquivos faltando em dois. Marcas de caneta podem ficar cerca de duas linhas altas demais."
+      "h": "9cf4e48d3edd",
+      "t": "O NoteCraft no Agent-Native não conseguiu importar arquivos porque o seletor de arquivos nunca abriu. A ferramenta de importação separada para Mac do NoteCraft converteu todos os cadernos que testamos, embora tenha sinalizado imagens ou arquivos faltando em alguns. Marcas de caneta podem ficar cerca de duas linhas altas demais."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "A exportação web do OneNote exige um bloco de notas pessoal no OneDrive. O aplicativo para desktop do próprio NoteCraft guarda as páginas em pastas, mas o Send Page não conseguiu exportar um bloco de notas no Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "Escolher Ink to Text fez o NoteCraft 0.0.42 no Agent-Native em um Mac fechar inesperadamente nas duas vezes. Nossos traços de caneta salvos sobreviveram, mas não viraram texto."
+      "h": "55c70b18ba07",
+      "t": "Escolher Ink to Text fez o NoteCraft no Agent-Native em um Mac fechar inesperadamente. Traços de caneta salvos sobreviveram, mas não viraram texto."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "O NoteCraft 0.0.42 no Agent-Native não conseguiu ler o texto na nossa imagem porque os arquivos de que seu leitor de texto precisa estavam faltando."
+      "h": "6aec8f68026a",
+      "t": "O NoteCraft no Agent-Native não consegue ler texto em imagens porque os arquivos do leitor de texto estão faltando."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**Mantenha o bloco de anotações original.** O importador separado do NoteCraft converte seções do OneNote, mas não encontramos nenhuma maneira de devolver um bloco de anotações editável."
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "No NoteCraft 0.0.42 no Agent-Native, nossas edições sobreviveram a uma reinicialização, mas o Page Versions listou apenas a página atual. Não conseguimos restaurar uma cópia anterior."
+      "h": "58368d93e65e",
+      "t": "No Agent-Native, as edições sobreviveram a uma reinicialização, mas o Page Versions listou apenas a página atual, então não conseguimos restaurar uma cópia anterior."
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",

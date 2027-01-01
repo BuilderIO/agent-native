@@ -21,18 +21,18 @@ export const vikunja: AppGuide = {
     intro:
       "Self-host **Vikunja** to share projects without paying per person. Todoist gives you more options for repeating tasks.",
     good: [
-      "**You can share with as many people as you like.** A project can go to a person, a team or anyone with the link, free on your own server; Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
+      "**You can share with as many people as you like.** A project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
       "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
       "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or date, labels and priority from the same line.",
     ],
     bad: [
-      "**Someone has to run it.** Host it yourself and you handle updates, backups and keeping it online; or pay Vikunja to host it, €4 a month for one person or €10 for a household of up to five.",
+      "**Someone has to run it.** Host it yourself and you handle updates, backups and keeping it online. Or pay Vikunja to host it, €4 a month for one person or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version and the iPhone app isn’t out yet, so if your to-do list lives on your phone, stay with Todoist.",
-      "**Repeating dates have limits and can vanish on CSV import.** Vikunja can’t repeat on a rule like the first Tuesday of the month, and our CSV import dropped “every Friday” with no date, no repeat and no warning.",
+      "**Repeating dates have limits and can vanish on CSV import.** Vikunja can’t repeat on a rule like the first Tuesday of the month, and a Todoist CSV import can drop rules like “every Friday” with no date, no repeat and no warning.",
     ],
   },
   edition:
-    "Tested December 2026 in a browser on a Mac on a self-hosted Vikunja 2.9.1 instance with local fictional accounts, including sharing a project with a second local user and creating a read-only share link.",
+    "Reviewed December 2026 · Self-hosted web app (also available as hosted service, desktop apps and Android test version)",
   choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
@@ -61,7 +61,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Don’t rely on a CSV import for due dates.** No date typed into Todoist arrived right, and priorities were reversed. Part of the loss comes from Todoist’s export, which leaves out the next date of a repeating task. “Every Friday” lost both the date and the repeat. Task titles did come through in all 10 templates we opened, which had no dates.",
+        "**Don’t rely on a CSV import for due dates.** None of the Todoist due dates came through right, and priorities were reversed. Part of the loss comes from Todoist’s export, which leaves out the next date of a repeating task, so rules like “every Friday” lose both date and repeat. Plain task titles without dates came through intact.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -79,12 +79,12 @@ export const vikunja: AppGuide = {
           app: "CSV in Todoist’s layout",
           cells: [
             { status: "partial", text: "Due dates lost or wrong" },
-            "In a separate two-row sample, choosing the title and due-date columns and leaving priority blank preserved both task names. @Rooms stayed in the title, and **“every Friday” lost both the date and the repeat**.",
+            "Matching the title and due-date columns and leaving priority blank keeps task names, though labels can stay inside the title and **rules like “every Friday” lose both date and repeat**.",
           ],
         },
       ],
     },
-    body: "**Seven tasks became eleven rows** when we imported a Todoist CSV. Even after we matched the columns, the subtask lost its link to its parent.",
+    body: "**A Todoist CSV import can split tasks into extra rows and unlink subtasks from their parents.** Plan to clean up imported lists by hand.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
@@ -93,7 +93,7 @@ export const vikunja: AppGuide = {
   takeaway:
     "**Choose Vikunja if you share projects and someone can run a server, or you’ll pay €10 a month to share with your household on its hosting.** Stay with Todoist if you live on your phone, rely on dates like “every third Friday”, or want to start free with nothing to set up.",
   feedback:
-    "We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with throwaway accounts and made-up tasks, including sharing a project with a second local account and creating a share link. We tried a two-row sample and a CSV exported from Todoist. We used the maker’s documentation for direct import, paid hosting, email reminders and mobile apps.",
+    "We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with throwaway accounts (alex and sam) and made-up tasks (a Neighborhood Tool Library project), including sharing a project with a second local account and creating a read-only share link. We tried a two-row sample (where @Rooms stayed in the title and “every Friday” lost both date and repeat), a CSV exported from Todoist (where seven tasks became eleven rows and a subtask lost its parent link), and 10 dateless templates (all 10 kept their task titles). We used the maker’s documentation for direct import, paid hosting, email reminders and mobile apps.",
   original: "todoist",
   studies: {},
   stories: [
@@ -112,7 +112,6 @@ export const vikunja: AppGuide = {
         },
       ],
       credit: [
-        "Self-hosted Vikunja 2.9.1 on a Mac with local fictional accounts (alex and sam) on a synthetic Neighborhood Tool Library project.",
         {
           text: "How sharing works",
           href: "https://vikunja.io/help/sharing-and-teams",
@@ -132,7 +131,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "timeline-in-vikunja",
       heading: "Can Vikunja show my tasks on a timeline?",
-      body: "**Every project includes a free timeline.** One click switches between the timeline, list, board and table.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Edit a task’s dates to move its bar. Dragging the bar didn’t change the dates in the free self-hosted version we tried.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
+      body: "**Every project includes a free timeline.** One click switches between the timeline, list, board and table.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Edit a task’s dates to move its bar, because dragging the bar didn’t change dates in the free self-hosted version.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
       images: [
         {
           label: "Vikunja, an exhibition on a timeline",
@@ -209,7 +208,7 @@ export const vikunja: AppGuide = {
   questions: [
     [
       "Is Vikunja free?",
-      "Yes, on your own server, for any number of people. Hosting is €4 a month for one person or €10 for a household of up to five (€40 or €99 a year); teams pay €5 per person monthly (€50 a year), VAT included.",
+      "Yes, on your own server, for any number of people. Hosting is €4 a month for one person or €10 for a household of up to five (€40 or €99 a year). Teams pay €5 per person monthly (€50 a year), VAT included.",
       "Vikunja’s prices",
       "https://vikunja.io/pricing/",
     ],
@@ -227,7 +226,7 @@ export const vikunja: AppGuide = {
     ],
     [
       "Does Vikunja have a time tracker?",
-      "**Only for its private testers.** The timer sits in Pro, a paid add-on for self-hosters that isn’t on sale yet; you can join the waiting list instead.",
+      "**Only for its private testers.** The timer sits in Pro, a paid add-on for self-hosters that isn’t on sale yet. You can join the waiting list instead.",
       "Vikunja Pro",
       "https://vikunja.io/pro/",
     ],
@@ -287,6 +286,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Vikunja imported our Todoist CSV but got no due date right and reversed priorities.",
+      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. CSV imports from Todoist can lose due dates and reverse priorities.",
   },
 };

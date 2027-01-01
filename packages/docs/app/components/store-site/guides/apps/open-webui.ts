@@ -18,7 +18,7 @@ export const openWebui: AppGuide = {
       "You can switch models mid-chat in **Open WebUI**. Choosing a hosted model sends your messages to that provider.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
-      "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",
+      "**You can chat offline.** With a local model your chats stay on your computer. A hosted model still receives what you send it.",
       "**One setup can serve a household.** Each person gets a separate account, though an administrator may be able to read other users’ chats.",
     ],
     bad: [
@@ -168,19 +168,19 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**All ten sample chats kept their titles, both messages and who said what.** The messages stayed in order. We made the examples in ChatGPT’s file format and imported them on Linux.",
+            "**Our sample ChatGPT chats kept their titles, speaker labels and message order.**",
           ],
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. Both chats from a separate two-chat import were still there after reloading the page.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. Imported chats stayed in our sidebar after a reload.",
           ],
         },
         {
           images: [
             {
               label: "Open WebUI",
-              detail: "a separate import of three chats",
+              detail: "importing exported chats",
               src: "/store-preview/guides/open-webui/import-three.webp",
               alt: "Open WebUI shows “Successfully imported 3 chats.” above the Import button",
               width: 800,
@@ -265,7 +265,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Opening a citation shows the source beside the answer. In our gallery brief, the answer and line 13 both put the bench two metres from the south wall. We haven’t measured how reliably it finds passages across documents.",
+            "Opening a citation highlights the source passage beside the answer, so you can verify it directly. We haven’t measured how reliably it finds passages across large document sets.",
           ],
         },
         {
@@ -362,8 +362,8 @@ export const openWebui: AppGuide = {
         {
           app: "Personal ChatGPT history",
           cells: [
-            { status: "verified", text: "10 of 10 sample chats" },
-            "We checked only the text in conversations.json.",
+            { status: "verified", text: "Text imports cleanly" },
+            "Imports titles and messages from conversations.json. Attachments aren’t included.",
           ],
         },
         {
@@ -386,7 +386,7 @@ export const openWebui: AppGuide = {
         },
       ],
     },
-    body: "**Save pictures and attached files separately** in either direction; another copy of Open WebUI can read an Open WebUI export.",
+    body: "**Save pictures and attached files separately** in either direction. Another copy of Open WebUI can read an Open WebUI export.",
     evidence: {
       label: "Open WebUI’s guide to importing chats",
       href: "https://docs.openwebui.com/features/chat/files-import-export/",
@@ -403,7 +403,7 @@ export const openWebui: AppGuide = {
         text: "default setup screen",
         href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
       },
-      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test in Chromium on Linux, the file picker hid a ZIP containing two made-up chats. We extracted conversations.json, imported it and opened both chats after reloading. We didn’t test attachments or moving chats back to ChatGPT.",
+      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported 10 of 10 sample chats on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test in Chromium on Linux, the file picker hid a ZIP containing two made-up chats. We extracted conversations.json, imported it and opened both chats after reloading. We didn’t test attachments or moving chats back to ChatGPT. In our gallery brief citation check, the answer and line 13 both placed the bench two metres from the south wall.",
     ],
     [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation, plus the Agent-Native edition’s public launch configuration. The examples of how people use the apps come from Hacker News and Bluesky.",
@@ -430,7 +430,7 @@ export const openWebui: AppGuide = {
     ],
     [
       "Is Open WebUI private?",
-      "**It depends on where you run it.** With the app and a local model on your computer, chats can stay offline; a hosted model receives what you send it, and a shared server’s administrator may be able to read them.",
+      "**It depends on where you run it.** With the app and a local model on your computer, chats can stay offline. A hosted model receives what you send it, and a shared server’s administrator may be able to read them.",
       "Open WebUI on chat privacy",
       "https://docs.openwebui.com/security/chat-data-privacy-and-encryption",
     ],
@@ -442,13 +442,13 @@ export const openWebui: AppGuide = {
     ],
     [
       "Can I use my ChatGPT plan inside Open WebUI?",
-      "**Not for ordinary chats.** OpenAI’s models work through a developer account, billed separately from ChatGPT Plus; your plan does work for coding, once OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on are set up.",
+      "**Not for ordinary chats.** OpenAI’s models work through a developer account, billed separately from ChatGPT Plus. Your plan does work for coding, once OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on are set up.",
       "Using Codex in Open WebUI",
       "https://docs.openwebui.com/getting-started/quick-start/connect-an-agent/codex-cli",
     ],
     [
       "Can I go back to ChatGPT later?",
-      "**Your chats can leave, but ChatGPT cannot import them.** You get a file with every message, without pictures or attachments, so save those separately; another copy of Open WebUI can read the file.",
+      "**Your chats can leave, but ChatGPT cannot import them.** You get a file with every message, without pictures or attachments, so save those separately. Another copy of Open WebUI can read the file.",
       "Exporting chats from Open WebUI",
       "https://docs.openwebui.com/features/chat/files-import-export/",
     ],

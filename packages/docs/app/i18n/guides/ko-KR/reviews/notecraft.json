@@ -49,12 +49,12 @@
       "t": "**주로 글을 입력하고 로컬 파일을 원한다면 NoteCraft 자체 데스크톱 앱을 사용해 보세요.** Agent-Native에서 NoteCraft 노트를 내보낼 수 없었으므로 OneNote 원본을 보관하세요.\n\nNoteCraft는 암호로 보호된 섹션과 페이지 날짜를 가져오지 않으며, 편집 가능한 노트를 다시 보내는 방법도 찾지 못했습니다.\n\n**슬라이드에 주석을 달거나 함께 편집한다면 OneNote를 계속 사용하세요.** 밑줄이 두 줄 이동하면 메모의 의미가 달라질 수 있습니다."
     },
     "rev:notecraft:feedback": {
-      "h": "8f336d9b5598",
+      "h": "a1dc7426aad0",
       "t": "NoteCraft의 기능 등급은 C입니다. Agent-Native에서 Send Page로 노트북을 내보내지 못했고, 앱에는 오디오 녹음과 섹션 잠금 기능이 없습니다.\n\n문제가 생겼을 때 주로 버그 보고서를 제출하므로, 피드백 집계에서는 버그 보고서를 제외합니다."
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "NoteCraft 데스크톱 앱은 일반 폴더에 노트를 저장합니다. OneNote 노트북 5개를 옮겨 보고 그림, 손글씨, 페이지 날짜가 어떻게 되는지 확인했습니다."
+      "h": "712aa68185f2",
+      "t": "NoteCraft 데스크톱 앱은 일반 폴더에 노트를 저장합니다. OneNote에서 옮길 때 무엇이 살아남고, 펜 자국과 내보내기가 어디에서 여전히 깨지는지 확인해 보세요."
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "별도 테스트로 Linux에서 NoteCraft 0.0.44의 명령줄 가져오기 도구가 공개 테스트 모음에 있는 .one 섹션 9개와 .onepkg 전자필기장 패키지 1개에서 추출한 텍스트를 확인했습니다. 10개 모두 통과했습니다. 사본을 OneNote로 다시 보내지는 않았습니다."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "별도의 Mac 점검에서는 수업용 전자필기장 5개 중 2개에 각각 1,000장 이상의 이미지가 들어 있었습니다. 한 전자필기장의 두 페이지에서 펜 위치를 확인했습니다."
+      "h": "c845e52ddd17",
+      "t": "별도의 Mac 점검에서는 별도 가져오기 도구가 수업용 전자필기장 5개 중 5개를 변환했고, 5개 중 2개에서 누락된 사진이나 파일을 표시했습니다(2개에는 각각 1,000장 이상의 이미지가 들어 있었음). 한 전자필기장의 두 페이지에서 펜 위치를 확인했습니다. 텍스트 리더를 별도로 설정한 상태에서는 NoteCraft 0.0.44가 이전 세 버전의 이미지를 잘못 읽은 뒤 사진에만 등장한 단어를 찾아냈습니다. Mac의 Agent-Native에 있는 NoteCraft 0.0.42에서는 Ink to Text가 두 번 모두 충돌했습니다."
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "예상되는 내용"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5개 중 5개 변환"
+      "h": "edda5b02946e",
+      "t": "변환됨, 미디어 확인 필요"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "Mac 가져오기 도구는 노트북 다섯 개 중 두 개에서 **누락된 사진이나 파일**을 표시했고, 펜 자국은 약 두 줄 너무 높게 있을 수 있습니다."
+      "h": "fb4a7230d9f1",
+      "t": "Mac 가져오기 도구는 시도한 모든 노트북을 변환했지만, 일부에서 **누락된 사진이나 파일**을 표시했습니다. 펜 자국은 약 두 줄 너무 높게 놓일 수 있습니다."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,7 +181,7 @@
       "t": "이미지 옆에 메모를 놓을 수 있나요?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
+      "h": "e8c7ff29ce4e",
       "t": "**사진을 옮기지 않고 레이블을 옮길 수 있습니다.** 인쇄물 하나 아래에는 캡션을, 다른 하나 옆에는 코멘트를 둘 공간이 생깁니다.\n\n입력한 노트는 다시 시작한 뒤에도 저희가 둔 위치에 그대로 있었습니다."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
@@ -217,8 +217,8 @@
       "t": "자리에서 이탈하지 않고 페이지 전반을 검색할 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**검색 결과는 열린 페이지 옆에 그대로 남습니다.** 처음부터 다시 시작하지 않고 일치 항목 사이를 이동할 수 있습니다.\n\nAgent-Native의 NoteCraft 0.0.42는 텍스트 리더에 필요한 파일이 빠져 있어 그림 속 텍스트를 읽지 못했습니다.\n\n텍스트 리더를 별도로 설정한 뒤 NoteCraft 0.0.44는 그림에만 등장한 단어만으로 올바른 노트를 찾았습니다. 그림의 이전 세 버전을 잘못 읽었으므로 결과가 없다고 해서 일치 항목이 없는 것은 아닙니다."
+      "h": "6d7a05126f75",
+      "t": "**검색 결과는 열린 페이지 옆에 그대로 남습니다.** 처음부터 다시 시작하지 않고 일치 항목 사이를 이동할 수 있습니다.\n\nAgent-Native 버전은 텍스트 리더 파일이 빠져 있어 그림 속 텍스트를 검색할 수 없습니다.\n\n텍스트 리더를 별도로 설정한 NoteCraft 자체 데스크톱 앱에서는 그림 검색이 이미지 안의 단어를 찾을 수 있지만, 글자를 읽기 어려울 때는 놓칠 수 있습니다. 결과가 없다고 해서 일치 항목이 없는 것은 아닙니다."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "앱 및 모드의 NoteCraft"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "Agent-Native의 NoteCraft 0.0.42는 저희 Mac에서 파일을 가져올 수 없었습니다. 파일 선택기가 열리지 않았습니다. NoteCraft의 별도 Mac 가져오기 도구는 노트북 다섯 개 모두를 변환했지만 두 개에서 누락된 사진이나 파일을 표시했습니다. 펜 자국은 약 두 줄 너무 높게 있을 수 있습니다."
+      "h": "9cf4e48d3edd",
+      "t": "Agent-Native의 NoteCraft는 파일 선택기가 열리지 않아 파일을 가져올 수 없었습니다. NoteCraft의 별도 Mac 가져오기 도구는 시도한 모든 노트북을 변환했지만 일부에서 누락된 사진이나 파일을 표시했습니다. 펜 자국은 약 두 줄 너무 높게 놓일 수 있습니다."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "OneNote 웹 내보내기에는 개인 OneDrive 노트북이 필요합니다. NoteCraft 데스크톱 앱은 페이지를 폴더에 저장하지만, Agent-Native에서는 Send Page로 노트북을 내보내지 못했습니다."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
+      "h": "55c70b18ba07",
+      "t": "Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft가 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "Agent-Native의 NoteCraft 0.0.42에서는 텍스트 리더에 필요한 파일이 빠져 있어 사진 속 텍스트를 읽지 못했습니다."
+      "h": "6aec8f68026a",
+      "t": "Agent-Native의 NoteCraft에서는 텍스트 리더 파일이 빠져 있어 사진 속 텍스트를 읽지 못합니다."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**원본 노트북을 보관하세요.** NoteCraft의 별도 가져오기 도구로 OneNote 섹션을 변환할 수 있지만, 편집 가능한 노트북을 다시 보내는 방법은 찾지 못했습니다."
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "Agent-Native의 NoteCraft 0.0.42에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되었습니다. 이전 사본은 복원할 수 없었습니다."
+      "h": "58368d93e65e",
+      "t": "Agent-Native에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되어 이전 사본을 복원할 수 없었습니다."
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",

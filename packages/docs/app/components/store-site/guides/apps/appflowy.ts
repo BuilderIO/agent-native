@@ -49,11 +49,11 @@ export const appflowy: AppGuide = {
       "**You can save pages as PDF, HTML or Markdown and tables as CSV.** The Export Markdown mod saves a folder of pages at once, but keep separate copies of attachments, chats and databases.",
     ],
     bad: [
-      "**Check dates and pictures after importing.** CSV dates can shift a day early, and pictures stored beside Markdown pages didn’t load until we gave each file’s full path.",
-      "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
+      "**Check dates and pictures after importing.** CSV dates can shift a day early, and pictures stored beside Markdown pages can fail to load unless each file has its full path.",
+      "**Pages lost their formatting on the way back to Notion.** None of the pages we exported kept their layout in Notion, and headings, quotes and tables turned into plain text with visible formatting marks.",
       "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline.",
       "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace.",
-      "**Long pages may not import at all.** AppFlowy can reject a long Markdown page: a 1.4 MB guide got “This request isn’t valid.” Splitting that guide into three smaller files let it import.",
+      "**Long pages may not import at all.** AppFlowy can reject a large Markdown file with “This request isn’t valid.” Split long files into smaller ones if an import fails.",
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
@@ -76,22 +76,22 @@ export const appflowy: AppGuide = {
         {
           app: "Markdown pages (local)",
           cells: [
-            { status: "partial", text: "Opens; images missing" },
-            "**Give each picture its full file path.** Local pictures can stay on “Loading image…” until you do (ours did).",
+            { status: "partial", text: "Opens, images missing" },
+            "**Give each picture its full file path.** Local pictures can stay stuck on “Loading image…” until you do.",
           ],
         },
         {
           app: "CSV tables (local)",
           cells: [
-            { status: "partial", text: "Imports; dates shifted" },
-            "Imported dates can land a day early on US Pacific time: **March 4 became March 3** in our files. Formulas arrive as results, so you’ll need to rebuild them.",
+            { status: "partial", text: "Imports, dates shifted" },
+            "Imported dates can land a day early on US Pacific time. Formulas arrive as results, so you’ll need to rebuild them.",
           ],
         },
         {
           app: "Markdown ZIP back to Notion",
           cells: [
-            { status: "missing", text: "0 of 12 looked right" },
-            "All 12 pages kept our edits, but Notion showed ##, > and | in place of subheadings, quotes and tables.",
+            { status: "missing", text: "None kept layout" },
+            "Every page kept its text edits, but Notion showed ##, > and | in place of subheadings, quotes and tables.",
           ],
         },
         {
@@ -107,7 +107,7 @@ export const appflowy: AppGuide = {
         },
       ],
       caption:
-        "We used AppFlowy 0.15.3 on a Mac without an account. The 12 pages we sent back to Notion contained no pictures. The Compatibility grade covers opening ten other pages from a published Notion handbook export. All ten showed the expected text at the start and end.",
+        "The Compatibility grade covers opening Notion Markdown exports in AppFlowy, not sending pages back to Notion.",
     },
     body: "**For a local copy, export Markdown and CSV from Notion**, unzip the download and import the pages and tables separately. Dates that shifted a day early stayed shifted even after exporting the table again.",
     evidence: {
@@ -116,7 +116,7 @@ export const appflowy: AppGuide = {
     },
   },
   takeaway:
-    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** You can start offline without an account.\n\nImported CSV dates shifted a day early on US Pacific time, local pictures needed full file paths, and none of our 12 pages kept their formatting on the way back to Notion.\n\nStay with Notion if your team already shares databases and sets permissions page by page.",
+    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** You can start offline without an account.\n\nImported CSV dates can shift a day early on US Pacific time, local pictures need full file paths, and none of the pages we sent back to Notion kept their formatting.\n\nStay with Notion if your team already shares databases and sets permissions page by page.",
   original: "notion",
   studies: {},
   stories: [
@@ -124,7 +124,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will AppFlowy keep my dates and pictures when I import notes?",
-      body: "With our computer on US Pacific time, **dates in the imported CSV moved back one day.** Exporting the table again kept the wrong dates.\n\nAppFlowy showed “Loading image…” in place of a picture stored beside a Markdown page. Our pictures needed full file paths to load.",
+      body: "On US Pacific time, **imported CSV dates can shift a day early.** Exporting the table again keeps the wrong dates.\n\nLocal pictures stored beside a Markdown page can stall on “Loading image…” until you give each picture its full file path.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -142,7 +142,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "What changes when I move pages back to Notion?",
-      body: "**All 12 pages kept our edits, but none kept their formatting.** When we imported the Markdown ZIP files into Notion, some subheadings appeared as plain text with ## in front.\n\nWe didn’t try importing the unpacked files separately. For a copy to read, save a page as PDF or HTML and a table as PDF or CSV.\n\nMarkdown exports put pictures in a companion folder. The Export Markdown mod saves a workspace as nested folders but skips attachments, chats and databases.",
+      body: "**Pages keep their text edits on the way back to Notion, but none kept their formatting.** Importing AppFlowy’s Markdown ZIP into Notion can turn subheadings, quotes and tables into plain text with visible marks.\n\nFor a copy to read, save a page as PDF or HTML and a table as PDF or CSV. Markdown exports put pictures in a companion folder. The Export Markdown mod saves a workspace as nested folders but skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -192,7 +192,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy work without the internet?",
-      "Yes. Local pages work offline without an account; you only need a connection to sync or share them.",
+      "Yes. Local pages work offline without an account. You only need a connection to sync or share them.",
       "AppFlowy on GitHub",
       "https://github.com/AppFlowy-IO/AppFlowy",
     ],
@@ -204,7 +204,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. Our order total still updated when we changed the quantity after reopening AppFlowy. In another workspace, a linked order showed the product’s new name right away. The link still worked both ways after a restart.",
+      "Yes. In a local workspace, our formula kept recalculating and a two-way table link stayed synced across restarts.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
@@ -231,8 +231,7 @@ export const appflowy: AppGuide = {
     },
   ],
   notes: {
-    "format-pages":
-      "Both support headings, lists, checkboxes and pictures. The Notion pages we used included all four.",
+    "format-pages": "Both support headings, lists, checkboxes and pictures.",
     "page-access":
       "In AppFlowy’s cloud, sharing pages with other people needs Pro. Its free server allows it for up to three guests.",
     "own-server":
@@ -255,7 +254,7 @@ export const appflowy: AppGuide = {
       "AppFlowy added formulas in version 0.14.5 in September 2026. Its Markdown exports had almost no blank lines, and none of our 12 pages looked right back in Notion.",
     ],
     [
-      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. We quit and reopened the app three times. Each time, the formula still multiplied the quantity by the price. During a separate unexpected exit, we lost one edit. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
+      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. On US Pacific time, March 4 became March 3 in our imported CSV files, and local images stayed on “Loading image…” until given full file paths. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. We quit and reopened the app three times. Each time, the formula still multiplied the quantity by the price. During a separate unexpected exit, we lost one edit. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
     ],
     [
       "For the Compatibility grade, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. We used Text & Markdown in AppFlowy 0.15.3 on an offline Mac. We checked each title and compared the beginning and end of each page with the original text. We didn’t import a ZIP or a whole workspace. The titles included file IDs. We didn’t score layout, links, pictures or databases.",

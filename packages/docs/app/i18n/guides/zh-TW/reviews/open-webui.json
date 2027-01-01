@@ -65,8 +65,8 @@
       "t": "**你可以在聊天中途切換模型。**使用 /model 指令即可更換接下來回答的模型，不必另開新對話。"
     },
     "rev:open-webui:v.good[1]": {
-      "h": "a004f43bdc6a",
-      "t": "**您可以離線聊天。** 使用本機模型時，聊天內容會留在您的電腦上；使用代管模型時，您傳送的內容仍會送到該模型。"
+      "h": "f8f993aff9b2",
+      "t": "**您可以離線聊天。**使用本機模型時，聊天內容會留在您的電腦上。代管模型仍會收到您傳送的內容。"
     },
     "rev:open-webui:v.good[2]": {
       "h": "eb93c04330e0",
@@ -93,8 +93,8 @@
       "t": "預設設定畫面"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "d96279b468c7",
-      "t": "會要求第一位使用者建立管理員帳號。我們在離線 Linux 伺服器上建立了一個。我們用 OpenAI Cookbook 的食譜資料製作了 10 則各含兩則訊息的對話，並以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上匯入了全部 10 則。我們核對了儲存的標題、每則對話的兩則訊息、發言者與順序。在 Linux 上的 Chromium 進行的另一項測試中，檔案選擇器隱藏了一個包含兩則虛構對話的 ZIP 檔案。我們解壓縮出 conversations.json 並匯入，重新整理後兩則對話都能開啟。我們沒有測試附件，也沒有測試將對話移回 ChatGPT。"
+      "h": "7b1afbb6838e",
+      "t": "會要求第一位使用者建立管理員帳號。我們在離線 Linux 伺服器上建立了一個。我們用 OpenAI Cookbook 的食譜資料製作了 10 則各含兩則訊息的對話，並以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上匯入了 10 則範例對話中的 10 則。我們核對了儲存的標題、每則對話的兩則訊息、發言者與順序。在 Linux 上的 Chromium 進行的另一項測試中，檔案選擇器隱藏了一個包含兩則虛構對話的 ZIP 檔案。我們解壓縮出 conversations.json 並匯入，重新整理後兩則對話都能開啟。我們沒有測試附件，也沒有測試將對話移回 ChatGPT。在我們的美術館簡報引用檢查中，答案與第 13 行都將長椅標示在距離南牆兩公尺處。"
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -121,8 +121,8 @@
       "t": "可以把 ChatGPT 聊天記錄匯入 Open WebUI 嗎？"
     },
     "rev:open-webui:compat.body": {
-      "h": "63b3ad24c3fe",
-      "t": "**分別儲存圖片和附件**，無論是哪個方向；另一份 Open WebUI 也能讀取 Open WebUI 匯出檔。"
+      "h": "e4e531a0314d",
+      "t": "**無論匯入或匯出，都請分別儲存圖片與附件。**另一套 Open WebUI 也能讀取 Open WebUI 匯出檔。"
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -145,12 +145,12 @@
       "t": "注意事項"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "7e136b111e9e",
-      "t": "10 則範例對話，滿分 10 分"
+      "h": "9ccdea8e90ed",
+      "t": "文字可完整匯入"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "3ae98a566192",
-      "t": "我們只檢查了 conversations.json 裡的文字。"
+      "h": "4fa9961b87df",
+      "t": "會從 conversations.json 匯入標題與訊息。不包含附件。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -265,8 +265,8 @@
       "t": "Open WebUI 重視隱私嗎？"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "4ecc6e40d2e3",
-      "t": "**要看您在哪裡執行。** 如果您在自己的電腦上使用應用程式和本機模型，聊天內容可以留在離線環境；代管模型會收到您傳送的內容，而共用伺服器的管理員可能可以讀取聊天內容。"
+      "h": "ef09962e30d8",
+      "t": "**要看您在哪裡執行。**如果您在自己的電腦上使用應用程式與本機模型，聊天內容可以留在離線環境。代管模型會收到您傳送的內容，而共用伺服器的管理員也可能讀取到這些對話。"
     },
     "rev:open-webui:qa[1][2]": {
       "h": "0be522089fd6",
@@ -289,8 +289,8 @@
       "t": "可以在 Open WebUI 中使用 ChatGPT 方案嗎？"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "6d54104f60a8",
-      "t": "**一般聊天不行。** OpenAI 的模型必須透過開發者帳戶使用，費用與 ChatGPT Plus 分開計算；如果設定好 OpenAI 的 Codex 代理程式和 Open WebUI 的 Open Terminal 外掛程式，您的方案可用於程式設計。"
+      "h": "78594c239d0b",
+      "t": "**一般聊天不行。**OpenAI 的模型必須透過開發者帳戶使用，費用與 ChatGPT Plus 分開計算。但設定好 OpenAI 的 Codex 代理程式與 Open WebUI 的 Open Terminal 外掛程式後，您的方案就可用於程式設計。"
     },
     "rev:open-webui:qa[3][2]": {
       "h": "a5897d39b135",
@@ -301,8 +301,8 @@
       "t": "之後可以回到 ChatGPT 嗎？"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "17f0a0f51862",
-      "t": "**您可以匯出聊天內容，但 ChatGPT 無法匯入。** 您會取得包含所有訊息的檔案，但不含圖片或附件，因此請另外儲存這些內容；另一套 Open WebUI 也能讀取該檔案。"
+      "h": "782c67054a78",
+      "t": "**您可以匯出聊天內容，但 ChatGPT 無法匯入。**您會取得包含所有訊息的檔案，但不含圖片或附件，因此請另外儲存這些內容。另一套 Open WebUI 也能讀取該檔案。"
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "788726ec0b8d",
-      "t": "點開引用後，會在答案旁邊顯示來源。在我們的美術館簡報中，答案與第 13 行都寫明長椅距離南牆兩公尺。我們尚未測量它在不同文件之間擷取段落的可靠程度。"
+      "h": "5546102365b8",
+      "t": "點開引用會在答案旁邊醒目標示來源段落，讓您可直接查證。我們尚未測量它在大型文件集中擷取段落的可靠程度。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,20 +645,20 @@
       "t": "從 ChatGPT 搬過來時，哪些內容會一起過來？"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "609e7a39a5ce",
-      "t": "**十份範例聊天記錄全都保留了標題、兩則訊息和發言者身分。**訊息順序也維持不變。我們用 ChatGPT 的檔案格式建立範例，並在 Linux 上匯入。"
+      "h": "d8ed59171280",
+      "t": "**我們的範例 ChatGPT 對話保留了標題、發言者標籤與訊息順序。**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "acb204847c7a",
-      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在另一次測試中，重新載入頁面後，匯入的兩段對話都還在。"
+      "h": "701b611f49fc",
+      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。重新載入頁面後，匯入的對話仍留在側邊欄中。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
       "t": "Open WebUI 在 Import 按鈕上方顯示 “Successfully imported 3 chats.”"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
-      "h": "9c390b68ea2c",
-      "t": "另一次匯入了三則聊天記錄的情形"
+      "h": "c701624ee98e",
+      "t": "匯入已匯出的對話"
     },
     "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
       "h": "3f394ed4f161",
@@ -715,22 +715,6 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**搜尋可能會漏掉長檔案中的段落。**傳送整份文件需要啟用「預載檔案」，而全文仍必須塞得進模型的記憶範圍。"
-    },
-    "rev:open-webui:story:models-and-tools.clip.alt": {
-      "h": "0f83bd1a4204",
-      "t": "Open WebUI 0.14.3 聊天首頁顯示 llama3.2:3b 模型選擇器，輸入 /model 會開啟模型清單，選擇 qwen2.5:7b 會在同一個聊天中更新選擇器，然後再次選擇 llama3.2:3b 即恢復原始模型"
-    },
-    "rev:open-webui:story:bring-chats.clip.alt": {
-      "h": "0dca92dfbfa4",
-      "t": "Open WebUI 首頁透過 Settings、Data Controls、Import Chats 路徑匯入三段合成的 ChatGPT 對話，開啟 Garden watering schedule，然後刪除匯入的對話即回到乾淨的首頁"
-    },
-    "rev:open-webui:story:documents.clip.alt": {
-      "h": "1b42d9af5ef7",
-      "t": "Open WebUI 首頁中附加合成檔案 garden-handbook.md 並輸入 When should I water the tomatoes? 會在編輯器旁開啟已渲染的文件預覽窗格，然後移除檔案並清除輸入即回到乾淨的首頁"
-    },
-    "rev:open-webui:story:another-try.clip.alt": {
-      "h": "703199df5f40",
-      "t": "Open WebUI 0.14.3 首頁裡有合成的 Garden Guide 模型，問 When should I water the tomatoes? 會得到第一個回覆，Regenerate 開啟 Suggest a change，Try Again 產生帶 Previous 和 Next 箭頭的 2/2 第二個回覆，切回顯示 1/2，然後刪除對話即回到乾淨的首頁"
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",

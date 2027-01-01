@@ -65,7 +65,7 @@
       "t": "**채팅 중에도 모델을 바꿀 수 있습니다.** /model 명령어를 사용하면 새 대화를 시작하지 않고 다음 답변을 생성할 모델을 바꿀 수 있습니다."
     },
     "rev:open-webui:v.good[1]": {
-      "h": "a004f43bdc6a",
+      "h": "f8f993aff9b2",
       "t": "**오프라인으로 채팅할 수 있습니다.** 로컬 모델을 사용하면 채팅이 컴퓨터에 저장됩니다. 호스팅 모델은 사용자가 보낸 내용을 받습니다."
     },
     "rev:open-webui:v.good[2]": {
@@ -93,8 +93,8 @@
       "t": "기본 설정 화면"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "d96279b468c7",
-      "t": "은 첫 번째 사용자에게 관리자 계정 생성을 요청합니다. 저희는 오프라인 Linux 서버에서 계정을 만들었습니다. OpenAI Cookbook의 레시피 데이터로 메시지 2개짜리 대화 10개를 만들어 ChatGPT의 conversations.json 형식으로 저장했습니다. Open WebUI 0.14.3은 Linux에서 10개를 모두 가져왔습니다. 저장된 제목, 각 대화의 두 메시지, 화자, 순서를 확인했습니다. Linux의 Chromium에서 진행한 별도 테스트에서는 파일 선택기가 가상의 대화 2개가 담긴 ZIP을 숨겼습니다. conversations.json을 추출해 가져온 뒤 새로고침 후 두 대화를 모두 열었습니다. 첨부 파일이나 대화를 ChatGPT로 다시 옮기는 작업은 테스트하지 않았습니다."
+      "h": "7b1afbb6838e",
+      "t": "은 첫 번째 사용자에게 관리자 계정 생성을 요청합니다. 저희는 오프라인 Linux 서버에서 계정을 만들었습니다. OpenAI Cookbook의 레시피 데이터로 메시지 2개짜리 대화 10개를 만들어 ChatGPT의 conversations.json 형식으로 저장했습니다. Open WebUI 0.14.3은 Linux에서 샘플 채팅 10개 중 10개를 가져왔습니다. 저장된 제목, 각 대화의 두 메시지, 화자, 순서를 확인했습니다. Linux의 Chromium에서 진행한 별도 테스트에서는 파일 선택기가 가상의 대화 2개가 담긴 ZIP을 숨겼습니다. conversations.json을 추출해 가져온 뒤 새로고침 후 두 대화를 모두 열었습니다. 첨부 파일이나 대화를 ChatGPT로 다시 옮기는 작업은 테스트하지 않았습니다. 갤러리 브리프 인용 확인에서는 답변과 13번 줄 모두 벤치를 남쪽 벽에서 2미터 떨어진 곳에 배치했습니다."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -121,8 +121,8 @@
       "t": "ChatGPT 기록을 Open WebUI로 가져올 수 있나요?"
     },
     "rev:open-webui:compat.body": {
-      "h": "63b3ad24c3fe",
-      "t": "**그림과 첨부 파일은 어느 쪽이든 따로 저장하세요**. Open WebUI를 내보낸 파일은 다른 Open WebUI에서도 읽을 수 있습니다."
+      "h": "e4e531a0314d",
+      "t": "**그림과 첨부 파일은 어느 쪽이든 따로 저장하세요.** 다른 Open WebUI 사본에서도 Open WebUI 내보내기 파일을 읽을 수 있습니다."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -145,12 +145,12 @@
       "t": "예상되는 결과"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "7e136b111e9e",
-      "t": "샘플 채팅 10개 중 10개"
+      "h": "9ccdea8e90ed",
+      "t": "텍스트를 깔끔하게 가져옴"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "3ae98a566192",
-      "t": "conversations.json의 텍스트만 확인했습니다."
+      "h": "4fa9961b87df",
+      "t": "conversations.json에서 제목과 메시지를 가져옵니다. 첨부 파일은 포함되지 않습니다."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -265,7 +265,7 @@
       "t": "Open WebUI는 비공개인가요?"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "4ecc6e40d2e3",
+      "h": "ef09962e30d8",
       "t": "**어디에서 실행하느냐에 따라 다릅니다.** 컴퓨터에서 앱과 로컬 모델을 사용하면 채팅을 오프라인으로 유지할 수 있습니다. 호스팅 모델은 사용자가 보낸 내용을 받으며, 공유 서버의 관리자가 채팅을 읽을 수도 있습니다."
     },
     "rev:open-webui:qa[1][2]": {
@@ -289,7 +289,7 @@
       "t": "Open WebUI에서 ChatGPT 요금제를 사용할 수 있나요?"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "6d54104f60a8",
+      "h": "78594c239d0b",
       "t": "**일반 채팅에는 사용할 수 없습니다.** OpenAI 모델을 사용하려면 개발자 계정이 필요하며, ChatGPT Plus와 별도로 요금이 청구됩니다. 코딩에는 요금제를 사용할 수 있지만, OpenAI의 Codex 에이전트와 Open WebUI의 Open Terminal 애드온을 설정해야 합니다."
     },
     "rev:open-webui:qa[3][2]": {
@@ -301,7 +301,7 @@
       "t": "나중에 ChatGPT로 돌아갈 수 있나요?"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "17f0a0f51862",
+      "h": "782c67054a78",
       "t": "**채팅은 내보낼 수 있지만 ChatGPT에서는 가져올 수 없습니다.** 모든 메시지가 담긴 파일을 받을 수 있지만 사진이나 첨부 파일은 포함되지 않으므로 따로 저장하세요. 다른 Open WebUI 사본에서는 이 파일을 읽을 수 있습니다."
     },
     "rev:open-webui:qa[4][2]": {
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "788726ec0b8d",
-      "t": "인용을 열면 답변 옆에 출처가 표시됩니다. 갤러리 브리프에서 답변과 13번 줄 모두 벤치가 남쪽 벽에서 2미터 떨어져 있다고 합니다. 문서 전반에서 관련 구절을 얼마나 안정적으로 찾아내는지는 측정하지 않았습니다."
+      "h": "5546102365b8",
+      "t": "인용을 열면 답변 옆에 출처 구절이 강조 표시되어 직접 확인할 수 있습니다. 큰 문서 모음 전반에서 관련 구절을 얼마나 안정적으로 찾아내는지는 측정하지 않았습니다."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,20 +645,20 @@
       "t": "ChatGPT에서 무엇이 넘어오나요?"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "609e7a39a5ce",
-      "t": "**샘플 채팅 열 개 모두 제목, 메시지 두 개, 누가 무엇을 말했는지를 유지했습니다.** 메시지는 순서 그대로였습니다. 저희는 ChatGPT 파일 형식으로 예시를 만든 뒤 Linux에서 가져왔습니다."
+      "h": "d8ed59171280",
+      "t": "**샘플 ChatGPT 채팅들은 제목, 화자 표시, 메시지 순서를 모두 유지했습니다.**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "acb204847c7a",
-      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 별도 테스트에서 페이지를 새로고침한 뒤에도 가져온 대화 두 개가 모두 남아 있었습니다."
+      "h": "701b611f49fc",
+      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 새로고침한 뒤에도 가져온 채팅이 사이드바에 남아 있었습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
       "t": "Open WebUI에서 가져오기 버튼 위에 “Successfully imported 3 chats.”가 표시됩니다"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
-      "h": "9c390b68ea2c",
-      "t": "채팅 세 개를 별도로 가져온 것"
+      "h": "c701624ee98e",
+      "t": "내보낸 채팅 가져오기"
     },
     "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
       "h": "3f394ed4f161",
@@ -715,22 +715,6 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**검색이 긴 파일의 구절을 놓칠 수 있습니다.** 문서 전체를 보내려면 Preload files를 켜야 하며, 전체 텍스트가 여전히 모델의 메모리에 들어가야 합니다."
-    },
-    "rev:open-webui:story:models-and-tools.clip.alt": {
-      "h": "0f83bd1a4204",
-      "t": "Open WebUI 0.14.3 채팅 홈에 llama3.2:3b 모델 선택기가 표시되며, /model을 입력하면 모델 목록이 열리고, qwen2.5:7b를 선택하면 같은 채팅에서 선택기가 업데이트되며, llama3.2:3b를 다시 선택하면 원래 모델로 복원됩니다"
-    },
-    "rev:open-webui:story:bring-chats.clip.alt": {
-      "h": "0dca92dfbfa4",
-      "t": "Settings, Data Controls, Import Chats 경로로 합성 ChatGPT 대화 세 개를 가져오고 Garden watering schedule을 열었다가 가져온 채팅을 삭제하면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
-    },
-    "rev:open-webui:story:documents.clip.alt": {
-      "h": "1b42d9af5ef7",
-      "t": "합성 파일 garden-handbook.md를 첨부하고 When should I water the tomatoes?를 입력하면 작성기 옆에 렌더링된 문서 미리보기 창이 열리고, 파일을 제거하고 입력을 지우면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
-    },
-    "rev:open-webui:story:another-try.clip.alt": {
-      "h": "703199df5f40",
-      "t": "합성 Garden Guide 모델이 있는 Open WebUI 0.14.3 홈에서 When should I water the tomatoes?라고 묻자 첫 답변이 나오고, Regenerate로 Suggest a change가 열리며 Try Again이 Previous와 Next 화살표와 함께 2/2의 두 번째 답변을 만들며, 되돌아가면 1/2가 나타나고, 채팅을 삭제하면 깨끗한 홈으로 돌아갑니다"
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
