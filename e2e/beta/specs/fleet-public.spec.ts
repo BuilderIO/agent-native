@@ -7,6 +7,7 @@ import {
   settleAuthGate,
 } from "../lib/app";
 import {
+  authOriginFor,
   originFor,
   productionHostFor,
   selectedSites,
@@ -361,10 +362,12 @@ for (const site of sites) {
         `${site.host} settled on ${gate.url} for an anonymous request to ${settingsPath} with no sign-in surface`,
       ).toBe(true);
 
+      const expectedAuthOrigin = authOriginFor(site);
+      // oracle-change: apps backed by a separate API server sign in on that server's origin and return via /_agent-native/auth/ui-return
       expect(
         new URL(gate.url).origin,
-        `${site.host} bounced an anonymous visitor off its own origin to ${gate.url}`,
-      ).toBe(origin);
+        `${site.host} bounced an anonymous visitor off its expected auth origin (${expectedAuthOrigin}) to ${gate.url}`,
+      ).toBe(expectedAuthOrigin);
 
       const settled = page.url();
       await page.waitForTimeout(2_500);

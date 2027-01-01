@@ -13,6 +13,7 @@ export interface BetaSite {
   id: string;
   siteId: string;
   host: string;
+  apiOrigin?: string;
   redirectsTo?: string;
   e2e?: boolean;
 }
@@ -49,6 +50,7 @@ function readSites(): BetaSite[] {
       id: site.id,
       siteId: site.siteId,
       host: site.host,
+      apiOrigin: site.apiOrigin,
       redirectsTo: site.redirectsTo,
       e2e: site.e2e,
     };
@@ -140,6 +142,11 @@ function disposableChatSite(): BetaSite | undefined {
 export function originFor(site: BetaSite | string): string {
   const host = typeof site === "string" ? siteById(site).host : site.host;
   return `https://${host}`;
+}
+
+export function authOriginFor(site: BetaSite | string): string {
+  const resolved = typeof site === "string" ? siteById(site) : site;
+  return resolved.apiOrigin ?? originFor(resolved);
 }
 
 export function authenticatedEntryPath(site: BetaSite | string): string {
