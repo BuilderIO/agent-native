@@ -4872,7 +4872,7 @@ const enUS = {
     drawioTimed:
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
     noteAudioMacs:
-      "Audition, Audacity and SoundCraft were each timed on a separate Mac of the same model, so their speed grades may change.",
+      "Audition, Audacity and SoundCraft each ran on a separate Mac of the same model, so their speed grades may change.",
     noteHalfSizeRecordings:
       "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
     noteDictationRecheck:

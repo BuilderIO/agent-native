@@ -730,7 +730,7 @@ export const retimings = {
   audio: {
     apps: ["Adobe Audition", "Audacity", "SoundCraft"],
     textKey: "speed.noteAudioMacs",
-    note: "Audition, Audacity and SoundCraft were each timed on a separate Mac of the same model, so their speed grades may change.",
+    note: "Audition, Audacity and SoundCraft each ran on a separate Mac of the same model, so their speed grades may change.",
   },
   halfSize: {
     apps: ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"],
