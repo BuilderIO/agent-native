@@ -7,6 +7,7 @@ import {
   resolveAppRole,
 } from "../org/app-roles.js";
 import { validateFederatedOrganizationMembershipForCurrentRequest } from "../org/federation.js";
+import { isMissingOrganizationTableError } from "../org/membership.js";
 import { workspaceAccessCache } from "../org/request-org-cache.js";
 import {
   implicitServiceOrgRole,
@@ -132,42 +133,83 @@ async function verifyOrgMembership(
   }
 
   const normalizedEmail = target.userEmail.trim().toLowerCase();
-  const existingWorkspaceMember = await workspaceAccessCache<{
-    role?: unknown;
-  } | null>().get(`member:${target.orgId}:${normalizedEmail}`);
+  type CachedOrgMember = {
+    role: string;
+    identityAuthority?: string | null;
+    identityId?: string | null;
+  };
   const memberRow =
-    existingWorkspaceMember !== undefined
-      ? existingWorkspaceMember
-      : await workspaceAccessCache<{ role: string } | null>().getOrLoad(
-          `org-member:${target.orgId}\0${normalizedEmail}`,
-          async () => {
-            const { rows } = await getDbExec().execute({
-              sql: `SELECT role FROM org_members
-                    WHERE org_id = ? AND LOWER(email) = LOWER(?)
-                      AND federation_removal_pending_at IS NULL
-                    LIMIT 1`,
-              args: [target.orgId, target.userEmail],
-            });
-            const row = rows[0] as { role?: unknown } | undefined;
-            return row ? { role: String(row.role ?? "member") } : null;
-          },
-          { cacheIf: (member) => member !== null },
-        );
+    await workspaceAccessCache<CachedOrgMember | null>().getOrLoad(
+      `member:${target.orgId}:${normalizedEmail}`,
+      async () => {
+        let rows: Record<string, unknown>[];
+        try {
+          ({ rows } = await getDbExec().execute({
+            sql: `SELECT m.role,
+                       o.identity_authority AS "identityAuthority",
+                       o.identity_id AS "identityId"
+                FROM org_members m
+                LEFT JOIN organizations o ON o.id = m.org_id
+                WHERE m.org_id = ? AND LOWER(m.email) = LOWER(?)
+                  AND m.federation_removal_pending_at IS NULL
+                LIMIT 1`,
+            args: [target.orgId, target.userEmail],
+          }));
+        } catch (error) {
+          if (!isMissingOrganizationTableError(error)) throw error;
+          ({ rows } = await getDbExec().execute({
+            sql: `SELECT role FROM org_members
+                WHERE org_id = ? AND LOWER(email) = LOWER(?)
+                  AND federation_removal_pending_at IS NULL
+                LIMIT 1`,
+            args: [target.orgId, target.userEmail],
+          }));
+        }
+        const row = rows[0] as
+          | {
+              role?: unknown;
+              identityAuthority?: unknown;
+              identityId?: unknown;
+            }
+          | undefined;
+        if (!row) return null;
+        return {
+          role: String(row.role ?? "member"),
+          identityAuthority:
+            typeof row.identityAuthority === "string" &&
+            row.identityAuthority.trim()
+              ? row.identityAuthority.trim()
+              : null,
+          identityId:
+            typeof row.identityId === "string" && row.identityId.trim()
+              ? row.identityId.trim()
+              : null,
+        };
+      },
+      { cacheIf: (member) => member !== null },
+    );
   if (!memberRow) {
     return { isMember: false, effectiveRole: null };
   }
 
-  const federated =
-    await validateFederatedOrganizationMembershipForCurrentRequest({
-      orgId: target.orgId,
-      email: target.userEmail,
-    });
-  if (!federated.active) {
-    return { isMember: false, effectiveRole: null };
+  const isFederatedOrg = Boolean(
+    memberRow.identityAuthority || memberRow.identityId,
+  );
+  let resolvedRole = memberRow.role;
+  if (isFederatedOrg) {
+    const federated =
+      await validateFederatedOrganizationMembershipForCurrentRequest({
+        orgId: target.orgId,
+        email: target.userEmail,
+      });
+    if (!federated.active) {
+      return { isMember: false, effectiveRole: null };
+    }
+    resolvedRole = federated.role;
   }
 
   const effectiveRole = effectiveOrgMemberRole(
-    federated.role,
+    resolvedRole,
     target.orgId,
     target.userEmail,
   );

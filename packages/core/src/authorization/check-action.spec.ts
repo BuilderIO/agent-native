@@ -145,7 +145,15 @@ describe("checkAction", () => {
       approver: "org_admin",
     });
 
-    mocks.dbExecute.mockResolvedValueOnce({ rows: [{ role: "admin" }] });
+    mocks.dbExecute.mockResolvedValueOnce({
+      rows: [
+        {
+          role: "admin",
+          identityAuthority: "https://hub.example.test",
+          identityId: "org_hub",
+        },
+      ],
+    });
     mocks.validateFederated.mockResolvedValueOnce({
       active: false,
       role: null,
@@ -646,6 +654,7 @@ describe("checkAction", () => {
       ),
     ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
     expect(mocks.dbExecute).toHaveBeenCalledTimes(2);
+    expect(mocks.validateFederated).not.toHaveBeenCalled();
 
     await expect(
       checkAction(
@@ -660,5 +669,29 @@ describe("checkAction", () => {
       ),
     ).resolves.toMatchObject({ allowed: true, provider: "postgres-openfga" });
     expect(mocks.dbExecute).toHaveBeenCalledTimes(2);
+    expect(mocks.validateFederated).not.toHaveBeenCalled();
+  });
+
+  it("falls back to org_members when the organizations table does not exist", async () => {
+    mocks.dbExecute
+      .mockRejectedValueOnce(
+        Object.assign(new Error('relation "organizations" does not exist'), {
+          code: "42P01",
+        }),
+      )
+      .mockResolvedValueOnce({ rows: [{ role: "member" }] });
+
+    await expect(
+      checkAction(
+        { scope: "org" },
+        {},
+        {
+          caller: "frontend",
+          userEmail: "standalone@acme.com",
+          orgId: "standalone",
+        },
+      ),
+    ).resolves.toMatchObject({ allowed: true });
+    expect(mocks.validateFederated).not.toHaveBeenCalled();
   });
 });
