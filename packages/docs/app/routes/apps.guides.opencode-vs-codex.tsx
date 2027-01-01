@@ -4,7 +4,7 @@ import { data, useLoaderData } from "react-router";
 import { openCodeVsCodex } from "../components/store-site/guides/versus/opencode-vs-codex";
 import {
   timeWidth,
-  timingColor,
+  timingColors,
 } from "../components/store-site/store-editor-timing";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { StoreVersus } from "../components/store-site/store-versus";
@@ -46,6 +46,7 @@ const sameModel = [
     ],
   },
 ];
+const barColor = timingColors(["OpenCode", "Codex"]);
 const benchmarkRows = [
   ["Codex", "GPT-6.2 Sol", "59.28%", "$1.61", "17m 51s"],
   ["OpenCode", "GPT-6.2 Sol", "60.62%", "$3.18", "25m 49s"],
@@ -111,10 +112,7 @@ export function HarnessBenchmark() {
                   <span>{app}</span>
                   <span className="block h-2 rounded-sm bg-[var(--b-border-subtle)]">
                     <span
-                      className={
-                        "block h-full rounded-sm " +
-                        timingColor(["OpenCode", "Codex"], app)
-                      }
+                      className={"block h-full rounded-sm " + barColor(app)}
                       style={{
                         width: timeWidth(
                           runs.map((run) => run.value),

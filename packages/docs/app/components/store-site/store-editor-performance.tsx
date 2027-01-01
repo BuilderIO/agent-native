@@ -9,7 +9,7 @@ import {
   TimeBar,
   TimingChart,
   timeWidth,
-  timingColor,
+  timingColors,
 } from "./store-editor-timing";
 import {
   gradedTasks,
@@ -84,6 +84,14 @@ export function EditorPerformance({
         String(extra.runs.map((r) => r.app)) === String(text.chart ?? []),
     ) ?? trial;
   const chartNames = charted.runs.map((r) => r.app);
+  const allRows = [
+    trial,
+    ...extras.filter((t) => !gradedExtras.includes(t)),
+  ].flatMap(rowsFor);
+  const color = timingColors(
+    chartNames,
+    [...allRows, ...gradedExtras.flatMap(rowsFor)].flatMap((row) => row.names),
+  );
   const graded = gradedTasks(
     chartNames,
     charted,
@@ -144,10 +152,7 @@ export function EditorPerformance({
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {chartNames.map((name) => (
           <li key={name} className="flex items-center gap-2">
-            <span
-              aria-hidden
-              className={"size-3 rounded-sm " + timingColor(chartNames, name)}
-            />
+            <span aria-hidden className={"size-3 rounded-sm " + color(name)} />
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
@@ -197,13 +202,19 @@ export function EditorPerformance({
                     task={rawLabel}
                     app={row.names[i] ?? ""}
                     time={times[i] ?? ""}
-                    color={timingColor(chartNames, row.names.at(i) ?? "")}
+                    color={color(row.names.at(i) ?? "")}
                   >
+                    <span className="mb-1 flex flex-wrap justify-between gap-x-2 text-xs">
+                      <span className="text-[var(--b-text-secondary)]">
+                        {row.names[i]}
+                      </span>
+                      <span className="tabular-nums">{times[i]}</span>
+                    </span>
                     <span className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]">
                       <span
                         className={
                           "block h-full rounded-sm " +
-                          timingColor(chartNames, row.names.at(i) ?? "")
+                          color(row.names.at(i) ?? "")
                         }
                         style={{ width: timeWidth(row.values, value) }}
                       />
@@ -242,10 +253,8 @@ export function EditorPerformance({
         {timesNote && <div className="pt-4">{timesNote}</div>}
         <TimingChart
           names={names}
-          rows={[
-            trial,
-            ...extras.filter((t) => !gradedExtras.includes(t)),
-          ].flatMap(rowsFor)}
+          rows={allRows}
+          color={color}
           showAll
           taskLabels={taskLabels}
         />
@@ -276,6 +285,7 @@ export function EditorPerformance({
               <TimingChart
                 names={extraNames}
                 rows={rowsFor(extra)}
+                color={color}
                 showAll
                 taskLabels={taskLabels}
               />
