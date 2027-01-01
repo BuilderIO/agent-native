@@ -4,7 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { loadConfigFromFile } from "vite";
-import { assert, afterAll, beforeAll, describe, expect, it } from "vitest";
+import { assert, afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   ARTICLES_BASE,
@@ -21,7 +21,7 @@ import {
   socialCards,
 } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
-import { reviewFor } from "./components/store-site/guides";
+import { reviewFor, reviews } from "./components/store-site/guides";
 import { pictureCredit } from "./components/store-site/guides/picture-credits";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
@@ -815,6 +815,45 @@ describe("docs agent web generation", () => {
     const xml = buildSitemapXml([index.path]);
     expect(xml).toContain(`<loc>${SITE_URL}${index.path}</loc>`);
   });
+
+  it(
+    "lists and prerenders each translated review once, only with the Store on",
+    () => {
+      const expected = DOCS_LOCALES.filter((locale) => locale !== "en-US")
+        .flatMap((locale) =>
+          reviews.map((review) => sitePathForLocale(review.path, locale)),
+        )
+        .sort();
+      const translated = (paths: string[]) =>
+        paths
+          .filter((path) => /^\/[a-z]{2}-[a-z]{2}\/apps\/reviews\/./.test(path))
+          .sort();
+      const root = path.resolve(
+        path.dirname(fileURLToPath(import.meta.url)),
+        "..",
+      );
+      const listed = buildAgentWebPages(root);
+      expect(translated(listed.map((page) => page.path))).toEqual(expected);
+      const wanted = new Set(expected);
+      expect(
+        listed.filter((page) => wanted.has(page.path) && page.markdown),
+      ).toEqual([]);
+      if (
+        process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY !== "true"
+      )
+        expect(translated(buildPrerenderPaths())).toEqual(expected);
+      vi.stubEnv("VITE_STORE_SITE", "false");
+      try {
+        expect(
+          translated(buildAgentWebPages(root).map((page) => page.path)),
+        ).toEqual([]);
+        expect(translated(buildPrerenderPaths())).toEqual([]);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+    AGENT_WEB_GENERATION_TIMEOUT_MS,
+  );
 
   it(
     "prerenders every published canonical site content sitemap page",

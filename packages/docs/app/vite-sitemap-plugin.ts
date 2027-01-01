@@ -270,7 +270,7 @@ export function buildPrerenderPaths(): string[] {
   const draftSlugs = new Set(
     pages.filter((page) => page.draft).map((page) => page.docSlug),
   );
-  const paths = pages
+  return pages
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
@@ -286,19 +286,6 @@ export function buildPrerenderPaths(): string[] {
         ),
     )
     .map((page) => page.path);
-  if (
-    paths.includes("/apps/reviews/") &&
-    process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY !== "true"
-  ) {
-    for (const locale of DOCS_LOCALES) {
-      if (locale === DEFAULT_LOCALE) continue;
-      for (const review of reviews) {
-        if (localizedReviewCopy(locale, review))
-          paths.push(sitePathForLocale(review.path, locale));
-      }
-    }
-  }
-  return paths;
 }
 
 export function isRequestRenderedAppPath(pagePath: string): boolean {
@@ -743,7 +730,9 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
-    ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : [...benchmarkPages(), ...localizedReviewPages()]),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
@@ -868,6 +857,23 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+// Translated reviews have no Markdown copies.
+function localizedReviewPages() {
+  return DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+    (locale) =>
+      reviews.flatMap((review) => {
+        const copy = localizedReviewCopy(locale, review);
+        if (!copy) return [];
+        const { title, description } = copy.rev;
+        return {
+          path: sitePathForLocale(review.path, locale),
+          title,
+          description,
+        };
+      }),
+  );
 }
 
 function benchmarkPages() {
