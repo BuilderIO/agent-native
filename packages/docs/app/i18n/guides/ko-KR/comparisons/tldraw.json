@@ -225,8 +225,8 @@
       "t": "Excalidraw에서 보낸 PNG를 계속 편집할 수 있나요?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "84f326d80395",
-      "t": "**예, 내보낼 때 그림을 포함하면 계속 편집할 수 있습니다.** Linux의 자체 호스팅 웹 앱에서 Embed scene을 켜고 내보낸 PNG를 빈 Excalidraw 캔버스에 놓았을 때, 텍스트를 편집하고 사각형을 따로 옮길 수 있었습니다. Embed scene을 끄면 그림이 하나의 이미지로만 움직였습니다."
+      "h": "969aaaf72b73",
+      "t": "**예, 내보낼 때 Embed scene을 켜세요.** 그 PNG를 빈 Excalidraw 캔버스에 놓으면 하나의 이미지로 합쳐지지 않고 도형과 텍스트를 계속 편집할 수 있습니다."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -353,16 +353,16 @@
       "t": "도형 사라짐"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "7fde2178a9a5",
-      "t": "tldraw 보드를 붙여 넣으면 **일반 텍스트만 넘어옵니다**(붙여 넣은 보드 20개 중 도형을 유지한 것은 없었습니다). Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
+      "h": "d6883bca672f",
+      "t": "tldraw 보드를 붙여 넣으면 **일반 텍스트만 넘어옵니다.** 시도한 붙여넣기 보드 중 도형을 유지한 것은 없었으므로 Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "tldraw 파일을 열 수 없음"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "a90d9dc71baf",
-      "t": "AFFiNE의 Import 메뉴는 **tldraw를 명시하지 않으며**, .tldr 파일을 Markdown 가져오기에 넣어도 문서가 생기지 않았습니다."
+      "h": "857c5bd15caf",
+      "t": "AFFiNE의 Import 메뉴는 **tldraw를 나열하지 않으며**, Markdown 가져오기 기능은 .tldr 파일을 열지 못합니다."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -401,12 +401,12 @@
       "t": "**계정 없이 지금 바로 다른 사람들과 그림을 그리거나**, 자체 제품에 화이트보드를 추가하거나, 연필로 스케치한 듯한 느낌을 원한다면 Excalidraw로 전환하세요.\n\n**보드를 메모와 함께 보관하거나**, 최대 10명까지 무료로 사용할 수 있는 워크스페이스를 자체 서버에서 실행하려면 AFFiNE을 선택하세요. AI는 유료 추가 기능이며, 게스트가 그림을 그리려면 계정이 필요합니다.\n\n**보드를 페이지별로 나누거나**, 실시간 보기 전용 링크가 필요하거나, 기존 tldraw 보드를 계속 편집해야 한다면 tldraw를 계속 사용하세요. 무료라서 피할 요금도 없습니다."
     },
     "cmp:tldraw:method": {
-      "h": "9a9ec0a72c43",
-      "t": "tldraw에서 가져온 보드로 Excalidraw를 테스트했습니다. tldraw은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다. AFFiNE의 Import 목록에는 Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx, Snapshot이 있으며 tldraw 항목은 없습니다. 로컬 워크스페이스에서 .tldr 보드 파일을 Markdown 가져오기에 넣어 보니 “No file selected”라는 오류와 함께 새 문서가 만들어지지 않았습니다.\n\n2026년 12월 23일에 로그인 없이 브라우저에서 tldraw를 사용했습니다. 레이블이 붙은 상자 세 개를 SVG로 저장했습니다. 메뉴에서는 PNG도 제공했습니다.\n\nExcalidraw 0.18.1을 사용했습니다. Get이 기반으로 삼는 버전입니다. Excalidraw의 Open 명령은 시도한 원본 tldraw 보드를 거부해서, tldraw의 보드 20개를 복사해 Excalidraw에 붙여 넣었습니다. 공개된 다이어그램을 기반으로 tldraw에서 보드 20개를 직접 새로 만들었습니다. 보드 18번에서는 원본을 tldraw에서 만들 수 없어서 미리 골라 둔 예비 보드를 사용했습니다. 20개 모두 Excalidraw에 저장하고 다시 열었습니다. 19개는 tldraw에 다시 붙여 넣어 확인했습니다. 메뉴가 이 단계를 막은 보드 11번은 이미 Excalidraw에서 도형을 잃은 상태였습니다. Excalidraw는 tldraw 파일을 열 수 없습니다. Excalidraw의 Features 등급은 C에서 B로 올랐습니다. 댓글, 저장된 보드 목록, PDF 내보내기에 각각 0.5점을 주기 때문이며, 이 기능들은 제작사가 Plus에서 판매합니다. AI 그림 그리기는 만점에서 0.5점으로 내려갔습니다. 무료 버전에서는 하루에 요청 횟수가 10회로 제한되기 때문입니다. 무료 버전 자체는 바뀌지 않았습니다.\n\n인용은 원본 게시물로 연결됩니다. 가격, 라이선스 조건, 테스트하지 않은 기능(tldraw의 서식 텍스트 레이블과 라이선스 규칙 포함)은 각 제작사의 페이지와 문서를 따릅니다.\n\nAFFiNE 사진에 나온 보드는 Mac에서 AFFiNE 0.27.4로 만든 것만 만들었고, 화살표가 따라오는지 확인하기 위해 상자를 옮겨 봤습니다. AFFiNE에 대한 나머지 내용은 제작사의 문서, 코드, 가격 페이지, 이슈 트래커를 기준으로 했으며, 2026년 12월 24일에 확인했습니다."
+      "h": "1644f1714460",
+      "t": "tldraw에서 가져온 보드로 Excalidraw를 테스트했습니다. tldraw은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다. AFFiNE의 Import 목록에는 Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx, Snapshot이 있으며 tldraw 항목은 없습니다. 로컬 워크스페이스에서 .tldr 보드 파일을 Markdown 가져오기에 넣어 보니 “No file selected”라는 오류와 함께 새 문서가 만들어지지 않았습니다.\n\n2026년 12월 23일에 로그인 없이 브라우저에서 tldraw를 사용했습니다. 레이블이 붙은 상자 세 개를 SVG로 저장했습니다. 메뉴에서는 PNG도 제공했습니다.\n\nExcalidraw 0.18.1을 사용했습니다. Get이 기반으로 삼는 버전입니다. Excalidraw의 Open 명령은 시도한 원본 tldraw 보드를 거부해서, tldraw의 보드 20개를 복사해 Excalidraw에 붙여 넣었습니다. 공개된 다이어그램을 기반으로 tldraw에서 보드 20개를 직접 새로 만들었습니다. 보드 18번에서는 원본을 tldraw에서 만들 수 없어서 미리 골라 둔 예비 보드를 사용했습니다. 20개 모두 Excalidraw에 저장하고 다시 열었습니다. 19개는 tldraw에 다시 붙여 넣어 확인했습니다. 메뉴가 이 단계를 막은 보드 11번은 이미 Excalidraw에서 도형을 잃은 상태였습니다. Excalidraw는 tldraw 파일을 열 수 없습니다. 별도로, Linux의 자체 호스팅 Excalidraw에서 Embed scene을 켜면 내보낸 PNG를 빈 캔버스에 놓았을 때 텍스트와 사각형을 계속 편집할 수 있었고, Embed scene을 끄고 내보내면 그림이 하나의 평면 이미지로 움직였습니다. Excalidraw의 Features 등급은 C에서 B로 올랐습니다. 댓글, 저장된 보드 목록, PDF 내보내기에 각각 0.5점을 주기 때문이며, 이 기능들은 제작사가 Plus에서 판매합니다. AI 그림 그리기는 만점에서 0.5점으로 내려갔습니다. 무료 버전에서는 하루에 요청 횟수가 10회로 제한되기 때문입니다. 무료 버전 자체는 바뀌지 않았습니다.\n\n인용은 원본 게시물로 연결됩니다. 가격, 라이선스 조건, 테스트하지 않은 기능(tldraw의 서식 텍스트 레이블과 라이선스 규칙 포함)은 각 제작사의 페이지와 문서를 따릅니다.\n\nAFFiNE 사진에 나온 보드는 Mac에서 AFFiNE 0.27.4로 만든 것만 만들었고, 화살표가 따라오는지 확인하기 위해 상자를 옮겨 봤습니다. AFFiNE에 대한 나머지 내용은 제작사의 문서, 코드, 가격 페이지, 이슈 트래커를 기준으로 했으며, 2026년 12월 24일에 확인했습니다."
     },
     "cmp:tldraw:row:arrows.note": {
-      "h": "5461f54aa2b5",
-      "t": "tldraw 가이드는 도형에 화살표를 붙이는 법을 설명합니다. Excalidraw에서는 상자를 옮기면 화살표가 따라옵니다. AFFiNE에서는 화살표도 옮긴 상자를 따라왔습니다."
+      "h": "6c1df92768a9",
+      "t": "tldraw 가이드는 도형에 화살표를 붙이는 법을 설명합니다. Excalidraw와 AFFiNE에서는 상자를 옮겨도 화살표가 붙은 채로 유지됩니다."
     },
     "cmp:tldraw:row:sticky-notes.note": {
       "h": "36d39014d835",
@@ -723,6 +723,10 @@
     "alt:tldraw:orig.rev.bad[3]": {
       "h": "7cc62d31d043",
       "t": "**정해진 팔레트에서 고릅니다.** 도표에 회사 정확한 색상이 필요하다면 Excalidraw는 색상 코드를 입력하게 합니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.intro": {
+      "h": "fbf655560cb2",
+      "t": "Excalidraw는 바로 캔버스로 열리며 게스트가 링크를 통해 그릴 수 있어 **계정이 필요하지 않습니다**."
     }
   }
 }

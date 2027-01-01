@@ -149,8 +149,8 @@
       "t": "Ejecutamos el editor web de Graphviz Online (ecaf161a) localmente en Chrome 159 en un Mac. Su código envía el texto que introduces al analizador DOT. Introdujimos el texto completo de dos archivos .graffle públicos. Ambos dieron un error de sintaxis en la primera línea. Un diagrama DOT funcionó antes y después de cada intento. En esa misma copia del navegador sin conexión, recargar mientras se mostraba un error de sintaxis borró las ediciones sin guardar sin avisar; no probamos otros navegadores ni la edición para Mac de Agent-Native."
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "Comparamos ocho diseños con las mismas 18 ubicaciones y 51 rutas. Patchwork mostró las 18 ubicaciones, pero ninguna ruta. Los otros siete mostraron todas las rutas."
+      "h": "60e8a29d672b",
+      "t": "Comparamos ocho diseños con las mismas 18 ubicaciones y 51 rutas. Patchwork mostró las 18 ubicaciones, pero ninguna ruta. Los otros siete mostraron todas las rutas. Por separado, OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas."
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "Nuestro archivo DOT se importó"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "OmniGraffle indica que admite solo parte del lenguaje DOT. OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas."
+      "h": "c9ee280578b5",
+      "t": "OmniGraffle indica que admite solo parte del lenguaje DOT, aunque importó nuestro archivo DOT con sus etiquetas."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "Puedes cambiar entre diseños desde el menú Engine sin editar la lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**Patchwork conservó las 18 ciudades, pero perdió las 51 rutas.** Los otros siete diseños que probamos mostraron todas las conexiones."
+      "h": "f79d0f62e31e",
+      "t": "**Evita el diseño Patchwork si necesitas ver conexiones.** Colocó las formas pero omitió todas las flechas, mientras que los otros siete diseños las conservaron."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

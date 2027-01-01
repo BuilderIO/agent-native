@@ -93,12 +93,12 @@
       "t": "O OpenCode relata quatro testes aprovados à esquerda e mostra a mudança de quilômetros para milhas à direita"
     },
     "rev:opencode:perf": {
-      "h": "fe05b9af1f0c",
-      "t": "**O OpenCode pareceu mais lento que o Claude Code e o Codex CLI ao ler e editar muitos arquivos. As buscas ficaram próximas nos três.** Esses tempos deixam de fora o tempo de reflexão de um modelo real."
+      "h": "03a0f61bcfd3",
+      "t": "**O OpenCode levou mais tempo do que o Claude Code e o Codex CLI na leitura e edição de arquivos por script, enquanto as buscas ficaram próximas.** Essas medições rodam sem um modelo de IA, então tarefas reais ainda passam a maior parte do tempo esperando pelo modelo."
     },
     "rev:opencode:method[0][0]": {
-      "h": "25f02d7c3f2d",
-      "t": "Comparamos os recursos com a documentação dos dois desenvolvedores e o código público do OpenCode. As notas não medem qual aplicativo escreve código melhor."
+      "h": "094bd20aa853",
+      "t": "Comparamos os recursos com a documentação dos dois desenvolvedores e o código público do OpenCode. As notas não medem qual aplicativo escreve código melhor. Na nossa verificação de desfazer do OpenCode, o arquivo já estava gravado em disco quando o Review abriu, e após /undo o Review ainda exibiu o diff antigo enquanto git diff confirmou que o arquivo original havia sido restaurado."
     },
     "rev:opencode:method[1][0]": {
       "h": "30867665b5ce",
@@ -157,8 +157,8 @@
       "t": "O que você traz"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "9ddea9c39960",
-      "t": "**A documentação de instruções e skills do OpenCode** diz que o OpenCode padrão lê o CLAUDE.md quando não há AGENTS.md e descobre as .claude/skills globais e do projeto. A documentação do Claude Agent afirma que ele repassa o AGENTS.md e as skills do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
+      "h": "e67992bea498",
+      "t": "**O OpenCode padrão lê o CLAUDE.md quando não há AGENTS.md e encontra suas .claude/skills.** No modo Claude Agent, o OpenCode usa o AGENTS.md e sua própria configuração em vez de carregar os do Claude Code."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Ignora a configuração do Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "e67b5c733c98",
-      "t": "**A documentação do Claude Agent do OpenCode diz que ele executa o Claude Code após o login** usando o AGENTS.md, as skills, as ferramentas e as permissões do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
+      "h": "2de5ea2f9659",
+      "t": "**O Claude Agent entra com o seu plano do Claude e depois executa com o AGENTS.md, as skills, as ferramentas e as permissões do OpenCode.** As configurações próprias do Claude Code, o CLAUDE.md, os hooks, a memória e os servidores MCP não são carregados."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -333,8 +333,8 @@
       "t": "**Você pode comentar exatamente na linha que quer que o agente corrija.** Os dois fabricantes dizem que seus apps para desktop mostram os arquivos alterados ao lado da conversa e incluem um navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "0f211175e571",
-      "t": "**Faça um commit antes de uma alteração importante.** Quando abrimos o painel Review no OpenCode, o arquivo já tinha sido alterado no disco. Após /undo, o painel ainda mostrava a alteração, mas git diff confirmou que o arquivo original havia sido restaurado."
+      "h": "1a4e535fee46",
+      "t": "**Faça um commit do seu trabalho antes de uma alteração grande.** O OpenCode grava as edições no disco imediatamente, antes de você abrir o Review. Após /undo, o painel Review ainda pode mostrar o diff antigo mesmo depois de o arquivo ter sido revertido, então confira com git diff se algo parecer errado."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "Posso usar meu plano do Claude no OpenCode?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "49b080866fce",
-      "t": "**Sim, pelo modo Claude Agent**, depois de entrar no Claude Code. A documentação do OpenCode diz que o Claude Agent repassa o AGENTS.md, as skills, as ferramentas e as permissões do OpenCode, enquanto as configurações próprias do Claude Code, o CLAUDE.md, os hooks, as skills, a memória e os servidores MCP não são carregados."
+      "h": "f0bc1ea5fd9a",
+      "t": "**Sim, pelo modo Claude Agent** depois de entrar no Claude Code. A documentação do OpenCode diz que ele traz o seu plano do Claude usando o AGENTS.md e as permissões do OpenCode, deixando para trás as configurações próprias do Claude Code, o CLAUDE.md, os hooks, a memória e os servidores MCP."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

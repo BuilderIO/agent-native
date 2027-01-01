@@ -193,8 +193,8 @@
       "t": "**免费比较只到结构为止。** Community 可以列出 schema 差异。比较两张整表的数据需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**重命名不会更新已保存的 SQL。** DataGrip 会在重命名前列出使用该列的查询。在我们的 SQLite 测试中，DBeaver 26.3.1 没有显示这样的列表。"
+      "h": "500a77f0928f",
+      "t": "**重命名不会更新已保存的 SQL。** DataGrip 会在重命名前列出使用该列的查询。DBeaver 在 SQLite 上没有显示这样的列表，因此重命名列之前请先搜索你已保存的查询。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**导入 DataGrip 项目文件夹**，然后重新输入密码并重新配置 SSH 隧道。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "可打开 SQL 文件；不能导入连接"
+      "h": "d3db9c540089",
+      "t": "可打开 SQL 文件，不能导入连接"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -733,8 +733,8 @@
       "t": "DataGrip 和 DBeaver 都能导出表格或查询结果。DbGate 也导出 CSV 和 JSON。"
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip 会更新使用旧名称的地方，并先给你看列表。DBeaver 没有在单个已保存脚本中重命名别名的修复办法；这仍是一个开放请求。DbGate 能重命名列，但我们没有找到更新使用旧名称的已保存查询的方法。"
+      "h": "176f0b3c1671",
+      "t": "DataGrip 会更新使用旧名称的地方，并先给你看列表。DBeaver 没有在单个已保存脚本中重命名别名的修复办法，这仍是一个开放请求。DbGate 能重命名列，但我们没有找到更新使用旧名称的已保存查询的方法。"
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

@@ -93,12 +93,12 @@
       "t": "OpenCode 左側回報四項測試通過，右側顯示從公里改為英里的變更"
     },
     "rev:opencode:perf": {
-      "h": "fe05b9af1f0c",
-      "t": "**在讀取和編輯大量檔案方面，OpenCode 感覺比 Claude Code 和 Codex CLI 慢。搜尋在三款中則接近。** 這些時間不包括實際模型的思考時間。"
+      "h": "03a0f61bcfd3",
+      "t": "**OpenCode 在指令碼化的檔案讀取和編輯上比 Claude Code 和 Codex CLI 花費更長時間，而搜尋耗時接近。** 這些計時在沒有 AI 模型的情況下執行，因此實際任務仍主要是在等待模型。"
     },
     "rev:opencode:method[0][0]": {
-      "h": "25f02d7c3f2d",
-      "t": "我們根據兩家開發商的文件和 OpenCode 公開程式碼檢查功能。評分不代表哪款應用程式寫程式寫得比較好。"
+      "h": "094bd20aa853",
+      "t": "我們根據兩家開發商的文件和 OpenCode 公開程式碼檢查功能。評分不代表哪款應用程式寫程式寫得比較好。在我們的 OpenCode 復原檢查中，開啟 Review 時檔案已寫入磁碟，執行 /undo 後 Review 仍顯示舊的差異，而 git diff 確認原始檔案已還原。"
     },
     "rev:opencode:method[1][0]": {
       "h": "30867665b5ce",
@@ -157,8 +157,8 @@
       "t": "您帶來的設定"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "9ddea9c39960",
-      "t": "**OpenCode 的指令與技能文件**稱，標準 OpenCode 在沒有 AGENTS.md 時會讀取 CLAUDE.md，並發現全域性和專案的 .claude/skills。其 Claude Agent 文件說明，Claude Agent 會傳遞 OpenCode 的 AGENTS.md 和技能，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
+      "h": "e67992bea498",
+      "t": "**標準 OpenCode 在缺少 AGENTS.md 時會讀取 CLAUDE.md，並找到你的 .claude/skills。** 在 Claude Agent 模式下，OpenCode 使用 AGENTS.md 和它自己的設定，而不會載入 Claude Code 的配置。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "略過 Claude Code 設定"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "e67b5c733c98",
-      "t": "**OpenCode 的 Claude Agent 文件稱，它在登入後執行 Claude Code**，使用 OpenCode 的 AGENTS.md、技能、工具和許可權，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
+      "h": "2de5ea2f9659",
+      "t": "**Claude Agent 使用你的 Claude 方案登入，接著以 OpenCode 的 AGENTS.md、技能、工具和權限執行。** Claude Code 自己的設定、CLAUDE.md、hooks、記憶和 MCP 伺服器不會被載入。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -333,8 +333,8 @@
       "t": "**您可以針對想讓代理修正的確切程式行留言。**兩家業者都表示，他們的桌面應用程式會在聊天旁顯示已變更的檔案，並內建瀏覽器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "0f211175e571",
-      "t": "**大幅修改前，先提交目前的工作。** 測試 OpenCode 時，我們開啟 Review 面板，發現磁碟上的檔案已經變更。執行 /undo 後，Review 仍顯示修改內容，但用 git diff 檢查後確認檔案已復原。"
+      "h": "1a4e535fee46",
+      "t": "**大幅修改前，先提交目前的工作。** 在你開啟 Review 之前，OpenCode 就會立刻將修改寫入磁碟。執行 /undo 後，即使檔案已經還原，Review 面板仍可能顯示舊的差異，因此如果發現不對勁，請用 git diff 檢查。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "可以在 OpenCode 使用我的 Claude 方案嗎？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "49b080866fce",
-      "t": "**可以，通過 Claude Agent 模式**，需要先登入 Claude Code。OpenCode 的文件稱，Claude Agent 會傳遞 OpenCode 的 AGENTS.md、技能、工具和許可權，而 Claude Code 自己的設定、CLAUDE.md、鉤子、技能、記憶和 MCP 伺服器不會被載入。"
+      "h": "f0bc1ea5fd9a",
+      "t": "**可以，透過 Claude Agent 模式**，需要先登入 Claude Code。OpenCode 的文件稱，它會在沿用你的 Claude 方案時使用 OpenCode 的 AGENTS.md 和權限，而不會載入 Claude Code 自己的設定、CLAUDE.md、hooks、記憶和 MCP 伺服器。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

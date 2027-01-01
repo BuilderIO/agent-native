@@ -141,8 +141,8 @@
       "t": "無法開啟"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**一次將文字貼進一則備忘錄。**匯入工具只接受 Memos ZIP 檔，因此在 Linux 上拒絕了全部十個 Apple Notes Markdown 檔案。"
+      "h": "df47bc00da08",
+      "t": "**一次貼上一則備忘錄的文字。** 匯入工具只接受 Memos ZIP 檔，並拒絕了我們嘗試過的每一個匯出的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Memos 可以掃描紙本或記錄手寫內容嗎？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**若要在筆記內直接掃描與手寫，請使用 Apple Notes。** 在 Memos 網頁應用程式中，重新登入後我們仍可重新開啟草圖與標記過的圖片進行編輯。"
+      "h": "1735f89c2f9d",
+      "t": "**若要在筆記內直接掃描與手寫，請使用 Apple Notes。** 在網頁應用程式中，Memos 會開啟一個獨立的繪圖畫布，並在你回來時讓草圖與圖片標記保持可編輯狀態。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "管理 Memos 伺服器的人可以讀取伺服器上的私人筆記。"
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos 會開啟獨立畫布。重新登入後，我們的草圖和加在圖片上的標記依然保留。"
+      "h": "bee7fe44332a",
+      "t": "Memos 會開啟一個獨立的繪圖畫布，並在你回來時讓草圖與圖片標記保持可編輯狀態。"
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos 畫面顯示「Share this memo」對話框，蓋在虛構的「Weekend camping pack list」清單上，對話框裡有 Never、1 day、7 days 和 30 days 的有效期限選項，以及「Create new link」按鈕"
+      "h": "44732397120a",
+      "t": "Memos 畫面顯示「Share this memo」對話框，蓋在「Weekend camping pack list」清單上，對話框裡有 Never、1 day、7 days 和 30 days 的有效期限選項，以及「Create new link」按鈕"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

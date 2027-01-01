@@ -93,12 +93,12 @@
       "t": "左側に 4 件のテスト合格を報告し、右側にキロメートルからマイルへの変更を表示する OpenCode"
     },
     "rev:opencode:perf": {
-      "h": "fe05b9af1f0c",
-      "t": "**OpenCode は多数ファイルの読み取りと編集で Claude Code と Codex CLI より遅く感じられました。検索は 3 つすべてで近かったです。** これらの時間には実モデルの思考時間は含まれていません。"
+      "h": "03a0f61bcfd3",
+      "t": "**スクリプトによるファイル読み取りと編集では OpenCode は Claude Code と Codex CLI より時間がかかりましたが、検索は接戦でした。** これらの計測は AI モデルなしで実行されているため、実際のタスクでは依然として大半の時間がモデルの待機時間になります。"
     },
     "rev:opencode:method[0][0]": {
-      "h": "25f02d7c3f2d",
-      "t": "機能は両方の開発元のドキュメントと OpenCode の公開コードをもとに確認しました。評価は、どちらのアプリがより優れたコードを書くかを測るものではありません。"
+      "h": "094bd20aa853",
+      "t": "機能は両方の開発元のドキュメントと OpenCode の公開コードをもとに確認しました。評価は、どちらのアプリがより優れたコードを書くかを測るものではありません。OpenCode の undo 確認では、Review を開いた時点でファイルはすでにディスクに書き込まれており、/undo の後も Review には古い diff が表示されたままでしたが、git diff では元のファイルが復元されたことを確認できました。"
     },
     "rev:opencode:method[1][0]": {
       "h": "30867665b5ce",
@@ -157,8 +157,8 @@
       "t": "引き継がれるもの"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "9ddea9c39960",
-      "t": "**OpenCode の指示とスキルのドキュメント**によると、標準の OpenCode は AGENTS.md がないときに CLAUDE.md を読み、グローバルとプロジェクトの .claude/skills を見つけます。Claude Agent のドキュメントでは、Claude Agent が OpenCode の AGENTS.md とスキルを渡す一方、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれないと説明されています。"
+      "h": "e67992bea498",
+      "t": "**標準の OpenCode は AGENTS.md がないときに CLAUDE.md を読み、.claude/skills を見つけます。** Claude Agent モードでは、OpenCode は Claude Code の設定を読み込む代わりに AGENTS.md と独自の設定を使用します。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Claude Code の設定は引き継がれない"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "e67b5c733c98",
-      "t": "**OpenCode の Claude Agent のドキュメントによると、サインイン後に Claude Code を実行し、** OpenCode の AGENTS.md、スキル、ツール、権限を使います。一方、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれません。"
+      "h": "2de5ea2f9659",
+      "t": "**Claude Agent はあなたの Claude プランでサインインし、その後 OpenCode の AGENTS.md、スキル、ツール、権限で実行されます。** Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは読み込まれません。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -333,8 +333,8 @@
       "t": "**エージェントに修正してほしい行に直接コメントできます。** どちらのメーカーも、デスクトップアプリで変更ファイルがチャットの横に表示され、ブラウザも含まれるといっています。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "0f211175e571",
-      "t": "**大きな変更の前にコミットしておきましょう。** OpenCode で Review を開いた時点で、ディスク上のファイルはすでに書き換わっていました。/undo の後も Review には変更が表示されていましたが、git diff で元に戻ったことを確認できました。"
+      "h": "1a4e535fee46",
+      "t": "**大きな変更の前に作業をコミットしておきましょう。** OpenCode は Review を開く前に編集内容をすぐディスクに書き込みます。/undo の後、ファイルが元に戻っていても Review パネルには古い diff が表示されたままになることがあるため、おかしいと感じたら git diff を確認してください。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -421,8 +421,8 @@
       "t": "OpenCodeで自分のClaudeプランを使えますか？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "49b080866fce",
-      "t": "**はい、Claude Agent モードを使います。** 事前に Claude Code にサインインしておきます。OpenCode のドキュメントによると、Claude Agent は OpenCode の AGENTS.md、スキル、ツール、権限を渡し、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれません。"
+      "h": "f0bc1ea5fd9a",
+      "t": "**はい、Claude Code にサインインした後、Claude Agent モードを通じて利用できます**。OpenCode のドキュメントによると、OpenCode の AGENTS.md と権限を使って Claude プランを引き継ぎますが、Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは引き継ぎません。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

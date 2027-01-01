@@ -169,8 +169,8 @@
       "t": "**沒有繪圖比例，也不夠正式精緻。** 它沒有尺規或適用於平面圖的實際單位；一位使用者也提醒，手繪風格用在面向客戶的圖表上會顯得不夠專業。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d55917223d36",
-      "t": "**既有的 OmniGraffle 圖稿無法轉移。** Excalidraw 無法開啟 OmniGraffle 檔案，而且匯出的 SVG 可能以一張平面、無法編輯的圖片到達（我們的就是如此）。"
+      "h": "0e451374422b",
+      "t": "**既有的 OmniGraffle 圖稿無法轉移。** Excalidraw 無法開啟 OmniGraffle 檔案，而且匯出的 SVG 可能變成一張無法編輯的平面圖片。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -333,8 +333,8 @@
       "t": "我可以用試算表製作 Graphviz 地圖嗎？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
-      "h": "0d59b26f5963",
-      "t": "可以，試算表可以替您產生連線清單。用兩欄寫出相連地點的名稱，再用第三欄連接，例如 \"London\" -> \"Rome\"；外層加上 digraph { … }，就是可以貼到 Graphviz Online 的 DOT 地圖。"
+      "h": "a511db63f5e0",
+      "t": "可以，試算表可以替您產生連線清單。用兩欄寫出相連地點的名稱，再用第三欄連接，例如 \"London\" -> \"Rome\"。將這些行放進 digraph { … } 中，就能得到可以貼到 Graphviz Online 的 DOT 地圖。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
       "h": "1880457c0c6d",
@@ -377,8 +377,8 @@
       "t": "Excalidraw 的移轉工具方案"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
-      "t": "**如果圖還需要修改，就保留 OmniGraffle 檔案**；這次轉換應視為重新繪製。"
+      "h": "5f2da4fc1e99",
+      "t": "**如果圖還需要修改，就保留 OmniGraffle 檔案。** 把這次轉移視為重新繪製。"
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "a0714afa434c",
@@ -417,8 +417,8 @@
       "t": "僅接受 DOT 文字"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "e2b3aa70d4fd",
-      "t": "你無法在 Graphviz Online 中拖曳方框，因此要編輯 DOT 文字或切換版面配置。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤，不過它只讀取該語言的一部分。"
+      "h": "c485246a6d00",
+      "t": "你無法在 Graphviz Online 中拖曳方框，因此要編輯 DOT 文字或切換版面配置。OmniGraffle 匯入了我們的 DOT 檔案及其標籤，不過它只讀取該語言的一部分。"
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",
@@ -465,8 +465,8 @@
       "t": "**需要快速畫流程圖或粗略線框圖，或同事不全都使用 Mac 時，改用 Excalidraw。**\n\n**如果你主要是繪製關聯圖**，例如系統、路線或家族樹，而且不介意打字，可以改用 Graphviz Online。\n\n**如果你要按比例繪圖**，或需要精準安排不同圖層的位置，就繼續使用 OmniGraffle。這頁介紹的其他工具都比不上它在這方面的表現。"
     },
     "cmp:omnigraffle:method": {
-      "h": "a898deed3a7b",
-      "t": "OmniGraffle 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n在 Excalidraw 中，我們把 Mermaid 文字轉成三個方框和兩支箭頭。我們也試了兩個 OmniGraffle 檔案，以及一個由其他人用 OmniGraffle 製作並公開分享的 SVG。Excalidraw 無法開啟兩個檔案，而 SVG 則以一張扁平圖片的形式匯入。我們在 Mac 上用 Chrome 159 本機執行 Graphviz Online 網頁編輯器（ecaf161a）。它的程式碼會將你輸入的文字傳給 DOT 剖析器；我們也檢查了程式碼，確認 Share 會透過兩項外部連結縮短服務傳送圖表文字。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。Excalidraw 未測試的功能（包括圖形資料庫）資訊來自其文件和原始碼。OmniGraffle 的其他資訊來自其官方頁面和使用者。我們曾在未登入帳戶的情況下嘗試開啟一個 DOT 檔案，但無法開啟。圖片由 Omni Group 提供，展示製作者自己的圖表。OmniGraffle 是 Omni Group 的商標。路線圖取自 Postgres Professional 的 Airlines 示範資料庫。引文連結至原始貼文。"
+      "h": "4056051f5e0a",
+      "t": "OmniGraffle 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n在 Excalidraw 中，我們把 Mermaid 文字轉成三個方框和兩支箭頭。我們也試了兩個 OmniGraffle 檔案，以及一個由其他人用 OmniGraffle 製作並公開分享的 SVG。Excalidraw 無法開啟兩個檔案，而 SVG 則以一張扁平圖片的形式匯入。我們在 Mac 上用 Chrome 159 本機執行 Graphviz Online 網頁編輯器（ecaf161a）。它的程式碼會將你輸入的文字傳給 DOT 剖析器，我們也檢查了程式碼，確認 Share 會透過兩項外部連結縮短服務傳送圖表文字。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。另外，OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。Excalidraw 未測試的功能（包括圖形資料庫）資訊來自其文件和原始碼。OmniGraffle 的其他資訊來自其官方頁面和使用者。我們曾在未登入帳戶的情況下嘗試開啟一個 DOT 檔案，但無法開啟。圖片由 Omni Group 提供，展示製作者自己的圖表。OmniGraffle 是 Omni Group 的商標。路線圖取自 Postgres Professional 的 Airlines 示範資料庫。引文連結至原始貼文。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -701,8 +701,8 @@
       "t": "哪一款可以開啟 Visio 檔案？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "f5f38ce681f0",
-      "t": "**僅限 OmniGraffle，且需要 Pro。** Omni Group 將 Visio 匯入列為 Pro 功能；我們尚未在此測試 Visio 檔案。"
+      "h": "5aae3f7a99f5",
+      "t": "**僅限 OmniGraffle，且需要 Pro。** Omni Group 將 Visio 匯入列為 Pro 功能。我們尚未在此測試 Visio 檔案。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

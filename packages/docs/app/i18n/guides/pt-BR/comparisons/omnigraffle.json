@@ -169,8 +169,8 @@
       "t": "**Não há escala de desenho nem acabamento formal.** Você não tem réguas nem unidades reais para plantas, e uma pessoa alerta que o visual de esboço parece pouco profissional em diagramas voltados a clientes."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d55917223d36",
-      "t": "**Desenhos existentes do OmniGraffle não são transferidos.** O Excalidraw não consegue abrir arquivos OmniGraffle, e um SVG exportado pode chegar como uma imagem plana e não editável (o nosso chegou assim)."
+      "h": "0e451374422b",
+      "t": "**Desenhos existentes do OmniGraffle não são transferidos.** O Excalidraw não consegue abrir arquivos OmniGraffle, e um SVG exportado pode chegar como uma única imagem plana que você não pode editar."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -333,8 +333,8 @@
       "t": "Posso criar um mapa no Graphviz a partir de uma planilha?"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
-      "h": "0d59b26f5963",
-      "t": "Sim, uma planilha pode criar a lista de conexões para você. Duas colunas indicam os lugares conectados e uma terceira os une, como \"London\" -> \"Rome\"; entre digraph { … }, isso forma um mapa DOT que você pode colar no Graphviz Online."
+      "h": "a511db63f5e0",
+      "t": "Sim, uma planilha pode criar a lista de conexões para você. Duas colunas indicam os lugares conectados e uma terceira os une, como \"London\" -> \"Rome\". Envolva as linhas em digraph { … } para obter um mapa DOT que você pode colar no Graphviz Online."
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
       "h": "1880457c0c6d",
@@ -377,8 +377,8 @@
       "t": "Planos do Excalidraw para ferramentas de migração"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
-      "t": "**Mantenha o arquivo do OmniGraffle se o desenho ainda precisar de alterações**; considere a mudança uma nova criação do desenho."
+      "h": "5f2da4fc1e99",
+      "t": "**Mantenha o arquivo do OmniGraffle se o desenho ainda precisar de alterações.** Considere a mudança uma nova criação do desenho."
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "a0714afa434c",
@@ -417,8 +417,8 @@
       "t": "Aceita apenas texto DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "e2b3aa70d4fd",
-      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle 7.26.1 importou nosso arquivo DOT com seus rótulos, embora leia apenas parte da linguagem."
+      "h": "c485246a6d00",
+      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle importou nosso arquivo DOT com seus rótulos, embora leia apenas parte da linguagem."
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",
@@ -465,8 +465,8 @@
       "t": "**Mude para o Excalidraw para criar fluxogramas rápidos e wireframes preliminares**, ou se seus colegas não usam todos um Mac.\n\n**Mude para o Graphviz Online se você costuma mapear conexões**, como sistemas, rotas ou árvores genealógicas, e não se importa em digitar.\n\n**Continue com o OmniGraffle se você desenha em escala** ou precisa posicionar elementos com precisão em várias camadas. Nesta página, não há outra opção que faça isso tão bem."
     },
     "cmp:omnigraffle:method": {
-      "h": "a898deed3a7b",
-      "t": "O OmniGraffle é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nNo Excalidraw, transformamos texto Mermaid em três caixas e duas setas. Também testamos dois arquivos do OmniGraffle e um SVG que outras pessoas haviam criado no OmniGraffle e compartilhado publicamente. O Excalidraw rejeitou os dois arquivos, e o SVG apareceu como uma única imagem plana. Executamos o editor web do Graphviz Online (ecaf161a) localmente no Chrome 159 em um Mac. O código envia o texto digitado ao analisador DOT. Também conferimos o código para confirmar que o Share envia o texto do diagrama por dois serviços externos de encurtamento de links. Inserimos o texto completo de dois arquivos .graffle públicos. Ambos deram erro de sintaxe na primeira linha. Um diagrama DOT funcionou antes e depois de cada tentativa. As funções do Excalidraw que não testamos (incluindo bibliotecas de formas) foram verificadas na documentação e no código-fonte. Todo o restante sobre o OmniGraffle vem das páginas oficiais e de pessoas que o usam. Tentamos abrir um arquivo DOT nele sem uma conta, mas o arquivo não abriu. As imagens são cortesia do Omni Group e mostram diagramas criados pela própria empresa. OmniGraffle é uma marca comercial do Omni Group. As rotas vêm do banco de dados de demonstração Airlines, da Postgres Professional. As citações têm links para as publicações originais."
+      "h": "4056051f5e0a",
+      "t": "O OmniGraffle é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nNo Excalidraw, transformamos texto Mermaid em três caixas e duas setas. Também testamos dois arquivos do OmniGraffle e um SVG que outras pessoas haviam criado no OmniGraffle e compartilhado publicamente. O Excalidraw rejeitou os dois arquivos, e o SVG apareceu como uma única imagem plana. Executamos o editor web do Graphviz Online (ecaf161a) localmente no Chrome 159 em um Mac. O código envia o texto digitado ao analisador DOT. Também conferimos o código para confirmar que o Share envia o texto do diagrama por dois serviços externos de encurtamento de links. Inserimos o texto completo de dois arquivos .graffle públicos. Ambos deram erro de sintaxe na primeira linha. Um diagrama DOT funcionou antes e depois de cada tentativa. Separadamente, o OmniGraffle 7.26.1 importou nosso arquivo DOT com seus rótulos. As funções do Excalidraw que não testamos (incluindo bibliotecas de formas) foram verificadas na documentação e no código-fonte. Todo o restante sobre o OmniGraffle vem das páginas oficiais e de pessoas que o usam. Tentamos abrir um arquivo DOT nele sem uma conta, mas o arquivo não abriu. As imagens são cortesia do Omni Group e mostram diagramas criados pela própria empresa. OmniGraffle é uma marca comercial do Omni Group. As rotas vêm do banco de dados de demonstração Airlines, da Postgres Professional. As citações têm links para as publicações originais."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -701,8 +701,8 @@
       "t": "Qual deles abre arquivos do Visio?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "f5f38ce681f0",
-      "t": "**Somente o OmniGraffle, com o Pro.** A Omni Group lista a importação de Visio como um recurso Pro; não testamos um arquivo Visio aqui."
+      "h": "5aae3f7a99f5",
+      "t": "**Somente o OmniGraffle, com o Pro.** A Omni Group lista a importação de Visio como um recurso Pro. Não testamos um arquivo Visio aqui."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

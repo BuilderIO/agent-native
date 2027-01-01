@@ -149,8 +149,8 @@
       "t": "我们在 Mac 的 Chrome 159 里本地运行了 Graphviz Online 的网页编辑器（ecaf161a）。其代码把你输入的文本发送到 DOT 解析器。我们输入了两个公开 .graffle 文件的全文。两者第一行都报了语法错误。DOT 图在每次尝试前后都能正常工作。在同一个离线浏览器副本里，语法错误显示时重载会无警告擦除未保存的编辑；我们没有测试其他浏览器或 Agent-Native 的 Mac 版。"
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "我们使用相同的 18 个地点和 51 条路线比较了八种布局。Patchwork 显示了全部 18 个地点，但没有显示任何路线。其余七种布局都显示了所有路线。"
+      "h": "60e8a29d672b",
+      "t": "我们使用相同的 18 个地点和 51 条路线比较了八种布局。Patchwork 显示了全部 18 个地点，但没有显示任何路线。其余七种布局都显示了所有路线。另外，OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签。"
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签。"
+      "h": "c9ee280578b5",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分，不过它导入了我们的 DOT 文件及其标签。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**Patchwork 保留了全部 18 座城市，却丢掉了全部 51 条路线。**我们试的其他七种布局都显示了每条连线。"
+      "h": "f79d0f62e31e",
+      "t": "**如果你需要查看连线，请跳过 Patchwork 布局。** 它只放置了形状却丢掉了所有箭头，而其余七种布局都保留了箭头。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

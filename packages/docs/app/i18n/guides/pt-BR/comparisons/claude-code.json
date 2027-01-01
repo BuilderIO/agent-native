@@ -245,8 +245,8 @@
       "t": "Como OpenCode agenda trabalhos"
     },
     "alt:claude-code:app:codex-cli.intro": {
-      "h": "e618d9e2c7e7",
-      "t": "O Codex CLI é um agente de programação de código aberto para terminal da OpenAI. Ele se diferencia pelo modo com modelo local, que não exige conta, e pelas sessões na nuvem, que continuam rodando mesmo com o computador desligado."
+      "h": "12c7ed858f3b",
+      "t": "O Codex CLI é um agente de programação de código aberto para terminal da OpenAI. Ele se diferencia por **um modo com modelo local sem conta** e pelas sessões na nuvem, que continuam rodando mesmo com o computador desligado."
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
       "h": "0dec93bd1c22",
@@ -285,8 +285,8 @@
       "t": "**Não há desfazer para edições de arquivos.** Apertar Esc duas vezes volta no chat, mas não restaura os arquivos. Mantenha seu trabalho no Git e revise cada mudança."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
-      "h": "5f1e0ee0001c",
-      "t": "**Os provedores adicionados por você precisam se conectar no formato próprio da OpenAI.** O Codex inclui OpenAI, Amazon Bedrock, Google Cloud Vertex AI e Ollama ou LM Studio locais. Um provedor adicionado por você precisa se conectar dessa forma. O formato de chat mais antigo não funciona mais."
+      "h": "77eef4851f3c",
+      "t": "**Os provedores adicionados por você precisam se conectar no formato próprio da OpenAI.** O Codex inclui OpenAI, Amazon Bedrock, Google Cloud Vertex AI e Ollama ou LM Studio locais. Qualquer provedor adicionado por você precisa se conectar dessa forma, porque o formato de chat mais antigo não funciona mais."
     },
     "alt:claude-code:app:codex-cli.rev.bad[2]": {
       "h": "c5876030b742",
@@ -337,8 +337,8 @@
       "t": "**Leve as instruções em AGENTS.md sempre que puder** e use o Git para desfazer alterações."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "f4b37b2328bc",
-      "t": "Editamos as descrições dos pacotes manualmente no T3 Code. O OpenCode e o Codex CLI adicionaram uma linha em branco com respostas por script. Todos os dez projetos mantiveram cada edição, mas apenas os agentes fizeram o mesmo trabalho."
+      "h": "04c131fda83a",
+      "t": "Todos os dez projetos mantiveram as edições nas ferramentas. O T3 Code foi editado manualmente, enquanto o OpenCode e o Codex CLI executaram respostas por script."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -401,8 +401,8 @@
       "t": "para manter o Claude Code e revisar suas alterações ao lado do Codex e do OpenCode"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c02c0a43d8b9",
-      "t": "O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
+      "h": "ddc78c1d97c7",
+      "t": "O Claude Code e o Codex CLI terminaram praticamente empatados na leitura e edição de arquivos por script, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -497,8 +497,8 @@
       "t": "**Mude para o OpenCode** se você quiser usar diferentes provedores de modelos ou rodar um modelo localmente, incluindo um modelo gratuito em um projeto público.\n\n**Mude para o Codex CLI** se você quiser os modelos da OpenAI no terminal, um modelo no seu próprio computador via Ollama ou LM Studio, ou uma sessão no Codex Cloud. A CLI é gratuita. Os modelos da OpenAI usam a franquia da sua conta ChatGPT elegível ou uma chave de API cobrada separadamente. Um modelo local não precisa de nenhum dos dois. **O Codex CLI não tem opção de desfazer edições em arquivos, então o Git é o seu caminho de volta.**\n\n**Experimente o T3 Code** se você quiser revisar juntas as alterações do Claude Code e do Codex. Você continua usando a conta própria de cada agente.\n\n**Continue com o Claude Code** se você depende das suas configurações e hooks do Claude ou quer que a Anthropic execute tarefas agendadas enquanto seu notebook está fechado."
     },
     "cmp:claude-code:method": {
-      "h": "57bd1dd71d3b",
-      "t": "Em dezembro de 2026, avaliamos o Codex CLI 0.180.0, o Claude Code 2.1.355 e o OpenCode 2.6.7. Para avaliar os recursos, usamos a documentação dos criadores e o código público. Para os custos, consultamos os preços publicados pelos criadores. As notas não medem qual aplicativo escreve código melhor.\n\nCronometramos três tarefas automatizadas no terminal, sem nenhum modelo de IA em execução nos três aplicativos.\n\nCada recurso vale um ponto quando tem suporte completo e meio ponto quando tem suporte parcial. O OpenCode recebe meio ponto em tarefas agendadas com o computador desligado porque é preciso manter outra máquina ligada. O Codex CLI recebe meio ponto pelo mesmo item porque oferece sessões na nuvem, mas a interface de linha de comando não tem um comando para agendar tarefas.\n\nFeedback dos usuários. As fontes de cada aplicativo estão listadas junto aos relatos. Um relato positivo vale um ponto, e um misto vale meio ponto.\n\nAs capturas de tela do Claude Code e do OpenCode foram fornecidas por seus criadores e mostram projetos diferentes. Algumas mostram modelos anteriores. Tiramos as duas imagens do Codex CLI em 24 de dezembro de 2026, com a versão 0.180.0 e o modelo qwen3:8b no mesmo Mac, sem entrar em uma conta. Um arquivo no projeto explicava ao modelo como executar cada tarefa. As primeiras tentativas falharam. Em uma delas, o modelo alterou o código da loja e ainda disse que todos os testes tinham passado.\n\nA Anthropic desenvolve o Claude Code e o modelo Claude usado para criar o rascunho deste guia. O GPT da OpenAI fez a edição. O Gemini do Google e o Muse da Meta ajudaram a organizar os relatos dos usuários. OpenAI, Google e Meta também desenvolvem ferramentas de programação."
+      "h": "fbb22710be56",
+      "t": "Em dezembro de 2026, avaliamos o Codex CLI 0.180.0, o Claude Code 2.1.355 e o OpenCode 2.6.7. Para avaliar os recursos, usamos a documentação dos criadores e o código público. Para os custos, consultamos os preços publicados pelos criadores. As notas não medem qual aplicativo escreve código melhor.\n\nCronometramos três tarefas automatizadas no terminal, sem nenhum modelo de IA em execução nos três aplicativos. Na verificação de edição de projetos em 10 projetos, editamos as descrições dos pacotes manualmente no T3 Code, enquanto o OpenCode e o Codex CLI adicionaram uma linha em branco com respostas por script.\n\nCada recurso vale um ponto quando tem suporte completo e meio ponto quando tem suporte parcial. O OpenCode recebe meio ponto em tarefas agendadas com o computador desligado porque é preciso manter outra máquina ligada. O Codex CLI recebe meio ponto pelo mesmo item porque oferece sessões na nuvem, mas a interface de linha de comando não tem um comando para agendar tarefas.\n\nFeedback dos usuários. As fontes de cada aplicativo estão listadas junto aos relatos. Um relato positivo vale um ponto, e um misto vale meio ponto.\n\nAs capturas de tela do Claude Code e do OpenCode foram fornecidas por seus criadores e mostram projetos diferentes. Algumas mostram modelos anteriores. Tiramos as duas imagens do Codex CLI em 24 de dezembro de 2026, com a versão 0.180.0 e o modelo qwen3:8b no mesmo Mac, sem entrar em uma conta. Um arquivo no projeto explicava ao modelo como executar cada tarefa. As primeiras tentativas falharam. Em uma delas, o modelo alterou o código da loja e ainda disse que todos os testes tinham passado.\n\nA Anthropic desenvolve o Claude Code e o modelo Claude usado para criar o rascunho deste guia. O GPT da OpenAI fez a edição. O Gemini do Google e o Muse da Meta ajudaram a organizar os relatos dos usuários. OpenAI, Google e Meta também desenvolvem ferramentas de programação."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -509,8 +509,8 @@
       "t": "As regras funcionam de formas diferentes. No OpenCode, vale a última regra correspondente. O Codex CLI combina uma configuração de aprovação com uma de sandbox para os comandos, por exemplo, somente leitura ou limitado à pasta deste projeto."
     },
     "cmp:claude-code:row:undo.note": {
-      "h": "ea889e538c22",
-      "t": "O Claude Code não consegue desfazer uma alteração em arquivo feita apenas por um comando de shell nem a maioria das alterações feitas por agentes auxiliares. O OpenCode precisa de um projeto Git e ignora arquivos excluídos pelo Git e arquivos novos com mais de 2 MB. O Codex CLI não tem um comando para desfazer alterações em arquivos. Pressionar Esc duas vezes volta uma etapa no chat, mas não restaura os arquivos. Para recuperar alterações em arquivos, use o Git."
+      "h": "47939cfe13dc",
+      "t": "O Claude Code não consegue desfazer uma alteração em arquivo feita apenas por um comando de shell nem a maioria das alterações feitas por agentes auxiliares. O OpenCode precisa de um projeto Git e ignora arquivos excluídos pelo Git e arquivos novos com mais de 2 MB. O Codex CLI não tem um comando para desfazer alterações em arquivos. Pressionar Esc duas vezes volta uma etapa no chat, mas não restaura os arquivos, então o Git é o caminho de volta para edições em arquivos."
     },
     "cmp:claude-code:row:model-choice.note": {
       "h": "bf2c454e0981",
@@ -617,8 +617,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "dd34aa124748",
-      "t": "**O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
+      "h": "5937a9492e39",
+      "t": "**O Claude Code e o Codex CLI terminaram praticamente empatados na leitura e edição de arquivos por script, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",
@@ -653,8 +653,8 @@
       "t": "Preciso reescrever meu CLAUDE.md?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "6e8bfedd8cd9",
-      "t": "**Em sessões padrão do OpenCode, sim.** A documentação de instruções do OpenCode diz que ele recorre ao CLAUDE.md quando não há AGENTS.md. Sua documentação do Claude Agent diz que o Claude Agent repassa o AGENTS.md e não carrega os arquivos CLAUDE.md do Claude Code; portanto, mantenha o AGENTS.md se usar o Claude Agent."
+      "h": "2c6d130fa87f",
+      "t": "**Não em sessões padrão do OpenCode.** A documentação de instruções do OpenCode diz que ele recorre ao CLAUDE.md quando não há AGENTS.md. Seu modo Claude Agent ignora o CLAUDE.md, então mantenha um arquivo AGENTS.md se usar o Claude Agent."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",

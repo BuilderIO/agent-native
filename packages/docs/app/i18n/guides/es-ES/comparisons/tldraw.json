@@ -225,8 +225,8 @@
       "t": "¿Puedo seguir editando un PNG que envío desde Excalidraw?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "84f326d80395",
-      "t": "**Sí, si incrustas el dibujo al exportarlo.** En la aplicación web autoalojada en Linux, activamos Embed scene y soltamos el PNG exportado en un lienzo en blanco de Excalidraw. Pudimos editar el texto y mover el rectángulo por separado. Con Embed scene desactivado, el dibujo se movió como una sola imagen."
+      "h": "969aaaf72b73",
+      "t": "**Sí, activa Embed scene al exportar.** Al soltar ese PNG en un lienzo en blanco de Excalidraw, las formas y el texto siguen siendo editables en lugar de aplanarse en una sola imagen."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -353,16 +353,16 @@
       "t": "Formas perdidas"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "7fde2178a9a5",
-      "t": "Pegar un tablero de tldraw **trae solo texto plano** (ninguno de nuestros 20 tableros pegados conservó las formas). Tendrás que redibujar las cajas y las flechas en Excalidraw."
+      "h": "d6883bca672f",
+      "t": "Pegar un tablero de tldraw **trae solo texto plano.** Ninguno de los tableros pegados que probamos conservó sus formas, así que tendrás que redibujar las cajas y las flechas en Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "No se pueden abrir archivos de tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "a90d9dc71baf",
-      "t": "El menú Import de AFFiNE **no enumera tldraw**, y alimentar su importador de Markdown con un archivo .tldr no creó ningún documento."
+      "h": "857c5bd15caf",
+      "t": "El menú Import de AFFiNE **no enumera tldraw**, y su importador de Markdown no abre archivos .tldr."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -401,12 +401,12 @@
       "t": "**Cambie a Excalidraw para dibujar ahora mismo con otras personas sin cuentas**, añadir una pizarra a su propio producto o conseguir un aspecto de lápiz y boceto.\n\n**Elija AFFiNE si quiere tener las pizarras junto con sus notas** o ejecutar un espacio de trabajo en su propio servidor (gratis para hasta diez personas). Su IA es un complemento de pago, y los invitados necesitan una cuenta para dibujar.\n\n**Quédese con tldraw si divide las pizarras en páginas**, necesita enlaces de solo lectura en directo o debe seguir editando sus pizarras de tldraw actuales. Es gratis, así que no hay ninguna factura de la que librarse."
     },
     "cmp:tldraw:method": {
-      "h": "9a9ec0a72c43",
-      "t": "Probamos Excalidraw con pizarras de tldraw. tldraw es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta. La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, sin ninguna entrada para tldraw; al pasar un archivo de pizarra .tldr a su importación de Markdown en un espacio de trabajo local falló con «No file selected» y no se creó ningún documento nuevo.\n\nEl 23 de diciembre de 2026 usamos tldraw en un navegador sin iniciar sesión. Guardamos tres cajas etiquetadas como SVG. El menú también ofrecía PNG.\n\nUsamos Excalidraw 0.18.1, la versión sobre la que se construye Get. Su comando Abrir rechazó la pizarra original de tldraw que probamos, así que copiamos 20 pizarras de tldraw y las pegamos en Excalidraw. Reconstruimos las 20 pizarras nosotros mismos en tldraw a partir de diagramas publicados. Para la pizarra 18, usamos la de repuesto que habíamos elegido de antemano porque no pudimos crear la original en tldraw. Guardamos y volvimos a abrir las 20 en Excalidraw. Pegamos 19 de vuelta en tldraw y las comprobamos allí. Un menú bloqueó ese paso para la pizarra 11, que ya había perdido sus formas en Excalidraw. Excalidraw no puede abrir archivos de tldraw. La nota de Funciones de Excalidraw subió de una C a una B porque ahora damos medio punto cada uno a los comentarios, a una lista guardada de pizarras y a la exportación a PDF, que su creador vende en Plus. El dibujo con IA bajó de un punto completo a medio, porque la versión gratuita lo limita a diez solicitudes al día. La versión gratuita no cambió.\n\nLas citas enlazan a las publicaciones originales. Los precios, las condiciones de licencia y las funciones no probadas (incluidas las etiquetas de texto enriquecido y las reglas de licencia de tldraw) proceden de las páginas y la documentación de cada creador.\n\nSolo hicimos la pizarra de la imagen de AFFiNE (en AFFiNE 0.27.4 en un Mac) y movimos una caja para ver si su flecha la seguía; todo lo demás sobre AFFiNE procede de la documentación, el código, la página de precios y el registro de incidencias de sus creadores, comprobados el 24 de diciembre de 2026."
+      "h": "1644f1714460",
+      "t": "Probamos Excalidraw con pizarras de tldraw. tldraw es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta. La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, sin ninguna entrada para tldraw. Al pasar un archivo de pizarra .tldr a su importación de Markdown en un espacio de trabajo local falló con «No file selected» y no se creó ningún documento nuevo.\n\nEl 23 de diciembre de 2026 usamos tldraw en un navegador sin iniciar sesión. Guardamos tres cajas etiquetadas como SVG. El menú también ofrecía PNG.\n\nUsamos Excalidraw 0.18.1, la versión sobre la que se construye Get. Su comando Abrir rechazó la pizarra original de tldraw que probamos, así que copiamos 20 pizarras de tldraw y las pegamos en Excalidraw. Reconstruimos las 20 pizarras nosotros mismos en tldraw a partir de diagramas publicados. Para la pizarra 18, usamos la de repuesto que habíamos elegido de antemano porque no pudimos crear la original en tldraw. Guardamos y volvimos a abrir las 20 en Excalidraw. Pegamos 19 de vuelta en tldraw y las comprobamos allí. Un menú bloqueó ese paso para la pizarra 11, que ya había perdido sus formas en Excalidraw. Excalidraw no puede abrir archivos de tldraw. Por separado, en Excalidraw autoalojado en Linux, activar Embed scene mantuvo editables el texto y los rectángulos del PNG exportado al soltarlo en un lienzo en blanco, mientras que exportar con Embed scene desactivado movió el dibujo como una sola imagen plana. La nota de Funciones de Excalidraw subió de una C a una B porque ahora damos medio punto cada uno a los comentarios, a una lista guardada de pizarras y a la exportación a PDF, que su creador vende en Plus. El dibujo con IA bajó de un punto completo a medio, porque la versión gratuita lo limita a diez solicitudes al día. La versión gratuita no cambió.\n\nLas citas enlazan a las publicaciones originales. Los precios, las condiciones de licencia y las funciones no probadas (incluidas las etiquetas de texto enriquecido y las reglas de licencia de tldraw) proceden de las páginas y la documentación de cada creador.\n\nSolo hicimos la pizarra de la imagen de AFFiNE (en AFFiNE 0.27.4 en un Mac) y movimos una caja para ver si su flecha la seguía. Todo lo demás sobre AFFiNE procede de la documentación, el código, la página de precios y el registro de incidencias de sus creadores, comprobados el 24 de diciembre de 2026."
     },
     "cmp:tldraw:row:arrows.note": {
-      "h": "5461f54aa2b5",
-      "t": "La guía de tldraw explica cómo conectar una flecha a una forma. En Excalidraw, la flecha sigue al cuadro cuando lo mueves. En AFFiNE, la flecha también siguió al cuadro que movimos."
+      "h": "6c1df92768a9",
+      "t": "La guía de tldraw explica cómo conectar una flecha a una forma. En Excalidraw y AFFiNE, las flechas siguen conectadas cuando mueves un cuadro."
     },
     "cmp:tldraw:row:sticky-notes.note": {
       "h": "36d39014d835",
@@ -723,6 +723,10 @@
     "alt:tldraw:orig.rev.bad[3]": {
       "h": "7cc62d31d043",
       "t": "**Eliges de una paleta fija.** Si un diagrama necesita los colores exactos de tu empresa, Excalidraw te permite introducir un código de color."
+    },
+    "alt:tldraw:app:excalidraw.rev.intro": {
+      "h": "fbf655560cb2",
+      "t": "Excalidraw se abre directamente en un lienzo y permite a los invitados dibujar mediante un enlace, **sin necesidad de cuenta**."
     }
   }
 }

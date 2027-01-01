@@ -225,8 +225,8 @@
       "t": "我从 Excalidraw 发的 PNG 还能继续编辑吗？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "84f326d80395",
-      "t": "**可以，前提是在导出时嵌入绘图数据。** 在 Linux 上自托管的网页应用中，我们开启了 Embed scene，并将导出的 PNG 拖放到空白的 Excalidraw 画布上。我们可以单独编辑文字和移动矩形。关闭 Embed scene 后，整张绘图只能作为一张图片一起移动。"
+      "h": "969aaaf72b73",
+      "t": "**可以，导出时请开启 Embed scene。** 将导出的 PNG 拖放到空白的 Excalidraw 画布上时，图形和文字仍可保持编辑状态，而不会被压平为一张图片。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -353,16 +353,16 @@
       "t": "图形丢失"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "7fde2178a9a5",
-      "t": "把 tldraw 画板粘贴进来**只带得过纯文本**（我们粘贴的 20 个画板没有一个保留了形状）。你需要在 Excalidraw 里重新画方框和箭头。"
+      "h": "d6883bca672f",
+      "t": "粘贴 tldraw 画板**只会带入纯文本。** 我们试过粘贴的画板没有一个保留了图形，因此你需要在 Excalidraw 中重画方框和箭头。"
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "无法打开 tldraw 文件"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "a90d9dc71baf",
-      "t": "AFFiNE 的 Import 菜单**没有列出 tldraw**，把 .tldr 文件喂给它的 Markdown 导入器也没有创建任何文档。"
+      "h": "857c5bd15caf",
+      "t": "AFFiNE 的 Import 菜单**没有列出 tldraw**，它的 Markdown 导入器也无法打开 .tldr 文件。"
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -401,12 +401,12 @@
       "t": "**如果你想不用账户就立刻和他人一起绘图、将白板添加到自己的产品中，或使用手绘铅笔风格，可以切换到 Excalidraw。**\n\n**如果你想让白板和笔记放在一起，**或想在自己的服务器上运行工作区（最多十人免费），可以选择 AFFiNE。它的 AI 功能是付费附加项，访客需要账户才能绘图。\n\n**如果你需要将白板分成多个页面、需要实时只读链接，或必须继续编辑现有的 tldraw 白板，可以继续使用 tldraw。** 它是免费的，因此无需为取消订阅操心。"
     },
     "cmp:tldraw:method": {
-      "h": "9a9ec0a72c43",
-      "t": "我们用 tldraw 的画板测试了 Excalidraw。tldraw 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。AFFiNE 的导入列表包括 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，但没有 tldraw 条目；在本地工作区中将 .tldr 画板文件导入其 Markdown 导入功能时失败，提示“No file selected”，也没有生成新文档。\n\n2026年12月23日，我们在浏览器中未登录就使用了 tldraw。我们将三个带标签的方框保存为 SVG。菜单中还提供了 PNG。\n\n我们使用的是 Excalidraw 0.18.1，也就是 Get 所基于的版本。它的“打开”命令拒绝了我们试用的原始 tldraw 画板，因此我们从 tldraw 复制了 20 个画板并粘贴到 Excalidraw 中。我们根据已发布的图示，在 tldraw 中自行重建了这 20 个画板。对于第 18 个画板，我们使用了事先选好的备用画板，因为我们无法在 tldraw 中创建原画板。我们在 Excalidraw 中保存并重新打开了全部 20 个画板。我们将其中 19 个粘贴回 tldraw 并在那里检查。一个菜单阻碍了第 11 个画板的这一步操作，该画板已经在 Excalidraw 中丢失了其图形。Excalidraw 无法打开 tldraw 文件。Excalidraw 的功能评分从 C 升至 B，因为我们现在对评论、已保存的画板列表和 PDF 导出各给半分，而其厂商在 Plus 中销售这些功能。AI 绘画从满分降至半分，因为免费版将其限制为每天十次请求。免费版本身没有变化。\n\n引言链接到原始帖子。价格、许可条款和未测试的功能（包括 tldraw 的富文本标签和许可规则）均来自各厂商自己的页面和文档。\n\n我们只制作了 AFFiNE 图片中的画板（在 Mac 上的 AFFiNE 0.27.4 中），并移动了一个方框，以查看其箭头是否跟随；关于 AFFiNE 的其他一切内容均来自其厂商的文档、代码、定价页面和问题跟踪器，核查于 2026年12月24日。"
+      "h": "1644f1714460",
+      "t": "我们用 tldraw 的画板测试了 Excalidraw。tldraw 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。AFFiNE 的导入列表包括 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，但没有 tldraw 条目，在本地工作区中将 .tldr 画板文件导入其 Markdown 导入功能时失败，提示“No file selected”，也没有生成新文档。\n\n2026年12月23日，我们在浏览器中未登录就使用了 tldraw。我们将三个带标签的方框保存为 SVG。菜单中还提供了 PNG。\n\n我们使用的是 Excalidraw 0.18.1，也就是 Get 所基于的版本。它的“打开”命令拒绝了我们试用的原始 tldraw 画板，因此我们从 tldraw 复制了 20 个画板并粘贴到 Excalidraw 中。我们根据已发布的图示，在 tldraw 中自行重建了这 20 个画板。对于第 18 个画板，我们使用了事先选好的备用画板，因为我们无法在 tldraw 中创建原画板。我们在 Excalidraw 中保存并重新打开了全部 20 个画板。我们将其中 19 个粘贴回 tldraw 并在那里检查。一个菜单阻碍了第 11 个画板的这一步操作，该画板已经在 Excalidraw 中丢失了其图形。Excalidraw 无法打开 tldraw 文件。另外，在 Linux 上自托管的 Excalidraw 中，开启 Embed scene 后，将导出的 PNG 拖放到空白画布上时文字和矩形仍可编辑，而关闭 Embed scene 导出后整张绘图会作为一张扁平图片移动。Excalidraw 的功能评分从 C 升至 B，因为我们现在对评论、已保存的画板列表和 PDF 导出各给半分，而其厂商在 Plus 中销售这些功能。AI 绘画从满分降至半分，因为免费版将其限制为每天十次请求。免费版本身没有变化。\n\n引言链接到原始帖子。价格、许可条款和未测试的功能（包括 tldraw 的富文本标签和许可规则）均来自各厂商自己的页面和文档。\n\n我们只制作了 AFFiNE 图片中的画板（在 Mac 上的 AFFiNE 0.27.4 中），并移动了一个方框，以查看其箭头是否跟随，关于 AFFiNE 的其他一切内容均来自其厂商的文档、代码、定价页面和问题跟踪器，核查于 2026年12月24日。"
     },
     "cmp:tldraw:row:arrows.note": {
-      "h": "5461f54aa2b5",
-      "t": "tldraw 指南说明如何把箭头附到图形上。在 Excalidraw 里，移到方框时箭头跟着。在 AFFiNE 里我们移的方框箭头也跟了。"
+      "h": "6c1df92768a9",
+      "t": "tldraw 的指南说明了如何将箭头附着到图形上。在 Excalidraw 和 AFFiNE 中，移动方框时箭头会保持连接。"
     },
     "cmp:tldraw:row:sticky-notes.note": {
       "h": "36d39014d835",
@@ -723,6 +723,10 @@
     "alt:tldraw:orig.rev.bad[3]": {
       "h": "7cc62d31d043",
       "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
+    },
+    "alt:tldraw:app:excalidraw.rev.intro": {
+      "h": "fbf655560cb2",
+      "t": "Excalidraw 打开后直接进入画布，并允许访客通过链接绘图，**无需账号**。"
     }
   }
 }

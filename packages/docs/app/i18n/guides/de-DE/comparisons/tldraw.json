@@ -225,8 +225,8 @@
       "t": "Kann ich eine PNG-Datei weiter bearbeiten, die ich aus Excalidraw sende?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "84f326d80395",
-      "t": "**Ja, wenn du die Zeichnung beim Exportieren einbettest.** In der selbst gehosteten Web-App unter Linux aktivierten wir Embed scene und zogen die exportierte PNG-Datei auf eine leere Excalidraw-Leinwand. Wir konnten den Text bearbeiten und das Rechteck getrennt verschieben. Bei deaktiviertem Embed scene bewegte sich die Zeichnung als ein einzelnes Bild."
+      "h": "969aaaf72b73",
+      "t": "**Ja, aktiviere Embed scene beim Exportieren.** Wenn du diese PNG-Datei auf eine leere Excalidraw-Leinwand ziehst, bleiben Formen und Text bearbeitbar, statt zu einem einzigen Bild reduziert zu werden."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -353,16 +353,16 @@
       "t": "Formen verloren"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "7fde2178a9a5",
-      "t": "Ein tldraw-Board einzufügen **bringt nur Klartext mit** (keines unserer 20 eingefügten Boards behielt Formen). Sie müssen die Boxen und Pfeile in Excalidraw neu zeichnen."
+      "h": "d6883bca672f",
+      "t": "Das Einfügen eines tldraw-Boards **überträgt nur Klartext.** Keines der von uns getesteten eingefügten Boards behielt seine Formen, daher müssen Sie die Kästchen und Pfeile in Excalidraw neu zeichnen."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "tldraw-Dateien lassen sich nicht öffnen"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "a90d9dc71baf",
-      "t": "Das Import-Menü von AFFiNE **führt tldraw nicht auf**, und eine .tldr-Datei an seinen Markdown-Importer zu füttern erstellte kein Dokument."
+      "h": "857c5bd15caf",
+      "t": "Das Import-Menü von AFFiNE **führt tldraw nicht auf**, und sein Markdown-Importer öffnet keine .tldr-Dateien."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -401,12 +401,12 @@
       "t": "**Wechseln Sie zu Excalidraw, wenn Sie sofort ohne Konten mit anderen zeichnen, ein Whiteboard in Ihr eigenes Produkt einbetten oder eine skizzenhafte Bleistiftoptik erzielen möchten.**\n\n**Wählen Sie AFFiNE, wenn Ihre Boards zusammen mit Ihren Notizen gespeichert werden sollen** oder Sie einen Workspace auf Ihrem eigenen Server betreiben möchten (kostenlos für bis zu zehn Personen). Die KI ist kostenpflichtig, und Gäste brauchen ein Konto, um zu zeichnen.\n\n**Bleiben Sie bei tldraw, wenn Sie Boards auf mehrere Seiten verteilen**, Live-Links mit Nur-Lese-Zugriff benötigen oder Ihre bestehenden tldraw-Boards weiterbearbeiten müssen. Es ist kostenlos, Sie sparen also keine Kosten ein, wenn Sie wechseln."
     },
     "cmp:tldraw:method": {
-      "h": "9a9ec0a72c43",
-      "t": "Wir haben Excalidraw mit Boards von tldraw getestet. tldraw ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein. Die Importliste von AFFiNE enthält Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx und Snapshot, jedoch keinen Eintrag für tldraw; eine .tldr-Boarddatei über den Markdown-Import in einem lokalen Arbeitsbereich zu importieren, schlug mit „Keine Datei ausgewählt“ fehl und hinterließ kein neues Dokument.\n\nAm 23. Dezember 2026 haben wir tldraw im Browser genutzt, ohne uns anzumelden. Wir haben drei beschriftete Kästen als SVG gespeichert. Das Menü bot auch PNG an.\n\nWir haben Excalidraw 0.18.1 verwendet, die Version, auf der Get aufbaut. Ihr Befehl „Öffnen“ lehnte das ursprüngliche tldraw-Board ab, das wir ausprobiert hatten, also haben wir 20 Boards aus tldraw kopiert und in Excalidraw eingefügt. Wir haben die 20 Boards selbst in tldraw anhand veröffentlichter Diagramme nachgebaut. Für Board 18 haben wir den im Voraus gewählten Ersatz verwendet, weil wir das Original in tldraw nicht erstellen konnten. Wir haben alle 20 Boards in Excalidraw gespeichert und erneut geöffnet. Wir haben 19 davon zurück in tldraw eingefügt und dort geprüft. Ein Menü blockierte diesen Schritt für Board 11, das in Excalidraw bereits seine Formen verloren hatte. Excalidraw kann keine tldraw-Dateien öffnen. Die Features-Bewertung von Excalidraw stieg von C auf B, weil wir nun jeweils einen halben Punkt für Kommentare, eine gespeicherte Boardliste und PDF-Export geben, die der Hersteller in Plus verkauft. KI-Zeichnen fiel von einem vollen Punkt auf einen halben, weil die kostenlose Version auf zehn Anfragen pro Tag begrenzt ist. Die kostenlose Version hat sich nicht verändert.\n\nZitate verlinken auf die Originalbeiträge. Preise, Lizenzbedingungen und nicht getestete Funktionen (einschließlich der Rich-Text-Beschriftungen und Lizenzregeln von tldraw) stammen von den eigenen Seiten und der Dokumentation der jeweiligen Hersteller.\n\nWir haben nur das Board auf dem AFFiNE-Bild erstellt (in AFFiNE 0.27.4 auf einem Mac) und einen Kasten verschoben, um zu sehen, ob sein Pfeil folgt; alles andere zu AFFiNE stammt aus der Dokumentation, dem Code, der Preisseite und dem Issue-Tracker der Hersteller, geprüft am 24. Dezember 2026."
+      "h": "1644f1714460",
+      "t": "Wir haben Excalidraw mit Boards von tldraw getestet. tldraw ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein. Die Importliste von AFFiNE enthält Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx und Snapshot, jedoch keinen Eintrag für tldraw, und eine .tldr-Boarddatei über den Markdown-Import in einem lokalen Arbeitsbereich zu importieren, schlug mit „No file selected“ fehl und hinterließ kein neues Dokument.\n\nAm 23. Dezember 2026 haben wir tldraw im Browser genutzt, ohne uns anzumelden. Wir haben drei beschriftete Kästen als SVG gespeichert. Das Menü bot auch PNG an.\n\nWir haben Excalidraw 0.18.1 verwendet, die Version, auf der Get aufbaut. Ihr Befehl „Öffnen“ lehnte das ursprüngliche tldraw-Board ab, das wir ausprobiert hatten, also haben wir 20 Boards aus tldraw kopiert und in Excalidraw eingefügt. Wir haben die 20 Boards selbst in tldraw anhand veröffentlichter Diagramme nachgebaut. Für Board 18 haben wir den im Voraus gewählten Ersatz verwendet, weil wir das Original in tldraw nicht erstellen konnten. Wir haben alle 20 Boards in Excalidraw gespeichert und erneut geöffnet. Wir haben 19 davon zurück in tldraw eingefügt und dort geprüft. Ein Menü blockierte diesen Schritt für Board 11, das in Excalidraw bereits seine Formen verloren hatte. Excalidraw kann keine tldraw-Dateien öffnen. Unabhängig davon blieben in selbst gehostetem Excalidraw unter Linux beim Aktivieren von Embed scene der Text und die Rechtecke einer exportierten PNG-Datei bearbeitbar, wenn sie auf eine leere Leinwand gezogen wurde, während der Export mit deaktiviertem Embed scene die Zeichnung als ein einziges flaches Bild verschob. Die Features-Bewertung von Excalidraw stieg von C auf B, weil wir nun jeweils einen halben Punkt für Kommentare, eine gespeicherte Boardliste und PDF-Export geben, die der Hersteller in Plus verkauft. KI-Zeichnen fiel von einem vollen Punkt auf einen halben, weil die kostenlose Version auf zehn Anfragen pro Tag begrenzt ist. Die kostenlose Version hat sich nicht verändert.\n\nZitate verlinken auf die Originalbeiträge. Preise, Lizenzbedingungen und nicht getestete Funktionen (einschließlich der Rich-Text-Beschriftungen und Lizenzregeln von tldraw) stammen von den eigenen Seiten und der Dokumentation der jeweiligen Hersteller.\n\nWir haben nur das Board auf dem AFFiNE-Bild erstellt (in AFFiNE 0.27.4 auf einem Mac) und einen Kasten verschoben, um zu sehen, ob sein Pfeil folgt, während alles andere zu AFFiNE aus der Dokumentation, dem Code, der Preisseite und dem Issue-Tracker der Hersteller stammt, geprüft am 24. Dezember 2026."
     },
     "cmp:tldraw:row:arrows.note": {
-      "h": "5461f54aa2b5",
-      "t": "Die tldraw-Anleitung erklärt, wie Sie einen Pfeil an eine Form anhängen. In Excalidraw folgt der Pfeil der Box, wenn Sie sie verschieben. In AFFiNE folgte der Pfeil ebenfalls der von uns verschobenen Box."
+      "h": "6c1df92768a9",
+      "t": "Die Anleitung von tldraw erklärt, wie Sie einen Pfeil an eine Form anhängen. In Excalidraw und AFFiNE bleiben Pfeile angehängt, wenn Sie ein Kästchen verschieben."
     },
     "cmp:tldraw:row:sticky-notes.note": {
       "h": "36d39014d835",
@@ -723,6 +723,10 @@
     "alt:tldraw:orig.rev.bad[3]": {
       "h": "7cc62d31d043",
       "t": "**Sie wählen aus einer festen Palette.** Wenn ein Diagramm die genauen Farben Ihres Unternehmens braucht, können Sie in Excalidraw einen Farbcode eingeben."
+    },
+    "alt:tldraw:app:excalidraw.rev.intro": {
+      "h": "fbf655560cb2",
+      "t": "Excalidraw öffnet direkt eine Zeichenfläche und lässt Gäste über einen Link zeichnen, **ganz ohne Konto**."
     }
   }
 }

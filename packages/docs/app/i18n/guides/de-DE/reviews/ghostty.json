@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Ghostty 1.4.0 · Mac und Linux"
     },
     "rev:ghostty:intro": {
-      "h": "5470035104bf",
-      "t": "Ghostty ist ein kostenloses Terminal, das direkt in die Befehlszeile öffnet. Sie können das Fenster in Bereiche unterteilen und ohne Konto mit der Arbeit beginnen."
+      "h": "640e46d04334",
+      "t": "Ghostty öffnet direkt Ihre Shell ohne Konto oder integrierte KI und **tauscht Warps Befehlshilfen gegen ein schnelles, schlichtes Terminal ein.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -69,8 +69,8 @@
       "t": "**Das Terminal kann über Ihren anderen Apps eingeblendet werden.** Weisen Sie ihm einen Shortcut zu, und Ghostty erscheint für einen schnellen Befehl und wird danach wieder ausgeblendet. Das funktioniert auf dem Mac und einigen Linux-Desktops, aber nicht mit GNOME oder X11.\n\nWarp kann das ebenfalls."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "73c07cd3c2a0",
-      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Ghostty schlägt beim Tippen keine Befehle vor; eine Shell wie fish kann das. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann Ghostty keinen Befehl aus einer Beschreibung erstellen.\n\nWarp kann beides und lässt Sie lange Befehle wie einen Absatz bearbeiten."
+      "h": "7ac0c64bc73a",
+      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Ghostty schlägt beim Tippen keine Befehle vor. Eine Shell wie fish kann das. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann es keinen Befehl aus einer Beschreibung schreiben.\n\nWarp kann beides und lässt Sie einen langen Befehl wie einen Absatz bearbeiten."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -509,8 +509,8 @@
       "t": "In Ghostty bewegt ein einfacher Klick den Cursor in Fish 4.1 oder neuer sowie in Nushell 0.111 oder neuer direkt an die angeklickte Stelle. In anderen Shells hängt das von der Shell-Integration von Ghostty ab."
     },
     "rev:ghostty:note:suggestions": {
-      "h": "ec60338f9841",
-      "t": "Warp schlägt beim Tippen Befehle vor und vervollständigt sie. Ghostty selbst kann das nicht. Eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen."
+      "h": "2cc2ed47b725",
+      "t": "Warp schlägt beim Tippen Befehle vor und vervollständigt sie. Ghostty selbst tut das nicht. Eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen."
     },
     "rev:ghostty:note:command-blocks": {
       "h": "d0d8cc767242",
@@ -601,8 +601,8 @@
       "t": "Warp kann stattdessen einen einzelnen Befehl samt Ergebnis auf einer Webseite anzeigen. Das geht schneller, wenn Sie oft Ausgaben teilen. Jeder mit dem Link kann sie jedoch lesen. Prüfen Sie deshalb vorher, was darin steht."
     },
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
-      "t": "Ghostty 1.4.0-Terminal mit drei synthetischen Befehlen an fieldnotes-Prompts, bei dem nur die drei Ausgabezeilen des zweiten Befehls nach Command-Dreifachklick hervorgehoben sind, während Befehlszeile, Prompts und benachbarte Ausgaben unmarkiert bleiben",
-      "h": "8677792ab28b"
+      "h": "67213057ec20",
+      "t": "Ghostty hebt nach einem Command-Dreifachklick nur die drei Ausgabezeilen eines einzigen Befehls hervor und lässt die Prompts sowie benachbarte Ausgaben unmarkiert"
     },
     "rev:ghostty:slides[0].alt": {
       "h": "2cca66c00fca",
