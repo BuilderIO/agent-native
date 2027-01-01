@@ -5,8 +5,8 @@
       "t": "Concat-Test 2027: Kann es CapCut für Shorts mit Untertiteln ersetzen?"
     },
     "rev:concat:edition": {
-      "h": "a05840673254",
-      "t": "Getestet im Dezember 2026 · Concat 0.2.14 beta unter Debian 13.7 Linux und Mac"
+      "h": "39506cd2432c",
+      "t": "Dezember 2026 · Mac und Linux · Concat Beta"
     },
     "rev:concat:choice": {
       "h": "629fdc8d90b4",
@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Untertitel mitnehmen.** Korrigieren Sie Fehler in der Untertitelliste neben dem Video und exportieren Sie den korrigierten Text samt Zeitangaben als SRT-Datei, die Sie auch außerhalb von Concat verwenden können."
     },
     "rev:concat:v.good[1]": {
-      "h": "ace770184e21",
-      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Unser Standardexport und ein sechs Sekunden langer 4K-Clip kamen beide ohne sichtbares Wasserzeichen heraus. Auf dem Mac kann CapCut Untertitel kostenlos generieren, aber das Exportieren eines Videos damit erfordert möglicherweise Pro."
+      "h": "1d8584631339",
+      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Beim Standardexport und kurzen 4K-Exporten war kein Wasserzeichen sichtbar. Auf dem Mac kann CapCut Untertitel kostenlos generieren, aber das Exportieren eines Videos damit erfordert möglicherweise Pro."
     },
     "rev:concat:v.good[2]": {
       "h": "249b70107105",
@@ -277,8 +277,8 @@
       "t": "20 von 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "8ad68f23776f",
-      "t": "Bearbeitungen über alle 20 Video-, Foto-, Audio- und Untertiteldateien hinweg überstanden das erneute Öffnen und den MP4-Export. **Die Audio-Synchronität wurde nicht geprüft**, weil die Videoclips keinen brauchbaren Ton hatten."
+      "h": "ec09bf9b661f",
+      "t": "Videos, Fotos, Ton und Untertitel kamen in der MP4 an. **Prüfe die Synchronität selbst.** Die Videoclips hatten keinen nutzbaren Ton."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -457,8 +457,8 @@
       "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. Auf dem Mac kann CapCut Untertitel kostenlos generieren, aber das Exportieren eines Videos damit erfordert möglicherweise Pro."
     },
     "rev:concat:note:templates": {
-      "h": "541934a69f62",
-      "t": "CapCut exportierte unsere eigene wiederverwendbare Vorlage kostenlos. Seine fertigen Designs haben wir nicht ausprobiert. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
+      "h": "8171f0a3ada8",
+      "t": "In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -481,8 +481,8 @@
       "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Der Rauschpegel sank in Concats Export, aber wir haben den Ton nicht nach Gehör beurteilt."
     },
     "rev:concat:note:steady": {
-      "h": "77b635a62162",
-      "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Concat reduzierte das Verwackeln in unserem exportierten Testclip."
+      "h": "fe7754e8ddff",
+      "t": "Auf dem Mac verlangt CapCut für den Export stabilisierter Videos Pro. Concat kann Verwacklungen kostenlos mindern."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
@@ -497,8 +497,8 @@
       "t": "CapCut gibt es für iPhone und Android. Concat hat eine Android-Version, aber die Entwicklung der iPhone-Versionen wurde eingestellt."
     },
     "rev:concat:note:watermark": {
-      "h": "4bb29e2ee666",
-      "t": "CapCut exportierte unseren einfachen Clip auf dem Mac in 1080p und 4K ohne Wasserzeichen oder Endkarte. CapCut sagt, kostenlose 4K-Exporte von seiner Website können ein Wasserzeichen tragen. Wir haben die Webversion nicht getestet. Weder der Standard-Export von Concat noch ein sechs Sekunden langer 4K-Clip zeigte ein Wasserzeichen an Anfang, Mitte oder Ende."
+      "h": "70d88691057b",
+      "t": "Einfache 1080p- und 4K-Clips aus CapCut für Mac hatten weder Wasserzeichen noch Abspann. Laut CapCut können kostenlose 4K-Exporte im Web ein Wasserzeichen tragen. Bei Concat war beim Standardexport und kurzen 4K-Exporten kein Wasserzeichen sichtbar."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

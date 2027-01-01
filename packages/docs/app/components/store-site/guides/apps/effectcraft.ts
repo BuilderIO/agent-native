@@ -16,8 +16,7 @@ export const effectcraft: AppGuide = {
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
-  edition:
-    "December 2026 · We tested project files and exports in the version you install here (0.26.0 for the web), and more exports with the 0.27.0 Mac command-line tool",
+  edition: "December 2026 · Web editor and Mac command-line tool",
   performance: afterEffectsPerformance.summary,
   choice: "A free, open-source alternative to Adobe After Effects",
   reason:
@@ -328,7 +327,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes, but try a short export first.** We exported both MP4 and ProRes in Chrome on a Mac, though earlier MP4 exports failed.",
+      "**Yes, but try a short export first.** On Mac, try ProRes if MP4 export fails in Chrome.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],

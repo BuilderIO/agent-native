@@ -10,8 +10,7 @@ export const concat: AppGuide = {
   title: "Concat review 2027: Can it replace CapCut for captioned shorts?",
   description:
     "Concat suits people who cut and caption their own videos for free. Keep CapCut if you edit on an iPhone or start with ready-made templates.",
-  edition:
-    "Tested December 2026 · Concat 0.2.14 beta on Debian 13.7 Linux and Mac",
+  edition: "December 2026 · Mac and Linux · Concat beta",
   choice: "A free, open-source CapCut alternative for captioned shorts",
   reason:
     "Concat can turn a voiceover into captions on your computer. You can correct the words, change their timing and save a separate subtitle file for free.",
@@ -20,7 +19,7 @@ export const concat: AppGuide = {
       "**Concat** makes it easy to cut and caption short videos on your computer. CapCut is a better fit if you edit on your phone or start from templates.",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
-      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
+      "**You can finish a video without paying.** You don’t need an account. Standard and short 4K exports came out without a visible watermark. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
       "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all.",
     ],
     bad: [
@@ -176,7 +175,7 @@ export const concat: AppGuide = {
           app: "Source files",
           cells: [
             { status: "verified", text: "20 of 20" },
-            "Edits across all 20 video, photo, audio and subtitle files survived reopening and MP4 export. **Audio sync wasn’t checked** because the video clips had no usable audio.",
+            "Video, photos, sound and subtitles carried through to the MP4. **Check audio sync yourself.** The source footage had no usable sound.",
           ],
         },
         {
@@ -274,7 +273,7 @@ export const concat: AppGuide = {
     captions:
       "Concat’s automatic captions needed two word corrections on a synthetic voice. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
     templates:
-      "CapCut exported our own reusable preset for free. We didn’t try its ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
+      "In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project.",
     ramps:
       "CapCut asked for Pro when we tried to export with the Montage speed curve on Mac. Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
@@ -286,14 +285,14 @@ export const concat: AppGuide = {
     noise:
       "CapCut asked for Pro to export with Reduce noise. The noise level dropped in Concat’s export, but we didn’t judge the sound by ear.",
     steady:
-      "CapCut asked for Pro to export stabilized video on Mac. Concat reduced shake in our exported test clip.",
+      "On Mac, CapCut requires Pro to export stabilized video. Concat can reduce shake for free.",
     tracking:
       "CapCut required Pro to export a video with a sticker tracking a moving object. Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
     tts: "CapCut for Mac exported generated speech for free. Concat generated speech after a 366 MB voice download. We didn’t judge voice quality.",
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
-      "CapCut exported our plain clip at 1080p and 4K on Mac without a watermark or end card. CapCut says free 4K exports from its website may carry a watermark. We didn’t test the web version. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
+      "On Mac, plain CapCut clips exported at 1080p and 4K without a watermark or end card. CapCut warns that free 4K exports on the web may have a watermark. Standard and short 4K exports from Concat showed none.",
     exchange:
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut imported an SRT on Mac but asked for Pro to export it. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",

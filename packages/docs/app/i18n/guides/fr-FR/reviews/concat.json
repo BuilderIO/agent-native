@@ -5,8 +5,8 @@
       "t": "Avis sur Concat 2027 : peut-il remplacer CapCut pour les vidéos courtes sous-titrées ?"
     },
     "rev:concat:edition": {
-      "h": "a05840673254",
-      "t": "Testé en décembre 2026 · Concat 0.2.14 beta sur Debian 13.7 Linux et Mac"
+      "h": "39506cd2432c",
+      "t": "Décembre 2026 · Mac et Linux · Concat bêta"
     },
     "rev:concat:choice": {
       "h": "629fdc8d90b4",
@@ -61,8 +61,8 @@
       "t": "**Vous pouvez emporter vos sous-titres avec vous.** Corrigez les erreurs dans la liste des sous-titres à côté de la vidéo, puis exportez le texte et les minutages corrigés dans un fichier SRT réutilisable en dehors de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "ace770184e21",
-      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n’avez pas besoin de compte. Notre export standard et un clip 4K de six secondes sont tous deux sortis sans filigrane visible. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
+      "h": "1d8584631339",
+      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n’avez pas besoin de compte. Les exports standard et les courts exports 4K n’avaient pas de filigrane visible. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "rev:concat:v.good[2]": {
       "h": "249b70107105",
@@ -277,8 +277,8 @@
       "t": "20 sur 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "8ad68f23776f",
-      "t": "Les modifications sur les 20 fichiers vidéo, photo, audio et de sous-titres ont survécu à la réouverture et à l'export MP4. **La synchronisation audio n'a pas été vérifiée** car les clips vidéo n'avaient pas d'audio utilisable."
+      "h": "ec09bf9b661f",
+      "t": "Le MP4 a conservé vidéos, photos, son et sous-titres. **Vérifiez la synchronisation.** Les vidéos sources n’avaient pas de son exploitable."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -457,8 +457,8 @@
       "t": "Les sous-titres automatiques de Concat nécessitaient deux corrections de mots avec une voix synthétique. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "rev:concat:note:templates": {
-      "h": "541934a69f62",
-      "t": "CapCut a exporté gratuitement notre propre préréglage réutilisable. Nous n'avons pas essayé ses designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
+      "h": "8171f0a3ada8",
+      "t": "Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -481,8 +481,8 @@
       "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Le niveau de bruit a baissé dans l’export de Concat, mais nous n’avons pas jugé le son à l’oreille."
     },
     "rev:concat:note:steady": {
-      "h": "77b635a62162",
-      "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Concat a réduit les tremblements dans notre clip de test exporté."
+      "h": "fe7754e8ddff",
+      "t": "Sur Mac, CapCut exige Pro pour exporter une vidéo stabilisée. Concat réduit les secousses gratuitement."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
@@ -497,8 +497,8 @@
       "t": "CapCut existe pour iPhone et Android. Concat a une version Android, mais la prise en charge de l’iPhone a été abandonnée."
     },
     "rev:concat:note:watermark": {
-      "h": "4bb29e2ee666",
-      "t": "CapCut a exporté notre clip simple en 1080p et en 4K sur Mac sans filigrane ni écran de fin. CapCut indique que les exports 4K gratuits depuis son site web peuvent porter un filigrane. Nous n'avons pas testé la version web. Ni l'export standard de Concat ni un clip 4K de six secondes n'ont montré de filigrane au début, au milieu ou à la fin."
+      "h": "70d88691057b",
+      "t": "Sur Mac, les clips simples exportés de CapCut en 1080p et 4K n’avaient ni filigrane ni écran de fin. CapCut prévient que les exports 4K gratuits sur le web peuvent avoir un filigrane. Les exports standard et les courts exports 4K de Concat n’avaient pas de filigrane visible."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

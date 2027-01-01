@@ -141,8 +141,8 @@
       "t": "EffectCraft est l’alternative gratuite la plus proche du fonctionnement d’After Effects et **l’outil à privilégier pour commencer un nouveau projet, plutôt que pour terminer celui d’un client**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**Les titres peuvent se superposer à d’autres séquences.** L’outil en ligne de commande d’EffectCraft a exporté un titre transparent que nous avons pu superposer à un clip terminé."
+      "h": "21c4dcf3b1be",
+      "t": "**Les titres peuvent se superposer à d’autres séquences.** Sur Mac, exportez un titre transparent en ProRes 4444 en ligne de commande."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -261,8 +261,8 @@
       "t": "**Les expressions After Effects doivent être réécrites.** HyperFrames utilise JavaScript pour contrôler les animations."
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**Il faudra peut-être passer par la ligne de commande pour obtenir un MP4.** Sur Mac, l’export a échoué dans l’éditeur installé par Get, qui n’a pas trouvé Chrome et n’a pas pu le télécharger. La ligne de commande a fonctionné."
+      "h": "0bf256b2002b",
+      "t": "**Il faudra peut-être passer par la ligne de commande pour obtenir un MP4.** Sur Mac, l’éditeur peut échouer à trouver ou télécharger Chrome."
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,7 +317,7 @@
       "t": "Puis-je ouvrir mes anciens projets After Effects ?"
     },
     "alt:after-effects:compat.body": {
-      "h": "6b2cb12cec34",
+      "h": "fabb4bdfa150",
       "t": "**Enregistrez une copie** et ouvrez-la sur l’ordinateur où After Effects trouve les clips d’origine. Les titres en Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais Arial a bien été conservé dans les fichiers enregistrés."
     },
     "alt:after-effects:compat.evidence": {
@@ -325,8 +325,8 @@
       "t": "Ce que EffectCraft lit dans un projet After Effects"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "Aucune des deux applications gratuites ne transfère proprement les projets vidéo terminés ; rendez d’abord les plans terminés dans After Effects."
+      "h": "5ced9b4f01d8",
+      "t": "Faites d’abord le rendu des plans terminés dans After Effects. Aucune des deux applications gratuites ne préserve à coup sûr les projets vidéo modifiables."
     },
     "alt:after-effects:compat.table.caption": {
       "h": "2d11073c100d",
@@ -537,8 +537,8 @@
       "t": "Lequel peut exporter un titre sur fond transparent ?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nLa vidéo apparaissait à travers les zones transparentes de notre titre HyperFrames dans Kdenlive et Shotcut, et à travers notre titre EffectCraft dans l’édition web de FilmCraft. Utilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
+      "h": "dc65f185d756",
+      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques de fond et exportez en ProRes 4444 via la ligne de commande du Mac. La transparence reste à vérifier dans l’éditeur web.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nUtilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

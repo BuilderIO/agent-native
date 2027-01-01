@@ -141,8 +141,8 @@
       "t": "EffectCraft 是免费工具中最接近 After Effects 工作方式的选择，**适合用来开始新项目，而不是完成客户项目**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**标题可以叠加在其他素材上。**EffectCraft 的命令行工具导出了透明标题，我们可以将它叠加到已完成的片段上。"
+      "h": "21c4dcf3b1be",
+      "t": "**标题可以叠加在其他素材上。**在 Mac 上，用命令行导出 ProRes 4444 格式的透明背景标题。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -261,8 +261,8 @@
       "t": "**After Effects 表达式需要重写。** HyperFrames 使用 JavaScript 控制动画。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**导出 MP4 可能需要用命令行。** 在 Mac 上，Get 安装的编辑器无法导出，因为它找不到或无法下载 Chrome。命令行可以正常导出。"
+      "h": "0bf256b2002b",
+      "t": "**导出 MP4 可能需要用命令行。**Mac 编辑器可能找不到 Chrome，也无法下载。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,7 +317,7 @@
       "t": "我可以打开以前的 After Effects 项目吗？"
     },
     "alt:after-effects:compat.body": {
-      "h": "6b2cb12cec34",
+      "h": "fabb4bdfa150",
       "t": "**另存副本**，在 After Effects 能找到原始片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
     },
     "alt:after-effects:compat.evidence": {
@@ -325,8 +325,8 @@
       "t": "EffectCraft 能从 After Effects 项目中读取什么"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "两款免费应用都无法干净地迁移已完成的视频项目；请先在 After Effects 中渲染已完成镜头。"
+      "h": "5ced9b4f01d8",
+      "t": "先在 After Effects 中渲染完成的镜头。两款免费应用都无法可靠保留可编辑的视频项目。"
     },
     "alt:after-effects:compat.table.caption": {
       "h": "2d11073c100d",
@@ -537,8 +537,8 @@
       "t": "哪款应用可以导出透明背景的标题？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，视频透过我们的 HyperFrames 标题的透明部分显示了出来；在 FilmCraft 网页版中，视频也透过我们的 EffectCraft 标题显示了出来。如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
+      "h": "dc65f185d756",
+      "t": "**三款都能。**在 EffectCraft 中隐藏背景图层，用 Mac 命令行导出 ProRes 4444。网页编辑器能否保留透明度尚未验证。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

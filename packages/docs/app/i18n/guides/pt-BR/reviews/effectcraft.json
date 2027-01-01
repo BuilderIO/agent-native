@@ -5,8 +5,8 @@
       "t": "Avaliação do EffectCraft: uma alternativa gratuita ao After Effects em 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "Dezembro de 2026 · Testamos arquivos de projeto e exportações na versão que você instala aqui (0.26.0 para a web), e fizemos mais exportações com a ferramenta de linha de comando para Mac 0.27.0"
+      "h": "aad728ff814c",
+      "t": "Dezembro de 2026 · Editor web e ferramenta de linha de comando para Mac"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -345,8 +345,8 @@
       "t": "O EffectCraft funciona no navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**Sim, mas tente exportar um trecho curto primeiro.** Conseguimos exportar em MP4 e ProRes no Chrome em um Mac, embora as tentativas anteriores de exportar em MP4 tenham falhado."
+      "h": "ac0b91ff1f58",
+      "t": "**Sim, mas tente exportar um trecho curto primeiro.** No Mac, tente ProRes se a exportação MP4 falhar no Chrome."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

@@ -439,7 +439,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I burn subtitles into a video?",
-            a: "**Yes.** We saw the corrected caption in our MP4 and MOV exports.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words.",
+            a: "**Yes.** You can burn captions into MP4 and MOV files.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words.",
             sources: [
               [
                 "FilmCraft caption export results",

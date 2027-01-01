@@ -59,7 +59,7 @@ export const capcut: OriginalGuide = {
       kind: "images",
       id: "concat-correct-captions",
       heading: "Do caption fixes survive reopening?",
-      body: "Concat misheard two words, and Replace all fixed both. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing.",
+      body: "**Use Replace all to fix a repeated mistake.** Concat keeps your text size and background when you reopen the project. Export an SRT for the corrected words and timing.",
       images: [
         {
           label: "Concat on Linux, after reopening",

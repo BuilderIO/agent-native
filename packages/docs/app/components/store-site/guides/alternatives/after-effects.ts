@@ -113,7 +113,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "EffectCraft is the closest free match for After Effects’ way of working, and **the place to start a new project rather than finish a client’s**.",
         good: [
-          "**Titles can sit over other footage.** EffectCraft’s command-line tool exported a transparent title that we could lay over a finished clip.",
+          "**Titles can sit over other footage.** On Mac, export a transparent title from the command line in ProRes 4444.",
           "**Tracked movement can drive a layer.** You can pin a title to something that moves, or key out a green screen behind it. We haven’t tried either.",
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
@@ -193,7 +193,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**After Effects expressions need rewriting.** HyperFrames uses JavaScript to control motion.",
-          "**You may need the command line to get an MP4.** Export failed on a Mac in the editor Get installs, because it couldn’t find or download Chrome. The command line worked.",
+          "**You may need the command line to get an MP4.** The Mac editor can fail to find or download Chrome.",
           "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [
@@ -242,7 +242,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     heading: "Can I open my old After Effects projects?",
     table: {
       takeaway:
-        "Neither free app carries finished video projects across cleanly; render finished shots in After Effects first.",
+        "Render finished shots in After Effects first. Neither free app reliably preserves an editable video project.",
       columns: ["After Effects project (.aep)", "What to expect"],
       rows: [
         {
@@ -263,7 +263,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       caption:
         "For a title change, leave missing clips alone. All 20 projects kept their video that way.",
     },
-    body: "**Save a copy** and open it on the computer where After Effects can find the original clips. Arial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept",
+    body: "**Save a copy** and open it on the computer where After Effects can find the original clips. Arial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "What EffectCraft reads from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",

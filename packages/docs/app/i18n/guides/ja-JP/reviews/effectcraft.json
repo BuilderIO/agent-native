@@ -5,8 +5,8 @@
       "t": "EffectCraftのレビュー：2027年に使える無料のAfter Effects代替ソフト"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026年12月 · ここでインストールするバージョン（Web版 0.26.0）のプロジェクトファイルと書き出しを検証。さらに、Mac用コマンドラインツール 0.27.0 で書き出しを検証しました"
+      "h": "aad728ff814c",
+      "t": "2026年12月 · ウェブ版と Mac コマンドラインツール"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -345,8 +345,8 @@
       "t": "EffectCraft はブラウザで使えますか？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**はい。ただし、まず短い動画で書き出しを試してください。** MacのChromeでMP4とProResの両方に書き出せましたが、それ以前にMP4の書き出しに何度か失敗しました。"
+      "h": "ac0b91ff1f58",
+      "t": "**はい。ただし、まず短い動画で書き出しを試してください。**Mac の Chrome で MP4 書き出しに失敗したら ProRes を試しましょう。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

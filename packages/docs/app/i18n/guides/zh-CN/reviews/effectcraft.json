@@ -5,8 +5,8 @@
       "t": "EffectCraft 评测：2027 年免费的 After Effects 替代软件"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026 年 12 月 · 我们在此处安装的版本（网页版 0.26.0）中测试了项目文件和导出，并通过 0.27.0 Mac 命令行工具测试了更多导出选项"
+      "h": "aad728ff814c",
+      "t": "2026 年 12 月 · 网页编辑器和 Mac 命令行工具"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -345,8 +345,8 @@
       "t": "EffectCraft 能在浏览器中运行吗？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**可以，但建议先试着导出一小段视频。** 我们在 Mac 上用 Chrome 成功导出了 MP4 和 ProRes，不过之前几次导出 MP4 都失败了。"
+      "h": "ac0b91ff1f58",
+      "t": "**可以，但建议先试着导出一小段视频。**在 Mac 上，如果 Chrome 中导出 MP4 失败，可以试试 ProRes。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

@@ -141,8 +141,8 @@
       "t": "EffectCraft は After Effects に近い使い方ができる無料アプリで、**クライアント案件を仕上げる場所ではなく、新しいプロジェクトを始める場所です**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**タイトルを別の映像に重ねられます。** EffectCraftのコマンドラインツールで背景が透明なタイトルを書き出し、完成したクリップに重ねられました。"
+      "h": "21c4dcf3b1be",
+      "t": "**タイトルを別の映像に重ねられます。**Mac のコマンドラインから背景が透明なタイトルを ProRes 4444 で書き出せます。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -261,8 +261,8 @@
       "t": "**After Effectsのエクスプレッションは書き直しが必要です。** HyperFramesではJavaScriptで動きを制御します。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。** Getからインストールしたエディターでは、Chromeを見つけられず、ダウンロードもできなかったため、Macで書き出しに失敗しました。コマンドラインでは書き出せました。"
+      "h": "0bf256b2002b",
+      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。**Mac 版では Chrome が見つからずダウンロードもできない場合があります。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,7 +317,7 @@
       "t": "古いAfter Effectsのプロジェクトを開けますか？"
     },
     "alt:after-effects:compat.body": {
-      "h": "6b2cb12cec34",
+      "h": "fabb4bdfa150",
       "t": "**コピーを保存**し、After Effects が元のクリップを参照できるパソコンで開いてください。ArialのタイトルはEffectCraftではAfter Effectsより少し幅広く見えることがありますが、保存したファイルではArialのままでした。"
     },
     "alt:after-effects:compat.evidence": {
@@ -325,8 +325,8 @@
       "t": "EffectCraftがAfter Effectsのプロジェクトから読み込む内容"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "どちらの無料アプリも完成済み動画プロジェクトをきれいに引き継げません。先に After Effects で完成ショットをレンダリングしてください。"
+      "h": "5ced9b4f01d8",
+      "t": "完成したショットは先に After Effects でレンダリングしましょう。どちらの無料アプリも編集可能な動画プロジェクトを確実に引き継ぐことはできません。"
     },
     "alt:after-effects:compat.table.caption": {
       "h": "2d11073c100d",
@@ -537,8 +537,8 @@
       "t": "透明な背景付きのタイトルを書き出せるのはどれですか？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**3 つすべてできます。** EffectCraft では背景レイヤーを非表示にして ProRes 4444 をエクスポートしてください。Mac のコマンドラインからは動作しましたが、Get がインストールする版では試していません。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\nKdenlive と Shotcut では HyperFrames のタイトルの透明部分から、FilmCraft の Web 版では EffectCraft のタイトルから下の映像が透けて見えました。透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
+      "h": "dc65f185d756",
+      "t": "**3 つすべてできます。**EffectCraft では背景レイヤーを非表示にし、Mac のコマンドラインから ProRes 4444 に書き出します。ウェブ版の透明度は未確認です。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\n透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

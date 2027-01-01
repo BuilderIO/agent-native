@@ -141,8 +141,8 @@
       "t": "EffectCraft는 After Effects의 작업 방식과 가장 가까운 무료 대안이며, **고객 프로젝트를 마무리할 때보다 새 프로젝트를 시작할 때 적합합니다**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**타이틀을 다른 영상 위에 올릴 수 있습니다.** EffectCraft의 명령줄 도구로 투명 타이틀을 내보내 완성된 클립 위에 올릴 수 있었습니다."
+      "h": "21c4dcf3b1be",
+      "t": "**타이틀을 다른 영상 위에 올릴 수 있습니다.** Mac에서 명령줄로 투명한 제목을 ProRes 4444로 내보내세요."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -261,8 +261,8 @@
       "t": "**After Effects 표현식은 다시 작성해야 합니다.** HyperFrames에서는 JavaScript로 모션을 제어합니다."
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**MP4를 만들려면 명령줄을 사용해야 할 수도 있습니다.** Get에서 설치되는 편집기 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다. 명령줄에서는 내보내기가 됐습니다."
+      "h": "0bf256b2002b",
+      "t": "**MP4를 만들려면 명령줄을 사용해야 할 수도 있습니다.** Mac 편집기에서 Chrome을 찾거나 다운로드하지 못할 수 있습니다."
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,7 +317,7 @@
       "t": "예전 After Effects 프로젝트를 열 수 있나요?"
     },
     "alt:after-effects:compat.body": {
-      "h": "6b2cb12cec34",
+      "h": "fabb4bdfa150",
       "t": "**사본을 저장한 뒤** After Effects에서 원본 클립을 찾을 수 있는 컴퓨터에서 여세요. Arial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에서도 Arial 서체는 유지됐습니다."
     },
     "alt:after-effects:compat.evidence": {
@@ -325,8 +325,8 @@
       "t": "EffectCraft가 After Effects 프로젝트에서 읽는 항목"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "두 무료 앱 모두 완성된 비디오 프로젝트를 깔끔하게 옮기지 못합니다. 완성된 샷은 먼저 After Effects에서 렌더링하세요."
+      "h": "5ced9b4f01d8",
+      "t": "완성된 샷은 먼저 After Effects에서 렌더링하세요. 두 무료 앱 모두 편집 가능한 영상 프로젝트를 온전히 유지한다고 보장하기 어렵습니다."
     },
     "alt:after-effects:compat.table.caption": {
       "h": "2d11073c100d",
@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\nKdenlive와 Shotcut에서는 HyperFrames 타이틀의 투명한 부분을 통해, FilmCraft 웹 에디션에서는 EffectCraft 타이틀을 통해 영상이 비쳐 보였습니다. 투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
+      "h": "dc65f185d756",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 Mac 명령줄에서 ProRes 4444로 내보내세요. 웹 편집기 투명도는 확인되지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\n투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

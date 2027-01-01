@@ -5,8 +5,8 @@
       "t": "EffectCraft 리뷰: 2027년 무료 After Effects 대안"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026년 12월 · 여기서 설치하는 버전(웹용 0.26.0)에서 프로젝트 파일과 내보내기를 테스트하고, 0.27.0 Mac 명령줄 도구로 추가 내보내기를 테스트했습니다"
+      "h": "aad728ff814c",
+      "t": "2026년 12월 · 웹 편집기 및 Mac 명령줄 도구"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -345,8 +345,8 @@
       "t": "EffectCraft는 브라우저에서 작동하나요?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**네. 다만 먼저 짧은 영상을 내보내 보세요.** Mac의 Chrome에서 MP4와 ProRes 모두 내보낼 수 있었지만 앞서 MP4 내보내기는 여러 번 실패했습니다."
+      "h": "ac0b91ff1f58",
+      "t": "**네. 다만 먼저 짧은 영상을 내보내 보세요.** Mac의 Chrome에서 MP4 내보내기가 실패하면 ProRes를 써 보세요."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
