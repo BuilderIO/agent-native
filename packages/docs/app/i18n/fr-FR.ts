@@ -257,6 +257,27 @@ const frFR = {
         alt: "Les portraits pixelisés des capitaines au-dessus des fils dans T3 Code.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Repérez les demandes en attente",
+        workflow:
+          "Depuis l’accueil, répondez aux questions, consultez les échecs et reprenez un chat. Choisissez vos cartes et votre fond dans Customize Foyer. Fleet et Activité en direct sont inclus.",
+        alt: "Accueil avec boîte de réception et chats récents",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Disposez vos chats sur un canevas",
+        workflow:
+          "Ouvrez Fleet à côté de la recherche. Rapprochez les cartes, filtrez avec Live ou cliquez sur un titre pour ouvrir le chat.",
+        alt: "Six cartes de chat reliées à un ordinateur",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Suivez les fichiers lus et modifiés par l’agent",
+        workflow:
+          "Cliquez sur l’icône de pulsation dans le chat. Dans Touched, ouvrez l’historique d’un fichier. Activez Follow dans Files pour suivre l’agent de dossier en dossier.",
+        alt: "Trois fichiers modifiés à côté du chat",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "Offrez à T3 Code un espace compact effet verre",
@@ -865,6 +886,9 @@ const frFR = {
       "thread-notifications": "Notifications par fil",
       "thread-compaction": "Mode de compactage des fils",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Activité en direct",
       "j3-code": "J3 Code",
       "workspace-panel": "Panneau d’espace de travail",
       "image-switcher": "Sélecteur d’images",
@@ -1100,6 +1124,9 @@ const frFR = {
         "Choisissez l’historique à conserver dans chaque fil T3 Code. Lancez chaque boucle avec une courte note.",
       captains:
         "Gardez vos agents et leurs fils en haut de la barre latérale. Par @be_arsh.",
+      foyer: "Repérez les demandes en attente",
+      "foyer-fleet": "Disposez vos chats sur un canevas",
+      "foyer-activity": "Suivez les fichiers lus et modifiés par l’agent",
       "j3-code":
         "Discussions sur une ligne par défaut, espace effet verre, compétences en premier dans le menu / et archivage des discussions terminées après confirmation. Inclut Panneau d’espace de travail et Sélecteur d’images.",
       "workspace-panel":

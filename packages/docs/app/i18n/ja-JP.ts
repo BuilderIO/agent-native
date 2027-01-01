@@ -246,6 +246,27 @@ const jaJP = {
         alt: "T3 Code のスレッドの上に並ぶキャプテンのドット絵。",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "対応が必要な作業を一覧する",
+        workflow:
+          "ホームで質問への回答、失敗した処理の確認、チャットの再開ができます。Customize Foyer でカードや壁紙を選べます。Fleet とライブアクティビティも含まれます。",
+        alt: "受信トレイと最近のチャットが並ぶホーム画面",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "キャンバスにチャットを並べる",
+        workflow:
+          "検索欄の横の Fleet を開き、関連するカードをドラッグしてまとめます。Live で絞り込み、タイトルをクリックするとチャットが開きます。",
+        alt: "1 台のマシンにつながる 6 枚のチャットカード",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "エージェントが読み書きしたファイルを追う",
+        workflow:
+          "チャットの波形アイコンをクリックし、Touched でファイルを選ぶと履歴が開きます。Files の Follow をオンにするとフォルダの移動を追えます。",
+        alt: "チャットの横に表示された編集済みファイル 3 件",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "T3 Code をコンパクトなガラス調ワークスペースに",
@@ -852,6 +873,9 @@ const jaJP = {
       "thread-notifications": "スレッドごとの通知",
       "thread-compaction": "スレッドの圧縮モード",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "ライブアクティビティ",
       "j3-code": "J3 Code",
       "workspace-panel": "ワークスペースパネル",
       "image-switcher": "画像スイッチャー",
@@ -1086,6 +1110,9 @@ const jaJP = {
         "T3 Code のスレッドごとに残す履歴を選び、短い引き継ぎメモでループを開始できます。",
       captains:
         "エージェントとスレッドをサイドバーの上部にまとめます。作者は @be_arsh です。",
+      foyer: "対応が必要な作業を一覧する",
+      "foyer-fleet": "キャンバスにチャットを並べる",
+      "foyer-activity": "エージェントが読み書きしたファイルを追う",
       "j3-code":
         "既定の1行コンパクトチャット、ガラス調のワークスペース、/ メニューでのスキル先頭表示、確認付きの完了チャットアーカイブ。ワークスペースパネルと画像スイッチャーも含まれます。",
       "workspace-panel":

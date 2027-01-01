@@ -244,6 +244,27 @@ const koKR = {
         alt: "T3 Code 스레드 위에 표시된 캡틴의 픽셀 초상화.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "확인이 필요한 작업 모아 보기",
+        workflow:
+          "홈에서 질문에 답하고 실패한 작업을 확인하거나 대화를 이어 가세요. Customize Foyer에서 카드와 배경을 선택하세요. Fleet과 실시간 활동이 포함됩니다.",
+        alt: "받은 편지함과 최근 대화가 있는 홈 화면",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "캔버스에 대화 배치하기",
+        workflow:
+          "검색 옆의 Fleet을 열고 관련 카드를 끌어서 모으세요. Live로 필터링하거나 제목을 클릭해 대화를 여세요.",
+        alt: "한 컴퓨터에 연결된 대화 카드 여섯 개",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "에이전트가 읽고 수정하는 파일 확인하기",
+        workflow:
+          "대화에서 맥박 아이콘을 누르고 Touched에서 파일을 선택해 기록을 확인하세요. Files의 Follow를 켜면 폴더 이동을 따라갑니다.",
+        alt: "대화 옆에 표시된 수정 파일 세 개",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "T3 Code에 컴팩트한 글래스 스타일 워크스페이스 적용",
@@ -849,6 +870,9 @@ const koKR = {
       "thread-notifications": "스레드별 알림",
       "thread-compaction": "스레드 압축 모드",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "실시간 활동",
       "j3-code": "J3 Code",
       "workspace-panel": "워크스페이스 패널",
       "image-switcher": "이미지 전환기",
@@ -1082,6 +1106,9 @@ const koKR = {
         "T3 Code 스레드마다 유지할 기록을 정하고 짧은 인계 메모로 루프를 시작하세요.",
       captains:
         "에이전트와 스레드를 사이드바 상단에 모아 둡니다. 제작자 @be_arsh.",
+      foyer: "확인이 필요한 작업 모아 보기",
+      "foyer-fleet": "캔버스에 대화 배치하기",
+      "foyer-activity": "에이전트가 읽고 수정하는 파일 확인하기",
       "j3-code":
         "기본 한 줄 컴팩트 채팅, 글래스 스타일 워크스페이스, / 메뉴 스킬 우선 표시, 확인 후 정리된 채팅 보관 기능을 제공합니다. 워크스페이스 패널과 이미지 전환기가 포함됩니다.",
       "workspace-panel":

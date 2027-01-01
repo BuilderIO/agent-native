@@ -480,6 +480,9 @@ it("gives every released mod the way into Desktop that fits it", () => {
   expect(kinds.mod).toEqual(
     expect.arrayContaining([
       "j3-code",
+      "foyer",
+      "foyer-fleet",
+      "foyer-activity",
       "workspace-panel",
       "image-switcher",
       "captains",
@@ -498,7 +501,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
     // oracle-change: Four existing source packages now have their own Store listings.
     // oracle-change: Four T3 packages now open their own mod pages.
     // oracle-change: PhotoCraft Turbo opens its own mod page.
-    mod: 203,
+    // oracle-change: Foyer and its two standalone tools each open a mod page.
+    mod: 206,
     app: 4,
     search: 0,
     terminal: terminal.length,

@@ -107,6 +107,9 @@ import superProductivityQuickCapture from "../../../mods/super-productivity/supe
 import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "json" };
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import captains from "../../../mods/t3/captains/mod.json" with { type: "json" };
+import foyerActivity from "../../../mods/t3/foyer-activity/mod.json" with { type: "json" };
+import foyerFleet from "../../../mods/t3/foyer-fleet/mod.json" with { type: "json" };
+import foyer from "../../../mods/t3/foyer/mod.json" with { type: "json" };
 import imageSwitcher from "../../../mods/t3/image-switcher/mod.json" with { type: "json" };
 import j3Code from "../../../mods/t3/j3-code/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
@@ -837,6 +840,18 @@ export const sourcePackages = {
   "j3-code": {
     manifest: j3Code,
     patchId: "ed0671ceb273fec395a798911fa3e9803dac9b9353dd7d86970b61486329609b",
+  },
+  foyer: {
+    manifest: foyer,
+    patchId: "1179f13a7bb3357c17af6e47318bbc866d2766b5ebde328b059b21cb6a11e588",
+  },
+  "foyer-fleet": {
+    manifest: foyerFleet,
+    patchId: "16f55788197de51b5f4e398e9b6cab25c61cb023a4d0f57c5dfe31e9d8eaf444",
+  },
+  "foyer-activity": {
+    manifest: foyerActivity,
+    patchId: "a44c75b26836970791302494ca1e162ea837271c27f444b925a1089180b75904",
   },
   "workspace-panel": {
     manifest: workspacePanel,

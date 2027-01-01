@@ -207,6 +207,27 @@ const zhCN = {
         alt: "T3 Code 会话上方的队长像素头像。",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "查看需要你处理的事项",
+        workflow:
+          "在主页回答问题、检查失败的任务或继续最近的对话。在 Customize Foyer 中选择卡片和壁纸。包含 Fleet 和实时活动。",
+        alt: "显示收件箱和最近对话的主页",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "在画布上排列对话",
+        workflow:
+          "打开搜索框旁的 Fleet，拖动卡片将相关对话放在一起。用 Live 筛选，点击标题打开对话。",
+        alt: "连接到同一台电脑的六张对话卡片",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "跟踪智能体读取和修改的文件",
+        workflow:
+          "点击对话中的脉冲图标，在 Touched 中选择文件即可查看历史记录。在 Files 中开启 Follow 即可跟随智能体切换文件夹。",
+        alt: "对话旁的三个已编辑文件",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "为 T3 Code 带来紧凑的玻璃质感工作区",
@@ -800,6 +821,9 @@ const zhCN = {
       "thread-notifications": "会话通知",
       "thread-compaction": "会话压缩模式",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "实时活动",
       "j3-code": "J3 Code",
       "workspace-panel": "工作区面板",
       "image-switcher": "图片切换器",
@@ -1031,6 +1055,9 @@ const zhCN = {
       "thread-compaction":
         "为每个 T3 Code 会话设置保留的历史记录。每轮循环从简短的交接笔记开始。",
       captains: "将智能体及其会话保留在侧边栏顶部。作者 @be_arsh。",
+      foyer: "查看需要你处理的事项",
+      "foyer-fleet": "在画布上排列对话",
+      "foyer-activity": "跟踪智能体读取和修改的文件",
       "j3-code":
         "默认单行紧凑会话、玻璃质感工作区、/ 菜单优先显示技能，以及确认后归档已完成会话。包含工作区面板和图片切换器。",
       "workspace-panel":

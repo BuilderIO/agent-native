@@ -955,6 +955,54 @@
       }
     },
     {
+      "id": "foyer",
+      "app": "t3",
+      "title": "Foyer",
+      "summary": "See what needs your attention when you start a new chat.",
+      "url": "https://www.agent-native.com/apps/mods/foyer/",
+      "status": "source",
+      "source": {
+        "id": "foyer",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "208012fd1fae5631625a2abbf185c3a0c93458bbee5f699b4802c0010d96ae85",
+        "patch": "26f514a899c8221ed46cd38e3dbe8bb1bf58116e84040db60ecaa5128a0815ad",
+        "identity": "1179f13a7bb3357c17af6e47318bbc866d2766b5ebde328b059b21cb6a11e588"
+      }
+    },
+    {
+      "id": "foyer-fleet",
+      "app": "t3",
+      "title": "Foyer Fleet",
+      "summary": "Arrange chats on a canvas and open the one that needs you.",
+      "url": "https://www.agent-native.com/apps/mods/foyer-fleet/",
+      "status": "source",
+      "source": {
+        "id": "foyer-fleet",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "d8958d4a8346c3f0ffee0326f8c7a4ba0a4c1955b93d1d224909180800de8cc5",
+        "patch": "b3e597e2cc45853b937cbe4ffeb47f555bc99bc46a24479437c157590aac5882",
+        "identity": "16f55788197de51b5f4e398e9b6cab25c61cb023a4d0f57c5dfe31e9d8eaf444"
+      }
+    },
+    {
+      "id": "foyer-activity",
+      "app": "t3",
+      "title": "Live Activity",
+      "summary": "Follow the files your agent reads and changes.",
+      "url": "https://www.agent-native.com/apps/mods/foyer-activity/",
+      "status": "source",
+      "source": {
+        "id": "foyer-activity",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "7d0b0d557780b28c08a1dbe5e4400f706a11d768d0c474976f8d3f1644f06ff2",
+        "patch": "caab0985bec42818bb3c632f49193e865fb8a3bce22acb1ad67287df423e09a0",
+        "identity": "a44c75b26836970791302494ca1e162ea837271c27f444b925a1089180b75904"
+      }
+    },
+    {
       "id": "workspace-panel",
       "app": "t3",
       "title": "Workspace Panel",

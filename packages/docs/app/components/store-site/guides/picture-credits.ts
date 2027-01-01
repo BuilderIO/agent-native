@@ -43,6 +43,13 @@ credit(
 );
 credit(
   {
+    text: "Foyer video by @_spacepi (excerpt)",
+    href: "https://x.com/_spacepi/status/2138711609396941103",
+  },
+  "/store-preview/mods/foyer.mp4",
+);
+credit(
+  {
     text: "J3 Code video by @worlz_ (excerpt)",
     href: "https://x.com/worlz_/status/2138319201064419771",
   },
