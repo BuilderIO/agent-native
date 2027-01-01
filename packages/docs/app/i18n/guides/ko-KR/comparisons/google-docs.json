@@ -157,8 +157,8 @@
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. Get을 선택하면 웹 편집기가 설치됩니다. 여기서는 Word 파일을 저장할 수 있었지만 PDF로 내보낼 수는 없었습니다."
+      "h": "51f007c6e071",
+      "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. 여기서 설치하는 버전은 웹 편집기이며, Word 파일을 저장할 수는 있었지만 PDF로 내보낼 수는 없었습니다."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**Word 다운로드 후에도 원본은 Google Drive에 남습니다.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "PDF 페이지 수는 공개된 Word 파일 22개에서 나옵니다(GenOffice는 21개를 완성했습니다). Get은 그 개수에 포함되지 않은 WordCraft의 웹판을 설치합니다."
+      "h": "98d74698c7b3",
+      "t": "PDF 페이지 수는 공개된 Word 파일 22개에서 나옵니다(GenOffice는 21개를 완성했습니다). 여기서 설치하는 버전은 그 개수에 포함되지 않은 WordCraft의 웹판입니다."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "이 속도 등급은 LibreOffice Writer, ONLYOFFICE와 함께 Microsoft Word로 테스트한 결과입니다. Google Docs와 별도로 테스트한 결과에서는 WordCraft가 A 등급을 받았습니다."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "함께 편집하는 오픈 소스 종단간 암호화 문서용, 무료 공개 서버 이용 가능"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**Mac에서 단어 바꾸기와 PDF·Word 파일 저장은 LibreOffice Writer가 가장 빨랐습니다.** 긴 문서 전체에서 단어를 바꾸고 Word 파일을 저장하는 데는 Google Docs가 가장 오래 걸렸습니다."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",

@@ -157,8 +157,8 @@
       "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? の見出しをクリックして［中央揃え］を選ぶと見出しがページ中央に揃い、［左揃え］をクリックすると左余白に戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraftは、図番号、脚注、参考文献が必要なレポートに向いています。Getを選ぶとWebエディターがインストールされます。Wordファイルは保存できましたが、PDFは書き出せませんでした。"
+      "h": "51f007c6e071",
+      "t": "WordCraft は図番号、脚注、参考文献が必要なレポートに向いています。ここでインストールするバージョンは Web エディターで、Word ファイルは保存できましたが、PDF は書き出せませんでした。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**Wordダウンロードでは元のファイルがGoogle Driveに残ります。**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "PDF ページ数は公開 Word ファイル22件から得られます（GenOffice は21件を完了）。Get は WordCraft のウェブ版をインストールしますが、それはその件数には含まれていません。"
+      "h": "98d74698c7b3",
+      "t": "PDF ページ数は公開 Word ファイル 22 件から得られます（GenOffice は 21 件を完了）。ここでインストールするバージョンは WordCraft のウェブ版で、その件数には含まれていません。"
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "この速度の評価は、LibreOffice Writer や ONLYOFFICE と並べて行った Microsoft Word とのテストによるものです。Google Docs との別テストでは、WordCraft は A を獲得しました。"
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "複数人で共同編集できる、エンドツーエンド暗号化対応のオープンソースドキュメント向け（無料の公開サーバーあり）"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft の幅広い星雲写真を持つニュースレター"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**Macでは、単語の置換とPDF・Wordファイルの保存はLibreOffice Writerが最速でした。** 長い文書全体の単語の置換とWordファイルの保存に最も時間がかかったのはGoogle Docsでした。"
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",

@@ -421,8 +421,8 @@
       "t": "**빈 문자열과 기본값 없음은 서로 다른 설정이다.** 저희 샘플 DBML 파일에서 Agent-Native가 설치한 drawDB 에디션은 텍스트 열의 빈 기본값을 삭제했다. 두 번째 복사본에서는 빈 값이 아닌 값을 유지했다."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Get이 설치하는 drawDB 버전으로 만든 간단한 가상 books 테이블. note 열 설정을 열었고 Default 필드는 비어 있습니다"
+      "h": "ab29c17cc2d1",
+      "t": "여기서 설치하는 drawDB 버전으로 만든 간단한 가상 books 테이블. note 열 설정을 열었고 Default 필드는 비어 있습니다"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

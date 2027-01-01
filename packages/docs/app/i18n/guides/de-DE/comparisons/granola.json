@@ -226,8 +226,8 @@
       "t": "**Größere lokale Modelle erfordern unter Linux zusätzliche Einrichtung.** Das Erhöhen des Kontextlimits von Ollama verbesserte die Aufgabenverfolgung mit Qwen 3.5 4B, obwohl Zusammenfassungen weiterhin Details erfanden."
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "47856bb0f64a",
-      "t": "**Get installiert auf dem Mac eine Version, die lokale Modellserver blockiert.** Sie kann sich für lokale Zusammenfassungen nicht mit Ollama oder LM Studio verbinden, und Apple Speech erfordert einen separaten Download."
+      "h": "43276bcba11e",
+      "t": "**Der Mac-Build, den Sie hier installieren, blockiert lokale Modellserver.** Er kann sich für lokale Zusammenfassungen nicht mit Ollama oder LM Studio verbinden, und Apple Speech erfordert einen separaten Download."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "cd05e1949977",
@@ -434,8 +434,8 @@
       "t": "Granola auf seiner Seite ansehen"
     },
     "cmp:granola:gridIntro": {
-      "h": "f82fd03f56a8",
-      "t": "**Meetily und Yogurt können Besprechungen auf Ihrem Mac zusammenfassen.** Mit Anarlog gelang uns das lokal unter Linux, mit der Mac-Version aus dem Store jedoch nicht. Granola erstellt Zusammenfassungen online."
+      "h": "0515e23ae630",
+      "t": "**Meetily und Yogurt können Zusammenfassungen auf Ihrem Mac erstellen.** Mit Anarlog gelang uns das lokal auch unter Linux, mit der Mac-Version, die Sie hier installieren, jedoch nicht. Granola erstellt Zusammenfassungen online."
     },
     "cmp:granola:takeaway": {
       "h": "2459a79ebe47",
@@ -458,8 +458,8 @@
       "t": "Granola und Yogurt können Namen aus Zoom, Teams und Google Meet übernehmen. Andernfalls zeigt Granola Me und Them, und Yogurt markiert die Gegenseite als Them. Anarlog versieht Sprecher mit allgemeinen Bezeichnungen und lässt Sie diese umbenennen. In Meetily erfordern Sprechernamen das kostenpflichtige Pro."
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "1cbdd6a996b6",
-      "t": "Meetily und Yogurt laden ein lokales Modell herunter. Anarlog arbeitet unter Linux mit Ollama zusammen, während die über Get installierte Mac-Version Verbindungen zu Ollama und LM Studio blockiert. Granola erstellt Zusammenfassungen online."
+      "h": "2fb816a408c0",
+      "t": "Meetily und Yogurt laden ein lokales Modell herunter. Anarlog arbeitet unter Linux mit Ollama zusammen, während der Mac-Build, den Sie hier installieren, Verbindungen zu Ollama und LM Studio blockiert. Granola erstellt Zusammenfassungen online."
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "1dcbdedffdf2",
@@ -490,8 +490,8 @@
       "t": "Yogurt liest CSV-Dateien von Granola. Anarlog bietet den Import an, wenn es die Granola-App erkennt. In Meetily fanden wir keinen Import für Granola-Notizen. Einen echten Granola-Export haben wir weder in Yogurt noch in Anarlog getestet."
     },
     "cmp:granola:row:offline.note": {
-      "h": "18bf04a4f824",
-      "t": "Meetily und Yogurt transkribieren und fassen offline zusammen, nachdem ihre Modelle heruntergeladen wurden. Anarlog unterstützt Offline-Zusammenfassungen unter Linux; in der Mac-Version von Get konnten wir nur die lokale Aufnahme bestätigen."
+      "h": "ed2ab3ed590e",
+      "t": "Meetily und Yogurt transkribieren und fassen offline zusammen, nachdem ihre Modelle heruntergeladen wurden. Anarlog unterstützt Offline-Zusammenfassungen unter Linux. In dem Mac-Build, den Sie hier installieren, konnten wir nur die lokale Aufnahme bestätigen."
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "Behalten die kostenlosen Apps meine Besprechungen auf meinem Computer?"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "13e0531e0d7f",
-      "t": "**Meetily und Yogurt können lokal transkribieren und zusammenfassen.** Das gelang uns auch mit Anarlog unter Linux. Die Mac-Version aus dem Store blockiert Verbindungen zu lokalen Modellservern.\n\nWenn Sie in Meetily eine Online-KI wählen, sendet sie den Text des Transkripts, aber nicht den Ton."
+      "h": "739f285cd872",
+      "t": "**Meetily und Yogurt können lokal transkribieren und zusammenfassen.** Das haben wir mit Anarlog unter Linux bestätigt. Die Mac-Version, die Sie hier installieren, blockiert Verbindungen zu lokalen Modellservern.\n\nWenn Sie in Meetily eine Online-KI wählen, sendet sie den Text des Transkripts, aber nicht den Ton."
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",

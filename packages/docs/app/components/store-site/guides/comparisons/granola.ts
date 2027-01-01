@@ -11,7 +11,7 @@ const granolaDocs = "https://docs.granola.ai/help-center";
 export const granola: GuideData = {
   slug: "granola",
   gridIntro:
-    "**Meetily and Yogurt can write summaries on your Mac.** We also got local summaries from Anarlog on Linux, but couldn’t on the Mac version installed through Get. Granola writes summaries online.",
+    "**Meetily and Yogurt can write summaries on your Mac.** We also got local summaries from Anarlog on Linux, but couldn’t on the Mac version you install here. Granola writes summaries online.",
   grid: {
     apps: ["Granola", "Meetily", "Anarlog", "Yogurt"],
     rows: [
@@ -59,7 +59,7 @@ export const granola: GuideData = {
         name: "Writes the summary on your computer",
         values: ["missing", "verified", "partial", "verified"],
         tested: [1, 2, 3],
-        note: "Meetily and Yogurt download a local model. Anarlog works with Ollama on Linux, while the Mac build installed through Get blocks connections to Ollama and LM Studio. Granola writes summaries online.",
+        note: "Meetily and Yogurt download a local model. Anarlog works with Ollama on Linux, while the Mac build you install here blocks connections to Ollama and LM Studio. Granola writes summaries online.",
         sources: [
           `${granolaDocs}/taking-notes/ai-enhanced-notes`,
           meetily,
@@ -162,7 +162,7 @@ export const granola: GuideData = {
         name: "Works without the internet",
         values: ["missing", "verified", "partial", "verified"],
         tested: [1, 2, 3],
-        note: "Meetily and Yogurt transcribe and summarize offline after downloading their models. Anarlog supports offline summaries on Linux; on the Mac build from Get, we could only verify local recording.",
+        note: "Meetily and Yogurt transcribe and summarize offline after downloading their models. Anarlog supports offline summaries on Linux. On the Mac build you install here, we could only verify local recording.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           meetily,
@@ -260,7 +260,7 @@ export const granola: GuideData = {
     ],
     [
       "Do the free apps keep my meetings on my computer?",
-      "**Meetily and Yogurt can transcribe and summarize locally.** We verified that in Anarlog on Linux. The Mac version from Get blocks connections to local model servers.\n\nIf you choose an online AI in Meetily, it sends the text of the transcript but not the sound.",
+      "**Meetily and Yogurt can transcribe and summarize locally.** We verified that in Anarlog on Linux. The Mac version you install here blocks connections to local model servers.\n\nIf you choose an online AI in Meetily, it sends the text of the transcript but not the sound.",
       "What Meetily keeps on your computer",
       meetily,
     ],

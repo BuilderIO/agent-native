@@ -349,8 +349,8 @@
       "t": "有 shell 集成时的命令历史"
     },
     "alt:warp:compat.table.row[1].c[2]": {
-      "h": "5137b9afcb0a",
-      "t": "它的“共享”按钮会生成类似 iterm2:/command?c=date 的链接。对方的 iTerm2 会提供运行该命令的选项；**链接里不包含您的输出**。"
+      "h": "cd0d846c6b8f",
+      "t": "它的“共享”按钮会生成类似 iterm2:/command?c=date 的链接。对方的 iTerm2 会提供运行该命令的选项。**链接里不包含您的输出。**"
     },
     "alt:warp:cred[0].text": {
       "h": "c4f6f318ecd8",
@@ -381,8 +381,8 @@
       "t": "适合想在 Mac、Linux 和 Windows 上使用同一款终端的用户"
     },
     "orig:warp:perf.summary": {
-      "h": "be55ce466205",
-      "t": "**Ghostty 处理海量输出的速度远快于 Warp**，包括带颜色的输出和日文文本。"
+      "h": "77c124c0f848",
+      "t": "**Ghostty 处理数 GB 级别输出的速度远快于 Warp**，包括带颜色的日志和日文文本。这些是针对海量文本流的压力测试，并非日常输入或简短命令的输出。"
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -469,8 +469,8 @@
       "t": "在 Ghostty 里，在 Fish 4.1 或更新版本、Nushell 0.111 或更新版本里，普通点击就能移动光标。在其他 shell 里取决于 Ghostty 的 shell 集成。在 iTerm2 里，Auto Composer 给你一个 Mac 文本框编辑命令，但需要 shell 集成。否则编辑是你的 shell 的事，也可以打开 option 点击移动光标。"
     },
     "cmp:warp:row:suggestions.note": {
-      "h": "74ca4a3427f3",
-      "t": "Warp 会在你输入时推荐并补全命令。Ghostty 本身没有这项功能；在任一终端中，Fish 等 Shell 都可以推荐命令。iTerm2 可以根据你的历史记录推荐命令，但需要先安装它的 Shell 集成。"
+      "h": "1099f0e3cb12",
+      "t": "Warp 会在你输入时推荐并补全命令。Ghostty 本身没有这项功能。在任一终端中，Fish 等 Shell 都可以推荐命令。iTerm2 可以根据你的历史记录推荐命令，但需要先安装它的 Shell 集成。"
     },
     "cmp:warp:row:command-blocks.note": {
       "h": "b4109cbdb0ed",
@@ -485,12 +485,12 @@
       "t": "Warp 和 Ghostty 可以左右或上下拆窗口。iTerm2 用 Cmd+D 和 Cmd+Shift+D 把标签拆成窗格。"
     },
     "cmp:warp:row:plain-english.note": {
-      "h": "cbcac04665a9",
-      "t": "Ghostty 这项来自 Suggest commands 模组，仅在 Mac 上。配上自有 AI key 并同意后，iTerm2 的 Composer 能把“find large files”这类大白话请求变成建议的命令。默认关闭。"
+      "h": "3b1425be321c",
+      "t": "Ghostty 通过可选的 Suggest commands 模组（你在此处安装的附加组件）提供这项功能，仅在 Mac 上可用。配上自有 AI key 并同意后，iTerm2 的 Composer 能把“find large files”这类大白话请求变成建议的命令。它默认关闭。"
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "b3d7b64db065",
-      "t": "Warp 和 Ghostty 都有命令面板。在 iTerm2 的 Open Quickly（Cmd+Shift+O）中，不加斜杠直接输入 split 或 find 就能找到菜单命令。我们可以运行 Show Composer，但还没有逐一检查所有操作。"
+      "h": "426e0d3fcc68",
+      "t": "Warp 和 Ghostty 都有命令面板。iTerm2 的 Open Quickly（Cmd+Shift+O）可以查找菜单命令并能打开 Composer，不过我们还没有检查每一项操作。"
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",
@@ -589,16 +589,16 @@
       "t": "Hacker News，2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "be55ce466205",
-      "t": "**Ghostty 处理海量输出的速度远快于 Warp**，包括带颜色的输出和日文文本。"
+      "h": "77c124c0f848",
+      "t": "**Ghostty 处理数 GB 级别输出的速度远快于 Warp**，包括带颜色的日志和日文文本。这些是针对海量文本流的压力测试，并非日常输入或简短命令的输出。"
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "2026年12月23日 · 我们测量了每款终端处理三大段文本所需的时间：约 403 million 行（31.8 GB）的服务器日志、彩色测试输出（6.8 GB）和日文商品列表（12.9 GB）。两款应用都在全屏模式下运行，此模式下终端不会保留之前的行供回看。Warp 通常会分块显示输出，我们没有测量这种模式。我们没有测量短输出、输入、滚动或启动时间。测试在一台搭载 M4、内存为 16 GB、运行 macOS 26.6.2 的 Mac mini 上进行。Warp 0.2026.12.16.08.18.00 和 Ghostty 1.4.0 均已退出登录。共测试三轮，轮流先运行。每次计时从向终端发送第一段文本开始，到发送最后一行后终端作出响应为止；这不代表屏幕上已完整显示结果。两款应用的文本区域相同，均为 128 列、47 行。为此，我们隐藏了 Warp 的标签页侧边栏并调整了窗口大小；Warp 的窗口高度多出 63 像素。有一轮测试因 macOS 在测试期间记录了通知中的活动而作废，随后两款应用都重新测试。方法出现问题后，我们重复了练习测试。第三轮计入测试的期间，macOS 记录了更新活动。我们的记录未显示活动发生在哪项任务中。Warp 默认打开时带有第二个空闲标签页。我们没有单独测量该标签页的处理器占用情况。此前一组测试的三轮数据在查看计时结果前就作废了，因为两条 macOS 通知挡住了 Warp 文本区域的一角。"
     },
     "cmp:warp:add[0].summary": {
-      "h": "c813b5367e00",
-      "t": "**Warp 处理海量输出的速度远快于 iTerm2。** 如果你通过终端发送非常大的日志，这一点很重要。"
+      "h": "9634497d9d0f",
+      "t": "**Warp 处理数 GB 级别输出的速度远快于 iTerm2。** 这些是巨大的压力测试文件，并非普通文本，因此这一差异主要在你需要通过终端传输海量日志时才有影响。"
     },
     "cmp:warp:add[0].method": {
       "h": "90ba3ff2d87d",

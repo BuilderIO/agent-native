@@ -137,8 +137,8 @@
       "t": "**可以離線使用。** PdfCraft 在本機執行，不需上傳檔案或建立帳號。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "10a7210323a4",
-      "t": "**Get 安裝的版本會將副本儲存在 Downloads。**即使進行過刪除頁面或檔案修復，你的原始 PDF 依然保持不變。"
+      "h": "1d4421fa0afc",
+      "t": "**您在此安裝的版本會將副本儲存在 Downloads。** 即使進行過刪除頁面或檔案修復，您的原始 PDF 依然保持不變。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
       "h": "2f1a2bd51ab5",

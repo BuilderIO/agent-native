@@ -189,7 +189,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Most transcripts got a name or date wrong.** Fix any wrong date in the transcript first, or the summary will repeat it.",
           "**Summary quality depends on the model you set up.** With Llama 3.2, the model its guide suggests, none of the summaries were ready to send.",
           "**Larger local models need extra setup on Linux.** Raising Ollama’s context limit improved task tracking with Qwen 3.5 4B, though summaries still added details nobody said.",
-          "**Get installs a Mac build that blocks local model servers.** It can’t connect to Ollama or LM Studio for local summaries, and Apple Speech requires a separate download.",
+          "**The Mac build you install here blocks local model servers.** It can’t connect to Ollama or LM Studio for local summaries, and Apple Speech requires a separate download.",
           "**Search may only find titles.** Words inside your notes and transcripts may not turn up in search.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],

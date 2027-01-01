@@ -24,7 +24,7 @@ export const warp: GuideData = {
         id: "suggestions",
         name: "Suggestions as you type",
         values: ["verified", "missing", "partial"],
-        note: "Warp suggests commands and completes them as you type. Ghostty itself does not; a shell such as Fish can suggest commands in either terminal. iTerm2 can suggest commands from your history, but only once you install its shell integration.",
+        note: "Warp suggests commands and completes them as you type. Ghostty itself does not. A shell such as Fish can suggest commands in either terminal. iTerm2 can suggest commands from your history, but only once you install its shell integration.",
         sources: [
           "https://github.com/warpdotdev/warp/blob/8d8c6aaa2055b581cbfde79a76819257913f072a/crates/warp_completer/src/completer/suggest/mod.rs#L620-L624",
           "https://ghostty.org/docs/features/shell-integration",
@@ -68,7 +68,7 @@ export const warp: GuideData = {
         id: "plain-english",
         name: "Get a command from plain English",
         values: ["verified", "mod", "partial"],
-        note: "Ghostty gets this from the Suggest commands mod, on Mac only. With your own AI key and consent, iTerm2’s Composer can turn a plain-English request such as “find large files” into a suggested command. It is off by default.",
+        note: "Ghostty adds this through the optional Suggest commands mod (an add-on you install here), on Mac only. With your own AI key and consent, iTerm2’s Composer can turn a plain-English request such as “find large files” into a suggested command. It is off by default.",
         sources: [
           "https://docs.warp.dev/",
           "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
@@ -80,7 +80,7 @@ export const warp: GuideData = {
         id: "command-palette",
         name: "Search for any action",
         values: ["verified", "verified", "partial"],
-        note: "Warp and Ghostty have a command palette. In iTerm2’s Open Quickly (Cmd+Shift+O), we found menu commands by typing split or find without a slash. We could run Show Composer, but we haven’t checked every action.",
+        note: "Warp and Ghostty have a command palette. iTerm2’s Open Quickly (Cmd+Shift+O) finds menu commands and can open Composer, though we haven’t checked every action.",
         sources: [
           "https://docs.warp.dev/terminal/command-palette/",
           "https://ghostty.org/docs/config/keybind/reference",

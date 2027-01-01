@@ -85,8 +85,8 @@
       "t": "Ghostty mostra o log do Git ao lado dos arquivos alterados e do git status."
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**O Ghostty lidou com saídas enormes bem mais rápido que o Warp**, incluindo saída colorida e texto em japonês."
+      "h": "77c124c0f848",
+      "t": "**O Ghostty lidou com saídas de vários gigabytes bem mais rápido que o Warp**, incluindo logs coloridos e texto em japonês. Estes são testes de estresse de fluxos enormes de texto, não digitação do dia a dia nem saída curta de comandos."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

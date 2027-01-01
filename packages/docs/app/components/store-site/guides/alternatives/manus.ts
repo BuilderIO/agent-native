@@ -181,7 +181,7 @@ export const manusAlternatives: AlternativesGuide = {
       review: {
         clip: openclawSkills,
         intro:
-          "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version Get installs leaves out its chat apps and schedules**.",
+          "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version you install here leaves out its chat apps and schedules**.",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",

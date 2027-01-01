@@ -197,7 +197,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I read my Memos notes on my phone?",
-            a: "**Only if your phone can reach the computer running Memos.** You can use a browser while that computer is on, but the version Get installs keeps notes on one Mac.",
+            a: "**Only if your phone can reach the computer running Memos.** You can use a browser while that computer is on, but the version you install here keeps notes on one Mac.",
             sources: [
               ["Memos documentation", "https://usememos.com/docs/usage/memos"],
               [
