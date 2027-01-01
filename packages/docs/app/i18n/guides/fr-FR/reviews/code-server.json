@@ -105,7 +105,7 @@
       "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "rev:code-server:method[0][0]": {
-      "h": "4f4ec2802f7e",
+      "h": "2f626dbb01ad",
       "t": "Nous avons vérifié les fonctionnalités de la version que vous installez ici, et recherché sur Open VSX les 50 extensions VS Code les plus installées (36 étaient répertoriées). Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur (et dans un profil Chrome vierge), nous avons vérifié le thème clair, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U pour passer le texte sélectionné en majuscules et vérifié le fichier enregistré. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "rev:code-server:method[1][0]": {

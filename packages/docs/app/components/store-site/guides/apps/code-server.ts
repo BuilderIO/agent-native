@@ -355,7 +355,7 @@ export const codeServer: AppGuide = {
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.",
   method: [
     [
-      "We checked the features of the version you install here, and checked Open VSX for the 50 most installed VS Code extensions (36 were listed). We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server (and in a fresh Chrome profile), we checked the light theme, relative line numbers and word wrap, then used Alt+Shift+U to uppercase selected text and checked the saved file. We didn’t try this move in the version you install here.",
+      "We checked the features of the version you install here, and found 36 of 50 most installed VS Code extensions listed on Open VSX. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server (and in a fresh Chrome profile), we checked the light theme, relative line numbers and word wrap, then used Alt+Shift+U to uppercase selected text and checked the saved file. We didn’t try this move in the version you install here.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",

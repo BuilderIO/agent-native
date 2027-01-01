@@ -105,7 +105,7 @@
       "t": "**Zed terminó primero las tres ediciones con archivos grandes**, seguido de VS Code de Microsoft, Cursor y VS Code (OSS). Estas ediciones funcionan sin iniciar sesión. La nota no indica lo rápido que Tab sugiere código ni lo que tarda un agente en terminar una tarea."
     },
     "rev:code-server:method[0][0]": {
-      "h": "4f4ec2802f7e",
+      "h": "2f626dbb01ad",
       "t": "Comprobamos las funciones de la versión que instalas aquí y consultamos en Open VSX las 50 extensiones de VS Code más instaladas (36 estaban incluidas). Copiamos settings.json y keybindings.json que creamos para la prueba en code-server 4.150.0 autoalojado en un Mac. Antes y después de reiniciar el servidor (y en un perfil nuevo de Chrome), comprobamos el tema claro, los números de línea relativos y el ajuste de línea, luego usamos Alt+Shift+U para pasar a mayúsculas el texto seleccionado y comprobamos el archivo guardado. No probamos este traslado en la versión que instalas aquí."
     },
     "rev:code-server:method[1][0]": {

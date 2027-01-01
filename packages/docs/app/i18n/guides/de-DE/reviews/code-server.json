@@ -105,7 +105,7 @@
       "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "rev:code-server:method[0][0]": {
-      "h": "4f4ec2802f7e",
+      "h": "2f626dbb01ad",
       "t": "Wir haben die Funktionen der Version geprüft, die Sie hier installieren, und Open VSX auf die 50 meistinstallierten VS-Code-Erweiterungen überprüft (36 waren aufgeführt). Wir kopierten settings.json und keybindings.json, die wir für den Test erstellt hatten, in selbst gehostetes code-server 4.150.0 auf einem Mac. Vor und nach dem Neustart des Servers (sowie in einem frischen Chrome-Profil) prüften wir das helle Design, relative Zeilennummern und Zeilenumbruch, wandelten dann markierten Text mit Alt+Shift+U in Großbuchstaben um und prüften die gespeicherte Datei. In der Version, die Sie hier installieren, haben wir diesen Umzug nicht ausprobiert."
     },
     "rev:code-server:method[1][0]": {

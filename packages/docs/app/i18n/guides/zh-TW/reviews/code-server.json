@@ -105,7 +105,7 @@
       "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "4f4ec2802f7e",
+      "h": "2f626dbb01ad",
       "t": "我們檢查了您在此安裝之版本的功能，也在 Open VSX 確認了安裝量最高的 50 款 VS Code 擴充功能（其中列出 36 款）。我們將為測試建立的 settings.json 和 keybindings.json 複製到 Mac 上自架的 code-server 4.150.0 中。在重新啟動伺服器前後（以及在全新的 Chrome 設定檔中），我們檢查了淺色主題、相對行號與自動換行，接著使用 Alt+Shift+U 將選取文字轉為大寫並檢查儲存的檔案。我們沒有在您在此安裝的版本中嘗試此移轉。"
     },
     "rev:code-server:method[1][0]": {
