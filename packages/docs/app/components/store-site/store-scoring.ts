@@ -240,7 +240,7 @@ export type OriginalScores = {
   performanceRange?: ScoreRange | undefined;
   /** What readers need to know beside the speed grade. */
   performanceNote?: string | undefined;
-  /** Set while we’re timing the speed grade’s test again. */
+  /** Set while the speed grade’s test has a limitation worth a note. */
   retiming?: Retiming | undefined;
   feedback: number | null;
   development: number | null;
@@ -264,7 +264,7 @@ export type GradeValue = {
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
-  /** Set on a speed grade while we’re timing its test again. */
+  /** Set on a speed grade whose test has a limitation worth a note. */
   retiming?: Retiming | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
@@ -723,40 +723,27 @@ export function fileNotes(products: ProductGrades[]) {
 }
 
 /**
- * Tests we’re timing again, so their speed grades may move. A test says which
- * one it is, and the note goes beside its grades for the apps named here.
+ * Limits of a speed test that could move its grades. A test says which one
+ * applies, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  retest: {
-    apps: [
-      "FilmCraft",
-      "Final Cut Pro",
-      "Premiere Pro",
-      "CapCut",
-      "Concat",
-      "Kdenlive",
-      "Shotcut",
-      "Microsoft Excel",
-      "LibreOffice Calc",
-      "GridCraft",
-      "GenOffice Sheets",
-      "Google Slides",
-      "DeckCraft",
-      "Adobe Audition",
-      "Audacity",
-      "SoundCraft",
-      "Adobe Illustrator",
-      "VectorCraft",
-      "SVG-Edit",
-      "Inkscape",
-      "Microsoft PowerPoint",
-      "Open Slide",
-      "Handy",
-      "Hex",
-      "OpenWhispr",
-    ],
-    textKey: "speed.retimingTest",
-    note: "We’re retiming this test, so these speed grades may change.",
+  audio: {
+    apps: ["Adobe Audition", "Audacity", "SoundCraft"],
+    textKey: "speed.noteAudioMacs",
+    note:
+      "Audition, Audacity and SoundCraft were each timed on a separate Mac of the same model, so their speed grades may change.",
+  },
+  halfSize: {
+    apps: ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"],
+    textKey: "speed.noteHalfSizeRecordings",
+    note:
+      "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
+  },
+  dictation: {
+    apps: ["Handy", "Hex", "OpenWhispr"],
+    textKey: "speed.noteDictationRecheck",
+    note:
+      "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;

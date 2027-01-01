@@ -4871,7 +4871,12 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    retimingTest: "We’re retiming this test, so these speed grades may change.",
+    noteAudioMacs:
+      "Audition, Audacity and SoundCraft were each timed on a separate Mac of the same model, so their speed grades may change.",
+    noteHalfSizeRecordings:
+      "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
+    noteDictationRecheck:
+      "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

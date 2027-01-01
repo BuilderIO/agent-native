@@ -408,7 +408,8 @@ it("keeps the local dictation grades under review and excludes the later Wispr F
   expect(html).not.toContain("57.3");
   expect(html).toContain("Wispr Flow’s times come from a separate session");
   expect(html).toContain(
-    "We’re retiming this test, so these speed grades may change.",
+    // oracle-change: No retest is booked, so the note names the unfinished second check.
+    "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
   );
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
   expect(html).toContain("openwhispr.com/use-cases/iphone");

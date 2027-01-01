@@ -22,7 +22,7 @@ import { PictureCredit } from "./store-picture-credit";
 import { type Retiming, retimingFor, retimings } from "./store-scoring";
 
 export type Trial = {
-  /** Set while we’re timing this test again, so its speed grades carry a note. */
+  /** Set while this test has a limit that could move its speed grades. */
   retiming?: Retiming;
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;

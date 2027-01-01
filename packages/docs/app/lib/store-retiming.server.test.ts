@@ -36,15 +36,16 @@ const noted = (slug: string) =>
     ),
   );
 
-describe("notes on speed tests we’re timing again", () => {
+describe("notes on limits of speed tests", () => {
   it("goes beside the grades from those tests only", () => {
     // oracle-change: Seven more tests are being timed again, and two calendars have their month job redone.
-    const retest = (...apps: string[]) =>
-      Object.fromEntries(apps.map((app) => [app, "retest"]));
+    // oracle-change: No retest is running or booked, so each note names its test’s own limit.
+    const noteFor = (key: keyof typeof retimings, ...apps: string[]) =>
+      Object.fromEntries(apps.map((app) => [app, key]));
     // oracle-change: The December 30 Finder test is published, so its note is gone.
     expect(noted("finder")).toEqual({});
     expect(noted("final-cut-pro")).toEqual(
-      retest("Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
+      noteFor("halfSize", "Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"),
     );
     // oracle-change: The December 31 rerun of the Premiere Pro test is published, so its note is gone.
     expect(noted("premiere-pro")).toEqual({});
@@ -54,9 +55,9 @@ describe("notes on speed tests we’re timing again", () => {
     expect(noted("tinypng")).toEqual({});
     // oracle-change: The December 31 hosted calendar rerun is published, so its note is gone.
     expect(noted("google-calendar")).toEqual({});
-    // oracle-change: The audio test and the vector drawing test are being timed again.
+    // oracle-change: The audio note says each app was timed on its own Mac.
     expect(noted("audition")).toEqual(
-      retest("Adobe Audition", "Audacity", "SoundCraft"),
+      noteFor("audio", "Adobe Audition", "Audacity", "SoundCraft"),
     );
     // oracle-change: The December 30 drawing test is published, so its note is gone.
     expect(noted("illustrator")).toEqual({});
@@ -94,8 +95,8 @@ describe("notes on speed tests we’re timing again", () => {
   });
 
   it("says each note once under the table’s text edition", () => {
-    // oracle-change: The calendar note is gone too, so the video editors’ note stands in.
-    for (const [slug, key] of [["final-cut-pro", "retest"]] as const) {
+    // oracle-change: The video editors’ note is now about half-size recordings.
+    for (const [slug, key] of [["final-cut-pro", "halfSize"]] as const) {
       const notes = gradeNotesMarkdown(gradeCoverage(page(slug)));
       expect(notes.split(retimings[key].note)).toHaveLength(2);
     }
@@ -123,7 +124,7 @@ describe("notes on speed tests we’re timing again", () => {
               value: row.performance,
               performanceHref: row.performanceHref,
               // Borrowed letters have none today, so give this one a note.
-              retiming: "retest" as const,
+              retiming: "audio" as const,
             }
           : cell,
       ),
@@ -134,8 +135,8 @@ describe("notes on speed tests we’re timing again", () => {
     // Without a language provider the note reads as its key’s name.
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
-      // oracle-change: The photo apps’ note is gone, so this uses the retest note.
-    ).toContain("Retiming test");
+      // oracle-change: The retest note is gone, so this uses the audio note.
+    ).toContain("Note audio macs");
   });
 
   it("leaves draw.io’s separate seating chart grade without one", () => {

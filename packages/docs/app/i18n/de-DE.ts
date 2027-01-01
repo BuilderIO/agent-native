@@ -4966,8 +4966,12 @@ const deDE = {
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
       "draw.io erhielt ein B, knapp unter einem A. Es erreichte 89,9 Punkte, ein A beginnt bei 90. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,79 und 90,15 Punkten. Damit liegt es genau an der Grenze zwischen B und A. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
-    retimingTest:
-      "Wir messen diesen Test neu, deshalb können sich diese Tempo-Noten ändern.",
+    noteAudioMacs:
+      "Audition, Audacity und SoundCraft wurden jeweils auf einem eigenen Mac desselben Modells gemessen, deshalb können sich ihre Tempo-Noten ändern.",
+    noteHalfSizeRecordings:
+      "Bei Final Cut Pro, Kdenlive, FilmCraft und Shotcut könnten den Aufnahmen in halber Größe kleine Änderungen am Ende des Öffnens und Springens entgangen sein, deshalb können sich ihre Tempo-Noten ändern.",
+    noteDictationRecheck:
+      "Wir haben die zweite Prüfung der Messaufnahmen von Handy, Hex und OpenWhispr noch nicht abgeschlossen, deshalb können sich ihre Tempo-Noten ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },

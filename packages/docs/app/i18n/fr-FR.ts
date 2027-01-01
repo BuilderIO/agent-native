@@ -4991,8 +4991,12 @@ const frFR = {
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
       "draw.io a obtenu un B, tout près d’un A. Il a marqué 89,9 points et le A commence à 90. En écartant un tour à la fois, nous avons obtenu des scores de 89,79 à 90,15. Il est donc juste à la limite entre B et A. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
-    retimingTest:
-      "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer.",
+    noteAudioMacs:
+      "Audition, Audacity et SoundCraft ont chacun été chronométrés sur un Mac distinct du même modèle ; leurs notes de vitesse peuvent donc changer.",
+    noteHalfSizeRecordings:
+      "Pour Final Cut Pro, Kdenlive, FilmCraft et Shotcut, les enregistrements en demi-taille ont pu manquer de petits changements à la fin de l’ouverture et des sauts ; leurs notes de vitesse peuvent donc changer.",
+    noteDictationRecheck:
+      "Nous n’avons pas terminé la seconde vérification des enregistrements de chronométrage de Handy, Hex et OpenWhispr ; leurs notes de vitesse peuvent donc changer.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },
