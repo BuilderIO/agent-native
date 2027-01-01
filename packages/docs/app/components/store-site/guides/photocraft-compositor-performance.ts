@@ -17,11 +17,12 @@ export const photocraftCompositorTrial: Trial = {
   method,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/photocraft-compositor/README.md",
-  timedVersions: [{ app: "Compositor", timed: "2.2.1", checked: "2.1.1" }],
+  // The Photoshop page’s main test timed 1.9.5, and this chart timed 2.2.1.
+  timedVersions: [{ app: "Compositor", timed: "1.9.5 / 2.2.1", checked: "2.1.1" }],
   gradeNotes: {
     Compositor: "This chart compares Compositor with PhotoCraft.",
     PhotoCraft:
-      "This chart compares Compositor with PhotoCraft. In a separate test, Photoshop exported a PNG far sooner than PhotoCraft did.",
+      "This chart compares Compositor with PhotoCraft. Photoshop exported a PNG far sooner than PhotoCraft did.",
   },
   images: [],
   runs: [
