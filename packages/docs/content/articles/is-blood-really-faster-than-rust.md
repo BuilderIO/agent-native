@@ -88,7 +88,7 @@ One cool thing about Blood is you can use it right alongside Rust. PhotoCraft al
 
 To measure just the resize, we used a small Rust program that could call either version. Both used the same bicubic formula to shrink the photo by half. Then we optimized both the same way. We processed eight strips of the photo in parallel and reused rows of pixels we’d already calculated.
 
-![Resize a 44 MP photo Shorter is faster · Scale per pair Plain Rust 1,234.2 ms Blood 1,173.0 ms Optimized Rust 45.8 ms Blood 43.5 ms](/videos/blood/toggle-wide.png "Chart")
+![Resize a 44 MP photo Shorter is faster Plain Rust 1,234.2 ms Blood 1,173.0 ms Optimized Rust 45.8 ms Blood 43.5 ms](/videos/blood/toggle-wide.png "Chart")
 
 **Blood edged out Rust by a few percent on this Mac.** The bigger win? The optimizations made both versions about **27× as fast**.
 
@@ -187,7 +187,7 @@ If you try [any of this stuff](https://www.agent-native.com/apps/) out yourself,
 >
 > > #### Matched resize
 > >
-> > One Rust program on an M4 Max called either Rust or Blood to halve two opaque layers using the same bicubic filter. The plain versions used one worker. Both optimized versions processed four color channels together, reused rows and split the work across eight workers. Each pair has its own scale.
+> > One Rust program on an M4 Max called either Rust or Blood to halve two opaque layers using the same bicubic filter. The plain versions used one worker. Both optimized versions processed four color channels together, reused rows and split the work across eight workers. All four bars use the same scale and start at zero.
 > >
 > > We timed the resize in memory, excluding the editor and file access. We checked every output against PhotoCraft. The chart shows medians of 12 balanced rounds after warmup. In a second run Blood took 3.4% less time plain and 2.1% less optimized.
 >
