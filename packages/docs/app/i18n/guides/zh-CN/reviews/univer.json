@@ -513,8 +513,8 @@
       "t": "Excel 允许您选择打印区域、方向和缩放比例。Univer Sheets 需要付费方案才能打印。"
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们在Agent-Native 版 Univer Sheets 中没有找到打开 CSV 的菜单命令。我们用Agent-Native 版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
+      "h": "f77397061d0b",
+      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们没有找到在 Agent-Native 版 Univer Sheets 中打开 CSV 的方法。把文件拖放到工作表上什么也没发生。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

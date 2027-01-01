@@ -5,8 +5,8 @@
       "t": "L’artiste suivant doit-il **ajuster le matériau**, ou simplement utiliser les textures finales ?"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "27eb9eed9d3c",
-      "t": "Gardez **Substance 3D Designer** pour les curseurs SBSAR dans Painter.\nChoisissez **MaterialCraft** pour des commandes familières et l'export d'images.\nEssayez **Material Maker** pour créer des matériaux de jeu."
+      "h": "05017e4f6137",
+      "t": "Gardez **Substance 3D Designer** si les artistes ont besoin de vos curseurs dans Painter.\nEssayez **MaterialCraft** pour des commandes familières et des images finies. Gardez vos fichiers SBS d’origine en sécurité, car les modifications peuvent disparaître.\nChoisissez **Material Maker** pour de nouveaux matériaux de jeu. Il ne peut pas ouvrir les projets Designer."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -33,16 +33,16 @@
       "t": "Substance 3D Designer crée des matériaux à partir de blocs reliés entre eux, plutôt qu’à coups de pinceau. **Modifier une étape près du début met à jour tout ce qui suit**. Les graphes complexes demandent de la rigueur pour rester lisibles."
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
-      "h": "3eeadb1421af",
-      "t": "**Rien de ce que vous créez n’est final.** Changez la taille du motif une semaine plus tard, et l’usure ajoutée par-dessus reste."
+      "h": "2357b5d12dac",
+      "t": "**Modifiez le motif plus tard.** Vous pouvez le redimensionner sans refaire l’usure ajoutée par-dessus."
     },
     "alt:substance-3d-designer:orig.rev.good[1]": {
       "h": "228b323969d3",
       "t": "**Vos matériaux gardent leurs contrôles dans Painter.** Quiconque peint avec votre matériau peut toujours déplacer les curseurs que vous avez choisi de partager."
     },
     "alt:substance-3d-designer:orig.rev.bad[0]": {
-      "h": "5a3035947bd0",
-      "t": "**Les gros matériaux demandent du travail.** Un artiste dit que les matériaux complexes demandent beaucoup d’efforts à créer. Nommez et groupez vos blocs dès le départ."
+      "h": "f2e490e6d689",
+      "t": "**Nommez et groupez vos blocs** au fur et à mesure. Les matériaux complexes prennent du temps, et l’on perd facilement le fil des connexions."
     },
     "alt:substance-3d-designer:orig.rev.bad[1]": {
       "h": "8886fef55514",
@@ -89,8 +89,8 @@
       "t": "**Vous pouvez démarrer avec des motifs et des bruits plutôt que de créer les vôtres.** Sa bibliothèque les liste à côté de vos blocs, et les aperçus montrent le résultat à plat et sur un modèle. Il exporte pour Unity, Unreal et Godot, et peut peindre votre matériau sur un modèle 3D."
     },
     "alt:substance-3d-designer:app:material-maker.bad": {
-      "h": "5b4e83a3527a",
-      "t": "**Vous recommenceriez vos matériaux Designer.** Sa documentation ne liste pas les fichiers Designer parmi ceux qu’il ouvre. Pour Blender, son manuel indique qu’il exporte les images et que vous les connectez vous-même."
+      "h": "f5a5bc25cd97",
+      "t": "**Prévoyez de reconstruire les matériaux Designer.** Material Maker n’ouvre que ses propres formats de projet. Pour Blender, exportez les images et reliez-les vous-même."
     },
     "alt:substance-3d-designer:app:material-maker.slides[0].alt": {
       "h": "53bfcb5bc307",
@@ -189,8 +189,8 @@
       "t": "Même un projet Designer ouvert dans MaterialCraft peut perdre vos modifications et bloquer des connexions au retour."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "5ee48c1623d9",
-      "t": "**Vos habitudes restent les mêmes.** MaterialCraft décrit le même fonctionnement : cherchez un bloc avec la barre d’espace, reliez-le, puis ajustez-le dans le panneau de droite."
+      "h": "6ab6543640dd",
+      "t": "**Trouvez un bloc rapidement.** Le guide de MaterialCraft indique que vous pouvez appuyer sur la barre d’espace pour chercher un bloc, le relier et le régler dans le panneau de droite."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
       "h": "583646539698",
@@ -221,8 +221,8 @@
       "t": "Un bloc rose vif dans MaterialCraft est-il mon erreur ?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "a60def8ce0fe",
-      "t": "**Non, cela signifie que le bloc a atteint une limite intégrée.** Un utilisateur a rapporté que Dirt 4 fonctionnait à 512 pixels et échouait à 1024, donc réduire la taille ou changer de bruit peut éviter l’erreur."
+      "h": "7e9b12c2574d",
+      "t": "**Probablement pas.** Vous avez peut-être atteint une limite intégrée. Un utilisateur a rapporté que Dirt 4 fonctionnait à 512 pixels et échouait à 1024. Essayez de baisser la résolution ou de changer de bruit. Une taille plus petite ne règle pas toujours le problème."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",
@@ -257,16 +257,16 @@
       "t": "Puis-je emporter mes projets Designer ?"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "7bd6f33e0d15",
-      "t": "**MaterialCraft peut augmenter la résolution de texture enregistrée.** Deux de nos copies sont revenues dans Designer avec plus de détails fins, car MaterialCraft a enregistré 1024 pixels là où les originaux ne fixaient aucune taille (Designer vaut par défaut 256 pixels)."
+      "h": "372d00a0fed4",
+      "t": "Si un matériau a un autre aspect dans Designer, **vérifiez sa résolution**. Quand l’original avait laissé la taille vide, MaterialCraft a enregistré une taille plus grande que celle utilisée par défaut par Designer. Notre pierre et notre rouille sont revenues avec des détails plus fins."
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe et les fichiers SBSAR"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "26ab3c2b2e6f",
-      "t": "**Seuls 4 projets Designer sur 12 sont revenus depuis MaterialCraft avec le bon rendu.** Cinq ont perdu des modifications et des connexions de blocs, et Material Maker n’ouvre pas les fichiers SBS."
+      "h": "f6e76e6685f4",
+      "t": "**Gardez vos fichiers SBS d’origine.** MaterialCraft a ouvert tous les projets essayés, mais près de la moitié a perdu notre modification et ses connexions de blocs au retour dans Designer. Material Maker ne peut pas ouvrir les fichiers SBS."
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -301,8 +301,8 @@
       "t": "7 sur 12 ont conservé les modifications"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "52e9fd401e28",
-      "t": "Les 12 projets se sont ouverts, et sept sont revenus dans Designer avec les modifications intactes (quatre correspondaient à l'apparence originale). Les cinq autres **ont perdu la modification et les connexions entre les blocs**."
+      "h": "ae9124c64589",
+      "t": "Les fichiers qui ont perdu notre modification et leurs connexions de blocs étaient des métaux construits avec les mêmes blocs. Même quand une modification a survécu, le matériau pouvait avoir un autre aspect dans Designer."
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -329,8 +329,8 @@
       "t": "Un matériau en pierre dans Substance 3D Designer, représenté sous forme de blocs reliés, sur un cylindre et comme image à plat"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "e475e3e16be5",
-      "t": "**Sur Mac, Material Maker a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps le plus vite, devant MaterialCraft, Material Maker étant loin derrière.\n\nLe D à côté de Designer concerne l’application Mac MaterialCraft. Get installe la version web, plus lente, qui a également obtenu un D face à Material Maker."
+      "h": "c2dad194a97a",
+      "t": "**Material Maker a affiché les modifications le plus vite** sur ce matériau, mais a mis le plus longtemps à exporter. Designer a terminé l’export en premier, suivi de MaterialCraft. Material Maker s’est aussi ouvert en premier, mais n’a dessiné que l’aperçu 3D, quand les autres dessinaient aussi l’image plate.\n\nLe D à côté de Designer concerne l’application Mac de MaterialCraft. La version installée ici est l’édition web plus lente, qui a aussi obtenu un D face à Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "57ca47ea60a2",
@@ -353,8 +353,8 @@
       "t": "MaterialCraft propose la plupart des outils courants et une grande bibliothèque. **Les fichiers SBSAR de Designer permettent de retrouver vos curseurs dans d’autres applications.** Material Maker offre aussi la plupart des outils de création, mais SBS ne figure pas parmi les types de projets qu’il répertorie."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "58fb405db16d",
-      "t": "**Restez avec Substance 3D Designer si d’autres personnes ajustent vos matériaux** dans Painter via des fichiers SBSAR, ou si vous dépendez de sa bibliothèque.\n\n**Regardez Material Maker si vous créez des matériaux pour des jeux** (Unity, Unreal ou Godot) et si vous n’avez pas de projets Designer à apporter. Il a planté une fois avant de fonctionner au nouvel essai.\n\n**Essayez MaterialCraft si vous voulez construire des matériaux dans une disposition comme celle de Designer** et si vous n’avez besoin que des images terminées."
+      "h": "8aea6ed42b94",
+      "t": "Gardez **Substance 3D Designer** si vous dépendez de sa bibliothèque ou devez envoyer des matériaux SBSAR réglables à Painter.\n\nChoisissez **Material Maker** pour de nouveaux matériaux de jeu dans Unity, Unreal ou Godot. Vous devrez reconstruire les projets Designer existants. Il a planté une fois sous Linux quand nous avons reconnecté une commande de couleur, puis a fonctionné au second essai.\n\nEssayez **MaterialCraft** si la disposition de Designer vous plaît et que vous n’avez besoin que de textures finies. Vérifiez que le motif se rend à votre taille finale avant de vous y engager."
     },
     "cmp:substance-3d-designer:method": {
       "h": "154ccd0e1a25",
@@ -369,12 +369,12 @@
       "t": "Les trois montrent le matériau sur un modèle pendant que vous travaillez. Rouvrir un projet Material Maker sur Linux a rendu le modèle rose alors que l’image plate restait juste. Nous ne savons pas pourquoi."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "0fb8a6b9cf73",
-      "t": "Les 12 projets Designer se sont tous ouverts dans MaterialCraft, 7 sont revenus dans Designer avec les modifications intactes, et 4 correspondaient au rendu d’origine (cinq ont perdu des modifications et des connexions de blocs). Les éditeurs de MaterialCraft ne promettent pas que chaque changement peut revenir. SBS n’est pas l’un des types de projets listés par Material Maker."
+      "h": "85ca1c074564",
+      "t": "MaterialCraft a ouvert tous les projets SBS essayés, mais près de la moitié a perdu notre modification et ses connexions de blocs au retour dans Designer. Ses créateurs ne garantissent pas que chaque changement sera transféré. Material Maker n’ouvre que ses propres formats de projet."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
-      "h": "eea2da0ace02",
-      "t": "MaterialCraft possède une grande bibliothèque. Sur ses 180 motifs, bruits et matériaux finis, 163 ont été rendus correctement en 1024 pixels sur Mac, et 17 ont échoué. Nous avons modifié le motif de brique dans Material Maker sous Linux."
+      "h": "47900631694a",
+      "t": "Essayez les motifs de la bibliothèque de MaterialCraft à votre résolution finale. La plupart se sont rendus sur Mac, mais certains ont échoué. Dans Material Maker sous Linux, nous avons pu personnaliser le motif de brique intégré."
     },
     "cmp:substance-3d-designer:row:image-export.note": {
       "h": "d4fa60aa6745",
@@ -393,8 +393,8 @@
       "t": "Designer et MaterialCraft laissent de côté le texte d’un SVG sauf si vous le transformez d’abord en formes. Designer ne prend aussi pas en charge les dégradés, et MaterialCraft laisse de côté les images liées. Sur Linux, Material Maker a gardé le triangle et le dégradé de notre image mais perdu son texte."
     },
     "cmp:substance-3d-designer:row:adjust-in-painter.note": {
-      "h": "8e231ab4fbe5",
-      "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau de TextureCraft si les deux applications sont installées, mais l’édition navigateur de TextureCraft les montre seulement. Après reconnexion du contrôle de couleur dans Material Maker, les briques sont passées du jaune au bleu. Il a planté une fois sur Linux, puis a fonctionné lors d’un nouvel essai. Nous n’avons pas déplacé un matériau réglable de Material Maker vers une autre application."
+      "h": "528d8bd807b4",
+      "t": "Les curseurs de Designer fonctionnent dans Painter. Pour régler un matériau lié dans TextureCraft, installez MaterialCraft et TextureCraft sur le même ordinateur. L’édition web de TextureCraft ne montre que les commandes. Nous avons pu changer la couleur de la brique dans Material Maker après un plantage et un nouvel essai sous Linux. Nous n’avons pas vérifié que ces commandes fonctionnent dans une autre application."
     },
     "cmp:substance-3d-designer:row:blur.note": {
       "h": "ff022012d450",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "e475e3e16be5",
-      "t": "**Sur Mac, Material Maker a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps le plus vite, devant MaterialCraft, Material Maker étant loin derrière.\n\nLe D à côté de Designer concerne l’application Mac MaterialCraft. Get installe la version web, plus lente, qui a également obtenu un D face à Material Maker."
+      "h": "c2dad194a97a",
+      "t": "**Material Maker a affiché les modifications le plus vite** sur ce matériau, mais a mis le plus longtemps à exporter. Designer a terminé l’export en premier, suivi de MaterialCraft. Material Maker s’est aussi ouvert en premier, mais n’a dessiné que l’aperçu 3D, quand les autres dessinaient aussi l’image plate.\n\nLe D à côté de Designer concerne l’application Mac de MaterialCraft. La version installée ici est l’édition web plus lente, qui a aussi obtenu un D face à Material Maker."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "a9ea93d03b0f",
@@ -469,8 +469,8 @@
       "t": "Quelqu’un d’autre peut-il ajuster le matériau que je crée ?"
     },
     "cmp:substance-3d-designer:qa[0][1]": {
-      "h": "9d1dd9eece2d",
-      "t": "**Si votre équipe travaille avec des fichiers SBSAR, gardez Designer.** L’application publie un fichier qui ne contient que les commandes de réglage que vous choisissez.\n\nMaterial Maker exporte des images finales (ainsi que des shaders dynamiques dont les propres curseurs deviennent fixes dans Godot et Unity), tandis que le format de MaterialCraft conserve les curseurs fonctionnels uniquement si les applications de bureau TextureCraft et MaterialCraft sont toutes deux installées."
+      "h": "99970cd71dbf",
+      "t": "Gardez **Designer** si votre équipe a besoin de fichiers SBSAR. Vous choisissez les commandes que l’artiste suivant pourra régler.\n\nVos coéquipiers peuvent modifier un projet MaterialCraft dans un navigateur. Pour régler un matériau lié dans TextureCraft, ils doivent avoir les deux applications de bureau installées sur le même ordinateur.\n\nMaterial Maker exporte des images finies et des shaders actifs. Dans Godot et Unity, les curseurs du shader conservent leurs valeurs exportées, vous ne pouvez donc pas les y régler."
     },
     "cmp:substance-3d-designer:qa[0][2]": {
       "h": "2606bd6df946",
@@ -481,8 +481,8 @@
       "t": "Quelle application gratuite se rapproche le plus de Designer ?"
     },
     "cmp:substance-3d-designer:qa[1][1]": {
-      "h": "81e62bd23477",
-      "t": "**MaterialCraft semble le plus proche et indique prendre en charge l’import SBS**, tandis que Material Maker utilise la même approche à base de nœuds et existe depuis plus longtemps."
+      "h": "b48d6c75d7e0",
+      "t": "**MaterialCraft** ressemble le plus à Designer. Essayez-le sur une copie de votre projet SBS, car les modifications peuvent disparaître au retour dans Designer. Material Maker utilise aussi des blocs reliés et existe depuis plus longtemps, mais vous devrez reconstruire le matériau."
     },
     "cmp:substance-3d-designer:qa[1][2]": {
       "h": "180621b9b135",
@@ -493,8 +493,8 @@
       "t": "Puis-je modifier un SBSAR dans une application gratuite ?"
     },
     "cmp:substance-3d-designer:qa[2][1]": {
-      "h": "7e57600596b9",
-      "t": "**Non, demandez le projet SBS d’origine** si vous devez modifier le motif lui-même ; un fichier SBSAR ne donne accès qu’aux commandes de réglage choisies par son auteur."
+      "h": "2161f1e3a9d9",
+      "t": "Non. Un fichier SBSAR omet les blocs qu’il faudrait pour modifier. **Demandez le projet SBS** si vous devez changer le motif. Un fichier SBSAR ne présente que les commandes choisies par son auteur."
     },
     "cmp:substance-3d-designer:qa[2][2]": {
       "h": "681317bd2c7b",
@@ -585,8 +585,8 @@
       "t": "Material Maker 1.8 en train de créer un matériau bois, avec des blocs Warp et Blend connectés au centre, la bibliothèque de blocs à gauche, et le grain du bois sur un cube arrondi dans l'aperçu 3D en bas à droite"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "092361d5983d",
-      "t": "**Material Maker a été plus rapide que la version web de MaterialCraft sur les quatre tâches**, et beaucoup plus pour modifier une valeur Levels ou le mode de fusion.\n\nSubstance 3D Designer n’est pas inclus ici, et les résultats peuvent différer avec d’autres graphes."
+      "h": "e7a7f2d33575",
+      "t": "**Material Maker a mis à jour l’aperçu plus tôt.** Sur ce matériau, vous pouviez voir une modification de Levels ou de fondu en moins d’une seconde. L’édition web de MaterialCraft prenait plusieurs secondes à chaque fois. Material Maker a aussi ouvert et exporté le matériau plus vite.\n\nNous n’avons pas chronométré Designer dans ce test. D’autres matériaux peuvent donner d’autres résultats."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "57ca47ea60a2",

@@ -117,8 +117,8 @@
       "t": "Ce que vous conservez"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "036591c627bb",
-      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Nos modifications correspondaient presque octet pour octet aux originaux ; un fichier a gagné un saut de ligne final."
+      "h": "62706ff6bae6",
+      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Nos modifications n’ont pas touché au reste de chaque fichier, même si l’un d’eux a gagné un saut de ligne à la fin."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -715,18 +715,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "Comment nous évaluons la vitesse"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "Remplacer 390 000"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "Trier 1 560 000 lignes"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "Modifier 10 000 occurrences d’un coup"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",

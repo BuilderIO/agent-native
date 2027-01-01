@@ -378,9 +378,10 @@ it("keeps Figma viewing separate from the three editing grades", () => {
     "The drawings were simple made-up shapes",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
-  expect(summary).toContain("Agent-Native Design (which we make)");
+  // oracle-change: The ownership note reads as part of the sentence now.
+  expect(summary).toContain("Agent-Native Design, which we make,");
   // oracle-change: FigCraft no longer leads every job; export is about level with OpenPencil.
-  expect(summary).toContain("about level with OpenPencil on export");
+  expect(summary).toContain("all three finished in just over a second");
 });
 
 // oracle-change: All three public web editors completed the same picture board.

@@ -61,8 +61,8 @@
       "t": "O **VectorCraft** abre desenhos do Illustrator, mas ao salvar novamente nesse formato você pode perder camadas que o cliente precisa editar."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**Não foi preciso converter a arte em SVG.** No nosso arquivo .ai, deu para reposicionar um grupo de formas sem mover o resto do desenho."
+      "h": "50f4cec66979",
+      "t": "**Não é preciso converter a arte para SVG antes.** O VectorCraft abriu nosso arquivo .ai, e pudemos mover uma parte sem mexer no resto."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -425,8 +425,8 @@
       "t": "Ambos permitem visualizar tintas individuais antes de imprimir. No Separations Preview do VectorCraft, o ciano aparece em tons de cinza; não imprimimos com ele."
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "1ef52d7782c2",
-      "t": "Ambos oferecem suporte a malhas de gradiente. Guarde o arquivo do VectorCraft se quiser manter a malha. Ele preservou as cores e as posições dos pontos quando o reabrimos. O SVG usou 113 polígonos coloridos no lugar."
+      "h": "a32043c831e4",
+      "t": "Ambos oferecem suporte a malhas de gradiente. Guarde o arquivo do VectorCraft se quiser manter a malha. Ele preservou as cores e as posições dos pontos quando o reabrimos. O SVG a transformou em muitas formas coloridas separadas."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

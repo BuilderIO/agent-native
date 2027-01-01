@@ -9,8 +9,8 @@
       "t": "Überprüft im Dezember 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "89ba8a1a89f7",
-      "t": "Mit FigCraft können Sie Bildschirme entwerfen und offline zu einem Prototyp verknüpfen. Um gemeinsam in Echtzeit zu bearbeiten, benötigen Sie Figma."
+      "h": "88e2349d4b38",
+      "t": "In FigCraft können Sie offline kostenlos einen Prototyp erstellen. Was passiert, wenn ein Kunde **eine bearbeitbare Figma-Datei** wünscht?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -85,8 +85,8 @@
       "t": "**Figmas Plugins laufen nicht.** FigCraft hat nur sein eigenes kleines Plugin-System."
     },
     "rev:figcraft:perf": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft war beim Einfügen und Duplizieren am schnellsten und lag beim Export etwa gleichauf mit OpenPencil.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nAlle drei brauchten für den Export eines großen Posters etwas mehr als eine Sekunde. Design war am langsamsten."
+      "h": "3f4f922ef747",
+      "t": "**FigCraft war am schnellsten** beim Einfügen einer großen Zeichnung und beim Duplizieren von Hunderten von Formen. Das Duplizieren dieser Formen dauerte in OpenPencil etwa 11 Sekunden und in FigCraft weniger als eine halbe Sekunde. Agent-Native Design, das wir entwickeln, brauchte am längsten zum Einfügen. Es exportierte das Poster auch am langsamsten, aber alle drei waren in knapp über einer Sekunde fertig."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -97,8 +97,8 @@
       "t": "Wir haben in jedem Design eine Überschrift geändert, das FigCrafts Webversion 0.20.0 importieren konnte. Figma öffnete alle zurückgesendeten Kopien ohne Reparatur, und die Überschrift war an der richtigen Stelle."
     },
     "rev:figcraft:method[2][0]": {
-      "h": "04d7633f93ec",
-      "t": "Von 21 Designs stürzten zwei beim Import ab, 14 sahen in Figma anders aus und zwei weitere in FigCraft. Drei haben wir ausgelassen, weil wir nicht überprüfen konnten, wie sie ursprünglich in FigCraft aussahen."
+      "h": "bb8d603233f6",
+      "t": "Von 21 Designs stürzten zwei beim Import ab. In Figma stimmten 5 von 19 Kopien bis auf die Bearbeitung der Überschrift überein, und 14 sahen anders aus. Alle sechs ersten Ansichten, die wir in FigCraft prüfen konnten, unterschieden sich vom Original, darunter zwei der fünf, die in Figma übereinstimmten. Die anderen drei Übereinstimmungen haben wir ausgeschlossen, weil wir ihre ersten Ansichten nicht prüfen konnten."
     },
     "rev:figcraft:method[3][0]": {
       "h": "002e364471a3",
@@ -117,8 +117,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "32ded0015187",
-      "t": "**Der Export nach .fig entfernt Notizen, Maßangaben und Musterfüllungen**, und die meisten Layouts kamen zurück nach Figma und sahen anders aus."
+      "h": "f17c58242923",
+      "t": "**Prüfen Sie das gesamte Design**, bevor Sie es zurücksenden. Die meisten Kopien sahen in Figma anders aus, und der .fig-Export entfernt Notizen, Maßangaben und Musterfüllungen."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "19 von 21 importiert"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "72671867afa3",
-      "t": "**Komplexe Figma-Dateien können FigCraft beim Import zum Absturz bringen** (zwei von 21 taten es), und die Importe, die wir vergleichen konnten, sahen beim Öffnen alle anders aus."
+      "h": "a04c75bc2614",
+      "t": "**Komplexe Dateien können FigCraft zum Absturz bringen.** Selbst wenn sich eine Datei öffnen ließ, sah jedes Design, das wir vergleichen konnten, in FigCraft anders aus."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "f3c9df0c9897",
       "t": "5 von 19 stimmten abgesehen von der Änderung überein"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "5c94c20dc9fd",
-      "t": "Bearbeiteter Text blieb in jeder Kopie intakt und bearbeitbar, obwohl sich die meisten Layouts visuell verschoben. Der Export **lässt Kommentare, Entwicklerhinweise, Maße und Musterfüllungen aus**."
+      "h": "1ec8cdcbae68",
+      "t": "Die Überschrift, die wir geändert haben, blieb in jeder Kopie bearbeitbar, aber Symbole könnten anderswo verschwinden. Der Export entfernt Kommentare, Entwicklerhinweise, Maße und Musterfüllungen."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -177,16 +177,16 @@
       "t": "in Figma angezeigt"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5c4db8651750",
-      "t": "Figma öffnete eine .fig-Datei, die aus FigCrafts eigenem Wander-App-Beispiel erstellt wurde. Ihre Seite, drei Bildschirme, Fotos, verknüpfte Komponenten, Auto-Layout, Farbvariablen und auswählbarer Text wurden übernommen. Eine Entwickleranmerkung fehlte. FigCraft warnte, dass etwas weggelassen wurde, ohne zu nennen, was. Als FigCraft seinen eigenen Export erneut öffnete, zeigte es 205 Ebenen und behielt alle 14 Komponentenverknüpfungen bei. Wir haben in Figma weder Schriften geprüft noch Ebenen gezählt. Dieser Test deckte nicht den Import eines Figma-Originals ab.\n\nWenn Sie die Arbeit bereits in FigCraft erledigt haben, schicken Sie zusammen mit der bearbeitbaren Datei auch ein Bild des Originalbildschirms, damit der Empfänger Änderungen erkennen kann."
+      "h": "52617fac7447",
+      "t": "Selbst ein Design, das in FigCraft beginnt, kann Details verlieren. Figma behielt die Fotos und verknüpften Komponenten in FigCrafts Wander-Beispiel, aber ein Entwicklerhinweis verschwand. FigCraft warnte uns vor der Auslassung, ohne zu sagen, was fehlte.\n\nSchicken Sie zusammen mit der bearbeitbaren Datei ein Bild des Originalbildschirms, damit der Empfänger Änderungen erkennen kann. Senden Sie Entwicklerhinweise separat."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
       "t": "Wie gut kommt FigCraft mit responsiven Layouts zurecht?"
     },
     "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
-      "h": "dbb8e79acb58",
-      "t": "**FigCraft kann ein Raster beim Vergrößern und Verkleinern der Seite neu anordnen.** Ist der Umbruch aktiviert, rücken die ersten beiden Reisen unter den Titel, wenn das Layout von vier auf zwei Spalten wechselt."
+      "h": "c6d712e57246",
+      "t": "**Karten können umbrechen**, wenn Sie eine Seite verschmälern. Prüfen Sie, ob der Rahmen hoch genug wächst, um sie alle zu zeigen."
     },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
@@ -197,8 +197,8 @@
       "t": "**Ändern Sie die Farbe des Haupt-Buttons, und die verknüpften Kopien aktualisieren sich gemeinsam.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "7d92cff03ded",
-      "t": "FigCraft hält diese Kopien nur innerhalb einer Datei synchron. Die Team-Bibliotheken von Figma lassen dich die Änderung in andere Dateien veröffentlichen."
+      "h": "b74d867a605a",
+      "t": "In der Version, die du hier installierst, bleiben verknüpfte Kopien innerhalb einer Datei synchron. Mit den Team-Bibliotheken von Figma kannst du die Änderung in anderen Dateien veröffentlichen."
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
@@ -429,8 +429,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "ef2db0929437",
-      "t": "In einem aus Figma importierten Rahmen bildeten acht Elemente zwei Reihen zu je vier. Als wir den Rahmen in FigCraft 0.21.0 für Mac von 200 auf 164 Pixel verschmälerten, brachen die Elemente in Reihen zu drei, drei und zwei um. Der Rahmen schnitt die untere Reihe ab. Das Zurücksetzen des Rahmens auf 200 × 100 Pixel stellte die beiden vollständigen Reihen wieder her."
+      "h": "2f91a6844564",
+      "t": "In einem Rahmen, den wir aus Figma importierten, brachen die Elemente um, aber der Rahmen wuchs kaum. Er schnitt die untere Reihe ab. Das Wiederherstellen der ursprünglichen Maße brachte alles wieder in den sichtbaren Bereich."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",
@@ -473,8 +473,8 @@
       "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. getrennt von der Web-App, die Sie hier installieren."
     },
     "rev:figcraft:method[6][0]": {
-      "h": "92328019924d",
-      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Wir verglichen einen Prototyp im Mac-Editor mit seiner exportierten Webseite in den Versionen 0.20.0 und 0.21.0. Wir prüften Navigation, Back, Overlays, das Scrollen innerhalb eines Bildschirms und das Scrollen des gesamten Bildschirms. Unsere Beschreibungen zu Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
+      "h": "b47390949fa5",
+      "t": "Figma öffnete eine .fig-Datei, die aus FigCrafts eigenem Wander-App-Beispiel erstellt wurde. Ihre Seite, drei Bildschirme, Fotos, verknüpfte Komponenten, Auto-Layout, Farbvariablen und auswählbarer Text wurden übernommen. Eine Entwickleranmerkung fehlte. FigCraft warnte, dass etwas weggelassen wurde, ohne zu nennen, was. Als FigCraft seinen eigenen Export erneut öffnete, zeigte es 205 Ebenen und behielt alle 14 Komponentenverknüpfungen bei. Wir haben in Figma weder Schriften geprüft noch Ebenen gezählt. Dieser Test deckte nicht den Import eines Figma-Originals ab. Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Wir verschmälerten einen Rahmen von 200 × 100 Pixeln auf 164 Pixel Breite. Acht Elemente brachen von zwei Reihen zu je vier in Reihen zu drei, drei und zwei um. Das Zurücksetzen des Rahmens auf 200 × 100 Pixel stellte beide vollständigen Reihen wieder her. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Wir verglichen einen Prototyp im Mac-Editor mit seiner exportierten Webseite in den Versionen 0.20.0 und 0.21.0. Wir prüften Navigation, Back, Overlays, das Scrollen innerhalb eines Bildschirms und das Scrollen des gesamten Bildschirms. Unsere Beschreibungen zu Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
     },
     "rev:figcraft:method[6][1]": {
       "h": "e9b967e26f7b",

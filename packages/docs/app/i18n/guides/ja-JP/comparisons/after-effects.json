@@ -261,8 +261,8 @@
       "t": "**After Effectsのエクスプレッションは書き直しが必要です。** HyperFramesではJavaScriptで動きを制御します。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "0bf256b2002b",
-      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。**Mac 版では Chrome が見つからずダウンロードもできない場合があります。"
+      "h": "99a294932b4f",
+      "t": "**MP4を書き出すには、コマンドラインが必要になることがあります。** ここでインストールするエディターでは、Chromeを見つけられずダウンロードもできなかったため、Macで書き出しに失敗しました。コマンドラインでは書き出せました。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",

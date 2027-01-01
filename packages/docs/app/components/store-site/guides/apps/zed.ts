@@ -293,7 +293,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Your project files stay usable in Zed.** Our edits matched the originals almost byte for byte; one file gained a final newline.",
+        "**Your project files stay usable in Zed.** Our edits left the rest of each file alone, though one gained a line break at the end.",
       columns: ["Result", "What to expect"],
       rows: [
         {

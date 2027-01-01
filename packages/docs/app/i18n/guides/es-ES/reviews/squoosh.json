@@ -93,8 +93,8 @@
       "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en las tres tareas, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE terminó primero en las tres tareas. Con los JPEG, **TinyPNG fue el que más espacio ahorró**, pero el que más tardó, contando la subida y la descarga. MAZANOKE generó los JPEG más grandes. Los ajustes de calidad eran distintos."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

@@ -101,8 +101,8 @@
       "t": "**Es la única app gratuita de aquí que puede ejecutar macros de Excel,** aunque no todas."
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**Tiene menos prisa por crear fechas.** En nuestra prueba, el número de pieza 1-2 se quedó como texto en Calc. Excel para Mac y GenOffice Sheets lo trataron como una fecha."
+      "h": "39fb90b1c8d4",
+      "t": "**Tiene menos prisa por crear fechas.** Nuestro número de pieza, 1-2, se quedó como texto en Calc. Excel para Mac y GenOffice Sheets lo convirtieron en una fecha."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -225,8 +225,8 @@
       "t": "GridCraft con una tabla de recuentos de aves de ocho lugares, con un total para cada lugar al final de su fila"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**A los usuarios de Excel les resultarán familiares la cinta, la barra de fórmulas y las pestañas de las hojas.** La versión que instala Get se ejecuta localmente y descarga una copia al guardar."
+      "h": "a0344d27b6b9",
+      "t": "**Los usuarios de Excel reconocerán la cinta, la barra de fórmulas y las pestañas de las hojas.** La versión que instalas aquí se ejecuta en tu ordenador y descarga una copia al guardar."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",
@@ -309,8 +309,8 @@
       "t": "¿GridCraft conservará las macros de mi archivo?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "El editor web guardó nuestra calculadora como un archivo .xlsx **sin sus macros**.\n\nLa herramienta de línea de comandos conservó las macros en los archivos que pudimos editar pero rechazó una hoja protegida. No comprobamos la ventana de escritorio ni ejecutamos las macros guardadas en Excel."
+      "h": "d17f5bb5d567",
+      "t": "El editor web guardó nuestra calculadora como un archivo .xlsx **sin sus macros**.\n\nLa herramienta de línea de comandos conservó las macros en los archivos que pudimos editar, pero rechazó una hoja protegida. No hemos comprobado la ventana de escritorio ni ejecutado las macros guardadas en Excel, así que prueba las tuyas allí antes de depender de ellas."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**Un total puede quedarse desactualizado.** En un libro importado, cambiamos un número y GenOffice Sheets mantuvo el total anterior, incluso después de recalcular."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**Guarda una copia antes de pegar sobre datos.** En GenOffice Sheets 0.15.893 en un Mac, pegamos 10.000 filas y pulsamos Command-Z una vez. Las filas 122 a 10.000 quedaron vacías en la copia que guardamos. En la copia guardada, las filas 5 a 121 contenían números en lugar de las fórmulas. El archivo original quedó intacto."
+      "h": "e01305a2d2aa",
+      "t": "**Guarda una copia antes de pegar sobre datos.** En GenOffice Sheets en un Mac, pegamos miles de filas y pulsamos Command-Z una sola vez. La mayoría de las filas quedaron vacías en la copia que guardamos, y algunas fórmulas se habían convertido en números normales. El archivo original quedó intacto."
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",

@@ -222,9 +222,9 @@ export const finderAlternatives: AlternativesGuide = {
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
         bad: [
-          "**Copying from a read-only disk image changed permissions in all 10 folders.** The file contents stayed intact.",
+          "**Check permissions after copying.** File contents stayed intact, but permissions changed in every folder we copied from a read-only disk image. Some document permissions changed even when we copied from writable storage.",
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
-          "**Where you copy from matters.** All 10 folders lost their tags and comments when copied from the read-only disk image. The same folders kept both when copied from writable storage.",
+          "**Tags and comments depend on the source.** Every folder we copied from the read-only disk image lost both. The same folders kept both when copied from writable storage.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
         ],
         questions: [

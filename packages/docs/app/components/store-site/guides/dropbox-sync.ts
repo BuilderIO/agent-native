@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Syncthing was fastest with 400 small files. Dropbox was fastest with one large file and with an edit to that file. Google Drive was slowest on all three jobs.";
+  "Syncthing was fastest at syncing many small files. Dropbox was fastest with one large file and with an edit to that file. Google Drive was slowest on all three jobs.";
 export const syncPerformance = {
   summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",

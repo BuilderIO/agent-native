@@ -190,7 +190,8 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   expect(arc.originalScores.performance).toBeNull();
   // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
   const note =
-    "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
+    // oracle-change: The same gap, said as what it leaves unanswered.
+    "We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc.";
   for (const page of [chrome, arc]) {
     const brave = page.rows.find((row) => row.id === "brave");
     expect(brave?.performance).toBeCloseTo(page === arc ? 49.33 : 47.41, 2);
@@ -253,8 +254,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   // oracle-change: Same December 31 rerun.
   expect(hosted[0]?.score).toBeCloseTo(82.39, 1);
   expect(hosted[1]?.score).toBe(100);
-  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
-  expect(recording.gradeNotes?.Loom).toContain("Loom would get a C (74.6)");
+  // oracle-change: The note now says “Clips is our own app”.
+  expect(recording.gradeNotes?.Loom).toContain("Clips is our own app");
+  // oracle-change: The close call stays, without the decimal score.
+  expect(recording.gradeNotes?.Loom).toContain(
+    "Without our first round, it would get a C.",
+  );
   // Clips had not finished one Stop when the screen recording ended.
   expect(recording.runs[1]?.tasks[1]).toMatchObject({ moreThan: [4] });
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
@@ -275,7 +280,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     ),
     // oracle-change: The December 31 editing rerun on a newer Clips build replaces the December 30 times.
   ).toEqual(["86.34", "45.88"]);
-  expect(editing.timesNote).toContain("gives Cap a B and Clips a D");
+  // oracle-change: The same two letters in plainer words.
+  expect(editing.timesNote).toContain("Cap gets a B and Clips a D");
   // oracle-change: In the December 31 rerun two Clips imports had not finished when recording stopped.
   expect(editing.runs[1]?.tasks[1]).toMatchObject({ moreThan: [2, 4] });
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];

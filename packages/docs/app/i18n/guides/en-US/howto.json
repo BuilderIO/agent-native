@@ -39,7 +39,7 @@
     "fallback": "@notice Your Mac is looking for a PDF preview. The Illustrator artwork can still be inside. @editor opened the poster below even when Quick Look and Preview showed only the warning.",
     "check": "1. Check what your Mac can display",
     "zoom": "To zoom in, right-click the file in Finder and choose @preview. If you see the same notice, changing the file extension won’t help. For a quick proof, ask the designer for a PDF. To open the original yourself, try the editor below.",
-    "compare": "These two files contain the same design. We saved one with PDF compatibility turned on and the other with it turned off.",
+    "compare": "Both files contain the same artwork. Only the one saved with PDF compatibility turned on shows the poster in Quick Look.",
     "withPreview": "With PDF preview",
     "posterAlt": "Harbor Light coffee poster",
     "downloadWith": "Download the poster with PDF preview",
@@ -141,7 +141,7 @@
   "combine": "Combine PDFs and reorder pages",
   "deletePage": {
     "title": "How to delete a page from a PDF",
-    "description": "Remove a page in PdfCraft and save a shorter copy without changing the original.",
+    "description": "Delete a page in Preview on a Mac, or in PdfCraft for free, and keep the original PDF.",
     "download": "Five-page practice PDF",
     "step1": {
       "heading": "1. Select just the page you want to remove",
@@ -166,11 +166,13 @@
       "heading": "4. Reopen both files",
       "caption": "The copy has four pages. The original still has all five.",
       "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. Open the original and check that it still contains the removed page."
-    }
+    },
+    "preview": "On a Mac, you can delete a page in Preview. Choose **File → Duplicate** so you keep the original, then choose **View → Thumbnails**. Select the page, press **Delete** and save the copy. Any notes on that page go with it.",
+    "previewLink": "Add, delete or move PDF pages in Preview on Mac"
   },
   "fillForm": {
     "title": "How to fill out a PDF form and save your answers",
-    "description": "Fill in an interactive PDF in PdfCraft, then check the saved copy in Preview on your Mac.",
+    "description": "Fill out a PDF form in Preview on a Mac, or in PdfCraft for free, then make sure your answers were saved.",
     "download": "Blank trail permit",
     "step1": {
       "heading": "1. Open your form",
@@ -198,11 +200,13 @@
       "caption": "Check all four answers and three checkboxes in Preview.",
       "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
       "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
-    }
+    },
+    "preview": "On a Mac, you can fill out a form in Preview. Choose **File → Duplicate** so you keep a blank copy, then click a field and type. If you can’t type, click **Show Form Filling Toolbar** and add a text box. Save the copy when you’re done.",
+    "previewLink": "Fill out and sign PDF forms in Preview on Mac"
   },
   "combinePdfs": {
     "title": "How to combine PDFs and change the page order",
-    "description": "PdfCraft is a free, open-source PDF editor. It lets you combine files and reorder scanned pages on your computer without uploading them.",
+    "description": "Combine PDFs in Preview on a Mac, or in PdfCraft for free on any computer. Then fix the page order, even in a two-sided scan.",
     "step1": {
       "heading": "1. Combine the files",
       "caption": "A cover, a map and café tips become one walking guide.",
@@ -233,10 +237,11 @@
     },
     "method": "How we tested",
     "testing": "We combined three two-page PDFs in PdfCraft 0.23.2 on a Mac, moved page 6 to second place and reopened the file to check the order. For a two-sided scan, both **Save pages** and **Save as** kept all three pairs of fronts and backs in order.",
-    "preview": "On a Mac, open the first PDF in Preview. Choose **File → Duplicate** to protect the original, then **View → Thumbnails**. Drag the other PDFs from Finder into the sidebar, arrange the pages and save the copy. Reopen it to check the order.",
+    "preview": "On a Mac, you can combine PDFs in Preview. Open the first one and choose **File → Duplicate** so you keep the original, because Preview saves changes automatically. Then choose **View → Thumbnails**, drag the other PDFs from Finder into the sidebar and put the pages in order. Save the copy and reopen it to check.",
     "previewLink": "Combine PDFs in Preview on Mac",
     "optional": "4. Customize PdfCraft",
-    "prompt": "Let me click the page count warning to see each unpaired scan at full size."
+    "prompt": "Let me click the page count warning to see each unpaired scan at full size.",
+    "pdfcraft": "On Windows or Linux, or with a two-sided scan, follow the steps below in PdfCraft. It’s a free, open-source PDF editor, and your files stay on your computer."
   },
   "mermaidDrawing": {
     "title": "How to edit a Mermaid flowchart in Excalidraw",
@@ -269,7 +274,7 @@
   "webuiDocker": {
     "title": "How to run Open WebUI in Docker",
     "description": "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
-    "lead": "You need Docker running on your Mac. The command below downloads Open WebUI for you, so you can run it in Terminal from any folder. You don’t need to install Open WebUI or clone its repository first.",
+    "lead": "Start Open WebUI on your Mac with one Docker command. You can run it in Terminal from any folder once Docker is running. It downloads Open WebUI for you, so there’s no need to install it or clone its repository first.",
     "start": "1. Start Open WebUI",
     "startCaption": "The video uses port 3001 because port 3000 was in use.",
     "install": "New to Docker? @download, open the disk image and drag Docker to Applications. Open Docker and wait for the engine to start.",
@@ -444,8 +449,8 @@
   },
   "ghosttyThemes": {
     "title": "What are the most popular Ghostty themes?",
-    "description": "See which built-in Ghostty themes people use most, preview dark and light variants, and copy the config line for one theme or an automatic dark and light pair.",
-    "lead": "Catppuccin Mocha is the most-used built-in Ghostty theme in public configs, ahead of Catppuccin Latte and Macchiato. Click any dark or light theme, or use the arrow keys, to preview its palette and copy the config line.",
+    "description": "See which built-in Ghostty themes appear most often in the public configs we sampled, preview dark and light variants, and copy the config line for one theme or an automatic dark and light pair.",
+    "lead": "Catppuccin Mocha was the most common built-in theme name in the public Ghostty configs we sampled, followed by Catppuccin Latte and Macchiato. Click any dark or light theme, or use the arrow keys, to preview its palette and copy the config line.",
     "apply": "How to apply a Ghostty theme",
     "pair": "Set one theme or a dark/light pair",
     "set": "Add a @theme line or replace your current one. To switch automatically as your OS changes between dark and light mode, put @dark and @light names on one line separated by a comma. Ghostty follows your macOS or Linux desktop appearance without any manual toggle.",
@@ -655,14 +660,14 @@
     "open": "How to open a Visio file in draw.io",
     "drop": "Start a blank diagram and drag your .vsdx or .vsd file onto the canvas.",
     "compare": "Compare the diagram with the original. If you don’t have Visio, ask for a PDF so you can spot missing lines or overlapping labels.",
-    "move": "Drag a box from just inside its edge. Check that its lines follow and nearby icons stay in place. Choose Undo to put the box back.",
+    "move": "Drag a box from just inside its edge. Check that the lines follow, the box lands in the right lane and nearby icons stay where they belong. Choose Undo to put the box back.",
     "save": "Save a .drawio copy to keep editing, or export a PDF to share.",
-    "clip": "Drop the sample .vsdx onto a blank draw.io canvas. Six boxes and their connecting lines appear.",
+    "clip": "Drop the sample .vsdx onto a blank draw.io canvas to see how the boxes connect.",
     "moveTitle": "Move a connected box in draw.io",
-    "moveCaption": "In draw.io, moving Review request moves the three lines attached to it.",
+    "moveCaption": "Drag the Review request box in draw.io to see which lines move with it.",
     "download": "Download a sample .vsdx file",
-    "same": "Will your drawing look the same?",
-    "loss": "Compare the red lines between the upper and lower rows of equipment. draw.io dropped many of the connections in this electrical drawing. LibreOffice Draw kept the lines, but they stayed behind when we moved a box.",
+    "same": "Will the lines still connect when you move a box?",
+    "loss": "A line can look connected until you move the box. Compare the red lines between the two rows of equipment in this electrical drawing. In LibreOffice Draw the lines stayed behind when the box moved. In draw.io, many of those lines disappeared on import.",
     "missing": "Several red connections are missing below the upper row of equipment.",
     "kept": "Red lines run down to the lower equipment in the same area of the drawing.",
     "credit": "Cropped exports of the same section of a drawing by @author, @license.",
@@ -676,7 +681,7 @@
     "paid": "Paid plans",
     "formats": "Lucidchart lists these formats",
     "plans": "paid plans",
-    "note": "@formats and reserves editing imported files for @plans. We tried the imports in draw.io, LibreOffice Draw and Excalidraw.",
+    "note": "@formats but requires @plans to edit imported diagrams.",
     "newDiagram": "Starting a new diagram instead?",
     "sketchAlt": "A hand-drawn flow from sketch to prototype and shipping",
     "sketch": "Sketch a flow with teammates on a shared canvas.",
@@ -684,11 +689,12 @@
     "text": "Write each step as text and let Mermaid lay out the diagram.",
     "review": "Read our {{app}} review",
     "method": "How we tested",
-    "setup": "On December 28, 2026, we dragged files made in Visio into draw.io 33.0.9 and LibreOffice Draw 26.8.4 on Linux, and into draw.io in a browser. We didn’t test Windows or double-clicking a file.",
+    "setup": "On December 28, 2026, we dragged files made in Visio into draw.io 33.0.9 and LibreOffice Draw 26.8.4 on Linux, and into draw.io in a browser. We didn’t test Windows or double-clicking a file. We also tested .vsdx and .vsd imports in Excalidraw. We didn’t test .vdx in Excalidraw. In the sample clips, the diagram has six boxes and three lines attached to Review request.",
     "counts": "In three .vsdx files, draw.io kept 140 of 153, 21 of 21 and 32 of 32 lines attached at both ends. None of the files we opened in LibreOffice Draw kept attached lines.",
     "fourth": "In the fourth .vsdx file, the substation drawing, draw.io lost many straight lines. We saw this in an export from the Linux app and again after dropping the file into draw.io in a browser on a Mac. The two pictures are from the Linux exports.",
     "mac": "In a separate test, we used draw.io 32.8.8 installed through Agent-Native 0.2.2490 on a Mac.",
     "result": "We moved a box with five lines in a .vsdx diagram, saved a .drawio copy and reopened it. All five lines were still attached at both ends, but the box had landed in the next lane and a small icon under it stayed behind.",
     "import": "Import a diagram into draw.io"
-  }
+  },
+  "pdfcraft": "On Windows or Linux, or if you’d rather use an open-source app, follow the steps below in PdfCraft. It’s free."
 }

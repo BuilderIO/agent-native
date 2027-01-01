@@ -729,8 +729,8 @@
       "t": "Open Slide peut-il créer un fichier PowerPoint pour mon équipe ?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "a94129485e91",
-      "t": "**Votre équipe peut modifier le texte et les formes.** Dans PowerPoint pour Mac, notre présentation exportée a conservé ses notes du présentateur, mais le tableau s’est divisé en boîtes modifiables et le graphique est devenu une image.\n\n**Vérifiez vos animations avant de partager.** Dans notre test, un fondu a fonctionné dans Open Slide, mais le PPTX exporté ne contenait aucun minutage d’animation pour lui."
+      "h": "8c2044581676",
+      "t": "**Votre équipe peut modifier le texte et les formes.** Dans PowerPoint pour Mac, notre présentation exportée a conservé ses notes du présentateur, mais le tableau s’est divisé en boîtes modifiables et le graphique est devenu une image.\n\n**Vérifiez vos animations avant de partager.** Un fondu a fonctionné dans Open Slide, mais il manquait au fichier PowerPoint que nous avons exporté."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",

@@ -61,8 +61,8 @@ export const helio: AppGuide = {
         {
           app: "Live melody exported as MIDI, into Helio",
           cells: [
-            { status: "verified", text: "All 8 notes came through" },
-            "Export the clip from Live as MIDI. We did that in Live 12 with a short 8-note melody, and Helio 3.18 showed all 8 notes with the same pitches and order. We checked notes only.",
+            { status: "verified", text: "Pitches and order matched" },
+            "Export the clip from Live as MIDI. Helio kept every note in our short melody. We checked only the pitches and their order.",
           ],
         },
         {
@@ -94,7 +94,7 @@ export const helio: AppGuide = {
       "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. In a separate test, we recreated the project and clicked Render to OGG once. No file appeared, so we couldn’t verify that export. We didn’t judge sound quality.",
+      "We exported an 8-note melody from Live 12 as MIDI. Helio 3.18 showed all 8 notes in the same order and at the same pitches. We checked notes only.\n\nIn a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. In a separate test, we recreated the project and clicked Render to OGG once. No file appeared, so we couldn’t verify that export. We didn’t judge sound quality.",
     ],
     [
       "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
@@ -179,7 +179,7 @@ export const helio: AppGuide = {
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
     phone:
-      "Helio has iPhone, iPad and Android versions. Get installs the Mac edition.",
+      "Helio has iPhone, iPad and Android versions. The version you install here is for Mac.",
     arpeggios:
       "The Arpeggio patterns mod for Helio adds five patterns to a tool that comes empty.",
   },

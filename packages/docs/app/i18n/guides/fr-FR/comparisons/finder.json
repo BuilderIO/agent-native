@@ -257,16 +257,16 @@
       "t": "**Vous pouvez parcourir un ZIP avant de le déballer.** muCommander ouvre un ZIP comme un dossier, et il peut aussi créer un ZIP à partir des fichiers que vous marquez."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "84d03aed08be",
-      "t": "**La copie depuis une image disque en lecture seule a modifié les autorisations dans les 10 dossiers.** Le contenu des fichiers est resté intact."
+      "h": "82c74025dffc",
+      "t": "**Vérifiez les autorisations après la copie.** Le contenu des fichiers est resté intact, mais les autorisations ont changé dans chaque dossier copié depuis une image disque en lecture seule. Certaines autorisations de documents ont changé même lors d’une copie depuis un stockage inscriptible."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**La barre d’espace marque le fichier au lieu d’en afficher un aperçu.** Dans la liste des raccourcis de muCommander, la barre d’espace sert à marquer un fichier et F3 à l’afficher."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "56a5b8b5ca79",
-      "t": "**L’endroit depuis lequel vous copiez compte.** Les 10 dossiers ont perdu leurs étiquettes et leurs commentaires lorsqu’ils ont été copiés depuis l’image disque en lecture seule. Les mêmes dossiers ont conservé les deux lorsqu’ils ont été copiés depuis un stockage inscriptible."
+      "h": "de37659cfaae",
+      "t": "**Les étiquettes et les commentaires dépendent de la source.** Chaque dossier copié depuis l’image disque en lecture seule les a tous deux perdus. Les mêmes dossiers les ont conservés lorsqu’ils ont été copiés depuis un stockage inscriptible."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",
@@ -545,8 +545,8 @@
       "t": "Mes tags et dossiers resteront-ils les mêmes ?"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "0c1042bee428",
-      "t": "**Finder et RustyFiles ont conservé les mêmes étiquettes dans les 10 dossiers.** muCommander a conservé la structure des dossiers, mais a perdu les étiquettes et les commentaires lorsqu’il a copié depuis notre image disque en lecture seule. Il les a conservés lorsque nous avons répété le test depuis un stockage inscriptible."
+      "h": "9bb1b3da79e5",
+      "t": "Finder et RustyFiles **ont conservé les mêmes étiquettes** dans chaque dossier copié. muCommander a conservé la structure des dossiers, mais a perdu les étiquettes et les commentaires lorsqu’il a copié depuis notre image disque en lecture seule. Il les a conservés lorsque nous avons répété le test depuis un stockage inscriptible."
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",

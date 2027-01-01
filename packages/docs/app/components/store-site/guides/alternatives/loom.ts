@@ -3,11 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "Need to **send a link** as soon as you stop recording? If you’ll edit first, a local video file gives you more control.",
+  lead: "Loom’s free plan stops at 25 videos, and you can’t trim any of them without paying. Can a **free recorder** take over?",
   quickTake:
-    "Use **Loom** to record on your phone and share a hosted link.\n**Cap** edits locally and exports up to 4K for free.\n**Agent-Native Clips** offers free trimming, but long recordings can exhaust browser memory.",
+    "Try **Cap** to record and edit on your own computer. The desktop download is free for personal use, but commercial use needs a paid license.\nTry **Agent-Native Clips** for free trimming and share links at work. It’s in beta, and you connect the storage.\nStay with **Loom** if you record on a phone or want your videos stored for you.",
   overview:
-    "Cap has the fuller editor. If you download the desktop app from Cap, you need a paid license to record for work. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
+    "Cap has the fuller editor, and a recording can stay on your computer until you’re happy with it. Agent-Native Clips works more like Loom, with a page for each video where people can comment. **Neither replaces Loom on a phone.**",
   original: {
     intro:
       "Loom records your screen and camera, **stores the video and gives you a link to send**.",
@@ -82,14 +82,14 @@ export const loomAlternatives: AlternativesGuide = {
           "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server.",
         ],
         bad: [
-          "**Cap’s desktop download costs money for work.** Even a demo for your team counts. The commercial license doesn’t apply if you build the app from source.",
+          "**Cap’s desktop download costs money for commercial use.** Even a message to your teammates at work counts. The commercial license doesn’t apply if you build the app from source.",
           "**Cloud sharing has free limits.** Free share links stop at 25 a month and five minutes each. Passwords, viewer analytics and automatic titles, summaries and chapters need Cap Pro.",
           "**Sharing needs an account.** Making a shareable link requires signing in. A Studio project stays on your computer until you choose to share it.",
         ],
         questions: [
           {
-            q: "Can I use Cap for work recordings on the free plan?",
-            a: "**Only if you build the app yourself.** For the desktop app Cap distributes, you need a Desktop License or Cap Pro to record for work. That includes messages to teammates and demos of your employer’s product.",
+            q: "Can I record a demo for my company with Cap for free?",
+            a: "**Only if you build the app yourself.** For the desktop app Cap distributes, you need a Desktop License or Cap Pro for commercial recordings. That includes messages to teammates and demos of your employer’s product.",
             sources: [
               [
                 "Cap’s commercial license page",
@@ -122,7 +122,7 @@ export const loomAlternatives: AlternativesGuide = {
     },
     clips: {
       intro:
-        "Agent-Native Clips is a free, open-source screen recorder with share links and comments. **It suits people who only pay Loom to trim or add passwords.** We make it, and it’s in beta.",
+        "Agent-Native Clips is a free, open-source screen recorder with share links and comments. **It’s worth a look if you only pay Loom to trim or add passwords.** We make it, and it’s in beta.",
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
@@ -245,7 +245,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Clips and Cap both opened ordinary MP4 recordings from Microsoft’s VS Code documentation. We didn’t test either app’s Loom importer.",
+        "We haven’t tried either app’s Loom importer. Both opened the ordinary MP4 recordings we gave them.",
     },
     body: "**A video that still plays from Loom is not your own copy yet.** Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
     evidence: {

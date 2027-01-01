@@ -93,8 +93,8 @@
       "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE a terminé en premier pour les trois tâches. Pour les JPEG, **TinyPNG a économisé le plus d’espace**, mais a mis le plus de temps, envoi et téléchargement compris. MAZANOKE a produit les JPEG les plus lourds. Les réglages de qualité différaient."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

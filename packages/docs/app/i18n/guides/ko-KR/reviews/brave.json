@@ -109,8 +109,8 @@
       "t": "2026년 12월 마지막 업데이트. 브라우저 설명서와 출시 노트를 바탕으로 Mac용 Brave 1.101.67과 Google Chrome 159.0.8154.113을 비교했습니다."
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "전체 프로필을 옮기지 않고 샘플 Chrome 프로필에서 북마크만 가져오기를 시도했습니다. 기기 동기화와 광고 차단에 대한 답변은 Brave의 공식 자료를 바탕으로 했습니다. Mac의 Brave 1.101.68에서 Widevine을 켠 후 보호된 테스트 동영상을 재생했습니다."
+      "h": "fed8b6b12245",
+      "t": "프로필 전체를 옮기지 않고 샘플 Chrome 프로필에서 북마크를 가져와 봤습니다. 테스트 북마크 3개 모두 폴더와 함께 도착했습니다. 샘플 페이지 두 곳에서는 Shields가 Harbor Ferries에서 차단한 항목을 5개, Larkhollow Journal에서 0개로 보고했습니다. 기기 동기화와 광고 차단에 대한 답변은 Brave에서 가져왔습니다. Mac의 Brave 1.101.68에서 Widevine을 켠 뒤 보호된 테스트 동영상을 재생했습니다."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "Brave 코드가 가져옴"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**Brave는 Chrome 북마크를 가져옵니다.** 테스트 북마크 3개가 모두 폴더와 함께 옮겨졌습니다."
+      "h": "fee7003f1720",
+      "t": "**Brave로 가져온 Chrome 북마크는 폴더를 유지했습니다**."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "설정 없이 광고를 차단할 수 있나요?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**추가로 설치할 것은 없습니다.** Brave는 Shields가 기본적으로 제3자 광고와 추적기를 차단한다고 안내합니다. 저희의 샘플 페이지 두 개에서는 주소창의 사자가 Harbor Ferries에서 차단된 항목 5개를, Larkhollow Journal에서는 차단된 항목이 없음을 표시했습니다."
+      "h": "7251b2b3d137",
+      "t": "**추가로 설치할 것은 없습니다.** Brave는 Shields가 기본적으로 타사 광고와 추적기를 차단한다고 말합니다. 주소창의 사자를 클릭하면 해당 페이지에서 Shields가 차단한 내용을 볼 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

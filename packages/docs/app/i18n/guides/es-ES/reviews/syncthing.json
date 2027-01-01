@@ -105,8 +105,8 @@
       "t": "Patrones de exclusión de la carpeta Earth from Above, con /Archive y *.tmp en líneas separadas"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos."
+      "h": "9b7d31053664",
+      "t": "Syncthing fue la más rápida sincronizando muchos archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "No apareció en la otra copia"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "Una carpeta de solo recepción puede aceptar cambios sin devolver ediciones locales. **Un borrador nuevo seguía ausente en la otra copia once segundos después.**"
+      "h": "10674feb08cf",
+      "t": "Una carpeta de solo recepción acepta actualizaciones de otros dispositivos, pero mantiene tus borradores en local."
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "El control de versiones debe estar activado de antemano"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "Activa el control de versiones en cada carpeta del dispositivo receptor. No guardará sus propias eliminaciones.\n\nSyncthing enumeró una copia antigua del JPEG eliminado, pero **no se intentó restaurarla**."
+      "h": "71cc2aa08d5c",
+      "t": "Activa el control de versiones en cada carpeta del dispositivo receptor. No guardará sus propias eliminaciones.\n\nSyncthing enumeró una copia más antigua del JPEG eliminado, pero **no intentamos restaurarla**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "¿Puedo impedir que una copia envíe los cambios de vuelta?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "Una carpeta de solo recepción acepta actualizaciones de tus otros ordenadores, pero mantiene tus ediciones en local. Añadimos un borrador a una de dos copias que se ejecutaban en el mismo Mac. Once segundos después, la otra copia todavía no lo tenía."
+      "h": "c86f3f1a9849",
+      "t": "**Pon la carpeta en Solo recepción.** Seguirás recibiendo actualizaciones de tus otros ordenadores, pero un borrador que crees aquí se queda aquí."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada ejecución"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "En cinco rondas, los 400 archivos tardaron entre 12.0 y 13.9 segundos en Syncthing y entre 32.4 y 55.8 en Nextcloud. El archivo de 1 GiB tardó entre 15.6 y 18.4 segundos en Syncthing y entre 30.1 y 54.1 en Nextcloud. Tras la edición, Syncthing tardó entre 15.94 y 15.96 segundos y Nextcloud, entre 28.6 y 52.6."
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400 archivos"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "Archivo de 1 GiB"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "Edición de 8 MiB"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

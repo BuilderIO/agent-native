@@ -261,8 +261,8 @@
       "t": "É possível confiar em um PDF para um desenho em escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "39a73880ea33",
-      "t": "**Confira as margens na escala escolhida.** Uma planta grande pode sair da página. No PDF em 1:50, o desvio em um trecho de 13,6 m foi de até 0,1 mm. Meça de novo no papel."
+      "h": "0243069ec83e",
+      "t": "**Confira as margens na escala escolhida.** Uma planta grande pode sair da página. A escala estava certa no nosso PDF. Meça de novo no papel."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

@@ -21,72 +21,72 @@
       "t": "¿Te resultará familiar MaterialCraft después de Designer?"
     },
     "rev:materialcraft:body": {
-      "h": "4b32f2b65d96",
-      "t": "**Sigues conectando bloques para crear un material y ver el resultado en un modelo.** Puedes convertir un ajuste en un control deslizante, pero no puedes enviar esos controles a Painter como archivo SBSAR."
+      "h": "74780d8956ff",
+      "t": "Todavía **conectas bloques** para crear un material y verlo en un modelo. Puedes convertir un ajuste en un deslizador, pero MaterialCraft no puede publicar el archivo SBSAR que necesitarías para usarlo en Painter."
     },
     "rev:materialcraft:result": {
       "h": "e04179f2a42c",
       "t": "Para una pared sencilla o una superficie pintada, MaterialCraft cubre todo el proceso. Puedes crear el patrón, verlo en un modelo, ajustarlo con controles deslizantes y guardar las imágenes que necesita un juego o una app 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "8ea8e6d795de",
-      "t": "**Algunos bloques de biblioteca fallan en resoluciones más altas.** Dirt 4 fue uno de los patrones que no se renderizó a 1024 píxeles."
+      "h": "8355ed6abf90",
+      "t": "**Comprueba el renderizado antes de decidirte** por un patrón de la biblioteca. Algunos fallaron al renderizarlos, entre ellos Dirt 4. Un usuario logró que funcionara con un tamaño menor."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c47391888c15",
-      "t": "**Elige Designer si necesitas ajustar un material en otra aplicación.** Sus archivos SBSAR incluyen los controles deslizantes.\n\nMaterialCraft cubre lo básico con una amplia biblioteca de elementos listos para usar. Designer te da más libertad con las fuentes."
+      "h": "5f408eb824b9",
+      "t": "Elige **Designer** si un compañero necesita ajustar el desgaste o el color en Painter. Un archivo SBSAR incluye los deslizadores que decides compartir.\n\nMaterialCraft tiene una gran biblioteca de patrones, pero revisa cualquier texto. Si falta una fuente del proyecto, MaterialCraft suele sustituirla por Liberation Mono sin avisar."
     },
     "rev:materialcraft:takeaway": {
       "h": "5010ad45f6a9",
       "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Conserva tus proyectos SBS originales en Designer porque moverlos de vuelta puede cambiar el acabado o romper las conexiones entre bloques.\n\n**Quédate con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro con un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre arreglará un renderizado fallido."
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer le da más control sobre lo que ocurre después de compartir un material. Compare las 18 herramientas de abajo, incluido qué controles deslizantes siguen funcionando en otra app."
+      "h": "4264664a6a09",
+      "t": "Si envías un material a otro artista, comprueba qué controles puede seguir usando en su aplicación."
     },
     "rev:materialcraft:desc": {
-      "h": "c009a38cdeaf",
-      "t": "MaterialCraft crea materiales 3D repetibles a partir de bloques que puedes ajustar con controles deslizantes y renderiza las imágenes finales. Descubre qué no puedes pasar a otra app."
+      "h": "c9ee46f7c4a7",
+      "t": "¿Puedes usar MaterialCraft gratis y aun así enviar proyectos editables de vuelta a Substance 3D Designer? Descubre qué sobrevive al guardar una copia."
     },
     "rev:materialcraft:v.intro": {
-      "h": "1a3e1e7fee8a",
-      "t": "Una textura puede verse bien en **MaterialCraft** y aun así perder cambios cuando tu compañero reabre el proyecto en Designer."
+      "h": "cb342605581f",
+      "t": "MaterialCraft te permite construir un muro de piedra gratis y redimensionar las piedras con un deslizador. ¿Qué pasa cuando el siguiente artista **abre tu proyecto en Designer**?"
     },
     "rev:materialcraft:v.good[0]": {
-      "h": "cdd0e17d9cd3",
-      "t": "**No tienes que crear cada parte por tu cuenta.** MaterialCraft incluye una amplia biblioteca de piezas listas para conectar y ajustar."
+      "h": "c9dc0278f9e3",
+      "t": "Empieza con **patrones listos** de la biblioteca y conéctalos para crear tu propio material."
     },
     "rev:materialcraft:v.good[1]": {
       "h": "58b3dcc933f8",
       "t": "**Un control deslizante puede cambiar toda una pared.** Haz las piedras más pequeñas y el patrón se actualiza en el modelo."
     },
     "rev:materialcraft:v.good[2]": {
-      "h": "31c968b6ed04",
-      "t": "**Puedes compartir un material sin pagar por la aplicación.** Tus compañeros pueden abrir el proyecto en un navegador sin tener una cuenta."
+      "h": "d9a67f82c796",
+      "t": "Tus compañeros pueden ajustar el proyecto **en un navegador** sin pagar ni crear una cuenta."
     },
     "rev:materialcraft:v.bad[0]": {
-      "h": "9c7581695919",
-      "t": "**Los materiales detallados pueden detenerse con un error.** Algunos bloques fallan cuando el patrón es demasiado fino, y una persona que revisó el código no encontró ninguna opción para aumentar el límite."
+      "h": "42856d4a889f",
+      "t": "**Prueba la resolución final pronto.** Algunos patrones fallan al añadir detalle. Un usuario que revisó el código no encontró ningún ajuste para subir el límite."
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "9888d12aba72",
-      "t": "**Las idas y vueltas con Designer no son fiables.** Cinco de 12 proyectos perdieron ediciones y conexiones de bloques al volver, y tres más se vieron distintos aunque las ediciones se conservaron."
+      "h": "bc6781a3ba17",
+      "t": "**Guarda tu archivo SBS original.** Casi la mitad de los proyectos que probamos perdieron nuestra edición y las conexiones entre bloques al reabrirlos en Designer. Algunos otros conservaron la edición, pero se veían distintos."
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "2aaf0c35fe09",
-      "t": "Esta nota corresponde a la versión web de MaterialCraft, que es la que instala Get. La app de Mac del desarrollador abrió, modificó y exportó el grafo más rápido, pero también obtuvo una D."
+      "h": "beae3a497144",
+      "t": "La versión que instalas aquí es la **edición web**. En nuestro material de prueba, esperamos varios segundos para ver un cambio de Levels o de mezcla. La app de Mac abrió, editó y exportó el material más rápido en una prueba separada. Ambas ediciones obtuvieron una D en velocidad."
     },
     "rev:materialcraft:method[0][0]": {
-      "h": "1692883ed0a6",
-      "t": "Para las funciones que probamos, usamos la edición web para los proyectos de Designer y la aplicación de Mac y su herramienta de línea de comandos para el resto. También consultamos la documentación de sus creadores y el código fuente."
+      "h": "958a8661c708",
+      "t": "Usamos la edición web para los proyectos de Designer y la app de Mac y su herramienta de línea de comandos para las demás comprobaciones. También consultamos la documentación y el código fuente de sus creadores. Para la nota de velocidad de la edición web, sustituimos una prueba Linux de tres tareas por una prueba Mac de cuatro tareas."
     },
     "rev:materialcraft:method[1][0]": {
       "h": "65e845ed1e97",
@@ -153,8 +153,8 @@
       "t": "¿Puede abrir mis proyectos de Designer?"
     },
     "rev:materialcraft:compat.body": {
-      "h": "e4f9006f668b",
-      "t": "**MaterialCraft puede cambiar la resolución de un proyecto al guardar.** Sus creadores no prometen que cada edición vuelva, y dos de nuestras copias regresaron con más detalle porque MaterialCraft guardó 1024 píxeles donde los originales no establecían ninguna."
+      "h": "ea1b1a6359e9",
+      "t": "**Comprueba el tamaño de la textura** si una copia guardada se ve distinta en Designer. MaterialCraft puede fijar una resolución donde el original la dejó en blanco. Eso hizo que nuestra piedra y nuestro óxido se vieran más finos. Sus creadores no garantizan que cada edición se transfiera."
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "Lo que debes traer"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "e0741c9ec256",
-      "t": "**Los 12 proyectos de Designer se abrieron, pero solo 4 volvieron con buen aspecto.** Cinco perdieron ediciones y conexiones de bloques, y un archivo .sbs sigue necesitando su carpeta de recursos separada."
+      "h": "a3448dba389e",
+      "t": "**Trabaja en una copia.** Aunque el proyecto se abra, comprueba tus ediciones y las conexiones entre bloques en Designer antes de enviarlo. Incluye la carpeta de recursos separada del archivo SBS."
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "7 de 12 conservaron las ediciones, 4 se veían bien"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "b62bdc518f2e",
-      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete conservaron nuestra edición, y cuatro de ellos también se veían bien."
+      "h": "8efb30b88b75",
+      "t": "Los proyectos que perdieron nuestra edición y sus conexiones de bloques eran todos metales hechos con los mismos bloques. Aunque nuestra edición se conservó, el acabado podía cambiar."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -197,8 +197,8 @@
       "t": "¿Tengo que dibujar cada mosaico a mano?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "f8fa3560b3c8",
-      "t": "**Crea una loseta y deja que el patrón se repita.** En este patrón esmaltado, un bloque cambia el color de cada loseta y otro suaviza los bordes.\n\nTambién puedes empezar con un patrón de la biblioteca. Algunos, incluido Dirt 4, no se renderizaron a 1024 píxeles."
+      "h": "4865b51e5750",
+      "t": "**Crea una loseta** y deja que el patrón se repita. En este patrón esmaltado, un bloque cambia el color de cada loseta y otro suaviza los bordes.\n\nTambién puedes empezar con un patrón de la biblioteca. Pruébalo en el tamaño que necesitas antes de construir el resto del material a partir de él."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -225,12 +225,12 @@
       "t": "¿Puede otra persona ajustar tu material más adelante?"
     },
     "rev:materialcraft:story:share-a-material.b[0].t[0]": {
-      "h": "29058b5fc9b8",
-      "t": "**Comparte el proyecto de MaterialCraft para que tus compañeros puedan ajustarlo en un navegador sin tener una cuenta.** Para usar sus controles deslizantes en TextureCraft, necesitan tener instaladas ambas aplicaciones de escritorio."
+      "h": "82ed65ad9a10",
+      "t": "**Comparte el proyecto de MaterialCraft** para que tus compañeros puedan ajustarlo en un navegador sin una cuenta. Para usar sus deslizadores en TextureCraft, necesitan tener instaladas ambas aplicaciones de escritorio."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "Un compañero de equipo puede hacer que la pared parezca más rugosa o cambiar el espaciado sin tener que reconstruir el patrón. Tres de sus controles deslizantes permiten controlar el número de piedras a lo ancho de la pared, el grano de la superficie y el espacio entre las piedras."
+      "h": "9cb477418ed3",
+      "t": "Un compañero puede cambiar cuántas piedras caben en el ancho de la pared, hacer más rugosa la superficie o ensanchar las juntas sin reconstruir el patrón."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -329,16 +329,16 @@
       "t": "MaterialCraft usa una fuente guardada con el proyecto, pero no tiene ningún comando para añadir fuentes. Si falta la fuente, normalmente la sustituye por Liberation Mono sin avisar."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "9877ebca1a56",
-      "t": "Los 12 proyectos se abrieron, 7 volvieron a Designer con las ediciones intactas, y 4 coincidieron con el aspecto original (cinco perdieron ediciones y conexiones de bloques)."
+      "h": "a305008e0820",
+      "t": "Todos nuestros proyectos de Designer se abrieron en MaterialCraft. Casi la mitad perdió nuestra edición y sus conexiones de bloques al volver a Designer, y unos pocos conservaron la edición pero se veían distintos."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Los controles deslizantes de Designer funcionan en Substance 3D Painter. Los de MaterialCraft funcionan en la aplicación de escritorio de TextureCraft si tienes ambas aplicaciones instaladas. La edición web solo los muestra."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "64cff94004ef",
-      "t": "A 1024 píxeles, 163 elementos de biblioteca se renderizaron limpiamente y 17 fallaron, incluido Dirt 4."
+      "h": "210eb1346d80",
+      "t": "La mayoría de elementos de la biblioteca se renderizaron en Mac, pero algunos fallaron en mayor resolución, incluido Dirt 4. Prueba tu patrón en el tamaño que planeas exportar."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -429,8 +429,8 @@
       "t": "El grafo de muestra Atomic y la vista previa 3D de Rounded cube en MaterialCraft. Al ajustar Base Color a cobre y subir Metalness a 1, el cubo blanco se convierte en cobre metálico brillante con relieve punteado, la vista 3D se inclina para captar los reflejos en las esquinas y luego los ajustes vuelven al acabado blanco."
     },
     "rev:materialcraft:gradeNote": {
-      "h": "3f280c3bf7e8",
-      "t": "La C de MaterialCraft está cerca del límite: 51,5, y la C empieza en 50. Sale de una prueba nueva en un Mac con cuatro tareas, que sustituye a una en Linux con tres. No demuestra que MaterialCraft se haya vuelto más rápido."
+      "h": "4918689bb463",
+      "t": "MaterialCraft obtuvo por poco una C global (51,5; la C empieza en 50). Cambiamos el equipo y las tareas de nuestra prueba de velocidad, así que la nueva nota no dice si la aplicación se volvió más rápida."
     }
   }
 }

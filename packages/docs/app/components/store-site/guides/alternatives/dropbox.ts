@@ -44,7 +44,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Dropbox is still the easiest of the three when you want your files everywhere and a link a client can open**, but a photo library can outgrow the free 2 GB.",
+        "**Dropbox makes client sharing easy.** You can reach your files when your computers are off and send a link clients can open without signing up. A photo library can outgrow the free 2 GB.",
       good: [
         "**Clients can open a link without signing up.** A view-only link lets them read a file without changing your copy.",
         "**You get a second chance after a deletion.** Dropbox says even the free Basic plan lets you restore a deleted file for 30 days.",
@@ -193,7 +193,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
         intro:
-          "**Syncthing is a good Dropbox replacement for keeping your own computers in step**, but not for sharing files with anyone else.",
+          "**Syncthing suits your own computers.** Sharing with someone else means pairing devices, so keep Dropbox if clients just need a link.",
         good: [
           "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
           "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",
@@ -263,7 +263,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "How much control do you get over what syncs where?",
-            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. **A new draft added on one Mac was still missing from the other copy eleven seconds later on the same Mac.** What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
+            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
             sources: [
               [
                 "Syncthing on ignoring files",
@@ -365,7 +365,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Online copy, link sharing" },
             { status: "verified", text: "30 days in Trash" },
-            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. **All 17 files in a downloaded ZIP kept their names, locations and contents.**",
+            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. **Our files came back unchanged** in the ZIP download, including the ones in a subfolder.",
           ],
         },
       ],

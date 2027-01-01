@@ -21,72 +21,72 @@
       "t": "用过 Designer 后，MaterialCraft 会让您觉得熟悉吗？"
     },
     "rev:materialcraft:body": {
-      "h": "4b32f2b65d96",
-      "t": "**您仍然可以连接模块来制作材质，并在模型上查看效果。**您可以把设置变成滑块，但无法将这些控件作为 SBSAR 文件发送到 Painter。"
+      "h": "74780d8956ff",
+      "t": "你仍然可以**连接节点块**来构建材质，并在模型上查看。也可以把某个设置变成滑块，但 MaterialCraft 无法发布你需要在 Painter 中使用的 SBSAR 文件。"
     },
     "rev:materialcraft:result": {
       "h": "e04179f2a42c",
       "t": "对于简单的墙面或涂漆表面，MaterialCraft 可以完成整套工作。您可以制作图案、在模型上查看效果、用滑块调整，并保存游戏或 3D 应用所需的图像。"
     },
     "rev:materialcraft:snag": {
-      "h": "8ea8e6d795de",
-      "t": "**一些素材库区块在更高分辨率下渲染失败。** Dirt 4 是无法在 1024 像素下渲染的图案之一。"
+      "h": "8355ed6abf90",
+      "t": "在确定使用某个库图案之前，请**检查渲染效果**。我们渲染时有几个失败了，包括 Dirt 4。一位用户把尺寸调小后让它运行了起来。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c47391888c15",
-      "t": "**如果您需要在其他应用中调整材质，请选择 Designer。**它的 SBSAR 文件会一并保存您的滑块设置。\n\nMaterialCraft 通过大量现成组件满足基本需求。Designer 在字体方面提供了更多自由度。"
+      "h": "5f408eb824b9",
+      "t": "如果队友需要在 Painter 中调整磨损或颜色，请选 **Designer**。SBSAR 文件会带上你选择共享的滑块。\n\nMaterialCraft 的图案库很大，但请检查文字。如果缺少项目字体，MaterialCraft 通常会直接换成 Liberation Mono，不给出提示。"
     },
     "rev:materialcraft:takeaway": {
       "h": "5010ad45f6a9",
       "t": "**如果你的游戏或场景需要成品图像，请选择 MaterialCraft。** 请在 Designer 中保留你的原始 SBS 项目，因为将其移回可能会改变外观或破坏区块之间的连接。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 在时间紧迫时它也更安全，因为简化图案或减小尺寸并不总能修复失败的渲染。"
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer 让您更好地掌控共享材质后的效果。请比较下面的 18 款工具，包括哪些滑块在另一款应用中仍可使用。"
+      "h": "4264664a6a09",
+      "t": "把材质发给另一位艺术家时，检查对方在其应用中还能使用哪些控制。"
     },
     "rev:materialcraft:desc": {
-      "h": "c009a38cdeaf",
-      "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
+      "h": "c9ee46f7c4a7",
+      "t": "MaterialCraft 能免费使用，还能把可编辑的项目发回 Substance 3D Designer 吗？看看保存副本后哪些元素能保留下来。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "1a3e1e7fee8a",
-      "t": "纹理在 **MaterialCraft** 里看起来没问题，但同事在 Designer 里重新打开项目时，修改可能会丢失。"
+      "h": "cb342605581f",
+      "t": "MaterialCraft 可以免费制作一面石墙，并用滑块调整石块大小。下一位艺术家在 Designer 中**打开你的项目**时会发生什么？"
     },
     "rev:materialcraft:v.good[0]": {
-      "h": "cdd0e17d9cd3",
-      "t": "**您不必亲手制作每个部分。** MaterialCraft 自带大量现成模块，可供连接和调整。"
+      "h": "c9dc0278f9e3",
+      "t": "从库里的**现成图案**开始，把它们连接起来，做出你自己的材质。"
     },
     "rev:materialcraft:v.good[1]": {
       "h": "58b3dcc933f8",
       "t": "**一个滑块就能改变整面墙。** 缩小石块，模型上的图案也会随之更新。"
     },
     "rev:materialcraft:v.good[2]": {
-      "h": "31c968b6ed04",
-      "t": "**无需付费购买应用，也能分享材质。**队友无需账号即可在浏览器中打开项目。"
+      "h": "d9a67f82c796",
+      "t": "队友无需付费或创建账号，就能在**浏览器**中调整项目。"
     },
     "rev:materialcraft:v.bad[0]": {
-      "h": "9c7581695919",
-      "t": "**复杂材质可能会报错停止。** 有些模块遇到过于精细的图案时会失败；一位查看过代码的用户也没找到能提高限制的设置。"
+      "h": "42856d4a889f",
+      "t": "**尽早试一下最终分辨率。** 有些图案一加细节就会失败。一位查看过代码的用户说，没有可以调高上限的设置。"
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "9888d12aba72",
-      "t": "**和 Designer 的往返并不稳定。** 12 个项目里有 5 个回来后丢失了编辑和图块连接，另外 3 个即使编辑保留了，外观也不一样。"
+      "h": "bc6781a3ba17",
+      "t": "**保留你的原始 SBS 文件。** 我们试过的项目里有近一半，在 Designer 中重新打开后丢失了编辑内容和节点块之间的连接。还有少数几个保留了编辑，但外观不同了。"
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "2aaf0c35fe09",
-      "t": "此等级针对的是 MaterialCraft 网页版，也就是 Get 安装的版本。开发者的 Mac 应用在打开、修改和导出节点图时更快，但同样获得了 D。"
+      "h": "beae3a497144",
+      "t": "你在这里安装的是**网页版**。在我们的测试材质上，要等几秒才能看到 Levels 或混合的变化。在另一项测试中，Mac 应用打开、编辑和导出材质都更快。两个版本的速度等级都是 D。"
     },
     "rev:materialcraft:method[0][0]": {
-      "h": "1692883ed0a6",
-      "t": "对于我们试用的功能，Designer 项目使用网页版，其余部分使用 Mac 应用和命令行工具。我们还参考了开发者的文档和源代码。"
+      "h": "958a8661c708",
+      "t": "Designer 项目我们用了网页版，其他功能检查用了 Mac 应用及其命令行工具。我们还查阅了开发者的文档和源代码。网页版的速度等级方面，我们把 Linux 三任务测试换成了 Mac 四任务测试。"
     },
     "rev:materialcraft:method[1][0]": {
       "h": "65e845ed1e97",
@@ -153,8 +153,8 @@
       "t": "它能打开我的 Designer 项目吗？"
     },
     "rev:materialcraft:compat.body": {
-      "h": "e4f9006f668b",
-      "t": "**MaterialCraft 保存时可能改变项目的分辨率。** 它的开发方不保证每次编辑都能传回去，我们的两个副本回来时细节更丰富，因为原项目没有设定分辨率，而 MaterialCraft 保存成了 1024 像素。"
+      "h": "ea1b1a6359e9",
+      "t": "如果保存的副本在 Designer 里看起来不一样，请**检查纹理尺寸**。MaterialCraft 可能会在一个原始材质留空的分辨率处设置数值。这让我们的石头和锈迹看起来更细了。开发者并不保证每次编辑都能完整保留。"
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "您导入的内容"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "e0741c9ec256",
-      "t": "**12 个 Designer 项目全部打开了，但只有 4 个回来后外观正确。** 其中 5 个丢失了编辑和图块连接，而且 .sbs 文件仍需要它独立的 resources 文件夹。"
+      "h": "a3448dba389e",
+      "t": "**在副本上工作。** 即使项目能打开，在发送前也要在 Designer 中检查你的编辑内容和节点块之间的连接。把 SBS 文件旁边的资源文件夹也一并附上。"
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "12 份中 7 份保留了修改，4 份外观正确"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "b62bdc518f2e",
-      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接**。七个保留了我们的修改，其中四个外观也正常。"
+      "h": "8efb30b88b75",
+      "t": "丢失编辑内容和节点块连接的那些项目，全都是用同一批节点块做出的金属材质。即使编辑保留了下来，质感也可能变化。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -197,8 +197,8 @@
       "t": "我需要手动绘制每块瓷砖吗？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "f8fa3560b3c8",
-      "t": "**构建一块瓷砖，让图案重复。** 在这个釉面图案中，一个区块改变每块瓷砖的颜色，另一个区块柔化边缘。\n\n你也可以从素材库图案开始。其中一些，包括 Dirt 4，无法在 1024 像素下渲染。"
+      "h": "4865b51e5750",
+      "t": "**做一块砖**，让图案自动重复。在这个釉面图案中，一个节点块会改变每块砖的颜色，另一个则柔化边缘。\n\n你也可以从库图案开始。在围绕它构建其余材质之前，先按你需要的尺寸试一试。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -225,12 +225,12 @@
       "t": "其他人之后能调整您的材质吗？"
     },
     "rev:materialcraft:story:share-a-material.b[0].t[0]": {
-      "h": "29058b5fc9b8",
-      "t": "**分享 MaterialCraft 项目，队友无需账号即可在浏览器中调整。**要在 TextureCraft 中使用其中的滑块，他们需要安装这两款桌面应用。"
+      "h": "82ed65ad9a10",
+      "t": "**共享 MaterialCraft 项目**，队友无需账号就能在浏览器中调整。要在 TextureCraft 中使用这些滑块，他们需要安装两个桌面应用。"
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "队友可以调整墙面的粗糙程度或石块间距，无需重新构建图案。其中三个滑块分别控制墙面上的石块数量、表面纹理和石块之间的间距。"
+      "h": "9cb477418ed3",
+      "t": "队友无需重建图案，就能改变墙面上有多少块石头、让表面更粗糙，或是加宽缝隙。"
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -329,16 +329,16 @@
       "t": "MaterialCraft 使用随项目保存的字体，但没有添加字体的命令。如果找不到字体，通常会自动替换为 Liberation Mono，且不发出提示。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "9877ebca1a56",
-      "t": "12 个项目全部打开，7 个带着完整编辑回到 Designer，4 个与原貌一致（其中 5 个丢失了编辑和图块连接）。"
+      "h": "a305008e0820",
+      "t": "我们所有的 Designer 项目都能在 MaterialCraft 里打开。近一半在回到 Designer 后丢失了编辑内容和节点块连接，还有少数几个保留了编辑，但外观不同了。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Designer 的滑块可在 Substance 3D Painter 中使用。如果两款应用都已安装，MaterialCraft 的滑块可在 TextureCraft 桌面应用中使用。网页版只能显示这些滑块。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "64cff94004ef",
-      "t": "在 1024 像素下，163 个素材库项目渲染干净，17 个失败，包括 Dirt 4。"
+      "h": "210eb1346d80",
+      "t": "库里大多数内容在 Mac 上都能渲染，但有些在高分辨率下失败，包括 Dirt 4。试图案时请使用你计划导出的尺寸。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -429,8 +429,8 @@
       "t": "MaterialCraft 中的 Atomic 示例节点图和 Rounded cube 的 3D 预览。将 Base Color 设为铜色并将 Metalness 调至 1 后，白色立方体会变成带有圆点浮雕的光泽金属铜，3D 视图倾斜以展现边角高光，随后设置恢复为白色表面。"
     },
     "rev:materialcraft:gradeNote": {
-      "h": "3f280c3bf7e8",
-      "t": "MaterialCraft 的 C 级很接近分界线：51.5 分，而 C 级从 50 分起。它来自一次包含四项任务的 Mac 新测试，替换了原先三项任务的 Linux 测试。这并不表明 MaterialCraft 变快了。"
+      "h": "4918689bb463",
+      "t": "MaterialCraft 的总评勉强达到 C（51.5 分，C 从 50 分起）。我们在速度测试中更换了电脑和任务，所以新分数无法说明这款应用是否变快了。"
     }
   }
 }

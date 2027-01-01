@@ -93,8 +93,8 @@
       "t": "Ableton Live 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:helio:method[1][0]": {
-      "h": "5b7b32d43030",
-      "t": "我們在 Mac 上從 Helio 匯出的一段 16 音符旋律中，每個音高、起始時間與音符長度都與我們所寫的一致。每個音符的 MIDI 力度從 96 降為 95。在 Mac 版 Helio 3.18 中，我們將四個鋼琴音符匯出為 WAV 與 FLAC。兩份立體聲檔案皆長 16 秒，在 48 kHz 下解碼出完全相同的音訊取樣。在另一項測試中，我們重建專案並點擊了一次 Render to OGG，但沒有出現檔案，因此我們未能查核該匯出。我們未評斷音質。"
+      "h": "b87c68d5df43",
+      "t": "我們從 Live 12 匯出了一段 8 個音符的旋律，格式為 MIDI。Helio 3.18 以相同順序、相同音高顯示了全部 8 個音符。我們只檢查了音符。\n\n在 Mac 上，我們從 Helio 匯出一段 16 個音符的旋律，每個音高、起始時間和音符長度都與我們寫的一致。每個音符的 MIDI 力道從 96 降到 95。在 Mac 版 Helio 3.18 中，我們把四個鋼琴音符匯出為 WAV 和 FLAC。兩個立體聲檔案的長度都是 16 秒，並以 48 kHz 解碼為完全相同的音訊取樣。在另一項測試中，我們重建了專案並按了一次「匯出為 OGG」。沒有出現任何檔案，所以無法驗證這項匯出。我們沒有評斷音質。"
     },
     "rev:helio:method[2][0]": {
       "h": "53704dfd55fb",
@@ -129,12 +129,12 @@
       "t": "預期狀況"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ae96c7b35c10",
-      "t": "8 個音符全部匯入"
+      "h": "e0e090f23ae5",
+      "t": "音高與順序一致"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "1c83fe5b1282",
-      "t": "把片段從 Live 匯出為 MIDI。我們在 Live 12 匯出一段 8 個音符的短旋律，Helio 3.18 依相同音高與順序顯示全部 8 個音符。我們只檢查了音符。"
+      "h": "b93fa786322c",
+      "t": "把片段從 Live 匯出為 MIDI。Helio 保留了我們那段短旋律裡的每一個音符。我們只檢查了音高和它們的順序。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -353,8 +353,8 @@
       "t": "Helio 有 Linux 版本。Ableton 提供 Mac 和 Windows 版 Live。"
     },
     "rev:helio:note:phone": {
-      "h": "5d7a46eca228",
-      "t": "Helio 有 iPhone、iPad 和 Android 版本。Get 安裝的是 Mac 版。"
+      "h": "0642fc18c146",
+      "t": "Helio 有 iPhone、iPad 和 Android 版本。這裡安裝的版本適用於 Mac。"
     },
     "rev:helio:note:arpeggios": {
       "h": "0cb0483f09eb",

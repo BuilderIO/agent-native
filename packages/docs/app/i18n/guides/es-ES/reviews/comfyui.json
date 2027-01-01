@@ -45,8 +45,8 @@
       "t": "**En ComfyUI eliges el modelo** para cada tarea, ya sea dibujar un cómic, ampliar una foto o crear un vídeo. En Midjourney puedes empezar con unas pocas palabras y orientar el estilo clasificando imágenes."
     },
     "rev:comfyui:takeaway": {
-      "h": "74e4cccfb421",
-      "t": "**Elige ComfyUI si repites las mismas ediciones en todo un catálogo** o necesitas que las imágenes del cliente se queden en tu ordenador. Los flujos de trabajo guardados te permiten reutilizar los mismos pasos en cada foto.\n\n**Quédate con Midjourney si prefieres explorar ideas desde una indicación en lugar de elegir modelos.** La generación local necesita una tarjeta gráfica reciente, o un Mac con Apple silicon y 16 GB de memoria, en lugar del plan Basic mensual de $10 de Midjourney.\n\nSi quieres generación local con un formulario más sencillo y un modelo inicial guiado, InvokeAI es otra opción gratuita."
+      "h": "7ab6789bd4f1",
+      "t": "**Elige ComfyUI si repites las mismas ediciones en todo un catálogo** o necesitas que las imágenes de los clientes se queden en tu ordenador. Los flujos de trabajo guardados te permiten reutilizar los mismos pasos en cada foto.\n\n**Quédate con Midjourney si prefieres explorar ideas desde una indicación en lugar de elegir modelos.** El plan Basic de Midjourney cuesta $10 al mes. Para generar imágenes en local, cuenta con una tarjeta gráfica reciente o un Mac con Apple silicon. ComfyUI Desktop para Mac requiere 8 GB de memoria y recomienda 16 GB.\n\nSi quieres generación local con un formulario más sencillo y un modelo inicial guiado, InvokeAI es otra opción gratuita."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -105,12 +105,12 @@
       "t": "Comprobamos la comparación de hardware de ClickUp y la guía de Zapier sobre la aplicación web de Midjourney el 26 de diciembre de 2026. No probamos navegadores ni sistemas operativos individuales."
     },
     "rev:comfyui:method[1][0]": {
-      "h": "085f5f67f7ee",
-      "t": "Revisamos la documentación de ambas aplicaciones y leímos testimonios de primera mano. Get instala una copia modificada de ComfyUI 0.49.0 que no probamos.\n\nEn una comprobación aparte con ComfyUI 0.50.0 en un Mac, simulamos soltar un PNG sobre un lienzo vacío en Chrome. Reaparecieron los 16 nodos y 30 enlaces aunque faltara el modelo. Una copia con los mismos píxeles pero sin metadatos de texto se cargó solo como imagen. No ejecutamos el flujo de trabajo."
+      "h": "1d93c3d2cb1b",
+      "t": "Revisamos la documentación de ambas aplicaciones y leímos testimonios de primera mano. La versión que instalas aquí es una copia modificada de ComfyUI 0.49.0 que no probamos.\n\nEn una comprobación aparte con ComfyUI 0.50.0 en un Mac, simulamos soltar un PNG sobre un lienzo vacío en Chrome. Reaparecieron los 16 nodos y 30 enlaces aunque faltara el modelo. Una copia con los mismos píxeles pero sin metadatos de texto se cargó solo como imagen. No ejecutamos el flujo de trabajo."
     },
     "rev:comfyui:method[2][0]": {
-      "h": "95f82dfacd40",
-      "t": "Usamos un plan Basic de Midjourney solo para la prueba de velocidad. No probamos hasta qué punto cada aplicación sigue una indicación o una imagen de referencia."
+      "h": "f78d6dbb8f3f",
+      "t": "Volvimos a pintar el autobús en local en un Mac M4 con inpainting SD 1.5 en ComfyUI. Usamos un plan Basic de Midjourney solo para la prueba de velocidad. No probamos hasta qué punto cada aplicación sigue una indicación o una imagen de referencia."
     },
     "rev:comfyui:cred[0].text": {
       "h": "227230db2e38",
@@ -369,8 +369,8 @@
       "t": "**Generar cuatro imágenes seguidas puede llevar más de seis minutos en un Mac de 16 GB.** ComfyUI Desktop necesita Apple silicon y al menos 8 GB de memoria, con 16 GB recomendados, y los modelos más grandes necesitan más."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
-      "h": "e6dc783d4f7c",
-      "t": "Las experiencias de los usuarios muestran grandes diferencias entre equipos: un flujo de trabajo pesado bloqueó un MacBook Pro de 24 GB durante más de seis minutos, y crear un vídeo de nueve segundos tardó más de una hora en un MacBook Pro de 64 GB. Las tarjetas gráficas NVIDIA dedicadas son mucho más rápidas: un usuario redujo el tiempo de generación de unos seis segundos en un Mac Studio a menos de un segundo en una RTX 3080 Ti."
+      "h": "d5193b435a73",
+      "t": "Los informes de usuarios muestran grandes diferencias entre equipos: un flujo de trabajo pesado bloqueó durante más de seis minutos un MacBook Pro de 24 GB, y un vídeo de nueve segundos tardó más de una hora en un MacBook Pro de 64 GB. Un usuario informó de que la generación tardó unos seis segundos en un Mac Studio y menos de un segundo en una RTX 3080 Ti."
     },
     "rev:comfyui:story:hardware.b[2].t[0]": {
       "h": "82c28d957ee4",

@@ -21,8 +21,8 @@
       "t": "Fühlt sich SolidCraft nach SOLIDWORKS vertraut an?"
     },
     "rev:solidcraft:body": {
-      "h": "cc52b53715b5",
-      "t": "**Das Drehen eines Teils wird sich vertraut anfühlen.** Sie können das Modell durch Ziehen drehen, wie bei dieser Platte, aber Sie müssen eine andere Methode lernen, um Teile in einer Baugruppe zu verbinden."
+      "h": "48e4badac1df",
+      "t": "Sie können ziehen, um ein Teil zu drehen. Die größere Anpassung ist, **wie sich Teile in einer Baugruppe gemeinsam bewegen**."
     },
     "rev:solidcraft:result": {
       "h": "220142e8992c",
@@ -53,36 +53,36 @@
       "t": "SolidCraft ist eine kostenlose Open-Source-App für 3D-Design, mit der Sie Teile zum Drucken erstellen können. Wählen Sie SOLIDWORKS, wenn Sie native Baugruppen bearbeiten oder die Zerspanung planen müssen."
     },
     "rev:solidcraft:v.intro": {
-      "h": "702d71c94622",
-      "t": "Eine STEP-Datei bringt die Form eines SOLIDWORKS-Teils in **SolidCraft**, lässt die ursprünglichen Skizzen aber zurück."
+      "h": "6c88450392e7",
+      "t": "Mit SolidCraft können Sie kostenlos Bauteile entwerfen. Was passiert, wenn Sie ein Teil **überarbeiten** müssen, das Sie bereits in SOLIDWORKS erstellt haben?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
       "t": "**Verwenden Sie Ihren eigenen Slicer.** Exportieren Sie Ihr Bauteil als STL- oder 3MF-Datei."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "eb8427104310",
-      "t": "**Zeigen Sie ein Teil aus mehreren Blickwinkeln.** Wir haben Vorder- und Projektionsansichten auf einem Blatt platziert. Prüfen Sie die Maßlinien vor dem Senden. Einige überlappten sich."
+      "h": "ed7750baa768",
+      "t": "**Zeigen Sie mehrere Ansichten** auf einer Zeichnung. Wir platzierten Vorder- und Projektionsansichten auf demselben Blatt. Prüfen Sie die Maßlinien vor dem Senden, einige unserer Linien überlappten sich."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "1f1e187078dd",
-      "t": "**Nutzer berichten, dass sie Bauteile mit KI in SolidCrafts eigener Desktop-App erstellen.** Der Chat unterstützt Claude Code und Codex."
+      "h": "db82e622be8d",
+      "t": "**Desktop-KI-Chat** unterstützt Claude Code und Codex. Ein Nutzer beschrieb, mit Codex aus einer Bleistiftskizze ein Modell zu erstellen."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "ef66e06c6763",
-      "t": "**Sie brauchen eine STEP-Kopie.** SolidCraft konnte native SOLIDWORKS-Teile nicht öffnen und hat auch keine dokumentierte Unterstützung für native Baugruppen."
+      "h": "f25b9a568501",
+      "t": "**Holen Sie sich eine STEP-Kopie**, solange Sie noch SOLIDWORKS haben. SolidCrafts integrierter Importer konnte unsere nativen Teile nicht öffnen. Unterstützung für native Baugruppen ist undokumentiert. STEP lässt die ursprünglichen Skizzen und Verknüpfungen zurück."
     },
     "rev:solidcraft:v.bad[1]": {
-      "h": "f866485e25ef",
-      "t": "**Für KI-Chat oder eine direkte Verbindung zu Ihrem Slicer benötigen Sie die Desktop-App.** Im Browser exportieren Sie stattdessen eine Datei für Ihren Slicer."
+      "h": "14f9b82e14a1",
+      "t": "Sie benötigen **SolidCrafts Desktop-App** für KI-Chat oder um ein Teil direkt an Ihren Slicer zu senden. Im Browser exportieren Sie stattdessen eine Datei für Ihren Slicer."
     },
     "rev:solidcraft:v.bad[2]": {
       "h": "9bce0d6c6ce4",
       "t": "**Zum Fräsen benötigen Sie ein anderes Werkzeug.** SOLIDWORKS umfasst mit einem Abonnement einfaches Fräsen, während SolidCraft die Fertigung auf seiner Roadmap aufführt."
     },
     "rev:solidcraft:perf": {
-      "h": "d3f5585b5882",
-      "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
+      "h": "ff6604d105a1",
+      "t": "Unter Windows war **SolidCraft am schnellsten** beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren. SOLIDWORKS öffnete das Modell und verschob ein Teil früher als FreeCAD, aber FreeCAD exportierte es viel früher. Das Modell verwendete viele identische Platten, andere Entwürfe können daher andere Ergebnisse liefern.\n\nFreeCAD zeigte die Platte in ihrer neuen Position, bevor es die Verschiebung fertig angewendet hatte. In einem Übungsdurchlauf war die Wartezeit nach früheren Bearbeitungen viel kürzer."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "3f871abb0a6f",
@@ -97,8 +97,8 @@
       "t": "Ohne Plugins öffnete SolidCraft 0.73.0 unter Linux unsere STEP-Kontrolldatei, aber keines der 10 geprüften .sldprt-Bauteile. Wir haben nur das Öffnen getestet."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "e885fd9264b6",
-      "t": "Wir haben die Schnittansicht in SolidCraft 0.62.0 gespeichert. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App. Wir exportierten die Platte separat mit dem Mac-Befehlszeilentool von SolidCraft 0.75.0. Beide STL-Meshes waren geschlossen, mit weniger als 0,01 % Volumenfehler. Wir öffneten jede Datei in PrusaSlicer 2.7.2 und slicten sie mit 0,2 mm pro Schicht. Wir prüften die Werkzeugwege für alle 40 Schichten und die Vorschauen für die Schichten 1, 20 und 40. In SolidCraft 0.75.0 in Chromium unter Linux exportierten wir eine andere Platte als 3MF über Save As Mesh in der Qualität Standard. PrusaSlicer 2.7.2 slicte sie mit 0,2 mm pro Schicht. Wir prüften die Werkzeugwege für alle 20 Schichten. Das Desktop-Exportfenster und die direkte Verbindung zu einem Slicer haben wir nicht getestet."
+      "h": "d02bb3503886",
+      "t": "Wir speicherten die Schnittansicht in SolidCraft 0.62.0. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App. Wir exportierten die Platte separat mit dem Mac-Befehlszeilentool von SolidCraft 0.75.0. Die Standard- und die feinsten STL-Exporte maßen beide in PrusaSlicer 60 × 40 × 8 mm. Beide Löcher blieben durch alle 40 Schichten offen. Beide STL-Meshes waren geschlossen, mit weniger als 0,01 % Volumenfehler. Wir öffneten jede Datei in PrusaSlicer 2.7.2 und slicteten sie mit 0,2 mm pro Schicht. Wir prüften die Werkzeugwege für alle 40 Schichten und die Vorschauen für die Schichten 1, 20 und 40. In SolidCraft 0.75.0 in Chromium unter Linux exportierten wir eine andere Platte als 3MF über Save As Mesh in Standardqualität. PrusaSlicer 2.7.2 slictete sie mit 0,2 mm pro Schicht. Die Platte maß in PrusaSlicer 50 × 30 × 4 mm. Wir prüften die Werkzeugwege für alle 20 Schichten, und das 8-mm-Loch blieb durchgehend offen. Das Desktop-Exportfenster und die direkte Verbindung zu einem Slicer haben wir nicht getestet."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
@@ -136,13 +136,9 @@
       "h": "7ef84dcd839c",
       "t": "Was Sie erwarten können"
     },
-    "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "603a7f9eceab",
-      "t": "0 von 10 Teilen öffneten sich"
-    },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "f516a85473ce",
-      "t": "Native Teile (.sldprt) ließen sich nicht öffnen (0 von 10), und SolidCraft hat keine dokumentierte Unterstützung für native Baugruppen (.sldasm). **Du brauchst stattdessen eine STEP-Kopie** von SOLIDWORKS."
+      "h": "f2de2d16703a",
+      "t": "**Fragen Sie nach einer STEP-Kopie** von SOLIDWORKS. SolidCrafts integrierter Importer konnte unsere .sldprt-Dateien nicht öffnen, und die Dokumentation führt native Baugruppen (.sldasm) nicht auf."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -173,8 +169,8 @@
       "t": "Kann ich ein Bauteil ändern, ohne es neu zu zeichnen?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "761594620edb",
-      "t": "**Doppelklicken Sie auf ein Maß in der Skizze und geben Sie die neue Größe ein.** Öffnen Sie bei einem extrudierten Teil Parameters und ändern Sie das Maß dort. Unsere neue Größe blieb nach dem Speichern und erneuten Öffnen erhalten."
+      "h": "e13c9591e8af",
+      "t": "**Doppelklicken Sie auf ein Skizzenmaß** und geben Sie die neue Größe ein. Öffnen Sie nach der Extrusion Parameters und ändern Sie es dort. Unser gespeichertes Teil wurde in der neuen Größe wieder geöffnet."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -237,8 +233,8 @@
       "t": "Wie mache ich ein Teil druckfertig?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "76d9340bbb17",
-      "t": "**Der Export umfasst nur ausgewählte Volumenkörper.** SolidCraft speichert STL- oder 3MF-Dateien für deinen Slicer."
+      "h": "a527283027f3",
+      "t": "**Wählen Sie jeden Volumenkörper aus, den Sie drucken möchten.** SolidCraft schließt nur die ausgewählten Volumenkörper ein, wenn Sie eine STL- oder 3MF-Datei für Ihren Slicer exportieren."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -253,8 +249,8 @@
       "t": ". EasyPrint lädt das Bauteil in einen Online-Slicer hoch und erfordert eine Anmeldung bei Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "b6ae0670715d",
-      "t": "Sowohl die Standard- als auch die feinste STL-Datei aus dem Mac-Befehlszeilentool von SolidCraft maßen 60 × 40 × 8 mm in PrusaSlicer. Beide Löcher blieben in jeder Datei über alle 40 Schichten offen. Bei einem separaten 3MF-Export aus der Web-App zeigte PrusaSlicer dieselbe 50 × 30 × 4 mm große Platte, die wir erstellt hatten. Ihr 8-mm-Loch blieb über alle 20 Schichten offen. Wir haben keines der beiden Teile gedruckt."
+      "h": "22970364ba8a",
+      "t": "Prüfen Sie die Abmessungen und sehen Sie sich die Schichten in Ihrem Slicer an, bevor Sie drucken. In PrusaSlicer behielten unsere STL-Dateien von der Mac-Befehlszeile und eine separate 3MF-Datei aus der Web-App die richtigen Abmessungen. Die Löcher blieben durch jede Schicht offen. Wir haben keines der beiden Teile gedruckt."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -445,8 +441,8 @@
       "t": "Ein Teil kann mehrere Bemaßungssätze enthalten."
     },
     "rev:solidcraft:note:thickening": {
-      "h": "96418182c9c1",
-      "t": "Weisen Sie einer Oberfläche eine Dicke zu, damit sie gefertigt werden kann."
+      "h": "f186c68b4579",
+      "t": "Fügen Sie Dicke hinzu, um eine Oberfläche in einen Volumenkörper zu verwandeln."
     },
     "rev:solidcraft:note:threads": {
       "h": "527c65046c91",
@@ -465,8 +461,8 @@
       "t": "Beide können Netzmodelle als Ausgangspunkt importieren."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer behielt die Abmessungen der 3MF-Platte aus der Web-App von SolidCraft bei. Ihr Loch blieb in allen 20 Schichten offen."
+      "h": "5bb9c0ed6286",
+      "t": "Unsere Platte behielt in PrusaSlicer ihre Größe, und das Loch blieb ganz durchgehend offen."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
@@ -603,6 +599,10 @@
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "Die Quellen für Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. SolidCrafts Bugtracker zählt nicht dazu."
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "0a8a6ee53888",
+      "t": "Native Teile öffneten sich nicht"
     }
   }
 }

@@ -13,7 +13,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   ],
   lead: "One surprising reason to leave Chrome? **Keeping your favorite Chrome extensions**. Some alternatives still support popular extensions that Chrome dropped. What else do they do better?",
   quickTake:
-    "**Firefox** is the best all-rounder.\n**Brave** lets you keep your Chrome extensions.\n**Zen** organizes tabs into workspaces for each project.",
+    "**Firefox** is the best all-rounder.\n**Brave** lets you install extensions from the Chrome Web Store and still offers the original uBlock Origin.\n**Zen** organizes tabs into workspaces for each project.",
   overview:
     "Firefox translates pages on your device and imports your Chrome bookmarks. Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5b5cfb2af567",
-      "t": "**チームメイトの**Substanceプロジェクトを引き継ぐよりも、新しいモデルをペイントする方が自由度が高くなります。"
+      "h": "6c5eac742d40",
+      "t": "Substance 3D Painter にお金をかけずに新しいモデルをペイントできます。チームメイトが Painter プロジェクトを送ってきて、**レイヤーを1つだけ変更する**よう頼んだら、どうなりますか。"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "540b14bf80ce",
-      "t": "共有のSPPプロジェクトを扱うなら**Substance 3D Painter**のままが最適です。\n新しい小道具を馴染みのあるツールで塗るなら**TextureCraft**を試してみてください。\nサブスクリプションなしで直接ペイントするなら**ArmorPaint**を選びましょう。"
+      "h": "04bb65979ed6",
+      "t": "既存の SPP プロジェクトを編集するには **Substance 3D Painter** を残します。\n新しい小物には、なじみのあるレイヤーとマスクを持つ **TextureCraft** を試してください。プロジェクト形式が変わる可能性があるため、テクスチャはその都度書き出してください。\nモデルに直接ペイントするには **ArmorPaint** を選びます。19ドルで一度きり、または自分でビルドすれば無料です。\n繰り返し模様をデザインしてそれでペイントしたい場合は **Material Maker** を試してください。"
     },
     "alt:substance-3d-painter:overview": {
-      "h": "c40d2ce5a2cf",
-      "t": "TextureCraftのプロジェクト形式は変更される可能性があるため、完成した画像も書き出しておきましょう。ArmorPaintはアプリの購入価格が$19です。自分でマテリアルを作りたいアーティストにはMaterial Makerが向いています。"
+      "h": "6022047f26c8",
+      "t": "完成した表面だけが必要なら、Painter がまだ持っている間にテクスチャマップを書き出してください。テクスチャが揃うよう、モデルは元の UV レイアウトのままにしてください。"
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "ed8d317a5631",
@@ -117,8 +117,8 @@
       "t": "**エージェントが複数の小道具に同じ仕上げを施せます。** TextureCraft では、エージェントに任せられる作業として、マップのベイク、レイヤーの追加、ペイント、書き出しを挙げています。私たちはエージェントを使わずにカメラを仕上げました。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "42fff7b6d2ba",
-      "t": "**OBJ ファイルが直接開かない場合は File > New Project を試してください。** モデルを直接開くことに失敗したときにこれが動作しました。"
+      "h": "43f55c4e6566",
+      "t": "**OBJ が開かない場合は**、File > New Project を試してください。Mac では私たちの場合それでうまくいきました。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "3f9400890478",
@@ -245,8 +245,8 @@
       "t": "Material Maker のレンガと木材の壁。中央に接続ブロック、パターンの平坦画像、仕上げた壁を載せた立方体があります"
     },
     "alt:substance-3d-painter:app:material-maker.rev.intro": {
-      "h": "366d36ae718c",
-      "t": "Material Maker はテクスチャリングに反対側から入ります。ブロックをつないでマテリアルを作り、それで描きます。Godot ゲームエンジンで作られています。M4 Mac（macOS 26.6.2）と M1 Mac（macOS 26.7.1）で、Material Maker 1.8 はテストモデルを開きましたが、初期設定の 4,096 ピクセルのアンビエントオクルージョンのベイク中に終了し、アンビエントオクルージョンマップは書き出されませんでした。"
+      "h": "470b05dece9c",
+      "t": "Material Maker では、ブロックをつないでマテリアルを作り、それでペイントします。このアプリは Godot で作られています。\n\n**Mac ではベイクを確認します。** 試した両方の Mac で、デフォルト設定の 4K アンビエントオクルージョンベイク中に Material Maker が終了し、マップが得られませんでした。"
     },
     "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
       "h": "265b66e80e10",
@@ -321,8 +321,8 @@
       "t": "Painter プロジェクトで作業し続けられますか？"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "db862d159d3f",
-      "t": "**TextureCraft 自身のプロジェクト形式はまだ最終版ではありません。** 開発元はアルファと呼んでおり、これらの代替アプリのどれも SPP プロジェクトを開けません。"
+      "h": "97c903b77e43",
+      "t": "TextureCraft に切り替える場合は、**完成したテクスチャのコピーを残します**。開発元によると、alpha のプロジェクト形式が変わる可能性があるため、将来のリリースでは保存したプロジェクトが読めないかもしれません。"
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -389,8 +389,8 @@
       "t": "再び始める"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[2]": {
-      "h": "886f57b700e0",
-      "t": "そのコードは独自のプロジェクト型2つのみを読み込むため、Painter プロジェクトは自形式でモデルから再び始まります。"
+      "h": "03765a245f47",
+      "t": "展開済みのモデルから始めます。Material Maker は自社のプロジェクト形式しか開かないため、レイヤーを作り直す必要があります。"
     },
     "orig:substance-3d-painter:plans": {
       "h": "59000196b8ee",
@@ -405,8 +405,8 @@
       "t": "Substance 3D Painterの、色の瓶が並ぶ緑色の塗装マシン。左側にマテリアル、右側にレイヤーが表示されています"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
+      "h": "3016d790e8e0",
+      "t": "**TextureCraft は Mac で Substance 3D Painter より早くプロジェクトを作成しマップをベイクしました**。Painter はプロセッサでベイクします。テクスチャの書き出しは Painter がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対するものです。ここからインストールする版は遅いウェブ版で、Mac アプリと比べて D でした。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "222bdd362aa6",
@@ -461,8 +461,8 @@
       "t": "マスクを使うと、レイヤーをモデルの一部だけに適用できます。TextureCraft ではマスクを使い、カメラの金属製トップより下に革を収めました。Linux の ArmorPaint ではマスクで靴の金色の留め具を隠し、Material Maker ではマスクレイヤーを追加しました。"
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "646bd2addf63",
-      "t": "ベイクでは、マスクがエッジに沿うように、曲面などの情報を記録します。TextureCraft ではカメラモデルをベイクしました。Linux の ArmorPaint では付属のプラグインを使って靴の3つのマップをベイクしました。Mac の Material Maker では、ひとつのテストモデルはきれいにベイクできましたが、もうひとつは警告なしでマップが空になりました。ペイントする前に結果を確認してください。"
+      "h": "540c80e4a27c",
+      "t": "ベイク（baking）とは、表面の詳細を記録し、マスクがモデルのエッジに沿えるようにすることです。Material Maker では、ペイントする前に**マップを確認します**。Mac では、あるモデルはきれいにベイクでき、別のモデルは警告なしに空白のマップを生成しました。TextureCraft は私たちのカメラのマップをベイクし、ArmorPaint に同梱されたプラグインは Linux でマップをベイクしました。"
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
@@ -521,16 +521,16 @@
       "t": "**より直感的なブラシ操作。** 初期のWindows版では起動時のクラッシュに対する不満も寄せられていました。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
+      "h": "3016d790e8e0",
+      "t": "**TextureCraft は Mac で Substance 3D Painter より早くプロジェクトを作成しマップをベイクしました**。Painter はプロセッサでベイクします。テクスチャの書き出しは Painter がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対するものです。ここからインストールする版は遅いウェブ版で、Mac アプリと比べて D でした。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "5fcc3d09d48c",
       "t": "2026年12月30日、Apple M4、16 GB メモリ、macOS 26.6.2 の Mac mini 1台で、Mac アプリの Substance 3D Painter 12.2.1 と TextureCraft 0.7.4 を動かしました。テスト用の球は、12,288面のローポリモデルと589,824面のハイポリモデルです。作業は、ローポリモデルから3つのテクスチャセットを持つ4,096ピクセルのプロジェクトを作成すること、球を1つのテクスチャセットとして法線・アンビエントオクルージョン・曲率の各マップをアンチエイリアスなしの4,096ピクセルでベイクすること、4,096ピクセル・8ビットの PNG を18枚書き出すことです。ベイクにはアンビエントオクルージョンのレイを64本使いました。毎回アプリを終了して開き直し、開いていたのはそのアプリだけでした。ただし、Adobe Creative Cloud はウィンドウを閉じた状態でバックグラウンドで動いていました。時間は作業を始める操作から、結果が画面に完全に表示されて読める状態になるまでです。ベイクは3つのマップがすべて完成して表示された時点、書き出しは最後のファイルの書き込みと結果の画面表示の完了のうち遅い方を終了とします。自動で消える通知、成功メッセージ、どのピクセルでも255段階中8以下のわずかな変化は数えていません。書き出しの約1秒後に Painter がウィンドウを再描画するのも、こうした変化の一つです。数えると Painter の書き出しは1.55秒ではなく約2.57秒になります。アプリは交代で先に実行し、3回の中央値を使いました。1回目の Painter の書き出しは、同じ回のほかの作業の約22分後に計測しました。各アプリには作業ごとに0.1秒の減点なしの余裕があります。PainterはこのMacのグラフィックチップでのベイクに対応していないため、プロセッサでベイクしました。TextureCraftはグラフィックチップでベイクしました。TextureCraftは一部のマップの空白部分も塗りつぶすため、18個のファイルは合計で26%大きくなりました。ArmorPaintとMaterial MakerはLinuxで、PainterとTextureCraftはMacで計測しました。"
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
-      "h": "f985a0e10be7",
-      "t": "この評価は TextureCraft の Mac アプリのものです。Get でインストールされるのはより遅いウェブ版で、速度は Mac アプリとの比較で D 評価でした。"
+      "h": "53df916557fb",
+      "t": "この評価は TextureCraft の Mac アプリに対するものです。ここからインストールする版は遅いウェブ版で、Mac アプリと比べて速度は D でした。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -677,8 +677,8 @@
       "t": "Material Maker 1.8 で木材マテリアルを作成中。中央には Warp と Blend のブロックが接続され、左側にはブロックライブラリがあり、右下の 3D プレビューでは角の丸いキューブ上に木目が表示されています。"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "840a098b8afc",
-      "t": "**Linux では ArmorPaint が3つの作業すべてで最速でした。** Get ではインストールされない TextureCraft のデスクトップアプリは、書き出しがより速く終わりました。\n\nLinux では、以前の Web 版ビルドは 4096 のアンビエントオクルージョンマップのベイクに約47分かかりました。ArmorPaint は2秒でした。\n\nMac では ArmorPaint が開くのとベイクで速く、TextureCraft の Mac アプリは書き出しで速い結果でした。この Mac アプリは Get ではインストールされません。"
+      "h": "66a0fb0f3635",
+      "t": "**ArmorPaint は Linux でも Mac でも TextureCraft より速くマップをベイクし**、モデルを開くのも早かったです。\n\nここからインストールする TextureCraft のウェブ版は遅い方です。以前のビルドでは、Linux で 4K マップ1枚のベイクに約47分かかりました。新しい方では Mac で約35秒でした。\n\n書き出しでは、TextureCraft 自身のデスクトップアプリが最も速かったです。そのアプリは開発元からダウンロードします。"
     },
     "cmp:substance-3d-painter:add[0].method": {
       "h": "3b98a4482af7",
@@ -705,8 +705,8 @@
       "t": "M4 チップ搭載の Mac mini 1台で5回ずつ · 2026年12月31日"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "006aa8d23e43",
-      "t": "**Get でインストールされる TextureCraft の Web 版は、3つの作業すべてで作者の Mac アプリより時間がかかりました。** ベイクは約1.5倍、プロジェクト作成は11倍、書き出しは8倍でした。以前の Web 版ビルドでは、ベイクに約29倍かかっていました。Painter はこの比較の対象ではありません。"
+      "h": "0d1eb5f647a9",
+      "t": "**ここからインストールする TextureCraft のウェブ版では、開発元の Mac アプリより長く待ちます**。書き出しは3秒ではなく約27秒かかり、プロジェクトの作成は0.5秒ではなく約5秒かかりました。ベイクは約23秒ではなく約35秒で、より近かったです。この比較では Painter の時間は計測していません。"
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "9310a026684d",

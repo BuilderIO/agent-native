@@ -117,8 +117,8 @@
       "t": "가져오는 항목"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "036591c627bb",
-      "t": "**프로젝트 파일은 Zed에서도 계속 사용할 수 있습니다.** 편집 내용은 원본과 바이트 단위로 거의 일치했고, 한 파일에는 마지막 줄바꿈이 추가됐습니다."
+      "h": "62706ff6bae6",
+      "t": "**프로젝트 파일은 Zed에서도 계속 사용할 수 있습니다.** 저희 편집은 각 파일의 나머지는 그대로 두었지만, 한 파일 끝에는 줄바꿈이 추가됐습니다."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -715,18 +715,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "속도 등급 산정 방식"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "390,000개 바꾸기"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "1,560,000줄 정렬"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "10,000개 한 번에 바꾸기"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",

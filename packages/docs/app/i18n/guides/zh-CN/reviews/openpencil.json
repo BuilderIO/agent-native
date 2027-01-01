@@ -57,8 +57,8 @@
       "t": "OpenPencil 可免费编辑本地 Figma 文件。看看它如何处理设计改动，以及在原型、插件和团队库方面有哪些不足。"
     },
     "rev:openpencil:v.intro": {
-      "h": "e5ed1e986ae0",
-      "t": "**OpenPencil** 让你无需账号即可离线编辑 Figma 文件。如果你需要将界面串联为原型，请继续使用 Figma。"
+      "h": "c23a8dc9d209",
+      "t": "想不用账号离线快速改文字，就用 **OpenPencil**。交回去前请在 Figma 里检查保存的副本。需要链接屏幕的原型请继续用 Figma。"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -77,8 +77,8 @@
       "t": "**客户无法点击浏览整个流程。**预览中可以响应开关和菜单，也可以展示幻灯片；但要链接整个屏幕，请使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "4881cb010e4d",
-      "t": "**OpenPencil 的预览可能具有误导性。** 一个 logo 在一幅设计中消失，但在 Figma 中重新打开时，几乎每个副本看起来都正确。"
+      "h": "6d8efe2099f5",
+      "t": "**重画 logo 前先检查。**设计在 OpenPencil 里可能看起来不对，但重新在 Figma 里打开副本时仍然是对的。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -97,20 +97,20 @@
       "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到浅蓝色 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:perf": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft 粘贴和复制最快，导出则与 OpenPencil 大致持平。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n三者导出一张大海报都用了一秒多一点。Design 最慢。"
+      "h": "3f4f922ef747",
+      "t": "**FigCraft 粘贴大图和复制数百个图形最快。**复制这些图形在 OpenPencil 里花了大约 11 秒，在 FigCraft 里不到半秒。我们做的 Agent-Native Design 粘贴最慢。它导出海报也最慢，但三个都在一秒多一点就完成了。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:openpencil:method[1][0]": {
-      "h": "77d0fa3aacb0",
-      "t": "选择 Get 会安装网页版应用。在一次单独的代码检查中，我们以 CSS 模式从网页演示版复制了一张 320 × 148 像素的卡片。我们打开了 HTML，连同随附的 CSS 模块挂载了 React 组件，并编译了 Vue 文件。我们没有改动生成的代码。在窗口宽度为 390 像素的 Chromium 中，三个版本都与原稿的三行文字、24 像素内边距、12 像素间距和 16 像素圆角半径一致。本地已安装 Inter 字体。我们没有测试响应式缩放或桌面端代码导出。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
+      "h": "d1c1b6849e2e",
+      "t": "你在这里安装的版本是网页应用。在 IT-Wallet 里，OpenPencil 警告有五个缺失或被替换的字体。React 方面，我们把复制的代码拆成组件和 CSS 模块。另做一次代码检查时，我们从网页演示的 CSS 模式复制了一张 320 × 148 像素的卡片。我们打开 HTML，用随附的 CSS 模块挂载 React 组件，并编译了 Vue 文件。生成代码保持原样未改。在窗口宽 390 像素的 Chromium 里，三个版本都与原稿的三行文本、24 像素内边距、12 像素间距和 16 像素圆角一致。Inter 已在本地安装。我们没有测试响应式缩放，也没有测试桌面端代码导出。我们在 OpenPencil 0.18.0 桌面应用里试了 21 个设计，在 Mac 上保存了 20 个副本。一个设计在 Linux 上超时，其重跑未计入。"
     },
     "rev:openpencil:method[2][0]": {
-      "h": "66a07647c154",
-      "t": "Figma 无需修复就打开了全部 20 份副本，并且每份副本中编辑过的标题都保持准确、位置不变且可编辑。除这处编辑外，20 份文件中的 19 份在 Figma 中与原稿一致。"
+      "h": "8f14181ae7f0",
+      "t": "Figma 无需修复就打开了全部 20 个副本，并保持每个编辑过的标题准确、位置正确且可编辑。除那次编辑外，20 个视图中有 19 个在 Figma 里与原稿一致。"
     },
     "rev:openpencil:method[3][0]": {
       "h": "fc6524979a76",
@@ -185,8 +185,8 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "53dcbc3360cf",
-      "t": "Figma 干净地重新打开了全部 20 份副本，**其中 19 份除编辑外一致**。我们能在打开时判断的每个设计在 OpenPencil 自身中看起来都不同，有一个在 Linux 上超时了。"
+      "h": "2c9ef4a6a20b",
+      "t": "Figma 无需修复重新打开了每个保存的副本。我们改的标题保持可编辑。一个设计在 Linux 上超时。副本是在 Mac 应用里保存的。你这里安装的版本运行在网页上。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -241,8 +241,8 @@
       "t": "我能在团队之间复用 Figma 组件吗？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "1bb7794d5827",
-      "t": "**您可以复用导入的组件，但 OpenPencil 无法连接 Figma 的团队库。**IT-Wallet 标题栏仍然提供 Color、Navigation 和 User Status 选项，同时还提示了五个字体问题。"
+      "h": "01be7597ca6b",
+      "t": "你可以**复用导入的组件**，但 OpenPencil 无法连接 Figma 的团队库。例如，你仍然可以改 IT-Wallet 页眉的颜色、导航和用户状态。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
       "h": "2cbed4bff895",
@@ -281,8 +281,8 @@
       "t": "Figma 将这些值显示为 CSS，而 OpenPencil 显示的是 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "3870de86a283",
-      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。在 OpenPencil 的网页演示版中，我们将一张静态卡片复制为 HTML、React 和 Vue。三者都保留了文字、尺寸、间距和圆角。对于 React，我们需要将复制的代码拆分为组件和 CSS 模块。"
+      "h": "07da68e1ffa5",
+      "t": "要看整个布局的尺寸，Figma 有更完整的检查视图。完整 Dev Mode 需要 Dev 或 Full 席位。\n\n如果你需要静态卡片的代码，OpenPencil 网页演示给我们 HTML、React 和 Vue 版本，都保留了示例的文本、尺寸、间距和圆角。React 的话，请把代码拆成组件和 CSS 模块。我们没有检查卡片缩放的情况。"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -561,12 +561,12 @@
       "t": "编辑过的文件回到 Figma 后还能完整无损吗？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "fc7ee1ad00cf",
-      "t": "**设计在 OpenPencil 里可能看起来不对，但回到 Figma 后仍完好无损。** Figma 重新打开了全部 20 个副本，标题仍可编辑。在其中 19 个副本中，只有我们的修改改变了设计。"
+      "h": "9c5c107f848b",
+      "t": "**修复你没动过的东西之前，先在 Figma 里检查副本。**我们在 Mac 应用里保存的设计几乎每一个，除我们的编辑外回到 Figma 后看起来都对。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "32379b140531",
-      "t": "我们能在 OpenPencil 中核查的全部 11 份设计在那里看起来都不同。一份设计中有个标志消失了，另一份中五名骑自行车的人变成了黑色剪影。"
+      "h": "6e9dc9f0dec8",
+      "t": "在 OpenPencil 里，我们看到一个设计缺了 logo，另一个地方本是彩色自行车手却成了黑色剪影。请在 Figma 里同时打开原稿和保存的副本，比较同一屏幕。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

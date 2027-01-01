@@ -261,8 +261,8 @@
       "t": "**É preciso reescrever as expressões do After Effects.** O HyperFrames usa JavaScript para controlar o movimento."
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "0bf256b2002b",
-      "t": "**Talvez você precise da linha de comando para gerar um MP4.** O editor para Mac pode não encontrar ou baixar o Chrome."
+      "h": "99a294932b4f",
+      "t": "**Talvez você precise da linha de comando para obter um MP4.** A exportação falhou em um Mac no editor que você instala aqui, porque ele não encontrou nem conseguiu baixar o Chrome. A linha de comando funcionou."
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",

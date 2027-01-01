@@ -13,8 +13,8 @@
       "t": "免費的開源 Substance 3D Painter 替代方案"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraft 把繪製新道具會用到的工具放在熟悉的位置。**需要保留原始 Painter 圖層的專案，仍得在 Painter 中使用。**"
+      "h": "2b9651fc6a8f",
+      "t": "TextureCraft 是免費的，圖層放在你期望在 Painter 裡看到的位置。對一個畫了一半的模型，你能**從停下的地方接著畫**嗎？"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -57,8 +57,8 @@
       "t": "TextureCraft 是免費的開源 3D 模型繪圖應用程式，介面配置和 Painter 相似：左側是材質，中間是模型，右側是圖層。它無法讀取 SPP 檔案，因此共用的 Painter 專案仍得在 Painter 中使用。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "**TextureCraft** 能用從 Painter 匯出的紋理。要修改原本的圖層，還是得用 Painter。"
+      "h": "0864d60d78bd",
+      "t": "新道具可以試試 **TextureCraft**。如果需要編輯既有專案的圖層或遮罩，請保留 Painter。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -69,8 +69,8 @@
       "t": "**不用畫筆也能建立表面效果。** 疊加填充圖層、遮罩和邊緣磨損，就能在同一個模型上結合皮革、金屬和玻璃。"
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**先在瀏覽器中試用。**按下 Get 會安裝網頁版，另外也有免費的桌面應用程式。"
+      "h": "39fee16787fb",
+      "t": "**先在瀏覽器裡試試。** 那就是你在這裡安裝的版本，單獨的桌面應用程式也是免費的。"
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -109,8 +109,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相機，左側列出要烘焙的貼圖"
     },
     "rev:texturecraft:perf": {
-      "h": "3440cde57759",
-      "t": "此評級針對 TextureCraft 的網頁版，也就是 Get 安裝的版本。在同一台 Mac 上，它在三項工作上都比開發商的 Mac 應用程式慢。若要進行繁重工作，請使用開發商的 Mac 應用程式。我們與 Substance Painter 比較計時的正是該版本。在 Linux 上，較早的網頁版組建烘焙 4096 環境光遮蔽貼圖花了約 47 分鐘；ArmorPaint 花了 2 秒。"
+      "h": "d820d589e037",
+      "t": "在 Mac 上做重活，請**下載 TextureCraft 自己的 Mac 應用程式**。你在這裡安裝的網頁版建立專案和匯出大概慢了十倍，烘焙也更慢。這個評級針對網頁版。我們和 Painter 的對比用了 Mac 應用程式。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -125,8 +125,8 @@
       "t": "我們在 Mac 上用 TextureCraft 0.7.3 檢查 OBJ 的替代開啟方式。版本說明也提到，Mac 和 Linux 版新增了筆壓功能，並在 Windows 11 使用者回報 0.7.0 到 0.7.2 版有啟動問題後，移除了記憶體檢查。"
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "TextureCraft 提供 Windows、Mac 和 Linux 桌面應用程式。按下 Get 會安裝 0.7.3 網頁版。"
+      "h": "1f6f1086b84c",
+      "t": "TextureCraft 提供 Windows、Mac 和 Linux 桌面應用程式。你在這裡安裝的是網頁版。"
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -221,8 +221,8 @@
       "t": "無法讀取 SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**12 個 Painter 專案全數被拒**，而且 TextureCraft 的路線圖表示它沒有 SPP 讀取器。"
+      "h": "cba54a4e711a",
+      "t": "TextureCraft 的命令列工具拒絕了我們在 Linux 上試過的每一個 Painter 專案。我們沒有在網頁版中測試 SPP 檔案。"
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -261,8 +261,8 @@
       "t": "可以直接在模型上手繪嗎？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**在平面紋理上放記號很好用，不過我們尚未測試壓感筆平板。** 你可以在平面紋理上作畫，並看到筆觸落到模型的位置。反過來也一樣。在球體上畫出的這一筆，也會出現在它的平面紋理上。\n\n我們在平面紋理上畫的記號傳到了匯出的顏色和粗糙度貼圖中。TextureCraft 也說明可以直接在模型上跨越接縫作畫，不會在背面留下記號。\n\n**壓感筆支援比 Painter 新。** TextureCraft 的發行說明提到 Mac 和 Linux 支援壓力，但其指南排除了桌面瀏覽器。\n\n有人說，用壓感筆很難只改筆刷大小而不改硬度。Adobe 在 Painter 的文件中提到用壓力控制大小和流量。\n\n我們在兩款應用程式中都沒有測試平板。"
+      "h": "ca46137b51ad",
+      "t": "**在任意檢視裡塗抹。** 在 Mac 上，你能看到平紋理上的一筆落到模型哪裡，反之亦然。我們在平紋理上畫的痕跡也出現在匯出的顏色圖和粗糙度圖裡。TextureCraft 說，你可以在模型上跨接縫繪製，而不會在背面留下痕跡。\n\n**需要壓感嗎？** TextureCraft 在其 Mac 和 Linux 應用程式中宣稱支援壓感，但排除了桌面瀏覽器。一位使用數位筆的使用者發現，不改硬度很難調整畫筆大小。Adobe 文件記錄了 Painter 中大小和流量對壓感的反應。我們在兩個應用程式中都沒有測試過數位板。"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -297,8 +297,8 @@
       "t": "如果 TextureCraft 當掉，我的作品會不見嗎？"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**當機復原功能在這裡尚未驗證。** 0.7.4 發行說明所述的復原選項比 Get 安裝的版本新，我們尚未測試。"
+      "h": "f9cea8f3af75",
+      "t": "**這裡沒有驗證當機恢復。** TextureCraft 最新版發行說明裡有比你在這裡安裝的版本更新的恢復選項，我們沒有測試過。"
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -369,8 +369,8 @@
       "t": "Hacker News，2022 年 9 月 21 日"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "TextureCraft 0.6.1 的開發路線圖指出，它沒有讀取 Painter .spp 檔案的功能。"
+      "h": "9c6b0376b794",
+      "t": "如果需要重新開啟 .spp 檔案，請保留 Painter。TextureCraft 的藍圖說它讀不了 Painter 專案。"
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

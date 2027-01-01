@@ -39,7 +39,7 @@
     "fallback": "@notice Mac 正在尋找 PDF 預覽。檔案裡可能仍有 Illustrator 圖稿。即使 Quick Look 和 Preview 只顯示警告，@editor 還是能開啟下方的海報。",
     "check": "1. 確認 Mac 能顯示哪些內容",
     "zoom": "若要放大檢視，請在 Finder 中以滑鼠右鍵按一下檔案，選擇 @preview。如果仍出現相同的提示，更改副檔名也沒有用。若只想快速校對，可以請設計師提供 PDF。想自己開啟原始檔，請試試下方的編輯器。",
-    "compare": "這兩個檔案的設計相同。儲存時，我們為其中一個開啟了 PDF 相容性，另一個則關閉了這個選項。",
+    "compare": "兩個檔案包含同樣的圖稿。只有開啟 PDF 相容性儲存的那一份能在快速檢視中顯示海報。",
     "withPreview": "有 PDF 預覽",
     "posterAlt": "Harbor Light 咖啡海報",
     "downloadWith": "下載含 PDF 預覽的海報",
@@ -141,7 +141,7 @@
   "combine": "合併 PDF 並調整頁面順序",
   "deletePage": {
     "title": "如何刪除 PDF 中的一頁",
-    "description": "在 PdfCraft 中刪除一頁並另存副本，保留原始檔案。",
+    "description": "在 Mac 的「預覽程式」中刪除一頁，或免費使用 PdfCraft，並保留原始 PDF。",
     "download": "五頁練習用 PDF",
     "step1": {
       "heading": "1. 只選取要刪除的頁面",
@@ -166,11 +166,13 @@
       "heading": "4. 重新開啟兩個檔案",
       "caption": "副本有四頁，原始檔仍有五頁。",
       "text1": "重新開啟副本，檢查刪除位置前後的頁面。範例中 **Route Map** 後面是 **Notes**。開啟原始檔，確認刪掉的頁面仍在其中。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中刪頁。先選擇 **檔案 → 複製**，這樣能保留原始檔，再選擇 **顯示方式 → 縮覽圖**。選取該頁，按 **Delete** 鍵並儲存副本。該頁上的任何註解也會一併消失。",
+    "previewLink": "在 Mac 的「預覽程式」中新增、刪除或移動 PDF 頁面"
   },
   "fillForm": {
     "title": "如何填寫 PDF 表單並儲存答案",
-    "description": "使用 PdfCraft 填寫互動式 PDF，再使用 Mac 上的「預覽程式」檢查儲存的副本。",
+    "description": "在 Mac 的「預覽程式」中填寫 PDF 表單，或免費使用 PdfCraft，然後確認你的答案已儲存。",
     "download": "空白健行許可申請表",
     "step1": {
       "heading": "1. 開啟表單",
@@ -198,11 +200,13 @@
       "caption": "在「預覽程式」檢查四個答案和三個註記框。",
       "text1": "在 Mac 上開啟「預覽程式」，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
       "text2": "逐項讀完答案，核對日期和每個勾號。若有遺漏，請在送出前回到 PdfCraft 補齊。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中填寫表單。先選擇 **檔案 → 複製**，這樣能留一份空白副本，再點選某個欄位並輸入。如果無法輸入，請點選 **顯示表單填寫工具列** 並新增文字方塊。完成後儲存副本。",
+    "previewLink": "在 Mac 的「預覽程式」中填寫並簽署 PDF 表單"
   },
   "combinePdfs": {
     "title": "如何合併 PDF 並調整頁面順序",
-    "description": "PdfCraft 是免費的開放原始碼 PDF 編輯器。你可以直接在電腦上合併檔案、調整掃描頁面的順序，不必上傳檔案。",
+    "description": "在 Mac 的「預覽程式」中合併 PDF，或在任何電腦上免費使用 PdfCraft。然後修正頁序，雙面掃描也不例外。",
     "step1": {
       "heading": "1. 合併檔案",
       "caption": "將封面、地圖和咖啡館推薦合成一本散步指南。",
@@ -233,10 +237,11 @@
     },
     "method": "測試方式",
     "testing": "我們在 Mac 上用 PdfCraft 0.23.2 合併三份各有兩頁的 PDF，將第 6 頁移到第二個位置，再重新開啟檔案確認順序。雙面掃描時，**Save pages** 和 **Save as** 都保留了三組正反面的正確順序。",
-    "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
+    "preview": "在 Mac 上，你可以在「預覽程式」中合併 PDF。開啟第一份檔案，因為「預覽程式」會自動儲存變更，請選擇 **檔案 → 複製** 以保留原始檔。然後選擇 **顯示方式 → 縮覽圖**，從 Finder 將其他 PDF 拖到側邊欄並排好頁序。儲存副本並重新開啟確認。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
+    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。",
+    "pdfcraft": "在 Windows 或 Linux 上，或處理雙面掃描時，請按下面步驟使用 PdfCraft。它是免費的開放原始碼 PDF 編輯器，檔案會留在你的電腦上。"
   },
   "mermaidDrawing": {
     "title": "如何在 Excalidraw 中編輯 Mermaid 流程圖",
@@ -269,7 +274,7 @@
   "webuiDocker": {
     "title": "如何在 Docker 中執行 Open WebUI",
     "description": "在 Mac 上用 docker run 啟動 Open WebUI，連接模型，並將聊天記錄儲存在 Docker 磁碟區中。",
-    "lead": "請確認 Mac 上的 Docker 正在執行。下方指令會自動下載 Open WebUI，你可以在「終端機」中從任何檔案夾執行這道指令，不必事先安裝 Open WebUI 或複製其程式碼儲存庫。",
+    "lead": "用一條 Docker 指令在你的 Mac 上啟動 Open WebUI。Docker 執行之後，你可以從任何資料夾在 Terminal 裡執行它。它會幫你下載 Open WebUI，所以不必先安裝它或複製它的儲存庫。",
     "start": "1. 啟動 Open WebUI",
     "startCaption": "由於連接埠 3000 已有人使用，影片中使用的是連接埠 3001。",
     "install": "第一次使用 Docker 嗎？請@download，打開磁碟映像檔，將 Docker 拖移到「應用程式」檔案夾。打開 Docker，等待引擎啟動。",
@@ -444,8 +449,8 @@
   },
   "ghosttyThemes": {
     "title": "哪些 Ghostty 佈景主題最受歡迎？",
-    "description": "看看哪些 Ghostty 內建佈景主題最常被使用，預覽深色和淺色版本，並複製單一主題或隨系統自動切換主題的設定行。",
-    "lead": "在公開設定檔中，Catppuccin Mocha 是最常使用的 Ghostty 內建佈景主題，其次是 Catppuccin Latte 和 Macchiato。點選任一深色或淺色主題，或用方向鍵選取，就能預覽配色並複製設定行。",
+    "description": "看看在我們抽樣的公開設定中最常出現的內建 Ghostty 主題，預覽深色和淺色變化，並複製一個主題或一對自動深色與淺色組合的設定行。",
+    "lead": "在我們抽樣的公開 Ghostty 設定中，最常見的內建主題名稱是 Catppuccin Mocha，其次是 Catppuccin Latte 和 Macchiato。點選任何深色或淺色主題，或使用方向鍵，來預覽它的調色盤並複製設定行。",
     "apply": "如何套用 Ghostty 佈景主題",
     "pair": "設定單一主題或一組深、淺色主題",
     "set": "新增一行 @theme，或取代原有的設定行。若要讓主題隨系統的深色與淺色模式自動切換，請將 @dark 和 @light 各自對應的主題名稱寫在同一行，並以半形逗號分隔。Ghostty 會配合 macOS 或 Linux 桌面的外觀自動切換，無須手動操作。",
@@ -655,14 +660,14 @@
     "open": "如何在 draw.io 開啟 Visio 檔案",
     "drop": "新增空白圖表，將 .vsdx 或 .vsd 檔案拖曳到畫布上。",
     "compare": "比對原圖。若沒有 Visio，請對方提供 PDF，以便找出遺漏的線條或重疊的標籤。",
-    "move": "從方框邊緣內側拖曳方框，確認連線跟著移動，附近的圖示留在原位。選擇「復原」將方框移回去。",
+    "move": "從方框邊緣內側拖曳方框。確認連線跟著移動，方框落在正確的通道，附近圖示留在原位。選擇「復原」把方框放回去。",
     "save": "儲存 .drawio 副本以繼續編輯，或匯出 PDF 與他人分享。",
-    "clip": "將 .vsdx 範例檔拖放到 draw.io 空白畫布，就會看到六個方框及其連線。",
+    "clip": "把範例 .vsdx 放到空白的 draw.io 畫布上，看看方框如何連接。",
     "moveTitle": "在 draw.io 移動帶有連線的方框",
-    "moveCaption": "移動「Review request」時，與它相連的三條線也會跟著移動。",
+    "moveCaption": "在 draw.io 裡拖曳 Review request 方框，看看哪些連線會跟著移動。",
     "download": "下載 .vsdx 範例檔",
-    "same": "圖面看起來一樣嗎？",
-    "loss": "請比較上下兩排設備之間的紅線。在這張電氣圖中，draw.io 遺漏了許多連線。LibreOffice Draw 保留了線條，但移動方框時線條留在原位。",
+    "same": "移動方框時，連線還連得上嗎？",
+    "loss": "一條連線在你移動方框之前看起來可能有連上。比較這張電氣圖中兩排設備之間的紅線。在 LibreOffice Draw 裡，方框移動時連線留在了後面。在 draw.io 裡，那些連線很多在匯入時就消失了。",
     "missing": "上排設備下方少了幾條紅色連線。",
     "kept": "在相同位置，紅線一路延伸至下排設備。",
     "credit": "兩張圖皆擷取自 @author 繪製的同一張圖面，分別匯出後裁切相同區域，採用 @license 授權。",
@@ -676,7 +681,7 @@
     "paid": "付費方案",
     "formats": "Lucidchart 列出這些格式",
     "plans": "付費方案",
-    "note": "@formats，只有使用@plans才能編輯匯入的檔案。我們在 draw.io、LibreOffice Draw 和 Excalidraw 測試了匯入功能。",
+    "note": "@formats，但要編輯匯入的圖需要 @plans。",
     "newDiagram": "想從頭畫一張新圖？",
     "sketchAlt": "從草圖到原型再到出貨的手繪流程圖",
     "sketch": "和團隊在共用畫布上一起勾勒流程。",
@@ -684,11 +689,12 @@
     "text": "用文字寫下每個步驟，讓 Mermaid 自動排版。",
     "review": "閱讀我們的 {{app}} 評測",
     "method": "測試方式",
-    "setup": "2026 年 12 月 28 日，我們將 Visio 建立的檔案拖曳到 Linux 上的 draw.io 33.0.9 和 LibreOffice Draw 26.8.4，以及瀏覽器中的 draw.io。未測試 Windows 或按兩下開啟檔案。",
+    "setup": "2026 年 12 月 28 日，我們把在 Visio 製作的檔案拖進 Linux 上的 draw.io 33.0.9、LibreOffice Draw 26.8.4，以及瀏覽器中的 draw.io。我們沒有測試 Windows，也沒有測試連按兩下檔案。我們還在 Excalidraw 中測試了 .vsdx 與 .vsd 匯入。我們沒有在 Excalidraw 中測試 .vdx。在範例片段中，圖有六個方框，Review request 連了三條線。",
     "counts": "三個 .vsdx 檔案在 draw.io 中分別有 153 條中的 140 條、21 條中的 21 條和 32 條中的 32 條線維持兩端連接。在 LibreOffice Draw 中沒有任何線條維持連接。",
     "fourth": "第四個 .vsdx 是變電所圖面。從 Linux 版 draw.io 匯出或在 Mac 瀏覽器拖入 draw.io，都少了許多直線。兩張圖均來自 Linux 的匯出結果。",
     "mac": "我們也在 Mac 上另外測試了透過 Agent-Native 0.2.2490 安裝的 draw.io 32.8.8。",
     "result": "我們在 .vsdx 移動一個接了五條線的方框，儲存為 .drawio 副本後重新開啟。五條線的兩端仍然相連，但方框移到隔壁泳道，下方的小圖示留在原位。",
     "import": "將圖表匯入 draw.io"
-  }
+  },
+  "pdfcraft": "在 Windows 或 Linux 上，或者如果你想使用開放原始碼應用程式，請按下面步驟使用 PdfCraft。它是免費的。"
 }

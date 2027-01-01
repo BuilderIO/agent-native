@@ -93,8 +93,8 @@
       "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
+      "h": "6d6540cbf6d4",
+      "t": "三项任务都是 MAZANOKE 最先完成。处理 JPEG 时，**TinyPNG 节省的空间最多**，但算上上传和下载，用时也最长。MAZANOKE 生成的 JPEG 最大。各应用的画质设置不同。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Material Maker was faster than MaterialCraft’s web version at all four jobs**, and much faster when changing a Levels value or the blend mode.\n\nSubstance 3D Designer isn’t included here, and results can differ on other graphs.";
+  "**Material Maker updated the preview sooner.** On this material, you could see a Levels or blend change in under a second. MaterialCraft’s web edition took several seconds each time. Material Maker also opened and exported the material faster.\n\nWe didn’t time Designer in this test. Other materials may give different results.";
 const method =
   "We ran a new test on December 30, 2026 on one Mac mini with an M1 chip, 16 GB of memory and macOS 26.7.1: Material Maker 1.8 (Mac app) and MaterialCraft web 0.5.0, the edition Get installs, in Google Chrome 159.0.8154.113. Both ran the same self-made graph built from two 4096x4096 8-bit PNG pictures through Levels and a Multiply blend to color, height and roughness maps. Both drew with the M1 graphics chip. MaterialCraft calculates its graph on one processor thread; Material Maker calculates on the graphics chip. Each app ran four jobs five times, taking turns to go first, one app open at a time in a fresh process, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening runs from clicking Open in the file window until the 512-pixel preview is finished. Changing one Levels bound sets the color picture’s red output maximum from 0.90 to 0.00 at a 2048-pixel preview. Its clock starts at the key press in MaterialCraft and at the first movement of a drag in Material Maker. Changing the blend mode switches Multiply to Screen at a 2048-pixel preview. Both changes run until the last change on screen. Exporting runs from the final click until all three 4096-pixel files are complete, with no earlier export in that session.";
 const limits =
@@ -73,7 +73,7 @@ export const webMaterialTrial: Trial = {
 };
 
 const macSummary =
-  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps soonest, ahead of MaterialCraft, with Material Maker far behind.\n\nThe D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.";
+  "**Material Maker showed edits fastest** on this material, but it took the longest to export. Designer finished the export first, followed by MaterialCraft. Material Maker also opened first, though it only drew the 3D preview while the others drew the flat image too.\n\nThe D beside Designer is for the MaterialCraft Mac app. The version you install here is the slower web edition, which also earned a D against Material Maker.";
 
 export const substance3dDesignerPerformance = {
   summary: macSummary,

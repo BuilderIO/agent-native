@@ -105,8 +105,8 @@
       "t": "Ignore Patterns da pasta Earth from Above, com /Archive e *.tmp em linhas separadas"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas."
+      "h": "9b7d31053664",
+      "t": "O Syncthing foi o mais rápido sincronizando muitos arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "Não apareceu na outra cópia"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "Uma pasta somente de recebimento pode receber mudanças sem enviar edições locais de volta. **Um rascunho novo ainda faltava na outra cópia onze segundos depois.**"
+      "h": "10674feb08cf",
+      "t": "Uma pasta somente de recebimento aceita atualizações de outros dispositivos, mas mantém seus rascunhos localmente."
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "É preciso ativar o versionamento antes"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "Ative o versionamento em cada pasta no dispositivo que recebe. Ele não salva suas próprias exclusões.\n\nO Syncthing listou uma cópia mais antiga do JPEG excluído, mas **restaurá-la não foi tentado**."
+      "h": "71cc2aa08d5c",
+      "t": "Ative o versionamento em cada pasta no dispositivo que recebe. Ele não salva suas próprias exclusões.\n\nO Syncthing listou uma cópia mais antiga do JPEG excluído, mas **não tentamos restaurá-la**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "Posso impedir que uma cópia envie alterações de volta?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "Uma pasta somente de recebimento aceita atualizações dos seus outros computadores, mas mantém suas edições locais. Adicionamos um rascunho a uma de duas cópias rodando no mesmo Mac. Onze segundos depois, a outra cópia ainda não o tinha."
+      "h": "c86f3f1a9849",
+      "t": "**Defina a pasta como Somente recebimento.** Você ainda recebe atualizações dos seus outros computadores, mas um rascunho que você cria aqui fica aqui."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como medimos o tempo e cada execução"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "Ao longo de cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Após a edição, o Syncthing levou de 15.94 a 15.96 segundos e o Nextcloud, de 28.6 a 52.6."
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400 arquivos"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "Arquivo de 1 GiB"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "Edição de 8 MiB"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

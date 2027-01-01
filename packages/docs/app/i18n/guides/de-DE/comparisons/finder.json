@@ -257,16 +257,16 @@
       "t": "**Sie können ein ZIP durchsuchen, bevor Sie es auspacken.** muCommander öffnet ein ZIP als Ordner, und es kann auch ein ZIP aus den von Ihnen markierten Dateien erstellen."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "84d03aed08be",
-      "t": "**Das Kopieren von einem schreibgeschützten Disk-Image änderte die Berechtigungen in allen 10 Ordnern.** Die Dateiinhalte blieben unverändert."
+      "h": "82c74025dffc",
+      "t": "**Prüfen Sie die Berechtigungen nach dem Kopieren.** Die Dateiinhalte blieben intakt, aber die Berechtigungen änderten sich in jedem Ordner, den wir von einem schreibgeschützten Disk-Image kopiert haben. Einige Dokumentberechtigungen änderten sich sogar, wenn wir von beschreibbarem Speicher kopiert haben."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**Die Leertaste markiert die Datei, statt eine Vorschau anzuzeigen.** In muCommanders Liste der Tastenkürzel ist die Leertaste zum Markieren einer Datei und F3 zum Öffnen der Dateiansicht vorgesehen."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "56a5b8b5ca79",
-      "t": "**Es kommt darauf an, von wo du kopierst.** Alle 10 Ordner verloren ihre Markierungen und Kommentare, als sie von dem schreibgeschützten Disk-Image kopiert wurden. Beim Kopieren von beschreibbarem Speicher behielten dieselben Ordner beides."
+      "h": "de37659cfaae",
+      "t": "**Tags und Kommentare hängen davon ab, wo du kopierst.** Jeder Ordner, den wir von dem schreibgeschützten Disk-Image kopiert haben, verlor beides. Dieselben Ordner behielten beides, wenn sie von beschreibbarem Speicher kopiert wurden."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",
@@ -545,8 +545,8 @@
       "t": "Bleiben meine Tags und Ordner gleich?"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "0c1042bee428",
-      "t": "**Finder und RustyFiles behielten dieselben Tags in allen 10 Ordnern bei.** muCommander behielt die Ordnerstruktur bei, verlor aber die Tags und Kommentare, als es von unserem schreibgeschützten Disk-Image kopierte. Es behielt beides, als wir den Test von einem beschreibbaren Speicher wiederholt haben."
+      "h": "9bb1b3da79e5",
+      "t": "Finder und RustyFiles **behielten dieselben Tags** in jedem Ordner, den wir kopiert haben. muCommander behielt die Ordnerstruktur bei, verlor aber die Tags und Kommentare, als es von unserem schreibgeschützten Disk-Image kopierte. Es behielt beides, als wir den Test von beschreibbarem Speicher wiederholt haben."
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",

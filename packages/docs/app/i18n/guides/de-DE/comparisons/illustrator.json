@@ -105,16 +105,16 @@
       "t": "**Speichern Sie, bevor Sie** VectorCraft in Chrome neu laden. Unsere Zeichnung verschwand ohne Warnung. Recover Unsaved Work brachte sie einige Minuten später zurück, aber eine andere Zeichnung, die wir gerade erst begonnen hatten, hinterließ keine Wiederherstellungs-Kopie."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**Die Zeichnung musste nicht erst in SVG umgewandelt werden.** In unserer .ai-Datei ließ sich eine Gruppe von Formen unabhängig vom Rest der Zeichnung verschieben."
+      "h": "50f4cec66979",
+      "t": "**Kein Grund, die Grafik vorher in SVG umzuwandeln.** VectorCraft öffnete unsere .ai-Datei, und wir konnten einen Teil verschieben, ohne den Rest zu stören."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "43a38aa19f45",
       "t": "Der Bildnachzeichner verwandelt Fotos in **bearbeitbare Formen**. Du kannst zwei Entwürfe in einer Datei behalten und einzeln als PNG oder SVG exportieren."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "b58cb48a7a01",
-      "t": "**Behalten Sie die originale .ai-Datei.** VectorCraft kann .ai speichern, aber die Hersteller warnen, dass Ebenen und Live-Effekte möglicherweise nicht erhalten bleiben. Wir haben das Zurückspeichern nach .ai nicht getestet."
+      "h": "30e56fb743d4",
+      "t": "**Behalten Sie die originale .ai-Datei.** VectorCraft kann .ai speichern, aber die Hersteller warnen, dass Ebenen und Live-Effekte möglicherweise nicht erhalten bleiben. Wir haben das Zurückspeichern nach .ai nicht ausprobiert."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -301,40 +301,40 @@
       "t": "Inkscape ist eine kostenlose Zeichen-App, die **SVG-Dateien direkt speichert**. Nutzen Sie sie für Logos, Diagramme oder eine Reihe zusammengehöriger Illustrationen."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "6e0c102443f7",
-      "t": "Behalten Sie mehrere Logo-Varianten in einem SVG, während Sie Formen und Farben verfeinern. Wir haben diese Funktionen unter Linux geprüft."
+      "h": "828f524ee980",
+      "t": "Behalten Sie mehrere Logo-Varianten in einem SVG, während Sie Formen und Farben verfeinern."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "dfd93ea5429c",
-      "t": "**Formen verbinden oder ausschneiden.** Union und Difference hinterlassen einen einzigen bearbeitbaren Pfad, dessen Kurven sich auf beiden Seiten noch verformen lassen, wenn Sie einen Knoten ziehen."
+      "h": "790d17941adf",
+      "t": "**Formen verbinden oder eine ausschneiden.** Die Kurven können Sie danach trotzdem noch anpassen."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "3b3aa013ded8",
-      "t": "**Senden Sie eine einzelne Seite als PDF.** Unser PDF enthielt nur die Grafik von der Seite, die wir gewählt hatten."
+      "h": "50bafdedb357",
+      "t": "**Senden Sie eine einzelne Seite als PDF.** Die anderen Seiten bleiben außen vor."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "306d2a760bd9",
-      "t": "**Färben Sie einen Teil eines Bildes um.** Inkscapes Graustufen-Nachzeichnung ergab separate Formen, die wir einzeln umfärben konnten. Die Farb-Nachzeichnung haben wir nicht getestet."
+      "h": "6703f5e2fc90",
+      "t": "**Machen Sie aus einem Bild Formen, die Sie umfärben können.** Wir haben das in Graustufen gemacht und noch nicht in Farbe ausprobiert."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscape kann keine .ai-Dateien speichern.** Es öffnet einige Illustrator-Dateien, sodass der Weg zurück zu Illustrator über SVG- oder PDF-Export führt."
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "1c71849f848c",
-      "t": "**Senden Sie ein PDF für Kommentare.** Wir fanden in Inkscapes Menüs keinen Befehl, um einen Freigabelink zu teilen."
+      "h": "3acbbdb2ad26",
+      "t": "**Wir konnten keinen Weg finden, einen Review-Link zu teilen.** Senden Sie stattdessen ein PDF für Kommentare."
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "286a9459d1dd",
-      "t": "**Gemeinsame Textstile brauchen etwas CSS.** Mehrere Überschriften gemeinsam zu aktualisieren bedeutet, ihnen dieselbe CSS-Klasse zu geben, da wir im Textbereich keine benannten Stile gefunden haben."
+      "h": "aefc46774dc4",
+      "t": "**Mehrere Überschriften auf einmal zu ändern erfordert etwas CSS.** Sie geben ihnen dieselbe CSS-Klasse, weil wir im Textbereich keine benannten Stile gefunden haben."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
       "t": "Was sollte ich aus Inkscape übergeben?"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "67123246f0e7",
-      "t": "**SVG zum Bearbeiten oder PDF zum Anzeigen senden.** Das von uns exportierte PDF behielt lebendige Formen und Text, auch wenn Inkscape keine .ai speichern kann."
+      "h": "e019f7190d53",
+      "t": "**Senden Sie SVG zum Bearbeiten oder PDF zum Anzeigen.** Unser PDF behielt Formen und Text, die Sie bearbeiten können, aber Inkscape kann kein .ai speichern."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",

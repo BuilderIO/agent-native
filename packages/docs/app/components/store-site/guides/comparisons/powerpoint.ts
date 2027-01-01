@@ -304,7 +304,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Your team can edit text and shapes.** In PowerPoint for Mac, our exported deck kept its speaker notes, but the table split into editable boxes and the chart became a picture.\n\n**Check your animations before sharing.** In our check, a fade-in worked inside Open Slide, but the exported PPTX carried no animation timing for it.",
+      "**Your team can edit text and shapes.** In PowerPoint for Mac, our exported deck kept its speaker notes, but the table split into editable boxes and the chart became a picture.\n\n**Check your animations before sharing.** A fade-in worked inside Open Slide but was missing from the PowerPoint file we exported.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],

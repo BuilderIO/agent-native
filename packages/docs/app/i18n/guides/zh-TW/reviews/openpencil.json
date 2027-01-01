@@ -57,8 +57,8 @@
       "t": "OpenPencil 可讓您免費編輯本機 Figma 檔案。看看它如何處理設計變更，以及哪些情況會需要原型、外掛程式和團隊程式庫。"
     },
     "rev:openpencil:v.intro": {
-      "h": "e5ed1e986ae0",
-      "t": "**OpenPencil** 讓你可以離線編輯 Figma 檔案且無需帳號。如果你需要將多個畫面串連成原型，請繼續使用 Figma。"
+      "h": "c23a8dc9d209",
+      "t": "想不用帳號離線快速改文字，就用 **OpenPencil**。交回之前請在 Figma 檢查存下的副本。需要連結畫面的原型請繼續用 Figma。"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -77,8 +77,8 @@
       "t": "**客戶無法點擊操作流程。**預覽中可操作切換開關和選單，也能展示投影片；若要連結整個畫面，請使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "4881cb010e4d",
-      "t": "**OpenPencil 的預覽可能具有誤導性。** 一張設計中的標誌消失了，但幾乎每一份副本在 Figma 中重新開啟時看起來都正確。"
+      "h": "6d8efe2099f5",
+      "t": "**重新畫標誌之前先檢查。**設計在 OpenPencil 可能看起來不對，但在 Figma 重新開啟副本時仍然正確。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -97,20 +97,20 @@
       "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為淺藍色 #4AB7FF，然後復原回珊瑚色。"
     },
     "rev:openpencil:perf": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft 貼上和複製最快，匯出則與 OpenPencil 大致相當。** OpenPencil 複製大量形狀較慢，而貼上大型圖稿時停頓最久的是 Agent-Native Design（我們自己的產品）。\n\n三者匯出一張大海報都花了一秒多一點。Design 最慢。"
+      "h": "3f4f922ef747",
+      "t": "**FigCraft 貼上大型圖形和複製數百個圖形最快。**複製這些圖形在 OpenPencil 花了大約 11 秒，在 FigCraft 不到半秒。我們做的 Agent-Native Design 貼上最慢。它匯出海報也最慢，但三個都在一秒多一點就完成了。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:openpencil:method[1][0]": {
-      "h": "77d0fa3aacb0",
-      "t": "選擇 Get 會安裝網頁應用程式。在另一次程式碼檢查中，我們以 CSS 模式從網頁示範版複製了一張 320 × 148 像素的卡片。我們開啟了 HTML，連同附帶的 CSS 模組掛載了 React 元件，並編譯了 Vue 檔案。我們沒有更動產生的程式碼。在視窗寬度為 390 像素的 Chromium 中，三個版本都與原稿的三行文字、24 像素內距、12 像素間距和 16 像素圓角半徑相符。本機已安裝 Inter 字體。我們沒有測試響應式縮放或桌面端程式碼匯出。我們在 OpenPencil 0.18.0 桌面應用程式中測試了 21 個設計，並在 Mac 上儲存了 20 份副本。有一個設計在 Linux 上逾時，我們沒有計入再次測試的結果。"
+      "h": "d1c1b6849e2e",
+      "t": "你在這裡安裝的版本是網頁應用程式。在 IT-Wallet，OpenPencil 警告有五個遺失或被替換的字型。React 方面，我們把複製的程式碼拆成元件和 CSS 模組。另做一次程式碼檢查時，我們從網頁範例的 CSS 模式複製了一張 320 × 148 像素的卡片。我們開啟 HTML，用隨附的 CSS 模組掛載 React 元件，並編譯了 Vue 檔案。產生的程式碼保持原樣未改。在視窗寬 390 像素的 Chromium 裡，三個版本都與原稿的三行文字、24 像素內邊距、12 像素間距和 16 像素圓角一致。Inter 已在本機安裝。我們沒有測試響應式調整大小，也沒有測試桌面版程式碼匯出。我們在 OpenPencil 0.18.0 桌面應用程式試了 21 個設計，在 Mac 存了 20 份副本。一個設計在 Linux 逾時，其重跑未計入。"
     },
     "rev:openpencil:method[2][0]": {
-      "h": "66a07647c154",
-      "t": "Figma 開啟了全部 20 份副本，無需修復，且每個編輯過的標題都完整保留在原處，也能編輯。除了這項編輯之外，20 個檢視結果中有 19 個在 Figma 中與原稿相符。"
+      "h": "8f14181ae7f0",
+      "t": "Figma 無需修復就開啟了全部 20 份副本，並保持每個編輯過的標題精確、位置正確且可編輯。除那次編輯外，20 個畫面中有 19 個在 Figma 與原稿一致。"
     },
     "rev:openpencil:method[3][0]": {
       "h": "fc6524979a76",
@@ -185,8 +185,8 @@
       "t": "20 份中有 19 份在 Figma 中相符"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "53dcbc3360cf",
-      "t": "Figma 重新開啟了全部 20 份副本，而且沒有問題，**除了編輯內容之外，有 19 份完全相符**。我們能夠判斷的每個設計在開啟時，於 OpenPencil 本身內部看起來都不同，而且有一個在 Linux 上逾時。"
+      "h": "2c9ef4a6a20b",
+      "t": "Figma 無需修復重新開啟了每份存下的副本。我們改的標題保持可編輯。一個設計在 Linux 逾時。副本是在 Mac 應用程式存的。你在這裡安裝的版本在網頁上執行。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -241,8 +241,8 @@
       "t": "我能在團隊間共用 Figma 元件嗎？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "1bb7794d5827",
-      "t": "**你可以重用匯入的元件，但 OpenPencil 無法連接到 Figma 的團隊程式庫。** IT-Wallet 頁首仍提供 Color、Navigation 和 User Status 選項，並對五種字體發出警告。"
+      "h": "01be7597ca6b",
+      "t": "你可以**重用匯入的元件**，但 OpenPencil 無法連結 Figma 的團隊程式庫。例如，你仍然可以改 IT-Wallet 頁首的顏色、導覽和使用者狀態。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
       "h": "2cbed4bff895",
@@ -281,8 +281,8 @@
       "t": "Figma 以 CSS 顯示這些值，而 OpenPencil 顯示 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "3870de86a283",
-      "t": "若要查看版面配置中的尺寸，Figma 的檢視資訊較完整，而且完整 Dev Mode 需要 Dev 或 Full 方案席位。在 OpenPencil 的網頁示範版中，我們將一張靜態卡片複製為 HTML、React 與 Vue。三者都保留了文字、尺寸、間距與圓角。對於 React，我們必須把複製的程式碼拆分成元件與 CSS 模組。"
+      "h": "07da68e1ffa5",
+      "t": "要看整個版面的尺寸，Figma 有更完整的檢查檢視。完整 Dev Mode 需要 Dev 或 Full 席位。\n\n如果你需要靜態卡片的程式碼，OpenPencil 網頁範例給我們 HTML、React 和 Vue 版本，都保留了範例的文字、大小、間距和圓角。React 的話，請把程式碼拆成元件和 CSS 模組。我們沒有檢查卡片如何調整大小。"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -561,12 +561,12 @@
       "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "fc7ee1ad00cf",
-      "t": "**設計在 OpenPencil 裡看起來可能有誤，回到 Figma 卻可能完整無損。**Figma 重新開啟了全部 20 份副本，標題都還能編輯。其中 19 份，只有我們的編輯改變了設計。"
+      "h": "9c5c107f848b",
+      "t": "**修你沒碰過的東西之前，先在 Figma 檢查副本。**我們在 Mac 應用程式存的設計幾乎每一個，除我們的編輯外回到 Figma 後看起來都正確。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "32379b140531",
-      "t": "我們能在 OpenPencil 中檢查的 11 份設計，在那裡看起來全都不同了。其中一份少了標誌，另一份裡五位自行車手變成了黑色剪影。"
+      "h": "6e9dc9f0dec8",
+      "t": "在 OpenPencil，我們看到一個設計缺了標誌，另一個地方本是彩色自行車手卻成了黑色剪影。請在 Figma 同時開啟原稿和存下的副本，比較同一個畫面。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

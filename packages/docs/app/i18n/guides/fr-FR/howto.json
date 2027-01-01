@@ -39,7 +39,7 @@
     "fallback": "@notice Votre Mac cherche un aperçu PDF. Le fichier peut toujours contenir l’illustration Illustrator. @editor a ouvert l’affiche ci-dessous alors que Quick Look et Preview n’affichaient que l’avertissement.",
     "check": "1. Vérifiez ce que votre Mac peut afficher",
     "zoom": "Pour zoomer, faites un clic droit sur le fichier dans le Finder et choisissez @preview. Si le même message s’affiche, changer l’extension ne servira à rien. Pour une vérification rapide, demandez un PDF au graphiste. Pour ouvrir vous-même l’original, essayez l’éditeur ci-dessous.",
-    "compare": "Ces deux fichiers contiennent le même visuel. Nous avons enregistré l’un avec la compatibilité PDF activée et l’autre avec cette option désactivée.",
+    "compare": "Les deux fichiers contiennent le même visuel. Seul celui enregistré avec la compatibilité PDF activée montre le poster dans Coup d’œil.",
     "withPreview": "Avec aperçu PDF",
     "posterAlt": "Affiche pour le café Harbor Light",
     "downloadWith": "Télécharger l’affiche avec aperçu PDF",
@@ -141,7 +141,7 @@
   "combine": "Fusionner des PDF et réorganiser les pages",
   "deletePage": {
     "title": "Comment supprimer une page d’un PDF",
-    "description": "Retirez une page dans PdfCraft et enregistrez une copie plus courte sans modifier l’original.",
+    "description": "Supprimez une page dans Aperçu sur Mac, ou gratuitement dans PdfCraft, et conservez le PDF original.",
     "download": "PDF d’exercice de cinq pages",
     "step1": {
       "heading": "1. Sélectionnez uniquement la page à retirer",
@@ -166,11 +166,13 @@
       "heading": "4. Rouvrez les deux fichiers",
       "caption": "La copie compte quatre pages et l’original en garde cinq.",
       "text1": "Rouvrez la copie et vérifiez les deux pages qui entouraient la page supprimée. Dans l’exemple, **Notes** suit **Route Map**. Vérifiez que la page supprimée figure toujours dans l’original."
-    }
+    },
+    "preview": "Sur Mac, vous pouvez supprimer une page dans Aperçu. Choisissez **Fichier → Dupliquer** pour conserver l’original, puis **Présentation → Vignettes**. Sélectionnez la page, appuyez sur **Suppr** et enregistrez la copie. Toutes les notes sur cette page disparaissent avec elle.",
+    "previewLink": "Ajouter, supprimer ou déplacer des pages PDF dans Aperçu sur Mac"
   },
   "fillForm": {
     "title": "Comment remplir un formulaire PDF et enregistrer vos réponses",
-    "description": "Remplissez un PDF interactif dans PdfCraft et vérifiez la copie enregistrée dans Aperçu sur votre Mac.",
+    "description": "Remplissez un formulaire PDF dans Aperçu sur Mac, ou gratuitement dans PdfCraft, puis vérifiez que vos réponses ont été enregistrées.",
     "download": "Demande de permis de randonnée vierge",
     "step1": {
       "heading": "1. Ouvrez votre formulaire",
@@ -198,11 +200,13 @@
       "caption": "Vérifiez les quatre réponses et les trois cases dans Aperçu.",
       "text1": "Ouvrez Aperçu sur votre Mac, appuyez sur **Command+O**, sélectionnez la copie et cliquez sur **Open**.",
       "text2": "Lisez chaque réponse en entier et vérifiez la date et les coches. Complétez les éléments manquants dans PdfCraft avant l’envoi."
-    }
+    },
+    "preview": "Sur Mac, vous pouvez remplir un formulaire dans Aperçu. Choisissez **Fichier → Dupliquer** pour conserver une copie vierge, puis cliquez sur un champ et saisissez votre texte. Si vous ne pouvez pas saisir de texte, cliquez sur **Afficher la barre d’outils de remplissage de formulaire** et ajoutez une zone de texte. Enregistrez la copie lorsque vous avez terminé.",
+    "previewLink": "Remplir et signer des formulaires PDF dans Aperçu sur Mac"
   },
   "combinePdfs": {
     "title": "Comment fusionner des PDF et changer l’ordre des pages",
-    "description": "PdfCraft est un éditeur de PDF libre et gratuit. Il permet de fusionner des fichiers et de réorganiser les pages numérisées sur votre ordinateur sans les envoyer en ligne.",
+    "description": "Combinez des PDF dans Aperçu sur Mac, ou gratuitement dans PdfCraft sur n’importe quel ordinateur. Corrigez ensuite l’ordre des pages, même pour une numérisation recto verso.",
     "step1": {
       "heading": "1. Fusionnez les fichiers",
       "caption": "Une couverture, un plan et des adresses de cafés forment un guide de promenade.",
@@ -233,10 +237,11 @@
     },
     "method": "Notre méthode",
     "testing": "Sur Mac avec PdfCraft 0.23.2, nous avons fusionné trois PDF de deux pages, déplacé la page 6 en deuxième position et rouvert le fichier pour vérifier l’ordre. Pour le recto verso, **Save pages** et **Save as** ont conservé les trois paires dans l’ordre.",
-    "preview": "Sur Mac, ouvrez le premier PDF dans Aperçu. Choisissez **File → Duplicate** pour conserver l’original, puis **View → Thumbnails**. Faites glisser les autres PDF du Finder vers la barre latérale, réorganisez les pages et enregistrez la copie. Rouvrez-la pour vérifier l’ordre.",
+    "preview": "Sur Mac, vous pouvez combiner des PDF dans Aperçu. Ouvrez le premier et choisissez **Fichier → Dupliquer** pour conserver l’original, car Aperçu enregistre les modifications automatiquement. Choisissez ensuite **Présentation → Vignettes**, faites glisser les autres PDF du Finder vers la barre latérale et mettez les pages dans l’ordre. Enregistrez la copie et rouvrez-la pour vérifier.",
     "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
     "optional": "4. Personnaliser PdfCraft",
-    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle."
+    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle.",
+    "pdfcraft": "Sous Windows ou Linux, ou avec une numérisation recto verso, suivez les étapes ci-dessous dans PdfCraft. C’est un éditeur de PDF libre et gratuit, et vos fichiers restent sur votre ordinateur."
   },
   "mermaidDrawing": {
     "title": "Comment modifier un logigramme Mermaid dans Excalidraw",
@@ -269,7 +274,7 @@
   "webuiDocker": {
     "title": "Comment exécuter Open WebUI dans Docker",
     "description": "Lancez Open WebUI sur votre Mac avec docker run, connectez un modèle et conservez vos conversations dans un volume Docker.",
-    "lead": "Docker doit être en cours d’exécution sur votre Mac. La commande ci-dessous télécharge Open WebUI pour vous. Vous pouvez donc l’exécuter dans Terminal depuis n’importe quel dossier, sans avoir à installer Open WebUI ni à cloner son dépôt au préalable.",
+    "lead": "Docker doit être en cours d’exécution sur votre Mac. La commande ci-dessous télécharge Open WebUI pour vous. Vous pouvez l’exécuter dans Terminal depuis n’importe quel dossier une fois Docker lancé. Il n’est donc pas nécessaire d’installer Open WebUI ni de cloner son dépôt au préalable.",
     "start": "1. Démarrer Open WebUI",
     "startCaption": "La vidéo utilise le port 3001, car le port 3000 était occupé.",
     "install": "Vous découvrez Docker ? @download, ouvrez l’image disque et faites glisser Docker dans Applications. Ouvrez Docker et attendez que le moteur démarre.",
@@ -444,8 +449,8 @@
   },
   "ghosttyThemes": {
     "title": "Quels sont les thèmes Ghostty les plus populaires ?",
-    "description": "Découvrez les thèmes intégrés à Ghostty les plus utilisés, prévisualisez les variantes sombres et claires et copiez la ligne de configuration d’un thème unique ou d’un duo qui suit l’apparence du système.",
-    "lead": "Catppuccin Mocha est le thème intégré à Ghostty le plus utilisé dans les configurations publiques, devant Catppuccin Latte et Macchiato. Cliquez sur un thème sombre ou clair, ou utilisez les flèches du clavier, pour prévisualiser sa palette et copier la ligne de configuration.",
+    "description": "Découvrez quels thèmes intégrés à Ghostty apparaissent le plus souvent dans les configurations publiques que nous avons échantillonnées, prévisualisez les variantes sombres et claires et copiez la ligne de configuration d’un thème ou d’un duo automatique sombre et clair.",
+    "lead": "Catppuccin Mocha était le nom de thème intégré le plus fréquent dans les configurations Ghostty publiques que nous avons échantillonnées, suivi de Catppuccin Latte et Macchiato. Cliquez sur un thème sombre ou clair, ou utilisez les flèches du clavier, pour prévisualiser sa palette et copier la ligne de configuration.",
     "apply": "Comment appliquer un thème dans Ghostty",
     "pair": "Choisir un seul thème ou associer un thème sombre et un thème clair",
     "set": "Ajoutez une ligne @theme ou remplacez la ligne actuelle. Pour que le thème change automatiquement lorsque le système passe du mode sombre au mode clair ou inversement, indiquez les noms des thèmes @dark et @light sur une même ligne en les séparant par une virgule. Ghostty suit l’apparence de macOS ou de votre bureau Linux sans intervention de votre part.",
@@ -655,14 +660,14 @@
     "open": "Ouvrir un fichier Visio dans draw.io",
     "drop": "Créez un diagramme vierge et faites glisser le fichier .vsdx ou .vsd sur la zone de dessin.",
     "compare": "Comparez avec l’original. Sans Visio, demandez un PDF pour repérer les traits manquants ou les libellés qui se chevauchent.",
-    "move": "Saisissez un bloc juste à l’intérieur du bord et déplacez-le. Vérifiez que les traits suivent et que les icônes voisines restent en place. Cliquez sur Annuler.",
+    "move": "Saisissez un bloc juste à l’intérieur de son bord. Vérifiez que les traits suivent, que le bloc arrive dans la bonne voie et que les icônes voisines restent à leur place. Choisissez Annuler pour remettre le bloc.",
     "save": "Enregistrez une copie .drawio pour continuer les modifications ou exportez un PDF à partager.",
-    "clip": "Déposez l’exemple .vsdx sur une page vierge de draw.io. Six blocs reliés apparaissent.",
+    "clip": "Déposez l’exemple .vsdx sur une page draw.io vierge pour voir comment les blocs se relient.",
     "moveTitle": "Déplacer un bloc relié dans draw.io",
-    "moveCaption": "Les trois traits reliés à « Review request » suivent le bloc quand on le déplace.",
+    "moveCaption": "Faites glisser le bloc Review request dans draw.io pour voir quels traits se déplacent avec lui.",
     "download": "Télécharger l’exemple .vsdx",
-    "same": "Le dessin sera-t-il identique ?",
-    "loss": "Comparez les traits rouges entre les deux rangées d’équipements. Dans ce schéma électrique, draw.io a perdu de nombreuses liaisons. LibreOffice Draw a conservé les traits, mais ils n’ont pas suivi le bloc déplacé.",
+    "same": "Les traits resteront-ils reliés quand vous déplacez un bloc ?",
+    "loss": "Un trait peut sembler relié jusqu’à ce que vous déplaciez le bloc. Comparez les traits rouges entre les deux rangées d’équipements dans ce schéma électrique. Dans LibreOffice Draw, les traits sont restés en arrière quand le bloc a bougé. Dans draw.io, beaucoup de ces traits ont disparu à l’import.",
     "missing": "Il manque plusieurs liaisons rouges sous la rangée du haut.",
     "kept": "Au même endroit, les traits rouges descendent jusqu’aux équipements du bas.",
     "credit": "Même détail du dessin de @author dans les deux exports, @license.",
@@ -676,7 +681,7 @@
     "paid": "Formules payantes",
     "formats": "Lucidchart répertorie ces formats",
     "plans": "formules payantes",
-    "note": "@formats et réserve la modification des fichiers importés aux @plans. Nous avons testé l’import dans draw.io, LibreOffice Draw et Excalidraw.",
+    "note": "@formats mais nécessite les @plans pour modifier les diagrammes importés.",
     "newDiagram": "Vous partez de zéro ?",
     "sketchAlt": "Croquis du processus, de l’esquisse au prototype puis à la livraison",
     "sketch": "Esquissez un processus en équipe sur une toile partagée.",
@@ -684,11 +689,12 @@
     "text": "Décrivez chaque étape et laissez Mermaid disposer les blocs.",
     "review": "Lire notre avis sur {{app}}",
     "method": "Notre méthode",
-    "setup": "Le 28 décembre 2026, nous avons glissé des fichiers créés dans Visio dans draw.io 33.0.9 et LibreOffice Draw 26.8.4 sous Linux et dans draw.io sur navigateur. Nous n’avons testé ni Windows ni le double-clic.",
+    "setup": "Le 28 décembre 2026, nous avons glissé des fichiers créés dans Visio dans draw.io 33.0.9 et LibreOffice Draw 26.8.4 sous Linux, et dans draw.io dans un navigateur. Nous n’avons testé ni Windows ni l’ouverture par double-clic d’un fichier. Nous avons aussi testé les imports .vsdx et .vsd dans Excalidraw. Nous n’avons pas testé .vdx dans Excalidraw. Dans les exemples, le diagramme compte six blocs et trois traits reliés à Review request.",
     "counts": "Sur trois fichiers .vsdx, draw.io a gardé 140 traits sur 153, 21 sur 21 et 32 sur 32 reliés aux deux extrémités. Dans LibreOffice Draw, aucun trait n’est resté attaché.",
     "fourth": "Dans le quatrième .vsdx, un plan de poste électrique, draw.io a perdu de nombreux traits droits à l’export sous Linux et à l’import dans le navigateur sur Mac. Les deux images proviennent des exports Linux.",
     "mac": "Sur Mac, nous avons aussi testé draw.io 32.8.8 installé via Agent-Native 0.2.2490.",
     "result": "Nous avons déplacé un bloc relié à cinq traits dans un .vsdx, enregistré une copie .drawio et rouvert celle-ci. Les cinq traits restaient attachés aux deux bouts, mais le bloc était dans le couloir voisin et une petite icône dessous n’avait pas bougé.",
     "import": "Importer un diagramme dans draw.io"
-  }
+  },
+  "pdfcraft": "Sous Windows ou Linux, ou si vous préférez utiliser une application libre, suivez les étapes ci-dessous dans PdfCraft. Elle est gratuite."
 }

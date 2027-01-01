@@ -105,16 +105,16 @@
       "t": "**Chrome에서 VectorCraft를 새로 고치기 전에 저장하세요.** 경고 없이 그림이 사라졌습니다. 몇 분 뒤 Recover Unsaved Work로 되돌아왔지만, 막 시작한 다른 그림은 복구 사본이 없었습니다."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**먼저 SVG로 변환할 필요가 없었습니다.** 저희가 사용한 .ai 파일에서는 그림의 다른 부분은 그대로 두고 도형 그룹 하나만 옮길 수 있었습니다."
+      "h": "50f4cec66979",
+      "t": "**먼저 SVG로 변환할 필요가 없어요.** VectorCraft가 저희 .ai 파일을 열었고, 나머지는 건드리지 않고 한 부분만 옮길 수 있었어요."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "43a38aa19f45",
       "t": "이미지 추적 기능으로 사진을 **편집 가능한 도형**으로 바꿀 수 있습니다. 디자인 두 개를 한 파일에 보관하고 각각 PNG나 SVG로 내보낼 수 있습니다."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "b58cb48a7a01",
-      "t": "**원본 .ai 파일은 간직하세요.** VectorCraft는 .ai로 저장할 수 있지만, 레이어와 라이브 효과는 남지 않을 수 있다고 만든 쪽이 경고합니다. .ai로 다시 저장하는 기능은 테스트하지 않았습니다."
+      "h": "30e56fb743d4",
+      "t": "**원본 .ai 파일은 꼭 남겨 두세요.** VectorCraft는 .ai로 저장할 수 있지만, 레이어와 라이브 효과는 남지 않을 수 있다고 만든 쪽이 경고해요. .ai로 다시 저장하는 기능은 아직 테스트하지 않았어요."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -301,40 +301,40 @@
       "t": "Inkscape는 **SVG 파일을 바로 저장하는** 무료 드로잉 앱입니다. 로고, 다이어그램 또는 서로 연관된 일러스트 모음에 사용해 보세요."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "6e0c102443f7",
-      "t": "모양과 색을 다듬는 동안 여러 가지 로고 버전을 한 SVG에 보관하세요. 이 기능들은 Linux에서 확인했습니다."
+      "h": "828f524ee980",
+      "t": "모양과 색을 다듬는 동안 여러 로고 버전을 한 SVG에 보관하세요."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "dfd93ea5429c",
-      "t": "**도형을 합치거나 다른 도형에서 잘라 냅니다.** 합집합과 차집합을 적용하면 편집 가능한 하나의 패스가 남으며, 노드를 끌면 양쪽 곡선이 그대로 모양을 바꿀 수 있습니다."
+      "h": "790d17941adf",
+      "t": "**도형을 합치거나 다른 도형에서 하나를 잘라 냅니다.** 이후에도 곡선을 조정할 수 있어요."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "3b3aa013ded8",
-      "t": "**한 페이지만 PDF로 보내세요.** PDF에는 선택한 페이지의 그림만 들어 있었습니다."
+      "h": "50bafdedb357",
+      "t": "**한 페이지만 PDF로 보내세요.** 다른 페이지는 포함되지 않아요."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "306d2a760bd9",
-      "t": "**그림 일부의 색을 다시 칠하세요.** Inkscape의 그레이스케일 추적으로 하나씩 색을 바꿀 수 있는 별도 도형이 나왔습니다. 색상 추적은 테스트하지 않았습니다."
+      "h": "6703f5e2fc90",
+      "t": "**이미지를 색을 바꿀 수 있는 도형으로 만들 수 있어요.** 그레이스케일로 했고, 색상으로는 아직 시도하지 않았어요."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscape는 .ai 파일을 저장할 수 없습니다.** Illustrator 파일 일부는 열 수 있으므로, 작업을 Illustrator로 되돌리려면 SVG나 PDF로 내보내야 합니다."
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "1c71849f848c",
-      "t": "**댓글을 받으려면 PDF를 보내세요.** Inkscape 메뉴에서 검토 링크를 공유하는 명령을 찾지 못했습니다."
+      "h": "3acbbdb2ad26",
+      "t": "**검토 링크를 공유할 방법을 찾지 못했어요.** 대신 댓글을 받으려면 PDF를 보내세요."
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "286a9459d1dd",
-      "t": "**공유 텍스트 스타일은 CSS가 필요합니다.** 텍스트 패널에 이름 있는 스타일을 찾지 못했으므로, 여러 제목을 함께 업데이트하려면 같은 CSS 클래스를 지정해야 합니다."
+      "h": "aefc46774dc4",
+      "t": "**여러 제목을 한 번에 바꾸려면 CSS가 조금 필요해요.** 텍스트 패널에서 이름 있는 스타일을 찾지 못했기 때문에 같은 CSS 클래스를 지정해요."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
       "t": "Inkscape에서 무엇을 넘겨야 하나요?"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "67123246f0e7",
-      "t": "**편집용으로는 SVG를, 보기용으로는 PDF를 보내세요.** 저희가 내보낸 PDF는 살아 있는 도형과 텍스트를 유지했지만, Inkscape는 .ai 파일을 저장할 수 없습니다."
+      "h": "e019f7190d53",
+      "t": "**편집용으로는 SVG를, 보기용으로는 PDF를 보내세요.** 저희 PDF는 편집할 수 있는 도형과 텍스트를 유지했지만, Inkscape는 .ai를 저장할 수 없어요."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",

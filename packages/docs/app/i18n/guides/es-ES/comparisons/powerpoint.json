@@ -729,8 +729,8 @@
       "t": "¿Open Slide puede crear un archivo de PowerPoint para mi equipo?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "a94129485e91",
-      "t": "**Tu equipo puede editar texto y formas.** En PowerPoint para Mac, nuestra presentación exportada conservó sus notas del orador, pero la tabla se dividió en cajas editables y el gráfico se convirtió en una imagen.\n\n**Revisa tus animaciones antes de compartir.** En nuestra comprobación, un fundido funcionó dentro de Open Slide, pero el PPTX exportado no llevaba temporización de animación para él."
+      "h": "8c2044581676",
+      "t": "**Tu equipo puede editar texto y formas.** En PowerPoint para Mac, nuestra presentación exportada conservó sus notas del orador, pero la tabla se dividió en cajas editables y el gráfico se convirtió en una imagen.\n\n**Revisa tus animaciones antes de compartir.** Un fundido funcionó dentro de Open Slide, pero faltaba en el archivo de PowerPoint que exportamos."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",

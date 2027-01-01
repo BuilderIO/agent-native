@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "On December 25 we compared conversion alone, without TinyPNG. MAZANOKE converted to WebP faster, while Squoosh’s Browser PNG finished the large PNG sooner. These times don’t count toward the grades above.";
+  "For a large photo, **MAZANOKE was quicker at WebP**. For PNG, Squoosh’s Browser PNG finished much sooner and kept every color. MAZANOKE reduced the colors and made a much smaller file. This separate conversion test excluded TinyPNG and doesn’t affect the grades above.";
 const method =
   "We timed Squoosh (squoosh.app) and MAZANOKE 1.1.7 on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) in Chrome 159. Both got the same photo, a 51-megapixel JPEG of 10 MB, and worked without a network connection once loaded. OxiPNG produced no file within three minutes in either of two tries, so we used Browser PNG. The resulting PNGs were 75.1 MB in Squoosh and 25.1 MB in MAZANOKE. Each app did every job three times, and the middle time counts. No job varied by more than 3% between rounds.";
 const limits =

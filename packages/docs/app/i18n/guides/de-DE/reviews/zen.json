@@ -337,8 +337,8 @@
       "t": "Kann ich meine Chrome-Erweiterungen verwenden?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "885c4c8976d0",
-      "t": "**Nicht unverändert, denn Zen nutzt Firefox-Add-ons.** Beim Import aus Chrome kann Zen eines wieder anbieten: Dark Reader war nach einem Klick installiert. Prüfen Sie, ob es für Ihren Passwortmanager ein Firefox-Add-on gibt."
+      "h": "682882dc28f3",
+      "t": "**Chrome-Erweiterungen laufen nicht in Zen.** Der Importer bot uns die Firefox-Version von Dark Reader an, die mit einem Klick installiert wurde. Prüfen Sie, ob Ihr Passwortmanager ein Firefox-Add-on hat, bevor Sie wechseln."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

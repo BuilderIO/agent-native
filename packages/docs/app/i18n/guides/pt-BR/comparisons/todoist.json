@@ -141,8 +141,8 @@
       "t": "**Use o app oficial para Mac para importações do Todoist.** Seu guia diz que o importador traz tarefas abertas, subtarefas, etiquetas e datas de vencimento sem alterar sua lista. Ele precisa de uma chave nas configurações do Todoist e não consegue ler arquivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**A versão instalada por Get não sincroniza.** Para ter a mesma lista no celular e no computador, baixe os aplicativos no site do desenvolvedor e conecte cada dispositivo a um serviço de sincronização."
+      "h": "702a39c9d6f2",
+      "t": "**A versão que você instala aqui não sincroniza.** Para ter a mesma lista no celular e no computador, baixe os apps do site do desenvolvedor e conecte cada dispositivo a um serviço de sincronização."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "Posso usar o Super Productivity no celular e no computador juntos?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Sim, depois de configurar a sincronização nos dois. Os desenvolvedores descrevem a opção do Dropbox como estável, e o serviço próprio deles, ainda em fase de testes, criptografa tudo com uma senha que só você conhece. A versão instalada por Get mantém as tarefas em um único computador. Para isso, baixe os aplicativos no site do desenvolvedor."
+      "h": "eea6f7437c8c",
+      "t": "Sim, depois que você configurar a sincronização nos dois. Os desenvolvedores descrevem a opção do Dropbox como estável, e o serviço próprio deles, ainda em fase de testes, criptografa tudo com uma senha que só você tem. Baixe os apps no site do fabricante para isso, porque a versão que você instala aqui mantém as tarefas em um único computador."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",

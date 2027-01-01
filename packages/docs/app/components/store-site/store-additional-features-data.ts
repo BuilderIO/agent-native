@@ -32,7 +32,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Develop camera RAW",
         status: "partial",
-        note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
+        note: "In the version you install here, we opened one Canon CR2 photo, brightened it and saved it as a PSD. The RAW preview stayed blank, so you won’t see a change until the photo opens in the editor. The command-line tool in PhotoCraft’s Mac app developed every RAW format we tried, including DNG, CR2, CR3, NEF and ARW, but lacked a color profile for one camera.",
         url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
         originalUrl:
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
@@ -184,7 +184,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Content-Aware Fill workspace",
         status: "partial",
-        note: "In the 0.24.6 Mac app, it opens in its own window with sampling brushes, fill settings and a preview. PhotoCraft’s documentation still lists the workspace as incomplete.",
+        note: "In PhotoCraft’s Mac app, it opens in its own window with sampling brushes, fill settings and a preview. PhotoCraft’s documentation still lists the workspace as incomplete.",
         url: photocraft + "/docs/scorecard.md?plain=1#L221",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/repair-retouch/remove-objects-fill-space/adjust-content-aware-fill-settings.html",

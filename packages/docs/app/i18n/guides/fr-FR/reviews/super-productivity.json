@@ -165,8 +165,8 @@
       "t": "Est-ce utile si vous facturez à l’heure ?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**Le minuteur intégré montre le temps passé sur chaque tâche.** Sur l’application web, notre tâche de test affichait 1m passées sur une estimation de 30m, alors que Working today affichait aussi 1m."
+      "h": "f1682b69e252",
+      "t": "**Le minuteur intégré montre le temps passé sur chaque tâche.** Il se trouve à côté de votre estimation, pour que vous voyiez où vous en êtes. Vous obtenez aussi un total pour aujourd’hui."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",

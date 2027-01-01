@@ -109,8 +109,8 @@
       "t": "Dernière mise à jour en décembre 2026. Nous avons comparé Brave 1.101.67 et Google Chrome 159.0.8154.113 sur Mac à partir de la documentation et des notes de version des navigateurs."
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "Nous avons essayé d’importer les favoris d’un profil Chrome de test sans déplacer tout le profil. Nos réponses sur la synchronisation entre appareils et le blocage des publicités proviennent de Brave. Nous avons lu une vidéo de test protégée dans Brave 1.101.68 sur Mac après avoir activé Widevine."
+      "h": "fed8b6b12245",
+      "t": "Nous avons essayé d’importer des favoris depuis un profil Chrome d’exemple sans déplacer tout le profil. Les trois favoris de test sont arrivés avec leurs dossiers. Sur nos deux pages d’exemple, Shields a signalé 5 éléments bloqués sur Harbor Ferries et 0 sur Larkhollow Journal. Nos réponses sur la synchronisation entre appareils et le blocage des publicités proviennent de Brave. Nous avons lu une vidéo de test protégée dans Brave 1.101.68 sur Mac après avoir activé Widevine."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "Le code de Brave les importe"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**Brave importe les favoris de Chrome.** Nos trois favoris de test sont arrivés avec leurs dossiers."
+      "h": "fee7003f1720",
+      "t": "**Nos favoris Chrome ont conservé leurs dossiers** quand nous les avons importés dans Brave."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "Peut-il bloquer les publicités sans configuration ?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**Il n’y a rien de plus à installer.** Brave indique que Shields bloque par défaut les publicités et traqueurs tiers. Sur nos deux pages d’exemple, le lion dans la barre d’adresse a signalé cinq éléments bloqués sur Harbor Ferries et aucun sur Larkhollow Journal."
+      "h": "7251b2b3d137",
+      "t": "**Il n’y a rien de plus à installer.** Brave indique que Shields bloque par défaut les publicités et traqueurs tiers. Cliquez sur le lion dans la barre d’adresse pour voir ce que Shields a bloqué sur cette page."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",
