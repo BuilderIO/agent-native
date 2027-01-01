@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** は、既存のプロジェクトを Agent-Native で開きます。一部の Microsoft 拡張機能は利用できないため、移行する前に Open VSX を確認してください。"
     },
     "rev:code-server:v.good[0]": {
-      "h": "da67e840fbf0",
-      "t": "**カスタムショートカットは再起動後も残りました。** セルフホストのcode-serverでは、コピーしたVS Codeの設定によりライトテーマ、相対行番号、折り返しも維持されました。"
+      "h": "8a104a8d95b7",
+      "t": "**VS Code の設定を持ち込めます。** セルフホストの code-server では、再起動後も私たちの設定がそのまま動作しました。ここでインストールするバージョンではこの移行を試していません。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "40c589c021fe",
-      "t": "ここでインストールするバージョンの機能を確認しました。テスト用に作成したsettings.jsonとkeybindings.jsonをMac上のセルフホストcode-server 4.150.0にコピーしました。サーバー再起動の前後でテーマ、相対行番号、折り返しを確認し、Alt+Shift+Uを実行して保存されたテキストを確認しました。ここでインストールするバージョンではこの移行を試していません。"
+      "h": "2f626dbb01ad",
+      "t": "ここでインストールするバージョンの機能を確認し、最も多くインストールされている VS Code 拡張機能 50 件について Open VSX も確認しました（36 件が掲載されていました）。テスト用に作成した settings.json と keybindings.json を Mac 上のセルフホスト code-server 4.150.0 にコピーしました。サーバー再起動の前後（および新しい Chrome プロファイル上）でライトテーマ、相対行番号、折り返しを確認し、Alt+Shift+U で選択テキストを大文字に変換して保存されたファイルを確認しました。ここでインストールするバージョンではこの移行を試していません。"
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,16 +157,16 @@
       "t": "コピーした設定が反映されました"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "586319cd0349",
-      "t": "**設定と1つのショートカットはセルフホストのcode-serverで動作しました。** セルフホストのブラウザタブは一部のショートカットを横取りすることがあります。"
+      "h": "f3aad4bc9026",
+      "t": "**VS Code の設定を持ち込めます。** セルフホストの code-server では、再起動後も私たちの設定がそのまま動作しました。ここでインストールするバージョンではこの移行を試していません。それでもブラウザータブが一部のショートカットを横取りすることがあります。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
-      "h": "afa18d17d255",
-      "t": "50 個中 36 個が掲載"
+      "h": "cd9254f5aa7e",
+      "t": "人気の多くが掲載"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "8863072ee258",
-      "t": "最も多くインストールされた VS Code 拡張機能 50 件のうち、Open VSX には 36 件が掲載されており、GitLens、Prettier、ESLint も含まれていました。**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft の C# および C++ ツールは欠けていました。**"
+      "h": "a56665447d83",
+      "t": "Open VSX には GitLens、Prettier、ESLint など人気の高い拡張機能の多くが掲載されていますが、**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft の C# および C++ ツールはありません。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -213,8 +213,8 @@
       "t": "VS Code のショートカットを引き継げる？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "2502e8705e12",
-      "t": "**Alt+Shift+Uで選択テキストが大文字になりました。** Mac上のセルフホストcode-server 4.150.0にカスタムショートカットをコピーしました。サーバーを再起動し、新しいChromeプロファイルでエディタを開いた後も再び動作しました。ただし、ファイルを閉じるつもりのショートカットをブラウザが横取りしてタブを閉じてしまうことはあります。"
+      "h": "e83a536a9f73",
+      "t": "**セルフホストの code-server ではコピーした VS Code の設定とカスタムショートカットを引き継ぐことができ、再起動後も維持されます。** ただし、ブラウザータブでは Chrome や Safari がショートカットを横取りし、ファイルを閉じるつもりでタブを閉じてしまうことがあります。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -703,18 +703,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "速度の評価方法"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "390,000件を置換"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "1,560,000行を並べ替え"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "10,000件を一括変更"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
