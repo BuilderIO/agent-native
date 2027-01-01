@@ -2054,7 +2054,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
-    loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    // oracle-change: The same two tests, with the reason they’re separate said first.
+    loom: "Loom’s speed grade here comes from recording against Clips. We compared Cap with Loom separately, because Cap saves to your computer and Loom uploads the video.",
     // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",

@@ -16,10 +16,10 @@ export const clips: AppGuide = {
     "Reviewed December 2026 · Beta · Based on documentation and public code",
   choice: "A free, open-source Loom alternative with share links",
   reason:
-    "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
+    "Agent-Native Clips is worth trying if you’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "**Agent-Native Clips** lets you record and trim screen videos for free. Check sharing before you send a link. By default, anyone with the link can watch.",
+      "**Agent-Native Clips** lets you record your screen and trim the video for free. Before you send a link, check who can open it. By default, **anyone with the link** can watch.",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -87,7 +87,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. We haven’t tried the Loom options above.",
+        "We haven’t tried any of these Loom imports. Clips did open the ordinary MP4 recordings we gave it.",
     },
     body: "**Clips can embed a Loom video without copying its MP4 into your storage.**",
     evidence: {

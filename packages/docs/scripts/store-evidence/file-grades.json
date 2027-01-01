@@ -53,7 +53,7 @@
         "passed": 6,
         "total": 12,
         "label": "PSDs with matching canvas size and average color",
-        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. Separately, GIMP 3.2.8 on a Mac opened all 12 PSD files we tried. Eight also kept a small edit after PSD export and reopening in GIMP. Our script couldn’t finish the edit on the other four, so we have no result for them. This doesn’t change the grade, and we haven’t tried the copies in Photoshop."
+        "detail": "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop."
       }
     }
   },
@@ -210,7 +210,7 @@
     },
     "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
     "notes": {
-      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade.",
+      "Agent-Native Clips": "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.",
       "Cap": "Cap 0.7.1 opened all 10 recordings on a Mac without a sign-in. Each kept its dimensions, and the duration and three frames matched within our tolerances. We also exported all 10 as local MP4s. Cap’s default settings resized every video, but the durations and sampled frames still passed. Export didn’t count toward the grade."
     }
   },
@@ -546,7 +546,7 @@
         "passed": 11,
         "total": 12,
         "label": "Illustrator files that opened",
-        "detail": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open."
+        "detail": "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open."
       }
     }
   },
@@ -667,7 +667,7 @@
       "RawTherapee": 9,
       "LightCraft": 8
     },
-    "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
+    "note": "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
     "notes": {
       "darktable": "All 10 RAW photos opened and exported cleanly.",
       "RawTherapee": "Exported all 10 RAW photos; one Sony image did not closely match its camera preview.",
