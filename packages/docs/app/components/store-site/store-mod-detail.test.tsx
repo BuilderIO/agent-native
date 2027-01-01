@@ -366,24 +366,16 @@ it.each(galleries)(
       </MemoryRouter>,
     );
 
-    expect(missingFiles([second.screenshot])).toEqual([]);
+    const frames = detail.action ? [second, detail.action] : [second];
+    expect(missingFiles(frames.map((frame) => frame.screenshot))).toEqual([]);
     const primary = screen.getByRole("button", { name: detail.alt });
-    const next = screen.getByRole("button", { name: second.alt });
-    fireEvent.click(next);
-    expect(next.getAttribute("aria-pressed")).toBe("true");
-    expect(
-      screen.getByRole("link", { name: second.alt }).getAttribute("href"),
-    ).toBe(second.screenshot);
-    if (detail.action) {
-      expect(missingFiles([detail.action.screenshot])).toEqual([]);
-      const action = screen.getByRole("button", { name: detail.action.alt });
-      fireEvent.click(action);
-      expect(action.getAttribute("aria-pressed")).toBe("true");
+    for (const frame of frames) {
+      const next = screen.getByRole("button", { name: frame.alt });
+      fireEvent.click(next);
+      expect(next.getAttribute("aria-pressed")).toBe("true");
       expect(
-        screen
-          .getByRole("link", { name: detail.action.alt })
-          .getAttribute("href"),
-      ).toBe(detail.action.screenshot);
+        screen.getByRole("link", { name: frame.alt }).getAttribute("href"),
+      ).toBe(frame.screenshot);
     }
     fireEvent.click(primary);
     expect(primary.getAttribute("aria-pressed")).toBe("true");
