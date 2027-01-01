@@ -9,8 +9,8 @@
       "t": "需要會議排程與快速步驟功能請保留 **Outlook**。\n管理多個帳號可用 **Thunderbird**。\n等 IT 核准存取權限並測試寄信無誤後，可試試介面熟悉的 **MailCraft**。"
     },
     "alt:outlook:overview": {
-      "h": "14a1bc71fb17",
-      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面。Agent-Native 中的版本拒絕了我們的測試 .pst 封存檔。"
+      "h": "0916b8af936b",
+      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面。您在此安裝的版本拒絕了我們的範例 .pst 封存檔。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -145,8 +145,8 @@
       "t": "Thunderbird 的 Microsoft 365 帳戶設定"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "d6cc6cbf9cca",
-      "t": "MailCraft 是一款免費的開源郵件和行事曆應用程式。你可以在 Apps & Mods 中探索其經典 Outlook 版面配置。在 Mac 上，Get 會建立 Mac 版。\n\n如要連接你自己的信箱，請從 MailCraft 下載桌面應用程式並自行檢查；我們尚未在 Mac 版中測試真實帳號。"
+      "h": "cc9fcfc0b93d",
+      "t": "MailCraft 是一款免費的開源郵件和行事曆應用程式。你可以在 Apps & Mods 中探索其經典 Outlook 版面配置。在 Mac 上，安裝程式會建立 Mac 版。\n\n如要連接你自己的信箱，請從 MailCraft 下載桌面應用程式並自行檢查。我們尚未在 Mac 版中測試真實帳號。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -157,8 +157,8 @@
       "t": "MailCraft 的匯入視窗，選項是舊 Outlook 檔案內容要去哪裡"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "776d60c2a241",
-      "t": "匯入視窗拒絕了我們的合成 .pst 檔案。"
+      "h": "c1985f7b5895",
+      "t": "匯入視窗拒絕了我們的範例 .pst 檔案。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -192,17 +192,13 @@
       "h": "6f341c10bade",
       "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
     },
-    "alt:outlook:app:mailcraft.rev.good[2]": {
-      "h": "6f341c10bade",
-      "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
-    },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
       "h": "c8847e4ad9b6",
       "t": "**它還很新。**MailCraft 最早於 2026 年 10 月推出。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "44fcf9429045",
-      "t": "**請保留原本的 Outlook 封存檔。**Agent-Native 中的 MailCraft 0.19.0 在 Mac 上拒絕了我們測試用的 .pst 檔。獨立的命令列工具在較早前的測試中成功匯入了郵件。"
+      "h": "7097346468f6",
+      "t": "**請保留原本的 Outlook 封存檔。** 您在此安裝的 MailCraft 版本在 Mac 上拒絕了我們的範例 .pst 檔，不過其獨立的命令列工具在較早的檢查中匯入了郵件。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "d99ad76daa3e",
@@ -257,8 +253,8 @@
       "t": "MailCraft 在離開辦公桌時能用得如何？"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "62b1c239351c",
-      "t": "**提醒功能不如 Outlook 完整。** MailCraft 有一款僅支援 Microsoft 帳戶的 Android 應用程式，但沒有 iPhone 版，您得改用內建的 Mail 應用程式；在電腦上，只有 MailCraft 執行時才會顯示會議提醒（有一項設定可讓它在背景持續執行），因此若不能錯過會議，請盡可能保留手機行事曆提醒。"
+      "h": "eb5702ee4fa8",
+      "t": "**提醒功能不如 Outlook 完整。** MailCraft 有一款僅支援 Microsoft 帳戶的 Android 應用程式，但沒有 iPhone 版，您得改用內建的 Mail 應用程式。在電腦上，只有 MailCraft 執行時才會顯示會議提醒（有一項設定可讓它在背景持續執行），因此若不能錯過會議，請保留手機行事曆提醒。"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -289,8 +285,8 @@
       "t": "**Thunderbird 需要 Windows 上的 Outlook。透過 Agent-Native 安裝的 MailCraft 拒絕了我們的 .pst 檔案。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0705d829823d",
-      "t": "透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
+      "h": "5a6101c14413",
+      "t": "透過 Agent-Native 安裝的 MailCraft 在 Mac 上拒絕了我們的範例 .pst 檔案，而其獨立的命令列工具在較早的檢查中匯入了郵件。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -333,8 +329,8 @@
       "t": "Outlook 圖片：我們已從範例收件匣中移除電子郵件地址與頭像。"
     },
     "alt:outlook:cred[1].text": {
-      "h": "0f2cf04c5929",
-      "t": "MailCraft 圖片：匯入視窗拒絕了我們的測試 .pst 檔案。"
+      "h": "da27e1c86732",
+      "t": "MailCraft 圖片：匯入視窗拒絕了我們的範例 .pst 檔案。"
     },
     "orig:outlook:win.alt": {
       "h": "22cbbb62a7c9",
@@ -409,8 +405,8 @@
       "t": "在 Mac 上，Outlook 可讓您選擇時間，將郵件移回收件匣。MailCraft 目前沒有延後處理按鈕，但您可以為郵件設定提醒。我們在 Thunderbird 中找不到郵件延後處理功能。您可以將郵件封存，或保留為未讀。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8b78d209106a",
-      "t": "Outlook for Mac 將此功能稱為 Schedule Send。MailCraft 會將郵件保留在你的電腦上，直到排定的寄送時間為止。如果到期時應用程式已關閉，郵件會延遲寄出，直到你下次開啟 MailCraft 為止。Thunderbird 的 Send Later 會儲存郵件以便之後寄送，而不是立即寄出。我們在這裡的瀏覽器版中沒有找到選擇寄送時間的選項。"
+      "h": "85ea2e968b11",
+      "t": "Outlook for Mac 將此功能稱為 Schedule Send。MailCraft 會將郵件保留在你的電腦上，直到排定的寄送時間為止。如果到期時應用程式已關閉，郵件會延遲寄出，直到你下次開啟 MailCraft 為止。Thunderbird 的 Send Later 會儲存郵件以便之後寄送，而不是立即寄出。我們在內建應用程式中沒有找到選擇寄送時間的選項。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -433,8 +429,8 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面應用程式可簽署和加密郵件，但目前還不能開啟或儲存加密郵件中的附件。Thunderbird 可簽署和加密郵件，但您必須先設定自己的金鑰或憑證。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "ba2e8252570d",
-      "t": "Outlook for Mac 可以匯入 Windows .pst 封存檔案。透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。Thunderbird 需要同一台 Windows 電腦上的 Outlook。"
+      "h": "fd730be4cb84",
+      "t": "Outlook for Mac 可以匯入 Windows .pst 封存檔案。透過 Agent-Native 安裝的 MailCraft 在 Mac 上拒絕了我們的範例 .pst 檔案，而其獨立的命令列工具在較早的檢查中匯入了郵件。Thunderbird 需要同一台 Windows 電腦上的 Outlook。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -561,8 +557,8 @@
       "t": "Agent-Native 版本的 MailCraft 能搭配我的電子郵件使用嗎？"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "4108cf6a0478",
-      "t": "**它會開啟範例郵件，並且可以讀取你儲存在這台電腦上的郵件。** 你可以在這裡匯入本機的 .eml 或 .mbox 檔案來閱讀。它無法連接即時收件匣、寄送或接收郵件，也無法開啟 .pst 檔案。在 Mac 上，Get 改為建立 Mac 版；我們尚未在其中測試真實帳號，因此若要使用即時帳號，請自行檢查免費的桌面應用程式。"
+      "h": "759f518a075b",
+      "t": "**它會開啟範例郵件，並且可以讀取你儲存在這台電腦上的郵件。** 你可以在這裡匯入本機的 .eml 或 .mbox 檔案來閱讀。它無法連接即時收件匣、寄送或接收郵件，也無法開啟 .pst 檔案。在 Mac 上，安裝程式會改為建立 Mac 版。我們尚未在其中測試真實帳號，因此若要使用即時帳號，請自行檢查免費的桌面應用程式。"
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

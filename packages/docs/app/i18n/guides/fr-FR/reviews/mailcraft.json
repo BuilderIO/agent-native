@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite à Microsoft Outlook pour les e-mails et les calendriers"
     },
     "rev:mailcraft:reason": {
-      "h": "27c5e2c559e2",
-      "t": "MailCraft associe la disposition à trois volets d’Outlook classique à une recherche locale rapide, des règles de boîte de réception et des vues calendrier. La version qu’Agent-Native installe a rejeté notre archive .pst de test. **Votre employeur peut bloquer la connexion.** La connexion, l’envoi et les invitations à des réunions restent à vérifier sur un vrai compte professionnel."
+      "h": "baef8c3fe87f",
+      "t": "MailCraft associe la disposition à trois volets d’Outlook classique à une recherche locale rapide, des règles de boîte de réception et des vues calendrier. La version que vous installez ici a rejeté notre archive .pst d’exemple. **Votre employeur peut bloquer la connexion.** La connexion, l’envoi et les invitations à des réunions restent à vérifier sur un vrai compte professionnel."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -61,16 +61,16 @@
       "t": "**Espace de travail familier d'Outlook classique.** Les dossiers, la liste des messages et le volet de lecture se trouvent côte à côte, vous pouvez réduire le ruban à une ligne, et Calendar, Contacts et Tasks vivent dans la même fenêtre."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "49c6470d8aa1",
-      "t": "**Recherche locale rapide.** L’application de bureau de MailCraft a trié et parcouru 100 000 messages fictifs en moins d’une seconde sous Linux."
+      "h": "ecf8d560aae6",
+      "t": "**Recherche locale rapide.** Sous Linux, l’application de bureau de MailCraft a trié et parcouru un grand dossier local en moins d’une seconde."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Planification de réunions pour les comptes de travail Microsoft 365.** Son application de bureau vérifie les disponibilités des collègues, envoie des invitations avec des liens Teams, suit les réponses et suggère un autre horaire, même si vous ne pouvez pas réserver une salle."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "eecec752a817",
-      "t": "**Hors Mac, Get ouvre une boîte de réception dans le navigateur sans courrier réel.** Sur un Mac, il compile l’application Mac, dans laquelle nous n’avons pas testé de compte réel."
+      "h": "1e09217f0240",
+      "t": "**Hors Mac, la version que vous installez ici ouvre une boîte de réception dans le navigateur sans courrier réel.** Sur un Mac, elle compile l’application Mac, dans laquelle nous n’avons pas testé de compte réel."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "c8847e4ad9b6",
@@ -141,16 +141,16 @@
       "t": "Copie locale (limite de 32 Mo)"
     },
     "rev:mailcraft:compat.table.row[1].c[1]": {
-      "h": "c233e53c4f40",
-      "t": "Les utilisateurs actuels du navigateur conservent leur boîte aux lettres navigateur et ses mods tels quels. Après avoir enregistré les brouillons ouverts et quitté l'édition Mac, **Bring my mail** copie votre boîte aux lettres navigateur enregistrée (y compris les brouillons enregistrés) dans l'édition Mac, jusqu'à 32 Mo par boîte aux lettres ; les copies natives précédentes restent commutables."
+      "h": "48ffaa6a2d0d",
+      "t": "Les utilisateurs actuels du navigateur conservent leur boîte aux lettres navigateur et ses mods tels quels. Après avoir enregistré les brouillons ouverts et quitté l’édition Mac, **Bring my mail** copie votre boîte aux lettres navigateur enregistrée (y compris les brouillons enregistrés) dans l’édition Mac, jusqu’à 32 Mo par boîte aux lettres. Les copies natives précédentes restent commutables."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
       "h": "3f304f2501a5",
       "t": "L’import a rejeté notre fichier"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "e4b60d20bd3f",
-      "t": "MailCraft 0.19.0 installé via Agent-Native a rejeté notre .pst synthétique sur un Mac. L’outil distinct en ligne de commande a importé le courrier lors d’un test précédent. MailCraft ne peut pas réenregistrer un .pst."
+      "h": "c051611ed376",
+      "t": "MailCraft installé via Agent-Native a rejeté notre .pst d’exemple sur un Mac, tandis que son outil distinct en ligne de commande a importé le courrier lors d’une vérification précédente. MailCraft ne peut pas réenregistrer un .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "Puis-je ouvrir une ancienne archive Outlook dans MailCraft ?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "97e63d7d0440",
-      "t": "**Gardez Outlook pour votre archive.** MailCraft 0.19.0 installé via Agent-Native a rejeté notre .pst synthétique sur un Mac. L’outil distinct en ligne de commande a importé le courrier lors d’un test précédent. Agent-Native n’installe pas cet outil. MailCraft indique ne pas pouvoir ouvrir les fichiers .ost ni enregistrer un nouveau .pst."
+      "h": "afb3778a50bc",
+      "t": "**Gardez Outlook pour votre archive.** MailCraft installé via Agent-Native a rejeté notre .pst d’exemple sur un Mac, tandis que son outil distinct en ligne de commande a importé le courrier lors d’une vérification précédente. Agent-Native n’installe pas cet outil. MailCraft indique ne pas pouvoir ouvrir les fichiers .ost ni enregistrer un nouveau .pst."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -181,8 +181,8 @@
       "t": "**Utilisez un compte professionnel Microsoft 365 pour les invitations et les liens Teams.** MailCraft indique que son application de bureau peut vérifier quand vos collègues sont disponibles et suivre leurs réponses."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3ab64d87151d",
-      "t": "Nous pouvions remplir les détails de la réunion et ajouter des participants sans nous connecter. Nous avons fermé le brouillon sans l'envoyer. MailCraft indique qu'il demande confirmation avant d'envoyer des mises à jour ou des annulations."
+      "h": "fd1b671be470",
+      "t": "Vous pouvez remplir les détails de la réunion et ajouter des participants dans un brouillon local, même si nous n’avons pas envoyé d’invitation réelle. MailCraft indique qu’il demande confirmation avant d’envoyer des mises à jour ou des annulations."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -193,7 +193,7 @@
       "t": "MailCraft est-il vraiment gratuit ?"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "0eaa32169dd4",
+      "h": "679d2819bee8",
       "t": "**Oui, l’application est gratuite pour tous et repose sur du code public sous licence MIT et Apache 2.0 que vous pouvez utiliser ou modifier.** MailCraft for Business propose un déploiement, une assistance et des fonctionnalités payants. Si vous payez déjà votre boîte de messagerie, ces frais restent à votre charge."
     },
     "rev:mailcraft:qa[0][2]": {
@@ -229,8 +229,8 @@
       "t": "Existe-t-il une application MailCraft pour mon téléphone ?"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "e993e775728d",
-      "t": "**Uniquement sur Android, et seulement avec des comptes Microsoft.** Sur iPhone ou avec Gmail, continuez d’utiliser votre application de messagerie actuelle. Les messages lus et supprimés devraient rester synchronisés via la boîte de réception partagée."
+      "h": "5d565c0ca277",
+      "t": "**Uniquement sur Android, et seulement avec des comptes Microsoft.** Sur iPhone ou avec Gmail, continuez d’utiliser votre application de messagerie actuelle. Les messages lus et supprimés devraient rester synchronisés via la boîte aux lettres partagée."
     },
     "rev:mailcraft:qa[3][2]": {
       "h": "176d1e0b20f8",
@@ -253,7 +253,7 @@
       "t": "Les modules complémentaires Outlook fonctionnent-ils dans MailCraft ?"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "594c84663a4b",
+      "h": "37ba201f94cf",
       "t": "**Non.** Si votre entreprise dépend d’un complément, par exemple un bouton pour signaler les courriels suspects, cela peut suffire à vous faire garder Outlook. Un responsable informatique l’a cité comme raison de ne pas changer."
     },
     "rev:mailcraft:qa[5][2]": {
@@ -397,8 +397,8 @@
       "t": "Outlook pour Mac prend en charge S/MIME avec un certificat. L’application de bureau MailCraft peut signer et chiffrer les e-mails, mais vous ne pouvez pas encore ouvrir ni enregistrer les fichiers joints à un message chiffré."
     },
     "rev:mailcraft:note:pst": {
-      "h": "4025631b3002",
-      "t": "Outlook pour Mac propose une commande d’import pour les archives .pst Windows. MailCraft 0.19.0 installé via Agent-Native a rejeté notre .pst synthétique sur un Mac. L’outil distinct en ligne de commande a importé le courrier lors d’un test précédent."
+      "h": "70902f0e1d04",
+      "t": "Outlook pour Mac propose une commande d’import pour les archives .pst Windows. MailCraft installé via Agent-Native a rejeté notre .pst d’exemple sur un Mac, tandis que son outil distinct en ligne de commande a importé le courrier lors d’une vérification précédente."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -465,8 +465,8 @@
       "t": "Ruban réduit"
     },
     "rev:mailcraft:v.bad[4]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Silencieux lorsqu'il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n'apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s'il ne tourne pas, et il n'y a pas d'application iPhone ; Android ne prend que les comptes Microsoft."
+      "h": "8bf2c6e7e9e5",
+      "t": "**Silencieux lorsqu’il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n’apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s’il ne tourne pas, et il n’y a pas d’application iPhone. Android ne prend que les comptes Microsoft."
     }
   }
 }

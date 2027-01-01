@@ -213,7 +213,7 @@
       "t": "¿Puedo cortar su acceso a mi Gmail más adelante?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
+      "h": "b686e5b1210c",
       "t": "Sí. Abra su Cuenta de Google, búsquela en las aplicaciones vinculadas y quite el acceso para impedir que lea su correo. Solicite también que se eliminen los datos almacenados, tal como se describe en la política de privacidad."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
@@ -473,7 +473,7 @@
       "t": "Thunderbird con una carpeta inventada llamada Orders. Order ya está en Quick Filter y hay 24 mensajes seleccionados. Tag 1 Important tiñe de rojo las filas seleccionadas, y luego Remove All Tags borra todas las etiquetas de la selección y restaura las filas azules."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
+      "h": "8fd1db98330d",
       "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     },
     "orig:gmail:win.alt": {

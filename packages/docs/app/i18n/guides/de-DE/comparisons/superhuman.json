@@ -517,7 +517,7 @@
       "t": "Können Sie den Zugriff auf Gmail später sperren?"
     },
     "alt:superhuman:app:mail.rev.qa[2].a": {
-      "h": "6c1883b90430",
+      "h": "a365b7356687",
       "t": "**Ja, aber dadurch wird nichts gelöscht.** Öffnen Sie Ihr Google-Konto, suchen Sie die App unter den verknüpften Apps und entziehen Sie ihr den Zugriff, damit sie Ihre E-Mails nicht mehr lesen kann. Gespeicherte Daten bleiben bestehen, bis Sie ihre Löschung beantragen, wie in der Datenschutzerklärung beschrieben."
     },
     "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
@@ -553,8 +553,8 @@
       "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
     },
     "alt:superhuman:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
+      "h": "8fd1db98330d",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners, ohne echte Nachrichten."
     },
     "orig:superhuman:perf.summary": {
       "h": "f21b9b208a40",

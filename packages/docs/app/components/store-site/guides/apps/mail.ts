@@ -20,7 +20,7 @@ export const mail: AppGuide = {
     good: [
       "**Move through mail from the keyboard.** Step through threads with j and k or arrow keys, mark done or snooze in one keypress, and reply inline beside the conversation.",
       "**Shape your own inbox splits and rules.** Keep your Gmail labels, add custom tabs with Add Split, and write plain-language rules that label, archive, star or trash incoming mail.",
-      "**One search covers your connected inboxes.** We saw results from both accounts on a local test server.",
+      "**Search with Gmail filters and save searches.** Narrow the account you’re viewing with filters like from: and is:unread, and save searches you repeat.",
     ],
     bad: [
       "**Gmail accounts only.** It doesn’t connect to Outlook, iCloud or Yahoo mail.",
@@ -51,7 +51,7 @@ export const mail: AppGuide = {
   ],
   hideOriginalGallery: true,
   headline: "What does Agent-Native Mail look like?",
-  body: "**It feels like a quieter Gmail: one line per conversation, your existing Gmail labels, and custom tabs you create with Add Split.**\n\nWe wrote the workshop agenda in the web app and left it unsent. The High, Medium and Low groups in the opening picture come from the Priority Inbox mod. The reply box in the second gallery picture comes from Docked Compose.",
+  body: "**It feels like a quieter Gmail: one line per conversation, your existing Gmail labels, and custom tabs you create with Add Split.**\n\nThe High, Medium and Low groups in the opening picture come from the optional Priority Inbox mod. The reply box in the second gallery picture comes from the optional Docked Compose mod.",
   result:
     "**Everyday triage stays on the keyboard.** Move with j and k, press E to mark done or H to set a reminder, and open Mail Commands with ⌘K without turning on Gmail’s hidden shortcut settings.",
   snag: "**Agent-Native Mail is still in alpha and won’t open without a connection.** Phone alerts still come from Gmail, and an employer or school can block outside apps.",
@@ -121,7 +121,7 @@ export const mail: AppGuide = {
     snooze: "Agent-Native Mail snoozes a message until a time you pick.",
     "send-later": "Agent-Native Mail sends later at a time you pick.",
     offline:
-      "Gmail works offline in Chrome once you turn it on. With Agent-Native Mail already open, we read downloaded mail and marked a message done offline, and the change synced when we reconnected. It wouldn’t open from scratch offline.",
+      "Gmail works offline in Chrome once you turn it on. Agent-Native Mail won’t open from scratch offline, though a tab you already opened can read downloaded mail and sync changes when you reconnect.",
     summaries:
       "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask.",
     shortcuts:
@@ -137,7 +137,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Not in one search.** Mail searches the account you’re viewing, and you switch accounts to search another. You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected.",
+      body: "**Not in one search.** Mail searches the account you’re viewing, and you switch accounts to search another. You can narrow the results with Gmail filters like from: and is:unread.",
       images: [],
     },
     {
@@ -181,7 +181,7 @@ export const mail: AppGuide = {
     ],
     [
       "What can Agent-Native Mail read and keep?",
-      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t specify which edition it means; the data isn’t sold, used for ads or used to train general AI models, and Mail also looks up your contacts.\n\nGoogle data can be shared with companies that help run the service, and deleted information may stay in backups for a while.",
+      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t specify which edition it means. The data isn’t sold, used for ads or used to train general AI models, and Mail also looks up your contacts.\n\nGoogle data can be shared with companies that help run the service, and deleted information may stay in backups for a while.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
@@ -215,7 +215,7 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We checked the product listing, screenshots and the hosted app on December 30, 2026. Our own app’s source links open the hosted app, which asks you to sign in, or a screenshot of it from December 30, 2026. We didn’t test the pictured mods.",
+      "We checked the product listing, screenshots and the hosted app on December 30, 2026. Our own app’s source links open the hosted app, which asks you to sign in, or a screenshot of it from December 30, 2026. We wrote an unsent workshop agenda draft in the web app, and a subject search found the right conversation in the one mailbox we connected. With Agent-Native Mail already open, we read downloaded mail and marked a message done offline, and the change synced when we reconnected. We didn’t test the pictured mods.",
     ],
     [
       "The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over.",

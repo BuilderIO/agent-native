@@ -153,8 +153,8 @@
       "t": "تطبيق لسطح المكتب مع عارض للفروق"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
-      "t": "يقدّم OpenCode تطبيقًا لسطح المكتب يعمل على أنظمة متعددة ويتضمن لوحة Review. تظل واجهة Pi CLI في الطرفية، وتفتح [إضافة pi-review-loop](https://github.com/earendil-works/pi-review-loop) الرسمية من Earendil نافذة أصلية لمراجعة الفروق باستخدام ⁦/diff-review⁩. ويتوفر أيضًا [Pi Roam](https://pi.dev/roam) بإصدار ألفا لسطح مكتب macOS والمتصفح، مع لوحة لعرض الفروق."
+      "h": "cf60b7894353",
+      "t": "يقدّم OpenCode تطبيقًا لسطح المكتب يعمل على أنظمة متعددة ويتضمن لوحة Review مدمجة. وتبقى واجهة Pi CLI في الطرفية، بينما تفتح [إضافة pi-review-loop](https://github.com/earendil-works/pi-review-loop) الرسمية من Earendil نافذة أصلية لمراجعة الفروق عبر /diff-review. كما أن [Pi Roam](https://pi.dev/roam) تطبيق ألفا لسطح مكتب macOS والمتصفح يتضمن جزءًا لعرض الفروق."
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {
       "h": "9e1112824591",

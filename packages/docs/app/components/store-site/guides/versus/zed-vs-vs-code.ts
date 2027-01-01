@@ -213,7 +213,7 @@ export const zedVsVsCode: VersusGuide = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified"],
-        note: "Both run Claude Code, Codex, Copilot, OpenCode or local models through Ollama without an extra editor fee. Zed integrates external agents in its Agent Panel via ACP; VS Code runs them via extensions or integrated terminals.",
+        note: "Both run Claude Code, Codex, Copilot, OpenCode or local models through Ollama without an extra editor fee. Zed integrates external agents in its Agent Panel via ACP. VS Code runs them via extensions or integrated terminals.",
         sources: [
           zedDocs + "ai/external-agents",
           vscodeDocs + "agents/run/agent-harnesses",
@@ -280,7 +280,7 @@ export const zedVsVsCode: VersusGuide = {
   },
   performance: {
     summary:
-      "**Zed finished all three large-file edits far faster than VS Code.** Sorting and saving 800,000 lines took about 0.24 seconds in Zed compared with about 2.39 seconds in VS Code. These timings cover large single-file transforms only, not startup, typing or AI speed.",
+      "**Zed finished large-file edits far faster than VS Code.** These timings cover large single-file transforms only, not startup, typing or AI speed.",
     text: {
       scope:
         "Large-file edits on signed-out desktop builds (three rounds per job, alternating order).",

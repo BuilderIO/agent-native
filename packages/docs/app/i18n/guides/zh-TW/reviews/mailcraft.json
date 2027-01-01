@@ -13,8 +13,8 @@
       "t": "免費的 Microsoft Outlook 替代方案，適合電子郵件與日曆"
     },
     "rev:mailcraft:reason": {
-      "h": "27c5e2c559e2",
-      "t": "MailCraft 結合傳統 Outlook 的三欄版面、快速本機搜尋、收件匣規則與行事曆檢視。Agent-Native 所安裝的版本拒絕了我們的測試 .pst 封存檔。**您的雇主可能會封鎖登入。** 在真實工作帳戶上的登入、傳送與會議邀請仍未驗證。"
+      "h": "baef8c3fe87f",
+      "t": "MailCraft 結合傳統 Outlook 的三欄版面、快速本機搜尋、收件匣規則與行事曆檢視。您在此安裝的版本拒絕了我們的範例 .pst 封存檔。**您的雇主可能會封鎖登入。** 在真實工作帳戶上的登入、傳送與會議邀請仍未驗證。"
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -61,16 +61,16 @@
       "t": "**熟悉的經典 Outlook 工作區。** 資料夾、訊息清單和閱覽窗格並排，你可以把功能區縮小成一列，Calendar、Contacts 和 Tasks 也住在同一個視窗裡。"
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "49c6470d8aa1",
-      "t": "**快速本機搜尋。** MailCraft 桌面應用程式在 Linux 上不到一秒就完成了 10 萬封虛構郵件的排序與搜尋。"
+      "h": "ecf8d560aae6",
+      "t": "**快速本機搜尋。** 在 Linux 上，MailCraft 桌面應用程式不到一秒就完成了大型本機資料夾的排序與搜尋。"
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**適用於 Microsoft 365 工作帳號的會議排程。** 它的桌面應用程式會檢查同事的空閒時間、寄出附 Teams 連結的邀請、追蹤回覆，並建議另一個時間，不過你無法預訂會議室。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "eecec752a817",
-      "t": "**在 Mac 之外，Get 會開啟一個沒有即時郵件的瀏覽器收件匣。**在 Mac 上，它會建置 Mac 應用程式，但我們尚未在其中測試即時帳戶。"
+      "h": "1e09217f0240",
+      "t": "**在 Mac 之外，您在此安裝的版本會開啟一個沒有即時郵件的瀏覽器收件匣。** 在 Mac 上，它會建置 Mac 應用程式，但我們尚未在其中測試即時帳戶。"
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "c8847e4ad9b6",
@@ -141,16 +141,16 @@
       "t": "本機副本（32 MB 上限）"
     },
     "rev:mailcraft:compat.table.row[1].c[1]": {
-      "h": "c233e53c4f40",
-      "t": "現有的瀏覽器版使用者會保留他們的瀏覽器信箱和模組原樣不動。儲存開啟中的草稿並結束 Mac 版之後，**Bring my mail** 會把你已儲存的瀏覽器信箱（包括已儲存的草稿）複製到 Mac 版，每個信箱上限 32 MB；先前的原生副本仍可切換。"
+      "h": "48ffaa6a2d0d",
+      "t": "現有的瀏覽器版使用者會保留他們的瀏覽器信箱和模組原樣不動。儲存開啟中的草稿並結束 Mac 版之後，**Bring my mail** 會把你已儲存的瀏覽器信箱（包括已儲存的草稿）複製到 Mac 版，每個信箱上限 32 MB。先前的原生副本仍可切換。"
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
       "h": "3f304f2501a5",
       "t": "匯入功能拒絕了我們的檔案"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "e4b60d20bd3f",
-      "t": "透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。MailCraft 無法再存回 .pst。"
+      "h": "c051611ed376",
+      "t": "透過 Agent-Native 安裝的 MailCraft 在 Mac 上拒絕了我們的範例 .pst 檔案，而其獨立的命令列工具在較早的檢查中匯入了郵件。MailCraft 無法再存回 .pst。"
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "我能在 MailCraft 中開啟舊的 Outlook 封存檔嗎？"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "97e63d7d0440",
-      "t": "**保留 Outlook 以處理您的封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。Agent-Native 不會安裝該工具。MailCraft 表示它無法開啟 .ost 檔案，也無法儲存新的 .pst。"
+      "h": "afb3778a50bc",
+      "t": "**保留 Outlook 以處理您的封存檔。** 透過 Agent-Native 安裝的 MailCraft 在 Mac 上拒絕了我們的範例 .pst 檔案，而其獨立的命令列工具在較早的檢查中匯入了郵件。Agent-Native 不會安裝該工具。MailCraft 表示它無法開啟 .ost 檔案，也無法儲存新的 .pst。"
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -181,8 +181,8 @@
       "t": "**請使用 Microsoft 365 工作帳號來處理邀請和 Teams 連結。** MailCraft 表示，其桌面應用程式可以確認同事何時有空，並追蹤他們的回覆。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3ab64d87151d",
-      "t": "我們不需登入也能填寫會議詳細資訊並加入參加者。我們關閉了草稿，沒有將它寄出。MailCraft 表示，寄出更新或取消通知前會先詢問。"
+      "h": "fd1b671be470",
+      "t": "您可以在本機草稿中填寫會議詳細資訊並加入參加者，不過我們沒有寄出即時邀請。MailCraft 表示，寄出更新或取消通知前會先詢問。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -193,8 +193,8 @@
       "t": "MailCraft 真的免費嗎？"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "0eaa32169dd4",
-      "t": "**是，這款應用程式對所有人免費，採用公開的 MIT 和 Apache 2.0 授權程式碼，您可以使用或修改。**MailCraft for Business 提供付費部署、支援和功能；如果您目前有支付信箱費用，仍需繼續付費。"
+      "h": "679d2819bee8",
+      "t": "**是，這款應用程式對所有人免費，採用公開的 MIT 和 Apache 2.0 授權程式碼，您可以使用或修改。** MailCraft for Business 提供付費部署、支援和功能。如果您目前有支付信箱費用，仍需繼續付費。"
     },
     "rev:mailcraft:qa[0][2]": {
       "h": "4e48f7272230",
@@ -229,8 +229,8 @@
       "t": "有 MailCraft 手機應用程式嗎？"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "e993e775728d",
-      "t": "**僅限 Android，而且只支援 Microsoft 帳戶。**如果您使用 iPhone 或 Gmail，請繼續使用現有的郵件應用程式；透過共用信箱，已讀和已刪除的郵件應該仍會保持一致。"
+      "h": "5d565c0ca277",
+      "t": "**僅限 Android，而且只支援 Microsoft 帳戶。** 如果您使用 iPhone 或 Gmail，請繼續使用現有的郵件應用程式。透過共用信箱讀取或刪除的郵件應該仍會保持一致。"
     },
     "rev:mailcraft:qa[3][2]": {
       "h": "176d1e0b20f8",
@@ -253,8 +253,8 @@
       "t": "Outlook 增益集能在 MailCraft 使用嗎？"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "594c84663a4b",
-      "t": "**不會。**如果公司仰賴某個增益集，例如用來回報可疑郵件的按鈕，光是這點就可能讓您繼續使用 Outlook；一位 IT 經理就提到，這是他們不切換的原因之一。"
+      "h": "37ba201f94cf",
+      "t": "**不會。** 如果公司仰賴某個增益集，例如用來回報可疑郵件的按鈕，光是這點就可能讓您繼續使用 Outlook。一位 IT 經理就提到，這是他們不切換的原因之一。"
     },
     "rev:mailcraft:qa[5][2]": {
       "h": "8be2055b2fd8",
@@ -397,8 +397,8 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面版可以簽署和加密郵件，但目前還無法開啟或儲存加密郵件中的附件。"
     },
     "rev:mailcraft:note:pst": {
-      "h": "4025631b3002",
-      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
+      "h": "70902f0e1d04",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。透過 Agent-Native 安裝的 MailCraft 在 Mac 上拒絕了我們的範例 .pst 檔案，而其獨立的命令列工具在較早的檢查中匯入了郵件。"
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -465,8 +465,8 @@
       "t": "收合的功能區"
     },
     "rev:mailcraft:v.bad[4]": {
-      "h": "6663c1cbe7c0",
-      "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式；Android 只支援 Microsoft 帳號。"
+      "h": "8bf2c6e7e9e5",
+      "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式。Android 只支援 Microsoft 帳號。"
     }
   }
 }

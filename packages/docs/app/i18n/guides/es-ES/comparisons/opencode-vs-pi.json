@@ -153,7 +153,7 @@
       "t": "Aplicación de escritorio con visor de diferencias"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
+      "h": "cf60b7894353",
       "t": "OpenCode ofrece una aplicación de escritorio multiplataforma con el panel Review integrado. La CLI de Pi funciona en el terminal y la [extensión pi-review-loop](https://github.com/earendil-works/pi-review-loop) de Earendil abre una ventana nativa para revisar diferencias con /diff-review. También está [Pi Roam](https://pi.dev/roam), una aplicación en fase alfa para el escritorio de macOS y el navegador con un panel de diferencias."
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {

@@ -517,8 +517,8 @@
       "t": "之後可以撤銷它存取 Gmail 的權限嗎？"
     },
     "alt:superhuman:app:mail.rev.qa[2].a": {
-      "h": "6c1883b90430",
-      "t": "**可以，但這樣做本身不會刪除任何資料。** 開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取郵件；如隱私權政策所述，已儲存的資料會保留，直到您要求刪除。"
+      "h": "a365b7356687",
+      "t": "**可以，但這樣做本身不會刪除任何資料。** 開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取郵件。如隱私權政策所述，已儲存的資料會保留，直到您要求刪除。"
     },
     "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -553,7 +553,7 @@
       "t": "Thunderbird 開啟了一個虛構的 Orders 資料夾。Quick Filter 中已套用 Order，並選取了 24 封郵件。Tag 1 Important 會將選取的列標示為紅色，接著 Remove All Tags 會清除選取範圍上的所有標籤，並恢復藍色列。"
     },
     "alt:superhuman:cred[1].text": {
-      "h": "661dff04b06f",
+      "h": "8fd1db98330d",
       "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
     },
     "orig:superhuman:perf.summary": {

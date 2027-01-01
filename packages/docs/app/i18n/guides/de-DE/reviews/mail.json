@@ -21,8 +21,8 @@
       "t": "Wie sieht Agent-Native Mail aus?"
     },
     "rev:mail:body": {
-      "h": "9795728350d2",
-      "t": "**Es fühlt sich an wie ein ruhigeres Gmail: eine Zeile pro Unterhaltung, deine vorhandenen Gmail-Labels und eigene Tabs, die du mit Add Split erstellst.**\n\nWir haben die Workshop-Agenda in der Web-App geschrieben und nicht gesendet. Die Gruppen High, Medium und Low im Eröffnungsbild stammen von der Priority Inbox-Mod. Das Antwortfeld im zweiten Galeriebild stammt von Docked Compose."
+      "h": "f101750a4525",
+      "t": "**Es fühlt sich an wie ein ruhigeres Gmail: eine Zeile pro Unterhaltung, deine vorhandenen Gmail-Labels und eigene Tabs, die du mit Add Split erstellst.**\n\nDie Gruppen High, Medium und Low im Eröffnungsbild stammen von der optionalen Priority Inbox-Mod. Das Antwortfeld im zweiten Galeriebild stammt von der optionalen Docked Compose-Mod."
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -89,8 +89,8 @@
       "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Ausrollung abgeschlossen war."
     },
     "rev:mail:method[1][0]": {
-      "h": "7df7e4428b8a",
-      "t": "Wir haben den Produkteintrag, Screenshots und am 30. Dezember 2026 die gehostete App geprüft. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Wir haben die abgebildeten Mods nicht getestet."
+      "h": "b11a0cfbd8b4",
+      "t": "Wir haben den Produkteintrag, Screenshots und am 30. Dezember 2026 die gehostete App geprüft. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Wir haben in der Web-App den Entwurf einer Workshop-Agenda geschrieben und nicht gesendet, und eine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben. Mit bereits geöffnetem Agent-Native Mail haben wir ohne Verbindung heruntergeladene E-Mails gelesen und eine Nachricht als erledigt markiert, und die Änderung wurde nach dem Wiederverbinden synchronisiert. Wir haben die abgebildeten Mods nicht getestet."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -173,8 +173,8 @@
       "t": "Was kann Agent-Native Mail lesen und speichern?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "cd26036de0f7",
-      "t": "**Unsere Datenschutzrichtlinie sagt, dass unsere Mail-App deine Nachrichten und Anhänge lesen, von dir geschriebene Mail senden und Labels sowie Gmail-Einstellungen wie Filter ändern kann.** Sie gibt nicht an, welche Edition sie meint; die Daten werden nicht verkauft, nicht für Werbung verwendet und nicht zum Trainieren allgemeiner KI-Modelle verwendet, und Mail durchsucht auch deine Kontakte.\n\nGoogle-Daten können mit Unternehmen geteilt werden, die den Dienst betreiben helfen, und gelöschte Informationen können eine Zeit lang in Backups verbleiben."
+      "h": "ea852f1b95c9",
+      "t": "**Unsere Datenschutzerklärung besagt, dass unsere Mail-App deine Nachrichten und Anhänge lesen, von dir verfasste E-Mails senden sowie Labels und Gmail-Einstellungen wie Filter ändern kann.** Welche Edition gemeint ist, wird dabei nicht genauer angegeben. Die Daten werden nicht verkauft, nicht für Werbung genutzt und nicht zum Training allgemeiner KI-Modelle verwendet. Mail ruft außerdem deine Kontakte ab.\n\nGoogle-Daten können mit Unternehmen geteilt werden, die beim Betrieb des Dienstes helfen, und gelöschte Informationen können eine Zeit lang in Backups verbleiben."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail sendet später zu einem von dir gewählten Zeitpunkt."
     },
     "rev:mail:note:offline": {
-      "h": "8c09f0e8b95f",
-      "t": "Gmail funktioniert in Chrome offline, sobald du es einschaltest. Mit bereits geöffnetem Agent-Native Mail haben wir ohne Verbindung heruntergeladene E-Mails gelesen und eine Nachricht als erledigt markiert, und die Änderung wurde nach dem Wiederverbinden synchronisiert. Ohne Verbindung ließ es sich nicht neu öffnen."
+      "h": "7b5f9d9b1634",
+      "t": "Gmail funktioniert in Chrome offline, sobald du es einschaltest. Agent-Native Mail lässt sich ohne Verbindung nicht neu öffnen, ein bereits geöffneter Tab kann jedoch heruntergeladene E-Mails lesen und Änderungen nach dem Wiederverbinden synchronisieren."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",
@@ -373,16 +373,16 @@
       "t": "Unsere Mail-Seite sagt, dass du dein Gmail-Konto weiter nutzen kannst."
     },
     "rev:mail:v.good[2]": {
-      "h": "eea49f399ec1",
-      "t": "**Eine Suche deckt deine verbundenen Posteingänge ab.** Auf einem lokalen Testserver sahen wir Ergebnisse aus beiden Konten."
+      "h": "31d3f0cca474",
+      "t": "**Mit Gmail-Filtern suchen und Suchanfragen speichern.** Grenze das angezeigte Konto mit Filtern wie from: und is:unread ein und speichere Suchanfragen, die du wiederholst."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "Kann ich mehrere Gmail-Konten gleichzeitig durchsuchen?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "92833a60da46",
-      "t": "**Nicht in einer einzigen Suche.** Mail durchsucht das Konto, das Sie gerade ansehen; für ein anderes wechseln Sie das Konto. Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen.\n\nEine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben."
+      "h": "e7b008d72a35",
+      "t": "**Nicht in einer einzigen Suche.** Mail durchsucht das Konto, das du gerade ansiehst, und für ein anderes wechselst du das Konto. Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",

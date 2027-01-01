@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita a Microsoft Outlook para correo y calendarios"
     },
     "rev:mailcraft:reason": {
-      "h": "27c5e2c559e2",
-      "t": "MailCraft combina el diseño de tres paneles del Outlook clásico con búsqueda local rápida, reglas de la bandeja y vistas de calendario. La versión que instala Agent-Native rechazó nuestro archivo .pst de prueba. **Tu empresa puede bloquear el inicio de sesión.** El inicio de sesión, el envío y las invitaciones a reuniones siguen sin verificarse en una cuenta de trabajo real."
+      "h": "baef8c3fe87f",
+      "t": "MailCraft combina el diseño de tres paneles del Outlook clásico con búsqueda local rápida, reglas de la bandeja y vistas de calendario. La versión que instalas aquí rechazó nuestro archivo .pst de muestra. **Tu empresa puede bloquear el inicio de sesión.** El inicio de sesión, el envío y las invitaciones a reuniones siguen sin verificarse en una cuenta de trabajo real."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -61,16 +61,16 @@
       "t": "**Espacio de trabajo familiar del Outlook clásico.** Las carpetas, la lista de mensajes y el panel de lectura están uno junto al otro, puedes reducir la cinta a una fila, y Calendar, Contacts y Tasks viven en la misma ventana."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "49c6470d8aa1",
-      "t": "**Búsqueda local rápida.** La app de escritorio de MailCraft ordenó y buscó 100.000 mensajes inventados en menos de un segundo en Linux."
+      "h": "ecf8d560aae6",
+      "t": "**Búsqueda local rápida.** En Linux, la app de escritorio de MailCraft ordenó y buscó una carpeta local grande en menos de un segundo."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Programación de reuniones para cuentas laborales de Microsoft 365.** Su app de escritorio comprueba los horarios libres de los compañeros, envía invitaciones con enlaces de Teams, hace seguimiento de respuestas y sugiere otro horario, aunque no puedes reservar una sala."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "eecec752a817",
-      "t": "**Fuera del Mac, Get abre una bandeja de entrada en el navegador sin correo real.** En un Mac compila la app para Mac, donde no hemos probado una cuenta real."
+      "h": "1e09217f0240",
+      "t": "**Fuera del Mac, la versión que instalas aquí abre una bandeja de entrada en el navegador sin correo real.** En un Mac compila la app para Mac, donde no hemos probado una cuenta real."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "c8847e4ad9b6",
@@ -141,16 +141,16 @@
       "t": "Copia local (límite de 32 MB)"
     },
     "rev:mailcraft:compat.table.row[1].c[1]": {
-      "h": "c233e53c4f40",
-      "t": "Los usuarios actuales del navegador conservan tal cual su buzón del navegador y sus mods. Después de guardar los borradores abiertos y salir de la edición para Mac, **Bring my mail** copia tu buzón guardado del navegador (incluidos los borradores guardados) a la edición para Mac, hasta 32 MB por buzón; las copias nativas anteriores siguen pudiendo cambiarse."
+      "h": "48ffaa6a2d0d",
+      "t": "Los usuarios actuales del navegador conservan tal cual su buzón del navegador y sus mods. Después de guardar los borradores abiertos y salir de la edición para Mac, **Bring my mail** copia tu buzón guardado del navegador (incluidos los borradores guardados) a la edición para Mac, hasta 32 MB por buzón. Las copias nativas anteriores siguen pudiendo cambiarse."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
       "h": "3f304f2501a5",
       "t": "La importación rechazó nuestro archivo"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "e4b60d20bd3f",
-      "t": "MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior. MailCraft no puede volver a guardar un .pst."
+      "h": "c051611ed376",
+      "t": "MailCraft instalado a través de Agent-Native rechazó nuestro .pst de muestra en un Mac, mientras que su herramienta de línea de comandos independiente importó el correo en una comprobación anterior. MailCraft no puede volver a guardar un .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "¿Puedo abrir un archivo antiguo de Outlook en MailCraft?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "97e63d7d0440",
-      "t": "**Conserva Outlook para tu archivo.** MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior. Agent-Native no instala esa herramienta. MailCraft dice que no puede abrir archivos .ost ni guardar un .pst nuevo."
+      "h": "afb3778a50bc",
+      "t": "**Conserva Outlook para tu archivo.** MailCraft instalado a través de Agent-Native rechazó nuestro .pst de muestra en un Mac, mientras que su herramienta de línea de comandos independiente importó el correo en una comprobación anterior. Agent-Native no instala esa herramienta. MailCraft dice que no puede abrir archivos .ost ni guardar un .pst nuevo."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -181,8 +181,8 @@
       "t": "**Usa una cuenta laboral de Microsoft 365 para las invitaciones y los enlaces de Teams.** MailCraft dice que su app de escritorio puede comprobar cuándo están libres tus compañeros y hacer seguimiento de sus respuestas."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3ab64d87151d",
-      "t": "Pudimos completar los detalles de la reunión y añadir asistentes sin iniciar sesión. Cerramos el borrador sin enviarlo. MailCraft dice que pregunta antes de enviar actualizaciones o cancelaciones."
+      "h": "fd1b671be470",
+      "t": "Puedes completar los detalles de la reunión y añadir asistentes en un borrador local, aunque no enviamos una invitación real. MailCraft dice que pregunta antes de enviar actualizaciones o cancelaciones."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -193,7 +193,7 @@
       "t": "¿MailCraft es realmente gratis?"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "0eaa32169dd4",
+      "h": "679d2819bee8",
       "t": "**Sí, la aplicación es gratis para todos y usa código público con licencias MIT y Apache 2.0 que puedes utilizar o modificar.** MailCraft for Business ofrece implementación, asistencia y funciones de pago. Si ya pagas por tu buzón, seguirás pagándolo."
     },
     "rev:mailcraft:qa[0][2]": {
@@ -229,8 +229,8 @@
       "t": "¿Hay una app de MailCraft para mi móvil?"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "e993e775728d",
-      "t": "**Solo para Android y solo con cuentas de Microsoft.** En iPhone o con Gmail, sigue usando la aplicación de correo que ya tienes. Los mensajes leídos y eliminados deberían aparecer igual en ambas aplicaciones porque comparten el buzón."
+      "h": "5d565c0ca277",
+      "t": "**Solo para Android y solo con cuentas de Microsoft.** En iPhone o con Gmail, sigue usando la aplicación de correo que ya tienes. Los mensajes leídos y eliminados deberían coincidir a través del buzón compartido."
     },
     "rev:mailcraft:qa[3][2]": {
       "h": "176d1e0b20f8",
@@ -253,8 +253,8 @@
       "t": "¿Funcionan los complementos de Outlook en MailCraft?"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "594c84663a4b",
-      "t": "**No.** Si tu empresa depende de un complemento, como un botón para informar de correos sospechosos, quizá tengas que seguir usando Outlook. Un responsable de TI lo citó como motivo para no cambiar."
+      "h": "37ba201f94cf",
+      "t": "**No.** Si tu empresa depende de un complemento, como un botón para informar de correos sospechosos, eso por sí solo quizá te haga seguir usando Outlook. Un responsable de TI lo citó como motivo para no cambiar."
     },
     "rev:mailcraft:qa[5][2]": {
       "h": "8be2055b2fd8",
@@ -397,8 +397,8 @@
       "t": "Outlook para Mac admite S/MIME con un certificado. La aplicación de escritorio de MailCraft puede firmar y cifrar el correo, pero todavía no puede abrir ni guardar los archivos adjuntos de un mensaje cifrado."
     },
     "rev:mailcraft:note:pst": {
-      "h": "4025631b3002",
-      "t": "Outlook para Mac ofrece un comando para importar archivos .pst de Windows. MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior."
+      "h": "70902f0e1d04",
+      "t": "Outlook para Mac ofrece un comando para importar archivos .pst de Windows. MailCraft instalado a través de Agent-Native rechazó nuestro .pst de muestra en un Mac, mientras que su herramienta de línea de comandos independiente importó el correo en una comprobación anterior."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -465,8 +465,8 @@
       "t": "Cinta contraída"
     },
     "rev:mailcraft:v.bad[4]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone; Android acepta solo cuentas de Microsoft."
+      "h": "8bf2c6e7e9e5",
+      "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone. Android acepta solo cuentas de Microsoft."
     }
   }
 }

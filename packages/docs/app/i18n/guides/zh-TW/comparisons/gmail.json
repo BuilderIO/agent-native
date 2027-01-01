@@ -213,8 +213,8 @@
       "t": "之後我能切掉它對我 Gmail 的存取嗎？"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
-      "t": "可以。開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取您的郵件；您也可以依照隱私權政策所述，要求刪除已儲存的資料。"
+      "h": "b686e5b1210c",
+      "t": "可以。開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取您的郵件。也可以依照隱私權政策所述，要求刪除已儲存的資料。"
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -473,7 +473,7 @@
       "t": "Thunderbird 開啟了一個虛構的 Orders 資料夾。Quick Filter 中已套用 Order，並選取了 24 封郵件。Tag 1 Important 會將選取的列標示為紅色，接著 Remove All Tags 會清除選取範圍上的所有標籤，並恢復藍色列。"
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
+      "h": "8fd1db98330d",
       "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
     },
     "orig:gmail:win.alt": {

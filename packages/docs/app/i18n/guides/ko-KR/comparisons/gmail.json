@@ -213,7 +213,7 @@
       "t": "나중에 Gmail 접근을 차단할 수 있나요?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
+      "h": "b686e5b1210c",
       "t": "네. Google 계정을 열고 연결된 앱에서 해당 앱을 찾아 액세스 권한을 삭제하면 메일을 읽지 못하게 할 수 있습니다. 개인정보처리방침에 설명된 대로 저장된 데이터도 삭제해 달라고 요청하세요."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
@@ -473,7 +473,7 @@
       "t": "가상의 Orders 폴더가 열린 Thunderbird. Quick Filter에 Order가 이미 입력되어 있고 메시지 24개가 선택되어 있습니다. Tag 1 Important를 적용하면 선택한 행이 빨간색으로 바뀌고, 이후 Remove All Tags가 선택 항목의 모든 태그를 제거해 파란 행을 복원합니다."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
+      "h": "8fd1db98330d",
       "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
     },
     "orig:gmail:win.alt": {
