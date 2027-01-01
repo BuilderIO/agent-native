@@ -18,7 +18,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/docs/configuration.md#L402",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Opensky understood what we said. LocalDive misheard us. DeskDive needs a separate speech service, and Freefall’s Linux version can’t take voice commands. We haven’t tried talking to Skydive.",
+        note: "Opensky understood what we said. LocalDive misheard us. DeskDive needs a separate speech service, and the Linux preview of Freefall we tried took only typed requests. We haven’t tried talking to Skydive.",
         tested: [2, 4],
       },
       {
@@ -46,7 +46,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "None of the four got the edit right. Opensky changed the wrong cell, then said it had fixed it. LocalDive picked the wrong cell and changed nothing. Freefall refused to type. DeskDive only pointed at the cell.",
+        note: "None of the four got the edit right. Opensky changed the wrong cell, then said it had fixed it. LocalDive picked the wrong cell and changed nothing. Freefall refused to make the edit. DeskDive only pointed at the cell.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -60,7 +60,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/docs/configuration.md#L433",
           "https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/docs/safety.md#L84",
         ],
-        note: "OpenAI says you can stop Skydive with the stop button, Escape twice, the shortcut that starts it or your mouse. We haven’t tried those. Escape stops Opensky, but moving the mouse may not. On Linux, neither one stopped Freefall or LocalDive for us, and Escape didn’t stop DeskDive.",
+        note: "OpenAI says you can stop Skydive with the Stop button, or by pressing Escape twice on a Mac. Moving the mouse can pause it, but some actions may carry on. We haven’t tried those. Escape stops Opensky, but moving the mouse may not. On Linux, neither one stopped Freefall or LocalDive for us, and Escape didn’t stop DeskDive.",
         tested: [1, 2, 4],
       },
       {
@@ -111,7 +111,7 @@ export const openaiSkydive: GuideData = {
   feedback: [
     {
       name: "Skydive",
-      love: "**You can talk, watch and correct it as it goes.** OpenAI says moving your mouse takes back control.",
+      love: "**You can talk, watch and correct it as it goes.** Use the Stop button when you want it to end.",
       miss: "**It costs a lot, and the hours are limited.** ChatGPT and Codex use up the same allowance.",
       takeaway:
         "Stay with Skydive if you already pay for Pro and use it to fill in forms.",
@@ -119,8 +119,8 @@ export const openaiSkydive: GuideData = {
     },
     {
       name: "Freefall",
-      love: "**It asks before your screen goes anywhere.** Freefall names the company that will receive it and sends nothing if you say no.",
-      miss: "**The Linux version isn’t ready.** It can’t take voice commands, and it refused to edit our spreadsheet.",
+      love: "**It asks before sharing your screen.** Freefall names each company that would receive it and sends nothing until you agree. It remembers your answer.",
+      miss: "**The Linux version isn’t ready.** The preview we tried took only typed requests, and it refused to edit our spreadsheet.",
       takeaway: "Try Freefall first if you have an Apple silicon Mac.",
       quotes: [],
     },
@@ -151,7 +151,7 @@ export const openaiSkydive: GuideData = {
   questions: [
     [
       "Who can use Skydive, and what does it cost?",
-      "**ChatGPT Pro and Business Premium subscribers.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. ChatGPT and Codex use up the same allowance, so the more you use them, the fewer hours you get.",
+      "**ChatGPT Pro and Business Premium subscribers.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. Business Premium does. ChatGPT and Codex use up the same allowance, so the more you use them, the fewer hours you get.",
       "OpenAI pricing",
       "https://chatgpt.com/pricing",
     ],

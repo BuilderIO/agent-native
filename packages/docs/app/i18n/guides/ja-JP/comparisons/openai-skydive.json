@@ -26,32 +26,32 @@
       "t": "**フォームを任せるならこれです。** Mac では、やってほしいことを入力すると、簡単なフォームは正確に仕上げます。音声では試していません。"
     },
     "alt:openai-skydive:orig.rev.good[1]": {
-      "h": "7dce16cbfcf1",
-      "t": "**マウスを動かせば制御を取り戻せます。** OpenAI は言います。それはいつでもできます。メッセージを送信したりファイルを完全に削除したりする前に数秒しか一時停止しないため、目を離さないでください。"
+      "h": "8314e62f6524",
+      "t": "**いつでも止められます。** Stop ボタンを使ってください。マウスを動かすと Skydive を一時停止させることもできますが、ポインタを取り戻すこともあります。目を離さないでください。数秒しか一時停止せず、メッセージを送信したりファイルを完全に削除したりすることもあるためです。"
     },
     "alt:openai-skydive:orig.rev.good[2]": {
       "h": "8f02daa08fc9",
       "t": "**OpenAI は画面全体を見ますが、保存はしないと言います。** 声も同じです。安全性チェックで何かが検出された場合、OpenAI はトランスクリプト、画面の要約、Skydive がしたことの記録を保持することがあります。"
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "3209bfb8f60c",
-      "t": "**ChatGPT Pro または Business Premium が必要です。** Pro は月 $100 からで、EEA、UK、Switzerland では Skydive は含まれていません。"
+      "h": "e8ca6229a567",
+      "t": "**ChatGPT Pro か Business Premium が必要です。** Pro は月 $100 からですが、EEA、英国、スイス では Skydive は含まれません。Business Premium には含まれます。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "a1020b7e232b",
       "t": "**時間には限りがあります。** 最も安い Pro プランでは週約 5 時間で、ChatGPT と Codex を他に何も使わない場合に限ります。"
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
-      "h": "1932a558c09f",
-      "t": "**Linux 版はありません。** Mac では macOS 26 が必要になる場合があります。"
+      "h": "41e5ca7823df",
+      "t": "**Linux 版はありません。** Mac では macOS 26 以降が必要です。"
     },
     "alt:openai-skydive:orig.rev.qa[0].q": {
       "h": "9f39ac392f09",
       "t": "Skydive を使えるのは誰で、料金はいくらですか？"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "93bab107a3d5",
-      "t": "ChatGPT Pro と Business Premium の加入者です。Pro は月 $100 からで、EEA、UK、Switzerland では Skydive は含まれていません。別料金はありませんが、ChatGPT と Codex と同じ枠を使います。あるガイドによれば、Mac では macOS 26 以降が必要です。"
+      "h": "5c0b428119d8",
+      "t": "ChatGPT Pro と Business Premium の加入者です。Pro は月 $100 からですが、EEA、英国、スイス では Skydive は含まれません。Business Premium には含まれます。別料金はありませんが、ChatGPT と Codex と同じ枠を使います。Mac では macOS 26 以降が必要です。"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -86,8 +86,8 @@
       "t": "停止したり制御を取り戻したりするにはどうすればよいですか？"
     },
     "alt:openai-skydive:orig.rev.qa[2].a": {
-      "h": "62cacb77b78c",
-      "t": "OpenAI によれば、画面上の停止ボタン、Escape キーを2回押すこと、または起動時と同じショートカットで停止できます。マウスを動かすといつでも制御を取り戻せます。Skydive は自身の入力よりあなたの入力を優先するためです。"
+      "h": "2b69dfcd1b20",
+      "t": "OpenAI によると、Stop ボタンを使うか、Mac では Escape を2回押して止められます。マウスを動かすと一時停止できますが、一部の操作は続くことがあり、マウスを動かすのをやめるとポインタを取り戻されることもあります。"
     },
     "alt:openai-skydive:orig.rev.qa[2].sources[0]": {
       "h": "5c05ff120307",
@@ -126,8 +126,8 @@
       "t": "**同じ内容を二重に保存することがあります。** フォームを送信する前に、繰り返されたテキストがないか確認してください。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[1]": {
-      "h": "c48f66834688",
-      "t": "**Mac では Apple silicon が必要です。** 初回は macOS がブロックするので、システム設定 で許可する必要があります。Windows 版と Linux 版はプレビューです。Linux では音声コマンドを使えず、スプレッドシート編集も当てにしないでください。"
+      "h": "754b4003a2a4",
+      "t": "**Mac では Apple silicon が必要です。** 初回は macOS がブロックするので、システム設定で許可する必要があります。Windows 版と Linux 版はプレビューです。試した Linux 版は入力したリクエストしか受け付けず、スプレッドシートの編集は当てにしないでください。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[2]": {
       "h": "15b824647f3c",
@@ -458,8 +458,8 @@
       "t": "LocalDive の画像。Dec 2026 の、作ったデータを使った私たちの Linux テストです。"
     },
     "orig:openai-skydive:plans": {
-      "h": "5f59e6ba1ed8",
-      "t": "Skydive は ChatGPT Pro（月 $100 から）と Business Premium に付属します。通常速度では、OpenAI は見積もっています。$100 プランで週最大 5 時間、$200 プランで 10 時間、$500 プランで 25 時間です。ChatGPT と Codex は同じ枠を使います。"
+      "h": "975694742112",
+      "t": "Skydive は ChatGPT Pro（月 $100 から）と Business Premium に付属します。通常速度では、OpenAI の見積もりでは $100 プランで週最大5時間、$200 プランで10時間、$500 プランで25時間使えます。最後のプランでは、最速設定にすると2.7時間に減ります。ChatGPT と Codex は同じ枠を使います。"
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -478,20 +478,20 @@
       "t": "2026 年 12 月 27 日、各試行の前に同じベーカリーのフォームをリセットし、3 つのタスクをそれぞれ 3 回ずつ試しました。ページが受け取った操作を確認し、再読み込みして保存を検証しました。Skydive は M5 Mac で実行し、他のアプリは M4 Mac で実行しました。2 つの設定を試した場合は、高いほうのカウントを表示します。他の Mac での繰り返しは別々に記録しました。Skydive は 9 回中 9 回、Freefall は 8 回、Opensky は 6 回、LocalDive は 3 回、DeskDive は 0 回を終えました。\n\nSkydive への依頼は Default 速度で GPT-6 モデルファミリーを使い、入力しました。送信から完了した操作まで、中央値は注文の選択に 0.85 秒、チェックボックスにチェックを入れるのに 0.77 秒、メモを入力して保存するのに 1.69 秒でした。Mac が異なったため、速度には評価をつけていません。\n\nFreefall は Safari で Claude Sonnet 5 を使いました。1 回の試行ではメモを二重に保存し、別の確認ではテキストが繰り返されたまま残りました。Opensky は GPT-6.1 Terra で 9 回中 6 回、Sonnet 5 では 0 回で、水曜日のマフィンではなく火曜日のマフィンを 3 回とも選択しました。LocalDive は、操作の選択に Sonnet 5、対象の特定に Deixis-4B を使って 9 回中 3 回、Sonnet 5 単独では 0 回でした。DeskDive 0.5.2 は、OpenRouter 経由の Sonnet 5 で 9 回中 0 回、GPT-5 で 9 回中 0 回でした。毎回、操作のバッチを 3 回続けて拒否したと報告しました。文書化された OpenRouter 互換設定での Sonnet 5 の追加確認でも同じ拒否が出ました。理由は特定できず、別のプロバイダーは試していません。\n\n2026 年 12 月 26 日、レンタルの Linux マシンで各無料オプションをテストしました（一部の手順は失敗後に再試行し、記録には各試行が記されています）。同じ架空の Harbor Bakery スプレッドシートを LibreOffice Calc で使い、キー不要のローカル経路で試しました。Freefall はローカルビジョンモデルで入力し、Opensky は推奨ローカルモデルと合成音声ファイルで、DeskDive はローカルの Ollama ブレインと入力したプロンプトで、LocalDive はまず最小の tiny プロファイルで入力し、次に推奨の balanced プロファイルで、NVIDIA L4 カード上で入力しました（どちらも 6 手順中 0 回。単価セルを間違えてクリックし、再試行しても保存されたシートは変わりませんでした）。すべての実行は Linux x86_64 ビルドを使いました。Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage、製作者の公式 Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz）、LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl、tiny のあと balanced プロファイル）です。操作手順はインターネットをオフにして実行し、失敗した手順は停止して記録され、アカウント、有料キー、実際のマイクは使いませんでした。Linux のスプレッドシートテストでは Skydive を実行していません。その機能の説明は、2026 年 12 月 26 日に読んだ OpenAI の発表と料金ページから来ています。そのラウンドでは、クロワッサンを頼まれたのに Freefall はマフィンを読み返し、停止信号だけが実行を終えさせました。最初のラウンドではグラフィックスカードなしの小さなローカルモデルを使ったため、ホスト型モデルや Mac、Windows について証明できることは限られます。LocalDive の割り込み、引き継ぎ、取り消しの手順は、どちらのラウンドでも実演できませんでした。2 つ目のラウンドは NVIDIA L4 グラフィックスカードを備えたレンタル Linux マシンで、各アプリの推奨ローカルモデルを使い、アクセシビリティをオンにして実行しました。Opensky の合成音声の読み返しは正しく、Escape は止めましたが（マウスは止めませんでした）、間違ったセルをクリックし、代わりに Monday muffins に入力し（1830 がそこに保存されました）、あとで取り消しを求められると、保存されたシートにはなかった 2 つの変更が完了したと偽って主張しました。DeskDive の完了したモデル呼び出しは回答も編集も生みませんでした。Escape は止めませんでした。Freefall のモデルは Linux のバックグラウンドモードで毎回最初のコマンドで拒否され、Mac での Freefall についてはあまり言えません。LocalDive の balanced プロファイルは依然として単価セルを選び、話した依頼は聞き間違えられて、操作ではなく確認の質問で答えられました。Linux の結果は 1 つのスプレッドシートとローカルモデルを対象としています。Mac のテストは別のタスクでした。Windows はテストしていません。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "64f82112dcad",
-      "t": "Opensky は私たちの言うことを理解しました。LocalDive は聞き間違えました。DeskDive には別の音声サービスが必要で、Freefall の Linux 版は音声コマンドを使えません。Skydive に話しかけることは試していません。"
+      "h": "87c552e04c5c",
+      "t": "Opensky は私たちが言ったことを理解しました。LocalDive は聞き間違えました。DeskDive には別の音声サービスが必要です。試した Freefall の Linux プレビューでは、入力したリクエストしか受け付けませんでした。Skydive に話しかけることは試していません。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
       "h": "a5daabf4260d",
       "t": "OpenAI は言います。Skydive は話し終わる前に開始することが多く、Freefall のコマンドラインツールもそうできます。他は終わるまで待ちます。自分たちでは試していません。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
-      "h": "ab58373edf45",
-      "t": "4 つのどれも編集を正しくできませんでした。Opensky は間違ったセルを変更し、直したと主張しました。LocalDive は間違ったセルを選び、何も変更しませんでした。Freefall は入力を拒否しました。DeskDive はセルを指しただけでした。"
+      "h": "cc7903a72819",
+      "t": "4つのうちどれも編集を正しくできませんでした。Opensky は間違ったセルを変更したのに、直したと主張しました。LocalDive は間違ったセルを選んで、何も変更しませんでした。Freefall は編集を拒否しました。DeskDive はセルを指しただけでした。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "29d3345a4203",
-      "t": "OpenAI は言います。停止ボタン、Escape を 2 回、開始するショートカット、またはマウスで Skydive を止められます。試してはいません。Escape は Opensky を止めますが、マウスを動かしても止まらない場合があります。Linux では、どちらも私たちには Freefall と LocalDive を止めず、Escape は DeskDive を止めませんでした。"
+      "h": "62f0dd0cd764",
+      "t": "OpenAI によると、Stop ボタンを使うか、Mac では Escape を2回押して Skydive を止められます。マウスを動かすと一時停止できますが、一部の操作は続くこともあります。そうした方法は試していません。Escape は Opensky を止めますが、マウスを動かしても止まらないことがあります。Linux では、私たちの試行ではどちらも Freefall と LocalDive を止めず、Escape は DeskDive を止めませんでした。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "3d1a579facda",
@@ -506,8 +506,8 @@
       "t": "Skydive には ChatGPT Pro（月 $100 から）または Business Premium が必要です。他は無料で、選ぶ AI に支払う分を除けばそうです。"
     },
     "cmp:openai-skydive:fb[0].love": {
-      "h": "cbc16fbfa42f",
-      "t": "**話し、見守り、進みながら修正できます。** OpenAI によると、マウスを動かせば制御を取り戻せます。"
+      "h": "9bc2cc3c80d0",
+      "t": "**話しかけて、様子を見て、途中で修正できます。** 終わらせたいときは Stop ボタンを使ってください。"
     },
     "cmp:openai-skydive:fb[0].miss": {
       "h": "5a807c519441",
@@ -518,12 +518,12 @@
       "t": "すでに Pro を支払っていてフォーム入力に使っているなら、Skydive を続けてください。"
     },
     "cmp:openai-skydive:fb[1].love": {
-      "h": "46d38371ae62",
-      "t": "**画面がどこかへ行く前に確認を求めます。** Freefall は受け取る会社名を示し、断れば何も送信しません。"
+      "h": "c19187e3bf52",
+      "t": "**画面を共有する前に確認を求めます。** Freefall は、情報を送ることになる会社を一つずつ挙げ、同意するまで何も送信しません。答えは覚えておきます。"
     },
     "cmp:openai-skydive:fb[1].miss": {
-      "h": "7c492c491a2c",
-      "t": "**Linux 版はまだ準備できていません。** 音声コマンドを使えず、私たちのスプレッドシート編集も拒否しました。"
+      "h": "0ac0cf8e1f04",
+      "t": "**Linux 版はまだできていません。** 試したプレビューでは、入力したリクエストしか受け付けず、スプレッドシートの編集も拒否しました。"
     },
     "cmp:openai-skydive:fb[1].take": {
       "h": "9a81c745b22a",
@@ -570,8 +570,8 @@
       "t": "Skydive を使えるのは誰で、料金はいくらですか？"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "3d6200f4d6c0",
-      "t": "**ChatGPT Pro と Business Premium の加入者です。** Pro は月 $100 からで、EEA、UK、Switzerland では Skydive は含まれていません。ChatGPT と Codex は同じ枠を使うので、多く使うほど残る時間は少なくなります。"
+      "h": "4a312bdac761",
+      "t": "**ChatGPT Pro と Business Premium の加入者です。** Pro は月 $100 からですが、EEA、英国、スイス では Skydive は含まれません。Business Premium には含まれます。ChatGPT と Codex は同じ枠を使うので、多く使うほど使える時間は少なくなります。"
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

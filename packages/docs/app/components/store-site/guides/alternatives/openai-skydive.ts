@@ -34,18 +34,18 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         "OpenAI says Skydive **starts the first step while you are still talking**, and you can change direction mid-task by voice, text or mouse.",
       good: [
         "**It’s the one we’d trust with a form.** On a Mac, it gets simple ones right when you type what you want. We haven’t tried it by voice.",
-        "**Move your mouse to take back control.** OpenAI says that works at any time. Keep an eye on it, because Skydive only pauses a few seconds before it sends a message or permanently deletes a file.",
+        "**You can stop it at any time.** Use the Stop button. Moving your mouse can pause Skydive, but it may take the pointer back. Keep an eye on it, because it only pauses a few seconds before it sends a message or permanently deletes a file.",
         "**OpenAI sees your whole screen, but says it doesn’t save it.** That goes for your voice, too. If a safety check flags something, OpenAI may keep a transcript, a summary of your screen and a record of what it did.",
       ],
       bad: [
-        "**You need ChatGPT Pro or Business Premium.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland.",
+        "**You need ChatGPT Pro or Business Premium.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. Business Premium does.",
         "**Your hours are limited.** On the cheapest Pro plan you get about 5 hours a week, and only if you use ChatGPT and Codex for nothing else.",
-        "**There’s no Linux version.** On a Mac, you may need macOS 26.",
+        "**There’s no Linux version.** On a Mac, you need macOS 26 or later.",
       ],
       questions: [
         {
           q: "Who can use Skydive, and what does it cost?",
-          a: "ChatGPT Pro and Business Premium subscribers. Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. There’s no separate price, but it uses up the same allowance as ChatGPT and Codex. One guide says you need macOS 26 or later on a Mac.",
+          a: "ChatGPT Pro and Business Premium subscribers. Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. Business Premium does. There’s no separate price, but it uses up the same allowance as ChatGPT and Codex. On a Mac, you need macOS 26 or later.",
           sources: [
             ["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"],
             [
@@ -71,7 +71,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I stop it or take back control?",
-          a: "OpenAI says you can stop with the on-screen stop button, the Escape key twice, or the same shortcut that starts it. Moving your mouse takes control at any time, because Skydive prioritizes your input over its own.",
+          a: "OpenAI says you can use the Stop button, or press Escape twice on a Mac. Moving your mouse can pause it, but some actions may carry on, and it can take the pointer back once you stop moving.",
           sources: [
             ["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"],
           ],
@@ -117,7 +117,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can save the same thing twice.** Check for repeated text before you submit a form.",
-          "**On a Mac, you need Apple silicon.** macOS will block it the first time, so you’ll have to allow it in System Settings. The Windows and Linux versions are previews. On Linux, it can’t take voice commands, and don’t count on it to edit a spreadsheet.",
+          "**On a Mac, you need Apple silicon.** macOS will block it the first time, so you’ll have to allow it in System Settings. The Windows and Linux versions are previews. The Linux one we tried took only typed requests, and don’t count on it to edit a spreadsheet.",
           "**The app is free, but the AI may not be.** With an API key, you pay for what you use, and that company receives pictures of your screen and your voice.",
         ],
         questions: [

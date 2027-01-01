@@ -26,32 +26,32 @@
       "t": "**要填表單，我們會放心交給它。** 在 Mac 上，你打字說明要做什麼，它就能把簡單的表單填對。我們還沒試過語音。"
     },
     "alt:openai-skydive:orig.rev.good[1]": {
-      "h": "7dce16cbfcf1",
-      "t": "**移動滑鼠就能奪回控制。** OpenAI 表示隨時都可以這樣做。盯著它看，因為 Skydive 在送出訊息或永久刪除檔案前只會暫停幾秒。"
+      "h": "8314e62f6524",
+      "t": "**你隨時都能停下它。** 用「停止」按鈕。移動滑鼠也能暫停 Skydive，但它可能會把指標拿回去。盯緊一點，它只暫停幾秒，就可能送出訊息或永久刪除檔案。"
     },
     "alt:openai-skydive:orig.rev.good[2]": {
       "h": "8f02daa08fc9",
       "t": "**OpenAI 能看到你的整個畫面，但表示不會儲存。** 你的聲音也一樣。如果安全檢查標出什麼，OpenAI 可能會保留逐字稿、畫面摘要和它做過的事的紀錄。"
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "3209bfb8f60c",
-      "t": "**你需要 ChatGPT Pro 或 Business Premium。** Pro 每月 $100 起，在 EEA、英國或 Switzerland 不包含 Skydive。"
+      "h": "e8ca6229a567",
+      "t": "**你需要 ChatGPT Pro 或 Business Premium。** Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "a1020b7e232b",
       "t": "**你的使用時間有限。** 最便宜的 Pro 方案每週約 5 小時，前提還是你不用 ChatGPT 和 Codex 做任何別的事。"
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
-      "h": "1932a558c09f",
-      "t": "**沒有 Linux 版。** 在 Mac 上，你可能需要 macOS 26。"
+      "h": "41e5ca7823df",
+      "t": "**沒有 Linux 版。** 在 Mac 上，你需要 macOS 26 或更新版本。"
     },
     "alt:openai-skydive:orig.rev.qa[0].q": {
       "h": "9f39ac392f09",
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "93bab107a3d5",
-      "t": "ChatGPT Pro 和 Business Premium 訂閱者。Pro 每月 $100 起，在 EEA、英國或 Switzerland 不包含 Skydive。沒有單獨價格，但它消耗和 ChatGPT、Codex 相同的額度。一份指南說，Mac 上需要 macOS 26 或更新版本。"
+      "h": "5c0b428119d8",
+      "t": "ChatGPT Pro 和 Business Premium 訂閱者。Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。沒有單獨價格，但它消耗和 ChatGPT、Codex 相同的額度。在 Mac 上，你需要 macOS 26 或更新版本。"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -86,8 +86,8 @@
       "t": "我如何停止它或奪回控制權？"
     },
     "alt:openai-skydive:orig.rev.qa[2].a": {
-      "h": "62cacb77b78c",
-      "t": "OpenAI 表示，你可以用畫面上的停止按鈕、按兩次 Escape 鍵，或用啟動它的同一個快捷鍵來停止。隨時移動滑鼠就能接手控制權，因為 Skydive 優先考慮你的輸入，而不是它自己的。"
+      "h": "2b69dfcd1b20",
+      "t": "OpenAI 表示，你可以用「停止」按鈕停下它，或在 Mac 上連按兩次 Escape。移動滑鼠可以暫停它，但有些操作可能還會繼續，你一停下滑鼠，它也可能把指標拿回去。"
     },
     "alt:openai-skydive:orig.rev.qa[2].sources[0]": {
       "h": "5c05ff120307",
@@ -126,8 +126,8 @@
       "t": "**它可能會把同一內容存兩次。** 提交表單前先檢查有沒有重複的文字。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[1]": {
-      "h": "c48f66834688",
-      "t": "**在 Mac 上需要 Apple silicon。** macOS 第一次會擋下它，所以你得去 系統設定 裡允許。Windows 和 Linux 版還是預覽版。在 Linux 上它接不了語音指令，試算表編輯也別指望它。"
+      "h": "754b4003a2a4",
+      "t": "**在 Mac 上，你需要 Apple silicon。** macOS 第一次會擋下它，所以你得去「系統設定」裡允許。Windows 和 Linux 版還是預覽版。我們試過的 Linux 版只接受輸入的請求，別指望它編輯試算表。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[2]": {
       "h": "15b824647f3c",
@@ -458,8 +458,8 @@
       "t": "LocalDive 圖：我們 Dec 2026 的 Linux 測試，使用自編資料。"
     },
     "orig:openai-skydive:plans": {
-      "h": "5f59e6ba1ed8",
-      "t": "Skydive 隨附於 ChatGPT Pro，每月 $100 起，還有 Business Premium。正常速度下，OpenAI 估算 $100 方案每週最多 5 小時、$200 方案 10 小時、$500 方案 25 小時。ChatGPT 和 Codex 消耗同一額度。"
+      "h": "975694742112",
+      "t": "Skydive 隨附於 ChatGPT Pro，每月 $100 起，也隨附於 Business Premium。正常速度下，OpenAI 估算 $100 方案每週最多 5 小時、$200 方案 10 小時、$500 方案 25 小時。在最後一個方案上，用最快設定會減到 2.7 小時。ChatGPT 和 Codex 消耗同一額度。"
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -478,20 +478,20 @@
       "t": "2026 年 12 月 27 日，我們每次嘗試前都重置同一張麵包店表單，並將三項任務各嘗試三次。我們檢查頁面收到的操作，並重新載入頁面以驗證儲存結果。Skydive 在 M5 Mac 上執行，其他應用程式則在 M4 Mac 上執行。若同一應用程式嘗試了兩種設定，我們列出較高的次數。其他 Mac 上的重複測試則分開計算。Skydive 完成 9 次中的 9 次，Freefall 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。\n\n我們用 Default 速度、GPT-6 模型系列向 Skydive 輸入要求。從送出到完成動作，中央值是選擇訂單 0.85 秒，勾選核取方塊 0.77 秒，輸入並儲存備註 1.69 秒。由於 Mac 不同，我們不給速度打分。\n\nFreefall 在 Safari 中使用 Claude Sonnet 5。有一回它把備註存了兩次，另一次單獨檢查中文字重複留了下來。Opensky 用 GPT-6.1 Terra 取得 9 次中的 6 次，使用 Sonnet 5 則為 0 次，後者三次都選了 Tuesday Muffins 而非 Wednesday Muffins。LocalDive 使用 Sonnet 5 選擇操作、Deixis-4B 定位目標時取得 9 次中的 3 次，只用 Sonnet 5 時則為 0 次。DeskDive 0.5.2 用透過 OpenRouter 的 Sonnet 5 取得 9 次中的 0 次，用 GPT-5 也一樣。它回報每次都拒絕了連續三批操作。以其文件記載的 OpenRouter 相容設定額外檢查 Sonnet 5，結果同樣被拒。我們沒能弄清原因，也沒有嘗試另一家供應商。\n\n2026 年 12 月 26 日，我們在一台租來的 Linux 機器上測試每個免費選項（有些步驟失敗後重試，紀錄中註明每一次嘗試），用同一份虛構的 Harbor Bakery 試算表，在 LibreOffice Calc 裡走它免金鑰的本機路線：Freefall 用本機視覺模型輸入，Opensky 用它建議的本機模型和合成語音檔，DeskDive 用本機 Ollama 大腦和輸入的提示，LocalDive 先用它最小的 tiny 設定檔輸入，再用它推薦的 balanced 設定檔，在 NVIDIA L4 卡上輸入（兩次都是 6 步中 0 步；點錯了單價儲存格，儲存的試算表重試後也沒變）。所有執行都用 Linux x86_64 建置：Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage，製作方的官方 Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz）、LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl，先 tiny 後 balanced 設定檔）。操作步驟在斷網下執行，失敗步驟停下並記錄，沒用帳號、付費金鑰或真實麥克風。我們沒有在 Linux 試算表測試中執行 Skydive。它的功能說明來自 OpenAI 的發布和定價頁面，2026 年 12 月 26 日讀取。那一輪裡，要求 croissants 時 Freefall 讀出的是 muffins，只有停止訊號才終結它的執行。第一輪用的是沒有顯示卡的小型本機模型，這限制了它對託管模型或 Mac 和 Windows 的證明力。LocalDive 的中斷、移交和復原步驟在兩輪中都無法示範。第二輪在一台配有 NVIDIA L4 顯示卡的租來 Linux 機器上，用每個應用程式建議或推薦的本機模型執行，並開啟輔助功能：Opensky 的合成語音回讀正確，Escape 能停住它（滑鼠不能），但它點錯儲存格，改成輸入進 Monday muffins（1830 最後存到了那裡），後來要求復原時又虛假聲稱完成了兩項不在儲存試算表中的更改；DeskDive 完成的模型呼叫沒有產生回答也沒有編輯，Escape 也停不住它；Freefall 的模型在 Linux 背景模式下每次都在第一條指令被拒，這對 Mac 上的 Freefall 說明不了太多；LocalDive 的 balanced 設定檔仍挑單價儲存格，它聽到的口頭要求也被誤聽，用澄清問題回答而不是動手。Linux 結果只涵蓋一張試算表和本機模型。Mac 測試用的是不同的任務。我們沒有測試 Windows。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "64f82112dcad",
-      "t": "Opensky 聽懂了我們說的話。LocalDive 聽錯了。DeskDive 需要一個單獨的語音服務，Freefall 的 Linux 版接不了語音指令。Skydive 的語音我們還沒試過。"
+      "h": "87c552e04c5c",
+      "t": "Opensky 聽懂了我們說的話。LocalDive 聽錯了。DeskDive 需要單獨的語音服務，我們試過的 Freefall Linux 預覽版只接受輸入的請求。我們還沒試過和 Skydive 說話。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
       "h": "a5daabf4260d",
       "t": "OpenAI 表示 Skydive 經常在你說完之前就開始，Freefall 的命令列工具也會這樣。其他幾個等你說完。我們自己還沒試過。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
-      "h": "ab58373edf45",
-      "t": "四個都沒把編輯做對。Opensky 改錯了儲存格，然後說它修好了。LocalDive 選錯儲存格，什麼也沒改。Freefall 拒絕輸入。DeskDive 只是指了指儲存格。"
+      "h": "cc7903a72819",
+      "t": "四個都沒把編輯做對。Opensky 改錯了儲存格，然後說它修好了。LocalDive 選錯儲存格，什麼也沒改。Freefall 拒絕進行這次編輯。DeskDive 只是指了指儲存格。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "29d3345a4203",
-      "t": "OpenAI 表示可以用停止按鈕、連按兩次 Escape、啟動它的快捷鍵或滑鼠來停住 Skydive。我們還沒試過這些。Escape 能停住 Opensky，但移動滑鼠可能停不住。在 Linux 上，這兩種對我們都沒停住 Freefall 或 LocalDive，Escape 也沒停住 DeskDive。"
+      "h": "62f0dd0cd764",
+      "t": "OpenAI 表示，你可以用「停止」按鈕停下 Skydive，或在 Mac 上連按兩次 Escape。移動滑鼠可以暫停它，但有些操作可能還會繼續。我們還沒試過這些。Escape 能停住 Opensky，但移動滑鼠可能停不住。在 Linux 上，對我們來說這兩種都沒停住 Freefall 或 LocalDive，Escape 也沒停住 DeskDive。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "3d1a579facda",
@@ -506,8 +506,8 @@
       "t": "Skydive 需要 ChatGPT Pro（每月 $100 起）或 Business Premium。其他幾個都是免費的，你選的 AI 要付費的除外。"
     },
     "cmp:openai-skydive:fb[0].love": {
-      "h": "cbc16fbfa42f",
-      "t": "**你可以邊說邊看，隨時修正它。** OpenAI 表示移動滑鼠就能奪回控制。"
+      "h": "9bc2cc3c80d0",
+      "t": "**你可以說話、看著它做、邊做邊修正。** 想讓它結束時，用「停止」按鈕。"
     },
     "cmp:openai-skydive:fb[0].miss": {
       "h": "5a807c519441",
@@ -518,12 +518,12 @@
       "t": "如果你已在付 Pro 且用它填表單，就繼續用 Skydive。"
     },
     "cmp:openai-skydive:fb[1].love": {
-      "h": "46d38371ae62",
-      "t": "**你的畫面去任何地方之前它會先問你。** Freefall 會點名接收的公司，你說不就什麼也不送。"
+      "h": "c19187e3bf52",
+      "t": "**它會先問過你，再分享你的畫面。** Freefall 會點名每一家會收到這些內容的公司，在你同意之前什麼也不送。它會記住你的回答。"
     },
     "cmp:openai-skydive:fb[1].miss": {
-      "h": "7c492c491a2c",
-      "t": "**Linux 版還沒準備好。** 它接不了語音指令，還拒絕編輯我們的試算表。"
+      "h": "0ac0cf8e1f04",
+      "t": "**Linux 版還沒準備好。** 我們試過的預覽版只接受輸入的請求，還拒絕編輯我們的試算表。"
     },
     "cmp:openai-skydive:fb[1].take": {
       "h": "9a81c745b22a",
@@ -570,8 +570,8 @@
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "3d6200f4d6c0",
-      "t": "**ChatGPT Pro 和 Business Premium 訂閱者。** Pro 每月 $100 起，在 EEA、英國或 Switzerland 不包含 Skydive。ChatGPT 和 Codex 消耗同一額度，所以你用得越多，能剩的時間就越少。"
+      "h": "4a312bdac761",
+      "t": "**ChatGPT Pro 和 Business Premium 訂閱者。** Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。ChatGPT 和 Codex 消耗同一額度，所以你用得越多，能得到的時間就越少。"
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",
