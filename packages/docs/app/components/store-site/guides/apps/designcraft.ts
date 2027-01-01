@@ -16,7 +16,7 @@ export const designcraft: AppGuide = {
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "DesignCraft lets you lay out newsletters, magazines and books without an Adobe subscription. Sharing an editable layout takes more care than sending a PDF.",
+    "You can lay out a newsletter in DesignCraft for free. What happens when a client asks for **the editable InDesign file** along with the PDF?",
   edition: "Reviewed December 2026 · Pre-alpha",
   choice: "A free, open-source alternative to Adobe InDesign",
   reason:
@@ -29,7 +29,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "Use **DesignCraft** if you deliver a finished PDF. If another designer will edit the file, check the layout in InDesign before you hand it over.",
+      "We’d use **DesignCraft** for a newsletter we deliver as a PDF. Keep **InDesign** if a client needs an editable .indd file. If they accept IDML, check the layout in InDesign before handing it over.",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
@@ -38,7 +38,7 @@ export const designcraft: AppGuide = {
     bad: [
       "**Save your layout yourself.** The version Agent-Native installs brings unsaved edits back after a reload or a crash, but doesn’t save the file for you.",
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
-      "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
+      "**Missing pages.** Most layouts we sent back to InDesign as IDML changed. Some lost the first page.",
       "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
     ],
   },
@@ -66,26 +66,26 @@ export const designcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Only 5 of 16 returned IDML layouts matched in InDesign**, and none of the nine with linked pictures passed.",
+        "**Don’t count on sending a layout back to InDesign.** Most came back changed, and none with linked pictures came back intact.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Layouts sent back as IDML",
           cells: [
-            { status: "partial", text: "5 of 16 passed" },
-            "Colors shifted, line breaks moved, **two layouts lost their first page**, and one exported file crashed InDesign on opening.",
+            { status: "partial", text: "Most changed" },
+            "Colors shifted, line breaks moved, some layouts **lost the first page** and one file crashed InDesign both times we opened it.",
           ],
         },
         {
           app: "Of those, layouts with linked pictures",
           cells: [
-            { status: "missing", text: "0 of 9 passed" },
+            { status: "missing", text: "None matched" },
             "Choosing the picture folder restored missing images, but DesignCraft embedded them in the file. EPS images stayed missing.",
           ],
         },
       ],
     },
-    body: "**You can send an editable copy, but you can’t save an InDesign .indd file.** DesignCraft exports IDML, which InDesign can open.\n\nIf the layout has to match exactly, keep editing in InDesign. Colors can shift on return even when the color values stay the same.",
+    body: "DesignCraft can export an editable IDML copy, but it **can’t save .indd**. If the layout has to match exactly, keep editing in InDesign. Colors can shift on return even when the color values stay the same.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
@@ -101,7 +101,7 @@ export const designcraft: AppGuide = {
       "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\nFive layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts.",
+      "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\n5 of 16 layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts.",
     ],
   ],
   original: "indesign",
@@ -121,12 +121,12 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "Linked frames save you from cutting and pasting paragraphs between pages. When we added a line at the top, the extra text carried straight on into the next frame.",
+            "Linked frames save you from cutting and pasting paragraphs between pages.",
           ],
         },
         {
           text: [
-            "An article can still run out of room at the end of the last frame when the page count is fixed, cutting off the ending.",
+            "If the page count is fixed, **check the last paragraph** after you move a picture. The columns can wrap neatly while the end of the article gets cut off.",
           ],
         },
       ],
@@ -146,12 +146,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**On Linux, we opened an .indd flyer and changed a headline.** The edit survived when we reopened the DesignCraft copy, but four fonts were missing and text overflowed its frames. The command-line tool lost text in all four .indd files we tried separately.",
+            "**Check where the text ends.** On Linux, our headline edit survived in the DesignCraft copy of an .indd flyer, but with substitute fonts the app flagged overflow in every block of text.",
           ],
         },
         {
           text: [
-            "Missing fonts can cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed. Below, opening an IDML booklet without its fonts substitutes every contents line in pink and flags 78 errors.",
+            "DesignCraft’s separate command-line tool lost text in every .indd file we tried. Even with the original fonts and pictures, our booklet had frames that cut off text. In the IDML example below, pink marks missing fonts throughout the contents page.",
           ],
         },
         {
@@ -181,7 +181,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "Ask for an IDML copy too. DesignCraft replaced missing fonts in both .indd files we opened on a Mac. Check the line breaks before you print.",
+            "Ask for an IDML copy too. Check the fonts and line breaks before printing. The web edition substituted fonts in both .indd layouts we tried.",
           ],
         },
       ],
@@ -231,7 +231,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**For personalized letters or invitations, keep using InDesign.** We couldn’t select our address list in DesignCraft’s Data Merge, so we couldn’t produce the individual copies.",
+            "For personalized letters or invitations, **keep using InDesign**. In the web edition of DesignCraft installed through Agent-Native, we couldn’t select our address list in Data Merge to produce individual copies.",
           ],
         },
         {
@@ -249,12 +249,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, though you have to select PDF/X-1a or PDF/X-4 yourself.** The Commercial Printing preset doesn’t pick a PDF/X standard automatically.",
+            "**Yes, but pick PDF/X-1a or PDF/X-4 yourself.** Ask your printer which one they want. The Commercial Printing preset doesn’t select one for you.",
           ],
         },
         {
           text: [
-            "A placed PDF or RGB colors in the layout can fail the PDF/X-4 check. PDF/X-1a converts RGB automatically, though a user reported gray or brown bands in blue gradients.",
+            "Our PDF/X checks covered only the command-line tool. A placed PDF or RGB colors in the layout can fail its PDF/X-4 check. PDF/X-1a converts RGB automatically, though a user reported gray or brown bands in blue gradients.",
           ],
         },
       ],
@@ -263,7 +263,7 @@ export const designcraft: AppGuide = {
   ],
   notes: {
     "open-indd-files":
-      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened with the command-line tool lost text, and three were missing fonts. On Linux, we could edit a headline in an imported flyer and reopen the DesignCraft copy.",
+      "Save a DesignCraft copy and check for missing text. Our headline edit survived in the Linux app, but the flyer had overflowing text. Every .indd file we tried with the separate command-line tool lost text, even one with its original fonts. DesignCraft also drops endnotes without warning.",
     "paragraph-and-character-styles":
       "Change a style in DesignCraft and the text that uses it updates. Both apps list support for styling text that matches a pattern, such as every price.",
     "parent-pages":
@@ -281,9 +281,9 @@ export const designcraft: AppGuide = {
     "see-each-ink-before-printing":
       "Both apps let you preview one ink at a time, including spot colors.",
     "epub-books":
-      "In DesignCraft, use File → Export EPUB → Choose to pick a cover. Our ebook kept the original image. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
+      "In DesignCraft, use File → Export EPUB → Choose to pick a cover. Our ebook kept the original image. In the web edition, we got chapter headings into the contents by setting the heading style to export as h1, turning on Split Document in that style and splitting by export tags. Fixed pages export as pictures rather than live text.",
     "contents-indexes-and-multi-file-books":
-      "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Our two chapters filled pages 1–4 and 5–8 of one PDF. We didn’t test a shared index.",
+      "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Page numbers continued from one chapter to the next in our PDF. We didn’t test a shared index.",
     "personalized-copies-from-a-spreadsheet":
       "For personalized letters, use InDesign. In the version of DesignCraft you install here, Data Merge opened but we couldn’t choose an address list.",
     "indesign-plug-ins-and-scripts":
@@ -310,13 +310,13 @@ export const designcraft: AppGuide = {
     ],
     [
       "Is DesignCraft ready for paid print work?",
-      "**DesignCraft is still in pre-alpha.** Only 5 of 16 IDML handoffs came back intact, RGB colors can fail PDF/X-4 checks, and PDF/X-1a has a reported gradient-banding bug.",
+      "**DesignCraft is still pre-alpha.** Most IDML layouts changed on return to InDesign. In our command-line checks, RGB colors could fail PDF/X-4 validation. A user reported banding in blue gradients with PDF/X-1a.",
       "What DesignCraft still lacks",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md",
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "**Try a copy before you cancel.** DesignCraft kept our edits to a text template and an eight-page brochure on a Mac. It replaced missing fonts in both. All four .indd files we tried separately with the command-line tool lost text, and DesignCraft drops endnotes without warning.",
+      "**Try a copy before you cancel.** The web edition kept our edits to a text template and a brochure in DesignCraft copies, but replaced missing fonts in both. Every .indd file we tried with the separate command-line tool lost text. DesignCraft drops endnotes without warning.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
