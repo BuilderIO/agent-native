@@ -13,6 +13,7 @@ import {
   TaskGet,
 } from "./task-guide";
 
+const libreOfficeDraw = "LibreOffice Draw";
 const media = "/store-preview/guides/visio/";
 const pair = "grid items-center gap-5 md:grid-cols-2 md:gap-10 lg:gap-14";
 const heading =
@@ -71,7 +72,7 @@ export default function VisioGuide() {
                   rel="noopener noreferrer"
                   href="https://www.libreoffice.org/discover/draw/"
                 >
-                  {"LibreOffice Draw"}
+                  {libreOfficeDraw}
                 </a>
               ),
             }}
@@ -129,7 +130,7 @@ export default function VisioGuide() {
               alt: t("store.howto.visio.missing"),
             },
             {
-              name: "LibreOffice Draw",
+              name: libreOfficeDraw,
               icon: "libreoffice.png",
               file: "substation-libreoffice.webp",
               alt: t("store.howto.visio.kept"),
@@ -196,7 +197,7 @@ export default function VisioGuide() {
               cells: [yes, yes, no, t("store.howto.visio.most"), no],
             },
             {
-              app: "LibreOffice Draw",
+              app: libreOfficeDraw,
               cells: [yes, yes, yes, no, no],
             },
             {
