@@ -81,8 +81,8 @@
       "t": "Uma semana de trabalho sintética no Agent-Native Calendar com blocos de eventos coloridos e três blocos de foco sugeridos na parte inferior, do mod opcional Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "99d7ae618f08",
-      "t": "Nossas descrições do Agent-Native Calendar vêm de sua listagem, de imagens publicadas de agendas sintéticas e do app hospedado, conferido em 30 de dezembro de 2026, além de testarmos seis arquivos de calendário (quatro com eventos recorrentes rejeitados, dois sem eventos recorrentes aceitos) e 12 arquivos ICS distintos pelo leitor de Importação (quatro da Mozilla, oito da biblioteca icalendar; três duplicatas exatas contadas uma vez; 21 eventos mantiveram seus títulos; salvar em uma conta não foi testado). Usamos um link de reserva recorrente em uma cópia local de desenvolvimento, com um calendário sintético e sem envio de e-mails. Um visitante sem login viu 14 de 16 horários em um dia com dois conflitos. Duas tentativas nesse dia foram rejeitadas como ocupadas. Uma reserva em outro dia foi concluída com sucesso. No site hospedado, outro visitante sem login viu a disponibilidade correta. O envio para as 9:30 não mostrou confirmação nem erro, o horário continuou disponível e não apareceu nenhum evento no calendário do anfitrião. Não verificamos sincronização de retorno, feeds externos ou mods ao vivo."
+      "h": "2cec9773ab43",
+      "t": "Nossas descrições do Agent-Native Calendar vêm de sua listagem, de imagens publicadas de agendas sintéticas e do app hospedado, conferido em 30 e 31 de dezembro de 2026, além de testarmos seis arquivos de calendário (quatro com eventos recorrentes rejeitados, dois sem eventos recorrentes aceitos) e 12 arquivos ICS distintos pelo leitor de Importação (quatro da Mozilla, oito da biblioteca icalendar; três duplicatas exatas contadas uma vez; 21 eventos mantiveram seus títulos; salvar em uma conta não foi testado). Usamos um link de reserva recorrente em uma cópia local de desenvolvimento, com um calendário sintético e sem envio de e-mails. Um visitante sem login viu 14 de 16 horários em um dia com dois conflitos. Duas tentativas nesse dia foram rejeitadas como ocupadas. Uma reserva em outro dia foi concluída com sucesso. No site hospedado, outro visitante sem login viu a disponibilidade correta. O envio para as 9:30 não mostrou confirmação nem erro, o horário continuou disponível e não apareceu nenhum evento no calendário do anfitrião. Em 31 de dezembro, o app hospedado mostrou eventos de uma agenda de teste do Google conectada. Não verificamos sincronização de retorno, feeds externos ou mods ao vivo."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -273,12 +273,12 @@
       "t": "O que esperar"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "1f5be3d26862",
-      "t": "Sincronização com Google no código, não testada ao vivo"
+      "h": "cf7a282a9d10",
+      "t": "Mostrou eventos do Google; sincronização nos dois sentidos não testada"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
-      "h": "6ef9ec443649",
-      "t": "Seus eventos ficam no Google Calendar, então **nada precisa ser transferido**. Não testamos ao vivo a sincronização nos dois sentidos."
+      "h": "c8d7da1593ac",
+      "t": "Seus eventos ficam no Google Calendar, então **nada precisa ser transferido**. O app hospedado mostrou eventos de uma agenda de teste do Google conectada. Não testamos ao vivo a sincronização nos dois sentidos."
     },
     "rev:calendar:compat.table.row[1].c[0]": {
       "h": "fb701d270fa6",
@@ -429,8 +429,8 @@
       "t": ", e o agente dele pode adicionar "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "8326a85995c0",
-      "t": "**No site hospedado, um visitante enviou o formulário, mas nenhum evento apareceu.** O horário continuou disponível. Não houve confirmação nem erro, então não sabemos o motivo.\n\nEm uma cópia local, um visitante reservou às 10 a.m. e a reunião apareceu no calendário. O próximo visitante já não via esse horário. Dois outros horários apareciam como disponíveis, mas voltaram como ocupados quando o visitante tentou reservar.\n\nO Agent-Native Calendar não recebe pagamentos. Não verificamos e-mails de lembrete nem a sincronização ao vivo com o Google."
+      "h": "b27a605cf13b",
+      "t": "**No site hospedado, um visitante enviou o formulário, mas nenhum evento apareceu.** O horário continuou disponível. Não houve confirmação nem erro, então não sabemos o motivo.\n\nEm uma cópia local, um visitante reservou às 10 a.m. e a reunião apareceu no calendário. O próximo visitante já não via esse horário. Dois outros horários apareciam como disponíveis, mas voltaram como ocupados quando o visitante tentou reservar.\n\nO Agent-Native Calendar não recebe pagamentos. Não verificamos e-mails de lembrete nem a sincronização nos dois sentidos com o Google."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
