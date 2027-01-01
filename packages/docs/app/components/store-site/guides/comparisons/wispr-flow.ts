@@ -18,7 +18,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow lists dictation in any app. Hex pastes into whatever app you are in, Handy into any text field, and OpenWhispr at your cursor. In our Linux test all three pasted at the cursor in a blank document and an unsent draft.",
+        note: "Wispr Flow lists dictation in any app. Hex, Handy and OpenWhispr all paste straight at your cursor in documents and drafts.",
         tested: [1, 2, 3],
       },
       {
@@ -31,7 +31,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow always transcribes in the cloud. Hex downloads its model on first run and then transcribes on your machine. Handy works completely offline. OpenWhispr's local models keep audio on your device, and its cloud mode is optional. In our Linux test each free app brought the same passage out offline as it had online.",
+        note: "Wispr Flow always transcribes in the cloud. Hex, Handy and OpenWhispr all transcribe locally offline once you download a speech model (OpenWhispr also offers optional cloud mode).",
         tested: [1, 2, 3],
       },
       {
@@ -44,7 +44,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: 'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but it typed the words “new paragraph”. Hex 3.9.1 has a Spoken formatting switch in Labs, off by default. In a Mac file test the same fillers stayed. Handy removed "um" but kept "you know" in our Linux test; its punctuation varied between tries of the same recording and final full stops were missing. OpenWhispr\'s cleanup is off by default, so "um" and "you know" stayed in our Linux test; its punctuation was present but one sentence split in the wrong place.',
+        note: 'Wispr Flow formats using the app and textbox around your words. Hex strips "um" and "you know" and formats dollar amounts during Linux dictation, though "new paragraph" stays literal unless you enable Spoken formatting in Labs (and Mac file transcription left fillers in). Handy strips "um" but keeps "you know", with uneven punctuation on Linux. OpenWhispr leaves fillers in until you turn cleanup on.',
         tested: [1, 2, 3],
       },
       {
@@ -57,7 +57,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow can add words you correct to its dictionary automatically. In three recordings, Wispr Flow and Handy spelled all eight name mentions right both before and after we added the names, so these recordings can’t show that their word lists help. Only Hex had names to fix. It got five of the eight right both times, so its vocabulary didn’t fix them. Adding Priya Nair didn’t fix the name on Linux in either Hex or Handy. OpenWhispr has a dictionary, but its makers say the default Ribbon 1 model can't use it for dictation, so added words did not change our result.",
+        note: "Wispr Flow can add words you correct to its dictionary automatically. Handy handled names accurately on Mac without custom entries, though custom words didn’t reliably fix unfamiliar names on Linux in Hex or Handy, and Hex’s vocabulary didn’t fix misspelled names on Mac either. OpenWhispr’s default Ribbon 1 model can’t use its dictionary for dictation.",
         tested: [0, 1, 2, 3],
       },
       {
@@ -82,7 +82,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy/blob/bd77b22ee33231114da09aff91b37810b9d0e955/src-tauri/src/tray.rs#L852",
           "https://github.com/OpenWhispr/openwhispr/blob/58b4c8a60e56e3e1340295bcd886e287a84ec62c/src/components/HistoryView.tsx#L265",
         ],
-        note: "Wispr Flow lists a Paste last transcript shortcut for Mac and Windows. In our Linux test, Ctrl+Alt+V pasted one copy per press in Hex. We found no equivalent shortcut in Handy or OpenWhispr. Copy the dictation from history and paste it yourself in either app.",
+        note: "Wispr Flow lists a Paste last transcript shortcut on Mac and Windows, and Hex uses Ctrl+Alt+V on Linux. Handy and OpenWhispr have no equivalent shortcut. Copy from history and paste manually.",
         tested: [1, 2, 3],
       },
       {
@@ -107,7 +107,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Hex 3.9.1 (December 19, 2026), Handy 0.10.3 (December 7, 2026) and OpenWhispr 1.12.8 (December 24, 2026) are MIT on GitHub, with about 12,000, 44,000 and 14,000 stars when we checked on December 26, 2026. Wispr Flow is a hosted product.",
+        note: "Hex, Handy and OpenWhispr are MIT-licensed on GitHub. Wispr Flow is a hosted product.",
       },
     ],
   },
@@ -124,26 +124,26 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "Hex",
-      love: '**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out "um" and "you know", and kept working the same offline.',
-      miss: "**Check names before sending.** Hex misheard Priya on Linux and misspelled Rodolfo on Mac even with a phonetic hint.",
+      love: "**Hex pastes at the cursor and strips filler words** while working offline once its model is downloaded.",
+      miss: "**Check names before sending.** Unfamiliar names can still come out wrong even after adding them to the vocabulary.",
       takeaway:
-        "Choose Hex if you want local dictation with cleanup steps you control. It got the name in our Linux test wrong every time, and there is no phone app.",
+        "Choose Hex if you want local dictation with cleanup steps you control. Double-check names, and note there is no phone app.",
       quotes: [],
     },
     {
       name: "Handy",
-      love: '**Handy spelled the names correctly without a custom word list on Mac.** In our Linux test Handy delivered text in a blank document and an unsent draft, removed "um", and kept working the same offline.',
-      miss: '**On Linux, its punctuation varied and it missed a name.** The same recording got different punctuation between tries, final full stops were missing, "you know" stayed, and adding Priya Nair to its custom words changed nothing.',
+      love: "**Handy offers simple, completely offline dictation** that handled names cleanly on Mac without a custom word list.",
+      miss: '**Punctuation can vary on Linux**, final periods can drop, and "you know" stays in.',
       takeaway:
-        "Choose Handy if you want free, completely offline dictation and do not need cleanup steps. Its punctuation varied between tries in our Linux test, and it got the name wrong.",
+        "Choose Handy if you want free, completely offline dictation and don’t need cleanup steps. Proof punctuation and unfamiliar names on Linux.",
       quotes: [],
     },
     {
       name: "OpenWhispr",
-      love: "**It pasted at the cursor offline, with words showing as you talk.** In our Linux test OpenWhispr delivered text in a blank document and an unsent draft on its on-device route, and kept working the same offline.",
-      miss: "**Cleanup is off by default, and its dictionary cannot guide the default model.** Fillers stayed in our test, the name came out wrong every try, and spoken formatting stayed as words. When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
+      love: "**OpenWhispr dictates offline with live text as you speak**, with optional cloud models and an iPhone app.",
+      miss: "**Cleanup is off by default, and Ribbon 1 ignores your dictionary.** Check names and fillers, and watch for truncated SRT subtitle exports.",
       takeaway:
-        "Choose OpenWhispr if you want cleanup, translation and an assistant, with local models or your own provider key. Cleanup is off until you turn it on, and it got the name in our test wrong every time.",
+        "Choose OpenWhispr if you want cleanup, translation and an assistant, locally or with your own provider key. Turn cleanup on and switch off Ribbon 1 if custom names matter.",
       quotes: [],
     },
   ],
@@ -182,5 +182,5 @@ export const wisprFlow: GuideData = {
   takeaway:
     "**Switch to Handy** if you want free, completely offline dictation and nothing else.\n\n**Switch to Hex** if you want local dictation with cleanup steps you control and filler words removed.\n\n**Switch to OpenWhispr** if you want cleanup, translation and an assistant, on local models or a provider you connect.\n\n**Who should stay with Wispr Flow?** Stay if you dictate across your phone and computer and polished formatting is worth the monthly price. For offline dictation on an iPhone, try OpenWhispr first. Switch its model-training choice off in Settings > Data and Privacy if you do not want your dictation used to improve its models.",
   method:
-    "On December 28 we played three LibriSpeech readings through a virtual microphone on a Mac. Handy 0.10.3 and Hex 3.9.1 used the same Parakeet Unified English 0.6B Q8_0 model. Across 528 words, Handy made 6 errors and Hex made 11. With Whisper Base, Handy made 37. We counted substitutions, insertions and deletions. These readings don’t tell us how well the apps handle conversation. Wispr Flow, which needs the internet, ran the same readings on a different Mac. It made 14 errors before we added the names to its dictionary and 15 after. We don’t compare its waiting times with Handy’s or Hex’s. We didn’t run OpenWhispr on them. With internet access blocked, we tested the files directly and got 7 errors in Handy and 11 in Hex. We couldn’t verify live dictation offline on this Mac. In the name check, Handy got all eight right without custom entries. Hex wrote Rudolfo for Rodolfo three times despite a phonetic hint.\n\nVersions checked on GitHub on December 26, 2026: Hex 3.9.1 (December 19, 2026), MIT, about 12,000 stars; Handy 0.10.3 (December 7, 2026), MIT, about 44,000 stars; OpenWhispr 1.12.8 (December 24, 2026), MIT, about 14,000 stars. Wispr Flow prices and plan limits come from its own pricing page, checked December 26, 2026: Free has a weekly dictation allowance, Pro is $15 a month or $12 a month billed yearly. Cloud transcription, model-training defaults and context handling come from Wispr's own data controls page and help center, checked December 26, 2026. Where the table doesn't say we tested something, the answer comes from the makers' own pages. On Linux, Hex 3.9.1 dictated our invented passages, spoken by a synthetic voice, through a virtual microphone into a blank document and an unsent message draft. Hex was tested from its official Linux .deb package on Ubuntu 24.04. Fillers were removed, the spoken correction was transcribed word for word rather than applied, and $1,240 was kept, a spoken new-paragraph instruction stayed as words, and the name Priya came out wrong in every try. The same passage came out word for word the same with the network cut, and Ctrl+Alt+V pasted the last dictation again. In separate Mac file tests with the same invented passages on December 26, 2026, Hex kept Priya correctly and the filler words stayed, the opposite result. The two tests used a different voice, operating system and input method, so the results are not directly comparable. On Linux, Handy 0.10.3 (its official .deb package, started as shipped with no sandbox switch) dictated the same passages through a virtual microphone. It removed \"um\" but kept \"you know\", its punctuation varied between tries of the same recording and final full stops were missing, the name Priya came out wrong every try even after adding Priya Nair to its custom words, and a spoken new-paragraph instruction stayed as words. With the network cut it came out like its online try. We found no shortcut in Handy to paste the last dictation again. OpenWhispr 1.12.8 on Linux (its official .deb package; we passed no sandbox switch, and the app starts one window with the sandbox off itself) dictated the same passages on its on-device route with no account and its cleanup off, as shipped. Fillers stayed, the name Priya came out wrong every try, one sentence split in the wrong place, and the space before the dollar amount was missing. Its dictionary could not guide the default Ribbon 1 model, which its makers state on the dictionary page. With the network cut it came out word for word the same. We found no shortcut to paste the last dictation again on OpenWhispr's Shortcuts page. Its cloud route needs an account and was not tested. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a different made-up recording offline, keeping Tuesday at 10, Maya's Friday budget, the April 15 launch and the $500 total, with numbers and dates reformatted. Its download checks (maker checksum, signing and notarization) passed. That was not the same recording as our passages, and not a test of its window or live dictation. User quotes sit in each app's review on the alternatives page. They come from Hacker News comments and GitHub issues written by people describing their own use or tests, checked December 26, 2026. We found no suitable negative Hex comment and no firsthand praise comment for OpenWhispr on those sources. These individual experiences do not show how common a problem or benefit is. Screenshot capture in Wispr Flow is not stated on the Wispr pages we could read, so we make no claim about it.",
+    "On December 28 we played three LibriSpeech readings through a virtual microphone on a Mac. Handy 0.10.3 and Hex 3.9.1 used the same Parakeet Unified English 0.6B Q8_0 model. Across 528 words, Handy made 6 errors and Hex made 11. With Whisper Base, Handy made 37. We counted substitutions, insertions and deletions. These readings don’t tell us how well the apps handle conversation. Wispr Flow, which needs the internet, ran the same readings on a different Mac. It made 14 errors before we added the names to its dictionary and 15 after. We don’t compare its waiting times with Handy’s or Hex’s. We didn’t run OpenWhispr on them. With internet access blocked, we tested the files directly and got 7 errors in Handy and 11 in Hex. We couldn’t verify live dictation offline on this Mac. In the name check, Handy and Wispr Flow got all eight right both before and after custom entries, while Hex got five of eight both times and wrote Rudolfo for Rodolfo three times despite a phonetic hint. On our Mac, Hex automatically downloaded about 733 MB of speech model files on first launch. In OpenWhispr 1.12.8 with Ribbon, importing a 10.7-second clip exported a single SRT caption covering only the first three seconds.\n\nVersions checked on GitHub on December 26, 2026: Hex 3.9.1 (December 19, 2026), MIT, about 12,000 stars; Handy 0.10.3 (December 7, 2026), MIT, about 44,000 stars; OpenWhispr 1.12.8 (December 24, 2026), MIT, about 14,000 stars. Wispr Flow prices and plan limits come from its own pricing page, checked December 26, 2026: Free has a weekly dictation allowance, Pro is $15 a month or $12 a month billed yearly. Cloud transcription, model-training defaults and context handling come from Wispr's own data controls page and help center, checked December 26, 2026. Where the table doesn't say we tested something, the answer comes from the makers' own pages. On Linux, Hex 3.9.1 dictated our invented passages, spoken by a synthetic voice, through a virtual microphone into a blank document and an unsent message draft. Hex was tested from its official Linux .deb package on Ubuntu 24.04. Fillers were removed, the spoken correction was transcribed word for word rather than applied, and $1,240 was kept, a spoken new-paragraph instruction stayed as words, and the name Priya came out wrong in every try. The same passage came out word for word the same with the network cut, and Ctrl+Alt+V pasted the last dictation again. In separate Mac file tests with the same invented passages on December 26, 2026, Hex kept Priya correctly and the filler words stayed, the opposite result. The two tests used a different voice, operating system and input method, so the results are not directly comparable. On Linux, Handy 0.10.3 (its official .deb package, started as shipped with no sandbox switch) dictated the same passages through a virtual microphone. It removed \"um\" but kept \"you know\", its punctuation varied between tries of the same recording and final full stops were missing, the name Priya came out wrong every try even after adding Priya Nair to its custom words, and a spoken new-paragraph instruction stayed as words. With the network cut it came out like its online try. We found no shortcut in Handy to paste the last dictation again. OpenWhispr 1.12.8 on Linux (its official .deb package; we passed no sandbox switch, and the app starts one window with the sandbox off itself) dictated the same passages on its on-device route with no account and its cleanup off, as shipped. Fillers stayed, the name Priya came out wrong every try, one sentence split in the wrong place, and the space before the dollar amount was missing. Its dictionary could not guide the default Ribbon 1 model, which its makers state on the dictionary page. With the network cut it came out word for word the same. We found no shortcut to paste the last dictation again on OpenWhispr's Shortcuts page. Its cloud route needs an account and was not tested. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a different made-up recording offline, keeping Tuesday at 10, Maya's Friday budget, the April 15 launch and the $500 total, with numbers and dates reformatted. Its download checks (maker checksum, signing and notarization) passed. That was not the same recording as our passages, and not a test of its window or live dictation. User quotes sit in each app's review on the alternatives page. They come from Hacker News comments and GitHub issues written by people describing their own use or tests, checked December 26, 2026. We found no suitable negative Hex comment and no firsthand praise comment for OpenWhispr on those sources. These individual experiences do not show how common a problem or benefit is. Screenshot capture in Wispr Flow is not stated on the Wispr pages we could read, so we make no claim about it.",
 };

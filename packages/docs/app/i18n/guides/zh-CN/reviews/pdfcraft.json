@@ -97,8 +97,8 @@
       "t": "PdfCraft 中的旅行指南页面，左侧是工具栏，中间的缩略图中选中了一页"
     },
     "rev:pdfcraft:perf": {
-      "h": "bdac7b8a6e41",
-      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。在 ONLYOFFICE 中，为了保留 56 页，我们分批删除了其余 544 页，耗时超过一分钟。\n\n如果 PdfCraft 卡住，请尝试缩小页面范围。在两次单独尝试提取 201 页时，其网页版既没有生成文件，也没有报错。两次分别等了 90 秒和 5 分钟。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。ONLYOFFICE 没有直接按范围提取的工具，因此从长 PDF 中截取一部分要耗时得多。\n\n如果 PdfCraft 网页版卡住，请尝试缩小页面范围。一次提取两百多页可能会静默失败。"
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",

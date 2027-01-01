@@ -100,12 +100,12 @@ faqs:
 
 行動項目要由一位具名的人負責，而且他知道期限，才會被完成。**每一項都寫成任務、人名和日期**：「和金流廠商確認 5 月 20 日的日期（Marcus，週五）」。負責人絕對不要寫「我們」或「團隊」。
 
-如果筆記沒寫誰接下某項任務，寄出前先問清楚。如果沒有提到日期，就寫「下次同步會議前」，不要留空。每個待解問題也要有負責人：負責取得答案的與會者。Fernhill 的清單現在是：
+如果筆記沒寫誰接下某項任務，寄出前先問清楚。如果沒有談定日期，就寫「日期待確認」，再去問負責這項任務的人。每個待解問題也要有負責人：負責取得答案的與會者。Fernhill 的清單現在是：
 
 - 和金流廠商確認 5 月 20 日的日期（Marcus，週五）
 - 把最終的首頁照片檔傳給 Marcus（Dana，週三）
 - 誰寫上線通知信？（Theo 在週五前詢問沒參加同步會議的 Lena）
-- 舊的部落格連結會轉址到新網站嗎？（Marcus 在下次同步會議前確認）
+- 舊的部落格連結會轉址到新網站嗎？（Marcus，日期待確認）
 
 ### 4. 寫兩句話的概述
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## 如何用 Agent-Native Clips 撰寫會議摘要

@@ -100,12 +100,12 @@ faqs:
 
 一个行动项只有在由一个具体的人负责、而且这个人知道截止时间时，才会完成。**每项都写成“任务、人名、日期”**：“和支付服务商确认 5 月 20 日的日期（Marcus，周五）”。永远不要用“我们”或“团队”作为负责人。
 
-如果笔记里没写谁接了某项任务，发出之前先问清楚。如果没提到日期，就写“下次同步会前”，不要留空。每个未解决的问题也要有负责人：负责去找答案的那位参会者。现在 Fernhill 的列表是这样的：
+如果笔记里没写谁接了某项任务，发出之前先问清楚。如果没有商定日期，就写“日期待确认”，再去问负责这项任务的人。每个未解决的问题也要有负责人：负责去找答案的那位参会者。现在 Fernhill 的列表是这样的：
 
 - 和支付服务商确认 5 月 20 日的日期（Marcus，周五）
 - 把最终的首页照片文件发给 Marcus（Dana，周三）
 - 上线邮件谁来写？（Theo 去问缺席同步会的 Lena，周五前）
-- 旧的博客链接会重定向到新网站吗？（Marcus 在下次同步会前确认）
+- 旧的博客链接会重定向到新网站吗？（Marcus，日期待确认）
 
 ### 4. 写两句话的概述
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## 如何用 Agent-Native Clips 写会议总结

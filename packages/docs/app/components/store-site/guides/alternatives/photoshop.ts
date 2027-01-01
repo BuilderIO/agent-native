@@ -107,15 +107,15 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
-          "**A teammate can carry on in Photoshop.** The new city name on the poster stayed editable in the PSD and kept its font, size and spacing.",
-          "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can keep editing masks and Curves.** In the version you install here, we could still paint on the mask and move the point on the curve after reopening the PSD.",
+          "**A teammate can carry on in Photoshop.** Simple text stays editable when you send the PSD back.",
+          "**Blend two photos without cutting either one out.** Screen lets one show through the other, and you can switch back to Normal any time.",
+          "**You can keep editing masks and Curves.** Save, come back later and pick up where you left off.",
         ],
         bad: [
-          "**Very large PSDs can exceed the web app’s memory limit.** PhotoCraft’s 0.24.6 web release opened our 604 MB file but refused our 708 MB file. On December 30, 2026, release 0.25.0 opened the larger file, and so did the version our Store installs, 0.24.6 with our changes for large files.",
-          "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
-          "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
-          "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
+          "**If a very large PSD won’t open, update PhotoCraft.** Older releases can run out of memory.",
+          "**Users report crashes and slow menus.** Work on a copy.",
+          "**The brush is limited.** In the version you install here, changing its size or hardness may not do anything. In the Mac app, quick, tight loops can come out with corners.",
+          "**Expect to finish fine edges by hand.** Photoshop makes a much cleaner cutout.",
         ],
         quotes: [
           {

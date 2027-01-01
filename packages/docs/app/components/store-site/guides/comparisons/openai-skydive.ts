@@ -18,7 +18,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/docs/configuration.md#L402",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "OpenAI describes voice input on Mac and Windows. We used typed requests in Skydive and didn’t test voice input. DeskDive needs a separate speech service, which can run locally. We typed in DeskDive and in Freefall, whose Linux build had no voice input. Opensky read Friday’s quantity back correctly on a graphics card. LocalDive ran offline but misheard both requests and asked a question instead of acting.",
+        note: "Opensky understood what we said. LocalDive misheard us. DeskDive needs a separate speech service, and the Linux preview of Freefall we tried took only typed requests. We haven’t tried talking to Skydive.",
         tested: [2, 4],
       },
       {
@@ -32,11 +32,11 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/src/control/owner/dialogue/turn.rs#L1525",
           "https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/src/localdive/session/duplex.py#L494",
         ],
-        note: "OpenAI says Skydive often starts before you finish speaking. We didn’t test that timing. Freefall’s command-line tool can start from a partial transcript. DeskDive and LocalDive wait for the final transcript to start a task. Opensky’s code shows your words while you talk but sends the request only after you pause. Our Linux tests used typed requests or prerecorded sentences, so they couldn’t show this.",
+        note: "OpenAI says Skydive often starts before you finish speaking, and Freefall’s command-line tool can too. The others wait until you’re done. We haven’t tried this ourselves.",
       },
       {
         id: "spreadsheet-edit",
-        name: "Changed the cell in our Linux test",
+        name: "Edits a spreadsheet offline on Linux",
         values: ["unknown", "missing", "missing", "missing", "missing"],
         reasons: ["No Linux version listed"],
         sources: [
@@ -46,7 +46,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "We asked each free app on Linux, with a local model, to change one number in a made-up spreadsheet, and none changed the requested cell correctly. Opensky changed the wrong cell and later claimed success for changes that were not in the saved sheet. LocalDive completed 0 of 6 typed steps with both its tiny and balanced models. Freefall would not edit in Linux background mode, and DeskDive never edited a cell; its one visible success was highlighting the cell.",
+        note: "None of the four got the edit right. Opensky changed the wrong cell, then said it had fixed it. LocalDive picked the wrong cell and changed nothing. Freefall refused to make the edit. DeskDive only pointed at the cell.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -60,7 +60,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/docs/configuration.md#L433",
           "https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/docs/safety.md#L84",
         ],
-        note: "OpenAI lists a stop button, two presses of Escape, the start shortcut or moving the mouse. We didn’t test those stop controls in Skydive. DeskDive documents a spoken stop command and LocalDive lists a Stop button, but we couldn’t demonstrate a stop in either on Linux. Escape stopped Opensky. A stop signal stopped Freefall once. Mouse movement didn’t stop Opensky, Freefall or LocalDive, and Escape didn’t stop Freefall or LocalDive.",
+        note: "OpenAI says you can stop Skydive with the Stop button, or by pressing Escape twice on a Mac. Moving the mouse can pause it, but some actions may carry on. We haven’t tried those. Escape stops Opensky, but moving the mouse may not. On Linux, neither one stopped Freefall or LocalDive for us, and Escape didn’t stop DeskDive.",
         tested: [1, 2, 4],
       },
       {
@@ -74,7 +74,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Skydive runs inside ChatGPT, so its models are OpenAI’s. Freefall’s local route stayed on loopback in our test. Opensky’s built-in commands ran offline, but its model steps failed. DeskDive’s local brain stayed on loopback without finishing a turn. LocalDive’s tiny and balanced profiles decided locally and picked wrong cells.",
+        note: "Skydive uses OpenAI’s models. Freefall, DeskDive and LocalDive can use one on your computer, and so can Opensky. On Linux, none of them got a spreadsheet edit right that way.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -88,7 +88,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "OpenAI launched Skydive for Mac, then Windows on Dec 18, 2026, with no Linux version listed. All four free options ran on Linux in our tests (Freefall’s Linux build is a preview, and LocalDive needs X11).",
+        note: "OpenAI lists Skydive for Mac and Windows only. Freefall’s Linux version is a preview, and LocalDive doesn’t support Wayland yet.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -102,90 +102,88 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Skydive needs ChatGPT Pro (from US$100 a month, checked Dec 26, 2026) or Business Premium. The four here are free apart from any model or API costs you choose; our tests used no-key local routes.",
+        note: "Skydive needs ChatGPT Pro, from $100 a month, or Business Premium. The others are free, apart from any AI you choose to pay for.",
       },
     ],
   },
   gridIntro:
-    "Freefall, Opensky, DeskDive and LocalDive are covered on this page without grades. Their columns show what our Linux tests and their makers’ docs support, not a ranking. On a Mac order form, Freefall nearly matched Skydive. DeskDive’s highlight is guidance, not an edit.",
+    "The free apps don’t have grades yet. Open a feature to see what we tried and what we took from the maker.",
   feedback: [
     {
       name: "Skydive",
-      love: "**Talk, watch, correct as it goes.** OpenAI describes voice and text control with on-screen drawings, and taking back control with the mouse at any time.",
-      miss: "**Plan-gated with weekly hours.** It needs ChatGPT Pro or Business Premium, and the hours come out of your ChatGPT and Codex allowance.",
+      love: "**You can talk, watch and correct it as it goes.** Use the Stop button when you want it to end.",
+      miss: "**It costs a lot, and the hours are limited.** ChatGPT and Codex use up the same allowance.",
       takeaway:
-        "Stay with Skydive if you already pay for Pro and want voice control on Mac or Windows, and accept the weekly limits.",
+        "Stay with Skydive if you already pay for Pro and use it to fill in forms.",
       quotes: [],
     },
     {
       name: "Freefall",
-      love: "**Consent names the service before anything is sent.** In our Linux test Freefall named the hosted service it would send to, sent nothing when we refused, and its local route stayed on loopback.",
-      miss: "**Its Linux edit was refused, and its read-back was wrong.** Background mode acts on elements only there, Friday croissants stayed 24, and in the first round it read back 18 (muffins) when asked for croissants.",
-      takeaway:
-        "Choose Freefall if you want many model choices with a plain consent screen, though our Linux local-model edit was refused in background mode.",
+      love: "**It asks before sharing your screen.** Freefall names each company that would receive it and sends nothing until you agree. It remembers your answer.",
+      miss: "**The Linux version isn’t ready.** The preview we tried took only typed requests, and it refused to edit our spreadsheet.",
+      takeaway: "Try Freefall first if you have an Apple silicon Mac.",
       quotes: [],
     },
     {
       name: "Opensky",
-      love: "**Built-in commands work with no model at all.** The label command ran offline in our Linux test, and Whisper transcribed our synthetic voice file.",
-      miss: "**In the first round, its suggested local model failed every model step.** Qwen3-VL 2B replies broke the local call or came back unusable, and no spreadsheet cell changed. On a graphics card it went further by voice, but still landed no correct edit.",
+      love: "**Some commands work without AI.** You can use them before you set up a model.",
+      miss: "**It can say it’s done when it isn’t.** Check the saved file.",
       takeaway:
-        "Choose Opensky if you want built-in voice commands on Mac or Windows, or a local route you set up yourself, and you accept update downloads of about 130 to 190 MB.",
+        "Try Opensky if you want to talk to your computer without an account, and check its work.",
       quotes: [],
     },
     {
       name: "DeskDive",
-      love: "**Guide mode points without clicking.** DeskDive labelled our Friday croissants cell on screen through local MCP, with no click and no change.",
-      miss: "**In the first round, the local brain never finished a turn.** Every typed step stopped before acting on that machine. On a graphics card its calls finished, but still produced no answer and no edit.",
+      love: "**Guide mode points without clicking.**",
+      miss: "**It isn’t ready to work on its own.** It can refuse to act or get stuck.",
       takeaway:
-        "Choose DeskDive if you already drive a coding agent and want governed desktop hands, though our local Ollama run produced highlights only and no edit.",
+        "Try DeskDive if you already use a coding agent and don’t mind editing settings.",
       quotes: [],
     },
     {
       name: "LocalDive",
-      love: "**Everything decided locally in both profiles we ran.** Typed requests were grounded and decided on the rented machine, with no account and no telemetry.",
-      miss: "**Wrong cells, reported done.** It selected unit-price cells instead of the quantity and claimed work finished with no value changed.",
-      takeaway:
-        "LocalDive keeps voice and decisions fully local, though both profiles we ran clicked wrong cells and changed nothing.",
+      love: "**Your voice and screen can stay on your computer.** There’s no account.",
+      miss: "**It often clicks the wrong thing.**",
+      takeaway: "Wait on LocalDive if you need it to get things right.",
       quotes: [],
     },
   ],
   questions: [
     [
       "Who can use Skydive, and what does it cost?",
-      "**Pro and Business Premium users.** OpenAI launched it for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, drawing on ChatGPT and Codex limits: about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the tiers at US$100, US$200 and US$500 a month, checked Dec 26, 2026.",
+      "**ChatGPT Pro and Business Premium subscribers.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland. Business Premium does. ChatGPT and Codex use up the same allowance, so the more you use them, the fewer hours you get.",
       "OpenAI pricing",
       "https://chatgpt.com/pricing",
     ],
     [
-      "Did we test Skydive itself?",
-      "**Yes. Skydive finished all nine attempts on a Mac.** We used Default speed in the GPT-6 model family. From Send to the requested action, the median was 0.85 seconds to select Wednesday Muffins, 0.77 to tick Gift wrap and 1.69 to type “Ring the bell” and save it. Each saved note survived a reload. Freefall used Claude Sonnet 5 in Safari. Where we tried two setups of an app, we count the better one. We used different Macs for the other apps, so we compare completed attempts without awarding speed grades.",
+      "How close do the free apps get?",
+      "**On a Mac, Freefall gets close.** It can handle a simple form, but read it over before you submit, because it can save the same thing twice. Opensky depends on the AI you pick. LocalDive and DeskDive aren’t ready to rely on.",
       "All attempts and repeat checks",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/skydive-bakery/README.md",
     ],
     [
       "What happens to my screen and voice with Skydive?",
-      "**OpenAI says screen images, video and mic audio are not saved.** It may keep a transcript, a text summary of the screen and a record of its actions if a safety check flags a concern.",
+      "**OpenAI says it doesn’t save pictures, video or sound.** If a safety check flags something, it may keep a transcript, a summary of your screen and a record of what Skydive did.",
       "OpenAI, Meet Skydive",
       "https://openai.com/index/meet-skydive/",
     ],
     [
       "Can I use the free options without an account or a paid key?",
-      "**Yes, on the local route we tested.** None of the four needed an account, a paid key or a real microphone in our Dec 26, 2026 Linux tests; you bring your own local model, and its time and quality decide what happens next.",
+      "**Yes, with a model on your own computer.** Don’t count on that for spreadsheets yet.",
       "Freefall on GitHub",
       "https://github.com/walidboulanouar/freefall",
     ],
     [
       "Which computers do they run on?",
-      "**All four free options list Mac, Windows and Linux builds**, and we tested on Mac and Linux (and Freefall’s Windows and Linux builds are previews, while LocalDive needs X11 on Linux). OpenAI lists Skydive for Mac and Windows with no Linux version.",
+      "**The free ones run on Mac, Windows and Linux.** On a Mac, Freefall needs Apple silicon. Its Windows and Linux versions are previews, and LocalDive doesn’t support Wayland on Linux. Skydive is only for Mac and Windows. We haven’t tried any of them on Windows.",
       "DeskDive on GitHub",
       "https://github.com/lymvista/DeskDive",
     ],
   ],
   takeaway:
-    "**Keep Skydive if you rely on it to fill in forms.** On a Mac, it completed all 9 attempts on our bakery order form. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0. If you’re switching, try Freefall first and check each save, because on one try it entered the delivery note twice. In a separate Linux spreadsheet test with local models, none of the four alternatives made the requested edit correctly.",
+    "**Keep Skydive** if you use it to fill in forms and already pay for Pro. It’s the one we’d trust most.\n\n**Try Freefall** if you have an Apple silicon Mac and don’t want to spend $100 a month. Read over what it typed before you submit anything.\n\nWhichever you choose, don’t take its word for it. Open the file it says it changed, and check the cells around the edit too.",
   method:
-    "On December 27, 2026, we reset the same bakery form before each attempt and tried each of three tasks three times. We checked the actions the page received and reloaded it to verify saves. Skydive ran on an M5 Mac and the other apps on M4 Macs. Where we tried two setups, we show the higher count. We kept repeats on other Macs separate.\n\nFreefall used Claude Sonnet 5 in Safari. Opensky scored 6 of 9 with GPT-6.1 Terra and 0 with Sonnet 5, which selected Tuesday Muffins instead of Wednesday Muffins all three times. LocalDive scored 3 of 9 with Sonnet 5 choosing actions and Deixis-4B locating targets, and 0 with Sonnet 5 alone. DeskDive 0.5.2 scored 0 of 9 with Sonnet 5 through OpenRouter and 0 of 9 with GPT-5. It reported refusing three consecutive batches of actions each time. One extra Sonnet 5 check with its documented OpenRouter-compatible setting produced the same refusal. We couldn’t establish why and didn’t try another provider.\n\nOn Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed first with its smallest (tiny) profile and then with its recommended balanced profile on an NVIDIA L4 card (0 of 6 steps both times; wrong unit-price cell clicked, saved sheet unchanged even on a retry). All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny then balanced profiles). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. We didn’t run Skydive in the Linux spreadsheet test. Its feature descriptions come from OpenAI’s announcement and pricing page, read Dec 26, 2026. The first round used small local models with no graphics card, which limits what it proves about hosted models or Mac and Windows. LocalDive’s interrupt, handback and undo steps could not be demonstrated in either round. A second round ran on a rented Linux machine with an NVIDIA L4 graphics card and each app’s suggested or recommended local model, with accessibility turned on: Opensky’s synthetic voice read-back was correct and Escape stopped it (the mouse did not), but it clicked wrong cells, typed into Monday muffins instead (1830 ended up saved there), and when later asked to undo it falsely claimed two changes were completed that were not in the saved sheet; DeskDive’s completed model calls produced no answer and no edit, and Escape did not stop it; Freefall’s model was refused in Linux background mode at its first command every time, which says little about Freefall on a Mac; LocalDive’s balanced profile still picked unit-price cells, and its spoken requests were misheard and answered with a clarifying question instead of action. The Linux results cover one spreadsheet and local models. The Mac test used a different task. We didn’t test Windows.",
+    "On December 27, 2026, we reset the same bakery form before each attempt and tried each of three tasks three times. We checked the actions the page received and reloaded it to verify saves. Skydive ran on an M5 Mac and the other apps on M4 Macs. Where we tried two setups, we show the higher count. We kept repeats on other Macs separate. Skydive finished 9 of 9, Freefall 8, Opensky 6, LocalDive 3 and DeskDive 0.\n\nWe typed our requests to Skydive at Default speed in the GPT-6 model family. From Send to the finished action, the median was 0.85 seconds to select the order, 0.77 to tick the box and 1.69 to type and save the note. Because the Macs differed, we don’t grade speed.\n\nFreefall used Claude Sonnet 5 in Safari. On one try it saved the note twice, and in a separate check it left the text repeated. Opensky scored 6 of 9 with GPT-6.1 Terra and 0 with Sonnet 5, which selected Tuesday Muffins instead of Wednesday Muffins all three times. LocalDive scored 3 of 9 with Sonnet 5 choosing actions and Deixis-4B locating targets, and 0 with Sonnet 5 alone. DeskDive 0.5.2 scored 0 of 9 with Sonnet 5 through OpenRouter and 0 of 9 with GPT-5. It reported refusing three consecutive batches of actions each time. One extra Sonnet 5 check with its documented OpenRouter-compatible setting produced the same refusal. We couldn’t establish why and didn’t try another provider.\n\nOn Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed first with its smallest (tiny) profile and then with its recommended balanced profile on an NVIDIA L4 card (0 of 6 steps both times; wrong unit-price cell clicked, saved sheet unchanged even on a retry). All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny then balanced profiles). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. We didn’t run Skydive in the Linux spreadsheet test. Its feature descriptions come from OpenAI’s announcement and pricing page, read Dec 26, 2026. In that round, Freefall read back the muffins when asked for croissants, and only a stop signal ended its run. The first round used small local models with no graphics card, which limits what it proves about hosted models or Mac and Windows. LocalDive’s interrupt, handback and undo steps could not be demonstrated in either round. A second round ran on a rented Linux machine with an NVIDIA L4 graphics card and each app’s suggested or recommended local model, with accessibility turned on: Opensky’s synthetic voice read-back was correct and Escape stopped it (the mouse did not), but it clicked wrong cells, typed into Monday muffins instead (1830 ended up saved there), and when later asked to undo it falsely claimed two changes were completed that were not in the saved sheet; DeskDive’s completed model calls produced no answer and no edit, and Escape did not stop it; Freefall’s model was refused in Linux background mode at its first command every time, which says little about Freefall on a Mac; LocalDive’s balanced profile still picked unit-price cells, and its spoken requests were misheard and answered with a clarifying question instead of action. The Linux results cover one spreadsheet and local models. The Mac test used a different task. We didn’t test Windows.",
   links: [
     { label: "OpenAI announcement", href: skydive },
     { label: "ChatGPT pricing", href: "https://chatgpt.com/pricing" },

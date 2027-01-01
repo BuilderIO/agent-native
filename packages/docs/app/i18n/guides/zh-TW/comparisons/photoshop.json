@@ -133,32 +133,32 @@
       "t": "**Photoshop 使用者會認得這些面板和快捷鍵。** PhotoCraft 可在 Mac、Windows 和 Linux 上離線使用，無需帳號或訂閱。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**隊友可以在 Photoshop 中接續編輯。** 海報上的新城市名稱在 PSD 中仍可編輯，並保留了字體、大小和間距。"
+      "h": "e9a7341a1bca",
+      "t": "**隊友可以在 Photoshop 中接續編輯。** 簡單的文字在你把 PSD 傳回去時仍可編輯。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**不用去背，也能混合兩張照片。**「Screen」混合模式會讓燈塔和海岸透過山景照片顯現，直到您切回「Normal」。"
+      "h": "c1c64344a1b3",
+      "t": "**不用去背，也能混合兩張照片。**「Screen」可以讓一張照片透到另一張上面，你隨時可以切回「Normal」。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**你可以繼續編輯遮罩與曲線。** 在此處安裝的版本中，重新開啟 PSD 後，我們仍然可以在遮罩上繪圖並移動曲線上的點。"
+      "h": "1cd7ac5cb990",
+      "t": "**你可以繼續編輯遮罩與曲線。** 存檔後稍後回來，從停下的地方接著繼續。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "049a888c4169",
-      "t": "**超大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 的 0.24.6 網頁版本開啟了我們的 604 MB 檔案，但拒絕了我們的 708 MB 檔案。2026 年 12 月 30 日，0.25.0 版本開啟了這個較大的檔案，我們商店安裝的版本（含我們針對大型檔案所做變更的 0.24.6）也開啟了它。"
+      "h": "a86fe870f2cf",
+      "t": "**如果超大型 PSD 打不開，請更新 PhotoCraft。** 舊版本可能會記憶體不足。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
+      "h": "a86f61a4b676",
+      "t": "**使用者回報當機和選單反應慢。** 請在副本上操作。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**快速曲線在 Mac app 裡可能看起來有稜角。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速滑鼠一筆，看起來卻很平滑。"
+      "h": "38f811459ad2",
+      "t": "**筆刷功能有限。** 在此處安裝的版本中，更改它的大小或硬度可能不會有任何作用。在 Mac app 裡，快速又緊密的迴圈可能會出現轉折點。"
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**細邊緣要預期得靠手動修完。** PhotoCraft 在我們貓頭鷹的羽毛周圍留下了許多背景，Photoshop 則剪出乾淨的物件。"
+      "h": "75b4a1ef9dfa",
+      "t": "**細邊緣要預期得靠手動修完。** Photoshop 剪出的物件乾淨得多。"
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -665,8 +665,8 @@
       "t": "Linux 上的 GIMP 與 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP 在 Linux 上的三項工作都比 PhotoCraft 更快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
+      "h": "881350688c5a",
+      "t": "**在 Linux 上，GIMP 比 PhotoCraft 更快。** 儲存大型圖層檔案時，你最能感受到這一點。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop 開啟檔案和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
+      "h": "00b9c85c9893",
+      "t": "**在較新的 Mac 上，Compositor 最接近 Photoshop。** 它匯出大型檔案的速度一樣快。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

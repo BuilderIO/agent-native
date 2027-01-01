@@ -694,7 +694,7 @@ const article = {
   // i18n-ignore: English review only.
   soloGrade:
     psdNote +
-    " In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
+    " Hue and saturation changes can still look different in Photoshop.",
   soloHandoff:
     "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
   handoff: "How the two Mac apps compare",

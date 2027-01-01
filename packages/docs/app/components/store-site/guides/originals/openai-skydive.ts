@@ -7,7 +7,7 @@ export const openaiSkydive: OriginalGuide = {
   icon: "/store-preview/brands/openai-skydive.png",
   slides: [],
   plans:
-    "Skydive comes with ChatGPT Pro, from US$100 a month in three tiers, and Business Premium. It draws on your ChatGPT and Codex usage limits: about 5 hours a week on Pro 100, 10 hours on Pro 200, and 25 hours on Pro 500 at Default speed, or 2.7 hours at Fastest. Checked Dec 26, 2026.",
+    "Skydive comes with ChatGPT Pro, from $100 a month, and with Business Premium. At normal speed, OpenAI estimates up to 5 hours a week on the $100 plan, 10 on the $200 plan and 25 on the $500 plan. On that last one, the fastest setting cuts it to 2.7 hours. ChatGPT and Codex use up the same allowance.",
   choices: [],
   guideLink: "See Skydive alternatives",
   studies: [],

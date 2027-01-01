@@ -97,8 +97,8 @@
       "t": "Reiseführerseiten in PdfCraft, mit Werkzeugen links und einer ausgewählten Seite zwischen den Miniaturansichten in der Mitte"
     },
     "rev:pdfcraft:perf": {
-      "h": "bdac7b8a6e41",
-      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. In ONLYOFFICE löschten wir die übrigen 544 Seiten in mehreren Schritten, um 56 zu behalten. Das dauerte über eine Minute.\n\nProbieren Sie einen kleineren Bereich, falls PdfCraft hängen bleibt. Bei zwei getrennten Versuchen, 201 Seiten zu extrahieren, gab die Webversion weder eine Datei noch eine Fehlermeldung aus. Wir warteten einmal 90 Sekunden und einmal fünf Minuten."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. ONLYOFFICE bietet kein direktes Werkzeug zum Extrahieren eines Seitenbereichs, sodass das Herausziehen eines Abschnitts aus einer langen PDF deutlich länger dauert.\n\nProbieren Sie einen kleineren Bereich, falls die Web-Edition von PdfCraft hängen bleibt. Das Extrahieren von ein paar hundert Seiten auf einmal kann stillschweigend fehlschlagen."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
