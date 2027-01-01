@@ -42,7 +42,7 @@ export const solidworks: OriginalGuide = {
       id: "resize-a-part",
       heading:
         "Can you resize a part from one dimension without redrawing the holes?",
-      body: "In FreeCAD on Linux, yes, once you tie the thickness to a spreadsheet cell. **At 14, 16 and 22 mm, our carrier’s pocket and both threaded holes stayed in place**, though you still edit the cell reference for each size. SolidCraft’s modeling guide describes updating dependent features from a sketch dimension; we haven’t tested that on this part.",
+      body: "Yes, in FreeCAD on Linux. **The holes stayed in place** when we changed the carrier’s thickness. Link the thickness to a spreadsheet cell, then change the cell reference for each size. The pocket stayed in place too. SolidCraft’s guide says a sketch dimension can update dependent features. We haven’t tried that on this part.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -65,7 +65,7 @@ export const solidworks: OriginalGuide = {
       kind: "images",
       id: "shop-drawing-and-overlaps",
       heading: "What does a FreeCAD shop drawing still need?",
-      body: "**FreeCAD’s drawing template ships with placeholder material and tolerance values in its title block.** Our exported PDF kept all four views and six dimensions, but still needed hole callouts and pocket depth.\n\nFreeCAD can also highlight where two selected parts overlap in a fixed position, shown by the blue crescent here. We didn’t test collision detection across a full range of motion.",
+      body: "**Replace the placeholder material and tolerances** in FreeCAD’s title block before sending the drawing to a shop. Our PDF kept the views and dimensions, but we still needed to specify the holes and pocket depth.\n\nThe blue crescent shows where two selected parts overlap in one position. We didn’t check for collisions through the full range of motion.",
       images: [
         {
           label: "FreeCAD, A3 shop drawing",

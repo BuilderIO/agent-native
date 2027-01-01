@@ -31,8 +31,8 @@
     },
     "note": "We used small, published color themes and checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "Every theme kept its text color and all 16 terminal colors after we changed the background. We didn’t test importing Warp settings.",
-      "iTerm2": "Every theme we imported kept its background, text and 16 terminal colors. We didn’t test moving settings from Warp."
+      "Ghostty": "Every theme kept its text color and all 16 terminal colors in Ghostty’s saved settings after we changed the background. We didn’t check them on screen or test importing Warp settings.",
+      "iTerm2": "Every theme we imported kept its background, text and 16 terminal colors in the saved settings. We didn’t check them on screen or test moving settings from Warp."
     }
   },
   "photoshop": {
@@ -211,7 +211,7 @@
     "note": "We opened published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (CC BY 3.0 US) on a computer. We didn’t test audio, uploads, Loom links or sending edited files back.",
     "notes": {
       "Agent-Native Clips": "Clips read the size and length of every video correctly, and the preview frames we checked matched. One preview frame differed in our own recordings, which don’t count toward the grade.",
-      "Cap": "Cap opened every recording on a Mac without a sign-in and kept its size and length. When we exported them as MP4s, Cap’s default settings resized every video. Exporting didn’t count toward the grade."
+      "Cap": "Cap opened every recording on a Mac without a sign-in and kept its size and length. The frames we checked matched too. When we exported them as MP4s, Cap’s default settings resized every video. Exporting didn’t count toward the grade."
     }
   },
   "capcut": {
@@ -275,9 +275,9 @@
       "CADCraft": 0
     },
     "notes": {
-      "QCAD Community": "QCAD Community opened most of the drawings, but no copy kept only our edit. AutoCAD couldn’t open one copy, and even drawings that looked right gained an empty page tab and unused line types.",
-      "LibreCAD": "LibreCAD opened most of the drawings, but every saved copy gained unused line types. Three drawings that looked right changed units, four copies lost page tabs and AutoCAD couldn’t open one copy.",
-      "CADCraft": "CADCraft opened most of the drawings, but every copy had extra changes, usually an empty layer. AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing."
+      "QCAD Community": "QCAD Community opened every DXF but neither DWG, and no copy kept only our edit. AutoCAD couldn’t open one copy, and even drawings that looked right gained an empty page tab and unused line types.",
+      "LibreCAD": "LibreCAD opened every DXF but neither DWG, and every saved copy gained unused line types. Three drawings that looked right changed units, four copies lost page tabs and AutoCAD couldn’t open one copy.",
+      "CADCraft": "CADCraft opened every DXF but neither DWG, and every copy had extra changes, usually an empty layer. AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing."
     }
   },
   "acrobat": {
@@ -752,7 +752,7 @@
         "passed": 10,
         "total": 10,
         "label": "Markdown files read back in full",
-        "detail": "Gemini returned the complete text of every Markdown file we attached, in order. Our Google Workspace account had no chat import option. We didn’t test a personal account."
+        "detail": "Gemini returned the text of every Markdown file we attached, in order, though we ignored spacing and Markdown symbols. Our Google Workspace account had no chat import option. We didn’t test a personal account."
       },
       "Jan": {
         "method": "open",
@@ -906,7 +906,7 @@
     },
     "note": "The tasks had due dates typed into Todoist and moved as a CSV file. Part of the loss comes from Todoist’s export.",
     "notes": {
-      "Vikunja": "None of the due dates arrived right. Most were lost, and the rest showed a day early. None of the repeating tasks kept repeating. Todoist’s export leaves out the next date of a repeating task and fixed time zones, and sometimes the year. Vikunja’s CSV import doesn’t read times or repeats. It offers no direct Todoist import until a server administrator sets it up. Task titles do arrive.",
+      "Vikunja": "None of the due dates arrived right. Nearly all were lost, and the rest showed a day early in Pacific time. None of the repeating tasks kept repeating. Todoist’s export leaves out the next date of a repeating task and fixed time zones, and sometimes the year. Vikunja’s CSV import doesn’t read times or repeats. It offers no direct Todoist import until a server administrator sets it up. Task titles do arrive.",
       "Super Productivity": "Super Productivity reads its own JSON backups. On Linux, it rejected our Todoist CSV as invalid JSON. We didn’t try connecting a Todoist account."
     },
     "instead": {

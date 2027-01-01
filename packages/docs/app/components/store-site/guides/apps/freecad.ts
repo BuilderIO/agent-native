@@ -10,24 +10,24 @@ export const freecad: AppGuide = {
   path: "/apps/reviews/freecad/",
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
-    "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",
+    "FreeCAD is free, open-source CAD software for designing parts, building assemblies and planning milling jobs. Can you also revise a customer’s SOLIDWORKS part?",
   edition: "Tested December 2026",
   choice: "A free, open-source alternative to SOLIDWORKS for mechanical design",
   reason:
-    "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
+    "We’d use FreeCAD for new parts we expect to resize. We’d keep SOLIDWORKS if a customer needs changes to the original sketch.",
   verdict: {
     intro:
-      "If your supplier uses SOLIDWORKS, ask for a STEP file. **FreeCAD** may be unable to open the original part.",
+      "FreeCAD lets you design a part for free. What happens when a customer sends you **a SOLIDWORKS file** and asks you to move a hole?",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
-      "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
-      "**Spot uncut stock before milling.** The milling simulation can reveal stock the cutter will leave behind.",
+      "**Show how parts fit together.** You can save an exploded view and use it again after reopening the assembly. We had both source documents open.",
+      "**Check the corners before milling.** The simulation showed where our cutter would leave material behind.",
     ],
     bad: [
-      "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
-      "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
+      "**Keep SOLIDWORKS for native parts.** FreeCAD couldn’t open any of the SOLIDWORKS parts we tried. Ask for STEP and check the result. FreeCAD marked a reopened assembly as valid even though its volume was negative.",
+      "**Check rounded edges after resizing.** On one older design, FreeCAD lost track of which edge to round. Another older file failed to convert.",
       "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
-      "**FreeCAD can crash when you resize a very large model.** It happened in our tests on both Mac and Windows.",
+      "**Save before resizing large models.** FreeCAD crashed on both Mac and Windows when we tried to double the size of a very large model. Our test script may have contributed to the Mac crash.",
     ],
   },
   window: {
@@ -56,34 +56,34 @@ export const freecad: AppGuide = {
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "How familiar is FreeCAD after SOLIDWORKS?",
-  body: "**You can still build a part from a sketch, but the tools change with the job.** In FreeCAD you model in Part Design, make a drawing in TechDraw and plan cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face.",
+  body: "**Start with a sketch**, just as you would in SOLIDWORKS. In FreeCAD, switch to Part Design to model the part, TechDraw to make a drawing and CAM to plan cuts.\n\nIf a sheet metal tool stays gray, try selecting an edge instead of a face.",
   result:
     "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF.",
-  snag: "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth.",
+  snag: "Replace the template’s sample material and tolerances before sending the PDF to a shop. Add the hole threads and pocket depth by hand.",
   comparison: "Features",
   tradeoff:
-    "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts.\n\nSOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+    "FreeCAD lets you design a part, see how it moves in an assembly and plan milling cuts. SOLIDWORKS documents basic milling with a subscription.\n\nFor revisions, ask **who needs the sketch**. Rounding an edge on a STEP solid is one thing. Can your customer still edit the sketch that locates a hole?",
   performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I return an edited part to SOLIDWORKS?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.** STEP brings in the solid shape without sketches or mates.",
+        "**Ask for a STEP copy** if you only need the solid. We couldn’t open any of the native SOLIDWORKS parts we tried, and we haven’t tested whether SOLIDWORKS can read our edits to a STEP file.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
-            { status: "missing", text: "Refused all 10 tried, opening only" },
-            "**None of our 10 native parts opened**, and we didn’t try a native assembly. A STEP copy is required instead.",
+            { status: "missing", text: "None opened" },
+            "Keep SOLIDWORKS if you need the original sketch. We haven’t tried opening a native assembly.",
           ],
         },
         {
           app: "STEP part in, edited, saved, reopened",
           cells: [
             { status: "partial", text: "Editable, but colors can change" },
-            "**Specify finishes on a drawing.** Rounding edges on an imported STEP part can drop face colors on save (two of three parts changed color on reopen). We haven’t tested whether sketches or assembly mates transfer.",
+            "**Specify finishes on a drawing.** Face colors can disappear after you round an edge and save the STEP part. We haven’t verified whether sketches or assembly mates transfer.",
           ],
         },
         {
@@ -97,12 +97,12 @@ export const freecad: AppGuide = {
           app: "Sheet-metal DXF (flat pattern)",
           cells: [
             { status: "verified", text: "Flat pattern and holes exported" },
-            "Unfolding a bent part can export a flat DXF with its hole cutouts intact (ours kept all five), though we haven’t bent a physical part to verify the bend allowance.",
+            "The flat DXF kept every hole in our bracket. We haven’t bent a physical part to verify the bend allowance.",
           ],
         },
       ],
     },
-    body: "**Round-tripping back to SOLIDWORKS is untested.** We reopened FreeCAD’s saved copies in FreeCAD only, not in SOLIDWORKS.",
+    body: "Before promising an editable file, ask your customer to open a sample in SOLIDWORKS and try the next change. We reopened our copies only in FreeCAD.",
     evidence: {
       label: "See the file formats FreeCAD supports",
       href: "https://wiki.freecad.org/Import_Export",
@@ -113,7 +113,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "Can I resize a part without redrawing the holes?",
-      body: "**One sketch can drive a whole family of parts.** Link its dimensions to spreadsheet cells and change the values there.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      body: "**Yes. Link the sketch dimensions to spreadsheet cells.** You can change the values there or choose a different cell to control thickness. Our plate’s recess and through-holes stayed aligned as the thickness changed.\n\nKeep the original SOLIDWORKS file if you need its sketch. We couldn’t open the native parts we tried, and we haven’t verified whether sketches or assembly mates transfer via STEP.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -137,7 +137,7 @@ export const freecad: AppGuide = {
       id: "moving-assembly",
       clip: freecadExploded,
       heading: "Can I check how the parts fit together?",
-      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view shows where each part goes. Watch how the two screws lift out of the plate along their axes.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
+      body: "Yes. A joint can let a pin slide along its axis, and an exploded view shows how the assembly comes apart.\n\n**Check clearance one position at a time.** Select two parts and use Part, then Intersection to see where they overlap. We haven’t verified automatic collision detection throughout the motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -160,7 +160,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop.\n\nOur bracket’s flat DXF kept all five holes, though we haven’t bent a physical part to verify the bend allowance.",
+      body: "**Yes, with the free SheetMetal add-on.** Unfold the bent part and export a flat DXF for the shop. Our bracket kept all its holes. Check the bend allowance with the shop before cutting. We haven’t verified it on a physical bend.",
       images: [
         {
           label: "FreeCAD, folded and flat",
@@ -173,7 +173,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nOur GRBL program covered the pocket and outside profile only, leaving the threaded holes for a separate operation, and FreeCAD warned that the machine was missing. We haven’t verified FreeCAD’s G-code on a physical mill.",
+      body: "**Yes, and you can see what the cutter misses.** The simulation showed thin strips of stock left in the corners. Our GRBL program covered only the pocket and outside profile, so the threaded holes needed a separate operation.\n\nFreeCAD warned that the machine was missing. We haven’t run the G-code on a physical mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",
@@ -189,16 +189,18 @@ export const freecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind, though resizing broke a rounded edge on one older design and another failed to convert.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
+    "We’d switch to FreeCAD for **new parts we design ourselves**. We could revise a part, make a shop drawing and see where the cutter would leave stock. Try older designs on copies first. Resizing broke a rounded edge on one, and another failed to convert.\n\nFor customer work, ask whether a STEP solid is enough. If the next person needs to move a hole by editing the original sketch, **keep SOLIDWORKS**.",
   feedback:
     "An AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13.7) for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
   method: [
     [
       "In a separate opening check on Linux, FreeCAD 26.3.0 without plugins opened the STEP control file but none of 10 verified SOLIDWORKS parts.",
     ],
-    ["Seventeen passed the geometry checks."],
     [
-      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. On three STEP parts with rounded edges (including a motor horn and a bearing insert), two lost face colors on reopen. In a separate scripted check on a motor assembly with an invalid component, two cut attempts failed and reading the saved STEP copy back twice produced a negative volume even though FreeCAD called the shape valid. On a resized motor mount, a fillet lost its edge reference; a bracket DXF kept its five hole circles; and a GRBL toolpath covered the pocket and outside profile only.",
+      "In all, 17 of 20 files passed the geometry checks after the script edited and reopened them.",
+    ],
+    [
+      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. On three STEP parts with rounded edges (including a motor horn and a bearing insert), two lost face colors on reopen. In a separate scripted check on a motor assembly with an invalid component, two cut attempts failed and reading the saved STEP copy back twice produced a negative volume even though FreeCAD called the shape valid. On a resized motor mount, a fillet lost its edge reference; a bracket DXF kept its five hole circles; and a GRBL toolpath covered the pocket and outside profile only. In the app, we slid four pins through a bracket, reopened the exploded view with both source documents open and placed four views and six dimensions on the drawing. Two direct pad length edits reverted. The linked spreadsheet edit survived reopening. The milling simulation showed two slivers of stock in the corners.",
     ],
     [
       "A script checked IGES surfaces. In FreeCAD 26.3.0 on a Mac, we ran a macro that called ImportGui.export to save a red box and a blue cylinder as one GLB file. We checked the two base colors in the file and opened it in Preview. OBJ, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
@@ -227,7 +229,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Why does a dimension change back when I edit it?",
-      "**A formula or spreadsheet cell may override the direct value.** When two direct edits to a pad length reverted in our check, editing the linked spreadsheet cell stuck after reopening.",
+      "**Check for a formula first.** If a spreadsheet controls the pad length, edit the linked cell. Our direct edits reverted, but the cell change stuck after reopening.",
       "How FreeCAD expressions work",
       "https://wiki.freecad.org/Expressions",
     ],
@@ -239,7 +241,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can FreeCAD show where two parts overlap?",
-      "**Select the pair and choose Part, then Intersection.** When we shifted a cylinder sideways in a hole, the result showed a crescent of shared material. This checks one position at a time.",
+      "Yes. Select the pair and choose **Part, then Intersection**. The result shows the material the parts share at that position. Check again after moving them.",
       "How Intersection works",
       "https://wiki.freecad.org/Part_Common",
     ],
@@ -252,27 +254,27 @@ export const freecad: AppGuide = {
   ],
   notes: {
     "solidworks-files":
-      "FreeCAD rejected all 10 published SOLIDWORKS parts we tried. We didn’t try a SOLIDWORKS assembly.",
+      "FreeCAD couldn’t open any of the published SOLIDWORKS parts we tried. We didn’t test native assemblies.",
     "ai-assistant":
       "SOLIDWORKS documents adding holes from a prompt. We couldn’t confirm building a whole part. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried either assistant.",
     machining:
-      "SOLIDWORKS documents basic milling with a subscription. We planned two cuts in FreeCAD and simulated them. We didn’t run a mill.",
+      "SOLIDWORKS documents basic milling with a subscription. We simulated the pocket and outside profile in FreeCAD. We didn’t run a mill.",
     "product-renders":
       "SOLIDWORKS includes photorealistic rendering with Professional and Premium. FreeCAD’s Render add-on needs a separate rendering program.",
     interference:
       "We used Intersection in FreeCAD to see exactly where two selected parts overlapped. We didn’t check for collisions automatically while parts moved.",
     "glb-export":
-      "Our red box and blue cylinder kept their colors when we opened FreeCAD’s GLB file in Preview on a Mac. We didn’t test textures or GLB export from SOLIDWORKS.",
+      "The objects in our GLB export kept their colors in Preview on a Mac. We didn’t test textures or GLB export from SOLIDWORKS.",
     "flat-pattern":
       "FreeCAD’s free SheetMetal add-on needed manual installation and a separate Python package. We folded a bracket and exported its flat shape as DXF.",
     "constrained-sketches":
       "Changing a sketch dimension in FreeCAD rebuilt the part. A script checked its shape and volume.",
     "assembly-motion":
-      "SOLIDWORKS calls the connections mates. We made cylindrical joints in FreeCAD and slid four pins through a bracket.",
+      "SOLIDWORKS calls the connections mates. In FreeCAD, cylindrical joints let the pins slide through the bracket.",
     "dimensioned-drawings":
-      "We placed four views and six dimensions on a FreeCAD sheet. The PDF still needed hole callouts and pocket depth.",
+      "You can put several dimensioned views on a FreeCAD sheet. We still had to add hole callouts and pocket depth to the drawing.",
     "step-files":
-      "Rounding edges on imported STEP solids worked, though two of three parts lost face colors on reopen.",
+      "We could round edges on imported STEP solids, but some faces lost their colors when we reopened the files.",
     configurations:
       "We changed which spreadsheet cell controlled the thickness in FreeCAD. Its documentation also describes configuration tables.",
     "lofts-and-sweeps":

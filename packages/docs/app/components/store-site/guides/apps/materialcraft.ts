@@ -9,22 +9,22 @@ export const materialcraft: AppGuide = {
   title:
     "MaterialCraft review: A free app for making 3D materials, compared with Substance 3D Designer",
   description:
-    "MaterialCraft builds repeating 3D materials from blocks you can adjust with sliders, and renders the finished images. See what it cannot hand to another app.",
+    "Can you use MaterialCraft for free and still send editable projects back to Substance 3D Designer? See what survives when you save a copy.",
   edition: "Tested December 2026",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "A texture can look right in **MaterialCraft** yet lose edits when your teammate reopens the project in Designer.",
+      "MaterialCraft lets you build a stone wall for free and resize the stones with a slider. What happens when the next artist **opens your project in Designer**?",
     good: [
-      "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
+      "Start with **ready-made patterns** from the library and connect them to build your own material.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
-      "**You can share a material without paying for the app.** Teammates can open the project in a browser without an account.",
+      "Teammates can adjust the project **in a browser** without paying or creating an account.",
     ],
     bad: [
-      "**Detailed materials can stop with an error.** Some blocks give up when a pattern gets too fine, and one person who went through the code found no setting to raise the limit.",
-      "**Designer round trips aren’t reliable.** Five of 12 projects lost edits and block connections on return, and three more looked different even when edits survived.",
+      "**Try the final resolution early.** Some patterns fail when you add detail. A user who checked the code found no setting to raise the limit.",
+      "**Keep your original SBS file.** Nearly half the projects we tried lost our edit and the connections between blocks when we reopened them in Designer. A few others kept the edit but looked different.",
     ],
   },
   window: {
@@ -40,23 +40,23 @@ export const materialcraft: AppGuide = {
     },
   ],
   headline: "Will MaterialCraft feel familiar after Designer?",
-  body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
+  body: "You still **connect blocks** to build a material and see it on a model. You can turn a setting into a slider, but MaterialCraft can’t publish the SBSAR file you’d need to use it in Painter.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "**Some library blocks fail at higher resolutions.** Dirt 4 was one of the patterns that wouldn’t render at 1024 pixels.",
+  snag: "**Check the render before you commit** to a library pattern. Dirt 4 can look fine in a small preview and fail at a higher resolution.",
   comparison: "Features",
   tradeoff:
-    "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
+    "Choose **Designer** if a teammate needs to adjust wear or color in Painter. An SBSAR file carries the sliders you choose to share.\n\nMaterialCraft has a large library of patterns, but check any lettering. If a project font is missing, MaterialCraft usually swaps in Liberation Mono without warning.",
   gradeNote:
-    "MaterialCraft’s C is near the line: 51.5, where C starts at 50. It comes from a new test on a Mac with four jobs, replacing one on Linux with three. It doesn’t show that MaterialCraft got faster.",
+    "MaterialCraft barely earned an overall C (51.5, where C starts at 50). We changed the computer and the tasks in our speed test, so the new grade doesn’t tell us whether the app got faster.",
   performance:
-    "This grade is for MaterialCraft’s web version, which is what Get installs. The maker’s Mac app opened, changed and exported the graph faster but also earned a D.",
+    "The version you install here is the **web edition**. On our test material, we waited several seconds to see a Levels or blend change. The Mac app opened, edited and exported the material faster in a separate test. Both editions earned a D for speed.",
   compatibility: {
     heading: "Can it open my Designer projects?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**All 12 Designer projects opened, but only 4 returned looking right.** Five lost edits and block connections, and an .sbs file still needs its separate resources folder.",
+        "**Work on a copy.** Even if the project opens, check your edits and the connections between blocks in Designer before sending it on. Include the SBS file’s separate resources folder.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -66,7 +66,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept edits, 4 looked right",
             },
-            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven kept our edit, and four of those also looked right.",
+            "The projects that lost our edit and their block connections were all metals built from the same blocks. Even when our edit survived, the finish could change.",
           ],
         },
         {
@@ -78,7 +78,7 @@ export const materialcraft: AppGuide = {
         },
       ],
     },
-    body: "**MaterialCraft can change a project’s resolution on save.** Its makers don’t promise every edit transfers back, and two of our copies returned with finer detail because MaterialCraft saved 1024 pixels where the originals set none.",
+    body: "**Check the texture size** if a saved copy looks different in Designer. MaterialCraft can set a resolution where the original left it blank. That made our stone and rust look finer. Its makers don’t guarantee every edit will carry over.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -89,7 +89,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start with a library pattern. Some, including Dirt 4, failed to render at 1024 pixels.",
+      body: "**Build one tile** and let the pattern repeat. In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start with a library pattern. Try it at the size you need before building the rest of the material around it.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -130,12 +130,12 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Share the MaterialCraft project to let teammates adjust it in a browser without an account.** To use its sliders in TextureCraft, they need both desktop apps installed.",
+            "**Share the MaterialCraft project** so teammates can adjust it in a browser without an account. To use its sliders in TextureCraft, they need both desktop apps installed.",
           ],
         },
         {
           text: [
-            "A teammate can make the wall look rougher or change the spacing without rebuilding the pattern. Three of its sliders control the number of stones across the wall, the surface grain and the gap between stones.",
+            "A teammate can change how many stones fit across the wall, roughen the surface or widen the gaps without rebuilding the pattern.",
           ],
         },
         {
@@ -160,10 +160,10 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Choose MaterialCraft if your game or scene needs finished images.** Keep your original SBS projects in Designer because moving them back can change the finish or break connections between blocks.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
-    "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app.",
+    "If you send a material to another artist, check which controls they can still use in their app.",
   method: [
     [
-      "For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code.",
+      "We used the web edition for Designer projects and the Mac app and its command-line tool for the other feature checks. We also consulted its makers’ documentation and source code. For the web edition’s speed grade, we replaced a three-task Linux test with a four-task Mac test.",
     ],
     [
       "We built and rendered the glazed tile with MaterialCraft’s Mac command-line tool (0.5.0), then opened it in the Mac app. The same tool rendered 163 of 180 library items at 1024 pixels and failed on 17, including Dirt 4.",
@@ -215,11 +215,11 @@ export const materialcraft: AppGuide = {
     "outside-fonts":
       "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
     "sbs-projects":
-      "All 12 projects opened, 7 came back to Designer with edits intact, and 4 matched the original look (five lost edits and block connections).",
+      "All our Designer projects opened in MaterialCraft. Nearly half lost our edit and their block connections back in Designer, and a few others kept the edit but looked different.",
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
-      "At 1024 pixels, 163 library items rendered cleanly and 17 failed, including Dirt 4.",
+      "Most library items rendered on the Mac, but some failed at higher resolution, including Dirt 4. Try your pattern at the size you plan to export.",
     "svg-artwork":
       "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
     "image-export":

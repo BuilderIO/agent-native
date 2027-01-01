@@ -17,22 +17,22 @@ export const solidcraft: AppGuide = {
     "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "A STEP file brings a SOLIDWORKS part’s shape into **SolidCraft** but leaves the original sketches behind.",
+      "SolidCraft lets you design parts for free. What happens when you need to **revise a part** you already made in SOLIDWORKS?",
     good: [
       "**Use your own slicer.** Export your part as an STL or 3MF file.",
-      "**Show a part from several angles.** We placed front and projected views on one sheet. Check the dimension lines before sending it. Some overlapped.",
-      "**Users report making parts with AI in SolidCraft’s own desktop app.** Its chat supports Claude Code and Codex.",
+      "**Show several views** on one drawing. We placed front and projected views on the same sheet. Check the dimension lines before sending it because some of ours overlapped.",
+      "**Desktop AI chat** supports Claude Code and Codex. One user described turning a pencil sketch into a model with Codex.",
     ],
     bad: [
-      "**You’ll need a STEP copy.** SolidCraft couldn’t open native SOLIDWORKS parts, and has no documented support for native assemblies either.",
-      "**You’ll need the desktop app for AI chat or a direct connection to your slicer.** In a browser, export a file for your slicer instead.",
+      "**Get a STEP copy** while you still have SOLIDWORKS. SolidCraft’s built-in importer couldn’t open our native parts. Native assembly support is undocumented. STEP leaves the original sketches and mates behind.",
+      "You need **SolidCraft’s desktop app** for AI chat or to send a part straight to your slicer. In a browser, export a file for your slicer instead.",
       "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap.",
     ],
   },
   opensWithClip: true,
   slides: [],
   headline: "Will SolidCraft feel familiar after SOLIDWORKS?",
-  body: "**Looking around a part will feel familiar.** You can drag to turn the model, as we did with this plate, but you’ll need to learn a different way to connect parts in an assembly.",
+  body: "You can drag to rotate a part. The bigger adjustment is **how parts move together** in an assembly.",
   result:
     "Ctrl+1 through Ctrl+8 switch views as they do in SOLIDWORKS. Choose the SolidWorks keyboard profile if you want F to fit the model on screen instead of rounding an edge.",
   snag: "SolidCraft uses joints where SOLIDWORKS uses mates. A STEP copy leaves the original mates behind, so you’ll need to set up the movement again.",
@@ -51,8 +51,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
-            { status: "missing", text: "0 of 10 parts opened" },
-            "Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm). **You need a STEP copy** from SOLIDWORKS instead.",
+            { status: "Native parts didn’t open" },
+            "**Ask for a STEP copy** from SOLIDWORKS. SolidCraft’s built-in importer couldn’t open our .sldprt files, and its documentation doesn’t list native assemblies (.sldasm).",
           ],
         },
         {
@@ -92,7 +92,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Double-click a dimension in the sketch and enter the new size.** For an extruded part, open Parameters and change the dimension there. Our new size stayed in place after saving and reopening.",
+            "**Double-click a sketch dimension** and enter the new size. After extrusion, open Parameters and change it there. Our saved part reopened at the new size.",
           ],
         },
         {
@@ -175,7 +175,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Export includes only selected bodies.** SolidCraft saves STL or 3MF files for your slicer.",
+            "**Select every body you want to print.** SolidCraft includes only the selected bodies when you export an STL or 3MF for your slicer.",
           ],
         },
         {
@@ -190,7 +190,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. For a separate 3MF export from the web app, PrusaSlicer showed the same 50 × 30 × 4 mm plate we made. Its 8 mm hole stayed open through all 20 layers. We didn’t print either part.",
+            "Check the dimensions and look through the layers in your slicer before printing. In PrusaSlicer, our STL files from the Mac command line and a separate 3MF from the web app kept the right dimensions. The holes stayed open through every layer. We didn’t print either part.",
           ],
         },
         {
@@ -236,7 +236,7 @@ export const solidcraft: AppGuide = {
       "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
     ],
     [
-      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. We checked the toolpaths for all 20 layers. We didn’t test the desktop export window or the direct connection to a slicer.",
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. The standard and finest STL exports both measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. The plate measured 50 × 30 × 4 mm in PrusaSlicer. We checked the toolpaths for all 20 layers and the 8 mm hole stayed open throughout. We didn’t test the desktop export window or the direct connection to a slicer.",
     ],
     [
       "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
@@ -270,14 +270,14 @@ export const solidcraft: AppGuide = {
     "step-files":
       "SolidCraft says it can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates.",
     configurations: "One part can hold several sets of dimensions.",
-    thickening: "Give a surface thickness so it can be made.",
+    thickening: "Add thickness to turn a surface into a solid.",
     threads:
       "In SolidCraft we placed an M5 tapped hole. We didn’t check the spiral geometry.",
     "exploded-views": "Pull an assembly apart to show how it fits together.",
     "iges-files": "SolidCraft reopened the IGES file it exported.",
     "mesh-import": "Both bring in mesh models as a starting point.",
     "3mf-printing":
-      "PrusaSlicer kept the dimensions of the 3MF plate from SolidCraft’s web app. Its hole stayed open on all 20 layers.",
+      "In PrusaSlicer, the plate we exported from SolidCraft’s web app as 3MF kept its dimensions and the hole stayed open through every layer.",
   },
   questions: [
     [

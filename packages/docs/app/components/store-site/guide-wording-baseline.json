@@ -1,13 +1,7 @@
 [
   "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/capcut/ We tested import and editing in Concat only.",
-  "/apps/alternatives/solidworks/ Across six CAD and mesh formats, 17 of 20 files kept their shape after saving and reopening in FreeCAD.",
-  "/apps/alternatives/solidworks/ STEP shape only; SLDPRT 0 of 10, opening only",
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check).",
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
-  "/apps/alternatives/substance-3d-designer/ Only 4 of 12 Designer projects returned from MaterialCraft looking right.",
-  "/apps/reviews/audacity/ Version 4.0.2 restored automatic saving while you record.",
-  "/apps/reviews/freecad/ Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.",
-  "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
-  "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files."
+  "/apps/reviews/audacity/ Version 4.0.2 restored automatic saving while you record."
 ]

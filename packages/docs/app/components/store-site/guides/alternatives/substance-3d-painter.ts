@@ -3,11 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "Painting a new model gives you more freedom than taking over **a teammate’s** Substance project.",
+  lead: "You can paint a new model without paying for Substance 3D Painter. What happens when a teammate sends you a Painter project and asks you to **change just one layer**?",
   quickTake:
-    "Stay with **Substance 3D Painter** for shared SPP projects.\nTry **TextureCraft** for familiar tools on new props.\nChoose **ArmorPaint** to paint directly without a subscription.",
+    "Keep **Substance 3D Painter** to edit existing SPP projects.\nTry **TextureCraft** for familiar layers and masks on new props. Export your textures as you go because the project format may change.\nChoose **ArmorPaint** to paint directly on a model for $19 once, or build it yourself for free.\nTry **Material Maker** if you want to design repeating surfaces and paint with them.",
   overview:
-    "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
+    "If you only need the finished surface, export the texture maps while you still have Painter. Keep the model with its original UV layout so the textures line up.",
   original: {
     intro:
       "Adobe’s app for **painting materials onto 3D models**, widely used for games and film.",
@@ -99,7 +99,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           "**An agent can repeat a finish across several props.** TextureCraft lists baking maps, adding layers, painting and exporting as jobs for an agent. We finished the camera without one.",
         ],
         bad: [
-          "**Try File > New Project if an OBJ file won’t open directly.** That worked when opening a model directly failed.",
+          "**If an OBJ won’t open**, try File > New Project. That worked for us on Mac.",
           "**Project files can grow past 1 GB.** One user reported that a TextureCraft project with four large texture tiles and a couple of layers exceeded 1 GB.",
         ],
         quotes: [
@@ -215,7 +215,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Material Maker comes at texturing from the other end. You build a material by connecting blocks, then paint with it. It’s built with the Godot game engine. On an M4 Mac (macOS 26.6.2) and an M1 Mac (macOS 26.7.1), Material Maker 1.8 opened the test model but quit during the 4,096-pixel ambient occlusion bake at default settings, so it wrote no ambient occlusion map.",
+          "In Material Maker, you connect blocks to build a material, then paint with it. The app is built with Godot.\n\n**Check your bake on Mac.** Material Maker quit during a 4K ambient occlusion bake at default settings on both Macs we tried, leaving us without a map.",
         good: [
           "**You’re never short of a material.** If you can’t find the right mossy stone, you make one, change its color for the next level and keep going.",
           "**It costs nothing to find out.** It’s free from itch.io, so you can try it next to whichever painting app you choose.",
@@ -326,12 +326,12 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 12 opened" },
             { status: "missing", text: "Start again" },
-            "Its code loads only its own two project types, so a Painter project starts again from the model in its own format.",
+            "Start with an unwrapped model. Material Maker opens only its own project formats, so you’ll have to recreate the layers.",
           ],
         },
       ],
     },
-    body: "**TextureCraft’s own project format isn’t final yet.** Its makers call it an alpha, and none of these alternatives can open an SPP project.",
+    body: "**Keep a copy of your finished textures** if you switch to TextureCraft. Its makers say the alpha’s project format may change, so a future release might not read your saved project.",
     evidence: {
       label: "TextureCraft’s plans for Painter files",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
