@@ -22,12 +22,9 @@
   "/apps/reviews/calendar/ We timed Thunderbird’s calendar against Agent-Native Calendar.",
   "/apps/reviews/freecad/ Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
-  "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
-  "/apps/reviews/pdfcraft/ Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
   "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
   "/apps/reviews/texturecraft/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
-  "/apps/reviews/wordcraft/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc."
 ]

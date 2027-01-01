@@ -5,8 +5,8 @@
       "t": "수년 치 OneNote 전자 필기장을 옮기는 일은 새로 시작하는 것보다 어렵습니다. 글자는 그대로 넘어와도 **펜 필기 위치가 어긋날 수 있습니다**."
     },
     "alt:onenote:quickTake": {
-      "h": "ac8dec3ddc0e",
-      "t": "공유 전자 필기장과 펜 필기가 필요하다면 **OneNote**를 유지하세요.\n**NoteCraft**는 별도의 Mac 가져오기 도구를 사용하세요. Get 버전에서는 전자 필기장을 가져오지 못했어요.\n새 메모와 스케치에는 **AFFiNE**을 써보세요."
+      "h": "2d7257f477af",
+      "t": "공유 전자 필기장과 펜 필기가 필요하다면 **OneNote**를 유지하세요.\n**NoteCraft**는 별도의 Mac 가져오기 도구를 사용하세요. 여기서 설치하는 버전에서는 파일 선택기를 열지 못해 전자 필기장을 가져올 수 없었습니다.\n새 메모와 스케치에는 **AFFiNE**을 써보세요."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",
@@ -145,8 +145,8 @@
       "t": "백업을 원한다면 앱 선택이 중요합니다. NoteCraft의 데스크톱 앱은 일반 파일을 저장하지만, Agent-Native가 설치하는 버전은 앱을 다시 실행해도 메모를 앱 안에 보관합니다."
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "95a74567a08f",
-      "t": "**이전 전자 필기장은 별도 가져오기 도구를 사용하세요.** Agent-Native에서는 파일 선택기가 열리지 않았습니다. 별도 도구는 전자 필기장 다섯 개를 모두 변환했지만, 사진이나 파일이 누락될 수 있다고 알렸습니다. 중요한 페이지는 원본과 대조해 확인하세요."
+      "h": "89885536e72f",
+      "t": "**이전 전자 필기장은 별도 가져오기 도구를 사용하세요.** Agent-Native에서는 파일 선택기가 열리지 않았습니다. 별도 도구는 저희가 시도한 모든 전자 필기장을 변환했지만, 사진이나 파일이 누락될 수 있다고 경고했으므로 중요한 페이지는 원본과 대조해 확인하세요."
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
@@ -257,8 +257,8 @@
       "t": "**세부 사항을 함께 두세요.** 체크리스트와 표를 같은 페이지에 얹을 수 있습니다."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "fe81dd983a8a",
-      "t": "**AFFiNE에서 OneNote 가져오기는 실험적이다.** 저희 테스트에서는 한 섹션을 잘못된 형식으로 거부하고 손글씨를 잃었다."
+      "h": "cc2038f4f0c1",
+      "t": "**AFFiNE에서 OneNote 가져오기는 실험적이다.** 섹션을 잘못된 형식으로 거부하고 손글씨를 잃을 수 있다."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -305,8 +305,8 @@
       "t": "노트 옮기기 관련 NoteCraft 가이드"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "159eb019d4df",
-      "t": "**Agent-Native의 NoteCraft에서는 파일을 가져올 수 없었습니다.** 복사본에 별도 가져오기 도구를 사용하고 각 페이지를 원본과 비교하세요."
+      "h": "2f1ff9ea715b",
+      "t": "**Agent-Native의 NoteCraft는 파일 선택기를 열지 못해 파일을 가져올 수 없었습니다.** 복사본에 별도 가져오기 도구를 사용하고 각 페이지를 원본과 비교하세요."
     },
     "alt:onenote:compat.table.caption": {
       "h": "681a2493c9ae",
@@ -325,20 +325,20 @@
       "t": "기대할 수 있는 것"
     },
     "alt:onenote:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5개 중 5개 변환됨"
+      "h": "f0a796ba3d5b",
+      "t": "변환됨, 이미지와 잉크 확인 필요"
     },
     "alt:onenote:compat.table.row[0].c[1]": {
       "h": "27617d109fef",
       "t": "편집 가능한 복귀를 찾지 못함"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "d0ac6db7ceb4",
-      "t": "별도 Mac 가져오기 도구에서 두 개의 노트북에 그림이나 파일이 누락되었다는 알림이 표시되었습니다. 열어 본 노트북에서는 확인한 두 페이지 모두 **밑줄과 강조 표시가 해당 단어보다 두 줄 정도 위에 놓여 있었습니다**."
+      "h": "c736d2f9cba2",
+      "t": "별도 Mac 가져오기 도구는 저희가 시도한 모든 노트북을 변환했지만, 일부에서는 사진이나 파일이 누락되었다고 경고했습니다. 확인한 페이지들에서는 **밑줄과 강조 표시가 해당 단어보다 두 줄 정도 위에 놓여 있었습니다**."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
-      "h": "9433d8d8ebec",
-      "t": "실험적 기능, 확인 중 손글씨 유실"
+      "h": "651e178cb298",
+      "t": "실험적 기능, 손글씨 유실됨"
     },
     "alt:onenote:compat.table.row[1].c[1]": {
       "h": "c2151dc72faa",
@@ -393,24 +393,24 @@
       "t": "NoteCraft 데스크톱 앱은 소리를 녹음하지만 Agent-Native 버전은 못합니다. AFFiNE는 회의를 녹음하는데 Mac에서만 됩니다."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "8f5f29c0adc9",
-      "t": "OneNote의 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
+      "h": "c98e3def8cb5",
+      "t": "OneNote 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft가 충돌했고, 저장된 펜 획은 변환되지 않은 채 남았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
     },
     "cmp:onenote:row:history.note": {
-      "h": "45b34454423b",
-      "t": "Agent-Native의 NoteCraft 0.0.42에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되었습니다. 이전 사본은 복원할 수 없었습니다. AFFiNE 무료 클라우드는 7일 동안 보관합니다."
+      "h": "d5b7a988956c",
+      "t": "Agent-Native 안의 NoteCraft에서는 재시작 후에도 편집 내용이 유지되지만, Page Versions에는 현재 페이지만 표시되어 이전 사본을 복원할 수 없습니다. AFFiNE 무료 클라우드는 7일 동안 보관합니다."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "d43408e74ef1",
-      "t": "Agent-Native의 NoteCraft 0.0.42에서는 텍스트 리더에 필요한 파일이 빠져 있어 사진 속 텍스트를 읽지 못했습니다. AFFiNE는 사진 설명만 검색합니다."
+      "h": "ca83d096fddf",
+      "t": "Agent-Native의 NoteCraft에서는 텍스트 리더 파일이 빠져 있어 사진 속 텍스트를 읽지 못했습니다. AFFiNE는 사진 설명만 검색합니다."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
       "t": "OneNote에서는 한 번에 한 섹션씩 잠급니다. NoteCraft 데스크톱 앱에서는 섹션을 잠글 수 있지만 Agent-Native 버전에서는 불가능합니다. 두 앱 모두 OneNote의 암호 보호 섹션을 가져올 수 없습니다. AFFiNE의 공개 코드에서는 노트 암호 잠금 기능을 찾지 못했고, 해당 기능 요청은 아직 해결되지 않았습니다."
     },
     "cmp:onenote:row:open-onenote.note": {
-      "h": "fec05882ec5e",
-      "t": "Agent-Native의 NoteCraft 0.0.42는 저희 Mac에서 파일을 가져올 수 없었습니다. 파일 선택기가 열리지 않았습니다. NoteCraft의 별도 Mac 가져오기 도구는 준 노트북 다섯 개 모두를 변환했지만 두 개에서 사진이나 파일이 없다고 경고했습니다. 확인한 두 페이지 모두 펜 자국이 약 두 줄 높게 있었습니다. AFFiNE는 데스크톱 앱에 OneNote 가져오기를 실험적이라고 제시합니다. 시험해 보지는 않았습니다."
+      "h": "5de20a66491d",
+      "t": "Agent-Native의 NoteCraft는 Mac에서 파일 선택기를 열지 못해 노트북을 가져올 수 없었습니다. NoteCraft의 별도 Mac 가져오기 도구는 저희가 시도한 모든 노트북을 변환했지만 일부에서는 사진이나 파일이 누락되었다고 경고했고, 펜 자국은 약 두 줄 높게 표시되었습니다. AFFiNE는 데스크톱 앱에 OneNote 가져오기를 실험적 기능으로 표시합니다. 시험해 보지는 않았습니다."
     },
     "cmp:onenote:row:take-out.note": {
       "h": "d4d77260f6c5",
@@ -513,8 +513,8 @@
       "t": "무료 앱이 OneNote 파일을 열 수 있나요?"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5645eacfce49",
-      "t": "**네, NoteCraft 데스크톱 앱은** OneNote 섹션과 전체 노트북을 열 수 있지만 펜 표시 위치가 바뀔 수 있습니다. Agent-Native의 NoteCraft 0.0.42는 저희 Mac에서 파일을 가져올 수 없었습니다. 파일 선택기가 열리지 않았습니다."
+      "h": "fb76e618f4a0",
+      "t": "**네, NoteCraft 데스크톱 앱은** OneNote 섹션과 전체 노트북을 열 수 있지만 펜 표시 위치가 바뀔 수 있습니다. Agent-Native의 NoteCraft는 Mac에서 파일 선택기를 열지 못해 파일을 가져올 수 없었습니다."
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -549,8 +549,8 @@
       "t": "NoteCraft는 중요한 노트에 안전한가요?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "70a3cf10ebc6",
-      "t": "**NoteCraft 개발사는 백업을 권장한다.** 자체 데스크톱 앱은 직접 복사할 수 있는 폴더에 페이지를 저장하며, Agent-Native에서 내보내기는 저희 환경에서는 실패했다."
+      "h": "c96cb3319988",
+      "t": "**NoteCraft 개발사는 백업을 권장한다.** 자체 데스크톱 앱은 직접 복사할 수 있는 폴더에 페이지를 저장한다. Agent-Native 버전에서는 내보내기가 실패했다."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
@@ -609,8 +609,8 @@
       "t": "**NoteCraft 개발사는 이를 초기 버전이라고 부른다.** 공유 노트를 쓰는 두 사람은 번갈아 편집해야 하는데, NoteCraft가 변경 사항을 병합하지 못하기 때문이다."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**노트북 내보내기는 Agent-Native에서 실패했습니다.** File 메뉴가 멈춰서 시도했을 때 노트북을 내보낼 수 없었습니다."
+      "h": "f081fbe5ba05",
+      "t": "**Agent-Native에서는 노트북 내보내기가 실패했습니다.** File 메뉴가 멈추면서 노트북 내보내기가 차단되었습니다."
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",
