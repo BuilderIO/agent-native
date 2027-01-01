@@ -1406,7 +1406,6 @@ function sentryFramesInnermostFirst(
     function: frame.function ?? undefined,
     filename: frame.filename ?? frame.abs_path,
     lineno: frame.lineno,
-    colno: frame.colno,
   }));
 }
 

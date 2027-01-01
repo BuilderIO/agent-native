@@ -286,26 +286,6 @@ describe("classifyErrorNoise — browser", () => {
       reason(
         browser({
           ...minifiedEvent,
-          stack: undefined,
-          frames: [
-            {
-              filename: "https://slides.agent-native.com/assets/m-mIBxH8yx.js",
-              lineno: 9,
-              colno: 254,
-            },
-            {
-              filename: "https://cdn.vector.co/pixel.js",
-              lineno: 2,
-              colno: 19645,
-            },
-          ],
-        }),
-      ),
-    ).toBe("third-party-origin");
-    expect(
-      reason(
-        browser({
-          ...minifiedEvent,
           value: "Cannot read properties of undefined",
         }),
       ),
@@ -317,6 +297,17 @@ describe("classifyErrorNoise — browser", () => {
           stack: stack.replace(
             "@https://cdn.vector.co/pixel.js:2:19645",
             "@https://cdn.vector.co/pixel.js:2:19646",
+          ),
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          stack: stack.replace(
+            "@https://cdn.vector.co/pixel.js:2:19645",
+            "@https://cdn.vector.co/pixel.js:2:196450",
           ),
         }),
       ),

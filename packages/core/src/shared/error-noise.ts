@@ -19,7 +19,6 @@ export interface ErrorNoiseFrame {
   function?: string;
   filename?: string;
   lineno?: number;
-  colno?: number;
   in_app?: boolean;
 }
 
@@ -103,10 +102,7 @@ const VECTOR_NETWORK_HOST_RE =
 const VECTOR_PIXEL_FRAME_RE =
   /^https?:\/\/(?:[^/]+\.)?vector\.co\/pixel\.js(?:$|[?#])/i;
 const VECTOR_VISITOR_ID_FUNCTION_RE = /\bgetOrCreateVisitorId\b/i;
-// This anonymous frame is the visitor-ID callsite in the observed pixel build.
-const VECTOR_MINIFIED_VISITOR_ID_COLUMN = 19645;
-const VECTOR_MINIFIED_PIXEL_FRAME_RE =
-  /^https:\/\/cdn\.vector\.co\/pixel\.js(?:$|[?#])/i;
+// Match only the anonymous frame in the captured Vector pixel stack.
 const VECTOR_MINIFIED_VISITOR_ID_FRAME_RE =
   /^\s*@https:\/\/cdn\.vector\.co\/pixel\.js:2:19645\s*$/m;
 
@@ -571,11 +567,7 @@ const RULES: readonly NoiseRule[] = [
           (frames.some(
             (frame) =>
               VECTOR_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
-              (VECTOR_VISITOR_ID_FUNCTION_RE.test(frame.function ?? "") ||
-                (!frame.function?.trim() &&
-                  VECTOR_MINIFIED_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
-                  frame.lineno === 2 &&
-                  frame.colno === VECTOR_MINIFIED_VISITOR_ID_COLUMN)),
+              VECTOR_VISITOR_ID_FUNCTION_RE.test(frame.function ?? ""),
           ) ||
             VECTOR_MINIFIED_VISITOR_ID_FRAME_RE.test(signal.stack ?? "")))),
   },
