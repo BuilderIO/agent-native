@@ -261,8 +261,8 @@
       "t": "**After Effects 運算式需要改寫。** HyperFrames 使用 JavaScript 控制動態效果。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**您可能需要用命令列輸出 MP4。** 在 Mac 上，透過 Get 安裝的編輯器無法匯出，因為找不到 Chrome，也無法下載。命令列則可以正常匯出。"
+      "h": "99a294932b4f",
+      "t": "**您可能需要用命令列輸出 MP4。** 在 Mac 上，這裡安裝的編輯器無法匯出，因為找不到 Chrome，也無法下載。命令列則可以正常匯出。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",

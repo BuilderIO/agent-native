@@ -185,8 +185,8 @@
       "t": "¿Puedo usar Super Productivity en el móvil y en el ordenador a la vez?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Sí, una vez que hayas configurado la sincronización en ambos dispositivos. Sus creadores describen la opción de Dropbox como estable, y su propio servicio, que aún está en pruebas, lo cifra todo con una contraseña que solo tú tienes. La versión que instala Get guarda las tareas en un solo ordenador, así que para esto tendrías que descargar las apps desde la web de sus creadores."
+      "h": "eea6f7437c8c",
+      "t": "Sí, una vez que hayas configurado la sincronización en ambos. Sus creadores describen la ruta de Dropbox como estable, y su propio servicio, aún en pruebas, cifra todo con una contraseña que solo tú tienes. Descarga las apps desde el sitio de sus creadores para esto, porque la versión que instalas aquí guarda las tareas en un solo ordenador."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",

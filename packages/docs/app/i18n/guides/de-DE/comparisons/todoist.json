@@ -185,8 +185,8 @@
       "t": "Kann ich Super Productivity auf Handy und Computer zusammen nutzen?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Ja, sobald Sie die Synchronisierung auf beiden Geräten eingerichtet haben. Die Entwickler beschreiben die Dropbox-Variante als stabil. Ihr eigener Dienst, der noch getestet wird, verschlüsselt alles mit einem Passwort, das nur Sie kennen. Die Version, die Sie über Get installieren, speichert Aufgaben auf einem einzigen Computer. Dafür müssten Sie die Apps also von der Website des Herstellers herunterladen."
+      "h": "eea6f7437c8c",
+      "t": "Ja, sobald Sie die Synchronisierung auf beiden Geräten eingerichtet haben. Die Entwickler beschreiben die Dropbox-Variante als stabil, und ihr eigener Dienst, der noch getestet wird, verschlüsselt alles mit einem Passwort, das nur Sie kennen. Holen Sie die Apps dafür von der Website des Herstellers, denn die Version, die Sie hier installieren, speichert Aufgaben auf einem einzigen Computer."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",

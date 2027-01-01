@@ -185,8 +185,8 @@
       "t": "Puis-je utiliser Super Productivity sur mon téléphone et mon ordinateur ensemble ?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Oui, une fois la synchronisation configurée sur les deux appareils. Ses créateurs présentent la solution Dropbox comme stable. Leur propre service, encore en test, chiffre tout avec un mot de passe que vous seul détenez. La version installée avec Get conserve les tâches sur un seul ordinateur. Pour cela, téléchargez les applications sur le site de l’éditeur."
+      "h": "eea6f7437c8c",
+      "t": "Oui, une fois la synchronisation configurée sur les deux. Ses créateurs présentent la voie Dropbox comme stable, et leur propre service, encore en test, chiffre tout avec un mot de passe que vous seul détenez. Téléchargez les applications sur le site de l’éditeur pour cela, car la version que vous installez ici conserve les tâches sur un seul ordinateur."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",

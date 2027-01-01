@@ -657,8 +657,8 @@
       "t": "이 차트는 Compositor와 PhotoCraft를 비교합니다."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "267728c32b18",
-      "t": "이 차트는 Compositor와 PhotoCraft를 비교합니다. Photoshop은 PhotoCraft보다 PNG를 훨씬 먼저 내보냈습니다."
+      "h": "f3e118e02873",
+      "t": "여기서는 PhotoCraft를 Agent-Native 안에서 실행했으며, Photoshop 비교 테스트 때 Chrome에서보다 파일을 더 느리게 열었습니다. PNG 내보내기는 Photoshop이 PhotoCraft보다 훨씬 빨랐습니다."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

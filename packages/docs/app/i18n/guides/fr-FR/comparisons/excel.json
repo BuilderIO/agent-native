@@ -225,8 +225,8 @@
       "t": "GridCraft avec un tableau de comptages d’oiseaux pour huit endroits, avec un total pour chaque endroit à la fin de sa ligne"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets de feuille.** La version installée avec Get s’exécute localement et télécharge une copie quand vous enregistrez."
+      "h": "a0344d27b6b9",
+      "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets des feuilles.** La version que vous installez ici fonctionne sur votre ordinateur et télécharge une copie lorsque vous enregistrez."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",

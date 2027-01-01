@@ -225,8 +225,8 @@
       "t": "GridCraft mit einer Tabelle zu Vogelzählungen für acht Orte, mit einer Gesamtsumme für jeden Ort am Ende seiner Zeile"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**Excel-Nutzer erkennen Menüband, Bearbeitungsleiste und Tabellenregister wieder.** Die mit Get installierte Version läuft lokal und lädt beim Speichern eine Kopie herunter."
+      "h": "a0344d27b6b9",
+      "t": "**Excel-Nutzer erkennen Menüband, Bearbeitungsleiste und Tabellenregister wieder.** Die Version, die Sie hier installieren, läuft auf Ihrem Computer und lädt beim Speichern eine Kopie herunter."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",

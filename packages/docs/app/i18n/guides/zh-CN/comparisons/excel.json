@@ -225,8 +225,8 @@
       "t": "GridCraft 中有一张八个地方的鸟类计数表，每行末尾都有该地的合计"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**Excel 用户会熟悉功能区、公式栏和工作表标签。**通过 Get 安装的版本在本地运行，保存时会下载一份副本。"
+      "h": "a0344d27b6b9",
+      "t": "**Excel 用户会熟悉功能区、公式栏和工作表标签。** 这里安装的版本在你的电脑上运行，保存时会下载一份副本。"
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",

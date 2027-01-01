@@ -365,8 +365,8 @@
       "t": "L’application de bureau de NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
     },
     "cmp:onenote:takeaway": {
-      "h": "88715362d6b9",
-      "t": "**Téléchargez l’app bureau de NoteCraft depuis le site de son éditeur pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. L’exportation a échoué dans la version installée par Get. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
+      "h": "c00fa20d287d",
+      "t": "**Téléchargez l’application bureau de NoteCraft auprès de son éditeur pour ouvrir d’anciens carnets** et conserver les pages dans des dossiers que vous pouvez sauvegarder. L’exportation a échoué dans la version que vous installez ici. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement là où vous les avez mises.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
     },
     "cmp:onenote:method": {
       "h": "36a3e16260c1",
