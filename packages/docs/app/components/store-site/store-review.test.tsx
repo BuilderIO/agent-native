@@ -316,11 +316,10 @@ it.each(reviews)(
       for (const part of text.split(/\*\*|\n\n/)) expect(shown).toContain(part);
       expect(md).toContain(text);
       // oracle-change: A study can show its change in one clip instead of paired pictures, and then the page must carry the clip.
-      const clip = study.kind === "images" ? study.clip : undefined;
-      if (study.images.length === 0) {
-        assert.isDefined(clip);
-        expect(html).toContain(clip.poster);
-      } else expect(study.images.length).toBeGreaterThan(1);
+      const posters =
+        study.kind === "images" && study.clip ? [study.clip.poster] : [];
+      expect(study.images.length + 2 * posters.length).toBeGreaterThan(1);
+      for (const poster of posters) expect(html).toContain(poster);
       expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
       for (const credit of study.kind === "images"
