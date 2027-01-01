@@ -256,6 +256,9 @@ function modMarkdown(
           ...("id" in detail && detail.secondary
             ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
             : []),
+          ...("id" in detail && detail.action
+            ? ["", `![${detail.action.alt}](${detail.action.screenshot})`]
+            : []),
         ]),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]

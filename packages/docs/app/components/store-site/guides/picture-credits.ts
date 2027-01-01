@@ -30,6 +30,19 @@ function note(text: PictureNote, ...files: string[]) {
 
 credit(
   {
+    text: "Defender by Romain Guy (cropped and resized)",
+    href: "https://commons.wikimedia.org/wiki/File:Defender_-_Flickr_-_romainguy.jpg",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/mods/photocraft-turbo.mp4",
+  "/store-preview/mods/photocraft-turbo.webp",
+  "/store-preview/mods/photocraft-turbo-action.webp",
+);
+credit(
+  {
     text: "J3 Code video by @worlz_ (excerpt)",
     href: "https://x.com/worlz_/status/2138319201064419771",
   },

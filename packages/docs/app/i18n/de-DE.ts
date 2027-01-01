@@ -347,10 +347,14 @@ const deDE = {
           "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
       },
       "photocraft-turbo": {
-        task: "Die Größe eines großen Bildes ändern",
+        task: "PSDs schneller öffnen, PNGs exportieren und Bilder skalieren",
         workflow:
-          "Öffne eine PSD mit Ebenen, exportiere eine PNG und ändere dann die Bildgröße mit bikubischer Interpolation. Mit Turbo bleiben die Bedienelemente gleich. Das Testmuster mit vielen Wiederholungen begünstigt Turbo. Die Ergebnisse hängen vom Bild ab.",
-        alt: "Bei acht Durchläufen in Chrome mit einem 44-MP-Testmuster lag der Median der Gesamtzeit bei 6,00 Sekunden in PhotoCraft und 1,76 Sekunden mit Turbo.",
+          "Öffne PSDs mit Ebenen, setze Ebenen zusammen, exportiere PNGs und skaliere Bilder schneller mit bikubischer Interpolation. Das Diagramm zeigt ein anderes Bild. Turbo nutzt identische Pixelzeilen mehrfach. Wiederholte Muster profitieren daher mehr als die meisten Fotos.",
+        alt: "44-MP-Foto in Chrome skaliert. PhotoCraft brauchte 2,29 s, Turbo 1,06 s.",
+        detailAlt:
+          "Wiederholtes Muster, PhotoCraft und Turbo in Sekunden. PSD öffnen 1,75 und 0,73, PNG exportieren 2,04 und 0,53, skalieren 2,22 und 0,51.",
+        actionAlt:
+          "Bikubisch im Dialog Bildgröße mit verknüpften Proportionen bei 3.840 × 2.880 Pixeln.",
       },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
@@ -1239,7 +1243,7 @@ const deDE = {
       "photocraft-keep-the-warp":
         "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
       "photocraft-turbo":
-        "Öffne PSDs mit Ebenen, exportiere PNGs und ändere die Größe großer Bilder schneller.",
+        "Öffne PSDs mit Ebenen, setze Ebenen zusammen, exportiere PNGs und skaliere Bilder schneller mit bikubischer Interpolation.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":

@@ -297,10 +297,14 @@ const messages = {
           "未安裝平滑畫筆的 PhotoCraft 中，同一條黑色花體曲線在滑鼠位置相接處會顯示轉角。",
       },
       "photocraft-turbo": {
-        task: "調整大型影像尺寸",
+        task: "更快開啟 PSD、匯出 PNG 和調整影像大小",
         workflow:
-          "開啟含圖層的 PSD，匯出 PNG，再選擇雙三次插值調整影像尺寸。使用 Turbo 時操作方式相同。測試中的重複圖案對 Turbo 有利，實際效果因影像而異。",
-        alt: "在 Chrome 中以 4,400 萬畫素的測試圖案執行 8 次，總耗時中位數為原版 PhotoCraft 6.00 秒，啟用 Turbo 後為 1.76 秒。",
+          "加快多圖層 PSD 匯入、圖層合成、PNG 匯出和雙三次取樣縮放。 圖表測量的是另一張影像。Turbo 會重複利用相同的像素列，因此重複圖樣通常比相片更能縮短處理時間。",
+        alt: "在 Chrome 中縮放一張 4,400 萬像素的相片，PhotoCraft 耗時 2.29 秒，Turbo 耗時 1.06 秒。",
+        detailAlt:
+          "重複圖樣測試中，PhotoCraft 和 Turbo 開啟 PSD 分別耗時 1.75 和 0.73 秒，匯出 PNG 耗時 2.04 和 0.53 秒，縮放耗時 2.22 和 0.51 秒。",
+        actionAlt:
+          "在「影像尺寸」中鎖定長寬比，設為 3,840 × 2,880 像素並選擇雙三次取樣。",
       },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
@@ -1154,7 +1158,8 @@ const messages = {
         "比較材質在全解析度和半解析度下的預計顯示記憶體用量。",
       "photocraft-keep-the-warp":
         "對智慧型物件使用 Replace Contents 時，保留 4 × 2、2 × 4 或 4 × 4 的變形。",
-      "photocraft-turbo": "更快開啟含圖層的 PSD、匯出 PNG 和調整大型影像尺寸。",
+      "photocraft-turbo":
+        "加快多圖層 PSD 匯入、圖層合成、PNG 匯出和雙三次取樣縮放。",
       "photocraft-check-fringes":
         "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳到這些位置。",
       "photocraft-smooth-brush": "讓快速畫筆筆觸更圓潤，轉角更少。",

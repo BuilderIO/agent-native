@@ -200,6 +200,7 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "openslide-print-handouts": [2880, 1800],
   "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
+  "photocraft-turbo": [1600, 1000],
   "univer-formula-auditor": [2400, 1500],
   "zed-compare-syntax": [1280, 800],
   "code-server-vertical-tabs": [2880, 1800],
@@ -239,6 +240,14 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
             width: size[0],
             height: size[1],
             alt: guide.detailAlt,
+          }
+        : undefined,
+    action:
+      "actionAlt" in guide
+        ? {
+            ...original,
+            screenshot: modPicture(`${id}-action`),
+            alt: guide.actionAlt,
           }
         : undefined,
     task: guide.task,

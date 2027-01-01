@@ -347,10 +347,14 @@ const enUS = {
           "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
       },
       "photocraft-turbo": {
-        task: "Resize a large image",
+        task: "Open PSDs, export PNGs and resize photos faster",
         workflow:
-          "Open a layered PSD, export a PNG, then resize the image with Bicubic selected. Turbo uses the same controls. The repeating pattern in this test favors Turbo. Results vary by image.",
-        alt: "Median total time over eight Chrome runs with a 44 MP test pattern was 6.00 seconds in PhotoCraft and 1.76 seconds with Turbo.",
+          "Speed up layered PSD import, layer compositing, PNG export and bicubic resizing. Turbo reuses identical rows of pixels. That gives the repeating pattern in the chart a bigger speedup than the photo.",
+        alt: "A 44 MP photo resized in Chrome. PhotoCraft took 2.29 s and Turbo took 1.06 s.",
+        detailAlt:
+          "Repeating pattern, PhotoCraft and Turbo in seconds. Open PSD 1.75 and 0.73, export PNG 2.04 and 0.53, resize 2.22 and 0.51.",
+        actionAlt:
+          "Bicubic selected in Image Size with proportions linked at 3,840 × 2,880 pixels.",
       },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
@@ -1233,7 +1237,7 @@ const enUS = {
       "photocraft-keep-the-warp":
         "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
       "photocraft-turbo":
-        "Open layered PSDs, export PNGs and resize large images faster.",
+        "Speed up layered PSD import, layer compositing, PNG export and bicubic resizing.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "photocraft-smooth-brush":

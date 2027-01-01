@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "Activa el mod, elige Compare revisions en la barra de menús y selecciona el archivo anterior y el nuevo."
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "Espera menos al trabajar con **imágenes grandes con capas**. Turbo funciona automáticamente con los controles habituales de PhotoCraft."
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**Abre un PSD con capas** en Archivo → Abrir. Turbo carga las capas RGB de 8 bits directamente en el lienzo y permite seguir editándolas."
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**Agiliza la composición de capas.** Si una capa opaca cubre las inferiores, Turbo puede omitir los píxeles ocultos. Las máscaras y los efectos se procesan como siempre."
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**Exporta un PNG más rápido.** Con el patrón repetido, Exportación rápida como PNG tardó 0,53 segundos en vez de 2,04. El archivo ocupó un 4,8 % más con los mismos píxeles."
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**Cambia el tamaño de una foto** en Imagen → Tamaño de imagen. En Remuestrear, elige Bicúbica. En el vídeo, la foto de 44 MP volvió a mostrarse en 1,06 segundos con Turbo frente a 2,29 sin él."
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "El gráfico usa otra imagen. Turbo reutiliza filas de píxeles idénticas, así que los patrones repetidos se benefician más que la mayoría de las fotos."
     }
   }
 }

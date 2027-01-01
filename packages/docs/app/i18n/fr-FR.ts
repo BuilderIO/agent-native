@@ -351,10 +351,14 @@ const frFR = {
           "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
       },
       "photocraft-turbo": {
-        task: "Redimensionner une grande image",
+        task: "Ouverture de PSD, export PNG et redimensionnement plus rapides",
         workflow:
-          "Ouvrez un PSD avec calques, exportez un PNG, puis redimensionnez l’image avec l’interpolation bicubique. Turbo conserve les mêmes commandes. Le motif répétitif du test favorise Turbo. Les résultats varient selon l’image.",
-        alt: "Sur huit essais dans Chrome avec un motif de 44 Mpx, le temps total médian était de 6,00 secondes dans PhotoCraft et de 1,76 seconde avec Turbo.",
+          "Accélérez l’ouverture des PSD, la composition des calques, l’export PNG et le redimensionnement bicubique. Le graphique porte sur une autre image. Turbo réutilise les lignes de pixels identiques, ce qui favorise les motifs répétitifs davantage que la plupart des photos.",
+        alt: "Photo de 44 Mpx redimensionnée dans Chrome en 2,29 s avec PhotoCraft et 1,06 s avec Turbo.",
+        detailAlt:
+          "Motif répétitif, PhotoCraft et Turbo en secondes. Ouverture PSD 1,75 et 0,73, export PNG 2,04 et 0,53, redimensionnement 2,22 et 0,51.",
+        actionAlt:
+          "Option Bicubique dans Taille de l’image, proportions liées à 3 840 × 2 880 pixels.",
       },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
@@ -1243,7 +1247,7 @@ const frFR = {
       "photocraft-keep-the-warp":
         "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
       "photocraft-turbo":
-        "Ouvrez des PSD avec calques, exportez des PNG et redimensionnez de grandes images plus vite.",
+        "Accélérez l’ouverture des PSD, la composition des calques, l’export PNG et le redimensionnement bicubique.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":

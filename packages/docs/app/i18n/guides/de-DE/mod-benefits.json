@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "Aktiviere den Mod, wähle in der Menüleiste Compare revisions und dann die ältere und die neuere Datei."
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "Warte weniger bei **großen Bildern mit vielen Ebenen**. Turbo arbeitet automatisch mit den gewohnten Funktionen von PhotoCraft."
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**PSD mit Ebenen öffnen.** Wähle Datei → Öffnen. Turbo liest 8-Bit-RGB-Ebenen direkt in die Arbeitsfläche ein. Sie bleiben bearbeitbar."
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**Ebenen schneller zusammensetzen.** Verdeckt eine deckende Ebene die darunterliegenden, kann Turbo unsichtbare Pixel überspringen. Masken und Effekte werden wie gewohnt berechnet."
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**PNG schneller exportieren.** Beim wiederholten Muster dauerte der Schnellexport als PNG 0,53 statt 2,04 Sekunden. Die Datei war bei identischen Pixeln 4,8 % größer."
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**Foto skalieren.** Wähle Bild → Bildgröße und unter Neu berechnen die Option Bikubisch. Im Video war das 44-MP-Foto mit Turbo nach 1,06 statt 2,29 Sekunden zu sehen."
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "Das Diagramm zeigt ein anderes Bild. Turbo nutzt identische Pixelzeilen mehrfach. Wiederholte Muster profitieren daher mehr als die meisten Fotos."
     }
   }
 }

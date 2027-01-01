@@ -50,6 +50,12 @@
     "width": 1280,
     "height": 800
   },
+  "photocraft-turbo": {
+    "id": "photocraft-turbo",
+    "src": "/store-preview/mods/photocraft-turbo.mp4?v=1b73576fc8",
+    "width": 1280,
+    "height": 800
+  },
   "captains": {
     "id": "captains",
     "src": "/store-preview/mods/captains.mp4?v=5bdfde86ad",

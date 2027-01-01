@@ -349,10 +349,14 @@ const esES = {
           "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",
       },
       "photocraft-turbo": {
-        task: "Cambiar el tamaño de una imagen grande",
+        task: "Abre PSD, exporta PNG y cambia el tamaño más rápido",
         workflow:
-          "Abre un PSD con capas, exporta un PNG y cambia el tamaño de la imagen con interpolación bicúbica. Turbo usa los mismos controles. El patrón repetitivo de la prueba favorece a Turbo. Los resultados dependen de la imagen.",
-        alt: "En ocho pruebas en Chrome con un patrón de 44 MP, la mediana del tiempo total fue de 6,00 segundos en PhotoCraft y de 1,76 segundos con Turbo.",
+          "Acelera la apertura de PSD con capas, la composición de capas, la exportación PNG y el cambio de tamaño bicúbico. El gráfico usa otra imagen. Turbo reutiliza filas de píxeles idénticas, así que los patrones repetidos se benefician más que la mayoría de las fotos.",
+        alt: "Cambio de tamaño de una foto de 44 MP en Chrome. PhotoCraft tardó 2,29 s y Turbo 1,06 s.",
+        detailAlt:
+          "Patrón repetido, PhotoCraft y Turbo en segundos. Abrir PSD 1,75 y 0,73, exportar PNG 2,04 y 0,53, cambiar tamaño 2,22 y 0,51.",
+        actionAlt:
+          "Opción Bicúbica en Tamaño de imagen con proporciones vinculadas a 3840 × 2880 píxeles.",
       },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
@@ -1241,7 +1245,7 @@ const esES = {
       "photocraft-keep-the-warp":
         "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
       "photocraft-turbo":
-        "Abre PSD con capas, exporta PNG y cambia el tamaño de imágenes grandes más rápido.",
+        "Acelera la apertura de PSD con capas, la composición de capas, la exportación PNG y el cambio de tamaño bicúbico.",
       "photocraft-check-fringes":
         "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
       "photocraft-smooth-brush":
