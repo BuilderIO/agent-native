@@ -105,16 +105,16 @@
       "t": "**在 Chrome 裡重新載入 VectorCraft 前先儲存。**我們的圖稿毫無警告就消失了。幾分鐘後靠 Recover Unsaved Work 找回來，但另一張才剛開始畫的圖沒有留下復原副本。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**不必先把圖稿轉成 SVG。** 在我們使用的 .ai 檔案中，可以單獨移動一組圖形，其他部分維持原位。"
+      "h": "50f4cec66979",
+      "t": "**不必先把圖稿轉成 SVG。** VectorCraft 開啟了我們的 .ai 檔案，我們可以移動其中一部分而不影響其餘部分。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "43a38aa19f45",
       "t": "影像描圖能將照片轉成**可編輯的圖形**。你可以在同一個檔案裡保留兩份設計，再分別匯出為 PNG 或 SVG。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "b58cb48a7a01",
-      "t": "**把原始 .ai 檔案留好。**VectorCraft 能存 .ai，但它的開發者警告圖層和即時特效可能保不住。我們沒有測試存回 .ai。"
+      "h": "30e56fb743d4",
+      "t": "**把原始 .ai 檔案留好。**VectorCraft 能存 .ai，但它的開發者警告圖層和即時特效可能保不住。我們還沒試過存回 .ai。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -301,40 +301,40 @@
       "t": "Inkscape 是免費繪圖應用程式，能**直接儲存 SVG 檔案**。適合用來製作標誌、圖表或一組風格一致的插圖。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "6e0c102443f7",
-      "t": "調整形狀和顏色時，把幾版標誌放在同一個 SVG 裡。我們在 Linux 上檢查了這些功能。"
+      "h": "828f524ee980",
+      "t": "調整形狀和顏色時，把幾版標誌放在同一個 SVG 裡。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "dfd93ea5429c",
-      "t": "**將圖形合併，或從另一個圖形中剪出一個圖形。** 使用 Union（聯集）與 Difference（差集）後，會留下單一條可編輯路徑，拖曳節點時，兩側的曲線仍可一起調整形狀。"
+      "h": "790d17941adf",
+      "t": "**將圖形合併，或從另一個圖形中剪出一個圖形。** 之後仍可以調整曲線。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "3b3aa013ded8",
-      "t": "**把單頁寄成 PDF。**我們的 PDF 只包含所選那頁的圖稿。"
+      "h": "50bafdedb357",
+      "t": "**把單頁寄成 PDF。** 其他頁面不會包含在內。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "306d2a760bd9",
-      "t": "**替圖片的一部分換色。**Inkscape 的灰階描圖讓我們得到分開的形狀，可以個別換色。彩色描圖我們沒測試。"
+      "h": "6703f5e2fc90",
+      "t": "**把圖片變成可以重新上色的形狀。** 我們用灰階試了，還沒試彩色。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscape 無法儲存 .ai 檔案。** 它可以開啟部分 Illustrator 檔案，因此要把作品轉回 Illustrator 時，只能匯出 SVG 或 PDF。"
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "1c71849f848c",
-      "t": "**寄 PDF 來徵求留言。**我們在 Inkscape 選單裡沒找到分享審查連結的指令。"
+      "h": "3acbbdb2ad26",
+      "t": "**我們找不到分享審查連結的方法。** 改寄 PDF 來徵求留言吧。"
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "286a9459d1dd",
-      "t": "**共用文字樣式需要一點 CSS。** 要一次更新多個標題，得讓它們使用相同的 CSS 類別，因為我們在文字面板中沒有找到具名樣式。"
+      "h": "aefc46774dc4",
+      "t": "**一次更改多個標題需要一點 CSS。** 你給它們使用相同的 CSS 類別，因為我們在文字面板中沒有找到具名樣式。"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
       "t": "我該從 Inkscape 交出什麼？"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "67123246f0e7",
-      "t": "**傳送 SVG 供編輯，或傳送 PDF 供檢視。** 我們匯出的 PDF 保留了可編輯的形狀與文字，但 Inkscape 無法儲存 .ai。"
+      "h": "e019f7190d53",
+      "t": "**傳送 SVG 供編輯，或傳送 PDF 供檢視。** 我們的 PDF 保留了可編輯的形狀與文字，但 Inkscape 無法儲存 .ai。"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",

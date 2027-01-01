@@ -141,8 +141,8 @@
       "t": "**Verwenden Sie die offizielle Mac-App für Todoist-Importe.** Laut Anleitung importiert das Importwerkzeug offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine, ohne Ihre Liste zu verändern. Dafür ist ein Schlüssel aus den Todoist-Einstellungen erforderlich. CSV-Dateien kann es nicht lesen."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**Die Version, die Sie über Get installieren, synchronisiert nicht.** Wenn Sie dieselbe Liste auf dem Smartphone und Computer nutzen möchten, laden Sie die Apps von der Website des Herstellers herunter und verbinden Sie jedes Gerät mit einem Synchronisierungsdienst."
+      "h": "702a39c9d6f2",
+      "t": "**Die Version, die Sie hier installieren, synchronisiert nicht.** Für dieselbe Liste auf Smartphone und Computer laden Sie die Apps von der Website des Herstellers herunter und verbinden Sie jedes Gerät mit einem Synchronisierungsdienst."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",

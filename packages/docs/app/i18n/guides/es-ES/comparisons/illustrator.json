@@ -105,16 +105,16 @@
       "t": "**Guarda antes de recargar** VectorCraft en Chrome. Nuestro dibujo desapareció sin avisar. Recover Unsaved Work lo recuperó varios minutos después, pero otro dibujo que acabábamos de empezar no dejó ninguna copia de recuperación."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**No hizo falta convertir el dibujo a SVG.** En nuestro archivo .ai pudimos cambiar de sitio un grupo de formas sin mover el resto del dibujo."
+      "h": "50f4cec66979",
+      "t": "**No hace falta convertir el diseño a SVG primero.** VectorCraft abrió nuestro archivo .ai y pudimos mover una parte sin tocar el resto."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "43a38aa19f45",
       "t": "El calco de imágenes convierte las fotos en **formas que puedes editar**. Puedes guardar dos diseños en un archivo y exportar cada uno por separado como PNG o SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "b58cb48a7a01",
-      "t": "**Conserva el archivo .ai original.** VectorCraft puede guardar .ai, pero sus creadores avisan de que las capas y los efectos en vivo pueden no sobrevivir. No probamos guardar de nuevo en .ai."
+      "h": "30e56fb743d4",
+      "t": "**Conserva el archivo .ai original.** VectorCraft puede guardar .ai, pero sus creadores avisan de que las capas y los efectos en directo pueden no conservarse. No hemos probado a guardar de nuevo en .ai."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -301,40 +301,40 @@
       "t": "Inkscape es una aplicación de dibujo gratuita que **guarda archivos SVG directamente**. Úsala para logotipos, diagramas o un conjunto de ilustraciones relacionadas."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "6e0c102443f7",
-      "t": "Guarda varias variantes de un logotipo en un solo SVG mientras retocas las formas y los colores. Comprobamos estas funciones en Linux."
+      "h": "828f524ee980",
+      "t": "Guarda varias variantes de un logotipo en un solo SVG mientras retocas las formas y los colores."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "dfd93ea5429c",
-      "t": "**Une formas o recorta una de otra.** Unión y Diferencia dejan una única ruta editable cuyas curvas se pueden remodelar a ambos lados al arrastrar un nodo."
+      "h": "790d17941adf",
+      "t": "**Une formas o recorta una de otra.** Después aún puedes ajustar las curvas."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "3b3aa013ded8",
-      "t": "**Envía una sola página como PDF.** Nuestro PDF contenía solo la ilustración de la página que elegimos."
+      "h": "50bafdedb357",
+      "t": "**Envía una sola página como PDF.** Las demás páginas quedan fuera."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "306d2a760bd9",
-      "t": "**Cambia el color de una parte de una imagen.** El trazado en escala de grises de Inkscape nos dio formas separadas que pudimos recolorear una a una. No probamos el trazado en color."
+      "h": "6703f5e2fc90",
+      "t": "**Convierte una imagen en formas a las que puedes cambiar el color.** Lo hicimos en escala de grises y no lo hemos probado en color."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscape no puede guardar archivos .ai.** Abre algunos archivos de Illustrator, por lo que volver a Illustrator significa exportar a SVG o PDF."
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "1c71849f848c",
-      "t": "**Envía un PDF para comentarios.** No encontramos en los menús de Inkscape ningún comando para compartir un enlace de revisión."
+      "h": "3acbbdb2ad26",
+      "t": "**No encontramos ninguna forma de compartir un enlace de revisión.** Envía un PDF para comentarios."
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "286a9459d1dd",
-      "t": "**Los estilos de texto compartidos requieren algo de CSS.** Actualizar varios títulos a la vez significa darles la misma clase CSS, ya que no encontramos estilos con nombre en el panel de texto."
+      "h": "aefc46774dc4",
+      "t": "**Cambiar varios títulos a la vez requiere algo de CSS.** Les das la misma clase CSS, porque no encontramos estilos con nombre en el panel de texto."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
       "t": "¿Qué debería entregar desde Inkscape?"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "67123246f0e7",
-      "t": "**Envía SVG para editar y PDF para visualizar.** El PDF que exportamos mantuvo formas y texto editables, aunque Inkscape no puede guardar .ai."
+      "h": "e019f7190d53",
+      "t": "**Envía SVG para editar o PDF para ver.** Nuestro PDF mantuvo formas y texto que puedes editar, pero Inkscape no puede guardar .ai."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",

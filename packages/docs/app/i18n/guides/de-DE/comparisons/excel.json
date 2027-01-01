@@ -101,8 +101,8 @@
       "t": "**Es ist die einzige kostenlose App hier, die Excel-Makros ausführen kann,** wenn auch nicht alle."
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**Es macht weniger bereitwillig Datumsangaben daraus.** In unserem Test blieb die Teilenummer 1-2 in Calc als Text stehen. Excel für Mac und GenOffice Sheets behandelten sie als Datum."
+      "h": "39fb90b1c8d4",
+      "t": "**Es macht weniger bereitwillig Datumsangaben daraus.** Unsere Teilenummer 1-2 blieb in Calc als Text stehen. Excel für Mac und GenOffice Sheets machten daraus ein Datum."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -309,8 +309,8 @@
       "t": "Behält GridCraft die Makros in meiner Datei?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "Der Web-Editor speicherte unseren Rechner als .xlsx-Datei **ohne seine Makros**.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, lehnte aber ein geschütztes Blatt ab. Wir haben das Desktop-Fenster nicht geprüft und die gespeicherten Makros nicht in Excel ausgeführt."
+      "h": "db8fec9bd3fb",
+      "t": "Der Web-Editor speicherte unseren Rechner als .xlsx-Datei **ohne seine Makros**.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, lehnte eine geschützte Tabelle aber ab. Wir haben die gespeicherten Makros nicht in Excel ausgeführt, prüfen Sie Ihre also dort, bevor Sie sich darauf verlassen."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**Eine Summe kann veraltet bleiben.** In einer importierten Arbeitsmappe haben wir eine Zahl geändert, und GenOffice Sheets behielt selbst nach dem Neuberechnen die alte Summe bei."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**Speichere eine Kopie, bevor du über Daten einfügst.** In GenOffice Sheets 0.15.893 auf einem Mac haben wir 10.000 Zeilen eingefügt und einmal Command-Z gedrückt. Die Zeilen 122 bis 10.000 waren in der gespeicherten Kopie leer. In der gespeicherten Kopie standen in den Zeilen 5 bis 121 Zahlen anstelle der Formeln. Die Originaldatei blieb intakt."
+      "h": "e01305a2d2aa",
+      "t": "**Speichern Sie eine Kopie, bevor Sie über Daten einfügen.** In GenOffice Sheets auf einem Mac fügten wir Tausende Zeilen ein und drückten einmal Command-Z. Die meisten Zeilen waren in der gespeicherten Kopie leer, und einige Formeln waren zu reinen Zahlen geworden. Die Originaldatei blieb intakt."
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",

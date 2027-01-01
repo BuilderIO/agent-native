@@ -101,8 +101,8 @@
       "t": "**它是这里唯一能运行 Excel 宏的免费应用，**不过不是所有宏都能运行。"
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**它不那么急着把内容变成日期。** 在我们的测试中，零件号 1-2 在 Calc 里仍是文本。Excel for Mac 和 GenOffice Sheets 则把它当成了日期。"
+      "h": "39fb90b1c8d4",
+      "t": "**它不那么急着把内容变成日期。** 我们的零件号 1-2 在 Calc 里仍是文本。Excel for Mac 和 GenOffice Sheets 则把它变成了日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -309,8 +309,8 @@
       "t": "GridCraft 会保留我文件里的宏吗？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "网页编辑器将我们的计算器保存为 .xlsx 文件，**去除了其中的宏**。\n\n命令行工具在我们能编辑的文件中保留了宏，但拒绝处理受保护的工作表。我们没有检查桌面窗口，也没有在 Excel 中运行保存下来的宏。"
+      "h": "db8fec9bd3fb",
+      "t": "网页编辑器将我们的计算器保存为 .xlsx 文件，**去除了其中的宏**。\n\n命令行工具在我们能编辑的文件中保留了宏，但拒绝处理受保护的工作表。我们没有在 Excel 中运行保存下来的宏，所以请先在 Excel 里测试你的宏，再依赖它们。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**合计值可能不会更新。** 在导入的工作簿中，我们修改了一个数字后，即使执行了重新计算，GenOffice Sheets 仍保留旧的合计值。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**在覆盖粘贴数据前先保存一份副本。** 在 Mac 上的 GenOffice Sheets 0.15.893 中，我们粘贴了 10,000 行并按了一次 Command-Z。保存后的副本中第 122 行到第 10,000 行变为空白。原文件保持完好。在保存的副本中，第 5 到 121 行原有的公式变成了数值。"
+      "h": "e01305a2d2aa",
+      "t": "**在覆盖粘贴数据前先保存一份副本。** 在 Mac 上的 GenOffice Sheets 中，我们粘贴了数千行并按了一次 Command-Z。保存的副本中大多数行都空了，有些公式变成了普通数字。原文件保持完好。"
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",

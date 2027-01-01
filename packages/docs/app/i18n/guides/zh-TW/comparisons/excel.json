@@ -101,8 +101,8 @@
       "t": "**它是這裡唯一一款能執行 Excel 巨集的免費應用程式，**不過不是全部都能執行。"
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**它不那麼急著變成日期。**測試中零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它當日期。"
+      "h": "39fb90b1c8d4",
+      "t": "**它不那麼急著變成日期。**我們的零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它變成了日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -309,8 +309,8 @@
       "t": "GridCraft 會保留我檔案中的巨集嗎？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "網頁編輯器將我們的計算機儲存為 .xlsx 檔案時 **並未包含其巨集**。\n\n命令列工具在我們能編輯的檔案中保留了巨集，但拒絕存取受保護的工作表。我們沒有檢查桌面視窗，也沒有在 Excel 中執行儲存的巨集。"
+      "h": "db8fec9bd3fb",
+      "t": "網頁編輯器將我們的計算機儲存為 .xlsx 檔案時 **並未包含其巨集**。\n\n命令列工具在我們能編輯的檔案中保留了巨集，但拒絕存取受保護的工作表。我們沒有在 Excel 中執行儲存的巨集，所以請先在 Excel 中測試你的巨集，再依賴它們。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**加總結果可能不會更新。** 在匯入的活頁簿中，我們修改了數值，但即使重新計算後，GenOffice Sheets 仍維持舊的加總結果。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**在覆蓋貼上資料前先儲存一份副本。** 在 Mac 上的 GenOffice Sheets 0.15.893 中，我們貼上了 10,000 列並按了一次 Command-Z。儲存後的副本中第 122 列到第 10,000 列變成空白。原始檔案保持完好。在儲存的副本中，第 5 到 121 列原有的公式變成了數值。"
+      "h": "e01305a2d2aa",
+      "t": "**在覆蓋貼上資料前先儲存一份副本。** 在 Mac 上的 GenOffice Sheets 中，我們貼上了數千列並按了一次 Command-Z。儲存的副本中大多數列都變空了，有些公式變成了一般數字。原始檔案保持完好。"
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",

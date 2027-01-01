@@ -141,8 +141,8 @@
       "t": "**Use la aplicación oficial para Mac para las importaciones de Todoist.** Su guía indica que el importador trae las tareas pendientes, subtareas, etiquetas y fechas de vencimiento sin cambiar la lista. Necesita una clave de la configuración de Todoist y no puede leer archivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**La versión que instala Get no sincroniza.** Para tener la misma lista en el móvil y el ordenador, descarga las apps desde la web de sus creadores y conecta cada dispositivo a un servicio de sincronización."
+      "h": "702a39c9d6f2",
+      "t": "**La versión que instalas aquí no se sincroniza.** Para tener la misma lista en el móvil y el ordenador, descarga las apps desde la web de su creador y conecta cada dispositivo a un servicio de sincronización."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
