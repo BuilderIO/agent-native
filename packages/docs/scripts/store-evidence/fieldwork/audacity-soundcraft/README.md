@@ -30,6 +30,14 @@ For each job, we divide an app’s time by the fastest time plus a tenth of a se
 
 The letters stay the same when leaving out any one round. Under a 5% speed difference between machines, Audacity’s score moves between B and A while Audition stays A and SoundCraft stays D.
 
+## A December 31 check that we have not used for grades
+
+All three apps ran five rounds on one Mac, with the scoring rules written beforehand, and met them. It put Adobe Audition at 100.0 (A), Audacity at 89.0 (B) and SoundCraft at 33.9 (D). Median open, limit and mix times were 2.90, 5.79 and 1.66 seconds for Audition, 3.71, 6.74 and 1.76 for Audacity, and 3.76, 49.54 and 4.30 for SoundCraft.
+
+Audacity’s lower score comes from the limit job: Audition was faster there than in the published run (5.79 against 6.93 seconds), while Audacity was not slower (6.74 against 6.95).
+
+An unrelated text recognition job overlapped all five rounds and averaged about one processor core. Its effect on any job is unknown. It was not part of the scoring rules, and we withheld the check from grading later because of it. The published grades and times above are unchanged.
+
 ## Second figure (macOS Open and Save window exceptions)
 
 The main figure uses the timer’s own end for all three apps. As a second check, we excluded proven late macOS Open and Save window repaints (Favorites sidebar redraw, fading scroll bar, or a 1-pixel horizontal divider shift) where the matched dialog window was newly opened for that step:

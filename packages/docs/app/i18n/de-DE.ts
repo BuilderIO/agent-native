@@ -4966,8 +4966,8 @@ const deDE = {
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
       "draw.io erhielt ein B, knapp unter einem A. Es erreichte 89,9 Punkte, ein A beginnt bei 90. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,79 und 90,15 Punkten. Damit liegt es genau an der Grenze zwischen B und A. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
-    noteAudioMacs:
-      "Audition, Audacity und SoundCraft wurden jeweils auf einem eigenen Mac desselben Modells gemessen, deshalb können sich ihre Tempo-Noten ändern.",
+    noteAudioCheck:
+      "Das A von Audacity ist unsicher. Diese Noten stammen von getrennten Macs desselben Modells. Eine Prüfung aller drei Apps am 31. Dezember auf einem einzigen Mac ergab für Audacity ein B (89,0 gegenüber 92,8 hier). Währenddessen lief in allen fünf Runden eine nicht dazugehörige Texterkennung, die im Schnitt etwa einen Prozessorkern belegte; ihr Einfluss ist unbekannt. Die veröffentlichten Noten bleiben unverändert.",
     noteHalfSizeRecordings:
       "Bei Final Cut Pro, Kdenlive, FilmCraft und Shotcut könnten den Aufnahmen in halber Größe kleine Änderungen am Ende des Öffnens und Springens entgangen sein, deshalb können sich ihre Tempo-Noten ändern.",
     noteDictationRecheck:

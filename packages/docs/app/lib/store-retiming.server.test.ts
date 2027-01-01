@@ -55,7 +55,7 @@ describe("notes on limits of speed tests", () => {
     expect(noted("tinypng")).toEqual({});
     // oracle-change: The December 31 hosted calendar rerun is published, so its note is gone.
     expect(noted("google-calendar")).toEqual({});
-    // oracle-change: The audio note says each app was timed on its own Mac.
+    // oracle-change: The audio note reports the held one-Mac check beside the published grades.
     expect(noted("audition")).toEqual(
       noteFor("audio", "Adobe Audition", "Audacity", "SoundCraft"),
     );
@@ -92,6 +92,21 @@ describe("notes on limits of speed tests", () => {
     // oracle-change: The December 30 retiming of the four spreadsheet apps is published.
     // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     expect(noted("excel")).toEqual({});
+  });
+
+  it("leaves the audio grades as published", () => {
+    expect(
+      Object.fromEntries(
+        page("audition").map(({ name, cells }) => [
+          name,
+          Number(cells[2]?.value).toFixed(1),
+        ]),
+      ),
+    ).toMatchObject({
+      "Adobe Audition": "97.7",
+      Audacity: "92.8",
+      SoundCraft: "43.3",
+    });
   });
 
   it("says each note once under the table’s text edition", () => {
@@ -135,8 +150,8 @@ describe("notes on limits of speed tests", () => {
     // Without a language provider the note reads as its key’s name.
     expect(
       renderToStaticMarkup(createElement("div", null, panel?.panel)),
-      // oracle-change: The retest note is gone, so this uses the audio note.
-    ).toContain("Note audio macs");
+      // oracle-change: The audio note has a new key.
+    ).toContain("Note audio check");
   });
 
   it("leaves draw.io’s separate seating chart grade without one", () => {
