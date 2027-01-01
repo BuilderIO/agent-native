@@ -38,8 +38,8 @@
       "t": "**Necesitas ChatGPT Pro o Business Premium.** Pro empieza en $100 al mes y no incluye Skydive en el EEE, Reino Unido o Suiza."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
-      "h": "41365b053c79",
-      "t": "**Tus horas son limitadas.** Con el plan Pro más barato tienes unas 5 a la semana, y solo si no usas ChatGPT y Codex para nada más."
+      "h": "a1020b7e232b",
+      "t": "**Tus horas son limitadas.** Con el plan Pro más barato tienes unas 5 horas a la semana, y solo si no usas ChatGPT y Codex para nada más."
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
       "h": "1932a558c09f",
@@ -110,8 +110,8 @@
       "t": "El fabricante de Freefall dice que **empieza a actuar mientras todavía estás hablando**, juzgado paso a paso por un modelo local rápido de decisión, de modo que el modelo grande solo planifica."
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
-      "h": "b1cdde3ef855",
-      "t": "**En un Mac, es lo más parecido a Skydive.** Con la IA adecuada detrás, acierta la mayoría de las tareas sencillas de formularios."
+      "h": "916810574202",
+      "t": "**En un Mac, es lo más parecido a Skydive.** Lo usamos con Claude Sonnet 5 y acertó la mayoría de las tareas sencillas de formularios."
     },
     "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "d7f53e61cb65",

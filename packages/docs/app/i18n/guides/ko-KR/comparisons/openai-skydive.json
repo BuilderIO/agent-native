@@ -38,7 +38,7 @@
       "t": "**ChatGPT Pro나 Business Premium이 필요해요.** Pro는 월 $100부터 시작하고 EEA, UK, Switzerland에서는 Skydive가 포함되지 않아요."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
-      "h": "41365b053c79",
+      "h": "a1020b7e232b",
       "t": "**시간이 제한돼 있어요.** 가장 저렴한 Pro 플랜에서는 주당 약 5시간을 받고, ChatGPT와 Codex를 다른 용도로 전혀 쓰지 않을 때만 그래요."
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
@@ -110,8 +110,8 @@
       "t": "Freefall 제작자는 **여러분이 아직 말하는 동안 실행을 시작한다**고 밝히며, 빠릿한 로컬 결정 모델이 단계별로 판단하므로 큰 모델은 계획만 담당한다고 합니다."
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
-      "h": "b1cdde3ef855",
-      "t": "**Mac에서는 Skydive에 가장 가까워요.** 뒤에 맞는 AI가 있으면 간단한 양식 작업 대부분을 제대로 처리해요."
+      "h": "916810574202",
+      "t": "**Mac에서는 Skydive에 가장 가까워요.** Claude Sonnet 5와 함께 써 봤더니 간단한 양식 작업 대부분을 제대로 처리했어요."
     },
     "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "d7f53e61cb65",

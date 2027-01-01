@@ -38,8 +38,8 @@
       "t": "**你需要 ChatGPT Pro 或 Business Premium。** Pro 每月 $100 起，在 EEA、英國或 Switzerland 不包含 Skydive。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
-      "h": "41365b053c79",
-      "t": "**你的時間有限。** 最便宜的 Pro 方案每週約 5 小時，前提還是你不用 ChatGPT 和 Codex 做任何別的事。"
+      "h": "a1020b7e232b",
+      "t": "**你的使用時間有限。** 最便宜的 Pro 方案每週約 5 小時，前提還是你不用 ChatGPT 和 Codex 做任何別的事。"
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
       "h": "1932a558c09f",
@@ -110,8 +110,8 @@
       "t": "Freefall 的製作方表示，它**在你還沒說完時就開始行動**，由快速的本機決策模型逐步判斷，所以大模型只負責規劃。"
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
-      "h": "b1cdde3ef855",
-      "t": "**在 Mac 上它最接近 Skydive。** 背後有合適的 AI 時，它能把大多數簡單的表單任務做對。"
+      "h": "916810574202",
+      "t": "**在 Mac 上它最接近 Skydive。** 我們搭配 Claude Sonnet 5 使用，它做對了大多數簡單的表單任務。"
     },
     "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "d7f53e61cb65",

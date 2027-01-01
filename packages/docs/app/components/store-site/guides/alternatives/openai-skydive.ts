@@ -39,7 +39,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You need ChatGPT Pro or Business Premium.** Pro starts at $100 a month and doesn’t include Skydive in the EEA, UK or Switzerland.",
-        "**Your hours are limited.** On the cheapest Pro plan you get about 5 a week, and only if you use ChatGPT and Codex for nothing else.",
+        "**Your hours are limited.** On the cheapest Pro plan you get about 5 hours a week, and only if you use ChatGPT and Codex for nothing else.",
         "**There’s no Linux version.** On a Mac, you may need macOS 26.",
       ],
       questions: [
@@ -111,7 +111,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**It’s the closest to Skydive on a Mac.** With the right AI behind it, it gets most simple form tasks right.",
+          "**It’s the closest to Skydive on a Mac.** We used it with Claude Sonnet 5, and it got most simple form tasks right.",
           "**You choose the AI.** Use OpenAI, Claude, Gemini or a model on your own computer.",
           "**You choose what it sees.** In Private mode, its maker says it only sees the app you pick and hides password fields.",
         ],
