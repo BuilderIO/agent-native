@@ -45,8 +45,8 @@
       "t": "**時間単位で請求している、1日の予定を詰め込みすぎてしまう、またはほとんど1台のパソコンで作業しているなら、Super Productivityへの乗り換えがおすすめです。** 一日中スマートフォンからタスクを追加する場合や、ほかの人とプロジェクトを共有する場合は、Todoistを使い続けましょう。\n\n締め切りの管理だけが必要なら、Todoistのほうが手軽です。"
     },
     "rev:super-productivity:desc": {
-      "h": "dd4c39d76f1d",
-      "t": "Super Productivity は、タイマーとデイリープランナーを備えた無料のToDoリストです。作業時間の見積もりを合計できるので、時間単位で仕事を計画する人に向いています。1人で1台のパソコンを使う場合に適しています。1日中スマートフォンからタスクを追加したり、プロジェクトを共有したりするなら、Todoist のほうが便利です。"
+      "h": "d578e01f61a1",
+      "t": "Super Productivity は、タイマーと見積もり時間を合計できるデイリープランナーを備えた無料の ToDo リストで、時間単位で仕事を計画する人に向いています。1 台のパソコンを 1 人で使う場合に適しており、1 日中スマートフォンからタスクを追加したりプロジェクトを共有したりするなら Todoist のほうが合います。"
     },
     "rev:super-productivity:v.intro": {
       "h": "49ee39d04f8c",
@@ -61,8 +61,8 @@
       "t": "**作業が予定どおり終わりそうか確認できます。**プランナーは日ごとの見積もりを合計します。見積もりのないタスクは合計に含まれないため、その分は自分で考慮してください。"
     },
     "rev:super-productivity:v.good[2]": {
-      "h": "365b87cc13cb",
-      "t": "**追加料金はかかりません。**有料版、広告、アカウントは不要で、タスクごとにリマインダーの時刻を選べます。Todoist の無料プランでは、時間を設定したすべてのタスクに同じリマインダー設定が使われ、タスクごとに設定するには Pro が必要です。"
+      "h": "abb8faa7b08d",
+      "t": "**追加料金はかかりません。** 有料版、広告、アカウントは不要で、タスクごとにリマインダーの時刻を選べます。Todoist の無料プランでは時間を設定したすべてのタスクに同じリマインダー設定が使われ、タスクごとに分けるには Pro が必要です。"
     },
     "rev:super-productivity:v.good[3]": {
       "h": "3953ea2db873",
@@ -89,8 +89,8 @@
       "t": "Super Productivity の今日の画面に表示した、架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を「High」に設定してから「None」に戻し、パネルを閉じます。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "d1c1295e38d2",
-      "t": "Todoist から公式の Super Productivity 20.3.2 Mac アプリにテストプロジェクトをインポートしました。Agent-Native Desktop 0.2.2439 では、両方のインポーターを試し、どのプラグインがインストールされているかを確認しました。また、アプリのガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Lemmy、Mac App Store のユーザー報告も使用しました。"
+      "h": "f1517a68ec1c",
+      "t": "Todoist から 6 つのタスクと 1 つのサブタスクを含むテストプロジェクトを、公式の Super Productivity 20.3.2 Mac アプリにインポートしました。Agent-Native Desktop 0.2.2439 では、両方のインポーターを試し、どのプラグインがインストールされているかを確認しました。タイマーのスクリーンショットは Linux 上の Super Productivity 20.4.0WB ウェブアプリにおける Today 画面の切り抜きです（2026 年 12 月 27 日）。オフラインで Settings を開くと切り抜き範囲の下に NG0750 エラーが発生したため、Focus mode と Schedule は表示されていません。また、アプリのガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Lemmy、Mac App Store のユーザー報告も使用しました。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -141,8 +141,8 @@
       "t": "公式 Mac アプリでインポート済み"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "8f4cd5173743",
-      "t": "Super Productivity は、期限、繰り返しスケジュール、メモを含む 6 つのタスクと 1 つのサブタスクを引き継ぎました。"
+      "h": "e324d5925c81",
+      "t": "タスク、サブタスク、期限、繰り返しスケジュール、メモが引き継がれました。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -225,8 +225,8 @@
       "t": "Super Productivity でタスクのリマインダーを設定できますか？"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "cae8c5b5a5bb",
-      "t": "**はい。無料で、通知するタイミングも選べます。** iPhone では、別のデバイスで設定したリマインダーはアプリを開いて初めて届きます。Todoist では、すべてのタスクに使える設定が無料で用意されており、タスクごとにリマインダーを設定するには Pro が必要です。"
+      "h": "426484cd1e4a",
+      "t": "**はい。無料で、通知するタイミングも選べます。** iPhone では、別のデバイスで設定したリマインダーはアプリを開いて初めて届きます。Todoist では 1 つの設定ですべてのタスクを無料でカバーでき、タスクごとに個別のリマインダーを設定するには Pro が必要です。"
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -487,10 +487,6 @@
     "rev:super-productivity:story:track-time.b[1].img[0].alt": {
       "h": "1363c0a1559b",
       "t": "ウェブアプリの Super Productivity の今日の画面。「Sketch the garden layout」のタイマーが動いており、見積もり30mに対して1m使ったことが表示され、ヘッダーの Working today は 1m になっています"
-    },
-    "rev:super-productivity:story:track-time.credit[0]": {
-      "h": "702cd22f85b1",
-      "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
     },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",

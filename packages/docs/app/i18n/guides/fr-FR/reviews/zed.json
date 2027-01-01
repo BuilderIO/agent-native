@@ -97,8 +97,8 @@
       "t": "Nous avons utilisé des modèles d’IA d’Anthropic, OpenAI, Google et Meta pour préparer cet avis et trier les retours d’utilisateurs. Certaines de ces entreprises proposent aussi des outils de programmation concurrents."
     },
     "rev:zed:method[1][0]": {
-      "h": "025082023f70",
-      "t": "Nous avons effectué une modification d’un mot dans 10 projets avec Zed, puis comparé les fichiers enregistrés aux originaux. Neuf correspondaient exactement ; un seul avait gagné un saut de ligne final dans package.json. Lors d’une vérification séparée, Zed a conservé une ligne vide supplémentaire à la fin de package.json dans 0 projet sur 10."
+      "h": "f9eaf47c2e8d",
+      "t": "Nous avons effectué une modification d’un mot dans 10 projets avec Zed, puis comparé les fichiers enregistrés aux originaux. Neuf correspondaient exactement, et un seul avait gagné un saut de ligne final dans package.json. Lors d’une vérification séparée, Zed a conservé une ligne vide supplémentaire à la fin de package.json dans 0 projet sur 10. Lors de notre vérification d’importation des réglages, Zed 1.33.0 a ajouté des guillemets supplémentaires aux deux valeurs d’environnement du terminal que nous avions importées depuis VS Code 1.151.1."
     },
     "rev:zed:compat.heading": {
       "h": "ac7660b0685a",
@@ -133,8 +133,8 @@
       "t": "Réglages de base importés"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "c1f4fb57469a",
-      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. Vérifiez les variables du terminal. Zed 1.33.0 a ajouté des guillemets aux deux valeurs importées de VS Code 1.151.1."
+      "h": "0422107da4e3",
+      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. Vérifiez les variables du terminal après l’importation, car Zed a ajouté des guillemets supplémentaires aux nôtres."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",

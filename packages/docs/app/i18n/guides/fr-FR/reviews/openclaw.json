@@ -37,8 +37,8 @@
       "t": "Fonctionnalités : OpenClaw peut-il remplacer Manus ?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
-      "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
+      "h": "d5ed45b0f211",
+      "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat, tandis que le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
       "h": "036585dc5dab",
@@ -137,7 +137,7 @@
       "t": "Téléchargement manuel"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
+      "h": "1a081211d455",
       "t": "Téléchargez les fichiers de Manus dans le dossier de travail d’OpenClaw. Un rapport terminé ne comprend pas la tâche qui l’a créé."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
@@ -153,8 +153,8 @@
       "t": "À reconstruire"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**Reconnectez vos comptes et configurez à nouveau vos programmations** ; la version d’Agent-Native désactive les programmations et les applications de chat."
+      "h": "8e8ef81fdaa9",
+      "t": "**Reconnectez vos comptes et configurez à nouveau vos programmations.** La version d’Agent-Native désactive les programmations et les applications de chat."
     },
     "rev:openclaw:story:research.heading": {
       "h": "587f38c777dc",
@@ -165,8 +165,8 @@
       "t": "**OpenClaw peut continuer à surveiller les tarifs après avoir comparé deux voyages.** Sa documentation montre une comparaison de coûts pour Victoria et Vancouver, suivie d’une alerte quand les prix baissent."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus comprend des éditeurs visuels de diapositives et de sites web ; nous n’avons trouvé aucun éditeur visuel équivalent dans OpenClaw."
+      "h": "a8cab8509b48",
+      "t": "Manus comprend des éditeurs visuels de diapositives et de sites web, tandis que nous n’avons trouvé aucun éditeur visuel équivalent dans OpenClaw."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "Pour les modèles, les utilisateurs signalent un compromis important entre vitesse et coût. Les modèles locaux peuvent sembler lents sur un ordinateur portable sans la configuration adaptée, tandis que les modèles hébergés de pointe peuvent consommer rapidement des jetons, même avec des invites courtes."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "L’édition Agent-Native garde sa passerelle sur loopback avec une authentification par jeton, stocke son état dans son propre dossier au lieu de toucher à une installation OpenClaw existante, et désactive les programmations, les canaux de discussion, les hooks, Tailscale et les mises à jour automatiques."
+      "h": "c36202d1d8d7",
+      "t": "L’édition Agent-Native n’accepte les connexions que depuis votre propre ordinateur, conserve son propre dossier de réglages distinct au lieu de toucher à une installation OpenClaw existante, et désactive les programmations, les applications de chat, les hooks, Tailscale et les mises à jour automatiques."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -681,8 +681,8 @@
       "t": "Terminal Linux dans un espace de démo fictif où cat affiche le fichier demo-notes SKILL.md et openclaw skills info demo-notes reconnaît la compétence localement sans rien exécuter."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "Page Models des Settings d’OpenClaw dans un profil local isolé affichant 15 fournisseurs hébergés non connectés, dont OpenAI, Anthropic, Google et Copilot, au-dessus de la section locale Pull a Model pour Ollama et llmman, sans aucun compte connecté ni aucun prompt envoyé"
+      "h": "d1cb46ba7925",
+      "t": "Page des réglages Models d’OpenClaw répertoriant des fournisseurs hébergés tels qu’OpenAI, Anthropic, Google et Copilot au-dessus de la section locale Pull a Model pour Ollama et llmman"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",

@@ -105,8 +105,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec **un minuteur pour chaque tâche et un planning pour chaque journée**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Application web Super Productivity, recadrage serré : la pastille en cours « Sketch the garden layout » avec bouton pause, « Without break 1m », des estimations de 10m et 15m, et la ligne de tâche surlignée indiquant 1m passées sur une estimation de 30m"
+      "h": "29fcebfeb1a2",
+      "t": "Application web Super Productivity affichant la pastille du minuteur en cours « Sketch the garden layout » avec bouton pause, « Without break 1m », des estimations de 10m et 15m, et la ligne de tâche surlignée indiquant 1m passée sur une estimation de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,8 +241,8 @@
       "t": "**Vous pouvez toujours saisir des tâches comme vous parlez.** Tapez « toutes les 2 semaines » ou « lundi prochain à 10 : 00 » et Vikunja définit la répétition, la date et l'heure, et sélectionne les étiquettes et une priorité."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**Vous pouvez l’héberger gratuitement sur votre propre serveur.** Le nombre de projets, de tâches et de personnes y est illimité. Certaines options supplémentaires, comme un minuteur intégré, nécessitent encore un module payant en test privé."
+      "h": "d036874c2f8f",
+      "t": "**Vous pouvez l’héberger gratuitement sur votre propre serveur.** Les projets, les tâches et les personnes y sont illimités. Quelques options supplémentaires, comme un minuteur intégré, nécessitent un module payant encore en test privé."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "Puis-je apporter mes projets et tâches Todoist ?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Vérifiez vos dates d'échéance après avoir importé un CSV dans Vikunja.** Des dates peuvent disparaître ou être avancées d'un jour, et les priorités peuvent s'inverser. Nous n'avons pas essayé l'importateur direct Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Vérifiez vos dates d’échéance après avoir importé un CSV dans Vikunja.** Toutes les dates que nous avons importées étaient fausses. La plupart ont disparu, et les autres sont arrivées un jour trop tôt. Les priorités ont été inversées. Nous n’avons pas essayé l’importateur direct Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Cette note couvre l’ouverture, le rechargement et la recherche d’un projet avec 3 000 tâches. Le serveur de Vikunja tournait localement."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "pour des listes et des rappels simples et gratuits ; il n’est pas open source"
+      "h": "90a6e8b0bf9b",
+      "t": "pour des listes et des rappels simples et gratuits (pas open source)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "pour les tâches et les vues calendrier, gratuit jusqu’à 9 listes de 99 tâches chacune ; il n’est pas open source"
+      "h": "6a91c525e689",
+      "t": "pour les tâches et les vues calendrier, gratuit jusqu’à 9 listes de 99 tâches chacune (pas open source)"
     }
   }
 }

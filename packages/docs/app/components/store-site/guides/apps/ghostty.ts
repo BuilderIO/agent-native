@@ -10,7 +10,7 @@ export const ghostty: AppGuide = {
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
-    "Ghostty is a free terminal that opens straight to the command line. You can split the window into panes and start working without an account.",
+    "Ghostty is a free terminal that opens straight to your shell with no account or built-in AI, **trading Warp’s command helpers for a plain window.**",
   verdict: {
     intro:
       "**Ghostty** suits people who already know their shell. Stick with Warp if you rely on built-in command suggestions or share links to command output with teammates.",
@@ -20,7 +20,7 @@ export const ghostty: AppGuide = {
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.\n\nWarp can do this too.",
     ],
     bad: [
-      "**You’re on your own with commands.** Ghostty doesn’t suggest commands as you type; a shell such as fish can. It can’t write a command from a description without a Mac mod that takes some work to install.\n\nWarp does both, and lets you edit a long command like a paragraph.",
+      "**You’re on your own with commands.** Ghostty doesn’t suggest commands as you type. A shell such as fish can. It can’t write a command from a description without a Mac mod that takes some work to install.\n\nWarp does both, and lets you edit a long command like a paragraph.",
       "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
       "**You can’t restore your layout on Linux.** Ghostty’s settings let you reopen tabs and panes on a Mac. On Linux you’ll have to arrange them again, and there’s no Windows version.",
     ],
@@ -56,7 +56,7 @@ export const ghostty: AppGuide = {
     "edit-commands":
       "In Ghostty, a plain click moves the cursor by itself in Fish 4.1 or later and Nushell 0.111 or later. In other shells it depends on Ghostty’s shell integration.",
     suggestions:
-      "Warp suggests commands and completes them as you type. Ghostty itself does not; a shell such as Fish can suggest commands in either terminal.",
+      "Warp suggests commands and completes them as you type. Ghostty itself does not. A shell such as Fish can suggest commands in either terminal.",
     "command-blocks":
       "Warp treats each command and its output as one block you can filter or share. Ghostty can select one command’s output. It has no blocks to filter or share.",
     "search-output":
@@ -174,7 +174,7 @@ export const ghostty: AppGuide = {
             {
               label: "Ghostty",
               src: "/store-preview/guides/ghostty/ghostty-one-result.webp?v=cc030a8e25",
-              alt: "Ghostty 1.4.0 terminal showing three synthetic commands at fieldnotes prompts, with only the second command's three output lines highlighted after Command-triple-click while the command line, prompts and neighboring outputs remain unselected",
+              alt: "Ghostty highlighting only one command’s three output lines after Command-triple-click, leaving the prompts and neighboring outputs unselected",
               width: 1280,
               height: 224,
             },

@@ -105,8 +105,8 @@
       "t": "Super Productivity 是免费的任务清单，**每项任务都带计时器，还能为每天制定计划**。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Super Productivity 网页应用的紧凑裁切画面：正在运行的“Sketch the garden layout”标签上带有暂停按钮、“Without break 1m”、10m 和 15m 的估时，以及高亮的任务行显示已花了 1m，对应的估时是 30m"
+      "h": "29fcebfeb1a2",
+      "t": "Super Productivity 网页应用界面，显示正在运行的 Sketch the garden layout 计时器胶囊按钮（带暂停按钮）、Without break 1m、10m 和 15m 的估时，以及高亮的任务行显示已花费 1m（估时 30m）"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,8 +241,8 @@
       "t": "**仍能像说话那样打任务。** 打“every 2 weeks”或“next monday at 10:00”，Vikunja 设重复、日期和时间，并捡起标签和一个优先级。"
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**您可以免费在自己的服务器上运行它。**项目、任务和成员数量都不受限制；一些额外功能（例如内置计时器）仍需付费插件，目前也还在私下测试。"
+      "h": "d036874c2f8f",
+      "t": "**您可以免费在自己的服务器上运行它。** 项目、任务和成员数量都不受限制。一些额外功能（例如内置计时器）仍需付费插件，目前也还在私下测试。"
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**将 CSV 导入 Vikunja 后请检查截止日期。** 日期可能会消失或提前一天，优先级可能会颠倒。我们没有尝试直接的 Todoist 导入器。"
+      "h": "6f9f2c6d3e6a",
+      "t": "**将 CSV 导入 Vikunja 后请检查截止日期。** 我们导入的每一个日期都出错了。大多数消失了，其余的提前了一天。优先级也颠倒了。我们没有尝试直接的 Todoist 导入器。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "此评级涵盖打开、重新加载和搜索一个有 3,000 个任务的项目。Vikunja 的服务器在本地运行。"
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "适合免费的简单清单和提醒；它不是开源软件"
+      "h": "90a6e8b0bf9b",
+      "t": "适合免费的简单清单和提醒（非开源）"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "适合任务和日历视图，免费支持最多 9 个清单、每个清单 99 项任务；它不是开源软件"
+      "h": "6a91c525e689",
+      "t": "适合任务和日历视图，免费支持最多 9 个清单、每个清单 99 项任务（非开源）"
     }
   }
 }

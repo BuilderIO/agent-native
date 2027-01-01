@@ -245,8 +245,8 @@
       "t": "OpenCode의 작업 예약 방식"
     },
     "alt:claude-code:app:codex-cli.intro": {
-      "h": "e618d9e2c7e7",
-      "t": "Codex CLI는 OpenAI의 오픈 소스 터미널 코딩 에이전트입니다. 계정 없이 사용할 수 있는 로컬 모델 모드와 컴퓨터가 꺼져 있어도 실행되는 클라우드 세션이 특징입니다."
+      "h": "12c7ed858f3b",
+      "t": "Codex CLI는 OpenAI의 오픈 소스 터미널 코딩 에이전트입니다. **계정이 필요 없는 로컬 모델 모드**와 컴퓨터가 꺼져 있어도 실행되는 클라우드 세션이 특징입니다."
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
       "h": "0dec93bd1c22",
@@ -285,8 +285,8 @@
       "t": "**파일 편집을 취소할 수 없습니다.** Esc를 두 번 누르면 채팅에서 뒤로 이동하지만 파일이 복원되지는 않습니다. 작업은 Git에 보관하고 각 변경 사항을 검토하세요."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
-      "h": "5f1e0ee0001c",
-      "t": "**직접 추가하는 제공업체는 OpenAI 고유 형식으로 연결해야 합니다.** Codex에는 OpenAI, Amazon Bedrock, Google Cloud Vertex AI와 로컬 Ollama 또는 LM Studio가 기본으로 포함되어 있습니다. 직접 추가하는 제공업체도 같은 방식으로 연결해야 합니다. 이전 채팅 형식은 더 이상 작동하지 않습니다."
+      "h": "77eef4851f3c",
+      "t": "**직접 추가하는 제공업체는 OpenAI 고유 형식으로 연결해야 합니다.** Codex에는 OpenAI, Amazon Bedrock, Google Cloud Vertex AI와 로컬 Ollama 또는 LM Studio가 기본으로 포함되어 있습니다. 직접 추가하는 제공업체도 같은 방식으로 연결해야 합니다. 이전 채팅 형식은 더 이상 작동하지 않기 때문입니다."
     },
     "alt:claude-code:app:codex-cli.rev.bad[2]": {
       "h": "c5876030b742",
@@ -337,8 +337,8 @@
       "t": "**가능하면 지침을 AGENTS.md로 옮기고,** Git으로 되돌리세요."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "f4b37b2328bc",
-      "t": "T3 Code에서는 패키지 설명을 직접 수정했습니다. OpenCode와 Codex CLI는 스크립트로 지정한 응답을 사용해 빈 줄을 추가했습니다. 열 개 프로젝트 모두 각 수정 사항을 유지했지만, 동일한 작업을 수행한 것은 에이전트들뿐이었습니다."
+      "h": "ce01243ae9e7",
+      "t": "세 도구 모두에서 편집 내용이 그대로 유지되었습니다. T3 Code에서는 사람이 직접 편집했으므로 여기서 다른 두 도구와 비교하지 마세요."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "새 Claude Code 스레드에서는 별도 가져오기 없이 기존 Claude 스킬과 MCP 도구를 바로 사용할 수 있었습니다. Codex와도 도구를 공유하려면 Settings → Tools에서 추가하세요."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex CLI 이미지: 앞선 시도는 실패했고, 한 번은 코드가 망가졌습니다."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "recipe-box 프로젝트에서 입력을 기다리는 Claude Code"
@@ -406,7 +402,7 @@
     },
     "orig:claude-code:perf.summary": {
       "h": "c02c0a43d8b9",
-      "t": "Claude Code와 Codex CLI는 많은 파일을 읽고 편집하는 데 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다. 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다.\n\n스크립트 응답으로 테스트했을 때 Claude Code는 파일 묶음을 읽거나 편집하는 데 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다."
+      "t": "Claude Code와 Codex CLI는 많은 파일을 읽고 편집할 때 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다. 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다.\n\n스크립트 응답으로 테스트했을 때 Claude Code는 파일 묶음을 읽거나 편집하는 데 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -501,8 +497,8 @@
       "t": "**OpenCode로 전환하세요.** 다양한 모델 공급자를 사용하거나 공개 프로젝트의 무료 모델을 포함해 로컬에서 모델을 실행하고 싶다면 적합합니다.\n\n**Codex CLI로 전환하세요.** 터미널에서 OpenAI 모델을 사용하거나, Ollama 또는 LM Studio를 통해 내 컴퓨터에서 모델을 실행하거나, Codex Cloud에서 세션을 열고 싶다면 적합합니다. CLI는 무료입니다. OpenAI 모델은 자격이 있는 ChatGPT 사용량을 쓰거나 별도 과금되는 API 키를 사용합니다. 로컬 모델은 둘 다 필요하지 않습니다. **Codex CLI에는 파일 편집 실행 취소 기능이 없으므로 Git으로 되돌려야 합니다.**\n\n**T3 Code를 사용해 보세요.** Claude Code와 Codex의 변경 사항을 함께 검토하고 싶다면 유용합니다. 각 에이전트의 기존 계정을 그대로 사용합니다.\n\n**Claude Code를 계속 사용하세요.** 기존 Claude 설정과 훅에 의존하거나 노트북을 닫아 둔 동안 Anthropic이 예약 작업을 실행하길 원한다면 그대로 두는 편이 낫습니다."
     },
     "cmp:claude-code:method": {
-      "h": "57bd1dd71d3b",
-      "t": "2026년 12월에 Codex CLI 0.180.0, Claude Code 2.1.355, OpenCode 2.6.7을 확인했습니다. 기능은 개발사 문서와 공개 코드를, 비용은 개발사 가격표를 참고했습니다. 등급은 어떤 앱이 더 나은 코드를 작성하는지 평가하지 않습니다.\n\n세 앱 모두에서 AI 모델을 실행하지 않고, 터미널에서 스크립트 작업 3개의 시간을 측정했습니다.\n\n기능을 완전히 지원하면 1점, 부분적으로 지원하면 0.5점을 줍니다. OpenCode는 컴퓨터가 꺼져 있어도 예약 작업을 실행할 수 있지만 다른 컴퓨터를 계속 켜 둬야 하므로 해당 항목에서 0.5점을 받습니다. Codex CLI도 같은 항목에서 0.5점을 받습니다. 클라우드 세션은 가능하지만 CLI에는 예약 작업 명령이 없기 때문입니다.\n\n사용자 피드백은 각 앱의 보고서에 출처를 표시했습니다. 긍정적인 보고는 1점, 긍정과 부정이 섞인 보고는 0.5점입니다.\n\nClaude Code와 OpenCode의 스크린샷은 개발사가 제공했으며 서로 다른 프로젝트를 보여 줍니다. 일부에는 이전 모델이 표시되어 있습니다. Codex CLI 이미지는 2026년 12월 24일, 같은 Mac에서 로그인하지 않고 버전 0.180.0과 qwen3:8b 모델로 촬영했습니다. 프로젝트 파일에 각 작업의 수행 방법을 모델에 알려 주는 내용이 있었습니다. 테스트는 앞선 시도에서 실패했습니다. 한 번은 모델이 쇼핑몰 코드를 바꾸고도 모든 테스트가 통과했다고 말했습니다.\n\nClaude Code와 이 안내서 초안을 작성한 Claude 모델은 Anthropic이 만듭니다. OpenAI의 GPT가 안내서를 편집했습니다. Google의 Gemini와 Meta의 Muse는 사용자 보고서를 분류하는 데 도움을 줬습니다. OpenAI, Google, Meta도 코딩 도구를 만듭니다."
+      "h": "fbb22710be56",
+      "t": "2026년 12월에 Codex CLI 0.180.0, Claude Code 2.1.355, OpenCode 2.6.7을 확인했습니다. 기능은 개발사 문서와 공개 코드를, 비용은 개발사 가격표를 참고했습니다. 등급은 어떤 앱이 더 나은 코드를 작성하는지 평가하지 않습니다.\n\n세 앱 모두에서 AI 모델을 실행하지 않고, 터미널에서 스크립트 작업 3개의 시간을 측정했습니다. 10개 프로젝트의 프로젝트 편집 검사에서는 T3 Code에서 패키지 설명을 직접 수정했고, OpenCode와 Codex CLI는 스크립트로 지정한 응답으로 빈 줄을 추가했습니다.\n\n기능을 완전히 지원하면 1점, 부분적으로 지원하면 0.5점을 줍니다. OpenCode는 컴퓨터가 꺼져 있어도 예약 작업을 실행할 수 있지만 다른 컴퓨터를 계속 켜 둬야 하므로 해당 항목에서 0.5점을 받습니다. Codex CLI도 같은 항목에서 0.5점을 받습니다. 클라우드 세션은 가능하지만 CLI에는 예약 작업 명령이 없기 때문입니다.\n\n사용자 피드백은 각 앱의 보고서에 출처를 표시했습니다. 긍정적인 보고는 1점, 긍정과 부정이 섞인 보고는 0.5점입니다.\n\nClaude Code와 OpenCode의 스크린샷은 개발사가 제공했으며 서로 다른 프로젝트를 보여 줍니다. 일부에는 이전 모델이 표시되어 있습니다. Codex CLI 이미지는 2026년 12월 24일, 같은 Mac에서 로그인하지 않고 버전 0.180.0과 qwen3:8b 모델로 촬영했습니다. 프로젝트 파일에 각 작업의 수행 방법을 모델에 알려 주는 내용이 있었습니다. 테스트는 앞선 시도에서 실패했습니다. 한 번은 모델이 쇼핑몰 코드를 바꾸고도 모든 테스트가 통과했다고 말했습니다.\n\nClaude Code와 이 안내서 초안을 작성한 Claude 모델은 Anthropic이 만듭니다. OpenAI의 GPT가 안내서를 편집했습니다. Google의 Gemini와 Meta의 Muse는 사용자 보고서를 분류하는 데 도움을 줬습니다. OpenAI, Google, Meta도 코딩 도구를 만듭니다."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -513,8 +509,8 @@
       "t": "규칙은 앱마다 다르게 적용됩니다. OpenCode에서는 마지막으로 일치하는 규칙이 적용됩니다. Codex CLI는 명령에 승인 설정과 샌드박스 설정을 함께 적용합니다. 예를 들어 읽기 전용으로 설정하거나 현재 프로젝트 폴더 안으로 제한할 수 있습니다."
     },
     "cmp:claude-code:row:undo.note": {
-      "h": "ea889e538c22",
-      "t": "Claude Code는 셸 명령으로만 변경된 파일이나 보조 에이전트가 편집한 파일 대부분을 되돌릴 수 없습니다. OpenCode는 Git 프로젝트가 필요하며 무시된 파일과 2 MB가 넘는 새 파일은 건너뜁니다. Codex CLI에는 파일 편집을 되돌리는 명령이 없습니다. Esc를 두 번 누르면 채팅에서 이전 단계로 돌아가지만 파일은 복구되지 않습니다. 파일 편집을 되돌리려면 Git을 사용해야 합니다."
+      "h": "47939cfe13dc",
+      "t": "Claude Code는 셸 명령으로만 변경된 파일이나 보조 에이전트가 편집한 파일 대부분을 되돌릴 수 없습니다. OpenCode는 Git 프로젝트가 필요하며 무시된 파일과 2 MB가 넘는 새 파일은 건너뜁니다. Codex CLI에는 파일 편집을 되돌리는 명령이 없습니다. Esc를 두 번 누르면 채팅에서 이전 단계로 돌아가지만 파일은 복구되지 않으므로, 파일 편집을 되돌리려면 Git을 사용해야 합니다."
     },
     "cmp:claude-code:row:model-choice.note": {
       "h": "bf2c454e0981",
@@ -622,7 +618,7 @@
     },
     "cmp:claude-code:trial.summary": {
       "h": "dd34aa124748",
-      "t": "**Claude Code와 Codex CLI는 많은 파일을 읽고 편집하는 데 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다.** 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다.\n\n스크립트 응답으로 테스트했을 때 Claude Code는 파일 묶음을 읽거나 편집하는 데 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다."
+      "t": "**Claude Code와 Codex CLI는 많은 파일을 읽고 편집할 때 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다.** 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다.\n\n스크립트 응답으로 테스트했을 때 Claude Code는 파일 묶음을 읽거나 편집하는 데 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",
@@ -657,8 +653,8 @@
       "t": "CLAUDE.md를 다시 작성해야 하나요?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "6e8bfedd8cd9",
-      "t": "**일반 OpenCode 세션에서는 가능합니다.** OpenCode 지침 문서에 따르면 AGENTS.md가 없을 때 CLAUDE.md를 대신 사용합니다. Claude Agent 문서에서는 Claude Agent가 AGENTS.md를 전달하며 Claude Code의 CLAUDE.md 파일은 불러오지 않는다고 밝히고 있으므로 Claude Agent를 사용한다면 AGENTS.md를 유지하세요."
+      "h": "2c6d130fa87f",
+      "t": "**표준 OpenCode 세션에서는 아닙니다.** OpenCode의 지침 문서에 따르면 AGENTS.md가 없을 때 CLAUDE.md를 대신 사용합니다. Claude Agent 모드는 CLAUDE.md를 무시하므로 Claude Agent를 사용한다면 AGENTS.md 파일을 유지하세요."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",

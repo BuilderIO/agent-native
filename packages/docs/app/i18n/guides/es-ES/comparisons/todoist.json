@@ -105,8 +105,8 @@
       "t": "Super Productivity es una lista de tareas gratuita con **un temporizador para cada tarea y un plan para cada día**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Aplicación web de Super Productivity, recorte ajustado: la etiqueta en curso Sketch the garden layout con el botón de pausa, Without break 1m, estimaciones de 10m y 15m, y la fila de tarea resaltada que muestra 1m empleado frente a su estimación de 30m"
+      "h": "29fcebfeb1a2",
+      "t": "Aplicación web de Super Productivity que muestra la etiqueta del temporizador en curso Sketch the garden layout con el botón de pausa, Without break 1m, estimaciones de 10m y 15m, y la fila de tarea resaltada que muestra 1m empleado frente a su estimación de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,8 +241,8 @@
       "t": "**Aun así puedes escribir las tareas como hablas.** Escribe «every 2 weeks» o «next monday at 10:00» y Vikunja pone la repetición, la fecha y la hora, y recoge etiquetas y una prioridad."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** Allí no hay límite de proyectos, tareas ni personas. Algunos extras, como el temporizador integrado, requieren un complemento de pago que aún está en pruebas privadas."
+      "h": "d036874c2f8f",
+      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** Allí los proyectos, las tareas y las personas son ilimitados. Algunos extras, como un temporizador integrado, requieren un complemento de pago que aún está en pruebas privadas."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Las fechas pueden desaparecer o adelantarse un día, y las prioridades pueden invertirse. No probamos el importador directo de Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Todas las fechas que importamos salieron mal. La mayoría desapareció, y el resto quedó un día antes. Las prioridades llegaron invertidas. No probamos el importador directo de Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Esta nota cubre abrir, recargar y buscar en un proyecto con 3.000 tareas. El servidor de Vikunja se ejecutó localmente."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "para listas y recordatorios sencillos y gratuitos; no es de código abierto"
+      "h": "90a6e8b0bf9b",
+      "t": "para listas y recordatorios sencillos y gratuitos (no es de código abierto)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "para tareas y vistas de calendario, gratis hasta 9 listas con 99 tareas cada una; no es de código abierto"
+      "h": "6a91c525e689",
+      "t": "para tareas y vistas de calendario, gratis hasta 9 listas con 99 tareas cada una (no es de código abierto)"
     }
   }
 }

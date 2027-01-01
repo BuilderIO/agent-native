@@ -105,8 +105,8 @@
       "t": "Super Productivity ist eine kostenlose Aufgabenliste mit **einem Timer für jede Aufgabe und einem Plan für jeden Tag**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Super Productivity Web-App, enger Ausschnitt: das laufende Sketch the garden layout-Element mit Pause-Button, Without break 1m, Schätzungen von 10m und 15m und die hervorgehobene Aufgabenzeile, die 1m aufgewendete Zeit gegenüber einer Schätzung von 30m zeigt"
+      "h": "29fcebfeb1a2",
+      "t": "Super Productivity Web-App mit der laufenden Timer-Schaltfläche Sketch the garden layout samt Pause-Button, Without break 1m, Schätzungen von 10m und 15m sowie der hervorgehobenen Aufgabenzeile, die 1m aufgewendete Zeit gegenüber einer Schätzung von 30m zeigt"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,8 +241,8 @@
       "t": "**Sie können Aufgaben weiterhin so eingeben, wie Sie sprechen.** Geben Sie „every 2 weeks“ oder „next monday at 10:00“ ein, und Vikunja setzt Wiederholung, Datum und Uhrzeit und erkennt Labels und eine Priorität."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**Sie können es kostenlos auf Ihrem eigenen Server betreiben.** Dort sind Projekte, Aufgaben und Personen unbegrenzt. Für einige Extras, etwa einen integrierten Timer, ist weiterhin ein kostenpflichtiges Add-on nötig, das sich noch im privaten Test befindet."
+      "h": "d036874c2f8f",
+      "t": "**Sie können es kostenlos auf Ihrem eigenen Server betreiben.** Dort sind Projekte, Aufgaben und Personen unbegrenzt. Einige Extras, etwa ein integrierter Timer, erfordern ein kostenpflichtiges Add-on, das sich noch im privaten Test befindet."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Prüfen Sie nach dem Import einer CSV-Datei in Vikunja Ihre Fälligkeitstermine.** Termine können verschwinden oder sich um einen Tag nach vorne verschieben, und Prioritäten können sich umkehren. Wir haben den direkten Todoist-Importer nicht ausprobiert."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Prüfen Sie nach dem Import einer CSV-Datei in Vikunja Ihre Fälligkeitstermine.** Jedes importierte Datum war falsch. Die meisten verschwanden, und der Rest landete einen Tag zu früh. Prioritäten kamen umgekehrt an. Den direkten Todoist-Importer haben wir nicht ausprobiert."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Diese Note betrifft das Öffnen, Neuladen und Durchsuchen eines Projekts mit 3,000 Aufgaben. Der Server von Vikunja lief lokal."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "für kostenlose, einfache Listen und Erinnerungen; nicht Open Source"
+      "h": "90a6e8b0bf9b",
+      "t": "für kostenlose, einfache Listen und Erinnerungen (nicht Open Source)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "für Aufgaben und Kalenderansichten, kostenlos bis zu 9 Listen mit je 99 Aufgaben; nicht Open Source"
+      "h": "6a91c525e689",
+      "t": "für Aufgaben und Kalenderansichten, kostenlos bis zu 9 Listen mit je 99 Aufgaben (nicht Open Source)"
     }
   }
 }

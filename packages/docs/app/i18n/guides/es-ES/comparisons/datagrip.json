@@ -193,8 +193,8 @@
       "t": "**Las comparaciones gratuitas se detienen en la estructura.** Community puede enumerar diferencias entre esquemas. Comparar las filas de dos tablas completas requiere Enterprise o Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**Un cambio de nombre no actualiza el SQL guardado.** DataGrip lista las consultas que usan una columna antes de renombrarla. DBeaver 26.3.1 no mostró ninguna lista así en nuestra prueba con SQLite."
+      "h": "500a77f0928f",
+      "t": "**Un cambio de nombre no actualiza el SQL guardado.** DataGrip lista las consultas que usan una columna antes de renombrarla. DBeaver no mostró ninguna lista así en SQLite, así que busca en tus consultas guardadas antes de renombrar una columna."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**Importa la carpeta del proyecto de DataGrip**, vuelve a introducir las contraseñas y configura de nuevo los túneles SSH. Generar un script para igualar esquemas o comparar tablas completas requiere Enterprise o Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "Abre archivos SQL; no importa conexiones"
+      "h": "d3db9c540089",
+      "t": "Abre archivos SQL, sin importación de conexiones"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -733,8 +733,8 @@
       "t": "DataGrip y DBeaver exportan una tabla o un resultado de consulta. DbGate también exporta CSV y JSON."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip actualiza los lugares que usan el nombre antiguo y te muestra antes la lista. DBeaver no tiene arreglo para renombrar un alias en un script guardado; sigue siendo una petición abierta. DbGate puede renombrar una columna, pero no encontramos forma de actualizar consultas guardadas que usan el nombre antiguo."
+      "h": "176f0b3c1671",
+      "t": "DataGrip actualiza los lugares que usan el nombre antiguo y te muestra antes la lista. DBeaver no tiene arreglo para renombrar un alias en un script guardado, y sigue siendo una petición abierta. DbGate puede renombrar una columna, pero no encontramos forma de actualizar consultas guardadas que usan el nombre antiguo."
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

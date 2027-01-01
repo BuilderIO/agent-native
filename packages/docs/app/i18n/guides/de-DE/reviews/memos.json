@@ -141,8 +141,8 @@
       "t": "Wird nicht geöffnet"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**Fügen Sie den Text Notiz für Notiz ein.** Der Import erwartet eine Memos-ZIP-Datei und hat deshalb alle zehn Apple-Notes-Markdown-Dateien unter Linux abgelehnt."
+      "h": "df47bc00da08",
+      "t": "**Fügen Sie den Text Notiz für Notiz ein.** Der Importer erwartet eine Memos-ZIP-Datei und lehnte jede von uns getestete exportierte Apple-Notes-Markdown-Datei ab."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Kann Memos Papier scannen oder handschriftliche Notizen aufnehmen?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**Zum Scannen und für Handschrift direkt in einer Notiz nutzen Sie Apple Notes.** In der Web-App von Memos konnten wir nach einer erneuten Anmeldung sowohl eine Skizze als auch ein markiertes Bild wieder zum Bearbeiten öffnen."
+      "h": "1735f89c2f9d",
+      "t": "**Zum Scannen und für Handschrift direkt in einer Notiz nutzen Sie Apple Notes.** In der Web-App öffnet Memos eine separate Zeichenfläche und hält Skizzen sowie Bildmarkierungen bearbeitbar, wenn Sie zurückkehren."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Die Person, die einen Memos-Server betreibt, kann private Notizen darauf lesen."
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos öffnet eine eigene Zeichenfläche. Unsere Skizze und die Markierungen, die wir auf einem Bild hinzugefügt hatten, waren nach dem erneuten Anmelden noch da."
+      "h": "bee7fe44332a",
+      "t": "Memos öffnet eine separate Zeichenfläche und hält Skizzen sowie Bildmarkierungen bearbeitbar, wenn Sie zurückkehren."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos zeigt einen Dialog „Share this memo“ über einer fiktiven Checkliste „Weekend camping pack list“, mit Ablauf-Optionen Never, 1 day, 7 days und 30 days und einer Schaltfläche „Create new link“"
+      "h": "44732397120a",
+      "t": "Memos zeigt einen Dialog „Share this memo“ über einer Checkliste „Weekend camping pack list“, mit Ablaufoptionen Never, 1 day, 7 days und 30 days und einer Schaltfläche „Create new link“"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

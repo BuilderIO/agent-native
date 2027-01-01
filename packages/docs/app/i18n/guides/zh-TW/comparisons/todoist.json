@@ -105,8 +105,8 @@
       "t": "Super Productivity 是免費的任務清單，**每個任務都有計時器，也能為每天安排計畫**。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Super Productivity 網頁應用程式的緊裁畫面：正在進行中的「Sketch the garden layout」標籤按鈕附暫停按鈕、「Without break 1m」、10m 和 15m 的估計時間，以及醒目標示的任務列顯示已花費 1m，相對於其 30m 的估計時間"
+      "h": "29fcebfeb1a2",
+      "t": "Super Productivity 網頁應用程式畫面，顯示正在執行的 Sketch the garden layout 計時器膠囊按鈕（附暫停按鈕）、Without break 1m、10m 和 15m 的估計時間，以及醒目標示的任務列顯示已花費 1m（估計時間 30m）"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,8 +241,8 @@
       "t": "**你仍然可以用說話的方式輸入任務。**輸入「every 2 weeks」或「next monday at 10:00」，Vikunja 就會設定重複規則、日期與時間，並抓出標籤和一個優先級。"
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**您可以免費在自己的伺服器上執行。**專案、任務和使用者數量都不限；內建計時器等少數額外功能，仍需付費加購，而且目前還在私人測試中。"
+      "h": "d036874c2f8f",
+      "t": "**您可以免費在自己的伺服器上執行。** 專案、任務和使用者數量都不限。內建計時器等少數額外功能，仍需付費加購，而且目前還在私人測試中。"
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**將 CSV 匯入 Vikunja 後請檢查到期日。** 日期可能會消失或提前一天，且優先順序可能會顛倒。我們沒有嘗試直接 Todoist 匯入工具。"
+      "h": "6f9f2c6d3e6a",
+      "t": "**將 CSV 匯入 Vikunja 後請檢查到期日。** 我們匯入的每個日期都出錯了。大多數消失了，其餘的提前了一天。優先順序也顛倒了。我們沒有嘗試直接的 Todoist 匯入工具。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "此評級涵蓋開啟、重新載入和搜尋一個包含 3,000 項任務的專案。Vikunja 的伺服器在本機運行。"
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "適合免費的簡易清單與提醒；非開放原始碼"
+      "h": "90a6e8b0bf9b",
+      "t": "適合免費的簡易清單與提醒（非開源）"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "適合工作與行事曆檢視，免費版最多 9 個清單、每個清單 99 項工作；非開放原始碼"
+      "h": "6a91c525e689",
+      "t": "適合工作與行事曆檢視，免費版最多 9 個清單、每個清單 99 項工作（非開源）"
     }
   }
 }

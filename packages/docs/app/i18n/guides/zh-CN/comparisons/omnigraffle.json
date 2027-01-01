@@ -169,8 +169,8 @@
       "t": "**没有绘图比例或正式的精致效果。** 你无法使用标尺或真实单位绘制平面图；一位用户提醒，它的草图风格用于面向客户的图表时显得不够专业。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d55917223d36",
-      "t": "**现有的 OmniGraffle 图形无法迁移过来。** Excalidraw 无法打开 OmniGraffle 文件，导出的 SVG 可能变成一张扁平、不可编辑的图片（我们的就是这样）。"
+      "h": "0e451374422b",
+      "t": "**现有的 OmniGraffle 图形无法迁移过来。** Excalidraw 无法打开 OmniGraffle 文件，导出的 SVG 也可能变成一张无法编辑的扁平图片。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -333,8 +333,8 @@
       "t": "我可以用电子表格制作 Graphviz 地图吗？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
-      "h": "0d59b26f5963",
-      "t": "可以，电子表格可以为您生成连接列表。用两列写出相连地点的名称，再用第三列连接它们，例如 \"London\" -> \"Rome\"；将内容放在 digraph { … } 中，就是可以粘贴到 Graphviz Online 的 DOT 地图。"
+      "h": "a511db63f5e0",
+      "t": "可以，电子表格可以为您生成连接列表。用两列写出相连地点的名称，再用第三列连接它们，例如 \"London\" -> \"Rome\"。将这些行放在 digraph { … } 中，就能得到可以粘贴到 Graphviz Online 的 DOT 地图。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
       "h": "1880457c0c6d",
@@ -377,8 +377,8 @@
       "t": "Excalidraw 的迁移工具套餐"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
-      "t": "**如果图还需要修改，就保留 OmniGraffle 文件**；迁移时要做好重新绘制的准备。"
+      "h": "5f2da4fc1e99",
+      "t": "**如果图形还需要修改，就保留 OmniGraffle 文件。** 把这次迁移视为重新绘制。"
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "a0714afa434c",
@@ -417,8 +417,8 @@
       "t": "仅接受 DOT 文本"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "e2b3aa70d4fd",
-      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签，不过它只支持该语言的一部分。"
+      "h": "c485246a6d00",
+      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 导入了我们的 DOT 文件及其标签，不过它只支持该语言的一部分。"
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",
@@ -465,8 +465,8 @@
       "t": "**需要快速绘制流程图或粗略线框图，或者同事不全在 Mac 上时，切换到 Excalidraw。**\n\n**如果你主要绘制连接关系**，例如系统、路线或家谱，并且不介意输入文字，就切换到 Graphviz Online。\n\n**如果你按比例绘图**或需要在不同图层上精确摆放内容，就继续使用 OmniGraffle。这个页面上的其他应用都无法与它相比。"
     },
     "cmp:omnigraffle:method": {
-      "h": "a898deed3a7b",
-      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
+      "h": "7ed0b49d0b1a",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器，我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。在 OmniGraffle 7.26.1 试用版中，它导入了我们的 DOT 文件及其标签。在早先一次未登录账号的尝试中，DOT 文件未能打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -701,8 +701,8 @@
       "t": "哪款应用可以打开 Visio 文件？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "f5f38ce681f0",
-      "t": "**只有带 Pro 的 OmniGraffle 可以。** Omni Group 将 Visio 导入列为 Pro 功能，我们在这里没有测试 Visio 文件。"
+      "h": "5aae3f7a99f5",
+      "t": "**只有带 Pro 的 OmniGraffle 可以。** Omni Group 将 Visio 导入列为 Pro 功能。我们在这里没有测试 Visio 文件。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",
@@ -740,10 +740,6 @@
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
-    "cmp:omnigraffle:speed[Excalidraw]": {
-      "h": "9b19e8f36645",
-      "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。OmniGraffle 没有参与该测试。"
-    },
     "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "四项任务在 Graphviz Online 和 Mermaid Live Editor 中各运行三轮的中位时间 · Linux · 2026 年 12 月 27 日"
@@ -763,10 +759,6 @@
     "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
-    },
-    "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "4c8bde0c9645",
-      "t": "Linux 结果将 Graphviz Online 与 Mermaid Live Editor 进行比较。OmniGraffle 未包含在此次测试中。"
     },
     "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",

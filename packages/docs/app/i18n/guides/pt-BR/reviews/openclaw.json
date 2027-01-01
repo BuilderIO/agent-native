@@ -37,8 +37,8 @@
       "t": "Recursos: o OpenClaw pode substituir o Manus?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
-      "t": "**A versão que você instala aqui desativa os agendamentos e apps de chat; o próprio download do OpenClaw inclui ambos.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
+      "h": "d5ed45b0f211",
+      "t": "**A versão que você instala aqui desativa os agendamentos e apps de chat, enquanto o próprio download do OpenClaw inclui ambos.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
     },
     "rev:openclaw:takeaway": {
       "h": "036585dc5dab",
@@ -137,7 +137,7 @@
       "t": "Download manual"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
+      "h": "1a081211d455",
       "t": "Baixe os arquivos do Manus para a pasta de trabalho do OpenClaw. Um relatório concluído não inclui a tarefa que o criou."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
@@ -153,8 +153,8 @@
       "t": "Precisa ser configurado novamente"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**Conecte as contas novamente e configure os agendamentos de novo**; a versão do Agent-Native desativa os agendamentos e os apps de conversa."
+      "h": "8e8ef81fdaa9",
+      "t": "**Conecte as contas novamente e configure os agendamentos de novo.** A versão do Agent-Native desativa os agendamentos e os apps de conversa."
     },
     "rev:openclaw:story:research.heading": {
       "h": "587f38c777dc",
@@ -165,8 +165,8 @@
       "t": "**O OpenClaw pode continuar monitorando tarifas depois de comparar duas viagens.** A documentação dele mostra uma comparação de custos entre Victoria e Vancouver seguida de um alerta quando os preços caem."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "O Manus inclui editores visuais de slides e sites; não encontramos um editor visual equivalente no OpenClaw."
+      "h": "a8cab8509b48",
+      "t": "O Manus inclui editores visuais de slides e sites, enquanto não encontramos um editor visual equivalente no OpenClaw."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "Em relação aos modelos, usuários relatam um grande equilíbrio entre velocidade e custo. Modelos locais podem parecer lentos em um laptop sem a configuração adequada, enquanto modelos hospedados de ponta podem consumir tokens rapidamente, mesmo com prompts curtos."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "A edição Agent-Native mantém o gateway em loopback com autenticação por token, armazena os dados em sua própria pasta sem mexer em uma instalação existente do OpenClaw e desativa agendamentos, canais de chat, hooks, Tailscale e atualizações automáticas."
+      "h": "c36202d1d8d7",
+      "t": "A edição Agent-Native aceita conexões apenas do seu próprio computador, mantém sua própria pasta de configurações separada em vez de mexer em uma instalação existente do OpenClaw e desativa agendamentos, apps de chat, hooks, Tailscale e atualizações automáticas."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -681,8 +681,8 @@
       "t": "Terminal Linux em um espaço de demonstração fictício onde cat mostra o arquivo demo-notes SKILL.md e openclaw skills info demo-notes reconhece a habilidade localmente sem executar nada."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "Página Models nas Settings do OpenClaw em um perfil local isolado mostrando 15 provedores hospedados não conectados, incluindo OpenAI, Anthropic, Google e Copilot, acima da seção local Pull a Model para Ollama e llmman, sem nenhuma conta conectada e nenhum prompt enviado"
+      "h": "d1cb46ba7925",
+      "t": "Página de configurações Models do OpenClaw listando provedores hospedados como OpenAI, Anthropic, Google e Copilot acima da seção local Pull a Model para Ollama e llmman"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",

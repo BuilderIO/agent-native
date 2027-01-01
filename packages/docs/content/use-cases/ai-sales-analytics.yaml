@@ -98,4 +98,4 @@ faqs:
     - q: How is Agent-Native Analytics different from the AI that comes with HubSpot or Gong?
       a: The AI in HubSpot or Gong is built into that one tool. Analytics answers one question from HubSpot and Gong together, also reads Stripe and BigQuery, and keeps the answer as a dashboard your team reopens every week. You keep using HubSpot and Gong as before, and Analytics reads from both.
     - q: Who can see my dashboards?
-      a: Only you, until you share one. Share a dashboard with a teammate or your whole organization as a viewer, editor or admin. Teammates see HubSpot and Gong data through their own connection, or through one an admin set up for the organization; without either, those panels show an error.
+      a: Only you, until you share one. Share a dashboard with a teammate or your whole organization as a viewer, editor or admin. Teammates see HubSpot and Gong data through their own connection, or through one an admin set up for the organization. Without either, those panels show an error.

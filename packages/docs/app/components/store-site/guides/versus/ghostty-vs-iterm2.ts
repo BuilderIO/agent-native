@@ -282,7 +282,7 @@ export const ghosttyVsIterm2: VersusGuide = {
         id: "live-sessions",
         name: "Keep live shells across UI crashes and updates",
         values: ["missing", "verified"],
-        note: "Ghostty\u2019s window-save-state restores macOS window and pane layout with fresh shells; keeping shells alive after closing Ghostty requires a multiplexer such as tmux. iTerm2\u2019s Session Restoration keeps jobs behind iTermServer across UI crashes and prompted updates when macOS Close windows when quitting an application is off and iTerm2 General > Startup uses the system restoration setting. Normal Cmd+Q ends jobs by default (configurable in Settings > Advanced), and rebooting ends jobs.",
+        note: "Ghostty\u2019s window-save-state restores macOS window and pane layout with fresh shells. Keeping shells alive after closing Ghostty requires a multiplexer such as tmux. iTerm2\u2019s Session Restoration keeps jobs behind iTermServer across UI crashes and prompted updates when macOS Close windows when quitting an application is off and iTerm2 General > Startup uses the system restoration setting. Normal Cmd+Q ends jobs by default (configurable in Settings > Advanced), and rebooting ends jobs.",
         sources: [
           ghosttyDocs + "config/reference#window-save-state",
           itermDocs + "documentation-restoration.html",
@@ -455,7 +455,7 @@ export const ghosttyVsIterm2: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Restored layout is not a live shell.** Ghostty\u2019s window-save-state = always reopens windows and splits with fresh shells; run tmux to keep jobs alive after closing Ghostty. iTerm2 runs shells behind background iTermServer processes under ",
+            "**Restored layout is not a live shell.** Ghostty\u2019s window-save-state = always reopens windows and splits with fresh shells. Run tmux to keep jobs alive after closing Ghostty. iTerm2 runs shells behind background iTermServer processes under ",
             {
               text: "Session Restoration",
               href: itermDocs + "documentation-restoration.html",
@@ -487,7 +487,7 @@ export const ghosttyVsIterm2: VersusGuide = {
       clip: clip(
         "iterm2-session-recovery",
         "An iTerm2 session running a live background worker continues printing from the same PID under iTerm2\u2019s restored-session banner after the UI process is killed and relaunched.",
-        "After killing the iTerm2 UI process abruptly and relaunching, iTermServer reattaches the same live worker PID under the restored-session banner.",
+        "When iTerm2 crashes and reopens, the running job is still alive and printing.",
         800,
         500,
       ),

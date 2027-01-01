@@ -37,8 +37,8 @@
       "t": "機能: OpenClaw は Manus の代わりになりますか？"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
-      "t": "**ここでインストールするバージョンでは、スケジュール機能とチャットアプリが無効になります。OpenClaw の公式ダウンロード版には、どちらも含まれています。** Manus のガイドには、アプリ内でスライドやウェブサイトを編集する方法が紹介されていますが、OpenClaw のガイドには同様のエディターが見当たりません。"
+      "h": "d5ed45b0f211",
+      "t": "**ここでインストールするバージョンではスケジュール機能とチャットアプリが無効になりますが、OpenClaw の公式ダウンロード版にはどちらも含まれています。** Manus のガイドにはアプリ内でスライドやウェブサイトを編集する方法が記載されていますが、OpenClaw のガイドには同等のエディターが見当たりません。"
     },
     "rev:openclaw:takeaway": {
       "h": "036585dc5dab",
@@ -137,7 +137,7 @@
       "t": "手動でダウンロード"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
+      "h": "1a081211d455",
       "t": "Manus からファイルをダウンロードし、OpenClaw の作業フォルダに入れます。完成したレポートを移しても、それを作成したタスクは引き継がれません。"
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
@@ -153,8 +153,8 @@
       "t": "再設定が必要"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**アカウントを再接続し、スケジュールを設定し直す必要があります**。Agent-Native 版ではスケジュール機能とチャットアプリが無効になっています。"
+      "h": "8e8ef81fdaa9",
+      "t": "**アカウントを再接続し、スケジュールを設定し直してください。** Agent-Native 版ではスケジュール機能とチャットアプリが無効になっています。"
     },
     "rev:openclaw:story:research.heading": {
       "h": "587f38c777dc",
@@ -165,8 +165,8 @@
       "t": "**OpenClaw は 2 つの旅程を比較した後も、運賃を見守り続けられます。** ドキュメントでは、Victoria と Vancouver の費用比較の後に、価格が下がったときのアラートが示されています。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus には画面上で操作できるスライドエディターとウェブサイトエディターがあります。OpenClaw には同等のビジュアルエディターは見つかりませんでした。"
+      "h": "a8cab8509b48",
+      "t": "Manus には画面上で操作できるスライドエディターとウェブサイトエディターが含まれていますが、OpenClaw には同等のビジュアルエディターは見つかりませんでした。"
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "モデルについては、速度とコストのバランスが難しいという声があります。適切な設定がないノートパソコンではローカルモデルの動作が遅く感じられることがあり、最先端のホスト型モデルは短いプロンプトでもトークンをすぐに消費することがあります。"
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "Agent-Native 版では、ゲートウェイをトークン認証付きのループバック接続で稼働させます。既存の OpenClaw 設定には触れず、専用フォルダに状態を保存します。また、スケジュール、チャットチャンネル、フック、Tailscale、自動アップデートは無効になっています。"
+      "h": "c36202d1d8d7",
+      "t": "Agent-Native 版はお使いのコンピューターからの接続のみを受け付け、既存の OpenClaw 設定には触れず独自の設定フォルダを保持し、スケジュール、チャットアプリ、フック、Tailscale、自動アップデートを無効にします。"
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -681,8 +681,8 @@
       "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識します。"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "隔離されたローカルプロファイルの OpenClaw Settings Models ページで、OpenAI、Anthropic、Google、Copilot を含む接続されていないホストプロバイダー 15 件が、Ollama と llmman 向けのローカル Pull a Model セクションの上に表示され、アカウント接続もプロンプト送信もありません"
+      "h": "d1cb46ba7925",
+      "t": "Ollama と llmman 向けのローカル Pull a Model セクションの上に OpenAI、Anthropic、Google、Copilot などのホストプロバイダーが一覧表示された OpenClaw の Models 設定ページ"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",

@@ -97,8 +97,8 @@
       "t": "Wir haben KI-Modelle von Anthropic, OpenAI, Google und Meta zur Vorbereitung dieses Tests und zur Sortierung von Nutzerberichten verwendet. Einige dieser Unternehmen stellen auch konkurrierende Programmier-Tools her."
     },
     "rev:zed:method[1][0]": {
-      "h": "025082023f70",
-      "t": "Wir haben in 10 Projekten in Zed jeweils ein Wort geändert und die gespeicherten Dateien mit den Originalen verglichen. Neun stimmten genau überein; eine erhielt am Ende einen Zeilenumbruch in package.json. Bei einer separaten Prüfung behielt Zed in 0 von 10 Projekten eine zusätzliche Leerzeile am Ende von package.json bei."
+      "h": "f9eaf47c2e8d",
+      "t": "Wir haben in 10 Projekten in Zed jeweils ein Wort geändert und die gespeicherten Dateien mit den Originalen verglichen. Neun stimmten genau überein, und eine erhielt am Ende einen Zeilenumbruch in package.json. Bei einer separaten Prüfung behielt Zed in 0 von 10 Projekten eine zusätzliche Leerzeile am Ende von package.json bei. Bei unserer Prüfung des Einstellungsimports fügte Zed 1.33.0 beiden aus VS Code 1.151.1 importierten Terminal-Umgebungswerten zusätzliche Anführungszeichen hinzu."
     },
     "rev:zed:compat.heading": {
       "h": "ac7660b0685a",
@@ -133,8 +133,8 @@
       "t": "Grundeinstellungen übernommen"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "c1f4fb57469a",
-      "t": "Zed übernahm Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal. Prüfen Sie die Terminalvariablen. Zed 1.33.0 fügte beiden aus VS Code 1.151.1 importierten Werten zusätzliche Anführungszeichen hinzu."
+      "h": "0422107da4e3",
+      "t": "Zed übernahm Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal. Prüfen Sie nach dem Import die Terminalvariablen, weil Zed bei unseren zusätzliche Anführungszeichen hinzufügte."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",

@@ -104,7 +104,7 @@ export const datagrip: GuideData = {
         id: "safe-rename",
         name: "Rename something everywhere it’s used",
         values: ["verified", "missing", "missing"],
-        note: "DataGrip updates the places that use the old name and shows you the list first. DBeaver has no fix for renaming an alias across one saved script; it is still an open request. DbGate can rename a column, but we found no way to update saved queries that use the old name.",
+        note: "DataGrip updates the places that use the old name and shows you the list first. DBeaver has no fix for renaming an alias across one saved script, and it is still an open request. DbGate can rename a column, but we found no way to update saved queries that use the old name.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/refactoring-source-code.html",
           "https://github.com/dbeaver/dbeaver/issues/37146",

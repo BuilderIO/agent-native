@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Ghostty 1.4.0 · Mac et Linux"
     },
     "rev:ghostty:intro": {
-      "h": "5470035104bf",
-      "t": "Ghostty est un terminal gratuit qui s’ouvre directement sur la ligne de commande. Vous pouvez diviser la fenêtre en volets et commencer à travailler sans compte."
+      "h": "dd0305a9e0a5",
+      "t": "Ghostty est un terminal gratuit qui s’ouvre directement sur votre shell sans compte ni IA intégrée, **troquant les aides aux commandes de Warp contre une fenêtre simple.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -69,8 +69,8 @@
       "t": "**Il peut s’afficher par-dessus vos autres applications.** Attribuez-lui un raccourci : Ghostty apparaît pour une commande rapide, puis se masque à nouveau. Cela fonctionne sur Mac et sur certains bureaux Linux, mais pas sur GNOME ni X11.\n\nWarp le permet aussi."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "73c07cd3c2a0",
-      "t": "**Vous êtes livré à vous-même pour les commandes.** Ghostty ne suggère pas de commandes pendant la saisie ; un shell comme fish peut le faire. Il ne peut pas écrire une commande à partir d’une description sans un mod Mac qui demande un peu de travail à installer.\n\nWarp fait les deux et vous permet de modifier une longue commande comme un paragraphe."
+      "h": "7ac0c64bc73a",
+      "t": "**Vous êtes livré à vous-même pour les commandes.** Ghostty ne suggère pas de commandes pendant la saisie. Un shell comme fish peut le faire. Il ne peut pas écrire une commande à partir d’une description sans un mod Mac qui demande un peu de travail à installer.\n\nWarp fait les deux et vous permet de modifier une longue commande comme un paragraphe."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -509,8 +509,8 @@
       "t": "Dans Ghostty, un simple clic déplace le curseur automatiquement avec Fish 4.1 ou une version ultérieure, et Nushell 0.111 ou une version ultérieure. Avec les autres shells, cela dépend de l’intégration shell de Ghostty."
     },
     "rev:ghostty:note:suggestions": {
-      "h": "ec60338f9841",
-      "t": "Warp suggère des commandes et les complète pendant la saisie. Ghostty ne le fait pas, mais un shell comme Fish peut suggérer des commandes dans les deux terminaux."
+      "h": "2cc2ed47b725",
+      "t": "Warp suggère des commandes et les complète pendant la saisie. Ghostty ne le fait pas lui-même. Un shell comme Fish peut suggérer des commandes dans les deux terminaux."
     },
     "rev:ghostty:note:command-blocks": {
       "h": "d0d8cc767242",
@@ -601,8 +601,8 @@
       "t": "Warp peut plutôt afficher une commande et son résultat sur une page web. C’est plus rapide si vous partagez souvent des sorties, mais toute personne disposant du lien peut les lire. Vérifiez donc leur contenu avant de les partager."
     },
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
-      "t": "Terminal Ghostty 1.4.0 avec trois commandes synthétiques aux invites fieldnotes, où seules les trois lignes de sortie de la deuxième commande sont surlignées après un triple-clic Command, tandis que la ligne de commande, les invites et les sorties voisines restent non sélectionnées",
-      "h": "8677792ab28b"
+      "h": "67213057ec20",
+      "t": "Ghostty ne surlignant que les trois lignes de sortie d’une commande après un triple-clic Command, en laissant les invites et les sorties voisines non sélectionnées"
     },
     "rev:ghostty:slides[0].alt": {
       "h": "2cca66c00fca",
