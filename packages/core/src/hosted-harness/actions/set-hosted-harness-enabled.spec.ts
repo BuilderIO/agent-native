@@ -73,9 +73,10 @@ describe("set-hosted-harness-enabled", () => {
     expect(mocks.putOrgSetting).not.toHaveBeenCalled();
   });
 
-  it("writes the setting for an admin", async () => {
+  it("allows an admin through to the setting write", async () => {
     mocks.getOrgRoleForEmail.mockResolvedValue("admin");
-    // Stop at the write so the policy read after it stays out of this test.
+    // The sentinel rejection ends the run at the write; the test asserts only
+    // that the authorization gate passed, not what happens after the write.
     const written = new Error("written");
     mocks.putOrgSetting.mockRejectedValue(written);
 
