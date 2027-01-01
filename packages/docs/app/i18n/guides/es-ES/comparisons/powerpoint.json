@@ -421,8 +421,8 @@
       "t": "¿Tus presentaciones de PowerPoint se abrirán?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**Google Slides y DeckCraft obtuvieron resultados parecidos en general en las presentaciones que probamos, aunque fallaron en diapositivas distintas.**\n\nEn Google Slides, desapareció un diagrama dibujado a mano y unas puntas de flecha sobredimensionadas taparon el texto en otra presentación. En DeckCraft, algunos símbolos se convirtieron en recuadros vacíos. Open Slide no puede importar presentaciones de PowerPoint."
+      "h": "20e71f6f9403",
+      "t": "**Google Slides y DeckCraft obtuvieron resultados igual de buenos en las presentaciones que probamos.** Más de la mitad se veía bien en cada uno, aunque fallaron en diapositivas distintas.\n\nEn Google Slides, desapareció un diagrama dibujado a mano y unas puntas de flecha sobredimensionadas taparon el texto en otra presentación. En DeckCraft, algunos símbolos se convirtieron en recuadros vacíos. Open Slide no puede importar presentaciones de PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "Se abre, con pérdidas"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "Varias presentaciones se veían diferentes en el editor web de DeckCraft, aunque casi todas las copias editadas seguían viéndose bien al volver a PowerPoint. Los archivos .ppt antiguos **pierden animaciones, sonido y vídeo** en DeckCraft."
+      "h": "7210ea2b9110",
+      "t": "Más de un tercio de las presentaciones se veía diferente en el editor web de DeckCraft, aunque casi todas las copias editadas seguían viéndose bien al volver a PowerPoint. Los archivos .ppt antiguos **pierden animaciones, sonido y vídeo** en DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

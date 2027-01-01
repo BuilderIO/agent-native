@@ -244,7 +244,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "About two-thirds matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "**Check the rhythm before rehearsing.** A few scores lost only lyrics, while the rest that missed required ignoring warnings and changed note lengths.",
+            "**Check the rhythm before rehearsing.** A few scores lost only lyrics. The rest of the mismatches opened only after we ignored warnings, and their note lengths changed.",
           ],
         },
         {

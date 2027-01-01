@@ -97,7 +97,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "How much of the design can I leave to AI?",
-      body: "**An agent can draft slides from a prompt, though expect to check the styling.** Our first draft hid bullets and list numbers until we adjusted the styles once. Speaker notes carried over into PowerPoint for Mac, though headings fell back to another font when PowerPoint didn’t have the original installed.\n\nWe drafted from the terminal using Open Slide’s writing guide. The picture shows an earlier built-in agent panel that we haven’t tested.",
+      body: "**An agent can draft slides from a prompt, though expect to check the styling.** Claude Code’s first draft hid bullets and list numbers until we adjusted the styles once. Speaker notes carried over into PowerPoint for Mac, though headings fell back to another font when PowerPoint didn’t have the original installed.\n\nWe drafted from the terminal using Open Slide’s writing guide. The picture shows an earlier built-in agent panel that we haven’t tested.",
       images: [
         {
           label: "Open Slide · earlier version",

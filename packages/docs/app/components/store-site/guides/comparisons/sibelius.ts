@@ -292,13 +292,13 @@ export const sibelius: GuideData = {
     ],
     [
       "Will my Sibelius scores survive the move?",
-      "**Check lyrics and rhythms before you give players their parts.** In our medieval MusicXML set from Sibelius, about two-thirds matched in MuseScore Studio and almost none in LilyPond.\n\nDifferent fonts can also move page turns off rests, and one musician who tried round-tripping between Sibelius and MuseScore had little success.",
+      "**Check lyrics and rhythms before you give players their parts.** In our unusually difficult medieval scores from Sibelius, about two-thirds matched in MuseScore Studio and almost none in LilyPond.\n\nDifferent fonts can also move page turns off rests, and one musician who tried round-tripping between Sibelius and MuseScore had little success.",
       "Someone who tried it both ways",
       "https://news.ycombinator.com/item?id=38460821",
     ],
     [
       "Which app kept the layout when opening MusicXML?",
-      "**MuseScore Studio produced the preferred layout most often, ahead of Sibelius First, with LilyPond last.** Even setting aside the files that started in MuseScore, MuseScore still came first on most scores.\n\nCheck the tempo markings as well as the layout. MuseScore dropped the word “Moderato” from one score.",
+      "**One AI judge, comparing the pages without app names, preferred MuseScore’s layout most often, then Sibelius First. LilyPond never came first.** Even setting aside the files that started in MuseScore, MuseScore still came first on most scores.\n\nCheck the tempo markings as well as the layout. MuseScore dropped the word “Moderato” from one score.",
       "MusicXML import and layout results",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/musicxml-layout.md",
     ],

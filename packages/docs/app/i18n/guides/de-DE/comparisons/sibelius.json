@@ -293,8 +293,8 @@
       "t": "In Tabs verknüpfte Stimmen"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "530fbf6801f5",
-      "t": "**Prüfen Sie den Rhythmus vor der Probe.** Bei einigen wenigen Partituren fehlten nur die Liedtexte, während bei den übrigen Abweichungen Warnungen ignoriert werden mussten und Notenlängen verändert waren."
+      "h": "2a0a1f6954b7",
+      "t": "**Prüfen Sie den Rhythmus vor der Probe.** Bei einigen wenigen Partituren fehlten nur die Liedtexte. Die übrigen Abweichungen öffneten sich erst, nachdem wir Warnungen ignoriert hatten, und ihre Notenlängen veränderten sich."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "cdd2a728c6e4",
@@ -569,8 +569,8 @@
       "t": "Überleben meine Sibelius-Partituren den Umzug?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "84a5f7201a7b",
-      "t": "**Prüfen Sie Liedtexte und Rhythmen, bevor Sie Musikerinnen und Musikern ihre Stimmen geben.** In unserem mittelalterlichen MusicXML-Satz aus Sibelius stimmten etwa zwei Drittel in MuseScore Studio überein und fast keine in LilyPond.\n\nUnterschiedliche Schriften können Seitenumbrüche auch von Pausen wegverschieben, und ein Musiker, der den Austausch zwischen Sibelius und MuseScore in beide Richtungen versuchte, hatte wenig Erfolg."
+      "h": "1fbc24da05b5",
+      "t": "**Prüfen Sie Liedtexte und Rhythmen, bevor Sie Musikerinnen und Musikern ihre Stimmen geben.** In unseren ungewöhnlich schwierigen mittelalterlichen Partituren aus Sibelius stimmten etwa zwei Drittel in MuseScore Studio überein und fast keine in LilyPond.\n\nUnterschiedliche Schriften können Seitenumbrüche auch von Pausen wegverschieben, und ein Musiker, der den Austausch zwischen Sibelius und MuseScore in beide Richtungen versuchte, hatte wenig Erfolg."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "Welche App behielt beim Öffnen von MusicXML das Layout bei?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "5ef2b8e4746b",
-      "t": "**MuseScore Studio lieferte am häufigsten das bevorzugte Layout, vor Sibelius First, mit LilyPond auf dem letzten Platz.** Selbst ohne die Dateien, die ursprünglich aus MuseScore stammten, lag MuseScore bei den meisten Partituren vorn.\n\nPrüfen Sie neben dem Layout auch das Tempo. MuseScore ließ das Wort „Moderato“ in einer Partitur weg."
+      "h": "ced2d6b5af00",
+      "t": "**Ein KI-Bewerter, der die Seiten ohne App-Namen verglich, bevorzugte am häufigsten das Layout von MuseScore, dann Sibelius First. LilyPond lag nie vorn.** Selbst ohne die Dateien, die ursprünglich aus MuseScore stammten, lag MuseScore bei den meisten Partituren vorn.\n\nPrüfen Sie neben dem Layout auch das Tempo. MuseScore ließ das Wort „Moderato“ in einer Partitur weg."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

@@ -421,8 +421,8 @@
       "t": "Vos jeux PowerPoint s’ouvriront-ils ?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**Google Slides et DeckCraft ont obtenu des résultats globaux équivalents sur les présentations essayées, même s’ils ont cassé sur des diapositives différentes.**\n\nDans Google Slides, un schéma dessiné à main levée a disparu et des pointes de flèche surdimensionnées ont masqué du texte dans une autre présentation. Dans DeckCraft, certains symboles se sont transformés en cases vides. Open Slide ne peut pas importer de présentation PowerPoint."
+      "h": "20e71f6f9403",
+      "t": "**Google Slides et DeckCraft ont obtenu des résultats tout aussi satisfaisants sur les présentations essayées.** Plus de la moitié s’affichaient correctement dans chacun, même s’ils ont cassé sur des diapositives différentes.\n\nDans Google Slides, un schéma dessiné à main levée a disparu et des pointes de flèche surdimensionnées ont masqué du texte dans une autre présentation. Dans DeckCraft, certains symboles se sont transformés en cases vides. Open Slide ne peut pas importer de présentation PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "S’ouvre, avec des pertes"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "Plusieurs présentations semblaient différentes dans l’éditeur web de DeckCraft, même si presque toutes les copies modifiées semblaient encore correctes de retour dans PowerPoint. Les anciens fichiers .ppt **perdent les animations, le son et la vidéo** dans DeckCraft."
+      "h": "7210ea2b9110",
+      "t": "Plus d’un tiers des présentations semblaient différentes dans l’éditeur web de DeckCraft, même si presque toutes les copies modifiées restaient correctes de retour dans PowerPoint. Les anciens fichiers .ppt **perdent les animations, le son et la vidéo** dans DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

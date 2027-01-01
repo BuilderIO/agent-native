@@ -293,8 +293,8 @@
       "t": "Parties liées dans des onglets"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "530fbf6801f5",
-      "t": "**Vérifiez le rythme avant la répétition.** Quelques partitions n’ont perdu que les paroles, tandis que les autres qui ne correspondaient pas exigeaient d’ignorer des avertissements et modifiaient les durées de notes."
+      "h": "2a0a1f6954b7",
+      "t": "**Vérifiez le rythme avant la répétition.** Quelques partitions n’ont perdu que les paroles. Le reste des partitions non conformes ne s’est ouvert qu’après avoir ignoré des avertissements, et la durée de leurs notes a changé."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "cdd2a728c6e4",
@@ -569,8 +569,8 @@
       "t": "Mes partitions Sibelius survivront-elles au déplacement ?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "84a5f7201a7b",
-      "t": "**Vérifiez les paroles et les rythmes avant de donner leurs parties aux musiciens.** Dans notre lot médiéval en MusicXML provenant de Sibelius, environ deux tiers correspondaient dans MuseScore Studio et presque aucune dans LilyPond.\n\nDifférentes polices peuvent aussi décaler les tours de page loin des silences, et un musicien qui a essayé l’aller-retour entre Sibelius et MuseScore a eu peu de succès."
+      "h": "1fbc24da05b5",
+      "t": "**Vérifiez les paroles et les rythmes avant de donner leurs parties aux musiciens.** Dans nos partitions médiévales particulièrement difficiles provenant de Sibelius, environ deux tiers correspondaient dans MuseScore Studio et presque aucune dans LilyPond.\n\nDifférentes polices peuvent aussi décaler les tours de page loin des silences, et un musicien qui a essayé l’aller-retour entre Sibelius et MuseScore a eu peu de succès."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "Quelle application a conservé la mise en page à l’ouverture de MusicXML ?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "5ef2b8e4746b",
-      "t": "**MuseScore Studio a produit le plus souvent la mise en page préférée, devant Sibelius First, avec LilyPond en dernier.** Même en mettant de côté les fichiers créés dans MuseScore, MuseScore est tout de même arrivé premier sur la plupart des partitions.\n\nVérifiez les indications de tempo autant que la mise en page. MuseScore a omis le mot « Moderato » dans une partition."
+      "h": "ced2d6b5af00",
+      "t": "**Un juge IA, en comparant les pages sans les noms des applications, a le plus souvent préféré la mise en page de MuseScore, puis celle de Sibelius First. LilyPond n’est jamais arrivé premier.** Même en mettant de côté les fichiers créés dans MuseScore, MuseScore est tout de même arrivé premier sur la plupart des partitions.\n\nVérifiez les indications de tempo autant que la mise en page. MuseScore a omis le mot « Moderato » dans une partition."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

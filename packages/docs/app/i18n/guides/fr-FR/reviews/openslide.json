@@ -153,8 +153,8 @@
       "t": "Quelle part de la conception puis-je confier à l’IA ?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "762585f9e225",
-      "t": "**Un agent peut rédiger des diapositives à partir d’un prompt, mais prévoyez de vérifier le style.** Notre premier brouillon masquait les puces et les numéros de liste jusqu’à ce que nous ajustions les styles une fois. Les notes du présentateur ont été conservées dans PowerPoint pour Mac, même si les titres sont passés à une autre police lorsque PowerPoint n’avait pas la police d’origine installée.\n\nNous avons rédigé depuis le terminal en utilisant le guide de rédaction d’Open Slide. L’image montre un panneau d’agent intégré antérieur que nous n’avons pas testé."
+      "h": "3e1bfb24fa55",
+      "t": "**Un agent peut rédiger des diapositives à partir d’un prompt, mais prévoyez de vérifier le style.** Le premier brouillon de Claude Code masquait les puces et les numéros de liste jusqu’à ce que nous ajustions les styles une fois. Les notes du présentateur ont été conservées dans PowerPoint pour Mac, même si les titres sont passés à une autre police lorsque PowerPoint n’avait pas la police d’origine installée.\n\nNous avons rédigé depuis le terminal en utilisant le guide de rédaction d’Open Slide. L’image montre un panneau d’agent intégré antérieur que nous n’avons pas testé."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",

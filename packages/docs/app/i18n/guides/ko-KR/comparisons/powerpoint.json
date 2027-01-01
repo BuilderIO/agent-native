@@ -421,8 +421,8 @@
       "t": "PowerPoint 덱이 열릴까요?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**Google Slides와 DeckCraft는 저희가 시험한 덱에서 전반적으로 비슷한 수준을 보였지만, 문제가 생긴 슬라이드는 서로 달랐습니다.**\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
+      "h": "20e71f6f9403",
+      "t": "**Google Slides와 DeckCraft는 저희가 시험한 덱에서 똑같이 좋은 결과를 보였습니다.** 각 앱에서 절반 넘게 제대로 보였지만, 문제가 생긴 슬라이드는 서로 달랐습니다.\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "열리지만 잃는 것이 있음"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "여러 덱이 DeckCraft 웹 에디터에서 다르게 보였지만, 편집한 사본은 거의 모두 PowerPoint로 돌아왔을 때도 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
+      "h": "7210ea2b9110",
+      "t": "덱의 3분의 1 넘게 DeckCraft 웹 에디터에서 다르게 보였지만, 편집한 사본은 거의 모두 PowerPoint로 돌아왔을 때도 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

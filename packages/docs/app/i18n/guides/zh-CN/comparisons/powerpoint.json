@@ -421,8 +421,8 @@
       "t": "你的 PowerPoint 演示文稿能打开吗？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**在我们试用的演示文稿中，Google Slides 和 DeckCraft 的整体表现相当，不过它们出问题的幻灯片各不相同。**\n\n在 Google Slides 中，一张手绘图表消失了，另一份演示文稿中过大的箭头盖住了文字。在 DeckCraft 中，部分符号变成了空方框。Open Slide 无法导入 PowerPoint 演示文稿。"
+      "h": "20e71f6f9403",
+      "t": "**在我们试用的演示文稿上，Google Slides 和 DeckCraft 的表现同样出色。** 两者各自都有超过一半的演示文稿显示正常，不过它们出问题的幻灯片各不相同。\n\n在 Google Slides 中，一张手绘图表消失了，另一份演示文稿中过大的箭头盖住了文字。在 DeckCraft 中，部分符号变成了空方框。Open Slide 无法导入 PowerPoint 演示文稿。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "能打开，但有损失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "多份演示文稿在 DeckCraft 网页编辑器中外观有所不同，不过几乎每一份编辑后的副本放回 PowerPoint 后依然显示正常。旧版 .ppt 文件在 DeckCraft 中会**丢失动画、声音和视频**。"
+      "h": "7210ea2b9110",
+      "t": "超过三分之一的演示文稿在 DeckCraft 网页编辑器中外观有所不同，不过几乎每一份编辑后的副本放回 PowerPoint 后依然显示正常。旧版 .ppt 文件在 DeckCraft 中会**丢失动画、声音和视频**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

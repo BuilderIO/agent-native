@@ -153,8 +153,8 @@
       "t": "Quanto do design posso deixar por conta da IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "762585f9e225",
-      "t": "**Um agente pode rascunhar slides a partir de um prompt, mas espere ter que conferir o estilo.** Nosso primeiro rascunho ocultava marcadores e números de lista até ajustarmos os estilos uma vez. As notas do apresentador passaram para o PowerPoint para Mac, embora os títulos tenham caído para outra fonte quando o PowerPoint não tinha a original instalada.\n\nRascunhamos pelo terminal usando o guia de escrita do Open Slide. A imagem mostra um painel de agente integrado anterior que não testamos."
+      "h": "3e1bfb24fa55",
+      "t": "**Um agente pode rascunhar slides a partir de um prompt, mas espere ter que conferir o estilo.** O primeiro rascunho do Claude Code ocultava marcadores e números de lista até ajustarmos os estilos uma vez. As notas do apresentador passaram para o PowerPoint para Mac, embora os títulos tenham caído para outra fonte quando o PowerPoint não tinha a original instalada.\n\nRascunhamos pelo terminal usando o guia de escrita do Open Slide. A imagem mostra um painel de agente integrado anterior que não testamos."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",

@@ -421,8 +421,8 @@
       "t": "PowerPoint デッキは開きますか？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**試したデッキ全体では Google Slides と DeckCraft は同等の結果でしたが、崩れたスライドは異なっていました。**\n\nGoogle Slides では手描きの図が 1 つ消え、別のデッキでは大きすぎる矢じりがテキストを覆いました。DeckCraft では一部の記号が空白の四角に変わりました。Open Slide は PowerPoint デッキをインポートできません。"
+      "h": "20e71f6f9403",
+      "t": "**試したデッキでは Google Slides と DeckCraft が同等の結果でした。** どちらも半数以上が正しく表示されましたが、崩れたスライドは異なっていました。\n\nGoogle Slides では手描きの図が 1 つ消え、別のデッキでは大きすぎる矢じりがテキストを覆いました。DeckCraft では一部の記号が空白の四角に変わりました。Open Slide は PowerPoint デッキをインポートできません。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "損失付きで開く"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "いくつかのデッキは DeckCraft のウェブエディターで見た目が異なりましたが、編集済みのコピーはほぼすべて PowerPoint に戻しても正しく表示されました。古い .ppt ファイルは DeckCraft で**アニメーション、サウンド、動画が失われます**。"
+      "h": "7210ea2b9110",
+      "t": "3 分の 1 以上のデッキは DeckCraft のウェブエディターで見た目が異なりましたが、編集済みのコピーはほぼすべて PowerPoint に戻しても正しく表示されました。古い .ppt ファイルは DeckCraft で**アニメーション、サウンド、動画が失われます**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

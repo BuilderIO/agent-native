@@ -365,7 +365,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "More than half passed" },
             { status: "partial", text: "Opens, with losses" },
-            "Several decks looked different in DeckCraft’s web editor, though almost every edited copy still looked right back in PowerPoint. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "More than a third of the decks looked different in DeckCraft’s web editor, though almost every edited copy still looked right back in PowerPoint. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
@@ -396,7 +396,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web editor couldn’t use the installed fonts we tried. Its command-line tool kept speaker notes in every deck we checked and text in almost all of them.",
     },
-    body: "**Google Slides and DeckCraft matched each other overall on the decks we tried, though they broke on different slides.**\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
+    body: "**Google Slides and DeckCraft did equally well on the decks we tried.** More than half looked right in each, though they broke on different slides.\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

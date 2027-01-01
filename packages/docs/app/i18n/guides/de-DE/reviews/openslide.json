@@ -153,8 +153,8 @@
       "t": "Wie viel vom Design kann ich der KI überlassen?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "762585f9e225",
-      "t": "**Ein Agent kann Folien anhand eines Prompts entwerfen, prüfen Sie jedoch das Styling.** Unser erster Entwurf blendete Aufzählungspunkte und Listennummern aus, bis wir die Styles einmal anpassten. Sprechernotizen wurden in PowerPoint für Mac übernommen, allerdings fielen Überschriften auf eine andere Schriftart zurück, wenn PowerPoint die ursprüngliche nicht installiert hatte.\n\nWir haben den Entwurf im Terminal mit der Schreibanleitung von Open Slide erstellt. Das Bild zeigt ein früheres integriertes Agentenpanel, das wir nicht getestet haben."
+      "h": "3e1bfb24fa55",
+      "t": "**Ein Agent kann Folien anhand eines Prompts entwerfen, prüfen Sie jedoch das Styling.** Der erste Entwurf von Claude Code blendete Aufzählungspunkte und Listennummern aus, bis wir die Styles einmal anpassten. Sprechernotizen wurden in PowerPoint für Mac übernommen, allerdings fielen Überschriften auf eine andere Schriftart zurück, wenn PowerPoint die ursprüngliche nicht installiert hatte.\n\nWir haben den Entwurf im Terminal mit der Schreibanleitung von Open Slide erstellt. Das Bild zeigt ein früheres integriertes Agentenpanel, das wir nicht getestet haben."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",

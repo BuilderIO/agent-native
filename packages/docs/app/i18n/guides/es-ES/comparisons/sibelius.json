@@ -293,8 +293,8 @@
       "t": "Partes enlazadas en pestañas"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "530fbf6801f5",
-      "t": "**Revisa el ritmo antes del ensayo.** Unas pocas partituras perdieron solo la letra, mientras que el resto de las que no coincidieron exigía ignorar advertencias y alteraba la duración de las notas."
+      "h": "2a0a1f6954b7",
+      "t": "**Revisa el ritmo antes del ensayo.** Unas pocas partituras perdieron solo la letra. El resto de las que no coincidieron solo se abrió tras ignorar advertencias, y cambió la duración de sus notas."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "cdd2a728c6e4",
@@ -569,8 +569,8 @@
       "t": "¿Sobrevivirán mis partituras de Sibelius al cambio?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "84a5f7201a7b",
-      "t": "**Revisa la letra y los ritmos antes de entregar las partes a los intérpretes.** En nuestro conjunto medieval en MusicXML procedente de Sibelius, alrededor de dos tercios coincidió en MuseScore Studio y casi ninguna en LilyPond.\n\nLas fuentes diferentes también pueden desplazar los cambios de página fuera de los silencios, y un músico que probó el intercambio de ida y vuelta entre Sibelius y MuseScore tuvo poco éxito."
+      "h": "1fbc24da05b5",
+      "t": "**Revisa la letra y los ritmos antes de entregar las partes a los intérpretes.** En nuestras partituras medievales especialmente difíciles procedentes de Sibelius, alrededor de dos tercios coincidieron en MuseScore Studio y casi ninguna en LilyPond.\n\nLas fuentes diferentes también pueden desplazar los cambios de página fuera de los silencios, y un músico que probó el intercambio de ida y vuelta entre Sibelius y MuseScore tuvo poco éxito."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "¿Qué aplicación mantuvo el diseño al abrir MusicXML?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "5ef2b8e4746b",
-      "t": "**MuseScore Studio produjo el diseño preferido con más frecuencia, por delante de Sibelius First, con LilyPond en último lugar.** Incluso dejando aparte los archivos que empezaron en MuseScore, MuseScore siguió quedando primero en la mayoría de las partituras.\n\nComprueba las indicaciones de tempo además del diseño. MuseScore omitió la palabra «Moderato» en una partitura."
+      "h": "ced2d6b5af00",
+      "t": "**Un juez de IA, comparando las páginas sin los nombres de las aplicaciones, prefirió el diseño de MuseScore con más frecuencia, seguido de Sibelius First. LilyPond nunca quedó primero.** Incluso dejando aparte los archivos que empezaron en MuseScore, MuseScore siguió quedando primero en la mayoría de las partituras.\n\nComprueba las indicaciones de tempo además del diseño. MuseScore omitió la palabra «Moderato» en una partitura."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

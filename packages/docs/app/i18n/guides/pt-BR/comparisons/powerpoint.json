@@ -421,8 +421,8 @@
       "t": "Suas apresentações em PowerPoint vão abrir?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**O Google Slides e o DeckCraft tiveram desempenho geral parecido nos decks que testamos, embora tenham falhado em slides diferentes.**\n\nNo Google Slides, um diagrama desenhado à mão desapareceu e pontas de seta grandes demais cobriram o texto em outro deck. No DeckCraft, alguns símbolos viraram caixas vazias. O Open Slide não consegue importar um deck do PowerPoint."
+      "h": "20e71f6f9403",
+      "t": "**O Google Slides e o DeckCraft tiveram desempenho igual nos decks que testamos.** Mais da metade pareceu correta em cada um, embora tenham falhado em slides diferentes.\n\nNo Google Slides, um diagrama desenhado à mão desapareceu e pontas de seta grandes demais cobriram o texto em outro deck. No DeckCraft, alguns símbolos viraram caixas vazias. O Open Slide não consegue importar um deck do PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "Abre, com perdas"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "Vários decks ficaram diferentes no editor web do DeckCraft, embora quase todas as cópias editadas ainda tenham parecido corretas de volta no PowerPoint. Arquivos .ppt antigos **perdem animações, som e vídeo** no DeckCraft."
+      "h": "7210ea2b9110",
+      "t": "Mais de um terço dos decks ficou diferente no editor web do DeckCraft, embora quase todas as cópias editadas ainda tenham parecido corretas de volta no PowerPoint. Arquivos .ppt antigos **perdem animações, som e vídeo** no DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

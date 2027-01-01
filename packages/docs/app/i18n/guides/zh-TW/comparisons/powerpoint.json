@@ -421,8 +421,8 @@
       "t": "你的 PowerPoint 簡報能開啟嗎？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "4b1628a3b2bd",
-      "t": "**在我們試用的簡報中，Google Slides 與 DeckCraft 的整體表現相當，不過它們出問題的投影片各不相同。**\n\n在 Google Slides 中，一張手繪圖表消失了，另一份簡報中過大的箭頭蓋住了文字。在 DeckCraft 中，部分符號變成了空方框。Open Slide 無法匯入 PowerPoint 簡報。"
+      "h": "20e71f6f9403",
+      "t": "**在我們試用的簡報上，Google Slides 與 DeckCraft 的表現不分軒輊。** 兩者各自都有超過一半的簡報顯示正確，不過它們出問題的投影片各不相同。\n\n在 Google Slides 中，一張手繪圖表消失了，另一份簡報中過大的箭頭蓋住了文字。在 DeckCraft 中，部分符號變成了空方框。Open Slide 無法匯入 PowerPoint 簡報。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -457,8 +457,8 @@
       "t": "可開啟，但有遺失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "6428af3dec91",
-      "t": "多份簡報在 DeckCraft 的網頁編輯器中看起來有所不同，不過幾乎每一份編輯後的副本回到 PowerPoint 後依然顯示正確。舊版 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音和影片**。"
+      "h": "7210ea2b9110",
+      "t": "超過三分之一的簡報在 DeckCraft 的網頁編輯器中看起來有所不同，不過幾乎每一份編輯後的副本回到 PowerPoint 後依然顯示正確。舊版 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音和影片**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

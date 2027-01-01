@@ -293,8 +293,8 @@
       "t": "标签页里关联的分谱"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "530fbf6801f5",
-      "t": "**排练前先检查节奏。** 有几份乐谱只是丢失了歌词，而其余不匹配的乐谱需要忽略警告，并且音符时值发生了变化。"
+      "h": "2a0a1f6954b7",
+      "t": "**排练前先检查节奏。** 有几份乐谱只是丢失了歌词。其余不匹配的乐谱只有在我们忽略警告后才能打开，并且音符时值发生了变化。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "cdd2a728c6e4",
@@ -569,8 +569,8 @@
       "t": "搬家后我的 Sibelius 谱子还能用吗？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "84a5f7201a7b",
-      "t": "**把声部发给演奏者之前，先检查歌词和节奏。** 在我们来自 Sibelius 的中世纪 MusicXML 乐谱集中，MuseScore Studio 匹配了约三分之二，LilyPond 几乎没有匹配。\n\n不同的字体也会让翻页点偏离休止符的位置，一位尝试在 Sibelius 和 MuseScore 之间来回转换的音乐家几乎没有成功。"
+      "h": "1fbc24da05b5",
+      "t": "**把声部发给演奏者之前，先检查歌词和节奏。** 在我们来自 Sibelius 的难度极高的中世纪乐谱中，MuseScore Studio 匹配了约三分之二，LilyPond 几乎没有匹配。\n\n不同的字体也会让翻页点偏离休止符的位置，一位尝试在 Sibelius 和 MuseScore 之间来回转换的音乐家几乎没有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "打开 MusicXML 时哪款应用最能保持版式？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "5ef2b8e4746b",
-      "t": "**MuseScore Studio 最常给出更受欢迎的版式，排在 Sibelius First 之前，LilyPond 排在最后。** 即使排除最初在 MuseScore 中制作的文件，MuseScore 在大多数乐谱上依然排第一。\n\n除了版式之外还要检查速度标记。MuseScore 在一份乐谱中丢失了“Moderato”字样。"
+      "h": "ced2d6b5af00",
+      "t": "**一名 AI 评审在不知晓应用名称的情况下比较页面后，最常偏爱 MuseScore 的版式，其次是 Sibelius First，LilyPond 从未排过第一。** 即使排除最初在 MuseScore 中制作的文件，MuseScore 在大多数乐谱上依然排第一。\n\n除了版式之外还要检查速度标记。MuseScore 在一份乐谱中丢失了“Moderato”字样。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

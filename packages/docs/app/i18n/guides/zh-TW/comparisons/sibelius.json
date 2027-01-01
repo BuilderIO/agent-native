@@ -293,8 +293,8 @@
       "t": "分譜以分頁連接"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "530fbf6801f5",
-      "t": "**在排練前先檢查節奏。** 有幾首樂譜只遺失了歌詞，而其餘不相符的樂譜則需要忽略警告，而且音符時值也有所改變。"
+      "h": "2a0a1f6954b7",
+      "t": "**在排練前先檢查節奏。** 有幾首樂譜只遺失了歌詞。其餘不相符的樂譜只有在我們忽略警告後才得以開啟，而且音符時值有所改變。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "cdd2a728c6e4",
@@ -569,8 +569,8 @@
       "t": "我的 Sibelius 總譜熬得過搬家嗎？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "84a5f7201a7b",
-      "t": "**將樂譜分給演奏者之前，請先檢查歌詞與節奏。** 在我們來自 Sibelius 的中世紀 MusicXML 樂譜集中，MuseScore Studio 約有三分之二相符，LilyPond 則幾乎沒有相符。\n\n不同的字型也可能讓換頁點移開休止符，而且有一位音樂家嘗試在 Sibelius 與 MuseScore 之間來回轉換時，幾乎沒有成功。"
+      "h": "1fbc24da05b5",
+      "t": "**將樂譜分給演奏者之前，請先檢查歌詞與節奏。** 在我們來自 Sibelius、特別困難的中世紀樂譜中，MuseScore Studio 約有三分之二相符，LilyPond 則幾乎沒有相符。\n\n不同的字型也可能讓換頁點移開休止符，而且有一位音樂家嘗試在 Sibelius 與 MuseScore 之間來回轉換時，幾乎沒有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "開啟 MusicXML 時哪款應用程式最能維持版面配置？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "5ef2b8e4746b",
-      "t": "**MuseScore Studio 最常產出較受青睞的版面配置，領先 Sibelius First，LilyPond 居末。** 即使排除最初建立於 MuseScore 的檔案，MuseScore 在多數樂譜上依然排名第一。\n\n除了版面配置之外也請檢查速度標記。MuseScore 在一份樂譜中遺漏了「Moderato」字樣。"
+      "h": "ced2d6b5af00",
+      "t": "**一位 AI 評審在不知道應用程式名稱的情況下比較頁面後，最常偏好 MuseScore 的版面配置，其次是 Sibelius First，LilyPond 從未排過第一。** 即使排除最初建立於 MuseScore 的檔案，MuseScore 在多數樂譜上依然排名第一。\n\n除了版面配置之外也請檢查速度標記。MuseScore 在一份樂譜中遺漏了「Moderato」字樣。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

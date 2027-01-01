@@ -153,8 +153,8 @@
       "t": "¿Cuánto diseño puedo dejar en manos de la IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "762585f9e225",
-      "t": "**Un agente puede redactar diapositivas a partir de un prompt, aunque cuenta con revisar el estilo.** Nuestro primer borrador ocultaba las viñetas y los números de lista hasta que ajustamos los estilos una vez. Las notas del orador se conservaron en PowerPoint para Mac, aunque los títulos pasaron a otra fuente cuando PowerPoint no tenía instalada la original.\n\nRedactamos desde el terminal usando la guía de redacción de Open Slide. La imagen muestra un panel de agente integrado anterior que no hemos probado."
+      "h": "3e1bfb24fa55",
+      "t": "**Un agente puede redactar diapositivas a partir de un prompt, aunque cuenta con revisar el estilo.** El primer borrador de Claude Code ocultaba las viñetas y los números de lista hasta que ajustamos los estilos una vez. Las notas del orador se conservaron en PowerPoint para Mac, aunque los títulos pasaron a otra fuente cuando PowerPoint no tenía instalada la original.\n\nRedactamos desde el terminal usando la guía de redacción de Open Slide. La imagen muestra un panel de agente integrado anterior que no hemos probado."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
