@@ -465,8 +465,8 @@
       "t": "**需要快速畫流程圖或粗略線框圖，或同事不全都使用 Mac 時，改用 Excalidraw。**\n\n**如果你主要是繪製關聯圖**，例如系統、路線或家族樹，而且不介意打字，可以改用 Graphviz Online。\n\n**如果你要按比例繪圖**，或需要精準安排不同圖層的位置，就繼續使用 OmniGraffle。這頁介紹的其他工具都比不上它在這方面的表現。"
     },
     "cmp:omnigraffle:method": {
-      "h": "4056051f5e0a",
-      "t": "OmniGraffle 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n在 Excalidraw 中，我們把 Mermaid 文字轉成三個方框和兩支箭頭。我們也試了兩個 OmniGraffle 檔案，以及一個由其他人用 OmniGraffle 製作並公開分享的 SVG。Excalidraw 無法開啟兩個檔案，而 SVG 則以一張扁平圖片的形式匯入。我們在 Mac 上用 Chrome 159 本機執行 Graphviz Online 網頁編輯器（ecaf161a）。它的程式碼會將你輸入的文字傳給 DOT 剖析器，我們也檢查了程式碼，確認 Share 會透過兩項外部連結縮短服務傳送圖表文字。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。另外，OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。Excalidraw 未測試的功能（包括圖形資料庫）資訊來自其文件和原始碼。OmniGraffle 的其他資訊來自其官方頁面和使用者。我們曾在未登入帳戶的情況下嘗試開啟一個 DOT 檔案，但無法開啟。圖片由 Omni Group 提供，展示製作者自己的圖表。OmniGraffle 是 Omni Group 的商標。路線圖取自 Postgres Professional 的 Airlines 示範資料庫。引文連結至原始貼文。"
+      "h": "7ed0b49d0b1a",
+      "t": "OmniGraffle 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n在 Excalidraw 中，我們把 Mermaid 文字轉成三個方框和兩支箭頭。我們也試了兩個 OmniGraffle 檔案，以及一個由其他人用 OmniGraffle 製作並公開分享的 SVG。Excalidraw 無法開啟兩個檔案，而 SVG 則以一張扁平圖片的形式匯入。我們在 Mac 上用 Chrome 159 本機執行 Graphviz Online 網頁編輯器（ecaf161a）。它的程式碼會將你輸入的文字傳給 DOT 剖析器，我們也檢查了程式碼，確認 Share 會透過兩項外部連結縮短服務傳送圖表文字。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。Excalidraw 未測試的功能（包括圖形資料庫）資訊來自其文件和原始碼。OmniGraffle 的其他資訊來自其官方頁面和使用者。在 OmniGraffle 7.26.1 試用版中，它匯入了我們的 DOT 檔案及其標籤。在較早一次未登入帳戶的嘗試中，DOT 檔案未能開啟。圖片由 Omni Group 提供，展示製作者自己的圖表。OmniGraffle 是 Omni Group 的商標。路線圖取自 Postgres Professional 的 Airlines 示範資料庫。引文連結至原始貼文。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",

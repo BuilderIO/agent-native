@@ -92,7 +92,7 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           lead: true,
           src: "/store-preview/guides/super-productivity/super-productivity-timer-close.png",
-          alt: "Super Productivity web app, tight crop: the running Sketch the garden layout pill with pause button, Without break 1m, estimates of 10m and 15m, and the highlighted task row showing 1m spent against its 30m estimate",
+          alt: "Super Productivity web app showing the running Sketch the garden layout timer pill with pause button, Without break 1m, estimates of 10m and 15m, and the highlighted task row showing 1m spent against its 30m estimate",
           width: 325,
           height: 302,
         },
@@ -212,7 +212,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat, date, and time, and picks up labels and one priority.",
-          "**You can run it on your own server for free.** Projects, tasks and people are unlimited there; a few extras, such as a built-in timer, need a paid add-on still in private testing.",
+          "**You can run it on your own server for free.** Projects, tasks and people are unlimited there. A few extras, such as a built-in timer, need a paid add-on still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
@@ -292,7 +292,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check your due dates after importing a CSV into Vikunja.** Dates can disappear or shift a day early, and priorities can reverse. We didn’t try the direct Todoist importer.",
+    body: "**Check your due dates after importing a CSV into Vikunja.** None of our dates came through right (most disappeared and the rest shifted a day early), and priorities reversed. We didn’t try the direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

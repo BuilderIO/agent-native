@@ -465,8 +465,8 @@
       "t": "Pour les modèles, les utilisateurs signalent un compromis important entre vitesse et coût. Les modèles locaux peuvent sembler lents sur un ordinateur portable sans la configuration adaptée, tandis que les modèles hébergés de pointe peuvent consommer rapidement des jetons, même avec des invites courtes."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "54c35c47caad",
-      "t": "L’édition Agent-Native reste locale sur votre ordinateur, conserve son propre dossier de réglages distinct au lieu de toucher à une installation OpenClaw existante, et désactive les programmations, les applications de chat, les hooks, Tailscale et les mises à jour automatiques."
+      "h": "c36202d1d8d7",
+      "t": "L’édition Agent-Native n’accepte les connexions que depuis votre propre ordinateur, conserve son propre dossier de réglages distinct au lieu de toucher à une installation OpenClaw existante, et désactive les programmations, les applications de chat, les hooks, Tailscale et les mises à jour automatiques."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",

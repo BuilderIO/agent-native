@@ -300,7 +300,7 @@ export const zed: AppGuide = {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
           cells: [
             { status: "partial", text: "Basic settings imported" },
-            "Zed imported our font, font size, tab width, autosave and terminal font size. Check terminal variables. Zed 1.33.0 added extra quotes to both values we imported from VS Code 1.151.1.",
+            "Zed imported our font, font size, tab width, autosave and terminal font size. Check terminal variables after importing, because Zed added extra quotes to ours.",
           ],
         },
         {
@@ -334,7 +334,7 @@ export const zed: AppGuide = {
       "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort user reports. Some of these companies also make competing coding tools.",
     ],
     [
-      "We made a one-word edit in 10 projects in Zed and compared the saved files with the originals. Nine matched exactly; one gained a final newline in package.json. In a separate check, Zed kept an extra blank line at the end of package.json in 0 of 10 projects.",
+      "We made a one-word edit in 10 projects in Zed and compared the saved files with the originals. Nine matched exactly; one gained a final newline in package.json. In a separate check, Zed kept an extra blank line at the end of package.json in 0 of 10 projects. In our settings import check, Zed 1.33.0 added extra quotes to both terminal environment values we imported from VS Code 1.151.1.",
     ],
   ],
   original: "vs-code",

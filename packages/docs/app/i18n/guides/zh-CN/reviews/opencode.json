@@ -93,8 +93,8 @@
       "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "rev:opencode:perf": {
-      "h": "03a0f61bcfd3",
-      "t": "**OpenCode 在脚本化的文件读取和编辑上比 Claude Code 和 Codex CLI 花了更长时间，而搜索耗时接近。** 这些计时是在没有 AI 模型的情况下运行的，因此实际任务仍主要是在等待模型。"
+      "h": "8a69f25022d2",
+      "t": "**OpenCode 在读取和编辑大量文件时感觉比 Claude Code 和 Codex CLI 慢。三者的搜索耗时接近。** 在此之外还要加上你所用 AI 模型的思考时间。"
     },
     "rev:opencode:method[0][0]": {
       "h": "094bd20aa853",
@@ -181,8 +181,8 @@
       "t": "跳过 Claude Code 设置"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "2de5ea2f9659",
-      "t": "**Claude Agent 使用你的 Claude 方案登录，然后使用 OpenCode 的 AGENTS.md、技能、工具和权限运行。** Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器不会被加载。"
+      "h": "178f782eb0b3",
+      "t": "**Claude Agent 在你登录后运行 Claude Code**，并使用 OpenCode 的 AGENTS.md、技能、工具和权限。Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器不会被加载。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "可以在 OpenCode 中使用我的 Claude 计划吗？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "f0bc1ea5fd9a",
-      "t": "**可以，通过 Claude Agent 模式**，需要先登录 Claude Code。OpenCode 的文档称，它会在使用 OpenCode 的 AGENTS.md 和权限的情况下沿用你的 Claude 方案，而不会加载 Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器。"
+      "h": "c52b6bde1a33",
+      "t": "**可以，通过 Claude Agent 模式**，需要先登录 Claude Code。OpenCode 的文档称，Claude Agent 会使用 OpenCode 的 AGENTS.md、技能、工具和权限，而不会加载 Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

@@ -195,7 +195,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "The Agent-Native edition stays local to your computer, keeps its own separate settings folder instead of touching an existing OpenClaw setup, and turns off schedules, chat apps, hooks, Tailscale and automatic updates.",
+            "The Agent-Native edition only accepts connections from your own computer, keeps its own separate settings folder instead of touching an existing OpenClaw setup, and turns off schedules, chat apps, hooks, Tailscale and automatic updates.",
           ],
         },
         {

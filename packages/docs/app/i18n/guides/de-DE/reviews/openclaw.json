@@ -465,8 +465,8 @@
       "t": "Bei Modellen berichten Nutzer von einem deutlichen Zielkonflikt zwischen Geschwindigkeit und Kosten. Ohne die passende Einrichtung können lokale Modelle auf einem Laptop langsam sein. Gehostete Spitzenmodelle können selbst bei kurzen Prompts schnell viele Tokens verbrauchen."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "54c35c47caad",
-      "t": "Die Agent-Native-Edition bleibt lokal auf Ihrem Computer, nutzt einen eigenen separaten Einstellungsordner, statt eine bestehende OpenClaw-Einrichtung anzutasten, und schaltet Zeitpläne, Chat-Apps, Hooks, Tailscale und automatische Updates aus."
+      "h": "c36202d1d8d7",
+      "t": "Die Agent-Native-Edition akzeptiert nur Verbindungen von Ihrem eigenen Computer, nutzt einen eigenen separaten Einstellungsordner, statt eine bestehende OpenClaw-Einrichtung anzutasten, und schaltet Zeitpläne, Chat-Apps, Hooks, Tailscale und automatische Updates aus."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",

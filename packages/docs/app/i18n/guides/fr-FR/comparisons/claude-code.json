@@ -337,8 +337,8 @@
       "t": "**Conservez les instructions dans AGENTS.md quand c’est possible,** et utilisez Git pour annuler les modifications."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "04c131fda83a",
-      "t": "Les dix projets ont conservé les modifications dans tous les outils. T3 Code a été modifié à la main, tandis qu’OpenCode et Codex CLI ont exécuté des réponses scriptées."
+      "h": "ce01243ae9e7",
+      "t": "Les modifications sont restées en place avec les trois outils. Ne comparez pas T3 Code aux deux autres ici, car ses modifications ont été faites à la main."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -401,8 +401,8 @@
       "t": "pour garder Claude Code et examiner ses modifications aux côtés de Codex et d’OpenCode"
     },
     "orig:claude-code:perf.summary": {
-      "h": "ddc78c1d97c7",
-      "t": "Claude Code et Codex CLI ont terminé presque à égalité sur les lectures et modifications de fichiers scriptées, et tous deux ont été plus rapides qu’OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu’OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -617,8 +617,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "5937a9492e39",
-      "t": "**Claude Code et Codex CLI ont terminé presque à égalité sur les lectures et modifications de fichiers scriptées, et tous deux ont été plus rapides qu’OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
+      "h": "dd34aa124748",
+      "t": "**Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu’OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

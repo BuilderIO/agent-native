@@ -337,8 +337,8 @@
       "t": "**盡可能將指示放在 AGENTS.md 中，**並用 Git 來復原變更。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "04c131fda83a",
-      "t": "十個專案在各工具中都保留了編輯內容。T3 Code 為手動編輯，而 OpenCode 和 Codex CLI 則執行了指令碼回覆。"
+      "h": "ce01243ae9e7",
+      "t": "這三款工具都保留了編輯內容。不要在這裡將 T3 Code 與另外兩款作比較，因為它的編輯是手動完成的。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -401,8 +401,8 @@
       "t": "適合想保留 Claude Code，並同時檢視其與 Codex 及 OpenCode 變更的使用者"
     },
     "orig:claude-code:perf.summary": {
-      "h": "ddc78c1d97c7",
-      "t": "Claude Code 和 Codex CLI 在指令碼化的檔案讀取和編輯上幾乎打成平手，且兩者在這方面都比 OpenCode 快。三者的搜尋耗時接近。指令碼回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code 和 Codex CLI 在讀取和編輯大量檔案時表現相當，兩者在這方面都比 OpenCode 快。三者的搜尋耗時接近。指令碼回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -617,8 +617,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "5937a9492e39",
-      "t": "**Claude Code 和 Codex CLI 在指令碼化的檔案讀取和編輯上幾乎打成平手，且兩者在這方面都比 OpenCode 快。** 三者的搜尋耗時接近。指令碼回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
+      "h": "dd34aa124748",
+      "t": "**Claude Code 和 Codex CLI 在讀取和編輯大量檔案時表現相當，兩者在這方面都比 OpenCode 快。** 三者的搜尋耗時接近。指令碼回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

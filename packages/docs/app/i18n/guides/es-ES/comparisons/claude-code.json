@@ -337,8 +337,8 @@
       "t": "**Lleva las instrucciones en AGENTS.md cuando puedas** y usa Git para deshacer cambios."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "04c131fda83a",
-      "t": "Los diez proyectos conservaron las ediciones en todas las herramientas. T3 Code se editó a mano, mientras que OpenCode y Codex CLI ejecutaron respuestas guionizadas."
+      "h": "ce01243ae9e7",
+      "t": "Los cambios se conservaron en las tres herramientas. No compares T3 Code con las otras dos aquí, porque sus ediciones se hicieron a mano."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -401,8 +401,8 @@
       "t": "para seguir con Claude Code y revisar sus cambios junto a Codex y OpenCode"
     },
     "orig:claude-code:perf.summary": {
-      "h": "ddc78c1d97c7",
-      "t": "Claude Code y Codex CLI terminaron casi empatados en las lecturas y ediciones de archivos guionizadas, y ambos fueron más rápidos que OpenCode en eso. Las búsquedas estuvieron reñidas entre los tres. Las respuestas guionizadas omiten el tiempo de reflexión de un modelo real.\n\nCon respuestas guionizadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante."
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code y Codex CLI resultaron parejos al leer y editar muchos archivos, y ambos fueron más rápidos que OpenCode en eso. Las búsquedas estuvieron reñidas entre los tres. Las respuestas guionizadas omiten el tiempo de reflexión de un modelo real.\n\nCon respuestas guionizadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -617,8 +617,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "5937a9492e39",
-      "t": "**Claude Code y Codex CLI terminaron casi empatados en las lecturas y ediciones de archivos guionizadas, y ambos fueron más rápidos que OpenCode en eso.** Las búsquedas estuvieron reñidas entre los tres. Las respuestas guionizadas omiten el tiempo de reflexión de un modelo real.\n\nCon respuestas guionizadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante."
+      "h": "dd34aa124748",
+      "t": "**Claude Code y Codex CLI resultaron parejos al leer y editar muchos archivos, y ambos fueron más rápidos que OpenCode en eso.** Las búsquedas estuvieron reñidas entre los tres. Las respuestas guionizadas omiten el tiempo de reflexión de un modelo real.\n\nCon respuestas guionizadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

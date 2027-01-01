@@ -105,8 +105,8 @@
       "t": "Super Productivity는 **모든 작업에 타이머가 있고 하루별 계획을 세울 수 있는** 무료 할 일 목록 앱입니다."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Super Productivity 웹 앱을 타이트하게 크롭한 화면: 실행 중인 'Sketch the garden layout' pill에 일시정지 버튼이 있고, Without break 1m, 10m와 15m라는 추정값이 보이며, 30m 추정값에 대해 1m를 사용한 것으로 표시된 강조된 작업 행이 있다"
+      "h": "29fcebfeb1a2",
+      "t": "일시정지 버튼이 있는 실행 중인 Sketch the garden layout 타이머 알약 배지, Without break 1m, 10m 및 15m 추정치, 그리고 30m 추정치 대비 1m 사용이 표시된 강조된 작업 행을 보여 주는 Super Productivity 웹 앱"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,7 +241,7 @@
       "t": "**말하는 대로 할 일을 계속 입력할 수 있습니다.** “every 2 weeks”나 “next monday at 10:00”을 입력하면 Vikunja가 반복, 날짜, 시간을 정하고 레이블과 우선순위 하나를 집어 냅니다."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
+      "h": "d036874c2f8f",
       "t": "**자체 서버에서 무료로 운영할 수 있습니다.** 프로젝트, 작업, 사용자 수에 제한이 없습니다. 기본 제공 타이머 같은 일부 추가 기능은 아직 비공개 테스트 중인 유료 추가 기능이 필요합니다."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
@@ -325,8 +325,8 @@
       "t": "Todoist 프로젝트와 할 일을 가져갈 수 있나요?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**CSV를 Vikunja로 가져온 후에는 마감일을 확인하세요.** 날짜가 사라지거나 하루 일찍 당겨질 수 있으며, 우선순위가 반대로 바뀔 수 있습니다. 저희는 직접 Todoist 가져오기 도구를 사용해 보지 않았습니다."
+      "h": "52abb23c6ef7",
+      "t": "**CSV를 Vikunja로 가져온 후에는 마감일을 확인하세요.** 올바르게 들어온 날짜가 하나도 없었고(대부분 사라졌고 나머지는 하루 앞당겨짐), 우선순위도 반대로 바뀌었습니다. 저희는 직접 Todoist 가져오기 도구를 사용해 보지 않았습니다."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "이 등급은 작업 3,000개짜리 프로젝트를 열고 다시 로드하고 검색하는 것을 다룹니다. Vikunja 서버는 로컬에서 실행됐습니다."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "무료로 간단한 목록과 미리 알림을 쓰고 싶을 때; 오픈 소스는 아닙니다"
+      "h": "90a6e8b0bf9b",
+      "t": "무료로 간단한 목록과 미리 알림을 쓰고 싶을 때(오픈 소스 아님)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "작업 및 캘린더 보기용으로, 각 99개 작업이 담긴 목록 9개까지 무료; 오픈 소스는 아닙니다"
+      "h": "6a91c525e689",
+      "t": "작업 및 캘린더 보기용으로, 각 99개 작업이 담긴 목록 9개까지 무료(오픈 소스 아님)"
     }
   }
 }

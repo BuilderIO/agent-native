@@ -93,8 +93,8 @@
       "t": "OpenCode indique quatre tests réussis à gauche et affiche le passage des kilomètres aux miles à droite"
     },
     "rev:opencode:perf": {
-      "h": "03a0f61bcfd3",
-      "t": "**OpenCode a pris plus de temps que Claude Code et Codex CLI sur les lectures et modifications de fichiers scriptées, tandis que les recherches étaient proches.** Ces temps s’entendent sans modèle d’IA, donc les vraies tâches dépendent encore surtout de l’attente du modèle."
+      "h": "8a69f25022d2",
+      "t": "**OpenCode a semblé plus lent que Claude Code et Codex CLI à lire et modifier de nombreux fichiers. Les recherches étaient proches entre les trois.** Le temps de réflexion de votre modèle d’IA vient s’y ajouter."
     },
     "rev:opencode:method[0][0]": {
       "h": "094bd20aa853",
@@ -181,8 +181,8 @@
       "t": "Ignore la configuration de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "2de5ea2f9659",
-      "t": "**Claude Agent se connecte avec votre abonnement Claude, puis s’exécute avec l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode.** Les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP ne sont pas chargés."
+      "h": "178f782eb0b3",
+      "t": "**Claude Agent exécute Claude Code après connexion**, en utilisant l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode. Les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP ne sont pas chargés."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "Puis-je utiliser mon forfait Claude dans OpenCode ?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "f0bc1ea5fd9a",
-      "t": "**Oui, via le mode Claude Agent** après connexion à Claude Code. La documentation d’OpenCode indique qu’il reprend votre abonnement Claude avec l’AGENTS.md et les autorisations d’OpenCode, tout en laissant de côté les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP."
+      "h": "c52b6bde1a33",
+      "t": "**Oui, via le mode Claude Agent** après connexion à Claude Code. La documentation d’OpenCode indique que Claude Agent utilise l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode, tout en laissant de côté les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

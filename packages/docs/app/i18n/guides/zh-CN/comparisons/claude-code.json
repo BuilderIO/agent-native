@@ -337,8 +337,8 @@
       "t": "**尽量将说明放在 AGENTS.md 中随项目携带，** 并用 Git 进行撤销。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "04c131fda83a",
-      "t": "全部十个项目在各工具中都保留了修改。T3 Code 是手动编辑的，而 OpenCode 和 Codex CLI 运行了脚本化回复。"
+      "h": "ce01243ae9e7",
+      "t": "这三款工具都保留了修改。不要在这里将 T3 Code 与另两款作比较，因为它的修改是手动完成的。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -401,8 +401,8 @@
       "t": "适合保留 Claude Code，并将其更改与 Codex 和 OpenCode 一同审查"
     },
     "orig:claude-code:perf.summary": {
-      "h": "ddc78c1d97c7",
-      "t": "Claude Code 和 Codex CLI 在脚本化的文件读取和编辑上几乎打平，且两者在这方面都比 OpenCode 快。三者的搜索耗时接近。脚本化回复没有计入真实模型的思考时间。\n\n使用脚本回复时，Claude Code 在 T3 Code 中读取或编辑批量文件所花的时间大约是在终端中的一半。搜索耗时接近，终端略微领先。"
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相当，两者在这方面都比 OpenCode 快。三者的搜索耗时接近。脚本化回复没有计入真实模型的思考时间。\n\n使用脚本回复时，Claude Code 在 T3 Code 中读取或编辑批量文件所花的时间大约是在终端中的一半。搜索耗时接近，终端略微领先。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -617,8 +617,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "5937a9492e39",
-      "t": "**Claude Code 和 Codex CLI 在脚本化的文件读取和编辑上几乎打平，且两者在这方面都比 OpenCode 快。** 三者的搜索耗时接近。脚本化回复没有计入真实模型的思考时间。\n\n使用脚本回复时，Claude Code 在 T3 Code 中读取或编辑批量文件所花的时间大约是在终端中的一半。搜索耗时接近，终端略微领先。"
+      "h": "dd34aa124748",
+      "t": "**Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相当，两者在这方面都比 OpenCode 快。** 三者的搜索耗时接近。脚本化回复没有计入真实模型的思考时间。\n\n使用脚本回复时，Claude Code 在 T3 Code 中读取或编辑批量文件所花的时间大约是在终端中的一半。搜索耗时接近，终端略微领先。"
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

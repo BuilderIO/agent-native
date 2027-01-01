@@ -105,8 +105,8 @@
       "t": "O Super Productivity é uma lista de tarefas gratuita com **um cronômetro para cada tarefa e um planejamento para cada dia**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "App web Super Productivity, recorte fechado: o indicador em andamento Sketch the garden layout com botão de pausa, Without break 1m, estimativas de 10m e 15m, e a linha da tarefa destacada mostrando 1m gasto frente à sua estimativa de 30m"
+      "h": "29fcebfeb1a2",
+      "t": "App web Super Productivity mostrando o indicador de cronômetro em execução Sketch the garden layout com botão de pausa, Without break 1m, estimativas de 10m e 15m, e a linha da tarefa destacada mostrando 1m gasto frente à sua estimativa de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -241,7 +241,7 @@
       "t": "**Você ainda pode digitar tarefas do jeito que fala.** Digite “every 2 weeks” ou “next monday at 10:00” e o Vikunja define a repetição, a data e a hora, e reconhece rótulos e uma prioridade."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
+      "h": "d036874c2f8f",
       "t": "**Você pode executá-lo no seu próprio servidor gratuitamente.** Os projetos, as tarefas e as pessoas são ilimitados. Alguns extras, como um cronômetro integrado, ainda exigem um complemento pago que está em testes privados."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
@@ -325,8 +325,8 @@
       "t": "Posso trazer meus projetos e tarefas do Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Confira suas datas de vencimento após importar um CSV para o Vikunja.** As datas podem sumir ou adiantar um dia, e as prioridades podem ser invertidas. Não testamos o importador direto do Todoist."
+      "h": "52abb23c6ef7",
+      "t": "**Confira suas datas de vencimento após importar um CSV para o Vikunja.** Nenhuma das nossas datas veio certa (a maioria desapareceu e o restante adiantou um dia), e as prioridades foram invertidas. Não testamos o importador direto do Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "para listas e lembretes simples e gratuitos; não é de código aberto"
+      "h": "90a6e8b0bf9b",
+      "t": "para listas e lembretes simples e gratuitos (não é de código aberto)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada; não é de código aberto"
+      "h": "6a91c525e689",
+      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada (não é de código aberto)"
     }
   }
 }

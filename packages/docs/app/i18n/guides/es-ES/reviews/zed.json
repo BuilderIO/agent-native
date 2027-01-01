@@ -97,8 +97,8 @@
       "t": "Usamos modelos de IA de Anthropic, OpenAI, Google y Meta para preparar esta reseña y organizar las opiniones de los usuarios. Algunas de estas empresas también crean herramientas de programación de la competencia."
     },
     "rev:zed:method[1][0]": {
-      "h": "025082023f70",
-      "t": "Hicimos un cambio de una palabra en 10 proyectos de Zed y comparamos los archivos guardados con los originales. Nueve coincidían exactamente; uno añadió un salto de línea al final de package.json. En una comprobación aparte, Zed conservó una línea en blanco adicional al final de package.json en 0 de 10 proyectos."
+      "h": "f9eaf47c2e8d",
+      "t": "Hicimos un cambio de una palabra en 10 proyectos de Zed y comparamos los archivos guardados con los originales. Nueve coincidían exactamente y uno añadió un salto de línea al final de package.json. En una comprobación aparte, Zed conservó una línea en blanco adicional al final de package.json en 0 de 10 proyectos. En nuestra comprobación de importación de ajustes, Zed 1.33.0 añadió comillas adicionales a ambos valores de entorno del terminal que importamos de VS Code 1.151.1."
     },
     "rev:zed:compat.heading": {
       "h": "ac7660b0685a",
@@ -133,8 +133,8 @@
       "t": "Ajustes básicos importados"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "c1f4fb57469a",
-      "t": "Zed importó la fuente, su tamaño, el ancho de tabulación, el guardado automático y el tamaño de letra del terminal. Revisa las variables del terminal. Zed 1.33.0 añadió comillas adicionales a los dos valores importados de VS Code 1.151.1."
+      "h": "0422107da4e3",
+      "t": "Zed importó la fuente, su tamaño, el ancho de tabulación, el guardado automático y el tamaño de letra del terminal. Revisa las variables del terminal después de importar, porque Zed añadió comillas adicionales a las nuestras."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",

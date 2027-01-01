@@ -9,8 +9,8 @@
       "t": "Comprobado en diciembre de 2026 · Ghostty 1.4.0 · Mac y Linux"
     },
     "rev:ghostty:intro": {
-      "h": "640e46d04334",
-      "t": "Ghostty se abre directamente en tu shell sin cuenta ni IA integrada, **cambiando los asistentes de comandos de Warp por un terminal rápido y sencillo.**"
+      "h": "dd0305a9e0a5",
+      "t": "Ghostty es un terminal gratuito que se abre directamente en tu shell sin cuenta ni IA integrada, **cambiando los asistentes de comandos de Warp por una ventana sencilla.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",

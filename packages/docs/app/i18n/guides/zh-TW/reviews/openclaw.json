@@ -465,8 +465,8 @@
       "t": "在模型方面，使用者表示速度和成本之間取捨很大。筆電若沒有合適的設定，本機模型可能會很慢；即使提示很短，頂尖代管模型也可能很快耗掉大量 token。"
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "54c35c47caad",
-      "t": "Agent-Native 版本僅維持在你的本機電腦上運作，保留各自獨立的設定資料夾而不會動到現有的 OpenClaw 設定，並關閉排程、聊天應用程式、hooks、Tailscale 和自動更新。"
+      "h": "c36202d1d8d7",
+      "t": "Agent-Native 版本只接受來自你本機電腦的連線，保留各自獨立的設定資料夾而不會動到現有的 OpenClaw 設定，並關閉排程、聊天應用程式、hooks、Tailscale 和自動更新。"
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",

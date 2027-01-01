@@ -9,8 +9,8 @@
       "t": "核查于 2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "640e46d04334",
-      "t": "Ghostty 打开后直接进入你的 Shell，没有账号也没有内置 AI，**以放弃 Warp 的命令助手为代价，换来一个快速、纯粹的终端。**"
+      "h": "dd0305a9e0a5",
+      "t": "Ghostty 是一款免费终端，打开后直接进入你的 Shell，没有账号也没有内置 AI，**以放弃 Warp 的命令助手为代价，换来一个纯粹的窗口。**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",

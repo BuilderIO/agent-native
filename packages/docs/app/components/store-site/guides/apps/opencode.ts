@@ -300,7 +300,7 @@ export const opencode: AppGuide = {
     },
   ],
   performance:
-    "**OpenCode took longer than Claude Code and Codex CLI on scripted file reads and edits, while searches were close.** Those timings run without an AI model, so real tasks are still mostly waiting on the model.",
+    "**OpenCode felt slower than Claude Code and Codex CLI at reading and editing many files. Searches were close across all three.** Your AI model’s thinking time comes on top.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     table: {
@@ -324,7 +324,7 @@ export const opencode: AppGuide = {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "**Claude Agent signs in with your Claude plan, then runs with OpenCode’s AGENTS.md, skills, tools and permissions.** Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers aren’t loaded.",
+            "**Claude Agent runs Claude Code after you sign in to it**, using OpenCode’s AGENTS.md, skills, tools and permissions. Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers aren’t loaded.",
           ],
         },
         {
@@ -389,7 +389,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say it brings over your Claude plan using OpenCode’s AGENTS.md and permissions, while leaving Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers behind.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say Claude Agent uses OpenCode’s AGENTS.md, skills, tools and permissions, while leaving Claude Code’s own settings, CLAUDE.md, hooks, memory and MCP servers behind.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],

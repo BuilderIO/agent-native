@@ -97,8 +97,8 @@
       "t": "Usamos modelos de IA da Anthropic, OpenAI, Google e Meta para ajudar a preparar esta análise e organizar relatos de usuários. Algumas dessas empresas também criam ferramentas de programação concorrentes."
     },
     "rev:zed:method[1][0]": {
-      "h": "025082023f70",
-      "t": "Fizemos uma edição de uma palavra em 10 projetos no Zed e comparamos os arquivos salvos com os originais. Nove ficaram idênticos; um ganhou uma quebra de linha no final em package.json. Em uma verificação separada, o Zed manteve uma linha em branco extra no final de package.json em 0 de 10 projetos."
+      "h": "f9eaf47c2e8d",
+      "t": "Fizemos uma edição de uma palavra em 10 projetos no Zed e comparamos os arquivos salvos com os originais. Nove ficaram idênticos, e um ganhou uma quebra de linha no final em package.json. Em uma verificação separada, o Zed manteve uma linha em branco extra no final de package.json em 0 de 10 projetos. Na nossa verificação de importação de configurações, o Zed 1.33.0 adicionou aspas extras aos dois valores de ambiente do terminal que importamos do VS Code 1.151.1."
     },
     "rev:zed:compat.heading": {
       "h": "ac7660b0685a",
@@ -133,8 +133,8 @@
       "t": "Configurações básicas importadas"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "c1f4fb57469a",
-      "t": "O Zed importou a fonte, o tamanho da fonte, a largura da tabulação, o salvamento automático e o tamanho da fonte do terminal. Confira as variáveis do terminal. O Zed 1.33.0 acrescentou aspas aos dois valores importados do VS Code 1.151.1."
+      "h": "0422107da4e3",
+      "t": "O Zed importou a fonte, o tamanho da fonte, a largura da tabulação, o salvamento automático e o tamanho da fonte do terminal. Confira as variáveis do terminal após importar, porque o Zed adicionou aspas extras às nossas."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",

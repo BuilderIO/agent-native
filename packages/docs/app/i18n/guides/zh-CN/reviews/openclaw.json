@@ -465,8 +465,8 @@
       "t": "在模型方面，用户反馈速度和成本之间需要大幅取舍。如果设置不合适，本地模型在笔记本电脑上可能运行得很慢；而前沿托管模型即使处理简短提示，也可能很快耗尽令牌。"
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "54c35c47caad",
-      "t": "Agent-Native 版本只保留在你的本地电脑上，使用独立的设置文件夹而不会触碰现有的 OpenClaw 设置，并且会关闭定时任务、聊天应用、hooks、Tailscale 和自动更新。"
+      "h": "c36202d1d8d7",
+      "t": "Agent-Native 版本只接受来自你本机电脑的连接，保留各自独立的设置文件夹而不会触碰现有的 OpenClaw 设置，并且会关闭定时任务、聊天应用、hooks、Tailscale 和自动更新。"
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",

@@ -45,8 +45,8 @@
       "t": "**如果您按小时计费、每天安排过满，或主要在一台电脑上工作，请切换到 Super Productivity。**如果您整天都在手机上添加任务，或与他人共享项目，可以继续使用 Todoist。\n\n如果您只需要截止日期，Todoist 用起来更省力。"
     },
     "rev:super-productivity:desc": {
-      "h": "dd4c39d76f1d",
-      "t": "Super Productivity 是一款免费的待办清单应用，带有计时器和每日计划工具，可汇总你的时间预估，适合按小时安排工作的人。它适合一个人在一台电脑上使用；如果你整天用手机添加任务或与他人共享项目，Todoist 会更合适。"
+      "h": "d578e01f61a1",
+      "t": "Super Productivity 是一款免费的待办清单应用，带有计时器和每日计划工具，可汇总你的时间预估，适合按小时安排工作的人。它适合一个人在一台电脑上使用，如果你整天用手机添加任务或与他人共享项目，Todoist 会更合适。"
     },
     "rev:super-productivity:v.intro": {
       "h": "49ee39d04f8c",
@@ -61,8 +61,8 @@
       "t": "**你可以看出工作量是否安排得下。**每日计划会汇总当天的预估用时。没有预估用时的任务不会计入总时长，所以需要你自己留出时间。"
     },
     "rev:super-productivity:v.good[2]": {
-      "h": "365b87cc13cb",
-      "t": "**所有功能都无需额外付费。**没有付费版本、广告或账号要求，而且你可以为每项任务选择提醒时间；Todoist 免费版对所有设定了时间的任务使用同一个提醒设置，每项任务单独设置提醒则需要 Pro。"
+      "h": "abb8faa7b08d",
+      "t": "**所有功能都无需额外付费。** 没有付费版本、广告或账号要求，而且你可以为每项任务选择提醒时间。Todoist 免费版对所有设定了时间的任务使用同一个提醒设置，每项任务单独设置提醒则需要 Pro。"
     },
     "rev:super-productivity:v.good[3]": {
       "h": "3953ea2db873",
@@ -89,8 +89,8 @@
       "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "d1c1295e38d2",
-      "t": "我们将一个测试项目从 Todoist 导入了官方 Super Productivity 20.3.2 Mac 应用。在 Agent-Native Desktop 0.2.2439 中，我们尝试了这两个导入工具并检查了安装了哪些插件。我们还使用了该应用的使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。"
+      "h": "f1517a68ec1c",
+      "t": "我们将一个包含六个任务和一个子任务的测试项目从 Todoist 导入了官方 Super Productivity 20.3.2 Mac 应用。在 Agent-Native Desktop 0.2.2439 中，我们尝试了这两个导入工具并检查了安装了哪些插件。计时器截图裁切自 Linux 上的 Super Productivity 20.4.0WB 网页应用 Today 界面（2026 年 12 月 27 日），离线打开 Settings 在裁切区域下方引发了 NG0750 错误，因此未显示 Focus mode 和 Schedule。我们还使用了该应用的使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -141,8 +141,8 @@
       "t": "已在官方 Mac 应用中导入"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "8f4cd5173743",
-      "t": "Super Productivity 导入了我们的六个任务和一个子任务，包括截止日期、重复排期和一条备注。"
+      "h": "e324d5925c81",
+      "t": "我们的任务、子任务、截止日期、重复排期和备注都导过来了。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -225,8 +225,8 @@
       "t": "Super Productivity 能提醒我处理任务吗？"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "cae8c5b5a5bb",
-      "t": "**可以，免费，而且由你决定何时提醒。**在 iPhone 上，其他设备设置的提醒要等你打开应用后才会送达；Todoist 的一项设置可免费应用于所有任务，而为每项任务单独设置提醒则需要 Pro。"
+      "h": "426484cd1e4a",
+      "t": "**可以，免费，而且由你决定何时提醒。** 在 iPhone 上，其他设备设置的提醒要等你打开应用后才会送达。Todoist 的一项设置可免费应用于所有任务，而为每项任务单独设置提醒则需要 Pro。"
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -487,10 +487,6 @@
     "rev:super-productivity:story:track-time.b[1].img[0].alt": {
       "h": "1363c0a1559b",
       "t": "网页应用中 Super Productivity 的 Today 界面：计时器正在为 Sketch the garden layout 计时，显示已花费 1m，预估为 30m，标题栏中的 Working today 显示为 1m"
-    },
-    "rev:super-productivity:story:track-time.credit[0]": {
-      "h": "702cd22f85b1",
-      "t": "Super Productivity 20.4.0WB 网页应用，运行于 Linux，2026 年 12 月 27 日。Today 界面顶部的原始裁图。在离线状态下打开 Settings 时，裁图下方出现了 NG0750 错误，因此未显示 Focus mode 和 Schedule。"
     },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",

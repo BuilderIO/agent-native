@@ -465,8 +465,8 @@
       "t": "Con los modelos, los usuarios señalan una gran diferencia entre velocidad y coste. Los modelos locales pueden resultar lentos en un portátil si no tienes la configuración adecuada, mientras que los modelos alojados de última generación pueden consumir tokens rápidamente, incluso con instrucciones breves."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "54c35c47caad",
-      "t": "La edición de Agent-Native permanece local en tu ordenador, guarda su propia carpeta de ajustes independiente en lugar de tocar una instalación existente de OpenClaw y desactiva las tareas programadas, las apps de chat, los hooks, Tailscale y las actualizaciones automáticas."
+      "h": "c36202d1d8d7",
+      "t": "La edición de Agent-Native solo acepta conexiones desde tu propio ordenador, guarda su propia carpeta de ajustes independiente en lugar de tocar una instalación existente de OpenClaw y desactiva las tareas programadas, las apps de chat, los hooks, Tailscale y las actualizaciones automáticas."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",

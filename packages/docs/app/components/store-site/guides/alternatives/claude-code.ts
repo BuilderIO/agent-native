@@ -306,7 +306,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "All ten projects kept edits across the tools. T3 Code was edited by hand, while OpenCode and Codex CLI ran scripted replies.",
+        "Edits stayed in place with all three. Don’t compare T3 Code with the other two here, because its edits were made by hand.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

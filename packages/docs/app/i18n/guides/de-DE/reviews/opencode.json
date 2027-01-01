@@ -93,8 +93,8 @@
       "t": "OpenCode meldet links vier bestandene Tests und zeigt rechts die Änderung von Kilometern zu Meilen"
     },
     "rev:opencode:perf": {
-      "h": "03a0f61bcfd3",
-      "t": "**OpenCode brauchte beim skriptgesteuerten Lesen und Bearbeiten von Dateien länger als Claude Code und Codex CLI, während Suchen nah beieinander lagen.** Diese Zeiten laufen ohne KI-Modell, sodass echte Aufgaben immer noch größtenteils auf das Modell warten."
+      "h": "8a69f25022d2",
+      "t": "**OpenCode fühlte sich beim Lesen und Bearbeiten vieler Dateien langsamer an als Claude Code und Codex CLI. Suchen lagen bei allen drei nah beieinander.** Die Denkzeit Ihres KI-Modells kommt noch obendrauf."
     },
     "rev:opencode:method[0][0]": {
       "h": "094bd20aa853",
@@ -181,8 +181,8 @@
       "t": "Überspringt die Claude-Code-Einrichtung"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "2de5ea2f9659",
-      "t": "**Claude Agent meldet sich mit Ihrem Claude-Tarif an und läuft dann mit den AGENTS.md, Skills, Tools und Berechtigungen von OpenCode.** Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server werden nicht geladen."
+      "h": "178f782eb0b3",
+      "t": "**Claude Agent führt Claude Code aus, nachdem Sie sich dort angemeldet haben**, und nutzt dabei die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode. Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server werden nicht geladen."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "Kann ich meinen Claude-Tarif in OpenCode nutzen?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "f0bc1ea5fd9a",
-      "t": "**Ja, über den Claude-Agent-Modus** nach der Anmeldung bei Claude Code. Laut OpenCode-Dokumentation übernimmt es Ihren Claude-Tarif mit den AGENTS.md und Berechtigungen von OpenCode, lässt aber Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server außen vor."
+      "h": "c52b6bde1a33",
+      "t": "**Ja, über den Claude-Agent-Modus** nach der Anmeldung bei Claude Code. Laut OpenCode-Dokumentation nutzt Claude Agent die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode, lässt aber Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server außen vor."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

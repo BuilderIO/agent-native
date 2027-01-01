@@ -93,8 +93,8 @@
       "t": "左側に 4 件のテスト合格を報告し、右側にキロメートルからマイルへの変更を表示する OpenCode"
     },
     "rev:opencode:perf": {
-      "h": "03a0f61bcfd3",
-      "t": "**スクリプトによるファイル読み取りと編集では OpenCode は Claude Code と Codex CLI より時間がかかりましたが、検索は接戦でした。** これらの計測は AI モデルなしで実行されているため、実際のタスクでは依然として大半の時間がモデルの待機時間になります。"
+      "h": "8a69f25022d2",
+      "t": "**多数のファイルの読み取りと編集では OpenCode は Claude Code と Codex CLI より遅く感じられました。検索は 3 つすべてで接戦でした。** これに加えて AI モデルの思考時間がかかります。"
     },
     "rev:opencode:method[0][0]": {
       "h": "094bd20aa853",
@@ -181,8 +181,8 @@
       "t": "Claude Code の設定は引き継がれない"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "2de5ea2f9659",
-      "t": "**Claude Agent はあなたの Claude プランでサインインし、その後 OpenCode の AGENTS.md、スキル、ツール、権限で実行されます。** Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは読み込まれません。"
+      "h": "178f782eb0b3",
+      "t": "**サインイン後に Claude Agent が Claude Code を実行し**、OpenCode の AGENTS.md、スキル、ツール、権限を使用します。Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは読み込まれません。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "OpenCodeで自分のClaudeプランを使えますか？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "f0bc1ea5fd9a",
-      "t": "**はい、Claude Code にサインインした後、Claude Agent モードを通じて利用できます**。OpenCode のドキュメントによると、OpenCode の AGENTS.md と権限を使って Claude プランを引き継ぎますが、Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは引き継ぎません。"
+      "h": "c52b6bde1a33",
+      "t": "**はい、Claude Code にサインインした後、Claude Agent モードを通じて利用できます**。OpenCode のドキュメントによると、Claude Agent は OpenCode の AGENTS.md、スキル、ツール、権限を使用し、Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは引き継ぎません。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

@@ -45,8 +45,8 @@
       "t": "**Passez à Super Productivity si vous facturez à l’heure, surchargez vos journées ou travaillez principalement sur un seul ordinateur.** Gardez Todoist si vous ajoutez des tâches depuis votre téléphone toute la journée ou partagez des projets avec d’autres personnes.\n\nTodoist demande moins d’efforts si vous avez seulement besoin de dates limites."
     },
     "rev:super-productivity:desc": {
-      "h": "dd4c39d76f1d",
-      "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
+      "h": "d578e01f61a1",
+      "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur, tandis que Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
       "h": "49ee39d04f8c",
@@ -61,8 +61,8 @@
       "t": "**Vous pouvez voir si le travail tient dans la journée.** Le planificateur additionne vos estimations pour chaque jour. Une tâche sans estimation n’ajoute rien au total, alors pensez à en tenir compte vous-même."
     },
     "rev:super-productivity:v.good[2]": {
-      "h": "365b87cc13cb",
-      "t": "**Rien ne coûte plus cher.** Pas de version payante, pas de publicités ni de compte, et vous choisissez l’heure du rappel pour chaque tâche ; l’offre gratuite de Todoist utilise un seul réglage de rappel pour toutes les tâches avec une heure définie, et un rappel distinct par tâche nécessite Pro."
+      "h": "abb8faa7b08d",
+      "t": "**Rien ne coûte plus cher.** Pas de version payante, pas de publicités ni de compte, et vous choisissez l’heure du rappel pour chaque tâche. L’offre gratuite de Todoist utilise un seul réglage de rappel pour toutes les tâches avec une heure définie, et un rappel distinct par tâche nécessite Pro."
     },
     "rev:super-productivity:v.good[3]": {
       "h": "3953ea2db873",
@@ -89,8 +89,8 @@
       "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "d1c1295e38d2",
-      "t": "Nous avons importé un projet de test depuis Todoist dans l’application Mac officielle Super Productivity 20.3.2. Dans Agent-Native Desktop 0.2.2439, nous avons essayé les deux importateurs et vérifié quels plugins étaient installés. Nous avons également utilisé les guides de l'application, les notes de version locale d'Agent-Native et les retours d'utilisateurs sur le magasin d'applications Linux, Bluesky, Lemmy et le Mac App Store."
+      "h": "f1517a68ec1c",
+      "t": "Nous avons importé un projet de test de six tâches et une sous-tâche depuis Todoist dans l’application Mac officielle Super Productivity 20.3.2. Dans Agent-Native Desktop 0.2.2439, nous avons essayé les deux importateurs et vérifié quels plugins étaient installés. La capture d’écran du minuteur est un recadrage de l’écran Today dans l’application web Super Productivity 20.4.0WB sous Linux (27 décembre 2026), où l’ouverture de Settings hors connexion a déclenché une erreur NG0750 sous le recadrage, si bien que le mode Focus et Schedule ne sont pas affichés. Nous avons également utilisé les guides de l’application, les notes de version locale d’Agent-Native et les retours d’utilisateurs sur le magasin d’applications Linux, Bluesky, Lemmy et le Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -141,8 +141,8 @@
       "t": "Importé dans l’application Mac officielle"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "8f4cd5173743",
-      "t": "Super Productivity a importé nos six tâches et une sous-tâche, y compris les dates d'échéance, une planification récurrente et une note."
+      "h": "e324d5925c81",
+      "t": "Nos tâches, notre sous-tâche, les dates d’échéance, la planification récurrente et la note ont été importées."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -225,8 +225,8 @@
       "t": "Super Productivity peut-elle me rappeler une tâche ?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "cae8c5b5a5bb",
-      "t": "**Oui, gratuitement, et quand vous le souhaitez.** Sur iPhone, les rappels configurés sur un autre appareil n’arrivent qu’à l’ouverture de l’application. Dans Todoist, un seul réglage couvre gratuitement toutes les tâches, mais il faut Pro pour définir un rappel différent pour chaque tâche."
+      "h": "426484cd1e4a",
+      "t": "**Oui, gratuitement, et quand vous le souhaitez.** Sur iPhone, les rappels configurés sur un autre appareil n’arrivent qu’après l’ouverture de l’application. Dans Todoist, un seul réglage couvre gratuitement chaque tâche, et un rappel distinct par tâche nécessite Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -487,10 +487,6 @@
     "rev:super-productivity:story:track-time.b[1].img[0].alt": {
       "h": "1363c0a1559b",
       "t": "Écran Today de Super Productivity dans l’application web : le minuteur tourne sur Sketch the garden layout, avec 1m passé sur une estimation de 30m, et Working today indique 1m dans l’en-tête"
-    },
-    "rev:super-productivity:story:track-time.credit[0]": {
-      "h": "702cd22f85b1",
-      "t": "Application web Super Productivity 20.4.0WB sur Linux, le 27 décembre 2026. Recadrage natif du haut de l’écran Today. L’ouverture de Settings hors ligne a déclenché une erreur NG0750 sous le recadrage, si bien que Focus mode et Schedule ne sont pas affichés."
     },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
