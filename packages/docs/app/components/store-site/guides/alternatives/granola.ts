@@ -148,7 +148,8 @@ export const granolaAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/granola/anarlog-summary.webp",
           alt: "The end of an Anarlog summary, with the transcript pasted in and a Next Steps line saying no owners or deadlines were mentioned",
-          caption: "With the default Llama 3.2 model, Next Steps can miss tasks completely.",
+          caption:
+            "With the default Llama 3.2 model, Next Steps can miss tasks completely.",
           width: 2000,
           height: 1250,
         },
