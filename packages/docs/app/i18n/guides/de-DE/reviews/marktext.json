@@ -45,12 +45,12 @@
       "t": "Funktionen"
     },
     "rev:marktext:tradeoff": {
-      "h": "aac119facfb1",
-      "t": "MarkText gibt dir Typoras Schreibweise kostenlos und **kann mehrere Ordner in einem Fenster öffnen**. Unser Mac akzeptierte Typora, blockierte aber den unsignierten MarkText-Download.\n\nMarkText verändert auch manchmal Text oder Abstände außerhalb des Teils, den du bearbeitet hast."
+      "h": "d41fe95dd194",
+      "t": "MarkText gibt dir Typoras Schreibweise kostenlos und **kann mehrere Ordner in einem Fenster öffnen**. macOS akzeptiert Typora, während der Mac-Download von MarkText unsigniert ist und standardmäßig blockiert wird.\n\nMarkText verändert auch manchmal Text oder Abstände außerhalb des Teils, den du bearbeitet hast."
     },
     "rev:marktext:takeaway": {
-      "h": "b62420080ab6",
-      "t": "**Probier MarkText für einfache Notizen, wenn du Typoras Schreibweise kostenlos willst.** Wenn du Typora bereits auf einem Mac nutzt, würden wir dabei bleiben.\n\nUnser Mac akzeptierte Typora, blockierte aber den unsignierten MarkText-Download. Wir nutzten Linux für die Bearbeitungsprüfungen.\n\n**Breite Tabellen können in beiden Apps beim Speichern Text verlieren.** Auf einem Mac verlor Typora außerdem zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften waren, als wir die Tabelle bearbeiteten und speicherten.\n\nDas Bearbeiten eines Absatzes darunter ließ die Zellen in Ruhe."
+      "h": "86cc0b92efaf",
+      "t": "**Probier MarkText für einfache Notizen, wenn du Typoras Schreibweise kostenlos willst.** Wenn du Typora bereits auf einem Mac nutzt, würden wir dabei bleiben.\n\nDer Mac-Download von MarkText ist unsigniert, daher blockiert macOS ihn standardmäßig. Wir haben das Bearbeiten unter Linux geprüft.\n\n**Breite Tabellen können in beiden Apps beim Speichern Text verlieren.** In Typora auf einem Mac kann das Bearbeiten einer Tabellenzeile mit mehr Zellen als Überschriften die zusätzlichen Zellen beim Speichern löschen. Das Bearbeiten eines Absatzes unterhalb der Tabelle ließ sie unberührt."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -73,16 +73,16 @@
       "t": "**Die App kostet nichts und wird wieder aktualisiert.** Nach mehr als vier Jahren ohne Veröffentlichung erscheinen seit Mai 2026 wieder neue Versionen. Typora kostet einmalig $14.99, zuzüglich Steuern."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "2e366df19122",
-      "t": "**Erstellen Sie eine Kopie, bevor Sie eine Tabelle mit einem | in einer Zelle bearbeiten.** Beim Speichern einer Datei gingen etwa 8.000 Wörter in 212 Zeilen verloren. Das Wechseln in die Quellansicht (Ctrl+E) vor dem Bearbeiten bewahrte den Text."
+      "h": "79ae40a212fe",
+      "t": "**Erstellen Sie eine Kopie, bevor Sie eine Tabelle mit einem | in einer Zelle bearbeiten.** Beim Speichern kann der Rest der betroffenen Zeilen gelöscht werden. Das vorherige Wechseln in die Quellansicht (Ctrl+E) hielt den Text intakt."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "c3f4f7621293",
-      "t": "**Unser Mac hat den Download blockiert.** Er ist unsigniert, daher müssen Sie ihn möglicherweise erst erlauben, bevor er sich öffnen lässt."
+      "h": "7a8318abf047",
+      "t": "**macOS blockiert den Download standardmäßig.** Er ist unsigniert, daher müssen Sie ihn erst erlauben, bevor er sich öffnen lässt."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "d3a4e210dac0",
-      "t": "**Eingefügte Tabellenzeilen und exportierte Bilder können brechen.** In eine Tabelle eingefügter tabulatorgetrennter Text ließ Zeilen zu einer einzigen Zelle zusammenfallen, und eine exportierte Webseite verlinkte auf ein Bild auf unserem eigenen Computer."
+      "h": "0894671145da",
+      "t": "**Eingefügte Tabellenzeilen und exportierte Bilder können brechen.** Tabulatorgetrennter Text kann in eine einzige Zelle zusammenfallen, und eine exportierte Webseite kann auf ein Bild auf Ihrem eigenen Computer verlinken, statt es einzubetten."
     },
     "rev:marktext:win.alt": {
       "h": "5b8c70b63fd4",
@@ -121,8 +121,8 @@
       "t": "Auf einem separaten Mac nutzten wir MarkText 0.24.0 mit Pandoc 3.15, um eine kurze Markdown-Datei zu exportieren. Wir prüften die Dokumentstruktur in der .docx-Datei auf Überschriftenformate, Absatztext und Listennummerierung. Das Layout in Word prüften wir nicht. In einem separaten Linux-Lauf mit MarkText 0.24.0 haben wir eine Tabellenzeile nach oben verschoben und wieder zurückgezogen, und das Ziehen von Spalten haben wir nicht getestet. Wir haben den Text der Linux-PDF geprüft. Für die Layoutprüfung haben wir MarkText 0.24.0 aus dem Quellcode gebaut, weil beim offiziellen Mac-Download kein Fenster geöffnet wurde. Wir haben 12 von 592 Seiten geprüft. Das Buch enthielt keine Bilder, Tabellen oder Code. Die Rechtschreibprüfung markierte keine unserer beiden falschen Schreibweisen, und wir konnten nicht herausfinden, warum; probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
     },
     "rev:marktext:method[6][0]": {
-      "h": "bd7ed6060681",
-      "t": "Den fehlenden Tabellentext haben wir selbst zweimal gesehen. Unsere Angaben zu verlorenen, nicht gespeicherten Änderungen in früheren Versionen stammen von Nutzern und Entwicklern. Alles Weitere stammt aus den Anleitungen und dem Code von MarkText, öffentlichen Fehlerberichten und Beiträgen auf Hacker News. Die gespeicherten Kopien haben wir im Dezember 2026 in Typora 1.14.18 auf einem Mac erneut geöffnet. In der kostenlosen Testversion von Typora haben wir vier kleine Dateien mit zusätzlichen Zellen in einer Tabelle ausprobiert. Beim Tippen in die Tabelle und Speichern wurden diese Zellen entfernt. Beim Bearbeiten eines Absatzes darunter blieben sie erhalten."
+      "h": "833937b28212",
+      "t": "Den fehlenden Tabellentext haben wir selbst zweimal gesehen (eine Datei verlor rund 8.000 Wörter über 212 Zeilen und eine andere verlor zwei Zeilen). MarkText verarbeitete unter Linux 8 der 18 öffentlichen Dateien sauber, während Typora auf einem Mac 7 von 18 schaffte. Unter Linux fielen zwei eingefügte Zeilen tabulatorgetrennten Texts in eine Zelle zusammen, und eine exportierte Webseite verlinkte auf einen lokalen Bildpfad. Unsere Angaben zu verlorenen, nicht gespeicherten Änderungen in früheren Versionen stammen von Nutzern und Entwicklern. Alles Weitere stammt aus den Anleitungen und dem Code von MarkText, öffentlichen Fehlerberichten und Beiträgen auf Hacker News. Die gespeicherten Kopien haben wir im Dezember 2026 in Typora 1.14.18 auf einem Mac erneut geöffnet. In der kostenlosen Testversion von Typora haben wir vier kleine Dateien mit zusätzlichen Zellen in einer Tabelle ausprobiert. Beim Tippen in die Tabelle und Speichern wurden diese Zellen entfernt. Beim Bearbeiten eines Absatzes darunter blieben sie erhalten."
     },
     "rev:marktext:compat.heading": {
       "h": "7d7a1bc30658",
@@ -153,12 +153,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "19a9fae66564",
-      "t": "8 von 18 Dateien unter Linux bestanden"
+      "h": "ce03194d808e",
+      "t": "Mehr als die Hälfte hatte ein Problem"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "23cb41491a55",
-      "t": "Es gibt nichts zu konvertieren, aber MarkText kann Text außerhalb des Teils verändern, den du bearbeitest. MarkText behandelte acht der 18 öffentlichen Dateien korrekt unter Linux. Typora behandelte sieben auf einem Mac."
+      "h": "27a385206d20",
+      "t": "Es gibt nichts zu konvertieren, aber MarkText kann Text außerhalb des Teils verändern, den du bearbeitest. Probier es zuerst an Kopien aus."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
@@ -213,8 +213,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "05afeccbba93",
-      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Unter Linux stimmte der exportierte Text Buchstabe für Buchstabe mit dem Buch überein. Auf einem Mac nutzten wir eine aus dem Quellcode erstellte Kopie. Die ersten acht und letzten vier Seiten seines 592-seitigen PDF hatten saubere Überschriften und Absätze, ohne abgeschnittenen Text.\n\nWählen Sie Typora, wenn Sie Seitenzahlen benötigen. Beide Editoren brauchen für Word-Dateien ein kostenloses Hilfsprogramm namens Pandoc. Aktivieren Sie in MarkText unter Preferences → Images & export die Option Enable Pandoc conversion und wählen Sie dann File → Convert with Pandoc → Word (.docx). Unsere Word-Datei behielt beide Überschriftenebenen, den Absatz und die drei Aufzählungspunkte bei. Den Word-Export in Typora haben wir nicht getestet."
+      "h": "551640a4aa8a",
+      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Wählen Sie Typora, wenn Sie Seitenzahlen benötigen.\n\nBeide Editoren brauchen für Word-Dateien ein kostenloses Hilfsprogramm namens Pandoc. Aktivieren Sie in MarkText unter Preferences → Images & export die Option Enable Pandoc conversion und wählen Sie dann File → Convert with Pandoc → Word (.docx). Den Word-Export in Typora haben wir nicht getestet."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -233,8 +233,8 @@
       "t": "Kann ich nicht gespeicherte Bearbeitungen verlieren, wenn ich MarkText schließe?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "673f14d59a15",
-      "t": "**Speichere alles, bevor du von 0.23 aktualisierst.** Versionen bis 0.23 konnten sich schließen, ohne dich zum Speichern aufzufordern, sodass nicht gespeicherter Text aus der alten Version in der neuen nicht von selbst zurückkommt.\n\nLeute haben berichtet, ganze Bearbeitungen so zu verlieren, eine Person zweimal, obwohl der Text meist beim nächsten Öffnen von MarkText zurückkam. Die Entwickler sagen, Version 0.24 frage jetzt vor dem Schließen.\n\nUnsere nicht gespeicherte Überschrift kam einmal nach einem erzwungenen Beenden zurück, aber Autospeichern ist aus, bis du es einschaltest, und Text aus der alten Version kann noch in einer Datei sitzen, die sie auf deinem Computer zurückließ.\n\nDas Ändern einer Zeile kann Leerzeilen und Abstände anderswo verändern. Das ist lästig, wenn du Dateien über Git teilst, wo jede Änderung aufgezeichnet wird.\n\n**Tabellen bergen ein größeres Risiko.** Eine Datei mit einem | innerhalb einer Zelle kann beim Speichern die Enden ihrer Zeilen verlieren: Eine verlor etwa 8,000 Wörter über 212 Zeilen, eine andere verlor zwei Zeilen.\n\nDer Text war schon weg, als sich die Datei öffnete, und das Speichern entfernte ihn für gut. Das vorherige Bearbeiten in der Quellansicht (Ctrl+E) bewahrte den Text."
+      "h": "a922cf4fae85",
+      "t": "**Speichere alles, bevor du von 0.23 aktualisierst.** Versionen bis 0.23 konnten sich schließen, ohne dich zum Speichern aufzufordern, sodass nicht gespeicherter Text aus der alten Version in der neuen nicht von selbst zurückkommt.\n\nLeute haben berichtet, ganze Bearbeitungen so zu verlieren, eine Person zweimal, obwohl der Text meist beim nächsten Öffnen von MarkText zurückkam. Die Entwickler sagen, Version 0.24 frage jetzt vor dem Schließen.\n\nAutospeichern ist aus, bis du es einschaltest. Eine nicht gespeicherte Bearbeitung kann ein erzwungenes Beenden überstehen, und Text aus einer älteren Version liegt womöglich noch in einer Datei, die sie auf deinem Computer hinterlassen hat.\n\nDas Ändern einer Zeile kann Leerzeilen und Abstände anderswo verändern. Das ist lästig, wenn du Dateien über Git teilst, wo jede Änderung aufgezeichnet wird.\n\n**Tabellen bergen ein größeres Risiko.** Eine Datei mit einem | innerhalb einer Zelle kann beim Speichern die Enden ihrer Zeilen verlieren. Der Text verschwindet beim Öffnen der Datei, und das Speichern entfernt ihn endgültig. Wechsle vor dem Bearbeiten in die Quellansicht (Ctrl+E), um den Text zu behalten."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -281,8 +281,8 @@
       "t": "Kann ich MarkText auf einem Mac öffnen?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "fb223d4d8dac",
-      "t": "Unser Mac blockierte den unsignierten Download. Wir konnten MarkText unter Linux verwenden und auf einem Mac mit einer aus dem Quellcode erstellten Kopie ein PDF exportieren."
+      "h": "fb19c63d46be",
+      "t": "Der offizielle Mac-Download ist unsigniert, daher blockiert macOS ihn standardmäßig. Sie müssen ihn in den macOS-Einstellungen erlauben oder aus dem Quellcode bauen."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",
@@ -361,8 +361,8 @@
       "t": "Beide formatieren deinen Text während der Eingabe. Manche Symbole bleiben sichtbar, andere erscheinen wieder, wenn du den entsprechenden Teil der Seite bearbeitest."
     },
     "rev:marktext:note:tables": {
-      "h": "68b226094914",
-      "t": "MarkText kann Text aus Tabellenzeilen verlieren, die breiter als ihre Überschriften sind. Als wir zwei Zeilen mit durch Tabulatoren getrenntem Text eingefügt haben, landete alles in einer Zelle."
+      "h": "8bba25f7daba",
+      "t": "MarkText kann Text aus Tabellenzeilen verlieren, die breiter als ihre Überschriften sind, und eingefügter tabulatorgetrennter Text kann in einer einzigen Zelle zusammenfallen."
     },
     "rev:marktext:note:export-word": {
       "h": "e7dc0856ed0e",

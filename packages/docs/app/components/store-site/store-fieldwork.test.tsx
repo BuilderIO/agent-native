@@ -878,8 +878,15 @@ it("uses the CapCut test for FilmCraft’s review and the four-editor test for F
   // oracle-change: The review takes the web edition’s grade from the CapCut test.
   expect(score.performanceNote).not.toContain(macApp);
   expect(score.performanceNote).not.toContain("Concat");
+  // oracle-change: Check the grade warning and the four editors in the separate Premiere trial.
+  expect(guideData("premiere-pro")?.trial?.runs.map((run) => run.app)).toEqual([
+    "Premiere Pro",
+    "Kdenlive",
+    "FilmCraft for Mac",
+    "Shotcut",
+  ]);
   expect(reviewReport(review).originalScores.performanceNote).toContain(
-    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+    "Premiere Pro’s speed grade isn’t directly comparable with the other editor’s.",
   );
 });
 

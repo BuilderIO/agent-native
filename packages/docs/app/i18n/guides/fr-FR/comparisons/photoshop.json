@@ -461,8 +461,8 @@
       "t": "pour modifier des images dans un navigateur sans rien installer"
     },
     "orig:photoshop:perf.summary": {
-      "h": "3bdb71032895",
-      "t": "**Photoshop est le plus rapide avec les gros fichiers sur un Mac.** Compositor s’en rapproche et en exporte un tout aussi vite. PhotoCraft et GIMP vous font attendre plus longtemps."
+      "h": "60c8c66a3f67",
+      "t": "**Photoshop a été le plus rapide avec notre gros PSD sur un Mac.** Compositor s’en rapproche et l’exporte tout aussi vite. PhotoCraft et GIMP vous font attendre plus longtemps."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

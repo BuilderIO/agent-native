@@ -109,8 +109,8 @@
       "t": "Pitch 談匯入"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft 是一款免費編輯器，可用來編輯現有的 PowerPoint 簡報。Get 安裝的版本**無法使用您電腦上的字型**，因此請仔細檢查公司範本。"
+      "h": "31b60f33d162",
+      "t": "DeckCraft 是一款免費編輯器，可用來編輯現有的 PowerPoint 簡報。您在此安裝的版本**無法使用您電腦上的字型**，因此請仔細檢查公司範本。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "預期結果"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19 個中有 12 個通過"
+      "h": "7a6dbcbc7cd8",
+      "t": "超過一半通過"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "需要 Pitch 付費方案"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "19 個 PowerPoint 檔案中，**有 12 個在 DeckCraft 中以及回到 PowerPoint 後顯示正常**，我們的修改也保留了。Pitch 僅在付費方案中支援匯出 PowerPoint（免費方案匯出帶 Pitch 標誌的 PDF），我們沒有試過其匯出檔。"
+      "h": "145d96313c61",
+      "t": "我們嘗試的 PowerPoint 檔案中，超過一半**在 DeckCraft 中以及回到 PowerPoint 後都顯示正常**，我們的修改也完整保留。Pitch 僅在付費方案中支援匯出 PowerPoint（免費方案匯出帶 Pitch 標誌的 PDF），我們還沒有試過。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**需要即時共同編輯，或查看客戶看過哪些投影片時，請繼續使用 Pitch。**詳細追蹤功能需 Team 或更高方案；DeckCraft 不會追蹤瀏覽次數，而我們也無法確認 Open Slide 是否支援這項功能。\n\n**想免費編輯並傳送 PowerPoint 檔案，請選擇 DeckCraft**；若要用程式設計代理草擬新簡報並發布到自己的網站，請選擇 **Open Slide**。\n\n如果你最在意費用，可以先試用 Pitch 免費方案。"
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "DeckCraft 圖片展示的是 Mac 應用程式，而 Get 安裝的是網頁編輯器。Open Slide 圖片展示的是我們的 Agent-Native 版本。\n\n我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性評為零分。\n\n我們將一份公開的 NASA PowerPoint 簡報匯入 Pitch for Mac 2.158.0，查看了封面和一張照片投影片。我們沒有測試 Pitch 自己匯出的檔案。Pitch 可以匯出 PowerPoint 檔案。我們在 Open Slide 2.6.0 的原始碼中找不到 PowerPoint 匯入功能。Open Slide 的其他功能資訊來自其文件和 2.6.0 版原始碼。Pitch 的功能、限制和價格資訊來自其說明中心和價格頁面。我們沒有評估 AI 代理在任何一款應用程式中製作的投影片。DeckCraft 的功能資訊來自 0.20.0 版文件與程式碼，以及一項尚未完成、將加入即時編輯功能的變更。我們使用 19 個公開的 PowerPoint 檔案測試網頁版，作為 PowerPoint 指南的一部分：12 個通過測試，我們在 DeckCraft 網頁版和 PowerPoint 中查看了範例投影片。我們尚未測試從 Pitch 匯出的簡報。\n\n我們引用了 Hacker News、GitHub、Figma Forum 和 How-To Geek 的留言。錯誤回報和支援請求不列入評等。"
+      "h": "010dc0086332",
+      "t": "DeckCraft 圖片展示的是 Mac 應用程式，而 Agent-Native 安裝的是網頁編輯器。Open Slide 圖片展示的是我們的 Agent-Native 版本。\n\n我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性評為零分。\n\n我們將一份公開的 NASA PowerPoint 簡報匯入 Pitch for Mac 2.158.0，查看了封面和一張照片投影片。我們沒有測試 Pitch 自己匯出的檔案。Pitch 可以匯出 PowerPoint 檔案。我們在 Open Slide 2.6.0 的原始碼中找不到 PowerPoint 匯入功能。Open Slide 的其他功能資訊來自其文件和 2.6.0 版原始碼。Pitch 的功能、限制和價格資訊來自其說明中心和價格頁面。我們沒有評估 AI 代理在任何一款應用程式中製作的投影片。DeckCraft 的功能資訊來自 0.20.0 版文件與程式碼，以及一項尚未完成、將加入即時編輯功能的變更。我們使用 19 個公開的 PowerPoint 檔案測試網頁版，作為 PowerPoint 指南的一部分：19 個中有 12 個通過測試，我們在 DeckCraft 網頁版和 PowerPoint 中查看了範例投影片。我們尚未測試從 Pitch 匯出的簡報。\n\n我們引用了 Hacker News、GitHub、Figma Forum 和 How-To Geek 的留言。錯誤回報和支援請求不列入評等。"
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",

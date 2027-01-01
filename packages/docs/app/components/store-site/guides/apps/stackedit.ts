@@ -57,7 +57,7 @@ export const stackedit: AppGuide = {
         {
           app: "Markdown files",
           cells: [
-            { status: "partial", text: "11 of 20 passed" },
+            { status: "partial", text: "About half came through cleanly" },
             "A pass needed the same edit to survive export and reopening, and the saved copy to look at least as good in Typora as the original.",
           ],
         },
@@ -78,7 +78,7 @@ export const stackedit: AppGuide = {
         {
           app: "Formulas, Mermaid and special marks",
           cells: [
-            { status: "partial", text: "Several faults in test files" },
+            { status: "partial", text: "Some elements can break" },
             "**Mermaid diagrams can come out as plain code**, a formula can be replaced by an error message, and a GitHub note box can show its raw marker. (c) can become © and two dots can become three. Some HTML links can look like plain text, and a button example can go missing.",
           ],
         },
@@ -99,10 +99,10 @@ export const stackedit: AppGuide = {
   },
   method: [
     [
-      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. Three exports repeated in a visible browser window matched the scripted copies byte for byte. StackEdit’s grade covers 20 public files from open-source projects. This isn’t the same set we used for MarkText, Zettlr and Typora. Their counts come from 18 of these files, without the two we added later. The two replaced Chinese and Arabic translations of another file, an introduction to Vue, and were chosen without knowing any results. One of the 20 is only a short footnote sample. A file passed if StackEdit’s reading view showed it correctly, the saved copy had our edit and no other change to what the page says or shows, and that copy looked as good in Typora 1.14.18 as the original does there. In StackEdit, we counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. Two different AI models judged pictures of every file. Where they disagreed, a third model or our written rules decided. For most files, the models also compared the saved text with the original. For two very long files, our records don’t include an AI reading of StackEdit’s own view or a full text check. For the saved copies in Typora, two models saw pictures of five places and no text files, and both failed because StackEdit cut them off after 250,000 characters. We handled the two added files differently. We changed one word in each, while the other 18 got extra words in a heading. For those two, we blocked the network once StackEdit had loaded, so pictures from the web couldn’t appear there. In Typora the network wasn’t blocked, so we opened viewing copies of both the original and saved file with picture addresses replaced the same way. For those two files, the two models that compared the saved copies with the originals in Typora came from the same company. They had all the pictures and the text of both versions. We settled some details of our grading rules after seeing early results. Problems Typora shares were missed on the first pass, so we checked the files again. For Typora’s count, we used only the 18 older files, with a heading change saved and reopened in Typora 1.14.18’s free trial.",
+      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. Three exports repeated in a visible browser window matched the scripted copies byte for byte. StackEdit’s grade covers 20 public files from open-source projects (11 of 20 passed). This isn’t the same set we used for MarkText, Zettlr and Typora. Their counts come from 18 of these files, without the two we added later. The two replaced Chinese and Arabic translations of another file, an introduction to Vue, and were chosen without knowing any results. One of the 20 is only a short footnote sample. A file passed if StackEdit’s reading view showed it correctly, the saved copy had our edit and no other change to what the page says or shows, and that copy looked as good in Typora 1.14.18 as the original does there. In StackEdit, we counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. Two different AI models judged pictures of every file. Where they disagreed, a third model or our written rules decided. For most files, the models also compared the saved text with the original. For two very long files, our records don’t include an AI reading of StackEdit’s own view or a full text check. For the saved copies in Typora, two models saw pictures of five places and no text files, and both failed because StackEdit cut them off after 250,000 characters. We handled the two added files differently. We changed one word in each, while the other 18 got extra words in a heading. For those two, we blocked the network once StackEdit had loaded, so pictures from the web couldn’t appear there. In Typora the network wasn’t blocked, so we opened viewing copies of both the original and saved file with picture addresses replaced the same way. For those two files, the two models that compared the saved copies with the originals in Typora came from the same company. They had all the pictures and the text of both versions. We settled some details of our grading rules after seeing early results. Problems Typora shares were missed on the first pass, so we checked the files again. For Typora’s count, we used only the 18 older files, with a heading change saved and reopened in Typora 1.14.18’s free trial.",
     ],
     [
-      "On December 23 we checked two of the 18 older files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
+      "On December 23 we checked two of the 18 older files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. Writing a Mermaid diagram directly in StackEdit rendered it in the preview, while all four Mermaid diagrams in one imported file appeared as raw code. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
     ],
   ],
   takeaway:
@@ -160,12 +160,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "This Mermaid diagram appeared in the preview when we wrote its code directly in StackEdit.",
+            "A Mermaid diagram written directly in StackEdit renders in the preview.",
           ],
         },
         {
           text: [
-            "Importing an existing file gave a different result. All four Mermaid diagrams in it appeared as code.",
+            "Diagrams in a file you import may show up as code. Paste the code into StackEdit instead.",
           ],
         },
       ],

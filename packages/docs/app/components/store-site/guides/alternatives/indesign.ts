@@ -6,9 +6,9 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "An old InDesign file can give up its words. What happens to **the layout**?",
+  lead: "You can open some old InDesign files without paying for InDesign. How much of **the layout** survives?",
   quickTake:
-    "**Scribus** is the pick for a new print job.\nTry **DesignCraft** to rescue text from an old layout.\nStick with **InDesign** when the client expects an editable .indd file.",
+    "Choose **Scribus** for a new print job.\nTry **DesignCraft** on a copy of an old .indd file and check for missing text.\nKeep **InDesign** if a client needs an editable .indd file back.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {
@@ -110,7 +110,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**Reuse a layout across a book.** Scribus supports parent pages, text styles, linked frames, tables with merged cells and a table of contents.",
         ],
         bad: [
-          "**Scribus needs an IDML copy.** Only one layout opened cleanly. The rest had wrong fonts, red shapes or an empty page.",
+          "**Export IDML first.** Scribus can’t open .indd files. Almost every IDML layout we tried needed repairs or opened empty. We saw wrong fonts and shapes that turned red.",
           "**You can’t send a layout back to InDesign.** It saves only its own .sla format and can’t export IDML, so skip it when a client needs an editable InDesign file.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork, so comments go through a PDF.",
         ],
@@ -185,14 +185,14 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. On a Mac, DesignCraft opened both a text template and a brochure with pictures. Check the fonts before printing. It replaced two in the template and six in the brochure.",
+          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. Check the fonts before printing. DesignCraft’s web edition substituted fonts in both the text template and the illustrated brochure we opened.",
         good: [
-          "**You may be able to recover an old .indd layout without renewing InDesign.** We edited a headline in a flyer on Linux and reopened the DesignCraft copy with the change intact.",
-          "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
+          "**You may be able to reuse an old .indd file** without renewing InDesign. On Linux, our headline edit survived in a DesignCraft copy, but the flyer’s text overflowed with substitute fonts.",
+          "**Link text frames** so a late edit can flow into the next column without cutting and pasting.",
           "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft also supports editable PowerPoint slides.",
         ],
         bad: [
-          "**Install the original fonts first.** Missing fonts cost us three headings in a leaflet.",
+          "**Install the original fonts first.** We lost headings in a leaflet when fonts were missing.",
           "**It’s still pre-alpha software.** Its makers warn that some installed fonts may not show up and that Windows and Linux have had little testing.",
           "**DesignCraft can only send IDML back to InDesign.** Most layouts changed on the way back, sometimes losing entire front pages.",
         ],
@@ -222,7 +222,7 @@ export const indesignAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my InDesign layout look the same in DesignCraft?",
-            a: "**Most pages in our booklet looked different even with the original fonts**, and three frames cut off text. DesignCraft also drops endnotes without warning.",
+            a: "**Check the text even with the original fonts installed.** In our command-line test, most pages of a booklet looked different and some frames cut off text. DesignCraft also drops endnotes without warning.",
             sources: [
               [
                 "The report about missing endnotes",
@@ -242,7 +242,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "**DesignCraft can open some InDesign files on Linux. You may need to replace fonts and fix the layout.** On the one .indd flyer we tried, four fonts were missing and some text spilled out of its frames. We could still edit the headline and save a DesignCraft copy.",
+            a: "DesignCraft opened our .indd flyer on Linux and saved the edited headline in its own format. **Check for overflow** before you reuse a layout. We had missing fonts and text spilled out of its frames. You may need to replace fonts and repair the layout.",
             sources: [
               [
                 "DesignCraft’s project page",
@@ -284,33 +284,36 @@ export const indesignAlternatives: AlternativesGuide = {
           cells: [
             {
               status: "partial",
-              text: "Opened two files on Mac and one on Linux",
+              text: "Opened our samples in the web and Linux editions",
             },
             {
               status: "partial",
-              text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",
+              text: "Most changed on the way back to InDesign.",
             },
             {
               status: "partial",
-              text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
+              text: "IDML only. No layout we tried with linked pictures came back intact, though the pictures weren’t always the cause.",
             },
-            "All four .indd files opened with the command-line tool lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
+            "Every .indd file we tried with the command-line tool lost text. Even with the original fonts installed, our booklet had **cut-off text**.",
           ],
         },
         {
           app: "Scribus",
           cells: [
             { status: "missing", text: "Cannot open .indd" },
-            { status: "partial", text: "1 of 20 opened without mistakes" },
+            {
+              status: "partial",
+              text: "Almost all needed repairs or opened empty",
+            },
             { status: "missing", text: "Only its own .sla format" },
-            "Of 20 IDML layouts, **19 needed repairs or opened empty**. Fifteen used the wrong fonts despite having them installed, four turned shapes red and one opened empty.",
+            "Scribus often used **the wrong fonts** even when the right ones were installed. Some shapes turned red and one layout opened empty.",
           ],
         },
       ],
       caption:
-        "DesignCraft counts layouts edited and reopened in InDesign; Scribus counts opening only, since it can’t save IDML.",
+        "We checked DesignCraft layouts after editing and reopening them in InDesign. For Scribus we checked only the import because it can’t export IDML.",
     },
-    body: "**Returned IDML files lost front pages, moved frames and changed line breaks**, and some text lost italics or paragraph spacing. One exported file crashed InDesign on reopening, and three shifted color after losing their color profiles.\n\nChoosing the pictures’ folder in DesignCraft’s Links panel brought back missing images by embedding them, though EPS artwork stayed missing. Even with original fonts installed, frames cut off text, and DesignCraft drops endnotes without warning.",
+    body: "Some IDML files we sent back from DesignCraft **lost front pages**. Frames moved, line breaks changed and some text lost italics or paragraph spacing. One file crashed InDesign both times we opened it. Some layouts shifted color and lost their color profiles. We couldn’t tell whether losing the profiles caused the shift.\n\nChoosing the pictures’ folder in DesignCraft’s Links panel brought back missing images by embedding them, though EPS artwork stayed missing. Even with original fonts installed, frames cut off text, and DesignCraft drops endnotes without warning.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",

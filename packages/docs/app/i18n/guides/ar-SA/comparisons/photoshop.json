@@ -461,8 +461,8 @@
       "t": "للتعديل في المتصفح دون تثبيت أي شيء"
     },
     "orig:photoshop:perf.summary": {
-      "h": "3bdb71032895",
-      "t": "**Photoshop هو الأسرع مع الملفات الكبيرة على Mac.** يقترب Compositor ويصدّر ملفًا بالسرعة نفسها. ويجعلك PhotoCraft وGIMP تنتظر أطول."
+      "h": "60c8c66a3f67",
+      "t": "**كان Photoshop الأسرع مع ملف PSD الكبير لدينا على Mac.** يقترب منه Compositor ويصدّره بالسرعة نفسها. أما PhotoCraft وGIMP فيجعلانك تنتظر أطول."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

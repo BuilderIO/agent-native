@@ -289,8 +289,9 @@ describe("docs agent web generation", () => {
       const review = byPath.get(
         "/apps/reviews/" + app.toLowerCase() + "/",
       )?.markdown;
+      // oracle-change: The guide shows the grade and says “most” or “about half”. The review keeps the exact count.
       expect(byPath.get("/apps/alternatives/photoshop/")?.markdown).toContain(
-        passed + " of " + total + " templates",
+        grade,
       );
       expect(review).toContain(passed + " of " + total);
       expect(review).toContain(

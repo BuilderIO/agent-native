@@ -113,8 +113,8 @@
       "t": "AFFiNE に Apple Notes を取り込めますか？"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**どのメモも、双方向で元のまま通過したものはありませんでした。** Mac では、メモを 1 件ずつ Markdown として保存できます。\n\n1 つのケースでは、AFFiNE はドキュメントをまったく作成しませんでした。"
+      "h": "e3869f14be42",
+      "t": "**きれいに移行できるとは考えないでください。** 試したメモはいずれも完全な形では移行できず、AFFiNE は 1 件を完全に取りこぼしました。Mac の Apple Notes からメモを 1 件ずつ書き出せるため、元のメモは残しておいてください。"
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "Apple Notes を持っていけますか？"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**移行したコピーでは、テキスト、リスト、または画像が失われました。** Apple Notes の元ファイルはそのまま残ります。"
+      "h": "887da5f81542",
+      "t": "**書き出したコピーでは、書式、リスト、画像が失われることがあります。** Apple Notes 内の元のメモには手が加えられません。"
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "1件ずつ"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "20件中0件が合格"
+      "h": "b7362c9fb2aa",
+      "t": "完全な形で移行できたものなし"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "テストした 20 件のメモはどれも完全な形では移行できず、**AFFiNE では 1 件のメモがドキュメントとして作成されませんでした**。"
+      "h": "f72f2d3f8f8c",
+      "t": "**きれいに移行できるとは考えないでください。** 試したメモはいずれも完全な形では移行できず、AFFiNE は 1 件を完全に取りこぼしました。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

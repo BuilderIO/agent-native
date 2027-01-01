@@ -43,7 +43,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**Replace All stops partway in a very large file.** On a file with 5,881 matches, Typora changed 5,001 and left 880, three times in a row, and a second try changed nothing. Zettlr changed all 5,881 in one go.",
+        "**Replace All can stop partway in a very large file.** On a book-length file with thousands of matches, Typora stopped after 5,001 replacements and left the rest untouched, while Zettlr replaced all of them in one go.",
       ],
       quotes: [
         {
@@ -111,7 +111,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back; editing in source view (Ctrl+E) first kept the text.",
           "**An exported web page can link to a picture on your own computer.** Anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
-          "**Our Mac blocked the MarkText download.** It’s unsigned, so you may have to allow it before it opens.",
+          "**macOS blocks the MarkText download by default.** It’s unsigned, so you have to allow it before it opens.",
         ],
         quotes: [
           {

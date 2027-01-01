@@ -1393,9 +1393,8 @@ it("names the version we timed in the reader’s language", async () => {
       </AgentNativeI18nProvider>,
     ),
   );
-  expect(html).toContain(
-    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
-  );
+  // oracle-change: Same version, said in plainer words.
+  expect(html).toContain("Die Zeiten für Compositor gelten für 1.9.5.");
 });
 
 it("shows the alternatives first and the original app last", async () => {

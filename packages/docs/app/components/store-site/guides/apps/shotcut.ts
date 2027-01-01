@@ -43,6 +43,8 @@ export const shotcut: AppGuide = {
     clipSlide(shotcutVertical),
     { ...clipSlide(shotcutTracking), credit: works.dingleSurfer },
   ],
+  gradeNote:
+    "Don’t compare the speed grades directly. The two editors earned them in different tests.",
   verdict: {
     intro:
       "Moving to **Shotcut** mid-project means rebuilding your edit. It can’t open a Premiere Pro timeline.",
@@ -53,7 +55,7 @@ export const shotcut: AppGuide = {
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either.",
-      "**Close your project before you quit.** Shotcut crashed whenever we quit with a project open. Our saved work stayed intact.",
+      "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -66,10 +68,9 @@ export const shotcut: AppGuide = {
   tradeoff:
     "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing, can’t cut a person out without a green screen and has no color curves yet.",
   notes: {
-    prproj:
-      "None of the three Premiere Pro projects we tried on Linux opened in Shotcut, which has no way to import them.",
+    prproj: "Shotcut can’t import Premiere projects.",
     exchange:
-      "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
+      "Shotcut can export a list of cuts as an EDL. For an edit in EDL, OpenTimelineIO or Final Cut Pro XML, plan to rebuild it from the footage.",
     captions:
       "Premiere Pro transcribed speech, with some corrections needed. Shotcut makes captions after you download a speech model in the app.",
     steady: "Shotcut’s Stabilize filter steadied a shaky clip.",
@@ -86,21 +87,21 @@ export const shotcut: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Your footage and finished videos come with you, but your edits don’t.** None of the projects or timelines we tried opened as an edit.",
+        "**Your footage and finished videos come with you, but your edits don’t.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Premiere Pro project",
           cells: [
             { status: "missing", text: "Not supported on Linux" },
-            "Shotcut has no way to import them, and none of the three sample projects we tried opened.",
+            "Shotcut can’t import Premiere projects.",
           ],
         },
         {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
           cells: [
             { status: "missing", text: "None opened as an edit" },
-            "None of ours opened as an edit when we tried one of each. EDL and OpenTimelineIO import are planned, so for now **only footage and finished videos carry over**.",
+            "EDL and OpenTimelineIO import are planned, so for now **only footage and finished videos carry over**.",
           ],
         },
         {
@@ -185,9 +186,7 @@ export const shotcut: AppGuide = {
       heading: "Can Shotcut handle a multitrack film from edit to export?",
       blocks: [
         {
-          text: [
-            "Titles, dissolves, color and music all fit on one timeline. **Our five-minute film took about four times as long to export as in Final Cut Pro** on the same Mac.",
-          ],
+          text: ["Titles, dissolves, color and music all fit on one timeline."],
         },
         {
           text: [
@@ -196,7 +195,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Shotcut crashed whenever we quit with a project open.** Closing the project first prevented the crash. Our saved work stayed intact.",
+            "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
           ],
         },
         {
@@ -360,19 +359,19 @@ export const shotcut: AppGuide = {
     ],
     [
       "What kind of computer does Shotcut need?",
-      "**For HD video, at least 8 GB of memory and four processor cores.** For 4K it’s 16 GB and eight cores.\n\nShotcut runs on Windows 10 or 11, macOS 12 or later, and most recent versions of Linux. If your Mac is stuck on macOS 11, get version 24.11.17 instead.",
+      "**For HD video, at least 8 GB of memory and four processor cores.** For 4K it’s 16 GB and eight cores.\n\nShotcut runs on Windows 10 or 11, macOS 12 or later, and most recent versions of Linux. If your Mac is stuck on macOS 11, get Shotcut 24.11.17 instead.",
       "Shotcut’s system requirements",
       "https://www.shotcut.org/FAQ/",
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. Click an angle during playback to cut to it. Both cuts we made on a Mac carried over to the exported MP4.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. Click an angle during playback to cut to it.\n\nWhen you move an edit between Premiere and Kdenlive, check the titles, fades and framing. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "**For simple videos, yes**, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself. A five-minute film took about four times as long to export in Shotcut on our Mac.\n\nThe one Final Cut Pro XML file we tried didn’t open as an edit.",
+      "**For simple videos, yes**, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself.\n\nExports take much longer than in Final Cut Pro. Shotcut can’t import an FCPXML timeline.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],

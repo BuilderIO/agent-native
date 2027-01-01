@@ -109,8 +109,8 @@
       "t": "取り込みに関する Pitch"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraftは、既存のPowerPoint資料を編集できる無料エディターです。Getからインストールできるバージョンは**お使いのパソコンのフォントを使えない**ため、会社のテンプレートはよく確認してください。"
+      "h": "31b60f33d162",
+      "t": "DeckCraft は、既存の PowerPoint 資料を編集できる無料エディターです。ここでインストールするバージョンは**お使いのパソコンのフォントを使えない**ため、会社のテンプレートはよく確認してください。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "期待できること"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19件のうち12件が合格"
+      "h": "7a6dbcbc7cd8",
+      "t": "半数以上が合格"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "Pitch の有料プランが必要"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "19 個の PowerPoint ファイルのうち **12 個は DeckCraft でも PowerPoint に戻しても正しく表示され**、編集も保たれました。Pitch の PowerPoint 書き出しは有料プランのみで（無料プランは Pitch ロゴ入りの PDF）、書き出したファイルは試していません。"
+      "h": "145d96313c61",
+      "t": "試した PowerPoint ファイルの半数以上が **DeckCraft でも PowerPoint に戻しても正しく表示され**、編集も保たれました。Pitch の PowerPoint 書き出しは有料プランのみで（無料プランは Pitch ロゴ入りの PDF）、書き出したファイルは試していません。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**ライブ編集を行いたい場合や、クライアントがどのスライドを見たか確認したい場合は、Pitchを使い続けましょう。** 詳細な追跡にはTeam以上のプランが必要です。DeckCraftは閲覧を追跡せず、Open Slideについても追跡するか確認できませんでした。\n\n**PowerPointファイルを無料で編集して送るならDeckCraft**、または**コーディングエージェントで新しいデッキを下書きし、自分のサイトで公開するならOpen Slide**を選びましょう。\n\n費用を最優先する場合は、まずPitchの無料プランを試してみてください。"
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "DeckCraft の画像は Mac アプリを示していますが、Get を選ぶとウェブエディターがインストールされます。Open Slide の画像は Agent-Native 版です。\n\nOpen Slide には PowerPoint ファイルをインポートする方法が見つからなかったため、「互換性」は0点としました。\n\n公開されている NASA の PowerPoint 資料を Pitch for Mac 2.158.0 にインポートし、表紙と写真のあるスライド1枚を確認しました。Pitch から書き出したファイルは試していません。Pitch では PowerPoint ファイルを書き出せます。Open Slide の 2.6.0 のソースコードには、PowerPoint のインポート機能が見つかりませんでした。Open Slide のその他の機能は、ドキュメントと 2.6.0 のソースコードに基づいています。Pitch の機能、制限、料金は、ヘルプセンターと料金ページに基づいています。これらのアプリのいずれについても、AI エージェントが作成したスライドの評価はしていません。DeckCraft の機能は、ドキュメントとバージョン 0.20.0 のコードに加え、ライブ編集を追加する未完成の変更に基づいています。ウェブ版を使い、PowerPoint ガイド用に公開されている PowerPoint ファイル19個をテストしました。12個が合格し、サンプルのスライドを DeckCraft のウェブ版と PowerPoint の両方で確認しました。Pitch から書き出した資料は試していません。\n\nHacker News、GitHub、Figma Forum、How-To Geek のコメントを引用しています。バグ報告とサポート依頼は評価に含めていません。"
+      "h": "010dc0086332",
+      "t": "DeckCraft の画像は Mac アプリを示していますが、Agent-Native はウェブエディターをインストールします。Open Slide の画像は Agent-Native 版です。\n\nOpen Slide には PowerPoint ファイルをインポートする方法が見つからなかったため、「互換性」は 0 点としました。\n\n公開されている NASA の PowerPoint 資料を Pitch for Mac 2.158.0 にインポートし、表紙と写真のあるスライド 1 枚を確認しました。Pitch から書き出したファイルは試していません。Pitch では PowerPoint ファイルを書き出せます。Open Slide の 2.6.0 のソースコードには、PowerPoint のインポート機能が見つかりませんでした。Open Slide のその他の機能は、ドキュメントと 2.6.0 のソースコードに基づいています。Pitch の機能、制限、料金は、ヘルプセンターと料金ページに基づいています。これらのアプリのいずれについても、AI エージェントが作成したスライドの評価はしていません。DeckCraft の機能は、ドキュメントとバージョン 0.20.0 のコードに加え、ライブ編集を追加する未完成の変更に基づいています。ウェブ版を使い、PowerPoint ガイド用に公開されている PowerPoint ファイル 19 個をテストしました。19 個中 12 個が合格し、サンプルのスライドを DeckCraft のウェブ版と PowerPoint の両方で確認しました。Pitch から書き出した資料は試していません。\n\nHacker News、GitHub、Figma Forum、How-To Geek のコメントを引用しています。バグ報告とサポート依頼は評価に含めていません。"
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
