@@ -374,6 +374,17 @@ it.each(galleries)(
     expect(
       screen.getByRole("link", { name: second.alt }).getAttribute("href"),
     ).toBe(second.screenshot);
+    if (detail.action) {
+      expect(missingFiles([detail.action.screenshot])).toEqual([]);
+      const action = screen.getByRole("button", { name: detail.action.alt });
+      fireEvent.click(action);
+      expect(action.getAttribute("aria-pressed")).toBe("true");
+      expect(
+        screen
+          .getByRole("link", { name: detail.action.alt })
+          .getAttribute("href"),
+      ).toBe(detail.action.screenshot);
+    }
     fireEvent.click(primary);
     expect(primary.getAttribute("aria-pressed")).toBe("true");
     expect(

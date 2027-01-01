@@ -337,10 +337,14 @@ const koKR = {
           "Smooth brush가 없는 PhotoCraft에서는 같은 검은 장식 곡선이 마우스 위치가 이어지는 지점에 모서리를 보입니다.",
       },
       "photocraft-turbo": {
-        task: "큰 이미지 크기 조절하기",
+        task: "PSD 열기, PNG 내보내기, 이미지 크기 조절 속도 향상",
         workflow:
-          "레이어가 있는 PSD를 열고 PNG를 내보낸 다음 쌍입방 보간법으로 이미지 크기를 조절하세요. Turbo에서도 조작 방법은 같습니다. 이 테스트의 반복 무늬는 Turbo에 유리하며 결과는 이미지에 따라 달라집니다.",
-        alt: "Chrome에서 4,400만 화소 테스트 패턴으로 8회 측정한 총 소요 시간의 중앙값은 기본 PhotoCraft에서 6.00초, Turbo에서 1.76초였습니다.",
+          "레이어가 있는 PSD 열기, 레이어 합성, PNG 내보내기, 쌍입방 방식의 크기 조절이 빨라집니다. 그래프는 다른 이미지로 측정했습니다. Turbo는 동일한 픽셀 행을 재사용하므로 일반 사진보다 반복 무늬에서 효과가 더 큽니다.",
+        alt: "Chrome에서 4,400만 화소 사진 크기 조절에 PhotoCraft는 2.29초, Turbo는 1.06초가 걸렸습니다.",
+        detailAlt:
+          "반복 무늬 이미지에서 PhotoCraft와 Turbo의 소요 시간은 각각 PSD 열기 1.75초와 0.73초, PNG 내보내기 2.04초와 0.53초, 크기 조절 2.22초와 0.51초입니다.",
+        actionAlt:
+          "이미지 크기에서 비율을 고정하고 3,840 × 2,880픽셀과 쌍입방을 선택한 모습입니다.",
       },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
@@ -1222,7 +1226,7 @@ const koKR = {
       "photocraft-keep-the-warp":
         "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
       "photocraft-turbo":
-        "레이어가 있는 PSD 열기, PNG 내보내기, 대용량 이미지 크기 조절을 더 빠르게 처리합니다.",
+        "레이어가 있는 PSD 열기, 레이어 합성, PNG 내보내기, 쌍입방 방식의 크기 조절이 빨라집니다.",
       "photocraft-check-fringes":
         "오려낸 이미지 주변의 밝거나 어두운 테두리를 찾고 Select and Mask에서 하나씩 이동하세요.",
       "photocraft-smooth-brush":

@@ -2017,6 +2017,7 @@ export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
+  "photocraft-turbo": "9e4b63761e",
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
   "chrome-devtools-responsive-bar": "680acde239",

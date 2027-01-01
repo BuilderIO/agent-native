@@ -347,10 +347,14 @@ const ptBR = {
           "No PhotoCraft sem o Smooth brush, o mesmo floreio preto mostra cantos onde as posições do mouse se encontram.",
       },
       "photocraft-turbo": {
-        task: "Redimensionar uma imagem grande",
+        task: "Abra PSDs, exporte PNGs e redimensione imagens mais rápido",
         workflow:
-          "Abra um PSD com camadas, exporte um PNG e redimensione a imagem com interpolação bicúbica. O Turbo usa os mesmos controles. O padrão repetitivo do teste favorece o Turbo. Os resultados variam conforme a imagem.",
-        alt: "Em oito testes no Chrome com um padrão de 44 MP, a mediana do tempo total foi de 6,00 segundos no PhotoCraft e 1,76 segundo com o Turbo.",
+          "Acelere a abertura de PSDs, a composição de camadas, a exportação de PNGs e o redimensionamento bicúbico. O gráfico usa outra imagem. O Turbo reaproveita linhas de pixels idênticas, por isso padrões repetidos ganham mais velocidade do que a maioria das fotos.",
+        alt: "Foto de 44 MP redimensionada no Chrome em 2,29 s no PhotoCraft e 1,06 s com o Turbo.",
+        detailAlt:
+          "Padrão repetido, PhotoCraft e Turbo em segundos. Abrir PSD 1,75 e 0,73, exportar PNG 2,04 e 0,53, redimensionar 2,22 e 0,51.",
+        actionAlt:
+          "Bicúbica selecionada em Tamanho da imagem, com proporções vinculadas em 3.840 × 2.880 pixels.",
       },
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
@@ -1238,7 +1242,7 @@ const ptBR = {
       "photocraft-keep-the-warp":
         "Mantenha uma distorção de 4 × 2, 2 × 4 ou 4 × 4 ao usar Replace Contents em um objeto inteligente.",
       "photocraft-turbo":
-        "Abra PSDs com camadas, exporte PNGs e redimensione imagens grandes mais rápido.",
+        "Acelere a abertura de PSDs, a composição de camadas, a exportação de PNGs e o redimensionamento bicúbico.",
       "photocraft-check-fringes":
         "Encontre halos claros ou escuros em volta de um recorte e vá para cada um no Select and Mask.",
       "photocraft-smooth-brush":

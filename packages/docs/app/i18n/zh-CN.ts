@@ -299,10 +299,14 @@ const zhCN = {
           "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
       },
       "photocraft-turbo": {
-        task: "调整大图尺寸",
+        task: "更快打开 PSD、导出 PNG 和调整图像大小",
         workflow:
-          "打开分层 PSD，导出 PNG，然后选择双三次插值调整图像尺寸。使用 Turbo 时操作不变。测试中的重复图案有利于 Turbo，实际效果因图而异。",
-        alt: "在 Chrome 中使用 4400 万像素的测试图案运行 8 次，总耗时中位数为原版 PhotoCraft 6.00 秒，启用 Turbo 后为 1.76 秒。",
+          "加快分层 PSD 导入、图层合成、PNG 导出和双三次缩放。 图表测量的是另一张图片。Turbo 会重复利用相同的像素行，因此重复图案通常比照片提速更多。",
+        alt: "在 Chrome 中缩放一张 4400 万像素的照片，PhotoCraft 耗时 2.29 秒，Turbo 耗时 1.06 秒。",
+        detailAlt:
+          "重复图案测试中，PhotoCraft 和 Turbo 打开 PSD 分别用时 1.75 和 0.73 秒，导出 PNG 用时 2.04 和 0.53 秒，缩放用时 2.22 和 0.51 秒。",
+        actionAlt:
+          "在“图像大小”中锁定宽高比，设置为 3840 × 2880 像素并选择双三次。",
       },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
@@ -1151,7 +1155,7 @@ const zhCN = {
         "比较纹理在全分辨率和半分辨率下的预计显存用量。",
       "photocraft-keep-the-warp":
         "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
-      "photocraft-turbo": "更快地打开分层 PSD、导出 PNG 和调整大图尺寸。",
+      "photocraft-turbo": "加快分层 PSD 导入、图层合成、PNG 导出和双三次缩放。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
       "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",

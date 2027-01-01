@@ -232,6 +232,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Edit → Pages → Find duplicate pages. Done leaves the copies selected, so before deleting, Command-click any you want to keep (Ctrl-click on Windows).",
   },
+  "photocraft-turbo": {
+    intro:
+      "Go from a layered PSD to a finished PNG with **less time waiting**. Turbo works automatically with the controls you already use.",
+    points: [
+      "**Open a layered PSD** with File → Open. Turbo loads 8-bit RGB layers faster and keeps them editable.",
+      "**Composite layers faster.** Turbo can skip pixels hidden under an opaque layer. Masks and effects still render as usual.",
+      "**Export a PNG faster.** On the repeating pattern, Quick Export as PNG took 0.53 seconds instead of 2.04. The file was 4.8% larger with identical pixels.",
+      "**Resize a photo** with Image → Image Size. Choose Bicubic under Resample. The 44 MP photo in the video took 1.06 seconds with Turbo and 2.29 seconds without it.",
+    ],
+    howTo:
+      "Turbo reuses identical rows of pixels. That gives the repeating pattern in the chart a bigger speedup than the photo.",
+  },
   "photocraft-layer-names": {
     intro:
       "**Find and replace a word across many layer names at once**, keeping the rest of each name and the words on the canvas intact.",

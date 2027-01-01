@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "Activez le mod, choisissez Compare revisions dans la barre des menus, puis les fichiers ancien et récent."
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "Gagnez du temps sur les **grandes images à plusieurs calques**. Turbo fonctionne automatiquement avec les commandes habituelles de PhotoCraft."
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**Ouvrez un PSD multicalque** via Fichier → Ouvrir. Turbo charge les calques RVB 8 bits directement sur la zone de travail. Ils restent modifiables."
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**Accélérez la composition des calques.** Si un calque opaque recouvre les autres, Turbo peut ignorer les pixels cachés. Les masques et les effets conservent le rendu habituel."
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**Exportez un PNG plus vite.** Avec le motif répétitif, l’exportation rapide au format PNG a pris 0,53 s au lieu de 2,04 s. Le fichier pesait 4,8 % de plus, à pixels identiques."
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**Redimensionnez une photo** via Image → Taille de l’image. Dans Rééchantillonnage, choisissez Bicubique. Dans la vidéo, la photo de 44 Mpx se réaffiche en 1,06 s avec Turbo contre 2,29 s sans Turbo."
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "Le graphique porte sur une autre image. Turbo réutilise les lignes de pixels identiques, ce qui favorise les motifs répétitifs davantage que la plupart des photos."
     }
   }
 }
