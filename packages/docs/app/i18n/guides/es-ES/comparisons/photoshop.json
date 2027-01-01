@@ -133,32 +133,32 @@
       "t": "**Quienes usan Photoshop reconocerán los paneles y los atajos.** PhotoCraft funciona sin conexión en Mac, Windows y Linux, sin cuenta ni suscripción."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**Un compañero puede continuar en Photoshop.** El nuevo nombre de ciudad en el cartel siguió siendo editable en el PSD y conservó su fuente, tamaño y espaciado."
+      "h": "e9a7341a1bca",
+      "t": "**Un compañero puede continuar en Photoshop.** El texto sencillo sigue siendo editable cuando devuelvas el PSD."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**Combine dos fotos sin recortar ninguna.** El modo de fusión «Screen» deja ver el faro y la costa a través de la foto de la montaña hasta que vuelva a «Normal»."
+      "h": "c1c64344a1b3",
+      "t": "**Combina dos fotos sin recortar ninguna.** Screen deja que una se vea a través de la otra, y puedes volver a Normal cuando quieras."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**Puedes seguir editando máscaras y Curvas.** En la versión que instalas aquí, todavía pudimos pintar en la máscara y mover el punto en la curva después de volver a abrir el PSD."
+      "h": "1cd7ac5cb990",
+      "t": "**Puedes seguir editando máscaras y Curvas.** Guarda, vuelve más tarde y sigue donde lo dejaste."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "049a888c4169",
-      "t": "**Los PSD muy grandes pueden superar el límite de memoria de la aplicación web.** La versión web 0.24.6 de PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó el nuestro de 708 MB. El 30 de diciembre de 2026, la versión 0.25.0 abrió el archivo más grande, igual que la versión que instala nuestra tienda, la 0.24.6 con nuestros cambios para archivos grandes."
+      "h": "a86fe870f2cf",
+      "t": "**Si un PSD muy grande no se abre, actualiza PhotoCraft.** Las versiones antiguas pueden quedarse sin memoria."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**Los usuarios reportan fallos y menús lentos.** Una persona esperó segundos a que se abrieran los menús."
+      "h": "a86f61a4b676",
+      "t": "**Los usuarios reportan fallos y menús lentos.** Trabaja en una copia."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**Las curvas rápidas pueden verse angulosas en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Un trazo rápido con ratón en la edición web se veía suave."
+      "h": "38f811459ad2",
+      "t": "**El pincel es limitado.** En la versión que instalas aquí, cambiar su tamaño o su dureza puede no hacer nada. En la app para Mac, los bucles rápidos y cerrados pueden salir con esquinas."
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**Cuenta con terminar los bordes finos a mano.** PhotoCraft dejó gran parte del fondo alrededor de las plumas de nuestro búho, donde Photoshop hizo un recorte limpio."
+      "h": "75b4a1ef9dfa",
+      "t": "**Cuenta con terminar los bordes finos a mano.** Photoshop hace un recorte mucho más limpio."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -665,8 +665,8 @@
       "t": "GIMP y PhotoCraft en Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP fue más rápido que PhotoCraft en las tres tareas en Linux.** El mayor ahorro llegó al escribir un PSD por capas, que tardó aproximadamente la mitad que en PhotoCraft.\n\nAmbos conservaron la imagen en PNG y PSD. Las capas eran imágenes sencillas, así que no podemos saber si el texto o los efectos se mantendrían editables."
+      "h": "881350688c5a",
+      "t": "**En Linux, GIMP es más rápido que PhotoCraft.** Lo notarás sobre todo al guardar un archivo grande por capas."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop fue el que antes abrió el archivo y lo redimensionó.** Compositor y Photoshop lo exportaron en un tiempo parecido."
+      "h": "00b9c85c9893",
+      "t": "**En un Mac reciente, Compositor es lo que más se acerca a Photoshop.** Exporta un archivo grande igual de rápido."
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",
