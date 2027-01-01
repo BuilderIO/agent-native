@@ -297,14 +297,22 @@ it("gives each app one color in the legend, the summary and all timings", () => 
     };
     for (const swatch of view.container.querySelectorAll("li > .size-3"))
       add(swatch.nextElementSibling?.textContent ?? "", swatch);
-    for (const bar of view.container.querySelectorAll("[data-chart-mark]")) {
-      const label = bar.getAttribute("aria-label") ?? "";
-      const app = [...apps].find((name) => label.includes(`, ${name}: `)) ?? "";
+    const bars = [...view.container.querySelectorAll("[data-chart-mark]")].map(
+      (bar) => {
+        const label = bar.getAttribute("aria-label") ?? "";
+        const app =
+          [...apps].find((name) => label.includes(`, ${name}: `)) ?? "";
+        return { bar, app, time: label.split(": ").at(-1) ?? "" };
+      },
+    );
+    for (const { bar, app } of bars)
       add(app, bar.querySelector("[style*='%']"));
-      // A summary bar has no row around it, so it says its own name and time.
-      if (!bar.closest("details"))
-        expect(bar.textContent).toBe(app + label.split(": ").at(-1));
-    }
+    // A summary bar has no row around it, so it says its own name and time.
+    const summary = bars.filter(({ bar }) => !bar.closest("details"));
+    expect(summary.length).toBeGreaterThan(0);
+    expect(summary.map(({ bar }) => bar.textContent)).toEqual(
+      summary.map(({ app, time }) => app + time),
+    );
     expect(colors.size).toBeGreaterThan(3);
     const used = [...colors.values()].flatMap((set) => [...set]);
     expect(used).toHaveLength(colors.size);
