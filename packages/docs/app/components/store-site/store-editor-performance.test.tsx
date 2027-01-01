@@ -275,7 +275,7 @@ it("gives each app its own bar color, and the legend matches the bars", () => {
   const legend = [...view.container.querySelectorAll("li > .size-3")];
   expect(legend).toHaveLength(names.length);
   for (const [i, name] of names.entries()) {
-    const color = timingColor(names, name) ?? "";
+    const color = timingColor(names, name);
     expect(legend[i]?.classList.contains(color)).toBe(true);
     const bars = view.container.querySelectorAll(
       `button[aria-label*=", ${name}: "]`,
