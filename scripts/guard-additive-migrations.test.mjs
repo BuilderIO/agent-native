@@ -116,4 +116,12 @@ void test("handles E-string backslash escapes and blocks ALTER TABLE ... SET SCH
   );
   assert.equal(moveFindings.length, 1);
   assert.match(moveFindings[0].message, /SET SCHEMA/);
+
+  assert.deepEqual(
+    scanMigrationSource(
+      file,
+      "export const change = { version: 3, sql: `CREATE TABLE x (id INT); SET SCHEMA 'app_crm';` };",
+    ),
+    [],
+  );
 });

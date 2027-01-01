@@ -316,7 +316,10 @@ const DESTRUCTIVE_CHECKS = [
   },
   { name: "RENAME TO", re: /\bRENAME\s+TO\b/i },
   { name: "RENAME COLUMN", re: /\bRENAME\s+COLUMN\b/i },
-  { name: "SET SCHEMA", re: /\bSET\s+SCHEMA\b/i },
+  {
+    name: "ALTER ... SET SCHEMA",
+    re: /\bALTER\s+(?:TABLE|INDEX|SEQUENCE|VIEW|MATERIALIZED\s+VIEW|TYPE|FUNCTION|PROCEDURE)\b[\s\S]*?\bSET\s+SCHEMA\b/i,
+  },
 ];
 
 function destructiveMatches(statementText) {

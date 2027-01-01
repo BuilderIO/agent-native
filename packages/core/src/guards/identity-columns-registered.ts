@@ -123,10 +123,13 @@ function schemaColumns(contents: string): ColumnUse[] {
     /ALTER\s+TABLE\s+(?:ONLY\s+)?(?:["`]?([a-z_][\w]*)["`]?\.)?["`]?([a-z_][\w]*)["`]?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gi;
   for (const match of contents.matchAll(addedColumn)) {
     const schema = match[1];
+    const table = match[2];
+    const column = match[3];
+    if (!table || !column) continue;
     uses.push({
       ...(schema ? { schema } : {}),
-      table: match[2],
-      column: match[3],
+      table,
+      column,
       offset: match.index ?? 0,
     });
   }

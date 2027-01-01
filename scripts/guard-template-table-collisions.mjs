@@ -24,6 +24,18 @@ const TABLE_DECL_RE =
 const SHARES_DECL_RE =
   /^\s*export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*createSharesTable\s*\(\s*["']([^"']+)["']/gm;
 
+function callArgsSlice(contents, openParenIndex) {
+  let depth = 0;
+  for (let i = openParenIndex; i < contents.length; i++) {
+    if (contents[i] === "(") depth++;
+    else if (contents[i] === ")") {
+      depth--;
+      if (depth === 0) return contents.slice(openParenIndex + 1, i);
+    }
+  }
+  return contents.slice(openParenIndex + 1);
+}
+
 function scanTemplateTables() {
   const ownersByTable = new Map();
   if (!fs.existsSync(TEMPLATES_DIR)) return ownersByTable;
@@ -43,6 +55,15 @@ function scanTemplateTables() {
         while ((match = re.exec(contents)) !== null) {
           const table = match[1];
           if (!table) continue;
+          if (re === SHARES_DECL_RE) {
+            const openParen = contents.indexOf("(", match.index);
+            if (
+              openParen >= 0 &&
+              /\bschema\s*:/.test(callArgsSlice(contents, openParen))
+            ) {
+              continue;
+            }
+          }
           const owners = ownersByTable.get(table) ?? new Set();
           owners.add(entry.name);
           ownersByTable.set(table, owners);
