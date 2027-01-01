@@ -2136,11 +2136,11 @@
       "status": "source",
       "source": {
         "id": "photocraft-turbo",
-        "version": 1,
+        "version": 2,
         "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "7725800d1f46b3ab5da7088cdb04efad3dfae3e680ad42bda64fe14107fe8510",
-        "patch": "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
-        "identity": "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb"
+        "manifest": "db9052a69eed2191153d9aa1278f1eff6654fc25a994ac4e91fd9a1669a18e49",
+        "patch": "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34",
+        "identity": "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34"
       }
     },
     {
