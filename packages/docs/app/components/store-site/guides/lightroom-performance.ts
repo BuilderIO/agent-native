@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "In our tests, **Lightroom Classic exported RAW photos nearly twice as fast as darktable.** RawTherapee took longer, and LightCraft was slowest.\n\nFor opening a new folder, RawTherapee feels almost instant and darktable takes under a second. darktable also brightens a batch quickest.";
+  "For a tight deadline, we’d pick **Lightroom Classic**. It exported our JPEGs in about half the time darktable took. RawTherapee took longer still. LightCraft’s Agent-Native web edition took minutes for a job Classic finished in seconds.\n\nRawTherapee showed new photos first. It only had to open the folder. Lightroom Classic and darktable also added the photos to a library. Of the four, darktable was quickest at brightening the batch.";
 const method =
   "We ran darktable 5.8.0, Lightroom Classic 16.1, RawTherapee 5.13 and LightCraft 0.23.0 on December 31, 2026, on one Mac mini with an M4 chip and 16 GB of memory, with a 1920 × 1080 screen. LightCraft ran in Google Chrome 159 as our own Agent-Native web build (published in Agent-Native Desktop 0.2.2731), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras; the smallest is 11.7 megapixels. The apps took turns in a rotating order for five rounds, and the middle time counts. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Notices that close by themselves don’t count. Each app gets a tenth of a second per job without a deduction.";
 const limits =

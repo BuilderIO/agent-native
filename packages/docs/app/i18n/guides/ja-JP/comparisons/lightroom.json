@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "2f6fed031660",
-      "t": "**何年分ものカタログ編集履歴**を維持したいですか、それともサブスクリプションなしで写真整理を始めたいですか？ 別のエディターでは、同じRAWファイルでも見え方が変わることがあります。"
+      "h": "11d82ba25e34",
+      "t": "Lightroomを離れてもRAWファイルは保持できます。でも、やり直さずに**何年分もの編集**を保持できるでしょうか？"
     },
     "alt:lightroom:quickTake": {
-      "h": "0191cad56009",
-      "t": "サブスクリプションなしで一括編集するなら**darktable**を選びましょう。\nクライアントがJPEG納品を待っている場合や既存カタログが必要な場合は**Lightroom Classic**を継続してください。"
+      "h": "d2b9c116d059",
+      "t": "サブスクリプションなしで撮影を整理し一括編集するなら**darktable**を選びましょう。\nすでにフォルダーで写真を整理しているなら**RawTherapee**を試してください。\n使い慣れた操作性を求めるなら**LightCraft**を試してください。ただし、まだアルファ版の間は色を確認し、バックアップを取ってください。\nカタログに頼っている場合や、クライアントがJPEGを待っている場合は**Lightroom Classic**をお使いください。"
     },
     "alt:lightroom:overview": {
-      "h": "95f5093eb22b",
-      "t": "3つとも、写真をコンピューター上に保持できます。スマートフォンでの編集や共有のオンラインアルバムに頼っている場合、または既存の評価、アルバム、RAWカラーをそのまま一致させる必要がある場合は、Lightroomにとどまってください。"
+      "h": "144210ca5662",
+      "t": "3つともコンピューターで作業できます。携帯電話で編集する場合やオンラインアルバムを共有する場合は、Lightroomにとどまってください。評価、アルバム、RAWの色が正確に一致する必要がある場合は、新しいアプリで確認するまでLightroomをお使いください。"
     },
     "alt:lightroom:orig.intro": {
       "h": "fb862f49392f",
@@ -225,8 +225,8 @@
       "t": "RAW 写真は darktable でも同じ見た目になりますか？"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "a5b8ef1d1a7f",
-      "t": "**ほとんどのRAW写真がカメラのプレビューよりも暗く見えました。** Lightroomの書き出しに合わせるには、露出を上げる必要があるでしょう。"
+      "h": "c98c7e51f974",
+      "t": "**まず明るさを確認してください。**darktableの書き出しのほとんどはカメラのプレビューより暗く出てきました。一部は、露光をdarktable独自の初期値より低く設定していたためです。Lightroomの書き出しに合わせるには、上げる必要があるかもしれません。"
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -317,12 +317,12 @@
       "t": "組み込みのサンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 にドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 に戻ります。"
     },
     "alt:lightroom:app:lightcraft.rev.intro": {
-      "h": "2cf43cc437eb",
-      "t": "Mac版LightCraftでは、2枚の写真の比較から光の調整まで、アプリを離れることなく行えます。スライダーをそろえても、RAWの色の再現はLightroomとは異なります。"
+      "h": "d43010ba521b",
+      "t": "Macでは、2枚の写真を並べて評価し、お気に入りの編集をすぐに始められます。Classicのカタログを持ってくるには、LightCraftの提供元のMacアプリが必要です。"
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
-      "h": "113ae0518017",
-      "t": "**デスクトップアプリで Classic のカタログを読み込みます。** 評価、フラグ、コレクション、多くの編集内容を引き継げます。"
+      "h": "b6cf6b20326a",
+      "t": "**デスクトップアプリでClassicカタログを読み込みます。**LightCraftによると、評価、フラグ、コレクション、多くの編集は引き継がれますが、スマートコレクションは更新されなくなります。カタログの読み込みは自分たちでは試していません。"
     },
     "alt:lightroom:app:lightcraft.rev.good[1]": {
       "h": "7fcd8496c648",
@@ -333,8 +333,8 @@
       "t": "**写真を並べて比較できます。** Mac 版 LightCraft では2枚の写真に評価を付け、お気に入りにフラグを立てられました。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "badde0509d3c",
-      "t": "**ウェブアプリはLightroomカタログをインポートできず、プリセットピッカーも開けません。** カタログとプリセットのインポートには単独のデスクトップアプリが必要です。"
+      "h": "ccec309b65be",
+      "t": "**WebアプリではClassicカタログを読み込めません。**プリセット選択画面も私たちには開けませんでした。両方の読み込みには単独のデスクトップアプリを使ってください。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
       "h": "f13265445817",
@@ -485,8 +485,8 @@
       "t": "RawTherapee は私のカメラに対応していますか？"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "5b02e1acda58",
-      "t": "**RawTherapeeは多くのカメラに対応していますが、一部のファイルを開くには追加の手順が必要です。** 私たちが試したCanon、Nikon、Sony、FujifilmのRAWファイル20件はすべて開いて書き出せました。"
+      "h": "9f8af3523cea",
+      "t": "**自分のカメラのRAWファイルを試してください。**RawTherapeeは多くのカメラに対応していますが、一部のファイルを開くには追加の手順が必要です。私たちのCanon、Nikon、Sony、Fujifilmのサンプルはすべて開いて書き出せました。"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -513,8 +513,8 @@
       "t": "他のアプリからのサイドカーファイルのインポートに関する darktable のマニュアル"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "edc669a55564",
-      "t": "**3つのうちいずれも、Lightroomライブラリ全体をそのまま持ち込めません。** RAWファイル自体は広く開けますが、カタログ、Smart Collections、色の再現は異なります。"
+      "h": "cfb214ae0706",
+      "t": "**Classicカタログを保持してください。**これらのアプリのどれも、すべてを引き継ぐことはできません。写真が開けても、スマートコレクションの更新が止まったり、色が変わったりすることがあります。"
     },
     "alt:lightroom:compat.table.caption": {
       "h": "0e8362a8c335",
@@ -541,8 +541,8 @@
       "t": "20枚中20枚が開けました"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "17bde8f9eb39",
-      "t": "20件すべてがフルサイズで書き出されました。XMPには評価、ラベル、タグ、露出、トリミングが保持されますが、**Classicカタログは開けません**。ほとんどの写真がカメラのプレビューより暗く書き出されたため、明るさの調整が必要になるでしょう。"
+      "h": "a6bb9d96f573",
+      "t": "**Classicカタログは開けません。**XMPファイルには評価、ラベル、タグ、露光、トリミングを保持できます。RAWファイルはフルサイズで書き出されましたが、ほとんどがカメラのプレビューより暗く出てきたため、明るさの調整が必要になるでしょう。"
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
@@ -553,8 +553,8 @@
       "t": "61 MP · 原寸"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "5f2da37c7b12",
-      "t": "スマートコレクションは通常のアルバムになります。**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**"
+      "h": "8dda2aecb3ef",
+      "t": "**スマートコレクションは更新されなくなります。**単独のデスクトップアプリでは通常のアルバムになります。ここでインストールするバージョンではカタログを読み込めません。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "60d8b1ef6970",
@@ -565,8 +565,8 @@
       "t": "20枚中20枚が開けました"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "540614a1f0cd",
-      "t": "RawTherapee では、フォルダ内の RAW 写真20枚を開き、露出を変更した後、**20枚すべてをフルサイズの JPEG として書き出せました**。カタログや編集内容の引き継ぎは試していません。"
+      "h": "112e68ae82ef",
+      "t": "**写真フォルダーから始めてください。**フォルダー全体で露光を調整し、フルサイズのJPEGを書き出せました。カタログや編集の引き継ぎは試していません。"
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",
@@ -633,8 +633,8 @@
       "t": "Mac、Windows、Linux、Android で Lightroom Classic のカタログをインポートできるとする無料のオープンソースエディターを使いたいなら"
     },
     "orig:lightroom:perf.summary": {
-      "h": "2531692edb95",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。**RawTherapeeはさらに時間がかかり、LightCraftが最も遅い結果でした。\n\n新しいフォルダを開く処理はRawTherapeeがほぼ瞬時に感じられ、darktableも1秒未満で終わります。バッチの明るさ調整が最も速いのもdarktableです。"
+      "h": "be9a936e3c7a",
+      "t": "締め切りが迫っている場合は**Lightroom Classic**を選ぶでしょう。JPEGの書き出しはdarktableの約半分の時間で終わりました。RawTherapeeはさらに時間がかかりました。LightCraftのAgent-Native Web版では、Classicが数秒で終える作業に数分かかりました。\n\nRawTherapeeは新しい写真を最初に表示しました。フォルダを開くだけでよかったからです。Lightroom Classicとdarktableは写真をライブラリにも追加しました。4つのうち、一括で明るくするのが最も速かったのはdarktableでした。"
     },
     "orig:lightroom:perf.scope": {
       "h": "5ea8518600b9",
@@ -749,8 +749,8 @@
       "t": "Mac では、LightCraft は私たちが作成した XMP と .lrtemplate の両プリセットから露光量とコントラストの設定を適用しました。別個の Adobe カラープロファイルを必要とするプリセットは見た目が異なるか、変化が見えない場合があります。darktable は Lightroom プリセットファイルをプリセットとして読み込みません。Lightroom が写真の横に保存する小さな設定ファイル（XMP）から露光量やトリミングなど一部の編集を読み取れますが、開発元は結果が完全には一致しないと注意しています。RawTherapee は独自の PP3 プロファイルを読み込みます。Lightroom プリセットを読み込む方法は見つかりませんでした。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "3d6d249ed8f7",
-      "t": "4 つのアプリすべてで、JPEG のサイズと画質を選べます。メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
+      "h": "67fea68fb721",
+      "t": "4つのアプリすべてでJPEGのサイズと画質を選べます。ここでインストールするLightCraftは、最も大きなSony RAW写真と混在した一括写真をフルサイズで書き出しました。LightCraft独自のWebアプリは、試した最も大きなファイルでクラッシュしました。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -769,8 +769,8 @@
       "t": "Adobe LightroomとLightCraftは、評価やカメラなどのルールに基づいて、アルバムに写真を自動で追加できます。darktableではこれをコレクションと呼びます。フォルダ、評価、タグ、カメラで絞り込むセットで、これらの情報が変わると内容も更新されます。タグを手動で付けることもできます。RawTherapeeはフォルダを閲覧する方式で、アルバムカタログはありません。"
     },
     "cmp:lightroom:row:find-by-date-or-keyword.note": {
-      "h": "269c190ac9d2",
-      "t": "LightCraftでは写真が日付ごとにグループ化されました。キーワードを追加して絞り込んだところ、27枚の中から一致する1枚を見つけられました。Lightroomとdarktableでは、カメラの機種でも絞り込めます。RawTherapeeではフォルダ内の写真を日付順に並べ替えられますが、ライブラリ全体を対象にしたキーワード検索はありません。"
+      "h": "28235606e0d7",
+      "t": "LightCraftは写真を日付ごとにグループ化し、追加したキーワードで見つけられます。Lightroomとdarktableはカメラの機種でもフィルターできます。RawTherapeeはフォルダーを日付順に並べ替えられますが、ライブラリ全体を対象にしたキーワード検索はありません。"
     },
     "cmp:lightroom:row:clean-up-noise.note": {
       "h": "8b85fe446ed0",
@@ -889,8 +889,8 @@
       "t": "Cameraderie、2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "2531692edb95",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。**RawTherapeeはさらに時間がかかり、LightCraftが最も遅い結果でした。\n\n新しいフォルダを開く処理はRawTherapeeがほぼ瞬時に感じられ、darktableも1秒未満で終わります。バッチの明るさ調整が最も速いのもdarktableです。"
+      "h": "be9a936e3c7a",
+      "t": "締め切りが迫っている場合は**Lightroom Classic**を選ぶでしょう。JPEGの書き出しはdarktableの約半分の時間で終わりました。RawTherapeeはさらに時間がかかりました。LightCraftのAgent-Native Web版では、Classicが数秒で終える作業に数分かかりました。\n\nRawTherapeeは新しい写真を最初に表示しました。フォルダを開くだけでよかったからです。Lightroom Classicとdarktableは写真をライブラリにも追加しました。4つのうち、一括で明るくするのが最も速かったのはdarktableでした。"
     },
     "cmp:lightroom:trial.method": {
       "h": "86d58a349dc6",

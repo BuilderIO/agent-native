@@ -5,11 +5,11 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "Do you want to keep **years of catalog edits** or start organizing photos without a subscription? A new editor can render the same RAW file differently.",
+  lead: "You can keep your RAW files when you leave Lightroom. But can you keep **years of edits** without redoing them?",
   quickTake:
-    "Pick **darktable** for batch edits without a subscription.\nKeep **Lightroom Classic** if clients are waiting on JPEGs or you need your existing catalog.",
+    "Pick **darktable** to organize a shoot and edit it in batches without a subscription.\nTry **RawTherapee** if you already organize photos in folders.\nTry **LightCraft** for familiar controls, but check your colors and keep a backup while it’s in alpha.\nKeep **Lightroom Classic** if you rely on your catalog or clients are waiting for JPEGs.",
   overview:
-    "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, or if existing ratings, albums and RAW colors need to match.",
+    "All three let you work on your computer. Stay with Lightroom if you edit on your phone or share online albums. If your ratings, albums and RAW colors need to match exactly, keep Lightroom until you’ve checked them in the new app.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers **sort, edit and store their pictures**, from a quick phone fix to a whole wedding.",
@@ -163,7 +163,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Most RAW photos looked darker than their camera previews.** You will likely need to raise exposure before matching a Lightroom export.",
+            a: "**Check the brightness first.** Most of our darktable exports came out darker than the camera previews, partly because we’d set exposure below darktable’s own starting point. You may need to raise it to match a Lightroom export.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -227,14 +227,14 @@ export const lightroomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. RAW color rendering differs from Lightroom’s, even with matching sliders.",
+          "On the Mac, you can rate two shots side by side and start editing your favorite right away. To bring over a Classic catalog, you’ll need the Mac app from LightCraft’s makers.",
         good: [
-          "**Import a Classic catalog with the desktop app.** It brings over ratings, flags, collections and many edits.",
+          "**Import a Classic catalog with the desktop app.** LightCraft says ratings, flags, collections and many edits come over, but Smart Collections stop updating. We haven’t tried a catalog import ourselves.",
           "**You keep the originals.** The desktop app saves changes separately on your computer.",
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**The web app can’t import a Lightroom catalog or open its preset picker.** Catalog and preset import require the standalone desktop app.",
+          "**The web app can’t import a Classic catalog.** Its preset picker didn’t open for us either. Use the standalone desktop app for both imports.",
           "**RAW color can look flatter than Lightroom’s.** PHLEARN and Manuel Rossi both found older releases produced a flatter result from the same files.",
           "**Automatic masks can spill into the background.** Sky included part of the mountains in our lake photo, so a hand-drawn gradient gives tighter control.",
           "**It’s still alpha software with no cloud backup.** Everything stays on one computer, with no online copy to fall back on.",
@@ -354,7 +354,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RawTherapee work with my camera?",
-            a: "**RawTherapee supports many cameras, though some files need extra steps to open.** All 20 Canon, Nikon, Sony and Fujifilm RAW files we tried opened and exported.",
+            a: "**Try a RAW file from your camera.** RawTherapee supports many cameras, but some files take extra steps to open. Our Canon, Nikon, Sony and Fujifilm samples all opened and exported.",
             sources: [
               [
                 "RawTherapee’s GitHub page",
@@ -386,7 +386,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     heading: "Will your Lightroom library open?",
     table: {
       takeaway:
-        "**None of the three brings over a full Lightroom library unchanged.** RAW files open widely, but catalogs, Smart Collections and color rendering differ.",
+        "**Keep your Classic catalog.** None of these apps brings everything over. Even if your photos open, Smart Collections can stop updating and the colors can change.",
       columns: ["Lightroom catalog / XMP in", "RAW files", "What to expect"],
       rows: [
         {
@@ -394,7 +394,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Reads XMP sidecars" },
             { status: "verified", text: "20 of 20 opened" },
-            "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but **a Classic catalog won’t open**. Expect to adjust brightness, as most exported darker than their camera previews.",
+            "**A Classic catalog won’t open.** XMP files can carry ratings, labels, tags, exposure and crop. Our RAW files exported at full size, but most came out darker than the camera previews, so expect to adjust brightness.",
           ],
         },
         {
@@ -405,7 +405,7 @@ export const lightroomAlternatives: AlternativesGuide = {
               status: "partial",
               text: "61 MP · Full size",
             },
-            "Smart Collections become ordinary albums. **On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size.**",
+            "**Smart Collections stop updating.** They become ordinary albums in the standalone desktop app. The version you install here can’t import the catalog.",
           ],
         },
         {
@@ -418,7 +418,7 @@ export const lightroomAlternatives: AlternativesGuide = {
                 "https://rawpedia.rawtherapee.com/Sidecar_Files_-_Processing_Profiles",
             },
             { status: "verified", text: "20 of 20 opened" },
-            "RawTherapee opened 20 RAW photos from a folder and **exported all 20 as full-size JPEGs** after an exposure change. We haven’t tried transferring a catalog or edits.",
+            "**Start with your photo folders.** We could adjust exposure across a folder and export full-size JPEGs. We haven’t tried transferring a catalog or edits.",
           ],
         },
       ],

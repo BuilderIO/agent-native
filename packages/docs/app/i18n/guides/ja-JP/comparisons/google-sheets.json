@@ -149,8 +149,8 @@
       "t": "GridCraft のウェブ版のピボットテーブル。4つの地域の架空の売上データです。Month を Rows から Columns に移すと、長い一覧が月ごとに1列の小さな表になります。その後、Month を元に戻します。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft は警告なしに間違った合計を出すことがあります。** Sheets のダウンロードをモデルにしたワークブックへの自動編集後にそれを見ました。"
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraftは警告なしに間違った合計を出すことがあります。**Sheetsのダウンロードに合わせて作成したワークブックでそれを確認しました。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**ダウンロードでは、数値が変わった後でも古い合計が表示されることがあります**。"
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "どちらのファイル評価もGoogleスプレッドシートからのダウンロードを測定したものではありません。GridCraftの評価は公開されたExcelブック10件を開いた結果(8件合格)、Calcの評価はExcelブック20件の結果(7件合格)に基づいています。"
+      "h": "30cd61660da0",
+      "t": "どちらのファイル評価も、Googleからダウンロードしたシートを対象としたものではありません。どちらもExcelワークブックが元になっています。"
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets：選択固定コマンド"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "LibreOffice Calc の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。"
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "GridCraft の速度評価は Excel との比較テストによるものです。GridCraft のウェブ版における開く、貼り付ける、保存する作業が対象で、再計算、フィルタ、並べ替え、PivotTable は含みません。下の GridCraft の時間は別のテストのもので、この評価は変わりません。"
+      "h": "473ec8bf757b",
+      "t": "GridCraftの速度評価は、GoogleスプレッドシートではなくExcelとの比較です。GridCraftのWeb版での開く、貼り付け、保存を対象とし、再計算、フィルター、並べ替え、PivotTableは含みません。以下のGridCraftの時間は別のテストによるもので、この評価は変わりません。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

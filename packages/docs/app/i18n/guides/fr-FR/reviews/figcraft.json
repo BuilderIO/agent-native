@@ -117,8 +117,8 @@
       "t": "Ce que vous devez apporter"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**L’exportation en .fig supprime les notes, les cotes et les remplissages à motifs**, et la plupart des mises en page retournées ont changé visuellement (seules 5 sur 19 correspondaient dans Figma)."
+      "h": "32ded0015187",
+      "t": "**L’exportation en .fig supprime les notes, les cotes et les remplissages à motifs**, et la plupart des mises en page sont revenues dans Figma avec un rendu différent."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -61,8 +61,8 @@
       "t": "Quanto detalhe uma foto menor vai perder? O **Squoosh** permite conferir as bordas com o original antes de salvar."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**Veja o que você perde antes de salvar.** Ajuste a qualidade e observe se aparecem bordas pixeladas. Com as configurações que escolhemos, o TinyPNG gerou os menores JPEGs. O MAZANOKE foi o mais rápido, mas gerou os maiores."
+      "h": "2ad38deae2f1",
+      "t": "**Veja o que você perde antes de salvar.** Ajuste a qualidade e fique de olho em bordas blocadas. Se você só se importa com o menor JPEG, o TinyPNG o superou com as configurações que escolhemos."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**Escolha OxiPNG ou WebP para manter a transparência.** O TinyPNG mantém o PNG no formato original, enquanto salvar como JPEG no Squoosh elimina o fundo transparente."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**Alguns codificadores exigem paciência com arquivos grandes.** O OxiPNG travou com uma foto muito grande no nosso teste, e um usuário de Android relatou um erro de memória ao mudar para AVIF."
+      "h": "7a7364c3bcf8",
+      "t": "**Fotos muito grandes podem travar.** O OxiPNG ainda não tinha terminado uma das nossas depois de três minutos, e um usuário de Android ficou sem memória ao mudar para AVIF. Se o OxiPNG travar, experimente o Browser PNG."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "O MozJPEG deixa preto o fundo transparente de uma flor (17,6 kB). O WebP o mantém transparente em 20,2 kB, ou 133 kB sem perdas."
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "O Squoosh ajusta uma foto ao limite de 200 kB em 191 kB."
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",

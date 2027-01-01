@@ -307,7 +307,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
                 "https://news.ycombinator.com/item?id=44050109",
               ],
               [
-                "Making video on a MacBook Pro",
+                "One MacBook Pro user’s nine-second video",
                 "https://news.ycombinator.com/item?id=49252931",
               ],
             ],

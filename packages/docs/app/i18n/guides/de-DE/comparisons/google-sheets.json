@@ -149,8 +149,8 @@
       "t": "Eine PivotTable in der GridCraft-Webversion mit erfundenen Verkaufszahlen für vier Regionen. Month wird von Rows zu Columns verschoben. Dadurch wird aus der langen Liste eine kleine Tabelle mit einer Spalte pro Monat. Anschließend wird Month zurückverschoben."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft kann ohne Warnung eine falsche Gesamtsumme geben.** Wir sahen das nach einer automatisierten Bearbeitung an einer Arbeitsmappe, die nach einem Sheets-Download modelliert war."
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft kann ohne Warnung eine falsche Gesamtsumme ausgeben.** Wir sahen das in einer Arbeitsmappe, die wir nach einem Sheets-Download nachgebaut hatten."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**Ein Download kann alte Summen zeigen**, selbst nachdem sich die Zahlen ändern."
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "Keine der beiden Dateinoten misst einen Google-Sheets-Download: Die Note von GridCraft deckt das Öffnen von 10 veröffentlichten Excel-Arbeitsmappen ab (8 bestanden), und die von Calc deckt 20 Excel-Arbeitsmappen ab (7 bestanden)."
+      "h": "30cd61660da0",
+      "t": "Keine der beiden Dateinoten umfasst eine aus Google heruntergeladene Tabelle. Beide stammen aus Excel-Arbeitsmappen."
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets: Befehl „Auswahl einfrieren“"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "Die Geschwindigkeitsnote von LibreOffice Calc stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei."
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. Sie umfasst das Öffnen, Einfügen und Speichern in der Web-Edition von GridCraft und lässt das Neuberechnen, Filtern, Sortieren und PivotTables aus. Die GridCraft-Zeiten unten stammen aus einem anderen Test und ändern diese Note nicht."
+      "h": "473ec8bf757b",
+      "t": "Die Geschwindigkeitsnote von GridCraft vergleicht es mit Excel, nicht mit Google Sheets. Sie umfasst das Öffnen, Einfügen und Speichern in der Webversion von GridCraft und lässt Neuberechnen, Filtern, Sortieren und PivotTables aus. Die GridCraft-Zeiten unten stammen aus einem anderen Test und ändern diese Note nicht."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

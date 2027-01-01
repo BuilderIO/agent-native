@@ -281,7 +281,7 @@ credit(
   [
     works.desertBus,
     {
-      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting",
       href: "https://www.comfy.org/",
     },
   ],
@@ -289,7 +289,7 @@ credit(
 );
 credit(
   {
-    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    text: "ComfyUI inpainting workflow run on our own computer",
     href: "https://www.comfy.org/",
   },
   "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",

@@ -149,8 +149,8 @@
       "t": "Una tabla dinámica en la edición web de GridCraft con ventas ficticias de cuatro regiones. Al mover Month de Rows a Columns, la lista larga se convierte en una tabla pequeña con una columna por mes. Después, Month vuelve a su sitio."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft puede dar un total incorrecto sin avisar.** Lo vimos tras una edición automatizada en un libro basado en una descarga de Sheets."
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft puede dar un total incorrecto sin avisar.** Lo vimos en un libro que hicimos para que coincidiera con una descarga de Sheets."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**Una descarga puede mostrar totales antiguos** incluso después de que cambien los números."
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "Ninguna calificación de archivos mide una descarga de Google Sheets: la calificación de GridCraft cubre abrir 10 libros de Excel publicados (8 pasaron), y la de Calc cubre 20 libros de Excel (7 pasaron)."
+      "h": "30cd61660da0",
+      "t": "Ninguna de las dos notas de archivo cubre una hoja descargada de Google. Ambas proceden de libros de Excel."
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets: comando para congelar la selección"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "La calificación de velocidad de LibreOffice Calc procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba."
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "La nota de velocidad de GridCraft proviene de nuestra prueba frente a Excel. Cubre la apertura, el pegado y el guardado en la edición web de GridCraft, y deja fuera el recálculo, el filtrado, la ordenación y las PivotTables. Los tiempos de GridCraft de abajo son de otra prueba y no cambian esa nota."
+      "h": "473ec8bf757b",
+      "t": "La nota de velocidad de GridCraft lo compara con Excel, no con Google Sheets. Cubre la apertura, el pegado y el guardado en la edición web de GridCraft, y deja fuera el recálculo, el filtrado, la ordenación y las PivotTables. Los tiempos de GridCraft de abajo proceden de otra prueba y no cambian esa nota."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

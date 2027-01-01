@@ -992,7 +992,8 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   for (const app of ["PhotoCraft", "Compositor"])
     expect(fileGrade("photoshop", app)).toMatchObject({
       total: 19,
-      detail: expect.stringContaining("of 19 templates"),
+      // oracle-change: The detail says it in words, and the total above keeps the count.
+      detail: expect.stringContaining("of the Photoshop templates"),
     });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
