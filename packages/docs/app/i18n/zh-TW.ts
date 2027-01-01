@@ -5034,7 +5034,7 @@ const messages = {
     gradeLabel:
       "在 22 個符合比較條件的檔案中，PhotoCraft 通過了 17 個，Compositor 通過了 9 個。其中 5 個在存回後可編輯性降低：色彩調整被移除，或智慧型物件、形狀與填色圖層變成了一般像素。這 {{total}} 個小型範例檔案不計入評分。",
     soloGrade:
-      "這 {{total}} 個小型範例檔案不計入評分。在我們最初的測試中，一項「色相/飽和度」調整曾把綠色區域變成灰色。在 Agent-Native Desktop 0.2.2541 中綠色已經恢復，不過左側顏色仍有差異。",
+      "這 {{total}} 個小型範例檔案不計入評分。色相和飽和度的改變在 Photoshop 裡看起來仍可能不同。",
     soloHandoff:
       "PhotoCraft 儲存的全部 26 個 PSD 都能在 Photoshop 中重新開啟並保留圖層。由於唯一的編輯只是新增空白圖層，這些結果不涵蓋對遮色片、文字或濾鏡的修改。",
     handoff: "兩款 Mac 應用程式比較",
@@ -5083,7 +5083,7 @@ const messages = {
     switchOr: "{{a}} 或 {{b}}",
     switchBring: "轉移內容",
     switchLead:
-      "**部分 PSD 設計在其他編輯器中會失去質感、光澤或陰影。** PhotoCraft 與 Compositor 都無法重現所有的 Photoshop 效果。",
+      "**先檢查陰影、紋理和光澤。** PhotoCraft 與 Compositor 都無法完全重現 Photoshop 的所有效果。",
     switchRowTemplates: "Photoshop 範本",
     switchLookedRight: "{{total}} 個中有 {{passed}} 個顯示正確",
     switchRowLayer: "在範本中移動或隱藏一個圖層",
@@ -5093,10 +5093,10 @@ const messages = {
     switchOpenedSmall: "成功開啟我們的小型測試檔案",
     switchDidntOpen: "無法開啟",
     switchNoteWebSamples:
-      "**在 PhotoCraft 網頁版（0.24.6）中，22 個小型 PSD 範例有 12 個與 Photoshop 色彩完全一致。** 另有 5 個在每個色版的差異都在 8 個色階以內（共 22 個中有 17 個在此範圍內），已排除 3 個 32-bit 檔案與 1 個裁切不同的檔案；這些範例與上述範本無關。 ",
+      "**大多數顏色都一致或接近。** 我們的小型範例檔案中有幾份看起來明顯不同，所以對任何錯不起的顏色，都請仔細檢查。 ",
     switchNoteResultsLink: "查看結果",
     switchNoteBackInPs:
-      "**檔案在 PhotoCraft 中看起來不同，存回 Photoshop 後仍可能完全正常。** 全部 23 個 8-bit 範例存回 Photoshop 後都與原檔完全一致。我們在網頁版中只新增了一個空白圖層，全部 26 個檔案重新開啟時都保留了該圖層，以及相同的尺寸、色彩深度與圖層類型。 ",
+      "**檔案在 PhotoCraft 裡看起來不同，回到 Photoshop 後仍可能完全正常。** 傳回去之前，請在那邊檢查你自己的修改。 ",
     switchNoteBackInPsLink: "存回 Photoshop 的檔案",
     photoshopVerdict:
       "**如果你需要熟悉的圖層與快速鍵，請選擇 PhotoCraft。** 你可以將含圖層的 PSD 寄回供修改，但請先在 Photoshop 中確認。\n\n如果你偏好較簡潔的工作區，且通常只需交付最終成品圖，可以在 Mac 上選擇 Compositor 進行快速編輯。需要濾鏡與腳本時，請選擇 GIMP。\n\n當客戶需要 PSD 的每個部分都保持可編輯，或團隊仰賴外掛程式、動作或可重複使用的智慧型物件樣機時，請保留使用 Photoshop。",
