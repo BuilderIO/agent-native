@@ -65,8 +65,8 @@
       "t": "**在原位置试用其他镜头。**您可以通过试镜，在时间线上的同一位置比较多个镜头。"
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
-      "h": "d3805de07af4",
-      "t": "**快速导出成品视频。** 导出一部五分钟影片所用时间不到 Kdenlive 的一半，Kdenlive 是我们测速中第二快的应用。"
+      "h": "aa43d6867168",
+      "t": "**导出更快。**Final Cut Pro 比三款免费编辑器都快。"
     },
     "alt:final-cut-pro:orig.rev.good[3]": {
       "h": "8b26b2d81aaf",
@@ -169,8 +169,8 @@
       "t": "欧洲航天局"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "5c04063a4e16",
-      "t": "**在访谈播放时点击你想要的机位。** 我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。我们还没有试过在更长的剪辑中把整段场景当作单个片段使用。"
+      "h": "3d70eb8abeec",
+      "t": "**在访谈播放时点击你想要的机位。**"
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -185,8 +185,8 @@
       "t": "**移动场景前请先编组片段。**将镜头与它的标题和音乐编在一组，移动时它们就会保持对齐。如果忘了编组，它们就会留在原处。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "b590291c0dd5",
-      "t": "**抠出人物需要的操作超出了内置安装流程。** Object Mask 在 Mac 上发生崩溃，直到我们在终端中安装了较旧的软件包。"
+      "h": "74385121cf80",
+      "t": "默认配置下，**Object Mask 在 Mac 上可能会崩溃**。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -297,20 +297,20 @@
       "t": "这三款应用中，只有 FilmCraft 列出了**交换 Final Cut Pro XML (FCPXML) 的方式**。它列出的版本比 Apple 提供的导出版本更旧。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "4b9ff5bd88dc",
-      "t": "**沿时间线拖动，画面跟得上。** 在 Mac 应用里你几乎不用等下一帧画面。我们还没有对 Get 安装的网页版计时。"
+      "h": "8ba9909c32e3",
+      "t": "**沿时间线拖动，画面跟得上。** 在 Mac 应用里你几乎不用等下一帧画面。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "1af6c78a9e49",
-      "t": "**在同一场景内切换机位。** 在 Mac 版 FilmCraft 0.21.1 中，我们在播放过程中切到第二机位再切回。两次切镜在重新打开项目后都得以保留，并出现在导出的 MP4 中。嵌套序列可让你把整个场景当作一个片段复用。"
+      "h": "07f9dda8dbcf",
+      "t": "**在同一场景内切换机位。**嵌套序列可让你把整个场景当作一个片段复用。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
       "t": "**你的剪辑有一部分无法到达。** FilmCraft 在读取 FCPXML 时会跳过标题、独立音频片段、multicam 片段和同步片段。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
-      "h": "f22b2e2ab415",
-      "t": "**渐进式慢速可能以正常速度导出。** 当我们把片段设为渐进慢速时，FilmCraft 在预览和导出的视频中都以正常速度播放了它。"
+      "h": "92b4c229a70a",
+      "t": "**渐进式慢速可能以正常速度导出。**"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
       "h": "90da3986ffeb",
@@ -433,8 +433,8 @@
       "t": "**标题和效果的工作方式不同。** 文本和尺寸控件位于 Filters 之下。一位曾经的 Final Cut Pro 用户怀念那些现成的效果。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
-      "h": "9faa431cf0de",
-      "t": "**长时间导出比在 Final Cut Pro 中慢得多。** 在我们的五分钟影片上，Shotcut 花的时间几乎是 Kdenlive 的两倍，是 Final Cut Pro 的四倍多。"
+      "h": "6586d823ca8e",
+      "t": "**长时间导出比在 Final Cut Pro 中慢得多。**"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
       "h": "deeb3a92e742",
@@ -469,8 +469,8 @@
       "t": "我可以在新的 Shotcut 项目中打开旧项目吗？"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "a2daeb6a9625",
-      "t": "**可以。选择 File > Open MLT XML As Clip。** 我们将一个包含两个场景的项目作为单个片段添加到了新的时间线中。重新打开新项目后，两个场景都能播放，并出现在导出的 MP4 中。\n\n我们没有找到将所选内容原地合并为单个片段的方法。"
+      "h": "0dd8b54cd9ac",
+      "t": "**可以。选择 File > Open MLT XML As Clip。**\n\n我们没有找到将所选内容原地合并为单个片段的方法。"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -517,12 +517,12 @@
       "t": "FilmCraft 支持的 XML 版本"
     },
     "alt:final-cut-pro:compat.table.takeaway": {
-      "h": "3d6fe44a0882",
-      "t": "**我们尝试的 FCPXML 文件没有一个完整通过。** 我们也没有找到在这类编辑器中打开 Final Cut Pro 资料库的记录在案的方法。"
+      "h": "126efe181885",
+      "t": "**保留 Final Cut Pro 资源库。**导出 FCPXML 可能丢失部分剪辑内容。"
     },
     "alt:final-cut-pro:compat.table.caption": {
-      "h": "1822ec8a90ce",
-      "t": "FilmCraft 能读取我们测试的全部 11 个 FCPXML 文件，但没有一个能保留主时间线上的标题。10 条时间线没有视频片段，另有一条保留了 3 个嵌套片段。"
+      "h": "c93379c034fb",
+      "t": "FilmCraft 打开 FCPXML 时间线时，视频和标题可能都不见了。"
     },
     "alt:final-cut-pro:compat.table.col[0]": {
       "h": "eb8b9d804e34",
@@ -545,8 +545,8 @@
       "t": "我们的测试文件无法打开"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
-      "h": "3801e5fcac08",
-      "t": "我们的 FCPXML 项目打不开。你能带来的只有原始素材或成品影片。"
+      "h": "69f3173d5fd0",
+      "t": "你能带来的只有原始素材或成品影片。"
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
       "h": "d6dfb15a5464",
@@ -669,12 +669,12 @@
       "t": "Apple 的 Magnetic Timeline 默认把关联片段随镜头一起保留。**我们在三款基于轨道的编辑器中没有找到等效功能。** 四款应用都记录支持 SRT 字幕，因此即使你更换剪辑方式，也能带入字幕文件。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "402d4563ed0c",
-      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以看看 Kdenlive。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\n**如果要剪辑带字幕的单机位视频，可以选择 Shotcut。** 导入 SRT 文件前先把播放头移到开头，这样就完整保留了我们的字幕时间。播放头停在 10 秒处时，每条字幕都会晚 10 秒。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
+      "h": "8dced60c11a8",
+      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以看看 Kdenlive。**\n\n**如果要剪辑带字幕的单机位视频，可以选择 Shotcut。**导入 SRT 文件前先把播放头移到开头。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
     },
     "cmp:final-cut-pro:method": {
-      "h": "0f49eade2303",
-      "t": "在 FilmCraft 0.21.1 网页版中，一段设置为在 8 秒内从 100% 减速到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放。同一版本导入了两条字幕，并将两条都保存到了新的 SRT 文件中。它也读取了这 11 个 FCPXML 文件。\n\n在 Mac 上，Shotcut 26.11.15 在导出时让文字稳稳附着在有纹理的区域上，但在纯色方块上发生了漂移。在 Kdenlive 26.12.0 中，我们手动将追踪器的关键帧复制到了 Transform 中。导出的视频中，一个 SVG 标志跟随了主体。在 FilmCraft 网页版 0.21.1 中，使用默认设置进行的两次尝试里，遮罩追踪都在 120 帧的第 36 帧停止。到第 70 帧时，导出画面中的主体已移出遮罩范围。在另一项脚本检查中，FilmCraft 使用软件解码追踪了全部 45 帧，而使用 WebCodecs 时在第 17 帧停止。\n\nFilmCraft 的片段和图片展示的是 Mac 应用。\n\n我们在 Mac 上的 Kdenlive、独立版 FilmCraft Mac 应用和 Shotcut 中打开了相同的脚本构建项目。字幕来自影片本身。\n\n我们查看了 Kdenlive 同时显示的色轮和示波器。我们在 FilmCraft 网页编辑器和 Mac 版 Shotcut 中使用了色轮和示波器。\n\n我们还逐一查看了三款编辑器的菜单和工具以找出缺失功能。Get 安装的是 FilmCraft 0.21.1 网页版。\n\n我们在桌面应用之外、运行 macOS 26.6.2 的 Chrome 159.0.8154.113 中运行了它。FilmCraft 可以导入 SRT 字幕并将其另存为单独的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 同时保留了字幕和声音。其他功能检查来自开发商的文档和公开源代码。\n\n我们使用 FilmCraft 的命令行工具将一段 FilmCraft 剪辑导出为 FCPXML，并在 FilmCraft 中重新打开。Final Cut Pro 13.0.1 仅用于速度测试和拍摄相同剪辑的图片，我们尚未在 FilmCraft 中打开过它导出的项目。\n\nShotcut 和 Kdenlive 都能通过语音生成字幕。在 Kdenlive 中，更换已安装的软件包后，Object Mask 在静态图片上可以正常工作。我们没有测试移动主体。Final Cut Pro 是自身格式的基准，因此兼容性显示为“原生格式”。\n\n总体评分不计入这一项。我们在 Linux 的 Shotcut 26.11.15 中尝试了一个公开示例 FCPXML 文件，无法打开。\n\n我们在 Kdenlive 26.12.0 中通过 Open、OpenTimelineIO import、Add Clip 和拖放尝试打开自制的 FCPXML 1.13 测试项目，均未能打开。Kdenlive 手册将 Open 列为用于 .kdenlive 项目，而将 OpenTimelineIO import 列为单独选项。\n\nFinal Cut Pro 的功能详情来自 Apple，用户评价来自附有链接的报告。\n\n上方 12 月 22 日的导出耗时是另一项已完成的测试，仍然有效。2026 年 12 月。"
+      "h": "6acfe0d3cbe4",
+      "t": "在 FilmCraft 0.21.1 网页版中，一段设置为在 8 秒内从 100% 减速到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放。同一版本导入了两条字幕，并将两条都保存到了新的 SRT 文件中。它也读取了这 11 个 FCPXML 文件。\n\n在 Mac 上，Shotcut 26.11.15 在导出时让文字稳稳附着在有纹理的区域上，但在纯色方块上发生了漂移。在 Kdenlive 26.12.0 中，我们手动将追踪器的关键帧复制到了 Transform 中。导出的视频中，一个 SVG 标志跟随了主体。在 FilmCraft 网页版 0.21.1 中，使用默认设置进行的两次尝试里，遮罩追踪都在 120 帧的第 36 帧停止。到第 70 帧时，导出画面中的主体已移出遮罩范围。在另一项脚本检查中，FilmCraft 使用软件解码追踪了全部 45 帧，而使用 WebCodecs 时在第 17 帧停止。\n\nFilmCraft 的片段和图片展示的是 Mac 应用。\n\n我们在 Mac 上的 Kdenlive、独立版 FilmCraft Mac 应用和 Shotcut 中打开了相同的脚本构建项目。字幕来自影片本身。\n\n我们查看了 Kdenlive 同时显示的色轮和示波器。我们在 FilmCraft 网页编辑器和 Mac 版 Shotcut 中使用了色轮和示波器。\n\n我们还逐一查看了三款编辑器的菜单和工具以找出缺失功能。Get 安装的是 FilmCraft 0.21.1 网页版。\n\n我们在桌面应用之外、运行 macOS 26.6.2 的 Chrome 159.0.8154.113 中运行了它。FilmCraft 可以导入 SRT 字幕并将其另存为单独的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 同时保留了字幕和声音。其他功能检查来自开发商的文档和公开源代码。\n\n我们使用 FilmCraft 的命令行工具将一段 FilmCraft 剪辑导出为 FCPXML，并在 FilmCraft 中重新打开。Final Cut Pro 13.0.1 仅用于速度测试和拍摄相同剪辑的图片，我们尚未在 FilmCraft 中打开过它导出的项目。\n\nShotcut 和 Kdenlive 都能通过语音生成字幕。在 Kdenlive 中，更换已安装的软件包后，Object Mask 在静态图片上可以正常工作。我们没有测试移动主体。Final Cut Pro 是自身格式的基准，因此兼容性显示为“原生格式”。\n\n总体评分不计入这一项。我们在 Linux 的 Shotcut 26.11.15 中尝试了一个公开示例 FCPXML 文件，无法打开。\n\n我们在 Kdenlive 26.12.0 中通过 Open、OpenTimelineIO import、Add Clip 和拖放尝试打开自制的 FCPXML 1.13 测试项目，均未能打开。Kdenlive 手册将 Open 列为用于 .kdenlive 项目，而将 OpenTimelineIO import 列为单独选项。\n\nFinal Cut Pro 的功能详情来自 Apple，用户评价来自附有链接的报告。\n\n上方 12 月 22 日的导出耗时是另一项已完成的测试，仍然有效。2026 年 12 月。\n\nFilmCraft 能读取我们测试的全部 11 个 FCPXML 文件，但没有一个能保留主时间线上的标题。10 条时间线没有视频片段，另有一条保留了 3 个嵌套片段。\n\n在 Mac 版 FilmCraft 0.21.1 中，我们在 Write 模式下于播放过程中移动了轨道推子。重新打开项目后，推子重复了这些移动。\n\n在 Mac 版 FilmCraft 0.21.1 中，我们在播放过程中切到第二机位再切回。两次切镜在重新打开项目后都得以保留，并出现在导出的 MP4 中。\n\nKdenlive (Mac). 我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\n导出一段一分钟的 ProRes 影片耗时约 74 秒，而 Final Cut Pro 仅需约 6 秒。\n\n在我们的五分钟影片上，Shotcut 花的时间几乎是 Kdenlive 的两倍，是 Final Cut Pro 的四倍多。"
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -701,12 +701,12 @@
       "t": "Kdenlive 的 Object Mask 在 Mac 上发生崩溃，直到我们在终端中安装了较旧的软件包。我们没有测试移动的人物。我们在 Shotcut 和 FilmCraft 中都没有找到自动主体抠像功能。"
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "13297dc8f192",
-      "t": "我们将一个 SRT 文件导入 FilmCraft，编辑了字幕，并保存了新的 SRT 文件。"
+      "h": "efa0221ba42a",
+      "t": "在 FilmCraft 中可以编辑 SRT 字幕并另存为新的 SRT 文件。"
     },
     "cmp:final-cut-pro:row:nest.note": {
-      "h": "9b0c866203b3",
-      "t": "在 Shotcut 中，我们将一个已保存的项目作为单个片段添加到了另一条时间线中。重新打开后两个场景都保留下来，并出现在导出的 MP4 中。我们没有找到将所选片段原地转为序列的方法。"
+      "h": "c46a49f7e0d8",
+      "t": "Shotcut 能把已保存的整个项目当作片段使用。要复用部分时间线，先将它另存为独立项目。"
     },
     "cmp:final-cut-pro:row:auditions.note": {
       "h": "a62f412973b2",
@@ -933,8 +933,8 @@
       "t": "制作 YouTube 访谈应该用哪款剪辑软件？"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "528b60aa1643",
-      "t": "**多机位选 Kdenlive，快速加字幕选 Shotcut。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\nShotcut 可以直接在应用内下载语音模型。"
+      "h": "18f13f2e1b7c",
+      "t": "**多机位选 Kdenlive，快速加字幕选 Shotcut。**播放期间点击某个机位即可切过去。\n\nShotcut 可以直接在应用内下载语音模型。"
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",
@@ -953,8 +953,8 @@
       "t": "FilmCraft 的交换格式"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**边听边录制音量变化。** 在 Mac 版 FilmCraft 0.21.1 中，我们在 Write 模式下于播放过程中移动了轨道推子。重新打开项目后，推子重复了这些移动。"
+      "h": "4365af553c16",
+      "t": "**边听边记录音量变化。**在 Mac 版 FilmCraft 中切换到 Write 模式，播放时移动音轨推子。混音会随项目一起保存。"
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",
@@ -973,16 +973,16 @@
       "t": "无需重新编码视频即可裁剪录制内容"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
-      "h": "923c27f2a199",
-      "t": "**这里的导出速度最慢。** 导出一段一分钟的 ProRes 影片耗时约 74 秒，而 Final Cut Pro 仅需约 6 秒。"
+      "h": "e7e5d3ae52e1",
+      "t": "**导出 ProRes 要多留时间。**Mac 版 FilmCraft 在这几款编辑器中最慢。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
-      "h": "ec8351968a80",
-      "t": "**处理 4K 素材时可能会中断。** FilmCraft 在处理 4K 片段时中断了两次，其中一次发生在导出结束时。"
+      "h": "d55afa8edb11",
+      "t": "**导出 4K 前先保存项目。**网页版可能会中途停止，导致视频没有保存。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
-      "h": "034ced982e8f",
-      "t": "**退出前请先关闭项目。** 每次我们未关闭项目就直接退出时，Shotcut 都会崩溃。"
+      "h": "f46812705059",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**否则可能会崩溃。"
     },
     "cmp:final-cut-pro:add[1].scope": {
       "h": "6579396a856b",

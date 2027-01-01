@@ -25,8 +25,8 @@
       "t": "**Wie Premiere Pro hat Kdenlive separate Arbeitsbereiche für verschiedene Aufgaben.** Du kannst im selben Projekt vom Sortieren des Videomaterials zum Schneiden, Abmischen des Tons und Korrigieren der Farben wechseln."
     },
     "rev:kdenlive:result": {
-      "h": "150c9488287e",
-      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie während der Wiedergabe auf die gewünschte Einstellung. In Kdenlive für Mac wechselten wir von einer Einstellung zur anderen und wieder zurück. Das exportierte MP4 behielt beide Schnitte bei.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
+      "h": "99a6b5953c10",
+      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie während der Wiedergabe auf die gewünschte Einstellung.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "0e48616f96a6",
-      "t": "**Du kannst zwischen Kameras schneiden und mit Kopien in niedrigerer Auflösung arbeiten.** In unserem Mac-Test nutzte Kdenlive das ursprüngliche 4K-Material für das fertige Video. Untertitel aus Sprache und das Freistellen einer Person gibt es auch, du musst sie aber zuerst einrichten.\n\n**Beim Ton zeigen sich Lücken.** Im Mixer kannst du die Lautstärke jeder Spur einstellen, aber wir fanden keine Möglichkeit, Fader-Bewegungen aufzunehmen. Kdenlive kann einen Mix auf den Broadcast-Lautheitsstandard setzen, wir fanden jedoch kein Lautheitsmessgerät zur Überprüfung."
+      "h": "a02e2df41db9",
+      "t": "**Du kannst zwischen Kameras schneiden und mit Kopien in niedrigerer Auflösung arbeiten.** Untertitel aus Sprache und das Freistellen einer Person gibt es auch, du musst sie aber zuerst einrichten.\n\n**Beim Ton zeigen sich Lücken.** Im Mixer kannst du die Lautstärke jeder Spur einstellen, aber wir fanden keine Möglichkeit, Fader-Bewegungen aufzunehmen. Kdenlive kann einen Mix auf den Broadcast-Lautheitsstandard setzen, wir fanden jedoch kein Lautheitsmessgerät zur Überprüfung."
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -73,8 +73,8 @@
       "t": "**Einige Editoren berichten von Abstürzen oder ruckeligen Vorschauen**, wenn sie Effekte hinzufügen. Kdenlive bewahrt ältere Kopien Ihres Projekts auf, zu denen Sie zurückkehren können."
     },
     "rev:kdenlive:v.bad[1]": {
-      "h": "669ce68b7168",
-      "t": "**Für gemeinsame Projekte eignet es sich schlecht.** Unsere Premiere-Pro-Projekte ließen sich in Kdenlive nicht öffnen, und keine der Timelines, die wir zwischen den beiden Programmen übertragen haben, kam intakt zurück. Auch bei Kdenlive-eigenen Timelines können Titel und Farben in anderen Editoren verloren gehen."
+      "h": "7e6406992ad1",
+      "t": "**Wechseln Sie nicht mitten im Projekt.** Zwischen Kdenlive und Premiere können sich Titel, Blenden und Bildausschnitt ändern."
     },
     "rev:kdenlive:v.bad[2]": {
       "h": "691e43d0dfcd",
@@ -205,8 +205,8 @@
       "t": "Was du übernimmst"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "927a64c2f418",
-      "t": "**Keine der 12 Timelines, die wir aus Premiere exportierten, kam intakt zurück.** Kdenlive öffnete auch unsere Premiere-Projekte oder unser Final Cut Pro-Testprojekt nicht."
+      "h": "c66a330a02a5",
+      "t": "**Schließen Sie laufende Projekte in Premiere oder Final Cut Pro ab.** Beim Export der Timeline können Änderungen verloren gehen."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Auf dem Mac nicht unterstützt"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "f7f0d38760a6",
-      "t": "Unsere ließ sich nicht öffnen. Um einen Schnitt zu übertragen, braucht es eine exportierte Timeline, und keine unserer 12 kam intakt zurück."
+      "h": "597cc60cc684",
+      "t": "Exportieren Sie zuerst die Timeline aus Premiere. Planen Sie Nacharbeit ein."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "d6dfb15a5464",
@@ -237,16 +237,16 @@
       "t": "Lässt sich nicht öffnen"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "3801e5fcac08",
-      "t": "Unser FCPXML-Projekt ließ sich nicht öffnen. Das Originalmaterial oder ein fertiger Film ist das, was Sie mitbringen können."
+      "h": "69f3173d5fd0",
+      "t": "Das Originalmaterial oder ein fertiger Film ist das, was Sie mitbringen können."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 von 12 intakt"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "0925a49a8f56",
-      "t": "Neun unserer Projekte öffneten sich mit **einem fehlenden Titel, einem fehlenden Fade** oder einem Bild in falscher Größe oder an falscher Stelle. Die anderen drei kamen mit kleineren Einstellungen zu Premiere zurück."
+      "h": "d3de77931670",
+      "t": "Prüfen Sie Titel und Überblendungen. Zurück in Premiere können Aufnahmen kleiner oder verschoben sein."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -305,8 +305,8 @@
       "t": "Was kann ich retten, wenn beim Bearbeiten etwas schiefgeht?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "a9f2e05800d9",
-      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** In Kdenlive für Mac öffneten wir die Version aus der Zeit vor dem Hinzufügen eines zweiten Clips. Die neuere Version blieb mit beiden Clips unversehrt auf der Festplatte."
+      "h": "9134216444c4",
+      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** Die neuere Fassung können Sie behalten."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -381,16 +381,16 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "38dafea11c4d",
-      "t": "**Das Standard-Setup auf dem Mac schlug in unserem Test fehl.** Object Mask stürzte ab, als wir versuchten, eine Freistellung zu erstellen."
+      "h": "74385121cf80",
+      "t": "**Object Mask kann auf dem Mac abstürzen**, wenn Sie die Standardeinstellungen verwenden."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "07ff69a3985d",
       "t": "Wir erhielten erst eine Maske, nachdem wir ältere Pakete im Terminal installiert hatten. Wir haben keine sich bewegende Person getestet."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "d4d9fb158f12",
-      "t": "**Wenn Sie einen Greenscreen haben, verwenden Sie stattdessen Chroma Key.** Der Ersatzhintergrund war in unserer exportierten MP4-Datei zu sehen."
+      "h": "d6af17eb30c7",
+      "t": "**Wenn Sie einen Greenscreen haben, verwenden Sie stattdessen Chroma Key.**"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -437,8 +437,8 @@
       "t": "Ist Kdenlive ein guter Ersatz für Final Cut Pro?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "6cf052e594ff",
-      "t": "**Das ist es, wenn Sie den Mac verlassen oder etwas Kostenloses möchten.** Sie werden die magnetische Timeline vermissen, eine Einstellung durch ihre Beschreibung zu finden und die automatische Rahmung für vertikale Videos.\n\nSie behalten Farbroller, Multicam-Schnitt und Objekterkennung. Ein fünfminütiger Film brauchte auf unserem Mac mehr als doppelt so lange für den Export wie in Final Cut Pro."
+      "h": "270e5bbccddf",
+      "t": "**Das ist es, wenn Sie den Mac verlassen oder etwas Kostenloses möchten.** Sie werden die magnetische Timeline vermissen, eine Einstellung durch ihre Beschreibung zu finden und die automatische Rahmung für vertikale Videos.\n\nSie behalten Farbroller, Multicam-Schnitt und Objekterkennung."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -473,8 +473,8 @@
       "t": "Kdenlive hat die drei Premiere-Projekte, die wir auf einem Mac getestet haben, abgelehnt."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "bc5d33127496",
-      "t": "Keine der 12 Timelines, die wir aus Premiere exportierten, überstand eine kleine Bearbeitung in Kdenlive intakt. Neun sahen schon falsch aus, als Kdenlive sie öffnete, und die anderen drei kamen mit kleineren Einstellungen zu Premiere zurück."
+      "h": "d3de77931670",
+      "t": "Prüfen Sie Titel und Überblendungen. Zurück in Premiere können Aufnahmen kleiner oder verschoben sein."
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Im Lift/Gamma/Gain-Effekt von Kdenlive verschiebt das Ziehen des Gamma-Farbrads den synthetischen Vorschaoclip zu warmem Magenta, bevor er sanft zu neutral zurückkehrt"
+    },
+    "rev:kdenlive:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "Vergleichen Sie die Geschwindigkeitsnoten nicht direkt. Sie beruhen auf unterschiedlichen Tests."
     }
   }
 }

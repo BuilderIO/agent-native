@@ -21,12 +21,12 @@
       "t": "Qu’est-ce qui vous semblera familier dans Premiere Pro ?"
     },
     "rev:filmcraft:body": {
-      "h": "fae4c1c77a83",
-      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD, mais l'exportation en ProRes a été très lente. Nous n'avons pas chronométré la version que vous installez ici."
+      "h": "0b187ed93143",
+      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD, mais l'exportation en ProRes a été très lente."
     },
     "rev:filmcraft:result": {
-      "h": "5a2dac7514df",
-      "t": "**Un export 4K peut échouer sans laisser de fichier.** FilmCraft s’est arrêté deux fois pendant notre travail avec des clips 4K, une fois à la fin d’un export, bien qu’un autre export avec les mêmes paramètres ait fonctionné."
+      "h": "bcdf11a9ad6d",
+      "t": "**Vérifiez le fichier avant de l’envoyer.** L’export 4K peut échouer à la toute fin."
     },
     "rev:filmcraft:snag": {
       "h": "186c6e1fd5f8",
@@ -61,12 +61,12 @@
       "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "be7d4eca60c6",
-      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
+      "h": "4365af553c16",
+      "t": "**Enregistrez les variations de volume à l’écoute.** Dans FilmCraft pour Mac, déplacez le curseur de la piste en mode Write pendant la lecture. Le mixage est enregistré avec le projet."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "970ca2c3b935",
-      "t": "**Déplacer un montage depuis Premiere peut signifier le reconstruire.** FilmCraft ne peut pas ouvrir les projets Premiere, et chaque timeline que nous avons exportée depuis Premiere a perdu le lien vers ses clips."
+      "h": "cab989c77b48",
+      "t": "**Vous risquez de devoir refaire le montage Premiere.** FilmCraft peut ouvrir la séquence exportée sans retrouver les rushes."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -173,8 +173,8 @@
       "t": "Puis-je récupérer mes projets Premiere Pro ?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "87956f3c80e9",
-      "t": "**Un plan de remplacement peut commencer au mauvais endroit.** La commande From Bin de FilmCraft a démarré l’un des nôtres au début du clip au lieu de notre coupe. Match Frame a réussi les quatre une fois la position réglée.\n\n**Les propres exports de FilmCraft peuvent perdre du travail.** Un titre a disparu lorsqu’il a enregistré un montage en Final Cut Pro 7 XML ou AAF et l’a rouvert. AAF a aussi perdu le changement de vitesse, le zoom et les réglages de couleur, que XML a conservés.\n\n**Un montage Kdenlive peut perdre ses titres et sa couleur.** Dans le seul film que nous avons essayé, les images et la musique sont passées, mais les titres et les réglages de couleur manquaient et trois transitions sont devenues des fondus enchaînés."
+      "h": "02d05d54903d",
+      "t": "**Vérifiez la première image de chaque plan de remplacement.** From Bin peut repartir du début du clip. Réglez le point d’entrée avec Match Frame.\n\n**Gardez le montage original.** Final Cut Pro 7 XML et AAF peuvent perdre des titres. AAF peut aussi perdre les changements de vitesse, le zoom et les corrections de couleur.\n\n**Vous venez de Kdenlive ?** Vérifiez les titres et la couleur. Certaines transitions deviennent des fondus enchaînés."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "Ce que vous importez"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "ef504f83b5ef",
-      "t": "**Les sous-titres sont transférés, mais pas votre montage.** Aucune des 12 timelines que nous avons exportées depuis Premiere n’est arrivée intacte."
+      "h": "430a0dd318ba",
+      "t": "**Les sous-titres sont transférés, mais pas votre montage.**"
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "0 sur 12 intacts"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "37eccdabcb4a",
-      "t": "Les coupes sont arrivées, mais **chaque plan manquait** dans les 12 timelines que nous avons exportées depuis Premiere."
+      "h": "badc5743bbb3",
+      "t": "Les coupes peuvent rester en place même si **tous les plans manquent**."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -225,8 +225,8 @@
       "t": "Pouvez-vous reprendre un montage de Premiere Pro ?"
     },
     "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
-      "h": "5d73d4542d1e",
-      "t": "**Pas un projet sur lequel vous devez continuer à travailler.** FilmCraft ne peut pas ouvrir un projet Premiere, et aucune des timelines exportées depuis Premiere ne s’est ouverte correctement."
+      "h": "9759a86a1d6f",
+      "t": "**Gardez Premiere pour retravailler le projet.** FilmCraft n’ouvre pas les fichiers .prproj."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
       "h": "7904b2d3b615",
@@ -369,8 +369,8 @@
       "t": "Puis-je baisser la musique dès que quelqu’un commence à parler ?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "bf90856c88e5",
-      "t": "**Le mixeur retient les changements de volume même quand la ligne sur le clip semble plate.** Dans FilmCraft 0.21.1 pour Mac, le fader de piste a rejoué les changements enregistrés en mode Write après la réouverture du projet.\n\n**Les plug-ins audio restent en arrière.** FilmCraft ne peut charger ni VST3 ni Audio Units, alors un mix qui en dépend doit être reconstruit."
+      "h": "12b4c282905e",
+      "t": "**Le mixeur retient les changements de volume même quand la ligne sur le clip semble plate.** Sur Mac, enregistrez le volume de la piste en mode Write.\n\n**Les plug-ins audio restent en arrière.** FilmCraft ne peut charger ni VST3 ni Audio Units, alors un mix qui en dépend doit être reconstruit."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -473,16 +473,16 @@
       "t": "FilmCraft ne peut pas ouvrir les fichiers de projet Premiere."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "a7fc8b54cf85",
-      "t": "Dans FilmCraft 0.21.1 pour Mac, nous avons changé de caméra deux fois pendant la lecture. Les deux coupes apparaissaient dans le MP4 exporté. Nous n’avons pas essayé le changement de caméra dans Premiere Pro."
+      "h": "831fc315c00c",
+      "t": "Dans FilmCraft pour Mac, changez de caméra pendant la lecture. Le MP4 conserve les coupes."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
       "t": "Les deux permettent d’utiliser une séquence comme clip dans une autre. Nous n’avons pas créé de montage imbriqué dans l’une ou l’autre application."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "07f5569b68ed",
-      "t": "Nous avons enregistré les mouvements du fader de piste dans FilmCraft 0.21.1 pour Mac. Nous n’avons essayé cela ni dans Premiere Pro ni dans l’édition web de FilmCraft."
+      "h": "6dc6fa0c1159",
+      "t": "Dans FilmCraft pour Mac, déplacez le curseur de la piste en mode Write pendant la lecture. Le mixage est enregistré avec le projet. Nous n’avons essayé cela ni dans Premiere Pro ni dans l’édition web de FilmCraft."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
@@ -645,8 +645,12 @@
       "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
     },
     "rev:filmcraft:v.bad[3]": {
-      "h": "ec8351968a80",
-      "t": "**Il peut s’arrêter en travaillant en 4K.** FilmCraft s’est arrêté deux fois avec des séquences 4K, dont une à la fin d’une exportation."
+      "h": "d55afa8edb11",
+      "t": "**Enregistrez avant d’exporter en 4K.** La version web peut s’arrêter sans enregistrer la vidéo."
+    },
+    "rev:filmcraft:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "Les notes de vitesse reposent sur des tests différents. Ne les comparez pas directement."
     }
   }
 }

@@ -21,12 +21,12 @@
       "t": "O que vai parecer familiar no Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "fae4c1c77a83",
-      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD, mas exportar para ProRes foi muito lento. Não cronometramos a versão que você instala aqui."
+      "h": "0b187ed93143",
+      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD, mas exportar para ProRes foi muito lento."
     },
     "rev:filmcraft:result": {
-      "h": "5a2dac7514df",
-      "t": "**Uma exportação em 4K pode falhar sem deixar nenhum arquivo.** O FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K, uma vez no final de uma exportação, embora outra exportação com as mesmas configurações tenha funcionado."
+      "h": "bcdf11a9ad6d",
+      "t": "**Confira o arquivo antes de enviar.** A exportação em 4K pode falhar no fim."
     },
     "rev:filmcraft:snag": {
       "h": "186c6e1fd5f8",
@@ -61,12 +61,12 @@
       "t": "**Suas legendas continuam editáveis.** Você pode importar um arquivo SRT, corrigir o texto e salvá-lo novamente como um arquivo separado."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "be7d4eca60c6",
-      "t": "**Grave mudanças de volume enquanto ouve.** No FilmCraft para Mac, o modo Write salvou os movimentos do fader e os reproduziu quando o projeto foi reaberto."
+      "h": "4365af553c16",
+      "t": "**Grave as mudanças de volume enquanto ouve.** No FilmCraft para Mac, mova o fader da faixa no modo Write durante a reprodução. A mixagem fica salva no projeto."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "970ca2c3b935",
-      "t": "**Mover uma edição do Premiere pode significar reconstruí-la.** O FilmCraft não consegue abrir projetos do Premiere, e toda linha do tempo que exportamos do Premiere perdeu o vínculo com seus clipes."
+      "h": "cab989c77b48",
+      "t": "**Talvez você precise refazer a edição do Premiere.** O FilmCraft pode abrir a linha do tempo exportada sem vincular os vídeos."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -173,8 +173,8 @@
       "t": "Posso levar meus projetos do Premiere Pro comigo?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "87956f3c80e9",
-      "t": "**Um plano de substituição pode começar no lugar errado.** O comando From Bin do FilmCraft começou um dos nossos no início do clipe em vez de no nosso corte. Match Frame acertou os quatro depois que definimos a posição.\n\n**As próprias exportações do FilmCraft podem perder trabalho.** Um título sumiu quando ele salvou uma edição como Final Cut Pro 7 XML ou AAF e a reabriu. O AAF também perdeu a alteração de velocidade, o zoom e os ajustes de cor, que o XML manteve.\n\n**Uma edição do Kdenlive pode perder títulos e cor.** No único filme que testamos, a metragem e a música foram transferidas, mas os títulos e ajustes de cor estavam faltando e três transições viraram crossfades."
+      "h": "02d05d54903d",
+      "t": "**Confira o primeiro quadro de cada cena substituída.** From Bin pode voltar ao início do clipe. Use Match Frame para definir a entrada.\n\n**Guarde a edição original.** Final Cut Pro 7 XML e AAF podem perder títulos. O AAF também pode perder mudanças de velocidade, zoom e ajustes de cor.\n\n**Vem do Kdenlive?** Confira títulos, cores e transições que podem ter virado fusões."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "O que você traz"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "ef504f83b5ef",
-      "t": "**As legendas são transferidas, mas sua edição não.** Nenhuma das 12 linhas do tempo que exportamos do Premiere chegou intacta."
+      "h": "430a0dd318ba",
+      "t": "**As legendas são transferidas, mas sua edição não.**"
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "0 de 12 intactas"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "37eccdabcb4a",
-      "t": "Os cortes chegaram, mas **todos os planos estavam faltando** em todas as 12 linhas do tempo que exportamos do Premiere."
+      "h": "badc5743bbb3",
+      "t": "Os cortes podem permanecer mesmo quando **faltam todas as cenas**."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -225,8 +225,8 @@
       "t": "Você pode continuar uma edição do Premiere Pro?"
     },
     "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
-      "h": "5d73d4542d1e",
-      "t": "**Não se você ainda precisa continuar trabalhando nele.** O FilmCraft não abre um projeto do Premiere, e nenhuma das linhas do tempo que exportamos do Premiere abriu corretamente."
+      "h": "9759a86a1d6f",
+      "t": "**Mantenha o Premiere para revisar o projeto.** O FilmCraft não abre arquivos .prproj."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
       "h": "7904b2d3b615",
@@ -369,8 +369,8 @@
       "t": "Consigo baixar a música quando alguém começa a falar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "bf90856c88e5",
-      "t": "**O mixer lembra mudanças de volume mesmo quando a linha no clipe parece plana.** No FilmCraft 0.21.1 para Mac, o fader da trilha reproduziu as mudanças gravadas no modo Write depois que o projeto foi reaberto.\n\n**Plug-ins de áudio ficam para trás.** O FilmCraft não pode carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser refeita."
+      "h": "12b4c282905e",
+      "t": "**O mixer lembra mudanças de volume mesmo quando a linha no clipe parece plana.** No Mac, grave o volume da faixa no modo Write.\n\n**Plug-ins de áudio ficam para trás.** O FilmCraft não pode carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser refeita."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -473,16 +473,16 @@
       "t": "O FilmCraft não abre arquivos de projeto do Premiere."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "a7fc8b54cf85",
-      "t": "No FilmCraft 0.21.1 para Mac, alternamos entre câmeras duas vezes durante a reprodução. Os dois cortes apareceram no MP4 exportado. Não testamos a troca de câmeras no Premiere Pro."
+      "h": "831fc315c00c",
+      "t": "No FilmCraft para Mac, alterne entre câmeras durante a reprodução. O MP4 mantém os cortes."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
       "t": "Os dois permitem usar uma sequência como clipe em outra. Ainda não criamos uma edição aninhada em nenhum dos aplicativos."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "07f5569b68ed",
-      "t": "Gravamos movimentos do fader da faixa no FilmCraft 0.21.1 para Mac. Não tentamos isso no Premiere Pro nem na edição web do FilmCraft."
+      "h": "6dc6fa0c1159",
+      "t": "No FilmCraft para Mac, mova o fader da faixa no modo Write durante a reprodução. A mixagem fica salva no projeto. Não tentamos isso no Premiere Pro nem na edição web do FilmCraft."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
@@ -645,8 +645,12 @@
       "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
     },
     "rev:filmcraft:v.bad[3]": {
-      "h": "ec8351968a80",
-      "t": "**Pode travar durante trabalhos em 4K.** O FilmCraft parou duas vezes com clipes em 4K, uma delas no final de uma exportação."
+      "h": "d55afa8edb11",
+      "t": "**Salve antes de exportar em 4K.** A versão web pode parar sem salvar o vídeo."
+    },
+    "rev:filmcraft:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "As notas de velocidade vêm de testes diferentes. Evite compará-las diretamente."
     }
   }
 }

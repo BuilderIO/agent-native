@@ -73,8 +73,8 @@
       "t": "**你的 Premiere Pro 專案打不開。**我們也找不到從 Premiere 匯入可編輯時間軸的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f0b203a6cec6",
-      "t": "**結束前先關閉專案。** 每當我們在專案開啟時結束應用程式，Shotcut 都會當機。我們已儲存的工作內容則完好無損。"
+      "h": "f46812705059",
+      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**否則可能會當機。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -177,8 +177,8 @@
       "t": "您帶過來的內容"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "4d0fe2c2592b",
-      "t": "**你的片段和完成影片能跟你走，但編輯成果不行。**我們試過的專案和時間軸，沒有一個能以編輯形式開啟。"
+      "h": "55193f72a73b",
+      "t": "**你的片段和完成影片能跟你走，但編輯成果不行。**"
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,16 +193,16 @@
       "t": "Linux 不支援"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e833d8d96bd6",
-      "t": "Shotcut 無法匯入它們，我們試過的三個範例專案沒有一個能開啟。"
+      "h": "54531d89df09",
+      "t": "Shotcut 無法匯入 Premiere 專案。"
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "沒有一個能以可編輯專案的形式開啟"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "3f3d49b030de",
-      "t": "我們每一種各試了一個，沒有一個能以編輯形式開啟。EDL 和 OpenTimelineIO 匯入還在計畫中，所以目前**只有片段和完成影片能帶過去**。"
+      "h": "c36c9639bd8a",
+      "t": "EDL 和 OpenTimelineIO 匯入還在計畫中，所以目前**只有片段和完成影片能帶過去**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "afc2e6af09e6",
@@ -365,8 +365,8 @@
       "t": "Shotcut 需要什麼樣的電腦？"
     },
     "rev:shotcut:qa[2][1]": {
-      "h": "c79607120fa7",
-      "t": "**HD 影片至少需要 8 GB 記憶體和四個處理器核心。**4K 影片則需要 16 GB 記憶體和八個核心。\n\nShotcut 可在 Windows 10 或 11、macOS 12 或更新版本，以及大多數近期版本的 Linux 上執行。如果您的 Mac 只能使用 macOS 11，請改下載版本 24.11.17。"
+      "h": "b936ca154951",
+      "t": "**HD 影片至少需要 8 GB 記憶體和四個處理器核心。**4K 影片則需要 16 GB 記憶體和八個核心。\n\nShotcut 可在 Windows 10 或 11、macOS 12 或更新版本，以及大多數近期版本的 Linux 上執行。如果您的 Mac 只能使用 macOS 11，請改下載Shotcut 24.11.17。"
     },
     "rev:shotcut:qa[2][2]": {
       "h": "80b6866caafe",
@@ -377,8 +377,8 @@
       "t": "我該選 Shotcut 還是 Kdenlive？"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "7c7348b06e8b",
-      "t": "**如果你的影片簡短單純，請先用 Shotcut。** 如果你用多台相機拍攝，可以看看 Kdenlive。播放期間點選某個機位即可切換過去。我們在 Mac 上做的兩次切換都保留在匯出的 MP4 中。\n\nKdenlive 也能和其他編輯器交換時間軸，但我們的專案匯回後都無法完整保留。一位用過兩者的使用者覺得 Shotcut 比較簡單、Kdenlive 功能比較齊全，並建議都試試看。"
+      "h": "6b7a6d9c6546",
+      "t": "**如果你的影片簡短單純，請先用 Shotcut。** 如果你用多台相機拍攝，可以看看 Kdenlive。播放期間點選某個機位即可切換過去。\n\nKdenlive 也能和其他編輯器交換時間軸，但我們的專案匯回後都無法完整保留。一位用過兩者的使用者覺得 Shotcut 比較簡單、Kdenlive 功能比較齊全，並建議都試試看。"
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Shotcut 適合取代 Final Cut Pro 嗎？"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "73a9dd1fd3b0",
-      "t": "**簡單影片可以**，而且它也能在 Windows 和 Linux 上執行。你會失去磁性時間軸、多機位剪輯、依內容搜尋片段，以及不用綠幕就能切出人物。\n\nFinal Cut Pro 也能自行將寬鏡頭重新構圖給手機用。一部五分鐘的影片在我們的 Mac 上用 Shotcut 匯出約花了四倍時間。\n\n我們試過的那一個 Final Cut Pro XML 檔案沒有以編輯形式開啟。"
+      "h": "b81253ae662d",
+      "t": "**簡單影片可以**，而且它也能在 Windows 和 Linux 上執行。你會失去磁性時間軸、多機位剪輯、依內容搜尋片段，以及不用綠幕就能切出人物。\n\nFinal Cut Pro 也能自行將寬鏡頭重新構圖給手機用。\n\n我們試過的那一個 Final Cut Pro XML 檔案沒有以編輯形式開啟。"
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -409,8 +409,8 @@
       "t": "26.9 版的安全公告"
     },
     "rev:shotcut:note:prproj": {
-      "h": "caf5c7f779e4",
-      "t": "我們在 Linux 上試過的三個 Premiere Pro 專案都無法在 Shotcut 中開啟，而 Shotcut 沒有匯入這些專案的功能。"
+      "h": "54531d89df09",
+      "t": "Shotcut 無法匯入 Premiere 專案。"
     },
     "rev:shotcut:note:exchange": {
       "h": "a0ecbaa034b5",
@@ -573,16 +573,16 @@
       "t": "我能從剪輯一路做到匯出，處理多軌影片嗎？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "c52e8f158226",
-      "t": "標題、溶接、色彩和音樂全都放在同一條時間軸上。**在同一台 Mac 上，我們那部五分鐘影片的匯出時間約為 Final Cut Pro 的四倍。**"
+      "h": "1b02ff7ba118",
+      "t": "標題、溶接、色彩和音樂全都放在同一條時間軸上。"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
       "t": "硬體編碼和解碼在你開啟之前都是關閉的。我們尚未手動剪輯過一部完整影片，而有一位評論者回報，播放含文字或效果的片段時會卡頓。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "75e7eb32381f",
-      "t": "**每當我們在專案開啟時結束應用程式，Shotcut 都會當機。** 先關閉專案即可避免當機。我們已儲存的工作內容完好無損。"
+      "h": "f46812705059",
+      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**否則可能會當機。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -731,6 +731,10 @@
     "rev:shotcut:qa[6][2]": {
       "h": "8d643d6c1704",
       "t": "Shotcut 關於 27.1 預覽版的公告"
+    },
+    "rev:shotcut:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "兩款剪輯軟體的速度評等來自不同的測試，不能直接比較。"
     }
   }
 }

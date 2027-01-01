@@ -73,8 +73,8 @@
       "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons trouvé aucun moyen d’importer non plus une timeline modifiable depuis Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f0b203a6cec6",
-      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté à chaque fois que nous avons quitté avec un projet ouvert. Notre travail enregistré est resté intact."
+      "h": "f46812705059",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -177,8 +177,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "4d0fe2c2592b",
-      "t": "**Vos images et vos vidéos finies vous suivent, mais pas vos montages.** Aucun des projets ni des timelines que nous avons essayés ne s’est ouvert comme un montage."
+      "h": "55193f72a73b",
+      "t": "**Vos images et vos vidéos finies vous suivent, mais pas vos montages.**"
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,16 +193,16 @@
       "t": "Non pris en charge sous Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e833d8d96bd6",
-      "t": "Shotcut n’a aucun moyen de les importer, et aucun des trois projets d’exemple que nous avons essayés ne s’est ouvert."
+      "h": "54531d89df09",
+      "t": "Shotcut ne peut pas importer de projets Premiere."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Aucun ne s’est ouvert comme montage"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "3f3d49b030de",
-      "t": "Aucun des nôtres ne s’est ouvert comme un montage lorsque nous avons essayé l’un de chaque. L’import EDL et OpenTimelineIO est prévu, si bien que pour l’instant **seules les images et les vidéos finies sont transférées**."
+      "h": "c36c9639bd8a",
+      "t": "L’import EDL et OpenTimelineIO est prévu, si bien que pour l’instant **seules les images et les vidéos finies sont transférées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "afc2e6af09e6",
@@ -365,8 +365,8 @@
       "t": "De quel type d’ordinateur Shotcut a-t-il besoin ?"
     },
     "rev:shotcut:qa[2][1]": {
-      "h": "c79607120fa7",
-      "t": "**Pour les vidéos HD, il faut au moins 8 GB de mémoire et un processeur à quatre cœurs.** Pour la 4K, il faut 16 GB et huit cœurs.\n\nShotcut fonctionne sous Windows 10 ou 11, macOS 12 ou version ultérieure, et la plupart des versions récentes de Linux. Si votre Mac est limité à macOS 11, téléchargez plutôt la version 24.11.17."
+      "h": "b936ca154951",
+      "t": "**Pour les vidéos HD, il faut au moins 8 GB de mémoire et un processeur à quatre cœurs.** Pour la 4K, il faut 16 GB et huit cœurs.\n\nShotcut fonctionne sous Windows 10 ou 11, macOS 12 ou version ultérieure, et la plupart des versions récentes de Linux. Si votre Mac est limité à macOS 11, téléchargez plutôt la Shotcut 24.11.17."
     },
     "rev:shotcut:qa[2][2]": {
       "h": "80b6866caafe",
@@ -377,8 +377,8 @@
       "t": "Dois-je choisir Shotcut ou Kdenlive ?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "7c7348b06e8b",
-      "t": "**Commencez par Shotcut si vos vidéos sont courtes et simples.** Si vous filmez avec plusieurs caméras, regardez Kdenlive. Cliquez sur un angle pendant la lecture pour y basculer. Les deux coupes que nous avons faites sur Mac ont été conservées dans le MP4 exporté.\n\nKdenlive peut aussi échanger des timelines avec d’autres éditeurs, mais aucun de nos projets n’est revenu intact. Une personne qui a utilisé les deux trouve Shotcut plus simple et Kdenlive mieux équipé, et conseille d’essayer chacun."
+      "h": "6b7a6d9c6546",
+      "t": "**Commencez par Shotcut si vos vidéos sont courtes et simples.** Si vous filmez avec plusieurs caméras, regardez Kdenlive. Cliquez sur un angle pendant la lecture pour y basculer.\n\nKdenlive peut aussi échanger des timelines avec d’autres éditeurs, mais aucun de nos projets n’est revenu intact. Une personne qui a utilisé les deux trouve Shotcut plus simple et Kdenlive mieux équipé, et conseille d’essayer chacun."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Shotcut est-il un bon remplacement de Final Cut Pro ?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "73a9dd1fd3b0",
-      "t": "**Pour des vidéos simples, oui**, et il fonctionne aussi sur Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche dans vos images selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer seul un plan large pour un téléphone. Un film de cinq minutes a mis environ quatre fois plus de temps à s’exporter dans Shotcut sur notre Mac.\n\nLe seul fichier XML Final Cut Pro que nous avons essayé ne s’est pas ouvert comme un montage."
+      "h": "b81253ae662d",
+      "t": "**Pour des vidéos simples, oui**, et il fonctionne aussi sur Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche dans vos images selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer seul un plan large pour un téléphone.\n\nLe seul fichier XML Final Cut Pro que nous avons essayé ne s’est pas ouvert comme un montage."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -409,8 +409,8 @@
       "t": "L’avis de sécurité pour la version 26.9"
     },
     "rev:shotcut:note:prproj": {
-      "h": "caf5c7f779e4",
-      "t": "Aucun des trois projets Premiere Pro que nous avons essayés sous Linux ne s’est ouvert dans Shotcut, qui ne permet pas de les importer."
+      "h": "54531d89df09",
+      "t": "Shotcut ne peut pas importer de projets Premiere."
     },
     "rev:shotcut:note:exchange": {
       "h": "a0ecbaa034b5",
@@ -573,16 +573,16 @@
       "t": "Shotcut peut-il gérer un film multipiste, du montage à l’export ?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "c52e8f158226",
-      "t": "Titres, fondus enchaînés, couleur et musique tiennent sur une seule timeline. **Notre film de cinq minutes a pris environ quatre fois plus de temps à exporter que dans Final Cut Pro** sur le même Mac."
+      "h": "1b02ff7ba118",
+      "t": "Titres, fondus enchaînés, couleur et musique tiennent sur une seule timeline."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
       "t": "L'encodage et le décodage matériels sont désactivés tant que vous ne les activez pas. Nous n'avons pas monté un film complet à la main, et un testeur a signalé des saccades lors de la lecture d'un clip avec du texte ou un effet."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "75e7eb32381f",
-      "t": "**Shotcut a planté à chaque fois que nous avons quitté avec un projet ouvert.** Fermer d'abord le projet a évité le plantage. Notre travail enregistré est resté intact."
+      "h": "f46812705059",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -731,6 +731,10 @@
     "rev:shotcut:qa[6][2]": {
       "h": "8d643d6c1704",
       "t": "Annonce de la préversion 27.1 de Shotcut"
+    },
+    "rev:shotcut:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "Les notes de vitesse reposent sur des tests différents. Ne les comparez pas directement."
     }
   }
 }

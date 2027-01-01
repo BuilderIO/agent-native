@@ -25,8 +25,8 @@
       "t": "**Comme Premiere Pro, Kdenlive propose des espaces de travail distincts selon les tâches.** Dans un même projet, vous pouvez passer du tri des séquences au montage, au mixage audio et à l’étalonnage des couleurs."
     },
     "rev:kdenlive:result": {
-      "h": "150c9488287e",
-      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper d’une caméra à l’autre, cliquez sur l’angle voulu pendant la lecture. Dans Kdenlive pour Mac, nous sommes passés d’un angle à l’autre puis revenus au premier. Le MP4 exporté a conservé les deux coupes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
+      "h": "99a6b5953c10",
+      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper d’une caméra à l’autre, cliquez sur l’angle voulu pendant la lecture.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "0e48616f96a6",
-      "t": "**Vous pouvez couper entre plusieurs caméras et monter avec des copies en plus basse définition.** Lors de notre test sur Mac, Kdenlive a utilisé les rushes 4K d’origine pour la vidéo finale. Les sous-titres générés depuis la voix et le détourage d’une personne sont aussi présents, mais il faut d’abord les configurer.\n\n**C'est sur le son que vous remarquerez des manques.** La table de mixage permet de régler le volume de chaque piste, mais nous n'avons trouvé aucun moyen d'enregistrer les mouvements des faders. Kdenlive peut régler un mixage selon la norme de volume de diffusion, bien que nous n'ayons trouvé aucun sonomètre pour le vérifier."
+      "h": "a02e2df41db9",
+      "t": "**Vous pouvez couper entre plusieurs caméras et monter avec des copies en plus basse définition.** Les sous-titres générés depuis la voix et le détourage d’une personne sont aussi présents, mais il faut d’abord les configurer.\n\n**C'est sur le son que vous remarquerez des manques.** La table de mixage permet de régler le volume de chaque piste, mais nous n'avons trouvé aucun moyen d'enregistrer les mouvements des faders. Kdenlive peut régler un mixage selon la norme de volume de diffusion, bien que nous n'ayons trouvé aucun sonomètre pour le vérifier."
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -73,8 +73,8 @@
       "t": "**Certains monteurs signalent des plantages ou des aperçus saccadés** lorsqu’ils ajoutent des effets. Kdenlive conserve d’anciennes copies de votre projet vers lesquelles vous pouvez revenir."
     },
     "rev:kdenlive:v.bad[1]": {
-      "h": "669ce68b7168",
-      "t": "**Il ne convient pas bien aux projets collaboratifs.** Kdenlive n’a pas ouvert nos projets Premiere Pro, et aucune des timelines transférées entre les deux n’est revenue intacte. Les timelines de Kdenlive peuvent aussi perdre leurs titres et leurs couleurs dans d’autres éditeurs."
+      "h": "7e6406992ad1",
+      "t": "**Évitez de changer en cours de montage.** Les titres, les fondus et le cadrage peuvent changer entre Kdenlive et Premiere."
     },
     "rev:kdenlive:v.bad[2]": {
       "h": "691e43d0dfcd",
@@ -205,8 +205,8 @@
       "t": "Ce que vous importez"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "927a64c2f418",
-      "t": "**Aucune des 12 timelines que nous avons exportées depuis Premiere n’est revenue intacte.** Kdenlive n’a ouvert ni nos projets Premiere ni notre projet de test Final Cut Pro."
+      "h": "c66a330a02a5",
+      "t": "**Terminez les projets en cours dans Premiere ou Final Cut Pro.** L’export de la séquence peut altérer le montage."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Non pris en charge sur Mac"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "f7f0d38760a6",
-      "t": "La nôtre ne s’ouvrait pas. Déplacer un montage demande une timeline exportée, et aucune de nos 12 n’est revenue intacte."
+      "h": "597cc60cc684",
+      "t": "Exportez d’abord la séquence depuis Premiere. Prévoyez des retouches."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "d6dfb15a5464",
@@ -237,16 +237,16 @@
       "t": "Ne s’ouvre pas"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "3801e5fcac08",
-      "t": "Notre projet FCPXML ne s’ouvrait pas. Vous pouvez apporter les images originales ou un film fini."
+      "h": "69f3173d5fd0",
+      "t": "Vous pouvez apporter les images originales ou un film fini."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 sur 12 intactes"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "0925a49a8f56",
-      "t": "Neuf des nôtres se sont ouvertes avec **un titre manquant, un fondu manquant** ou une image à la mauvaise taille ou au mauvais endroit. Les trois autres sont revenues dans Premiere avec des plans plus petits."
+      "h": "d3de77931670",
+      "t": "Vérifiez les titres et fondus. De retour dans Premiere, les plans peuvent rétrécir ou se décaler."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -305,8 +305,8 @@
       "t": "Que puis-je récupérer si un montage tourne mal ?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "a9f2e05800d9",
-      "t": "**Choisissez File > Open Backup File pour revenir à un montage antérieur.** Dans Kdenlive pour Mac, nous avons ouvert la version d’avant l’ajout d’un second clip. La version la plus récente est restée sur le disque avec les deux clips intacts."
+      "h": "9134216444c4",
+      "t": "**Choisissez File > Open Backup File pour revenir à un montage antérieur.** Vous pouvez aussi garder la version plus récente."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -381,16 +381,16 @@
       "t": "Kdenlive peut-il détourer une personne sans fond vert ?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "38dafea11c4d",
-      "t": "**La configuration standard sur Mac a échoué lors de notre test.** Object Mask a planté lorsque nous avons essayé de créer un détourage."
+      "h": "74385121cf80",
+      "t": "**Object Mask peut planter sur Mac** avec la configuration par défaut."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "07ff69a3985d",
       "t": "Nous n’avons obtenu un masque qu’après avoir installé d’anciens paquets dans Terminal. Nous n’avons pas testé de personne en mouvement."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "d4d9fb158f12",
-      "t": "**Si vous avez un fond vert, utilisez plutôt Chroma Key.** L’arrière-plan de remplacement est apparu dans notre MP4 exporté."
+      "h": "d6af17eb30c7",
+      "t": "**Si vous avez un fond vert, utilisez plutôt Chroma Key.**"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -437,8 +437,8 @@
       "t": "Kdenlive est-il un bon remplaçant de Final Cut Pro ?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "6cf052e594ff",
-      "t": "**Oui si vous quittez le Mac ou voulez quelque chose de gratuit.** Vous manquerez la timeline magnétique, la recherche d’un plan en le décrivant et le cadrage automatique pour la vidéo verticale.\n\nVous conservez les roues chromatiques, le montage multicaméra et le suivi d’objet. Un film de cinq minutes a mis plus du double de temps à s’exporter que dans Final Cut Pro sur notre Mac."
+      "h": "270e5bbccddf",
+      "t": "**Oui si vous quittez le Mac ou voulez quelque chose de gratuit.** Vous manquerez la timeline magnétique, la recherche d’un plan en le décrivant et le cadrage automatique pour la vidéo verticale.\n\nVous conservez les roues chromatiques, le montage multicaméra et le suivi d’objet."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -473,8 +473,8 @@
       "t": "Kdenlive a refusé les trois projets Premiere Pro que nous avons essayés sur un Mac."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "bc5d33127496",
-      "t": "Aucune des 12 timelines que nous avons exportées depuis Premiere n’a survécu intacte à une petite modification dans Kdenlive. Neuf semblaient déjà fausses lorsque Kdenlive les a ouvertes, et les trois autres sont revenues dans Premiere avec des plans plus petits."
+      "h": "d3de77931670",
+      "t": "Vérifiez les titres et fondus. De retour dans Premiere, les plans peuvent rétrécir ou se décaler."
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Dans l’effet Lift/Gamma/Gain de Kdenlive, glisser la roue chromatique Gamma déplace le clip de prévisualisation synthétique vers un magenta chaud avant de revenir doucement au neutre"
+    },
+    "rev:kdenlive:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "Les notes de vitesse reposent sur des tests différents. Ne les comparez pas directement."
     }
   }
 }
