@@ -93,8 +93,8 @@
       "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE가 세 가지 작업을 모두 가장 먼저 끝냈습니다. JPEG에서는 **TinyPNG가 용량을 가장 많이 줄였지만**, 업로드와 다운로드를 포함하면 가장 오래 걸렸습니다. MAZANOKE의 JPEG가 가장 컸습니다. 품질 설정은 서로 달랐습니다."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "MozJPEG은 꽃의 투명 배경을 검은색으로 바꿉니다(17.6 kB). WebP는 20.2 kB 또는 무손실 133 kB에서 투명하게 유지합니다."
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "Squoosh는 200 kB 제한에 맞춰 사진을 191 kB로 맞춥니다."
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",

@@ -93,8 +93,8 @@
       "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 處理 PNG 略快。MAZANOKE 在三項工作中都最快，但產生的 JPEG 最大。TinyPNG 產生的最小。兩者的畫質設定不同。"
+      "h": "6d6540cbf6d4",
+      "t": "三項工作都是 MAZANOKE 最先完成。處理 JPEG 時，**TinyPNG 節省的空間最多**，但加上上傳和下載，耗時也最長。MAZANOKE 產生的 JPEG 最大。各應用程式的畫質設定不同。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "MozJPEG 會將花朵的透明背景變成黑色（17.6 kB）。WebP 可在 20.2 kB（或無損 133 kB）下保持透明。"
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "Squoosh 將照片壓縮至 200 kB 限制以內的 191 kB。"
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",

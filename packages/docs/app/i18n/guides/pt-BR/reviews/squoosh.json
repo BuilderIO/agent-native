@@ -93,8 +93,8 @@
       "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**O Squoosh comprimiu o JPEG bem antes do TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os JPEGs maiores. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
+      "h": "6d6540cbf6d4",
+      "t": "O MAZANOKE terminou primeiro nas três tarefas. Nos JPEGs, **o TinyPNG economizou mais espaço**, mas foi o que mais demorou, contando o envio e o download. O MAZANOKE gerou os maiores JPEGs. As configurações de qualidade eram diferentes."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "O MozJPEG deixa preto o fundo transparente de uma flor (17,6 kB). O WebP o mantém transparente em 20,2 kB, ou 133 kB sem perdas."
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "O Squoosh ajusta uma foto ao limite de 200 kB em 191 kB."
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",
