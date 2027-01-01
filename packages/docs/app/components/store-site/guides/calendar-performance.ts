@@ -60,6 +60,10 @@ export const calendarTrial: Trial = {
 const googleCalendarSummary =
   "**Google Calendar found five known events sooner than Agent-Native Calendar, our own app.** Both opened a month about as fast, and Google moved through months a little sooner. Our hosted app’s B rests on a choice we made after seeing the results: we didn’t wait for highlight effects on events already shown. Waiting for them, both apps get an A.";
 
+// Both apps carry one note: the text edition prints this test only when they share it.
+const googleCalendarGradeNote =
+  "We make Agent-Native Calendar. This test used our hosted app with a connected Google calendar. Its B depends on leaving out highlight effects on events already shown, which we decided after seeing the results. Counting them, it and Google Calendar both get an A. The main table grades Google Calendar against Thunderbird. In this test, Google’s search clock started at Return, while Agent-Native Calendar’s started at the last key.";
+
 export const googleCalendarTrial: Trial = {
   fullGroup: true,
   graded: true,
@@ -71,10 +75,8 @@ export const googleCalendarTrial: Trial = {
   method:
     "We used Google Calendar and our hosted Agent-Native Calendar in Chrome 159 on the same MacBook (M2 Pro, 16 GB, macOS 26.5.2), with the same window and test account. Agent-Native Calendar showed the connected Google calendar, so both read the same made-up events: 5,000 in the timed months and 420 more in December 2026. We measured the connection after the run: 317 Mbps up and 438 down. We ran five rounds and alternated which app went first. We opened each calendar by pressing Return on a pasted address in a new tab and timed until May 2027 showed. We added the waits for five month moves, June through October, from the release of each click, and separately for five searches. We used the same search words every round, so either app may have reused earlier answers.\n\nGoogle’s search clock started at Return, after we typed the words and paused for 1.5 seconds. Agent-Native Calendar shows results while you type, so its clock started at the last key. Each wait ended when the whole result showed, without waiting for highlight effects on events already shown, such as the ring Google animates around the date of a result you can already read. Our written rule didn’t include that exception. We added it after seeing both apps’ results, to match our Thunderbird test. Waiting until the screen stopped changing, Google’s middle search total was 4.28 seconds instead of 1.57, and both apps score 100, an A.\n\nAll 30 jobs worked on the first try. An AI reader that saw no scores or app labels, though the apps are recognizable on screen, agreed on the strict end of all 110 waits. One Google opening took 0.14 seconds because Chrome had loaded the page ahead; it doesn’t change the middle time. Our December 27 test timed a local copy of Agent-Native Calendar with imported events, so don’t compare those times.",
   gradeNotes: {
-    "Agent-Native Calendar":
-      "We make Agent-Native Calendar. This test used our hosted app with a connected Google calendar. Its B depends on leaving out highlight effects on events already shown, which we decided after seeing the results. Counting them, it and Google Calendar both get an A.",
-    "Google Calendar":
-      "The main table grades Google Calendar against Thunderbird. In this test, Google’s search clock started at Return, while Agent-Native Calendar’s started at the last key.",
+    "Agent-Native Calendar": googleCalendarGradeNote,
+    "Google Calendar": googleCalendarGradeNote,
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-calendar/README.md",

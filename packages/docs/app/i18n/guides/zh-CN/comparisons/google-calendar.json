@@ -541,16 +541,16 @@
       "t": "我们在同一台 MacBook（M2 Pro、16 GB、macOS 26.5.2）上，用同一个窗口和测试账号，在 Chrome 159 中使用了 Google Calendar 和我们的托管版 Agent-Native Calendar。Agent-Native Calendar 显示的是已连接的 Google 日历，因此两款应用读取的是相同的虚构活动：计时的月份里有 5,000 个，2026 年 12 月另有 420 个。我们在测试结束后测了网速：上传 317 Mbps，下载 438 Mbps。我们运行了五轮，并交替决定哪款应用先测。我们在新标签页粘贴网址后按 Return 键打开每个日历，一直计时到 2027 年 5 月显示出来。我们将 6 月到 10 月五次切换月份的等待时间从每次松开点击时起相加，并将五次搜索的等待时间分开相加。每一轮都用了相同的搜索词，因此两款应用都可能复用了之前的答案。\n\nGoogle 的搜索计时是在输入词语并停顿 1.5 秒后，从按下 Return 键开始的。Agent-Native Calendar 会边输入边显示结果，因此它的计时从最后一个按键开始。每次等待在完整结果显示出来时结束，不等已显示活动上的高亮动效，例如 Google 会在一条已经可读的结果日期周围播放圆环动画。我们事先写好的规则里并没有这个例外。这是我们在看到两款应用的结果后加上去的，以便和我们的 Thunderbird 测试保持一致。如果等到画面不再变化，Google 的搜索总耗时中间值是 4.28 秒而不是 1.57 秒，两款应用都得 100 分，即 A。\n\n全部 30 项任务都在第一次尝试时成功运行。虽然画面上能认出这两款应用，但一个没有看到分数或应用标签的 AI 阅读器，对全部 110 次等待的严格结束点都表示一致。Google 有一次打开只用了 0.14 秒，因为 Chrome 预先加载了页面；这不会改变中间时间。我们 12 月 27 日的测试计时的是导入了活动的本地版 Agent-Native Calendar，因此不要拿那些时间来比较。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "9be945fe41cf",
-      "t": "主表是将 Google Calendar 与 Thunderbird 对比评级。在本次测试中，Google 的搜索计时从按 Return 键开始，而 Agent-Native Calendar 从最后一个按键开始。"
+      "h": "2fb1b1ac76c1",
+      "t": "Agent-Native Calendar 由我们开发。本次测试使用的是连接了 Google 日历的托管版应用。它拿到 B 取决于排除了已显示活动上的高亮动效，这是我们在看到结果后作出的决定。如果算上这些动效，它和 Google Calendar 都得 A。主表是将 Google Calendar 与 Thunderbird 对比评级。在本次测试中，Google 的搜索计时从按 Return 键开始，而 Agent-Native Calendar 从最后一个按键开始。"
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "153c5d0c9487",
       "t": "每项任务五轮 · 一台 Mac · 2026年12月31日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "c5ebcf6b6dfe",
-      "t": "Agent-Native Calendar 由我们开发。本次测试使用的是连接了 Google 日历的托管版应用。它拿到 B 取决于排除了已显示活动上的高亮动效，这是我们在看到结果后作出的决定。如果算上这些动效，它和 Google Calendar 都得 A。"
+      "h": "2fb1b1ac76c1",
+      "t": "Agent-Native Calendar 由我们开发。本次测试使用的是连接了 Google 日历的托管版应用。它拿到 B 取决于排除了已显示活动上的高亮动效，这是我们在看到结果后作出的决定。如果算上这些动效，它和 Google Calendar 都得 A。主表是将 Google Calendar 与 Thunderbird 对比评级。在本次测试中，Google 的搜索计时从按 Return 键开始，而 Agent-Native Calendar 从最后一个按键开始。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",
