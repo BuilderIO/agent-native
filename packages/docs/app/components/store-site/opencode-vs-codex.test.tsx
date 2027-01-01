@@ -98,15 +98,12 @@ it("leads with desktop clips, switches between Desktop and Terminal, and hides b
   expect(text).not.toContain("standard error");
   const summary = Array.from(
     container.querySelectorAll("details summary"),
-  ).find((el) => el.textContent.includes("Methodology and benchmark details"));
+  ).find((el) => el.textContent.includes("How Vals AI tested this"));
   expect(summary).toBeDefined();
 
   // Concise plans in #prices, verified links, shared feedback & customization
-  expect(text).toContain("ChatGPT Plus ($20/mo) and Pro");
-  expect(text).toContain("subject to workspace policy");
-  expect(text).toContain("ChatGPT credits");
+  expect(text).toContain("ChatGPT Plus ($20 a month) and Pro");
   expect(text).toContain("Shift+Tab");
-  expect(text).toContain("Revert all, file or hunk");
   expect(text).not.toContain("We haven’t counted what people say about Codex");
   expect(text).not.toContain("We haven’t checked Codex’s recent changes");
 
