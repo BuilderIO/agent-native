@@ -1,6 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
 
 import type { ActionRunContext } from "../action.js";
+import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
+import { ensureAuthorizationTables } from "../authorization/store.js";
+import { syncAppMemberRolesTuples } from "../authorization/sync.js";
 import { getDbExec } from "../db/client.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import {
@@ -10,6 +13,7 @@ import {
 } from "../server/request-context.js";
 import { ForbiddenError } from "../sharing/access.js";
 import { isMissingOrganizationTableError } from "./membership.js";
+import { workspaceAccessCache } from "./request-org-cache.js";
 
 export interface AppRolesDescriptor<
   R extends string = string,
@@ -472,6 +476,7 @@ export async function setAppMemberRoles(opts: {
     throw new Error(
       "Atomic app role replacement requires database transactions",
     );
+  await ensureAuthorizationTables();
   const roles = [...new Set(opts.roles)];
   const now = Date.now();
   await exec.transaction(async (tx) => {
@@ -492,7 +497,15 @@ export async function setAppMemberRoles(opts: {
           now,
         ],
       });
+    await syncAppMemberRolesTuples(opts.orgId, opts.appId, email, roles, {
+      createdBy: opts.updatedBy,
+      tx,
+    });
   });
+  invalidateAuthzCache(opts.orgId);
+  await workspaceAccessCache().delete(
+    `legacy-role:${opts.orgId}\0${opts.appId}\0${email}`,
+  );
 }
 
 /** @deprecated Use setAppMemberRoles instead. */
@@ -513,15 +526,20 @@ export async function getAppPermissionOverrides(
   appId: string,
   orgId: string,
 ): Promise<Record<string, string[]>> {
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT permission, roles_json FROM app_permission_overrides WHERE app_id = ? AND org_id = ?`,
-    args: [appId, orgId],
-  });
-  return Object.fromEntries(
-    rows.map((row: any) => [
-      String(row.permission),
-      JSON.parse(String(row.roles_json)),
-    ]),
+  return workspaceAccessCache<Record<string, string[]>>().getOrLoad(
+    `perm-overrides:${orgId}\0${appId}`,
+    async () => {
+      const { rows } = await getDbExec().execute({
+        sql: `SELECT permission, roles_json FROM app_permission_overrides WHERE app_id = ? AND org_id = ?`,
+        args: [appId, orgId],
+      });
+      return Object.fromEntries(
+        rows.map((row: Record<string, unknown>) => [
+          String(row.permission),
+          JSON.parse(String(row.roles_json)),
+        ]),
+      );
+    },
   );
 }
 
@@ -558,6 +576,9 @@ export async function setAppPermissionRoles(opts: {
       sql: `DELETE FROM app_permission_overrides WHERE org_id = ? AND app_id = ? AND permission = ?`,
       args: [opts.orgId, opts.appId, opts.permission],
     });
+    await workspaceAccessCache().delete(
+      `perm-overrides:${opts.orgId}\0${opts.appId}`,
+    );
     return;
   }
   await exec.execute({
@@ -571,6 +592,9 @@ export async function setAppPermissionRoles(opts: {
       Date.now(),
     ],
   });
+  await workspaceAccessCache().delete(
+    `perm-overrides:${opts.orgId}\0${opts.appId}`,
+  );
 }
 
 export async function applyInvitationAppRoles(opts: {

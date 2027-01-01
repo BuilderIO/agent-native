@@ -73,3 +73,32 @@ export {
   type FgaYamlTestCase,
   type OpenFgaExpandNode,
 } from "./fga-yaml-runner.js";
+export { authorizationStore, ensureAuthorizationTables } from "./store.js";
+export {
+  batchCheckAuthz,
+  checkAuthz,
+  deleteAuthzTuple,
+  expandAuthz,
+  getActiveAuthorizationModel,
+  invalidateAuthzCache,
+  listAuthzObjects,
+  listAuthzPrincipals,
+  listOrgGroupIdsForPrincipal,
+  publishWorkspaceAuthorizationModel,
+  readOrgAuthzTuples,
+  replaceAuthzTuplesForObjectRelation,
+  resolveCallerTier1Principals,
+  writeAuthzTuple,
+  type AuthzEvalOptions,
+  type Tier1CallerPrincipals,
+} from "./postgres-provider.js";
+export {
+  backfillOrgAuthorizationState,
+  removeGroupTuples,
+  removeOrgMemberTuples,
+  syncAppMemberRolesTuples,
+  syncGroupMembers,
+  syncOrgAppEntitlement,
+  syncOrgMemberTuple,
+  type BackfillOrgAuthzResult,
+} from "./sync.js";

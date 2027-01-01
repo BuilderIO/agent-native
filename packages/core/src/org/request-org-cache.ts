@@ -74,10 +74,22 @@ export function workspaceAccessCache<T>(): Cache<T> {
   return processWorkspaceAccess as Cache<T>;
 }
 
+const memberOrgCacheInvalidators = new Set<() => void>();
+
+export function registerMemberOrgCacheInvalidator(fn: () => void): () => void {
+  memberOrgCacheInvalidators.add(fn);
+  return () => {
+    memberOrgCacheInvalidators.delete(fn);
+  };
+}
+
 export function invalidateMemberOrgCaches(): void {
   requestOrgIds()?.clear();
   void processMemberships.clear();
   void processWorkspaceAccess.clear();
+  for (const invalidate of memberOrgCacheInvalidators) {
+    invalidate();
+  }
 }
 
 export const ACTIVE_ORG_SETTING_KEY = "active-org-id";
@@ -151,4 +163,7 @@ export function __resetProcessMemberOrgCacheForTests(): void {
   void processMemberships.clear();
   void processActiveOrgSettings.clear();
   void processWorkspaceAccess.clear();
+  for (const invalidate of memberOrgCacheInvalidators) {
+    invalidate();
+  }
 }

@@ -4,6 +4,11 @@ const mockExecute = vi.fn();
 const mockGetRequestUserEmail = vi.fn();
 const mockGetRequestOrgId = vi.fn();
 const mockValidateMembership = vi.hoisted(() => vi.fn());
+const mockEnsureAuthorizationTables = vi.hoisted(() => vi.fn());
+
+vi.mock("../authorization/store.js", () => ({
+  ensureAuthorizationTables: mockEnsureAuthorizationTables,
+}));
 
 vi.mock("./federation.js", () => ({
   validateFederatedOrganizationMembershipForCurrentRequest:
@@ -28,13 +33,16 @@ import { runWithRequestContext } from "../server/request-context.js";
 import { ForbiddenError } from "../sharing/access.js";
 import {
   defineAppRoles,
+  getAppPermissionOverrides,
   resolveAppRole,
   listAppMemberRoles,
   setAppMemberRole,
   setAppMemberRoles,
+  setAppPermissionRoles,
   getRegisteredAppRoles,
   listRegisteredAppRoles,
 } from "./app-roles.js";
+import { invalidateMemberOrgCaches } from "./request-org-cache.js";
 
 const CALLER = { userEmail: "ae@acme.com", orgId: "org1" };
 
@@ -54,6 +62,7 @@ const joinRow = (...roles: string[]) => ({ rows: [{ roles }] });
 describe("app roles", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invalidateMemberOrgCaches();
     mockExecute.mockResolvedValue({ rows: [] });
     mockGetRequestUserEmail.mockReturnValue(undefined);
     mockGetRequestOrgId.mockReturnValue(undefined);
@@ -248,6 +257,7 @@ describe("app roles", () => {
       await expect(
         access.assertPermission(["approve"], CALLER),
       ).resolves.toBeUndefined();
+      invalidateMemberOrgCaches();
       mockExecute.mockResolvedValueOnce(joinRow("member"));
       mockExecute.mockResolvedValueOnce({ rows: [] });
       await expect(
@@ -286,6 +296,7 @@ describe("app roles", () => {
     it("does not apply the fallback to an explicit reviewer or a retired role", async () => {
       const access = compatibleAccess();
       for (const role of ["reviewer", "retired"]) {
+        invalidateMemberOrgCaches();
         mockExecute
           .mockResolvedValueOnce(joinRow(role))
           .mockResolvedValueOnce({ rows: [] });
@@ -780,34 +791,56 @@ describe("app roles", () => {
     };
 
     it("replaces the assignment set transactionally, including clearing it", async () => {
+      mockEnsureAuthorizationTables.mockResolvedValueOnce(undefined);
       await setAppMemberRoles({ ...base, roles: [] });
 
-      expect(mockExecute).toHaveBeenCalledTimes(1);
-      const { sql, args } = mockExecute.mock.calls[0][0];
-      expect(sql).toContain("DELETE FROM app_member_roles");
-      expect(sql).not.toContain("INSERT");
-      expect(args).toEqual(["org1", "coach", "ae@acme.com"]);
+      expect(mockEnsureAuthorizationTables).toHaveBeenCalledTimes(1);
+      expect(
+        mockEnsureAuthorizationTables.mock.invocationCallOrder[0],
+      ).toBeLessThan(mockExecute.mock.invocationCallOrder[0]);
+
+      const sqls = mockExecute.mock.calls.map(([c]) => String(c.sql));
+      expect(sqls[0]).toContain("DELETE FROM app_member_roles");
+      expect(mockExecute.mock.calls[0][0].args).toEqual([
+        "org1",
+        "coach",
+        "ae@acme.com",
+      ]);
+      expect(
+        sqls.filter((s) => s.includes("INSERT INTO app_member_roles")),
+      ).toHaveLength(0);
+      expect(sqls.some((s) => s.includes("DELETE FROM authz_tuples"))).toBe(
+        true,
+      );
     });
 
     it("atomically inserts multiple assignments", async () => {
       await setAppMemberRoles({ ...base, roles: ["member", "coach-admin"] });
 
-      expect(mockExecute).toHaveBeenCalledTimes(3);
-      const { sql, args } = mockExecute.mock.calls[1][0];
-      expect(sql).toContain("INSERT INTO app_member_roles");
-      expect(mockExecute.mock.calls[2][0].sql).toContain(
-        "INSERT INTO app_member_roles",
+      const inserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO app_member_roles"),
       );
-      expect(args).toEqual(
+      expect(inserts).toHaveLength(2);
+      expect(inserts[0][0].args).toEqual(
         expect.arrayContaining(["org1", "coach", "ae@acme.com", "member"]),
       );
+      expect(inserts[1][0].args).toEqual(
+        expect.arrayContaining(["org1", "coach", "ae@acme.com", "coach-admin"]),
+      );
+      const tupleInserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO authz_tuples"),
+      );
+      expect(tupleInserts.length).toBeGreaterThanOrEqual(2);
     });
 
     it("keeps the singular setter as a compatibility alias", async () => {
       await setAppMemberRole({ ...base, role: "member" });
 
-      expect(mockExecute).toHaveBeenCalledTimes(2);
-      expect(mockExecute.mock.calls[1][0].args).toEqual(
+      const inserts = mockExecute.mock.calls.filter(([c]) =>
+        String(c.sql).includes("INSERT INTO app_member_roles"),
+      );
+      expect(inserts).toHaveLength(1);
+      expect(inserts[0][0].args).toEqual(
         expect.arrayContaining(["org1", "coach", "ae@acme.com", "member"]),
       );
     });
@@ -866,6 +899,40 @@ describe("app roles", () => {
         roles: ["coach-admin"],
         orgId: "org1",
       });
+    });
+  });
+
+  describe("permission override cache", () => {
+    it("caches getAppPermissionOverrides and invalidates on setAppPermissionRoles", async () => {
+      mockExecute
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              permission: "forms.edit",
+              roles_json: JSON.stringify(["editor"]),
+            },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rows: [] });
+
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({
+        "forms.edit": ["editor"],
+      });
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({
+        "forms.edit": ["editor"],
+      });
+      expect(mockExecute).toHaveBeenCalledTimes(1);
+
+      await setAppPermissionRoles({
+        appId: "forms",
+        orgId: "org1",
+        permission: "forms.edit",
+        roles: null,
+        updatedBy: "admin@acme.com",
+      });
+      expect(await getAppPermissionOverrides("forms", "org1")).toEqual({});
+      expect(mockExecute).toHaveBeenCalledTimes(3);
     });
   });
 

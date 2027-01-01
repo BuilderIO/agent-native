@@ -748,4 +748,99 @@ describe("offboardMember", () => {
       await pglite.prepare("SELECT owner_email FROM app_api_keys").get(),
     ).toEqual({ owner_email: "old@example.test" });
   }, 30_000);
+
+  it("transfers creator authz tuples to the successor on offboard", async () => {
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    await pglite.exec(`
+      CREATE TABLE org_members (
+        id TEXT PRIMARY KEY, org_id TEXT, email TEXT,
+        federation_removal_pending_at BIGINT
+      );
+      CREATE TABLE agent_audit_log (
+        id TEXT PRIMARY KEY, created_at BIGINT, action TEXT, caller TEXT,
+        actor_kind TEXT, actor_email TEXT, org_id TEXT, target_type TEXT,
+        target_id TEXT, status TEXT, summary TEXT, input TEXT,
+        owner_email TEXT, visibility TEXT
+      );
+      CREATE TABLE authz_tuples (
+        org_id TEXT, object_type TEXT, object_id TEXT, relation TEXT,
+        principal_type TEXT, principal_id TEXT, principal_relation TEXT,
+        created_by TEXT, created_at BIGINT,
+        PRIMARY KEY (org_id, object_type, object_id, relation, principal_type, principal_id, principal_relation)
+      );
+      INSERT INTO org_members VALUES
+        ('member-1', 'org-1', 'old@example.test', NULL),
+        ('member-2', 'org-1', 'new@example.test', NULL);
+      INSERT INTO authz_tuples VALUES
+        ('org-1', 'app_forms', 'org-1/forms', 'creator', 'user', 'old@example.test', '', 'old@example.test', 1),
+        ('org-1', 'app_forms', 'org-1/forms', 'role_editor', 'user', 'old@example.test', '', 'old@example.test', 1);
+    `);
+
+    await offboardMember(dbExec(pglite), "old@example.test", {
+      transferTo: "new@example.test",
+      orgId: "org-1",
+    });
+
+    const tuples = await pglite
+      .prepare(
+        "SELECT relation, principal_id FROM authz_tuples ORDER BY relation, principal_id",
+      )
+      .all();
+    expect(tuples).toEqual([
+      { relation: "creator", principal_id: "new@example.test" },
+    ]);
+  }, 30_000);
+
+  it("unscoped offboarding only transfers creator tuples for orgs where the successor is an active member", async () => {
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    await pglite.exec(`
+      CREATE TABLE "user" (
+        id TEXT PRIMARY KEY, email TEXT
+      );
+      CREATE TABLE org_members (
+        id TEXT PRIMARY KEY, org_id TEXT, email TEXT,
+        federation_removal_pending_at BIGINT
+      );
+      CREATE TABLE agent_audit_log (
+        id TEXT PRIMARY KEY, created_at BIGINT, action TEXT, caller TEXT,
+        actor_kind TEXT, actor_email TEXT, org_id TEXT, target_type TEXT,
+        target_id TEXT, status TEXT, summary TEXT, input TEXT,
+        owner_email TEXT, visibility TEXT
+      );
+      CREATE TABLE authz_tuples (
+        org_id TEXT, object_type TEXT, object_id TEXT, relation TEXT,
+        principal_type TEXT, principal_id TEXT, principal_relation TEXT,
+        created_by TEXT, created_at BIGINT,
+        PRIMARY KEY (org_id, object_type, object_id, relation, principal_type, principal_id, principal_relation)
+      );
+      INSERT INTO "user" VALUES
+        ('u-old', 'old@example.test'),
+        ('u-new', 'new@example.test');
+      INSERT INTO org_members VALUES
+        ('m-1', 'org-1', 'old@example.test', NULL),
+        ('m-2', 'org-1', 'new@example.test', NULL),
+        ('m-3', 'org-2', 'old@example.test', NULL),
+        ('m-4', 'org-2', 'new@example.test', 123);
+      INSERT INTO authz_tuples VALUES
+        ('org-1', 'app_forms', 'org-1/forms', 'creator', 'user', 'old@example.test', '', 'old@example.test', 1),
+        ('org-2', 'app_forms', 'org-2/forms', 'creator', 'user', 'old@example.test', '', 'old@example.test', 1);
+    `);
+
+    await offboardMember(dbExec(pglite), "old@example.test", {
+      transferTo: "new@example.test",
+    });
+
+    const tuples = await pglite
+      .prepare(
+        "SELECT org_id, relation, principal_id FROM authz_tuples ORDER BY org_id, relation, principal_id",
+      )
+      .all();
+    expect(tuples).toEqual([
+      {
+        org_id: "org-1",
+        relation: "creator",
+        principal_id: "new@example.test",
+      },
+    ]);
+  }, 30_000);
 });

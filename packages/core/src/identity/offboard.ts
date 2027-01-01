@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { ensureAuditTables } from "../audit/store.js";
+import { invalidateAuthzCache } from "../authorization/postgres-provider.js";
 import type { DbExec } from "../db/client.js";
 import {
   resolveIdentityColumns,
@@ -285,6 +286,61 @@ export async function offboardMember(
       }
     }
 
+    if (transferTo && tableColumns.has("authz_tuples")) {
+      const creatorRows = orgId
+        ? await tx.execute({
+            sql: `SELECT org_id, object_type, object_id
+                  FROM authz_tuples
+                  WHERE relation = 'creator' AND principal_type = 'user'
+                    AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : tableColumns.has("org_members")
+          ? await tx.execute({
+              sql: `SELECT t.org_id, t.object_type, t.object_id
+                    FROM authz_tuples t
+                    INNER JOIN org_members m
+                      ON m.org_id = t.org_id
+                     AND LOWER(m.email) = ?
+                     AND m.federation_removal_pending_at IS NULL
+                    WHERE t.relation = 'creator' AND t.principal_type = 'user'
+                      AND LOWER(t.principal_id) = ?`,
+              args: [transferTo, oldEmail],
+            })
+          : { rows: [] };
+      const now = Date.now();
+      for (const row of creatorRows.rows) {
+        const rec = row as {
+          org_id?: unknown;
+          object_type?: unknown;
+          object_id?: unknown;
+        };
+        if (
+          typeof rec.org_id === "string" &&
+          typeof rec.object_type === "string" &&
+          typeof rec.object_id === "string"
+        ) {
+          await tx.execute({
+            sql: `INSERT INTO authz_tuples (
+                    org_id, object_type, object_id, relation,
+                    principal_type, principal_id, principal_relation,
+                    created_by, created_at
+                  ) VALUES (?, ?, ?, 'creator', 'user', ?, '', ?, ?)
+                  ON CONFLICT (org_id, object_type, object_id, relation, principal_type, principal_id, principal_relation)
+                  DO NOTHING`,
+            args: [
+              rec.org_id,
+              rec.object_type,
+              rec.object_id,
+              transferTo,
+              transferTo,
+              now,
+            ],
+          });
+        }
+      }
+    }
+
     for (const entry of identityColumns) {
       const columns = tableColumns.get(entry.table);
       if (!columns?.has(entry.column)) continue;
@@ -386,6 +442,34 @@ export async function offboardMember(
           args: orgId ? [oldEmail, orgId] : [oldEmail],
         })
       : { rowsAffected: 0 };
+    if (tableColumns.has("org_group_members")) {
+      const removedGroupMembers = orgId
+        ? await tx.execute({
+            sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : await tx.execute({
+            sql: `DELETE FROM org_group_members WHERE principal_type = 'user' AND LOWER(principal_id) = ?`,
+            args: [oldEmail],
+          });
+      if (removedGroupMembers.rowsAffected > 0) {
+        cleanupCounts["org_group_members"] = removedGroupMembers.rowsAffected;
+      }
+    }
+    if (tableColumns.has("authz_tuples")) {
+      const removedTuples = orgId
+        ? await tx.execute({
+            sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ? AND org_id = ?`,
+            args: [oldEmail, orgId],
+          })
+        : await tx.execute({
+            sql: `DELETE FROM authz_tuples WHERE principal_type = 'user' AND LOWER(principal_id) = ?`,
+            args: [oldEmail],
+          });
+      if (removedTuples.rowsAffected > 0) {
+        cleanupCounts["authz_tuples"] = removedTuples.rowsAffected;
+      }
+    }
     let revokeSessions = true;
     if (orgId) {
       const remainingMemberships = await tx.execute({
@@ -473,5 +557,11 @@ export async function offboardMember(
   };
   if (!db.transaction)
     throw new Error("Interactive transactions are unavailable");
-  return db.transaction(run);
+  const result = await db.transaction(run);
+  if (options.orgId) {
+    invalidateAuthzCache(options.orgId);
+  } else {
+    invalidateAuthzCache();
+  }
+  return result;
 }

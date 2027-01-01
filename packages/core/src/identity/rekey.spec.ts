@@ -246,8 +246,11 @@ async function seedEveryRegisteredIdentityColumn(
       if (entry.mode === "secret-scope") values.set("secret_scope", "user");
       if (entry.mode === "typed-scope") values.set("scope_type", "user");
       if (entry.mode === "custom-scope") values.set("scope", "user");
-      for (const column of entry.uniqueWith ?? [])
-        values.set(column, `${table}-key-${rowNumber}`);
+      for (const column of entry.uniqueWith ?? []) {
+        if (!values.has(column)) {
+          values.set(column, `${table}-key-${rowNumber}`);
+        }
+      }
       const names = [...values.keys()];
       await db
         .prepare(

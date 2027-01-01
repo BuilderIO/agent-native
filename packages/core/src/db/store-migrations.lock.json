@@ -273,6 +273,40 @@
       "checksum": null
     }
   ],
+  "authorization": [
+    {
+      "name": "authz-models-table",
+      "checksum": "de3845195b74aa60"
+    },
+    {
+      "name": "authz-tuples-table",
+      "checksum": "9608e0ee2593f164"
+    },
+    {
+      "name": "authz-tuples-obj-rel-idx",
+      "checksum": "c2a4c7920b3af989"
+    },
+    {
+      "name": "authz-tuples-principal-idx",
+      "checksum": "0dac7c064df25208"
+    },
+    {
+      "name": "org-app-entitlements-table",
+      "checksum": "98288fd23140b5b0"
+    },
+    {
+      "name": "org-app-entitlements-index",
+      "checksum": "7d70e6c1642d269a"
+    },
+    {
+      "name": "org-group-members-table",
+      "checksum": "ac2c415fd40cc42b"
+    },
+    {
+      "name": "org-group-members-index",
+      "checksum": "c6ccf01854583b7e"
+    }
+  ],
   "automation_run_history": [
     {
       "name": "baseline",

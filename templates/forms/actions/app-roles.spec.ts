@@ -161,6 +161,8 @@ const { default: patchFields } = await import("./patch-form-fields.js");
 const { default: responseInsights } = await import("./response-insights.js");
 const { default: viewScreen } = await import("./view-screen.js");
 const { requireFormsPermission } = await import("../server/lib/app-roles.js");
+const { invalidateMemberOrgCaches } =
+  await import("../../../packages/core/src/org/request-org-cache.js");
 const caller: ActionRunContext = {
   caller: "frontend",
   userEmail: "member@example.com",
@@ -169,6 +171,7 @@ const caller: ActionRunContext = {
 };
 
 beforeEach(() => {
+  invalidateMemberOrgCaches();
   registerActionAccessChecker(async () => ({
     allowed: true,
     reason: "resource fixture",
