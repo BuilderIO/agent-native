@@ -5,8 +5,8 @@
       "t": "Migrar años de blocs de notas de OneNote es más difícil que empezar uno nuevo. **Los trazos de lápiz pueden desplazarse** aunque el texto se importe bien."
     },
     "alt:onenote:quickTake": {
-      "h": "ac8dec3ddc0e",
-      "t": "Quédate con **OneNote** para blocs compartidos y trazos con lápiz.\nUsa el importador independiente para Mac de **NoteCraft**. La edición Get no pudo importar nuestros blocs.\nPrueba **AFFiNE** para notas nuevas y bocetos."
+      "h": "2d7257f477af",
+      "t": "Quédate con **OneNote** para blocs compartidos y trazos con lápiz.\nUsa el importador independiente para Mac de **NoteCraft**. La versión que instalas aquí no pudo abrir el selector de archivos para importar blocs.\nPrueba **AFFiNE** para notas nuevas y bocetos."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",
@@ -145,8 +145,8 @@
       "t": "La elección de la aplicación importa si quieres tener una copia de seguridad. La aplicación de escritorio propia de NoteCraft guarda archivos normales, mientras que la versión que instala Agent-Native mantiene las notas dentro de la aplicación al cerrarla y volverla a abrir."
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "95a74567a08f",
-      "t": "**Usa la herramienta de importación independiente para blocs antiguos.** En Agent-Native, el selector de archivos nunca se abrió. La herramienta independiente convirtió los cinco blocs, pero avisó de que podían faltar imágenes o archivos. Comprueba las páginas importantes con los originales."
+      "h": "89885536e72f",
+      "t": "**Usa la herramienta de importación independiente para blocs antiguos.** En Agent-Native, el selector de archivos nunca se abrió. La herramienta independiente convirtió todos los blocs que probamos, aunque avisó sobre imágenes o archivos que faltaban, así que comprueba las páginas importantes con los originales."
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
@@ -257,8 +257,8 @@
       "t": "**Mantén los detalles juntos.** Puedes poner una lista de verificación y una tabla en la misma página."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "fe81dd983a8a",
-      "t": "**La importación de OneNote es experimental en AFFiNE.** La nuestra rechazó una sección por mal formada y perdió la escritura a mano."
+      "h": "cc2038f4f0c1",
+      "t": "**La importación de OneNote es experimental en AFFiNE.** Puede rechazar secciones por mal formadas y perder la escritura a mano."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -305,8 +305,8 @@
       "t": "La guía de NoteCraft para mover notas"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "159eb019d4df",
-      "t": "**NoteCraft en Agent-Native no pudo importar nuestros archivos.** Usa el importador independiente sobre una copia y compara cada página con el original."
+      "h": "2f1ff9ea715b",
+      "t": "**NoteCraft en Agent-Native no pudo abrir el selector de archivos para importar archivos.** Usa el importador independiente sobre una copia y compara cada página con el original."
     },
     "alt:onenote:compat.table.caption": {
       "h": "681a2493c9ae",
@@ -325,20 +325,20 @@
       "t": "Qué esperar"
     },
     "alt:onenote:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 de 5 convertidos"
+      "h": "f0a796ba3d5b",
+      "t": "Convertidos, revisa imágenes y tinta"
     },
     "alt:onenote:compat.table.row[0].c[1]": {
       "h": "27617d109fef",
       "t": "Sin vuelta editable encontrada"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "d0ac6db7ceb4",
-      "t": "El importador independiente para Mac indicó que faltaban imágenes o archivos en dos cuadernos. En el que abrimos, **los subrayados y resaltados aparecían unas dos líneas por encima de las palabras** en las dos páginas que revisamos."
+      "h": "c736d2f9cba2",
+      "t": "El importador independiente para Mac convirtió todos los cuadernos que probamos, aunque avisó de que faltaban imágenes o archivos en algunos. **Los subrayados y resaltados aparecían unas dos líneas por encima de las palabras** en las páginas que revisamos."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
-      "h": "9433d8d8ebec",
-      "t": "Experimental; en nuestra prueba se perdió la escritura a mano"
+      "h": "651e178cb298",
+      "t": "Experimental, pierde la escritura a mano"
     },
     "alt:onenote:compat.table.row[1].c[1]": {
       "h": "c2151dc72faa",
@@ -393,24 +393,24 @@
       "t": "La app de escritorio de NoteCraft graba sonido, pero la versión de Agent-Native no puede. AFFiNE graba reuniones, solo en un Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "8f5f29c0adc9",
-      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. Elegir Ink to Text hizo que NoteCraft 0.0.42 en Agent-Native se cerrara inesperadamente las dos veces en un Mac. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado «Brush Stroke» sin leer la escritura a mano."
+      "h": "c98e3def8cb5",
+      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. Elegir Ink to Text hizo que NoteCraft en Agent-Native se cerrara inesperadamente en un Mac, dejando los trazos guardados sin convertir. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado «Brush Stroke» sin leer la escritura a mano."
     },
     "cmp:onenote:row:history.note": {
-      "h": "45b34454423b",
-      "t": "En NoteCraft 0.0.42 en Agent-Native, nuestras ediciones sobrevivieron a un reinicio, pero Page Versions solo mostró la página actual. No pudimos restaurar una copia anterior. La nube gratuita de AFFiNE conserva siete días."
+      "h": "d5b7a988956c",
+      "t": "En NoteCraft dentro de Agent-Native, las ediciones sobreviven a un reinicio, pero Page Versions solo muestra la página actual, así que no puedes restaurar una copia anterior. La nube gratuita de AFFiNE conserva siete días."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "d43408e74ef1",
-      "t": "NoteCraft 0.0.42 en Agent-Native no pudo leer el texto de nuestra imagen porque faltaban los archivos que necesita su lector de texto. AFFiNE solo busca en los pies de imagen."
+      "h": "ca83d096fddf",
+      "t": "NoteCraft en Agent-Native no pudo leer el texto dentro de las imágenes porque faltaban los archivos de su lector de texto. AFFiNE solo busca en los pies de imagen."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
       "t": "OneNote bloquea una sección cada vez. La app de escritorio de NoteCraft puede bloquear una sección, pero la versión de Agent-Native no. Ninguna puede importar las secciones de OneNote protegidas con contraseña. No encontramos en el código público de AFFiNE ninguna opción para proteger notas con contraseña, y sigue abierta una solicitud para añadirla."
     },
     "cmp:onenote:row:open-onenote.note": {
-      "h": "fec05882ec5e",
-      "t": "NoteCraft 0.0.42 en Agent-Native no pudo importar archivos en nuestros Mac. El selector de archivos nunca se abrió. La herramienta de importación independiente para Mac de NoteCraft convirtió los cinco blocs que le dimos, pero avisó de imágenes o archivos que faltaban en dos. Los trazos a mano quedaron unas dos líneas demasiado altos en ambas páginas comprobadas. AFFiNE enumera la importación de OneNote como experimental en su app de escritorio. No lo hemos probado."
+      "h": "5de20a66491d",
+      "t": "NoteCraft en Agent-Native no pudo abrir un selector de archivos para importar cuadernos en Mac. La herramienta de importación independiente para Mac de NoteCraft convirtió todos los blocs que probamos, aunque avisó de imágenes o archivos que faltaban en algunos, y los trazos a mano quedaron unas dos líneas demasiado altos. AFFiNE enumera la importación de OneNote como experimental en su app de escritorio. No lo hemos probado."
     },
     "cmp:onenote:row:take-out.note": {
       "h": "d4d77260f6c5",
@@ -513,8 +513,8 @@
       "t": "¿Puede alguna app gratuita abrir archivos de OneNote?"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5645eacfce49",
-      "t": "**Sí, la app de escritorio de NoteCraft** abre secciones y cuadernos completos de OneNote, aunque los trazos del lápiz pueden desplazarse. NoteCraft 0.0.42 en Agent-Native no pudo importar archivos en nuestros Mac. El selector de archivos nunca se abrió."
+      "h": "fb76e618f4a0",
+      "t": "**Sí, la app de escritorio de NoteCraft** abre secciones y cuadernos completos de OneNote, aunque los trazos del lápiz pueden desplazarse. NoteCraft en Agent-Native no pudo abrir un selector de archivos para importar archivos en Mac."
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -549,8 +549,8 @@
       "t": "¿Es seguro NoteCraft para notas importantes?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "70a3cf10ebc6",
-      "t": "**Los creadores de NoteCraft recomiendan una copia de seguridad.** Su propia aplicación de escritorio guarda las páginas en carpetas que puedes copiar tú mismo; la exportación desde Agent-Native nos falló."
+      "h": "c96cb3319988",
+      "t": "**Los creadores de NoteCraft recomiendan una copia de seguridad.** Su propia aplicación de escritorio guarda las páginas en carpetas que puedes copiar tú mismo. La exportación falló en la versión de Agent-Native."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
@@ -609,8 +609,8 @@
       "t": "**Los creadores de NoteCraft lo llaman una versión temprana.** Dos personas que comparten un cuaderno tienen que turnarse para editar, porque NoteCraft no puede fusionar cambios."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**La exportación de cuadernos falló en Agent-Native.** El menú File se quedó congelado y no pudimos exportar un cuaderno cuando lo intentamos."
+      "h": "f081fbe5ba05",
+      "t": "**La exportación de cuadernos falló en Agent-Native.** El menú File se quedó congelado y bloqueó la exportación de cuadernos."
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",

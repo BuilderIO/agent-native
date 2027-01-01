@@ -120,11 +120,11 @@ export const notionAlternatives: AlternativesGuide = {
         good: [
           "**One list can do several jobs.** In AppFlowy, a table can switch to a board grouped by status or a calendar for dated tasks.",
           "**You can take your work out one page at a time.** Export pages as PDF, HTML or Markdown with their pictures alongside, and tables as CSV.",
-          "**You can link tables and write formulas.** When we renamed a product, its linked order showed the new name right away. You’ll need to rebuild formulas after importing a CSV.",
+          "**You can link tables and write formulas.** Renaming an item in one table updates linked tables right away. You’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
-          "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
-          "**Imported CSV dates can shift a day early.** Every date in our CSV files landed a day early on US Pacific time.",
+          "**Pages lost their formatting on the way back to Notion.** Every page kept its edits, but none kept its layout. Headings, quotes and tables turned into plain text with visible formatting marks.",
+          "**Imported CSV dates can shift a day early.** Every date in imported CSV files landed a day early on US Pacific time.",
           "**A whole workspace takes a cloud account.** AppFlowy uses its cloud to import a full Notion workspace; without an account, you import individual Markdown and CSV files.",
           "**Adding teammates can cost more.** AppFlowy’s free cloud plan is for one person, and Pro costs $12 per person a month billed yearly, versus $10 for Notion Plus.",
         ],
@@ -195,7 +195,7 @@ export const notionAlternatives: AlternativesGuide = {
           "**Three people can share for free.** AFFiNE’s free cloud workspace holds up to three people.",
         ],
         bad: [
-          "**Expect to reformat pages in both apps.** AFFiNE’s experimental Notion import turned headings, bullet lists and quotes into plain text, and none of our 22 pages looked right back in Notion.",
+          "**Expect to reformat pages in both apps.** AFFiNE’s experimental Notion import turned headings, bullet lists and quotes into plain text, and none of the pages came back to Notion looking right.",
           "**Its tables are simpler than Notion’s.** AFFiNE leaves out formulas and links between tables.",
           "**Work saved only in the browser is erased when you clear browser data.** Keep a separate copy of important pages.",
           "**Page-level permissions in AFFiNE’s cloud require Pro.**",
@@ -203,7 +203,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "**AFFiNE’s experimental HTML import dropped all three of our Notion databases**, even though the exported file contained the tables.",
+            a: "**Don’t expect databases to survive.** AFFiNE’s experimental HTML import dropped every Notion database we tried, even though the exported file contained the tables.",
             sources: [
               [
                 "AFFiNE’s guide",
@@ -250,7 +250,7 @@ export const notionAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Individual files, no account",
             },
-            { status: "missing", text: "0 of 12 pages looked right" },
+            { status: "missing", text: "None looked right" },
             "Imported dates can **land a day early in AppFlowy (US Pacific time)**. Pictures beside Markdown pages may not appear.",
           ],
         },
@@ -261,8 +261,8 @@ export const notionAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Text opened, layout and databases lost",
             },
-            { status: "missing", text: "0 of 22 pages looked right" },
-            "**Databases can go missing on import** (all three of our pages with one lost theirs, even though the tables were in the file). AFFiNE marks its Notion import as experimental.",
+            { status: "missing", text: "None looked right" },
+            "**Databases can go missing on import.** Every page with a database lost it, even though the tables were in the file. AFFiNE marks its Notion import as experimental.",
           ],
         },
       ],

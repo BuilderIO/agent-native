@@ -117,8 +117,8 @@
       "t": "Usamos 20 documentos do Word publicados no GOV.UK, o site do governo do Reino Unido. Um agente de IA escolheu sozinho as páginas da web para 18 deles, e uma regra fixa escolheu as outras duas. Dos 12 que contam, o agente escolheu 11. As duas listas de páginas foram definidas antes de qualquer aplicativo salvar uma cópia. Depois, substituímos três documentos que continham endereços de e-mail por outros das mesmas listas de páginas que passaram nas nossas verificações. Alguns aplicativos já tinham salvado cópias desses três documentos, mas ainda não os tínhamos aberto no Word. Um script fez uma pequena edição em cada documento e o salvou. Usamos a versão web do WordCraft 0.21.0, instalada pelo Agent-Native. Abrimos as cópias salvas no Microsoft Word e comparamos as páginas com os originais. Apenas 12 documentos contam, porque os outros oito usam fontes que não estavam instaladas nos dois Macs de teste."
     },
     "rev:wordcraft:method[5][0]": {
-      "h": "23e7fcddb710",
-      "t": "Nos quatro aplicativos, o original tinha que parecer correto no editor e a cópia editada tinha que parecer correta ao retornar ao Word. Modelos de IA compararam as páginas retornadas sem saber qual aplicativo as havia salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter deslocado algo, então fizemos a mesma edição no Word e comparamos de novo. Uma alteração que o Word também faz não conta contra um aplicativo. Definimos essa regra antes de vermos os novos resultados. Um modelo de IA, Claude Opus 5.6, fez essa segunda comparação. No WordCraft, um documento a mais passou e outro falhou, então a contagem permaneceu em nove."
+      "h": "9feb8e06b2e1",
+      "t": "Nos quatro aplicativos, o original tinha que parecer correto no editor e a cópia editada tinha que parecer correta ao retornar ao Word. Modelos de IA compararam as páginas retornadas sem saber qual aplicativo as havia salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter deslocado algo, então fizemos a mesma edição no Word e comparamos de novo. Uma alteração que o Word também faz não conta contra um aplicativo. Definimos essa regra antes de vermos os novos resultados. Um modelo de IA, Claude Opus 5.6, fez essa segunda comparação. No WordCraft, um documento a mais passou e outro falhou, então 9 de 12 voltaram certos no Word."
     },
     "rev:wordcraft:method[6][0]": {
       "h": "9ceeeb20181a",
@@ -169,12 +169,12 @@
       "t": "O que esperar"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "304c41e81cb2",
-      "t": "9 de 12 ficaram corretos"
+      "h": "0d43f4842215",
+      "t": "Maioria manteve edições no Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "6d679344670b",
-      "t": "**Apenas 4 de 12 ficaram corretos nos dois apps.** Uma tabela voltou ao Word com títulos pretos sobre branco em vez de brancos sobre preto."
+      "h": "05c336642ec5",
+      "t": "**Apenas um terço ficou correto nos dois apps**, embora a maioria tenha voltado de forma limpa no Word. Uma tabela voltou com títulos pretos sobre branco em vez de brancos sobre preto."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -185,12 +185,12 @@
       "t": "Primeiro, baixe uma cópia do Word. **Os links de compartilhamento e o histórico de versões continuam no original** no Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
-      "h": "d2237c849cdb",
-      "t": "44 páginas viraram 53"
+      "h": "8c9761937016",
+      "t": "Tabelas longas adicionam páginas"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "f15b18d669ce",
-      "t": "**Tabelas longas podem empurrar texto para páginas posteriores.** Um orçamento de 44 páginas cresceu para 53 páginas no PDF do WordCraft."
+      "h": "bef0b01198dd",
+      "t": "**Tabelas longas podem empurrar texto para páginas posteriores.** Um orçamento longo cresceu nove páginas no PDF do WordCraft."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -337,8 +337,8 @@
       "t": "O WordCraft verifica a ortografia no meu idioma?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "b5c4db4be772",
-      "t": "**A ortografia em inglês está integrada.** O WordCraft lista dicionários e pacotes de idioma para outros idiomas.\n\nNossos documentos em árabe e chinês ganharam uma página cada um quando não conseguimos combinar as fontes originais."
+      "h": "a7967614f32a",
+      "t": "**A ortografia em inglês está integrada.** O WordCraft lista dicionários e pacotes de idioma para outros idiomas.\n\nNossos documentos em árabe e chinês ganharam uma página cada um quando não tínhamos as fontes originais."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",
@@ -717,12 +717,12 @@
       "t": "**É para uma pessoa escrever por vez.** Continue usando o Word se precisar editar em conjunto ou executar macros do Word."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "04a4678c3b89",
-      "t": "**Salve uma cópia antes de recarregar.** No WordCraft na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
+      "h": "108f89236bd6",
+      "t": "**Salve uma cópia antes de recarregar.** No WordCraft na web, o AutoSave está desligado. Recarregar perde edições não salvas, e não há histórico de versões para recorrer."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "92367355e9c2",
-      "t": "**A exportação para PDF não gerou nenhum arquivo na versão que você instala aqui.** Ela funcionou em um documento curto no app para Mac do WordCraft. A comparação de dois rascunhos também exige o app de desktop."
+      "h": "d6299030c378",
+      "t": "**A exportação para PDF não gerou nenhum arquivo na versão que você instala aqui.** Use o app para Mac do WordCraft para exportar para PDF ou comparar dois rascunhos."
     },
     "rev:wordcraft:slides[3].alt": {
       "h": "b026a4edce8d",
@@ -735,18 +735,6 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "orig:word:perf.short[262d4e22496b]": {
-      "h": "262d4e22496b",
-      "t": "Abrir um documento ilustrado\n836.000 palavras · 49 imagens"
-    },
-    "orig:word:perf.short[1d8d23b1d853]": {
-      "h": "1d8d23b1d853",
-      "t": "Substituir as 2.584 ocorrências\n836.000 palavras"
-    },
-    "orig:word:perf.short[93693155df6a]": {
-      "h": "93693155df6a",
-      "t": "Salvar um novo arquivo .docx\n836.000 palavras · 49 imagens"
     }
   }
 }

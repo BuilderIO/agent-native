@@ -8,9 +8,6 @@
   "/apps/alternatives/substance-3d-designer/ Only 4 of 12 Designer projects returned from MaterialCraft looking right.",
   "/apps/reviews/audacity/ Version 4.0.2 restored automatic saving while you record.",
   "/apps/reviews/freecad/ Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.",
-  "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
-  "/apps/reviews/pdfcraft/ Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
   "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
-  "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
-  "/apps/reviews/wordcraft/ Only 4 of 12 looked right in both apps."
+  "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files."
 ]

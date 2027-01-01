@@ -109,7 +109,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/gfx/brush/src/adapter/plain-text/index.ts#L3-L10",
         ],
-        note: "OneNote’s desktop app can turn pen strokes into typed text. Choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native on a Mac both times. Our saved pen strokes survived, but they didn’t turn into text. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. Choosing Ink to Text crashed NoteCraft in Agent-Native on a Mac, leaving saved strokes unconverted. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
       },
       {
         id: "history",
@@ -121,7 +121,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
-        note: "In NoteCraft 0.0.42 in Agent-Native, our edits survived a restart, but Page Versions listed only the current page. We couldn’t restore an earlier copy. AFFiNE’s free cloud keeps seven days.",
+        note: "In NoteCraft inside Agent-Native, edits survive a restart, but Page Versions lists only the current page, so you can’t restore an earlier copy. AFFiNE’s free cloud keeps seven days.",
       },
       {
         id: "search-pictures",
@@ -133,7 +133,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
-        note: "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing. AFFiNE searches picture captions only.",
+        note: "NoteCraft in Agent-Native couldn’t read text inside pictures because its text-reader files were missing. AFFiNE searches picture captions only.",
       },
       {
         id: "password",
@@ -155,7 +155,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L374-L376",
         ],
-        note: "NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened. NoteCraft’s separate Mac import tool converted all five notebooks we gave it but warned of missing pictures or files in two. Pen marks sat about two lines too high on both pages we checked. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
+        note: "NoteCraft in Agent-Native couldn’t open a file picker to import notebooks on Mac. NoteCraft’s separate Mac import tool converted every notebook we tried, though it warned of missing pictures or files in some, and pen marks sat about two lines too high. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
         tested: [1],
       },
       {
@@ -298,7 +298,7 @@ export const onenote: GuideData = {
     ],
     [
       "Can any free app open OneNote files?",
-      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift. NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened.",
+      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift. NoteCraft in Agent-Native couldn’t open a file picker to import files on Mac.",
       "NoteCraft on GitHub",
       "https://github.com/AlienTechSoftware/notecraft",
     ],
@@ -316,7 +316,7 @@ export const onenote: GuideData = {
     ],
     [
       "Is NoteCraft safe for important notes?",
-      "**NoteCraft’s makers recommend a backup.** Its own desktop app saves pages into folders you can copy yourself; exporting from Agent-Native failed for us.",
+      "**NoteCraft’s makers recommend a backup.** Its own desktop app saves pages into folders you can copy yourself. Exporting failed in the Agent-Native version.",
       "NoteCraft on what’s missing",
       "https://github.com/AlienTechSoftware/notecraft#status-and-what-is-missing",
     ],
