@@ -1,5 +1,14 @@
 # @agent-native/toolkit
 
+## 0.249.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.249.2
+  - @agent-native/design-system@0.249.2
+
 ## 0.249.1
 
 ### Patch Changes
@@ -2139,12 +2148,5 @@
 
 - Release all public npm packages with a patch version bump.
 - 6ff4d47: Keep the shared agent chat composer visible above mobile keyboards.
-
-## 0.21.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 2ba6541: Link Custom keys to API settings and keep the composer surface opaque.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
