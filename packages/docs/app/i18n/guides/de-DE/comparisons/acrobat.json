@@ -141,8 +141,8 @@
       "t": "**Die von Get installierte Version speichert eine Kopie unter Downloads.** Ihre ursprüngliche PDF bleibt unangetastet, selbst nach dem Löschen von Seiten oder einer Dateireparatur."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**Kommt mit gewöhnlichen Formularen zurecht.** Sie können Standardformularfelder in der Web-App ausfüllen - öffnen Sie Ihre gespeicherte Kopie erneut, um Ihre Antworten vor dem Versenden zu bestätigen."
+      "h": "2f1a2bd51ab5",
+      "t": "**PdfCraft kommt mit gewöhnlichen Formularen zurecht.** Sie können Standardformularfelder in der Web-App ausfüllen. Öffnen Sie Ihre gespeicherte Kopie erneut, um Ihre Antworten vor dem Versenden zu bestätigen."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "Lässt sich ein Formular, das ich mit PdfCraft ausfülle, von der anderen Person öffnen?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**Öffnen und prüfen Sie Ihre gespeicherte Kopie vor dem Versenden.** Ausgefüllte Felder können in einfachen PDF-Readern angezeigt werden, wir haben jedoch nicht jedes Feld in Acrobat geprüft und Nutzer haben von fehlenden Antworten berichtet."
+      "h": "2ea67547dbd1",
+      "t": "**Öffnen und prüfen Sie Ihre gespeicherte Kopie vor dem Versenden.** Ausgefüllte Felder können in einfachen PDF-Readern angezeigt werden, wir haben jedoch nicht jedes Feld verifiziert und die Antworten nicht in Acrobat geprüft."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "Kann ONLYOFFICE einen Namen dauerhaft entfernen?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**Nicht vollständig - prüfen Sie verborgene Bildbeschreibungen.** Das Schwärzen und Ausführen von Remove Hidden Information entfernt das Wort von den Seiten, aus Lesezeichen und Dateidetails, verborgene Beschreibungen bei Bildern können es aber weiterhin behalten."
+      "h": "aab14bc0cd4b",
+      "t": "**Nicht vollständig. Prüfen Sie verborgene Bildbeschreibungen.** Das Schwärzen und Ausführen von Remove Hidden Information entfernt das Wort von den Seiten, aus Lesezeichen und Dateidetails, verborgene Beschreibungen bei Bildern können es aber weiterhin behalten."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "um PDF-Werkzeuge auf Ihrem eigenen Server auszuführen"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. ONLYOFFICE bietet kein direktes Werkzeug zum Extrahieren eines Seitenbereichs, sodass das Herausziehen eines Abschnitts aus einer langen PDF deutlich länger dauert.\n\nProbieren Sie einen kleineren Bereich, falls die Web-Edition von PdfCraft hängen bleibt - das Extrahieren von ein paar hundert Seiten auf einmal kann stillschweigend fehlschlagen."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. ONLYOFFICE bietet kein direktes Werkzeug zum Extrahieren eines Seitenbereichs, sodass das Herausziehen eines Abschnitts aus einer langen PDF deutlich länger dauert.\n\nProbieren Sie einen kleineren Bereich, falls die Web-Edition von PdfCraft hängen bleibt. Das Extrahieren von ein paar hundert Seiten auf einmal kann stillschweigend fehlschlagen."
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. ONLYOFFICE bietet kein direktes Werkzeug zum Extrahieren eines Seitenbereichs, sodass das Herausziehen eines Abschnitts aus einer langen PDF deutlich länger dauert.\n\nProbieren Sie einen kleineren Bereich, falls die Web-Edition von PdfCraft hängen bleibt - das Extrahieren von ein paar hundert Seiten auf einmal kann stillschweigend fehlschlagen."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft war beim Extrahieren und Zusammenfügen von Seiten am schnellsten.** Acrobat sortierte die Seiten am schnellsten um. ONLYOFFICE bietet kein direktes Werkzeug zum Extrahieren eines Seitenbereichs, sodass das Herausziehen eines Abschnitts aus einer langen PDF deutlich länger dauert.\n\nProbieren Sie einen kleineren Bereich, falls die Web-Edition von PdfCraft hängen bleibt. Das Extrahieren von ein paar hundert Seiten auf einmal kann stillschweigend fehlschlagen."
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

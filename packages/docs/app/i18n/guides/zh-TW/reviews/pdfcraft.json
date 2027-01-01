@@ -97,8 +97,8 @@
       "t": "PdfCraft 中的旅遊指南頁面，左側是工具，中間的縮圖中有一頁已選取"
     },
     "rev:pdfcraft:perf": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍 - 一次擷取兩百多頁可能會無聲失敗。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍。一次擷取兩百多頁可能會無聲失敗。"
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",

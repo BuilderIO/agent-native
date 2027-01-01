@@ -141,8 +141,8 @@
       "t": "**La versión que instala Get guarda una copia en Descargas.** Tu PDF original queda intacto, incluso después de eliminar páginas o reparar el archivo."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**Admite formularios normales.** Puedes rellenar campos de formulario estándar en la app web; vuelve a abrir tu copia guardada para confirmar las respuestas antes de enviarla."
+      "h": "2f1a2bd51ab5",
+      "t": "**PdfCraft admite formularios normales.** Puedes rellenar campos de formulario estándar en la app web. Vuelve a abrir tu copia guardada para confirmar tus respuestas antes de enviarla."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "¿Podrá abrir otra persona un formulario que rellene con PdfCraft?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**Vuelve a abrir y comprueba tu copia guardada antes de enviarla.** Los campos rellenados pueden verse en lectores de PDF básicos, aunque no hemos verificado cada campo en Acrobat y algunos usuarios han informado de respuestas que faltan."
+      "h": "2ea67547dbd1",
+      "t": "**Vuelve a abrir y comprueba tu copia guardada antes de enviarla.** Los campos rellenados pueden verse en lectores de PDF básicos, aunque no hemos verificado cada campo ni comprobado las respuestas en Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "¿Puede ONLYOFFICE eliminar un nombre de forma permanente?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**No del todo: revisa las descripciones ocultas de las imágenes.** Censurar el texto y ejecutar Remove Hidden Information borra la palabra de las páginas, los marcadores y los detalles del archivo, pero las descripciones ocultas de las imágenes aún pueden conservarla."
+      "h": "aab14bc0cd4b",
+      "t": "**No del todo. Revisa las descripciones ocultas de las imágenes.** Censurar el texto y ejecutar Remove Hidden Information borra la palabra de las páginas, los marcadores y los detalles del archivo, pero las descripciones ocultas de las imágenes aún pueden conservarla."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "para ejecutar herramientas de PDF en tu propio servidor"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. ONLYOFFICE no tiene una herramienta directa para extraer un rango, así que sacar un bloque de un PDF largo lleva mucho más tiempo.\n\nPrueba con un rango más pequeño si la edición web de PdfCraft se queda bloqueada: extraer un par de cientos de páginas de una vez puede fallar sin avisar."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. ONLYOFFICE no tiene una herramienta directa para extraer un rango, así que sacar un bloque de un PDF largo lleva mucho más tiempo.\n\nPrueba con un rango más pequeño si la edición web de PdfCraft se queda bloqueada. Extraer un par de cientos de páginas de una vez puede fallar sin avisar."
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. ONLYOFFICE no tiene una herramienta directa para extraer un rango, así que sacar un bloque de un PDF largo lleva mucho más tiempo.\n\nPrueba con un rango más pequeño si la edición web de PdfCraft se queda bloqueada: extraer un par de cientos de páginas de una vez puede fallar sin avisar."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. ONLYOFFICE no tiene una herramienta directa para extraer un rango, así que sacar un bloque de un PDF largo lleva mucho más tiempo.\n\nPrueba con un rango más pequeño si la edición web de PdfCraft se queda bloqueada. Extraer un par de cientos de páginas de una vez puede fallar sin avisar."
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

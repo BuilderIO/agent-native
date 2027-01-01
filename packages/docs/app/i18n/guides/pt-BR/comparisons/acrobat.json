@@ -141,8 +141,8 @@
       "t": "**A versão instalada pelo botão Get salva uma cópia em Downloads.** O seu PDF original permanece intacto, mesmo após exclusões de páginas ou reparos no arquivo."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**Lida bem com formulários comuns.** Você pode preencher campos de formulário padrão no app web - reabra sua cópia salva para confirmar suas respostas antes de enviar."
+      "h": "2f1a2bd51ab5",
+      "t": "**O PdfCraft lida bem com formulários comuns.** Você pode preencher campos de formulário padrão no app web. Reabra sua cópia salva para confirmar suas respostas antes de enviar."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "Um formulário preenchido com PdfCraft vai abrir para outra pessoa?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**Reabra e confira sua cópia salva antes de enviar.** Os campos preenchidos podem aparecer em leitores de PDF básicos, embora não tenhamos verificado todos os campos no Acrobat e usuários tenham relatado respostas ausentes."
+      "h": "2ea67547dbd1",
+      "t": "**Reabra e confira sua cópia salva antes de enviar.** Os campos preenchidos podem aparecer em leitores de PDF básicos, embora não tenhamos verificado todos os campos nem conferido as respostas no Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "O ONLYOFFICE consegue remover um nome de vez?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**Não completamente - confira as descrições ocultas das imagens.** Ocultar e executar Remove Hidden Information limpa a palavra das páginas, dos marcadores e dos detalhes do arquivo, mas descrições ocultas nas imagens ainda podem mantê-la."
+      "h": "aab14bc0cd4b",
+      "t": "**Não completamente. Confira as descrições ocultas das imagens.** Ocultar e executar Remove Hidden Information limpa a palavra das páginas, dos marcadores e dos detalhes do arquivo, mas descrições ocultas nas imagens ainda podem mantê-la."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "para executar ferramentas de PDF no seu próprio servidor"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar - extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar - extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

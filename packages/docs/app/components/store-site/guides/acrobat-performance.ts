@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**PdfCraft was fastest at extracting and combining pages.** Acrobat was quickest at rearranging them. ONLYOFFICE has no direct range-extract tool, so pulling a slice out of a long PDF takes much longer.\n\nTry a smaller range if PdfCraft’s web edition stalls - extracting a couple hundred pages at once can fail silently.";
+  "**PdfCraft was fastest at extracting and combining pages.** Acrobat was quickest at rearranging them. ONLYOFFICE has no direct range-extract tool, so pulling a slice out of a long PDF takes much longer.\n\nTry a smaller range if PdfCraft’s web edition stalls. Extracting a couple hundred pages at once can fail silently.";
 const method =
   "We started with a 600-page PDF open on the same Mac. We saved pages 444 to 499 (56 pages; in ONLYOFFICE, by deleting the other 544 in batches, which took over a minute), appended a 31-page PDF, then tested rotating, deleting and moving pages in a fresh copy. We timed each job three times in each app, rotating the order. The bars show the middle time, including the final save. We excluded typing and pointer travel. All 27 files passed checks for page text, size and rotation. Separately, in two Chrome attempts to extract pages 100–300 (201 pages) in PdfCraft web 0.23.2, it produced no file or error within 90 seconds and 5 minutes.";
 const limits =

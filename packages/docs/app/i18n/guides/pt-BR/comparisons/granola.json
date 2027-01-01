@@ -10,8 +10,8 @@
       "t": "Experimente o **Meetily** para itens de ação e confira o resumo antes de enviá-lo.\nUse o **Yogurt** para trazer suas notas do Granola. Teste primeiro em uma cópia, pois ainda não testamos uma exportação real.\nEscolha o **Anarlog** para editar a transcrição por conta própria."
     },
     "alt:granola:overview": {
-      "h": "3fed228779d2",
-      "t": "Comece pelo Meetily se os itens de ação forem o mais importante. **Ele acompanhou cada tarefa e prazo mesmo quando os planos mudaram**, embora seus resumos também tenham acrescentado detalhes que ninguém disse.\n\nO Yogurt teve a maior pontuação em recursos, mas seus resumos podem confundir uma pessoa ou data. Fique com o Granola se você faz anotações no celular."
+      "h": "1542dd2e5de2",
+      "t": "Comece pelo Meetily se os itens de ação forem o mais importante. **Ele acompanhou quando os planos mudaram**, embora seus resumos também tenham acrescentado detalhes que ninguém disse.\n\nO Yogurt teve a maior pontuação em recursos, mas seus resumos podem confundir uma pessoa ou data. Fique com o Granola se você faz anotações no celular."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -86,8 +86,8 @@
       "t": "Close-up do resumo do Yogurt. Próximos passos: John testa o formulário de reserva até sexta-feira, 15 de janeiro, Sam envia as licenças das fotos até terça-feira, 12 de janeiro, e Priya escreve o e-mail de lançamento até quinta-feira, 14 de janeiro"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "0e8bea17c404",
-      "t": "Confira responsáveis e datas com atenção - os resumos do Yogurt podem misturar nomes e prazos."
+      "h": "c9af931b7d39",
+      "t": "Confira responsáveis e datas com atenção. Os resumos do Yogurt podem misturar nomes e prazos."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -130,8 +130,8 @@
       "t": "**Não é possível editar a transcrição diretamente.** Não há como corrigir uma palavra ouvida errado ou renomear Them na transcrição, embora adicionar alguém à lista de convidados possa colocar o nome da pessoa no próximo resumo."
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
-      "h": "a30033b79b13",
-      "t": "**Reserve um tempo para a primeira abertura.** O Yogurt pode baixar de cerca de 7 GB a 21 GB de modelos antes de concluir a configuração, dependendo do seu computador."
+      "h": "212d0ea8f2cd",
+      "t": "**Reserve um tempo para a primeira abertura.** O Yogurt baixa pelo menos vários gigabytes antes que você possa usá-lo. Em um Mac com bastante memória, espere cerca de 21 GB."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -230,8 +230,8 @@
       "t": "**O Get instala uma versão para Mac que bloqueia servidores de modelos locais.** Ela não consegue se conectar ao Ollama nem ao LM Studio para resumos locais, e o Apple Speech exige um download separado."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
-      "h": "fb950b6be093",
-      "t": "**A busca verifica apenas os títulos das reuniões.** Palavras dentro das suas anotações e transcrições podem não aparecer na busca."
+      "h": "cd05e1949977",
+      "t": "**A busca pode encontrar apenas os títulos.** Palavras dentro das suas anotações e transcrições podem não aparecer na busca."
     },
     "alt:granola:app:anarlog.rev.bad[5]": {
       "h": "0cd82d4d7200",
@@ -282,16 +282,16 @@
       "t": "Os itens de ação podem estar corretos mesmo quando o texto do resumo acrescenta detalhes que ninguém disse."
     },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "aff053026ef2",
-      "t": "O Meetily **acompanhou bem os itens de ação e os prazos finais**, mesmo após mudanças de plano, mas seus resumos também acrescentaram detalhes que ninguém disse."
+      "h": "d65c5cce225d",
+      "t": "Na nossa chamada de exemplo, o Meetily acertou todas as tarefas e prazos, mesmo depois que os planos mudaram. Ele também acrescentou coisas que ninguém disse, então leia o resumo antes de enviá-lo."
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
       "t": "**Nenhuma conta nem segundo programa necessário.** O Meetily vem com o próprio jeito de rodar um modelo de resumo, e também pode usar Ollama, Claude e outros."
     },
     "alt:granola:app:meetily.rev.good[1]": {
-      "h": "554b508bac8c",
-      "t": "**Acompanha quando os planos mudam.** Os primeiros resumos captaram os responsáveis finais e os prazos de forma confiável, embora os horários ao lado ainda possam apontar para uma data anterior."
+      "h": "d433efa541e3",
+      "t": "**Ele acompanhou quando os planos mudaram.** Os primeiros resumos mantiveram os responsáveis finais e os prazos, embora os horários ao lado ainda possam apontar para uma data anterior."
     },
     "alt:granola:app:meetily.rev.bad[0]": {
       "h": "70927f39ef3c",
@@ -306,8 +306,8 @@
       "t": "**Gerar o resumo novamente pode piorar o resultado.** Pedir um segundo resumo sobrescreve suas edições e pode alterar um prazo."
     },
     "alt:granola:app:meetily.rev.bad[3]": {
-      "h": "6327350623a1",
-      "t": "**Os resumos podem inventar detalhes.** Confira com atenção a seção de decisões - o Meetily adicionou repasses de tarefas e mudanças de equipe que ninguém mencionou, mesmo quando sua tabela de itens de ação estava certa."
+      "h": "b64954d5e709",
+      "t": "**Os resumos podem inventar detalhes.** Confira com atenção a seção de decisões. O Meetily adicionou repasses de tarefas e mudanças de equipe que ninguém mencionou, mesmo quando sua tabela de itens de ação estava certa."
     },
     "alt:granola:app:meetily.rev.q[0].text": {
       "h": "f129442552ad",
@@ -354,8 +354,8 @@
       "t": "Como exportar do Granola"
     },
     "alt:granola:compat.table.takeaway": {
-      "h": "31840780e6cf",
-      "t": "**O Yogurt preserva mais metadados do Granola do que o Anarlog, embora nenhum dos dois tenha sido verificado em uma exportação real ainda.** Peça a exportação ao Granola antes de excluir sua conta."
+      "h": "c91865400a6e",
+      "t": "**O Yogurt mantém seus títulos e datas. O Anarlog não.** Ainda não testamos nenhum dos dois com uma exportação real. Peça a exportação ao Granola antes de excluir sua conta."
     },
     "alt:granola:compat.table.caption": {
       "h": "a8a2521d7d5b",
@@ -374,8 +374,8 @@
       "t": "O que esperar"
     },
     "alt:granola:compat.table.row[0].c[0]": {
-      "h": "e662b85d5753",
-      "t": "Manteve metadados (CSV de exemplo)"
+      "h": "40c039a77561",
+      "t": "Manteve títulos e datas no nosso arquivo de exemplo"
     },
     "alt:granola:compat.table.row[0].c[1]": {
       "h": "68762f66f10c",
@@ -438,8 +438,8 @@
       "t": "**Meetily e Yogurt podem gerar resumos no seu Mac.** Também conseguimos gerar resumos locais com o Anarlog no Linux, mas não com a versão para Mac instalada pela loja. O Granola gera resumos online."
     },
     "cmp:granola:takeaway": {
-      "h": "e7aeb568325c",
-      "t": "**Comece pelo Meetily se você principalmente precisa saber quem faz o que até quando.** Ele captou itens de ação e prazos com confiabilidade sem precisar de conta, embora você deva conferir cada resumo em busca de detalhes acrescentados antes de compartilhar.\n\n**Escolha o Yogurt se você quiser identificação de quem falou**, envio de gravações ou um caminho para o histórico do Granola. Teste primeiro em uma cópia da sua exportação e confira bem nomes e datas no resumo.\n\n**Escolha o Anarlog para editar uma transcrição existente.** Para resumos locais no Mac, experimente o Meetily ou o Yogurt.\n\n**Fique com o Granola se você faz anotações no celular** ou as compartilha com uma equipe. Nenhum dos três tem um app de celular tão fácil de instalar."
+      "h": "2459a79ebe47",
+      "t": "**Comece pelo Meetily se você principalmente precisa saber quem faz o que até quando.** Ele acompanhou as mudanças de plano sem precisar de conta, embora você deva conferir cada resumo em busca de detalhes acrescentados antes de compartilhar.\n\n**Escolha o Yogurt se você quiser identificação de quem falou**, envio de gravações ou um caminho para o histórico do Granola. Teste primeiro em uma cópia da sua exportação e confira bem nomes e datas no resumo.\n\n**Escolha o Anarlog para editar uma transcrição existente.** Para resumos locais no Mac, experimente o Meetily ou o Yogurt.\n\n**Fique com o Granola se você faz anotações no celular** ou as compartilha com uma equipe. Nenhum dos três tem um app de celular tão fácil de instalar."
     },
     "cmp:granola:method": {
       "h": "aaed68bc2a27",
@@ -470,8 +470,8 @@
       "t": "Nos três apps gratuitos, gerar um resumo novamente sobrescreve quaisquer edições que você fez. O Yogurt avisa antes."
     },
     "cmp:granola:row:search.note": {
-      "h": "1583adf9471f",
-      "t": "O plano gratuito do Granola mostra apenas os últimos 30 dias. Meetily e Yogurt pesquisam dentro das transcrições anteriores, e o Yogurt também pesquisa suas anotações digitadas. No Linux, o Anarlog encontrou apenas títulos das reuniões."
+      "h": "cad9aed3237d",
+      "t": "O plano gratuito do Granola mostra apenas os últimos 30 dias. Meetily e Yogurt pesquisam dentro das transcrições anteriores, e o Yogurt também pesquisa suas anotações digitadas. No Linux, o Anarlog pode encontrar apenas títulos das reuniões."
     },
     "cmp:granola:row:export.note": {
       "h": "a02b274a182f",
@@ -482,8 +482,8 @@
       "t": "O Granola nunca salva o som. O Meetily para Mac salvou audio.wav, mas não encontramos nenhum reprodutor no app. Abra o arquivo em um reprodutor de áudio para ouvir novamente. Você pode desligar isso no Yogurt, ou escolher por quanto tempo o Anarlog o mantém."
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "9ea69ed35ab3",
-      "t": "O Yogurt aceita arquivos MP3, M4A e WAV. O Anarlog aceita vários formatos de áudio e transcrições prontas (More → Upload audio). A importação do Meetily está em beta. Todos os três conseguem transcrever localmente um arquivo WAV salvo em um Mac sem acesso ao microfone."
+      "h": "3ff801d3ea75",
+      "t": "O Yogurt aceita arquivos MP3, M4A e WAV. O Anarlog aceita vários formatos de áudio e transcrições prontas (More → Upload audio). A importação do Meetily está em beta. Meetily e Yogurt conseguem transcrever localmente um arquivo WAV salvo em um Mac sem acesso ao microfone, e o Anarlog também transcreve arquivos WAV enviados localmente em um Mac."
     },
     "cmp:granola:row:import-granola.note": {
       "h": "df726482db53",
@@ -698,8 +698,8 @@
       "t": "Cada linha tem um horário, mas nenhum nome."
     },
     "alt:granola:app:meetily.rev.bad[4]": {
-      "h": "71ac14087211",
-      "t": "**Os resumos automáticos nem sempre aparecem no Mac.** Parar uma gravação pela barra de menus pode não gerar nenhum resumo, então pare pela janela principal."
+      "h": "2a01b7e120be",
+      "t": "**O resumo automático nem sempre aparece.** Confira se o resumo foi gerado antes de seguir em frente."
     },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",

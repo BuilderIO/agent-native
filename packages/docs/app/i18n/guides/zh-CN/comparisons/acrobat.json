@@ -141,8 +141,8 @@
       "t": "**通过 Get 安装的版本会在 Downloads 中保存一份副本。**即使删除了页面或修复了文件，你的原始 PDF 依然不受影响。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**可处理普通表单。**你可以在网页应用中填写标准表单字段，发送前请重新打开保存的副本确认答案。"
+      "h": "2f1a2bd51ab5",
+      "t": "**PdfCraft 可处理普通表单。**你可以在网页应用中填写标准表单字段。发送前请重新打开保存的副本确认答案。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "我用 PdfCraft 填好的表单，对方能打开吗？"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**发送前请重新打开并检查保存的副本。**填写的字段在基础 PDF 阅读器中可以显示，但我们尚未在 Acrobat 中逐一验证所有字段，也有用户反馈过答案丢失。"
+      "h": "2ea67547dbd1",
+      "t": "**发送前请重新打开并检查保存的副本。**填写的字段在基础 PDF 阅读器中可以显示，但我们尚未验证每一个字段，也没有在 Acrobat 中核对答案。"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "ONLYOFFICE 能彻底移除姓名吗？"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**并不完全能 - 请检查隐藏的图片描述。**涂黑并运行 Remove Hidden Information 可以清除页面、书签和文件详情中的该词，但图片上的隐藏描述仍可能保留它。"
+      "h": "aab14bc0cd4b",
+      "t": "**并不完全能，请检查隐藏的图片描述。**涂黑并运行 Remove Hidden Information 可以清除页面、书签和文件详情中的该词，但图片上的隐藏描述仍可能保留它。"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "适合在您自己的服务器上运行 PDF 工具"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。ONLYOFFICE 没有直接按范围提取的工具，因此从长 PDF 中截取一部分要耗时得多。\n\n如果 PdfCraft 网页版卡住，请尝试缩小页面范围 - 一次提取两百多页可能会静默失败。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。ONLYOFFICE 没有直接按范围提取的工具，因此从长 PDF 中截取一部分要耗时得多。\n\n如果 PdfCraft 网页版卡住，请尝试缩小页面范围。一次提取两百多页可能会静默失败。"
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub，2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。ONLYOFFICE 没有直接按范围提取的工具，因此从长 PDF 中截取一部分要耗时得多。\n\n如果 PdfCraft 网页版卡住，请尝试缩小页面范围 - 一次提取两百多页可能会静默失败。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 提取和合并页面最快。**Acrobat 调整页面顺序最快。ONLYOFFICE 没有直接按范围提取的工具，因此从长 PDF 中截取一部分要耗时得多。\n\n如果 PdfCraft 网页版卡住，请尝试缩小页面范围。一次提取两百多页可能会静默失败。"
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

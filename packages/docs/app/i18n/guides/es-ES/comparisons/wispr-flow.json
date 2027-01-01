@@ -110,20 +110,20 @@
       "t": "Un documento en blanco con la píldora flotante negra de forma de onda de Hex en la parte superior, grabada mientras dictaba en Linux."
     },
     "alt:wispr-flow:app:hex.rev.intro": {
-      "h": "6a31e344957d",
-      "t": "**Hex elimina las muletillas de forma predeterminada, aunque conviene revisar los nombres y las correcciones habladas.** Pega directamente en el cursor sin borrar el portapapeles, convierte en cifras los importes en dólares dictados y te permite añadir pasos de limpieza personalizados, pero escribe las correcciones habladas palabra por palabra en lugar de aplicarlas."
+      "h": "9f50879142ee",
+      "t": "**Hex limpia las muletillas de forma predeterminada, aunque sigue siendo necesario revisar los nombres.** Las correcciones habladas también se escriben palabra por palabra en lugar de aplicarse."
     },
     "alt:wispr-flow:app:hex.rev.good[0]": {
-      "h": "a9e5fbd18786",
-      "t": "**Pega justo en el cursor sin borrar tu portapapeles.** El texto aparece en documentos y borradores de un solo pegado al soltar el atajo, dejando intacto el contenido anterior del portapapeles."
+      "h": "9f86f0e38c30",
+      "t": "**Hex pega justo en tu cursor y deja intacto el portapapeles.** El texto llega a documentos y borradores de un solo pegado cuando sueltas el atajo."
     },
     "alt:wispr-flow:app:hex.rev.good[1]": {
-      "h": "db43a71d7c20",
-      "t": "**Elimina muletillas y da formato a los números.** Quita \"um\" y \"you know\" y convierte en cifras los importes en dólares dictados de forma predeterminada."
+      "h": "fde7bc5d22d6",
+      "t": "**Hex elimina muletillas y da formato a los importes en dólares.** Quita \"um\" y \"you know\" y convierte en cifras los importes en dólares dictados de forma predeterminada."
     },
     "alt:wispr-flow:app:hex.rev.good[2]": {
-      "h": "357b749273db",
-      "t": "**Funciona sin conexión y permite volver a pegar con una tecla.** Una vez descargado el modelo de voz, el dictado sin conexión se comporta igual que en línea, y Ctrl+Alt+V vuelve a pegar tu último dictado."
+      "h": "0d59c1c3e86f",
+      "t": "**Hex funciona sin conexión y permite volver a pegar con un atajo.** Una vez descargado el modelo de voz, el dictado sin conexión se comporta igual que en línea, y Ctrl+Alt+V vuelve a pegar tu último dictado."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
       "h": "13d1e294ef83",
@@ -202,8 +202,8 @@
       "t": "**Handy es la opción sencilla y sin conexión.** Pulsas un atajo, hablas y Handy pega la transcripción en tu campo de texto. Su fabricante dice que nada se envía a la nube."
     },
     "alt:wispr-flow:app:handy.rev.good[0]": {
-      "h": "81200fe3121a",
-      "t": "**Pega en tu cursor sin conexión.** Funciona en documentos y borradores en Windows, Mac y Linux sin enviar nada a la nube."
+      "h": "23a591420f56",
+      "t": "**Handy pega justo en tu cursor sin conexión.** Funciona en documentos y borradores en Windows, Mac y Linux sin enviar nada a la nube."
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
       "h": "968f006697fe",
@@ -442,8 +442,8 @@
       "t": "OpenWhispr tiene un atajo de traducción. Con Wispr Flow Pro, selecciona el texto después de dictarlo y pide a Command Mode que lo traduzca. Handy solo traduce al inglés con un modelo compatible. Hex reserva la traducción para las compilaciones de desarrollo en Mac."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "a5f65a757512",
-      "t": "Wispr Flow incluye un atajo Paste last transcript en Mac y Windows, y Hex usa Ctrl+Alt+V en Linux. Handy y OpenWhispr no tienen un atajo equivalente: copia desde el historial y pega manualmente."
+      "h": "d32aecd1c87c",
+      "t": "Wispr Flow incluye un atajo Paste last transcript en Mac y Windows, y Hex usa Ctrl+Alt+V en Linux. Handy y OpenWhispr no tienen un atajo equivalente. Copia desde el historial y pega manualmente."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "fb5b37c5107a",
@@ -466,8 +466,8 @@
       "t": "Elige Wispr Flow si sobre todo quieres dictado pulido en todas partes, teléfono incluido, y aceptas la nube y el precio mensual."
     },
     "cmp:wispr-flow:fb[1].love": {
-      "h": "48f1e968115e",
-      "t": "**Pega en el cursor y elimina muletillas**, funcionando sin conexión una vez descargado su modelo."
+      "h": "6bfb078b03d4",
+      "t": "**Hex pega en el cursor y elimina muletillas**, funcionando sin conexión una vez descargado su modelo."
     },
     "cmp:wispr-flow:fb[1].miss": {
       "h": "cc38163fdc0d",
@@ -478,8 +478,8 @@
       "t": "Elige Hex si quieres dictado local con pasos de limpieza que controles tú. Revisa bien los nombres y ten en cuenta que no hay app para móvil."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "8442b1f42e54",
-      "t": "**Dictado sencillo y totalmente sin conexión** que escribió los nombres con limpieza en Mac sin necesidad de lista de palabras personalizadas."
+      "h": "974cb374c72e",
+      "t": "**Handy ofrece un dictado sencillo y totalmente sin conexión** que escribió los nombres con limpieza en Mac sin necesidad de lista de palabras personalizadas."
     },
     "cmp:wispr-flow:fb[2].miss": {
       "h": "3c7829547125",
@@ -490,8 +490,8 @@
       "t": "Elige Handy si quieres dictado gratuito y totalmente sin conexión y no necesitas pasos de limpieza. Revisa la puntuación y los nombres poco habituales en Linux."
     },
     "cmp:wispr-flow:fb[3].love": {
-      "h": "c5f21f819a95",
-      "t": "**Dictado sin conexión con texto en vivo mientras hablas**, además de modelos opcionales en la nube y una app para iPhone."
+      "h": "a99a7e338311",
+      "t": "**OpenWhispr dicta sin conexión con texto en vivo mientras hablas**, con modelos opcionales en la nube y una app para iPhone."
     },
     "cmp:wispr-flow:fb[3].miss": {
       "h": "e5c20be1d735",
@@ -574,8 +574,8 @@
       "t": "Tiempo desde que detienes el dictado hasta que ves el texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "9a3c304f2d21",
-      "t": "**Handy devolvió el texto más rápido, seguido de Hex, mientras que OpenWhispr fue el más lento en pasajes largos.** Wispr Flow no se cronometró en la misma sesión, y las apps gratuitas aún no tienen nota global. Revisa los dictados largos de OpenWhispr por si repite o distorsiona palabras."
+      "h": "fae99cbf403a",
+      "t": "**Con Handy esperarás menos.** Con OpenWhispr, vuelve a leer los dictados más largos, porque puede distorsionar una frase."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

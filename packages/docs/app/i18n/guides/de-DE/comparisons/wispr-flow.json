@@ -110,20 +110,20 @@
       "t": "Ein leeres Dokument mit Hexs schwebender schwarzer Wellenform-Pille oben, aufgenommen während des Diktierens unter Linux."
     },
     "alt:wispr-flow:app:hex.rev.intro": {
-      "h": "6a31e344957d",
-      "t": "**Hex entfernt standardmäßig Füllwörter, allerdings müssen Sie Namen und gesprochene Korrekturen weiterhin prüfen.** Es fügt direkt am Cursor ein, ohne Ihre Zwischenablage zu löschen, formatiert gesprochene Dollarbeträge als Ziffern und lässt Sie eigene Bereinigungsschritte hinzufügen - tippt gesprochene Korrekturen jedoch Wort für Wort ab, statt sie anzuwenden."
+      "h": "9f50879142ee",
+      "t": "**Hex bereinigt standardmäßig Füllwörter, allerdings müssen Sie Namen weiterhin prüfen.** Gesprochene Korrekturen werden zudem Wort für Wort abgetippt, statt angewendet zu werden."
     },
     "alt:wispr-flow:app:hex.rev.good[0]": {
-      "h": "a9e5fbd18786",
-      "t": "**Fügt direkt am Cursor ein, ohne Ihre Zwischenablage zu löschen.** Text landet beim Loslassen der Tastenkombination in einem Zug in Dokumenten und Entwürfen, während Ihre frühere Zwischenablage erhalten bleibt."
+      "h": "9f86f0e38c30",
+      "t": "**Hex fügt direkt am Cursor ein und lässt Ihre Zwischenablage in Ruhe.** Text landet beim Loslassen der Tastenkombination in einem Zug in Dokumenten und Entwürfen."
     },
     "alt:wispr-flow:app:hex.rev.good[1]": {
-      "h": "db43a71d7c20",
-      "t": "**Entfernt Füllwörter und formatiert Zahlen.** Streicht standardmäßig „um“ und „you know“ und wandelt gesprochene Dollarbeträge in Ziffern um."
+      "h": "fde7bc5d22d6",
+      "t": "**Hex entfernt Füllwörter und formatiert Dollarbeträge.** Es streicht standardmäßig „um“ und „you know“ und wandelt gesprochene Dollarbeträge in Ziffern um."
     },
     "alt:wispr-flow:app:hex.rev.good[2]": {
-      "h": "357b749273db",
-      "t": "**Funktioniert offline und unterstützt erneutes Einfügen per Tastenkombination.** Sobald das Sprachmodell heruntergeladen ist, verhält sich das Offline-Diktat genauso wie online, und Ctrl+Alt+V fügt Ihr letztes Diktat erneut ein."
+      "h": "0d59c1c3e86f",
+      "t": "**Hex funktioniert offline und lässt Sie per Tastenkombination erneut einfügen.** Sobald das Sprachmodell heruntergeladen ist, verhält sich das Offline-Diktat genauso wie online, und Ctrl+Alt+V fügt Ihr letztes Diktat erneut ein."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
       "h": "13d1e294ef83",
@@ -202,8 +202,8 @@
       "t": "**Handy ist die schlichte Offline-Wahl.** Drücken Sie eine Tastenkombination, sprechen Sie, und Handy fügt die Transkription in Ihr Textfeld ein. Sein Hersteller sagt, nichts wird in die Cloud gesendet."
     },
     "alt:wispr-flow:app:handy.rev.good[0]": {
-      "h": "81200fe3121a",
-      "t": "**Fügt offline am Cursor ein.** Funktioniert in Dokumenten und Entwürfen unter Windows, Mac und Linux, ohne dass etwas in die Cloud gesendet wird."
+      "h": "23a591420f56",
+      "t": "**Handy fügt offline direkt am Cursor ein.** Es funktioniert in Dokumenten und Entwürfen unter Windows, Mac und Linux, ohne dass etwas in die Cloud gesendet wird."
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
       "h": "968f006697fe",
@@ -442,8 +442,8 @@
       "t": "OpenWhispr hat eine Tastenkombination für die Übersetzung. Markieren Sie bei Wispr Flow Pro den Text nach dem Diktieren und bitten Sie Command Mode, ihn zu übersetzen. Handy übersetzt nur mit einem kompatiblen Modell ins Englische. Hex hält die Übersetzung für Entwicklungsversionen auf dem Mac zurück."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "a5f65a757512",
-      "t": "Wispr Flow führt auf Mac und Windows eine Tastenkombination für Paste last transcript auf, und Hex verwendet unter Linux Ctrl+Alt+V. Handy und OpenWhispr haben keine entsprechende Tastenkombination - kopieren Sie aus dem Verlauf und fügen Sie manuell ein."
+      "h": "d32aecd1c87c",
+      "t": "Wispr Flow führt auf Mac und Windows eine Tastenkombination für Paste last transcript auf, und Hex verwendet unter Linux Ctrl+Alt+V. Handy und OpenWhispr haben keine entsprechende Tastenkombination. Kopieren Sie aus dem Verlauf und fügen Sie manuell ein."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "fb5b37c5107a",
@@ -466,8 +466,8 @@
       "t": "Wählen Sie Wispr Flow, wenn Sie hauptsächlich poliertes Diktat überall wollen, Telefon eingeschlossen, und die Cloud und den Monatspreis akzeptieren."
     },
     "cmp:wispr-flow:fb[1].love": {
-      "h": "48f1e968115e",
-      "t": "**Fügt am Cursor ein und entfernt Füllwörter**, und funktioniert nach dem Herunterladen des Modells auch offline."
+      "h": "6bfb078b03d4",
+      "t": "**Hex fügt am Cursor ein und entfernt Füllwörter**, und funktioniert nach dem Herunterladen des Modells auch offline."
     },
     "cmp:wispr-flow:fb[1].miss": {
       "h": "cc38163fdc0d",
@@ -478,8 +478,8 @@
       "t": "Wähle Hex, wenn du lokales Diktat mit Bereinigungsschritten willst, die du kontrollierst. Prüfe Namen doppelt und beachte, dass es keine Handy-App gibt."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "8442b1f42e54",
-      "t": "**Einfaches, vollständig offline funktionierendes Diktat**, das Namen auf dem Mac auch ohne benutzerdefinierte Wortliste sauber erkannte."
+      "h": "974cb374c72e",
+      "t": "**Handy bietet einfaches, vollständig offline funktionierendes Diktat**, das Namen auf dem Mac auch ohne benutzerdefinierte Wortliste sauber erkannte."
     },
     "cmp:wispr-flow:fb[2].miss": {
       "h": "3c7829547125",
@@ -490,8 +490,8 @@
       "t": "Wähle Handy, wenn du kostenloses, vollständig offline arbeitendes Diktat willst und keine Bereinigungsschritte brauchst. Prüfe unter Linux Zeichensetzung und unbekannte Namen."
     },
     "cmp:wispr-flow:fb[3].love": {
-      "h": "c5f21f819a95",
-      "t": "**Offline-Diktat mit Live-Text während des Sprechens**, dazu optionale Cloud-Modelle und eine iPhone-App."
+      "h": "a99a7e338311",
+      "t": "**OpenWhispr diktiert offline mit Live-Text während des Sprechens**, mit optionalen Cloud-Modellen und einer iPhone-App."
     },
     "cmp:wispr-flow:fb[3].miss": {
       "h": "e5c20be1d735",
@@ -574,8 +574,8 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "9a3c304f2d21",
-      "t": "**Handy lieferte den Text am schnellsten zurück, gefolgt von Hex, während OpenWhispr bei längeren Passagen am langsamsten war.** Wispr Flow wurde nicht in derselben Sitzung gestoppt, und die kostenlosen Apps haben noch keine Gesamtnote. Achten Sie bei längeren Diktaten in OpenWhispr auf wiederholte oder entstellte Wörter."
+      "h": "fae99cbf403a",
+      "t": "**Bei Handy warten Sie am kürzesten.** Lesen Sie bei OpenWhispr längere Diktate noch einmal gegen, weil es eine Wendung entstellen kann."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

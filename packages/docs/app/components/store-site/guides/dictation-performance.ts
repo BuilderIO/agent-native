@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Handy returned text fastest, followed by Hex, with OpenWhispr slowest on longer passages.** Wispr Flow wasn’t timed in the same session, and the free apps don’t have overall grades yet. Watch OpenWhispr’s longer dictations for repeated or garbled words.";
+  "**You’ll wait the least with Handy.** With OpenWhispr, read longer dictations back, because it can garble a phrase.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,

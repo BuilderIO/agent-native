@@ -129,7 +129,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath.",
           "**You can work offline.** PdfCraft runs locally without an upload or an account.",
           "**The version Get installs saves a copy in Downloads.** Your original PDF stays untouched, even after page deletions or file repairs.",
-          "**Handles ordinary forms.** You can fill in standard form fields in the web app - reopen your saved copy to confirm your answers before sending.",
+          "**PdfCraft handles ordinary forms.** You can fill in standard form fields in the web app. Reopen your saved copy to confirm your answers before sending.",
         ],
         bad: [
           "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
@@ -198,7 +198,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "**Reopen and check your saved copy before sending.** Filled fields can show up in basic PDF readers, though we haven’t verified every field in Acrobat and users have reported missing answers.",
+            a: "**Reopen and check your saved copy before sending.** Filled fields can show up in basic PDF readers, though we haven’t verified every field or checked the answers in Acrobat.",
             sources: [
               [
                 "PdfCraft on what’s missing",
@@ -247,7 +247,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can ONLYOFFICE remove a name for good?",
-            a: "**Not completely - check hidden image descriptions.** Redacting and running Remove Hidden Information clears the word from pages, bookmarks and file details, but hidden descriptions on images can still keep it.",
+            a: "**Not completely. Check hidden image descriptions.** Redacting and running Remove Hidden Information clears the word from pages, bookmarks and file details, but hidden descriptions on images can still keep it.",
             sources: [
               [
                 "ONLYOFFICE on redacting PDFs",

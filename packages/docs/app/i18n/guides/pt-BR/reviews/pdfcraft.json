@@ -97,8 +97,8 @@
       "t": "Páginas de um guia de viagem no PdfCraft, com ferramentas à esquerda e uma página selecionada entre miniaturas no centro"
     },
     "rev:pdfcraft:perf": {
-      "h": "1073a56f0caa",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar - extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",

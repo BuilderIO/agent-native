@@ -110,20 +110,20 @@
       "t": "Um documento em branco com a pílula flutuante preta de forma de onda do Hex no topo, gravada durante o ditado no Linux."
     },
     "alt:wispr-flow:app:hex.rev.intro": {
-      "h": "6a31e344957d",
-      "t": "**O Hex remove palavras de preenchimento por padrão, embora você ainda precise conferir nomes e correções faladas.** Ele cola direto no cursor sem apagar sua área de transferência, formata valores em dólar falados em números e permite adicionar etapas personalizadas de limpeza - mas digita correções faladas palavra por palavra em vez de aplicá-las."
+      "h": "9f50879142ee",
+      "t": "**O Hex limpa palavras de preenchimento por padrão, embora você ainda precise conferir nomes.** Correções faladas também são digitadas palavra por palavra em vez de aplicadas."
     },
     "alt:wispr-flow:app:hex.rev.good[0]": {
-      "h": "a9e5fbd18786",
-      "t": "**Cola direto no cursor sem apagar sua área de transferência.** O texto vai para documentos e rascunhos em uma única colagem quando você solta o atalho, mantendo intacto o conteúdo anterior da área de transferência."
+      "h": "9f86f0e38c30",
+      "t": "**O Hex cola direto no seu cursor e deixa sua área de transferência intacta.** O texto vai para documentos e rascunhos em uma única colagem quando você solta o atalho."
     },
     "alt:wispr-flow:app:hex.rev.good[1]": {
-      "h": "db43a71d7c20",
-      "t": "**Remove palavras de preenchimento e formata números.** Por padrão, retira \"um\" e \"you know\" e transforma valores em dólar falados em algarismos."
+      "h": "fde7bc5d22d6",
+      "t": "**O Hex remove palavras de preenchimento e formata valores em dólar.** Por padrão, ele retira \"um\" e \"you know\" e transforma valores em dólar falados em algarismos."
     },
     "alt:wispr-flow:app:hex.rev.good[2]": {
-      "h": "357b749273db",
-      "t": "**Funciona offline e oferece recolagem em uma tecla.** Depois que o modelo de fala é baixado, o ditado offline se comporta da mesma forma que online, e Ctrl+Alt+V cola seu último ditado novamente."
+      "h": "0d59c1c3e86f",
+      "t": "**O Hex funciona offline e permite colar novamente com um atalho.** Depois que o modelo de fala é baixado, o ditado offline se comporta da mesma forma que online, e Ctrl+Alt+V cola seu último ditado novamente."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
       "h": "13d1e294ef83",
@@ -202,8 +202,8 @@
       "t": "**O Handy é a escolha simples e offline.** Pressione um atalho, fale, e o Handy cola a transcrição no seu campo de texto. O criador dele diz que nada é enviado para a nuvem."
     },
     "alt:wispr-flow:app:handy.rev.good[0]": {
-      "h": "81200fe3121a",
-      "t": "**Cola no seu cursor offline.** Funciona em documentos e rascunhos no Windows, Mac e Linux sem enviar nada para a nuvem."
+      "h": "23a591420f56",
+      "t": "**O Handy cola direto no seu cursor offline.** Funciona em documentos e rascunhos no Windows, Mac e Linux sem enviar nada para a nuvem."
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
       "h": "968f006697fe",
@@ -442,8 +442,8 @@
       "t": "O OpenWhispr tem um atalho de tradução. Com o Wispr Flow Pro, selecione o texto depois de ditar e peça ao Command Mode para traduzi-lo. O Handy traduz apenas para o inglês com um modelo compatível. O Hex reserva a tradução para compilações de desenvolvimento no Mac."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "a5f65a757512",
-      "t": "O Wispr Flow lista um atalho Paste last transcript no Mac e no Windows, e o Hex usa Ctrl+Alt+V no Linux. O Handy e o OpenWhispr não têm um atalho equivalente - copie do histórico e cole manualmente."
+      "h": "d32aecd1c87c",
+      "t": "O Wispr Flow lista um atalho Paste last transcript no Mac e no Windows, e o Hex usa Ctrl+Alt+V no Linux. O Handy e o OpenWhispr não têm um atalho equivalente. Copie do histórico e cole manualmente."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "fb5b37c5107a",
@@ -466,8 +466,8 @@
       "t": "Escolha o Wispr Flow se você quer principalmente ditado polido em todo lugar, celular incluído, e aceita a nuvem e o preço mensal."
     },
     "cmp:wispr-flow:fb[1].love": {
-      "h": "48f1e968115e",
-      "t": "**Cola no cursor e remove palavras de preenchimento**, funcionando offline depois que o modelo é baixado."
+      "h": "6bfb078b03d4",
+      "t": "**O Hex cola no cursor e remove palavras de preenchimento**, funcionando offline depois que o modelo é baixado."
     },
     "cmp:wispr-flow:fb[1].miss": {
       "h": "cc38163fdc0d",
@@ -478,8 +478,8 @@
       "t": "Escolha o Hex se você quer ditado local com etapas de limpeza que você controla. Confira os nomes novamente e observe que não há app para celular."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "8442b1f42e54",
-      "t": "**Ditado simples e totalmente offline** que lidou bem com nomes no Mac sem precisar de uma lista de palavras personalizadas."
+      "h": "974cb374c72e",
+      "t": "**O Handy oferece ditado simples e totalmente offline** que lidou bem com nomes no Mac sem precisar de uma lista de palavras personalizadas."
     },
     "cmp:wispr-flow:fb[2].miss": {
       "h": "3c7829547125",
@@ -490,8 +490,8 @@
       "t": "Escolha o Handy se você quer ditado gratuito e totalmente offline e não precisa de etapas de limpeza. Revise a pontuação e nomes incomuns no Linux."
     },
     "cmp:wispr-flow:fb[3].love": {
-      "h": "c5f21f819a95",
-      "t": "**Ditado offline com texto ao vivo enquanto você fala**, além de modelos na nuvem opcionais e um app para iPhone."
+      "h": "a99a7e338311",
+      "t": "**O OpenWhispr dita offline com texto ao vivo enquanto você fala**, com modelos na nuvem opcionais e um app para iPhone."
     },
     "cmp:wispr-flow:fb[3].miss": {
       "h": "e5c20be1d735",
@@ -574,8 +574,8 @@
       "t": "Tempo entre parar o ditado e ver o texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "9a3c304f2d21",
-      "t": "**O Handy retornou o texto mais rápido, seguido pelo Hex, com o OpenWhispr sendo o mais lento em trechos mais longos.** O Wispr Flow não foi cronometrado na mesma sessão, e os apps gratuitos ainda não têm notas gerais. Observe os ditados mais longos do OpenWhispr para evitar palavras repetidas ou distorcidas."
+      "h": "fae99cbf403a",
+      "t": "**Você espera menos com o Handy.** Com o OpenWhispr, releia ditados mais longos, porque ele pode distorcer uma frase."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

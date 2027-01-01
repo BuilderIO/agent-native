@@ -141,8 +141,8 @@
       "t": "**La version installée par Get enregistre une copie dans Downloads.** Votre PDF d’origine reste intact, même après des suppressions de pages ou une réparation du fichier."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**Gère les formulaires courants.** Vous pouvez remplir des champs de formulaire standard dans l’application web : rouvrez votre copie enregistrée pour confirmer vos réponses avant l’envoi."
+      "h": "2f1a2bd51ab5",
+      "t": "**PdfCraft gère les formulaires courants.** Vous pouvez remplir des champs de formulaire standard dans l’application web. Rouvrez votre copie enregistrée pour confirmer vos réponses avant de l’envoyer."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "Est-ce qu’un formulaire rempli avec PdfCraft s’ouvrira chez son destinataire ?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**Rouvrez et vérifiez votre copie enregistrée avant de l’envoyer.** Les champs remplis peuvent apparaître dans des lecteurs PDF basiques, mais nous n’avons pas vérifié chaque champ dans Acrobat et des utilisateurs ont signalé des réponses manquantes."
+      "h": "2ea67547dbd1",
+      "t": "**Rouvrez et vérifiez votre copie enregistrée avant de l’envoyer.** Les champs remplis peuvent apparaître dans des lecteurs PDF basiques, mais nous n’avons pas vérifié chaque champ ni contrôlé les réponses dans Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "ONLYOFFICE peut-il supprimer définitivement un nom ?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**Pas complètement : vérifiez les descriptions masquées des images.** Caviarder le texte et exécuter Remove Hidden Information supprime le mot des pages, des signets et des détails du fichier, mais les descriptions cachées des images peuvent encore le conserver."
+      "h": "aab14bc0cd4b",
+      "t": "**Pas complètement. Vérifiez les descriptions masquées des images.** Caviarder le texte et exécuter Remove Hidden Information supprime le mot des pages, des signets et des détails du fichier, mais les descriptions cachées des images peuvent encore le conserver."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "pour exécuter des outils PDF sur votre propre serveur"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. ONLYOFFICE n’a pas d’outil direct pour extraire une plage de pages, donc isoler une partie d’un long PDF prend beaucoup plus de temps.\n\nEssayez une plage plus petite si l’édition web de PdfCraft se bloque : extraire environ deux cents pages d’un coup peut échouer silencieusement."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. ONLYOFFICE n’a pas d’outil direct pour extraire une plage de pages, donc isoler une partie d’un long PDF prend beaucoup plus de temps.\n\nEssayez une plage plus petite si l’édition web de PdfCraft se bloque. Extraire environ deux cents pages d’un coup peut échouer silencieusement."
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. ONLYOFFICE n’a pas d’outil direct pour extraire une plage de pages, donc isoler une partie d’un long PDF prend beaucoup plus de temps.\n\nEssayez une plage plus petite si l’édition web de PdfCraft se bloque : extraire environ deux cents pages d’un coup peut échouer silencieusement."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. ONLYOFFICE n’a pas d’outil direct pour extraire une plage de pages, donc isoler une partie d’un long PDF prend beaucoup plus de temps.\n\nEssayez une plage plus petite si l’édition web de PdfCraft se bloque. Extraire environ deux cents pages d’un coup peut échouer silencieusement."
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

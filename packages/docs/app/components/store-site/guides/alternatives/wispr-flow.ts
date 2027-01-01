@@ -121,7 +121,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       review: {
         clip: hexDictation,
         intro:
-          "**Hex strips out filler words by default, though you still need to check names and spoken corrections.** It pastes straight at your cursor without wiping your clipboard, formats spoken dollar amounts into figures, and lets you add custom cleanup steps - but it types spoken corrections word for word instead of applying them.",
+          "**Hex cleans up filler words by default, though you still need to check names.** Spoken corrections are also typed word for word instead of applied.",
         quotes: [
           {
             kind: "good",
@@ -132,9 +132,9 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**Pastes right at your cursor without wiping your clipboard.** Text lands in documents and drafts in one paste when you release the shortcut, leaving your earlier clipboard intact.",
-          '**Removes filler words and formats numbers.** Strips out "um" and "you know" and turns spoken dollar amounts into figures by default.',
-          "**Works offline and supports one-key re-paste.** Once the speech model is downloaded, offline dictation behaves the same as online, and Ctrl+Alt+V pastes your last dictation again.",
+          "**Hex pastes right at your cursor and leaves your clipboard alone.** Text lands in documents and drafts in one paste when you release the shortcut.",
+          '**Hex strips out filler words and formats dollar amounts.** It removes "um" and "you know" and turns spoken dollar amounts into figures by default.',
+          "**Hex works offline and lets you re-paste with one shortcut.** Once the speech model is downloaded, offline dictation behaves the same as online, and Ctrl+Alt+V pastes your last dictation again.",
         ],
         bad: [
           "**Check names even after adding them to the vocabulary.** Custom vocabulary entries didn’t reliably fix unfamiliar names on Linux or Mac.",
@@ -205,7 +205,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**Pastes at your cursor offline.** Works across documents and drafts on Windows, Mac and Linux with nothing sent to the cloud.",
+          "**Handy pastes right at your cursor offline.** It works across documents and drafts on Windows, Mac and Linux with nothing sent to the cloud.",
           "**For English, try Parakeet Unified English first.** It made fewer mistakes than Whisper Base (Wispr Flow wasn’t compared in the same test).",
         ],
         bad: [

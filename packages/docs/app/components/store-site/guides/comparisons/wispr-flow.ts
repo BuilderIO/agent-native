@@ -82,7 +82,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy/blob/bd77b22ee33231114da09aff91b37810b9d0e955/src-tauri/src/tray.rs#L852",
           "https://github.com/OpenWhispr/openwhispr/blob/58b4c8a60e56e3e1340295bcd886e287a84ec62c/src/components/HistoryView.tsx#L265",
         ],
-        note: "Wispr Flow lists a Paste last transcript shortcut on Mac and Windows, and Hex uses Ctrl+Alt+V on Linux. Handy and OpenWhispr have no equivalent shortcut - copy from history and paste manually.",
+        note: "Wispr Flow lists a Paste last transcript shortcut on Mac and Windows, and Hex uses Ctrl+Alt+V on Linux. Handy and OpenWhispr have no equivalent shortcut. Copy from history and paste manually.",
         tested: [1, 2, 3],
       },
       {
@@ -124,7 +124,7 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "Hex",
-      love: '**Pastes at the cursor and strips filler words** while working offline once its model is downloaded.',
+      love: "**Hex pastes at the cursor and strips filler words** while working offline once its model is downloaded.",
       miss: "**Check names before sending.** Unfamiliar names can still come out wrong even after adding them to the vocabulary.",
       takeaway:
         "Choose Hex if you want local dictation with cleanup steps you control. Double-check names, and note there is no phone app.",
@@ -132,7 +132,7 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "Handy",
-      love: '**Simple, completely offline dictation** that handled names cleanly on Mac without a custom word list.',
+      love: "**Handy offers simple, completely offline dictation** that handled names cleanly on Mac without a custom word list.",
       miss: '**Punctuation can vary on Linux**, final periods can drop, and "you know" stays in.',
       takeaway:
         "Choose Handy if you want free, completely offline dictation and don’t need cleanup steps. Proof punctuation and unfamiliar names on Linux.",
@@ -140,7 +140,7 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "OpenWhispr",
-      love: "**Offline dictation with live text as you speak**, plus optional cloud models and an iPhone app.",
+      love: "**OpenWhispr dictates offline with live text as you speak**, with optional cloud models and an iPhone app.",
       miss: "**Cleanup is off by default, and Ribbon 1 ignores your dictionary.** Check names and fillers, and watch for truncated SRT subtitle exports.",
       takeaway:
         "Choose OpenWhispr if you want cleanup, translation and an assistant, locally or with your own provider key. Turn cleanup on and switch off Ribbon 1 if custom names matter.",

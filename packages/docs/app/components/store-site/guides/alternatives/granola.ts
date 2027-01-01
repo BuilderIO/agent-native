@@ -11,7 +11,7 @@ export const granolaAlternatives: AlternativesGuide = {
   quickTake:
     "Try **Meetily** for action items, and check the recap before sending it.\nUse **Yogurt** to bring over your Granola notes. Try a copy first, because we haven’t tested a real export.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
-    "Start with Meetily if action items matter most. **It tracked every task and deadline even when plans changed**, though its summaries also added details nobody said.\n\nYogurt scored highest for features, but its summaries can mix up a person or date. Stay with Granola if you take notes on your phone.",
+    "Start with Meetily if action items matter most. **It kept up when plans changed**, though its summaries also added details nobody said.\n\nYogurt scored highest for features, but its summaries can mix up a person or date. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -56,8 +56,7 @@ export const granolaAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/granola/yogurt-summary.webp",
           alt: "Yogurt’s summary of the made-up call. Next steps give John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
-          caption:
-            "Yogurt’s summary with owners and deadlines in Next steps.",
+          caption: "Yogurt’s summary with owners and deadlines in Next steps.",
           width: 2000,
           height: 1250,
         },
@@ -65,7 +64,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-next-steps.webp",
           alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
           caption:
-            "Check owners and dates carefully - Yogurt’s summaries can mix up names and deadlines.",
+            "Check owners and dates carefully. Yogurt’s summaries can mix up names and deadlines.",
           width: 1040,
           height: 602,
         },
@@ -113,7 +112,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Check task owners on uploaded recordings too.** A misattributed line in the transcript can assign someone’s task to the wrong person.",
           "**Your own notes may stay out of the first summary.** Yogurt saves what you type during a call, but you may need to regenerate the summary to include it.",
           "**You can’t edit the transcript directly.** There’s no way to fix a misheard word or rename Them in the transcript, though adding someone to the guest list can put their name in the next summary.",
-          "**Set aside time for the first launch.** Yogurt can download anywhere from about 7 GB to 21 GB of models before setup finishes, depending on your computer.",
+          "**Set aside time for the first launch.** Yogurt downloads at least several gigabytes before you can use it. On a Mac with lots of memory, expect about 21 GB.",
         ],
         questions: [
           {
@@ -190,7 +189,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Summary quality depends on the model you set up.** With Llama 3.2, the model its guide suggests, summaries often missed action items.",
           "**Larger local models need extra setup on Linux.** Raising Ollama’s context limit improved task tracking with Qwen 3.5 4B, though summaries still added details nobody said.",
           "**Get installs a Mac build that blocks local model servers.** It can’t connect to Ollama or LM Studio for local summaries, and Apple Speech requires a separate download.",
-          "**Search only checks meeting titles.** Words inside your notes and transcripts may not turn up in search.",
+          "**Search may only find titles.** Words inside your notes and transcripts may not turn up in search.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],
         questions: [
@@ -240,7 +239,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Meetily **tracked action items and final deadlines well**, even after changes of plan, but its summaries also added details nobody said.",
+          "On our sample call, Meetily got every job and deadline right, even after plans changed. It also added things nobody said, so read the summary before you send it.",
         quotes: [
           {
             kind: "bad",
@@ -252,14 +251,14 @@ export const granolaAlternatives: AlternativesGuide = {
         ],
         good: [
           "**No account or second program needed.** Meetily comes with its own way to run a summary model, and it can also use Ollama, Claude and others.",
-          "**It keeps up when plans change.** First summaries captured final owners and deadlines reliably, though timestamps beside them can still point to an earlier date.",
+          "**It kept up when plans changed.** First summaries kept the final owners and deadlines, though timestamps beside them can still point to an earlier date.",
         ],
         bad: [
           "**It doesn’t tell you who spoke**, and there’s no way to fix a misheard word. Speaker names require Meetily Pro, which costs $10 per user a month, billed yearly.",
           "**There’s no notepad during the call.** You can add context afterward before summarizing, though it may not carry into the summary and can clear after a restart.",
           "**Regenerating a summary can make it worse.** Asking for a second summary overwrites your edits and can change a deadline.",
-          "**Summaries can invent details.** Check the decisions section carefully - Meetily added handoffs and team moves nobody mentioned, even when its action-item table was right.",
-          "**Automatic summaries don’t always appear on Mac.** Stopping a recording from the menu bar can leave no summary behind, so stop from the main window instead.",
+          "**Summaries can invent details.** Check the decisions section carefully. Meetily added handoffs and team moves nobody mentioned, even when its action-item table was right.",
+          "**The automatic summary doesn’t always show up.** Check that you have one before you move on.",
         ],
         questions: [
           {
@@ -275,13 +274,16 @@ export const granolaAlternatives: AlternativesGuide = {
     heading: "Can you bring your Granola notes?",
     table: {
       takeaway:
-        "**Yogurt preserves more Granola metadata than Anarlog, though neither has been verified on a real export yet.** Ask Granola for your export before deleting your account.",
+        "**Yogurt keeps your titles and dates. Anarlog doesn’t.** We haven’t tried either with a real export. Ask Granola for your export before deleting your account.",
       columns: ["Bring Granola notes in", "How", "What to expect"],
       rows: [
         {
           app: "Yogurt",
           cells: [
-            { status: "verified", text: "Kept metadata (sample CSV)" },
+            {
+              status: "verified",
+              text: "Kept titles and dates in our sample file",
+            },
             "Granola’s CSV file or a direct connection",
             "Yogurt kept titles, dates, notes, summaries and speakers in a sample CSV (real export untested). Update Yogurt before a direct import to avoid an older bug that missed older meetings.",
           ],

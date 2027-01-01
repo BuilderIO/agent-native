@@ -141,8 +141,8 @@
       "t": "**Get 安裝的版本會將副本儲存在 Downloads。**即使進行過刪除頁面或檔案修復，你的原始 PDF 依然保持不變。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "b0124b1f8c83",
-      "t": "**可處理一般表單。**您可以在網頁應用程式中填寫標準表單欄位，傳送前請重新開啟儲存的副本確認答案。"
+      "h": "2f1a2bd51ab5",
+      "t": "**PdfCraft 可處理一般表單。**您可以在網頁應用程式中填寫標準表單欄位。傳送前請重新開啟儲存的副本確認答案。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -221,8 +221,8 @@
       "t": "我用 PdfCraft 填好的表單，對方打得開嗎？"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "06cb4c92c69a",
-      "t": "**傳送前請重新開啟並檢查儲存的副本。**填寫的欄位在基本 PDF 閱讀器中可以顯示，但我們尚未在 Acrobat 中驗證每個欄位，也有使用者回報過答案遺失。"
+      "h": "2ea67547dbd1",
+      "t": "**傳送前請重新開啟並檢查儲存的副本。**填寫的欄位在基本 PDF 閱讀器中可以顯示，但我們尚未驗證每個欄位，也沒有在 Acrobat 中確認答案。"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -281,8 +281,8 @@
       "t": "ONLYOFFICE 能徹底移除姓名嗎？"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "2bb405a03725",
-      "t": "**並不完全能 - 請檢查隱藏的圖片描述。**塗銷並執行 Remove Hidden Information 會從頁面、書籤與檔案詳細資訊中清除該字詞，但圖片的隱藏描述仍可能保留它。"
+      "h": "aab14bc0cd4b",
+      "t": "**並不完全能，請檢查隱藏的圖片描述。**塗銷並執行 Remove Hidden Information 會從頁面、書籤與檔案詳細資訊中清除該字詞，但圖片的隱藏描述仍可能保留它。"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -401,8 +401,8 @@
       "t": "適合在自己的伺服器上執行 PDF 工具"
     },
     "orig:acrobat:perf.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍 - 一次擷取兩百多頁可能會無聲失敗。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍。一次擷取兩百多頁可能會無聲失敗。"
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
@@ -593,8 +593,8 @@
       "t": "GitHub，2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "1073a56f0caa",
-      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍 - 一次擷取兩百多頁可能會無聲失敗。"
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft 擷取與合併頁面的速度最快。**Acrobat 調整頁面順序最快。ONLYOFFICE 沒有直接依範圍擷取的工具，因此從長篇 PDF 中抽出一部分頁面會耗時得多。\n\n如果 PdfCraft 網頁版停住不動，請試著縮小頁碼範圍。一次擷取兩百多頁可能會無聲失敗。"
     },
     "cmp:acrobat:trial.method": {
       "h": "854bb5eacfc5",

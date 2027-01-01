@@ -110,20 +110,20 @@
       "t": "Un document vierge avec la pastille noire de forme d'onde flottante de Hex en haut, enregistré pendant une dictée sous Linux."
     },
     "alt:wispr-flow:app:hex.rev.intro": {
-      "h": "6a31e344957d",
-      "t": "**Hex supprime les mots de remplissage par défaut, même s’il faut encore vérifier les noms et les corrections dictées.** Il colle directement au curseur sans effacer votre presse-papiers, met en chiffres les montants en dollars dictés et vous permet d’ajouter des étapes de nettoyage personnalisées, mais il saisit les corrections dictées mot pour mot au lieu de les appliquer."
+      "h": "9f50879142ee",
+      "t": "**Hex supprime les mots de remplissage par défaut, mais il reste nécessaire de vérifier les noms.** Les corrections dictées sont également saisies mot pour mot au lieu d’être appliquées."
     },
     "alt:wispr-flow:app:hex.rev.good[0]": {
-      "h": "a9e5fbd18786",
-      "t": "**Colle directement à votre curseur sans effacer votre presse-papiers.** Le texte arrive dans vos documents et brouillons en un seul collage lorsque vous relâchez le raccourci, en laissant votre presse-papiers intact."
+      "h": "9f86f0e38c30",
+      "t": "**Hex colle directement à votre curseur et laisse votre presse-papiers intact.** Le texte arrive dans vos documents et brouillons en un seul collage lorsque vous relâchez le raccourci."
     },
     "alt:wispr-flow:app:hex.rev.good[1]": {
-      "h": "db43a71d7c20",
-      "t": "**Supprime les mots de remplissage et met en forme les nombres.** Retire « um » et « you know » et convertit par défaut les montants en dollars dictés en chiffres."
+      "h": "fde7bc5d22d6",
+      "t": "**Hex supprime les mots de remplissage et met en forme les montants en dollars.** Il retire « um » et « you know » et convertit par défaut les montants en dollars dictés en chiffres."
     },
     "alt:wispr-flow:app:hex.rev.good[2]": {
-      "h": "357b749273db",
-      "t": "**Fonctionne hors ligne et permet de recoller d’un raccourci.** Une fois le modèle vocal téléchargé, la dictée hors ligne se comporte comme en ligne, et Ctrl+Alt+V recolle votre dernière dictée."
+      "h": "0d59c1c3e86f",
+      "t": "**Hex fonctionne hors ligne et permet de recoller d’un raccourci.** Une fois le modèle vocal téléchargé, la dictée hors ligne se comporte comme en ligne, et Ctrl+Alt+V recolle votre dernière dictée."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
       "h": "13d1e294ef83",
@@ -202,8 +202,8 @@
       "t": "**Handy est le choix simple et hors ligne.** Appuyez sur un raccourci, parlez, et Handy colle la transcription dans votre champ de texte. Son créateur affirme que rien n'est envoyé au cloud."
     },
     "alt:wispr-flow:app:handy.rev.good[0]": {
-      "h": "81200fe3121a",
-      "t": "**Colle à votre curseur hors ligne.** Fonctionne dans les documents et les brouillons sous Windows, Mac et Linux sans rien envoyer dans le cloud."
+      "h": "23a591420f56",
+      "t": "**Handy colle directement à votre curseur hors ligne.** Il fonctionne dans les documents et les brouillons sous Windows, Mac et Linux sans rien envoyer dans le cloud."
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
       "h": "968f006697fe",
@@ -442,8 +442,8 @@
       "t": "OpenWhispr propose un raccourci de traduction. Avec Wispr Flow Pro, sélectionnez le texte après la dictée et demandez à Command Mode de le traduire. Handy ne traduit qu'en anglais avec un modèle compatible. Hex réserve la traduction aux builds de développement sur Mac."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "a5f65a757512",
-      "t": "Wispr Flow propose un raccourci Paste last transcript sur Mac et Windows, et Hex utilise Ctrl+Alt+V sous Linux. Handy et OpenWhispr n’ont pas de raccourci équivalent : copiez depuis l’historique et collez manuellement."
+      "h": "d32aecd1c87c",
+      "t": "Wispr Flow propose un raccourci Paste last transcript sur Mac et Windows, et Hex utilise Ctrl+Alt+V sous Linux. Handy et OpenWhispr n’ont pas de raccourci équivalent. Copiez depuis l’historique et collez manuellement."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "fb5b37c5107a",
@@ -466,8 +466,8 @@
       "t": "Choisissez Wispr Flow si vous voulez surtout une dictée soignée partout, téléphone inclus, et acceptez le cloud et le prix mensuel."
     },
     "cmp:wispr-flow:fb[1].love": {
-      "h": "48f1e968115e",
-      "t": "**Colle au curseur et supprime les mots de remplissage** tout en fonctionnant hors ligne une fois son modèle téléchargé."
+      "h": "6bfb078b03d4",
+      "t": "**Hex colle au curseur et supprime les mots de remplissage** tout en fonctionnant hors ligne une fois son modèle téléchargé."
     },
     "cmp:wispr-flow:fb[1].miss": {
       "h": "cc38163fdc0d",
@@ -478,8 +478,8 @@
       "t": "Choisissez Hex si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez. Revérifiez les noms, et notez qu’il n’y a pas d’application mobile."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "8442b1f42e54",
-      "t": "**Dictée simple et entièrement hors ligne** qui a géré les noms proprement sur Mac sans liste de mots personnalisés."
+      "h": "974cb374c72e",
+      "t": "**Handy propose une dictée simple et entièrement hors ligne** qui a géré les noms proprement sur Mac sans liste de mots personnalisés."
     },
     "cmp:wispr-flow:fb[2].miss": {
       "h": "3c7829547125",
@@ -490,8 +490,8 @@
       "t": "Choisissez Handy si vous voulez une dictée gratuite et entièrement hors ligne sans avoir besoin d’étapes de nettoyage. Relisez la ponctuation et les noms peu courants sous Linux."
     },
     "cmp:wispr-flow:fb[3].love": {
-      "h": "c5f21f819a95",
-      "t": "**Dictée hors ligne avec affichage du texte en direct pendant que vous parlez**, plus des modèles cloud facultatifs et une application iPhone."
+      "h": "a99a7e338311",
+      "t": "**OpenWhispr dicte hors ligne avec affichage du texte en direct pendant que vous parlez**, avec des modèles cloud facultatifs et une application iPhone."
     },
     "cmp:wispr-flow:fb[3].miss": {
       "h": "e5c20be1d735",
@@ -574,8 +574,8 @@
       "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "9a3c304f2d21",
-      "t": "**Handy a renvoyé le texte le plus rapidement, suivi de Hex, OpenWhispr étant le plus lent sur les passages longs.** Wispr Flow n’a pas été chronométré lors de la même séance, et les applications gratuites n’ont pas encore de note globale. Surveillez les dictées longues d’OpenWhispr pour repérer d’éventuels mots répétés ou déformés."
+      "h": "fae99cbf403a",
+      "t": "**Avec Handy, vous attendrez le moins.** Avec OpenWhispr, relisez les dictées plus longues, car il peut déformer une phrase."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

@@ -10,8 +10,8 @@
       "t": "整理待辦事項可試試 **Meetily**，寄出前請先核對摘要內容。\n使用 **Yogurt** 匯入你的 Granola 筆記。請先拿複本測試，因為我們尚未測試過真實匯出的檔案。\n想自行編輯逐字稿請選擇 **Anarlog**。"
     },
     "alt:granola:overview": {
-      "h": "3fed228779d2",
-      "t": "如果最看重待辦事項，建議先從 Meetily 開始。**即使計畫有所變動，它仍能準確追蹤每項任務和期限**，不過它的摘要也會加入沒人說過的細節。\n\nYogurt 的功能得分最高，但它的摘要可能會搞錯人物或日期。如果您使用手機做筆記，請繼續使用 Granola。"
+      "h": "1542dd2e5de2",
+      "t": "如果最看重待辦事項，建議先從 Meetily 開始。**計畫有變動時它也跟得上**，不過它的摘要也會加入沒人說過的細節。\n\nYogurt 的功能得分最高，但它的摘要可能會搞錯人物或日期。如果您使用手機做筆記，請繼續使用 Granola。"
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -86,8 +86,8 @@
       "t": "Yogurt 摘要的特寫。下一步：John 會在 1 月 15 日星期五前測試預訂表單，Sam 會在 1 月 12 日星期二前寄出照片授權，Priya 會在 1 月 14 日星期四前寫好上市郵件"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "0e8bea17c404",
-      "t": "請仔細核對負責人與日期 - Yogurt 的摘要可能會搞混姓名與期限。"
+      "h": "c9af931b7d39",
+      "t": "請仔細核對負責人與日期。Yogurt 的摘要可能會搞混姓名與期限。"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -130,8 +130,8 @@
       "t": "**你無法直接編輯逐字稿。**沒有辦法修正聽錯的字，也無法在逐字稿中將 Them 改名，不過將對方加入來賓名單可讓他們的名字出現在下一份摘要中。"
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
-      "h": "a30033b79b13",
-      "t": "**初次啟動請預留時間。**視你的電腦配置而定，Yogurt 在設定完成前可能會下載約 7 GB 到 21 GB 的模型。"
+      "h": "212d0ea8f2cd",
+      "t": "**初次啟動請預留時間。**Yogurt 至少需要下載數 GB 資料後才能使用。在記憶體較大的 Mac 上，預期需要下載約 21 GB。"
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -230,8 +230,8 @@
       "t": "**透過 Get 安裝的 Mac 版本會阻擋與本機模型伺服器的連線。**它無法連線至 Ollama 或 LM Studio 在本機產生摘要，且 Apple Speech 需要另外下載。"
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
-      "h": "fb950b6be093",
-      "t": "**搜尋只會比對會議標題。**筆記和逐字稿內文中的字詞可能無法在搜尋結果中出現。"
+      "h": "cd05e1949977",
+      "t": "**搜尋可能只會找到標題。**筆記和逐字稿內文中的字詞可能無法在搜尋結果中出現。"
     },
     "alt:granola:app:anarlog.rev.bad[5]": {
       "h": "0cd82d4d7200",
@@ -282,16 +282,16 @@
       "t": "即使摘要內文加入了沒人說過的細節，待辦事項清單仍可能是準確的。"
     },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "aff053026ef2",
-      "t": "Meetily **能準確追蹤待辦事項與最終期限**，即使計畫有所變動也是如此，但它的摘要也會加入沒人說過的細節。"
+      "h": "d65c5cce225d",
+      "t": "在我們的範例通話中，即使計畫有所變動，Meetily 仍把每項工作與期限都寫對了。但它也加入了沒人說過的內容，因此寄出前請先閱讀摘要。"
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
       "t": "**不需要帳號或第二個程式。** Meetily 自帶執行摘要模型的方法，也能用 Ollama、Claude 等等。"
     },
     "alt:granola:app:meetily.rev.good[1]": {
-      "h": "554b508bac8c",
-      "t": "**計畫有變動時，它也跟得上。**第一份摘要能可靠地掌握最終負責人與期限，不過旁邊顯示的時間戳記仍可能指向較早的日期。"
+      "h": "d433efa541e3",
+      "t": "**計畫有變動時，它也跟得上。**第一份摘要保留了最終負責人與期限，不過旁邊顯示的時間戳記仍可能指向較早的日期。"
     },
     "alt:granola:app:meetily.rev.bad[0]": {
       "h": "70927f39ef3c",
@@ -306,8 +306,8 @@
       "t": "**重新產生摘要可能會讓結果變差。**要求第二份摘要會覆蓋你編輯過的內容，並可能改動期限。"
     },
     "alt:granola:app:meetily.rev.bad[3]": {
-      "h": "6327350623a1",
-      "t": "**摘要可能會捏造細節。**請仔細核對決策部分 - 即使待辦事項表格本身正確，Meetily 仍加入了沒人提過的交接與團隊調動。"
+      "h": "b64954d5e709",
+      "t": "**摘要可能會捏造細節。**請仔細核對決策部分。即使待辦事項表格本身正確，Meetily 仍加入了沒人提過的交接與團隊調動。"
     },
     "alt:granola:app:meetily.rev.q[0].text": {
       "h": "f129442552ad",
@@ -354,8 +354,8 @@
       "t": "如何從 Granola 匯出"
     },
     "alt:granola:compat.table.takeaway": {
-      "h": "31840780e6cf",
-      "t": "**Yogurt 保留的 Granola 中繼資料比 Anarlog 更多，不過兩者都尚未在真實匯出檔案上驗證過。**刪除帳戶前，請先向 Granola 索取你的匯出檔案。"
+      "h": "c91865400a6e",
+      "t": "**Yogurt 會保留你的標題與日期，Anarlog 則不會。**我們尚未以真實匯出檔案測試過這兩款應用程式。刪除帳戶前，請先向 Granola 索取你的匯出檔案。"
     },
     "alt:granola:compat.table.caption": {
       "h": "a8a2521d7d5b",
@@ -374,8 +374,8 @@
       "t": "預期情形"
     },
     "alt:granola:compat.table.row[0].c[0]": {
-      "h": "e662b85d5753",
-      "t": "保留中繼資料（範例 CSV）"
+      "h": "40c039a77561",
+      "t": "在範例檔案中保留了標題與日期"
     },
     "alt:granola:compat.table.row[0].c[1]": {
       "h": "68762f66f10c",
@@ -438,8 +438,8 @@
       "t": "**Meetily 和 Yogurt 可以在 Mac 上產生摘要。** 我們也用 Linux 版 Anarlog 在本機產生了摘要，但未能用透過「取得」安裝的 Mac 版在本機產生摘要。Granola 在線上產生摘要。"
     },
     "cmp:granola:takeaway": {
-      "h": "e7aeb568325c",
-      "t": "**如果你最需要知道誰要在何時之前做什麼，請從 Meetily 開始。**它不需帳號就能可靠掌握待辦事項和期限，不過分享前仍應檢查每份摘要是否加入了沒說過的細節。\n\n**如果你想看到發言者標籤**、上傳錄音或匯入 Granola 歷史記錄，請選 Yogurt。請先用匯出檔案的複本測試，並再次確認摘要中的姓名和日期。\n\n**要編輯現有逐字稿，請選 Anarlog。**想在 Mac 上用本機模型產生摘要，可以試試 Meetily 或 Yogurt。\n\n**如果你用手機做筆記**或與團隊分享，請繼續使用 Granola。這三款應用程式都沒有同樣容易安裝的手機應用程式。"
+      "h": "2459a79ebe47",
+      "t": "**如果你最需要知道誰要在何時之前做什麼，請從 Meetily 開始。**它不需帳號就能在計畫變動時跟上進度，不過分享前仍應檢查每份摘要是否加入了沒說過的細節。\n\n**如果你想看到發言者標籤**、上傳錄音或匯入 Granola 歷史記錄，請選 Yogurt。請先用匯出檔案的複本測試，並再次確認摘要中的姓名和日期。\n\n**要編輯現有逐字稿，請選 Anarlog。**想在 Mac 上用本機模型產生摘要，可以試試 Meetily 或 Yogurt。\n\n**如果你用手機做筆記**或與團隊分享，請繼續使用 Granola。這三款應用程式都沒有同樣容易安裝的手機應用程式。"
     },
     "cmp:granola:method": {
       "h": "aaed68bc2a27",
@@ -470,8 +470,8 @@
       "t": "在這三款免費應用程式中，重新產生摘要都會覆蓋你做過的任何編輯。Yogurt 會先發出警告。"
     },
     "cmp:granola:row:search.note": {
-      "h": "1583adf9471f",
-      "t": "Granola 的免費方案只顯示最近 30 天。Meetily 和 Yogurt 都能搜尋過往逐字稿內容，Yogurt 還能搜尋你輸入過的筆記。在 Linux 上，Anarlog 只會比對會議標題。"
+      "h": "cad9aed3237d",
+      "t": "Granola 的免費方案只顯示最近 30 天。Meetily 和 Yogurt 都能搜尋過往逐字稿內容，Yogurt 還能搜尋你輸入過的筆記。在 Linux 上，Anarlog 可能只會比對會議標題。"
     },
     "cmp:granola:row:export.note": {
       "h": "a02b274a182f",
@@ -482,8 +482,8 @@
       "t": "Granola 從不儲存聲音。Mac 版 Meetily 儲存了 audio.wav，但我們在應用程式中找不到播放器。若要再次收聽，請在音訊播放器中開啟該檔案。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "9ea69ed35ab3",
-      "t": "Yogurt 接受 MP3、M4A 與 WAV 檔案。Anarlog 接受多種音訊格式以及現成的逐字稿（More → Upload audio）。Meetily 的匯入功能處於 beta 階段。三款應用程式都能在 Mac 上無須麥克風存取權限，在本機轉錄已儲存的 WAV 檔案。"
+      "h": "3ff801d3ea75",
+      "t": "Yogurt 接受 MP3、M4A 與 WAV 檔案。Anarlog 接受多種音訊格式以及現成的逐字稿（More → Upload audio）。Meetily 的匯入功能處於 beta 階段。Meetily 與 Yogurt 可在 Mac 上無須麥克風存取權限於本機轉錄已儲存的 WAV 檔案，Anarlog 也能在 Mac 上於本機轉錄上傳的 WAV 檔案。"
     },
     "cmp:granola:row:import-granola.note": {
       "h": "df726482db53",
@@ -698,8 +698,8 @@
       "t": "每行有時間，但沒有名字。"
     },
     "alt:granola:app:meetily.rev.bad[4]": {
-      "h": "71ac14087211",
-      "t": "**Mac 上的自動摘要並非每次都會出現。**從選單列停止錄製可能會沒有產生摘要，請改從主視窗停止錄製。"
+      "h": "2a01b7e120be",
+      "t": "**自動摘要並非每次都會出現。**繼續下一步前，請先確認已有摘要。"
     },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",
