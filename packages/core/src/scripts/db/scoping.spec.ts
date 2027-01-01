@@ -614,4 +614,54 @@ describe("scoping", () => {
       ]);
     });
   });
+
+  describe("resolveDbScriptSchemaArg and assertSchemaExists", () => {
+    it("resolves omitted schema from app config, trims explicit values, and rejects blank or valueless flags", async () => {
+      const { defineAppConfig, resetAppConfigForTests } =
+        await import("../../app-config/index.js");
+      const { resolveDbScriptSchemaArg } = await import("./scoping.js");
+      try {
+        expect(resolveDbScriptSchemaArg(undefined)).toBe("public");
+        defineAppConfig({ database: { schema: "app_crm" } });
+        expect(resolveDbScriptSchemaArg(undefined)).toBe("app_crm");
+        expect(resolveDbScriptSchemaArg("  app_sales  ")).toBe("app_sales");
+        expect(() => resolveDbScriptSchemaArg("")).toThrow(
+          /^Missing value for --schema <name>\.$/,
+        );
+        expect(() => resolveDbScriptSchemaArg("   ")).toThrow(
+          /^Missing value for --schema <name>\.$/,
+        );
+        expect(() => resolveDbScriptSchemaArg("true")).toThrow(
+          /^Missing value for --schema <name>\.$/,
+        );
+      } finally {
+        resetAppConfigForTests();
+      }
+    });
+
+    it("short-circuits public and checks pg_namespace for dedicated schemas", async () => {
+      const { assertSchemaExists } = await import("./scoping.js");
+      const client = {
+        unsafe: vi.fn().mockResolvedValue([{ 1: 1 }]),
+      };
+
+      await expect(
+        assertSchemaExists(client, "public"),
+      ).resolves.toBeUndefined();
+      expect(client.unsafe).not.toHaveBeenCalled();
+
+      await expect(
+        assertSchemaExists(client, "app_crm"),
+      ).resolves.toBeUndefined();
+      expect(client.unsafe).toHaveBeenCalledWith(
+        "SELECT 1 FROM pg_namespace WHERE nspname = $1 LIMIT 1",
+        ["app_crm"],
+      );
+
+      client.unsafe.mockResolvedValueOnce([]);
+      await expect(assertSchemaExists(client, "app_missing")).rejects.toThrow(
+        /^PostgreSQL schema "app_missing" does not exist\.$/,
+      );
+    });
+  });
 });
