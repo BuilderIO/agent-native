@@ -128,4 +128,12 @@ The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_s
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 
+### Photoshop, Pixelmator Pro and finished pictures
+
+The guides describe these checks in words. These are the counts and versions.
+
+- **Photoshop templates.** 19 free templates from two design sites. 16 looked right in PhotoCraft’s web edition, version 0.24.6, and again in Photoshop with our edit in place, and stayed just as editable. 10 did in Compositor 1.9.5, and all 10 came back less editable because their Smart Objects had become ordinary pictures. None had a separate text layer, and we didn’t test photo edits or paintings.
+- **Pixelmator Pro files.** 10 published .pxd files from four public projects, opened on an Apple silicon Mac running macOS 27.3.1. We checked the contents of each file archive before testing.
+- **Finished pictures.** 10 free CC0 pictures from Poly Haven, opened in ComfyUI 0.50.0 and InvokeAI 7.0.1 on Ubuntu 24.04 (x86_64). All 10 opened in both. ComfyUI’s saved copies matched the original’s size and colors, with a mean difference under 0.2 per channel. InvokeAI returned every picture pixel for pixel. We generated nothing and used no Midjourney download.
+
 Archived screenshots show earlier versions of the comparisons for [Figma](examples/figma.png) and [Photoshop](examples/photoshop.png).

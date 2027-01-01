@@ -61,8 +61,8 @@
       "t": "照片變小會遺失多少細節？**Squoosh** 讓您在儲存前拿邊緣和原圖對照檢查。"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**儲存前先看看畫質損失。**調整畫質並留意邊緣是否出現方塊狀失真。在我們選擇的設定下，TinyPNG 產生的 JPEG 檔案最小。MAZANOKE 速度最快但產生的檔案最大。"
+      "h": "2ad38deae2f1",
+      "t": "**儲存前先看看你會失去什麼。**調整畫質，並留意是否出現方塊狀邊緣。若你只在意最小的 JPEG，使用我們選定的設定時 TinyPNG 勝出。"
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**需要透明背景時，請選擇 OxiPNG 或 WebP。**TinyPNG 會保留 PNG 的原始格式，而在 Squoosh 中存成 JPEG 會失去透明背景。"
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**使用某些編碼器處理大型檔案時需要耐心等候。**在我們的測試中，OxiPNG 處理一張非常大的照片時停住了；也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
+      "h": "7a7364c3bcf8",
+      "t": "**非常大的相片可能會卡住。**OxiPNG 在三分鐘後仍未完成我們的一張相片，一位 Android 使用者在切換到 AVIF 時記憶體耗盡。若 OxiPNG 卡住，可以試試 Browser PNG。"
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "MozJPEG 會將花朵的透明背景變成黑色（17.6 kB）。WebP 可在 20.2 kB（或無損 133 kB）下保持透明。"
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "Squoosh 將照片壓縮至 200 kB 限制以內的 191 kB。"
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",

@@ -101,7 +101,7 @@ export const lightroom: GuideData = {
         id: "export-photo",
         name: "Export a finished photo",
         values: ["verified", "partial", "verified", "verified"],
-        note: "All four apps let you choose JPEG size and quality. On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size. All seven photos in a mixed batch opened at full size from the ZIP.",
+        note: "All four apps let you choose JPEG size and quality. The LightCraft you install here exported our largest Sony RAW photo and a mixed batch at full size. LightCraft’s own web app crashed on the largest files we tried.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",
@@ -165,7 +165,7 @@ export const lightroom: GuideData = {
         id: "find-by-date-or-keyword",
         name: "Find photos by date or keyword",
         values: ["verified", "verified", "verified", "partial"],
-        note: "LightCraft grouped photos by date. We added a keyword and filtered by it to find the one matching photo out of 27. Lightroom and darktable also let you filter by camera model. RawTherapee can sort a folder by date but has no library-wide keyword search.",
+        note: "LightCraft groups photos by date and can find them by a keyword you’ve added. Lightroom and darktable also let you filter by camera model. RawTherapee can sort a folder by date but has no library-wide keyword search.",
         tested: [1],
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",

@@ -4947,7 +4947,7 @@ const ptBR = {
     separateTests:
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
     timedVersion:
-      "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
+      "Os tempos de {{app}} são para {{timed}}. Não cronometramos {{checked}}, a versão que cobre a maior parte desta página.",
     timedMacDocs:
       "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
     lightroomClassicTimed:
@@ -5333,7 +5333,7 @@ const ptBR = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft para Mac",
     templateMethod:
-      "Usamos modelos gratuitos do Photoshop de dois sites de design na edição web do PhotoCraft, versão 0.24.6, e no Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois revisores de IA compararam as imagens sem saber qual app as gerou. Quando discordaram, um terceiro decidiu. Planejamos 20 modelos, mas apenas 19 passaram nas nossas verificações. Um download era maior que o nosso limite habitual de 100 MB. Depois que outros ficaram de fora, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que falharam no PhotoCraft: textura, brilho ou sombreamento ausente ou mais plano ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop. Principais problemas nos modelos que falharam no Compositor: textura, luz ou sombreamento ausente ou mais plano (7) e cores claramente diferentes (2).",
+      "Os modelos são arquivos gratuitos do Photoshop de dois sites de design. Os apps eram a edição web do PhotoCraft 0.24.6 e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma alteração no app, salvamos um PSD e o comparamos no Photoshop com a mesma alteração feita lá. Um script verificou se cada alteração estava presente. Dois revisores de IA compararam as imagens sem saber qual app as criou. Quando discordaram, um terceiro decidiu. Planejávamos 20 modelos, mas só 19 passaram nas nossas verificações. Um download era maior que o nosso limite habitual de 100 MB. Depois que outros ficaram de fora, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que falharam no PhotoCraft: textura, brilho ou sombreamento ausente ou mais plano ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop. Principais problemas nos modelos que falharam no Compositor: textura, luz ou sombreamento ausente ou mais plano (7) e cores claramente diferentes (2).",
     gradeLabel:
       "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
     soloGrade:

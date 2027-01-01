@@ -213,8 +213,8 @@
       "t": "¿PhotoCraft funciona con una tableta gráfica?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "No hemos probado una tableta, pero PhotoCraft indica compatibilidad con presión en Mac, Windows y Linux. En Windows, la inclinación requiere una tableta compatible y activar WinTab.\n\nUn usuario de Windows reportó saltos repentinos en la presión, y otro informe describe fallos de los botones de la tableta en 0.24.6."
+      "h": "cae81212e032",
+      "t": "No hemos probado una tableta, pero PhotoCraft indica compatibilidad con presión en Mac, Windows y Linux. En Windows, la inclinación requiere una tableta compatible y activar WinTab.\n\nUn usuario de Windows reportó saltos repentinos en la presión, y los botones de la tableta de otra persona dejaron de funcionar."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "¿PhotoCraft funciona en un Mac antiguo o en Linux?"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft ofrece Flatpak y AppImage para Linux, y es compatible con Mac con Apple silicon e Intel. Varias personas con Mac Intel antiguos actualizados mediante parches para ejecutar macOS 15 no pudieron iniciar la aplicación para Mac, incluida la versión 0.24.6."
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft ofrece Flatpak y AppImage para Linux y es compatible con Mac con Apple silicon e Intel. Si has parcheado un Mac Intel antiguo para ejecutar macOS 15, la app para Mac puede que no se inicie. Varias personas lo han reportado."
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**Las peticiones sí se llevan a cabo.** En GitHub pidieron las funciones de recortar y exportar PSD con capas, y ahora ambas están en la app."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**Los colores pueden cambiar y las letras pueden desaparecer.** Las sombras verdes se volvieron amarillas en la foto del Hubble y un nombre de ciudad perdió su última letra tanto en pantalla como en la imagen exportada."
+      "h": "20126f3eec85",
+      "t": "**Comprueba los colores y el texto antes de exportar.** En nuestros archivos, las sombras verdes se volvieron amarillas y un nombre de ciudad perdió su última letra, incluso en la imagen exportada."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "¿Compositor abrirá todos mis PSD?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**No.** Compositor rechazó nuestros PSD de 32 bits y acopló los Smart Objects en las dos muestras que los contenían. Comprueba las advertencias de importación y conserva tu PSD original."
+      "h": "31db40ddc5c5",
+      "t": "**No.** Rechazó los PSD de 32 bits que probamos y aplanó todos los Smart Objects. Comprueba los avisos de importación y conserva tu PSD original."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "¿Compositor puede editar fotos RAW?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**Sí.** En un Mac, abre el archivo RAW con Compositor, ajusta la exposición en Develop e impórtalo para seguir editando. Esto funcionó con un archivo .ARW de una Sony A7 III."
+      "h": "728745d2146d",
+      "t": "**Sí.** En un Mac, abre el archivo RAW con Compositor, ajusta la exposición en Develop e impórtalo para seguir editando. Funcionó con la foto de Sony que probamos."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "El filtro Camera Raw"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**. Nuestros resultados de velocidad cubren GIMP 3.2.8 en Mac y 3.2.2 en Linux."
+      "h": "8af6d56ee79b",
+      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**Prepárate para volver a aprender algunas ediciones conocidas.** Un usuario de Photoshop aún encontraba difíciles las tareas básicas en GIMP después de años de uso."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**La automatización de Photoshop es una incógnita.** No pudimos probar las acciones ni los paneles de Photoshop en GIMP."
+      "h": "ae176fd1c3f7",
+      "t": "**No ejecutará tus acciones ni tus paneles de Photoshop.** GIMP tiene sus propios scripts y complementos."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**El texto se convirtió en píxeles y la capa Curves volvió vacía.** Las demás capas y la máscara sobrevivieron tanto a la importación como a la exportación en este PSD."
+      "h": "149cfc926043",
+      "t": "**No envíes un archivo de Photoshop por GIMP si necesitas recuperar el texto.** El nuestro salió como píxeles y la capa Curves estaba vacía. Las demás capas y la máscara sobrevivieron."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "¿Puedo usar scripts en GIMP para procesar archivos por lotes en lugar de hacerlo uno por uno?"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**Sí, con un script.** En Linux, un breve script de Python convirtió tres PNG grandes en JPEG más pequeños de una sola vez. No encontramos ninguna opción integrada de conversión por lotes en los menús, así que tendrá que escribir o buscar un script."
+      "h": "97ee5a4ce64f",
+      "t": "**Sí, si usted escribe o encuentra un script.** Un script breve de Python convirtió varios PNG en JPEG más pequeños para nosotros en Linux. No encontramos conversión por lotes en los menús."
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "para editar en un navegador sin instalar nada"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**En un Mac, Photoshop fue el que antes abrió un PSD grande y lo redimensionó.** Compositor y Photoshop lo exportaron en un tiempo parecido."
+      "h": "3bdb71032895",
+      "t": "**Photoshop es el más rápido con archivos grandes en un Mac.** Compositor se acerca y exporta uno igual de rápido. PhotoCraft y GIMP te hacen esperar más."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

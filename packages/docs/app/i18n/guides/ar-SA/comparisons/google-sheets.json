@@ -149,8 +149,8 @@
       "t": "جدول محوري في إصدار الويب من GridCraft يتضمن مبيعات افتراضية لأربع مناطق. يؤدي نقل Month من Rows إلى Columns إلى تحويل القائمة الطويلة إلى جدول صغير بعمود لكل شهر، ثم يُعاد Month إلى مكانه."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**يمكن أن يعطي GridCraft إجماليا خاطئا دون تحذير.** رأينا هذا بعد تعديل تلقائي على مصنف على نمط تنزيل من Sheets."
+      "h": "2e8f2a472fe2",
+      "t": "**يمكن أن يعطي GridCraft إجماليًا خاطئًا دون تحذير.** رأينا ذلك في مصنف أنشأناه ليطابق تنزيلًا من Sheets."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**يمكن لتنزيل أن يعرض إجماليات قديمة** حتى بعد تغير الأرقام."
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "لا تقيس أي من درجتي الملفات تنزيلاً من Google Sheets: تغطي درجة GridCraft فتح 10 مصنفات Excel منشورة (نجح 8)، وتغطي درجة Calc فتح 20 مصنف Excel (نجح 7)."
+      "h": "30cd61660da0",
+      "t": "لا تغطي أي من درجتي الملفات ورقة مُنزّلة من Google. كلتاهما تأتيان من مصنفات Excel."
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets: أمر تجميد التحديد"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "درجة سرعة LibreOffice Calc تأتي من اختبارنا مقابل Excel. لم يكن Google Sheets مشاركاً في ذلك الاختبار."
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "تأتي درجة سرعة GridCraft من اختبارنا ضد Excel. وهي تشمل الفتح واللصق والحفظ في إصدار الويب من GridCraft، وتستثني إعادة الحساب والتصفية والفرز وجداول PivotTable. أوقات GridCraft أدناه من اختبار مختلف ولا تغيّر هذه الدرجة."
+      "h": "473ec8bf757b",
+      "t": "تقارن درجة سرعة GridCraft بالتطبيق بـ Excel، لا بـ Google Sheets. وتشمل الفتح واللصق والحفظ في إصدار الويب من GridCraft، وتستثني إعادة الحساب والتصفية والفرز وجداول PivotTable. أوقات GridCraft أدناه من اختبار مختلف ولا تغيّر هذه الدرجة."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

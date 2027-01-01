@@ -4968,7 +4968,7 @@ const esES = {
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
     timedVersion:
-      "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
+      "Los tiempos de {{app}} corresponden a {{timed}}. No hemos cronometrado {{checked}}, la versión que cubre la mayor parte de esta página.",
     timedMacDocs:
       "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
     lightroomClassicTimed:
@@ -5365,7 +5365,7 @@ const esES = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft para Mac",
     templateMethod:
-      "Usamos plantillas gratuitas de Photoshop de dos sitios de diseño con la edición web de PhotoCraft, versión 0.24.6, y Compositor 1.9.5. Comparamos cómo se veía cada plantilla en la app y en Photoshop. Luego hicimos un cambio en la app, guardamos un PSD y lo comparamos en Photoshop con el mismo cambio hecho allí. Un script comprobó que cada cambio estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app las había creado. Cuando no coincidían, un tercero decidía. Habíamos previsto 20 plantillas, pero solo 19 superaron nuestras comprobaciones. Una descarga superaba nuestro límite habitual de 100 MB. Después de que otras quedaran descartadas, subimos el límite a 250 MB para incluirla. Principales problemas en las plantillas que fallaron en PhotoCraft: textura, brillo o sombreado ausentes o más planos al abrir el archivo (3). En las tres, la copia guardada se veía bien en Photoshop. Principales problemas en las plantillas que fallaron en Compositor: textura, luz o sombreado ausentes o más planos (7) y colores claramente distintos (2).",
+      "Las plantillas son archivos gratuitos de Photoshop de dos sitios de diseño. Las apps eran la edición web de PhotoCraft 0.24.6 y Compositor 1.9.5. Comparamos cómo se veía cada plantilla en la app y en Photoshop. Luego hicimos una edición en la app, guardamos un PSD y lo comparamos en Photoshop con la misma edición hecha allí. Un script comprobó que cada edición estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app las había creado. Cuando no coincidían, un tercero decidía. Habíamos previsto 20 plantillas, pero solo 19 superaron nuestras comprobaciones. Una descarga era mayor que nuestro límite habitual de 100 MB. Después de que otras quedaran descartadas, subimos el límite a 250 MB para incluirla. Principales problemas en las plantillas que fallaron en PhotoCraft: textura, brillo o sombreado ausente o más plano al abrir el archivo (3). En las tres, la copia guardada se veía bien en Photoshop. Principales problemas en las plantillas que fallaron en Compositor: textura, luz o sombreado ausente o más plano (7) y colores claramente distintos (2).",
     gradeLabel:
       "PhotoCraft superó 17 de los 22 archivos aptos para la comparación. Compositor superó nueve. Cinco de esos nueve volvieron menos editables: se perdió un ajuste de color, o los Smart Objects, formas o capas de relleno pasaron a ser píxeles simples. Estos {{total}} archivos de muestra pequeños no cuentan para la nota.",
     soloGrade:

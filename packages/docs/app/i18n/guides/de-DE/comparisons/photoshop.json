@@ -213,8 +213,8 @@
       "t": "Funktioniert PhotoCraft mit einem Grafiktablett?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "Wir haben kein Tablet getestet, aber PhotoCraft führt Druckunterstützung auf Mac, Windows und Linux auf. Unter Windows erfordert Neigung ein kompatibles Tablet und die Aktivierung von WinTab.\n\nEin Windows-Nutzer meldete plötzliche Drucksprünge, und ein weiterer Bericht beschreibt, dass Tablet-Schaltflächen in 0.24.6 versagten."
+      "h": "cae81212e032",
+      "t": "Wir haben kein Tablet ausprobiert, aber PhotoCraft führt Druckunterstützung auf Mac, Windows und Linux auf. Unter Windows erfordert Neigung ein kompatibles Tablet und die Aktivierung von WinTab.\n\nEin Windows-Nutzer meldete plötzliche Drucksprünge, und bei einer anderen Person funktionierten die Tablet-Schaltflächen nicht mehr."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "Läuft PhotoCraft auf einem älteren Mac oder unter Linux?"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft bietet Flatpak und AppImage für Linux und unterstützt Macs mit Apple-Chip sowie Intel-Macs. Mehrere Nutzer mit älteren Intel-Macs, die für macOS 15 gepatcht wurden, konnten die Mac-App nicht starten, auch mit Version 0.24.6."
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft bietet Flatpak und AppImage für Linux und unterstützt Macs mit Apple-Chip sowie Intel-Macs. Wenn Sie einen älteren Intel-Mac gepatcht haben, um macOS 15 auszuführen, startet die Mac-App vielleicht nicht. Mehrere Personen haben das gemeldet."
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**Anfragen werden umgesetzt.** Auf GitHub wurden Beschnitt und der Export von PSDs mit Ebenen gewünscht. Beides ist jetzt in der App verfügbar."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**Farben können sich verschieben und Buchstaben können verschwinden.** Grüne Schatten wurden im Hubble-Foto gelb, und ein Stadtname verlor seinen letzten Buchstaben - sowohl auf dem Bildschirm als auch im exportierten Bild."
+      "h": "20126f3eec85",
+      "t": "**Prüfen Sie Farben und Text, bevor Sie exportieren.** In unseren Dateien wurden grüne Schatten gelb, und ein Stadtname verlor seinen letzten Buchstaben, auch im exportierten Bild."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Kann Compositor alle meine PSDs öffnen?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**Nein.** Compositor lehnte unsere 32-Bit-PSDs ab und reduzierte Smart Objects in beiden Beispieldateien, die solche enthielten, auf eine Ebene. Prüfen Sie die Importwarnungen und behalten Sie Ihre Original-PSD."
+      "h": "31db40ddc5c5",
+      "t": "**Nein.** Es lehnte die 32-Bit-PSDs ab, die wir ausprobierten, und machte aus jedem Smart Object eine Ebene. Prüfen Sie die Importwarnungen und behalten Sie Ihre Original-PSD."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Kann Compositor RAW-Fotos bearbeiten?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**Ja.** Öffnen Sie die RAW-Datei auf einem Mac mit Compositor, passen Sie die Belichtung in Develop an und importieren Sie sie, um weiterzubearbeiten. Das funktionierte mit einer .ARW-Datei einer Sony A7 III."
+      "h": "728745d2146d",
+      "t": "**Ja.** Öffnen Sie die RAW-Datei auf einem Mac mit Compositor, passen Sie die Belichtung in Develop an und importieren Sie sie, um weiterzubearbeiten. Das funktionierte mit dem Sony-Foto, das wir ausprobierten."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Der Camera-Raw-Filter"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP ist ein kostenloser Fotoeditor für alle, die **Filter anpassen oder eine Reihe von Bildern automatisieren** möchten. Unsere Geschwindigkeitsergebnisse decken GIMP 3.2.8 auf dem Mac und 3.2.2 unter Linux ab."
+      "h": "8af6d56ee79b",
+      "t": "GIMP ist ein kostenloser Fotoeditor für alle, die **Filter anpassen oder eine Reihe von Bildern automatisiert bearbeiten** möchten."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**Rechnen Sie damit, einige vertraute Bearbeitungsschritte neu zu lernen.** Ein Photoshop-Nutzer fand selbst nach jahrelanger Nutzung einfache Aufgaben in GIMP noch schwierig."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshop-Automatisierung ist eine offene Frage.** Wir konnten Photoshop-Aktionen oder -Panels in GIMP nicht testen."
+      "h": "ae176fd1c3f7",
+      "t": "**Es führt Photoshop-Aktionen oder -Panels nicht aus.** GIMP hat stattdessen seine eigenen Skripte und Plug-ins."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**Text wurde zu Pixeln und die Curves-Ebene kam leer zurück.** Die anderen Ebenen und die Maske überstanden in dieser PSD sowohl Import als auch Export."
+      "h": "149cfc926043",
+      "t": "**Senden Sie keine Photoshop-Datei durch GIMP, wenn Sie den Text zurückbrauchen.** Unsere kam als Pixel heraus, und die Curves-Ebene war leer. Die anderen Ebenen und die Maske überstanden es."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "Kann ich GIMP für Stapelverarbeitung skripten, statt jede Datei einzeln zu bearbeiten?"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**Ja, mit einem Skript.** Unter Linux wandelte ein kurzes Python-Skript drei große PNGs in einem Durchlauf in kleinere JPEGs um. Wir haben keinen integrierten Menüpunkt für die Stapelkonvertierung gefunden. Sie müssen also damit rechnen, ein Skript zu schreiben oder zu finden."
+      "h": "97ee5a4ce64f",
+      "t": "**Ja, wenn Sie ein Skript schreiben oder finden.** Ein kurzes Python-Skript wandelte auf Linux mehrere PNGs für uns in kleinere JPEGs um. Wir haben im Menü keine Stapelkonvertierung gefunden."
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**Auf einem Mac öffnete Photoshop eine große PSD und verkleinerte sie am schnellsten.** Compositor und Photoshop exportierten sie etwa gleich schnell."
+      "h": "3bdb71032895",
+      "t": "**Photoshop ist mit großen Dateien auf einem Mac am schnellsten.** Compositor kommt nah heran und exportiert eine genauso schnell. PhotoCraft und GIMP lassen Sie länger warten."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

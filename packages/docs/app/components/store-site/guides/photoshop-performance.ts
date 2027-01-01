@@ -103,7 +103,7 @@ export const photoshopMacTrial: Trial = {
 };
 
 const overview =
-  "**Photoshop opened a large PSD and resized it soonest** on a Mac. Compositor and Photoshop exported it in about the same time.";
+  "**Photoshop is the quickest with big files on a Mac.** Compositor gets close, and exports one just as fast. PhotoCraft and GIMP make you wait longer.";
 
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,

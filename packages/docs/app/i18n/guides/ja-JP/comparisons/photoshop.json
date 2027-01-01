@@ -213,8 +213,8 @@
       "t": "PhotoCraftはペンタブレットに対応していますか？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "私たちはタブレットを試していませんが、PhotoCraftはMac、Windows、Linuxでの圧力対応をうたっています。Windowsでは、傾きには対応タブレットとWinTabの有効化が必要です。\n\nWindowsユーザーの1人は圧力が突然跳ねたと報告し、別の報告では0.24.6でタブレットボタンが機能しなくなったとされています。"
+      "h": "cae81212e032",
+      "t": "タブレットは試していませんが、PhotoCraftはMac、Windows、Linuxでの圧力対応を挙げています。Windowsでは、傾きには対応タブレットとWinTabの有効化が必要です。\n\nWindowsユーザーの1人は圧力が突然跳ねたと報告し、別の人はタブレットのボタンが効かなくなったと報告しました。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraftは古いMacやLinuxで動きますか？"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft は Linux 向けに Flatpak と AppImage を提供しており、Apple シリコン搭載 Mac と Intel Mac に対応しています。古い Intel Mac を macOS 15 で動くようにパッチした複数のユーザーから、バージョン 0.24.6 を含め、Mac アプリを起動できなかったという報告がありました。"
+      "h": "8544a2a4e550",
+      "t": "PhotoCraftはLinux向けにFlatpakとAppImageを提供し、Apple siliconとIntel Macに対応しています。古いIntel Macにパッチを当ててmacOS 15を動かしている場合、Macアプリが起動しないことがあります。そのような報告が複数あります。"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**要望は実際に実装されています。** トリミングとレイヤー付き PSD の書き出しは、どちらも GitHub で要望され、現在はアプリで使えます。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**色がずれたり、文字が消えたりすることがあります。** Hubble の写真では緑の影が黄色に変わり、都市名の最後の文字が画面上でもエクスポートした画像でも欠けていました。"
+      "h": "20126f3eec85",
+      "t": "**書き出す前に色と文字を確認してください。**私たちのファイルでは、緑の影が黄色に変わり、都市名の最後の文字が欠けていました。書き出した画像でもそうでした。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor はすべての PSD を開けますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**いいえ。** Compositor はテストした 32 ビット PSD を拒否し、Smart Objects を含む両方のサンプルでこれらを統合しました。インポート時の警告を確認し、元の PSD を保持してください。"
+      "h": "31db40ddc5c5",
+      "t": "**いいえ。**試した32ビットPSDを拒否し、すべてのスマートオブジェクトを統合しました。読み込み時の警告を確認し、元のPSDを保持してください。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor で RAW 写真を編集できますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**はい。** Mac で Compositor を使って RAW ファイルを開き、Develop で露出を調整してから読み込むと編集を続けられます。これは Sony A7 III の .ARW ファイルで機能しました。"
+      "h": "728745d2146d",
+      "t": "**はい。**MacでRAWファイルをCompositorで開き、Developで露光を調整して読み込むと、編集を続けられます。試したSonyの写真で機能しました。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw フィルター"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMPは**フィルタをカスタマイズしたり、大量の画像をバッチ処理したりしたい**人向けの無料写真編集アプリです。ここでの速度結果はMac上のGIMP 3.2.8とLinux上の3.2.2を対象としています。"
+      "h": "8af6d56ee79b",
+      "t": "GIMPは**フィルターをカスタマイズしたり、写真の一括処理を自動化したりしたい**人向けの無料写真エディターです。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**慣れた編集方法を覚え直す必要がありそうです。** Photoshop を使っていたあるユーザーは、何年も使った後でも、GIMP での基本的な作業に苦労していました。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshopの自動化については不明です。** GIMPでPhotoshopアクションやパネルをテストできませんでした。"
+      "h": "ae176fd1c3f7",
+      "t": "**Photoshopのアクションやパネルは実行できません。**代わりにGIMP独自のスクリプトとプラグインがあります。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**テキストはピクセル化し、Curves レイヤーは空になって戻ってきました。** この PSD では、他のレイヤーとマスクはインポートとエクスポートの両方で残りました。"
+      "h": "149cfc926043",
+      "t": "**文字を戻す必要がある場合は、PhotoshopファイルをGIMPに通さないでください。**私たちのファイルはピクセルになって戻ってきて、Curvesレイヤーは空でした。他のレイヤーとマスクは残っていました。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "ファイルを1つずつ手作業で処理せずに、GIMP のスクリプトでまとめて処理できますか？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**はい、スクリプトを使えばできます。** Linux では、短い Python スクリプトを使って、サイズの大きな PNG 3枚を1回の実行で小さな JPEG に変換できました。標準の一括変換メニューは見つからなかったため、スクリプトを書くか、用意する必要があります。"
+      "h": "97ee5a4ce64f",
+      "t": "**はい、スクリプトを書くか見つければできます。**短いPythonスクリプトで、Linuxで複数のPNGを小さなJPEGに変換できました。メニューに一括変換は見つかりませんでした。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "インストールせずにブラウザーで編集したい方に"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**Mac では、大きな PSD を開く時間とサイズ変更は Photoshop が最も早く終わりました。** 書き出しは Compositor と Photoshop がほぼ同じ時間でした。"
+      "h": "3bdb71032895",
+      "t": "**Macでの大きなファイル処理はPhotoshopが最も速いです。**Compositorはそれに近く、書き出しは同じくらい速いです。PhotoCraftとGIMPでは待ち時間が長くなります。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

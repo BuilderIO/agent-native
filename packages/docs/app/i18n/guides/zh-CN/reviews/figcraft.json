@@ -117,8 +117,8 @@
       "t": "您需要准备什么"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**导出为 .fig 会丢掉注释、尺寸和图案填充**，返回的大多数版式视觉上移位了（19 个中只有 5 个在 Figma 中一致）。"
+      "h": "32ded0015187",
+      "t": "**导出为 .fig 会丢掉注释、量测和图案填充**，大多数版式回到 Figma 时看起来都不同了。"
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
