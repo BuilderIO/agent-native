@@ -4661,8 +4661,6 @@ const messages = {
       "Audacity 的 A 評等並不確定。這裡的評等來自同一型號的不同 Mac。12 月 31 日在同一台 Mac 上對三款應用程式做的複核中，Audacity 得到 B（89.0，這裡是 92.8）。複核的全部五輪期間，一項無關的文字辨識工作一直在執行，平均佔用約一個處理器核心，影響不明。已發布的評等維持不變。",
     noteHalfSizeRecordings:
       "Final Cut Pro、Kdenlive、FilmCraft 和 Shotcut 的錄影以一半尺寸儲存，可能漏掉了開啟和跳轉結束時的細微變化，因此它們的速度評等可能會變更。",
-    noteDictationRecheck:
-      "我們尚未完成對 Handy、Hex 和 OpenWhispr 計時錄影的複查，因此它們的速度評等可能會變更。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
   },

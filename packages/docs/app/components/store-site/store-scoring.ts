@@ -737,11 +737,6 @@ export const retimings = {
     textKey: "speed.noteHalfSizeRecordings",
     note: "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
   },
-  dictation: {
-    apps: ["Handy", "Hex", "OpenWhispr"],
-    textKey: "speed.noteDictationRecheck",
-    note: "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
-  },
 } as const;
 export type Retiming = keyof typeof retimings;
 

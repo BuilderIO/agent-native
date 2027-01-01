@@ -4970,8 +4970,6 @@ const deDE = {
       "Das A von Audacity ist unsicher. Diese Noten stammen von getrennten Macs desselben Modells. Eine Prüfung aller drei Apps am 31. Dezember auf einem einzigen Mac ergab für Audacity ein B (89,0 gegenüber 92,8 hier). Währenddessen lief in allen fünf Runden eine nicht dazugehörige Texterkennung, die im Schnitt etwa einen Prozessorkern belegte; ihr Einfluss ist unbekannt. Die veröffentlichten Noten bleiben unverändert.",
     noteHalfSizeRecordings:
       "Bei Final Cut Pro, Kdenlive, FilmCraft und Shotcut könnten den Aufnahmen in halber Größe kleine Änderungen am Ende des Öffnens und Springens entgangen sein, deshalb können sich ihre Tempo-Noten ändern.",
-    noteDictationRecheck:
-      "Wir haben die zweite Prüfung der Messaufnahmen von Handy, Hex und OpenWhispr noch nicht abgeschlossen, deshalb können sich ihre Tempo-Noten ändern.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },

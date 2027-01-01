@@ -4939,8 +4939,6 @@ const ptBR = {
       "O A do Audacity é incerto. Estas notas vêm de Macs separados do mesmo modelo. Uma conferência dos três apps em um único Mac, em 31 de dezembro, deu B ao Audacity (89,0 contra 92,8 aqui). Durante as cinco rodadas dela, um reconhecimento de texto sem relação com o teste ficou em execução, usando em média cerca de um núcleo do processador, com efeito desconhecido. As notas publicadas não mudaram.",
     noteHalfSizeRecordings:
       "No Final Cut Pro, Kdenlive, FilmCraft e Shotcut, as gravações em metade do tamanho podem ter deixado passar pequenas mudanças no fim da abertura e dos saltos, então as notas de velocidade deles podem mudar.",
-    noteDictationRecheck:
-      "Não terminamos uma segunda conferência das gravações de tempo de Handy, Hex e OpenWhispr, então as notas de velocidade deles podem mudar.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },

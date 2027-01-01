@@ -4896,8 +4896,6 @@ const jaJP = {
       "AudacityのA評価は確実ではありません。ここの評価は、同じ機種の別々のMacで得たものです。12月31日に3つのアプリを1台のMacで確認したところ、AudacityはBでした（ここの92.8に対して89.0）。その確認の全5ラウンドでは無関係の文字認識処理が動いていて、平均で約1プロセッサコアを使っていました。影響は分かりません。公開している評価は変えていません。",
     noteHalfSizeRecordings:
       "Final Cut Pro、Kdenlive、FilmCraft、Shotcutは、半分のサイズの録画では開く作業とジャンプの終わりの小さな変化を見落とした可能性があるため、速度の評価は変わる可能性があります。",
-    noteDictationRecheck:
-      "Handy、Hex、OpenWhisprの計測録画の再確認がまだ終わっていないため、これらの速度の評価は変わる可能性があります。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
   },

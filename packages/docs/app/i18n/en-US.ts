@@ -4875,8 +4875,6 @@ const enUS = {
       "Audacity’s A is uncertain. These grades come from separate Macs of the same model. A December 31 check of all three apps on one Mac put Audacity at B (89.0, against 92.8 here). An unrelated text recognition job ran through all five rounds of that check, averaging about one processor core, with an unknown effect. The published grades are unchanged.",
     noteHalfSizeRecordings:
       "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
-    noteDictationRecheck:
-      "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },

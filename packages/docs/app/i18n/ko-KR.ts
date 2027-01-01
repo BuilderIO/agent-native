@@ -4857,8 +4857,6 @@ const koKR = {
       "Audacity의 A 등급은 확실하지 않습니다. 이 등급은 같은 모델의 서로 다른 Mac에서 나온 것입니다. 12월 31일에 세 앱을 Mac 한 대에서 확인했을 때 Audacity는 B였습니다(여기의 92.8 대비 89.0). 그 확인의 다섯 라운드 내내 관련 없는 문자 인식 작업이 평균 프로세서 코어 약 1개를 쓰며 실행되었고, 그 영향은 알 수 없습니다. 게시된 등급은 그대로입니다.",
     noteHalfSizeRecordings:
       "Final Cut Pro, Kdenlive, FilmCraft, Shotcut은 절반 크기 녹화에서 열기와 이동이 끝날 때의 작은 변화를 놓쳤을 수 있으므로 속도 등급이 바뀔 수 있습니다.",
-    noteDictationRecheck:
-      "Handy, Hex, OpenWhispr의 측정 녹화를 다시 확인하는 작업을 마치지 못했으므로 이 앱들의 속도 등급은 바뀔 수 있습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },

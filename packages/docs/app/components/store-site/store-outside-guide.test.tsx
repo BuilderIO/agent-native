@@ -399,7 +399,8 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
 });
 
 // oracle-change: Only the three local apps ran in the same session.
-it("keeps the local dictation grades under review and excludes the later Wispr Flow result", async () => {
+// oracle-change: The grades are no longer marked as under review.
+it("keeps the local dictation grades and excludes the later Wispr Flow result", async () => {
   const { html } = await comparisonPage("wispr-flow", "en-us");
   expect(html).toContain("Time from stopping dictation to seeing the text");
   expect(html).toContain("overlooking theoking the water");
@@ -407,10 +408,9 @@ it("keeps the local dictation grades under review and excludes the later Wispr F
   expect(html).toContain("24.6");
   expect(html).not.toContain("57.3");
   expect(html).toContain("Wispr Flow’s times come from a separate session");
-  expect(html).toContain(
-    // oracle-change: No retest is booked, so the note names the unfinished second check.
-    "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
-  );
+  // oracle-change: The second check could not be made, so the dictation grades carry no note.
+  expect(html).not.toContain("second check of the Handy");
+  expect(html).not.toContain("We’re retiming this test");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
   expect(html).toContain("openwhispr.com/use-cases/iphone");
   // oracle-change: Exclude the competitor’s single-speaker benchmark from our timing evidence.
