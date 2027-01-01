@@ -109,8 +109,8 @@
       "t": "最後更新於 2026 年 12 月。我們參考瀏覽器的文件和版本資訊，比較了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "我們嘗試從範例 Chrome 設定檔中匯入書籤，而不必遷移整個設定檔。關於跨裝置同步與廣告封鎖的解答來自 Brave 官方資料。我們在 Mac 上的 Brave 1.101.68 中開啟 Widevine 後，成功播放了受保護的測試影片。"
+      "h": "fed8b6b12245",
+      "t": "我們試著只從範例 Chrome 設定檔匯入書籤，沒有搬移整個設定檔。三個測試書籤全都連同資料夾一起匯入。在我們的兩個範例頁面上，Shields 報告在 Harbor Ferries 阻擋了 5 項，在 Larkhollow Journal 阻擋了 0 項。關於同步裝置與阻擋廣告的答案來自 Brave。我們在 Mac 版 Brave 1.101.68 開啟 Widevine 後播放了一個受保護的測試影片。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "Brave 程式碼支援匯入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**Brave 可以匯入 Chrome 書籤。** 我們的三個測試書籤都連同資料夾匯入了。"
+      "h": "fee7003f1720",
+      "t": "**匯入 Brave 的 Chrome 書籤保留了資料夾**。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "不用設定就能封鎖廣告嗎？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**你不需要額外安裝任何東西。** Brave 表示 Shields 預設會阻擋第三方廣告和追蹤器。在我們測試的兩個範例頁面上，網址列中的獅子圖示顯示 Harbor Ferries 阻擋了五項，Larkhollow Journal 則阻擋了零項。"
+      "h": "7251b2b3d137",
+      "t": "**你不需要額外安裝任何東西。** Brave 表示，Shields 預設會阻擋第三方廣告和追蹤器。點擊網址列裡的獅子圖示，就能看到 Shields 在該頁面阻擋了什麼。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

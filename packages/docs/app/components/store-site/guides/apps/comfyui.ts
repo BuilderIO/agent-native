@@ -106,7 +106,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs a recent graphics card, or an Apple silicon Mac with 16 GB of memory, instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Midjourney’s Basic plan costs $10 a month. To generate images locally, plan on a recent graphics card or an Apple silicon Mac. ComfyUI Desktop for Mac requires 8 GB of memory and recommends 16 GB.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -114,10 +114,10 @@ export const comfyui: AppGuide = {
       "We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems.",
     ],
     [
-      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.\n\nIn a separate check with ComfyUI 0.50.0 on a Mac, we simulated dropping a PNG onto an empty canvas in Chrome. All 16 nodes and 30 links came back even though the model was missing. A copy with the same pixels but no text metadata loaded as an image only. We didn’t run the workflow.",
+      "We checked both apps’ documentation and read firsthand accounts. The version you install here is a modified copy of ComfyUI 0.49.0 that we didn’t test.\n\nIn a separate check with ComfyUI 0.50.0 on a Mac, we simulated dropping a PNG onto an empty canvas in Chrome. All 16 nodes and 30 links came back even though the model was missing. A copy with the same pixels but no text metadata loaded as an image only. We didn’t run the workflow.",
     ],
     [
-      "We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",
+      "We repainted the bus locally on an M4 Mac with SD 1.5 inpainting in ComfyUI. We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",
     ],
   ],
   credits: [
@@ -299,7 +299,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "User reports show wide gaps across machines: a heavy workflow froze a 24 GB MacBook Pro for over six minutes, and a nine-second video took over an hour on a 64 GB MacBook Pro. Dedicated NVIDIA graphics are much faster, with one user cutting generation from about six seconds on a Mac Studio to under a second on an RTX 3080 Ti.",
+            "User reports show wide gaps across machines: a heavy workflow froze a 24 GB MacBook Pro for over six minutes, and a nine-second video took over an hour on a 64 GB MacBook Pro. One user reported that generation took about six seconds on a Mac Studio and under a second on an RTX 3080 Ti.",
           ],
         },
         {

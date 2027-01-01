@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita y de código abierto a Loom con enlaces para compartir"
     },
     "rev:clips:reason": {
-      "h": "c2bc98a72769",
-      "t": "Agent-Native Clips es una buena opción si has alcanzado el límite de 25 vídeos de Loom o solo pagas Loom para recortar. **Tienes que conectar tú el almacenamiento de tus vídeos.**"
+      "h": "f07a229ed500",
+      "t": "Agent-Native Clips merece la pena probarlo si has llegado al límite de 25 vídeos de Loom o solo pagas Loom para recortar. **Tú conectas el almacenamiento de tus vídeos.**"
     },
     "rev:clips:headline": {
       "h": "65868d0ad998",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips te permite recortar grabaciones de pantalla gratis. Descubre cuándo merece la pena configurar tu propio almacenamiento y cuándo te conviene seguir con Loom."
     },
     "rev:clips:v.intro": {
-      "h": "cffebf1bc35f",
-      "t": "**Agent-Native Clips** te permite grabar y recortar vídeos de pantalla gratis. Comprueba las opciones para compartir antes de enviar un enlace. Por defecto, cualquiera que tenga el enlace puede verlo."
+      "h": "cc8a795c9056",
+      "t": "**Agent-Native Clips** te permite grabar tu pantalla y recortar vídeo gratis. Antes de enviar un enlace, comprueba quién puede abrirlo. Por defecto, **cualquiera con el enlace** puede verlo."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -129,8 +129,8 @@
       "t": "**Un enlace de Loom importado puede incrustar solo un reproductor, sin copiar el MP4 en tu almacenamiento.**"
     },
     "rev:clips:compat.table.caption": {
-      "h": "78a3cd0193e2",
-      "t": "Clips abrió las grabaciones de pantalla MP4 habituales que probamos, pero ninguna procedía de Loom. No hemos probado las opciones de Loom mencionadas arriba."
+      "h": "fdbdb8d363cd",
+      "t": "No hemos probado ninguna de estas importaciones de Loom. Clips sí abrió las grabaciones MP4 normales que le dimos."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -409,8 +409,8 @@
       "t": "**Reproducción desde tu propio almacenamiento.** Una incidencia cerrada en GitHub describe un fallo de reproducción. No se contabiliza como reseña."
     },
     "rev:clips:perf": {
-      "h": "be5919fa8334",
-      "t": "**Cap fue mucho más rápido que Clips, nuestra propia app, al importar un vídeo y al exportar uno recortado.** En nuestra prueba del 31 de diciembre de 2026, Cap fue unas tres veces más rápido al importar un vídeo de dos minutos, que Clips además sube, y casi cuatro veces más rápido al cortar y exportar uno corto. Clips guardó antes un vídeo sin editar, pero solo devuelve el archivo original, byte a byte, mientras que Cap lo vuelve a codificar desde su línea de comandos, así que eso no dice nada sobre la velocidad de exportación. En dos de cinco importaciones, Clips seguía transcribiendo 100 segundos después de que abriéramos el archivo."
+      "h": "81d9c7677d8e",
+      "t": "**Cap te devuelve un vídeo editado mucho antes que Clips, nuestra propia app.** Fue casi cuatro veces más rápido al exportar un vídeo recortado y cerca de tres veces más rápido al importarlo.\n\nClips también sube y transcribe el vídeo mientras lo importas, y eso puede pasar de minuto y medio. Si no has editado nada, Clips te da el archivo antes porque devuelve el original."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

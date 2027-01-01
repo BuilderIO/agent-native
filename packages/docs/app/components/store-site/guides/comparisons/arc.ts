@@ -3,7 +3,7 @@ import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const arcNote =
-  "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
+  "We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc.";
 
 export const arc: GuideData = {
   slug: "arc",
@@ -156,7 +156,7 @@ export const arc: GuideData = {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
         values: ["unknown", "verified", "missing"],
-        note: "On a Mac, Zen 1.28b offered Arc as an import source, with spaces and pinned tabs. Brave 1.101.68 offered only Google Chrome and a bookmarks file. We couldn’t move real spaces, because a new Arc install won’t let you sign in. Arc: this was about leaving Arc, so it doesn’t apply.",
+        note: "On Mac, Zen offered to import Arc spaces and pinned tabs. Brave offered only Google Chrome and a bookmarks file. We couldn’t verify the transfer because a fresh copy of Arc won’t let you sign in. This row applies only to browsers you can switch to.",
         reasons: ["Arc has shut down"],
         shown: [0],
         tested: [2],

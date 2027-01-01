@@ -337,8 +337,8 @@
       "t": "Posso usar minhas extensões do Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "885c4c8976d0",
-      "t": "**Não do jeito que estão, porque o Zen usa complementos do Firefox.** A importação do Chrome pode oferecer algum de novo: o Dark Reader foi instalado com um clique. Confira se o seu gerenciador de senhas tem um complemento para Firefox."
+      "h": "682882dc28f3",
+      "t": "**Extensões do Chrome não são executadas no Zen.** O importador nos ofereceu a versão para Firefox do Dark Reader, que foi instalada com um clique. Confira se o seu gerenciador de senhas tem um complemento para Firefox antes de migrar."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

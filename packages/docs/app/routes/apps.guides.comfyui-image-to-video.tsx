@@ -160,9 +160,9 @@ export default function ComfyuiImageToVideoPage() {
             1. Open the workflow and download the models
           </h2>
           <p>
-            Download our workflow file (and optionally our sample still to match
-            the result above), then drag the <code>.json</code> file onto Comfy
-            Desktop:
+            Download our workflow file, then drag the <code>.json</code> file
+            onto Comfy Desktop. To start with the same lighthouse photo,
+            download the sample still too:
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             <a

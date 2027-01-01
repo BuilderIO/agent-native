@@ -76,7 +76,7 @@ export const vectorcraft: AppGuide = {
     "pdf-x-files-for-printers":
       "VectorCraft supports PDF/X. Ask your printer which version to use.",
     "gradient-mesh":
-      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG used 113 colored polygons instead.",
+      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG turned it into lots of separate colored shapes.",
     "3d-shapes":
       "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
     "draw-from-a-written-description":

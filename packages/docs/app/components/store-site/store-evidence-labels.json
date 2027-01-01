@@ -392,7 +392,6 @@
     "Word VBA macros": "وحدات ماكرو Word VBA",
     "Word file saved by WordCraft, reopened in Word": "ملف Word حُفظ بـ WordCraft وأُعيد فتحه في Word",
     "Word to PDF layout (command-line tool)": "تخطيط Word إلى PDF (أداة سطر الأوامر)",
-    "XLSX workbook in and saved copy out": "استيراد مصنف XLSX وتصدير نسخة محفوظة",
     "ZIP made in RustyFiles": "ملف ZIP أُنشئ في RustyFiles",
     "iPhone HEIC photo in": "استيراد صورة iPhone HEIC",
     "2025 numbers": "أرقام 2025",
@@ -776,7 +775,12 @@
     "We checked MarkText on Linux.": "تحققنا من MarkText على Linux.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "تم الفحص على جهاز Mac في النسخة التجريبية المجانية من Typora بعد تعديل صغير لعنوان.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "كان لا بد أن تظهر الملفات بسلاسة قبل تعديل عنوان وبعده وأن تحافظ على بقية النص سليمة عند إعادة فتحها في Typora.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "استخدمنا ملفات Markdown عامة من مشاريع مفتوحة المصدر. حتى Typora لم يعرض كل ملف بنظافة."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "استخدمنا ملفات Markdown عامة من مشاريع مفتوحة المصدر. حتى Typora لم يعرض كل ملف بنظافة.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "مصنف XLSX حُرّر في GridCraft وأعيد فتحه في Excel",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "فتحت نصف ملفات PSD التي جرّبناها بالحجم الصحيح وباللون العام الصحيح في إصدار قديم من GIMP على Linux. أما البقية فاقتُصّت أو بدت مختلفة أو لم تُفتح. فتح إصدار أحدث من GIMP على Mac كل ملف أعطيناه إياه، واحتفظ معظمها بتعديل صغير عندما حفظناها وأعدنا فتحها هناك. لم نتمكن من إكمال التعديل على البقية، ولم نفتح تلك النسخ في Photoshop. لا يُحتسب هذا الاختبار المنفصل ضمن التقييم العام أو الترتيب.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "فتح Inkscape كل ملفات Illustrator التي جرّبناها تقريبًا، بالحجم الصحيح ضمن بكسل واحد وباللون العام الصحيح. لم يُفتح ملف PostScript قديم واحد. لا يُحتسب هذا الاختبار المنفصل ضمن التقييم العام أو الترتيب.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "تغطي هذه الدرجة تحويل صور RAW من كاميرات Canon وFujifilm وNikon وSony إلى JPEG. تحققنا من أن كل صورة JPEG فُتحت، واحتفظت بما يقرب من الإطار كاملًا، وطابقت معاينة الكاميرا نفسها. لم نختبر كتالوجات Lightroom أو ملفات XMP المرافقة أو التعديلات.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "حصل Clips على حجم كل فيديو تجريبي وطوله بشكل صحيح، وتطابقت صور المعاينة التي قارنّاها. اختلفت صورة معاينة واحدة في تسجيل أنشأناه بأنفسنا، وهي لا تُحتسب ضمن التقييم."
   },
   "de-DE": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Fügen Sie Live Intro VST2- oder VST3-Instrumente und -Effekte hinzu oder nutzen Sie Audio Units auf dem Mac.",
@@ -1171,7 +1175,6 @@
     "Word VBA macros": "Word-VBA-Makros",
     "Word file saved by WordCraft, reopened in Word": "Von WordCraft gespeicherte Word-Datei, in Word erneut geöffnet",
     "Word to PDF layout (command-line tool)": "Layout von Word zu PDF (Befehlszeilentool)",
-    "XLSX workbook in and saved copy out": "XLSX-Arbeitsmappe importiert und gespeicherte Kopie exportiert",
     "ZIP made in RustyFiles": "In RustyFiles erstelltes ZIP",
     "iPhone HEIC photo in": "iPhone-HEIC-Foto (Import)",
     "2025 numbers": "Zahlen von 2025",
@@ -1555,7 +1558,12 @@
     "We checked MarkText on Linux.": "Wir haben MarkText unter Linux geprüft.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "Geprüft auf einem Mac in der kostenlosen Testversion von Typora nach einer kleinen Überschriftenänderung.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Dateien mussten vor und nach der Bearbeitung einer Überschrift sauber angezeigt werden und den Rest des Textes beim erneuten Öffnen in Typora intakt lassen.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Wir haben öffentliche Markdown-Dateien aus Open-Source-Projekten verwendet. Selbst Typora stellte nicht jede Datei sauber dar."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Wir haben öffentliche Markdown-Dateien aus Open-Source-Projekten verwendet. Selbst Typora stellte nicht jede Datei sauber dar.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "XLSX-Arbeitsmappe in GridCraft bearbeitet und in Excel erneut geöffnet",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "Die Hälfte der PSDs, die wir ausprobiert haben, öffnete sich in einer älteren GIMP-Version unter Linux in der richtigen Größe und mit der richtigen Gesamtfarbe. Der Rest wurde beschnitten, sah anders aus oder ließ sich nicht öffnen. Ein neueres GIMP auf einem Mac öffnete jede Datei, die wir ihm gaben, und die meisten behielten eine kleine Änderung, als wir sie dort speicherten und erneut öffneten. Wir konnten die Änderung bei den anderen nicht abschließen und haben diese Kopien nicht in Photoshop geöffnet. Dieser separate Test fließt nicht in die Gesamtnote oder die Ranglisten ein.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "Inkscape öffnete fast alle Illustrator-Dateien, die wir ausprobiert haben, in der richtigen Größe bis auf ein Pixel und mit der richtigen Gesamtfarbe. Eine ältere PostScript-Datei ließ sich nicht öffnen. Dieser separate Test fließt nicht in die Gesamtnote oder die Ranglisten ein.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "Diese Note gilt für das Umwandeln von RAW-Fotos von Canon-, Fujifilm-, Nikon- und Sony-Kameras in JPEGs. Wir haben geprüft, ob sich jedes JPEG öffnen ließ, fast den gesamten Bildausschnitt beibehielt und der eigenen Kameravorschau entsprach. Lightroom-Kataloge, XMP-Sidecar-Dateien oder Bearbeitungen haben wir nicht getestet.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips traf Größe und Länge jedes Beispielvideos richtig, und die verglichenen Vorschaubilder stimmten überein. Ein Vorschaubild wich in einer Aufnahme ab, die wir selbst erstellt haben und die nicht für die Note zählt."
   },
   "es-ES": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Añade instrumentos y efectos VST2 o VST3 a Live Intro, o usa Audio Units en Mac.",
@@ -1950,7 +1958,6 @@
     "Word VBA macros": "Macros VBA de Word",
     "Word file saved by WordCraft, reopened in Word": "Archivo de Word guardado con WordCraft y reabierto en Word",
     "Word to PDF layout (command-line tool)": "Diseño de Word a PDF (herramienta de línea de comandos)",
-    "XLSX workbook in and saved copy out": "Libro XLSX de entrada y copia guardada de salida",
     "ZIP made in RustyFiles": "ZIP creado en RustyFiles",
     "iPhone HEIC photo in": "Entrada de foto HEIC de iPhone",
     "2025 numbers": "Cifras de 2025",
@@ -2334,7 +2341,12 @@
     "We checked MarkText on Linux.": "Comprobamos MarkText en Linux.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "Comprobado en un Mac en la prueba gratuita de Typora tras una pequeña edición de encabezado.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Los archivos tenían que mostrarse con limpieza antes y después de editar un encabezado y mantener intacto el resto del texto al volver a abrirlos en Typora.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Usamos archivos Markdown públicos de proyectos de código abierto. Ni siquiera Typora mostró cada archivo sin problemas."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Usamos archivos Markdown públicos de proyectos de código abierto. Ni siquiera Typora mostró cada archivo sin problemas.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "Libro XLSX editado en GridCraft y reabierto en Excel",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "La mitad de los PSD que probamos se abrió con el tamaño correcto y el color general correcto en una versión antigua de GIMP en Linux. El resto apareció recortado, se veía distinto o no se abrió. Una versión más nueva de GIMP en un Mac abrió todos los archivos que le dimos, y la mayoría conservó una pequeña edición cuando los guardamos y volvimos a abrirlos allí. No pudimos terminar la edición en los demás y no hemos abierto esas copias en Photoshop. Esta prueba separada no cuenta para la nota general ni para las clasificaciones.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "Inkscape abrió casi todos los archivos de Illustrator que probamos, con el tamaño correcto a menos de un píxel y con el color general correcto. Un archivo PostScript más antiguo no se abrió. Esta prueba separada no cuenta para la nota general ni para las clasificaciones.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "Esta nota cubre convertir fotos RAW de cámaras Canon, Fujifilm, Nikon y Sony en JPEG. Comprobamos que cada JPEG se abría, conservaba casi todo el encuadre y coincidía con la vista previa propia de la cámara. No probamos catálogos de Lightroom, archivos XMP complementarios ni ediciones.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips acertó el tamaño y la duración de todos los vídeos de muestra, y las imágenes de vista previa que comparamos coincidieron. Una imagen de vista previa falló en una grabación que hicimos nosotros, que no cuenta para la nota."
   },
   "fr-FR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Ajoutez des instruments et des effets VST2 ou VST3 à Live Intro, ou utilisez des Audio Units sur Mac.",
@@ -2729,7 +2741,6 @@
     "Word VBA macros": "Macros VBA Word",
     "Word file saved by WordCraft, reopened in Word": "Fichier Word enregistré par WordCraft, rouvert dans Word",
     "Word to PDF layout (command-line tool)": "Mise en page Word vers PDF (outil en ligne de commande)",
-    "XLSX workbook in and saved copy out": "Classeur XLSX en entrée et copie enregistrée en sortie",
     "ZIP made in RustyFiles": "ZIP créé dans RustyFiles",
     "iPhone HEIC photo in": "Photo HEIC d’iPhone en entrée",
     "2025 numbers": "Chiffres de 2025",
@@ -3113,7 +3124,12 @@
     "We checked MarkText on Linux.": "Nous avons vérifié MarkText sur Linux.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "Vérifié sur un Mac dans la version d’essai gratuite de Typora après une petite modification de titre.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Les fichiers devaient s’afficher proprement avant et après la modification d’un titre et conserver le reste du texte intact lors de la réouverture dans Typora.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Nous avons utilisé des fichiers Markdown publics de projets open source. Même Typora n’a pas affiché chaque fichier proprement."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Nous avons utilisé des fichiers Markdown publics de projets open source. Même Typora n’a pas affiché chaque fichier proprement.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "Classeur XLSX modifié dans GridCraft et rouvert dans Excel",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "La moitié des PSD que nous avons essayés s’est ouverte à la bonne taille et avec la bonne couleur générale dans une ancienne version de GIMP sous Linux. Les autres ont été recadrés, avaient un rendu différent ou ne se sont pas ouverts. Une version plus récente de GIMP sur Mac a ouvert tous les fichiers que nous lui avons donnés, et la plupart ont conservé une petite modification quand nous les avons enregistrés et rouverts là. Nous n’avons pas pu terminer la modification sur les autres, et nous n’avons pas ouvert ces copies dans Photoshop. Ce test séparé ne compte pas dans la note globale ni dans les classements.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "Inkscape a ouvert presque tous les fichiers Illustrator que nous avons essayés, à la bonne taille à un pixel près et avec la bonne couleur générale. Un ancien fichier PostScript ne s’est pas ouvert. Ce test séparé ne compte pas dans la note globale ni dans les classements.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "Cette note couvre la conversion de photos RAW d’appareils Canon, Fujifilm, Nikon et Sony en JPEG. Nous avons vérifié que chaque JPEG s’ouvrait, conservait presque tout le cadre et correspondait à l’aperçu propre de l’appareil photo. Nous n’avons pas testé les catalogues Lightroom, les fichiers annexes XMP ni les retouches.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips a obtenu la bonne taille et la bonne durée pour chaque vidéo d’échantillon, et les images d’aperçu comparées correspondaient. Une image d’aperçu était décalée dans un enregistrement que nous avons créé nous-mêmes, qui ne compte pas dans la note."
   },
   "hi-IN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro में VST2 या VST3 इंस्ट्रूमेंट्स और इफेक्ट्स जोड़ें, या Mac पर Audio Units का उपयोग करें।",
@@ -3508,7 +3524,6 @@
     "Word VBA macros": "Word VBA मैक्रो",
     "Word file saved by WordCraft, reopened in Word": "WordCraft में सहेजी गई और Word में फिर से खोली गई Word फ़ाइल",
     "Word to PDF layout (command-line tool)": "Word से PDF लेआउट (कमांड-लाइन टूल)",
-    "XLSX workbook in and saved copy out": "XLSX वर्कबुक आयात और सहेजी गई कॉपी निर्यात",
     "ZIP made in RustyFiles": "RustyFiles में बनी ZIP",
     "iPhone HEIC photo in": "iPhone HEIC फ़ोटो आयात",
     "2025 numbers": "2025 के आँकड़े",
@@ -3892,7 +3907,12 @@
     "We checked MarkText on Linux.": "हमने MarkText को Linux पर जाँचा।",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "शीर्षक में छोटे संपादन के बाद Mac पर Typora के मुफ़्त ट्रायल में जाँचा गया।",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "शीर्षक संपादन से पहले और बाद में फ़ाइलों का साफ़ दिखना और Typora में दोबारा खोलने पर बाकी टेक्स्ट का सुरक्षित रहना ज़रूरी था।",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "हमने open-source projects की public Markdown files इस्तेमाल कीं। Typora ने भी हर file साफ़-साफ़ render नहीं की।"
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "हमने open-source projects की public Markdown files इस्तेमाल कीं। Typora ने भी हर file साफ़-साफ़ render नहीं की।",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "GridCraft में संपादित XLSX वर्कबुक, Excel में दोबारा खोली गई",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "हमने जिन PSDs को आज़माया, उनमें से आधे Linux पर पुराने GIMP में सही आकार और सही समग्र रंग के साथ खुले। बाकी क्रॉप हो गए, अलग दिखे या खुले ही नहीं। Mac पर नए GIMP ने हमने उसे दी हर फ़ाइल खोली, और ज़्यादातर ने वहाँ सहेजने और दोबारा खोलने पर एक छोटा संपादन बनाए रखा। हम बाकियों पर संपादन पूरा नहीं कर पाए, और हमने उन कॉपियों को Photoshop में खोला नहीं है। यह अलग परीक्षण समग्र ग्रेड या रैंकिंग में नहीं गिना जाता।",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "हमने जिन Illustrator फ़ाइलों को आज़माया, उनमें से लगभग सभी Inkscape में एक पिक्सेल के भीतर सही आकार और सही समग्र रंग के साथ खुलीं। एक पुरानी PostScript फ़ाइल नहीं खुली। यह अलग परीक्षण समग्र ग्रेड या रैंकिंग में नहीं गिना जाता।",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "यह ग्रेड Canon, Fujifilm, Nikon और Sony कैमरों की RAW फ़ोटो को JPEG में बदलने को कवर करता है। हमने जाँच की कि हर JPEG खुला, लगभग पूरा फ़्रेम बनाए रखा, और कैमरे के अपने प्रीव्यू से मेल खाया। हमने Lightroom कैटलॉग, XMP साइडकार या संपादन का परीक्षण नहीं किया।",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips ने हर सैंपल वीडियो का आकार और लंबाई सही पाई, और हमने जिन प्रीव्यू तस्वीरों की तुलना की वे मेल खाईं। हमारी खुद बनाई एक रिकॉर्डिंग में एक प्रीव्यू तस्वीर अलग थी, जो ग्रेड में नहीं गिनी जाती।"
   },
   "ja-JP": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live IntroにVST2またはVST3のインストゥルメントやエフェクトを追加するか、MacでAudio Unitsを使用します。",
@@ -4287,7 +4307,6 @@
     "Word VBA macros": "Word VBA マクロ",
     "Word file saved by WordCraft, reopened in Word": "WordCraft で保存し Word で開き直した Word ファイル",
     "Word to PDF layout (command-line tool)": "Word から PDF へのレイアウト変換（コマンドラインツール）",
-    "XLSX workbook in and saved copy out": "XLSX ブックの読み込みと保存コピーの書き出し",
     "ZIP made in RustyFiles": "RustyFiles で作成した ZIP",
     "iPhone HEIC photo in": "iPhone HEIC 写真の読み込み",
     "2025 numbers": "2025 年の数値",
@@ -4671,7 +4690,12 @@
     "We checked MarkText on Linux.": "MarkTextはLinuxで確認しました。",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "小さな見出しの編集後、Mac の Typora 無料トライアル版で確認しました。",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "見出しの編集前後でファイルがきれいに表示され、Typora で再度開いたときに残りのテキストがそのまま保たれることが条件でした。",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "オープンソースプロジェクトの公開Markdownファイルを使いました。Typoraでもすべてのファイルがきれいに描画されたわけではありません。"
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "オープンソースプロジェクトの公開Markdownファイルを使いました。Typoraでもすべてのファイルがきれいに描画されたわけではありません。",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "GridCraft で編集し Excel で再オープンした XLSX ワークブック",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "試した PSD の半分は、Linux の旧 GIMP で、正しいサイズと全体の色で開けました。残りは切り抜かれたり、見た目が違ったり、開けなかったりしました。Mac の新しい GIMP では渡したファイルすべてが開き、そのほとんどは保存して開き直したあとも小さな編集内容を保持しました。ほかのファイルでは編集を終えることができず、それらのコピーを Photoshop で開いたことはまだありません。この別テストは総合評価やランキングには含まれません。",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "試した Illustrator ファイルのほぼすべてが Inkscape で開き、サイズは1ピクセル以内の誤差で正しく、全体の色も合っていました。古い PostScript ファイル1件は開けませんでした。この別テストは総合評価やランキングには含まれません。",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "この評価は、Canon、Fujifilm、Nikon、Sony のカメラによる RAW 写真を JPEG に変換する処理が対象です。各 JPEG が開けること、ほぼ全体のフレームを保持すること、カメラ自体のプレビューと一致することを確認しました。Lightroom カタログ、XMP サイドカー、編集内容はテストしていません。",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips はすべてのサンプル動画のサイズと長さを正しく取得し、比較したプレビュー画像も一致しました。自分たちで作った録画では、プレビュー画像が1枚ずれていました。これは評価には含まれません。"
   },
   "ko-KR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro에 VST2 또는 VST3 악기 및 이펙트를 추가하거나 Mac에서 Audio Units를 사용하세요.",
@@ -5066,7 +5090,6 @@
     "Word VBA macros": "Word VBA 매크로",
     "Word file saved by WordCraft, reopened in Word": "WordCraft로 저장한 Word 파일을 Word에서 다시 열기",
     "Word to PDF layout (command-line tool)": "Word에서 PDF로 변환한 레이아웃(명령줄 도구)",
-    "XLSX workbook in and saved copy out": "XLSX 통합 문서 가져오기 및 저장한 사본 내보내기",
     "ZIP made in RustyFiles": "RustyFiles에서 만든 ZIP",
     "iPhone HEIC photo in": "iPhone HEIC 사진 가져오기",
     "2025 numbers": "2025년 수치",
@@ -5450,7 +5473,12 @@
     "We checked MarkText on Linux.": "MarkText는 Linux에서 확인했습니다.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "작은 제목 편집 후 Mac의 Typora 무료 체험판에서 확인했습니다.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "파일은 제목 편집 전후로 깔끔하게 표시되어야 했고, Typora에서 다시 열었을 때 나머지 텍스트가 손상되지 않고 유지되어야 했습니다.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "오픈소스 프로젝트의 공개 Markdown 파일을 사용했습니다. Typora조차 모든 파일을 깔끔하게 렌더링하지는 못했습니다."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "오픈소스 프로젝트의 공개 Markdown 파일을 사용했습니다. Typora조차 모든 파일을 깔끔하게 렌더링하지는 못했습니다.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "GridCraft에서 편집하고 Excel에서 다시 연 XLSX 통합 문서",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "저희가 시도한 PSD의 절반은 Linux의 구형 GIMP에서 올바른 크기와 올바른 전체 색상으로 열렸습니다. 나머지는 잘리거나, 다르게 보이거나, 열리지 않았습니다. Mac의 최신 GIMP는 저희가 준 파일을 모두 열었고, 대부분은 거기서 저장하고 다시 열어도 작은 편집을 유지했습니다. 나머지 파일에서는 편집을 끝내지 못했고, 그 복사본은 Photoshop에서 열어 보지 않았습니다. 이 별도 테스트는 종합 등급이나 순위에 반영되지 않습니다.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "Inkscape는 저희가 시도한 Illustrator 파일 거의 전부를 올바른 크기로 열었고, 크기는 1픽셀 이내였으며 전체 색상도 올바랐습니다. 구형 PostScript 파일 1개는 열리지 않았습니다. 이 별도 테스트는 종합 등급이나 순위에 반영되지 않습니다.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "이 등급은 Canon, Fujifilm, Nikon, Sony 카메라의 RAW 사진을 JPEG로 바꾸는 것을 다룹니다. 각 JPEG가 열리고 프레임 거의 전체를 유지하며 카메라 자체 미리보기와 일치하는지 확인했습니다. Lightroom 카탈로그, XMP 사이드카, 편집 내용은 테스트하지 않았습니다.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips는 모든 샘플 동영상의 크기와 길이를 올바르게 파악했고, 비교한 미리보기 화면도 일치했습니다. 저희가 직접 만든 녹화본 1건에서는 미리보기 화면 1개가 달랐지만, 이는 등급에 반영되지 않습니다."
   },
   "pt-BR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Adicione instrumentos e efeitos VST2 ou VST3 ao Live Intro, ou use Audio Units no Mac.",
@@ -5845,7 +5873,6 @@
     "Word VBA macros": "Macros VBA do Word",
     "Word file saved by WordCraft, reopened in Word": "Arquivo do Word salvo pelo WordCraft e reaberto no Word",
     "Word to PDF layout (command-line tool)": "Layout de Word para PDF (ferramenta de linha de comando)",
-    "XLSX workbook in and saved copy out": "Entrada de pasta de trabalho XLSX e cópia salva na saída",
     "ZIP made in RustyFiles": "ZIP criado no RustyFiles",
     "iPhone HEIC photo in": "Entrada de foto HEIC do iPhone",
     "2025 numbers": "Números de 2025",
@@ -6229,7 +6256,12 @@
     "We checked MarkText on Linux.": "Verificamos o MarkText no Linux.",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "Verificado em um Mac na avaliação gratuita do Typora após uma pequena edição de título.",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Os arquivos precisavam ser exibidos de forma limpa antes e depois da edição de um título e manter o restante do texto intacto ao serem reabertos no Typora.",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Usamos arquivos Markdown públicos de projetos open source. Nem o Typora exibiu cada arquivo sem problemas."
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Usamos arquivos Markdown públicos de projetos open source. Nem o Typora exibiu cada arquivo sem problemas.",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "Pasta de trabalho XLSX editada no GridCraft e reaberta no Excel",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "Metade dos PSDs que testamos abriu no tamanho certo e com a cor geral certa em um GIMP mais antigo no Linux. O resto foi cortado, ficou diferente ou não abriu. Um GIMP mais novo em um Mac abriu todos os arquivos que demos a ele, e a maioria manteve uma pequena edição quando salvamos e reabrimos ali. Não conseguimos terminar a edição nos outros e não abrimos essas cópias no Photoshop. Este teste separado não conta para a nota geral nem para os rankings.",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "O Inkscape abriu quase todos os arquivos do Illustrator que testamos, no tamanho certo com margem de um pixel e com a cor geral certa. Um arquivo PostScript mais antigo não abriu. Este teste separado não conta para a nota geral nem para os rankings.",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "Esta nota cobre converter fotos RAW de câmeras Canon, Fujifilm, Nikon e Sony em JPEGs. Verificamos se cada JPEG abriu, manteve quase todo o quadro e correspondeu à prévia da própria câmera. Não testamos catálogos do Lightroom, arquivos XMP auxiliares nem edições.",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "O Clips acertou o tamanho e a duração de todos os vídeos de amostra, e as imagens de pré-visualização que comparamos corresponderam. Uma imagem de pré-visualização fugiu em uma gravação que fizemos nós mesmos, que não conta para a nota."
   },
   "zh-CN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "为 Live Intro 添加 VST2 或 VST3 乐器及效果器，或在 Mac 上使用 Audio Units。",
@@ -6624,7 +6656,6 @@
     "Word VBA macros": "Word VBA 宏",
     "Word file saved by WordCraft, reopened in Word": "WordCraft 保存并在 Word 中重新打开的 Word 文件",
     "Word to PDF layout (command-line tool)": "Word 转 PDF 版式（命令行工具）",
-    "XLSX workbook in and saved copy out": "导入 XLSX 工作簿并导出保存副本",
     "ZIP made in RustyFiles": "RustyFiles 生成的 ZIP",
     "iPhone HEIC photo in": "导入 iPhone HEIC 照片",
     "2025 numbers": "2025 年数据",
@@ -7008,7 +7039,12 @@
     "We checked MarkText on Linux.": "我们在 Linux 上检查了 MarkText。",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "在 Mac 上的 Typora 免费试用版中于小幅修改标题后进行检查。",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "文件必须在编辑标题前后都清晰显示，并且在 Typora 中重新打开时保持其余文本完整无缺。",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "我们用了开源项目的公开 Markdown 文件。就连 Typora 也没有把每个文件都干净地渲染出来。"
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "我们用了开源项目的公开 Markdown 文件。就连 Typora 也没有把每个文件都干净地渲染出来。",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "在 GridCraft 中编辑并在 Excel 中重新打开的 XLSX 工作簿",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "Linux 上较旧的 GIMP 打开了我们试过的一半 PSD 文件，尺寸对、整体颜色也对。剩下的被裁切了、看起来不一样，或者根本打不开。Mac 上较新的 GIMP 打开了我们给的每个文件，大多数在保存并重新打开后还保留了一处小改动。其他文件我们没能完成编辑，也没有在 Photoshop 里打开过那些副本。这项单独测试不计入综合评级或排名。",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "Inkscape 打开了我们试过的几乎所有 Illustrator 文件，尺寸最多差一个像素，整体颜色也对。一个较旧的 PostScript 文件打不开。这项单独测试不计入综合评级或排名。",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "这个评级针对把 Canon、Fujifilm、Nikon 和 Sony 相机拍的 RAW 照片转成 JPEG。我们检查了每张 JPEG 都能打开，几乎保留了全部画面，也和相机自己的预览一致。我们没有测试 Lightroom 目录、XMP 附属文件或编辑内容。",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips 对每个样例视频的大小和时长都读对了，我们对比的预览画面也一致。我们自己录的一段视频里有一张预览画面不对，这项不计入评级。"
   },
   "zh-TW": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "在 Live Intro 中新增 VST2 或 VST3 樂器與效果器，或在 Mac 上使用 Audio Units。",
@@ -7403,7 +7439,6 @@
     "Word VBA macros": "Word VBA 巨集",
     "Word file saved by WordCraft, reopened in Word": "由 WordCraft 儲存並在 Word 中重新開啟的 Word 檔案",
     "Word to PDF layout (command-line tool)": "Word 轉 PDF 版面（指令列工具）",
-    "XLSX workbook in and saved copy out": "匯入 XLSX 活頁簿並匯出儲存副本",
     "ZIP made in RustyFiles": "在 RustyFiles 建立的 ZIP",
     "iPhone HEIC photo in": "匯入 iPhone HEIC 相片",
     "2025 numbers": "2025 年數據",
@@ -7787,6 +7822,11 @@
     "We checked MarkText on Linux.": "我們在 Linux 上檢查了 MarkText。",
     "Checked on a Mac in Typora’s free trial after a small heading edit.": "在 Mac 上的 Typora 免費試用版中於小幅編輯標題後進行檢查。",
     "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "檔案必須在編輯標題前後都正常顯示，且在 Typora 中重新開啟時保持其餘文字完整無缺。",
-    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "我們用了開放原始碼專案的公開 Markdown 檔案。就連 Typora 也沒有把每個檔案都乾淨地渲染出來。"
+    "We used public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "我們用了開放原始碼專案的公開 Markdown 檔案。就連 Typora 也沒有把每個檔案都乾淨地渲染出來。",
+    "XLSX workbook edited in GridCraft and reopened in Excel": "在 GridCraft 中編輯並在 Excel 中重新開啟的 XLSX 活頁簿",
+    "Half of the PSDs we tried opened at the right size with the right overall color in an older GIMP on Linux. The rest were cropped, looked different or wouldn’t open. A newer GIMP on a Mac opened every file we gave it, and most kept a small edit when we saved and reopened them there. We couldn’t finish the edit on the others, and we haven’t opened those copies in Photoshop. This separate test doesn’t count toward Overall or the rankings.": "我們試過的 PSD 中，有一半在 Linux 上較舊的 GIMP 以正確尺寸和正確整體色彩開啟。其餘的被裁切、看起來不同，或無法開啟。Mac 上較新的 GIMP 開啟了我們給它的每個檔案，而且大多數在我們於該處儲存並重新開啟後，仍保留了一處小幅編輯。其他檔案我們無法完成編輯，也尚未在 Photoshop 中開啟那些複本。這項單獨測試不計入綜合評級或排名。",
+    "Inkscape opened nearly all the Illustrator files we tried, at the right size to within a pixel and with the right overall color. An older PostScript file wouldn’t open. This separate test doesn’t count toward Overall or the rankings.": "我們試過的 Illustrator 檔案幾乎全部都能在 Inkscape 開啟，尺寸在 1 像素內正確，整體色彩也正確。1 個較舊的 PostScript 檔案無法開啟。這項單獨測試不計入綜合評級或排名。",
+    "This grade covers turning RAW photos from Canon, Fujifilm, Nikon and Sony cameras into JPEGs. We checked that each JPEG opened, kept nearly the whole frame and matched the camera’s own preview. We didn’t test Lightroom catalogs, XMP sidecars or edits.": "這項評等涵蓋把 Canon、Fujifilm、Nikon 和 Sony 相機拍的 RAW 相片轉成 JPEG。我們確認每張 JPEG 都能開啟、幾乎保留完整畫面，並與相機本身的預覽一致。我們沒有測試 Lightroom 目錄、XMP 附屬檔案或編輯內容。",
+    "Clips got the size and length of every sample video right, and the preview pictures we compared matched. One preview picture was off in a recording we made ourselves, which doesn’t count toward the grade.": "Clips 每段範例影片的尺寸和長度都讀對了，我們比較的預覽圖也一致。我們自己錄製的一段影片中，有一張預覽圖不對，這不計入評分。"
   }
 }

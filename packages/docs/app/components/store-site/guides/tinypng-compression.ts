@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Squoosh compressed the JPEG far sooner than TinyPNG**, while TinyPNG was a little quicker on the PNG. MAZANOKE was fastest at all three jobs but made the largest JPEGs. TinyPNG made the smallest. The quality settings differed.";
+  "MAZANOKE finished first in all three jobs. For JPEGs, **TinyPNG saved the most space** but took the longest, including the upload and download. MAZANOKE made the largest JPEGs. The quality settings differed.";
 export const compressionPerformance = {
   summary,
   scope: "Median of five rounds per job · Mac · December 30, 2026",

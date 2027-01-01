@@ -425,8 +425,8 @@
       "t": "兩者都能在列印前預覽個別油墨。在 VectorCraft 的「Separations Preview」中，青色會以灰階呈現；我們尚未用它列印。"
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "1ef52d7782c2",
-      "t": "兩者都支援漸層網格。如果想保留網格，請保留 VectorCraft 檔案；重新開啟時它保留了各點的顏色與位置，而匯出的 SVG 改用了 113 個彩色多邊形。"
+      "h": "a32043c831e4",
+      "t": "兩者都支援漸層網格。若你想保留網格，請留著 VectorCraft 檔案。重新開啟時，它保留了點的顏色和位置。SVG 則把它變成許多獨立的上色形狀。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

@@ -529,8 +529,8 @@
       "t": "Zen und Brave spielten geschützte Testvideos ab. In Brave muss zuerst Widevine aktiviert werden. Bei Arc ist keine Anmeldung mehr möglich."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
-      "h": "486d4bfa5dbb",
-      "t": "Auf einem Mac bot Zen 1.28b Arc als Importquelle an, mit Bereichen und angehefteten Tabs. Brave 1.101.68 bot nur Google Chrome und eine Lesezeichendatei an. Echte Bereiche konnten wir nicht übertragen, weil man sich in einer neuen Arc-Installation nicht anmelden kann. Arc: Hier ging es darum, Arc zu verlassen, daher trifft das nicht zu."
+      "h": "a0a289f58af5",
+      "t": "Auf dem Mac bot Zen an, Arc-Bereiche und angeheftete Tabs zu importieren. Brave bot nur Google Chrome und eine Lesezeichendatei an. Wir konnten die Übertragung nicht prüfen, weil man sich bei einer frischen Arc-Kopie nicht anmelden kann. Dieser Eintrag gilt nur für Browser, zu denen man wechseln kann."
     },
     "cmp:arc:fb[0].love": {
       "h": "bd22666ddc63",
@@ -629,12 +629,12 @@
       "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die der anderen beiden Browser, aber der getestete Bereich war in allen drei gleich groß und vollständig sichtbar. Unmittelbar vor und nach jedem Durchlauf prüften wir, dass nichts den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten automatisch einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir haben einen Durchlauf wiederholt, weil ein Software-Updater lief. Wir haben bei allen drei Browsern auf dieselbe Weise geprüft, ob ein Updater lief. Bei Chrome und Brave haben wir außerdem geprüft, ob sich das eigene Protokoll des Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:arc:trial.gn[Zen]": {
-      "h": "edd768a3ad5f",
-      "t": "Arc wurde hier nicht zeitlich gemessen, sodass diese Noten nichts darüber aussagen, wie sie mit Arc im Vergleich abschneiden."
+      "h": "1b1624b03b4b",
+      "t": "Für Arc haben wir keine Zeitmessungen, sodass wir nicht sagen können, ob Zen oder Brave schneller als Arc ist."
     },
     "cmp:arc:trial.gn[Brave]": {
-      "h": "edd768a3ad5f",
-      "t": "Arc wurde hier nicht zeitlich gemessen, sodass diese Noten nichts darüber aussagen, wie sie mit Arc im Vergleich abschneiden."
+      "h": "1b1624b03b4b",
+      "t": "Für Arc haben wir keine Zeitmessungen, sodass wir nicht sagen können, ob Zen oder Brave schneller als Arc ist."
     },
     "cmp:arc:qa[0][0]": {
       "h": "131ffde6f024",
