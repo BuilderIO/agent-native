@@ -153,8 +153,8 @@
       "t": "带差异查看器的桌面应用"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
-      "t": "OpenCode 提供跨平台桌面应用，内置 Review 面板。Pi CLI 在终端里运行，Earendil 官方的 [pi-review-loop 扩展](https://github.com/earendil-works/pi-review-loop)可通过 /diff-review 打开原生差异审查窗口。另有处于 alpha 阶段的 [Pi Roam](https://pi.dev/roam)，提供 macOS 桌面版和浏览器版，都带有差异面板。"
+      "h": "cf60b7894353",
+      "t": "OpenCode 提供跨平台桌面应用，内置 Review 面板。Pi CLI 在终端里运行，Earendil 官方的 [pi-review-loop 扩展](https://github.com/earendil-works/pi-review-loop)可通过 /diff-review 打开原生差异审查窗口。[Pi Roam](https://pi.dev/roam) 也是一款处于 alpha 阶段的 macOS 桌面和浏览器应用，带有差异面板。"
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {
       "h": "9e1112824591",

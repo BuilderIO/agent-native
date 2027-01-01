@@ -21,8 +21,8 @@
       "t": "À quoi ressemble Agent-Native Mail ?"
     },
     "rev:mail:body": {
-      "h": "9795728350d2",
-      "t": "**On dirait un Gmail plus calme : une ligne par conversation, vos libellés Gmail existants, et des onglets personnalisés que vous créez avec Add Split.**\n\nNous avons rédigé l'ordre du jour de l'atelier dans l'application web et l'avons laissé non envoyé. Les groupes High, Medium et Low dans l'image d'ouverture proviennent du mod Priority Inbox. Le champ de réponse dans la deuxième image de la galerie provient de Docked Compose."
+      "h": "f101750a4525",
+      "t": "**On dirait un Gmail plus calme : une ligne par conversation, vos libellés Gmail existants, et des onglets personnalisés que vous créez avec Add Split.**\n\nLes groupes High, Medium et Low dans l'image d'ouverture proviennent du mod optionnel Priority Inbox. Le champ de réponse dans la deuxième image de la galerie provient du mod optionnel Docked Compose."
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -89,8 +89,8 @@
       "t": "Nous avons confirmé des mises à jour de Gmail sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "rev:mail:method[1][0]": {
-      "h": "7df7e4428b8a",
-      "t": "Le 30 décembre 2026, nous avons vérifié la fiche du produit, des captures d’écran et l’application hébergée. Les liens de sources concernant notre propre application ouvrent l’application hébergée, qui demande de se connecter, ou une capture de celle-ci datée du 30 décembre 2026. Nous n'avons pas testé les mods illustrés."
+      "h": "b11a0cfbd8b4",
+      "t": "Le 30 décembre 2026, nous avons vérifié la fiche du produit, des captures d’écran et l’application hébergée. Les liens de sources concernant notre propre application ouvrent l’application hébergée, qui demande de se connecter, ou une capture de celle-ci datée du 30 décembre 2026. Nous avons rédigé un brouillon non envoyé d'ordre du jour d'atelier dans l'application web, et une recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée. Avec Agent-Native Mail déjà ouvert, nous avons lu hors connexion le courrier téléchargé et marqué un message comme traité, et la modification s’est synchronisée à la reconnexion. Nous n'avons pas testé les mods illustrés."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -173,8 +173,8 @@
       "t": "À quoi Agent-Native Mail peut-il accéder et que peut-il conserver ?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "cd26036de0f7",
-      "t": "**Notre politique de confidentialité indique que notre application Mail peut lire vos messages et pièces jointes, envoyer le courrier que vous rédigez et modifier les libellés et les réglages Gmail comme les filtres.** Elle ne précise pas de quelle édition il s'agit ; les données ne sont pas vendues, utilisées pour des publicités ou utilisées pour entraîner des modèles d'IA généraux, et Mail consulte aussi vos contacts.\n\nLes données Google peuvent être partagées avec des entreprises qui aident à exploiter le service, et les informations supprimées peuvent rester un temps dans les sauvegardes."
+      "h": "ea852f1b95c9",
+      "t": "**Notre politique de confidentialité indique que notre application Mail peut lire vos messages et pièces jointes, envoyer le courrier que vous rédigez et modifier les libellés et les réglages Gmail comme les filtres.** Elle ne précise pas de quelle édition il s’agit. Les données ne sont pas vendues, utilisées pour des publicités ni utilisées pour entraîner des modèles d’IA généraux, et Mail consulte aussi vos contacts.\n\nLes données Google peuvent être partagées avec des entreprises qui aident à exploiter le service, et les informations supprimées peuvent rester un temps dans les sauvegardes."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail envoie plus tard à l'heure que vous choisissez."
     },
     "rev:mail:note:offline": {
-      "h": "8c09f0e8b95f",
-      "t": "Gmail fonctionne hors ligne dans Chrome une fois activé. Avec Agent-Native Mail déjà ouvert, nous avons lu hors connexion le courrier téléchargé et marqué un message comme traité, et la modification s’est synchronisée à la reconnexion. Il ne s’ouvrait pas depuis zéro hors connexion."
+      "h": "7b5f9d9b1634",
+      "t": "Gmail fonctionne hors ligne dans Chrome une fois activé. Agent-Native Mail ne s'ouvre pas depuis zéro hors connexion, mais un onglet déjà ouvert peut lire le courrier téléchargé et synchroniser les modifications à la reconnexion."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",
@@ -373,16 +373,16 @@
       "t": "Notre page Mail indique que vous pouvez continuer à utiliser votre compte Gmail."
     },
     "rev:mail:v.good[2]": {
-      "h": "eea49f399ec1",
-      "t": "**Une seule recherche couvre vos boîtes de réception connectées.** Nous avons vu des résultats des deux comptes sur un serveur de test local."
+      "h": "31d3f0cca474",
+      "t": "**Recherchez avec des filtres Gmail et enregistrez vos recherches.** Affinez le compte consulté avec des filtres comme from: et is:unread, et enregistrez les recherches que vous répétez."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "Puis-je rechercher dans plusieurs comptes Gmail à la fois ?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "92833a60da46",
-      "t": "**Pas en une seule recherche.** Mail cherche dans le compte affiché, et vous changez de compte pour chercher dans un autre. Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread.\n\nUne recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée."
+      "h": "e7b008d72a35",
+      "t": "**Pas en une seule recherche.** Mail cherche dans le compte affiché, et vous changez de compte pour chercher dans un autre. Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Médiane de cinq passages par tâche · Mac · 27 décembre 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Non pris en charge"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail ne peut pas ouvrir de fichiers de courrier enregistrés.** Il fonctionne plutôt à partir d’un compte Gmail connecté. Nous n’avons trouvé aucun moyen d’ouvrir des fichiers .eml ou .mbox comme messages."
     }
   }
 }

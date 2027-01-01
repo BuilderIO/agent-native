@@ -13,21 +13,21 @@ export const mailcraft: AppGuide = {
   edition: "Reviewed December 2026",
   choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
-    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules and calendar views. The version Agent-Native installs rejected our test .pst archive. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
+    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules and calendar views. The version you install here rejected our sample .pst archive. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
   verdict: {
     intro:
       "**MailCraft** looks like classic Outlook. Your employer’s Microsoft settings may still prevent you from sending mail.",
     good: [
       "**Familiar classic Outlook workspace.** Folders, message list and reading pane sit side by side, you can shrink the ribbon to one row, and Calendar, Contacts and Tasks live in the same window.",
-      "**Fast local search.** MailCraft’s desktop app sorted and searched 100,000 made-up messages in under a second on Linux.",
+      "**Fast local search.** On Linux, MailCraft’s desktop app sorted and searched a large local folder in under a second.",
       "**Meeting scheduling for Microsoft 365 work accounts.** Its desktop app checks colleagues’ free times, sends invites with Teams links, tracks replies and suggests another time, though you can’t book a room.",
     ],
     bad: [
-      "**Outside the Mac, Get opens a browser inbox with no live mail.** On a Mac it builds the Mac app, where we haven’t tested a live account.",
+      "**Outside the Mac, the version you install here opens a browser inbox with no live mail.** On a Mac it builds the Mac app, where we haven’t tested a live account.",
       "**It’s new.** MailCraft first came out in October 2026.",
       "**Your work or Outlook.com account may block sign-in or sending.** An employer may need to allow third-party apps in Microsoft 365, and MailCraft’s makers warn many newer Outlook.com accounts can receive mail but can’t send.",
       "**Focused Inbox, Quick Steps and Snooze are missing.** In the desktop app, Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
-      "**Quiet when closed, with limited phone coverage.** Reminders and new-mail alerts appear only while MailCraft is running (a setting keeps it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",
+      "**Quiet when closed, with limited phone coverage.** Reminders and new-mail alerts appear only while MailCraft is running (a setting keeps it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app. Android takes Microsoft accounts only.",
     ],
   },
   window: {
@@ -73,21 +73,21 @@ export const mailcraft: AppGuide = {
           app: "Saved browser mailbox on Mac (Desktop)",
           cells: [
             { status: "partial", text: "Local copy (32 MB limit)" },
-            "Existing browser users keep their browser mailbox and its mods as they are. After you save open drafts and quit the Mac edition, **Bring my mail** copies your saved browser mailbox (including saved drafts) into the Mac edition, up to 32 MB per mailbox; previous native copies stay switchable.",
+            "Existing browser users keep their browser mailbox and its mods as they are. After you save open drafts and quit the Mac edition, **Bring my mail** copies your saved browser mailbox (including saved drafts) into the Mac edition, up to 32 MB per mailbox. Previous native copies stay switchable.",
           ],
         },
         {
           app: ".pst file (in Agent-Native)",
           cells: [
             { status: "missing", text: "Import rejected our file" },
-            "MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. MailCraft can’t save a .pst back out.",
+            "MailCraft installed through Agent-Native rejected our sample .pst on a Mac, while its separate command-line tool imported mail in an earlier check. MailCraft can’t save a .pst back out.",
           ],
         },
         {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
             {
-              status: "verified",
+              status: "partial",
               text: "Per its makers",
               source: "https://github.com/storytold/mailcraft#readme",
             },
@@ -113,6 +113,11 @@ export const mailcraft: AppGuide = {
     "**Try MailCraft if you miss classic Outlook’s layout.** For a live inbox on Linux, try MailCraft’s own desktop app. The browser version you get here opens sample messages and local files. We haven’t checked a live account.\n\n**Stay with Outlook if you depend on Quick Steps, room booking, Outlook add-ins or an iPhone app**, or if your employer won’t approve another mail app.",
   feedback:
     "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nWe also tried a synthetic two-message .pst in MailCraft 0.19.0 installed through Agent-Native on a Mac. We didn’t try a real Outlook export. Apart from speed and archive imports, our information about MailCraft’s desktop app comes from its documentation. Descriptions of the Mac edition’s build and browser-mailbox copy (including saved drafts and keeping the existing browser mailbox) come from Agent-Native Desktop’s source (public Desktop 0.2.2286), not live account tests, and all MailCraft screenshots and clips show synthetic sample mail. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
+  method: [
+    [
+      "In a separate test on Linux with 100,000 made-up messages, MailCraft’s desktop app opened the folder, sorted and found mail in half a second or less each.",
+    ],
+  ],
   original: "outlook",
   notes: {
     "all-inboxes":
@@ -137,7 +142,7 @@ export const mailcraft: AppGuide = {
       "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms.",
     encrypted:
       "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet.",
-    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft installed through Agent-Native rejected our sample .pst on a Mac, while its separate command-line tool imported mail in an earlier check.",
     m365: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The browser edition can’t.",
     "outlook-com":
       "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive.",
@@ -149,7 +154,7 @@ export const mailcraft: AppGuide = {
   questions: [
     [
       "Is MailCraft really free?",
-      "**Yes, the app is free for everyone, under public MIT and Apache 2.0 code you can use or change.** MailCraft for Business adds paid deployment, support and features; you still pay for your mailbox if you pay today.",
+      "**Yes, the app is free for everyone, under public MIT and Apache 2.0 code you can use or change.** MailCraft for Business adds paid deployment, support and features. You still pay for your mailbox if you pay today.",
       "MailCraft’s license",
       "https://github.com/UCSLabs/mailcraft#license",
     ],
@@ -167,7 +172,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Is there a MailCraft app for my phone?",
-      "**Only for Android, and only with Microsoft accounts.** On iPhone or with Gmail, keep using the mail app you have; read and deleted messages should still match through the shared mailbox.",
+      "**Only for Android, and only with Microsoft accounts.** On iPhone or with Gmail, keep using the mail app you have. Read and deleted messages should still match through the shared mailbox.",
       "MailCraft on Google Play",
       "https://play.google.com/store/apps/details?id=work.mailcraft.android",
     ],
@@ -179,7 +184,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Do Outlook add-ins work in MailCraft?",
-      "**No.** If your company relies on an add-in, such as a button for reporting suspicious mail, that alone may keep you on Outlook; one IT manager cited it as a reason not to switch.",
+      "**No.** If your company relies on an add-in, such as a button for reporting suspicious mail, that alone may keep you on Outlook. One IT manager cited it as a reason not to switch.",
       "Their request to MailCraft",
       "https://github.com/UCSLabs/mailcraft/issues/2269",
     ],
@@ -241,7 +246,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I open an old Outlook archive in MailCraft?",
-      body: "**Keep Outlook for your archive.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. Agent-Native doesn’t install that tool. MailCraft says it can’t open .ost files or save a new .pst.",
+      body: "**Keep Outlook for your archive.** MailCraft installed through Agent-Native rejected our sample .pst on a Mac, while its separate command-line tool imported mail in an earlier check. Agent-Native doesn’t install that tool. MailCraft says it can’t open .ost files or save a new .pst.",
       images: [
         {
           label: "MailCraft",
@@ -264,7 +269,7 @@ export const mailcraft: AppGuide = {
         },
         {
           text: [
-            "We could fill in the meeting details and add attendees without signing in. We closed the draft without sending it. MailCraft says it asks before sending updates or cancellations.",
+            "You can fill in meeting details and add attendees in a local draft, though we didn’t send a live invite. MailCraft says it asks before sending updates or cancellations.",
           ],
         },
         {

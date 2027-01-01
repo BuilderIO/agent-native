@@ -7,13 +7,13 @@ export const outlookAlternatives: AlternativesGuide = {
     {
       text: "Outlook picture: we removed email addresses and avatars from the sample inbox.",
     },
-    { text: "MailCraft picture: the Import window rejected our test .pst." },
+    { text: "MailCraft picture: the Import window rejected our sample .pst." },
   ],
   lead: "Combining several inboxes is easier than moving the **meeting routines and archives** you’ve built up in Outlook.",
   quickTake:
     "Keep **Outlook** for meetings and Quick Steps.\nUse **Thunderbird** for multiple accounts.\nTry **MailCraft** for a familiar layout once IT approves access and you’ve tested sending.",
   overview:
-    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version in Agent-Native rejected our test .pst archive.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version you install here rejected our sample .pst archive.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -134,7 +134,7 @@ export const outlookAlternatives: AlternativesGuide = {
     },
     mailcraft: {
       intro:
-        "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods. On a Mac, Get builds the Mac edition.\n\nTo connect your own mailbox, download the desktop app from MailCraft and check it yourself; we haven’t tested a real account in the Mac edition.",
+        "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods. On a Mac, the installer builds the Mac edition.\n\nTo connect your own mailbox, download the desktop app from MailCraft and check it yourself. We haven’t tested a real account in the Mac edition.",
       slides: [
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
@@ -144,7 +144,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
           alt: "MailCraft’s import window with choices for where an old Outlook file’s contents go",
-          caption: "The Import window rejected our synthetic .pst file.",
+          caption: "The Import window rejected our sample .pst file.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -163,7 +163,7 @@ export const outlookAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It’s new.** MailCraft first came out in October 2026.",
-          "**Keep your original Outlook archive.** MailCraft 0.19.0 in Agent-Native rejected our test .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+          "**Keep your original Outlook archive.** The version of MailCraft you install here rejected our sample .pst on a Mac, though its separate command-line tool imported mail in an earlier check.",
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
           "**Some Outlook.com accounts leave outgoing mail stuck in the Outbox.** MailCraft’s makers warn of this.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
@@ -211,7 +211,7 @@ export const outlookAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does MailCraft work away from your desk?",
-            a: "**Not as well as Outlook.** There’s an Android app for Microsoft accounts only and nothing for iPhone, where you’d use the built-in Mail app; on a computer, meeting alerts appear only while MailCraft runs (a setting keeps it running in the background), so keep phone calendar alerts on if you can’t miss a meeting.",
+            a: "**Not as well as Outlook.** There’s an Android app for Microsoft accounts only and nothing for iPhone, where you’d use the built-in Mail app. On a computer, meeting alerts appear only while MailCraft runs (a setting keeps it running in the background), so keep phone calendar alerts on if you can’t miss a meeting.",
             sources: [
               [
                 "MailCraft on Google Play",
@@ -266,7 +266,7 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+        "MailCraft installed through Agent-Native rejected our sample .pst on a Mac, while its separate command-line tool imported mail in an earlier check.",
     },
     body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {

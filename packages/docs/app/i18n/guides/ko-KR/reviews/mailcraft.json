@@ -13,8 +13,8 @@
       "t": "이메일과 캘린더를 위한 무료 Microsoft Outlook 대안"
     },
     "rev:mailcraft:reason": {
-      "h": "27c5e2c559e2",
-      "t": "MailCraft는 클래식 Outlook의 3단 레이아웃에 빠른 로컬 검색, 받은편지함 규칙, 캘린더 보기를 더했습니다. Agent-Native가 설치하는 버전은 테스트용 .pst 보관 파일을 거부했습니다. **회사에서 로그인을 막을 수 있습니다.** 실제 업무 계정에서 로그인, 보내기, 회의 초대는 아직 확인되지 않았습니다."
+      "h": "baef8c3fe87f",
+      "t": "MailCraft는 클래식 Outlook의 3단 레이아웃에 빠른 로컬 검색, 받은편지함 규칙, 캘린더 보기를 더했습니다. 여기서 설치하는 버전은 샘플 .pst 보관 파일을 거부했습니다. **회사에서 로그인을 막을 수 있습니다.** 실제 업무 계정에서 로그인, 보내기, 회의 초대는 아직 확인되지 않았습니다."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -61,16 +61,16 @@
       "t": "**익숙한 고전 Outlook 워크스페이스입니다.** 폴더, 메시지 목록, 읽기 창이 나란히 있고 리본을 한 행으로 줄일 수 있으며 Calendar, Contacts, Tasks가 같은 창에 있습니다."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "49c6470d8aa1",
-      "t": "**빠른 로컬 검색.** MailCraft 데스크톱 앱은 Linux에서 가상의 메시지 10만 개를 1초 안에 정렬하고 검색했습니다."
+      "h": "ecf8d560aae6",
+      "t": "**빠른 로컬 검색.** Linux에서 MailCraft 데스크톱 앱은 큰 로컬 폴더를 1초 만에 정렬하고 검색했습니다."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Microsoft 365 직장 계정을 위한 회의 스케줄링.** 데스크톱 앱은 동료의 빈 시간을 확인하고, Teams 링크가 있는 초대를 보내고, 답장을 추적하고, 다른 시간을 제안하지만 회의실은 예약할 수 없습니다."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "eecec752a817",
-      "t": "**Mac 밖에서는 Get이 실시간 메일이 없는 브라우저 받은편지함을 엽니다.** Mac에서는 Mac 앱을 빌드하지만, 해당 앱에서 실시간 계정은 테스트하지 않았습니다."
+      "h": "1e09217f0240",
+      "t": "**Mac 밖에서는 여기서 설치하는 버전이 실시간 메일이 없는 브라우저 받은편지함을 엽니다.** Mac에서는 Mac 앱을 빌드하지만, 해당 앱에서 실시간 계정은 테스트하지 않았습니다."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "c8847e4ad9b6",
@@ -141,7 +141,7 @@
       "t": "로컬 복사본(32 MB 제한)"
     },
     "rev:mailcraft:compat.table.row[1].c[1]": {
-      "h": "c233e53c4f40",
+      "h": "48ffaa6a2d0d",
       "t": "기존 브라우저 사용자들은 브라우저 사서함과 그 모드를 그대로 유지합니다. 열린 초안을 저장하고 Mac 에디션을 종료한 뒤 **Bring my mail**이 사서함당 최대 32 MB까지 저장된 브라우저 사서함(저장된 초안 포함)을 Mac 에디션으로 복사합니다. 이전 네이티브 복사본은 전환할 수 있는 상태로 남습니다."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
@@ -149,8 +149,8 @@
       "t": "가져오기가 파일을 거부함"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "e4b60d20bd3f",
-      "t": "Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. MailCraft는 .pst로 다시 저장할 수 없습니다."
+      "h": "c051611ed376",
+      "t": "Agent-Native를 통해 설치한 MailCraft는 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다. MailCraft는 .pst로 다시 저장할 수 없습니다."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "오래된 Outlook 보관함을 MailCraft에서 열 수 있나요?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "97e63d7d0440",
-      "t": "**보관 파일에는 Outlook을 계속 사용하세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. Agent-Native는 그 도구를 설치하지 않습니다. MailCraft는 .ost 파일을 열거나 새 .pst를 저장할 수 없다고 설명합니다."
+      "h": "afb3778a50bc",
+      "t": "**보관 파일에는 Outlook을 계속 사용하세요.** Agent-Native를 통해 설치한 MailCraft는 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다. Agent-Native는 그 도구를 설치하지 않습니다. MailCraft는 .ost 파일을 열거나 새 .pst를 저장할 수 없다고 설명합니다."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -181,8 +181,8 @@
       "t": "**초대와 Teams 링크에는 Microsoft 365 직장 계정을 사용하세요.** MailCraft에 따르면 데스크톱 앱은 동료 일정이 비어 있는지 확인하고 답장을 추적할 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3ab64d87151d",
-      "t": "로그인하지 않고도 회의 세부 정보를 입력하고 참석자를 추가할 수 있었다. 초안은 보내지 않고 닫았다. MailCraft는 업데이트나 취소를 보내기 전에 확인을 요청한다고 설명한다."
+      "h": "fd1b671be470",
+      "t": "로컬 초안에서 회의 세부 정보를 입력하고 참석자를 추가할 수 있지만, 실제 초대는 보내지 않았습니다. MailCraft는 업데이트나 취소를 보내기 전에 확인을 요청한다고 설명합니다."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -193,7 +193,7 @@
       "t": "MailCraft는 정말 무료인가요?"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "0eaa32169dd4",
+      "h": "679d2819bee8",
       "t": "**네, 앱은 누구나 무료로 사용할 수 있으며, 공개된 MIT 및 Apache 2.0 코드로 제공되어 자유롭게 사용하거나 수정할 수 있습니다.** MailCraft for Business는 유료 배포, 지원, 기능을 추가로 제공합니다. 지금 메일함 요금을 내고 있다면 해당 요금은 계속 내야 합니다."
     },
     "rev:mailcraft:qa[0][2]": {
@@ -229,7 +229,7 @@
       "t": "휴대폰용 MailCraft 앱이 있나요?"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "e993e775728d",
+      "h": "5d565c0ca277",
       "t": "**Android에서만 가능하며 Microsoft 계정만 지원합니다.** iPhone을 사용하거나 Gmail 계정이 있다면 현재 사용하는 메일 앱을 계속 이용하세요. 공유 메일함을 통해 읽음 상태와 삭제한 메시지는 두 앱에 동일하게 표시됩니다."
     },
     "rev:mailcraft:qa[3][2]": {
@@ -253,7 +253,7 @@
       "t": "MailCraft에서 Outlook 추가 기능을 사용할 수 있나요?"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "594c84663a4b",
+      "h": "37ba201f94cf",
       "t": "**아니요.** 회사에서 의심스러운 메일 신고 버튼 같은 추가 기능에 의존한다면 그 기능만으로도 Outlook을 계속 써야 할 수 있습니다. 한 IT 관리자는 이를 전환하지 않는 이유로 들었습니다."
     },
     "rev:mailcraft:qa[5][2]": {
@@ -397,8 +397,8 @@
       "t": "Mac용 Outlook은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다."
     },
     "rev:mailcraft:note:pst": {
-      "h": "4025631b3002",
-      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
+      "h": "70902f0e1d04",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. Agent-Native를 통해 설치한 MailCraft는 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -465,8 +465,12 @@
       "t": "접힌 리본"
     },
     "rev:mailcraft:v.bad[4]": {
-      "h": "6663c1cbe7c0",
-      "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없고 Android는 Microsoft 계정만 지원합니다."
+      "h": "8bf2c6e7e9e5",
+      "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없습니다. Android는 Microsoft 계정만 지원합니다."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "가상의 메시지 100,000개로 Linux에서 진행한 별도 테스트에서는 MailCraft 데스크톱 앱이 폴더 열기, 정렬, 메일 검색을 각각 0.5초 이하로 처리했습니다."
     }
   }
 }

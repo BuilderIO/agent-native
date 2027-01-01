@@ -213,7 +213,7 @@
       "t": "Posso cortar o acesso dele ao meu Gmail depois?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
+      "h": "b686e5b1210c",
       "t": "Sim. Abra sua Conta do Google, encontre o aplicativo em apps vinculados e remova o acesso para impedir que ele leia seus e-mails. Peça também a exclusão dos dados armazenados, conforme descrito na política de privacidade."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
@@ -473,8 +473,8 @@
       "t": "Thunderbird com uma pasta Orders inventada. Order já está no Quick Filter e 24 mensagens estão selecionadas. Tag 1 Important deixa as linhas selecionadas vermelhas, e então Remove All Tags limpa todas as marcas da seleção e restaura as linhas azuis."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
+      "h": "8fd1db98330d",
+      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada, sem mensagens reais."
     },
     "orig:gmail:win.alt": {
       "h": "83f46bae0478",
