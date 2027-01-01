@@ -35,7 +35,7 @@ const zhCN = {
       "wispr-flow":
         "在我们的 Linux 测试中，Hex 在光标处粘贴、去除了填充词，并持续离线工作。Handy 是简单的离线听写，OpenWhispr 则增加了清理和翻译。无论您选择哪款应用，都请在每个应用中说同一个名字和同一句话，并检查写出的名字，包括您已加入词表的名字。",
       "openai-skydive":
-        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
+        "在 Mac 上，Freefall 免费且最接近 Skydive。Opensky、DeskDive 和 LocalDive 还需要多检查。无论试哪个，都先从小任务开始，打开文件确认对了再说。",
       tldraw:
         "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":
@@ -5014,7 +5014,7 @@ const zhCN = {
     gradeLabel:
       "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
     soloGrade:
-      "这 {{total}} 个小型示例文件不计入评分。在我们最初的测试中，一项“色相/饱和度”调整曾把绿色区域变成了灰色。在 Agent-Native Desktop 0.2.2541 中绿色已经恢复，不过左侧颜色仍有差异。",
+      "这 {{total}} 个小型示例文件不计入评分。色相和饱和度的改动在 Photoshop 里看起来仍可能不同。",
     soloHandoff:
       "全部 26 个 PhotoCraft 保存的 PSD 都在 Photoshop 中完整保留图层重新打开。由于唯一的编辑只是添加一个空图层，这些结果不包含对蒙版、文字或滤镜的修改。",
     handoff: "两款 Mac 应用的对比",
@@ -5063,7 +5063,7 @@ const zhCN = {
     switchOr: "{{a}} 或 {{b}}",
     switchBring: "迁移内容",
     switchLead:
-      "**部分 PSD 设计在其他编辑器中会丢失纹理、光泽或阴影。**PhotoCraft 和 Compositor 都无法完全还原所有 Photoshop 效果。",
+      "**先检查阴影、纹理和光泽。** PhotoCraft 和 Compositor 都无法完全还原 Photoshop 的所有效果。",
     switchRowTemplates: "Photoshop 模板",
     switchLookedRight: "{{total}} 个中有 {{passed}} 个显示正常",
     switchRowLayer: "移动或隐藏其中一个图层",
@@ -5073,10 +5073,10 @@ const zhCN = {
     switchOpenedSmall: "打开了我们的小型测试文件",
     switchDidntOpen: "未能打开",
     switchNoteWebSamples:
-      "**在 PhotoCraft 网页版（0.24.6）中，22 个小型 PSD 示例里有 12 个与 Photoshop 颜色完全一致。**另有 5 个在每个颜色通道的差异不超过 8 个色阶（22 个中有 17 个在此范围内），不包含 3 个 32-bit 文件和 1 个裁切不同的文件；这些示例与模板分开测试。 ",
+      "**大多数颜色都一致或接近。** 我们的几个小型示例文件看起来明显不同，所以对任何错不起的颜色，都请仔细检查。 ",
     switchNoteResultsLink: "查看结果",
     switchNoteBackInPs:
-      "**文件在 PhotoCraft 中显示不同，回到 Photoshop 后仍可能完全正常。**全部 23 个 8 位示例在回到 Photoshop 后都与原图完全一致。我们在网页版中只添加了一个空图层，全部 26 个文件重新打开后都保留了该图层，以及相同的尺寸、色深和图层类型。 ",
+      "**文件在 PhotoCraft 里看起来不同，回到 Photoshop 后仍可能完全正常。** 发回去之前，请在那边检查你自己的修改。 ",
     switchNoteBackInPsLink: "回到 Photoshop 中的文件",
     photoshopVerdict:
       "**如果你看重熟悉的图层和快捷键，请选择 PhotoCraft。** 你可以把带图层的 PSD 发回给对方修改，但请先在 Photoshop 中检查一遍。\n\n如果你更喜欢更简洁的工作区，且通常只需交付最终成品图，可在 Mac 上选择 Compositor 进行快速编辑。需要滤镜和脚本时，请选择 GIMP。\n\n当客户要求 PSD 的每个部分都保持可编辑，或者团队依赖插件、动作或可复用的智能对象样机时，请继续使用 Photoshop。",

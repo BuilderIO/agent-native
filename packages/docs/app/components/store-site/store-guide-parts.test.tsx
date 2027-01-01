@@ -157,7 +157,7 @@ it.each([
         'figcaption a[href="https://openclaw.ai/"]',
       ),
     ).toHaveLength(2);
-    expect(view.container.textContent).toContain("No AI model ran.");
+    expect(view.container.textContent).toContain("without any AI");
   },
 );
 

@@ -35,7 +35,7 @@ const koKR = {
       "wispr-flow":
         "Linux 테스트에서 Hex는 커서 위치에 붙여넣고 군더더기 단어를 제거했으며 오프라인에서도 계속 작동했습니다. Handy는 단순한 오프라인 음성 입력이고 OpenWhispr은 정리와 번역을 더합니다. 어떤 앱을 선택하든 각 앱에서 같은 이름과 같은 문장을 말하고, 어휘에 추가한 이름을 포함해 작성된 이름을 확인하세요.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
+        "Mac에서는 Freefall이 무료로 Skydive에 가장 가까워요. Opensky, DeskDive, LocalDive는 더 확인이 필요해요. 어느 것을 써 보든 작은 것부터 시작하고 파일을 열어 제대로 됐는지 확인하세요.",
       tldraw:
         "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
       "google-docs":
@@ -5248,7 +5248,7 @@ const koKR = {
     gradeLabel:
       "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
     soloGrade:
-      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 원래 테스트에서는 Hue/Saturation 조정이 초록색 영역을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서는 초록색이 돌아왔지만 왼쪽 색상은 여전히 달랐습니다.",
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 색조와 채도 변경은 Photoshop에서도 여전히 다르게 보일 수 있습니다.",
     soloHandoff:
       "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
     handoff: "두 Mac 앱 비교",
@@ -5298,7 +5298,7 @@ const koKR = {
     switchOr: "{{a}} 또는 {{b}}",
     switchBring: "가져오는 항목",
     switchLead:
-      "**일부 PSD 디자인은 다른 편집기에서 질감, 광택 또는 음영이 사라집니다.** PhotoCraft와 Compositor 모두 Photoshop의 모든 효과를 완벽히 일치시키지는 못합니다.",
+      "**먼저 그림자, 질감, 광택을 확인하세요.** PhotoCraft도 Compositor도 Photoshop의 모든 효과를 재현하지는 못합니다.",
     switchRowTemplates: "Photoshop 템플릿",
     switchLookedRight: "{{total}}개 중 {{passed}}개가 정상적으로 보임",
     switchRowLayer: "템플릿에서 레이어 하나 이동 또는 숨기기",
@@ -5308,10 +5308,10 @@ const koKR = {
     switchOpenedSmall: "작은 테스트 파일 열기 성공",
     switchDidntOpen: "열리지 않음",
     switchNoteWebSamples:
-      "**PhotoCraft 웹 버전(0.24.6)에서는 작은 PSD 샘플 22개 중 12개가 Photoshop 색상과 정확히 일치했습니다.** 32-bit 파일 3개와 자르기 영역이 다른 파일 1개를 제외하면, 5개 파일이 추가로 색상 채널당 8단계 이내에 들어왔습니다(22개 중 17개가 해당 범위 내). 이 샘플들은 템플릿과는 별개입니다. ",
+      "**대부분의 색상은 일치하거나 비슷합니다.** 작은 샘플 파일 중 몇 개는 뚜렷이 다르게 보였으니, 틀리면 안 되는 색상은 꼭 확인하세요. ",
     switchNoteResultsLink: "결과",
     switchNoteBackInPs:
-      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 정상적으로 보일 수 있습니다.** 8비트 샘플 23개 모두 Photoshop에서 다시 열었을 때 원본과 정확히 일치했습니다. 웹 버전에서는 빈 레이어 하나만 추가했습니다. 26개 파일 모두 해당 레이어와 동일한 크기, 색 심도, 레이어 유형을 유지한 채 다시 열렸습니다. ",
+      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 제대로 보일 수 있습니다.** 파일을 돌려보내기 전에 Photoshop에서 직접 편집 결과를 확인하세요. ",
     switchNoteBackInPsLink: "Photoshop에서 다시 연 파일",
     photoshopVerdict:
       "**익숙한 레이어와 단축키를 원한다면 PhotoCraft를 선택하세요.** 수정을 위해 레이어가 포함된 PSD를 다시 보낼 수 있지만, 먼저 Photoshop에서 확인하세요.\n\n더 단순한 작업 공간을 선호하고 주로 완성된 이미지를 전달한다면 Mac에서 빠른 편집용으로 Compositor를 선택하세요. 필터와 스크립팅에는 GIMP가 적합합니다.\n\n클라이언트가 PSD의 모든 요소를 편집 가능한 상태로 유지해야 하거나 팀이 플러그인, 액션, 재사용 가능한 스마트 오브젝트 목업에 의존한다면 Photoshop을 유지하세요.",

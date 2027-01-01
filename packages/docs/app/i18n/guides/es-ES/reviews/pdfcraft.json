@@ -97,8 +97,8 @@
       "t": "Páginas de una guía de viaje en PdfCraft, con herramientas a la izquierda y una página seleccionada entre las miniaturas del centro"
     },
     "rev:pdfcraft:perf": {
-      "h": "bdac7b8a6e41",
-      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. En ONLYOFFICE borramos las otras 544 páginas por lotes para conservar 56. Tardamos más de un minuto.\n\nPrueba con un rango más pequeño si PdfCraft se queda bloqueado. En dos intentos distintos de extraer 201 páginas, su versión web no generó ningún archivo ni dio error. Esperamos 90 segundos la primera vez y cinco minutos la segunda."
+      "h": "fbfafdf96ba8",
+      "t": "**PdfCraft fue el más rápido al extraer y combinar páginas.** Acrobat tardó menos en reordenarlas. ONLYOFFICE no tiene una herramienta directa para extraer un rango, así que sacar un bloque de un PDF largo lleva mucho más tiempo.\n\nPrueba con un rango más pequeño si la edición web de PdfCraft se queda bloqueada. Extraer un par de cientos de páginas de una vez puede fallar sin avisar."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
@@ -587,10 +587,6 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "d58d21589023",
       "t": "Una palabra cambia en su lugar en PdfCraft."
-    },
-    "forms": {
-      "h": "baf2be633c1c",
-      "t": "PdfCraft web 0.23.2 Rellenar y firmar en un formulario ficticio WorkshopPermit.pdf donde escribir un nombre, una dirección, una fecha y una firma tecleada inventados en los cuatro campos del formulario rellena el formulario en blanco y deshacer borra cada campo de nuevo"
     },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
