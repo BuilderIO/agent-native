@@ -309,7 +309,7 @@ function EditSection({ study }: { study: EditStudy }) {
           <Highlights text={study.result} />
         </p>
         <TaskLink study={study} />
-        <p className={paragraph}>{study.advice}</p>
+        {study.advice && <p className={paragraph}>{study.advice}</p>}
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
           <a download href={original.download}>
             {original.action}
@@ -375,7 +375,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
-        {study.credit && (
+        {study.credit && study.credit.length > 0 && (
           <p className={"m-0 " + creditText}>
             <InlineText parts={study.credit} />
           </p>
