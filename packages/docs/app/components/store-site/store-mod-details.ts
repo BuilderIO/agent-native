@@ -65,6 +65,9 @@ type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
   captains: "https://github.com/SoulSniper-V2/captains",
   "j3-code": "https://github.com/jeremy-prt/j3-code",
+  foyer: "https://github.com/git-pi-e/t3-foyer",
+  "foyer-fleet": "https://github.com/git-pi-e/t3-foyer",
+  "foyer-activity": "https://github.com/git-pi-e/t3-foyer",
   "workspace-panel": "https://github.com/jeremy-prt/j3-code",
   "image-switcher": "https://github.com/jeremy-prt/j3-code",
   "appflowy-export-markdown":

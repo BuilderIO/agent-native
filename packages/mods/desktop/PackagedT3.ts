@@ -4,6 +4,12 @@ import browserElementPickerPatch from "../../../mods/t3/browser-element-picker/c
 import browserElementPickerGuide from "../../../mods/t3/browser-element-picker/README.md?raw";
 import captainsPatch from "../../../mods/t3/captains/changes.patch?raw";
 import captainsGuide from "../../../mods/t3/captains/README.md?raw";
+import foyerActivityPatch from "../../../mods/t3/foyer-activity/changes.patch?raw";
+import foyerActivityGuide from "../../../mods/t3/foyer-activity/README.md?raw";
+import foyerFleetPatch from "../../../mods/t3/foyer-fleet/changes.patch?raw";
+import foyerFleetGuide from "../../../mods/t3/foyer-fleet/README.md?raw";
+import foyerPatch from "../../../mods/t3/foyer/changes.patch?raw";
+import foyerGuide from "../../../mods/t3/foyer/README.md?raw";
 import imageSwitcherPatch from "../../../mods/t3/image-switcher/changes.patch?raw";
 import imageSwitcherGuide from "../../../mods/t3/image-switcher/README.md?raw";
 import j3CodePatch from "../../../mods/t3/j3-code/changes.patch?raw";
@@ -27,6 +33,9 @@ function payload(
     | "agent-inbox"
     | "last-project"
     | "j3-code"
+    | "foyer"
+    | "foyer-fleet"
+    | "foyer-activity"
     | "workspace-panel"
     | "image-switcher"
     | "captains"
@@ -67,6 +76,17 @@ export const lastProject = payload(
   lastProjectGuide,
 );
 export const j3Code = payload("j3-code", j3CodePatch, j3CodeGuide);
+export const foyer = payload("foyer", foyerPatch, foyerGuide);
+export const foyerFleet = payload(
+  "foyer-fleet",
+  foyerFleetPatch,
+  foyerFleetGuide,
+);
+export const foyerActivity = payload(
+  "foyer-activity",
+  foyerActivityPatch,
+  foyerActivityGuide,
+);
 export const workspacePanel = payload(
   "workspace-panel",
   workspacePanelPatch,
@@ -92,6 +112,9 @@ export const threadNotifications = payload(
 export const t3StarterMods = [
   lastProject,
   j3Code,
+  foyer,
+  foyerFleet,
+  foyerActivity,
   workspacePanel,
   imageSwitcher,
   captains,

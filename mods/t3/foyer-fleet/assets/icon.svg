@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Foyer Fleet">
+  <defs>
+    <clipPath id="fleet-tile">
+      <rect width="128" height="128" rx="30"/>
+    </clipPath>
+    <linearGradient id="fleet-bg" x1="16" y1="4" x2="112" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a3066"/>
+      <stop offset="0.52" stop-color="#161a3a"/>
+      <stop offset="1" stop-color="#0b0d20"/>
+    </linearGradient>
+    <radialGradient id="fleet-glow" cx="76" cy="64" r="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#6366f1" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0b0d20" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fleet-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.05" fill="#a5b4fc" fill-opacity="0.24"/>
+    </pattern>
+    <linearGradient id="fleet-hub" x1="36" y1="12" x2="92" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#435094"/>
+      <stop offset="1" stop-color="#283164"/>
+    </linearGradient>
+    <linearGradient id="fleet-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf0fc"/>
+    </linearGradient>
+    <linearGradient id="fleet-card-active" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e3f3ff"/>
+    </linearGradient>
+    <linearGradient id="fleet-card-dim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4682"/>
+      <stop offset="1" stop-color="#262e5b"/>
+    </linearGradient>
+    <linearGradient id="fleet-wire" x1="64" y1="29" x2="64" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.55" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="fleet-rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#a5b4fc" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fleet-tile)">
+    <rect width="128" height="128" fill="url(#fleet-bg)"/>
+    <rect width="128" height="128" fill="url(#fleet-dots)"/>
+    <rect width="128" height="128" fill="url(#fleet-glow)"/>
+
+    <!-- Orthogonal spatial connector wires -->
+    <g fill="none" stroke="url(#fleet-wire)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 29v7.5"/>
+      <path d="M64 36.5H40a4 4 0 0 0-4 4v3.5"/>
+      <path d="M64 36.5h24a4 4 0 0 1 4 4v10.5"/>
+      <path d="M36 74v10"/>
+      <path d="M92 84v10" stroke-opacity="0.78"/>
+    </g>
+
+    <!-- Top machine hub node -->
+    <rect x="35" y="14.5" width="58" height="17" rx="8.5" fill="#060815" fill-opacity="0.55"/>
+    <rect x="35" y="12" width="58" height="17" rx="8.5" fill="url(#fleet-hub)" stroke="#bae6fd" stroke-opacity="0.68" stroke-width="1.6"/>
+    <circle cx="46" cy="20.5" r="3.9" fill="#34d399"/>
+    <rect x="54" y="18.2" width="28" height="4.6" rx="2.3" fill="#ffffff" fill-opacity="0.95"/>
+
+    <!-- Card 1: Upper-Left (Amber Approval) -->
+    <rect x="13" y="46.5" width="46" height="31" rx="7.5" fill="#050712" fill-opacity="0.54"/>
+    <rect x="13" y="43.5" width="46" height="31" rx="7.5" fill="url(#fleet-card)"/>
+    <circle cx="22.8" cy="53" r="4.4" fill="#f59e0b"/>
+    <rect x="30.5" y="50.5" width="22" height="5" rx="2.5" fill="#1e293b"/>
+    <rect x="19" y="62.5" width="32" height="4.5" rx="2.25" fill="#94a3b8" fill-opacity="0.7"/>
+
+    <!-- Card 2: Mid-Right Active Hero (Electric Blue Running) -->
+    <rect x="67" y="52" width="50" height="37" rx="10" fill="#38bdf8" fill-opacity="0.26"/>
+    <rect x="69" y="53.5" width="46" height="34" rx="8" fill="#050712" fill-opacity="0.58"/>
+    <rect x="69" y="50.5" width="46" height="34" rx="8" fill="url(#fleet-card-active)" stroke="#38bdf8" stroke-width="2.2"/>
+    <circle cx="79" cy="60.5" r="6.8" fill="#3b82f6" fill-opacity="0.22"/>
+    <circle cx="79" cy="60.5" r="4.3" fill="#2563eb"/>
+    <rect x="86.5" y="58" width="22" height="5" rx="2.5" fill="#172554"/>
+    <rect x="75" y="72" width="34" height="5.2" rx="2.6" fill="#dbeafe"/>
+    <rect x="75" y="72" width="23" height="5.2" rx="2.6" fill="#2563eb"/>
+
+    <!-- Card 3: Lower-Left (Emerald Done) -->
+    <rect x="13" y="87" width="46" height="30" rx="7.5" fill="#050712" fill-opacity="0.52"/>
+    <rect x="13" y="84" width="46" height="30" rx="7.5" fill="url(#fleet-card)"/>
+    <circle cx="22.8" cy="93.5" r="4.6" fill="#10b981"/>
+    <path d="M20.6 93.6l1.5 1.5 3-3.1" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30.5" y="91" width="22" height="5" rx="2.5" fill="#1e293b"/>
+    <rect x="19" y="103" width="28" height="4.4" rx="2.2" fill="#94a3b8" fill-opacity="0.7"/>
+
+    <!-- Card 4: Lower-Right Secondary Spatial Card (Coral Alert) -->
+    <rect x="69" y="96.5" width="46" height="20.5" rx="6.8" fill="#050712" fill-opacity="0.45"/>
+    <rect x="69" y="94" width="46" height="20.5" rx="6.8" fill="url(#fleet-card-dim)" stroke="#a5b4fc" stroke-opacity="0.56" stroke-width="1.5"/>
+    <circle cx="78.8" cy="104.25" r="3.9" fill="#fb7185"/>
+    <rect x="86.5" y="102" width="22" height="4.6" rx="2.3" fill="#eef2ff" fill-opacity="0.86"/>
+
+    <!-- Wire junction pins -->
+    <circle cx="64" cy="29" r="2.4" fill="#bae6fd"/>
+    <circle cx="36" cy="43.5" r="2.6" fill="#7dd3fc"/>
+    <circle cx="92" cy="50.5" r="2.8" fill="#38bdf8"/>
+    <circle cx="36" cy="84" r="2.6" fill="#60a5fa"/>
+    <circle cx="92" cy="94" r="2.4" fill="#a5b4fc"/>
+  </g>
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="url(#fleet-rim)" stroke-width="2"/>
+</svg>

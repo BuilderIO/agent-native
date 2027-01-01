@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "foyer-fleet",
+  "app": "t3",
+  "title": "Foyer Fleet",
+  "description": "Open Fleet beside the sidebar search box. Drag cards to group related chats, switch to Live to see active threads, or click a title to open the chat.",
+  "summary": "Arrange chats on a canvas and open the one that needs you.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Arrange chats on a canvas and open the one that needs you.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/AppSidebarLayout.tsx",
+        "includes": "import { FleetHost } from \"./fleet/Fleet\";"
+      },
+      {
+        "file": "apps/web/src/components/CommandPalette.tsx",
+        "includes": "import { openFleet } from \"./fleet/Fleet\";"
+      },
+      {
+        "file": "apps/web/src/components/chat/ThreadVisitWatermark.tsx",
+        "includes": "import { FleetInUse } from \"../fleet/visits\";"
+      }
+    ]
+  }
+}

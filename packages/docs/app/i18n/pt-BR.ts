@@ -254,6 +254,27 @@ const ptBR = {
         alt: "Retratos em pixel art dos capitães acima dos tópicos no T3 Code.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Veja o que precisa de atenção",
+        workflow:
+          "Na página inicial, responda a perguntas, confira falhas e retome conversas. Escolha cartões e fundo em Customize Foyer. Inclui Fleet e Atividade ao vivo.",
+        alt: "Página inicial com caixa de entrada e conversas recentes",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Organize conversas em um quadro",
+        workflow:
+          "Abra Fleet ao lado da busca. Arraste cartões para agrupá-los, filtre com Live ou clique no título para abrir a conversa.",
+        alt: "Seis cartões de conversa ligados a um computador",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Acompanhe os arquivos que o agente lê e altera",
+        workflow:
+          "Clique no ícone de pulso na conversa. Em Touched, selecione um arquivo para ver o histórico. Ative Follow em Files para acompanhar o agente pelas pastas.",
+        alt: "Três arquivos editados ao lado da conversa",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "Dê ao T3 Code um espaço compacto com visual de vidro",
@@ -861,6 +882,9 @@ const ptBR = {
       "thread-notifications": "Notificações por conversa",
       "thread-compaction": "Modo de compactação de conversas",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Atividade ao vivo",
       "j3-code": "J3 Code",
       "workspace-panel": "Painel do espaço de trabalho",
       "image-switcher": "Seletor de imagens",
@@ -1096,6 +1120,9 @@ const ptBR = {
         "Escolha quanto histórico manter em cada conversa do T3 Code. Inicie cada ciclo com uma nota curta.",
       captains:
         "Mantenha agentes e tópicos no topo da barra lateral. Por @be_arsh.",
+      foyer: "Veja o que precisa de atenção",
+      "foyer-fleet": "Organize conversas em um quadro",
+      "foyer-activity": "Acompanhe os arquivos que o agente lê e altera",
       "j3-code":
         "Conversas compactas em uma linha por padrão, visual de vidro, skills primeiro no menu / e arquivamento de conversas concluídas com confirmação. Inclui Painel do espaço de trabalho e Seletor de imagens.",
       "workspace-panel":

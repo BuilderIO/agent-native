@@ -253,6 +253,27 @@ const enUS = {
         alt: "Pixel portraits of captains above their threads in T3 Code.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "See what needs your attention",
+        workflow:
+          "Open Home to answer questions, check failed runs and resume recent chats. Customize Foyer lets you choose the cards and wallpaper. Fleet and Live Activity are included.",
+        alt: "Foyer home with an inbox and recent chats",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Arrange chats on a canvas",
+        workflow:
+          "Open Fleet beside Search. Drag related cards together, filter by Live or click a title to open the chat.",
+        alt: "Six chat cards connected to one machine",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Follow the files your agent reads and changes",
+        workflow:
+          "Click the pulse icon in a chat. Choose Touched, then click a file to see its history. Turn on Follow in Files to track the agent across folders.",
+        alt: "Three edited files beside a chat",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "Give T3 Code a compact glass-like workspace",
@@ -861,6 +882,9 @@ const enUS = {
       "thread-notifications": "Thread Notifications",
       "thread-compaction": "Thread Compaction Mode",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Live Activity",
       "j3-code": "J3 Code",
       "workspace-panel": "Workspace Panel",
       "image-switcher": "Image Switcher",
@@ -1094,6 +1118,10 @@ const enUS = {
         "Control how much history each thread keeps. Start each loop with a short handoff note.",
       captains:
         "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+      foyer: "See what needs your attention when you start a new chat.",
+      "foyer-fleet":
+        "Arrange chats on a canvas and open the one that needs you.",
+      "foyer-activity": "Follow the files your agent reads and changes.",
       "j3-code":
         "Fit more chats in the sidebar, group workspace details and jump between images.",
       "workspace-panel":

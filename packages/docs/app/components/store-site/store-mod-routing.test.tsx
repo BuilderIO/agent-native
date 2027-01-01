@@ -83,6 +83,14 @@ async function openMod(id: string) {
   };
 }
 
+it("credits the original Foyer film on the bundle page", async () => {
+  await openMod("foyer");
+  const link = screen.getByRole("link", { name: /Foyer video by @_spacepi/ });
+  expect(link.getAttribute("href")).toBe(
+    "https://x.com/_spacepi/status/2138711609396941103",
+  );
+});
+
 it.each(["j3-code", "workspace-panel", "image-switcher"])(
   "credits the original video on the %s listing",
   async (id) => {

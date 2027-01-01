@@ -79,6 +79,9 @@ hello.ts · view-screen · navigate
 HTTP · MCP · A2A
 iframe / MCP App
 isAvailable · execute
+Foyer
+Foyer Fleet
+Foyer · @_spacepi
 J3 Code
 J3 Code · @worlz_
 JWT

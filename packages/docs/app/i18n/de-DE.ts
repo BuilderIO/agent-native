@@ -254,6 +254,27 @@ const deDE = {
         alt: "Pixelporträts der Captains über ihren Threads in T3 Code.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Offene Fragen im Blick behalten",
+        workflow:
+          "Auf der Startseite kannst du Fragen beantworten, Fehler prüfen und Chats fortsetzen. In Customize Foyer wählst du Karten und Hintergrund. Fleet und Live-Aktivität sind enthalten.",
+        alt: "Startseite mit Posteingang und letzten Chats",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Chats auf einer Fläche anordnen",
+        workflow:
+          "Öffne Fleet neben der Suche. Ziehe Karten zusammen, filtere mit Live oder klicke auf einen Titel, um den Chat zu öffnen.",
+        alt: "Sechs Chatkarten an einem Rechner",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Verfolgen, welche Dateien der Agent liest und ändert",
+        workflow:
+          "Klicke im Chat auf das Pulssymbol. Wähle unter Touched eine Datei für den Verlauf. Follow unter Files folgt dem Agenten durch die Ordner.",
+        alt: "Drei bearbeitete Dateien neben dem Chat",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "Gib T3 Code einen kompakten Arbeitsbereich im Glas-Look",
@@ -862,6 +883,9 @@ const deDE = {
       "thread-notifications": "Thread-Benachrichtigungen",
       "thread-compaction": "Komprimierungsmodus für Threads",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Live-Aktivität",
       "j3-code": "J3 Code",
       "workspace-panel": "Arbeitsbereich-Panel",
       "image-switcher": "Bildwechsler",
@@ -1096,6 +1120,9 @@ const deDE = {
         "Lege den Verlauf für jeden T3 Code-Thread fest. Starte jede Schleife mit einer kurzen Notiz.",
       captains:
         "Agenten und ihre Threads bleiben oben in der Seitenleiste. Von @be_arsh.",
+      foyer: "Offene Fragen im Blick behalten",
+      "foyer-fleet": "Chats auf einer Fläche anordnen",
+      "foyer-activity": "Verfolgen, welche Dateien der Agent liest und ändert",
       "j3-code":
         "Standardmäßig einzeilige Chats, Arbeitsbereich im Glas-Look, Skills zuerst im /-Menü und Archivieren erledigter Chats nach Bestätigung. Enthält Arbeitsbereich-Panel und Bildwechsler.",
       "workspace-panel":

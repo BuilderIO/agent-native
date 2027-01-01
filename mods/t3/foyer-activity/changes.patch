@@ -1,0 +1,3989 @@
+diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
+index 470f4cd7..e44521b4 100644
+--- a/apps/web/src/components/ChatView.tsx
++++ b/apps/web/src/components/ChatView.tsx
+@@ -364,6 +364,11 @@ import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
+ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
+ import { resolveScrollToEndClearance } from "./composerFooterLayout";
+ import { ChatHeader } from "./chat/ChatHeader";
++import {
++  LiveActivityPanel,
++  liveActivityShortcutLabel,
++  useLiveActivityControl,
++} from "./liveActivity/LiveActivityPanel";
+ import { useSideChat } from "./chat/useSideChat";
+ import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
+ import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
+@@ -3867,6 +3872,15 @@ export default function ChatView(props: ChatViewProps) {
+     runShellCommand: runSideChatShellCommandStable,
+   };
+ 
++  const [chatRowElement, setChatRowElement] = useState<HTMLDivElement | null>(null);
++  const showLiveActivityControl = isServerThread && !embedded;
++  const liveActivity = useLiveActivityControl({
++    enabled: showLiveActivityControl,
++    containerElement: chatRowElement,
++  });
++  const liveActivityShortcut = liveActivityShortcutLabel();
++  const toggleLiveActivityStable = useStableCallback(liveActivity.toggle);
++
+   if (!activeThread) {
+     return embedded ? null : <NoActiveThreadState />;
+   }
+@@ -3930,6 +3944,9 @@ export default function ChatView(props: ChatViewProps) {
+     />
+   ) : null;
+   const panelToggleControlProps = {
++    activityOpen: liveActivity.shown,
++    activityShortcutLabel: liveActivityShortcut,
++    onToggleActivity: toggleLiveActivityStable,
+     terminalAvailable: activeProject !== null,
+     terminalOpen: terminalUiState.terminalOpen,
+     terminalShortcutLabel: shortcutLabelForCommand(keybindings, "terminal.toggle"),
+@@ -3951,10 +3968,16 @@ export default function ChatView(props: ChatViewProps) {
+   const panelToggleControls = (
+     <PanelLayoutControls
+       {...panelToggleControlProps}
++      showActivityControl={showLiveActivityControl && !inlineRightPanelOwnsTitleBar}
+       showThreadPanelControl={!inlineRightPanelOwnsTitleBar}
+     />
+   );
+-  const threadPanelHeaderControl = <ThreadPanelHeaderControl {...panelToggleControlProps} />;
++  const threadPanelHeaderControl = (
++    <ThreadPanelHeaderControl
++      {...panelToggleControlProps}
++      showActivityControl={showLiveActivityControl}
++    />
++  );
+   const panelLayoutControls = (
+     <WorkspaceTitlebarControls
+       showMaximizeControl={!shouldUsePlanSidebarSheet}
+@@ -4026,7 +4049,10 @@ export default function ChatView(props: ChatViewProps) {
+             {isElectron && rightPanelControlsAtRoot ? (
+               <span
+                 aria-hidden
+-                className="pointer-events-none fixed top-[var(--workspace-controls-top)] right-[var(--workspace-controls-right)] h-[var(--workspace-topbar-height)] w-28 [-webkit-app-region:no-drag]"
++                className={cn(
++                  "pointer-events-none fixed top-[var(--workspace-controls-top)] right-[var(--workspace-controls-right)] h-[var(--workspace-topbar-height)] [-webkit-app-region:no-drag]",
++                  showLiveActivityControl ? "w-36" : "w-28",
++                )}
+               />
+             ) : null}
+             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
+@@ -4045,6 +4071,7 @@ export default function ChatView(props: ChatViewProps) {
+               parentThreadLink={headerParentThreadLink}
+               onOpenThread={onOpenRelatedThreadStable}
+               rightPanelOpen={inlineRightPanelOwnsTitleBar}
++              hasActivityControl={showLiveActivityControl}
+               // A pop-out is pinned to its thread, so its project is a label there.
+               {...(poppedOut ? {} : { onNewThreadInProject: handleNewThreadInActiveProjectStable })}
+               {...(activeDraftLogicalProjectKey
+@@ -4055,7 +4082,7 @@ export default function ChatView(props: ChatViewProps) {
+           </header>
+         )}
+ 
+-        <div className="relative flex min-h-0 min-w-0 flex-1">
++        <div ref={setChatRowElement} className="relative flex min-h-0 min-w-0 flex-1">
+           <ThreadFindCanvas
+             findOptions={{
+               skills: timelineSkills,
+@@ -4683,6 +4710,16 @@ export default function ChatView(props: ChatViewProps) {
+               </>
+             )}
+           </ThreadFindCanvas>
++          {showLiveActivityControl && activeThreadRef ? (
++            <LiveActivityPanel
++              threadRef={activeThreadRef}
++              projectRoot={activeProject?.workspaceRoot ?? ""}
++              shown={liveActivity.shown}
++              narrow={liveActivity.narrow}
++              onClose={liveActivity.close}
++              onLeave={liveActivity.leaveOverlay}
++            />
++          ) : null}
+         </div>
+ 
+         {embedded ? null : (
+diff --git a/apps/web/src/components/chat/ChatHeader.tsx b/apps/web/src/components/chat/ChatHeader.tsx
+index c1f1adfd..659ba73c 100644
+--- a/apps/web/src/components/chat/ChatHeader.tsx
++++ b/apps/web/src/components/chat/ChatHeader.tsx
+@@ -64,6 +64,7 @@ interface ChatHeaderProps {
+   parentThreadLink: { threadId: ThreadId; title: string } | null;
+   onOpenThread: (threadId: ThreadId) => void;
+   rightPanelOpen: boolean;
++  hasActivityControl?: boolean;
+   /** Omitted where the project is a plain label: a thread pop-out starts no threads. */
+   onNewThreadInProject?: (() => void) | undefined;
+   onOpenProjectSettings?: (() => void) | undefined;
+@@ -90,6 +91,7 @@ export const ChatHeader = memo(function ChatHeader({
+   parentThreadLink,
+   onOpenThread,
+   rightPanelOpen,
++  hasActivityControl = false,
+   onNewThreadInProject,
+   onOpenProjectSettings,
+   onFindInThread,
+@@ -290,7 +292,13 @@ export const ChatHeader = memo(function ChatHeader({
+       ref={breadcrumbContainerRef}
+       className={cn(
+         "flex min-w-0 flex-1 items-center gap-2 sm:gap-3",
+-        rightPanelOpen ? "pr-10" : "pr-24",
++        rightPanelOpen
++          ? hasActivityControl
++            ? "pr-20"
++            : "pr-10"
++          : hasActivityControl
++            ? "pr-32"
++            : "pr-24",
+       )}
+       onContextMenu={handleHeaderContextMenu}
+     >
+diff --git a/apps/web/src/components/chat/PanelLayoutControls.tsx b/apps/web/src/components/chat/PanelLayoutControls.tsx
+index 75c51d6a..35823ef3 100644
+--- a/apps/web/src/components/chat/PanelLayoutControls.tsx
++++ b/apps/web/src/components/chat/PanelLayoutControls.tsx
+@@ -1,4 +1,5 @@
+ import {
++  ActivityIcon,
+   PanelBottomIcon,
+   PanelRightIcon,
+   SquareMenuIcon,
+@@ -23,9 +24,12 @@ import { preloadThreadTerminalDrawer } from "../PersistentThreadTerminals";
+ const THREAD_PANEL_HEADER_INSET_PX = 12;
+ 
+ export interface PanelLayoutControlsProps {
++  showActivityControl?: boolean;
+   showThreadPanelControl?: boolean;
+   showTerminalControl?: boolean;
+   showRightPanelControl?: boolean;
++  activityOpen?: boolean;
++  activityShortcutLabel?: string | null;
+   terminalAvailable: boolean;
+   terminalOpen: boolean;
+   terminalShortcutLabel: string | null;
+@@ -37,15 +41,19 @@ export interface PanelLayoutControlsProps {
+   rightPanelOpen: boolean;
+   rightPanelShortcutLabel: string | null;
+   rightPanelUnavailableLabel?: string;
++  onToggleActivity?: () => void;
+   onToggleTerminal: () => void;
+   onToggleThreadPanel: () => void;
+   onToggleRightPanel: () => void;
+ }
+ 
+ export const PanelLayoutControls = memo(function PanelLayoutControls({
++  showActivityControl = false,
+   showThreadPanelControl = true,
+   showTerminalControl = true,
+   showRightPanelControl = true,
++  activityOpen = false,
++  activityShortcutLabel = null,
+   terminalAvailable,
+   terminalOpen,
+   terminalShortcutLabel,
+@@ -57,6 +65,7 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
+   rightPanelOpen,
+   rightPanelShortcutLabel,
+   rightPanelUnavailableLabel,
++  onToggleActivity,
+   onToggleTerminal,
+   onToggleThreadPanel,
+   onToggleRightPanel,
+@@ -99,6 +108,29 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
+       className="flex h-full shrink-0 items-center gap-1 [-webkit-app-region:no-drag]"
+       data-panel-layout-controls
+     >
++      {showActivityControl && onToggleActivity ? (
++        <SharedTooltipTrigger
++          render={<span className="flex shrink-0" data-live-activity-toggle />}
++          label={
++            activityShortcutLabel
++              ? gt`Toggle live activity (${{ shortcut: activityShortcutLabel }})`
++              : gt`Toggle live activity`
++          }
++          side="bottom"
++        >
++          <Toggle
++            className="shrink-0 [-webkit-app-region:no-drag]"
++            pressed={activityOpen}
++            onPressedChange={onToggleActivity}
++            aria-label={gt`Toggle live activity`}
++            aria-expanded={activityOpen}
++            variant="ghost"
++            size="sm"
++          >
++            <ActivityIcon className="size-4" />
++          </Toggle>
++        </SharedTooltipTrigger>
++      ) : null}
+       {showThreadPanelControl ? threadPanelControl : null}
+       {showTerminalControl ? (
+         <SharedTooltipTrigger
+@@ -218,7 +250,12 @@ export function ThreadPanelHeaderControl(props: PanelLayoutControlsProps) {
+       )}
+       data-workspace-titlebar-controls
+     >
+-      <PanelLayoutControls {...props} showTerminalControl={false} showRightPanelControl={false} />
++      <PanelLayoutControls
++        {...props}
++        showActivityControl={props.showActivityControl ?? false}
++        showTerminalControl={false}
++        showRightPanelControl={false}
++      />
+     </div>
+   );
+ }
+diff --git a/apps/web/src/components/liveActivity/Folders.tsx b/apps/web/src/components/liveActivity/Folders.tsx
+new file mode 100644
+index 00000000..a69edac0
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/Folders.tsx
+@@ -0,0 +1,191 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import { part, plural, useGT } from "gt-react";
++import { useEffect, useRef, type ComponentProps } from "react";
++
++import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
++import { cn } from "~/lib/utils";
++
++import { below, isAbsolute, nameOf, parentOf, shortFolder, type FileAct } from "./activity";
++import { isWide, LATELY, type Place } from "./places";
++import { LiveTree } from "./Tree";
++
++type TreeProps = ComponentProps<typeof LiveTree>;
++
++const MOST_FOLDERS = 6;
++
++function sliceForFolder(
++  { acts, touched, live }: Pick<TreeProps, "acts" | "touched" | "live">,
++  folder: string | null,
++  inner: string,
++) {
++  const others = inner === "" ? [] : inner.split("\n");
++  const place = (path: string) =>
++    folder === null
++      ? isAbsolute(path)
++        ? null
++        : path
++      : others.some((other) => below(other, path) !== null)
++        ? null
++        : below(folder, path);
++
++  const ownActs = acts.flatMap((act) => {
++    const path = place(act.path);
++    return path === null ? [] : [{ ...act, path }];
++  });
++  const ownTouched = touched.flatMap(({ last, times }) => {
++    const path = place(last.path);
++    return path === null ? [] : [{ last: { ...last, path }, times }];
++  });
++  const ownLive = {
++    ...live,
++    lit: new Map(
++      [...live.lit].flatMap(([full, until]) => {
++        const path = place(full);
++        return path === null || path === "" ? [] : [[path, until] as const];
++      }),
++    ),
++    current: new Map(
++      [...live.current].flatMap(([full, act]) => {
++        const path = place(full);
++        return path === null || path === "" ? [] : [[path, { ...act, path }] as const];
++      }),
++    ),
++    latest: live.latest === null ? null : place(live.latest),
++  };
++  return { acts: ownActs, touched: ownTouched, live: ownLive };
++}
++
++function FolderSection({
++  folder,
++  inner = "",
++  titled,
++  first = false,
++  ...props
++}: TreeProps & {
++  readonly folder: string | null;
++  readonly inner?: string;
++  readonly titled: boolean;
++  readonly first?: boolean;
++}) {
++  const share = sliceForFolder(props, folder, inner);
++  const root = folder ?? props.root;
++  const { onFile, follow, live } = props;
++  const headingRef = useRef<HTMLHeadingElement>(null);
++  const arrived = follow && folder !== null && live.latest === `${folder}/` ? live.pulse : 0;
++  useEffect(() => {
++    if (arrived > 0) headingRef.current?.scrollIntoView({ block: "nearest" });
++  }, [arrived]);
++
++  const lit = folder !== null && live.lit.has(`${folder}/`);
++  const now = folder !== null && live.current.has(`${folder}/`);
++
++  return (
++    <section className={cn(!first && "mt-2.5 border-t border-border/70 pt-2.5")}>
++      {titled ? (
++        <SharedTooltipTrigger
++          render={
++            <h3
++              ref={headingRef}
++              data-live-activity-lit={lit ? "" : undefined}
++              data-live-activity-now={now ? "" : undefined}
++              className={cn(
++                "relative mb-1 flex items-baseline gap-1.5 overflow-hidden rounded-md px-1.5 py-0.5 text-xs font-medium text-foreground",
++                lit && !now && "bg-accent/55",
++                now && "bg-primary/10 shadow-[inset_3px_0_0_var(--primary)]",
++              )}
++            />
++          }
++          label={root}
++        >
++          <span className="shrink-0">{nameOf(root)}</span>
++          <span className="min-w-0 truncate text-[11px] font-normal text-muted-foreground">
++            {shortFolder(parentOf(root))}
++          </span>
++        </SharedTooltipTrigger>
++      ) : null}
++      <LiveTree
++        {...props}
++        {...share}
++        thread={folder === null ? props.thread : `${props.thread}\n${folder}`}
++        root={root}
++        onFile={folder === null ? onFile : (path) => onFile(`${folder}/${path}`)}
++      />
++    </section>
++  );
++}
++
++export function Folders({
++  steps,
++  outside,
++  placeOf,
++  ...props
++}: TreeProps & {
++  readonly steps: ReadonlyArray<FileAct>;
++  readonly outside: ReadonlyArray<string>;
++  readonly placeOf: (start: string) => Place | undefined;
++}) {
++  const gt = useGT();
++  const found = new Map(
++    outside.flatMap((start) => {
++      const place = placeOf(start);
++      return place?.home && (place.git || !isWide(place.home))
++        ? [[place.home, place.git] as const]
++        : [];
++    }),
++  );
++  const apart = [...found.keys()].filter(
++    (home) =>
++      ![...found].some(([other, git]) => below(other, home) !== null && (git || !found.get(home))),
++  );
++  const lately = new Map(
++    apart.map((home) => [home, steps.findLastIndex(({ path }) => below(home, path) !== null)]),
++  );
++  const latest = apart.toSorted((a, b) => lately.get(b)! - lately.get(a)!).slice(0, MOST_FOLDERS);
++  const shown = apart.filter((home) => latest.includes(home));
++  const idle =
++    shown.length > 0 &&
++    steps
++      .filter(({ act }) => act !== "git")
++      .slice(-LATELY)
++      .every(({ path }) => isAbsolute(path));
++
++  const projectFirst = !idle;
++  const project = (
++    <FolderSection
++      key="project"
++      {...props}
++      folder={null}
++      titled={shown.length > 0}
++      first={projectFirst}
++    />
++  );
++  const omittedCount = apart.length - shown.length;
++
++  return (
++    <>
++      {projectFirst ? project : null}
++      {shown.map((home, index) => (
++        <FolderSection
++          key={home}
++          {...props}
++          folder={home}
++          inner={apart.filter((other) => below(home, other) !== null).join("\n")}
++          titled
++          first={!projectFirst && index === 0}
++        />
++      ))}
++      {!projectFirst ? project : null}
++      {omittedCount > 0 ? (
++        <p className="px-2 pt-2 text-xs text-muted-foreground">
++          {gt`Files in ${plural(
++            { count: omittedCount },
++            {
++              one: part`${{ count: omittedCount }} more folder`,
++              other: part`${{ count: omittedCount }} more folders`,
++            },
++          )} are listed under Touched.`}
++        </p>
++      ) : null}
++    </>
++  );
++}
+diff --git a/apps/web/src/components/liveActivity/LiveActivityPanel.tsx b/apps/web/src/components/liveActivity/LiveActivityPanel.tsx
+new file mode 100644
+index 00000000..d7a33485
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/LiveActivityPanel.tsx
+@@ -0,0 +1,337 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++// Live Activity panel: follows real file reads, edits, and Git commands in the active chat.
++// Nothing runs or subscribes while the panel is closed.
++import type { ScopedThreadRef } from "@t3tools/contracts";
++import { useGT } from "gt-react";
++import { XIcon } from "lucide-react";
++import { useEffect, useId, useRef, useState } from "react";
++
++import { Button } from "~/components/ui/button";
++import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
++import { Switch } from "~/components/ui/switch";
++import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
++import { observeResize } from "~/lib/observeResize";
++import { useOwnerWindow } from "~/lib/ownerWindow";
++import { cn, isMacPlatform } from "~/lib/utils";
++
++import {
++  allSteps,
++  currentActs,
++  touchedFiles,
++  unexplained,
++  unnamedCommands,
++} from "./activity";
++import { Folders } from "./Folders";
++import { useFolder, useHelper, useOpenFile, useToolCalls, useWorktree } from "./host";
++import { useLive } from "./live";
++import { ActivityBoundary, ActivityEmpty } from "./parts";
++import { useWorkplaces } from "./places";
++import { setLiveActivityPanel, useLiveActivityPanel, type ActivityTab } from "./store";
++import { Earlier, Git, Log, Touched } from "./views";
++
++const NARROW_THRESHOLD_PX = 600;
++
++export function liveActivityShortcutLabel(): string {
++  return isMacPlatform(typeof navigator === "undefined" ? "" : navigator.platform)
++    ? "⌘⌥Y"
++    : "Ctrl+Alt+Y";
++}
++
++function isLiveActivityShortcut(event: KeyboardEvent): boolean {
++  const command = isMacPlatform(navigator.platform) ? event.metaKey : event.ctrlKey;
++  return (
++    command &&
++    event.altKey &&
++    !event.shiftKey &&
++    !event.getModifierState("AltGraph") &&
++    event.code === "KeyY"
++  );
++}
++
++/** Measures the chat row, handles Cmd/Ctrl+Alt+Y and narrow-overlay Escape, and returns panel control state. */
++export function useLiveActivityControl({
++  enabled,
++  containerElement,
++}: {
++  readonly enabled: boolean;
++  readonly containerElement: HTMLElement | null;
++}) {
++  const ownerWindow = useOwnerWindow();
++  const { open } = useLiveActivityPanel();
++  const [narrow, setNarrow] = useState<boolean | null>(null);
++  const [over, setOver] = useState(false);
++  const [wasNarrow, setWasNarrow] = useState<boolean | null>(null);
++
++  if (narrow !== null && wasNarrow !== narrow) {
++    setWasNarrow(narrow);
++    setOver(narrow && open);
++  }
++
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- measures chat row width via observeResize to switch between docked and overlay layout
++  useEffect(() => {
++    if (!enabled || !containerElement) return;
++    const measure = () => {
++      const width = containerElement.clientWidth;
++      if (width > 0) setNarrow(width < NARROW_THRESHOLD_PX);
++    };
++    measure();
++    return observeResize(containerElement, measure);
++  }, [enabled, containerElement]);
++
++  const isNarrow = narrow === true;
++  const shown = enabled && narrow !== null && (isNarrow ? over : open);
++
++  const close = () => {
++    setOver(false);
++    setLiveActivityPanel({ open: false });
++  };
++  const leaveOverlay = () => setOver(false);
++  const toggle = () => {
++    if (!enabled) return;
++    if (shown) close();
++    else if (isNarrow) setOver(true);
++    else setLiveActivityPanel({ open: true });
++  };
++
++  const toggleRef = useRef(toggle);
++  toggleRef.current = toggle;
++
++  useEffect(() => {
++    if (!enabled) return;
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.defaultPrevented || !isLiveActivityShortcut(event)) return;
++      event.preventDefault();
++      toggleRef.current();
++    };
++    ownerWindow.addEventListener("keydown", onKeyDown);
++    return () => ownerWindow.removeEventListener("keydown", onKeyDown);
++  }, [enabled, ownerWindow]);
++
++  const closeRef = useRef(close);
++  closeRef.current = close;
++
++  useEffect(() => {
++    if (!enabled || !isNarrow || !over) return;
++    const doc = ownerWindow.document;
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key !== "Escape" || event.defaultPrevented) return;
++      if (doc.querySelector('[data-slot$="popup"][data-open], [role="dialog"]')) return;
++      // Consume Escape so closing the narrow overlay does not interrupt a running agent.
++      event.preventDefault();
++      closeRef.current();
++    };
++    doc.addEventListener("keydown", onKeyDown);
++    return () => doc.removeEventListener("keydown", onKeyDown);
++  }, [enabled, isNarrow, over, ownerWindow]);
++
++  return {
++    shown,
++    narrow: isNarrow,
++    toggle,
++    close,
++    leaveOverlay,
++  };
++}
++
++function LiveActivityBody({
++  threadRef,
++  projectRoot,
++  onClose,
++  onLeave,
++}: {
++  readonly threadRef: ScopedThreadRef;
++  readonly projectRoot: string;
++  readonly onClose: () => void;
++  readonly onLeave: () => void;
++}) {
++  const gt = useGT();
++  const followId = useId();
++  const { tab, follow } = useLiveActivityPanel();
++  const root = useWorktree(threadRef) ?? projectRoot;
++  const { calls, running, folded, more } = useToolCalls(threadRef);
++  const helper = useHelper(threadRef);
++  const names = useFolder(threadRef.environmentId, root, "")
++    .data?.map(({ name }) => name)
++    .join("\n");
++  const reading = { helper, top: names === undefined ? null : new Set(names.split("\n")) };
++  const steps = allSteps(calls, root, reading);
++  const current = currentActs(calls, running, root, reading);
++  const acts = steps.filter(({ act }) => act !== "visit");
++  const {
++    outside,
++    placeOf,
++    changed: seen,
++    watchers,
++  } = useWorkplaces(threadRef.environmentId, root, steps, calls.length);
++  const changed = unexplained(acts, seen);
++  const touched = touchedFiles(acts);
++  const marked = touchedFiles([...acts, ...changed]);
++  const live = useLive([...changed, ...steps], current);
++  const unread = unnamedCommands(calls, acts);
++  const openFile = useOpenFile();
++  const [file, setFile] = useState<string | null>(null);
++
++  const onOpen = (path: string) => {
++    onLeave();
++    openFile(threadRef, path);
++  };
++  const onHistory = (path: string) => {
++    setFile(path);
++    setLiveActivityPanel({ tab: "log" });
++  };
++
++  const tabs: ReadonlyArray<{ readonly value: ActivityTab; readonly label: string }> = [
++    { value: "tree", label: gt`Files` },
++    { value: "touched", label: gt`Touched` },
++    { value: "log", label: gt`Log` },
++    { value: "git", label: gt`Git` },
++  ];
++
++  return (
++    <>
++      <header className="flex shrink-0 items-center gap-1.5">
++        <h2 className="flex-1 ps-1 text-sm font-semibold text-foreground">{gt`Activity`}</h2>
++        {tab === "tree" ? (
++          <SharedTooltipTrigger
++            render={<span className="flex items-center gap-1.5 text-xs text-muted-foreground" />}
++            label={gt`Opens folders to the file the agent is working on, then closes them automatically`}
++          >
++            <label htmlFor={followId} className="cursor-pointer select-none">
++              {gt`Follow`}
++            </label>
++            <Switch
++              id={followId}
++              size="sm"
++              checked={follow}
++              onCheckedChange={(checked) => setLiveActivityPanel({ follow: checked })}
++              aria-label={gt`Follow the agent`}
++            />
++          </SharedTooltipTrigger>
++        ) : null}
++        <SharedTooltipTrigger
++          render={
++            <Button
++              variant="ghost-muted"
++              size="icon-xs"
++              aria-label={gt`Close live activity`}
++              onClick={onClose}
++            />
++          }
++          label={gt`Close`}
++        >
++          <XIcon className="size-3.5" aria-hidden />
++        </SharedTooltipTrigger>
++      </header>
++
++      <div className="shrink-0">
++        <ToggleGroup
++          aria-label={gt`Activity views`}
++          variant="segmented"
++          value={[tab]}
++          onValueChange={(values) => {
++            const next = values.at(-1) as ActivityTab | undefined;
++            if (!next || next === tab) return;
++            setFile(null);
++            setLiveActivityPanel({ tab: next });
++          }}
++          className="w-full"
++        >
++          {tabs.map((option) => (
++            <ToggleGroupItem key={option.value} value={option.value} className="flex-1">
++              {option.label}
++            </ToggleGroupItem>
++          ))}
++        </ToggleGroup>
++      </div>
++
++      {watchers}
++
++      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
++        <ActivityBoundary
++          key={tab}
++          fallback={
++            <ActivityEmpty>
++              {gt`This view stopped working. Try switching to another tab.`}
++            </ActivityEmpty>
++          }
++        >
++          {root === "" ? (
++            <ActivityEmpty>{gt`No workspace folder is associated with this thread.`}</ActivityEmpty>
++          ) : tab === "tree" ? (
++            <Folders
++              thread={`${threadRef.environmentId}:${threadRef.threadId}`}
++              environmentId={threadRef.environmentId}
++              root={root}
++              steps={steps}
++              outside={outside}
++              placeOf={placeOf}
++              acts={acts}
++              unread={unread}
++              touched={marked}
++              live={live}
++              follow={follow}
++              onFile={onOpen}
++            />
++          ) : tab === "touched" ? (
++            <Touched files={touched} changed={changed} onOpen={onOpen} onHistory={onHistory} />
++          ) : tab === "log" ? (
++            <Log acts={acts} file={file} onClear={() => setFile(null)} onOpen={onOpen} />
++          ) : (
++            <Git acts={acts} onOpen={onOpen} />
++          )}
++        </ActivityBoundary>
++      </div>
++
++      <Earlier threadRef={threadRef} folded={folded} more={more} empty={acts.length === 0} />
++    </>
++  );
++}
++
++export function LiveActivityPanel({
++  threadRef,
++  projectRoot,
++  shown,
++  narrow,
++  onClose,
++  onLeave,
++}: {
++  readonly threadRef: ScopedThreadRef;
++  readonly projectRoot: string;
++  readonly shown: boolean;
++  readonly narrow: boolean;
++  readonly onClose: () => void;
++  readonly onLeave: () => void;
++}) {
++  const gt = useGT();
++  if (!shown) return null;
++
++  return (
++    <aside
++      data-live-activity-panel
++      data-live-activity-over={narrow ? "" : undefined}
++      aria-label={gt`Live activity`}
++      className={cn(
++        "flex flex-col gap-2.5 overflow-hidden border-border bg-popover text-popover-foreground",
++        narrow
++          ? "absolute top-2 right-2 bottom-36 z-40 w-[min(21rem,calc(100%-1rem))] rounded-xl border p-3 shadow-xl"
++          : "my-1 me-2 flex-none w-[clamp(17rem,28%,21rem)] rounded-xl border p-3",
++      )}
++    >
++      <ActivityBoundary
++        key={`${threadRef.environmentId}:${threadRef.threadId}`}
++        fallback={
++          <ActivityEmpty>
++            {gt`Live activity ran into an error. Reopen the panel to retry.`}
++          </ActivityEmpty>
++        }
++      >
++        <LiveActivityBody
++          threadRef={threadRef}
++          projectRoot={projectRoot}
++          onClose={onClose}
++          onLeave={onLeave}
++        />
++      </ActivityBoundary>
++    </aside>
++  );
++}
+diff --git a/apps/web/src/components/liveActivity/Tree.tsx b/apps/web/src/components/liveActivity/Tree.tsx
+new file mode 100644
+index 00000000..845160a6
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/Tree.tsx
+@@ -0,0 +1,309 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import type { EnvironmentId } from "@t3tools/contracts";
++import { part, plural, useGT } from "gt-react";
++import { ChevronDownIcon, ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
++import { useEffect, useRef, useState } from "react";
++
++import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
++import { cn } from "~/lib/utils";
++
++import {
++  foldersFirst,
++  foldersOf,
++  nameOf,
++  parentOf,
++  type Act,
++  type FileAct,
++  type Touch,
++} from "./activity";
++import { useFolder } from "./host";
++import type { Live } from "./live";
++import { ActivityEmpty, ActTag } from "./parts";
++import { keepFolders, openedFolders } from "./store";
++
++const MOST_ROWS = 400;
++
++interface TreeState {
++  readonly environmentId: EnvironmentId;
++  readonly root: string;
++  readonly live: Live;
++  readonly follow: boolean;
++  readonly last: ReadonlyMap<string, FileAct>;
++  readonly inside: ReadonlyMap<string, number>;
++  readonly changes: ReadonlyMap<string, number>;
++  readonly unread: number;
++  readonly isOpen: (folder: string) => boolean;
++  readonly toggle: (folder: string) => void;
++  readonly onFile: (path: string) => void;
++}
++
++const LISTED: ReadonlySet<Act> = new Set<Act>(["create", "write", "delete", "move"]);
++
++function TreeRow({
++  path,
++  folder,
++  open,
++  lit,
++  now,
++  reveal,
++  last,
++  count,
++  onToggle,
++  onFile,
++}: {
++  readonly path: string;
++  readonly folder: boolean;
++  readonly open: boolean;
++  readonly lit: boolean;
++  readonly now: FileAct | undefined;
++  readonly reveal: number;
++  readonly last: FileAct | undefined;
++  readonly count: number | undefined;
++  readonly onToggle: (folder: string) => void;
++  readonly onFile: (path: string) => void;
++}) {
++  const gt = useGT();
++  const row = useRef<HTMLButtonElement>(null);
++  useEffect(() => {
++    if (reveal > 0) row.current?.scrollIntoView({ block: "nearest" });
++  }, [reveal]);
++  const gone = last?.act === "delete" && lit;
++
++  return (
++    <button
++      ref={row}
++      type="button"
++      data-path={path}
++      data-live-activity-lit={lit ? "" : undefined}
++      data-live-activity-now={now ? "" : undefined}
++      data-live-activity-gone={gone ? "" : undefined}
++      aria-expanded={folder ? open : undefined}
++      disabled={gone}
++      onClick={() => (folder ? onToggle(path) : onFile(path))}
++      className={cn(
++        "group relative flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-md px-1.5 py-1 text-left text-xs text-foreground transition-colors duration-200 hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default disabled:opacity-65",
++        lit && !now && "bg-accent/55",
++        now && "bg-primary/10 shadow-[inset_3px_0_0_var(--primary)]",
++      )}
++    >
++      <span className="flex size-3.5 shrink-0 items-center justify-center text-muted-foreground">
++        {folder ? (
++          open ? (
++            <ChevronDownIcon className="size-3" aria-hidden />
++          ) : (
++            <ChevronRightIcon className="size-3" aria-hidden />
++          )
++        ) : null}
++      </span>
++      {folder ? (
++        <FolderIcon
++          className="size-3.5 shrink-0 text-muted-foreground"
++          data-live-activity-icon
++          aria-hidden
++        />
++      ) : (
++        <FileIcon
++          className="size-3.5 shrink-0 text-muted-foreground"
++          data-live-activity-icon
++          aria-hidden
++        />
++      )}
++      <span className={cn("min-w-0 flex-1 truncate", gone && "line-through")}>{nameOf(path)}</span>
++      {now ? <ActTag act={now} now /> : last ? <ActTag act={last} /> : null}
++      {count ? (
++        <SharedTooltipTrigger
++          render={
++            <small className="shrink-0 text-[11px] text-muted-foreground tabular-nums" />
++          }
++          label={gt`Files touched or changed in this folder`}
++        >
++          {count}
++        </SharedTooltipTrigger>
++      ) : null}
++    </button>
++  );
++}
++
++function Level({ tree, folder }: { readonly tree: TreeState; readonly folder: string }) {
++  const gt = useGT();
++  const listing = useFolder(tree.environmentId, tree.root, folder);
++  const { refresh } = listing;
++  const changes = tree.changes.get(folder) ?? 0;
++  const drawn = useRef(changes);
++  useEffect(() => {
++    if (drawn.current === changes) return;
++    drawn.current = changes;
++    refresh();
++  }, [changes, refresh]);
++
++  const caught = useRef(tree.unread);
++  useEffect(() => {
++    if (caught.current === tree.unread) return;
++    const timer = setTimeout(() => {
++      caught.current = tree.unread;
++      refresh();
++    }, 900);
++    return () => clearTimeout(timer);
++  }, [tree.unread, refresh]);
++
++  const entries = listing.data ?? [];
++  const names = new Set(entries.map(({ path }) => path));
++  const missing = [...tree.live.lit.keys()]
++    .filter(
++      (path) => folder === "" || (path.startsWith(`${folder}/`) && path.length > folder.length + 1),
++    )
++    .map((path) => {
++      const next = path.indexOf("/", folder === "" ? 0 : folder.length + 1);
++      return next < 0 ? path : path.slice(0, next);
++    })
++    .filter((path) => !names.has(path));
++
++  const coming = [
++    ...new Set(
++      missing.filter((path) =>
++        [...tree.live.current.values()].some(
++          (act) => `${act.path}/`.startsWith(`${path}/`) && act.act !== "delete",
++        ),
++      ),
++    ),
++  ];
++  const asked = missing.filter((path) => tree.last.get(path)?.act !== "delete").join("\n");
++  useEffect(() => {
++    if (asked !== "") refresh();
++  }, [asked, refresh]);
++
++  if (listing.error) return <ActivityEmpty>{listing.error}</ActivityEmpty>;
++  if (!listing.data) {
++    return (
++      <ActivityEmpty>
++        {listing.loading ? gt`Loading...` : gt`Cannot list this folder.`}
++      </ActivityEmpty>
++    );
++  }
++  const deleted = missing.filter((path) => tree.last.get(path)?.act === "delete");
++  const rows = [
++    ...entries.filter(({ name }) => name !== ".git"),
++    ...deleted.map((path) => ({ path, name: nameOf(path), folder: false })),
++    ...coming.map((path) => ({
++      path,
++      name: nameOf(path),
++      folder: !tree.live.current.has(path),
++    })),
++  ].sort(foldersFirst);
++  if (rows.length === 0) return <ActivityEmpty>{gt`This folder is empty.`}</ActivityEmpty>;
++
++  const shown =
++    rows.length <= MOST_ROWS
++      ? rows
++      : rows.filter(
++          ({ path }, index) => index < MOST_ROWS || tree.last.has(path) || tree.inside.has(path),
++        );
++  const hiddenCount = rows.length - shown.length;
++  return (
++    <ul className={cn("flex flex-col gap-0.5", folder !== "" && "ms-3 border-s border-border/60 ps-1.5")}>
++      {shown.map(({ path, folder: isFolder }) => {
++        const open = isFolder && names.has(path) && tree.isOpen(path);
++        const noted = isFolder ? `${path}/` : path;
++        return (
++          <li key={path}>
++            <TreeRow
++              path={path}
++              folder={isFolder}
++              open={open}
++              lit={tree.live.lit.has(noted)}
++              now={tree.live.current.get(noted)}
++              reveal={tree.follow && tree.live.latest === noted ? tree.live.pulse : 0}
++              last={tree.last.get(noted)}
++              count={isFolder && !open ? tree.inside.get(path) : undefined}
++              onToggle={tree.toggle}
++              onFile={tree.onFile}
++            />
++            {open ? <Level tree={tree} folder={path} /> : null}
++          </li>
++        );
++      })}
++      {hiddenCount > 0 ? (
++        <li>
++          <ActivityEmpty>
++            {gt`${plural(
++              { count: hiddenCount },
++              {
++                one: part`${{ shown: hiddenCount.toLocaleString() }} more item in this folder.`,
++                other: part`${{ shown: hiddenCount.toLocaleString() }} more items in this folder.`,
++              },
++            )}`}
++          </ActivityEmpty>
++        </li>
++      ) : null}
++    </ul>
++  );
++}
++
++export function LiveTree({
++  thread,
++  environmentId,
++  root,
++  acts,
++  unread,
++  touched,
++  live,
++  follow,
++  onFile,
++}: {
++  readonly thread: string;
++  readonly environmentId: EnvironmentId;
++  readonly unread: number;
++  readonly root: string;
++  readonly acts: ReadonlyArray<FileAct>;
++  readonly touched: ReadonlyArray<Touch>;
++  readonly live: Live;
++  readonly follow: boolean;
++  readonly onFile: (path: string) => void;
++}) {
++  const [mine, setMine] = useState(() => openedFolders(thread));
++  useEffect(() => keepFolders(thread, mine), [thread, mine]);
++  const [shut, setShut] = useState<ReadonlySet<string>>(() => new Set());
++  const followed = new Set(follow ? [...live.lit.keys()].flatMap(foldersOf) : []);
++  const isOpen = (folder: string) => mine.has(folder) || (followed.has(folder) && !shut.has(folder));
++
++  const toggle = (folder: string) => {
++    const open = isOpen(folder);
++    const isFollowed = followed.has(folder);
++    const change = (add: boolean) => (current: ReadonlySet<string>) => {
++      const next = new Set(current);
++      if (add) next.add(folder);
++      else next.delete(folder);
++      return next;
++    };
++    setMine(change(!open));
++    setShut(change(open && isFollowed));
++  };
++
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears manual shut overrides once the agent leaves those folders
++  useEffect(() => {
++    setShut((current) => {
++      if (current.size === 0) return current;
++      const still = [...current].filter((folder) => followed.has(folder));
++      return still.length === current.size ? current : new Set(still);
++    });
++  }, [follow, live.lit]);
++
++  const last = new Map(touched.map((file) => [file.last.path, file.last]));
++  const inside = new Map<string, number>();
++  for (const file of touched) {
++    for (const folder of foldersOf(file.last.path)) {
++      inside.set(folder, (inside.get(folder) ?? 0) + 1);
++    }
++  }
++  const changes = new Map<string, number>();
++  for (const { act, path } of acts) {
++    if (LISTED.has(act)) changes.set(parentOf(path), (changes.get(parentOf(path)) ?? 0) + 1);
++  }
++
++  return (
++    <Level
++      folder=""
++      tree={{ environmentId, root, live, follow, last, inside, changes, unread, isOpen, toggle, onFile }}
++    />
++  );
++}
+diff --git a/apps/web/src/components/liveActivity/activity.test.ts b/apps/web/src/components/liveActivity/activity.test.ts
+new file mode 100644
+index 00000000..c7430e6f
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/activity.test.ts
+@@ -0,0 +1,300 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import { describe, expect, it } from "vite-plus/test";
++
++import {
++  actsOf,
++  allActs,
++  allSteps,
++  currentActs,
++  foldersInside,
++  foldersOf,
++  foldersOutside,
++  newActs,
++  ownChange,
++  placeIn,
++  touchedFiles,
++  unexplained,
++  within,
++  type ToolCall,
++} from "./activity";
++
++const ROOT = "/work/app";
++const call = (fields: Partial<ToolCall>): ToolCall => ({
++  id: "call",
++  run: "run",
++  at: 1,
++  command: null,
++  files: [],
++  ...fields,
++});
++const short = (acts: ReturnType<typeof actsOf>) =>
++  acts.map(({ act, path, label, guessed }) => `${label || act}${guessed ? "?" : ""} ${path || "."}`);
++const run = (command: string) => short(actsOf(call({ command }), ROOT));
++const change = (...files: ToolCall["files"]) => short(actsOf(call({ files }), ROOT));
++
++describe("liveActivity parser", () => {
++  it("tracks shell reads and mutations as guessed", () => {
++    expect(run("cat src/a.ts src/b.ts")).toEqual(["read? src/a.ts", "read? src/b.ts"]);
++    expect(run("head -n 20 a.txt")).toEqual(["read? a.txt"]);
++    expect(run("sed -n '1,200p' src/a.ts")).toEqual(["read? src/a.ts"]);
++    expect(run("sed -i 's/a/b/' a.txt")).toEqual(["edit? a.txt"]);
++    expect(run("touch new.txt")).toEqual(["write? new.txt"]);
++    expect(run("mkdir -p a/b")).toEqual(["create? a/b"]);
++    expect(run("rm -rf old")).toEqual(["delete? old"]);
++    expect(run("mv a.txt b.txt")).toEqual(["delete? a.txt", "move? b.txt"]);
++    expect(run("cp a.txt b.txt")).toEqual(["read? a.txt", "write? b.txt"]);
++    expect(run("echo hello > notes/a.txt")).toEqual(["write? notes/a.txt"]);
++    expect(run("printf 'a; b' >> a.txt")).toEqual(["write? a.txt"]);
++    expect(run(`/bin/zsh -lc "cat 'my file.txt'"`)).toEqual(["read? my file.txt"]);
++    expect(run(`cat ${ROOT}/a.txt`)).toEqual(["read? a.txt"]);
++    expect(run("tail -20 a.txt")).toEqual(["read? a.txt"]);
++    expect(run("head -c100 a.txt")).toEqual(["read? a.txt"]);
++    expect(run("cat a.txt 2>/dev/null")).toEqual(["read? a.txt"]);
++    expect(run("mv src/a.ts src/lib/")).toEqual(["delete? src/a.ts", "move? src/lib/a.ts"]);
++    expect(run("rm -rf dist # clean old build")).toEqual(["delete? dist"]);
++  });
++
++  it("drops ambiguous move/copy destinations", () => {
++    expect(run("mv src/a.ts src/lib")).toEqual(["delete? src/a.ts"]);
++    expect(run("cp a.txt docs")).toEqual(["read? a.txt"]);
++  });
++
++  it("handles Windows paths", () => {
++    const windows = (command: string) => short(actsOf(call({ command }), "C:\\work\\app"));
++    expect(windows("Get-Content src\\core\\a.ts")).toEqual(["read? src/core/a.ts"]);
++    expect(windows('Remove-Item -Path "C:\\work\\app\\my file.ts"')).toEqual([
++      "delete? my file.ts",
++    ]);
++    expect(windows("type a.txt")).toEqual(["read? a.txt"]);
++  });
++
++  it("only trusts absolute paths after an unknown cd until back in root", () => {
++    const commands = [
++      "cat a.txt",
++      "cd packages/web; npm test",
++      "cat a.txt",
++      "git status",
++      `cat ${ROOT}/b.txt`,
++      `git -C ${ROOT}/web log`,
++      `cd ${ROOT} && npm test`,
++      "cat c.txt",
++    ];
++    const calls = commands.map((command, index) => call({ id: `call-${index}`, command }));
++    expect(short(allActs(calls, ROOT))).toEqual([
++      "read? a.txt",
++      "git status? .",
++      "read? b.txt",
++      "git log web",
++      "read? c.txt",
++    ]);
++  });
++
++  it("omits ambiguous shell constructs", () => {
++    for (const command of [
++      "cat a.txt || rm b.txt",
++      "cat a.txt 2>/dev/null || true",
++      "cat a.txt && rm b.txt &",
++      "if test -f a.txt; then cat a.txt; else rm b.txt; fi",
++      'for file in a b; do cat "$file.txt"; done',
++      "case $1 in a) cat a.txt ;; (b) rm b.txt ;; esac",
++      "tidy() { rm b.txt; }",
++      'echo "$(cd web && cat a.txt)"',
++      "echo $((3 > 2))",
++      "[[ a > b.txt ]]",
++      "node - <<'EOF'\nx && rm b.txt\ncat a.txt\nEOF",
++      "cat $FILE",
++      'cat "${FILE:-a.txt}"',
++      "cat `which node`",
++      'cat "$HOME/a.txt"',
++      "cat *.txt",
++      "rm -i a.txt",
++      "echo a 2> b.txt",
++      "head -n a.txt",
++      "sed 's/a/b/' a.txt",
++      "sed -n 's/a/b/w c.txt' a.txt",
++      "mv a b c",
++      "cat 'a.txt",
++      "bash script.sh",
++      "docker run app bash -c 'cat a.txt'",
++      "cat a.txt; (rm b.txt",
++      "rg needle src",
++      "ls src/a.ts",
++      "node build.mjs",
++      "type node",
++      "",
++      `cat ${"a".repeat(20_000)}`,
++    ]) {
++      expect(run(command), command.slice(0, 40)).toEqual([]);
++    }
++  });
++
++  it("tracks chained commands, subshells, and folder visits", () => {
++    expect(run("cat a.txt && rm b.txt")).toEqual(["read? a.txt", "delete? b.txt"]);
++    expect(run("cd web && cat a.txt && git add . && git commit -m 'x && y'")).toEqual([
++      "read? web/a.txt",
++      "git add web",
++      "git commit web",
++    ]);
++    expect(run("cd /work/two && git status && cat src/a.ts")).toEqual([
++      "git status /work/two",
++      "read? /work/two/src/a.ts",
++    ]);
++    expect(run(`cd /work/two && cd ${ROOT}/web && cat a.txt`)).toEqual(["read? web/a.txt"]);
++    expect(run("git log @{u}..HEAD")).toEqual(["git log ."]);
++    expect(run("git fetch && git stash pop stash@{0}")).toEqual(["git fetch .", "git stash ."]);
++    expect(run("{ cat a.txt && rm b.txt; }")).toEqual(["read? a.txt", "delete? b.txt"]);
++    expect(run("(cd web && cat a.txt); cat b.txt")).toEqual(["read? web/a.txt", "read? b.txt"]);
++    expect(run("cat < a.txt > b.txt 2> c.txt")).toEqual(["read? a.txt", "write? b.txt"]);
++    expect(run("cat > a.py <<'PY'\nrm('b.txt')\nPY\ncat c.txt")).toEqual([
++      "write? a.py",
++      "read? c.txt",
++    ]);
++    expect(run("for d in a b; do cd $d; done; cat a.txt")).toEqual([]);
++    expect(run("for d in a b; do ls $d; done > a.txt; cat b.txt")).toEqual([
++      "write? a.txt",
++      "read? b.txt",
++    ]);
++    const script =
++      'cd "/work/lab.x1" || exit 1\ncd runs/one; ls analysis; cat analysis/a.py|head -36; jq -r \'.out[:9]\' ../two/b.json; date -u';
++    const steps = allSteps(
++      [call({ command: `/bin/zsh -lc "${script.replace(/["\\$`]/g, "\\$&")}"`, shell: "fresh" })],
++      ROOT,
++    );
++    expect(short(steps)).toEqual([
++      "visit /work/lab.x1/",
++      "visit /work/lab.x1/runs/one/",
++      "read? /work/lab.x1/runs/one/analysis/a.py",
++      "read? /work/lab.x1/runs/two/b.json",
++    ]);
++    expect(foldersOutside(steps)).toEqual(["/work/lab.x1", "/work/lab.x1/runs/one"]);
++    expect(run("cd web || { echo no; exit 1; }; cat a.txt")).toEqual(["read? web/a.txt"]);
++    expect(run("cd web || cd docs; cat a.txt")).toEqual([]);
++  });
++
++  it("expands script-assigned variables and supports search/jq commands", () => {
++    expect(run('D=/work/two; cat "$D/a.txt" ${D}/b.txt')).toEqual([
++      "read? /work/two/a.txt",
++      "read? /work/two/b.txt",
++    ]);
++    expect(run("export W=web && cd $W && cat a.txt")).toEqual(["read? web/a.txt"]);
++    expect(run("D=web node x.mjs; cat $D/a.txt")).toEqual([]);
++    expect(run("grep -n 'a b' src/a.ts src")).toEqual(["read? src/a.ts"]);
++    expect(run("rg -A 3 -e one -g '*.ts' src/a.ts lib/b.ts")).toEqual([
++      "read? src/a.ts",
++      "read? lib/b.ts",
++    ]);
++    expect(run("jq --arg a b '.x' a.json")).toEqual(["read? a.json"]);
++    expect(run("sed -i '' 's/a/b/' a.txt b.txt")).toEqual(["edit? a.txt", "edit? b.txt"]);
++  });
++
++  it("handles fresh vs kept shells and current running steps", () => {
++    const line = (shell: "fresh" | "kept", ...commands: string[]) =>
++      commands.map((command, index) => call({ id: `${shell}-${index}`, command, shell }));
++    const lines = ["cd web && ls", "cat a.txt", "cd /work/two && ls", "cat b.txt"];
++    expect(short(allActs(line("fresh", ...lines), ROOT))).toEqual(["read? a.txt", "read? b.txt"]);
++    expect(short(allActs(line("kept", ...lines), ROOT))).toEqual(["read? web/a.txt"]);
++    expect(
++      short(
++        allActs(
++          line("kept", "cat a.txt", `cat ${ROOT}/b.txt`, "cd /work/two && cat c.txt"),
++          ROOT,
++          { helper: true },
++        ),
++      ),
++    ).toEqual(["read? b.txt", "read? /work/two/c.txt"]);
++
++    const past = [call({ id: "a", command: "cd web && ls", shell: "kept" })];
++    const now = (running: ToolCall[]) => short(currentActs(past, running, ROOT));
++    expect(now([])).toEqual([]);
++    expect(now([call({ id: "b", files: [{ operation: "edit", path: `${ROOT}/a.ts` }] })])).toEqual([
++      "edit a.ts",
++    ]);
++    expect(
++      now([call({ id: "b", command: "sed -i 's/a/b/' x.ts && git add .", shell: "kept" })]),
++    ).toEqual(["edit? web/x.ts"]);
++    expect(
++      now([call({ id: "b", command: "cd /work/two/api && npm test", shell: "kept" })]),
++    ).toEqual(["visit /work/two/api/"]);
++  });
++
++  it("reconciles unexplained Git changes, folders, short paths, and new-act glow", () => {
++    const acts = actsOf(
++      call({
++        files: [
++          { operation: "edit", path: "a.ts" },
++          { operation: "read", path: "b.ts" },
++        ],
++      }),
++      ROOT,
++    );
++    const seen = ["a.ts", "b.ts", "c.ts"].map((path) => ({
++      key: `git ${path}:0`,
++      run: "",
++      at: 0,
++      act: "changed" as const,
++      path,
++      label: "+1 -0",
++      guessed: false,
++    }));
++    const rest = unexplained(acts, seen);
++    expect(rest.map(({ path }) => path)).toEqual(["b.ts", "c.ts"]);
++    expect(touchedFiles([...acts, ...rest]).map(({ last }) => `${last.act} ${last.path}`)).toEqual([
++      "changed c.ts",
++      "changed b.ts",
++      "edit a.ts",
++    ]);
++    const fresh = { ...seen[2]!, key: "git c.ts +2:0", at: 100_000 };
++    expect(newActs([...rest, ...acts], new Set(acts.map(({ key }) => key)), 101_000)).toEqual([]);
++    expect(
++      newActs([fresh, ...acts], new Set(acts.map(({ key }) => key)), 101_000).map(({ path }) => path),
++    ).toEqual(["c.ts"]);
++
++    expect(ownChange("/work/app", "/work/app", "src/a.ts")).toBe("src/a.ts");
++    expect(ownChange("/work/app/web", "/work/app", "web/src/a.ts")).toBe("src/a.ts");
++    expect(ownChange("/work/app/web", "/work/app", "api/a.ts")).toBeNull();
++    expect(ownChange("/var/x/app", "/private/var/x/app", "a.ts")).toBe("a.ts");
++    expect(ownChange("/work/link", "/data/app", "a.ts")).toBe("a.ts");
++
++    const steps = allSteps(
++      [
++        call({ id: "a", command: "cd web && cat ../docs/x.md && rm y.md" }),
++        call({
++          id: "b",
++          files: [
++            { operation: "edit", path: "api/src/a.ts" },
++            { operation: "read", path: "lib/b.ts" },
++          ],
++        }),
++      ],
++      ROOT,
++    );
++    expect(foldersInside(steps)).toEqual(["web", "api/src"]);
++    expect(foldersOf("a/b/c.ts")).toEqual(["a", "a/b"]);
++    expect(placeIn(ROOT, "/private/tmp/x/a.txt")).toBe("/tmp/x/a.txt");
++    expect(within("/tmp/lab", "/private/tmp/lab/a.txt")).toBe("a.txt");
++
++    expect(run("git -C 'web app' commit -m 'private message'")).toEqual(["git commit web app"]);
++    expect(run("git diff --quiet || echo changed")).toEqual(["git diff ."]);
++    expect(
++      change(
++        { operation: "add", path: `${ROOT}/a.ts` },
++        { operation: "Edit", path: "b.ts" },
++        { operation: "delete", path: "c.ts" },
++        { operation: "Read", path: "d.ts" },
++        { operation: "", path: "e.ts" },
++        { operation: "update", path: "/elsewhere/f.ts" },
++      ),
++    ).toEqual([
++      "create a.ts",
++      "edit b.ts",
++      "delete c.ts",
++      "read d.ts",
++      "write e.ts",
++      "edit /elsewhere/f.ts",
++    ]);
++    expect(change({ operation: "update", path: "new.ts", from: "old.ts" })).toEqual([
++      "delete old.ts",
++      "move new.ts",
++    ]);
++  });
++});
+diff --git a/apps/web/src/components/liveActivity/activity.ts b/apps/web/src/components/liveActivity/activity.ts
+new file mode 100644
+index 00000000..97a50c59
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/activity.ts
+@@ -0,0 +1,799 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++// Derives file reads/edits, visited folders, and Git commands from thread tool calls.
++// Ambiguous shell commands are dropped because a false file match is worse than an omission.
++
++import { readScript, type Chain, type Node, type Word } from "./shell.ts";
++
++export type Act =
++  | "read"
++  | "edit"
++  | "create"
++  | "write"
++  | "delete"
++  | "move"
++  | "git"
++  | "visit"
++  | "changed";
++
++export interface ToolCall {
++  readonly id: string;
++  readonly run: string;
++  readonly at: number;
++  readonly command: string | null;
++  /** Whether each command starts a fresh shell or inherits the prior cwd. */
++  readonly shell?: "fresh" | "kept" | undefined;
++  readonly files: ReadonlyArray<{
++    readonly operation: string;
++    readonly path: string;
++    readonly from?: string | undefined;
++  }>;
++}
++
++export interface FileAct {
++  readonly key: string;
++  readonly run: string;
++  readonly at: number;
++  readonly act: Act;
++  /**
++   * Relative to the workspace root, or absolute when outside.
++   * For `git`, empty string means the workspace root. For `visit`, ends with `/`.
++   */
++  readonly path: string;
++  /** Git subcommand without arguments (which may contain private text), or diff summary for `changed`. */
++  readonly label: string;
++  readonly guessed: boolean;
++}
++
++type Found = Pick<FileAct, "act" | "path" | "label" | "guessed">;
++
++const MAX_COMMAND = 16_384;
++const MAX_PATHS = 128;
++
++const OPERATIONS: Readonly<Record<string, Act>> = {
++  add: "create",
++  create: "create",
++  delete: "delete",
++  remove: "delete",
++  update: "edit",
++  edit: "edit",
++  modify: "edit",
++  write: "write",
++  move: "move",
++  rename: "move",
++  read: "read",
++};
++
++export function within(root: string, path: string, folder = ""): string | null {
++  const windows = isWindows(root);
++  // macOS exposes temp paths both with and without the /private prefix.
++  const plain = (value: string) =>
++    (windows ? value.replaceAll("\\", "/") : value).replace(
++      /^\/private(?=\/(var|tmp|etc)\/)/,
++      "",
++    );
++  const base = plain(root).replace(/\/+$/, "");
++  let rest = plain(path.trim());
++  if (rest === "" || rest.startsWith("~") || rest.includes("\0")) return null;
++  if (rest.startsWith("/") || /^[A-Za-z]:\//.test(rest)) {
++    const same = windows
++      ? `${rest}/`.toLowerCase().startsWith(`${base}/`.toLowerCase())
++      : `${rest}/`.startsWith(`${base}/`);
++    if (!same || base === "") return null;
++    rest = rest.slice(base.length + 1);
++  } else if (folder !== "") {
++    rest = `${folder}/${rest}`;
++  }
++  const parts: string[] = [];
++  for (const part of rest.split("/")) {
++    if (part === "" || part === ".") continue;
++    if (part !== "..") parts.push(part);
++    else if (parts.pop() === undefined) return null;
++  }
++  return parts.join("/");
++}
++
++export function placeIn(root: string, path: string, folder = ""): string | null {
++  const wanted = path.trim();
++  if (wanted === "" || wanted.startsWith("~") || wanted.includes("\0")) return null;
++  const full = isAbsolute(wanted)
++    ? wanted
++    : isAbsolute(folder)
++      ? `${folder}/${wanted}`
++      : null;
++  const inside = full === null ? within(root, wanted, folder) : within(root, full);
++  if (inside !== null) return inside;
++  const slashed = (full ?? `${root}/${folder}/${wanted}`).replaceAll(
++    isWindows(root) ? "\\" : "/",
++    "/",
++  );
++  const parts: string[] = [];
++  for (const part of slashed.replace(/^\/private(?=\/(var|tmp|etc)\/)/, "").split("/")) {
++    if (part === "" || part === ".") continue;
++    if (part !== "..") parts.push(part);
++    else if (parts.pop() === undefined) return null;
++  }
++  const drive = /^[A-Za-z]:$/.test(parts[0] ?? "");
++  return parts.length > (drive ? 1 : 0) ? `${drive ? "" : "/"}${parts.join("/")}` : null;
++}
++
++export const isAbsolute = (path: string) => /^(?:\/|[A-Za-z]:[\\/])/.test(path);
++const isWindows = (root: string) => /^[A-Za-z]:[\\/]/.test(root);
++
++const GIT_WITH_VALUE = new Set(["-c", "--config-env", "--namespace", "--exec-path"]);
++const GIT_FLAGS = new Set(
++  "-p --paginate -P --no-pager --no-optional-locks --no-replace-objects --literal-pathspecs --glob-pathspecs --noglob-pathspecs --icase-pathspecs".split(
++    " ",
++  ),
++);
++const GIT_COMMANDS = new Set(
++  "add am annotate apply archive bisect blame branch bundle cat-file check-ignore checkout cherry cherry-pick clean clone commit commit-tree config count-objects describe diff diff-tree difftool fetch for-each-ref format-patch fsck gc grep hash-object help init lfs log ls-files ls-remote ls-tree maintenance merge merge-base merge-tree mergetool mv name-rev notes prune pull push range-diff read-tree rebase reflog remote repack replace rerere reset restore rev-list rev-parse revert rm shortlog show show-branch show-ref sparse-checkout stage stash status submodule switch symbolic-ref tag update-index update-ref verify-commit verify-tag whatchanged worktree write-tree".split(
++    " ",
++  ),
++);
++
++function gitFound(args: ReadonlyArray<string>, root: string, from = ""): ReadonlyArray<Found> {
++  let folder = from;
++  for (let index = 0; index < args.length; index += 1) {
++    const arg = args[index]!;
++    if (arg === "-C" || (arg.startsWith("-C") && arg.length > 2)) {
++      const next = placeIn(
++        root,
++        arg === "-C" ? (args[(index += 1)] ?? "") : arg.slice(2),
++        folder,
++      );
++      if (next === null) return [];
++      folder = next;
++    } else if (GIT_WITH_VALUE.has(arg)) {
++      index += 1;
++    } else if (
++      GIT_FLAGS.has(arg) ||
++      /^(-c.+|--(config-env|namespace|exec-path)=.*)$/.test(arg)
++    ) {
++      continue;
++    } else {
++      return GIT_COMMANDS.has(arg)
++        ? [{ act: "git", path: folder, label: `git ${arg}`, guessed: false }]
++        : [];
++    }
++  }
++  return [];
++}
++
++function filesAfter(args: ReadonlyArray<string>, flags: string): ReadonlyArray<string> | null {
++  const known = flags.split(" ");
++  const files: string[] = [];
++  for (const arg of args) {
++    if (known.includes(arg)) continue;
++    if (arg.startsWith("-")) return null;
++    files.push(arg);
++  }
++  return files;
++}
++
++type Step = readonly [Act, string];
++const each = (act: Act, files: ReadonlyArray<string> | null): ReadonlyArray<Step> =>
++  (files ?? []).map((file) => [act, file] as const);
++
++function targetOf(from: string, to: string): string | null {
++  const name = from.split(/[\\/]/).filter(Boolean).at(-1) ?? "";
++  if (/[\\/]$/.test(to)) return `${to}${name}`;
++  const last = to.split(/[\\/]/).at(-1) ?? "";
++  // `mv a.ts lib` could rename or move into a folder; require an extension unless source has none.
++  return /[^.]\.\w+$/.test(last) || !name.includes(".") ? to : null;
++}
++
++function searchedFiles(args: ReadonlyArray<string>): ReadonlyArray<string> {
++  const rest: string[] = [];
++  let given = false;
++  for (let index = 0; index < args.length; index += 1) {
++    const arg = args[index]!;
++    if (arg === "--") {
++      rest.push(...args.slice(index + 1));
++      break;
++    }
++    if (!arg.startsWith("-") || arg === "-") {
++      rest.push(arg);
++    } else if (/^-\w*[ef]$/.test(arg) || arg === "--regexp" || arg === "--file") {
++      given = true;
++      index += 1;
++    } else if (
++      /^-\w*[ABCmgtTdjM]$/.test(arg) ||
++      /^--(?:i?glob|type|type-not|max-count|context|after-context|before-context|max-depth|sort)$/.test(
++        arg,
++      )
++    ) {
++      index += 1;
++    }
++  }
++  return (given ? rest : rest.slice(1)).filter((file) => /[^./]\.[\w-]+$/.test(file));
++}
++
++function queriedFiles(args: ReadonlyArray<string>): ReadonlyArray<string> | null {
++  const rest: string[] = [];
++  for (let index = 0; index < args.length; index += 1) {
++    const arg = args[index]!;
++    if (arg === "--arg" || arg === "--argjson") index += 2;
++    else if (arg === "--indent") index += 1;
++    else if (
++      /^-[rcsenSMCja]+$/.test(arg) ||
++      /^--(?:raw-output|compact-output|slurp|exit-status|sort-keys|tab)$/.test(arg)
++    ) {
++      continue;
++    } else if (arg.startsWith("-")) return null;
++    else rest.push(arg);
++  }
++  return rest.slice(1);
++}
++
++function shellSteps(
++  program: string,
++  args: ReadonlyArray<string>,
++  windows: boolean,
++): ReadonlyArray<Step> {
++  const read = () =>
++    each("read", filesAfter(args, "-- -n -l -w -c -b -A -e -ba -N -R -Path -LiteralPath"));
++  switch (program) {
++    case "cat":
++    case "bat":
++    case "less":
++    case "more":
++    case "nl":
++    case "wc":
++    case "Get-Content":
++      return read();
++    case "type":
++      return windows ? read() : [];
++    case "head":
++    case "tail": {
++      const counted = /^-[nc]$/.test(args[0] ?? "")
++        ? 2
++        : /^(?:-(?:[nc])?[+-]?|\+)\d+$/.test(args[0] ?? "")
++          ? 1
++          : 0;
++      if (counted === 2 && !/^[+-]?\d+$/.test(args[1] ?? "")) return [];
++      return each("read", filesAfter(args.slice(counted), "-- -q -v"));
++    }
++    case "sed": {
++      if (args[0] === "-n") {
++        return /p\}?$/.test(args[1] ?? "") && !/w\s*\S+/.test(args[1]!)
++          ? each("read", filesAfter(args.slice(2), "--"))
++          : [];
++      }
++      const from = args[0] !== "-i" ? 0 : args[1] === "" ? 2 : 1;
++      return from > 0 && !args[from]?.startsWith("-")
++        ? each("edit", filesAfter(args.slice(from + 1), "--"))
++        : [];
++    }
++    case "perl":
++      return /^-\w*i$/.test(args[0] ?? "") && args[1] === "-e"
++        ? each("edit", filesAfter(args.slice(3), "--"))
++        : /^-\w*pi\w*e$|^-\w*i\w*pe$/.test(args[0] ?? "")
++          ? each("edit", filesAfter(args.slice(2), "--"))
++          : [];
++    case "grep":
++    case "egrep":
++    case "fgrep":
++    case "rg":
++      return each("read", searchedFiles(args));
++    case "jq":
++      return each("read", queriedFiles(args));
++    case "tee":
++      return each("write", filesAfter(args, "-- -a"));
++    case "touch":
++      return each("write", filesAfter(args, "--"));
++    case "mkdir":
++      return each("create", filesAfter(args, "-- -p"));
++    case "rm":
++    case "Remove-Item":
++    case "del":
++      return each("delete", filesAfter(args, "-- -f -r -rf -fr -Path -LiteralPath"));
++    case "mv":
++    case "Move-Item":
++    case "cp":
++    case "Copy-Item": {
++      const files = filesAfter(args, "-- -f -n -p -a -r -R -Path -LiteralPath -Destination");
++      if (files?.length !== 2) return [];
++      const [from, to] = files as [string, string];
++      const moved = program === "mv" || program === "Move-Item";
++      const end = targetOf(from, to);
++      return [
++        [moved ? "delete" : "read", from] as const,
++        ...(end === null ? [] : [[moved ? "move" : "write", end] as const]),
++      ];
++    }
++    default:
++      return [];
++  }
++}
++
++const UNKNOWN = "\0";
++const MOST_NESTED = 4;
++
++interface Stand {
++  folder: string | null;
++  vars: Map<string, string>;
++}
++
++class ScriptReader {
++  readonly found: Found[] = [];
++  readonly root: string;
++  readonly windows: boolean;
++  readonly home: string | null;
++
++  constructor(root: string) {
++    this.root = root;
++    this.windows = isWindows(root);
++    this.home = /^\/(?:Users|home)\/[^/]+/.exec(root)?.[0] ?? null;
++  }
++
++  stand(folder: string | null): Stand {
++    return { folder, vars: new Map(this.home === null ? [] : [["HOME", this.home]]) };
++  }
++
++  private textOf({ pieces, fixed }: Word, { folder, vars }: Stand): string {
++    let text = "";
++    for (const piece of pieces) {
++      if (typeof piece === "string") {
++        text += piece;
++        continue;
++      }
++      const value =
++        piece.name === "PWD" && folder !== null
++          ? isAbsolute(folder)
++            ? folder
++            : `${this.root}/${folder}`
++          : vars.get(piece.name);
++      text += value === undefined || (!piece.quoted && /[\s*?[]/.test(value)) ? UNKNOWN : value;
++    }
++    if (this.home !== null && (text === "~" || text.startsWith("~/"))) {
++      text = `${this.home}${text.slice(1)}`;
++    }
++    return fixed ? text : `${text}${UNKNOWN}`;
++  }
++
++  private file(act: Act, path: string, { folder }: Stand) {
++    if (/^\/dev\//.test(path) || (folder === null && !isAbsolute(path))) return;
++    const place = placeIn(this.root, path, folder ?? "");
++    if (place) this.found.push({ act, path: place, label: "", guessed: true });
++  }
++
++  private visit(folder: string) {
++    if (folder !== "") this.found.push({ act: "visit", path: `${folder}/`, label: "", guessed: false });
++  }
++
++  script(text: string, stand: Stand, depth = 0): boolean {
++    const chains =
++      text.length > MAX_COMMAND || depth > MOST_NESTED ? null : readScript(text, this.windows);
++    if (chains === null) return false;
++    this.chains(chains, stand, depth);
++    return true;
++  }
++
++  private chains(chains: ReadonlyArray<Chain>, stand: Stand, depth: number) {
++    for (const { links, background } of chains) {
++      if (background) continue;
++      const either = links.findIndex(({ sign }) => sign === "||");
++      if (either < 0) {
++        for (const { node } of links) this.node(node, stand, depth);
++        continue;
++      }
++      if (either === links.length - 1 && leaves(links[either]!.node)) {
++        for (const { node } of links.slice(0, either)) this.node(node, stand, depth);
++        continue;
++      }
++      const before = this.found.length;
++      this.node(links[0]!.node, { folder: stand.folder, vars: new Map(stand.vars) }, depth);
++      this.found.push(...this.found.splice(before).filter(({ act }) => act === "git"));
++      if (links.some(({ node }) => moves(node))) stand.folder = null;
++      stand.vars = this.stand(null).vars;
++    }
++  }
++
++  private node(node: Node, stand: Stand, depth: number) {
++    const own = (): Stand => ({ folder: stand.folder, vars: new Map(stand.vars) });
++    if (node.kind === "command") this.command(node, stand, depth);
++    else if (node.kind === "pipe") for (const part of node.parts) this.node(part, own(), depth);
++    else if (node.kind === "group") this.chains(node.body, node.apart ? own() : stand, depth);
++    else {
++      for (const word of node.writes) this.file("write", this.textOf(word, stand), stand);
++      if (node.moves) stand.folder = null;
++      stand.vars = this.stand(null).vars;
++    }
++  }
++
++  private command(
++    { words, writes, reads }: Extract<Node, { kind: "command" }>,
++    stand: Stand,
++    depth: number,
++  ) {
++    let texts = words.map((word) => this.textOf(word, stand));
++    const set = texts.findIndex((text) => !/^[A-Za-z_]\w*=/.test(text));
++    if (set !== 0) {
++      const assigned = set < 0 ? texts : texts.slice(0, set);
++      texts = set < 0 ? [] : texts.slice(set);
++      if (texts.length === 0) for (const text of assigned) this.assign(text, stand);
++    }
++    if (texts[0] === "export") {
++      for (const text of texts.slice(1)) if (text.includes("=")) this.assign(text, stand);
++    }
++    for (const word of reads) this.file("read", this.textOf(word, stand), stand);
++    texts = unwrapped(texts);
++    const [name = "", ...args] = texts;
++    const program = name.replace(/^\/(?:usr\/|opt\/|bin\/)(?:.*\/)?/, "");
++    if (SHELLS.test(name)) {
++      const flag = args.findIndex((arg) => /^-\w*c$/.test(arg));
++      const script = flag < 0 ? undefined : args[flag + 1];
++      if (script !== undefined && !script.includes(UNKNOWN)) {
++        this.script(script, this.stand(stand.folder), depth + 1);
++      }
++    } else if (program === "git") {
++      this.git(args, stand);
++    } else if (MOVES_FOLDER.test(program)) {
++      this.move(program, args, stand);
++    } else {
++      for (const [act, path] of shellSteps(program, args, this.windows)) {
++        this.file(act, path, stand);
++      }
++    }
++    for (const word of writes) this.file("write", this.textOf(word, stand), stand);
++  }
++
++  private assign(text: string, stand: Stand) {
++    const at = text.indexOf("=");
++    if (text.includes(UNKNOWN)) stand.vars.delete(text.slice(0, at));
++    else stand.vars.set(text.slice(0, at), text.slice(at + 1));
++  }
++
++  private move(program: string, args: ReadonlyArray<string>, stand: Stand) {
++    const targets = args.filter((arg) => !/^-[LP-]$/.test(arg));
++    const target = targets.length === 0 ? (this.home ?? UNKNOWN) : targets[0]!;
++    const known =
++      program === "cd" &&
++      targets.length < 2 &&
++      !target.startsWith("-") &&
++      (stand.folder !== null || isAbsolute(target));
++    stand.folder = known ? placeIn(this.root, target, stand.folder ?? "") : null;
++    if (stand.folder !== null) this.visit(stand.folder);
++  }
++
++  private git(args: ReadonlyArray<string>, { folder }: Stand) {
++    const placed = args[0] === "-C" && isAbsolute(args[1] ?? "");
++    for (const found of gitFound(args, this.root, folder ?? "")) {
++      if (folder === null && !placed) this.found.push({ ...found, path: "", guessed: true });
++      else {
++        if (found.path !== (folder ?? "")) this.visit(found.path);
++        this.found.push(found);
++      }
++    }
++  }
++}
++
++const SHELLS = /^(?:.*\/)?(?:sh|bash|zsh|dash|ksh)$/;
++const MOVES_FOLDER = /^(?:cd|chdir|sl|Set-Location|pushd|popd|source|eval|\.)$/i;
++const LEAVES = /^(?:exit|return|break|continue)$/;
++
++const firstWord = (node: Node): string => {
++  const piece = node.kind === "command" ? node.words[0]?.pieces[0] : undefined;
++  return typeof piece === "string" ? piece : "";
++};
++
++function leaves(node: Node): boolean {
++  if (node.kind === "group") {
++    return (
++      !node.apart &&
++      node.body.at(-1) !== undefined &&
++      leaves(node.body.at(-1)!.links.at(-1)!.node)
++    );
++  }
++  return LEAVES.test(firstWord(node));
++}
++
++function moves(node: Node): boolean {
++  if (node.kind === "group") {
++    return !node.apart && node.body.some(({ links }) => links.some((link) => moves(link.node)));
++  }
++  return node.kind === "maybe" ? node.moves : MOVES_FOLDER.test(firstWord(node));
++}
++
++function unwrapped(texts: ReadonlyArray<string>): string[] {
++  let rest = [...texts];
++  for (;;) {
++    const [name = "", next = ""] = rest;
++    if (/^(?:command|exec|nohup|sudo|builtin)$/.test(name) && !next.startsWith("-")) {
++      rest = rest.slice(1);
++    } else if (name === "timeout" && /^\d/.test(next)) {
++      rest = rest.slice(2);
++    } else if (name === "direnv" && next === "exec") {
++      rest = rest.slice(3);
++    } else if (name === "env" && next !== "" && !next.startsWith("-")) {
++      const from = rest.findIndex((text, index) => index > 0 && !/^[A-Za-z_]\w*=/.test(text));
++      rest = from < 0 ? [] : rest.slice(from);
++    } else {
++      return rest;
++    }
++  }
++}
++
++function commandFound(
++  command: string,
++  root: string,
++  from: Where,
++): { readonly found: ReadonlyArray<Found>; readonly to: Where } {
++  const reader = new ScriptReader(root);
++  const stand = reader.stand(from);
++  const read = reader.script(command, stand);
++  return { found: reader.found, to: read ? stand.folder : roughlyAfter(command, root, from) };
++}
++
++function filesFound(files: ToolCall["files"], root: string): ReadonlyArray<Found> {
++  return files.flatMap(({ operation, path: raw, from }) => {
++    const path = placeIn(root, raw);
++    const old = from === undefined ? null : placeIn(root, from);
++    const act =
++      old !== null && old !== path ? "move" : (OPERATIONS[operation.toLowerCase()] ?? "write");
++    const found: Found[] = [];
++    if (old !== null && old !== path && old !== "") {
++      found.push({ act: "delete", path: old, label: "", guessed: false });
++    }
++    if (path) found.push({ act, path, label: "", guessed: false });
++    return found;
++  });
++}
++
++type Where = string | null;
++
++interface Work {
++  readonly root: string;
++  readonly from: Where;
++  readonly to: Where;
++  readonly steps: ReadonlyArray<FileAct>;
++}
++
++const known = new WeakMap<ToolCall, Work[]>();
++
++function workOf(call: ToolCall, root: string, from: Where): Work {
++  const before = known.get(call)?.filter((work) => work.root === root) ?? [];
++  const last = before.find((work) => work.from === from);
++  if (last) return last;
++  const { found, to } =
++    root === ""
++      ? { found: [], to: from }
++      : call.command === null
++        ? { found: filesFound(call.files, root), to: from }
++        : commandFound(call.command, root, from);
++  const steps = found
++    .slice(0, MAX_PATHS)
++    .map((entry, index) => ({ ...entry, key: `${call.id}:${index}`, run: call.run, at: call.at }));
++  const work = { root, from, to, steps };
++  known.set(call, [...before, work]);
++  return work;
++}
++
++const isVisit = ({ act }: FileAct) => act === "visit";
++
++export const actsOf = (call: ToolCall, root: string, from: Where = ""): ReadonlyArray<FileAct> =>
++  workOf(call, root, from).steps.filter((step) => !isVisit(step));
++
++const MOVES =
++  /(?:^|[\s;&|('"])(?:cd|pushd|popd|Set-Location)(?:\s+("[^"]*"|'[^']*'|[^\s;&|)'"]+)|(?=$|[\s;&|)'"]))/g;
++
++function roughlyAfter(command: string, root: string, from: Where): Where {
++  let to = from;
++  for (const [, target = ""] of command.matchAll(MOVES)) {
++    const folder = target.replace(/^["']|["']$/g, "");
++    to = isAbsolute(folder) && within(root, folder) === "" ? "" : null;
++  }
++  return to;
++}
++
++class Folders {
++  private readonly homes = new Map<string, Set<string>>();
++  private readonly places = new Set<string>();
++  private readonly top: ReadonlySet<string> | null;
++
++  constructor(top: ReadonlySet<string> | null) {
++    this.top = top;
++  }
++
++  learn(path: string) {
++    const parts = path.split("/");
++    parts.forEach((name, index) => {
++      const folder = parts.slice(0, index).join("/");
++      this.places.add(folder === "" ? name : `${folder}/${name}`);
++      const homes = this.homes.get(name);
++      if (homes) homes.add(folder);
++      else this.homes.set(name, new Set([folder]));
++    });
++  }
++
++  of(paths: ReadonlyArray<string>): Where {
++    let found: Where = null;
++    for (const path of paths) {
++      const folder = this.ofOne(path);
++      if (folder === null || (found !== null && found !== folder)) return null;
++      found = folder;
++    }
++    return found ?? "";
++  }
++
++  private ofOne(path: string): Where {
++    const [first = ""] = path.split("/");
++    const homes = [...(this.homes.get(first) ?? [])];
++    if (homes.length === 0) return this.top === null || this.top.has(first) ? "" : null;
++    for (let part = path; part !== ""; part = parentOf(part)) {
++      const fitting = homes.filter((home) =>
++        this.places.has(home === "" ? part : `${home}/${part}`),
++      );
++      if (fitting.length > 0) return fitting.length === 1 ? fitting[0]! : fitting.includes("") ? "" : null;
++    }
++    return null;
++  }
++}
++
++export interface Reading {
++  readonly helper?: boolean;
++  readonly top?: ReadonlySet<string> | null;
++}
++
++export function allSteps(
++  calls: ReadonlyArray<ToolCall>,
++  root: string,
++  { helper = false, top = null }: Reading = {},
++): ReadonlyArray<FileAct> {
++  let where: Where = "";
++  const folders = new Folders(top);
++  return calls.flatMap((call) => {
++    if (call.shell === "fresh") {
++      const { steps } = workOf(call, root, "");
++      const short = steps
++        .filter(({ act, path }) => act !== "git" && !isAbsolute(path))
++        .map(({ path }) => path.replace(/\/$/, ""));
++      const from = folders.of(short);
++      return from === "" ? steps : workOf(call, root, from).steps;
++    }
++    if (helper && call.command !== null) return workOf(call, root, null).steps;
++    const { to, steps } = workOf(call, root, where);
++    if (call.command === null) {
++      for (const { act, path } of steps) if (act !== "delete" && !isAbsolute(path)) folders.learn(path);
++      return steps;
++    }
++    where = to === "" || (call.shell === "kept" && to !== null && !isAbsolute(to)) ? to : null;
++    return steps;
++  });
++}
++
++export const allActs = (
++  calls: ReadonlyArray<ToolCall>,
++  root: string,
++  reading?: Reading,
++): ReadonlyArray<FileAct> => allSteps(calls, root, reading).filter((step) => !isVisit(step));
++
++const idOf = ({ key }: FileAct) => key.slice(0, key.lastIndexOf(":"));
++
++export function currentActs(
++  calls: ReadonlyArray<ToolCall>,
++  running: ReadonlyArray<ToolCall>,
++  root: string,
++  reading?: Reading,
++): ReadonlyArray<FileAct> {
++  if (running.length === 0) return [];
++  const ids = new Set(running.map(({ id }) => id));
++  const steps = allSteps([...calls, ...running], root, reading).filter(
++    (step) => ids.has(idOf(step)) && step.act !== "git",
++  );
++  return running.flatMap(({ id }) => {
++    const own = steps.filter((step) => idOf(step) === id);
++    const files = own.filter((step) => !isVisit(step));
++    return files.length > 0 ? files : own.slice(-1);
++  });
++}
++
++const CHANGES: ReadonlySet<Act> = new Set<Act>(["edit", "create", "write", "delete", "move"]);
++
++export function unexplained(
++  acts: ReadonlyArray<FileAct>,
++  changed: ReadonlyArray<FileAct>,
++): ReadonlyArray<FileAct> {
++  const named = new Set(
++    acts.flatMap(({ act, path }) =>
++      CHANGES.has(act) ? [path, ...foldersOf(path).map((folder) => `${folder}/`)] : [],
++    ),
++  );
++  return changed.filter(({ path }) => !named.has(path));
++}
++
++export function ownChange(folder: string, checkout: string, name: string): string | null {
++  const inside = within(checkout, folder) ?? "";
++  return inside === "" ? name : below(inside, name);
++}
++
++export const foldersInside = (steps: ReadonlyArray<FileAct>): ReadonlyArray<string> => [
++  ...new Set(
++    steps
++      .filter(({ act, path, guessed }) => (act === "visit" || CHANGES.has(act)) && !guessed && !isAbsolute(path))
++      .map(({ path }) => parentOf(path)),
++  ),
++];
++
++export function unnamedCommands(
++  calls: ReadonlyArray<ToolCall>,
++  acts: ReadonlyArray<FileAct>,
++): number {
++  const named = new Set(
++    acts.flatMap(({ act, key }) => (act === "git" ? [] : [key.slice(0, key.lastIndexOf(":"))])),
++  );
++  return calls.filter(
++    ({ id, command }) => command !== null && (!named.has(id) || /&&|[;|\n]/.test(command)),
++  ).length;
++}
++
++export interface Touch {
++  readonly last: FileAct;
++  readonly times: number;
++}
++
++export function touchedFiles(acts: ReadonlyArray<FileAct>): ReadonlyArray<Touch> {
++  const files = new Map<string, Touch>();
++  for (const last of acts) {
++    if (last.act === "git") continue;
++    const times = (files.get(last.path)?.times ?? 0) + 1;
++    files.delete(last.path);
++    files.set(last.path, { last, times });
++  }
++  return [...files.values()].reverse();
++}
++
++export const parentOf = (path: string) => path.slice(0, Math.max(0, path.lastIndexOf("/")));
++export const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
++export const below = (folder: string, path: string) =>
++  path.startsWith(`${folder}/`) ? path.slice(folder.length + 1) : null;
++export const shortFolder = (path: string) => path.replace(/^\/(?:Users|home)\/[^/]+(?=\/|$)/, "~");
++
++export const foldersOutside = (steps: ReadonlyArray<FileAct>): ReadonlyArray<string> => [
++  ...new Set(
++    steps
++      .filter(
++        ({ act, path, guessed }) =>
++          act !== "git" && act !== "read" && !guessed && isAbsolute(path),
++      )
++      .map(({ path }) => parentOf(path)),
++  ),
++];
++
++export function foldersOf(path: string): ReadonlyArray<string> {
++  const parts = path.split("/").slice(0, -1);
++  return parts.map((_, index) => parts.slice(0, index + 1).join("/"));
++}
++
++export function newActs(
++  acts: ReadonlyArray<FileAct>,
++  seen: ReadonlySet<string>,
++  now: number,
++): ReadonlyArray<FileAct> {
++  const end = seen.size === 0 ? Infinity : acts.findLastIndex(({ key }) => seen.has(key));
++  return acts.filter(
++    ({ act, at, key }, index) =>
++      act !== "git" && !seen.has(key) && (now - at < 60_000 || (end >= 0 && index > end)),
++  );
++}
++
++export function foldersFirst(
++  a: { readonly name: string; readonly folder: boolean },
++  b: { readonly name: string; readonly folder: boolean },
++): number {
++  return Number(b.folder) - Number(a.folder) || a.name.localeCompare(b.name, undefined, { numeric: true });
++}
++
++export function formatActivityTime(at: number, now: number): string {
++  const date = new Date(at);
++  const current = new Date(now);
++  if (date.toDateString() === current.toDateString()) {
++    return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
++  }
++  const sameYear = date.getFullYear() === current.getFullYear();
++  return date.toLocaleDateString(undefined, {
++    month: "short",
++    day: "numeric",
++    ...(sameYear ? {} : { year: "numeric" }),
++  });
++}
+diff --git a/apps/web/src/components/liveActivity/host.ts b/apps/web/src/components/liveActivity/host.ts
+new file mode 100644
+index 00000000..d0cc8eac
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/host.ts
+@@ -0,0 +1,301 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import type { EnvironmentId, ScopedThreadRef, TurnItemId } from "@t3tools/contracts";
++import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/toolActivity";
++import * as DateTime from "effect/DateTime";
++import { useEffect, useRef } from "react";
++
++import { useRightPanelStore } from "~/rightPanelStore";
++import {
++  useQuietThreadProjection,
++  useQuietThreadShell,
++  useQuietThreadVisibleTurnItems,
++  useThreadHistory,
++} from "~/state/entities";
++import { projectEnvironment } from "~/state/projects";
++import { useEnvironmentQuery } from "~/state/query";
++import { threadEnvironment } from "~/state/threads";
++import { useAtomCommand } from "~/state/use-atom-command";
++import { vcsEnvironment } from "~/state/vcs";
++
++import type { ToolCall } from "./activity";
++
++type Item = ReturnType<typeof useQuietThreadVisibleTurnItems>[number]["item"];
++
++export interface ActivityFolderEntry {
++  readonly path: string;
++  readonly name: string;
++  readonly folder: boolean;
++}
++
++export interface ActivityLoaded<T> {
++  readonly data: T | null;
++  readonly error: string | null;
++  readonly loading: boolean;
++  readonly refresh: () => void;
++}
++
++export interface ActivityFile {
++  readonly text: string;
++  readonly exists: boolean;
++  readonly truncated: boolean;
++}
++
++export interface ActivityChanges {
++  readonly repository: boolean;
++  readonly folder: string;
++  readonly files: ReadonlyArray<{
++    readonly path: string;
++    readonly added: number;
++    readonly removed: number;
++  }>;
++}
++
++export interface ActivityToolCalls {
++  readonly calls: ReadonlyArray<ToolCall>;
++  readonly running: ReadonlyArray<ToolCall>;
++  readonly folded: ReadonlyArray<{ readonly anchor: string; readonly steps: number }>;
++  readonly more: boolean;
++}
++
++function readPath(input: unknown): string | null {
++  if (typeof input === "object" && input !== null) {
++    const fields = input as Record<string, unknown>;
++    for (const key of ["file_path", "path", "filePath", "notebook_path", "Path", "target_file"]) {
++      const value = fields[key];
++      if (typeof value === "string" && value.trim() !== "") return value;
++    }
++  }
++  const [first] = collectToolFilePaths(input);
++  return first ?? null;
++}
++
++function shellOf(id: string): ToolCall["shell"] {
++  const [, agent] = /^turn-item:provider:(codex|claudeAgent):/.exec(id) ?? [];
++  return agent === "codex" ? "fresh" : agent === "claudeAgent" ? "kept" : undefined;
++}
++
++const READ_TOOL_NAME = /^(read|read_?file|view|view_?file|view_?image|notebook_?read)$/i;
++const PLACEHOLDER_FILE_NAME =
++  /^(\w+ result|file|file change|generated-image|apply_patch|patch|edit|write|create|delete)$/i;
++
++export function toolCallOf(item: Item): ToolCall | null {
++  if (item.status !== "completed" && item.status !== "running") return null;
++  const call = {
++    id: item.id,
++    run: item.runId ?? "",
++    at: item.completedAt ? DateTime.toEpochMillis(item.completedAt) : Date.now(),
++    command: null,
++    files: [],
++  };
++  if (item.type === "command_execution") {
++    // Claude omits exitCode on success; rely on explicit non-zero exit codes rather than output text.
++    return (item.exitCode ?? 0) === 0
++      ? { ...call, command: item.input, shell: shellOf(item.id) }
++      : null;
++  }
++  if (item.type === "file_change") {
++    if (item.changes && item.changes.length > 0) {
++      return {
++        ...call,
++        files: item.changes.map(({ operation, path, oldPath }) => ({
++          operation,
++          path,
++          from: oldPath,
++        })),
++      };
++    }
++    if (PLACEHOLDER_FILE_NAME.test(item.fileName)) return null;
++    const operation =
++      item.oldStr === "" && item.newStr !== undefined
++        ? "create"
++        : item.oldStr !== undefined
++          ? "edit"
++          : "write";
++    return { ...call, files: [{ operation, path: item.fileName }] };
++  }
++  if (item.type === "dynamic_tool") {
++    const isRead =
++      Boolean(item.viewedImagePath) ||
++      READ_TOOL_NAME.test(item.toolName ?? "") ||
++      classifyToolActivity({
++        itemType: "dynamic_tool_call",
++        data: { toolName: item.toolName ?? undefined, input: item.input },
++      }) === "read";
++    if (!isRead) return null;
++    const path = item.viewedImagePath ?? readPath(item.input);
++    return path === null
++      ? null
++      : { ...call, files: [{ operation: "read", path: path.replace(/^@(?=[./])/, "") }] };
++  }
++  return null;
++}
++
++const callsCache = new WeakMap<Item, ToolCall | null>();
++
++function remembered(item: Item): ToolCall | null {
++  const before = callsCache.get(item);
++  if (before !== undefined) return before;
++  const call = toolCallOf(item);
++  callsCache.set(item, call);
++  return call;
++}
++
++const sameCalls = (left: ReadonlyArray<ToolCall>, right: ReadonlyArray<ToolCall>) =>
++  left.length === right.length && left.every((call, index) => call === right[index]);
++
++export function useToolCalls(threadRef: ScopedThreadRef): ActivityToolCalls {
++  const rows = useQuietThreadVisibleTurnItems(threadRef);
++  const { hasMoreHistory } = useThreadHistory(threadRef);
++  const working =
++    useQuietThreadProjection(threadRef)?.projection.runs.find(({ completedAt }) => completedAt === null)
++      ?.id ?? null;
++  const before = useRef<Pick<ActivityToolCalls, "calls" | "running">>({ calls: [], running: [] });
++  const ofStatus = (status: Item["status"], run: string | null) =>
++    rows.flatMap(({ item }) =>
++      item.status === status && (run === null || item.runId === run)
++        ? (remembered(item) ?? [])
++        : [],
++    );
++  const keep = (next: ReadonlyArray<ToolCall>, last: ReadonlyArray<ToolCall>) =>
++    sameCalls(next, last) ? last : next;
++  const found = keep(ofStatus("completed", null), before.current.calls);
++  const running = keep(working === null ? [] : ofStatus("running", working), before.current.running);
++  before.current = { calls: found, running };
++  const folded = rows.flatMap(({ item, sourceItemId }) =>
++    item.deferredWork ? [{ anchor: sourceItemId, steps: item.deferredWork.itemCount }] : [],
++  );
++  return { calls: found, running, folded, more: hasMoreHistory };
++}
++
++export function useLoadEarlier() {
++  const load = useAtomCommand(threadEnvironment.loadEarlierHistory, { reportFailure: false });
++  return async (threadRef: ScopedThreadRef, anchor: string | null): Promise<boolean> => {
++    const result = await load({
++      environmentId: threadRef.environmentId,
++      input:
++        anchor !== null
++          ? { threadId: threadRef.threadId, workAnchorId: anchor as TurnItemId }
++          : { threadId: threadRef.threadId },
++    });
++    return result._tag === "Success" && result.value._tag !== "error";
++  };
++}
++
++export function useHelper(threadRef: ScopedThreadRef): boolean {
++  return useQuietThreadShell(threadRef)?.lineage.relationshipToParent === "subagent";
++}
++
++export function useWorktree(threadRef: ScopedThreadRef): string | null {
++  return useQuietThreadShell(threadRef)?.worktreePath ?? null;
++}
++
++export function useOpenFile() {
++  return (threadRef: ScopedThreadRef, path: string) =>
++    useRightPanelStore.getState().openFile(threadRef, path, undefined, "preview");
++}
++
++export function useFolder(
++  environmentId: EnvironmentId | null,
++  root: string,
++  folder: string | null,
++): ActivityLoaded<ReadonlyArray<ActivityFolderEntry>> {
++  const query = useEnvironmentQuery(
++    environmentId === null || root === "" || folder === null
++      ? null
++      : projectEnvironment.listEntries({
++          environmentId,
++          input: { cwd: root, directoryPath: folder },
++        }),
++  );
++  return {
++    data:
++      query.data === null
++        ? null
++        : query.data.entries.map((entry) => ({
++            path: entry.path,
++            name: entry.path.split("/").filter(Boolean).at(-1) ?? entry.path,
++            folder: entry.kind === "directory",
++          })),
++    error: query.error,
++    loading: query.isPending,
++    refresh: query.refresh,
++  };
++}
++
++export function useFile(
++  environmentId: EnvironmentId | null,
++  root: string,
++  path: string | null,
++): ActivityLoaded<ActivityFile> {
++  const query = useEnvironmentQuery(
++    environmentId === null || root === "" || path === null
++      ? null
++      : projectEnvironment.readFile({
++          environmentId,
++          input: { cwd: root, relativePath: path, allowMissing: true },
++        }),
++  );
++  return {
++    data:
++      query.data === null
++        ? null
++        : {
++            text: query.data.contents,
++            exists: query.data.exists !== false,
++            truncated: query.data.truncated,
++          },
++    error: query.error,
++    loading: query.isPending,
++    refresh: query.refresh,
++  };
++}
++
++const SETTLE = 700;
++const APART = 2_500;
++
++export function useChangedFiles(
++  environmentId: EnvironmentId,
++  folder: string,
++  step: number,
++): ActivityChanges | null {
++  const { data } = useEnvironmentQuery(
++    vcsEnvironment.status({
++      environmentId,
++      input: { cwd: folder, includeRemote: false, omitWorkingTreeFiles: false },
++    }),
++  );
++  const look = useAtomCommand(vcsEnvironment.refreshLocalStatusForPicker, { reportFailure: false });
++  const latest = useRef(look);
++  latest.current = look;
++  const asked = useRef(0);
++  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  useEffect(() => {
++    if (timer.current !== null) return;
++    timer.current = setTimeout(
++      () => {
++        timer.current = null;
++        asked.current = Date.now();
++        void latest.current({ environmentId, input: { cwd: folder } });
++      },
++      Math.max(SETTLE, asked.current + APART - Date.now()),
++    );
++  }, [environmentId, folder, step]);
++  useEffect(
++    () => () => {
++      if (timer.current !== null) clearTimeout(timer.current);
++      timer.current = null;
++    },
++    [],
++  );
++  return data === null
++    ? null
++    : {
++        repository: data.isRepo,
++        folder: data.workingTree.rootPath ?? folder,
++        files: data.workingTree.files.map(({ path, insertions, deletions }) => ({
++          path,
++          added: insertions,
++          removed: deletions,
++        })),
++      };
++}
+diff --git a/apps/web/src/components/liveActivity/live.ts b/apps/web/src/components/liveActivity/live.ts
+new file mode 100644
+index 00000000..8144f50f
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/live.ts
+@@ -0,0 +1,108 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import { useEffect, useRef, useState } from "react";
++
++import { newActs, type FileAct } from "./activity";
++
++/** How long a touched file stays lit and a followed folder stays open. */
++const GLOW = 10_000;
++/** Minimum hold so fast reads remain visibly highlighted as active. */
++const LEAST = 900;
++
++export interface Live {
++  readonly lit: ReadonlyMap<string, number>;
++  readonly current: ReadonlyMap<string, FileAct>;
++  readonly latest: string | null;
++  readonly pulse: number;
++}
++
++interface Held {
++  readonly act: FileAct;
++  readonly since: number;
++  readonly until: number;
++}
++
++function useCurrent(running: ReadonlyArray<FileAct>): ReadonlyMap<string, Held> {
++  const [held, setHeld] = useState<ReadonlyMap<string, Held>>(() => new Map());
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- retains brief running steps for LEAST ms after completion so fast reads stay visible
++  useEffect(() => {
++    const now = Date.now();
++    setHeld((before) => {
++      if (before.size === 0 && running.length === 0) return before;
++      const next = new Map(
++        running.map((act) => [
++          act.path,
++          { act, since: before.get(act.path)?.since ?? now, until: Infinity },
++        ]),
++      );
++      for (const [path, last] of before) {
++        const until = Math.min(last.until, Math.max(last.since + LEAST, now));
++        if (!next.has(path) && until > now) next.set(path, { ...last, until });
++      }
++      return next;
++    });
++  }, [running]);
++  const ends = Math.min(...[...held.values()].map(({ until }) => until));
++  useEffect(() => {
++    if (!Number.isFinite(ends)) return;
++    const timer = setTimeout(
++      () =>
++        setHeld((before) => new Map([...before].filter(([, { until }]) => until > Date.now()))),
++      Math.max(0, ends - Date.now()) + 20,
++    );
++    return () => clearTimeout(timer);
++  }, [ends, held]);
++  return held;
++}
++
++export function useLive(acts: ReadonlyArray<FileAct>, running: ReadonlyArray<FileAct>): Live {
++  const seen = useRef<ReadonlySet<string>>(new Set());
++  const [past, setPast] = useState<Omit<Live, "current">>(() => ({
++    lit: new Map(),
++    latest: null,
++    pulse: 0,
++  }));
++  const held = useCurrent(running);
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- records newly arrived acts into timed glow state without lighting pre-existing history
++  useEffect(() => {
++    const now = Date.now();
++    const fresh = newActs(acts, seen.current, now);
++    seen.current = new Set(acts.map(({ key }) => key));
++    const latest = fresh.at(-1);
++    if (!latest) return;
++    setPast(({ lit, pulse }) => ({
++      lit: new Map([...lit, ...fresh.map(({ path }) => [path, now + GLOW] as const)]),
++      latest: latest.path,
++      pulse: pulse + 1,
++    }));
++  }, [acts]);
++  const started = running.at(-1)?.path ?? null;
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- advances follow pulse when a running tool switches to a new file
++  useEffect(() => {
++    if (started !== null) {
++      setPast((before) => ({ ...before, latest: started, pulse: before.pulse + 1 }));
++    }
++  }, [started]);
++  useEffect(() => {
++    if (past.lit.size === 0) return;
++    const next = Math.min(...past.lit.values());
++    const timer = setTimeout(
++      () => {
++        const now = Date.now();
++        setPast((current) => ({
++          ...current,
++          lit: new Map([...current.lit].filter(([, until]) => until > now)),
++        }));
++      },
++      Math.max(0, next - Date.now()) + 20,
++    );
++    return () => clearTimeout(timer);
++  }, [past.lit]);
++  return {
++    ...past,
++    lit:
++      held.size === 0
++        ? past.lit
++        : new Map([...past.lit, ...[...held.keys()].map((path) => [path, Infinity] as const)]),
++    current: new Map([...held].map(([path, { act }]) => [path, act])),
++  };
++}
+diff --git a/apps/web/src/components/liveActivity/parts.tsx b/apps/web/src/components/liveActivity/parts.tsx
+new file mode 100644
+index 00000000..af58c147
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/parts.tsx
+@@ -0,0 +1,141 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import { Component, type ErrorInfo, type ReactNode, useState } from "react";
++import { part, plural, useGT } from "gt-react";
++
++import { Badge } from "~/components/ui/badge";
++import { Button } from "~/components/ui/button";
++import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
++
++import type { Act, FileAct } from "./activity";
++
++type ActBadgeVariant = "secondary" | "warning" | "success" | "error" | "info";
++
++function actVariant(act: Act): ActBadgeVariant {
++  switch (act) {
++    case "edit":
++    case "changed":
++      return "warning";
++    case "create":
++    case "write":
++      return "success";
++    case "delete":
++      return "error";
++    case "move":
++      return "info";
++    case "read":
++    case "git":
++    case "visit":
++      return "secondary";
++  }
++}
++
++export function ActTag({ act, now = false }: { readonly act: FileAct; readonly now?: boolean }) {
++  const gt = useGT();
++  const label = (() => {
++    switch (act.act) {
++      case "read":
++        return now ? gt`Reading` : gt`Read`;
++      case "edit":
++        return now ? gt`Editing` : gt`Edit`;
++      case "create":
++        return now ? gt`Writing` : gt`Create`;
++      case "write":
++        return now ? gt`Writing` : gt`Write`;
++      case "delete":
++        return now ? gt`Deleting` : gt`Delete`;
++      case "move":
++        return now ? gt`Moving` : gt`Move`;
++      case "git":
++        return gt`Git`;
++      case "visit":
++        return now ? gt`Running` : gt`Folder`;
++      case "changed":
++        return now ? gt`Changing` : gt`Changed`;
++    }
++  })();
++
++  const tooltip =
++    act.act === "changed"
++      ? gt`Git sees ${{ summary: act.label }} here. No step names this file, so a script or another editor changed it.`
++      : act.guessed
++        ? gt`Inferred from a shell command, so it may be approximate.`
++        : undefined;
++
++  const badge = (
++    <Badge variant={actVariant(act.act)} size="sm">
++      {label}
++      {act.guessed ? "?" : ""}
++    </Badge>
++  );
++
++  if (tooltip === undefined) {
++    return <span className="shrink-0">{badge}</span>;
++  }
++
++  return (
++    <SharedTooltipTrigger render={<span className="inline-flex shrink-0" />} label={tooltip}>
++      {badge}
++    </SharedTooltipTrigger>
++  );
++}
++
++const STEP = 60;
++
++export function LongList<T>({
++  rows,
++  children,
++}: {
++  readonly rows: ReadonlyArray<T>;
++  readonly children: (row: T) => ReactNode;
++}) {
++  const gt = useGT();
++  const [shown, setShown] = useState(STEP);
++  const remaining = rows.length - shown;
++  return (
++    <div className="flex flex-col gap-1">
++      <ul className="flex flex-col gap-0.5">{rows.slice(0, shown).map(children)}</ul>
++      {remaining > 0 ? (
++        <div className="pt-1">
++          <Button variant="ghost-muted" size="xs" onClick={() => setShown(shown + STEP * 5)}>
++            {gt`Show more (${plural(
++              { count: remaining },
++              {
++                one: part`${{ shown: remaining.toLocaleString() }} left`,
++                other: part`${{ shown: remaining.toLocaleString() }} left`,
++              },
++            )})`}
++          </Button>
++        </div>
++      ) : null}
++    </div>
++  );
++}
++
++export function ActivityEmpty({ children }: { readonly children: ReactNode }) {
++  return <p className="px-2 py-3 text-xs text-muted-foreground">{children}</p>;
++}
++
++interface BoundaryProps {
++  readonly fallback: ReactNode;
++  readonly children: ReactNode;
++}
++
++interface BoundaryState {
++  readonly failed: boolean;
++}
++
++export class ActivityBoundary extends Component<BoundaryProps, BoundaryState> {
++  override state: BoundaryState = { failed: false };
++
++  static getDerivedStateFromError(): BoundaryState {
++    return { failed: true };
++  }
++
++  override componentDidCatch(_error: Error, _info: ErrorInfo) {
++    // Contained within the activity panel so chat stays unaffected.
++  }
++
++  override render() {
++    return this.state.failed ? this.props.fallback : this.props.children;
++  }
++}
+diff --git a/apps/web/src/components/liveActivity/places.tsx b/apps/web/src/components/liveActivity/places.tsx
+new file mode 100644
+index 00000000..19d78690
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/places.tsx
+@@ -0,0 +1,256 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++// Discovers repositories around folders the agent touches and watches Git working-tree changes.
++import type { EnvironmentId } from "@t3tools/contracts";
++import { useEffect, useRef, useState } from "react";
++
++import {
++  below,
++  foldersInside,
++  foldersOutside,
++  isAbsolute,
++  ownChange,
++  parentOf,
++  placeIn,
++  type FileAct,
++} from "./activity";
++import { useChangedFiles, useFile, useFolder } from "./host";
++import { ActivityBoundary } from "./parts";
++
++const AT_ONCE = 4;
++const MOST_SEARCHED = 24;
++const RETRY = 60_000;
++const MOST_WATCHED = 6;
++const MOST_CHANGED = 500;
++const FIRST_LOOKS = 4_000;
++export const LATELY = 12;
++
++export interface Place {
++  readonly home: string | null;
++  readonly git: boolean;
++}
++
++const depth = (path: string) => path.split("/").filter(Boolean).length;
++const SHALLOWEST = 3;
++const isTop = (path: string) => depth(path) < (path.startsWith("/tmp/") ? 2 : SHALLOWEST);
++export const isWide = (path: string) =>
++  isTop(path) || (/^\/(?:Users|home)\//.test(path) && depth(path) === SHALLOWEST);
++
++type OnPlace = (start: string, place: Place) => void;
++
++interface SearchProps {
++  readonly environmentId: EnvironmentId;
++  readonly start: string;
++  readonly onPlace: OnPlace;
++}
++
++function Home({
++  environmentId,
++  start,
++  at,
++  top,
++  onPlace,
++}: SearchProps & { readonly at: string; readonly top: string | null }) {
++  const head = useFile(environmentId, at, ".git/HEAD");
++  const asked = head.data !== null || (head.error !== null && !head.loading);
++  const link = useFile(environmentId, at, asked && !head.data?.exists ? ".git" : null);
++  const found = head.data?.exists === true || link.data?.exists === true;
++  const done = found || (asked && (link.data !== null || (link.error !== null && !link.loading)));
++  const up = parentOf(at);
++  useEffect(() => {
++    if (found) onPlace(start, { home: at, git: true });
++  }, [found, start, at, onPlace]);
++  if (!done || found) return null;
++  return isTop(up) || at === top ? (
++    <Plain environmentId={environmentId} start={start} onPlace={onPlace} />
++  ) : (
++    <Home
++      key={up}
++      environmentId={environmentId}
++      start={start}
++      at={up}
++      top={top}
++      onPlace={onPlace}
++    />
++  );
++}
++
++function Plain({ environmentId, start, onPlace }: SearchProps) {
++  const { data, error, loading } = useFolder(environmentId, start, "");
++  const there = data !== null;
++  const failed = !there && error !== null && !loading;
++  useEffect(() => {
++    if (there || failed) onPlace(start, { home: there ? start : null, git: false });
++  }, [there, failed, start, onPlace]);
++  return null;
++}
++
++function usePlaces() {
++  const [places, setPlaces] = useState<
++    ReadonlyMap<string, Place & { readonly tries: number; readonly again: number }>
++  >(() => new Map());
++  const onPlace: OnPlace = (start, place) =>
++    setPlaces((before) => {
++      const tries = (before.get(start)?.tries ?? 0) + 1;
++      const again =
++        place.home === null ? Date.now() + RETRY * 2 ** Math.min(tries - 1, 5) : Infinity;
++      return new Map(before).set(start, { ...place, tries, again });
++    });
++  const next = Math.min(...[...places.values()].map(({ again }) => again));
++  useEffect(() => {
++    if (!Number.isFinite(next)) return;
++    const timer = setTimeout(
++      () =>
++        setPlaces(
++          (before) =>
++            new Map(
++              [...before].map(([start, entry]) => [
++                start,
++                entry.again <= Date.now() ? { ...entry, again: -1 } : entry,
++              ]),
++            ),
++        ),
++      Math.max(0, next - Date.now()) + 50,
++    );
++    return () => clearTimeout(timer);
++  }, [next]);
++
++  const repositories = [
++    ...new Set(
++      [...places.values()].flatMap(({ home, git }) => (git && home !== null ? [home] : [])),
++    ),
++  ];
++  const placeOf = (start: string): Place | undefined => {
++    const known = places.get(start);
++    if (known && known.again >= 0) return known;
++    const home = repositories.find((folder) => start === folder || below(folder, start) !== null);
++    return home === undefined ? undefined : { home, git: true };
++  };
++  return { placeOf, onPlace };
++}
++
++interface Seen {
++  readonly repository: boolean;
++  readonly changed: ReadonlyArray<FileAct>;
++}
++
++function Watch({
++  environmentId,
++  root,
++  folder,
++  step,
++  onSeen,
++}: {
++  readonly environmentId: EnvironmentId;
++  readonly root: string;
++  readonly folder: string;
++  readonly step: number;
++  readonly onSeen: (folder: string, seen: Seen | null) => void;
++}) {
++  const found = useChangedFiles(environmentId, folder, step);
++  const before = useRef<ReadonlyMap<string, FileAct>>(new Map());
++  const [born] = useState(() => Date.now());
++  const onSeenRef = useRef(onSeen);
++  onSeenRef.current = onSeen;
++  useEffect(() => {
++    if (found === null) return;
++    // Ignore initial snapshot churn so pre-existing dirty files do not flash on panel open.
++    const at = Date.now() - born < FIRST_LOOKS ? 0 : Date.now();
++    const next = new Map<string, FileAct>();
++    for (const { path: name, added, removed } of found.files) {
++      if (next.size >= MOST_CHANGED) break;
++      const own = ownChange(folder, found.folder, name);
++      const place = own === null ? null : placeIn(root, `${folder}/${own}`);
++      if (!place) continue;
++      const isNew = name.endsWith("/");
++      const path = isNew ? `${place}/` : place;
++      const label = isNew ? "new files" : added + removed === 0 ? "a change" : `+${added} -${removed}`;
++      const last = before.current.get(path);
++      next.set(
++        path,
++        last?.label === label
++          ? last
++          : { key: `git ${path} ${label}:0`, run: "", at, act: "changed", path, label, guessed: false },
++      );
++    }
++    before.current = next;
++    onSeenRef.current(folder, { repository: found.repository, changed: [...next.values()] });
++  }, [found, root, folder, born]);
++  useEffect(() => () => onSeenRef.current(folder, null), [folder]);
++  return null;
++}
++
++const startOf = (root: string, { path }: FileAct) =>
++  isAbsolute(path) ? parentOf(path) : parentOf(`${root}/${path}`);
++
++export function useWorkplaces(
++  environmentId: EnvironmentId,
++  root: string,
++  steps: ReadonlyArray<FileAct>,
++  step: number,
++) {
++  const { placeOf, onPlace } = usePlaces();
++  const [seen, setSeen] = useState<ReadonlyMap<string, Seen>>(() => new Map());
++  const onSeen = (folder: string, next: Seen | null) =>
++    setSeen((before) => {
++      const after = new Map(before);
++      if (next === null) after.delete(folder);
++      else after.set(folder, next);
++      return after;
++    });
++  const outside = foldersOutside(steps);
++  const plain = seen.get(root)?.repository === false;
++  const inside = plain
++    ? foldersInside(steps).map((folder) => (folder === "" ? root : `${root}/${folder}`))
++    : [];
++
++  const starts = new Set([...inside, ...outside]);
++  const homes = new Set<string>();
++  const recent = new Set<string>();
++  steps.toReversed().forEach((entry, index) => {
++    const start = startOf(root, entry);
++    if (!starts.has(start) || (homes.size >= MOST_WATCHED && index >= LATELY)) return;
++    const place = placeOf(start);
++    if (!place?.git || place.home === null || place.home === root) return;
++    if (homes.size < MOST_WATCHED) homes.add(place.home);
++    if (index < LATELY) recent.add(place.home);
++  });
++  const watched = [...homes];
++  const changed = [...seen.values()].flatMap((entry) => entry.changed);
++  const searched = [
++    ...inside.map((start) => ({ start, top: root })),
++    ...outside.map((start) => ({ start, top: null })),
++  ]
++    .slice(-MOST_SEARCHED)
++    .filter(({ start }) => placeOf(start) === undefined)
++    .slice(-AT_ONCE);
++
++  const watchers =
++    root === "" ? null : (
++      <>
++        {searched.map(({ start, top }) => (
++          <ActivityBoundary key={start} fallback={null}>
++            <Home
++              environmentId={environmentId}
++              start={start}
++              at={start}
++              top={top}
++              onPlace={onPlace}
++            />
++          </ActivityBoundary>
++        ))}
++        {[root, ...watched].map((folder) => (
++          <ActivityBoundary key={`git ${folder}`} fallback={null}>
++            <Watch
++              environmentId={environmentId}
++              root={root}
++              folder={folder}
++              step={folder === root || recent.has(folder) ? step : 0}
++              onSeen={onSeen}
++            />
++          </ActivityBoundary>
++        ))}
++      </>
++    );
++
++  return { outside, placeOf, changed, watchers };
++}
+diff --git a/apps/web/src/components/liveActivity/shell.ts b/apps/web/src/components/liveActivity/shell.ts
+new file mode 100644
+index 00000000..462acf3d
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/shell.ts
+@@ -0,0 +1,455 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++// Takes a shell script apart into its commands without executing any of it.
++// Loops, conditions and functions stay closed because static parsing cannot tell which branch ran.
++
++type Piece = string | { readonly name: string; readonly quoted: boolean };
++
++export interface Word {
++  readonly pieces: ReadonlyArray<Piece>;
++  readonly fixed: boolean;
++  readonly bare: boolean;
++}
++
++export type Node =
++  | {
++      readonly kind: "command";
++      readonly words: ReadonlyArray<Word>;
++      readonly writes: ReadonlyArray<Word>;
++      readonly reads: ReadonlyArray<Word>;
++    }
++  | { readonly kind: "pipe"; readonly parts: ReadonlyArray<Node> }
++  | { readonly kind: "group"; readonly body: ReadonlyArray<Chain>; readonly apart: boolean }
++  | { readonly kind: "maybe"; readonly moves: boolean; readonly writes: ReadonlyArray<Word> };
++
++export interface Chain {
++  readonly links: ReadonlyArray<{ readonly sign: "" | "&&" | "||"; readonly node: Node }>;
++  readonly background: boolean;
++}
++
++type Token =
++  | { readonly type: "word"; readonly word: Word; readonly text: string }
++  | { readonly type: "sign"; readonly sign: string }
++  | { readonly type: "file"; readonly way: "in" | "out"; readonly word: Word };
++
++class Unreadable extends Error {}
++
++const SIGNS = ["&&", "||", ";;&", ";;", ";&", "|&", "&", "|", ";", "\n", "(", ")"];
++const MOVERS = new Set(["cd", "chdir", "pushd", "popd", "source", ".", "eval"]);
++const CLOSERS: Readonly<Record<string, string>> = {
++  if: "fi",
++  for: "done",
++  while: "done",
++  until: "done",
++  select: "done",
++  case: "esac",
++  "{": "}",
++};
++const MOST_NESTED = 50;
++const OPENERS = new Set(["then", "do", "else", "elif", "if", "while", "until", "{", "!", "time"]);
++
++function past(text: string, from: number): number {
++  const open = text[from]!;
++  const close = open === "(" ? ")" : open === "{" ? "}" : "`";
++  let depth = 0;
++  for (let index = from; index < text.length; index += 1) {
++    const char = text[index]!;
++    if (char === "\\") index += 1;
++    else if (char === "'" && open !== "`") index = text.indexOf("'", index + 1);
++    else if (char === '"' && open !== "`") index = pastQuote(text, index) - 1;
++    else if (char === close && (open !== "`" || index > from)) {
++      depth -= 1;
++      if (depth <= 0) return index + 1;
++    } else if (char === open) depth += 1;
++    if (index < from) break;
++  }
++  throw new Unreadable();
++}
++
++function pastQuote(text: string, from: number): number {
++  for (let index = from + 1; index < text.length; index += 1) {
++    const char = text[index]!;
++    if (char === "\\") index += 1;
++    else if (char === '"') return index + 1;
++    else if (char === "`") index = past(text, index) - 1;
++    else if (char === "$" && (text[index + 1] === "(" || text[index + 1] === "{")) {
++      index = past(text, index + 1) - 1;
++    }
++  }
++  throw new Unreadable();
++}
++
++function tokensOf(text: string, windows: boolean): ReadonlyArray<Token> {
++  const tokens: Token[] = [];
++  const inline: Array<{ readonly end: string; readonly tabs: boolean }> = [];
++  let index = 0;
++
++  const readWord = (): { readonly word: Word; readonly text: string } => {
++    const pieces: Piece[] = [];
++    let plain = "";
++    let fixed = true;
++    let bare = true;
++    const from = index;
++    const flush = () => {
++      if (plain !== "") pieces.push(plain);
++      plain = "";
++    };
++    const variable = (quoted: boolean) => {
++      if (text[index] === "`") {
++        index = past(text, index);
++        fixed = false;
++        return;
++      }
++      const name = /^\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})/.exec(text.slice(index, index + 80));
++      if (name) {
++        flush();
++        pieces.push({ name: (name[1] ?? name[2])!, quoted });
++        index += name[0].length;
++      } else if (text[index + 1] === "(" || text[index + 1] === "{") {
++        index = past(text, index + 1);
++        fixed = false;
++      } else if (/[\w?@*#!$-]/.test(text[index + 1] ?? "")) {
++        index += 2;
++        fixed = false;
++      } else {
++        plain += "$";
++        index += 1;
++      }
++    };
++    while (index < text.length) {
++      const char = text[index]!;
++      if (/\s/.test(char) || /[;|&<>()]/.test(char)) {
++        if ((char === "<" || char === ">") && text[index + 1] === "(") throw new Unreadable();
++        break;
++      }
++      if (char === "'") {
++        const end = text.indexOf("'", index + 1);
++        if (end < 0) throw new Unreadable();
++        plain += text.slice(index + 1, end);
++        index = end + 1;
++        bare = false;
++      } else if (char === '"') {
++        bare = false;
++        index += 1;
++        while (text[index] !== '"') {
++          if (index >= text.length) throw new Unreadable();
++          const inner = text[index]!;
++          if (inner === "$" || inner === "`") variable(true);
++          else if (!windows && inner === "\\" && /["\\$`\n]/.test(text[index + 1] ?? "")) {
++            if (text[index + 1] !== "\n") plain += text[index + 1];
++            index += 2;
++          } else {
++            plain += inner;
++            index += 1;
++          }
++        }
++        index += 1;
++      } else if (char === "$" && text[index + 1] === "'") {
++        const end = /^\$'(?:[^'\\]|\\[\s\S])*'/.exec(text.slice(index));
++        if (!end) throw new Unreadable();
++        index += end[0].length;
++        fixed = false;
++        bare = false;
++      } else if (char === "$" || char === "`") {
++        variable(false);
++        bare = false;
++      } else if (char === "\\" && !windows) {
++        if (index + 1 >= text.length) throw new Unreadable();
++        if (text[index + 1] !== "\n") {
++          plain += text[index + 1];
++          bare = false;
++        }
++        index += 2;
++      } else {
++        // Brace expansion like {a,b} is non-fixed; literal reflog braces like stash@{0} stay fixed.
++        if (
++          /[*?[\]]/.test(char) ||
++          (char === "{" && /^\{[^{}\s]*(?:,|\.\.)[^{}\s]*\}/.test(text.slice(index, index + 400)))
++        ) {
++          fixed = false;
++        }
++        plain += char;
++        index += 1;
++      }
++    }
++    flush();
++    return { word: { pieces, fixed, bare }, text: bare ? text.slice(from, index) : "" };
++  };
++
++  const skipSpace = () => {
++    while (
++      index < text.length &&
++      (text[index] === " " ||
++        text[index] === "\t" ||
++        (text[index] === "\\" && text[index + 1] === "\n" && !windows))
++    ) {
++      index += text[index] === "\\" ? 2 : 1;
++    }
++  };
++
++  while (index < text.length) {
++    skipSpace();
++    if (index >= text.length) break;
++    const char = text[index]!;
++    if (char === "\r") {
++      index += 1;
++      continue;
++    }
++    if (char === "#") {
++      const end = text.indexOf("\n", index);
++      index = end < 0 ? text.length : end;
++      continue;
++    }
++    const start =
++      tokens.length === 0 || tokens.at(-1)!.type === "sign" || OPENERS.has(wordText(tokens.at(-1)));
++    if (start && text.startsWith("((", index)) {
++      index = past(text, index);
++      tokens.push({ type: "word", word: { pieces: [], fixed: false, bare: false }, text: "" });
++      continue;
++    }
++    if (start && /^\[\[\s/.test(text.slice(index, index + 3))) {
++      const end = /\s\]\](?=[\s;&|)]|$)/.exec(text.slice(index));
++      if (!end) throw new Unreadable();
++      index += end.index + 3;
++      tokens.push({ type: "word", word: { pieces: [], fixed: false, bare: false }, text: "" });
++      continue;
++    }
++    const redirect = /^(?:(\d*)(<<<|<<-?|<>|<&|>&|>>|>\||<|>)|(&>>?))/.exec(
++      text.slice(index, index + 12),
++    );
++    if (redirect) {
++      const [whole, stream = "", sign = "", both] = redirect;
++      index += whole.length;
++      skipSpace();
++      if (sign.startsWith("<<") && sign !== "<<<") {
++        const at = index;
++        const { word } = readWord();
++        const end = word.pieces.map((piece) => (typeof piece === "string" ? piece : "")).join("");
++        if (index === at || end === "") throw new Unreadable();
++        inline.push({ end, tabs: sign === "<<-" });
++        continue;
++      }
++      const at = index;
++      const { word } = readWord();
++      if (index === at) throw new Unreadable();
++      const only = word.pieces.length === 1 ? word.pieces[0] : null;
++      if (
++        sign === "<<<" ||
++        sign === "<&" ||
++        (sign === ">&" && typeof only === "string" && /^[\d-]+$/.test(only))
++      ) {
++        continue;
++      }
++      if (sign.startsWith("<")) tokens.push({ type: "file", way: "in", word });
++      else if (both !== undefined || stream === "" || stream === "1") {
++        tokens.push({ type: "file", way: "out", word });
++      }
++      continue;
++    }
++    const sign = SIGNS.find((candidate) => text.startsWith(candidate, index));
++    if (sign !== undefined) {
++      index += sign.length;
++      tokens.push({ type: "sign", sign });
++      if (sign !== "\n") continue;
++      for (const { end, tabs } of inline.splice(0)) {
++        let closed = false;
++        while (!closed && index < text.length) {
++          const stop = text.indexOf("\n", index);
++          const line = text.slice(index, stop < 0 ? text.length : stop);
++          index = stop < 0 ? text.length : stop + 1;
++          closed = (tabs ? line.replace(/^\t+/, "") : line) === end;
++        }
++        if (!closed) throw new Unreadable();
++      }
++      continue;
++    }
++    const at = index;
++    const found = readWord();
++    if (index === at) throw new Unreadable();
++    tokens.push({ type: "word", ...found });
++  }
++  if (inline.length > 0) throw new Unreadable();
++  return tokens;
++}
++
++const wordText = (token: Token | undefined) =>
++  token?.type === "word" && token.word.bare ? token.text : "";
++
++function parse(tokens: ReadonlyArray<Token>): ReadonlyArray<Chain> {
++  let at = 0;
++  let depth = 0;
++  const sign = () => {
++    const token = tokens[at];
++    return token?.type === "sign" ? token.sign : null;
++  };
++  const redirects = () => {
++    const writes: Word[] = [];
++    for (let token = tokens[at]; token?.type === "file"; token = tokens[at]) {
++      if (token.way === "out") writes.push(token.word);
++      at += 1;
++    }
++    return writes;
++  };
++
++  const skip = (opener: string): Node => {
++    const open = [CLOSERS[opener]!];
++    let start = OPENERS.has(opener);
++    let moves = false;
++    at += 1;
++    while (open.length > 0) {
++      const token = tokens[at];
++      if (token === undefined) throw new Unreadable();
++      const inCase = open.at(-1) === "esac";
++      if (token.type === "sign") {
++        if (token.sign === "(" && !(inCase && !start)) open.push(")");
++        else if (token.sign === ")" && open.at(-1) === ")") open.pop();
++        else if (token.sign === ")" && !inCase) throw new Unreadable();
++        start = true;
++      } else if (token.type === "word") {
++        const text = wordText(token);
++        if (start && text === open.at(-1)) {
++          open.pop();
++          start = false;
++        } else if (start && CLOSERS[text] !== undefined) {
++          open.push(CLOSERS[text]);
++          start = OPENERS.has(text);
++        } else {
++          if (start && MOVERS.has(text)) moves = true;
++          start = start && OPENERS.has(text);
++        }
++      }
++      at += 1;
++    }
++    return { kind: "maybe", moves, writes: redirects() };
++  };
++
++  const inside = (end: ")" | "}"): ReadonlyArray<Chain> => {
++    depth += 1;
++    if (depth > MOST_NESTED) throw new Unreadable();
++    const body = list(end);
++    at += 1;
++    depth -= 1;
++    return body;
++  };
++
++  const command = (): Node => {
++    const words: Word[] = [];
++    const writes: Word[] = [];
++    const reads: Word[] = [];
++    while (wordText(tokens[at]) === "!" || wordText(tokens[at]) === "time") at += 1;
++    if (sign() === "(") {
++      at += 1;
++      const body = inside(")");
++      const files = redirects();
++      const group: Node = { kind: "group", body, apart: true };
++      return files.length === 0
++        ? group
++        : {
++            kind: "pipe",
++            parts: [group, { kind: "command", words: [], writes: files, reads: [] }],
++          };
++    }
++    const first = wordText(tokens[at]);
++    if (first === "{") {
++      at += 1;
++      const body = inside("}");
++      const files = redirects();
++      const chains: ReadonlyArray<Chain> =
++        files.length === 0
++          ? body
++          : [
++              ...body,
++              {
++                links: [{ sign: "", node: { kind: "command", words: [], writes: files, reads: [] } }],
++                background: false,
++              },
++            ];
++      return { kind: "group", body: chains, apart: false };
++    }
++    if (CLOSERS[first] !== undefined) return skip(first);
++    if (first === "function") {
++      while (wordText(tokens[at]) !== "{") {
++        if (tokens[at] === undefined) throw new Unreadable();
++        at += 1;
++      }
++      const body = skip("{");
++      return body.kind === "maybe" ? { ...body, moves: false } : body;
++    }
++    for (
++      let token = tokens[at];
++      token !== undefined && token.type !== "sign";
++      token = tokens[at]
++    ) {
++      if (token.type === "word") words.push(token.word);
++      else (token.way === "out" ? writes : reads).push(token.word);
++      at += 1;
++    }
++    if (sign() === "(") {
++      const next = tokens[at + 1];
++      if (words.length !== 1 || next?.type !== "sign" || next.sign !== ")") {
++        throw new Unreadable();
++      }
++      at += 2;
++      while (sign() === "\n") at += 1;
++      if (wordText(tokens[at]) !== "{") throw new Unreadable();
++      const body = skip("{");
++      return body.kind === "maybe" ? { ...body, moves: false } : body;
++    }
++    if (words.length === 0 && writes.length === 0 && reads.length === 0) throw new Unreadable();
++    return { kind: "command", words, writes, reads };
++  };
++
++  const pipe = (): Node => {
++    const parts = [command()];
++    while (sign() === "|" || sign() === "|&") {
++      at += 1;
++      while (sign() === "\n") at += 1;
++      parts.push(command());
++    }
++    return parts.length === 1 ? parts[0]! : { kind: "pipe", parts };
++  };
++
++  function list(end: ")" | "}" | null): ReadonlyArray<Chain> {
++    const chains: Chain[] = [];
++    for (;;) {
++      while (sign() === ";" || sign() === "\n") at += 1;
++      if (tokens[at] === undefined) {
++        if (end !== null) throw new Unreadable();
++        return chains;
++      }
++      if (end === ")" ? sign() === ")" : end === "}" && wordText(tokens[at]) === "}") {
++        return chains;
++      }
++      const links: Array<Chain["links"][number]> = [{ sign: "", node: pipe() }];
++      for (let joined = sign(); joined === "&&" || joined === "||"; joined = sign()) {
++        at += 1;
++        while (sign() === "\n") at += 1;
++        links.push({ sign: joined, node: pipe() });
++      }
++      const background = sign() === "&";
++      if (background) at += 1;
++      chains.push({ links, background });
++      const after = sign();
++      if (
++        !background &&
++        tokens[at] !== undefined &&
++        after !== ";" &&
++        after !== "\n" &&
++        !(end === ")" && after === ")")
++      ) {
++        throw new Unreadable();
++      }
++    }
++  }
++  return list(null);
++}
++
++/** Parses a shell script into command chains, or returns null when it cannot be read with certainty. */
++export function readScript(text: string, windows = false): ReadonlyArray<Chain> | null {
++  if (windows && /[{`]|@['"]/.test(text)) return null;
++  try {
++    return parse(tokensOf(text, windows));
++  } catch (error) {
++    if (error instanceof Unreadable) return null;
++    throw error;
++  }
++}
+diff --git a/apps/web/src/components/liveActivity/store.ts b/apps/web/src/components/liveActivity/store.ts
+new file mode 100644
+index 00000000..5a392e6e
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/store.ts
+@@ -0,0 +1,109 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import { useSyncExternalStore } from "react";
++
++export type ActivityTab = "tree" | "touched" | "log" | "git";
++
++interface PanelState {
++  readonly open: boolean;
++  readonly tab: ActivityTab;
++  readonly follow: boolean;
++}
++
++const KEY = "t3code:live-activity:v1";
++const NONE: ReadonlySet<string> = new Set();
++const TABS: ReadonlyArray<ActivityTab> = ["tree", "touched", "log", "git"];
++
++function load(): PanelState {
++  try {
++    const raw = typeof window === "undefined" ? null : window.localStorage.getItem(KEY);
++    const saved = JSON.parse(raw ?? "{}") as Partial<PanelState>;
++    return {
++      open: saved.open === true,
++      tab: TABS.includes(saved.tab as ActivityTab) ? (saved.tab as ActivityTab) : "tree",
++      follow: saved.follow !== false,
++    };
++  } catch {
++    return { open: false, tab: "tree", follow: true };
++  }
++}
++
++let state = load();
++const listeners = new Set<() => void>();
++
++export function setLiveActivityPanel(change: Partial<PanelState>) {
++  state = { ...state, ...change };
++  for (const listener of listeners) listener();
++  try {
++    window.localStorage.setItem(KEY, JSON.stringify(state));
++  } catch {
++    // Storage may be unavailable or full; panel falls back to in-memory state.
++  }
++}
++
++export function useLiveActivityPanel(): PanelState {
++  return useSyncExternalStore(
++    (listener) => {
++      listeners.add(listener);
++      return () => {
++        listeners.delete(listener);
++      };
++    },
++    () => state,
++  );
++}
++
++const opened = new Map<string, ReadonlySet<string>>();
++
++export const openedFolders = (thread: string) => opened.get(thread) ?? NONE;
++
++export function keepFolders(thread: string, folders: ReadonlySet<string>) {
++  opened.delete(thread);
++  opened.set(thread, folders);
++  if (opened.size > 50) {
++    const oldest = opened.keys().next().value;
++    if (oldest !== undefined) opened.delete(oldest);
++  }
++}
++
++// One visibility-aware clock shared across all activity rows.
++let now = Date.now();
++const clockListeners = new Set<() => void>();
++let stopClock: (() => void) | null = null;
++
++function startClock(): () => void {
++  let timer: ReturnType<typeof setInterval> | undefined;
++  const tick = () => {
++    now = Date.now();
++    for (const listener of [...clockListeners]) listener();
++  };
++  const run = () => {
++    clearInterval(timer);
++    timer = document.hidden ? undefined : setInterval(tick, 30_000);
++  };
++  const onShown = () => {
++    run();
++    if (!document.hidden) tick();
++  };
++  document.addEventListener("visibilitychange", onShown);
++  now = Date.now();
++  run();
++  return () => {
++    document.removeEventListener("visibilitychange", onShown);
++    clearInterval(timer);
++  };
++}
++
++function watchClock(listener: () => void) {
++  clockListeners.add(listener);
++  stopClock ??= startClock();
++  return () => {
++    clockListeners.delete(listener);
++    if (clockListeners.size > 0) return;
++    stopClock?.();
++    stopClock = null;
++  };
++}
++
++export function useActivityNow(): number {
++  return useSyncExternalStore(watchClock, () => now);
++}
+diff --git a/apps/web/src/components/liveActivity/views.tsx b/apps/web/src/components/liveActivity/views.tsx
+new file mode 100644
+index 00000000..0792eee8
+--- /dev/null
++++ b/apps/web/src/components/liveActivity/views.tsx
+@@ -0,0 +1,326 @@
++// Adapted from git-pi-e/t3-foyer (MIT License, Copyright (c) 2026 git-pi-e).
++import type { ScopedThreadRef } from "@t3tools/contracts";
++import { part, plural, useGT } from "gt-react";
++import { ExternalLinkIcon, FileIcon, FolderIcon, GitBranchIcon, XIcon } from "lucide-react";
++import { useEffect, useRef, useState } from "react";
++
++import { Button } from "~/components/ui/button";
++import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
++
++import {
++  formatActivityTime,
++  nameOf,
++  parentOf,
++  shortFolder,
++  type FileAct,
++  type Touch,
++} from "./activity";
++import { useLoadEarlier, type ActivityToolCalls } from "./host";
++import { ActivityEmpty, ActTag, LongList } from "./parts";
++import { useActivityNow } from "./store";
++
++type OpenFile = (path: string) => void;
++
++function RowDetails({
++  act,
++  now,
++  times = 1,
++}: {
++  readonly act: FileAct;
++  readonly now: number;
++  readonly times?: number;
++}) {
++  const gt = useGT();
++  const git = act.act === "git";
++  const path = act.path.replace(/\/$/, "");
++  const folder = shortFolder(git ? path : parentOf(path));
++  const placeLabel =
++    folder || (git && act.guessed ? gt`Folder not known` : gt`Project folder`);
++  const detail = act.act === "changed" ? act.label : formatActivityTime(act.at, now);
++
++  return (
++    <>
++      {git ? (
++        <GitBranchIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
++      ) : path === act.path ? (
++        <FileIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
++      ) : (
++        <FolderIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
++      )}
++      <span className="flex min-w-0 flex-1 flex-col">
++        <strong className="truncate text-xs font-medium text-foreground">
++          {git ? act.label : nameOf(path)}
++        </strong>
++        <span className="truncate text-[11px] text-muted-foreground tabular-nums">
++          {times > 1
++            ? gt`${{ place: placeLabel }} · ${{ detail }} · ${{ count: times }} times`
++            : gt`${{ place: placeLabel }} · ${{ detail }}`}
++        </span>
++      </span>
++    </>
++  );
++}
++
++function TouchedRow({
++  act,
++  times,
++  now,
++  onHistory,
++  onOpen,
++}: {
++  readonly act: FileAct;
++  readonly times: number;
++  readonly now: number;
++  readonly onHistory: OpenFile;
++  readonly onOpen: OpenFile;
++}) {
++  const gt = useGT();
++  return (
++    <li className="flex items-center gap-0.5">
++      <SharedTooltipTrigger
++        render={
++          <button
++            type="button"
++            onClick={() => onHistory(act.path)}
++            className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
++          />
++        }
++        label={gt`History of ${{ path: act.path }}`}
++      >
++        <RowDetails act={act} now={now} times={times} />
++        <ActTag act={act} />
++      </SharedTooltipTrigger>
++      <SharedTooltipTrigger
++        render={
++          <Button
++            variant="ghost-muted"
++            size="icon-xs"
++            aria-label={gt`Open ${{ path: act.path }}`}
++            disabled={act.act === "delete"}
++            onClick={() => onOpen(act.path)}
++          />
++        }
++        label={gt`Open file`}
++      >
++        <ExternalLinkIcon className="size-3.5" aria-hidden />
++      </SharedTooltipTrigger>
++    </li>
++  );
++}
++
++export function Touched({
++  files,
++  changed,
++  onHistory,
++  onOpen,
++}: {
++  readonly files: ReadonlyArray<Touch>;
++  readonly changed: ReadonlyArray<FileAct>;
++  readonly onHistory: OpenFile;
++  readonly onOpen: OpenFile;
++}) {
++  const gt = useGT();
++  const now = useActivityNow();
++  const others = changed.toSorted((a, b) => b.at - a.at || a.path.localeCompare(b.path));
++  if (files.length === 0 && others.length === 0) {
++    return <ActivityEmpty>{gt`No files yet. They appear here as the agent works.`}</ActivityEmpty>;
++  }
++  return (
++    <>
++      {files.length > 0 ? (
++        <LongList rows={files}>
++          {({ last, times }) => (
++            <TouchedRow
++              key={last.path}
++              act={last}
++              times={times}
++              now={now}
++              onHistory={onHistory}
++              onOpen={onOpen}
++            />
++          )}
++        </LongList>
++      ) : null}
++      {others.length > 0 ? (
++        <div className="mt-2.5 border-t border-border/70 pt-2">
++          <p className="px-1.5 pb-1 text-xs font-medium text-foreground">
++            {gt`Changed in Git`}
++            <span className="block text-[11px] font-normal text-muted-foreground">
++              {gt`Modified by a script or outside a named step.`}
++            </span>
++          </p>
++          <LongList rows={others}>
++            {(act) => <LogRow key={act.path} act={act} now={now} onOpen={onOpen} />}
++          </LongList>
++        </div>
++      ) : null}
++    </>
++  );
++}
++
++function LogRow({
++  act,
++  now,
++  onOpen,
++}: {
++  readonly act: FileAct;
++  readonly now: number;
++  readonly onOpen: OpenFile;
++}) {
++  if (act.act === "git" || act.path.endsWith("/")) {
++    return (
++      <li>
++        <div className="flex items-center gap-2 rounded-md px-1.5 py-1.5">
++          <RowDetails act={act} now={now} />
++          {act.act === "git" ? null : <ActTag act={act} />}
++        </div>
++      </li>
++    );
++  }
++  return (
++    <li>
++      <SharedTooltipTrigger
++        render={
++          <button
++            type="button"
++            onClick={() => onOpen(act.path)}
++            className="flex w-full cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
++          />
++        }
++        label={act.path}
++      >
++        <RowDetails act={act} now={now} />
++        <ActTag act={act} />
++      </SharedTooltipTrigger>
++    </li>
++  );
++}
++
++export function Log({
++  acts,
++  file,
++  onClear,
++  onOpen,
++}: {
++  readonly acts: ReadonlyArray<FileAct>;
++  readonly file: string | null;
++  readonly onClear: () => void;
++  readonly onOpen: OpenFile;
++}) {
++  const gt = useGT();
++  const now = useActivityNow();
++  const rows = (
++    file === null ? acts : acts.filter(({ act, path }) => act !== "git" && path === file)
++  ).toReversed();
++
++  return (
++    <>
++      {file === null ? null : (
++        <div className="mb-1.5 flex items-center justify-between gap-1 rounded-md bg-accent/60 py-0.5 ps-2 pe-0.5 text-xs">
++          <SharedTooltipTrigger
++            render={<span className="min-w-0 truncate text-foreground" />}
++            label={file}
++          >
++            {gt`Only ${{ name: nameOf(file) }}`}
++          </SharedTooltipTrigger>
++          <SharedTooltipTrigger
++            render={
++              <Button
++                variant="ghost-muted"
++                size="icon-xs"
++                aria-label={gt`Show every file`}
++                onClick={onClear}
++              />
++            }
++            label={gt`Show every file`}
++          >
++            <XIcon className="size-3.5" aria-hidden />
++          </SharedTooltipTrigger>
++        </div>
++      )}
++      {rows.length === 0 ? (
++        <ActivityEmpty>
++          {gt`Nothing yet. Each file and Git command appears here as it finishes.`}
++        </ActivityEmpty>
++      ) : (
++        <LongList rows={rows}>
++          {(act) => <LogRow key={act.key} act={act} now={now} onOpen={onOpen} />}
++        </LongList>
++      )}
++    </>
++  );
++}
++
++export function Git({ acts, onOpen }: { readonly acts: ReadonlyArray<FileAct>; readonly onOpen: OpenFile }) {
++  const gt = useGT();
++  const now = useActivityNow();
++  const rows = acts.filter(({ act }) => act === "git").toReversed();
++  return (
++    <>
++      {rows.length === 0 ? <ActivityEmpty>{gt`No Git commands yet.`}</ActivityEmpty> : null}
++      {rows.length > 0 ? (
++        <LongList rows={rows}>
++          {(act) => <LogRow key={act.key} act={act} now={now} onOpen={onOpen} />}
++        </LongList>
++      ) : null}
++      <p className="px-2 pt-2 text-[11px] text-muted-foreground">
++        {gt`Commands inside loops and conditionals are omitted when execution cannot be determined statically.`}
++      </p>
++    </>
++  );
++}
++
++export function Earlier({
++  threadRef,
++  folded,
++  more,
++  empty,
++}: Pick<ActivityToolCalls, "folded" | "more"> & {
++  readonly threadRef: ScopedThreadRef;
++  readonly empty: boolean;
++}) {
++  const gt = useGT();
++  const load = useLoadEarlier();
++  const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
++  const tried = useRef(false);
++  const include = async (anchors: ReadonlyArray<string | null>) => {
++    setState("loading");
++    let worked = true;
++    for (const anchor of anchors) worked = (await load(threadRef, anchor)) && worked;
++    setState(worked ? "idle" : "failed");
++  };
++  const newest = folded.map(({ anchor }) => anchor).toReversed();
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- fetches the newest folded turn once when an older thread opens with no expanded tool steps
++  useEffect(() => {
++    if (tried.current || !empty || newest.length === 0) return;
++    tried.current = true;
++    void include(newest.slice(0, 1));
++  });
++  if (folded.length === 0 && !more) return null;
++  const steps = folded.reduce((sum, turn) => sum + turn.steps, 0);
++  return (
++    <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-border/70 pt-2 text-xs text-muted-foreground">
++      <p className="min-w-0 truncate">
++        {state === "failed"
++          ? gt`Could not load earlier steps. Try again.`
++          : steps > 0 && !more
++            ? gt`${plural(
++                { count: steps },
++                {
++                  one: part`${{ shown: steps.toLocaleString() }} earlier step not included yet.`,
++                  other: part`${{ shown: steps.toLocaleString() }} earlier steps not included yet.`,
++                },
++              )}`
++            : gt`Earlier steps are not included yet.`}
++      </p>
++      <Button
++        variant="outline"
++        size="xs"
++        disabled={state === "loading"}
++        onClick={() => void include(newest.length > 0 ? newest.slice(0, 10) : [null])}
++      >
++        {state === "loading" ? gt`Loading...` : gt`Include more`}
++      </Button>
++    </footer>
++  );
++}
+diff --git a/apps/web/src/index.css b/apps/web/src/index.css
+index 718164bc..f27e16be 100644
+--- a/apps/web/src/index.css
++++ b/apps/web/src/index.css
+@@ -2868,3 +2868,44 @@ code {
+ .messages-timeline-scroll:focus-visible {
+   outline: none;
+ }
++
++/* Live activity active-step underline sweep and icon breathe (only on the currently active row). */
++[data-live-activity-panel] [data-live-activity-now]::before {
++  position: absolute;
++  inset: auto 0 0;
++  height: 2px;
++  background: linear-gradient(90deg, transparent, var(--primary) 50%, transparent);
++  content: "";
++  animation: live-activity-sweep 1.5s ease-in-out infinite;
++}
++
++[data-live-activity-panel] [data-live-activity-now] [data-live-activity-icon] {
++  animation: live-activity-breathe 1.5s ease-in-out infinite;
++}
++
++@keyframes live-activity-sweep {
++  from {
++    transform: translateX(-100%);
++  }
++  to {
++    transform: translateX(100%);
++  }
++}
++
++@keyframes live-activity-breathe {
++  50% {
++    opacity: 0.45;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  [data-live-activity-panel] [data-live-activity-now]::before,
++  [data-live-activity-panel] [data-live-activity-now] [data-live-activity-icon] {
++    animation: none;
++  }
++
++  [data-live-activity-panel] [data-live-activity-now]::before {
++    background: var(--primary);
++    opacity: 0.55;
++  }
++}

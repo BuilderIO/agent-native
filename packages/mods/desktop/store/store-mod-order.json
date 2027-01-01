@@ -191,6 +191,9 @@
     "syncthing": ["syncthing-sync-help", "syncthing-test-ignores"],
     "t3": [
       "j3-code",
+      "foyer",
+      "foyer-fleet",
+      "foyer-activity",
       "workspace-panel",
       "image-switcher",
       "captains",
@@ -245,6 +248,7 @@
   },
   "featured": [
     "j3-code",
+    "foyer",
     "excalidraw-tidy-diagram",
     "figcraft-explode-layers",
     "figcraft-classic",

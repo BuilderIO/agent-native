@@ -205,6 +205,27 @@ const messages = {
         alt: "T3 Code 討論串上方的隊長像素頭像。",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "查看需要你處理的事項",
+        workflow:
+          "在首頁回答問題、檢查失敗的工作或繼續最近的對話。在 Customize Foyer 中選擇卡片和桌布。包含 Fleet 和即時活動。",
+        alt: "顯示收件匣和最近對話的首頁",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "在畫布上排列對話",
+        workflow:
+          "開啟搜尋框旁的 Fleet，拖曳卡片將相關對話放在一起。用 Live 篩選，點選標題開啟對話。",
+        alt: "連到同一台電腦的六張對話卡片",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "追蹤代理程式讀取和修改的檔案",
+        workflow:
+          "點選對話中的脈衝圖示，在 Touched 選擇檔案即可查看歷程。在 Files 開啟 Follow 即可跟隨代理程式切換資料夾。",
+        alt: "對話旁的三個已編輯檔案",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "為 T3 Code 打造精簡的玻璃質感工作區",
@@ -802,6 +823,9 @@ const messages = {
       "thread-notifications": "對話通知",
       "thread-compaction": "對話壓縮模式",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "即時活動",
       "j3-code": "J3 Code",
       "workspace-panel": "工作區面板",
       "image-switcher": "圖片切換器",
@@ -1033,6 +1057,9 @@ const messages = {
       "thread-compaction":
         "設定每個 T3 Code 對話保留的歷程。每次迴圈都從簡短的交接筆記開始。",
       captains: "將代理程式與討論串集中在側邊欄頂端。作者 @be_arsh。",
+      foyer: "查看需要你處理的事項",
+      "foyer-fleet": "在畫布上排列對話",
+      "foyer-activity": "追蹤代理程式讀取和修改的檔案",
       "j3-code":
         "預設單行精簡對話、玻璃質感工作區、/ 選單優先顯示技能，以及確認後封存已結束對話。包含工作區面板與圖片切換器。",
       "workspace-panel":

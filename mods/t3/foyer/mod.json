@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "foyer",
+  "app": "t3",
+  "title": "Foyer",
+  "description": "Open Home to answer a waiting question, review a failed run or pick up a recent thread. Choose Fleet to arrange chats on a canvas, or Activity to follow file changes. Customize Foyer lets you choose the wallpaper and which cards appear.",
+  "summary": "See what needs your attention when you start a new chat.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "See what needs your attention when you start a new chat.",
+    "checks": [
+      {
+        "file": "apps/web/src/foyer/index.tsx",
+        "includes": "contribute(\"hero\""
+      },
+      {
+        "file": "apps/web/src/components/AppSidebarLayout.tsx",
+        "includes": "wrapSlot(\"layout\""
+      }
+    ]
+  }
+}

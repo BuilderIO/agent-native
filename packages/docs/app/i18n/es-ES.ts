@@ -255,6 +255,27 @@ const esES = {
         alt: "Retratos pixelados de los capitanes sobre sus hilos en T3 Code.",
         link: "Captains · @be_arsh",
       },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Consulta lo que necesita tu atención",
+        workflow:
+          "En Inicio puedes responder preguntas, revisar fallos y retomar chats. Elige tarjetas y fondo en Customize Foyer. Incluye Fleet y Actividad en vivo.",
+        alt: "Inicio con bandeja de entrada y chats recientes",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Organiza tus chats en un lienzo",
+        workflow:
+          "Abre Fleet junto al buscador. Arrastra las tarjetas para agruparlas, filtra con Live o pulsa un título para abrir el chat.",
+        alt: "Seis tarjetas de chat conectadas a un equipo",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Sigue los archivos que lee y modifica el agente",
+        workflow:
+          "Pulsa el icono de pulso en el chat. En Touched, elige un archivo para ver su historial. Activa Follow en Files para seguir al agente por las carpetas.",
+        alt: "Tres archivos editados junto al chat",
+      },
       "j3-code": {
         link: "J3 Code · @worlz_",
         task: "Dale a T3 Code un espacio compacto con estilo de vidrio",
@@ -863,6 +884,9 @@ const esES = {
       "thread-notifications": "Notificaciones por hilo",
       "thread-compaction": "Modo de compactación de hilos",
       captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Actividad en vivo",
       "j3-code": "J3 Code",
       "workspace-panel": "Panel de espacio de trabajo",
       "image-switcher": "Selector de imágenes",
@@ -1099,6 +1123,9 @@ const esES = {
         "Elige cuánto historial conserva cada hilo de T3 Code. Inicia cada ciclo con una nota breve.",
       captains:
         "Ten tus agentes y sus hilos arriba en la barra lateral. Por @be_arsh.",
+      foyer: "Consulta lo que necesita tu atención",
+      "foyer-fleet": "Organiza tus chats en un lienzo",
+      "foyer-activity": "Sigue los archivos que lee y modifica el agente",
       "j3-code":
         "Chats compactos en una línea por defecto, espacio con estilo de vidrio, habilidades primero en el menú / y archivo de chats cerrados con confirmación. Incluye Panel de espacio de trabajo y Selector de imágenes.",
       "workspace-panel":
