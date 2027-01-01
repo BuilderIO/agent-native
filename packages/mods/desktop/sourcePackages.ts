@@ -448,7 +448,10 @@ export const sourcePackages = {
   },
   "photocraft-turbo": {
     manifest: photocraftTurbo,
-    patchId: "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
+    patchId: "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34",
+    previousPatchIds: [
+      "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,

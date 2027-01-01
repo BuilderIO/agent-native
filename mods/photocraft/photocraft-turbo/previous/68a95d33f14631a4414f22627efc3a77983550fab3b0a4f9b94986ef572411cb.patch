@@ -1,0 +1,1012 @@
+diff --git a/crates/algo/src/resample.rs b/crates/algo/src/resample.rs
+index 11e990aba1f8cd9b33dfc523a9546960b10bc544..330d0a4ef145be7b57fab63f20a7c84be74b1838 100644
+--- a/crates/algo/src/resample.rs
++++ b/crates/algo/src/resample.rs
+@@ -604,10 +604,75 @@ pub(crate) static DERING_MAX_HELD_BANDS: std::sync::atomic::AtomicUsize = std::s
+ /// Output rows computed together by [`PassState::band`].
+ const BAND: usize = 64;
+ 
++/// Filter equal rows just once, before quantization. For a packed RGBA8
++/// band, indices map output rows to rows in data. Other bands have no map.
++struct Band {
++    rect: Rect,
++    data: Vec<f32>,
++    indices: Vec<usize>,
++}
++
++impl Band {
++    fn write(self, dst: &mut Surface) {
++        if self.indices.is_empty() {
++            dst.write_region(self.rect, &self.data);
++            return;
++        }
++        let stride = self.rect.width() as usize * 4;
++        let packed: Vec<u8> = self.data.iter().map(|v| (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8).collect();
++        drop(self.data);
++        let mut bytes = Vec::with_capacity(self.indices.len() * stride);
++        for index in self.indices {
++            bytes.extend_from_slice(&packed[index * stride..(index + 1) * stride]);
++        }
++        dst.write_interleaved(self.rect, &bytes);
++    }
++}
++
++/// One-dimensional RGBA8 pass. The other axis has a single unit tap.
++#[derive(Clone, Copy)]
++enum Axis {
++    Horizontal,
++    Vertical,
++}
++
++fn decode_row(src: &[[u8; 4]], dst: &mut [[f32; 4]]) {
++    for (&[r, g, b, a], p) in src.iter().zip(dst) {
++        let a = a as f32 / 255.0;
++        *p = [r as f32 / 255.0 * a, g as f32 / 255.0 * a, b as f32 / 255.0 * a, a];
++    }
++}
++
++/// One horizontal convolution in the same order as horizontal_fixed. The two end
++/// weights of the Keys window can be zero. Skip them for finite RGBA8 input.
++fn filter_row(row: &[[f32; 4]], out: &mut [[f32; 4]], taps: &[Taps], x_lo: i32) {
++    for (t, d) in taps.iter().zip(out) {
++        if t.weights.is_empty() {
++            continue;
++        }
++        let start = (t.start - x_lo) as usize;
++        let mut p = &row[start..start + t.weights.len()];
++        let mut w = t.weights.as_slice();
++        if let [0.0, inner @ .., 0.0] = w {
++            w = inner;
++            p = &p[1..p.len() - 1];
++        }
++        let mut acc = [0.0; 4];
++        for (s, &weight) in p.iter().zip(w) {
++            acc[0] += s[0] * weight;
++            acc[1] += s[1] * weight;
++            acc[2] += s[2] * weight;
++            acc[3] += s[3] * weight;
++        }
++        *d = acc;
++    }
++}
++
+ /// One pass prepared: its taps and the constants every band needs. [`PassState::band`] computes
+ /// one band of output rows from the source, so the parallel loop of [`resize_pass`] and
+ /// [`ResizeSteps`] run the same code and give the same pixels.
+ struct PassState {
++    axis: Option<Axis>,
+     n: usize,
+     alpha: bool,
+     /// The output extent.
+@@ -650,7 +715,17 @@ impl PassState {
+         let mut def = s.default_pixel();
+         premultiply(&mut def, n, alpha);
+         let dw = dst.width() as usize;
+-        let mut st = Self { n, alpha, dst, area, hx, vy, x_lo, x_hi, def, def_row: Vec::new(), rows_per_read: 1 };
++        // With a zero default the folded outside contribution is zero on both axes.
++        let axis = if fmt != PixelFormat::RGBA8 || s.default_bytes() != [0; 4] {
++            None
++        } else if sy == 1.0 {
++            Some(Axis::Horizontal)
++        } else if sx == 1.0 {
++            Some(Axis::Vertical)
++        } else {
++            None
++        };
++        let mut st = Self { axis, n, alpha, dst, area, hx, vy, x_lo, x_hi, def, def_row: Vec::new(), rows_per_read: 1 };
+         st.def_row = {
+             let row: Vec<f32> = st.def.iter().copied().cycle().take((x_hi - x_lo) as usize * n).collect();
+             let mut out = vec![0.0f32; dw * n];
+@@ -680,14 +755,136 @@ impl PassState {
+         }
+     }
+ 
++    /// Filter directly into the result when one axis is unchanged and the source
++    /// fits the read budget. Each pass still quantizes to the surface format.
++    fn axis_band(&self, s: &Surface, read: Rect, rect: Rect, band: &[Taps]) -> Option<Band> {
++        let axis = self.axis?;
++        if read.height() > self.rows_per_read as u32 || read.is_empty() || !s.has_tiles_in(read) {
++            return None;
++        }
++        let rw = read.width() as usize;
++        let dw = self.dst.width() as usize;
++        if matches!(axis, Axis::Horizontal) && read.height() as usize != band.len() || matches!(axis, Axis::Vertical) && rw != dw {
++            return None;
++        }
++        // Charge both the byte read and the worst-case decoded rows against
++        // the existing read budget. Horizontal filtering only decodes one row at a time.
++        let decoded = match axis {
++            Axis::Horizontal => 1,
++            Axis::Vertical => read.height(),
++        };
++        if read.height().div_ceil(4) + decoded > self.rows_per_read as u32 {
++            return None;
++        }
++        // Identify repeats before conversion. The byte representation compares in
++        // bulk and includes alpha. A band has at most TILE_SIZE input rows.
++        let mut bytes = vec![[0; 4]; rw * read.height() as usize];
++        s.read_rgba8_into(read, &mut bytes);
++        let ids: Vec<_> = photocraft_raster::matching_rows(bytes.as_flattened().chunks_exact(rw * 4).map(|row| [row])).collect();
++        let mut indices = match axis {
++            Axis::Horizontal => ids.clone(),
++            Axis::Vertical => {
++                let mut windows = std::collections::HashMap::new();
++                let mut sources = Vec::with_capacity(band.len());
++                for (y, t) in band.iter().enumerate() {
++                    if !t.weights.is_empty() {
++                        let start = (t.start - read.y0) as usize;
++                        let window = &ids[start..start + t.weights.len()];
++                        // Equal source windows at different subpixel phases still
++                        // need distinct convolutions. Check the folded weights.
++                        if let Some(prev) = windows.insert(window, y)
++                            && band[prev].weights == t.weights
++                        {
++                            sources.push(prev);
++                            continue;
++                        }
++                    }
++                    sources.push(y);
++                }
++                sources
++            }
++        };
++        // Map representatives to compact offsets while preserving row order.
++        let mut unique = Vec::with_capacity(band.len());
++        for y in 0..indices.len() {
++            let src = indices[y];
++            indices[y] = if src == y {
++                unique.push(y);
++                unique.len() - 1
++            } else {
++                indices[src]
++            };
++        }
++        // For a nearly full band, writing normally costs less than allocating
++        // and expanding a packed byte buffer.
++        if unique.len() * 4 > indices.len() * 3 {
++            indices.clear();
++            unique.clear();
++            unique.extend(0..band.len());
++        }
++        let mut out = vec![0.0; dw * unique.len() * 4];
++        let dst = out.as_chunks_mut::<4>().0.chunks_exact_mut(dw);
++        match axis {
++            Axis::Horizontal => {
++                let mut row = vec![[0.0; 4]; rw];
++                for (y, d) in unique.into_iter().zip(dst) {
++                    decode_row(&bytes[y * rw..(y + 1) * rw], &mut row);
++                    filter_row(&row, d, &self.hx, read.x0);
++                }
++            }
++            Axis::Vertical => {
++                let mut rows = Vec::with_capacity(ids.len());
++                for (y, (&id, src)) in ids.iter().zip(bytes.chunks_exact(rw)).enumerate() {
++                    let mut row = Vec::new();
++                    if id == y {
++                        row.resize(rw, [0.0; 4]);
++                        decode_row(src, &mut row);
++                    }
++                    rows.push(row);
++                }
++                for (y, d) in unique.into_iter().zip(dst) {
++                    let t = &band[y];
++                    if t.weights.is_empty() {
++                        continue;
++                    }
++                    let start = (t.start - read.y0) as usize;
++                    let window = &ids[start..start + t.weights.len()];
++                    for (&id, &weight) in window.iter().zip(&t.weights) {
++                        if weight != 0.0 {
++                            for (p, q) in d.iter_mut().zip(&rows[id]) {
++                                p[0] += q[0] * weight;
++                                p[1] += q[1] * weight;
++                                p[2] += q[2] * weight;
++                                p[3] += q[3] * weight;
++                            }
++                        }
++                    }
++                }
++            }
++        }
++        // Normalize by the *filtered* coverage before clipping. Even originally
++        // opaque pixels may need this when the f32 tap sum differs from one.
++        if out.as_chunks::<4>().0.iter().any(|p| p[3] != 1.0) {
++            unpremultiply(&mut out, 4, true);
++            for p in out.as_chunks_mut::<4>().0 {
++                p[3] = p[3].clamp(0.0, 1.0);
++            }
++        }
++        Some(Band { rect, data: out, indices })
++    }
++
+     /// Band `b` of the output: its rectangle and samples, from the pass's source `s`.
+-    fn band(&self, s: &Surface, b: usize) -> (Rect, Vec<f32>) {
++    fn band(&self, s: &Surface, b: usize) -> Band {
+         let (n, alpha, area, dst, x_lo, x_hi) = (self.n, self.alpha, self.area, self.dst, self.x_lo, self.x_hi);
+         let dw = dst.width() as usize;
+         let (b0, b1) = (b * BAND, ((b + 1) * BAND).min(self.vy.len()));
+         let band = self.vy.get(b0..b1).unwrap_or(&[]);
+         let y_lo = band.iter().filter(|t| !t.weights.is_empty()).map(|t| t.start).min().unwrap_or(area.y0);
+         let y_hi = band.iter().map(|t| t.start + t.weights.len() as i32).max().unwrap_or(area.y0).max(y_lo);
++        let rect = Rect::new(dst.x0, dst.y0 + b0 as i32, dst.x1, dst.y0 + b1 as i32);
++        if let Some(out) = self.axis_band(s, Rect::new(x_lo, y_lo, x_hi, y_hi), rect, band) {
++            return out;
++        }
+         let mut res = vec![0.0f32; band.len() * dw * n];
+         // Source rows stream through in bounded reads and go straight into the output rows that
+         // use them, so memory is the read budget plus this band's output, whatever the scale or
+@@ -753,7 +950,7 @@ impl PassState {
+                 px[n - 1] = px[n - 1].clamp(0.0, 1.0);
+             }
+         }
+-        (Rect::new(dst.x0, dst.y0 + b0 as i32, dst.x1, dst.y0 + b1 as i32), res)
++        Band { rect, data: res, indices: Vec::new() }
+     }
+ }
+ 
+@@ -774,14 +971,14 @@ fn resize_pass(s: &Surface, pass: Pass, canvas: Option<Rect>, budget: usize, ctl
+             return Surface::new(s.format());
+         }
+         #[cfg(not(target_arch = "wasm32"))]
+-        let parts: Vec<(Rect, Vec<f32>)> = {
++        let parts: Vec<Band> = {
+             use rayon::prelude::*;
+             chunk.par_iter().map(|&b| st.band(s, b)).collect()
+         };
+         #[cfg(target_arch = "wasm32")]
+-        let parts: Vec<(Rect, Vec<f32>)> = chunk.iter().map(|&b| st.band(s, b)).collect();
+-        for (r, d) in parts {
+-            out.write_region(r, &d);
++        let parts: Vec<Band> = chunk.iter().map(|&b| st.band(s, b)).collect();
++        for band in parts {
++            band.write(&mut out);
+         }
+     }
+     out
+@@ -848,8 +1045,7 @@ impl ResizeSteps {
+                     }
+                 }
+                 Some(mut run) if run.next < run.state.bands() => {
+-                    let (r, data) = run.state.band(&self.src, run.next);
+-                    run.out.write_region(r, &data);
++                    run.state.band(&self.src, run.next).write(&mut run.out);
+                     run.next += 1;
+                     self.run = Some(run);
+                 }
+diff --git a/crates/algo/src/resample/tests.rs b/crates/algo/src/resample/tests.rs
+index ad9e37955f88c77d99674b49c87acfda13424dd7..106bf45d3f36750ffe0fab2f4950185f345001d3 100644
+--- a/crates/algo/src/resample/tests.rs
++++ b/crates/algo/src/resample/tests.rs
+@@ -772,3 +772,53 @@ fn white_and_black_clear_pixels_resize_alike_in_steps() {
+         }
+     }
+ }
++
++#[test]
++fn repeated_rows_preserve_filter_phase_and_alpha() {
++    let r = Rect::new(-5, 7, 268, 307);
++    let mut bytes: Vec<_> =
++        (0..r.height()).flat_map(|y| (0..r.width()).flat_map(move |x| [x as u8, (x * 29) as u8, (y % 5 * 41) as u8, (x * 3 + y % 5) as u8])).collect();
++    // A difference outside the sampled key must prevent sharing this row.
++    bytes[61 * r.width() as usize * 4 - 1] = 255;
++    let src = Surface::from_interleaved(PixelFormat::RGBA8, r, &bytes);
++    for (sx, sy) in [(0.5, 0.5), (1.0, 0.73), (1.37, 1.0)] {
++        let run = |budget| resize_with_budget(&src, sx, sy, Resample::Bicubic, Some(r), budget);
++        let fast = run(READ_BUDGET);
++        let reference = run(1);
++        let bounds = fast.content_bounds().union(&reference.content_bounds());
++        assert!(fast.to_interleaved(bounds) == reference.to_interleaved(bounds));
++    }
++}
++
++#[test]
++fn rgba8_axis_bands_match_the_general_convolution() {
++    let canvas = Rect::new(-9, -3, 526, 292);
++    let mut pixels: Vec<u8> = (0..canvas.width() * canvas.height()).flat_map(|i| [(i * 197) as u8, (i ^ (i >> 5)) as u8, (i * 131 / 3) as u8, 255]).collect();
++    for translucent in [false, true] {
++        if translucent {
++            for (i, p) in pixels.as_chunks_mut::<4>().0.iter_mut().enumerate() {
++                p[3] = (i * 37) as u8;
++            }
++        }
++        let s = Surface::from_interleaved(PixelFormat::RGBA8, canvas, &pixels);
++        for (sx, sy) in [(0.5, 1.0), (1.0, 0.5), (1.25, 1.0), (1.0, 0.73)] {
++            for filter in [Resample::Bicubic, Resample::BicubicSharper, Resample::Lanczos, Resample::Nearest] {
++                let pass = plan(filter, sx, sy)[0];
++                let mut state = PassState::new(&s, pass, Some(canvas), READ_BUDGET).unwrap();
++                let axis = state.axis.take();
++                for b in 0..state.bands() {
++                    let expected = state.band(&s, b);
++                    state.axis = axis;
++                    let got = state.band(&s, b);
++                    state.axis = None;
++                    assert_eq!(got.rect, expected.rect);
++                    let stride = got.rect.width() as usize * 4;
++                    for (y, row) in expected.data.chunks_exact(stride).enumerate() {
++                        let i = got.indices.get(y).copied().unwrap_or(y);
++                        assert!(got.data[i * stride..(i + 1) * stride] == *row, "{filter:?} {sx} {sy}, band {b}, row {y}, translucent={translucent}");
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/crates/compose/src/lib.rs b/crates/compose/src/lib.rs
+index 2838a325cd4ffdb2d10fd00211ea888fe75177ee..fe84544db0d4df2c527eb56430c811fd33bd3116 100644
+--- a/crates/compose/src/lib.rs
++++ b/crates/compose/src/lib.rs
+@@ -94,7 +94,7 @@ use render::render_tiled_with;
+ pub(crate) use render::visible_layers;
+ pub use render::{
+     BAND_PIXELS, MAX_RENDER_PIXELS, RenderBandsError, band_rows_for, cmyk_space, composite_to_surface, composite_to_surface_with_interrupt, flatten,
+-    flatten_to_surface, render, render_bands, render_bands_cached, render_cached, render_layer, render_layer_in, render_tiled, try_render_bands,
++    flatten_to_surface, opaque_rgb8, render, render_bands, render_bands_cached, render_cached, render_layer, render_layer_in, render_tiled, try_render_bands,
+ };
+ 
+ /// Straight-alpha RGBA float buffer covering a rectangle.
+diff --git a/crates/compose/src/reduced.rs b/crates/compose/src/reduced.rs
+index 6c336228245ca1d7605803367383e11126397276..8f6ef97d8c5c041224c36d2496b864e27224c7a5 100644
+--- a/crates/compose/src/reduced.rs
++++ b/crates/compose/src/reduced.rs
+@@ -93,9 +93,53 @@ pub(crate) struct ReducedStats {
+ /// A tile of a reduced render: one colour (premultiplied), or its composited pixels.
+ enum Part {
+     Solid([f32; 4]),
++    Rgb(Vec<u8>),
++    Cells { sums: Vec<[f32; 4]>, factor: usize },
+     Px(Buffer),
+ }
+ 
++/// A grid-aligned opaque tile owns entire output cells. Sum directly into those
++/// cells, retaining the renderer's row-major f32 addition order. Identical groups
++/// of source rows produce identical sums, including across a pattern repeat.
++fn reduce_tile(doc: &Document, part: Rect, factor: usize) -> Option<Vec<[f32; 4]>> {
++    let tc = part.tiles().next()?;
++    let tile = tc.rect();
++    if part.x0 != tile.x0 || part.x1 != tile.x1 || part.y1 > tile.y1 {
++        return None;
++    }
++    let width = part.width() as usize;
++    let row_len = width * 4;
++    let bytes = super::render::simple_top(doc)?.tile(tc)?.bytes();
++    let start = (part.y0 - tile.y0) as usize * row_len;
++    let rgba = &bytes[start..start + part.height() as usize * row_len];
++    let group_len = row_len * factor;
++    let dw = width / factor;
++    let mut sums = vec![[0.0; 4]; rgba.len() / group_len * dw];
++    let groups = rgba.chunks_exact(group_len);
++    let ids = photocraft_raster::matching_rows(groups.clone().map(|group| [group]));
++    for (y, (group, id)) in groups.zip(ids).enumerate() {
++        if id < y {
++            sums.copy_within(id * dw..(id + 1) * dw, y * dw);
++            continue;
++        }
++        let out = &mut sums[y * dw..(y + 1) * dw];
++        for row in group.chunks_exact(row_len) {
++            for (span, p) in row.chunks_exact(factor * 4).zip(out.iter_mut()) {
++                for &[r, g, b, a] in span.as_chunks::<4>().0 {
++                    if a != 255 {
++                        return None;
++                    }
++                    p[0] += r as f32 / 255.0;
++                    p[1] += g as f32 / 255.0;
++                    p[2] += b as f32 / 255.0;
++                    p[3] += 1.0;
++                }
++            }
++        }
++    }
++    Some(sums)
++}
++
+ /// A column of document tiles in a reduced render (`b`-relative source columns).
+ struct TileColumn {
+     /// The columns rendered: the tile's, within the source area.
+@@ -277,7 +321,21 @@ pub(crate) fn render_reduced_cells(
+                 let render = |r: Rect| render_tiled_with(doc, r, RENDER_TILE, &cx);
+                 match uniform.color(*whole, |r| render(r).px.first().copied()) {
+                     Some(p) => Part::Solid([p[0] * p[3], p[1] * p[3], p[2] * p[3], p[3]]),
+-                    None => Part::Px(render(*part)),
++                    None => {
++                        if let Some(factor) = k
++                            && ((part.x0 - b.x0) as usize).is_multiple_of(factor)
++                            && ((part.y0 - b.y0) as usize).is_multiple_of(factor)
++                            && (part.width() as usize).is_multiple_of(factor)
++                            && (part.height() as usize).is_multiple_of(factor)
++                            && let Some(sums) = reduce_tile(doc, *part, factor)
++                        {
++                            return Part::Cells { sums, factor };
++                        }
++                        match super::opaque_rgb8(doc, *part, &Interrupt::NONE) {
++                            Ok(Some(rgb)) => Part::Rgb(rgb),
++                            _ => Part::Px(render(*part)),
++                        }
++                    }
+                 }
+             };
+             #[cfg(not(target_arch = "wasm32"))]
+@@ -305,6 +363,26 @@ pub(crate) fn render_reduced_cells(
+                                 }
+                             }
+                         }
++                        Part::Cells { sums, factor } => {
++                            if ty.is_multiple_of(*factor) {
++                                let width = (x1 - x0) / factor;
++                                let start = ty / factor * width;
++                                let offset = x0 / factor - ox0;
++                                out[offset..offset + width].copy_from_slice(&sums[start..start + width]);
++                            }
++                        }
++                        Part::Rgb(rgb) => {
++                            // Preserve the float renderer's sample conversion and left-to-right sums.
++                            let stride = (x1 - x0) * 3;
++                            let row = &rgb[ty * stride..(ty + 1) * stride];
++                            for (&[r, g, b], &c) in row.as_chunks::<3>().0.iter().zip(&cols[x0 - sx0..x1 - sx0]) {
++                                let o = &mut out[c as usize - ox0];
++                                o[0] += r as f32 / 255.0;
++                                o[1] += g as f32 / 255.0;
++                                o[2] += b as f32 / 255.0;
++                                o[3] += 1.0;
++                            }
++                        }
+                         Part::Px(buf) => {
+                             let tw = x1 - x0;
+                             for (p, &c) in buf.px.iter().skip(ty * tw).take(tw).zip(&cols[x0 - sx0..x1 - sx0]) {
+diff --git a/crates/compose/src/render.rs b/crates/compose/src/render.rs
+index 71a907fe6fa8de2353735e9f59c514a54a4966f7..6c527dc3d296475bb3caeed47c3e9082e5d8e250 100644
+--- a/crates/compose/src/render.rs
++++ b/crates/compose/src/render.rs
+@@ -23,6 +23,83 @@ pub(crate) fn visible_layers(layers: &[Layer]) -> Vec<&Layer> {
+     out
+ }
+ 
++/// The exact composite as packed RGB when an opaque Normal raster covers the region.
++/// Restrict the stack to ordinary RGBA8 layers, so even the discarded backdrop is finite.
++/// A missing tile, partial coverage or failed reservation leaves the regular renderer in charge.
++pub fn opaque_rgb8(doc: &Document, rect: Rect, ctl: &photocraft_raster::Interrupt) -> Result<Option<Vec<u8>>, photocraft_raster::Cancelled> {
++    use photocraft_geom::TILE_SIZE;
++
++    if rect.is_empty() {
++        return Ok(None);
++    }
++    let Some(s) = simple_top(doc) else { return Ok(None) };
++    let width = rect.width() as usize;
++    let Some(len) = width.checked_mul(rect.height() as usize).and_then(|n| n.checked_mul(3)) else { return Ok(None) };
++    ctl.check()?;
++    let mut rgb = Vec::new();
++    if len as u64 > MAX_RENDER_PIXELS * 3 || rgb.try_reserve_exact(len).is_err() {
++        return Ok(None);
++    }
++    for tc in rect.tiles() {
++        ctl.check()?;
++        let Some(tile) = s.tile(tc) else { return Ok(None) };
++        let bytes = tile.bytes();
++        let tr = tc.rect().intersect(&rect);
++        let count = tr.width() as usize;
++        // Touch pages only through this tile row. A sparse layer often falls back
++        // on the first tile, before the remaining output needs to be initialized.
++        rgb.resize((tr.y1 - rect.y0) as usize * width * 3, 0);
++        for y in tr.y0..tr.y1 {
++            let src = ((y - tc.rect().y0) as usize * TILE_SIZE as usize + (tr.x0 - tc.rect().x0) as usize) * 4;
++            let dst = ((y - rect.y0) as usize * width + (tr.x0 - rect.x0) as usize) * 3;
++            if !copy_opaque_row(&bytes[src..src + count * 4], &mut rgb[dst..dst + count * 3]) {
++                return Ok(None);
++            }
++        }
++    }
++    Ok(Some(rgb))
++}
++
++/// A candidate for direct compositing. Callers must still check coverage.
++pub(super) fn simple_top(doc: &Document) -> Option<&Surface> {
++    use photocraft_color::{ColorMode, PixelFormat};
++
++    if doc.mode != ColorMode::Rgb || doc.pixel_format() != PixelFormat::RGBA8 {
++        return None;
++    }
++    let mut top = None;
++    for layer in doc.layers.iter().filter(|l| l.visible) {
++        let super::LayerContent::Raster(s) = &layer.content else { return None };
++        if s.format() != PixelFormat::RGBA8
++            || layer.clipped
++            || layer.blend != super::BlendMode::Normal
++            || layer.opacity != 1.0
++            || layer.fill_opacity != 1.0
++            || layer.mask.is_some()
++            || layer.vector_mask.is_some()
++            || layer.video.is_some()
++            || !layer.advanced.is_default()
++            || super::effects::has_effects(layer)
++            || layer.excluded_channels != 0
++            || super::blend_if_active(layer, doc.mode)
++        {
++            return None;
++        }
++        top = Some(s);
++    }
++    top
++}
++
++fn copy_opaque_row(src: &[u8], dst: &mut [u8]) -> bool {
++    for (&[r, g, b, a], d) in src.as_chunks::<4>().0.iter().zip(dst.as_chunks_mut::<3>().0) {
++        if a != 255 {
++            return false;
++        }
++        *d = [r, g, b];
++    }
++    true
++}
++
+ /// Composite the whole document over `rect`, in parallel 256² tiles on
+ /// native targets (single-threaded on wasm).
+ pub fn render(doc: &Document, rect: Rect) -> Buffer {
+diff --git a/crates/compose/src/tests.rs b/crates/compose/src/tests.rs
+index 40e8e587da17819391a819d59f31bad55dcce5fc..6664aaf4b7c24489275b1b819ccb677f0d5be417 100644
+--- a/crates/compose/src/tests.rs
++++ b/crates/compose/src/tests.rs
+@@ -5057,3 +5057,48 @@ fn align_edges_toggle_rerenders_a_shape_under_a_layer_effect() {
+ }
+ 
+ mod fx_move;
++
++#[test]
++fn packed_composite_matches_render_and_rejects_partial_coverage() {
++    use photocraft_raster::Interrupt;
++    let mut doc = doc_white(519, 267);
++    let bounds = doc.bounds();
++    let mut top = solid_layer("top", bounds, [0.3, 0.5, 0.7, 1.0]);
++    top.surface_mut().unwrap().write_pixel(256, 129, &[0.8, 0.7, 0.1, 1.0]);
++    doc.layers.push(top);
++    let r = Rect::new(5, 7, 518, 264);
++    let rgb = opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().unwrap();
++    let expected = render(&doc, r).to_rgba8();
++    assert_eq!(rgb, expected.pixels.chunks_exact(4).flat_map(|p| p[..3].iter().copied()).collect::<Vec<_>>());
++    assert!(opaque_rgb8(&doc, r, &Interrupt::cancel_only(&|| true)).is_err());
++    let reference = render_reduced_with(&doc, r, 87, 61, None, 256, false, &mut ReducedStats::default());
++    let reduced = render_reduced_rect(&doc, r, 87, 61);
++    assert_eq!(reduced.to_rgba8().pixels, reference.to_rgba8().pixels);
++    doc.layers[1].clipped = true;
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++    doc.layers[1].clipped = false;
++    doc.layers[1].opacity = 0.75;
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++    doc.layers[1].opacity = 1.0;
++    doc.layers[1].surface_mut().unwrap().write_pixel(517, 263, &[0.0, 0.0, 0.0, 0.99]);
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++}
++
++#[test]
++fn repeated_opaque_rows_reduce_like_rendered_bands() {
++    use crate::reduced::{Cells, render_reduced_cells};
++    use photocraft_raster::Interrupt;
++    let mut doc = doc_white(527, 273);
++    let bounds = doc.bounds();
++    let bytes: Vec<_> =
++        (0..bounds.height()).flat_map(|y| (0..bounds.width()).flat_map(move |x| [x as u8, (x * 5 + y % 12) as u8, (y % 4) as u8, 255])).collect();
++    let mut top = solid_layer("top", bounds, [0.0, 0.0, 0.0, 1.0]);
++    let surface = top.surface_mut().unwrap();
++    surface.write_interleaved(bounds, &bytes);
++    surface.write_pixel(255, 63, &[0.1, 0.2, 0.3, 1.0]);
++    doc.layers.push(top);
++    for (r, factor) in [(bounds, 4), (Rect::new(8, 4, 520, 272), 2), (bounds, 3)] {
++        let reference = render_reduced_cells(&doc, r, Cells::Factor(factor), None, 256, false, &mut ReducedStats::default(), Interrupt::NONE).unwrap();
++        assert!(render_reduced_by(&doc, r, factor).px == reference.px);
++    }
++}
+diff --git a/crates/io/src/flat.rs b/crates/io/src/flat.rs
+index d743c83930ee9d212e177a6ac72d69bebbc8aa8a..fd4dc2ade122f4eede5b12fd7e6b96cba1894532 100644
+--- a/crates/io/src/flat.rs
++++ b/crates/io/src/flat.rs
+@@ -1,5 +1,7 @@
+ //! Flat raster formats via `photocraft-codecs`.
+ 
++mod web_png;
++
+ use std::sync::Arc;
+ 
+ use photocraft_codecs::{self as codecs, ChannelLayout, Format, Image, SampleType as CSample};
+@@ -1557,6 +1559,14 @@ fn document_to_image_for_with_renderer(
+         warnings.push(NATIVE_COPY_CPU_NOTICE.into());
+     }
+     let (w, h) = (doc.size.width, doc.size.height);
++    // Keep FlatSource's metadata and flattening warning. A custom renderer still owns its
++    // bands, and translucent stacks still need the normal composite and alpha decision.
++    if renderer.is_none()
++        && src.native.is_none()
++        && let Some(rgb) = photocraft_compose::opaque_rgb8(doc, doc.bounds(), ctl).map_err(|_| IoError::Cancelled)?
++    {
++        return Ok(Image::from_raw(w, h, ChannelLayout::Rgb, CSample::U8, rgb)?.with_icc(src.icc.clone()).with_meta(src.meta()));
++    }
+     // The single layer's alpha is dropped up front when it is opaque. A composite is rendered
+     // with alpha, dropped afterwards, in place, when every pixel turned out opaque.
+     let alpha = src.native.is_none_or(|s| !opaque_surface(s, doc.bounds()));
+@@ -2461,6 +2471,12 @@ pub(crate) fn encode_image(img: &Image, format: Format, opts: &ExportOptions, mu
+         }
+         warnings.push(w.to_string());
+     }
++    if cfg!(target_arch = "wasm32")
++        && format == Format::Png
++        && let Some(bytes) = web_png::encode(img, &opts.encode)?
++    {
++        return Ok(ExportResult { bytes, warnings });
++    }
+     let bytes = codecs::encode(img, format, &opts.encode)?;
+     Ok(ExportResult { bytes, warnings })
+ }
+@@ -3007,6 +3023,19 @@ mod streamed_png_tests {
+         streamed
+     }
+ 
++    #[test]
++    fn opaque_raster_stack_exports_the_same_png_as_rendered_bands() {
++        let mut doc = Document::new("stack", Size::new(271, 263), ColorMode::Rgb, SampleType::U8);
++        doc.resolution_dpi = 144.0;
++        doc.metadata.text = vec![("Title".into(), "stack".into())];
++        let bottom = layer(&doc, &[(doc.bounds(), &[0.9, 0.2, 0.3, 1.0])]);
++        let top = layer(&doc, &[(doc.bounds(), &[0.2, 0.7, 0.8, 1.0]), (Rect::new(125, 4, 268, 260), &[1.0, 0.0, 0.5, 1.0])]);
++        doc.layers = vec![bottom, top].into();
++        same_as_whole(&doc, 31, &ExportOptions::default());
++        doc.layers[1].surface_mut().unwrap().write_pixel(270, 262, &[0.0, 0.0, 1.0, 0.25]);
++        same_as_whole(&doc, 31, &ExportOptions::default());
++    }
++
+     #[test]
+     fn a_composite_over_an_opaque_bottom_layer_streams_as_rgb() {
+         let mut doc = Document::new("composite", Size::new(300, 700), ColorMode::Rgb, SampleType::U8);
+diff --git a/crates/io/src/flat/web_png.rs b/crates/io/src/flat/web_png.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee2a2c2040c80338793388390ca7cbb624e3904c
+--- /dev/null
++++ b/crates/io/src/flat/web_png.rs
+@@ -0,0 +1,122 @@
++//! Large, vertically correlated RGB images on the single-threaded web exporter.
++//! Keep the default deflate effort but avoid evaluating all five predictors on every
++//! scanline when differences from the previous scanline are already small.
++
++use super::{CSample, ChannelLayout, Format, Image, IoError, codecs};
++use std::io::{self, Write};
++
++/// Sample both directions across the image. Bound the probe independently of image
++/// size. For noise, horizontal detail or a poor vertical predictor keep adaptive PNG.
++fn prefer_up(data: &[u8], stride: usize) -> bool {
++    if stride < 6 || stride > data.len() / 2 {
++        return false;
++    }
++    let delta = |a: u8, b: u8| u64::from((a.wrapping_sub(b) as i8).unsigned_abs());
++    let mut up = 0;
++    let mut left = 0;
++    let mut count = 0;
++    let step = data.len().div_ceil(65536) | 1;
++    for i in (stride..data.len()).step_by(step) {
++        if i % stride >= 3 {
++            up += delta(data[i], data[i - stride]);
++            left += delta(data[i], data[i - 3]);
++            count += 1;
++        }
++    }
++    count > 0 && up <= 8 * count && up <= 2 * left
++}
++
++/// Like the regular codec, make allocation of the final PNG fallible.
++#[derive(Default)]
++struct Output(Vec<u8>);
++
++impl Write for Output {
++    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
++        self.0.try_reserve(buf.len()).map_err(|_| io::Error::other("not enough memory for PNG output"))?;
++        self.0.extend_from_slice(buf);
++        Ok(buf.len())
++    }
++
++    fn flush(&mut self) -> io::Result<()> {
++        Ok(())
++    }
++}
++
++/// Called after the usual fidelity checks. The shared codec handles every other
++/// layout, metadata combination, compression preference and interlaced output.
++pub(super) fn encode(img: &Image, opts: &codecs::EncodeOptions) -> Result<Option<Vec<u8>>, IoError> {
++    let (w, h) = img.dimensions();
++    let meta = &img.meta;
++    if img.layout() != ChannelLayout::Rgb
++        || img.sample_type() != CSample::U8
++        || img.data().len() < 1 << 20
++        || opts.png_interlaced
++        || opts.png_compression != codecs::PngCompression::Default
++        || opts.png_stereo.is_some()
++        || img.cicp.is_some()
++        || meta.content_light_level.is_some()
++        || meta.exif.is_some()
++        || meta.xmp.is_some()
++        || !meta.text.is_empty()
++        || !prefer_up(img.data(), w as usize * 3)
++    {
++        return Ok(None);
++    }
++    let mut info = png::Info::with_size(w, h);
++    info.color_type = png::ColorType::Rgb;
++    info.bit_depth = png::BitDepth::Eight;
++    if opts.embed_icc {
++        info.icc_profile = img.icc.as_deref().map(std::borrow::Cow::Borrowed);
++    }
++    if opts.embed_metadata
++        && let Some((x, y)) = meta.dpi
++        && x > 0.0
++        && y > 0.0
++    {
++        let ppm = |dpi: f32| (dpi / 0.0254).round() as u32;
++        info.pixel_dims = Some(png::PixelDimensions { xppu: ppm(x), yppu: ppm(y), unit: png::Unit::Meter });
++    }
++    let error = |e: png::EncodingError| codecs::CodecError::Encode { format: Format::Png, message: e.to_string() };
++    let mut out = Output::default();
++    let mut encoder = png::Encoder::with_info(&mut out, info).map_err(error)?;
++    encoder.set_compression(png::Compression::Balanced);
++    encoder.set_filter(png::Filter::Up);
++    let mut writer = encoder.write_header().map_err(error)?;
++    writer.write_image_data(img.data()).map_err(error)?;
++    writer.finish().map_err(error)?;
++    Ok(Some(out.0))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn up_prediction_preserves_pixels_profile_and_resolution() {
++        let (w, h) = (801, 509);
++        let pixels = (0..w * h)
++            .flat_map(|i| {
++                let x = i % w;
++                [x as u8, (x / 2 + i / w) as u8, (x * 23) as u8]
++            })
++            .collect();
++        let mut img = Image::from_raw(w, h, ChannelLayout::Rgb, CSample::U8, pixels).unwrap();
++        img.icc = Some(craft_cms::Builtin::Srgb.profile().to_bytes().to_vec());
++        img.meta.dpi = Some((144.0, 72.0));
++        for embed in [false, true] {
++            let opts = codecs::EncodeOptions { embed_icc: embed, embed_metadata: embed, ..Default::default() };
++            let bytes = encode(&img, &opts).unwrap().unwrap();
++            let reference = codecs::encode(&img, Format::Png, &opts).unwrap();
++            let got = codecs::decode(&bytes).unwrap();
++            let expected = codecs::decode(&reference).unwrap();
++            assert_eq!(got.layout(), expected.layout());
++            assert!(got.data() == img.data());
++            assert_eq!(got.icc, expected.icc);
++            assert_eq!(got.meta.dpi, expected.meta.dpi);
++        }
++        let interlaced = codecs::EncodeOptions { png_interlaced: true, ..Default::default() };
++        assert!(encode(&img, &interlaced).unwrap().is_none());
++        img.meta.exif = Some(vec![0; 8]);
++        assert!(encode(&img, &Default::default()).unwrap().is_none());
++    }
++}
+diff --git a/crates/io/src/psd_import.rs b/crates/io/src/psd_import.rs
+index 16b9c5aefb667f8eea5483596e60f30eda1fbe09..a1151a543c929c3097468de743b2482862409d91 100644
+--- a/crates/io/src/psd_import.rs
++++ b/crates/io/src/psd_import.rs
+@@ -86,6 +86,75 @@ pub(crate) struct Ctx<'a> {
+     pub total: usize,
+ }
+ 
++/// Decode complete RGB8 planes straight into the tile spans. Short planes, missing colours
++/// and other formats stay on the general interleaver with its per-channel fill rules.
++fn write_rgb_band(surf: &mut Surface, rect: Rect, planes: &[Option<&[u8]>]) -> Option<Result<(), photocraft_raster::AllocationError>> {
++    let [Some(red), Some(green), Some(blue), alpha] = planes else { return None };
++    let width = rect.width() as usize;
++    let n = width.checked_mul(rect.height() as usize)?;
++    if surf.format() != PixelFormat::RGBA8
++        || n.checked_mul(4)? as u64 > craft_psd::compression::MAX_DECODED_BYTES
++        || [red.len(), green.len(), blue.len()].iter().any(|&len| len != n)
++        || alpha.is_some_and(|a| a.len() != n)
++    {
++        return None;
++    }
++    let fill = |start: usize, dst: &mut [u8]| {
++        let dst = dst.as_chunks_mut::<4>().0;
++        let range = start..start + dst.len();
++        let (r, g, b) = (&red[range.clone()], &green[range.clone()], &blue[range.clone()]);
++        if let Some(a) = alpha {
++            let a = &a[range];
++            for (i, p) in dst.iter_mut().enumerate() {
++                *p = [r[i], g[i], b[i], a[i]];
++            }
++        } else {
++            for (i, p) in dst.iter_mut().enumerate() {
++                *p = [r[i], g[i], b[i], 255];
++            }
++        }
++    };
++
++    // Pack a small dictionary only when most rows repeat. A photo can
++    // abandon the probe as soon as a quarter of the rows are distinct.
++    let h = rect.height() as usize;
++    if width >= 256 && (32..=2048).contains(&h) {
++        let rows = (0..h).map(|y| {
++            let r = y * width..(y + 1) * width;
++            [&red[r.clone()], &green[r.clone()], &blue[r.clone()], alpha.map_or(&[][..], |a| &a[r])]
++        });
++        let stride = width * 4;
++        let limit = (h / 4).min((8 << 20) / stride);
++        let mut offsets = Vec::with_capacity(h);
++        let mut unique = Vec::new();
++        for (y, id) in photocraft_raster::matching_rows(rows).enumerate() {
++            if id < y {
++                offsets.push(offsets[id]);
++            } else if unique.len() < limit {
++                offsets.push(unique.len() * stride);
++                unique.push(y);
++            } else {
++                break;
++            }
++        }
++        if offsets.len() == h
++            && let Ok(mut packed) = crate::flat::try_buffer(unique.len(), stride)
++        {
++            packed.resize(unique.len() * stride, 0);
++            for (y, dst) in unique.into_iter().zip(packed.chunks_exact_mut(stride)) {
++                fill(y * width, dst);
++            }
++            return Some(surf.try_write_rows_with(rect, |y, x, dst| {
++                let start = offsets[(y - rect.y0) as usize] + (x - rect.x0) as usize * 4;
++                dst.copy_from_slice(&packed[start..start + dst.len()]);
++            }));
++        }
++    }
++    Some(surf.try_write_rows_with(rect, |y, x, dst| {
++        fill((y - rect.y0) as usize * width + (x - rect.x0) as usize, dst);
++    }))
++}
++
+ /// Bytes of interleaved pixels a band decoded into tiles at once aims at: whole layers up to this
+ /// size decode in one band, larger ones in bands of whole tile rows.
+ const BAND_BYTES: usize = 32 << 20;
+@@ -301,8 +370,25 @@ impl Ctx<'_> {
+         invert.push(false);
+         let mut surf = Surface::new(self.fmt);
+         for (b0, b1) in band_rows(r.top, h, w * (self.cc + 1) * s.bytes()) {
+-            let planes: Vec<Option<craft_psd::Result<Vec<u8>>>> =
+-                crate::pixels::par_map(decoders.iter().collect(), |d| d.as_ref().and_then(|d| d.as_ref().ok()).map(|d| d.rows(b0, b1)));
++            // The row decoder has already validated the plane layout and total raw length.
++            // Borrow in-memory raw bands with the same range and size limits as rows().
++            // Compressed and source-backed channels still go through the decoder.
++            let planes = crate::pixels::par_map(ids.iter().zip(&decoders).collect(), |(&id, d)| {
++                let decoder = d.as_ref()?.as_ref().ok()?;
++                if let Some(ch) = rec.channel(id)
++                    && ch.compression == Some(craft_psd::Compression::Raw)
++                    && ch.stored.is_none()
++                    && b0 <= b1
++                    && b1 <= decoder.height()
++                    && let Some(start) = b0.checked_mul(decoder.row_bytes())
++                    && let Some(end) = b1.checked_mul(decoder.row_bytes())
++                    && (end - start) as u64 <= craft_psd::compression::MAX_DECODED_BYTES
++                    && let Some(bytes) = ch.data.get(start..end)
++                {
++                    return Some(Ok(std::borrow::Cow::Borrowed(bytes)));
++                }
++                Some(decoder.rows(b0, b1).map(std::borrow::Cow::Owned))
++            });
+             let mut refs: Vec<Option<&[u8]>> = Vec::with_capacity(planes.len());
+             for (&id, p) in ids.iter().zip(&planes) {
+                 match p {
+@@ -314,6 +400,16 @@ impl Ctx<'_> {
+                     None => refs.push(None),
+                 }
+             }
++            let band = Rect::new(r.left, r.top + b0 as i32, r.right, r.top + b1 as i32);
++            if !self.cmyk
++                && let Some(result) = write_rgb_band(&mut surf, band, &refs)
++            {
++                if let Err(error) = result {
++                    self.allocation_failed(format!("layer \"{name}\": {error}"));
++                    return Surface::new(self.fmt);
++                }
++                continue;
++            }
+             let mut bytes = match try_interleave(&refs, &fill, w * (b1 - b0), s, &invert) {
+                 Ok(bytes) => bytes,
+                 Err(error) => {
+@@ -324,7 +420,7 @@ impl Ctx<'_> {
+             if self.fmt.mode == ColorMode::Lab && s == SampleType::U16 {
+                 crate::pixels::lab16_chroma(&mut bytes, self.cc + 1, true);
+             }
+-            if let Err(error) = surf.try_write_interleaved(Rect::new(r.left, r.top + b0 as i32, r.right, r.top + b1 as i32), &bytes) {
++            if let Err(error) = surf.try_write_interleaved(band, &bytes) {
+                 self.allocation_failed(format!("layer \"{name}\": {error}"));
+                 return Surface::new(self.fmt);
+             }
+diff --git a/crates/io/src/psd_import/tests.rs b/crates/io/src/psd_import/tests.rs
+index 10e52ffc32e985e38c4f0d958f62999f2d4aab45..6ced22c952545a240ae6d8e0aa3d081f8f318fc6 100644
+--- a/crates/io/src/psd_import/tests.rs
++++ b/crates/io/src/psd_import/tests.rs
+@@ -759,3 +759,37 @@ fn white_filter_mask_keeps_unfiltered_budget_for_the_next_placed_item() {
+         }
+     }
+ }
++
++#[test]
++fn rgb_bands_match_interleaving_across_offset_tiles() {
++    let rect = Rect::new(-13, -3, 287, 263);
++    let n = rect.width() as usize * rect.height() as usize;
++    let data: Vec<u8> = (0..4 * n).map(|i| ((i * 53 + i / 37) % 251) as u8).collect();
++    let fill = [vec![0], vec![0], vec![0], vec![255]];
++    for alpha in [None, Some(&data[3 * n..])] {
++        let planes = [Some(&data[..n]), Some(&data[n..2 * n]), Some(&data[2 * n..3 * n]), alpha];
++        let expected = try_interleave(&planes, &fill, n, SampleType::U8, &[false; 4]).unwrap();
++        let mut surf = Surface::new(PixelFormat::RGBA8);
++        write_rgb_band(&mut surf, rect, &planes).unwrap().unwrap();
++        assert_eq!(surf.to_interleaved(rect), expected);
++        let mut short = planes;
++        short[1] = Some(&data[..n - 1]);
++        assert!(write_rgb_band(&mut surf, rect, &short).is_none());
++    }
++}
++
++#[test]
++fn repeated_plane_rows_keep_independent_colour_and_alpha_changes() {
++    let rect = Rect::new(-21, 11, 280, 201);
++    let w = rect.width() as usize;
++    let n = w * rect.height() as usize;
++    let mut planes: [Vec<u8>; 4] = std::array::from_fn(|c| (0..n).map(|i| (i % w + i / w % (c + 1)) as u8).collect());
++    for (c, plane) in planes.iter_mut().enumerate() {
++        plane[(40 + c) * w - 1] ^= 255;
++    }
++    let refs = planes.each_ref().map(|plane| Some(plane.as_slice()));
++    let expected = try_interleave(&refs, &[vec![0], vec![0], vec![0], vec![255]], n, SampleType::U8, &[false; 4]).unwrap();
++    let mut surf = Surface::new(PixelFormat::RGBA8);
++    write_rgb_band(&mut surf, rect, &refs).unwrap().unwrap();
++    assert!(surf.to_interleaved(rect) == expected);
++}
+diff --git a/crates/raster/src/lib.rs b/crates/raster/src/lib.rs
+index eab52f23c078dcb1b9f30e803302cca915bc729f..2750668e311bd2a1cf04d6dba5849b62e89f3523 100644
+--- a/crates/raster/src/lib.rs
++++ b/crates/raster/src/lib.rs
+@@ -22,6 +22,35 @@ use std::sync::{Arc, RwLockReadGuard, RwLockWriteGuard};
+ use photocraft_color::{ColorMode, PixelFormat, SampleType, read_sample, read_samples, write_sample};
+ use photocraft_geom::{Rect, TILE_SIZE, TileCoord};
+ 
++/// For each scanline (or group of scanlines) across N planes, return a byte-identical
++/// earlier one if found, otherwise its own index. Only retain candidates for this
++/// band. Sampling finds candidates cheaply even for wide images. It is never
++/// evidence of a match without comparing the complete rows, including alpha.
++pub fn matching_rows<'a, const N: usize>(rows: impl Iterator<Item = [&'a [u8]; N]>) -> impl Iterator<Item = usize> {
++    let mut seen = std::collections::HashMap::new();
++    rows.enumerate().map(move |(i, row)| {
++        // Read several pixels away from the edges. Padding and flat borders
++        // otherwise make unrelated scanlines contend for the same entry.
++        let key = row.map(|plane| {
++            std::array::from_fn::<[u8; 4], 4, _>(|k| {
++                let at = plane.len() / 7 * (k + 1);
++                plane.get(at..at + 4).and_then(|p| p.try_into().ok()).unwrap_or_default()
++            })
++        });
++        // Bound full comparisons even if many distinct rows share the key.
++        let candidates = seen.entry(key).or_insert_with(Vec::new);
++        for &(index, bytes) in candidates.iter() {
++            if bytes == row {
++                return index;
++            }
++        }
++        if candidates.len() < 8 {
++            candidates.push((i, row));
++        }
++        i
++    })
++}
++
+ /// The bytes a surface in `fmt` keeps for pixels written over `rect`: every tile the rect
+ /// touches, whole. Importers admit decoded pixels by their logical size; a narrow or scattered
+ /// rect stores up to `TILE_SIZE` times more, so admission charges this instead.
+@@ -1239,10 +1268,8 @@ impl Surface {
+                     None => dst.fill(dp8),
+                     Some(t) if rgba8 => {
+                         let base = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * 4;
+-                        let len = dst.len();
+-                        for (d, s) in dst.iter_mut().zip(t[base..base + len * 4].as_chunks::<4>().0) {
+-                            *d = [s[0], s[1], s[2], s[3]];
+-                        }
++                        let len = dst.len() * 4;
++                        dst.as_flattened_mut().copy_from_slice(&t[base..base + len]);
+                     }
+                     Some(t) => {
+                         // A second read lock could deadlock behind an eviction writer.
