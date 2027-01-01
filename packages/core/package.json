@@ -380,6 +380,7 @@
     "./oauth-tokens": "./dist/oauth-tokens/index.js",
     "./secrets": "./dist/secrets/index.js",
     "./secrets/crypto": "./dist/secrets/crypto.js",
+    "./secrets/errors": "./dist/secrets/errors.js",
     "./secrets/actions/preview-secret-removal": "./dist/secrets/actions/preview-secret-removal.js",
     "./secrets/actions/list-api-keys": "./dist/secrets/actions/list-api-keys.js",
     "./secrets/actions/delete-api-key": "./dist/secrets/actions/delete-api-key.js",

@@ -624,7 +624,21 @@ export async function deleteResolvedCredential(
   key: string,
   ctx: CredentialContext,
 ): Promise<void> {
-  const held = await resolveCredentialDetailed(key, ctx);
+  let held: Pick<ResolvedCredential, "scope" | "scopeId"> | undefined;
+  try {
+    held = await resolveCredentialDetailed(key, ctx);
+  } catch (error) {
+    // Deleting needs only where the value lives, which an unreadable row
+    // still says, so it can be removed without being decrypted.
+    if (
+      !(error instanceof AppSecretDecryptionError) ||
+      !error.scope ||
+      error.scopeId === undefined
+    ) {
+      throw error;
+    }
+    held = { scope: error.scope, scopeId: error.scopeId };
+  }
   if (!held) return;
   if (isPersonalCredentialScope(held)) {
     await deleteCredential(key, { ...ctx, scope: "user" });

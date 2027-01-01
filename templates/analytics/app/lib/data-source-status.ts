@@ -9,6 +9,9 @@ export interface EnvKeyStatus {
   label: string;
   required: boolean;
   configured: boolean;
+  /** Saved, but this deployment can't decrypt it; `error` says so. */
+  unreadable?: boolean;
+  error?: string;
 }
 
 export type WorkspaceConnectionGrantState =
@@ -64,6 +67,8 @@ export interface DataSourceProviderStatus {
   credentialsConfigured?: boolean | null;
   configuredKeys: string[];
   missingRequiredKeys: string[];
+  /** Saved keys this deployment can't decrypt; also counted as missing. */
+  unreadableKeys?: string[];
   optionalKeys: string[];
   workspaceConnection?: WorkspaceConnectionProviderSummary;
 }

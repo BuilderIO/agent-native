@@ -718,6 +718,4 @@ export interface ToolCredentialSource {
   method?: CredentialMethod;
   grantType?: CredentialGrantType;
   secretScope?: CredentialSecretScope;
-  accountLabel?: string;
-  connectionLabel?: string;
 }

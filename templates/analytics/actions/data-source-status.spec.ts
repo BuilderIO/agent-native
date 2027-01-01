@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DataSourceStatusResponse } from "../app/lib/data-source-status";
+
 const mocks = vi.hoisted(() => ({
   hasAppSecret: vi.fn(async () => true),
   resolveWorkspaceConnectionsForApp: vi.fn(
@@ -396,6 +398,34 @@ describe("data-source-status", () => {
         },
       ]),
     });
+  });
+
+  it("reports a key it can't decrypt without failing the other sources", async () => {
+    const { AppSecretDecryptionError } =
+      await import("@agent-native/core/secrets/errors");
+    mocks.hasCredential.mockImplementation(async (key: string) => {
+      if (key === "HUBSPOT_PRIVATE_APP_TOKEN") {
+        throw new AppSecretDecryptionError({ key });
+      }
+      return false;
+    });
+
+    const result = (await dataSourceStatus.run({})) as DataSourceStatusResponse;
+
+    expect(result.credentials).toContainEqual(
+      expect.objectContaining({
+        key: "HUBSPOT_PRIVATE_APP_TOKEN",
+        configured: false,
+        unreadable: true,
+      }),
+    );
+    expect(
+      result.providers?.find((provider) => provider.provider === "hubspot"),
+    ).toMatchObject({
+      configured: false,
+      unreadableKeys: ["HUBSPOT_PRIVATE_APP_TOKEN"],
+    });
+    expect(result.providers?.length).toBeGreaterThan(1);
   });
 
   it("treats a legacy HubSpot access token as configured", async () => {

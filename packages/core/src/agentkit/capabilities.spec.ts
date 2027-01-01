@@ -446,6 +446,25 @@ describe("AgentKit integration capabilities", () => {
     ).resolves.toBeNull();
   });
 
+  it("leaves out a provider whose key it can't decrypt and still lists the rest", async () => {
+    const { AppSecretDecryptionError } = await import("../secrets/errors.js");
+    mocks.resolve.mockImplementation(async ({ key }) => {
+      if (key === "FIGMA_ACCESS_TOKEN") {
+        throw new AppSecretDecryptionError({ key });
+      }
+      return key === "GITHUB_TOKEN" ? { value: "<provider-credential>" } : null;
+    });
+
+    const catalog = await listAgentKitCapabilities("design", {
+      userEmail: "member@example.test",
+      orgId: "org-1",
+    });
+
+    expect(catalog.integrations).toEqual([
+      { id: "github", label: "GitHub", kind: "provider-api" },
+    ]);
+  });
+
   it("preserves credential-store failures instead of treating them as disconnected", async () => {
     mocks.resolve.mockRejectedValue(new Error("Credential store unavailable"));
 

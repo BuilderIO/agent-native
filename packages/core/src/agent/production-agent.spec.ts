@@ -19300,7 +19300,7 @@ describe("runAgentLoop", () => {
     expect(streamCalls).toBe(1);
   });
 
-  it("keeps the credentials a call ran with on tool_done, without keys", async () => {
+  it("keeps the credentials a call ran with on tool_done, without keys or account names", async () => {
     let streamCalls = 0;
     const run = vi.fn(async () => ({
       request: {
@@ -19314,6 +19314,7 @@ describe("runAgentLoop", () => {
             grantType: "user",
             secretScope: "user",
             accountLabel: "fixture@example.test",
+            connectionLabel: "Fixture HubSpot",
             fingerprint: "0123456789ab",
           },
         ],
@@ -19382,7 +19383,6 @@ describe("runAgentLoop", () => {
             method: "oauth",
             grantType: "user",
             secretScope: "user",
-            accountLabel: "fixture@example.test",
           },
         ],
       }),

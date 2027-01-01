@@ -696,8 +696,6 @@ function readToolCredentialSources(
           ...text("method"),
           ...text("grantType"),
           ...text("secretScope"),
-          ...text("accountLabel"),
-          ...text("connectionLabel"),
         } as ToolCredentialSource,
       ];
     },

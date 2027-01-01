@@ -4,6 +4,7 @@ import {
   isOwnerBoundOAuthProvider,
   listWorkspaceConnectionProvidersForTemplate,
 } from "@agent-native/core/connections";
+import { AppSecretDecryptionError } from "@agent-native/core/secrets/errors";
 import { buildDeepLink } from "@agent-native/core/server";
 import {
   listWorkspaceConnectionGrants,
@@ -288,31 +289,47 @@ export default defineAction({
 
     const results = await Promise.all(
       configs.map(async (cfg) => {
-        const configured =
-          cfg.key === "GITHUB_TOKEN"
-            ? !!(await getGitHubAccessToken(ctx)).token
-            : (cfg.key === "GONG_ACCESS_KEY" ||
-                  cfg.key === "GONG_ACCESS_SECRET") &&
-                (await resolveAnalyticsProviderCredential({
-                  provider: "gong",
-                  keys: [cfg.key],
-                  ctx,
-                  workspaceConnection: false,
-                }))
-              ? true
-              : await hasCredential(cfg.key, ctx);
-        return {
+        const base = {
           key: cfg.key,
           label: cfg.label,
           required: cfg.required,
-          configured,
         };
+        try {
+          const configured =
+            cfg.key === "GITHUB_TOKEN"
+              ? !!(await getGitHubAccessToken(ctx)).token
+              : (cfg.key === "GONG_ACCESS_KEY" ||
+                    cfg.key === "GONG_ACCESS_SECRET") &&
+                  (await resolveAnalyticsProviderCredential({
+                    provider: "gong",
+                    keys: [cfg.key],
+                    ctx,
+                    workspaceConnection: false,
+                  }))
+                ? true
+                : await hasCredential(cfg.key, ctx);
+          return { ...base, configured };
+        } catch (error) {
+          // One key this deployment can't decrypt must not hide the others.
+          if (!(error instanceof AppSecretDecryptionError)) throw error;
+          return {
+            ...base,
+            configured: false,
+            unreadable: true,
+            error: error.message,
+          };
+        }
       }),
     );
     const configuredKeys = new Set(
       results.filter((result) => result.configured).map((result) => result.key),
     );
     const visibleKeys = new Set(results.map((result) => result.key));
+    const unreadableKeys = new Set(
+      results
+        .filter((result) => "unreadable" in result && result.unreadable)
+        .map((result) => result.key),
+    );
     const providers = credentialProviderConfigs
       .filter((provider) => {
         const requiredMode = provider.requiredMode ?? "all";
@@ -403,6 +420,9 @@ export default defineAction({
               : hasRequiredCredentials && configuredProviderKeys.length > 0,
           configuredKeys: configuredProviderKeys,
           missingRequiredKeys,
+          unreadableKeys: [...provider.requiredKeys, ...optionalKeys].filter(
+            (key) => unreadableKeys.has(key),
+          ),
           optionalKeys,
           workspaceConnection,
         };
