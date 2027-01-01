@@ -1,4 +1,5 @@
 import type { ActionRunContext } from "@agent-native/core/action";
+import { defineAppPermissions } from "@agent-native/core/authorization";
 import { defineAppRoles } from "@agent-native/core/org";
 import {
   getRequestOrgId,
@@ -7,6 +8,31 @@ import {
 import { ForbiddenError, resolveAccess } from "@agent-native/core/sharing";
 
 import { formsAccessDescriptor } from "../../shared/app-roles.js";
+
+export const formsPermissions = defineAppPermissions({
+  appId: "forms",
+  label: "Forms",
+  defaultOrgAccess: "all-members",
+  allowOrgAdmins: true,
+  roles: {
+    editor: { label: "Editor", implies: ["reviewer"] },
+    reviewer: { label: "Reviewer" },
+  },
+  permissions: {
+    "forms.edit": { label: "Edit forms", roles: ["editor"] },
+    "forms.review": {
+      label: "Review responses",
+      roles: ["editor", "reviewer"],
+    },
+  },
+  resources: {
+    form: {
+      label: "Form",
+      levels: ["viewer", "editor", "admin"],
+      allowPublic: true,
+    },
+  },
+});
 
 export const formsAccess = defineAppRoles(formsAccessDescriptor, {
   unassignedRole: "editor",

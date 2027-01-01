@@ -824,7 +824,7 @@ export interface OrgPermissionCatalogRelation {
   key: string;
   relation: string;
   label: string;
-  classification: "assignable_role" | "computed_permission" | "system_relation";
+  classification: "assignable_role" | "structural_link" | "computed_permission";
   inheritsFrom?: string[];
   grantedByRoles?: string[];
 }
@@ -834,7 +834,7 @@ export interface OrgPermissionCatalogApp {
   label: string;
   typeName: string;
   source?: "manifest" | "legacy";
-  defaultOrgAccess: "restricted" | "all-members";
+  defaultOrgAccess: "admins-only" | "all-members";
   allowOrgAdmins: boolean;
   relations: OrgPermissionCatalogRelation[];
   legacyRoleAliases: Record<string, string>;

@@ -20,6 +20,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 
 export default defineAction({
+  access: { scope: "scoped-in-handler" },
   description:
     "List forms with response counts. Hides soft-deleted forms by default; pass `--archived` to list those instead.",
   schema: z.object({

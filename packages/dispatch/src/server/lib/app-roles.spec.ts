@@ -35,10 +35,16 @@ vi.mock("@agent-native/core/server", () => ({
 
 import { ForbiddenError } from "@agent-native/core/sharing";
 
+import {
+  appObjectId,
+  compileWorkspaceAuthorizationModel,
+  runFgaYamlSuite,
+} from "../../../../core/src/authorization/index.js";
 import { invalidateMemberOrgCaches } from "../../../../core/src/org/request-org-cache.js";
 import {
   authorizeDispatchAdmin,
   authorizeOrgOwnerOrAdmin,
+  dispatchPermissions,
 } from "./app-roles.js";
 
 const context = {
@@ -212,5 +218,58 @@ describe("authorizeOrgOwnerOrAdmin", () => {
     await expect(
       authorizeOrgOwnerOrAdmin({}, { ...context, userEmail: "" }),
     ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+});
+
+describe("dispatchPermissions manifest", () => {
+  it("passes its OpenFGA .fga.yaml conformance suite", async () => {
+    const workspace = compileWorkspaceAuthorizationModel([
+      dispatchPermissions.fragment,
+    ]);
+    const dispatchObj = `app_dispatch:${appObjectId("org-1", "dispatch")}`;
+    const yaml = `
+name: dispatch-permissions
+tuples:
+  - user: user:org-admin@example.test
+    relation: admin
+    object: org:org-1
+  - user: user:dispatch-admin@example.test
+    relation: member
+    object: org:org-1
+  - user: user:member@example.test
+    relation: member
+    object: org:org-1
+  - user: org:org-1
+    relation: org
+    object: ${dispatchObj}
+  - user: user:dispatch-admin@example.test
+    relation: role_admin
+    object: ${dispatchObj}
+tests:
+  - name: dispatch admin grants administer
+    check:
+      - user: user:dispatch-admin@example.test
+        object: ${dispatchObj}
+        assertions:
+          role_admin: true
+          perm_administer: true
+  - name: org admin bypasses app role via allowOrgAdmins
+    check:
+      - user: user:org-admin@example.test
+        object: ${dispatchObj}
+        assertions:
+          perm_administer: true
+  - name: plain member without role binding is denied
+    check:
+      - user: user:member@example.test
+        object: ${dispatchObj}
+        assertions:
+          role_admin: false
+          perm_administer: false
+`;
+
+    const result = await runFgaYamlSuite(workspace.model, yaml);
+    expect(result.failures).toEqual([]);
+    expect(result.passed).toBe(5);
   });
 });
