@@ -35,7 +35,7 @@ const ptBR = {
       "wispr-flow":
         "O Hex colou no cursor e removeu os vícios de linguagem no nosso teste no Linux, e continuou funcionando offline. O Handy é ditado offline simples e o OpenWhispr adiciona limpeza e tradução. Qualquer que você escolha, diga o mesmo nome e a mesma frase em cada app e confira os nomes escritos, mesmo os que você adicionou ao vocabulário.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
+        "No Mac, o Freefall chega mais perto do Skydive de graça. Opensky, DeskDive e LocalDive precisam de mais conferência. Qualquer que você tente, comece com algo pequeno e abra o arquivo para ter certeza de que está certo.",
       tldraw:
         "Para esboçar uma ideia em equipe, o Excalidraw oferece colaboração em tempo real com criptografia de ponta a ponta. Se quiser organizar vários diagramas em páginas separadas no mesmo arquivo, escolha o tldraw.",
       "google-docs":
@@ -5134,13 +5134,13 @@ const ptBR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Houve mudanças em todas as {{total}} semanas, geralmente cerca de {{usual}} por semana.",
-      weekNew:
-        "Houve mudanças em todas as {{total}} semanas desde o início, geralmente cerca de {{usual}} por semana.",
-      weekSome:
-        "Houve mudanças em {{busy}} de {{total}} semanas, geralmente cerca de {{usual}} em cada uma.",
-      weekFew: "Houve mudanças em apenas {{busy}} de {{total}} semanas.",
+      weekAll: "O código muda toda semana.",
+      weekNew: "O código mudou toda semana desde o início.",
+      weekAlmost: "O código muda quase toda semana.",
+      weekMost: "O código muda na maioria das semanas.",
+      weekHalf: "O código muda em cerca de metade das semanas.",
+      weekRare: "O código só muda de vez em quando.",
+      weekFew: "O código mudou em apenas {{busy}} de {{total}} semanas.",
       weekNone: "Não houve mudanças contadas nestas {{total}} semanas.",
       monthAll:
         "Houve melhorias todos os meses, geralmente cerca de {{usual}} por mês.",
@@ -5337,7 +5337,7 @@ const ptBR = {
     gradeLabel:
       "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
     soloGrade:
-      "Estes {{total}} arquivos de amostra pequenos não contam para a nota. No nosso teste original, um ajuste de Matiz/Saturação deixou áreas verdes cinzas. O verde voltou no Agent-Native Desktop 0.2.2541, embora as cores à esquerda ainda diferissem.",
+      "Estes {{total}} arquivos de amostra pequenos não contam para a nota. Mudanças de matiz e saturação ainda podem parecer diferentes no Photoshop.",
     soloHandoff:
       "Todos os 26 PSDs do PhotoCraft reabriram no Photoshop com suas camadas. A única edição foi uma camada vazia, portanto esses resultados não cobrem alterações em máscaras, texto ou filtros.",
     handoff: "Como os dois apps para Mac se comparam",
@@ -5386,7 +5386,7 @@ const ptBR = {
     switchOr: "{{a}} ou {{b}}",
     switchBring: "O que você traz",
     switchLead:
-      "**Alguns designs PSD perdem textura, brilho ou sombreamento em outro editor.** Nem o PhotoCraft nem o Compositor reproduzem todos os efeitos do Photoshop.",
+      "**Confira primeiro sombras, textura e brilho.** Nem o PhotoCraft nem o Compositor reproduzem todos os efeitos do Photoshop.",
     switchRowTemplates: "Modelos do Photoshop",
     switchLookedRight: "{{passed}} de {{total}} pareceram corretos",
     switchRowLayer: "Mover ou ocultar uma camada neles",
@@ -5396,10 +5396,10 @@ const ptBR = {
     switchOpenedSmall: "Abriu nosso pequeno arquivo de teste",
     switchDidntOpen: "Não abriu",
     switchNoteWebSamples:
-      "**Na edição web do PhotoCraft (0.24.6), 12 de 22 pequenos arquivos de exemplo PSD corresponderam exatamente às cores do Photoshop.** Outros cinco ficaram dentro de oito níveis por canal de cor (17 de 22 nessa faixa), excluindo três arquivos 32-bit e um com corte diferente; esses exemplos são separados dos modelos. ",
+      "**A maioria das cores coincide ou fica perto.** Alguns dos nossos arquivos de amostra pequenos pareceram claramente diferentes, então confira qualquer cor em que você não possa errar. ",
     switchNoteResultsLink: "Resultados",
     switchNoteBackInPs:
-      "**Um arquivo pode parecer diferente no PhotoCraft e ainda ficar correto de volta no Photoshop.** Todos os 23 exemplos de oito bits corresponderam exatamente aos originais de volta no Photoshop. Adicionamos apenas uma camada vazia na edição web. Todos os 26 arquivos reabriram com essa camada, as mesmas dimensões, profundidade de cor e tipos de camada. ",
+      "**Um arquivo pode parecer diferente no PhotoCraft e ainda ficar certo ao voltar para o Photoshop.** Confira suas próprias edições lá antes de devolver um arquivo. ",
     switchNoteBackInPsLink: "Arquivos de volta no Photoshop",
     photoshopVerdict:
       "**Escolha o PhotoCraft para camadas e atalhos familiares.** Você pode devolver um PSD em camadas para revisões, mas confira primeiro no Photoshop.\n\nEscolha o Compositor para edições rápidas no Mac se preferir um espaço de trabalho mais simples e geralmente entregar uma imagem finalizada. Escolha o GIMP para filtros e scripts.\n\nMantenha o Photoshop quando um cliente precisar que cada parte de um PSD continue editável ou quando sua equipe depender de plug-ins, ações ou mockups reutilizáveis com Smart Objects.",

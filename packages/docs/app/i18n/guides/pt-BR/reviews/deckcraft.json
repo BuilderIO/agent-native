@@ -53,8 +53,8 @@
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "O **DeckCraft** coloca os slides e as anotações do orador onde os usuários do PowerPoint esperam. Ensaie antes de apresentar, especialmente se a apresentação usar fontes personalizadas ou animações."
+      "h": "0b8d147efba6",
+      "t": "Sua empresa tem fonte própria? **Isso define de qual DeckCraft você precisa.**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "6b202edcf29b",
-      "t": "**Salve o arquivo você mesmo.** A versão instalada pelo Agent-Native mantém uma cópia das alterações não salvas e a restaura depois de recarregar ou de uma falha, marcada como “(Recovered)”. Ela não atualiza seu arquivo. A versão 0.20.0 dos próprios criadores perdeu nossas alterações não salvas quando a recarregamos. Verificamos as duas em dezembro de 2026."
+      "h": "75d46da30983",
+      "t": "**Salve o arquivo você mesmo.** A versão instalada pelo Agent-Native recupera alterações não salvas depois de recarregar ou de uma falha sem atualizar seu arquivo no disco, enquanto a versão web dos criadores pode perder alterações não salvas ao recarregar."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -97,8 +97,8 @@
       "t": "Reordenando slides sobre as fases da Lua no classificador de slides do DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "Nossas notas sobre janela do apresentador, impressão de folhetos, opções de PDF e substituição de fontes referem-se ao app para Mac. Para o teste web do DeckCraft 0.21.0, executamos o app web localmente no Chromium headless em um Mac. Oferecemos HTML e texto simples com a mesma redação, primeiro em uma caixa de texto vazia e depois com o título selecionado. O HTML incluía negrito e itálico, um link e dois marcadores. Verificamos os resultados na tela, não em um arquivo web salvo. No app para Mac, oferecemos rich text além de HTML e texto simples, colamos em uma caixa de texto vazia e verificamos os arquivos salvos. Após colar com clique direito e Paste, fechamos o app e reabrimos a apresentação. O vídeo mostra texto simples no editor web. Os menus apenas em inglês referem-se ao DeckCraft 0.20."
+      "h": "3894cdc8702a",
+      "t": "Nossas notas sobre janela do apresentador, impressão de folhetos, opções de PDF e substituição de fontes referem-se ao app para Mac. Em dezembro de 2026, verificamos a recuperação de alterações não salvas nas duas compilações web: a versão do Agent-Native restaura edições não salvas marcadas como “(Recovered)” sem sobrescrever seu arquivo, enquanto a versão 0.20.0 dos próprios criadores perdeu alterações não salvas ao recarregar. Para o teste web do DeckCraft 0.21.0, executamos o app web localmente no Chromium headless em um Mac. Oferecemos HTML e texto simples com a mesma redação, primeiro em uma caixa de texto vazia e depois com o título selecionado. O HTML incluía negrito e itálico, um link e dois marcadores. Verificamos os resultados na tela, não em um arquivo web salvo. No app para Mac, oferecemos rich text além de HTML e texto simples, colamos em uma caixa de texto vazia e verificamos os arquivos salvos. Após colar com clique direito e Paste, fechamos o app e reabrimos a apresentação. O vídeo mostra texto simples no editor web. Os menus apenas em inglês referem-se ao DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "O que esperar"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "12 de 19 pareceram corretos nos dois apps"
+      "h": "15ac943469aa",
+      "t": "Edições são salvas; pré-visualização pode diferir"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "Todos os 19 decks mantiveram nossa edição, e 18 pareceram certos de volta no PowerPoint. Sete de 19 pareceram diferentes no próprio editor web do DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Quase todos os decks voltaram certos no PowerPoint, embora mais de um terço tenha parecido diferente dentro do editor web do DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Posso confiar no DeckCraft para uma apresentação ao vivo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**Um apresentador viu as próprias notas do orador na tela do público.** O DeckCraft abre as notas em uma janela separada, então a posição delas importa quando você compartilha a tela.\n\nVocê encontrará transições de slides na mesma aba que no PowerPoint, mas algumas parecem diferentes no DeckCraft.\n\nO DeckCraft lista 64 efeitos de animação e não oferece suporte a vídeo WMV. Usuários relataram um travamento em um MacBook Pro com Touch Bar e um vídeo que não iniciava no Linux."
+      "h": "1dbdc95e36ff",
+      "t": "**Um apresentador viu as próprias notas do orador na tela do público.** O DeckCraft abre as notas em uma janela separada, então a posição delas importa quando você compartilha a tela.\n\nVocê encontrará transições de slides na mesma aba que no PowerPoint, mas algumas parecem diferentes no DeckCraft.\n\nO DeckCraft lista 64 efeitos de animação e não oferece suporte a vídeo WMV. Usuários também relataram travamentos em alguns Macs e vídeos que não iniciam no Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",

@@ -5094,8 +5094,8 @@
         "name": "Inicia el primer paso mientras sigues hablando"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "Cambió la celda en nuestra prueba de Linux"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Edita una hoja de cálculo sin conexión en Linux"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -10370,8 +10370,8 @@
         "name": "Lance la première étape pendant que vous parlez"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "A modifié la cellule lors de notre test Linux"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Modifie une feuille de calcul hors ligne sous Linux"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -15642,8 +15642,8 @@
         "name": "Startet den ersten Schritt, während du noch sprichst"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "Hat die Zelle in unserem Linux-Test geändert"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Bearbeitet eine Tabelle offline unter Linux"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -20854,8 +20854,8 @@
         "name": "Inicia o primeiro passo enquanto você ainda fala"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "Alterou a célula no nosso teste do Linux"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Edita uma planilha offline no Linux"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -26126,8 +26126,8 @@
         "name": "说话同时即开始第一步"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "在我们的 Linux 测试中修改了单元格"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "在 Linux 上离线编辑电子表格"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -31318,8 +31318,8 @@
         "name": "說話同時即開始第一步"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "在我們的 Linux 測試中修改了儲存格"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "在 Linux 上離線編輯試算表"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -36530,8 +36530,8 @@
         "name": "話している間に最初のステップを開始"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "Linuxテストでセルを変更"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Linuxでスプレッドシートをオフライン編集"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -41746,8 +41746,8 @@
         "name": "말하는 동안 첫 번째 단계를 시작"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "Linux 테스트에서 셀을 변경함"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Linux에서 스프레드시트를 오프라인으로 편집"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -47022,8 +47022,8 @@
         "name": "आपके बोलते समय ही पहला चरण शुरू करता है"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "हमारे Linux परीक्षण में सेल बदला"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "Linux पर ऑफ़लाइन स्प्रेडशीट एडिट करता है"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",
@@ -52294,8 +52294,8 @@
         "name": "يبدأ الخطوة الأولى أثناء حديثك"
       },
       "spreadsheet-edit": {
-        "english": "Changed the cell in our Linux test",
-        "name": "عدّل الخلية في اختبار Linux"
+        "english": "Edits a spreadsheet offline on Linux",
+        "name": "يحرّر جدول بيانات دون اتصال على Linux"
       },
       "stop-and-correct": {
         "english": "Stop or correct it mid-task",

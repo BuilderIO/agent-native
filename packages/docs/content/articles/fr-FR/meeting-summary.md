@@ -100,12 +100,12 @@ Sept lignes deviennent deux décisions, deux actions et deux questions ouvertes,
 
 Une action est faite quand une personne nommée en est responsable et connaît son échéance. **Rédigez chacune sous la forme d'une tâche, d'un nom et d'une date** : « Confirmer la date du 20 mai avec le prestataire de paiement (Marcus, vendredi) ». N'utilisez jamais « nous » ou « l'équipe » comme responsable.
 
-Si les notes ne disent pas qui a pris une tâche, demandez-le avant d'envoyer. Si aucune date n'a été évoquée, écrivez « d'ici le prochain point » plutôt que de laisser vide. Donnez aussi un responsable à chaque question ouverte : le participant qui obtiendra la réponse. La liste de Fernhill devient :
+Si les notes ne disent pas qui a pris une tâche, demandez-le avant d'envoyer. Si personne n'a convenu d'une date, écrivez « date à confirmer » et demandez à la personne responsable de la tâche. Donnez aussi un responsable à chaque question ouverte : le participant qui obtiendra la réponse. La liste de Fernhill devient :
 
 - Confirmer la date du 20 mai avec le prestataire de paiement (Marcus, vendredi)
 - Envoyer les fichiers photo définitifs de la page d'accueil à Marcus (Dana, mercredi)
 - Qui rédige l'e-mail de lancement ? (Theo pose la question à Lena, absente du point, d'ici vendredi)
-- Les anciens liens du blog redirigent-ils vers le nouveau site ? (Marcus vérifie d'ici le prochain point)
+- Les anciens liens du blog redirigent-ils vers le nouveau site ? (Marcus, date à confirmer)
 
 ### 4. Rédigez une vue d'ensemble de deux phrases
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Comment rédiger un compte rendu de réunion avec Agent-Native Clips
