@@ -157,8 +157,8 @@
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Alinhar ao centro centra o título na página, depois clicar em Alinhar à esquerda devolve-o à margem esquerda. Um último clique põe o cursor de volta no título."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "O WordCraft é ideal para um relatório que precisa de figuras numeradas, notas de rodapé e bibliografia. Get instala o editor da web, no qual conseguimos salvar um arquivo do Word, mas não exportar um PDF."
+      "h": "51f007c6e071",
+      "t": "O WordCraft é ideal para um relatório que precisa de figuras numeradas, notas de rodapé e bibliografia. A versão que você instala aqui é o editor da web, no qual conseguimos salvar um arquivo do Word, mas não exportar um PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**Um download em Word deixa o original no Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "As contagens de páginas em PDF vêm de 22 arquivos Word publicados (o GenOffice concluiu 21). O Get instala a edição web do WordCraft, que não estava nessa contagem."
+      "h": "98d74698c7b3",
+      "t": "As contagens de páginas em PDF vêm de 22 arquivos Word publicados (o GenOffice concluiu 21). A versão que você instala aqui é a edição web do WordCraft, que não estava nessa contagem."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "Não avaliada"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "Esta nota de velocidade vem do nosso teste com o Microsoft Word, ao lado do LibreOffice Writer e do ONLYOFFICE. Em nosso teste separado contra o Google Docs, o WordCraft tirou um A."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "para documentos de código aberto com criptografia de ponta a ponta editados em conjunto; há servidores públicos gratuitos disponíveis"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Um boletim informativo com uma foto larga de nebulosa no WordCraft"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**O LibreOffice Writer foi o mais rápido em um Mac para substituir uma palavra e para salvar arquivos PDF e do Word.** O Google Docs foi o que mais demorou para substituir uma palavra em um documento longo inteiro e para salvar um arquivo do Word."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",

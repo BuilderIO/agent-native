@@ -66,7 +66,7 @@ export const outlook: GuideData = {
         id: "send-later",
         name: "Send later",
         values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the browser edition here.",
+        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in Thunderbird’s desktop app.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/releases/tag/v0.14.0",
@@ -133,7 +133,7 @@ export const outlook: GuideData = {
         name: "Open old Outlook data files (.pst)",
         values: ["verified", "missing", "partial"],
         tested: [1],
-        note: "Outlook for Mac can import a Windows .pst archive. MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. Thunderbird needs Outlook on the same Windows PC.",
+        note: "Outlook for Mac can import a Windows .pst archive. MailCraft installed through Agent-Native rejected our sample .pst on a Mac, while its separate command-line tool imported mail in an earlier check. Thunderbird needs Outlook on the same Windows PC.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -253,7 +253,7 @@ export const outlook: GuideData = {
     ],
     [
       "Does the Agent-Native version of MailCraft work with my email?",
-      "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files. On a Mac, Get builds the Mac edition instead; we haven’t tested a real account in it, so for a live account check the free desktop app yourself.",
+      "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files. On a Mac, the installer builds the Mac edition instead. We haven’t tested a real account in it, so for a live account check the free desktop app yourself.",
       "Download MailCraft",
       "https://github.com/UCSLabs/mailcraft/releases",
     ],

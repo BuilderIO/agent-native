@@ -137,8 +137,8 @@
       "t": "**您可以离线使用。** PdfCraft 在本地运行，无需上传文件或注册账户。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "10a7210323a4",
-      "t": "**通过 Get 安装的版本会在 Downloads 中保存一份副本。**即使删除了页面或修复了文件，你的原始 PDF 依然不受影响。"
+      "h": "1d4421fa0afc",
+      "t": "**您在此处安装的版本会在 Downloads 中保存一份副本。** 即使删除了页面或修复了文件，你的原始 PDF 依然不受影响。"
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
       "h": "2f1a2bd51ab5",

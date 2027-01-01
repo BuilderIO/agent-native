@@ -109,8 +109,8 @@
       "t": "EffectCraft es una aplicación gratuita y de código abierto para títulos, gráficos animados y efectos visuales. **Las capas, los fotogramas clave y el Editor de gráficos te resultarán familiares** si conoces After Effects."
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**EffectCraft es la única de las dos aplicaciones gratuitas que abre proyectos de After Effects.** Volver a enlazar clips perdidos y guardar eliminó capas de vídeo o dejó barras de color en nuestros proyectos, por eso los planos terminados aún tienen que renderizarse en After Effects."
+      "h": "ac5ae1679ea3",
+      "t": "**EffectCraft es la única de las dos aplicaciones gratuitas que abre proyectos de After Effects.** Renderiza antes los planos terminados en After Effects. Volver a vincular clips en EffectCraft puede estropear el vídeo al guardar."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft es la alternativa gratuita más parecida a la forma de trabajar de After Effects, y **el sitio donde empezar un proyecto nuevo en vez de terminar uno para un cliente**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**Puedes superponer títulos a otro metraje.** La herramienta de línea de comandos de EffectCraft exportó un título transparente que pudimos superponer a un clip terminado."
+      "h": "21c4dcf3b1be",
+      "t": "**Puedes superponer títulos a otro metraje.** En Mac, exporta un título transparente en ProRes 4444 desde la línea de comandos."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**Funciona donde After Effects no.** Una persona lo usa porque su versión de macOS es demasiado antigua para las versiones más recientes de After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**Para MP4, añade la composición a la cola de renderizado.** Elegimos H.264 a 15 Mbps con la caché de fotogramas inactivos desactivada. Se decodificaron los 300 fotogramas."
+      "h": "3bc2d597cbdf",
+      "t": "**Prueba primero a exportar un MP4 corto.** En Mac, elige H.264 en la cola de renderizado y desactiva la caché de fotogramas en reposo."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -317,20 +317,20 @@
       "t": "¿Puedo abrir mis proyectos antiguos de After Effects?"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**Si solo quieres cambiar un título, deja como están los clips que faltan**, guarda una copia y ábrela en el ordenador donde After Effects ya encuentra los clips originales. Los títulos en Arial pueden verse un poco más anchos en EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
+      "h": "fabb4bdfa150",
+      "t": "**Guarda una copia** y ábrela en el equipo donde After Effects encuentre los clips originales. Los títulos en Arial pueden verse un poco más anchos en EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "Qué lee EffectCraft de un proyecto de After Effects"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "Ninguna aplicación gratuita traslada los proyectos de vídeo terminados con limpieza; renderiza primero los planos terminados en After Effects."
+      "h": "5ced9b4f01d8",
+      "t": "Renderiza primero los planos terminados en After Effects. Ninguna de las dos aplicaciones gratuitas conserva de forma fiable los proyectos de vídeo editables."
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "Dejar en paz los clips ausentes para una pequeña edición de título o fotograma clave mantuvo el metraje intacto en los 20 proyectos que volvimos a abrir en After Effects."
+      "h": "2d11073c100d",
+      "t": "Para cambiar un título, deja los clips sin vincular. Así se conservó el vídeo en los 20 proyectos."
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "Los proyectos se abren, aunque algunos difieren y los clips de vídeo necesitan volver a enlazarse; guardar después de volver a enlazar **eliminó capas de vídeo o dejó que After Effects mostrara barras de color en nuestros proyectos**. Cuando After Effects mostró barras de color, poner los clips en la misma carpeta que el proyecto devolvió el vídeo en el único proyecto que probamos."
+      "h": "37171d9e4f0f",
+      "t": "**Volver a vincular los clips que faltan y guardar puede eliminar capas de vídeo o dejar barras de color.** Si aparecen barras en After Effects, prueba a poner los clips en la carpeta del proyecto."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames muestra cómo revelar un degradado a través de las formas de las letras mediante código. No pudimos confirmar que se pueda usar otra pista de vídeo como máscara."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "Prueba primero con una exportación corta. EffectCraft 0.26.0 exportó un MP4 de 12 segundos a 1080p en Chrome en un Mac. Tres intentos anteriores fallaron. HyperFrames generó archivos MP4 desde la línea de comandos. Su editor para Mac no pudo encontrar ni descargar Chrome en nuestra prueba anterior."
+      "h": "b54b0525c1e5",
+      "t": "Prueba una exportación corta antes de elegir. En Mac puede fallar la exportación a MP4 de EffectCraft. Si HyperFrames no encuentra Chrome, prueba la línea de comandos."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "En HyperFrames está desactivado hasta que lo activas."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft los abre y enumera lo que no admite, aunque algunos difirieron al abrirlos y volver a enlazar el vídeo rompió los 20 proyectos que guardamos. HyperFrames no puede abrir archivos .aep, así que renderiza los planos terminados o reconstruye la animación."
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft abre proyectos de After Effects, pero volver a vincular los clips que faltan y guardar puede dañar el vídeo. HyperFrames no puede abrir archivos .aep, así que renderiza los planos terminados o reconstruye la animación."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "¿Puedo enviar un proyecto de EffectCraft a alguien que use After Effects?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**No con seguridad si contiene vídeo.** Volver a conectar los clips perdidos y guardar eliminó capas de vídeo o dejó barras de color en los 20 proyectos que probamos al volver a After Effects.\n\nPara un cambio solo de título, dejar los clips perdidos en paz conservó los vídeos en los 20 proyectos."
+      "h": "eb58ac100024",
+      "t": "**No con seguridad si contiene vídeo.** Si vuelves a vincular los clips que faltan y guardas, puedes perder capas de vídeo o ver barras de color en After Effects.\n\nPara cambiar un título, deja los clips sin vincular y guarda una copia."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "¿Cuál puede exportar un título con fondo transparente?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**Las tres pueden.** En EffectCraft, oculta las capas de fondo y exporta ProRes 4444; eso funcionó desde la línea de comandos en un Mac, aunque no lo hemos probado en la edición que Get instala.\n\nEn HyperFrames, deja el fondo vacío y exporta un MOV para un editor de vídeo o un WebM para una página web.\n\nEl vídeo se veía a través de las partes transparentes de nuestro título de HyperFrames en Kdenlive y Shotcut, y a través de nuestro título de EffectCraft en la edición web de FilmCraft. Usa esos formatos en lugar del estándar H.264 MP4 si necesitas transparencia."
+      "h": "dc65f185d756",
+      "t": "**Las tres pueden.** En EffectCraft, oculta las capas de fondo y exporta en ProRes 4444 desde la línea de comandos del Mac. La transparencia en el editor web no está verificada.\n\nEn HyperFrames, deja el fondo vacío y exporta un MOV para un editor de vídeo o un WebM para una página web.\n\nUsa esos formatos en lugar del estándar H.264 MP4 si necesitas transparencia."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

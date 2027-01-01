@@ -421,8 +421,8 @@
       "t": "**空字串與無預設值是不同的設定。** 在我們的範例 DBML 檔案中，Agent-Native 安裝的 drawDB 版本會捨棄文字欄位上的空預設值，卻保留另一份副本中的非空數值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "我們在 Get 安裝的 drawDB 版本中建立的簡易虛構書籍資料表，已開啟 note 欄位設定，Default 欄位為空白"
+      "h": "ab29c17cc2d1",
+      "t": "我們在您在此安裝的 drawDB 版本中建立的簡易虛構書籍資料表，已開啟 note 欄位設定，Default 欄位為空白"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

@@ -51,6 +51,21 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.249.2
+
+### Patch Changes
+
+- 58370d7: Return unsupported provider documentation URL schemes as typed client input errors.
+- 2757a49: Return 401, 400, or 403 with a readable message, not a 500, when changing the hosted harness setting is refused.
+- Release all public npm packages with a patch version bump.
+- 808cb6a: Suppress captured Vector visitor-ID fetch failures when the pixel stack is minified.
+- 25666d4: Return a typed 404 when an offboard target is not a member of the active organization.
+- 76127ba: Block IPv4 transition IPv6 addresses that embed private IPv4 destinations.
+- Updated dependencies
+  - @agent-native/actions@0.1.31
+  - @agent-native/agentkit@0.249.2
+  - @agent-native/recap-cli@0.5.142
+
 ## 0.249.1
 
 ### Patch Changes
@@ -4005,31 +4020,5 @@
   - @agent-native/toolkit@0.22.0
   - @agent-native/agentkit@0.3.0
   - @agent-native/recap-cli@0.5.44
-
-## 0.191.0
-
-### Minor Changes
-
-- 6ff4d47: Export the CDN-safe upstream status mapper for Builder-backed JSON routes.
-
-### Patch Changes
-
-- 6ff4d47: Include Android's resizing visual viewport policy in the default app shell.
-- 8aee298: Revoke Better Auth sessions and clear stale cookie scopes on logout.
-- caf68f7: Fit real Design and Slides canvases inside Human Review previews.
-- Release all public npm packages with a patch version bump.
-- 6ea2df9: Use the existing localized expand label in observability review previews.
-- 6ff4d47: Private blob providers can resolve credentials from request context.
-- 51ea6c2: Align assistant message feedback and backend actions into separate groups.
-- 04b3a91: Bound first-run onboarding summary loads so a stalled response cannot leave the setup screen on its skeleton indefinitely.
-- 6ff4d47: Apply safe request handling to SSRF-safe cross-origin redirects.
-- 6ff4d47: Open links in AgentChat messages in a new tab.
-- 6ff4d47: Stop agent turns after three tool errors that repeat across changing arguments.
-- 6ff4d47: Render OAuth account ownership conflicts as safe, readable callback errors.
-- Updated dependencies
-- Updated dependencies [6ff4d47]
-  - @agent-native/agentkit@0.2.13
-  - @agent-native/recap-cli@0.5.43
-  - @agent-native/toolkit@0.21.3
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

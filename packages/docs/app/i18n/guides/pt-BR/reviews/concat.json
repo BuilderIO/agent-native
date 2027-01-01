@@ -5,8 +5,8 @@
       "t": "Análise do Concat 2027: ele pode substituir o CapCut para vídeos curtos com legendas?"
     },
     "rev:concat:edition": {
-      "h": "a05840673254",
-      "t": "Testado em dezembro de 2026 · Concat 0.2.14 beta no Debian 13.7 Linux e Mac"
+      "h": "39506cd2432c",
+      "t": "Dezembro de 2026 · Mac e Linux · Concat beta"
     },
     "rev:concat:choice": {
       "h": "629fdc8d90b4",
@@ -41,8 +41,8 @@
       "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
-      "h": "255a77d83c2e",
-      "t": "**Mudaríamos para o Concat para corrigir legendas de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**Verifique sua mixagem antes de compartilhar.** Todas as três tomadas tocaram nos momentos certos em uma exportação. Conferimos apenas a temporização, sem ouvir nem verificar a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
+      "h": "2a5ed6433ad3",
+      "t": "**Mudaríamos para o Concat para corrigir legendas de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**Verifique sua mixagem antes de compartilhar.** Ouça se a voz entra atrasada, sobretudo com a redução de ruído ativada.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -61,12 +61,12 @@
       "t": "**Você pode levar suas legendas com você.** Corrija erros na lista de legendas ao lado do vídeo e exporte o texto corrigido com os tempos em um arquivo SRT que pode ser usado fora do Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "ace770184e21",
-      "t": "**Você pode terminar um vídeo sem pagar.** Não precisa de uma conta. Nossa exportação padrão e um clipe 4K de seis segundos saíram sem marca d'água visível. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
+      "h": "1d8584631339",
+      "t": "**Você pode terminar um vídeo sem pagar.** Não precisa de uma conta. As exportações padrão e as curtas em 4K saíram sem marca-d’água visível. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "rev:concat:v.good[2]": {
-      "h": "4c3ef6532c0e",
-      "t": "**Mover um arquivo não significa refazer a edição.** O Concat sinaliza os clipes que usam um vídeo que você moveu, e localizar o arquivo uma vez reconecta todos eles. Eles continuaram conectados depois que salvamos e abrimos de novo."
+      "h": "249b70107105",
+      "t": "**Mover um arquivo não significa refazer a edição.** O Concat sinaliza os clipes que usam um vídeo que você moveu, e localizar o arquivo uma vez reconecta todos eles."
     },
     "rev:concat:v.bad[0]": {
       "h": "6d98d602d7e6",
@@ -133,8 +133,8 @@
       "t": "Kevin MacLeod"
     },
     "rev:concat:method[0][0]": {
-      "h": "3e635d13ffd7",
-      "t": "Usamos a janela do Concat para desktop no Debian 13.7 Linux para fazer as edições e verificar os arquivos. Testamos legendas automáticas, arquivos de legenda, curvas de velocidade, keyframes, uma transição de dissolução e exportação vertical."
+      "h": "442832ea6039",
+      "t": "Usamos a janela do Concat para desktop no Debian 13.7 Linux para fazer as edições e verificar os arquivos. Testamos legendas automáticas, arquivos de legenda, curvas de velocidade, keyframes, uma transição de dissolução e exportação vertical.\n\nNão conseguimos encontrar 10 projetos publicados do CapCut com sua mídia original e permissão para reutilizá-los. Fizemos 10 no CapCut 10.0.0 com nossa própria filmagem sintética, som e música. Definimos os arquivos e as verificações antes de abri-los no Concat 0.2.14. Todos os 10 abriram e mantiveram nossa edição depois que excluímos o clipe do meio, salvamos e reabrimos. Sete passaram em todas as verificações. Dois títulos editáveis ficaram menores e mais pesados, e um corte seco substituiu a transição Right Flick. Não testamos enviar os projetos de volta ao CapCut.\n\nNossa exportação vertical usou fotos animadas. Em um projeto separado, usamos as ferramentas MCP do Concat para exportar um vídeo widescreen com um quadro inserido em movimento. Não exportamos o mesmo projeto nos dois formatos nem testamos filmagens reais de celular.\n\nUsando as ferramentas MCP do Concat, colocamos um vídeo menor no canto superior direito de outro. O layout sobreviveu à reabertura e ambos os vídeos foram reproduzidos no MP4 exportado. Não testamos uma webcam ao vivo.\n\nFora dos dez projetos avaliados, uma edição perdeu um clipe em velocidade dupla, efeitos, transições, fades da música e a estilização do título. Em outra, o sticker e a máscara retangular desapareceram. O tamanho e a posição permaneceram em seus valores finais em vez de mudarem durante a reprodução. Se você apagar um clipe, verifique se há um espaço vazio antes de exportar."
     },
     "rev:concat:method[1][0]": {
       "h": "2db52a5e62fd",
@@ -237,8 +237,8 @@
       "t": "Posso continuar trabalhando em um projeto do CapCut no Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "c6ad3fd32a75",
-      "t": "No Concat, escolha **File → Open project** e selecione a própria pasta do projeto. Escolher a pasta pai gera um erro.\n\n**Compare a linha do tempo com o CapCut antes de apagar qualquer coisa.** Fora dos dez projetos avaliados, uma edição perdeu um clipe em velocidade dupla, efeitos, transições, fades da música e a estilização do título. Em outra, o sticker e a máscara retangular desapareceram. O tamanho e a posição permaneceram em seus valores finais em vez de mudarem durante a reprodução. Se você apagar um clipe, verifique se há um espaço vazio antes de exportar."
+      "h": "d49556ebaf6f",
+      "t": "No Concat, escolha **File → Open project** e selecione a própria pasta do projeto. Escolher a pasta pai gera um erro.\n\n**Compare a linha do tempo com o CapCut antes de apagar qualquer coisa.** Veja se faltam clipes acelerados, figurinhas, máscaras ou fades de áudio. Um zoom ou uma panorâmica pode ficar parado na posição final. Se você apagar um clipe, verifique se há um espaço vazio antes de exportar."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Um vídeo finalizado pode passar de um aplicativo para o outro, mas não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "e5cecd7ddea4",
-      "t": "Não conseguimos encontrar 10 projetos publicados do CapCut com sua mídia original e permissão para reutilizá-los. Fizemos 10 no CapCut 10.0.0 com nossa própria filmagem sintética, som e música. Definimos os arquivos e as verificações antes de abri-los no Concat 0.2.14. Todos os 10 abriram e mantiveram nossa edição depois que excluímos o clipe do meio, salvamos e reabrimos. Sete passaram em todas as verificações. Dois títulos editáveis ficaram menores e mais pesados, e um corte seco substituiu a transição Right Flick. Não testamos enviar os projetos de volta ao CapCut."
+      "h": "d55bde4ed7b0",
+      "t": "Confira títulos e transições antes de publicar. O texto pode ficar menor e mais grosso, e uma transição pode virar um corte seco."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -277,8 +277,8 @@
       "t": "20 de 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "8ad68f23776f",
-      "t": "Edições em todos os 20 arquivos de vídeo, foto, áudio e legenda sobreviveram à reabertura e à exportação para MP4. **A sincronização de áudio não foi verificada** porque os clipes de vídeo não tinham áudio utilizável."
+      "h": "ec09bf9b661f",
+      "t": "O MP4 manteve vídeos, fotos, som e legendas. **Confira a sincronia.** Os vídeos originais não tinham áudio utilizável."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -313,8 +313,8 @@
       "t": "O que acontece com a edição quando você altera a velocidade de um clipe?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "ba1d90d53939",
-      "t": "Quando mudamos a velocidade de uma narração, suas legendas se moveram com o áudio na linha do tempo. Não conferimos a duração de ouvido.\n\n**Acelerar um clipe pode deixar um espaço antes do próximo.** Talvez você precise arrastar o clipe seguinte de volta ao seu lugar."
+      "h": "9c896f9c718d",
+      "t": "Ao acelerar a narração, as legendas podem acompanhá-la. Ouça o trecho para conferir a sincronia.\n\n**Acelerar um clipe pode deixar um espaço antes do próximo.** Talvez você precise arrastar o clipe seguinte de volta ao seu lugar."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "Você consegue criar um vídeo para o TikTok e o YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "feb5981c2b2f",
-      "t": "**Sim, mas espere enquadrar cena por cena.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica com keyframes para evitar barras pretas e manter o assunto em vista.\n\nNossa exportação vertical usou fotos animadas. Em um projeto separado, usamos as ferramentas MCP do Concat para exportar um vídeo widescreen com um quadro inserido em movimento. Não exportamos o mesmo projeto nos dois formatos nem testamos filmagens reais de celular."
+      "h": "fc904b05adfb",
+      "t": "**Sim, mas espere enquadrar cena por cena.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica com keyframes para evitar barras pretas e manter o assunto em vista."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -353,8 +353,8 @@
       "t": "Você consegue colocar uma imagem sobre seu vídeo no Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "cf46b24c2c89",
-      "t": "**Sim, com uma foto ou um segundo vídeo.** Nossa máscara circular de foto permaneceu no lugar após reabrir.\n\nUsando as ferramentas MCP do Concat, colocamos um vídeo menor no canto superior direito de outro. O layout sobreviveu à reabertura e ambos os vídeos foram reproduzidos no MP4 exportado. Não testamos uma webcam ao vivo.\n\n**Não conte com o Concat para limpar um fundo irregular.** A chave de cor deixou marcas nas bordas com um céu irregular no nosso teste, embora tenhamos conseguido remover um fundo verde em uma exportação separada. O recorte automático também isolou uma pessoa."
+      "h": "4a2d24d3a449",
+      "t": "**Sim, com uma foto ou um segundo vídeo.** Você pode colocar um vídeo menor no canto ou recortar uma foto em círculo.\n\n**Para bordas limpas, use um fundo verde com iluminação uniforme.** Um céu irregular pode deixar rastros."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -457,8 +457,8 @@
       "t": "As legendas automáticas do Concat precisaram de duas correções de palavras em uma voz sintética. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "rev:concat:note:templates": {
-      "h": "541934a69f62",
-      "t": "O CapCut exportou gratuitamente nossa própria predefinição reutilizável. Não testamos seus designs prontos. No Concat, você pode salvar sua própria abertura e reutilizá-la com imagens novas. Escolha o clipe de substituição ao criar o projeto. Os títulos e a dissolução permaneceram editáveis, e o clipe fixo veio junto mesmo depois de movermos o projeto original."
+      "h": "8171f0a3ada8",
+      "t": "No Concat, você pode salvar sua própria abertura e reutilizá-la com imagens novas. Escolha o clipe de substituição ao criar o projeto."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -481,8 +481,8 @@
       "t": "O CapCut pediu o Pro para exportar com Reduce noise. O nível de ruído caiu na exportação do Concat, mas não avaliamos o som de ouvido."
     },
     "rev:concat:note:steady": {
-      "h": "77b635a62162",
-      "t": "O CapCut pediu o Pro para exportar vídeo estabilizado no Mac. O Concat reduziu o tremido no nosso clipe de teste exportado."
+      "h": "fe7754e8ddff",
+      "t": "No Mac, o CapCut exige Pro para exportar vídeos estabilizados. O Concat reduz a trepidação de graça."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
@@ -497,8 +497,8 @@
       "t": "O CapCut oferece versões para iPhone e Android. O Concat tem uma versão para Android, mas deixou de ter versões para iPhone."
     },
     "rev:concat:note:watermark": {
-      "h": "4bb29e2ee666",
-      "t": "O CapCut exportou nosso clipe simples em 1080p e 4K no Mac sem marca d'água nem cartão final. O CapCut diz que exportações gratuitas em 4K do seu site podem ter marca d'água. Não testamos a versão web. Nem a exportação padrão do Concat nem um clipe 4K de seis segundos mostraram marca d'água no início, no meio nem no fim."
+      "h": "70d88691057b",
+      "t": "No Mac, os clipes simples do CapCut em 1080p e 4K saíram sem marca-d’água ou tela final. O CapCut avisa que exportações grátis em 4K na web podem ter marca-d’água. As exportações padrão e as curtas em 4K do Concat saíram sem marca-d’água visível."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

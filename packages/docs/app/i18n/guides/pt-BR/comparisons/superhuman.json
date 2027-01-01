@@ -517,7 +517,7 @@
       "t": "Você pode revogar depois o acesso dele ao seu Gmail?"
     },
     "alt:superhuman:app:mail.rev.qa[2].a": {
-      "h": "6c1883b90430",
+      "h": "a365b7356687",
       "t": "**Sim, mas isso não apaga os dados armazenados.** Abra sua Conta do Google, encontre o app entre os aplicativos conectados e remova o acesso para impedir que ele leia seus e-mails. Os dados armazenados permanecem até você pedir a exclusão, conforme descrito na política de privacidade."
     },
     "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
@@ -553,8 +553,8 @@
       "t": "Thunderbird com uma pasta Orders inventada. Order já está no Quick Filter e 24 mensagens estão selecionadas. Tag 1 Important deixa as linhas selecionadas vermelhas, e então Remove All Tags limpa todas as marcas da seleção e restaura as linhas azuis."
     },
     "alt:superhuman:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
+      "h": "8fd1db98330d",
+      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada, sem mensagens reais."
     },
     "orig:superhuman:perf.summary": {
       "h": "f21b9b208a40",

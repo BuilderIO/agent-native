@@ -109,8 +109,8 @@
       "t": "EffectCraft 是一款免费的开源应用，可用于制作标题、动态图形和特效镜头。**如果您熟悉 After Effects，它的图层、关键帧和 Graph Editor 会让您觉得很亲切。**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**两款免费应用中只有 EffectCraft 能打开 After Effects 项目。** 在我们的项目中，重新链接缺失片段并保存后视频图层会丢失，或会留下彩条，因此已完成镜头仍须在 After Effects 中渲染。"
+      "h": "ac5ae1679ea3",
+      "t": "**两款免费应用中只有 EffectCraft 能打开 After Effects 项目。**先在 After Effects 中渲染完成的镜头。在 EffectCraft 中重新链接缺失片段再保存可能损坏视频。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft 是免费工具中最接近 After Effects 工作方式的选择，**适合用来开始新项目，而不是完成客户项目**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**标题可以叠加在其他素材上。**EffectCraft 的命令行工具导出了透明标题，我们可以将它叠加到已完成的片段上。"
+      "h": "21c4dcf3b1be",
+      "t": "**标题可以叠加在其他素材上。**在 Mac 上，用命令行导出 ProRes 4444 格式的透明背景标题。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**它能在 After Effects 无法运行的系统上使用。**一位用户使用它，是因为自己的 macOS 版本太旧，无法运行较新版本的 After Effects。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**要导出 MP4，请将合成添加到渲染队列。** 我们选择了 15 Mbps 的 H.264，并关闭了空闲帧缓存。全部 300 帧均正常解码。"
+      "h": "3bc2d597cbdf",
+      "t": "**先试着导出一小段 MP4。**在 Mac 上，可在渲染队列中选择 H.264 并关闭空闲时的帧缓存。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -317,20 +317,20 @@
       "t": "我可以打开以前的 After Effects 项目吗？"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**如果您只想改标题，就不要动缺失的片段**，先保存副本，再在 After Effects 已能找到原项目片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
+      "h": "fabb4bdfa150",
+      "t": "**另存副本**，在 After Effects 能找到原始片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "EffectCraft 能从 After Effects 项目中读取什么"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "两款免费应用都无法干净地迁移已完成的视频项目；请先在 After Effects 中渲染已完成镜头。"
+      "h": "5ced9b4f01d8",
+      "t": "先在 After Effects 中渲染完成的镜头。两款免费应用都无法可靠保留可编辑的视频项目。"
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "在我们的20个项目中，对小标题或关键帧做小幅编辑时放着缺失的片段不动，回传到 After Effects 后素材保持完好。"
+      "h": "2d11073c100d",
+      "t": "修改标题时别动缺失片段。这样做的 20 个项目都保留了视频。"
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "打开时有 16 个项目中的 13 个匹配"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "项目可以打开，但有些内容不同，视频片段需要重新链接；重新链接后保存**会丢弃视频图层，或让 After Effects 在我们的项目中显示彩条**。当 After Effects 显示彩条时，把片段放进与项目相同的文件夹，在我们试用的那一个项目中恢复了视频。"
+      "h": "37171d9e4f0f",
+      "t": "**重新链接缺失片段再保存，可能导致视频图层丢失或只剩彩条。**如果在 After Effects 中看到彩条，试着把片段放到项目所在的文件夹里。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "先测试一段短视频导出。EffectCraft 0.26.0 在 Mac 上的 Chrome 中成功导出了 12 秒 1080p MP4，此前三次尝试均失败。HyperFrames 通过命令行生成了 MP4，但在此前的测试中，其 Mac 编辑器无法找到或下载 Chrome。"
+      "h": "b54b0525c1e5",
+      "t": "选定应用前先试着导出一小段。Mac 上的 EffectCraft 有时无法导出 MP4。如果 HyperFrames 找不到 Chrome，可以试试命令行。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "HyperFrames 默认关闭该功能，您需要手动开启。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft 可以打开它们并列出不支持的内容，不过有些项目打开后有差异，重新链接视频导致我们保存的 20 个项目全部损坏。HyperFrames 无法打开 .aep 文件，因此要么渲染已完成镜头，要么重建动画。"
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft 能打开 After Effects 项目，但重新链接缺失片段再保存可能损坏视频。HyperFrames 无法打开 .aep 文件，因此要么渲染已完成镜头，要么重建动画。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "我可以把 EffectCraft 项目发给使用 After Effects 的人吗？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**如果包含视频，并不安全。** 在我们的 20 个项目中，重新连接缺失片段并保存后，回到 After Effects 时视频图层会丢失，或会留下彩条。\n\n如果只改标题，不动缺失片段，20 个项目中的视频都能保留。"
+      "h": "eb58ac100024",
+      "t": "**如果包含视频，并不安全。**重新链接缺失片段再保存，可能会丢失视频图层，或在 After Effects 中只看到彩条。\n\n修改标题时别重新链接缺失片段，请另存副本。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "哪款应用可以导出透明背景的标题？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，视频透过我们的 HyperFrames 标题的透明部分显示了出来；在 FilmCraft 网页版中，视频也透过我们的 EffectCraft 标题显示了出来。如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
+      "h": "dc65f185d756",
+      "t": "**三款都能。**在 EffectCraft 中隐藏背景图层，用 Mac 命令行导出 ProRes 4444。网页编辑器能否保留透明度尚未验证。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

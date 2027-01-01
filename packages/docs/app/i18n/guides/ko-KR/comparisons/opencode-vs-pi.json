@@ -153,7 +153,7 @@
       "t": "코드 변경 내역 뷰어가 있는 데스크톱 앱"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
+      "h": "cf60b7894353",
       "t": "OpenCode는 Review 패널이 내장된 크로스 플랫폼 데스크톱 앱을 제공합니다. Pi CLI는 터미널에서 사용하며, Earendil의 공식 [pi-review-loop 확장 기능](https://github.com/earendil-works/pi-review-loop)에서 /diff-review를 실행하면 네이티브 창이 열려 코드 변경 내역을 검토할 수 있습니다. 변경 내역 패널이 있는 [Pi Roam](https://pi.dev/roam)도 macOS 데스크톱 및 브라우저용 앱으로 알파 버전이 나와 있습니다."
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {

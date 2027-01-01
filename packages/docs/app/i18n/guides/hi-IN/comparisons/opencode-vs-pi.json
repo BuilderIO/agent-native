@@ -153,8 +153,8 @@
       "t": "डिफ़ व्यूअर वाला डेस्कटॉप ऐप"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
-      "t": "OpenCode का डेस्कटॉप ऐप कई प्लेटफ़ॉर्म पर चलता है और इसमें Review पैनल पहले से है। Pi CLI टर्मिनल में चलता है। Earendil का आधिकारिक [pi-review-loop एक्सटेंशन](https://github.com/earendil-works/pi-review-loop) /diff-review से डिफ़ की समीक्षा के लिए नेटिव विंडो खोलता है। [Pi Roam](https://pi.dev/roam) भी अल्फ़ा चरण में उपलब्ध macOS डेस्कटॉप और ब्राउज़र ऐप है जिसमें डिफ़ के लिए अलग पैनल है।"
+      "h": "cf60b7894353",
+      "t": "OpenCode का डेस्कटॉप ऐप कई प्लेटफ़ॉर्म पर चलता है और इसमें Review पैनल पहले से है। Pi CLI टर्मिनल में चलता है, और Earendil का आधिकारिक [pi-review-loop एक्सटेंशन](https://github.com/earendil-works/pi-review-loop) /diff-review से डिफ़ की समीक्षा के लिए नेटिव विंडो खोलता है। [Pi Roam](https://pi.dev/roam) भी अल्फ़ा चरण में उपलब्ध macOS डेस्कटॉप और ब्राउज़र ऐप है जिसमें डिफ़ के लिए अलग पैनल है।"
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {
       "h": "9e1112824591",

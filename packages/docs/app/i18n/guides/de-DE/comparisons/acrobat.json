@@ -137,8 +137,8 @@
       "t": "**Sie können offline arbeiten.** PdfCraft läuft lokal, ohne Upload und ohne Konto."
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "10a7210323a4",
-      "t": "**Die von Get installierte Version speichert eine Kopie unter Downloads.** Ihre ursprüngliche PDF bleibt unangetastet, selbst nach dem Löschen von Seiten oder einer Dateireparatur."
+      "h": "1d4421fa0afc",
+      "t": "**Die Version, die Sie hier installieren, speichert eine Kopie unter Downloads.** Ihre ursprüngliche PDF bleibt unangetastet, selbst nach dem Löschen von Seiten oder einer Dateireparatur."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
       "h": "2f1a2bd51ab5",

@@ -517,7 +517,7 @@
       "t": "Pourrez-vous révoquer plus tard son accès à votre compte Gmail ?"
     },
     "alt:superhuman:app:mail.rev.qa[2].a": {
-      "h": "6c1883b90430",
+      "h": "a365b7356687",
       "t": "**Oui, mais cela ne suffit pas à tout effacer.** Ouvrez votre compte Google, trouvez l’application dans les applications associées et révoquez son accès pour l’empêcher de lire vos e-mails. Les données enregistrées sont conservées jusqu’à ce que vous en demandiez la suppression, comme l’indique la politique de confidentialité."
     },
     "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
@@ -553,8 +553,8 @@
       "t": "Thunderbird avec un dossier Orders fictif. Order est déjà dans Quick Filter et 24 messages sont sélectionnés. Tag 1 Important passe les lignes sélectionnées au rouge, puis Remove All Tags supprime toutes les étiquettes de la sélection et rétablit les lignes bleues."
     },
     "alt:superhuman:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
+      "h": "8fd1db98330d",
+      "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif, sans aucun vrai message."
     },
     "orig:superhuman:perf.summary": {
       "h": "f21b9b208a40",

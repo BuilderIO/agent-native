@@ -137,8 +137,8 @@
       "t": "**Vous pouvez travailler hors ligne.** PdfCraft fonctionne en local, sans téléversement ni compte."
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "10a7210323a4",
-      "t": "**La version installée par Get enregistre une copie dans Downloads.** Votre PDF d’origine reste intact, même après des suppressions de pages ou une réparation du fichier."
+      "h": "1d4421fa0afc",
+      "t": "**La version que vous installez ici enregistre une copie dans Downloads.** Votre PDF d’origine reste intact, même après des suppressions de pages ou une réparation du fichier."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
       "h": "2f1a2bd51ab5",

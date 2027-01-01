@@ -9,8 +9,8 @@
       "t": "일정 관리와 Quick Steps를 쓴다면 **Outlook**을 유지하세요.\n여러 계정을 한꺼번에 관리하려면 **Thunderbird**를 사용하세요.\nIT 부서에서 접근을 승인하고 발송 테스트까지 마쳤다면 익숙한 레이아웃의 **MailCraft**를 써보세요."
     },
     "alt:outlook:overview": {
-      "h": "14a1bc71fb17",
-      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. Agent-Native의 버전은 테스트용 .pst 보관 파일을 거부했습니다."
+      "h": "0916b8af936b",
+      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. 여기서 설치하는 버전은 샘플 .pst 보관 파일을 거부했습니다."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -145,8 +145,8 @@
       "t": "Microsoft 365용 Thunderbird 계정 설정"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "d6cc6cbf9cca",
-      "t": "MailCraft는 무료 오픈소스 메일 및 캘린더 앱입니다. Apps & Mods에서 고전적인 Outlook 레이아웃을 살펴볼 수 있습니다. Mac에서는 Get이 Mac edition을 빌드합니다.\n\n본인의 사서함을 연결하려면 MailCraft에서 데스크톱 앱을 다운로드해 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
+      "h": "cc9fcfc0b93d",
+      "t": "MailCraft는 무료 오픈소스 메일 및 캘린더 앱입니다. Apps & Mods에서 고전적인 Outlook 레이아웃을 살펴볼 수 있습니다. Mac에서는 설치 프로그램이 Mac edition을 빌드합니다.\n\n본인의 사서함을 연결하려면 MailCraft에서 데스크톱 앱을 다운로드해 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -157,8 +157,8 @@
       "t": "오래된 Outlook 파일 내용이 어디로 갈지 선택지가 있는 MailCraft 가져오기 창"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "776d60c2a241",
-      "t": "가져오기 창이 합성 .pst 파일을 거부했습니다."
+      "h": "c1985f7b5895",
+      "t": "가져오기 창이 샘플 .pst 파일을 거부했습니다."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -192,17 +192,13 @@
       "h": "6f341c10bade",
       "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
     },
-    "alt:outlook:app:mailcraft.rev.good[2]": {
-      "h": "6f341c10bade",
-      "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
-    },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
       "h": "c8847e4ad9b6",
       "t": "**신규 앱입니다.** MailCraft는 2026년 10월에 처음 출시되었습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "44fcf9429045",
-      "t": "**원본 Outlook 아카이브를 보관해 두세요.** Agent-Native의 MailCraft 0.19.0은 Mac에서 저희 테스트용 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
+      "h": "7097346468f6",
+      "t": "**원본 Outlook 아카이브를 보관해 두세요.** 여기서 설치하는 MailCraft 버전은 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "d99ad76daa3e",
@@ -257,7 +253,7 @@
       "t": "MailCraft는 책상을 떠나서 얼마나 잘 동작하나요?"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "62b1c239351c",
+      "h": "eb5702ee4fa8",
       "t": "**Outlook만큼 원활하지는 않습니다.** Microsoft 계정 전용 Android 앱은 있지만 iPhone용 앱은 없어 기본 Mail 앱을 사용해야 합니다. 컴퓨터에서는 MailCraft가 실행 중일 때만 회의 알림이 표시됩니다. 설정을 통해 백그라운드에서 계속 실행할 수 있으니 회의를 놓치면 안 된다면 휴대폰 캘린더 알림을 켜 두세요."
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
@@ -289,8 +285,8 @@
       "t": "**Thunderbird는 Windows의 Outlook이 필요하다. Agent-Native를 통해 설치한 MailCraft는 테스트한 .pst를 거부했다.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0705d829823d",
-      "t": "Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
+      "h": "5a6101c14413",
+      "t": "Agent-Native를 통해 설치한 MailCraft는 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -333,8 +329,8 @@
       "t": "Outlook 이미지: 샘플 받은 편지함에서 이메일 주소와 아바타를 제거했습니다."
     },
     "alt:outlook:cred[1].text": {
-      "h": "0f2cf04c5929",
-      "t": "MailCraft 이미지: 가져오기 창이 테스트용 .pst 파일을 거부했습니다."
+      "h": "da27e1c86732",
+      "t": "MailCraft 이미지: 가져오기 창이 샘플 .pst 파일을 거부했습니다."
     },
     "orig:outlook:win.alt": {
       "h": "22cbbb62a7c9",
@@ -409,8 +405,8 @@
       "t": "Mac의 Outlook에서는 원하는 시간에 메시지를 받은 편지함으로 다시 가져올 수 있습니다. MailCraft에는 아직 다시 알림 버튼이 없지만 메시지에 알림을 설정할 수 있습니다. Thunderbird에서는 메시지 다시 알림 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8b78d209106a",
-      "t": "Outlook for Mac에서는 이를 Schedule Send라고 부릅니다. MailCraft는 예정 시각이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 다음에 MailCraft를 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 지금 보내지 않고 나중에 보낼 메시지를 저장합니다. 여기 browser edition에서는 발송 시각을 선택하는 옵션을 찾지 못했습니다."
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook for Mac에서는 이를 Schedule Send라고 부릅니다. MailCraft는 예정 시각이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 다음에 MailCraft를 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 지금 보내지 않고 나중에 보낼 메시지를 저장합니다. Thunderbird 데스크톱 앱에서는 발송 시각을 선택하는 옵션을 찾지 못했습니다."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -433,8 +429,8 @@
       "t": "Outlook for Mac은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다. Thunderbird에서도 메일에 서명하고 암호화할 수 있습니다. 먼저 직접 키나 인증서를 설정해야 합니다."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "ba2e8252570d",
-      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져올 수 있습니다. Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. Thunderbird는 같은 Windows PC에 Outlook이 필요합니다."
+      "h": "fd730be4cb84",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져올 수 있습니다. Agent-Native를 통해 설치한 MailCraft는 Mac에서 샘플 .pst 파일을 거부했지만, 별도의 명령줄 도구는 이전 확인에서 메일을 가져왔습니다. Thunderbird는 같은 Windows PC에 Outlook이 필요합니다."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -561,8 +557,8 @@
       "t": "MailCraft의 Agent-Native 버전은 내 이메일과 연동되나요?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "4108cf6a0478",
-      "t": "**샘플 메일을 열고 이 컴퓨터에 저장된 메일을 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은편지함에 연결하거나 메일을 보내고 받거나 .pst 파일을 열 수는 없습니다. Mac에서는 대신 Get이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았으므로 실시간 계정은 무료 데스크톱 앱을 직접 확인하세요."
+      "h": "759f518a075b",
+      "t": "**샘플 메일을 열고 이 컴퓨터에 저장된 메일을 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은편지함에 연결하거나 메일을 보내고 받거나 .pst 파일을 열 수는 없습니다. Mac에서는 대신 설치 프로그램이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았으므로 실시간 계정은 무료 데스크톱 앱을 직접 확인하세요."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

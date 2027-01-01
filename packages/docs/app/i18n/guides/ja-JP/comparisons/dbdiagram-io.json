@@ -421,8 +421,8 @@
       "t": "**空文字列と「初期値なし」は別の設定です。** サンプルの DBML ファイルでは、Agent-Native がインストールした drawDB 版がテキスト列の空の初期値を取り除いてしまいました。2 つ目のコピーでは空でない値が保持されました。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "ここでインストールする drawDB バージョンで作った小さな架空の書籍テーブル。メモ列の設定を開き、Default 欄を空にした状態"
+      "h": "ab29c17cc2d1",
+      "t": "ここでインストールする drawDB バージョンで作った小さな架空の books テーブル。note 列の設定を開き、Default 欄を空にした状態"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

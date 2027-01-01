@@ -157,8 +157,8 @@
       "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift Why share a studio? und die Wahl von Mittig ausrichten zentriert die Überschrift auf der Seite, dann bringt das Anklicken von Links ausrichten sie zum linken Rand zurück. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraft eignet sich für Berichte mit nummerierten Abbildungen, Fußnoten und Literaturverzeichnis. Get installiert den Web-Editor. Damit konnten wir eine Word-Datei speichern, aber kein PDF exportieren."
+      "h": "51f007c6e071",
+      "t": "WordCraft eignet sich für Berichte mit nummerierten Abbildungen, Fußnoten und Literaturverzeichnis. Die Version, die Sie hier installieren, ist der Web-Editor, in dem wir eine Word-Datei speichern, aber kein PDF exportieren konnten."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**Ein Word-Download lässt das Original in Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "Die Seitenzahlen der PDFs stammen aus 22 veröffentlichten Word-Dateien (GenOffice schloss 21 ab). Get installiert die Web-Edition von WordCraft, die in dieser Zählung nicht enthalten war."
+      "h": "98d74698c7b3",
+      "t": "Die Seitenzahlen der PDFs stammen aus 22 veröffentlichten Word-Dateien (GenOffice schloss 21 ab). Die Version, die Sie hier installieren, ist die Web-Edition von WordCraft, die in dieser Zählung nicht enthalten war."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "Diese Geschwindigkeitsnote stammt aus unserem Test mit Microsoft Word, zusammen mit LibreOffice Writer und ONLYOFFICE. In unserem separaten Test gegen Google Docs erhielt WordCraft ein A."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "für Ende-zu-Ende-verschlüsselte Open-Source-Dokumente, die gemeinsam bearbeitet werden; kostenlose öffentliche Server sind verfügbar"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**LibreOffice Writer war auf dem Mac am schnellsten beim Ersetzen eines Wortes und beim Speichern als PDF und Word-Datei.** Google Docs brauchte am längsten, um ein Wort in einem langen Dokument überall zu ersetzen und eine Word-Datei zu speichern."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",
