@@ -12,9 +12,8 @@ export const pdfGuide = {
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
-  title: "How to open a Visio file without Visio",
-  description:
-    "Compare draw.io, LibreOffice Draw and Lucidchart for editing Visio files. See which connectors survived our imports and how to check your diagram before you save.",
+  title: howto.visio.title,
+  description: howto.visio.description,
 };
 export const pdfFormGuide = {
   path: "/apps/guides/fill-out-a-pdf-form/",
@@ -236,5 +235,4 @@ export const taskIndex = {
   description: howto.description,
 };
 
-export const visioLink = "Compare how apps open Visio files";
 export const taskIntro = "See our guide to";

@@ -180,6 +180,7 @@ export function sitePathForLocale(
 
 // Only paths with routes and complete copy in every supported locale.
 export const translatedTasks = {
+  "/apps/alternatives/visio/": "visio",
   "/apps/guides/": "index",
   "/apps/guides/combine-pdfs/": "combinePdfs",
   "/apps/guides/mermaid-to-excalidraw/": "mermaidDrawing",

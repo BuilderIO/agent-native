@@ -123,6 +123,9 @@ describe("docs agent web generation", () => {
         expect(byPath.get(path)?.title).toBe(guide.title);
         expect(directory?.markdown).toContain("](" + path + ")");
       }
+      const visio = sitePathForLocale("/apps/alternatives/visio/", locale);
+      expect(byPath.get(visio)?.title).toBe(copy.visio.title);
+      expect(directory?.markdown).toContain("](" + visio + ")");
       expect(byPath.has(prefix + "git-worktrees/")).toBe(false);
       expect(directory?.markdown).not.toContain("git-worktrees/");
     }
