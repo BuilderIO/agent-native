@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "We checked features and timed dictation in Hex, Handy and OpenWhispr, but we haven’t scored their release histories or counted user reports for an overall grade. Wispr Flow’s times come from a separate session. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”.";
+  "**You’ll wait the least with Handy.** With OpenWhispr, read longer dictations back, because it can garble a phrase. Wispr Flow’s times come from a separate session, so they aren’t compared directly.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,
@@ -10,7 +10,7 @@ export const dictationTrial: Trial = {
   metric: "Time from stopping dictation to seeing the text",
   scope: "Three recordings, three rounds each · Mac · December 27, 2026",
   method:
-    "We played the same three synthetic English recordings through a virtual microphone on one Mac at 48 kHz. Handy 0.10.3 and Hex 3.9.1 used Parakeet Unified English. OpenWhispr 1.12.8 used Ribbon 1 with cleanup off. We started the clock when we released the stop key and stopped on the first screen frame showing the final text in an empty text field. We checked the preceding frame too. Handy, Hex and OpenWhispr each went first once. We tested Wispr Flow 1.6.1959 later on the same M4 Mac mini with the same recordings. The Mac was online throughout. We ignored punctuation, capitalization, spacing and numbers written as digits when checking the words. We used the middle of three times per recording. The recordings lasted 2.822, 64.364 and 66.365 seconds. Recording time is excluded.",
+    "We played the same three synthetic English recordings through a virtual microphone on one Mac at 48 kHz. Handy 0.10.3 and Hex 3.9.1 used Parakeet Unified English. OpenWhispr 1.12.8 used Ribbon 1 with cleanup off. We started the clock when we released the stop key and stopped on the first screen frame showing the final text in an empty text field. We checked the preceding frame too. Handy, Hex and OpenWhispr each went first once. We tested Wispr Flow 1.6.1959 later on the same M4 Mac mini with the same recordings. The Mac was online throughout. We ignored punctuation, capitalization, spacing and numbers written as digits when checking the words. We used the middle of three times per recording. The recordings lasted 2.822, 64.364 and 66.365 seconds. Recording time is excluded. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”. We haven’t scored release histories or counted user reports for an overall grade.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dictation-mac/README.md",
   images: [],

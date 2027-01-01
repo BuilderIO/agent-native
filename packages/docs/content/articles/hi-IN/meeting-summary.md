@@ -100,12 +100,12 @@ faqs:
 
 एक्शन आइटम तब पूरा होता है जब एक नामित व्यक्ति उसका ज़िम्मेदार हो और उसे पता हो कि वह कब तक करना है। **हर एक को काम, नाम और तारीख के रूप में लिखें**: “पेमेंट्स वेंडर से 20 मई की तारीख कन्फ़र्म करें (Marcus, शुक्रवार)”। ज़िम्मेदार के रूप में कभी “हम” या “टीम” न लिखें।
 
-अगर नोट्स में यह नहीं लिखा कि काम किसने लिया, तो भेजने से पहले पूछ लें। अगर कोई तारीख तय नहीं हुई, तो ख़ाली छोड़ने के बजाय “अगले सिंक तक” लिखें। हर खुले सवाल को भी एक ज़िम्मेदार दें: वह व्यक्ति जो जवाब लाएगा। अब Fernhill की लिस्ट ऐसी है:
+अगर नोट्स में यह नहीं लिखा कि काम किसने लिया, तो भेजने से पहले पूछ लें। अगर कोई तारीख तय नहीं हुई, तो “तारीख कन्फ़र्म करनी है” लिखें और जिसके पास काम है, उससे पूछें। हर खुले सवाल को भी एक ज़िम्मेदार दें: वह व्यक्ति जो जवाब लाएगा। अब Fernhill की लिस्ट ऐसी है:
 
 - पेमेंट्स वेंडर से 20 मई की तारीख कन्फ़र्म करें (Marcus, शुक्रवार)
 - होमपेज की फ़ाइनल फ़ोटो फ़ाइलें Marcus को भेजें (Dana, बुधवार)
 - लॉन्च ईमेल कौन लिखेगा? (Theo शुक्रवार तक Lena से पूछेंगे, जो सिंक में नहीं थीं)
-- क्या पुराने ब्लॉग लिंक नई साइट पर रीडायरेक्ट होंगे? (Marcus अगले सिंक तक पता करेंगे)
+- क्या पुराने ब्लॉग लिंक नई साइट पर रीडायरेक्ट होंगे? (Marcus, तारीख कन्फ़र्म करनी है)
 
 ### 4. दो वाक्यों का ओवरव्यू लिखें
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Agent-Native Clips से मीटिंग सारांश कैसे लिखें

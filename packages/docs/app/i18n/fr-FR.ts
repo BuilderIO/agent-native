@@ -5202,14 +5202,14 @@ const frFR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines, en général environ {{usual}} par semaine.",
-      weekNew:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines depuis ses débuts, en général environ {{usual}} par semaine.",
-      weekSome:
-        "Des changements sont arrivés pendant {{busy}} semaines sur {{total}}, en général environ {{usual}} à chaque fois.",
+      weekAll: "Le code change chaque semaine.",
+      weekNew: "Le code a changé chaque semaine depuis ses débuts.",
+      weekAlmost: "Le code change presque chaque semaine.",
+      weekMost: "Le code change la plupart des semaines.",
+      weekHalf: "Le code change environ une semaine sur deux.",
+      weekRare: "Le code ne change que de temps en temps.",
       weekFew:
-        "Semaines avec des changements : seulement {{busy}} sur {{total}}.",
+        "Le code n’a changé que pendant {{busy}} semaines sur {{total}}.",
       weekNone: "Aucun changement compté pendant ces {{total}} semaines.",
       monthAll:
         "Des améliorations sont arrivées chaque mois, en général environ {{usual}} par mois.",

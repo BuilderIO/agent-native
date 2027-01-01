@@ -4822,12 +4822,13 @@ const zhCN = {
   },
   gradePreview: {
     takeaway: {
-      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
-      weekNew:
-        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
-      weekSome:
-        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
-      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekAll: "代码每周都有改动。",
+      weekNew: "自开始以来，代码每周都有改动。",
+      weekAlmost: "代码几乎每周都有改动。",
+      weekMost: "代码在大多数周都有改动。",
+      weekHalf: "代码大约有一半的周有改动。",
+      weekRare: "代码只是偶尔有改动。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周改动过代码。",
       weekNone: "这 {{total}} 周没有计入的改动。",
       monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
       monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",

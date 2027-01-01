@@ -329,8 +329,13 @@ it("grades the four spreadsheet apps together and the GenOffice and Calc pair ap
   ]);
   // oracle-change: A second December 30 run replaces the morning one.
   expect(score(trial)).toEqual([80.7, 56.6, 41, 41.7]);
+  // oracle-change: The summary leads with the risk to the reader, and the method says how the grades would change.
   expect(trial.summary).toContain(
-    "**Filtering isn’t graded**, because GenOffice Sheets left the old total on screen. GridCraft was by far the slowest at it.",
+    "then left the old total on screen after we filtered the table",
+  );
+  expect(trial.summary).toContain("GridCraft is by far the slowest to filter.");
+  expect(trial.method).toContain(
+    "Counting it would lower Excel’s speed grade from B to C",
   );
   // Filter times are shown, and no grade counts them.
   expect(

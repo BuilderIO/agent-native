@@ -4840,12 +4840,13 @@ const messages = {
   },
   gradePreview: {
     takeaway: {
-      weekAll: "這 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
-      weekNew:
-        "自開始以來的 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
-      weekSome:
-        "{{total}} 週中有 {{busy}} 週有變更，這些週通常各約 {{usual}} 項。",
-      weekFew: "{{total}} 週中只有 {{busy}} 週有變更。",
+      weekAll: "程式碼每週都有變更。",
+      weekNew: "自開始以來，程式碼每週都有變更。",
+      weekAlmost: "程式碼幾乎每週都有變更。",
+      weekMost: "程式碼在大多數週都有變更。",
+      weekHalf: "程式碼大約有一半的週有變更。",
+      weekRare: "程式碼只是偶爾有變更。",
+      weekFew: "{{total}} 週中只有 {{busy}} 週變更過程式碼。",
       weekNone: "這 {{total}} 週沒有計入的變更。",
       monthAll: "每個月都有改進，通常每月約 {{usual}} 項。",
       monthAllLeast: "每個月都有改進，通常每月 {{usual}} 項或更多。",
