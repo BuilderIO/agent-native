@@ -2090,7 +2090,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
-      "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
+      "The table compares Pixelmator Pro with Compositor. PhotoCraft’s speed letter comes from an earlier test with Compositor, which the newest test below doesn’t raise.",
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",

@@ -8,6 +8,10 @@ import {
 import { startScreens } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { nativeFor } from "../components/store-site/guides/formats";
+import {
+  compositorPhotocraftTrial,
+  pixelmatorTrial,
+} from "../components/store-site/guides/pixelmator-performance";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -285,14 +289,47 @@ function feedbackSource(
     : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
+/** PhotoCraft’s speed score on the Pixelmator page before December 31, 2026. */
+const photocraftBefore = 31.56637475298;
+
+// PhotoCraft takes the lower of its score in the December 31 test with
+// Compositor and that test linked to the Pixelmator Pro one. When Compositor’s
+// time moved too far to link them, the new test can lower the earlier letter but
+// not raise it. A test with PhotoCraft beside Pixelmator Pro replaces all this.
+function photocraftBesidePixelmator() {
+  if (pixelmatorTrial.runs.some(({ app }) => app === "PhotoCraft")) return;
+  const names = ["Pixelmator Pro", "Compositor", "PhotoCraft"];
+  const newest = speedScores(
+    ["Compositor", "PhotoCraft"],
+    compositorPhotocraftTrial,
+  )[1];
+  if (!newest) return;
+  let linked: number | undefined;
+  try {
+    linked = speedScores(names, pixelmatorTrial, [
+      { ...compositorPhotocraftTrial, apart: false, linkThrough: "Compositor" },
+    ])[2]?.score;
+  } catch (error) {
+    // Any other failure is a mistake in the data, not a refused link.
+    if (!(error instanceof Error) || !error.message.includes("moved too far"))
+      throw error;
+  }
+  return {
+    held: Math.min(newest.score, linked ?? photocraftBefore),
+    replacesSourceNote: true,
+    note:
+      linked === undefined
+        ? "This is the speed letter PhotoCraft had before the December 31 test, not a new result. It comes from a December 30 test of PhotoCraft’s web edition against Compositor with a 604 MB file. On December 31, PhotoCraft 0.24.6 got a C against Compositor alone with the larger file. That C can’t go on this page’s scale, because Compositor’s opening and PNG times moved more than 15% from the Pixelmator Pro test. The new test can lower this letter but not raise it. Pixelmator Pro wasn’t in either PhotoCraft test."
+        : "PhotoCraft gets the lower of two results with Compositor: on their own, and linked to the Pixelmator Pro test.",
+  };
+}
+
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
-  if (slug === "pixelmator" && name === "PhotoCraft")
-    return {
-      source: "photoshop",
-      replacesSourceNote: true,
-      note: "We timed opening, PNG export and PSD saving against Compositor on an M5 Pro Mac with a 604 MB layered PSD. PhotoCraft’s 0.24.6 web release couldn’t open the larger file in the main Pixelmator Pro test. On December 30, 2026, release 0.25.0 opened it, and so did the version our Store installs, 0.24.6 with our changes for large files. We haven’t timed either one against Pixelmator Pro on that file.",
-    };
+  if (slug === "pixelmator" && name === "PhotoCraft") {
+    const held = photocraftBesidePixelmator();
+    if (held) return held;
+  }
   if (slug === "excel" && name === "Univer Sheets")
     return {
       source: "google-sheets",
@@ -467,8 +504,15 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     if (name === "Excalidraw" && guide.slug === "lucidchart")
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
-    const from = shared && sourceSpeed(shared.source, name);
-    const result = shared ? from?.result : speeds[participants.indexOf(timed)];
+    const held = shared && "held" in shared ? shared.held : undefined;
+    const source = shared && "source" in shared ? shared.source : undefined;
+    const from = source ? sourceSpeed(source, name) : undefined;
+    const result =
+      held !== undefined
+        ? { score: held, range: undefined }
+        : shared
+          ? from?.result
+          : speeds[participants.indexOf(timed)];
     const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
     const notes = (directTest(timed) ?? trial)?.gradeNotes;
     const note =
@@ -497,10 +541,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     return {
       ...(retiming && { retiming }),
       ...(result &&
+        source &&
         shared?.note && {
           performanceHref:
             (shared as { href?: string }).href ??
-            alternativesPath + shared.source + "/#performance",
+            alternativesPath + source + "/#performance",
         }),
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),

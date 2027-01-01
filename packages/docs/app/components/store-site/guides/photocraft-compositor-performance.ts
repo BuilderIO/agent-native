@@ -1,10 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "On the same Mac, **Compositor opened and saved a large Photoshop file sooner than PhotoCraft.** Pixelmator Pro opened the file sooner than both.";
+  "On the same Mac, **Compositor opened a large Photoshop file and exported a PNG sooner than PhotoCraft.** Their layered PSD saves were close.";
 
 const method =
-  "We opened the same synthetic 604 MB PSD (8192 × 6144, three raster layers) in Compositor 1.9.5 (build 91) as a Mac app and PhotoCraft 0.24.6 for the web, running locally in Chrome for Testing 159.0.8154.6, on one M5 Pro Mac with 48 GB of memory and macOS 27.2 on December 30, 2026. Each job ran three counted rounds, and the middle time counts. For opening, the apps took turns going first. Each time runs from the press that started the job until the screen showed the finished result and any saved file had stopped changing, whichever came later. Compositor’s export opens on PSD, so choosing PNG takes one extra click, which is included in its time. PhotoCraft still showed “Saving…” 90 seconds after it had written the PSD, so its save counts as more than 90 seconds. The file itself was complete. We haven’t timed Compositor 2.1.1, the version used for some feature checks on this page. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We timed Photoshop in a separate test with GIMP and PhotoCraft, shown below.";
+  "We opened the same synthetic 604 MB PSD (8192 × 6144, three raster layers) in Compositor 2.2.1 (build 96) as a Mac app and PhotoCraft 0.24.6 as an app inside Agent-Native Desktop 0.2.2685, both installed with Get, on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 on December 30, 2026. Each job ran five counted rounds, and the middle time counts. The apps took turns going first. Each time adds up the waits from each click or key press until the screen finished changing, or for the last step of a save, until the file was complete. Typing the file name and folder isn’t counted.\n\nPhotoCraft’s open times varied a lot, from about 3 to 10 seconds, partly because of a small late shift in the Mac’s file window. We count that shift. Without it, PhotoCraft’s middle opening time is about 3.4 seconds instead of 6.6, and it still gets a C on this test. PhotoCraft’s Export menu opened while the pointer rested on it, before the clock started, which helps PhotoCraft.\n\nTwo AI readers, who hadn’t seen the times or scores, set where each step ended from the recordings, and a third settled the one larger difference. An earlier run of PhotoCraft’s web edition on another Mac still showed “Saving…” 90 seconds after it had written the PSD. This run didn’t. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We timed Photoshop in a separate test with GIMP and PhotoCraft, shown below.";
 
 export const photocraftCompositorTrial: Trial = {
   // The page’s test details say which test each grade comes from.
@@ -15,15 +15,16 @@ export const photocraftCompositorTrial: Trial = {
   metric: "Compositor and PhotoCraft on a Mac",
   summary,
   method,
-  timesNote:
-    "A newer test on a Mac mini found Compositor faster at the PNG export. We’re updating this chart after one more test.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/photocraft-compositor/README.md",
-  timedVersions: [{ app: "Compositor", timed: "1.9.5", checked: "2.1.1" }],
+  // The Photoshop page’s main test timed 1.9.5, and this chart timed 2.2.1.
+  timedVersions: [
+    { app: "Compositor", timed: "1.9.5 / 2.2.1", checked: "2.1.1" },
+  ],
   gradeNotes: {
-    Compositor: "This chart compares Compositor with PhotoCraft in a browser.",
+    Compositor: "This chart compares Compositor with PhotoCraft.",
     PhotoCraft:
-      "This chart compares Compositor with PhotoCraft in a browser. Photoshop exported a PNG far sooner than PhotoCraft did.",
+      "This chart compares Compositor with PhotoCraft. Photoshop exported a PNG far sooner than PhotoCraft did.",
   },
   images: [],
   runs: [
@@ -32,18 +33,18 @@ export const photocraftCompositorTrial: Trial = {
       tasks: [
         {
           task: "Open the 604 MB PSD",
-          ms: [2315, 2464, 2343],
-          rounds: [1, 2, 3],
+          ms: [1946, 1968, 1940, 1977, 1927],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export a full-size PNG",
-          ms: [4150, 4300, 4190],
-          rounds: [1, 2, 3],
+          ms: [1872, 1791, 1826, 1838, 1857],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Write a layered PSD",
-          ms: [3710, 3610, 4040],
-          rounds: [1, 2, 3],
+          ms: [4015, 3989, 3985, 3903, 3938],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -52,19 +53,18 @@ export const photocraftCompositorTrial: Trial = {
       tasks: [
         {
           task: "Open the 604 MB PSD",
-          ms: [3272, 3419, 3288],
-          rounds: [1, 2, 3],
+          ms: [6551, 3386, 3387, 10262, 7731],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export a full-size PNG",
-          ms: [3360, 3370, 3320],
-          rounds: [1, 2, 3],
+          ms: [3297, 3351, 3292, 3371, 3327],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Write a layered PSD",
-          ms: [90000, 90000, 90000],
-          rounds: [1, 2, 3],
-          moreThan: [1, 2, 3],
+          ms: [4159, 4146, 4176, 4168, 4159],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -75,8 +75,8 @@ export const photocraftCompositorPerformance = {
   summary,
   method,
   scope:
-    "Median times for three jobs with one 604 MB three-layer PSD · three rounds · December 30, 2026",
+    "Median times for three jobs with one 604 MB three-layer PSD · five rounds · December 30, 2026",
   limits:
-    "We tested one three-layer file on a Mac. We timed the web edition of PhotoCraft and the Mac app for Compositor. Photoshop wasn’t in this test.",
+    "We tested one three-layer file on a Mac. Photoshop wasn’t in this test.",
   evidence: "How we timed it, and every run",
 };

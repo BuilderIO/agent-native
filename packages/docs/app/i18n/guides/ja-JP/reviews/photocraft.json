@@ -105,8 +105,8 @@
       "t": "Photoshop はフクロウの周りの背景を 1 回のクリックで除去した"
     },
     "rev:photocraft:perf": {
-      "h": "799595b62aba",
-      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
+      "h": "e26f07de66b7",
+      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、PNG を書き出しました。** レイヤー付き PSD の保存時間は近い結果でした。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

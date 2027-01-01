@@ -89,8 +89,8 @@
       "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
     },
     "rev:compositor:perf": {
-      "h": "799595b62aba",
-      "t": "Auf demselben Mac **öffnete und speicherte Compositor eine große Photoshop-Datei früher als PhotoCraft.** Pixelmator Pro öffnete die Datei früher als beide."
+      "h": "e26f07de66b7",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG früher als PhotoCraft.** Beim Speichern der PSD mit Ebenen lagen beide nah beieinander."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

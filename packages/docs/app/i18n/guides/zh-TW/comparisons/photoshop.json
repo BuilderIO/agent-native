@@ -469,8 +469,8 @@
       "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至30日"
     },
     "orig:photoshop:perf.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日，我們在一台配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Pro Mac 上，用 Mac 應用程式 Compositor 1.9.5 (build 91) 和在 Chrome for Testing 159.0.8154.6 中本機執行的 PhotoCraft 0.24.6 網頁版開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行三輪計分測試，取中間耗時。開啟檔案時，各應用程式輪流先測。每個耗時從啟動工作的按鍵或點按開始，到螢幕顯示出完成的結果且儲存的檔案（如有）不再變動為止，以較晚者為準。Compositor 的匯出視窗預設為 PSD，選擇 PNG 需要多按一次，我們已計入。PhotoCraft 在寫完 PSD 90 秒後仍顯示“Saving…”，因此其儲存耗時按超過 90 秒計。檔案本身是完整的。我們沒有測試 Compositor 2.1.1（本頁部分功能檢查使用的版本）。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，用 Mac 應用程式 Compositor 2.2.1 (build 96) 和在 Agent-Native Desktop 0.2.2685 中執行的應用程式 PhotoCraft 0.24.6（兩者皆透過 Get 安裝）開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行五輪計分測試，取中間耗時。各應用程式輪流先測。每個耗時會加總從每次點按或按鍵開始、直到畫面停止變動的等待時間；而在儲存的最後一步，則算到檔案完成為止。輸入檔案名稱與資料夾的時間不計入。\n\nPhotoCraft 的開啟耗時落差很大，大約在 3 到 10 秒之間，部分原因是 Mac 的檔案視窗在尾聲會出現一次輕微位移。我們有把這次位移算進去。如果不算它，PhotoCraft 的中間開啟耗時約為 3.4 秒而非 6.6 秒，但在這項測試中依然得到 C。在計時開始前，指標停在上面時 PhotoCraft 的匯出選單就已經開啟，這對 PhotoCraft 有利。\n\n兩個未曾看過耗時或評分的 AI 依據錄影畫面判定每個步驟的結束位置，第三個 AI 則裁定了唯一一處較大的差異。先前在另一台 Mac 上測試 PhotoCraft 網頁版時，它在寫完 PSD 90 秒後仍顯示“Saving…”。這次則沒有出現這種情況。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
     },
     "orig:photoshop:perf.limits": {
       "h": "a0ce20177179",
@@ -641,28 +641,24 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "799595b62aba",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** Pixelmator Pro 開啟該檔案比兩者都早。"
+      "h": "e26f07de66b7",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟大型 Photoshop 檔案並匯出 PNG。** 兩者的圖層 PSD 儲存耗時相當接近。"
     },
     "cmp:photoshop:trial.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日，我們在一台配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Pro Mac 上，用 Mac 應用程式 Compositor 1.9.5 (build 91) 和在 Chrome for Testing 159.0.8154.6 中本機執行的 PhotoCraft 0.24.6 網頁版開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行三輪計分測試，取中間耗時。開啟檔案時，各應用程式輪流先測。每個耗時從啟動工作的按鍵或點按開始，到螢幕顯示出完成的結果且儲存的檔案（如有）不再變動為止，以較晚者為準。Compositor 的匯出視窗預設為 PSD，選擇 PNG 需要多按一次，我們已計入。PhotoCraft 在寫完 PSD 90 秒後仍顯示“Saving…”，因此其儲存耗時按超過 90 秒計。檔案本身是完整的。我們沒有測試 Compositor 2.1.1（本頁部分功能檢查使用的版本）。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，用 Mac 應用程式 Compositor 2.2.1 (build 96) 和在 Agent-Native Desktop 0.2.2685 中執行的應用程式 PhotoCraft 0.24.6（兩者皆透過 Get 安裝）開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行五輪計分測試，取中間耗時。各應用程式輪流先測。每個耗時會加總從每次點按或按鍵開始、直到畫面停止變動的等待時間；而在儲存的最後一步，則算到檔案完成為止。輸入檔案名稱與資料夾的時間不計入。\n\nPhotoCraft 的開啟耗時落差很大，大約在 3 到 10 秒之間，部分原因是 Mac 的檔案視窗在尾聲會出現一次輕微位移。我們有把這次位移算進去。如果不算它，PhotoCraft 的中間開啟耗時約為 3.4 秒而非 6.6 秒，但在這項測試中依然得到 C。在計時開始前，指標停在上面時 PhotoCraft 的匯出選單就已經開啟，這對 PhotoCraft 有利。\n\n兩個未曾看過耗時或評分的 AI 依據錄影畫面判定每個步驟的結束位置，第三個 AI 則裁定了唯一一處較大的差異。先前在另一台 Mac 上測試 PhotoCraft 網頁版時，它在寫完 PSD 90 秒後仍顯示“Saving…”。這次則沒有出現這種情況。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac 上的 Compositor 與 PhotoCraft"
     },
-    "cmp:photoshop:trial.timesNote": {
-      "h": "8173f348dac8",
-      "t": "在 Mac mini 上進行的一項較新測試發現，Compositor 匯出 PNG 較快。再做一次測試後，我們會更新此圖表。"
-    },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "2e99896ed340",
-      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。"
+      "h": "7707a819979d",
+      "t": "這張圖表比較的是 Compositor 與 PhotoCraft。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "cca6ab677729",
-      "t": "這張圖表比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
+      "h": "267728c32b18",
+      "t": "這張圖表比較的是 Compositor 與 PhotoCraft。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

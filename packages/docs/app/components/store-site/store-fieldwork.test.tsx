@@ -20,6 +20,11 @@ import { reviews } from "./guides";
 import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { googleSheetsTrial } from "./guides/google-sheets-performance";
+import { photocraftCompositorTrial } from "./guides/photocraft-compositor-performance";
+import {
+  compositorPhotocraftTrial,
+  pixelmatorTrial,
+} from "./guides/pixelmator-performance";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -1420,7 +1425,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
-  // oracle-change: PhotoCraft’s grade follows the December 30 rerun, linked through Compositor.
+  // oracle-change: The December 31 test with Compositor can’t be linked to this one, so PhotoCraft keeps its earlier letter.
   expect(speed("PhotoCraft")).toBeCloseTo(31.57, 2);
   assert(fieldwork?.trial);
   // oracle-change: The M5 comparison has its own grades and leaves the table above unchanged.
@@ -1780,7 +1785,7 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
 
-// oracle-change: The December 30 rerun grades Compositor A (93.82) and PhotoCraft D (31.57) on this trial.
+// oracle-change: The five Mac mini rounds grade Compositor A (100) and PhotoCraft C (56.32) on this trial.
 it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
@@ -1797,10 +1802,10 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
       ({ values }) => values,
     ),
   ).toEqual([
-    // oracle-change: The December 30 rerun; PhotoCraft’s save was still running after 90 seconds.
-    [2343, 3288],
-    [4190, 3360],
-    [3710, 90000],
+    // oracle-change: Five rounds on one Mac mini replace the three on the M5 Pro.
+    [1946, 6551],
+    [1838, 3327],
+    [3985, 4159],
   ]);
   expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
     85.49,
@@ -1950,21 +1955,39 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
   }
 });
 
-it.each([
-  // oracle-change: Google Docs and GenOffice Docs now share a test, so that row needs no link.
-  ["pixelmator", "PhotoCraft", 31.57, "Compositor"],
-] as const)(
-  "links %s to the test that graded %s",
-  (slug, name, score, against) => {
-    const guide = alternatives.find((page) => page.slug === slug);
-    assert(guide);
-    const row = guideScores(guide).rows.find((item) => item.app === name);
-    assert(row);
-    expect(row.performance).toBeCloseTo(score, 2);
-    expect(row.performanceNote).toContain(against);
-    expect(row.performanceHref).toContain("#performance");
-  },
-);
+// oracle-change: PhotoCraft’s earlier letter on the Pixelmator page replaces the linked one.
+it("keeps PhotoCraft’s Pixelmator letter apart from later Compositor tests", () => {
+  const guide = alternatives.find((page) => page.slug === "pixelmator");
+  assert(guide);
+  const row = guideScores(guide).rows.find((item) => item.app === "PhotoCraft");
+  assert(row);
+  // The retimed 604 MB test grades PhotoCraft a C, and neither it nor the
+  // December 31 test may move this page’s letter up.
+  expect(
+    speedScores(["Compositor", "PhotoCraft"], photocraftCompositorTrial)[1]
+      ?.score,
+  ).toBeCloseTo(56.32, 2);
+  expect(
+    speedScores(["Compositor", "PhotoCraft"], compositorPhotocraftTrial)[1]
+      ?.score,
+  ).toBeCloseTo(54.8, 1);
+  expect(row.performance).toBeCloseTo(31.57, 2);
+  expect(row.performanceNote).toContain("not a new result");
+  expect(row.performanceHref).toBeUndefined();
+  expect(() =>
+    speedScores(
+      ["Pixelmator Pro", "Compositor", "PhotoCraft"],
+      pixelmatorTrial,
+      [
+        {
+          ...compositorPhotocraftTrial,
+          apart: false,
+          linkThrough: "Compositor",
+        },
+      ],
+    ),
+  ).toThrow("moved too far: Open a 10,240");
+});
 
 // oracle-change: Wispr Flow ran in a separate session and cannot set the baseline.
 it("keeps the later Wispr Flow session out of the local dictation comparison", () => {

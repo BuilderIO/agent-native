@@ -445,8 +445,8 @@
       "t": "브라우저에서 PSD를 빠르게 편집하는 경우"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급은 별도의 비교에서 사용한 다른 이미지를 반영합니다."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급 문자는 더 작은 파일로 진행한 이전 테스트에서 나온 것입니다."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -653,8 +653,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급은 별도의 비교에서 사용한 다른 이미지를 반영합니다."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급 문자는 더 작은 파일로 진행한 이전 테스트에서 나온 것입니다."
     },
     "cmp:pixelmator:trial.method": {
       "h": "9539b622d3fb",
@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "1439b851615e",
-      "t": "604 MB 레이어 PSD를 사용하는 M5 Pro Mac에서 Compositor와 비교해 여는 시간, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft의 0.24.6 웹 릴리스는 본 Pixelmator Pro 테스트에서 더 큰 파일을 열지 못했습니다. 2026년 12월 30일에 0.25.0 릴리스는 이 파일을 열었고, 저희 Store가 설치하는 버전(대용량 파일용 변경을 적용한 0.24.6)도 열었습니다. 이 파일로는 두 버전 모두 Pixelmator Pro와 비교해 시간을 측정하지 않았습니다."
+      "h": "517e7c2c3d8c",
+      "t": "이것은 12월 31일 테스트 이전부터 PhotoCraft가 가지고 있던 속도 등급 문자이며, 새 결과가 아닙니다. 12월 30일에 604 MB 파일로 PhotoCraft 웹 버전과 Compositor를 비교한 테스트에서 나온 것입니다. 12월 31일에는 더 큰 파일로 PhotoCraft 0.24.6이 Compositor 단독 비교에서 C를 받았습니다. Compositor의 열기와 PNG 시간이 Pixelmator Pro 테스트 때보다 15% 넘게 달라졌기 때문에, 그 C는 이 페이지의 기준에 올릴 수 없습니다. 새 테스트로 이 등급 문자가 내려갈 수는 있지만 올라갈 수는 없습니다. Pixelmator Pro는 두 번의 PhotoCraft 테스트 중 어느 쪽에도 포함되지 않았습니다."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -753,12 +753,28 @@
       "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다."
     },
     "cmp:pixelmator:add[0].timesNote": {
-      "h": "8173f348dac8",
-      "t": "Mac mini에서 진행한 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다. 테스트를 한 번 더 한 뒤 이 차트를 업데이트하겠습니다."
+      "h": "22b25f57abb0",
+      "t": "Mac mini에서 진행한 Compositor와 PhotoCraft의 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "2026년 12월 30일, 같은 604 MB 합성 PSD(8192 × 6144, 래스터 레이어 3개)를 Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97), Chrome for Testing 159.0.8154.6에서 로컬로 실행한 웹용 PhotoCraft 0.24.6으로 열었습니다. 메모리 48 GB, macOS 27.2의 M5 Pro Mac 한 대를 사용했습니다. 작업마다 유효 라운드 3회를 실행했으며 가운데 시간을 반영합니다. 열기에서는 앱들이 번갈아 먼저 실행했습니다. 각 시간은 작업을 시작한 입력부터 화면에 완료된 결과가 보이고, 저장 파일이 있으면 그 변경이 멈출 때까지(둘 중 늦은 쪽)입니다. Compositor의 내보내기 창은 PSD로 열리므로 PNG를 고르는 클릭이 한 번 더 필요하며 이를 포함했습니다. PhotoCraft는 PSD를 쓴 지 90초가 지나도 “Saving…”을 표시했으므로 저장 시간은 90초 초과로 계산합니다. 파일 자체는 온전했습니다."
+    },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "M4 Mac mini 한 대에서 5라운드 · 2026년 12월 31일"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "Mac 한 대에서 비교한 Compositor와 PhotoCraft"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**Compositor가 PhotoCraft보다 아주 큰 그림을 더 빨리 열고, 내보내고, 축소했습니다.** Mac 한 대에서 두 앱을 비교한 이 테스트에서 Compositor는 속도 A를, PhotoCraft는 C를 받았습니다. PhotoCraft의 C는 D에 가깝습니다."
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "1b3052d5cd8b",
+      "t": "2026년 12월 31일에 M4 칩, 메모리 16 GB, macOS 26.6.2가 설치된 Mac mini 한 대에서 Compositor 2.2.1과 대용량 파일용 변경을 적용한 PhotoCraft 0.24.6(저희 Store가 설치하는 버전)을 실행했습니다. PhotoCraft는 Agent-Native Desktop 0.2.2733 안에서 실행했습니다. 두 앱 모두 Pixelmator Pro 테스트에 쓴 10,240 × 7,680, 2레이어 PSD를 사용했습니다. 두 앱이 5라운드 동안 번갈아 먼저 실행했고, 중간값을 사용합니다. 열기와 축소에는 다른 레이어를 클릭하는 동작이 포함됩니다. 그 클릭 앞의 약 16초 대기 시간은 포함하지 않습니다. 저장 창이 열려 있는 동안처럼 저희 클릭 사이에 앱이 하는 작업은 포함합니다. 각 앱은 작업마다 0.1초를 감점 없이 받습니다. PhotoCraft는 5라운드 모두에서 PNG 내보내기부터 축소까지 “Memory is nearly full” 알림을 띄웠습니다. Compositor는 한 번도 띄우지 않았습니다.\n\nPhotoCraft는 54.8점으로 C를, Compositor는 100점을 받았습니다. 이 C는 아슬아슬합니다. 축소 작업을 빼면 PhotoCraft는 약 49점으로 D를 받게 됩니다. 클릭 사이의 작업을 빼면 PhotoCraft는 약 60점이 됩니다. 클릭할 때 버튼을 누르고 있는 40밀리초를 빼면 54.2점이 됩니다. 클릭 사이의 그 작업 때문에 축소 시간은 약 1.7초에서 2.3초까지 15% 넘게 들쭉날쭉했습니다. PhotoCraft의 Export 메뉴는 타이머가 시작되기 전에 포인터가 올려져 있는 동안 열렸으며, 이는 PhotoCraft에 유리합니다. Compositor가 자체 창에서 저희를 기다리는 동안 뜬 “Working...” 표시는 포함하지 않았습니다. 시간이나 점수를 보지 않은 AI 판독기 두 대가 각 단계가 끝난 시점을 정했고, 의견이 갈리면 세 번째가 결정했습니다. 확실하지 않을 때는 PhotoCraft에 더 불리한 쪽으로 판단했습니다. Pixelmator Pro는 이 테스트에 없었으므로, 이 시간들을 이전 결과와 비교하지 마세요."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",
