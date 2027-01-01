@@ -289,8 +289,8 @@
       "t": "**FilmCraft es el que más se parece a Premiere de los tres**, aunque sus creadores todavía lo consideran una versión alfa."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Arrastra a lo largo de la línea de tiempo y la imagen te sigue.** En la app para Mac apenas esperas a la siguiente imagen."
+      "h": "9d52193417c7",
+      "t": "**En FilmCraft para Mac puedes saltar de un punto a otro de un montaje en HD casi sin esperar.** Aquí se instala la versión web."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**Quédate con Premiere Pro si un cliente espera recibir de vuelta un proyecto editable**, o si aún revisas gráficos en After Effects. Una edición en curso no se trasladará intacta.\n\n**Elige Kdenlive para una entrevista o documental nuevo que terminarás tú mismo.** Puedes corregir el color con las ruedas de color y los ámbitos lado a lado, pero el reconocimiento de voz requiere configuración adicional.\n\n**Prueba FilmCraft si conoces el diseño de Premiere y haces vídeos cortos.** Sus creadores aún lo llaman alfa, y una de nuestras exportaciones en 4K se detuvo sin dejar ningún archivo.\n\n**Elige Shotcut para un corte sencillo con metraje variado.** Su lista de edición es demasiado escueta para entregarla, así que otras personas reciben de ti un vídeo terminado."
+      "h": "33a045a8fc0c",
+      "t": "**Quédate con Premiere Pro si un cliente espera recibir de vuelta un proyecto editable**, o si aún revisas gráficos en After Effects. Una edición en curso no se trasladará intacta.\n\n**Elige Kdenlive para una entrevista o documental nuevo que terminarás tú mismo.** Puedes corregir el color con las ruedas de color y los ámbitos lado a lado, pero el reconocimiento de voz requiere configuración adicional.\n\n**Prueba FilmCraft si conoces el diseño de Premiere y haces vídeos cortos.** Sus creadores aún lo llaman alfa. En la versión web, una exportación en 4K puede detenerse sin guardar el archivo.\n\n**Elige Shotcut para un corte sencillo con metraje variado.** Su lista de edición es demasiado escueta para entregarla, así que otras personas reciben de ti un vídeo terminado."
     },
     "cmp:premiere-pro:method": {
       "h": "551fd02201d9",

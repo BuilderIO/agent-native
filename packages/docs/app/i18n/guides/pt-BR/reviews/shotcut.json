@@ -377,8 +377,8 @@
       "t": "Devo escolher o Shotcut ou o Kdenlive?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "6b7a6d9c6546",
-      "t": "**Comece com o Shotcut se seus vídeos são curtos e simples.** Se você filma com várias câmeras, olhe para o Kdenlive. Clique em um ângulo durante a reprodução para cortar para ele.\n\nO Kdenlive também pode trocar linhas do tempo com outros editores, mas nenhum dos nossos arquivos voltou intacto. Uma pessoa que já usou os dois acha o Shotcut mais simples e o Kdenlive mais completo, e recomenda experimentar cada um."
+      "h": "68fc31425375",
+      "t": "**Comece com o Shotcut se seus vídeos são curtos e simples.** Se você filma com várias câmeras, olhe para o Kdenlive. Clique em um ângulo durante a reprodução para cortar para ele.\n\nAo passar uma edição entre o Premiere e o Kdenlive, confira os títulos, os fades e o enquadramento. Uma pessoa que já usou os dois acha o Shotcut mais simples e o Kdenlive mais completo, e recomenda experimentar cada um."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "O Shotcut é uma boa alternativa ao Final Cut Pro?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "b81253ae662d",
-      "t": "**Para vídeos simples, sim**, e ele também roda no Windows e no Linux. Você perderia a linha do tempo magnética, a edição multicâmera, a busca na metragem pelo conteúdo e o recorte de uma pessoa sem tela verde.\n\nO Final Cut Pro também pode reenquadrar um plano aberto para o celular sozinho.\n\nO único arquivo XML do Final Cut Pro que testamos não abriu como edição."
+      "h": "b95fac862df6",
+      "t": "**Para vídeos simples, sim**, e ele também roda no Windows e no Linux. Você perderia a linha do tempo magnética, a edição multicâmera, a busca na metragem pelo conteúdo e o recorte de uma pessoa sem tela verde.\n\nO Final Cut Pro também pode reenquadrar um plano aberto para o celular sozinho.\n\nA exportação demora bem mais que no Final Cut Pro. O Shotcut não importa linhas do tempo em FCPXML."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -413,8 +413,8 @@
       "t": "O Shotcut não importa projetos do Premiere."
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "O Shotcut pode exportar uma lista básica de cortes como EDL. A EDL, o OpenTimelineIO e os dois arquivos XML que testamos no Linux não abriram como projetos de edição."
+      "h": "e9d6b17094aa",
+      "t": "O Shotcut exporta uma lista de cortes em EDL. Se receber uma edição em EDL, OpenTimelineIO ou XML do Final Cut Pro, prepare-se para refazê-la com o material original."
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",

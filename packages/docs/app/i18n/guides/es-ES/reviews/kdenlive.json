@@ -193,8 +193,8 @@
       "t": "¿Puedo llevar mis proyectos de Premiere Pro o Final Cut Pro a Kdenlive?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**Una línea de tiempo exportada solo te lleva parte del camino.** Premiere Pro puede exportar una línea de tiempo como OpenTimelineIO y Kdenlive puede abrirla, pero ninguna de las nuestras sobrevivió al viaje."
+      "h": "3778f48c3262",
+      "t": "**Una línea de tiempo exportada solo te lleva parte del camino.** Con OpenTimelineIO puedes abrir una línea de tiempo de Premiere Pro en Kdenlive, pero puedes perder títulos y fundidos."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "¿Kdenlive es un buen sustituto de Final Cut Pro?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**Sí, si dejas el Mac o quieres algo gratuito.** Echarás de menos la línea de tiempo magnética, encontrar una toma describiéndola y el encuadre automático para vídeo vertical.\n\nConservas las ruedas de color, la edición multicámara y el seguimiento de objetos."
+      "h": "f21dcc854e27",
+      "t": "**Sí, si dejas el Mac o quieres algo gratuito.** Echarás de menos la línea de tiempo magnética, encontrar una toma describiéndola y el encuadre automático para vídeo vertical.\n\nConservas las ruedas de color, la edición multicámara y el seguimiento de objetos. Exportar lleva mucho más tiempo que en Final Cut Pro."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Novedades de Kdenlive 26.12"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "Kdenlive rechazó los tres proyectos de Premiere Pro que probamos en un Mac."
+      "h": "aabb0020c50a",
+      "t": "En Mac, exporta primero una línea de tiempo desde Premiere Pro. Kdenlive no abre el proyecto en sí."
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",

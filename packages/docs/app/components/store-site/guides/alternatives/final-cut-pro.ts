@@ -140,8 +140,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "**Click the angle you want as the interview plays.**",
+        intro: "**Click the angle you want as the interview plays.**",
         good: [
           "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels.",
@@ -241,7 +240,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         intro:
           "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture.",
+          "**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here.",
           "**Switch angles within a scene.** A nested sequence lets you reuse the whole scene as one clip.",
           "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
         ],
@@ -419,7 +418,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
               source:
                 "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
             },
-            { status: "missing", text: "Our test file didn’t open" },
+            { status: "missing", text: "May fail to open" },
             "The original footage or a finished movie is what you can bring.",
           ],
         },
@@ -445,8 +444,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption:
-        "FilmCraft can open an FCPXML timeline with no video or titles.",
+      caption: "FilmCraft can open an FCPXML timeline with no video or titles.",
     },
     body: "**A finished movie won’t give you back the separate shots, titles and audio tracks.** Captions are easier to move, because all three editors list SRT import.",
     evidence: {

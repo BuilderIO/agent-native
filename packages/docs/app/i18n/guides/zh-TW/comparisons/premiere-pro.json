@@ -289,8 +289,8 @@
       "t": "FilmCraft **是三款中用起來最像 Premiere 的**，不過開發者仍稱它為 alpha 版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**沿著時間軸拖曳，畫面就跟著走。** 在 Mac 應用程式中，你幾乎不用等下一張畫面。"
+      "h": "9d52193417c7",
+      "t": "**在 Mac 版 FilmCraft 中，來回跳轉查看 HD 剪輯幾乎不用等。**這裡安裝的是網頁版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**若客戶預期拿回可編輯的專案，請保留 Premiere Pro**，或你仍在 After Effects 中修訂圖形時亦同。進行中的剪輯無法完整移轉。\n\n**若要製作你將自行完成的新訪談或紀錄片，請選擇 Kdenlive。** 你可以用色彩輪與波形圖並排進行調色，但語音辨識需要額外設定。\n\n**若你熟悉 Premiere 版面並製作短影片，請試用 FilmCraft。** 其開發商仍稱其為 alpha 版本，而且我們有一次 4K 匯出在沒有留下檔案的情況下停止了。\n\n**若要從混合素材進行直接了當的剪輯，請選擇 Shotcut。** 其編輯清單太單薄，無法交接，因此其他人從你這裡拿到的是完成的影片。"
+      "h": "33a045a8fc0c",
+      "t": "**若客戶預期拿回可編輯的專案，請保留 Premiere Pro**，或你仍在 After Effects 中修訂圖形時亦同。進行中的剪輯無法完整移轉。\n\n**若要製作你將自行完成的新訪談或紀錄片，請選擇 Kdenlive。** 你可以用色彩輪與波形圖並排進行調色，但語音辨識需要額外設定。\n\n**若你熟悉 Premiere 版面並製作短影片，請試用 FilmCraft。**開發者仍稱它為 Alpha 版。網頁版匯出 4K 影片時可能中途停止，檔案也不會儲存。\n\n**若要從混合素材進行直接了當的剪輯，請選擇 Shotcut。** 其編輯清單太單薄，無法交接，因此其他人從你這裡拿到的是完成的影片。"
     },
     "cmp:premiere-pro:method": {
       "h": "551fd02201d9",

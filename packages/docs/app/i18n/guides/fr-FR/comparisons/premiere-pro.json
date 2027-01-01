@@ -289,8 +289,8 @@
       "t": "FilmCraft **ressemble le plus à Premiere parmi les trois**, même si ses créateurs la qualifient toujours d’alpha."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Faites glisser le long de la timeline et l'image suit.** Dans l'application Mac, vous attendez à peine l'image suivante."
+      "h": "9d52193417c7",
+      "t": "**Dans FilmCraft pour Mac, vous passez d’un plan à l’autre en HD presque sans attendre.** La version installée ici est la version web."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**Gardez Premiere Pro si un client attend un projet modifiable en retour**, ou si vous révisez encore les graphiques dans After Effects. Un montage en cours ne passera pas intact.\n\n**Choisissez Kdenlive pour une nouvelle entrevue ou un nouveau documentaire que vous terminerez vous-même.** Vous pouvez étalonner avec les roues chromatiques et les scopes côte à côte, mais la reconnaissance vocale demande une configuration supplémentaire.\n\n**Essayez FilmCraft si vous connaissez la mise en page de Premiere et que vous réalisez de courtes vidéos.** Ses créateurs la présentent encore comme une alpha, et l’une de nos exportations 4K s’est arrêtée sans laisser de fichier.\n\n**Choisissez Shotcut pour une coupe simple à partir de séquences variées.** Sa liste de montage est trop mince pour une remise, donc les autres reçoivent de vous une vidéo terminée."
+      "h": "33a045a8fc0c",
+      "t": "**Gardez Premiere Pro si un client attend un projet modifiable en retour**, ou si vous révisez encore les graphiques dans After Effects. Un montage en cours ne passera pas intact.\n\n**Choisissez Kdenlive pour une nouvelle entrevue ou un nouveau documentaire que vous terminerez vous-même.** Vous pouvez étalonner avec les roues chromatiques et les scopes côte à côte, mais la reconnaissance vocale demande une configuration supplémentaire.\n\n**Essayez FilmCraft si vous connaissez la mise en page de Premiere et que vous réalisez de courtes vidéos.** Ses créateurs parlent encore de version alpha. Dans la version web, l’export 4K peut s’arrêter sans enregistrer de fichier.\n\n**Choisissez Shotcut pour une coupe simple à partir de séquences variées.** Sa liste de montage est trop mince pour une remise, donc les autres reçoivent de vous une vidéo terminée."
     },
     "cmp:premiere-pro:method": {
       "h": "551fd02201d9",

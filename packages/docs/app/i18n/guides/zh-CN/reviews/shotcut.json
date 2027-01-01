@@ -377,8 +377,8 @@
       "t": "我应该选 Shotcut 还是 Kdenlive？"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "6b7a6d9c6546",
-      "t": "**如果你的视频简短直接，可以先用 Shotcut。** 如果你用多台相机拍摄，可以看看 Kdenlive。播放期间点击某个机位即可切过去。\n\nKdenlive 也能与其他编辑器交换时间线，但我们试过的项目都没能完整还原。一位用过这两款软件的人觉得 Shotcut 更简单，Kdenlive 功能更齐全，并建议您都试试看。"
+      "h": "68fc31425375",
+      "t": "**如果你的视频简短直接，可以先用 Shotcut。** 如果你用多台相机拍摄，可以看看 Kdenlive。播放期间点击某个机位即可切过去。\n\n在 Premiere 和 Kdenlive 之间转移剪辑时，请检查标题、淡入淡出和画面构图。一位用过这两款软件的人觉得 Shotcut 更简单，Kdenlive 功能更齐全，并建议您都试试看。"
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Shotcut 适合替代 Final Cut Pro 吗？"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "b81253ae662d",
-      "t": "**简单视频可以**，而且它也能在 Windows 和 Linux 上运行。你会失去磁性时间线、多机位、按画面内容搜索素材，以及无需绿幕抠出人物等功能。\n\nFinal Cut Pro 还能自动把宽镜头为手机重新取景。\n\n我们试过的那个 Final Cut Pro XML 文件没有以编辑形式打开。"
+      "h": "b95fac862df6",
+      "t": "**简单视频可以**，而且它也能在 Windows 和 Linux 上运行。你会失去磁性时间线、多机位、按画面内容搜索素材，以及无需绿幕抠出人物等功能。\n\nFinal Cut Pro 还能自动把宽镜头为手机重新取景。\n\n导出用时比 Final Cut Pro 长得多。Shotcut 无法导入 FCPXML 时间线。"
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -413,8 +413,8 @@
       "t": "Shotcut 无法导入 Premiere 项目。"
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "Shotcut 可以将基本剪辑列表导出为 EDL。我们在 Linux 上尝试的 EDL、OpenTimelineIO 和两个 XML 文件都无法作为可编辑项目打开。"
+      "h": "e9d6b17094aa",
+      "t": "Shotcut 能将剪辑列表导出为 EDL。如果拿到的是 EDL、OpenTimelineIO 或 Final Cut Pro XML 格式的剪辑，请做好从原始素材重新剪辑的准备。"
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",

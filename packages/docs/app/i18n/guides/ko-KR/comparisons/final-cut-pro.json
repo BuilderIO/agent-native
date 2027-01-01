@@ -297,8 +297,8 @@
       "t": "세 앱 중 **Final Cut Pro XML (FCPXML)을 주고받는 방법**을 안내하는 앱은 FilmCraft뿐이에요. 안내된 버전은 Apple이 내보내기용으로 제공하는 버전보다 오래됐어요."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**타임라인을 따라 끌면 화면이 따라옵니다.** Mac 앱에서는 다음 화면을 거의 기다리지 않습니다."
+      "h": "9d52193417c7",
+      "t": "**Mac용 FilmCraft에서는 HD 편집본의 다른 지점으로 거의 지연 없이 이동할 수 있습니다.** 여기서 설치되는 것은 웹 버전입니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "07f9dda8dbcf",
@@ -541,8 +541,8 @@
       "t": "라이브러리 가져오기 안내 없음"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
-      "h": "0da8e948bcc3",
-      "t": "테스트 파일이 열리지 않았습니다"
+      "h": "48671aa51113",
+      "t": "열리지 않을 수 있음"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
       "h": "69f3173d5fd0",
@@ -669,8 +669,8 @@
       "t": "Apple의 Magnetic Timeline은 기본적으로 연결된 클립을 샷과 함께 유지한다. **세 트랙 기반 편집기에서는 이에 해당하는 것을 찾지 못했다.** 네 앱 모두 SRT 자막을 문서화하므로 편집 방식을 바꿔도 자막 파일을 가져올 수 있다."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "8dced60c11a8",
-      "t": "**기존 라이브러리를 수정해야 하거나** 연결 클립이 장면과 함께 움직이는 방식에 의존한다면 Final Cut Pro를 계속 사용하세요.\n\n**Windows나 Linux에서 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요.**\n\n**자막이 있는 단일 카메라 편집이라면 Shotcut을 선택하세요.** SRT 파일을 가져오기 전에 재생 헤드를 처음으로 옮기세요.\n\n**Premiere Pro 레이아웃에 익숙하다면 짧은 새 편집에 FilmCraft를 사용해 보세요.** 제작사는 이를 알파라고 부르며, Final Cut Pro에서 그 파일을 열어 보지는 않았습니다."
+      "h": "0cacc6a26e28",
+      "t": "**기존 라이브러리를 수정해야 하거나** 연결 클립이 장면과 함께 움직이는 방식에 의존한다면 Final Cut Pro를 계속 사용하세요.\n\n**Windows나 Linux에서 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요.**\n\n**자막이 있는 단일 카메라 편집이라면 Shotcut을 선택하세요.** SRT 파일을 가져오기 전에 재생 헤드를 처음으로 옮기지 않으면 자막이 늦게 나옵니다.\n\n**Premiere Pro 레이아웃에 익숙하다면 짧은 새 편집에 FilmCraft를 사용해 보세요.** 제작사는 이를 알파라고 부르며, Final Cut Pro에서 그 파일을 열어 보지는 않았습니다."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",

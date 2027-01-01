@@ -193,8 +193,8 @@
       "t": "Puis-je importer mes projets Premiere Pro ou Final Cut Pro dans Kdenlive ?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**Une timeline exportée ne vous mène qu’en partie au but.** Premiere Pro peut exporter une timeline en OpenTimelineIO et Kdenlive peut l’ouvrir, mais aucune des nôtres n’a survécu au voyage."
+      "h": "3778f48c3262",
+      "t": "**Une timeline exportée ne vous mène qu’en partie au but.** Avec OpenTimelineIO, vous pouvez ouvrir une séquence Premiere Pro dans Kdenlive, mais les titres et les fondus peuvent disparaître."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "Kdenlive est-il un bon remplaçant de Final Cut Pro ?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**Oui si vous quittez le Mac ou voulez quelque chose de gratuit.** Vous manquerez la timeline magnétique, la recherche d’un plan en le décrivant et le cadrage automatique pour la vidéo verticale.\n\nVous conservez les roues chromatiques, le montage multicaméra et le suivi d’objet."
+      "h": "f21dcc854e27",
+      "t": "**Oui si vous quittez le Mac ou voulez quelque chose de gratuit.** Vous manquerez la timeline magnétique, la recherche d’un plan en le décrivant et le cadrage automatique pour la vidéo verticale.\n\nVous conservez les roues chromatiques, le montage multicaméra et le suivi d’objet. L’export prend beaucoup plus de temps que dans Final Cut Pro."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Nouveautés de Kdenlive 26.12"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "Kdenlive a refusé les trois projets Premiere Pro que nous avons essayés sur un Mac."
+      "h": "aabb0020c50a",
+      "t": "Sur Mac, exportez d’abord une séquence depuis Premiere Pro. Kdenlive ne peut pas ouvrir le projet lui-même."
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",

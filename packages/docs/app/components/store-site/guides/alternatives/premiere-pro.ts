@@ -237,7 +237,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft **feels the most like Premiere of the three**, though its makers still call it an alpha.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture.",
+          "**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
           "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",

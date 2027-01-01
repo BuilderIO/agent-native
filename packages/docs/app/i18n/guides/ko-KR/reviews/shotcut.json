@@ -377,8 +377,8 @@
       "t": "Shotcut과 Kdenlive 중 무엇을 선택해야 하나요?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "6b7a6d9c6546",
-      "t": "**영상이 짧고 단순하다면 Shotcut으로 시작하세요.** 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요. 재생 중에 각도를 클릭하면 그 각도로 컷이 들어갑니다.\n\nKdenlive는 다른 편집기와 타임라인을 주고받을 수도 있지만, 저희가 사용한 파일은 어느 것도 온전하게 돌아오지 않았어요. 두 편집기를 모두 사용해 본 한 사람은 Shotcut이 더 단순하고 Kdenlive의 기능이 더 다양하다고 했으며, 둘 다 사용해 보라고 권했어요."
+      "h": "68fc31425375",
+      "t": "**영상이 짧고 단순하다면 Shotcut으로 시작하세요.** 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요. 재생 중에 각도를 클릭하면 그 각도로 컷이 들어갑니다.\n\nPremiere와 Kdenlive 사이에 편집본을 옮길 때는 제목, 페이드, 화면 구도를 확인하세요. 두 편집기를 모두 사용해 본 한 사람은 Shotcut이 더 단순하고 Kdenlive의 기능이 더 다양하다고 했으며, 둘 다 사용해 보라고 권했어요."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Final Cut Pro를 Shotcut으로 바꾸는 게 좋을까요?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "b81253ae662d",
-      "t": "**단순한 동영상에 한해서는 네**, Windows와 Linux에서도 실행됩니다. 마그네틱 타임라인, 멀티캠, 내용으로 푸티지 검색하기, 그린 스크린 없이 사람 분리하기는 잃게 됩니다.\n\nFinal Cut Pro는 와이드 샷을 휴대폰 화면에 맞게 자동으로 리프레임할 수도 있습니다.\n\n시도한 Final Cut Pro XML 파일 하나는 편집으로 열리지 않았습니다."
+      "h": "b95fac862df6",
+      "t": "**단순한 동영상에 한해서는 네**, Windows와 Linux에서도 실행됩니다. 마그네틱 타임라인, 멀티캠, 내용으로 푸티지 검색하기, 그린 스크린 없이 사람 분리하기는 잃게 됩니다.\n\nFinal Cut Pro는 와이드 샷을 휴대폰 화면에 맞게 자동으로 리프레임할 수도 있습니다.\n\n내보내기는 Final Cut Pro보다 훨씬 오래 걸립니다. Shotcut은 FCPXML 타임라인을 가져올 수 없습니다."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -413,8 +413,8 @@
       "t": "Shotcut은 Premiere 프로젝트를 가져올 수 없습니다."
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "Shotcut은 기본적인 컷 목록을 EDL로 내보낼 수 있습니다. Linux에서 시험한 EDL, OpenTimelineIO, XML 파일 2개는 편집 프로젝트로 열리지 않았습니다."
+      "h": "e9d6b17094aa",
+      "t": "Shotcut에서 컷 목록을 EDL로 내보낼 수 있습니다. EDL, OpenTimelineIO 또는 Final Cut Pro XML로 편집본을 받았다면 원본 영상으로 다시 편집할 시간을 잡아 두세요."
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",

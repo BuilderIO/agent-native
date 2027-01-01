@@ -289,8 +289,8 @@
       "t": "FilmCraft **fühlt sich von den drei Programmen am ehesten wie Premiere an**, wird von den Entwicklern aber weiterhin als Alpha bezeichnet."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Entlang der Timeline ziehen und das Bild folgt.** In der Mac-App warten Sie kaum auf das nächste Bild."
+      "h": "9d52193417c7",
+      "t": "**In FilmCraft für Mac springen Sie fast ohne Verzögerung durch einen HD-Schnitt.** Hier installieren Sie die Webversion."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**Behalte Premiere Pro, wenn ein Kunde ein bearbeitbares Projekt zurückerwartet** oder du Grafiken noch in After Effects überarbeitest. Ein laufender Schnitt lässt sich nicht intakt übertragen.\n\n**Wähle Kdenlive für ein neues Interview oder einen Dokumentarfilm, den du selbst fertigstellst.** Du kannst mit Farbrädern und Scopes nebeneinander graden, aber Spracherkennung braucht zusätzliche Einrichtung.\n\n**Probiere FilmCraft, wenn du das Layout von Premiere kennst und kurze Videos machst.** Seine Hersteller nennen es immer noch eine Alpha, und einer unserer 4K-Exporte stoppte, ohne eine Datei zu hinterlassen.\n\n**Wähle Shotcut für einen geradlinigen Schnitt aus gemischtem Filmmaterial.** Seine Schnittliste ist zu dünn zum Weitergeben, also erhalten andere von dir ein fertiges Video."
+      "h": "33a045a8fc0c",
+      "t": "**Behalte Premiere Pro, wenn ein Kunde ein bearbeitbares Projekt zurückerwartet** oder du Grafiken noch in After Effects überarbeitest. Ein laufender Schnitt lässt sich nicht intakt übertragen.\n\n**Wähle Kdenlive für ein neues Interview oder einen Dokumentarfilm, den du selbst fertigstellst.** Du kannst mit Farbrädern und Scopes nebeneinander graden, aber Spracherkennung braucht zusätzliche Einrichtung.\n\n**Probiere FilmCraft, wenn du das Layout von Premiere kennst und kurze Videos machst.** Der Hersteller bezeichnet FilmCraft noch als Alpha. In der Webversion kann ein 4K-Export abbrechen, ohne eine Datei zu speichern.\n\n**Wähle Shotcut für einen geradlinigen Schnitt aus gemischtem Filmmaterial.** Seine Schnittliste ist zu dünn zum Weitergeben, also erhalten andere von dir ein fertiges Video."
     },
     "cmp:premiere-pro:method": {
       "h": "551fd02201d9",

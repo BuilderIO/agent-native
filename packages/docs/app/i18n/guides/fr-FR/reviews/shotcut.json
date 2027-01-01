@@ -377,8 +377,8 @@
       "t": "Dois-je choisir Shotcut ou Kdenlive ?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "6b7a6d9c6546",
-      "t": "**Commencez par Shotcut si vos vidéos sont courtes et simples.** Si vous filmez avec plusieurs caméras, regardez Kdenlive. Cliquez sur un angle pendant la lecture pour y basculer.\n\nKdenlive peut aussi échanger des timelines avec d’autres éditeurs, mais aucun de nos projets n’est revenu intact. Une personne qui a utilisé les deux trouve Shotcut plus simple et Kdenlive mieux équipé, et conseille d’essayer chacun."
+      "h": "68fc31425375",
+      "t": "**Commencez par Shotcut si vos vidéos sont courtes et simples.** Si vous filmez avec plusieurs caméras, regardez Kdenlive. Cliquez sur un angle pendant la lecture pour y basculer.\n\nQuand vous passez de Premiere à Kdenlive ou inversement, vérifiez les titres, les fondus et le cadrage. Une personne qui a utilisé les deux trouve Shotcut plus simple et Kdenlive mieux équipé, et conseille d’essayer chacun."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Shotcut est-il un bon remplacement de Final Cut Pro ?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "b81253ae662d",
-      "t": "**Pour des vidéos simples, oui**, et il fonctionne aussi sur Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche dans vos images selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer seul un plan large pour un téléphone.\n\nLe seul fichier XML Final Cut Pro que nous avons essayé ne s’est pas ouvert comme un montage."
+      "h": "b95fac862df6",
+      "t": "**Pour des vidéos simples, oui**, et il fonctionne aussi sur Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche dans vos images selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer seul un plan large pour un téléphone.\n\nL’export prend beaucoup plus de temps que dans Final Cut Pro. Shotcut ne peut pas importer de timeline FCPXML."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -413,8 +413,8 @@
       "t": "Shotcut ne peut pas importer de projets Premiere."
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "Shotcut peut exporter une liste simple de coupes au format EDL. L’EDL, OpenTimelineIO et les deux fichiers XML que nous avons essayés sous Linux ne se sont pas ouverts comme des montages."
+      "h": "e9d6b17094aa",
+      "t": "Shotcut peut exporter une liste de coupes au format EDL. Pour un montage en EDL, OpenTimelineIO ou XML de Final Cut Pro, prévoyez de repartir des rushes."
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",

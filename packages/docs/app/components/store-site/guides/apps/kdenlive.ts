@@ -65,7 +65,7 @@ export const kdenlive: AppGuide = {
     "**You can cut between cameras and edit with lower-resolution copies.** Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
-      "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
+      "On a Mac, export a timeline from Premiere Pro first. Kdenlive won’t open the project itself.",
     exchange:
       "Check for missing titles and fades. Shots can shrink or move when you send the edit back to Premiere.",
     multicam:
@@ -132,7 +132,7 @@ export const kdenlive: AppGuide = {
         },
       ],
     },
-    body: "**An exported timeline only gets you part of the way.** Premiere Pro can export a timeline as OpenTimelineIO and Kdenlive can open it, but none of ours survived the trip.",
+    body: "**An exported timeline only gets you part of the way.** You can open a Premiere Pro timeline in Kdenlive with OpenTimelineIO, but titles and fades can disappear.",
     evidence: {
       label: "How Kdenlive opens and saves timelines",
       href: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
@@ -330,9 +330,7 @@ export const kdenlive: AppGuide = {
       heading: "Can Kdenlive cut out a person without a green screen?",
       blocks: [
         {
-          text: [
-            "**Object Mask can crash on a Mac** with the default setup.",
-          ],
+          text: ["**Object Mask can crash on a Mac** with the default setup."],
         },
         {
           text: [
@@ -340,9 +338,7 @@ export const kdenlive: AppGuide = {
           ],
         },
         {
-          text: [
-            "**If you have a green screen, use Chroma Key instead.**",
-          ],
+          text: ["**If you have a green screen, use Chroma Key instead.**"],
         },
         {
           text: [
@@ -373,7 +369,7 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Is Kdenlive a good replacement for Final Cut Pro?",
-      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking.",
+      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking. Exports take much longer than in Final Cut Pro.",
       "How editing works in Kdenlive",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],

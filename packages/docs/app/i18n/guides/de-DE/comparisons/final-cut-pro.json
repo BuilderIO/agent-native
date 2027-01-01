@@ -297,8 +297,8 @@
       "t": "Von diesen drei Apps führt nur FilmCraft **eine Möglichkeit zum Austausch von Final Cut Pro XML (FCPXML)** auf. Die aufgeführten Versionen sind älter als die von Apple für den Export angebotenen."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Entlang der Timeline ziehen und das Bild folgt.** In der Mac-App warten Sie kaum auf das nächste Bild."
+      "h": "9d52193417c7",
+      "t": "**In FilmCraft für Mac springen Sie fast ohne Verzögerung durch einen HD-Schnitt.** Hier installieren Sie die Webversion."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "07f9dda8dbcf",
@@ -541,8 +541,8 @@
       "t": "Kein Mediathek-Import aufgeführt"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
-      "h": "0da8e948bcc3",
-      "t": "Unsere Testdatei ließ sich nicht öffnen"
+      "h": "48671aa51113",
+      "t": "Öffnen kann fehlschlagen"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
       "h": "69f3173d5fd0",
@@ -669,8 +669,8 @@
       "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass Sie eine Untertiteldatei mitbringen können, selbst wenn Sie Ihre Schnittweise ändern."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "8dced60c11a8",
-      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.**\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Bewegen Sie den Abspielkopf vor dem Import einer SRT-Datei an den Anfang.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
+      "h": "0cacc6a26e28",
+      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.**\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Setzen Sie den Abspielkopf vor dem SRT-Import an den Anfang, sonst erscheinen die Untertitel zu spät.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",

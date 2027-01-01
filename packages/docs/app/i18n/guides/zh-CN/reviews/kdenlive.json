@@ -193,8 +193,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 项目带到 Kdenlive 中吗？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**导出的时间线只能解决一部分问题。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 也能打开，但我们测试的没有一个能完整保留。"
+      "h": "3778f48c3262",
+      "t": "**导出的时间线只能解决一部分问题。**通过 OpenTimelineIO 可以在 Kdenlive 中打开 Premiere Pro 时间线，但可能丢失标题和淡入淡出效果。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "Kdenlive 适合替代 Final Cut Pro 吗？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**如果你要离开 Mac，或者想要免费软件，那就适合。** 你会失去磁性时间线、通过描述找镜头，以及竖屏视频的自动取景。\n\n你仍保留色轮、多机位编辑和对象跟踪。"
+      "h": "f21dcc854e27",
+      "t": "**如果你要离开 Mac，或者想要免费软件，那就适合。** 你会失去磁性时间线、通过描述找镜头，以及竖屏视频的自动取景。\n\n你仍保留色轮、多机位编辑和对象跟踪。导出用时比 Final Cut Pro 长得多。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Kdenlive 26.12 的新功能"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "我们在 Mac 上试用的 3 个 Premiere Pro 项目，Kdenlive 都无法打开。"
+      "h": "aabb0020c50a",
+      "t": "在 Mac 上，请先从 Premiere Pro 导出时间线。Kdenlive 无法直接打开项目。"
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",

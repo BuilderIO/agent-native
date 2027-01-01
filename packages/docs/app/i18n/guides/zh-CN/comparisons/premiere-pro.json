@@ -289,8 +289,8 @@
       "t": "在这三款应用中，FilmCraft **用起来最像 Premiere**，不过开发者仍称它为 alpha 版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**沿时间线拖动，画面跟得上。** 在 Mac 应用里你几乎不用等下一帧画面。"
+      "h": "9d52193417c7",
+      "t": "**在 Mac 版 FilmCraft 中，来回跳转查看高清剪辑几乎不用等。**这里安装的是网页版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**如果客户希望拿回可编辑的项目**，或者你仍在 After Effects 中修改图形，请保留 Premiere Pro。进行中的剪辑不会完整迁移过去。\n\n**如果你要自己完成新的访谈或纪录片，可以选择 Kdenlive。** 你可以并排使用色轮和示波器调色，但语音识别需要额外设置。\n\n**如果你熟悉 Premiere 的布局并制作短视频，可以试试 FilmCraft。** 其开发商仍称其为 alpha 版，我们的四条 4K 导出中有一条中途停止且没有生成文件。\n\n**如果要对混合素材做简单直白的剪切，可以选择 Shotcut。** 它的剪辑清单过于单薄，无法交接，因此别人只能拿到你的成品视频。"
+      "h": "33a045a8fc0c",
+      "t": "**如果客户希望拿回可编辑的项目**，或者你仍在 After Effects 中修改图形，请保留 Premiere Pro。进行中的剪辑不会完整迁移过去。\n\n**如果你要自己完成新的访谈或纪录片，可以选择 Kdenlive。** 你可以并排使用色轮和示波器调色，但语音识别需要额外设置。\n\n**如果你熟悉 Premiere 的布局并制作短视频，可以试试 FilmCraft。**开发者仍称它为 Alpha 版。网页版导出 4K 视频时可能中途停止，文件也不会保存。\n\n**如果要对混合素材做简单直白的剪切，可以选择 Shotcut。** 它的剪辑清单过于单薄，无法交接，因此别人只能拿到你的成品视频。"
     },
     "cmp:premiere-pro:method": {
       "h": "551fd02201d9",

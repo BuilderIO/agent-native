@@ -297,8 +297,8 @@
       "t": "De estos tres, solo FilmCraft incluye **una forma de intercambiar XML de Final Cut Pro (FCPXML)**. Las versiones que indica son anteriores a las que Apple ofrece para exportar."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Arrastra a lo largo de la línea de tiempo y la imagen te sigue.** En la app para Mac apenas esperas a la siguiente imagen."
+      "h": "9d52193417c7",
+      "t": "**En FilmCraft para Mac puedes saltar de un punto a otro de un montaje en HD casi sin esperar.** Aquí se instala la versión web."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "07f9dda8dbcf",
@@ -541,8 +541,8 @@
       "t": "No se indica importación de bibliotecas"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
-      "h": "0da8e948bcc3",
-      "t": "Nuestro archivo de prueba no se abrió"
+      "h": "48671aa51113",
+      "t": "Puede que no se abra"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
       "h": "69f3173d5fd0",
@@ -669,8 +669,8 @@
       "t": "La Magnetic Timeline de Apple mantiene los clips conectados junto a una toma por defecto. **No encontramos ningún equivalente en los tres editores basados en pistas.** Los cuatro documentan subtítulos SRT, así que puedes traer un archivo de subtítulos aunque cambies tu forma de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "8dced60c11a8",
-      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena.\n\n**Fíjate en Kdenlive si grabas con varias cámaras en Windows o Linux.**\n\n**Elige Shotcut para una edición con una sola cámara y subtítulos.** Mueve el cabezal de reproducción al principio antes de importar un archivo SRT.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
+      "h": "0cacc6a26e28",
+      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena.\n\n**Fíjate en Kdenlive si grabas con varias cámaras en Windows o Linux.**\n\n**Elige Shotcut para una edición con una sola cámara y subtítulos.** Antes de importar un SRT, mueve el cabezal al principio o los subtítulos aparecerán tarde.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",

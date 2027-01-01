@@ -193,8 +193,8 @@
       "t": "Premiere Pro 또는 Final Cut Pro 프로젝트를 Kdenlive로 가져올 수 있나요?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**내보낸 타임라인만으로는 절반만 해결됩니다.** Premiere Pro는 타임라인을 OpenTimelineIO로 내보낼 수 있고 Kdenlive는 이를 열 수 있지만, 저희가 시도한 타임라인 중 온전하게 남은 것은 없었습니다."
+      "h": "3778f48c3262",
+      "t": "**내보낸 타임라인만으로는 절반만 해결됩니다.** OpenTimelineIO로 Premiere Pro 타임라인을 Kdenlive에서 열 수 있지만 제목과 페이드가 사라질 수 있습니다."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "Kdenlive는 Final Cut Pro를 대체하기에 좋은가요?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**Mac을 떠나거나 무료 프로그램을 원한다면 그렇습니다.** 마그네틱 타임라인, 설명으로 샷 찾기, 세로 동영상 자동 프레이밍은 사용할 수 없게 됩니다.\n\n컬러 휠, 멀티캠 편집, 오브젝트 트래킹은 유지됩니다."
+      "h": "f21dcc854e27",
+      "t": "**Mac을 떠나거나 무료 프로그램을 원한다면 그렇습니다.** 마그네틱 타임라인, 설명으로 샷 찾기, 세로 동영상 자동 프레이밍은 사용할 수 없게 됩니다.\n\n컬러 휠, 멀티캠 편집, 오브젝트 트래킹은 유지됩니다. 내보내기는 Final Cut Pro보다 훨씬 오래 걸립니다."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Kdenlive 26.12의 새로운 기능"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "Mac에서 시험한 Premiere Pro 프로젝트 세 개는 Kdenlive에서 열리지 않았습니다."
+      "h": "aabb0020c50a",
+      "t": "Mac에서는 먼저 Premiere Pro에서 타임라인을 내보내세요. Kdenlive에서 프로젝트 자체는 열 수 없습니다."
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",

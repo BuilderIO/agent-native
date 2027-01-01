@@ -297,8 +297,8 @@
       "t": "這三款應用程式中，只有 FilmCraft 列出**交換 Final Cut Pro XML (FCPXML) 的方式**。它列出的版本比 Apple 提供匯出的版本舊。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**沿著時間軸拖曳，畫面就跟著走。** 在 Mac 應用程式中，你幾乎不用等下一張畫面。"
+      "h": "9d52193417c7",
+      "t": "**在 Mac 版 FilmCraft 中，來回跳轉查看 HD 剪輯幾乎不用等。**這裡安裝的是網頁版。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "07f9dda8dbcf",
@@ -541,8 +541,8 @@
       "t": "未列出資源庫匯入"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
-      "h": "0da8e948bcc3",
-      "t": "我們的測試檔案無法開啟"
+      "h": "48671aa51113",
+      "t": "可能無法開啟"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
       "h": "69f3173d5fd0",
@@ -669,8 +669,8 @@
       "t": "Apple 的 Magnetic Timeline 預設會將相連片段與鏡頭保持在一起。**我們在三款軌道式編輯器中沒有找到等同功能。** 四款都記載了 SRT 字幕，因此即使你改變剪輯方式，也能帶入字幕檔。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "8dced60c11a8",
-      "t": "**如果需要修訂現有的資料庫，就繼續使用 Final Cut Pro**，或仰賴連結片段隨場景移動的方式。\n\n**如果你在 Windows 或 Linux 上使用多台相機拍攝，可以看看 Kdenlive。**\n\n**如果要剪輯附字幕的單機位影片，可以選擇 Shotcut。**匯入 SRT 檔案前先把播放頭移到開頭。\n\n**如果你熟悉 Premiere Pro 的版面，可以試試 FilmCraft 來剪輯一個簡短的新作品。** 它的開發者稱它為 alpha，而我們沒有在 Final Cut Pro 中開啟過它的檔案。"
+      "h": "0cacc6a26e28",
+      "t": "**如果需要修訂現有的資料庫，就繼續使用 Final Cut Pro**，或仰賴連結片段隨場景移動的方式。\n\n**如果你在 Windows 或 Linux 上使用多台相機拍攝，可以看看 Kdenlive。**\n\n**如果要剪輯附字幕的單機位影片，可以選擇 Shotcut。**匯入 SRT 檔案前先把播放頭移到開頭，否則字幕會延遲出現。\n\n**如果你熟悉 Premiere Pro 的版面，可以試試 FilmCraft 來剪輯一個簡短的新作品。** 它的開發者稱它為 alpha，而我們沒有在 Final Cut Pro 中開啟過它的檔案。"
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",

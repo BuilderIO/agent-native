@@ -297,8 +297,8 @@
       "t": "Entre esses três, só o FilmCraft lista **uma forma de trocar arquivos XML do Final Cut Pro (FCPXML)**. As versões listadas são mais antigas do que as que a Apple oferece para exportação."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "8ba9909c32e3",
-      "t": "**Arraste ao longo da linha do tempo e a imagem acompanha.** No app Mac você quase não espera pela próxima imagem."
+      "h": "9d52193417c7",
+      "t": "**No FilmCraft para Mac, você navega pela edição em HD quase sem esperar.** Aqui você instala a versão web."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "07f9dda8dbcf",
@@ -541,8 +541,8 @@
       "t": "Nenhuma importação de biblioteca listada"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
-      "h": "0da8e948bcc3",
-      "t": "Nosso arquivo de teste não abriu"
+      "h": "48671aa51113",
+      "t": "Pode não abrir"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
       "h": "69f3173d5fd0",
@@ -669,8 +669,8 @@
       "t": "A Magnetic Timeline da Apple mantém clipes conectados com uma tomada por padrão. **Não encontramos equivalente nos três editores baseados em faixas.** Todos os quatro documentam legendas SRT, então você pode trazer um arquivo de legendas mesmo se mudar seu jeito de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "8dced60c11a8",
-      "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena.\n\n**Olhe para o Kdenlive se você filma com várias câmeras no Windows ou Linux.**\n\n**Escolha o Shotcut para uma edição de câmera única com legendas.** Mova o indicador de reprodução para o início antes de importar um arquivo SRT.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
+      "h": "0cacc6a26e28",
+      "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena.\n\n**Olhe para o Kdenlive se você filma com várias câmeras no Windows ou Linux.**\n\n**Escolha o Shotcut para uma edição de câmera única com legendas.** Leve o indicador de reprodução ao início antes de importar o SRT ou as legendas vão entrar atrasadas.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",

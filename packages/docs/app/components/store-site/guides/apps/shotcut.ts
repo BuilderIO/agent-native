@@ -68,10 +68,9 @@ export const shotcut: AppGuide = {
   tradeoff:
     "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing, can’t cut a person out without a green screen and has no color curves yet.",
   notes: {
-    prproj:
-      "Shotcut can’t import Premiere projects.",
+    prproj: "Shotcut can’t import Premiere projects.",
     exchange:
-      "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
+      "Shotcut can export a list of cuts as an EDL. For an edit in EDL, OpenTimelineIO or Final Cut Pro XML, plan to rebuild it from the footage.",
     captions:
       "Premiere Pro transcribed speech, with some corrections needed. Shotcut makes captions after you download a speech model in the app.",
     steady: "Shotcut’s Stabilize filter steadied a shaky clip.",
@@ -187,9 +186,7 @@ export const shotcut: AppGuide = {
       heading: "Can Shotcut handle a multitrack film from edit to export?",
       blocks: [
         {
-          text: [
-            "Titles, dissolves, color and music all fit on one timeline.",
-          ],
+          text: ["Titles, dissolves, color and music all fit on one timeline."],
         },
         {
           text: [
@@ -368,13 +365,13 @@ export const shotcut: AppGuide = {
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. Click an angle during playback to cut to it.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. Click an angle during playback to cut to it.\n\nWhen you move an edit between Premiere and Kdenlive, check the titles, fades and framing. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "**For simple videos, yes**, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself.\n\nThe one Final Cut Pro XML file we tried didn’t open as an edit.",
+      "**For simple videos, yes**, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself.\n\nExports take much longer than in Final Cut Pro. Shotcut can’t import an FCPXML timeline.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],

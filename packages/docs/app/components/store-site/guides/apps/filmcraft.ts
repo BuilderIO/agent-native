@@ -67,7 +67,7 @@ export const filmcraft: AppGuide = {
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit, but exporting to ProRes was very slow.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here. Allow extra time for ProRes exports on the Mac.",
   result:
     "**Check the finished file before you send it.** A 4K export can fail at the very end.",
   snag: "**Save a copy before a long edit.** Crash recovery is still unverified.",
@@ -78,8 +78,7 @@ export const filmcraft: AppGuide = {
     heading: "Can I bring my Premiere Pro projects with me?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Subtitles come across, but your edit doesn’t.**",
+      takeaway: "**Subtitles come across, but your edit doesn’t.**",
       columns: ["Result", "What to expect"],
       rows: [
         {

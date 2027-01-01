@@ -193,8 +193,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 專案帶到 Kdenlive 嗎？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**匯出的時間軸只能送你走一部分路。**Premiere Pro 可以將時間軸匯出為 OpenTimelineIO，Kdenlive 也能開啟，但我們沒有一條能完整走完這趟旅程。"
+      "h": "3778f48c3262",
+      "t": "**匯出的時間軸只能送你走一部分路。**透過 OpenTimelineIO 可以在 Kdenlive 開啟 Premiere Pro 時間軸，但標題和淡入淡出效果可能會消失。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "Kdenlive 適合取代 Final Cut Pro 嗎？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**如果你要離開 Mac，或想要免費的東西，那就適合。**你會失去磁性時間軸、依描述尋找鏡頭，以及直式影片的自動構圖。\n\n你仍有色輪、多機位剪輯和物件追蹤。"
+      "h": "f21dcc854e27",
+      "t": "**如果你要離開 Mac，或想要免費的東西，那就適合。**你會失去磁性時間軸、依描述尋找鏡頭，以及直式影片的自動構圖。\n\n你仍有色輪、多機位剪輯和物件追蹤。匯出時間比 Final Cut Pro 長得多。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Kdenlive 26.12 新功能"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "我們在 Mac 上測試的三個 Premiere Pro 專案，Kdenlive 都無法開啟。"
+      "h": "aabb0020c50a",
+      "t": "在 Mac 上，請先從 Premiere Pro 匯出時間軸。Kdenlive 無法直接開啟專案。"
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",

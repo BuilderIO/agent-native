@@ -377,8 +377,8 @@
       "t": "Sollte ich Shotcut oder Kdenlive wählen?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "6b7a6d9c6546",
-      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, schauen Sie sich Kdenlive an. Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden.\n\nKdenlive kann auch Timelines mit anderen Editoren austauschen, aber keine unserer Timelines kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
+      "h": "68fc31425375",
+      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, schauen Sie sich Kdenlive an. Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden.\n\nPrüfen Sie beim Wechsel zwischen Premiere und Kdenlive die Titel, Blenden und Bildausschnitte. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Ist Shotcut ein guter Ersatz für Final Cut Pro?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "b81253ae662d",
-      "t": "**Für einfache Videos, ja**, und es läuft auch auf Windows und Linux. Sie würden die magnetische Timeline, Multicam, die Suche nach Materialinhalten und das Ausschneiden einer Person ohne Green Screen verlieren.\n\nFinal Cut Pro kann eine weite Einstellung auch selbst für ein Handy neu rahmen.\n\nDie eine Final Cut Pro-XML-Datei, die wir testeten, öffnete sich nicht als Schnitt."
+      "h": "b95fac862df6",
+      "t": "**Für einfache Videos, ja**, und es läuft auch auf Windows und Linux. Sie würden die magnetische Timeline, Multicam, die Suche nach Materialinhalten und das Ausschneiden einer Person ohne Green Screen verlieren.\n\nFinal Cut Pro kann eine weite Einstellung auch selbst für ein Handy neu rahmen.\n\nDer Export dauert deutlich länger als in Final Cut Pro. Shotcut kann keine FCPXML-Timeline importieren."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -413,8 +413,8 @@
       "t": "Shotcut kann keine Premiere-Projekte importieren."
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "Shotcut kann eine einfache Schnittliste als EDL exportieren. Die EDL-Datei, OpenTimelineIO-Datei und zwei XML-Dateien, die wir unter Linux ausprobiert haben, ließen sich nicht als Schnitt öffnen."
+      "h": "e9d6b17094aa",
+      "t": "Shotcut kann eine Schnittliste als EDL exportieren. Bei EDL, OpenTimelineIO oder Final Cut Pro XML müssen Sie damit rechnen, den Schnitt aus dem Ausgangsmaterial neu aufzubauen."
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",

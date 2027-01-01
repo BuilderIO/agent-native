@@ -193,8 +193,8 @@
       "t": "Kann ich meine Premiere-Pro- oder Final-Cut-Pro-Projekte in Kdenlive übernehmen?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**Eine exportierte Timeline bringt Sie nur einen Teil des Weges.** Premiere Pro kann eine Timeline als OpenTimelineIO exportieren und Kdenlive kann sie öffnen, aber keine unserer überstand die Reise."
+      "h": "3778f48c3262",
+      "t": "**Eine exportierte Timeline bringt Sie nur einen Teil des Weges.** Mit OpenTimelineIO lässt sich eine Timeline aus Premiere Pro in Kdenlive öffnen. Titel und Blenden können dabei verloren gehen."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -437,8 +437,8 @@
       "t": "Ist Kdenlive ein guter Ersatz für Final Cut Pro?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "270e5bbccddf",
-      "t": "**Das ist es, wenn Sie den Mac verlassen oder etwas Kostenloses möchten.** Sie werden die magnetische Timeline vermissen, eine Einstellung durch ihre Beschreibung zu finden und die automatische Rahmung für vertikale Videos.\n\nSie behalten Farbroller, Multicam-Schnitt und Objekterkennung."
+      "h": "f21dcc854e27",
+      "t": "**Das ist es, wenn Sie den Mac verlassen oder etwas Kostenloses möchten.** Sie werden die magnetische Timeline vermissen, eine Einstellung durch ihre Beschreibung zu finden und die automatische Rahmung für vertikale Videos.\n\nSie behalten Farbroller, Multicam-Schnitt und Objekterkennung. Der Export dauert deutlich länger als in Final Cut Pro."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,8 +469,8 @@
       "t": "Neu in Kdenlive 26.12"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "Kdenlive hat die drei Premiere-Projekte, die wir auf einem Mac getestet haben, abgelehnt."
+      "h": "aabb0020c50a",
+      "t": "Exportieren Sie auf dem Mac zuerst eine Timeline aus Premiere Pro. Das Projekt selbst lässt sich in Kdenlive nicht öffnen."
     },
     "rev:kdenlive:note:exchange": {
       "h": "d3de77931670",
