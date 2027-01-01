@@ -102,7 +102,7 @@ export const excelAlternatives: AlternativesGuide = {
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
+          "**It’s less eager to make dates.** Our part number, 1-2, stayed as text in Calc. Excel for Mac and GenOffice Sheets turned it into a date.",
         ],
         bad: [
           "**Only seven of 20 workbooks** kept our edit and looked right in both Calc and Excel.",
@@ -253,7 +253,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "The web editor saved our calculator as an .xlsx file **without its macros**.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We didn’t check the desktop window or run the saved macros in Excel.",
+            a: "The web editor saved our calculator as an .xlsx file **without its macros**.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We haven’t run the saved macros in Excel, so try yours there before you rely on them.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -306,7 +306,7 @@ export const excelAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A total can stay out of date.** In an imported workbook, we changed a number and GenOffice Sheets kept the old total, even after recalculating.",
-          "**Save a copy before pasting over data.** In GenOffice Sheets 0.15.893 on a Mac, we pasted 10,000 rows and pressed Command-Z once. Rows 122 to 10,000 were empty in the copy we saved. In the saved copy, rows 5 to 121 contained plain numbers where formulas had been. The original file stayed intact.",
+          "**Save a copy before pasting over data.** In GenOffice Sheets on a Mac, we pasted in thousands of rows and pressed Command-Z once. Most of the rows were empty in the copy we saved, and some formulas had turned into plain numbers. The original file stayed intact.",
           "Most saved copies looked right back in Excel, but **fewer than half looked right in GenOffice Sheets** itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",

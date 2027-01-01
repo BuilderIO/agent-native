@@ -120,7 +120,7 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Use the official Mac app for Todoist imports.** Its guide says the importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
         ],
         bad: [
-          "**The version Get installs doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
+          "**The version you install here doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],

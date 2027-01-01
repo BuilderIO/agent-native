@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Open-Source-Alternative zu Substance 3D Painter"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraft platziert die Werkzeuge zum Bemalen eines neuen Objekts an vertrauten Stellen. **Projekte, die ihre ursprünglichen Painter-Ebenen benötigen, bleiben in Painter.**"
+      "h": "2b9651fc6a8f",
+      "t": "TextureCraft ist kostenlos und platziert Ihre Ebenen genau dort, wo Sie sie in Painter erwarten würden. Können Sie an einem halb bemalten Modell **weitermachen, wo Sie aufgehört haben**?"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -57,8 +57,8 @@
       "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "**TextureCraft** kann aus Painter exportierte Texturen verwenden. Für Korrekturen an den ursprünglichen Ebenen brauchst du weiterhin Painter."
+      "h": "0864d60d78bd",
+      "t": "Versuchen Sie **TextureCraft** für ein neues Objekt. Behalten Sie Painter, wenn Sie die Ebenen oder Masken eines bestehenden Projekts bearbeiten müssen."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -69,8 +69,8 @@
       "t": "**Sie können eine Oberfläche ohne Pinsel aufbauen.** Stapeln Sie Füllebenen, Masken und Kantennutzung, um Leder, Metall und Glas über ein Modell zu kombinieren."
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**Probieren Sie die App zuerst im Browser aus.** Get installiert diese Edition. Auch die separaten Desktop-Apps sind kostenlos."
+      "h": "39fee16787fb",
+      "t": "**Probieren Sie es zuerst im Browser.** Das ist die hier installierte Edition, und die separaten Desktop-Apps sind ebenfalls kostenlos."
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -109,8 +109,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "3440cde57759",
-      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac bei allen drei Aufgaben langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen. Unter Linux brauchte eine frühere Web-Version etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden."
+      "h": "b9ec4776da1a",
+      "t": "Für anspruchsvolle Aufgaben auf einem Mac **laden Sie TextureCrafts eigene Mac-App herunter**. Sie war beim Anlegen von Projekten, Backen von Maps und Exportieren von Texturen schneller als die hier installierte Web-Edition. Diese Note gilt für die Web-Edition. Die Mac-App haben wir für den Vergleich mit Painter verwendet."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -125,8 +125,8 @@
       "t": "Wir haben die OBJ-Umgehungslösung mit TextureCraft 0.7.3 auf dem Mac geprüft. In den Versionshinweisen werden außerdem die Unterstützung für Stiftdruck auf Mac und Linux sowie die Entfernung einer Speicherprüfung beschrieben. Letztere wurde nach Startproblemen unter Windows 11 in Versionen 0.7.0 bis 0.7.2 entfernt."
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "TextureCraft bietet Desktop-Apps für Windows, Mac und Linux. Get installiert die Web-Edition von 0.7.3."
+      "h": "1f6f1086b84c",
+      "t": "TextureCraft bietet Desktop-Apps für Windows, Mac und Linux. Die hier installierte Version ist die Web-Edition."
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -221,8 +221,8 @@
       "t": "Kein SPP-Reader"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**Alle 12 Painter-Projekte wurden abgelehnt**, und TextureCrafts Roadmap sagt, dass es keinen SPP-Reader gibt."
+      "h": "cba54a4e711a",
+      "t": "Das Befehlszeilentool von TextureCraft lehnte jedes Painter-Projekt ab, das wir unter Linux versuchten. SPP-Dateien haben wir in der Web-Edition noch nicht getestet."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -261,8 +261,8 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**Gut zum Setzen von Markierungen auf der flachen Textur, wobei wir kein Pen-Tablet getestet haben.** Du kannst auf der flachen Textur malen und sehen, wo der Strich auf dem Modell landet. Es funktioniert auch umgekehrt. Dieser Strich auf einer Kugel erscheint auf ihrer flachen Textur.\n\nEine auf der flachen Textur gemalte Markierung übertrug sich auf exportierte Farb- und Rauigkeitskarten. TextureCraft beschreibt außerdem das Malen über Nähte hinweg direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** Die Versionshinweise von TextureCraft beschreiben Druckunterstützung auf Mac und Linux, aber die Anleitung schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, mit einem Stift die Pinselgröße zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
+      "h": "ca46137b51ad",
+      "t": "**Malen Sie auf beiden Ansichten.** Auf dem Mac sehen Sie, wo ein Strich auf der flachen Textur auf dem Modell landet, und umgekehrt. Eine Markierung, die wir auf der flachen Textur malten, erschien auch in den exportierten Farb- und Rauigkeitskarten. TextureCraft sagt, Sie können auf dem Modell über Nähte hinweg malen, ohne die Rückseite zu markieren.\n\n**Brauchen Sie Stiftdruck?** TextureCraft führt Unterstützung in seinen Mac- und Linux-Apps auf und schließt sie in Desktop-Browsern aus. Ein Stiftnutzer fand es schwer, die Pinselgröße zu ändern, ohne die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter. Wir haben in keiner der beiden Apps ein Tablet getestet."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -297,8 +297,8 @@
       "t": "Verliere ich meine Arbeit, wenn TextureCraft abstürzt?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**Die Wiederherstellung nach einem Absturz ist hier nicht überprüft.** Die in den Versionshinweisen zu 0.7.4 beschriebenen Wiederherstellungsoptionen sind neuer als die von Get installierte Edition, und wir haben sie nicht getestet."
+      "h": "f9cea8f3af75",
+      "t": "**Die Wiederherstellung nach einem Absturz ist hier nicht überprüft.** Die neuesten Versionshinweise von TextureCraft beschreiben Wiederherstellungsoptionen, die neuer sind als die hier installierte Version, wir haben sie noch nicht getestet."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -369,8 +369,8 @@
       "t": "Hacker News, 21. September 2022"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "Laut TextureCraft-Roadmap für Version 0.6.1 kann die App keine Painter-Dateien im Format .spp lesen."
+      "h": "9c6b0376b794",
+      "t": "Behalten Sie Painter, wenn Sie eine .spp-Datei erneut öffnen müssen. Laut TextureCraft-Roadmap kann die App keine Painter-Projekte lesen."
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

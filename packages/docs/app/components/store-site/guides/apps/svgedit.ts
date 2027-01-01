@@ -215,7 +215,7 @@ export const svgedit: AppGuide = {
         },
         {
           text: [
-            "There’s no PDF/X export or ink-separation preview. Logo design has limits too. You can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or keep several artboards in one file. On Linux, our test browser also blocked SVG-Edit’s Save As window.",
+            "There’s no PDF/X export or ink-separation preview. Logo design has limits too. You can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or keep several artboards in one file. On Linux, our browser also blocked SVG-Edit’s Save As window.",
           ],
         },
       ],

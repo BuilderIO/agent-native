@@ -21,8 +21,8 @@
       "t": "O SolidCraft vai parecer familiar depois de usar o SOLIDWORKS?"
     },
     "rev:solidcraft:body": {
-      "h": "cc52b53715b5",
-      "t": "**Girar uma peça vai parecer familiar.** Você pode arrastar para girar o modelo, como fizemos com esta placa, mas precisará aprender outra forma de conectar peças em uma montagem."
+      "h": "48e4badac1df",
+      "t": "Você pode arrastar para girar uma peça. O ajuste maior é **como as peças se movem juntas** numa montagem."
     },
     "rev:solidcraft:result": {
       "h": "220142e8992c",
@@ -53,36 +53,36 @@
       "t": "O SolidCraft é um app gratuito e de código aberto para criar peças em 3D para impressão. Escolha o SOLIDWORKS se precisar editar montagens nativas ou planejar usinagem."
     },
     "rev:solidcraft:v.intro": {
-      "h": "702d71c94622",
-      "t": "Um arquivo STEP traz a forma de uma peça do SOLIDWORKS para o **SolidCraft**, mas deixa os esboços originais para trás."
+      "h": "6c88450392e7",
+      "t": "O SolidCraft permite projetar peças de graça. O que acontece quando você precisa **revisar uma peça** que já fez no SOLIDWORKS?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
       "t": "**Use seu próprio fatiador.** Exporte a peça como um arquivo STL ou 3MF."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "eb8427104310",
-      "t": "**Mostre uma peça a partir de vários ângulos.** Posicionamos as vistas frontal e projetada em uma única folha. Verifique as linhas de dimensão antes de enviá-lo. Algumas se sobrepuseram."
+      "h": "ed7750baa768",
+      "t": "**Mostre várias vistas** num mesmo desenho. Colocamos as vistas frontal e projetada na mesma folha. Confira as linhas de dimensão antes de enviar, porque algumas das nossas se sobrepunham."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "1f1e187078dd",
-      "t": "**Usuários relatam criar peças com IA no próprio aplicativo para desktop do SolidCraft.** Seu chat é compatível com Claude Code e Codex."
+      "h": "db82e622be8d",
+      "t": "O **chat com IA no desktop** é compatível com Claude Code e Codex. Um usuário descreveu como transformou um esboço a lápis num modelo com o Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "ef66e06c6763",
-      "t": "**Você vai precisar de uma cópia STEP.** O SolidCraft não conseguiu abrir peças nativas do SOLIDWORKS e também não tem suporte documentado a conjuntos nativos."
+      "h": "f25b9a568501",
+      "t": "**Consiga uma cópia STEP** enquanto você ainda tem o SOLIDWORKS. O importador embutido do SolidCraft não conseguiu abrir nossas peças nativas. O suporte a montagens nativas não está documentado. O STEP deixa para trás os esboços e mates originais."
     },
     "rev:solidcraft:v.bad[1]": {
-      "h": "f866485e25ef",
-      "t": "**Você precisará do app para desktop para usar o chat com IA ou se conectar diretamente ao seu fatiador.** No navegador, exporte um arquivo para o fatiador."
+      "h": "14f9b82e14a1",
+      "t": "Você precisa do **app para desktop do SolidCraft** para o chat com IA ou para enviar uma peça direto ao fatiador. Num navegador, exporte um arquivo para o fatiador."
     },
     "rev:solidcraft:v.bad[2]": {
       "h": "9bce0d6c6ce4",
       "t": "**Você precisará de outra ferramenta para fresamento.** O SOLIDWORKS inclui fresamento básico com uma assinatura, enquanto o SolidCraft lista usinagem no roteiro de desenvolvimento."
     },
     "rev:solidcraft:perf": {
-      "h": "d3f5585b5882",
-      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez."
+      "h": "ff6604d105a1",
+      "t": "No Windows, **o SolidCraft foi o mais rápido** para abrir um modelo grande, mover uma peça e exportá-lo. O SOLIDWORKS abriu o modelo e moveu uma peça antes do FreeCAD, mas o FreeCAD exportou muito antes. O modelo usava muitas placas idênticas, então outros projetos podem dar resultados diferentes.\n\nO FreeCAD mostrou a placa na nova posição antes de terminar de aplicar o movimento. Numa execução de prática, a espera foi bem menor depois de edições anteriores."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "3f871abb0a6f",
@@ -97,8 +97,8 @@
       "t": "Sem plugins, o SolidCraft 0.73.0 no Linux abriu nosso arquivo de controle STEP, mas nenhum dos 10 arquivos de peça .sldprt verificados. Testamos apenas a abertura."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "e885fd9264b6",
-      "t": "Salvamos a vista em corte no SolidCraft 0.62.0. A imagem de exportação de malha mostra as opções da versão 0.69.1. As duas imagens vêm do aplicativo web. Exportamos a placa separadamente com a ferramenta de linha de comando para Mac do SolidCraft 0.75.0. Ambas as malhas STL estavam fechadas, com menos de 0,01% de erro de volume. Abrimos cada arquivo no PrusaSlicer 2.7.2 e fatiamos a 0,2 mm por camada. Verificamos as trajetórias de todas as 40 camadas e as prévias das camadas 1, 20 e 40. No SolidCraft 0.75.0 no Chromium no Linux, exportamos uma placa diferente como 3MF usando Save As Mesh na qualidade Standard. O PrusaSlicer 2.7.2 fatiou a 0,2 mm por camada. Verificamos as trajetórias de todas as 20 camadas. Não testamos a janela de exportação no desktop nem a conexão direta com um fatiador."
+      "h": "d02bb3503886",
+      "t": "Salvamos a vista em corte no SolidCraft 0.62.0. A imagem de exportação de malha mostra as opções da 0.69.1. As duas imagens vêm do aplicativo web. Exportamos a placa separadamente com a ferramenta de linha de comando para Mac do SolidCraft 0.75.0. As exportações STL padrão e mais fina mediram ambas 60 × 40 × 8 mm no PrusaSlicer. Os dois furos ficaram abertos nas 40 camadas. Ambas as malhas STL estavam fechadas, com menos de 0,01% de erro de volume. Abrimos cada arquivo no PrusaSlicer 2.7.2 e fatiamos a 0,2 mm por camada. Conferimos as trajetórias das 40 camadas e as prévias das camadas 1, 20 e 40. No SolidCraft 0.75.0 no Chromium no Linux, exportamos outra placa como 3MF usando Save As Mesh na qualidade Standard. O PrusaSlicer 2.7.2 a fatiou a 0,2 mm por camada. A placa mediu 50 × 30 × 4 mm no PrusaSlicer. Conferimos as trajetórias das 20 camadas e o furo de 8 mm ficou aberto em todas. Não testamos a janela de exportação no desktop nem a conexão direta com um fatiador."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
@@ -136,13 +136,9 @@
       "h": "7ef84dcd839c",
       "t": "O que esperar"
     },
-    "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "603a7f9eceab",
-      "t": "0 de 10 peças abriram"
-    },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "f516a85473ce",
-      "t": "Peças nativas (.sldprt) não abriram (0 de 10), e o SolidCraft não documenta suporte a montagens nativas (.sldasm). **Você precisa de uma cópia STEP** do SOLIDWORKS."
+      "h": "f2de2d16703a",
+      "t": "**Peça uma cópia STEP** do SOLIDWORKS. O importador embutido do SolidCraft não conseguiu abrir nossos arquivos .sldprt, e a documentação dele não lista montagens nativas (.sldasm)."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -173,8 +169,8 @@
       "t": "Posso revisar uma peça sem redesenhá-la?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "761594620edb",
-      "t": "**Dê um clique duplo em uma dimensão no esboço e insira o novo tamanho.** Para uma peça extrudada, abra Parameters e altere a dimensão por lá. Nosso novo tamanho se manteve após salvar e reabrir."
+      "h": "e13c9591e8af",
+      "t": "**Dê um clique duplo numa dimensão do esboço** e insira o novo tamanho. Depois da extrusão, abra Parameters e altere-a lá. Nossa peça salva reabriu no novo tamanho."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -237,8 +233,8 @@
       "t": "Como preparo uma peça para impressão?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "76d9340bbb17",
-      "t": "**A exportação inclui apenas os corpos selecionados.** O SolidCraft salva arquivos STL ou 3MF para o seu fatiador."
+      "h": "a527283027f3",
+      "t": "**Selecione todos os corpos que você quer imprimir.** O SolidCraft inclui apenas os corpos selecionados ao exportar um STL ou 3MF para seu fatiador."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -253,8 +249,8 @@
       "t": ". O EasyPrint envia a peça para um fatiador online e exige login no Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "b6ae0670715d",
-      "t": "Tanto o arquivo STL padrão quanto o mais fino gerados pela ferramenta de linha de comando para Mac do SolidCraft mediram 60 × 40 × 8 mm no PrusaSlicer. Os dois furos permaneceram abertos em todas as 40 camadas de cada arquivo. Em uma exportação 3MF separada feita no aplicativo web, o PrusaSlicer mostrou a mesma placa de 50 × 30 × 4 mm que criamos. Seu furo de 8 mm permaneceu aberto em todas as 20 camadas. Não imprimimos nenhuma das duas peças."
+      "h": "22970364ba8a",
+      "t": "Confira as dimensões e veja as camadas no fatiador antes de imprimir. No PrusaSlicer, nossos arquivos STL da linha de comando no Mac e um 3MF separado do app web mantiveram as dimensões corretas. Os furos ficaram abertos em todas as camadas. Não imprimimos nenhuma das peças."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -445,8 +441,8 @@
       "t": "Uma peça pode conter vários conjuntos de dimensões."
     },
     "rev:solidcraft:note:thickening": {
-      "h": "96418182c9c1",
-      "t": "Dê espessura a uma superfície para que ela possa ser fabricada."
+      "h": "f186c68b4579",
+      "t": "Adicione espessura para transformar uma superfície num sólido."
     },
     "rev:solidcraft:note:threads": {
       "h": "527c65046c91",

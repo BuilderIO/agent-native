@@ -220,7 +220,7 @@ export const immich: AppGuide = {
   ],
   notes: {
     "automatic-phone-backup":
-      "For automatic backup, use Google Photos or connect the Immich phone app to a standard Immich server. Your phone can’t reach the version Get installs.",
+      "For automatic backup, use Google Photos or connect the Immich phone app to a standard Immich server. Your phone can’t reach the version you install here.",
     timeline:
       "Use Immich’s timeline to jump to a month or year, or search Google Photos by date. A scan may show the date you scanned it.",
     "search-by-what-s-in-the-photo":

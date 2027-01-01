@@ -133,7 +133,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "**Check the margins at your chosen scale.** A large plan can run off the page. In our 1:50 PDF, a 13.6 m span was within 0.1 mm of the expected length. Measure again on paper.",
+      body: "**Check the margins at your chosen scale.** A large plan can run off the page. The scale was right in our PDF. Measure again on paper.",
       images: [
         {
           label: "QCAD, A3 print preview",

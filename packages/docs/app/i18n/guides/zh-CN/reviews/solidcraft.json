@@ -21,8 +21,8 @@
       "t": "从 SOLIDWORKS 切换到 SolidCraft 后，用起来会不会觉得熟悉？"
     },
     "rev:solidcraft:body": {
-      "h": "cc52b53715b5",
-      "t": "**查看零件的方式会让您感到熟悉。**您可以拖动来旋转模型，就像我们操作这块板时一样；但您需要学习在装配体中连接零件的另一种方式。"
+      "h": "48e4badac1df",
+      "t": "你可以拖动旋转零件。更大的调整在于**零件在装配体中如何一起运动**。"
     },
     "rev:solidcraft:result": {
       "h": "220142e8992c",
@@ -53,36 +53,36 @@
       "t": "SolidCraft 是一款免费、开源的 3D 设计应用，可用于制作打印零件。如果您需要编辑原生装配体或规划机加工，请选择 SOLIDWORKS。"
     },
     "rev:solidcraft:v.intro": {
-      "h": "702d71c94622",
-      "t": "STEP 文件能把 SOLIDWORKS 零件的形状带进 **SolidCraft**，却把原来的草图留在原地。"
+      "h": "6c88450392e7",
+      "t": "SolidCraft 可以免费设计零件。如果需要**修改你已经在 SOLIDWORKS 里做好的零件**，会发生什么？"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
       "t": "**请使用你自己的切片软件。** 将零件导出为 STL 或 3MF 文件。"
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "eb8427104310",
-      "t": "**从多个角度展示零件。**我们在单张图纸上放置了主视图和投影视图。发送前请检查尺寸线，部分存在重叠。"
+      "h": "ed7750baa768",
+      "t": "**在一张图纸上显示多个视图。** 我们把正面视图和投影视图放在了同一张纸上。发送前请检查尺寸线，因为有些线重叠了。"
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "1f1e187078dd",
-      "t": "**用户表示，他们会在 SolidCraft 自带的桌面应用中借助 AI 制作零件。** 其聊天功能支持 Claude Code 和 Codex。"
+      "h": "db82e622be8d",
+      "t": "**桌面 AI 聊天**支持 Claude Code 和 Codex。一位用户描述了用 Codex 把铅笔草图变成模型的过程。"
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "ef66e06c6763",
-      "t": "**你需要一份 STEP 副本。**SolidCraft 无法打开原生 SOLIDWORKS 零件，也没有记录对原生装配体的支持。"
+      "h": "f25b9a568501",
+      "t": "趁你还有 SOLIDWORKS 时，**拿一份 STEP 副本**。SolidCraft 的内置导入器打不开我们的原生零件。原生装配体支持没有文档说明。STEP 不会带走原始草图和配合关系。"
     },
     "rev:solidcraft:v.bad[1]": {
-      "h": "f866485e25ef",
-      "t": "**使用 AI 聊天或直接连接切片软件需要桌面应用。**在浏览器中，您可以导出文件，再交给切片软件处理。"
+      "h": "14f9b82e14a1",
+      "t": "AI 聊天或把零件直接发到切片软件，都需要 **SolidCraft 桌面应用**。在浏览器里，请改为导出一份文件给切片软件。"
     },
     "rev:solidcraft:v.bad[2]": {
       "h": "9bce0d6c6ce4",
       "t": "**铣削需要使用其他工具。**SOLIDWORKS 订阅版包含基础铣削功能，而 SolidCraft 将加工功能列在开发路线图中。"
     },
     "rev:solidcraft:perf": {
-      "h": "d3f5585b5882",
-      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
+      "h": "ff6604d105a1",
+      "t": "在 Windows 上，打开大模型、移动零件和导出这几项里，**SolidCraft 最快**。SOLIDWORKS 比 FreeCAD 更早打开模型并移动零件，但导出时 FreeCAD 快得多。这个模型用了许多同样的板，所以换其他设计结果可能不同。\n\nFreeCAD 在移动应用完成前就把薄板显示在新位置了。在一次练习运行中，之前的编辑让等待时间短了很多。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "3f871abb0a6f",
@@ -97,8 +97,8 @@
       "t": "在没有插件的情况下，Linux 上的 SolidCraft 0.73.0 打开了我们的 STEP 控制文件，但无法打开 10 个经验证的 .sldprt 零件文件。我们只检查了打开文件的情况。"
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "e885fd9264b6",
-      "t": "我们在 SolidCraft 0.62.0 中保存了剖视图。网格导出截图展示的是 0.69.1 中的选项。两张图片均来自网页应用。我们另行使用 SolidCraft 0.75.0 的 Mac 命令行工具导出了薄板。两份 STL 网格均闭合，体积误差低于 0.01%。我们在 PrusaSlicer 2.7.2 中打开每份文件，按每层 0.2 mm 切片。我们检查了全部 40 层的刀具路径，以及第 1、20 和 40 层的预览。在 Linux 上的 Chromium 中运行 SolidCraft 0.75.0 时，我们使用 Save As Mesh 并选择 Standard 质量将另一块薄板导出为 3MF。PrusaSlicer 2.7.2 按每层 0.2 mm 对其切片。我们检查了全部 20 层的刀具路径。我们没有测试桌面端导出窗口或与切片软件的直接连接。"
+      "h": "d02bb3503886",
+      "t": "我们在 SolidCraft 0.62.0 中保存了剖视图。网格导出的截图展示的是 0.69.1 中的选项。两张图片均来自网页应用。我们另行使用 SolidCraft 0.75.0 的 Mac 命令行工具导出了薄板。标准和最高质量的 STL 导出在 PrusaSlicer 中测得都是 60 × 40 × 8 mm。两个孔在全部 40 层中都保持畅通。两份 STL 网格都是闭合的，体积误差不到 0.01%。我们在 PrusaSlicer 2.7.2 中打开每个文件，以每层 0.2 mm 切片。我们检查了全部 40 层的刀具路径，以及第 1、20、40 层的预览。在 Linux 的 Chromium 中的 SolidCraft 0.75.0 里，我们把另一块薄板以标准质量通过 Save As Mesh 导出为 3MF。PrusaSlicer 2.7.2 以每层 0.2 mm 切片。PrusaSlicer 中测得薄板为 50 × 30 × 4 mm。我们检查了全部 20 层的刀具路径，8 mm 的孔全程保持畅通。我们没有测试桌面导出窗口或与切片软件的直接连接。"
     },
     "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
@@ -136,13 +136,9 @@
       "h": "7ef84dcd839c",
       "t": "使用预期"
     },
-    "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "603a7f9eceab",
-      "t": "10 个零件中 0 个能打开"
-    },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "f516a85473ce",
-      "t": "原生零件（.sldprt）打不开（10 个中有 0 个打开成功），而且 SolidCraft 没有记录对原生装配体（.sldasm）的支持。**你需要从 SOLIDWORKS 导出 STEP 副本**。"
+      "h": "f2de2d16703a",
+      "t": "**向 SOLIDWORKS 索要一份 STEP 副本。** SolidCraft 的内置导入器打不开我们的 .sldprt 文件，其文档中也没有原生装配体（.sldasm）。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -173,8 +169,8 @@
       "t": "我可以修改零件而不必重新绘制吗？"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "761594620edb",
-      "t": "**双击草图中的尺寸并输入新大小。**对于已拉伸的零件，打开 Parameters 并在其中修改尺寸。保存并重新打开后，新尺寸得以保留。"
+      "h": "e13c9591e8af",
+      "t": "**双击草图尺寸**并输入新大小。拉伸之后，打开 Parameters 并在那里更改。保存的零件重新打开时是新尺寸。"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -237,8 +233,8 @@
       "t": "如何准备要打印的零件？"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "76d9340bbb17",
-      "t": "**导出只包含选中的实体。** SolidCraft 会为你的切片软件保存 STL 或 3MF 文件。"
+      "h": "a527283027f3",
+      "t": "**选择所有要打印的实体。** SolidCraft 在为切片软件导出 STL 或 3MF 时，只包含选中的实体。"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -253,8 +249,8 @@
       "t": "。EasyPrint 会把零件上传到在线切片软件，并且需要登录 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "b6ae0670715d",
-      "t": "SolidCraft 的 Mac 命令行工具导出的标准和最精细两份 STL 文件在 PrusaSlicer 中测得均为 60 × 40 × 8 mm。每份文件中的两个孔在全部 40 层中都保持通畅。对于网页应用另行导出的 3MF，PrusaSlicer 显示出与我们制作一致的 50 × 30 × 4 mm 薄板。其 8 mm 的孔在全部 20 层中都保持通畅。我们没有打印这两件模型中的任何一件。"
+      "h": "22970364ba8a",
+      "t": "打印前在切片软件里检查尺寸，并逐层查看。在 PrusaSlicer 中，我们从 Mac 命令行得到的 STL 文件和另一份来自网页应用的 3MF 都保留了正确尺寸。孔在每一层都保持畅通。两个零件我们都没有打印。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -445,8 +441,8 @@
       "t": "一个零件可以包含多组尺寸。"
     },
     "rev:solidcraft:note:thickening": {
-      "h": "96418182c9c1",
-      "t": "为曲面指定厚度，使其可以制造。"
+      "h": "f186c68b4579",
+      "t": "添加厚度，就能把曲面变成实体。"
     },
     "rev:solidcraft:note:threads": {
       "h": "527c65046c91",

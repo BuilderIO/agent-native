@@ -131,7 +131,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**The built-in timer shows how much time you spent on each task.** On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
+            "**The built-in timer shows how much time you spent on each task.** It sits next to your estimate, so you can see how close you are. You also get a total for today.",
           ],
         },
         {

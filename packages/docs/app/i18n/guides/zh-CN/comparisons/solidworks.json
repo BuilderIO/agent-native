@@ -5,8 +5,8 @@
       "t": "供应商能打开您的零件，却仍**没有办法编辑塑造它的草图**。 交接时什么必须保留下来？"
     },
     "alt:solidworks:quickTake": {
-      "h": "9d56177a659d",
-      "t": "供应商需要编辑草图和配合关系时用 **SOLIDWORKS**。\n自己在浏览器里设计并 3D 打印零件，选 **SolidCraft**。\n涉及工程图和 CNC 加工规划时用 **FreeCAD**。"
+      "h": "70361f4e2514",
+      "t": "如果供应商需要编辑原始草图或装配配合，请保留 **SOLIDWORKS**。\n想在浏览器里为 3D 打印设计新零件，可以试试 **SolidCraft**。\n加工图纸和数控刀具路径请选择 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -29,8 +29,8 @@
       "t": "需要 Premium 方案。"
     },
     "alt:solidworks:orig.rev.intro": {
-      "h": "c015e3c2cde0",
-      "t": "对于使用兼容商业版本的供应商，SOLIDWORKS **会保留零件的草图树和装配配合关系**，不过它仅适用于 Windows 的桌面许可证价格不低。"
+      "h": "7acb055edd1a",
+      "t": "如果供应商需要**编辑原始草图**或更改装配配合，请发送原生文件。他们需要一个兼容的 SOLIDWORKS 商业版本。桌面应用运行在 Windows 上，商业许可价格不菲。"
     },
     "alt:solidworks:orig.rev.good[0]": {
       "h": "c460173903f7",
@@ -125,8 +125,8 @@
       "t": "**在一个设计中保留多种尺寸。** 双击草图尺寸即可进行修改。拉伸后，使用 Parameters 调整尺寸。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "ae291682959c",
-      "t": "**使用你自己的切片软件。** 在 PrusaSlicer 中，SolidCraft 的 Mac 命令行工具导出的两份 STL 文件都保持了薄板尺寸，两个孔在全部 40 层中都保持通畅。网页应用以 3MF 导出的另一块薄板上的单个孔在全部 20 层中也保持通畅。我们没有打印这两件模型中的任何一件。"
+      "h": "dbeb4a9ae00f",
+      "t": "**使用你自己的切片软件。** 在 PrusaSlicer 里，我们从 Mac 命令行导出的 STL 和从网页应用导出的另一份 3MF 都保留了正确尺寸。孔在每一层都保持畅通。两个零件我们都没有打印。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -137,8 +137,8 @@
       "t": "**您可以在 SolidCraft 自带的桌面应用中连接 AI 助手。**一位用户通过 MCP 使用 Codex，根据铅笔草图建模了一个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
-      "h": "0274c4ef3d8b",
-      "t": "**无法打开 SOLIDWORKS 原生零件。**您可以导入 STEP 形状，但草图和配合不会保留；导入的装配体也会保持刚性，直到您添加关节。"
+      "h": "a0f8aac45172",
+      "t": "**请索要一份 STEP 副本。** SolidCraft 的内置导入器打不开我们的原生 SOLIDWORKS 零件。STEP 只会带过来形状，不带草图或配合关系。请解锁导入的装配体，并在需要运动的地方添加关节。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[1]": {
       "h": "323e5b8a08eb",
@@ -245,8 +245,8 @@
       "t": "**包含装配体、螺纹和工程图。** 它能处理分解后的销钉视图、建模螺纹和工程图图纸，但我们的工程图仍需补上孔标注和凹槽深度。"
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "52bd435d8d22",
-      "t": "**原生 SOLIDWORKS 零件打不开。** 两款免费应用都能打开我们的 STEP 文件，但我们 10 个原生 .sldprt 零件没有一个能打开。"
+      "h": "d0beb7140315",
+      "t": "**切换前先索要 STEP。** FreeCAD 和 SolidCraft 都打开了我们的 STEP 文件。两个用内置导入器都打不开我们的原生 SOLIDWORKS 零件。"
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
       "h": "ac29eade3311",
@@ -325,8 +325,8 @@
       "t": "队友还能继续编辑我的 SOLIDWORKS 零件吗？"
     },
     "alt:solidworks:compat.body": {
-      "h": "e110a2c4bf1d",
-      "t": "**形状用 STEP，颜色重要时请发送图纸。** 在 FreeCAD 中对导入的 STEP 零件做边倒圆可能丢掉面颜色（有两个零件丢了）。\n\n我们尚未检查零件名称在 SOLIDWORKS 导出后是否保留。"
+      "h": "866c9699b08c",
+      "t": "**如果颜色重要，就发图纸。** 在 FreeCAD 里给边缘加圆角，可能会剥掉导入 STEP 零件的面颜色。\n\n我们尚未检查零件名称在 SOLIDWORKS 导出后是否保留。"
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -361,8 +361,8 @@
       "t": "您可以修改原始草图、更改零件之间的配合方式，并沿着设计历史逐步回退。"
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
-      "h": "d507ff1cc00a",
-      "t": "仅保留 STEP 形状；SLDPRT 0/10，仅能打开"
+      "h": "2c0f3e4917ec",
+      "t": "能打开 STEP，打不开 SLDPRT"
     },
     "alt:solidworks:compat.table.row[1].c[1]": {
       "h": "429bf55929d1",
@@ -373,16 +373,16 @@
       "t": "**导入的装配体默认是固定的。** 解锁零件，并在需要运动的位置添加关节。"
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
-      "h": "1a93d356aa60",
-      "t": "支持 STEP；SLDPRT 0/10，仅能打开"
+      "h": "2c0f3e4917ec",
+      "t": "能打开 STEP，打不开 SLDPRT"
     },
     "alt:solidworks:compat.table.row[2].c[1]": {
       "h": "7623f9aa891d",
       "t": "STEP 形状，没有草图"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "c221dd9e02a7",
-      "t": "在六种 CAD 和网格格式中，**20个文件里有17个保存后又在 FreeCAD 中重开仍保留形状**。IGES 文件可能导入为表面而不是可编辑实体。"
+      "h": "a3a0a614b6f3",
+      "t": "如果需要实体，请**检查 IGES 导入**。我们的零件进来时是曲面，保存后依然如此。大多数文件在 FreeCAD 中保留了形状，但我们尚未检查哪些内容能传回 SOLIDWORKS。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -417,8 +417,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "d3f5585b5882",
-      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
+      "h": "ff6604d105a1",
+      "t": "在 Windows 上，打开大模型、移动零件和导出这几项里，**SolidCraft 最快**。SOLIDWORKS 比 FreeCAD 更早打开模型并移动零件，但导出时 FreeCAD 快得多。这个模型用了许多同样的板，所以换其他设计结果可能不同。\n\nFreeCAD 在移动应用完成前就把薄板显示在新位置了。在一次练习运行中，之前的编辑让等待时间短了很多。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -441,8 +441,8 @@
       "t": "能否只修改一个尺寸就调整零件，而不用重新画孔？"
     },
     "orig:solidworks:st:resize-a-part.body": {
-      "h": "56e8f549eab2",
-      "t": "在 Linux 上使用 FreeCAD 可以，前提是将厚度关联到电子表格单元格。**在 14、16 和 22 mm 时，我们载体的凹槽和两个螺纹孔都保持在原位**，不过每种尺寸仍需编辑单元格引用。SolidCraft 的建模指南介绍了如何根据草图尺寸更新相关特征；我们还没有在这个零件上测试。"
+      "h": "73ec2a86033f",
+      "t": "可以，在 Linux 上的 FreeCAD 里。改变载体厚度时，**孔仍然留在原位**。把厚度链接到电子表格单元格，然后为每个尺寸更改单元格引用。型腔也留在了原位。SolidCraft 的指南说，草图尺寸可以更新依赖特征。我们还没有在这块零件上试过。"
     },
     "orig:solidworks:st:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -461,8 +461,8 @@
       "t": "FreeCAD 车间图纸还需要什么？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "176e5059e2c5",
-      "t": "**FreeCAD 的图纸模板标题栏里自带占位用的材料和公差数值。** 我们导出的 PDF 保留了全部四个视图和六个尺寸，但仍缺少孔标注和型腔深度。\n\nFreeCAD 还可以高亮显示两个选中零件在固定位置的重叠区域，图中用蓝色月牙形表示。我们没有测试全运动范围内的碰撞检测。"
+      "h": "ebcd897a4244",
+      "t": "把图纸发给加工厂之前，请**替换 FreeCAD 标题栏里的占位材料和公差**。我们的 PDF 保留了视图和尺寸，但仍需写明孔和型腔深度。\n\n蓝色月牙显示两个选中零件在一个位置上重叠的地方。我们没有检查整个运动范围内的碰撞。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -489,20 +489,20 @@
       "t": "**SolidCraft 涵盖了设计 3D 打印零件的基本功能。** FreeCAD 还可以帮助您规划铣削加工的切割路径。\n\n如果您需要编辑草图或装配配合，请保留原始 SOLIDWORKS 文件。STEP 副本不包含这些内容。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "639f3ef0a077",
-      "t": "**如果客户需要收回可编辑的装配体，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并将该更改传递到现有设计中。\n\n**如果要制作准备 3D 打印的新零件，可以试试 SolidCraft。** PrusaSlicer 让我们的 STL 文件中的两个孔保持通畅，也让网页应用导出的另一份 3MF 文件中的单个孔保持通畅。我们没有打印这两件模型中的任何一件。\n\n**如果你想在一款免费桌面应用中同时完成零件建模和加工规划，可以试试 FreeCAD。** 钣金功能需要单独安装 SheetMetal 插件和一项 Python 依赖。"
+      "h": "398f5d490b41",
+      "t": "如果客户需要修改你的原始草图或装配配合，请保留 **SOLIDWORKS**。STEP 副本两者都不会带走。\n\n准备 3D 打印的新零件，可以试试 **SolidCraft**。我们的 STL 和网页版 3MF 导出的孔在 PrusaSlicer 中保持畅通。两个零件我们都没有打印。\n\n想在一个免费桌面应用里建模并规划切削，请选 **FreeCAD**。钣金需要单独的 SheetMetal 附加组件和一个 Python 依赖。"
     },
     "cmp:solidworks:method": {
-      "h": "1e732ff10309",
-      "t": "我们比较了 21 项功能。每项计 1 分，部分支持计半分。源代码访问计入“自定义”。SOLIDWORKS Design Standard 的信息参考了开发者文档，我们没有实际运行。由于无法在 SOLIDWORKS 中尝试将草图转换为实体，因此该项没有列入功能表。\n\n在 Mac 上，我们尝试在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中用 Codex 构建零件。聊天能看到设计，但没有修改设计的工具。各版本之间的差异参考了 SolidCraft 的 0.69.1 版文档。\n\n在 Mac 上，我们在由 Agent-Native 安装的 SolidCraft 0.62.0（网页版）中双击草图尺寸并将其修改为 80 mm。我们使用光标放置了主视图和投影视图。拉伸后，我们在 Parameters 中将尺寸从 80 mm 改为 60 mm，保存零件并重新打开。尺寸仍显示为 60 mm。我们使用了 SolidCraft 的命令进行装配关节连接、重叠检查、零件尺寸、阵列、镜像、放样、扫掠、展平图样、曲面加厚以及 OBJ、3MF 和 IGES 导出。我们在应用中打开了这些结果。\n\n在 Linux 上进行复测时，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都无法打开已验证的 10 个 SLDPRT 零件。两者都能打开 STEP 对照文件。我们只测试了打开功能，使用内置导入器，未安装插件。\n\nFreeCAD 在 Mac 上显示了机械手各零件的名称。两个丢失颜色的 STEP 零件是在 Linux 上编辑的。\n\nAI 智能体在 Linux（Debian 13）上操作 FreeCAD 26.3.0 自带的窗口，九项检查成功。它创建并调整了支架尺寸、建模螺纹、移动并分开销钉、检查零件重叠、制作工程图、更改厚度、模拟切削并进行应力分析。网格警告限制了分析结果的参考价值。SheetMetal 只获得部分分数，因为插件和一个依赖项都需要手动安装。打开 SOLIDWORKS 零件时失败。\n\nLinux 版 FreeCAD 中的脚本编辑了文件、保存了 FCStd 副本，并在 FreeCAD 中重新打开。脚本也读取了导出的 STEP 文件。**20 个文件中有 17 个通过几何检查。** 智能体随后在应用自带的窗口中复测了部分文件，并在 FreeCAD 中重新打开 FCStd 副本。**12 个中有 11 个通过。** 一个导入的电机包含无效组件，两个原生 FreeCAD 文件在脚本编辑后无法重建。智能体在窗口中复测时，电机支架也失败了。另一个文件在迁移过程中、编辑之前就失败了。文件集包括 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查仅涉及曲面。对于 STL 和 3MF，智能体在窗口中移动网格，并用脚本检查其几何形状。这些检查覆盖了 FreeCAD 功能表中的 14 项。另外，在 Mac 版 FreeCAD 26.3.0 中，一个宏将一个红色方块和一个蓝色圆柱导出为 GLB 文件。两者在预览（Preview）中都保留了颜色。我们没有测试纹理。对于 FreeCAD，OBJ 导入、AI、渲染、放样、扫掠和曲面加厚则参考了文档。\n\nSOLIDWORKS 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。我们直接在 FreeCAD 中检查了 FreeCAD 保存的副本。这些检查无法说明 SOLIDWORKS 是否会保留这些编辑内容。\n\n我们统计的 Linux 应用商店 FreeCAD 评价大多是正面的。Hacker News 评论大多是负面的。最后更新于 2026 年 12 月。"
+      "h": "082e7f343b1f",
+      "t": "我们比较了 21 项功能。每项计 1 分，部分支持计半分。源码访问计入自定义。SOLIDWORKS Design Standard 参考了开发者的文档，我们没有实际运行它。由于无法在 SOLIDWORKS 中尝试把草图转成实体，该功能未列入功能表。\n\n在 Mac 上，我们尝试在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中用 Codex 建零件。聊天能看到设计，但没有工具可以修改。我们用 SolidCraft 0.69.1 的文档来了解不同版本之间的差异。\n\n在 Mac 的 SolidCraft 0.62.0（Agent-Native 安装的网页版）里，我们双击一个草图尺寸，把它改成 80 mm。用指针放置了正面视图和投影视图。拉伸后，我们在 Parameters 里把 80 改成 60 mm，保存零件并重新打开。尺寸仍显示为 60 mm。我们用 SolidCraft 的命令做了装配关节、重叠检查、零件尺寸、图案、镜像、放样、扫掠、平面展开、表面加厚，以及 OBJ、3MF 和 IGES 导出。我们在应用里打开了结果。\n\n在 Linux 的复查中，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都没能打开 10 个已验证的 SLDPRT 零件。两个都能打开 STEP 对照文件。我们只测试了用内置导入器打开，没有使用插件。\n\nFreeCAD 在 Mac 上显示了机械手零件的名称。在 Linux 上，我们通过切换电子表格引用把载体厚度改为 14、16 和 22 mm，型腔和两个螺纹孔都留在了原位。图纸 PDF 保留了全部四个视图和六个尺寸。丢失颜色的两个 STEP 零件是在 Linux 上编辑的。\n\n一个 AI 智能体在 Linux（Debian 13）的 FreeCAD 26.3.0 自有窗口中工作，九项检查都成功了。它构建并调整了载体大小、建模了一个螺纹、移动并分离了销钉、检查了一次重叠、制作了一张图纸、切换了厚度、模拟了切削，并运行了应力分析。网格警告限制了分析能告诉我们的内容。SheetMetal 只得到部分分数，因为附加组件和依赖需要手动安装。打开 SOLIDWORKS 零件失败了。\n\nLinux 的 FreeCAD 内部脚本编辑了文件，保存了 FCStd 副本，并在 FreeCAD 中重新打开，也读回了导出的 STEP 文件。**20 个文件中 17 个通过了几何检查。** 智能体在应用自有窗口中重复了其中一部分，在 FreeCAD 中重新打开 FCStd 副本。**12 个里有 11 个通过。** 一个导入的电机带有无效组件，两个原生 FreeCAD 文件在脚本编辑后重建失败。电机支架在窗口中重复时也失败了。另一个文件在编辑前的迁移阶段就失败了。集合包含 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查只涉及曲面。对于 STL 和 3MF，智能体在窗口中移动了网格，并用脚本检查其几何。这些检查覆盖了 14 行 FreeCAD 功能。另有一个 Mac 上 FreeCAD 26.3.0 的宏把一个红盒子和一个蓝圆柱体导出为 GLB 文件。两者在预览中都保留了颜色。我们没有测试纹理。对 FreeCAD 的 OBJ 导入、AI、渲染、放样、扫掠和表面加厚，我们参考了文档。\n\n打印检查方面，PrusaSlicer 2.7.2 以每层 0.2 mm 切片了从 SolidCraft 0.75.0 的 Mac 命令行工具导出的标准和最高质量 STL，以及一份来自 Linux 网页应用的单独 3MF。每一份 STL 的两个孔在全部 40 层都保持畅通，3MF 的单个孔在全部 20 层保持畅通。两个零件我们都没有打印。\n\nSOLIDWORKS 是其自身格式的参照，所以它的兼容性标为原生。总体等级里不含它。我们在 FreeCAD 本身里检查了 FreeCAD 保存的副本。那些检查无法说明 SOLIDWORKS 是否会保留这些编辑。\n\n我们统计的 Linux 应用商店 FreeCAD 评论大多是积极的。Hacker News 的评论大多是消极的。最后更新于 2026 年 12 月。"
     },
     "cmp:solidworks:row:constrained-sketches.note": {
       "h": "daf803ccb8f3",
       "t": "在 SolidCraft 中，双击草图尺寸即可进行修改。拉伸后，在 Parameters 中修改的尺寸在重新打开后得以保留。在 Linux 版 FreeCAD 中，更改草图宽度后，零件随之重建。"
     },
     "cmp:solidworks:row:solidworks-files.note": {
-      "h": "b6b69d7fb67a",
-      "t": "两款应用都打不开我们的原生零件文件。SolidCraft 也不支持 SLDASM 装配体，我们没有在 FreeCAD 中尝试打开它们。请索要 STEP 文件。"
+      "h": "b9c1dd5efc86",
+      "t": "请索要 STEP。两个内置导入器都打不开我们的 SLDPRT 零件。SolidCraft 不处理 SLDASM 装配体，我们也没有在 FreeCAD 中测试它们。"
     },
     "cmp:solidworks:row:assembly-motion.note": {
       "h": "6227633eb395",
@@ -665,8 +665,8 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "d3f5585b5882",
-      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
+      "h": "ff6604d105a1",
+      "t": "在 Windows 上，打开大模型、移动零件和导出这几项里，**SolidCraft 最快**。SOLIDWORKS 比 FreeCAD 更早打开模型并移动零件，但导出时 FreeCAD 快得多。这个模型用了许多同样的板，所以换其他设计结果可能不同。\n\nFreeCAD 在移动应用完成前就把薄板显示在新位置了。在一次练习运行中，之前的编辑让等待时间短了很多。"
     },
     "cmp:solidworks:trial.method": {
       "h": "16561aadc4d0",
@@ -777,8 +777,8 @@
       "t": "SOLIDWORKS 自带基础的单零件应力检查。SolidCraft 的命令列表中没有应力分析。"
     },
     "cmp:solidworks:row:hole-tables.note": {
-      "h": "ed34dcc7d575",
-      "t": "FreeCAD 需要插件。我们通过脚本运行了 HoleTool 的定位器。位置和直径均正确，但它将普通孔标记为螺纹孔，给出了一个孔的错误深度，且图纸上没有孔标签。"
+      "h": "98c0b071ef35",
+      "t": "把图纸发给加工厂之前，请把孔表和模型核对一遍。FreeCAD 需要一个附加组件。我们从脚本运行 HoleTool 的定位器时，位置和直径都对，但它把普通孔标记成了螺纹孔，给出了一个孔的错误深度，还在图纸上漏掉了孔标签。"
     },
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
@@ -793,8 +793,8 @@
       "t": "Mac 上的 SolidCraft 和 FreeCAD"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "9aef2f7eb590",
-      "t": "**在 Mac 上，SolidCraft 重建零件和打开工程图都比 FreeCAD 快。** 两者完整打开装配体都用了六秒多。SolidCraft 的模型约一秒就显示在屏幕上，远早于它的“Opened”消息停止变化。SOLIDWORKS 未参加这项测试。"
+      "h": "73964cc31fab",
+      "t": "在 Mac 上，SolidCraft 桌面应用在**不到 FreeCAD 一半的时间里**打开了图纸。它重建零件也更快。两个应用打开装配体花的时间差不多，不过 SolidCraft 更早就显示出了模型。我们在这里没有测试 SOLIDWORKS 或 SolidCraft 网页应用。"
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",

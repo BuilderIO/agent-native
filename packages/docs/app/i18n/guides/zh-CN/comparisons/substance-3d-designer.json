@@ -5,8 +5,8 @@
       "t": "下一位美术师需要**继续调整材质参数**，还是只需直接使用成品贴图？"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "27eb9eed9d3c",
-      "t": "需要在 Painter 中使用 SBSAR 滑块时保留 **Substance 3D Designer**。\n想要熟悉的操作界面和图片导出选 **MaterialCraft**。\n制作游戏材质试试 **Material Maker**。"
+      "h": "05017e4f6137",
+      "t": "如果艺术家需要在 Painter 里用你的滑块，请保留 **Substance 3D Designer**。\n想要熟悉的控件和成品图像，可以试试 **MaterialCraft**。请妥善保留原始 SBS 文件，因为编辑可能会消失。\n新的游戏材质请选择 **Material Maker**。它打不开 Designer 项目。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -33,16 +33,16 @@
       "t": "Substance 3D Designer 通过连接模块构建材质，而不是依靠笔刷笔触，因此**修改靠前的步骤会更新后续所有内容**。复杂的节点图需要仔细整理，才能保持清晰易读。"
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
-      "h": "3eeadb1421af",
-      "t": "**你做的任何东西都不是最终的。** 一周后改纹样尺寸，上面加的磨损还会留着。"
+      "h": "2357b5d12dac",
+      "t": "**之后再改图案。** 你可以不重做上面加的磨损细节，就能调整它的大小。"
     },
     "alt:substance-3d-designer:orig.rev.good[1]": {
       "h": "228b323969d3",
       "t": "**你的材质在 Painter 里保留控制。** 用你材质涂装的人仍能移动你选择分享的那些滑杆。"
     },
     "alt:substance-3d-designer:orig.rev.bad[0]": {
-      "h": "5a3035947bd0",
-      "t": "**大材质要下功夫。** 一位艺术家说复杂的材质做起来要花很多力气。从一开始就给你的块命名并分组。"
+      "h": "f2e490e6d689",
+      "t": "**给节点块命名并分组**，边做边整理。复杂的材质做起来费时，也很容易弄丢连接关系。"
     },
     "alt:substance-3d-designer:orig.rev.bad[1]": {
       "h": "8886fef55514",
@@ -89,8 +89,8 @@
       "t": "**你能从现成图案和噪声开始，不用自己做。** 它的库把它们列在你的块旁边，预览平图和模型上的结果。它能导出到 Unity、Unreal 和 Godot，也能把你的材质画到 3D 模型上。"
     },
     "alt:substance-3d-designer:app:material-maker.bad": {
-      "h": "5b4e83a3527a",
-      "t": "**你的 Designer 材质得从头再来。** 它的文档没有把 Designer 的文件列为能打开的文件。对 Blender，它的手册说会导出图片，要你自己连接。"
+      "h": "f5a5bc25cd97",
+      "t": "**做好重建 Designer 材质的准备。** Material Maker 只能打开它自己的项目格式。若要用于 Blender，请导出图像并自己连接。"
     },
     "alt:substance-3d-designer:app:material-maker.slides[0].alt": {
       "h": "53bfcb5bc307",
@@ -189,8 +189,8 @@
       "t": "即使 Designer 项目能在 MaterialCraft 中打开，返回时也可能丢失你的编辑并丢失节点连接。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "5ee48c1623d9",
-      "t": "**您的操作习惯可以沿用。**MaterialCraft 描述了相同的工作流程：按空格键搜索模块，将其连接起来，然后在右侧面板中调整。"
+      "h": "e758a21bab7c",
+      "t": "**快速找到节点块。** 按空格键搜索节点块，连接它，然后在右侧面板里调整。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
       "h": "583646539698",
@@ -221,8 +221,8 @@
       "t": "MaterialCraft 里亮粉色块是我弄错了吗？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "a60def8ce0fe",
-      "t": "**不可以，这表示该块命中了内置上限。** 一位用户报告，Dirt 4 在 512 像素时能工作，在 1024 像素时失败，因此降低尺寸或更换噪声可以避开这个错误。"
+      "h": "7e9b12c2574d",
+      "t": "**大概不是。** 你可能碰到了内置限制。一位用户报告 Dirt 4 在 512 像素时可用，在 1024 时失败。请试试降低分辨率或换一种噪点。较小的尺寸并不总是能解决。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",
@@ -257,16 +257,16 @@
       "t": "我能带走我的 Designer 项目吗？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "7bd6f33e0d15",
-      "t": "**MaterialCraft 可以提高已保存纹理的分辨率。** 我们的两份副本回到 Designer 后细节更丰富，因为 MaterialCraft 以 1024 像素保存，而原稿没有设定尺寸（Designer 默认 256 像素）。"
+      "h": "372d00a0fed4",
+      "t": "如果材质在 Designer 里看起来不一样，请**检查它的分辨率**。当原始项目把尺寸留空时，MaterialCraft 保存的尺寸比 Designer 的默认尺寸更大。我们的石头和锈迹回来时细节更细了。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe 关于 SBSAR 文件"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "26ab3c2b2e6f",
-      "t": "**12 个 Designer 项目中只有 4 个从 MaterialCraft 返回时看起来正确。** 五个丢失了编辑和节点连接，Material Maker 则无法打开 SBS 文件。"
+      "h": "f6e76e6685f4",
+      "t": "**保留你的原始 SBS 文件。** MaterialCraft 打开了我们试过的每个项目，但近一半在回到 Designer 后丢失了编辑内容和节点块连接。Material Maker 打不开 SBS 文件。"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -301,8 +301,8 @@
       "t": "12个中保留了编辑的为7个"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "52e9fd401e28",
-      "t": "12个项目全部打开，其中7个带着编辑完好地返回 Designer（其中4个与原版外观一致）。其余5个**丢失了编辑和各区块之间的连接**。"
+      "h": "ae9124c64589",
+      "t": "丢失编辑内容和节点块连接的那些文件，都是用同一批节点块做出的金属材质。即使编辑保留了下来，在 Designer 里外观也可能不同。"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "e475e3e16be5",
-      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
+      "h": "c2dad194a97a",
+      "t": "**Material Maker 在这个材质上显示编辑最快**，但导出花的时间最长。Designer 最先完成导出，其次是 MaterialCraft。Material Maker 也最先打开，不过它只画了 3D 预览，别的则连平面图也一起画了。\n\nDesigner 旁边的 D 指的是 MaterialCraft 的 Mac 应用。你在这里安装的是更慢的网页版，与 Material Maker 相比也是 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "57ca47ea60a2",
@@ -353,8 +353,8 @@
       "t": "MaterialCraft 有大多数日常所需的工具和一个大型资源库。**Designer 的 SBSAR 文件可以将滑块设置带到其他应用中。**Material Maker 也有大多数制作工具，但它列出的项目类型中没有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "58fb405db16d",
-      "t": "**如果其他人通过 SBSAR 文件在 Painter 中调整你的材质**，或者你依赖 Designer 的素材库，请继续使用 Substance 3D Designer。\n\n**如果你为游戏制作材质**（Unity、Unreal 或 Godot），且没有 Designer 项目需要迁移，可以看看 Material Maker。它曾崩溃一次，第二次重试才正常工作。\n\n**如果你想在类似 Designer 的界面布局中制作材质**，且只需要最终图片，可以试试 MaterialCraft。"
+      "h": "8aea6ed42b94",
+      "t": "如果艺术家依赖它的库，或需要把可调整的 SBSAR 材质发到 Painter，请保留 **Substance 3D Designer**。\n\nUnity、Unreal 或 Godot 中的新游戏材质请选择 **Material Maker**。已有的 Designer 项目需要重建。我们在 Linux 上重新连接一个颜色控件时它崩溃过一次，再试一次就好了。\n\n如果你喜欢 Designer 的布局，只需要成品纹理，可以试试 **MaterialCraft**。在确定之前，请确认图案能在你的最终尺寸下渲染。"
     },
     "cmp:substance-3d-designer:method": {
       "h": "154ccd0e1a25",
@@ -369,12 +369,12 @@
       "t": "三款都在工作时把材质显示在模型上。在 Linux 上重新打开一个 Material Maker 项目时，模型变粉了，平图还对。我们不知道为什么。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "0fb8a6b9cf73",
-      "t": "全部 12 个 Designer 项目都能在 MaterialCraft 中打开，7 个回到 Designer 时编辑完好，4 个与原稿外观一致（五个丢失了编辑和节点连接）。MaterialCraft 开发方并不保证每一处修改都能传回。SBS 不是 Material Maker 列出的项目类型之一。"
+      "h": "85ca1c074564",
+      "t": "MaterialCraft 打开了我们试过的每个 SBS 项目，但近一半在回到 Designer 后丢失了编辑内容和节点块连接。开发者并不保证每次更改都能完整保留。Material Maker 只能打开它自己的项目格式。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
-      "h": "eea2da0ace02",
-      "t": "MaterialCraft 有一个大型资源库。它的 180 个图案、噪波和成品材质中，有 163 个在 Mac 上以 1024 像素顺利渲染，另有 17 个失败。我们在 Linux 上修改了 Material Maker 中的砖块图案。"
+      "h": "47900631694a",
+      "t": "请按最终分辨率试试 MaterialCraft 的库图案。大多数在 Mac 上都能渲染，但有些失败了。在 Linux 的 Material Maker 里，我们可以自定义内置的砖块图案。"
     },
     "cmp:substance-3d-designer:row:image-export.note": {
       "h": "d4fa60aa6745",
@@ -393,8 +393,8 @@
       "t": "Designer 和 MaterialCraft 除非你先把 SVG 的文字转成形状，否则都会漏掉它。Designer 还不支持渐变，MaterialCraft 会漏掉已链接图片。在 Linux 上，Material Maker 保留了我们图片的三角和渐变，却丢了文字。"
     },
     "cmp:substance-3d-designer:row:adjust-in-painter.note": {
-      "h": "8e231ab4fbe5",
-      "t": "Designer 的滑杆在 Substance 3D Painter 里能用。MaterialCraft 的在两个应用都装好时能在 TextureCraft 桌面应用里用，但 TextureCraft 浏览器版只显示它们。在 Material Maker 里重新连接颜色控制后，砖从黄变蓝了。它在 Linux 上崩了一次，重跑后能用了。我们还没把一个可调整材质从 Material Maker 搬到另一个应用。"
+      "h": "528d8bd807b4",
+      "t": "Designer 的滑块在 Painter 中可用。要在 TextureCraft 中调整链接的材质，请在同一台电脑上安装 MaterialCraft 和 TextureCraft。TextureCraft 网页版只显示控件。我们在 Linux 上崩溃并重试后，能在 Material Maker 里改砖块颜色。我们尚未核实那些控件在其他应用中是否可用。"
     },
     "cmp:substance-3d-designer:row:blur.note": {
       "h": "ff022012d450",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "e475e3e16be5",
-      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
+      "h": "c2dad194a97a",
+      "t": "**Material Maker 在这个材质上显示编辑最快**，但导出花的时间最长。Designer 最先完成导出，其次是 MaterialCraft。Material Maker 也最先打开，不过它只画了 3D 预览，别的则连平面图也一起画了。\n\nDesigner 旁边的 D 指的是 MaterialCraft 的 Mac 应用。你在这里安装的是更慢的网页版，与 Material Maker 相比也是 D。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "a9ea93d03b0f",
@@ -469,8 +469,8 @@
       "t": "别人能调整我做的材质吗？"
     },
     "cmp:substance-3d-designer:qa[0][1]": {
-      "h": "9d1dd9eece2d",
-      "t": "**如果你的团队使用 SBSAR 文件，请继续使用 Designer。**它可以发布一个只包含你选择的控件的文件。\n\nMaterial Maker 会导出成品图像（以及实时着色器，但在 Godot 和 Unity 中其滑块会变成固定值）；MaterialCraft 的格式只有在同时安装 TextureCraft 和 MaterialCraft 桌面应用时才能保留可用滑块。"
+      "h": "99970cd71dbf",
+      "t": "如果你的团队需要 SBSAR 文件，请保留 **Designer**。下一位艺术家能调整哪些控件，由你来选。\n\n队友能在浏览器中编辑 MaterialCraft 项目。要在 TextureCraft 中调整链接的材质，他们需要在同一台电脑上安装两个桌面应用。\n\nMaterial Maker 导出成品图像和实时着色器。在 Godot 和 Unity 中，着色器滑块保持导出时的值，所以你在那里无法调整。"
     },
     "cmp:substance-3d-designer:qa[0][2]": {
       "h": "2606bd6df946",
@@ -481,8 +481,8 @@
       "t": "哪款免费应用最接近 Designer？"
     },
     "cmp:substance-3d-designer:qa[1][1]": {
-      "h": "81e62bd23477",
-      "t": "**MaterialCraft 看起来最接近 Designer，也列出了 SBS 导入功能；Material Maker 则采用相同的节点方式，而且已有更长的发展历史。**"
+      "h": "b48d6c75d7e0",
+      "t": "**MaterialCraft** 最像 Designer。请用 SBS 项目的副本来试，因为回到 Designer 时编辑可能会消失。Material Maker 也用连接的节点块，历史也更长，但你得重建材质。"
     },
     "cmp:substance-3d-designer:qa[1][2]": {
       "h": "180621b9b135",
@@ -493,8 +493,8 @@
       "t": "我能在免费应用里编辑 SBSAR 吗？"
     },
     "cmp:substance-3d-designer:qa[2][1]": {
-      "h": "7e57600596b9",
-      "t": "**不行。如果你需要修改图案本身，请索要原始 SBS 项目**；SBSAR 只会提供作者选择公开的控件。"
+      "h": "2161f1e3a9d9",
+      "t": "不可以。SBSAR 不包含编辑所需的节点块。如果你需要改图案，请**索要 SBS 项目**。SBSAR 只暴露作者选择的那些控件。"
     },
     "cmp:substance-3d-designer:qa[2][2]": {
       "h": "681317bd2c7b",
@@ -585,8 +585,8 @@
       "t": "Material Maker 1.8 正在构建一种木材质，中间连接着 Warp 和 Blend 模块块，左侧是模块库，右下角的 3D 预览中圆角立方体上显示着木纹"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "092361d5983d",
-      "t": "**在全部四项任务中，Material Maker 都比 MaterialCraft 网页版快**，在修改 Levels 数值或混合模式时快得多。\n\n这里不包括 Substance 3D Designer，换用其他节点图，结果可能不同。"
+      "h": "e7a7f2d33575",
+      "t": "**Material Maker 更早更新了预览。** 在这个材质上，不到一秒你就能看到 Levels 或混合的变化。MaterialCraft 网页版每次都要几秒。Material Maker 打开和导出材质也更快。\n\n我们在这次测试中没有给 Designer 计时。别的材质结果可能不同。"
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "57ca47ea60a2",

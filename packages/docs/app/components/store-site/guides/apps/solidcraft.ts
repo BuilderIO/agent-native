@@ -277,7 +277,7 @@ export const solidcraft: AppGuide = {
     "iges-files": "SolidCraft reopened the IGES file it exported.",
     "mesh-import": "Both bring in mesh models as a starting point.",
     "3mf-printing":
-      "In PrusaSlicer, the plate we exported from SolidCraft’s web app as 3MF kept its dimensions and the hole stayed open through every layer.",
+      "Our plate kept its size in PrusaSlicer, and the hole stayed open all the way through.",
   },
   questions: [
     [

@@ -21,8 +21,8 @@
       "t": "SolidCraft vous semblera familier après SOLIDWORKS ?"
     },
     "rev:solidcraft:body": {
-      "h": "cc52b53715b5",
-      "t": "**La manipulation d’une pièce vous semblera familière.** Vous pouvez faire glisser pour faire pivoter le modèle, comme nous l’avons fait avec cette plaque, mais vous devrez apprendre une autre façon de relier les pièces dans un assemblage."
+      "h": "48e4badac1df",
+      "t": "Vous pouvez faire glisser pour faire pivoter une pièce. Le changement le plus important concerne **la façon dont les pièces bougent ensemble** dans un assemblage."
     },
     "rev:solidcraft:result": {
       "h": "220142e8992c",
@@ -53,36 +53,36 @@
       "t": "SolidCraft est une application gratuite et open source de conception 3D pour créer des pièces à imprimer. Choisissez SOLIDWORKS si vous devez modifier des assemblages natifs ou planifier l’usinage."
     },
     "rev:solidcraft:v.intro": {
-      "h": "702d71c94622",
-      "t": "Un fichier STEP apporte la forme d'une pièce SOLIDWORKS dans **SolidCraft** mais laisse les esquisses d'origine derrière."
+      "h": "6c88450392e7",
+      "t": "SolidCraft vous permet de concevoir des pièces gratuitement. Que se passe-t-il quand vous devez **réviser une pièce** déjà créée dans SOLIDWORKS ?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
       "t": "**Utilisez votre propre trancheur.** Exportez votre pièce au format STL ou 3MF."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "eb8427104310",
-      "t": "**Présentez une pièce sous plusieurs angles.** Nous avons placé des vues de face et projetées sur une seule feuille. Vérifiez les lignes de cote avant de l’envoyer. Certaines se chevauchaient."
+      "h": "ed7750baa768",
+      "t": "**Affichez plusieurs vues** sur un même dessin. Nous avons placé des vues de face et projetée sur la même feuille. Vérifiez les lignes de cote avant de l’envoyer, car certaines des nôtres se chevauchaient."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "1f1e187078dd",
-      "t": "**Des utilisateurs disent créer des pièces avec l’IA dans l’application de bureau de SolidCraft.** Sa discussion prend en charge Claude Code et Codex."
+      "h": "db82e622be8d",
+      "t": "Le **chat IA sur bureau** prend en charge Claude Code et Codex. Un utilisateur a décrit comment il a transformé un croquis au crayon en modèle avec Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "ef66e06c6763",
-      "t": "**Vous aurez besoin d'une copie STEP.** SolidCraft n'a pas pu ouvrir les pièces SOLIDWORKS natives, et ne prend en charge, d'après sa documentation, aucun assemblage natif non plus."
+      "h": "f25b9a568501",
+      "t": "**Obtenez une copie STEP** tant que vous avez encore SOLIDWORKS. L’importateur intégré de SolidCraft n’a pas pu ouvrir nos pièces natives. La prise en charge des assemblages natifs n’est pas documentée. STEP laisse derrière les esquisses et contraintes d’origine."
     },
     "rev:solidcraft:v.bad[1]": {
-      "h": "f866485e25ef",
-      "t": "**Vous aurez besoin de l’application de bureau pour utiliser le chat IA ou vous connecter directement à votre logiciel de tranchage.** Dans un navigateur, exportez plutôt un fichier pour votre logiciel de tranchage."
+      "h": "14f9b82e14a1",
+      "t": "Il vous faut **l’application de bureau de SolidCraft** pour le chat IA ou pour envoyer directement une pièce à votre trancheur. Dans un navigateur, exportez plutôt un fichier pour votre trancheur."
     },
     "rev:solidcraft:v.bad[2]": {
       "h": "9bce0d6c6ce4",
       "t": "**Il vous faudra un autre outil pour le fraisage.** SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement, tandis que SolidCraft indique que l’usinage figure sur sa feuille de route."
     },
     "rev:solidcraft:perf": {
-      "h": "d3f5585b5882",
-      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
+      "h": "ff6604d105a1",
+      "t": "Sous Windows, **SolidCraft a été le plus rapide** pour ouvrir un grand modèle, déplacer une pièce et l’exporter. SOLIDWORKS a ouvert le modèle et déplacé une pièce plus tôt que FreeCAD, mais FreeCAD l’a exporté beaucoup plus tôt. Le modèle comportait de nombreuses plaques identiques, d’autres modèles peuvent donc donner d’autres résultats.\n\nFreeCAD a affiché la plaque à sa nouvelle position avant d’avoir terminé d’appliquer le déplacement. Lors d’un essai d’entraînement, l’attente était beaucoup plus courte après des modifications antérieures."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "3f871abb0a6f",
@@ -97,8 +97,8 @@
       "t": "Sans plugins, SolidCraft 0.73.0 sous Linux a ouvert notre fichier de contrôle STEP, mais aucune des 10 pièces .sldprt vérifiées. Nous avons uniquement testé l’ouverture."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "e885fd9264b6",
-      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image d’export de maillage montre les choix disponibles dans la 0.69.1. Les deux images proviennent de l’application web. Nous avons exporté la plaque séparément avec l’outil en ligne de commande Mac de SolidCraft 0.75.0. Les deux maillages STL étaient fermés, avec moins de 0,01 % d’erreur de volume. Nous avons ouvert chaque fichier dans PrusaSlicer 2.7.2 et l’avons tranché à 0,2 mm par couche. Nous avons vérifié les parcours d’outil pour les 40 couches et les aperçus des couches 1, 20 et 40. Dans SolidCraft 0.75.0 dans Chromium sur Linux, nous avons exporté une autre plaque en 3MF via Save As Mesh en qualité Standard. PrusaSlicer 2.7.2 l’a tranchée à 0,2 mm par couche. Nous avons vérifié les parcours d’outil pour les 20 couches. Nous n’avons pas testé la fenêtre d’export sur ordinateur ni la connexion directe à un trancheur."
+      "h": "d02bb3503886",
+      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image d’export de maillage montre les choix de la 0.69.1. Les deux images proviennent de l’application web. Nous avons exporté la plaque séparément avec l’outil en ligne de commande Mac de SolidCraft 0.75.0. Les exports STL standard et les plus fins mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts dans les 40 couches. Les deux maillages STL étaient fermés, avec moins de 0,01 % d’erreur de volume. Nous avons ouvert chaque fichier dans PrusaSlicer 2.7.2 et l’avons tranché à 0,2 mm par couche. Nous avons vérifié les parcours d’outil des 40 couches et les aperçus des couches 1, 20 et 40. Dans SolidCraft 0.75.0 dans Chromium sur Linux, nous avons exporté une autre plaque en 3MF via Save As Mesh en qualité Standard. PrusaSlicer 2.7.2 l’a tranchée à 0,2 mm par couche. La plaque mesurait 50 × 30 × 4 mm dans PrusaSlicer. Nous avons vérifié les parcours des 20 couches et le trou de 8 mm est resté ouvert partout. Nous n’avons pas testé la fenêtre d’export bureau ni la connexion directe à un trancheur."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
@@ -136,13 +136,9 @@
       "h": "7ef84dcd839c",
       "t": "À quoi s’attendre"
     },
-    "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "603a7f9eceab",
-      "t": "0 pièce sur 10 ouverte"
-    },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "f516a85473ce",
-      "t": "Les pièces natives (.sldprt) ne se sont pas ouvertes (0 sur 10), et SolidCraft ne documente aucune prise en charge des assemblages natifs (.sldasm). **Vous avez besoin d'une copie STEP** depuis SOLIDWORKS à la place."
+      "h": "f2de2d16703a",
+      "t": "**Demandez une copie STEP** à SOLIDWORKS. L’importateur intégré de SolidCraft n’a pas pu ouvrir nos fichiers .sldprt, et sa documentation ne mentionne pas les assemblages natifs (.sldasm)."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -173,8 +169,8 @@
       "t": "Puis-je modifier une pièce sans la redessiner ?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "761594620edb",
-      "t": "**Double-cliquez sur une dimension dans l’esquisse et saisissez la nouvelle taille.** Pour une pièce extrudée, ouvrez Paramètres et modifiez-y la dimension. Notre nouvelle taille est restée en place après enregistrement et réouverture."
+      "h": "e13c9591e8af",
+      "t": "**Double-cliquez sur une cote d’esquisse** et saisissez la nouvelle taille. Après l’extrusion, ouvrez Paramètres et modifiez-la là. Notre pièce enregistrée s’est rouverte à la nouvelle taille."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -237,8 +233,8 @@
       "t": "Comment préparer une pièce pour l’impression ?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "76d9340bbb17",
-      "t": "**L'export n'inclut que les corps sélectionnés.** SolidCraft enregistre des fichiers STL ou 3MF pour votre trancheur."
+      "h": "a527283027f3",
+      "t": "**Sélectionnez tous les corps à imprimer.** SolidCraft n’inclut que les corps sélectionnés quand vous exportez un STL ou 3MF pour votre trancheur."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -253,8 +249,8 @@
       "t": ". EasyPrint envoie la pièce vers un trancheur en ligne et nécessite de se connecter à Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "b6ae0670715d",
-      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts sur les 40 couches dans chaque fichier. Pour un export 3MF distinct depuis l’application web, PrusaSlicer a affiché la même plaque de 50 × 30 × 4 mm que nous avions créée. Son trou de 8 mm est resté ouvert sur les 20 couches. Nous n’avons imprimé aucune des deux pièces."
+      "h": "22970364ba8a",
+      "t": "Vérifiez les dimensions et parcourez les couches dans votre trancheur avant d’imprimer. Dans PrusaSlicer, nos fichiers STL issus de la ligne de commande Mac et un 3MF distinct de l’application web ont conservé les bonnes dimensions. Les trous sont restés ouverts dans chaque couche. Nous n’avons imprimé aucune des deux pièces."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -445,8 +441,8 @@
       "t": "Une pièce peut contenir plusieurs jeux de cotes."
     },
     "rev:solidcraft:note:thickening": {
-      "h": "96418182c9c1",
-      "t": "Ajoutez une épaisseur à une surface pour pouvoir la fabriquer."
+      "h": "f186c68b4579",
+      "t": "Ajoutez une épaisseur pour transformer une surface en solide."
     },
     "rev:solidcraft:note:threads": {
       "h": "527c65046c91",
