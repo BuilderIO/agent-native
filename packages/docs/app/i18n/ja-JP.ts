@@ -5090,13 +5090,13 @@ const jaJP = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
-      weekNew:
-        "開始以来の{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
-      weekSome:
-        "{{total}}週のうち{{busy}}週で変更がありました。変更があった週は、ふだん約{{usual}}件です。",
-      weekFew: "変更があったのは{{total}}週のうち{{busy}}週だけです。",
+      weekAll: "コードは毎週更新されています。",
+      weekNew: "開始以来、コードは毎週更新されています。",
+      weekAlmost: "コードはほぼ毎週更新されています。",
+      weekMost: "コードはほとんどの週に更新されています。",
+      weekHalf: "コードはおよそ半分の週に更新されています。",
+      weekRare: "コードはたまにしか更新されません。",
+      weekFew: "コードが更新されたのは{{total}}週のうち{{busy}}週だけです。",
       weekNone: "この{{total}}週に、数えた変更はありませんでした。",
       monthAll: "改善は毎月ありました。ふだんは月に約{{usual}}件です。",
       monthAllLeast: "改善は毎月ありました。ふだんは月に{{usual}}件以上です。",

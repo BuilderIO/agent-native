@@ -279,8 +279,18 @@ it("never says more than the counts do", () => {
     ),
     every: takeaways.filter(
       ({ sentence, busy, total }) =>
-        /every month|in all/.test(sentence) && busy !== total,
+        /every month|(?<!almost )every week/.test(sentence) && busy !== total,
     ),
+    // oracle-change: The weekly sentence gives a share in words, so each word has to fit the count.
+    share: takeaways.filter(({ sentence, busy, total }) => {
+      const share = busy / total;
+      return (
+        (sentence.includes("almost every week") && share < 0.85) ||
+        (sentence.includes("most weeks") && share < 0.6) ||
+        (sentence.includes("half the weeks") && (share < 0.4 || share > 0.6)) ||
+        (sentence.includes("now and then") && share >= 0.4)
+      );
+    }),
     atLeast: takeaways.filter(
       ({ sentence, unsure }) =>
         unsure && !/at least|every month|Only fixes|may be more/.test(sentence),
@@ -303,7 +313,14 @@ it("never says more than the counts do", () => {
     Object.fromEntries(
       Object.entries(wrong).map(([rule, items]) => [rule, names(items)]),
     ),
-  ).toEqual({ counts: [], every: [], atLeast: [], orMore: [], usual: [] });
+  ).toEqual({
+    counts: [],
+    every: [],
+    share: [],
+    atLeast: [],
+    orMore: [],
+    usual: [],
+  });
 });
 
 it("puts dates, totals and the method in the foldout, and the takeaway under its chart", () => {
@@ -317,7 +334,8 @@ it("puts dates, totals and the method in the foldout, and the takeaway under its
     null,
     null,
   ]);
-  expect(cards[0]?.textContent).toContain("Changes landed in");
+  // oracle-change: The sentence says how often the code changes, and the chart has the counts.
+  expect(cards[0]?.textContent).toMatch(/The code (changes|has changed)/);
   // oracle-change: Half of Premiere Pro’s months are unread, so it has a sentence and no chart.
   expect(cards[1]?.textContent).toContain("improvements in 5 of 12 months");
 });

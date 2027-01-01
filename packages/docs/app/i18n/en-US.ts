@@ -5060,13 +5060,13 @@ const enUS = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
-      weekNew:
-        "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
-      weekSome:
-        "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
-      weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+      weekAll: "The code changes every week.",
+      weekNew: "The code has changed every week since it started.",
+      weekAlmost: "The code changes almost every week.",
+      weekMost: "The code changes most weeks.",
+      weekHalf: "The code changes in about half the weeks.",
+      weekRare: "The code changes only now and then.",
+      weekFew: "The code changed in only {{busy}} of {{total}} weeks.",
       weekNone: "No counted changes landed in these {{total}} weeks.",
       monthAll:
         "Improvements came every month, usually about {{usual}} a month.",
