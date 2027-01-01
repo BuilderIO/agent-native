@@ -113,16 +113,16 @@
       "t": "**O AppFlowy exportou e reabriu uma página muito longa mais rápido, e o AFFiNE a importou mais rápido.** O Notion levou bem mais tempo para importá-la. Ele também corta um arquivo longo sem linhas em branco em 100.000 caracteres, embora diga que a importação foi concluída."
     },
     "rev:appflowy:method[0][0]": {
-      "h": "850ed7693d39",
-      "t": "O AppFlowy adicionou fórmulas na versão 0.14.5, em setembro de 2026. As exportações em Markdown quase não tinham linhas em branco, e nenhuma das nossas 12 páginas ficou com a aparência certa ao voltar para o Notion."
+      "h": "99b7d117d0c8",
+      "t": "O AppFlowy adicionou fórmulas na versão 0.14.5, em setembro de 2026. As exportações em Markdown quase não tinham linhas em branco, e nenhuma das nossas 12 páginas (0 de 12) ficou com a aparência certa ao voltar para o Notion."
     },
     "rev:appflowy:method[1][0]": {
       "h": "064f3746007b",
       "t": "Para a verificação de recursos usamos o AppFlowy 0.15.3 em um Mac em dezembro de 2026 sem conta. Importamos duas páginas Markdown e três arquivos CSV feitos no formato do Notion. No horário US Pacific, 4 de março virou 3 de março nos nossos arquivos CSV importados, e imagens locais ficaram em “Loading image…” até receberem os caminhos completos dos arquivos. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não fizemos login no Notion nem na nuvem do AppFlowy para essa verificação. Para os recursos do Notion e as importações na nuvem e o compartilhamento do AppFlowy, usamos os guias, páginas de preços e notas de lançamento dos fabricantes. Testamos uma fórmula separadamente em um espaço local no AppFlowy 0.16.0 em um Mac. Fechamos e reabrimos o app três vezes. A cada vez, a fórmula continuou multiplicando a quantidade pelo preço. Durante um fechamento inesperado separado, perdemos uma edição. Em outro espaço local na 0.16.0, adicionamos uma Relation a Orders e ativamos Two-way relation. O AppFlowy adicionou uma coluna em Products ligando de volta a Orders. Verificamos ambos os vínculos após renomear o produto e reiniciar o app. Em 25 de dezembro de 2026, tanto o AppFlowy 0.15.3 quanto o 0.16.0 recusaram o arquivo Markdown de 1,4 MB em um Mac sem login. Ambas as versões aceitaram o arquivo dividido em três."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "7df4036ac844",
-      "t": "Para a nota de Compatibilidade, selecionamos juntas dez páginas Markdown de uma exportação pública do Notion do manual de funcionários da Blendle. Usamos Text & Markdown no AppFlowy 0.15.3 em um Mac offline. Conferimos cada título e comparamos o começo e o fim de cada página com o texto original. Não importamos um ZIP nem um espaço de trabalho inteiro. Os títulos incluíam IDs de arquivos. Não avaliamos o layout, os links, as imagens nem os bancos de dados."
+      "h": "ea896e205d67",
+      "t": "Para a nota de Compatibilidade, selecionamos juntas dez páginas Markdown de uma exportação pública do Notion do manual de funcionários da Blendle. Usamos Text & Markdown no AppFlowy 0.15.3 em um Mac offline. Conferimos cada título e comparamos o começo e o fim de cada página com o texto original; todas as dez (10 de 10) mostraram o texto esperado no início e no fim. Não importamos um ZIP nem um espaço de trabalho inteiro. Os títulos incluíam IDs de arquivos. Não avaliamos o layout, os links, as imagens nem os bancos de dados."
     },
     "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
