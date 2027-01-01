@@ -160,7 +160,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Super Productivity on my phone and computer together?",
-            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold; the version Get installs keeps tasks on one computer, so you’d get the apps from the maker’s site for this.",
+            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold. Get the apps from the maker’s site for this, because the version you install here keeps tasks on one computer.",
             sources: [
               [
                 "Super Productivity’s guide",

@@ -112,7 +112,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Extensions",
         values: ["verified", "verified", "verified", "partial", "verified"],
-        note: "VS Code uses Microsoft’s Marketplace. The VS Code (OSS) build here runs through code-server and uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit 0.3.6 can activate compatible macOS extensions. We couldn’t verify a catalog for browsing them.",
+        note: "VS Code uses Microsoft’s Marketplace. The VS Code (OSS) build here runs through code-server and uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit can activate compatible macOS extensions. We couldn’t verify a catalog for browsing them.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -125,7 +125,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Debugging",
         values: ["verified", "verified", "partial", "missing", "verified"],
-        note: "VS Code includes JavaScript debugging. Open VSX lists a Python debugger. Lapce’s LLDB plugin needs a separate debugger executable. CodeEdit 0.3.6 shows task output in its Debug Console but lacks breakpoints and stepping. Zed ships debug adapters.",
+        note: "VS Code includes JavaScript debugging. Open VSX lists a Python debugger. Lapce’s LLDB plugin needs a separate debugger executable. CodeEdit shows task output in its Debug Console but lacks breakpoints and stepping. Zed ships debug adapters.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -138,7 +138,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "missing", "missing", "verified"],
-        note: "Use Live Share in VS Code or CodeTogether in VS Code (OSS). Zed includes project sharing. Lapce 0.4.6 and CodeEdit 0.3.6 lack live co-editing.",
+        note: "Use Live Share in VS Code or CodeTogether in VS Code (OSS). Zed includes project sharing. Lapce and CodeEdit lack live co-editing.",
         sources: [
           "https://learn.microsoft.com/en-us/visualstudio/liveshare/faq",
           "https://coder.com/docs/code-server/collaboration",
@@ -151,7 +151,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "AI assistance", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "partial", "missing", "verified"],
-        note: "VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. Lapce 0.4.6 supports inline suggestions through plugins. Its catalog lists an unofficial Copilot plugin without chat. We haven’t tested its current sign-in flow. CodeEdit 0.3.6 lacks an AI assistant.",
+        note: "VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. Lapce supports inline suggestions through plugins. Its catalog lists an unofficial Copilot plugin without chat. We haven’t tested its current sign-in flow. CodeEdit lacks an AI assistant.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot/",
           "https://open-vsx.org/extension/Continue/continue",
@@ -164,7 +164,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Vim controls", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "verified", "missing", "verified"],
-        note: "Use VSCodeVim in either VS Code edition. Lapce and Zed include modal editing. CodeEdit 0.3.6 has no Vim mode.",
+        note: "Use VSCodeVim in either VS Code edition. Lapce and Zed include modal editing. CodeEdit has no Vim mode.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
           "https://open-vsx.org/extension/vscodevim/vim",
@@ -203,7 +203,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Remote development", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "verified", "missing", "verified"],
-        note: "Use Remote SSH in VS Code. VS Code (OSS) can run on a remote host. Lapce and Zed support remote projects directly. CodeEdit 0.3.6 opens local workspaces and lacks a remote development connection.",
+        note: "Use Remote SSH in VS Code. VS Code (OSS) can run on a remote host. Lapce and Zed support remote projects directly. CodeEdit opens local workspaces and lacks a remote development connection.",
         sources: [
           "https://code.visualstudio.com/docs/remote/ssh",
           "https://github.com/coder/code-server",

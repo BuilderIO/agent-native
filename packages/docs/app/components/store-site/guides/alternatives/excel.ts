@@ -190,7 +190,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Excel users will recognize the ribbon, formula bar and sheet tabs.** The version Get installs runs locally and downloads a copy when you save.",
+          "**Excel users will recognize the ribbon, formula bar and sheet tabs.** The version you install here runs on your computer and downloads a copy when you save.",
         good: [
           "**You can summarize sales by region or month.** Our PivotTable in GridCraft for Mac matched Excel’s totals. GridCraft also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
