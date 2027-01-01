@@ -113,8 +113,8 @@
       "t": "제 Apple Notes를 AFFiNE으로 가져갈 수 있나요?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**저희 노트 중 어느 것도 양방향으로 온전하게 넘어오지 않았다.** Mac에서는 노트를 하나씩 Markdown으로 저장할 수 있다.\n\n한 경우에는 AFFiNE이 문서를 아예 만들지 않았다."
+      "h": "e3869f14be42",
+      "t": "**깔끔한 이전을 기대하기는 어렵습니다.** 시험한 노트 중 온전하게 넘어온 것은 하나도 없었고, AFFiNE은 노트 하나를 아예 누락했습니다. Mac의 Apple Notes에서는 노트를 하나씩 내보낼 수 있으므로 원본을 그대로 보관하세요."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "Apple Notes를 함께 가져갈 수 있나요?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**옮긴 복사본에서는 텍스트, 목록, 사진이 손실됐다.** Apple Notes의 원본은 그대로 남아 있다."
+      "h": "887da5f81542",
+      "t": "**내보낸 복사본에서는 서식, 목록, 사진이 손실될 수 있다.** Apple Notes의 원본은 그대로 남아 있다."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "노트 하나씩"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "노트 20개 중 0개 통과"
+      "h": "b7362c9fb2aa",
+      "t": "온전히 넘어온 노트 없음"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "테스트한 메모 20개 중 온전히 가져온 것은 하나도 없었고, **메모 하나는 AFFiNE에서 문서가 아예 만들어지지 않았습니다**."
+      "h": "f72f2d3f8f8c",
+      "t": "**깔끔한 이전을 기대하기는 어렵습니다.** 시험한 노트 중 온전하게 넘어온 것은 하나도 없었고, AFFiNE은 노트 하나를 아예 누락했습니다."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",
