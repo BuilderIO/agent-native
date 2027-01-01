@@ -49,13 +49,15 @@ describe("parseErrorStackFrames", () => {
         function: "doThing",
         filename: "https://app.example.com/assets/main.js",
         lineno: 12,
+        colno: 34,
       },
       {
         function: "handler",
         filename: "https://app.example.com/assets/main.js",
         lineno: 40,
+        colno: 1,
       },
-      { filename: "https://cdn.vector.co/pixel.js", lineno: 2 },
+      { filename: "https://cdn.vector.co/pixel.js", lineno: 2, colno: 15 },
     ]);
   });
 
@@ -78,6 +80,7 @@ describe("parseErrorStackFrames", () => {
         function: "runQuery",
         filename: "/var/task/_chunks/db.mjs",
         lineno: 10,
+        colno: 5,
       },
     ]);
     const gecko = "params: ada@example.com,x@y.z\nrun@https://a.test/b.js:1:2";
