@@ -5167,13 +5167,14 @@ const deDE = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "In allen {{total}} Wochen kamen Änderungen dazu, meist etwa {{usual}} pro Woche.",
-      weekNew:
-        "In allen {{total}} Wochen seit dem Start kamen Änderungen dazu, meist etwa {{usual}} pro Woche.",
-      weekSome:
-        "In {{busy}} von {{total}} Wochen kamen Änderungen dazu, meist jeweils etwa {{usual}}.",
-      weekFew: "Nur in {{busy}} von {{total}} Wochen kamen Änderungen dazu.",
+      weekAll: "Der Code ändert sich jede Woche.",
+      weekNew: "Der Code hat sich seit dem Start jede Woche geändert.",
+      weekAlmost: "Der Code ändert sich fast jede Woche.",
+      weekMost: "Der Code ändert sich in den meisten Wochen.",
+      weekHalf: "Der Code ändert sich in etwa der Hälfte der Wochen.",
+      weekRare: "Der Code ändert sich nur ab und zu.",
+      weekFew:
+        "Der Code hat sich nur in {{busy}} von {{total}} Wochen geändert.",
       weekNone:
         "In diesen {{total}} Wochen kamen keine gezählten Änderungen dazu.",
       monthAll:

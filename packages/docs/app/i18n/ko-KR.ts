@@ -5048,13 +5048,13 @@ const koKR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
-      weekNew:
-        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
-      weekSome:
-        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
-      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekAll: "코드가 매주 바뀝니다.",
+      weekNew: "시작한 뒤로 코드가 매주 바뀌었습니다.",
+      weekAlmost: "코드가 거의 매주 바뀝니다.",
+      weekMost: "코드가 대부분의 주에 바뀝니다.",
+      weekHalf: "코드가 전체 주의 절반 정도에 바뀝니다.",
+      weekRare: "코드가 가끔씩만 바뀝니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 코드가 바뀌었습니다.",
       weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
       monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
       monthAllLeast:
