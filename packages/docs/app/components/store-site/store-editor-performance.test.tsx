@@ -293,7 +293,7 @@ it("gives each app one color in the legend, the summary and all timings", () => 
     const add = (app: string, mark: Element | null) => {
       const color = mark?.className.split(" ").at(-1) ?? "";
       expect(color).toMatch(/^bg-/);
-      colors.set(app, (colors.get(app) ?? new Set()).add(color));
+      colors.set(app, (colors.get(app) ?? new Set<string>()).add(color));
     };
     for (const swatch of view.container.querySelectorAll("li > .size-3"))
       add(swatch.nextElementSibling?.textContent ?? "", swatch);
