@@ -109,6 +109,8 @@ vi.mock("./_helpers.js", () => ({
   serializeAsset: serializeAssetMock,
 }));
 
+import { ActionContractError } from "@agent-native/core/action";
+
 import { AssetDedupeSearchLimitError } from "../server/lib/upload-dedupe.js";
 import action from "./import-asset-from-url.js";
 
@@ -233,7 +235,12 @@ describe("import-asset-from-url", () => {
         libraryId: "lib-1",
         url: "https://example.test/page",
       }),
-    ).rejects.toThrow("Only PNG, JPEG, WebP, and AVIF images are supported.");
+    ).rejects.toMatchObject({
+      name: "ActionContractError",
+      message: "Only PNG, JPEG, WebP, and AVIF images are supported.",
+      errorCode: "action_failed",
+      statusCode: 400,
+    });
     expect(createAssetFromBufferMock).not.toHaveBeenCalled();
   });
 
