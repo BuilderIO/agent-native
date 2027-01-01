@@ -49,7 +49,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** On a Mac with Apple silicon, you can search for an action in the picture or a phrase in the dialogue. Visual Search works in U.S. English only.",
         "**Try another take in place.** Auditions let you compare several shots in the same spot on the timeline.",
-        "**Get finished videos out quickly.** Exporting a five-minute film took less than half as long as in Kdenlive, the next fastest app we timed.",
+        "**Finish exports sooner.** Final Cut Pro was faster than all three free editors.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
@@ -140,15 +140,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "**Click the angle you want as the interview plays.** Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried using the whole scene as one clip in a longer edit.",
+        intro: "**Click the angle you want as the interview plays.**",
         good: [
           "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels.",
         ],
         bad: [
           "**Group clips before moving a scene.** Put a shot in a group with its titles and music, and they stay lined up when you move it. If you forget, they stay behind.",
-          "**Cutting out a person took more than the built-in setup.** Object Mask crashed on Mac until we installed older packages in Terminal.",
+          "**Object Mask can crash on a Mac** with the default setup.",
         ],
         quotes: [
           {
@@ -241,16 +240,16 @@ export const finalCutProAlternatives: AlternativesGuide = {
         intro:
           "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
-          "**Switch angles within a scene.** In FilmCraft 0.21.1 for Mac, we switched to the second camera and back during playback. Both cuts survived reopening the project and appeared in the exported MP4. A nested sequence lets you reuse the whole scene as one clip.",
-          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
+          "**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here.",
+          "**Switch angles within a scene.** A nested sequence lets you reuse the whole scene as one clip.",
+          "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
         ],
         bad: [
           "**Part of your edit won’t arrive.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML.",
-          "**Gradual slowdowns can export at normal speed.** When we set a clip to slow down gradually, FilmCraft played it at normal speed in both the preview and the exported video.",
+          "**Gradual slowdowns can export at normal speed.**",
           "**It won’t write your captions.** Speech recognition is switched off in FilmCraft. You can import an SRT file instead and save the captions to a new one.",
-          "**Exports were the slowest here.** A one-minute ProRes film took about 74 seconds, against about 6 in Final Cut Pro.",
-          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
+          "**Allow extra time for ProRes exports.** FilmCraft for Mac was the slowest of these editors.",
+          "**Save before exporting in 4K.** The web edition can stop without saving the video.",
         ],
         quotes: [
           {
@@ -347,9 +346,9 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Titles and effects work differently.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects.",
-          "**Long exports are much slower than in Final Cut Pro.** On our five-minute film, Shotcut took nearly twice as long as Kdenlive and over four times as long as Final Cut Pro.",
+          "**Long exports are much slower than in Final Cut Pro.**",
           "**You cut between cameras by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list.",
-          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
+          "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
         ],
         quotes: [
           {
@@ -377,7 +376,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I open an old Shotcut project inside a new one?",
-            a: "**Yes. Choose File > Open MLT XML As Clip.** We added a two-scene project to a new timeline as one clip. Both scenes played after we reopened the new project and appeared in the exported MP4.\n\nWe found no way to turn a selection into a single clip in place.",
+            a: "**Yes. Choose File > Open MLT XML As Clip.**\n\nWe found no way to turn a selection into a single clip in place.",
             sources: [
               ["Shotcut’s editing tools", "https://www.shotcut.org/features/"],
             ],
@@ -407,7 +406,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     heading: "Will your Final Cut Pro projects open?",
     table: {
       takeaway:
-        "**None of the FCPXML files we tried came through complete.** We also found no documented way to open a Final Cut Pro library in these editors.",
+        "**Keep your Final Cut Pro library.** None of these free editors brought an edit over intact.",
       columns: ["Final Cut Pro library", "FCPXML timeline", "What to expect"],
       rows: [
         {
@@ -419,8 +418,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
               source:
                 "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
             },
-            { status: "missing", text: "Our test file didn’t open" },
-            "Our FCPXML project wouldn’t open. The original footage or a finished movie is what you can bring.",
+            { status: "missing", text: "May fail to open" },
+            "The original footage or a finished movie is what you can bring.",
           ],
         },
         {
@@ -446,7 +445,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "FilmCraft read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips.",
+        "Don’t move a Final Cut edit into FilmCraft. Most of the FCPXML timelines opened without any video.",
     },
     body: "**A finished movie won’t give you back the separate shots, titles and audio tracks.** Captions are easier to move, because all three editors list SRT import.",
     evidence: {

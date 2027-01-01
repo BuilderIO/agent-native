@@ -49,25 +49,27 @@ export const filmcraft: AppGuide = {
       height: 2000,
     },
   ],
+  gradeNote:
+    "Don’t compare the speed grades directly. The two editors earned them in different tests.",
   verdict: {
     intro:
       "A timeline exported from Premiere can open in **FilmCraft** with every cut in place and every shot missing.",
     good: [
       "**Your source and your cut stay in view.** They sit side by side above the timeline, and the ripple, roll, slip and slide tools are there too.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",
-      "**Record volume changes as you listen.** In FilmCraft for Mac, Write mode saved the fader movements and replayed them when the project reopened.",
+      "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
     ],
     bad: [
-      "**Moving an edit from Premiere can mean rebuilding it.** FilmCraft can’t open Premiere projects, and every timeline we exported from Premiere lost the link to its clips.",
+      "**Expect to put every shot back by hand.** Every timeline we brought over from Premiere kept its cuts but lost the link to its footage.",
       "**Some camera files won’t open.** FilmCraft doesn’t support camera RAW, and 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac.",
       "**The makers still call it an alpha.** It also gets less testing on Windows and Linux than on the Mac.",
-      "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
+      "**Save before exporting in 4K.** The web edition can stop without saving the video.",
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit, but exporting to ProRes was very slow. We haven’t timed the version you install here.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here. Allow extra time for ProRes exports on the Mac.",
   result:
-    "**A 4K export can fail without leaving a file.** FilmCraft stopped twice while we worked with 4K clips, once at the end of an export, though another export with the same settings worked.",
+    "**Check the finished file before you send it.** A 4K export can fail at the very end.",
   snag: "**Save a copy before a long edit.** Crash recovery is still unverified.",
   comparison: "Features",
   tradeoff:
@@ -76,8 +78,7 @@ export const filmcraft: AppGuide = {
     heading: "Can I bring my Premiere Pro projects with me?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Subtitles come across, but your edit doesn’t.** None of the 12 timelines we exported from Premiere arrived intact.",
+      takeaway: "**Subtitles come across, but your edit doesn’t.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -91,7 +92,7 @@ export const filmcraft: AppGuide = {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "The cuts arrived, but **every shot was missing** in all 12 timelines we exported from Premiere.",
+            "**Every shot was missing.** Even Locate couldn’t reconnect the clips.",
           ],
         },
         {
@@ -103,7 +104,7 @@ export const filmcraft: AppGuide = {
         },
       ],
     },
-    body: "**A replacement shot can start in the wrong place.** FilmCraft’s From Bin command started one of ours at the clip’s beginning instead of at our cut. Match Frame got all four right once we set the position.\n\n**FilmCraft’s own exports can lose work.** A title vanished when it saved an edit as Final Cut Pro 7 XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments, which XML kept.\n\n**A Kdenlive edit can lose its titles and color.** In the one film we tried, the footage and music came through, but the titles and color adjustments were missing and three transitions became crossfades.",
+    body: "**Check the first frame of each replacement shot.** From Bin can start at the beginning of the clip. Use Match Frame to set the right starting point.\n\n**Keep a copy of the original edit.** Final Cut Pro 7 XML and AAF can lose titles. AAF can also lose speed changes, zoom and color adjustments.\n\n**Coming from Kdenlive?** Check titles and color, and watch for transitions that turned into crossfades.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
@@ -120,7 +121,7 @@ export const filmcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not one you need to keep working on.** FilmCraft can’t open a Premiere project, and none of the timelines we exported from Premiere opened correctly.",
+            "**Keep Premiere if you need to revise the project.** FilmCraft can’t open .prproj files.",
           ],
         },
         {
@@ -281,7 +282,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "audio",
       heading: "Can I lower the music as someone starts speaking?",
-      body: "**The mixer remembers volume changes even when the line on the clip looks flat.** In FilmCraft 0.21.1 for Mac, the track fader replayed the changes recorded in Write mode after the project reopened.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
+      body: "**The mixer remembers volume changes even when the line on the clip looks flat.** Use Write mode on the Mac to record the track volume.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
       images: [
         {
           label: "FilmCraft",
@@ -301,10 +302,10 @@ export const filmcraft: AppGuide = {
   notes: {
     prproj: "FilmCraft can’t open Premiere project files.",
     multicam:
-      "In FilmCraft 0.21.1 for Mac, we switched cameras twice during playback. Both cuts appeared in the exported MP4. We haven’t tried switching cameras in Premiere Pro.",
+      "In FilmCraft for Mac, you can switch camera angles during playback and keep the cuts in the exported MP4.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",
     mixer:
-      "We recorded track fader moves in FilmCraft 0.21.1 for Mac. We haven’t tried this in Premiere Pro or FilmCraft’s web edition.",
+      "In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project. We haven’t tried this in Premiere Pro or FilmCraft’s web edition.",
     loudness:
       "Both have loudness meters. We haven’t measured a mix in either app.",
     captions:

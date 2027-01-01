@@ -29,8 +29,8 @@
       "t": "La versión de terminal funciona en tu navegador y guarda la presentación en una carpeta de tu ordenador."
     },
     "rev:openslide:snag": {
-      "h": "872d7d0e72e8",
-      "t": "Get instala Open Slide sin el panel de agente. Para usarlo, instala Node.js y deja abierta una ventana del terminal mientras trabajas."
+      "h": "6683760e1bee",
+      "t": "La versión que instalas aquí omite el panel de agente. Para usarlo, instala Node.js y deja abierta una ventana de terminal mientras trabajas."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -93,8 +93,8 @@
       "t": "El 23 de diciembre de 2026 probamos macros, cambiar una fuente e imprimir folletos en PowerPoint para Mac 16.118. El 24 de diciembre añadimos una imagen y un gráfico. La comparación de Google con PowerPoint confirma que se puede editar una presentación en equipo en SharePoint o OneDrive. No lo probamos por nuestra cuenta."
     },
     "rev:openslide:method[2][0]": {
-      "h": "64b9af6f5fce",
-      "t": "No encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos un cero en Compatibilidad. En sentido contrario, exportamos tres diapositivas de texto desde la versión Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo como imagen. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin aviso de reparación. No comprobamos Windows ni vídeo. En una compilación local separada de Open Slide 2.6.0, dimos a un rectángulo un fundido de 600 ms en código y dejamos otro estático. Avanzamos y retrocedimos en el modo Present para ver el fundido. Ambas formas estaban en el XML de la diapositiva exportada, sin temporización de animación. No reprodujimos ese archivo en PowerPoint."
+      "h": "b87222ccbc12",
+      "t": "No encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos un cero en Compatibilidad. En sentido contrario, exportamos tres diapositivas de texto desde la versión Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo como imagen. Por separado, una presentación de seis diapositivas redactada con Claude Code desde Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin aviso de reparación, conservando las notas del orador (los títulos sustituyeron la fuente Fraunces ausente por otra fuente, la tabla se dividió en cuadros y líneas separados, y el gráfico se convirtió en una imagen). No comprobamos Windows ni vídeo. En una compilación local separada de Open Slide 2.6.0, dimos a un rectángulo un fundido de 600 ms en código y dejamos otro estático. Avanzamos y retrocedimos en el modo Present para ver el fundido. Ambas formas estaban en el XML de la diapositiva exportada, sin temporización de animación. No reprodujimos ese archivo en PowerPoint."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,16 +145,16 @@
       "t": "La tabla se divide en cuadros"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "5ffdd7c92c66",
-      "t": "**El texto y las formas siguieron siendo editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con sus notas del orador. La tabla llegó como cuadros y líneas separados, el gráfico como imagen y una fuente de título que no estaba en el Mac apareció como una fuente sencilla. En una prueba separada de una diapositiva, un rectángulo apareció con fundido durante la presentación de Open Slide. El PPTX conservó el rectángulo pero no tenía temporización de animación para él."
+      "h": "622500a9d130",
+      "t": "**El texto y las formas siguieron siendo editables, pero la tabla y el gráfico no.** Nuestra presentación exportada se abrió en PowerPoint para Mac con sus notas del orador intactas, pero la tabla llegó como cuadros y líneas separados, el gráfico se convirtió en una imagen y una fuente de título ausente pasó a una fuente sencilla. Un fundido exportado conservó la forma, pero no llevaba temporización de animación."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "¿Cuánto diseño puedo dejar en manos de la IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "239c182c28a8",
-      "t": "**Claude Code escribió seis diapositivas que se abrieron todas en Open Slide.** El primer borrador ocultaba las viñetas y los números de lista, así que revisamos los estilos una vez para recuperarlos.\n\nLas seis diapositivas conservaron sus notas del orador en PowerPoint para Mac. Los títulos se veían distintos porque PowerPoint sustituyó la fuente Fraunces, que no estaba disponible, por otra.\n\nUsamos la guía de redacción de Open Slide en la terminal. La imagen muestra el panel de agente integrado en una versión anterior, que no probamos."
+      "h": "3e1bfb24fa55",
+      "t": "**Un agente puede redactar diapositivas a partir de un prompt, aunque cuenta con revisar el estilo.** El primer borrador de Claude Code ocultaba las viñetas y los números de lista hasta que ajustamos los estilos una vez. Las notas del orador se conservaron en PowerPoint para Mac, aunque los títulos pasaron a otra fuente cuando PowerPoint no tenía instalada la original.\n\nRedactamos desde el terminal usando la guía de redacción de Open Slide. La imagen muestra un panel de agente integrado anterior que no hemos probado."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,16 +217,16 @@
       "t": "**Para que la vea, envíe una página web o un PDF.** La guía de Open Slide recomienda usar Chrome para crear el PDF, ya que Safari no puede hacerlo."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "ec29c23c4833",
-      "t": "**Tu cliente puede editar el texto y las formas en PowerPoint para Mac.** Los cambios en ambos seguían ahí después de guardar y volver a abrir la presentación de seis diapositivas."
+      "h": "fc9586ae7486",
+      "t": "**Tu cliente puede editar el texto y las formas en PowerPoint para Mac.** Nuestras ediciones en ambos sobrevivieron al guardar y volver a abrir nuestra presentación exportada."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "¿Puedo exportar diapositivas de PowerPoint editables?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "0f21646a46b5",
-      "t": "**Sí, para texto y formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. No cuentes con que se conserve un fundido. Un rectángulo apareció con fundido en otra diapositiva en Open Slide, pero su archivo PPTX no contenía temporización de animación. No reprodujimos ese archivo en PowerPoint."
+      "h": "0aadc9305f5f",
+      "t": "**Sí, para texto y formas.** En PowerPoint para Mac, nuestra tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. No cuentes con que se conserven transiciones o fundidos, ya que nuestro fundido exportado no llevaba temporización de animación en el PPTX."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",

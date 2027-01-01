@@ -113,8 +113,8 @@
       "t": "**dbdiagram.io a été le plus rapide à importer et à organiser un grand schéma de base de données. ChartDB a répondu le plus vite aux petites modifications** comme renommer une colonne ou supprimer une table.\n\ndrawDB a affiché le schéma rapidement, puis s’est figé. Ces temps incluent cette attente. Les schémas plus petits peuvent se comporter différemment."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "379254ec29c1",
-      "t": "Sur 20 projets conçus avec nos applications, cinq ne se sont pas ouverts dans la version que vous installez ici, dont les quatre projets avec des liens."
+      "h": "7dde06ea9491",
+      "t": "Sur 20 modèles issus de nos applications, seul 1 sur 20 est revenu complet : 5 ne se sont pas ouverts dans la version que vous installez ici (dont les quatre modèles avec des liens), 2 ne se rouvraient pas après enregistrement et 12 ont perdu les valeurs par défaut de texte vide."
     },
     "rev:drawdb:method[1][0]": {
       "h": "a8862cd1f0f7",
@@ -141,8 +141,8 @@
       "t": "Nous sommes partis de 24 projets publiés, 19 en SQL et 5 en DBML. Nous avons récupéré le DBML des 16 projets ouverts par dbdiagram.io et l’avons testé dans drawDB. Pour les 6 qui se sont ouverts, nous avons renommé une colonne, exporté le DBML et tenté de rouvrir chaque export dans les deux éditeurs. Seuls 2 des 16 ont été importés intégralement. Avant de charger dbdiagram.io, nous avons bloqué Sentry, Crisp et community.dbdiagram.io. Parmi ces trois services, seule la page a tenté de contacter Sentry."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "ab636ac18b7a",
-      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que si toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 et ChartDB 4. Un fichier publié ne contenait aucune table ; nous l’avons donc écarté et préparé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers ; il ne comprend ni le renommage d’une colonne ni l’export d’une copie. La note repose sur ces résultats d’ouverture, car les deux éditeurs ont essayé les mêmes fichiers."
+      "h": "cdc88eb8eb1b",
+      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que lorsque toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 sur 10 (en supprimant une table d’un modèle de 56 tables et en refusant deux autres fichiers) et ChartDB en a ouvert 4 sur 10. Un fichier publié ne contenait aucune table, nous l’avons donc écarté et fixé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers, il ne renomme pas une colonne et n’exporte pas de copie en retour. La note repose sur ces résultats d’ouverture, car les deux éditeurs ont essayé les mêmes fichiers."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "e2675200ea80",
-      "t": "La note ne compte que l’ouverture de 10 designs publiés, pas l’aller-retour après un renommage de colonne. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
+      "h": "44cbe6df24f0",
+      "t": "La note couvre uniquement l’ouverture des fichiers DBML, pas le renvoi des modifications. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,28 +177,28 @@
       "t": "À quoi s’attendre"
     },
     "rev:drawdb:compat.table.row[0].c[0]": {
-      "h": "c60e912d610e",
-      "t": "2 complets sur 16"
+      "h": "82788cfb59d8",
+      "t": "Très peu sont revenus intacts"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "fc5a3a31e085",
-      "t": "Dix designs ne se sont pas ouverts. Sur les six que nous avons modifiés, **trois exports ne se rouvraient pas** dans drawDB ou dbdiagram.io. L’un a perdu ses définitions de clé composite nommées et deux ont conservé l’ancien nom de colonne dans un index. Certains exports avaient plusieurs problèmes."
+      "h": "74cf228e5204",
+      "t": "Plus de la moitié des designs publiés que nous avons essayés ne se sont pas ouverts. Sur ceux que nous avons pu modifier, **la moitié ne se rouvraient pas après exportation** dans drawDB ou dbdiagram.io, l’un a perdu des définitions de clé composite nommées et deux ont laissé un index pointer vers l’ancien nom de colonne."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
-      "h": "15781b751ca7",
-      "t": "7 sur 10 ouverts avec toutes les tables"
+      "h": "8df7ab06e149",
+      "t": "La plupart se sont ouverts avec toutes les tables"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "f97463e23439",
-      "t": "Dans un autre test d’ouverture, drawDB a supprimé une table d’un design de 56 tables et a refusé deux autres fichiers."
+      "h": "8b97535dfcb1",
+      "t": "Lors de notre test d’ouverture, drawDB a supprimé une table d’un grand modèle et a refusé deux autres fichiers."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
-      "h": "41d2998ef9bc",
-      "t": "1 complet sur 20"
+      "h": "db64a3cab4c3",
+      "t": "Presque aucun n’est revenu intact"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "5263f2d32163",
-      "t": "La plupart des designs ne s’ouvraient pas dans la version que vous installez ici, ne se rouvraient pas après enregistrement, ou perdaient les valeurs par défaut de texte vide (5 ne se sont pas ouverts, 2 ne se sont pas rouverts et 12 ont perdu les valeurs par défaut de texte vide)."
+      "h": "543275c9672c",
+      "t": "Presque tous les modèles issus de nos propres applications ne se sont pas ouverts dans la version que vous installez ici, ne se rouvraient pas après enregistrement, ou ont perdu les valeurs par défaut de texte vide."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -583,10 +583,6 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "e2b12a2a29a7",
       "t": "Le menu d'exportation du diagramme propose DBML."
-    },
-    "rev:drawdb:story:sql.clip.alt": {
-      "h": "56caf2e9145a",
-      "t": "L’éditeur web drawDB importe un fichier PostgreSQL fictif avec trois tables et une vue, affiche Tables (3), Views (0) et Problems 0 sans aucun avertissement, puis tout efface pour revenir au canevas vierge"
     },
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",

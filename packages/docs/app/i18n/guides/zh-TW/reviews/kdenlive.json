@@ -25,8 +25,8 @@
       "t": "**和 Premiere Pro 一樣，Kdenlive 也為不同工作提供獨立工作區。**你可以在同一個專案中，從整理影片素材切換到剪輯、混音和調色。"
     },
     "rev:kdenlive:result": {
-      "h": "150c9488287e",
-      "t": "**你整天伸手要用的工具都在這裡：**波紋和滑動修剪、交叉淡化、動畫運動，以及可放入其他序列內部的序列。\n\n要在機位間切換，在素材播放時點選所需機位即可。在 Mac 版 Kdenlive 中，我們從一個機位切到另一個再切回。匯出的 MP4 保留了這兩次切換。\n\n在很長的剪輯裡來回跳轉需要耐心。每個新畫面出現前都會有明顯的停頓。"
+      "h": "99a6b5953c10",
+      "t": "**你整天伸手要用的工具都在這裡：**波紋和滑動修剪、交叉淡化、動畫運動，以及可放入其他序列內部的序列。\n\n要在機位間切換，在素材播放時點選所需機位即可。\n\n在很長的剪輯裡來回跳轉需要耐心。每個新畫面出現前都會有明顯的停頓。"
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "0e48616f96a6",
-      "t": "**你可以在多機位之間切換剪輯，也能使用較低解析度的副本編輯。** 在我們的 Mac 測試中，Kdenlive 匯出最終影片時使用的是原始 4K 素材。語音產生字幕與人物去背也都具備，但必須先完成設定。\n\n**音效是您會明顯感受到落差的地方。**混音器可以調整每個音軌的音量，但我們找不到錄製推桿移動的方式。Kdenlive 可以將混音設定為廣播響度標準，不過我們找不到用來檢查的響度表。"
+      "h": "a02e2df41db9",
+      "t": "**你可以在多機位之間切換剪輯，也能使用較低解析度的副本編輯。**語音產生字幕與人物去背也都具備，但必須先完成設定。\n\n**音效是您會明顯感受到落差的地方。**混音器可以調整每個音軌的音量，但我們找不到錄製推桿移動的方式。Kdenlive 可以將混音設定為廣播響度標準，不過我們找不到用來檢查的響度表。"
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -73,8 +73,8 @@
       "t": "**部分剪輯師回報加入特效時會當機或預覽卡頓**。Kdenlive 會保留專案的舊副本，讓你能退回去。"
     },
     "rev:kdenlive:v.bad[1]": {
-      "h": "669ce68b7168",
-      "t": "**它不適合多人共用專案。** Kdenlive 無法開啟我們的 Premiere Pro 專案，而我們在兩者之間轉移的時間軸，沒有一個能完整保留。Kdenlive 自己的時間軸在其他剪輯軟體中也可能遺失標題和色彩。"
+      "h": "7e6406992ad1",
+      "t": "**避免中途更換剪輯軟體。**在 Kdenlive 和 Premiere 之間移轉可能改變標題、淡入淡出和構圖。"
     },
     "rev:kdenlive:v.bad[2]": {
       "h": "691e43d0dfcd",
@@ -193,8 +193,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 專案帶到 Kdenlive 嗎？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**匯出的時間軸只能送你走一部分路。**Premiere Pro 可以將時間軸匯出為 OpenTimelineIO，Kdenlive 也能開啟，但我們沒有一條能完整走完這趟旅程。"
+      "h": "3778f48c3262",
+      "t": "**匯出的時間軸只能送你走一部分路。**透過 OpenTimelineIO 可以在 Kdenlive 開啟 Premiere Pro 時間軸，但標題和淡入淡出效果可能會消失。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -205,8 +205,8 @@
       "t": "要匯入的內容"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "927a64c2f418",
-      "t": "**我們從 Premiere 匯出的 12 條時間軸，沒有一條完整回來。**Kdenlive 也打不開我們的 Premiere 專案或 Final Cut Pro 測試專案。"
+      "h": "d1434f093d51",
+      "t": "**現有專案請在 Premiere Pro 或 Final Cut Pro 中完成。**如果客戶只需要成片，下一部影片可以試試 Kdenlive。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Mac 版不支援"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "f7f0d38760a6",
-      "t": "我們的打不開。搬移編輯需要匯出的時間軸，而我們的 12 條沒有一條完整回來。"
+      "h": "597cc60cc684",
+      "t": "先從 Premiere 匯出時間軸，之後可能需要修正。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "d6dfb15a5464",
@@ -237,16 +237,16 @@
       "t": "無法開啟"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "3801e5fcac08",
-      "t": "我們的 FCPXML 專案打不開。你能帶過來的只有原始片段或完成影片。"
+      "h": "69f3173d5fd0",
+      "t": "你能帶過來的只有原始片段或完成影片。"
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "12 個中 0 個完整還原"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "0925a49a8f56",
-      "t": "我們的其中九個能開啟，但**遺失標題、遺失淡入淡出**，或畫面大小或位置錯誤。其他三個回到 Premiere 時鏡頭變小了。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 開啟時間軸時，請檢查標題、淡入淡出及畫面構圖。即使看起來正常，回到 Premiere 後，部分鏡頭的畫面仍可能縮小。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -305,8 +305,8 @@
       "t": "剪輯出錯時，我能復原什麼？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "a9f2e05800d9",
-      "t": "**選擇 File > Open Backup File 可回到先前的編輯版本。** 在 Mac 版 Kdenlive 中，我們打開了新增第二個片段之前的版本。較新版本連同兩個片段完整保留在磁碟上。"
+      "h": "9134216444c4",
+      "t": "**選擇 File > Open Backup File 可回到先前的編輯版本。**也可以保留較新的版本。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -381,16 +381,16 @@
       "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "38dafea11c4d",
-      "t": "**標準 Mac 設定在我們的測試中失敗了。**當我們嘗試進行去背時，Object Mask 當機了。"
+      "h": "74385121cf80",
+      "t": "使用預設設定時，**Object Mask 在 Mac 上可能會當機**。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "07ff69a3985d",
       "t": "我們只有在終端機中安裝了較舊的套件後才成功取得遮罩。我們沒有測試移動中的人物。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "d4d9fb158f12",
-      "t": "**如果您有綠幕，請改用 Chroma Key。**替換後的背景出現在我們匯出的 MP4 中。"
+      "h": "d6af17eb30c7",
+      "t": "**如果您有綠幕，請改用 Chroma Key。**"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -437,8 +437,8 @@
       "t": "Kdenlive 適合取代 Final Cut Pro 嗎？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "6cf052e594ff",
-      "t": "**如果你要離開 Mac，或想要免費的東西，那就適合。**你會失去磁性時間軸、依描述尋找鏡頭，以及直式影片的自動構圖。\n\n你仍有色輪、多機位剪輯和物件追蹤。一部五分鐘的影片在我們的 Mac 上匯出時間比 Final Cut Pro 多了一倍以上。"
+      "h": "f21dcc854e27",
+      "t": "**如果你要離開 Mac，或想要免費的東西，那就適合。**你會失去磁性時間軸、依描述尋找鏡頭，以及直式影片的自動構圖。\n\n你仍有色輪、多機位剪輯和物件追蹤。匯出時間比 Final Cut Pro 長得多。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,12 +469,12 @@
       "t": "Kdenlive 26.12 新功能"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "我們在 Mac 上測試的三個 Premiere Pro 專案，Kdenlive 都無法開啟。"
+      "h": "aabb0020c50a",
+      "t": "在 Mac 上，請先從 Premiere Pro 匯出時間軸。Kdenlive 無法直接開啟專案。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "bc5d33127496",
-      "t": "我們從 Premiere 匯出的 12 條時間軸，沒有一條能在 Kdenlive 中經歷小修改後完整保留。其中九條在 Kdenlive 開啟時就已經不對了，其他三條回到 Premiere 時鏡頭變小了。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 開啟時間軸時，請檢查標題、淡入淡出及畫面構圖。即使看起來正常，回到 Premiere 後，部分鏡頭的畫面仍可能縮小。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖動 Gamma 色輪會將合成預覽片段推向暖品紅色，隨後平滑地恢復中性"
+    },
+    "rev:kdenlive:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "兩款剪輯軟體的速度評等來自不同的測試，不能直接比較。"
     }
   }
 }
