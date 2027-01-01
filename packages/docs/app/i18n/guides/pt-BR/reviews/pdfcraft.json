@@ -97,8 +97,8 @@
       "t": "Páginas de um guia de viagem no PdfCraft, com ferramentas à esquerda e uma página selecionada entre miniaturas no centro"
     },
     "rev:pdfcraft:perf": {
-      "h": "bdac7b8a6e41",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. No ONLYOFFICE, levamos mais de um minuto para excluir as outras 544 páginas em lotes e manter 56.\n\nTente um intervalo menor se o PdfCraft travar. Em duas tentativas separadas de extrair 201 páginas, a versão web não gerou arquivo nem erro. Esperamos 90 segundos na primeira tentativa e cinco minutos na segunda."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
@@ -587,10 +587,6 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "d58d21589023",
       "t": "Uma palavra é alterada no próprio texto no PdfCraft."
-    },
-    "forms": {
-      "h": "baf2be633c1c",
-      "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
     },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",

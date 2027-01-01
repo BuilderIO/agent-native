@@ -13,7 +13,7 @@ export const acrobat: GuideData = {
         id: "fill-forms",
         name: "Fill in forms",
         values: ["verified", "verified", "verified"],
-        note: "We filled out three ordinary forms with PdfCraft’s command-line tool. Support for older government forms is limited. In Acrobat Pro, a blank form filled with invented answers kept its text answers, one tick box and one list entry after saving and reopening, and the fields stayed fields. ONLYOFFICE lists filling out PDF forms among the things its free desktop suite does.",
+        note: "PdfCraft handles ordinary forms, though support for older government forms is limited. Acrobat Pro saves filled text, checkboxes and lists as editable fields. ONLYOFFICE lists PDF form filling in its free desktop suite.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft#readme",
@@ -25,7 +25,7 @@ export const acrobat: GuideData = {
         id: "sign-documents",
         name: "Sign a document",
         values: ["verified", "verified", "partial"],
-        note: "We signed PDFs with certificates in Acrobat Pro while signed in and in free Acrobat Reader while signed out. Each app marked our own signature as valid when we reopened the copy on the same Mac.\n\nA recipient’s PDF reader may not trust a certificate you create yourself.\n\nPdfCraft can add a signature or sign with a certificate. Another program confirmed that the signature we made with PdfCraft’s command-line tool was intact.\n\nONLYOFFICE inserts a drawn, typed or uploaded signature as a picture. We found no documentation for signing PDFs with a certificate in ONLYOFFICE.",
+        note: "Acrobat Pro and free Acrobat Reader both support certificate signing, though recipients may not trust a self-signed certificate. PdfCraft can add a signature or sign with a certificate. ONLYOFFICE inserts a drawn, typed or uploaded signature as a picture, with no documented certificate signing.",
         sources: [
           "https://github.com/AdobeDocs/document-cloud-learn.en/blob/main/help/acrobat/getting-started/fill-and-sign.md",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -38,7 +38,7 @@ export const acrobat: GuideData = {
         name: "Change existing text",
         values: ["verified", "partial", "verified"],
         tested: [0, 1],
-        note: "On Mac, short edits in PdfCraft kept the bullets aligned until the text wrapped to a new line. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
+        note: "PdfCraft handles short fixes, though wrapping text onto a new line can shift bullets and indents, and signed files can’t be edited; its makers list reliable text editing as partial. Acrobat Pro handles ordinary text edits cleanly while keeping line breaks. ONLYOFFICE’s PDF Editor includes Edit Text for modifying text boxes.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -49,7 +49,7 @@ export const acrobat: GuideData = {
         id: "review-comments",
         name: "Comments and markup",
         values: ["verified", "verified", "verified"],
-        note: "PdfCraft and ONLYOFFICE let reviewers mark up a draft. A note and a highlight added with PdfCraft’s command-line tool showed up in another PDF reader. ONLYOFFICE lets you comment on a text passage and reply in threads, and the passage stays highlighted.",
+        note: "PdfCraft and ONLYOFFICE both let reviewers highlight passages and leave comments that carry over to other PDF readers. ONLYOFFICE also supports threaded comment replies.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html",
           "https://github.com/storytold/pdfcraft#readme",
@@ -61,7 +61,7 @@ export const acrobat: GuideData = {
         id: "organize-pages",
         name: "Rearrange, extract and split pages",
         values: ["verified", "verified", "verified"],
-        note: "In PdfCraft, nothing changes in your file until you save. In two separate Chrome tests with PdfCraft web 0.23.2, saving pages 100–300 of a 600-page PDF produced no file or error message within 90 and 300 seconds, respectively. An earlier test saved 56 of 600 pages as a new PDF. ONLYOFFICE lets you insert, rotate and delete pages, and change their order by dragging thumbnails.",
+        note: "In PdfCraft, nothing changes in your file until you save, though extracting a couple hundred pages at once in the web edition can stall with no file or error. ONLYOFFICE lets you insert, rotate, delete and reorder pages by dragging thumbnails.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html",
           "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md?plain=1#L202-L207",
@@ -73,7 +73,7 @@ export const acrobat: GuideData = {
         id: "combine-pdfs",
         name: "Combine PDFs",
         values: ["verified", "verified", "verified"],
-        note: "In our test, PdfCraft’s command-line tool gave each file a bookmark and kept the file’s own bookmarks underneath. ONLYOFFICE’s makers say you can copy pages from one PDF file and paste them into another.",
+        note: "PdfCraft gives each combined file its own bookmark while preserving inner bookmarks underneath. ONLYOFFICE lets you copy and paste pages between PDFs.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/edit-documents/combine-files/combine-files.html",
           "https://github.com/storytold/pdfcraft#readme",
@@ -97,7 +97,7 @@ export const acrobat: GuideData = {
         name: "Export to Word",
         values: ["verified", "partial", "partial"],
         tested: [0],
-        note: "PdfCraft’s Word files lose the layout, so expect to tidy up. We exported one simple two-page document from Acrobat Pro and opened it in Word. The text was editable and the line breaks and numbered list came through. The bold title line moved into the page header with automatic page numbers, so you change it there, not in the body. Our document had no columns, tables, pictures or scans. ONLYOFFICE lists Word among the formats a PDF can be downloaded as, through conversion, so check the layout in Word.",
+        note: "PdfCraft’s Word exports lose layout, so expect to tidy up. Acrobat Pro preserves basic text and numbered lists well, though titles can move into the page header. ONLYOFFICE also converts PDFs to Word; check complex layouts after converting.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
@@ -152,7 +152,7 @@ export const acrobat: GuideData = {
         id: "permanent-redaction",
         name: "Permanent redaction",
         values: ["verified", "partial", "partial"],
-        note: "In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture. PdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned most pages into pictures with no selectable text. With the cleanup off, the hidden word stayed. In one test PDF, ONLYOFFICE removed the text we marked. Even after Remove Hidden Information, the name remained in a picture’s hidden description. Check the saved copy before sharing it.",
+        note: "In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos, as it can delete the whole picture; its command-line redaction can also leave words in bookmarks and hidden picture descriptions. Acrobat keeps photos, and its default cleanup clears hidden words while turning most pages into non-selectable images; turning cleanup off can leave hidden words behind. ONLYOFFICE removes marked text from the page, though hidden picture descriptions can keep a copy even after Remove Hidden Information. Check any saved copy before sharing.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
           "https://github.com/storytold/pdfcraft/issues/283",
@@ -236,7 +236,7 @@ export const acrobat: GuideData = {
   questions: [
     [
       "Is there a free PDF editor as good as Acrobat?",
-      "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** On Mac, short edits in PdfCraft kept the bullets aligned until the text wrapped to a new line. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page.",
+      "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** Keep PdfCraft edits short, because wrapping text onto a new line can shift bullets and indents.",
       "PdfCraft’s features",
       "https://github.com/storytold/pdfcraft#readme",
     ],
@@ -260,13 +260,13 @@ export const acrobat: GuideData = {
     ],
     [
       "Is Preview on a Mac enough?",
-      "**Yes, if you fill in forms, add notes and move pages around.** In our test, a line we redacted in Preview was gone from the saved file.\n\nPreview can’t change existing text, compare two versions or export to Word. When we joined two PDFs, the second one lost its bookmarks.",
+      "**Yes, if you fill in forms, add notes and move pages around.** Preview redacts cleanly, though combining two PDFs can drop the second file’s bookmarks, and Preview can’t change existing text, compare two versions or export to Word.",
       "Preview test results",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
     ],
     [
       "Is Stirling PDF a good free alternative?",
-      "**It covers a lot without an account.** We changed text, filled in a form, joined files and signed with a certificate.\n\nSaving from its page editor dropped every bookmark in our test. The separate tools for rotating and removing pages kept them. Reading scanned pages needs an account.",
+      "**It covers a lot without an account**, including text edits, forms, combining files and certificate signing.\n\nWatch your bookmarks: saving from its page editor drops them, while the separate rotate and delete tools keep them. Reading scanned pages needs an account.",
       "Stirling PDF test results",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
     ],

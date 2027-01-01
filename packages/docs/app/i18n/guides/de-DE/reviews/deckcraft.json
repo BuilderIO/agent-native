@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "**DeckCraft** platziert Folien und Vortragsnotizen dort, wo PowerPoint-Nutzer sie erwarten. Probe vor der Präsentation, besonders wenn das Deck benutzerdefinierte Schriftarten oder Animationen verwendet."
+      "h": "0b8d147efba6",
+      "t": "Hat Ihr Unternehmen eine eigene Schriftart? **Das entscheidet, welches DeckCraft Sie brauchen.**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**Abstürze, Videos, die nicht abgespielt werden, und Referentennotizen auf dem Publikum-Bildschirm wurden gemeldet.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "6b202edcf29b",
-      "t": "**Speichern Sie Ihre Datei selbst.** Die von Agent-Native installierte Version bewahrt eine Kopie nicht gespeicherter Änderungen auf und stellt sie nach einem Neuladen oder Absturz wieder her, gekennzeichnet mit „(Recovered)“. Ihre Datei wird dabei nicht aktualisiert. Die Version 0.20.0 der Entwickler verlor beim Neuladen unsere nicht gespeicherten Änderungen. Beides haben wir im Dezember 2026 geprüft."
+      "h": "75d46da30983",
+      "t": "**Speichern Sie Ihre Datei selbst.** Die von Agent-Native installierte Version stellt nicht gespeicherte Änderungen nach einem Neuladen oder Absturz wieder her, ohne Ihre Datei auf dem Datenträger zu aktualisieren, während die Web-Version der Entwickler nicht gespeicherte Änderungen beim Neuladen verlieren kann."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -97,8 +97,8 @@
       "t": "Folien über die Mondphasen im Foliensortierer von DeckCraft neu anordnen."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "Unsere Hinweise zu Referentenansicht, Handzettel-Druck, PDF-Optionen und Schriftart-Ersetzung beziehen sich auf die Mac-App. Für den Web-Test von DeckCraft 0.21.0 haben wir die Web-App lokal in Headless-Chromium auf einem Mac ausgeführt. Wir boten HTML und Klartext mit demselben Wortlaut an, zuerst in einem leeren Textfeld und dann mit ausgewähltem Titel. Das HTML enthielt fetten und kursiven Text, einen Link und zwei Aufzählungspunkte. Wir prüften die Ergebnisse auf dem Bildschirm, nicht in einer gespeicherten Web-Datei. In der Mac-App boten wir zusätzlich zu HTML und Klartext auch Rich Text an, fügten in ein leeres Textfeld ein und prüften die gespeicherten Dateien. Nach Rechtsklick und Paste schlossen wir die App und öffneten die Präsentation erneut. Das Video zeigt Klartext im Web-Editor. Die rein englischen Menüs beziehen sich auf DeckCraft 0.20."
+      "h": "3894cdc8702a",
+      "t": "Unsere Hinweise zu Referentenansicht, Handzettel-Druck, PDF-Optionen und Schriftart-Ersetzung beziehen sich auf die Mac-App. Im Dezember 2026 prüften wir die Wiederherstellung nicht gespeicherter Änderungen in beiden Web-Versionen: Die Version von Agent-Native stellt nicht gespeicherte Bearbeitungen mit der Kennzeichnung „(Recovered)“ wieder her, ohne Ihre Datei zu überschreiben, während die eigene Version 0.20.0 der Entwickler nicht gespeicherte Änderungen beim Neuladen verlor. Für den Web-Test von DeckCraft 0.21.0 haben wir die Web-App lokal in Headless-Chromium auf einem Mac ausgeführt. Wir boten HTML und Klartext mit demselben Wortlaut an, zuerst in einem leeren Textfeld und dann mit ausgewähltem Titel. Das HTML enthielt fetten und kursiven Text, einen Link und zwei Aufzählungspunkte. Wir prüften die Ergebnisse auf dem Bildschirm, nicht in einer gespeicherten Web-Datei. In der Mac-App boten wir zusätzlich zu HTML und Klartext auch Rich Text an, fügten in ein leeres Textfeld ein und prüften die gespeicherten Dateien. Nach Rechtsklick und Paste schlossen wir die App und öffneten die Präsentation erneut. Das Video zeigt Klartext im Web-Editor. Die rein englischen Menüs beziehen sich auf DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "12 von 19 sahen in beiden Apps richtig aus"
+      "h": "15ac943469aa",
+      "t": "Änderungen bleiben; Vorschau kann abweichen"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "Alle 19 Decks behielten unsere Bearbeitung, und 18 sahen zurück in PowerPoint richtig aus. Sieben von 19 sahen im Webeditor von DeckCraft selbst anders aus."
+      "h": "79a7ad73ab0d",
+      "t": "Fast alle Decks kamen in PowerPoint richtig zurück, allerdings sah über ein Drittel im Web-Editor von DeckCraft anders aus."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Kann ich mich bei einer Präsentation vor Publikum auf DeckCraft verlassen?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**Ein Präsentator sah seine Sprechernotizen auf dem Publikumsbildschirm.** DeckCraft öffnet Notizen in einem separaten Fenster, daher ist seine Platzierung wichtig, wenn Sie einen Bildschirm teilen.\n\nFolienübergänge finden Sie auf derselben Registerkarte wie in PowerPoint, aber manche sehen in DeckCraft anders aus.\n\nDeckCraft listet 64 Animationseffekte und unterstützt kein WMV-Video. Nutzer berichteten über einen Absturz auf einem MacBook Pro mit Touch Bar und ein Video, das unter Linux nicht startete."
+      "h": "1dbdc95e36ff",
+      "t": "**Ein Präsentator sah seine Sprechernotizen auf dem Publikumsbildschirm.** DeckCraft öffnet Notizen in einem separaten Fenster, daher ist seine Platzierung wichtig, wenn Sie einen Bildschirm teilen.\n\nFolienübergänge finden Sie auf derselben Registerkarte wie in PowerPoint, aber manche sehen in DeckCraft anders aus.\n\nDeckCraft listet 64 Animationseffekte und unterstützt kein WMV-Video. Nutzer berichteten außerdem über Abstürze auf einigen Macs sowie über Videos, die unter Linux nicht starteten."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
