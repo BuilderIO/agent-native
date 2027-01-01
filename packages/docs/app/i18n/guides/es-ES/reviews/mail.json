@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Mediana de cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "No compatible"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail no puede abrir archivos de correo guardados.** En su lugar funciona a partir de una cuenta de Gmail conectada. No encontramos forma de abrir archivos .eml o .mbox como mensajes."
     }
   }
 }

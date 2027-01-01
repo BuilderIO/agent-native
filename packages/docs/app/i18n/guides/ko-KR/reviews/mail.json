@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "작업당 다섯 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "지원 안 함"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail은 저장된 메일 파일을 열 수 없습니다.** 대신 연결된 Gmail 계정으로 작동합니다. .eml이나 .mbox 파일을 메시지로 여는 방법은 찾지 못했습니다."
     }
   }
 }

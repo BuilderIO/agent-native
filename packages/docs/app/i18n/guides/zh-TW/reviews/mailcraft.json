@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式。Android 只支援 Microsoft 帳號。"
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "在 Linux 上以 100,000 封虛構郵件進行的另一項測試中，MailCraft 桌面應用程式開啟資料夾、排序和搜尋郵件每項都在半秒以內完成。"
     }
   }
 }

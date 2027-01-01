@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**Silencioso quando fechado, com cobertura limitada no celular.** Lembretes e alertas de correio novo aparecem apenas enquanto o MailCraft está em execução (uma configuração o mantém em execução em segundo plano), o correio agendado sai atrasado se ele não estiver, e não há app para iPhone. O Android aceita somente contas Microsoft."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "Em um teste separado no Linux com 100.000 mensagens fictícias, o app de desktop do MailCraft abriu a pasta, ordenou e encontrou e-mails em meio segundo ou menos para cada ação."
     }
   }
 }

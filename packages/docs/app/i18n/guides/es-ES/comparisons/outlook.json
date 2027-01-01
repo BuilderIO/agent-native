@@ -405,8 +405,8 @@
       "t": "En un Mac, Outlook puede devolver un mensaje a la bandeja de entrada a la hora que elijas. MailCraft aún no tiene un botón para posponer mensajes, aunque puedes añadirles un recordatorio. No encontramos la opción de posponer un mensaje en Thunderbird. Puedes archivarlo o dejarlo como no leído."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook para Mac llama a esto Programar envío. MailCraft guarda el mensaje en tu ordenador hasta que llega el momento. Si la aplicación está cerrada en ese momento, el mensaje sale tarde, la próxima vez que abras MailCraft. Enviar más tarde de Thunderbird guarda un mensaje para enviarlo después en lugar de enviarlo ahora. No encontramos ninguna opción para elegir la hora en la aplicación integrada."
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook para Mac llama a esto Programar envío. MailCraft guarda el mensaje en tu ordenador hasta que llega el momento. Si la aplicación está cerrada en ese momento, el mensaje sale tarde, la próxima vez que abras MailCraft. Enviar más tarde de Thunderbird guarda un mensaje para enviarlo después en lugar de enviarlo ahora. No encontramos ninguna opción para elegir la hora en la aplicación de escritorio de Thunderbird."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

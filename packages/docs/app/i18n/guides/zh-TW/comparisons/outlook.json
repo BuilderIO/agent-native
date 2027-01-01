@@ -405,8 +405,8 @@
       "t": "在 Mac 上，Outlook 可讓您選擇時間，將郵件移回收件匣。MailCraft 目前沒有延後處理按鈕，但您可以為郵件設定提醒。我們在 Thunderbird 中找不到郵件延後處理功能。您可以將郵件封存，或保留為未讀。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac 將此功能稱為 Schedule Send。MailCraft 會將郵件保留在你的電腦上，直到排定的寄送時間為止。如果到期時應用程式已關閉，郵件會延遲寄出，直到你下次開啟 MailCraft 為止。Thunderbird 的 Send Later 會儲存郵件以便之後寄送，而不是立即寄出。我們在內建應用程式中沒有找到選擇寄送時間的選項。"
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook for Mac 將此功能稱為 Schedule Send。MailCraft 會將郵件保留在你的電腦上，直到排定的寄送時間為止。如果到期時應用程式已關閉，郵件會延遲寄出，直到你下次開啟 MailCraft 為止。Thunderbird 的 Send Later 會儲存郵件以便之後寄送，而不是立即寄出。我們在 Thunderbird 的桌面應用程式中沒有找到選擇寄送時間的選項。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

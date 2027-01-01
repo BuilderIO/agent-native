@@ -405,8 +405,8 @@
       "t": "Mac の Outlook では、指定した時刻にメッセージを受信トレイへ戻せます。MailCraft にはまだスヌーズボタンはありませんが、メッセージにリマインダーを設定できます。Thunderbird では、メッセージのスヌーズ機能は見つかりませんでした。アーカイブするか、未読のままにできます。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac ではこれを Schedule Send と呼びます。MailCraft は、期日が来るまでメッセージをあなたのコンピューターに保持します。その時点でアプリが閉じている場合、メッセージは遅れて送信され、次に MailCraft を開いたときに出ていきます。Thunderbird の Send Later は、今すぐ送信するのではなく、後で送信するためにメッセージを保存します。組み込みアプリでは、時刻を指定するオプションは見つかりませんでした。"
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook for Mac ではこれを Schedule Send と呼びます。MailCraft は、期日が来るまでメッセージをあなたのコンピューターに保持します。その時点でアプリが閉じている場合、メッセージは遅れて送信され、次に MailCraft を開いたときに出ていきます。Thunderbird の Send Later は、今すぐ送信するのではなく、後で送信するためにメッセージを保存します。Thunderbird のデスクトップアプリでは、時刻を指定するオプションは見つかりませんでした。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

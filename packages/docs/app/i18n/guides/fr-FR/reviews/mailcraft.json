@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**Silencieux lorsqu’il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n’apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s’il ne tourne pas, et il n’y a pas d’application iPhone. Android ne prend que les comptes Microsoft."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "Lors d’un test distinct sous Linux avec 100 000 messages fictifs, l’application de bureau de MailCraft a ouvert le dossier, trié et trouvé des messages en une demi-seconde ou moins pour chaque action."
     }
   }
 }

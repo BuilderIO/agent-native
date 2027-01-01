@@ -405,8 +405,8 @@
       "t": "Sur Mac, Outlook peut remettre un message dans la boîte de réception au moment de votre choix. MailCraft n’a pas encore de bouton de rappel, mais vous pouvez définir un rappel pour un message. Nous n’avons trouvé aucune fonction de rappel de message dans Thunderbird. Vous pouvez l’archiver ou le laisser comme non lu."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook pour Mac appelle cette fonction Schedule Send. MailCraft conserve le message sur votre ordinateur jusqu'à l'heure prévue. Si l'application est alors fermée, le message partira en retard, à la prochaine ouverture de MailCraft. La fonction Send Later de Thunderbird enregistre un message pour l'envoyer plus tard au lieu de l'envoyer immédiatement. Nous n'avons trouvé aucune option permettant de choisir l'horaire dans l'application intégrée."
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook pour Mac appelle cette fonction Schedule Send. MailCraft conserve le message sur votre ordinateur jusqu'à l'heure prévue. Si l'application est alors fermée, le message partira en retard, à la prochaine ouverture de MailCraft. La fonction Send Later de Thunderbird enregistre un message pour l'envoyer plus tard au lieu de l'envoyer immédiatement. Nous n'avons trouvé aucune option permettant de choisir l'horaire dans l'application de bureau de Thunderbird."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

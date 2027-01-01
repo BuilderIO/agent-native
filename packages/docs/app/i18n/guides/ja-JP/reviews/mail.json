@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "各ジョブ5回の中央値 · Mac · 2026年12月27日"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "非対応"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail は保存されたメールファイルを開けません。** 代わりに、接続された Gmail アカウントから動作します。.eml ファイルや .mbox ファイルをメッセージとして開く方法は見つかりませんでした。"
     }
   }
 }

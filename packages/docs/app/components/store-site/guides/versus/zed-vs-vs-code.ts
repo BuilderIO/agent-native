@@ -280,7 +280,7 @@ export const zedVsVsCode: VersusGuide = {
   },
   performance: {
     summary:
-      "**Zed finished large-file edits far faster than VS Code.** These timings cover large single-file transforms only, not startup, typing or AI speed.",
+      "**Zed finished large-file edits in a fraction of a second. VS Code took a couple of seconds.** These timings cover large single-file transforms only, not startup, typing or AI speed.",
     text: {
       scope:
         "Large-file edits on signed-out desktop builds (three rounds per job, alternating order).",

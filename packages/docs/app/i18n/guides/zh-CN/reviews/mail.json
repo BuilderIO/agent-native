@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "每项任务取五轮的中位数 · Mac · 2026 年 12 月 27 日"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支持"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail 无法打开已保存的邮件文件。** 它转而从已连接的 Gmail 账号读取邮件。我们没有找到把 .eml 或 .mbox 文件作为邮件打开的方法。"
     }
   }
 }

@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Médiane de cinq passages par tâche · Mac · 27 décembre 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Non pris en charge"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail ne peut pas ouvrir de fichiers de courrier enregistrés.** Il fonctionne plutôt à partir d’un compte Gmail connecté. Nous n’avons trouvé aucun moyen d’ouvrir des fichiers .eml ou .mbox comme messages."
     }
   }
 }

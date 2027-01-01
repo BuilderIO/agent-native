@@ -91,6 +91,13 @@ export const mail: AppGuide = {
             "**Switch between accounts.** Mail connects several Gmail accounts but shows one at a time.",
           ],
         },
+        {
+          app: "Saved mail files (.eml or .mbox)",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            "**Agent-Native Mail can’t open saved mail files.** It works from a connected Gmail account instead. We found no way to open .eml or .mbox files as messages.",
+          ],
+        },
       ],
     },
     body: "**An employer or school may not allow outside apps on its Google accounts.** Gmail’s phone app already shows several accounts together, and Thunderbird can combine Gmail, Outlook and Yahoo in one desktop inbox.",

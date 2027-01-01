@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone. Android acepta solo cuentas de Microsoft."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "En una prueba aparte en Linux con 100.000 mensajes inventados, la aplicación de escritorio de MailCraft abrió la carpeta, ordenó y encontró correo en medio segundo o menos cada operación."
     }
   }
 }

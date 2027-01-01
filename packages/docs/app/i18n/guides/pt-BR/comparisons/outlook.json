@@ -405,8 +405,8 @@
       "t": "No Mac, o Outlook pode devolver uma mensagem à caixa de entrada no horário que você escolher. O MailCraft ainda não tem botão para adiar, embora você possa definir um lembrete para uma mensagem. Não encontramos a opção de adiar uma mensagem no Thunderbird. Você pode arquivá-la ou deixá-la como não lida."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "O Outlook para Mac chama isso de Schedule Send. O MailCraft mantém a mensagem no seu computador até o horário programado. Se o app estiver fechado nesse momento, a mensagem sai atrasada, na próxima vez que você abrir o MailCraft. O Send Later do Thunderbird salva uma mensagem para enviar depois, em vez de enviá-la agora. Não encontramos uma opção para escolher o horário no app integrado."
+      "h": "3ac3d1b79b7a",
+      "t": "O Outlook para Mac chama isso de Schedule Send. O MailCraft mantém a mensagem no seu computador até o horário programado. Se o app estiver fechado nesse momento, a mensagem sai atrasada, na próxima vez que você abrir o MailCraft. O Send Later do Thunderbird salva uma mensagem para enviar depois, em vez de enviá-la agora. Não encontramos uma opção para escolher o horário no app para desktop do Thunderbird."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

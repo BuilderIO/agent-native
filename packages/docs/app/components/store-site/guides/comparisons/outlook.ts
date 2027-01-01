@@ -66,7 +66,7 @@ export const outlook: GuideData = {
         id: "send-later",
         name: "Send later",
         values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in Thunderbird’s desktop app.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/releases/tag/v0.14.0",

@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Median aus fünf Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Nicht unterstützt"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail kann keine gespeicherten E-Mail-Dateien öffnen.** Es arbeitet stattdessen mit einem verbundenen Gmail-Konto. Wir haben keine Möglichkeit gefunden, .eml- oder .mbox-Dateien als Nachrichten zu öffnen."
     }
   }
 }

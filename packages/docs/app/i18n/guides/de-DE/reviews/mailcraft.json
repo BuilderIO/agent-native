@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**Still im geschlossenen Zustand, mit begrenzter Smartphone-Abdeckung.** Erinnerungen und Benachrichtigungen über neue E-Mails erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund aktiv). Geplante E-Mails gehen verspätet heraus, wenn sie nicht läuft, und es gibt keine iPhone-App. Android unterstützt nur Microsoft-Konten."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "In einem separaten Test unter Linux mit 100.000 erfundenen Nachrichten öffnete die Desktop-App von MailCraft den Ordner, sortierte und fand E-Mails in jeweils einer halben Sekunde oder weniger."
     }
   }
 }

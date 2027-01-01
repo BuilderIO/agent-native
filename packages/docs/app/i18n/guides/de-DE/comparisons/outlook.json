@@ -405,8 +405,8 @@
       "t": "Auf dem Mac kann Outlook eine Nachricht zu einem von Ihnen gewählten Zeitpunkt zurück in den Posteingang legen. MailCraft hat noch keine Schlummerfunktion, aber Sie können eine Erinnerung für eine Nachricht festlegen. In Thunderbird haben wir keine Schlummerfunktion für Nachrichten gefunden. Sie können sie archivieren oder als ungelesen markieren."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook für Mac nennt dies \"Schedule Send\" (später senden). MailCraft behält die Nachricht auf Ihrem Computer, bis sie fällig ist. Ist die App dann geschlossen, geht die Nachricht erst beim nächsten Öffnen von MailCraft los, also verspätet. Thunderbirds \"Send Later\" speichert eine Nachricht, um sie später zu senden, statt sie jetzt zu verschicken. In der integrierten App haben wir keine Option gefunden, eine Uhrzeit auszuwählen."
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook für Mac nennt dies \"Schedule Send\" (später senden). MailCraft behält die Nachricht auf Ihrem Computer, bis sie fällig ist. Ist die App dann geschlossen, geht die Nachricht erst beim nächsten Öffnen von MailCraft los, also verspätet. Thunderbirds \"Send Later\" speichert eine Nachricht, um sie später zu senden, statt sie jetzt zu verschicken. In der Desktop-App von Thunderbird haben wir keine Option gefunden, eine Uhrzeit auszuwählen."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

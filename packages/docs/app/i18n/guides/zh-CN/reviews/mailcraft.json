@@ -467,6 +467,10 @@
     "rev:mailcraft:v.bad[4]": {
       "h": "8bf2c6e7e9e5",
       "t": "**关着时很安静，手机覆盖有限。** 提醒和新邮件通知只在 MailCraft 运行时出现（有一项设置可让它在后台运行），若它不在运行，定时邮件就会晚发，而且没有 iPhone 应用。Android 只支持 Microsoft 账户。"
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "在 Linux 上使用 100,000 封虚构邮件进行的另一项测试中，MailCraft 桌面应用打开文件夹、排序和查找邮件每项都在半秒以内完成。"
     }
   }
 }

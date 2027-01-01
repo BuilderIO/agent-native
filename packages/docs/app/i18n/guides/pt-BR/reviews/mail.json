@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Mediana de cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Sem suporte"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**O Agent-Native Mail não consegue abrir arquivos de e-mail salvos.** Em vez disso, ele funciona a partir de uma conta do Gmail conectada. Não encontramos nenhuma forma de abrir arquivos .eml ou .mbox como mensagens."
     }
   }
 }

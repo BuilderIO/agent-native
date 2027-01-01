@@ -405,8 +405,8 @@
       "t": "在 Mac 上，Outlook 可以在您指定的时间将邮件移回收件箱。MailCraft 目前还没有稍后提醒按钮，不过您可以为邮件设置提醒。我们没有在 Thunderbird 中找到邮件稍后提醒功能。您可以将邮件归档，或将其保留为未读。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac 将此功能称为 Schedule Send。MailCraft 会把邮件留在你的电脑上，直到发送时间到。如果届时应用已关闭，邮件就会延迟发，到你下次打开 MailCraft 时才会发出。Thunderbird 的 Send Later 会把邮件保存起来稍后发送，而不是立即发送。我们在内置应用中没有找到可自选时间的选项。"
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook for Mac 将此功能称为 Schedule Send。MailCraft 会把邮件留在你的电脑上，直到发送时间到。如果届时应用已关闭，邮件就会延迟发，到你下次打开 MailCraft 时才会发出。Thunderbird 的 Send Later 会把邮件保存起来稍后发送，而不是立即发送。我们在 Thunderbird 的桌面应用中没有找到可自选时间的选项。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",

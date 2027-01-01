@@ -87,7 +87,7 @@ export const mailcraft: AppGuide = {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
             {
-              status: "verified",
+              status: "partial",
               text: "Per its makers",
               source: "https://github.com/storytold/mailcraft#readme",
             },
@@ -113,6 +113,11 @@ export const mailcraft: AppGuide = {
     "**Try MailCraft if you miss classic Outlook’s layout.** For a live inbox on Linux, try MailCraft’s own desktop app. The browser version you get here opens sample messages and local files. We haven’t checked a live account.\n\n**Stay with Outlook if you depend on Quick Steps, room booking, Outlook add-ins or an iPhone app**, or if your employer won’t approve another mail app.",
   feedback:
     "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nWe also tried a synthetic two-message .pst in MailCraft 0.19.0 installed through Agent-Native on a Mac. We didn’t try a real Outlook export. Apart from speed and archive imports, our information about MailCraft’s desktop app comes from its documentation. Descriptions of the Mac edition’s build and browser-mailbox copy (including saved drafts and keeping the existing browser mailbox) come from Agent-Native Desktop’s source (public Desktop 0.2.2286), not live account tests, and all MailCraft screenshots and clips show synthetic sample mail. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
+  method: [
+    [
+      "In a separate test on Linux with 100,000 made-up messages, MailCraft’s desktop app opened the folder, sorted and found mail in half a second or less each.",
+    ],
+  ],
   original: "outlook",
   notes: {
     "all-inboxes":
