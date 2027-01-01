@@ -237,8 +237,8 @@
       "t": "**Usa otra herramienta para empaquetar una app o un proyecto de código.** Un ZIP creado en RustyFiles puede omitir un archivo vinculado sin avisar, y un programa incluido puede dejar de funcionar tras descomprimirlo (el nuestro no funcionó)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "c9d80da0b157",
-      "t": "**A una copia descomprimida pueden faltarle archivos vinculados.**"
+      "h": "c0f9e9755557",
+      "t": "**Descomprimir también puede romper una app.** Cuando RustyFiles descomprimió un ZIP, perdió un enlace y el permiso que permite ejecutar un archivo. Usa otra herramienta también para eso."
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

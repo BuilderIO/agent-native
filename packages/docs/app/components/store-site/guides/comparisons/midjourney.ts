@@ -6,7 +6,7 @@ export const midjourney: GuideData = {
   slug: "midjourney",
   trial: midjourneyTrial,
   gridIntro:
-    "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
+    "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.\n\n**Try a prompt you know well before switching.** The same words can give you a different picture. With one studio photo prompt, Midjourney got the studio look right more often, and InvokeAI with SDXL Base got the lighting right more often.",
   grid: {
     apps: ["Midjourney", "ComfyUI", "InvokeAI"],
     rows: [

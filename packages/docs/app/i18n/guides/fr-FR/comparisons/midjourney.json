@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "Un PNG ComfyUI peut **ramener les étapes** qui l'ont créé. Retirez les données du flux de travail et vous n'obtenez que l'image."
+      "h": "2274b6c2488d",
+      "t": "Vous pouvez passer votre prompt Midjourney préféré à un générateur d’images gratuit. **Les mêmes mots** vous donneront-ils le même rendu ?"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -453,8 +453,8 @@
       "t": "Le PNG peut embarquer sa recette"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "Faites glisser un PNG créé dans ComfyUI sur le canevas pour rouvrir ses étapes. **Vous aurez besoin des modèles et modules complémentaires pour exécuter ces étapes.**"
+      "h": "a1ffbf985cf8",
+      "t": "Faites glisser un PNG créé dans ComfyUI sur le canevas pour rouvrir ses étapes. Si les données du flux de travail ont été retirées, vous n’obtiendrez que l’image. **Vous aurez besoin des modèles et modules complémentaires pour exécuter ces étapes.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "Comment nous avons chronométré les essais et chaque exécution"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**Midjourney ne nécessite aucune installation locale.** Les trois applications créent des images à partir de mots et permettent d’en modifier certaines parties.\n\nInvokeAI offre une prise en main plus simple sur votre ordinateur, tandis que ComfyUI vous permet de réutiliser les mêmes étapes pour une autre image."
+      "h": "c273cbcfd128",
+      "t": "**Midjourney ne nécessite aucune installation locale.** Les trois applications créent des images à partir de mots et permettent d’en modifier certaines parties.\n\nInvokeAI offre une prise en main plus simple sur votre ordinateur, tandis que ComfyUI vous permet de réutiliser les mêmes étapes pour une autre image.\n\n**Essayez un prompt que vous connaissez bien avant de changer.** Les mêmes mots peuvent donner une autre image. Avec un prompt de photo de studio, Midjourney a plus souvent réussi le rendu studio, et InvokeAI avec SDXL Base a plus souvent réussi l’éclairage."
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",

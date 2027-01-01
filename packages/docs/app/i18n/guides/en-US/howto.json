@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "AI coding",
+    "editors": "Terminals and code editors",
+    "files": "PDFs, photos and design files",
+    "diagrams": "Diagrams and notes",
+    "media": "Audio and video"
+  },
   "editPsd": {
     "title": "How to open a PSD file without Photoshop",
     "description": "View a PSD on a Mac or in your browser. To change the text, find the editable layer, replace the words and save a layered copy in PhotoCraft.",
@@ -94,7 +101,7 @@
     "exportAlt": "Reopened SVG showing the red sun, both mountain slopes and a white margin",
     "exportCaption": "The white background is a separate shape in this SVG.",
     "edges": "Choose @exportsvg. Click @ok in SVG Options and save under a new name. Open the file in a browser. If an edge is missing, fit the whole design inside the artboard and export again. Zoom in on straight edges. Tracing can leave small bumps, and the SVG keeps any empty space on the artboard.",
-    "verify": "To check that you have editable shapes, open the SVG in a text editor. The @finished contains three paths and no embedded image. You can try the same edit on the @original.",
+    "verify": "Open the SVG in a text editor and search for <path to find the editable outlines. Search for <image to see whether the file also contains an image. The @finished has three paths and no embedded image. You can try the same edit on the @original.",
     "detailed": "How VectorCraft handles detailed images",
     "alternatives": "Compare Illustrator alternatives",
     "finished": "finished SVG",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "How to create and use snippets in VS Code",
-    "description": "Save repeated code as a snippet. Type rcmp to insert a React component, then press Tab to fill in the parts that change. Its name updates everywhere as you type.",
+    "description": "Save repeated code as a snippet. Type rcmp, press Enter and you get a whole React component. Name it once and the name updates everywhere.",
     "create": "1. Create a project snippet",
     "fileCaption": "Create a snippet file for the open project.",
     "project": "In Visual Studio Code, open an existing React and TypeScript project. The project supplies React, its types and the JSX settings.",
@@ -118,7 +125,7 @@
     "expand": "Create a TSX file such as `PriceCard.tsx` in your source folder. Type `rcmp`, select **React TypeScript Component** and press `Enter`. If suggestions stay hidden, press `Ctrl+Space`.",
     "example": "For example, type `PriceCard`, press `Tab`, type `heading`, press `Tab` again and type `article`. Check that the closing tag changed too.",
     "finish": "Dismiss any tag suggestion with `Escape` so the next `Tab` takes you below the heading. Type `<p>Starter plan</p>` there and save.",
-    "troubleshooting": "If `rcmp` is missing, check that the language mode is `TypeScript React` and that you opened the project containing the snippet.",
+    "troubleshooting": "If `rcmp` is missing, check that the language mode is `TypeScript React` and that you opened the project containing the snippet. If suggestions still omit it, delete the prefix and run **Insert Snippet** from the Command Palette. Choose **React TypeScript Component**.",
     "adapt": "For your own snippet, choose a short `prefix` and put the lines you often retype in `body`. Give repeated values the same number so you enter them only once.",
     "syntax": "VS Code snippet syntax",
     "compare": "Compare VS Code alternatives",
@@ -148,7 +155,7 @@
       "caption": "Budget is page 4. It should be the only highlighted thumbnail.",
       "text1": "In PdfCraft, click **+ Open…** and choose your PDF.",
       "text2": "Click **Organize pages** on the left. Select the page you want to remove. Click any other highlighted thumbnail to deselect it.",
-      "text3": "In the practice file, only **Budget** should have a tick and a blue outline. **Pages selected** should show 4."
+      "text3": "In the practice file, only **Budget** should have a tick and a blue outline. The 4 under **Pages selected** is the page number. You’re deleting just one page."
     },
     "step2": {
       "heading": "2. Delete the selected page",
@@ -198,7 +205,7 @@
     "step5": {
       "heading": "5. Check the saved answers",
       "caption": "Check all four answers and three checkboxes in Preview.",
-      "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
+      "text1": "Reopen the saved copy in your PDF reader. On a Mac, open Preview, press **Command+O**, select the saved copy and click **Open**.",
       "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
     },
     "preview": "On a Mac, you can fill out a form in Preview. Choose **File → Duplicate** so you keep a blank copy, then click a field and type. If you can’t type, click **Show Form Filling Toolbar** and add a text box. Save the copy when you’re done.",
@@ -338,7 +345,7 @@
     "testWhy": "File-scoped commands verify edits fast without hanging in watch mode.",
     "rootTarget": "Root CLAUDE.md",
     "rootRole": "Repo-wide commands, entrypoints and traps needed on every session.",
-    "localRole": "Gitignored personal sandbox URLs, test data or machine quirks.",
+    "localRole": "Add CLAUDE.local.md to .gitignore before saving personal sandbox URLs, test data or machine quirks there.",
     "rulesRole": "Directory or glob rules with paths: frontmatter (or subdirectory CLAUDE.md); loads on demand.",
     "skillsRole": "Multi-step workflows and reference playbooks; loads on demand or via /<name>.",
     "hooksTarget": "Hooks (.claude/settings.json) or CI",
@@ -346,7 +353,7 @@
     "license": "@license license",
     "lead": "Put the commands, unusual conventions and traps Claude cannot infer from your code into a short @file. Skip folder tours, linter rules and all-caps warnings written for older models.",
     "start": "Start with project-specific instructions",
-    "template": "Copy the @file starter to your repo root and swap in your own commands and paths.",
+    "template": "Prefer to start by hand? Copy the @file starter to your repo root and swap in your own commands and paths. If you already have a draft, copy only the lines you need.",
     "tests": "**Exact commands:** fast single-file test run plus the watch-mode warning.",
     "exemplar": "**Exemplar & legacy folder:** one file to imitate and one frozen folder to skip, with *why*.",
     "hidden": "**Hidden traps:** zero-downtime migration rules and local mock prerequisites.",
@@ -366,7 +373,7 @@
     "share": "Share one AGENTS.md across tools",
     "automatic": "In Claude Code v2.1.277+, Claude reads @agents and @nested natively whenever there is no @file, @project or @personal in your working directory or above it.",
     "openCodeMods": "@opencode reads the same @agents file. With Agent-Native, you can customize it with your own agent or try community mods like @reviewmod and @bookmarks.",
-    "warning": "Adding @personal suppresses @agents under the default @either setting; open @config and set @setting to @both to load both, or import @include from @file.",
+    "warning": "Adding @personal suppresses @agents under the default @either setting. Open @config and set @setting to @both to load both. You can also import @include from @file. Use this import if the setting is missing.",
     "verify": "**Confirm load:** start @claude from your project root, enter @context and check @files.",
     "missing": "**Missing file:** check @pwd, verify @file or @project spelling and run @memorycommand to inspect full paths.",
     "scoped": "**Scoped files:** subdirectory files and @paths rules appear only after Claude opens a matching file.",
@@ -386,6 +393,7 @@
   },
   "rawExport": {
     "title": "How to convert RAW photos to full-size JPEGs",
+    "photos": "RAW photos already in the Photos app on your Mac? You don’t need anything else. Select them and choose **File → Export → Export Photos…**. Set **Photo Kind** to **JPEG**, click the arrow beside it and set **Size** to **Full Size**. Skip **Export Unmodified Original**, which gives you the RAW file again.",
     "description": "LightCraft is a free, open-source photo editor. It can export a whole batch of RAW photos as JPEGs at their original dimensions.",
     "step1": {
       "heading": "1. Import the RAW files",
@@ -506,8 +514,8 @@
     "defineCaption": "One workspace can register several webhook endpoints.",
     "connect": "2. Connect related tables",
     "relationship": "Add a relationship line for each pair of related tables. To track retries, give each attempt its own row and link it to the endpoint.",
-    "append": "Append the next block below the final brace in @code. Each attempt gets a new @id but keeps the same @eid. Add @retry inside the last braces and look for the new row.",
-    "download": "Download the complete Mermaid source",
+    "append": "Append the next block below the final brace in @code. Retries for the same endpoint share an @eid, but each attempt gets its own @id. Add @retry on a new line inside the last braces and look for the new row in the preview.",
+    "download": "Download the three-table example before adding retry_number",
     "connectCaption": "The third table appears below the endpoint automatically.",
     "preview": "3. Preview the diagram in Markdown",
     "fences": "In a Markdown editor with Mermaid support, put @begin on its own line above the diagram and @end below it. These fences tell the preview to render a diagram.",
@@ -529,7 +537,7 @@
     "lead": "Pick up where you left off yesterday. Set up a template for decisions, open questions and the next experiment, then open today’s note with one command.",
     "choose": "1. Choose a note to reuse",
     "question": "In your vault, keep the sections in your daily template and add a question under @questions, such as “What’s blocking the release?”",
-    "create": "No template yet? Create a note for decisions, questions and experiments or save @md under an unused name in your templates folder. If the template is already connected, skip to step 4.",
+    "create": "No template yet? If you don’t have a templates folder, create one in your vault. In that folder, create a note for decisions, questions and experiments or save @md under an unused name. If your daily template is already connected, skip to step 4.",
     "yaml": "In the note’s source, quote the date placeholder in the properties block so the YAML stays valid until Obsidian fills it in.",
     "folder": "2. Choose the template folder",
     "plugins": "In @plugins turn on @templates and @daily. Both come with Obsidian. In @folder choose your existing folder.",
@@ -565,7 +573,7 @@
     "source": "Open @editor. Replace the sample in the @code pane on the left with your source or the checkout example below. Omit Markdown backticks. The preview appears on the right.",
     "arrows": "In @arrow, Customer sends the message to Store. The text after the colon labels the arrow. Read the four arrows from top to bottom. Dashed arrows show the replies here.",
     "previewCaption": "Customer, Store and Payment each get a vertical line.",
-    "edit": "2. Edit the diagram and watch the preview",
+    "edit": "2. Edit a message or show two outcomes",
     "rename": "Edit a message and watch the preview change. In the example, try replacing @submit with @place. If you’re done, skip to step 3.",
     "branch": "To show two outcomes, replace the last two replies with the block below. Use @alt for the first outcome and @else for the other. A frame should surround both. If the diagram disappears, check the closing @endword.",
     "editCaption": "The store sends a receipt only when payment succeeds. Otherwise it asks for another card.",
@@ -573,7 +581,7 @@
     "save": "Open @actions at the bottom left, click @svg, choose a folder and click @save. Keep the text separately for future edits.",
     "exportCaption": "Choose SVG in Actions and save the diagram.",
     "verify": "Check the saved diagram",
-    "check": "Open the SVG in a browser. If labels are clipped, enlarge the window or zoom out. In the example, check all three participants. Messages 3–4 show approval and 5–6 a decline. Only one pair happens per checkout.",
+    "check": "Open the SVG in a browser. If labels are clipped, enlarge the window or zoom out. Check that all three participants are visible. The original checkout has four arrows. If you added both outcomes, look for six. Messages 3–4 show approval and 5–6 a decline. Only one pair happens per checkout.",
     "verifyCaption": "The saved diagram shows six arrows and both payment outcomes.",
     "download": "Download the complete example",
     "syntax": "Mermaid sequence diagram syntax"
@@ -589,7 +597,7 @@
     "upload": "In a blank drawDB diagram, choose @importsql then @upload. Click the upload area, choose your schema file (@example here) and click @import. Zoom out and drag table headers apart to reveal the lines.",
     "loadCaption": "The example has three tables and two relationships.",
     "trace": "2. Trace the foreign keys",
-    "follow": "Click the line from @customerid to @customer to find who placed the order. Then follow @orderid to @order. The @single means one order and @multiple means it can have many items.",
+    "follow": "Click the line from @customerid to @customer to see which columns link each order to a customer. Then follow @orderid to @order. The @single means one order and @multiple means it can have many items.",
     "missing": "Missing a line? Check the @foreign clauses in @orders and @items. A column name alone doesn’t define a relationship.",
     "traceCaption": "The selected line turns blue.",
     "share": "3. Save and share the diagram",

@@ -57,8 +57,8 @@
       "t": "O Univer Sheets incorpora uma planilha gratuita ao seu próprio app web, com fórmulas, classificação, filtros, comentários e regras de cores. Arquivos do Excel, gráficos e edição ao vivo são recursos pagos, a partir de $99 por mês."
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "O **Univer Sheets** permite colocar uma planilha interativa no seu site de graça. Downloads em Excel e gráficos custam mais."
+      "h": "f01844d950c1",
+      "t": "Coloque um orçamento no seu site com o **Univer Sheets** e os clientes poderão mudar as quantidades e acompanhar o total. Essa parte é gratuita. Quanto vai custar deixar baixar como arquivo Excel?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "Colado em células separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "Colamos uma pequena lista fictícia, e cada valor ficou em sua própria célula."
+      "h": "439779846c7f",
+      "t": "Para uma lista pequena, você pode colar os valores na planilha gratuita sem importar a pasta de trabalho."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

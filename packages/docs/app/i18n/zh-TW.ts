@@ -1730,7 +1730,8 @@ const messages = {
     useCasesIntro:
       "選擇你反覆執行的工作，或瀏覽{{articles}}，尋找範本和操作指南。",
     articles: "文章",
-    articlesIntro: "借助 AI 代理完成重複性工作的指南與說明。",
+    articlesIntro:
+      "AI 程式設計工具實驗，以及每週要做的會議、報告和簡報的分步協助。",
     articleCount_other: "{{count}} 篇文章",
     copyPage: "複製頁面",
     enlargeImage: "放大圖片",

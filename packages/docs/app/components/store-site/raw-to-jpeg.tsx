@@ -18,6 +18,7 @@ export default function RawExport() {
   return (
     <>
       <TaskHero app="lightcraft" title={t("store.howto.rawExport.title")}>
+        <Instruction text={t("store.howto.rawExport.photos")} />
         <TaskLinkedText
           label="LightCraft"
           href={path("/apps/store/lightcraft/")}

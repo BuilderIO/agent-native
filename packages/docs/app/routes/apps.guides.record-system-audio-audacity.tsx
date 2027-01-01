@@ -129,13 +129,14 @@ export default function Page() {
             echo.
           </p>
           <p>
-            Click <strong>Record</strong> (<kbd>R</kbd>) and click{" "}
-            <strong>Allow</strong> if macOS asks for microphone access. Audacity
-            captures everything playing through that output (including other
-            open apps and alert sounds), so pause other apps first. Play your
-            demo or the <a href="#test-cue">stereo test cue below</a>, click
-            back in Audacity and press <kbd>Space</kbd> to stop, then pause the
-            browser player before pressing <kbd>Space</kbd> to listen back.
+            Pause other apps first. Audacity captures everything playing through
+            that output, including other open apps and alert sounds. Click{" "}
+            <strong>Record</strong> (<kbd>R</kbd>) and click{" "}
+            <strong>Allow</strong> if macOS asks for microphone access. Play
+            your demo or the <a href="#test-cue">stereo test cue below</a>, then
+            return to Audacity and press <kbd>Space</kbd> to stop. Pause the
+            browser player, switch back to Audacity and press <kbd>Space</kbd>{" "}
+            to listen back.
           </p>
         </TaskStep>
 
@@ -219,7 +220,8 @@ export default function Page() {
               3. Start playback first, then press Record
             </h3>
             <p className="m-0">
-              Windows WASAPI loopback pauses until sound is playing and captures
+              Windows WASAPI loopback needs an active audio stream to record. It
+              can record silence while the stream is running and captures
               everything playing through that output. Pause other apps first,
               start your demo or the{" "}
               <a href="#test-cue">stereo test cue below</a> (with{" "}

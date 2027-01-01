@@ -237,8 +237,8 @@
       "t": "**앱이나 코드 프로젝트를 묶을 때는 다른 도구를 사용하세요.** RustyFiles로 만든 ZIP은 경고 없이 링크된 파일을 빠뜨릴 수 있고, 함께 들어 있던 프로그램은 압축을 푼 뒤 실행되지 않을 수 있습니다(저희 사본이 그랬습니다)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "c9d80da0b157",
-      "t": "**압축을 푼 복사본에 연결 파일이 없을 수도 있습니다.**"
+      "h": "c0f9e9755557",
+      "t": "**압축을 푸는 것만으로도 앱이 깨질 수 있습니다.** RustyFiles가 ZIP을 풀 때 링크와 파일 실행을 허용하는 권한을 잃었습니다. 그럴 때도 다른 도구를 사용하세요."
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

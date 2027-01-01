@@ -1904,7 +1904,7 @@ const deDE = {
       "Wähle die Arbeit, die du immer wieder erledigst, oder stöbere in den {{articles}} nach Vorlagen und Anleitungen.",
     articles: "Artikel",
     articlesIntro:
-      "Anleitungen und Erklärungen für wiederkehrende Arbeit mit KI-Agenten.",
+      "Experimente mit KI-Coding-Tools und Schritt-für-Schritt-Hilfe für die Besprechungen, Berichte und Präsentationen, die du jede Woche machst.",
     articleCount_one: "{{count}} Artikel",
     articleCount_other: "{{count}} Artikel",
     copyPage: "Seite kopieren",

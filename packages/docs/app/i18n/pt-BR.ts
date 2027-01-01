@@ -1890,7 +1890,7 @@ const ptBR = {
       "Escolha o trabalho que você faz repetidamente, ou explore os {{articles}} para encontrar modelos e tutoriais.",
     articles: "Artigos",
     articlesIntro:
-      "Guias e explicações para trabalho recorrente com agentes de IA.",
+      "Experimentos com ferramentas de programação com IA e ajuda passo a passo com as reuniões, relatórios e apresentações que você faz toda semana.",
     articleCount_one: "{{count}} artigo",
     articleCount_many: "{{count}} de artigos",
     articleCount_other: "{{count}} artigos",

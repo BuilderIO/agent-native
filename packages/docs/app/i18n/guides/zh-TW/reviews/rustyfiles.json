@@ -237,8 +237,8 @@
       "t": "**打包應用程式或程式碼專案時，請改用其他工具。** 使用 RustyFiles 製作的 ZIP 可能在沒有警告的情況下漏掉連結檔案，內含的程式在解壓縮後也可能無法執行（我們的就無法執行）。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "c9d80da0b157",
-      "t": "**解壓後的副本可能會缺少連結檔案。**"
+      "h": "c0f9e9755557",
+      "t": "**解壓也會弄壞應用程式。** RustyFiles 解壓一個 ZIP 時，遺失了一個連結和讓檔案可執行的權限。這種情況也請改用其他工具。"
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

@@ -237,8 +237,8 @@
       "t": "**Verwende ein anderes Tool, um eine App oder ein Codeprojekt zu packen.** Eine in RustyFiles erstellte ZIP-Datei kann eine verknüpfte Datei ohne Warnung auslassen, und ein mitgeliefertes Programm kann nach dem Entpacken nicht laufen (unseres lief nicht)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "c9d80da0b157",
-      "t": "**In einer entpackten Kopie können verknüpfte Dateien fehlen.**"
+      "h": "c0f9e9755557",
+      "t": "**Entpacken kann auch eine App beschädigen.** Als RustyFiles eine ZIP entpackte, gingen ein Link und die Berechtigung verloren, die eine Datei ausführbar machen. Verwende dafür auch ein anderes Tool."
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

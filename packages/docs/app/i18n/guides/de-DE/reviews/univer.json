@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "**Univer Sheets** lässt dich kostenlos eine interaktive Tabellenkalkulation auf deiner Website einbinden. Excel-Downloads und Diagramme kosten extra."
+      "h": "f01844d950c1",
+      "t": "Stelle ein Angebot mit **Univer Sheets** auf deine Website, und Kunden können die Mengen ändern und die Summe beobachten. Dieser Teil ist kostenlos. Was kostet es, sie die Datei als Excel herunterladen zu lassen?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "In getrennte Zellen eingefügt"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "Wir haben eine kleine erfundene Liste eingefügt, und jeder Wert landete in einer eigenen Zelle."
+      "h": "439779846c7f",
+      "t": "Für eine kleine Liste kannst du die Werte in die kostenlose Tabelle einfügen, ohne die Arbeitsmappe zu importieren."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

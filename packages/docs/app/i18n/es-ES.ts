@@ -1899,7 +1899,7 @@ const esES = {
       "Elige el trabajo que haces una y otra vez, o explora los {{articles}} para encontrar plantillas y guías prácticas.",
     articles: "Artículos",
     articlesIntro:
-      "Guías y explicaciones para el trabajo recurrente con agentes de IA.",
+      "Experimentos con herramientas de codificación con IA y ayuda paso a paso con las reuniones, los informes y las presentaciones que haces cada semana.",
     articleCount_one: "{{count}} artículo",
     articleCount_many: "{{count}} de artículos",
     articleCount_other: "{{count}} artículos",

@@ -192,43 +192,73 @@ export const ollamaGuide = {
   description:
     "Set up OpenCode with a model that runs on your own Mac. Pick one that fits, give it enough room for your code and turn off slow thinking before your first edit.",
 };
-export const taskGuides = [
-  ollamaGuide,
-  audacitySystemAudioGuide,
-  audacityNoiseGuide,
-  pdfEditGuide,
-  ghosttyThemesGuide,
-  vsCodeThemesGuide,
-  ghosttyShadersGuide,
-  ghosttyIterm2Guide,
-  zedVsCodeGuide,
-  dockerGuide,
-  hyperframesRemotionGuide,
-  piGuide,
-  opencodePluginsGuide,
-  t3OpenCodeGuide,
-  codexGuide,
-  openCodeClaudeGuide,
-  aiGuide,
-  logoGuide,
-  tldrawExcalidrawGuide,
-  excalidrawGuide,
-  ghosttyGuide,
-  claudeGuide,
-  sequenceGuide,
-  rawGuide,
-  comfyuiImageToVideoGuide,
-  snippetGuide,
-  pdfDeleteGuide,
-  worktreeGuide,
-  mermaidGuide,
-  obsidianGuide,
-  psdGuide,
-  pdfGuide,
-  pdfFormGuide,
-  sqlGuide,
-  visioGuide,
-];
+export const taskGroups = [
+  {
+    key: "agents",
+    guides: [
+      ollamaGuide,
+      dockerGuide,
+      piGuide,
+      opencodePluginsGuide,
+      t3OpenCodeGuide,
+      codexGuide,
+      openCodeClaudeGuide,
+      claudeGuide,
+    ],
+  },
+  {
+    key: "editors",
+    guides: [
+      ghosttyThemesGuide,
+      vsCodeThemesGuide,
+      ghosttyShadersGuide,
+      ghosttyIterm2Guide,
+      zedVsCodeGuide,
+      ghosttyGuide,
+      snippetGuide,
+      worktreeGuide,
+    ],
+  },
+  {
+    key: "files",
+    guides: [
+      pdfEditGuide,
+      pdfGuide,
+      pdfFormGuide,
+      pdfDeleteGuide,
+      aiGuide,
+      logoGuide,
+      psdGuide,
+      rawGuide,
+    ],
+  },
+  {
+    key: "diagrams",
+    guides: [
+      tldrawExcalidrawGuide,
+      excalidrawGuide,
+      sequenceGuide,
+      mermaidGuide,
+      sqlGuide,
+      visioGuide,
+      obsidianGuide,
+    ],
+  },
+  {
+    key: "media",
+    guides: [
+      audacitySystemAudioGuide,
+      audacityNoiseGuide,
+      hyperframesRemotionGuide,
+      comfyuiImageToVideoGuide,
+    ],
+  },
+] as const;
+export const taskGuides: {
+  path: string;
+  title: string;
+  description: string;
+}[] = taskGroups.flatMap(({ guides }) => [...guides]);
 export const taskIndex = {
   path: "/apps/guides/",
   title: howto.title,
