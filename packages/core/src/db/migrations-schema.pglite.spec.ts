@@ -210,6 +210,7 @@ describe("runMigrations with dedicated app schema (PGlite)", () => {
       const exec = getDbExec();
       const origExecute = exec.execute.bind(exec);
       let firstProbe = true;
+      // raw-sql-ok: test spy simulating PostgreSQL 3F000 missing-schema error
       const spy = vi.spyOn(exec, "execute").mockImplementation(async (stmt) => {
         const sql =
           typeof stmt === "string" ? stmt : (stmt as { sql: string }).sql;
