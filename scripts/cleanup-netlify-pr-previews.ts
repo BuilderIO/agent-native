@@ -287,6 +287,9 @@ export function mergeDeployTargets(
   );
 }
 
+const IN_PROGRESS_NETLIFY_DEPLOY_STATE =
+  /Cannot delete a deploy in the (new|enqueued|building|uploading|uploaded|preparing|processing|retrying) state/i;
+
 async function deleteNetlifyDeploy(input: {
   authToken: string;
   deployId: string;
@@ -304,12 +307,13 @@ async function deleteNetlifyDeploy(input: {
   if (response.status === 404) return;
   if (!response.ok) {
     const body = await response.text();
-    if (
-      response.status === 405 &&
-      body.includes("Cannot delete a deploy in the uploading state")
-    ) {
+    const inProgressMatch =
+      response.status === 405
+        ? body.match(IN_PROGRESS_NETLIFY_DEPLOY_STATE)
+        : null;
+    if (inProgressMatch) {
       console.warn(
-        `Netlify deleteSiteDeploy ${input.deployId} is still uploading; a later sweep will retry it.`,
+        `Netlify deleteSiteDeploy ${input.deployId} is still ${inProgressMatch[1].toLowerCase()}; a later sweep will retry it.`,
       );
       return;
     }

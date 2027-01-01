@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { renderedText, settleAuthGate } from "../lib/app";
 import {
+  authOriginFor,
   isGoogleOnly,
   originFor,
   productionHostFor,
@@ -51,10 +52,12 @@ for (const site of sites) {
         gate.gated,
         `${site.id} served ${target} without a sign-in surface`,
       ).toBe(true);
+      const expectedAuthOrigin = authOriginFor(site);
+      // oracle-change: apps backed by a separate API server sign in on that server's origin and return via /_agent-native/auth/ui-return
       expect(
         new URL(gate.url).origin,
-        `${site.host} bounced an anonymous visitor off its own origin to ${gate.url}`,
-      ).toBe(origin);
+        `${site.host} bounced an anonymous visitor off its expected auth origin (${expectedAuthOrigin}) to ${gate.url}`,
+      ).toBe(expectedAuthOrigin);
 
       const url = new URL(gate.url);
       const continuation = [...url.searchParams.entries()].find(([key]) =>

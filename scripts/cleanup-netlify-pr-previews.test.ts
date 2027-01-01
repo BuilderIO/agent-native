@@ -178,6 +178,20 @@ test("defers an uploading deploy delete to the next scheduled sweep", () => {
   assert.match(result.stderr, /still uploading/i);
 });
 
+test("defers preparing and new deploy deletes to the next scheduled sweep", () => {
+  for (const state of ["preparing", "new"]) {
+    const result = runClosedPrSweep(
+      JSON.stringify({
+        code: 405,
+        message: `Cannot delete a deploy in the ${state} state`,
+      }),
+    );
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stderr, new RegExp(`still ${state}`, "i"));
+  }
+});
+
 test("keeps unrelated deploy delete failures observable", () => {
   const result = runClosedPrSweep(
     JSON.stringify({ code: 405, message: "Delete is not permitted" }),

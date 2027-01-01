@@ -2,7 +2,8 @@
   {
     "id": "analytics",
     "siteId": "5ff4aa83-7a85-4719-a409-e969ee1afc8d",
-    "host": "beta.analytics.agent-native.com"
+    "host": "beta.analytics.agent-native.com",
+    "apiOrigin": "https://analytics-api.agent-native.com"
   },
   {
     "id": "assets",
@@ -38,7 +39,8 @@
   {
     "id": "design",
     "siteId": "31e65ebd-a1c4-4932-b0bd-d63687e17018",
-    "host": "beta.design.agent-native.com"
+    "host": "beta.design.agent-native.com",
+    "apiOrigin": "https://design-api.agent-native.com"
   },
   {
     "id": "dispatch",
