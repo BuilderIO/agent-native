@@ -25,8 +25,8 @@
       "t": "**Préparez-vous à découvrir une nouvelle façon de travailler, sauf si vous créez déjà des pages web.** Il y a un aperçu et une timeline, mais le projet, c’est la page web qui se trouve derrière.\n\nSi vous ne connaissez pas le HTML, un agent IA peut effectuer les modifications.\n\n**HyperFrames convient aux vidéos que vous réalisez régulièrement.** Pour le compositing, restez sur After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**Prévoyez d’exporter depuis la ligne de commande.** Nous avons ainsi obtenu des fichiers MP4 qui fonctionnaient.\n\nDans la version que vous installez ici, l’export a échoué sur Mac, car il ne parvenait pas à trouver ou à télécharger Chrome."
+      "h": "a00f772d2bb4",
+      "t": "**Prévoyez d’exporter depuis la ligne de commande.**\n\nDans la version que vous installez ici, l’export a échoué sur Mac, car il ne parvenait pas à trouver ou à télécharger Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Un export Bodymovin est un fichier séparé. Nous n’avons pas testé cette méthode."
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "Fonctionne ; l’export depuis l’éditeur a échoué"
+      "h": "1099857558ed",
+      "t": "MP4 en ligne de commande"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",

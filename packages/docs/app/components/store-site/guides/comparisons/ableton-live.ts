@@ -263,7 +263,7 @@ export const abletonLive: GuideData = {
     ],
     [
       "Can I record vocals in openDAW or Helio?",
-      "**On the openDAW website, yes. In Helio, no.**\n\nopenDAW’s website keeps every take on its own track, but the edition you install with Get can’t record.\n\nHelio works with notes, not recordings.",
+      "**On the openDAW website, yes. In Helio, no.**\n\nopenDAW’s website keeps every take on its own track, but the version you install here can’t record.\n\nHelio works with notes, not recordings.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],

@@ -68,7 +68,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "41 of 63 scores matched" },
-            "**Check lyrics and rhythms against the original.** MuseScore sometimes dropped the second lyric on a note. All 18 scores that needed warnings dismissed had changed note lengths.",
+            "**Check lyrics and rhythms against the original.** A second lyric on one note can disappear. In our set of medieval scores, every file that needed a warning dismissed had changed note lengths.",
           ],
         },
         {

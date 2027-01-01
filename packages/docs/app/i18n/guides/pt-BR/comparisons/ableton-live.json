@@ -5,8 +5,8 @@
       "t": "Começar uma faixa a partir de loops é mais fácil do que migrar um projeto do Live mantendo seus **instrumentos e plug-ins** intactos."
     },
     "alt:ableton-live:quickTake": {
-      "h": "613b25952858",
-      "t": "Mantenha o **Ableton Live** para plug-ins VST.\nExperimente o **Helio** para compor melodias.\nEscolha o **openDAW** pelos instrumentos integrados. Para gravar vocais, use o site. A edição Get não tem gravação por microfone."
+      "h": "f1954049f826",
+      "t": "Mantenha o **Ableton Live** para plug-ins VST.\nExperimente o **Helio** para compor melodias.\nEscolha o **openDAW** pelos instrumentos integrados. Para gravar vocais, use o site. A versão instalada aqui não tem gravação por microfone."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -145,8 +145,8 @@
       "t": "Um padrão inventado de hi-hat de oito notas no openDAW Studio. Apertar play move a cabeça de reprodução pela linha do tempo e pelo piano roll enquanto o medidor de nível sobe, depois a reprodução para e volta ao compasso um."
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "85bf65a6aa73",
-      "t": "**O openDAW é a alternativa gratuita mais parecida** se você aciona clipes no Live e mixa em uma linha do tempo. Use o site para gravar ou trabalhar com outra pessoa, porque a edição instalada com Get exige ferramentas de desenvolvedor e não inclui esses dois recursos."
+      "h": "fddff8100283",
+      "t": "**O openDAW é a alternativa gratuita mais parecida** se você aciona clipes no Live e mixa em uma linha do tempo. Use o site para gravar ou trabalhar com outra pessoa, porque a edição instalada aqui exige ferramentas de desenvolvedor e não inclui esses dois recursos."
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
@@ -161,8 +161,8 @@
       "t": "**O andamento não fica fixo.** A documentação do openDAW explica como automatizar o andamento para acelerar um refrão ou desacelerar o final."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "7cefab597573",
-      "t": "**O site e a edição que você instala com o Get mantêm bibliotecas separadas.** Para mover um projeto entre Macs, salve um pacote .odb. No site, as 16 faixas de áudio foram reproduzidas em um segundo Mac. Ainda não tentamos mover um pacote entre edições."
+      "h": "63862997dde9",
+      "t": "**O site e a edição que você instala aqui mantêm bibliotecas separadas.** Para mover um projeto entre Macs, salve um pacote .odb. Ainda não tentamos mover um pacote entre edições."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -649,8 +649,8 @@
       "t": "Posso gravar vocais no openDAW ou no Helio?"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "8bbdbb77cb58",
-      "t": "**No site do openDAW, sim. No Helio, não.**\n\nO site do openDAW mantém cada take em sua própria faixa, mas a edição que você instala com Get não pode gravar.\n\nO Helio trabalha com notas, não com gravações."
+      "h": "718ace1682b1",
+      "t": "**No site do openDAW, sim. No Helio, não.**\n\nO site do openDAW mantém cada take em sua própria faixa, mas a edição que você instala aqui não pode gravar.\n\nO Helio trabalha com notas, não com gravações."
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",

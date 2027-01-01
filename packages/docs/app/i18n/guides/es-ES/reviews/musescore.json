@@ -157,8 +157,8 @@
       "t": "41 de 63 partituras coincidieron"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "92e972983a63",
-      "t": "**Compara la letra y los ritmos con el original.** MuseScore a veces descartaba la segunda estrofa de la letra en una nota. Las 18 partituras que exigían descartar advertencias tenían duraciones de notas alteradas."
+      "h": "00f4984726ed",
+      "t": "**Compara la letra y los ritmos con el original.** Puede perderse la segunda letra de una nota. En nuestras partituras medievales, todos los archivos que exigían ignorar un aviso cambiaron la duración de las notas."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",

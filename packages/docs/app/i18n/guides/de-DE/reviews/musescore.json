@@ -157,8 +157,8 @@
       "t": "41 von 63 Partituren stimmten überein"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "92e972983a63",
-      "t": "**Prüfen Sie die Liedtexte und Rhythmen anhand des Originals.** MuseScore ließ manchmal den zweiten Liedtext auf einer Note fallen. Alle 18 Partituren, bei denen Warnungen geschlossen werden mussten, hatten veränderte Notenlängen."
+      "h": "00f4984726ed",
+      "t": "**Prüfen Sie die Liedtexte und Rhythmen anhand des Originals.** Der zweite Liedtext einer Note kann fehlen. Bei unseren mittelalterlichen Partituren änderten sich in jeder Datei, die erst nach Bestätigung einer Warnung geöffnet wurde, die Notenwerte."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",

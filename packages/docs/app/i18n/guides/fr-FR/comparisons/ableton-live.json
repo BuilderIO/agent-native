@@ -5,8 +5,8 @@
       "t": "Démarrer un morceau à partir de boucles est plus simple que de déplacer un set Live avec tous ses **instruments et plug-ins** intacts."
     },
     "alt:ableton-live:quickTake": {
-      "h": "613b25952858",
-      "t": "Gardez **Ableton Live** pour les plug-ins VST.\nEssayez **Helio** pour composer des mélodies.\nChoisissez **openDAW** pour ses instruments intégrés. Pour enregistrer des voix, utilisez le site web. L'édition Get ne prend pas en charge l'enregistrement au micro."
+      "h": "f1954049f826",
+      "t": "Gardez **Ableton Live** pour les plug-ins VST.\nEssayez **Helio** pour composer des mélodies.\nChoisissez **openDAW** pour ses instruments intégrés. Pour enregistrer des voix, utilisez le site web. La version installée ici ne prend pas en charge l'enregistrement au micro."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -145,8 +145,8 @@
       "t": "Un motif fictif de charley à huit notes dans openDAW Studio. Appuyer sur play déplace la tête de lecture sur la timeline et le piano roll pendant que le vu-mètre monte, puis la lecture s’arrête et revient à la mesure un."
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "85bf65a6aa73",
-      "t": "**openDAW est l’alternative gratuite la plus proche** si vous lancez des clips dans Live et faites le mixage sur une timeline. Utilisez son site Web pour enregistrer ou travailler avec quelqu’un d’autre, car la version installée avec Get nécessite des outils de développement et ne propose ni l’un ni l’autre."
+      "h": "fddff8100283",
+      "t": "**openDAW est l’alternative gratuite la plus proche** si vous lancez des clips dans Live et faites le mixage sur une timeline. Utilisez son site Web pour enregistrer ou travailler avec quelqu’un d’autre, car la version installée ici nécessite des outils de développement et ne propose ni l’un ni l’autre."
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
@@ -161,8 +161,8 @@
       "t": "**Le tempo n’est pas fixe.** La documentation d’openDAW décrit l’automatisation du tempo pour accélérer un refrain ou ralentir une fin."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "7cefab597573",
-      "t": "**Le site web et l’édition que vous installez avec Get conservent des bibliothèques séparées.** Pour déplacer un projet entre Mac, enregistrez un bundle .odb. Sur le site web, les 16 pistes audio ont toutes été lues sur un deuxième Mac. Nous n’avons pas encore essayé de déplacer un bundle entre éditions."
+      "h": "63862997dde9",
+      "t": "**Le site web et l’édition que vous installez ici conservent des bibliothèques séparées.** Pour déplacer un projet entre Mac, enregistrez un bundle .odb. Nous n’avons pas encore essayé de déplacer un bundle entre éditions."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -649,8 +649,8 @@
       "t": "Puis-je enregistrer des voix dans openDAW ou Helio ?"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "8bbdbb77cb58",
-      "t": "**Sur le site d’openDAW, oui. Dans Helio, non.**\n\nLe site d’openDAW conserve chaque prise sur sa propre piste, mais l’édition que vous installez avec Get ne peut pas enregistrer.\n\nHelio fonctionne avec des notes, pas avec des enregistrements."
+      "h": "718ace1682b1",
+      "t": "**Sur le site d’openDAW, oui. Dans Helio, non.**\n\nLe site d’openDAW conserve chaque prise sur sa propre piste, mais l’édition que vous installez ici ne peut pas enregistrer.\n\nHelio fonctionne avec des notes, pas avec des enregistrements."
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",
