@@ -302,7 +302,7 @@
     "typescript": "catalog:",
     "typescript-7": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "^4.176.0",
+    "wrangler": "^4.176.1",
     "yaml": "2.9.0"
   },
   "engines": {
