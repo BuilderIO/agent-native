@@ -157,7 +157,7 @@
       "t": "Kein Sitzungsimport aufgeführt"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
-      "h": "c1a19f335808",
+      "h": "f3392124cf10",
       "t": "Wir haben diese Übertragung aus Audition nicht getestet. Exportieren Sie jede Spur als eigene Audiodatei."
     },
     "rev:audacity:compat.table.row[1].c[0]": {
@@ -245,8 +245,8 @@
       "t": "Spectral Delete tool"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "0f4ae25b50e5",
-      "t": " zielt auf die von Ihnen gewählten Frequenzen. In Audacity 4.0.2 für Mac markierten wir einen hohen Piepton im Spektrogramm und wählten Edit > Delete (Leave gap). Der Piepton fiel stark ab, während sich die tieferen Sprachfrequenzen kaum änderten. Wenn ein Piepton einen Teil eines Wortes auf derselben Tonhöhe überdeckt, geht möglicherweise auch ein Teil des Wortes verloren."
+      "h": "205120f55af8",
+      "t": " zielt auf die von Ihnen gewählten Frequenzen. Markieren Sie auf dem Mac den Piepton im Spektrogramm und wählen Sie Edit > Delete (Leave gap). So lässt sich ein hoher Ton abschwächen, ohne die Aufnahme zu kürzen. Wenn ein Piepton einen Teil eines Wortes auf derselben Tonhöhe überdeckt, geht möglicherweise auch ein Teil des Wortes verloren."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -265,7 +265,7 @@
       "t": "Kann Audacity mit einem Mikrofon oder einem alten Tonbandgerät aufnehmen?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
+      "h": "b791aabca349",
       "t": "**Ja.** Audacity nimmt mit jedem Mikrofon auf, das Ihr Computer erkennt. Sie können Kassetten über den Audioeingang Ihres Computers oder einen USB-Audioadapter digitalisieren.\n\nLaden Sie Audacity zum Aufnehmen von der eigenen Website herunter. Wir haben die Mikrofonaufnahme in der Agent-Native-Version nicht geprüft."
     },
     "rev:audacity:qa[0][2]": {
@@ -289,8 +289,8 @@
       "t": "Bewahrt Audacity meine Aufnahmen sicher auf?"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "82b3fdd3791a",
-      "t": "**Die automatische Speicherung ist zurück, die Wiederherstellung nach einem Absturz aber nicht.** Version 4.0.2 hat die automatische Speicherung während der Aufnahme wiederhergestellt.\n\nDie automatische Wiederherstellung nach einem Absturz gibt es bisher nur in der Testversion von 4.1, und Nutzer berichten in 4.0 weiterhin von Abstürzen und verlorener Arbeit."
+      "h": "2af45e1b3f42",
+      "t": "**Verlassen Sie sich nicht allein auf die automatische Speicherung.** Audacity 4.0.2 speichert während der Aufnahme.\n\nDie automatische Wiederherstellung nach einem Absturz gibt es bisher nur in der Testversion von 4.1, und Nutzer berichten in 4.0 weiterhin von Abstürzen und verlorener Arbeit."
     },
     "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
@@ -301,7 +301,7 @@
       "t": "Kann Audacity die Geschwindigkeit ändern, ohne die Stimme zu verändern?"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "1b561436478c",
+      "h": "5df2bc47b751",
       "t": "**Ja.** Sie können einen Clip auf der Zeitleiste strecken oder einen genauen Geschwindigkeitswert in Prozent eingeben und dabei die Tonhöhe unabhängig davon beibehalten.\n\nAudacity 4.0 kann eine Datei nicht nur zum Anhören schneller abspielen. Diese Funktion kommt in 4.1 zurück."
     },
     "rev:audacity:qa[3][2]": {

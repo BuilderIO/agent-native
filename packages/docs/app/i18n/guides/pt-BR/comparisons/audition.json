@@ -209,8 +209,8 @@
       "t": "Cada faixa do SoundCraft aceita uma cadeia de efeitos, com compressor, limitador, de-esser e reverberação incluídos. Depois de cada exportação, ele informa o volume final do programa, e **instrumentos virtuais podem tocar junto com a narração**."
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "d3eb2849f26b",
-      "t": "**Grave em outro lugar primeiro.** A edição que você instala com Get não pode usar um microfone, e o SoundCraft não tem nada que aprenda o som de um chiado constante e o remova. A exportação da mixagem também transformou nossas gravações mono em gravações estéreo mais baixas."
+      "h": "c44ef1ddc6f1",
+      "t": "**Grave em outro lugar primeiro.** A edição que você instala aqui não pode usar um microfone, e o SoundCraft não tem nada que aprenda o som de um chiado constante e o remova. A exportação da mixagem também transformou nossas gravações mono em gravações estéreo mais baixas."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -265,12 +265,12 @@
       "t": "**Um agente de IA pode controlar os comandos.** Um engenheiro de áudio relatou que o link MCP funcionou sem problemas em fluxos de trabalho reais."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "8ada905bdf19",
-      "t": "**Grave em outro lugar primeiro.** A edição que você instala com Get não pode usar um microfone. A versão para desktop do próprio site do SoundCraft pode."
+      "h": "370a6d447a4e",
+      "t": "**Grave em outro lugar primeiro.** A edição que você instala aqui não pode usar um microfone. A versão para desktop do próprio site do SoundCraft pode."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "976179bd919e",
-      "t": "**Gravações longas podem perder o final silenciosamente.** A nossa perdeu os últimos 22 minutos quando a gravação e a sessão usaram taxas de amostragem diferentes; definir a sessão para a taxa da gravação manteve o arquivo completo."
+      "h": "d1bf2bf00639",
+      "t": "**Gravações longas podem perder o final silenciosamente.** Antes de importar, ajuste a taxa de amostragem da sessão à da gravação."
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -341,8 +341,8 @@
       "t": "Exportar do Audition"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "f63455b79f36",
-      "t": "**Sessões multipista não são transferidas diretamente.** Exporte um WAV para cada faixa a partir do mesmo ponto inicial; não tentamos importar uma sessão do Audition para nenhum dos dois aplicativos."
+      "h": "b6c5e4f2c389",
+      "t": "**Sessões multipista não são transferidas diretamente.** Exporte um WAV para cada faixa a partir do mesmo ponto inicial. Não tentamos importar uma sessão do Audition para nenhum dos dois aplicativos."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -469,8 +469,8 @@
       "t": "Com o Surge XT instalado, recarregamos o SoundCraft 0.21.0 no Agent-Native. Suas listas de VST3 e CLAP estavam vazias. As 20 gravações são trechos de cinco segundos de uma coleção pública criada para pesquisas de reconhecimento de sons. Todas as 20 gravações editadas no Audacity abriram no Audition com as edições intactas.\n\nNo Linux, usamos o Audacity 4.0.2 para deixar um segundo de cada uma das 20 gravações mono de cinco segundos 3 dB mais baixo e depois abrimos as cópias WAV no Audition.\n\nTodas as 20 gravações editadas na versão web do SoundCraft abriram no Audition com as edições intactas.\n\nComparamos Audition, Audacity e SoundCraft pelo que cada um pode fazer, pelo que as pessoas dizem sobre eles, pelo preço e pelo ritmo de desenvolvimento. As avaliações de recursos vêm do uso dos apps, do código-fonte e das páginas de ajuda dos próprios desenvolvedores.\n\nReunimos opiniões em primeira mão de várias fontes. Rastreadores de bugs e fóruns de suporte nos ajudam a identificar problemas, mas não entram na nota de feedback.\n\nO Agent-Native instala a versão web do SoundCraft. Em um Mac, mixamos seis clipes de voz e três faixas de música.\n\nO maximizador levou essa mixagem a −16 LUFS. Com um clipe ainda selecionado, o SoundCraft exportou apenas 20 segundos do programa de quatro minutos.\n\nExportamos as faixas separadas com a ferramenta de linha de comando do SoundCraft.\n\nEm um Mac, o SoundCraft 0.21.0 cortou os últimos 22 minutos de uma gravação de quase duas horas a 44.1 kHz em uma sessão de 48 kHz. No Linux, o comando Bounce Mix transformou gravações mono em estéreo, com cada lado 3 dB mais baixo.\n\nA versão do Audacity 3 a que nos referimos é a 3.7.9. A versão de teste do 4.1 foi lançada em December 18, 2026.\n\nNa versão web do SoundCraft (0.21.0), deixamos um segundo de cada uma das 20 gravações mono curtas 3 dB mais baixo. Usamos Export Clips as Files e abrimos as cópias WAV no Audition.\n\nNão avaliamos o som de ouvido.\n\nNo próprio Audition, fizemos a mesma alteração nas mesmas 20 gravações: baixamos um segundo em 3 dB, salvamos como WAV, fechamos e abrimos de novo. As 20 de 20 voltaram corretamente.\n\nNada fora do segundo editado mudou em nenhum arquivo, e a edição mede 3 dB nas 20 gravações. Esse é um tipo de edição em gravações mono curtas, então não diz nada sobre projetos multipista, efeitos, estéreo ou arquivos longos.\n\nModelos de IA avaliaram imagens da forma de onda, não o som, e ninguém ouviu os arquivos. Um arquivo foi aprovado com dois de três votos.\n\nGravações: ESC-50 (subconjunto ESC-10) de Karol J. Piczak, CC BY 3.0, clipes do Freesound, https://github.com/karolpiczak/ESC-50.\n\nAlteramos o volume.\n\nNa versão web do SoundCraft, uma aplicação de Normalize levou dois clipes ao mesmo pico visível: as formas de onda passaram de 14 e 27 pixels para 29 cada. Não fizemos nenhuma medição de áudio e não afirmamos que o volume percebido seja igual."
     },
     "cmp:audition:row:recording.note": {
-      "h": "3399c4527614",
-      "t": "A edição do SoundCraft instalada por Get não pode usar um microfone. A versão para desktop do próprio site pode gravar."
+      "h": "3075d5b3ece3",
+      "t": "A edição do SoundCraft instalada aqui não pode usar um microfone. A versão para desktop do próprio site pode gravar."
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",
@@ -621,8 +621,8 @@
       "t": "Posso usar o Audacity e o SoundCraft juntos?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "a9f4c9ff4ea2",
-      "t": "**Sim, e os dois funcionam bem em conjunto.** Limpe cada voz no Audacity, exporte como WAV e depois faça a mixagem no SoundCraft. Verifique o nível da voz antes de adicionar música. Na versão web do SoundCraft (0.21.0), o Bounce Mix transforma por padrão uma gravação mono em estéreo, 3 dB mais baixa em cada lado. O FilmCraft manteve esse nível. Para manter o nível original, selecione o clipe e pressione Cmd+Shift+K. Isso exporta o clipe sem a sua mixagem."
+      "h": "6e395aedeeba",
+      "t": "**Sim, e os dois funcionam bem em conjunto.** Limpe cada voz no Audacity, exporte como WAV e depois faça a mixagem no SoundCraft. Verifique o nível da voz antes de adicionar música. Na versão web do SoundCraft, o Bounce Mix transforma por padrão uma gravação mono em estéreo, 3 dB mais baixa em cada lado. Para manter o nível original, selecione o clipe e pressione Cmd+Shift+K. Isso exporta o clipe sem a sua mixagem."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

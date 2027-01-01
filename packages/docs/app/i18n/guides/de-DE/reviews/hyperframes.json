@@ -25,8 +25,8 @@
       "t": "**Stellen Sie sich darauf ein, eine neue Arbeitsweise zu lernen, sofern Sie nicht bereits Webseiten erstellen.** Es gibt eine Vorschau und eine Zeitleiste, aber die Webseite dahinter ist das eigentliche Projekt.\n\nWenn Sie kein HTML kennen, kann ein KI-Agent die Änderungen vornehmen.\n\n**HyperFrames eignet sich für Videos, die Sie immer wieder erstellen.** Compositing-Arbeiten erledigen Sie weiterhin in After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**Planen Sie den Export über die Befehlszeile.** Damit konnten wir funktionierende MP4s erstellen.\n\nIn der Version, die Sie hier installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
+      "h": "a00f772d2bb4",
+      "t": "**Planen Sie den Export über die Befehlszeile.**\n\nIn der Version, die Sie hier installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Ein Bodymovin-Export ist eine separate Datei. Diesen Weg haben wir nicht getestet."
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "Funktioniert; Export im Editor fehlgeschlagen"
+      "h": "1099857558ed",
+      "t": "MP4 per Kommandozeile"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",

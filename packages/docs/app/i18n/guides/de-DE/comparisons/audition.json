@@ -209,8 +209,8 @@
       "t": "Jede SoundCraft-Spur kann eine Effektkette enthalten, darunter Kompressor, Limiter, De-Esser und Hall. Nach jedem Export zeigt SoundCraft an, wie laut die Sendung geworden ist, und **Softwareinstrumente können neben der Erzählstimme mitspielen**."
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "d3eb2849f26b",
-      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie über Get installieren, kann kein Mikrofon verwenden, und SoundCraft bietet nichts, das das Geräusch eines gleichmäßigen Rauschens erkennt und entfernt. Beim Export des Mixes wurden unsere Monoaufnahmen außerdem zu leiseren Stereoaufnahmen."
+      "h": "c44ef1ddc6f1",
+      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie hier installieren, kann kein Mikrofon verwenden, und SoundCraft bietet nichts, das das Geräusch eines gleichmäßigen Rauschens erkennt und entfernt. Beim Export des Mixes wurden unsere Monoaufnahmen außerdem zu leiseren Stereoaufnahmen."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -265,12 +265,12 @@
       "t": "**Ein KI-Agent kann die Bedienelemente steuern.** Ein Toningenieur berichtete, dass die MCP-Verbindung in echten Arbeitsabläufen reibungslos funktionierte."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "8ada905bdf19",
-      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie über Get installieren, kann kein Mikrofon verwenden. Die Desktop-Version von der SoundCraft-Website kann es."
+      "h": "370a6d447a4e",
+      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie hier installieren, kann kein Mikrofon verwenden. Die Desktop-Version von der SoundCraft-Website kann es."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "976179bd919e",
-      "t": "**Lange Aufnahmen können ihr Ende still verlieren.** Unsere verlor ihre letzten 22 Minuten, als Aufnahme und Session unterschiedliche Abtastraten nutzten; das Einstellen der Session auf die Rate der Aufnahme behielt die vollständige Datei."
+      "h": "d1bf2bf00639",
+      "t": "**Lange Aufnahmen können ihr Ende still verlieren.** Stellen Sie vor dem Import die Abtastrate der Sitzung auf die der Aufnahme ein."
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -341,8 +341,8 @@
       "t": "Aus Audition exportieren"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "f63455b79f36",
-      "t": "**Mehrspur-Sessions übertragen sich nicht direkt.** Exportiere für jede Spur ein WAV vom selben Startpunkt aus; wir haben den Import einer Audition-Session in eine der beiden Apps noch nicht ausprobiert."
+      "h": "b6c5e4f2c389",
+      "t": "**Mehrspur-Sessions übertragen sich nicht direkt.** Exportiere für jede Spur ein WAV vom selben Startpunkt aus. Wir haben den Import einer Audition-Session in eine der beiden Apps noch nicht ausprobiert."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -469,8 +469,8 @@
       "t": "Mit installiertem Surge XT haben wir SoundCraft 0.21.0 in Agent-Native neu geladen. Die VST3- und CLAP-Listen waren beide leer. Die 20 Aufnahmen sind fünfsekündige Ausschnitte aus einer öffentlichen Sammlung für die Forschung zur Geräuscherkennung. Alle 20 Aufnahmen, die wir in Audacity bearbeitet haben, ließen sich in Audition mit unveränderten Bearbeitungen öffnen.\n\nUnter Linux haben wir mit Audacity 4.0.2 eine Sekunde jeder der 20 fünfsekündigen Monoaufnahmen um 3 dB leiser gemacht und anschließend die WAV-Kopien in Audition geöffnet.\n\nAlle 20 Aufnahmen, die wir in der Webversion von SoundCraft bearbeitet haben, ließen sich in Audition mit unveränderten Bearbeitungen öffnen.\n\nWir haben Audition, Audacity und SoundCraft danach verglichen, was sich mit ihnen machen lässt, was Nutzer darüber sagen, was sie kosten und wie aktiv sie weiterentwickelt werden. Die Funktionsbewertungen beruhen auf der Nutzung der Apps, ihrem Quellcode und den Hilfeseiten der Anbieter.\n\nWir fassen eigene Einschätzungen aus verschiedenen Quellen zusammen. Fehlerdatenbanken und Supportforen helfen uns dabei, Probleme zu erkennen, fließen aber nicht in die Bewertung des Nutzer-Feedbacks ein.\n\nAgent-Native installiert die Webversion von SoundCraft. Auf einem Mac haben wir sechs Sprachclips und drei Musikstücke gemischt.\n\nDer Maximizer brachte den Mix auf −16 LUFS. Während noch ein Clip ausgewählt war, exportierte SoundCraft nur 20 Sekunden der vierminütigen Sendung.\n\nDie einzelnen Spuren haben wir mit dem Befehlszeilentool von SoundCraft exportiert.\n\nAuf einem Mac ließ SoundCraft 0.21.0 in einer 48-kHz-Session die letzten 22 Minuten einer fast zweistündigen Aufnahme mit 44.1 kHz weg. Unter Linux machte der Befehl Bounce Mix aus Monoaufnahmen Stereoaufnahmen, wobei jede Seite 3 dB leiser war.\n\nDie Version von Audacity 3, auf die wir uns beziehen, ist 3.7.9. Die Testversion von 4.1 erschien am December 18, 2026.\n\nIn der Webversion von SoundCraft (0.21.0) haben wir eine Sekunde jeder von 20 kurzen Monoaufnahmen um 3 dB leiser gemacht. Wir haben Export Clips as Files verwendet und die WAV-Kopien in Audition geöffnet.\n\nWir haben den Klang nicht nach Gehör beurteilt.\n\nDirekt in Audition haben wir dieselbe Änderung an denselben 20 Aufnahmen vorgenommen: eine Sekunde um 3 dB abgesenkt, als WAV gespeichert, geschlossen und erneut geöffnet. Alle 20 von 20 waren danach unverändert vorhanden.\n\nAußerhalb der bearbeiteten Sekunde hat sich in keiner Datei etwas geändert, und die Bearbeitung beträgt bei allen 20 genau 3 dB. Das ist eine einzelne Art der Bearbeitung an kurzen Monoaufnahmen. Daraus lässt sich nichts über Mehrspurprojekte, Effekte, Stereo oder lange Dateien ableiten.\n\nKI-Modelle beurteilten Bilder der Wellenform, nicht den Klang, und niemand hörte sich die Dateien an. Eine Datei bestand mit zwei von drei Stimmen.\n\nAufnahmen: ESC-50 (ESC-10 subset) von Karol J. Piczak, CC BY 3.0, Ausschnitte von Freesound, https://github.com/karolpiczak/ESC-50.\n\nWir haben die Lautstärke geändert.\n\nIn der Webversion von SoundCraft brachte eine Anwendung von Normalize zwei Clips auf denselben sichtbaren Spitzenwert: Die Wellenformen wuchsen von 14 und 27 Pixeln auf jeweils 29 Pixel. Es wurde keine Audiomessung vorgenommen, und wir behaupten nicht, dass die wahrgenommene Lautstärke gleich ist."
     },
     "cmp:audition:row:recording.note": {
-      "h": "3399c4527614",
-      "t": "Die SoundCraft-Edition, die Get installiert, kann kein Mikrofon verwenden. Die Desktop-Version von der eigenen Website kann aufnehmen."
+      "h": "3075d5b3ece3",
+      "t": "Die SoundCraft-Edition, die Sie hier installieren, kann kein Mikrofon verwenden. Die Desktop-Version von der eigenen Website kann aufnehmen."
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",
@@ -621,8 +621,8 @@
       "t": "Kann ich Audacity und SoundCraft zusammen verwenden?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "a9f4c9ff4ea2",
-      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. In der Webversion von SoundCraft (0.21.0) wandelt Bounce Mix eine Mono-Aufnahme standardmäßig in Stereo um, 3 dB leiser auf jeder Seite. FilmCraft hat diesen Pegel beibehalten. Um den ursprünglichen Pegel zu behalten, wählen Sie den Clip aus und drücken Sie Cmd+Shift+K. Dadurch wird der Clip ohne Ihren Mix exportiert."
+      "h": "6e395aedeeba",
+      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. In der Webversion von SoundCraft wandelt Bounce Mix eine Mono-Aufnahme standardmäßig in Stereo um, 3 dB leiser auf jeder Seite. Um den ursprünglichen Pegel zu behalten, wählen Sie den Clip aus und drücken Sie Cmd+Shift+K. Dadurch wird der Clip ohne Ihren Mix exportiert."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

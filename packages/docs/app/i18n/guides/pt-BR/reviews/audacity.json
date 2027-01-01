@@ -157,7 +157,7 @@
       "t": "Nenhuma importação de sessão listada"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
-      "h": "c1a19f335808",
+      "h": "f3392124cf10",
       "t": "Não testamos essa transferência do Audition. Exporte cada faixa como um arquivo de áudio separado."
     },
     "rev:audacity:compat.table.row[1].c[0]": {
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "0f4ae25b50e5",
-      "t": " atua nas frequências que você seleciona. No Audacity 4.0.2 para Mac, selecionamos um bipe agudo no espectrograma e escolhemos Edit > Delete (Leave gap). O bipe caiu drasticamente enquanto as frequências mais graves da fala quase não mudaram. Se um bipe cobrir parte de uma palavra na mesma altura, você pode perder parte da palavra também."
+      "h": "205120f55af8",
+      "t": " atua nas frequências que você seleciona. No Mac, selecione o bipe no espectrograma e escolha Edit > Delete (Leave gap). Isso pode reduzir um bipe agudo sem encurtar a gravação. Se um bipe cobrir parte de uma palavra na mesma altura, você pode perder parte da palavra também."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -265,7 +265,7 @@
       "t": "O Audacity consegue gravar com um microfone ou uma fita antiga?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
+      "h": "b791aabca349",
       "t": "**Sim.** O Audacity grava com qualquer microfone reconhecido pelo computador, e você pode digitalizar fitas usando a entrada de áudio do computador ou um adaptador de áudio USB.\n\nBaixe o Audacity no site oficial para gravar. Não verificamos a gravação com microfone na versão do Agent-Native."
     },
     "rev:audacity:qa[0][2]": {
@@ -289,8 +289,8 @@
       "t": "O Audacity vai manter minha gravação segura?"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "82b3fdd3791a",
-      "t": "**O salvamento automático voltou, mas a recuperação após falha não.** A versão 4.0.2 restaurou o salvamento automático enquanto você grava.\n\nA recuperação automática após falha está apenas na versão de teste da 4.1 por enquanto, e usuários ainda relatam travamentos e trabalho perdido na 4.0."
+      "h": "2af45e1b3f42",
+      "t": "**Não dependa só do salvamento automático.** O Audacity 4.0.2 salva enquanto você grava.\n\nA recuperação automática após falha está apenas na versão de teste da 4.1 por enquanto, e usuários ainda relatam travamentos e trabalho perdido na 4.0."
     },
     "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
@@ -301,7 +301,7 @@
       "t": "O Audacity consegue mudar a velocidade sem alterar a voz?"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "1b561436478c",
+      "h": "5df2bc47b751",
       "t": "**Sim.** Você pode esticar um clipe na linha do tempo ou informar uma porcentagem exata de velocidade, mantendo o tom separado.\n\nO Audacity 4.0 não consegue reproduzir um arquivo mais rápido apenas para ouvir. Esse recurso volta na versão 4.1."
     },
     "rev:audacity:qa[3][2]": {

@@ -11,7 +11,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   ],
   lead: "Starting a track from loops is easier than moving a Live set with its **instruments and plug-ins** intact.",
   quickTake:
-    "Keep **Ableton Live** for VST plug-ins.\nTry **Helio** for writing melodies.\nChoose **openDAW** for its built-in instruments. To record vocals, use the website. The Get edition lacks microphone recording.",
+    "Keep **Ableton Live** for VST plug-ins.\nTry **Helio** for writing melodies.\nChoose **openDAW** for its built-in instruments. To record vocals, use the website. The version you install here lacks microphone recording.",
   overview:
     "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {
@@ -105,14 +105,14 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       slides: [clipSlide(opendawPlay)],
       review: {
         intro:
-          "**openDAW is the closer free match** if you launch clips in Live and mix on a timeline. Use its website to record or work with someone else, because the edition Get installs needs developer tools and leaves both out.",
+          "**openDAW is the closer free match** if you launch clips in Live and mix on a timeline. Use its website to record or work with someone else, because the version you install here needs developer tools and leaves both out.",
         good: [
           "**Its built-in sounds are a real starting point.** One user praised its instruments, especially the physical modelling synthesis, so you can build a drum pattern and bass line without hunting for extras.",
           "**You can sketch and mix in the same project.** Launch clips until the parts work together, arrange them on the timeline and save the mix as audio.",
           "**Tempo isn’t locked.** openDAW documents tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**The website and the edition you install with Get keep separate libraries.** To move a project between Macs, save an .odb bundle. On the website, all 16 audio tracks played on a second Mac. We haven’t tried moving a bundle between editions.",
+          "**The website and the version you install here keep separate libraries.** To move a project between Macs, save an .odb bundle. We haven’t tried moving a bundle between editions.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],

@@ -25,8 +25,8 @@
       "t": "**除非您已經會製作網頁，否則要有心理準備，得學一種新的工作方式。**雖然有預覽畫面和時間軸，但背後的網頁才是真正的專案。\n\n如果您不懂 HTML，可以請 AI 代理程式協助修改。\n\n**HyperFrames 適合反覆製作的影片。**合成工作還是交給 After Effects。"
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**先規劃從命令列匯出。**這樣才能成功輸出 MP4。\n\n在您在此安裝的版本中，Mac 上的匯出失敗了，因為它找不到或無法下載 Chrome。"
+      "h": "a00f772d2bb4",
+      "t": "**先規劃從命令列匯出。**\n\n在您在此安裝的版本中，Mac 上的匯出失敗了，因為它找不到或無法下載 Chrome。"
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Bodymovin 匯出的是獨立檔案。我們尚未測試這種方式。"
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "可用；編輯器匯出失敗"
+      "h": "1099857558ed",
+      "t": "命令列匯出 MP4"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",

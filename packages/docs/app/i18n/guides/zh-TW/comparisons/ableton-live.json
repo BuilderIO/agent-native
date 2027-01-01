@@ -5,8 +5,8 @@
       "t": "從循環樂段開始創作音軌，比把整個 Live 專案連同**樂器和外掛程式**完整搬移過來容易得多。"
     },
     "alt:ableton-live:quickTake": {
-      "h": "613b25952858",
-      "t": "使用 VST 外掛請保留 **Ableton Live**。\n創作旋律可試試 **Helio**。\n喜歡內建樂器可選 **openDAW**；錄製人聲請改用網頁版，Get 版本不支援麥克風錄音。"
+      "h": "f1954049f826",
+      "t": "使用 VST 外掛請保留 **Ableton Live**。\n創作旋律可試試 **Helio**。\n喜歡內建樂器可選 **openDAW**；錄製人聲請改用網頁版，這裡安裝的版本不支援麥克風錄音。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -145,8 +145,8 @@
       "t": "openDAW Studio 中一個虛構的八音符 hi-hat 圖案。按下播放，播放頭橫跨時間軸和鋼琴捲軸移動，電平表上升，接著播放停止並回到第一小節。"
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "85bf65a6aa73",
-      "t": "**如果你會在 Live 中觸發片段並在時間軸上混音，openDAW 是更接近的免費選擇**。若要錄音或與他人合作，請使用它的網站；因為透過 Get 安裝的版本需要開發者工具，而且沒有這兩項功能。"
+      "h": "fddff8100283",
+      "t": "**如果你會在 Live 中觸發片段並在時間軸上混音，openDAW 是更接近的免費選擇**。若要錄音或與他人合作，請使用它的網站；因為在這裡安裝的版本需要開發者工具，而且沒有這兩項功能。"
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
@@ -161,8 +161,8 @@
       "t": "**速度不會被鎖定。** openDAW 有提供速度自動化說明，可用來加快副歌或放慢結尾。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "7cefab597573",
-      "t": "**網站與你透過 Get 安裝的版本各自維護獨立的資料庫。**要在不同 Mac 之間移動專案，請儲存 .odb 組合包。在網站上，全部 16 個音軌都在第二台 Mac 上正常播放。我們尚未嘗試在不同版本之間移動組合包。"
+      "h": "63862997dde9",
+      "t": "**網站與你在這裡安裝的版本各自維護獨立的資料庫。**要在不同 Mac 之間移動專案，請儲存 .odb 組合包。我們尚未嘗試在不同版本之間移動組合包。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -649,8 +649,8 @@
       "t": "我可以在 openDAW 或 Helio 中錄人聲嗎？"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "8bbdbb77cb58",
-      "t": "**在 openDAW 網站上可以，在 Helio 裡則不行。**\n\nopenDAW 網站會將每次錄音分別放在自己的音軌上，但透過 Get 安裝的版本無法錄音。\n\nHelio 使用音符，而非錄音。"
+      "h": "718ace1682b1",
+      "t": "**在 openDAW 網站上可以，在 Helio 裡則不行。**\n\nopenDAW 網站會將每次錄音分別放在自己的音軌上，但在這裡安裝的版本無法錄音。\n\nHelio 使用音符，而非錄音。"
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",
