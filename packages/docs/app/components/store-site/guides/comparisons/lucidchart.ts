@@ -246,7 +246,7 @@ export const lucidchart: GuideData = {
         id: "visio",
         name: "Open and save Visio files",
         values: ["partial", "missing", "missing", "missing", "partial"],
-        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Our new free account could still download Visio files in December 2026. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
+        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan, though a new free account still let us download Visio files. For draw.io, choose VSDX, because draw.io opened every VSDX file we tried and rejected every older VDX file.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
@@ -285,7 +285,7 @@ export const lucidchart: GuideData = {
         id: "phone",
         name: "Edit on a phone or tablet",
         values: ["partial", "verified", "verified", "partial", "verified"],
-        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. Mermaid Live Editor lets you edit the diagram text on a phone. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both.",
+        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. Mermaid Live Editor lets you edit the diagram text on a phone. In drawDB, dragging a table worked at tablet size but not at phone size in our touch check, though table renames saved after reload on both.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/App.tsx#L7986-L8000",
@@ -337,7 +337,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "**Both apps charge for Visio export.** You need a paid Lucidchart plan or the Atlassian edition of draw.io.",
+    "**Lucidchart and draw.io both charge for Visio export.** You need a paid Lucidchart plan or the Atlassian edition of draw.io.",
   feedback: [
     {
       name: "Lucidchart",
@@ -475,5 +475,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
+    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web, and a new free Lucidchart account could still download Visio files in December 2026. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files (8 of 10 passed; all 10 opened, with straight apostrophes turned into prime marks in two) and 10 older VDX files (all 10 rejected) in the web editor. Only the VSDX test counts toward the grade. For Excalidraw and Mermaid Live Editor we tried 10 published .mmd flowcharts, and for drawDB we tried 10 published SQL samples (5 of 10 opened; the rest hit syntax errors, often beyond CREATE TABLE, and one PostgreSQL view went missing) plus our own small Lucidchart diagram drawn with plain rectangles. None of the Mermaid or SQL samples came from Lucidchart. In a simulated-touch test of drawDB, dragging worked at tablet size but not at phone size, and a scripted table rename survived reload on both.",
 };

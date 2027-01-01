@@ -69,8 +69,8 @@
       "t": "**分開的章節會合併成一份文件。**將章節放進專案、選好順序，再將它們全部儲存成一個檔案。"
     },
     "rev:zettlr:v.good[2]": {
-      "h": "96ac5a027d8f",
-      "t": "**變更標題後，其餘文字保持完整。** 在 Linux 上，即使檔案在畫面上看起來不同，存檔時每個字都保留了下來。"
+      "h": "22c118ae26b0",
+      "t": "**儲存時能完整保留您的 Markdown 文字。**即使檔案在編輯器中看起來有些凌亂，在 Linux 上儲存小幅編輯後，其餘文字仍維持原封不動。"
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -113,7 +113,7 @@
       "t": "**在 Mac 上，Zettlr 剪下書的大部分並儲存的速度遠快於 MarkText 和 Typora。** 它將整本書儲存為 PDF 比 Typora 快、比 MarkText 慢，開啟速度幾乎和 Typora 一樣快。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "8261944f985a",
+      "h": "2bf433c3c0fc",
       "t": "我們在 2026 年 12 月於 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1。Mac 上的 Zettlr 4.11.1 在無需帳號的情況下，依序將四個章節匯出為一個 HTML 檔案。兩個引用鍵變為 (Nair 2025) 和 (Park 2024)，且兩個來源都包含在參考文獻中。我們手動以 Zotero 的 CSL JSON 格式編寫文庫檔案，而不是從 Zotero 匯出。在 Zettlr 4.11.1 中，20 個 Markdown 檔案中有 4 個通過。"
     },
     "rev:zettlr:method[1][0]": {
@@ -153,12 +153,12 @@
       "t": "預期狀況"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "08e798487e90",
-      "t": "20 個 Markdown 檔案中有 4 個通過"
+      "h": "78b38ce4a296",
+      "t": "多數在畫面上顯示異常"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "aa7024c67cc9",
-      "t": "兩款都使用一般的 Markdown 檔案，因此不需要轉換，Typora 也仍然可以開啟這些檔案。您的 Typora 佈景主題不會一起轉移。"
+      "h": "e91fb5195939",
+      "t": "兩款都使用一般的 Markdown 檔案，因此不需要轉換，儲存時您的文字也依然都在。您的 Typora 佈景主題不會一起轉移。"
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -181,8 +181,8 @@
       "t": "Zettlr 能搭配 Zotero 使用嗎？"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "71621f741cee",
-      "t": "**您可以不用離開草稿，就從 Zotero 函式庫引用一本書。**輸入 @ 和名稱的一部分來叫出書籍，然後按 Tab 加入。\n\n您引用過的書籍會列在頁面旁，匯出時完整的清單會依學校或期刊的格式呈現。Typora 沒有自己的 Zotero 連結。\n\n**Zotero 需要先做一些設定。**您把函式庫存成一個檔案，名為 Better BibTeX 的免費 Zotero 附加元件可以在您選擇「Keep updated」時保持該檔案最新。\n\n我們在 Linux 上用小型書籍檔案測試了建議功能，沒有測試 Zotero 本身，而且寫作時引用看起來都一樣，所以請提早匯出一頁來檢查格式。"
+      "h": "08a42761a840",
+      "t": "**您可以不用離開草稿，就從 Zotero 函式庫引用一本書。**輸入 @ 和名稱的一部分來叫出書籍，然後按 Tab 加入。\n\n您引用過的書籍會列在頁面旁，匯出時完整的清單會依學校或期刊的格式呈現。Typora 沒有自己的 Zotero 連結。\n\n**Zotero 需要先做一些設定。**您把函式庫存成一個檔案，名為 Better BibTeX 的免費 Zotero 附加元件可以在您選擇「Keep updated」時保持該檔案最新。\n\n寫作時引文會顯示為純樣式，因此請提早匯出一頁來檢查格式。我們尚未測試即時的 Zotero 連線本身。"
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -201,8 +201,8 @@
       "t": "我可以在 Zettlr 中連結和搜尋筆記嗎？"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "3eff8468918d",
-      "t": "**是的，而且它適合彼此相互參照的筆記。**一次搜尋可以涵蓋整個資料夾，並顯示每處符合詞彙周圍的文字。\n\nTypora 也能搜尋資料夾。Zettlr 還加上標籤、相關筆記清單，以及寫成 [[note name]] 的連結，你也可以開啟 Obsidian 資料夾。\n\n**匯出預設會移除已連結筆記的名稱。**使用筆記名稱的句子可能會留下空缺。\n\n若要保留名稱，請前往 Preferences → Import and Export → Internal links 並選擇「Unlink internal links」。這樣我們的 Word 與 HTML 匯出檔案就會以純文字保留 Workshop Plan，不含方括號，也不是可點擊連結。預設設定會從兩份檔案中移除該名稱。\n\n**在其他地方修改檔案前，先關閉該檔案。**在 Zettlr (Linux) 開著檔案時，若在其他程式中修改它，舊文字會留在畫面上，直到重新開啟為止，而且一個人說，這種情況發生時 Zettlr「總是在當機」。"
+      "h": "68b4752ccd30",
+      "t": "**是的，而且它適合彼此相互參照的筆記。**一次搜尋可以涵蓋整個資料夾，並顯示每處符合詞彙周圍的文字。\n\nTypora 也能搜尋資料夾。Zettlr 還加上標籤、相關筆記清單，以及寫成 [[note name]] 的連結，你也可以開啟 Obsidian 資料夾。\n\n**匯出預設會移除已連結筆記的名稱。**使用筆記名稱的句子可能會留下空缺。\n\n若要保留名稱，請前往 Preferences → Import and Export → Internal links 並選擇「Unlink internal links」。這樣在匯出 Word 與 HTML 時，筆記名稱就會以純文字保留下來，而不會被移除。\n\n**在其他地方修改檔案前，先關閉該檔案。**在 Zettlr (Linux) 開著檔案時，若在其他程式中修改它，舊文字會留在畫面上，直到重新開啟為止，而且一個人說，這種情況發生時 Zettlr「總是在當機」。"
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",
@@ -261,8 +261,8 @@
       "t": "開始寫長篇草稿前，該先設定什麼？"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "fcc1e5216650",
-      "t": "**請先開啟自動儲存。**它預設是關閉的，而且在 Linux 上，我們曾經兩次在強制結束 Zettlr 時遺失一句新寫的內容。\n\n我們使用時，它沒有自行當機。一位 Mac 使用者在 4.7 和 4.8 版本中回報了九次當機，有些是在開啟應用程式後 15 分鐘內發生。\n\n最後兩次是在 2026 年 10 月，發生在撰寫含有約 300 張圖片的章節時。那份回報仍未關閉。\n\n網頁、Word 文件或簡單的 PDF 不需要額外軟體。\n\n若 PDF 的版面要像印刷紙張，通常需要一個名為 LaTeX 的免費程式。"
+      "h": "d4acc13c5a61",
+      "t": "**請先開啟自動儲存。**它預設是關閉的。如果 Zettlr 被強制結束，所有未儲存的內容都會遺失。\n\n一位 Mac 使用者在 4.7 和 4.8 版本中回報了九次當機，有些是在開啟應用程式後 15 分鐘內發生。\n\n最後兩次是在 2026 年 10 月，發生在撰寫含有約 300 張圖片的章節時。那份回報仍未關閉。\n\n網頁、Word 文件或簡單的 PDF 不需要額外軟體。\n\n若 PDF 的版面要像印刷紙張，通常需要一個名為 LaTeX 的免費程式。"
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
@@ -405,8 +405,8 @@
       "t": "Zettlr 可獨立製作簡單的 PDF。若要排版列印，通常需要 LaTeX。"
     },
     "rev:zettlr:note:themes": {
-      "h": "3e4e2084e841",
-      "t": "我們在 Linux 上測試了深色模式、Bielefeld 主題和自訂樣式規則。"
+      "h": "a1e9a9f838bf",
+      "t": "Zettlr 包含淺色與深色模式、內建主題以及自訂 CSS 規則。"
     },
     "rev:zettlr:note:phone": {
       "h": "948c037d1eb0",

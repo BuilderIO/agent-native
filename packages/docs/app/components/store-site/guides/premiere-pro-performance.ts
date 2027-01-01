@@ -38,7 +38,7 @@ const jobs = (
 ];
 
 const premiereSummary =
-  "**FilmCraft for Mac exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. Its export took much longer on a different Mac because it couldn’t use the Mac’s video hardware.";
+  "**For faster exports in FilmCraft, choose the Mac app.** The web edition you install here couldn’t use the Mac’s video hardware.";
 
 export const premiereProTrial: Trial = {
   fullGroup: true,
@@ -49,10 +49,10 @@ export const premiereProTrial: Trial = {
     Shotcut: shotcutNote,
   },
   tableNote:
-    "Shotcut’s C depends on a filled cache. With an empty cache for every app when opening, Shotcut would get D (35.8), below Premiere Pro.",
+    "FilmCraft’s speed grade is for the web edition you install here. The chart shows the faster Mac app. Shotcut would drop from C to D (35.8) with an empty cache at startup.",
   timedAs: { FilmCraft: "FilmCraft for Mac" },
   originalReviewNote:
-    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+    "Premiere Pro’s speed grade isn’t directly comparable with the other editor’s.",
   scope:
     "All four editors ran five rounds each. The grade uses the middle time.",
   summary: premiereSummary,

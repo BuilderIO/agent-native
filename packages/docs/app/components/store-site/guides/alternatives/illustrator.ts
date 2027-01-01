@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "You spot a typo in an Illustrator file. Can you still fix it if the letters have **turned into shapes**?",
+  lead: "An Illustrator file can look just right in another app until you spot a typo. Can you still **edit the text**?",
   quickTake:
-    "Choose **VectorCraft** for a logo you’ll deliver as PDF.\nUse **Inkscape** for a multipage SVG project.\nTry **SVG-Edit** for a quick icon repair.\nKeep **Illustrator** for editable .ai handoffs.",
+    "Try **VectorCraft** for a simple logo you’ll deliver as a PDF. Save often in the web app.\nChoose **Inkscape** for a multipage SVG. It can’t save .ai files.\nUse **SVG-Edit** for a quick icon repair if you have an SVG copy.\nKeep **Illustrator** if a client needs an editable .ai file back or you rely on a drawing tablet every day.",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {
@@ -81,7 +81,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   apps: {
     vectorcraft: {
       intro:
-        "**VectorCraft puts Illustrator’s drawing tools where you expect them**. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP.",
+        "Many of Illustrator’s **keyboard shortcuts** carry over to VectorCraft, and the drawing tools feel familiar. VectorCraft’s separate command-line app lets an AI assistant draw and inspect artwork through MCP.",
       slides: [
         {
           src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
@@ -92,13 +92,13 @@ export const illustratorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Your habits come with you**, down to many of the shortcuts. Save as you go: when we reloaded version 0.25.3 in Chrome in December 2026, the drawing didn’t reopen and nothing warned us. VectorCraft offered to recover it several minutes later.",
+          "**Save before you reload** VectorCraft in Chrome. Our drawing disappeared without warning. Recover Unsaved Work brought it back several minutes later, but another drawing we’d just started left no recovery copy.",
         good: [
           "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
           "The photo tracing tool turns pictures into **shapes you can edit**. You can keep two designs in one file and export each separately as PNG or SVG.",
         ],
         bad: [
-          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
+          "**Keep the original .ai file.** VectorCraft can save .ai, but its makers warn that layers and live effects may not survive. We didn’t test saving back to .ai.",
           "**Crashes are still reported.** VectorCraft is an alpha that its makers rate about 70% ready for professional work.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
@@ -183,12 +183,12 @@ export const illustratorAlternatives: AlternativesGuide = {
         good: [
           "**Start without installing anything or creating an account.** Open an icon, change a color and save the SVG.",
           "**Match a website’s exact shade.** You can edit a color or width directly in the SVG code.",
-          "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
+          "**Check the SVG in Illustrator** before sending it. Some drawings looked right in SVG-Edit but changed when we opened the saved copy in Illustrator.",
           "**The free Select matching paint mod adds a menu command** that selects visible, unlocked shapes with the same fill or outline color.",
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
-          "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
+          "**Future updates are uncertain.** SVG-Edit still works, but its maintainer plans to step down and is looking for someone to take over.",
         ],
         quotes: [
           {
@@ -263,15 +263,15 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
-          "**Keep several logo variations in one file** while you refine the shapes and colors. We checked the features on Linux and timed Inkscape on a Mac. We didn’t test it on Windows.",
+          "Keep several logo variations in one SVG while you refine the shapes and colors. We checked these features on Linux.",
         good: [
           "**Join shapes or cut one out of another.** Union and Difference leave a single editable path whose curves still reshape on both sides when you drag a node.",
-          "**Export a single page.** Inkscape saves multipage SVGs (both pages stayed intact when we reopened ours) and lets you export one page on its own.",
-          "**Recolor part of a picture.** Tracing a flat image gave us separate shapes we could recolor one at a time.",
+          "**Send a single page as a PDF.** Our PDF contained only the artwork from the page we chose.",
+          "**Recolor part of a picture.** Inkscape’s grayscale trace gave us separate shapes we could recolor individually. We didn’t test color tracing.",
         ],
         bad: [
           "**Inkscape can’t save .ai files.** It opens some Illustrator files, so moving work back to Illustrator means exporting SVG or PDF.",
-          "**There is no share link for comments.** We found no share or comment command in the menus, so send a PDF for review.",
+          "**Send a PDF for comments.** We couldn’t find a command in Inkscape’s menus to share a review link.",
           "**Shared text styles take some CSS.** Updating several headings together means giving them the same CSS class, since we found no named styles in the text panel.",
         ],
         questions: [
@@ -314,8 +314,11 @@ export const illustratorAlternatives: AlternativesGuide = {
           app: "VectorCraft",
           cells: [
             { status: "partial", text: "One group stayed editable" },
-            { status: "partial", text: "Saves .ai, but not reliably" },
-            { status: "partial", text: "11 passed, 8 failed, 1 unclear" },
+            {
+              status: "partial",
+              text: "Can save .ai, but layers and effects are at risk",
+            },
+            { status: "partial", text: "About half looked right" },
             "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid areas of a map.",
           ],
         },
@@ -324,14 +327,14 @@ export const illustratorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open .ai" },
             { status: "missing", text: "No .ai export" },
-            { status: "partial", text: "13 of 20 drawings passed" },
+            { status: "partial", text: "About two-thirds looked right" },
             "Needs an SVG copy first. **Its PDF holds a flat picture**, so edges can go soft when enlarged.",
           ],
         },
         {
           app: "Inkscape",
           cells: [
-            { status: "partial", text: "11 of 12 opened" },
+            { status: "partial", text: "Nearly all opened" },
             { status: "missing", text: "No .ai in Save As list" },
             {
               status: "partial",
@@ -342,9 +345,9 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. The .ai drawing opened in VectorCraft, but we didn’t try saving it back to .ai.",
+        "We checked whether SVGs looked right in VectorCraft and SVG-Edit and still looked right with our edit back in Illustrator. We opened an .ai file in VectorCraft but didn’t try saving it back to .ai.",
     },
-    body: "Once an effect flattens into a plain shape on import, its original settings can’t be edited again.\n\nIn VectorCraft, pink boxes behind text and fine lines across solid map areas were the most common SVG failures.\n\nIn SVG-Edit, missing fonts change how text looks; outlining logo lettering in Illustrator preserves the shapes, though outlined text can no longer be retyped.",
+    body: "**Try editing a label** before you switch. In Inkscape, our Denali map looked right and kept its layers. But with a font missing and the default import settings, the labels became shapes. We couldn’t retype them.\n\nIn SVG-Edit, missing fonts can change the lettering. To preserve a logo’s appearance, outline the letters in Illustrator before exporting. Keep a copy with editable text for corrections.\n\nIn VectorCraft, the most common SVG problems we saw were pink boxes behind text and fine lines across solid areas of maps. Keep the original file, too. If an effect becomes a plain shape on import, you can’t change its original settings in that copy.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

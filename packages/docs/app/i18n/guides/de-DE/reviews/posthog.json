@@ -41,12 +41,12 @@
       "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen speichern, die auf dem Verhalten von Personen basieren, etwa wenn jemand die Registrierungsseite besucht, die Anmeldung aber nicht abschließt. Bei Amplitude können gespeicherte Gruppen im Plus-Tarif angelegt werden.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern einen kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
+      "h": "68d69eea15a2",
+      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
-      "h": "7005c5c2166b",
-      "t": "Wir haben die Dokumentation der Hersteller für Funktionen, Preise und Migrationslimits von PostHog Cloud und Amplitude verwendet. Den Amplitude-Import haben wir auf unserem eigenen selbstgehosteten PostHog getestet. Die Bilder zu Replay und Funnel sind Aufnahmen von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nNutzerfeedback schließt Bug-Tracker aus. Zuletzt aktualisiert im Dezember 2026."
+      "h": "0fa201ba58f2",
+      "t": "Wir haben die Dokumentation der Hersteller für Funktionen, Preise und Migrationslimits von PostHog Cloud und Amplitude verwendet. Das Ergebnis des Amplitude-Imports stammt aus einer Kopie von PostHog, die wir selbst hosten. Die Bilder zu Replay und Funnel sind Aufnahmen von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nNutzerfeedback schließt Bug-Tracker aus. Zuletzt aktualisiert im Dezember 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -85,8 +85,8 @@
       "t": "Können Sie Ihre Amplitude-Daten zu PostHog übertragen?"
     },
     "rev:posthog:compat.body": {
-      "h": "690dff3b43d9",
-      "t": "**Das selbstgehostete PostHog hat unseren erfundenen Amplitude-Export übernommen.** Alle 10 Ereignisse und alle 5 Nutzer kamen an, und alle 248 Prüfungen der Eigenschaften, Datumsangaben eingeschlossen, waren erfolgreich. Die Zeiten wurden einige Millisekunden zu spät gespeichert. Jedes Ereignis zeigte die Systemversion des Importprogramms (12.0.0) als OS-Version des Besuchers, daher sind die OS-Versionsdaten nach einem Import falsch. Wir haben den Import-Worker von Hand hinzugefügt und unseren eigenen lokalen Dateispeicher verwendet, eine Standardinstallation kann sich also anders verhalten. Den direkten API-Weg von Amplitude, PostHog Cloud, Gruppen und einen doppelten Import haben wir nicht getestet.\n\n**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
+      "h": "c54506ebd72d",
+      "t": "**Prüfen Sie nach einem Amplitude-Import die OS-Versionsdaten der Besucher.** In unserem selbst gehosteten Import eines erfundenen Exports behielt jedes Ereignis seine Eigenschaften und Daten, zeigte aber die eigene OS-Version des Importers statt der des Besuchers an. Den Amplitude-Import von PostHog Cloud haben wir noch nicht ausprobiert.\n\n**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -165,8 +165,8 @@
       "t": " bietet das Ergebnisdiagramm nur in Growth und Enterprise an."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "a42be145a714",
-      "t": "Das Bild zeigt den eigenen Ergebnisbildschirm von PostHog, lokal mit erfundenen Beispieldaten ausgeführt: Die ursprüngliche Kaufabwicklung konvertierte mit 25.00%, eine Ein-Schritt-Variante mit 32.95% und eine Express-Variante mit 29.55%. Die Zahlen veranschaulichen den Bildschirm, nicht echte Käufer."
+      "h": "5db331513b9f",
+      "t": "Das Bild zeigt den Bildschirm mit den Experimentergebnissen von PostHog anhand von Beispieldaten, sodass Sie sehen, wie Varianten vor dem Ausrollen einer Änderung verglichen werden."
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -181,8 +181,8 @@
       "t": "Kann ich zu dem Klick springen, der schiefgelaufen ist?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "b88af1c02b76",
-      "t": "**PostHog markiert Klicks auf der orangen Zeitachse.** Wähle eine Aufzeichnung aus der Liste neben dem Player und springe direkt zu einem Klick.\n\nSowohl PostHog als auch Amplitude maskieren standardmäßig, was Leute in Formulare tippen, während anderer Text auf der Seite weiterhin sichtbar bleiben kann.\n\nWir haben PostHog lokal mit Beispieldaten ausgeführt. Vier Sekunden in diesen elf Sekunden langen Besuch hinein zeigt der Zeiger auf die Datei, die der Besucher geöffnet hat."
+      "h": "2ce28d977ad1",
+      "t": "**PostHog markiert Klicks auf der orangen Zeitachse.** Wähle eine Aufzeichnung aus der Liste neben dem Player und springe direkt zu einem Klick.\n\nSowohl PostHog als auch Amplitude maskieren standardmäßig, was Leute in Formulare tippen, während anderer Text auf der Seite weiterhin sichtbar bleiben kann.\n\nHier, vier Sekunden nach Beginn einer Beispielaufzeichnung, zeigt der Zeiger auf die Datei, die der Besucher geöffnet hat."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "efe2338f7aa5",
@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "b2e365438600",
-      "t": "Laut Amplitude ist das Speichern von Kohorten kostenpflichtig. Am 28. Dezember konnten wir in einem neuen kostenlosen Arbeitsbereich eine Kohorte speichern."
+      "h": "ace901b0a791",
+      "t": "Laut Amplitude ist das Speichern von Kohorten kostenpflichtig, ein neuer kostenloser Arbeitsbereich ließ uns jedoch eine speichern."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
@@ -515,6 +515,14 @@
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "rev:posthog:method[0][0]": {
+      "h": "5b078a5ed365",
+      "t": "Für die Prüfung des Amplitude-Imports importierten wir einen erfundenen Export in eine selbst gehostete Kopie von PostHog: Alle 10 Ereignisse und 5 Nutzer kamen an, und alle 248 Prüfungen der Eigenschaften, Datumsangaben eingeschlossen, waren erfolgreich und wurden wenige Millisekunden zu spät gespeichert, während jedes Ereignis die eigene Systemversion des Importers (12.0.0) als OS-Version des Besuchers anzeigte. Wir fügten den Import-Worker von Hand hinzu und nutzten lokalen Dateispeicher, sodass sich eine Standardinstallation anders verhalten kann. Den direkten API-Weg von Amplitude, PostHog Cloud, Gruppen und einen doppelten Import haben wir nicht getestet."
+    },
+    "rev:posthog:method[1][0]": {
+      "h": "b19fb7dd3efc",
+      "t": "Am 28. Dezember 2026 speicherten wir eine Kohorte in einem neuen kostenlosen Amplitude-Arbeitsbereich, obwohl Amplitude gespeicherte Kohorten als kostenpflichtige Funktion aufführt."
     }
   }
 }

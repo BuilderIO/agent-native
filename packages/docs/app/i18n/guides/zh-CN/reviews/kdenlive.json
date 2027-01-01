@@ -25,8 +25,8 @@
       "t": "**和 Premiere Pro 一样，Kdenlive 为不同工作提供了独立的工作区。**你可以在同一个项目中，从整理素材切换到剪辑、混音和调色。"
     },
     "rev:kdenlive:result": {
-      "h": "150c9488287e",
-      "t": "**你整天伸手要用的工具都在这里：**波纹和滑动修剪、交叉淡化、动画运动，以及可放入其他序列内部的序列。\n\n要在机位间切换，在素材播放时点击所需机位即可。在 Mac 版 Kdenlive 中，我们从一个机位切到另一个再切回。导出的 MP4 保留了这两次切换。\n\n在很长的剪辑里来回跳转需要耐心。每个新画面出现前都会有明显的停顿。"
+      "h": "99a6b5953c10",
+      "t": "**你整天伸手要用的工具都在这里：**波纹和滑动修剪、交叉淡化、动画运动，以及可放入其他序列内部的序列。\n\n要在机位间切换，在素材播放时点击所需机位即可。\n\n在很长的剪辑里来回跳转需要耐心。每个新画面出现前都会有明显的停顿。"
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "0e48616f96a6",
-      "t": "**你可以在多机位之间切换剪辑，也可以用较低分辨率的副本编辑。** 在我们的 Mac 测试中，Kdenlive 导出最终视频时使用的是原始 4K 素材。语音生成字幕和人物抠像也都具备，但需要先完成配置。\n\n**音频部分是你会明显感受到差距的地方。**混音器可以调节每条音轨的音量，但我们没找到录制推子移动的方法。Kdenlive 可以将混音调整到广播响度标准，但我们未找到用于检查该标准的响度表。"
+      "h": "a02e2df41db9",
+      "t": "**你可以在多机位之间切换剪辑，也可以用较低分辨率的副本编辑。**语音生成字幕和人物抠像也都具备，但需要先完成配置。\n\n**音频部分是你会明显感受到差距的地方。**混音器可以调节每条音轨的音量，但我们没找到录制推子移动的方法。Kdenlive 可以将混音调整到广播响度标准，但我们未找到用于检查该标准的响度表。"
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -73,8 +73,8 @@
       "t": "**一些剪辑师报告，添加特效时会出现崩溃或预览卡顿。** Kdenlive 会保留项目的旧副本，你可以回退到那些版本。"
     },
     "rev:kdenlive:v.bad[1]": {
-      "h": "669ce68b7168",
-      "t": "**它不适合协作项目。** Kdenlive 无法打开我们的 Premiere Pro 项目，我们在两款软件之间传递的时间线也没有一条能完整还原。Kdenlive 自己的时间线在其他编辑器中也可能丢失标题和颜色。"
+      "h": "7e6406992ad1",
+      "t": "**避免中途换编辑器。**在 Kdenlive 和 Premiere 之间迁移可能改变标题、淡入淡出和构图。"
     },
     "rev:kdenlive:v.bad[2]": {
       "h": "691e43d0dfcd",
@@ -193,8 +193,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 项目带到 Kdenlive 中吗？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "38513e7a781d",
-      "t": "**导出的时间线只能解决一部分问题。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 也能打开，但我们测试的没有一个能完整保留。"
+      "h": "3778f48c3262",
+      "t": "**导出的时间线只能解决一部分问题。**通过 OpenTimelineIO 可以在 Kdenlive 中打开 Premiere Pro 时间线，但可能丢失标题和淡入淡出效果。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -205,8 +205,8 @@
       "t": "你要导入的内容"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "927a64c2f418",
-      "t": "**我们从 Premiere 导出的 12 条时间线没有一条完整回来。** Kdenlive 也打不开我们的 Premiere 项目和 Final Cut Pro 测试项目。"
+      "h": "d1434f093d51",
+      "t": "**已有的项目请在 Premiere Pro 或 Final Cut Pro 中完成。**如果客户只需要成片，下一个视频可以试试 Kdenlive。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Mac 版不支持"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "f7f0d38760a6",
-      "t": "我们的打不开。迁移编辑需要导出的时间线，而我们的 12 条没有一条完整回来。"
+      "h": "597cc60cc684",
+      "t": "先从 Premiere 导出时间线，之后可能需要修补。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "d6dfb15a5464",
@@ -237,16 +237,16 @@
       "t": "无法打开"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "3801e5fcac08",
-      "t": "我们的 FCPXML 项目打不开。你能带过来的只有原始素材或成品视频。"
+      "h": "69f3173d5fd0",
+      "t": "你能带过来的只有原始素材或成品视频。"
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "12 条中 0 条完好无损"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "0925a49a8f56",
-      "t": "我们的有九个打开时**缺少标题、缺少淡入淡出**，或画面尺寸和位置不对。其余三个回到 Premiere 时镜头变小了。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 中打开时间线时，请检查标题、淡入淡出和画面构图。即使看起来正常，回到 Premiere 后，某些镜头的画面也可能会缩小。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
@@ -305,8 +305,8 @@
       "t": "编辑出错后，我能恢复什么？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "a9f2e05800d9",
-      "t": "**选择 File > Open Backup File 可回到先前的编辑版本。** 在 Mac 版 Kdenlive 中，我们打开了添加第二个片段之前的版本。较新版本连同两个片段完整保留在磁盘上。"
+      "h": "9134216444c4",
+      "t": "**选择 File > Open Backup File 可回到先前的编辑版本。**也可以保留较新的版本。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -381,16 +381,16 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "38dafea11c4d",
-      "t": "**标准 Mac 配置在我们的测试中失败了。** 当我们尝试进行抠像时，Object Mask 发生了崩溃。"
+      "h": "74385121cf80",
+      "t": "默认配置下，**Object Mask 在 Mac 上可能会崩溃**。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "07ff69a3985d",
       "t": "只有在终端中安装了较旧的软件包之后，我们才成功生成了遮罩。我们没有测试移动的人物。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "d4d9fb158f12",
-      "t": "**如果你有绿幕，请改用 Chroma Key。** 替换背景出现在了我们导出的 MP4 中。"
+      "h": "d6af17eb30c7",
+      "t": "**如果你有绿幕，请改用 Chroma Key。**"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -437,8 +437,8 @@
       "t": "Kdenlive 适合替代 Final Cut Pro 吗？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "6cf052e594ff",
-      "t": "**如果你要离开 Mac，或者想要免费软件，那就适合。** 你会失去磁性时间线、通过描述找镜头，以及竖屏视频的自动取景。\n\n你仍保留色轮、多机位编辑和对象跟踪。在我们这台 Mac 上，一部五分钟短片的导出时间是 Final Cut Pro 的两倍多。"
+      "h": "f21dcc854e27",
+      "t": "**如果你要离开 Mac，或者想要免费软件，那就适合。** 你会失去磁性时间线、通过描述找镜头，以及竖屏视频的自动取景。\n\n你仍保留色轮、多机位编辑和对象跟踪。导出用时比 Final Cut Pro 长得多。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -469,12 +469,12 @@
       "t": "Kdenlive 26.12 的新功能"
     },
     "rev:kdenlive:note:prproj": {
-      "h": "cb1b788ce081",
-      "t": "我们在 Mac 上试用的 3 个 Premiere Pro 项目，Kdenlive 都无法打开。"
+      "h": "aabb0020c50a",
+      "t": "在 Mac 上，请先从 Premiere Pro 导出时间线。Kdenlive 无法直接打开项目。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "bc5d33127496",
-      "t": "我们从 Premiere 导出的 12 条时间线，在 Kdenlive 里稍作编辑后没有一条完整保留。Kdenlive 打开时已有九条看起来不对，其余三条回到 Premiere 时镜头变小了。"
+      "h": "cdab30b25867",
+      "t": "在 Kdenlive 中打开时间线时，请检查标题、淡入淡出和画面构图。即使看起来正常，回到 Premiere 后，某些镜头的画面也可能会缩小。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "781389e07d65",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖动 Gamma 色轮会将合成预览片段推向暖品红色，随后平滑地恢复中性"
+    },
+    "rev:kdenlive:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "两款编辑器的速度评级来自不同的测试，不能直接比较。"
     }
   }
 }
