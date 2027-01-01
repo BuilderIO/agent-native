@@ -85,8 +85,8 @@
       "t": "Visio ファイルを同僚に送り返せますか？"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "495427f5780b",
-      "t": "インポートした Visio ファイルは無料で表示できます。Lucid は編集と Visio のエクスポートを有料機能として記載しています。それでも 2026年12月時点で、新しく作った無料アカウントから Visio ファイルをダウンロードできました。"
+      "h": "2dab231ac317",
+      "t": "インポートした Visio ファイルは無料で表示できます。Lucid は編集と Visio のエクスポートを有料機能として記載していますが、新しい無料アカウントでも Visio ファイルをダウンロードできました。"
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -453,8 +453,8 @@
       "t": "Lucidchart のデータベース図を drawDB に取り込めますか？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "2c955e03cc79",
-      "t": "当社のテストではできませんでした。無料の Lucidchart アカウントからは drawDB で使える SQL ファイルが得られず、drawDB は JSON の書き出しも受け付けませんでした。Lucid によると SQL の書き出しにはリレーションが含まれないため、テーブルをつなぎ直せるよう図の控えを残してください。\n\ndrawDB は、試した公開 SQL サンプル 10 件の半分を開けました。残りは構文エラーになり、いずれも Lucidchart からのものではありませんでした。"
+      "h": "7c6b35996b48",
+      "t": "直接はできません。無料の Lucidchart アカウントからは drawDB で使える SQL ファイルが得られず、drawDB は JSON の書き出しも受け付けませんでした。Lucid によると SQL の書き出しにはリレーションが含まれないため、テーブルをつなぎ直せるよう図の控えを残してください。\n\n試した公開 SQL ファイルのうち drawDB で開けたのは半分だけで、残りは構文エラーになりました。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -557,8 +557,8 @@
       "t": "draw.io の製作者は、キーボード ショートカットで図表をコピーして貼り付けることを推奨しています。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "42545f057e48",
-      "t": "Lucidchart の機能に関する記述は、Lucid のドキュメントに基づいています。初回の評価では、Excalidraw と Mermaid Live Editor 向けに公開された Mermaid ファイルと、drawDB 向けのサンプル SQL ファイルを使用しました。いずれも Lucidchart からのものではありません。自分たちの小さな図2件の書き出しも試しました。draw.io の評価に数えられるのは、公開された Lucidchart の VSDX エクスポート 10 件のみです。古い VDX ファイルとは別扱いです。Lucid の MCP 変換は使用しませんでした。"
+      "h": "f46a81517e70",
+      "t": "開く動作の評価では、Excalidraw と Mermaid Live Editor 向けに公開された Mermaid ファイル、drawDB 向けのサンプル SQL ファイル、draw.io 向けに公開された Lucidchart の VSDX エクスポートを使用しています。Mermaid や SQL のサンプルはいずれも Lucidchart 由来ではありません。古い VDX ファイルは別扱いです。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -581,8 +581,8 @@
       "t": "SQL の書き出しはできません"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "d4bc113fdf3d",
-      "t": "自分たちで作った小さな Lucidchart 図の書き出しを試しました。**SVG と PNG は画像として開くだけ**で、何も編集できず、Excalidraw は VSDX と JSON のファイルを受け付けませんでした。これとは別に、公開されている .mmd フローチャート10件（Lucidchart 製は含まれません）は編集できる図形として開きました。Lucid の MCP で Mermaid にする方法は試していません。"
+      "h": "4a7508b941ea",
+      "t": "**Lucidchart の SVG と PNG の書き出しはフラットな画像として開くだけ**で編集できず、Excalidraw は VSDX と JSON のファイルを受け付けませんでした。標準の Mermaid (.mmd) フローチャートは編集できる図形として開きました。Lucid の MCP で Mermaid にする方法は試していません。"
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "599ad38183ea",
@@ -593,8 +593,8 @@
       "t": "テーブルは作れますが、SQL の書き出しはできません"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "b1356deed1bc",
-      "t": "無料の Lucidchart アカウントには **Mermaid などの図テキストの書き出しがなく**、ここで開けるものはありませんでした。これとは別に、試した公開 .mmd フローチャート10件はすべて表示されました。いずれも Lucidchart 製ではありません。図はテキストを編集して変更し、図形はドラッグできません。Lucid の MCP による方法は試していません。"
+      "h": "22432d2d2fd6",
+      "t": "無料の Lucidchart アカウントには **Mermaid などの図テキストの書き出しがありませんでした**。テキストを用意すれば標準の Mermaid (.mmd) フローチャートは描画されましたが、図形をドラッグするのではなくテキストを編集する形になります。Lucid の MCP による方法は試していません。"
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
       "h": "5ae1112cc14c",
@@ -605,20 +605,20 @@
       "t": "SQL ファイルを読み込めます"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "b052628e1c64",
-      "t": "無料の Lucidchart アカウントからは、**drawDB で使える SQL ファイルは得られませんでした**。テーブルはただの長方形で描いていました。drawDB は Lucidchart の JSON 書き出しも受け付けませんでした。公開 SQL サンプル 10 件のうち開けたのは半分だけでした。残りは CREATE TABLE を超えることもある構文エラーになりました。PostgreSQL ビューが 1 件失われました。これらのファイルはいずれも Lucidchart からのものではなく、開く動作のみを確認しました。"
+      "h": "8a57db4218a5",
+      "t": "無料の Lucidchart アカウントからは **drawDB で使える SQL ファイルは得られず**、drawDB は Lucidchart の JSON 書き出しも受け付けませんでした。試した公開 SQL サンプルのうち drawDB で開けたのは半分だけで、残りは構文エラーになり、PostgreSQL ビューが 1 件失われました。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
-      "h": "b92c45a7f145",
-      "t": "VSDX ファイル10件中8件を開けました"
+      "h": "836b682b7773",
+      "t": "大半の VSDX ファイルが合格"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
       "h": "1214e6708013",
       "t": "ウェブエディターは SQL をインポートできますが書き出せません"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "7e8b761b5b43",
-      "t": "10 件の VSDX ファイルすべてが開けましたが、draw.io はそのうち 2 件で直線的なアポストロフィをプライム記号に変えました。**古い VDX ファイル 10 件すべてが拒否されました。**自分たちで作った小さな図2点もVSDXで書き出したところ、**編集できる図形として開き**、図形を動かしてもコネクタはつながったままでした。 コピーと貼り付け、JSON のインポート、Lucidchart から draw.io への SQL の移動は試しませんでした。"
+      "h": "46e258168d1a",
+      "t": "試した VSDX ファイルはすべて開けましたが、draw.io はそのうち数件で直線的なアポストロフィをプライム記号に変えました。**古い VDX ファイルは 1 件も開きませんでした。** VSDX として書き出した自分たちの 2 つの小さな Lucidchart 図はコネクタがつながったまま編集可能でした。コピーと貼り付け、JSON のインポート、SQL の移行は試していません。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -656,29 +656,17 @@
       "h": "807d499e54d6",
       "t": "計測方法とすべての実行結果"
     },
-    "orig:lucidchart:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "図を開く"
-    },
-    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "座席を移動する"
-    },
-    "orig:lucidchart:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "移動を取り消す"
-    },
     "cmp:lucidchart:gridIntro": {
-      "h": "95ef9c5dbf92",
-      "t": "**Visio へのエクスポートはどちらのアプリも有料です。** Lucidchart の有料プランか、draw.io の Atlassian 版が必要です。"
+      "h": "86b2ec51c8ec",
+      "t": "**Lucidchart と draw.io はどちらも Visio へのエクスポートが有料です。** Lucidchart の有料プランか、draw.io の Atlassian 版が必要です。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "図表が会話から始まって、仕上がりよりも速さが大事なら、Excalidraw に切り替えてください。\n\n図表をドキュメントやコードに組み込み、頻繁に変更するなら、Mermaid Live Editor に切り替えてください。\n\n主にデータベースを設計するなら、drawDB に切り替えてください。\n\nテンプレートから作る正式な図表には、draw.io を選んでください。\n\n**チームで正式な図表のライブラリを共有していたり**、クラウド アイコンやビジネス アイコンが必要だったり、Visio ファイルをやり取りするなら、Lucidchart を使い続けてください。Visio への書き出しには有料プランが必要です。\n\n元のファイルを作り直す余裕がない場合は、元のまま保持してください。"
     },
     "cmp:lucidchart:method": {
-      "h": "f28797867549",
-      "t": "drawDB では、架空のデータベースを使いました。マウスでテーブルを1つ追加し、crew テーブルを入力して flights テーブルとリンクしました。Lucidchart は Web 上で計測しました。機能に関するメモは、Lucid のドキュメントや利用者からの報告も参考にしています。\n\ndraw.io の機能は公開コードとドキュメントで確認しました。Web エディターで Lucidchart の VSDX ファイル10件と旧式の VDX ファイル10件を開けるか試しました。評価に反映されるのは VSDX のテストのみです。"
+      "h": "22460517dd56",
+      "t": "drawDB では架空のデータベースを使いました。マウスでテーブルを 1 つ追加し、crew テーブルを入力して flights テーブルとリンクしました。Lucidchart は Web 上で計測し、2026 年 12 月時点で新しい無料 Lucidchart アカウントからでも Visio ファイルをダウンロードできました。機能に関するメモは、Lucid のドキュメントや利用者からの報告も参考にしています。\n\ndraw.io の機能は公開コードとドキュメントで確認しました。Web エディターで Lucidchart の VSDX ファイル 10 件（10 件中 8 件が合格し、10 件すべてが開きましたが、2 件で直線的なアポストロフィがプライム記号に変わりました）と旧式の VDX ファイル 10 件（10 件すべて拒否）を開けるか試しました。評価に反映されるのは VSDX のテストのみです。Excalidraw と Mermaid Live Editor については公開された .mmd フローチャート 10 件を試し、drawDB については公開された SQL サンプル 10 件（10 件中 5 件が開き、残りは多くが CREATE TABLE 以降で構文エラーになり、PostgreSQL ビューが 1 件失われました）と、ただの長方形で描いた自分たちの小さな Lucidchart 図を試しました。Mermaid や SQL のサンプルはいずれも Lucidchart 由来ではありません。drawDB のタッチ操作模擬テストでは、タブレットサイズではドラッグできましたがスマートフォンサイズではできず、スクリプトによるテーブル名変更はどちらのサイズでも再読み込み後に維持されました。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -749,8 +737,8 @@
       "t": "Lucidchart の SQL はテーブル間のリンクを省略します。drawDB の PostgreSQL 書き出しコードはテーブル間リンクについて外部キーを書きます。標準の draw.io ウェブエディターは SQL をインポートできますが、図を SQL として書き出すオプションはありません。"
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "58f13c23933d",
-      "t": "無料の Lucidchart では Visio ファイルを開けます。編集や保存には有料プランが必要です。それでも2026年12月時点で、新しく作った無料アカウントからVisioファイルをダウンロードできました。draw.io では VSDX を選びます。テストでは VSDX ファイル10件をすべて開け、古い VDX ファイル10件はすべて拒否されました。"
+      "h": "66b7c9cbbcaf",
+      "t": "無料の Lucidchart では Visio ファイルを開けます。編集や保存には有料プランが必要ですが、新しい無料アカウントでも Visio ファイルをダウンロードできました。draw.io では VSDX を選んでください。draw.io は試したすべての VSDX ファイルを開け、古い VDX ファイルはすべて拒否したためです。"
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
@@ -761,8 +749,8 @@
       "t": "Lucidchart では Team プランが必要です。Mermaid の開発元は、アカウントが必要な Confluence アプリを別途提供しており、Excalidraw 向けには他社製のアプリがあります。drawDB 向けのアプリは見つかりませんでした。draw.io には Confluence 用の別アプリがあります。"
     },
     "cmp:lucidchart:row:phone.note": {
-      "h": "e4cd9c81d814",
-      "t": "Lucidchart の iPhone と iPad 用アプリには Team プランが必要です。Excalidraw のコードでは、スマートフォンやタブレットで図形を選択してドラッグできます。Mermaid Live Editor では、スマートフォンで図のテキストを編集できます。drawDB のタッチ操作を模擬したテストでは、タブレットの画面サイズならテーブルをドラッグできましたが、スマートフォンの画面サイズではできませんでした。スクリプトで名前を変更したテーブルは、どちらのサイズでも再読み込み後に新しい名前のままでした。"
+      "h": "6fd2431ff75e",
+      "t": "Lucidchart の iPhone と iPad 用アプリには Team プランが必要です。Excalidraw のコードでは、スマートフォンやタブレットで図形を選択してドラッグできます。Mermaid Live Editor では、スマートフォンで図のテキストを編集できます。drawDB のタッチチェックでは、タブレットサイズではテーブルをドラッグできましたがスマートフォンサイズではできず、テーブル名の変更はどちらでも再読み込み後に保存されていました。"
     },
     "cmp:lucidchart:row:offline.note": {
       "h": "f16394d52a4f",

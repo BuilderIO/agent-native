@@ -164,13 +164,13 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "Kdenlive is built for **long projects you’ll finish yourself**, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
-          "**Two-camera interviews have their own tool.** Click an angle during playback to cut to it. Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried editing with lighter copies of large clips.",
+          "**Two-camera interviews have their own tool.** Click an angle during playback to cut to it.",
           "**Recurring pieces live in one place.** You can place one sequence inside another, so an intro you reuse is edited once.",
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
-          "**Speech-to-text takes setup.** Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP.",
+          "**Avoid switching mid-project.** Titles, fades and framing can change when you move an edit between Kdenlive and Premiere.",
+          "**Speech-to-text takes setup.** On Mac, install the Speech to Text plugin and add a VOSK model from a ZIP file.",
         ],
         quotes: kdenliveHighlights,
         questions: [
@@ -237,16 +237,16 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft **feels the most like Premiere of the three**, though its makers still call it an alpha.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
+          "**In FilmCraft for Mac, you can jump around an HD edit with almost no delay.** You get the web edition here.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
-          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
+          "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
-          "**Taking over a Premiere edit means replacing its shots.** Exported timelines open, but every clip was missing in ours, and you have to put them back by hand.",
+          "**Expect to put every shot back by hand.** Every timeline we brought over from Premiere kept its cuts but lost the link to its footage.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
           "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins.",
-          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
+          "**Save before exporting in 4K.** The web edition can stop without saving the video.",
         ],
         quotes: filmcraftHighlights,
         questions: [
@@ -319,7 +319,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",
-          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
+          "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
           "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,
@@ -372,7 +372,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Nine of ours opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots.",
+            "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
           ],
         },
         {
@@ -380,7 +380,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "The cuts arrived, but **every shot was missing** in all 12 timelines we exported from Premiere.",
+            "**Every shot was missing.** Even Locate couldn’t reconnect the clips.",
           ],
         },
         {
@@ -393,7 +393,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**FilmCraft’s own exports can lose work too.** A title vanished when it saved an edit as XML or AAF and reopened it, and AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**FilmCraft’s own exports can lose work too.** Final Cut Pro 7 XML and AAF can lose titles. AAF can also lose speed changes, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

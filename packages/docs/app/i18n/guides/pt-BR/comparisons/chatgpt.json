@@ -136,10 +136,6 @@
       "h": "a84c6d3eecf5",
       "t": "**O Open WebUI é ideal para uma casa ou uma equipe pequena que queira um app de chat compartilhado**, desde que alguém possa cuidar dele."
     },
-    "alt:chatgpt:app:open-webui.rev.clip.alt": {
-      "h": "436d70387991",
-      "t": "Página Web Search das Admin Settings do Open WebUI 0.14.3 em uma instância isolada onde ativar Enable Web Search revela a chave Web Search Confirmation, o seletor fechado Web Search Engine, Search Limits e Domain Filter List, e desativar os oculta novamente sem inserir chaves de API, sem escolher um mecanismo e sem executar nenhuma pesquisa"
-    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**Você pode pedir uma segunda opinião.** O guia mostra dois modelos respondendo à mesma pergunta lado a lado, para que você escolha qual resposta usar como ponto de partida."
@@ -157,12 +153,12 @@
       "t": "**Você precisa de um modelo antes de poder conversar.** O Open WebUI explica como conectar um modelo local ou hospedado. Um modelo hospedado recebe o que você envia."
     },
     "alt:chatgpt:app:open-webui.rev.bad[1]": {
-      "h": "1678ae9a2a3a",
-      "t": "**É muito software para uma janela de chat.** Uma pessoa desistiu de instalar depois de baixar 12 GB; outra viu o aplicativo usar 960 MB de memória sem nenhum modelo naquele computador."
+      "h": "4adca82ba163",
+      "t": "**É muito software para uma janela de chat.** Uma pessoa desistiu de instalar depois de baixar 12 GB. Outra viu o aplicativo usar 960 MB de memória sem nenhum modelo naquele computador."
     },
     "alt:chatgpt:app:open-webui.rev.bad[2]": {
-      "h": "500b393b16b5",
-      "t": "**Alguns recursos exigem configuração extra.** Um administrador precisa ativar a busca na web; a busca em documentos funciona apenas no aplicativo completo, não na versão instalada por Get."
+      "h": "dd82cdb70e9e",
+      "t": "**Alguns recursos exigem configuração extra.** Um administrador precisa ativar a busca na web. A busca em documentos funciona apenas no aplicativo completo, não na versão que você instala aqui."
     },
     "alt:chatgpt:app:open-webui.rev.q[0].text": {
       "h": "331ddcf0de52",
@@ -213,8 +209,8 @@
       "t": "Quão bem o Open WebUI funciona em um celular?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "41806f4d5823",
-      "t": "**Para acesso pelo celular, execute seu próprio servidor do Open WebUI.** A versão que o Get instala abre apenas no seu computador. O navegador do seu celular precisa conseguir acessar o servidor, e o chat por voz precisa de HTTPS para obter acesso ao microfone."
+      "h": "0325e0e99e7e",
+      "t": "**Para acesso pelo celular, execute seu próprio servidor do Open WebUI.** A versão que você instala aqui abre apenas no seu computador. O navegador do seu celular precisa conseguir acessar o servidor, e o chat por voz precisa de HTTPS para obter acesso ao microfone."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -281,8 +277,8 @@
       "t": "O Jan pode buscar na web para você?"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "f2175d3828cb",
-      "t": "**Não de forma confiável com o modelo inicial.** O guia do Jan diz que a busca na web integrada está ativada por padrão e usa um serviço gratuito que não precisa de chave, com um modelo que pode usar ferramentas. Em um Mac de 16 GB, o modelo inicial ficou sem espaço em vez de responder; desligar a busca na barra de ferramentas do chat resolve isso."
+      "h": "32ddb3eeabea",
+      "t": "**Não de forma confiável com o modelo inicial.** O guia do Jan diz que a busca na web integrada está ativada por padrão e usa um serviço gratuito que não precisa de chave, com um modelo que pode usar ferramentas. Em um Mac de 16 GB, o modelo inicial ficou sem espaço em vez de responder. Desligar a busca na barra de ferramentas do chat resolve isso."
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -325,8 +321,8 @@
       "t": "**Muitos extras vêm sem plano pago.** Sem um plano Google AI, o Google lista Deep Research, geração de imagens, geração de música, Canvas e Apps Conectados como Gmail e Calendar como disponíveis. Geração de vídeo e ações agendadas não."
     },
     "alt:chatgpt:app:gemini.rev.bad[0]": {
-      "h": "9afa5b3ff3ac",
-      "t": "**Limites gratuitos podem mudar sem aviso.** Sua cota renova a cada 5 horas até você atingir seu limite semanal, e conversas longas e pedidos maiores a consomem mais rápido. Verificado em 26 de dezembro de 2026."
+      "h": "e025cf8a70cd",
+      "t": "**Limites gratuitos podem mudar sem aviso.** Sua cota renova a cada 5 horas até você atingir seu limite semanal, e conversas longas e pedidos maiores a consomem mais rápido."
     },
     "alt:chatgpt:app:gemini.rev.bad[1]": {
       "h": "96d2f85dd5b9",
@@ -441,8 +437,8 @@
       "t": "Para importar conversas do ChatGPT para o Gemini, você precisa de uma Conta do Google pessoal e deve ter pelo menos 18 anos. **A importação não está disponível atualmente no EEE, na Suíça nem no Reino Unido**. Anexe os arquivos separadamente nos novos chats."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "108b1ede46fb",
-      "t": "Imagem do Open WebUI: nosso teste offline da versão 0.14.3; a imagem anexada é o Cosmic Cliffs da NASA (NASA, ESA, CSA e STScI)."
+      "h": "5e3251432682",
+      "t": "Imagem do Open WebUI: Cosmic Cliffs da NASA (NASA, ESA, CSA e STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
@@ -473,12 +469,12 @@
       "t": "**Mude para o Open WebUI** se você quer a maioria das ferramentas do dia a dia do ChatGPT em um servidor que você roda, incluindo voz, memória entre conversas e prompts em um horário, ou conversa para uma família ou equipe.   **Mude para o Jan** se você quer baixar um app e conversar com um modelo no seu próprio computador, sem servidor para rodar. Conversas com seu modelo próprio ficam no seu computador, mas esse modelo é pequeno, então confira os fatos que ele dá.\n\nExperimente o **Gemini** para tirar dúvidas rápidas no navegador sem fazer login. Para anexar arquivos ou guardar as conversas, você precisa de uma Conta do Google.\n\n**Fique com o ChatGPT** se você quer um modelo pronto para usar, ou depende de criação de imagens, vídeo ao vivo ou um app para celular.  Você também pode usar o ChatGPT para ferramentas integradas e rodar o Open WebUI ou o Jan com um modelo local para conversas que você quer manter no seu computador."
     },
     "cmp:chatgpt:method": {
-      "h": "10ddba30476b",
-      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. Avaliamos a versão do Open WebUI que você instala aqui e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFizemos 10 conversas de duas mensagens com dados de receitas do OpenAI Cookbook e salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou todas as 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada conversa, quem disse o quê e a ordem. Em um teste separado, o seletor de arquivos do Linux ocultou o ZIP. Extraímos conversations.json e importamos. As duas conversas desse arquivo reabriram após recarregar a página. Não testamos anexos nem levar conversas de volta para o ChatGPT. Apenas o teste de dez conversas conta para a nota de importação. Ele não afeta o ranking.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
+      "h": "00206ff6fa5d",
+      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google (limites do Gemini verificados em 26 de dezembro de 2026). Avaliamos a versão do Open WebUI que você instala aqui e o aplicativo de desktop estável do Jan. Também testamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória, onde a busca na web parou com erro nas duas vezes em que tentamos. Criamos a primeira conta de administrador local do Open WebUI em um servidor offline.\n\nFizemos 10 conversas de duas mensagens com dados de receitas do OpenAI Cookbook e salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou todas as 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada conversa, quem disse o quê e a ordem. Em um teste separado, o seletor de arquivos do Linux ocultou o ZIP. Extraímos conversations.json e importamos. As duas conversas desse arquivo reabriram após recarregar a página. Não testamos anexos nem levar conversas de volta para o ChatGPT. Apenas o teste de dez conversas conta para a nota de importação. Ele não afeta o ranking.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
     },
     "cmp:chatgpt:row:web-search.note": {
-      "h": "e8807c43fc7b",
-      "t": "Um administrador do Open WebUI precisa ativar a busca na web. Uma das opções de busca não precisa de chave. A busca na web do Jan já vem ativada e não precisa de chave, mas parou com um erro nas duas vezes em que a testamos com o modelo do próprio Jan em um Mac com 16 GB. A Pesquisa Aprofundada do Gemini usa o Google Search por padrão."
+      "h": "49c2e26e8957",
+      "t": "Um administrador do Open WebUI precisa ativar a busca na web. Uma das opções de busca não precisa de chave. A busca na web do Jan já vem ativada e não precisa de chave, mas seu modelo inicial ficou sem espaço em um Mac de 16 GB, então desligue a busca se as respostas falharem. A Pesquisa Aprofundada do Gemini usa o Google Search por padrão."
     },
     "cmp:chatgpt:row:ask-about-picture.note": {
       "h": "64e1155bcdca",
@@ -497,8 +493,8 @@
       "t": "No ChatGPT, vídeo ao vivo durante a conversa exige o Plus. O Open WebUI pode compartilhar sua câmera como imagens estáticas, com um modelo capaz de ver imagens. O aplicativo de desktop estável do Jan não tem entrada de voz nem leitura do chat em voz alta. Há uma solicitação aberta pedindo entrada de voz aos criadores. O Gemini Live permite conversar por voz no celular."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "8556eae19420",
-      "t": "O Open WebUI que o Get instala roda apenas no seu computador. O navegador de um celular pode se conectar a um servidor separado do Open WebUI se o celular conseguir acessá-lo. O Jan Web é separado do app para desktop do Jan. O ChatGPT e o Gemini têm aplicativos para celular."
+      "h": "62384083cbc9",
+      "t": "A versão do Open WebUI que você instala aqui roda apenas no seu computador. O navegador de um celular pode se conectar a um servidor separado do Open WebUI se o celular conseguir acessá-lo. O Jan Web é separado do app para desktop do Jan. O ChatGPT e o Gemini têm aplicativos para celular."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -609,8 +605,8 @@
       "t": "Preciso de uma conta para usar o Open WebUI em casa?"
     },
     "cmp:chatgpt:qa[0][1]": {
-      "h": "a4a91f215789",
-      "t": "Na configuração padrão, a primeira pessoa cria uma conta de administrador local. Fizemos isso em um servidor offline."
+      "h": "a2fdbf8ce9c8",
+      "t": "Na configuração padrão, a primeira pessoa cria uma conta de administrador local, que também funciona offline."
     },
     "cmp:chatgpt:qa[0][2]": {
       "h": "9b54a5bcb8cb",
@@ -735,10 +731,6 @@
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todos os resultados"
-    },
-    "cmp:chatgpt:speed[Open WebUI]": {
-      "h": "5ec5824b87f1",
-      "t": "Esta nota cobre a edição de um rascunho em comparação com o ChatGPT. O teste de conversas salvas com o Jan usou outro Mac e outras tarefas."
     },
     "orig:chatgpt:ch[1].chk": {
       "h": "7c05274264fb",

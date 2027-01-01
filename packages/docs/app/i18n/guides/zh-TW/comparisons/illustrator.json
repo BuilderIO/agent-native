@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "95b3e63106f4",
-      "t": "你在 Illustrator 檔案裡發現了一個錯字。如果文字已經**變成圖形**，還能改嗎？"
+      "h": "a420c8ef0154",
+      "t": "Illustrator 檔案在其他應用程式裡可能看起來完全沒問題，直到你發現一個錯字。你還能**編輯文字**嗎？"
     },
     "alt:illustrator:quickTake": {
-      "h": "832151428cb6",
-      "t": "要交付 PDF 格式的標誌設計可選 **VectorCraft**。\n處理多頁 SVG 專案可用 **Inkscape**。\n快速修補圖示可試試 **SVG-Edit**。\n需要交付可編輯的 .ai 檔案時請保留 **Illustrator**。"
+      "h": "6d2e7363dac9",
+      "t": "要以 PDF 交付的簡單標誌，試試 **VectorCraft**。在網頁版應用程式裡勤儲存。\n多頁 SVG 用 **Inkscape**。它不能存 .ai 檔案。\n手邊有 SVG 複本的話，快速修補圖示用 **SVG-Edit**。\n客戶需要拿回可編輯的 .ai 檔案，或你天天靠繪圖板畫畫，就保留 **Illustrator**。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -93,16 +93,16 @@
       "t": "Adobe 關於 .ai 檔案的說明"
     },
     "alt:illustrator:app:vectorcraft.intro": {
-      "h": "86fda1571d08",
-      "t": "**VectorCraft 將 Illustrator 的繪圖工具放在熟悉的位置**。它另有命令列應用程式，讓 AI 助理透過 MCP 繪製和檢視作品。"
+      "h": "9033fc51d35f",
+      "t": "Illustrator 的許多**鍵盤快捷鍵**在 VectorCraft 裡也能用，繪圖工具用起來也熟悉。VectorCraft 另有獨立的命令列應用程式，能讓 AI 助理透過 MCP 繪製和檢視作品。"
     },
     "alt:illustrator:app:vectorcraft.slides[0].alt": {
       "h": "5a6d68dae916",
       "t": "VectorCraft 0.25.3 中，選取了一個幾何山巒與太陽標誌，Pathfinder 面板在畫板旁開啟"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "6346b75c29f6",
-      "t": "**你的習慣會一起帶走**，連許多快速鍵也一樣。請邊做邊存檔：2026 年 12 月我們在 Chrome 中重新載入 0.25.3 版時，圖稿沒有重新開啟，也沒有任何警告。幾分鐘後 VectorCraft 才提示可以復原。"
+      "h": "133079ac3392",
+      "t": "**在 Chrome 裡重新載入 VectorCraft 前先儲存。**我們的圖稿毫無警告就消失了。幾分鐘後靠 Recover Unsaved Work 找回來，但另一張才剛開始畫的圖沒有留下復原副本。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -113,8 +113,8 @@
       "t": "影像描圖能將照片轉成**可編輯的圖形**。你可以在同一個檔案裡保留兩份設計，再分別匯出為 PNG 或 SVG。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "e3d2bc36c8b9",
-      "t": "**回到 Illustrator 是弱點。**VectorCraft 可以存 .ai，但它的製作者還不稱之為可靠。"
+      "h": "b58cb48a7a01",
+      "t": "**把原始 .ai 檔案留好。**VectorCraft 能存 .ai，但它的開發者警告圖層和即時特效可能保不住。我們沒有測試存回 .ai。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -209,8 +209,8 @@
       "t": "**精確符合網站使用的色調。**您可以直接在 SVG 程式碼中編輯色彩或線條寬度。"
     },
     "alt:illustrator:app:svgedit.rev.good[2]": {
-      "h": "e46c3be205c5",
-      "t": "**Illustrator 能開啟 SVG 檔案。**兩款應用程式都支援此格式，所以你可以把簡單的編輯帶回 Illustrator。"
+      "h": "70027e5b81d9",
+      "t": "**送出前先在 Illustrator 裡檢查 SVG。**有些圖在 SVG-Edit 裡看起來沒問題，打開儲存後的副本卻變了樣。"
     },
     "alt:illustrator:app:svgedit.rev.good[3]": {
       "h": "e537144313fe",
@@ -221,8 +221,8 @@
       "t": "**它不會開啟 .ai 檔案。**有人必須先把圖稿存成 SVG，所以它無法獨自救回舊 Illustrator 作品。"
     },
     "alt:illustrator:app:svgedit.rev.bad[1]": {
-      "h": "f97b6b6dd420",
-      "t": "**它可能不久後就無人照顧了。**現任維護者計畫停止，並正在尋找接手人。它仍然可用，但別期待太多新功能。"
+      "h": "bb20073efd6d",
+      "t": "**後續更新不確定。**SVG-Edit 還能用，但維護者打算退出，正在找人接手。"
     },
     "alt:illustrator:app:svgedit.rev.q[0].text": {
       "h": "0c17bd058aec",
@@ -301,28 +301,28 @@
       "t": "Inkscape 是免費繪圖應用程式，能**直接儲存 SVG 檔案**。適合用來製作標誌、圖表或一組風格一致的插圖。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "caa4ee5b4296",
-      "t": "**將多種標誌樣式放在同一個檔案中**，方便您調整形狀和顏色。我們在 Linux 上測試功能，並在 Mac 上測量 Inkscape 的處理時間。我們沒有測試 Windows 版。"
+      "h": "6e0c102443f7",
+      "t": "調整形狀和顏色時，把幾版標誌放在同一個 SVG 裡。我們在 Linux 上檢查了這些功能。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",
       "t": "**將圖形合併，或從另一個圖形中剪出一個圖形。** 使用 Union（聯集）與 Difference（差集）後，會留下單一條可編輯路徑，拖曳節點時，兩側的曲線仍可一起調整形狀。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "2053608e368f",
-      "t": "**匯出單一頁面。** Inkscape 可儲存多頁 SVG（我們重新開啟後兩頁都完好），也可以單獨匯出其中一頁。"
+      "h": "3b3aa013ded8",
+      "t": "**把單頁寄成 PDF。**我們的 PDF 只包含所選那頁的圖稿。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "b3f7aefc7154",
-      "t": "**重新著色圖片的部分區域。** 將平面圖片描圖後，會產生多個獨立形狀，您可以逐一更改顏色。"
+      "h": "306d2a760bd9",
+      "t": "**替圖片的一部分換色。**Inkscape 的灰階描圖讓我們得到分開的形狀，可以個別換色。彩色描圖我們沒測試。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscape 無法儲存 .ai 檔案。** 它可以開啟部分 Illustrator 檔案，因此要把作品轉回 Illustrator 時，只能匯出 SVG 或 PDF。"
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "70e2827178e3",
-      "t": "**沒有可留言的共用連結。**我們在選單中沒有找到共用或留言指令，所以請寄 PDF 供檢查。"
+      "h": "1c71849f848c",
+      "t": "**寄 PDF 來徵求留言。**我們在 Inkscape 選單裡沒找到分享審查連結的指令。"
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
       "h": "286a9459d1dd",
@@ -349,8 +349,8 @@
       "t": "你的 Illustrator 檔案會開啟嗎？"
     },
     "alt:illustrator:compat.body": {
-      "h": "d331782cd38e",
-      "t": "特效一旦在匯入時被壓成平面形狀，原始設定就無法再編輯。\n\n在 VectorCraft 中，文字後方的粉紅色小方塊和橫跨純色地圖區域的細線，是最常見的 SVG 失敗情況。\n\n在 SVG-Edit 中，缺少字型會改變文字外觀；在 Illustrator 中將標誌字樣轉外框可保留形狀，但轉外框後的文字無法再重新輸入。"
+      "h": "754243715176",
+      "t": "**切換前先試著編輯一個標籤。**在 Inkscape 裡，我們的 Denali 地圖看起來正確，圖層也保住了。但缺少字型又用預設匯入設定時，標籤變成了形狀，我們無法重新輸入。\n\n在 SVG-Edit 裡，缺少字型會改變文字外觀。想保留標誌的外觀，匯出前先在 Illustrator 裡把文字轉外框。留一份文字可編輯的副本方便更正。\n\n在 VectorCraft 裡，我們最常看到的 SVG 問題是文字後方的粉紅色方塊，以及橫跨地圖純色區域的細線。原始檔案也留著。如果某個特效匯入時變成普通形狀，那個副本裡就改不了它的原始設定了。"
     },
     "alt:illustrator:compat.evidence": {
       "h": "5475403f046b",
@@ -361,8 +361,8 @@
       "t": "**如果客戶需要可編輯的 .ai 檔案，請保留 Illustrator。** 即使是 SVG 副本，也可能改變效果或字體。"
     },
     "alt:illustrator:compat.table.caption": {
-      "h": "f37179c632e1",
-      "t": "VectorCraft 與 SVG-Edit 的統計涵蓋 20 幅從 Illustrator 匯出為 SVG 的公開繪圖。每幅繪圖都必須在編輯器中以及回到 Illustrator 中看起來正確，且保留我們的修改。這幅 .ai 繪圖在 VectorCraft 中成功開啟，但我們沒有嘗試將它存回 .ai。"
+      "h": "41142d24d271",
+      "t": "我們檢查了 SVG 在 VectorCraft 和 SVG-Edit 裡是否看起來正確，帶著我們的修改回到 Illustrator 後是否仍然正確。.ai 檔案我們用 VectorCraft 開啟了，但沒試著存回 .ai。"
     },
     "alt:illustrator:compat.table.col[0]": {
       "h": "79fed054655b",
@@ -385,12 +385,12 @@
       "t": "一組圖形仍可編輯"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
-      "h": "39d7f5288278",
-      "t": "會存 .ai，但不可靠"
+      "h": "903d927df827",
+      "t": "能存 .ai，但圖層和特效有風險"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "3cff4691b7b9",
-      "t": "11 項通過，8 項失敗，1 項不明確"
+      "h": "69420197e01e",
+      "t": "大約一半看起來正確"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
       "h": "ed9b08e09f5d",
@@ -405,16 +405,16 @@
       "t": "沒有 .ai 匯出"
     },
     "alt:illustrator:compat.table.row[1].c[2]": {
-      "h": "19e708fd5551",
-      "t": "20 幅圖稿中，13 幅通過"
+      "h": "567363bf5821",
+      "t": "大約三分之二看起來正確"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
       "h": "aa00f287a144",
       "t": "必須先取得 SVG 副本。**它的 PDF 內是平面圖片**，放大時邊緣可能會變模糊。"
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "d3b4624f3b56",
-      "t": "12 個中開啟了 11 個"
+      "h": "b247ee26aba3",
+      "t": "幾乎都開啟了"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -461,8 +461,8 @@
       "t": "描繪照片後，可以只編輯一種顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "d2785154a93a",
-      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
+      "h": "43fd38c601c4",
+      "t": "展開描圖就能**替個別形狀換色**。使用前檢查顏色和細節。細節可能看起來斑駁，蝴蝶翅膀上的橙色色塊就變成了棕色。我們的照片比 VectorCraft 建議的寬度還大。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
       "h": "030fde2a7d0e",
@@ -481,12 +481,12 @@
       "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。其開發者表示它能開啟許多 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
     },
     "cmp:illustrator:method": {
-      "h": "4b9ef7cda625",
-      "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Illustrator 中開啟每一張已發表的圖稿，並匯出成 SVG 供其他應用程式使用。20 張中有 14 張原本就是 SVG。20 張匯出的圖稿中，有 7 張在我們於 Illustrator 重新開啟時就已經看起來不一樣了。我們不計那些 Illustrator 自家版本的 SVG 也會顯示的差異。這個規則決定了每個應用程式中的兩張圖稿。沒有這個規則，SVG-Edit 會保住它的 C，VectorCraft 的通過數會是 20 張中有 9 張，而不是 11 張。兩個不同的 AI 模型比較了這些圖片，意見不一致的地方由另一位檢視者決定，使用與前兩者之一相同的模型。在 SVG-Edit 中，20 張圖稿有 15 張看起來正確，其中 14 張保住了我們的編輯，13 張放回 Illustrator 後也看起來正確。在 VectorCraft 中，12 張看起來正確，12 張全都保住了我們的編輯，11 張放回 Illustrator 後也看起來正確。我們無法判斷第十二張，它在 VectorCraft 中看起來正確，但在 Illustrator 副本上我們的檢視者意見分歧，所以 VectorCraft 有 19 項明確結果。兩個應用程式在不同 Mac 上的桌面瀏覽器中執行，所以安裝的字型不同；Illustrator 在一台 Mac 上重新開啟儲存的副本。一張圖稿通過的條件是：它在該程式中看起來正確，在 Illustrator 中重新開啟時沒有修復提示且我們的編輯還在，並且在那裡仍然看起來正確。有一張圖稿被排除，因為它同時也是這組圖稿中另一張的一部分，所以剩下 20 張。\n\n12 個檔案的開啟次數來自 Linux 上的 Inkscape 1.2.2。我們另外在 Linux 上以預設 PDF 匯入設定（包括「Draw missing fonts」）在 Inkscape 1.4.3 中開啟了兩張國家公園管理局的地圖。我們沒有嘗試儲存並重新開啟這些地圖。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一組圖形仍可整組移動，還原後也回到原位。網頁版 VectorCraft 0.25.3 顯示筆刷面板少了一支筆刷。匯出的 PNG 裡有一處陰影比 Illustrator 中略深。.vectorcraft 副本可以重新開啟。尚未驗證能否存回 .ai 格式。這項檢查在 Mac 上透過無介面的 Chrome 另行進行，不計入 SVG 評分。"
+      "h": "85726cd404de",
+      "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Illustrator 中開啟每一張已發表的圖稿，並匯出成 SVG 供其他應用程式使用。20 張中有 14 張原本就是 SVG。20 張匯出的圖稿中，有 7 張在我們於 Illustrator 重新開啟時就已經看起來不一樣了。我們不計那些 Illustrator 自家版本的 SVG 也會顯示的差異。這個規則決定了每個應用程式中的兩張圖稿。沒有這個規則，SVG-Edit 會保住它的 C，VectorCraft 的通過數會是 20 張中有 9 張，而不是 11 張。兩個不同的 AI 模型比較了這些圖片，意見不一致的地方由另一位檢視者決定，使用與前兩者之一相同的模型。在 SVG-Edit 中，20 張圖稿有 15 張看起來正確，其中 14 張保住了我們的編輯，13 張放回 Illustrator 後也看起來正確。在 VectorCraft 中，12 張看起來正確，12 張全都保住了我們的編輯，11 張放回 Illustrator 後也看起來正確。我們無法判斷第十二張，它在 VectorCraft 中看起來正確，但在 Illustrator 副本上我們的檢視者意見分歧，所以 VectorCraft 是 11 項通過、8 項失敗、1 項不明確。兩個應用程式在不同 Mac 上的桌面瀏覽器中執行，所以安裝的字型不同；Illustrator 在一台 Mac 上重新開啟儲存的副本。一張圖稿通過的條件是：它在該程式中看起來正確，在 Illustrator 中重新開啟時沒有修復提示且我們的編輯還在，並且在那裡仍然看起來正確。有一張圖稿被排除，因為它同時也是這組圖稿中另一張的一部分，所以剩下 20 張。\n\nLinux 上的 Inkscape 1.2.2 開啟了 12 個 .ai 檔案中的 11 個。我們另外在 Linux 上以預設 PDF 匯入設定（包括「Draw missing fonts」）在 Inkscape 1.4.3 中開啟了兩張國家公園管理局的地圖。我們沒有嘗試儲存並重新開啟這些地圖。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一組圖形仍可整組移動，還原後也回到原位。網頁版 VectorCraft 0.25.3 顯示筆刷面板少了一支筆刷。匯出的 PNG 裡有一處陰影比 Illustrator 中略深。.vectorcraft 副本可以重新開啟。尚未驗證能否存回 .ai 格式。這項檢查在 Mac 上透過無介面的 Chrome 另行進行，不計入 SVG 評分。\n\n我們在 Linux 上檢查了 Inkscape 功能，在 Mac 上測量了它的耗時。沒有測試 Windows。在 Ubuntu 上的 Inkscape 1.4.3 中，儲存並重新開啟後兩頁都保留了。我們在命令列把第二頁單獨匯出為 PDF。我們在 Selectors and CSS 裡把兩個標題一起調整大小。Trace Bitmap 的 Brightness 步驟給我們三個灰色形狀。我們在命令列裡替其中一個換了色。\n\n2026 年 12 月 30 日，我們在 Chrome 中檢查了網頁版 VectorCraft 0.25.3。重新載入或關閉分頁都沒有警告。復原提示既沒有立刻出現，四分鐘後也沒有。約七分鐘後，「Recover Unsaved Work」復原了圖稿。只開啟了 12 秒的圖稿沒有留下副本。\n\n我們的蝴蝶照片寬 2,000 像素。VectorCraft 建議 Image Trace 使用 1,500 像素或更小。"
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "116eda042f25",
-      "t": "在我們的 .ai 檔案中，VectorCraft 保留了一組圖形的群組設定，但筆刷面板少了一支筆刷。SVG-Edit 需要 SVG。Linux 上的 Inkscape 1.4.3 保留了 Denali 地圖的圖層，但缺少字體，標籤變成了形狀。Yosemite 檔案沒有 PDF 圖稿，因此只顯示了 Adobe 的提示。"
+      "h": "9cd9137a9c29",
+      "t": "在我們的 .ai 檔案裡，VectorCraft 把一組形狀保持在一起，但筆刷面板少了一支筆刷。SVG-Edit 需要 SVG 複本。Linux 上的 Inkscape 保住了 Denali 地圖的圖層，但缺少字型時標籤變成了形狀。Yosemite 檔案沒有 PDF 圖稿，我們只看到 Adobe 的提示。"
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,20 +501,20 @@
       "t": "Illustrator、VectorCraft 和 SVG-Edit 都能製作線性和放射狀漸層。在 Inkscape 中移動線性漸層的一端時，兩個色標都會保留。"
     },
     "cmp:illustrator:row:several-artboards-in-one-file.note": {
-      "h": "7cf90dfb85a6",
-      "t": "SVG-Edit 一次只能處理一個畫布。Inkscape 將工作區稱為頁面。我們的兩個頁面重新開啟後都保留了，也能單獨匯出第二頁。"
+      "h": "071b934328c4",
+      "t": "SVG-Edit 一次只處理一個畫布。Inkscape 把畫板稱為頁面，所以你可以把幾版放在一起，還能把單頁匯出成 PDF。"
     },
     "cmp:illustrator:row:text-styles-you-can-reuse.note": {
-      "h": "0c66781c3b57",
-      "t": "只要變更一次樣式，所有使用該樣式的標題都會跟著更新。SVG-Edit 必須個別設定每段文字的格式。在 Inkscape 中，我們為兩個標題套用相同的 CSS 類別，便能一起變更。"
+      "h": "71fd7fb307ba",
+      "t": "改一次樣式，用它的每個標題都會跟著更新。SVG-Edit 是每段文字個別設定格式。在 Inkscape 裡，我們給兩個標題用了相同的 CSS 類別，就能一起調整大小。"
     },
     "cmp:illustrator:row:export-artwork.note": {
       "h": "cf2e478e0cec",
       "t": "Illustrator、VectorCraft 和 SVG-Edit 都能儲存 SVG、PNG 和 PDF 檔案。Inkscape 列出全部三種格式。SVG-Edit 的 PDF 是平面圖片，而 Inkscape 的保留了可編輯的形狀和文字。"
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
-      "h": "cec0c903748c",
-      "t": "Illustrator 和 VectorCraft 都將此功能稱為 Image Trace。Inkscape 的 Trace Bitmap 為我們建立了三個灰色圖形，我們可以分別重新上色。"
+      "h": "fcfa3a48e6e4",
+      "t": "在 Illustrator 和 VectorCraft 裡找 Image Trace。在 Inkscape 裡，Trace Bitmap 讓我們能個別替灰階描圖的一部分換色。彩色描圖我們沒測試。"
     },
     "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
       "h": "3bc117f27892",
@@ -529,8 +529,8 @@
       "t": "Illustrator 可以透過網頁連結收集留言，公開連結的審閱者不需要 Adobe 帳戶。使用其他應用程式時，請傳送 PDF。我們在 Inkscape 中找不到留言連結。"
     },
     "cmp:illustrator:row:see-each-ink-before-printing.note": {
-      "h": "a7384ff09616",
-      "t": "VectorCraft 的 Separations Preview 可以隱藏個別油墨；青色會以灰階顯示。我們沒有列印這張圖。Inkscape 提供印刷標記，但我們找不到個別油墨的預覽功能。"
+      "h": "8e29651b7f11",
+      "t": "VectorCraft 的 Separations Preview 可以逐個隱藏油墨。青色會以灰階顯示。我們沒有列印這幅圖。Inkscape 有印刷標記，但我們沒找到逐個看油墨的預覽。"
     },
     "cmp:illustrator:row:pdf-x-files-for-printers.note": {
       "h": "a438ee4ea9f8",

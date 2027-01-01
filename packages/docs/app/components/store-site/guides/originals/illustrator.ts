@@ -29,7 +29,7 @@ export const illustrator: OriginalGuide = {
       kind: "images",
       id: "vectorcraft-trace-a-photo",
       heading: "Can you edit a single color after tracing a photo?",
-      body: "**Expanding the trace makes individual patches editable**, though colors can shift and fine detail can look speckled. VectorCraft turned orange patches on the butterfly’s wing brown. Our photo was 2,000 pixels across, above the app’s recommended 1,500.",
+      body: "Expand the trace to **recolor individual shapes**. Check the colors and fine details before using the result. Fine detail can look speckled, and orange patches on our butterfly’s wing turned brown. Our photo was wider than VectorCraft recommends.",
       images: [
         {
           label: "VectorCraft",
