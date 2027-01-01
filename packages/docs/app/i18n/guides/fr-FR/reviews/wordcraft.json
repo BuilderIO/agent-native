@@ -117,8 +117,8 @@
       "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site web du gouvernement britannique. Un agent IA a choisi lui-même les pages web de 18 d’entre eux, et une règle fixe a sélectionné les deux autres. Sur les 12 documents retenus, l’agent en a choisi 11. Les deux listes de pages ont été fixées avant que la moindre application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents des mêmes listes de pages, conformes à nos vérifications. À ce moment-là, certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouverts dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la version web de WordCraft 0.21.0, installée par Agent-Native. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont retenus, car les huit autres utilisent des polices absentes de l’un de nos deux Mac de test."
     },
     "rev:wordcraft:method[5][0]": {
-      "h": "23e7fcddb710",
-      "t": "Pour les quatre applications, l’original devait s’afficher correctement dans l’éditeur et la copie modifiée devait de nouveau s’afficher correctement dans Word. Des modèles d’IA ont comparé les pages retournées sans savoir quelle application les avait enregistrées. Après notre premier comptage, nous avons ajouté un contrôle. Dans huit de ces 12 documents, la modification elle-même avait pu déplacer un élément, alors nous avons fait la même modification dans Word et comparé à nouveau. Un changement que Word produit aussi ne compte pas contre une application. Nous avons fixé cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Dans WordCraft, un document supplémentaire a réussi et un autre a échoué, donc le compteur est resté à neuf."
+      "h": "9feb8e06b2e1",
+      "t": "Pour les quatre applications, l’original devait s’afficher correctement dans l’éditeur et la copie modifiée devait de nouveau s’afficher correctement dans Word. Des modèles d’IA ont comparé les pages retournées sans savoir quelle application les avait enregistrées. Après notre premier comptage, nous avons ajouté un contrôle. Dans huit de ces 12 documents, la modification elle-même avait pu déplacer un élément, alors nous avons fait la même modification dans Word et comparé à nouveau. Un changement que Word produit aussi ne compte pas contre une application. Nous avons fixé cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Dans WordCraft, un document supplémentaire a réussi et un autre a échoué, donc 9 sur 12 sont revenus correctement dans Word."
     },
     "rev:wordcraft:method[6][0]": {
       "h": "9ceeeb20181a",
@@ -169,12 +169,12 @@
       "t": "À quoi vous attendre"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "304c41e81cb2",
-      "t": "9 sur 12 s’affichaient correctement"
+      "h": "b8a56a131a19",
+      "t": "La plupart sont revenus correctement dans Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "6d679344670b",
-      "t": "**Seuls 4 sur 12 semblaient corrects dans les deux applications.** Un tableau est revenu dans Word avec des titres noirs sur blanc au lieu de blancs sur noir."
+      "h": "78e5c1b5f4c5",
+      "t": "**Seul un tiers semblait correct dans les deux applications.** Un tableau peut aussi perdre le contraste de son en-tête à la réouverture dans Word."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -185,12 +185,12 @@
       "t": "Téléchargez d’abord une copie Word. **Les liens de partage et l’historique des versions restent associés à l’original** dans Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
-      "h": "d2237c849cdb",
-      "t": "44 pages sont devenues 53"
+      "h": "8c9761937016",
+      "t": "Les longs tableaux ajoutent des pages"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "f15b18d669ce",
-      "t": "**De longs tableaux peuvent pousser le texte sur des pages ultérieures.** Un budget de 44 pages est passé à 53 pages dans le PDF de WordCraft."
+      "h": "bef0b01198dd",
+      "t": "**De longs tableaux peuvent pousser le texte sur des pages ultérieures.** Un long budget a augmenté de neuf pages dans le PDF de WordCraft."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -337,8 +337,8 @@
       "t": "WordCraft vérifie-t-il l’orthographe dans ma langue ?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "b5c4db4be772",
-      "t": "**L’orthographe anglaise est intégrée.** WordCraft indique des dictionnaires et des packs de langue pour d’autres langues.\n\nNos documents arabes et chinois ont chacun gagné une page lorsque nous n’avons pas pu reproduire les polices d’origine."
+      "h": "0f2611fe6487",
+      "t": "**L’orthographe anglaise est intégrée.** WordCraft indique des dictionnaires et des packs de langue pour d’autres langues.\n\nLes documents dans d’autres systèmes d’écriture peuvent gagner des pages si les polices d’origine ne sont pas installées."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",
@@ -717,12 +717,12 @@
       "t": "**L’outil est conçu pour une seule personne à la fois.** Gardez Word si vous devez modifier des documents à plusieurs ou exécuter des macros Word."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "04a4678c3b89",
-      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
+      "h": "108f89236bd6",
+      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft sur le web, AutoSave est désactivé. Recharger fait perdre les modifications non enregistrées, et il n’y a pas d’historique des versions pour revenir en arrière."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "92367355e9c2",
-      "t": "**L’exportation PDF ne nous a fourni aucun fichier dans la version que vous installez ici.** Elle a fonctionné sur un document court dans l’application Mac de WordCraft. La comparaison de deux brouillons nécessite également l’application de bureau."
+      "h": "d6299030c378",
+      "t": "**L’exportation PDF n’a produit aucun fichier dans la version que vous installez ici.** Utilisez l’application Mac de WordCraft pour l’exportation PDF ou la comparaison de deux brouillons."
     },
     "rev:wordcraft:slides[3].alt": {
       "h": "b026a4edce8d",
@@ -735,18 +735,6 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "orig:word:perf.short[262d4e22496b]": {
-      "h": "262d4e22496b",
-      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
-    },
-    "orig:word:perf.short[1d8d23b1d853]": {
-      "h": "1d8d23b1d853",
-      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
-    },
-    "orig:word:perf.short[93693155df6a]": {
-      "h": "93693155df6a",
-      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
     }
   }
 }

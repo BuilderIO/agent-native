@@ -80,9 +80,7 @@
   "/apps/reviews/librecad/ We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
   "/apps/reviews/marktext/ Typora itself got 7 right out of the 18 we counted for it.",
-  "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/open-webui/ 10 of 10 sample chats",
-  "/apps/reviews/pdfcraft/ Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
   "/apps/reviews/photocraft/ Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates.",
   "/apps/reviews/photocraft/ In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.",
   "/apps/reviews/shotcut/ A five-minute film took about four times as long to export in Shotcut on our Mac.",
@@ -93,7 +91,6 @@
   "/apps/reviews/t3/ We used its Files editor in Chromium on Ubuntu 24.04 to add  at the start of each package description.",
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
   "/apps/reviews/texturecraft/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
-  "/apps/reviews/wordcraft/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/reviews/zettlr/ Typora itself got 7 right out of the 18 we counted for it."

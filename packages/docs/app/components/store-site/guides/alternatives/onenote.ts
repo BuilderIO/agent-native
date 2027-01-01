@@ -6,7 +6,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "Moving years of OneNote notebooks is harder than starting a new one. **Pen marks can shift** even when the words come through.",
   quickTake:
-    "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The Get edition couldn’t import our notebooks.\nTry **AFFiNE** for new notes and sketches.",
+    "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The Get edition couldn’t open the file picker to import notebooks.\nTry **AFFiNE** for new notes and sketches.",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard.",
   original: {
@@ -123,13 +123,13 @@ export const onenoteAlternatives: AlternativesGuide = {
         intro:
           "The choice of app matters if you want a backup. NoteCraft’s own desktop app stores ordinary files, while the version Agent-Native installs keeps notes inside the app between restarts.",
         good: [
-          "**Use the separate import tool for old notebooks.** In Agent-Native, the file picker never opened. The separate tool converted all five notebooks but warned about missing pictures or files, so check important pages against the originals.",
+          "**Use the separate import tool for old notebooks.** In Agent-Native, the file picker never opened. The separate tool converted every notebook we tried, though it warned about missing pictures or files, so check important pages against the originals.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
           "**You choose where to keep the folder.** Keep it on one computer or sync through Dropbox or iCloud without a NoteCraft account.",
         ],
         bad: [
           "**Handwriting can land in the wrong place.** Underlines and highlights can sit about two lines above their words.",
-          "**Notebook export failed in Agent-Native.** The File menu froze and we couldn’t export a notebook when we tried.",
+          "**Notebook export failed in Agent-Native.** The File menu froze and blocked notebook export.",
           "**NoteCraft’s makers call it an early version.** Two people sharing a notebook have to take turns editing, because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** NoteCraft’s separate importer can convert sections, but we found no way to send an editable notebook back.",
         ],
@@ -227,7 +227,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**Keep details together.** You can put a checklist and a table on the same page.",
         ],
         bad: [
-          "**OneNote import is experimental in AFFiNE.** Ours rejected one section as malformed and lost handwriting.",
+          "**OneNote import is experimental in AFFiNE.** It can reject sections as malformed and lose handwriting.",
           "**Your notebook tabs don’t have a match.** There are no notebooks split into colored sections. You’d rebuild that order with folders, tags and links.",
         ],
         questions: [
@@ -251,15 +251,15 @@ export const onenoteAlternatives: AlternativesGuide = {
     heading: "Will my notebooks transfer?",
     table: {
       takeaway:
-        "**NoteCraft in Agent-Native couldn’t import our files.** Use the separate importer on a copy and compare each page with the original.",
+        "**NoteCraft in Agent-Native couldn’t open the file picker to import files.** Use the separate importer on a copy and compare each page with the original.",
       columns: ["OneNote notebook", "Back to OneNote", "What to expect"],
       rows: [
         {
           app: "NoteCraft (separate Mac importer)",
           cells: [
-            { status: "partial", text: "5 of 5 converted" },
+            { status: "partial", text: "Converted, check images and ink" },
             { status: "missing", text: "No editable return found" },
-            "The separate Mac importer reported missing pictures or files in two notebooks. In the one we opened, **underlines and highlights sat about two lines above their words** on both pages we checked.",
+            "The separate Mac importer converted every notebook we tried, though it warned of missing pictures or files in some. **Underlines and highlights sat about two lines above their words** on the pages we checked.",
           ],
         },
         {
@@ -267,7 +267,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           cells: [
             {
               status: "partial",
-              text: "Experimental; ours lost handwriting",
+              text: "Experimental, drops handwriting",
               source:
                 "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
             },

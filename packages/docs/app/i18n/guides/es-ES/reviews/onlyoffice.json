@@ -69,12 +69,12 @@
       "t": "**Revise los cambios uno por uno.** Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "97ff977a24bf",
-      "t": "**Miles de reemplazos son muy lentos.** En un documento de 836.000 palabras, reemplazar 2.584 coincidencias tardó más de un minuto y medio, frente a alrededor de segundo y medio en Word."
+      "h": "25180c0fc4fc",
+      "t": "**Miles de reemplazos son muy lentos.** Reemplazar miles de coincidencias en un archivo del tamaño de un libro tardó más de un minuto y medio, frente a alrededor de segundo y medio en Word."
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "871ed1eb5eee",
-      "t": "**La edición en directo necesita un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratuitos, o puedes conectar Nextcloud o tu propio servidor. Editamos un documento de Word juntos en dos sesiones de navegador en nuestro propio servidor de ONLYOFFICE Docs. No hemos probado la coautoría en Desktop Editors."
+      "h": "a07a6929937c",
+      "t": "**La edición en directo necesita un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratuitos, o puedes conectar Nextcloud o tu propio servidor. La coedición en directo funciona en el navegador al conectarse a un servidor. No hemos probado la coautoría en Desktop Editors."
     },
     "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
@@ -113,8 +113,8 @@
       "t": "Una comparación independiente de 1,000 archivos situó la edición de servidor de ONLYOFFICE por delante de WordCraft 0.19.1, LibreOffice y GenOffice Docs. En nuestras pruebas con documentos largos incluimos un libro de 336 páginas y un presupuesto de las Naciones Unidas que mantuvo sus 44 páginas con la herramienta de línea de comandos."
     },
     "rev:onlyoffice:method[3][0]": {
-      "h": "f9ef238e245b",
-      "t": "Un reemplazo en todo el libro y una tabla de contenido actualizada salieron bien. Parte del texto se desplazó dentro de las páginas en el PDF del presupuesto."
+      "h": "366f41fab9d3",
+      "t": "Un reemplazo en todo el libro (2.584 coincidencias en un documento de 836.000 palabras tardaron más de un minuto y medio, frente a alrededor de segundo y medio en Word) y una tabla de contenido actualizada salieron bien. Parte del texto se desplazó dentro de las páginas en el PDF del presupuesto. Por separado, dos sesiones de navegador en nuestro propio servidor de ONLYOFFICE Docs editaron un documento de Word en directo sin recargar, y ambas ediciones estaban presentes al volver a abrirlo."
     },
     "rev:onlyoffice:method[4][0]": {
       "h": "22a65ea26c9b",
@@ -129,16 +129,16 @@
       "t": "Usamos 20 documentos de Word publicados en GOV.UK, el sitio web del Gobierno británico. Un agente de IA eligió por sí mismo las páginas web de 18 de ellos y una regla fija eligió las otras dos. De los 12 que cuentan, el agente eligió 11. Ambas listas de páginas se fijaron antes de que ninguna app guardara una copia. Más tarde sustituimos tres documentos que contenían direcciones de correo electrónico por otros de las mismas listas que superaron nuestras comprobaciones. Para entonces, algunas apps ya habían guardado copias de esos tres, pero no los habíamos abierto en Word. Un script hizo un pequeño cambio en cada documento y lo guardó. Usamos la ventana propia de ONLYOFFICE 10.0.0. Abrimos las copias guardadas en Microsoft Word y comparamos sus páginas con los originales. Solo cuentan 12 documentos, porque los otros ocho usan fuentes que no estaban instaladas en los dos Mac de prueba."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "1dee423842e8",
-      "t": "En las cuatro aplicaciones, el original tenía que verse correcto en el editor y la copia editada tenía que verse correcta de vuelta en Word. Los modelos de IA compararon las páginas devueltas sin saber qué aplicación las había guardado. Después del primer recuento, añadimos una comprobación. En ocho de esos 12 documentos, la propia edición podría haber desplazado algo, así que hicimos la misma edición en Word y comparamos de nuevo. Un cambio que también produce Word no cuenta en contra de una aplicación. Establecimos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Añadió un documento al recuento de ONLYOFFICE. Comprobamos cada página en ONLYOFFICE 10.0.0 build 564 en un Mac con las cinco fuentes instaladas. Cuatro originales coincidían con el diseño de Word. En uno de los otros ocho, una tabla se salía por el borde derecho de la página."
+      "h": "471fb3e46896",
+      "t": "En las cuatro aplicaciones, el original tenía que verse correcto en el editor y la copia editada tenía que verse correcta de vuelta en Word. Los modelos de IA compararon las páginas devueltas sin saber qué aplicación las había guardado. Después del primer recuento, añadimos una comprobación. En ocho de esos 12 documentos, la propia edición podría haber desplazado algo, así que hicimos la misma edición en Word y comparamos de nuevo. Un cambio que también produce Word no cuenta en contra de una aplicación. Establecimos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Añadió un documento al recuento de ONLYOFFICE. Comprobamos cada página en ONLYOFFICE 10.0.0 build 564 en un Mac con las cinco fuentes instaladas. Cuatro originales coincidían con el diseño de Word, y 9 de 12 copias editadas volvieron bien a Word (4 de 12 se veían bien en ambas aplicaciones). En uno de los otros ocho, una tabla se salía por el borde derecho de la página."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
       "t": "¿Puedo devolver mis cambios a Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "87bd7182bb11",
-      "t": "**Las palabras se juntaban en algunos pies de foto.** Algunos comentarios ocultos perdieron sus enlaces con el texto, así que Word puede que ya no los muestre.\n\nEl texto del cuerpo, las tablas y las notas al pie sobrevivieron en nuestros archivos, pero los cambios controlados a veces se dividían en piezas más pequeñas. Un usuario no vio cambios de formato al editar un currículum en ambas apps."
+      "h": "6bfa543d0b5e",
+      "t": "**Las palabras se juntaban en algunos pies de foto.** Algunos comentarios ocultos perdieron sus enlaces con el texto, así que Word puede que ya no los muestre.\n\nEl texto del cuerpo, las tablas y las notas al pie suelen mantenerse, aunque los cambios controlados pueden dividirse en piezas más pequeñas. Un usuario no vio cambios de formato al editar un currículum en ambas apps."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,16 +161,16 @@
       "t": "Qué puedes esperar"
     },
     "rev:onlyoffice:compat.table.row[0].c[0]": {
-      "h": "b838a375df56",
-      "t": "9 de 12 se veían bien"
+      "h": "b8a56a131a19",
+      "t": "La mayoría volvió bien a Word"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "cf8603efbe4f",
-      "t": "**Solo 4 de 12 se veían bien en ambas apps.** Una copia volvió con guiones extra por todas partes."
+      "h": "5a9af0a684fd",
+      "t": "**Solo un tercio se veía bien en ambas apps.** Una copia volvió con guiones extra por todas partes."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
-      "h": "e18c3180e3d7",
-      "t": "18 de 22 conservaron el número de páginas"
+      "h": "4a3d17a3c904",
+      "t": "La mayoría conservó su número de páginas"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
       "h": "5eb6283ba474",
@@ -189,8 +189,8 @@
       "t": "¿Coincidirán los saltos de página de mi PDF con los de Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "5b8185ba3c96",
-      "t": "**Una diferencia de una página puede mover la mitad del texto.** En tres PDF que crecieron o encogieron una página, al menos la mitad de las palabras cayeron en una página diferente.\n\nWordCraft igualó los números de páginas con la misma frecuencia y mantuvo más texto cerca de su posición original. Estos resultados cubren solo exportaciones PDF automatizadas, así que no nos dicen nada sobre los editores web.\n\nLa edición servidor de ONLYOFFICE quedó primera entre estos editores en una comparación separada."
+      "h": "91f5719b8f30",
+      "t": "**Una diferencia de una página puede mover la mitad del texto.** Cuando un PDF crecía o encogía aunque fuera una página, al menos la mitad de las palabras a menudo caía en una página diferente.\n\nWordCraft igualó los números de páginas con la misma frecuencia y mantuvo más texto cerca de su posición original. Estos resultados cubren solo exportaciones PDF automatizadas, así que no nos dicen nada sobre los editores web.\n\nLa edición servidor de ONLYOFFICE quedó primera entre estos editores en una comparación separada."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "¿Pueden dos personas editar el mismo borrador a la vez?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "6c062705d6f2",
-      "t": "**Sí, en el navegador.** Dos editores abrieron el mismo documento de Word en nuestro propio servidor de ONLYOFFICE Docs. Cada uno vio los cambios del otro sin recargar. Después de que ambos cerraran el documento, lo volvimos a abrir y encontramos las dos ediciones.\n\nONLYOFFICE indica que también puedes compartir los cambios solo al guardar. Ambos modos necesitan almacenamiento compartido mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión al servidor de archivos de otro equipo."
+      "h": "dd4a277d62b0",
+      "t": "**Sí, en el navegador.** En un servidor de ONLYOFFICE Docs, dos editores ven los cambios del otro en directo sin recargar, y ambas ediciones se guardan sin problemas.\n\nONLYOFFICE indica que también puedes compartir los cambios solo al guardar. Ambos modos necesitan almacenamiento compartido mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión al servidor de archivos de otro equipo."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "¿Puede con una tesis o un informe largo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "85a8bf1cc585",
-      "t": "**Pudimos reemplazar texto en todo un libro y actualizar su tabla de contenido correctamente.** En un PDF presupuestario, parte del texto se desplazó dentro de las páginas.\n\nONLYOFFICE enumera notas al pie, ecuaciones, un panel de Encabezados y complementos para Zotero y Mendeley. Una persona tuvo problemas para aplicar estilos a palabras concretas.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral en él."
+      "h": "3dc4cd95b23a",
+      "t": "**Los reemplazos en todo un libro y las actualizaciones de tablas de contenido funcionan sin problemas.** Revisa los diseños complejos al exportar a PDF, porque el texto aún puede desplazarse dentro de las páginas.\n\nONLYOFFICE enumera notas al pie, ecuaciones, un panel de Encabezados y complementos para Zotero y Mendeley. Una persona tuvo problemas para aplicar estilos a palabras concretas.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral en él."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -437,8 +437,8 @@
       "t": "Ambos pueden abrir, editar y guardar archivos .docx."
     },
     "rev:onlyoffice:note:print": {
-      "h": "f83e328188d0",
-      "t": "En las ventanas de impresión de ambos podemos elegir un rango de páginas. No imprimimos desde ninguna de las dos aplicaciones."
+      "h": "75d0879240b1",
+      "t": "Ambas ventanas de impresión ofrecen una opción de rango de páginas. No imprimimos ninguna copia desde ninguna de las dos aplicaciones."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",
@@ -703,18 +703,6 @@
     "rev:onlyoffice:v.bad[3]": {
       "h": "caaf608d0dc3",
       "t": "**Dar estilo a palabras y frases individuales puede resultar frustrante.** Una persona informó de problemas con ello."
-    },
-    "orig:word:perf.short[262d4e22496b]": {
-      "h": "262d4e22496b",
-      "t": "Abrir un documento ilustrado\n836.000 palabras · 49 imágenes"
-    },
-    "orig:word:perf.short[1d8d23b1d853]": {
-      "h": "1d8d23b1d853",
-      "t": "Reemplazar las 2.584 coincidencias\n836.000 palabras"
-    },
-    "orig:word:perf.short[93693155df6a]": {
-      "h": "93693155df6a",
-      "t": "Guardar un nuevo archivo .docx\n836.000 palabras · 49 imágenes"
     }
   }
 }

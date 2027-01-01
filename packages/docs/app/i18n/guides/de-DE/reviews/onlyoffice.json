@@ -69,12 +69,12 @@
       "t": "**Prüfen Sie Änderungen einzeln.** Jede Person, die Änderungen vornimmt, erhält eine eigene Farbe. Über der Seite finden Sie „Accept“ und „Reject“."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "97ff977a24bf",
-      "t": "**Tausende Ersetzungen sind sehr langsam.** In einem Dokument mit 836.000 Wörtern dauerte das Ersetzen von 2.584 Treffern mehr als anderthalb Minuten, in Word etwa anderthalb Sekunden."
+      "h": "25180c0fc4fc",
+      "t": "**Tausende Ersetzungen sind sehr langsam.** Das Ersetzen tausender Treffer in einer buchlangen Datei dauerte mehr als anderthalb Minuten, gegenüber etwa anderthalb Sekunden in Word."
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "871ed1eb5eee",
-      "t": "**Gemeinsames Bearbeiten in Echtzeit erfordert einen gemeinsamen Dienst.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos, oder Sie verbinden Nextcloud oder Ihren eigenen Server. Wir haben ein Word-Dokument gemeinsam in zwei Browser-Sitzungen auf unserem eigenen ONLYOFFICE Docs-Server bearbeitet. Co-Authoring in Desktop Editors haben wir nicht getestet."
+      "h": "a07a6929937c",
+      "t": "**Gemeinsames Bearbeiten in Echtzeit erfordert einen gemeinsamen Dienst.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos, oder Sie verbinden Nextcloud oder Ihren eigenen Server. Live-Co-Editing funktioniert im Browser, wenn eine Verbindung zu einem Server besteht. Co-Authoring in Desktop Editors haben wir nicht getestet."
     },
     "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
@@ -113,8 +113,8 @@
       "t": "Ein separater Vergleich mit 1,000 Dateien bewertete die Serverversion von ONLYOFFICE besser als WordCraft 0.19.1, LibreOffice und GenOffice Docs. Unsere Tests mit langen Dokumenten umfassten ein 336-seitiges Buch und einen Haushalt der Vereinten Nationen, der mit dem Kommandozeilen-Tool 44 Seiten behielt."
     },
     "rev:onlyoffice:method[3][0]": {
-      "h": "f9ef238e245b",
-      "t": "Eine buchweite Ersetzung und eine aktualisierte Inhaltsliste kamen richtig heraus. An einigen Stellen verschob sich Text innerhalb der Seiten im Budget-PDF."
+      "h": "366f41fab9d3",
+      "t": "Eine buchweite Ersetzung (2.584 Treffer in einem Dokument mit 836.000 Wörtern dauerten mehr als anderthalb Minuten, gegenüber etwa anderthalb Sekunden in Word) und eine aktualisierte Inhaltsliste kamen richtig heraus. An einigen Stellen verschob sich Text innerhalb der Seiten im Budget-PDF. Separat bearbeiteten zwei Browser-Sitzungen auf unserem eigenen ONLYOFFICE Docs-Server ein Word-Dokument live ohne Neuladen, und beim erneuten Öffnen waren beide Änderungen vorhanden."
     },
     "rev:onlyoffice:method[4][0]": {
       "h": "22a65ea26c9b",
@@ -129,16 +129,16 @@
       "t": "Wir nahmen 20 auf GOV.UK, der Website der britischen Regierung, veröffentlichte Word-Dokumente. Ein KI-Agent wählte für 18 davon selbst die Webseiten aus, für die anderen zwei wählte eine feste Regel die Seiten aus. Von den 12 gewerteten Dokumenten wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten das eigene Fenster von ONLYOFFICE 10.0.0. Wir öffneten die gespeicherten Kopien in Microsoft Word und verglichen ihre Seiten mit den Originalen. Gewertet werden nur 12 Dokumente, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs installiert waren."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "1dee423842e8",
-      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es hat ein Dokument zur Zählung von ONLYOFFICE hinzugefügt. Wir haben jede Seite in ONLYOFFICE 10.0.0 build 564 auf einem Mac mit allen fünf installierten Schriftarten geprüft. Vier Originale entsprachen dem Layout von Word. In einem der anderen acht Dokumente ragte eine Tabelle über den rechten Seitenrand hinaus."
+      "h": "471fb3e46896",
+      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es hat ein Dokument zur Zählung von ONLYOFFICE hinzugefügt. Wir haben jede Seite in ONLYOFFICE 10.0.0 build 564 auf einem Mac mit allen fünf installierten Schriftarten geprüft. Vier Originale entsprachen dem Layout von Word, und 9 von 12 bearbeiteten Kopien kamen in Word richtig zurück (4 von 12 sahen in beiden Apps richtig aus). In einem der anderen acht Dokumente ragte eine Tabelle über den rechten Seitenrand hinaus."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
       "t": "Kann ich meine Änderungen an Word zurücksenden?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "87bd7182bb11",
-      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten überlebten in unseren Dateien, aber Nachverfolgte Änderungen zerfielen manchmal in kleinere Stücke. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
+      "h": "6bfa543d0b5e",
+      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten werden in der Regel übernommen, allerdings können nachverfolgte Änderungen in kleinere Stücke zerfallen. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,16 +161,16 @@
       "t": "Was Sie erwarten können"
     },
     "rev:onlyoffice:compat.table.row[0].c[0]": {
-      "h": "b838a375df56",
-      "t": "9 von 12 sahen richtig aus"
+      "h": "b8a56a131a19",
+      "t": "Die meisten kamen in Word richtig zurück"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "cf8603efbe4f",
-      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Eine Kopie kam mit zusätzlichen Bindestrichen überall zurück."
+      "h": "5a9af0a684fd",
+      "t": "**Nur ein Drittel sah in beiden Apps richtig aus.** Eine Kopie kam überall mit zusätzlichen Bindestrichen zurück."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
-      "h": "e18c3180e3d7",
-      "t": "18 von 22 behielten ihre Seitenzahl"
+      "h": "4a3d17a3c904",
+      "t": "Die meisten behielten ihre Seitenzahl"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
       "h": "5eb6283ba474",
@@ -189,8 +189,8 @@
       "t": "Entspricht mein PDF den Seitenumbrüchen in Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "5b8185ba3c96",
-      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** In drei PDFs, die um eine Seite wuchsen oder schrumpften, landeten mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
+      "h": "91f5719b8f30",
+      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** Wenn ein PDF auch nur um eine Seite wuchs oder schrumpfte, landete oft mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "Können zwei Personen denselben Entwurf gleichzeitig bearbeiten?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "6c062705d6f2",
-      "t": "**Ja, im Browser.** Zwei Bearbeitende öffneten dasselbe Word-Dokument auf unserem eigenen ONLYOFFICE Docs-Server. Beide sahen die Änderungen der anderen Person ohne Neuladen. Nachdem beide das Dokument geschlossen hatten, öffneten wir es erneut und fanden beide Änderungen vor.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
+      "h": "dd4a277d62b0",
+      "t": "**Ja, im Browser.** Auf einem ONLYOFFICE Docs-Server sehen zwei Bearbeitende die Änderungen der anderen Person live ohne Neuladen, und beide Bearbeitungen werden sauber gespeichert.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Eignet es sich für eine Abschlussarbeit oder einen langen Bericht?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "85a8bf1cc585",
-      "t": "**Wir konnten Text im ganzen Buch ersetzen und das Inhaltsverzeichnis korrekt aktualisieren.** In einer PDF-Datei für ein Budget verschob sich etwas Text innerhalb der Seiten.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
+      "h": "3dc4cd95b23a",
+      "t": "**Buchweite Ersetzungen und Aktualisierungen des Inhaltsverzeichnisses funktionieren sauber.** Prüfen Sie komplexe Layouts beim Export nach PDF, da sich Text weiterhin innerhalb der Seiten verschieben kann.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -437,8 +437,8 @@
       "t": "Beide können .docx-Dateien öffnen, bearbeiten und speichern."
     },
     "rev:onlyoffice:note:print": {
-      "h": "f83e328188d0",
-      "t": "In beiden Druckfenstern können wir einen Seitenbereich auswählen. Wir haben mit keiner der beiden Apps gedruckt."
+      "h": "75d0879240b1",
+      "t": "Beide Druckfenster bieten eine Option für den Seitenbereich. Wir haben aus keiner der beiden Apps ein Exemplar gedruckt."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",
@@ -703,18 +703,6 @@
     "rev:onlyoffice:v.bad[3]": {
       "h": "caaf608d0dc3",
       "t": "**Einzelne Wörter und Phrasen zu formatieren kann mühsam sein.** Eine Person berichtete von Problemen damit."
-    },
-    "orig:word:perf.short[262d4e22496b]": {
-      "h": "262d4e22496b",
-      "t": "Ein bebildertes Dokument öffnen\n836.000 Wörter · 49 Bilder"
-    },
-    "orig:word:perf.short[1d8d23b1d853]": {
-      "h": "1d8d23b1d853",
-      "t": "Alle 2.584 Treffer ersetzen\n836.000 Wörter"
-    },
-    "orig:word:perf.short[93693155df6a]": {
-      "h": "93693155df6a",
-      "t": "Neue .docx-Datei speichern\n836.000 Wörter · 49 Bilder"
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "PdfCraft est sorti pour la première fois en octobre 2026. Ses créateurs **présentent toujours l’éditeur de bureau comme une version alpha**."
     },
     "rev:pdfcraft:desc": {
-      "h": "e17037b0e5f6",
-      "t": "PdfCraft est un éditeur PDF gratuit pour combiner des fichiers, réorganiser des pages et remplir des formulaires. Lors de notre test, la modification d’un mot a décalé la mise en page, et du texte masqué a subsisté après le masquage."
+      "h": "62a32313e5bd",
+      "t": "PdfCraft est un éditeur PDF gratuit pour combiner des fichiers, réorganiser des pages et remplir des formulaires. Changer un mot peut décaler la mise en page, et du texte masqué peut survivre au caviardage."
     },
     "rev:pdfcraft:v.intro": {
       "h": "409247e5ea21",
@@ -81,8 +81,8 @@
       "t": "**Changer un mot peut déplacer toute une liste.** Les puces et les retraits ont bougé sur une page après une modification d’un seul mot. PdfCraft avertit aussi que l’exportation Word perd la mise en page."
     },
     "rev:pdfcraft:v.bad[2]": {
-      "h": "4fd090295922",
-      "t": "**L’enregistrement d’un grand nombre de pages peut échouer sans message.** Dans la version web de PdfCraft, l’enregistrement des pages 100 à 300 d’un PDF de 600 pages n’a produit aucun fichier ni aucune erreur."
+      "h": "66cc7f168b27",
+      "t": "**Les extractions d’un grand nombre de pages peuvent échouer silencieusement dans la version web.** Extraire environ deux cents pages d’un long PDF peut ne produire aucun fichier ni aucune erreur."
     },
     "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
@@ -105,8 +105,8 @@
       "t": "Get installe la version web. Nous avons vérifié Save avec PdfCraft 0.23.2 dans Agent-Native Desktop 0.2.2099 et comparé l’interface dans les applications Mac."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "2d9713e6b4a0",
-      "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers et rempli trois formulaires en ligne de commande sur Mac. Nous avons lu six champs par formulaire dans MuPDF. Notre vérification acceptait une correspondance sur le premier caractère seul, si bien qu’elle n’a pas pu confirmer chaque réponse dans son intégralité. Nous n’avons pas vérifié les réponses dans Acrobat."
+      "h": "e96f717210ca",
+      "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers (les pages avaient le même aspect, mais un titre a disparu du texte consultable et un trait d’union a changé) et rempli trois formulaires en ligne de commande sur Mac. Dans l’édition web de PdfCraft, enregistrer les pages 100 à 300 d’un PDF de 600 pages n’a produit aucun fichier ni aucune erreur. Nous avons lu six champs par formulaire dans MuPDF. Notre vérification acceptait une correspondance sur le premier caractère seul, si bien qu’elle n’a pas pu confirmer chaque réponse dans son intégralité. Nous n’avons pas vérifié les réponses dans Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "0ac8a82ba2cc",
@@ -133,8 +133,8 @@
       "t": "Que se passe-t-il quand vous enregistrez un PDF dans PdfCraft ?"
     },
     "rev:pdfcraft:compat.body": {
-      "h": "8dbb488a667b",
-      "t": "**Cette note ne concerne que la rotation et la suppression de pages.** Elle ne vous dit pas si un formulaire a conservé ses réponses ni si un nom a disparu partout où nous avons vérifié."
+      "h": "9b456604f647",
+      "t": "**Cette note ne concerne que la rotation et la suppression de pages.** Elle ne vous dit pas si un formulaire a conservé ses réponses ni si un mot caviardé a disparu partout dans le fichier."
     },
     "rev:pdfcraft:compat.evidence": {
       "h": "9fdb26421f37",
@@ -157,12 +157,12 @@
       "t": "À quoi vous attendre"
     },
     "rev:pdfcraft:compat.table.row[0].c[0]": {
-      "h": "7b84413a45f1",
-      "t": "10 sur 23 semblaient corrects"
+      "h": "1498007426e2",
+      "t": "Moins de la moitié semblait correct"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "17e097a88746",
-      "t": "Les 23 PDF ont conservé les deux modifications de pages. Six fichiers présentaient des différences visuelles et sept étaient trop proches pour trancher."
+      "h": "b58811c44c3a",
+      "t": "Chaque fichier a conservé ses modifications de pages, mais moins de la moitié semblait correct de retour dans Acrobat. Les autres ont changé visuellement ou étaient trop proches pour trancher."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
@@ -193,8 +193,8 @@
       "t": "supprimer le doublon et enregistrer une copie"
     },
     "rev:pdfcraft:story:pages.b[0].t[2]": {
-      "h": "d40e7ecc0b3f",
-      "t": ". Les rotations et les suppressions ont été conservées dans les 23 fichiers testés, même si certaines pages avaient changé d’aspect."
+      "h": "76ef7bcac8f4",
+      "t": ". La rotation et la suppression de pages ont conservé les deux modifications dans chaque fichier, mais moins de la moitié paraissait identique de retour dans Acrobat."
     },
     "rev:pdfcraft:story:pages.b[1].t[0]": {
       "h": "f750ade19f9f",
@@ -205,8 +205,8 @@
       "t": "fusionnez plusieurs PDF"
     },
     "rev:pdfcraft:story:pages.b[1].t[2]": {
-      "h": "5898aa47330f",
-      "t": ", chaque fichier reçoit un signet qui regroupe ses signets d’origine. **Le fractionnement d’un PDF peut modifier le texte consultable.** Les pages du livre que nous avons scindé avaient le même aspect, mais la recherche ne retrouvait plus un titre et un trait d’union avait changé."
+      "h": "3c988da5a2b2",
+      "t": ", chaque fichier reçoit son propre signet, avec ses signets d’origine en dessous. **Fractionner un PDF peut modifier son texte consultable.** Les pages fractionnées peuvent avoir le même aspect tout en perdant un titre dans la recherche de texte ou en modifiant la ponctuation."
     },
     "rev:pdfcraft:story:pages.b[2].img[0].alt": {
       "h": "7b65abc66796",
@@ -233,8 +233,8 @@
       "t": "PdfCraft peut-il remplir et signer un formulaire ?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "74fb291c69fc",
-      "t": "**Rouvrez la copie enregistrée et vérifiez chaque réponse avant de l’envoyer.** Nous avons vérifié trois formulaires dans un autre lecteur, mais nous n’avons pas vérifié chaque caractère. PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
+      "h": "32eb65024735",
+      "t": "**Rouvrez la copie enregistrée et vérifiez chaque réponse avant de l’envoyer.** Les champs remplis peuvent apparaître dans d’autres lecteurs PDF, même si nous n’avons pas vérifié chaque caractère ni contrôlé dans Acrobat. PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
     },
     "rev:pdfcraft:story:forms.clip.alt": {
       "h": "baf2be633c1c",
@@ -293,8 +293,8 @@
       "t": "PdfCraft peut-il masquer définitivement des informations privées ?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "42c0e4d6df2e",
-      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEn enregistrant avant de cliquer sur « Apply », nous avons conservé le mot dans le PDF sans avertissement. Après ce clic, la recherche dans la copie enregistrée n’a donné aucun résultat.\n\nAcrobat a conservé la photo mais supprimé des mots voisins sur d'autres pages. Le nettoyage par défaut d'Acrobat a supprimé le mot partout où nous avons vérifié, mais la plupart des pages ont perdu leur texte sélectionnable et sont devenues des images.\n\nL’outil en ligne de commande de PdfCraft a supprimé le mot de la page, mais l’a laissé dans les signets et les descriptions masquées des images. Le nettoyage a supprimé les signets, mais le mot figurait toujours dans les descriptions."
+      "h": "f2bd90ae8a07",
+      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEnregistrer avant Apply laisse le mot dans le PDF sans avertissement.\n\nAcrobat conserve la photo, même s’il peut supprimer des mots voisins sur d’autres pages. Le nettoyage par défaut d’Acrobat efface les mots cachés plus en profondeur, tout en transformant la plupart des pages en images non sélectionnables.\n\nL’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Le nettoyage supprime les signets, tandis que les descriptions des images peuvent encore garder le mot."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -425,8 +425,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "c06b7b8b3c09",
-      "t": "Nous avons signé des PDF avec des certificats dans Acrobat Pro en étant connecté et dans Acrobat Reader gratuit en étant déconnecté. Chaque application a marqué notre propre signature comme valide lorsque nous avons rouvert la copie sur le même Mac.\n\nLe lecteur PDF d’un destinataire peut ne pas faire confiance à un certificat que vous créez vous-même.\n\nL’outil en ligne de commande Mac de PdfCraft prend en charge les signatures tapées et par certificat. Ses créateurs répertorient aussi les signatures dessinées."
+      "h": "82d72ce9ec39",
+      "t": "Acrobat Pro et le lecteur gratuit Acrobat Reader prennent tous deux en charge la signature par certificat, même si les destinataires peuvent ne pas faire confiance à un certificat auto-signé.\n\nL’outil en ligne de commande Mac de PdfCraft prend en charge les signatures tapées et par certificat. Ses créateurs répertorient aussi les signatures dessinées."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -517,32 +517,32 @@
       "t": "Le ticket ouvert de PdfCraft au sujet des images"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "2ea6f6acc52f",
-      "t": "Nous avons trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. Nous n’avons pas vérifié chaque caractère. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
+      "h": "e5ce4bcfb58a",
+      "t": "Les champs remplis peuvent apparaître dans d’autres lecteurs PDF, même si nous n’avons pas vérifié chaque caractère. PdfCraft ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Acrobat Pro garde le texte, les cases à cocher et les sélections de liste modifiables après enregistrement."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "bfe4cd35cf6f",
-      "t": "Sur Mac, les puces sont restées alignées après de petites modifications dans PdfCraft, jusqu’à ce que le texte passe à la ligne. Le remplacement d’un mot avec l’outil en ligne de commande de PdfCraft a décalé les puces et les retraits sur une page. L’outil n’a pas pu modifier un fichier signé. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
+      "h": "566bfd1a95de",
+      "t": "Les modifications brèves sur la même ligne dans PdfCraft gardent les puces alignées jusqu’à ce que le texte passe à la ligne. Remplacer un mot avec l’outil en ligne de commande de PdfCraft peut décaler les puces et les retraits, et les fichiers signés ne peuvent pas être modifiés. Ses créateurs préviennent que la modification de texte est limitée. Acrobat Pro conserve intacts les retours à la ligne ordinaires. Les colonnes, les tableaux et les numérisations n’ont pas été essayés."
     },
     "rev:pdfcraft:note:review-comments": {
-      "h": "f47430769771",
-      "t": "Une note et un surlignage ajoutés avec l'outil en ligne de commande de PdfCraft sont apparus dans un autre lecteur PDF."
+      "h": "47848d7aac4c",
+      "t": "Les notes et les surlignages ajoutés avec PdfCraft sont visibles dans d’autres lecteurs PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
       "h": "6c429b566f55",
       "t": "L’enregistrement applique immédiatement les modifications de pages. L’éditeur web télécharge une copie, tandis que l’outil en ligne de commande écrase votre original sauf si vous passez un nouveau nom de fichier."
     },
     "rev:pdfcraft:note:combine-pdfs": {
-      "h": "97c840dbaa9b",
-      "t": "L'outil en ligne de commande de PdfCraft a donné à chaque fichier son propre signet et conservé les signets d'origine en dessous."
+      "h": "0f0a560e8095",
+      "t": "PdfCraft attribue à chaque fichier fusionné son propre signet et conserve les signets d’origine en dessous."
     },
     "rev:pdfcraft:note:searchable-scans": {
       "h": "c0e24fc720f8",
       "t": "PdfCraft peut lire un PDF ou plusieurs PDF sélectionnés sur votre ordinateur."
     },
     "rev:pdfcraft:note:word-export": {
-      "h": "36e3bcd04b5a",
-      "t": "Attendez-vous à devoir réparer la mise en page dans Word après une exportation depuis PdfCraft. Lors d'une exportation simple de deux pages depuis Acrobat Pro, le texte est resté modifiable et les sauts de ligne ainsi que la liste numérotée ont survécu. Le titre en gras s'est déplacé dans l'en-tête de page avec une numérotation automatique. Le document ne contenait ni colonnes, ni tableaux, ni images, ni scans."
+      "h": "7b8f62bbd0c0",
+      "t": "Attendez-vous à devoir réparer la mise en page dans Word après une exportation depuis PdfCraft. Acrobat Pro garde le texte de base, les sauts de ligne et les listes numérotées modifiables, même si les titres peuvent se déplacer dans l’en-tête de page. Les colonnes, les tableaux, les images et les numérisations n’ont pas été essayés."
     },
     "rev:pdfcraft:note:direct-scanning": {
       "h": "f1eb4e54e686",
@@ -561,8 +561,8 @@
       "t": "Le lecteur intégré de PdfCraft manque les accents, vérifiez donc les noms comme José. L'installation de Tesseract, un lecteur de texte gratuit, ajoute d'autres langues."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "e5fc9f8b0e8b",
-      "t": "Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image. L’outil en ligne de commande de PdfCraft a supprimé le mot de la page, mais l’a laissé dans les signets et les descriptions masquées des images. Acrobat a conservé la photo : avec le nettoyage activé, il a supprimé le mot masqué mais transformé la plupart des pages en images sans texte sélectionnable ; avec le nettoyage désactivé, le mot masqué est resté."
+      "h": "69c275e10ca6",
+      "t": "Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image. L’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Acrobat conserve les photos, et son nettoyage par défaut efface les mots masqués tout en transformant la plupart des pages en images non sélectionnables. Désactiver le nettoyage laisse des mots masqués derrière."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
@@ -573,8 +573,8 @@
       "t": "Nous avons essayé PdfCraft 0.23.2 pour Mac et Acrobat Pro 26.003.22210 pour Mac. Nous avons utilisé l’outil en ligne de commande de PdfCraft sur un Mac pour les modifications de texte, les formulaires, les signatures, les commentaires et la lecture de scans, comme des vérifications séparées qui ne font pas partie du décompte de fichiers. Nous avons testé le caviardage dans les deux applications Mac et avec l’outil en ligne de commande de PdfCraft. Les autres fonctionnalités proviennent de la documentation des créateurs. Les problèmes sur la liste publique de problèmes de PdfCraft n’affectent pas une note.\n\nDans PdfCraft installé via Agent-Native Desktop 0.2.2458, nous avons marqué un mot et choisi « Apply » dans le menu … En enregistrant avant de cliquer sur « Apply », nous avons conservé le mot dans le PDF sans avertissement. Après ce clic, la recherche dans la copie enregistrée n’a donné aucun résultat."
     },
     "rev:pdfcraft:method[7][0]": {
-      "h": "e2dcbac9fc21",
-      "t": "Pour la compatibilité, nous avons pivoté la première page et supprimé la deuxième dans l’édition web de PdfCraft. Les 23 ont tous conservé les deux modifications. Dans 10, les pages semblaient correctes, six ont échoué, et pour sept nos lecteurs IA n’ont pas pu dire si les pages correspondaient. Ces sept ne comptent pas comme réussis. 16 fichiers avaient des résultats clairs. Un A antérieur a été retiré parce qu’il concernait l’outil en ligne de commande de PdfCraft, et nous testons maintenant l’édition web. Nous avons comparé 91 des 886 pages aux originaux. PdfCraft affichait une fine ligne blanche allant jusqu’à deux pixels de large au bord de certaines pages, et Acrobat non. Nous avions décidé avant le décompte que cette ligne seule ne fait pas échouer une page. Aucun fichier n’a réussi grâce à cela, mais trois se sont terminés en « impossible à dire » plutôt qu’en échec. Nous avons choisi la première, la troisième, la page du milieu et la dernière page de chaque document, et trois pages de la plus courte. Les lecteurs IA ont comparé les originaux dans PdfCraft et Acrobat, et les originaux avec les copies modifiées. Adobe a créé le PDF : la compatibilité d’Acrobat indique donc « Format natif ». La note globale n’en tient pas compte."
+      "h": "01c506ba49bc",
+      "t": "Pour la compatibilité, nous avons pivoté la première page et supprimé la deuxième dans l’édition web de PdfCraft. Les 23 ont tous conservé les deux modifications. 10 sur 23 semblaient corrects, six ont échoué, et pour sept nos lecteurs IA n’ont pas pu dire si les pages correspondaient. Ces sept ne comptent pas comme réussis. 16 fichiers avaient des résultats clairs. Un A antérieur a été retiré parce qu’il concernait l’outil en ligne de commande de PdfCraft, et nous testons maintenant l’édition web. Nous avons comparé 91 des 886 pages aux originaux. PdfCraft affichait une fine ligne blanche allant jusqu’à deux pixels de large au bord de certaines pages, et Acrobat non. Nous avions décidé avant le décompte que cette ligne seule ne fait pas échouer une page. Aucun fichier n’a réussi grâce à cela, mais trois se sont terminés en « impossible à dire » plutôt qu’en échec. Nous avons choisi la première, la troisième, la page du milieu et la dernière page de chaque document, et trois pages de la plus courte. Les lecteurs IA ont comparé les originaux dans PdfCraft et Acrobat, et les originaux avec les copies modifiées. Adobe a créé le PDF, la compatibilité d’Acrobat indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
@@ -587,10 +587,6 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "d58d21589023",
       "t": "Un mot est modifié directement sur place dans PdfCraft."
-    },
-    "forms": {
-      "h": "baf2be633c1c",
-      "t": "PdfCraft web 0.23.2 Remplir et signer sur un formulaire fictif WorkshopPermit.pdf où saisir un nom, une adresse, une date et une signature tapée inventés dans les quatre champs du formulaire remplit le formulaire vierge, puis annuler vide chaque champ"
     },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",

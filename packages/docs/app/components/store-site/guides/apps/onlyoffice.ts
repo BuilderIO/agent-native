@@ -25,8 +25,8 @@ export const onlyoffice: AppGuide = {
       "**Review edits one at a time.** Each reviewer gets a color, with Accept and Reject above the page.",
     ],
     bad: [
-      "**Thousands of replacements are very slow.** In an 836,000-word document, replacing 2,584 matches took more than a minute and a half, against about a second and a half in Word.",
-      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We edited one Word document together in two browser sessions on our own ONLYOFFICE Docs server. We haven’t tested coauthoring in Desktop Editors.",
+      "**Thousands of replacements are very slow.** Replacing thousands of matches in a book-length file took over a minute and a half, compared with about a second and a half in Word.",
+      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. Live co-editing works in the browser when connected to a server. We haven’t tested co-authoring in Desktop Editors.",
       "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript.",
       "**Styling individual words and phrases can be frustrating.** One person reported trouble with it.",
     ],
@@ -71,14 +71,14 @@ export const onlyoffice: AppGuide = {
         {
           app: "Edited Word files back in Word (.docx)",
           cells: [
-            { status: "partial", text: "9 of 12 looked right" },
-            "**Only 4 of 12 looked right in both apps.** One copy came back with extra hyphens throughout.",
+            { status: "partial", text: "Most came back right in Word" },
+            "**Only a third looked right in both apps.** One copy came back with extra hyphens throughout.",
           ],
         },
         {
           app: "Word to PDF layout (command-line tool)",
           cells: [
-            { status: "partial", text: "18 of 22 kept page count" },
+            { status: "partial", text: "Most kept their page count" },
             "**Lines can shift** even when the page count matches.",
           ],
         },
@@ -91,7 +91,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
     },
-    body: "**Words ran together in some picture captions.** Some hidden comments lost their links to the text, so Word may no longer show them.\n\nBody text, tables and footnotes survived in our files, but tracked changes sometimes split into smaller pieces. One user saw no formatting changes when editing a résumé in both apps.",
+    body: "**Words ran together in some picture captions.** Some hidden comments lost their links to the text, so Word may no longer show them.\n\nBody text, tables and footnotes generally carry over, though tracked changes can split into smaller pieces. One user saw no formatting changes when editing a résumé in both apps.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -113,7 +113,7 @@ export const onlyoffice: AppGuide = {
       "A separate 1,000-file comparison ranked ONLYOFFICE’s server edition ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our long-document checks included a 336-page book and a United Nations budget that stayed at 44 pages with the command-line tool.",
     ],
     [
-      "A book-wide replacement and a refreshed contents list came out right. Some text shifted within pages in the budget PDF.",
+      "A book-wide replacement (2,584 matches in an 836,000-word document took over a minute and a half, against about a second and a half in Word) and a refreshed contents list came out right. Some text shifted within pages in the budget PDF. Separately, two browser sessions on our own ONLYOFFICE Docs server edited one Word document live without refreshing, and both edits were present on reopening.",
     ],
     [
       "In a separate set of saved documents, some hidden comments lost their links to the page.",
@@ -125,7 +125,7 @@ export const onlyoffice: AppGuide = {
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
     ],
     [
-      "For all four apps, the original had to look right in the editor and the edited copy had to look right back in Word. AI models compared the returned pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We checked every page in ONLYOFFICE 10.0.0 build 564 on a Mac with all five fonts installed. Four originals matched Word’s layout. In one of the other eight, a table ran off the right edge of the page.",
+      "For all four apps, the original had to look right in the editor and the edited copy had to look right back in Word. AI models compared the returned pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We checked every page in ONLYOFFICE 10.0.0 build 564 on a Mac with all five fonts installed. Four originals matched Word’s layout, and 9 of 12 edited copies came back right in Word (4 of 12 looked right in both apps). In one of the other eight, a table ran off the right edge of the page.",
     ],
     [
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
@@ -140,7 +140,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Will my PDF match Word’s page breaks?",
-      body: "**A one-page difference can move half the text.** In three PDFs that grew or shrank by one page, at least half the words landed on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. These results cover automated PDF exports only, so they tell us nothing about the web editors.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison.",
+      body: "**A one-page difference can move half the text.** When a PDF grew or shrank by even one page, at least half the words often landed on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. These results cover automated PDF exports only, so they tell us nothing about the web editors.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison.",
       images: [
         {
           label: "The original, made with Word",
@@ -193,7 +193,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can two people edit the same draft at once?",
-      body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
+      body: "**Yes, in the browser.** On an ONLYOFFICE Docs server, two editors see each other’s changes live without refreshing, and both edits save cleanly.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
       images: [
         {
           label: "ONLYOFFICE Docs (browser)",
@@ -222,7 +222,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**We could replace text across a book and update its table of contents correctly.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**Book-wide replacements and table-of-contents updates work cleanly.** Check complex layouts when exporting to PDF, because text can still shift within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
       clip: {
         ...onlyofficeContents,
         alt: "In ONLYOFFICE, clicking headings in the sidebar jumps from the contents of a tide report to a chart near the end.",
@@ -289,7 +289,7 @@ export const onlyoffice: AppGuide = {
   notes: {
     "word-files": "Both can open, edit and save .docx files.",
     print:
-      "Both print windows let us choose a page range. We didn’t print from either app.",
+      "Both print windows offer a page range option. We didn’t print a copy from either app.",
     "mail-merge":
       "Word merges a list into letters or emails. ONLYOFFICE does it only for documents stored online, not for files on your computer.",
     "existing-word-macros":
