@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片格狀檢視中有金魚草、馬特洪峰和海岸燈塔。馬特洪峰放大顯示在一排小圖上方，接著畫面回到格狀檢視。"
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "2531692edb95",
+      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，RawTherapee 幾乎瞬間完成，darktable 不到一秒。darktable 也是調亮整批照片最快的。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,16 +481,16 @@
       "t": "適合整理大量相片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "2531692edb95",
+      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，RawTherapee 幾乎瞬間完成，darktable 不到一秒。darktable 也是調亮整批照片最快的。"
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "三項工作各以 20 張 raw 照片測試五輪的中位時間 · 2026 年 12 月 24 日至 26 日"
+      "h": "5ea8518600b9",
+      "t": "三項工作使用 20 張 RAW 照片的中位時間 · 每項測試五輪 · 2026 年 12 月 31 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "92f9c2bfc30d",
-      "t": "我們在 2026 年 12 月 25 日測試 darktable 5.8.0 和 Lightroom Classic 16.1，並於 2026 年 12 月 24 日測試 RawTherapee 5.13。測試使用三台相同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）。我們也計時測試了自家的 LightCraft 0.23.0 Agent-Native 網頁版，該版本發布於 Agent-Native Desktop 0.2.2233，並包含我們針對大型 RAW 匯出當機問題的修補程式；LightCraft 自家的版本沒有這項修正。我們於 2026 年 12 月 26 日在第四台相同型號的 Mac mini 上，以 Google Chrome 159.0.8154.113 執行測試。在我們的速度檢查中，四台 Mac 存在差異。RawTherapee 使用我們計時器的較早版本測試，規則相同。每個應用程式都使用來自 Canon、Sony、Nikon 和 Fujifilm 相機的相同 20 張 raw 照片。採用中間的測試時間。四個應用程式都各執行每項工作五次。JPEG 以 sRGB 色彩空間、品質 90 儲存。等到照片停止變化或最後一個檔案完成時，計時即停止。每個應用程式每項工作都有十分之一秒的寬限時間，不會扣分。另一位檢查者在不知道測試時間的情況下檢查照片。"
+      "h": "96391bf64714",
+      "t": "我們於 2026 年 12 月 31 日在一台搭載 M4 晶片、16 GB 記憶體與 1920 × 1080 螢幕的 Mac mini 上執行了 darktable 5.8.0、Lightroom Classic 16.1、RawTherapee 5.13 與 LightCraft 0.23.0。LightCraft 在 Google Chrome 159 中以我們自行建置的 Agent-Native 網頁版（發布於 Agent-Native Desktop 0.2.2731）執行，其中包含我們為修正大型 RAW 匯出當機問題所做的修補；LightCraft 官方版本不含這項修正。每個應用程式都使用相同的 20 張 RAW 照片，分別來自 Canon、Sony、Nikon 和 Fujifilm 相機；最小的一張是 11.7 百萬畫素。各應用程式以輪換順序交替測試五輪，採用中間值。JPEG 以 sRGB、品質 90 儲存。照片停止變化或最後一個檔案完成時，計時即停止。會自動關閉的提示不計入時間。每個應用程式每項工作都會獲得 0.1 秒，不扣分。"
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

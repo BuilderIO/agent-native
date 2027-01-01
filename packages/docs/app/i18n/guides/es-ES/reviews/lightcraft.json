@@ -117,8 +117,8 @@
       "t": "La cuadrícula de fotos de LightCraft muestra bocas de dragón, el Matterhorn y un faro en la costa. El Matterhorn se abre en grande sobre una tira de fotos pequeñas y luego vuelve a aparecer la cuadrícula."
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "2531692edb95",
+      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, RawTherapee parece casi instantáneo y darktable tarda menos de un segundo. darktable también aclara un lote más rápido."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,16 +481,16 @@
       "t": "para organizar una gran colección de fotos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "2531692edb95",
+      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, RawTherapee parece casi instantáneo y darktable tarda menos de un segundo. darktable también aclara un lote más rápido."
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "Tiempos medianos de tres tareas con 20 fotos RAW · cinco rondas cada una · del 24 al 26 de diciembre de 2026"
+      "h": "5ea8518600b9",
+      "t": "Tiempos medianos de tres tareas con 20 fotos RAW · cinco rondas cada una · 31 de diciembre de 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "92f9c2bfc30d",
-      "t": "Cronometramos darktable 5.8.0 y Lightroom Classic 16.1 el 25 de diciembre de 2026, y RawTherapee 5.13 el 24 de diciembre de 2026, en tres Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cronometramos nuestra propia versión web de LightCraft 0.23.0 para Agent-Native (publicada en Agent-Native Desktop 0.2.2233), que incluye nuestra corrección para el cierre al exportar archivos RAW grandes; la versión de LightCraft no incluye esa corrección. La ejecutamos en Google Chrome 159.0.8154.113 el 26 de diciembre de 2026, en un cuarto Mac mini del mismo modelo. Los cuatro Mac fueron distintos en nuestra prueba de velocidad. RawTherapee se cronometró con una versión anterior de nuestro cronómetro, con las mismas reglas. Cada app recibió las mismas 20 fotos RAW de cámaras Canon, Sony, Nikon y Fujifilm. Se cuenta el tiempo intermedio. Las cuatro apps realizaron cada tarea cinco veces. Los JPEG se guardaron con calidad 90 en sRGB. El cronómetro se detiene cuando la imagen deja de cambiar o se completa el último archivo. A cada app se le concede una décima de segundo por tarea sin penalización. Otro evaluador comprobó las imágenes sin ver los tiempos."
+      "h": "96391bf64714",
+      "t": "Ejecutamos darktable 5.8.0, Lightroom Classic 16.1, RawTherapee 5.13 y LightCraft 0.23.0 el 31 de diciembre de 2026 en un solo Mac mini con chip M4, 16 GB de memoria y una pantalla de 1920 × 1080. LightCraft se ejecutó en Google Chrome 159 como nuestra propia versión web de Agent-Native (publicada en Agent-Native Desktop 0.2.2731), que incluye nuestro parche para el bloqueo al exportar archivos RAW grandes; la versión oficial de LightCraft no incluye esa solución. Cada aplicación recibió las mismas 20 fotos RAW de cámaras Canon, Sony, Nikon y Fujifilm; la más pequeña tiene 11,7 megapíxeles. Las aplicaciones se turnaron en orden rotativo durante cinco rondas, y cuenta el tiempo intermedio. Los JPEG se guardaron en sRGB con calidad 90. El cronómetro se detiene cuando la imagen deja de cambiar o se completa el último archivo. Los avisos que se cierran solos no cuentan. Se concede a cada aplicación una décima de segundo por tarea, sin penalización."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

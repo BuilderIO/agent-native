@@ -1052,17 +1052,18 @@ it("grades Midjourney, ComfyUI and InvokeAI from one test", () => {
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
 // oracle-change: LightCraft joined on December 26 and has five rounds, like the other apps.
+// oracle-change: All four were timed again on one Mac on December 31.
 it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.1733, 4);
+  expect(originalScores.performance).toBeCloseTo(35.0208, 4);
   expect(originalScores.performanceNote).toContain(
     "These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(speed("darktable")).toBeCloseTo(67.8991, 4);
-  expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
+  expect(speed("darktable")).toBeCloseTo(66.8803, 4);
+  expect(speed("lightcraft")).toBeCloseTo(9.8728, 4);
   const desktop = fieldwork?.additionalTrials?.find((trial) =>
     trial.runs.some(({ app }) => app === "RapidRAW"),
   );
@@ -1082,14 +1083,14 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   expect(
     matchedTasks(names, fieldwork.trial).map(({ values }) => values),
   ).toEqual([
-    [495, 5579, 196, 4447],
-    [1527, 2592, 16574, 5975],
-    [16073, 8314, 66213, 391252],
+    [926, 9013, 421, 3694],
+    [2034, 2872, 16188, 7113],
+    [16639, 8747, 66232, 389002],
   ]);
   const review = reviews.find((item) => item.id === "lightcraft");
   assert(review);
   const report = reviewReport(review);
-  expect(report.score.performance).toBeCloseTo(7.3048, 4);
+  expect(report.score.performance).toBeCloseTo(9.8728, 4);
   // oracle-change: Keep the fix in the translated grade note and the compact timing in details.
   expect(report.score.performanceNote).toContain(
     "LightCraft’s speed grade covers the Agent-Native web edition with a fix for large RAW exports.",
@@ -1098,7 +1099,8 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
     "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
-  expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
+  // oracle-change: The December 31 record names Chrome 159 only.
+  expect(fieldwork.trial.method).toContain("Google Chrome 159");
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );

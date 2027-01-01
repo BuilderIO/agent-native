@@ -117,8 +117,8 @@
       "t": "A grade de fotos do LightCraft mostra bocas-de-leão, o Matterhorn e um farol no litoral. O Matterhorn é aberto em tamanho grande acima de uma faixa de miniaturas e, em seguida, a grade volta a aparecer."
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
+      "h": "2531692edb95",
+      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, o RawTherapee parece quase instantâneo e o darktable leva menos de um segundo. O darktable também clareia um lote mais rápido."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,16 +481,16 @@
       "t": "para organizar uma grande coleção de fotos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
+      "h": "2531692edb95",
+      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, o RawTherapee parece quase instantâneo e o darktable leva menos de um segundo. O darktable também clareia um lote mais rápido."
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "Tempos medianos para três tarefas com 20 fotos RAW · cinco rodadas cada · de 24 a 26 de dezembro de 2026"
+      "h": "5ea8518600b9",
+      "t": "Tempos medianos para três tarefas com 20 fotos RAW · cinco rodadas cada · 31 de dezembro de 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "92f9c2bfc30d",
-      "t": "Cronometramos darktable 5.8.0 e Lightroom Classic 16.1 em 25 de dezembro de 2026, e RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos nossa própria versão web do LightCraft 0.23.0 para Agent-Native (publicada no Agent-Native Desktop 0.2.2233), que inclui nossa correção para a falha na exportação de arquivos RAW grandes; a versão lançada pelos desenvolvedores do LightCraft não inclui essa correção. Executamos essa versão no Google Chrome 159.0.8154.113 em 26 de dezembro de 2026, em um quarto Mac mini do mesmo modelo. Os quatro Macs foram diferentes na nossa checagem de velocidade. O tempo do RawTherapee foi medido com uma versão anterior do nosso cronômetro, seguindo as mesmas regras. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm. Consideramos o tempo intermediário. Todos os quatro apps executaram cada tarefa cinco vezes. Os JPEGs foram salvos em sRGB com qualidade 90. O cronômetro para quando a imagem para de mudar ou quando o último arquivo termina de ser criado. Cada app recebe um décimo de segundo por tarefa sem desconto. Outra pessoa conferiu as imagens sem ver os tempos."
+      "h": "96391bf64714",
+      "t": "Executamos darktable 5.8.0, Lightroom Classic 16.1, RawTherapee 5.13 e LightCraft 0.23.0 em 31 de dezembro de 2026, em um único Mac mini com chip M4, 16 GB de memória e tela de 1920 × 1080. O LightCraft rodou no Google Chrome 159 como nossa própria versão web do Agent-Native (publicada no Agent-Native Desktop 0.2.2731), que inclui nossa correção para a falha ao exportar arquivos RAW grandes; a versão oficial do LightCraft não inclui essa correção. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm; a menor tem 11,7 megapixels. Os apps se revezaram em ordem rotativa por cinco rodadas, e o tempo do meio conta. Os JPEGs foram salvos com qualidade 90 em sRGB. O cronômetro para quando a imagem deixa de mudar ou quando o último arquivo termina de ser salvo. Avisos que se fecham sozinhos não contam. Cada app recebe um décimo de segundo por tarefa sem desconto."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

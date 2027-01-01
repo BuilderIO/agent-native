@@ -173,7 +173,8 @@ it("hides a review speed grade when its comparison note is stale", async () => {
     // oracle-change: The Immich note moved into the method. LightCraft still has a separate grade note.
     const english = await loadLocalizedReview("en-us", "lightcraft");
     assert(english);
-    expect(english.score.performance).toBeCloseTo(7.30477, 4);
+    // oracle-change: The December 31 rerun of the four photo editors is published.
+    expect(english.score.performance).toBeCloseTo(9.87284, 4);
     expect(page.score).toMatchObject({
       overallPerformance: english.score.performance,
     });
