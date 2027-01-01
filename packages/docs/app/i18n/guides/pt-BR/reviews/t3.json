@@ -25,8 +25,8 @@
       "t": "Quando vale a pena mudar para o T3 Code?"
     },
     "rev:t3:body": {
-      "h": "cc9fa7e1edf5",
-      "t": "**Se você já edita arquivos locais no aplicativo ChatGPT, pode continuar fazendo isso.** Experimente o T3 Code quando quiser uma cópia separada para testar algo. Pedimos que ele redesenhasse um cartão de produto e depois desfizemos o redesenho sem perder a alteração anterior de um colega na data de entrega."
+      "h": "c186b6b2358b",
+      "t": "**Se você já edita arquivos locais no aplicativo ChatGPT, pode continuar fazendo isso.** Experimente o T3 Code quando quiser uma cópia separada para um experimento que possa ser desfeito pelo chat sem mexer em edições anteriores daquele worktree."
     },
     "rev:t3:result": {
       "h": "4b25f5888781",
@@ -109,8 +109,8 @@
       "t": "O que muda quando você migra para o T3 Code?"
     },
     "rev:t3:compat.body": {
-      "h": "3403d7aa3ba0",
-      "t": "**A nota de compatibilidade mede as edições salvas.** No editor Files do T3 Code, alteramos uma descrição em dez projetos. Todos os projetos mantiveram a edição e nenhum outro arquivo mudou. As importações de conversas não contaram para a nota.\n\n**Confira as primeiras mensagens de uma thread importada.** O T3 Code exibiu as instruções ocultas do Conductor como se fossem nossas próprias mensagens e as usou como título. Só conseguimos continuar aquela conversa depois de fechar o Conductor."
+      "h": "89a43e99028b",
+      "t": "**A nota de compatibilidade mede edições manuais salvas no editor Files do T3 Code**, e não importações de chats.\n\n**Confira as primeiras mensagens em uma thread importada do Conductor.** O T3 Code pode exibir as instruções ocultas do Conductor como suas próprias mensagens e título da thread, e você precisa fechar o Conductor antes de continuar um chat importado do Codex."
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -173,8 +173,8 @@
       "t": "Seletor de checkout do T3 Code aberto abaixo da caixa de mensagem, mostrando Current checkout e New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "5214a7cf959f",
-      "t": "**Para desfazer uma alteração, escolha Edit from here na sua mensagem original e depois Revert files too.** Isso removeu o redesenho de um cartão de produto feito pelo agente e manteve a promessa de entrega que já tínhamos editado naquele worktree. Só é possível restaurar arquivos em conversas com seu próprio worktree. Em Current checkout, Revert files too estava desativado."
+      "h": "7fbd491c97ad",
+      "t": "**Para desfazer uma alteração, escolha Edit from here na sua mensagem original e depois Revert files too.** Isso reverte as edições do agente enquanto mantém alterações sem commit feitas antes daquela mensagem. Desfazer arquivos só funciona em chats com seu próprio worktree; em Current checkout, Revert files too fica desativado."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -209,8 +209,8 @@
       "t": "É possível enviar uma solicitação para vários modelos?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "ffdea0b5f07a",
-      "t": "**Em um projeto Git, clique com Shift em vários modelos no seletor.** O T3 Code selecionou New worktree quando escolhemos dois. O guia dele diz que cada modelo recebe uma cópia separada do projeto e responde em sua própria thread. Paramos no seletor."
+      "h": "80dccd49b32c",
+      "t": "**Em um projeto Git, clique com Shift em vários modelos no seletor.** Escolher mais de um muda automaticamente para New worktree para que cada modelo receba sua própria cópia do projeto e responda em sua própria thread. Verificamos a seleção no seletor sem enviar um prompt."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -393,8 +393,8 @@
       "t": "O T3 Code vai pedir confirmação antes de alterar algo?"
     },
     "rev:t3:qa[3][1]": {
-      "h": "bedcb4e25e99",
-      "t": "**Confira a configuração abaixo da caixa de mensagem.** O padrão do T3 Code é Full access, que permite aos agentes editar arquivos e executar comandos sem pedir. Escolha Supervised para que o agente peça permissão antes de editar arquivos ou executar comandos.\n\n**O Full access ignora suas regras de permissão do OpenCode.** No nosso teste, ele executou um comando que essas regras bloqueiam.\n\nAs configurações aplicáveis podem ser alteradas pelo projeto ou pelo seu empregador."
+      "h": "7d4a47d5ee93",
+      "t": "**Confira a configuração abaixo da caixa de mensagem.** O padrão do T3 Code é Full access, que permite aos agentes editar arquivos e executar comandos sem pedir. Escolha Supervised para que o agente peça permissão antes de editar arquivos ou executar comandos.\n\n**O Full access substitui suas regras de permissão do OpenCode**, podendo executar comandos que essas regras normalmente bloqueariam.\n\nAs configurações aplicáveis podem ser alteradas pelo projeto ou pelo seu empregador."
     },
     "rev:t3:qa[3][2]": {
       "h": "bce916778ee6",
@@ -577,8 +577,8 @@
       "t": "**Para conversas locais do Claude Code, do Codex e do Pi, abra Settings → Projects → Import projects and their threads.** O T3 Code procura sessões ativas nos últimos 30 dias. Ele mantém o primeiro prompt e as mensagens recentes, até 200 no total. Ative o Pi antes para incluir as conversas dele. As conversas do OpenCode não são importadas. Reenvie anexos e execute novamente qualquer ferramenta cuja saída você precise."
     },
     "rev:t3:story:switching.b[3].t[0]": {
-      "h": "0123d6142223",
-      "t": "**Usando o ChatGPT desconectado em um navegador? Peça código para colar no seu editor.** Pedimos uma saudação que usasse “guest” quando o nome estivesse em branco. O ChatGPT pediu para enviar o arquivo. Quando pedimos código para colar, ele deu uma alteração funcional. Depois de reiniciar, o arquivo continuou funcionando, mas o link do chat desconectado abriu uma conversa vazia."
+      "h": "6e3cfa5a9f3f",
+      "t": "**Usando o ChatGPT desconectado em um navegador? Peça código para colar no seu editor.** O ChatGPT pede por padrão para você enviar um arquivo, e chats no navegador sem login reabrem vazios após reiniciar, então copie qualquer código ou anotação que quiser guardar."
     },
     "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
@@ -593,8 +593,8 @@
       "t": "Posso manter meus servidores MCP e skills no T3 Code?"
     },
     "rev:t3:story:tools.b[0].t[0]": {
-      "h": "0c1b31bc7dee",
-      "t": "**Teste primeiro suas skills e ferramentas existentes em uma nova conversa.** O Claude Code e o Codex usaram cada um suas próprias configurações de usuário e de projeto no T3 sem precisar importar. Se uma ferramenta de projeto do Codex não aparecer, verifique se você confia nessa pasta no Codex. Nossa skill de projeto funcionou mesmo quando o servidor MCP dela estava indisponível.\n\n**Para compartilhar uma ferramenta MCP entre o Claude Code e o Codex, adicione-a no T3 Code.** Configuramos uma consulta de preços apenas no Claude Code. O Claude conseguiu usá-la dentro do T3, mas o Codex não a encontrou. Quando a adicionamos no T3, os dois agentes retornaram o mesmo preço em novas conversas.\n\n**Abra Settings → Tools → Found in your agents.** O T3 Code lista os servidores MCP encontrados no Claude Code e no Codex. Escolha Add para copiar uma conexão sem alterar as configurações originais. Pode ser necessário fazer login novamente ou inserir uma chave."
+      "h": "8bb7003666bd",
+      "t": "**Teste primeiro suas skills e ferramentas existentes em uma nova thread.** O Claude Code e o Codex leem cada um suas próprias configurações de usuário e de projeto dentro do T3 sem precisar importar, e as skills de projeto continuam funcionando mesmo se um servidor MCP estiver fora do ar. Se uma ferramenta de projeto do Codex não aparecer, verifique se você confia nessa pasta no Codex.\n\n**Para compartilhar uma ferramenta MCP entre o Claude Code e o Codex, adicione-a no T3 Code.** Ferramentas configuradas apenas no Claude Code não ficam visíveis para o Codex, enquanto ferramentas adicionadas no T3 funcionam nos dois agentes.\n\n**Abra Settings → Tools → Found in your agents.** O T3 Code lista os servidores MCP encontrados no Claude Code e no Codex. Escolha Add para copiar uma conexão sem alterar as configurações originais. Pode ser necessário fazer login novamente ou inserir uma chave."
     },
     "rev:t3:story:tools.b[1].t[0]": {
       "h": "0ca648c8c0b8",
@@ -665,28 +665,28 @@
       "t": " e "
     },
     "rev:t3:compat.table.col[2]": {
-      "h": "cf26b983696f",
-      "t": "O que verificamos"
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
     },
     "rev:t3:compat.table.row[0].c[2]": {
-      "h": "765107eb1e66",
-      "t": "Uma nova conversa no Claude Code usou nossas skills e ferramentas MCP existentes sem copiá-las. Não movemos nenhum chat do desktop."
+      "h": "f72a3916c1c9",
+      "t": "Novas threads do Claude Code aproveitam skills e ferramentas MCP existentes sem copiá-las. A transferência de chats do desktop não foi verificada."
     },
     "rev:t3:compat.table.row[1].c[2]": {
-      "h": "a118336fd37c",
-      "t": "O Codex remodelou o cartão. Last Turn não conseguiu mostrar as alterações, e Edit message avisou que não desfaria edições de arquivos."
+      "h": "ff9ffc8b08d6",
+      "t": "Editar uma mensagem anterior não desfaz edições de arquivos, e Last Turn não mostrou o diff."
     },
     "rev:t3:compat.table.row[2].c[2]": {
-      "h": "93a5269d2854",
-      "t": "O ChatGPT redesenhou o cartão e manteve nosso texto de entrega. Não encontramos um controle de restauração de arquivos para essa resposta."
+      "h": "21b759111db1",
+      "t": "As edições são aplicadas diretamente na sua pasta, sem controle integrado de restauração de arquivos por resposta."
     },
     "rev:t3:compat.table.row[3].c[2]": {
-      "h": "e676e4c3f341",
-      "t": "A correção que colamos funcionou após reiniciar. O link do chat desconectado reabriu vazio."
+      "h": "28ec6ea27142",
+      "t": "Chats no navegador sem login reabrem vazios após reiniciar, então copie quaisquer decisões antes de fechar."
     },
     "rev:t3:compat.table.row[4].c[2]": {
-      "h": "43c4f62cd021",
-      "t": "O OpenCode sozinho e o OpenCode no T3 aplicaram a mesma correção por script depois que uma edição falhou."
+      "h": "22a3a6cbe053",
+      "t": "Roda dentro do T3 ao lado de outros agentes; a troca de agentes no meio do chat não foi verificada."
     },
     "rev:t3:compat.table.caption": {
       "h": "748931babe9b",
@@ -733,16 +733,16 @@
       "t": "Escolha Novo worktree no T3. Feche o Conductor antes de continuar um chat importado do Codex."
     },
     "rev:t3:compat.table.row[5].c[2]": {
-      "h": "2c833db5d80b",
-      "t": "Um chat manteve o prompt, a resposta, o modelo, a pasta e a branch. O comando em execução, o status interrompido e a configuração de esforço alto ficaram de fora."
+      "h": "1b30e6def64e",
+      "t": "Chats importados do Codex mantêm prompts, respostas, modelo, pasta e branch; comandos em execução, status interrompido e configurações de esforço ficam de fora."
     },
     "rev:t3:method[1][5]": {
       "h": "23222a6b36a8",
       "t": "Verificações de recuperação de CSV"
     },
     "rev:t3:method[1][8]": {
-      "h": "268b2ce31da3",
-      "t": "\n\nUsamos uma conta gratuita do Conductor no teste de velocidade. Em 27 de dezembro, também testamos a importação de histórico do T3 Code em um perfil novo. O chat importado do Codex lembrou uma palavra-código anterior à troca. Não testamos chats do Claude Code vindos do Conductor nem a transferência de um espaço de trabalho inteiro. Em 29 de dezembro, verificamos a restauração de arquivos e as regras de permissão no T3 Code 0.1.18 com OpenCode 2.7.0 e Pi 1.12.0.\n\nPara o teste de desfazer, usamos o servidor empacotado do T3 Code 0.1.16 e sua interface no Chromium com GPT-6.3 Astra Medium. Colocamos “Free delivery by Friday” no worktree antes do primeiro ponto de verificação. Depois que o agente redesenhou o cartão, restaurar os arquivos correspondeu byte a byte a todos os cinco arquivos originais, incluindo essa alteração sem commit. Usamos cópias separadas desse projeto em dois modos do aplicativo ChatGPT (26.1218.51550). No espaço de trabalho Codex com Astra Medium, Uncommitted mostrou a edição anterior ao lado do redesenho. Cancelamos Edit message sem reenviar. No modo ChatGPT com 6.2 Sol Medium, não pedimos ao modelo para reverter a edição. Não verificamos restauração de arquivos em nenhum dos dois modos.\n\nEm uma tarefa separada, tanto o T3 Code quanto o espaço de trabalho Codex do aplicativo ChatGPT instalaram o mesmo pacote e passaram nos três testes sem nos pedir para aprovar nenhuma etapa. O T3 usou Full access. O Codex usou Approve for me e repetiu após um erro de rede. Ambos produziram arquivos de pacote e lockfiles idênticos. No modo ChatGPT, a instalação falhou em uma consulta de rede e a pasta permaneceu inalterada, mesmo com a resposta informando três testes aprovados. A aba Code do Claude Desktop atingiu o limite semanal da conta antes que qualquer das tarefas começasse. Não pontuamos nem cronometramos essas verificações.\n\nPara a verificação de ferramentas, usamos o servidor local do T3 Code 0.1.16, o Claude Code 2.1.358 e o Codex CLI 0.180.0. Respostas por script pediram aos dois clientes que chamassem uma ferramenta MCP real somente leitura. Ambos retornaram $37.52. Em sessões separadas do OpenCode 1.19.6, dois modelos em produção usaram um único registro do OpenCode. Não trocamos de agente durante um chat em andamento.\n\nPara as edições salvas, usamos o T3 Code 0.1.18 no Chromium em Ubuntu e conferimos todos os 74 arquivos em dez projetos npm. Editamos o package.json manualmente, sem um agente de IA.\n\nNo exemplo separado do ChatGPT, usamos um navegador sem login e um projeto Git de exemplo. Colamos a resposta no greeting.js e verificamos o diff. Apenas esse arquivo foi alterado. Tanto a saudação com nome quanto a vazia funcionaram antes e depois de reiniciar. Não executamos essa edição no T3 Code, Claude Code ou Codex. As instruções para essas ferramentas vêm dos guias vinculados."
+      "h": "4a08bba5c6de",
+      "t": "\n\nUsamos uma conta gratuita do Conductor no teste de velocidade. Em 27 de dezembro, também testamos a importação de histórico do T3 Code em um perfil novo. O chat importado do Codex lembrou uma palavra-código anterior à troca. Não testamos chats do Claude Code vindos do Conductor nem a transferência de um espaço de trabalho inteiro. Em 29 de dezembro, verificamos a restauração de arquivos e as regras de permissão no T3 Code 0.1.18 com OpenCode 2.7.0 e Pi 1.12.0.\n\nPara o teste de desfazer, usamos o servidor empacotado do T3 Code 0.1.16 e sua interface no Chromium com GPT-6.3 Astra Medium. Colocamos “Free delivery by Friday” no worktree antes do primeiro ponto de verificação. Depois que o agente redesenhou o cartão, restaurar os arquivos correspondeu byte a byte a todos os cinco arquivos originais, incluindo essa alteração sem commit. Usamos cópias separadas desse projeto em dois modos do aplicativo ChatGPT (26.1218.51550). No espaço de trabalho Codex com Astra Medium, Uncommitted mostrou a edição anterior ao lado do redesenho. Cancelamos Edit message sem reenviar. No modo ChatGPT com 6.2 Sol Medium, não pedimos ao modelo para reverter a edição. Não verificamos restauração de arquivos em nenhum dos dois modos.\n\nEm uma tarefa separada, tanto o T3 Code quanto o espaço de trabalho Codex do aplicativo ChatGPT instalaram o mesmo pacote e passaram nos três testes sem nos pedir para aprovar nenhuma etapa. O T3 usou Full access. O Codex usou Approve for me e repetiu após um erro de rede. Ambos produziram arquivos de pacote e lockfiles idênticos. No modo ChatGPT, a instalação falhou em uma consulta de rede e a pasta permaneceu inalterada, mesmo com a resposta informando três testes aprovados. A aba Code do Claude Desktop atingiu o limite semanal da conta antes que qualquer das tarefas começasse. Não pontuamos nem cronometramos essas verificações.\n\nPara a verificação de ferramentas, usamos o servidor local do T3 Code 0.1.16, o Claude Code 2.1.358 e o Codex CLI 0.180.0. Respostas por script pediram aos dois clientes que chamassem uma ferramenta MCP real somente leitura. Ambos retornaram $37.52. Em sessões separadas do OpenCode 1.19.6, dois modelos em produção usaram um único registro do OpenCode. Não trocamos de agente durante um chat em andamento.\n\nPara as edições salvas, usamos o T3 Code 0.1.18 no Chromium no Ubuntu 24.04 e conferimos todos os 74 arquivos em dez projetos npm publicados. Adicionamos “Example ” ao início da descrição de cada package.json manualmente, sem um agente de IA, e todos os projetos mantiveram apenas essa edição.\n\nNo exemplo separado do ChatGPT, usamos um navegador sem login e um projeto Git de exemplo. Colamos a resposta no greeting.js e verificamos o diff. Apenas esse arquivo foi alterado. Tanto a saudação com nome quanto a vazia funcionaram antes e depois de reiniciar. Não executamos essa edição no T3 Code, Claude Code ou Codex. As instruções para essas ferramentas vêm dos guias vinculados."
     },
     "rev:t3:story:copies.credit[4]": {
       "h": "d03502c43d74",

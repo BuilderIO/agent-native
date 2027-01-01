@@ -291,7 +291,7 @@ export const conductorAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Same Git repository" },
             { status: "partial", text: "Needs a computer that stays on" },
-            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported. An unfinished Codex chat from Conductor carried over once we quit Conductor.",
+            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported; quit Conductor first before continuing an unfinished Codex chat.",
           ],
         },
         {

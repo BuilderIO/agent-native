@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** 可以在 Agent-Native 中打开你的现有项目。切换前请先检查 Open VSX，因为缺少部分 Microsoft 扩展。"
     },
     "rev:code-server:v.good[0]": {
-      "h": "da67e840fbf0",
-      "t": "**我们的自定义快捷键在重启后依然有效。** 在自托管的 code-server 中，复制过来的 VS Code 设置也保留了浅色主题、相对行号和自动换行。"
+      "h": "c82533d7cc49",
+      "t": "**你的 VS Code 设置和快捷键可以迁移过来。**自托管的 code-server 在重启后仍会保留复制过来的设置和自定义快捷键（未在 Agent-Native 内验证）。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "40c589c021fe",
-      "t": "我们核查了在此处安装的版本的功能。我们将为测试创建的 settings.json 和 keybindings.json 复制到了 Mac 上自托管的 code-server 4.150.0 中。在重启服务器前后，我们检查了主题、相对行号和自动换行，随后使用了 Alt+Shift+U 并检查了保存后的文本。我们没有在此处安装的版本中尝试此迁移。"
+      "h": "4f4ec2802f7e",
+      "t": "我们核查了在此处安装的版本的功能，并在 Open VSX 上检查了安装量最高的 50 个 VS Code 扩展（其中 36 个已列出）。我们将为测试创建的 settings.json 和 keybindings.json 复制到了 Mac 上自托管的 code-server 4.150.0 中。在重启服务器前后（以及在全新的 Chrome 配置文件中），我们检查了浅色主题、相对行号和自动换行，随后使用 Alt+Shift+U 将选中文本转为大写并检查了保存的文件。我们没有在此处安装的版本中尝试此迁移。"
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,16 +157,16 @@
       "t": "复制的设置生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "586319cd0349",
-      "t": "**我们的设置和一个快捷键在自托管的 code-server 中生效了。** 自托管会话中的浏览器标签页仍可能拦截部分快捷键。"
+      "h": "92e7abddc77a",
+      "t": "**复制的 VS Code 设置和快捷键可在自托管的 code-server 中延续生效。**浏览器标签页仍可能拦截部分快捷键。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
-      "h": "afa18d17d255",
-      "t": "列出 50 个中的 36 个"
+      "h": "cd9254f5aa7e",
+      "t": "列出大多数热门扩展"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "8863072ee258",
-      "t": "在安装量最高的 50 个 VS Code 扩展中，Open VSX 列出了 36 个，包括 GitLens、Prettier 和 ESLint。**Pylance、Live Share、Remote SSH、Dev Containers 以及 Microsoft 的 C# 和 C++ 工具均缺失。**"
+      "h": "a56665447d83",
+      "t": "Open VSX 列出了大多数热门扩展，包括 GitLens、Prettier 和 ESLint，但 **Pylance、Live Share、Remote SSH、Dev Containers 以及 Microsoft 的 C# 和 C++ 工具缺失。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -213,8 +213,8 @@
       "t": "你能保留 VS Code 快捷键吗？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "2502e8705e12",
-      "t": "**Alt+Shift+U 将选中的文本转换成了大写。** 我们将自定义快捷键复制到 Mac 上自托管的 code-server 4.150.0 中。重启服务器并在全新的 Chrome 配置文件中打开编辑器后，它再次生效。浏览器仍可能拦截快捷键，在你本想关闭文件时把浏览器标签页关掉。"
+      "h": "e83a536a9f73",
+      "t": "**复制的 VS Code 设置和自定义快捷键可在自托管的 code-server 中延续生效，并在重启后依然有效。**不过在浏览器标签页中，Chrome 或 Safari 仍可能拦截快捷键，在你本想关闭文件时把标签页关掉。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -703,18 +703,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "我们如何评定速度"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "替换 390,000 处"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "排序 1,560,000 行"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "一次更改 10,000 处"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",

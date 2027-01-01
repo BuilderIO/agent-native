@@ -357,8 +357,8 @@
       "t": "你能帶走你的設定和擴充功能嗎？"
     },
     "alt:cursor:compat.body": {
-      "h": "653da81afe2c",
-      "t": "**打算改用 Microsoft 的 VS Code？**將你的 Cursor 設定檔匯出為本機檔案。在 VS Code 中開啟 Profiles，選擇 Import Profile，然後切換到新設定檔。佈景主題、設定與兩個自訂快捷鍵都有帶過去，但 Cursor 的 Remote Containers 擴充功能沒有。如果有需要，請另外安裝 Microsoft 的 Dev Containers。\n\nAgent-Native 中的 VS Code (OSS) 版本使用 Open VSX。請在該目錄中確認是否有你需要的擴充功能。Cursor Tab 和雲端代理程式留在 Cursor 裡。"
+      "h": "fcb30eeaa4d0",
+      "t": "**打算改用 Microsoft 的 VS Code？**將你的 Cursor 設定檔匯出為本機檔案。在 VS Code 中開啟 Profiles，選擇 Import Profile，然後切換到新設定檔。您的佈景主題、設定與自訂快捷鍵都會帶過去，但 Cursor 的 Remote Containers 擴充功能不會。如果有需要，請另外安裝 Microsoft 的 Dev Containers。\n\nAgent-Native 中的 VS Code (OSS) 版本使用 Open VSX。請在該目錄中確認是否有你需要的擴充功能。Cursor Tab 和雲端代理程式留在 Cursor 裡。"
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -509,8 +509,8 @@
       "t": "如果 Cursor 的帳單持續增長，或你本來就大多用 Claude Code 或 Codex，**請先試 Zed**。你保留了代理程式，而且在它們周圍得到一個免費開源編輯器。如果想要熟悉的版面，**請試 VS Code (OSS)**，並在切換前檢查你的擴充功能。如果每隔幾分鐘你就會想念 Tab，**請留在 Cursor**。\n\n**主要只想要代理程式？**你可能不需要另一款編輯器。OpenCode 是免費開源的程式碼代理程式，可當桌面應用程式或在終端機執行，並與許多公司的模型配合。\n\n你不必第一天就選擇。這些應用程式都能開啟同一個專案，所以取消任何訂閱前，**請先試用一週**。"
     },
     "cmp:cursor:method": {
-      "h": "ed4b3515bebc",
-      "t": "我們在登出狀態下計時了三項大檔案編輯。另外，我們在登入狀態下於 Cursor 的免費方案上嘗試了一項程式設計任務。結果通過了全部四項測試。我們沒有在每款編輯器中執行相同任務，因此不計入速度成績。在 Mac 上，我們也在兩者皆登出的狀態下，將一個測試設定檔從 Cursor 3.36.4 移至 Microsoft 的 VS Code 1.151.1。就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。Cursor 的雲端代理計為 0.5 分，因為它們需要較高價位的方案。\n\n功能資訊來自各產品的文件、原始碼與擴充功能頁面。三款產品都使用相同的 36 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，即使該功能是由免費擴充功能提供的也一樣；部分支援則得 0.5 分。\n\nCursor 的畫面來自其網站。Zed 中並行代理的畫面來自 Zed 的網站。其他 Zed 畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。我們檢查了 VS Code (OSS) 在 Open VSX 的上架資訊。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 Cursor 競爭的程式設計代理。"
+      "h": "76fd035da170",
+      "t": "我們在登出狀態下計時了三項大檔案編輯。另外，我們在登入狀態下於 Cursor 的免費方案上嘗試了一項程式設計任務。結果通過了全部四項測試。我們沒有在每款編輯器中執行相同任務，因此不計入速度成績。在 Mac 上，我們也在兩者皆登出的狀態下，將一個測試設定檔從 Cursor 3.36.4 移至 Microsoft 的 VS Code 1.151.1（佈景主題、設定與兩個自訂快捷鍵皆有帶過去，而 Remote Containers 則沒有）。就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。在登出 Cursor 的狀態下，一個工作階段要求登入才能搜尋擴充功能，另一個工作階段搜尋 Python 沒有傳回任何結果，而透過 ID 安裝 Python、Jupyter、Vim、Cline 與 httpYac 都成功了，Live Share 與 Microsoft 的 C/C++ 工具則無法使用。在免費帳戶上，Cursor 網站要求升級才能使用雲端代理，而 Cursor 3.36.4 也要求升級才能使用更多模型。Cursor 的雲端代理計為 0.5 分，因為它們需要較高價位的方案。\n\n功能資訊來自各產品的文件、原始碼與擴充功能頁面。三款產品都使用相同的 36 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，即使該功能是由免費擴充功能提供的也一樣；部分支援則得 0.5 分。\n\nCursor 的畫面來自其網站。Zed 中並行代理的畫面來自 Zed 的網站。其他 Zed 畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。我們檢查了 VS Code (OSS) 在 Open VSX 的上架資訊，發現安裝量最高的 50 款 VS Code 擴充功能中有 36 款列於其中。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 Cursor 競爭的程式設計代理。"
     },
     "cmp:cursor:row:ai.note": {
       "h": "9886ceb31f15",
@@ -569,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定檔案，直接詢問程式碼相關問題。代理程式會替你搜尋專案。在 VS Code (OSS) 中，這項搜尋功能由代理程式擴充功能提供。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "b648d2d70250",
-      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。在一個未登入的 Cursor 工作階段中，系統要求我們登入才能搜尋。另一個工作階段則在搜尋 Python 時沒有傳回任何結果。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
+      "h": "84515ae86dc4",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。在 Cursor 登出狀態下搜尋擴充功能可能會失敗或要求登入，但您仍可透過 ID 安裝 Open VSX 擴充功能（其中沒有 Live Share 與 Microsoft 的 C/C++ 工具）。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "你可以在三款編輯器中更改快速鍵。如果你自己託管 code-server，瀏覽器可能會攔截某些快速鍵。把它在 Chrome 中安裝為網頁應用程式，就能把快速鍵要回來。"
     },
     "cmp:cursor:row:models.note": {
-      "h": "418ecd470118",
-      "t": "Cursor 3.36.4 要求我們升級至付費方案以使用更多模型。在新的個人方案中，Cursor 代理程式中的其他供應商需要每月 $30 的 Premium 方案加使用量。在 Cursor 和 VS Code (OSS) 中提供建議的部分，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Zed 也支援多家供應商。供應商可能按使用量收費。"
+      "h": "07f23b24b06b",
+      "t": "Cursor 的免費方案僅限使用其自有模型；在新的個人方案中，Cursor 代理程式中的其他供應商需要每月 $30 的 Premium 方案外加使用量。在 Cursor 和 VS Code (OSS) 中取得建議的部分，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Zed 也支援多家供應商。供應商可能按使用量收費。"
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",
@@ -653,8 +653,8 @@
       "t": "Zed 有一項設定可以隱藏 AI 工具。Cursor 讓你關閉 Tab 建議，但沒有一次關閉所有功能的開關。在 VS Code (OSS) 中，你可以在設定裡關閉聊天檢視。"
     },
     "cmp:cursor:row:browser.note": {
-      "h": "a437f0016d0f",
-      "t": "你可以自己託管 code-server，在瀏覽器中使用 VS Code (OSS)。Cursor 的網站在免費帳戶上要求我們升級才能使用雲端代理程式。Cursor 和 Zed 編輯器本身都是桌面應用程式。"
+      "h": "c68cc00f3561",
+      "t": "你可以自己託管 code-server，在瀏覽器中使用 VS Code (OSS)。在瀏覽器中使用 Cursor 的雲端代理程式需要付費方案。Cursor 和 Zed 編輯器本身都是桌面應用程式。"
     },
     "cmp:cursor:row:open-source.note": {
       "h": "ce42faca9cc6",
@@ -797,8 +797,8 @@
       "t": "我的 VS Code 擴充功能可以繼續使用嗎？"
     },
     "cmp:cursor:qa[3][1]": {
-      "h": "2f034c6c5bfb",
-      "t": "Cursor 和 VS Code (OSS) 都使用 Open VSX。我們在該平台找到 VS Code 安裝量最高的 50 個擴充功能中，有 36 個上架。VS Code 擴充功能無法在 Zed 中執行，Zed 有自己的較小型目錄，不過內建除錯、Vim 模式和即時分享功能。"
+      "h": "aa5600cb7691",
+      "t": "Cursor 和 VS Code (OSS) 都使用 Open VSX，它涵蓋多數熱門 VS Code 擴充功能，但缺少 Pylance、Live Share 以及 Microsoft 的 C# 與 C++ 工具。VS Code 擴充功能無法在 Zed 中執行，Zed 有自己的較小型目錄，不過內建除錯、Vim 模式和即時分享功能。"
     },
     "cmp:cursor:qa[3][2]": {
       "h": "f595d7e37167",
@@ -821,8 +821,8 @@
       "t": "你在 Cursor 的設定能一起帶過去嗎？"
     },
     "cmp:cursor:qa[5][1]": {
-      "h": "68a896562f63",
-      "t": "**Microsoft 的 VS Code 匯入了我們的設定與兩個自訂快捷鍵**，但略過了 Cursor 的 Remote Containers 擴充功能。VS Code (OSS) 使用 Open VSX 目錄。Zed 提供 Cursor 按鍵對應，但無法執行 VS Code 擴充功能。"
+      "h": "adb1af34df32",
+      "t": "**Microsoft 的 VS Code 會匯入你的 Cursor 設定檔設定與自訂快捷鍵**，但會略過 Cursor 的 Remote Containers 擴充功能。VS Code (OSS) 使用 Open VSX 目錄。Zed 提供 Cursor 按鍵對應，但無法執行 VS Code 擴充功能。"
     },
     "cmp:cursor:qa[5][2]": {
       "h": "510aff26ef80",

@@ -141,8 +141,8 @@
       "t": "**앱 자체를 원하는 대로 바꿀 수 있습니다.** 모드는 확장 프로그램보다 더 많은 것을 바꿀 수 있습니다. 예를 들어 열린 파일을 검색 가능한 사이드바로 옮기는 모드도 있습니다."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "da67e840fbf0",
-      "t": "**사용자 지정 단축키가 재시작 후에도 유지되었습니다.** 자체 호스팅 code-server에서 복사한 VS Code 설정은 라이트 테마, 상대 줄 번호, 자동 줄바꿈도 그대로 유지했습니다."
+      "h": "c82533d7cc49",
+      "t": "**VS Code 설정과 단축키가 그대로 이어집니다.** 자체 호스팅 code-server는 재시작 후에도 복사한 설정과 사용자 지정 단축키를 유지합니다(Agent-Native 내부에서는 확인하지 않음)."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "Open VSX에서 제공"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "ade878de0c9a",
-      "t": "**설정과 단축키 하나가 자체 호스팅 code-server에서 작동했습니다.** Python과 Jupyter는 Open VSX에 있습니다."
+      "h": "da73f32e977a",
+      "t": "**자체 호스팅 code-server에서는 복사한 VS Code 설정과 단축키가 그대로 이어집니다.** Python과 Jupyter는 Open VSX에 있습니다."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -525,8 +525,8 @@
       "t": "가져오지 않습니다"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "df41307b49da",
-      "t": "Zed는 글꼴, 글자 크기, 탭 너비, 자동 저장, 터미널 글자 크기를 가져왔습니다. **사용자 지정 단축키는 다시 설정하세요.** VS Code 확장 프로그램은 이전되지 않습니다."
+      "h": "57806ee23670",
+      "t": "Zed는 글꼴, 탭 너비, 자동 저장 같은 기본 설정을 가져옵니다. **사용자 지정 단축키는 다시 설정하세요.** VS Code 확장 프로그램은 이전되지 않습니다."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -595,18 +595,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "속도 산정 방식"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "390,000개 바꾸기"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "1,560,000줄 정렬"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "10,000개 한 번에 바꾸기"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
@@ -709,12 +697,12 @@
       "t": "**Zed는 VS Code의 코드를 가져오지 않고도 VS Code 기능 대부분을 제공합니다.** 포기해야 하는 기능은 VS Code 확장 프로그램, 병합 충돌 나란히 보기, 브라우저에서 작업하기입니다. 노트북 지원도 제한적입니다.\n\n대신 여러 파일을 한 번에 편집하는 기능이 더 뛰어납니다. **VS Code (OSS)는 VS Code의 오픈 소스 코어를 공유합니다.**\n\n실시간 공동 작업, 개발 컨테이너, 단축키는 설정에 더 손이 갑니다. **Cursor도 대부분 같은 기능을 제공합니다.** 실시간 공동 작업, 포트 전달, 브라우저에서 작업하기는 일부만 지원하며, 코드는 공개되어 있지 않습니다."
     },
     "cmp:vs-code:takeaway": {
-      "h": "641daa1c8eb8",
-      "t": "VS Code가 느리거나 복잡하게 느껴지기 시작했다면 **먼저 Zed를 살펴보세요**. 사용자들은 속도와 Vim 모드를 칭찬하며 핵심 기능도 여전히 갖추고 있습니다. VS Code가 좋고 직접 열어 고칠 수 있는 버전을 원한다면 **VS Code (OSS)를 선택하세요**. 대용량 파일 테스트에서는 VS Code보다 약 1.3~2배 더 걸렸습니다.\n\n처음 몇 주 동안은 VS Code를 설치해 둔 채로 사용하세요. Zed를 써 본 사람 중에는 **확장 프로그램 때문에 VS Code로 돌아가는** 경우도 있습니다.\n\nTab으로 다른 파일에서 할 다음 편집까지 제안받고 싶다면 **Cursor**를 써 보세요. 바꾸기 전에 사용할 모델의 비용을 확인하세요.\n\nPylance나 Microsoft 원격 도구에 의존한다면 그대로 사용하세요. Jupyter 노트북을 자주 사용한다면 VS Code를 설치해 두세요."
+      "h": "f0fe8f2a3e22",
+      "t": "VS Code가 느리거나 복잡하게 느껴지기 시작했다면 **먼저 Zed를 살펴보세요**. 사용자들은 속도와 Vim 모드를 칭찬하며 핵심 기능도 여전히 갖추고 있습니다. VS Code가 좋고 직접 열어 고칠 수 있는 버전을 원한다면 **VS Code (OSS)**를 선택하되, 매우 큰 파일에서는 VS Code보다 눈에 띄게 느립니다.\n\n처음 몇 주 동안은 VS Code를 설치해 둔 채로 사용하세요. Zed를 써 본 사람 중에는 **확장 프로그램 때문에 VS Code로 돌아가는** 경우도 있습니다.\n\nTab으로 다른 파일에서 할 다음 편집까지 제안받고 싶다면 **Cursor**를 써 보세요. 바꾸기 전에 사용할 모델의 비용을 확인하세요.\n\nPylance나 Microsoft 원격 도구에 의존한다면 그대로 사용하세요. Jupyter 노트북을 자주 사용한다면 VS Code를 설치해 두세요."
     },
     "cmp:vs-code:method": {
-      "h": "da3cdcca12ce",
-      "t": "VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했습니다.\n\n기능은 각 프로젝트 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 네 프로젝트 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 28개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 1점, 부분 지원은 절반 점수를 받습니다. 무료 확장으로 추가된 기능도 전점으로 셉니다. Cursor에 로그인한 상태는 시도하지 않았으므로 해당 열은 문서와 약관, 확장 페이지를 근거로 합니다.\n\nVS Code와 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 확장 등록 정보를 확인했습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 VS Code 코딩 에이전트 중 하나인 GitHub Copilot과 경쟁하는 코딩 에이전트를 만듭니다."
+      "h": "c87b352791cf",
+      "t": "VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했고, 로그인하지 않은 상태로 Mac의 Cursor 3.36.4에서 npm 프로젝트 폴더 10개를 직접 열어 74개 파일에 걸쳐 package.json의 한 단어 편집을 확인했습니다. Cursor에서 로그아웃한 상태에서는 한 세션이 검색하려면 로그인하라고 요구했고 다른 세션에서는 Python 검색 결과가 나오지 않았지만, ID로 Python, Jupyter, Vim, Cline, httpYac을 설치하는 것은 성공했고 Live Share와 Microsoft의 C/C++ 도구는 사용할 수 없었습니다. VS Code에서는 로컬 Ollama 모델과 커스텀 모델 카탈로그를 통해 Codex가 로그인 없이 파일을 편집하고 명령을 실행하는 것을 확인했습니다. Zed의 설정 가져오기에서는 글꼴, 글자 크기, 탭 너비, 자동 저장, 터미널 글자 크기를 확인했습니다.\n\n기능은 각 프로젝트 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 네 프로젝트 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 28개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 1점, 부분 지원은 절반 점수를 받습니다. 무료 확장으로 추가된 기능도 전점으로 셉니다. Cursor에 로그인한 상태는 시도하지 않았으므로 해당 열은 문서와 약관, 확장 페이지를 근거로 합니다.\n\nVS Code와 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 확장 등록 정보를 확인했습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 VS Code 코딩 에이전트 중 하나인 GitHub Copilot과 경쟁하는 코딩 에이전트를 만듭니다."
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -761,8 +749,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 기본 제공되는 Compare Active File With… 명령을 사용하세요."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "f66b9f1988bd",
-      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 Open VSX라는 더 작은 카탈로그를 사용합니다. Zed에는 자체 카탈로그가 있습니다. 로그아웃된 한 Cursor 세션에서는 검색하려면 로그인하라고 요구했습니다. 다른 세션에서는 Python에 대한 결과가 반환되지 않았습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
+      "h": "e8fb3c9573eb",
+      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 모두 Open VSX를 사용하며, Zed에는 자체 카탈로그가 있습니다. Cursor에서 로그아웃 상태로 확장 프로그램을 검색하면 실패하거나 로그인을 요구할 수 있지만, ID로 Open VSX 확장 프로그램을 설치하는 것은 여전히 가능합니다(Live Share와 Microsoft의 C/C++ 도구는 없습니다)."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -773,12 +761,12 @@
       "t": "VS Code, VS Code (OSS), Zed, Cursor에서는 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅하면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome에서 웹 앱으로 설치하면 단축키를 사용할 수 있습니다."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "4f319bd2cc09",
-      "t": "VS Code와 Zed에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor 3.36.4는 더 많은 모델을 사용하려면 유료 요금제로 업그레이드하도록 안내했습니다. 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
+      "h": "7d43c0bb2f84",
+      "t": "VS Code와 Zed에서는 모델을 전환할 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor 무료 요금제는 자체 모델만 사용할 수 있으며, 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "dc1e270c8089",
-      "t": "VS Code, Zed, Cursor는 Claude Code와 Codex를 지원합니다. VS Code에서 로컬 Ollama 모델과 커스텀 모델 카탈로그를 구성한 후 Codex는 로그인 없이 파일을 편집하고 명령어를 실행했습니다. Open VSX에 두 확장 프로그램이 등록되어 있습니다. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
+      "h": "06150becbaa7",
+      "t": "VS Code, Zed, Cursor는 Claude Code와 Codex를 지원합니다. VS Code에서는 Ollama와 커스텀 모델 카탈로그를 사용해 로그인 없이 로컬에서 Codex를 실행할 수도 있습니다. Open VSX에는 두 확장 프로그램이 모두 등록되어 있으며, VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

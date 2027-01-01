@@ -25,8 +25,8 @@
       "t": "什么时候值得切换到 T3 Code？"
     },
     "rev:t3:body": {
-      "h": "cc9fa7e1edf5",
-      "t": "**如果你已经在 ChatGPT 应用中编辑本地文件，可以继续这样做。** 当你想为一次尝试保留单独副本时，可以试试 T3 Code。我们让它重新设计一张商品卡片，随后撤销了这次重新设计，而且没有丢失队友此前对配送日期的修改。"
+      "h": "c186b6b2358b",
+      "t": "**如果你已经在 ChatGPT 应用中编辑本地文件，可以继续这样做。**当你想为一次实验保留单独副本，并希望能直接从聊天中撤销修改而不影响该 worktree 中先前的编辑时，可以试试 T3 Code。"
     },
     "rev:t3:result": {
       "h": "4b25f5888781",
@@ -109,8 +109,8 @@
       "t": "切换到 T3 Code 后会有什么变化？"
     },
     "rev:t3:compat.body": {
-      "h": "3403d7aa3ba0",
-      "t": "**兼容性评分衡量的是已保存的编辑。**在 T3 Code 的文件编辑器中，我们修改了十个项目的描述。每个项目都保留了修改，且没有其他文件发生变动。聊天导入不计入该评分。\n\n**请检查导入线程中的前几条消息。**T3 Code 将 Conductor 的隐藏指令显示为我们自己发送的消息，并将其用作标题。我们只有在退出 Conductor 后才能继续该聊天。"
+      "h": "89a43e99028b",
+      "t": "**兼容性评分衡量的是在 T3 Code 的 Files 编辑器中保存的手动编辑**，而非聊天导入。\n\n**请检查导入线程中的前几条消息。**T3 Code 可能会把 Conductor 的隐藏指令显示为你自己发送的消息以及线程标题，而且你必须先退出 Conductor 才能继续已导入的 Codex 对话。"
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -173,8 +173,8 @@
       "t": "T3 Code 的检出选择器在消息框下方打开，显示 Current checkout 和 New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "5214a7cf959f",
-      "t": "**要撤销更改，请在你的原始消息上选择 Edit from here，然后选择 Revert files too。** 这会移除智能体对商品卡片的重新设计，并保留我们之前已在该 worktree 中编辑好的配送承诺。只有拥有独立 worktree 的聊天才能撤销文件更改。在 Current checkout 中，Revert files too 处于禁用状态。"
+      "h": "7fbd491c97ad",
+      "t": "**要撤销更改，请在你的原始消息上选择 Edit from here，然后选择 Revert files too。**这会回退智能体的修改，同时保留该消息之前所做的未提交更改。只有拥有独立 worktree 的聊天才能撤销文件更改；在 Current checkout 中，Revert files too 处于禁用状态。"
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -209,8 +209,8 @@
       "t": "可以把同一个请求发送给多个模型吗？"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "ffdea0b5f07a",
-      "t": "**在 Git 项目里，按住 Shift 在选择器里点选多个模型。** 当我们选中两个模型时，T3 Code 选择了 New worktree。其指南说明每个模型都会获得一份独立的项目副本并在各自的线程中回复。我们在选择器这一步就停下了。"
+      "h": "80dccd49b32c",
+      "t": "**在 Git 项目里，按住 Shift 在选择器里点选多个模型。**选择多个模型时会自动切换到 New worktree，让每个模型获得独立的项目副本并在各自的线程中回复。我们验证了选择器的选择行为，未发送提示词。"
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -393,8 +393,8 @@
       "t": "T3 Code 在修改内容前会征求同意吗？"
     },
     "rev:t3:qa[3][1]": {
-      "h": "bedcb4e25e99",
-      "t": "**查看消息框下方的设置。**T3 Code 默认使用 Full access，允许代理无需询问即可编辑文件和运行命令。选择 Supervised 后，代理在编辑文件或运行命令前会先征求您的同意。\n\n**Full access 会覆盖您的 OpenCode 权限规则。**在我们的测试中，它运行了一条被这些规则禁止的命令。\n\n项目设置或您的雇主可能会更改适用的设置。"
+      "h": "7d4a47d5ee93",
+      "t": "**查看消息框下方的设置。**T3 Code 默认使用 Full access，允许代理无需询问即可编辑文件和运行命令。选择 Supervised 后，代理在编辑文件或运行命令前会先征求您的同意。\n\n**Full access 会覆盖您的 OpenCode 权限规则**，因此它可以运行本会被这些规则阻止的命令。\n\n项目设置或您的雇主可能会更改适用的设置。"
     },
     "rev:t3:qa[3][2]": {
       "h": "bce916778ee6",
@@ -577,8 +577,8 @@
       "t": "**对于本地的 Claude Code、Codex 和 Pi 聊天，请打开 Settings → Projects → Import projects and their threads。**T3 Code 会查找最近 30 天内活跃的会话，并保留首条提示词及最近的消息，总计最多 200 条。要包含 Pi 的聊天，请先启用 Pi。OpenCode 的聊天不会被导入。附件需重新发送，如需工具输出则重新运行对应工具。"
     },
     "rev:t3:story:switching.b[3].t[0]": {
-      "h": "0123d6142223",
-      "t": "**在浏览器中未登录使用 ChatGPT？请让它给出可粘贴到编辑器里的代码。** 我们请求在姓名为空时显示“guest”的问候语。ChatGPT 要求我们上传文件。当我们改为请求可直接粘贴的代码时，它给出了可用的修改。重启后文件依然有效，但未登录的聊天链接重新打开后变成了空对话。"
+      "h": "6e3cfa5a9f3f",
+      "t": "**在浏览器中未登录使用 ChatGPT？请让它给出可粘贴到编辑器里的代码。**ChatGPT 默认会提示你上传文件，且未登录的浏览器对话在重启后重新打开会变成空白，所以请务必复制你想保留的代码或笔记。"
     },
     "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
@@ -593,8 +593,8 @@
       "t": "我可以在 T3 Code 中保留我的 MCP 服务器和技能吗？"
     },
     "rev:t3:story:tools.b[0].t[0]": {
-      "h": "0c1b31bc7dee",
-      "t": "**请先在新建对话中尝试你现有的技能和工具。** Claude Code 和 Codex 无需导入，即可在 T3 中各自使用原有的用户和项目配置。如果缺少某个 Codex 项目工具，请检查你是否在 Codex 中信任了该文件夹。即便对应的 MCP 服务器不可用，我们的项目技能依然可以正常工作。\n\n**如果想在 Claude Code 和 Codex 之间共享 MCP 工具，请将其添加到 T3 Code 中。** 我们先只在 Claude Code 里配置了一个查价工具：Claude 可以在 T3 内调用它，但 Codex 找不到它。随后我们将该工具添加到 T3 中，两个智能体在新建对话里都返回了相同的价格。\n\n**打开 Settings → Tools → Found in your agents。**T3 Code 会列出它在 Claude Code 和 Codex 中发现的 MCP 服务器。选择添加即可复制连接而不会修改原始设置。你可能需要重新登录或输入密钥。"
+      "h": "8bb7003666bd",
+      "t": "**请先在新建对话中尝试你现有的技能和工具。**Claude Code 和 Codex 无需导入，即可在 T3 中各自读取原有的用户和项目配置，而且即便 MCP 服务器不可用，项目技能依然可以运行。如果缺少某个 Codex 项目工具，请检查你是否在 Codex 中信任了该文件夹。\n\n**如果想在 Claude Code 和 Codex 之间共享 MCP 工具，请将其添加到 T3 Code 中。**仅在 Claude Code 中配置的工具对 Codex 不可见，而添加到 T3 中的工具可同时供两个智能体使用。\n\n**打开 Settings → Tools → Found in your agents。**T3 Code 会列出它在 Claude Code 和 Codex 中发现的 MCP 服务器。选择 Add 即可复制连接而不会修改原始设置。你可能需要重新登录或输入密钥。"
     },
     "rev:t3:story:tools.b[1].t[0]": {
       "h": "0ca648c8c0b8",
@@ -665,28 +665,28 @@
       "t": " 和 "
     },
     "rev:t3:compat.table.col[2]": {
-      "h": "cf26b983696f",
-      "t": "我们的实测结果"
+      "h": "7ef84dcd839c",
+      "t": "预期表现"
     },
     "rev:t3:compat.table.row[0].c[2]": {
-      "h": "765107eb1e66",
-      "t": "新建的 Claude Code 对话无需复制，即可直接使用我们现有的技能和 MCP 工具。我们没有迁移桌面端聊天记录。"
+      "h": "f72a3916c1c9",
+      "t": "新建的 Claude Code 对话无需复制，即可直接沿用现有的技能和 MCP 工具。桌面端聊天迁移未检查。"
     },
     "rev:t3:compat.table.row[1].c[2]": {
-      "h": "a118336fd37c",
-      "t": "Codex 重设了卡片样式。Last Turn 无法显示更改，而 Edit message 警告称不会撤销文件编辑。"
+      "h": "ff9ffc8b08d6",
+      "t": "编辑先前的消息不会回退文件修改，且 Last Turn 未能显示 diff。"
     },
     "rev:t3:compat.table.row[2].c[2]": {
-      "h": "93a5269d2854",
-      "t": "ChatGPT 重新设计了卡片并保留了我们的配送文案。我们未能找到针对该回复的文件恢复控件。"
+      "h": "21b759111db1",
+      "t": "修改会直接应用到你的文件夹，且每条回复没有内置的文件恢复控件。"
     },
     "rev:t3:compat.table.row[3].c[2]": {
-      "h": "e676e4c3f341",
-      "t": "重启后，我们粘贴的修复依然生效。未登录状态的聊天链接重新打开后为空。"
+      "h": "28ec6ea27142",
+      "t": "未登录状态的浏览器对话在重启后重新打开会变成空白，因此关闭前请先复制保存重要内容。"
     },
     "rev:t3:compat.table.row[4].c[2]": {
-      "h": "43c4f62cd021",
-      "t": "在一次编辑失败后，单独运行的 OpenCode 与 T3 中的 OpenCode 应用了相同的脚本化修复。"
+      "h": "22a3a6cbe053",
+      "t": "可在 T3 中与其他智能体一同运行；未检查对话中途切换智能体的情况。"
     },
     "rev:t3:compat.table.caption": {
       "h": "748931babe9b",
@@ -733,16 +733,16 @@
       "t": "在 T3 中选择“新建 worktree”。继续已导入的 Codex 对话前，请先退出 Conductor。"
     },
     "rev:t3:compat.table.row[5].c[2]": {
-      "h": "2c833db5d80b",
-      "t": "有一条对话保留了提示词、回复、模型、文件夹和分支，但正在运行的命令、中断状态以及“High”思考强度设置未能带过来。"
+      "h": "1b30e6def64e",
+      "t": "导入的 Codex 对话会保留提示词、回复、模型、文件夹和分支；正在运行的命令、中断状态以及思考强度设置不会带过来。"
     },
     "rev:t3:method[1][5]": {
       "h": "23222a6b36a8",
       "t": "CSV 恢复检查"
     },
     "rev:t3:method[1][8]": {
-      "h": "268b2ce31da3",
-      "t": "\n\n我们在速度测试中使用了免费的 Conductor 账号。12 月 27 日，我们还在全新配置文件中测试了 T3 Code 的历史记录导入。导入的 Codex 聊天记住了切换前的一个暗号词。我们没有测试来自 Conductor 的 Claude Code 聊天，也没有测试整个工作区的迁移。12 月 29 日，我们在 T3 Code 0.1.18 中搭配 OpenCode 2.7.0 和 Pi 1.12.0 检查了文件撤销和权限规则。\n\n在撤销测试中，我们使用了打包版 T3 Code 0.1.16 服务器及其在 Chromium 中的界面，搭配 GPT-6.3 Astra Medium。我们在首个检查点前向 worktree 中写入了“Free delivery by Friday”。智能体重设卡片样式后，恢复文件与全部五个原始文件逐字节一致，包括这项未提交的更改。我们在 ChatGPT 应用（26.1218.51550）的两种模式中使用了该项目的单独副本。在搭配 Astra Medium 的 Codex 工作区中，Uncommitted 将先前的编辑与重新设计一同显示出来。我们取消了 Edit message 而未重新发送。在搭配 6.2 Sol Medium 的 ChatGPT 模式中，我们没有要求模型撤销该编辑。我们在两种模式中均未验证文件恢复。\n\n在另一项任务中，T3 Code 与 ChatGPT 应用的 Codex 工作区都安装了同一个包，并在未要求我们批准任何步骤的情况下通过了全部三项测试。T3 使用了 Full access。Codex 使用了 Approve for me 并在遇到网络错误后重试。两者生成了完全一致的包文件和锁文件。在 ChatGPT 模式中，安装因网络查询失败而中止，文件夹保持不变，尽管回复中报告了三项测试通过。Claude Desktop 的 Code 标签页在两项任务开始前均触及了账号的每周限额。我们未对这些检查评分或计时。\n\n在工具检查中，我们使用了 T3 Code 0.1.16 的本地服务器、Claude Code 2.1.358 和 Codex CLI 0.180.0。脚本化回复要求两个客户端调用同一个真实的只读 MCP 工具，两者均返回了 $37.52。在单独的 OpenCode 1.19.6 会话中，两个实时模型共用了同一个 OpenCode 注册配置。我们没有在正在运行的对话中切换智能体。\n\n针对已保存的编辑测试，我们在 Ubuntu 上的 Chromium 中使用了 T3 Code 0.1.18，并检查了十个 npm 项目中的全部 74 个文件。我们在未使用 AI 智能体的情况下手动编辑了 package.json。\n\n对于单独的 ChatGPT 示例，我们使用了未登录的浏览器和一个示例 Git 项目。我们将回答粘贴到 greeting.js 中并检查了 diff。只有该文件发生了更改。无论是有名称的问候还是空的问候，在重启前后都能正常工作。我们没有在 T3 Code、Claude Code 或 Codex 中运行此次编辑。这些工具的操作说明来自链接中的指南。"
+      "h": "4a08bba5c6de",
+      "t": "\n\n我们在速度测试中使用了免费的 Conductor 账号。12 月 27 日，我们还在全新配置文件中测试了 T3 Code 的历史记录导入。导入的 Codex 聊天记住了切换前的一个暗号词。我们没有测试来自 Conductor 的 Claude Code 聊天，也没有测试整个工作区的迁移。12 月 29 日，我们在 T3 Code 0.1.18 中搭配 OpenCode 2.7.0 和 Pi 1.12.0 检查了文件撤销和权限规则。\n\n在撤销测试中，我们使用了打包版 T3 Code 0.1.16 服务器及其在 Chromium 中的界面，搭配 GPT-6.3 Astra Medium。我们在首个检查点前向 worktree 中写入了“Free delivery by Friday”。智能体重设卡片样式后，恢复文件与全部五个原始文件逐字节一致，包括这项未提交的更改。我们在 ChatGPT 应用（26.1218.51550）的两种模式中使用了该项目的单独副本。在搭配 Astra Medium 的 Codex 工作区中，Uncommitted 将先前的编辑与重新设计一同显示出来。我们取消了 Edit message 而未重新发送。在搭配 6.2 Sol Medium 的 ChatGPT 模式中，我们没有要求模型撤销该编辑。我们在两种模式中均未验证文件恢复。\n\n在另一项任务中，T3 Code 与 ChatGPT 应用的 Codex 工作区都安装了同一个包，并在未要求我们批准任何步骤的情况下通过了全部三项测试。T3 使用了 Full access。Codex 使用了 Approve for me 并在遇到网络错误后重试。两者生成了完全一致的包文件和锁文件。在 ChatGPT 模式中，安装因网络查询失败而中止，文件夹保持不变，尽管回复中报告了三项测试通过。Claude Desktop 的 Code 标签页在两项任务开始前均触及了账号的每周限额。我们未对这些检查评分或计时。\n\n在工具检查中，我们使用了 T3 Code 0.1.16 的本地服务器、Claude Code 2.1.358 和 Codex CLI 0.180.0。脚本化回复要求两个客户端调用同一个真实的只读 MCP 工具，两者均返回了 $37.52。在单独的 OpenCode 1.19.6 会话中，两个实时模型共用了同一个 OpenCode 注册配置。我们没有在正在运行的对话中切换智能体。\n\n针对已保存的编辑测试，我们在 Ubuntu 24.04 上的 Chromium 中使用了 T3 Code 0.1.18，并检查了十个已发布 npm 项目中的全部 74 个文件。我们在未使用 AI 智能体的情况下手动在每个 package.json 描述的开头添加了“Example ”，每个项目都只保留了这一处编辑。\n\n对于单独的 ChatGPT 示例，我们使用了未登录的浏览器和一个示例 Git 项目。我们将回答粘贴到 greeting.js 中并检查了 diff。只有该文件发生了更改。无论是有名称的问候还是空的问候，在重启前后都能正常工作。我们没有在 T3 Code、Claude Code 或 Codex 中运行此次编辑。这些工具的操作说明来自链接中的指南。"
     },
     "rev:t3:story:copies.credit[4]": {
       "h": "d03502c43d74",

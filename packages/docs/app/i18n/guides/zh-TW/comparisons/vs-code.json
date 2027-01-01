@@ -141,8 +141,8 @@
       "t": "**您也可以修改應用程式本身。**模組能做到比擴充功能更多的事。例如，有個模組會把已開啟的檔案移到可搜尋的側邊欄。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "da67e840fbf0",
-      "t": "**我們的自訂快捷鍵在重新啟動後依然有效。** 在自架的 code-server 中，複製過來的 VS Code 設定也保留了淺色主題、相對行號和自動換行。"
+      "h": "c82533d7cc49",
+      "t": "**您的 VS Code 設定與快捷鍵會保留下來。**自架的 code-server 在重新啟動後仍會保留複製過來的設定與自訂快捷鍵（未在 Agent-Native 中驗證）。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "來自 Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "ade878de0c9a",
-      "t": "**我們的設定和一個快捷鍵在自架的 code-server 中生效了。** Python 和 Jupyter 可在 Open VSX 中找到。"
+      "h": "da73f32e977a",
+      "t": "**複製的 VS Code 設定與快捷鍵會在自架的 code-server 中沿用。**Python 和 Jupyter 可在 Open VSX 中找到。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -525,8 +525,8 @@
       "t": "不會一併帶過來"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "df41307b49da",
-      "t": "Zed 匯入了字型、字級、定位字元寬度、自動儲存設定和終端機字級。**自訂快捷鍵需要重新設定。**VS Code 擴充功能無法移轉。"
+      "h": "57806ee23670",
+      "t": "Zed 會匯入字型、定位字元寬度與自動儲存等基本設定。**自訂快捷鍵需要重新設定。**VS Code 擴充功能無法移轉。"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -595,18 +595,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "速度評分方式"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "取代 390,000 個項目"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "排序 1,560,000 行"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "一次變更 10,000 個項目"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",
@@ -709,12 +697,12 @@
       "t": "**Zed 不依賴 VS Code 的程式碼，也能涵蓋 VS Code 的大部分功能。** 你會少了 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中工作的能力，筆記本功能也有限。\n\n相較之下，它更擅長一次編輯多個檔案。**VS Code (OSS) 採用 VS Code 的開放原始碼核心。**\n\n即時協作、開發容器和快捷鍵都需要多做一些設定。**Cursor 涵蓋了大部分相同項目。** 即時協作、連接埠轉送和在瀏覽器中工作僅能部分支援，而且它的程式碼是閉源的。"
     },
     "cmp:vs-code:takeaway": {
-      "h": "641daa1c8eb8",
-      "t": "如果 VS Code 開始讓你覺得慢或擁擠，**先看看 Zed**。使用者稱讚它的速度與 Vim 模式，而且它仍具備主要功能。如果你喜歡 VS Code 又想要一個可以自行打開修改的版本，**選擇 VS Code (OSS)**。在我們的大檔案測試中，它的耗時大約是 VS Code 的 1.3 到 2 倍。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果想讓 Tab 跨檔案建議下一處修改，可以試試 **Cursor**。切換前先確認常用模型的費用。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
+      "h": "f0fe8f2a3e22",
+      "t": "如果 VS Code 開始讓你覺得慢或擁擠，**先看看 Zed**。使用者稱讚它的速度與 Vim 模式，而且它仍具備主要功能。如果你喜歡 VS Code 又想要一個可以自行打開修改的版本，**選擇 VS Code (OSS)**，不過在處理非常大的檔案時，它明顯比 VS Code 慢。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果想讓 Tab 跨檔案建議下一處修改，可以試試 **Cursor**。切換前先確認常用模型的費用。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
     },
     "cmp:vs-code:method": {
-      "h": "da3cdcca12ce",
-      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
+      "h": "c87b352791cf",
+      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令在 Cursor 3.36.4 中對兩個檔案進行了兩次比較，也在未登入狀態下直接於 Mac 上的 Cursor 3.36.4 開啟 10 個 npm 專案資料夾，檢查在全部 74 個檔案中對 package.json 進行單字編輯的情況。在登出 Cursor 的狀態下，一個工作階段要求登入才能搜尋，另一個工作階段搜尋 Python 沒有傳回任何結果，但透過 ID 安裝 Python、Jupyter、Vim、Cline 與 httpYac 都成功了，而 Live Share 與 Microsoft 的 C/C++ 工具則無法使用。在 VS Code 中，我們驗證了 Codex 透過本機 Ollama 模型與自訂模型目錄，無需登入即可編輯檔案並執行指令。針對 Zed 的設定匯入，我們檢查了字型、字級、定位字元寬度、自動儲存與終端機字級。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -761,8 +749,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "f66b9f1988bd",
-      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。在一個未登入的 Cursor 工作階段中，系統要求我們登入才能搜尋。另一個工作階段則在搜尋 Python 時沒有傳回任何結果。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
+      "h": "e8fb3c9573eb",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 與 Cursor 都使用 Open VSX，Zed 則有自己的市集。在 Cursor 登出狀態下搜尋擴充功能可能會失敗或要求登入，但您仍可透過 ID 安裝 Open VSX 擴充功能（其中沒有 Live Share 與 Microsoft 的 C/C++ 工具）。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -773,12 +761,12 @@
       "t": "您可以修改 VS Code、VS Code (OSS)、Zed 和 Cursor 的快速鍵。如果您自行架設 code-server，瀏覽器可能會攔截部分快速鍵。在 Chrome 中將它安裝為網頁應用程式即可恢復這些快速鍵。"
     },
     "cmp:vs-code:row:models.note": {
-      "h": "4f319bd2cc09",
-      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 3.36.4 要求我們升級至付費方案以使用更多模型。在新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
+      "h": "7d43c0bb2f84",
+      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 的免費方案僅限使用其自有模型；在新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "dc1e270c8089",
-      "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。在 VS Code 中，在我們設定了本機 Ollama 模型與自訂模型目錄後，Codex 無需登入即可編輯檔案並執行指令。Open VSX 上有這兩款擴充功能。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
+      "h": "06150becbaa7",
+      "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。在 VS Code 中，Codex 也能透過 Ollama 與自訂模型目錄在本機無需登入執行。Open VSX 上有這兩款擴充功能。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

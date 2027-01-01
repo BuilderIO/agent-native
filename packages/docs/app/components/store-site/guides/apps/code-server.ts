@@ -26,7 +26,7 @@ export const codeServer: AppGuide = {
     intro:
       "**VS Code (OSS)** opens your existing projects in Agent-Native. Check Open VSX before switching, since some Microsoft extensions are missing.",
     good: [
-      "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
+      "**Your VS Code settings and shortcuts carry over.** Self-hosted code-server keeps copied settings and custom shortcuts across restarts (not verified inside Agent-Native).",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
       "**You can change the editor itself.** Coder, which makes code-server, publishes its source, so you can adapt it and host your own copy.",
     ],
@@ -119,7 +119,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**Alt+Shift+U turned the selected text into capitals.** We copied a custom shortcut into self-hosted code-server 4.150.0 on a Mac. It worked again after we restarted the server and opened the editor in a fresh Chrome profile. The browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
+            "**Copied VS Code settings and custom shortcuts carry over in self-hosted code-server and survive restarts.** In a browser tab, though, Chrome or Safari can still intercept shortcuts and close a tab when you meant to close a file.",
           ],
         },
         {
@@ -329,14 +329,14 @@ export const codeServer: AppGuide = {
               text: "Copied settings worked",
               source: "https://coder.com/docs/code-server/FAQ",
             },
-            "**Our settings and one shortcut worked in self-hosted code-server.** Self-hosted browser tabs can intercept some shortcuts.",
+            "**Copied VS Code settings and shortcuts carry over in self-hosted code-server.** Browser tabs can still intercept some shortcuts.",
           ],
         },
         {
           app: "VS Code extensions",
           cells: [
-            { status: "partial", text: "36 of 50 listed" },
-            "Of the 50 most installed VS Code extensions, Open VSX listed 36, including GitLens, Prettier and ESLint. **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft’s C# and C++ tools were missing.**",
+            { status: "partial", text: "Most popular listed" },
+            "Open VSX lists most popular extensions, including GitLens, Prettier and ESLint, but **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft’s C# and C++ tools are missing.**",
           ],
         },
       ],
@@ -355,7 +355,7 @@ export const codeServer: AppGuide = {
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.",
   method: [
     [
-      "We checked the features of the version you install here. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version you install here.",
+      "We checked the features of the version you install here, and checked Open VSX for the 50 most installed VS Code extensions (36 were listed). We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server (and in a fresh Chrome profile), we checked the light theme, relative line numbers and word wrap, then used Alt+Shift+U to uppercase selected text and checked the saved file. We didn’t try this move in the version you install here.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",

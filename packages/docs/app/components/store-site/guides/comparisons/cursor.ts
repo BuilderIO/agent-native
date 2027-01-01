@@ -166,7 +166,7 @@ export const cursor: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. One signed-out Cursor session asked us to sign in to search. Another returned no results for Python. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
+        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. Signed-out extension search in Cursor can fail or ask you to sign in, though you can still install Open VSX extensions by ID (Live Share and Microsoft’s C/C++ tools aren’t there).",
         sources: [
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://coder.com/docs/code-server/FAQ",
@@ -200,7 +200,7 @@ export const cursor: GuideData = {
         name: "Choice of AI models",
         values: ["partial", "verified", "verified"],
         tested: [0],
-        note: "Cursor 3.36.4 asked us to upgrade to a paid plan for more models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
+        note: "Cursor’s free plan limits you to its own models; on new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
         sources: [
           "https://docs.grok.com/build/agents-window/models-and-pricing",
           "https://docs.twinny.dev/providers/hosted-apis/",
@@ -399,7 +399,7 @@ export const cursor: GuideData = {
         name: "Works in a browser",
         tested: [0],
         values: ["partial", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website asked us to upgrade to use cloud agents on a free account. The Cursor and Zed editors are desktop apps.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s cloud agents in the browser require a paid plan. The Cursor and Zed editors are desktop apps.",
         sources: [
           "https://docs.grok.com/build/agents-window/cloud-agent",
           "https://github.com/coder/code-server",
@@ -519,7 +519,7 @@ export const cursor: GuideData = {
     ],
     [
       "Will my VS Code extensions work?",
-      "Cursor and VS Code (OSS) both use Open VSX. We found 36 of the 50 most installed VS Code extensions listed there. VS Code extensions don’t run in Zed, which has its own smaller catalog, though debugging, Vim mode and live sharing are built in.",
+      "Cursor and VS Code (OSS) both use Open VSX, which covers most popular VS Code extensions but lacks Pylance, Live Share and Microsoft’s C# and C++ tools. VS Code extensions don’t run in Zed, which has its own smaller catalog, though debugging, Vim mode and live sharing are built in.",
       "Zed’s extensions",
       "https://zed.dev/docs/extensions",
     ],
@@ -531,7 +531,7 @@ export const cursor: GuideData = {
     ],
     [
       "Will your Cursor setup come with you?",
-      "**Microsoft’s VS Code imported our settings and both custom shortcuts**, but it skipped Cursor’s Remote Containers extension. VS Code (OSS) uses the Open VSX catalog. Zed has a Cursor keymap but can’t run VS Code extensions.",
+      "**Microsoft’s VS Code imports your Cursor profile settings and custom shortcuts**, though it skips Cursor’s Remote Containers extension. VS Code (OSS) uses the Open VSX catalog. Zed has a Cursor keymap but can’t run VS Code extensions.",
       "How extensions work in Cursor",
       "https://docs.grok.com/build/agents-window/help/customization/extensions",
     ],
@@ -539,5 +539,5 @@ export const cursor: GuideData = {
   takeaway:
     "If Cursor’s bill keeps growing, or you mostly use Claude Code or Codex anyway, **try Zed first**. You keep the agents and get a free, open-source editor around them. For a familiar layout, **try VS Code (OSS)** and check your extensions before you switch. If you’d miss Tab every few minutes, **stay with Cursor**.\n\n**Mostly want the agent?** You may not need another editor. OpenCode is a free, open-source coding agent that runs as a desktop app or in your terminal, and it works with models from many companies.\n\nYou don’t have to choose on day one. All of these can open the same project, so **try one for a week** before you cancel anything.",
   method:
-    "We timed three large-file edits while signed out. Separately, we tried one coding task on Cursor’s free plan while signed in. The result passed all four tests. We didn’t run the same task in every editor, so it doesn’t count toward speed. On a Mac, we also moved a test profile from Cursor 3.36.4 to Microsoft’s VS Code 1.151.1 while signed out of both. For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command. Cursor’s cloud agents count for half a point because they need a higher-priced plan.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS).\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
+    "We timed three large-file edits while signed out. Separately, we tried one coding task on Cursor’s free plan while signed in. The result passed all four tests. We didn’t run the same task in every editor, so it doesn’t count toward speed. On a Mac, we also moved a test profile from Cursor 3.36.4 to Microsoft’s VS Code 1.151.1 while signed out of both (theme, settings and both custom shortcuts carried over, while Remote Containers didn’t). For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command. While signed out of Cursor, one session asked to sign in to search extensions and another returned no results for Python, while installing Python, Jupyter, Vim, Cline and httpYac by ID succeeded and Live Share and Microsoft’s C/C++ tools were unavailable. On a free account, Cursor’s website asked to upgrade for cloud agents and Cursor 3.36.4 asked to upgrade for more models. Cursor’s cloud agents count for half a point because they need a higher-priced plan.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS) and found 36 of the 50 most installed VS Code extensions listed there.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
 };
