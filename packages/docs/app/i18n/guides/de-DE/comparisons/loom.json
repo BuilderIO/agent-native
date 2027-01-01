@@ -5,8 +5,8 @@
       "t": "Der kostenlose Tarif von Loom endet bei 25 Videos, und ohne Bezahlung können Sie keines davon kürzen. Kann ein **kostenloser Recorder** übernehmen?"
     },
     "alt:loom:quickTake": {
-      "h": "f991b3f00218",
-      "t": "Probieren Sie **Cap** aus, um auf Ihrem eigenen Computer aufzunehmen und zu bearbeiten. Der Desktop-Download ist für den persönlichen Gebrauch kostenlos, für die Arbeit benötigen Sie jedoch eine kostenpflichtige Lizenz.\nProbieren Sie **Agent-Native Clips** für kostenloses Kürzen und Freigabelinks bei der Arbeit aus. Die App ist in der Beta, und Sie verbinden den Speicher selbst.\nBleiben Sie bei **Loom**, wenn Sie auf einem Smartphone aufnehmen oder möchten, dass Ihre Videos für Sie gespeichert werden."
+      "h": "566aa6fb59bc",
+      "t": "Probieren Sie **Cap** aus, um auf Ihrem eigenen Computer aufzunehmen und zu bearbeiten. Der Desktop-Download ist für den persönlichen Gebrauch kostenlos, für die gewerbliche Nutzung brauchen Sie jedoch eine kostenpflichtige Lizenz.\nProbieren Sie **Agent-Native Clips** für kostenloses Kürzen und Freigabelinks bei der Arbeit aus. Sie ist in der Beta, und Sie verbinden den Speicher.\nBleiben Sie bei **Loom**, wenn Sie auf einem Telefon aufnehmen oder Ihre Videos für Sie gespeichert haben möchten."
     },
     "alt:loom:overview": {
       "h": "9f23ff1ebd0a",
@@ -105,8 +105,8 @@
       "t": "**Sie können Loom-Videos und Ihren eigenen Speicher verwenden.** Mit Cap Pro können Sie Loom-Videos importieren und Aufnahmen in selbst gemietetem Speicher oder in Google Drive ablegen. Sie können Cap auch auf Ihrem eigenen Server betreiben."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "ee64ce31bd15",
-      "t": "**Der Desktop-Download von Cap kostet Geld für die Arbeit.** Sogar eine Demo für Ihr Team zählt dazu. Die kommerzielle Lizenz gilt nicht, wenn Sie die App aus dem Quellcode bauen."
+      "h": "86aff548f113",
+      "t": "**Der Desktop-Download von Cap kostet Geld für die gewerbliche Nutzung.** Auch eine Nachricht an Ihre Teamkollegen bei der Arbeit zählt dazu. Die kommerzielle Lizenz gilt nicht, wenn Sie die App aus dem Quellcode bauen."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -117,12 +117,12 @@
       "t": "**Zum Teilen brauchen Sie ein Konto.** Um einen teilbaren Link zu erstellen, müssen Sie sich anmelden. Ein Studio-Projekt bleibt auf Ihrem Computer, bis Sie es teilen möchten."
     },
     "alt:loom:app:cap.rev.qa[0].q": {
-      "h": "5eee4429b1cf",
-      "t": "Kann ich Cap im kostenlosen Tarif für Aufnahmen bei der Arbeit verwenden?"
+      "h": "f68e55750bdc",
+      "t": "Kann ich eine Demo für mein Unternehmen kostenlos mit Cap aufnehmen?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "37d7bb8eb486",
-      "t": "**Nur wenn Sie die App selbst bauen.** Für die von Cap vertriebene Desktop-App benötigen Sie eine Desktop License oder Cap Pro für Aufnahmen bei der Arbeit. Das umfasst auch Nachrichten an Teammitglieder und Demos des Produkts Ihres Arbeitgebers."
+      "h": "bc745d8a88fa",
+      "t": "**Nur wenn Sie die App selbst bauen.** Für die Desktop-App, die Cap vertreibt, brauchen Sie eine Desktop License oder Cap Pro für gewerbliche Aufnahmen. Dazu zählen auch Nachrichten an Teammitglieder und Demos des Produkts Ihres Arbeitgebers."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -309,8 +309,8 @@
       "t": "für die Erstellung von Lektionen und Tutorials"
     },
     "cmp:loom:takeaway": {
-      "h": "df8d9df54638",
-      "t": "**Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten.** Für die Arbeit erfordert die von Cap heruntergeladene Desktop-App eine kostenpflichtige Lizenz oder Cap Pro. Sie können sie auch aus dem Quellcode bauen.\n\n**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder fürs Schneiden nichts bezahlen möchten.** Clips ist noch in der Beta-Phase, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen** oder möchten, dass Loom sich um Ihre Videos kümmert."
+      "h": "a4412c10bd30",
+      "t": "**Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten.** Für die gewerbliche Nutzung erfordert die Desktop-App, die Sie von Cap herunterladen, eine Desktop License oder Cap Pro. Sie können sie auch aus dem Quellcode bauen.\n\n**Probieren Sie Agent-Native Clips aus, wenn Sie Looms Limit von 25 Videos erreicht haben oder nicht fürs Kürzen bezahlen möchten.** Sie ist noch in der Beta, und Sie verbinden den Speicher selbst.\n\n**Bleiben Sie bei Loom, wenn Sie auf Ihrem Telefon aufnehmen** oder möchten, dass Loom sich um Ihre Videos kümmert."
     },
     "cmp:loom:method": {
       "h": "74d7c683813f",

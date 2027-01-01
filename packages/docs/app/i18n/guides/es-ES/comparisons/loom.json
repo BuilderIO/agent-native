@@ -5,8 +5,8 @@
       "t": "El plan gratuito de Loom se detiene en 25 vídeos y no puedes recortar ninguno sin pagar. ¿Puede un **grabador gratuito** tomar el relevo?"
     },
     "alt:loom:quickTake": {
-      "h": "f991b3f00218",
-      "t": "Prueba **Cap** para grabar y editar en tu propio ordenador. La descarga para escritorio es gratuita para uso personal, pero necesitarás una licencia de pago para trabajar.\nPrueba **Agent-Native Clips** para recortar gratis y compartir enlaces en el trabajo. Está en beta y tú conectas el almacenamiento.\nQuédate con **Loom** si grabas en un teléfono o quieres que guarden tus vídeos por ti."
+      "h": "566aa6fb59bc",
+      "t": "Prueba **Cap** para grabar y editar en tu propio ordenador. La descarga para escritorio es gratuita para uso personal, pero el uso comercial necesita una licencia de pago.\nPrueba **Agent-Native Clips** para recortar gratis y compartir enlaces en el trabajo. Está en beta, y tú conectas el almacenamiento.\nQuédate con **Loom** si grabas en un teléfono o quieres que guarden tus vídeos por ti."
     },
     "alt:loom:overview": {
       "h": "9f23ff1ebd0a",
@@ -105,8 +105,8 @@
       "t": "**Puedes importar vídeos de Loom y usar tu propio almacenamiento.** Con Cap Pro puedes importar vídeos de Loom y guardar las grabaciones en un almacenamiento que alquiles tú o en Google Drive. También puedes ejecutar Cap en tu propio servidor."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "ee64ce31bd15",
-      "t": "**La descarga de escritorio de Cap cuesta dinero para el trabajo.** Incluso una demo para tu equipo cuenta. La licencia comercial no se aplica si compilas la app desde el código fuente."
+      "h": "86aff548f113",
+      "t": "**La descarga de escritorio de Cap cuesta dinero para uso comercial.** Incluso un mensaje a tus compañeros de trabajo cuenta. La licencia comercial no se aplica si compilas la app desde el código fuente."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -117,12 +117,12 @@
       "t": "**Para compartir hace falta una cuenta.** Para crear un enlace compartible tienes que iniciar sesión. El proyecto de Studio permanece en tu ordenador hasta que decides compartirlo."
     },
     "alt:loom:app:cap.rev.qa[0].q": {
-      "h": "5eee4429b1cf",
-      "t": "¿Puedo usar Cap para grabar vídeos del trabajo con el plan gratuito?"
+      "h": "f68e55750bdc",
+      "t": "¿Puedo grabar una demo para mi empresa con Cap gratis?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "37d7bb8eb486",
-      "t": "**Solo si compilas la app tú mismo.** Para la app de escritorio que distribuye Cap, necesitas una Desktop License o Cap Pro para grabar por trabajo. Eso incluye mensajes a compañeros de equipo y demos del producto de tu empresa."
+      "h": "bc745d8a88fa",
+      "t": "**Solo si compilas la app tú mismo.** Para la app de escritorio que distribuye Cap, necesitas una Desktop License o Cap Pro para grabaciones comerciales. Eso incluye mensajes a compañeros de equipo y demos del producto de tu empleador."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -309,8 +309,8 @@
       "t": "para crear lecciones y tutoriales"
     },
     "cmp:loom:takeaway": {
-      "h": "df8d9df54638",
-      "t": "**Pruebe Cap si quiere grabar y editar en su propio ordenador.** Para trabajar, la app de escritorio que descarga desde Cap requiere una licencia de pago o Cap Pro. También puede compilarla desde el código fuente.\n\n**Pruebe Agent-Native Clips si ha alcanzado el límite de 25 vídeos de Loom o no quiere pagar para recortarlos.** Sigue en fase beta y tendrá que conectar usted mismo el almacenamiento.\n\n**Quédese con Loom si graba con el móvil** o quiere que Loom se ocupe de sus vídeos."
+      "h": "a4412c10bd30",
+      "t": "**Pruebe Cap si quiere grabar y editar en su propio ordenador.** Para uso comercial, la app de escritorio que descarga desde Cap requiere una Desktop License o Cap Pro. También puede compilarla desde el código fuente.\n\n**Pruebe Agent-Native Clips si ha alcanzado el límite de 25 vídeos de Loom o no quiere pagar para recortar.** Sigue en beta, y usted conecta el almacenamiento.\n\n**Quédese con Loom si graba en su teléfono** o quiere que Loom se ocupe de sus vídeos."
     },
     "cmp:loom:method": {
       "h": "74d7c683813f",

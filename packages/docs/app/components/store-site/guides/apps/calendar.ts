@@ -19,7 +19,7 @@ export const calendar: AppGuide = {
       "**Agent-Native Calendar** helps you find openings across several Google calendars under one account. It’s still in alpha, so try it with a spare Google account that has nothing important in it. Keep Google Calendar on your phone for alerts.",
     good: [
       "**See overlapping commitments** without moving your events out of Google Calendar. You can view connected accounts and teammates’ calendars together, set working locations and switch between day, week and month. You can search for openings across several calendars under one account.",
-      "**Check several calendars for free** before offering a booking. Google charges for that. Agent-Native Calendar also offers single-use links and Zoom or Google Meet links, though we haven’t booked through those. Ask its agent to add your own booking questions.",
+      "**Check several calendars for free** before offering a booking. On Google, a booking page can only do that on certain paid plans. Agent-Native Calendar also offers single-use links and Zoom or Google Meet links, though we haven’t booked through those. Ask its agent to add your own booking questions.",
       "**Keyboard shortcuts** make it easy to move around. Press D, W or M for day, week or month, J or K to step through dates, P to show teammates’ calendars and / or ⌘K to search.",
     ],
     bad: [

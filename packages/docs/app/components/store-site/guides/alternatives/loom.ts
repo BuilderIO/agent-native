@@ -5,7 +5,7 @@ export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
   lead: "Loom’s free plan stops at 25 videos, and you can’t trim any of them without paying. Can a **free recorder** take over?",
   quickTake:
-    "Try **Cap** to record and edit on your own computer. The desktop download is free for personal use, but you’ll need a paid license for work.\nTry **Agent-Native Clips** for free trimming and share links at work. It’s in beta, and you connect the storage.\nStay with **Loom** if you record on a phone or want your videos stored for you.",
+    "Try **Cap** to record and edit on your own computer. The desktop download is free for personal use, but commercial use needs a paid license.\nTry **Agent-Native Clips** for free trimming and share links at work. It’s in beta, and you connect the storage.\nStay with **Loom** if you record on a phone or want your videos stored for you.",
   overview:
     "Cap has the fuller editor, and a recording can stay on your computer until you’re happy with it. Agent-Native Clips works more like Loom, with a page for each video where people can comment. **Neither replaces Loom on a phone.**",
   original: {
@@ -82,14 +82,14 @@ export const loomAlternatives: AlternativesGuide = {
           "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server.",
         ],
         bad: [
-          "**Cap’s desktop download costs money for work.** Even a demo for your team counts. The commercial license doesn’t apply if you build the app from source.",
+          "**Cap’s desktop download costs money for commercial use.** Even a message to your teammates at work counts. The commercial license doesn’t apply if you build the app from source.",
           "**Cloud sharing has free limits.** Free share links stop at 25 a month and five minutes each. Passwords, viewer analytics and automatic titles, summaries and chapters need Cap Pro.",
           "**Sharing needs an account.** Making a shareable link requires signing in. A Studio project stays on your computer until you choose to share it.",
         ],
         questions: [
           {
-            q: "Can I use Cap for work recordings on the free plan?",
-            a: "**Only if you build the app yourself.** For the desktop app Cap distributes, you need a Desktop License or Cap Pro to record for work. That includes messages to teammates and demos of your employer’s product.",
+            q: "Can I record a demo for my company with Cap for free?",
+            a: "**Only if you build the app yourself.** For the desktop app Cap distributes, you need a Desktop License or Cap Pro for commercial recordings. That includes messages to teammates and demos of your employer’s product.",
             sources: [
               [
                 "Cap’s commercial license page",
