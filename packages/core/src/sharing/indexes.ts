@@ -1,8 +1,18 @@
 // guard:allow-unreleased-schema — indexes framework and app share tables discovered at release time; runs last in release-migrations.ts, not owned by one store
 import { createHash } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureIndexExists } from "../db/ddl-guard.js";
+import {
+  DEFAULT_DB_SCHEMA,
+  isDedicatedAppDbSchema,
+  isValidDbSchemaName,
+  quoteQualifiedTable,
+} from "../db/schema-name.js";
+import { SCHEMA_SNAPSHOT } from "../db/schema-snapshot.generated.js";
+
+const CORE_PUBLIC_TABLES: ReadonlySet<string> = new Set(SCHEMA_SNAPSHOT.tables);
 
 /**
  * Release-time indexes for the sharing access filters.
@@ -49,7 +59,12 @@ function indexName(table: string, suffix: string): string {
   return `${table.slice(0, POSTGRES_IDENTIFIER_MAX_BYTES - tail.length)}${tail}`;
 }
 
-function indexSpec(table: string, suffix: string, columns: string): IndexSpec {
+function indexSpec(
+  table: string,
+  suffix: string,
+  columns: string,
+  schema: string = DEFAULT_DB_SCHEMA,
+): IndexSpec {
   if (!PLAIN_IDENTIFIER.test(table)) {
     throw new Error(
       `sharing indexes: table "${table}" is not a plain identifier; rename it`,
@@ -61,27 +76,39 @@ function indexSpec(table: string, suffix: string, columns: string): IndexSpec {
       `sharing indexes: "${name}" exceeds ${POSTGRES_IDENTIFIER_MAX_BYTES} bytes`,
     );
   }
+  const targetTable =
+    schema !== DEFAULT_DB_SCHEMA
+      ? quoteQualifiedTable(schema, table)
+      : quoteIdentifier(table);
+  // raw-sql-ok: schema, table, and index name are validated identifiers
   return {
     name,
-    sql: `CREATE INDEX IF NOT EXISTS "${name}" ON ${quoteIdentifier(table)} (${columns})`,
+    sql: `CREATE INDEX IF NOT EXISTS "${name}" ON ${targetTable} (${columns})`,
   };
 }
 
-function specsFor(table: string, columns: ReadonlySet<string>): IndexSpec[] {
+function specsFor(
+  table: string,
+  columns: ReadonlySet<string>,
+  schema: string = DEFAULT_DB_SCHEMA,
+): IndexSpec[] {
   const specs: IndexSpec[] = [];
   if (OWNABLE_COLUMNS.every((column) => columns.has(column))) {
-    specs.push(indexSpec(table, "owner_lower_idx", "lower(owner_email)"));
+    specs.push(
+      indexSpec(table, "owner_lower_idx", "lower(owner_email)", schema),
+    );
   }
   if (SHARE_COLUMNS.every((column) => columns.has(column))) {
     // principal_type leads the principal indexes because both access branches
     // filter on it first; a leading principal_id would never match them.
     specs.push(
-      indexSpec(table, "resource_idx", "resource_id"),
-      indexSpec(table, "principal_idx", "principal_type, principal_id"),
+      indexSpec(table, "resource_idx", "resource_id", schema),
+      indexSpec(table, "principal_idx", "principal_type, principal_id", schema),
       indexSpec(
         table,
         "principal_lower_idx",
         "principal_type, lower(principal_id)",
+        schema,
       ),
     );
   }
@@ -95,32 +122,59 @@ export async function ensureSharingAccessIndexes(
   const client = options.injectedClient ?? getDbExec();
   // Base tables only: a view can carry the same columns, and CREATE INDEX on a
   // view fails the whole release.
-  const { rows } = await client.execute(
-    `SELECT columns.table_name, columns.column_name
+  const activeSchema = getAppConfig().database.schema;
+  const targetSchemas = isDedicatedAppDbSchema(activeSchema)
+    ? [DEFAULT_DB_SCHEMA, activeSchema]
+    : [DEFAULT_DB_SCHEMA];
+  const placeholders = targetSchemas.map(() => "?").join(", ");
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
+  const { rows } = await client.execute({
+    sql: `SELECT columns.table_schema, columns.table_name, columns.column_name
        FROM information_schema.columns AS columns
        JOIN information_schema.tables AS tables
          ON tables.table_schema = columns.table_schema
         AND tables.table_name = columns.table_name
-      WHERE columns.table_schema = 'public'
+      WHERE columns.table_schema IN (${placeholders})
         AND tables.table_type = 'BASE TABLE'
         AND columns.column_name IN ('owner_email', 'org_id', 'visibility', 'resource_id', 'principal_type', 'principal_id')`,
-  );
-  const columnsByTable = new Map<string, Set<string>>();
+    args: targetSchemas,
+  });
+  const columnsByTable = new Map<
+    string,
+    { schema: string; table: string; columns: Set<string> }
+  >();
   for (const row of rows) {
+    const schema = row.table_schema
+      ? String(row.table_schema)
+      : DEFAULT_DB_SCHEMA;
+    if (!isValidDbSchemaName(schema)) continue;
     const table = String(row.table_name);
-    const columns = columnsByTable.get(table) ?? new Set<string>();
-    columns.add(String(row.column_name));
-    columnsByTable.set(table, columns);
+    if (
+      isDedicatedAppDbSchema(activeSchema) &&
+      schema === DEFAULT_DB_SCHEMA &&
+      !CORE_PUBLIC_TABLES.has(table)
+    ) {
+      continue;
+    }
+    const key = `${schema}.${table}`;
+    const entry = columnsByTable.get(key) ?? {
+      schema,
+      table,
+      columns: new Set<string>(),
+    };
+    entry.columns.add(String(row.column_name));
+    columnsByTable.set(key, entry);
   }
 
   let created = 0;
-  for (const [table, columns] of columnsByTable) {
-    for (const spec of specsFor(table, columns)) {
+  for (const { schema, table, columns } of columnsByTable.values()) {
+    for (const spec of specsFor(table, columns, schema)) {
       if (
         await ensureIndexExists(spec.name, spec.sql, {
           lockTimeout: INDEX_LOCK_TIMEOUT,
           timeoutMs: INDEX_BUILD_TIMEOUT_MS,
           injectedClient: client,
+          schema,
         })
       ) {
         created++;

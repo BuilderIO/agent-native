@@ -254,4 +254,17 @@ describe("createDrizzleConfig PGlite dev-server guard", () => {
     const { createDrizzleConfig } = await import("./drizzle-config.js");
     expect(() => createDrizzleConfig()).not.toThrow();
   });
+
+  it("sets schemaFilter and per-schema migrations table when schemaName is provided", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://db.example/app");
+    const { createDrizzleConfig } = await import("./drizzle-config.js");
+    expect(createDrizzleConfig({ schemaName: "app_forms" })).toMatchObject({
+      schemaFilter: ["app_forms"],
+      migrations: {
+        schema: "app_forms",
+        table: "__drizzle_migrations",
+      },
+    });
+    expect(() => createDrizzleConfig({ schemaName: "pg_catalog" })).toThrow();
+  });
 });

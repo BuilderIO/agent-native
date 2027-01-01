@@ -95,7 +95,9 @@ describe("ddl-guard", () => {
       expect(await pgIndexExists("nope_idx", client)).toBe(false);
 
       expect(calls).toHaveLength(2);
-      expect(calls.filter((c) => /information_schema/.test(c))).toHaveLength(1);
+      expect(
+        calls.filter((c) => /information_schema\.columns/.test(c)),
+      ).toHaveLength(1);
       expect(calls.filter((c) => /pg_indexes/.test(c))).toHaveLength(1);
     });
 
@@ -1087,9 +1089,15 @@ describe("ensureTableExists foreign table guard", () => {
       execute: async (stmt: string | { sql: string; args?: unknown[] }) => {
         const sql = typeof stmt === "string" ? stmt : stmt.sql;
         calls.push(sql);
-        if (/SELECT table_name, column_name/.test(sql)) {
+        if (/SELECT table_schema, table_name, column_name/.test(sql)) {
           return {
-            rows: [{ table_name: "email_log", column_name: "id" }],
+            rows: [
+              {
+                table_schema: "public",
+                table_name: "email_log",
+                column_name: "id",
+              },
+            ],
             rowsAffected: 0,
           };
         }
@@ -1104,5 +1112,66 @@ describe("ensureTableExists foreign table guard", () => {
     expect(error).toBeInstanceOf(ForeignTableSchemaError);
     expect(error.message).toMatch(/email_log.*owner_email/);
     expect(calls.some((c) => /ALTER|CREATE TABLE/i.test(c))).toBe(false);
+  });
+
+  it("keys SchemaSnapshot by schema so same-named tables and indexes do not collide across schemas", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+    const {
+      __resetSchemaSnapshotForTests,
+      pgColumnExists,
+      pgIndexExists,
+      pgTableExists,
+    } = await import("./ddl-guard.js");
+    __resetSchemaSnapshotForTests();
+    const client = {
+      execute: async (stmt: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof stmt === "string" ? stmt : stmt.sql;
+        if (/information_schema\.columns/.test(sql)) {
+          return {
+            rows: [
+              {
+                table_schema: "public",
+                table_name: "items",
+                column_name: "id",
+              },
+              {
+                table_schema: "app_crm",
+                table_name: "items",
+                column_name: "id",
+              },
+              {
+                table_schema: "app_crm",
+                table_name: "items",
+                column_name: "stage",
+              },
+            ],
+            rowsAffected: 0,
+          };
+        }
+        if (/pg_indexes/.test(sql)) {
+          return {
+            rows: [{ schemaname: "app_crm", indexname: "items_stage_idx" }],
+            rowsAffected: 0,
+          };
+        }
+        return { rows: [], rowsAffected: 0 };
+      },
+    } as unknown as DbExec;
+
+    expect(await pgTableExists("items", client, "public")).toBe(true);
+    expect(await pgTableExists("items", client, "app_crm")).toBe(true);
+    expect(await pgTableExists("items", client, "app_mail")).toBe(false);
+    expect(await pgColumnExists("items", "stage", client, "public")).toBe(
+      false,
+    );
+    expect(await pgColumnExists("items", "stage", client, "app_crm")).toBe(
+      true,
+    );
+    expect(await pgIndexExists("items_stage_idx", client, "public")).toBe(
+      false,
+    );
+    expect(await pgIndexExists("items_stage_idx", client, "app_crm")).toBe(
+      true,
+    );
   });
 });

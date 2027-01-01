@@ -1,6 +1,8 @@
-import { getTableName, type AnyColumn, type Table } from "drizzle-orm";
+import { getTableName, is, type AnyColumn, type Table } from "drizzle-orm";
+import { getTableConfig, PgTable } from "drizzle-orm/pg-core";
 
 import { deferMigration, type MigrationEntry } from "../db/migrations.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
 import {
   assertResourceKey,
@@ -196,11 +198,15 @@ export function unregisterSearchableResource(app: string, type: string): void {
 export function searchableResourceSource(
   registration: SearchableResourceRegistration,
 ): ResourceChangeSource {
+  const schema = is(registration.table, PgTable)
+    ? (getTableConfig(registration.table).schema ?? DEFAULT_DB_SCHEMA)
+    : DEFAULT_DB_SCHEMA;
   return {
     app: registration.app,
     resourceType: registration.type,
     table: getTableName(registration.table),
     idColumn: registration.idColumn.name,
+    ...(schema !== DEFAULT_DB_SCHEMA ? { schema } : {}),
   };
 }
 

@@ -9,9 +9,14 @@ import {
   pgliteProcessLockPath,
   readPgliteProcessLockOwner,
 } from "./client.js";
+import {
+  assertValidAppDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+} from "./schema-name.js";
 
 export interface CreateDrizzleConfigOptions {
   schema?: string;
+  schemaName?: string;
   out?: string;
   url?: string;
 }
@@ -157,10 +162,23 @@ export function createDrizzleConfig(
   if (isPglite && isPgliteExclusiveDrizzleInvocation()) {
     assertPgliteNotOpenInAnotherProcess(pgliteDataDirFromUrl(url));
   }
+  const appSchemaName =
+    opts.schemaName && opts.schemaName !== DEFAULT_DB_SCHEMA
+      ? assertValidAppDbSchemaName(opts.schemaName)
+      : undefined;
   return defineConfig({
     schema,
     out,
     dialect: "postgresql",
+    ...(appSchemaName
+      ? {
+          schemaFilter: [appSchemaName],
+          migrations: {
+            schema: appSchemaName,
+            table: "__drizzle_migrations",
+          },
+        }
+      : {}),
     ...(isPglite ? { driver: "pglite" as const } : {}),
     dbCredentials: isPglite ? { url: pgliteDataDirFromUrl(url) } : { url },
   });

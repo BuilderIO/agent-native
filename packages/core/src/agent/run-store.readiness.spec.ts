@@ -678,7 +678,7 @@ describe("agent run hosted schema readiness", () => {
           statements.push(sql);
           // Fail batched introspection and the targeted fallback probe.
           if (
-            sql.includes("SELECT table_name, column_name") ||
+            sql.includes("SELECT table_schema, table_name, column_name") ||
             (sql.includes(source) &&
               typeof statement !== "string" &&
               statement.args?.includes(name))

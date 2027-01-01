@@ -1,6 +1,17 @@
 // guard:allow-unreleased-schema — adds columns to app-owned share tables discovered at release time; not owned by one store
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureColumnExists } from "../db/ddl-guard.js";
+import {
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+  isDedicatedAppDbSchema,
+  isValidDbSchemaName,
+  quoteQualifiedTable,
+} from "../db/schema-name.js";
+import { SCHEMA_SNAPSHOT } from "../db/schema-snapshot.generated.js";
+
+const CORE_PUBLIC_TABLES: ReadonlySet<string> = new Set(SCHEMA_SNAPSHOT.tables);
 
 /**
  * Columns `createSharesTable()` added after its first release. Core's sharing
@@ -28,15 +39,25 @@ const SHARES_TABLE_COLUMNS = [
  *
  *   { version: 7, sql: sharesTableMigrationSql("project_shares") }
  */
-export function sharesTableMigrationSql(tableName: string): string[] {
+export function sharesTableMigrationSql(
+  tableName: string,
+  options?: { schema?: string },
+): string[] {
   if (!PLAIN_IDENTIFIER.test(tableName)) {
     throw new Error(
       `sharesTableMigrationSql: "${tableName}" is not a plain identifier`,
     );
   }
+  const schema = options?.schema
+    ? assertValidDbSchemaName(options.schema)
+    : DEFAULT_DB_SCHEMA;
+  const targetTable =
+    schema !== DEFAULT_DB_SCHEMA
+      ? `"${schema}"."${tableName}"`
+      : `"${tableName}"`;
   return SHARES_TABLE_ADDED_COLUMNS.map(
     (column) =>
-      `ALTER TABLE "${tableName}" ADD COLUMN IF NOT EXISTS "${column.name}" ${column.type}`,
+      `ALTER TABLE ${targetTable} ADD COLUMN IF NOT EXISTS "${column.name}" ${column.type}`,
   );
 }
 
@@ -48,32 +69,63 @@ export async function ensureSharesTableColumns(
   options: { injectedClient?: DbExec } = {},
 ): Promise<number> {
   const client = options.injectedClient ?? getDbExec();
+  const activeSchema = getAppConfig().database.schema;
+  const targetSchemas = isDedicatedAppDbSchema(activeSchema)
+    ? [DEFAULT_DB_SCHEMA, activeSchema]
+    : [DEFAULT_DB_SCHEMA];
+  const placeholders = targetSchemas.map(() => "?").join(", ");
+  // raw-sql-ok: placeholders are generated solely for bound targetSchemas values
   const { rows } = await client.execute({
-    sql: `SELECT columns.table_name, columns.column_name
+    sql: `SELECT columns.table_schema, columns.table_name, columns.column_name
        FROM information_schema.columns AS columns
        JOIN information_schema.tables AS tables
          ON tables.table_schema = columns.table_schema
         AND tables.table_name = columns.table_name
-      WHERE columns.table_schema = 'public'
+      WHERE columns.table_schema IN (${placeholders})
         AND tables.table_type = 'BASE TABLE'
         AND columns.column_name IN ('resource_id', 'principal_type', 'principal_id', 'role', 'created_by')`,
+    args: targetSchemas,
   });
-  const columnsByTable = new Map<string, Set<string>>();
+  const columnsByTable = new Map<
+    string,
+    { schema: string; table: string; columns: Set<string> }
+  >();
   for (const row of rows) {
+    const schema = row.table_schema
+      ? String(row.table_schema)
+      : DEFAULT_DB_SCHEMA;
+    if (!isValidDbSchemaName(schema)) continue;
     const table = String(row.table_name);
-    const columns = columnsByTable.get(table) ?? new Set<string>();
-    columns.add(String(row.column_name));
-    columnsByTable.set(table, columns);
+    if (
+      isDedicatedAppDbSchema(activeSchema) &&
+      schema === DEFAULT_DB_SCHEMA &&
+      !CORE_PUBLIC_TABLES.has(table)
+    ) {
+      continue;
+    }
+    const key = `${schema}.${table}`;
+    const entry = columnsByTable.get(key) ?? {
+      schema,
+      table,
+      columns: new Set<string>(),
+    };
+    entry.columns.add(String(row.column_name));
+    columnsByTable.set(key, entry);
   }
   let added = 0;
-  for (const [table, columns] of columnsByTable) {
+  for (const { schema, table, columns } of columnsByTable.values()) {
     if (!SHARES_TABLE_COLUMNS.every((column) => columns.has(column))) continue;
     if (!PLAIN_IDENTIFIER.test(table)) continue;
+    const targetTable =
+      schema !== DEFAULT_DB_SCHEMA
+        ? quoteQualifiedTable(schema, table)
+        : `"${table}"`;
     for (const column of SHARES_TABLE_ADDED_COLUMNS) {
-      const ddl = `ALTER TABLE "${table}" ADD COLUMN IF NOT EXISTS "${column.name}" ${column.type}`;
+      const ddl = `ALTER TABLE ${targetTable} ADD COLUMN IF NOT EXISTS "${column.name}" ${column.type}`;
       if (
         await ensureColumnExists(table, column.name, ddl, {
           injectedClient: client,
+          schema,
         })
       ) {
         added++;

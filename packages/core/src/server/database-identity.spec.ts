@@ -4,7 +4,10 @@ const mocks = vi.hoisted(() => {
   const rows = new Map<string, Record<string, unknown>>();
   return {
     rows,
-    getAppConfig: vi.fn(() => ({ app: {} as { slug?: string; id?: string } })),
+    getAppConfig: vi.fn(() => ({
+      app: {} as { slug?: string; id?: string },
+      database: { schema: "public" },
+    })),
     mutateSetting: vi.fn(
       async (
         key: string,
@@ -41,29 +44,44 @@ import {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.rows.clear();
-  mocks.getAppConfig.mockReturnValue({ app: {} });
+  mocks.getAppConfig.mockReturnValue({
+    app: {},
+    database: { schema: "public" },
+  });
 });
 
 describe("resolveRunningAppIdentity", () => {
   it("prefers the app slug over the app id", () => {
-    mocks.getAppConfig.mockReturnValue({ app: { slug: "chat", id: "app_1" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "chat", id: "app_1" },
+      database: { schema: "public" },
+    });
     expect(resolveRunningAppIdentity()).toBe("chat");
   });
 
   it("falls back to the app id when no slug is derived", () => {
-    mocks.getAppConfig.mockReturnValue({ app: { id: "app_1" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { id: "app_1" },
+      database: { schema: "public" },
+    });
     expect(resolveRunningAppIdentity()).toBe("app_1");
   });
 
   it("is null when neither is configured", () => {
-    mocks.getAppConfig.mockReturnValue({ app: {} });
+    mocks.getAppConfig.mockReturnValue({
+      app: {},
+      database: { schema: "public" },
+    });
     expect(resolveRunningAppIdentity()).toBeNull();
   });
 });
 
 describe("recordDatabaseIdentity", () => {
   it("writes app + recordedAt on first call", async () => {
-    mocks.getAppConfig.mockReturnValue({ app: { slug: "chat" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "chat" },
+      database: { schema: "public" },
+    });
 
     const result = await recordDatabaseIdentity();
 
@@ -79,11 +97,17 @@ describe("recordDatabaseIdentity", () => {
   });
 
   it("never overwrites a database already recorded for a different app", async () => {
-    mocks.getAppConfig.mockReturnValue({ app: { slug: "factory" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "factory" },
+      database: { schema: "public" },
+    });
     const first = await recordDatabaseIdentity();
     expect(first).toMatchObject({ state: "recorded", app: "factory" });
 
-    mocks.getAppConfig.mockReturnValue({ app: { slug: "chat" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "chat" },
+      database: { schema: "public" },
+    });
     const second = await recordDatabaseIdentity();
 
     expect(second).toMatchObject({ state: "recorded", app: "factory" });
@@ -93,8 +117,35 @@ describe("recordDatabaseIdentity", () => {
     expect(mocks.rows.get(DATABASE_IDENTITY_SETTING_KEY)?.app).toBe("factory");
   });
 
+  it("scopes database identity per app schema so multiple apps can share one database", async () => {
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "forms" },
+      database: { schema: "app_forms" },
+    });
+    await recordDatabaseIdentity();
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "mail" },
+      database: { schema: "app_mail" },
+    });
+    await recordDatabaseIdentity();
+
+    expect(mocks.rows.get("framework.database_identity:app_forms")?.app).toBe(
+      "forms",
+    );
+    expect(mocks.rows.get("framework.database_identity:app_mail")?.app).toBe(
+      "mail",
+    );
+    await expect(readDatabaseIdentity()).resolves.toMatchObject({
+      state: "recorded",
+      app: "mail",
+    });
+  });
+
   it("skips without writing when no app slug or id is configured", async () => {
-    mocks.getAppConfig.mockReturnValue({ app: {} });
+    mocks.getAppConfig.mockReturnValue({
+      app: {},
+      database: { schema: "public" },
+    });
 
     const result = await recordDatabaseIdentity();
 
@@ -103,7 +154,10 @@ describe("recordDatabaseIdentity", () => {
   });
 
   it("propagates a write failure instead of reporting a false skip or success", async () => {
-    mocks.getAppConfig.mockReturnValue({ app: { slug: "chat" } });
+    mocks.getAppConfig.mockReturnValue({
+      app: { slug: "chat" },
+      database: { schema: "public" },
+    });
     mocks.mutateSetting.mockRejectedValueOnce(new Error("db unreachable"));
 
     await expect(recordDatabaseIdentity()).rejects.toThrow("db unreachable");

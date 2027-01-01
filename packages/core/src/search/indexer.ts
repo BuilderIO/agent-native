@@ -11,6 +11,7 @@
  */
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
+import { DEFAULT_DB_SCHEMA, quoteQualifiedTable } from "../db/schema-name.js";
 import {
   RESOURCE_CHANGE_MAX_ATTEMPTS,
   claimResourceChanges,
@@ -544,12 +545,18 @@ async function completeRebuildIfDone(
     // table changed between versions, or capture was off. Rows a newer
     // version wrote are never this rebuild's to judge.
     const source = searchableResourceSource(registration);
+    const sourceTable = quoteQualifiedTable(
+      source.schema ?? DEFAULT_DB_SCHEMA,
+      source.table,
+    );
     const fence = versionFence(registration);
-    await exec.execute({
-      sql: `DELETE FROM ${SEARCH_RESOURCES_TABLE} AS sr
+    // raw-sql-ok: sourceTable is validated by quoteQualifiedTable; idColumn and SEARCH_RESOURCES_TABLE are trusted identifiers
+    const deleteSql = `DELETE FROM ${SEARCH_RESOURCES_TABLE} AS sr
             WHERE sr.app = ? AND sr.resource_type = ? AND sr.index_version <= ?
-              AND NOT EXISTS (SELECT 1 FROM "${source.table}" AS src WHERE src."${source.idColumn}"::text = sr.resource_id)
-              AND ${fence.sql}`,
+              AND NOT EXISTS (SELECT 1 FROM ${sourceTable} AS src WHERE src."${source.idColumn}"::text = sr.resource_id)
+              AND ${fence.sql}`;
+    await exec.execute({
+      sql: deleteSql,
       args: [
         registration.app,
         registration.type,

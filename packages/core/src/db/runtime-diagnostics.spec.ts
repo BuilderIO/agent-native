@@ -364,7 +364,8 @@ describe("runtime diagnostics", () => {
 describe("migration schema clause (D210)", () => {
   const fakeExec = (answers: Record<string, unknown>) => ({
     execute: async (sql: unknown) => {
-      const text = String(sql);
+      const text =
+        typeof sql === "string" ? sql : String((sql as { sql?: unknown }).sql);
       const key = Object.keys(answers).find((needle) => text.includes(needle));
       if (!key) return { rows: [], rowsAffected: 0 };
       const value = answers[key];
@@ -413,7 +414,10 @@ describe("migration schema clause (D210)", () => {
     const seen: string[] = [];
     const exec = {
       execute: async (sql: unknown) => {
-        const text = String(sql);
+        const text =
+          typeof sql === "string"
+            ? sql
+            : String((sql as { sql?: unknown }).sql);
         seen.push(text);
         if (text.includes("information_schema.columns"))
           return {
@@ -464,5 +468,24 @@ describe("migration schema clause (D210)", () => {
       database: { schema: "app_forms" },
     });
     expect(getDatabaseRuntimeFingerprint().schema).toBe("app_forms");
+  });
+
+  it("discovers migration ledgers across public and dedicated app schemas", async () => {
+    const exec = fakeExec({
+      "information_schema.columns": [
+        { table_schema: "app_forms", table_name: "forms_migrations" },
+        { table_schema: "public", table_name: "mail2_migrations" },
+      ],
+      'from "app_forms"."forms_migrations"': [{ rows: 3, max_version: 3 }],
+      'from "mail2_migrations"': [{ rows: 20, max_version: 20 }],
+      pg_index: [{ n: 0 }],
+      pg_locks: [{ n: 0 }],
+    });
+    const clause = await readMigrationSchemaClause(exec as never);
+    expect(clause.checked).toBe(true);
+    expect(clause.ledgers).toEqual([
+      { table: "app_forms.forms_migrations", rows: 3, maxVersion: 3 },
+      { table: "mail2_migrations", rows: 20, maxVersion: 20 },
+    ]);
   });
 });

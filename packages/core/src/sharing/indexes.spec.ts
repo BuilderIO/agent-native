@@ -355,4 +355,47 @@ describe("ensureSharingAccessIndexes", () => {
     }
     await pg.close();
   });
+
+  it("indexes ownable and share tables inside the configured dedicated app schema only", async () => {
+    const { pg, exec } = await createSeededDb();
+    await pg.exec(`CREATE SCHEMA "app_crm"`);
+    await pg.exec(`CREATE SCHEMA "app_other"`);
+    await pg.exec(
+      `CREATE TABLE "app_crm"."deals" (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT, visibility TEXT NOT NULL DEFAULT 'private')`,
+    );
+    await pg.exec(
+      `CREATE TABLE "app_crm"."deal_shares" (id TEXT PRIMARY KEY, resource_id TEXT NOT NULL, principal_type TEXT NOT NULL, principal_id TEXT NOT NULL)`,
+    );
+    await pg.exec(
+      `CREATE TABLE "app_other"."deals" (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT, visibility TEXT NOT NULL DEFAULT 'private')`,
+    );
+
+    const prev = process.env.AGENT_NATIVE_DB_SCHEMA;
+    process.env.AGENT_NATIVE_DB_SCHEMA = "app_crm";
+    try {
+      const created = await ensureSharingAccessIndexes({
+        injectedClient: exec,
+      });
+      expect(created).toBeGreaterThanOrEqual(4);
+      const { rows } = await pg.query(
+        `SELECT indexname FROM pg_indexes WHERE schemaname = 'app_crm' AND indexname LIKE '%_access_%' ORDER BY indexname`,
+      );
+      expect((rows as { indexname: string }[]).map((r) => r.indexname)).toEqual(
+        [
+          "deal_shares_access_principal_idx",
+          "deal_shares_access_principal_lower_idx",
+          "deal_shares_access_resource_idx",
+          "deals_access_owner_lower_idx",
+        ],
+      );
+      const other = await pg.query(
+        `SELECT indexname FROM pg_indexes WHERE schemaname = 'app_other' AND indexname LIKE '%_access_%'`,
+      );
+      expect(other.rows).toEqual([]);
+    } finally {
+      if (prev === undefined) delete process.env.AGENT_NATIVE_DB_SCHEMA;
+      else process.env.AGENT_NATIVE_DB_SCHEMA = prev;
+      await pg.close();
+    }
+  });
 });
