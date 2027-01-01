@@ -32,7 +32,7 @@ const enUS = {
       "wispr-flow":
         "Hex pasted at your cursor and removed filler words in our Linux test, and kept working offline. Handy is plain offline dictation and OpenWhispr adds cleanup and translation. Whichever you pick, say the same name and sentence in each app and check the names it writes, even ones you added to its vocabulary.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive and LocalDive run locally with models you choose. In our Linux tests none changed our test cell, so run one small task yourself before relying on it.",
+        "On a Mac, Freefall comes closest to Skydive for free. Opensky, DeskDive and LocalDive need more checking. Whichever you try, start with something small and open the file to make sure it’s right.",
       tldraw:
         "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":

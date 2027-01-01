@@ -33,7 +33,7 @@ const messages = {
       "wispr-flow":
         "在我們的 Linux 測試中，Hex 在游標處貼上、去除了贅字，並持續離線運作。Handy 是簡單的離線聽寫，OpenWhispr 則增加了清理與翻譯。無論您選擇哪款應用程式，都請在每個應用程式中說同一個名字和同一句話，並檢查寫出的名字，包括您已加入詞彙的名字。",
       "openai-skydive":
-        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你選擇的模型在本機運行。在我們的 Linux 測試中，沒有一個更改了測試儲存格，因此請先親自執行一項小任務再依賴它們。",
+        "在 Mac 上，Freefall 免費且最接近 Skydive。Opensky、DeskDive 和 LocalDive 還需要多檢查。無論試哪個，都先從小任務開始，打開檔案確認對了再說。",
       tldraw:
         "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
       "google-docs":

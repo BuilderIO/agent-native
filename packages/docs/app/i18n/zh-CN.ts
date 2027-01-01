@@ -35,7 +35,7 @@ const zhCN = {
       "wispr-flow":
         "在我们的 Linux 测试中，Hex 在光标处粘贴、去除了填充词，并持续离线工作。Handy 是简单的离线听写，OpenWhispr 则增加了清理和翻译。无论您选择哪款应用，都请在每个应用中说同一个名字和同一句话，并检查写出的名字，包括您已加入词表的名字。",
       "openai-skydive":
-        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
+        "在 Mac 上，Freefall 免费且最接近 Skydive。Opensky、DeskDive 和 LocalDive 还需要多检查。无论试哪个，都先从小任务开始，打开文件确认对了再说。",
       tldraw:
         "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":
