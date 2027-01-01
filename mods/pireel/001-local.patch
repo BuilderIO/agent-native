@@ -75,18 +75,20 @@ index 57d07a5..c5ffafa 100644
      </UiI18nProvider>
    </IntlProvider>;
 diff --git a/packages/studio-ui/src/hyperframes-workbench.tsx b/packages/studio-ui/src/hyperframes-workbench.tsx
-index 836ffb2..dd2dcdd 100644
+index 836ffb2..b02d96b 100644
 --- a/packages/studio-ui/src/hyperframes-workbench.tsx
 +++ b/packages/studio-ui/src/hyperframes-workbench.tsx
-@@ -133,6 +133,7 @@ import {
+@@ -133,7 +133,9 @@ import {
    newBlock,
    firstNarrativeAsset,
    firstNarrativeAssetId,
 +  applyCaptionDocumentEdit,
    primaryNarrativeClips,
++  projectDocumentHasTimelineContent,
    projectDocumentToComposition,
    renderBlock,
-@@ -177,7 +178,8 @@ import { canonicalEqual } from '@pireel/studio-engine/stable-json';
+   localImageLocator,
+@@ -177,7 +179,8 @@ import { canonicalEqual } from '@pireel/studio-engine/stable-json';
  import { runtimeTranscriptsFollowingDocument } from '@pireel/studio-ui/runtime-transcripts';
  import { transcriptInputsFor, type DocumentOp } from '@pireel/studio-engine/document-transaction';
  import { applyEditorDocumentPersistenceMetadata } from '@pireel/studio-engine/project-document';
@@ -96,7 +98,7 @@ index 836ffb2..dd2dcdd 100644
  import { sourceAnchorAt, timelineSecForAnchor } from '@pireel/studio-ui/source-anchor';
  import type { PlaybookSnapshot } from "@pireel/studio-engine/project-brand-metadata";
  import { ProjectSync, localPendingTransactionStore, type ProjectSyncDeps, type ProjectSyncSections } from '@pireel/studio-ui/project-sync';
-@@ -1213,7 +1215,7 @@ export function HyperframesWorkbench({
+@@ -1213,7 +1216,7 @@ export function HyperframesWorkbench({
      setLocateNear(near);
      setLocateSignal((n) => n + 1);
    };
@@ -105,7 +107,7 @@ index 836ffb2..dd2dcdd 100644
    const selectEditingMode = (mode: EditingMode) => {
      timelineFramePickAutoClosedChatRef.current = false;
      setTimelineFramePickActive(false);
-@@ -3601,7 +3603,7 @@ export function HyperframesWorkbench({
+@@ -3601,7 +3604,7 @@ export function HyperframesWorkbench({
      openChat: () => {
        timelineFramePickAutoClosedChatRef.current = false;
        setTimelineFramePickActive(false);
@@ -114,7 +116,50 @@ index 836ffb2..dd2dcdd 100644
      },
      restoreChatAfterTimelineFramePick: () => {
        setTimelineFramePickActive(false);
-@@ -6724,50 +6726,7 @@ export function HyperframesWorkbench({
+@@ -4472,7 +4475,7 @@ export function HyperframesWorkbench({
+       if (e.key === " ") {
+         // Focus often sits on a button, so bare Space would re-trigger it — hijack uniformly to play/pause
+         const c = compRef.current;
+-        if (!hasTimelineContent(c)) return;
++        if (!hasTimelineContent(c) && !projectDocumentHasTimelineContent(editorDocumentRef.current)) return;
+         e.preventDefault();
+         togglePlaybackFromUserGesture();
+         return;
+@@ -4502,13 +4505,13 @@ export function HyperframesWorkbench({
+           if (playingRef.current) setPlaying(false);
+           const step =
+             (e.shiftKey ? 1 : 0.1) * (e.key === "ArrowLeft" ? -1 : 1);
+-          const D = totalDuration(compRef.current);
++          const D = renderPlanRef.current.durationSec || totalDuration(compRef.current);
+           applyT(Math.max(0, Math.min(D, tRef.current + step)));
+         }
+         return;
+       }
+       if (e.key === "Home" || e.key === "End") {
+-        if (!hasTimelineContent(compRef.current)) return;
++        if (!hasTimelineContent(compRef.current) && !projectDocumentHasTimelineContent(editorDocumentRef.current)) return;
+         e.preventDefault();
+         keysRef.current.jumpPlayhead(e.key === "Home" ? "start" : "end");
+         return;
+@@ -4593,7 +4596,7 @@ export function HyperframesWorkbench({
+       // project replacement. Preserve the work already built on the empty visual track.
+       const preserveEmptyTrackEdit =
+         !hasVideoTrackContent(compRef.current) &&
+-        hasTimelineContent(compRef.current);
++        (hasTimelineContent(compRef.current) || projectDocumentHasTimelineContent(editorDocumentRef.current));
+       const url = URL.createObjectURL(file);
+       activateNarrativeSourceRuntime({
+         file,
+@@ -6508,7 +6511,7 @@ export function HyperframesWorkbench({
+   /** The playhead to the first or the last moment of the timeline, brought into view if it was off screen. */
+   const jumpPlayhead = (to: "start" | "end") => {
+     if (playingRef.current) setPlaying(false);
+-    applyT(to === "start" ? 0 : totalDuration(compRef.current));
++    applyT(to === "start" ? 0 : renderPlanRef.current.durationSec || totalDuration(compRef.current));
+     locateTimeline(true);
+   };
+   /** Whether trimming that side at this moment would cut anything: the playhead is inside the
+@@ -6724,50 +6727,7 @@ export function HyperframesWorkbench({
    const clipAsrBusyRef = useRef<Set<string>>(new Set());
    const clipAsrFailRef = useRef<Set<string>>(new Set());
    const captionsOn = isCaptionsOn(comp);
@@ -166,7 +211,7 @@ index 836ffb2..dd2dcdd 100644
    // Swap main video: the narration source's old track is void, in-progress budgeting cancelled (other sources' tracks persist under their own src keys)
    useEffect(() => {
      return () => {
-@@ -7290,7 +7249,7 @@ export function HyperframesWorkbench({
+@@ -7290,7 +7250,7 @@ export function HyperframesWorkbench({
      projectId,
      comp,
      document: editorDocument,
@@ -175,7 +220,7 @@ index 836ffb2..dd2dcdd 100644
      asrSentences,
      compRef,
      tRef,
-@@ -7372,16 +7331,47 @@ export function HyperframesWorkbench({
+@@ -7372,16 +7332,47 @@ export function HyperframesWorkbench({
      }
    };
    const transcriptControls = captionsPanelProps();
@@ -225,7 +270,7 @@ index 836ffb2..dd2dcdd 100644
            onSeek={(sec) => { setPlaying(false); applyT(Math.max(0, sec)); locateTimeline(true); }}
            onCut={cutTimelineRanges}
            onRestore={restoreTimelineRanges}
-@@ -7396,7 +7386,7 @@ export function HyperframesWorkbench({
+@@ -7396,7 +7387,7 @@ export function HyperframesWorkbench({
            addKinds={shell.curatedAssets ? undefined : ['text', 'media', 'sfx', 'mg']}
            autoHighlight={studioProviders().autoHighlight}
          />
@@ -234,7 +279,54 @@ index 836ffb2..dd2dcdd 100644
        {addTarget && <TranscriptAddPopover
          target={addTarget}
          draftPrompt={studioProviders().draftInsertPrompt}
-@@ -9496,7 +9486,7 @@ export function HyperframesWorkbench({
+@@ -7683,7 +7674,7 @@ export function HyperframesWorkbench({
+   function buildCloudSections(): ProjectSyncSections | null {
+     const c = compRef.current;
+     if (!projectId) return null;
+-    const hasContent = hasTimelineContent(c);
++    const hasContent = hasTimelineContent(c) || projectDocumentHasTimelineContent(editorDocumentRef.current);
+     // Boot-empty stays unsaved (never blank the cloud from a just-opened tab), but a canvas the
+     // user EMPTIED this session (content seen earlier, edits removed it) must persist as empty —
+     // otherwise a refresh resurrects the deleted sources from the last non-empty cloud comp.
+@@ -8575,7 +8566,7 @@ export function HyperframesWorkbench({
+             late.document,
+             projectDocumentToComposition(late.document),
+           );
+-          const untouched = !hasTimelineContent(compRef.current);
++          const untouched = !hasTimelineContent(compRef.current) && !projectDocumentHasTimelineContent(editorDocumentRef.current);
+           if (!local && untouched) {
+             applyRemote(late);
+             toast.success(t("workbench.cloudProjectReconnected"));
+@@ -8640,8 +8631,8 @@ export function HyperframesWorkbench({
+   // the cloud) from user-emptied (must persist the emptiness). Set by restore or edits.
+   const everCanvasContentRef = useRef(false);
+   useEffect(() => {
+-    if (hasTimelineContent(comp)) everCanvasContentRef.current = true;
+-  }, [comp]);
++    if (hasTimelineContent(comp) || projectDocumentHasTimelineContent(editorDocument)) everCanvasContentRef.current = true;
++  }, [comp, editorDocument]);
+ 
+   // Session metadata (cloud keys, library directory, source sig) used to be folded into the document
+   // at save time. The server never sees a saved document any more, so the fold is an operation like
+@@ -8810,7 +8801,7 @@ export function HyperframesWorkbench({
+                     timelineFramePickActive={timelineFramePickActive}
+                     timelineFramePickBusy={timelineFramePickBusy}
+                     timelineFramePickAvailable={
+-                      duration > 0 && hasTimelineContent(comp)
++                      duration > 0 && (hasTimelineContent(comp) || projectDocumentHasTimelineContent(editorDocument))
+                     }
+                     onTimelineFramePickActiveChange={setTimelineFramePickMode}
+                     elements={chatMentionElements}
+@@ -9461,7 +9452,7 @@ export function HyperframesWorkbench({
+               source: { projectId, outputId: projectOutputs.outputsRef.current.active.id, revision: workflowDocumentRevision(document) },
+               title: projectOutputs.outputsRef.current.active.title,
+               sourceLabel: sourceId ? document.assets[sourceId]?.label : undefined,
+-              hasContent: hasTimelineContent(compRef.current),
++              hasContent: hasTimelineContent(compRef.current) || projectDocumentHasTimelineContent(editorDocumentRef.current),
+               hasNarration: !!sourceId,
+               hasTranscript: !!sourceId && !!document.semantics.transcripts[sourceId]?.length,
+             };
+@@ -9496,7 +9487,7 @@ export function HyperframesWorkbench({
              className="text-ink-3 hover:bg-panel-2/20 hover:text-ink inline-flex size-8 shrink-0 items-center justify-center rounded-md">
              <ArrowLeft size={16} />
            </a> : null}
@@ -392,17 +484,22 @@ index 4fcaa51..c289a0e 100644
      if (!edit.ok || !edit.assetId) {
        if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
 diff --git a/packages/studio-ui/src/use-draft-persist.test.ts b/packages/studio-ui/src/use-draft-persist.test.ts
-index da11097..726e073 100644
+index da11097..5966530 100644
 --- a/packages/studio-ui/src/use-draft-persist.test.ts
 +++ b/packages/studio-ui/src/use-draft-persist.test.ts
-@@ -7,27 +7,146 @@ configureHttpHost(() => {
+@@ -7,27 +7,152 @@ configureHttpHost(() => {
  });
  restoreHttpHost(() => setStudioProviders(previousHttpHost));
  import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 -import { emptyComposition, type EditorDocumentV2 } from '@pireel/studio-engine/composition';
 +import {
++  applyEditorCommand,
 +  compositionToEditorDocument,
 +  emptyComposition,
++  emptyEditorDocumentV2,
++  editorDocumentRenderPlan,
++  hasTimelineContent,
++  projectDocumentToComposition,
 +  type Composition,
 +  type EditorDocumentV2,
 +} from '@pireel/studio-engine/composition';
@@ -411,6 +508,7 @@ index da11097..726e073 100644
    cacheProjectLocally,
 +  createDraftPersistence,
    createProject,
++  hasDraftTimelineContent,
    migrateLegacyDraft,
    renameProject,
 +  resetDraftPersistenceForTests,
@@ -544,7 +642,7 @@ index da11097..726e073 100644
  }
  
  describe('local project document persistence', () => {
-@@ -38,7 +157,11 @@ describe('local project document persistence', () => {
+@@ -38,7 +163,11 @@ describe('local project document persistence', () => {
      vi.stubGlobal('window', { localStorage: storage });
    });
  
@@ -557,7 +655,7 @@ index da11097..726e073 100644
  
    it('writes a new draft as V2 without persisting the compatibility Composition', () => {
      const id = createProject(emptyComposition(), 'Empty');
-@@ -105,11 +228,12 @@ describe('local project document persistence', () => {
+@@ -105,11 +234,12 @@ describe('local project document persistence', () => {
  
    it('returns the acknowledgement fields the sync layer needs', async () => {
      const id = createProject(emptyComposition(), 'Acked');
@@ -573,7 +671,7 @@ index da11097..726e073 100644
  
      expect(result).toMatchObject({ status: 'saved', version: 8, applied: ['tx_0000000000000001'], baseVersion: 7, documentHash: 'h', project: { version: 8 } });
    });
-@@ -118,4 +242,367 @@ describe('local project document persistence', () => {
+@@ -118,4 +248,490 @@ describe('local project document persistence', () => {
      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'need_full' }), { status: 422 })));
      expect(await serverSaveProject('p1', { documentSchemaVersion: 2, knownVersion: 1, contextPatch: [], contextHash: 'x' })).toBe('need-full');
    });
@@ -940,12 +1038,143 @@ index da11097..726e073 100644
 +    a.dispose();
 +    b.dispose();
 +  });
++
++  it('restores secondary-only image and video media drafts while preserving primary and empty controls', () => {
++    const makeSecondaryMediaDoc = (kind: 'image' | 'video', durationFrames: number): EditorDocumentV2 => {
++      const base = emptyEditorDocumentV2({ width: 1280, height: 720, fps: 30 });
++      const assetId = `asset_${kind}_1`;
++      const withAsset: EditorDocumentV2 = {
++        ...base,
++        assets: {
++          [assetId]: {
++            id: assetId,
++            kind,
++            label: kind === 'image' ? 'photo.png' : 'broll.mp4',
++            locator: { localSig: kind === 'image' ? 'photo.png:1024:1' : 'broll.mp4:4096:1' },
++            metadata: { durationSec: durationFrames / 30, width: 1280, height: 720 },
++          },
++        },
++      };
++      const addedTrack = applyEditorCommand(withAsset, {
++        type: 'track.insert',
++        index: 0,
++        track: { id: 'track_visual_1', type: 'visual', role: 'broll', name: 'Visual media', stackOrder: 1, syncLocked: true },
++      });
++      if (!addedTrack.ok) throw new Error(addedTrack.error.message);
++      const addedClip = applyEditorCommand(addedTrack.document, {
++        type: 'clips.insert',
++        trackId: 'track_visual_1',
++        atFrame: 0,
++        clips: [{
++          id: `clip_${kind}_1`,
++          kind: 'media',
++          assetId,
++          offsetFrames: 0,
++          durationFrames,
++          enabled: true,
++          sourceInSec: 0,
++          sourceOutSec: durationFrames / 30,
++          fit: 'cover',
++        }],
++        mode: 'overwrite',
++      });
++      if (!addedClip.ok) throw new Error(addedClip.error.message);
++      return addedClip.document;
++    };
++
++    const makePrimaryVideoDoc = (durationFrames: number): EditorDocumentV2 => {
++      const base = emptyEditorDocumentV2({ width: 1280, height: 720, fps: 30 });
++      const withAsset: EditorDocumentV2 = {
++        ...base,
++        assets: {
++          asset_primary_1: {
++            id: 'asset_primary_1',
++            kind: 'video',
++            label: 'primary.mp4',
++            locator: { localSig: 'primary.mp4:8192:1' },
++            metadata: { durationSec: durationFrames / 30, width: 1280, height: 720 },
++          },
++        },
++      };
++      const addedClip = applyEditorCommand(withAsset, {
++        type: 'clips.insert',
++        trackId: base.semantics.primaryNarrativeTrackId,
++        atFrame: 0,
++        clips: [{
++          id: 'clip_primary_1',
++          kind: 'narrative',
++          assetId: 'asset_primary_1',
++          offsetFrames: 0,
++          durationFrames,
++          enabled: true,
++          sourceInSec: 0,
++          sourceOutSec: durationFrames / 30,
++          properties: { treatment: 'full' },
++        }],
++        mode: 'overwrite',
++      });
++      if (!addedClip.ok) throw new Error(addedClip.error.message);
++      return addedClip.document;
++    };
++
++    const picDoc = makeSecondaryMediaDoc('image', 150);
++    const vidDoc = makeSecondaryMediaDoc('video', 120);
++    const primaryDoc = makePrimaryVideoDoc(150);
++    const emptyDoc = emptyEditorDocumentV2({ width: 1280, height: 720, fps: 30 });
++
++    // Confirm legacy Composition projection omits secondary-only media clips while V2 retains them.
++    expect(hasTimelineContent(projectDocumentToComposition(picDoc))).toBe(false);
++    expect(hasTimelineContent(projectDocumentToComposition(vidDoc))).toBe(false);
++    expect(hasDraftTimelineContent(projectDocumentToComposition(picDoc), picDoc)).toBe(true);
++    expect(hasDraftTimelineContent(projectDocumentToComposition(vidDoc), vidDoc)).toBe(true);
++    expect(hasDraftTimelineContent(projectDocumentToComposition(primaryDoc), primaryDoc)).toBe(true);
++    expect(hasDraftTimelineContent(projectDocumentToComposition(emptyDoc), emptyDoc)).toBe(false);
++
++    const p = createDraftPersistence({ storage, window: new MockWindow(storage), locks: null });
++    for (const [id, doc] of [['pic', picDoc], ['vid', vidDoc], ['primary', primaryDoc], ['empty', emptyDoc]] as const) {
++      p.writeDraft({
++        id,
++        document: doc,
++        comp: projectDocumentToComposition(doc),
++        videoSig: null,
++        videoDurationSec: null,
++        savedAt: 1000,
++      });
++    }
++
++    const restoredPic = p.loadDraft('pic');
++    const restoredVid = p.loadDraft('vid');
++    const restoredPrimary = p.loadDraft('primary');
++    expect(restoredPic).not.toBeNull();
++    expect(editorDocumentRenderPlan(restoredPic!.document).durationFrames).toBe(150);
++    expect(restoredVid).not.toBeNull();
++    expect(editorDocumentRenderPlan(restoredVid!.document).durationFrames).toBe(120);
++    expect(restoredPrimary).not.toBeNull();
++    expect(editorDocumentRenderPlan(restoredPrimary!.document).durationFrames).toBe(150);
++    expect(p.loadDraft('empty')).toBeNull();
++
++    // Pending quota-failed secondary-only draft also restores without being dropped.
++    storage.quotaFull = true;
++    p.scheduleDraft({ projectId: 'pending-pic', document: picDoc, videoSig: null });
++    const restoredPending = p.loadDraft('pending-pic');
++    expect(restoredPending).not.toBeNull();
++    expect(editorDocumentRenderPlan(restoredPending!.document).durationFrames).toBe(150);
++    p.dispose();
++  });
  });
 diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
-index 1010ea2..e6435d1 100644
+index 1010ea2..9420ffa 100644
 --- a/packages/studio-ui/src/use-draft-persist.ts
 +++ b/packages/studio-ui/src/use-draft-persist.ts
-@@ -36,14 +36,32 @@ import type {
+@@ -25,6 +25,7 @@ import {
+   parseEditorDocumentV2,
+   compositionToEditorDocument,
+   firstNarrativeAsset,
++  projectDocumentHasTimelineContent,
+   projectDocumentToComposition,
+ } from '@pireel/studio-engine/composition';
+ import type {
+@@ -36,14 +37,45 @@ import type {
    StudioProjectMeta,
  } from '@pireel/studio-engine/project-dto';
  import { t } from '@pireel/studio-ui/i18n';
@@ -968,6 +1197,19 @@ index 1010ea2..e6435d1 100644
 +  return name === 'SecurityError' || name === 'NotSupportedError';
 +}
 +
++/** True when a draft has recoverable timeline content, including non-primary visual media clips omitted from the legacy Composition projection. */
++export function hasDraftTimelineContent(
++  comp: Composition,
++  document: EditorDocumentV2,
++  context?: StudioProjectContext,
++): boolean {
++  return (
++    hasTimelineContent(comp)
++    || projectDocumentHasTimelineContent(document)
++    || !!context?.outputs?.inactive.length
++  );
++}
++
 +function warnStorageUnavailable(): void {
 +  try {
 +    toast.error(t('common.storageFullWarning'));
@@ -978,7 +1220,7 @@ index 1010ea2..e6435d1 100644
  
  export interface StudioDraft {
    /** Project id (= draft id, stable across saves). */
-@@ -65,44 +83,615 @@ export interface StudioDraft {
+@@ -65,44 +97,615 @@ export interface StudioDraft {
  
  type StoredStudioDraft = Omit<StudioDraft, 'comp'>;
  
@@ -1488,12 +1730,12 @@ index 1010ea2..e6435d1 100644
 +    if (pending) {
 +      if (!flushProject(id, pending.failed)) {
 +        const draft = buildDraftFromEntry(pending);
-+        if (!hasTimelineContent(draft.comp) && !draft.context?.outputs?.inactive.length) return null;
++        if (!hasDraftTimelineContent(draft.comp, draft.document, draft.context)) return null;
 +        return draft;
 +      }
 +    }
 +    const d = readRawDraft(id);
-+    if (!d || (!hasTimelineContent(d.comp) && !d.context?.outputs?.inactive.length)) return null;
++    if (!d || !hasDraftTimelineContent(d.comp, d.document, d.context)) return null;
 +    return d;
 +  };
 +
@@ -1620,7 +1862,7 @@ index 1010ea2..e6435d1 100644
  }
  
  /* ============================ Project layer ============================ */
-@@ -144,21 +733,23 @@ export function listProjects(): ProjectMeta[] {
+@@ -144,21 +747,23 @@ export function listProjects(): ProjectMeta[] {
  }
  
  /** New project: write an empty-shell draft first (otherwise an unsaved new project vanishes from the list). */
@@ -1647,7 +1889,7 @@ index 1010ea2..e6435d1 100644
    const d = rawDraft(id);
    if (!d) return;
    try {
-@@ -173,12 +764,13 @@ export function saveCoverThumb(id: string, thumb: string | null) {
+@@ -173,12 +778,13 @@ export function saveCoverThumb(id: string, thumb: string | null) {
  }
  
  export function renameProject(id: string, title: string) {
@@ -1662,7 +1904,7 @@ index 1010ea2..e6435d1 100644
    }
  }
  
-@@ -340,49 +932,32 @@ export function useDraftAutosave(
+@@ -340,49 +946,32 @@ export function useDraftAutosave(
    contextOf?: () => StudioDraft['context'],
    contextRevision?: unknown,
  ) {
@@ -1682,7 +1924,8 @@ index 1010ea2..e6435d1 100644
 +  }, [projectId]);
    useEffect(() => {
      const context = contextOf?.();
-     const hasContent = hasTimelineContent(comp) || !!context?.outputs?.inactive.length;
+-    const hasContent = hasTimelineContent(comp) || !!context?.outputs?.inactive.length;
++    const hasContent = hasDraftTimelineContent(comp, document, context);
      if (hasContent) everContent.current = true;
      if ((!hasContent && !everContent.current) || !projectId) return;
 -    if (timer.current) window.clearTimeout(timer.current);
