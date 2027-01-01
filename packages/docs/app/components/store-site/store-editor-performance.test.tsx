@@ -19,6 +19,14 @@ import {
   onenoteTrial,
 } from "./guides/onenote-performance";
 import {
+  photoshopMacTrial,
+  photoshopPerformance,
+} from "./guides/photoshop-performance";
+import {
+  compositorPhotocraftTrial,
+  layeredTrial,
+} from "./guides/pixelmator-performance";
+import {
   solidworksPerformance,
   solidworksTrial,
 } from "./guides/solidworks-performance";
@@ -29,7 +37,7 @@ import {
 } from "./guides/word-performance";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
-import { TimingChart } from "./store-editor-timing";
+import { TimingChart, timingColor } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
 import { taskTimes } from "./store-performance-reading";
 
@@ -235,6 +243,48 @@ it("draws shorter bars for faster times and names each one", () => {
   fireEvent.keyDown(slow, { key: "Escape" });
   expect(tip()).toBeUndefined();
   expect(document.activeElement).toBe(slow);
+});
+
+it("gives each app its own bar color, and the legend matches the bars", () => {
+  for (const trial of [
+    photoshopMacTrial,
+    layeredTrial,
+    compositorPhotocraftTrial,
+  ]) {
+    const names = trial.runs.map((run) => run.app);
+    const colors = names.map((name) => timingColor(names, name));
+    expect(colors).not.toContain(undefined);
+    expect(new Set(colors).size).toBe(names.length);
+    expect(timingColor(names, "Compositor")).toBe("bg-amber-200");
+    expect(timingColor(names, "PhotoCraft")).toBe("bg-emerald-300");
+  }
+  const view = render(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={photoshopMacTrial}
+          extras={[]}
+          slug="photocraft"
+          text={photoshopPerformance}
+          summary={photoshopPerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const names = photoshopMacTrial.runs.map((run) => run.app);
+  const legend = [...view.container.querySelectorAll("li > .size-3")];
+  expect(legend).toHaveLength(names.length);
+  for (const [i, name] of names.entries()) {
+    const color = timingColor(names, name) ?? "";
+    expect(legend[i]?.classList.contains(color)).toBe(true);
+    const bars = view.container.querySelectorAll(
+      `button[aria-label*=", ${name}: "]`,
+    );
+    expect(bars.length).toBeGreaterThan(0);
+    for (const bar of bars)
+      expect(bar.getElementsByClassName(color)).toHaveLength(1);
+  }
+  view.unmount();
 });
 
 it("uses one unit for each task, and decimals only where they help", () => {

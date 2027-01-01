@@ -26,8 +26,13 @@ const palette = [
   "bg-violet-300",
   "bg-rose-300",
 ];
+const yellow = palette.indexOf("bg-amber-200");
+/** Compositor is always yellow, so the app in yellow’s place takes Compositor’s. */
 export function timingColor(names: string[], name: string) {
-  return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
+  if (name === "Compositor") return palette[yellow];
+  const index = names.indexOf(name);
+  const compositor = names.indexOf("Compositor");
+  return palette[index === yellow && compositor >= 0 ? compositor : index];
 }
 /** A bar’s length is elapsed time, against the slowest in its row. */
 export function timeWidth(values: number[], value: number) {
