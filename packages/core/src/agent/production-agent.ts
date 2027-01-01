@@ -10927,6 +10927,13 @@ async function runAgentLoopInternal(opts: {
           directStop = { message, explicit: true };
           return `Error running ${toolCall.name}: ${message}`;
         }
+        // A credential that is missing, expired or unreadable stays that way
+        // for the rest of the turn, and its message names the fix.
+        if (err instanceof CredentialUnavailableError) {
+          const message = sanitizeToolErrorValue(err.message);
+          directStop = { message, explicit: true, ownRemedy: true };
+          return `Error running ${toolCall.name}: ${message} (errorCode: ${err.errorCode})`;
+        }
         const message = sanitizeToolErrorValue(err);
         const code = typedToolErrorCode(err);
         const errorCode =

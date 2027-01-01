@@ -459,7 +459,9 @@ function useFallbackToken(secretKey: string | undefined) {
     known:
       !secretKey || (state?.key === secretKey && secret?.status !== "unknown"),
     secret:
-      secret?.status === "set" || secret?.status === "invalid"
+      secret?.status === "set" ||
+      secret?.status === "invalid" ||
+      secret?.status === "unreadable"
         ? secret
         : undefined,
   };
@@ -477,20 +479,26 @@ function TokenConnectedRow({
   return (
     <SettingsRow
       label={
-        secret.status === "invalid"
-          ? t("mcpIntegrations.connectionError")
-          : t("mcpIntegrations.connected")
+        secret.status === "unreadable"
+          ? t("secrets.unreadable")
+          : secret.status === "invalid"
+            ? t("mcpIntegrations.connectionError")
+            : t("mcpIntegrations.connected")
       }
-      description={[
-        secret.method && credentialMethodLabelKey(secret.method)
-          ? t(credentialMethodLabelKey(secret.method) as string)
-          : undefined,
-        (secret.secretScope ?? secret.scope) === "user"
-          ? t("mcpIntegrations.personal")
-          : t("mcpIntegrations.sharedWithWorkspace"),
-      ]
-        .filter(Boolean)
-        .join(" · ")}
+      description={
+        secret.status === "unreadable"
+          ? t("secrets.unreadableHelp")
+          : [
+              secret.method && credentialMethodLabelKey(secret.method)
+                ? t(credentialMethodLabelKey(secret.method) as string)
+                : undefined,
+              (secret.secretScope ?? secret.scope) === "user"
+                ? t("mcpIntegrations.personal")
+                : t("mcpIntegrations.sharedWithWorkspace"),
+            ]
+              .filter(Boolean)
+              .join(" · ")
+      }
       control={
         secret.managedHere === false ? null : (
           <Button

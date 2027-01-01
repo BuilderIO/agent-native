@@ -1390,6 +1390,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "वर्कस्पेस",
   "secrets.statusUnavailable": "अनुपलब्ध",
   "secrets.unreadable": "पढ़ा नहीं जा सकता",
+  "secrets.unreadableHelp":
+    "सहेजा गया है, लेकिन यह डिप्लॉयमेंट इसे डिक्रिप्ट नहीं कर सकता। इसे फिर से सहेजें या हटाएँ।",
   "secrets.required": "आवश्यक",
   "secrets.searchKeys": "कुंजियां खोजें...",
   "secrets.usePersonalKey": "इसके बजाय पर्सनल कुंजी का उपयोग करें",

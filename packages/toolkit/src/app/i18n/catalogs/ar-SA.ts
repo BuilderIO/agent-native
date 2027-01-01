@@ -1418,6 +1418,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "مساحة العمل",
   "secrets.statusUnavailable": "غير متاح",
   "secrets.unreadable": "غير قابل للقراءة",
+  "secrets.unreadableHelp":
+    "محفوظ، لكن هذا النشر لا يستطيع فك تشفيره. احفظه مرة أخرى أو أزله.",
   "secrets.required": "مطلوب",
   "secrets.searchKeys": "البحث عن مفاتيح...",
   "secrets.usePersonalKey": "استخدام مفتاح شخصي بدلاً من ذلك",

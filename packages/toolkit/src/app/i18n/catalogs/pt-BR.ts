@@ -1064,6 +1064,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "Espaço de trabalho",
   "secrets.statusUnavailable": "Indisponível",
   "secrets.unreadable": "Ilegível",
+  "secrets.unreadableHelp":
+    "Salvo, mas esta implantação não consegue descriptografá-lo. Salve novamente ou remova.",
   "secrets.required": "Obrigatório",
   "secrets.searchKeys": "Pesquisar chaves...",
   "secrets.usePersonalKey": "Usar uma chave pessoal",

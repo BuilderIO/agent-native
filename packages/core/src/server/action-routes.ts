@@ -65,6 +65,7 @@ import {
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
 import {
   APP_SECRET_KEY_MISMATCH_ERROR_CODE,
+  AppSecretDecryptionError,
   CredentialUnavailableError,
 } from "../secrets/errors.js";
 import {
@@ -1977,6 +1978,40 @@ function mountActionRoutesInternal(
                   errorCode: LLM_PROVIDER_MISSING_ERROR_CODE,
                 };
               }
+              const reportFailure = () => {
+                const captureId = captureError(
+                  privateAction ? new Error("Private content omitted") : err,
+                  {
+                    ...(privateAction
+                      ? { errorMessagePolicy: "omit" as const }
+                      : {}),
+                    route: routePath,
+                    method: reqMethod,
+                    tags: {
+                      action: name,
+                      caller: failureCaller,
+                      status_code: String(status),
+                    },
+                    ...(requestId ? { extra: { request_id: requestId } } : {}),
+                  },
+                );
+                console.error(`[agent-native] action '${name}' failed:`, {
+                  action: name,
+                  ...(requestId ? { requestId } : {}),
+                  ...(captureId ? { captureId } : {}),
+                  error: privateAction
+                    ? "Private content omitted"
+                    : (redactErrorStack(err) ?? redact(String(err))),
+                });
+              };
+              // The person sees a 409 they can act on, but a deployment that
+              // can't decrypt its own secrets is an operator failure too.
+              if (
+                err instanceof AppSecretDecryptionError ||
+                err?.errorCode === APP_SECRET_KEY_MISMATCH_ERROR_CODE
+              ) {
+                reportFailure();
+              }
               const isUserFacing =
                 isValidationError ||
                 isActionContractError(err) ||
@@ -2024,30 +2059,7 @@ function mountActionRoutesInternal(
                   ...(details === undefined ? {} : { details }),
                 };
               }
-              const captureId = captureError(
-                privateAction ? new Error("Private content omitted") : err,
-                {
-                  ...(privateAction
-                    ? { errorMessagePolicy: "omit" as const }
-                    : {}),
-                  route: routePath,
-                  method: reqMethod,
-                  tags: {
-                    action: name,
-                    caller: failureCaller,
-                    status_code: String(status),
-                  },
-                  ...(requestId ? { extra: { request_id: requestId } } : {}),
-                },
-              );
-              console.error(`[agent-native] action '${name}' failed:`, {
-                action: name,
-                ...(requestId ? { requestId } : {}),
-                ...(captureId ? { captureId } : {}),
-                error: privateAction
-                  ? "Private content omitted"
-                  : (redactErrorStack(err) ?? redact(String(err))),
-              });
+              reportFailure();
               return {
                 error: "Internal server error",
                 errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,

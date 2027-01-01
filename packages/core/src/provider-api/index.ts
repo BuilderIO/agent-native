@@ -8296,21 +8296,21 @@ function describeCredentialSource(
   grantType?: "user";
   secretScope?: CredentialSecretScope;
 } {
-  if (source.source === "oauth_token") {
-    return {
-      providerLabel,
-      method: "oauth",
-      grantType: "user",
-      secretScope: "user",
-    };
-  }
-  const method = KEY_METHOD_BY_AUTH_TYPE[authType];
   const secretScope: CredentialSecretScope | undefined =
     source.scope === "user" || source.scopeId?.startsWith("solo:")
       ? "user"
       : source.scope === "org" || source.scope === "workspace"
         ? "org"
         : undefined;
+  if (source.source === "oauth_token") {
+    return {
+      providerLabel,
+      method: "oauth",
+      grantType: "user",
+      secretScope: secretScope ?? "user",
+    };
+  }
+  const method = KEY_METHOD_BY_AUTH_TYPE[authType];
   return {
     providerLabel,
     ...(method ? { method } : {}),

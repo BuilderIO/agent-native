@@ -333,6 +333,23 @@ describe("IntegrationDetailPage", () => {
     expect(keys.removeApiKeyValue).toHaveBeenCalledWith("FIGMA_ACCESS_TOKEN");
   });
 
+  it("shows a saved token it can't decrypt as unreadable, with Remove", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_CONFIG__", { template: "design" });
+    secrets.listRegisteredSecrets.mockResolvedValueOnce([
+      { key: "FIGMA_ACCESS_TOKEN", status: "unreadable", scope: "user" },
+    ]);
+    await render("figma");
+    expect(container.textContent).toContain("Unreadable");
+    expect(container.textContent).toContain(
+      "Saved, but this deployment can't decrypt it.",
+    );
+    const remove = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Remove",
+    );
+    await act(async () => remove?.click());
+    expect(keys.removeApiKeyValue).toHaveBeenCalledWith("FIGMA_ACCESS_TOKEN");
+  });
+
   it("offers a retry when the store answers that the token status is unknown", async () => {
     vi.stubGlobal("__AGENT_NATIVE_CONFIG__", { template: "design" });
     secrets.listRegisteredSecrets.mockResolvedValueOnce([

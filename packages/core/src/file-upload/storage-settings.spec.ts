@@ -30,7 +30,10 @@ const { CredentialStoreUnavailableError } = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("../secrets/errors.js", () => ({ AppSecretDecryptionError }));
+vi.mock("../secrets/errors.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../secrets/errors.js")>()),
+  AppSecretDecryptionError,
+}));
 vi.mock("../server/credential-provider.js", () => ({
   CredentialStoreUnavailableError,
 }));

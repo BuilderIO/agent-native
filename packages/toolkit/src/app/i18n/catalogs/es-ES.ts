@@ -1074,6 +1074,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "Espacio de trabajo",
   "secrets.statusUnavailable": "No disponible",
   "secrets.unreadable": "Ilegible",
+  "secrets.unreadableHelp":
+    "Guardado, pero este despliegue no puede descifrarlo. Guárdalo de nuevo o elimínalo.",
   "secrets.required": "Obligatorio",
   "secrets.searchKeys": "Buscar claves...",
   "secrets.usePersonalKey": "Usar una clave personal en su lugar",

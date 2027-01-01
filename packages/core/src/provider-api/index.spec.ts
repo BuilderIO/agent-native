@@ -3418,10 +3418,22 @@ describe("provider API runtime", () => {
       getCredentialContext: () => credentialContext,
     });
 
-    await runtime.executeRequest({
+    const result = await runtime.executeRequest({
       provider: "jira",
       path: "/rest/api/3/project",
       connectionId: "jira-connection",
+    });
+    expect(result).toMatchObject({
+      request: {
+        credentialSources: [
+          {
+            source: "oauth_token",
+            method: "oauth",
+            grantType: "user",
+            secretScope: "org",
+          },
+        ],
+      },
     });
 
     expect(fetchMock).toHaveBeenCalledWith(

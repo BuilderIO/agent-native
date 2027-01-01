@@ -19223,7 +19223,7 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("tells the model which credential is unreadable, with its code", async () => {
+  it("stops the turn on an unreadable credential, naming it and its code", async () => {
     let streamCalls = 0;
     const { AppSecretDecryptionError } = await import("../secrets/errors.js");
     const run = vi.fn(async () => {
@@ -19289,16 +19289,15 @@ describe("runAgentLoop", () => {
         type: "tool_done",
         tool: "get-meeting",
         result:
+          "Stopped: get-meeting can't run yet: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. Do not retry it with different arguments. " +
           "Error running get-meeting: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. (errorCode: app_secret_unreadable)\n" +
           'Error details: {"reason":"unreadable","credential":"[REDACTED]"}',
         errorCode: "app_secret_unreadable",
       }),
     );
-    expect(streamCalls).toBe(2);
-    expect(events.filter((event) => event.type === "text")).toContainEqual({
-      type: "text",
-      text: "done",
-    });
+    // oracle-change: a credential error now ends the turn instead of letting
+    // the model retry, so there is no second model call to answer "done".
+    expect(streamCalls).toBe(1);
   });
 
   it("keeps the credentials a call ran with on tool_done, without keys", async () => {

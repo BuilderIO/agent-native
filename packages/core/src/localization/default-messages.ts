@@ -313,6 +313,8 @@ const messages = {
     sourceEnvironment: "Environment",
     statusUnavailable: "Unavailable",
     unreadable: "Unreadable",
+    unreadableHelp:
+      "Saved, but this deployment can't decrypt it. Save it again or remove it.",
     managedInVault:
       "Managed in the workspace Vault. Every app in this workspace uses this value.",
     openVault: "Open Vault",

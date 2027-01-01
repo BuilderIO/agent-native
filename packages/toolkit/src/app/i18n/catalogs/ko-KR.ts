@@ -1409,6 +1409,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "워크스페이스",
   "secrets.statusUnavailable": "사용할 수 없음",
   "secrets.unreadable": "읽을 수 없음",
+  "secrets.unreadableHelp":
+    "저장되어 있지만 이 배포에서 복호화할 수 없습니다. 다시 저장하거나 삭제하세요.",
   "secrets.required": "필수",
   "secrets.searchKeys": "키 검색...",
   "secrets.usePersonalKey": "대신 개인 키 사용",

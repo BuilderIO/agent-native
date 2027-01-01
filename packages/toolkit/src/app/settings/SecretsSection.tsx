@@ -597,7 +597,7 @@ function SecretCard({
       return (
         <span
           className="rounded-full bg-destructive/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-destructive"
-          title={secret.error}
+          title={t("secrets.unreadableHelp")}
         >
           {t("secrets.unreadable")}
         </span>
@@ -716,7 +716,24 @@ function SecretCard({
           ) : (
             <div className="mt-2 space-y-2">
               {secret.status === "unreadable" && (
-                <p className="text-[10px] text-destructive">{secret.error}</p>
+                <div className="flex items-start gap-2">
+                  <p className="min-w-0 flex-1 text-[10px] text-destructive">
+                    {t("secrets.unreadableHelp")}
+                  </p>
+                  {!confirmDelete && (
+                    <Button
+                      type="button"
+                      intent="danger"
+                      emphasis="outline"
+                      onClick={() => setConfirmDelete(true)}
+                      disabled={busy !== null}
+                      className="inline-flex shrink-0 items-center gap-1 rounded border border-border px-2 py-1 text-[10px] text-muted-foreground hover:text-destructive disabled:opacity-40"
+                    >
+                      <IconTrash size={10} />
+                      {t("secrets.confirmRemove")}
+                    </Button>
+                  )}
+                </div>
               )}
               {isManagedSet && (
                 <>

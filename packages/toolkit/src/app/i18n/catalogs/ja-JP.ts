@@ -1434,6 +1434,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "ワークスペース",
   "secrets.statusUnavailable": "利用できません",
   "secrets.unreadable": "読み取れません",
+  "secrets.unreadableHelp":
+    "保存されていますが、このデプロイでは復号できません。もう一度保存するか、削除してください。",
   "secrets.required": "必須",
   "secrets.searchKeys": "キーを検索...",
   "secrets.usePersonalKey": "代わりに個人用キーを使用",

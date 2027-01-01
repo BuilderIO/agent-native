@@ -1414,6 +1414,8 @@ const messages = {
   "secrets.sourceWorkspace": "Workspace",
   "secrets.statusUnavailable": "Unavailable",
   "secrets.unreadable": "Unreadable",
+  "secrets.unreadableHelp":
+    "Saved, but this deployment can't decrypt it. Save it again or remove it.",
   "secrets.required": "Required",
   "secrets.searchKeys": "Search keys...",
   "secrets.usePersonalKey": "Use a personal key instead",

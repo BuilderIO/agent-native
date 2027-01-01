@@ -8235,6 +8235,7 @@ describe("action boundary error classification", () => {
 
   it("answers an unreadable credential with a 409 that names it for the person", async () => {
     const { AppSecretDecryptionError } = await import("../secrets/errors.js");
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
     const { status, headers, result, captured } = await invoke(
       new AppSecretDecryptionError({
         key: "HUBSPOT_ACCESS_TOKEN",
@@ -8251,6 +8252,18 @@ describe("action boundary error classification", () => {
       details: { reason: "unreadable", credential: "HUBSPOT_ACCESS_TOKEN" },
     });
     expect(JSON.stringify(result)).not.toContain("org-private-id");
+    // oracle-change: a deployment that can't decrypt its secrets is an
+    // operator failure, so it is captured as well as answered.
+    expect(captured).toHaveBeenCalledOnce();
+    logged.mockRestore();
+  });
+
+  it("does not capture a credential the person hasn't set up", async () => {
+    const { CredentialUnavailableError } = await import("../secrets/errors.js");
+    const { status, captured } = await invoke(
+      new CredentialUnavailableError("missing", { key: "APOLLO_API_KEY" }),
+    );
+    expect(status).toBe(409);
     expect(captured).not.toHaveBeenCalled();
   });
 

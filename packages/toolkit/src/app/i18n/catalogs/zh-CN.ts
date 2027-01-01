@@ -1323,6 +1323,7 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.sourceWorkspace": "工作区",
   "secrets.statusUnavailable": "不可用",
   "secrets.unreadable": "无法读取",
+  "secrets.unreadableHelp": "已保存，但此部署无法解密。请重新保存或将其删除。",
   "secrets.required": "必填",
   "secrets.searchKeys": "搜索密钥...",
   "secrets.usePersonalKey": "改用个人密钥",
