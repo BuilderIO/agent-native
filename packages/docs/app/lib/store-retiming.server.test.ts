@@ -60,10 +60,8 @@ describe("notes on speed tests we’re timing again", () => {
     );
     // oracle-change: The December 30 drawing test is published, so its note is gone.
     expect(noted("illustrator")).toEqual({});
-    // oracle-change: The RAW photo test and the three-app PowerPoint test are being timed again.
-    expect(noted("lightroom")).toMatchObject(
-      retest("Adobe Lightroom", "darktable", "RawTherapee", "LightCraft"),
-    );
+    // oracle-change: The December 31 RAW photo test and the three-app PowerPoint test are published.
+    expect(noted("lightroom")).toEqual({});
     expect(noted("typora")).toEqual({});
     expect(noted("pixelmator")).toEqual({});
     // oracle-change: The December 30 retiming of how OpenClaw and Hermes Agent start is published, so neither carries a note.
