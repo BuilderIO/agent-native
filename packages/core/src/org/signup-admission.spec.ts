@@ -49,6 +49,19 @@ describe("invite-only signup admission", () => {
     });
   });
 
+  it.each(["i32537slides@maildrop.cc", "x@rotating.mailinator.com"])(
+    "refuses a throwaway inbox (%s) even for open signup",
+    async (email) => {
+      process.env.AUTH_SIGNUP = "open";
+      await expect(
+        enforceSignupAdmission({ email, emailVerified: true }),
+      ).rejects.toMatchObject({
+        status: "FORBIDDEN",
+        message: "SIGNUP_UNAVAILABLE",
+      });
+    },
+  );
+
   it("allows a pending invitation regardless of email case", async () => {
     mockExecute.mockResolvedValueOnce({ rows: [{ 1: 1 }] });
 

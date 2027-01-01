@@ -2752,6 +2752,9 @@ importers:
       diff-match-patch:
         specifier: ^1.0.5
         version: 1.0.5
+      disposable-email-domains-js:
+        specifier: 2.11.0
+        version: 2.11.0
       dotenv:
         specifier: ^17.2.1
         version: 17.4.2
@@ -20068,6 +20071,9 @@ packages:
 
   discontinuous-range@1.0.0:
     resolution: {integrity: sha512-c68LpLbO+7kP/b1Hr1qs8/BJ09F5khZGTxqxZuhzxpmwJKOgRFHJWIb9/KmqnqHhLdO55aOxFH/EGBvUQbL/RQ==}
+
+  disposable-email-domains-js@2.11.0:
+    resolution: {integrity: sha512-sBrFvBTW1Ow96R8lzGuW4rNOUHabj8cOwu5oMSfCDThZiCyrUhBV+0aiVN4Id5E4tYcdrok4MaHUwfbsYlv8bA==}
 
   dnssd-advertise@1.1.6:
     resolution: {integrity: sha512-Ndrrf6BMPalkQPd/zubL+4YghH2J9NspapQ09uDXwYbvOPkP0oaqf5CkcwJ0b50kS2O3ul6yVu+jz+RY62Cejg==}
@@ -39466,6 +39472,8 @@ snapshots:
       path-type: 4.0.0
 
   discontinuous-range@1.0.0: {}
+
+  disposable-email-domains-js@2.11.0: {}
 
   dnssd-advertise@1.1.6: {}
 

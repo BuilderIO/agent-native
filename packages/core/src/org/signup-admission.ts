@@ -1,4 +1,5 @@
 import { APIError } from "better-auth/api";
+import { isDisposableEmail } from "disposable-email-domains-js";
 
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec } from "../db/client.js";
@@ -125,6 +126,10 @@ export async function enforceSignupAdmission(
     throw new APIError("FORBIDDEN", {
       message: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     });
+  // Throwaway inboxes mint unlimited accounts, and every one of them gets a
+  // verification email. The generic refusal doesn't name the rule to a prober.
+  if (user.email && isDisposableEmail(user.email))
+    throw new APIError("FORBIDDEN", { message: AUTH_SIGNUP_UNAVAILABLE_CODE });
   if (
     user.email &&
     (await readEmailRetiredAt(getDbExec(), user.email)) !== null
