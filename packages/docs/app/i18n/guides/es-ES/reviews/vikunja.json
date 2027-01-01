@@ -5,8 +5,8 @@
       "t": "Reseña de Vikunja: ¿es una buena alternativa a Todoist en 2027?"
     },
     "rev:vikunja:edition": {
-      "h": "7ff8308ff381",
-      "t": "Probado en diciembre de 2026 en un navegador en un Mac, en una instancia autoalojada de Vikunja 2.9.1 con cuentas locales ficticias, incluido compartir un proyecto con un segundo usuario local y crear un enlace de solo lectura para compartir."
+      "h": "419c96ab93a2",
+      "t": "Revisado en diciembre de 2026 · App web autoalojada (también disponible como servicio alojado, apps de escritorio y versión de prueba para Android)"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -49,8 +49,8 @@
       "t": "**Elija Vikunja si comparte proyectos y alguien puede administrar un servidor, o si pagará €10 al mes para compartir con su hogar usando su alojamiento.** Siga con Todoist si usa el móvil para gestionar sus tareas, depende de fechas como “cada tercer viernes” o quiere empezar gratis sin configurar nada."
     },
     "rev:vikunja:feedback": {
-      "h": "53ebf21e99e1",
-      "t": "Utilizamos Vikunja 2.9.1 en un navegador en un Mac, en nuestra propia copia local con cuentas desechables y tareas inventadas, incluido compartir un proyecto con una segunda cuenta local y crear un enlace para compartir. Probamos una muestra de dos filas y un CSV exportado desde Todoist. Usamos la documentación del fabricante para la importación directa, el alojamiento de pago, los recordatorios por correo electrónico y las aplicaciones móviles."
+      "h": "f66eb185d34f",
+      "t": "Utilizamos Vikunja 2.9.1 en un navegador en un Mac, en nuestra propia copia local con cuentas desechables (alex y sam) y tareas inventadas (un proyecto Neighborhood Tool Library), incluido compartir un proyecto con una segunda cuenta local y crear un enlace de solo lectura para compartir. Probamos una muestra de dos filas (donde @Rooms se quedó en el título y «every Friday» perdió tanto la fecha como la repetición), un CSV exportado desde Todoist (donde siete tareas se convirtieron en once filas y una subtarea perdió su enlace principal) y 10 plantillas sin fecha (las 10 conservaron los títulos de sus tareas). Usamos la documentación del fabricante para la importación directa, el alojamiento de pago, los recordatorios por correo electrónico y las aplicaciones móviles."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -61,8 +61,8 @@
       "t": "Aloja **Vikunja** en tu propio servidor para compartir proyectos sin pagar por persona. Todoist te ofrece más opciones para tareas periódicas."
     },
     "rev:vikunja:v.good[0]": {
-      "h": "99fbde328fd6",
-      "t": "**Puede compartir con tantas personas como quiera.** Puede compartir un proyecto con una persona, un equipo o cualquiera que tenga el enlace, gratis en su propio servidor. El plan gratuito de Todoist se limita a cinco proyectos personales con cinco personas cada uno, además de cinco proyectos de equipo."
+      "h": "3c46d04f6435",
+      "t": "**Puedes compartir con tantas personas como quieras.** Un proyecto puede compartirse con una persona, un equipo o cualquiera que tenga el enlace, gratis en tu propio servidor. El plan gratuito de Todoist se limita a cinco proyectos personales con cinco personas cada uno, además de cinco proyectos de equipo."
     },
     "rev:vikunja:v.good[1]": {
       "h": "07307fe7db40",
@@ -73,16 +73,16 @@
       "t": "**Una sola línea escrita puede configurar una tarea completa.** Escriba “every 2 weeks” o “next monday at 10:00” y Vikunja configura la repetición o la fecha, las etiquetas y la prioridad desde esa misma línea."
     },
     "rev:vikunja:v.bad[0]": {
-      "h": "615eb5fc6cb9",
-      "t": "**Alguien tiene que gestionarlo.** Si lo aloja usted mismo, se ocupa de las actualizaciones, las copias de seguridad y de mantenerlo en línea; o puede pagar a Vikunja para que lo aloje: €4 al mes para una persona o €10 para un hogar de hasta cinco."
+      "h": "e16d4023e212",
+      "t": "**Alguien tiene que gestionarlo.** Si lo alojas tú mismo, te ocupas de las actualizaciones, las copias de seguridad y de mantenerlo en línea. O paga a Vikunja para que lo aloje, €4 al mes para una persona o €10 para un hogar de hasta cinco."
     },
     "rev:vikunja:v.bad[1]": {
       "h": "e9c8a855392f",
       "t": "**Las apps para móviles aún no están listas.** Android tiene una versión de prueba y la app para iPhone todavía no está disponible, así que, si su lista de tareas está en el móvil, siga con Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "19a61a6f7f5f",
-      "t": "**Las fechas repetidas tienen límites y pueden desaparecer al importar CSV.** Vikunja no puede repetir con una regla como el primer martes del mes, y nuestra importación CSV eliminó “todos los viernes” sin fecha, sin repetición y sin aviso."
+      "h": "e5341cdfe6dd",
+      "t": "**Las fechas repetidas tienen límites y pueden desaparecer al importar CSV.** Vikunja no puede repetir con una regla como el primer martes del mes, y una importación CSV de Todoist puede eliminar reglas como «every Friday» sin fecha, sin repetición y sin aviso."
     },
     "rev:vikunja:win.alt": {
       "h": "afd151bd0c89",
@@ -97,8 +97,8 @@
       "t": "¿Puedo pasar mis tareas de Todoist a Vikunja?"
     },
     "rev:vikunja:compat.body": {
-      "h": "1e76f036aa09",
-      "t": "**Siete tareas se convirtieron en once filas** cuando importamos un CSV de Todoist. Incluso después de hacer coincidir las columnas, la subtarea perdió su enlace con la tarea principal."
+      "h": "645e1a85f292",
+      "t": "**Una importación CSV de Todoist puede dividir tareas en filas adicionales y desvincular subtareas de sus tareas principales.** Cuenta con tener que limpiar a mano las listas importadas."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "Qué importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "e8a15714489e",
-      "t": "**No confíes en una importación CSV para las fechas de vencimiento.** Ninguna de las 16 fechas que escribimos en Todoist llegó bien, y las prioridades se invirtieron. Parte de la pérdida se debe a la exportación de Todoist, que no incluye la próxima fecha de una tarea repetida. «Cada viernes» perdió tanto la fecha como la repetición. Los títulos de las tareas sí llegaron en las 10 plantillas que abrimos, que no tenían fechas."
+      "h": "d3023276de43",
+      "t": "**No confíes en una importación CSV para las fechas de vencimiento.** Ninguna de las fechas de vencimiento de Todoist llegó bien, y las prioridades se invirtieron. Parte de la pérdida se debe a la exportación de Todoist, que no incluye la próxima fecha de una tarea repetida, así que reglas como «every Friday» pierden tanto la fecha como la repetición. Los títulos simples de tareas sin fechas sí llegaron intactos."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Fechas perdidas o erróneas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "5aaec6e5e2be",
-      "t": "En una muestra independiente de dos filas, elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó los nombres de las dos tareas. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
+      "h": "169815b2851a",
+      "t": "Hacer coincidir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conserva los nombres de las tareas, aunque las etiquetas pueden quedarse dentro del título y **reglas como «every Friday» pierden tanto la fecha como la repetición**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -145,24 +145,24 @@
       "t": "**Cualquiera con un enlace para compartir puede abrir el proyecto sin una cuenta.** Tú decides si puede editar tareas o solo leerlas.\n\nTodoist deja entrar hasta cinco personas en cada uno de cinco proyectos personales gratuitos, con cinco proyectos de equipo además. Si ejecutas Vikunja en tu propio servidor, puedes compartirlo gratis con cualquier número de personas.\n\nTambién puedes dar a una persona o equipo acceso de lectura o edición. Para dejar de compartir con un usuario o desactivar un enlace, elimínalo en el panel para compartir.\n\nEn el alojamiento de pago de Vikunja, el plan de 4 € solo comparte mediante enlace. Compartir entre cuentas empieza en 10 € al mes para hasta cinco personas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
-      "h": "f2a338d041e6",
-      "t": "Vikunja 2.9.1 autoalojado en un Mac con cuentas locales ficticias (alex y sam) en un proyecto sintético Neighborhood Tool Library."
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "Cómo funciona el uso compartido"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "9e5ff86cd85c",
       "t": "Los límites de Todoist"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Precios de Vikunja"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
       "t": "¿Puede Vikunja mostrar mis tareas en un cronograma?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "a26037d0d52c",
-      "t": "**Cada proyecto incluye una línea de tiempo gratuita.** Un clic cambia entre línea de tiempo, lista, tablero y tabla.\n\nEn la línea de tiempo, llamada Gantt en Vikunja, cada tarea es una barra desde su inicio hasta su fin. Edita las fechas de una tarea para mover su barra. Arrastrar la barra no cambió las fechas en la versión gratuita autohospedada que probamos.\n\nSi piensas en semanas y meses, ten en cuenta que no hay calendario dentro de Vikunja. Todoist tiene uno, pero solo en sus planes de pago."
+      "h": "e3d4e46b8259",
+      "t": "**Cada proyecto incluye una línea de tiempo gratuita.** Un clic cambia entre línea de tiempo, lista, tablero y tabla.\n\nEn la línea de tiempo, llamada Gantt en Vikunja, cada tarea es una barra desde su inicio hasta su fin. Edita las fechas de una tarea para mover su barra, porque arrastrar la barra no cambió las fechas en la versión gratuita autohospedada.\n\nSi piensas en semanas y meses, ten en cuenta que no hay calendario dentro de Vikunja. Todoist tiene uno, pero solo en sus planes de pago."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -229,8 +229,8 @@
       "t": "¿Vikunja es gratis?"
     },
     "rev:vikunja:qa[0][1]": {
-      "h": "d8c4d90c875d",
-      "t": "Sí, en su propio servidor y para cualquier número de personas. El alojamiento cuesta €4 al mes para una persona o €10 para un hogar de hasta cinco (€40 o €99 al año); los equipos pagan €5 por persona al mes (€50 al año), con IVA incluido."
+      "h": "be04c24ab084",
+      "t": "Sí, en tu propio servidor y para cualquier número de personas. El alojamiento cuesta €4 al mes para una persona o €10 para un hogar de hasta cinco (€40 o €99 al año). Los equipos pagan €5 por persona al mes (€50 al año), con IVA incluido."
     },
     "rev:vikunja:qa[0][2]": {
       "h": "30564db99b42",
@@ -265,8 +265,8 @@
       "t": "¿Tiene Vikunja un contador de tiempo?"
     },
     "rev:vikunja:qa[3][1]": {
-      "h": "a911bd402918",
-      "t": "**Solo para sus evaluadores privados.** El temporizador está en Pro, un complemento de pago para quienes alojan la app por su cuenta que aún no está a la venta; en su lugar, puede apuntarse a la lista de espera."
+      "h": "8a12ce30a56d",
+      "t": "**Solo para sus evaluadores privados.** El temporizador está en Pro, un complemento de pago para quienes alojan la app por su cuenta que aún no está a la venta. En su lugar, puedes apuntarte a la lista de espera."
     },
     "rev:vikunja:qa[3][2]": {
       "h": "3e2db9287605",
@@ -361,8 +361,8 @@
       "t": "El plan gratuito de Todoist guarda tres."
     },
     "rev:vikunja:note:import": {
-      "h": "1dfc96a5aa0c",
-      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. Vikunja importó nuestro CSV de Todoist, pero ninguna fecha de vencimiento llegó bien y las prioridades se invirtieron."
+      "h": "c80234daaf7b",
+      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. En nuestra importación CSV desde Todoist, ninguna fecha de vencimiento llegó bien y las prioridades se invirtieron."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -415,10 +415,6 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "Cómo cronometramos las tareas y cada ejecución"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
-      "h": "30564db99b42",
-      "t": "Precios de Vikunja"
     },
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",

@@ -1,5 +1,4 @@
 [
-  "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
   "/apps/alternatives/arc/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/alternatives/autocad/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/alternatives/autocad/ QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
@@ -43,7 +42,6 @@
   "/apps/reviews/librecad/ We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
   "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
-  "/apps/reviews/open-webui/ 10 of 10 sample chats",
   "/apps/reviews/pdfcraft/ Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
   "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",

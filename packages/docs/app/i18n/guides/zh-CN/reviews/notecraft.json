@@ -50,11 +50,11 @@
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
-      "t": "NoteCraft 的功能评级为 C。在 Agent-Native 中，“发送页面”无法导出我们的笔记本，而且该应用没有录音和分区锁定功能。\n\n我们不把错误报告计入用户反馈数量，因为人们通常会在出现故障时提交报告。"
+      "t": "NoteCraft 的功能评级为 C。在 Agent-Native 中，Send Page 无法导出我们的笔记本，而且该应用没有录音和分区锁定功能。\n\n我们不把错误报告计入用户反馈数量，因为人们通常会在出现故障时提交报告。"
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。我们尝试迁移了五个 OneNote 笔记本，并检查图片、手写内容和页面日期的处理情况。"
+      "h": "712aa68185f2",
+      "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。了解从 OneNote 迁移时哪些内容能保留下来，以及笔迹和导出会在哪些地方出错。"
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "在另一项单独测试中，我们在 Linux 上测试了 NoteCraft 0.0.44 命令行导入器从公开测试集中的 9 个 .one 分区和 1 个 .onepkg 笔记本包提取文本的效果。全部 10 个文件均通过测试。我们没有将副本导回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "在另一项 Mac 测试中，5 个课程笔记本里有 2 个各自包含超过 1,000 张图片。我们检查了其中一个笔记本中两页的笔迹位置。"
+      "h": "c845e52ddd17",
+      "t": "在另一项单独的 Mac 检查中，独立导入器转换了 5 本课程笔记本中的 5 本，并在 5 本中的 2 本里提示有图片或文件缺失（其中两本各自包含超过 1,000 张图片）。我们检查了其中一本笔记本中两页的笔迹位置。在单独配置好文本识别器后，NoteCraft 0.0.44 在误读了该图片的三个早期版本后，最终找到了仅出现在图片中的一个词。在 Mac 上的 Agent-Native 版 NoteCraft 0.0.42 中，Ink to Text 两次均发生崩溃。"
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "预期情况"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 个中有 5 个成功转换"
+      "h": "edda5b02946e",
+      "t": "已转换，请检查媒体文件"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "Mac 导入器在五本笔记本中的两本里标出**图片或文件缺失**，笔迹可能高出约两行。"
+      "h": "fb4a7230d9f1",
+      "t": "Mac 导入器转换了我们尝试的每一本笔记本，不过在部分笔记本中标出了**图片或文件缺失**。笔迹可能高出约两行。"
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "我可以在图片旁边记笔记吗？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
-      "t": "**你可以移动标签而不移动图片。** 这样可以在一幅印刷品下方留出图注的空间，在另一幅旁边留评论的位置。\n\n我们输入的笔记停留在我们放置的位置，即便重启后也是如此。"
+      "h": "e8c7ff29ce4e",
+      "t": "**你可以移动标签而不移动图片。**这样可以在一幅版画下方留出图注的空间，在另一幅旁边留评论的位置。\n\n重启后，输入的笔记依然停留在我们放置的位置。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -217,8 +217,8 @@
       "t": "我能跨页面搜索，又不丢掉当前所在位置吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**搜索结果会保留在打开页面的旁边。**你可以来回查看匹配项，而不必重新开始。\n\nAgent-Native 中的 NoteCraft 0.0.42 无法读取我们图片中的文字，因为其文本读取器所需的文件缺失。\n\n单独设置好文本读取器后，NoteCraft 0.0.44 只凭一张图片中出现过的词语就找到了正确的笔记。它误读了该图片的三个早期版本，因此没有结果并不代表没有匹配项。"
+      "h": "6d7a05126f75",
+      "t": "**搜索结果会保留在打开页面的旁边。**你可以来回查看匹配项，而不必重新开始。\n\nAgent-Native 中的版本无法搜索图片内的文字，因为文本读取器所需的文件缺失。\n\n在单独配置好文本读取器的 NoteCraft 自家桌面应用中，图片搜索可以找到图像中的词语，但当文字较难辨认时也可能漏掉。没有搜到结果并不代表没有匹配项。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "“应用和模组”中的 NoteCraft"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "Agent-Native 中的 NoteCraft 0.0.42 在我们的 Mac 上无法导入文件。文件选择器从未打开。NoteCraft 独立的 Mac 导入工具转换了全部五本笔记本，但在两本里标出了图片或文件缺失。笔迹可能高出约两行。"
+      "h": "9cf4e48d3edd",
+      "t": "Agent-Native 中的 NoteCraft 无法导入文件，因为文件选择器从未打开。NoteCraft 独立的 Mac 导入工具转换了我们尝试的每一本笔记本，但在部分笔记本中标出了图片或文件缺失。笔迹可能高出约两行。"
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "OneNote 网页版导出需要使用个人 OneDrive 笔记本。NoteCraft 自家的桌面应用会将页面保存在文件夹中，但在 Agent-Native 中，“发送页面”无法导出笔记本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "在 Mac 上，两次选择“Ink to Text”都导致 Agent-Native 中的 NoteCraft 0.0.42 崩溃。我们保存的笔迹还在，但没有转换成文字。"
+      "h": "43ed59b774f0",
+      "t": "在 Mac 上每次尝试选择“Ink to Text”都会导致 Agent-Native 中的 NoteCraft 崩溃。已保存的笔迹保留了下来，但没有转换成文字。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "Agent-Native 中的 NoteCraft 0.0.42 无法读取我们图片中的文字，因为其文本识别器所需的文件缺失。"
+      "h": "6aec8f68026a",
+      "t": "Agent-Native 中的 NoteCraft 无法读取图片中的文字，因为文本识别器所需的文件缺失。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**请保留原笔记本。**NoteCraft 的独立导入器可以转换 OneNote 分区，但我们没有找到将可编辑笔记本导回去的方法。"
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "在 Agent-Native 中的 NoteCraft 0.0.42 里，我们的修改在重启后仍然保留，但 Page Versions 只列出了当前页面。我们无法恢复更早的版本。"
+      "h": "58368d93e65e",
+      "t": "在 Agent-Native 中，修改在重启后仍然保留，但 Page Versions 只列出了当前页面，因此我们无法恢复更早的版本。"
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",

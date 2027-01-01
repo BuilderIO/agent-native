@@ -109,8 +109,8 @@
       "t": "Pitch et l’importation"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft est un éditeur gratuit pour les présentations PowerPoint existantes. La version installée par Get **ne peut pas utiliser les polices de votre ordinateur**. Vérifiez donc soigneusement les modèles de votre entreprise."
+      "h": "31b60f33d162",
+      "t": "DeckCraft est un éditeur gratuit pour les présentations PowerPoint existantes. La version que vous installez ici **ne peut pas utiliser les polices de votre ordinateur**. Vérifiez donc soigneusement les modèles de votre entreprise."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "À quoi s'attendre"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "12 sur 19 réussis"
+      "h": "7a6dbcbc7cd8",
+      "t": "Plus de la moitié a réussi"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "Nécessite une offre Pitch payante"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "Sur 19 fichiers PowerPoint, **12 s’affichaient correctement dans DeckCraft puis dans PowerPoint**, avec notre modification intacte. Pitch n’exporte en PowerPoint qu’avec une offre payante (l’offre gratuite exporte un PDF à la marque Pitch), et nous n’en avons testé aucun."
+      "h": "145d96313c61",
+      "t": "Plus de la moitié des fichiers PowerPoint essayés **s’affichait correctement dans DeckCraft puis dans PowerPoint**, avec notre modification intacte. Pitch n’exporte en PowerPoint qu’avec une offre payante (l’offre gratuite exporte un PDF à la marque Pitch), et nous n’en avons testé aucun."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**Gardez Pitch pour la modification en direct ou pour savoir quelles diapositives un client a consultées.** Le suivi détaillé nécessite Team ou une offre supérieure, tandis que DeckCraft ne suit pas les visites et que nous n’avons pas pu confirmer que Open Slide le fait.\n\n**Choisissez DeckCraft pour modifier et envoyer gratuitement des fichiers PowerPoint**, ou **choisissez Open Slide** pour créer de nouvelles présentations avec un agent de programmation et les publier sur votre propre site.\n\nSi le coût est votre principale préoccupation, essayez d’abord l’offre gratuite de Pitch."
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "Les images de DeckCraft montrent l’application Mac, tandis que Get installe l’éditeur web. L’image d’Open Slide montre notre version Agent-Native.\n\nNous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide. Nous lui avons donc attribué zéro en Compatibilité.\n\nNous avons importé dans Pitch pour Mac 2.158.0 une présentation PowerPoint publique de la NASA et examiné sa couverture et une diapositive avec photo. Nous n’avons pas testé de fichier provenant de Pitch. Pitch peut exporter des fichiers PowerPoint. Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code source d’Open Slide 2.6.0. Les autres fonctionnalités d’Open Slide sont décrites dans sa documentation et son code source 2.6.0. Nous n’avons évalué les diapositives rédigées par un agent d’IA dans aucune de ces applications. Les fonctionnalités de DeckCraft viennent de sa documentation et du code de la version 0.20.0, ainsi que d’une modification inachevée qui ajouterait la modification en direct. Nous avons testé son édition web avec 19 fichiers PowerPoint publiés pour notre guide PowerPoint : 12 ont réussi. Nous avons vérifié des diapositives exemples dans l’édition web de DeckCraft et de nouveau dans PowerPoint. Nous n’avons pas essayé de présentation exportée depuis Pitch.\n\nNous citons des commentaires de Hacker News, GitHub, le Figma Forum et How-To Geek. Les signalements de bugs et les demandes d’assistance ne comptent pas dans la note."
+      "h": "010dc0086332",
+      "t": "Les images de DeckCraft montrent l’application Mac, tandis qu’Agent-Native installe l’éditeur web. L’image d’Open Slide montre notre version Agent-Native.\n\nNous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide. Nous lui avons donc attribué zéro en Compatibilité.\n\nNous avons importé dans Pitch pour Mac 2.158.0 une présentation PowerPoint publique de la NASA et examiné sa couverture et une diapositive avec photo. Nous n’avons pas testé de fichier provenant de Pitch. Pitch peut exporter des fichiers PowerPoint. Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code source d’Open Slide 2.6.0. Les autres fonctionnalités d’Open Slide sont décrites dans sa documentation et son code source 2.6.0. Les fonctionnalités, limites et tarifs de Pitch viennent de son centre d’aide et de sa page de tarifs. Nous n’avons évalué les diapositives rédigées par un agent d’IA dans aucune de ces applications. Les fonctionnalités de DeckCraft viennent de sa documentation et du code de la version 0.20.0, ainsi que d’une modification inachevée qui ajouterait la modification en direct. Nous avons testé son édition web avec 19 fichiers PowerPoint publiés pour notre guide PowerPoint : 12 sur 19 ont réussi, en vérifiant des diapositives exemples dans l’édition web de DeckCraft et de nouveau dans PowerPoint. Nous n’avons pas essayé de présentation exportée depuis Pitch.\n\nNous citons des commentaires de Hacker News, GitHub, le Figma Forum et How-To Geek. Les signalements de bugs et les demandes d’assistance ne comptent pas dans la note."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",

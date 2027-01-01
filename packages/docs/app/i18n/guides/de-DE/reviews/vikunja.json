@@ -5,8 +5,8 @@
       "t": "Vikunja im Test: Ist es 2027 eine gute Todoist-Alternative?"
     },
     "rev:vikunja:edition": {
-      "h": "7ff8308ff381",
-      "t": "Getestet im Dezember 2026 in einem Browser auf einem Mac auf einer selbst gehosteten Vikunja 2.9.1-Instanz mit lokalen fiktiven Konten, einschließlich des Teilens eines Projekts mit einem zweiten lokalen Nutzer und des Erstellens eines schreibgeschützten Freigabelinks."
+      "h": "419c96ab93a2",
+      "t": "Geprüft im Dezember 2026 · Selbst gehostete Web-App (auch als gehosteter Dienst, als Desktop-Apps und als Android-Testversion verfügbar)"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -49,8 +49,8 @@
       "t": "**Wählen Sie Vikunja, wenn Sie Projekte teilen und jemand einen Server betreiben kann oder Sie für das Hosting Ihres Haushalts €10 im Monat zahlen möchten.** Bleiben Sie bei Todoist, wenn Sie hauptsächlich Ihr Handy nutzen, auf Datumsangaben wie „every third Friday“ angewiesen sind oder kostenlos ohne Einrichtung loslegen möchten."
     },
     "rev:vikunja:feedback": {
-      "h": "53ebf21e99e1",
-      "t": "Wir haben Vikunja 2.9.1 in einem Browser auf einem Mac verwendet, auf unserer eigenen lokalen Kopie mit Wegwerfkonten und erfundenen Aufgaben, einschließlich des Teilens eines Projekts mit einem zweiten lokalen Konto und des Erstellens eines Freigabelinks. Wir haben ein Zwei-Zeilen-Beispiel und eine aus Todoist exportierte CSV ausprobiert. Für direkten Import, kostenpflichtiges Hosting, E-Mail-Erinnerungen und mobile Apps haben wir die Dokumentation des Herstellers verwendet."
+      "h": "f66eb185d34f",
+      "t": "Wir haben Vikunja 2.9.1 in einem Browser auf einem Mac verwendet, auf unserer eigenen lokalen Kopie mit Wegwerfkonten (alex und sam) und erfundenen Aufgaben (ein Projekt Neighborhood Tool Library), einschließlich des Teilens eines Projekts mit einem zweiten lokalen Konto und des Erstellens eines schreibgeschützten Freigabelinks. Wir haben ein Zwei-Zeilen-Beispiel (bei dem @Rooms im Titel blieb und „every Friday“ sowohl Datum als auch Wiederholung verlor), eine aus Todoist exportierte CSV (bei der sieben Aufgaben zu elf Zeilen wurden und eine Teilaufgabe ihre übergeordnete Verknüpfung verlor) und 10 datumlose Vorlagen (alle 10 behielten ihre Aufgabentitel) ausprobiert. Für direkten Import, kostenpflichtiges Hosting, E-Mail-Erinnerungen und mobile Apps haben wir die Dokumentation des Herstellers verwendet."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -61,7 +61,7 @@
       "t": "Hoste **Vikunja** selbst, um Projekte zu teilen, ohne pro Person zu bezahlen. Todoist bietet dir mehr Optionen für wiederkehrende Aufgaben."
     },
     "rev:vikunja:v.good[0]": {
-      "h": "99fbde328fd6",
+      "h": "3c46d04f6435",
       "t": "**Sie können beliebig viele Personen einladen.** Ein Projekt lässt sich kostenlos auf Ihrem eigenen Server mit einer Person, einem Team oder allen Personen mit dem Link teilen. Beim kostenlosen Todoist-Tarif ist Schluss bei fünf persönlichen Projekten mit jeweils fünf Personen sowie fünf Teamprojekten."
     },
     "rev:vikunja:v.good[1]": {
@@ -73,7 +73,7 @@
       "t": "**Mit einer einzigen Eingabe richten Sie eine ganze Aufgabe ein.** Geben Sie „every 2 weeks“ oder „next monday at 10:00“ ein. Vikunja legt anhand derselben Zeile die Wiederholung oder das Datum, Labels und die Priorität fest."
     },
     "rev:vikunja:v.bad[0]": {
-      "h": "615eb5fc6cb9",
+      "h": "e16d4023e212",
       "t": "**Jemand muss die App betreiben.** Wenn Sie sie selbst hosten, kümmern Sie sich um Updates, Backups und den laufenden Betrieb. Oder Sie zahlen für das Hosting durch Vikunja: €4 im Monat für eine Person oder €10 für einen Haushalt mit bis zu fünf Personen."
     },
     "rev:vikunja:v.bad[1]": {
@@ -81,8 +81,8 @@
       "t": "**Die Smartphone-Apps sind noch nicht einsatzbereit.** Für Android gibt es eine Testversion, und die iPhone-App ist noch nicht erschienen. Wenn Ihre To-do-Liste auf dem Smartphone verfügbar sein muss, bleiben Sie bei Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "19a61a6f7f5f",
-      "t": "**Sich wiederholende Daten haben Grenzen und können beim CSV-Import verschwinden.** Vikunja kann nicht nach einer Regel wie dem ersten Dienstag des Monats wiederholen, und unser CSV-Import entfernte „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung."
+      "h": "e5341cdfe6dd",
+      "t": "**Sich wiederholende Daten haben Grenzen und können beim CSV-Import verschwinden.** Vikunja kann nicht nach einer Regel wie dem ersten Dienstag des Monats wiederholen, und ein Todoist-CSV-Import kann Regeln wie „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung weglassen."
     },
     "rev:vikunja:win.alt": {
       "h": "afd151bd0c89",
@@ -97,8 +97,8 @@
       "t": "Kann ich meine Todoist-Aufgaben zu Vikunja übertragen?"
     },
     "rev:vikunja:compat.body": {
-      "h": "1e76f036aa09",
-      "t": "**Aus sieben Aufgaben wurden elf Zeilen**, als wir eine Todoist-CSV importierten. Selbst nachdem wir die Spalten zugeordnet hatten, verlor die Teilaufgabe ihre Verknüpfung zur übergeordneten Aufgabe."
+      "h": "645e1a85f292",
+      "t": "**Ein Todoist-CSV-Import kann Aufgaben in zusätzliche Zeilen aufteilen und Teilaufgaben von ihren übergeordneten Aufgaben trennen.** Planen Sie ein, importierte Listen von Hand aufzuräumen."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "e8a15714489e",
-      "t": "**Verlassen Sie sich bei Fälligkeitsterminen nicht auf einen CSV-Import.** Keiner der 16 Termine, die wir in Todoist eingetippt hatten, kam richtig an, und die Prioritäten wurden umgekehrt. Ein Teil des Verlusts liegt am Export von Todoist, der den nächsten Termin einer wiederkehrenden Aufgabe weglässt. Bei „jeden Freitag“ gingen sowohl der Termin als auch die Wiederholung verloren. Die Aufgabentitel kamen in allen 10 geöffneten Vorlagen an, die keine Termine hatten."
+      "h": "d3023276de43",
+      "t": "**Verlassen Sie sich bei Fälligkeitsterminen nicht auf einen CSV-Import.** Keiner der Fälligkeitstermine aus Todoist kam richtig an, und die Prioritäten wurden umgekehrt. Ein Teil des Verlusts liegt am Export von Todoist, der den nächsten Termin einer wiederkehrenden Aufgabe weglässt, sodass Regeln wie „every Friday“ sowohl Datum als auch Wiederholung verlieren. Einfache Aufgabentitel ohne Termine kamen unversehrt an."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Termine verloren oder falsch"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "5aaec6e5e2be",
-      "t": "In einem separaten Zwei-Zeilen-Beispiel bewahrte das Wählen der Titel- und Fälligkeitsdatumsspalten und das Leerenlassen der Priorität beide Aufgabennamen. @Rooms blieb im Titel, und **„every Friday“ verlor sowohl das Datum als auch die Wiederholung**."
+      "h": "169815b2851a",
+      "t": "Das Zuordnen der Titel- und Fälligkeitsdatumsspalten und das Leerenlassen der Priorität bewahrt Aufgabennamen, allerdings können Labels im Titel bleiben und **Regeln wie „every Friday“ verlieren sowohl Datum als auch Wiederholung**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -145,24 +145,24 @@
       "t": "**Jeder mit einem Freigabelink kann das Projekt ohne Konto öffnen.** Sie entscheiden, ob Aufgaben bearbeitet oder nur gelesen werden können.\n\nTodoist lässt bis zu fünf Personen in jedes von fünf kostenlosen persönlichen Projekten, mit fünf Teamprojekten zusätzlich. Wenn Sie Vikunja auf Ihrem eigenen Server betreiben, können Sie kostenlos mit beliebig vielen Personen teilen.\n\nSie können einer Person oder einem Team auch Lese- oder Bearbeitungszugriff geben. Um die Freigabe für einen Nutzer zu beenden oder einen Link zu deaktivieren, entfernen Sie sie im Freigabepanel.\n\nBeim kostenpflichtigen Hosting von Vikunja teilt der €4-Plan nur per Link. Die Freigabe zwischen Konten beginnt bei €10 pro Monat für bis zu fünf Personen."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
-      "h": "f2a338d041e6",
-      "t": "Selbst gehostetes Vikunja 2.9.1 auf einem Mac mit lokalen fiktiven Konten (alex und sam) in einem synthetischen Projekt der Neighborhood Tool Library."
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "So funktioniert das Teilen"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "9e5ff86cd85c",
       "t": "Die Limits von Todoist"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Die Preise von Vikunja"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
       "t": "Kann Vikunja meine Aufgaben auf einer Zeitachse anzeigen?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "a26037d0d52c",
-      "t": "**Jedes Projekt enthält eine kostenlose Zeitachse.** Ein Klick wechselt zwischen Zeitachse, Liste, Board und Tabelle.\n\nAuf der Zeitachse, in Vikunja Gantt genannt, ist jede Aufgabe ein Balken von ihrem Anfang bis zu ihrem Ende. Bearbeiten Sie die Daten einer Aufgabe, um ihren Balken zu verschieben. Das Ziehen des Balkens änderte die Daten in der kostenlosen selbst gehosteten Version, die wir getestet haben, nicht.\n\nWenn Sie in Wochen und Monaten denken, beachten Sie, dass es in Vikunja keinen Kalender gibt. Todoist hat einen, aber nur in den kostenpflichtigen Plänen."
+      "h": "e3d4e46b8259",
+      "t": "**Jedes Projekt enthält eine kostenlose Zeitachse.** Ein Klick wechselt zwischen Zeitachse, Liste, Board und Tabelle.\n\nAuf der Zeitachse, in Vikunja Gantt genannt, ist jede Aufgabe ein Balken von ihrem Anfang bis zu ihrem Ende. Bearbeiten Sie die Daten einer Aufgabe, um ihren Balken zu verschieben, denn das Ziehen des Balkens änderte die Daten in der kostenlosen selbst gehosteten Version nicht.\n\nWenn Sie in Wochen und Monaten denken, beachten Sie, dass es in Vikunja keinen Kalender gibt. Todoist hat einen, aber nur in den kostenpflichtigen Plänen."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -229,7 +229,7 @@
       "t": "Ist Vikunja kostenlos?"
     },
     "rev:vikunja:qa[0][1]": {
-      "h": "d8c4d90c875d",
+      "h": "be04c24ab084",
       "t": "Ja, auf Ihrem eigenen Server und mit beliebig vielen Personen. Das Hosting kostet €4 im Monat für eine Person oder €10 für einen Haushalt mit bis zu fünf Personen (€40 oder €99 im Jahr). Teams zahlen monatlich €5 pro Person (€50 im Jahr), inklusive Mehrwertsteuer."
     },
     "rev:vikunja:qa[0][2]": {
@@ -265,7 +265,7 @@
       "t": "Hat Vikunja eine Zeiterfassung?"
     },
     "rev:vikunja:qa[3][1]": {
-      "h": "a911bd402918",
+      "h": "8a12ce30a56d",
       "t": "**Nur für private Tester.** Der Timer ist Teil von Pro, einem kostenpflichtigen Zusatz für Selbsthoster, der noch nicht erhältlich ist. Sie können sich stattdessen auf die Warteliste setzen lassen."
     },
     "rev:vikunja:qa[3][2]": {
@@ -361,8 +361,8 @@
       "t": "Im Gratis-Tarif von Todoist können Sie drei speichern."
     },
     "rev:vikunja:note:import": {
-      "h": "1dfc96a5aa0c",
-      "t": "Todoist akzeptiert CSV-Dateien und Microsoft-To-Do-Listen. Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Vikunja importierte unsere Todoist-CSV, doch kein Fälligkeitstermin kam richtig an, und die Prioritäten wurden umgekehrt."
+      "h": "c80234daaf7b",
+      "t": "Todoist akzeptiert CSV-Dateien und Microsoft-To-Do-Listen. Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. In unserem CSV-Import aus Todoist kam kein Fälligkeitstermin richtig an, und die Prioritäten wurden umgekehrt."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -415,10 +415,6 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "Wie wir die Aufgaben und jeden Durchgang gemessen haben"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
-      "h": "30564db99b42",
-      "t": "Die Preise von Vikunja"
     },
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",

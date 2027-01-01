@@ -145,8 +145,8 @@
       "t": "Glissez le PNG ou le SVG sur un canevas Excalidraw vide. Sans la scène intégrée, le dessin se déplace comme une seule image."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 sur 10 ouverts"
+      "h": "02eeb60f9532",
+      "t": "Tous les organigrammes se sont ouverts"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "La source ne s’est pas mise à jour"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**Gardez le texte Mermaid à jour séparément.** Modifier un diagramme converti ne mettra pas à jour le texte Mermaid d’origine (dans notre vérification avec la bibliothèque de conversion d’Excalidraw, changer une étiquette laissait le texte source inchangé)."
+      "h": "aa83e2a18139",
+      "t": "**Gardez le texte Mermaid à jour séparément.** Modifier un diagramme converti ne mettra pas à jour le texte Mermaid d’origine."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "Pour une présentation, vous pouvez terminer le diagramme sur le canevas. Si votre équipe conserve le diagramme dans un document, modifiez d’abord le texte Mermaid là-bas."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "Les modifications sur le canevas ne mettent pas à jour la source Mermaid. Quand nous avons changé une étiquette dans la bibliothèque de conversion d’Excalidraw, le texte original est resté inchangé."
+      "h": "fa0f9cd914ed",
+      "t": "Les modifications sur le canevas ne mettent pas à jour la source Mermaid. Changer une étiquette sur le canevas a laissé le texte Mermaid d’origine intact."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "L’application web Excalidraw avec un diagramme Draft, Review et Publish où la boîte Save to s’ouvre en affichant les options Save to disk, Shareable link et Excalidraw+, puis Escape ferme la boîte et revient au diagramme"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "Nous avons exporté le même dessin en PNG et en SVG avec Embed scene activé puis désactivé dans l’application web auto-hébergée. Nous avons lancé Chromium sous Linux séparément pour chaque fichier et l’avons déposé sur un canevas vide. Nous n’avons pas utilisé File > Open. Seul le test Mermaid compte pour la note de Compatibilité."
+      "h": "0b05b01e8f55",
+      "t": "Nous avons exporté le même dessin en PNG et en SVG avec Embed scene activé puis désactivé dans l’application web auto-hébergée. Nous avons lancé Chromium sous Linux séparément pour chaque fichier et l’avons déposé sur un canevas vide. Nous n’avons pas utilisé File > Open. Seul le test Mermaid (10 organigrammes .mmd publiés sur 10 se sont ouverts sous forme de boîtes et de flèches modifiables, et changer une étiquette dans la bibliothèque de conversion d’Excalidraw a laissé le texte Mermaid d’origine inchangé) compte pour la note de Compatibilité."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

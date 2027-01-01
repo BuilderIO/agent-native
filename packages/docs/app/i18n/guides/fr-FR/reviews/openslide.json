@@ -29,8 +29,8 @@
       "t": "La version pour terminal s’exécute dans votre navigateur et enregistre votre présentation dans un dossier sur votre ordinateur."
     },
     "rev:openslide:snag": {
-      "h": "872d7d0e72e8",
-      "t": "Get installe Open Slide sans le panneau d’agent. Pour celui-ci, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
+      "h": "6683760e1bee",
+      "t": "La version que vous installez ici omet le panneau d’agent. Pour celui-ci, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -93,8 +93,8 @@
       "t": "Le 23 décembre 2026, nous avons testé les macros, le changement de police et l’impression de documents à distribuer dans PowerPoint pour Mac 16.118. Le 24 décembre, nous y avons ajouté une image et un graphique. La comparaison de Google avec PowerPoint confirme qu’il est possible de modifier une présentation à plusieurs sur SharePoint ou OneDrive. Nous ne l’avons pas testé nous-mêmes."
     },
     "rev:openslide:method[2][0]": {
-      "h": "64b9af6f5fce",
-      "t": "Nous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide, nous lui avons donc attribué zéro en Compatibilité. Dans l’autre sens, nous avons exporté trois diapositives texte depuis la version Agent-Native d’Open Slide 2.6.0 dans Chrome et vérifié l’ordre du texte et les retours à la ligne dans PowerPoint pour Mac 16.118. Nous n’avons pas testé l’export uniquement en images. Séparément, une présentation de six diapositives issue d’Open Slide core 2.6.0 et CLI 2.0.1 s’est ouverte dans PowerPoint pour Mac 16.118 sans invite de réparation. Nous n’avons pas vérifié Windows ni la vidéo. Dans une build locale séparée d’Open Slide 2.6.0, nous avons donné à un rectangle un fondu de 600 ms dans le code et laissé un autre statique. Nous avons avancé et reculé en mode Present pour voir le fondu. Les deux formes étaient dans le XML de la diapositive exportée, sans minutage d’animation. Nous n’avons pas lu ce fichier dans PowerPoint."
+      "h": "b87222ccbc12",
+      "t": "Nous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide, nous lui avons donc attribué zéro en Compatibilité. Dans l’autre sens, nous avons exporté trois diapositives texte depuis la version Agent-Native d’Open Slide 2.6.0 dans Chrome et vérifié l’ordre du texte et les retours à la ligne dans PowerPoint pour Mac 16.118. Nous n’avons pas testé l’export uniquement en images. Séparément, une présentation de six diapositives rédigée avec Claude Code à partir d’Open Slide core 2.6.0 et CLI 2.0.1 s’est ouverte dans PowerPoint pour Mac 16.118 sans invite de réparation, en conservant les notes du présentateur (les titres ont remplacé la police Fraunces manquante par une autre police, le tableau s’est scindé en cadres et traits séparés, et le graphique est devenu une image). Nous n’avons pas vérifié Windows ni la vidéo. Dans une build locale séparée d’Open Slide 2.6.0, nous avons donné à un rectangle un fondu de 600 ms dans le code et laissé un autre statique. Nous avons avancé et reculé en mode Present pour voir le fondu. Les deux formes étaient dans le XML de la diapositive exportée, sans minutage d’animation. Nous n’avons pas lu ce fichier dans PowerPoint."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,16 +145,16 @@
       "t": "Le tableau devient des blocs"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "5ffdd7c92c66",
-      "t": "**Le texte et les formes sont restés modifiables, mais pas le tableau ni le graphique.** Notre présentation de six diapositives s’est ouverte dans PowerPoint pour Mac 16.118 sans avertissement de réparation, avec ses notes de présentateur. Le tableau est arrivé sous forme de cadres et de traits séparés, le graphique sous forme d’image, et une police de titre absente du Mac s’est affichée comme une police simple. Dans un test séparé d’une diapositive, un rectangle est apparu en fondu pendant la présentation Open Slide. Le PPTX a conservé le rectangle mais ne contenait aucun minutage d’animation pour lui."
+      "h": "622500a9d130",
+      "t": "**Le texte et les formes sont restés modifiables, mais pas le tableau ni le graphique.** Notre présentation exportée s’est ouverte dans PowerPoint pour Mac avec ses notes du présentateur intactes, mais le tableau est arrivé sous forme de cadres et de traits séparés, le graphique est devenu une image, et une police de titre absente a basculé vers une police simple. Un fondu exporté a conservé la forme mais ne contenait aucun minutage d’animation."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "Quelle part de la conception puis-je confier à l’IA ?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "239c182c28a8",
-      "t": "**Claude Code a écrit six diapositives qui se sont toutes ouvertes dans Open Slide.** Le premier brouillon masquait les puces et les numéros de liste, nous avons donc révisé les styles une fois pour les faire réapparaître.\n\nLes six diapositives ont toutes conservé leurs notes du présentateur dans PowerPoint pour Mac. Les titres avaient un aspect différent parce que PowerPoint a remplacé la police Fraunces absente par une autre police.\n\nNous avons utilisé le guide de rédaction d'Open Slide dans le terminal. L'image montre le panneau d'agent intégré dans une version antérieure, que nous n'avons pas testée."
+      "h": "3e1bfb24fa55",
+      "t": "**Un agent peut rédiger des diapositives à partir d’un prompt, mais prévoyez de vérifier le style.** Le premier brouillon de Claude Code masquait les puces et les numéros de liste jusqu’à ce que nous ajustions les styles une fois. Les notes du présentateur ont été conservées dans PowerPoint pour Mac, même si les titres sont passés à une autre police lorsque PowerPoint n’avait pas la police d’origine installée.\n\nNous avons rédigé depuis le terminal en utilisant le guide de rédaction d’Open Slide. L’image montre un panneau d’agent intégré antérieur que nous n’avons pas testé."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,16 +217,16 @@
       "t": "**Pour la consultation, envoyez une page Web ou un PDF.** Le guide d’Open Slide recommande Chrome pour créer le PDF, car Safari ne le permet pas."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "ec29c23c4833",
-      "t": "**Votre client peut modifier le texte et les formes dans PowerPoint pour Mac.** Les modifications apportées aux deux étaient toujours présentes après avoir enregistré et rouvert la présentation de six diapositives."
+      "h": "fc9586ae7486",
+      "t": "**Votre client peut modifier le texte et les formes dans PowerPoint pour Mac.** Nos modifications sur les deux ont survécu à l’enregistrement et à la réouverture de notre présentation exportée."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Peut-on exporter des diapositives PowerPoint modifiables ?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "0f21646a46b5",
-      "t": "**Oui, pour le texte et les formes.** Dans PowerPoint pour Mac, le tableau s’est scindé en zones modifiables et le graphique est devenu une image. Ne comptez pas sur la conservation d’un fondu. Un rectangle est apparu en fondu sur une autre diapositive dans Open Slide, mais son fichier PPTX ne contenait aucun minutage d’animation. Nous n’avons pas lu ce fichier dans PowerPoint."
+      "h": "0aadc9305f5f",
+      "t": "**Oui, pour le texte et les formes.** Dans PowerPoint pour Mac, notre tableau s’est divisé en boîtes modifiables et le graphique est devenu une image. Ne comptez pas sur la conservation des transitions ou des fondus, car notre fondu exporté ne contenait aucun minutage d’animation dans le PPTX."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
