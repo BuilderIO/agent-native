@@ -357,8 +357,8 @@
       "t": "설정과 확장을 함께 가져갈 수 있나요?"
     },
     "alt:cursor:compat.body": {
-      "h": "653da81afe2c",
-      "t": "**Microsoft의 VS Code로 옮기시나요?** Cursor 프로필을 로컬 파일로 내보내세요. VS Code에서 Profiles를 열고 Import Profile을 선택한 뒤 새 프로필로 전환하세요. 테마, 설정, 두 개의 사용자 지정 단축키는 모두 넘어왔지만 Cursor의 Remote Containers 확장 프로그램은 넘어오지 않았습니다. 필요한 경우 Microsoft의 Dev Containers를 따로 설치하세요.\n\nAgent-Native의 VS Code (OSS) 에디션은 Open VSX를 사용합니다. 필요한 확장 프로그램이 있는지 해당 카탈로그에서 확인하세요. Cursor Tab과 클라우드 에이전트는 Cursor에 남습니다."
+      "h": "fcb30eeaa4d0",
+      "t": "**Microsoft의 VS Code로 옮기시나요?** Cursor 프로필을 로컬 파일로 내보내세요. VS Code에서 Profiles를 열고 Import Profile을 선택한 뒤 새 프로필로 전환하세요. 테마, 설정, 사용자 지정 단축키는 그대로 이어지지만 Cursor의 Remote Containers 확장 프로그램은 넘어오지 않습니다. 필요한 경우 Microsoft의 Dev Containers를 따로 설치하세요.\n\nAgent-Native의 VS Code (OSS) 에디션은 Open VSX를 사용합니다. 필요한 확장 프로그램이 있는지 해당 카탈로그에서 확인하세요. Cursor Tab과 클라우드 에이전트는 Cursor에 남습니다."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -509,8 +509,8 @@
       "t": "Cursor 청구서가 계속 커지거나 어차피 주로 Claude Code나 Codex를 쓴다면 **Zed부터 시험하세요**. 에이전트를 유지하고 그 주변에 무료 오픈 소스 편집기를 얻습니다. 익숙한 레이아웃에는 **VS Code (OSS)를 시험하고** 전환 전에 확장을 확인하세요. 몇 분마다 Tab이 그리워질 것 같으면 **Cursor에 남으세요**.\n\n**주로 에이전트만 원하시나요?** 다른 편집기가 필요 없을 수 있습니다. OpenCode는 데스크톱 앱이나 터미널에서 실행되는 무료 오픈 소스 코딩 에이전트이며 많은 회사 모델과 연동됩니다.\n\n첫날에 선택할 필요는 없습니다. 이 모두 같은 프로젝트를 열 수 있으니 아무것도 취소하기 전에 **일주일간 하나를 시험하세요**."
     },
     "cmp:cursor:method": {
-      "h": "ed4b3515bebc",
-      "t": "로그아웃 상태에서 세 가지 대용량 파일 편집 시간을 측정했습니다. 별도로, 로그인 상태에서 Cursor 무료 플랜으로 코딩 작업 한 가지를 시도했습니다. 결과는 네 가지 테스트를 모두 통과했습니다. 모든 에디터에서 같은 작업을 실행한 것은 아니므로 속도 점수에는 반영되지 않습니다. 또한 Mac에서 양쪽 모두 로그아웃한 상태로 Cursor 3.36.4의 테스트 프로필을 Microsoft의 VS Code 1.151.1로 옮겨 보았습니다. VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했습니다. Cursor 클라우드 에이전트는 더 높은 가격 플랜이 필요하므로 절반 점수를 받습니다.\n\n기능은 각 제품 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 세 제품 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 36개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 무료 확장으로 추가됐더라도 1점을 받고 부분 지원은 절반 점수를 받습니다.\n\nCursor 사진은 웹사이트에서 가져왔습니다. Zed의 병렬 에이전트 사진은 Zed 웹사이트에서 가져왔습니다. 나머지 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 등록 정보를 확인했습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 Cursor와 경쟁하는 코딩 에이전트를 만듭니다."
+      "h": "76fd035da170",
+      "t": "로그아웃 상태에서 세 가지 대용량 파일 편집 시간을 측정했습니다. 별도로, 로그인 상태에서 Cursor 무료 플랜으로 코딩 작업 한 가지를 시도했습니다. 결과는 네 가지 테스트를 모두 통과했습니다. 모든 에디터에서 같은 작업을 실행한 것은 아니므로 속도 점수에는 반영되지 않습니다. 또한 Mac에서 양쪽 모두 로그아웃한 상태로 Cursor 3.36.4의 테스트 프로필을 Microsoft의 VS Code 1.151.1로 옮겨 보았습니다(테마, 설정, 두 개의 사용자 지정 단축키는 모두 넘어왔고 Remote Containers는 넘어오지 않았음). VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했습니다. Cursor에서 로그아웃한 상태에서는 한 세션이 확장 프로그램을 검색하려면 로그인하라고 요구했고 다른 세션에서는 Python 검색 결과가 나오지 않았지만, ID로 Python, Jupyter, Vim, Cline, httpYac을 설치하는 것은 성공했고 Live Share와 Microsoft의 C/C++ 도구는 사용할 수 없었습니다. 무료 계정에서는 Cursor 웹사이트가 클라우드 에이전트를 사용하려면 업그레이드하라고 요청했고 Cursor 3.36.4는 더 많은 모델을 쓰려면 업그레이드하라고 안내했습니다. Cursor 클라우드 에이전트는 더 높은 가격 플랜이 필요하므로 절반 점수를 받습니다.\n\n기능은 각 제품 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 세 제품 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 36개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 무료 확장으로 추가됐더라도 1점을 받고 부분 지원은 절반 점수를 받습니다.\n\nCursor 사진은 웹사이트에서 가져왔습니다. Zed의 병렬 에이전트 사진은 Zed 웹사이트에서 가져왔습니다. 나머지 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)용 Open VSX 등록 정보를 확인한 결과, 가장 많이 설치된 VS Code 확장 프로그램 50개 중 36개가 등록되어 있었습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 Cursor와 경쟁하는 코딩 에이전트를 만듭니다."
     },
     "cmp:cursor:row:ai.note": {
       "h": "9886ceb31f15",
@@ -569,8 +569,8 @@
       "t": "Cursor와 Zed에서는 파일을 지정하지 않고도 코드에 관해 질문할 수 있습니다. 에이전트가 프로젝트에서 관련 내용을 찾아줍니다. VS Code (OSS)에서는 에이전트 확장 프로그램이 검색을 담당합니다."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "b648d2d70250",
-      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 씁니다. Zed에는 자체 카탈로그가 있습니다. 로그아웃된 한 Cursor 세션에서는 검색하려면 로그인하라고 요구했습니다. 다른 세션에서는 Python에 대한 결과가 반환되지 않았습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
+      "h": "fcc8b90f334a",
+      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 사용합니다. Zed에는 자체 카탈로그가 있습니다. 확장 프로그램을 찾기 전에 먼저 Cursor에 로그인하세요. 로그아웃 상태에서는 검색이 작동하지 않을 수 있습니다."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "셋 모두에서 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅한다면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome 웹 앱으로 설치하면 되돌려 줍니다."
     },
     "cmp:cursor:row:models.note": {
-      "h": "418ecd470118",
-      "t": "Cursor 3.36.4는 더 많은 모델을 사용하려면 유료 요금제로 업그레이드하도록 안내했습니다. 새 개인 요금제에서는 Cursor 에이전트의 다른 제공자에게 월 $30 Premium에 사용량이 더 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공자를 지원합니다. 제공자는 사용 요금을 부과할 수 있습니다."
+      "h": "11f0aaec9d1b",
+      "t": "Cursor 무료 요금제는 자체 모델로 제한됩니다. 새 개인 요금제에서는 Cursor 에이전트에서 다른 제공업체를 사용하려면 월 $30 Premium 요금제와 사용량 요금이 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장 프로그램이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공업체를 지원합니다. 제공업체는 사용 요금을 부과할 수 있습니다."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",
@@ -653,8 +653,8 @@
       "t": "Zed에는 AI 도구를 숨기는 설정이 하나 있습니다. Cursor에서는 Tab 제안을 끌 수 있지만 모든 기능을 한 번에 끄는 설정은 없습니다. VS Code (OSS)에서는 설정에서 채팅 화면을 끌 수 있습니다."
     },
     "cmp:cursor:row:browser.note": {
-      "h": "a437f0016d0f",
-      "t": "VS Code (OSS)를 브라우저에서 쓰려면 code-server를 직접 호스팅할 수 있습니다. Cursor 웹사이트는 무료 계정에서 클라우드 에이전트를 쓰려고 하자 업그레이드를 요청했습니다. Cursor와 Zed 편집기는 데스크톱 앱입니다."
+      "h": "c68cc00f3561",
+      "t": "VS Code (OSS)를 브라우저에서 쓰려면 code-server를 직접 호스팅할 수 있습니다. 브라우저에서 Cursor의 클라우드 에이전트를 사용하려면 유료 요금제가 필요합니다. Cursor와 Zed 편집기는 데스크톱 앱입니다."
     },
     "cmp:cursor:row:open-source.note": {
       "h": "ce42faca9cc6",
@@ -797,8 +797,8 @@
       "t": "VS Code 확장 프로그램을 사용할 수 있나요?"
     },
     "cmp:cursor:qa[3][1]": {
-      "h": "2f034c6c5bfb",
-      "t": "Cursor와 VS Code (OSS)는 모두 Open VSX를 사용합니다. 가장 많이 설치된 VS Code 확장 프로그램 50개 중 36개가 여기에 등록된 것을 확인했습니다. VS Code 확장 프로그램은 자체 카탈로그가 더 작은 Zed에서 실행되지 않지만, 디버깅, Vim 모드, 실시간 공유 기능은 기본으로 제공됩니다."
+      "h": "aa5600cb7691",
+      "t": "Cursor와 VS Code (OSS)는 모두 Open VSX를 사용하며, 인기 있는 대부분의 VS Code 확장 프로그램을 다루지만 Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 빠져 있습니다. VS Code 확장 프로그램은 자체 카탈로그가 더 작은 Zed에서 실행되지 않지만, 디버깅, Vim 모드, 실시간 공유 기능은 기본으로 제공됩니다."
     },
     "cmp:cursor:qa[3][2]": {
       "h": "f595d7e37167",
@@ -821,8 +821,8 @@
       "t": "Cursor 설정을 그대로 가져갈 수 있나요?"
     },
     "cmp:cursor:qa[5][1]": {
-      "h": "68a896562f63",
-      "t": "**Microsoft의 VS Code는 설정과 두 개의 사용자 지정 단축키를 모두 가져왔지만**, Cursor의 Remote Containers 확장 프로그램은 건너뛰었습니다. VS Code (OSS)는 Open VSX 카탈로그를 사용합니다. Zed는 Cursor 키맵을 제공하지만 VS Code 확장 프로그램은 실행할 수 없습니다."
+      "h": "adb1af34df32",
+      "t": "**Microsoft의 VS Code는 Cursor 프로필 설정과 사용자 지정 단축키를 가져오지만**, Cursor의 Remote Containers 확장 프로그램은 건너뜁니다. VS Code (OSS)는 Open VSX 카탈로그를 사용합니다. Zed는 Cursor 키맵을 제공하지만 VS Code 확장 프로그램은 실행할 수 없습니다."
     },
     "cmp:cursor:qa[5][2]": {
       "h": "510aff26ef80",

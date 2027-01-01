@@ -57,8 +57,8 @@
       "t": "O **VS Code (OSS)** abre seus projetos existentes no Agent-Native. Confira o Open VSX antes de mudar, já que algumas extensões da Microsoft estão ausentes."
     },
     "rev:code-server:v.good[0]": {
-      "h": "da67e840fbf0",
-      "t": "**Nosso atalho personalizado sobreviveu a uma reinicialização.** No code-server auto-hospedado, nossas configurações copiadas do VS Code também mantiveram o tema claro, os números de linha relativos e a quebra de linha."
+      "h": "8a104a8d95b7",
+      "t": "**Você pode trazer suas configurações do VS Code.** As nossas continuaram funcionando após reiniciar no code-server auto-hospedado. Não testamos essa migração na versão que você instala aqui."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "rev:code-server:method[0][0]": {
-      "h": "40c589c021fe",
-      "t": "Verificamos os recursos da versão que você instala aqui. Copiamos settings.json e keybindings.json criados para o teste para o code-server 4.150.0 auto-hospedado em um Mac. Antes e depois de reiniciar o servidor, verificamos o tema, os números de linha relativos e a quebra de linha, depois usamos Alt+Shift+U e verificamos o texto salvo. Não tentamos essa migração na versão que você instala aqui."
+      "h": "2f626dbb01ad",
+      "t": "Verificamos os recursos da versão que você instala aqui e conferimos no Open VSX as 50 extensões mais instaladas do VS Code (36 estavam listadas). Copiamos settings.json e keybindings.json criados para o teste para o code-server 4.150.0 auto-hospedado em um Mac. Antes e depois de reiniciar o servidor (e em um perfil novo do Chrome), verificamos o tema claro, os números de linha relativos e a quebra de linha, depois usamos Alt+Shift+U para deixar o texto selecionado em maiúsculas e conferimos o arquivo salvo. Não tentamos essa migração na versão que você instala aqui."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,16 +157,16 @@
       "t": "As configurações copiadas funcionaram"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "586319cd0349",
-      "t": "**Nossas configurações e um atalho funcionaram no code-server auto-hospedado.** Abas do navegador em sessões auto-hospedadas podem interceptar alguns atalhos."
+      "h": "f3aad4bc9026",
+      "t": "**Você pode trazer suas configurações do VS Code.** As nossas continuaram funcionando após reiniciar no code-server auto-hospedado. Não testamos essa migração na versão que você instala aqui. Abas do navegador ainda podem interceptar alguns atalhos."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
-      "h": "afa18d17d255",
-      "t": "36 de 50 listadas"
+      "h": "cd9254f5aa7e",
+      "t": "Maioria das populares listada"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "8863072ee258",
-      "t": "Das 50 extensões do VS Code mais instaladas, o Open VSX listou 36, incluindo GitLens, Prettier e ESLint. **Pylance, Live Share, Remote SSH, Dev Containers e as ferramentas C# e C++ da Microsoft estavam ausentes.**"
+      "h": "a56665447d83",
+      "t": "O Open VSX lista a maioria das extensões populares, incluindo GitLens, Prettier e ESLint, mas **Pylance, Live Share, Remote SSH, Dev Containers e as ferramentas C# e C++ da Microsoft estão ausentes.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -213,8 +213,8 @@
       "t": "Você pode manter seus atalhos do VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "2502e8705e12",
-      "t": "**Alt+Shift+U transformou o texto selecionado em maiúsculas.** Copiamos um atalho personalizado para o code-server 4.150.0 auto-hospedado em um Mac. Ele funcionou novamente depois que reiniciamos o servidor e abrimos o editor em um perfil novo do Chrome. O navegador ainda pode interceptar um atalho e fechar uma aba quando você queria fechar um arquivo."
+      "h": "e83a536a9f73",
+      "t": "**Configurações do VS Code e atalhos personalizados copiados são mantidos no code-server auto-hospedado e sobrevivem a reinicializações.** Em uma aba do navegador, porém, o Chrome ou o Safari ainda podem interceptar atalhos e fechar uma aba quando você queria fechar um arquivo."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -703,18 +703,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "Como avaliamos a velocidade"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "Substituir 390.000"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "Classificar 1.560.000 linhas"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "Alterar 10.000 de uma vez"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",

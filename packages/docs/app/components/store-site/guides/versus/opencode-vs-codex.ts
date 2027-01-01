@@ -68,7 +68,6 @@ const ocDesktopModels = clip(
   "OpenCode Desktop in a continuous walkthrough: moving the cursor to the model picker, showing local Ollama and OpenCode Free options, switching models in chat, then clicking the review toggle to open Files Changed.",
   600,
   960,
-  "OpenCode Desktop: pick across local Ollama and cloud providers, then open the review diff.",
 );
 
 const cxDesktopModels = clip(
@@ -76,7 +75,6 @@ const cxDesktopModels = clip(
   "Codex inside the ChatGPT desktop app in a continuous walkthrough: moving the cursor to the model picker, opening the OpenAI model list, switching from GPT-6.3 Astra to GPT-6.2 Sol in chat, then opening the Changes diff pane.",
   600,
   960,
-  "Codex in the ChatGPT desktop app: switch OpenAI models and reasoning levels, then open Changes.",
 );
 
 const ocDesktopReview = clip(
@@ -84,7 +82,6 @@ const ocDesktopReview = clip(
   "OpenCode Desktop opening the Files Changed review pane beside the chat, showing Git diffs for retry.py and test_retry.py.",
   800,
   1280,
-  "OpenCode Desktop: Files Changed review pane beside the chat.",
 );
 
 const cxDesktopReview = clip(
@@ -92,7 +89,6 @@ const cxDesktopReview = clip(
   "Codex inside the ChatGPT desktop app opening the Changes diff pane beside the chat, with Revert all, Stage all and Changed files controls.",
   800,
   1280,
-  "Codex in the ChatGPT desktop app: Changes diff pane with Revert all and Stage all.",
 );
 
 const ocCliFix = clip(
@@ -100,7 +96,6 @@ const ocCliFix = clip(
   "OpenCode terminal UI editing retry.py, adding test_caps_at_max_seconds in test_retry.py and passing all four Python unit tests using a local Ollama model.",
   500,
   760,
-  "OpenCode in the terminal running a local Ollama model to apply the fix and verify the tests.",
 );
 
 const cxCliFix = clip(
@@ -108,7 +103,6 @@ const cxCliFix = clip(
   "Codex CLI editing retry.py, adding test_caps_at_max_seconds in test_retry.py and passing all four Python unit tests inside its workspace-write sandbox using the same local Ollama model.",
   500,
   760,
-  "Codex in the terminal running the same local Ollama model inside its workspace sandbox.",
 );
 
 const time = (task: string, ms: number[]) => ({
@@ -124,22 +118,22 @@ export const openCodeVsCodex: VersusGuide = {
   heading: "OpenCode vs Codex",
   lead: "You can sign in to both with **the same ChatGPT account**. So what do you get from OpenAI’s own app?",
   quickTake:
-    "**OpenCode** for switching between local and hosted models.\n**Codex** for handing work off to the cloud and sandboxing local commands by default.",
+    "**OpenCode** for moving between OpenAI, Claude, Gemini and local models.\n**Codex** for OpenAI models, with a built-in sandbox and jobs that run in the cloud.",
   interfaceIntro:
-    "Switch between Desktop and Terminal below to compare how each handles model selection and code review.",
+    "In the desktop apps, you pick a model beside the chat, then review the changes before you keep them.",
   interfaceModes: [
     {
       id: "desktop",
       label: "Desktop",
       intro:
-        "Both put a model picker and diff view beside the chat. OpenCode opens one menu across local and cloud providers, while Codex stays inside your ChatGPT account’s OpenAI lineup.",
+        "Both let you pick a model and review changes beside the chat. OpenCode’s menu mixes local models with other companies’. Codex shows OpenAI’s.",
       clips: [ocDesktopModels, cxDesktopModels],
     },
     {
       id: "terminal",
       label: "Terminal",
       intro:
-        "Both finish the same local-model edit cleanly in the terminal. OpenCode leans into provider switching and Git-backed undo; Codex runs commands in a sandbox by default.",
+        "In a Git project, OpenCode can undo file edits along with the chat. Codex runs its commands in a sandbox from the start.",
       clips: [ocCliFix, cxCliFix],
     },
   ],
@@ -152,19 +146,19 @@ export const openCodeVsCodex: VersusGuide = {
         "OpenCode Desktop editing retry.py, adding test_caps_at_max_seconds in test_retry.py and running Python unit tests with a local Ollama model.",
         800,
         1280,
-        "OpenCode Desktop applying a bug fix and running tests with a local Ollama model.",
+        "Running a small local model.",
       ),
       interfaceClip: ocDesktopModels,
       text: {
         intro:
-          "OpenCode is an open-source coding agent built around model choice, combining a ChatGPT sign-in with other providers, API keys or local Ollama models in one workspace.",
+          "OpenCode lets you use your ChatGPT plan for one job, then Claude, Gemini or a local model for the next.",
         good: [
-          "**Swap providers and local models freely.** Connect hosted APIs or let OpenCode auto-discover local Ollama, LM Studio and vLLM servers.",
-          "**Open-source desktop app and terminal file undo.** Review diffs, preview in a browser tab or open a terminal beside chat on macOS, Windows and Linux, and revert turn edits with /undo in Git repos.",
+          "**You’re not tied to one AI company.** Add API keys for hosted models, or use the ones you already run in Ollama, LM Studio or vLLM.",
+          "**Undo can bring your files back too.** In the terminal, /undo rewinds the chat and its edits in a Git project.",
         ],
         bad: [
-          "**No OS command sandbox.** OpenCode allows most commands by default under permission rules (prompting on .env files, not external directories) rather than isolating shell runs.",
-          "**No hosted cloud runner and beta editor panel.** Overnight background jobs require self-hosting OpenCode’s server, and its VS Code panel is still in beta.",
+          "**There’s no sandbox.** By default, OpenCode runs most commands without asking, and they can change files outside your project.",
+          "**There’s no cloud to hand work to.** Overnight jobs need a computer that stays on.",
         ],
         clip: ocDesktopReview,
         questions: [],
@@ -212,19 +206,19 @@ export const openCodeVsCodex: VersusGuide = {
         "Codex inside the ChatGPT desktop app editing retry.py, adding test_caps_at_max_seconds in test_retry.py and passing all four Python unit tests.",
         540,
         864,
-        "Codex in the ChatGPT desktop app applying the same bug fix and verifying the tests. Waiting time shortened.",
+        "Running GPT-6.3 Astra, a much larger hosted model. Waiting time shortened.",
       ),
       interfaceClip: cxDesktopModels,
       text: {
         intro:
-          "Codex connects an open-source terminal agent, the ChatGPT desktop app, OpenAI’s official editor extension and hosted cloud tasks under one ChatGPT account.",
+          "Codex is OpenAI’s own coding agent. With an eligible ChatGPT plan, you can use it in the terminal, the desktop app, your editor and the cloud.",
         good: [
-          "**Default workspace sandbox and desktop Git revert.** Shell commands start inside an OS sandbox on macOS, Linux and Windows, and the desktop Changes pane offers Revert all, file or hunk alongside Stage all.",
-          "**Hosted cloud tasks under one plan.** Eligible ChatGPT plans cover the terminal, desktop app, official VS Code, Cursor and Windsurf extension and background cloud runs with PR review.",
+          "**It starts in a sandbox.** Codex can edit your project. By default, its commands need approval to go online or change files outside the folders you allow.",
+          "**It can work while your laptop sleeps.** Hand a job to Codex Cloud and review it later.",
         ],
         bad: [
-          "**Terminal undo rewinds chat, not files.** Pressing Esc twice in the terminal edits and forks the conversation while leaving file rollbacks to Git.",
-          "**Centered on OpenAI plans and a closed desktop app.** API keys exclude Codex Cloud, free-tier access is limited to GPT-6 Luna in the desktop app, and the ChatGPT desktop client is closed source.",
+          "**Undo in the terminal only rewinds the chat.** Press Esc twice and your files stay changed.",
+          "**It’s built around OpenAI’s models.** Using another company’s takes more setup than it does in OpenCode.",
         ],
         clip: cxDesktopReview,
         questions: [],
@@ -247,11 +241,38 @@ export const openCodeVsCodex: VersusGuide = {
       },
     },
   ],
-  gridIntro:
-    "Both cover desktop diff review, terminal chat, planning, subagents, MCP servers and ChatGPT sign-in.",
+  gridIntro: "The first four rows are the ones most likely to decide it.",
   grid: {
     apps: ["OpenCode", "Codex"],
     rows: [
+      {
+        id: "providers",
+        name: "Switch across AI providers",
+        values: ["verified", "partial"],
+        note: `OpenCode reads the [models.dev catalog](https://models.dev/) and auto-discovers local Ollama, LM Studio and vLLM. Codex centers on OpenAI models and adds Amazon Bedrock, Google Cloud Vertex AI, OpenAI-compatible gateways and local Ollama or LM Studio via --oss.`,
+        sources: [ocProviders, codexAuth],
+      },
+      {
+        id: "sandbox",
+        name: "Built-in OS command sandbox",
+        values: ["missing", "verified"],
+        note: `OpenCode relies on allow, ask and deny permission rules without an OS sandbox. Codex runs shell commands in an OS-level workspace-write sandbox by default (Seatbelt on macOS, bubblewrap on Linux, native sandboxing on Windows).`,
+        sources: [ocPermissions, codexSandbox],
+      },
+      {
+        id: "cloud",
+        name: "Hosted background cloud tasks",
+        values: ["missing", "verified"],
+        note: `OpenCode is local or self-hosted (server and web UI). [Codex Cloud](${codexCloud}) runs isolated background tasks, PR reviews and Slack-triggered jobs on OpenAI infrastructure.`,
+        sources: [oc + "cli/web/", codexCloud],
+      },
+      {
+        id: "undo",
+        name: "Undo edits in Git repos",
+        values: ["verified", "partial"],
+        note: `OpenCode’s CLI [/undo and /redo](${ocSnapshots}) revert message file edits via Git snapshots (Git required; skips ignored files and untracked files over 2 MiB; does not reverse shell side effects). Codex’s [ChatGPT desktop review pane](${codexCodeReview}) supports Revert all, file or hunk for Git projects, while Codex CLI Esc-Esc only edits and forks chat.`,
+        sources: [ocSnapshots, codexCodeReview],
+      },
       {
         id: "desktop",
         name: "Desktop app",
@@ -271,13 +292,6 @@ export const openCodeVsCodex: VersusGuide = {
         values: ["partial", "verified"],
         note: `OpenCode’s current VS Code chat panel ([OpenCode Beta](${ocIdeBeta}), alongside [v1](${ocIdeV1})) is still in beta. Codex ships OpenAI’s official [VS Code, Cursor and Windsurf extension](${codexIdeExt}).`,
         sources: [ocIdeBeta, codexIde],
-      },
-      {
-        id: "providers",
-        name: "Switch across AI providers",
-        values: ["verified", "partial"],
-        note: `OpenCode reads the [models.dev catalog](https://models.dev/) and auto-discovers local Ollama, LM Studio and vLLM. Codex centers on OpenAI models and adds Amazon Bedrock, Google Cloud Vertex AI, OpenAI-compatible gateways and local Ollama or LM Studio via --oss.`,
-        sources: [ocProviders, codexAuth],
       },
       {
         id: "chatgpt-signin",
@@ -301,27 +315,6 @@ export const openCodeVsCodex: VersusGuide = {
         sources: [ocAgents, codexSubagents],
       },
       {
-        id: "sandbox",
-        name: "Built-in OS command sandbox",
-        values: ["missing", "verified"],
-        note: `OpenCode relies on allow, ask and deny permission rules without an OS sandbox. Codex runs shell commands in an OS-level workspace-write sandbox by default (Seatbelt on macOS, bubblewrap on Linux, native sandboxing on Windows).`,
-        sources: [ocPermissions, codexSandbox],
-      },
-      {
-        id: "cloud",
-        name: "Hosted background cloud tasks",
-        values: ["missing", "verified"],
-        note: `OpenCode is local or self-hosted (server and web UI). [Codex Cloud](${codexCloud}) runs isolated background tasks, PR reviews and Slack-triggered jobs on OpenAI infrastructure.`,
-        sources: [oc + "cli/web/", codexCloud],
-      },
-      {
-        id: "undo",
-        name: "Undo edits in Git repos",
-        values: ["verified", "partial"],
-        note: `OpenCode’s CLI [/undo and /redo](${ocSnapshots}) revert message file edits via Git snapshots (Git required; skips ignored files and new files over 2 MB; does not reverse shell side effects). Codex’s [ChatGPT desktop review pane](${codexCodeReview}) supports Revert all, file or hunk for Git projects, while Codex CLI Esc-Esc only edits and forks chat.`,
-        sources: [ocSnapshots, codexCodeReview],
-      },
-      {
         id: "extensibility",
         name: "MCP servers and plugins",
         values: ["verified", "verified"],
@@ -333,17 +326,16 @@ export const openCodeVsCodex: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Codex finished scripted file and search batches faster than OpenCode.** In real coding sessions, your model’s response speed will matter far more than client overhead.",
+      "**Codex reads and edits files faster.** You probably won’t notice, because you’ll spend most of the time waiting for the model.",
     text: {
-      scope:
-        "Shown ungraded: these local CLI batches exclude AI thinking time and do not measure desktop UI rendering.",
+      scope: "We don’t grade these times. They leave out the wait for the AI.",
       method: speedMethod,
       limits:
-        "In real coding sessions, model latency dominates, and the desktop hero clips above use different models (local Ollama in OpenCode vs hosted GPT-6.3 Astra Light in Codex). See the matched-model benchmark table below for an apples-to-apples cloud comparison.",
+        "The clips at the top use different models, so don’t compare their speed. The benchmark below uses the same model in both.",
       evidence: speedEvidence,
     },
     trial: {
-      summary: "Harness time with scripted local replies (no AI model).",
+      summary: "Time each app adds, without an AI model.",
       method: speedMethod,
       source: speedEvidence,
       images: [],
@@ -370,115 +362,122 @@ export const openCodeVsCodex: VersusGuide = {
   stories: [
     {
       kind: "story",
-      id: "desktop-apps",
-      heading: "Desktop apps and inline review",
+      id: "sandbox",
+      heading: "What can it touch on your computer?",
       blocks: [
         {
           text: [
-            "**Both desktop apps put diff review beside the conversation, with different trade-offs.** ",
-            { text: "OpenCode Desktop", href: "https://opencode.ai/desktop" },
-            " is open source on macOS, Windows and Linux, pairing chat with Files Changed, an embedded Browser preview and a built-in Terminal tab.",
+            "**Codex starts in a sandbox.** It can edit files in your project. By default, its commands ",
+            { text: "need approval", href: codexSandbox },
+            " to go online or change files outside the folders you allow.",
           ],
         },
         {
           text: [
-            "OpenAI folded the standalone Codex client into the ",
-            { text: "ChatGPT desktop app", href: codexApp },
-            " (closed source, Linux in preview). Its Changes pane adds Git ",
-            { text: "Revert all, file or hunk", href: codexCodeReview },
-            " and Stage all controls alongside local worktrees and cloud threads.",
+            "OpenCode starts open. It runs most commands without asking and can change files outside your project. It asks before it opens a .env file, where passwords often live, but a command it runs can still read one. You can ",
+            { text: "add rules", href: ocPermissions },
+            " to make it ask more often.",
           ],
         },
       ],
     },
     {
       kind: "story",
-      id: "terminal-plan",
-      heading: "Terminal Plan mode",
-      clip: clip(
-        "opencode-plan",
-        "OpenCode terminal UI switching to Plan mode with Shift+Tab and outlining case-insensitive Retry-After header name matching in retry.py without editing files.",
-        500,
-        760,
-        "OpenCode in read-only Plan mode (Shift+Tab) with a local model.",
-      ),
+      id: "undo",
+      heading: "Can you undo a bad edit?",
       blocks: [
         {
           text: [
-            "**Both terminal UIs toggle read-only Plan mode with Shift+Tab.** In ",
-            { text: "OpenCode", href: ocAgents },
-            ", Plan and Build are separate agents, so you can pair a stronger reasoning model for planning with a faster model for edits.",
+            "**In the terminal, only OpenCode puts your files back.** In a Git project, ",
+            { text: "/undo", href: ocSnapshots },
+            " rewinds its edits along with the chat. In Codex, you’d restore them yourself with Git.",
           ],
         },
         {
           text: [
-            "In ",
-            { text: "Codex CLI", href: codexCommands },
-            ", Shift+Tab or /plan enters Plan mode and finishes with an interactive menu asking whether to implement the plan before writing files.",
+            "The Codex desktop app does better. In a Git project, it can ",
+            {
+              text: "revert everything, one file or a single change",
+              href: codexCodeReview,
+            },
+            ".",
+          ],
+        },
+        {
+          text: [
+            "Commit anything you can’t lose, even in OpenCode. Undo only covers the folder you opened, and it can’t take back everything a command did.",
           ],
         },
       ],
     },
     {
       kind: "story",
-      id: "ide-extensions",
-      heading: "IDE extensions",
+      id: "cloud",
+      heading: "Can it keep working with your laptop closed?",
       blocks: [
         {
           text: [
-            "**Codex has the more mature official editor extension.** OpenAI ships one official ",
-            { text: "Codex extension", href: codexIdeExt },
-            " covering VS Code, Cursor and Windsurf under the same ChatGPT sign-in and workspace approvals.",
+            "**Codex can, with an eligible ChatGPT plan.** ",
+            { text: "Codex Cloud", href: codexCloud },
+            " runs the job on OpenAI’s servers. Check on it from your phone, ask for changes, then open a pull request. An API key won’t get you in.",
           ],
         },
         {
           text: [
-            "OpenCode’s current VS Code chat panel (",
-            { text: "OpenCode Beta", href: ocIdeBeta },
-            ", alongside ",
-            { text: "v1", href: ocIdeV1 },
-            ") is still in beta, while its server mode lets editors and browsers attach to a running local session.",
+            "With OpenCode, you supply the computer. ",
+            { text: "Run its server", href: oc + "cli/web/" },
+            " on a machine that stays on, then open it in a browser.",
           ],
         },
       ],
     },
     {
       kind: "story",
-      id: "cloud-sandbox-undo",
-      heading: "Cloud tasks, sandboxing and undo",
+      id: "where",
+      heading: "Where will you use it?",
       clip: clip(
         "codex-plan",
         "Codex CLI switching to Plan mode, outlining case-insensitive Retry-After header name matching in retry.py and prompting whether to implement the plan.",
-        500,
-        760,
-        "Codex in read-only Plan mode (/plan or Shift+Tab) with the same local model.",
       ),
       blocks: [
         {
           text: [
-            "**Codex leads on sandboxing and hosted background jobs.** ",
-            { text: "Codex Cloud", href: codexCloud },
-            " runs async tasks, PR reviews and Slack handoffs on OpenAI’s servers, and local commands start inside a workspace-write ",
-            { text: "OS sandbox", href: codexSandbox },
-            " with on-request CLI approvals.",
+            "**In a code editor, Codex is further along.** OpenAI has ",
+            { text: "one extension", href: codexIdeExt },
+            " for VS Code, Cursor and Windsurf. OpenCode’s ",
+            { text: "VS Code panel", href: ocIdeBeta },
+            " is still in beta.",
           ],
         },
         {
           text: [
-            "**OpenCode leads on CLI-native undo.** OpenCode starts allow-by-default under ",
-            { text: "permission rules", href: ocPermissions },
-            " (prompting on .env files, not external folders) with no OS sandbox, while ",
-            { text: "/undo and /redo", href: ocSnapshots },
-            " revert message edits in Git repos (skipping ignored files and new files over 2 MB, without reversing shell side effects). Codex desktop adds Git ",
-            { text: "Revert all, file or hunk", href: codexCodeReview },
-            ", while Codex CLI Esc-Esc only forks chat.",
+            "Both have a terminal app and a desktop app where you review changes beside the chat. ",
+            {
+              text: "OpenCode’s desktop app",
+              href: "https://opencode.ai/desktop",
+            },
+            " is open source. Codex lives inside the ",
+            { text: "ChatGPT app", href: codexApp },
+            ", which isn’t, and its Linux version is still a preview.",
+          ],
+        },
+        {
+          text: [
+            "Press Shift+Tab in either terminal to ",
+            { text: "plan", href: codexCommands },
+            " before you let it edit your project. OpenCode also lets you ",
+            {
+              text: "plan with one model and build with another",
+              href: ocAgents,
+            },
+            ".",
           ],
         },
       ],
     },
   ],
   prices:
-    "Both apps are free to install and run local Ollama or LM Studio models free. ChatGPT Plus ($20/mo) and Pro sign-in works in both apps. Codex also includes ChatGPT Business (subject to workspace policy) and ChatGPT credits when you hit usage limits, while OpenCode adds free hosted models, optional OpenCode Go plans and bring-your-own API keys.",
+    "**Both apps are free, and so are local models.** ChatGPT Plus ($20 a month) and Pro work in either one.\n\nCodex also takes ChatGPT Business, and you can buy credits when you hit a limit. The free ChatGPT plan only gets GPT-6 Luna in the desktop app, and that’s still rolling out. You can also pay as you go with an API key.\n\nOpenCode has some free hosted models, Go plans from $10 a month, and takes other companies’ API keys.",
   method: [
     [desktopClipMethod],
     [cliClipMethod],
@@ -523,5 +522,5 @@ export const openCodeVsCodex: VersusGuide = {
     },
   ],
   recommendation:
-    "If you already pay for ChatGPT and are happy with OpenAI’s models, we’d **start with Codex**. On our tested macOS default setup, it runs commands in a sandbox out of the box, so there’s less to configure.\n\nChoose OpenCode when you want models from another provider (using that provider’s plan or API key) or built-in terminal file undo.",
+    "If you’re happy with OpenAI’s models, **start with Codex**. It finished sooner when both used the same model, it starts in a sandbox, and it can keep working after you close your laptop.\n\n**Choose OpenCode** if you don’t want to depend on one AI company. When a better model comes out somewhere else, you can switch to it and keep the same app.\n\nYou don’t have to choose one. Your ChatGPT Plus or Pro plan works in both.",
 };
