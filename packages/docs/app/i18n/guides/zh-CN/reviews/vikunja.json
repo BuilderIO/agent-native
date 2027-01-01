@@ -5,8 +5,8 @@
       "t": "Vikunja 评测：2027 年，它是不错的 Todoist 替代品吗？"
     },
     "rev:vikunja:edition": {
-      "h": "7ff8308ff381",
-      "t": "2026 年 12 月在一台 Mac 的浏览器中，在一个自托管的 Vikunja 2.9.1 实例上测试，使用本地虚构账户，包括与第二个本地用户共享一个项目以及创建一个只读共享链接。"
+      "h": "419c96ab93a2",
+      "t": "评测于 2026 年 12 月 · 自托管网页应用（也提供托管服务、桌面应用以及 Android 测试版）"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -49,8 +49,8 @@
       "t": "**如果您需要共享项目，并且有人能运行服务器，或者愿意每月支付 €10 使用 Vikunja 托管服务与家人共享，可以选择 Vikunja。** 如果您主要用手机管理任务、依赖 “every third Friday” 这样的日期规则，或希望无需设置就能免费开始，建议继续使用 Todoist。"
     },
     "rev:vikunja:feedback": {
-      "h": "53ebf21e99e1",
-      "t": "我们在一台 Mac 的浏览器中使用 Vikunja 2.9.1，在我们自己的本地副本上使用一次性账户和虚构任务进行测试，包括与第二个本地账户共享一个项目以及创建一个共享链接。我们测试了一个两行示例以及从 Todoist 导出的 CSV。对于直接导入、付费托管、电子邮件提醒和移动端应用，我们参考了开发者的文档。"
+      "h": "f66eb185d34f",
+      "t": "我们在一台 Mac 的浏览器中使用 Vikunja 2.9.1，在我们自己的本地副本上使用一次性账户（alex 和 sam）以及虚构任务（Neighborhood Tool Library 项目）进行测试，包括与第二个本地账户共享一个项目以及创建一个只读共享链接。我们测试了一个两行示例（其中 @Rooms 留在了标题里，“every Friday”丢失了日期和重复设置）、一个从 Todoist 导出的 CSV（其中七个任务变成了十一行，且子任务丢失了父级关联），以及 10 个不含日期的模板（全部 10 个都保留了任务标题）。对于直接导入、付费托管、电子邮件提醒和移动端应用，我们参考了开发者的文档。"
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -61,8 +61,8 @@
       "t": "自托管 **Vikunja** 可以共享项目而无需按人头付费。Todoist 为重复任务提供了更多选项。"
     },
     "rev:vikunja:v.good[0]": {
-      "h": "99fbde328fd6",
-      "t": "**您可以随意与多少人共享。**在自己的服务器上，项目可以免费共享给个人、团队或任何拥有链接的人；Todoist 免费版最多支持五个个人项目，每个项目五人，另加五个团队项目。"
+      "h": "3c46d04f6435",
+      "t": "**您可以随意与多少人共享。**在自己的服务器上，项目可以免费共享给个人、团队或任何拥有链接的人。Todoist 免费版最多支持五个个人项目，每个项目五人，另加五个团队项目。"
     },
     "rev:vikunja:v.good[1]": {
       "h": "07307fe7db40",
@@ -73,16 +73,16 @@
       "t": "**输入一行文字就能设置完整任务。**输入“every 2 weeks”或“next monday at 10:00”，Vikunja 就会根据同一行内容设置重复周期或日期、标签和优先级。"
     },
     "rev:vikunja:v.bad[0]": {
-      "h": "615eb5fc6cb9",
-      "t": "**需要有人负责运行。**自行托管时，您需要处理更新、备份并确保服务持续运行；也可以付费让 Vikunja 托管，单人每月 €4，最多五人的家庭每月 €10。"
+      "h": "e16d4023e212",
+      "t": "**需要有人负责运行。**自行托管时，您需要处理更新、备份并确保服务持续运行。也可以付费让 Vikunja 托管，单人每月 €4，最多五人的家庭每月 €10。"
     },
     "rev:vikunja:v.bad[1]": {
       "h": "e9c8a855392f",
       "t": "**手机应用尚未准备好。**Android 版还处于测试阶段，iPhone 应用也尚未推出，因此如果您的待办清单主要在手机上使用，请继续使用 Todoist。"
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "19a61a6f7f5f",
-      "t": "**重复日期有限制，CSV 导入时还可能消失。** Vikunja 无法按“每月第一个周二”这类规则重复，我们的 CSV 导入把“every Friday”丢了，没有日期、没有重复、也没有警告。"
+      "h": "e5341cdfe6dd",
+      "t": "**重复日期有限制，CSV 导入时还可能消失。**Vikunja 无法按“每月第一个周二”这类规则重复，从 Todoist 导入 CSV 时还可能直接丢掉“every Friday”这类规则，没有日期、没有重复设置，也没有任何警告。"
     },
     "rev:vikunja:win.alt": {
       "h": "afd151bd0c89",
@@ -97,8 +97,8 @@
       "t": "可以把 Todoist 任务转移到 Vikunja 吗？"
     },
     "rev:vikunja:compat.body": {
-      "h": "1e76f036aa09",
-      "t": "当我们导入 Todoist CSV 时，**七个任务变成了十一行**。即使在我们匹配了各列之后，子任务也丢失了与其父任务的关联。"
+      "h": "645e1a85f292",
+      "t": "**导入 Todoist CSV 时可能会把任务拆成多余的行，并断开子任务与父任务的关联。**请做好手动整理导入列表的准备。"
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "导入内容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "e8a15714489e",
-      "t": "**截止日期不要依赖 CSV 导入。** 我们在 Todoist 中输入的 16 个日期没有一个正确导入，且优先级被颠倒了。部分损失源于 Todoist 的导出：它不包含重复任务的下一个日期。“每周五”这项任务的日期和重复设置都丢失了。在我们打开的 10 个不含日期的模板中，任务标题都正确导入了。"
+      "h": "d3023276de43",
+      "t": "**截止日期不要依赖 CSV 导入。**Todoist 的截止日期没有一个能正确导入，而且优先级被颠倒了。部分丢失源于 Todoist 自身的导出机制，它不包含重复任务的下一个日期，因此“every Friday”这类规则会同时丢失日期和重复设置。不含日期的纯任务标题则可以完整导入。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "截止日期丢失或错误"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "5aaec6e5e2be",
-      "t": "在另一个两行示例中，选择标题和截止日期列并将优先级留空，保留了两个任务名称。@Rooms 保留在标题中，而**“every Friday”同时丢失了日期和重复设置**。"
+      "h": "169815b2851a",
+      "t": "匹配标题和截止日期列并将优先级留空可以保留任务名称，但标签可能会留在标题中，且**“every Friday”这类规则会同时丢失日期和重复设置**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -145,24 +145,24 @@
       "t": "**任何拿到分享链接的人都无需账号就能打开项目。**由你决定他们是能编辑任务还是只能查看。\n\nTodoist 每个免费个人项目最多允许五人加入，另有五个团队项目。如果你自己运行 Vikunja 服务器，可以免费分享给任意人数。\n\n你也可以给某个人或团队只读或编辑权限。要停止与某位用户共享或停用链接，在共享面板里移除它即可。\n\n在 Vikunja 付费托管上，€4 套餐只能通过链接分享。按账号分享每月 €10 起，最多五人。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
-      "h": "f2a338d041e6",
-      "t": "在一台 Mac 上自托管的 Vikunja 2.9.1，使用本地虚构账户（alex 和 sam），针对一个合成的 Neighborhood Tool Library 项目。"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "共享方式"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "9e5ff86cd85c",
       "t": "Todoist 的限制"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的价格"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
       "t": "Vikunja 能在时间线上显示我的任务吗？"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "a26037d0d52c",
-      "t": "**每个项目都包含免费时间线。**点一下就能在时间线、列表、看板和表格之间切换。\n\n时间线上，在 Vikunja 里叫 Gantt，每个任务是一条从开始到结束的横条。编辑任务日期就能移动它的横条。我们试用的免费自托管版本里，拖动横条不会改变日期。\n\n如果你按周和月思考，要注意 Vikunja 里面没有日历。Todoist 有，但只在付费套餐里。"
+      "h": "e3d4e46b8259",
+      "t": "**每个项目都包含免费时间线。**点一下就能在时间线、列表、看板和表格之间切换。\n\n在 Vikunja 里称为 Gantt 的时间线上，每个任务是一条从开始到结束的横条。请通过编辑任务日期来移动横条，因为在免费的自托管版本中拖动横条不会改变日期。\n\n如果你习惯按周和月安排日程，请注意 Vikunja 里面没有日历。Todoist 有，但仅限付费套餐。"
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -229,8 +229,8 @@
       "t": "Vikunja 免费吗？"
     },
     "rev:vikunja:qa[0][1]": {
-      "h": "d8c4d90c875d",
-      "t": "可以，在自己的服务器上可供任意数量的人使用。托管费用为单人每月 €4，最多五人的家庭每月 €10（每年 €40 或 €99）；团队每人每月 €5（每年 €50），含增值税。"
+      "h": "be04c24ab084",
+      "t": "可以，在自己的服务器上可供任意数量的人使用。托管费用为单人每月 €4，最多五人的家庭每月 €10（每年 €40 或 €99）。团队每人每月 €5（每年 €50），含增值税。"
     },
     "rev:vikunja:qa[0][2]": {
       "h": "30564db99b42",
@@ -265,8 +265,8 @@
       "t": "Vikunja 有时间追踪器吗？"
     },
     "rev:vikunja:qa[3][1]": {
-      "h": "a911bd402918",
-      "t": "**仅限私人测试用户使用。**计时器包含在 Pro 中，这是面向自行托管用户的付费附加功能，目前尚未开售；您可以改为加入候补名单。"
+      "h": "8a12ce30a56d",
+      "t": "**仅限私人测试用户使用。**计时器包含在 Pro 中，这是面向自行托管用户的付费附加功能，目前尚未开售。您可以改为加入候补名单。"
     },
     "rev:vikunja:qa[3][2]": {
       "h": "3e2db9287605",
@@ -361,8 +361,8 @@
       "t": "Todoist 免费版可保存 3 个。"
     },
     "rev:vikunja:note:import": {
-      "h": "1dfc96a5aa0c",
-      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。Vikunja 导入了我们的 Todoist CSV，但没有一个截止日期正确导入，且优先级被颠倒了。"
+      "h": "c80234daaf7b",
+      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。在我们从 Todoist 导入 CSV 时，没有一个截止日期正确导入，且优先级被颠倒了。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -415,10 +415,6 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "我们如何为任务和每次运行计时"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 的价格"
     },
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
