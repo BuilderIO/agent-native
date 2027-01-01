@@ -61,8 +61,8 @@
       "t": "**VectorCraft** ouvre les dessins Illustrator, mais les réenregistrer dans ce format peut faire disparaître des calques que le client doit modifier."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**Pas besoin de convertir le dessin en SVG.** Dans notre fichier .ai, nous avons pu déplacer un groupe de formes sans toucher au reste du dessin."
+      "h": "50f4cec66979",
+      "t": "**Pas besoin de convertir d’abord le dessin en SVG.** VectorCraft a ouvert notre fichier .ai, et nous avons pu déplacer une partie sans perturber le reste."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -425,8 +425,8 @@
       "t": "Les deux permettent de prévisualiser les encres séparément avant l’impression. Dans Separations Preview de VectorCraft, le cyan apparaît dans des nuances de gris ; nous n’avons pas imprimé depuis l’application."
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "1ef52d7782c2",
-      "t": "Les deux prennent en charge les filets de dégradé. Conservez le fichier VectorCraft si vous voulez garder le filet. Il a conservé les couleurs et les positions des points à la réouverture. Le SVG a utilisé 113 polygones colorés à la place."
+      "h": "a32043c831e4",
+      "t": "Les deux prennent en charge les filets de dégradé. Gardez le fichier VectorCraft si vous voulez garder le filet. Il a conservé les couleurs et les positions des points à la réouverture. Le SVG l’a transformé en de nombreuses formes colorées séparées."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

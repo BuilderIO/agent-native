@@ -127,7 +127,7 @@ const setups: Partial<Record<string, Setup>> = {
       },
       {
         note: [
-          "The version Get installs opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
+          "The version you install here opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
         ],
       },
     ],

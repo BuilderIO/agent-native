@@ -26,7 +26,7 @@ export const openpencil: AppGuide = {
     "You only need to change a heading. **What else changes** when the file goes back to Figma?",
   verdict: {
     intro:
-      "**OpenPencil** lets you edit Figma files offline without an account. Stay with Figma if you need to link screens into a prototype.",
+      "Use **OpenPencil** for a quick offline text edit without an account. Check the saved copy in Figma before handing it back. Stay with Figma for prototypes that link screens.",
     good: [
       "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
@@ -34,7 +34,7 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
-      "**OpenPencil’s preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
+      "**Check before redrawing a logo.** A design can look wrong in OpenPencil and still look right when you reopen the copy in Figma.",
       "**Pictures can disappear or lose color.** Imported images can turn into gray boxes, lose embedded logos or flatten into black silhouettes.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
@@ -103,7 +103,7 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma reopened all 20 copies cleanly, and **19 matched apart from the edit**. Every design we could judge on opening looked different inside OpenPencil itself, and one timed out on Linux.",
+            "Figma reopened every saved copy without repair. The heading we changed stayed editable. One design timed out on Linux. We saved the copies in the Mac app. The version you install here runs on the web.",
           ],
         },
         {
@@ -137,10 +137,10 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "Get installs the web app. For a separate code check, we copied a 320 × 148 pixel card from the web demo in CSS mode. We opened the HTML, mounted the React component with its supplied CSS module and compiled the Vue file. We left the generated code unchanged. In Chromium at a window width of 390 pixels, all three versions matched the original’s three lines of text, 24-pixel padding, 12-pixel gaps and 16-pixel corner radius. Inter was installed locally. We didn’t test responsive resizing or desktop code export. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
+      "The version you install here is the web app. In IT-Wallet, OpenPencil warned about five missing or substituted font faces. For React, we split the copied code into a component and a CSS module. For a separate code check, we copied a 320 × 148 pixel card from the web demo in CSS mode. We opened the HTML, mounted the React component with its supplied CSS module and compiled the Vue file. We left the generated code unchanged. In Chromium at a window width of 390 pixels, all three versions matched the original’s three lines of text, 24-pixel padding, 12-pixel gaps and 16-pixel corner radius. Inter was installed locally. We didn’t test responsive resizing or desktop code export. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
     ],
     [
-      "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma.",
+      "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of 20 views matched the original in Figma.",
     ],
     [
       "All 11 designs we could judge on opening in OpenPencil looked different, so those and the timeout count as failures. For example, one design showed two gray boxes and a missing Figma logo, and another turned five colored cyclists into black silhouettes. We excluded the other nine because we couldn’t check how they first looked in OpenPencil.",
@@ -207,12 +207,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**A design can look wrong in OpenPencil and still come back intact in Figma.** Figma reopened all 20 copies with editable headings. In 19, only our edit changed the design.",
+            "**Check the copy in Figma** before you fix anything you didn’t touch. Nearly every design we saved in the Mac app looked right back in Figma apart from our edit.",
           ],
         },
         {
           text: [
-            "All 11 designs we could check in OpenPencil looked different there. A logo disappeared from one, and five cyclists turned into black silhouettes in another.",
+            "In OpenPencil, we saw a missing logo in one design and black silhouettes where another had colorful cyclists. Compare the same screen in the original and the saved copy, both open in Figma.",
           ],
         },
         {
@@ -245,7 +245,7 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can reuse an imported component, but OpenPencil can’t connect to Figma’s team libraries.** The IT-Wallet header still offers Color, Navigation and User Status options, alongside warnings about five fonts.",
+            "You can **reuse imported components**, but OpenPencil can’t connect to Figma’s team libraries. For example, you can still change the IT-Wallet header’s color, navigation and user status.",
           ],
         },
         {
@@ -304,7 +304,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. In OpenPencil’s web demo, we copied one static card as HTML, React and Vue. All three kept the text, size, spacing and rounded corners. For React, we had to split the copied code into a component and a CSS module.",
+            "For measurements across a layout, Figma has a fuller inspect view. Full Dev Mode requires a Dev or Full seat.\n\nIf you need code for a static card, OpenPencil’s web demo gave us HTML, React and Vue versions that kept the text, size, spacing and rounded corners of our example. For React, split the code into a component and a CSS module. We didn’t check how the card resizes.",
           ],
         },
         {

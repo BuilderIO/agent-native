@@ -663,7 +663,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     "10 of 10 projects, exact blank-line saves only",
   );
   for (const app of ["Codex CLI", "OpenCode"]) {
-    expect(fileGrade("claude-code", app)?.note).toContain("all 74 files");
+    // oracle-change: The note says nothing else changed instead of counting the files.
+    expect(fileGrade("claude-code", app)?.note).toContain(
+      "changed nothing else",
+    );
   }
   const saved = fileGrade("vs-code", "Zed");
   assert(saved);
@@ -1556,26 +1559,25 @@ it("grades files from the results file alone", () => {
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
-  // oracle-change: the scope sentence is now the note shown with the grade,
-  // and the per-app fact moves to detail.
+  // oracle-change: The scope note is in plain words, and the count stays beside the grade.
   expect(fileGrade("audition", "Audacity")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
   });
   expect(fileGrade("audition", "SoundCraft")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
   });
   expect(fileGrade("audition", "Adobe Audition")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed.",
   });
@@ -1585,7 +1587,8 @@ it("grades files from the results file alone", () => {
   expect(fileGrade("acrobat", "PdfCraft")).toMatchObject({
     total: 23,
     passed: 10,
-    detail: expect.stringContaining("In 10 the pages looked right"),
+    // oracle-change: The passed count already shows beside the grade.
+    detail: expect.stringContaining("Six looked wrong"),
   });
   // oracle-change: GridCraft has a new Excel result.
   expect(fileGrade("excel", "GridCraft")).toMatchObject({
@@ -1788,7 +1791,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   expect(text).toContain(
     "Audition added very faint noise inside the part we edited",
   );
-  expect(text.match(/Graded on 20/g)).toHaveLength(1);
+  // oracle-change: The sample note no longer repeats the count.
+  expect(text.match(/We used five-second recordings/g)).toHaveLength(1);
 
   const score = (passed: number, total: number) =>
     originalValues({
@@ -1805,7 +1809,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   assert.isDefined(typora);
   const count = originalValues(guideScores(typora).originalScores).cells.at(1);
   expect(count?.value).toBeCloseTo(700 / 18);
-  expect(count?.fileResult?.detail).toContain("7 of 18");
+  // oracle-change: The count stays in the grade and the note says it in words.
+  expect(count?.fileResult?.detail).toContain("Fewer than half");
 });
 
 it("shows the original’s count in the open when no alternative has one", () => {
@@ -2054,7 +2059,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
-    loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    // oracle-change: The same two tests, with the reason they’re separate said first.
+    loom: "Loom’s speed grade here comes from recording against Clips. We compared Cap with Loom separately, because Cap saves to your computer and Loom uploads the video.",
     // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",

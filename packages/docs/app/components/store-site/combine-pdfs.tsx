@@ -16,9 +16,9 @@ export default function CombinePdfs() {
   return (
     <>
       <TaskHero app="pdfcraft" title={t("store.howto.combinePdfs.title")}>
-        <PdfIntro text={t("store.howto.combinePdfs.description")} />
-        <StoreActions guide="task" type="app" id="pdfcraft" />
         <Instruction text={t("store.howto.combinePdfs.preview")} />
+        <PdfIntro text={t("store.howto.combinePdfs.pdfcraft")} />
+        <StoreActions guide="task" type="app" id="pdfcraft" />
       </TaskHero>
       <TaskStep
         title={t("store.howto.combinePdfs.step1.heading")}

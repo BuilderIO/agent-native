@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita e de código aberto ao Substance 3D Painter"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "O TextureCraft deixa as ferramentas para pintar um objeto novo em lugares conhecidos. **Projetos que precisam manter as camadas originais do Painter continuam no Painter.**"
+      "h": "2b9651fc6a8f",
+      "t": "O TextureCraft é gratuito e coloca suas camadas exatamente onde você esperaria no Painter. Você consegue **continuar de onde parou** num modelo meio pintado?"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -57,8 +57,8 @@
       "t": "O TextureCraft é um app gratuito e de código aberto para pintar modelos 3D, com uma organização parecida com a do Painter: materiais à esquerda, seu modelo no meio e camadas à direita. Ele não lê arquivos SPP, então projetos do Painter compartilhados continuam no Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "O **TextureCraft** aceita texturas exportadas do Painter. Para retocar as camadas originais, você ainda precisa do Painter."
+      "h": "0864d60d78bd",
+      "t": "Experimente o **TextureCraft** para um objeto novo. Mantenha o Painter se você precisar editar as camadas ou máscaras de um projeto existente."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -69,8 +69,8 @@
       "t": "**Você pode criar um acabamento sem pincel.** Empilhe camadas de preenchimento, máscaras e desgaste de bordas para combinar couro, metal e vidro em um único modelo."
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**Experimente primeiro no navegador.** Essa é a edição instalada pelo Get, e os apps separados para desktop também são gratuitos."
+      "h": "39fee16787fb",
+      "t": "**Experimente primeiro no navegador.** Essa é a edição instalada aqui, e os apps separados para desktop também são gratuitos."
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -109,8 +109,8 @@
       "t": "A câmera em cinza no modo de baking do TextureCraft, com uma lista de mapas para gerar à esquerda"
     },
     "rev:texturecraft:perf": {
-      "h": "3440cde57759",
-      "t": "Esta nota é da versão web do TextureCraft, que é a que o Get instala. Ela foi mais lenta do que o aplicativo para Mac da desenvolvedora nas três tarefas no mesmo Mac. Para trabalho pesado, use o aplicativo para Mac da desenvolvedora. Foi esse que cronometramos contra o Substance Painter. No Linux, uma versão web anterior levou cerca de 47 minutos para gerar o mapa de oclusão de ambiente 4096; o ArmorPaint levou 2 segundos."
+      "h": "d820d589e037",
+      "t": "Para trabalhos pesados num Mac, **baixe o próprio app para Mac do TextureCraft**. Criar um projeto e exportar levou cerca de dez vezes mais tempo na edição web instalada aqui, e o bake também foi mais lento. Esta nota abrange a edição web. Usamos o app para Mac na comparação com o Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -125,8 +125,8 @@
       "t": "Conferimos a solução alternativa para OBJ com o TextureCraft 0.7.3 no Mac. As notas de versão também descrevem a inclusão da pressão da caneta no Mac e no Linux e a remoção de uma verificação de memória após problemas de inicialização relatados no Windows 11 nas versões 0.7.0 a 0.7.2."
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "O TextureCraft oferece apps para desktop no Windows, Mac e Linux. O Get instala a edição web do 0.7.3."
+      "h": "1f6f1086b84c",
+      "t": "O TextureCraft oferece apps para desktop no Windows, Mac e Linux. A versão instalada aqui é a edição web."
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -221,8 +221,8 @@
       "t": "Sem leitor de SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**Todos os 12 projetos do Painter foram rejeitados**, e o roteiro do TextureCraft diz que ele não tem leitor de SPP."
+      "h": "cba54a4e711a",
+      "t": "A ferramenta de linha de comando do TextureCraft rejeitou todos os projetos do Painter que tentamos no Linux. Ainda não testamos arquivos SPP na edição web."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -261,8 +261,8 @@
       "t": "Posso pintar à mão diretamente no modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo. Também funciona ao contrário. Este traço em uma esfera aparece na sua textura plana.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
+      "h": "ca46137b51ad",
+      "t": "**Pinte em qualquer vista.** No Mac, você vê onde um traço na textura plana cai no modelo e vice-versa. Uma marca que pintamos na textura plana também apareceu nos mapas exportados de cor e rugosidade. O TextureCraft diz que você pode pintar através das costuras no modelo sem marcar o verso.\n\n**Precisa de pressão da caneta?** O TextureCraft lista suporte nos apps para Mac e Linux e o exclui em navegadores de desktop. Um usuário de caneta achou difícil ajustar o tamanho do pincel sem mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter. Não testamos uma mesa digitalizadora em nenhum dos apps."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -297,8 +297,8 @@
       "t": "Vou perder meu trabalho se o TextureCraft travar?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**A recuperação após falha não foi verificada aqui.** As opções de recuperação descritas nas notas de versão da 0.7.4 são mais novas que a edição que o Get instala, e não as testamos."
+      "h": "f9cea8f3af75",
+      "t": "**A recuperação após falha não foi verificada aqui.** As notas de versão mais recentes do TextureCraft descrevem opções de recuperação mais novas do que a versão instalada aqui, e não as testamos."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -369,8 +369,8 @@
       "t": "Hacker News, 21 de setembro de 2022"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "O roteiro do TextureCraft para a versão 0.6.1 diz que não há leitor para arquivos .spp do Painter."
+      "h": "9c6b0376b794",
+      "t": "Mantenha o Painter se você precisar reabrir um arquivo .spp. O roteiro do TextureCraft diz que ele não consegue ler projetos do Painter."
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

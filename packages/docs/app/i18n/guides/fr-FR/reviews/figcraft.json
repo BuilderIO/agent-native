@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "89ba8a1a89f7",
-      "t": "FigCraft vous permet de concevoir des écrans et de les relier dans un prototype hors ligne. Vous aurez besoin de Figma pour modifier à plusieurs en temps réel."
+      "h": "88e2349d4b38",
+      "t": "Vous pouvez créer gratuitement un prototype hors ligne dans FigCraft. Que se passe-t-il lorsqu’un client demande **un fichier Figma modifiable** ?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -85,8 +85,8 @@
       "t": "**Les plugins de Figma ne fonctionneront pas.** FigCraft ne possède que son propre petit système de plugins."
     },
     "rev:figcraft:perf": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft a été le plus rapide pour coller et dupliquer, et à peu près à égalité avec OpenPencil pour l’export.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
+      "h": "3f4f922ef747",
+      "t": "**FigCraft a été le plus rapide** pour coller un grand dessin et dupliquer des centaines de formes. Dupliquer ces formes a pris environ 11 secondes dans OpenPencil et moins d’une demi-seconde dans FigCraft. Agent-Native Design, que nous développons, a mis le plus de temps à coller. Il a aussi exporté le poster le plus lentement, mais les trois ont fini en un peu plus d’une seconde."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -97,8 +97,8 @@
       "t": "Nous avons modifié un titre dans chacune des maquettes que l’édition web FigCraft 0.20.0 pouvait importer. Figma a ouvert chaque copie renvoyée sans réparation, avec le titre à sa place."
     },
     "rev:figcraft:method[2][0]": {
-      "h": "04d7633f93ec",
-      "t": "Sur 21 maquettes, deux ont fait planter l’importation, 14 avaient un rendu différent une fois revenues dans Figma et deux autres avaient un rendu différent dans FigCraft. Nous en avons écarté trois, car nous ne pouvions pas vérifier leur apparence initiale dans FigCraft."
+      "h": "bb8d603233f6",
+      "t": "Sur 21 maquettes, deux ont planté à l’import. Dans Figma, 5 des 19 copies correspondaient, à part la modification du titre, et 14 avaient un rendu différent. Les six premières vues que nous avons pu vérifier dans FigCraft différaient toutes de l’original, y compris deux des cinq qui correspondaient dans Figma. Nous avons exclu les trois autres correspondances, car nous ne pouvions pas vérifier leurs premières vues."
     },
     "rev:figcraft:method[3][0]": {
       "h": "002e364471a3",
@@ -117,8 +117,8 @@
       "t": "Ce que vous devez apporter"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "32ded0015187",
-      "t": "**L’exportation en .fig supprime les notes, les cotes et les remplissages à motifs**, et la plupart des mises en page sont revenues dans Figma avec un rendu différent."
+      "h": "f17c58242923",
+      "t": "**Vérifiez l’ensemble de la maquette** avant de la renvoyer. La plupart des copies avaient un rendu différent dans Figma, et l’export en .fig supprime les notes, les cotes et les remplissages à motifs."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "19 fichiers importés sur 21"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "72671867afa3",
-      "t": "**Les fichiers Figma complexes peuvent faire planter FigCraft à l'import** (deux sur 21 l'ont fait), et les imports que nous avons pu comparer semblaient tous différents à l'ouverture."
+      "h": "a04c75bc2614",
+      "t": "**Les fichiers complexes peuvent faire planter FigCraft.** Même lorsqu’un fichier s’ouvrait, chaque maquette que nous avons pu comparer avait un rendu différent dans FigCraft."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "f3c9df0c9897",
       "t": "5 sur 19 correspondaient hormis la modification"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "5c94c20dc9fd",
-      "t": "Le texte modifié est resté intact et modifiable dans chaque copie, même si la plupart des mises en page ont glissé visuellement. L'export **omet les commentaires, les notes pour développeurs, les mesures et les remplissages par motifs**."
+      "h": "1ec8cdcbae68",
+      "t": "Le titre que nous avons modifié est resté modifiable dans chaque copie, mais des icônes peuvent disparaître ailleurs. L’export supprime les commentaires, les notes de développeur, les mesures et les remplissages à motifs."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -177,16 +177,16 @@
       "t": "affiché dans Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5c4db8651750",
-      "t": "Figma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original.\n\nSi vous avez déjà fait le travail dans FigCraft, envoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse voir ce qui a changé."
+      "h": "52617fac7447",
+      "t": "Même une maquette qui commence dans FigCraft peut perdre des détails. Figma a conservé les photos et les composants liés dans l’exemple de randonnée de FigCraft, mais une note de développeur a disparu. FigCraft nous a avertis de l’omission sans dire ce qui manquait.\n\nEnvoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse repérer ce qui a changé. Envoyez les notes de développeur séparément."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
       "t": "Comment FigCraft gère-t-il les mises en page adaptatives ?"
     },
     "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
-      "h": "dbb8e79acb58",
-      "t": "**FigCraft peut réorganiser une grille lorsque vous redimensionnez la page.** Avec le retour à la ligne activé, les deux premiers trajets passent sous le titre quand la mise en page passe de quatre colonnes à deux."
+      "h": "c6d712e57246",
+      "t": "**Les cartes peuvent passer à la ligne** lorsque vous rétrécissez une page. Vérifiez que le cadre grandit suffisamment pour les afficher toutes."
     },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
@@ -197,8 +197,8 @@
       "t": "**Changez la couleur du bouton principal et les copies liées se mettent à jour ensemble.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "7d92cff03ded",
-      "t": "FigCraft ne maintient la synchronisation de ces copies qu’au sein d’un même fichier. Les bibliothèques d’équipe de Figma vous permettent de publier le changement dans d’autres fichiers."
+      "h": "b74d867a605a",
+      "t": "Dans la version que vous installez ici, les copies liées restent synchronisées dans un seul fichier. Les bibliothèques d’équipe de Figma vous permettent de publier le changement dans d’autres fichiers."
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
@@ -429,8 +429,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "ef2db0929437",
-      "t": "Dans un cadre importé depuis Figma, huit éléments formaient deux rangées de quatre. Lorsque nous avons rétréci le cadre de 200 à 164 pixels dans FigCraft 0.21.0 pour Mac, les éléments se sont répartis en rangées de trois, trois et deux. Le cadre a tronqué la rangée inférieure. Rétablir le cadre à 200 × 100 pixels a fait réapparaître les deux rangées complètes."
+      "h": "2f91a6844564",
+      "t": "Dans un cadre que nous avons importé depuis Figma, les éléments passaient à la ligne, mais le cadre grandissait à peine. Il tronquait la rangée inférieure. Rétablir les dimensions d’origine a tout ramené à l’écran."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",
@@ -473,8 +473,8 @@
       "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, séparément de l’application web que vous installez ici."
     },
     "rev:figcraft:method[6][0]": {
-      "h": "92328019924d",
-      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nous avons comparé un prototype dans l’éditeur Mac avec sa page web exportée dans les versions 0.20.0 et 0.21.0. Nous avons vérifié la navigation, Back, les superpositions, le défilement à l’intérieur d’un écran et le défilement de l’écran entier. Nos descriptions des commentaires, de l’onglet Agent sur ordinateur, des plugins et de l’historique des versions proviennent de "
+      "h": "b47390949fa5",
+      "t": "Figma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original. Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. Nous avons rétréci un cadre de 200 × 100 pixels à 164 pixels de large. Huit éléments sont passés de deux rangées de quatre à des rangées de trois, trois et deux. Rétablir le cadre à 200 × 100 pixels a fait réapparaître les deux rangées complètes. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nous avons comparé un prototype dans l’éditeur Mac avec sa page web exportée dans les versions 0.20.0 et 0.21.0. Nous avons vérifié la navigation, Back, les superpositions, le défilement à l’intérieur d’un écran et le défilement de l’écran entier. Nos descriptions des commentaires, de l’onglet Agent sur ordinateur, des plugins et de l’historique des versions proviennent de "
     },
     "rev:figcraft:method[6][1]": {
       "h": "e9b967e26f7b",

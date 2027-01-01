@@ -6,7 +6,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
   lead: "Does the next artist need to **adjust the material**, or just use the finished textures?",
   quickTake:
-    "Keep **Substance 3D Designer** for SBSAR sliders in Painter.\nChoose **MaterialCraft** for familiar controls and image exports.\nTry **Material Maker** to build game materials.",
+    "Keep **Substance 3D Designer** if artists need your sliders in Painter.\nTry **MaterialCraft** for familiar controls and finished images. Keep your original SBS files safe because edits can disappear.\nChoose **Material Maker** for new game materials. It can’t open Designer projects.",
   overview:
     "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error.",
   original: {
@@ -26,11 +26,11 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       intro:
         "Substance 3D Designer builds materials from connected blocks instead of brush strokes, so **changing a step near the start updates everything after it**. Complex graphs take discipline to keep readable.",
       good: [
-        "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
+        "**Change the pattern later.** You can resize it without redoing the wear you added on top.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
       ],
       bad: [
-        "**Big materials take work.** One artist says complex materials take a lot of effort to make. Name and group your blocks from the start.",
+        "**Name and group your blocks** as you go. Complex materials take time to build, and it’s easy to lose track of the connections.",
         "**Adobe sells it only as part of a subscription.** Steam still sells a one-time version.",
       ],
       quotes: [
@@ -86,7 +86,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       intro:
         "A free app where you connect building blocks to make a material and **see it on a model as you work**.",
       good: "**You can start with patterns and noises instead of making your own.** Its library lists them beside your blocks, and the previews show the result flat and on a model. It exports for Unity, Unreal and Godot, and can paint your material onto a 3D model.",
-      bad: "**You’d start your Designer materials again.** Its documentation doesn’t list Designer’s files among those it opens. For Blender, its manual says it exports the images and you connect them yourself.",
+      bad: "**Plan to rebuild Designer materials.** Material Maker opens only its own project formats. For Blender, export the images and connect them yourself.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/medieval-wall-material-maker.webp",
@@ -171,7 +171,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         intro:
           "Even a Designer project that opens in MaterialCraft can lose your edits and block connections on the way back.",
         good: [
-          "**Your habits carry over.** MaterialCraft describes the same workflow: search for a block with the space bar, connect it and adjust it in the right panel.",
+          "**Find a block quickly.** MaterialCraft’s guide says you can press the space bar to search for a block, connect it and adjust it in the panel on the right.",
           "**Start with a library pattern.** Most patterns rendered cleanly, though some failed when we asked for a more detailed image.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
@@ -191,7 +191,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is a bright pink block in MaterialCraft my mistake?",
-            a: "**No, it means the block hit a built-in limit.** One user reported that Dirt 4 worked at 512 pixels and failed at 1024, so lowering the size or switching noises can avoid the error.",
+            a: "**Probably not.** You may have hit a built-in limit. One user reported that Dirt 4 worked at 512 pixels and failed at 1024. Try lowering the resolution or switching noises. A smaller size doesn’t always fix it.",
             sources: [
               [
                 "MaterialCraft issue 409",
@@ -234,7 +234,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     heading: "Can I bring my Designer projects?",
     table: {
       takeaway:
-        "**Only 4 of 12 Designer projects returned from MaterialCraft looking right.** Five lost edits and block connections, and Material Maker doesn’t open SBS files.",
+        "**Keep your original SBS files.** MaterialCraft opened every project we tried, but nearly half lost our edit and their block connections back in Designer. Material Maker can’t open SBS files.",
       columns: ["Designer SBS in", "Back into Designer", "What to expect"],
       rows: [
         {
@@ -250,7 +250,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept edits" },
-            "All 12 projects opened, and seven returned to Designer with edits intact (four matched the original look). The other five **lost the edit and the connections between blocks**.",
+            "The files that lost our edit and their block connections were metals built from the same blocks. Even when an edit survived, the material could look different in Designer.",
           ],
         },
         {
@@ -263,7 +263,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**MaterialCraft can raise the saved texture resolution.** Two of our copies returned to Designer with finer detail because MaterialCraft saved 1024 pixels where the originals set no size (Designer defaults to 256 pixels).",
+    body: "If a material looks different in Designer, **check its resolution**. When the original left the size blank, MaterialCraft saved a larger size than Designer uses by default. Our stone and rust came back with finer detail.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

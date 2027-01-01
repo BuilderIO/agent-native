@@ -261,8 +261,8 @@
       "t": "Kann man sich bei einer maßstabsgetreuen Zeichnung auf ein PDF verlassen?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "39a73880ea33",
-      "t": "**Prüfen Sie die Ränder beim gewählten Maßstab.** Große Pläne können über den Rand hinausragen. Im PDF im Maßstab 1:50 wich eine Strecke von 13,6 m höchstens 0,1 mm vom Soll ab. Messen Sie auf Papier nach."
+      "h": "0243069ec83e",
+      "t": "**Prüfen Sie die Ränder beim gewählten Maßstab.** Ein großer Plan kann über die Seite hinausragen. Der Maßstab stimmte in unserem PDF. Messen Sie auf Papier nach."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

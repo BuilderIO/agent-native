@@ -16,7 +16,7 @@ export const googlePhotos: GuideData = {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
         values: ["verified", "missing", "partial"],
-        note: "Turn on backup in Google Photos or choose albums in Immich’s phone app. On an emulated Android 14 phone, new photos reached a standard Immich server even with the app closed. Your phone can’t reach the version Get installs. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
+        note: "Turn on backup in Google Photos or choose albums in Immich’s phone app. On an Android emulator, new photos reached a full Immich server even with the app closed. Your phone can’t reach the version you install here. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
           "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
@@ -60,7 +60,7 @@ export const googlePhotos: GuideData = {
         id: "albums-that-several-people-add-to",
         name: "Albums that several people add to",
         values: ["verified", "missing", "verified"],
-        note: "In the full version of Immich, people you invite as editors can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
+        note: "In the full version of Immich, people you invite as editors can add photos. You can also let guests upload through a link. The version you install here doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://github.com/immich-app/immich/blob/v4.0.1/server/src/utils/access.ts#L165-L281",
@@ -253,7 +253,7 @@ export const googlePhotos: GuideData = {
     ],
     [
       "Can I use Immich on my iPhone and my partner's Android?",
-      "**Yes, with the full version on a server both phones can reach.** The version Get installs accepts connections only from the same computer.",
+      "**Yes, with the full version on a server both phones can reach.** The version you install here accepts connections only from the same computer.",
       "Immich’s phone backup code",
       "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
     ],

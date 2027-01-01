@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5b5cfb2af567",
-      "t": "Ein neues Modell zu bemalen gibt dir mehr Freiheit, als das Substance-Projekt **eines Teammitglieds** zu übernehmen."
+      "h": "6c5eac742d40",
+      "t": "Sie können ein neues Modell bemalen, ohne für Substance 3D Painter zu bezahlen. Was passiert, wenn ein Teammitglied Ihnen ein Painter-Projekt schickt und Sie bitten, **nur eine Ebene zu ändern**?"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "540b14bf80ce",
-      "t": "Bleib bei **Substance 3D Painter** für gemeinsame SPP-Projekte.\nProbiere **TextureCraft** für vertraute Werkzeuge bei neuen Objekten.\nWähle **ArmorPaint**, um ohne Abo direkt zu texturieren."
+      "h": "04bb65979ed6",
+      "t": "Behalten Sie **Substance 3D Painter**, um bestehende SPP-Projekte zu bearbeiten.\nVersuchen Sie **TextureCraft** für vertraute Ebenen und Masken auf neuen Objekten. Exportieren Sie Ihre Texturen laufend, weil sich das Projektformat ändern kann.\nWählen Sie **ArmorPaint**, um direkt auf einem Modell zu malen, für einmalig 19 $ oder selbst kostenlos zu erstellen.\nVersuchen Sie **Material Maker**, wenn Sie wiederholbare Oberflächen entwerfen und damit malen möchten."
     },
     "alt:substance-3d-painter:overview": {
-      "h": "c40d2ce5a2cf",
-      "t": "Das Projektformat von TextureCraft kann sich noch ändern. Exportiere deshalb auch die fertigen Bilder. ArmorPaint kostet als fertige App $19. Material Maker eignet sich für Künstler, die ihre eigenen Materialien erstellen möchten."
+      "h": "6022047f26c8",
+      "t": "Wenn Sie nur die fertige Oberfläche brauchen, exportieren Sie die Texturkarten, solange Sie noch Painter haben. Behalten Sie das Modell mit seinem ursprünglichen UV-Layout, damit die Texturen übereinstimmen."
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "ed8d317a5631",
@@ -117,8 +117,8 @@
       "t": "**Ein Agent kann ein Finish auf mehreren Objekten wiederholen.** TextureCraft führt das Backen von Maps, das Hinzufügen von Ebenen, das Malen und den Export als Aufgaben für einen Agenten auf. Wir haben die Kamera ohne Agent fertiggestellt."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "42fff7b6d2ba",
-      "t": "**Probieren Sie Datei > Neues Projekt, wenn sich eine OBJ-Datei nicht direkt öffnet.** Das funktionierte, als das direkte Öffnen eines Modells fehlschlug."
+      "h": "43f55c4e6566",
+      "t": "**Wenn sich eine OBJ-Datei nicht öffnen lässt**, versuchen Sie Datei > Neues Projekt. Das hat bei uns auf dem Mac funktioniert."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "3f9400890478",
@@ -245,8 +245,8 @@
       "t": "Eine Wand aus Ziegel und Holz in Material Maker, mit verbundenen Blöcken in der Mitte, dem Muster als flachem Bild und der fertigen Wand auf einem Würfel"
     },
     "alt:substance-3d-painter:app:material-maker.rev.intro": {
-      "h": "366d36ae718c",
-      "t": "Material Maker geht das Texturieren vom anderen Ende an. Sie bauen ein Material, indem Sie Blöcke verbinden, dann malen Sie mit ihm. Es ist mit der Godot-Spiele-Engine gebaut. Auf einem M4-Mac (macOS 26.6.2) und einem M1-Mac (macOS 26.7.1) öffnete Material Maker 1.8 das Testmodell, beendete sich aber beim Backen der Umgebungsverdeckung mit 4.096 Pixeln und Standardeinstellungen und schrieb daher keine Ambient-Occlusion-Map."
+      "h": "470b05dece9c",
+      "t": "In Material Maker verbinden Sie Blöcke, um ein Material zu erstellen, und malen dann damit. Die App ist mit Godot gebaut.\n\n**Prüfen Sie Ihr Bake auf dem Mac.** Material Maker beendete sich bei einem 4K-Ambient-Occlusion-Bake mit Standardeinstellungen auf beiden Macs, die wir versuchten, ohne eine Map zu hinterlassen."
     },
     "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
       "h": "265b66e80e10",
@@ -321,8 +321,8 @@
       "t": "Kann ich an meinen Painter-Projekten weiterarbeiten?"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "db862d159d3f",
-      "t": "**Das eigene Projektformat von TextureCraft ist noch nicht final.** Seine Hersteller nennen es eine Alpha, und keine dieser Alternativen kann ein SPP-Projekt öffnen."
+      "h": "97c903b77e43",
+      "t": "**Bewahren Sie eine Kopie Ihrer fertigen Texturen auf**, wenn Sie zu TextureCraft wechseln. Die Entwickler sagen, das Projektformat der Alpha kann sich ändern, eine künftige Version kann Ihr gespeichertes Projekt dann möglicherweise nicht lesen."
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -389,8 +389,8 @@
       "t": "Von Neuem beginnen"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[2]": {
-      "h": "886f57b700e0",
-      "t": "Sein Code lädt nur seine eigenen zwei Projekttypen, also beginnt ein Painter-Projekt von Neuem aus dem Modell in seinem eigenen Format."
+      "h": "03765a245f47",
+      "t": "Beginnen Sie mit einem entfalteten Modell. Material Maker öffnet nur seine eigenen Projektformate, Sie müssen die Ebenen also neu erstellen."
     },
     "orig:substance-3d-painter:plans": {
       "h": "59000196b8ee",
@@ -405,8 +405,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, links Materialien und rechts Ebenen"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen die Mac-App ein D erhielt."
+      "h": "3016d790e8e0",
+      "t": "**TextureCraft legte ein Projekt an und backte seine Maps schneller als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter exportierte die Texturen deutlich schneller.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Die hier installierte Version ist die langsamere Web-Edition, die gegen die Mac-App ein D erhielt."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "222bdd362aa6",
@@ -461,8 +461,8 @@
       "t": "Verwenden Sie eine Maske, um eine Ebene auf einen Teil des Modells zu beschränken. In TextureCraft hielt eine Maske das Leder unter der Metalloberseite der Kamera. Unter Linux verdeckte eine Maske in ArmorPaint die goldenen Verschlüsse eines Schuhs. In Material Maker wurden Maskenebenen hinzugefügt."
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "646bd2addf63",
-      "t": "Beim Backen werden Details wie die Krümmung einer Oberfläche erfasst, damit eine Maske ihren Kanten folgen kann. TextureCraft hat unser Kameramodell gebacken. Das enthaltene Plug-in von ArmorPaint hat unter Linux drei Maps eines Schuhs gebacken. In Material Maker auf dem Mac wurde ein Testmodell sauber gebacken, während ein anderes ohne Warnung eine leere Map ergab. Prüfen Sie deshalb das Ergebnis, bevor Sie malen."
+      "h": "540c80e4a27c",
+      "t": "Beim Backen werden Oberflächendetails aufgezeichnet, damit eine Maske den Kanten eines Modells folgen kann. **Prüfen Sie die Map vor dem Malen** in Material Maker. Auf dem Mac backte ein Modell sauber, ein anderes ergab ohne Warnung eine leere Map. TextureCraft backte die Maps unserer Kamera, und das enthaltene Plug-in von ArmorPaint backte Maps unter Linux."
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
@@ -521,16 +521,16 @@
       "t": "**Klarer erkennbare Pinselsteuerung.** Frühere Windows-Versionen führten auch zu Beschwerden über Abstürze beim Start."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen die Mac-App ein D erhielt."
+      "h": "3016d790e8e0",
+      "t": "**TextureCraft legte ein Projekt an und backte seine Maps schneller als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter exportierte die Texturen deutlich schneller.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Die hier installierte Version ist die langsamere Web-Edition, die gegen die Mac-App ein D erhielt."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "5fcc3d09d48c",
       "t": "Am 30. Dezember 2026 haben wir die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple M4, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Unsere Testkugel hat ein Low-Poly-Modell mit 12.288 Flächen und ein High-Poly-Modell mit 589.824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt in 4.096 Pixeln mit drei Textursets anlegen, die Normal-, Ambient-Occlusion- und Krümmungsmaps der Kugel als ein Texturset in 4.096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien in 4.096 Pixeln und 8 Bit exportieren. Beim Backen wurden 64 Ambient-Occlusion-Strahlen verwendet. Vor jedem Durchlauf haben wir die App geschlossen und neu geöffnet. Offen war nur sie, außer Adobe Creative Cloud, das mit geschlossenem Fenster im Hintergrund lief. Jede Uhr startet mit dem Druck, der die Aufgabe auslöst, und stoppt, wenn das Ergebnis vollständig und lesbar auf dem Bildschirm ist. Das Backen endet, wenn alle drei Maps fertig und sichtbar sind, der Export, wenn die letzte Datei geschrieben oder sein Ergebnis vollständig auf dem Bildschirm ist, je nachdem, was später kommt. Meldungen, die von selbst verschwinden, Erfolgsmeldungen und schwache Änderungen von höchstens 8 von 255 pro Pixel zählten nicht. Eine solche Änderung ist das Neuzeichnen von Painters Fenster etwa eine Sekunde nach jedem Export. Mit ihr würde Painters Export etwa 2,57 statt 1,55 Sekunden dauern. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden. Ein Painter-Export aus der ersten Runde wurde etwa 22 Minuten nach dem Rest seiner Runde gemessen. Jede App erhält pro Aufgabe eine Zehntelsekunde ohne Abzug. Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
-      "h": "f985a0e10be7",
-      "t": "Diese Note gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die bei der Geschwindigkeit gegen die Mac-App ein D erhielt."
+      "h": "53df916557fb",
+      "t": "Diese Note gilt für die Mac-App von TextureCraft. Die hier installierte Version ist die langsamere Web-Edition, die bei der Geschwindigkeit gegen die Mac-App ein D erhielt."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -677,8 +677,8 @@
       "t": "Material Maker 1.8 erstellt ein Holzmaterial, mit Warp- und Blend-Blöcken, die in der Mitte verbunden sind, der Blockbibliothek auf der linken Seite und der Holzmaserung auf einem abgerundeten Würfel in der 3D-Vorschau unten rechts"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "840a098b8afc",
-      "t": "**ArmorPaint war unter Linux bei allen drei Aufgaben am schnellsten.** Die Desktop-App von TextureCraft, die Get nicht installiert, exportierte schneller.\n\nUnter Linux brauchte eine frühere Web-Version etwa 47 Minuten für das Backen der 4096er Ambient-Occlusion-Map; ArmorPaint brauchte 2 Sekunden.\n\nAuf dem Mac öffnete und backte ArmorPaint schneller; die Mac-App von TextureCraft exportierte schneller. Get installiert diese Mac-App nicht."
+      "h": "66a0fb0f3635",
+      "t": "**ArmorPaint backte Maps schneller als TextureCraft** auf Linux wie auf Mac und öffnete das Modell früher.\n\nDie Web-Edition von TextureCraft, die Sie hier installieren, ist die langsame. Eine frühere Version brauchte unter Linux etwa 47 Minuten, um eine 4K-Map zu backen. Die neuere brauchte auf einem Mac etwa 35 Sekunden.\n\nBeim Exportieren war die eigene Desktop-App von TextureCraft am schnellsten. Sie würden sie bei den Entwicklern herunterladen."
     },
     "cmp:substance-3d-painter:add[0].method": {
       "h": "3b98a4482af7",
@@ -705,8 +705,8 @@
       "t": "Fünf Durchläufe auf einem Mac mini mit M4-Chip · 31. Dezember 2026"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "006aa8d23e43",
-      "t": "**Die Web-Version von TextureCraft, die Get installiert, war bei allen drei Aufgaben langsamer als die Mac-App des Entwicklers.** Das Backen dauerte rund 1,5-mal so lange, das Anlegen eines Projekts 11-mal so lange und das Exportieren 8-mal so lange. Eine frühere Web-Version brauchte beim Backen rund 29-mal so lange. Painter war nicht Teil dieses Vergleichs."
+      "h": "0d1eb5f647a9",
+      "t": "**Rechnen Sie in der hier installierten Web-Version von TextureCraft mit längeren Wartezeiten** als in der Mac-App des Entwicklers. Das Exportieren dauerte etwa 27 statt 3 Sekunden, ein Projekt anzulegen etwa 5 statt einer halben Sekunde. Das Backen lag näher, mit etwa 35 statt 23 Sekunden. Painter haben wir in diesem Vergleich nicht gestoppt."
     },
     "cmp:substance-3d-painter:add[1].method": {
       "h": "9310a026684d",

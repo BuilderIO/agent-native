@@ -257,16 +257,16 @@
       "t": "**Puedes navegar un ZIP antes de descomprimirlo.** muCommander abre un ZIP como una carpeta, y también puede hacer un ZIP desde los archivos que marques."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "84d03aed08be",
-      "t": "**Copiar desde una imagen de disco de solo lectura cambió los permisos en las 10 carpetas.** El contenido de los archivos permaneció intacto."
+      "h": "82c74025dffc",
+      "t": "**Comprueba los permisos después de copiar.** El contenido de los archivos permaneció intacto, pero los permisos cambiaron en cada carpeta que copiamos desde una imagen de disco de solo lectura. Algunos permisos de documentos cambiaron incluso al copiar desde almacenamiento grabable."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**La barra espaciadora marca el archivo en lugar de mostrar una vista previa.** La lista de atajos de muCommander asigna la barra espaciadora a marcar un archivo y F3 a su visor."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "56a5b8b5ca79",
-      "t": "**El origen de la copia importa.** Las 10 carpetas perdieron sus etiquetas y comentarios al copiarlas desde la imagen de disco de solo lectura. Las mismas carpetas conservaron ambos al copiarlas desde un almacenamiento grabable."
+      "h": "de37659cfaae",
+      "t": "**Las etiquetas y los comentarios dependen del origen.** Cada carpeta que copiamos desde la imagen de disco de solo lectura perdió ambos. Las mismas carpetas conservaron ambos al copiarlas desde almacenamiento grabable."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",
@@ -545,8 +545,8 @@
       "t": "¿Seguirán igual mis etiquetas y carpetas?"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "0c1042bee428",
-      "t": "**Finder y RustyFiles conservaron las mismas etiquetas en las 10 carpetas.** muCommander conservó la estructura de carpetas, pero perdió las etiquetas y los comentarios al copiar desde nuestra imagen de disco de solo lectura. Conservó ambos cuando repetimos la prueba desde almacenamiento grabable."
+      "h": "9bb1b3da79e5",
+      "t": "Finder y RustyFiles **conservaron las mismas etiquetas** en cada carpeta que copiamos. muCommander conservó la estructura de carpetas, pero perdió las etiquetas y los comentarios al copiar desde nuestra imagen de disco de solo lectura. Conservó ambos cuando repetimos la prueba desde almacenamiento grabable."
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",

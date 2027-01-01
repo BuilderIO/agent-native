@@ -154,8 +154,8 @@ export default function Page() {
             When to use a different tool
           </h2>
           <p>
-            Noise Reduction only targets steady background hiss. For pops, harsh
-            S sounds, hum or one-off noises, use a targeted fix instead:
+            Noise Reduction can help with steady hiss or hum. For pops, harsh S
+            sounds or one-off noises, use a targeted fix instead:
           </p>
         </div>
 

@@ -1903,14 +1903,15 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
   expect(markdown).toContain("> " + prompt);
   for (const content of [html, markdown]) {
     expect(content).toContain("Can I customize FigCraft with Claude?");
+    // oracle-change: The same four facts in the rewritten answers.
     expect(content).toContain(
-      "use Make a mod with Claude to reshape FigCraft’s toolbar and panels",
+      "ask Claude to change FigCraft’s toolbar or panels",
     );
     expect(content).toContain(
-      "tag @Claude inside design comments instead, use OpenDesign",
+      "To tag @Claude in design comments instead, use OpenDesign",
     );
-    expect(content).toContain("doesn’t open .fig files natively");
-    expect(content).toContain("drops prototype links");
+    expect(content).toContain("can’t open .fig files directly");
+    expect(content).toContain("lose prototype links");
     expect(content).not.toContain(
       "Penpot Exporter plugin limitations, checked December 2026",
     );

@@ -80,7 +80,7 @@ export const substance3dPainter: GuideData = {
         id: "mesh-map-baking",
         name: "Baking maps from the model",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Baking records details such as the curvature of a surface so a mask can follow its edges. TextureCraft baked our camera model, and ArmorPaint’s included plug-in baked three maps of a shoe on Linux. In Material Maker on Mac, one test model baked cleanly while another gave a blank map without a warning, so check the result before you paint.",
+        note: "Baking records surface details so a mask can follow the edges of a model. **Check the map before painting** in Material Maker. On Mac, one model baked cleanly and another produced a blank map without warning. TextureCraft baked our camera’s maps, and ArmorPaint’s included plug-in baked maps on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/how-to-bake-mesh-maps",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#bake-and-export",

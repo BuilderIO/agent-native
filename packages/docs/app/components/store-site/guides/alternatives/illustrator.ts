@@ -94,11 +94,11 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Save before you reload** VectorCraft in Chrome. Our drawing disappeared without warning. Recover Unsaved Work brought it back several minutes later, but another drawing we’d just started left no recovery copy.",
         good: [
-          "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
+          "**No need to convert the artwork to SVG first.** VectorCraft opened our .ai file, and we could move one part without disturbing the rest.",
           "The photo tracing tool turns pictures into **shapes you can edit**. You can keep two designs in one file and export each separately as PNG or SVG.",
         ],
         bad: [
-          "**Keep the original .ai file.** VectorCraft can save .ai, but its makers warn that layers and live effects may not survive. We didn’t test saving back to .ai.",
+          "**Keep the original .ai file.** VectorCraft can save .ai, but its makers warn that layers and live effects may not survive. We haven’t tried saving back to .ai.",
           "**Crashes are still reported.** VectorCraft is an alpha that its makers rate about 70% ready for professional work.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
@@ -263,21 +263,21 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
-          "Keep several logo variations in one SVG while you refine the shapes and colors. We checked these features on Linux.",
+          "Keep several logo variations in one SVG while you refine the shapes and colors.",
         good: [
-          "**Join shapes or cut one out of another.** Union and Difference leave a single editable path whose curves still reshape on both sides when you drag a node.",
-          "**Send a single page as a PDF.** Our PDF contained only the artwork from the page we chose.",
-          "**Recolor part of a picture.** Inkscape’s grayscale trace gave us separate shapes we could recolor individually. We didn’t test color tracing.",
+          "**Join shapes or cut one out of another.** You can still adjust the curves afterward.",
+          "**Send a single page as a PDF.** The other pages stay out of it.",
+          "**Turn a picture into shapes you can recolor.** We did it in grayscale and haven’t tried it in color.",
         ],
         bad: [
           "**Inkscape can’t save .ai files.** It opens some Illustrator files, so moving work back to Illustrator means exporting SVG or PDF.",
-          "**Send a PDF for comments.** We couldn’t find a command in Inkscape’s menus to share a review link.",
-          "**Shared text styles take some CSS.** Updating several headings together means giving them the same CSS class, since we found no named styles in the text panel.",
+          "**We couldn’t find a way to share a review link.** Send a PDF for comments instead.",
+          "**Changing several headings at once takes some CSS.** You give them the same CSS class, because we found no named styles in the text panel.",
         ],
         questions: [
           {
             q: "What should I hand over from Inkscape?",
-            a: "**Send SVG for editing or PDF for viewing.** The PDF we exported kept live shapes and text, though Inkscape cannot save .ai.",
+            a: "**Send SVG for editing or PDF for viewing.** Our PDF kept shapes and text you can edit, but Inkscape can’t save .ai.",
             sources: [
               [
                 "Inkscape’s project README",

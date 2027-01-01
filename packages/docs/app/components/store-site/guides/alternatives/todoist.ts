@@ -120,7 +120,7 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Use the official Mac app for Todoist imports.** Its guide says the importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
         ],
         bad: [
-          "**The version Get installs doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
+          "**The version you install here doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
@@ -160,7 +160,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Super Productivity on my phone and computer together?",
-            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold; the version Get installs keeps tasks on one computer, so you’d get the apps from the maker’s site for this.",
+            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold. Get the apps from the maker’s site for this, because the version you install here keeps tasks on one computer.",
             sources: [
               [
                 "Super Productivity’s guide",

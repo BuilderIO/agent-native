@@ -529,8 +529,8 @@
       "t": "Zen y Brave reprodujeron vídeos protegidos de prueba. En Brave, activa Widevine primero. Arc ya no permite iniciar sesión."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
-      "h": "486d4bfa5dbb",
-      "t": "En un Mac, Zen 1.28b ofreció Arc como origen de importación, con espacios y pestañas fijadas. Brave 1.101.68 solo ofreció Google Chrome y un archivo de marcadores. No pudimos pasar espacios reales, porque una instalación nueva de Arc no deja iniciar sesión. Arc: esto se refería a dejar Arc, así que no corresponde."
+      "h": "a0a289f58af5",
+      "t": "En un Mac, Zen ofreció importar espacios de Arc y pestañas fijadas. Brave solo ofreció Google Chrome y un archivo de marcadores. No pudimos verificar la transferencia porque una copia nueva de Arc no deja iniciar sesión. Esta fila se aplica solo a los navegadores a los que puedes cambiarte."
     },
     "cmp:arc:fb[0].love": {
       "h": "bd22666ddc63",
@@ -629,12 +629,12 @@
       "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por su cuenta un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante la prueba. Estaba fuera de las ventanas de los tres navegadores. Repetimos una ronda porque había un actualizador de software en marcha. Comprobamos de la misma manera si los tres navegadores tenían actualizadores en ejecución. En Chrome y Brave también comprobamos si cambiaba el registro del propio actualizador. No pudimos hacer esa segunda comprobación con Zen. Medimos estos navegadores dos veces. Solo usamos la segunda ejecución porque, en la primera, Zen abrió las páginas en ventanas pequeñas y un aviso tapaba parte de la página."
     },
     "cmp:arc:trial.gn[Zen]": {
-      "h": "edd768a3ad5f",
-      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
+      "h": "1b1624b03b4b",
+      "t": "No tenemos resultados de velocidad de Arc, así que no podemos decir si Zen o Brave es más rápido que Arc."
     },
     "cmp:arc:trial.gn[Brave]": {
-      "h": "edd768a3ad5f",
-      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
+      "h": "1b1624b03b4b",
+      "t": "No tenemos resultados de velocidad de Arc, así que no podemos decir si Zen o Brave es más rápido que Arc."
     },
     "cmp:arc:qa[0][0]": {
       "h": "131ffde6f024",

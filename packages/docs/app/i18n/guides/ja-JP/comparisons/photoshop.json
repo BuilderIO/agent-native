@@ -657,8 +657,8 @@
       "t": "このグラフは Compositor と PhotoCraft を比較しています。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "267728c32b18",
-      "t": "このグラフは Compositor と PhotoCraft を比較しています。Photoshop は PhotoCraft よりはるかに早く PNG を書き出しました。"
+      "h": "f3e118e02873",
+      "t": "ここではPhotoCraftをAgent-Native内で動かしており、Photoshopとの比較テストでChromeを使ったときよりファイルを開くのに時間がかかりました。PNGの書き出しはPhotoshopのほうがPhotoCraftよりずっと速く終わりました。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

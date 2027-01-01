@@ -109,8 +109,8 @@
       "t": "Zuletzt aktualisiert im Dezember 2026. Wir haben Brave 1.101.67 und Google Chrome 159.0.8154.113 für Mac anhand der Dokumentation und Versionshinweise der Browser verglichen."
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "Wir haben versucht, Lesezeichen aus einem Chrome-Testprofil zu importieren, ohne das gesamte Profil zu übernehmen. Unsere Angaben zur Gerätesynchronisierung und zum Werbeblocker stammen von Brave. Ein geschütztes Testvideo haben wir in Brave 1.101.68 auf einem Mac abgespielt, nachdem wir Widevine aktiviert hatten."
+      "h": "fed8b6b12245",
+      "t": "Wir haben versucht, Lesezeichen aus einem Beispiel-Chrome-Profil zu importieren, ohne das gesamte Profil zu übernehmen. Alle drei Testlesezeichen kamen samt ihren Ordnern an. Auf unseren beiden Beispielseiten meldete Shields 5 blockierte Elemente bei Harbor Ferries und 0 bei Larkhollow Journal. Unsere Antworten zu Gerätesynchronisierung und Werbeblockierung stammen von Brave. Ein geschütztes Testvideo haben wir in Brave 1.101.68 auf einem Mac nach dem Aktivieren von Widevine abgespielt."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "Braves Code importiert sie"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**Brave importiert Chrome-Lesezeichen.** Alle drei Testlesezeichen kamen samt Ordnern an."
+      "h": "fee7003f1720",
+      "t": "**Unsere Chrome-Lesezeichen behielten ihre Ordner**, als wir sie in Brave importierten."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "Kann der Browser ohne Einrichtung Werbung blockieren?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**Es gibt nichts Zusätzliches zu installieren.** Brave sagt, dass Shields Werbeanzeigen und Tracker von Drittanbietern standardmäßig blockiert. Auf unseren beiden Beispielseiten meldete der Löwe in der Adressleiste fünf blockierte Elemente bei Harbor Ferries und keine bei Larkhollow Journal."
+      "h": "7251b2b3d137",
+      "t": "**Es gibt nichts Zusätzliches zu installieren.** Brave sagt, dass Shields Werbung und Tracker von Drittanbietern standardmäßig blockiert. Klicken Sie auf den Löwen in der Adressleiste, um zu sehen, was Shields auf dieser Seite blockiert hat."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

@@ -69,7 +69,7 @@ export const brave: AppGuide = {
               source:
                 "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
             },
-            "**Brave imports Chrome bookmarks.** All three of our test bookmarks arrived with their folders.",
+            "**Our Chrome bookmarks kept their folders** when we imported them into Brave.",
           ],
         },
         {
@@ -122,7 +122,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "We tried importing bookmarks from a sample Chrome profile without moving the entire profile. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac after turning on Widevine.",
+      "We tried importing bookmarks from a sample Chrome profile without moving the entire profile. All three test bookmarks arrived with their folders. On our two sample pages, Shields reported 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac after turning on Widevine.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -182,7 +182,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. On our two sample pages, the lion in the address bar reported five items blocked on Harbor Ferries and none on Larkhollow Journal.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what Shields blocked on that page.",
           ],
         },
         {

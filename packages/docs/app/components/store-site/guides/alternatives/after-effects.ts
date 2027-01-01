@@ -193,7 +193,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**After Effects expressions need rewriting.** HyperFrames uses JavaScript to control motion.",
-          "**You may need the command line to get an MP4.** The Mac editor can fail to find or download Chrome.",
+          "**You may need the command line to get an MP4.** Export failed on a Mac in the editor you install here, because it couldn’t find or download Chrome. The command line worked.",
           "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [

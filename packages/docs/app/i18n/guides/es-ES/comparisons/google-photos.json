@@ -5,8 +5,8 @@
       "t": "¿Quién **mantendrá una copia de seguridad de tus fotos**? Gestionar tu propia biblioteca te da control y te hace responsable de una segunda copia."
     },
     "alt:google-photos:quickTake": {
-      "h": "ce20c747f54d",
-      "t": "Elige **Google Photos** para copias de seguridad familiares automáticas.\nEscoge **Ente Photos** para almacenamiento alojado y cifrado.\nPara búsqueda facial en tu propio equipo, usa el servidor completo de **Immich**. La edición Get lo omite."
+      "h": "1df4cade5d39",
+      "t": "Elige **Google Photos** para copias de seguridad familiares automáticas.\nElige **Ente Photos** para almacenamiento alojado cifrado.\nPara búsqueda facial en tu propio equipo, usa el servidor completo de **Immich**. La versión que instalas aquí lo deja fuera."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -365,8 +365,8 @@
       "t": "¿La versión de Agent-Native de Immich respalda mi móvil?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "2c1552faee9d",
-      "t": "**No. Tu móvil no puede conectarse a la versión que instala Get.** Usa el servidor completo de Immich para la copia de seguridad del móvil. En un móvil Android 14 emulado, las fotos nuevas se copiaron incluso con la aplicación cerrada."
+      "h": "8e3556aff0cb",
+      "t": "**No. Tu teléfono no puede llegar a la versión que instalas aquí.** Usa el servidor completo de Immich para la copia de seguridad del teléfono. En un emulador Android, las fotos nuevas se copiaron incluso con la aplicación cerrada."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -489,8 +489,8 @@
       "t": "Comparamos Immich y Ente Photos con Google Photos mediante las guías de sus creadores, el código público y los detalles de los planes. Ente Photos no está disponible en Agent-Native, así que sus versiones alojada y autoalojada cuentan íntegramente cuando cumplen la función. Immich se califica según la versión que instalas aquí, que solo acepta conexiones desde el mismo ordenador. La copia de seguridad del móvil y los álbumes compartidos no obtuvieron puntos. Revisamos los ajustes del servidor local sin invitar a nadie. En un móvil Android 14 emulado, la aplicación de Immich hizo copias de seguridad de las fotos nuevas en un servidor estándar de Immich incluso con la aplicación cerrada. No probamos con un móvil físico, un iPhone, una copia de seguridad con la pantalla apagada ni una copia de seguridad tras reiniciar el móvil.\n\nImportamos una carpeta simulada de Google Takeout con immich-go en Immich 4.0.1. La descarga completa desde el navegador devolvió 20 de 21 originales distintos byte a byte. La copia editada quedó apilada con su original. En esa descarga solo volvió la original, pero la descarga del álbum incluyó ambas. No probamos a separar la pila. Las fotos de origen no tenían fechas ni ubicaciones incrustadas. La aplicación de escritorio de Ente Photos 2.0.1 en un servidor local restauró los cuatro álbumes desde un ZIP o una carpeta con Separate albums seleccionado. Su exportación conservó los 22 archivos byte a byte, incluido un duplicado, con carpetas de álbumes y archivos sidecar JSON.\n\nLas imágenes de Google Photos son de Google y proceden de su página de Google Photos. Recortamos la principal. Hicimos las dos capturas de Ente Photos el 24 de diciembre de 2026, en su aplicación web, conectada a una copia del servidor de Ente que ejecutamos nosotros. Las fotos que aparecen tienen licencias abiertas.\n\nEn funciones, un sí completo cuenta como uno, un sí parcial como medio y un no como cero. Google Photos obtiene 13.5 de 16. Immich obtiene 9.5 de 16. Ente Photos obtiene 12.5 de 16.\n\nLas fuentes de opiniones de los usuarios de cada aplicación aparecen en sus reseñas. Un producto necesita al menos 3 informes para recibir una nota. No convertimos las listas públicas de errores en puntuaciones, porque la gente las usa para informar de problemas.\n\nUn modelo de Gemini nos ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Photos.\n\nGoogle Photos es una marca comercial de Google LLC. Esta guía no está respaldada por Google ni está afiliada a la empresa de ninguna manera.\n\nPara la lista de funciones de esta página, confirmamos 13 de 16 funciones completas en Google Photos, cinco completas y cuatro parciales en Immich, y nueve completas y siete parciales en Ente Photos."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "f5ec5cbe459f",
-      "t": "Activa la copia de seguridad en Google Photos o elige álbumes en la aplicación móvil de Immich. En un móvil Android 14 emulado, las fotos nuevas llegaron a un servidor estándar de Immich incluso con la aplicación cerrada. Tu móvil no puede conectarse a la versión que instala Get. Ente Photos hace copias de seguridad en segundo plano de los álbumes seleccionados del móvil con la calidad original, pero Ente indica que la sincronización en segundo plano no es actualmente uniforme en iOS y algunos móviles Android, y que quizá tengas que mantener abierta la aplicación para hacer una primera copia de seguridad grande en iPhone."
+      "h": "84eff092aff7",
+      "t": "Activa la copia de seguridad en Google Photos o elige álbumes en la aplicación móvil de Immich. En un emulador Android, las fotos nuevas llegaron a un servidor completo de Immich incluso con la aplicación cerrada. Tu teléfono no puede llegar a la versión que instalas aquí. Ente Photos copia en segundo plano los álbumes seleccionados del teléfono con la calidad original, pero Ente dice que la sincronización en segundo plano no es actualmente uniforme en iOS y algunos móviles Android, y que una primera copia grande en iPhone puede requerir mantener la aplicación abierta."
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
@@ -505,8 +505,8 @@
       "t": "Google no lo ofrece en todas las regiones. La versión de Agent-Native de Immich lo tiene desactivado, así que necesitas la versión completa. Ente Photos agrupa caras similares en sus apps de móvil y de escritorio una vez que activas sus funciones de reconocimiento y dejas que terminen de revisar tus fotos, y luego te deja nombrar a cada persona. No está en la app web."
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "220ca3f8aab5",
-      "t": "En la versión completa de Immich, las personas a las que invites como editoras pueden añadir fotos. También puedes permitir que los invitados suban fotos mediante un enlace. La copia que instala Get no acepta conexiones de otros dispositivos. Ente Photos permite que quienes colaboran añadan fotos a un álbum compartido, y un enlace público también puede permitir añadir fotos."
+      "h": "8d069a8c6b27",
+      "t": "En la versión completa de Immich, las personas a las que invites como editoras pueden añadir fotos. También puedes permitir que los invitados suban fotos mediante un enlace. La versión que instalas aquí no acepta conexiones de otros dispositivos. Ente Photos permite que los colaboradores añadan fotos a un álbum compartido, y un enlace público también puede permitir añadir fotos."
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -633,8 +633,8 @@
       "t": "¿Puedo usar Immich en mi iPhone y en el Android de mi pareja?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ba30ba1dbb19",
-      "t": "**Sí, con la versión completa en un servidor al que puedan acceder los dos teléfonos.** La versión que instala Get solo acepta conexiones desde el mismo ordenador."
+      "h": "6f846ec7b070",
+      "t": "**Sí, con la versión completa en un servidor al que ambos teléfonos pueden acceder.** La versión que instalas aquí solo acepta conexiones desde el mismo ordenador."
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -735,22 +735,6 @@
     "orig:google-photos:perf.limits": {
       "h": "af135a82f7d1",
       "t": "Immich funcionó con el aprendizaje automático desactivado en un servidor en la nube alquilado de ocho núcleos en el centro de Estados Unidos, al que accedimos por un túnel SSH desde una conexión doméstica. El servidor y la red afectan a estos tiempos. Los tiempos de ZIP fueron de 6,9 a 16,5 segundos en Google Photos y de 0,7 a 3,6 segundos en Immich. La biblioteca de Google Photos también tenía fotos de pruebas anteriores. Si se cuenta el cursor parpadeante, el álbum de Immich tardó 2,85 segundos frente a 2,37 en Google Photos, y las calificaciones con letra siguen siendo las mismas. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0). La comparativa independiente de Ente Photos usó tareas distintas y ejecutó ambos servidores en una máquina virtual de Linux en un Mac."
-    },
-    "orig:google-photos:perf.note": {
-      "h": "a6b2ff65d9d4",
-      "t": "Immich fue primero en la ronda 1 y Ente en las rondas 2 y 4. Descartamos la ronda 3 en ambas aplicaciones después de que dos fotogramas llegaran desordenados en Ente, también en el único reintento. La ronda 4 la sustituyó. Las lecturas del procesador incluyen las propias aplicaciones, así que no pudimos comparar el uso en segundo plano por separado."
-    },
-    "orig:google-photos:perf.short[c14af7083c40]": {
-      "h": "865e89de78d9",
-      "t": "Subida"
-    },
-    "orig:google-photos:perf.short[3c5cbd28599d]": {
-      "h": "636cfa13531d",
-      "t": "Primer inicio de sesión"
-    },
-    "orig:google-photos:perf.short[d29bf05af23b]": {
-      "h": "d6eafe823591",
-      "t": "Descarga"
     },
     "cmp:google-photos:trial.scope": {
       "h": "f2783d436d44",

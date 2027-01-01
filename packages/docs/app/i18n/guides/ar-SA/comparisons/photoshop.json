@@ -657,8 +657,8 @@
       "t": "يقارن هذا المخطط بين Compositor وPhotoCraft."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "267728c32b18",
-      "t": "يقارن هذا المخطط بين Compositor وPhotoCraft. صدّر Photoshop ملف PNG أسرع بكثير مما فعل PhotoCraft."
+      "h": "f3e118e02873",
+      "t": "عمل PhotoCraft هنا داخل Agent-Native وفتح الملف أبطأ مما فعل في Chrome في اختبارنا مع Photoshop. وصدّر Photoshop ملف PNG أسرع بكثير من PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

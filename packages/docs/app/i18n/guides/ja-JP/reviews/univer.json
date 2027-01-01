@@ -513,8 +513,8 @@
       "t": "Excel では印刷範囲、向き、倍率を選べます。Univer Sheets で印刷するには有料プランが必要です。"
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel では CSV ファイルを編集できる列に分けて開けます。Agent-Native 版の Univer Sheets には、CSV を開くメニュー項目が見つかりませんでした。Agent-Native 版 1.6.3 のソースコードからローカルでビルドしたアプリでは、CSV ファイルをシートにドラッグ＆ドロップしても、シートに変化はありませんでした。"
+      "h": "f77397061d0b",
+      "t": "Excel では CSV ファイルを編集できる列に分けて開けます。Agent-Native 版の Univer Sheets で CSV を開く方法は見つかりませんでした。ファイルをシートにドラッグ＆ドロップしても何も起きませんでした。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

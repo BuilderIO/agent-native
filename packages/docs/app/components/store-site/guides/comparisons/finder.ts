@@ -272,7 +272,7 @@ export const finder: GuideData = {
     ],
     [
       "Will my tags and folders stay the same?",
-      "**Finder and RustyFiles kept the same tags in all 10 folders.** muCommander kept the folder structure but lost the tags and comments when it copied from our read-only disk image. It kept both when we repeated the test from writable storage.",
+      "Finder and RustyFiles **kept the same tags** in every folder we copied. muCommander kept the folder structure but lost the tags and comments when it copied from our read-only disk image. It kept both when we repeated the test from writable storage.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],

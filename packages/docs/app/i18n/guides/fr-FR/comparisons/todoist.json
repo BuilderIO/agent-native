@@ -141,8 +141,8 @@
       "t": "**Utilisez l’application Mac officielle pour les importations Todoist.** Selon son guide, l’outil d’import récupère les tâches ouvertes, les sous-tâches, les libellés et les dates d’échéance sans modifier votre liste. Il faut une clé des paramètres Todoist, et l’application ne peut pas lire les fichiers CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**La version installée avec Get ne synchronise pas vos données.** Pour retrouver la même liste sur votre téléphone et votre ordinateur, téléchargez les applications sur le site de son éditeur et connectez chaque appareil à un service de synchronisation."
+      "h": "702a39c9d6f2",
+      "t": "**La version que vous installez ici ne se synchronise pas.** Pour la même liste sur le téléphone et l’ordinateur, téléchargez les applications sur le site de son éditeur et connectez chaque appareil à un service de synchronisation."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "Puis-je utiliser Super Productivity sur mon téléphone et mon ordinateur ensemble ?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Oui, une fois la synchronisation configurée sur les deux appareils. Ses créateurs présentent la solution Dropbox comme stable. Leur propre service, encore en test, chiffre tout avec un mot de passe que vous seul détenez. La version installée avec Get conserve les tâches sur un seul ordinateur. Pour cela, téléchargez les applications sur le site de l’éditeur."
+      "h": "eea6f7437c8c",
+      "t": "Oui, une fois la synchronisation configurée sur les deux. Ses créateurs présentent la voie Dropbox comme stable, et leur propre service, encore en test, chiffre tout avec un mot de passe que vous seul détenez. Téléchargez les applications sur le site de l’éditeur pour cela, car la version que vous installez ici conserve les tâches sur un seul ordinateur."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",

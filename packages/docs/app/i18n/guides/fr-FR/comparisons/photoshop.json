@@ -657,8 +657,8 @@
       "t": "Ce graphique compare Compositor et PhotoCraft."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "267728c32b18",
-      "t": "Ce graphique compare Compositor et PhotoCraft. Photoshop a exporté un PNG bien plus tôt que PhotoCraft."
+      "h": "f3e118e02873",
+      "t": "Ici, PhotoCraft tournait dans Agent-Native et a ouvert le fichier plus lentement que dans Chrome, lors de notre test avec Photoshop. Photoshop a exporté un PNG bien plus vite que PhotoCraft."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

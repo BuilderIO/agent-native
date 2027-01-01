@@ -5,8 +5,8 @@
       "t": "Qui assurera **la sauvegarde de vos photos** ? Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
     },
     "alt:google-photos:quickTake": {
-      "h": "ce20c747f54d",
-      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques.\nOptez pour **Ente Photos** pour un stockage hébergé chiffré.\nPour la recherche de visages sur votre propre matériel, utilisez le serveur complet **Immich**. L'édition Get ne l'inclut pas."
+      "h": "1df4cade5d39",
+      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques.\nChoisissez **Ente Photos** pour un stockage hébergé chiffré.\nPour la recherche de visages sur votre propre matériel, utilisez le serveur **Immich** complet. La version que vous installez ici l’exclut."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -365,8 +365,8 @@
       "t": "La version Agent-Native d'Immich sauvegarde-t-elle mon téléphone ?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "2c1552faee9d",
-      "t": "**Non. Votre téléphone ne peut pas joindre la version installée par Get.** Utilisez le serveur Immich complet pour la sauvegarde depuis un téléphone. Sur un téléphone Android 14 émulé, les nouvelles photos ont été sauvegardées même avec l’application fermée."
+      "h": "8e3556aff0cb",
+      "t": "**Non. Votre téléphone ne peut pas atteindre la version que vous installez ici.** Utilisez le serveur Immich complet pour la sauvegarde depuis un téléphone. Sur un émulateur Android, de nouvelles photos ont été sauvegardées même avec l’application fermée."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -489,8 +489,8 @@
       "t": "Nous avons comparé Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native, nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. Immich est noté sur la version que vous installez ici, qui n’accepte que les connexions provenant du même ordinateur. La sauvegarde mobile et les albums partagés n’ont obtenu aucun point. Nous avons vérifié les paramètres du serveur local sans inviter qui que ce soit. Sur un téléphone Android 14 émulé, l’application Immich a sauvegardé les nouvelles photos vers un serveur Immich standard même avec l’application fermée. Nous n’avons pas essayé de téléphone physique, d’iPhone, de sauvegarde écran éteint ni de sauvegarde après redémarrage du téléphone.\n\nNous avons importé un dossier Google Takeout simulé avec immich-go dans Immich 4.0.1. Le téléchargement complet depuis le navigateur a renvoyé 20 des 21 originaux distincts octet par octet. La copie retouchée était empilée avec son original. Seul l’original a été inclus dans ce téléchargement, mais le téléchargement de l’album contenait les deux. Nous n’avons pas essayé de séparer la pile. Les photos sources ne contenaient ni dates ni lieux intégrés. Ente Photos desktop 2.0.1 sur un serveur local a restauré les quatre albums depuis un fichier ZIP ou un dossier avec Separate albums sélectionné. Son export a conservé l’ensemble des 22 fichiers octet par octet, y compris un doublon, avec les dossiers d’albums et les fichiers annexes JSON.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Il faut au moins 3 avis pour qu’un produit obtienne une note. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et quatre partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "f5ec5cbe459f",
-      "t": "Activez la sauvegarde dans Google Photos ou choisissez des albums dans l’application mobile d’Immich. Sur un téléphone Android 14 émulé, les nouvelles photos ont atteint un serveur Immich standard même avec l’application fermée. Votre téléphone ne peut pas joindre la version installée par Get. Ente Photos sauvegarde en arrière-plan les albums sélectionnés sur le téléphone, en qualité d’origine, mais Ente indique que la synchronisation en arrière-plan n’est pas actuellement fiable sur iOS et certains téléphones Android, et qu’il peut être nécessaire de laisser l’application ouverte pour une première sauvegarde volumineuse sur iPhone."
+      "h": "84eff092aff7",
+      "t": "Activez la sauvegarde dans Google Photos ou choisissez des albums dans l’application mobile d’Immich. Sur un émulateur Android, de nouvelles photos ont atteint un serveur Immich complet même avec l’application fermée. Votre téléphone ne peut pas atteindre la version que vous installez ici. Ente Photos sauvegarde en arrière-plan les albums sélectionnés du téléphone en qualité d’origine, mais Ente indique que la synchronisation en arrière-plan n’est pas actuellement fiable sur iOS et certains téléphones Android, et qu’une première grande sauvegarde iPhone peut nécessiter de garder l’application ouverte."
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
@@ -505,8 +505,8 @@
       "t": "Google n'offre pas cela dans toutes les régions. La version Agent-Native d'Immich a cela désactivé, il vous faut donc la version complète. Ente Photos regroupe les visages similaires dans ses applications téléphone et bureau une fois que vous avez activé ses fonctionnalités de reconnaissance et les avez laissées terminer le parcours de vos photos, puis vous permet de nommer chaque personne. Ce n'est pas dans l'application web."
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "220ca3f8aab5",
-      "t": "Dans la version complète d’Immich, les personnes que vous invitez comme éditeurs peuvent ajouter des photos. Vous pouvez aussi autoriser les invités à en importer via un lien. La copie installée par Get n’accepte pas les connexions depuis d’autres appareils. Ente Photos permet aux collaborateurs d’ajouter des photos à un album partagé. Un lien public peut également autoriser l’ajout de photos."
+      "h": "8d069a8c6b27",
+      "t": "Dans la version complète d’Immich, les personnes que vous invitez comme éditeurs peuvent ajouter des photos. Vous pouvez aussi autoriser les invités à importer via un lien. La version que vous installez ici n’accepte pas les connexions depuis d’autres appareils. Ente Photos permet aux collaborateurs d’ajouter des photos à un album partagé, et un lien public peut aussi autoriser l’ajout de photos."
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -633,8 +633,8 @@
       "t": "Puis-je utiliser Immich sur mon iPhone et l'Android de mon partenaire ?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ba30ba1dbb19",
-      "t": "**Oui, avec la version complète sur un serveur accessible aux deux téléphones.** La version installée par Get n’accepte les connexions que depuis le même ordinateur."
+      "h": "6f846ec7b070",
+      "t": "**Oui, avec la version complète sur un serveur accessible aux deux téléphones.** La version que vous installez ici n’accepte les connexions que depuis le même ordinateur."
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -735,22 +735,6 @@
     "orig:google-photos:perf.limits": {
       "h": "af135a82f7d1",
       "t": "Immich tournait avec l’apprentissage automatique désactivé sur un serveur cloud loué à huit cœurs dans le centre des États-Unis, accessible par un tunnel SSH depuis une connexion domestique. Le serveur et le réseau influencent ces temps. Les temps ZIP allaient de 6,9 à 16,5 secondes dans Google Photos et de 0,7 à 3,6 secondes dans Immich. La bibliothèque Google Photos contenait aussi des photos de tests précédents. En comptant le curseur clignotant, l’album d’Immich a pris 2,85 secondes contre 2,37 dans Google Photos, et les notes en lettres restent les mêmes. Nous avons recadré la photo de Fronalpstock de Hannes Röst (CC BY-SA 3.0). La comparaison distincte avec Ente Photos utilisait d’autres tâches et exécutait les deux serveurs dans une machine virtuelle Linux sur un Mac."
-    },
-    "orig:google-photos:perf.note": {
-      "h": "a6b2ff65d9d4",
-      "t": "Immich est passé en premier à la série 1 et Ente aux séries 2 et 4. Nous avons abandonné la série 3 pour les deux applications après que deux images sont arrivées dans le désordre dans Ente, y compris lors de la seule nouvelle tentative. La série 4 l'a remplacée. Les relevés du processeur incluent les applications elles-mêmes, nous n'avons donc pas pu comparer séparément l'utilisation en arrière-plan."
-    },
-    "orig:google-photos:perf.short[c14af7083c40]": {
-      "h": "865e89de78d9",
-      "t": "Import"
-    },
-    "orig:google-photos:perf.short[3c5cbd28599d]": {
-      "h": "636cfa13531d",
-      "t": "Première connexion"
-    },
-    "orig:google-photos:perf.short[d29bf05af23b]": {
-      "h": "d6eafe823591",
-      "t": "Téléchargement"
     },
     "cmp:google-photos:trial.scope": {
       "h": "f2783d436d44",

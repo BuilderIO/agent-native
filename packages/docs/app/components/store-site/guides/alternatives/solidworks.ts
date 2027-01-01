@@ -6,7 +6,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
   lead: "A supplier can open your part and still have **no way to edit the sketch** that shaped it. What needs to survive the handoff?",
   quickTake:
-    "**SOLIDWORKS** if suppliers edit sketches and mates.\n**SolidCraft** for browser parts you print yourself.\n**FreeCAD** when drawings and CNC planning come along.",
+    "Keep **SOLIDWORKS** if your supplier needs to edit the original sketches or assembly mates.\nTry **SolidCraft** to design new parts in a browser for 3D printing.\nChoose **FreeCAD** for shop drawings and CNC toolpaths.",
   overview:
     "A STEP copy carries the shape but leaves the design history behind. SolidCraft suits parts you plan to print, while FreeCAD goes further with shop drawings and machining.",
   original: {
@@ -33,7 +33,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "SOLIDWORKS **keeps a part’s sketch tree and assembly mates intact** for suppliers on a compatible commercial version, though its Windows-only desktop license is steep.",
+        "If your supplier needs to **edit the original sketch** or change assembly mates, send the native files. They’ll need a compatible commercial version of SOLIDWORKS. The desktop app runs on Windows and a commercial license is expensive.",
       good: [
         "**A single dimension can drive the whole part.** One user reports that changing a sketch dimension or equation regenerates the model reliably, and another says hobby parts take a quarter of the time they take in FreeCAD.",
         "**Suppliers get the full design history.** Native files let a shop with a compatible version edit sketches and mates that a STEP export leaves behind.",
@@ -110,12 +110,12 @@ export const solidworksAlternatives: AlternativesGuide = {
           "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but Agent-Native’s chat couldn’t build a part in our test.",
         good: [
           "**Keep several sizes in one design.** Double-click a sketch dimension to change it. After extrusion, use Parameters to resize it.",
-          "**Use your own slicer.** In PrusaSlicer, both STL files from SolidCraft’s Mac command-line tool kept the plate’s dimensions and both holes stayed open through all 40 layers. The single hole in a different plate exported as 3MF from the web app stayed open on all 20 layers. We didn’t print either part.",
+          "**Use your own slicer.** In PrusaSlicer, our STL exports from the Mac command line and a separate 3MF export from the web app kept the right dimensions. The holes stayed open through every layer. We didn’t print either part.",
           "**Browser designs download as local .sc files.** Reopening our downloaded file kept the solid body intact.",
           "**You can connect an AI assistant in SolidCraft’s own desktop app.** One user modeled a part from a pencil sketch using Codex through MCP.",
         ],
         bad: [
-          "**Native SOLIDWORKS parts don’t open.** You can import a STEP shape, but sketches and mates stay behind, and imported assemblies arrive rigid until you add joints.",
+          "**Ask for a STEP copy.** SolidCraft’s built-in importer couldn’t open our native SOLIDWORKS parts. STEP brings over the shape without the sketches or mates. Unlock imported assemblies and add joints where you need movement.",
           "**Check the drawing before you send it.** Front and projected views worked, but dimension lines overlapped and automatic suggestions were unavailable.",
           "**Machining isn’t built yet.** SolidCraft lists CNC milling on its roadmap, and its interference check skips open surfaces.",
         ],
@@ -202,7 +202,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Native SOLIDWORKS parts didn’t open.** Both free apps opened our STEP file, while neither opened any of our 10 native .sldprt parts.",
+          "**Ask for STEP before you switch.** FreeCAD and SolidCraft both opened our STEP file. Neither opened our native SOLIDWORKS parts with its built-in importer.",
           "**Resizing a part can break rounded edges.** Our motor mount kept its new size, but one rounded edge lost its reference.",
           "**Older files can be hard to reopen.** One part failed to convert before we could edit it.",
           "**Some users prefer the feel of SOLIDWORKS.** One found FreeCAD less polished, and another reported occasional crashes.",
@@ -295,7 +295,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           cells: [
             {
               status: "partial",
-              text: "STEP shape only; SLDPRT 0 of 10, opening only",
+              text: "Opens STEP, not SLDPRT",
             },
             { status: "partial", text: "Own timeline, rigid imports" },
             "**Imported assemblies start rigid.** Unlock the parts and add joints where you need movement.",
@@ -306,18 +306,18 @@ export const solidworksAlternatives: AlternativesGuide = {
           cells: [
             {
               status: "partial",
-              text: "STEP in; SLDPRT 0 of 10, opening only",
+              text: "Opens STEP, not SLDPRT",
             },
             {
               status: "partial",
               text: "STEP shape, no sketches",
             },
-            "Across six CAD and mesh formats, **17 of 20 files kept their shape** after saving and reopening in FreeCAD. IGES files can import as surfaces rather than editable solids.",
+            "If you need a solid, **check the IGES import**. Our IGES parts came in as surfaces and stayed that way after saving. Most of our CAD and mesh files kept their shape in FreeCAD, but we haven’t checked what carries back to SOLIDWORKS.",
           ],
         },
       ],
     },
-    body: "**Use STEP for the shape and send a drawing if colors matter.** Rounding edges on an imported STEP part in FreeCAD can drop face colors (two parts lost theirs).\n\nWe haven’t checked whether part names survive a SOLIDWORKS export.",
+    body: "**Send a drawing if colors matter.** Rounding an edge in FreeCAD can strip face colors from an imported STEP part.\n\nWe haven’t checked whether part names survive a SOLIDWORKS export.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

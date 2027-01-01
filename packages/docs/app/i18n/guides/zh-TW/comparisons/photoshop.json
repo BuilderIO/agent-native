@@ -657,8 +657,8 @@
       "t": "這張圖表比較的是 Compositor 與 PhotoCraft。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "267728c32b18",
-      "t": "這張圖表比較的是 Compositor 與 PhotoCraft。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
+      "h": "f3e118e02873",
+      "t": "這裡的 PhotoCraft 在 Agent-Native 中執行，開啟檔案比我們在 Photoshop 比較測試中用 Chrome 時更慢。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",

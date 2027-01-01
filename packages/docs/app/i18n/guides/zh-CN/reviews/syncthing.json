@@ -105,8 +105,8 @@
       "t": "Earth from Above 文件夹的忽略规则，/Archive 和 *.tmp 分列两行"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
+      "h": "9b7d31053664",
+      "t": "同步许多小文件最快的是 Syncthing。处理一个大文件及其编辑最快的是 Dropbox。Google Drive 在三项工作中都是最慢的。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "没有同步到另一个副本"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "仅接收文件夹可以接收更改，而不回传本地修改。**十一秒后，一份新草稿在另一份副本中仍然缺失。**"
+      "h": "10674feb08cf",
+      "t": "接收专用文件夹会接受来自其他设备的更新，但把你的草稿留在本地。"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "必须提前开启版本控制"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "请在接收设备上为每个文件夹开启版本控制。它不会保存自己的删除。\n\nSyncthing 列出了那张已删除 JPEG 的较旧副本，但**我们没有尝试恢复它**。"
+      "h": "71cc2aa08d5c",
+      "t": "在接收设备上为每个文件夹开启版本控制。它不会保存自己的删除。\n\nSyncthing 列出了那张已删除 JPEG 的旧副本，但**我们没有尝试恢复它**。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "可以阻止某个副本把更改传回去吗？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "只接收文件夹会接受您其他电脑的更新，但您的编辑会保留在本机。我们在同一台 Mac 上运行的两个副本中，给其中一个添加了一份草稿。11 秒后，另一个副本仍然没有这份草稿。"
+      "h": "c86f3f1a9849",
+      "t": "**把文件夹设置为接收专用。** 你仍会收到其他电脑的更新，但你在这里创建的一份草稿会留在这里。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法与每轮测试结果"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "五轮测试中，Syncthing 同步 400 个文件用了 12.0 到 13.9 秒，Nextcloud 用了 32.4 到 55.8 秒。同步 1 GiB 文件，Syncthing 用了 15.6 到 18.4 秒，Nextcloud 用了 30.1 到 54.1 秒。修改文件后，Syncthing 用了 15.94 到 15.96 秒，Nextcloud 用了 28.6 到 52.6 秒。"
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400 个文件"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "1 GiB 文件"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "8 MiB 修改"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

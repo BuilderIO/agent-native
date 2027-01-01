@@ -105,8 +105,8 @@
       "t": "Earth from Above フォルダの Ignore Patterns。「/Archive」と「*.tmp」が別々の行に表示されています"
     },
     "rev:syncthing:perf": {
-      "h": "eedc17126d17",
-      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。"
+      "h": "9b7d31053664",
+      "t": "多くの小さいファイルを同期するのが最も速かったのは Syncthing でした。大きなファイル 1 つとそのファイルへの編集では Dropbox が最も速かったです。Google Drive は 3 つの作業すべてで最も遅かったです。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -221,16 +221,16 @@
       "t": "もう片方のコピーには反映されなかった"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "f5772b500b39",
-      "t": "受信専用フォルダはローカルの編集を送り返さずに変更を受け取れます。**新しい下書きは11秒後でももう一方のコピーにありませんでした。**"
+      "h": "10674feb08cf",
+      "t": "受信専用フォルダはほかのデバイスからの更新を受け付けますが、下書きはローカルに保持します。"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "バージョン管理は事前に有効にする必要がある"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "8716b1f83940",
-      "t": "受信側デバイスで各フォルダのバージョン管理をオンにしてください。自身の削除は保存されません。\n\nSyncthingは削除されたJPEGの古いコピーを一覧に表示しましたが、**復元は試していません**。"
+      "h": "71cc2aa08d5c",
+      "t": "受け取り側デバイスの各フォルダでバージョン管理をオンにしてください。自分の削除は保存されません。\n\nSyncthing は削除された JPEG の古いコピーを一覧に表示しましたが、**復元は試していません**。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -313,8 +313,8 @@
       "t": "一方のコピーから変更が送られないようにできますか？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "3fcd7c02434e",
-      "t": "受信専用フォルダーは、他のコンピューターからの更新を受け付けますが、編集内容はローカルに留めます。同じ Mac で動作する2つのコピーのうち1つに下書きを追加しました。11 秒後、もう一方のコピーにはまだその下書きがありませんでした。"
+      "h": "c86f3f1a9849",
+      "t": "**フォルダを受信専用に設定してください。** ほかのコンピューターからの更新は受け取れますが、ここで作った下書きはここに留まります。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -471,22 +471,6 @@
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計測方法とすべての計測結果"
-    },
-    "orig:dropbox:perf.note": {
-      "h": "76a68dc7e25e",
-      "t": "5回の計測で、400個のファイルの同期にかかった時間はSyncthingが12.0～13.9秒、Nextcloudが32.4～55.8秒でした。1 GiBのファイルはSyncthingが15.6～18.4秒、Nextcloudが30.1～54.1秒でした。編集後はSyncthingが15.94～15.96秒、Nextcloudが28.6～52.6秒でした。"
-    },
-    "orig:dropbox:perf.short[3520c80bba8b]": {
-      "h": "715146fe9aae",
-      "t": "400個のファイル"
-    },
-    "orig:dropbox:perf.short[2701d953871b]": {
-      "h": "2f609980e4a6",
-      "t": "1 GiBのファイル"
-    },
-    "orig:dropbox:perf.short[56fe05ee2cbb]": {
-      "h": "7a0e9c553655",
-      "t": "8 MiBの編集"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",

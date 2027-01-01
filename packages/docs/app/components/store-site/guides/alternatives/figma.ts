@@ -20,7 +20,7 @@ export const figmaAlternatives: AlternativesGuide = {
   keepAppOrder: true,
   lead: "Leaving Figma gets complicated when your team stays. Some alternatives preserved nearly everything in our designs, while others **lost important details**. Which ones can you trust with your work?",
   quickTake:
-    "**FigCraft** for solo prototypes and an editor UI you can customize with Claude or mods in Agent-Native.\n**OpenPencil** for a quick text edit you’ll send back to Figma.\nKeep **Figma** for a team that edits the same file together.",
+    "**FigCraft** for solo prototypes and an editor you can customize with Claude or mods in Agent-Native.\n**OpenPencil** for a quick text edit. Check the copy in Figma before sending it back.\n**Agent-Native Design** to turn a description into an interactive web page if you don’t need a .fig file.\nKeep **Figma** if your team edits together or shares a component library.",
   overview:
     "FigCraft and OpenPencil let you start with a Figma file, and Agent-Native lets you customize FigCraft’s source directly with Claude. Agent-Native Design starts with a description of the page you want to build.",
   modPrompt:
@@ -117,7 +117,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**A solo project stays on your computer, and you can customize the editor itself.** Unlike Figma’s plugin sandbox, Agent-Native lets Claude or another coding agent edit FigCraft’s source directly. For shared components, FigCraft needs a server that the version Get installs can’t reach.",
+          "Your files stay **on your computer** when you work offline. In Agent-Native, Claude or another coding agent can edit FigCraft’s source directly, beyond what Figma allows plugins to change. Shared libraries need a server that the version you install here can’t reach.",
         good: [
           "**Customize the editor UI with Claude or shipped source mods.** Install Classic UI to dock tools in a classic Figma top bar, run Stress test text to catch clipped translation labels, or ask Claude in Make a mod to change FigCraft’s source directly.",
           "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype, and use the MCP server in FigCraft’s separate command-line app to inspect layers locally.",
@@ -162,8 +162,8 @@ export const figmaAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "What’s different in the version Get installs?",
-            a: "Get installs the web edition, where Agent-Native blocks outside servers even though sharing and library controls are visible. Only the desktop app has the Agent tab.",
+            q: "What’s different in the version you install here?",
+            a: "You get the web edition. You’ll see sharing and library controls, but Agent-Native blocks the servers they need. Only FigCraft’s desktop app has the Agent tab.",
             sources: [
               [
                 "What the Agent-Native versions can connect to",
@@ -197,7 +197,7 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1800,
           alt: "Text selected below the heading in the IT-Wallet design in OpenPencil, which warns five font faces are unavailable or substituted",
           caption:
-            "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
+            "Select text to edit it. If OpenPencil substitutes a font, check where the lines break.",
           credit: works.wallet,
         },
         {
@@ -205,7 +205,8 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "The IT-Wallet header selected in OpenPencil with Color, Navigation and User Status options and a warning about five missing or substituted fonts",
-          caption: "A header component selected, with the same fonts warning.",
+          caption:
+            "Select the header to change its color, navigation or user status.",
           credit: works.wallet,
         },
       ],
@@ -219,7 +220,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
-          "**Its preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
+          "**Check the copy in Figma** before redrawing a missing logo. Almost every saved copy looked right there despite the differences we saw in OpenPencil.",
           "**Pictures and logos can go missing on import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
@@ -334,7 +335,7 @@ export const figmaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "5 of 19 looked right after editing" },
             { status: "partial", text: "Playable, simpler" },
-            "The .fig file also **loses comments, measurements and developer notes**. In the separate web export, navigation and Back worked, but overlays and scrolling inside a screen didn’t. A whole tall screen scrolled in 0.21.0 but not in 0.20.0.",
+            "The .fig export **drops comments, measurements and developer notes**. In the separate web export, navigation and Back worked. The full page scrolled in 0.21.0 but not in 0.20.0. Neither export supported overlays or scrolling inside part of a screen.",
           ],
         },
         {

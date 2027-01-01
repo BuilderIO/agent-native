@@ -125,9 +125,7 @@ export default function Page() {
         <p>
           If you already have that file, add the <code>provider</code> part to
           it. If you chose another model, use its name from{" "}
-          <code>ollama list</code>. You don’t need to restart OpenCode. With
-          thinking off, our edits finished in a few minutes. Without this file,
-          some got stuck.
+          <code>ollama list</code>. You don’t need to restart OpenCode.
         </p>
       </TaskStep>
       <TaskStep
@@ -206,8 +204,9 @@ export default function Page() {
           configuration”, quit any other copy of OpenCode and try again.
         </p>
         <p>
-          It reads the same settings file. One of our tries here left a typo
-          that broke the page, so test the result before you keep it.
+          The terminal version reads the same settings file. Run your project
+          and try the change before you keep it, even if OpenCode says it’s
+          finished.
         </p>
       </TaskStep>
       <details className="mb-8 rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">

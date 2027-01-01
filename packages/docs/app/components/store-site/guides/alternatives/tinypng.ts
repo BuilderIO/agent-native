@@ -15,20 +15,20 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
     {
-      text: "Squoosh native transparency pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparency at every pixel as the original.",
+      text: "Squoosh screenshots of our sample logo. Both OxiPNG and lossless WebP kept its transparent background.",
     },
   ],
-  lead: "The fastest compressor **gave us the largest JPEGs**. MAZANOKE finished first, but TinyPNG saved the most space at our settings.",
+  lead: "The fastest compressor gave us the **largest JPEGs**. How much time would you trade for a smaller file?",
   quickTake:
     "Pick **MAZANOKE** for a folder of private photos.\nUse **Squoosh** to see how much detail one image can lose.\nChoose **TinyPNG** to compress WordPress uploads automatically.",
   overview:
-    "Keep TinyPNG for automatic WordPress uploads. It made the smallest JPEGs in our test. MAZANOKE was fastest but made the largest at the settings we used. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
+    "MAZANOKE finished first, but TinyPNG made the smallest JPEGs at the settings we used. If you need to see what you’re losing, Squoosh lets you zoom in and compare the original with a preview, even for AVIF and JPEG XL.",
   original: {
     intro:
       "A website that **shrinks a batch of pictures for you**, with nothing to set.",
     review: {
       intro:
-        "**TinyPNG is the zero-fiddling choice** when you trust its automatic compression or want a website to shrink uploads on its own.",
+        "Choose **TinyPNG** if you’d rather let it pick the compression settings. Its WordPress plug-in can shrink new uploads automatically.",
       good: [
         "**One drag handles a batch with no settings to pick.** TinyPNG’s free site takes up to 20 pictures at once, and one user prefers its JPEG and PNG results over Photoshop’s export at the same size.",
         "**Logos keep their transparent backgrounds.** TinyPNG shrinks PNGs by trimming their color palette while keeping transparency.",
@@ -94,11 +94,11 @@ export const tinypngAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**MAZANOKE is the closest direct replacement for TinyPNG’s batch drop-zone**, without the 5 MB file limit or cloud uploads.",
+          "With **MAZANOKE**, you can drop in a batch of photos over 5 MB each without uploading them to a server.",
         good: [
           "**Whole batches finish in one run.** Choose or drop several pictures at once, apply one quality number, max file size or pixel limit for the longer side, and download them individually or as a single zip.",
           "**Photos never leave your device.** Everything runs locally in the browser with no account, works offline once loaded, and opens iPhone HEIC files directly.",
-          "**Photos got smaller, though small indexed PNG icons grew.** MAZANOKE shows the old and new size beside every file in the list.",
+          "**Check the file sizes** before replacing your originals. MAZANOKE shows both sizes side by side, so you can skip any icons that got bigger.",
         ],
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
@@ -109,7 +109,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "**Our photos shrank at 80% quality, while small indexed PNG icons came out larger than the originals.** MAZANOKE displays each file’s new size and percentage change next to its download button.",
+            a: "**It depends on the image.** At the default quality, our photos shrank but our small indexed PNG icons got bigger. Check the percentage change beside each download button.",
             sources: [
               [
                 "The MAZANOKE version we tried",
@@ -259,7 +259,7 @@ export const tinypngAlternatives: AlternativesGuide = {
     heading: "What happens to iPhone photos and logos?",
     table: {
       takeaway:
-        "**Neither app saves an SVG back as a scalable vector.** Both turn SVG logos into pixel images.",
+        "**Keep the original SVG** if you’ll need to enlarge the logo later. Both apps turn it into pixels.",
       columns: ["HEIC photo", "SVG logo", "What to expect"],
       rows: [
         {
@@ -280,9 +280,9 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default settings, our photos shrank while small indexed PNG icons came out larger than the originals.",
+        "If Squoosh won’t open an iPhone photo in Chrome, try Safari or open the HEIC file directly in MAZANOKE.",
     },
-    body: "**Export a JPEG copy first if an iPhone photo won’t open in Squoosh.** Neither app saves an SVG logo back as a drawing.",
+    body: "If you still can’t open the photo in Squoosh, **export a JPEG copy** first.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

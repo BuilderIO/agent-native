@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 export const calendarSummary =
-  "**Agent-Native Calendar imported a full calendar far sooner than Thunderbird.** On the same Mac, Thunderbird was quicker at switching to month view.";
+  "**Large imports took much longer in Thunderbird** than in our local copy of Agent-Native Calendar. For everyday use, Thunderbird switched to month view faster, and we couldn’t tell the two apart on search.";
 export const calendarTrial: Trial = {
   graded: true,
   apart: true,
@@ -14,7 +14,7 @@ export const calendarTrial: Trial = {
     "Agent-Native Calendar":
       "We ran Agent-Native Calendar locally on the same Mac as Thunderbird. Google Calendar and the hosted edition weren’t in this test.",
     Thunderbird:
-      "We timed Thunderbird’s calendar against Agent-Native Calendar. Its mail results come from a different test.",
+      "A large local import brought down Thunderbird’s calendar grade here. Mail has its own grade.",
   },
   method:
     "We ran both apps locally on one Mac and alternated which went first. We used the same 5,000 made-up events. Agent-Native Calendar accepts up to 250 events per file, so we dropped 20 files together. Thunderbird took one file with all 5,000. We selected the files before timing and stopped when the message confirming the import had fully appeared.\n\nOne search took under a second in both apps. We added the waits for five searches for known events. We left out the gaps between actions. Each wait ended when the result was readable. We captured Agent-Native Calendar about every 16 milliseconds and Thunderbird about every 200 to 470 milliseconds, so small differences are less certain. To switch to month view, Thunderbird takes one click and Agent-Native Calendar takes two. Google Calendar wasn’t part of this comparison.",
@@ -136,7 +136,7 @@ export const calendarPairNote =
 
 export const calendarPair = {
   summary: // i18n-ignore: Translated under orig:google-calendar:perf.summary.
-    "**Google Calendar opened sooner.** Thunderbird moved through months in about a third of the time and found events sooner. Its search clock started later, because it searches as you type.",
+    "**Google Calendar opened sooner** online than Thunderbird did with a local calendar. Once open, Thunderbird took about a third as long to move through months. It also seemed quicker to search, though its clock started later because it searches as you type.",
   scope: "One Mac · December 31, 2026 · Five rounds per job",
   method:
     "We used Google Calendar online in Chrome 159 and Thunderbird 162 with a local calendar, on the same Mac (M2 Pro, 16 GB, macOS 26.5.2). Google’s times include the network wait. Both calendars held the same 5,420 made-up events, 420 of them in December 2026.\n\nWe ran five rounds of each job. We timed each launch until the whole December month and its events showed. We checked that moving to January worked after all ten launches. One Google launch took 7.33 seconds, and we kept it. We didn’t count recordings that cut off during a launch, and recorded replacements.\n\nIn each round we added the waits for five month moves and, separately, five searches for known events. We left out the gaps between actions. Each wait ended when the whole result showed. A month move was timed from the release of the click. Google’s search clock started at Enter. Thunderbird filters as you type, so its clock started at the key that brought up the whole result. In four of the five searches, that was before the last letter.\n\nThe Mac’s internet connection was shared. We set aside some month and search runs because of other traffic on it. We had already seen the totals of one of them before we got the report of that traffic. Some counted runs had other traffic too. We kept two of them because they had already replaced set-aside runs, a choice we made during testing rather than a rule set in advance. Two other counted month and search runs had no traffic reading. We kept the counted runs and can’t rule out that this traffic affected them. We also repeated attempts made while the Mac was too busy.",

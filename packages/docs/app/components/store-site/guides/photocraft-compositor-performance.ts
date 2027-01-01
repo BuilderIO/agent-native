@@ -24,7 +24,7 @@ export const photocraftCompositorTrial: Trial = {
   gradeNotes: {
     Compositor: "This chart compares Compositor with PhotoCraft.",
     PhotoCraft:
-      "This chart compares Compositor with PhotoCraft. Photoshop exported a PNG far sooner than PhotoCraft did.",
+      "PhotoCraft ran inside Agent-Native here and opened the file more slowly than it did in Chrome in our Photoshop test. Photoshop exported a PNG far sooner than PhotoCraft did.",
   },
   images: [],
   runs: [

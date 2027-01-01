@@ -165,8 +165,8 @@
       "t": "É útil para quem cobra por hora?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**O cronômetro embutido mostra quanto tempo você gastou em cada tarefa.** No app web, nossa tarefa de teste mostrou 1m gasto contra uma estimativa de 30m, enquanto Trabalhando hoje também marcava 1m."
+      "h": "f1682b69e252",
+      "t": "**O cronômetro embutido mostra quanto tempo você gastou em cada tarefa.** Ele fica ao lado da sua estimativa, para você ver quão perto está. Você também ganha um total de hoje."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",

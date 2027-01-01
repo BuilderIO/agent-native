@@ -109,8 +109,8 @@
       "t": "Última atualização em dezembro de 2026. Comparamos o Brave 1.101.67 e o Google Chrome 159.0.8154.113 para Mac usando a documentação e as notas de lançamento dos navegadores."
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "Tentamos importar favoritos de um perfil de exemplo do Chrome sem mover o perfil inteiro. Nossas respostas sobre sincronização de dispositivos e bloqueio de anúncios vêm da Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac depois de ativar o Widevine."
+      "h": "fed8b6b12245",
+      "t": "Tentamos importar favoritos de um perfil de exemplo do Chrome sem mover o perfil inteiro. Os três favoritos de teste chegaram com suas pastas. Nas nossas duas páginas de exemplo, o Shields relatou 5 itens bloqueados no Harbor Ferries e 0 no Larkhollow Journal. Nossas respostas sobre sincronização de dispositivos e bloqueio de anúncios vêm do Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac depois de ativar o Widevine."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "O código do Brave os importa"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**O Brave importa os favoritos do Chrome.** Os três favoritos de teste chegaram com as pastas."
+      "h": "fee7003f1720",
+      "t": "**Nossos favoritos do Chrome mantiveram suas pastas** quando os importamos para o Brave."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "Ele bloqueia anúncios sem configuração?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**Não precisa instalar nada extra.** O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão. Nas nossas duas páginas de exemplo, o leão na barra de endereços relatou cinco itens bloqueados no Harbor Ferries e nenhum no Larkhollow Journal."
+      "h": "7251b2b3d137",
+      "t": "**Não precisa instalar nada extra.** O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão. Clique no leão na barra de endereços para ver o que o Shields bloqueou naquela página."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

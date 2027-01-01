@@ -39,7 +39,7 @@
     "fallback": "@notice Dein Mac sucht nach einer PDF-Vorschau. Die Illustrator-Grafik kann trotzdem in der Datei stecken. @editor öffnete das folgende Plakat, obwohl Quick Look und Preview nur die Warnung zeigten.",
     "check": "1. Prüfe, was dein Mac anzeigen kann",
     "zoom": "Zum Vergrößern klicke im Finder mit der rechten Maustaste auf die Datei und wähle @preview. Erscheint derselbe Hinweis, hilft es nicht, die Dateiendung zu ändern. Für eine schnelle Ansicht bitte den Designer um ein PDF. Um das Original selbst zu öffnen, probiere den folgenden Editor aus.",
-    "compare": "Beide Dateien enthalten denselben Entwurf. Wir haben eine mit und die andere ohne PDF-Kompatibilität gespeichert.",
+    "compare": "Beide Dateien enthalten dasselbe Kunstwerk. Nur die Datei, die mit aktivierter PDF-Kompatibilität gespeichert wurde, zeigt das Poster in Quick Look.",
     "withPreview": "Mit PDF-Vorschau",
     "posterAlt": "Kaffeeplakat von Harbor Light",
     "downloadWith": "Plakat mit PDF-Vorschau herunterladen",
@@ -141,7 +141,7 @@
   "combine": "PDFs zusammenführen und Seiten neu anordnen",
   "deletePage": {
     "title": "Eine Seite aus einer PDF-Datei löschen",
-    "description": "Entferne in PdfCraft eine Seite und speichere eine kürzere Kopie. Das Original bleibt unverändert.",
+    "description": "Lösche auf einem Mac eine Seite in der Vorschau oder kostenlos in PdfCraft und behalte das Original-PDF.",
     "download": "Übungs-PDF mit fünf Seiten",
     "step1": {
       "heading": "1. Nur die gewünschte Seite auswählen",
@@ -166,11 +166,13 @@
       "heading": "4. Beide Dateien erneut öffnen",
       "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
       "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
-    }
+    },
+    "preview": "Auf einem Mac kannst du eine Seite in der Vorschau löschen. Wähle **Ablage → Duplizieren**, damit du das Original behältst, dann **Darstellung → Miniaturen**. Wähle die Seite, drücke **Entf** und speichere die Kopie. Alle Notizen auf dieser Seite gehen mit ihr verloren.",
+    "previewLink": "PDF-Seiten in der Vorschau auf dem Mac hinzufügen, löschen oder verschieben"
   },
   "fillForm": {
     "title": "Ein PDF-Formular ausfüllen und die Antworten speichern",
-    "description": "Fülle ein interaktives PDF in PdfCraft aus und prüfe die gespeicherte Kopie in der Vorschau auf deinem Mac.",
+    "description": "Fülle auf einem Mac ein PDF-Formular in der Vorschau aus oder kostenlos in PdfCraft und prüfe dann, ob deine Antworten gespeichert wurden.",
     "download": "Leerer Antrag für eine Wandergenehmigung",
     "step1": {
       "heading": "1. Formular öffnen",
@@ -198,11 +200,13 @@
       "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
       "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
       "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
-    }
+    },
+    "preview": "Auf einem Mac kannst du ein Formular in der Vorschau ausfüllen. Wähle **Ablage → Duplizieren**, damit du eine leere Kopie behältst, dann klicke in ein Feld und tippe. Wenn du nicht tippen kannst, klicke auf **Werkzeugleiste zum Ausfüllen von Formularen einblenden** und füge ein Textfeld hinzu. Speichere die Kopie, wenn du fertig bist.",
+    "previewLink": "PDF-Formulare in der Vorschau auf dem Mac ausfüllen und unterschreiben"
   },
   "combinePdfs": {
     "title": "PDFs zusammenführen und die Seitenfolge ändern",
-    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien auf deinem Computer zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
+    "description": "Führe auf einem Mac PDFs in der Vorschau zusammen oder kostenlos in PdfCraft auf jedem Computer. Korrigiere dann die Seitenreihenfolge, auch bei einem beidseitigen Scan.",
     "step1": {
       "heading": "1. Dateien zusammenführen",
       "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
@@ -233,10 +237,11 @@
     },
     "method": "So haben wir getestet",
     "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
-    "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
+    "preview": "Auf einem Mac kannst du PDFs in der Vorschau zusammenführen. Öffne die erste und wähle **Ablage → Duplizieren**, damit du das Original behältst, weil die Vorschau Änderungen automatisch speichert. Dann wähle **Darstellung → Miniaturen**, ziehe die übrigen PDFs aus dem Finder in die Seitenleiste und bringe die Seiten in die richtige Reihenfolge. Speichere die Kopie und öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
+    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können.",
+    "pdfcraft": "Unter Windows oder Linux oder mit einem beidseitigen Scan folge unten den Schritten in PdfCraft. Es ist ein kostenloser, quelloffener PDF-Editor, und deine Dateien bleiben auf deinem Computer."
   },
   "mermaidDrawing": {
     "title": "So bearbeitest du ein Mermaid-Flussdiagramm in Excalidraw",
@@ -269,7 +274,7 @@
   "webuiDocker": {
     "title": "Open WebUI in Docker ausführen",
     "description": "Starte Open WebUI auf deinem Mac mit docker run, verbinde ein Modell und speichere deine Chats in einem Docker-Volume.",
-    "lead": "Docker muss auf deinem Mac laufen. Der folgende Befehl lädt Open WebUI für dich herunter. Du kannst ihn im Terminal aus jedem Ordner ausführen. Du musst Open WebUI vorher weder installieren noch das Repository klonen.",
+    "lead": "Docker muss auf deinem Mac laufen. Der folgende Befehl lädt Open WebUI für dich herunter. Du kannst ihn im Terminal aus jedem Ordner ausführen, sobald Docker läuft. Du musst Open WebUI vorher weder installieren noch das Repository klonen.",
     "start": "1. Open WebUI starten",
     "startCaption": "Im Video verwenden wir Port 3001, weil Port 3000 belegt war.",
     "install": "Du nutzt Docker zum ersten Mal? @download, öffne das Image und ziehe Docker in den Ordner „Programme“. Öffne Docker und warte, bis die Engine läuft.",
@@ -444,8 +449,8 @@
   },
   "ghosttyThemes": {
     "title": "Welche Ghostty-Themes sind am beliebtesten?",
-    "description": "Sieh dir an, welche integrierten Ghostty-Themes am häufigsten genutzt werden, vergleiche helle und dunkle Varianten und kopiere die Konfigurationszeile für ein einzelnes Theme oder ein Paar, das automatisch mit dem Betriebssystem wechselt.",
-    "lead": "Catppuccin Mocha ist das am häufigsten genutzte integrierte Ghostty-Theme in öffentlichen Konfigurationen, vor Catppuccin Latte und Macchiato. Wähle per Klick oder mit den Pfeiltasten ein dunkles oder helles Theme, um die Farbpalette anzusehen und die Konfigurationszeile zu kopieren.",
+    "description": "Sieh dir an, welche integrierten Ghostty-Themes in den öffentlichen Konfigurationen, die wir ausgewertet haben, am häufigsten auftauchen, vergleichen dunkle und helle Varianten in der Vorschau und kopiere die Konfigurationszeile für ein Theme oder ein automatisches Paar aus dunklem und hellem Theme.",
+    "lead": "Catppuccin Mocha war der häufigste Name eines integrierten Themes in den öffentlichen Ghostty-Konfigurationen, die wir ausgewertet haben, gefolgt von Catppuccin Latte und Macchiato. Klicke auf ein dunkles oder helles Theme oder nutze die Pfeiltasten, um seine Palette in der Vorschau zu sehen und die Konfigurationszeile zu kopieren.",
     "apply": "So wendest du ein Ghostty-Theme an",
     "pair": "Ein einzelnes Theme oder ein dunkles und ein helles Theme festlegen",
     "set": "Füge eine @theme-Zeile hinzu oder ersetze die vorhandene Zeile. Damit Ghostty automatisch mit dem Betriebssystem zwischen dunklem und hellem Modus wechselt, trägst du die Namen für @dark und @light durch ein Komma getrennt in dieselbe Zeile ein. Ghostty übernimmt das Erscheinungsbild von macOS oder deinem Linux-Desktop, ohne dass du selbst umschalten musst.",
@@ -655,14 +660,14 @@
     "open": "Visio-Dateien in draw.io öffnen",
     "drop": "Erstellen Sie ein leeres Diagramm und ziehen Sie die .vsdx- oder .vsd-Datei auf die Zeichenfläche.",
     "compare": "Vergleichen Sie das Ergebnis mit dem Original. Ohne Visio hilft eine PDF-Kopie, fehlende Linien und überlappende Beschriftungen zu erkennen.",
-    "move": "Greifen Sie ein Kästchen knapp innerhalb des Randes und ziehen Sie es. Folgen die Linien und bleiben die Symbole daneben stehen? Wählen Sie „Rückgängig“.",
+    "move": "Ziehen Sie ein Kästchen knapp innerhalb seines Randes. Prüfen Sie, dass die Linien folgen, das Kästchen in der richtigen Spur landet und benachbarte Symbole dort bleiben, wo sie hingehören. Wählen Sie „Rückgängig“, um das Kästchen zurückzusetzen.",
     "save": "Speichern Sie zum Weiterbearbeiten eine .drawio-Kopie oder zum Teilen eine PDF-Datei.",
-    "clip": "Ziehen Sie die .vsdx-Beispieldatei auf die leere Zeichenfläche. Sechs Kästchen mit Verbindungslinien erscheinen.",
+    "clip": "Lassen Sie die Beispiel-.vsdx-Datei auf eine leere draw.io-Zeichenfläche fallen, um zu sehen, wie die Kästchen verbunden sind.",
     "moveTitle": "Ein verbundenes Kästchen in draw.io verschieben",
-    "moveCaption": "Beim Verschieben von „Review request“ bewegen sich alle drei verbundenen Linien mit.",
+    "moveCaption": "Ziehen Sie das Kästchen „Review request“ in draw.io, um zu sehen, welche Linien mit ihm wandern.",
     "download": ".vsdx-Beispiel herunterladen",
-    "same": "Sieht die Zeichnung noch genauso aus?",
-    "loss": "Vergleichen Sie die roten Linien zwischen den beiden Gerätereihen. In diesem Schaltplan fehlen bei draw.io viele Verbindungen. LibreOffice Draw behielt die Linien bei, sie folgten dem verschobenen Kästchen aber nicht.",
+    "same": "Werden die Linien weiterhin verbunden bleiben, wenn Sie ein Kästchen verschieben?",
+    "loss": "Eine Linie kann verbunden aussehen, bis Sie das Kästchen verschieben. Vergleichen Sie die roten Linien zwischen den beiden Gerätereihen in dieser elektrischen Zeichnung. In LibreOffice Draw blieben die Linien zurück, wenn sich das Kästchen bewegte. In draw.io verschwanden viele dieser Linien beim Import.",
     "missing": "Unter der oberen Gerätereihe fehlen mehrere rote Verbindungen.",
     "kept": "Im selben Ausschnitt führen rote Linien bis zu den unteren Geräten.",
     "credit": "Derselbe Ausschnitt aus zwei Exporten einer Zeichnung von @author, @license.",
@@ -676,7 +681,7 @@
     "paid": "Kostenpflichtige Tarife",
     "formats": "Lucidchart führt diese Formate auf",
     "plans": "kostenpflichtigen Tarifen",
-    "note": "@formats. Importierte Dateien lassen sich nur mit @plans bearbeiten. Wir haben den Import in draw.io, LibreOffice Draw und Excalidraw getestet.",
+    "note": "@formats, aber erfordert @plans zum Bearbeiten importierter Diagramme.",
     "newDiagram": "Ein neues Diagramm erstellen?",
     "sketchAlt": "Handgezeichneter Ablauf von der Skizze über den Prototyp bis zur Auslieferung",
     "sketch": "Skizzieren Sie Abläufe gemeinsam im Team.",
@@ -684,11 +689,12 @@
     "text": "Schreiben Sie jeden Schritt auf. Mermaid übernimmt die Anordnung.",
     "review": "Unser Test von {{app}}",
     "method": "So haben wir getestet",
-    "setup": "Am 28. Dezember 2026 zogen wir Visio-Dateien unter Linux in draw.io 33.0.9 und LibreOffice Draw 26.8.4 sowie im Browser in draw.io. Windows und das Öffnen per Doppelklick haben wir nicht getestet.",
+    "setup": "Am 28. Dezember 2026 zogen wir in Visio erstellte Dateien unter Linux in draw.io 33.0.9 und LibreOffice Draw 26.8.4 sowie im Browser in draw.io. Windows und das Öffnen per Doppelklick haben wir nicht getestet. Wir haben außerdem .vsdx- und .vsd-Importe in Excalidraw getestet. .vdx haben wir in Excalidraw nicht getestet. In den Beispielclips hat das Diagramm sechs Kästchen und drei Linien, die an „Review request“ angeschlossen sind.",
     "counts": "In drei .vsdx-Dateien blieben in draw.io 140 von 153, 21 von 21 und 32 von 32 Linien an beiden Enden verbunden. In LibreOffice Draw blieb in keiner Datei eine Linie verbunden.",
     "fourth": "In der vierten .vsdx-Datei, dem Plan eines Umspannwerks, verlor draw.io viele gerade Linien, sowohl beim Linux-Export als auch nach dem Import im Mac-Browser. Beide Bilder stammen aus den Linux-Exporten.",
     "mac": "Separat testeten wir auf einem Mac draw.io 32.8.8, installiert über Agent-Native 0.2.2490.",
     "result": "Wir verschoben in einer .vsdx-Datei ein Kästchen mit fünf Linien, speicherten eine .drawio-Kopie und öffneten sie erneut. Alle fünf Linien blieben beidseitig verbunden, doch das Kästchen lag in der nächsten Bahn und ein kleines Symbol darunter blieb zurück.",
     "import": "Diagramm in draw.io importieren"
-  }
+  },
+  "pdfcraft": "Unter Windows oder Linux oder wenn du lieber eine quelloffene App verwenden möchtest, folge unten den Schritten in PdfCraft. Es ist kostenlos."
 }

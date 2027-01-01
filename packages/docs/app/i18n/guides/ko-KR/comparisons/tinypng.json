@@ -1,24 +1,24 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "482ffe7795e5",
-      "t": "가장 빠른 압축 도구가 **가장 큰 JPEG를 만들었습니다**. MAZANOKE가 가장 먼저 끝났지만 우리 설정에서는 TinyPNG가 가장 많은 공간을 절약했습니다."
+      "h": "d8a091c74013",
+      "t": "가장 빠른 압축 도구가 **가장 큰 JPEG를 만들었습니다**. 더 작은 파일을 위해 시간을 얼마나 맞바꾸겠습니까?"
     },
     "alt:tinypng:quickTake": {
       "h": "9b706060e0f1",
       "t": "개인 사진 폴더를 압축할 때는 **MAZANOKE**를 고르세요.\n이미지 한 장의 화질 손실 정도를 직접 비교하려면 **Squoosh**를 사용하세요.\nWordPress 업로드를 자동으로 압축하려면 **TinyPNG**를 선택하세요."
     },
     "alt:tinypng:overview": {
-      "h": "f4d9d73aebb3",
-      "t": "WordPress에 이미지를 자동으로 업로드한다면 TinyPNG를 계속 사용하세요. 저희 테스트에서 가장 작은 크기의 JPEG를 만들었습니다. MAZANOKE가 가장 빨랐지만 저희가 사용한 설정에서는 파일 크기가 가장 컸습니다. 원하는 형식을 직접 고르고 싶다면 Squoosh에서 저장하기 전에 AVIF와 JPEG XL을 미리 확인할 수 있습니다."
+      "h": "6e1b9b57591c",
+      "t": "MAZANOKE가 가장 먼저 끝났지만, 저희가 쓴 설정에서는 TinyPNG가 가장 작은 JPEG를 만들었습니다. 무엇이 사라지는지 봐야 한다면 Squoosh로 확대하고 AVIF와 JPEG XL에서도 원본과 미리보기를 비교할 수 있습니다."
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
       "t": "**사진 여러 장을 자동으로 줄여 주는 웹사이트**로, 설정할 것이 없습니다."
     },
     "alt:tinypng:orig.rev.intro": {
-      "h": "2836795d76ec",
-      "t": "**설정을 번거롭게 하고 싶지 않다면 TinyPNG가 적합합니다.** 자동 압축을 믿고 맡기거나 웹사이트에서 업로드 파일을 알아서 줄이고 싶을 때 사용하세요."
+      "h": "0f8fa60d38cb",
+      "t": "압축 설정을 TinyPNG가 고르게 두려면 **TinyPNG**를 고르세요. WordPress 플러그인이 새 업로드를 자동으로 줄일 수 있습니다."
     },
     "alt:tinypng:orig.rev.good[0]": {
       "h": "2a7fdffd177c",
@@ -109,8 +109,8 @@
       "t": "MAZANOKE 설정 화면. 품질 슬라이더는 80%로 설정되어 있고, 크기 유지 또는 제한을 선택할 수 있으며 변환 형식으로 JPG, PNG, WebP, ICO가 표시됨"
     },
     "alt:tinypng:app:mazanoke.rev.intro": {
-      "h": "4f292b222f00",
-      "t": "**MAZANOKE는 TinyPNG의 일괄 업로드 영역을 가장 비슷하게 대체합니다.** 5 MB 파일 제한이 없고 클라우드에 업로드하지 않습니다."
+      "h": "c7041904a98a",
+      "t": "**MAZANOKE**를 이용하면 5 MB가 넘는 사진 묶음을 서버에 올리지 않고 넣을 수 있습니다."
     },
     "alt:tinypng:app:mazanoke.rev.good[0]": {
       "h": "c7d821324353",
@@ -121,8 +121,8 @@
       "t": "**사진이 기기 밖으로 나가지 않습니다.** 계정 없이 브라우저에서 로컬로 처리되며, 한 번 불러온 뒤에는 오프라인에서도 작동하고 iPhone HEIC 파일을 바로 열 수 있습니다."
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "b5d439735b13",
-      "t": "**사진은 작아졌지만 작은 인덱스 PNG 아이콘은 커졌습니다.** MAZANOKE는 목록의 모든 파일 옆에 이전 크기와 새 크기를 표시합니다."
+      "h": "6223fc8882e1",
+      "t": "원본을 교체하기 전에 **파일 크기를 확인하세요**. MAZANOKE는 두 크기를 나란히 보여 주므로 커진 아이콘은 건너뛸 수 있습니다."
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -145,8 +145,8 @@
       "t": "MAZANOKE에서 사진 크기는 얼마나 줄어드나요?"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "f82ef2294c0b",
-      "t": "**저희 사진은 80% 품질에서 작아졌고, 작은 인덱스 PNG 아이콘은 원본보다 크게 나왔습니다.** MAZANOKE는 각 파일의 새 크기와 비율 변화를 다운로드 버튼 옆에 표시합니다."
+      "h": "c4cf7978f2ab",
+      "t": "**이미지에 따라 다릅니다.** 기본 화질에서는 우리 사진은 줄었지만 작은 인덱스 PNG 아이콘은 커졌습니다. 각 다운로드 버튼 옆의 변화율을 확인하세요."
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -325,20 +325,20 @@
       "t": "iPhone 사진과 로고는 어떻게 되나요?"
     },
     "alt:tinypng:compat.body": {
-      "h": "1c3dc39a7208",
-      "t": "**iPhone 사진이 Squoosh에서 열리지 않으면 먼저 JPEG 사본으로 내보내세요.** 두 앱 모두 SVG 로고를 그림으로 다시 저장할 수는 없습니다."
+      "h": "03cf463eed2f",
+      "t": "Squoosh에서 사진을 여전히 열 수 없다면, 먼저 **JPEG 사본을 내보내세요**."
     },
     "alt:tinypng:compat.evidence": {
       "h": "12283ec463eb",
       "t": "HEIC 지원 여부가 브라우저에 따라 달라지는 이유"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "671976e17cc9",
-      "t": "**두 앱 모두 SVG를 확장 가능한 벡터로 되돌려 저장하지 않습니다.** 둘 모두 SVG 로고를 픽셀 이미지로 바꿉니다."
+      "h": "c2912a0e8fb9",
+      "t": "나중에 로고를 키울 필요가 있다면, **원본 SVG를 유지하세요**. 두 앱 모두 픽셀로 바꿉니다."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "6dfe6947a26d",
-      "t": "Squoosh의 HEIC 지원은 브라우저에 따라 다릅니다. MAZANOKE의 기본 설정에서는 저희 사진이 작아졌고 작은 인덱스 PNG 아이콘은 원본보다 크게 나왔습니다."
+      "h": "a6b90b405848",
+      "t": "Chrome에서 Squoosh가 iPhone 사진을 열지 않으면 Safari를 시도하거나 HEIC 파일을 MAZANOKE에서 직접 여세요."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -389,8 +389,8 @@
       "t": "무료 TinyPNG 대안 비교"
     },
     "orig:tinypng:perf.summary": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE가 세 작업 모두에서 가장 먼저 끝났습니다. JPEG에서는 업로드와 다운로드를 포함해 가장 오래 걸렸지만 **TinyPNG가 공간을 가장 많이 절약했습니다**. MAZANOKE는 가장 큰 JPEG를 만들었습니다. 화질 설정은 달랐습니다."
     },
     "orig:tinypng:perf.scope": {
       "h": "5bf7b7385b8b",
@@ -417,8 +417,8 @@
       "t": "**TinyPNG의 5 MB 제한 없이 컴퓨터에 있는 폴더의 이미지 크기를 줄이려면 MAZANOKE를 사용하세요.** **사진 한 장의 세부 표현을 확인한 뒤 저장하려면 Squoosh를 선택하세요.**\n\n**웹사이트에서 새 업로드를 자동으로 압축하거나 배경을 제거해야 한다면 TinyPNG를 계속 사용하세요.** 두 무료 도구 모두 원본을 업로드하지 않고 로컬에서 작동합니다.\n\nSquoosh의 주요 코드는 2024년 8월에 마지막으로 변경되었고, MAZANOKE의 마지막 안정 버전은 2026년 9월에 출시되었습니다."
     },
     "cmp:tinypng:method": {
-      "h": "6c60af0bcebb",
-      "t": "TinyPNG의 무료 웹사이트, 표준 Squoosh 웹 앱, MAZANOKE 웹 앱을 제작자 문서와 공개 코드를 사용해 비교했습니다. Squoosh의 배치 옵션에는 Agent-Native의 Compress multiple images 모드가 필요합니다. MAZANOKE는 기기에서, 호스팅 페이지에서, 또는 직접 실행하는 복사본에서 브라우저로 파일을 줄입니다. Mac의 Chrome에서 버전 1.1.7인 자체 복사본을 실행했고 품질을 80%로 둔 기본 설정을 건드리지 않았습니다. 사진 5장과 작은 PNG 기호 4개(최대 256색으로 저장)를 시도했습니다. 기본 품질 80%에서 사진 5장은 8%에서 62%까지 줄었고(앱이 표시한 절감량 사용), 작은 기호 4개는 파일 크기를 직접 비교했을 때 9%에서 20%까지 커졌습니다.\n\n스크립트는 51메가픽셀 사진이 로드되는 동안 대부분의 사람이 선택하는 속도보다 빠르게 WebP를 선택했습니다. Squoosh는 처음 시도 3번 모두에서 파일이나 경고 없이 실패했고 사진이 로드된 뒤에는 매번 작동했습니다. MAZANOKE에서는 사진을 추가한 직후에 전환하면 8번 시도 중 2번에서 .webp라는 이름의 JPEG가 생성됐습니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. Gemini의 제작자인 Google은 Squoosh도 만듭니다.\n\nGoogle은 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받는 것이 아닙니다."
+      "h": "a3709ee23e9e",
+      "t": "TinyPNG의 무료 웹사이트, 표준 Squoosh 웹 앱, MAZANOKE 웹 앱을 제작사 문서와 공개 코드를 이용해 비교했습니다. Squoosh의 일괄 옵션에는 Agent-Native의 Compress multiple images 모드가 필요합니다. MAZANOKE는 호스팅 페이지든 직접 실행하는 사본이든 내 기기의 브라우저에서 파일을 줄입니다. Mac의 Chrome에서 버전 1.1.7 사본을 직접 실행하고 설정은 그대로 두면서 화질은 80%로 뒀습니다. 사진 다섯 장과 작은 PNG 기호 네 개(최대 256색으로 저장)를 시도했습니다. 기본 화질 80%에서는 사진 다섯 장이 8%에서 62% 줄었고(앱이 보여 준 절약률 사용), 작은 기호 네 개는 파일 크기를 직접 비교한 결과 9%에서 20% 커졌습니다.\n\n투명도 스크린샷에는 2026년 12월 27일 Linux에서 표준 Squoosh를 사용했습니다. 샘플 로고의 OxiPNG와 무손실 WebP 내보내기를 디코드했습니다. 두 파일 모두 모든 픽셀이 원본의 투명도와 일치했습니다.\n\n51메가픽셀 사진이 로드되는 동안 스크립트는 대부분의 사람보다 빠르게 WebP를 골랐습니다. Squoosh는 처음 세 번의 시도 모두에서 파일도 경고도 내지 않았고, 사진이 로드된 뒤에는 매번 작동했습니다. MAZANOKE에서는 사진을 추가한 직후에 전환하면 여덟 번 중 두 번에서 .webp 이름의 JPEG가 나왔습니다.\n\n이 페이지의 사용자 리뷰를 정리하는 데 Gemini 모델이 도왔습니다. 그 제작사인 Google은 Squoosh도 만듭니다.\n\nGoogle은 Google LLC의 상표입니다. 이 가이드는 Google의 승인이나 제휴를 받은 것이 아닙니다."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE가 세 작업 모두에서 가장 먼저 끝났습니다. JPEG에서는 업로드와 다운로드를 포함해 가장 오래 걸렸지만 **TinyPNG가 공간을 가장 많이 절약했습니다**. MAZANOKE는 가장 큰 JPEG를 만들었습니다. 화질 설정은 달랐습니다."
     },
     "cmp:tinypng:trial.method": {
       "h": "b9a941d815da",
@@ -669,16 +669,16 @@
       "t": "Squoosh에서 체크무늬 배경 위에 표시된 같은 저희가 만든 투명 배경의 일몰 로고입니다. 오른쪽의 무손실 WebP는 원본 46.8 kB가 아니라 18.1 kB이고, 투명도는 유지되었습니다"
     },
     "alt:tinypng:cred[1].text": {
-      "h": "50cbe44f38f1",
-      "t": "Squoosh 기본 투명도 사진: 2026년 12월 27일 Linux의 순정 Squoosh, 직접 만든 투명 로고 사용. 내보낸 OxiPNG와 WebP 파일을 디코딩한 결과 모든 픽셀에서 원본과 동일한 투명도를 확인했습니다."
+      "h": "14c0401e7ae8",
+      "t": "샘플 로고의 Squoosh 스크린샷입니다. OxiPNG와 무손실 WebP 모두 투명 배경을 유지했습니다."
     },
     "orig:tinypng:win.alt": {
       "h": "ab1e8f57c7d6",
       "t": "TinyPNG는 산 사진에서 77% 축소를 보여 주며, 2 MB에서 519 kB가 됩니다"
     },
     "cmp:tinypng:add[0].summary": {
-      "h": "e73d43096d26",
-      "t": "12월 25일에는 TinyPNG 없이 변환만 비교했습니다. WebP로는 MAZANOKE가 더 빨리 변환했고, 큰 PNG는 Squoosh의 Browser PNG가 더 빨리 끝냈습니다. 이 시간은 위 등급에 반영되지 않습니다."
+      "h": "586cb8e337de",
+      "t": "큰 사진에서는 **WebP에서 MAZANOKE가 더 빨랐습니다**. PNG에서는 Squoosh의 Browser PNG가 훨씬 빨리 끝나 모든 색상을 유지했습니다. MAZANOKE는 색상을 줄이고 훨씬 작은 파일을 만들었습니다. 이 별도 변환 테스트는 TinyPNG를 제외했고 위의 평가에는 영향을 주지 않습니다."
     },
     "cmp:tinypng:add[0].method": {
       "h": "68a7c70055dd",

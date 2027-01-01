@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const linuxSummary =
-  "**ArmorPaint was quickest at all three jobs on Linux.** TextureCraft’s desktop app, which Get doesn’t install, exported sooner.\n\nOn Linux, an earlier web build took about 47 minutes to bake the 4096 ambient occlusion map; ArmorPaint needed 2 seconds.\n\nOn a Mac, ArmorPaint opened and baked sooner; TextureCraft’s Mac app exported sooner. Get doesn’t install that Mac app.";
+  "**ArmorPaint baked maps faster than TextureCraft** on both Linux and Mac, and opened the model sooner.\n\nTextureCraft’s web edition, the one you install here, is the slow one. An earlier build took about 47 minutes to bake one 4K map on Linux. The newer one took about 35 seconds on a Mac.\n\nFor exporting, TextureCraft’s own desktop app was quickest. You’d download that from its makers.";
 const linuxMethod =
   "We timed ArmorPaint 1.1, TextureCraft’s 0.7.3 web edition and Material Maker 1.8 in three rounds each on one Linux machine on December 30, 2026: Ubuntu 24.04 with an NVIDIA L4 graphics card (16 virtual CPUs, 62 GB of memory, driver 595.112.13, 1920x1080 display), one app at a time in a fresh process, on the same self-made 65,536-triangle sculpted sphere. The web edition was what Get installed at the time, and it ran inside Agent-Native Desktop 0.2.2671. ArmorPaint was our own build from its public source at tag 26.11 with no code changes, and Material Maker was its maker’s Linux download. Neither came from Get. Files were opened in each app’s own picker, and times were read from screen recordings by a reader who didn’t see our times. Each job counts the middle of three times, with a tenth of a second without a deduction. Opening adds the app’s start (for TextureCraft, starting Desktop and opening TextureCraft in it), the wait after choosing the file and the wait until the model is drawn and ready to paint. Baking uses 64 ambient occlusion rays at 4096x4096 with no denoising or antialiasing and ends when the 8-bit PNG is saved (ray distance 3.555 world units, 3.6 in ArmorPaint). Exporting writes three 4096x4096 8-bit Unreal Engine maps, in a zip file in the web edition.";
 const linuxLimits =
@@ -85,7 +85,7 @@ export const substance3dPainterLinuxTrial: Trial = {
 };
 
 const macSummary =
-  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter** on a Mac, where Painter bakes on the processor. Painter exported the textures much sooner.\n\nThe B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.";
+  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter** on a Mac, where Painter bakes on the processor. Painter exported the textures much sooner.\n\nThe B beside Painter is for the TextureCraft Mac app. The version you install here is the slower web edition, which earned a D against the Mac app.";
 
 export const substance3dPainterPerformance = {
   summary: macSummary,
@@ -110,7 +110,7 @@ export const substance3dPainterTrial: Trial = {
   timedAs: { TextureCraft: "TextureCraft Mac app" },
   gradeNotes: {
     "TextureCraft Mac app":
-      "This grade is for TextureCraft’s Mac app. Get installs the slower web edition, which earned a D for speed against the Mac app.",
+      "This grade is for TextureCraft’s Mac app. The version you install here is the slower web edition, which earned a D for speed against the Mac app.",
   },
   metric: "Substance 3D Painter and TextureCraft on a Mac",
   scope: substance3dPainterPerformance.scope,
@@ -155,7 +155,7 @@ export const substance3dPainterTrial: Trial = {
 };
 
 const webSummary =
-  "**The TextureCraft web version Get installs was slower than the maker’s Mac app at all three jobs.** Baking took about 1.5 times as long, creating a project 11 times as long and exporting 8 times as long. An earlier web build took about 29 times as long to bake. Painter wasn’t in this comparison.";
+  "**Expect to wait longer in the web version of TextureCraft you install here** than in the maker’s Mac app. Exporting took about 27 seconds instead of 3, and creating a project took about 5 seconds instead of half a second. Baking was closer, at about 35 seconds instead of 23. We didn’t time Painter in this comparison.";
 
 export const textureWebTrial: Trial = {
   graded: true,

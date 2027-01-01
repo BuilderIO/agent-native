@@ -513,8 +513,8 @@
       "t": "Excel permite elegir el área, la orientación y la escala. Para imprimir en Univer Sheets hace falta un plan de pago."
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel abre archivos CSV en columnas editables. No encontramos ningún comando de menú para abrir un CSV en la versión de Univer Sheets de Agent-Native. En una versión que compilamos localmente a partir del código de la versión 1.6.3 de Agent-Native, la hoja no cambió al arrastrar y soltar nuestro archivo CSV sobre ella."
+      "h": "f77397061d0b",
+      "t": "Excel abre archivos CSV en columnas editables. No encontramos ninguna forma de abrir uno en la versión de Univer Sheets de Agent-Native. Soltar el archivo sobre la hoja no hizo nada."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

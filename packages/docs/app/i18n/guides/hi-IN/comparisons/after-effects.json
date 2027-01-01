@@ -261,8 +261,8 @@
       "t": "**After Effects expressions को फिर से लिखना पड़ता है।** HyperFrames गति को नियंत्रित करने के लिए JavaScript इस्तेमाल करता है।"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "0bf256b2002b",
-      "t": "**MP4 पाने के लिए आपको command line इस्तेमाल करनी पड़ सकती है।** Mac एडिटर को Chrome खोजने या डाउनलोड करने में दिक्कत हो सकती है।"
+      "h": "99a294932b4f",
+      "t": "**MP4 पाने के लिए आपको command line इस्तेमाल करनी पड़ सकती है।** यहाँ से install होने वाले editor में Mac पर export fail हुआ, क्योंकि वह Chrome ढूँढ या download नहीं कर पाया। Command line से export हो गया।"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",

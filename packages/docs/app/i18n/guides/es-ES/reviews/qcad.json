@@ -261,8 +261,8 @@
       "t": "¿Se puede confiar en un PDF para un dibujo a escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "39a73880ea33",
-      "t": "**Comprueba los márgenes a la escala elegida.** Un plano grande puede salirse de la hoja. En el PDF a 1:50, la medida de un tramo de 13,6 m se desvió como máximo 0,1 mm. Vuelve a medir en papel."
+      "h": "0243069ec83e",
+      "t": "**Comprueba los márgenes a la escala elegida.** Un plano grande puede salirse de la hoja. La escala era correcta en nuestro PDF. Vuelve a medir en papel."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

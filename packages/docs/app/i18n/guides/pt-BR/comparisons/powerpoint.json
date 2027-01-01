@@ -729,8 +729,8 @@
       "t": "O Open Slide pode fazer um arquivo do PowerPoint para minha equipe?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "a94129485e91",
-      "t": "**Sua equipe pode editar texto e formas.** No PowerPoint para Mac, nosso deck exportado manteve as notas do apresentador, mas a tabela se dividiu em caixas editáveis e o gráfico virou uma imagem.\n\n**Verifique suas animações antes de compartilhar.** Na nossa verificação, um fade-in funcionou dentro do Open Slide, mas o PPTX exportado não trouxe temporização de animação para ele."
+      "h": "8c2044581676",
+      "t": "**Sua equipe pode editar texto e formas.** No PowerPoint para Mac, nosso deck exportado manteve as notas do apresentador, mas a tabela se dividiu em caixas editáveis e o gráfico virou uma imagem.\n\n**Confira suas animações antes de compartilhar.** Um fade funcionou dentro do Open Slide, mas faltou no arquivo do PowerPoint que exportamos."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",

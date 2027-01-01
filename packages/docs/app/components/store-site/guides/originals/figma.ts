@@ -46,7 +46,7 @@ export const figma: OriginalGuide = {
       href: "https://penpot.app/",
       fit: "for teams that want an open-source design server, shared libraries and clickable prototypes",
       compared:
-        "Penpot doesn’t open .fig files natively: convert inside Figma with the Penpot Exporter plugin, which keeps editable text, auto layout and components but drops prototype links. Exports .penpot, SVG and PDF rather than saving .fig back to Figma.",
+        "Penpot can’t open .fig files directly or save them back to Figma. Use the Penpot Exporter plugin inside Figma to keep editable text, auto layout and components. You’ll lose prototype links. Penpot exports .penpot, SVG and PDF files.",
       source: [
         "Penpot Exporter plugin limitations",
         "https://github.com/penpot/penpot-exporter-figma-plugin#limitations",
