@@ -1,5 +1,19 @@
 # an-mod
 
+## 0.2.12
+
+### Patch Changes
+
+- 494d504: Add Foyer for T3 Code, with a customizable home screen, a canvas for agent threads and live file activity. Install Foyer Fleet or Live Activity separately to keep the standard home screen.
+- Release all public npm packages with a patch version bump.
+- b351bfb: Update the bundled PhotoCraft Turbo mod to speed up transforms, filters, brush strokes, compositing and exports. Keep the previous patch available for upgrades and removal.
+- c9e3714: Update the bundled PhotoCraft Turbo listing to cover layered PSD import, compositing, PNG export and bicubic resizing.
+- Updated dependencies [494d504]
+- Updated dependencies
+- Updated dependencies [b351bfb]
+- Updated dependencies [c9e3714]
+  - @agent-native/mod@0.2.12
+
 ## 0.2.11
 
 ### Patch Changes
