@@ -4657,12 +4657,10 @@ const messages = {
       "我們在自建的本機測試頁面中只測試了 tldraw 和 Excalidraw，每張座位圖有 3,240 個座位。AFFiNE 未納入這次測試。",
     drawioTimed:
       "draw.io 獲得 B 級，距 A 級只差一點。它得到 89.9 分，A 級從 90 分起。每次排除一輪，分數介於 89.79 到 90.15 之間。也就是說，它正好落在 B 級和 A 級的分界線上。我們用 8 張各有 3,240 個座位的座位圖，將 draw.io 與 Excalidraw 比較，為 draw.io 評分。兩款編輯器都在本機離線執行。Lucidchart 未參與這次測試。Excalidraw 的 A 級評分來自另一次與 tldraw 的比較測試。",
-    noteAudioMacs:
-      "Audition、Audacity 和 SoundCraft 分別在同一型號的不同 Mac 上計時，因此它們的速度評等可能會變更。",
+    noteAudioCheck:
+      "Audacity 的 A 評等並不確定。這裡的評等來自同一型號的不同 Mac。12 月 31 日在同一台 Mac 上對三款應用程式做的複核中，Audacity 得到 B（89.0，這裡是 92.8）。複核的全部五輪期間，一項無關的文字辨識工作一直在執行，平均佔用約一個處理器核心，影響不明。已發布的評等維持不變。",
     noteHalfSizeRecordings:
       "Final Cut Pro、Kdenlive、FilmCraft 和 Shotcut 的錄影以一半尺寸儲存，可能漏掉了開啟和跳轉結束時的細微變化，因此它們的速度評等可能會變更。",
-    noteDictationRecheck:
-      "我們尚未完成對 Handy、Hex 和 OpenWhispr 計時錄影的複查，因此它們的速度評等可能會變更。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
   },

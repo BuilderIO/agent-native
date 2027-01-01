@@ -6,7 +6,6 @@ export const dictationTrial: Trial = {
   summary,
   fullGroup: true,
   apart: true,
-  retiming: "dictation",
   platform: "mac",
   metric: "Time from stopping dictation to seeing the text",
   scope: "Three recordings, three rounds each · Mac · December 27, 2026",

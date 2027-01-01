@@ -729,18 +729,13 @@ export function fileNotes(products: ProductGrades[]) {
 export const retimings = {
   audio: {
     apps: ["Adobe Audition", "Audacity", "SoundCraft"],
-    textKey: "speed.noteAudioMacs",
-    note: "Audition, Audacity and SoundCraft each ran on a separate Mac of the same model, so their speed grades may change.",
+    textKey: "speed.noteAudioCheck",
+    note: "Audacity’s A is uncertain. These grades come from separate Macs of the same model. A December 31 check of all three apps on one Mac put Audacity at B (89.0, against 92.8 here). An unrelated text recognition job ran through all five rounds of that check, averaging about one processor core, with an unknown effect. The published grades are unchanged.",
   },
   halfSize: {
     apps: ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"],
     textKey: "speed.noteHalfSizeRecordings",
     note: "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
-  },
-  dictation: {
-    apps: ["Handy", "Hex", "OpenWhispr"],
-    textKey: "speed.noteDictationRecheck",
-    note: "We haven’t finished a second check of the Handy, Hex and OpenWhispr timing recordings, so their speed grades may change.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;
