@@ -149,8 +149,8 @@
       "t": "GridCraft 網頁版中的樞紐分析表，顯示四個地區的虛構銷售資料。將 Month 從 Rows 移到 Columns，長清單就會變成每個月份各佔一欄的小表格，接著再把 Month 移回原處。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft 可能在沒有警告的情況下給出錯誤總額。** 我們在以 Sheets 下載檔為範本的工作簿上自動編輯後看到了這種情況。"
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft 可能在沒有警告的情況下給出錯誤總額。**我們在以 Sheets 下載檔為範本的工作簿上看到了這種情況。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**下載檔即使在數字變更後，仍可能顯示舊總額。**"
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "兩者的檔案評等皆非針對 Google 試算表下載檔進行測試：GridCraft 的評等涵蓋開啟 10 份已發布的 Excel 活頁簿（通過 8 份），而 Calc 則涵蓋 20 份 Excel 活頁簿（通過 7 份）。"
+      "h": "30cd61660da0",
+      "t": "兩者的檔案評等都不涵蓋從 Google 下載的試算表。兩者都來自 Excel 活頁簿。"
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets：凍結選取範圍指令"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "GridCraft 的速度評級來自我們與 Excel 的對比測試。它涵蓋在 GridCraft 網頁版中的開啟、貼上與儲存，不包含重新計算、篩選、排序和 PivotTable。下方的 GridCraft 時間來自另一項測試，不會改變該評級。"
+      "h": "473ec8bf757b",
+      "t": "GridCraft 的速度評等是與 Excel 對比，不是與 Google 試算表對比。它涵蓋 GridCraft 網頁版中的開啟、貼上與儲存，不包含重新計算、篩選、排序和 PivotTable。下方的 GridCraft 時間來自另一項測試，不會改變該評等。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

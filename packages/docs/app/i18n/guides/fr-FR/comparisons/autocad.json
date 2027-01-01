@@ -149,8 +149,8 @@
       "t": "**Affichez un plan à l’échelle.** Le guide de CADCraft décrit comment définir l’échelle d’une vue sur une feuille. Vous pouvez garder le dessin lui-même à taille réelle."
     },
     "alt:autocad:app:cadcraft.rev.good[1]": {
-      "h": "3b0dbc504866",
-      "t": "**Remplissez un panneau sans recouvrir les trous.** Le motif sur notre panneau s'est imprimé en noir et est resté modifiable dans le DXF enregistré."
+      "h": "0144e84dd558",
+      "t": "**Remplissez un panneau sans recouvrir les trous.** Les hachures peuvent s’imprimer en noir et rester modifiables dans le DXF."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
       "h": "59c179a0cf89",
@@ -245,8 +245,8 @@
       "t": "**Utilisez DXF pour travailler avec des calques individuels.** Notre plan de maison a conservé son calque de vitrage séparé."
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "3c5779aa4e98",
-      "t": "**Aucun de nos cinq DWG ne s’est ouvert** dans l’importateur de base de LibreCAD, y compris les deux anciens dessins R14."
+      "h": "01fb4fa9540c",
+      "t": "**Même les anciens DWG peuvent refuser de s’ouvrir.** Demandez une copie DXF."
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,16 +269,16 @@
       "t": "**Utilisez DXF pour travailler avec des calques individuels.** Notre plan de maison a conservé son calque de vitrage séparé."
     },
     "alt:autocad:app:librecad.rev.good[1]": {
-      "h": "7fa4d48558c2",
-      "t": "**Modifiez un symbole une fois pour mettre à jour chaque copie.** Les trois copies de notre symbole de plante ont conservé le nouvel anneau dans le dessin enregistré."
+      "h": "1e1b50d5ba3e",
+      "t": "**Modifiez un symbole une fois pour mettre à jour chaque copie.** Insérez les copies depuis la liste des blocs pour qu’elles partagent le même bloc."
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "3c5779aa4e98",
-      "t": "**Aucun de nos cinq DWG ne s’est ouvert** dans l’importateur de base de LibreCAD, y compris les deux anciens dessins R14."
+      "h": "01fb4fa9540c",
+      "t": "**Même les anciens DWG peuvent refuser de s’ouvrir.** Demandez une copie DXF."
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan au sol, mais a remplacé les feuilles par une mise en page vide."
+      "h": "f6f519da57ea",
+      "t": "**Le plan peut rester alors que les feuilles disparaissent.** Deux feuilles nommées ont été remplacées par une présentation vide."
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -345,8 +345,8 @@
       "t": "Puis-je imprimer à l’échelle depuis LibreCAD ?"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "2aa71e98ba18",
-      "t": "**Oui, vers un PDF.** Avec les unités de dessin correctement réglées, notre PDF au 1:50 était exact au millimètre près.\n\nNous n’avons pas mesuré d’impression papier."
+      "h": "fe8c57fd6283",
+      "t": "**Oui, vers un PDF.** Dans notre PDF au 1:50, la longueur du segment de 13,5 m était exacte au millimètre près. Vérifiez à nouveau l’échelle sur papier."
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -409,8 +409,8 @@
       "t": "**L’import DWG disparaît à la fin de l’essai Professional.** Aucun de nos trois dessins R14 ne s’est ouvert dans Community."
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "eaecbc9dd664",
-      "t": "**Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan.** Les fenêtres de feuille et les dessins liés requièrent QCAD Professional."
+      "h": "28922cbeba84",
+      "t": "**Les images des feuilles peuvent disparaître** à l’enregistrement du DXF. Les fenêtres de feuille et les dessins liés requièrent QCAD Professional."
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -497,8 +497,8 @@
       "t": "**Un DXF modifié peut sembler correct et perdre quand même des données.** Aucune des trois applications gratuites n’a ramené tous les détails du dessin intacts sur l’ensemble de nos fichiers."
     },
     "alt:autocad:compat.table.caption": {
-      "h": "340ba39e68b0",
-      "t": "Les trois applications ont commencé avec les mêmes 20 dessins publics. Un dessin peut avoir le bon aspect dans AutoCAD même lorsque ses unités ou ses calques ont changé."
+      "h": "36259b6eaf2c",
+      "t": "Un type de ligne inutilisé compte comme modification au même titre qu’une feuille manquante. Vérifiez le dessin dans AutoCAD avant l’envoi."
     },
     "alt:autocad:compat.table.col[0]": {
       "h": "bb90152769d2",
@@ -517,36 +517,36 @@
       "t": "Application de bureau documentée ; l’édition web a besoin de DXF"
     },
     "alt:autocad:compat.table.row[0].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 dessins sur 20 ouverts"
+      "h": "737a9ac7b84c",
+      "t": "Tous les DXF ouverts"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** CADCraft a raccourci deux lignes sous les notes de forage dans un dessin et a ajouté un calque vide à 17 copies sur 18."
+      "h": "6b21f731f226",
+      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** Un calque vide est apparu dans la plupart des copies. Sur un dessin, deux traits sous les indications de perçage étaient plus courts."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Aucun de nos DWG ne s’est ouvert sur Linux"
     },
     "alt:autocad:compat.table.row[1].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 dessins sur 20 ouverts"
+      "h": "737a9ac7b84c",
+      "t": "Tous les DXF ouverts"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Trois dessins qui semblaient corrects ont changé d’unités**, et quatre copies ont perdu leurs onglets de page. Les 18 copies ont toutes gagné des types de ligne inutilisés, et AutoCAD n’a pas pu en ouvrir une."
+      "h": "1dcde4f2ca6e",
+      "t": "**Les unités peuvent changer et des onglets de présentation disparaître.** AutoCAD n’a pas pu ouvrir une copie."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Aucun de nos DWG ne s’est ouvert sur Linux"
     },
     "alt:autocad:compat.table.row[2].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 dessins sur 20 ouverts"
+      "h": "737a9ac7b84c",
+      "t": "Tous les DXF ouverts"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "69c36fc64170",
-      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** QCAD a ajouté un onglet de page vide à 14 copies sur 18 et des types de ligne inutilisés à 17."
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** Même les dessins d’apparence correcte ont gagné un onglet vide et des types de ligne inutilisés."
     },
     "orig:autocad:win.alt": {
       "h": "8c287fe57078",
@@ -593,8 +593,8 @@
       "t": "Avec une nouvelle mesure, la pièce tient-elle toujours ?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "0241eeea2a4a",
-      "t": "**La cote s’est mise à jour, mais la pièce a changé de forme.** Notre premier étirement dans LibreCAD a laissé l’ancienne mesure en place.\n\nQuand nous avons inclus les points de cote, la mesure est passée de 37 à 47, mais les bords verticaux ont commencé à pencher."
+      "h": "a6baf1cfad9b",
+      "t": "**Vérifiez la forme en plus de la cote.** Dans LibreCAD, l’étirement peut laisser l’ancienne cote. Même si vous incluez ses points et que la valeur change, les bords droits peuvent s’incliner."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -613,8 +613,8 @@
       "t": "**Gardez AutoCAD si vos clients attendent des DWG modifiables**, si vous modélisez en 3D ou si vous gérez des feuilles sur plusieurs dessins. Même un DXF qui semble correct peut revenir avec des unités changées, des calques supplémentaires ou des onglets de page manquants.\n\nEssayez CADCraft pour des plans 2D personnels qui n’ont pas besoin de revenir dans AutoCAD. Les fichiers DXF sont la voie d’entrée depuis un navigateur. Les modifications non enregistrées reviennent après la fermeture d’un onglet ou un plantage, mais vous enregistrez le DXF vous-même.\n\nEssayez LibreCAD pour le travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou si vous avez besoin d’un PDF à l’échelle. Une mise en page vide a remplacé les deux feuilles nommées dans notre plan.\n\nEssayez QCAD Community pour le dessin au clavier si votre équipe accepte DXF 2000. Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan."
     },
     "cmp:autocad:method": {
-      "h": "48907c18778f",
-      "t": "En complément de la documentation d’Autodesk, nous avons testé AutoCAD 2027 pour Mac surtout avec des scripts qui vérifiaient les données du dessin. Après modification et réouverture d’un DWG, nous avons comparé le nombre d’objets sans vérifier chaque objet individuellement. Nous avons utilisé CADCraft web 0.21.0 pour remplir le panneau arrière Jubilee de Joshua Vasquez (CC BY 4.0), imprimer un PDF monochrome avec le hachurage cyan en noir sur une page A4 et modifier le hachurage après réouverture du DXF. Nous avons aussi essayé de joindre un DWG et un DXF comme références. Nous avons utilisé les sources web 0.21.0 pour DWG, hachurages, styles de trace, modélisation 3D, mises en page de feuilles et DXF. Sur un Mac avec Agent-Native Desktop 0.2.2508, nous avons installé CADCraft via Get, créé un tableau à deux colonnes et choisi un fichier CSV dans le sélecteur de fichiers Mac. Nous avons aussi lu la documentation bureau 0.22.1 pour DWG, liens CSV et dessins liés. Les autres lignes utilisent des sources 0.22.1.\n\nNous avons testé LibreCAD 2.2.1.6 et QCAD Community 27.1.0.0 dans leurs fenêtres sous Linux. Nous avons construit l'édition gratuite de QCAD depuis le source, avec de petites modifications de code pour la compatibilité Linux et Qt.\n\nPour nos contrôles de fonctionnalités sous Linux, nous avons essayé chaque DWG au moins deux fois. LibreCAD n'a pu ouvrir aucun des cinq DWG, dont deux dessins R14. QCAD Community n'a pu ouvrir aucun des trois fichiers R14 essayés. Nous avons vérifié les DXF enregistrés dans chaque application et utilisé des scripts pour inspecter le contenu des feuilles. Nous y avons aussi essayé les accrochages, les calques, les blocs, les hachurages, les notes formatées, les PDF noir et blanc et les copies circulaires.\n\nLibreCAD a listé le calque de vitrage dans un plan de maison à trois chambres. L'anneau ajouté à un symbole de plante est apparu dans les trois copies après réouverture. Les autres détails de fonctionnalités proviennent de la documentation des éditeurs et du code source public.\n\nChaque fonctionnalité compte à égalité, avec un demi-crédit pour une prise en charge partielle. Pour LibreCAD et QCAD Community, nous avons marqué une fonctionnalité manquante lorsque nous ne l'avons trouvée ni dans la documentation de l'éditeur ni dans le code source public de la version testée. Les outils qui nécessitent QCAD Professional ne rapportent aucun point pour Community.\n\nPour la compatibilité, nous avons utilisé le même ensemble de 20 dessins pour CADCraft web 0.21.0, QCAD Community et LibreCAD. Les 20 dessins sont des fichiers publics montrant des pièces de machine, des panneaux et des composants de bâtiment, publiés par sept entreprises et projets de matériel ouvert. La plupart montrent une seule pièce, et huit comptent moins de 20 formes. Ils ne montrent pas comment une application gère un jeu complet de feuilles de construction. Un dessin devait sembler correct dans l'application testée, puis à nouveau dans AutoCAD. Nous n'avons compté que les copies ayant conservé notre modification sans aucun autre changement. Les entrées inutilisées qu'une application ajoute ou supprime, comme un calque vide ou un type de ligne superflu, comptent comme un changement. LibreCAD a ajouté des types de ligne inutilisés aux 18 copies qu'il a enregistrées et n'a pas pu ouvrir les deux DWG, aucune des 20 n'a donc réussi. Dans 12, le dessin lui-même semblait correct dans les deux applications. LibreCAD a aussi changé les unités dans trois de ces 12 et perdu des onglets de pages dans quatre des 18 copies. Notre première vue de deux autres ne montrait qu'un coin, nous n'avons donc pas pu juger de leur aspect. QCAD Community n'a pas pu ouvrir les deux DWG non plus, et aucune des 20 n'a réussi. Dans 12, le dessin lui-même semblait correct dans les deux applications. QCAD Community a ajouté un onglet de page vide à 14 copies, dont ces 12, et des types de ligne inutilisés à 17 des 18 copies enregistrées. CADCraft a ajouté un calque vide à 17 copies. Dans une autre, deux lignes sous les notes de perçage ont été raccourcies. Il n'a pas pu ouvrir les deux DWG, et aucune des 20 n'a réussi. Dans 14, le dessin lui-même semblait correct dans les deux applications. AutoCAD n'a pas pu ouvrir une des copies de chacune de ces trois applications. AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nLes rapports de bugs ne comptent pas dans les avis des utilisateurs. Dernière mise à jour décembre 2026."
+      "h": "fa146eb3825a",
+      "t": "En complément de la documentation d’Autodesk, nous avons testé AutoCAD 2027 pour Mac surtout avec des scripts qui vérifiaient les données du dessin. Après modification et réouverture d’un DWG, nous avons comparé le nombre d’objets sans vérifier chaque objet individuellement. Nous avons utilisé CADCraft web 0.21.0 pour remplir le panneau arrière Jubilee de Joshua Vasquez (CC BY 4.0), imprimer un PDF monochrome avec le hachurage cyan en noir sur une page A4 et modifier le hachurage après réouverture du DXF. Nous avons aussi essayé de joindre un DWG et un DXF comme références. Nous avons utilisé les sources web 0.21.0 pour DWG, hachurages, styles de trace, modélisation 3D, mises en page de feuilles et DXF. Sur un Mac avec Agent-Native Desktop 0.2.2508, nous avons installé CADCraft via Get, créé un tableau à deux colonnes et choisi un fichier CSV dans le sélecteur de fichiers Mac. Nous avons aussi lu la documentation bureau 0.22.1 pour DWG, liens CSV et dessins liés. Les autres lignes utilisent des sources 0.22.1.\n\nNous avons testé LibreCAD 2.2.1.6 et QCAD Community 27.1.0.0 dans leurs fenêtres sous Linux. Nous avons construit l'édition gratuite de QCAD depuis le source, avec de petites modifications de code pour la compatibilité Linux et Qt.\n\nPour nos contrôles de fonctionnalités sous Linux, nous avons essayé chaque DWG au moins deux fois. LibreCAD n'a pu ouvrir aucun des cinq DWG, dont deux dessins R14. QCAD Community n'a pu ouvrir aucun des trois fichiers R14 essayés. Nous avons vérifié les DXF enregistrés dans chaque application et utilisé des scripts pour inspecter le contenu des feuilles. Nous y avons aussi essayé les accrochages, les calques, les blocs, les hachurages, les notes formatées, les PDF noir et blanc et les copies circulaires.\n\nLibreCAD a listé le calque de vitrage dans un plan de maison à trois chambres. L'anneau ajouté à un symbole de plante est apparu dans les trois copies après réouverture. Les autres détails de fonctionnalités proviennent de la documentation des éditeurs et du code source public.\n\nChaque fonctionnalité compte à égalité, avec un demi-crédit pour une prise en charge partielle. Pour LibreCAD et QCAD Community, nous avons marqué une fonctionnalité manquante lorsque nous ne l'avons trouvée ni dans la documentation de l'éditeur ni dans le code source public de la version testée. Les outils qui nécessitent QCAD Professional ne rapportent aucun point pour Community.\n\nPour la compatibilité, nous avons utilisé le même ensemble de 20 dessins pour CADCraft web 0.21.0, QCAD Community et LibreCAD. Les 20 dessins sont des fichiers publics montrant des pièces de machine, des panneaux et des composants de bâtiment, publiés par sept entreprises et projets de matériel ouvert. La plupart montrent une seule pièce, et huit comptent moins de 20 formes. Ils ne montrent pas comment une application gère un jeu complet de feuilles de construction. Un dessin devait sembler correct dans l'application testée, puis à nouveau dans AutoCAD. Nous n'avons compté que les copies ayant conservé notre modification sans aucun autre changement. Les entrées inutilisées qu'une application ajoute ou supprime, comme un calque vide ou un type de ligne superflu, comptent comme un changement. LibreCAD a ajouté des types de ligne inutilisés aux 18 copies qu'il a enregistrées et n'a pas pu ouvrir les deux DWG, aucune des 20 n'a donc réussi. Dans 12, le dessin lui-même semblait correct dans les deux applications. LibreCAD a aussi changé les unités dans trois de ces 12 et perdu des onglets de pages dans quatre des 18 copies. Notre première vue de deux autres ne montrait qu'un coin, nous n'avons donc pas pu juger de leur aspect. QCAD Community n'a pas pu ouvrir les deux DWG non plus, et aucune des 20 n'a réussi. Dans 12, le dessin lui-même semblait correct dans les deux applications. QCAD Community a ajouté un onglet de page vide à 14 copies, dont ces 12, et des types de ligne inutilisés à 17 des 18 copies enregistrées. CADCraft a ajouté un calque vide à 17 copies. Dans une autre, deux lignes sous les notes de perçage ont été raccourcies. Il n'a pas pu ouvrir les deux DWG, et aucune des 20 n'a réussi. Dans 14, le dessin lui-même semblait correct dans les deux applications. AutoCAD n'a pas pu ouvrir une des copies de chacune de ces trois applications. AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nLes rapports de bugs ne comptent pas dans les avis des utilisateurs. Dernière mise à jour décembre 2026.\n\nDans LibreCAD, le premier étirement a laissé l’ancienne cote. Avec les points de cote sélectionnés, elle est passée de 37 à 47. Au 1:50, les 13,5 m mesuraient 270,065 mm dans le PDF au lieu des 270 mm attendus. Nous n’avons pas mesuré de tirage papier."
     },
     "cmp:autocad:row:dwg-files.note": {
       "h": "89f3a5191ad4",
@@ -657,8 +657,8 @@
       "t": "L’éditeur de texte de CADCraft n’affiche pas le placement final des tabulations, retraits et colonnes pendant la saisie. LibreCAD et QCAD Community peuvent changer les polices et l’interligne, mais aucun éditeur n’a de contrôles pour tabulations, retraits ou colonnes."
     },
     "cmp:autocad:row:dxf-files.note": {
-      "h": "4413c53603bd",
-      "t": "Nous avons rouvert le DXF enregistré dans CADCraft, sélectionné la hachure et réglé son échelle sur 3. La documentation de CADCraft indique que l’enregistrement au format DXF est pris en charge de 2000 à 2018. L’application ne peut pas enregistrer au format R12, et les lignes distinctes qui relient plusieurs flèches à une même note peuvent fusionner. Sous Linux, LibreCAD a enregistré une copie au format DXF 2007. QCAD Community a ouvert certains dessins DXF 2018, mais ne proposait que le format DXF 2000 (R15) à l’enregistrement. Les deux applications Linux ont perdu du contenu sur les feuilles papier."
+      "h": "db4d598134d6",
+      "t": "La documentation de CADCraft indique que l’enregistrement au format DXF est pris en charge de 2000 à 2018. L’application ne peut pas enregistrer au format R12, et les lignes distinctes qui relient plusieurs flèches à une même note peuvent fusionner. Sous Linux, LibreCAD a enregistré une copie au format DXF 2007. QCAD Community a ouvert certains dessins DXF 2018, mais ne proposait que le format DXF 2000 (R15) à l’enregistrement. Les deux applications Linux ont perdu du contenu sur les feuilles papier."
     },
     "cmp:autocad:row:plot-styles.note": {
       "h": "f85c44805fe2",
@@ -685,8 +685,8 @@
       "t": "CADCraft manque de l’outil Trace d’AutoCAD pour annoter un dessin sans changer l’original. LibreCAD et QCAD Community en manquent aussi. Annoter sur un calque séparé change toujours le dessin."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "8dc288e55588",
-      "t": "Après actualisation du lien, le tableau de notre dessin AutoCAD affichait les nouvelles valeurs Excel. Dans CADCraft, sélectionnez la bordure du tableau et choisissez Insert → Data Link. La sélection d’un CSV a rempli notre tableau de noms et de villes. Nous n’avons pas vérifié si des modifications ultérieures du fichier étaient répercutées. Vous ne pouvez pas lier une plage Excel ni répercuter les modifications dans le fichier source. LibreCAD peut importer des points depuis un fichier texte et QCAD Community peut dessiner à partir d’un CSV. Nous n’avons trouvé aucun moyen de garder un tableau lié au fichier dans l’une ou l’autre application."
+      "h": "cc3045ccbe0b",
+      "t": "Après actualisation du lien, le tableau de notre dessin AutoCAD affichait les nouvelles valeurs Excel. Dans CADCraft, sélectionnez la bordure du tableau et choisissez Insert → Data Link. Sélectionnez un CSV pour remplir le tableau. Nous n’avons pas vérifié si des modifications ultérieures du fichier étaient répercutées. Vous ne pouvez pas lier une plage Excel ni répercuter les modifications dans le fichier source. LibreCAD peut importer des points depuis un fichier texte et QCAD Community peut dessiner à partir d’un CSV. Nous n’avons trouvé aucun moyen de garder un tableau lié au fichier dans l’une ou l’autre application."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

@@ -9,8 +9,8 @@
       "t": "2026年12月レビュー · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "c7115694f7b2",
-      "t": "Lightroomから撮影データを移すには、RAWファイルを開くだけでは足りません。クライアントに渡すには、**色味をそろえ、元のサイズで書き出すこと**も必要です。"
+      "h": "cd37129df6e6",
+      "t": "LightCraftはLightroomによく似ていて、無料です。撮影の途中で切り替えて、クライアントにフルサイズのJPEGで**同じ見た目**を届けられるでしょうか？"
     },
     "rev:lightcraft:choice": {
       "h": "6ee90657584b",
@@ -29,12 +29,12 @@
       "t": "両アプリとも、**フィルムストリップは写真の下にあり、スライダーは右側にあります**。Mac アプリは依然として alpha で、クラウドバックアップはありません。"
     },
     "rev:lightcraft:result": {
-      "h": "62ba512381bd",
-      "t": "再起動後もスター評価はエクスポートした JPEG に残ることがあります（当社では残りました）。"
+      "h": "6b96094091d9",
+      "t": "JPEGとして送る候補はスターで印を付けます。メタデータを「すべて」に設定したMacからの書き出しでは、再起動後もスター評価が保持されていました。"
     },
     "rev:lightcraft:snag": {
-      "h": "8d114d55e9bf",
-      "t": "ピックフラグはエクスポートした JPEG に引き継がれないことがあります（当社では引き継がれませんでした）。候補を送る場合はスターを使用してください。"
+      "h": "a0f14b1e0b8a",
+      "t": "Pickフラグは当てにしないでください。書き出したJPEGでは見つかりませんでした。"
     },
     "rev:lightcraft:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**スマートフォンでの編集、クラウド同期、共有ウェブアルバムが必要ならLightroomを選びましょう。** LightCraftでは1台のパソコンで撮影データを管理するため、共有には別の方法が必要です。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "4a1bcf00eac1",
-      "t": "**alpha の制限や RAW の色の違いを受け入れられるなら、単一コンピューターでの編集にはLightCraftが合います。**\n\n携帯電話で編集したり、Web アルバムを共有したり、過去の仕上げ編集を何年も同じ見た目に保つ必要がある場合は、Lightroom をお使いください。"
+      "h": "198f3450db61",
+      "t": "1台のコンピューターで編集し、自分でバックアップを用意しているなら**LightCraft**を試してください。まだアルファ版なので、新しい撮影から始めて、決める前にRAWの色を確認してください。\n\n携帯電話で編集する場合、Webアルバムを共有する場合、または何年も前の完成した編集を同じ見た目に保つ必要がある場合は、Lightroomをお使いください。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft のレイアウトは Lightroom によく似ています。Lightroomと同じ設定でも色が異なる場合があります。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "3061773df65a",
-      "t": "**LightCraft** は、RAW 写真を編集するための使い慣れた Lightroom の操作性を提供します。Lightroomと同じ設定でも色が異なる場合があります。"
+      "h": "a9cc50329c5c",
+      "t": "まず新しい撮影で**LightCraft**を試してください。クライアントがすでにLightroomで色を承認している場合、それに合わせるために編集をやり直す必要があるかもしれません。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,16 +73,16 @@
       "t": "**オリジナル写真はそのまま残ります。** デスクトップアプリは編集内容をパソコンに別ファイルとして保存します。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "c8a36c86d394",
-      "t": "**Lightroom Classicのカタログを読み込むにはMac版を使ってください。** ここでインストールするバージョンでは読み込めず、Mac版でもスマートコレクションは通常のアルバムになります。"
+      "h": "2c31428ebf6d",
+      "t": "**カタログの読み込みには単独アプリが必要です。**LightCraftのガイドによると、Macアプリはスマートコレクションを通常のアルバムに変換します。ここでインストールするバージョンでは、Lightroom Classicのカタログを読み込めません。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
       "t": "**RAW の色は Lightroom と一致しないことがあります。** LightCraft は多くのカメラについて、埋め込み JPEG から色を推定します。そのため、スライダーを合わせても違う写真になることがあります。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "a4ea315b07ea",
-      "t": "**自動マスクは背景にはみ出したり、被写体を取りこぼしたりすることがあります。** Sky と Subject は AI モデルなしの単純な規則に従います (私たちの場合、Sky マスクに山が入り込み、Subject では中央のぼんやりした部分が選ばれました)。"
+      "h": "fed009f7c371",
+      "t": "照明を変更する前に**自動マスクを確認**してください。Webアプリでは、Skyは山の一部を選択し、Subjectは被写体を見逃しました。どちらのボタンも、AIモデルなしの単純なルールを使っていました。"
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "a2e26dd2b2e5",
@@ -117,8 +117,8 @@
       "t": "LightCraft の写真グリッドに、キンギョソウ、マッターホルン、海岸の灯台が表示されています。マッターホルンを開くと、下に小さな写真が並び、写真が大きく表示されます。その後、グリッドに戻ります。"
     },
     "rev:lightcraft:perf": {
-      "h": "2531692edb95",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。**RawTherapeeはさらに時間がかかり、LightCraftが最も遅い結果でした。\n\n新しいフォルダを開く処理はRawTherapeeがほぼ瞬時に感じられ、darktableも1秒未満で終わります。バッチの明るさ調整が最も速いのもdarktableです。"
+      "h": "be9a936e3c7a",
+      "t": "締め切りが迫っている場合は**Lightroom Classic**を選ぶでしょう。JPEGの書き出しはdarktableの約半分の時間で終わりました。RawTherapeeはさらに時間がかかりました。LightCraftのAgent-Native Web版では、Classicが数秒で終える作業に数分かかりました。\n\nRawTherapeeは新しい写真を最初に表示しました。フォルダを開くだけでよかったからです。Lightroom Classicとdarktableは写真をライブラリにも追加しました。4つのうち、一括で明るくするのが最も速かったのはdarktableでした。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -165,8 +165,8 @@
       "t": "用意するもの"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "15dad8addf0e",
-      "t": "**LightCraftはメモリ16 GBのMacで61 MPのSony RAW写真をフルサイズでエクスポートしました。**"
+      "h": "4d292401c940",
+      "t": "**フルサイズで書き出しても見た目が異なる場合があります。**最も大きなSony RAW写真はフルサイズで出力されましたが、色がLightroomの結果と一致しない可能性があるため、両方を確認してください。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,24 +181,24 @@
       "t": "61 MP · 原寸"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "55efcceaa0ed",
-      "t": "JPEGを開き直すと9504 × 6336ピクセルでした。"
+      "h": "c25e105cf797",
+      "t": "JPEGはSony RAW写真のフル解像度を保持していました。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "73dc739235b1",
       "t": "7/7 · 原寸"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "021f017f18d7",
-      "t": "種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
+      "h": "a1cd3a32dc42",
+      "t": "混在した一括写真のすべての写真が、ZIPからフルサイズで開けました。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
       "t": "Mac で両形式を適用"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "c129221cf3ad",
-      "t": "XMP プリセットでは露光量とコントラストが上がり、.lrtemplate プリセットではどちらも下がりました。Web アプリのプリセット選択画面は開きませんでした。LightCraft は Adobe の別個カラープロファイルファイルを読めないため、それに依存するプリセットは見た目が異なるか、変化が見えない場合があります。"
+      "h": "979037036f96",
+      "t": "2つのプリセットともMacで露光とコントラストを変更しました。Webアプリのプリセット選択画面は開きませんでした。LightCraftはAdobeの個別カラープロファイルを読めないため、それを必要とするプリセットは見た目が異なるか、何も変化しないことがあります。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -213,8 +213,8 @@
       "t": "LightCraft は似たショットをグループ化し、ブレを検知できますが、グループ写真で目を閉じている人を検知することはできません。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "d60a14f3101f",
-      "t": "**星の評価はフラグよりもよく引き継がれます。**メタデータを「すべて」に設定すると、書き出した JPEG に星5つすべてが残りましたが、Pickフラグは失われました。"
+      "h": "af3b810b09b2",
+      "t": "**候補にはスターを使ってください。**メタデータを「すべて」に設定すると、MacアプリからのJPEGにはスター評価が残っていましたが、Pickフラグは見つかりませんでした。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -601,8 +601,8 @@
       "t": "Mac では、LightCraft は私たちが作成した XMP と .lrtemplate の両プリセットから露光量とコントラストの設定を適用しました。別個の Adobe カラープロファイルを必要とするプリセットは見た目が異なるか、変化が見えない場合があります。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "ebdc61180caa",
-      "t": "両アプリとも JPEG のサイズ変更や品質調整ができます。メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
+      "h": "f2c43dfe040c",
+      "t": "どちらのアプリもJPEGのサイズ変更と画質調整ができます。ここでインストールするLightCraftは、最も大きなSony RAW写真と混在した一括写真をフルサイズで書き出しました。LightCraft独自のWebアプリは、試した最も大きなファイルでクラッシュしました。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -621,8 +621,8 @@
       "t": "Adobe Lightroom と LightCraft では、評価やカメラなどの条件を使って、アルバムに写真を自動で追加できます。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "d73fbd52acda",
-      "t": "LightCraft では写真が日付ごとにグループ化されました。キーワードを追加して絞り込んだところ、27 枚の中から一致する 1 枚を見つけられました。Lightroom ではカメラの機種でも絞り込めます。"
+      "h": "c9c09c281877",
+      "t": "LightCraftは写真を日付ごとにグループ化し、追加したキーワードでフィルターできます。Lightroomはカメラの機種でもフィルターできます。"
     },
     "rev:lightcraft:note:clean-up-noise": {
       "h": "15533cb37ec6",
@@ -833,12 +833,12 @@
       "t": "Canon RAW、同じスライダー"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "7cd73cc0c1b1",
-      "t": "**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**JPEGを開き直すと9504 × 6336ピクセルでした。"
+      "h": "189bb25ec2a8",
+      "t": "**締め切りの前に、最も大きなRAWファイルを試してください。**LightCraft独自のWebアプリは、試した45メガピクセル以上のすべての写真でクラッシュしました。ここでインストールするバージョンには修正が入っています。"
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "021f017f18d7",
-      "t": "種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
+      "h": "bd33cc03771e",
+      "t": "そこでは、61 MPのSony写真と混在した一括写真の両方がフルサイズで書き出されました。"
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -857,8 +857,8 @@
       "t": "共有する前に、書き出した JPEG を開いて画像のサイズと色を確認してください。"
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
-      "h": "bd09e723f729",
-      "t": "「ファイル → ライブラリをバックアップ」で、オリジナル写真とその露出設定を含む ZIP を保存しました。ブラウザのストレージをクリアする場合に備えて、コピーをブラウザの外に保管しておきましょう。"
+      "h": "cede6de7b1d6",
+      "t": "ブラウザのストレージをクリアする前に**Webライブラリをバックアップ**してください。「ファイル → ライブラリをバックアップ」を選び、ZIPをブラウザの外に保存します。私たちのZIPには元の写真とその露光設定が含まれていました。"
     },
     "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
@@ -873,8 +873,8 @@
       "t": "LightCraft で GPS トラックから位置情報を追加できますか？"
     },
     "rev:lightcraft:qa[6][1]": {
-      "h": "211fd3b82c06",
-      "t": "LightCraft で Photo → Metadata → Auto-Tag from Tracklog を選び、GPX ファイルを開きます。カメラに合わせてタイムゾーンを設定し、Add Locations を選択します。UTC を選択したところ、LightCraft は 1 つのトラックから 1 枚の写真にタグ付けしたと報告しました。"
+      "h": "b3eb7ac994a5",
+      "t": "LightCraftで「Photo → Metadata → Auto-Tag from Tracklog」を選び、GPXファイルを開きます。カメラに合わせてタイムゾーンを設定し、「Add Locations」を選びます。UTCを選択すると、LightCraftは位置情報を追加したと表示しました。書き出した写真の座標は確認していません。"
     },
     "rev:lightcraft:qa[6][2]": {
       "h": "9cd6db540c83",

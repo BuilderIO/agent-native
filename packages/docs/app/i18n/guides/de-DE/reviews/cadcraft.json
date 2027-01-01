@@ -57,8 +57,8 @@
       "t": "Eine Zeichnung kann in **CADCraft** richtig aussehen und sich dennoch ändern, wenn dein Kunde sie in AutoCAD öffnet."
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "bb5f7f012c3a",
-      "t": "**Halten Sie Aussparungen frei, wenn Sie ein Paneel schraffieren.** Das Muster auf unserem Paneel druckte in Schwarz und blieb in der gespeicherten DXF bearbeitbar."
+      "h": "66dc919017cb",
+      "t": "**Halten Sie Aussparungen frei, wenn Sie ein Paneel schraffieren.** Die Schraffur lässt sich schwarz drucken und bleibt in der DXF bearbeitbar."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -169,12 +169,12 @@
       "t": "Was Sie mitbringen"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "f75de0432d4c",
-      "t": "**Selbst eine DXF kann verändert zurückkommen.** Zwei Linien unter den Bohrnotizen kamen in einer Zeichnung verkürzt zurück."
+      "h": "f52a201f6fc1",
+      "t": "**Prüfen Sie die Linien in AutoCAD.** Bei einer Zeichnung waren zwei Linien unter den Bohrhinweisen verkürzt."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "Wir haben 18 DXFs und zwei DWGs in der App hier geprüft. Für den separaten Download haben wir die Desktop-Dokumentation verwendet."
+      "h": "2f73c3c0cb79",
+      "t": "Die Dateiergebnisse gelten für die hier installierte Webversion. Die Angaben zur Desktop-App stammen aus der CADCraft-Dokumentation."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "0 von 20 bestanden"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** CADCraft verkürzte in einer Zeichnung zwei Linien unter den Bohrnotizen und fügte 17 von 18 Kopien eine leere Ebene hinzu."
+      "h": "6449f94722c2",
+      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** Die meisten Kopien erhielten eine leere Ebene."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "2fc91d6b4f6e",
-      "t": "Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Durch die Auswahl einer CSV wurde unsere Tabelle mit Namen und Städten gefüllt. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "a4b2dc50c19d",
+      "t": "Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Wählen Sie eine CSV-Datei, um die Tabelle zu füllen. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -405,11 +405,11 @@
       "t": "Kopien entlang eines Pfads folgen nicht, wenn Sie den Pfad später ändern."
     },
     "rev:cadcraft:note:reusable-blocks": {
-      "h": "78a13de0d166",
+      "h": "52e1d37bd37a",
       "t": "Wenn Sie einen Block bearbeiten, werden alle Kopien aktualisiert. Vorhandene dynamische Blöcke können Sie anpassen, aber erstellen kann sie nur AutoCAD."
     },
     "rev:cadcraft:note:object-snaps": {
-      "h": "660e2f71a2c7",
+      "h": "373a498cf572",
       "t": "Beide bieten Fangpunkte an Endpunkten, Mittelpunkten, Zentren und Schnittpunkten. Nur AutoCAD bietet zusätzlich 3D-Fangpunkte."
     },
     "rev:cadcraft:note:sheet-set-manager": {
@@ -417,11 +417,11 @@
       "t": "Einzelne Blätter werden unterstützt, aber AutoCADs Sheet Set Manager für Sätze aus mehreren Zeichnungen fehlt."
     },
     "rev:cadcraft:note:trace-overlays": {
-      "h": "b1b666fb3cbf",
+      "h": "eb8b66a6f7c3",
       "t": "Kein vergleichbares Feature zu AutoCAD Trace. Wenn Sie Markierungen auf einer separaten Ebene einfügen, wird die Zeichnung trotzdem geändert."
     },
     "rev:cadcraft:note:drawing-packages": {
-      "h": "f7cad574afe7",
+      "h": "f9077c5bc0b6",
       "t": "Kein vergleichbares Feature zu eTransmit. Sammeln Sie verknüpfte Dateien selbst, bevor Sie eine Zeichnung senden."
     },
     "rev:cadcraft:note:3d-modeling": {

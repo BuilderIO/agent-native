@@ -57,8 +57,8 @@
       "t": "Un plan peut sembler correct dans **CADCraft** et pourtant changer quand votre client l’ouvre dans AutoCAD."
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "bb5f7f012c3a",
-      "t": "**Gardez les découpes dégagées quand vous hachurez un panneau.** Le motif de notre panneau s'est imprimé en noir et est resté modifiable dans le DXF enregistré."
+      "h": "66dc919017cb",
+      "t": "**Gardez les découpes dégagées quand vous hachurez un panneau.** Les hachures peuvent s’imprimer en noir et rester modifiables dans le DXF."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -169,12 +169,12 @@
       "t": "Ce que vous apportez"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "f75de0432d4c",
-      "t": "**Même un DXF peut revenir modifié.** Deux lignes sous les notes de forage sont revenues plus courtes dans un dessin."
+      "h": "f52a201f6fc1",
+      "t": "**Vérifiez les tracés dans AutoCAD.** Sur un dessin, deux traits sous les indications de perçage étaient plus courts."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "Nous avons vérifié 18 DXF et deux DWG dans l’application proposée ici. Nous avons utilisé la documentation de bureau pour le téléchargement séparé."
+      "h": "2f73c3c0cb79",
+      "t": "Les résultats concernent la version web installée ici. Les fonctions de l’application de bureau proviennent de la documentation de CADCraft."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "0 sur 20 réussis"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD n'a pas pu ouvrir une copie enregistrée.** CADCraft a raccourci deux lignes sous les notes de forage dans un dessin et a ajouté un calque vide à 17 copies sur 18."
+      "h": "6449f94722c2",
+      "t": "**AutoCAD n'a pas pu ouvrir une copie enregistrée.** Un calque vide est apparu dans la plupart des copies."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -393,8 +393,8 @@
       "t": "Vous ne pouvez pas prévisualiser le placement final des tabulations, des retraits ou des colonnes pendant la saisie."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "2fc91d6b4f6e",
-      "t": "Dans CADCraft, sélectionnez la bordure du tableau et choisissez Insert → Data Link. La sélection d’un CSV a rempli notre tableau de noms et de villes. Nous n’avons pas vérifié si des modifications ultérieures du fichier étaient répercutées. Vous ne pouvez pas lier une plage de cellules Excel ni y répercuter les modifications."
+      "h": "a4b2dc50c19d",
+      "t": "Dans CADCraft, sélectionnez la bordure du tableau et choisissez Insert → Data Link. Sélectionnez un CSV pour remplir le tableau. Nous n’avons pas vérifié si des modifications ultérieures du fichier étaient répercutées. Vous ne pouvez pas lier une plage de cellules Excel ni y répercuter les modifications."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -405,11 +405,11 @@
       "t": "Les copies réparties le long d’un chemin ne suivent pas si vous modifiez le chemin par la suite."
     },
     "rev:cadcraft:note:reusable-blocks": {
-      "h": "78a13de0d166",
+      "h": "52e1d37bd37a",
       "t": "La modification d’un bloc met à jour toutes ses copies. Vous pouvez modifier un bloc dynamique existant, mais seul AutoCAD permet d’en créer un."
     },
     "rev:cadcraft:note:object-snaps": {
-      "h": "660e2f71a2c7",
+      "h": "373a498cf572",
       "t": "Les deux outils prennent en charge les accrochages aux extrémités, aux milieux, aux centres et aux intersections. Seul AutoCAD ajoute les accrochages 3D."
     },
     "rev:cadcraft:note:sheet-set-manager": {
@@ -417,11 +417,11 @@
       "t": "Prend en charge les feuilles individuelles, mais ne dispose pas du gestionnaire de jeux de feuilles d’AutoCAD pour les jeux de plusieurs dessins."
     },
     "rev:cadcraft:note:trace-overlays": {
-      "h": "b1b666fb3cbf",
+      "h": "eb8b66a6f7c3",
       "t": "Pas d’équivalent à Trace dans AutoCAD : les annotations sur un calque distinct modifient tout de même le dessin."
     },
     "rev:cadcraft:note:drawing-packages": {
-      "h": "f7cad574afe7",
+      "h": "f9077c5bc0b6",
       "t": "Pas d’équivalent à eTransmit : rassemblez vous-même les fichiers liés avant d’envoyer un dessin."
     },
     "rev:cadcraft:note:3d-modeling": {

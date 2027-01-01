@@ -213,8 +213,8 @@
       "t": "PhotoCraft 能搭配繪圖板使用嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "我們尚未試過手寫板，但 PhotoCraft 列出 Mac、Windows 和 Linux 都支援壓力感應。在 Windows 上，傾斜需要相容的手寫板並啟用 WinTab。\n\n一名 Windows 使用者回報壓力感應突然跳動，另一份回報描述 0.24.6 中手寫板按鍵失效。"
+      "h": "cae81212e032",
+      "t": "我們沒有試過手寫板，但 PhotoCraft 列出在 Mac、Windows 和 Linux 上支援壓力感應。在 Windows 上，傾斜需要相容的手寫板並啟用 WinTab。\n\n一名 Windows 使用者回報壓力感應突然跳動，另一人的手寫板按鍵停止運作。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraft 能在較舊的 Mac 或 Linux 上執行嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft 為 Linux 提供 Flatpak 和 AppImage，也支援 Apple silicon 和 Intel Mac。有幾位使用較舊 Intel Mac 並修補系統以執行 macOS 15 的使用者，無法啟動 Mac 版應用程式，包括 0.24.6 版。"
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft 為 Linux 提供 Flatpak 和 AppImage，也支援 Apple silicon 和 Intel Mac。若您修補了較舊的 Intel Mac 讓它執行 macOS 15，Mac 版應用程式可能無法啟動。已有幾位使用者回報這種情況。"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**使用者提出的功能確實會實作。**有人在 GitHub 上要求裁切和分層 PSD 匯出，這兩項功能現在都已加入應用程式。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**顏色可能偏移，文字也可能消失。** Hubble 照片中的綠色陰影變成了黃色，城市名稱在畫面上和匯出的圖片中都少了最後一個字母。"
+      "h": "20126f3eec85",
+      "t": "**匯出前檢查色彩和文字。**在我們的檔案中，綠色陰影變成了黃色，城市名稱少了最後一個字母，匯出的圖片中也是如此。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor 能開啟我所有的 PSD 嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**不行。** Compositor 拒絕了我們的 32-bit PSD，並在包含 Smart Objects 的兩個範例中都將其平面化了。請檢查匯入警告並保留你的原始 PSD。"
+      "h": "31db40ddc5c5",
+      "t": "**不行。**它拒絕了我們試過的 32 位元 PSD，並將所有智慧型物件都平面化。請檢查匯入警告，並保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor 能編輯 RAW 照片嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**可以。** 在 Mac 上用 Compositor 開啟 RAW 檔案，在 Develop 中調整曝光，然後匯入即可繼續編輯。這在 Sony A7 III 的 .ARW 檔案上運作正常。"
+      "h": "728745d2146d",
+      "t": "**可以。**在 Mac 上用 Compositor 開啟 RAW 檔案，在 Develop 中調整曝光，然後匯入即可繼續編輯。這在我們試過的 Sony 相片上可行。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw 濾鏡"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP 是一款免費的相片編輯器，適合想要**自訂濾鏡或批次自動化處理圖片**的使用者。我們的速度測試結果涵蓋 Mac 上的 GIMP 3.2.8 和 Linux 上的 3.2.2。"
+      "h": "8af6d56ee79b",
+      "t": "GIMP 是一款免費相片編輯器，適合想**自訂濾鏡或自動化批次處理圖片**的人。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**熟悉的編輯方式可能需要重新學習。**一位 Photoshop 使用者表示，即使用了多年 GIMP，仍覺得基本操作很困難。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshop 自動化仍是未知數。** 我們無法在 GIMP 中測試 Photoshop 動作或面板。"
+      "h": "ae176fd1c3f7",
+      "t": "**它無法執行你的 Photoshop 動作或面板。**GIMP 改用自己的指令碼和外掛程式。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**文字變成了像素，Curves 圖層回來時卻是空的。** 在這個 PSD 中，其他圖層和遮罩在匯入和匯出後都保留下來了。"
+      "h": "149cfc926043",
+      "t": "**若需要把文字取回來，就別把 Photoshop 檔案送進 GIMP。**我們的檔案回來時變成了像素，Curves 圖層是空的。其他圖層和遮罩保留了下來。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "我可以用指令碼批次處理 GIMP 檔案，而不用逐一手動處理嗎？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**可以，使用指令碼即可。** 在 Linux 上，一段簡短的 Python 指令碼一次就將三張大型 PNG 轉成較小的 JPEG。我們沒有找到內建的批次轉換選單項目，因此需要自行撰寫或尋找指令碼。"
+      "h": "97ee5a4ce64f",
+      "t": "**可以，只要您自行撰寫或找到指令碼。**一段簡短的 Python 指令碼在 Linux 上為我們將幾張 PNG 轉成了較小的 JPEG。我們在選單中沒有找到批次轉換。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "適合不安裝任何軟體、直接在瀏覽器中編輯"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**在 Mac 上，Photoshop 開啟大型 PSD 和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
+      "h": "60c8c66a3f67",
+      "t": "**在 Mac 上處理我們的大型 PSD 時，Photoshop 最快。**Compositor 很接近，匯出速度一樣快。PhotoCraft 和 GIMP 會讓你等更久。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

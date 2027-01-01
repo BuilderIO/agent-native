@@ -29,32 +29,32 @@
       "t": "Geben Sie „tm“ ein, um eine Linie zu stutzen. Das vertraute „tr“ startet stattdessen einen Kreis.\n\nBlenden Sie im Layer Tree die Möbel aus, um den Grundriss zu sehen, oder sperren Sie einen Abschnitt, damit Sie auswählen können, was darunter liegt."
     },
     "rev:librecad:snag": {
-      "h": "0a31ae605739",
-      "t": "Rasten Sie an beiden Endpunkten ein, bevor Sie ein Maß hinzufügen. Das Platzieren nach Augenmaß ließ unser Teil länger erscheinen, als es war."
+      "h": "828cc2927b6b",
+      "t": "Fangen Sie vor dem Bemaßen beide Endpunkte. Ein Klick knapp daneben kann das Teil länger erscheinen lassen."
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
       "t": "Funktionen"
     },
     "rev:librecad:tradeoff": {
-      "h": "34bb1ef1a2e7",
-      "t": "**LibreCAD funktionierte am besten, wenn wir die Aufgabe auf einem Blatt fertigstellen konnten.** Wir haben Blöcke bearbeitet, Bemaßungen an Endpunkten gefangen und Ringe gefüllt, ohne ihre Bohrungen abzudecken.\n\nUnsere gespeicherten Kopien verloren Papierlayouts, und LibreCAD hat kein Werkzeug, um mehrere skalierte Ansichten auf ein Blatt zu legen. Viele der fehlenden Zeilen sind AutoCADs Werkzeuge für 3D-Arbeit, verknüpfte Dateien und Projekte mit vielen Blättern."
+      "h": "8d503d41f0e7",
+      "t": "**Grundriss und vergrößertes Detail auf einem Blatt?** LibreCAD kann keine Ansichten mit verschiedenen Maßstäben auf einem Blatt anordnen."
     },
     "rev:librecad:takeaway": {
       "h": "c1e5a02a2e58",
       "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Teil für ein einzelnes Blatt zu zeichnen.** Du kannst mit Koordinaten arbeiten, Symbole konsistent halten und eine maßstabsgetreue PDF exportieren.\n\nDie Features-Bewertung ist niedrig, weil wir sie mit den professionellen Werkzeugen von AutoCAD vergleichen, einschließlich 3D-Modellierung und Blattsets. Wenn du nur einfache 2D-Zeichnungen brauchst, kannst du auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder einen Satz bearbeitbarer Layouts verlangt.** Ganze Blätter können leer zurückkommen."
     },
     "rev:librecad:feedback": {
-      "h": "2df6a12d2e1d",
-      "t": "Wir haben LibreCAD 2.2.1.6 unter Linux (Debian 13.7) getestet."
+      "h": "469564db1e33",
+      "t": "LibreCAD 2.2.1.6 · Linux (Debian 13.7)"
     },
     "rev:librecad:desc": {
       "h": "f69efa9c2117",
       "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
     },
     "rev:librecad:v.intro": {
-      "h": "8abd6930bf6e",
-      "t": "Ein Grundriss aus **LibreCAD** kann korrekt gedruckt werden und in AutoCAD anders aussehen. Prüfe die Beschriftungen vor dem Senden."
+      "h": "07afcf125f5b",
+      "t": "Eine in **LibreCAD** gespeicherte DXF kann in AutoCAD richtig aussehen, obwohl sich die Einheiten geändert haben."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -65,16 +65,16 @@
       "t": "**Halten Sie wiederkehrende Symbole einheitlich.** Kopien desselben Blocks werden gemeinsam aktualisiert, auch nachdem Sie die Zeichnung geschlossen und erneut geöffnet haben."
     },
     "rev:librecad:v.good[2]": {
-      "h": "61344bbf28bf",
-      "t": "**Exportieren Sie einen Plan im Maßstab.** Unser PDF im Maßstab 1:50 behielt die gemessene Strecke auf den nächsten Millimeter genau."
+      "h": "68ee21ce4967",
+      "t": "**Exportieren Sie einen Plan im Maßstab.** Bei der 13,5 m langen Strecke stimmte das Maß im PDF im Maßstab 1:50 auf den Millimeter genau."
     },
     "rev:librecad:v.bad[0]": {
       "h": "a18a62a64947",
       "t": "**Keine unserer DWGs ließ sich öffnen.** Die FAQ von LibreCAD verweist auf den kostenlosen ODA File Converter, um sie in DXF umzuwandeln. Prüfen Sie das Ergebnis, denn unsere DXFs kamen verändert zurück."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Beide benannten Blätter verschwanden.** LibreCAD behielt den Grundriss, ersetzte die Blätter aber durch ein leeres Layout."
+      "h": "f6f519da57ea",
+      "t": "**Der Grundriss kann bleiben, während die Blätter verschwinden.** Aus zwei benannten Blättern wurde ein leeres Layout."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -97,8 +97,8 @@
       "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "rev:librecad:method[0][0]": {
-      "h": "c0df9bff1966",
-      "t": "Ein Abschnitt maß 111 nach Augenmaß und 110 mit Endpunktfang. Am abgestuften Teil änderte sich das Maß von 37 auf 47. In einer separaten Prüfung in LibreCAD 2.2.1.6 unter Ubuntu 24.04.5 platzierten wir die Referenzpunkte des Maßes 5 mm über den oberen Ecken des Rechtecks. Wir wählten jedes Mal beide rechten Ecken aus und verschoben sie um 20 mm nach rechts. Die Höhe blieb bei 50 mm. Diese Prüfung hatte keinen Einfluss auf die Noten."
+      "h": "347e61e5f1a7",
+      "t": "Ein Abschnitt maß 111 nach Augenmaß und 110 mit Endpunktfang. Am abgestuften Teil änderte sich das Maß von 37 auf 47. In einer separaten Prüfung in LibreCAD 2.2.1.6 unter Ubuntu 24.04.5 platzierten wir die Referenzpunkte des Maßes 5 mm über den oberen Ecken des Rechtecks. Wir wählten jedes Mal beide rechten Ecken aus und verschoben sie um 20 mm nach rechts. Die Höhe blieb bei 50 mm. Diese Prüfung hatte keinen Einfluss auf die Noten. Nach erneutem Öffnen stand an den 120 mm breiten Rechtecken ohne Auswahl des rechten Maßbezugspunkts 100 mm, mit Auswahl 120 mm."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -165,8 +165,8 @@
       "t": "AutoCAD-Zeichnungen öffnen und zurückgeben"
     },
     "rev:librecad:compat.body": {
-      "h": "828c9d87f6c9",
-      "t": "**LibreCAD warnte uns, dass die DWG-Unterstützung unvollständig ist.** Unsere DXF-Kopien konnten außerdem Blatt-Tabs verlieren oder Einheiten ändern."
+      "h": "f23bab1e8761",
+      "t": "**Warum bestand keine Zeichnung den Test?** Selbst ein ungenutzter Linientyp zählt als Änderung. LibreCAD fügte jeder gespeicherten DXF solche Typen hinzu."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -177,8 +177,8 @@
       "t": "Test"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "376aaf14cb8e",
-      "t": "**Eine DXF kann mit anderen Einheiten zurückkommen**, selbst wenn die Zeichnung in AutoCAD korrekt aussieht."
+      "h": "0c2012185ab0",
+      "t": "**Behalten Sie das Original**, bis Ihr Kunde Einheiten, Beschriftungen und Layout-Registerkarten in AutoCAD geprüft hat."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,24 +193,24 @@
       "t": "0 von 5 geöffnet"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "3c5779aa4e98",
-      "t": "**Keine unserer fünf DWGs ließ sich öffnen** im einfachen Importer von LibreCAD, einschließlich beider älterer R14-Zeichnungen."
+      "h": "01fb4fa9540c",
+      "t": "**Selbst ältere DWGs lassen sich nicht immer öffnen.** Bitten Sie um eine DXF-Kopie."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 von 20 exakte Kopien"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Drei Zeichnungen, die korrekt aussahen, änderten ihre Einheiten**, und vier Kopien verloren Seiten-Tabs. Alle 18 Kopien erhielten ungenutzte Linientypen, und AutoCAD konnte eine nicht öffnen."
+      "h": "1dcde4f2ca6e",
+      "t": "**Einheiten können sich ändern und Layout-Reiter verschwinden.** Eine Kopie ließ sich in AutoCAD nicht öffnen."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Blätter können verloren gehen"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Beide benannten Blätter verschwanden.** LibreCAD behielt den Grundriss, ersetzte die Blätter aber durch ein leeres Layout."
+      "h": "f6f519da57ea",
+      "t": "**Der Grundriss kann bleiben, während die Blätter verschwinden.** Aus zwei benannten Blättern wurde ein leeres Layout."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -233,8 +233,8 @@
       "t": "Behält ein Bauteil seine Form, wenn ich es strecke?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "4aee7aba5d13",
-      "t": "**Das Strecken verzerrte unser Teil, obwohl sich die Bemaßung aktualisierte.** Mit einbezogenen Bemaßungspunkten änderte sich das Maß von 37 auf 47, aber quadratische Schultern wurden zu Schrägen.\n\nSchließen Sie beim Strecken einer Zeichnung den Referenzpunkt des Maßes mit ein. Wir streckten zwei identische Rechtecke von 100 mm auf 120 mm. Bei der Kopie, bei der wir den rechten Referenzpunkt außerhalb der Auswahl ließen, blieb die Beschriftung bei 100 mm. Bei der anderen Kopie schlossen wir ihn ein, und die Beschriftung änderte sich auf 120 mm. Beide Beschriftungen blieben nach dem erneuten Öffnen der Dateien so erhalten."
+      "h": "83158eda1eea",
+      "t": "**Prüfen Sie Form und Maß getrennt.** Hier stimmt das neue Maß von 47 statt 37, aber die zuvor rechtwinkligen Absätze sind schräg.\n\nEin 120 mm breites Rechteck kann auch noch mit 100 mm bemaßt sein. Wählen Sie mit den zu verschiebenden Ecken den Maßbezugspunkt auf dieser Seite aus."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -249,8 +249,8 @@
       "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "370e67b88d57",
-      "t": "Für ein einzelnes Blatt ist das möglich. Mit den richtigen Zeichnungseinheiten **entsprach unsere 1:50-PDF der erwarteten Länge bis auf den nächsten Millimeter.**\n\nEine Verwechslung von Metern und Millimetern kann in der Vorschau immer noch überzeugend aussehen. Wir haben nur die PDF gemessen, nicht einen Ausdruck auf Papier."
+      "h": "b26b1be55d78",
+      "t": "**Prüfen Sie vor der Maßstabswahl die Einheiten.** Eine Verwechslung von Metern und Millimetern fällt in der Vorschau kaum auf. Messen Sie eine bekannte Strecke im PDF und nochmals auf dem Ausdruck nach."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -265,8 +265,8 @@
       "t": "Bleiben die Beschriftungen auf einem Schneideplan lesbar?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "3b57690084eb",
-      "t": "**Eine Beschriftung kann falsch aussehen, selbst wenn der Text intakt ist.** Wir sahen Schriftanweisungen in den Beschriftungen auf einem Zuschnittplan und Rauten statt mancher kyrillischer Buchstaben."
+      "h": "b86fa0762ba5",
+      "t": "**Eine Beschriftung kann falsch aussehen, selbst wenn der Text intakt ist.** „Arial“ ist hier der Schriftname und gehört nicht zum Teilecode."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -573,8 +573,8 @@
       "t": "Wie prüfe ich eine Bemaßung auf einem vollen Plan?"
     },
     "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
-      "h": "906205f9e377",
-      "t": "**Window Zoom bringt Sie direkt zu dem Ausschnitt, den Sie festlegen.** Hier macht es die Breite der Kücheninsel von 2,410 mm leicht lesbar. Auto Zoom bringt das gesamte Studio wieder in den Blick."
+      "h": "f19fedc14e27",
+      "t": "**Window Zoom bringt Sie direkt zu dem Ausschnitt, den Sie festlegen.** Auto Zoom bringt das gesamte Studio wieder in den Blick."
     },
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",

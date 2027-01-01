@@ -213,8 +213,8 @@
       "t": "PhotoCraft는 드로잉 태블릿을 지원하나요?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "태블릿은 시도하지 않았지만, PhotoCraft는 Mac, Windows와 Linux에서 압력 지원을 명시합니다. Windows에서는 기울임에 호환 태블릿과 WinTab을 활성화해야 합니다.\n\n한 Windows 사용자는 압력이 갑자기 뛰었다고 보고했고, 다른 보고서에서는 0.24.6에서 태블릿 버튼이 작동하지 않는다고 설명합니다."
+      "h": "cae81212e032",
+      "t": "태블릿은 시험해 보지 않았지만 PhotoCraft는 Mac, Windows, Linux에서 압력 지원을 명시합니다. Windows에서는 기울임에 호환 태블릿과 WinTab 활성화가 필요합니다.\n\n한 Windows 사용자는 압력이 갑자기 뛰었다고 보고했고, 다른 사용자는 태블릿 버튼이 작동하지 않게 되었다고 보고했습니다."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraft는 구형 Mac이나 Linux에서 실행되나요?"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft는 Linux용 Flatpak과 AppImage를 제공하며, Apple silicon 및 Intel Mac을 지원합니다. macOS 15를 실행하도록 패치한 구형 Intel Mac 사용자 몇 명은 0.24.6을 포함해 Mac 앱을 시작하지 못했습니다."
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft는 Linux용 Flatpak과 AppImage를 제공하며 Apple silicon과 Intel Mac을 지원합니다. 구형 Intel Mac에 패치를 적용해 macOS 15를 실행하고 있다면 Mac 앱이 시작하지 않을 수 있습니다. 그런 보고가 몇 건 있었습니다."
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**요청한 기능이 실제로 추가됩니다.** GitHub에서 자르기와 레이어 PSD 내보내기 기능을 모두 요청했고, 지금은 둘 다 앱에 포함되어 있습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**색상이 변하고 글자가 사라질 수 있습니다.** Hubble 사진에서 녹색 그림자는 노란색으로 바뀌었고, 도시 이름의 마지막 글자는 화면에서도 내보낸 그림에서도 사라졌습니다."
+      "h": "20126f3eec85",
+      "t": "**내보내기 전에 색상과 글자를 확인하세요.** 저희 파일에서는 녹색 그림자가 노란색으로 바뀌었고 도시 이름의 마지막 글자가 사라졌습니다. 내보낸 그림에서도 그랬습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor에서 모든 PSD 파일을 열 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**아니요.** Compositor는 32비트 PSD 파일을 거부했고 Smart Objects가 포함된 두 샘플 모두에서 Smart Objects를 평면화했습니다. 가져오기 경고를 확인하고 원본 PSD를 보관하세요."
+      "h": "31db40ddc5c5",
+      "t": "**아니요.** 저희가 시도한 32비트 PSD를 거부했고 모든 Smart Objects를 평면화했습니다. 가져오기 경고를 확인하고 원본 PSD를 보관하세요."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**예.** Mac에서 Compositor로 RAW 파일을 열고 Develop에서 노출을 조정한 뒤 가져오면 계속 편집할 수 있습니다. Sony A7 III .ARW 파일에서 작동했습니다."
+      "h": "728745d2146d",
+      "t": "**네.** Mac에서 Compositor로 RAW 파일을 열고 Develop에서 노출을 조정한 뒤 가져오면 계속 편집할 수 있습니다. 저희가 시도한 Sony 사진에서 작동했습니다."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw 필터"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP는 **필터를 직접 커스터마이징하거나 여러 이미지를 일괄 자동 처리**하려는 사용자를 위한 무료 사진 편집기입니다. 우리의 속도 결과는 Mac용 GIMP 3.2.8과 Linux용 3.2.2를 다룹니다."
+      "h": "8af6d56ee79b",
+      "t": "GIMP는 **필터를 커스터마이징하거나 사진 일괄 처리를 자동화하고 싶은** 사람을 위한 무료 사진 편집기입니다."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**익숙한 편집 작업도 다시 배워야 할 수 있습니다.** Photoshop을 수년간 사용한 한 사용자는 GIMP에서 기본 작업을 하는 것도 여전히 어렵다고 했습니다."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshop 자동화는 미지수입니다.** GIMP에서 Photoshop 액션이나 패널을 테스트할 수 없었습니다."
+      "h": "ae176fd1c3f7",
+      "t": "**Photoshop 액션이나 패널은 실행되지 않습니다.** 대신 GIMP에는 자체 스크립트와 플러그인이 있습니다."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**텍스트는 픽셀이 되었고 Curves 레이어는 비어 돌아왔습니다.** 다른 레이어와 마스크는 이 PSD에서 가져오기와 내보내기 양쪽 모두에서 그대로 유지되었습니다."
+      "h": "149cfc926043",
+      "t": "**글자가 필요하면 Photoshop 파일을 GIMP에 보내지 마세요.** 저희 파일은 픽셀로 돌아왔고 Curves 레이어는 비어 있었습니다. 다른 레이어와 마스크는 유지되었습니다."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "각 파일을 직접 처리하는 대신 GIMP에서 일괄 작업용 스크립트를 사용할 수 있나요?"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**네, 스크립트를 사용하면 됩니다.** Linux에서 짧은 Python 스크립트로 용량이 큰 PNG 세 장을 한 번에 더 작은 JPEG로 변환했습니다. 기본 제공되는 일괄 변환 메뉴 항목은 찾지 못했으므로 스크립트를 직접 작성하거나 찾아야 합니다."
+      "h": "97ee5a4ce64f",
+      "t": "**네, 스크립트를 쓰거나 찾으면 됩니다.** 짧은 Python 스크립트로 Linux에서 여러 PNG를 더 작은 JPEG로 바꿨습니다. 메뉴에서는 일괄 변환을 찾지 못했습니다."
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "아무것도 설치하지 않고 브라우저에서 편집하려는 경우"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**Mac에서 큰 PSD를 열고 크기를 조정하는 작업은 Photoshop이 가장 먼저 끝냈습니다.** 내보내기는 Compositor와 Photoshop이 비슷한 시간이 걸렸습니다."
+      "h": "60c8c66a3f67",
+      "t": "**Mac에서 큰 PSD로 테스트했을 때 Photoshop이 가장 빨랐습니다.** Compositor는 그에 가깝고 내보내기 속도는 같습니다. PhotoCraft와 GIMP에서는 더 오래 기다려야 합니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

@@ -55,24 +55,24 @@ export const compositor: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Photoshop templates (19 checked)",
+          app: "Photoshop templates",
           cells: [
-            { status: "partial", text: "10 of 19 passed" },
-            "**Seven templates lost texture or shading** and two changed color. Ten of 19 kept their appearance and our edit in both apps.",
+            { status: "partial", text: "About half looked right" },
+            "Most of the others **lost texture or shading**, and a couple changed color. The ones that looked right also kept our edit back in Photoshop.",
           ],
         },
         {
-          app: "Sample PSDs (22 compared)",
+          app: "Small sample PSDs",
           cells: [
-            { status: "partial", text: "10 of 22 looked right" },
+            { status: "partial", text: "Fewer than half looked right" },
             "**Some adjustments had no effect.** Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
           ],
         },
         {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
-            { status: "partial", text: "9 of 10 looked right" },
-            "Five of the nine copies that looked right in Photoshop were harder to edit, even though we’d only added an empty layer. On a separate poster, Compositor **turned type into pixels**.",
+            { status: "partial", text: "Nearly all looked right" },
+            "Looking right isn’t the same as staying editable. About half of those copies were harder to edit in Photoshop, even though we’d only added an empty layer. On a separate poster, Compositor **turned type into pixels**.",
           ],
         },
         {
@@ -85,13 +85,12 @@ export const compositor: AppGuide = {
         {
           app: "Pixelmator Pro file (.pxd)",
           cells: [
-            { status: "missing", text: "Refused all 10 tried" },
+            { status: "missing", text: "Won’t open" },
             "**Compositor can’t open PXD files.** Pixelmator Pro can export a PNG or PSD instead.",
           ],
         },
       ],
-      caption:
-        "Each of the 22 small PSDs isolates a single Photoshop feature. We excluded three 32-bit files and one artboard from the original 26.",
+      caption: "Each small sample PSD tests a single Photoshop feature.",
     },
     body: "**An import can change without warning.** Compositor listed most problems, but gave no warning when a file combining clipping and blend modes changed.",
     evidence: {
@@ -108,13 +107,13 @@ export const compositor: AppGuide = {
   comparison: "Features",
   notes: {
     "open-psd":
-      "Compositor opened 23 of our 26 sample PSDs and refused the three 32-bit files. It skipped some color adjustments and rendered others differently from Photoshop.",
+      "Compositor opens most PSDs, but not 32-bit ones. In our files it skipped some color adjustments and showed others differently from Photoshop.",
     masks:
       "Both support layer masks. Compositor imports Photoshop layer masks and keeps their link settings.",
     curves:
       "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It also leaves adjustment layers out of exported PSDs.",
     "smart-filters":
-      "A Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file in Compositor 2.2.1 for Mac. We tried only that filter. Imported Photoshop Smart Objects become pixel layers.",
+      "You can come back to a Gaussian Blur and change it later. We haven’t tried the other filters. Smart Objects you import from Photoshop become pixel layers.",
     history:
       "Photoshop lets you revisit snapshots in its History panel. Compositor keeps undo history for the current session.",
     divider:
@@ -134,7 +133,9 @@ export const compositor: AppGuide = {
     [
       "Photoshop is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
-    ["PhotoCraft kept Smart Objects in both small samples we tried."],
+    [
+      "PhotoCraft kept Smart Objects in both small samples we tried. In Compositor 2.2.1 for Mac, a Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file.",
+    ],
     [
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off.",
     ],
@@ -145,7 +146,7 @@ export const compositor: AppGuide = {
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
     ],
     [
-      "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
+      "In the template test, 10 of 19 passed.\n\nThe small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
     ],
     [
       "We kept the default settings for the cutout and object removal, then tried Advanced on the cutout too. In the features grade, a tool that works only partly counts half. ",

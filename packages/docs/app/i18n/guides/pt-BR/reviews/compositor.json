@@ -97,8 +97,8 @@
       "t": "O Photoshop é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:compositor:method[1][0]": {
-      "h": "642d5e7ac61a",
-      "t": "O PhotoCraft manteve Smart Objects nas duas amostras pequenas que tentamos."
+      "h": "31a4017ed98d",
+      "t": "O PhotoCraft manteve Smart Objects nas duas amostras pequenas que tentamos. No Compositor 2.2.1 para Mac, uma camada de filtro Gaussian Blur permaneceu editável depois de salvarmos, sairmos e reabrirmos o arquivo."
     },
     "rev:compositor:method[2][0]": {
       "h": "9752c70f88af",
@@ -113,8 +113,8 @@
       "t": "Usamos modelos gratuitos do Photoshop de dois sites de design com a versão para web do PhotoCraft, versão 0.24.6, e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma alteração no app, salvamos um PSD e o comparamos no Photoshop com a mesma alteração feita lá. Um script verificou se cada alteração estava presente. Dois avaliadores de IA compararam as imagens sem saber qual app havia sido usado. Quando discordaram, um terceiro decidiu. Pretendíamos usar 20 modelos, mas apenas 19 se qualificaram para o teste. Um download ultrapassou nosso limite habitual de 100 MB. Depois que outros foram excluídos, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que falharam no Compositor: textura, luz ou sombreamento ausentes ou mais planos (7) e cores claramente diferentes (2)."
     },
     "rev:compositor:method[5][0]": {
-      "h": "13bf3a279762",
-      "t": "Os pequenos arquivos de exemplo não entram na pontuação. O Compositor abriu 23 dos 26 PSDs de exemplo. Excluímos os três arquivos de 32 bits que o app não abriu e uma prancheta. Dos 22 que comparamos, dez ficaram corretos no Compositor. Adicionamos uma camada vazia a esses dez e exportamos os PSDs. Um script os abriu de novo no Photoshop. Nove ainda ficaram corretos com a alteração, embora cinco tenham ficado menos editáveis. Aceitamos uma diferença de até oito níveis por canal de cor, numa escala de 0 a 255."
+      "h": "a06686ed912c",
+      "t": "No teste de modelos, 10 de 19 passaram.\n\nOs pequenos arquivos de exemplo não entram na nota. O Compositor abriu 23 dos 26 PSDs de exemplo. Excluímos os três arquivos de 32 bits que ele recusou e uma prancheta. Dos 22 que comparamos, dez ficaram corretos no Compositor. Adicionamos uma camada vazia a esses dez e exportamos os PSDs. Um script os reabriu no Photoshop. Nove ainda ficaram corretos com a alteração, embora cinco tenham voltado menos editáveis. Aceitamos uma diferença de até oito níveis por canal de cor, numa escala de 0 a 255."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -137,8 +137,8 @@
       "t": "**Um PSD pode parecer certo e ainda assim perder camadas editáveis.** O formato de projeto próprio do Compositor mantém o texto editável."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "0a0bf2aa3b9c",
-      "t": "Cada um dos 22 arquivos PSD pequenos isola um único recurso do Photoshop. Excluímos três arquivos de 32 bits e uma prancheta dos 26 originais."
+      "h": "20e7f6e310cc",
+      "t": "Cada PSD de amostra pequeno testa um único recurso do Photoshop."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +149,28 @@
       "t": "O que esperar"
     },
     "rev:compositor:compat.table.row[0].c[0]": {
-      "h": "7037899c0741",
-      "t": "10 de 19 foram aprovados"
+      "h": "69420197e01e",
+      "t": "Cerca de metade ficou correta"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "5cc0634f7def",
-      "t": "**Sete modelos perderam textura ou sombreamento** e dois mudaram de cor. Dez de 19 mantiveram a aparência e nossa edição nos dois apps."
+      "h": "39a409d3aec7",
+      "t": "A maioria dos outros **perdeu textura ou sombreamento**, e alguns mudaram de cor. Os que ficaram corretos também mantiveram nossa alteração de volta no Photoshop."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
-      "h": "997503d55a90",
-      "t": "10 de 22 ficaram corretos"
+      "h": "1498007426e2",
+      "t": "Menos da metade ficou correta"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
       "h": "d2be943d7419",
       "t": "**Alguns ajustes não tiveram efeito.** O Compositor ignorou camadas de Brilho/Contraste, Exposição, Inverter e Limite, e Curvas não fez nenhuma diferença visível."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
-      "h": "d3405af2f065",
-      "t": "9 de 10 ficaram corretos"
+      "h": "46fe953ce3f6",
+      "t": "Quase todos ficaram corretos"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "ddaeb00b6d86",
-      "t": "Cinco das nove cópias que pareceram certas no Photoshop ficaram mais difíceis de editar, mesmo que só tivéssemos acrescentado uma camada vazia. Em um pôster separado, o Compositor **transformou texto em pixels**."
+      "h": "b7551e8b139f",
+      "t": "Ficar correto não é o mesmo que continuar editável. Cerca de metade dessas cópias ficou mais difícil de editar no Photoshop, mesmo que só tivéssemos adicionado uma camada vazia. Em um pôster separado, o Compositor **transformou texto em pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -181,8 +181,8 @@
       "t": "Ainda foi possível editar títulos e camadas depois de reabrir o projeto."
     },
     "rev:compositor:compat.table.row[4].c[0]": {
-      "h": "2f749ee83f42",
-      "t": "Recusou os 10 arquivos testados"
+      "h": "78b561e27de8",
+      "t": "Não abre"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
       "h": "a9997fbb5ce1",
@@ -385,8 +385,8 @@
       "t": "Hacker News, 8 de julho de 2024"
     },
     "rev:compositor:note:open-psd": {
-      "h": "ab7a780f43a3",
-      "t": "O Compositor abriu 23 dos nossos 26 PSDs de amostra e recusou os três arquivos de 32 bits. Ele ignorou alguns ajustes de cor e exibiu outros de forma diferente do Photoshop."
+      "h": "b66690f42def",
+      "t": "O Compositor abre a maioria dos PSDs, mas não os de 32 bits. Nos nossos arquivos, ele ignorou alguns ajustes de cor e exibiu outros de forma diferente do Photoshop."
     },
     "rev:compositor:note:masks": {
       "h": "a0236c4642f3",
@@ -397,8 +397,8 @@
       "t": "O código do Compositor lê ajustes de Curvas, mas, no nosso arquivo de amostra, eles não fizeram nenhuma diferença visível. O Compositor também deixa as camadas de ajuste de fora dos PSDs exportados."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "cbbdae994797",
-      "t": "Uma camada de filtro Gaussian Blur permaneceu editável depois que salvamos, fechamos e reabrimos o arquivo no Compositor 2.2.1 para Mac. Testamos apenas esse filtro. Smart Objects importados do Photoshop se tornam camadas de pixels."
+      "h": "e976ddc44f2a",
+      "t": "Você pode voltar a um Gaussian Blur e alterá-lo depois. Não tentamos os outros filtros. Smart Objects importados do Photoshop se tornam camadas de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

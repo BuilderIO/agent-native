@@ -117,8 +117,8 @@
       "t": "你需要準備什麼"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**匯出為 .fig 會捨棄備註、量測和圖案填充**，而且大多數返回的版面在視覺上會移位（19 個中只有 5 個在 Figma 中相符）。"
+      "h": "32ded0015187",
+      "t": "**匯出為 .fig 會捨棄備註、量測和圖案填充**，大多數版面回到 Figma 時看起來都不同了。"
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
