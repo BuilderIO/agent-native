@@ -23,8 +23,10 @@ vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: getEnclosingTransactionDbExecMock,
   getDbExec: () => ({ execute: executeMock }),
 }));
-vi.mock("../a2a/index.js", () => ({
+vi.mock("../a2a/audience.js", () => ({
   canonicalA2AAudience: canonicalA2AAudienceMock,
+}));
+vi.mock("../a2a/client.js", () => ({
   signA2AToken: signA2ATokenMock,
 }));
 vi.mock("../server/identity-sso.js", () => ({

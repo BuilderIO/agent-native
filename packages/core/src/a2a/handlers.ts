@@ -19,6 +19,7 @@ import {
   renewTaskExecutionLease,
   TURN_EXECUTION_LEASE_MS,
 } from "../agent/run-store.js";
+import { getAppConfig } from "../app-config/index.js";
 import { normalizeBrowserTabId } from "../application-state/script-helpers.js";
 import { uploadFile } from "../file-upload/registry.js";
 import { createBrowserTabTargetSlot } from "../mcp/browser-tab-target.js";
@@ -1000,8 +1001,9 @@ function chatTurnBinding(
   taskId: string,
   event: { context?: Record<string, unknown> } | undefined,
 ) {
+  const { app } = getAppConfig();
   return {
-    appId: config.appId ?? "",
+    appId: config.appId?.trim() || app.id?.trim() || app.name?.trim() || "",
     taskId,
     owner:
       typeof event?.context?.__a2aVerifiedEmail === "string"

@@ -1,4 +1,10 @@
 export {
+  AuthorizationUnavailableError,
+  type AuthorizationApprover,
+  type AuthorizationDenialCode,
+  type AuthorizationUnavailableProvider,
+} from "./errors.js";
+export {
   assertActionAccess,
   checkAction,
   type ActionAccessConfig,

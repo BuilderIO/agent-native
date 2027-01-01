@@ -5,6 +5,8 @@ import {
   type H3Event,
 } from "h3";
 
+import { routeAuditAttribution } from "../audit/attribution.js";
+import { recordOrgAdminAuditEvent } from "../audit/org-admin.js";
 import { readBody } from "../server/h3-helpers.js";
 import {
   getRegisteredAppRoles,
@@ -144,6 +146,15 @@ export const setAppRoleHandler = defineEventHandler(async (event: H3Event) => {
     roles,
     updatedBy: ctx.email,
   });
+  await recordOrgAdminAuditEvent({
+    action: "set-app-member-roles",
+    targetType: "app-member-role",
+    targetId: `${descriptor.appId}:${email}`,
+    summary: `Updated ${descriptor.appId} roles for ${email}`,
+    userEmail: ctx.email,
+    orgId: ctx.orgId,
+    attribution: routeAuditAttribution(event),
+  });
 
   return {
     appId: descriptor.appId,
@@ -239,6 +250,15 @@ export const setAppPermissionsHandler = defineEventHandler(
       roles,
       updatedBy: ctx.email,
     });
+    await recordOrgAdminAuditEvent({
+      action: "set-app-permission-roles",
+      targetType: "app-permission-override",
+      targetId: `${descriptor.appId}:${permission}`,
+      summary: `Updated ${descriptor.appId} permission ${permission}`,
+      userEmail: ctx.email,
+      orgId: ctx.orgId,
+      attribution: routeAuditAttribution(event),
+    });
     return { appId: descriptor.appId, permission, roles: [...new Set(roles)] };
   },
 );
@@ -272,6 +292,15 @@ export const resetAppPermissionHandler = defineEventHandler(
       permission,
       roles: null,
       updatedBy: ctx.email,
+    });
+    await recordOrgAdminAuditEvent({
+      action: "reset-app-permission-roles",
+      targetType: "app-permission-override",
+      targetId: `${descriptor.appId}:${permission}`,
+      summary: `Reset ${descriptor.appId} permission ${permission} to defaults`,
+      userEmail: ctx.email,
+      orgId: ctx.orgId,
+      attribution: routeAuditAttribution(event),
     });
     return { appId: descriptor.appId, permission, reset: true };
   },

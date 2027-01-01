@@ -2327,7 +2327,9 @@ export function defineAction(options: any) {
   }
   const finalRun = resolveAuditAttach(effectiveAuditConfig, readOnly)
     ? wrapRunWithAudit(run, effectiveAuditConfig, actionIsPrivate)
-    : run;
+    : effectiveAuditConfig?.enabled === false
+      ? run
+      : wrapRunWithDenialAudit(run, effectiveAuditConfig);
   const automatic =
     typeof options.automatic === "boolean" ||
     typeof options.automatic === "function"
@@ -2828,6 +2830,55 @@ function wrapRunWithServicePrincipalGrant(
         }),
       )
       .then(() => run(args, ctx));
+  };
+}
+
+function isAuthRefusalError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const e = error as { statusCode?: unknown; status?: unknown };
+  const status = e.statusCode ?? e.status;
+  return status === 401 || status === 403;
+}
+
+/**
+ * Lightweight wrapper for read-only actions that normally skip auditing:
+ * successful reads do zero DB writes, while 401/403 denials still land in the
+ * organization audit trail without recording read inputs.
+ */
+function wrapRunWithDenialAudit(
+  run: (args: unknown, ctx?: ActionRunContext) => unknown,
+  auditConfig: ActionAuditConfig | undefined,
+): (args: unknown, ctx?: ActionRunContext) => Promise<unknown> {
+  return async function denialAuditedRun(
+    args: unknown,
+    ctx?: ActionRunContext,
+  ) {
+    try {
+      return await run(args, ctx);
+    } catch (error) {
+      if (isAuthRefusalError(error)) {
+        try {
+          const [{ recordActionAudit }, { auditAttribution }] =
+            await Promise.all([
+              import("./audit/record.js"),
+              import("./audit/attribution.js"),
+            ]);
+          const audit: RecordActionAuditInput = {
+            config: { ...auditConfig, recordInputs: false },
+            args: {},
+            ctx,
+            attribution: auditAttribution(ctx),
+            status: "error",
+            error,
+          };
+          if (ctx?.deferAudit) ctx.deferAudit(audit);
+          else await recordActionAudit(audit);
+        } catch {
+          // Recorder failed to load/run — never mask the refusal error.
+        }
+      }
+      throw error;
+    }
   };
 }
 

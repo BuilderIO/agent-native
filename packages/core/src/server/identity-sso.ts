@@ -4,7 +4,8 @@ import type { H3Event } from "h3";
 import { deleteCookie, getCookie, getHeader, getMethod, setCookie } from "h3";
 import * as jose from "jose";
 
-import { canonicalA2AAudience, signA2AToken } from "../a2a/index.js";
+import { canonicalA2AAudience } from "../a2a/audience.js";
+import { signA2AToken } from "../a2a/client.js";
 import { getAppConfig } from "../app-config/index.js";
 import { acceptPendingInvitationsForEmail } from "../org/accept-pending.js";
 import {
