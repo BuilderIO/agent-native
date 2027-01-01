@@ -1099,7 +1099,8 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
     "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
-  expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
+  // oracle-change: The December 31 record names Chrome 159 only.
+  expect(fieldwork.trial.method).toContain("Google Chrome 159");
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );
