@@ -12,7 +12,7 @@ export const chatgpt: GuideData = {
         id: "web-search",
         name: "Search the web",
         values: ["verified", "partial", "partial", "verified"],
-        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key. Jan’s web search is on from the start and needs no key, but it stopped with an error both times we tried it with Jan’s own model on a 16 GB Mac. Gemini’s Deep Research uses Google Search by default.",
+        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key. Jan’s web search is on from the start and needs no key, but its starter model ran out of room on a 16 GB Mac, so turn search off if replies fail. Gemini’s Deep Research uses Google Search by default.",
         sources: [
           "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
           "https://docs.openwebui.com/features/web-search/",
@@ -72,7 +72,7 @@ export const chatgpt: GuideData = {
         id: "phone",
         name: "Use it on your phone",
         values: ["verified", "missing", "missing", "verified"],
-        note: "The Open WebUI that Get installs runs only on your computer. A phone browser can connect to a separate Open WebUI server if the phone can reach it. Jan Web is separate from Jan’s desktop app. ChatGPT and Gemini have mobile apps.",
+        note: "The version of Open WebUI you install here runs only on your computer. A phone browser can connect to a separate Open WebUI server if the phone can reach it. Jan Web is separate from Jan’s desktop app. ChatGPT and Gemini have mobile apps.",
         sources: [
           "https://chatgpt.com/pricing/",
           "https://docs.openwebui.com/features/chat/",
@@ -221,7 +221,7 @@ export const chatgpt: GuideData = {
   questions: [
     [
       "Do I need an account to run Open WebUI at home?",
-      "In the default setup, the first person creates a local administrator account. We did that on an offline server.",
+      "In the default setup, the first person creates a local administrator account, which works offline too.",
       "Open WebUI’s account setup screen",
       "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
     ],
@@ -265,5 +265,5 @@ export const chatgpt: GuideData = {
   takeaway:
     "**Switch to Open WebUI** if you want most of ChatGPT’s everyday tools on a server you run, including voice, memory across chats and prompts on a schedule, or chat for a family or team. \n\n**Switch to Jan** if you want to download an app and chat with a model on your own computer, with no server to run. Chats with its own model stay on your computer, but that model is small, so check the facts it gives you.\n\nTry **Gemini** for quick questions in your browser without signing in. You’ll need a Google Account to attach files or keep your chats.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and run Open WebUI or Jan with a local model for chats you want to keep on your computer.",
   method:
-    "We checked features and limits in the documentation from OpenAI, Open WebUI, Jan and Google. We graded the version of Open WebUI you install here and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory.\n\nWe made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test, the Linux file picker hid the ZIP. We extracted conversations.json and imported it. Both chats in that file reopened after a page reload. We didn’t test attachments or moving chats back to ChatGPT. Only the ten-chat test counts toward the import grade. It doesn’t affect the rankings.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
+    "We checked features and limits in the documentation from OpenAI, Open WebUI, Jan and Google (Gemini limits checked December 26, 2026). We graded the version of Open WebUI you install here and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory, where web search stopped with an error both times we tried it. We created Open WebUI’s first local administrator account on an offline server.\n\nWe made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test, the Linux file picker hid the ZIP. We extracted conversations.json and imported it. Both chats in that file reopened after a page reload. We didn’t test attachments or moving chats back to ChatGPT. Only the ten-chat test counts toward the import grade. It doesn’t affect the rankings.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
 };
