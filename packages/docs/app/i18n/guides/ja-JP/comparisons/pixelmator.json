@@ -445,8 +445,8 @@
       "t": "ブラウザーですばやくPSDを編集するなら"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く、編集を始めるまでの待ち時間が短くなります。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度評価は、別の比較での別の画像を反映したものです。"
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く**、編集を始めるまでの待ち時間が短くなります。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度の文字評価は、より小さなファイルを使った以前のテストによるものです。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -653,8 +653,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く、編集を始めるまでの待ち時間が短くなります。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度評価は、別の比較での別の画像を反映したものです。"
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く**、編集を始めるまでの待ち時間が短くなります。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度の文字評価は、より小さなファイルを使った以前のテストによるものです。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "9539b622d3fb",
@@ -741,8 +741,8 @@
       "t": "GitHub、2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "495e181f26f8",
-      "t": "604 MB のレイヤー付き PSD を使った M4 Mac mini で、開く作業、PNG の書き出し、PSD の保存を Compositor と比較して計測しました。メインの Pixelmator Pro テストでは、PhotoCraft の Web 版リリース 0.24.6 はその大きなファイルを開けませんでした。2026 年 12 月 30 日、リリース 0.25.0 はこのファイルを開き、当ストアがインストールする版（大きなファイル向けの変更を加えた 0.24.6）も開きました。このファイルでは、どちらも Pixelmator Pro との比較計測はしていません。"
+      "h": "517e7c2c3d8c",
+      "t": "これは 12 月 31 日のテスト前から PhotoCraft に付いていた速度の文字評価であり、新しい結果ではありません。12 月 30 日に 604 MB のファイルで PhotoCraft の Web 版と Compositor を比べたテストによるものです。12 月 31 日には、より大きなファイルで PhotoCraft 0.24.6 が Compositor のみとの比較で C になりました。その C はこのページの基準には載せられません。Compositor の開く時間と PNG 書き出し時間が Pixelmator Pro テストから 15% 以上動いたためです。新しいテストでこの文字評価が下がることはあっても、上がることはありません。Pixelmator Pro は PhotoCraft のどちらのテストにも含まれていません。"
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -759,6 +759,22 @@
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "2026 年 12 月 30 日、同じ 604 MB の合成 PSD（8192 × 6144、ラスターレイヤー 3 枚）を、Compositor 1.9.5 (build 91)、Pixelmator Pro 5.0 (Creator Studio, build 5.0.97)、Chrome for Testing 159.0.8154.6 でローカル実行した Web 版 PhotoCraft 0.24.6 で開きました。使用したのはメモリ 48 GB、macOS 27.2 の M5 Pro Mac です。各作業は計測対象の 3 ラウンドを行い、中央の時間を採用します。開く作業では、アプリが交代で先に実行しました。各時間は、作業を開始した操作から、画面に完成した結果が表示され、かつ保存ファイルがある場合はその変化が止まるまで（遅いほう）です。Compositor の書き出し画面は PSD が初期選択のため、PNG を選ぶクリックが 1 回増え、これも計測に含めています。PhotoCraft は PSD を書き込んで 90 秒後も「Saving…」を表示していたため、保存時間は 90 秒超としています。ファイル自体は完全でした。"
+    },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "1 台の M4 Mac mini で 5 ラウンド · 2026 年 12 月 31 日"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "1 台の Mac での Compositor と PhotoCraft"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**Compositor は PhotoCraft より早く非常に大きな画像を開き、書き出し、縮小しました。** 1 台の Mac で両アプリを比べたこのテストでは、速度で Compositor が A、PhotoCraft が C でした。PhotoCraft の C は D に近い評価です。"
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "1b3052d5cd8b",
+      "t": "2026 年 12 月 31 日に、M4 チップ、メモリ 16 GB、macOS 26.6.2 の 1 台の Mac mini で、Compositor 2.2.1 と大きなファイル向けの変更を加えた PhotoCraft 0.24.6（当ストアがインストールする版）を動かしました。PhotoCraft は Agent-Native Desktop 0.2.2733 の中で動かしています。どちらも Pixelmator Pro テストで使った 10,240 × 7,680、2 レイヤーの PSD を使いました。両アプリが 5 ラウンド交互に先行し、中央値が採用されます。開く作業と縮小には、別レイヤーのクリックを含めています。そのクリックの前の約 16 秒の間は含めません。保存ウィンドウが開いている間など、クリックとクリックの間にアプリが行う処理は含めます。各アプリには作業ごとに減点なしで 0.1 秒が与えられます。PhotoCraft では 5 ラウンドすべてで、PNG 書き出しから縮小にかけて「Memory is nearly full」の通知が出ました。Compositor では一度も出ませんでした。\n\nスコアは PhotoCraft が 54.8（C）、Compositor が 100 でした。この C はぎりぎりで、縮小作業を除くと PhotoCraft は約 49 の D になります。クリック間の処理を除けば、PhotoCraft のスコアは約 60 になります。クリック時にボタンを押し続ける 40 ミリ秒を除くと 54.2 になります。縮小時間は、そのクリック間の処理のせいで約 1.7 秒から 2.3 秒まで 15% 以上ばらつきました。PhotoCraft の Export メニューは計測開始前にポインタを載せた時点で開いており、これは PhotoCraft に有利に働きます。Compositor が自らのウィンドウ内で操作を待っていた間の「Working...」表示は含めませんでした。時間もスコアも見ていない 2 人の AI 判定者が各手順の終了位置を決め、意見が分かれた場合は 3 人目が決めました。迷ったときは PhotoCraft にとって不利な方を取りました。Pixelmator Pro はこのテストに含まれていないため、これらの時間を以前の結果と比べないでください。"
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",

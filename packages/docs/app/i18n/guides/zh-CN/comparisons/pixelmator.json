@@ -445,8 +445,8 @@
       "t": "适合在浏览器中快速编辑 PSD"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\nPhotoCraft 的速度字母等级来自早前使用较小文件的测试。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -653,8 +653,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\n对于 PhotoCraft，速度等级反映的是另一项单独比较中的不同图片。"
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro 打开并调整我们的大型 PSD 尺寸更快**，因此开始编辑前的等待时间更少。\n\n速度等级涵盖 Compositor 1.9.5 和 Pixelmator Pro。本页大多数 Compositor 功能来自 2.1.1。\n\nPhotoCraft 的速度字母等级来自早前使用较小文件的测试。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "9539b622d3fb",
@@ -741,8 +741,8 @@
       "t": "GitHub，2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "495e181f26f8",
-      "t": "我们在 M4 Mac mini 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。在 Pixelmator Pro 的主要测试中，PhotoCraft 的 0.24.6 网页版本无法打开较大的文件。2026 年 12 月 30 日，0.25.0 版本打开了它，我们商店安装的版本（带有我们针对大文件所做改动的 0.24.6）也打开了它。我们还没有用这个文件将两者中任何一个与 Pixelmator Pro 做过计时比较。"
+      "h": "517e7c2c3d8c",
+      "t": "这是 PhotoCraft 在 12 月 31 日测试之前就有的速度字母等级，而不是新结果。它来自 12 月 30 日使用 604 MB 文件将 PhotoCraft 网页版本与 Compositor 对比的测试。12 月 31 日，PhotoCraft 0.24.6 使用更大的文件单独与 Compositor 对比，拿到了 C。这个 C 不能放到本页的评分尺度上，因为 Compositor 的打开和 PNG 耗时相比 Pixelmator Pro 测试变动超过了 15%。新测试可以拉低这个字母等级，但不能提高它。Pixelmator Pro 未参加这两项 PhotoCraft 测试中的任何一项。"
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -759,6 +759,22 @@
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "2026 年 12 月 30 日，我们在一台配备 48 GB 内存、运行 macOS 27.2 的 M5 Pro Mac 上，用 Compositor 1.9.5 (build 91)、Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) 和在 Chrome for Testing 159.0.8154.6 中本地运行的 PhotoCraft 0.24.6 网页版打开同一个 604 MB 的合成 PSD（8192 × 6144，三个栅格图层）。每项任务进行三轮计分测试，取中间用时。打开文件时，各应用轮流先测。每个用时从启动任务的按键或点击开始，到屏幕显示出完成的结果且保存的文件（如有）不再变化为止，以较晚者为准。Compositor 的导出窗口默认是 PSD，选择 PNG 需要多点一次，我们已计入。PhotoCraft 在写完 PSD 90 秒后仍显示“Saving…”，因此其保存用时按超过 90 秒计。文件本身是完整的。"
+    },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "一台 M4 Mac mini 上运行五轮 · 2026 年 12 月 31 日"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "同一台 Mac 上的 Compositor 与 PhotoCraft"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**Compositor 打开、导出并缩小一张超大图片都比 PhotoCraft 更快。**在这项同一台 Mac 上的双应用测试中，Compositor 速度拿到 A，PhotoCraft 拿到 C。PhotoCraft 的 C 已经接近 D。"
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "1b3052d5cd8b",
+      "t": "我们于 2026 年 12 月 31 日在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上，运行了 Compositor 2.2.1 以及带有我们针对大文件所做改动的 PhotoCraft 0.24.6（即我们商店安装的版本）。PhotoCraft 运行在 Agent-Native Desktop 0.2.2733 中。两款应用都使用了 Pixelmator Pro 测试中的 10,240 × 7,680 双图层 PSD。两款应用轮流先手运行五轮，取中间值。打开和缩小都包含点击另一图层的操作。该点击前约 16 秒的停顿不计入时间。应用在我们两次点击之间所做的工作，例如保存窗口打开期间，会计入时间。每项任务为每款应用提供 0.1 秒无扣分余量。PhotoCraft 在全部五轮中，从 PNG 导出一直到缩小，都弹出了“Memory is nearly full”提示。Compositor 从未弹出过。\n\nPhotoCraft 得分 54.8，为 C，Compositor 为 100。这个 C 并不稳：如果去掉缩小任务，PhotoCraft 会拿到 D，约 49 分。如果不计入点击之间的工作，PhotoCraft 得分约为 60。如果去掉我们点击时按住按键的 40 毫秒，它会得到 54.2。由于点击之间的那些工作，它的缩小耗时波动超过 15%，大约在 1.7 到 2.3 秒之间。PhotoCraft 的 Export 菜单在计时开始前指针停留在上面时就已打开，这对 PhotoCraft 有利。Compositor 在自己的窗口里等待我们期间显示的“Working...”提示不计入时间。两名看不到任何时间和分数的 AI 判读员确定每一步的结束位置，出现分歧时由第三名裁定。拿不准时，他们会按对 PhotoCraft 更不利的方式判读。Pixelmator Pro 未参加此项测试，因此不要将这些时间与它早前的结果比较。"
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",
