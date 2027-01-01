@@ -141,7 +141,7 @@
   "combine": "Combine PDFs and reorder pages",
   "deletePage": {
     "title": "How to delete a page from a PDF",
-    "description": "Remove a page in PdfCraft and save a shorter copy without changing the original.",
+    "description": "Delete a page in Preview on a Mac, or in PdfCraft for free, and keep the original PDF.",
     "download": "Five-page practice PDF",
     "step1": {
       "heading": "1. Select just the page you want to remove",
@@ -166,11 +166,13 @@
       "heading": "4. Reopen both files",
       "caption": "The copy has four pages. The original still has all five.",
       "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. Open the original and check that it still contains the removed page."
-    }
+    },
+    "preview": "On a Mac, you can delete a page in Preview. Choose **File → Duplicate** so you keep the original, then choose **View → Thumbnails**. Select the page, press **Delete** and save the copy. Any notes on that page go with it.",
+    "previewLink": "Add, delete or move PDF pages in Preview on Mac"
   },
   "fillForm": {
     "title": "How to fill out a PDF form and save your answers",
-    "description": "Fill in an interactive PDF in PdfCraft, then check the saved copy in Preview on your Mac.",
+    "description": "Fill out a PDF form in Preview on a Mac, or in PdfCraft for free, then make sure your answers were saved.",
     "download": "Blank trail permit",
     "step1": {
       "heading": "1. Open your form",
@@ -198,11 +200,13 @@
       "caption": "Check all four answers and three checkboxes in Preview.",
       "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
       "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
-    }
+    },
+    "preview": "On a Mac, you can fill out a form in Preview. Choose **File → Duplicate** so you keep a blank copy, then click a field and type. If you can’t type, click **Show Form Filling Toolbar** and add a text box. Save the copy when you’re done.",
+    "previewLink": "Fill out and sign PDF forms in Preview on Mac"
   },
   "combinePdfs": {
     "title": "How to combine PDFs and change the page order",
-    "description": "PdfCraft is a free, open-source PDF editor. It lets you combine files and reorder scanned pages on your computer without uploading them.",
+    "description": "Combine PDFs in Preview on a Mac, or in PdfCraft for free on any computer. Then fix the page order, even in a two-sided scan.",
     "step1": {
       "heading": "1. Combine the files",
       "caption": "A cover, a map and café tips become one walking guide.",
@@ -233,10 +237,11 @@
     },
     "method": "How we tested",
     "testing": "We combined three two-page PDFs in PdfCraft 0.23.2 on a Mac, moved page 6 to second place and reopened the file to check the order. For a two-sided scan, both **Save pages** and **Save as** kept all three pairs of fronts and backs in order.",
-    "preview": "On a Mac, open the first PDF in Preview. Choose **File → Duplicate** to protect the original, then **View → Thumbnails**. Drag the other PDFs from Finder into the sidebar, arrange the pages and save the copy. Reopen it to check the order.",
+    "preview": "On a Mac, you can combine PDFs in Preview. Open the first one and choose **File → Duplicate** so you keep the original, because Preview saves changes automatically. Then choose **View → Thumbnails**, drag the other PDFs from Finder into the sidebar and put the pages in order. Save the copy and reopen it to check.",
     "previewLink": "Combine PDFs in Preview on Mac",
     "optional": "4. Customize PdfCraft",
-    "prompt": "Let me click the page count warning to see each unpaired scan at full size."
+    "prompt": "Let me click the page count warning to see each unpaired scan at full size.",
+    "pdfcraft": "On Windows or Linux, or with a two-sided scan, follow the steps below in PdfCraft. It’s a free, open-source PDF editor, and your files stay on your computer."
   },
   "mermaidDrawing": {
     "title": "How to edit a Mermaid flowchart in Excalidraw",
@@ -690,5 +695,6 @@
     "mac": "In a separate test, we used draw.io 32.8.8 installed through Agent-Native 0.2.2490 on a Mac.",
     "result": "We moved a box with five lines in a .vsdx diagram, saved a .drawio copy and reopened it. All five lines were still attached at both ends, but the box had landed in the next lane and a small icon under it stayed behind.",
     "import": "Import a diagram into draw.io"
-  }
+  },
+  "pdfcraft": "On Windows or Linux, or if you’d rather use an open-source app, follow the steps below in PdfCraft. It’s free."
 }

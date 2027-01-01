@@ -51,7 +51,7 @@ export const solidcraft: AppGuide = {
         {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
-            { status: "Native parts didn’t open" },
+            { status: "missing", text: "Native parts didn’t open" },
             "**Ask for a STEP copy** from SOLIDWORKS. SolidCraft’s built-in importer couldn’t open our .sldprt files, and its documentation doesn’t list native assemblies (.sldasm).",
           ],
         },

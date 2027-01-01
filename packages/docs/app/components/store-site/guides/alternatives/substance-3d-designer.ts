@@ -171,7 +171,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         intro:
           "Even a Designer project that opens in MaterialCraft can lose your edits and block connections on the way back.",
         good: [
-          "**Find a block quickly.** Press the space bar to search for a block, connect it and adjust it in the panel on the right.",
+          "**Find a block quickly.** MaterialCraft’s guide says you can press the space bar to search for a block, connect it and adjust it in the panel on the right.",
           "**Start with a library pattern.** Most patterns rendered cleanly, though some failed when we asked for a more detailed image.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],

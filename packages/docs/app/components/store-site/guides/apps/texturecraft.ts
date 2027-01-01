@@ -72,7 +72,7 @@ export const texturecraft: AppGuide = {
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
   performance:
-    "For heavy work on a Mac, **download TextureCraft’s own Mac app**. It was faster at creating projects, baking maps and exporting textures than the web edition you install here. This grade covers the web edition. We used the Mac app for the comparison with Painter.",
+    "For heavy work on a Mac, **download TextureCraft’s own Mac app**. Creating a project and exporting took roughly ten times as long in the web edition you install here, and baking was slower too. This grade covers the web edition. We used the Mac app for the comparison with Painter.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {

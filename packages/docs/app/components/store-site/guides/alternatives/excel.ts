@@ -253,7 +253,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "The web editor saved our calculator as an .xlsx file **without its macros**.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We haven’t run the saved macros in Excel, so try yours there before you rely on them.",
+            a: "The web editor saved our calculator as an .xlsx file **without its macros**.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We haven’t checked the desktop window or run the saved macros in Excel, so try yours there before you rely on them.",
             sources: [
               [
                 "GridCraft’s file format notes",

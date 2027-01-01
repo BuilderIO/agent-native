@@ -312,7 +312,7 @@ export const solidworksAlternatives: AlternativesGuide = {
               status: "partial",
               text: "STEP shape, no sketches",
             },
-            "If you need a solid, **check the IGES import**. Our parts came in as surfaces and stayed that way after saving. Most files kept their shape in FreeCAD, but we haven’t checked what carries back to SOLIDWORKS.",
+            "If you need a solid, **check the IGES import**. Our IGES parts came in as surfaces and stayed that way after saving. Most of our CAD and mesh files kept their shape in FreeCAD, but we haven’t checked what carries back to SOLIDWORKS.",
           ],
         },
       ],

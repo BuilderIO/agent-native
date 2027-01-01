@@ -20,7 +20,7 @@ export const freecad: AppGuide = {
       "FreeCAD lets you design a part for free. What happens when a customer sends you **a SOLIDWORKS file** and asks you to move a hole?",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
-      "**Show how parts fit together.** You can save an exploded view and use it again after reopening the assembly. We had both source documents open.",
+      "**Show how parts fit together.** You can save an exploded view and use it again after reopening the assembly.",
       "**Check the corners before milling.** The simulation showed where our cutter would leave material behind.",
     ],
     bad: [

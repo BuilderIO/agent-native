@@ -43,7 +43,7 @@ export const materialcraft: AppGuide = {
   body: "You still **connect blocks** to build a material and see it on a model. You can turn a setting into a slider, but MaterialCraft can’t publish the SBSAR file you’d need to use it in Painter.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "**Check the render before you commit** to a library pattern. Dirt 4 can look fine in a small preview and fail at a higher resolution.",
+  snag: "**Check the render before you commit** to a library pattern. Some failed when we rendered them, including Dirt 4. One user got it working at a smaller size.",
   comparison: "Features",
   tradeoff:
     "Choose **Designer** if a teammate needs to adjust wear or color in Painter. An SBSAR file carries the sliders you choose to share.\n\nMaterialCraft has a large library of patterns, but check any lettering. If a project font is missing, MaterialCraft usually swaps in Liberation Mono without warning.",
