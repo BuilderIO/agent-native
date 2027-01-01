@@ -4228,6 +4228,12 @@ if (process.argv.includes("--self-test")) {
 }
 
 const PATTERNS = [
+  {
+    key: "editorial-test-log",
+    label: "Had to ask for reader takeaways instead of a test log",
+    fixedBy: "packages/docs/.agents/skills/store-editorial + guide-wording",
+    re: /\b(?:reads?|sounds?|looks?) (?:a (?:bit|lot) )?like (?:an? |the )?(?:test|qa) (?:logs?|scripts?)\b|\b(?:stop|hate|tired of|too much|again)\b[^.!?\n]{0,90}\b(?:test|qa) (?:logs?|scripts?)\b/i,
+  },
   ...FLEET_PATTERNS,
   {
     key: "snapshot-oracle-diff",
