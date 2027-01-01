@@ -18,7 +18,9 @@ export const photocraftCompositorTrial: Trial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/photocraft-compositor/README.md",
   // The Photoshop page’s main test timed 1.9.5, and this chart timed 2.2.1.
-  timedVersions: [{ app: "Compositor", timed: "1.9.5 / 2.2.1", checked: "2.1.1" }],
+  timedVersions: [
+    { app: "Compositor", timed: "1.9.5 / 2.2.1", checked: "2.1.1" },
+  ],
   gradeNotes: {
     Compositor: "This chart compares Compositor with PhotoCraft.",
     PhotoCraft:
