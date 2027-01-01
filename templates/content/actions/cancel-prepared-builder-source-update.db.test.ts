@@ -297,7 +297,13 @@ describe("cancel-prepared-builder-source-update", () => {
         stateTo: "rejected",
       });
       expect(persisted.reviews[0].note).toContain(OWNER);
-      expect(persisted.reviews[0].note).toContain("2026-");
+      // oracle-change: assert the returned ISO timestamp instead of hardcoding the 2026 year prefix
+      expect(response.cancellation.cancelledAt).toMatch(
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+      );
+      expect(persisted.reviews[0].note).toContain(
+        response.cancellation.cancelledAt,
+      );
       expect(persisted.claims).toHaveLength(1);
     },
   );
