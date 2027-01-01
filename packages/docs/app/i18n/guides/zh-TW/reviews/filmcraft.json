@@ -21,12 +21,12 @@
       "t": "哪些地方會讓您想起 Premiere Pro？"
     },
     "rev:filmcraft:body": {
-      "h": "fae4c1c77a83",
-      "t": "**你基本剪輯習慣可以延續使用。** 原始片段和你的剪輯並排顯示在時間軸上方，就像在 Premiere 中一樣，用於修邊的按鍵（例如 Q 和 W）也相同。片段的效果設定會在其來源旁的分頁中開啟，如圖所示。\n\n**找鏡頭不用等很久。** 在 Mac 應用程式中，你在 HD 剪輯裡來回跳轉時，幾乎不必等畫面出現，但匯出為 ProRes 非常慢。我們尚未對您在此安裝的版本計時。"
+      "h": "b34e732188c1",
+      "t": "**你基本剪輯習慣可以延續使用。** 原始片段和你的剪輯並排顯示在時間軸上方，就像在 Premiere 中一樣，用於修邊的按鍵（例如 Q 和 W）也相同。片段的效果設定會在其來源旁的分頁中開啟，如圖所示。\n\n**在 Mac 版 FilmCraft 中，來回跳轉查看 HD 剪輯幾乎不用等。**這裡安裝的是網頁版。在 Mac 上匯出 ProRes 需要多留些時間。"
     },
     "rev:filmcraft:result": {
-      "h": "5a2dac7514df",
-      "t": "**4K 匯出可能失敗且不留下檔案。**我們使用 4K 片段時，FilmCraft 曾停止兩次，一次在匯出結尾，雖然另一次相同設定的匯出成功了。"
+      "h": "bcdf11a9ad6d",
+      "t": "**傳送前請檢查成品。**4K 輸出可能在最後一步失敗。"
     },
     "rev:filmcraft:snag": {
       "h": "186c6e1fd5f8",
@@ -61,12 +61,12 @@
       "t": "**字幕仍可編輯。** 您可以匯入 SRT 檔案、修正文字，再另存為獨立檔案。"
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "be7d4eca60c6",
-      "t": "**邊聽邊記錄音量變化。** 在 FilmCraft for Mac 中，Write 模式儲存了推子的移動，並在專案重新開啟時播放出來。"
+      "h": "4365af553c16",
+      "t": "**邊聽邊錄下音量變化。**在 Mac 版 FilmCraft 切換至 Write 模式，播放時移動音軌推桿。混音會隨專案儲存。"
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "970ca2c3b935",
-      "t": "**從 Premiere 搬移編輯可能意味著重建它。**FilmCraft 無法開啟 Premiere 專案，我們從 Premiere 匯出的每條時間軸都遺失了與片段的連結。"
+      "h": "74f1b7a71e1a",
+      "t": "**請準備好手動逐一補回鏡頭。**從 Premiere 匯入的時間軸都保留了剪接點，但全部失去了與素材的連結。"
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -173,8 +173,8 @@
       "t": "我可以把 Premiere Pro 專案帶過來嗎？"
     },
     "rev:filmcraft:compat.body": {
-      "h": "87956f3c80e9",
-      "t": "**替換鏡頭可能從錯誤位置開始。**FilmCraft 的 From Bin 指令將我們其中一個鏡頭從片段開頭開始播放，而不是從我們的剪切點開始。設定位置後，Match Frame 四個都判斷正確。\n\n**FilmCraft 自己的匯出也可能遺失成果。**它將編輯存為 Final Cut Pro 7 XML 或 AAF 並重新開啟時，一個標題消失了。AAF 也遺失了速度變化、縮放和顏色調整，而 XML 保留了這些。\n\n**Kdenlive 編輯可能會遺失標題和顏色。**在我們試的那一部影片中，片段和音樂完整過來，但標題和顏色調整缺席，三個轉場變成了交叉淡化。"
+      "h": "02d05d54903d",
+      "t": "**檢查每個替換鏡頭的第一格。**From Bin 可能會從素材開頭播放。用 Match Frame 設定正確的入點。\n\n**保留原始剪輯的副本。**Final Cut Pro 7 XML 和 AAF 可能遺失標題。AAF 還可能遺失變速、縮放和調色設定。\n\n**從 Kdenlive 移轉？**檢查標題和色彩，留意轉場是否變成交叉淡化。"
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "匯入內容"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "ef504f83b5ef",
-      "t": "**字幕能過來，但你的編輯不行。**我們從 Premiere 匯出的 12 條時間軸，沒有一條完整抵達。"
+      "h": "430a0dd318ba",
+      "t": "**字幕能過來，但你的編輯不行。**"
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "12 條中 0 條完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "37eccdabcb4a",
-      "t": "剪切點到了，但我們從 Premiere 匯出的全部 12 條時間軸中，**每個鏡頭都遺失了**。"
+      "h": "12f7699fceb7",
+      "t": "**所有鏡頭都不見了。**即使用 Locate 也無法重新連結片段。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -225,8 +225,8 @@
       "t": "可以接手 Premiere Pro 的剪輯嗎？"
     },
     "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
-      "h": "5d73d4542d1e",
-      "t": "**不適合用來繼續編輯的專案。** FilmCraft 無法開啟 Premiere 專案，而我們從 Premiere 匯出的時間軸沒有一個能正確開啟。"
+      "h": "9759a86a1d6f",
+      "t": "**還要修改專案，就保留 Premiere。**FilmCraft 無法開啟 .prproj 檔案。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
       "h": "7904b2d3b615",
@@ -369,8 +369,8 @@
       "t": "我能在某人開始說話時降低音樂嗎？"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "bf90856c88e5",
-      "t": "**即使片段上的線條看起來是平的，混音器也會記住音量變化。** 在 FilmCraft 0.21.1 for Mac 中，專案重新開啟後，軌道推桿重新播放了 Write 模式記錄的變化。\n\n**音訊外掛會被落下。** FilmCraft 無法載入 VST3 或 Audio Units，因此依賴它們的混音需要重建。"
+      "h": "12b4c282905e",
+      "t": "**即使片段上的線條看起來是平的，混音器也會記住音量變化。**在 Mac 上用 Write 模式記錄音軌音量。\n\n**音訊外掛會被落下。** FilmCraft 無法載入 VST3 或 Audio Units，因此依賴它們的混音需要重建。"
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -473,16 +473,16 @@
       "t": "FilmCraft 無法開啟 Premiere 專案檔。"
     },
     "rev:filmcraft:note:multicam": {
-      "h": "a7fc8b54cf85",
-      "t": "在 Mac 版 FilmCraft 0.21.1 中，我們在播放時切換了兩次機位。兩次切鏡都出現在匯出的 MP4 中。我們尚未在 Premiere Pro 中測試機位切換。"
+      "h": "831fc315c00c",
+      "t": "在 Mac 版 FilmCraft 可邊播放邊切換機位，輸出的 MP4 會保留切換效果。"
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
       "t": "兩款都能在一個序列中將另一個序列當成片段使用。我們還沒在任何一款裡製作過巢狀剪輯。"
     },
     "rev:filmcraft:note:mixer": {
-      "h": "07f5569b68ed",
-      "t": "我們在 Mac 版 FilmCraft 0.21.1 中錄製了軌道推桿的移動。我們尚未在 Premiere Pro 或 FilmCraft 網頁版中嘗試過這項功能。"
+      "h": "6dc6fa0c1159",
+      "t": "在 Mac 版 FilmCraft 切換至 Write 模式，播放時移動音軌推桿。混音會隨專案儲存。我們尚未在 Premiere Pro 或 FilmCraft 網頁版中嘗試過這項功能。"
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
@@ -645,8 +645,12 @@
       "t": "FilmCraft 的 Color Grading 工作區正在調整 Dawn.mp4 山景片段的 Basic Correction Temperature (-55.2)，旁邊顯示即時 RGB Parade 示波器。"
     },
     "rev:filmcraft:v.bad[3]": {
-      "h": "ec8351968a80",
-      "t": "**處理 4K 專案時可能會停止運作。** FilmCraft 在處理 4K 片段時中斷了兩次，其中一次發生在匯出結束時。"
+      "h": "d55afa8edb11",
+      "t": "**輸出 4K 前請先儲存專案。**網頁版可能會中途停止，導致影片未儲存。"
+    },
+    "rev:filmcraft:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "兩款剪輯軟體的速度評等來自不同的測試，不能直接比較。"
     }
   }
 }

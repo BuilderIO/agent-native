@@ -60,28 +60,28 @@ export const drawdb: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "The grade counts opening only, on 10 published designs, not the round trip after a column rename. Keep your original DBML beside any copy you move.",
+        "The grade covers opening DBML files only, not sending edits back. Keep your original DBML beside any copy you move.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Published DBML design, round trip",
           cells: [
-            { status: "partial", text: "2 of 16 complete" },
-            "Ten designs didn’t open. Of the six we edited, **three exports wouldn’t reopen** in drawDB or dbdiagram.io. One lost its named composite key definitions and two kept the old column name in an index. Some exports had several problems.",
+            { status: "partial", text: "Very few came back intact" },
+            "More than half of the published designs we tried didn’t open. Of the ones we could edit, **half wouldn’t reopen after export** in drawDB or dbdiagram.io, one lost named composite key definitions and two left an index pointing at the old column name.",
           ],
         },
         {
           app: "Published DBML design, opening only",
           cells: [
-            { status: "partial", text: "7 of 10 opened with every table" },
-            "In a separate opening test, drawDB dropped one table from a 56-table design and refused two other files.",
+            { status: "partial", text: "Most opened with every table" },
+            "In our opening check, drawDB dropped a table from a large design and refused two other files.",
           ],
         },
         {
           app: "Own-app design after a column rename",
           cells: [
-            { status: "partial", text: "1 of 20 complete" },
-            "Most designs failed to open in the version you install here, wouldn’t reopen after saving, or lost empty-text defaults (5 didn’t open, 2 wouldn’t reopen, and 12 lost empty-text defaults).",
+            { status: "partial", text: "Almost none came back intact" },
+            "Almost every design from our own apps failed to open in the version you install here, wouldn’t reopen after saving, or lost empty-text defaults.",
           ],
         },
         {
@@ -108,7 +108,7 @@ export const drawdb: AppGuide = {
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [
     [
-      "Of 20 designs from our apps, five failed to open in the version you install here, including all four designs with links.",
+      "Of 20 designs from our apps, only 1 of 20 came back complete: 5 failed to open in the version you install here (including all four designs with links), 2 wouldn’t reopen after saving, and 12 lost empty-text defaults.",
     ],
     [
       "In all six checks of public drawDB 1.9.0, the app paused for about 22 seconds after importing the large diagram and recovered without crashing. We don’t know why, and we didn’t repeat this check in the modified version you install here.",
@@ -129,7 +129,7 @@ export const drawdb: AppGuide = {
       "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
     ],
     [
-      "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back. The grade uses these opening counts, because both editors tried the same files.",
+      "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 of 10 (dropping one table from a 56-table design and refusing two other files) and ChartDB opened 4 of 10. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back. The grade uses these opening counts, because both editors tried the same files.",
     ],
     [
       "Paid features earn half a point only when you can unlock them in the same app. Features that require switching to another version earn no points.",

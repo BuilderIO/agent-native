@@ -100,7 +100,7 @@ export const pitchAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully.",
+        "DeckCraft is a free editor for existing PowerPoint decks. The version you install here **can’t use your computer’s fonts**, so check company templates carefully.",
       slides: [
         {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
@@ -298,13 +298,13 @@ export const pitchAlternatives: AlternativesGuide = {
         {
           app: "DeckCraft",
           cells: [
-            { status: "partial", text: "12 of 19 passed" },
+            { status: "partial", text: "More than half passed" },
             {
               status: "partial",
               text: "Needs a paid Pitch plan",
               source: "https://pitch.com/pricing",
             },
-            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. Pitch exports PowerPoint only on paid plans (the free plan exports a PDF with Pitch branding), and we haven’t tried one.",
+            "More than half of the PowerPoint files we tried **looked right in DeckCraft and back in PowerPoint** with our edit intact. Pitch exports PowerPoint only on paid plans (the free plan exports a PDF with Pitch branding), and we haven’t tried one.",
           ],
         },
         {

@@ -39,6 +39,8 @@ export const kdenlive: AppGuide = {
     clipSlide(kdenliveCaptions),
     clipSlide(kdenlivePlay),
   ],
+  gradeNote:
+    "Don’t compare the speed grades directly. The two editors earned them in different tests.",
   verdict: {
     intro:
       "Finishing a film in **Kdenlive** is easier than handing a client a project they can reopen in Premiere.",
@@ -49,23 +51,23 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Some editors report crashes or choppy previews** when they add effects. Kdenlive keeps older copies of your project that you can go back to.",
-      "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
+      "**Avoid switching mid-project.** Titles, fades and framing can change when you move an edit between Kdenlive and Premiere.",
       "**Automatic captions need a plugin and a speech model.** Object Mask crashed with the packages Kdenlive installed on Mac.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays. In Kdenlive for Mac, we switched from one angle to the other and back. The exported MP4 kept both cuts.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
-    "**You can cut between cameras and edit with lower-resolution copies.** In our Mac test, Kdenlive used the original 4K footage for the final video. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
+    "**You can cut between cameras and edit with lower-resolution copies.** Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
-      "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
+      "On a Mac, export a timeline from Premiere Pro first. Kdenlive won’t open the project itself.",
     exchange:
-      "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots.",
+      "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
     multicam:
       "In Kdenlive for Mac, clicking an angle during playback made a cut on the timeline.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
@@ -85,14 +87,14 @@ export const kdenlive: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**None of the 12 timelines we exported from Premiere came back intact.** Kdenlive didn’t open our Premiere projects or our Final Cut Pro test project either.",
+        "**Finish existing projects in Premiere Pro or Final Cut Pro.** Try Kdenlive on your next video if your client only needs the finished movie.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Premiere Pro project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported on Mac" },
-            "Ours wouldn’t open. Moving an edit takes an exported timeline, and none of our 12 came back intact.",
+            "Export a timeline from Premiere first. Expect repairs.",
           ],
         },
         {
@@ -111,14 +113,14 @@ export const kdenlive: AppGuide = {
           app: "Final Cut Pro timeline (FCPXML)",
           cells: [
             { status: "missing", text: "Doesn’t open" },
-            "Our FCPXML project wouldn’t open. The original footage or a finished movie is what you can bring.",
+            "The original footage or a finished movie is what you can bring.",
           ],
         },
         {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "Nine of ours opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots.",
+            "Check titles, fades and framing when you open the timeline in Kdenlive. Even if it looks right, some shots can come back smaller in Premiere.",
           ],
         },
         {
@@ -130,7 +132,7 @@ export const kdenlive: AppGuide = {
         },
       ],
     },
-    body: "**An exported timeline only gets you part of the way.** Premiere Pro can export a timeline as OpenTimelineIO and Kdenlive can open it, but none of ours survived the trip.",
+    body: "**An exported timeline only gets you part of the way.** You can open a Premiere Pro timeline in Kdenlive with OpenTimelineIO, but titles and fades can disappear.",
     evidence: {
       label: "How Kdenlive opens and saves timelines",
       href: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
@@ -263,7 +265,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
+            "**Choose File > Open Backup File to go back to an earlier edit.** You can keep the newer edit too.",
           ],
         },
         {
@@ -328,9 +330,7 @@ export const kdenlive: AppGuide = {
       heading: "Can Kdenlive cut out a person without a green screen?",
       blocks: [
         {
-          text: [
-            "**The standard Mac setup failed in our test.** Object Mask crashed when we tried to make a cutout.",
-          ],
+          text: ["**Object Mask can crash on a Mac** with the default setup."],
         },
         {
           text: [
@@ -338,9 +338,7 @@ export const kdenlive: AppGuide = {
           ],
         },
         {
-          text: [
-            "**If you have a green screen, use Chroma Key instead.** The replacement background showed up in our exported MP4.",
-          ],
+          text: ["**If you have a green screen, use Chroma Key instead.**"],
         },
         {
           text: [
@@ -371,7 +369,7 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Is Kdenlive a good replacement for Final Cut Pro?",
-      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking. A five-minute film took more than twice as long to export as in Final Cut Pro on our Mac.",
+      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking. Exports take much longer than in Final Cut Pro.",
       "How editing works in Kdenlive",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],

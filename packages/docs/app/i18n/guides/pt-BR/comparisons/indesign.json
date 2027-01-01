@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "473be061b6c2",
-      "t": "Um arquivo antigo do InDesign pode entregar o texto. E o **layout**?"
+      "h": "f5ec1ea8e88c",
+      "t": "Você pode abrir alguns arquivos antigos do InDesign sem pagar pelo InDesign. Quanto do **layout** sobrevive?"
     },
     "alt:indesign:quickTake": {
-      "h": "9e8e3f6d7db9",
-      "t": "**Scribus** é a escolha para um novo trabalho impresso.\nExperimente o **DesignCraft** para resgatar texto de um layout antigo.\nContinue no **InDesign** quando o cliente esperar um arquivo .indd editável."
+      "h": "46bcd3f33486",
+      "t": "Escolha o **Scribus** para um novo trabalho gráfico.\nExperimente o **DesignCraft** em uma cópia de um arquivo .indd antigo e verifique se falta texto.\nContinue com o **InDesign** se um cliente precisar de um arquivo .indd editável de volta."
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",
@@ -141,8 +141,8 @@
       "t": "**Reaproveite uma diagramação em um livro inteiro.** O Scribus oferece páginas-mestre, estilos de texto, quadros vinculados, tabelas com células mescladas e sumário."
     },
     "alt:indesign:app:scribus.rev.bad[0]": {
-      "h": "087326a7c173",
-      "t": "**O Scribus precisa de uma cópia em IDML.** Apenas um layout abriu sem problemas. Os demais tinham fontes erradas, formas vermelhas ou uma página vazia."
+      "h": "eb10b21e1cbb",
+      "t": "**Exporte IDML primeiro.** O Scribus não consegue abrir arquivos .indd. Quase todos os layouts em IDML que tentamos precisaram de reparos ou abriram vazios. Vimos fontes erradas e formas que ficaram vermelhas."
     },
     "alt:indesign:app:scribus.rev.bad[1]": {
       "h": "d81ff4dbe8a0",
@@ -233,24 +233,24 @@
       "t": "DesignCraft 0.22.0 mostrando um layout de notas de campo em duas colunas com o painel Estilos de parágrafo aberto ao lado da página"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "64a5f4d65cf3",
-      "t": "Se você já usa o InDesign, vai reconhecer as caixas de texto e os estilos de parágrafo. No Mac, o DesignCraft abriu tanto um modelo de texto quanto um folheto com imagens. Verifique as fontes antes de imprimir. Ele substituiu duas no modelo e seis no folheto."
+      "h": "e6455a7575dc",
+      "t": "Se você já usa o InDesign, vai reconhecer as caixas de texto e os estilos de parágrafo. Confira as fontes antes de imprimir. A edição web do DesignCraft substituiu fontes tanto no modelo de texto quanto na brochura ilustrada que abrimos."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
-      "h": "e79a7c63fc75",
-      "t": "**Talvez você consiga recuperar um layout .indd antigo sem renovar o InDesign.** Editamos um título em um folheto no Linux e reabrimos a cópia do DesignCraft com a alteração intacta."
+      "h": "a251720ece20",
+      "t": "**Talvez você consiga reutilizar um arquivo .indd antigo** sem renovar o InDesign. No Linux, nossa edição do título sobreviveu em uma cópia do DesignCraft, mas o texto do folheto transbordou com fontes substitutas."
     },
     "alt:indesign:app:designcraft.rev.good[1]": {
-      "h": "8adcbdcad88a",
-      "t": "**O texto flui entre os quadros.** Quando adicionamos uma linha em um quadro, a última linha passou para o seguinte."
+      "h": "7d9dceb07613",
+      "t": "**Vincule as caixas de texto** para que uma edição tardia possa fluir para a próxima coluna sem cortar e colar."
     },
     "alt:indesign:app:designcraft.rev.good[2]": {
       "h": "8f0fe247fdab",
       "t": "**Você pode criar um e-book com a mesma diagramação.** Nosso EPUB tinha títulos de capítulos vinculados, e o DesignCraft também oferece suporte a slides editáveis do PowerPoint."
     },
     "alt:indesign:app:designcraft.rev.bad[0]": {
-      "h": "375a2c3f8a02",
-      "t": "**Instale primeiro as fontes originais.** A falta de fontes nos fez perder três títulos em um folheto."
+      "h": "83b20af3416e",
+      "t": "**Instale primeiro as fontes originais.** Perdemos títulos em um folheto quando faltavam fontes."
     },
     "alt:indesign:app:designcraft.rev.bad[1]": {
       "h": "042f97b48689",
@@ -289,8 +289,8 @@
       "t": "Meu layout do InDesign vai ficar igual no DesignCraft?"
     },
     "alt:indesign:app:designcraft.rev.qa[0].a": {
-      "h": "c839af8b1cbf",
-      "t": "**A maioria das páginas do nosso livreto ficou diferente mesmo com as fontes originais**, e três quadros cortaram o texto. O DesignCraft também remove notas finais sem aviso."
+      "h": "41d1efff696c",
+      "t": "**Confira o texto mesmo com as fontes originais instaladas.** No nosso teste de linha de comando, a maioria das páginas de um livreto parecia diferente e alguns quadros cortavam o texto. O DesignCraft também descarta notas de fim sem aviso."
     },
     "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
       "h": "baaecab196d8",
@@ -313,8 +313,8 @@
       "t": "Posso abrir meus arquivos antigos do InDesign no Linux?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "1ef9e96484cd",
-      "t": "**O DesignCraft abre alguns arquivos do InDesign no Linux. Talvez você precise substituir fontes e reparar o layout.** No único folheto .indd que testamos, faltavam quatro fontes e parte do texto transbordou dos quadros. Ainda conseguimos editar o título e salvar uma cópia do DesignCraft."
+      "h": "333e2d4d23ce",
+      "t": "O DesignCraft abriu nosso folheto .indd no Linux e salvou o título editado em seu próprio formato. **Verifique se há transbordamento** antes de reutilizar um layout. Faltavam fontes e o texto saía de seus quadros. Talvez você precise substituir fontes e reparar o layout."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
@@ -333,8 +333,8 @@
       "t": "Seus arquivos do InDesign vão abrir?"
     },
     "alt:indesign:compat.body": {
-      "h": "8497c04be9e1",
-      "t": "**Arquivos IDML retornados perderam as primeiras páginas, moveram quadros e mudaram quebras de linha**, e alguns textos perderam itálico ou espaçamento de parágrafo. Um arquivo exportado travou o InDesign ao reabrir, e três mudaram de cor depois de perder seus perfis de cor.\n\nEscolher a pasta das imagens no painel Links do DesignCraft trouxe de volta imagens ausentes ao incorporá-las, embora ilustrações EPS tenham continuado ausentes. Mesmo com as fontes originais instaladas, os quadros cortaram o texto, e o DesignCraft remove notas finais sem aviso."
+      "h": "f88a5314ef5a",
+      "t": "Alguns arquivos IDML que devolvemos do DesignCraft **perderam as páginas iniciais**. Os quadros se moveram, as quebras de linha mudaram e parte do texto perdeu o itálico ou o espaçamento entre parágrafos. Um arquivo fez o InDesign fechar nas duas vezes que o abrimos. Alguns layouts mudaram de cor e perderam seus perfis de cor. Não conseguimos saber se perder os perfis causou a mudança de cor.\n\nEscolher a pasta das imagens no painel Links do DesignCraft trouxe de volta as imagens ausentes ao incorporá-las, embora as artes EPS continuassem ausentes. Mesmo com as fontes originais instaladas, os quadros cortavam o texto, e o DesignCraft descarta notas de fim sem aviso."
     },
     "alt:indesign:compat.evidence": {
       "h": "6e8cc8039d9e",
@@ -345,8 +345,8 @@
       "t": "**Mantenha o arquivo original do InDesign.** O Scribus teve dificuldade para abrir layouts em IDML, e a maioria dos arquivos editados no DesignCraft mudou ao ser reaberta no InDesign."
     },
     "alt:indesign:compat.table.caption": {
-      "h": "9c3a44249aa8",
-      "t": "O DesignCraft conta layouts editados e reabertos no InDesign; o Scribus conta apenas a abertura, já que não consegue salvar IDML."
+      "h": "318f995da847",
+      "t": "Verificamos os layouts do DesignCraft depois de editá-los e reabri-los no InDesign. No Scribus, verificamos apenas a importação, porque ele não consegue exportar IDML."
     },
     "alt:indesign:compat.table.col[0]": {
       "h": "dd5442e4a641",
@@ -365,36 +365,36 @@
       "t": "O que esperar"
     },
     "alt:indesign:compat.table.row[0].c[0]": {
-      "h": "dc72f6a841b2",
-      "t": "Abriu dois arquivos no Mac e um no Linux"
+      "h": "cb2606337cd1",
+      "t": "Abriu nossas amostras nas edições web e para Linux"
     },
     "alt:indesign:compat.table.row[0].c[1]": {
-      "h": "ddbbad8277a7",
-      "t": "5 passaram, 11 falharam. Nenhum dos cinco que passaram tinha imagens vinculadas, e quatro vieram de um único projeto."
+      "h": "442fb2242a2a",
+      "t": "A maioria mudou no caminho de volta ao InDesign."
     },
     "alt:indesign:compat.table.row[0].c[2]": {
-      "h": "845ae541bf4d",
-      "t": "Somente IDML. As nove diagramações com imagens vinculadas falharam, embora nem sempre as imagens fossem a causa."
+      "h": "b17bd4869561",
+      "t": "Somente IDML. Nenhum layout que tentamos com imagens vinculadas voltou intacto, embora as imagens nem sempre fossem a causa."
     },
     "alt:indesign:compat.table.row[0].c[3]": {
-      "h": "21146d66989e",
-      "t": "Todos os quatro arquivos .indd abertos com a ferramenta de linha de comando perderam texto. Mesmo com as fontes instaladas, **três quadros cortaram texto** em um livreto de 28 páginas."
+      "h": "d5e63fa5f04b",
+      "t": "Todos os arquivos .indd que tentamos com a ferramenta de linha de comando perderam texto. Mesmo com as fontes originais instaladas, nosso livreto tinha **texto cortado**."
     },
     "alt:indesign:compat.table.row[1].c[0]": {
       "h": "6f748bedd3b5",
       "t": "Não consegue abrir .indd"
     },
     "alt:indesign:compat.table.row[1].c[1]": {
-      "h": "973a1174e8af",
-      "t": "1 de 20 abriu sem erros"
+      "h": "c7e7223dea6f",
+      "t": "Quase todos precisaram de reparos ou abriram vazios"
     },
     "alt:indesign:compat.table.row[1].c[2]": {
       "h": "d5b342d3f2b9",
       "t": "Só seu próprio formato .sla"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "c076e9cc18f1",
-      "t": "Dos 20 layouts IDML, **19 precisaram de reparos ou abriram vazios**. Quinze usavam fontes erradas mesmo com as fontes instaladas, quatro deixaram as formas vermelhas e um abriu vazio."
+      "h": "af4c37f84916",
+      "t": "O Scribus geralmente usava **as fontes erradas** mesmo com as corretas instaladas. Algumas formas ficaram vermelhas e um layout abriu vazio."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",
@@ -405,8 +405,8 @@
       "t": "**O InDesign custa $22.99 por mês** no plano anual nos EUA, com teste grátis de 7 dias. Verificado em dezembro de 2026."
     },
     "orig:indesign:guideLink": {
-      "h": "310f59afe455",
-      "t": "Compare a alternativa gratuita ao InDesign"
+      "h": "a24f6b158da3",
+      "t": "Compare alternativas gratuitas ao InDesign"
     },
     "orig:indesign:win.alt": {
       "h": "6faf8f5d7eb1",
@@ -437,8 +437,8 @@
       "t": "Como cronometramos e cada rodada"
     },
     "cmp:indesign:gridIntro": {
-      "h": "b418841741a2",
-      "t": "**O InDesign sai na frente em livros longos, tabelas grandes e revisões em equipe.** Os três cobrem o trabalho diário de diagramação.\n\nNo Mac, o DesignCraft no Agent-Native abriu uma página de texto e um folheto de oito páginas com imagens. Ele substituiu as fontes ausentes em ambos. Nossas edições foram mantidas nas cópias em DesignCraft, mas não é possível salvar de volta em .indd. Os resultados de PDF/X se referem apenas à ferramenta de linha de comando."
+      "h": "22e4c19a648f",
+      "t": "Os três apps lidam com o layout diário. **O InDesign sai na frente** em livros longos, tabelas grandes e revisões de equipe.\n\nSe você precisar devolver um arquivo .indd editável, continue com o InDesign. A edição web do DesignCraft manteve nossas edições em suas próprias cópias e substituiu as fontes ausentes. Ele não consegue salvar .indd. Nossos resultados de PDF/X do DesignCraft cobrem apenas a ferramenta de linha de comando."
     },
     "cmp:indesign:takeaway": {
       "h": "13c4ed159197",
@@ -449,8 +449,8 @@
       "t": "O InDesign é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nVerificamos a importação de .indd e PDF/X no DesignCraft 0.23.0 pela linha de comando. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto. No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Um folheto de oito páginas abriu com todas as oito páginas e suas imagens. A primeira página correspondeu ao PDF de referência. O DesignCraft substituiu seis fontes e manteve nossa edição depois que salvamos e reabrimos seu próprio arquivo. Nossa sessão automatizada não gerou um arquivo PDF nem IDML. Não tentamos exportar esses layouts importados manualmente. Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o DesignCraft pelo Get, adicionamos dois capítulos pelo seletor de arquivos e reabrimos o PDF exportado do livro com todas as oito páginas. A imagem de capa dentro do EPUB exportado correspondeu byte a byte ao arquivo que escolhemos. Também testamos quadros encadeados, estilos, mesclagem de dados e EPUB nessa edição web (0.22.0). Se apenas o app desktop do fabricante tiver um recurso, ele conta como parcial.\n\nAbrimos quatro documentos do InDesign, de uma a 28 páginas, com a ferramenta de linha de comando do DesignCraft 0.23.0. Os quatro abriram. Para o livreto de 28 páginas, tínhamos as fontes e imagens originais e comparamos tudo com o PDF criado pelo InDesign. A maior diferença foi de 6.8% dos pixels em uma página. Em uma página típica, ficou entre 2% e 3%. Abrimos os outros três arquivos sem as fontes originais, e os quatro perderam algum texto. O conversor usado pelo DesignCraft foi desenvolvido com arquivos da mesma coleção pública, então seus arquivos podem ter resultados piores. Exportamos EPUBs com a ferramenta de linha de comando do DesignCraft e na edição web. Não testamos a exportação de slides do PowerPoint.\n\nPara os recursos, cada sim completo vale um ponto, parcial vale meio ponto e não vale zero.\n\nAs fontes de feedback dos usuários de cada app estão listadas junto com as avaliações. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, porque as pessoas as usam para relatar problemas.\n\nPara contar os layouts, abrimos os arquivos de intercâmbio IDML do InDesign na edição web 0.22.0 do DesignCraft, fizemos uma alteração de texto planejada em cada um e salvamos novamente em IDML. O InDesign abriu os arquivos por script; não os abrimos manualmente. Comparamos com a cópia reaberta pelo próprio InDesign, então mudanças feitas pelo InDesign não contam contra o DesignCraft. 5 dos 16 layouts passaram. Escolhemos 20, mas quatro não têm resultado. Em três, a cópia reaberta pelo próprio InDesign ocultou mais de meia página ou cortou mais da metade do texto, então não havia uma comparação justa. No quarto, não tínhamos permissão para tirar fotos. Excluímos cada um dos quatro antes de obter um resultado. A nota considera 16 layouts. A pontuação do Scribus considera seus 20 layouts. Um dos onze que falharam foi porque o InDesign travou nas duas vezes em que abrimos o arquivo salvo pelo DesignCraft.\n\nPara o Scribus, as respostas vêm do manual dos desenvolvedores e da lista de recursos da versão 1.6.7. Criamos o boletim mostrado nas imagens com a versão 1.6.3 no Linux, usando um script.\n\nTambém abrimos arquivos IDML do InDesign no Scribus 1.6.3 no Linux, usando o pacote do Debian, não a versão mais recente. Contamos 20 layouts, todos feitos por outras pessoas e com as fontes usadas no texto visível. Primeiro escolhemos 20 e os testamos, mas deixamos seis de fora porque precisavam de fontes que não existem no nosso sistema Linux. Substituímos esses seis por outros, escolhidos antes de o Scribus abrir qualquer um deles. Comparamos páginas, texto, fontes, quadros, imagens e cores com o próprio arquivo IDML, porque não tínhamos um PDF do InDesign. Ao contrário do teste do DesignCraft, neste teste apenas abrimos os arquivos, porque o Scribus não consegue salvar em IDML. Um dos 20 não teve erros, 18 tiveram erros e um ficou vazio. Em 15, o texto apareceu com a fonte errada, embora a fonte correta estivesse instalada. Mesmo sem esse problema de fonte, poucos layouts passariam para receber uma nota melhor que D. Alguns perderam texto ou tiveram texto cortado, e parte disso também pode acontecer no InDesign. Em quatro, as formas ficaram vermelhas. Em três, o texto das páginas-mestre foi impresso sobre a página ou desapareceu. O D se refere à abertura dos layouts do InDesign, não à qualidade do que você cria no Scribus.\n\nO Scribus 1.6 só consegue localizar e substituir em um texto vinculado por vez, então não pôde substituir as 52 legendas separadas no nosso livro de 112 páginas no Mac. Medimos o Scribus 1.6.1 contra o DesignCraft 0.22.0 em um teste separado no Mac, abrindo, exportando e salvando esse livro."
     },
     "cmp:indesign:row:open-indd-files.note": {
-      "h": "fb9b59b2de6a",
-      "t": "No Linux, o DesignCraft abriu um folheto .indd e manteve nossa edição de título em seu próprio formato. Sua ferramenta de linha de comando abriu todos os quatro arquivos .indd que testamos separadamente, mas cada um perdeu texto. Três não tinham as fontes originais. O DesignCraft também descarta notas de fim sem aviso. O Scribus precisa de uma cópia IDML e, mesmo assim, a maioria dos layouts precisou de reparos ou abriu vazia."
+      "h": "58660a1beeed",
+      "t": "O DesignCraft manteve nossa edição do título em seu próprio formato no Linux, mas o texto do folheto transbordou com fontes substitutas. Sua ferramenta de linha de comando separada perdeu texto em todos os arquivos .indd que tentamos, mesmo em um com as fontes originais. O DesignCraft também descarta notas de fim sem aviso. O Scribus precisa de uma cópia em IDML e, mesmo assim, a maioria dos layouts precisou de reparos ou abriu vazia."
     },
     "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
       "h": "11622d77559e",
@@ -473,8 +473,8 @@
       "t": "O InDesign e o DesignCraft listam fontes faltando, imagens faltando e texto que não cabe, e podem reunir tudo em uma pasta. O Scribus avisa sobre imagens faltando e texto que não cabe antes de você imprimir ou exportar. Ele também pode reunir tudo em uma pasta."
     },
     "cmp:indesign:row:pdf-x-files-for-printers.note": {
-      "h": "52770e03cc0d",
-      "t": "Fotos comuns passam no PDF/X-4 do DesignCraft, enquanto cores RGB no layout ou em um PDF inserido podem falhar na verificação. O PDF/X-1a mais antigo converte RGB automaticamente, embora um relatório aberto descreva faixas cinzas ou marrons em gradientes azuis. O Scribus exporta PDF/X-1a, PDF/X-3 e PDF/X-4."
+      "h": "62e152362f04",
+      "t": "Verificamos os arquivos PDF/X do DesignCraft apenas com a ferramenta de linha de comando. Fotos comuns passaram na verificação PDF/X-4, mas cores RGB no layout ou um PDF inserido podem fazê-la falhar. O PDF/X-1a converte o RGB automaticamente, embora um usuário tenha relatado faixas cinzas ou marrons em gradientes azuis. O Scribus exporta PDF/X-1a, PDF/X-3 e PDF/X-4."
     },
     "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
       "h": "19fd2266fcb5",
@@ -497,12 +497,12 @@
       "t": "No DesignCraft, use File → Export EPUB → Choose para escolher uma capa. Nosso ebook manteve a imagem original. Na edição web do DesignCraft, os dois capítulos apareceram no sumário do ebook depois que definimos o estilo de título para exportar como h1, ligamos Split Document nesse estilo e dividimos o livro por tags de exportação. Se você precisa de páginas fixas, o DesignCraft salva cada uma como imagem em vez de texto editável. O Scribus exporta PDF, PostScript e XPS, sem exportação para EPUB."
     },
     "cmp:indesign:row:open-and-save-idml.note": {
-      "h": "1ca4d81f60b7",
-      "t": "IDML é o formato de troca para mover um layout entre os dois. Os criadores do DesignCraft dizem que a viagem de volta não está provada em arquivos reais, e o DesignCraft descarta notas finais ao abrir um arquivo IDML. O Scribus importa IDML. Ele não pode salvar IDML de volta."
+      "h": "89616aefcbf0",
+      "t": "O DesignCraft pode devolver um arquivo IDML editável ao InDesign, mas a maioria dos layouts que tentamos mudou ao voltar. O DesignCraft descarta notas de fim silenciosamente ao importar. O Scribus pode importar IDML, mas não pode exportá-lo."
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "91bb76939267",
-      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Nossos dois capítulos preencheram as páginas 1–4 e 5–8 de um único PDF. Não testamos um índice remissivo compartilhado. O Scribus constrói um sumário, mas sua folha de dados estável não lista índice. Não encontramos sincronização de livro em vários arquivos em sua folha de dados."
+      "h": "c68ccb0764a7",
+      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Os números de página continuaram de um capítulo para o outro no nosso PDF. Não testamos um índice compartilhado. O Scribus cria um sumário, mas sua ficha de dados da versão estável não lista nem um índice nem uma forma de sincronizar capítulos entre arquivos."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -557,8 +557,8 @@
       "t": "O DesignCraft pode abrir meus arquivos .indd?"
     },
     "cmp:indesign:qa[0][1]": {
-      "h": "385cac4478e0",
-      "t": "Sim. Salve uma cópia em DesignCraft para continuar editando. No Mac, ambos os arquivos foram reabertos com nossas edições. O app para Linux abriu um folheto, embora faltassem quatro fontes. Também testamos quatro arquivos com a ferramenta de linha de comando. Mesmo com as fontes originais instaladas, parte do texto deixou de caber nos quadros. Notas de fim desaparecem sem aviso."
+      "h": "df3379110c1f",
+      "t": "**Sim, alguns. Tente uma cópia antes de cancelar.** A edição web do DesignCraft manteve nossas edições em seus próprios arquivos. No Linux, nosso folheto tinha fontes ausentes e texto transbordando. A ferramenta de linha de comando separada perdeu texto em todos os arquivos que tentamos, mesmo em um livreto com suas fontes originais instaladas. O DesignCraft também descarta notas de fim sem aviso."
     },
     "cmp:indesign:qa[0][2]": {
       "h": "6e8cc8039d9e",
@@ -581,8 +581,8 @@
       "t": "O DesignCraft está pronto para trabalho pago de impressão?"
     },
     "cmp:indesign:qa[2][1]": {
-      "h": "06fff777f6a1",
-      "t": "Para um panfleto ou livreto simples, com uma prova impressa, pode estar. Seus criadores ainda o chamam de versão inicial de teste."
+      "h": "945daac8a1a6",
+      "t": "Para um folheto ou livreto simples, pode ser. Consiga primeiro uma prova impressa, porque o DesignCraft ainda está em pré-alfa. Verificamos o PDF/X apenas com a ferramenta de linha de comando. Cores RGB ou um PDF inserido podem fazer sua verificação PDF/X-4 falhar, e um usuário relatou faixas em gradientes azuis com o PDF/X-1a."
     },
     "cmp:indesign:qa[2][2]": {
       "h": "f7b8528380d0",

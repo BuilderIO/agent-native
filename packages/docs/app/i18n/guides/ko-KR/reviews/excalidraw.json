@@ -145,8 +145,8 @@
       "t": "PNG나 SVG를 빈 Excalidraw 캔버스로 끌어다 놓으세요. 장면이 포함되지 않으면 그림이 하나의 이미지로 움직입니다."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10개 중 10개 열림"
+      "h": "02eeb60f9532",
+      "t": "모든 순서도 열림"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "원본이 업데이트되지 않음"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**Mermaid 텍스트는 별도로 최신 상태로 유지하세요.** 변환된 다이어그램을 편집해도 원래 Mermaid 텍스트는 업데이트되지 않습니다(Excalidraw 변환 라이브러리로 확인했을 때 레이블을 바꿔도 소스 텍스트는 그대로였습니다)."
+      "h": "aa83e2a18139",
+      "t": "**Mermaid 텍스트는 별도로 최신 상태로 유지하세요.** 변환된 다이어그램을 편집해도 원래 Mermaid 텍스트는 업데이트되지 않습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "발표용이라면 캔버스에서 다이어그램을 완성할 수 있습니다. 팀이 다이어그램을 문서에 보관한다면 먼저 거기서 Mermaid 텍스트를 편집하세요."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "캔버스에서 편집한 내용은 Mermaid 원본을 업데이트하지 않습니다. Excalidraw 변환 라이브러리에서 라벨을 바꿨을 때 원본 텍스트는 그대로였습니다."
+      "h": "fa0f9cd914ed",
+      "t": "캔버스에서 편집한 내용은 Mermaid 원본을 업데이트하지 않습니다. 캔버스에서 라벨을 바꿨을 때 원래 Mermaid 텍스트는 그대로였습니다."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "Draft, Review, Publish 다이어그램이 있는 Excalidraw 웹 앱에서 Save to disk, Shareable link, Excalidraw+ 옵션을 표시하는 Save to 대화상자가 열리고, Escape를 누르면 대화상자가 닫혀 다이어그램으로 돌아갑니다"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "자체 호스팅 웹 앱에서 Embed scene을 켠 상태와 끈 상태로 같은 그림을 PNG와 SVG로 내보냈습니다. 각 파일마다 Linux에서 Chromium을 따로 실행해 빈 캔버스에 끌어다 놓았습니다. File > Open은 사용하지 않았습니다. 호환성 등급에는 Mermaid 테스트만 반영됩니다."
+      "h": "0b05b01e8f55",
+      "t": "자체 호스팅 웹 앱에서 Embed scene을 켠 상태와 끈 상태로 같은 그림을 PNG와 SVG로 내보냈습니다. 각 파일마다 Linux에서 Chromium을 따로 실행해 빈 캔버스에 끌어다 놓았습니다. File > Open은 사용하지 않았습니다. 호환성 등급에는 Mermaid 테스트(공개 .mmd 순서도 10개 중 10개가 편집 가능한 상자와 화살표로 열렸으며, Excalidraw 변환 라이브러리에서 레이블을 바꿔도 원래 Mermaid 텍스트는 그대로였음)만 반영됩니다."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
