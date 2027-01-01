@@ -617,8 +617,8 @@
       "t": "Mac 上的 AppFlowy、Notion 和 AFFiNE"
     },
     "cmp:notion:row:relations.note": {
-      "h": "655ba06b1470",
-      "t": "AppFlowy 支持数据表双向关联。重命名一个项目后，关联的数据表会立刻更新，且重启后依然保留。"
+      "h": "439812a0af25",
+      "t": "AppFlowy 的 Two-way relation 会在您重命名项目时保持关联数据表同步更新，而且我们的关联在重启后依然保留。"
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",

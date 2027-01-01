@@ -617,8 +617,8 @@
       "t": "Mac版のAppFlowy、Notion、AFFiNE"
     },
     "cmp:notion:row:relations.note": {
-      "h": "655ba06b1470",
-      "t": "AppFlowy はテーブル間の双方向リレーションに対応しています。項目名を変更するとリンク先のテーブルがすぐ更新され、再起動後も保持されます。"
+      "h": "439812a0af25",
+      "t": "AppFlowy の Two-way relation は項目名を変更するとリンク先のテーブルを更新し続け、私たちのリンクは再起動後も保持されました。"
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",

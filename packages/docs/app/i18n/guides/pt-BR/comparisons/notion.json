@@ -617,8 +617,8 @@
       "t": "AppFlowy, Notion e AFFiNE no Mac"
     },
     "cmp:notion:row:relations.note": {
-      "h": "655ba06b1470",
-      "t": "O AppFlowy oferece suporte a relações bidirecionais entre tabelas. Renomear um item atualiza as tabelas vinculadas na hora e sobrevive a uma reinicialização."
+      "h": "439812a0af25",
+      "t": "A função Two-way relation do AppFlowy mantém as tabelas vinculadas atualizadas quando você renomeia um item, e nossos vínculos sobreviveram a uma reinicialização."
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",

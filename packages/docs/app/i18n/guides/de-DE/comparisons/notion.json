@@ -617,8 +617,8 @@
       "t": "AppFlowy, Notion und AFFiNE auf dem Mac"
     },
     "cmp:notion:row:relations.note": {
-      "h": "655ba06b1470",
-      "t": "AppFlowy unterstützt zweiseitige Tabellenverknüpfungen. Das Umbenennen eines Eintrags aktualisiert verknüpfte Tabellen sofort und übersteht einen Neustart."
+      "h": "439812a0af25",
+      "t": "Mit der Two-way relation von AppFlowy bleiben verknüpfte Tabellen beim Umbenennen eines Eintrags aktualisiert, und unsere Verknüpfungen überstanden einen Neustart."
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",

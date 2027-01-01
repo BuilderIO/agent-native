@@ -617,8 +617,8 @@
       "t": "Mac의 AppFlowy, Notion, AFFiNE"
     },
     "cmp:notion:row:relations.note": {
-      "h": "655ba06b1470",
-      "t": "AppFlowy는 양방향 표 연결을 지원합니다. 항목 이름을 바꾸면 연결된 표가 즉시 업데이트되며 재시작 후에도 유지됩니다."
+      "h": "439812a0af25",
+      "t": "AppFlowy의 Two-way relation은 항목 이름을 바꾸면 연결된 표를 계속 최신 상태로 유지하며, 테스트한 연결도 재시작 후 그대로 유지되었습니다."
     },
     "orig:notion:ch[1].fit": {
       "h": "c07ad4db3a6c",
