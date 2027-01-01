@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "RAW 사진을 원본 크기의 JPEG로 변환하는 방법",
     "photos": "RAW 사진이 이미 Mac의 사진 앱에 있나요? 다른 건 필요 없습니다. 사진을 선택하고 **파일 → 내보내기 → 3장의 사진 내보내기…**를 고르세요. 3 자리에는 선택한 사진 수가 표시됩니다. **사진 종류**를 **JPEG**로 설정하세요. **크기**가 보이지 않으면 ‘사진 종류’ 옆의 화살표를 클릭하세요. 그런 다음 **전체 크기**를 선택하세요. **무수정 원본 내보내기**는 고르지 마세요. RAW 파일이 그대로 나옵니다.",
-    "description": "LightCraft는 무료 오픈 소스 사진 편집기입니다. 여러 RAW 사진을 원래 크기 그대로 JPEG로 한 번에 내보낼 수 있습니다.",
+    "description": "Mac의 사진 앱에서, 또는 어떤 컴퓨터에서든 무료로 LightCraft에서 RAW 사진을 전체 크기 JPEG로 변환하세요. 그런 다음 크기가 줄지 않았는지 확인하세요.",
+    "lightcraft": "사진이 사진 앱에 없거나 Windows나 Linux를 쓴다면 아래 단계대로 LightCraft를 사용하세요. 무료 오픈 소스 사진 편집기입니다.",
     "step1": {
       "heading": "1. RAW 파일 가져오기",
       "caption": "All Photos에 RAW 파일 세 개가 나타납니다.",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. 내보낼 사진 선택하기",
       "caption": "세 장을 선택하면 버튼에 Export 3 Photos라고 표시됩니다.",
-      "text1": "**All Photos**에서 첫 번째 썸네일을 클릭하세요. Mac에서는 **Command**를 누른 채 추가할 사진을 하나씩 클릭하세요. 선택을 해제하려면 **Command**를 누른 채 다시 클릭하세요.",
+      "text1": "**All Photos**에서 첫 번째 썸네일을 클릭하세요. Mac에서는 **Command**, Windows나 Linux에서는 **Ctrl** 키를 누른 채 추가할 사진을 하나씩 클릭하세요. 선택을 해제하려면 같은 키를 누른 채 다시 클릭하세요.",
       "text2": "오른쪽 위의 **Export** 화살표를 누르세요. 창에 표시된 사진 수가 맞지 않으면 취소하고 선택을 수정한 뒤 내보내세요."
     },
     "step3": {
       "heading": "3. 원본 크기 유지하기",
-      "caption": "Full size를 선택하면 2048픽셀 제한이 사라집니다. 영상에서는 사진 세 장의 JPEG 사본으로 설정을 보여 줍니다.",
+      "caption": "Full size를 선택하면 2048픽셀 제한이 사라집니다.",
       "text1": "**JPEG**를 선택하고 **Full size**를 체크하세요. **Long Edge**와 **2048px** 설정이 사라집니다. 제한을 그대로 두면 긴 변이 6000픽셀인 사진이 2048픽셀로 줄어듭니다."
     },
     "step4": {
       "heading": "4. ZIP 파일 저장하기",
-      "caption": "LightCraft Export.zip을 저장하세요. 영상에서는 대기 시간 일부를 생략했습니다.",
-      "text1": "세 장을 선택했다면 **Export 3 Photos**를 누르세요. **LightCraft Export.zip**을 사용하지 않은 이름으로 저장하세요. Finder에서 두 번 클릭한 뒤 JPEG 개수를 확인하세요.",
-      "text2": "Finder에서 JPEG를 선택하세요. **File → Get Info**를 선택하고 **More Info**를 펼쳐 **Dimensions**를 원본과 비교하세요. 자르지 않은 사진은 픽셀 크기가 같아야 합니다.",
+      "caption": "LightCraft Export.zip을 저장하세요.",
+      "text1": "세 장을 선택했다면 **Export 3 Photos**를 누르세요. **LightCraft Export.zip**을 사용하지 않은 이름으로 저장하세요. 압축을 푼 뒤 JPEG 개수를 확인하세요.",
+      "text2": "Mac에서는 Finder에서 JPEG를 선택하고 **File → Get Info**를 선택한 뒤 **More Info**를 펼치세요. Windows에서는 JPEG를 마우스 오른쪽 버튼으로 클릭하고 **Properties**를 선택한 뒤 **Details**를 여세요. **Dimensions**를 원본과 비교하세요. 자르지 않은 사진은 픽셀 크기가 같아야 합니다.",
       "text3": "긴 변이 2048이면 **Full size**를 체크하고 다시 내보내세요."
     },
-    "credit": "Mac에서 LightCraft 0.23.0과 raw.pixls.us의 CC0 사진을 사용했습니다.",
+    "credit": "Mac에서 LightCraft 0.23.0과 raw.pixls.us의 CC0 사진을 사용했습니다. Full size 영상에는 사진 세 장의 JPEG 사본이 나옵니다. 저장 영상에서는 대기 시간 일부를 생략했습니다.",
+    "method": "테스트 방법",
     "support": "LightCraft 지원 카메라",
     "compare": "Lightroom 대체 앱 비교",
     "optional": "5. LightCraft 맞춤 설정",

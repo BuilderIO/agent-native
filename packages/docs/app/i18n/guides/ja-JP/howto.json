@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "RAW 写真を元のサイズの JPEG に変換する方法",
     "photos": "RAW 写真がすでに Mac の「写真」アプリにあるなら、ほかに必要なものはありません。写真を選択し、**ファイル → 書き出す → 3枚の写真を書き出す…** を選びます。3 の部分には選んだ枚数が表示されます。**写真の種類**を **JPEG** に設定します。**サイズ**が表示されていない場合は、「写真の種類」の横の矢印をクリックします。次に**フルサイズ**を選びます。**未編集のオリジナルを書き出す**は選ばないでください。RAW ファイルがそのまま書き出されます。",
-    "description": "LightCraft は無料のオープンソース写真編集アプリです。複数の RAW 写真を、縦横のピクセル数を変えずに JPEG として一括で書き出せます。",
+    "description": "RAW 写真を、Mac の「写真」アプリか、どのコンピュータでも無料で使える LightCraft でフルサイズの JPEG に変換します。最後に、縮小されていないか確認します。",
+    "lightcraft": "写真が「写真」アプリに入っていない場合や、Windows や Linux の場合は、下記の手順を LightCraft で行います。無料のオープンソース写真編集アプリです。",
     "step1": {
       "heading": "1. RAW ファイルを読み込む",
       "caption": "All Photos に 3 枚の RAW 写真が表示されます。",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. 書き出す写真を選ぶ",
       "caption": "3 枚を選ぶとボタンに Export 3 Photos と表示されます。",
-      "text1": "**All Photos** で最初のサムネイルをクリックします。Mac では **Command** を押しながら追加する写真をクリックします。選択を解除するには **Command** を押しながらもう一度クリックします。",
+      "text1": "**All Photos** で最初のサムネイルをクリックします。Mac では **Command**、Windows や Linux では **Ctrl** を押しながら追加する写真をクリックします。選択を解除するには、同じキーを押しながらもう一度クリックします。",
       "text2": "右上の **Export** の矢印をクリックします。ダイアログの枚数が違っていたらキャンセルし、選び直してから書き出します。"
     },
     "step3": {
       "heading": "3. 元のサイズを保つ",
-      "caption": "Full size で 2048 ピクセルの制限が解除されます。この動画では 3 枚の写真の JPEG コピーで設定を示しています。",
+      "caption": "Full size で 2048 ピクセルの制限が解除されます。",
       "text1": "**JPEG** を選び、**Full size** にチェックを入れます。**Long Edge** と **2048px** の設定が消えます。制限を残すと長辺が 6000 ピクセルの写真でも 2048 ピクセルに縮小されます。"
     },
     "step4": {
       "heading": "4. ZIP ファイルを保存する",
-      "caption": "LightCraft Export.zip を保存します。動画では待ち時間の一部を省いています。",
-      "text1": "3 枚選んだ場合は **Export 3 Photos** をクリックします。**LightCraft Export.zip** を既存のファイルと重ならない名前で保存し、Finder でダブルクリックして JPEG の数を確認します。",
-      "text2": "Finder で JPEG を選び、**File → Get Info** を選択します。**More Info** を開き、**Dimensions** を元の写真と比較します。切り抜いていなければ縦横のピクセル数が一致します。",
+      "caption": "LightCraft Export.zip を保存します。",
+      "text1": "3 枚選んだ場合は **Export 3 Photos** をクリックします。**LightCraft Export.zip** を既存のファイルと重ならない名前で保存し、解凍して JPEG の数を確認します。",
+      "text2": "Mac では Finder で JPEG を選び、**File → Get Info** を選択して **More Info** を開きます。Windows では JPEG を右クリックし、**Properties** を選んで **Details** を開きます。**Dimensions** を元の写真と比較します。切り抜いていなければ縦横のピクセル数が一致します。",
       "text3": "長辺が 2048 なら **Full size** をオンにして書き出し直します。"
     },
-    "credit": "Mac 版 LightCraft 0.23.0 と raw.pixls.us の CC0 写真を使用しました。",
+    "credit": "Mac 版 LightCraft 0.23.0 と raw.pixls.us の CC0 写真を使用しました。Full size の動画では 3 枚の写真の JPEG コピーを使っています。保存の動画では待ち時間の一部を省いています。",
+    "method": "検証方法",
     "support": "LightCraft の対応カメラ",
     "compare": "Lightroom の代替アプリを比較",
     "optional": "5. LightCraft をカスタマイズする",

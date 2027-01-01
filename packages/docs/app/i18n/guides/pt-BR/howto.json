@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "Como converter fotos RAW em JPEG no tamanho original",
     "photos": "Suas fotos RAW já estão no app Fotos do Mac? Você não precisa de mais nada. Selecione-as e escolha **Arquivo → Exportar → Exportar 3 Fotos…**, com a sua quantidade no lugar do 3. Defina **Tipo da Foto** como **JPEG**. Se **Tamanho** não aparecer, clique na seta ao lado de Tipo da Foto. Depois escolha **Tamanho Original**. Evite **Exportar Original Não Modificado**, que devolve o arquivo RAW.",
-    "description": "O LightCraft é um editor de fotos gratuito e de código aberto. Você pode exportar um lote de fotos RAW em JPEG mantendo as dimensões originais.",
+    "description": "Converta fotos RAW em JPEGs de tamanho original no app Fotos do Mac, ou de graça no LightCraft em qualquer computador. Depois confira se nada foi reduzido.",
+    "lightcraft": "Se suas fotos não estão no app Fotos, ou se você usa Windows ou Linux, siga os passos abaixo no LightCraft. É um editor de fotos gratuito e de código aberto.",
     "step1": {
       "heading": "1. Importe os arquivos RAW",
       "caption": "Os três arquivos RAW aparecem em All Photos.",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. Selecione as fotos para exportar",
       "caption": "Com três fotos selecionadas, o botão mostra Export 3 Photos.",
-      "text1": "Em **All Photos**, clique na primeira miniatura. No Mac, segure **Command** e clique em cada foto adicional. Para desmarcar uma foto, clique nela novamente segurando **Command**.",
+      "text1": "Em **All Photos**, clique na primeira miniatura. Segure **Command** no Mac, ou **Ctrl** no Windows ou Linux, e clique em cada foto adicional. Para desmarcar uma foto, clique nela novamente segurando a mesma tecla.",
       "text2": "Clique na seta **Export** no canto superior direito. Confira o total de fotos na janela. Se estiver errado, cancele e ajuste a seleção antes de exportar."
     },
     "step3": {
       "heading": "3. Mantenha as dimensões originais",
-      "caption": "Full size remove o limite de 2048 pixels. O vídeo mostra a configuração com cópias JPEG das três fotos.",
+      "caption": "Full size remove o limite de 2048 pixels.",
       "text1": "Escolha **JPEG** e marque **Full size**. Os controles **Long Edge** e **2048px** desaparecem. Com o limite ativo, o lado maior de uma foto de 6000 pixels cairia para 2048 pixels."
     },
     "step4": {
       "heading": "4. Salve o ZIP",
-      "caption": "Salve LightCraft Export.zip. O vídeo omite parte da espera.",
-      "text1": "Se selecionou três fotos, clique em **Export 3 Photos**. Salve **LightCraft Export.zip** com um nome disponível. Clique duas vezes nele no Finder e conte os JPEGs.",
-      "text2": "Selecione um JPEG no Finder. Escolha **File → Get Info**, expanda **More Info** e compare **Dimensions** com o original. Se a foto não foi recortada, as dimensões em pixels devem ser iguais.",
+      "caption": "Salve LightCraft Export.zip.",
+      "text1": "Se selecionou três fotos, clique em **Export 3 Photos**. Salve **LightCraft Export.zip** com um nome disponível. Descompacte o arquivo e conte os JPEGs.",
+      "text2": "No Mac, selecione um JPEG no Finder, escolha **File → Get Info** e expanda **More Info**. No Windows, clique nele com o botão direito, escolha **Properties** e abra **Details**. Compare **Dimensions** com o original. Se a foto não foi recortada, as dimensões em pixels devem ser iguais.",
       "text3": "Se o lado maior tiver 2048 pixels, marque **Full size** e exporte de novo."
     },
-    "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us.",
+    "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us. O vídeo de Full size mostra cópias JPEG das três fotos. O vídeo de salvamento omite parte da espera.",
+    "method": "Como testamos",
     "support": "Câmeras compatíveis com o LightCraft",
     "compare": "Comparar alternativas ao Lightroom",
     "optional": "5. Personalize o LightCraft",

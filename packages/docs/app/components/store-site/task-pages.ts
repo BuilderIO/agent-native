@@ -92,7 +92,7 @@ export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
   title: "The best Ghostty shaders and how to use them",
   description:
-    "See eight real Ghostty shaders in motion, from cursor trails and ripples to subtle bloom, aurora glow, and CRT scanlines, then copy the config lines to turn one on or off.",
+    "See eight Ghostty shaders in motion, from cursor trails and ripples to soft bloom, aurora glow and CRT scanlines. To use one, save its file and add one line to your config.",
 };
 export const ghosttyIterm2Guide = {
   path: "/apps/guides/ghostty-vs-iterm2/",
