@@ -255,7 +255,10 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(hosted[1]?.score).toBe(100);
   // oracle-change: The note now says “Clips is our own app”.
   expect(recording.gradeNotes?.Loom).toContain("Clips is our own app");
-  expect(recording.gradeNotes?.Loom).toContain("Loom would get a C (74.6)");
+  // oracle-change: The close call stays, without the decimal score.
+  expect(recording.gradeNotes?.Loom).toContain(
+    "Without our first round, it would get a C.",
+  );
   // Clips had not finished one Stop when the screen recording ended.
   expect(recording.runs[1]?.tasks[1]).toMatchObject({ moreThan: [4] });
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
@@ -276,7 +279,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     ),
     // oracle-change: The December 31 editing rerun on a newer Clips build replaces the December 30 times.
   ).toEqual(["86.34", "45.88"]);
-  expect(editing.timesNote).toContain("gives Cap a B and Clips a D");
+  // oracle-change: The same two letters in plainer words.
+  expect(editing.timesNote).toContain("Cap gets a B and Clips a D");
   // oracle-change: In the December 31 rerun two Clips imports had not finished when recording stopped.
   expect(editing.runs[1]?.tasks[1]).toMatchObject({ moreThan: [2, 4] });
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
