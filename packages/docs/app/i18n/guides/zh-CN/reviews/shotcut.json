@@ -73,8 +73,8 @@
       "t": "**你的 Premiere Pro 项目无法打开。** 我们也没有找到从 Premiere 导入可编辑时间线的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f0b203a6cec6",
-      "t": "**退出前请先关闭项目。** 每当我们在项目打开的情况下退出时，Shotcut 都会崩溃。我们保存的工作则完好无损。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**每次没关项目就退出时，Shotcut 都崩溃了。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -177,8 +177,8 @@
       "t": "您带来的内容"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "4d0fe2c2592b",
-      "t": "**你的素材和成品视频可以带走，但编辑带不走。** 我们尝试的项目和时间线没有一个能以编辑形式打开。"
+      "h": "55193f72a73b",
+      "t": "**你的素材和成品视频可以带走，但编辑带不走。**"
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,16 +193,16 @@
       "t": "Linux 不支持"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e833d8d96bd6",
-      "t": "Shotcut 没有导入它们的方法，我们尝试的三个示例项目没有一个能打开。"
+      "h": "54531d89df09",
+      "t": "Shotcut 无法导入 Premiere 项目。"
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "没有一个能作为可编辑项目打开"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "3f3d49b030de",
-      "t": "我们每种都试了一个，没有一个能以编辑形式打开。EDL 和 OpenTimelineIO 导入尚在计划中，所以目前**只有素材和成品视频能迁移**。"
+      "h": "c36c9639bd8a",
+      "t": "EDL 和 OpenTimelineIO 导入尚在计划中，所以目前**只有素材和成品视频能迁移**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "afc2e6af09e6",
@@ -365,8 +365,8 @@
       "t": "Shotcut 需要什么样的电脑？"
     },
     "rev:shotcut:qa[2][1]": {
-      "h": "c79607120fa7",
-      "t": "**处理 HD 视频至少需要 8 GB 内存和四个处理器核心。**处理 4K 视频则需要 16 GB 内存和八个核心。\n\nShotcut 可在 Windows 10 或 11、macOS 12 或更高版本，以及大多数较新的 Linux 版本上运行。如果您的 Mac 只能运行 macOS 11，请改用 24.11.17 版本。"
+      "h": "b936ca154951",
+      "t": "**处理 HD 视频至少需要 8 GB 内存和四个处理器核心。**处理 4K 视频则需要 16 GB 内存和八个核心。\n\nShotcut 可在 Windows 10 或 11、macOS 12 或更高版本，以及大多数较新的 Linux 版本上运行。如果您的 Mac 只能运行 macOS 11，请改用 Shotcut 24.11.17。"
     },
     "rev:shotcut:qa[2][2]": {
       "h": "80b6866caafe",
@@ -377,8 +377,8 @@
       "t": "我应该选 Shotcut 还是 Kdenlive？"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "7c7348b06e8b",
-      "t": "**如果你的视频简短直接，可以先用 Shotcut。** 如果你用多台相机拍摄，可以看看 Kdenlive。播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\nKdenlive 也能与其他编辑器交换时间线，但我们试过的项目都没能完整还原。一位用过这两款软件的人觉得 Shotcut 更简单，Kdenlive 功能更齐全，并建议您都试试看。"
+      "h": "68fc31425375",
+      "t": "**如果你的视频简短直接，可以先用 Shotcut。** 如果你用多台相机拍摄，可以看看 Kdenlive。播放期间点击某个机位即可切过去。\n\n在 Premiere 和 Kdenlive 之间转移剪辑时，请检查标题、淡入淡出和画面构图。一位用过这两款软件的人觉得 Shotcut 更简单，Kdenlive 功能更齐全，并建议您都试试看。"
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -389,8 +389,8 @@
       "t": "Shotcut 适合替代 Final Cut Pro 吗？"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "73a9dd1fd3b0",
-      "t": "**简单视频可以**，而且它也能在 Windows 和 Linux 上运行。你会失去磁性时间线、多机位、按画面内容搜索素材，以及无需绿幕抠出人物等功能。\n\nFinal Cut Pro 还能自动把宽镜头为手机重新取景。在我们这台 Mac 上，一部五分钟短片在 Shotcut 里导出约需 Final Cut Pro 四倍的时间。\n\n我们试过的那个 Final Cut Pro XML 文件没有以编辑形式打开。"
+      "h": "b95fac862df6",
+      "t": "**简单视频可以**，而且它也能在 Windows 和 Linux 上运行。你会失去磁性时间线、多机位、按画面内容搜索素材，以及无需绿幕抠出人物等功能。\n\nFinal Cut Pro 还能自动把宽镜头为手机重新取景。\n\n导出用时比 Final Cut Pro 长得多。Shotcut 无法导入 FCPXML 时间线。"
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -409,12 +409,12 @@
       "t": "26.9 版的安全公告"
     },
     "rev:shotcut:note:prproj": {
-      "h": "caf5c7f779e4",
-      "t": "我们在 Linux 上试过的三个 Premiere Pro 项目都无法在 Shotcut 中打开，因为它没有导入这些项目的功能。"
+      "h": "54531d89df09",
+      "t": "Shotcut 无法导入 Premiere 项目。"
     },
     "rev:shotcut:note:exchange": {
-      "h": "a0ecbaa034b5",
-      "t": "Shotcut 可以将基本剪辑列表导出为 EDL。我们在 Linux 上尝试的 EDL、OpenTimelineIO 和两个 XML 文件都无法作为可编辑项目打开。"
+      "h": "e9d6b17094aa",
+      "t": "Shotcut 能将剪辑列表导出为 EDL。如果拿到的是 EDL、OpenTimelineIO 或 Final Cut Pro XML 格式的剪辑，请做好从原始素材重新剪辑的准备。"
     },
     "rev:shotcut:note:captions": {
       "h": "2c0fe7899f5c",
@@ -573,16 +573,16 @@
       "t": "从编辑到导出，Shotcut 能处理多轨道影片吗？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "c52e8f158226",
-      "t": "标题、溶解、色彩和音乐都能放在一条时间线上。**我们的五分钟影片在同一台 Mac 上的导出时间约为 Final Cut Pro 的四倍**。"
+      "h": "1b02ff7ba118",
+      "t": "标题、溶解、色彩和音乐都能放在一条时间线上。"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
       "t": "硬件编解码在你开启之前是关闭的。我们还没有手动剪完一部完整的影片，一位评审报告称，播放带文字或效果的片段时会有卡顿。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "75e7eb32381f",
-      "t": "**每当我们在项目打开的情况下退出时，Shotcut 都会崩溃。** 先关闭项目可以防止崩溃。我们保存的工作完好无损。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**每次没关项目就退出时，Shotcut 都崩溃了。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -731,6 +731,10 @@
     "rev:shotcut:qa[6][2]": {
       "h": "8d643d6c1704",
       "t": "Shotcut 关于 27.1 预览版的公告"
+    },
+    "rev:shotcut:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "两款编辑器的速度评级来自不同的测试，不能直接比较。"
     }
   }
 }

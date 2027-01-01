@@ -257,8 +257,8 @@
       "t": "MuseScore StudioのMusicXMLガイド"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "ed1c7c194da8",
-      "t": "**無料アプリのどちらも.sibファイルを開けません。** 有料のSibelius版があるうちにMusicXMLを書き出してください。Sibelius Firstでは書き出せません。"
+      "h": "17902ba92809",
+      "t": "**無料アプリのどちらも .sib ファイルを開けません。** Sibelius First では書き出せないため、有料の Sibelius 版があるうちに MusicXML を書き出してください。以下の一致件数は、Sibelius から書き出した非常に難しい中世の楽譜に基づくものです。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -281,32 +281,32 @@
       "t": "Ultimateではパートを細かく操作できます"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "da601b1f4784",
-      "t": "**First では MusicXML を書き出せません**。Artist と Ultimate では書き出せます。パートを編集できるかどうかについては、Avid の公式ページの説明が一致していません。"
+      "h": "86bc3c388028",
+      "t": "**First では MusicXML を書き出せません。** Artist と Ultimate では書き出せます。無料版でパートを編集できるかどうかについては、Avid の公式ページの説明が一致していません。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
-      "h": "70466fbc61e2",
-      "t": "63曲中41曲が一致"
+      "h": "070d091e6c15",
+      "t": "約 3 分の 2 が一致"
     },
     "alt:sibelius:compat.table.row[1].c[1]": {
       "h": "2356dc3f35d3",
       "t": "タブでパートを切り替え"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "5f40232ed50a",
-      "t": "**リハーサル前にリズムを確認してください。** 4曲は歌詞だけが欠落していました。一致しなかった残りの18曲は、警告を無視しなければならず、音符の長さが変わっていました。"
+      "h": "2a0a1f6954b7",
+      "t": "**リハーサル前にリズムを確認してください。** いくつかの楽譜では歌詞だけが失われました。一致しなかった残りの楽譜は警告を無視して初めて開き、音符の長さが変わっていました。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
-      "h": "6513a78bf19b",
-      "t": "63曲中2曲が一致"
+      "h": "cdd2a728c6e4",
+      "t": "一致したものはほぼなし"
     },
     "alt:sibelius:compat.table.row[2].c[1]": {
       "h": "e1fc7b9b8fc0",
       "t": "1つのファイルで全パートを管理"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "9fbbf681fb43",
-      "t": "**PDFでもリズムが間違っていることがあります。** LilyPondは55件のPDFを生成しましたが、元の楽譜と一致したのは2件だけでした。8曲はページレイアウトで失敗しました。"
+      "h": "82c382a98e63",
+      "t": "**PDF でもリズムが間違っていることがあります。** LilyPond はほとんどの楽譜で PDF を生成しましたが、元の楽譜と一致したものはほぼなく、いくつかは改ページ処理中に失敗しました。"
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -377,8 +377,8 @@
       "t": "**8段を超える楽譜を有料で作りたくない方や、学校や地域の団体で教えたり、編曲したりする方には MuseScore Studio がおすすめです。** 新しい曲を作るなら、まず使ってみるのがいちばん簡単です。\n\n**音楽をテキストで入力することに抵抗がなく、印刷した楽譜の仕上がりを重視する方には、Frescobaldi と LilyPond がおすすめです。** 古い楽譜より、新しく作る楽譜に向いています。移行した楽譜の多くは修正が必要でした。\n\n**出版社や写譜者、アンサンブルが Sibelius ファイルを求める場合や、パートがすでにリハーサルで使われている場合は、Sibelius を使い続けましょう。** 無料アプリでは Sibelius ファイルを開けません。\n\n有料版を使えるうちに、古い楽譜を MusicXML に書き出しておきましょう。お使いのエディションで可能なら、PDF も保存してください。"
     },
     "cmp:sibelius:method": {
-      "h": "8c84cc220e0e",
-      "t": "12 月 28 日に 13 個の MusicXML ファイルを開きました。MuseScore Studio は全 13 ファイルで音符、リズム、歌詞、強弱、調号、拍子を保ち、全 13 ファイルを PDF、MusicXML、MIDI として書き出しました。ファイル 01 では Moderato 表記が欠落しました。無料の Sibelius First 2026.11 は全 13 ファイルを開きました。PDF と MusicXML の書き出しには有料版が必要なため印刷プレビューを使用し、これらの書き出しは採点対象外としました。MIDI を保存しようとした際、このバージョンは 2 回終了しました。\n\nLilyPond 2.24.4 は 10 本の PDF を生成しました。LilyPond はファイル 05 で失敗し、その MusicXML コンバーターは 06 と 10 で失敗しました。完全一致を確認できたのは 03 と 13 のみです。LilyPond には MusicXML 書き出しがなく、MIDI は確認していません。これらの結果はインポートした MusicXML にのみ適用されます。\n\n1 つの AI 審査員がアプリ名を知らずにレイアウトを評価しました。MuseScore で作成されたファイル 09、10、11 を除くと、良・可・不可の件数は MuseScore が 4・5・1、Sibelius が 2・6・2、LilyPond が 2・2・4 でした。1 位は MuseScore が 7 回、Sibelius が 3 回、LilyPond が 0 回でした。この確認によって評価グレードは変更されていません。\n\nSibeliusは自社フォーマットの基準であるため、互換性は「ネイティブ」と表記されます。総合評価には含まれていません。\n\nSibelius、MuseScore Studio、LilyPondについて、それぞれにできること、人々の評価、価格、無料の2つの選択肢の開発の活発さを比較しました。LilyPondとFrescobaldiは1行を共有しています。そのため、どちらか一方にリリースがあった月がカウントされます。\n\n機能の評価は、MuseScore Studioを実際に使ったこと、そのソースコード、両メーカーのヘルプページに基づいています。下記のMusicXMLテストを除き、LilyPondとFrescobaldiの評価は、それぞれのマニュアル、ガイド、ソースコードから読み取りました。\n\n画像については、Linux上のFrescobaldiでバッハのコラールとショパンの前奏曲を開きました。他の行については自分たちで試していないため、テスト済みとは表示していません。Frescobaldiの機能リストや、参照したLilyPondとFrescobaldiのマニュアルとコードの中に、パラレルチェックに相当する記載は見つかりませんでした。\n\nSibeliusのiPhone版およびiPad版アプリに対するApp Storeのレビューは除外しています。別サイトであるmusescore.comに関する苦情だけについては、MuseScore Studioの評価には含めていません。\n\nコマンドラインでの確認では、MuseScore Studioは自身の短いMusicXML楽譜を再オープンした際、移調された音符を保持していました。\n\nこれらの63曲は、非常に難しい楽曲で、13世紀と14世紀のポリフォニーに中世のメンズラル記譜法を使用しています。Sibelius 7.5.1からMusicXMLとしてエクスポートされました。楽譜は、Karen Desmondが編集および符号化したMeasuring Polyphony（CC BY 3.0 US）から提供されています。\n\nLinuxでは、MuseScore Studio 4.7.8からMusicXMLを読み戻し、LilyPond 2.26.0をデフォルト設定で使用しました。Frescobaldiは同じコンバーターmusicxml2lyでMusicXMLをインポートします。PDFがない楽譜はLilyPondのチェックで不合格となりました。\n\n各パートと各小節について、欠落、追加、変更された音符、休符、音符の長さ、連符、歌詞、指示、強弱、調号、拍子を確認しました。これら 63 曲については、レイアウト、色、タイ、スラー、アーティキュレーション、小節線、音部記号、オーディオ、Sibelius への編集内容の書き戻しは評価していません。\n\nLilyPondのコンバーターは、音符の種類が明記されていない長い音符4,857件を全音符として扱いました。MuseScoreは、1つの音符に同じ歌詞番号のエントリが2つある場合、2番目の歌詞を落としてしまうことがありました。"
+      "h": "080c061e8654",
+      "t": "12 月 28 日に 13 個の MusicXML ファイルを開きました。MuseScore Studio は全 13 ファイルで音符、リズム、歌詞、強弱、調号、拍子を保ち、全 13 ファイルを PDF、MusicXML、MIDI として書き出しました。ファイル 01 では Moderato 表記が欠落しました。無料の Sibelius First 2026.11 は全 13 ファイルを開きました。PDF と MusicXML の書き出しには有料版が必要なため印刷プレビューを使用し、これらの書き出しは採点対象外としました。MIDI を保存しようとした際、このバージョンは 2 回終了しました。\n\nLilyPond 2.24.4 は 10 本の PDF を生成しました。LilyPond はファイル 05 で失敗し、その MusicXML コンバーターは 06 と 10 で失敗しました。完全一致を確認できたのは 03 と 13 のみです。LilyPond には MusicXML 書き出しがなく、MIDI は確認していません。これらの結果はインポートした MusicXML にのみ適用されます。\n\n1 つの AI 審査員がアプリ名を知らずにレイアウトを評価しました。MuseScore で作成されたファイル 09、10、11 を除くと、良・可・不可の件数は MuseScore が 4・5・1、Sibelius が 2・6・2、LilyPond が 2・2・4 でした。1 位は MuseScore が 7 回、Sibelius が 3 回、LilyPond が 0 回でした。この確認によって評価グレードは変更されていません。\n\nSibelius は自社フォーマットの基準であるため、互換性は「ネイティブ」と表記されます。総合評価には含まれていません。\n\nSibelius、MuseScore Studio、LilyPond について、それぞれにできること、人々の評価、価格、無料の 2 つの選択肢の開発の活発さを比較しました。LilyPond と Frescobaldi は 1 行を共有しています。そのため、どちらか一方にリリースがあった月がカウントされます。\n\n機能の評価は、MuseScore Studio を実際に使ったこと、そのソースコード、両メーカーのヘルプページに基づいています。下記の MusicXML テストを除き、LilyPond と Frescobaldi の評価は、それぞれのマニュアル、ガイド、ソースコードから読み取りました。\n\n画像については、Linux 上の Frescobaldi でバッハのコラールとショパンの前奏曲を開きました。他の行については自分たちで試していないため、テスト済みとは表示していません。Frescobaldi の機能リストや、参照した LilyPond と Frescobaldi のマニュアルとコードの中に、パラレルチェックに相当する記載は見つかりませんでした。\n\nSibelius の iPhone 版および iPad 版アプリに対する App Store のレビューは除外しています。別サイトである musescore.com に関する苦情だけについては、MuseScore Studio の評価には含めていません。\n\nコマンドラインでの確認では、MuseScore Studio は自身の短い MusicXML 楽譜を再オープンした際、移調された音符を保持していました。\n\nこれらの 63 曲は、非常に難しい楽曲で、13 世紀と 14 世紀のポリフォニーに中世のメンズラル記譜法を使用しています。Sibelius 7.5.1 から MusicXML としてエクスポートされました。楽譜は、Karen Desmond が編集および符号化した Measuring Polyphony（CC BY 3.0 US）から提供されています。\n\nLinux では、MuseScore Studio 4.7.8 から MusicXML を読み戻し（63 曲中 41 曲が一致し、4 曲は歌詞のみ欠落、18 曲は警告を無視する必要があり音符の長さが変わっていました）、LilyPond 2.26.0 をデフォルト設定で使用しました（55 件の PDF が生成され、63 曲中 2 曲が一致し、8 曲が改ページ処理中に失敗しました）。Frescobaldi は同じコンバーター musicxml2ly で MusicXML をインポートします。PDF がない楽譜は LilyPond のチェックで不合格となりました。\n\n各パートと各小節について、欠落、追加、変更された音符、休符、音符の長さ、連符、歌詞、指示、強弱、調号、拍子を確認しました。これら 63 曲については、レイアウト、色、タイ、スラー、アーティキュレーション、小節線、音部記号、オーディオ、Sibelius への編集内容の書き戻しは評価していません。\n\nLilyPond のコンバーターは、音符の種類が明記されていない長い音符 4,857 件を全音符として扱いました。MuseScore は、1 つの音符に同じ歌詞番号のエントリが 2 つある場合、2 番目の歌詞を落としてしまうことがありました。"
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -421,8 +421,8 @@
       "t": "Sibeliusでは有料版が必要です。LilyPondでは、楽譜にMIDI出力を含めるとMIDIファイルを作成できます。"
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "2afd8a084a33",
-      "t": "MusicXMLを書き出せるのは有料のSibelius版だけです。Sibelius Firstは開くことしかできません。インポートした音符、間隔、ページ送りはずれることがあり、LilyPondへ移動した楽譜のほとんどには手直しが必要で、FrescobaldiのMusicXML書き出しは実験的です。"
+      "h": "01eee81ab9c8",
+      "t": "MusicXML を書き出せるのは有料の Sibelius 版だけです。Sibelius First は開くことしかできません。インポートした音符、間隔、ページ送りはずれることがあり、LilyPond へ移動した楽譜のほとんどには手直しが必要で、Frescobaldi の MusicXML 書き出しは実験的です。"
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -569,8 +569,8 @@
       "t": "Sibeliusのスコアを移行後も使えますか？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "8cf4a381acd2",
-      "t": "**パートを渡す前に歌詞とリズムを確認してください。** Sibeliusからの非常に難しい中世の楽譜63曲のうち、MuseScore Studioでは41曲が一致し、LilyPondでは2曲が一致しました。\n\n異なるフォントにより、休符の位置からページめくりがずれることもあります。また、SibeliusとMuseScoreの間でラウンドトリップを試した1人のミュージシャンは、ほとんど成功しませんでした。"
+      "h": "1fbc24da05b5",
+      "t": "**パートを渡す前に歌詞とリズムを確認してください。** Sibelius の非常に難しい中世の楽譜では、MuseScore Studio で約 3 分の 2 が一致し、LilyPond ではほぼ一致しませんでした。\n\n異なるフォントにより休符の位置からページめくりがずれることもあります。また、Sibelius と MuseScore の間でラウンドトリップを試した 1 人のミュージシャンは、ほとんど成功しませんでした。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -653,8 +653,8 @@
       "t": "MusicXML を開いたときにレイアウトを最もよく保ったのはどのアプリですか？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "c47648a9ca90",
-      "t": "**最も多く好ましいレイアウトを出力したのは MuseScore Studio でした。** 1 つの AI 審査員がアプリ名を伏せてページを確認しました。13 曲全体で MuseScore を 8 回、Sibelius First を 5 回選びました。MuseScore のレイアウトは良が 6、可が 5、不可が 2 でした。Sibelius は良が 4、可が 7、不可が 2 でした。LilyPond は 10 本の PDF を生成し、良が 2、可が 3、不可が 5 で、1 位はありませんでした。\n\n3 つのファイルは MuseScore で作成されたものでした。それらを除いても、残り 10 曲のうち 7 曲で MuseScore が 1 位、3 曲で Sibelius が 1 位でした。レイアウトだけでなくテンポも確認してください。MuseScore は 1 曲で「Moderato」の表記を落としました。"
+      "h": "ced2d6b5af00",
+      "t": "**アプリ名なしでページを比較した 1 つの AI ジャッジは、MuseScore のレイアウトを最も多く選び、次いで Sibelius First でした。LilyPond が 1 位になることはありませんでした。** MuseScore で作成されたファイルを除いても、ほとんどの楽譜で引き続き MuseScore が 1 位でした。\n\nレイアウトだけでなくテンポ表記も確認してください。MuseScore は 1 曲で「Moderato」という語を落としました。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

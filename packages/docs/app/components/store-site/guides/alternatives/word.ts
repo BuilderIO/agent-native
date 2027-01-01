@@ -127,7 +127,7 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft feels familiar for revising a draft, from margin comments to the References tab. PDF export worked in the desktop app but failed in the version Get installs.",
+          "WordCraft feels familiar for revising a draft, from margin comments to the References tab. PDF export worked in the desktop app but failed in the version you install here.",
         good: [
           "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs.",
           "**Each reviewer’s changes have their own color.** Comments sit beside the text. Saved copies kept existing tracked changes, but how they reopen in Word is unverified.",
@@ -418,7 +418,7 @@ export const wordAlternatives: AlternativesGuide = {
         good: [
           "**You can review an AI rewrite before accepting it.** GenOffice says that with Track Changes on, the assistant marks its edits so you can accept or reject each one.",
           "**You pick whose AI it is.** GenOffice says you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a local model.",
-          "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
+          "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account. Only an online assistant sends text out.",
         ],
         bad: [
           "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
@@ -473,38 +473,38 @@ export const wordAlternatives: AlternativesGuide = {
         {
           app: "WordCraft",
           cells: [
-            { status: "partial", text: "4 of 12" },
-            { status: "partial", text: "18 of 22" },
+            { status: "partial", text: "A third passed" },
+            { status: "partial", text: "Most kept page count" },
             "In one document, a table lost its black shading, so white headings came back black on white.",
           ],
         },
         {
           app: "LibreOffice Writer",
           cells: [
-            { status: "partial", text: "2 of 12" },
-            { status: "partial", text: "15 of 22" },
+            { status: "partial", text: "Very few passed" },
+            { status: "partial", text: "Two-thirds kept page count" },
             "Most documents looked different in Word. In one, the **footnotes started at 8 instead of 1**.",
           ],
         },
         {
           app: "ONLYOFFICE",
           cells: [
-            { status: "partial", text: "4 of 12" },
-            { status: "partial", text: "18 of 22" },
+            { status: "partial", text: "A third passed" },
+            { status: "partial", text: "Most kept page count" },
             "In some other files saved from its desktop window, **hidden comments lost their links to the page** and words ran together in picture captions.",
           ],
         },
         {
           app: "GenOffice Docs",
           cells: [
-            { status: "partial", text: "6 of 12" },
-            { status: "partial", text: "18 of 21" },
+            { status: "partial", text: "Half passed" },
+            { status: "partial", text: "Most kept page count" },
             "**Our insertion and deletion still showed as pending changes after reopening.** A scripted edit appeared as ordinary text. Several United Nations PDFs lost their letterhead.",
           ],
         },
       ],
       caption:
-        "12 GOV.UK documents edited and reopened in Word, plus a separate 22-file PDF check (GenOffice finished 21). See How we grade for the edition or tool used per app.",
+        "Edited Word documents reopened in Word, plus a separate PDF page-count check. See How we grade for exact counts and the edition or tool used per app.",
     },
     body: "**All four editors can open Word files** without a Microsoft 365 subscription. Word for the web is also free with an account.",
     evidence: {
