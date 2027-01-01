@@ -19,11 +19,11 @@ PhotoCraft and Turbo resize the same two-layer 44 MP photo from 7,680 × 5,760 t
 
 We measured a separate 44 MP document with two layers of repeating patterns in Chrome on an Apple M4. Turbo can reuse identical rows of pixels, which makes this image particularly favorable.
 
-| Operation | PhotoCraft | Turbo |
-| --- | ---: | ---: |
-| Open PSD | 1.75 s | 0.73 s |
-| Quick Export as PNG | 2.04 s | 0.53 s |
-| Bicubic resize | 2.22 s | 0.51 s |
+| Operation           | PhotoCraft |  Turbo |
+| ------------------- | ---------: | -----: |
+| Open PSD            |     1.75 s | 0.73 s |
+| Quick Export as PNG |     2.04 s | 0.53 s |
+| Bicubic resize      |     2.22 s | 0.51 s |
 
 Each row shows the median of eight runs. The PNG was 4.8% larger with identical decoded pixels. Results vary by image, device and build.
 
