@@ -237,8 +237,8 @@
       "t": "Kann ich meine Memos-Notizen auf meinem Telefon lesen?"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**Nur, wenn Ihr Smartphone den Computer erreichen kann, auf dem Memos läuft.** Solange dieser Computer eingeschaltet ist, können Sie Memos im Browser nutzen. Die Version, die Sie über Get installieren, speichert Notizen jedoch auf einem Mac."
+      "h": "662295cda56d",
+      "t": "**Nur, wenn Ihr Smartphone den Computer erreichen kann, auf dem Memos läuft.** Solange dieser Computer eingeschaltet ist, können Sie einen Browser nutzen, aber die Version, die Sie hier installieren, behält Notizen auf einem Mac."
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -417,8 +417,8 @@
       "t": "Apple listet Notes für iPhone und iPad auf. Memos öffnet sich im Browser eines Telefons, und andere Menschen erstellen Telefon-Apps dafür."
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
-      "t": "Apple Notes: Keine App für Windows oder Linux. Verwenden Sie Notes im Browser unter iCloud.com. Änderungen werden mit Apple-Geräten synchronisiert."
+      "h": "c194eca6e6a4",
+      "t": "Apple Notes: Keine App für Windows oder Linux. Verwenden Sie Notes im Browser unter iCloud.com, und Änderungen werden wieder mit Apple-Geräten synchronisiert."
     },
     "cmp:apple-notes:row:no-server.note": {
       "h": "93f72fe21886",
@@ -561,8 +561,8 @@
       "t": "Brauche ich für Memos einen Server?"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**Sie können Memos auf Ihrem eigenen Computer betreiben.** Die Version, die Sie über Get installieren, funktioniert auf einem Mac, ohne dass Sie einen Server verwalten müssen.\n\nPrüfen Sie nach dem Export den Ordner Downloads, da die ZIP-Datei möglicherweise nicht dort ankommt."
+      "h": "4acb12fc44ea",
+      "t": "**Sie können Memos auf Ihrem eigenen Computer betreiben.** Die Version, die Sie hier installieren, funktioniert auf einem Mac ohne Serververwaltung.\n\nPrüfen Sie nach dem Export den Ordner Downloads, da die ZIP-Datei möglicherweise nicht ankommt."
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "Median von fünf Durchgängen, drei für das Ausschneiden · Mac · 28. Dezember 2026"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian hat eine sehr lange Notiz am schnellsten eingefügt und geöffnet und sich hier das einzige A verdient.** Apple Notes hat sie fast genauso schnell geöffnet, brauchte aber länger für das Einfügen. Memos war bei beidem langsamer als Obsidian. Alle drei schnitten die gesamte Notiz fast augenblicklich aus, während AFFiNE Minuten zum Einfügen und noch länger zum Ausschneiden brauchte.\n\nJede Note vergleicht eine App mit der schnellsten im selben Test. Apple Notes schneidet hier schlechter ab als in unserem anderen Test, weil Obsidian schneller einfügt."
+      "h": "005353e869e3",
+      "t": "**Obsidian hat eine sehr lange Notiz am schnellsten eingefügt und geöffnet und sich hier das einzige A verdient.** Apple Notes hat sie fast genauso schnell geöffnet, brauchte aber länger für das Einfügen. Memos war bei beidem langsamer als Obsidian. Alle drei schnitten die gesamte Notiz fast augenblicklich aus, während AFFiNE Minuten zum Einfügen und noch länger zum Ausschneiden brauchte.\n\nWarum Apple Notes hier zwei Geschwindigkeitsnoten hat: Jede Note bemisst sich an der schnellsten App in diesem Test. Apple Notes erhält ein B im Vergleich zu AFFiNE und Memos und ein C im Vier-App-Test, weil Obsidian schneller einfügt."
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",

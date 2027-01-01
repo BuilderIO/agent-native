@@ -421,8 +421,8 @@
       "t": "**Ein leerer String und kein Standardwert sind zwei verschiedene Einstellungen.** In unserer Beispiel-DBML-Datei hat die von Agent-Native installierte drawDB-Edition einen leeren Standardwert in einer Textspalte verworfen. In einer zweiten Kopie blieb ein nicht leerer Wert erhalten."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die über „Get“ installiert wird, mit geöffneten Einstellungen für die Spalte „note“ und leerem Feld Default"
+      "h": "ab29c17cc2d1",
+      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Edition, die Sie hier installieren, mit geöffneten Einstellungen für die Spalte „note“ und leerem Feld Default"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

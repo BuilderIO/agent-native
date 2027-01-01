@@ -349,8 +349,8 @@
       "t": "Befehlsverlauf, mit Shell-Integration"
     },
     "alt:warp:compat.table.row[1].c[2]": {
-      "h": "5137b9afcb0a",
-      "t": "Über die Schaltfläche Share wird ein Link wie iterm2:/command?c=date erstellt. iTerm2 auf dem Mac der anderen Person bietet an, den Befehl auszuführen. **Ihre Ausgabe ist darin nicht enthalten**."
+      "h": "cd0d846c6b8f",
+      "t": "Über die Schaltfläche Share wird ein Link wie iterm2:/command?c=date erstellt. iTerm2 auf dem Mac der anderen Person bietet an, den Befehl auszuführen. **Ihre Ausgabe ist darin nicht enthalten.**"
     },
     "alt:warp:cred[0].text": {
       "h": "c4f6f318ecd8",
@@ -381,8 +381,8 @@
       "t": "für ein Terminal auf Mac, Linux und Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "be55ce466205",
-      "t": "**Ghostty hat riesige Ausgaben deutlich schneller verarbeitet als Warp**, einschließlich farbiger Ausgaben und japanischen Texts."
+      "h": "77c124c0f848",
+      "t": "**Ghostty hat Ausgaben im Multi-Gigabyte-Bereich deutlich schneller verarbeitet als Warp**, einschließlich farbiger Logs und japanischen Texts. Das sind Belastungstests für riesige Textströme, nicht für alltägliches Tippen oder kurze Befehlsausgaben."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -469,8 +469,8 @@
       "t": "In Ghostty bewegt ein einfacher Klick den Cursor von selbst in Fish 4.1 oder später und Nushell 0.111 oder später. In anderen Shells hängt es von Ghosttys Shell-Integration ab. In iTerm2 gibt Ihnen Auto Composer ein Mac-Textfeld zum Bearbeiten des Befehls, aber es erfordert Shell-Integration. Sonst ist das Bearbeiten Ihre Shells, und Sie können Option-Klick einschalten, um den Cursor zu bewegen."
     },
     "cmp:warp:row:suggestions.note": {
-      "h": "74ca4a3427f3",
-      "t": "Warp schlägt Befehle vor und vervollständigt sie während der Eingabe. Ghostty selbst kann das nicht; eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen. iTerm2 kann Befehle aus Ihrem Verlauf vorschlagen, aber erst, nachdem Sie die Shell-Integration installiert haben."
+      "h": "1099f0e3cb12",
+      "t": "Warp schlägt Befehle vor und vervollständigt sie während der Eingabe. Ghostty selbst tut das nicht. Eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen. iTerm2 kann Befehle aus Ihrem Verlauf vorschlagen, aber erst, nachdem Sie die Shell-Integration installiert haben."
     },
     "cmp:warp:row:command-blocks.note": {
       "h": "b4109cbdb0ed",
@@ -485,12 +485,12 @@
       "t": "Warp und Ghostty teilen ein Fenster in beide Richtungen. iTerm2 teilt einen Tab mit Cmd+D und Cmd+Shift+D in Bereiche."
     },
     "cmp:warp:row:plain-english.note": {
-      "h": "cbcac04665a9",
-      "t": "Ghostty bekommt dies vom Mod Befehle vorschlagen, nur auf Mac. Mit Ihrem eigenen KI-Schlüssel und Ihrer Zustimmung kann iTerm2s Composer eine einfache-Englisch-Anfrage wie „große Dateien finden“ in einen vorgeschlagenen Befehl verwandeln. Er ist standardmäßig aus."
+      "h": "3b1425be321c",
+      "t": "Ghostty ergänzt dies über den optionalen Suggest commands-Mod (ein Add-on, das Sie hier installieren), allerdings nur auf dem Mac. Mit Ihrem eigenen KI-Schlüssel und Ihrer Zustimmung kann der Composer von iTerm2 eine Anfrage in einfachem Englisch wie „find large files“ in einen vorgeschlagenen Befehl umwandeln. Er ist standardmäßig deaktiviert."
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "b3d7b64db065",
-      "t": "Warp und Ghostty haben eine Befehlspalette. In iTerm2s Open Quickly (Cmd+Shift+O) fanden wir Menübefehle, indem wir split oder find ohne Schrägstrich eingaben. Wir konnten Show Composer ausführen, haben aber nicht jede Aktion geprüft."
+      "h": "426e0d3fcc68",
+      "t": "Warp und Ghostty haben eine Befehlspalette. Open Quickly in iTerm2 (Cmd+Shift+O) findet Menübefehle und kann den Composer öffnen, allerdings haben wir nicht jede Aktion geprüft."
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",
@@ -589,16 +589,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "be55ce466205",
-      "t": "**Ghostty hat riesige Ausgaben deutlich schneller verarbeitet als Warp**, einschließlich farbiger Ausgaben und japanischen Texts."
+      "h": "77c124c0f848",
+      "t": "**Ghostty hat Ausgaben im Multi-Gigabyte-Bereich deutlich schneller verarbeitet als Warp**, einschließlich farbiger Logs und japanischen Texts. Das sind Belastungstests für riesige Textströme, nicht für alltägliches Tippen oder kurze Befehlsausgaben."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "23. Dezember 2026 · Wir haben gemessen, wie lange jedes Terminal für drei riesige Textmengen brauchte: ein Serverprotokoll mit etwa 403 Millionen Zeilen (31.8 GB), farbige Testausgaben (6.8 GB) und eine japanische Produktliste (12.9 GB). Beide liefen im Vollbildmodus, in dem das Terminal keine früheren Zeilen zum Zurückscrollen speichert. Warp zeigt Ausgaben normalerweise in Blöcken an. Das haben wir nicht gemessen. Kurze Ausgaben, Tippen, Scrollen und Startzeit haben wir nicht gemessen. Die Tests liefen auf einem Mac mini mit M4, 16 GB und macOS 26.6.2. Warp 0.2026.12.16.08.18.00 und Ghostty 1.4.0, jeweils abgemeldet. Drei Durchgänge, wobei sich die Reihenfolge abwechselte. Jeder Durchgang begann mit dem ersten an das Terminal gesendeten Text und endete mit der Antwort des Terminals nach der letzten Zeile. Das garantiert nicht, dass die vollständige Darstellung auf dem Bildschirm fertig war. Beide Apps hatten denselben Textbereich mit 128 Spalten und 47 Zeilen. Dafür haben wir die Tab-Seitenleiste von Warp ausgeblendet und die Fenstergröße angepasst. Das Warp-Fenster war 63 Pixel höher. Ein Durchgang wurde für beide Apps verworfen und wiederholt, weil macOS währenddessen Aktivitäten in seinen Mitteilungen aufgezeichnet hat. Nach einem Fehler in unserer Methode haben wir einen Probedurchgang wiederholt. macOS hat während des dritten gewerteten Durchgangs Aktivitäten für ein Update aufgezeichnet. Aus unseren Aufzeichnungen geht nicht hervor, bei welchem Auftrag. Warp wurde standardmäßig mit einem zweiten, inaktiven Tab geöffnet. Dessen Prozessornutzung haben wir nicht separat gemessen. Eine frühere Reihe mit drei Durchgängen wurde verworfen, bevor jemand die Zeiten angesehen hatte, weil zwei macOS-Mitteilungen eine Ecke des Warp-Textbereichs überdeckten."
     },
     "cmp:warp:add[0].summary": {
-      "h": "c813b5367e00",
-      "t": "**Warp hat riesige Ausgaben deutlich schneller verarbeitet als iTerm2.** Das ist wichtig, wenn Sie sehr große Logs durch Ihr Terminal schicken."
+      "h": "9634497d9d0f",
+      "t": "**Warp hat Ausgaben im Multi-Gigabyte-Bereich deutlich schneller verarbeitet als iTerm2.** Das sind riesige Testdateien und kein normaler Text, daher zählt der Unterschied vor allem, wenn Sie gewaltige Logs durch Ihr Terminal streamen."
     },
     "cmp:warp:add[0].method": {
       "h": "90ba3ff2d87d",

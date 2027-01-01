@@ -5,8 +5,8 @@
       "t": "Avaliação do EffectCraft: uma alternativa gratuita ao After Effects em 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "Dezembro de 2026 · Testamos arquivos de projeto e exportações na versão que você instala aqui (0.26.0 para a web), e fizemos mais exportações com a ferramenta de linha de comando para Mac 0.27.0"
+      "h": "aad728ff814c",
+      "t": "Dezembro de 2026 · Editor web e ferramenta de linha de comando para Mac"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**Um título pode manter seu fundo transparente.** Exportações ProRes 4444 pela linha de comando podem permanecer transparentes sobre outro clipe, embora não tenhamos testado isso na versão que você instala aqui."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**Teste primeiro uma exportação curta.** O EffectCraft exportou um MP4 1080p de 12 segundos no Chrome em um Mac. Três tentativas anteriores falharam."
+      "h": "46ff3eea6364",
+      "t": "**Teste primeiro uma exportação curta.** No Mac, a exportação em MP4 pode falhar no editor web."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**Seu trabalho no After Effects não migra limpo.** Recolocar a filmagem e salvar descartou camadas de vídeo ou deixou barras de cor de volta no After Effects nos nossos projetos, e plugins do After Effects e predefinições .ffx não funcionam."
+      "h": "363e6299f6c6",
+      "t": "**Seu trabalho no After Effects não migra limpo.** Revincular clipes pode danificar o vídeo ao salvar. Plug-ins do After Effects e predefinições .ffx também não funcionam."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "O EffectCraft consegue trocar projetos com o After Effects?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**Se o After Effects mostrar barras de cor, colocar os clipes na mesma pasta do projeto pode ajudar.** Isso trouxe o vídeo de volta no único projeto que tentamos.\n\nTítulos em Arial podem parecer um pouco mais largos no EffectCraft do que no After Effects, mas os arquivos salvos mantiveram Arial."
+      "h": "6e17f508dbf6",
+      "t": "**Se o After Effects mostrar barras de cor, colocar os clipes na mesma pasta do projeto pode ajudar.**\n\nTítulos em Arial podem parecer um pouco mais largos no EffectCraft do que no After Effects, mas os arquivos salvos mantiveram Arial."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "Relinkar clipes ausentes e salvar quebraram o vídeo em todos os 20 dos nossos projetos; deixar os clipes ausentes em paz para uma edição só de título manteve o vídeo intacto."
+      "h": "dfe09ac6837b",
+      "t": "Para mudar um título, deixe os clipes ausentes como estão e salve uma cópia. Revincular os clipes antes de salvar causou falhas no vídeo em todos os projetos."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "0 de 20 intactos"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "Clipes ausentes precisam ser escolhidos novamente antes de salvar. **Oito dos nossos 20 projetos perderam camadas de vídeo ao salvar.**"
+      "h": "6bc2aee001da",
+      "t": "**Oito dos nossos 20 projetos perderam camadas de vídeo ao salvar.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "Nenhum dos 12 exibiu o vídeo"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "Nos 12 projetos que mantiveram as camadas de vídeo, o After Effects mostrou **barras coloridas no lugar do vídeo**."
+      "h": "a1db8f05d85f",
+      "t": "O After Effects exibiu **barras de cor no lugar do vídeo**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "É possível enviar um projeto de volta para o After Effects?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**Não com segurança se tiver vídeo.** Reconectar clipes ausentes e salvar descartou camadas de vídeo ou fez o After Effects mostrar barras de cor nos nossos projetos."
+      "h": "f082a281d5b3",
+      "t": "**Não com segurança se tiver vídeo.** Revincular os clipes ausentes e salvar pode apagar camadas de vídeo ou deixar barras de cor no After Effects."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**Uma pequena alteração de título é mais segura.** Quando editamos apenas um título e um keyframe e deixamos os clipes ausentes intactos, o After Effects continuou mostrando todos os vídeos."
+      "h": "ca8bca9a68a0",
+      "t": "**Só quer mudar um título?** Deixe os clipes ausentes como estão. Salve uma cópia e abra-a onde o After Effects encontre o material."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**O EffectCraft lista o que a cópia vai omitir ou alterar antes da exportação.** Para este filme, ele nomeou dois efeitos e 12 camadas de texto."
+      "h": "fecfc9f59575",
+      "t": "**O EffectCraft lista o que a cópia vai omitir ou alterar antes da exportação.**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "O EffectCraft funciona no navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**Sim, mas tente exportar um trecho curto primeiro.** Conseguimos exportar em MP4 e ProRes no Chrome em um Mac, embora as tentativas anteriores de exportar em MP4 tenham falhado."
+      "h": "ac0b91ff1f58",
+      "t": "**Sim, mas tente exportar um trecho curto primeiro.** No Mac, tente ProRes se a exportação MP4 falhar no Chrome."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "O EffectCraft inclui um removedor de fundo verde."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "O EffectCraft 0.26.0 exportou um MP4 1080p de 12 segundos no Chrome em um Mac. Três tentativas anteriores falharam."
+      "h": "a27aef6f878e",
+      "t": "No Mac, a exportação em MP4 pode falhar no editor web. No Mac, tente H.264 na fila de renderização com o cache de quadros em repouso desativado."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**O OpenVoice gravou uma fala em três segundos, mas sua voz oscilou em frases longas.** Nos nossos testes, frases curtas soaram naturais, enquanto frases com várias orações desenvolveram um zumbido metálico."
+      "h": "41040d96b735",
+      "t": "**Para um título transparente, exporte em ProRes 4444 com a ferramenta de linha de comando para Mac.**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na versão que você instala aqui."
+      "h": "46686d563132",
+      "t": "Confira o título sobre o vídeo antes de entregar. Não verificamos a transparência no editor web instalado aqui."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

@@ -157,8 +157,8 @@
       "t": "قالب Open Studio Handbook في WordCraft 0.21.0. النقر على عنوان Why share a studio؟ واختيار Center align يوسّط العنوان على الصفحة، ثم النقر على Left align يعيده إلى الهامش الأيسر. نقرة أخيرة تضع المؤشر عودة في العنوان."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "يناسب WordCraft تقريرًا يحتاج إلى أشكال مرقّمة وحواشٍ سفلية وقائمة مراجع. يثبّت Get محرر الويب، حيث تمكّنا من حفظ ملف Word لكن تعذّر علينا تصدير PDF."
+      "h": "51f007c6e071",
+      "t": "يناسب WordCraft تقريرًا يحتاج إلى أشكال مرقّمة وحواشٍ سفلية وقائمة مراجع. النسخة التي تثبّتها هنا هي محرر الويب، حيث تمكّنا من حفظ ملف Word لكن تعذّر علينا تصدير PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**يترك تنزيل Word الأصل في Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "تأتي أعداد صفحات PDF من 22 ملف Word منشورًا (أنهى GenOffice ‏21). ويُثبّت Get نسخة الويب من WordCraft، التي لم تكن في ذلك العدد."
+      "h": "98d74698c7b3",
+      "t": "تأتي أعداد صفحات PDF من 22 ملف Word منشورًا (أنهى GenOffice ‏21). النسخة التي تثبّتها هنا هي نسخة الويب من WordCraft، التي لم تكن ضمن ذلك العدد."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "تأتي درجة السرعة هذه من اختبارنا مع Microsoft Word، إلى جانب LibreOffice Writer وONLYOFFICE. وفي اختبارنا المنفصل مقابل Google Docs، نال WordCraft درجة A."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "لمستندات مفتوحة المصدر ومشفرة من طرف إلى طرف يحررها الأشخاص معًا؛ وتتوفر خوادم عامة مجانية"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "نشرة إخبارية بصورة سديم واسعة في WordCraft"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**كان LibreOffice Writer الأسرع في استبدال كلمة وفي حفظ ملفي PDF وWord على Mac.** واستغرق Google Docs أطول وقت في استبدال كلمة في مستند طويل كله وفي حفظ ملف Word."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",

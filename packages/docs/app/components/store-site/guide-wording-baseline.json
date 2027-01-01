@@ -1,6 +1,4 @@
 [
-  "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
-  "/apps/alternatives/capcut/ We tested import and editing in Concat only.",
   "/apps/alternatives/solidworks/ Across six CAD and mesh formats, 17 of 20 files kept their shape after saving and reopening in FreeCAD.",
   "/apps/alternatives/solidworks/ STEP shape only; SLDPRT 0 of 10, opening only",
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check).",

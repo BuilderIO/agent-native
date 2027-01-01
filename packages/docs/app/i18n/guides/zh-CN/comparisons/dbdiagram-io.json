@@ -421,8 +421,8 @@
       "t": "**空字符串和没有默认值是两个不同的设置。** 在我们的示例 DBML 文件中，Agent-Native 安装的 drawDB 版本丢弃了文本列的空默认值，却保留了第二个副本中的非空值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "在通过 Get 安装的 drawDB 版本中，我们虚构的简单书籍表格，已打开 note 列的设置，Default 字段为空"
+      "h": "ab29c17cc2d1",
+      "t": "在您在此处安装的 drawDB 版本中，我们虚构的简单书籍表格，已打开 note 列的设置，Default 字段为空"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

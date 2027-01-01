@@ -16,8 +16,7 @@ export const effectcraft: AppGuide = {
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
-  edition:
-    "December 2026 · We tested project files and exports in the version you install here (0.26.0 for the web), and more exports with the 0.27.0 Mac command-line tool",
+  edition: "December 2026 · Web editor and Mac command-line tool",
   performance: afterEffectsPerformance.summary,
   choice: "A free, open-source alternative to Adobe After Effects",
   reason:
@@ -49,7 +48,7 @@ export const effectcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Relinking missing clips and saving broke video in all 20 of our projects; leaving missing clips alone for a title-only edit kept video intact.",
+        "For a title change, leave missing clips alone and save a copy. Reconnecting them before saving broke the video in every project.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -63,14 +62,14 @@ export const effectcraft: AppGuide = {
           app: "Video projects after relinking and saving",
           cells: [
             { status: "missing", text: "0 of 20 intact" },
-            "Missing clips must be chosen again before saving. **Eight of our 20 projects lost video layers on save.**",
+            "**Eight of our 20 projects lost video layers on save.**",
           ],
         },
         {
           app: "Saved copy reopened in After Effects",
           cells: [
             { status: "missing", text: "None of 12 showed its video" },
-            "In the 12 projects that kept their video layers, After Effects showed **color bars in place of the video**.",
+            "After Effects showed **color bars in place of the video**.",
           ],
         },
         {
@@ -82,7 +81,7 @@ export const effectcraft: AppGuide = {
         },
       ],
     },
-    body: "**If After Effects shows color bars, putting the clips in the same folder as the project can help.** That brought the video back in the one project we tried.\n\nArial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
+    body: "**If After Effects shows color bars, putting the clips in the same folder as the project can help.**\n\nArial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -146,17 +145,17 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not safely if it has video in it.** Reconnecting missing clips and saving either dropped video layers or left After Effects showing color bars in our projects.",
+            "**Not safely if it has video in it.** Reconnecting missing clips and saving can strip out video layers or leave color bars in After Effects.",
           ],
         },
         {
           text: [
-            "**A small title change is safer.** When we edited only a title and one keyframe and left the missing clips alone, After Effects still showed every video.",
+            "**Only changing a title?** Leave the missing clips alone. Save a copy and open it where After Effects can find the footage.",
           ],
         },
         {
           text: [
-            "**EffectCraft lists what the copy will leave out or change before export.** For this film, it named two effects and 12 text layers.",
+            "**EffectCraft lists what the copy will leave out or change before export.**",
           ],
         },
         {
@@ -262,12 +261,12 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "**For a transparent title, use the Mac command-line tool.** Its ProRes 4444 export kept the background transparent in the frame we checked. We haven’t verified transparency in the web editor.",
+            "**For a transparent title, export ProRes 4444 with the Mac command-line tool.**",
           ],
         },
         {
           text: [
-            "The video underneath showed through a translucent bar in our title. We exported from the command line and combined the clips in FFmpeg. We haven’t tried this in the version you install here.",
+            "Check the result over your footage before you deliver it. Transparency is unverified in the web editor you install here.",
           ],
         },
       ],
@@ -292,8 +291,8 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the version you install here.",
     ],
     bad: [
-      "**Test a short export first.** EffectCraft exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
-      "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
+      "**Test a short export first.** MP4 exports can fail in the web editor on a Mac.",
+      "**Your After Effects work doesn’t move over cleanly.** Relinking clips can break the video when you save. After Effects plug-ins and .ffx presets won’t work either.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
@@ -309,7 +308,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut, though one reviewer’s first wiggle broke a layer and had to be rewritten.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
+    mp4: "MP4 exports can fail in the web editor on a Mac. Try H.264 in the render queue with idle frame caching off.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",
@@ -328,7 +327,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes, but try a short export first.** We exported both MP4 and ProRes in Chrome on a Mac, though earlier MP4 exports failed.",
+      "**Yes, but try a short export first.** On Mac, try ProRes if MP4 export fails in Chrome.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],

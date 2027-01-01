@@ -142,7 +142,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft suits a report that needs numbered figures, footnotes and a bibliography. Get installs the web editor, where we could save a Word file but couldn’t export a PDF.",
+          "WordCraft suits a report that needs numbered figures, footnotes and a bibliography. The version you install here is the web editor, where we could save a Word file but couldn’t export a PDF.",
         good: [
           "**You can number figures and clauses automatically.** WordCraft can build a list of figures from numbered captions and restart clause numbering at a number you choose.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
@@ -503,7 +503,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
+        "PDF page counts come from 22 published Word files (GenOffice finished 21). The version you install here is WordCraft’s web edition, which wasn’t in that count.",
     },
     body: "**Comments and suggestions can come along.** In our test, a comment, a suggested insertion and a suggested deletion still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
     evidence: {

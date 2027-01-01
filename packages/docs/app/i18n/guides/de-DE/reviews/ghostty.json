@@ -85,8 +85,8 @@
       "t": "Ghostty zeigt das Git-Log neben geänderten Dateien und git status."
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**Ghostty hat riesige Ausgaben deutlich schneller verarbeitet als Warp**, einschließlich farbiger Ausgaben und japanischen Texts."
+      "h": "77c124c0f848",
+      "t": "**Ghostty hat Ausgaben im Multi-Gigabyte-Bereich deutlich schneller verarbeitet als Warp**, einschließlich farbiger Logs und japanischen Texts. Das sind Belastungstests für riesige Textströme, nicht für alltägliches Tippen oder kurze Befehlsausgaben."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
