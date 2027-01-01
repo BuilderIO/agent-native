@@ -15,6 +15,7 @@ import {
   LeaseLostError,
   type Lease,
 } from "../db/leases.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
@@ -35,6 +36,34 @@ function utf8ByteLength(value: string): number {
 
 function escapeLike(s: string): string {
   return s.replace(/[!%_]/g, (match) => `!${match}`);
+}
+
+export function appStateKeyPrefix(
+  schema: string = getAppConfig().database.schema,
+): string {
+  return schema !== DEFAULT_DB_SCHEMA ? `app:${schema}:` : "";
+}
+
+export function toAppStateStorageKey(
+  key: string,
+  schema: string = getAppConfig().database.schema,
+): string {
+  const prefix = appStateKeyPrefix(schema);
+  return prefix && !key.startsWith(prefix) ? `${prefix}${key}` : key;
+}
+
+export function fromAppStateStorageKey(
+  storageKey: string,
+  schema: string = getAppConfig().database.schema,
+): string {
+  const prefix = appStateKeyPrefix(schema);
+  return prefix && storageKey.startsWith(prefix)
+    ? storageKey.slice(prefix.length)
+    : storageKey;
+}
+
+function publicAppStateExcludeClause(): string {
+  return appStateKeyPrefix() ? "" : " AND key NOT LIKE 'app:%'";
 }
 
 export const applicationStateStore = defineStore({
@@ -122,9 +151,10 @@ export async function appStateGet(
 ): Promise<Record<string, unknown> | null> {
   await ensureTable();
   const client = getDbExec();
+  const storageKey = toAppStateStorageKey(key);
   const { rows } = await client.execute({
     sql: `SELECT value FROM application_state WHERE session_id = ? AND key = ?`,
-    args: [sessionId, key],
+    args: [sessionId, storageKey],
   });
   if (rows.length === 0) return null;
   return JSON.parse(rows[0].value as string);
@@ -138,13 +168,15 @@ export async function appStateGetManyEntries(
   if (uniqueKeys.length === 0) return [];
   await ensureTable();
   const client = getDbExec();
-  const placeholders = uniqueKeys.map(() => "?").join(", ");
+  const storageKeys = uniqueKeys.map((key) => toAppStateStorageKey(key));
+  // raw-sql-ok: placeholders contains only repeated "?" markers with bound args
+  const placeholders = storageKeys.map(() => "?").join(", ");
   const { rows } = await client.execute({
     sql: `SELECT key, value FROM application_state WHERE session_id = ? AND key IN (${placeholders})`,
-    args: [sessionId, ...uniqueKeys],
+    args: [sessionId, ...storageKeys],
   });
   return rows.map((row) => ({
-    key: row.key as string,
+    key: fromAppStateStorageKey(row.key as string),
     value: JSON.parse(row.value as string),
   }));
 }
@@ -199,18 +231,26 @@ export async function appStatePut(
   const serialized = serializeAppStateValue(key, value);
   await ensureTable();
   const client = getDbExec();
+  const storageKey = toAppStateStorageKey(key);
   const order = options?.order;
   if (!order) {
     await client.execute({
       sql: `INSERT INTO application_state (session_id, key, value, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT (session_id, key) DO UPDATE SET value=EXCLUDED.value, updated_at=EXCLUDED.updated_at`,
-      args: [sessionId, key, serialized, Date.now()],
+      args: [sessionId, storageKey, serialized, Date.now()],
     });
   } else {
     // Postgres rechecks the WHERE against the locked row, so two writes
     // racing on one row still end on the newer.
     const result = await client.execute({
       sql: `INSERT INTO application_state (session_id, key, value, updated_at, writer, writer_seq) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (session_id, key) DO UPDATE SET value=EXCLUDED.value, updated_at=EXCLUDED.updated_at, writer=EXCLUDED.writer, writer_seq=EXCLUDED.writer_seq WHERE application_state.writer IS NULL OR application_state.writer <> EXCLUDED.writer OR application_state.writer_seq < EXCLUDED.writer_seq`,
-      args: [sessionId, key, serialized, Date.now(), order.writer, order.seq],
+      args: [
+        sessionId,
+        storageKey,
+        serialized,
+        Date.now(),
+        order.writer,
+        order.seq,
+      ],
     });
     if (result.rowsAffected === 0) return;
   }
@@ -230,16 +270,17 @@ export async function appStateDelete(
 ): Promise<boolean> {
   await ensureTable();
   const client = getDbExec();
+  const storageKey = toAppStateStorageKey(key);
   const order = options?.order;
   const result = order
     ? await client.execute({
         // Rows with no ordered write yet, another writer's, or an older one.
         sql: `DELETE FROM application_state WHERE session_id = ? AND key = ? AND (writer IS NULL OR writer <> ? OR writer_seq < ?)`,
-        args: [sessionId, key, order.writer, order.seq],
+        args: [sessionId, storageKey, order.writer, order.seq],
       })
     : await client.execute({
         sql: `DELETE FROM application_state WHERE session_id = ? AND key = ?`,
-        args: [sessionId, key],
+        args: [sessionId, storageKey],
       });
   const deleted = result.rowsAffected > 0;
   if (deleted) emitAppStateDelete(key, options?.requestSource, sessionId);
@@ -325,7 +366,7 @@ function buildAppStateCompareAndSetStatement(
   guard: SqlFragment,
 ): SqlFragment {
   const session = sql.value(sessionId);
-  const stateKey = sql.value(key);
+  const stateKey = sql.value(toAppStateStorageKey(key));
   if (expectedValue === null) {
     if (nextValue === null) {
       throw new Error(
@@ -424,12 +465,14 @@ export async function appStateList(
 ): Promise<Array<{ key: string; value: Record<string, unknown> }>> {
   await ensureTable();
   const client = getDbExec();
+  const storagePrefix = toAppStateStorageKey(keyPrefix);
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const { rows } = await client.execute({
-    sql: `SELECT key, value FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'`,
-    args: [sessionId, escapeLike(keyPrefix) + "%"],
+    sql: `SELECT key, value FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'${publicAppStateExcludeClause()}`,
+    args: [sessionId, escapeLike(storagePrefix) + "%"],
   });
   return rows.map((row) => ({
-    key: row.key as string,
+    key: fromAppStateStorageKey(row.key as string),
     value: JSON.parse(row.value as string),
   }));
 }
@@ -445,12 +488,14 @@ export async function appStateListUpdatedAt(
 ): Promise<Array<{ key: string; updatedAt: number }>> {
   await ensureTable();
   const client = getDbExec();
+  const storagePrefix = toAppStateStorageKey(keyPrefix);
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const { rows } = await client.execute({
-    sql: `SELECT key, updated_at FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!' AND updated_at >= ?`,
-    args: [sessionId, escapeLike(keyPrefix) + "%", writtenSince],
+    sql: `SELECT key, updated_at FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!' AND updated_at >= ?${publicAppStateExcludeClause()}`,
+    args: [sessionId, escapeLike(storagePrefix) + "%", writtenSince],
   });
   return rows.map((row) => ({
-    key: row.key as string,
+    key: fromAppStateStorageKey(row.key as string),
     updatedAt: Number(row.updated_at),
   }));
 }
@@ -464,13 +509,15 @@ export async function appStateListByKeyPrefix(
   await ensureTable();
   const client = getDbExec();
   const boundedLimit = Math.max(1, Math.min(Math.floor(limit), 2_048));
+  const storagePrefix = toAppStateStorageKey(keyPrefix);
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const { rows } = await client.execute({
-    sql: `SELECT session_id, key, value FROM application_state WHERE key LIKE ? ESCAPE '!' ORDER BY updated_at ASC LIMIT ?`,
-    args: [escapeLike(keyPrefix) + "%", boundedLimit],
+    sql: `SELECT session_id, key, value FROM application_state WHERE key LIKE ? ESCAPE '!'${publicAppStateExcludeClause()} ORDER BY updated_at ASC LIMIT ?`,
+    args: [escapeLike(storagePrefix) + "%", boundedLimit],
   });
   return rows.map((row) => ({
     sessionId: row.session_id as string,
-    key: row.key as string,
+    key: fromAppStateStorageKey(row.key as string),
     value: JSON.parse(row.value as string),
   }));
 }
@@ -485,17 +532,20 @@ export async function appStateListKeysByKeySuffixPrefix(
       "Cross-session application-state scans require a non-empty key suffix prefix.",
     );
   }
-  const keyPrefix = `${getAppStateMaintenanceNamespacePrefix()}${suffixPrefix}`;
+  const keyPrefix = toAppStateStorageKey(
+    `${getAppStateMaintenanceNamespacePrefix()}${suffixPrefix}`,
+  );
   await ensureTable();
   const client = getDbExec();
   const boundedLimit = Math.max(1, Math.min(Math.floor(limit), 2_048));
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const { rows } = await client.execute({
-    sql: `SELECT session_id, key FROM application_state WHERE key LIKE ? ESCAPE '!' ORDER BY updated_at ASC LIMIT ?`,
+    sql: `SELECT session_id, key FROM application_state WHERE key LIKE ? ESCAPE '!'${publicAppStateExcludeClause()} ORDER BY updated_at ASC LIMIT ?`,
     args: [escapeLike(keyPrefix) + "%", boundedLimit],
   });
   return rows.map((row) => ({
     sessionId: row.session_id as string,
-    key: row.key as string,
+    key: fromAppStateStorageKey(row.key as string),
   }));
 }
 
@@ -516,21 +566,28 @@ export async function appStateDeleteByPrefix(
 ): Promise<number> {
   await ensureTable();
   const client = getDbExec();
+  const storagePrefix = toAppStateStorageKey(keyPrefix);
 
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const { rows } = await client.execute({
-    sql: `SELECT key FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'`,
-    args: [sessionId, escapeLike(keyPrefix) + "%"],
+    sql: `SELECT key FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'${publicAppStateExcludeClause()}`,
+    args: [sessionId, escapeLike(storagePrefix) + "%"],
   });
 
   if (rows.length === 0) return 0;
 
+  // raw-sql-ok: publicAppStateExcludeClause returns a static SQL literal
   const result = await client.execute({
-    sql: `DELETE FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'`,
-    args: [sessionId, escapeLike(keyPrefix) + "%"],
+    sql: `DELETE FROM application_state WHERE session_id = ? AND key LIKE ? ESCAPE '!'${publicAppStateExcludeClause()}`,
+    args: [sessionId, escapeLike(storagePrefix) + "%"],
   });
 
   for (const row of rows) {
-    emitAppStateDelete(row.key as string, options?.requestSource, sessionId);
+    emitAppStateDelete(
+      fromAppStateStorageKey(row.key as string),
+      options?.requestSource,
+      sessionId,
+    );
   }
 
   return result.rowsAffected;

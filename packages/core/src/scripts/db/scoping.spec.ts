@@ -81,12 +81,16 @@ describe("scoping", () => {
       expect(settingsView).toBeDefined();
       expect(settingsView).toContain("LIKE");
       expect(settingsView).toContain("u:alice+qa@test.com:");
+      expect(settingsView).toContain(
+        "NOT LIKE 'u:alice+qa@test.com:app:%' ESCAPE '\\'",
+      );
 
       const appStateView = ctx.setup.find((s) =>
         s.includes('"application_state"'),
       );
       expect(appStateView).toBeDefined();
       expect(appStateView).toContain('"session_id" = ');
+      expect(appStateView).toContain("AND \"key\" NOT LIKE 'app:%'");
 
       const customView = ctx.setup.find((s) => s.includes('"custom_table"'));
       expect(customView).toBeDefined();

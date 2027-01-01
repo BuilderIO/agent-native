@@ -1,6 +1,7 @@
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureTableExists, ensureColumnExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
+import { scopeCollabDocId } from "./doc-scope.js";
 
 export const collabDocsStore = defineStore({
   id: "collab_docs",
@@ -52,7 +53,7 @@ export async function loadYDocRecordWithClient(
 ): Promise<YDocStateRecord | null> {
   const { rows } = await client.execute({
     sql: `SELECT yjs_state, version FROM _collab_docs WHERE doc_id = ?`,
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
   if (rows.length === 0) return null;
   return {
@@ -68,7 +69,7 @@ export async function lockYDocRowWithClient(
 ): Promise<void> {
   await client.execute({
     sql: "SELECT version FROM _collab_docs WHERE doc_id = ? FOR UPDATE",
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
 }
 
@@ -129,9 +130,10 @@ export async function loadYDocRecordStrict(
   // The longest canonical base64 of maxBytes bytes. Longer text is left in
   // the database, so a huge row costs neither the transfer nor the decode.
   const maxLength = 4 * Math.ceil(maxBytes / 3);
+  // raw-sql-ok: interpolates only static literal " FOR UPDATE" fragment; values are bound
   const { rows } = await client.execute({
     sql: `SELECT CASE WHEN length(yjs_state) <= ? THEN yjs_state END AS yjs_state, length(yjs_state) AS encoded_length, version FROM _collab_docs WHERE doc_id = ?${options.forUpdate ? " FOR UPDATE" : ""}`,
-    args: [maxLength, docId],
+    args: [maxLength, scopeCollabDocId(docId)],
   });
   if (rows.length === 0) return { kind: "absent" };
   const encodedLength = Number(rows[0].encoded_length);
@@ -170,7 +172,7 @@ export async function loadYDocVersion(docId: string): Promise<number | null> {
   const client = getDbExec();
   const { rows } = await client.execute({
     sql: `SELECT version FROM _collab_docs WHERE doc_id = ?`,
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
   if (rows.length === 0) return null;
   const version = Number(rows[0].version);
@@ -203,9 +205,10 @@ export async function loadYDocStampWithClient(
   docId: string,
   options: { forShare?: boolean } = {},
 ): Promise<YDocStamp | null> {
+  // raw-sql-ok: interpolates only constant STATE_DIGEST_SQL and literal " FOR SHARE"; values are bound
   const { rows } = await client.execute({
     sql: `SELECT version, ${STATE_DIGEST_SQL} AS digest FROM _collab_docs WHERE doc_id = ?${options.forShare ? " FOR SHARE" : ""}`,
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
   if (rows.length === 0) return null;
   const version = Number(rows[0].version);
@@ -258,24 +261,33 @@ export async function trySaveYDocStateWithClient(
   expectedDigest?: string,
 ): Promise<boolean> {
   const b64 = uint8ArrayToBase64(state);
+  const scopedDocId = scopeCollabDocId(docId);
   const nowExpr = "NOW()::text";
   if (expectedVersion === null) {
+    // raw-sql-ok: interpolates only constant nowExpr ("NOW()::text"); values are bound
     const result = await client.execute({
       sql: `INSERT INTO _collab_docs (doc_id, yjs_state, text_snapshot, version, updated_at) VALUES (?, ?, ?, 0, ${nowExpr}) ON CONFLICT (doc_id) DO NOTHING`,
-      args: [docId, b64, textSnapshot],
+      args: [scopedDocId, b64, textSnapshot],
     });
     return result.rowsAffected > 0;
   }
 
+  // raw-sql-ok: interpolates only constant nowExpr and STATE_DIGEST_SQL; values are bound
   const result = await client.execute(
     expectedDigest === undefined
       ? {
           sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ? AND version = ?`,
-          args: [b64, textSnapshot, docId, expectedVersion],
+          args: [b64, textSnapshot, scopedDocId, expectedVersion],
         }
       : {
           sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ? AND version = ? AND ${STATE_DIGEST_SQL} = ?`,
-          args: [b64, textSnapshot, docId, expectedVersion, expectedDigest],
+          args: [
+            b64,
+            textSnapshot,
+            scopedDocId,
+            expectedVersion,
+            expectedDigest,
+          ],
         },
   );
   return result.rowsAffected > 0;
@@ -289,22 +301,26 @@ export async function saveYDocState(
   await ensureTable();
   const client = getDbExec();
   const b64 = uint8ArrayToBase64(state);
+  const scopedDocId = scopeCollabDocId(docId);
   const nowExpr = "NOW()::text";
+  // raw-sql-ok: interpolates only constant nowExpr ("NOW()::text"); values are bound
   const updated = await client.execute({
     sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ?`,
-    args: [b64, textSnapshot, docId],
+    args: [b64, textSnapshot, scopedDocId],
   });
   if (updated.rowsAffected > 0) return;
 
+  // raw-sql-ok: interpolates only constant nowExpr ("NOW()::text"); values are bound
   const inserted = await client.execute({
     sql: `INSERT INTO _collab_docs (doc_id, yjs_state, text_snapshot, version, updated_at) VALUES (?, ?, ?, 0, ${nowExpr}) ON CONFLICT (doc_id) DO NOTHING`,
-    args: [docId, b64, textSnapshot],
+    args: [scopedDocId, b64, textSnapshot],
   });
   if (inserted.rowsAffected > 0) return;
 
+  // raw-sql-ok: interpolates only constant nowExpr ("NOW()::text"); values are bound
   await client.execute({
     sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ?`,
-    args: [b64, textSnapshot, docId],
+    args: [b64, textSnapshot, scopedDocId],
   });
 }
 
@@ -313,7 +329,7 @@ export async function hasCollabState(docId: string): Promise<boolean> {
   const client = getDbExec();
   const { rows } = await client.execute({
     sql: `SELECT 1 FROM _collab_docs WHERE doc_id = ? AND yjs_state <> ''`,
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
   return rows.length > 0;
 }
@@ -323,7 +339,7 @@ export async function deleteCollabState(docId: string): Promise<void> {
   const client = getDbExec();
   await client.execute({
     sql: `DELETE FROM _collab_docs WHERE doc_id = ?`,
-    args: [docId],
+    args: [scopeCollabDocId(docId)],
   });
 }
 

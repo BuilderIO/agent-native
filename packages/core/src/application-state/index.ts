@@ -1,4 +1,7 @@
 export {
+  appStateKeyPrefix,
+  toAppStateStorageKey,
+  fromAppStateStorageKey,
   appStateGet,
   appStateGetMany,
   appStateGetManyEntries,
