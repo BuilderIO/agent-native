@@ -160,7 +160,7 @@ export function AppsAccessSection({ title }: { title?: string }) {
     <SectionTooltipProvider>
       <SettingsGroup title={title}>
         <WorkspaceAppPrivacySettingsSection
-          visibility={org.workspaceAppDefaultVisibility ?? "org"}
+          visibility={org.workspaceAppDefaultVisibility ?? "private"}
         />
         <WorkspaceApplicationsSection />
       </SettingsGroup>

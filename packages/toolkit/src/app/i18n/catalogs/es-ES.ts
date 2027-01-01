@@ -1618,6 +1618,29 @@ const messages: ToolkitAgentChatTranslation = {
   "accessGate.deniedTitle": "No tienes acceso",
   "accessGate.deniedDescription":
     "Pide al propietario que lo comparta contigo.",
+  "accessGate.deniedOrgAdminDescription":
+    "Pide a un administrador de la organización que te conceda acceso a esta aplicación.",
+  "accessGate.deniedOrgPermissionDescription":
+    "Pide a un administrador de la organización que te asigne el rol necesario en la aplicación.",
+  "orgPermissions.title": "Asignaciones de roles",
+  "orgPermissions.loadFailed":
+    "No se pudieron cargar las asignaciones de roles.",
+  "orgPermissions.app": "Aplicación",
+  "orgPermissions.principalType": "Tipo de entidad",
+  "orgPermissions.typeUser": "Miembro",
+  "orgPermissions.typeGroup": "Grupo",
+  "orgPermissions.typeOrg": "Organización",
+  "orgPermissions.typeServicePrincipal": "Entidad de servicio",
+  "orgPermissions.allOrgMembers": "Todos los miembros de la organización",
+  "orgPermissions.principal": "Entidad",
+  "orgPermissions.selectGroup": "Seleccionar grupo",
+  "orgPermissions.selectMember": "Seleccionar miembro",
+  "orgPermissions.servicePrincipalPlaceholder": "nombre-servicio",
+  "orgPermissions.role": "Rol",
+  "orgPermissions.grant": "Conceder",
+  "orgPermissions.empty": "Aún no hay asignaciones de roles.",
+  "orgPermissions.memberCount": "{{count}} miembros",
+  "orgPermissions.revokeFor": "Revocar {{role}} de {{principal}} en {{app}}",
   "accessGate.missingTitle": "Esto no existe",
   "accessGate.missingDescription":
     "Puede que el enlace sea incorrecto o que se haya eliminado.",

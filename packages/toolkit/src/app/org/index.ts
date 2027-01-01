@@ -25,6 +25,10 @@ export {
   useAppRoles,
   useAppRole,
   useAppPermissions,
+  useOrgPermissions,
+  useGrantOrgPermission,
+  useRevokeOrgPermission,
+  useAppCapabilities,
   useSetAppMemberRoles,
   useSetAppMemberRole,
   useOrgSsoProviders,
@@ -46,6 +50,12 @@ export type {
   AppRoleAssignment,
   AppRolesInfo,
   AppPermissionsInfo,
+  OrgPermissionPrincipalType,
+  OrgPermissionBinding,
+  OrgAppCapability,
+  OrgPermissionCatalogRelation,
+  OrgPermissionCatalogApp,
+  OrgPermissionsSnapshot,
   WorkspaceAppDefaultVisibility,
   WorkspaceAppAccessMode,
   WorkspaceAppAccess,
@@ -82,6 +92,7 @@ export {
 } from "./GroupsSection.js";
 export { AuthenticationSection } from "./AuthenticationSection.js";
 export { AppsAccessSection } from "./AppsAccessSection.js";
+export { OrgPermissionsSection } from "./OrgPermissionsSection.js";
 export {
   OrgGeneralPage,
   OrgGeneralPageActionsProvider,

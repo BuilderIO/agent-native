@@ -220,6 +220,44 @@ describe("ResourceAccessScreen", () => {
     expect(container.textContent).toContain("Sign in to request access.");
   });
 
+  it("suppresses owner request CTA and shows org admin guidance for app_permission denials", () => {
+    render({
+      state: "denied",
+      denialCode: "app_permission",
+      approver: "org_admin",
+      request: { sent: false, onRequest: vi.fn() },
+      onSwitchAccount: () => {},
+    });
+
+    expect(container.textContent).toContain(
+      "Ask an organization admin to grant the required app role.",
+    );
+    expect(buttons()).toEqual(["Switch account"]);
+    expect(container.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("shows org admin app access copy for app_entitlement and org_membership denials", () => {
+    render({
+      state: "denied",
+      denialCode: "app_entitlement",
+      request: { sent: false, onRequest: vi.fn() },
+    });
+
+    expect(container.textContent).toContain(
+      "Ask an organization admin to grant access to this app.",
+    );
+    expect(buttons()).toEqual([]);
+
+    render({
+      state: "denied",
+      denialCode: "org_membership",
+    });
+
+    expect(container.textContent).toContain(
+      "Ask an organization admin to grant access to this app.",
+    );
+  });
+
   it("translates its own strings", async () => {
     render({ state: "denied", signedInEmail: "a@example.test" }, "de-DE");
 

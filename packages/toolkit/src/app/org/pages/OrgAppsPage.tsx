@@ -26,6 +26,7 @@ import { useMemo, type ReactNode } from "react";
 import { SettingsGroup, SettingsRow } from "../../settings/SettingsRow.js";
 import { useSettingsPageHeader } from "../../settings/shell/context.js";
 import { WorkspaceAppPrivacySettingsSection } from "../AppsAccessSection.js";
+import { OrgPermissionsSection } from "../OrgPermissionsSection.js";
 import { ErrorText } from "../TeamPrimitives.js";
 import { useOrgSwitcherAppLinks } from "../workspace-app-links.js";
 import { OrgPageGate } from "./OrgPageGate.js";
@@ -200,11 +201,19 @@ function OrgAppsContent({
         <AppAccessRows browseHref={isWorkspace ? dispatchAllAppsHref : null} />
       </SettingsGroup>
       <SettingsGroup
+        id="app-role-bindings"
+        title={t("agentChat.orgPermissions.title", {
+          defaultValue: "Role bindings",
+        })}
+      >
+        <OrgPermissionsSection />
+      </SettingsGroup>
+      <SettingsGroup
         id="app-defaults"
         title={t("agentChat.settingsOrg.apps.defaults")}
       >
         <WorkspaceAppPrivacySettingsSection
-          visibility={org.workspaceAppDefaultVisibility ?? "org"}
+          visibility={org.workspaceAppDefaultVisibility ?? "private"}
         />
       </SettingsGroup>
       {extraGroups}
