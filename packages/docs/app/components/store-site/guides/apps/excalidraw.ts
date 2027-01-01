@@ -79,7 +79,7 @@ export const excalidraw: AppGuide = {
         {
           app: "Mermaid flowcharts (.mmd)",
           cells: [
-            { status: "verified", text: "10 of 10 opened" },
+            { status: "verified", text: "Every flowchart opened" },
             "Paste the text into Excalidraw’s Mermaid tool to get editable boxes and arrows. We used published files in the format Miro exports and didn’t test the return trip.",
           ],
         },
@@ -87,7 +87,7 @@ export const excalidraw: AppGuide = {
           app: "Mermaid text source after editing the drawing",
           cells: [
             { status: "missing", text: "Source didn’t update" },
-            "**Keep the Mermaid text up to date separately.** Editing a converted diagram won’t update the original Mermaid text (in our check with Excalidraw’s conversion library, changing a label left the source text unchanged).",
+            "**Keep the Mermaid text up to date separately.** Editing a converted diagram won’t update the original Mermaid text.",
           ],
         },
       ],
@@ -113,7 +113,7 @@ export const excalidraw: AppGuide = {
       "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
     ],
     [
-      "We exported the same drawing as PNG and SVG with Embed scene on and off in the self-hosted web app. We started Chromium on Linux separately for each file and dropped it onto a blank canvas. We didn’t use File > Open. Only the Mermaid test counts toward the Compatibility grade.",
+      "We exported the same drawing as PNG and SVG with Embed scene on and off in the self-hosted web app. We started Chromium on Linux separately for each file and dropped it onto a blank canvas. We didn’t use File > Open. Only the Mermaid test (10 of 10 published .mmd flowcharts opened as editable boxes and arrows; changing a label in Excalidraw’s conversion library left the original Mermaid text unchanged) counts toward the Compatibility grade.",
     ],
   ],
   original: "miro",
@@ -169,7 +169,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "Canvas edits don’t update the Mermaid source. When we changed a label in Excalidraw’s conversion library, the original text stayed the same.",
+            "Canvas edits don’t update the Mermaid source. Changing a label on the canvas left the original Mermaid text untouched.",
           ],
         },
       ],

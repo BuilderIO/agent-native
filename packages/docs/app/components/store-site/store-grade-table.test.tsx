@@ -1853,7 +1853,8 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times GridCraft’s web edition.
-    "GridCraft’s speed grade comes from our test against Excel. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
+    // oracle-change: The note now says which app the grade compares with.
+    "GridCraft’s speed grade compares it with Excel, not Google Sheets. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

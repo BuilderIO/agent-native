@@ -117,8 +117,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**Der Export nach .fig entfernt Notizen, Maßangaben und Musterfüllungen**, und die meisten zurückgegebenen Layouts verschoben sich visuell (nur 5 von 19 stimmten in Figma überein)."
+      "h": "32ded0015187",
+      "t": "**Der Export nach .fig entfernt Notizen, Maßangaben und Musterfüllungen**, und die meisten Layouts kamen zurück nach Figma und sahen anders aus."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

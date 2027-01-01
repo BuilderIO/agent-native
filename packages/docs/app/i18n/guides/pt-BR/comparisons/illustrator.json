@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "95b3e63106f4",
-      "t": "Você encontra um erro de digitação em um arquivo do Illustrator. Ainda dá para corrigir se as letras **viraram formas**?"
+      "h": "a420c8ef0154",
+      "t": "Um arquivo do Illustrator pode parecer perfeito em outro app até você notar um erro de digitação. Ainda dá para **editar o texto**?"
     },
     "alt:illustrator:quickTake": {
-      "h": "832151428cb6",
-      "t": "Escolha o **VectorCraft** para um logotipo que você vai entregar em PDF.\nUse o **Inkscape** para um projeto SVG de várias páginas.\nExperimente o **SVG-Edit** para um reparo rápido de ícone.\nMantenha o **Illustrator** para entregas editáveis em .ai."
+      "h": "6d2e7363dac9",
+      "t": "Experimente o **VectorCraft** para um logotipo simples que você vai entregar como PDF. Salve com frequência no app web.\nEscolha o **Inkscape** para um SVG de várias páginas. Ele não consegue salvar arquivos .ai.\nUse o **SVG-Edit** para um reparo rápido de ícone se você tiver uma cópia em SVG.\nContinue com o **Illustrator** se um cliente precisar de um arquivo .ai editável de volta ou se você usar uma mesa digitalizadora todos os dias."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -93,16 +93,16 @@
       "t": "A Adobe sobre arquivos .ai"
     },
     "alt:illustrator:app:vectorcraft.intro": {
-      "h": "86fda1571d08",
-      "t": "**O VectorCraft coloca as ferramentas de desenho do Illustrator onde você espera encontrá-las**. O app de linha de comando separado permite que um assistente de IA desenhe e inspecione trabalhos por meio do MCP."
+      "h": "9033fc51d35f",
+      "t": "Muitos dos **atalhos de teclado** do Illustrator funcionam também no VectorCraft, e as ferramentas de desenho parecem familiares. O app de linha de comando separado do VectorCraft permite que um assistente de IA desenhe e inspecione ilustrações via MCP."
     },
     "alt:illustrator:app:vectorcraft.slides[0].alt": {
       "h": "5a6d68dae916",
       "t": "VectorCraft 0.25.3 com um logotipo geométrico de montanha e sol selecionado e o painel Pathfinder aberto ao lado da prancheta"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "6346b75c29f6",
-      "t": "**Seus hábitos vêm com você**, inclusive muitos dos atalhos. Salve conforme avança: quando recarregamos a versão 0.25.3 no Chrome em dezembro de 2026, o desenho não reabriu e nada nos avisou. O VectorCraft só ofereceu recuperá-lo vários minutos depois."
+      "h": "133079ac3392",
+      "t": "**Salve antes de recarregar** o VectorCraft no Chrome. Nosso desenho desapareceu sem aviso. O Recover Unsaved Work o trouxe de volta vários minutos depois, mas outro desenho que tínhamos acabado de começar não deixou nenhuma cópia de recuperação."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -113,8 +113,8 @@
       "t": "O traçado de imagem transforma fotos em **formas editáveis**. Você pode manter dois designs em um arquivo e exportar cada um separadamente como PNG ou SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "e3d2bc36c8b9",
-      "t": "**Voltar ao Illustrator é o ponto fraco.** O VectorCraft pode salvar .ai, mas seus fabricantes ainda não consideram isso confiável."
+      "h": "b58cb48a7a01",
+      "t": "**Guarde o arquivo .ai original.** O VectorCraft pode salvar .ai, mas seus criadores avisam que camadas e efeitos ao vivo podem não sobreviver. Não testamos salvar de volta em .ai."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -209,8 +209,8 @@
       "t": "**Combine exatamente com o tom de um site.** Você pode editar a cor ou a largura diretamente no código SVG."
     },
     "alt:illustrator:app:svgedit.rev.good[2]": {
-      "h": "e46c3be205c5",
-      "t": "**O Illustrator pode abrir arquivos SVG.** Ambos os aplicativos suportam o formato, então você pode levar uma edição simples de volta ao Illustrator."
+      "h": "70027e5b81d9",
+      "t": "**Confira o SVG no Illustrator** antes de enviar. Alguns desenhos pareciam corretos no SVG-Edit, mas mudavam quando abríamos a cópia salva no Illustrator."
     },
     "alt:illustrator:app:svgedit.rev.good[3]": {
       "h": "e537144313fe",
@@ -221,8 +221,8 @@
       "t": "**Ele não vai abrir um arquivo .ai.** Alguém precisa salvar o desenho como SVG primeiro, então ele não pode resgatar sozinho trabalhos antigos do Illustrator."
     },
     "alt:illustrator:app:svgedit.rev.bad[1]": {
-      "h": "f97b6b6dd420",
-      "t": "**Talvez ele não seja cuidado por muito tempo.** O mantenedor atual planeja parar e está pedindo que alguém assuma. Ele ainda funciona, mas não espere muita coisa nova."
+      "h": "bb20073efd6d",
+      "t": "**Atualizações futuras são incertas.** O SVG-Edit ainda funciona, mas seu mantenedor planeja sair e procura alguém para assumir."
     },
     "alt:illustrator:app:svgedit.rev.q[0].text": {
       "h": "0c17bd058aec",
@@ -301,28 +301,28 @@
       "t": "O Inkscape é um aplicativo de desenho gratuito que **salva arquivos SVG diretamente**. Use-o para logos, diagramas ou um conjunto de ilustrações relacionadas."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "caa4ee5b4296",
-      "t": "**Mantenha várias versões de um logotipo em um só arquivo** enquanto ajusta as formas e as cores. Testamos os recursos no Linux e medimos a velocidade do Inkscape em um Mac. Não o testamos no Windows."
+      "h": "6e0c102443f7",
+      "t": "Mantenha várias versões de um logotipo em um único SVG enquanto refina as formas e as cores. Verificamos esses recursos no Linux."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",
       "t": "**Junte formas ou recorte uma de dentro da outra.** Union e Difference deixam um único caminho editável cujas curvas ainda se remodelam dos dois lados quando você arrasta um nó."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "2053608e368f",
-      "t": "**Exporte uma página só.** O Inkscape salva SVGs com várias páginas (as duas páginas permaneceram intactas quando reabrimos o nosso) e permite exportar uma página separadamente."
+      "h": "3b3aa013ded8",
+      "t": "**Envie uma única página como PDF.** Nosso PDF continha apenas a arte da página que escolhemos."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "b3f7aefc7154",
-      "t": "**Mude a cor de parte de uma imagem.** Ao vetorizar uma imagem chapada, obtivemos formas separadas que podíamos recolorir uma por uma."
+      "h": "306d2a760bd9",
+      "t": "**Recolora parte de uma imagem.** O traçado em escala de cinza do Inkscape nos deu formas separadas que pudemos recolorir uma a uma. Não testamos o traçado em cores."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**O Inkscape não consegue salvar arquivos .ai.** Ele abre alguns arquivos do Illustrator, então voltar um trabalho para o Illustrator significa exportar em SVG ou PDF."
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "70e2827178e3",
-      "t": "**Não há link de compartilhamento para comentários.** Não encontramos nenhum comando de compartilhar ou comentar nos menus, então envie um PDF para revisão."
+      "h": "1c71849f848c",
+      "t": "**Envie um PDF para comentários.** Não encontramos nos menus do Inkscape nenhum comando para compartilhar um link de revisão."
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
       "h": "286a9459d1dd",
@@ -349,8 +349,8 @@
       "t": "Seus arquivos do Illustrator vão abrir?"
     },
     "alt:illustrator:compat.body": {
-      "h": "d331782cd38e",
-      "t": "Depois que um efeito se achata e vira uma forma simples na importação, suas configurações originais não podem mais ser editadas.\n\nNo VectorCraft, caixas rosas atrás do texto e linhas finas sobre áreas sólidas do mapa foram as falhas de SVG mais comuns.\n\nNo SVG-Edit, fontes ausentes mudam a aparência do texto; contornar as letras de um logotipo no Illustrator preserva as formas, embora o texto contornado não possa mais ser digitado novamente."
+      "h": "754243715176",
+      "t": "**Tente editar um rótulo** antes de mudar. No Inkscape, nosso mapa de Denali parecia correto e manteve suas camadas. Mas, com uma fonte faltando e as configurações padrão de importação, os rótulos viraram formas. Não conseguimos redigitar o texto.\n\nNo SVG-Edit, fontes ausentes podem alterar a escrita. Para preservar a aparência de um logotipo, transforme as letras em contornos no Illustrator antes de exportar. Guarde uma cópia com texto editável para correções.\n\nNo VectorCraft, os problemas de SVG mais comuns que vimos foram caixas rosas atrás do texto e linhas finas sobre áreas sólidas dos mapas. Guarde também o arquivo original. Se um efeito virar uma forma simples na importação, você não pode mais alterar suas configurações originais nessa cópia."
     },
     "alt:illustrator:compat.evidence": {
       "h": "5475403f046b",
@@ -361,8 +361,8 @@
       "t": "**Mantenha o Illustrator se um cliente precisar de um arquivo .ai editável de volta.** Até uma cópia em SVG pode alterar efeitos ou fontes."
     },
     "alt:illustrator:compat.table.caption": {
-      "h": "f37179c632e1",
-      "t": "As contagens do VectorCraft e do SVG-Edit cobrem 20 desenhos publicados exportados do Illustrator como SVG. Cada desenho precisava ficar correto no editor e de volta no Illustrator, com nossa alteração intacta. O desenho .ai abriu no VectorCraft, mas não tentamos salvá-lo novamente como .ai."
+      "h": "41142d24d271",
+      "t": "Verificamos se os SVGs pareciam corretos no VectorCraft e no SVG-Edit e continuavam corretos, com nossa edição, de volta no Illustrator. Abrimos um arquivo .ai no VectorCraft, mas não tentamos salvá-lo de volta em .ai."
     },
     "alt:illustrator:compat.table.col[0]": {
       "h": "79fed054655b",
@@ -385,12 +385,12 @@
       "t": "Um grupo continuou editável"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
-      "h": "39d7f5288278",
-      "t": "Salva .ai, mas sem confiabilidade"
+      "h": "903d927df827",
+      "t": "Pode salvar .ai, mas camadas e efeitos correm risco"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "3cff4691b7b9",
-      "t": "11 passaram, 8 falharam, 1 incerto"
+      "h": "69420197e01e",
+      "t": "Cerca de metade parecia correta"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
       "h": "ed9b08e09f5d",
@@ -405,16 +405,16 @@
       "t": "Sem exportação para .ai"
     },
     "alt:illustrator:compat.table.row[1].c[2]": {
-      "h": "19e708fd5551",
-      "t": "13 de 20 desenhos passaram"
+      "h": "567363bf5821",
+      "t": "Cerca de dois terços pareciam corretos"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
       "h": "aa00f287a144",
       "t": "Primeiro, é preciso ter uma cópia em SVG. **O PDF dele contém uma imagem plana**, então as bordas podem ficar desfocadas ao ampliar."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "d3b4624f3b56",
-      "t": "11 de 12 abertos"
+      "h": "b247ee26aba3",
+      "t": "Quase todos abriram"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -461,8 +461,8 @@
       "t": "É possível editar uma única cor depois de vetorizar uma foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "d2785154a93a",
-      "t": "**Expandir o traçado torna manchas individuais editáveis**, embora as cores possam mudar e os detalhes finos possam ficar com aparência salpicada. O VectorCraft transformou manchas laranja na asa da borboleta em marrom. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
+      "h": "43fd38c601c4",
+      "t": "Expanda o traçado para **recolorir formas individuais**. Confira as cores e os detalhes finos antes de usar o resultado. Detalhes finos podem parecer salpicados, e manchas laranja na asa da nossa borboleta viraram marrons. Nossa foto era mais larga do que o VectorCraft recomenda."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
       "h": "030fde2a7d0e",
@@ -481,12 +481,12 @@
       "t": "**Escolha o VectorCraft para logotipos, ícones, pôsteres e mapas** se você entrega PDFs ou SVGs. Seus criadores dizem que ele abre muitos arquivos .ai, embora o Illustrator continue necessário quando clientes precisam de arquivos .ai editáveis de volta ou para trabalho diário com tablet.\n\nEscolha o Inkscape para SVGs editáveis e desenhos com várias páginas. Use o SVG-Edit para o reparo ocasional de uma cor, curva ou palavra em um ícone.\n\nO mantenedor do SVG-Edit anunciou que está procurando um sucessor, então a manutenção a longo prazo é incerta."
     },
     "cmp:illustrator:method": {
-      "h": "4b9ef7cda625",
-      "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nAbrimos cada desenho publicado no Illustrator e o exportamos como SVG para os outros apps. Quatorze dos 20 já eram SVGs. Sete dos 20 desenhos exportados já pareciam diferentes quando os reabríamos no Illustrator. Não contamos diferenças que a própria versão do SVG do Illustrator também mostra. Isso decidiu dois desenhos em cada app. Sem essa regra, o SVG-Edit manteria seu C e o VectorCraft teria 9 de 20 aprovações em vez de 11. Dois modelos de IA diferentes compararam as imagens. Quando discordavam, outro leitor decidia, usando o mesmo modelo de um dos dois primeiros. No SVG-Edit, 15 dos 20 desenhos pareciam corretos, 14 deles mantiveram nossa edição e 13 também pareciam corretos de volta no Illustrator. No VectorCraft, 12 pareceram corretos, todos os 12 mantiveram nossa edição e 11 também pareceram corretos de volta no Illustrator. Não conseguimos determinar o décimo segundo, que parecia correto no VectorCraft, mas dividiu nossos leitores na cópia de volta no Illustrator, então o VectorCraft tem 19 resultados claros. Os dois apps rodaram em navegadores de desktop em Macs separados, então suas fontes instaladas diferiam; o Illustrator reabriu as cópias salvas em um Mac. Um desenho só passou se pareceu correto no app, reabriu no Illustrator sem um aviso de reparo com nossa edição no lugar e ainda pareceu correto lá. Um desenho foi deixado de fora porque também faz parte de outro desenho do conjunto, restando 20.\n\nA contagem de abertura de 12 arquivos vem do Inkscape 1.2.2 no Linux. Abrimos separadamente dois mapas do National Park Service no Inkscape 1.4.3 no Linux com as configurações padrão de importação de PDF, incluindo “Desenhar fontes ausentes”. Não tentamos salvar e reabrir os mapas.\n\nEm HutsScene.ai (Illustrator CC 23.1), um grupo de formas ainda podia ser movido em conjunto e o comando Desfazer restaurou sua posição. O VectorCraft 0.25.3 para a web informou que faltava um pincel no painel Pincéis. Uma sombra ficou um pouco mais escura no PNG exportado do que no Illustrator. A cópia .vectorcraft abriu novamente. Não testamos salvar de volta em .ai. Essa verificação separada no Chrome sem interface em um Mac não afetou a nota de SVG."
+      "h": "85726cd404de",
+      "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nAbrimos cada desenho publicado no Illustrator e o exportamos como SVG para os outros apps. Quatorze dos 20 já eram SVGs. Sete dos 20 desenhos exportados já pareciam diferentes quando os reabríamos no Illustrator. Não contamos diferenças que a própria versão do SVG do Illustrator também mostra. Isso decidiu dois desenhos em cada app. Sem essa regra, o SVG-Edit manteria seu C e o VectorCraft teria 9 de 20 aprovações em vez de 11. Dois modelos de IA diferentes compararam as imagens. Quando discordavam, outro leitor decidia, usando o mesmo modelo de um dos dois primeiros. No SVG-Edit, 15 dos 20 desenhos pareciam corretos, 14 deles mantiveram nossa edição e 13 também pareciam corretos de volta no Illustrator. No VectorCraft, 12 pareceram corretos, todos os 12 mantiveram nossa edição e 11 também pareceram corretos de volta no Illustrator. Não conseguimos determinar o décimo segundo, que parecia correto no VectorCraft, mas dividiu nossos leitores na cópia de volta no Illustrator, então o VectorCraft teve 11 aprovados, 8 falhas e 1 resultado incerto. Os dois apps rodaram em navegadores de desktop em Macs separados, então suas fontes instaladas diferiam. O Illustrator reabriu as cópias salvas em um Mac. Um desenho só passou se pareceu correto no app, reabriu no Illustrator sem um aviso de reparo com nossa edição no lugar e ainda pareceu correto lá. Um desenho foi deixado de fora porque também faz parte de outro desenho do conjunto, restando 20.\n\nO Inkscape 1.2.2 no Linux abriu 11 dos 12 arquivos .ai. Abrimos separadamente dois mapas do National Park Service no Inkscape 1.4.3 no Linux com as configurações padrão de importação de PDF, incluindo “Desenhar fontes ausentes”. Não tentamos salvar e reabrir os mapas.\n\nEm HutsScene.ai (Illustrator CC 23.1), um grupo de formas ainda podia ser movido em conjunto e o comando Desfazer restaurou sua posição. O VectorCraft 0.25.3 para a web informou que faltava um pincel no painel Pincéis. Uma sombra ficou um pouco mais escura no PNG exportado do que no Illustrator. A cópia .vectorcraft abriu novamente. Não testamos salvar de volta em .ai. Essa verificação separada no Chrome sem interface em um Mac não afetou a nota de SVG.\n\nVerificamos os recursos do Inkscape no Linux e medimos o tempo em um Mac. Não testamos o Windows. No Inkscape 1.4.3 no Ubuntu, as duas páginas sobreviveram a salvar e reabrir. Exportamos a segunda página sozinha em PDF pela linha de comando. Redimensionamos dois títulos juntos em Selectors e CSS. As etapas de Brightness do Trace Bitmap nos deram três formas cinzas. Recolorimos uma pela linha de comando.\n\nEm 30 de dezembro de 2026, verificamos o VectorCraft 0.25.3 para a web no Chrome. Recarregar ou fechar a guia não deu nenhum aviso. Não vimos nenhuma oferta de recuperação imediatamente nem depois de quatro minutos. Cerca de sete minutos depois, o Recover Unsaved Work restaurou o desenho. Um desenho aberto por 12 segundos não deixou nenhuma cópia.\n\nNossa foto da borboleta tinha 2.000 pixels de largura. O VectorCraft recomenda 1.500 pixels ou menos para o Image Trace."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "116eda042f25",
-      "t": "No nosso arquivo .ai, o VectorCraft manteve um grupo de formas unido, mas faltava um pincel no painel Pincéis. O SVG-Edit precisa de um SVG. O Inkscape 1.4.3 no Linux manteve as camadas do mapa de Denali, mas a fonte estava ausente e os rótulos viraram formas. O arquivo de Yosemite não tinha arte em PDF, então só apareceu o aviso da Adobe."
+      "h": "9cd9137a9c29",
+      "t": "O VectorCraft manteve um grupo de formas unido no nosso arquivo .ai, mas faltava um pincel no painel Pincéis. O SVG-Edit precisa de uma cópia em SVG. O Inkscape no Linux manteve as camadas do mapa de Denali, mas transformou os rótulos em formas quando uma fonte faltava. Sem a arte em PDF no arquivo de Yosemite, só vimos o aviso da Adobe."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,20 +501,20 @@
       "t": "O Illustrator, o VectorCraft e o SVG-Edit criam gradientes lineares e radiais. No Inkscape, as duas paradas de cor foram mantidas quando movemos uma extremidade de um gradiente linear."
     },
     "cmp:illustrator:row:several-artboards-in-one-file.note": {
-      "h": "7cf90dfb85a6",
-      "t": "O SVG-Edit trabalha com uma tela de cada vez. No Inkscape, as pranchetas são chamadas de páginas. Nossas duas páginas continuaram disponíveis depois de reabrirmos o arquivo, e exportamos a segunda página sozinha."
+      "h": "071b934328c4",
+      "t": "O SVG-Edit trabalha com uma tela de cada vez. O Inkscape chama as pranchetas de páginas, então você pode manter as versões juntas e exportar uma única página como PDF."
     },
     "cmp:illustrator:row:text-styles-you-can-reuse.note": {
-      "h": "0c66781c3b57",
-      "t": "Mude o estilo uma vez e todos os títulos que o usam acompanharão a mudança. O SVG-Edit formata cada trecho de texto separadamente. No Inkscape, mudamos dois títulos juntos atribuindo a eles uma classe CSS compartilhada."
+      "h": "71fd7fb307ba",
+      "t": "Altere um estilo uma vez para atualizar todos os títulos que o usam. O SVG-Edit formata cada trecho de texto separadamente. No Inkscape, conseguimos redimensionar títulos juntos dando a eles a mesma classe CSS."
     },
     "cmp:illustrator:row:export-artwork.note": {
       "h": "cf2e478e0cec",
       "t": "Illustrator, VectorCraft e SVG-Edit salvam arquivos SVG, PNG e PDF. O Inkscape lista os três formatos. O PDF do SVG-Edit é uma imagem plana, enquanto o do Inkscape manteve formas e texto editáveis."
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
-      "h": "cec0c903748c",
-      "t": "O Illustrator e o VectorCraft chamam essa ferramenta de Image Trace. O Trace Bitmap do Inkscape gerou três formas cinzas. Recolorimos uma delas separadamente."
+      "h": "fcfa3a48e6e4",
+      "t": "Procure por Image Trace no Illustrator e no VectorCraft. No Inkscape, o Trace Bitmap nos permitiu recolorir uma parte de um traçado em escala de cinza de forma independente. Não testamos o traçado em cores."
     },
     "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
       "h": "3bc117f27892",
@@ -529,8 +529,8 @@
       "t": "O Illustrator permite reunir comentários por meio de um link da web, e os revisores não precisam de uma conta Adobe para acessar um link público. Nos outros apps, envie um PDF. Não encontramos um link para comentários no Inkscape."
     },
     "cmp:illustrator:row:see-each-ink-before-printing.note": {
-      "h": "a7384ff09616",
-      "t": "O Separations Preview do VectorCraft pode ocultar tintas individuais; o ciano aparece em tons de cinza. Não imprimimos o desenho. O Inkscape oferece marcas de impressão, mas não encontramos uma visualização de tintas individuais."
+      "h": "8e29651b7f11",
+      "t": "A Separations Preview do VectorCraft permite ocultar tintas individuais. O ciano aparece em tons de cinza. Não imprimimos o desenho. O Inkscape oferece marcas de impressão, mas não encontramos nenhuma prévia para tintas individuais."
     },
     "cmp:illustrator:row:pdf-x-files-for-printers.note": {
       "h": "a438ee4ea9f8",

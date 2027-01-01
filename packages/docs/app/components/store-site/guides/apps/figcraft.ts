@@ -89,7 +89,7 @@ export const figcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Exporting to .fig drops notes, measurements and pattern fills**, and most returned layouts shifted visually (only 5 of 19 matched in Figma).",
+        "**Exporting to .fig drops notes, measurements and pattern fills**, and most layouts came back to Figma looking different.",
       columns: ["Result", "What to expect"],
       rows: [
         {

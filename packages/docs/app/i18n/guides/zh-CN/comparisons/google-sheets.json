@@ -149,8 +149,8 @@
       "t": "GridCraft 网页版中的数据透视表，显示四个地区的虚构销售额。将 Month 从 Rows 移到 Columns 后，长列表变成每个月各占一列的小表格，随后 Month 又移回原处。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft 可能在无警告的情况下给出错误总计。** 我们在对一份仿 Sheets 下载文件的工作簿进行自动化编辑后发现了这一问题。"
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft 会在无警告的情况下给出错误总计。**我们在一个仿照 Sheets 下载文件制作的工作簿里看到了这一点。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**数字变化后，下载文件仍可能显示旧总计**。"
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "两项文件评分均未衡量 Google Sheets 下载文件：GridCraft 的评分基于打开 10 个公开发布的 Excel 工作簿（8 个通过），Calc 的评分基于 20 个 Excel 工作簿（7 个通过）。"
+      "h": "30cd61660da0",
+      "t": "两项文件评分都不涵盖从 Google 下载的表格。两者都来自 Excel 工作簿。"
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets：冻结选区命令"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "LibreOffice Calc 的速度评级来自我们与 Excel 的测试。Google Sheets 没有参与该测试。"
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "GridCraft 的速度评级来自我们与 Excel 的对比测试。它涵盖 GridCraft 网页版中的打开、粘贴和保存，不包括重新计算、筛选、排序和 PivotTable。下面的 GridCraft 时间来自另一项测试，不会改变该评级。"
+      "h": "473ec8bf757b",
+      "t": "GridCraft 的速度评分是与 Excel 对比的，不是与 Google Sheets 对比。它涵盖 GridCraft 网页版中的打开、粘贴和保存，不包括重新计算、筛选、排序和 PivotTable。下方 GridCraft 的时间来自另一项测试，不改变该评分。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

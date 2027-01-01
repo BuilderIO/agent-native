@@ -145,8 +145,8 @@
       "t": "將 PNG 或 SVG 拖曳到空白的 Excalidraw 畫布上。沒有嵌入場景時，整張圖會當作單一張圖片移動。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 個中有 10 個已開啟"
+      "h": "02eeb60f9532",
+      "t": "每個流程圖都能開啟"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "來源文字不會更新"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**請另外保持 Mermaid 文字最新。** 編輯轉換後的圖表不會更新原始的 Mermaid 文字（在我們用 Excalidraw 轉換函式庫檢查時，修改標籤後原始文字沒有改變）。"
+      "h": "aa83e2a18139",
+      "t": "**請另外保持 Mermaid 文字最新。** 編輯轉換後的圖表不會更新原始的 Mermaid 文字。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "簡報時，您可以直接在畫布上完成圖表。如果您的團隊在文件中保留圖表，請先在那裡編輯 Mermaid 文字。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "畫布上的修改不會更新 Mermaid 原始碼。當我們在 Excalidraw 的轉換函式庫中變更標籤時，原始文字保持不變。"
+      "h": "fa0f9cd914ed",
+      "t": "畫布上的修改不會更新 Mermaid 原始碼。在畫布上變更一個標籤後，原始 Mermaid 文字保持不變。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
+      "h": "0b05b01e8f55",
+      "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試（10 個已發表的 .mmd 流程圖全部開啟為可編輯的方框與箭頭，在 Excalidraw 的轉換函式庫中變更標籤後，原始 Mermaid 文字保持不變）。"
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

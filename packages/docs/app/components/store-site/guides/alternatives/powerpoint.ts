@@ -130,14 +130,14 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "DeckCraft is the closest free match for PowerPoint’s window, though the web edition Get installs can’t use your computer’s fonts, and the pictures here show the Mac app.",
+          "DeckCraft is the closest free match for PowerPoint’s window, though the version you install here can’t use your computer’s fonts, and the pictures here show the Mac app.",
         good: [
           "**PowerPoint users can start right away.** Click a heading to edit it on the slide, with your notes underneath.",
           "**Reordering a talk is quick.** Open the slide sorter and drag a slide to its new spot.",
         ],
         bad: [
           "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from.",
-          "**Text and symbols can shift in the web editor.** In our test, some text wrapped onto an extra line and some symbols appeared as empty boxes.",
+          "**Text and symbols can shift in the web editor.** In the slides we opened, some text wrapped onto an extra line and some symbols appeared as empty boxes.",
         ],
         quotes: [
           {
@@ -225,7 +225,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
+          "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the version you install here.",
         good: [
           "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together.",
           "**Your notes stay in view.** The presenter window shows your speaker notes while you present.",
@@ -363,9 +363,9 @@ export const powerpointAlternatives: AlternativesGuide = {
         {
           app: "DeckCraft",
           cells: [
-            { status: "partial", text: "12 of 19 passed" },
+            { status: "partial", text: "More than half passed" },
             { status: "partial", text: "Opens, with losses" },
-            "Seven decks looked different in DeckCraft’s web editor. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "More than a third of the decks looked different in DeckCraft’s web editor, though almost every edited copy still looked right back in PowerPoint. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
@@ -383,7 +383,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         {
           app: "Google Slides",
           cells: [
-            { status: "partial", text: "12 of 19 passed" },
+            { status: "partial", text: "More than half passed" },
             {
               status: "verified",
               text: "Google lists .ppt",
@@ -394,9 +394,9 @@ export const powerpointAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "DeckCraft’s web editor couldn’t use the installed fonts we tried. In a separate set of 26 decks saved with the command-line tool, all kept their speaker notes and 25 kept the same text.",
+        "DeckCraft’s web editor couldn’t use the installed fonts we tried. Its command-line tool kept speaker notes in every deck we checked and text in almost all of them.",
     },
-    body: "**Google Slides and DeckCraft each passed 12 of the same 19 presentations.** Eight passed in both apps, four only in Google Slides and four only in DeckCraft. Three failed in both.\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
+    body: "**Google Slides and DeckCraft did equally well on the decks we tried.** More than half looked right in each, though they broke on different slides.\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

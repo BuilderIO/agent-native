@@ -45,8 +45,8 @@
       "t": "**Déterminez qui doit avoir accès avant de changer d’outil.** L’offre gratuite de Notion autorise dix invités, tandis que l’offre cloud gratuite d’AppFlowy est réservée à une personne.\n\nLe serveur gratuit distinct d’AppFlowy autorise jusqu’à trois invités, mais il ne fonctionne pas avec les applications de bureau ou mobiles."
     },
     "rev:appflowy:takeaway": {
-      "h": "8851923c4c61",
-      "t": "**Choisissez AppFlowy si vous travaillez surtout seul et voulez garder vos pages, tableaux et calendriers sur votre propre ordinateur.** Vous pouvez commencer hors ligne sans compte.\n\nLes dates CSV importées étaient décalées d’un jour plus tôt à l’heure US Pacific time, les images locales nécessitaient les chemins de fichiers complets, et aucune de nos 12 pages n’a conservé sa mise en forme au retour vers Notion.\n\nRestez avec Notion si votre équipe partage déjà des bases de données et définit les autorisations page par page."
+      "h": "95a5b105b93d",
+      "t": "**Choisissez AppFlowy si vous travaillez surtout seul et voulez garder vos pages, tableaux et calendriers sur votre propre ordinateur.** Vous pouvez commencer hors ligne sans compte.\n\nLes dates CSV importées peuvent avancer d’un jour à l’heure du Pacifique aux États-Unis, les images locales nécessitent les chemins de fichiers complets, et aucune des pages renvoyées vers Notion n’a conservé sa mise en forme.\n\nRestez sur Notion si votre équipe partage déjà des bases de données et définit les autorisations page par page."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
@@ -73,12 +73,12 @@
       "t": "**Vous pouvez enregistrer des pages au format PDF, HTML ou Markdown et des tableaux au format CSV.** Le mod Export Markdown enregistre un dossier de pages à la fois, mais conservez des copies séparées des pièces jointes, des discussions et des bases de données."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "3669e29ee2a6",
-      "t": "**Vérifiez les dates et les images après l’import.** Les dates d’un CSV peuvent être décalées d’un jour en arrière, et les images stockées à côté des pages Markdown ne se sont chargées qu’une fois le chemin complet de chaque fichier indiqué."
+      "h": "c97728e62eec",
+      "t": "**Vérifiez les dates et les images après l’import.** Les dates d’un CSV peuvent avancer d’un jour, et les images stockées à côté des pages Markdown risquent de ne pas se charger tant que chaque fichier n’a pas son chemin complet."
     },
     "rev:appflowy:v.bad[1]": {
-      "h": "5f270d62c014",
-      "t": "**Les pages ont perdu leur mise en forme au retour vers Notion.** Nos 12 pages ont toutes conservé nos modifications, mais les titres, citations et tableaux sont devenus du texte brut avec des marques de mise en forme visibles."
+      "h": "bcc04483a836",
+      "t": "**Les pages ont perdu leur mise en forme au retour vers Notion.** Aucune des pages exportées n’a gardé sa mise en page dans Notion, et les titres, citations et tableaux sont devenus du texte brut avec des marques de mise en forme visibles."
     },
     "rev:appflowy:v.bad[2]": {
       "h": "2aafd90388e2",
@@ -89,8 +89,8 @@
       "t": "**Vous avez besoin d’une deuxième copie de vos contenus importants.** En juin 2026, une personne utilisant Linux a indiqué qu’AppFlowy était « complètement inutilisable » après une mise à jour, et que la réinstallation n’avait rien résolu. Exportez toute page que vous ne pourriez pas remplacer."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "552a245f81ca",
-      "t": "**Les longues pages peuvent ne pas s’importer du tout.** AppFlowy peut rejeter une longue page Markdown : un guide de 1.4 MB a reçu “This request isn’t valid.” Diviser ce guide en trois fichiers plus petits a permis son importation."
+      "h": "5d1fecf915ff",
+      "t": "**Les longues pages peuvent ne pas s’importer du tout.** AppFlowy a rejeté notre fichier Markdown d’un peu plus de 1 Mo avec « This request isn’t valid. » Découpez les longs fichiers en fichiers plus petits si une importation échoue."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -113,16 +113,16 @@
       "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "rev:appflowy:method[0][0]": {
-      "h": "850ed7693d39",
-      "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown comportaient presque aucun saut de ligne, et aucune de nos 12 pages ne s’affichait correctement une fois réimportée dans Notion."
+      "h": "99b7d117d0c8",
+      "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown ne comportaient presque aucune ligne vide, et aucune de nos 12 pages (0 sur 12) ne s’affichait correctement une fois réimportée dans Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "cb1b755fa889",
-      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Nous avons quitté et rouvert l’application trois fois. Chaque fois, la formule multipliait toujours la quantité par le prix. Lors d’une fermeture inattendue distincte, nous avons perdu une modification. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
+      "h": "064f3746007b",
+      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. À l’heure du Pacifique aux États-Unis, le 4 mars est devenu le 3 mars dans nos fichiers CSV importés, et les images locales sont restées sur « Loading image… » jusqu’à recevoir des chemins de fichiers complets. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Nous avons quitté et rouvert l’application trois fois. Chaque fois, la formule multipliait toujours la quantité par le prix. Lors d’une fermeture inattendue distincte, nous avons perdu une modification. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "7df4036ac844",
-      "t": "Pour la note de Compatibilité, nous avons sélectionné ensemble dix pages Markdown provenant d’un export Notion public du manuel des employés de Blendle. Nous avons utilisé Text & Markdown dans AppFlowy 0.15.3 sur un Mac hors ligne. Nous avons vérifié chaque titre et comparé le début et la fin de chaque page au texte d’origine. Nous n’avons importé ni fichier ZIP ni espace de travail entier. Les titres comprenaient des identifiants de fichier. Nous n’avons pas évalué la mise en page, les liens, les images ni les bases de données."
+      "h": "ea896e205d67",
+      "t": "Pour la note de Compatibilité, nous avons sélectionné ensemble dix pages Markdown provenant d’un export Notion public du manuel des employés de Blendle. Nous avons utilisé Text & Markdown dans AppFlowy 0.15.3 sur un Mac hors ligne. Nous avons vérifié chaque titre et comparé le début et la fin de chaque page au texte d’origine, et toutes les dix (10 sur 10) affichaient le texte attendu au début et à la fin. Nous n’avons importé ni fichier ZIP ni espace de travail entier. Les titres comprenaient des identifiants de fichier. Nous n’avons pas évalué la mise en page, les liens, les images ni les bases de données."
     },
     "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
@@ -137,8 +137,8 @@
       "t": "Peut-on importer ses pages Notion dans AppFlowy ?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**Pour une copie locale, exportez le Markdown et le CSV depuis Notion**, décompressez le téléchargement et importez séparément les pages et les tables. Les dates décalées d’un jour plus tôt le sont restées même après une nouvelle exportation de la table."
+      "h": "c12eddc4d35a",
+      "t": "**Pour une copie locale, exportez le Markdown et le CSV depuis Notion**, décompressez le téléchargement et importez séparément les pages et les tables. Nous n’avons essayé que l’export ZIP et n’avons pas essayé l’import cloud d’un espace de travail entier. Les dates qui avaient avancé d’un jour sont restées décalées même après une nouvelle exportation de la table."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -153,8 +153,8 @@
       "t": "**Les dates, les images et la mise en forme sont là où le déménagement vous rattrape.** Les dates peuvent être décalées d’un jour plus tôt, les images nécessitent les chemins complets, et les pages exportées perdent leur mise en forme dans Notion."
     },
     "rev:appflowy:compat.table.caption": {
-      "h": "3b99a1e3d32c",
-      "t": "Nous avons utilisé AppFlowy 0.15.3 sur un Mac, sans compte. Les 12 pages renvoyées à Notion ne contenaient aucune image. La note de compatibilité porte sur l’ouverture de dix autres pages provenant d’un export publié du manuel Notion. Les dix affichaient le texte attendu au début et à la fin."
+      "h": "133b7d2d2715",
+      "t": "La note de compatibilité porte sur l’ouverture d’exports Markdown Notion dans AppFlowy, pas sur le renvoi de pages vers Notion."
     },
     "rev:appflowy:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,28 +165,28 @@
       "t": "À quoi s’attendre"
     },
     "rev:appflowy:compat.table.row[0].c[0]": {
-      "h": "5b2d84732cc7",
-      "t": "S’ouvre ; images manquantes"
+      "h": "97c9f8c13fca",
+      "t": "S’ouvre, images manquantes"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "f674c56b5bdf",
-      "t": "**Donnez à chaque image son chemin de fichier complet.** Les images locales peuvent rester sur “Loading image…” jusqu’à ce que vous le fassiez (les nôtres le faisaient)."
+      "h": "6a7e504b5ab2",
+      "t": "**Donnez à chaque image son chemin de fichier complet.** Les images locales peuvent rester bloquées sur « Loading image… » tant que vous ne le faites pas."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
-      "h": "763601539b0d",
-      "t": "Importé ; dates décalées"
+      "h": "05ae1f80942f",
+      "t": "S’importe, dates décalées"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "b9bdb08ccd58",
-      "t": "Les dates importées peuvent arriver un jour plus tôt à l’heure US Pacific time : **4 mars devenait 3 mars** dans nos fichiers. Les formules arrivent sous forme de résultats, si bien que vous devrez les reconstruire."
+      "h": "622462a21aa7",
+      "t": "Les dates importées peuvent arriver un jour plus tôt à l’heure du Pacifique aux États-Unis. Les formules arrivent sous forme de résultats, si bien que vous devrez les reconstruire."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
-      "h": "b5a84181bc9d",
-      "t": "0 page sur 12 s’affichait correctement"
+      "h": "7d4bef9e35a1",
+      "t": "Aucune n’a gardé la mise en page"
     },
     "rev:appflowy:compat.table.row[2].c[1]": {
-      "h": "ac7ae4c7c0e7",
-      "t": "Nos 12 pages ont toutes conservé nos modifications, mais Notion affichait ##, > et | à la place des sous-titres, citations et tableaux."
+      "h": "6a17b43240a0",
+      "t": "Chaque page a conservé ses modifications de texte, mais Notion affichait ##, > et | à la place des sous-titres, citations et tableaux."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
       "h": "c24028fb4c66",
@@ -201,8 +201,8 @@
       "t": "AppFlowy conservera-t-il mes dates et mes images quand j’importe des notes ?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "5bbd36bb367c",
-      "t": "Avec notre ordinateur réglé sur l’heure US Pacific, **les dates du CSV importé ont reculé d’un jour.** Réexporter le tableau a conservé les mauvaises dates.\n\nAppFlowy a affiché « Loading image… » à la place d’une image stockée à côté d’une page Markdown. Nos images avaient besoin des chemins de fichiers complets pour se charger."
+      "h": "d9a7446755a4",
+      "t": "À l’heure du Pacifique aux États-Unis, **les dates CSV importées peuvent avancer d’un jour.** Lors de notre import, le 4 mars est devenu le 3 mars, et réexporter le tableau a conservé les mauvaises dates.\n\nLes images locales stockées à côté d’une page Markdown peuvent rester bloquées sur « Loading image… » jusqu’à ce que vous donniez à chaque image son chemin de fichier complet."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "Qu’est-ce qui change quand je remets les pages dans Notion ?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "e65699befebf",
-      "t": "**Nos 12 pages ont toutes conservé nos modifications, mais aucune n’a conservé sa mise en forme.** Quand nous avons importé les fichiers ZIP Markdown dans Notion, certains sous-titres sont apparus en texte brut avec ## devant.\n\nNous n’avons pas essayé d’importer les fichiers décompressés séparément. Pour une copie à lire, enregistrez une page en PDF ou HTML et un tableau en PDF ou CSV.\n\nLes exports Markdown mettent les images dans un dossier compagnon. Le mod Export Markdown enregistre un espace de travail en dossiers imbriqués mais saute les pièces jointes, les discussions et les bases de données."
+      "h": "3aa8c259f67c",
+      "t": "**Nos pages ont conservé leurs modifications de texte au retour vers Notion, mais aucune n’a conservé sa mise en forme.** Importer le ZIP Markdown d’AppFlowy dans Notion peut transformer les sous-titres, citations et tableaux en texte brut avec des marques visibles.\n\nPour une copie à lire, enregistrez une page en PDF ou HTML et un tableau en PDF ou CSV. Les exports Markdown mettent les images dans un dossier compagnon. Le mod Export Markdown enregistre un espace de travail en dossiers imbriqués mais saute les pièces jointes, les discussions et les bases de données."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -273,8 +273,8 @@
       "t": "AppFlowy fonctionne-t-il sans Internet ?"
     },
     "rev:appflowy:qa[2][1]": {
-      "h": "7c1d68b466aa",
-      "t": "Oui. Les pages locales sont accessibles hors ligne sans compte. Une connexion est nécessaire uniquement pour les synchroniser ou les partager."
+      "h": "70e3fcab4e1f",
+      "t": "Oui. Les pages locales fonctionnent hors ligne sans compte. Une connexion est nécessaire uniquement pour les synchroniser ou les partager."
     },
     "rev:appflowy:qa[2][2]": {
       "h": "756d2ce7a72c",
@@ -297,8 +297,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "a843bb5039a0",
-      "t": "Oui. Le total de notre commande s’est toujours mis à jour lorsque nous avons modifié la quantité après avoir rouvert AppFlowy. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage."
+      "h": "d757eb1eb751",
+      "t": "Oui. Dans un espace de travail local, notre formule a continué de se recalculer et un lien bidirectionnel entre tableaux est resté synchronisé après redémarrage."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -433,8 +433,8 @@
       "t": "Non testé"
     },
     "rev:appflowy:note:format-pages": {
-      "h": "9972eb490b37",
-      "t": "Les deux prennent en charge les titres, les listes, les cases à cocher et les images. Les pages Notion que nous avons utilisées comprenaient ces quatre éléments."
+      "h": "b6464530e06a",
+      "t": "Les deux prennent en charge les titres, les listes, les cases à cocher et les images."
     },
     "rev:appflowy:slides[3].alt": {
       "h": "6e6ad6bb7bc1",

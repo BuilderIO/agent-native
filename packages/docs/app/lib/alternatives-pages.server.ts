@@ -610,7 +610,7 @@ export function buildAlternativesPages(
                     others
                       ? []
                       : [
-                          `We timed ${app} ${timed}. We haven’t timed ${checked}, the version used for most checks on this page.`,
+                          `The ${app} times are for ${timed}. We haven’t timed ${checked}, the version most of this page covers.`,
                           "",
                         ],
                 ),

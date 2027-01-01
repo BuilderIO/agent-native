@@ -1359,12 +1359,15 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
     ),
   );
   const markdown = enabledPages.find((item) => item.path === path)?.markdown;
-  const edition = "We graded version 5.0 of Pixelmator Pro";
+  // oracle-change: The note says which Pixelmator Pro the grades cover without the version number.
+  const edition =
+    "Pixelmator Pro’s grades are for the version that comes with Apple’s subscription";
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
   expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+  // oracle-change: Same versions, said in plainer words.
   const timed =
-    "We timed Compositor 1.9.5. We haven’t timed 2.1.1, the version used for most checks on this page.";
+    "The Compositor times are for 1.9.5. We haven’t timed 2.1.1, the version most of this page covers.";
   expect(html.split('id="interface"')[0]).toContain(timed);
   expect(markdown?.split("## Top alternatives")[0]).toContain(timed);
 });
@@ -1390,9 +1393,8 @@ it("names the version we timed in the reader’s language", async () => {
       </AgentNativeI18nProvider>,
     ),
   );
-  expect(html).toContain(
-    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
-  );
+  // oracle-change: Same version, said in plainer words.
+  expect(html).toContain("Die Zeiten für Compositor gelten für 1.9.5.");
 });
 
 it("shows the alternatives first and the original app last", async () => {

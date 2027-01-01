@@ -12,7 +12,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing", "partial"],
-        note: "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel. SVG-Edit needs an SVG. Inkscape 1.4.3 on Linux kept the Denali map’s layers, but its font was missing and the labels became shapes. The Yosemite file had no PDF artwork, so only Adobe’s notice appeared.",
+        note: "VectorCraft kept a group of shapes together in our .ai file, but a brush was missing from the Brushes panel. SVG-Edit needs an SVG copy. Inkscape on Linux kept the Denali map’s layers but turned labels into shapes when a font was missing. Without PDF artwork in the Yosemite file, we saw only Adobe’s notice.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -64,7 +64,7 @@ export const illustrator: GuideData = {
         id: "several-artboards-in-one-file",
         name: "Several artboards in one file",
         values: ["verified", "verified", "missing", "verified"],
-        note: "SVG-Edit works on one canvas at a time. Inkscape calls artboards pages. Both of our pages survived reopening, and we exported the second page on its own.",
+        note: "SVG-Edit works on one canvas at a time. Inkscape calls artboards pages, so you can keep variations together and export a single page as a PDF.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/using-multiple-artboards.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -77,7 +77,7 @@ export const illustrator: GuideData = {
         id: "text-styles-you-can-reuse",
         name: "Text styles you can reuse",
         values: ["verified", "verified", "missing", "partial"],
-        note: "Change the style once and every heading that uses it follows. SVG-Edit formats each piece of text by itself. In Inkscape we changed two headings together by giving them a shared CSS class.",
+        note: "Change a style once to update every heading that uses it. SVG-Edit formats each piece of text separately. In Inkscape we could resize headings together by giving them the same CSS class.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/character-paragraph-styles.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -103,7 +103,7 @@ export const illustrator: GuideData = {
         id: "turn-a-picture-into-vector-shapes",
         name: "Turn a picture into vector shapes",
         values: ["verified", "verified", "missing", "verified"],
-        note: "Illustrator and VectorCraft both call this Image Trace. Inkscape’s Trace Bitmap gave us three gray shapes. We recolored one separately.",
+        note: "Look for Image Trace in Illustrator and VectorCraft. In Inkscape, Trace Bitmap let us recolor part of a grayscale tracing independently. We didn’t test color tracing.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/manage-objects/traces-mockups-symbols/image-trace-panel-options.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
@@ -155,7 +155,7 @@ export const illustrator: GuideData = {
         id: "see-each-ink-before-printing",
         name: "See each ink before printing",
         values: ["verified", "verified", "missing", "missing"],
-        note: "VectorCraft’s Separations Preview can hide individual inks; cyan appears in shades of gray. We didn’t print the drawing. Inkscape offers printing marks, but we found no preview for individual inks.",
+        note: "VectorCraft’s Separations Preview lets you hide individual inks. Cyan appears in shades of gray. We didn’t print the drawing. Inkscape offers printing marks, but we found no preview for individual inks.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
@@ -312,5 +312,5 @@ export const illustrator: GuideData = {
   takeaway:
     "**Choose VectorCraft for logos, icons, posters and maps** if you deliver PDFs or SVGs. Its makers say it opens many .ai files, though Illustrator stays necessary when clients need editable .ai files back or for daily tablet work.\n\nChoose Inkscape for editable SVGs and multipage drawings. Use SVG-Edit for the occasional repair to a color, curve or word in an icon.\n\nSVG-Edit’s maintainer announced they are looking for a successor, so long-term maintenance is uncertain.",
   method:
-    "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nThe 12-file opening count comes from Inkscape 1.2.2 on Linux. We separately opened two National Park Service maps in Inkscape 1.4.3 on Linux with the default PDF import settings, including “Draw missing fonts”. We didn’t try saving and reopening the maps.\n\nIn HutsScene.ai (Illustrator CC 23.1), a group of shapes could still move as a unit and Undo restored its position. VectorCraft 0.25.3 for the web reported one brush missing from the Brushes panel. A shadow looked slightly darker in the exported PNG than in Illustrator. The .vectorcraft copy reopened. Saving back to .ai remains untested. This separate check in headless Chrome on a Mac did not affect the SVG grade.",
+    "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft had 11 passes, 8 failures and 1 unclear result. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed. Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nInkscape 1.2.2 on Linux opened 11 of 12 .ai files. We separately opened two National Park Service maps in Inkscape 1.4.3 on Linux with the default PDF import settings, including “Draw missing fonts”. We didn’t try saving and reopening the maps.\n\nIn HutsScene.ai (Illustrator CC 23.1), a group of shapes could still move as a unit and Undo restored its position. VectorCraft 0.25.3 for the web reported one brush missing from the Brushes panel. A shadow looked slightly darker in the exported PNG than in Illustrator. The .vectorcraft copy reopened. Saving back to .ai remains untested. This separate check in headless Chrome on a Mac did not affect the SVG grade.\n\nWe checked Inkscape features on Linux and timed it on a Mac. We didn’t test Windows. In Inkscape 1.4.3 on Ubuntu, both pages survived saving and reopening. We exported the second page alone to PDF on the command line. We resized two headings together in Selectors and CSS. Trace Bitmap’s Brightness steps gave us three gray shapes. We recolored one on the command line.\n\nOn December 30, 2026, we checked VectorCraft 0.25.3 for the web in Chrome. Reloading or closing the tab gave no warning. We saw no recovery offer immediately or after four minutes. Around seven minutes later, Recover Unsaved Work restored the drawing. A drawing open for 12 seconds left no copy.\n\nOur butterfly photo was 2,000 pixels wide. VectorCraft recommends 1,500 pixels or less for Image Trace.",
 };

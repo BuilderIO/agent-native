@@ -149,8 +149,8 @@
       "t": "GridCraft 웹 버전의 피벗 테이블입니다. 지역 네 곳의 판매량을 임의로 넣었습니다. Month를 Rows에서 Columns로 옮기면 긴 목록이 월별 열 하나씩 있는 작은 표로 바뀌고, 이어서 Month를 다시 옮깁니다."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft는 경고 없이 잘못된 합계를 낼 수 있습니다.** Sheets 내려받기를 바탕으로 만든 통합 문서에 자동 편집을 적용한 뒤 이런 현상을 봤습니다."
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft는 경고 없이 잘못된 합계를 낼 수 있습니다.** Sheets 다운로드에 맞춰 만든 워크북에서 저희가 직접 봤습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**숫자가 바뀐 뒤에도 내려받기 파일이 오래된 합계를 표시할 수 있습니다.**"
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "두 파일 등급 모두 Google Sheets에서 다운로드한 파일을 측정한 것은 아닙니다. GridCraft의 등급은 공개된 Excel 통합 문서 10개 열기(8개 통과)를, Calc의 등급은 Excel 통합 문서 20개(7개 통과)를 기준으로 합니다."
+      "h": "30cd61660da0",
+      "t": "두 파일 등급 모두 Google에서 다운로드한 시트를 대상으로 하지 않습니다. 둘 다 Excel 워크북에서 나왔습니다."
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -784,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets: 선택 영역 고정 명령"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "712f5fa6806d",
-      "t": "GridCraft의 속도 등급은 Excel과의 비교 테스트에서 나왔습니다. GridCraft 웹 에디션의 열기, 붙여넣기, 저장을 다루며 재계산, 필터링, 정렬, PivotTable은 제외됩니다. 아래의 GridCraft 시간은 다른 테스트의 것이며 이 등급을 바꾸지 않습니다."
+      "h": "473ec8bf757b",
+      "t": "GridCraft의 속도 등급은 Google Sheets가 아니라 Excel과의 비교입니다. GridCraft 웹 버전의 열기, 붙여넣기, 저장을 다루며 재계산, 필터링, 정렬, PivotTable은 제외됩니다. 아래의 GridCraft 시간은 다른 테스트의 것이며 이 등급을 바꾸지 않습니다."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

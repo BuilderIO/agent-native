@@ -109,8 +109,8 @@
       "t": "가져오기에 관한 Pitch 문서"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft는 기존 PowerPoint 프레젠테이션을 편집할 수 있는 무료 앱입니다. Get으로 설치하는 버전은 **컴퓨터에 있는 글꼴을 사용할 수 없으므로** 회사 템플릿을 꼼꼼히 확인하세요."
+      "h": "31b60f33d162",
+      "t": "DeckCraft는 기존 PowerPoint 프레젠테이션을 편집할 수 있는 무료 앱입니다. 여기서 설치하는 버전은 **컴퓨터에 있는 글꼴을 사용할 수 없으므로** 회사 템플릿을 꼼꼼히 확인하세요."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "예상할 것"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19개 중 12개 통과"
+      "h": "7a6dbcbc7cd8",
+      "t": "절반 넘게 통과"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "Pitch 유료 요금제 필요"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "PowerPoint 파일 19개 중 **12개가 DeckCraft와 다시 연 PowerPoint에서 제대로 보였고** 수정 내용도 유지됐습니다. Pitch의 PowerPoint 내보내기는 유료 요금제에서만 가능하며(무료는 Pitch 로고가 있는 PDF), 직접 시험하지는 않았습니다."
+      "h": "145d96313c61",
+      "t": "저희가 시도한 PowerPoint 파일 중 절반 넘게 **DeckCraft와 다시 연 PowerPoint에서 제대로 보였고** 수정 내용도 유지됐습니다. Pitch의 PowerPoint 내보내기는 유료 요금제에서만 가능하며(무료는 Pitch 로고가 있는 PDF), 직접 시험하지는 않았습니다."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**실시간 공동 편집이 필요하거나 고객이 어떤 슬라이드를 봤는지 확인하려면 Pitch를 계속 사용하세요.** 자세한 추적 기능은 Team 이상 요금제에서 제공되며, DeckCraft에는 방문 추적 기능이 없습니다. Open Slide에 해당 기능이 있는지도 확인하지 못했습니다.\n\n**PowerPoint 파일을 무료로 편집하고 보내려면 DeckCraft를 선택하세요.** 코딩 에이전트와 새 프레젠테이션을 작성해 직접 운영하는 사이트에 게시하려면 **Open Slide를 선택하세요.**\n\n비용이 가장 중요하다면 먼저 Pitch 무료 요금제를 사용해 보세요."
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "DeckCraft 그림은 Mac 앱을 보여 주며, Get을 선택하면 웹 편집기가 설치됩니다. Open Slide 그림은 Agent-Native 버전을 보여 줍니다.\n\nOpen Slide에서 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 점수를 0점으로 매겼습니다.\n\n공개 NASA PowerPoint 프레젠테이션을 Pitch for Mac 2.158.0으로 가져와 표지와 사진 슬라이드 하나를 살펴봤습니다. Pitch에서 내보낸 파일은 시험하지 않았습니다. Pitch에서는 PowerPoint 파일을 내보낼 수 있습니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했습니다. Open Slide의 다른 기능은 설명서와 2.6.0 소스 코드를 참고했습니다. Pitch의 기능, 제한 사항과 가격은 도움말 센터와 가격 페이지를 참고했습니다. 이 앱들에서 AI 에이전트가 만든 슬라이드는 평가하지 않았습니다. DeckCraft의 기능은 설명서와 버전 0.20.0 코드, 실시간 편집 기능을 추가할 예정인 미완성 변경 사항을 참고했습니다. PowerPoint 안내서에 공개된 PowerPoint 파일 19개를 웹 버전에서 시험했습니다. DeckCraft 웹 버전과 PowerPoint에서 표본 슬라이드를 확인한 결과 12개가 통과했습니다. Pitch에서 내보낸 프레젠테이션은 시험하지 않았습니다.\n\nHacker News, GitHub, Figma Forum, How-To Geek의 댓글을 인용했습니다. 버그 보고와 지원 요청은 등급에 포함하지 않습니다."
+      "h": "010dc0086332",
+      "t": "DeckCraft 그림은 Mac 앱을 보여 주며, Agent-Native는 웹 편집기를 설치합니다. Open Slide 그림은 Agent-Native 버전을 보여 줍니다.\n\nOpen Slide에서 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 점수를 0점으로 매겼습니다.\n\n공개 NASA PowerPoint 프레젠테이션을 Pitch for Mac 2.158.0으로 가져와 표지와 사진 슬라이드 하나를 살펴봤습니다. Pitch에서 내보낸 파일은 시험하지 않았습니다. Pitch에서는 PowerPoint 파일을 내보낼 수 있습니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했습니다. Open Slide의 다른 기능은 설명서와 2.6.0 소스 코드를 참고했습니다. Pitch의 기능, 제한 사항과 가격은 도움말 센터와 가격 페이지를 참고했습니다. 이 앱들에서 AI 에이전트가 만든 슬라이드는 평가하지 않았습니다. DeckCraft의 기능은 설명서와 버전 0.20.0 코드, 실시간 편집 기능을 추가할 예정인 미완성 변경 사항을 참고했습니다. PowerPoint 안내서에 공개된 PowerPoint 파일 19개를 웹 버전에서 시험했습니다. DeckCraft 웹 버전과 PowerPoint에서 표본 슬라이드를 확인한 결과 19개 중 12개가 통과했습니다. Pitch에서 내보낸 프레젠테이션은 시험하지 않았습니다.\n\nHacker News, GitHub, Figma Forum, How-To Geek의 댓글을 인용했습니다. 버그 보고와 지원 요청은 등급에 포함하지 않습니다."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",

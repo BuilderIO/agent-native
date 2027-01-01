@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "95b3e63106f4",
-      "t": "Illustrator ファイルに誤字を発見。文字が**図形に**変わっていても直せるでしょうか？"
+      "h": "a420c8ef0154",
+      "t": "別のアプリで開いた Illustrator ファイルは問題ないように見えても、誤字に気づくことがあります。文字はまだ**編集できますか**？"
     },
     "alt:illustrator:quickTake": {
-      "h": "832151428cb6",
-      "t": "PDFで納品するロゴ制作には**VectorCraft**を選びましょう。\n複数ページのSVGプロジェクトには**Inkscape**を使用してください。\n手早いアイコン修正には**SVG-Edit**を試してみてください。\n編集可能な.aiでの受け渡しには**Illustrator**を継続してください。"
+      "h": "6d2e7363dac9",
+      "t": "PDFとして納品するシンプルなロゴには**VectorCraft**を試してください。ウェブアプリではこまめに保存してください。\n複数ページのSVGには**Inkscape**を選んでください。.ai ファイルには保存できません。\nSVGのコピーがあれば、手早いアイコン修正には**SVG-Edit**を使ってください。\nクライアントが編集可能な .ai ファイルを求めたり、毎日描画タブレットを使うなら**Illustrator**を続けてください。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -93,16 +93,16 @@
       "t": ".ai ファイルに関する Adobe の情報"
     },
     "alt:illustrator:app:vectorcraft.intro": {
-      "h": "86fda1571d08",
-      "t": "**VectorCraftでは、Illustratorの描画ツールをおなじみの場所で使えます**。別のコマンドラインアプリを使うと、AIアシスタントがMCP経由で作品を描画したり確認したりできます。"
+      "h": "9033fc51d35f",
+      "t": "Illustrator の**キーボードショートカット**の多くは VectorCraft にも引き継がれ、描画ツールもなじみやすく感じます。VectorCraft の別のコマンドラインアプリを使えば、AIアシスタントが MCP 経由で作品を描いたり確認したりできます。"
     },
     "alt:illustrator:app:vectorcraft.slides[0].alt": {
       "h": "5a6d68dae916",
       "t": "アートボードのそばに Pathfinder パネルを開き、選択された幾何学的な山と太陽のロゴがある VectorCraft 0.25.3"
     },
     "alt:illustrator:app:vectorcraft.rev.intro": {
-      "h": "6346b75c29f6",
-      "t": "**習慣は、多くのショートカットを含め、ついて来ます。** 作業しながら保存してください。2026年12月にChromeでバージョン0.25.3を再読み込みしたところ、図面は開き直されず、警告もありませんでした。VectorCraftが復元を提案したのは数分後でした。"
+      "h": "133079ac3392",
+      "t": "**Chrome で VectorCraft を再読み込みする前に保存してください。** 図面が警告もなく消えてしまいました。数分後に「Recover Unsaved Work」で戻ってきましたが、描き始めたばかりの別の図面には復元用コピーが残っていませんでした。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
       "h": "592ffd61a902",
@@ -113,8 +113,8 @@
       "t": "画像トレースで写真を**編集可能な図形**に変換できます。2 つのデザインを同じファイルに保存し、それぞれ PNG や SVG で書き出せます。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
-      "h": "e3d2bc36c8b9",
-      "t": "**Illustrator に戻ることが弱点です。** VectorCraft は .ai を保存できますが、開発者はまだ信頼できるとは呼んでいません。"
+      "h": "b58cb48a7a01",
+      "t": "**元の .ai ファイルは残してください。** VectorCraft は .ai を保存できますが、レイヤーやライブエフェクトは残らないことがあると開発者が警告しています。.ai への書き戻しはテストしていません。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
       "h": "e32c13844666",
@@ -209,8 +209,8 @@
       "t": "**ウェブサイトの色を正確に合わせられます。** SVGコードを直接編集して、色や線幅を変えられます。"
     },
     "alt:illustrator:app:svgedit.rev.good[2]": {
-      "h": "e46c3be205c5",
-      "t": "**Illustrator は SVG ファイルを開けます。** 両アプリがこの形式に対応しているので、シンプルな編集を Illustrator に戻せます。"
+      "h": "70027e5b81d9",
+      "t": "**送る前に Illustrator で SVG を確認してください。** SVG-Edit では正しく見えても、保存したコピーを Illustrator で開くと変わっていた図面が一部ありました。"
     },
     "alt:illustrator:app:svgedit.rev.good[3]": {
       "h": "e537144313fe",
@@ -221,8 +221,8 @@
       "t": "**.ai ファイルは開けません。** 誰かがまず描画を SVG として保存する必要があるので、古い Illustrator の仕事を単独で救うことはできません。"
     },
     "alt:illustrator:app:svgedit.rev.bad[1]": {
-      "h": "f97b6b6dd420",
-      "t": "**長く手入れされない場合があります。** 現在のメンテナーは終了を計画しており、引き継ぎ者を探しています。まだ動作しますが、新しいものはあまり期待しないでください。"
+      "h": "bb20073efd6d",
+      "t": "**今後のアップデートは不透明です。** SVG-Edit はまだ使えますが、メンテナーは引退する計画で、引き継ぎ者を探しています。"
     },
     "alt:illustrator:app:svgedit.rev.q[0].text": {
       "h": "0c17bd058aec",
@@ -301,28 +301,28 @@
       "t": "Inkscapeは、**SVGファイルをそのまま保存できる**無料の描画アプリです。ロゴ、図表、関連するイラスト一式の作成に使えます。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "caa4ee5b4296",
-      "t": "**複数のロゴ案を1つのファイルにまとめて**、形や色を調整できます。機能は Linux で確認し、Inkscape の処理時間は Mac で測定しました。Windows では試していません。"
+      "h": "6e0c102443f7",
+      "t": "形や色を調整しながら、複数のロゴ案を1つのSVGにまとめておけます。これらの機能は Linux で確認しました。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",
       "t": "**図形を結合したり、別の図形から切り取ったりできます。** UnionとDifferenceを使うと編集可能な1つのパスになり、ノードをドラッグすれば両側の曲線を調整し直せます。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "2053608e368f",
-      "t": "**1ページだけ書き出せます。** InkscapeはマルチページSVGを保存でき（私たちのファイルはどちらのページも再オープン時にそのまま残っていました）、1ページだけを単独で書き出すこともできます。"
+      "h": "3b3aa013ded8",
+      "t": "**1ページだけを PDF として送れます。** PDF には選んだページの作品だけが入っていました。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "b3f7aefc7154",
-      "t": "**画像の一部の色を変えられます。** 単色の画像をトレースすると、個別に色を変更できる図形に分かれました。"
+      "h": "306d2a760bd9",
+      "t": "**画像の一部を塗り替えられます。** Inkscape のグレースケールトレースでは、個別に色を変えられる図形が分かれました。カラートレースはテストしていません。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "b704b3b55184",
       "t": "**Inkscapeは.aiファイルを保存できません。** Illustratorファイルの一部は開けますが、Illustratorに戻す場合はSVGまたはPDFとして書き出すことになります。"
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
-      "h": "70e2827178e3",
-      "t": "**コメント用の共有リンクはありません。** メニューに共有やコメントのコマンドは見つからなかったため、レビュー用に PDF を送ってください。"
+      "h": "1c71849f848c",
+      "t": "**コメント用に PDF を送ってください。** Inkscape のメニューには、レビュー用リンクを共有するコマンドが見つかりませんでした。"
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
       "h": "286a9459d1dd",
@@ -349,8 +349,8 @@
       "t": "Illustrator ファイルは開きますか？"
     },
     "alt:illustrator:compat.body": {
-      "h": "d331782cd38e",
-      "t": "インポート時にエフェクトが通常の図形に変換されると、元の設定を再び編集することはできません。\n\nVectorCraftでは、テキストの背後のピンク色のボックスや、単色の地図領域を横切る細い線が最もよく見られたSVGの不具合でした。\n\nSVG-Editでは、フォントが欠落しているとテキストの見た目が変わります。Illustratorでロゴの文字をアウトライン化すると形は保持されますが、アウトライン化したテキストを再入力することはできなくなります。"
+      "h": "754243715176",
+      "t": "**切り替える前にラベル編集を試してください。** Inkscape では Denali の地図は正しく見え、レイヤーも保たれました。ただしフォントが欠けており、デフォルトのインポート設定ではラベルが図形になってしまいました。再入力はできませんでした。\n\nSVG-Edit では、フォントがないと文字の見た目が変わることがあります。ロゴの見た目を保つには、書き出す前に Illustrator で文字をアウトライン化してください。訂正用に、編集可能なテキストのコピーも残しておいてください。\n\nVectorCraft では、最もよく見たSVGの問題は、テキストの背後のピンク色のボックスと、地図の単色部分を横切る細い線でした。元のファイルも残してください。エフェクトがインポート時に普通の図形になると、そのコピーでは元の設定を変更できません。"
     },
     "alt:illustrator:compat.evidence": {
       "h": "5475403f046b",
@@ -361,8 +361,8 @@
       "t": "**クライアントが編集可能な .ai ファイルの返却を求める場合は、Illustrator を使い続けてください。** SVG のコピーでも、エフェクトやフォントが変わることがあります。"
     },
     "alt:illustrator:compat.table.caption": {
-      "h": "f37179c632e1",
-      "t": "VectorCraftとSVG-Editの件数は、IllustratorからSVGとして書き出した20点の公開図面が対象です。各図面はエディタ上でもIllustratorに戻した状態でも正しく見え、変更が保たれている必要がありました。.ai 図面はVectorCraftで開けましたが、.ai として保存し直すテストはしていません。"
+      "h": "41142d24d271",
+      "t": "VectorCraft と SVG-Edit で SVG が正しく見え、編集を加えたものが Illustrator に戻っても正しく見えるかどうかを確認しました。.ai ファイルは VectorCraft で開きましたが、.ai への書き戻しは試していません。"
     },
     "alt:illustrator:compat.table.col[0]": {
       "h": "79fed054655b",
@@ -385,12 +385,12 @@
       "t": "1 グループは編集可能"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
-      "h": "39d7f5288278",
-      "t": ".ai を保存しますが、信頼性は高くありません"
+      "h": "903d927df827",
+      "t": ".ai を保存できますが、レイヤーとエフェクトは危ういです"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "3cff4691b7b9",
-      "t": "11 件合格、8 件不合格、1 件不明"
+      "h": "69420197e01e",
+      "t": "約半数が正しく見えた"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
       "h": "ed9b08e09f5d",
@@ -405,16 +405,16 @@
       "t": ".ai エクスポートはありません"
     },
     "alt:illustrator:compat.table.row[1].c[2]": {
-      "h": "19e708fd5551",
-      "t": "描画20件中13件が合格"
+      "h": "567363bf5821",
+      "t": "約3分の2が正しく見えた"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
       "h": "aa00f287a144",
       "t": "先にSVG版が必要です。**PDFには平坦化された画像が含まれる**ため、拡大すると輪郭がぼやけることがあります。"
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "d3b4624f3b56",
-      "t": "12件中11件を開けました"
+      "h": "b247ee26aba3",
+      "t": "ほぼすべて開けた"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -461,8 +461,8 @@
       "t": "写真をトレースした後、1色だけ編集できますか？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "d2785154a93a",
-      "t": "**トレースを展開すると個々のパッチを編集できます**が、色がずれたり、細部がまだらに見えたりすることがあります。VectorCraft では、蝶の羽のオレンジ色のパッチが茶色になりました。元の写真は横幅 2,000 ピクセルで、アプリ推奨の 1,500 ピクセルを超えていました。"
+      "h": "43fd38c601c4",
+      "t": "トレースを展開して**個別の図形の色を変えられます**。使う前に色や細部を確認してください。細部はまだらに見えることがあり、蝶の羽のオレンジ色の部分は茶色になりました。写真の幅は VectorCraft の推奨より広かったです。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
       "h": "030fde2a7d0e",
@@ -481,12 +481,12 @@
       "t": "**PDFやSVGで納品する場合は、ロゴ、アイコン、ポスター、地図にVectorCraftを選んでください**。開発元によると多くの.aiファイルを開けるとのことですが、クライアントが編集可能な.aiファイルの返却を求める場合や、日々のタブレット作業ではIllustratorが引き続き必要です。\n\n編集可能なSVGやマルチページの描画にはInkscapeを選んでください。アイコンの色、カーブ、文字をたまに直す程度ならSVG-Editを使ってください。\n\nSVG-Editのメンテナーは後継者を探していると発表したため、長期的な保守は不透明です。"
     },
     "cmp:illustrator:method": {
-      "h": "4b9ef7cda625",
-      "t": "Illustratorは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\n公開されている図面をそれぞれ Illustrator で開き、他のアプリ向けに SVG として書き出しました。20件中14件はすでに SVG でした。書き出した20件のうち7件は、Illustrator で開き直した時点で見た目がすでに異なっていました。Illustrator 自身の SVG 版でも同じ差が見られるものは差として数えませんでした。それにより、各アプリで2件の図面の判定が決まりました。このルールがなければ、SVG-Edit は C のままとなり、VectorCraft は11件ではなく20件中9件の合格となります。2つの異なる AI モデルが画像を比較しました。意見が食い違った場合は、最初の2つのうち一方と同じモデルを使う別の読み手が判定しました。SVG-Edit では、20件中15件が正しく見え、うち14件が編集を保持し、13件は Illustrator に戻しても正しく見えました。VectorCraft では12件が正しく見え、その全12件が編集を保持し、11件は Illustrator に戻しても正しく見えました。12件目は VectorCraft では正しく見えましたが、Illustrator に戻したコピーについて読み手の意見が割れたため判定できませんでした。そのため VectorCraft には明確な結果が19件あります。2つのアプリは別々の Mac のデスクトップブラウザーで動作したため、インストールされているフォントが異なります。Illustrator は1台の Mac で保存されたコピーを開き直しました。図面が合格となるのは、アプリで正しく見え、編集内容を保持したまま Illustrator で修復プロンプトなしに開き直せて、そこでも正しく見える場合のみです。1件の図面はセット内の別の図面の一部でもあるため除外し、残りは20件です。\n\n12件のファイルを開くカウントは Linux 上の Inkscape 1.2.2 から来ています。Linux 上の Inkscape 1.4.3 で2件の National Park Service の地図を、デフォルトの PDF インポート設定（「Draw missing fonts」を含む）で別途開きました。地図を保存して開き直すことは試していません。\n\nHutsScene.ai（Illustrator CC 23.1）では図形のグループをまとめて移動でき、取り消すと元の位置に戻りました。Web 版 VectorCraft 0.25.3 はブラシパネルにブラシが 1 本足りないと報告しました。書き出した PNG では影の一つが Illustrator より少し濃く見えました。.vectorcraft のコピーは再度開けました。.ai への書き戻しは未検証です。Mac のヘッドレス Chrome で行ったこの確認は SVG の評価には含めていません。"
+      "h": "85726cd404de",
+      "t": "Illustratorは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\n公開されている図面をそれぞれ Illustrator で開き、他のアプリ向けに SVG として書き出しました。20件中14件はすでに SVG でした。書き出した20件のうち7件は、Illustrator で開き直した時点で見た目がすでに異なっていました。Illustrator 自身の SVG 版でも同じ差が見られるものは差として数えませんでした。それにより、各アプリで2件の図面の判定が決まりました。このルールがなければ、SVG-Edit は C のままとなり、VectorCraft は11件ではなく20件中9件の合格となります。2つの異なる AI モデルが画像を比較しました。意見が食い違った場合は、最初の2つのうち一方と同じモデルを使う別の読み手が判定しました。SVG-Edit では、20件中15件が正しく見え、うち14件が編集を保持し、13件は Illustrator に戻しても正しく見えました。VectorCraft では12件が正しく見え、その全12件が編集を保持し、11件は Illustrator に戻しても正しく見えました。12件目は VectorCraft では正しく見えましたが、Illustrator に戻したコピーについて読み手の意見が割れたため判定できませんでした。そのため VectorCraft の結果は11件合格、8件不合格、1件不明でした。2つのアプリは別々の Mac のデスクトップブラウザーで動作したため、インストールされているフォントが異なります。Illustrator は1台の Mac で保存されたコピーを開き直しました。図面が合格となるのは、アプリで正しく見え、編集内容を保持したまま Illustrator で修復プロンプトなしに開き直せて、そこでも正しく見える場合のみです。1件の図面はセット内の別の図面の一部でもあるため除外し、残りは20件です。\n\nLinux 上の Inkscape 1.2.2 は 12 件中 11 件の .ai ファイルを開きました。Linux 上の Inkscape 1.4.3 で2件の National Park Service の地図を、デフォルトの PDF インポート設定（「Draw missing fonts」を含む）で別途開きました。地図を保存して開き直すことは試していません。\n\nHutsScene.ai（Illustrator CC 23.1）では図形のグループをまとめて移動でき、取り消すと元の位置に戻りました。Web 版 VectorCraft 0.25.3 はブラシパネルにブラシが 1 本足りないと報告しました。書き出した PNG では影の一つが Illustrator より少し濃く見えました。.vectorcraft のコピーは再度開けました。.ai への書き戻しは未検証です。Mac のヘッドレス Chrome で行ったこの確認は SVG の評価には含めていません。\n\nInkscape の機能は Linux で確認し、処理時間は Mac で測定しました。Windows はテストしていません。Ubuntu 上の Inkscape 1.4.3 では、保存して開き直しても両ページが残りました。2ページ目だけをコマンドラインで PDF に書き出しました。Selectors and CSS で2つの見出しのサイズをまとめて変更しました。Trace Bitmap の Brightness ステップでグレー図形が3つできました。うち1つをコマンドラインで塗り替えました。\n\n2026年12月30日に、Chrome でウェブ版 VectorCraft 0.25.3 を確認しました。再読み込みやタブを閉じても警告はありませんでした。復元を勧める表示はすぐにも、4分後にも出ませんでした。約7分後、「Recover Unsaved Work」で図面が復元されました。12秒間開いていただけの図面にはコピーは残っていませんでした。\n\n蝶の写真は横幅2,000ピクセルでした。VectorCraft は Image Trace には1,500ピクセル以下を推奨しています。"
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "116eda042f25",
-      "t": "試した .ai ファイルでは、VectorCraft で図形のグループが維持されましたが、ブラシパネルからブラシが 1 本抜けていました。SVG-EditにはSVGが必要です。Linux上のInkscape 1.4.3はDenali地図のレイヤーを保ちましたが、フォントが見つからずラベルが図形になりました。YosemiteのファイルにはPDFアートワークがなく、Adobeの案内だけが表示されました。"
+      "h": "9cd9137a9c29",
+      "t": "VectorCraft では .ai ファイルの図形グループはまとまったままでしたが、ブラシパネルからブラシが1本抜けていました。SVG-Edit には SVG コピーが必要です。Linux の Inkscape は Denali 地図のレイヤーを保ちましたが、フォントがないとラベルが図形になりました。Yosemite ファイルには PDF アートワークがないため、Adobe の案内だけが見えました。"
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,20 +501,20 @@
       "t": "Illustrator、VectorCraft、SVG-Editでは、線形グラデーションと放射状グラデーションを作れます。Inkscapeでは、線形グラデーションの片端を動かしても、2つのカラーストップが保たれました。"
     },
     "cmp:illustrator:row:several-artboards-in-one-file.note": {
-      "h": "7cf90dfb85a6",
-      "t": "SVG-Editでは、一度に1つのキャンバスを編集できます。Inkscapeではアートボードを「ページ」と呼びます。2ページとも開き直した後に残っており、2ページ目だけを書き出せました。"
+      "h": "071b934328c4",
+      "t": "SVG-Edit は一度に1つのキャンバスで作業します。Inkscape ではアートボードをページと呼ぶので、バリエーションをまとめておき、1ページだけを PDF として書き出せます。"
     },
     "cmp:illustrator:row:text-styles-you-can-reuse.note": {
-      "h": "0c66781c3b57",
-      "t": "スタイルを一度変更すると、そのスタイルを使うすべての見出しに反映されます。SVG-Editではテキストごとに書式を設定します。Inkscapeでは共通のCSSクラスを設定し、2つの見出しをまとめて変更しました。"
+      "h": "71fd7fb307ba",
+      "t": "スタイルを一度変更すれば、そのスタイルを使うすべての見出しに反映されます。SVG-Edit ではテキストごとに書式を設定します。Inkscape では、2つの見出しに同じ CSS クラスを付け、まとめてサイズ変更できました。"
     },
     "cmp:illustrator:row:export-artwork.note": {
       "h": "cf2e478e0cec",
       "t": "Illustrator、VectorCraft、SVG-Edit は SVG、PNG、PDF ファイルを保存します。Inkscape は3形式すべてを一覧表示します。SVG-Edit の PDF はフラットな画像ですが、Inkscape の PDF では編集可能な図形とテキストが保持されました。"
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
-      "h": "cec0c903748c",
-      "t": "IllustratorとVectorCraftでは、どちらもこの機能を「画像トレース」と呼びます。Inkscapeの「ビットマップのトレース」では、灰色の図形が3つできました。そのうち1つは別々に色を変更できました。"
+      "h": "fcfa3a48e6e4",
+      "t": "Illustrator と VectorCraft では Image Trace を探してください。Inkscape では Trace Bitmap でグレースケールのトレースの一部を独立して塗り替えられました。カラートレースはテストしていません。"
     },
     "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
       "h": "3bc117f27892",
@@ -529,8 +529,8 @@
       "t": "Illustratorではウェブリンク上にコメントを集められ、公開リンクならレビュアーにAdobeアカウントは必要ありません。ほかのアプリではPDFを送りましょう。Inkscapeにはコメント用のリンクが見つかりませんでした。"
     },
     "cmp:illustrator:row:see-each-ink-before-printing.note": {
-      "h": "a7384ff09616",
-      "t": "VectorCraftの「分版プレビュー」では個別のインクを非表示にできます。シアンは濃淡のあるグレーで表示されます。図面は印刷していません。Inkscapeにはトンボがありますが、個別のインクを確認するプレビューは見つかりませんでした。"
+      "h": "8e29651b7f11",
+      "t": "VectorCraft の Separations Preview では、各インクを非表示にできます。シアンはグレーの濃淡で表示されます。図面は印刷していません。Inkscape には印刷マークがありますが、各インクのプレビューは見つかりませんでした。"
     },
     "cmp:illustrator:row:pdf-x-files-for-printers.note": {
       "h": "a438ee4ea9f8",

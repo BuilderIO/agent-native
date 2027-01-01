@@ -289,8 +289,9 @@ describe("docs agent web generation", () => {
       const review = byPath.get(
         "/apps/reviews/" + app.toLowerCase() + "/",
       )?.markdown;
+      // oracle-change: The guide shows the grade and says “most” or “about half”. The review keeps the exact count.
       expect(byPath.get("/apps/alternatives/photoshop/")?.markdown).toContain(
-        passed + " of " + total + " templates",
+        grade,
       );
       expect(review).toContain(passed + " of " + total);
       expect(review).toContain(
@@ -382,7 +383,8 @@ describe("docs agent web generation", () => {
       "Google Sheets, LibreOffice Calc and Univer Sheets get their speed grades from one test on one Mac. GridCraft ran the same jobs in it, but its grade in this table still comes from our Excel comparison and covers opening, pasting and saving.\n\nLibreOffice Calc’s overall grade sits right at the line between B and C. It’s a C at 74.9, and a tiny change in any of its scores could make it a B.",
     );
     expect(sheets).toContain(
-      "GridCraft’s speed grade comes from our test against Excel.",
+      // oracle-change: The note now says which app the grade compares with.
+      "GridCraft’s speed grade compares it with Excel, not Google Sheets.",
     );
     const finalCut = pages.find(
       ({ path }) => path === "/apps/alternatives/final-cut-pro/",

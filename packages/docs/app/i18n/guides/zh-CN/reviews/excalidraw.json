@@ -145,8 +145,8 @@
       "t": "将 PNG 或 SVG 拖到空白的 Excalidraw 画布上。未嵌入场景时，整幅图会作为一张图片移动。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 项中打开了 10 项"
+      "h": "02eeb60f9532",
+      "t": "每个流程图都能打开"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "源文本没有更新"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**请单独维护 Mermaid 文本的更新。** 编辑转换后的图表不会更新原始 Mermaid 文本（在我们用 Excalidraw 转换库的检查中，改标签时源文本没有变）。"
+      "h": "aa83e2a18139",
+      "t": "**请单独维护 Mermaid 文本的更新。** 编辑转换后的图表不会更新原始 Mermaid 文本。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "做演示时，你可以在画布上把图做完。如果团队把图放在文档里维护，先在那里改 Mermaid 文本。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "在画布上的修改不会更新 Mermaid 源代码。我们在 Excalidraw 的转换库里改了一个标签，原始文本却没有变。"
+      "h": "fa0f9cd914ed",
+      "t": "在画布上的修改不会更新 Mermaid 源代码。在画布上修改一个标签后，原始 Mermaid 文本保持不变。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "Excalidraw 网页版应用里有一张 Draft、Review、Publish 图，Save to 对话框打开显示 Save to disk、Shareable link 和 Excalidraw+ 选项，然后按 Escape 关闭对话框回到图上"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "我们在自托管网页应用中分别在开启和关闭 Embed scene 的情况下将同一幅图导出为 PNG 和 SVG。我们在 Linux 上为每个文件单独启动 Chromium，并将其拖放到空白画布上。我们没有使用 File > Open。兼容性评分仅计入 Mermaid 测试。"
+      "h": "0b05b01e8f55",
+      "t": "我们在自托管网页应用中分别在开启和关闭 Embed scene 的情况下将同一幅图导出为 PNG 和 SVG。我们在 Linux 上为每个文件单独启动 Chromium，并将其拖放到空白画布上。我们没有使用 File > Open。兼容性评分仅计入 Mermaid 测试（10 个已发布的 .mmd 流程图全部作为可编辑的方框和箭头打开，在 Excalidraw 的转换库中修改标签后，原始 Mermaid 文本保持不变）。"
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
