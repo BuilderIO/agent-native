@@ -249,9 +249,9 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
       /; Performance · C · 56\.6\/100/,
     );
-    // oracle-change: Zen keeps its score with the revised Arc timing caveat.
+    // oracle-change: Zen keeps its score, and the Arc caveat is in plainer words.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
-      /; Performance · A · 100\/100 \(Arc wasn’t timed here, so these grades don’t say how they compare with Arc\./,
+      /; Performance · A · 100\/100 \(We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc\./,
     );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
