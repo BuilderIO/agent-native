@@ -50,7 +50,7 @@ export const googleCalendar: GuideData = {
         id: "google-events",
         name: "Your Google events",
         values: ["verified", "verified", "verified"],
-        note: "Agent-Native Calendar can sync changes with Google Calendar. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar.",
+        note: "Your events stay in Google Calendar. Thunderbird can show and edit them without an add-on. Agent-Native Calendar showed ours too. It’s meant to send your changes back to Google, but we haven’t verified that.",
         sources: [
           "https://support.google.com/calendar/answer/2465776?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -222,7 +222,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Will my Google Calendar events move?",
-      "You can keep your Google Calendar. Agent-Native Calendar syncs changes with it.",
+      "**Your events stay in Google Calendar.** Agent-Native Calendar showed ours. It’s meant to send your changes back to Google, but we haven’t verified that.",
       "Agent-Native Calendar in Apps & Mods",
       "https://www.agent-native.com/apps/store/calendar/",
     ],

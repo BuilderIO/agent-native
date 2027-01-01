@@ -5,16 +5,16 @@
       "t": "데스크톱 앱에서 Google 일정을 수정하는 일은 쉽습니다. 그렇다면 **예약 페이지와 결제**는 어떻게 될까요?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "b4d20a455253",
-      "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요."
+      "h": "055d9ccb6d29",
+      "t": "데스크톱에서 Google 이벤트를 편집하려면 **Thunderbird**를 사용하세요.\n모드를 쓰려면 **Agent-Native Calendar**를 사용해 보세요. 중요한 게 들어 있지 않은 Google 계정만 사용하세요. 저희 게스트가 예약을 제출했지만 이벤트는 나타나지 않았습니다.\n휴대폰 알림과 고객 예약에는 **Google Calendar**를 그대로 두세요. 결제를 받으려면 적격한 Workspace 플랜이 필요합니다."
     },
     "alt:google-calendar:overview": {
-      "h": "c0503cb92edf",
-      "t": "Thunderbird는 새 계정 없이 Google 일정을 표시할 수 있는 무료 데스크톱 캘린더입니다. Agent-Native Calendar도 같은 캘린더와 연동되며 모드로 변경할 수 있습니다.\n\n아직 알파 버전이므로 중요한 정보가 없는 Google 계정으로 사용해 보세요. 고객이 일정을 예약하거나, 예약에 요금을 청구하거나, 주로 휴대전화로 계획을 세운다면 Google Calendar를 계속 사용하는 편이 낫습니다."
+      "h": "fd18f63ff813",
+      "t": "데스크톱 앱을 바꿔도 공유 캘린더는 Google에 그대로 둘 수 있어요. Thunderbird를 사용하면 새 계정 없이 그 이벤트를 편집할 수 있지만, 예약 서비스를 쓰려면 따로 로그인해야 해요.\n\nAgent-Native Calendar는 아직 알파 버전이에요. 선택 사항인 Conflict Preview 모드는 회의가 겹칠 때 다른 시간을 제안해요. 중요한 게 들어 있지 않은 Google 계정으로 사용해 보세요."
     },
     "alt:google-calendar:orig.intro": {
-      "h": "a7bc1c1e2104",
-      "t": "사람들은 집과 직장에서 일정을 공유할 때 Google Calendar를 사용하며, 무료 버전도 있습니다."
+      "h": "5f1ab5c527f6",
+      "t": "무료 개인 Google 계정을 사용하면 일정을 공유하고 예약 페이지 1개를 제공할 수 있어요. 그 페이지는 캘린더 하나만 확인해요."
     },
     "alt:google-calendar:orig.slides[0].alt": {
       "h": "3f11da797e05",
@@ -29,8 +29,8 @@
       "t": "유료 요금제가 필요합니다."
     },
     "alt:google-calendar:orig.rev.intro": {
-      "h": "5f27b72a1914",
-      "t": "Google Calendar에서는 여러 캘린더를 겹쳐 볼 수 있습니다. 예를 들어 가족 캘린더를 내 캘린더와 함께 표시해 약속하기 전에 일정이 겹치는지 확인할 수 있습니다."
+      "h": "02b12bb2b37e",
+      "t": "가족 캘린더를 업무 캘린더 옆에 두고 겹치는 일정이 없는지 확인할 수 있어요. **예약 페이지**가 두 캘린더를 모두 확인하려면 적격한 유료 플랜이 필요해요."
     },
     "alt:google-calendar:orig.rev.good[0]": {
       "h": "df643e0796cf",
@@ -105,8 +105,8 @@
       "t": "세 가지 캘린더의 일정이 세 가지 색으로 표시된 Thunderbird 캘린더의 주간 일정"
     },
     "alt:google-calendar:app:thunderbird.rev.intro": {
-      "h": "21ce742ff5c0",
-      "t": "Thunderbird 캘린더에는 일간, 주간, 월간 보기가 있고 옆에 작업 목록도 표시됩니다. 이 리뷰에서는 기본 제공 캘린더를 다룹니다.\n\nThunderbird 데스크톱 캘린더와 제작사의 별도 Appointment 예약 서비스는 기능이 서로 다릅니다."
+      "h": "2cb17a08e923",
+      "t": "Thunderbird는 캘린더 옆에 할 일 목록을 둬요. 고객이 직접 시간을 고르게 하려면 Thunderbird Appointment 같은 별도 서비스가 필요해요."
     },
     "alt:google-calendar:app:thunderbird.rev.good[0]": {
       "h": "c7c6c18c1fc1",
@@ -125,12 +125,12 @@
       "t": "**앱에 예약 페이지가 없습니다.** Thunderbird 앱 자체로는 다른 사람이 일정을 예약할 수 없습니다. 제작사의 별도 Appointment 서비스에서는 예약 페이지를 만들 수 있지만, 캘린더 하나만 확인하며 Thunderbird 계정으로 로그인해야 합니다."
     },
     "alt:google-calendar:app:thunderbird.rev.bad[1]": {
-      "h": "08ef4f2f36b3",
-      "t": "**결제, 맞춤 질문, 참석자 사전 알림 기능이 없습니다.** Appointment에서 결제 옵션을 찾지 못했습니다. 예약하는 사람에게 이름, 이메일, 시간대, 언어만 입력하도록 하며, 회의 전에 알림을 보내지 않고 예약 시 이메일을 보냅니다."
+      "h": "93f680d71850",
+      "t": "**맞춤 질문이나 결제가 없습니다.** Appointment는 이름, 이메일, 시간대, 언어만 묻습니다. 결제 옵션은 찾지 못했어요. 게스트는 예약하거나 예약이 바뀔 때 이메일을 받지만, 회의 전 알림은 찾지 못했어요."
     },
     "alt:google-calendar:app:thunderbird.rev.bad[2]": {
-      "h": "33127df7e66f",
-      "t": "**휴대전화용 앱은 아직 부족합니다.** Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. 알림을 받으려면 휴대전화에서 Google Calendar를 계속 사용하세요."
+      "h": "566c5f2220a5",
+      "t": "**휴대폰 알림에는 Google Calendar를 그대로 두세요.** Thunderbird에는 Android 앱이 있어요. iPhone 앱은 아직 개발 중이에요."
     },
     "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
       "h": "b21cc89b4581",
@@ -181,8 +181,8 @@
       "t": "저희가 Agent-Native Calendar를 만들고 있으며, 여기서는 **오픈 소스 버전과 별개인 최신 웹 앱**을 다룹니다."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "d7388aa5a584",
-      "t": "**Google Calendar를 계속 사용하세요.** 변경 사항이 Google Calendar와 동기화돼요."
+      "h": "c742d1af8fad",
+      "t": "**Google 이벤트를 그대로 두세요.** Agent-Native Calendar에 아무것도 옮기지 않고 나타났어요. 변경 사항을 Google로 다시 보내도록 되어 있지만, 그건 확인하지 않았어요."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -193,8 +193,8 @@
       "t": "**비어 있는 시간을 확인할 수 있습니다.** 예약 페이지에서 이미 예약된 시간은 제외되었습니다."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "be02bda77dd6",
-      "t": "**공유하기 전에 예약 링크를 확인하세요.** 호스팅 사이트에서 게스트가 양식을 제출했지만 확인 메시지나 오류가 표시되지 않았습니다. 일정도 생성되지 않았습니다."
+      "h": "9eda2a1489f5",
+      "t": "**공유하기 전에 예약 링크를 테스트하세요.** 호스팅 사이트에서 저희 게스트는 양식을 제출한 뒤 확인 메시지도 오류도 받지 못했습니다. 이벤트는 나타나지 않았고 그 시간은 계속 비어 있는 것으로 표시됐습니다."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -281,8 +281,8 @@
       "t": "Google Calendar 휴대전화 앱에서는 이 캘린더를 표시하고 일정을 추가할 수 있습니다. 컴퓨터에서는 링크로만 캘린더를 추가할 수 있으며, 공개된 캘린더여야 합니다. Agent-Native Calendar에서는 공유 가능한 링크로 다른 캘린더를 추가할 수 있으며, iCloud와 Outlook 링크도 지원합니다. Thunderbird에서는 일반적인 캘린더 표준인 CalDAV를 사용하는 캘린더와 링크로 공유된 캘린더를 추가할 수 있습니다."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "95560c98fed7",
-      "t": "Agent-Native Calendar는 Google Calendar와 변경 사항을 동기화할 수 있습니다. Thunderbird에서는 추가 기능 없이 Google 일정을 보고 변경할 수 있습니다. 일정은 Google Calendar에 그대로 저장됩니다."
+      "h": "20cac706e7c7",
+      "t": "이벤트는 Google Calendar에 그대로 남아 있어요. Thunderbird는 추가 기능 없이 그 이벤트를 보고 편집할 수 있어요. Agent-Native Calendar에서도 저희 이벤트가 나타났어요. 변경 사항을 Google로 다시 보내도록 되어 있지만, 그건 확인하지 않았어요."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "90fefed4345e",
@@ -373,8 +373,8 @@
       "t": "Google Calendar 일정이 옮겨지나요?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "20fc6d6a2370",
-      "t": "Google Calendar를 계속 사용할 수 있습니다. Agent-Native Calendar가 Google Calendar와 변경 사항을 동기화합니다."
+      "h": "bea6758c38be",
+      "t": "**이벤트는 Google Calendar에 그대로 남아 있어요.** Agent-Native Calendar에서 저희 이벤트가 나타났어요. 변경 사항을 Google로 다시 보내도록 되어 있지만, 그건 확인하지 않았어요."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -493,8 +493,8 @@
       "t": "스튜디오 기획부터 금요일 마무리까지, 일주일 동안의 일정 다섯 개를 보여주는 Google Calendar"
     },
     "orig:google-calendar:perf.summary": {
-      "h": "69f9726a3b67",
-      "t": "**Google Calendar가 더 빨리 열렸습니다.** Thunderbird는 약 3분의 1의 시간 만에 월을 전환했고 이벤트도 더 빨리 찾았습니다. 입력하는 대로 검색하기 때문에 검색 타이머는 더 늦게 시작되었습니다."
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar가 온라인에서 더 빨리 열렸어요.** Thunderbird는 로컬 캘린더로 열었고요. 열린 뒤에는 Thunderbird가 월을 옮기는 데 약 3분의 1 시간이 걸렸어요. 입력하는 대로 검색하기 때문에 타이머는 더 늦게 시작됐지만, 검색은 더 빠른 것 같았어요."
     },
     "orig:google-calendar:perf.scope": {
       "h": "24a00710f67c",
@@ -517,8 +517,8 @@
       "t": "Mac 1대 · 2026년 12월 31일 · 작업당 5라운드"
     },
     "cmp:google-calendar:trial.summary": {
-      "h": "69f9726a3b67",
-      "t": "**Google Calendar가 더 빨리 열렸습니다.** Thunderbird는 약 3분의 1의 시간 만에 월을 전환했고 이벤트도 더 빨리 찾았습니다. 입력하는 대로 검색하기 때문에 검색 타이머는 더 늦게 시작되었습니다."
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar가 온라인에서 더 빨리 열렸어요.** Thunderbird는 로컬 캘린더로 열었고요. 열린 뒤에는 Thunderbird가 월을 옮기는 데 약 3분의 1 시간이 걸렸어요. 입력하는 대로 검색하기 때문에 타이머는 더 늦게 시작됐지만, 검색은 더 빠른 것 같았어요."
     },
     "cmp:google-calendar:trial.method": {
       "h": "873584398196",
@@ -565,8 +565,8 @@
       "t": "작업당 세 라운드 · Mac 한 대 · 2026년 12월 27일"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "5d4bee2cf38e",
-      "t": "**Agent-Native Calendar는 Thunderbird보다 훨씬 빠르게 전체 캘린더를 가져왔습니다.** 같은 Mac에서 월 보기로 전환하는 것은 Thunderbird가 더 빨랐습니다."
+      "h": "3729740be58e",
+      "t": "**대규모 가져오기는 Thunderbird에서 Agent-Native Calendar의 로컬 복사본보다 훨씬 오래 걸렸어요.** 일상적인 사용에서는 Thunderbird가 월 보기로 더 빨리 전환했고, 검색에서는 둘의 차이를 알아차리지 못했어요."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "36394a533f41",
@@ -577,16 +577,16 @@
       "t": "Agent-Native Calendar를 Thunderbird와 같은 Mac에서 로컬로 실행했습니다. Google Calendar와 호스팅 버전은 이 테스트에 포함되지 않았습니다."
     },
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
-      "h": "36b8afe0db88",
-      "t": "Thunderbird 캘린더와 Agent-Native Calendar를 비교해 시간을 쟀습니다. Thunderbird 메일의 결과는 별도 테스트에서 가져온 것입니다."
+      "h": "d0066e331364",
+      "t": "대규모 로컬 가져오기 때문에 여기에서 Thunderbird 캘린더 등급이 떨어졌어요. 메일에는 자체 등급이 있어요."
     },
     "alt:google-calendar:app:calendar.rev.bad[1]": {
       "h": "3abc55b7e469",
       "t": "**결제, 할 일 목록, 휴대폰 앱이 없습니다.** 이 기능이 필요하다면 Google Calendar를 계속 쓰세요."
     },
     "alt:google-calendar:app:calendar.rev.bad[2]": {
-      "h": "d7ad789d8f94",
-      "t": "**반복 일정은 파일에서 가져오지 못합니다.** 테스트한 네 건 모두 거부했습니다."
+      "h": "e37fa9c30bd0",
+      "t": "**반복 .ics 가져오기에는 Google Calendar를 사용하세요.** Agent-Native Calendar는 저희가 시도한 반복 이벤트 파일을 모두 거부했어요."
     }
   }
 }

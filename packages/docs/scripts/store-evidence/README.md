@@ -129,3 +129,12 @@ The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_s
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 
 Archived screenshots show earlier versions of the comparisons for [Figma](examples/figma.png) and [Photoshop](examples/photoshop.png).
+
+## Exact counts behind the file notes
+
+The guides describe these checks in words. These are the counts and versions.
+
+- **GIMP with Photoshop files.** 6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. Separately, GIMP 3.2.8 on a Mac opened all 12 PSD files we tried. Eight also kept a small edit after PSD export and reopening in GIMP. Our script couldn’t finish the edit on the other four, so we have no result for them. This doesn’t change the grade, and we haven’t tried the copies in Photoshop.
+- **Inkscape with Illustrator files.** 11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open.
+- **Agent-Native Clips with MP4 recordings.** In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade.
+- **RAW photos.** Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.

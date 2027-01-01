@@ -11,7 +11,7 @@ export const loom: GuideData = {
       other: "Agent-Native Clips",
       extra: "Cap",
       sentence:
-        "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+        "Loom’s speed grade here comes from recording against Clips. We compared Cap with Loom separately, because Cap saves to your computer and Loom uploads the video.",
     },
   },
   additionalTrials: [linuxTrial, recordingTrial, capRecordingTrial],
