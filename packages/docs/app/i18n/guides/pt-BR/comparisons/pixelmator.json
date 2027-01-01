@@ -445,8 +445,8 @@
       "t": "para editar um PSD rapidamente no navegador"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
+      "h": "7644777e1088",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nA letra de velocidade do PhotoCraft vem de um teste anterior com um arquivo menor."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -653,8 +653,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
+      "h": "7644777e1088",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nA letra de velocidade do PhotoCraft vem de um teste anterior com um arquivo menor."
     },
     "cmp:pixelmator:trial.method": {
       "h": "9539b622d3fb",
@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "1439b851615e",
-      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M5 Pro Mac com um PSD em camadas de 604 MB. A versão web 0.24.6 do PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro. Em 30 de dezembro de 2026, a versão 0.25.0 o abriu, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes. Não cronometramos nenhuma das duas contra o Pixelmator Pro nesse arquivo."
+      "h": "517e7c2c3d8c",
+      "t": "Esta é a letra de velocidade que o PhotoCraft tinha antes do teste de 31 de dezembro, não um resultado novo. Ela vem de um teste de 30 de dezembro da versão web do PhotoCraft contra o Compositor com um arquivo de 604 MB. Em 31 de dezembro, o PhotoCraft 0.24.6 tirou C apenas contra o Compositor com o arquivo maior. Esse C não pode entrar na escala desta página, porque os tempos de abertura e de PNG do Compositor variaram mais de 15% em relação ao teste do Pixelmator Pro. O novo teste pode baixar esta letra, mas não aumentá-la. O Pixelmator Pro não participou de nenhum dos dois testes do PhotoCraft."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -753,12 +753,28 @@
       "t": "O Pixelmator Pro abriu o arquivo primeiro, antes do Compositor e do PhotoCraft. O Compositor salvou o PSD com camadas primeiro. Esses resultados são separados das notas principais."
     },
     "cmp:pixelmator:add[0].timesNote": {
-      "h": "8173f348dac8",
-      "t": "Um teste mais recente em um Mac mini mostrou que o Compositor exporta o PNG mais rápido. Vamos atualizar este gráfico depois de mais um teste."
+      "h": "22b25f57abb0",
+      "t": "Um teste mais recente do Compositor e do PhotoCraft em um Mac mini mostrou que o Compositor exporta o PNG mais rápido."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "Em 30 de dezembro de 2026, abrimos o mesmo PSD sintético de 604 MB (8192 × 6144, três camadas rasterizadas) no Compositor 1.9.5 (build 91), no Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) e no PhotoCraft 0.24.6 para a web, rodando localmente no Chrome for Testing 159.0.8154.6, em um Mac M5 Pro com 48 GB de memória e macOS 27.2. Cada tarefa teve três rodadas válidas, e vale o tempo do meio. Na abertura, os apps se revezaram para ir primeiro. Cada tempo vai do toque que iniciou a tarefa até a tela mostrar o resultado pronto e o arquivo salvo, se houver, parar de mudar, o que acontecesse por último. A exportação do Compositor abre em PSD, então escolher PNG exige um clique a mais, que contamos. O PhotoCraft ainda mostrava “Saving…” 90 segundos depois de gravar o PSD, por isso o salvamento conta como mais de 90 segundos. O arquivo em si estava completo."
+    },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "Cinco rodadas em um M4 Mac mini · 31 de dezembro de 2026"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "Compositor e PhotoCraft em um único Mac"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**O Compositor abriu, exportou e reduziu uma imagem muito grande antes do PhotoCraft.** Neste teste dos dois em um único Mac, o Compositor tirou A em velocidade e o PhotoCraft tirou C. O C do PhotoCraft está perto de um D."
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "3271a6a3059f",
+      "t": "Executamos o Compositor 2.2.1 e o PhotoCraft 0.24.6 com nossas alterações para arquivos grandes, a versão que nossa Store instala, em 31 de dezembro de 2026, em um único Mac mini com chip M4, 16 GB de memória e macOS 26.6.2. O PhotoCraft rodou dentro do Agent-Native Desktop 0.2.2733. Os dois usaram o PSD de 10.240 × 7.680 com duas camadas do teste do Pixelmator Pro. Os apps se revezaram para começar primeiro por cinco rodadas, e vale o tempo do meio. Abrir e reduzir incluem um clique na outra camada. A pausa de cerca de 16 segundos antes desse clique não conta. O trabalho que um app faz entre os nossos cliques, como enquanto uma janela de salvamento está aberta, conta. Cada app recebe um décimo de segundo por tarefa sem desconto. O PhotoCraft mostrou o aviso “Memory is nearly full” nas cinco rodadas, da exportação em PNG até a redução. O Compositor nunca mostrou nenhum.\n\nO PhotoCraft fez 54,8 pontos, um C, e o Compositor fez 100. Esse C está no limite: deixar de fora a tarefa de reduzir daria um D ao PhotoCraft, perto de 49. Sem o trabalho entre cliques, o PhotoCraft faria cerca de 60. Tirando os 40 milissegundos em que nossos cliques mantêm o botão pressionado, ele ficaria com 54,2. Os tempos de redução variaram mais de 15%, de cerca de 1,7 a 2,3 s, por causa desse trabalho entre cliques. O menu Export do PhotoCraft abriu enquanto o ponteiro descansava sobre ele, antes de o relógio começar, o que ajuda o PhotoCraft. O aviso “Working...” do Compositor não contou enquanto ele esperava por nós em sua própria janela. Dois leitores de IA, que não viram tempos nem pontuações, definiram onde cada etapa terminou, e um terceiro desempatou as divergências. Na dúvida, escolheram a leitura pior para o PhotoCraft. O Pixelmator Pro não participou deste teste, então não compare estes tempos com os antigos dele.\n\n**Versão web do PhotoCraft.** A própria versão web do PhotoCraft, lançamento 0.25.0, também abriu o arquivo, no Chrome, no mesmo Mac. Ela não recebe nota. Contando os 40 milissegundos em que nossos cliques mantêm o botão pressionado, como nos dois apps acima, seus tempos do meio foram 5,23 s para abrir, 3,86 s para exportar o PNG e 2,26 s para reduzir, o que resulta em uma pontuação de 50,1. Nossa regra para este teste, definida antes da cronometragem, deixa esse pressionamento de fora: 5,15 s, 3,78 s e 2,10 s, uma pontuação de 49,5. As duas pontuações ficam em lados opostos da linha entre C e D, então a versão web não recebe letra. Sem o trabalho entre cliques, ela faria cerca de 64. O aviso “Memory is nearly full” também apareceu nas suas cinco rodadas."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",

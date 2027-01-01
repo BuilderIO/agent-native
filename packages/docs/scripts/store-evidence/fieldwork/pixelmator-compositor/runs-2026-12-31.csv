@@ -1,0 +1,31 @@
+app,task,round,ms
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",1,2087
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",2,1989
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",3,2026
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",4,2044
+Compositor,"Open a 10,240 × 7,680 PSD with two layers",5,1978
+Compositor,"Export it as a PNG",1,1787
+Compositor,"Export it as a PNG",2,1761
+Compositor,"Export it as a PNG",3,1816
+Compositor,"Export it as a PNG",4,1805
+Compositor,"Export it as a PNG",5,1796
+Compositor,"Shrink it to half its width and height",1,1323
+Compositor,"Shrink it to half its width and height",2,1320
+Compositor,"Shrink it to half its width and height",3,1318
+Compositor,"Shrink it to half its width and height",4,1319
+Compositor,"Shrink it to half its width and height",5,1298
+PhotoCraft,"Open a 10,240 × 7,680 PSD with two layers",1,3812
+PhotoCraft,"Open a 10,240 × 7,680 PSD with two layers",2,3796
+PhotoCraft,"Open a 10,240 × 7,680 PSD with two layers",3,3985
+PhotoCraft,"Open a 10,240 × 7,680 PSD with two layers",4,3904
+PhotoCraft,"Open a 10,240 × 7,680 PSD with two layers",5,3860
+PhotoCraft,"Export it as a PNG",1,4374
+PhotoCraft,"Export it as a PNG",2,4287
+PhotoCraft,"Export it as a PNG",3,4367
+PhotoCraft,"Export it as a PNG",4,4320
+PhotoCraft,"Export it as a PNG",5,4397
+PhotoCraft,"Shrink it to half its width and height",1,1758
+PhotoCraft,"Shrink it to half its width and height",2,2293
+PhotoCraft,"Shrink it to half its width and height",3,2070
+PhotoCraft,"Shrink it to half its width and height",4,1742
+PhotoCraft,"Shrink it to half its width and height",5,2065

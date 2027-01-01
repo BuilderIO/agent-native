@@ -1,0 +1,61 @@
+app,task,round,ms
+darktable,"Show 20 new raw photos",1,874
+darktable,"Show 20 new raw photos",2,933
+darktable,"Show 20 new raw photos",3,901
+darktable,"Show 20 new raw photos",4,962
+darktable,"Show 20 new raw photos",5,926
+darktable,"Brighten 20 raw photos by one stop",1,1935
+darktable,"Brighten 20 raw photos by one stop",2,2133
+darktable,"Brighten 20 raw photos by one stop",3,2100
+darktable,"Brighten 20 raw photos by one stop",4,2034
+darktable,"Brighten 20 raw photos by one stop",5,2012
+darktable,"Export 20 raw photos as full-size JPEGs",1,16639
+darktable,"Export 20 raw photos as full-size JPEGs",2,17734
+darktable,"Export 20 raw photos as full-size JPEGs",3,17436
+darktable,"Export 20 raw photos as full-size JPEGs",4,16016
+darktable,"Export 20 raw photos as full-size JPEGs",5,16016
+Lightroom Classic,"Show 20 new raw photos",1,9013
+Lightroom Classic,"Show 20 new raw photos",2,8854
+Lightroom Classic,"Show 20 new raw photos",3,9124
+Lightroom Classic,"Show 20 new raw photos",4,9142
+Lightroom Classic,"Show 20 new raw photos",5,8963
+Lightroom Classic,"Brighten 20 raw photos by one stop",1,2856
+Lightroom Classic,"Brighten 20 raw photos by one stop",2,2873
+Lightroom Classic,"Brighten 20 raw photos by one stop",3,2872
+Lightroom Classic,"Brighten 20 raw photos by one stop",4,2879
+Lightroom Classic,"Brighten 20 raw photos by one stop",5,2867
+Lightroom Classic,"Export 20 raw photos as full-size JPEGs",1,8952
+Lightroom Classic,"Export 20 raw photos as full-size JPEGs",2,8747
+Lightroom Classic,"Export 20 raw photos as full-size JPEGs",3,8952
+Lightroom Classic,"Export 20 raw photos as full-size JPEGs",4,8746
+Lightroom Classic,"Export 20 raw photos as full-size JPEGs",5,8561
+RawTherapee,"Show 20 new raw photos",1,441
+RawTherapee,"Show 20 new raw photos",2,421
+RawTherapee,"Show 20 new raw photos",3,384
+RawTherapee,"Show 20 new raw photos",4,419
+RawTherapee,"Show 20 new raw photos",5,433
+RawTherapee,"Brighten 20 raw photos by one stop",1,16368
+RawTherapee,"Brighten 20 raw photos by one stop",2,16188
+RawTherapee,"Brighten 20 raw photos by one stop",3,16166
+RawTherapee,"Brighten 20 raw photos by one stop",4,16210
+RawTherapee,"Brighten 20 raw photos by one stop",5,16185
+RawTherapee,"Export 20 raw photos as full-size JPEGs",1,66513
+RawTherapee,"Export 20 raw photos as full-size JPEGs",2,66214
+RawTherapee,"Export 20 raw photos as full-size JPEGs",3,66232
+RawTherapee,"Export 20 raw photos as full-size JPEGs",4,66678
+RawTherapee,"Export 20 raw photos as full-size JPEGs",5,66152
+LightCraft,"Show 20 new raw photos",1,3765
+LightCraft,"Show 20 new raw photos",2,3709
+LightCraft,"Show 20 new raw photos",3,3664
+LightCraft,"Show 20 new raw photos",4,3637
+LightCraft,"Show 20 new raw photos",5,3694
+LightCraft,"Brighten 20 raw photos by one stop",1,7152
+LightCraft,"Brighten 20 raw photos by one stop",2,7143
+LightCraft,"Brighten 20 raw photos by one stop",3,7113
+LightCraft,"Brighten 20 raw photos by one stop",4,7107
+LightCraft,"Brighten 20 raw photos by one stop",5,7084
+LightCraft,"Export 20 raw photos as full-size JPEGs",1,389002
+LightCraft,"Export 20 raw photos as full-size JPEGs",2,391262
+LightCraft,"Export 20 raw photos as full-size JPEGs",3,386963
+LightCraft,"Export 20 raw photos as full-size JPEGs",4,388578
+LightCraft,"Export 20 raw photos as full-size JPEGs",5,390454

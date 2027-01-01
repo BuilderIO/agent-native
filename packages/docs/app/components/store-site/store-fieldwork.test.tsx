@@ -20,6 +20,11 @@ import { reviews } from "./guides";
 import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { googleSheetsTrial } from "./guides/google-sheets-performance";
+import { photocraftCompositorTrial } from "./guides/photocraft-compositor-performance";
+import {
+  compositorPhotocraftTrial,
+  pixelmatorTrial,
+} from "./guides/pixelmator-performance";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -1052,17 +1057,18 @@ it("grades Midjourney, ComfyUI and InvokeAI from one test", () => {
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
 // oracle-change: LightCraft joined on December 26 and has five rounds, like the other apps.
+// oracle-change: All four were timed again on one Mac on December 31.
 it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.1733, 4);
+  expect(originalScores.performance).toBeCloseTo(35.0208, 4);
   expect(originalScores.performanceNote).toContain(
     "These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(speed("darktable")).toBeCloseTo(67.8991, 4);
-  expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
+  expect(speed("darktable")).toBeCloseTo(66.8803, 4);
+  expect(speed("lightcraft")).toBeCloseTo(9.8728, 4);
   const desktop = fieldwork?.additionalTrials?.find((trial) =>
     trial.runs.some(({ app }) => app === "RapidRAW"),
   );
@@ -1082,14 +1088,14 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   expect(
     matchedTasks(names, fieldwork.trial).map(({ values }) => values),
   ).toEqual([
-    [495, 5579, 196, 4447],
-    [1527, 2592, 16574, 5975],
-    [16073, 8314, 66213, 391252],
+    [926, 9013, 421, 3694],
+    [2034, 2872, 16188, 7113],
+    [16639, 8747, 66232, 389002],
   ]);
   const review = reviews.find((item) => item.id === "lightcraft");
   assert(review);
   const report = reviewReport(review);
-  expect(report.score.performance).toBeCloseTo(7.3048, 4);
+  expect(report.score.performance).toBeCloseTo(9.8728, 4);
   // oracle-change: Keep the fix in the translated grade note and the compact timing in details.
   expect(report.score.performanceNote).toContain(
     "LightCraft’s speed grade covers the Agent-Native web edition with a fix for large RAW exports.",
@@ -1098,7 +1104,8 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
     "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
-  expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
+  // oracle-change: The December 31 record names Chrome 159 only.
+  expect(fieldwork.trial.method).toContain("Google Chrome 159");
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );
@@ -1418,7 +1425,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
-  // oracle-change: PhotoCraft’s grade follows the December 30 rerun, linked through Compositor.
+  // oracle-change: The December 31 test with Compositor can’t be linked to this one, so PhotoCraft keeps its earlier letter.
   expect(speed("PhotoCraft")).toBeCloseTo(31.57, 2);
   assert(fieldwork?.trial);
   // oracle-change: The M5 comparison has its own grades and leaves the table above unchanged.
@@ -1778,7 +1785,7 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
 
-// oracle-change: The December 30 rerun grades Compositor A (93.82) and PhotoCraft D (31.57) on this trial.
+// oracle-change: The five Mac mini rounds grade Compositor A (100) and PhotoCraft C (56.32) on this trial.
 it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
@@ -1795,10 +1802,10 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
       ({ values }) => values,
     ),
   ).toEqual([
-    // oracle-change: The December 30 rerun; PhotoCraft’s save was still running after 90 seconds.
-    [2343, 3288],
-    [4190, 3360],
-    [3710, 90000],
+    // oracle-change: Five rounds on one Mac mini replace the three on the M5 Pro.
+    [1946, 6551],
+    [1838, 3327],
+    [3985, 4159],
   ]);
   expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
     85.49,
@@ -1948,21 +1955,39 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
   }
 });
 
-it.each([
-  // oracle-change: Google Docs and GenOffice Docs now share a test, so that row needs no link.
-  ["pixelmator", "PhotoCraft", 31.57, "Compositor"],
-] as const)(
-  "links %s to the test that graded %s",
-  (slug, name, score, against) => {
-    const guide = alternatives.find((page) => page.slug === slug);
-    assert(guide);
-    const row = guideScores(guide).rows.find((item) => item.app === name);
-    assert(row);
-    expect(row.performance).toBeCloseTo(score, 2);
-    expect(row.performanceNote).toContain(against);
-    expect(row.performanceHref).toContain("#performance");
-  },
-);
+// oracle-change: PhotoCraft’s earlier letter on the Pixelmator page replaces the linked one.
+it("keeps PhotoCraft’s Pixelmator letter apart from later Compositor tests", () => {
+  const guide = alternatives.find((page) => page.slug === "pixelmator");
+  assert(guide);
+  const row = guideScores(guide).rows.find((item) => item.app === "PhotoCraft");
+  assert(row);
+  // The retimed 604 MB test grades PhotoCraft a C, and neither it nor the
+  // December 31 test may move this page’s letter up.
+  expect(
+    speedScores(["Compositor", "PhotoCraft"], photocraftCompositorTrial)[1]
+      ?.score,
+  ).toBeCloseTo(56.32, 2);
+  expect(
+    speedScores(["Compositor", "PhotoCraft"], compositorPhotocraftTrial)[1]
+      ?.score,
+  ).toBeCloseTo(54.8, 1);
+  expect(row.performance).toBeCloseTo(31.57, 2);
+  expect(row.performanceNote).toContain("not a new result");
+  expect(row.performanceHref).toBeUndefined();
+  expect(() =>
+    speedScores(
+      ["Pixelmator Pro", "Compositor", "PhotoCraft"],
+      pixelmatorTrial,
+      [
+        {
+          ...compositorPhotocraftTrial,
+          apart: false,
+          linkThrough: "Compositor",
+        },
+      ],
+    ),
+  ).toThrow("moved too far: Open a 10,240");
+});
 
 // oracle-change: Wispr Flow ran in a separate session and cannot set the baseline.
 it("keeps the later Wispr Flow session out of the local dictation comparison", () => {

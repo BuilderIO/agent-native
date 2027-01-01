@@ -117,8 +117,8 @@
       "t": "Im Fotoraster von LightCraft sind Löwenmäulchen, das Matterhorn und ein Leuchtturm an der Küste zu sehen. Das Matterhorn wird über einer Leiste mit kleinen Bildern groß angezeigt, dann kehrt die Ansicht zum Raster zurück."
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft am längsten.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
+      "h": "2531692edb95",
+      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft am längsten.\n\nEinen neuen Ordner zu öffnen fühlt sich in RawTherapee fast augenblicklich an, und darktable braucht weniger als eine Sekunde. darktable hellt einen Stapel auch am schnellsten auf."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,16 +481,16 @@
       "t": "zum Organisieren einer großen Fotosammlung"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft am längsten.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
+      "h": "2531692edb95",
+      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft am längsten.\n\nEinen neuen Ordner zu öffnen fühlt sich in RawTherapee fast augenblicklich an, und darktable braucht weniger als eine Sekunde. darktable hellt einen Stapel auch am schnellsten auf."
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "Medianzeiten für drei Aufgaben mit 20 RAW-Fotos · jeweils fünf Durchläufe · 24. bis 26. Dezember 2026"
+      "h": "5ea8518600b9",
+      "t": "Medianzeiten für drei Aufgaben mit 20 RAW-Fotos · jeweils fünf Durchläufe · 31. Dezember 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "92f9c2bfc30d",
-      "t": "Wir haben darktable 5.8.0 und Lightroom Classic 16.1 am 25. Dez. 2026 sowie RawTherapee 5.13 am 24. Dez. 2026 auf drei Mac minis desselben Modells gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Gemessen haben wir unseren eigenen Agent-Native-Web-Build von LightCraft 0.23.0 (veröffentlicht in Agent-Native Desktop 0.2.2233), der unseren Patch für den Absturz beim Export großer RAW-Dateien enthält. In der eigenen Version von LightCraft fehlt diese Fehlerbehebung. Wir haben den Build am 26. Dez. 2026 in Google Chrome 159.0.8154.113 auf einem vierten Mac mini desselben Modells ausgeführt. Die vier Macs unterschieden sich in unserem Tempotest. Damit lagen beide innerhalb unserer Grenzwerte von 5% für den Prozessor und 25% für die Festplatte. RawTherapee haben wir mit einer früheren Version unseres Timers und denselben Regeln gemessen. Jede App erhielt dieselben 20 RAW-Fotos von Kameras von Canon, Sony, Nikon und Fujifilm. Der mittlere Messwert zählt. Alle vier Apps führten jede Aufgabe fünfmal aus. Die JPEGs wurden mit Qualität 90 in sRGB gespeichert. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die letzte Datei fertig ist. Für jede Aufgabe erhält jede App eine Zehntelsekunde ohne Abzug. Eine separate Person hat die Bilder geprüft, ohne die Messzeiten zu kennen."
+      "h": "96391bf64714",
+      "t": "Wir haben darktable 5.8.0, Lightroom Classic 16.1, RawTherapee 5.13 und LightCraft 0.23.0 am 31. Dezember 2026 auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und einem Bildschirm mit 1920 × 1080 Pixeln ausgeführt. LightCraft lief in Google Chrome 159 als unser eigener Agent-Native-Web-Build (veröffentlicht in Agent-Native Desktop 0.2.2731), der unseren Patch gegen den Absturz beim Export großer RAW-Dateien enthält; in der eigenen Version von LightCraft fehlt diese Korrektur. Jede App erhielt dieselben 20 RAW-Fotos von Canon-, Sony-, Nikon- und Fujifilm-Kameras; das kleinste hat 11,7 Megapixel. Die Apps wechselten sich in rotierender Reihenfolge über fünf Durchläufe ab, und es zählt jeweils die mittlere Zeit. Die JPEGs wurden mit Qualität 90 in sRGB gespeichert. Der Timer stoppt, sobald sich das Bild nicht mehr verändert oder die letzte Datei fertig ist. Hinweise, die sich von selbst schließen, zählen nicht mit. Für jede Aufgabe erhält jede App eine Toleranz von einem Zehntel einer Sekunde, ohne Abzug."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

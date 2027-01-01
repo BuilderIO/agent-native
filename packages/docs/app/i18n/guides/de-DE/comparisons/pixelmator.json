@@ -445,8 +445,8 @@
       "t": "für eine schnelle PSD-Bearbeitung im Browser"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro hat unsere große PSD-Datei schneller geöffnet und skaliert**, sodass Sie weniger Zeit mit Warten verbringen, bevor Sie mit einer Bearbeitung beginnen.\n\nDie Geschwindigkeitsnoten beziehen sich auf Compositor 1.9.5 und Pixelmator Pro. Die meisten hier genannten Compositor-Funktionen stammen aus Version 2.1.1.\n\nFür PhotoCraft spiegelt die Geschwindigkeitsnote ein anderes Bild aus einem separaten Vergleich wider."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro hat unsere große PSD-Datei schneller geöffnet und skaliert**, sodass Sie weniger Zeit mit Warten verbringen, bevor Sie mit einer Bearbeitung beginnen.\n\nDie Geschwindigkeitsnoten beziehen sich auf Compositor 1.9.5 und Pixelmator Pro. Die meisten hier genannten Compositor-Funktionen stammen aus Version 2.1.1.\n\nDie Geschwindigkeitsnote von PhotoCraft stammt aus einem früheren Test mit einer kleineren Datei."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -653,8 +653,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro hat unsere große PSD-Datei schneller geöffnet und skaliert**, sodass Sie weniger Zeit mit Warten verbringen, bevor Sie mit einer Bearbeitung beginnen.\n\nDie Geschwindigkeitsnoten beziehen sich auf Compositor 1.9.5 und Pixelmator Pro. Die meisten hier genannten Compositor-Funktionen stammen aus Version 2.1.1.\n\nFür PhotoCraft spiegelt die Geschwindigkeitsnote ein anderes Bild aus einem separaten Vergleich wider."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro hat unsere große PSD-Datei schneller geöffnet und skaliert**, sodass Sie weniger Zeit mit Warten verbringen, bevor Sie mit einer Bearbeitung beginnen.\n\nDie Geschwindigkeitsnoten beziehen sich auf Compositor 1.9.5 und Pixelmator Pro. Die meisten hier genannten Compositor-Funktionen stammen aus Version 2.1.1.\n\nDie Geschwindigkeitsnote von PhotoCraft stammt aus einem früheren Test mit einer kleineren Datei."
     },
     "cmp:pixelmator:trial.method": {
       "h": "9539b622d3fb",
@@ -741,8 +741,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "1439b851615e",
-      "t": "Wir maßen das Öffnen, den PNG-Export und das Speichern der PSD im Vergleich zu Compositor auf einem M5 Pro Mac mit einer 604 MB großen PSD mit Ebenen. Die Web-Version 0.24.6 von PhotoCraft konnte die größere Datei im Haupttest von Pixelmator Pro nicht öffnen. Am 30. Dezember 2026 öffnete Version 0.25.0 sie, ebenso die Version, die unser Store installiert: 0.24.6 mit unseren Änderungen für große Dateien. Keine der beiden haben wir mit dieser Datei gegen Pixelmator Pro gemessen."
+      "h": "517e7c2c3d8c",
+      "t": "Dies ist die Geschwindigkeitsnote, die PhotoCraft vor dem Test am 31. Dezember hatte, kein neues Ergebnis. Sie stammt aus einem Test vom 30. Dezember der Web-Version von PhotoCraft gegen Compositor mit einer 604 MB großen Datei. Am 31. Dezember erhielt PhotoCraft 0.24.6 allein gegen Compositor mit der größeren Datei ein C. Dieses C passt nicht auf die Skala dieser Seite, weil sich die Zeiten von Compositor beim Öffnen und beim PNG-Export gegenüber dem Test von Pixelmator Pro um mehr als 15 % verändert haben. Der neue Test kann diese Note herabstufen, aber nicht hochstufen. Pixelmator Pro war in keinem der beiden PhotoCraft-Tests dabei."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
@@ -753,12 +753,28 @@
       "t": "Pixelmator Pro öffnete die Datei am frühesten, früher als Compositor oder PhotoCraft. Compositor speicherte die PSD mit Ebenen am frühesten. Diese Ergebnisse sind von den Hauptnoten getrennt."
     },
     "cmp:pixelmator:add[0].timesNote": {
-      "h": "8173f348dac8",
-      "t": "Ein neuerer Test auf einem Mac mini ergab, dass Compositor beim PNG-Export schneller ist. Wir aktualisieren dieses Diagramm nach einem weiteren Test."
+      "h": "22b25f57abb0",
+      "t": "Ein neuerer Test von Compositor und PhotoCraft auf einem Mac mini ergab, dass Compositor beim PNG-Export schneller ist."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "Wir haben dieselbe synthetische PSD mit 604 MB (8192 × 6144, drei Rasterebenen) am 30. Dezember 2026 in Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97) und PhotoCraft 0.24.6 für das Web, lokal in Chrome for Testing 159.0.8154.6, auf einem M5-Pro-Mac mit 48 GB Arbeitsspeicher und macOS 27.2 geöffnet. Jede Aufgabe lief in drei gewerteten Runden, und die mittlere Zeit zählt. Beim Öffnen wechselten sich die Apps als erste ab. Jede Zeit läuft vom Tastendruck oder Klick, der die Aufgabe startete, bis der Bildschirm das fertige Ergebnis zeigte und sich eine gespeicherte Datei nicht mehr änderte, je nachdem, was später eintrat. Der Export von Compositor öffnet sich mit PSD, daher ist für PNG ein zusätzlicher Klick nötig, den wir mitgezählt haben. PhotoCraft zeigte 90 Sekunden nach dem Schreiben der PSD noch „Saving…“, daher zählt sein Speichern als mehr als 90 Sekunden. Die Datei selbst war vollständig."
+    },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "Fünf Durchläufe auf einem M4 Mac mini · 31. Dezember 2026"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "Compositor und PhotoCraft auf einem Mac"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**Compositor hat ein sehr großes Bild schneller geöffnet, exportiert und verkleinert als PhotoCraft.** In diesem Test beider Apps auf einem Mac erhielt Compositor ein A für Geschwindigkeit und PhotoCraft ein C. Das C von PhotoCraft liegt nah an einem D."
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "3271a6a3059f",
+      "t": "Am 31. Dezember 2026 führten wir Compositor 2.2.1 und PhotoCraft 0.24.6 mit unseren Änderungen für große Dateien, also die Version, die unser Store installiert, auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 aus. PhotoCraft lief in Agent-Native Desktop 0.2.2733. Beide nutzten die 10.240 × 7.680 große PSD mit zwei Ebenen aus dem Test von Pixelmator Pro. Die Apps wechselten sich über fünf Durchläufe ab, wer zuerst dran war, und die mittlere Zeit zählt. Öffnen und Verkleinern schließen einen Klick auf die andere Ebene ein. Die Pause von etwa 16 Sekunden vor diesem Klick zählt nicht mit. Arbeit, die eine App zwischen unseren Klicks erledigt, etwa bei geöffnetem Speicherfenster, zählt mit. Jede App erhält eine Zehntelsekunde pro Aufgabe ohne Abzug. PhotoCraft zeigte in allen fünf Durchläufen den Hinweis „Memory is nearly full“, vom PNG-Export bis zum Verkleinern. Compositor zeigte keinen solchen Hinweis.\n\nPhotoCraft erreichte 54,8 Punkte, ein C, und Compositor 100. Das C steht auf der Kippe: Ohne das Verkleinern bekäme PhotoCraft ein D, etwa 49. Ohne die Arbeit zwischen den Klicks käme PhotoCraft auf etwa 60. Ohne die 40 Millisekunden, in denen unsere Klicks die Maustaste gedrückt halten, wären es 54,2. Seine Zeiten beim Verkleinern schwankten wegen dieser Arbeit zwischen den Klicks um mehr als 15 %, von etwa 1,7 bis 2,3 s. Das Export-Menü von PhotoCraft öffnete sich bereits, während der Zeiger darauf ruhte, bevor die Uhr startete, was PhotoCraft hilft. Der Hinweis „Working...“ von Compositor zählte nicht mit, solange die App in ihrem eigenen Fenster auf uns wartete. Zwei KI-Auswerter, die weder Zeiten noch Punktzahlen sahen, legten fest, wo jeder Schritt endete, und ein dritter entschied bei Uneinigkeit. Im Zweifel entschieden sie zuungunsten von PhotoCraft. Pixelmator Pro war nicht Teil dieses Tests, vergleichen Sie diese Zeiten also nicht mit den älteren.\n\n**Web-Version von PhotoCraft.** Die eigene Web-Version von PhotoCraft, Version 0.25.0, hat die Datei ebenfalls geöffnet, in Chrome auf demselben Mac. Sie wird nicht benotet. Zählt man wie bei den beiden Apps oben die 40 Millisekunden mit, in denen unsere Klicks die Maustaste gedrückt halten, lagen ihre mittleren Zeiten bei 5,23 s zum Öffnen, 3,86 s für den PNG-Export und 2,26 s zum Verkleinern, was eine Punktzahl von 50,1 ergibt. Unsere vor der Zeitmessung festgelegte Regel für diesen Test lässt diesen Tastendruck weg: 5,15 s, 3,78 s und 2,10 s, eine Punktzahl von 49,5. Die beiden Punktzahlen liegen auf beiden Seiten der Grenze zwischen C und D, daher erhält die Web-Version keinen Buchstaben. Ohne die Arbeit zwischen den Klicks käme sie auf etwa 64. Der Hinweis „Memory is nearly full“ erschien auch in allen fünf ihrer Durchläufe."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",
