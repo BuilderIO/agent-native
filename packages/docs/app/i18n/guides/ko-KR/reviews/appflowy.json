@@ -89,8 +89,8 @@
       "t": "**중요한 작업은 사본을 하나 더 보관해야 합니다.** 2026년 6월, Linux 사용자 한 명은 업데이트 후 AppFlowy가 “완전히 망가졌다”고 했고 재설치도 도움이 되지 않았다고 전했습니다. 다시 만들 수 없는 페이지는 내보내 두세요."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**긴 페이지는 아예 가져오지 못할 수 있습니다.** AppFlowy는 큰 Markdown 파일을 “This request isn’t valid.”라는 메시지와 함께 거부할 수 있습니다. 가져오기에 실패하면 긴 파일을 더 작은 파일들로 나누세요."
+      "h": "5d1fecf915ff",
+      "t": "**긴 페이지는 아예 가져오지 못할 수 있습니다.** AppFlowy는 1 MB를 조금 넘는 Markdown 파일을 “This request isn’t valid.”라는 메시지와 함께 거부했습니다. 가져오기에 실패하면 긴 파일을 더 작은 파일들로 나누세요."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "Notion 페이지를 AppFlowy로 가져올 수 있나요?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**로컬 사본이 필요하면 Notion에서 Markdown과 CSV를 내보내고**, 다운로드를 압축 해제한 뒤 페이지와 테이블을 따로 가져오세요. 하루 일찍 이동한 날짜는 테이블을 다시 내보낸 뒤에도 그대로 이동한 상태였습니다."
+      "h": "c12eddc4d35a",
+      "t": "**로컬 사본이 필요하면 Notion에서 Markdown과 CSV를 내보내고**, 다운로드를 압축 해제한 뒤 페이지와 테이블을 따로 가져오세요. 저희는 ZIP 내보내기만 시도했고 전체 워크스페이스 클라우드 가져오기는 시험하지 않았습니다. 하루 일찍 이동한 날짜는 테이블을 다시 내보낸 뒤에도 그대로 이동한 상태였습니다."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "노트를 가져올 때 AppFlowy가 날짜와 사진을 유지하나요?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "US Pacific 시간에서는 **가져온 CSV 날짜가 하루 일찍 밀릴 수 있습니다.** 테이블을 다시 내보내도 잘못된 날짜가 유지됩니다.\n\nMarkdown 페이지 옆에 저장된 로컬 이미지는 각 이미지에 전체 파일 경로를 지정하기 전까지 “Loading image…” 상태에서 멈출 수 있습니다."
+      "h": "d9a7446755a4",
+      "t": "US Pacific 시간에서는 **가져온 CSV 날짜가 하루 일찍 밀릴 수 있습니다.** 저희 가져오기에서는 March 4가 March 3이 되었고, 테이블을 다시 내보내도 잘못된 날짜가 유지되었습니다.\n\nMarkdown 페이지 옆에 저장된 로컬 이미지는 각 이미지에 전체 파일 경로를 지정하기 전까지 “Loading image…” 상태에서 멈출 수 있습니다."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "페이지를 Notion으로 옮기면 무엇이 달라지나요?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**페이지는 Notion으로 돌아가는 과정에서 텍스트 편집 내용은 유지하지만, 서식을 유지한 페이지는 없었습니다.** AppFlowy의 Markdown ZIP을 Notion으로 가져오면 소제목, 인용구, 표가 눈에 보이는 기호가 있는 일반 텍스트로 바뀔 수 있습니다.\n\n읽을 사본이 필요하면 페이지를 PDF나 HTML로, 테이블을 PDF나 CSV로 저장하세요. Markdown 내보내기는 사진을 동반 폴더에 넣습니다. Export Markdown 모드는 워크스페이스를 중첩 폴더로 저장하지만 첨부 파일, 채팅, 데이터베이스는 건너뜁니다."
+      "h": "3aa8c259f67c",
+      "t": "**저희 페이지들은 Notion으로 돌아가는 과정에서 텍스트 편집 내용은 유지했지만, 서식을 유지한 페이지는 없었습니다.** AppFlowy의 Markdown ZIP을 Notion으로 가져오면 소제목, 인용구, 표가 눈에 보이는 기호가 있는 일반 텍스트로 바뀔 수 있습니다.\n\n읽을 사본이 필요하면 페이지를 PDF나 HTML로, 테이블을 PDF나 CSV로 저장하세요. Markdown 내보내기는 사진을 동반 폴더에 넣습니다. Export Markdown 모드는 워크스페이스를 중첩 폴더로 저장하지만 첨부 파일, 채팅, 데이터베이스는 건너뜁니다."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

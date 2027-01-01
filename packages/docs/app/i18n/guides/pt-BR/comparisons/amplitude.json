@@ -369,8 +369,8 @@
       "t": "Refazer"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "6b3a22cd0b75",
-      "t": "O PostHog pode importar eventos antigos em um plano pago, embora a importação em si seja gratuita. **Confira os dados de versão de SO do visitante após uma importação**, pois importações auto-hospedadas podem gravar a própria versão de SO do importador em todos os eventos. **As coortes também precisam ser refeitas.**"
+      "h": "66ba8fe62a06",
+      "t": "O PostHog pode importar eventos antigos em um plano pago, embora a importação em si seja gratuita. **Confira os dados de versão de SO do visitante após uma importação.** Todos os eventos que importamos no PostHog auto-hospedado acabaram com a própria versão de SO do importador. **As coortes também precisam ser refeitas.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

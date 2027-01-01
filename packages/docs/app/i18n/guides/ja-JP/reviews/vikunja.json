@@ -361,8 +361,8 @@
       "t": "Todoist の無料プランでは3件まで保存できます。"
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist は CSV ファイルと Microsoft To Do リストを受け入れます。セルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。Todoist からの CSV インポートでは期限が失われたり、優先度が逆転したりすることがあります。"
+      "h": "c80234daaf7b",
+      "t": "Todoist は CSV ファイルと Microsoft To Do リストを受け入れます。セルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。Todoist からの CSV インポートでは、正しく届いた期限はなく、優先度が逆転しました。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

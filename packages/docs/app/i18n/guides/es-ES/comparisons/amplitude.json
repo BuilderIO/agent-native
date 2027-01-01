@@ -369,8 +369,8 @@
       "t": "Vuelve a crearlos"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "6b3a22cd0b75",
-      "t": "PostHog puede importar eventos anteriores en un plan de pago, aunque la importación en sí es gratuita. **Revisa los datos de versión del sistema operativo del visitante después de importar**, porque las importaciones autoalojadas pueden grabar la versión del sistema operativo del propio importador en cada evento. **Las cohortes también hay que crearlas de nuevo.**"
+      "h": "66ba8fe62a06",
+      "t": "PostHog puede importar eventos anteriores en un plan de pago, aunque la importación en sí es gratuita. **Revisa los datos de versión del sistema operativo del visitante después de importar.** Cada evento que importamos en PostHog autoalojado acabó con la versión del sistema operativo del propio importador. **Las cohortes también hay que crearlas de nuevo.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

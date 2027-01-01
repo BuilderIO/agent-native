@@ -89,8 +89,8 @@
       "t": "**Vous avez besoin d’une deuxième copie de vos contenus importants.** En juin 2026, une personne utilisant Linux a indiqué qu’AppFlowy était « complètement inutilisable » après une mise à jour, et que la réinstallation n’avait rien résolu. Exportez toute page que vous ne pourriez pas remplacer."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**Les longues pages peuvent ne pas s’importer du tout.** AppFlowy peut rejeter un gros fichier Markdown avec « This request isn’t valid. » Découpez les longs fichiers en fichiers plus petits si une importation échoue."
+      "h": "5d1fecf915ff",
+      "t": "**Les longues pages peuvent ne pas s’importer du tout.** AppFlowy a rejeté notre fichier Markdown d’un peu plus de 1 Mo avec « This request isn’t valid. » Découpez les longs fichiers en fichiers plus petits si une importation échoue."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "Peut-on importer ses pages Notion dans AppFlowy ?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**Pour une copie locale, exportez le Markdown et le CSV depuis Notion**, décompressez le téléchargement et importez séparément les pages et les tables. Les dates décalées d’un jour plus tôt le sont restées même après une nouvelle exportation de la table."
+      "h": "c12eddc4d35a",
+      "t": "**Pour une copie locale, exportez le Markdown et le CSV depuis Notion**, décompressez le téléchargement et importez séparément les pages et les tables. Nous n’avons essayé que l’export ZIP et n’avons pas essayé l’import cloud d’un espace de travail entier. Les dates qui avaient avancé d’un jour sont restées décalées même après une nouvelle exportation de la table."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "AppFlowy conservera-t-il mes dates et mes images quand j’importe des notes ?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "À l’heure du Pacifique aux États-Unis, **les dates CSV importées peuvent avancer d’un jour.** Réexporter le tableau conserve les mauvaises dates.\n\nLes images locales stockées à côté d’une page Markdown peuvent rester bloquées sur « Loading image… » jusqu’à ce que vous donniez à chaque image son chemin de fichier complet."
+      "h": "d9a7446755a4",
+      "t": "À l’heure du Pacifique aux États-Unis, **les dates CSV importées peuvent avancer d’un jour.** Lors de notre import, le 4 mars est devenu le 3 mars, et réexporter le tableau a conservé les mauvaises dates.\n\nLes images locales stockées à côté d’une page Markdown peuvent rester bloquées sur « Loading image… » jusqu’à ce que vous donniez à chaque image son chemin de fichier complet."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "Qu’est-ce qui change quand je remets les pages dans Notion ?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**Les pages conservent leurs modifications de texte au retour vers Notion, mais aucune n’a conservé sa mise en forme.** Importer le ZIP Markdown d’AppFlowy dans Notion peut transformer les sous-titres, citations et tableaux en texte brut avec des marques visibles.\n\nPour une copie à lire, enregistrez une page en PDF ou HTML et un tableau en PDF ou CSV. Les exports Markdown mettent les images dans un dossier compagnon. Le mod Export Markdown enregistre un espace de travail en dossiers imbriqués mais saute les pièces jointes, les discussions et les bases de données."
+      "h": "3aa8c259f67c",
+      "t": "**Nos pages ont conservé leurs modifications de texte au retour vers Notion, mais aucune n’a conservé sa mise en forme.** Importer le ZIP Markdown d’AppFlowy dans Notion peut transformer les sous-titres, citations et tableaux en texte brut avec des marques visibles.\n\nPour une copie à lire, enregistrez une page en PDF ou HTML et un tableau en PDF ou CSV. Les exports Markdown mettent les images dans un dossier compagnon. Le mod Export Markdown enregistre un espace de travail en dossiers imbriqués mais saute les pièces jointes, les discussions et les bases de données."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

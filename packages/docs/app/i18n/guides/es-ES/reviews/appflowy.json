@@ -89,8 +89,8 @@
       "t": "**Necesitas una segunda copia del trabajo importante.** En junio de 2026, una persona usuaria de Linux dijo que AppFlowy “se rompió por completo” tras una actualización, y reinstalarlo no ayudó. Exporta cualquier página que no puedas reemplazar."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**Las páginas largas pueden no importarse en absoluto.** AppFlowy puede rechazar un archivo Markdown grande con «This request isn’t valid.» Divide los archivos largos en otros más pequeños si falla una importación."
+      "h": "5d1fecf915ff",
+      "t": "**Las páginas largas pueden no importarse en absoluto.** AppFlowy rechazó nuestro archivo Markdown que pasaba un poco de 1 MB con «This request isn’t valid.» Divide los archivos largos en otros más pequeños si falla una importación."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "¿Puedes llevar tus páginas de Notion a AppFlowy?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**Para una copia local, exporta Markdown y CSV desde Notion**, descomprime la descarga e importa las páginas y las tablas por separado. Las fechas que se adelantaron un día siguieron adelantadas incluso al volver a exportar la tabla."
+      "h": "c12eddc4d35a",
+      "t": "**Para una copia local, exporta Markdown y CSV desde Notion**, descomprime la descarga e importa las páginas y las tablas por separado. Solo probamos la exportación ZIP y no hemos probado la importación en la nube de un espacio de trabajo completo. Las fechas que se adelantaron un día siguieron adelantadas incluso después de volver a exportar la tabla."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "¿AppFlowy conservará mis fechas e imágenes al importar notas?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "En la hora del Pacífico de EE. UU., **las fechas CSV importadas pueden adelantarse un día.** Volver a exportar la tabla conserva las fechas incorrectas.\n\nLas imágenes locales guardadas junto a una página Markdown pueden quedarse atascadas en «Loading image…» hasta que des a cada imagen su ruta de archivo completa."
+      "h": "d9a7446755a4",
+      "t": "En la hora del Pacífico de EE. UU., **las fechas CSV importadas pueden adelantarse un día.** En nuestra importación, el 4 de marzo pasó a ser el 3 de marzo, y volver a exportar la tabla conservó las fechas incorrectas.\n\nLas imágenes locales guardadas junto a una página Markdown pueden quedarse atascadas en «Loading image…» hasta que des a cada imagen su ruta de archivo completa."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "¿Qué cambia al llevar las páginas de vuelta a Notion?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**Las páginas conservan sus ediciones de texto al volver a Notion, pero ninguna conservó su formato.** Importar el ZIP de Markdown de AppFlowy en Notion puede convertir subencabezados, citas y tablas en texto plano con marcas visibles.\n\nPara una copia para leer, guarda una página como PDF o HTML y una tabla como PDF o CSV. Las exportaciones Markdown ponen las imágenes en una carpeta adjunta. El mod Export Markdown guarda un espacio de trabajo como carpetas anidadas, pero omite archivos adjuntos, chats y bases de datos."
+      "h": "3aa8c259f67c",
+      "t": "**Nuestras páginas conservaron sus ediciones de texto al volver a Notion, pero ninguna conservó su formato.** Importar el ZIP de Markdown de AppFlowy en Notion puede convertir subencabezados, citas y tablas en texto plano con marcas visibles.\n\nPara una copia para leer, guarda una página como PDF o HTML y una tabla como PDF o CSV. Las exportaciones Markdown ponen las imágenes en una carpeta adjunta. El mod Export Markdown guarda un espacio de trabajo como carpetas anidadas, pero omite archivos adjuntos, chats y bases de datos."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

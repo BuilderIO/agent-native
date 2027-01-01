@@ -49,7 +49,7 @@
       "t": "**주로 글을 입력하고 로컬 파일을 원한다면 NoteCraft 자체 데스크톱 앱을 사용해 보세요.** Agent-Native에서 NoteCraft 노트를 내보낼 수 없었으므로 OneNote 원본을 보관하세요.\n\nNoteCraft는 암호로 보호된 섹션과 페이지 날짜를 가져오지 않으며, 편집 가능한 노트를 다시 보내는 방법도 찾지 못했습니다.\n\n**슬라이드에 주석을 달거나 함께 편집한다면 OneNote를 계속 사용하세요.** 밑줄이 두 줄 이동하면 메모의 의미가 달라질 수 있습니다."
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
+      "h": "8f336d9b5598",
       "t": "NoteCraft의 기능 등급은 C입니다. Agent-Native에서 Send Page로 노트북을 내보내지 못했고, 앱에는 오디오 녹음과 섹션 잠금 기능이 없습니다.\n\n문제가 생겼을 때 주로 버그 보고서를 제출하므로, 피드백 집계에서는 버그 보고서를 제외합니다."
     },
     "rev:notecraft:desc": {
@@ -293,8 +293,8 @@
       "t": "OneNote 웹 내보내기에는 개인 OneDrive 노트북이 필요합니다. NoteCraft 데스크톱 앱은 페이지를 폴더에 저장하지만, Agent-Native에서는 Send Page로 노트북을 내보내지 못했습니다."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft가 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
+      "h": "43ed59b774f0",
+      "t": "Mac에서 Ink to Text를 선택할 때마다 Agent-Native의 NoteCraft가 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

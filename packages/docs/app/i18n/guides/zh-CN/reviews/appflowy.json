@@ -89,8 +89,8 @@
       "t": "**重要内容需要另存一份。**2026 年 6 月，一位 Linux 用户称更新后 AppFlowy“彻底崩了”，重新安装也没能解决。请导出任何无法替代的页面。"
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**长页面可能根本导入不了。**AppFlowy 可能会拒绝大型 Markdown 文件并提示“This request isn’t valid.”。如果导入失败，请将长文件拆分成较小文件。"
+      "h": "5d1fecf915ff",
+      "t": "**长页面可能根本导入不了。**AppFlowy 拒绝了我们那个略大于 1 MB 的 Markdown 文件，并提示“This request isn’t valid.”。如果导入失败，请将长文件拆分成较小文件。"
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "可以将 Notion 页面导入 AppFlowy 吗？"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**要留一份本地副本，从 Notion 导出 Markdown 和 CSV**，解压下载内容，再分别导入页面和表格。提前一天的日期即使再次导出表格也还是错的。"
+      "h": "c12eddc4d35a",
+      "t": "**要留一份本地副本，从 Notion 导出 Markdown 和 CSV**，解压下载内容，再分别导入页面和表格。我们只试过 ZIP 导出，尚未尝试整个工作区的云端导入。提前一天的日期即使再次导出表格也还是错的。"
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "导入笔记时，AppFlowy 会保留我的日期和图片吗？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "在美国太平洋时间下，**导入的 CSV 日期可能会提前一天。**再次导出表格时，错误的日期也会保留下来。\n\n存放在 Markdown 页面旁的本地图片可能会一直卡在“Loading image…”，直到你为每张图片写上完整文件路径。"
+      "h": "d9a7446755a4",
+      "t": "在美国太平洋时间下，**导入的 CSV 日期可能会提前一天。**在我们的导入测试中，3 月 4 日变成了 3 月 3 日，再次导出表格时错误的日期也保留了下来。\n\n存放在 Markdown 页面旁的本地图片可能会一直卡在“Loading image…”，直到你为每张图片写上完整文件路径。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "把页面迁回 Notion 时，哪些内容会变？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**页面返回 Notion 时能保留文字编辑，但没有一个保留住格式。**将 AppFlowy 的 Markdown ZIP 导入 Notion 可能会把小标题、引用和表格变成带有可见标记的纯文本。\n\n要保存可读副本，请将页面存为 PDF 或 HTML，将表格存为 PDF 或 CSV。Markdown 导出会把图片放进附带文件夹。Export Markdown mod 会将工作区存为嵌套文件夹，但会跳过附件、聊天和数据库。"
+      "h": "3aa8c259f67c",
+      "t": "**我们的页面返回 Notion 时保留了文字编辑，但没有一个保留住格式。**将 AppFlowy 的 Markdown ZIP 导入 Notion 可能会把小标题、引用和表格变成带有可见标记的纯文本。\n\n要保存可读副本，请将页面存为 PDF 或 HTML，将表格存为 PDF 或 CSV。Markdown 导出会把图片放进附带文件夹。Export Markdown mod 会将工作区存为嵌套文件夹，但会跳过附件、聊天和数据库。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

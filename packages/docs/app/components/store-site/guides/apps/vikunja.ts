@@ -286,6 +286,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. CSV imports from Todoist can lose due dates and reverse priorities.",
+      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. In our CSV import from Todoist, no due date came through right and priorities were reversed.",
   },
 };

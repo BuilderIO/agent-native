@@ -89,8 +89,8 @@
       "t": "**Sie brauchen eine zweite Kopie wichtiger Arbeit.** Im Juni 2026 berichtete ein Linux-Nutzer, AppFlowy sei nach einem Update „komplett kaputt“ gewesen. Auch eine Neuinstallation half nicht. Exportieren Sie Seiten, die Sie nicht ersetzen könnten."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**Lange Seiten werden möglicherweise gar nicht importiert.** AppFlowy kann eine große Markdown-Datei mit „This request isn’t valid.“ ablehnen. Teilen Sie lange Dateien in kleinere auf, wenn ein Import fehlschlägt."
+      "h": "5d1fecf915ff",
+      "t": "**Lange Seiten werden möglicherweise gar nicht importiert.** AppFlowy lehnte unsere etwas über 1 MB große Markdown-Datei mit „This request isn’t valid.“ ab. Teilen Sie lange Dateien in kleinere auf, wenn ein Import fehlschlägt."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "Können Sie Ihre Notion-Seiten in AppFlowy übernehmen?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**Für eine lokale Kopie exportiere Markdown und CSV aus Notion**, entpacke den Download und importiere die Seiten und Tabellen separat. Daten, die sich um einen Tag nach vorn verschoben hatten, blieben auch nach erneutem Export der Tabelle verschoben."
+      "h": "c12eddc4d35a",
+      "t": "**Für eine lokale Kopie exportiere Markdown und CSV aus Notion**, entpacke den Download und importiere die Seiten und Tabellen separat. Wir haben nur den ZIP-Export getestet und den Cloud-Import ganzer Arbeitsbereiche nicht ausprobiert. Daten, die sich um einen Tag nach vorn verschoben hatten, blieben auch nach erneutem Export der Tabelle verschoben."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "Wird AppFlowy meine Daten und Bilder behalten, wenn ich Notizen importiere?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "In US Pacific Time **können sich importierte CSV-Daten einen Tag nach vorn verschieben.** Das erneute Exportieren der Tabelle behält die falschen Daten bei.\n\nLokale Bilder, die neben einer Markdown-Seite gespeichert sind, können auf „Loading image…“ stehen bleiben, bis Sie jedem Bild seinen vollständigen Dateipfad geben."
+      "h": "d9a7446755a4",
+      "t": "In US Pacific Time **können sich importierte CSV-Daten einen Tag nach vorn verschieben.** In unserem Import wurde aus dem 4. März der 3. März, und das erneute Exportieren der Tabelle behielt die falschen Daten bei.\n\nLokale Bilder, die neben einer Markdown-Seite gespeichert sind, können auf „Loading image…“ stehen bleiben, bis Sie jedem Bild seinen vollständigen Dateipfad geben."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "Was ändert sich, wenn ich Seiten zurück nach Notion verschiebe?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**Seiten behalten ihre Textbearbeitungen auf dem Weg zurück zu Notion, aber keine behielt ihre Formatierung.** Der Import der Markdown-ZIP-Datei von AppFlowy in Notion kann Zwischenüberschriften, Zitate und Tabellen in Klartext mit sichtbaren Zeichen verwandeln.\n\nFür eine lesbare Kopie speichern Sie eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV. Markdown-Exporte legen Bilder in einem Begleitordner ab. Die Mod Export Markdown speichert einen Arbeitsbereich als verschachtelte Ordner, überspringt aber Anhänge, Chats und Datenbanken."
+      "h": "3aa8c259f67c",
+      "t": "**Unsere Seiten behielten ihre Textbearbeitungen auf dem Weg zurück zu Notion, aber keine behielt ihre Formatierung.** Der Import der Markdown-ZIP-Datei von AppFlowy in Notion kann Zwischenüberschriften, Zitate und Tabellen in Klartext mit sichtbaren Zeichen verwandeln.\n\nFür eine lesbare Kopie speichern Sie eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV. Markdown-Exporte legen Bilder in einem Begleitordner ab. Die Mod Export Markdown speichert einen Arbeitsbereich als verschachtelte Ordner, überspringt aber Anhänge, Chats und Datenbanken."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

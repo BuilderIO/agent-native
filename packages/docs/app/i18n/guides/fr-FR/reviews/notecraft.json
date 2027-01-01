@@ -49,8 +49,8 @@
       "t": "**Essayez l’application de bureau NoteCraft si vous tapez surtout du texte et souhaitez conserver des fichiers en local.** Nous n’avons pas pu exporter de carnet depuis NoteCraft dans Agent-Native, alors gardez les originaux OneNote.\n\nNoteCraft ignore les sections protégées par mot de passe et les dates des pages. Nous n’avons trouvé aucun moyen de renvoyer un carnet modifiable.\n\n**Restez sur OneNote si vous annotez des diapositives ou travaillez à plusieurs.** Un soulignement décalé de deux lignes peut changer le sens d’une note."
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
-      "t": "NoteCraft obtient un C pour les fonctionnalités. Dans Agent-Native, Send Page n’a pas réussi à exporter de blocs-notes, et l’application ne propose ni enregistrement audio ni verrouillage des sections.\n\nNous excluons les rapports de bugs du décompte des avis, car les utilisateurs en envoient généralement quand quelque chose ne fonctionne pas."
+      "h": "8f336d9b5598",
+      "t": "NoteCraft obtient un C pour les fonctionnalités. Dans Agent-Native, Send Page n’a pas réussi à exporter notre bloc-notes, et l’application ne propose ni enregistrement audio ni verrouillage des sections.\n\nNous excluons les rapports de bugs du décompte des avis, car les utilisateurs en envoient généralement quand quelque chose ne fonctionne pas."
     },
     "rev:notecraft:desc": {
       "h": "712aa68185f2",
@@ -293,8 +293,8 @@
       "t": "L’exportation web de OneNote nécessite un bloc-notes personnel OneDrive. L’application de bureau de NoteCraft enregistre les pages dans des dossiers, mais Send Page n’a pas réussi à exporter un bloc-notes dans Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Choisir Ink to Text a fait planter NoteCraft dans Agent-Native sur un Mac. Les traits de stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte."
+      "h": "43ed59b774f0",
+      "t": "Choisir Ink to Text a fait planter NoteCraft dans Agent-Native sur un Mac à chaque essai. Les traits de stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

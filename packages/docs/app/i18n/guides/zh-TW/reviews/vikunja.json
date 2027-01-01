@@ -361,8 +361,8 @@
       "t": "Todoist 免費方案可儲存 3 個。"
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。從 Todoist 匯入 CSV 可能會遺失到期日並顛倒優先順序。"
+      "h": "c80234daaf7b",
+      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。在我們從 Todoist 匯入 CSV 時，沒有任何到期日正確匯入，且優先順序顛倒。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

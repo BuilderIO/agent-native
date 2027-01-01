@@ -49,8 +49,8 @@
       "t": "**Experimente o próprio aplicativo de desktop do NoteCraft se você costuma digitar e quer arquivos locais.** Não conseguimos exportar um caderno do NoteCraft no Agent-Native, então mantenha os originais do OneNote.\n\nO NoteCraft ignora seções protegidas por senha e datas das páginas, e não encontramos uma forma de enviar de volta um caderno editável.\n\n**Continue usando o OneNote se você faz anotações em slides ou edita em conjunto.** Um sublinhado que se desloca duas linhas pode mudar o sentido de uma anotação."
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
-      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native, o Send Page não conseguiu exportar blocos de notas, e o aplicativo não tem gravação de áudio nem bloqueio de seção.\n\nExcluímos relatos de bugs da contagem de feedback porque as pessoas geralmente enviam um quando algo dá errado."
+      "h": "8f336d9b5598",
+      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native, o Send Page não conseguiu exportar nosso bloco de notas, e o aplicativo não tem gravação de áudio nem bloqueio de seção.\n\nExcluímos relatos de bugs da contagem de feedback porque as pessoas geralmente enviam um quando algo dá errado."
     },
     "rev:notecraft:desc": {
       "h": "712aa68185f2",
@@ -293,8 +293,8 @@
       "t": "A exportação web do OneNote exige um bloco de notas pessoal no OneDrive. O aplicativo para desktop do próprio NoteCraft guarda as páginas em pastas, mas o Send Page não conseguiu exportar um bloco de notas no Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Escolher Ink to Text fez o NoteCraft no Agent-Native em um Mac fechar inesperadamente. Traços de caneta salvos sobreviveram, mas não viraram texto."
+      "h": "43ed59b774f0",
+      "t": "Escolher Ink to Text fez o NoteCraft no Agent-Native em um Mac fechar inesperadamente todas as vezes em que tentamos. Traços de caneta salvos sobreviveram, mas não viraram texto."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

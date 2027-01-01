@@ -145,8 +145,8 @@
       "t": "예상되는 결과"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "9ccdea8e90ed",
-      "t": "텍스트를 깔끔하게 가져옴"
+      "h": "c9791640de5d",
+      "t": "텍스트가 그대로 넘어옴"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
       "h": "4fa9961b87df",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:note:web-search": {
-      "h": "cc629f42bc8b",
-      "t": "Open WebUI에서는 관리자가 웹 검색을 켜야 하며, 검색 옵션 하나는 키가 필요 없습니다. ChatGPT는 기본적으로 웹을 검색합니다."
+      "h": "22782b65d2c6",
+      "t": "Open WebUI에서는 관리자가 웹 검색을 켜야 합니다. 검색 옵션 중 하나는 키가 필요 없습니다. ChatGPT는 기본적으로 웹을 검색합니다."
     },
     "rev:open-webui:note:ask-about-picture": {
       "h": "9ca5754a73a4",
@@ -569,8 +569,8 @@
       "t": "ChatGPT에서 대화 중 실시간 동영상을 사용하려면 Plus가 필요합니다. Open WebUI에서는 비전 모델과 함께 카메라 화면을 정지 이미지로 공유할 수 있습니다."
     },
     "rev:open-webui:note:phone": {
-      "h": "7dfab90dd2bd",
-      "t": "ChatGPT에는 iPhone 및 Android 앱이 있습니다. Get이 설치하는 Open WebUI 버전은 컴퓨터에서만 열립니다. 휴대폰 브라우저로는 직접 실행하는 별도의 서버에 연결할 수 있습니다."
+      "h": "a449c324733f",
+      "t": "ChatGPT에는 iPhone 및 Android 앱이 있습니다. 여기서 설치하는 Open WebUI 버전은 컴퓨터에서만 열립니다. 휴대폰 브라우저로는 직접 실행하는 별도의 서버에 연결할 수 있습니다."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "5546102365b8",
-      "t": "인용을 열면 답변 옆에 출처 구절이 강조 표시되어 직접 확인할 수 있습니다. 큰 문서 모음 전반에서 관련 구절을 얼마나 안정적으로 찾아내는지는 측정하지 않았습니다."
+      "h": "26a06afa397a",
+      "t": "인용을 열면 답변 옆에 출처가 표시되므로 직접 확인할 수 있습니다. 큰 문서 모음 전반에서 관련 구절을 얼마나 안정적으로 찾아내는지는 측정하지 않았습니다."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,8 +645,8 @@
       "t": "ChatGPT에서 무엇이 넘어오나요?"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "d8ed59171280",
-      "t": "**샘플 ChatGPT 채팅들은 제목, 화자 표시, 메시지 순서를 모두 유지했습니다.**"
+      "h": "13c85d0c50a0",
+      "t": "**ChatGPT 파일 형식으로 만든 샘플 채팅들이 제목, 화자 표시, 메시지 순서를 모두 유지했습니다.**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
       "h": "701b611f49fc",

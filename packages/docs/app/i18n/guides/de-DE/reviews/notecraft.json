@@ -49,8 +49,8 @@
       "t": "**Probieren Sie die Desktop-App von NoteCraft aus, wenn Sie hauptsächlich tippen und lokale Dateien möchten.** Wir konnten in Agent-Native kein Notizbuch aus NoteCraft exportieren. Bewahren Sie daher die OneNote-Originale auf.\n\nNoteCraft überspringt passwortgeschützte Abschnitte und Seitendaten. Außerdem haben wir keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurückzusenden.\n\n**Bleiben Sie bei OneNote, wenn Sie Folien kommentieren oder gemeinsam arbeiten.** Eine Unterstreichung, die um zwei Zeilen verrutscht, kann die Bedeutung einer Notiz verändern."
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
-      "t": "NoteCraft erhält bei Funktionen die Note C. In Agent-Native schlug der Export von Notizbüchern über Send Page fehl, und der App fehlen Audioaufnahmen und Abschnittssperren.\n\nFehlerberichte zählen wir nicht zum Nutzer-Feedback, weil sie meist eingereicht werden, wenn etwas nicht funktioniert."
+      "h": "8f336d9b5598",
+      "t": "NoteCraft erhält bei Funktionen die Note C. In Agent-Native schlug der Export unseres Notizbuchs über Send Page fehl, und der App fehlen Audioaufnahmen und Abschnittssperren.\n\nFehlerberichte zählen wir nicht zum Nutzer-Feedback, weil sie meist eingereicht werden, wenn etwas nicht funktioniert."
     },
     "rev:notecraft:desc": {
       "h": "712aa68185f2",
@@ -293,8 +293,8 @@
       "t": "Für den Webexport von OneNote ist ein persönliches OneDrive-Notizbuch erforderlich. Die eigene Desktop-App von NoteCraft speichert Seiten in Ordnern, aber Send Page konnte in Agent-Native kein Notizbuch exportieren."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft in Agent-Native auf einem Mac zum Absturz. Gespeicherte Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
+      "h": "43ed59b774f0",
+      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft in Agent-Native auf einem Mac bei jedem Versuch zum Absturz. Gespeicherte Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

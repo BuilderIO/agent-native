@@ -369,8 +369,8 @@
       "t": "Erstellen Sie sie erneut"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "6b3a22cd0b75",
-      "t": "PostHog kann vergangene Ereignisse in einem kostenpflichtigen Tarif importieren, wobei der Import selbst kostenlos ist. **Prüfen Sie nach einem Import die OS-Versionsdaten der Besucher**, da selbst gehostete Importe die eigene OS-Version des Importers auf jedes Ereignis schreiben können. **Kohorten müssen ebenfalls neu erstellt werden.**"
+      "h": "66ba8fe62a06",
+      "t": "PostHog kann vergangene Ereignisse in einem kostenpflichtigen Tarif importieren, wobei der Import selbst kostenlos ist. **Prüfen Sie nach einem Import die OS-Versionsdaten der Besucher.** Jedes Ereignis, das wir in selbst gehostetes PostHog importierten, erhielt am Ende die eigene OS-Version des Importers. **Kohorten müssen ebenfalls neu erstellt werden.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

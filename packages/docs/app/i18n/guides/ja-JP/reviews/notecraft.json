@@ -49,7 +49,7 @@
       "t": "**主に文字を入力し、ローカルファイルで保存したい場合は、NoteCraftのデスクトップアプリをお試しください。**Agent-NativeではNoteCraftからノートブックをエクスポートできなかったため、OneNoteの元データは残しておきましょう。\n\nNoteCraftでは、パスワードで保護されたセクションとページの日付が引き継がれず、編集可能なノートブックを戻す方法も見つかりませんでした。\n\n**スライドに注釈を付けたり、共同で編集したりする場合は、OneNoteを使い続けましょう。**下線が2行ずれると、メモの意味が変わることがあります。"
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
+      "h": "8f336d9b5598",
       "t": "NoteCraft の機能評価は C です。Agent-Native では Send Page でノートブックを書き出せず、音声録音やセクションのロック機能もありません。\n\n不具合の報告は問題が起きたときに投稿されることが多いため、ユーザーからの評価の集計には含めていません。"
     },
     "rev:notecraft:desc": {
@@ -293,8 +293,8 @@
       "t": "OneNote の Web 版でエクスポートするには、個人用 OneDrive のノートブックが必要です。NoteCraft 専用のデスクトップアプリではページがフォルダに保存されますが、Agent-Native では「Send Page」でノートブックをエクスポートできませんでした。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Mac で Ink to Text を選択すると、Agent-Native 内の NoteCraft がクラッシュしました。保存されていたペンストロークは残りましたが、テキストには変換されませんでした。"
+      "h": "43ed59b774f0",
+      "t": "Mac で Ink to Text を選択するたびに、Agent-Native 内の NoteCraft がクラッシュしました。保存されていたペンストロークは残りましたが、テキストには変換されませんでした。"
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

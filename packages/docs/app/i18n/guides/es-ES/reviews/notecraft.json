@@ -49,8 +49,8 @@
       "t": "**Prueba la aplicación de escritorio de NoteCraft si sueles escribir y quieres guardar archivos localmente.** No pudimos exportar un cuaderno desde NoteCraft en Agent-Native, así que conserva los originales de OneNote.\n\nNoteCraft omite las secciones protegidas con contraseña y las fechas de las páginas, y no encontramos ninguna forma de volver a enviar un cuaderno editable.\n\n**Quédate con OneNote si anotas diapositivas o editas en colaboración.** Un subrayado que se desplaza dos líneas puede cambiar el sentido de una nota."
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
-      "t": "NoteCraft obtiene una C en Funciones. En Agent-Native, Send Page no pudo exportar cuadernos, y a la aplicación le faltan la grabación de audio y el bloqueo de secciones.\n\nExcluimos los informes de errores del recuento de opiniones porque la gente suele enviar uno cuando algo falla."
+      "h": "8f336d9b5598",
+      "t": "NoteCraft obtiene una C en Funciones. En Agent-Native, Send Page no pudo exportar nuestro cuaderno, y a la aplicación le faltan la grabación de audio y el bloqueo de secciones.\n\nExcluimos los informes de errores del recuento de opiniones porque la gente suele enviar uno cuando algo falla."
     },
     "rev:notecraft:desc": {
       "h": "712aa68185f2",
@@ -293,8 +293,8 @@
       "t": "La exportación web de OneNote requiere un bloc de notas personal de OneDrive. La aplicación de escritorio propia de NoteCraft guarda las páginas en carpetas, pero Send Page no pudo exportar un bloc de notas en Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "Elegir Ink to Text hizo que NoteCraft en Agent-Native se cerrara inesperadamente en un Mac. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto."
+      "h": "43ed59b774f0",
+      "t": "Elegir Ink to Text hizo que NoteCraft en Agent-Native se cerrara inesperadamente en un Mac cada vez que lo probamos. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

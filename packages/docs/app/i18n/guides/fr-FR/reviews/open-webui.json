@@ -145,8 +145,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "9ccdea8e90ed",
-      "t": "Le texte s’importe proprement"
+      "h": "c9791640de5d",
+      "t": "Le texte est bien passé"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
       "h": "4fa9961b87df",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:note:web-search": {
-      "h": "cc629f42bc8b",
-      "t": "Un administrateur d’Open WebUI doit activer la recherche sur le Web ; une option de recherche ne nécessite pas de clé. ChatGPT effectue des recherches sur le Web par défaut."
+      "h": "22782b65d2c6",
+      "t": "Un administrateur d’Open WebUI doit activer la recherche sur le Web. Une option de recherche ne nécessite aucune clé. ChatGPT effectue des recherches sur le Web par défaut."
     },
     "rev:open-webui:note:ask-about-picture": {
       "h": "9ca5754a73a4",
@@ -569,8 +569,8 @@
       "t": "Dans ChatGPT, la vidéo en direct pendant une conversation nécessite Plus. Open WebUI peut partager les images fixes de votre caméra avec un modèle de vision."
     },
     "rev:open-webui:note:phone": {
-      "h": "7dfab90dd2bd",
-      "t": "ChatGPT propose des applications pour iPhone et Android. La version d’Open WebUI installée par Get ne s’ouvre que sur votre ordinateur. Le navigateur d’un téléphone peut se connecter à un serveur distinct que vous exécutez."
+      "h": "a449c324733f",
+      "t": "ChatGPT propose des applications pour iPhone et Android. La version d’Open WebUI que vous installez ici ne s’ouvre que sur votre ordinateur. Le navigateur d’un téléphone peut se connecter à un serveur distinct que vous exécutez."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "5546102365b8",
-      "t": "Ouvrir une citation met en surbrillance le passage source à côté de la réponse, afin que vous puissiez le vérifier directement. Nous n’avons pas mesuré la fiabilité avec laquelle il retrouve des passages dans de grands ensembles de documents."
+      "h": "26a06afa397a",
+      "t": "Ouvrir une citation affiche la source à côté de la réponse, afin que vous puissiez la vérifier vous-même. Nous n’avons pas mesuré la fiabilité avec laquelle il retrouve des passages dans de grands ensembles de documents."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,8 +645,8 @@
       "t": "Qu’est-ce qui traverse depuis ChatGPT ?"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "d8ed59171280",
-      "t": "**Nos discussions d’exemple ChatGPT ont conservé leurs titres, les libellés des interlocuteurs et l’ordre des messages.**"
+      "h": "13c85d0c50a0",
+      "t": "**Les discussions d’exemple que nous avons créées au format de fichier de ChatGPT ont conservé leurs titres, les libellés des interlocuteurs et l’ordre des messages.**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
       "h": "701b611f49fc",

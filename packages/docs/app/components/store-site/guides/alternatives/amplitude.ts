@@ -273,7 +273,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Import, up to a year at a time" },
             { status: "missing", text: "Make them again" },
-            "PostHog can import past events on a paid plan, though the import itself is free. **Check visitor OS version data after an import**, because self-hosted imports can stamp the importer’s own OS version onto every event. **Cohorts have to be made again too.**",
+            "PostHog can import past events on a paid plan, though the import itself is free. **Check visitor OS version data after an import.** Every event we imported into self-hosted PostHog ended up with the importer’s own OS version. **Cohorts have to be made again too.**",
           ],
         },
         {

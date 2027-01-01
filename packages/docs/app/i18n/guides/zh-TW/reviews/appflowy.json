@@ -89,8 +89,8 @@
       "t": "**重要工作需要另外備份。** 2026 年 6 月，有位 Linux 使用者表示 AppFlowy 更新後「完全壞掉」，重新安裝也無法修復。請匯出任何無法重新建立的頁面。"
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**長頁面可能根本無法匯入。**AppFlowy 可能會拒絕較大的 Markdown 檔案並顯示「This request isn’t valid.」。若匯入失敗，請將長檔案拆分為較小的檔案。"
+      "h": "5d1fecf915ff",
+      "t": "**長頁面可能根本無法匯入。**AppFlowy 拒絕了我們那份略大於 1 MB 的 Markdown 檔案，並顯示「This request isn’t valid.」。若匯入失敗，請將長檔案拆分為較小的檔案。"
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "可以將 Notion 頁面搬到 AppFlowy 嗎？"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**若要取得本地副本，請從 Notion 匯出 Markdown 和 CSV**，解壓縮下載的檔案，再分別匯入頁面和表格。即使再次匯出表格，提前一天的日期錯誤仍會存在。"
+      "h": "c12eddc4d35a",
+      "t": "**若要取得本地副本，請從 Notion 匯出 Markdown 和 CSV**，解壓縮下載的檔案，再分別匯入頁面和表格。我們只測試過 ZIP 匯出，尚未嘗試整個工作區的雲端匯入。即使再次匯出表格，提前一天的日期錯誤仍會存在。"
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "匯入筆記時，AppFlowy 會保留我的日期和圖片嗎？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "在美國太平洋時間下，**匯入的 CSV 日期可能會提前一天。**再次匯出表格後，錯誤的日期仍會被保留。\n\n儲存在 Markdown 頁面旁的本地圖片可能會停留在「Loading image…」，直到您為每張圖片提供完整檔案路徑。"
+      "h": "d9a7446755a4",
+      "t": "在美國太平洋時間下，**匯入的 CSV 日期可能會提前一天。**在我們的匯入測試中，3 月 4 日變成了 3 月 3 日，再次匯出表格後錯誤的日期仍會被保留。\n\n儲存在 Markdown 頁面旁的本地圖片可能會停留在「Loading image…」，直到您為每張圖片提供完整檔案路徑。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "把頁面搬回 Notion 時，哪些內容會改變？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**頁面回傳到 Notion 時能保留文字編輯，但沒有一頁保留格式。**將 AppFlowy 的 Markdown ZIP 匯入 Notion 可能會把子標題、引言與表格轉成帶有可見記號的純文字。\n\n若要一份可讀的複本，請將頁面存為 PDF 或 HTML，將表格存為 PDF 或 CSV。Markdown 匯出會將圖片放在配套資料夾中。Export Markdown mod 會將工作區存為巢狀資料夾，但會略過附件、聊天記錄與資料庫。"
+      "h": "3aa8c259f67c",
+      "t": "**我們的頁面回傳到 Notion 時保留了文字編輯，但沒有一頁保留格式。**將 AppFlowy 的 Markdown ZIP 匯入 Notion 可能會把子標題、引言與表格轉成帶有可見記號的純文字。\n\n若要一份可讀的複本，請將頁面存為 PDF 或 HTML，將表格存為 PDF 或 CSV。Markdown 匯出會將圖片放在配套資料夾中。Export Markdown mod 會將工作區存為巢狀資料夾，但會略過附件、聊天記錄與資料庫。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

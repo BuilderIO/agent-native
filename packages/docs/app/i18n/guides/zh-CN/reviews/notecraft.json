@@ -49,8 +49,8 @@
       "t": "**如果您主要用来打字，并希望使用本地文件，可以试试 NoteCraft 自带的桌面应用。**我们无法在 Agent-Native 中从 NoteCraft 导出笔记本，因此请保留 OneNote 原文件。\n\nNoteCraft 会跳过受密码保护的分区和页面日期，而且我们没有找到将可编辑笔记本发送回去的方法。\n\n**如果您会在幻灯片上做批注或与他人共同编辑，请继续使用 OneNote。**下划线偏移两行就可能改变笔记的含义。"
     },
     "rev:notecraft:feedback": {
-      "h": "a1dc7426aad0",
-      "t": "NoteCraft 的功能评级为 C。在 Agent-Native 中，Send Page 无法导出笔记本，而且该应用没有录音和分区锁定功能。\n\n我们不把错误报告计入用户反馈数量，因为人们通常会在出现故障时提交报告。"
+      "h": "8f336d9b5598",
+      "t": "NoteCraft 的功能评级为 C。在 Agent-Native 中，Send Page 无法导出我们的笔记本，而且该应用没有录音和分区锁定功能。\n\n我们不把错误报告计入用户反馈数量，因为人们通常会在出现故障时提交报告。"
     },
     "rev:notecraft:desc": {
       "h": "712aa68185f2",
@@ -293,8 +293,8 @@
       "t": "OneNote 网页版导出需要使用个人 OneDrive 笔记本。NoteCraft 自家的桌面应用会将页面保存在文件夹中，但在 Agent-Native 中，“发送页面”无法导出笔记本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "55c70b18ba07",
-      "t": "在 Mac 上选择“Ink to Text”会导致 Agent-Native 中的 NoteCraft 崩溃。已保存的笔迹保留了下来，但没有转换成文字。"
+      "h": "43ed59b774f0",
+      "t": "在 Mac 上每次尝试选择“Ink to Text”都会导致 Agent-Native 中的 NoteCraft 崩溃。已保存的笔迹保留了下来，但没有转换成文字。"
     },
     "rev:notecraft:note:search-pictures": {
       "h": "6aec8f68026a",

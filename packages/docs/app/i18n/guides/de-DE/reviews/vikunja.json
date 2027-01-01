@@ -361,8 +361,8 @@
       "t": "Im Gratis-Tarif von Todoist können Sie drei speichern."
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist akzeptiert CSV-Dateien und Microsoft-To-Do-Listen. Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. CSV-Importe aus Todoist können Fälligkeitstermine verlieren und Prioritäten umkehren."
+      "h": "c80234daaf7b",
+      "t": "Todoist akzeptiert CSV-Dateien und Microsoft-To-Do-Listen. Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. In unserem CSV-Import aus Todoist kam kein Fälligkeitstermin richtig an, und die Prioritäten wurden umgekehrt."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

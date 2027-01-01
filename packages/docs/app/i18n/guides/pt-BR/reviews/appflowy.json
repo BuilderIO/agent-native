@@ -89,8 +89,8 @@
       "t": "**Você precisa de uma segunda cópia do trabalho importante.** Em junho de 2026, um usuário de Linux disse que o AppFlowy “parou completamente de funcionar” depois de uma atualização, e reinstalá-lo não resolveu. Exporte qualquer página que você não conseguiria substituir."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "b3b1f5937db6",
-      "t": "**Páginas longas podem nem importar.** O AppFlowy pode rejeitar um arquivo Markdown grande com “This request isn’t valid.” Divida arquivos longos em arquivos menores se uma importação falhar."
+      "h": "5d1fecf915ff",
+      "t": "**Páginas longas podem nem importar.** O AppFlowy rejeitou nosso arquivo Markdown com pouco mais de 1 MB exibindo “This request isn’t valid.” Divida arquivos longos em arquivos menores se uma importação falhar."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -137,8 +137,8 @@
       "t": "Você pode importar suas páginas do Notion para o AppFlowy?"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**Para uma cópia local, exporte Markdown e CSV do Notion**, descompacte o download e importe as páginas e tabelas separadamente. Datas que recuaram um dia continuaram recuadas mesmo após exportar a tabela novamente."
+      "h": "c12eddc4d35a",
+      "t": "**Para uma cópia local, exporte Markdown e CSV do Notion**, descompacte o download e importe as páginas e tabelas separadamente. Testamos apenas a exportação em ZIP e ainda não testamos a importação na nuvem de um espaço de trabalho inteiro. Datas que recuaram um dia continuaram recuadas mesmo após exportar a tabela novamente."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -201,8 +201,8 @@
       "t": "O AppFlowy vai manter minhas datas e imagens quando eu importar notas?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2977a690b1b3",
-      "t": "No horário US Pacific, **datas de CSV importadas podem recuar um dia.** Exportar a tabela de novo mantém as datas erradas.\n\nImagens locais salvas ao lado de uma página Markdown podem travar em “Loading image…” até você informar o caminho completo de cada imagem."
+      "h": "d9a7446755a4",
+      "t": "No horário US Pacific, **datas de CSV importadas podem recuar um dia.** Na nossa importação, 4 de março virou 3 de março, e exportar a tabela de novo manteve as datas erradas.\n\nImagens locais salvas ao lado de uma página Markdown podem travar em “Loading image…” até você informar o caminho completo de cada imagem."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "O que muda quando eu levo as páginas de volta para o Notion?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "acf75e922ad9",
-      "t": "**As páginas mantêm suas edições de texto ao voltar para o Notion, mas nenhuma manteve a formatação.** Importar o ZIP Markdown do AppFlowy no Notion pode transformar subtítulos, citações e tabelas em texto simples com marcas visíveis.\n\nPara uma cópia para leitura, salve uma página como PDF ou HTML e uma tabela como PDF ou CSV. Exportações Markdown colocam as imagens em uma pasta companheira. O mod Export Markdown salva um workspace como pastas aninhadas, mas pula anexos, conversas e bancos de dados."
+      "h": "3aa8c259f67c",
+      "t": "**Nossas páginas mantiveram suas edições de texto ao voltar para o Notion, mas nenhuma manteve a formatação.** Importar o ZIP Markdown do AppFlowy no Notion pode transformar subtítulos, citações e tabelas em texto simples com marcas visíveis.\n\nPara uma cópia para leitura, salve uma página como PDF ou HTML e uma tabela como PDF ou CSV. Exportações Markdown colocam as imagens em uma pasta companheira. O mod Export Markdown salva um workspace como pastas aninhadas, mas pula anexos, conversas e bancos de dados."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

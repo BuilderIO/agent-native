@@ -145,8 +145,8 @@
       "t": "需要了解的情况"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "9ccdea8e90ed",
-      "t": "文本可干净导入"
+      "h": "c9791640de5d",
+      "t": "文本完整导入"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
       "h": "4fa9961b87df",
@@ -549,8 +549,8 @@
       "t": "Hacker News，2025"
     },
     "rev:open-webui:note:web-search": {
-      "h": "cc629f42bc8b",
-      "t": "Open WebUI 管理员需要启用网页搜索；其中一种搜索选项无需密钥。ChatGPT 默认会搜索网页。"
+      "h": "22782b65d2c6",
+      "t": "Open WebUI 管理员需要开启网页搜索。其中一种搜索选项无需密钥。ChatGPT 默认会搜索网页。"
     },
     "rev:open-webui:note:ask-about-picture": {
       "h": "9ca5754a73a4",
@@ -569,8 +569,8 @@
       "t": "在 ChatGPT 中，通话时使用实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享给视觉模型。"
     },
     "rev:open-webui:note:phone": {
-      "h": "7dfab90dd2bd",
-      "t": "ChatGPT 提供 iPhone 和 Android 应用。Get 安装的 Open WebUI 版本仅在你的电脑上打开。手机浏览器可以连接到你运行的独立服务器。"
+      "h": "a449c324733f",
+      "t": "ChatGPT 提供 iPhone 和 Android 应用。你在此处安装的 Open WebUI 版本仅在你的电脑上打开。手机浏览器可以连接到你单独运行的服务器。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -629,8 +629,8 @@
       "t": "Hacker News，2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "5546102365b8",
-      "t": "打开引用会在回答旁边高亮显示来源段落，便于你直接核对。我们尚未测量它在大量文档集中查找段落的可靠性。"
+      "h": "26a06afa397a",
+      "t": "打开引用会在回答旁边显示来源，方便你自行核对。我们尚未测量它在大型文档集中查找段落的可靠性。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,8 +645,8 @@
       "t": "从 ChatGPT 能带过来哪些内容？"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "d8ed59171280",
-      "t": "**我们的示例 ChatGPT 对话保留了标题、发言人标签和消息顺序。**"
+      "h": "13c85d0c50a0",
+      "t": "**我们按 ChatGPT 文件格式制作的示例对话保留了标题、发言人标签和消息顺序。**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
       "h": "701b611f49fc",

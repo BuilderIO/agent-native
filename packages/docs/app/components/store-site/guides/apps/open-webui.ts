@@ -50,7 +50,7 @@ export const openWebui: AppGuide = {
     "ChatGPT includes web search and image generation. In Open WebUI, you set up both yourself. **The version you install here leaves out document search.**",
   notes: {
     "web-search":
-      "An Open WebUI administrator has to turn web search on; one search option needs no key. ChatGPT searches the web by default.",
+      "An Open WebUI administrator has to turn web search on. One search option needs no key. ChatGPT searches the web by default.",
     "ask-about-picture": "Open WebUI needs a model that can see pictures.",
     "ask-documents":
       "ChatGPT keeps reference files in a project, while full Open WebUI keeps them in a knowledge base. The Agent-Native edition leaves document search out.",
@@ -59,7 +59,7 @@ export const openWebui: AppGuide = {
     voice:
       "In ChatGPT, live video while you talk needs Plus. Open WebUI can share your camera as still pictures with a vision model.",
     phone:
-      "ChatGPT has iPhone and Android apps. The Open WebUI version that Get installs only opens on your computer. A phone browser can connect to a separate server you run.",
+      "ChatGPT has iPhone and Android apps. The version of Open WebUI you install here only opens on your computer. A phone browser can connect to a separate server you run.",
     "group-chats":
       "ChatGPT calls them projects. Open WebUI calls them folders.",
     memory: "Both let you review and delete what they remember across chats.",
@@ -168,7 +168,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Our sample ChatGPT chats kept their titles, speaker labels and message order.**",
+            "**The sample chats we built in ChatGPT’s file format kept their titles, speaker labels and message order.**",
           ],
         },
         {
@@ -265,7 +265,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Opening a citation highlights the source passage beside the answer, so you can verify it directly. We haven’t measured how reliably it finds passages across large document sets.",
+            "Opening a citation shows the source beside the answer, so you can check it yourself. We haven’t measured how reliably it finds passages across large document sets.",
           ],
         },
         {
@@ -362,7 +362,7 @@ export const openWebui: AppGuide = {
         {
           app: "Personal ChatGPT history",
           cells: [
-            { status: "verified", text: "Text imports cleanly" },
+            { status: "verified", text: "Text came through" },
             "Imports titles and messages from conversations.json. Attachments aren’t included.",
           ],
         },

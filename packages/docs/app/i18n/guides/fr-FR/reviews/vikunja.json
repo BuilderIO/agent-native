@@ -361,8 +361,8 @@
       "t": "L’offre gratuite de Todoist enregistre trois éléments."
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist accepte les fichiers CSV et les listes Microsoft To Do. Sur un serveur auto-hébergé, l’importateur Todoist de Vikunja est désactivé par défaut. L’administrateur du serveur doit l’enregistrer auprès de Todoist et l’activer. Les importations CSV depuis Todoist peuvent perdre des échéances et inverser les priorités."
+      "h": "c80234daaf7b",
+      "t": "Todoist accepte les fichiers CSV et les listes Microsoft To Do. Sur un serveur auto-hébergé, l’importateur Todoist de Vikunja est désactivé par défaut. L’administrateur du serveur doit l’enregistrer auprès de Todoist et l’activer. Lors de notre import CSV depuis Todoist, aucune échéance n’est arrivée correctement et les priorités ont été inversées."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

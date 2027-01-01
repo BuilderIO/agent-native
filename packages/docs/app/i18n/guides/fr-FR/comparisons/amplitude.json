@@ -369,8 +369,8 @@
       "t": "Refaites-les"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "6b3a22cd0b75",
-      "t": "PostHog peut importer des événements passés sur un forfait payant, bien que l’importation elle-même soit gratuite. **Vérifiez les données de version du système d’exploitation du visiteur après un import**, car les importations auto-hébergées peuvent attribuer la version du système de l’importateur à chaque événement. **Les cohortes doivent également être recréées.**"
+      "h": "66ba8fe62a06",
+      "t": "PostHog peut importer des événements passés sur un forfait payant, bien que l’importation elle-même soit gratuite. **Vérifiez les données de version du système d’exploitation du visiteur après un import.** Chaque événement que nous avons importé dans PostHog auto-hébergé s’est retrouvé avec la version du système d’exploitation de l’importateur. **Les cohortes doivent également être recréées.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

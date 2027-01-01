@@ -361,8 +361,8 @@
       "t": "Todoist 免费版可保存 3 个。"
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。从 Todoist 导入 CSV 时可能会丢失截止日期并颠倒优先级。"
+      "h": "c80234daaf7b",
+      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。在我们从 Todoist 导入 CSV 时，没有一个截止日期正确导入，且优先级被颠倒了。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

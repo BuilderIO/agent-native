@@ -361,8 +361,8 @@
       "t": "El plan gratuito de Todoist guarda tres."
     },
     "rev:vikunja:note:import": {
-      "h": "5a7474954705",
-      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. Las importaciones CSV desde Todoist pueden perder fechas de vencimiento e invertir prioridades."
+      "h": "c80234daaf7b",
+      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. En nuestra importación CSV desde Todoist, ninguna fecha de vencimiento llegó bien y las prioridades se invirtieron."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
