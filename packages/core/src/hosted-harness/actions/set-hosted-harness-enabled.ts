@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { HOSTED_HARNESS_ORG_SETTING_KEY } from "../../agent/harness/hosted.js";
 import { getOrgRoleForEmail } from "../../mcp/actions/service-token-access.js";
 import { canManageOrg } from "../../org/permissions.js";
@@ -19,14 +19,18 @@ export default defineAction({
   run: async (args, context) => {
     const email = context?.userEmail?.trim().toLowerCase();
     const orgId = context?.orgId?.trim();
-    if (!email) throw new Error("Sign in to manage hosted harnesses.");
-    if (!orgId) throw new Error("Select an organization to manage harnesses.");
+    if (!email) {
+      fail("Sign in to manage hosted harnesses.", { statusCode: 401 });
+    }
+    if (!orgId) {
+      fail("Select an organization to manage harnesses.", { statusCode: 400 });
+    }
 
     const role = await getOrgRoleForEmail(orgId, email);
     if (!canManageOrg(role)) {
-      throw new Error(
-        "Only organization owners and admins can manage hosted harnesses.",
-      );
+      fail("Only organization owners and admins can manage hosted harnesses.", {
+        statusCode: 403,
+      });
     }
 
     await putOrgSetting(orgId, HOSTED_HARNESS_ORG_SETTING_KEY, {
