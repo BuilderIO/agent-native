@@ -799,6 +799,15 @@ const deDE = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Formenbibliotheken für Flussdiagramme und Netzwerke",
+          "1": "Verbinder, die den Formen beim Verschieben folgen",
+          "2": "Mehrere Seiten in einem Diagramm",
+          "3": "Import aus Visio (.vsdx)",
+          "4": "Export als PNG, SVG und PDF",
+        },
+      },
       handy: {
         overview:
           "Drücken Sie ein Tastenkürzel, sprechen Sie, und Handy fügt Ihre Worte dort ein, wo Sie gerade schreiben. Das Sprachmodell läuft auf Ihrem Computer.\n\nÜber „Get“ installieren Sie Handy auf Macs mit Apple Chip. Handy fragt nach Zugriff auf Mikrofon und Bedienungshilfen und lädt vor dem ersten Diktat das gewählte Sprachmodell herunter.\n\nSprachbausteine und gesprochene Formatierung arbeiten mit einer Kopie von Text, den Sie aus dem Verlauf von Handy einfügen. Sprachbausteine ersetzen eine gespeicherte Wendung. Die Formatierung macht aus „new line“ und „new paragraph“ Umbrüche. Beides ändert nicht, was Handy während des Diktierens schreibt.",

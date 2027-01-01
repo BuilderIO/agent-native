@@ -740,6 +740,15 @@ const messages = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "流程圖與網路圖的圖形庫",
+          "1": "連接線會隨圖形移動",
+          "2": "一張圖表可包含多個頁面",
+          "3": "從 Visio（.vsdx）匯入",
+          "4": "匯出為 PNG、SVG 和 PDF",
+        },
+      },
       handy: {
         overview:
           "按下快速鍵開口說話，Handy 會把文字貼到你正在輸入的位置。語音模型在你的電腦上執行。\n\n點按「Get」即可在配備 Apple 晶片的 Mac 上安裝 Handy。Handy 會要求麥克風和輔助使用權限，並在第一次聽寫前下載你選擇的語音模型。\n\n語音片段和口述格式處理的是你從 Handy 歷史記錄貼上的文字副本。片段會展開儲存的詞句。格式功能把「new line」和「new paragraph」變成換行。兩者都不會改變聽寫時 Handy 輸入的內容。",
