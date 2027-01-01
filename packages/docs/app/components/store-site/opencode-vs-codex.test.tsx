@@ -103,7 +103,10 @@ it("leads with desktop clips, switches between Desktop and Terminal, and hides b
 
   // Concise plans in #prices, verified links, shared feedback & customization
   expect(text).toContain("ChatGPT Plus ($20 a month) and Pro");
+  expect(text).toContain("Codex also takes ChatGPT Business");
+  expect(text).toContain("you can buy credits when you hit a limit");
   expect(text).toContain("Shift+Tab");
+  expect(text).toContain("Commit anything you can’t lose");
   expect(text).not.toContain("We haven’t counted what people say about Codex");
   expect(text).not.toContain("We haven’t checked Codex’s recent changes");
 
