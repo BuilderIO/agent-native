@@ -665,8 +665,8 @@
       "t": "Linux での GIMP と PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**Linuxでは3つの作業すべてでGIMPがPhotoCraftより速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
+      "h": "881350688c5a",
+      "t": "**Linuxでは、GIMPの方がPhotoCraftより速いです。** 大きなレイヤー付きファイルを保存するときに、一番違いを感じます。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "土星のポスターの上にある分割プレビューで「色相と彩度」ダイアログを開いたGIMP。左側は紫色への色相シフト、右側は元の色を示し、レイヤーパネルでは土星レイヤーが選択されている"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**ファイルを開く時間とサイズ変更は Photoshop が最も早く終わりました。** 書き出しは Compositor と Photoshop がほぼ同じ時間でした。"
+      "h": "00b9c85c9893",
+      "t": "**最近のMacでは、Photoshopに一番近いのはCompositorです。** 大きなファイルの書き出しも同じくらい速いです。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

@@ -458,9 +458,9 @@ it("shows a study’s clip as a still with its credit", () => {
   expect(html.match(/<video/g)).toHaveLength(1);
   // The clip downloads only once it scrolls into view.
   expect(html).not.toContain(clip.src);
-  const comparison = html.indexOf("hue-band-photoshop.png");
-  expect(comparison).toBeGreaterThan(html.indexOf("<video"));
-  expect(decodeHtml(html)).toContain("orange snapdragons");
+  // oracle-change: The outdated green band pictures are gone, so the clip stands alone.
+  expect(html).not.toContain("hue-band-photoshop.png");
+  expect(decodeHtml(html)).toContain("check the final image in Photoshop");
   const credit = "https://www.loc.gov/item/2011634320/";
   for (const page of [decodeHtml(html), studyMarkdown(study)])
     expect(page).toContain(credit);

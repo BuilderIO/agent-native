@@ -5261,7 +5261,7 @@ const enUS = {
     gradeLabel:
       "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
     soloGrade:
-      "These {{total}} small sample files don’t count toward a grade. In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
+      "These {{total}} small sample files don’t count toward a grade. Hue and saturation changes can still look different in Photoshop.",
     soloHandoff:
       "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
     handoff: "How the two Mac apps compare",
@@ -5310,7 +5310,7 @@ const enUS = {
     switchOr: "{{a}} or {{b}}",
     switchBring: "What you bring",
     switchLead:
-      "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
+      "**Check shadows, texture and shine first.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
     switchRowTemplates: "Photoshop templates",
     switchLookedRight: "{{passed}} of {{total}} looked right",
     switchRowLayer: "Moving or hiding one layer in them",
@@ -5320,10 +5320,10 @@ const enUS = {
     switchOpenedSmall: "Opened our small test file",
     switchDidntOpen: "Didn’t open",
     switchNoteWebSamples:
-      "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
+      "**Most colors match or come close.** A few of our small sample files looked clearly different, so check any color you can’t afford to get wrong. ",
     switchNoteResultsLink: "Results",
     switchNoteBackInPs:
-      "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
+      "**A file can look different in PhotoCraft and still look right back in Photoshop.** Check your own edits there before you send a file back. ",
     switchNoteBackInPsLink: "Files back in Photoshop",
     photoshopVerdict:
       "**Choose PhotoCraft for familiar layers and shortcuts.** You can send a layered PSD back for revisions, but check it in Photoshop first.\n\nChoose Compositor for quick edits on a Mac if you prefer a simpler workspace and usually deliver a finished image. Pick GIMP for filters and scripting.\n\nKeep Photoshop when a client needs every part of a PSD to stay editable or your team depends on plug-ins, actions or reusable Smart Object mockups.",

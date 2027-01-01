@@ -5369,7 +5369,7 @@ const esES = {
     gradeLabel:
       "PhotoCraft superó 17 de los 22 archivos aptos para la comparación. Compositor superó nueve. Cinco de esos nueve volvieron menos editables: se perdió un ajuste de color, o los Smart Objects, formas o capas de relleno pasaron a ser píxeles simples. Estos {{total}} archivos de muestra pequeños no cuentan para la nota.",
     soloGrade:
-      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. En nuestra prueba original, un ajuste de Tono/Saturación volvió grises las zonas verdes. El verde volvió en Agent-Native Desktop 0.2.2541, aunque los colores de la izquierda seguían difiriendo.",
+      "Estos {{total}} archivos de muestra pequeños no cuentan para una nota. Los cambios de tono y saturación aún pueden verse distintos en Photoshop.",
     soloHandoff:
       "Los 26 archivos PSD de PhotoCraft se volvieron a abrir en Photoshop con sus capas. El único cambio fue una capa vacía, así que estos resultados no cubren cambios en máscaras, texto o filtros.",
     handoff: "Cómo se comparan las dos apps para Mac",
@@ -5419,7 +5419,7 @@ const esES = {
     switchOr: "{{a}} o {{b}}",
     switchBring: "Lo que traes",
     switchLead:
-      "**Algunos diseños PSD pierden textura, brillo o sombreado en otro editor.** Ni PhotoCraft ni Compositor reproducen todos los efectos de Photoshop.",
+      "**Comprueba primero las sombras, la textura y el brillo.** Ni PhotoCraft ni Compositor reproduce todos los efectos de Photoshop.",
     switchRowTemplates: "Plantillas de Photoshop",
     switchLookedRight: "{{passed}} de {{total}} se veían bien",
     switchRowLayer: "Mover u ocultar una capa en ellas",
@@ -5429,10 +5429,10 @@ const esES = {
     switchOpenedSmall: "Abrió nuestro archivo de prueba pequeño",
     switchDidntOpen: "No se abrió",
     switchNoteWebSamples:
-      "**En la edición web de PhotoCraft (0.24.6), 12 de 22 muestras pequeñas de PSD coincidieron exactamente con los colores de Photoshop.** Cinco más estuvieron dentro de ocho niveles por canal de color (17 de 22 dentro de ese margen), excluyendo tres archivos de 32-bit y uno con un recorte distinto; estas muestras son independientes de las plantillas. ",
+      "**La mayoría de los colores coinciden o se acercan.** Algunos de nuestros archivos de muestra pequeños se veían claramente distintos, así que comprueba cualquier color en el que no puedas permitirte fallar. ",
     switchNoteResultsLink: "Resultados",
     switchNoteBackInPs:
-      "**Un archivo puede verse distinto en PhotoCraft y aun así verse bien de vuelta en Photoshop.** Las 23 muestras de ocho bits coincidieron exactamente con los originales de vuelta en Photoshop. Solo añadimos una capa vacía en la edición web. Los 26 archivos se volvieron a abrir con esa capa y con las mismas dimensiones, profundidad de color y tipos de capa. ",
+      "**Un archivo puede verse distinto en PhotoCraft y aun así verse bien de vuelta en Photoshop.** Comprueba allí tus propios cambios antes de devolver un archivo. ",
     switchNoteBackInPsLink: "Archivos de vuelta en Photoshop",
     photoshopVerdict:
       "**Elige PhotoCraft si buscas capas y atajos familiares.** Puedes devolver un PSD con capas para revisiones, pero revísalo primero en Photoshop.\n\nElige Compositor para ediciones rápidas en Mac si prefieres un espacio de trabajo más sencillo y sueles entregar una imagen terminada. Elige GIMP para filtros y scripts.\n\nQuédate con Photoshop cuando un cliente necesite que cada parte de un PSD siga siendo editable o tu equipo dependa de complementos, acciones o maquetas reutilizables con Smart Objects.",

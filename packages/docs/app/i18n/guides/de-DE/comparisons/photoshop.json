@@ -665,8 +665,8 @@
       "t": "GIMP und PhotoCraft unter Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP war unter Linux bei allen drei Aufgaben schneller als PhotoCraft.** Die größte Ersparnis kam beim Schreiben einer PSD mit Ebenen, was ungefähr halb so lange dauerte wie in PhotoCraft.\n\nBeide bewahrten das Bild in PNG und PSD. Die Ebenen waren einfache Bilder, sodass wir nicht sagen können, ob Text oder Effekte bearbeitbar blieben."
+      "h": "881350688c5a",
+      "t": "**Auf Linux ist GIMP schneller als PhotoCraft.** Am deutlichsten merken Sie das, wenn Sie eine große Datei mit Ebenen speichern."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop öffnete die Datei und verkleinerte sie am schnellsten.** Compositor und Photoshop exportierten sie etwa gleich schnell."
+      "h": "00b9c85c9893",
+      "t": "**Auf einem neueren Mac kommt Compositor Photoshop am nächsten.** Eine große Datei exportiert es genauso schnell."
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

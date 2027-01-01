@@ -665,8 +665,8 @@
       "t": "Linux에서 GIMP와 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**Linux에서는 세 작업 모두 GIMP가 PhotoCraft보다 더 빨랐습니다.** 가장 큰 절감은 레이어가 있는 PSD를 쓸 때였으며 PhotoCraft보다 대략 절반이 걸렸습니다.\n\n양쪽 모두 PNG와 PSD에서 이미지를 보존했습니다. 레이어가 단순 이미지였으므로 텍스트나 효과가 편집 가능하게 유지되는지는 알 수 없습니다."
+      "h": "881350688c5a",
+      "t": "**Linux에서는 GIMP가 PhotoCraft보다 빠릅니다.** 큰 레이어 파일은 저장할 때 그 차이가 가장 크게 느껴집니다."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "Saturn 포스터 위에 Hue-Saturation 대화상자를 분할 미리보기로 열어 둔 GIMP 화면으로, 왼쪽에는 보라색으로 바뀐 색조가, 오른쪽에는 원본 색상이 보이고 Layers 패널에서는 Saturn 레이어가 선택되어 있습니다"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**파일을 열고 크기를 조정하는 작업은 Photoshop이 가장 먼저 끝냈습니다.** 내보내기는 Compositor와 Photoshop이 비슷한 시간이 걸렸습니다."
+      "h": "00b9c85c9893",
+      "t": "**최근 Mac에서는 Compositor가 Photoshop에 가장 가깝습니다.** 큰 파일 내보내기도 그만큼 빠릅니다."
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

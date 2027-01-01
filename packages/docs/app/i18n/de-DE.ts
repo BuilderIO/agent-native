@@ -5375,7 +5375,7 @@ const deDE = {
     gradeLabel:
       "PhotoCraft hat 17 der 22 für den Vergleich geeigneten Dateien bestanden. Compositor bestand neun. Fünf dieser neun kamen schlechter bearbeitbar zurück: Eine Farbkorrektur ging verloren, oder Smart Objects, Formen oder Füllebenen wurden zu einfachen Pixeln. Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein.",
     soloGrade:
-      "Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein. In unserem ursprünglichen Test färbte eine Farbton/Sättigung-Korrektur grüne Bereiche grau. In Agent-Native Desktop 0.2.2541 kehrte das Grün zurück, die Farben links wichen jedoch weiterhin ab.",
+      "Diese {{total}} kleinen Beispieldateien zählen nicht für eine Bewertung. Änderungen von Farbton und Sättigung können in Photoshop trotzdem unterschiedlich aussehen.",
     soloHandoff:
       "Alle 26 PhotoCraft-PSDs ließen sich in Photoshop mit ihren Ebenen wieder öffnen. Die einzige Änderung war eine leere Ebene, daher decken diese Ergebnisse keine Änderungen an Masken, Text oder Filtern ab.",
     handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
@@ -5425,7 +5425,7 @@ const deDE = {
     switchOr: "{{a}} oder {{b}}",
     switchBring: "Was Sie mitbringen",
     switchLead:
-      "**Manche PSD-Designs verlieren in einem anderen Editor Textur, Glanz oder Schattierung.** Weder PhotoCraft noch Compositor bildet jeden Photoshop-Effekt identisch ab.",
+      "**Prüfen Sie zuerst Schatten, Textur und Glanz.** Weder PhotoCraft noch Compositor bildet jeden Photoshop-Effekt nach.",
     switchRowTemplates: "Photoshop-Vorlagen",
     switchLookedRight: "{{passed}} von {{total}} sahen richtig aus",
     switchRowLayer: "Eine Ebene darin verschieben oder ausblenden",
@@ -5435,10 +5435,10 @@ const deDE = {
     switchOpenedSmall: "Unsere kleine Testdatei geöffnet",
     switchDidntOpen: "Ließ sich nicht öffnen",
     switchNoteWebSamples:
-      "**In der Webversion von PhotoCraft (0.24.6) stimmten 12 von 22 kleinen PSD-Beispieldateien exakt mit den Photoshop-Farben überein.** Fünf weitere lagen innerhalb von acht Stufen pro Farbkanal (17 von 22 innerhalb dieses Bereichs), ohne drei 32-bit-Dateien und eine Datei mit anderem Zuschnitt; diese Beispiele sind von den Vorlagen getrennt. ",
+      "**Die meisten Farben stimmen überein oder kommen nahe heran.** Einige unserer kleinen Beispieldateien sahen deutlich anders aus, prüfen Sie also jede Farbe, bei der Sie sich keinen Fehler leisten können. ",
     switchNoteResultsLink: "Ergebnisse",
     switchNoteBackInPs:
-      "**Eine Datei kann in PhotoCraft anders aussehen und zurück in Photoshop trotzdem richtig wirken.** Alle 23 Acht-Bit-Beispieldateien stimmten zurück in Photoshop exakt mit den Originalen überein. In der Webversion haben wir nur eine leere Ebene hinzugefügt. Alle 26 Dateien ließen sich mit dieser Ebene sowie denselben Abmessungen, Farbtiefen und Ebenentypen wieder öffnen. ",
+      "**Eine Datei kann in PhotoCraft anders aussehen und in Photoshop trotzdem wieder richtig wirken.** Prüfen Sie Ihre eigenen Änderungen dort, bevor Sie eine Datei zurücksenden. ",
     switchNoteBackInPsLink: "Dateien zurück in Photoshop",
     photoshopVerdict:
       "**Wählen Sie PhotoCraft für vertraute Ebenen und Tastenkürzel.** Sie können eine PSD-Datei mit Ebenen für Korrekturen zurücksenden, sollten sie aber zuerst in Photoshop prüfen.\n\nWählen Sie Compositor für schnelle Bearbeitungen auf dem Mac, wenn Sie eine einfachere Oberfläche bevorzugen und meist ein fertiges Bild abliefern. Wählen Sie GIMP für Filter und Skripting.\n\nBleiben Sie bei Photoshop, wenn ein Kunde jeden Teil einer PSD-Datei weiterbearbeiten muss oder Ihr Team auf Plug-ins, Aktionen oder wiederverwendbare Smart-Object-Mockups angewiesen ist.",

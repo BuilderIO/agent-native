@@ -29,12 +29,12 @@
       "t": "**Os atalhos de pincel e movimentação são iguais aos do Photoshop, e cada camada fica ao lado da sua máscara.** Você pode começar a editar sem reaprender o básico."
     },
     "rev:photocraft:result": {
-      "h": "329afeedf50e",
-      "t": "Na versão que você instala aqui, a máscara e a camada de ajuste Curves continuaram editáveis depois de salvar e reabrir o PSD."
+      "h": "1190042e44b7",
+      "t": "Você pode salvar, voltar depois e ainda ajustar uma máscara ou uma camada Curves."
     },
     "rev:photocraft:snag": {
-      "h": "2ed5f5300508",
-      "t": "**Reabra o projeto se uma máscara desativada ainda parecer ativa.** Isso resolveu o problema para nós no Mac, e a exportação ficou correta."
+      "h": "096c7770948f",
+      "t": "Se uma máscara que você desligou ainda parecer ativa, reabra o projeto."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -49,40 +49,40 @@
       "t": "**Um comando não suportado pode parar uma ação do Photoshop.** O PhotoCraft cobre o trabalho diário de cor com Curves, máscaras e modos de mesclagem, mas plug-ins do Photoshop não carregam."
     },
     "rev:photocraft:takeaway": {
-      "h": "e226c31f420f",
-      "t": "**O PhotoCraft funciona bem como segundo editor de PSD para projetos pessoais.** Ele está em alfa inicial, e usuários relatam travamentos durante a edição.\n\n**Mantenha o Photoshop para plug-ins, recortes limpos, Generative Fill ou Smart Objects deformados.** Nossa imagem substituta perdeu a deformação e saiu plana."
+      "h": "99a177dd3823",
+      "t": "**Se você só ajusta cores e compartilha fotos prontas, sim.** Você pega o jeito rápido, e testar antes de cancelar não custa nada. Trabalhe em uma cópia enquanto ele está em alfa.\n\n**Mantenha o Photoshop** se você faz muito retoque ou recorte, ou se os clientes esperam receber arquivos em camadas de volta. Você não quer descobrir o que seu cliente vê depois de já ter enviado. Os plug-ins e o Preenchimento Generativo dele também são bons motivos para ficar.\n\nE se você paga à Adobe pelo Lightroom, veja seu plano. Talvez você já tenha o Photoshop."
     },
     "rev:photocraft:activity": {
       "h": "8e5bdf03d487",
       "t": "**Ele não mostra quantos recursos novos foram lançados.**"
     },
     "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "t": "O PhotoCraft traz o layout, os atalhos e o fluxo de trabalho com PSD do Photoshop para um editor gratuito em alfa inicial, sem plug-ins do Photoshop, Preenchimento Generativo ou recortes limpos com um clique."
+      "h": "cfc55733ebcd",
+      "t": "O PhotoCraft é gratuito e parece muito com o Photoshop. Veja o que acontece com seus arquivos, cores e recortes antes de cancelar a assinatura."
     },
     "rev:photocraft:v.intro": {
-      "h": "4190e8de6d61",
-      "t": "O **PhotoCraft** é uma boa opção para edições pessoais de fotos. Mantenha o Photoshop se você depende de seus plug-ins ou precisa que o PSD de um cliente fique exatamente correto."
+      "h": "32e5e20f0121",
+      "t": "O PhotoCraft parece muito com o Photoshop e é gratuito. **Então você pode cancelar a assinatura?**"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "8d4d66e248dc",
-      "t": "**Um colega ainda pode editar texto simples no Photoshop.** Um título pode manter sua fonte e espaçamento mesmo se sua posição mudar."
+      "h": "64ddbbdcc38b",
+      "t": "**Ele parece familiar.** Os atalhos do pincel e de mover são os mesmos do Photoshop, e você tem camadas, máscaras e Curves."
     },
     "rev:photocraft:v.good[1]": {
-      "h": "6dadcd6877bc",
-      "t": "**PhotoCraft é gratuito e de código aberto, sem necessidade de conta.** Você pode trabalhar offline no Mac, Windows e Linux."
+      "h": "12abbb80c998",
+      "t": "**É gratuito, sem conta.** Você pode trabalhar offline no Mac, Windows e Linux."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "47cbbf4e6f8d",
-      "t": "**O tamanho e a dureza do pincel não fizeram efeito na versão que você instala aqui.** Uma curva rápida continuou parecendo suave. No app para Mac, um pincel pequeno e duro deixou cantos em curvas fechadas."
+      "h": "fffa9db247bd",
+      "t": "**O pincel é limitado.** Na versão que você instala aqui, mudar o tamanho ou a dureza dele pode não fazer efeito nenhum."
     },
     "rev:photocraft:v.bad[1]": {
-      "h": "ccb9eae94774",
-      "t": "**Usuários relatam travamentos durante a edição**, inclusive ao mesclar camadas. Alguns também relatam menus e ajustes lentos."
+      "h": "b1156bb5fb83",
+      "t": "**Usuários relatam travamentos.** O PhotoCraft ainda está em alfa, então trabalhe em uma cópia."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "88bfb781e9a4",
-      "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
+      "h": "0d5ed7d3f6fb",
+      "t": "**Recortes limpos exigem trabalho manual.** Remover qualquer coisa grande também."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -105,8 +105,8 @@
       "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
-      "h": "e26f07de66b7",
-      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG antes do PhotoCraft.** O salvamento do PSD em camadas ficou bem próximo entre os dois."
+      "h": "6980324aacf5",
+      "t": "**Arquivos grandes demoram mais.** O Photoshop é mais rápido para abrir, exportar e redimensionar. Alguns apps gratuitos também são."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -133,8 +133,8 @@
       "t": "Get instala a edição web distribuída pelo Agent-Native. Abrimos os modelos do Photoshop na edição web e os arquivos de amostra pequenos e pôsteres no app para Mac do PhotoCraft. Revelamos uma foto RAW na edição web e dez com a ferramenta de linha de comando do app para Mac. Abrimos huesaturation_rgb.psd no PhotoCraft 0.24.6, instalado via Get no Agent-Native Desktop 0.2.2425, e exportamos o arquivo sem alterar a visibilidade das camadas. Comparamos a mesma área com a imagem composta que o Photoshop salvou no PSD. A tabela de recursos tem links para nossos testes e para a documentação dos criadores."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "985d4ff51243",
-      "t": "Comparamos traços de pincel com o Photoshop usando o app para Mac do PhotoCraft. Também desenhamos uma curva rápida na edição web, onde os controles de tamanho e dureza não mudaram o traço. Usamos o app para Mac para recortes, remoção de objetos e trocas de Smart Object. Mantivemos as configurações padrão para recortes, remoção de objetos e trocas."
+      "h": "1f97b0a58159",
+      "t": "Comparamos traços de pincel com o Photoshop usando o app para Mac do PhotoCraft. Também desenhamos uma curva rápida na edição web, onde os controles de tamanho e dureza não mudaram o traço. Usamos o app para Mac para recortes, remoção de objetos e trocas de Smart Object. Mantivemos as configurações padrão para recortes, remoção de objetos e trocas. Na edição web, a Seleção de Objeto manteve o olho e o bico da coruja, mas perdeu as duas penas das orelhas e o corpo. "
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -185,44 +185,44 @@
       "t": "Imagem do Photoshop: o título é uma imagem neste arquivo, então, para mudar o texto, é preciso substituir as letras."
     },
     "rev:photocraft:compat.heading": {
-      "h": "4d391812085f",
-      "t": "Meu PSD vai ficar igual no PhotoCraft?"
+      "h": "0c2fd5aca122",
+      "t": "Meus arquivos do Photoshop vão ficar iguais?"
     },
     "rev:photocraft:compat.body": {
-      "h": "60f71ee7f492",
-      "t": "**Confira as texturas, as sombras e os realces antes de editar.** Alguns perderam profundidade no PhotoCraft, mas voltaram ao normal quando reabrimos o arquivo salvo no Photoshop.\n\n**Se for devolver o arquivo, confira também o texto.** Um título pode continuar editável e mesmo assim sair do lugar."
+      "h": "1b0d11a4f534",
+      "t": "**A maioria dos modelos do Photoshop que testamos parece certa.** Mas fique de olho nas sombras. Uma pode parecer fraca demais no PhotoCraft e voltar ao normal no Photoshop. Se você for devolver o arquivo, pode acabar “corrigindo” uma sombra que estava perfeita.\n\nPeça um PNG do design aprovado junto com o arquivo do Photoshop. Assim você sabe o que realmente precisa ser corrigido."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
       "t": "Veja os 26 resultados"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "1f60b98faff2",
-      "t": "Quão suaves são as curvas desenhadas com o mouse?"
+      "h": "bdb9484a82ee",
+      "t": "Posso retocar com ele?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "86a94df38b6a",
-      "t": "**No PhotoCraft para Mac, um pincel grande e macio nos deu curvas suaves.** Com um pincel pequeno e duro, loops apertados desenhados rapidamente com o mouse ficaram angulares. O Photoshop manteve esses loops suaves."
+      "h": "15885f8a0b4b",
+      "t": "**Teste o pincel antes de depender dele.** Na versão que você instala aqui, mudar o tamanho ou a dureza dele pode não fazer efeito nenhum."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
       "t": "Os recortes ficam bem feitos?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "40949e8e2bd4",
-      "t": "**Conte com trabalho manual para pintar ao redor de cabelo, pelo e penas.** O Photoshop manteve as penas finas com um clique, enquanto o PhotoCraft deixou boa parte do fundo junto."
+      "h": "1af8efd38218",
+      "t": "**Conte em limpar as bordas finas na mão.** O Photoshop mantém as penas finas ao redor do rosto desta coruja com um clique. O PhotoCraft deixa boa parte do fundo, e uma seleção mais apertada perde algumas penas. A versão que você instala aqui pode deixar partes inteiras do assunto de fora."
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
-      "h": "5619d43b1b90",
-      "t": "Desenhar uma caixa ao redor da coruja ajudou, mas cortou as penas junto ao rosto e deixou manchas atrás da cabeça e entre as orelhas. Em um Mac recente, experimente o "
+      "h": "3e55319ca753",
+      "t": "Em um Mac recente, experimente o "
     },
     "rev:photocraft:story:cutouts.b[1].t[1]": {
       "h": "2348fb633b0b",
       "t": "Compositor"
     },
     "rev:photocraft:story:cutouts.b[1].t[2]": {
-      "h": "3d8feb6f02ef",
-      "t": ", um editor gratuito que removeu quase todo o fundo atrás da mesma coruja."
+      "h": "2e74352da0c2",
+      "t": ". Ele também é gratuito e faz isso bem melhor."
     },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
@@ -237,12 +237,12 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "99914add5936",
-      "t": "Quão bem o PhotoCraft preenche o espaço depois que você remove um objeto?"
+      "h": "22387a2f7eb5",
+      "t": "Posso remover algo de uma foto?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
-      "h": "81108904207a",
-      "t": "**Manchas pequenas são fáceis de remover, mas objetos maiores podem deixar um contorno visível.** O Photoshop preencheu o espaço com um chão convincente, enquanto o PhotoCraft repetiu a mesma textura."
+      "h": "0d8fe81dadf9",
+      "t": "**Manchas pequenas em um fundo simples, sim.** Tire algo maior e você ainda pode ver onde estava. Veja o chão onde o ônibus ficava. O Photoshop preenche de um jeito convincente, enquanto o PhotoCraft repete a mesma área de pedra."
     },
     "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
       "h": "21786ee1ce0e",
@@ -256,41 +256,13 @@
       "h": "005e74d618b4",
       "t": "O ônibus coberto com pedras grosseiras e repetidas no PhotoCraft"
     },
-    "rev:photocraft:story:removing-objects.b[2].t[0]": {
-      "h": "28e18d377046",
-      "t": "Uma pequena mancha em um fundo simples é bem mais fácil. Nos dois apps para Mac, uma estrela brilhante contra uma nebulosa suave desaparece sem deixar vestígios."
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[0].alt": {
-      "h": "7a71b19bc307",
-      "t": "Uma estrela brilhante contra uma nebulosa suave"
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[1].alt": {
-      "h": "a59746f6843f",
-      "t": "A estrela removida no Photoshop"
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[2].alt": {
-      "h": "967d93465ef6",
-      "t": "A estrela removida no PhotoCraft"
-    },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "c69c1b3a9b02",
-      "t": "**O PhotoCraft não tem Preenchimento Generativo próprio**, então você não pode digitar um comando para adicionar um objeto ou ampliar uma cena. O "
+      "h": "b87add8796fd",
+      "t": "Comparar versões com um controle deslizante"
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
-      "h": "06471c99e112",
-      "t": "solicitação para esse recurso"
-    },
-    "rev:photocraft:story:removing-objects.b[4].t[2]": {
-      "h": "ebc0c9edfa30",
-      "t": " ainda estava aberta em dezembro de 2026. "
-    },
-    "rev:photocraft:story:removing-objects.b[5].t[0]": {
-      "h": "cbccc3ad7aa2",
-      "t": "OpenFill"
-    },
-    "rev:photocraft:story:removing-objects.b[5].t[1]": {
-      "h": "ea35374a3718",
-      "t": ", um complemento gratuito em versão beta, diz que pode fazer as duas coisas em uma placa de vídeo recente ou em um Mac com Apple silicon. Não testamos o complemento, e o guia lista apenas versões do PhotoCraft até a 0.23."
+      "h": "a8806fe70bf5",
+      "t": " permite arrastar um divisor entre o original e o seu retoque, para um padrão repetido ficar mais fácil de notar."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "3198150cc692",
@@ -325,8 +297,8 @@
       "t": "Um desenvolvedor consegue exportar camadas individuais automaticamente?"
     },
     "rev:photocraft:qa[0][1]": {
-      "h": "bd36fdaa581b",
-      "t": "O app de linha de comando separado do PhotoCraft tem um servidor MCP que permite a um assistente de IA inspecionar um documento e exportar suas camadas. Conferimos o código sem executar o servidor."
+      "h": "849d7a21433a",
+      "t": "O app de linha de comando separado do PhotoCraft tem um servidor MCP que permite a um assistente de IA inspecionar um documento e exportar suas camadas. Ainda não testamos."
     },
     "rev:photocraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -361,8 +333,8 @@
       "t": "Posso alterar uma máscara depois de reabrir um projeto?"
     },
     "rev:photocraft:qa[3][1]": {
-      "h": "7f4341883f46",
-      "t": "**Sim, reabrimos um projeto salvo no Mac e pintamos na mesma máscara.** Reabra o projeto se a tela parecer desatualizada."
+      "h": "51dd6748d51a",
+      "t": "**Sim.** Salve o projeto, volte depois e continue pintando na mesma máscara. Se a tela parecer desatualizada, reabra o projeto."
     },
     "rev:photocraft:qa[3][2]": {
       "h": "617f846ce27b",
@@ -373,8 +345,8 @@
       "t": "O PhotoCraft consegue remover o fundo?"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "3885535f91ff",
-      "t": "No app do PhotoCraft para Mac, um clique deixou boa parte do fundo ao redor da nossa coruja. Desenhar uma caixa ajudou, mas ainda tivemos que limpar as bordas."
+      "h": "83a00ce9e34b",
+      "t": "**Sim, mas conte em limpar as bordas na mão.** Cabelo, pelo e penas dão mais trabalho."
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -385,8 +357,8 @@
       "t": "Posso trocar a imagem dentro de um Smart Object?"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "31e08ac87a7e",
-      "t": "**Sim, uma troca no Mac atualizou as duas cópias do nosso pôster e manteve a máscara e o desfoque.** Use o Photoshop para imagens distorcidas, como bandeiras tremulando, porque o PhotoCraft pode achatar a imagem substituta sem avisar."
+      "h": "bcc64c2e7432",
+      "t": "**Sim, se a imagem não estiver deformada.** A máscara e o desfoque podem continuar no lugar quando você troca a imagem. Mantenha o Photoshop para imagens deformadas, como bandeiras tremulando, porque o PhotoCraft pode achatar a substituição sem avisar."
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",
@@ -417,56 +389,24 @@
       "t": "Hacker News, 8 de julho de 2024"
     },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "7c3dcc86c51e",
-      "t": "Um ajuste de cor vai ficar igual no Photoshop?"
+      "h": "685a6afdea53",
+      "t": "Posso confiar nas cores?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "f354a63dee15",
-      "t": "**A faixa verde voltou.** As imagens abaixo mostram nosso teste anterior de Matiz/Saturação. O PhotoCraft deixou a maior parte da faixa cinza. Quando testamos o mesmo PSD novamente no Agent-Native Desktop 0.2.2541, o verde voltou, mas as cores à esquerda ainda diferiam da imagem salva pelo Photoshop."
-    },
-    "rev:photocraft:st:color-adjustments.img[0].detail": {
-      "h": "e9118208e303",
-      "t": "(igual ao original)"
-    },
-    "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "04796c713944",
-      "t": "Faixa verde viva na imagem que o Photoshop salvou no PSD"
-    },
-    "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "d617d87fbaf0",
-      "t": "Na imagem exportada pelo PhotoCraft, quase toda a faixa está cinza, com uma tira verde fina à direita"
-    },
-    "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "98bff13d64bb",
-      "t": "psd-tools © 2019 Kota Yamaguchi"
-    },
-    "rev:photocraft:st:color-adjustments.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
+      "h": "85e904e9e5fd",
+      "t": "**Nem sempre.** Mudanças de matiz e saturação podem parecer diferentes nos dois apps. Se um cliente precisar de uma cor exata, confira a imagem final no Photoshop."
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "Flores e folhas de boca-de-leão em um editor de fotos; girar a matiz em -90 deixa as flores laranja e amarelas violeta e rosa, e as folhas verdes marrons. Depois, as cores originais voltam."
     },
-    "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "9ca25b76e0a0",
-      "t": "No vídeo, as flores alaranjadas de boca-de-leão ficam roxas no PhotoCraft. Abaixo, compare como o Photoshop e o PhotoCraft exibem a faixa verde de outro PSD."
-    },
     "rev:photocraft:st:template-test.heading": {
-      "h": "778d5d28b0ab",
-      "t": "Uma pessoa da equipe conseguiria continuar editando o PSD no Photoshop?"
+      "h": "1f57304cac5b",
+      "t": "Posso corrigir um erro de digitação e devolver o arquivo?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "01e7d9c6862f",
-      "t": "**Sim, para texto simples.** O título permaneceu editável no Photoshop com a mesma fonte, tamanho e espaçamento entre letras. Confira o alinhamento antes de imprimir, pois o texto se deslocou levemente para a esquerda."
-    },
-    "rev:photocraft:st:template-test.advice": {
-      "h": "3b48be5bc4d8",
-      "t": "Uma diferença difícil de perceber em um pôster pode se destacar em um cartão de visita. Editar o texto no Photoshop o colocou no lugar, então confira o layout final no app de onde você vai imprimir."
+      "h": "9358221fc8d3",
+      "t": "**Sim, para texto simples.** Seu colega ainda pode alterá-lo no Photoshop. Confira o alinhamento antes de imprimir, porque uma palavra centralizada pode acabar um pouco deslocada."
     },
     "rev:photocraft:st:template-test.evidence": {
       "h": "4c067a4c65ac",
@@ -704,21 +644,9 @@
       "h": "a27a4e22587f",
       "t": "indygnome"
     },
-    "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "e896984049a5",
-      "t": "Na edição web do PhotoCraft, a Seleção de Objeto manteve o olho e o bico da coruja, mas perdeu as duas tufas das orelhas e o corpo. Aplicar uma máscara de camada esconde tudo o que está fora dessa seleção."
-    },
-    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
-    },
-    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "com uma caixa"
-    },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "e1672df8a3cf",
-      "t": "Na versão que você instala aqui, um traço rápido com o mouse ficou suave, mas **alterar o tamanho ou a dureza do pincel não mudou a linha**."
+      "h": "b1595f0a958b",
+      "t": "O pincel responde no app separado para Mac, mas loops rápidos e apertados podem sair com cantos. O Photoshop os mantém suaves."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "6db52bff5e06",
@@ -741,24 +669,60 @@
       "t": "Uma foto de montanha aberta no painel de camadas do PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.caption": {
-      "h": "6a5edb5fdb41",
-      "t": "A ferramenta de correção do PhotoCraft deixou faixas na boia salva-vidas. Em seguida, o vídeo volta à imagem original."
+      "h": "f40f41469182",
+      "t": "Procure por faixas onde o objeto ficava."
     },
-    "rev:photocraft:story:cutouts.b[4].t[0]": {
+    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
+    },
+    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "com uma caixa"
+    },
+    "rev:photocraft:story:cutouts.b[3].t[1]": {
       "h": "5be74e428b88",
       "t": "Verificar halos"
     },
-    "rev:photocraft:story:cutouts.b[4].t[1]": {
-      "h": "7f8517d3aff5",
-      "t": " destaca halos claros ou escuros na borda da máscara para indicar onde retocar com o pincel. Os pixels não são alterados."
+    "rev:photocraft:story:removing-objects.b[2].img[0].alt": {
+      "h": "7a71b19bc307",
+      "t": "Uma estrela brilhante contra uma nebulosa suave"
     },
-    "rev:photocraft:story:removing-objects.b[6].t[0]": {
-      "h": "b87add8796fd",
-      "t": "Comparar versões com um controle deslizante"
+    "rev:photocraft:story:removing-objects.b[2].img[1].alt": {
+      "h": "a59746f6843f",
+      "t": "A estrela removida no Photoshop"
     },
-    "rev:photocraft:story:removing-objects.b[6].t[1]": {
-      "h": "7dbf070650ed",
-      "t": " permite arrastar uma divisória para comparar a foto original com o retoque. Procure padrões repetidos onde estava o objeto."
+    "rev:photocraft:story:removing-objects.b[2].img[2].alt": {
+      "h": "967d93465ef6",
+      "t": "A estrela removida no PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[3]": {
+      "h": "cbccc3ad7aa2",
+      "t": "OpenFill"
+    },
+    "rev:photocraft:story:cutouts.b[3].t[0]": {
+      "h": "b344d80e24a3",
+      "t": "O mod "
+    },
+    "rev:photocraft:story:cutouts.b[3].t[2]": {
+      "h": "5aec0a1b04f7",
+      "t": " mostra onde um contorno claro ou escuro precisa de ajustes. Ele não traz de volta penas que faltam."
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[0]": {
+      "h": "ee3bab75df6f",
+      "t": "Não há "
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[1]": {
+      "h": "2ca4fd3abcab",
+      "t": "Preenchimento Generativo"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[2]": {
+      "h": "b6cb926c3300",
+      "t": " integrado. Um complemento gratuito chamado "
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[4]": {
+      "h": "2284c450c6ac",
+      "t": " promete isso, mas está em beta e talvez ainda não funcione com a versão aqui."
     }
   }
 }

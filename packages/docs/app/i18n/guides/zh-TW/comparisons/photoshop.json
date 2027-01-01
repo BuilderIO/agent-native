@@ -665,8 +665,8 @@
       "t": "Linux 上的 GIMP 與 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP 在 Linux 上的三項工作都比 PhotoCraft 更快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
+      "h": "881350688c5a",
+      "t": "**在 Linux 上，GIMP 比 PhotoCraft 更快。** 儲存大型圖層檔案時，你最能感受到這一點。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop 開啟檔案和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
+      "h": "00b9c85c9893",
+      "t": "**在較新的 Mac 上，Compositor 最接近 Photoshop。** 它匯出大型檔案的速度一樣快。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

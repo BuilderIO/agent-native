@@ -665,8 +665,8 @@
       "t": "GIMP et PhotoCraft sur Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP a été plus rapide que PhotoCraft sur les trois tâches sous Linux.** Le plus gros gain est venu de l’écriture d’un PSD en calques, qui a pris environ la moitié du temps de PhotoCraft.\n\nLes deux ont conservé l’image en PNG et en PSD. Les calques étaient de simples images, donc nous ne pouvons pas dire si le texte ou les effets resteraient modifiables."
+      "h": "881350688c5a",
+      "t": "**Sous Linux, GIMP est plus rapide que PhotoCraft.** Vous le remarquerez surtout quand vous enregistrez un gros fichier en calques."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop a ouvert le fichier et l’a redimensionné le plus tôt.** Compositor et Photoshop l’ont exporté en un temps comparable."
+      "h": "00b9c85c9893",
+      "t": "**Sur un Mac récent, Compositor est ce qui se rapproche le plus de Photoshop.** Il exporte un gros fichier tout aussi vite."
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",
