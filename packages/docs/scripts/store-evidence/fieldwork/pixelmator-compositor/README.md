@@ -8,7 +8,9 @@ PhotoCraft scored 54.8, a C, and Compositor 100. The C isn’t firm: leaving out
 
 A second reading that never counts Compositor’s “Working...” sign in its window corner gives the same times and letters. Also ignoring its greyed-out controls would give PhotoCraft 54.3, still a C.
 
-The rule for this test was written after the December 30 Compositor and PhotoCraft times were known. The web edition of PhotoCraft isn’t graded, and its times aren’t here.
+The rule for this test was written after the December 30 Compositor and PhotoCraft times were known. The web edition of PhotoCraft isn’t graded.
+
+**PhotoCraft’s web edition.** PhotoCraft’s own web edition, release 0.25.0, also opened the file, in Chrome on the same Mac. It isn’t graded. Counting the 40 milliseconds our clicks hold the button down, as for the two apps above, its middle times were 5.23 s to open, 3.86 s to export the PNG and 2.26 s to shrink, which works out to a score of 50.1. Our rule for this test, set before timing, leaves that press out: 5.15 s, 3.78 s and 2.10 s, a score of 49.5. The two scores fall on either side of the line between C and D, so the web edition gets no letter. Without the work between clicks, it would score about 64. The “Memory is nearly full” notice appeared in all five of its rounds too.
 
 **The page’s PhotoCraft letter.** Linking this test to the Pixelmator Pro one through Compositor is refused: its opening and PNG times moved by more than 15% (about 23% and 36%); shrinking moved about 12%. So this test can’t raise the D the page showed before it, which came from the December 30 test with a 604 MB file.
 
