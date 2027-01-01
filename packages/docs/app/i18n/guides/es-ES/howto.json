@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "Cómo convertir fotos RAW a JPEG a tamaño completo",
     "photos": "¿Ya tienes las fotos RAW en la app Fotos de tu Mac? No necesitas nada más. Selecciónalas y elige **Archivo → Exportar → Exportar 3 fotos…**, con tu número en lugar del 3. Pon **Tipo de foto** en **JPEG**. Si no ves **Tamaño**, haz clic en la flecha junto a «Tipo de foto». Después elige **Tamaño completo**. Evita **Exportar original sin modificar**, que te da otra vez el archivo RAW.",
-    "description": "LightCraft es un editor de fotos gratuito y de código abierto. Puedes exportar un lote de fotos RAW a JPEG sin cambiar sus dimensiones.",
+    "description": "Convierte fotos RAW en JPEG a tamaño completo en Fotos en un Mac, o gratis en LightCraft en cualquier ordenador. Después comprueba que no se ha reducido nada.",
+    "lightcraft": "Si tus fotos no están en la app Fotos, o usas Windows o Linux, sigue los pasos siguientes en LightCraft. Es un editor de fotos gratuito y de código abierto.",
     "step1": {
       "heading": "1. Importa los archivos RAW",
       "caption": "Los tres archivos RAW aparecen en All Photos.",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. Selecciona las fotos que quieras exportar",
       "caption": "Al seleccionar tres fotos, el botón indica Export 3 Photos.",
-      "text1": "En **All Photos**, haz clic en la primera miniatura. En un Mac, mantén pulsada la tecla **Command** y haz clic en cada foto adicional. Para quitar una de la selección, vuelve a hacer clic con **Command** pulsada.",
+      "text1": "En **All Photos**, haz clic en la primera miniatura. Mantén pulsada la tecla **Command** en un Mac, o **Ctrl** en Windows o Linux, y haz clic en cada foto adicional. Para quitar una de la selección, vuelve a hacer clic en ella con la misma tecla pulsada.",
       "text2": "Pulsa la flecha **Export** arriba a la derecha. Comprueba el número de fotos. Si no es correcto, cancela y ajusta la selección antes de exportar."
     },
     "step3": {
       "heading": "3. Conserva las dimensiones originales",
-      "caption": "Full size elimina el límite de 2048 píxeles. El vídeo muestra el ajuste con copias JPEG de las tres fotos.",
+      "caption": "Full size elimina el límite de 2048 píxeles.",
       "text1": "Elige **JPEG** y marca **Full size**. Desaparecen los controles **Long Edge** y **2048px**. Con ese límite, el lado más largo de una foto de 6000 píxeles se reduciría a 2048."
     },
     "step4": {
       "heading": "4. Guarda el ZIP",
-      "caption": "Guarda LightCraft Export.zip. Se ha recortado parte de la espera en el vídeo.",
-      "text1": "Si elegiste tres fotos, pulsa **Export 3 Photos**. Guarda **LightCraft Export.zip** con un nombre que esté libre. Haz doble clic en el archivo en Finder y cuenta los JPEG.",
-      "text2": "Selecciona un JPEG en Finder. Elige **File → Get Info**, despliega **More Info** y compara **Dimensions** con el original. Si no recortaste la foto, las dimensiones en píxeles deberían coincidir.",
+      "caption": "Guarda LightCraft Export.zip.",
+      "text1": "Si elegiste tres fotos, pulsa **Export 3 Photos**. Guarda **LightCraft Export.zip** con un nombre que esté libre. Descomprime el archivo y cuenta los JPEG.",
+      "text2": "En un Mac, selecciona un JPEG en Finder, elige **File → Get Info** y despliega **More Info**. En Windows, haz clic derecho en él, elige **Properties** y abre **Details**. Compara **Dimensions** con el original. Si no recortaste la foto, las dimensiones en píxeles deberían coincidir.",
       "text3": "Si el lado más largo mide 2048, marca **Full size** y vuelve a exportar."
     },
-    "credit": "Usamos LightCraft 0.23.0 en un Mac y fotos CC0 de raw.pixls.us.",
+    "credit": "Usamos LightCraft 0.23.0 en un Mac y fotos CC0 de raw.pixls.us. El vídeo de Full size muestra copias JPEG de las tres fotos. En el vídeo de guardado se ha recortado parte de la espera.",
+    "method": "Cómo lo probamos",
     "support": "Cámaras compatibles con LightCraft",
     "compare": "Comparar alternativas a Lightroom",
     "optional": "5. Personaliza LightCraft",

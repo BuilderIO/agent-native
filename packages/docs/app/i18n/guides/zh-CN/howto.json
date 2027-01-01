@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "如何将 RAW 照片转换为原尺寸 JPEG",
     "photos": "RAW 照片已经在 Mac 的“照片”应用里了？那就不需要别的工具。选中照片，选择**文件 → 导出 → 导出3张照片…**，其中的 3 会显示为你选中的张数。把**照片种类**设为 **JPEG**。如果看不到**大小**，点按“照片种类”旁边的箭头，然后选择**全尺寸**。不要选**导出未修改的原片**，那样得到的还是 RAW 文件。",
-    "description": "LightCraft 是一款免费开源的照片编辑器，可以将多张 RAW 照片批量导出为 JPEG，并保留原始尺寸。",
+    "description": "在 Mac 的“照片”中，或在任何电脑上免费使用 LightCraft，将 RAW 照片转换为全尺寸 JPEG。然后确认照片没有被缩小。",
+    "lightcraft": "如果照片不在“照片”应用里，或者你使用 Windows 或 Linux，请按下面步骤使用 LightCraft。它是一款免费开源的照片编辑器。",
     "step1": {
       "heading": "1. 导入 RAW 文件",
       "caption": "三个 RAW 文件出现在 All Photos 中。",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. 选择要导出的照片",
       "caption": "选中三张照片后，按钮显示 Export 3 Photos。",
-      "text1": "在 **All Photos** 中点击第一张缩略图。在 Mac 上按住 **Command**，逐一点击要添加的照片。按住 **Command** 再次点击已选照片即可取消选中。",
+      "text1": "在 **All Photos** 中点击第一张缩略图。在 Mac 上按住 **Command**，在 Windows 或 Linux 上按住 **Ctrl**，逐一点击要添加的照片。按住同一个键再次点击已选照片即可取消选中。",
       "text2": "点击右上角的 **Export** 箭头。检查对话框里的照片数量。如果不对，请先取消并重新选择，再导出。"
     },
     "step3": {
       "heading": "3. 保留原始尺寸",
-      "caption": "Full size 会取消 2048 像素的限制。视频使用这三张照片的 JPEG 副本演示此设置。",
+      "caption": "Full size 会取消 2048 像素的限制。",
       "text1": "选择 **JPEG** 并勾选 **Full size**。**Long Edge** 和 **2048px** 选项会消失。如果保留限制，长边为 6000 像素的照片就会缩小到长边 2048 像素。"
     },
     "step4": {
       "heading": "4. 保存 ZIP 文件",
-      "caption": "保存 LightCraft Export.zip。视频省略了部分等待时间。",
-      "text1": "如果选了三张照片，点击 **Export 3 Photos**。将 **LightCraft Export.zip** 保存为未使用的文件名。在访达中双击解压，核对 JPEG 数量。",
-      "text2": "在访达中选中一张 JPEG，选择 **File → Get Info**，展开 **More Info**，将 **Dimensions** 与原图对比。如果没有裁剪，像素尺寸应一致。",
+      "caption": "保存 LightCraft Export.zip。",
+      "text1": "如果选了三张照片，点击 **Export 3 Photos**。将 **LightCraft Export.zip** 保存为未使用的文件名。解压后核对 JPEG 数量。",
+      "text2": "在 Mac 上，在访达中选中一张 JPEG，选择 **File → Get Info**，展开 **More Info**。在 Windows 上，右键点击 JPEG，选择 **Properties**，打开 **Details**。将 **Dimensions** 与原图对比。如果没有裁剪，像素尺寸应一致。",
       "text3": "如果长边只有 2048 像素，请勾选 **Full size** 并重新导出。"
     },
-    "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。",
+    "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。Full size 视频使用的是这三张照片的 JPEG 副本。保存视频省略了部分等待时间。",
+    "method": "测试方法",
     "support": "LightCraft 支持的相机",
     "compare": "比较 Lightroom 替代应用",
     "optional": "5. 自定义 LightCraft",

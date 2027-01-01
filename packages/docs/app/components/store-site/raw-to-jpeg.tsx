@@ -22,7 +22,7 @@ export default function RawExport() {
         <TaskLinkedText
           label="LightCraft"
           href={path("/apps/store/lightcraft/")}
-          text={t("store.howto.rawExport.description")}
+          text={t("store.howto.rawExport.lightcraft")}
         />
         <StoreActions guide="task" type="app" id="lightcraft" />
       </TaskHero>
@@ -45,7 +45,7 @@ export default function RawExport() {
       >
         <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
           {t("store.howto.rawExport.step2.text1")
-            .split(/(\*\*Command\*\*)/)
+            .split(/(\*\*(?:Command|Ctrl)\*\*)/)
             .map((part, index) =>
               index % 2 ? (
                 <kbd key={index} dir="ltr">
@@ -78,11 +78,6 @@ export default function RawExport() {
         <Instruction text={t("store.howto.rawExport.step4.text2")} />
         <Instruction text={t("store.howto.rawExport.step4.text3")} />
       </TaskStep>
-      <TaskLinkedText
-        text={t("store.howto.rawExport.credit")}
-        label="raw.pixls.us"
-        href="https://raw.pixls.us/"
-      />
       <TaskCustomization
         app="LightCraft"
         id="lightcraft"
@@ -95,6 +90,18 @@ export default function RawExport() {
         title={t("store.howto.rawExport.optional")}
         prompt={t("store.howto.rawExport.prompt")}
       />
+      <section className="max-w-3xl space-y-5 py-8">
+        <details className="space-y-3">
+          <summary className="cursor-pointer text-[var(--b-text-primary)]">
+            {t("store.howto.rawExport.method")}
+          </summary>
+          <TaskLinkedText
+            text={t("store.howto.rawExport.credit")}
+            label="raw.pixls.us"
+            href="https://raw.pixls.us/"
+          />
+        </details>
+      </section>
       <FurtherReading
         links={[
           [t("store.howto.rawExport.support"), "/apps/reviews/lightcraft/"],

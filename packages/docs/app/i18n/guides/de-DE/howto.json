@@ -394,7 +394,8 @@
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
     "photos": "Liegen deine RAW-Fotos schon in der Fotos-App auf deinem Mac? Mehr brauchst du nicht. Markiere sie und wähle **Ablage → Exportieren → 3 Fotos exportieren …**. Statt 3 steht dort deine Anzahl. Setze **Fotoart** auf **JPEG**. Siehst du **Größe** nicht, klicke auf den Pfeil neben „Fotoart“. Wähle dann **Originalgröße**. Nimm nicht **Unbearbeitetes Original exportieren**, sonst bekommst du wieder die RAW-Datei.",
-    "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
+    "description": "Wandle RAW-Fotos auf einem Mac in der Fotos-App in JPEGs in voller Größe um, oder kostenlos in LightCraft auf jedem Computer. Prüfe dann, ob nichts verkleinert wurde.",
+    "lightcraft": "Wenn deine Fotos nicht in der Fotos-App liegen oder du Windows oder Linux verwendest, folge unten den Schritten in LightCraft. Es ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm.",
     "step1": {
       "heading": "1. RAW-Dateien importieren",
       "caption": "Die drei RAW-Dateien erscheinen unter All Photos.",
@@ -404,22 +405,23 @@
     "step2": {
       "heading": "2. Fotos für den Export auswählen",
       "caption": "Bei drei ausgewählten Fotos steht auf der Schaltfläche Export 3 Photos.",
-      "text1": "Klicke unter **All Photos** auf das erste Vorschaubild. Halte am Mac **Command** gedrückt und klicke auf jedes weitere Foto. Klicke bei gedrückter **Command**-Taste erneut auf ein Foto, um es abzuwählen.",
+      "text1": "Klicke unter **All Photos** auf das erste Vorschaubild. Halte am Mac **Command** oder unter Windows oder Linux **Ctrl** (Strg) gedrückt und klicke auf jedes weitere Foto. Um ein Foto abzuwählen, klicke bei gedrückter Taste erneut darauf.",
       "text2": "Klicke oben rechts auf den Pfeil **Export**. Prüfe die Anzahl im Dialog. Stimmt sie nicht, brich ab und korrigiere die Auswahl."
     },
     "step3": {
       "heading": "3. Originalgröße beibehalten",
-      "caption": "Full size hebt die Grenze von 2048 Pixeln auf. Das Video zeigt die Einstellung an JPEG-Kopien der drei Fotos.",
+      "caption": "Full size hebt die Grenze von 2048 Pixeln auf.",
       "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Bleibt die Begrenzung aktiv, wird die lange Seite eines Fotos zum Beispiel von 6000 auf 2048 Pixel verkürzt."
     },
     "step4": {
       "heading": "4. ZIP-Datei speichern",
-      "caption": "Speichere LightCraft Export.zip. Die Wartezeit im Video ist gekürzt.",
-      "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Doppelklicke im Finder auf die Datei und zähle die JPEGs.",
-      "text2": "Wähle ein JPEG im Finder. Wähle **File → Get Info**, öffne **More Info** und vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
+      "caption": "Speichere LightCraft Export.zip.",
+      "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Entpacke die Datei und zähle die JPEGs.",
+      "text2": "Wähle am Mac ein JPEG im Finder, wähle **File → Get Info** und öffne **More Info**. Klicke unter Windows mit der rechten Maustaste darauf, wähle **Properties** und öffne **Details**. Vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
       "text3": "Hat die lange Seite nur 2048 Pixel, aktiviere **Full size** und exportiere erneut."
     },
-    "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet.",
+    "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet. Das Video zu Full size zeigt JPEG-Kopien der drei Fotos. Im Video zum Speichern ist ein Teil der Wartezeit herausgeschnitten.",
+    "method": "So haben wir getestet",
     "support": "Unterstützte Kameras in LightCraft",
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
