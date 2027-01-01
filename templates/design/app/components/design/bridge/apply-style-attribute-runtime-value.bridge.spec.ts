@@ -1,5 +1,5 @@
-import { chromium, type Page } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -43,6 +43,7 @@ function sourceOwnershipSnapshot(includeRetiredWidget = false): string {
 
 function hydratedEditorChromeBridgeScript(
   ownershipSnapshot = sourceOwnershipSnapshot(),
+  initialSourceHead = "",
 ): string {
   return editorChromeBridgeScript
     .replace("__READ_ONLY__", "false")
@@ -54,7 +55,7 @@ function hydratedEditorChromeBridgeScript(
     .replace("__DESIGN_CANVAS_CONTENT_OFFSET_X__", "0")
     .replace("__DESIGN_CANVAS_CONTENT_OFFSET_Y__", "0")
     .replace("__RUNTIME_LAYER_SNAPSHOT_ENABLED__", "false")
-    .replace(/__INITIAL_SOURCE_HEAD__/g, '""')
+    .replace(/__INITIAL_SOURCE_HEAD__/g, JSON.stringify(initialSourceHead))
     .replace(
       /__INITIAL_SOURCE_OWNERSHIP__/g,
       JSON.stringify(ownershipSnapshot),
@@ -211,5 +212,82 @@ describe("applyStyleAttribute preserves a runtime-set value across a structural 
     } finally {
       await browser.close();
     }
+  });
+});
+
+describe("a changed inline priority reaches the live element on the first source patch", () => {
+  let browser: Browser;
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await browser.close();
+  });
+
+  it("matches a reload of the same document", async () => {
+    const head = "<style>.keep{color:rgb(0,128,0) !important}</style>";
+    const probeBefore =
+      '<p data-agent-native-node-id="keep-probe" class="keep" style="color:rgb(0,0,255) !important">Keep</p>';
+    const probeAfter =
+      '<p data-agent-native-node-id="keep-probe" class="keep" style="color:rgb(0,0,255)">Keep</p>';
+    const ownership = JSON.stringify({
+      body: BODY_META,
+      sourceNodeIds: ["an-body", "keep-probe"],
+      nodes: [
+        {
+          nodeId: "keep-probe",
+          tagName: "p",
+          meta: {
+            attrs: ["data-agent-native-node-id", "class", "style"],
+            className: "keep",
+            style: "color:rgb(0,0,255) !important",
+          },
+        },
+      ],
+    });
+    const documentFor = (probe: string) =>
+      `<!doctype html><html><head>${head}</head><body data-agent-native-node-id="an-body" style="background:rgb(255,255,255)">${probe}</body></html>`;
+    const colorOf = (page: Page) =>
+      page.evaluate(() => {
+        const el = document.querySelector(
+          '[data-agent-native-node-id="keep-probe"]',
+        );
+        return el ? getComputedStyle(el).color : "";
+      });
+
+    const reloaded = await browser.newPage();
+    await reloaded.setContent(documentFor(probeAfter));
+    const expected = await colorOf(reloaded);
+
+    const page = await browser.newPage();
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.setContent(documentFor(probeBefore));
+    await page.addScriptTag({
+      content: hydratedEditorChromeBridgeScript(ownership, head),
+    });
+    await page.evaluate((content) => {
+      window.postMessage(
+        {
+          type: "replace-document-content",
+          content,
+          selectedSelector: "",
+          selectorCandidates: [],
+        },
+        "*",
+      );
+    }, documentFor(probeAfter));
+    await page.waitForFunction(() => {
+      const el = document.querySelector(
+        '[data-agent-native-node-id="keep-probe"]',
+      );
+      return el !== null && getComputedStyle(el).color === "rgb(0, 128, 0)";
+    });
+
+    expect(expected).toBe("rgb(0, 128, 0)");
+    expect(await colorOf(page)).toBe(expected);
+    expect(pageErrors).toEqual([]);
+    await reloaded.close();
+    await page.close();
   });
 });
