@@ -1,8 +1,10 @@
 import path from "node:path";
 
 import { getDatabaseUrl } from "../../db/client.js";
+import { isDedicatedAppDbSchema } from "../../db/schema-name.js";
 import { parseArgs } from "../utils.js";
 import { createPostgresScriptClient } from "./postgres-client.js";
+import { assertSchemaExists, resolveDbScriptSchemaArg } from "./scoping.js";
 
 interface TableColumn {
   table: string;
@@ -31,14 +33,17 @@ interface ValidationResult {
 function validate(
   columns: TableColumn[],
   requireOrg: boolean,
+  schema: string,
 ): ValidationResult[] {
+  const dedicatedSchema = isDedicatedAppDbSchema(schema);
   const byTable = new Map<string, string[]>();
   for (const { table, column } of columns) {
     byTable.set(table, [...(byTable.get(table) ?? []), column]);
   }
   const results: ValidationResult[] = [];
   for (const [table, tableColumns] of byTable) {
-    if (CORE_TABLES.has(table) || table.startsWith("_")) continue;
+    if ((!dedicatedSchema && CORE_TABLES.has(table)) || table.startsWith("_"))
+      continue;
     const hasOwnerEmail = tableColumns.includes("owner_email");
     const hasOrgId = tableColumns.includes("org_id");
     const issues = [
@@ -50,14 +55,18 @@ function validate(
   return results;
 }
 
-async function discoverColumns(client: {
-  unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
-}): Promise<TableColumn[]> {
+async function discoverColumns(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  schema: string,
+): Promise<TableColumn[]> {
   const rows = (await client.unsafe(
     `SELECT table_name, column_name
        FROM information_schema.columns
-      WHERE table_schema = 'public'
+      WHERE table_schema = $1
       ORDER BY table_name, ordinal_position`,
+    [schema],
   )) as Array<{ table_name: string; column_name: string }>;
   return rows.map((row) => ({
     table: row.table_name,
@@ -72,19 +81,23 @@ export default async function dbCheckScoping(args: string[]): Promise<void> {
 
 Options:
   --db <path>       PGlite data directory (default: data/pglite)
+  --schema <name>   PostgreSQL schema to check (default: configured database.schema)
   --require-org     Also check for org_id columns
   --format json     Output as JSON
   --help            Show this help message`);
     return;
   }
+  const schema = resolveDbScriptSchemaArg(parsed.schema);
   const url = parsed.db
     ? `pglite:${path.resolve(parsed.db)}`
     : getDatabaseUrl("pglite:./data/pglite");
   const client = await createPostgresScriptClient(url);
   try {
+    await assertSchemaExists(client, schema);
     const results = validate(
-      await discoverColumns(client),
+      await discoverColumns(client, schema),
       parsed["require-org"] === "true",
+      schema,
     );
     if (parsed.format === "json") {
       console.log(JSON.stringify({ tables: results }, null, 2));

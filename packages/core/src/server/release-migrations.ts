@@ -1,6 +1,7 @@
 import { getAppConfig } from "../app-config/index.js";
 import { getDatabaseUrl } from "../db/client.js";
 import { withStoreMigrationLock } from "../db/store-registry.js";
+import { syncRegisteredIdentityColumns } from "../identity/rekey.js";
 import { ensureSharingAccessIndexes } from "../sharing/indexes.js";
 import { ensureSharesTableColumns } from "../sharing/share-columns.js";
 import { recordDatabaseIdentity } from "./database-identity.js";
@@ -86,6 +87,7 @@ export async function runFrameworkReleaseMigrations(
       lockWaitMs = Date.now() - startedAt;
       await runFrameworkSchemaEnsures();
       await recordDatabaseIdentity();
+      await syncRegisteredIdentityColumns();
       // Last, so the framework's own share and owner tables exist. An app's tables
       // are indexed by the release after the one that creates them.
       await ensureSharesTableColumns();

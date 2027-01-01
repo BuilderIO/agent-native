@@ -191,4 +191,53 @@ describe("db-schema", () => {
     expect(out.database).toContain("app_user:***@db.example.com");
     expect(out.database).not.toContain("sup3r-secret");
   });
+
+  it("introspects only the requested dedicated schema", async () => {
+    await withClient(async (c) => {
+      await c.unsafe(`CREATE SCHEMA app_crm`);
+      await c.unsafe(`CREATE SCHEMA app_mail`);
+      await c.unsafe(`CREATE TABLE public.users (id TEXT PRIMARY KEY)`);
+      await c.unsafe(
+        `CREATE TABLE app_crm.deals (id TEXT PRIMARY KEY, title TEXT)`,
+      );
+      await c.unsafe(`CREATE TABLE app_mail.messages (id TEXT PRIMARY KEY)`);
+    });
+
+    const out = (await runSchemaJson(["--schema", "app_crm"])) as {
+      schema: string;
+      tables: Array<{ name: string }>;
+    };
+    expect(out.schema).toBe("app_crm");
+    expect(out.tables.map((t) => t.name)).toEqual(["deals"]);
+
+    const textLogs = await runSchema(["--db", dbFile, "--schema", "app_crm"]);
+    expect(textLogs.join("\n")).toContain("Schema: app_crm");
+
+    const publicOut = (await runSchemaJson([])) as { schema?: string };
+    expect(publicOut.schema).toBeUndefined();
+
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "--format", "json"]),
+    ).rejects.toThrow(/Missing value for --schema/);
+    await expect(runSchema(["--db", dbFile, "--schema="])).rejects.toThrow(
+      /Missing value for --schema/,
+    );
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "   "]),
+    ).rejects.toThrow(/Missing value for --schema/);
+
+    const { default: dbResetDevOwner } = await import("./reset-dev-owner.js");
+    await expect(
+      dbResetDevOwner(["--to", "alice@example.com", "--schema="]),
+    ).rejects.toThrow(/Missing value for --schema/);
+
+    await expect(
+      runSchema(["--db", dbFile, "--schema", "app_nonexistent"]),
+    ).rejects.toThrow(/schema "app_nonexistent" does not exist/i);
+
+    const { default: dbCheckScoping } = await import("./check-scoping.js");
+    await expect(
+      dbCheckScoping(["--db", dbFile, "--schema", "app_nonexistent"]),
+    ).rejects.toThrow(/schema "app_nonexistent" does not exist/i);
+  });
 });

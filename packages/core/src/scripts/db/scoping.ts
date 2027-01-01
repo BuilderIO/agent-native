@@ -9,6 +9,12 @@ const CORE_TABLE_SCOPING: Record<
   sessions: { column: "email", mode: "exact" },
 };
 
+import { getAppConfig } from "../../app-config/index.js";
+import {
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+  isDedicatedAppDbSchema,
+} from "../../db/schema-name.js";
 import {
   getRequestUserEmail,
   getRequestOrgId,
@@ -71,15 +77,21 @@ function ownerColumnOf(columns: string[]): string | null {
   );
 }
 
-async function discoverColumns(client: {
-  unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
-}): Promise<TableColumn[]> {
-  const rows = (await client.unsafe(`
+async function discoverColumns(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  schema: string,
+): Promise<TableColumn[]> {
+  const rows = (await client.unsafe(
+    `
     SELECT table_name, column_name
     FROM information_schema.columns
-    WHERE table_schema = 'public'
+    WHERE table_schema = $1
     ORDER BY table_name, ordinal_position
-  `)) as Array<{ table_name: string; column_name: string }>;
+  `,
+    [schema],
+  )) as Array<{ table_name: string; column_name: string }>;
   return rows.map((row) => ({
     table: row.table_name,
     column: row.column_name,
@@ -99,6 +111,7 @@ function buildScopedTables(
   userEmail: string,
   orgId: string | null,
   frameworkTables: ReadonlySet<string>,
+  schema: string,
 ): ScopedTable[] {
   const columnsByTable = new Map<string, string[]>();
   for (const { table, column } of allColumns) {
@@ -110,12 +123,16 @@ function buildScopedTables(
   const scoped: ScopedTable[] = [];
   const safeEmail = escapeSqlString(userEmail);
   const safeOrgId = orgId ? escapeSqlString(orgId) : null;
+  const dedicatedSchema = isDedicatedAppDbSchema(schema);
+  const escapedSchema = escapeIdentifier(schema);
 
   const checkOption = " WITH LOCAL CHECK OPTION";
 
   const viewFor = (table: string, whereSql: string): ScopedTable => {
     const escapedTable = escapeIdentifier(table);
-    const realTable = `public."${escapedTable}"`;
+    const realTable = dedicatedSchema
+      ? `"${escapedSchema}"."${escapedTable}"`
+      : `public."${escapedTable}"`;
     return {
       name: table,
       predicate: whereSql,
@@ -124,7 +141,7 @@ function buildScopedTables(
   };
 
   for (const [table, columns] of columnsByTable) {
-    const coreScoping = CORE_TABLE_SCOPING[table];
+    const coreScoping = dedicatedSchema ? undefined : CORE_TABLE_SCOPING[table];
     if (coreScoping) {
       let whereSql: string;
       if (coreScoping.mode === "prefix") {
@@ -157,6 +174,7 @@ function buildScopedTables(
     }
 
     if (
+      !dedicatedSchema &&
       table === "tool_data" &&
       columns.includes("scope") &&
       columns.includes(OWNER_COLUMN) &&
@@ -211,6 +229,7 @@ export interface ScopingContext {
   setup: string[];
   teardown: string[];
   active: boolean;
+  schema: string;
   userEmail: string | null;
   orgId: string | null;
   ownerEmailTables: Set<string>;
@@ -219,22 +238,63 @@ export interface ScopingContext {
   columnsByTable: Map<string, string[]>;
 }
 
-export async function buildScopingPostgres(client: {
-  unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
-}): Promise<ScopingContext> {
+export function resolveDbScriptSchemaArg(
+  rawSchema: string | undefined,
+): string {
+  if (rawSchema === undefined) {
+    return assertValidDbSchemaName(getAppConfig().database.schema);
+  }
+  const trimmed = rawSchema.trim();
+  if (trimmed === "" || trimmed === "true") {
+    throw new Error("Missing value for --schema <name>.");
+  }
+  return assertValidDbSchemaName(trimmed);
+}
+
+export async function assertSchemaExists(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  schema: string,
+): Promise<void> {
+  if (schema === DEFAULT_DB_SCHEMA) return;
+  const rows = await client.unsafe(
+    `SELECT 1 FROM pg_namespace WHERE nspname = $1 LIMIT 1`,
+    [schema],
+  );
+  if (rows.length === 0) {
+    throw new Error(`PostgreSQL schema "${schema}" does not exist.`);
+  }
+}
+
+export async function buildScopingPostgres(
+  client: {
+    unsafe(sql: string, args?: unknown[]): Promise<unknown[]>;
+  },
+  options?: { schema?: string },
+): Promise<ScopingContext> {
   const userEmail = getUserEmail();
+  const schema = assertValidDbSchemaName(
+    options?.schema ?? getAppConfig().database.schema,
+  );
+  const dedicatedSchema = isDedicatedAppDbSchema(schema);
 
   const orgId = getOrgId();
-  const allColumns = await discoverColumns(client);
+  const allColumns = await discoverColumns(client, schema);
   // A failed load must fail the call: an empty set would read every framework
   // table as app-defined and open the org-wide view on all of them.
-  const { SCHEMA_SNAPSHOT } =
-    await import("../../db/schema-snapshot.generated.js");
+  const frameworkTables = dedicatedSchema
+    ? new Set<string>()
+    : new Set(
+        (await import("../../db/schema-snapshot.generated.js")).SCHEMA_SNAPSHOT
+          .tables,
+      );
   const scoped = buildScopedTables(
     allColumns,
     userEmail,
     orgId,
-    new Set(SCHEMA_SNAPSHOT.tables),
+    frameworkTables,
+    schema,
   );
 
   const columnsByTable = new Map<string, string[]>();
@@ -256,6 +316,7 @@ export async function buildScopingPostgres(client: {
       (s) => `DROP VIEW IF EXISTS pg_temp."${escapeIdentifier(s.name)}"`,
     ),
     active: scoped.length > 0,
+    schema,
     userEmail,
     orgId,
     ownerEmailTables,

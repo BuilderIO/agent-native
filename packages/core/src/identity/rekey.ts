@@ -2,14 +2,22 @@ import { randomUUID } from "node:crypto";
 
 import { jwtVerify } from "jose";
 
+import { getAppConfig } from "../app-config/index.js";
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
 import { defineCache } from "../cache/index.js";
+import {
+  DEFAULT_DB_SCHEMA,
+  assertValidDbSchemaName,
+  isDedicatedAppDbSchema,
+} from "../db/schema-name.js";
 import { sql } from "../db/sql.js";
 import {
   decryptSecretValue,
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
+import { putSetting } from "../settings/store.js";
 import {
   IDENTITY_REKEYS_CREATE_SQL,
   IDENTITY_REKEYS_OLD_NEW_INDEX_SQL,
@@ -28,7 +36,11 @@ export interface IdentityRekeyDb {
   transaction?<T>(fn: (tx: IdentityRekeyDb) => Promise<T>): Promise<T>;
 }
 
+export const IDENTITY_COLUMNS_SETTING_PREFIX = "framework.identity_columns:";
+
 export type IdentityColumn = {
+  /** PostgreSQL schema containing `table`. Defaults to `public` for framework tables. */
+  schema?: string;
   table: string;
   column: string;
   mode?:
@@ -68,7 +80,12 @@ export type IdentityOrgScope =
   | { column: string }
   | {
       column: string;
-      references: { table: string; column: string; orgColumn: string };
+      references: {
+        schema?: string;
+        table: string;
+        column: string;
+        orgColumn: string;
+      };
     };
 
 /**
@@ -78,6 +95,8 @@ export type IdentityOrgScope =
  * offboarding.
  */
 export type AppIdentityColumn = {
+  /** PostgreSQL schema containing `table`. Omitted resolves to the app's configured `database.schema`. */
+  schema?: string;
   table: string;
   column: string;
   /** What an email change does to rows holding the old address. */
@@ -452,8 +471,53 @@ const FIRST_PARTY_APP_IDENTITY_COLUMNS: readonly AppIdentityColumn[] = [
   ),
 ];
 
-const samePolicy = (a: AppIdentityColumn, b: AppIdentityColumn) =>
-  JSON.stringify({ ...a, reason: "" }) === JSON.stringify({ ...b, reason: "" });
+const VALID_EMAIL_CHANGES = new Set<IdentityEmailChange>([
+  "rekey",
+  "delete",
+  "retain",
+]);
+const VALID_OFFBOARDS = new Set<IdentityOffboard>([
+  "transfer",
+  "delete",
+  "revoke",
+  "retain",
+]);
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalJson(item)).join(",")}]`;
+  }
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record)
+      .filter((key) => record[key] !== undefined)
+      .sort();
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+const samePolicy = (a: AppIdentityColumn, b: AppIdentityColumn) => {
+  const { reason: _ar, schema: _as, ...restA } = a;
+  const { reason: _br, schema: _bs, ...restB } = b;
+  return canonicalJson(restA) === canonicalJson(restB);
+};
+
+export function formatIdentityTableRef(schema: string, table: string): string {
+  return schema === DEFAULT_DB_SCHEMA
+    ? quote(table)
+    : `${quote(schema)}.${quote(table)}`;
+}
+
+export function formatIdentityColumnKey(
+  schema: string,
+  table: string,
+  column: string,
+): string {
+  return schema === DEFAULT_DB_SCHEMA
+    ? `${table}.${column}`
+    : `${schema}.${table}.${column}`;
+}
 
 /**
  * Declare how an app's own identity-shaped columns behave on email change and
@@ -476,8 +540,19 @@ export function registerIdentityColumns(
   );
   const registry = appIdentityRegistry();
   for (const entry of columns) {
-    const key = `${entry.table}.${entry.column}`;
-    const builtIn = firstParty.get(key);
+    if (entry.schema !== undefined) assertValidDbSchemaName(entry.schema);
+    if (entry.orgScope && "references" in entry.orgScope) {
+      if (entry.orgScope.references.schema !== undefined) {
+        assertValidDbSchemaName(entry.orgScope.references.schema);
+      }
+    }
+    const effectiveSchema = assertValidDbSchemaName(
+      entry.schema ?? getAppConfig().database.schema,
+    );
+    const dedicated = isDedicatedAppDbSchema(effectiveSchema);
+    const key = `${effectiveSchema}::${entry.table}.${entry.column}`;
+    const publicKey = `${entry.table}.${entry.column}`;
+    const builtIn = dedicated ? undefined : firstParty.get(publicKey);
     if (builtIn && samePolicy(builtIn, entry)) continue;
     const identifiers = [entry.table, entry.column];
     if (entry.orgScope) {
@@ -492,10 +567,10 @@ export function registerIdentityColumns(
     for (const identifier of identifiers)
       if (!SQL_IDENTIFIER.test(identifier))
         throw new Error(
-          `Invalid identity column identifier ${identifier} in ${key}.`,
+          `Invalid identity column identifier ${identifier} in ${publicKey}.`,
         );
     if (!entry.reason?.trim())
-      throw new Error(`Identity column ${key} needs a reason.`);
+      throw new Error(`Identity column ${publicKey} needs a reason.`);
     if (
       entry.mode === "secret-scope" &&
       (entry.emailChange === "delete" ||
@@ -503,19 +578,203 @@ export function registerIdentityColumns(
         entry.offboard === "revoke")
     )
       throw new Error(
-        `Identity column ${key} is secret-scoped; it can only be rekeyed or retained on email change and deleted or retained on offboard.`,
+        `Identity column ${publicKey} is secret-scoped; it can only be rekeyed or retained on email change and deleted or retained on offboard.`,
       );
-    if (core.has(key) || builtIn)
+    if (!dedicated && (core.has(publicKey) || builtIn))
       throw new Error(
-        `Identity column ${key} is owned by the framework registry and cannot be redeclared by an app.`,
+        `Identity column ${publicKey} is owned by the framework registry and cannot be redeclared by an app.`,
       );
     const existing = registry.get(key);
     if (existing && !samePolicy(existing, entry))
       throw new Error(
-        `Identity column ${key} was declared twice with different policies.`,
+        `Identity column ${publicKey} was declared twice with different policies.`,
       );
     registry.set(key, entry);
   }
+}
+
+/**
+ * Persist app-registered identity column policies into `public.settings` so
+ * sibling apps sharing the same database can offboard and rekey across all
+ * schemas without loading every app's module graph in-process.
+ */
+export async function syncRegisteredIdentityColumns(): Promise<void> {
+  const registry = appIdentityRegistry();
+  if (registry.size === 0) return;
+  const defaultSchema = assertValidDbSchemaName(getAppConfig().database.schema);
+  const bySchema = new Map<string, AppIdentityColumn[]>();
+  for (const entry of registry.values()) {
+    const schema = assertValidDbSchemaName(entry.schema ?? defaultSchema);
+    const list = bySchema.get(schema) ?? [];
+    list.push({ ...entry, schema });
+    bySchema.set(schema, list);
+  }
+  for (const [schema, columns] of bySchema) {
+    await putSetting(`${IDENTITY_COLUMNS_SETTING_PREFIX}${schema}`, {
+      schema,
+      columns,
+      updatedAt: Date.now(),
+    });
+  }
+}
+
+/**
+ * Parse persisted `framework.identity_columns:<schema>` rows from
+ * `public.settings`. Malformed JSON or invalid policy entries throw loudly.
+ */
+export function parsePersistedIdentityColumnsRows(
+  rows: readonly Record<string, unknown>[],
+): AppIdentityColumn[] {
+  const result: AppIdentityColumn[] = [];
+  for (const row of rows) {
+    const key = String(row.key ?? "");
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(String(row.value));
+    } catch (error) {
+      throw new Error(
+        `Invalid persisted identity column policy JSON at ${key}.`,
+        { cause: error },
+      );
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error(
+        `Invalid persisted identity column policy payload at ${key}.`,
+      );
+    }
+    const payload = parsed as Record<string, unknown>;
+    const payloadSchema =
+      typeof payload.schema === "string"
+        ? assertValidDbSchemaName(payload.schema)
+        : undefined;
+    if (!Array.isArray(payload.columns)) {
+      throw new Error(
+        `Persisted identity column policy ${key} is missing a columns array.`,
+      );
+    }
+    for (const raw of payload.columns) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        throw new Error(
+          `Persisted identity column policy ${key} contains a non-object entry.`,
+        );
+      }
+      const entry = raw as Record<string, unknown>;
+      const schemaRaw = entry.schema ?? payloadSchema;
+      if (typeof schemaRaw !== "string") {
+        throw new Error(
+          `Persisted identity column policy ${key} entry is missing schema.`,
+        );
+      }
+      const schema = assertValidDbSchemaName(schemaRaw);
+      const table = entry.table;
+      const column = entry.column;
+      const emailChange = entry.emailChange;
+      const offboard = entry.offboard;
+      const reason = entry.reason;
+      if (
+        typeof table !== "string" ||
+        !SQL_IDENTIFIER.test(table) ||
+        typeof column !== "string" ||
+        !SQL_IDENTIFIER.test(column) ||
+        typeof emailChange !== "string" ||
+        !VALID_EMAIL_CHANGES.has(emailChange as IdentityEmailChange) ||
+        typeof offboard !== "string" ||
+        !VALID_OFFBOARDS.has(offboard as IdentityOffboard) ||
+        typeof reason !== "string" ||
+        !reason.trim()
+      ) {
+        throw new Error(
+          `Persisted identity column policy ${key} contains an invalid entry.`,
+        );
+      }
+      if (
+        entry.mode !== undefined &&
+        entry.mode !== "email" &&
+        entry.mode !== "secret-scope"
+      ) {
+        throw new Error(
+          `Persisted identity column policy ${key} contains an invalid mode.`,
+        );
+      }
+      let orgScope: IdentityOrgScope | undefined;
+      if (entry.orgScope !== undefined) {
+        if (
+          !entry.orgScope ||
+          typeof entry.orgScope !== "object" ||
+          Array.isArray(entry.orgScope)
+        ) {
+          throw new Error(
+            `Persisted identity column policy ${key} contains an invalid orgScope.`,
+          );
+        }
+        const scopeObj = entry.orgScope as Record<string, unknown>;
+        if (
+          typeof scopeObj.column !== "string" ||
+          !SQL_IDENTIFIER.test(scopeObj.column)
+        ) {
+          throw new Error(
+            `Persisted identity column policy ${key} contains an invalid orgScope.column.`,
+          );
+        }
+        if ("references" in scopeObj && scopeObj.references !== undefined) {
+          if (
+            !scopeObj.references ||
+            typeof scopeObj.references !== "object" ||
+            Array.isArray(scopeObj.references)
+          ) {
+            throw new Error(
+              `Persisted identity column policy ${key} contains an invalid orgScope.references.`,
+            );
+          }
+          const ref = scopeObj.references as Record<string, unknown>;
+          const refSchema =
+            ref.schema !== undefined
+              ? typeof ref.schema === "string"
+                ? assertValidDbSchemaName(ref.schema)
+                : (() => {
+                    throw new Error(
+                      `Persisted identity column policy ${key} contains an invalid orgScope.references.schema.`,
+                    );
+                  })()
+              : undefined;
+          if (
+            typeof ref.table !== "string" ||
+            !SQL_IDENTIFIER.test(ref.table) ||
+            typeof ref.column !== "string" ||
+            !SQL_IDENTIFIER.test(ref.column) ||
+            typeof ref.orgColumn !== "string" ||
+            !SQL_IDENTIFIER.test(ref.orgColumn)
+          ) {
+            throw new Error(
+              `Persisted identity column policy ${key} contains an invalid orgScope.references target.`,
+            );
+          }
+          orgScope = {
+            column: scopeObj.column,
+            references: {
+              ...(refSchema ? { schema: refSchema } : {}),
+              table: ref.table,
+              column: ref.column,
+              orgColumn: ref.orgColumn,
+            },
+          };
+        } else {
+          orgScope = { column: scopeObj.column };
+        }
+      }
+      result.push({
+        schema,
+        table,
+        column,
+        emailChange: emailChange as IdentityEmailChange,
+        offboard: offboard as IdentityOffboard,
+        ...(entry.mode ? { mode: entry.mode } : {}),
+        ...(orgScope ? { orgScope } : {}),
+        reason,
+      });
+    }
+  }
+  return result;
 }
 
 /** Test-only reset for the app declaration registry. */
@@ -525,43 +784,82 @@ export function __resetAppIdentityColumnsForTests(): void {
 
 function columnsByTable(
   rows: readonly Record<string, unknown>[],
-): Map<string, Set<string>> {
-  const tables = new Map<string, Set<string>>();
+): Map<string, { schema: string; table: string; columns: Set<string> }> {
+  const tables = new Map<
+    string,
+    { schema: string; table: string; columns: Set<string> }
+  >();
   for (const row of rows) {
+    const schema =
+      typeof row.table_schema === "string" && row.table_schema
+        ? row.table_schema
+        : DEFAULT_DB_SCHEMA;
     const table = String(row.table_name ?? "");
     const column = String(row.column_name ?? "");
     if (!table || !column) continue;
-    const columns = tables.get(table) ?? new Set<string>();
-    columns.add(column);
-    tables.set(table, columns);
+    const key = `${schema}.${table}`;
+    const existing = tables.get(key) ?? {
+      schema,
+      table,
+      columns: new Set<string>(),
+    };
+    existing.columns.add(column);
+    tables.set(key, existing);
   }
   return tables;
 }
 
 /**
- * The complete identity policy for one database schema: the framework
- * registry, app declarations, and share tables recognized by the
- * `createSharesTable()` shape. Throws on the first identity-shaped column
- * with no policy, so callers never run an incomplete migration.
+ * The complete identity policy across database schemas: the framework
+ * registry in `public`, persisted app declarations, in-process app
+ * declarations, and share tables recognized by the `createSharesTable()` shape.
+ * Throws on the first identity-shaped column with no policy, so callers never
+ * run an incomplete migration.
  */
 export function resolveIdentityColumns(
   rows: readonly Record<string, unknown>[],
+  persistedColumns: readonly AppIdentityColumn[] = [],
 ): IdentityColumn[] {
-  const entries: IdentityColumn[] = [
-    ...IDENTITY_REKEY_COLUMNS,
-    ...[
-      ...FIRST_PARTY_APP_IDENTITY_COLUMNS,
-      ...appIdentityRegistry().values(),
-    ].map(
-      ({ reason: _reason, mode, ...entry }): IdentityColumn =>
-        mode === "secret-scope" ? { ...entry, mode } : entry,
-    ),
-  ];
+  const entries: IdentityColumn[] = IDENTITY_REKEY_COLUMNS.map((entry) => ({
+    ...entry,
+    schema: DEFAULT_DB_SCHEMA,
+  }));
+  const appPolicies = new Map<string, AppIdentityColumn>();
+  const recordAppPolicy = (entry: AppIdentityColumn, schema: string) => {
+    const key = `${schema}.${entry.table}.${entry.column}`;
+    const existing = appPolicies.get(key);
+    if (existing && !samePolicy(existing, entry)) {
+      throw new Error(
+        `Identity column ${formatIdentityColumnKey(schema, entry.table, entry.column)} has conflicting policies.`,
+      );
+    }
+    if (!existing) appPolicies.set(key, { ...entry, schema });
+  };
+
+  for (const entry of FIRST_PARTY_APP_IDENTITY_COLUMNS) {
+    recordAppPolicy(entry, DEFAULT_DB_SCHEMA);
+  }
+  for (const entry of persistedColumns) {
+    const schema = assertValidDbSchemaName(entry.schema ?? DEFAULT_DB_SCHEMA);
+    recordAppPolicy(entry, schema);
+  }
+  const activeSchema = assertValidDbSchemaName(getAppConfig().database.schema);
+  for (const entry of appIdentityRegistry().values()) {
+    const schema = assertValidDbSchemaName(entry.schema ?? activeSchema);
+    recordAppPolicy(entry, schema);
+  }
+  for (const { reason: _reason, mode, ...entry } of appPolicies.values()) {
+    entries.push(mode === "secret-scope" ? { ...entry, mode } : entry);
+  }
+
   const registered = new Set(
-    entries.map(({ table, column }) => `${table}.${column}`),
+    entries.map(
+      ({ schema, table, column }) =>
+        `${schema ?? DEFAULT_DB_SCHEMA}.${table}.${column}`,
+    ),
   );
   const tables = columnsByTable(rows);
-  for (const [table, columns] of tables) {
+  for (const { schema, table, columns } of tables.values()) {
     if (
       !columns.has("resource_id") ||
       !columns.has("principal_type") ||
@@ -570,24 +868,40 @@ export function resolveIdentityColumns(
       continue;
     // Same policy as the framework's own share tables: user grants follow an
     // email change and are revoked on offboard; the granter is attribution.
-    if (!registered.has(`${table}.principal_id`))
-      entries.push({ table, column: "principal_id", mode: "user-share" });
-    if (columns.has("created_by") && !registered.has(`${table}.created_by`))
-      entries.push({ table, column: "created_by" });
+    if (!registered.has(`${schema}.${table}.principal_id`))
+      entries.push({
+        schema,
+        table,
+        column: "principal_id",
+        mode: "user-share",
+      });
+    if (
+      columns.has("created_by") &&
+      !registered.has(`${schema}.${table}.created_by`)
+    )
+      entries.push({ schema, table, column: "created_by" });
   }
   const resolved = new Set(
-    entries.map(({ table, column }) => `${table}.${column}`),
+    entries.map(
+      ({ schema, table, column }) =>
+        `${schema ?? DEFAULT_DB_SCHEMA}.${table}.${column}`,
+    ),
   );
-  for (const [table, columns] of tables) {
+  for (const { schema, table, columns } of tables.values()) {
     for (const column of columns) {
       if (!IDENTITY_COLUMN_PATTERN.test(column)) continue;
-      const key = `${table}.${column}`;
+      const fullKey = `${schema}.${table}.${column}`;
+      const publicKey = `${table}.${column}`;
       // owner_email is intentionally swept at runtime because extensions and
       // app-owned stores may add it without a core migration release.
-      if (resolved.has(key) || column === "owner_email") continue;
-      if (IDENTITY_REKEY_IGNORED_COLUMNS.has(key)) continue;
+      if (resolved.has(fullKey) || column === "owner_email") continue;
+      if (
+        schema === DEFAULT_DB_SCHEMA &&
+        IDENTITY_REKEY_IGNORED_COLUMNS.has(publicKey)
+      )
+        continue;
       throw new Error(
-        `${key} looks identity-bearing but has no identity policy; declare it with registerIdentityColumns() from @agent-native/core/org. Refusing to run an incomplete identity migration.`,
+        `${formatIdentityColumnKey(schema, table, column)} looks identity-bearing but has no identity policy; declare it with registerIdentityColumns() from @agent-native/core/org. Refusing to run an incomplete identity migration.`,
       );
     }
   }
@@ -613,21 +927,101 @@ export function sessionUserColumn(
 
 export function assertIdentityColumnRows(
   rows: readonly Record<string, unknown>[],
+  persistedColumns: readonly AppIdentityColumn[] = [],
 ): IdentityColumn[] {
-  return resolveIdentityColumns(rows);
+  return resolveIdentityColumns(rows, persistedColumns);
 }
 
 export const IDENTITY_SCHEMA_COLUMNS_QUERY = sql`
-  SELECT table_name, column_name FROM information_schema.columns
-  WHERE table_schema = 'public'
-  ORDER BY table_name, column_name
+  SELECT c.table_schema, c.table_name, c.column_name
+  FROM information_schema.columns c
+  INNER JOIN information_schema.tables t
+    ON t.table_schema = c.table_schema
+   AND t.table_name = c.table_name
+   AND t.table_type = 'BASE TABLE'
+  WHERE c.table_schema NOT IN ('information_schema', 'drizzle')
+    AND LEFT(c.table_schema, 3) <> 'pg_'
+  ORDER BY c.table_schema, c.table_name, c.column_name
 `;
+
+/**
+ * Filter multi-schema catalog rows to schemas owned by Agent-Native apps:
+ * `public`, the active configured schema, any `app_*` schema, and any custom
+ * schema recorded in `public.settings` (`framework.identity_columns:<schema>`
+ * or `framework.database_identity:<schema>`). External schemas sharing the
+ * same database (e.g. `external_data`, `auth`, `storage`) are left untouched.
+ */
+export function filterOwnedIdentitySchemaRows(
+  rows: readonly Record<string, unknown>[],
+  ownedSchemas: ReadonlySet<string>,
+): Record<string, unknown>[] {
+  return rows.filter((row) => {
+    const schema =
+      typeof row.table_schema === "string" && row.table_schema
+        ? row.table_schema
+        : DEFAULT_DB_SCHEMA;
+    return (
+      schema === DEFAULT_DB_SCHEMA ||
+      schema.startsWith("app_") ||
+      ownedSchemas.has(schema)
+    );
+  });
+}
+
+export function extractOwnedSchemasFromSettingsKeys(
+  keys: readonly string[],
+): Set<string> {
+  const schemas = new Set<string>([
+    DEFAULT_DB_SCHEMA,
+    getAppConfig().database.schema,
+  ]);
+  const identityPrefix = `${DATABASE_IDENTITY_SETTING_KEY}:`;
+  for (const key of keys) {
+    if (key.startsWith(IDENTITY_COLUMNS_SETTING_PREFIX)) {
+      const schema = key.slice(IDENTITY_COLUMNS_SETTING_PREFIX.length);
+      if (schema) schemas.add(schema);
+    } else if (key.startsWith(identityPrefix)) {
+      const schema = key.slice(identityPrefix.length);
+      if (schema) schemas.add(schema);
+    }
+  }
+  return schemas;
+}
+
+function hasPublicSettingsTable(
+  rows: readonly Record<string, unknown>[],
+): boolean {
+  const settings = columnsByTable(rows).get(`${DEFAULT_DB_SCHEMA}.settings`);
+  return Boolean(
+    settings && settings.columns.has("key") && settings.columns.has("value"),
+  );
+}
 
 export async function assertIdentityColumnsRegistered(
   db: IdentityRekeyDb,
 ): Promise<IdentityColumn[]> {
   const rows = await db.unsafe(IDENTITY_SCHEMA_COLUMNS_QUERY.sql);
-  return resolveIdentityColumns(rows);
+  let persisted: AppIdentityColumn[] = [];
+  const ownedKeys: string[] = [];
+  if (hasPublicSettingsTable(rows)) {
+    const settingsRows = await db.unsafe(
+      `SELECT key, value FROM public.settings WHERE key LIKE $1 OR key LIKE $2`,
+      [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
+    );
+    const policyRows = settingsRows.filter((row) =>
+      String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
+    );
+    persisted = parsePersistedIdentityColumnsRows(policyRows);
+    for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
+  }
+  const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+  return resolveIdentityColumns(
+    filterOwnedIdentitySchemaRows(rows, ownedSchemas),
+    persisted,
+  );
 }
 
 const quote = (value: string) => {
@@ -639,10 +1033,11 @@ const quote = (value: string) => {
 async function columns(
   db: IdentityRekeyDb,
   table: string,
+  schema: string = DEFAULT_DB_SCHEMA,
 ): Promise<Set<string>> {
   const rows = await db.unsafe(
-    `SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = $1`,
-    [table],
+    `SELECT column_name FROM information_schema.columns WHERE table_schema = $1 AND table_name = $2`,
+    [schema, table],
   );
   return new Set(rows.map((row) => String(row.column_name)));
 }
@@ -1280,10 +1675,17 @@ export async function rekeyIdentity(
     options.dryRun === true,
   );
   for (const entry of identityColumns) {
+    const entrySchema = entry.schema ?? DEFAULT_DB_SCHEMA;
+    const tableRef = formatIdentityTableRef(entrySchema, entry.table);
+    const countKey = formatIdentityColumnKey(
+      entrySchema,
+      entry.table,
+      entry.column,
+    );
     if (
-      entry.table === "user" ||
+      (entrySchema === DEFAULT_DB_SCHEMA && entry.table === "user") ||
       entry.emailChange === "retain" ||
-      handledGrantOwners.has(`${entry.table}.${entry.column}`)
+      handledGrantOwners.has(countKey)
     )
       continue;
     if (entry.mode === "unsupported-oauth") {
@@ -1408,11 +1810,11 @@ export async function rekeyIdentity(
       }
       continue;
     }
-    const available = await columns(db, entry.table);
+    const available = await columns(db, entry.table, entrySchema);
     if (!available.size) continue;
     if (!available.has(entry.column))
       throw new Error(
-        `Registered identity column ${entry.table}.${entry.column} is missing; refusing an incomplete rekey.`,
+        `Registered identity column ${countKey} is missing; refusing an incomplete rekey.`,
       );
     if (entry.mode === "user-share" && !available.has("principal_type"))
       throw new Error(
@@ -1500,12 +1902,13 @@ export async function rekeyIdentity(
 
     const { sql, args } = predicate(entry, oldEmail);
     const where = `(${sql})`;
+    // raw-sql-ok: validated schema, table, and column identifiers
     const rows = await db.unsafe(
-      `SELECT COUNT(*)::int AS count FROM ${quote(entry.table)} WHERE ${where}`,
+      `SELECT COUNT(*)::int AS count FROM ${tableRef} WHERE ${where}`,
       args,
     );
     const count = Number(rows[0]?.count ?? 0);
-    counts[`${entry.table}.${entry.column}`] = count;
+    counts[countKey] = count;
     if (entry.mode === "subject") {
       const destination = await db.unsafe(
         `SELECT subject_id, EXISTS (SELECT 1 FROM app_secrets WHERE scope = 'user' AND scope_id = s.subject_id) AS holds_secrets FROM identity_subjects s WHERE email = LOWER($1) LIMIT 1`,
@@ -1525,10 +1928,8 @@ export async function rekeyIdentity(
 
     if (entry.emailChange === "delete") {
       if (!options.dryRun)
-        await db.unsafe(
-          `DELETE FROM ${quote(entry.table)} WHERE ${where}`,
-          args,
-        );
+        // raw-sql-ok: validated schema, table, and column identifiers
+        await db.unsafe(`DELETE FROM ${tableRef} WHERE ${where}`, args);
     } else if (entry.mode === "user-scope") {
       const destination = await db.unsafe(
         `SELECT 1 FROM app_secrets source JOIN app_secrets target ON target.key = source.key AND target.scope = source.scope WHERE ((source.scope = 'user' AND LOWER(source.scope_id) = LOWER($1)) OR (source.scope = 'workspace' AND LOWER(source.scope_id) = LOWER($2))) AND ((target.scope = 'user' AND LOWER(target.scope_id) = LOWER($3)) OR (target.scope = 'workspace' AND LOWER(target.scope_id) = LOWER($4))) LIMIT 1`,
@@ -1551,8 +1952,9 @@ export async function rekeyIdentity(
         );
     } else if (entry.mode === "secret-scope") {
       if (!options.dryRun)
+        // raw-sql-ok: validated schema, table, and column identifiers
         await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = CASE WHEN LOWER("secret_scope") = 'user' AND LOWER(${quote(entry.column)}) = LOWER($5) THEN $6 WHEN LOWER("secret_scope") = 'user' THEN $7 WHEN LOWER("secret_scope") = 'workspace' AND LOWER(${quote(entry.column)}) = LOWER($8) THEN $9 ELSE $10 END WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = CASE WHEN LOWER("secret_scope") = 'user' AND LOWER(${quote(entry.column)}) = LOWER($5) THEN $6 WHEN LOWER("secret_scope") = 'user' THEN $7 WHEN LOWER("secret_scope") = 'workspace' AND LOWER(${quote(entry.column)}) = LOWER($8) THEN $9 ELSE $10 END WHERE ${where}`,
           [
             ...args,
             oldEmail,
@@ -1587,8 +1989,9 @@ export async function rekeyIdentity(
         continue;
       }
       if (!options.dryRun)
+        // raw-sql-ok: validated schema, table, and column identifiers
         await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = $2 WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = $2 WHERE ${where}`,
           [...args, newEmail],
         );
     } else if (entry.mode === "viewer-consent") {
@@ -1606,8 +2009,9 @@ export async function rekeyIdentity(
           [...args, newEmail],
         );
     } else if (entry.mode === "user-share") {
+      // raw-sql-ok: validated schema, table, and column identifiers
       const collisionRows = await db.unsafe(
-        `SELECT 1 FROM ${quote(entry.table)} source JOIN ${quote(entry.table)} target ON target.resource_id = source.resource_id AND target.principal_type = source.principal_type AND LOWER(target.principal_id) = LOWER($2) WHERE source.principal_type = 'user' AND LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
+        `SELECT 1 FROM ${tableRef} source JOIN ${tableRef} target ON target.resource_id = source.resource_id AND target.principal_type = source.principal_type AND LOWER(target.principal_id) = LOWER($2) WHERE source.principal_type = 'user' AND LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
         [...args, newEmail],
       );
       if (collisionRows.length)
@@ -1615,8 +2019,9 @@ export async function rekeyIdentity(
           "Share grant collision detected; no identity data was changed.",
         );
       if (!options.dryRun)
+        // raw-sql-ok: validated schema, table, and column identifiers
         await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = $2 WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = $2 WHERE ${where}`,
           [...args, newEmail],
         );
     } else if (entry.mode === "state-session") {
@@ -1635,14 +2040,16 @@ export async function rekeyIdentity(
         );
     } else if (entry.mode === "owner") {
       if (!options.dryRun)
+        // raw-sql-ok: validated schema, table, and column identifiers
         await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = CASE WHEN LOWER(${quote(entry.column)}) = LOWER($1) THEN $3 ELSE 'user:' || $3 END WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = CASE WHEN LOWER(${quote(entry.column)}) = LOWER($1) THEN $3 ELSE 'user:' || $3 END WHERE ${where}`,
           [...args, newEmail],
         );
     } else if (entry.mode === "scope-key") {
       if (!options.dryRun)
+        // raw-sql-ok: validated schema, table, and column identifiers
         await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = CASE WHEN LOWER(${quote(entry.column)}) = LOWER($1) THEN $3 ELSE 'user:' || $3 END WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = CASE WHEN LOWER(${quote(entry.column)}) = LOWER($1) THEN $3 ELSE 'user:' || $3 END WHERE ${where}`,
           [...args, newEmail],
         );
     } else {
@@ -1650,8 +2057,9 @@ export async function rekeyIdentity(
         const sameKey = entry.uniqueWith
           .map((column) => `target.${quote(column)} = source.${quote(column)}`)
           .join(" AND ");
+        // raw-sql-ok: validated schema, table, and column identifiers
         const collisionRows = await db.unsafe(
-          `SELECT 1 FROM ${quote(entry.table)} source JOIN ${quote(entry.table)} target ON ${sameKey} AND LOWER(target.${quote(entry.column)}) = LOWER($2) WHERE LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
+          `SELECT 1 FROM ${tableRef} source JOIN ${tableRef} target ON ${sameKey} AND LOWER(target.${quote(entry.column)}) = LOWER($2) WHERE LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
           [oldEmail, newEmail],
         );
         if (collisionRows.length)
@@ -1660,11 +2068,12 @@ export async function rekeyIdentity(
           );
       }
       if (!options.dryRun) {
+        // raw-sql-ok: validated schema, table, and column identifiers
         const update = await db.unsafe(
-          `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = $${args.length + 1} WHERE ${where}`,
+          `UPDATE ${tableRef} SET ${quote(entry.column)} = $${args.length + 1} WHERE ${where}`,
           [...args, newEmail],
         );
-        counts[`${entry.table}.${entry.column}`] = update.count ?? count;
+        counts[countKey] = update.count ?? count;
       }
     }
   }
@@ -1771,17 +2180,52 @@ export async function rekeyIdentity(
   const registeredOwnerEmailTables = new Set(
     identityColumns
       .filter(({ column }) => column === "owner_email")
-      .map(({ table }) => table),
+      .map(({ schema, table }) => `${schema ?? DEFAULT_DB_SCHEMA}.${table}`),
   );
-  const dynamicOwnerColumns = await db.unsafe(
-    `SELECT table_name, data_type, udt_name FROM information_schema.columns WHERE table_schema = 'public' AND column_name = 'owner_email' ORDER BY table_name`,
+  const sweepSettingsKeys = identityColumns
+    .map((entry) => entry.schema)
+    .filter((s): s is string => typeof s === "string" && s.length > 0)
+    .map((s) => `${DATABASE_IDENTITY_SETTING_KEY}:${s}`);
+  if (settingsColumns.has("key")) {
+    const ownedRows = await db.unsafe(
+      `SELECT key FROM public.settings WHERE key LIKE $1 OR key LIKE $2`,
+      [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
+    );
+    for (const row of ownedRows) {
+      if (typeof row.key === "string") sweepSettingsKeys.push(row.key);
+    }
+  }
+  const ownedSchemasForSweep =
+    extractOwnedSchemasFromSettingsKeys(sweepSettingsKeys);
+  const dynamicOwnerColumns = filterOwnedIdentitySchemaRows(
+    await db.unsafe(
+      `SELECT c.table_schema, c.table_name, c.data_type, c.udt_name
+       FROM information_schema.columns c
+       INNER JOIN information_schema.tables t
+         ON t.table_schema = c.table_schema
+        AND t.table_name = c.table_name
+        AND t.table_type = 'BASE TABLE'
+       WHERE c.table_schema NOT IN ('information_schema', 'drizzle')
+         AND LEFT(c.table_schema, 3) <> 'pg_'
+         AND c.column_name = 'owner_email'
+       ORDER BY c.table_schema, c.table_name`,
+    ),
+    ownedSchemasForSweep,
   );
   for (const column of dynamicOwnerColumns) {
+    const schema =
+      typeof column.table_schema === "string" && column.table_schema
+        ? column.table_schema
+        : DEFAULT_DB_SCHEMA;
     const table = String(column.table_name);
+    const fullTable = `${schema}.${table}`;
     if (
-      registeredOwnerEmailTables.has(table) ||
-      table === "agent_audit_log" ||
-      table === "tool_history"
+      registeredOwnerEmailTables.has(fullTable) ||
+      (schema === DEFAULT_DB_SCHEMA &&
+        (table === "agent_audit_log" || table === "tool_history"))
     )
       continue;
     if (
@@ -1791,18 +2235,22 @@ export async function rekeyIdentity(
       String(column.udt_name) !== "citext"
     )
       throw new Error(
-        `Unsupported ${table}.owner_email type ${String(column.data_type)}; refusing an incomplete identity rekey.`,
+        `Unsupported ${formatIdentityColumnKey(schema, table, "owner_email")} type ${String(column.data_type)}; refusing an incomplete identity rekey.`,
       );
+    const tableRef = formatIdentityTableRef(schema, table);
+    const countKey = formatIdentityColumnKey(schema, table, "owner_email");
     const ownerColumn = quote("owner_email");
+    // raw-sql-ok: validated schema and table identifiers
     const rows = await db.unsafe(
-      `SELECT COUNT(*)::int AS count FROM ${quote(table)} WHERE LOWER(${ownerColumn}) = LOWER($1)`,
+      `SELECT COUNT(*)::int AS count FROM ${tableRef} WHERE LOWER(${ownerColumn}) = LOWER($1)`,
       [oldEmail],
     );
     const count = Number(rows[0]?.count ?? 0);
-    counts[`${table}.owner_email`] = count;
+    counts[countKey] = count;
     if (count && !options.dryRun)
+      // raw-sql-ok: validated schema and table identifiers
       await db.unsafe(
-        `UPDATE ${quote(table)} SET ${ownerColumn} = $1 WHERE LOWER(${ownerColumn}) = LOWER($2)`,
+        `UPDATE ${tableRef} SET ${ownerColumn} = $1 WHERE LOWER(${ownerColumn}) = LOWER($2)`,
         [newEmail, oldEmail],
       );
   }

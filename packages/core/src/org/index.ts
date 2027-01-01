@@ -1,8 +1,15 @@
 import type { DbExec } from "../db/client.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
 import {
-  assertIdentityColumnRows,
+  IDENTITY_COLUMNS_SETTING_PREFIX,
   IDENTITY_SCHEMA_COLUMNS_QUERY,
+  extractOwnedSchemasFromSettingsKeys,
+  filterOwnedIdentitySchemaRows,
+  parsePersistedIdentityColumnsRows,
+  resolveIdentityColumns,
+  type AppIdentityColumn,
 } from "../identity/rekey.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
 
 function lazyFunction<TModule, TKey extends keyof TModule>(
   load: () => Promise<TModule>,
@@ -143,7 +150,39 @@ export async function assertIdentityColumnsRegistered(
 ): Promise<void> {
   // raw-sql-ok: this imported fragment contains only the fixed schema query shared with rekey.
   const { rows } = await db.execute(IDENTITY_SCHEMA_COLUMNS_QUERY);
-  assertIdentityColumnRows(rows);
+  const settingsCols = new Set(
+    rows
+      .filter((row) => {
+        const schema =
+          typeof row.table_schema === "string" && row.table_schema
+            ? row.table_schema
+            : DEFAULT_DB_SCHEMA;
+        return schema === DEFAULT_DB_SCHEMA && row.table_name === "settings";
+      })
+      .map((row) => String(row.column_name ?? "")),
+  );
+  let persisted: AppIdentityColumn[] = [];
+  const ownedKeys: string[] = [];
+  if (settingsCols.has("key") && settingsCols.has("value")) {
+    const settingsRes = await db.execute({
+      sql: `SELECT key, value FROM public.settings WHERE key LIKE ? OR key LIKE ?`,
+      args: [
+        `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+        `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+      ],
+    });
+    const settingsRows = settingsRes.rows as Array<Record<string, unknown>>;
+    const policyRows = settingsRows.filter((row) =>
+      String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
+    );
+    persisted = parsePersistedIdentityColumnsRows(policyRows);
+    for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
+  }
+  const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+  resolveIdentityColumns(
+    filterOwnedIdentitySchemaRows(rows, ownedSchemas),
+    persisted,
+  );
 }
 export {
   checkWorkspaceAppAccess,

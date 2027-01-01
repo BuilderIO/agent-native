@@ -2,9 +2,19 @@ import { randomUUID } from "node:crypto";
 
 import { ensureAuditTables } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
+import { DEFAULT_DB_SCHEMA } from "../db/schema-name.js";
+import { DATABASE_IDENTITY_SETTING_KEY } from "../server/database-identity.js";
 import {
+  IDENTITY_COLUMNS_SETTING_PREFIX,
+  IDENTITY_SCHEMA_COLUMNS_QUERY,
+  extractOwnedSchemasFromSettingsKeys,
+  filterOwnedIdentitySchemaRows,
+  formatIdentityColumnKey,
+  formatIdentityTableRef,
+  parsePersistedIdentityColumnsRows,
   resolveIdentityColumns,
   sessionUserColumn,
+  type AppIdentityColumn,
   type IdentityColumn,
 } from "./rekey.js";
 import { identityCredentialLockKey } from "./retired-emails.js";
@@ -153,22 +163,66 @@ export async function offboardMember(
       args: orgId ? [oldEmail, orgId] : [oldEmail],
     });
 
-    const schema = await tx.execute({
-      sql: `SELECT table_name, column_name FROM information_schema.columns
-            WHERE table_schema = 'public'
-            ORDER BY table_name, column_name`,
-    });
-    const identityColumns = resolveIdentityColumns(
-      schema.rows as Array<Record<string, unknown>>,
-    );
-    const tableColumns = new Map<string, Set<string>>();
+    // raw-sql-ok: this imported fragment contains only the fixed schema query shared with rekey.
+    const schema = await tx.execute(IDENTITY_SCHEMA_COLUMNS_QUERY);
+    const tableColumns = new Map<
+      string,
+      { schema: string; table: string; columns: Set<string> }
+    >();
     for (const row of schema.rows) {
+      const tableSchema =
+        typeof row.table_schema === "string" && row.table_schema
+          ? row.table_schema
+          : DEFAULT_DB_SCHEMA;
       const table = String(row.table_name ?? "");
       const column = String(row.column_name ?? "");
       if (!table || !column) continue;
-      const columns = tableColumns.get(table) ?? new Set<string>();
-      columns.add(column);
-      tableColumns.set(table, columns);
+      const key = `${tableSchema}.${table}`;
+      const existing = tableColumns.get(key) ?? {
+        schema: tableSchema,
+        table,
+        columns: new Set<string>(),
+      };
+      existing.columns.add(column);
+      tableColumns.set(key, existing);
+    }
+    const publicCols = (table: string): Set<string> | undefined =>
+      tableColumns.get(`${DEFAULT_DB_SCHEMA}.${table}`)?.columns;
+
+    let persisted: AppIdentityColumn[] = [];
+    const ownedKeys: string[] = [];
+    const settingsCols = publicCols("settings");
+    if (settingsCols?.has("key") && settingsCols.has("value")) {
+      const settingsRes = await tx.execute({
+        sql: `SELECT key, value FROM public.settings WHERE key LIKE ? OR key LIKE ?`,
+        args: [
+          `${IDENTITY_COLUMNS_SETTING_PREFIX}%`,
+          `${DATABASE_IDENTITY_SETTING_KEY}:%`,
+        ],
+      });
+      const settingsRows = settingsRes.rows as Array<Record<string, unknown>>;
+      const policyRows = settingsRows.filter((row) =>
+        String(row.key ?? "").startsWith(IDENTITY_COLUMNS_SETTING_PREFIX),
+      );
+      persisted = parsePersistedIdentityColumnsRows(policyRows);
+      for (const row of settingsRows) ownedKeys.push(String(row.key ?? ""));
+    }
+    const ownedSchemas = extractOwnedSchemasFromSettingsKeys(ownedKeys);
+    const ownedSchemaRows = filterOwnedIdentitySchemaRows(
+      schema.rows as Array<Record<string, unknown>>,
+      ownedSchemas,
+    );
+    const identityColumns = resolveIdentityColumns(ownedSchemaRows, persisted);
+    for (const key of [...tableColumns.keys()]) {
+      const info = tableColumns.get(key);
+      if (
+        info &&
+        info.schema !== DEFAULT_DB_SCHEMA &&
+        !info.schema.startsWith("app_") &&
+        !ownedSchemas.has(info.schema)
+      ) {
+        tableColumns.delete(key);
+      }
     }
 
     // A member removal scoped to one organization must not touch
@@ -179,6 +233,7 @@ export async function offboardMember(
       columns: Set<string>,
     ): { sql: string; args: unknown[] } | null => {
       if (!orgId) return { sql: "", args: [] };
+      const entrySchema = entry.schema ?? DEFAULT_DB_SCHEMA;
       const scope = entry.orgScope;
       if (!scope)
         return columns.has("org_id")
@@ -186,25 +241,27 @@ export async function offboardMember(
           : null;
       if (!columns.has(scope.column))
         throw new Error(
-          `${entry.table}.${scope.column} is missing; refusing an offboard that cannot be limited to the organization.`,
+          `${formatIdentityColumnKey(entrySchema, entry.table, scope.column)} is missing; refusing an offboard that cannot be limited to the organization.`,
         );
       if (!("references" in scope))
         return { sql: ` AND ${quote(scope.column)} = ?`, args: [orgId] };
       const { table, column, orgColumn } = scope.references;
-      const referenced = tableColumns.get(table);
+      const refSchema = scope.references.schema ?? entrySchema;
+      const referenced = tableColumns.get(`${refSchema}.${table}`)?.columns;
       if (!referenced?.has(column) || !referenced.has(orgColumn))
         throw new Error(
-          `${table}.${column}/${orgColumn} is missing; refusing an offboard that cannot be limited to the organization.`,
+          `${formatIdentityColumnKey(refSchema, table, `${column}/${orgColumn}`)} is missing; refusing an offboard that cannot be limited to the organization.`,
         );
+      // raw-sql-ok: validated schema, table, and column identifiers
       return {
-        sql: ` AND ${quote(scope.column)} IN (SELECT ${quote(column)} FROM ${quote(table)} WHERE ${quote(orgColumn)} = ?)`,
+        sql: ` AND ${quote(scope.column)} IN (SELECT ${quote(column)} FROM ${formatIdentityTableRef(refSchema, table)} WHERE ${quote(orgColumn)} = ?)`,
         args: [orgId],
       };
     };
 
     // Workspace connections migrate only in apps that mount them, so a
     // database without the table has no grants to revoke.
-    if (tableColumns.has("workspace_connection_grants")) {
+    if (publicCols("workspace_connection_grants")) {
       await tx.execute({
         sql: `DELETE FROM workspace_connection_grants
             WHERE (LOWER(owner_email) = ? OR LOWER(granted_by_email) = ?)${
@@ -216,36 +273,51 @@ export async function offboardMember(
 
     const ownerEntries = new Map<string, IdentityColumn>();
     for (const entry of identityColumns) {
-      if (entry.column === "owner_email") ownerEntries.set(entry.table, entry);
+      if (entry.column === "owner_email") {
+        const entrySchema = entry.schema ?? DEFAULT_DB_SCHEMA;
+        ownerEntries.set(`${entrySchema}.${entry.table}`, {
+          ...entry,
+          schema: entrySchema,
+        });
+      }
     }
-    for (const [table, columns] of tableColumns) {
-      if (columns.has("owner_email") && !ownerEntries.has(table)) {
-        ownerEntries.set(table, { table, column: "owner_email" });
+    for (const [fullTable, info] of tableColumns) {
+      if (info.columns.has("owner_email") && !ownerEntries.has(fullTable)) {
+        ownerEntries.set(fullTable, {
+          schema: info.schema,
+          table: info.table,
+          column: "owner_email",
+        });
       }
     }
     let transferredRows = 0;
-    for (const [table, entry] of ownerEntries) {
+    for (const [fullTable, entry] of ownerEntries) {
+      const entrySchema = entry.schema ?? DEFAULT_DB_SCHEMA;
       if (
-        !/^[A-Za-z0-9_]+$/.test(table) ||
-        table === "agent_audit_log" ||
-        table === "tool_history" ||
-        table === "workspace_connection_grants" ||
+        !/^[A-Za-z0-9_]+$/.test(entrySchema) ||
+        !/^[A-Za-z0-9_]+$/.test(entry.table) ||
+        (entrySchema === DEFAULT_DB_SCHEMA &&
+          (entry.table === "agent_audit_log" ||
+            entry.table === "tool_history" ||
+            entry.table === "workspace_connection_grants")) ||
         (entry.offboard && entry.offboard !== "transfer")
       )
         continue;
-      const columns = tableColumns.get(table) ?? new Set<string>();
+      const columns = tableColumns.get(fullTable)?.columns ?? new Set<string>();
       if (!columns.has(entry.column)) continue;
       const scope = orgPredicate(entry, columns);
       if (!scope) continue;
+      const tableRef = formatIdentityTableRef(entrySchema, entry.table);
+      // raw-sql-ok: validated schema and table identifiers
       const result = await tx.execute({
-        sql: `UPDATE ${quote(table)} SET ${quote(entry.column)} = ? WHERE LOWER("owner_email") = ?${scope.sql}`,
+        sql: `UPDATE ${tableRef} SET ${quote(entry.column)} = ? WHERE LOWER("owner_email") = ?${scope.sql}`,
         args: [transferTo, oldEmail, ...scope.args],
       });
       transferredRows += result.rowsAffected;
     }
 
     const cleanupCounts: Record<string, number> = {};
-    const hasGroups = tableColumns.get("workspace_user_groups") ?? new Set();
+    const hasGroups = publicCols("workspace_user_groups") ?? new Set();
     if (
       hasGroups.has("id") &&
       hasGroups.has("member_emails_json") &&
@@ -287,13 +359,22 @@ export async function offboardMember(
     }
 
     for (const entry of identityColumns) {
-      const columns = tableColumns.get(entry.table);
+      const entrySchema = entry.schema ?? DEFAULT_DB_SCHEMA;
+      const columns = tableColumns.get(
+        `${entrySchema}.${entry.table}`,
+      )?.columns;
       if (!columns?.has(entry.column)) continue;
       const action = offboardAction(entry);
       if (action === "retain" || action === "separate") continue;
       const scope = orgPredicate(entry, columns);
       if (!scope) continue;
       const column = quote(entry.column);
+      const tableRef = formatIdentityTableRef(entrySchema, entry.table);
+      const countKey = formatIdentityColumnKey(
+        entrySchema,
+        entry.table,
+        entry.column,
+      );
       let result: { rowsAffected: number };
       if (action === "delete") {
         const match =
@@ -313,8 +394,9 @@ export async function offboardMember(
                     args: [oldEmail, `user:${oldEmail}`],
                   }
                 : { sql: `LOWER(${column}) = ?`, args: [oldEmail] };
+        // raw-sql-ok: validated schema, table, and column identifiers
         result = await tx.execute({
-          sql: `DELETE FROM ${quote(entry.table)} WHERE ${match.sql}${scope.sql}`,
+          sql: `DELETE FROM ${tableRef} WHERE ${match.sql}${scope.sql}`,
           args: [...match.args, ...scope.args],
         });
       } else if (action === "revoke") {
@@ -322,8 +404,9 @@ export async function offboardMember(
           throw new Error(
             `${entry.table}.revoked_at is missing; refusing an offboard that cannot revoke ${entry.table} credentials.`,
           );
+        // raw-sql-ok: validated schema, table, and column identifiers
         result = await tx.execute({
-          sql: `UPDATE ${quote(entry.table)} SET "revoked_at" = ?
+          sql: `UPDATE ${tableRef} SET "revoked_at" = ?
                 WHERE LOWER(${column}) = ? AND "revoked_at" IS NULL${scope.sql}`,
           args: [Date.now(), oldEmail, ...scope.args],
         });
@@ -339,8 +422,9 @@ export async function offboardMember(
             : entry.mode === "custom-scope"
               ? `LOWER("scope") = 'user' AND `
               : "";
+        // raw-sql-ok: validated schema, table, and column identifiers
         result = await tx.execute({
-          sql: `UPDATE ${quote(entry.table)}
+          sql: `UPDATE ${tableRef}
                 SET ${column} = CASE
                   WHEN LOWER(${column}) = ? THEN ?
                   ELSE 'user:' || ?
@@ -357,19 +441,20 @@ export async function offboardMember(
         });
         transferredRows += result.rowsAffected;
       } else {
+        // raw-sql-ok: validated schema, table, and column identifiers
         result = await tx.execute({
-          sql: `UPDATE ${quote(entry.table)} SET ${column} = ?
+          sql: `UPDATE ${tableRef} SET ${column} = ?
                 WHERE LOWER(${column}) = ?${scope.sql}`,
           args: [transferTo, oldEmail, ...scope.args],
         });
         transferredRows += result.rowsAffected;
       }
       if (result.rowsAffected > 0) {
-        cleanupCounts[`${entry.table}.${entry.column}`] = result.rowsAffected;
+        cleanupCounts[countKey] = result.rowsAffected;
       }
     }
 
-    const oauthColumns = tableColumns.get("oauth_tokens");
+    const oauthColumns = publicCols("oauth_tokens");
     if (!orgId && oauthColumns?.has("owner")) {
       const revoked = await tx.execute({
         sql: `DELETE FROM oauth_tokens
@@ -379,7 +464,7 @@ export async function offboardMember(
       if (revoked.rowsAffected > 0)
         cleanupCounts["oauth_tokens.owner"] = revoked.rowsAffected;
     }
-    const roles = tableColumns.has("app_member_roles")
+    const roles = publicCols("app_member_roles")
       ? await tx.execute({
           sql: `DELETE FROM app_member_roles WHERE LOWER(email) = ?${
             orgId ? " AND org_id = ?" : ""
@@ -398,9 +483,7 @@ export async function offboardMember(
       revokeSessions =
         Number((remainingMemberships.rows[0] as any)?.count ?? 0) === 0;
     }
-    const sessionUser = sessionUserColumn(
-      tableColumns.get("session") ?? new Set(),
-    );
+    const sessionUser = sessionUserColumn(publicCols("session") ?? new Set());
     const sessions =
       revokeSessions && sessionUser
         ? await tx.execute({
@@ -439,8 +522,8 @@ export async function offboardMember(
         ],
       });
     }
-    const hasSecrets = tableColumns.has("app_secrets");
-    const hasSubjects = tableColumns.has("identity_subjects");
+    const hasSecrets = Boolean(publicCols("app_secrets"));
+    const hasSubjects = Boolean(publicCols("identity_subjects"));
     if (revokeSessions && hasSecrets)
       await tx.execute({
         sql: `DELETE FROM app_secrets WHERE scope = 'user' AND LOWER(scope_id) = ?`,

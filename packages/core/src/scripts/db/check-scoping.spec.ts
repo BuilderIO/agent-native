@@ -194,4 +194,27 @@ describe("db-check-scoping", () => {
     const logs = await runCheck(["--help"]);
     expect(logs.join("\n")).toContain("Usage: pnpm action db-check-scoping");
   });
+
+  it("checks only the requested dedicated schema and does not skip public core table names there", async () => {
+    await withClient(async (c) => {
+      await c.execute(`CREATE SCHEMA app_crm`);
+      await c.execute(`CREATE TABLE public.unscoped_public (id TEXT)`);
+      await c.execute(`CREATE TABLE app_crm.resources (id TEXT PRIMARY KEY)`);
+      await c.execute(
+        `CREATE TABLE app_crm.deals (id TEXT PRIMARY KEY, owner_email TEXT)`,
+      );
+    });
+
+    const out = (await runCheckJson(["--schema", "app_crm"])) as {
+      tables: Array<{ table: string; issues: string[] }>;
+    };
+    const byTable = Object.fromEntries(out.tables.map((t) => [t.table, t]));
+    expect(Object.keys(byTable).sort()).toEqual(["deals", "resources"]);
+    expect(byTable.resources.issues).toEqual(["missing owner_email column"]);
+    expect(byTable.deals.issues).toEqual([]);
+
+    await expect(runCheck(["--schema", "--format", "json"])).rejects.toThrow(
+      /Missing value for --schema/,
+    );
+  });
 });

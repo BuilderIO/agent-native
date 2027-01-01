@@ -1,4 +1,9 @@
+import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, getDatabaseUrl, type DbExec } from "../db/client.js";
+import {
+  assertValidDbSchemaName,
+  isDedicatedAppDbSchema,
+} from "../db/schema-name.js";
 import {
   normalizeDatabaseToolsMode,
   type DatabaseToolsOption,
@@ -32,18 +37,21 @@ let _cache: {
   tables: TableSchema[];
 } | null = null;
 
-function cacheKey(): string {
-  return `postgres:${getDatabaseUrl() || ""}`;
+function cacheKey(dbSchema: string): string {
+  return `postgres:${getDatabaseUrl() || ""}:${dbSchema}`;
 }
 
-async function introspectPostgres(db: DbExec): Promise<TableSchema[]> {
+async function introspectPostgres(
+  db: DbExec,
+  dbSchema: string,
+): Promise<TableSchema[]> {
   const tablesRes = await db.execute({
     sql: `SELECT table_name AS name,
                  obj_description((quote_ident(table_schema) || '.' || quote_ident(table_name))::regclass, 'pg_class') AS comment
           FROM information_schema.tables
-          WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
+          WHERE table_schema = ? AND table_type = 'BASE TABLE'
           ORDER BY table_name`,
-    args: [],
+    args: [dbSchema],
   });
 
   const tables: TableSchema[] = [];
@@ -57,9 +65,9 @@ async function introspectPostgres(db: DbExec): Promise<TableSchema[]> {
                    CASE WHEN c.is_nullable = 'NO' THEN 1 ELSE 0 END AS notnull,
                    col_description((quote_ident(c.table_schema) || '.' || quote_ident(c.table_name))::regclass, c.ordinal_position) AS comment
             FROM information_schema.columns c
-            WHERE c.table_name = ? AND c.table_schema = 'public'
+            WHERE c.table_name = ? AND c.table_schema = ?
             ORDER BY c.ordinal_position`,
-      args: [name],
+      args: [name, dbSchema],
     });
 
     const pksRes = await db.execute({
@@ -68,8 +76,8 @@ async function introspectPostgres(db: DbExec): Promise<TableSchema[]> {
             JOIN information_schema.key_column_usage kcu
               ON tc.constraint_name = kcu.constraint_name
              AND tc.table_schema = kcu.table_schema
-            WHERE tc.table_name = ? AND tc.constraint_type = 'PRIMARY KEY'`,
-      args: [name],
+            WHERE tc.table_name = ? AND tc.table_schema = ? AND tc.constraint_type = 'PRIMARY KEY'`,
+      args: [name, dbSchema],
     });
     const pkSet = new Set((pksRes.rows as any[]).map((r) => r.name as string));
 
@@ -80,10 +88,12 @@ async function introspectPostgres(db: DbExec): Promise<TableSchema[]> {
             FROM information_schema.table_constraints tc
             JOIN information_schema.key_column_usage kcu
               ON tc.constraint_name = kcu.constraint_name
+             AND tc.table_schema = kcu.table_schema
             JOIN information_schema.constraint_column_usage ccu
               ON tc.constraint_name = ccu.constraint_name
-            WHERE tc.table_name = ? AND tc.constraint_type = 'FOREIGN KEY'`,
-      args: [name],
+             AND tc.constraint_schema = ccu.constraint_schema
+            WHERE tc.table_name = ? AND tc.table_schema = ? AND tc.constraint_type = 'FOREIGN KEY'`,
+      args: [name, dbSchema],
     });
 
     tables.push({
@@ -112,8 +122,8 @@ let _inflight: {
   promise: Promise<TableSchema[]>;
 } | null = null;
 
-async function getSchema(): Promise<TableSchema[]> {
-  const key = cacheKey();
+async function getSchema(dbSchema: string): Promise<TableSchema[]> {
+  const key = cacheKey(dbSchema);
   const now = Date.now();
   if (_cache && _cache.key === key && _cache.expires > now) {
     return _cache.tables;
@@ -124,7 +134,7 @@ async function getSchema(): Promise<TableSchema[]> {
 
   const promise = (async () => {
     const db = getDbExec();
-    const tables = await introspectPostgres(db);
+    const tables = await introspectPostgres(db, dbSchema);
 
     _cache = { key, expires: Date.now() + CACHE_TTL_MS, tables };
     return tables;
@@ -185,9 +195,11 @@ export async function loadSchemaPromptBlock(opts: {
   /** @deprecated Use databaseTools instead. */
   hasRawDbTools?: boolean;
 }): Promise<string> {
+  const dbSchema = assertValidDbSchemaName(getAppConfig().database.schema);
+  const dedicatedSchema = isDedicatedAppDbSchema(dbSchema);
   let tables: TableSchema[];
   try {
-    tables = await getSchema();
+    tables = await getSchema(dbSchema);
   } catch {
     // DB not ready, or introspection blew up — don't take the chat down.
     return "";
@@ -213,8 +225,12 @@ export async function loadSchemaPromptBlock(opts: {
     "invitation",
   ]);
 
-  const templateTables = tables.filter((t) => !CORE_TABLES.has(t.name));
-  const coreTables = tables.filter((t) => CORE_TABLES.has(t.name));
+  const templateTables = dedicatedSchema
+    ? tables
+    : tables.filter((t) => !CORE_TABLES.has(t.name));
+  const coreTables = dedicatedSchema
+    ? []
+    : tables.filter((t) => CORE_TABLES.has(t.name));
 
   const lines: string[] = [];
   lines.push("<sql-database>");

@@ -394,3 +394,64 @@ describe("db-patch --where", () => {
     ).not.toThrow();
   });
 });
+
+describe("dedicated app schema sensitivity rules", () => {
+  it("allows bare app tables like accounts in a dedicated schema while still blocking catalog tokens and public schema", () => {
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM accounts",
+        "read",
+        "public",
+      ),
+    ).toThrow(/Sensitive framework table "accounts"/);
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM accounts",
+        "read",
+        "app_crm",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM pg_class",
+        "read",
+        "app_crm",
+      ),
+    ).toThrow(/Sensitive framework table "pg_class"/);
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM bi_migration_external_dashboards",
+        "read",
+        "app_crm",
+      ),
+    ).toThrow(/Sensitive framework table "bi_migration_external_dashboards"/);
+    for (const token of [
+      "pg_catalog",
+      "information_schema",
+      "pg_proc",
+      "pg_namespace",
+      "pg_user",
+      "pg_roles",
+      "pg_authid",
+      "pg_shadow",
+    ]) {
+      expect(() =>
+        assertNoSensitiveFrameworkTables(
+          `SELECT * FROM ${token}`,
+          "read",
+          "app_crm",
+        ),
+      ).toThrow(new RegExp(`Sensitive framework table "${token}"`));
+    }
+    expect(() =>
+      assertNoSensitiveFrameworkTables(
+        "SELECT * FROM users",
+        "read",
+        "app_crm",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      readRawDbReadStatement("SELECT * FROM public.accounts"),
+    ).toThrow(/schema/i);
+  });
+});
