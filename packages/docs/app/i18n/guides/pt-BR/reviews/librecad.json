@@ -29,32 +29,32 @@
       "t": "Digite “tm” para aparar uma linha. O familiar “tr” agora inicia um círculo.\n\nNa Árvore de camadas, oculte os móveis para ver a planta baixa ou bloqueie uma seção para selecionar o que está embaixo dela."
     },
     "rev:librecad:snag": {
-      "h": "0a31ae605739",
-      "t": "Encaixe nas duas extremidades antes de adicionar uma cota. Colocá-la a olho fez nossa peça parecer mais longa do que era."
+      "h": "828cc2927b6b",
+      "t": "Use a captura nas duas extremidades ao cotar. Um clique depois do fim da linha pode fazer a peça parecer mais longa."
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:librecad:tradeoff": {
-      "h": "34bb1ef1a2e7",
-      "t": "**O LibreCAD funcionou melhor quando conseguimos terminar o trabalho em uma folha.** Editamos blocos, encaixamos cotas nos pontos finais e preenchemos anéis sem cobrir seus furos.\n\nNossas cópias salvas perderam layouts de papel, e o LibreCAD não tem ferramenta para colocar várias vistas escaladas em uma folha. Muitas das linhas ausentes são ferramentas do AutoCAD para trabalho 3D, arquivos vinculados e projetos com muitas folhas."
+      "h": "8d503d41f0e7",
+      "t": "**Precisa da planta e de um detalhe ampliado na mesma folha?** O LibreCAD não tem ferramenta para dispor vistas em escalas diferentes."
     },
     "rev:librecad:takeaway": {
       "h": "c1e5a02a2e58",
       "t": "**Usaríamos o LibreCAD para marcar uma planta baixa DXF ou desenhar uma peça para uma única folha.** Você pode trabalhar por coordenadas, manter símbolos consistentes e exportar um PDF em escala.\n\nSua nota de Recursos é baixa porque comparamos com as ferramentas profissionais do AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Se você só precisa de desenhos 2D simples, pode viver sem muitas delas.\n\n**Manteríamos o AutoCAD se o contrato exige DWG ou um conjunto de layouts editáveis.** Folhas inteiras podem voltar vazias."
     },
     "rev:librecad:feedback": {
-      "h": "2df6a12d2e1d",
-      "t": "Testamos o LibreCAD 2.2.1.6 no Linux (Debian 13.7)."
+      "h": "469564db1e33",
+      "t": "LibreCAD 2.2.1.6 · Linux (Debian 13.7)"
     },
     "rev:librecad:desc": {
       "h": "f69efa9c2117",
       "t": "O LibreCAD cria plantas e peças em 2D que você troca em DXF e imprime como uma folha PDF em escala. Veja como folhas, unidades e textos se comportam ao abrir e salvar os arquivos em outros apps."
     },
     "rev:librecad:v.intro": {
-      "h": "8abd6930bf6e",
-      "t": "Uma planta do **LibreCAD** pode imprimir corretamente e parecer diferente no AutoCAD. Confira os rótulos antes de enviá-la."
+      "h": "07afcf125f5b",
+      "t": "Um DXF salvo no **LibreCAD** pode parecer correto no AutoCAD mesmo que as unidades tenham mudado."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -65,16 +65,16 @@
       "t": "**Mantenha os símbolos repetidos consistentes.** As cópias do mesmo bloco são atualizadas em conjunto, mesmo depois de fechar e abrir o desenho de novo."
     },
     "rev:librecad:v.good[2]": {
-      "h": "61344bbf28bf",
-      "t": "**Exporte um plano em escala.** Nosso PDF em 1:50 manteve a medida exata ao milímetro mais próximo."
+      "h": "68ee21ce4967",
+      "t": "**Exporte um plano em escala.** No PDF em escala 1:50, a medida do trecho de 13,5 m ficou correta ao arredondar para o milímetro mais próximo."
     },
     "rev:librecad:v.bad[0]": {
       "h": "a18a62a64947",
       "t": "**Nenhum dos nossos DWGs abriu.** O FAQ do LibreCAD aponta para o ODA File Converter gratuito para convertê-los em DXF. Confira o que volta, porque nossos DXFs sofreram alterações."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Ambas as folhas nomeadas desapareceram.** O LibreCAD manteve a planta baixa, mas substituiu as folhas por um único layout vazio."
+      "h": "f6f519da57ea",
+      "t": "**A planta pode ficar sem as folhas.** Duas folhas nomeadas viraram um único layout vazio."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -97,8 +97,8 @@
       "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
     },
     "rev:librecad:method[0][0]": {
-      "h": "c0df9bff1966",
-      "t": "Uma seção mediu 111 a olho e 110 com ajuste nos pontos finais. Na peça escalonada, a dimensão mudou de 37 para 47. Em uma verificação separada no LibreCAD 2.2.1.6 no Ubuntu 24.04.5, colocamos os pontos de referência da dimensão 5 mm acima dos cantos superiores do retângulo. Selecionamos os dois cantos direitos de cada vez e os movemos 20 mm para a direita. A altura permaneceu em 50 mm. Esta verificação não afetou as notas."
+      "h": "347e61e5f1a7",
+      "t": "Uma seção mediu 111 a olho e 110 com ajuste nos pontos finais. Na peça escalonada, a dimensão mudou de 37 para 47. Em uma verificação separada no LibreCAD 2.2.1.6 no Ubuntu 24.04.5, colocamos os pontos de referência da dimensão 5 mm acima dos cantos superiores do retângulo. Selecionamos os dois cantos direitos de cada vez e os movemos 20 mm para a direita. A altura permaneceu em 50 mm. Esta verificação não afetou as notas. Ao reabrir os retângulos de 120 mm, a cota era de 100 mm sem a seleção do ponto de referência direito e 120 mm com ele."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -165,8 +165,8 @@
       "t": "Abrir desenhos do AutoCAD e devolvê-los"
     },
     "rev:librecad:compat.body": {
-      "h": "828c9d87f6c9",
-      "t": "**O LibreCAD nos avisou que o suporte a DWG é incompleto.** Nossas cópias DXF também puderam perder abas de folha ou mudar de unidades."
+      "h": "f23bab1e8761",
+      "t": "**Por que nenhum desenho passou?** Até um tipo de linha sem uso conta como alteração. O LibreCAD adicionou esses tipos a todos os DXFs salvos."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -177,8 +177,8 @@
       "t": "Teste"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "376aaf14cb8e",
-      "t": "**Um DXF pode voltar com unidades diferentes** mesmo quando o desenho parece correto no AutoCAD."
+      "h": "0c2012185ab0",
+      "t": "**Guarde o original** até o cliente conferir as unidades, os rótulos e as abas de layout no AutoCAD."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,24 +193,24 @@
       "t": "0 de 5 abriram"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "3c5779aa4e98",
-      "t": "**Nenhum dos nossos cinco DWGs abriu** no importador básico do LibreCAD, incluindo os dois desenhos R14 mais antigos."
+      "h": "01fb4fa9540c",
+      "t": "**Até arquivos DWG antigos podem não abrir.** Peça uma cópia em DXF."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 cópias idênticas"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Três desenhos que pareceram corretos mudaram de unidades**, e quatro cópias perderam abas de página. Todas as 18 cópias ganharam tipos de linha não utilizados, e o AutoCAD não conseguiu abrir uma."
+      "h": "1dcde4f2ca6e",
+      "t": "**As unidades podem mudar e as abas de layout sumir.** O AutoCAD não conseguiu abrir uma das cópias."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "As folhas podem se perder"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Ambas as folhas nomeadas desapareceram.** O LibreCAD manteve a planta baixa, mas substituiu as folhas por um único layout vazio."
+      "h": "f6f519da57ea",
+      "t": "**A planta pode ficar sem as folhas.** Duas folhas nomeadas viraram um único layout vazio."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -233,8 +233,8 @@
       "t": "A peça mantém o formato se eu esticá-la?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "4aee7aba5d13",
-      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nInclua o ponto de referência da dimensão ao esticar um desenho. Esticamos dois retângulos idênticos de 100 mm para 120 mm. O rótulo permaneceu em 100 mm na cópia em que deixamos o ponto de referência direito fora da seleção. Na outra cópia, nós o incluímos e o rótulo mudou para 120 mm. Ambos os rótulos continuaram assim depois que reabrimos os arquivos."
+      "h": "83158eda1eea",
+      "t": "**Confira a forma e a cota separadamente.** Aqui a cota passa corretamente de 37 para 47, mas os degraus retos ficam inclinados.\n\nUm retângulo de 120 mm de largura também pode continuar indicando 100 mm. Ao selecionar os cantos a mover, inclua o ponto de referência da cota desse lado."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -249,8 +249,8 @@
       "t": "Posso exportar uma planta em escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "370e67b88d57",
-      "t": "Para uma folha única, sim. Com as unidades de desenho certas, **nosso PDF em 1:50 coincidiu com o comprimento esperado ao milímetro mais próximo.**\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na pré-visualização. Medimos apenas o PDF, não uma impressão em papel."
+      "h": "b26b1be55d78",
+      "t": "**Confira as unidades antes de definir a escala.** Uma troca entre metros e milímetros pode passar despercebida na prévia. Meça um trecho conhecido no PDF e de novo no papel se imprimir."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -265,8 +265,8 @@
       "t": "Os rótulos de uma planta de corte vão continuar legíveis?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "3b57690084eb",
-      "t": "**Um rótulo pode parecer errado mesmo com o texto intacto.** Vimos instruções de fonte nos rótulos de um plano de corte e losangos no lugar de algumas letras cirílicas."
+      "h": "b86fa0762ba5",
+      "t": "**Um rótulo pode parecer errado mesmo com o texto intacto.** “Arial” é o nome da fonte e não faz parte do código da peça."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -573,8 +573,8 @@
       "t": "Como verifico uma medida em uma planta movimentada?"
     },
     "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
-      "h": "906205f9e377",
-      "t": "**O Window Zoom leva você direto ao detalhe que você enquadra.** Aqui, ele facilita a leitura da largura de 2,410 mm da ilha da cozinha. O Auto Zoom traz todo o estúdio de volta à vista."
+      "h": "f19fedc14e27",
+      "t": "**O Window Zoom leva você direto ao detalhe que você enquadra.** O Auto Zoom traz todo o estúdio de volta à vista."
     },
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
