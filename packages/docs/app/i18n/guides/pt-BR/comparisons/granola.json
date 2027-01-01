@@ -226,8 +226,8 @@
       "t": "**Modelos locais maiores exigem configuração extra no Linux.** Aumentar o limite de contexto do Ollama melhorou o acompanhamento de tarefas com o Qwen 3.5 4B, embora os resumos ainda tenham acrescentado detalhes que ninguém disse."
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "47856bb0f64a",
-      "t": "**O Get instala uma versão para Mac que bloqueia servidores de modelos locais.** Ela não consegue se conectar ao Ollama nem ao LM Studio para resumos locais, e o Apple Speech exige um download separado."
+      "h": "43276bcba11e",
+      "t": "**A versão para Mac que você instala aqui bloqueia servidores de modelos locais.** Ela não consegue se conectar ao Ollama nem ao LM Studio para resumos locais, e o Apple Speech exige um download separado."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "cd05e1949977",
@@ -434,8 +434,8 @@
       "t": "Ver o Granola no site dele"
     },
     "cmp:granola:gridIntro": {
-      "h": "f82fd03f56a8",
-      "t": "**Meetily e Yogurt podem gerar resumos no seu Mac.** Também conseguimos gerar resumos locais com o Anarlog no Linux, mas não com a versão para Mac instalada pela loja. O Granola gera resumos online."
+      "h": "0515e23ae630",
+      "t": "**Meetily e Yogurt podem gerar resumos no seu Mac.** Também conseguimos gerar resumos locais com o Anarlog no Linux, mas não com a versão para Mac que você instala aqui. O Granola gera resumos online."
     },
     "cmp:granola:takeaway": {
       "h": "2459a79ebe47",
@@ -458,8 +458,8 @@
       "t": "Granola e Yogurt podem pegar nomes do Zoom, Teams e Google Meet. Caso contrário, o Granola mostra Me e Them, e o Yogurt marca o outro lado como Them. O Anarlog identifica os falantes de forma genérica e permite renomeá-los. No Meetily, nomes dos falantes exigem o Pro pago."
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "1cbdd6a996b6",
-      "t": "Meetily e Yogurt baixam um modelo local. O Anarlog funciona com o Ollama no Linux, enquanto a versão para Mac instalada pelo Get bloqueia conexões com Ollama e LM Studio. O Granola gera resumos online."
+      "h": "2fb816a408c0",
+      "t": "Meetily e Yogurt baixam um modelo local. O Anarlog funciona com o Ollama no Linux, enquanto a versão para Mac que você instala aqui bloqueia conexões com Ollama e LM Studio. O Granola gera resumos online."
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "1dcbdedffdf2",
@@ -490,8 +490,8 @@
       "t": "O Yogurt aceita arquivos CSV do Granola. O Anarlog oferece a importação quando detecta o aplicativo Granola. Não encontramos como importar notas do Granola no Meetily. Não testamos o Yogurt nem o Anarlog com uma exportação real do Granola."
     },
     "cmp:granola:row:offline.note": {
-      "h": "18bf04a4f824",
-      "t": "Meetily e Yogurt transcrevem e resumem offline depois de baixar seus modelos. O Anarlog oferece suporte a resumos offline no Linux; na versão para Mac instalada pelo Get, só conseguimos verificar a gravação local."
+      "h": "ed2ab3ed590e",
+      "t": "Meetily e Yogurt transcrevem e resumem offline depois de baixar seus modelos. O Anarlog oferece suporte a resumos offline no Linux. Na versão para Mac que você instala aqui, só conseguimos verificar a gravação local."
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "Os apps gratuitos mantêm as minhas reuniões no meu computador?"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "13e0531e0d7f",
-      "t": "**Meetily e Yogurt podem transcrever e resumir localmente.** Também confirmamos isso com o Anarlog no Linux. A versão para Mac da loja bloqueia conexões com servidores de modelos locais.\n\nSe você escolher uma IA online no Meetily, ela envia o texto da transcrição, mas não o som."
+      "h": "739f285cd872",
+      "t": "**Meetily e Yogurt podem transcrever e resumir localmente.** Também confirmamos isso com o Anarlog no Linux. A versão para Mac que você instala aqui bloqueia conexões com servidores de modelos locais.\n\nSe você escolher uma IA online no Meetily, ela envia o texto da transcrição, mas não o som."
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",

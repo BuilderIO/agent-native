@@ -237,8 +237,8 @@
       "t": "¿Puedo leer mis notas de Memos en el teléfono?"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**Solo si su teléfono puede acceder al ordenador donde se ejecuta Memos.** Puede usar un navegador mientras ese ordenador esté encendido, pero la versión que instala Get guarda las notas en un solo Mac."
+      "h": "662295cda56d",
+      "t": "**Solo si su teléfono puede acceder al ordenador donde se ejecuta Memos.** Puede usar un navegador mientras ese ordenador esté encendido, pero la versión que instala aquí guarda las notas en un solo Mac."
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -417,8 +417,8 @@
       "t": "Apple enumera Notes para iPhone y iPad. Memos se abre en el navegador del teléfono, y otras personas crean apps para teléfonos para él."
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
-      "t": "Apple Notes: no hay app para Windows ni Linux. Usa Notes en iCloud.com desde un navegador; los cambios se sincronizan con los dispositivos Apple."
+      "h": "c194eca6e6a4",
+      "t": "Apple Notes: no hay app para Windows ni Linux. Usa Notes en iCloud.com desde un navegador, y los cambios se sincronizan con los dispositivos Apple."
     },
     "cmp:apple-notes:row:no-server.note": {
       "h": "93f72fe21886",
@@ -561,8 +561,8 @@
       "t": "¿Necesito un servidor para Memos?"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**Puede ejecutar Memos en su propio ordenador.** La versión que instala Get funciona en un solo Mac, sin tener que administrar un servidor.\n\nRevise Descargas después de exportar, porque puede que el archivo ZIP no aparezca."
+      "h": "4acb12fc44ea",
+      "t": "**Puede ejecutar Memos en su propio ordenador.** La versión que instala aquí funciona en un solo Mac, sin tener que administrar un servidor.\n\nRevise Descargas después de exportar, porque puede que el archivo ZIP no aparezca."
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "Mediana de cinco rondas, tres para cortar · Mac · 28 de diciembre de 2026"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian fue la más rápida al pegar y abrir una nota muy larga, y obtuvo la única A aquí.** Apple Notes la abrió casi igual de rápido, pero tardó más en pegarla. Memos fue más lenta que Obsidian en ambas. Las tres cortaron la nota completa casi al instante, mientras que AFFiNE tardó minutos en pegarla y aún más en cortarla.\n\nCada calificación compara una aplicación con la más rápida en la misma prueba. Apple Notes obtiene una puntuación más baja aquí que en nuestra otra prueba porque Obsidian pega más rápido."
+      "h": "005353e869e3",
+      "t": "**Obsidian fue la más rápida al pegar y abrir una nota muy larga, y obtuvo la única A aquí.** Apple Notes la abrió casi igual de rápido, pero tardó más en pegarla. Memos fue más lenta que Obsidian en ambas. Las tres cortaron la nota completa casi al instante, mientras que AFFiNE tardó minutos en pegarla y aún más en cortarla.\n\nPor qué Apple Notes tiene dos notas de velocidad aquí: cada calificación se mide frente a la aplicación más rápida en esa prueba. Apple Notes obtiene una B frente a AFFiNE y Memos, y una C en la prueba de cuatro aplicaciones porque Obsidian pega más rápido."
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",

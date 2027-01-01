@@ -85,8 +85,8 @@
       "t": "Ghostty muestra el registro de Git junto a los archivos modificados y git status."
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**Ghostty procesó salidas enormes mucho más rápido que Warp**, incluidas las salidas en color y el texto en japonés."
+      "h": "77c124c0f848",
+      "t": "**Ghostty procesó salidas de varios gigabytes mucho más rápido que Warp**, incluidos registros en color y texto en japonés. Son pruebas de esfuerzo con flujos de texto enormes, no escritura cotidiana ni salidas de comandos cortas."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

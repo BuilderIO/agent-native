@@ -421,8 +421,8 @@
       "t": "**Una cadena vacía y no tener valor predeterminado son ajustes distintos.** En nuestro archivo DBML de ejemplo, la edición de drawDB instalada por Agent-Native perdió un valor predeterminado vacío en una columna de texto. En una segunda copia conservó un valor no vacío."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Nuestra pequeña tabla ficticia de libros en la versión de drawDB que instalas aquí, con los ajustes de la columna note abiertos y el campo Default vacío"
+      "h": "ab29c17cc2d1",
+      "t": "Nuestra pequeña tabla ficticia de libros en la edición de drawDB que instalas aquí, con los ajustes de la columna note abiertos y el campo Default vacío"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",

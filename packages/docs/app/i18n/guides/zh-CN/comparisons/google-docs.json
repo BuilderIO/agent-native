@@ -157,8 +157,8 @@
       "t": "WordCraft 0.21.0 里的 Open Studio Handbook 模板。点 Why share a studio? 标题并选 Center align，标题居中到页面上，再点 Left align 回到左边距。最后一次点击把光标放回标题里。"
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。Get 会安装网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
+      "h": "51f007c6e071",
+      "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。您在此处安装的版本是网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -561,8 +561,8 @@
       "t": "**下载 Word 文件后，原件仍留在 Google Drive 中。**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "PDF 页数来自 22 个已发布的 Word 文件（GenOffice 完成了 21 个）。Get 安装的是 WordCraft 的网页版，它没有计入该计数。"
+      "h": "98d74698c7b3",
+      "t": "PDF 页数来自 22 个已发布的 Word 文件（GenOffice 完成了 21 个）。您在此处安装的是 WordCraft 的网页版，它没有计入该计数。"
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "这个速度等级来自我们与 Microsoft Word、LibreOffice Writer 和 ONLYOFFICE 的测试。在我们单独与 Google Docs 进行的测试中，WordCraft 获得 A 级。"
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "适合开源、端到端加密的多人协作文档，并提供免费公共服务器"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "bf355c694522",
-      "t": "**在 Mac 上，替换单词以及保存 PDF 和 Word 文件，都是 LibreOffice Writer 最快。**在整篇长文档中替换单词和保存 Word 文件，Google Docs 用时最长。"
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",

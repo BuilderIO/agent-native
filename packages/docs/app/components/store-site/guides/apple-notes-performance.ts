@@ -103,7 +103,7 @@ export const appleNotesPerformance = {
 };
 
 const obsidianSummary =
-  "**Obsidian pasted and opened a very long note fastest, and earned the only A here.** Apple Notes opened it nearly as fast but took longer to paste it. Memos was slower than Obsidian at both. All three cut the whole note almost instantly, while AFFiNE took minutes to paste it and longer still to cut it.\n\nEach grade compares an app with the fastest one in the same test. Apple Notes scores lower here than in our other test because Obsidian pastes faster.";
+  "**Obsidian pasted and opened a very long note fastest, and earned the only A here.** Apple Notes opened it nearly as fast but took longer to paste it. Memos was slower than Obsidian at both. All three cut the whole note almost instantly, while AFFiNE took minutes to paste it and longer still to cut it.\n\nWhy Apple Notes has two speed grades here: each grade scales against the fastest app in that test. Apple Notes earns a B against AFFiNE and Memos, and a C in the four-app test because Obsidian pastes faster.";
 
 export const obsidianNotesTrial: Trial = {
   graded: true,

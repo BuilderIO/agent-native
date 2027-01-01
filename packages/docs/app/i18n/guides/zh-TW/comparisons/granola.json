@@ -226,8 +226,8 @@
       "t": "**較大的本機模型在 Linux 上需要額外設定。**調高 Ollama 的上下文長度限制後，Qwen 3.5 4B 的任務追蹤表現有所改善，不過摘要仍會加入沒人說過的細節。"
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "47856bb0f64a",
-      "t": "**透過 Get 安裝的 Mac 版本會阻擋與本機模型伺服器的連線。**它無法連線至 Ollama 或 LM Studio 在本機產生摘要，且 Apple Speech 需要另外下載。"
+      "h": "43276bcba11e",
+      "t": "**您在此安裝的 Mac 版本會阻擋與本機模型伺服器的連線。** 它無法連線至 Ollama 或 LM Studio 在本機產生摘要，且 Apple Speech 需要另外下載。"
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "cd05e1949977",
@@ -434,8 +434,8 @@
       "t": "在它的網站查看 Granola"
     },
     "cmp:granola:gridIntro": {
-      "h": "f82fd03f56a8",
-      "t": "**Meetily 和 Yogurt 可以在 Mac 上產生摘要。** 我們也用 Linux 版 Anarlog 在本機產生了摘要，但未能用透過「取得」安裝的 Mac 版在本機產生摘要。Granola 在線上產生摘要。"
+      "h": "0515e23ae630",
+      "t": "**Meetily 和 Yogurt 可以在 Mac 上產生摘要。** 我們也用 Linux 版 Anarlog 在本機產生了摘要，但未能用您在此安裝的 Mac 版在本機產生摘要。Granola 在線上產生摘要。"
     },
     "cmp:granola:takeaway": {
       "h": "2459a79ebe47",
@@ -458,8 +458,8 @@
       "t": "Granola 和 Yogurt 可以從 Zoom、Teams 和 Google Meet 取得名字。否則 Granola 顯示 Me 和 Them，Yogurt 把另一方標為 Them。Anarlog 會使用通用標籤標記發言者並允許你重新命名。在 Meetily 中，顯示說話者名稱需要付費 Pro 版。"
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "1cbdd6a996b6",
-      "t": "Meetily 和 Yogurt 會下載本機模型。Anarlog 在 Linux 上可搭配 Ollama 使用，而透過 Get 安裝的 Mac 版本會阻擋與 Ollama 和 LM Studio 的連線。Granola 在線上產生摘要。"
+      "h": "2fb816a408c0",
+      "t": "Meetily 和 Yogurt 會下載本機模型。Anarlog 在 Linux 上可搭配 Ollama 使用，而您在此安裝的 Mac 版本會阻擋與 Ollama 和 LM Studio 的連線。Granola 在線上產生摘要。"
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "1dcbdedffdf2",
@@ -490,8 +490,8 @@
       "t": "Yogurt 支援匯入 Granola 的 CSV 檔案。Anarlog 偵測到 Granola 應用程式時會顯示匯入選項。我們找不到將 Granola 筆記匯入 Meetily 的方法，也沒有用 Granola 實際匯出的檔案測試 Yogurt 或 Anarlog。"
     },
     "cmp:granola:row:offline.note": {
-      "h": "18bf04a4f824",
-      "t": "Meetily 和 Yogurt 在下載模型後即可離線轉錄並產生摘要。Anarlog 在 Linux 上支援離線摘要；在透過 Get 安裝的 Mac 版本中，我們僅能確認本機錄音功能。"
+      "h": "ed2ab3ed590e",
+      "t": "Meetily 和 Yogurt 在下載模型後即可離線轉錄並產生摘要。Anarlog 在 Linux 上支援離線摘要。在您在此安裝的 Mac 版本中，我們僅能確認本機錄音功能。"
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "免費應用程式會把我的會議留在我的電腦上嗎？"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "13e0531e0d7f",
-      "t": "**Meetily 和 Yogurt 可以在本機將語音轉成文字並產生摘要。** 我們也在 Linux 版 Anarlog 中確認了這兩項功能。透過「取得」安裝的 Mac 版會阻擋與本機模型伺服器的連線。\n\n如果你在 Meetily 選線上 AI，它會送出逐字稿的文字，但不會送出聲音。"
+      "h": "739f285cd872",
+      "t": "**Meetily 和 Yogurt 可以在本機將語音轉成文字並產生摘要。** 我們在 Linux 版 Anarlog 中確認了這兩項功能。您在此安裝的 Mac 版會阻擋與本機模型伺服器的連線。\n\n如果你在 Meetily 選線上 AI，它會送出逐字稿的文字，但不會送出聲音。"
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",

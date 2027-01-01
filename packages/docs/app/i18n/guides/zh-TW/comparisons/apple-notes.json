@@ -237,8 +237,8 @@
       "t": "我可以在手機上讀 Memos 筆記嗎？"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**只有在手機能連上執行 Memos 的電腦時才可以。**只要那台電腦開著，您就能用瀏覽器存取；但透過 Get 安裝的版本會將筆記保存在一台 Mac 上。"
+      "h": "662295cda56d",
+      "t": "**只有在手機能連上執行 Memos 的電腦時才可以。** 只要那台電腦開著，您就能用瀏覽器存取，但您在此安裝的版本會將筆記保存在一台 Mac 上。"
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -417,7 +417,7 @@
       "t": "Apple 列出 iPhone 和 iPad 版 Notes。Memos 在手機瀏覽器中開啟，其他人也為它製作手機應用程式。"
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
+      "h": "c194eca6e6a4",
       "t": "Apple Notes：沒有 Windows 或 Linux 應用程式。您可以在瀏覽器中使用 iCloud.com 上的 Notes，變更內容會同步回 Apple 裝置。"
     },
     "cmp:apple-notes:row:no-server.note": {
@@ -561,8 +561,8 @@
       "t": "使用 Memos 需要伺服器嗎？"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**您可以在自己的電腦上執行 Memos。**透過 Get 安裝的版本可在一台 Mac 上使用，無需管理伺服器。\n\n匯出後請查看 Downloads，因為 ZIP 檔案可能不會出現。"
+      "h": "4acb12fc44ea",
+      "t": "**您可以在自己的電腦上執行 Memos。** 您在此安裝的版本可在一台 Mac 上使用，無需管理伺服器。\n\n匯出後請查看 Downloads，因為 ZIP 檔案可能不會出現。"
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "五輪的中位數，剪下為三輪 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian 貼上與開啟超長筆記的速度最快，並在此獲得唯一的 A。** Apple Notes 開啟它的速度幾乎一樣快，但貼上花費了更長時間。Memos 在這兩項作業上的速度都慢於 Obsidian。這三款應用程式剪下整篇筆記幾乎都在瞬間完成，而 AFFiNE 貼上花費了數分鐘，剪下則花費更久。\n\n各評級均將應用程式與同項測試中最快的應用程式進行比較。Apple Notes 在這裡的分數低於我們另一項測試，因為 Obsidian 貼上的速度更快。"
+      "h": "005353e869e3",
+      "t": "**Obsidian 貼上與開啟超長筆記的速度最快，並在此獲得唯一的 A。** Apple Notes 開啟它的速度幾乎一樣快，但貼上花費了更長時間。Memos 在這兩項作業上的速度都慢於 Obsidian。這三款應用程式剪下整篇筆記幾乎都在瞬間完成，而 AFFiNE 貼上花費了數分鐘，剪下則花費更久。\n\n為什麼 Apple Notes 在這裡有兩個速度評級：每個評級都是相對於同項測試中最快的應用程式換算而來。Apple Notes 對比 AFFiNE 與 Memos 時獲得 B，而在四款應用程式的測試中獲得 C，因為 Obsidian 貼上的速度更快。"
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",

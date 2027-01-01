@@ -85,8 +85,8 @@
       "t": "Ghostty 在已變更檔案與 git status 旁顯示 Git log。"
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**Ghostty 處理大量輸出的速度遠快於 Warp**，包括有顏色的輸出與日文文字。"
+      "h": "77c124c0f848",
+      "t": "**Ghostty 處理數 GB 等級輸出的速度遠快於 Warp**，包括有顏色的記錄與日文文字。這些是針對龐大文字串流的壓力測試，並非日常輸入或簡短指令的輸出。"
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

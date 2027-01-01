@@ -226,8 +226,8 @@
       "t": "**더 큰 로컬 모델은 Linux에서 추가 설정이 필요합니다.** Ollama의 컨텍스트 한도를 늘리자 Qwen 3.5 4B의 업무 추적 성능이 나아졌지만, 요약에는 여전히 아무도 말하지 않은 세부 내용이 덧붙었습니다."
     },
     "alt:granola:app:anarlog.rev.bad[3]": {
-      "h": "47856bb0f64a",
-      "t": "**Get으로 설치되는 Mac 빌드는 로컬 모델 서버 연결을 차단합니다.** 로컬 요약을 위해 Ollama나 LM Studio에 연결할 수 없으며, Apple Speech는 별도 다운로드가 필요합니다."
+      "h": "43276bcba11e",
+      "t": "**여기서 설치하는 Mac 빌드는 로컬 모델 서버 연결을 차단합니다.** 로컬 요약을 위해 Ollama나 LM Studio에 연결할 수 없으며, Apple Speech는 별도 다운로드가 필요합니다."
     },
     "alt:granola:app:anarlog.rev.bad[4]": {
       "h": "cd05e1949977",
@@ -434,8 +434,8 @@
       "t": "Granola 사이트에서 보기"
     },
     "cmp:granola:gridIntro": {
-      "h": "f82fd03f56a8",
-      "t": "**Meetily와 Yogurt는 Mac에서 요약을 만들 수 있습니다.** Anarlog도 Linux에서는 로컬 요약이 가능했지만 받기로 설치한 Mac 버전에서는 만들지 못했습니다. Granola는 온라인으로 요약을 만듭니다."
+      "h": "0515e23ae630",
+      "t": "**Meetily와 Yogurt는 Mac에서 요약을 만들 수 있습니다.** Anarlog도 Linux에서는 로컬 요약이 가능했지만 여기서 설치하는 Mac 버전에서는 만들지 못했습니다. Granola는 온라인으로 요약을 만듭니다."
     },
     "cmp:granola:takeaway": {
       "h": "2459a79ebe47",
@@ -458,8 +458,8 @@
       "t": "Granola와 Yogurt는 Zoom, Teams, Google Meet에서 이름을 가져올 수 있습니다. 그렇지 않으면 Granola는 Me와 Them을 보여주고 Yogurt는 상대편을 Them으로 표시합니다. Anarlog는 화자를 일반 레이블로 표시하고 사용자가 이름을 바꿀 수 있게 해줍니다. Meetily에서는 화자 이름 표시에 유료 Pro가 필요합니다."
     },
     "cmp:granola:row:local-summary.note": {
-      "h": "1cbdd6a996b6",
-      "t": "Meetily와 Yogurt는 로컬 모델을 다운로드합니다. Anarlog는 Linux에서 Ollama와 함께 작동하지만, Get으로 설치한 Mac 빌드는 Ollama와 LM Studio 연결을 차단합니다. Granola는 온라인으로 요약을 작성합니다."
+      "h": "2fb816a408c0",
+      "t": "Meetily와 Yogurt는 로컬 모델을 다운로드합니다. Anarlog는 Linux에서 Ollama와 함께 작동하지만, 여기서 설치하는 Mac 빌드는 Ollama와 LM Studio 연결을 차단합니다. Granola는 온라인으로 요약을 작성합니다."
     },
     "cmp:granola:row:fix-transcript.note": {
       "h": "1dcbdedffdf2",
@@ -490,8 +490,8 @@
       "t": "Yogurt는 Granola CSV 파일을 읽습니다. Anarlog는 Granola 앱을 감지하면 가져오기 옵션을 표시합니다. Meetily에서 Granola 노트를 가져오는 방법은 찾지 못했습니다. Granola에서 실제로 내보낸 파일로 Yogurt나 Anarlog를 테스트하지는 않았습니다."
     },
     "cmp:granola:row:offline.note": {
-      "h": "18bf04a4f824",
-      "t": "Meetily와 Yogurt는 모델을 다운로드한 뒤 오프라인으로 전사와 요약을 처리합니다. Anarlog는 Linux에서 오프라인 요약을 지원하지만, Get에서 설치한 Mac 빌드에서는 로컬 녹음만 확인할 수 있었습니다."
+      "h": "ed2ab3ed590e",
+      "t": "Meetily와 Yogurt는 모델을 다운로드한 뒤 오프라인으로 전사와 요약을 처리합니다. Anarlog는 Linux에서 오프라인 요약을 지원합니다. 여기서 설치하는 Mac 빌드에서는 로컬 녹음만 확인할 수 있었습니다."
     },
     "cmp:granola:row:calendar.note": {
       "h": "4c764e0c5230",
@@ -566,8 +566,8 @@
       "t": "무료 앱들은 제 미팅을 제 컴퓨터에 유지하나요?"
     },
     "cmp:granola:qa[3][1]": {
-      "h": "13e0531e0d7f",
-      "t": "**Meetily와 Yogurt는 로컬에서 전사하고 요약할 수 있습니다.** Linux의 Anarlog에서도 확인했습니다. 받기로 설치한 Mac 버전은 로컬 모델 서버 연결을 차단합니다.\n\nMeetily에서 온라인 AI를 선택하면 녹취록 텍스트는 전송하지만 소리는 전송하지 않습니다."
+      "h": "739f285cd872",
+      "t": "**Meetily와 Yogurt는 로컬에서 전사하고 요약할 수 있습니다.** Linux의 Anarlog에서도 확인했습니다. 여기서 설치하는 Mac 버전은 로컬 모델 서버 연결을 차단합니다.\n\nMeetily에서 온라인 AI를 선택하면 녹취록 텍스트는 전송하지만 소리는 전송하지 않습니다."
     },
     "cmp:granola:qa[3][2]": {
       "h": "4d1f187e1cca",

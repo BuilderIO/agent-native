@@ -85,8 +85,8 @@
       "t": "Ghostty affiche le journal Git à côté des fichiers modifiés et de git status."
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**Ghostty a traité des sorties énormes bien plus vite que Warp**, y compris les sorties colorées et le texte japonais."
+      "h": "77c124c0f848",
+      "t": "**Ghostty a traité des sorties de plusieurs gigaoctets bien plus vite que Warp**, y compris des journaux colorés et du texte japonais. Ce sont des tests de charge sur d’énormes flux de texte, pas de la saisie quotidienne ni de courtes sorties de commande."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

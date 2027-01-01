@@ -128,7 +128,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath.",
           "**You can work offline.** PdfCraft runs locally without an upload or an account.",
-          "**The version Get installs saves a copy in Downloads.** Your original PDF stays untouched, even after page deletions or file repairs.",
+          "**The version you install here saves a copy in Downloads.** Your original PDF stays untouched, even after page deletions or file repairs.",
           "**PdfCraft handles ordinary forms.** You can fill in standard form fields in the web app. Reopen your saved copy to confirm your answers before sending.",
         ],
         bad: [

@@ -237,8 +237,8 @@
       "t": "能在手机上看我的 Memos 笔记吗？"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**只有手机能连接到运行 Memos 的电脑时才可以。** 只要那台电脑开着，您就能在手机浏览器中使用 Memos；不过通过 Get 安装的版本会将笔记保存在一台 Mac 上。"
+      "h": "662295cda56d",
+      "t": "**只有手机能连接到运行 Memos 的电脑时才可以。** 只要那台电脑开着，您就能在手机浏览器中使用，不过您在此处安装的版本会将笔记保存在一台 Mac 上。"
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -417,8 +417,8 @@
       "t": "Apple 列了 iPhone 和 iPad 的 Notes。Memos 在手机浏览器打开，别人为它做手机应用。"
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
-      "t": "Apple Notes：没有 Windows 或 Linux 应用。您可以在浏览器中通过 iCloud.com 使用 Notes；所做更改会同步回 Apple 设备。"
+      "h": "c194eca6e6a4",
+      "t": "Apple Notes：没有 Windows 或 Linux 应用。您可以在浏览器中通过 iCloud.com 使用 Notes，所做更改会同步回 Apple 设备。"
     },
     "cmp:apple-notes:row:no-server.note": {
       "h": "93f72fe21886",
@@ -561,8 +561,8 @@
       "t": "使用 Memos 需要服务器吗？"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**您可以在自己的电脑上运行 Memos。** 通过 Get 安装的版本可在一台 Mac 上使用，无需管理服务器。\n\n导出后请检查 Downloads 文件夹，因为 ZIP 文件可能不会送达。"
+      "h": "4acb12fc44ea",
+      "t": "**您可以在自己的电脑上运行 Memos。** 您在此处安装的版本可在一台 Mac 上使用，无需管理服务器。\n\n导出后请检查 Downloads 文件夹，因为 ZIP 文件可能不会送达。"
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "五轮测试的中位时间，剪切为三轮 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian 粘贴和打开超长笔记的速度最快，并获得了此处唯一的 A 级评级。** Apple Notes 打开它的速度几乎一样快，但粘贴耗时更长。Memos 在这两项操作上都比 Obsidian 慢。这三款应用剪切整篇笔记几乎都在瞬间完成，而 AFFiNE 粘贴耗费了数分钟，剪切耗时甚至更长。\n\n每个评级都将该应用与同项测试中最快的应用进行对比。Apple Notes 在此处的得分低于我们在另一项测试中的得分，因为 Obsidian 的粘贴速度更快。"
+      "h": "005353e869e3",
+      "t": "**Obsidian 粘贴和打开超长笔记的速度最快，并获得了此处唯一的 A 级评级。** Apple Notes 打开它的速度几乎一样快，但粘贴耗时更长。Memos 在这两项操作上都比 Obsidian 慢。这三款应用剪切整篇笔记几乎都在瞬间完成，而 AFFiNE 粘贴耗费了数分钟，剪切耗时甚至更长。\n\n为什么 Apple Notes 在这里有两个速度等级：每个评级都以同项测试中最快的应用为基准进行换算。Apple Notes 对比 AFFiNE 和 Memos 时获得 B，而在四款应用的测试中获得 C，因为 Obsidian 的粘贴速度更快。"
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",
